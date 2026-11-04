@@ -16,7 +16,7 @@
   },
   "/education/assessment-and-equity/grading-on-a-curve-is-a-ranking": {
     "t": "按曲线评分是排名",
-    "e": "格拉泽1963年在《美国心理学家》区分标准参照与常模参照。前者问是否达到事先写明的标准，后者问落在这群人的什么位置。本文指按固定比例分配等级的相对评分：全班达标仍可能有相对低等级，反之也可能有相对高等级。",
+    "e": "固定名额评分给出相对位置，标准参照描述达到什么。本文以两班分数、换常模、并列与误差例子，解释等级、资格和有限名额选择各需要哪些证据。",
     "d": "education"
   },
   "/education/assessment-and-equity/high-stakes-exams-are-institutions": {
@@ -44,6 +44,11 @@
     "e": "从克龙巴赫与米希尔 1955 年的构念效度，到梅西克 1989 年把社会后果纳入效度、凯恩的论证链，效度说的是分数能支持哪些决定。一把稳定的尺也可以稳定地量错东西。",
     "d": "education"
   },
+  "/education/cognition-and-memory/classroom-evidence-casebook": {
+    "t": "一堂课的证据案卷：答对之后还要看什么",
+    "e": "跟随一堂虚构的平均速率课，从初始答案、样例与提示，到独立作答、一周后保持和新情境应用，逐步判断证据支持什么，并据错误选择下一项教学比较。",
+    "d": "education"
+  },
   "/education/cognition-and-memory/desirable-difficulty-is-a-condition": {
     "t": "必要难度是一种条件",
     "e": "比约克 1994 年把间隔、变化条件与提取练习称为必要难度：练习时表现变差，延迟测验却可能更好。关键在“必要”，过载会摧毁生成；没有延迟测验，难度只是一种感觉。",
@@ -51,7 +56,7 @@
   },
   "/education/cognition-and-memory/memory-spacing-and-transfer": {
     "t": "记忆、间隔与迁移",
-    "e": "1885 年艾宾浩斯以自己为被试，用节省法画出遗忘曲线。后来的实验把它拆成三句可检验的话：间隔改的是复习时间表，测验效应把提取当作练习，迁移问的是能否用到新表面。",
+    "e": "间隔、提取和迁移改变不同学习条件。本文读原实验的即时与延迟结果，核对时间和反馈，再用例子解释保持、提示、迁移与元认知为何不能互相替代。",
     "d": "education"
   },
   "/education/cognition-and-memory/metacognition-is-a-judgment": {
@@ -61,22 +66,22 @@
   },
   "/education/cognition-and-memory/project-star-class-size": {
     "t": "田纳西 STAR：班额被随机之后测到了什么",
-    "e": "1985 年田纳西州立法授权 STAR 试验：幼儿园新生与教师被随机分进 13–17 人小班、22–25 人普通班或配助教的普通班。本条核对这套随机规则测到了什么，以及后来重分析指出的限制。",
+    "e": "STAR在参与学校内随机分配学生与教师到三类班级。本文核对同期成绩与2001年远期报考的不同分母，解释转班、考生选择、机制和推广成本。",
     "d": "education"
   },
   "/education/cognition-and-memory/randomized-trials-in-education": {
     "t": "教育里的随机对照",
-    "e": "坎贝尔 1960 年代指出，没有对照，前后变化可能只是成熟、选择或均值回归。随机对照能平均掉未观察的混杂，却不自动公平；整班随机、学校随机与准实验各自能证明不同的事。",
+    "e": "随机分配建立有依据的对照，不等于每个样本精确平衡或能直接推广。本文用邀请、参与、整群相关与失访算例，解释意向处理、额外假设和结果测量。",
     "d": "education"
   },
   "/education/cognition-and-memory/worked-examples-and-self-explanation": {
     "t": "样例与自我解释",
-    "e": "斯威勒等人 1980 年代报告的样例效应显示，新手研究已解样例往往优于过早解题；齐的自我解释研究发现，成功的学习者会在样例缺口处说出这一步为什么合法。两者并不对立。",
+    "e": "样例提供可检查路径，自我解释连接步骤与理由。本文以方程推演说明错误比较、渐隐与专长反转，区分出声表现、因果证据和独立迁移。",
     "d": "education"
   },
   "/education/cognition-and-memory/working-memory-and-load": {
     "t": "工作记忆与认知负荷",
-    "e": "米勒 1956 年的“七加减二”谈的是成人实验任务里的组块，1974 年巴德利与希契用工作记忆模型解释边暂存边加工。课堂上“一次讲太多”，是有限的加工窗口被塞满，不是学生懒。",
+    "e": "工作记忆与认知负荷分析保持、加工和呈现要求。本文区分组块、先前知识、内外负荷与生成加工，解释多媒体、测量、专长和训练迁移的条件。",
     "d": "education"
   },
   "/education/comparison-and-policy/colonial-curriculum-and-language": {
@@ -111,7 +116,7 @@
   },
   "/education/comparison-and-policy/summer-setback-is-not-one-number": {
     "t": "夏季下滑不是一个数字",
-    "e": "恩特威斯尔、亚历山大与奥尔森跟踪巴尔的摩同一批儿童的学年与暑假。上课月份把不同家庭的进度拉近，暑假让家庭差别再现。库珀等人1996年的综述应与测量批评并列，任何月数都不是唯一真值。",
+    "e": "夏季绝对下降、少增长与差距扩大是不同问题。本文对照季节研究与测量批评，手算月份换算、量尺扩张与失访，说明怎样读一个有条件的损失数字。",
     "d": "education"
   },
   "/education/curriculum-and-teaching/bilingual-education-is-a-design": {
@@ -151,7 +156,7 @@
   },
   "/education/curriculum-and-teaching/wait-time-is-a-pause": {
     "t": "等待时间是停顿",
-    "e": "玛丽·巴德·罗在1970年代观察科学课堂，教师提问后的停顿常常不到一秒。她把停顿延长到约三至五秒，再看谁开口。更多学生开始回答，回答也变长。这是她的观察，不是每间教室的定律。",
+    "e": "等待时间分为提问后与学生回答后的停顿。本文读罗的研究设计，配课堂转录与计数反例，区分参与、表达、理解和迁移，说明秒数为何不能独自评价教学。",
     "d": "education"
   },
   "/education/education-technology/adaptive-systems-are-not-tutors": {
@@ -191,7 +196,7 @@
   },
   "/education/frontier/covid-learning-loss-is-not-one-curve": {
     "t": "疫情学习损失不是一条曲线",
-    "e": "世界银行等机构 2022 年估计，中低收入国家约 70% 的十岁儿童读不懂一段简单文本，疫情前为 57%。这不是一次统考，而是入学数据、学习评估与停课模拟拼成的指标。",
+    "e": "疫情学习贫困估计与测验赤字不是同一指标。本文区分模拟和观测、比例和标准差、正常增长和追赶，解释2022—2023历史证据及后续恢复需要怎样验证。",
     "d": "education"
   },
   "/education/frontier/generative-assessment-after-2022": {
@@ -236,7 +241,7 @@
   },
   "/education/learning-foundations/teacher-expectation-is-not-a-measure": {
     "t": "教师期望不是测量",
-    "e": "罗森塔尔与雅各布森在1968年出版的研究中报告，曾告诉教师一些学生会「绽放」，标签是随机的。原书报告了智商变化。同年的测量批评和后来的综述说明，效应可以被观察到，但不能写成教师一相信、智商就大幅上升。",
+    "e": "教师期望可能准确预测，也可能经待遇影响学习。本文拆开标签实验、机会分配、学生回应与结果测量，说明如何区分自我实现、既有差异和能力推断。",
     "d": "education"
   },
   "/education/learning-foundations/teaching-is-not-pouring": {

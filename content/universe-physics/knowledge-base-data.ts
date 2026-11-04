@@ -1189,4 +1189,10 @@ export const UNIVERSE_PHYSICS_KB_DATA = [
     category: "物理学",
     excerpt: "渗透、渗透压、化学势、水通道、依数性、化学渗透",
   },
+  {
+    slug: "经典物理--resonance-frequency-diagnosis",
+    title: "共振峰诊断：同一振子为何有三种频率",
+    category: "经典物理",
+    excerpt: "共振、阻尼、实验推理、频率响应、参数识别",
+  },
 ];

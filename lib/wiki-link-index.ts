@@ -146,6 +146,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "archaeological-dating": "/anthropology/prehistory-and-archaeology/archaeological-dating",
   archimedes: "/mathematics/mathematicians/archimedes",
   argument: "/philosophy/concepts/argument",
+  "argument-revision-casebook": "/philosophy/concepts/argument-revision-casebook",
   "ariane-5-flight-501": "/engineering/frontiers/ariane-5-flight-501",
   aristotelianism: "/philosophy/schools/aristotelianism",
   aristotle: "/philosophy/thinkers/aristotle",
@@ -161,6 +162,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "art-market-and-value": "/arts/aesthetics/art-market-and-value",
   "arthur-pigou": "/economics/economists/arthur-pigou",
   "asch-conformity": "/psychology/experiments/asch-conformity",
+  "ashoka-edict-reading-workshop": "/religion/texts-and-canons/ashoka-edict-reading-workshop",
   "aspect-1982-bell": "/universe-physics/knowledge-base/量子物理--aspect-1982-bell",
   "assessment-as-inference": "/education/assessment-and-equity/assessment-as-inference",
   "asteroid-belt": "/cosmology/knowledge-base/太阳系--asteroid-belt",
@@ -208,6 +210,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "baddeley-hitch-1974": "/psychology/experiments/baddeley-hitch-1974",
   "baker-gill-solovay-1975": "/computer-science/theory/baker-gill-solovay-1975",
   "balance-of-power": "/political-science/international-relations/balance-of-power",
+  "balance-sheet-money-workshop": "/economics/concepts/balance-sheet-money-workshop",
+  "ballot-to-seat-workshop": "/political-science/institutions/ballot-to-seat-workshop",
   "banach-fixed-point": "/mathematics/theorems/banach-fixed-point",
   "banach-tarski": "/mathematics/paradoxes/banach-tarski",
   "bank-run": "/economics/concepts/bank-run",
@@ -472,6 +476,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "clark-chalmers-1998-extended-mind": "/philosophy/experiments/clark-chalmers-1998-extended-mind",
   "classical-economics": "/economics/schools/classical-economics",
   "classroom-as-time": "/education/curriculum-and-teaching/classroom-as-time",
+  "classroom-evidence-casebook": "/education/cognition-and-memory/classroom-evidence-casebook",
   "claude-shannon": "/computer-science/pioneers/claude-shannon",
   "climate-and-history": "/human-history/frontier/climate-and-history",
   "climate-and-the-literary-present":
@@ -543,6 +548,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
     "/linguistics/frontier/community-led-language-revitalization",
   "community-mental-health-access-continuity":
     "/medicine/public-health/community-mental-health-access-continuity",
+  "community-renewal-records-casebook": "/sociology/methods/community-renewal-records-casebook",
   "compact-versus-connected": "/mathematics/concepts/compact-versus-connected",
   "company-and-market-law": "/law/private-law/company-and-market-law",
   "comparative-advantage": "/economics/theories/comparative-advantage",
@@ -837,6 +843,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "dissociative-disorders": "/psychology/disorders/dissociative-disorders",
   "distant-reading": "/literature/contemporary-edges/distant-reading",
   "distributed-computing-theory": "/computer-science/theory/distributed-computing-theory",
+  "distributed-history-counterexample-workshop":
+    "/computer-science/concepts/distributed-history-counterexample-workshop",
   "distributed-systems": "/computer-science/concepts/distributed-systems",
   "distributive-justice": "/political-science/concepts/distributive-justice",
   "divergence-theorem": "/mathematics/theorems/divergence-theorem",
@@ -1027,6 +1035,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "evolutionary-psychology-guide": "/psychology/knowledge-base/evolutionary-psychology-guide",
   "excavation-records": "/anthropology/comparison-and-ethics/excavation-records",
   "executive-power": "/political-science/institutions/executive-power",
+  "exhibition-decision-workshop": "/arts/methods/exhibition-decision-workshop",
   existentialism: "/philosophy/schools/existentialism",
   "existentialism-detail": "/philosophy/concepts/existentialism-detail",
   "existentialism-early": "/philosophy/schools/existentialism-early",
@@ -1093,6 +1102,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "fiat-shamir-1986": "/computer-science/theory/fiat-shamir-1986",
   "fibonacci-al-khwarizmi": "/mathematics/dialogues/fibonacci-al-khwarizmi",
   "fiction-and-make-believe": "/literature/narrative-basics/fiction-and-make-believe",
+  "fictional-page-reading-workshop":
+    "/literature/theory-and-method/fictional-page-reading-workshop",
   "fidge-mattern-vector-clocks": "/computer-science/theory/fidge-mattern-vector-clocks",
   "fiduciary-duty-and-corporate-control": "/law/private-law/fiduciary-duty-and-corporate-control",
   field: "/mathematics/concepts/field",
@@ -1604,6 +1615,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   isomerism: "/chemistry/concepts/isomerism",
   "isostasy-is-a-float": "/earth-science/processes/isostasy-is-a-float",
   "isotope-is-the-same-element": "/chemistry/concepts/isotope-is-the-same-element",
+  "isotope-pattern-mass-spectrum-workshop":
+    "/chemistry/concepts/isotope-pattern-mass-spectrum-workshop",
   "ivan-pavlov": "/psychology/theorists/ivan-pavlov",
   jackson: "/philosophy/thinkers/jackson",
   "jacob-monod-1961": "/life-science/knowledge-base/分子生物学--jacob-monod-1961",
@@ -1638,6 +1651,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "joule-1850-mechanical-equivalent":
     "/universe-physics/knowledge-base/热力学--joule-1850-mechanical-equivalent",
   "judea-pearl": "/computer-science/pioneers/judea-pearl",
+  "judgment-reading-casebook": "/law/foundations/judgment-reading-casebook",
   "judiciary-and-judicial-review": "/political-science/institutions/judiciary-and-judicial-review",
   "jurgen-habermas": {
     "political-science": "/political-science/thinkers/jurgen-habermas",
@@ -2004,6 +2018,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "mineral-resources-and-critical-metals":
     "/earth-science/concepts/mineral-resources-and-critical-metals",
   minerals: "/earth-science/concepts/minerals",
+  "mini-language-analysis-workshop":
+    "/linguistics/words-sentences-meaning/mini-language-analysis-workshop",
   "minimum-spanning-tree": "/computer-science/algorithms/minimum-spanning-tree",
   "mining-and-extraction": "/engineering/materials/mining-and-extraction",
   "minsky-fama-financial-stability": "/economics/dialogues/minsky-fama-financial-stability",
@@ -2402,6 +2418,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   postcolonialism: "/political-science/isms/postcolonialism",
   "postgresql-mvcc": "/computer-science/systems/postgresql-mvcc",
   postmodernism: "/philosophy/schools/postmodernism",
+  "pot-biography-evidence-casebook":
+    "/anthropology/material-culture/pot-biography-evidence-casebook",
   "pottery-and-style": "/anthropology/material-culture/pottery-and-style",
   "pound-rebka-1959": "/universe-physics/knowledge-base/相对论--pound-rebka-1959",
   "poverty-trap": "/economics/concepts/poverty-trap",
@@ -2475,6 +2493,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "public-opinion-and-propaganda": "/political-science/concepts/public-opinion-and-propaganda",
   "public-policy": "/political-science/concepts/public-policy",
   "pulsar-timing-array": "/cosmology/knowledge-base/致密天体--pulsar-timing-array",
+  "pump-acceptance-forensics": "/engineering/foundations/pump-acceptance-forensics",
   putnam: "/philosophy/thinkers/putnam",
   pythagoras: "/philosophy/thinkers/pythagoras",
   "pythagorean-theorem": "/mathematics/theorems/pythagorean-theorem",
@@ -2533,6 +2552,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "razborov-rudich-1997": "/computer-science/theory/razborov-rudich-1997",
   "reaction-kinetics": "/chemistry/concepts/reaction-kinetics",
   "reaction-mechanisms": "/chemistry/concepts/reaction-mechanisms",
+  "reaction-time-evidence-workshop": "/psychology/methods/reaction-time-evidence-workshop",
   "reading-and-dyslexia": "/linguistics/acquisition-and-mind/reading-and-dyslexia",
   "readymade-and-the-institution": "/arts/foundations/readymade-and-the-institution",
   "real-estate-economics": "/economics/concepts/real-estate-economics",
@@ -2587,6 +2607,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "research-ethics-and-positionality": "/sociology/methods/research-ethics-and-positionality",
   "resilience-science": "/psychology/knowledge-base/resilience-science",
   "resilient-infrastructure": "/engineering/civil/resilient-infrastructure",
+  "resonance-frequency-diagnosis":
+    "/universe-physics/knowledge-base/经典物理--resonance-frequency-diagnosis",
   "respiratory-system": "/medicine/concepts/respiratory-system",
   responsibility: "/philosophy/concepts/responsibility",
   "retirement-planning": "/economics/knowledge-base/retirement-planning",
@@ -2694,6 +2716,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "science-of-reading-statutes": "/education/frontier/science-of-reading-statutes",
   "scoville-milner-1957": "/psychology/experiments/scoville-milner-1957",
   "screening-and-early-detection": "/medicine/concepts/screening-and-early-detection",
+  "screening-survival-evidence-workshop": "/medicine/concepts/screening-survival-evidence-workshop",
   "script-decipherment": "/linguistics/writing-systems/script-decipherment",
   "scripture-and-canon": "/religion/texts-and-canons/scripture-and-canon",
   "sculpture-materials": "/arts/media/sculpture-materials",
@@ -2714,6 +2737,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "segment-trees": "/computer-science/algorithms/segment-trees",
   "sel4-verified-kernel": "/computer-science/systems/sel4-verified-kernel",
   "select-semaglutide": "/medicine/trial-analyses/select-semaglutide",
+  "selection-drift-trajectory-diagnosis":
+    "/life-science/knowledge-base/selection-drift-trajectory-diagnosis",
   "self-analysis-guide": "/psychology/knowledge-base/self-analysis-guide",
   "self-determination-theory": "/psychology/knowledge-base/self-determination-theory",
   "self-driving-labs": "/chemistry/frontier/self-driving-labs",
@@ -2781,6 +2806,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "slime-mould": "/life-science/species/slime-mould",
   "slipher-1912-nebular-redshifts":
     "/cosmology/knowledge-base/宇宙学观测--slipher-1912-nebular-redshifts",
+  "small-residual-large-error": "/mathematics/concepts/small-residual-large-error",
   smallpox: "/medicine/diseases/smallpox",
   "smallpox-eradication": "/medicine/events/smallpox-eradication",
   "smith-marx-capitalism": "/economics/dialogues/smith-marx-capitalism",
@@ -3046,6 +3072,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   transcendentalism: "/philosophy/isms/transcendentalism",
   transference: "/psychology/phenomena/transference",
   transhumanism: "/philosophy/isms/transhumanism",
+  "transit-impostor-diagnosis": "/cosmology/knowledge-base/系外行星--transit-impostor-diagnosis",
   "translation-and-translatability":
     "/linguistics/words-sentences-meaning/translation-and-translatability",
   "translation-as-rewriting": "/literature/reading-and-reception/translation-as-rewriting",
@@ -3123,6 +3150,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "viewstamped-replication-1988": "/computer-science/systems/viewstamped-replication-1988",
   "vilhelm-bjerknes": "/earth-science/pioneers/vilhelm-bjerknes",
   "villa-savoye-1929": "/arts/architecture/villa-savoye-1929",
+  "village-archive-evidence-workshop":
+    "/human-history/source-analyses/village-archive-evidence-workshop",
   "vine-matthews-magnetic-stripes": "/earth-science/event-analyses/vine-matthews-magnetic-stripes",
   "vint-cerf": "/computer-science/pioneers/vint-cerf",
   violinist: "/philosophy/experiments/violinist",
@@ -3151,6 +3180,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "wason-1960-2-4-6": "/psychology/experiments/wason-1960-2-4-6",
   "wason-selection-task": "/psychology/experiments/wason-selection-task",
   water: "/chemistry/substances/water",
+  "water-budget-forensics": "/earth-science/processes/water-budget-forensics",
   "water-cycle": "/earth-science/concepts/water-cycle",
   "water-systems": "/engineering/civil/water-systems",
   "watershed-hydrology": "/earth-science/processes/watershed-hydrology",
@@ -4160,6 +4190,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   粒子物理与加速器: "/universe-physics/knowledge-base/物理学--粒子物理与加速器",
   "系外行星--51-pegasi-b-1995": "/cosmology/knowledge-base/系外行星--51-pegasi-b-1995",
   "系外行星--SETI地外文明搜寻": "/cosmology/knowledge-base/系外行星--SETI地外文明搜寻",
+  "系外行星--transit-impostor-diagnosis":
+    "/cosmology/knowledge-base/系外行星--transit-impostor-diagnosis",
   "系外行星--凌星法": "/cosmology/knowledge-base/系外行星--凌星法",
   "系外行星--微引力透镜法": "/cosmology/knowledge-base/系外行星--微引力透镜法",
   "系外行星--热木星": "/cosmology/knowledge-base/系外行星--热木星",
@@ -4191,6 +4223,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
     "/universe-physics/knowledge-base/经典物理--michelson-morley-1887",
   "经典物理--momentum-conservation-collisions":
     "/universe-physics/knowledge-base/经典物理--momentum-conservation-collisions",
+  "经典物理--resonance-frequency-diagnosis":
+    "/universe-physics/knowledge-base/经典物理--resonance-frequency-diagnosis",
   "经典物理--rigid-body-rotation": "/universe-physics/knowledge-base/经典物理--rigid-body-rotation",
   "经典物理--simple-harmonic-motion":
     "/universe-physics/knowledge-base/经典物理--simple-harmonic-motion",

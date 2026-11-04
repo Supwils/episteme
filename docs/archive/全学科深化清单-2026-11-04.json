@@ -1,0 +1,2491 @@
+{
+  "日期": "2026-11-04",
+  "口径": "全域结构盘点后，逐篇深化选定正文；不表示整库每篇均逐句审定。数学13篇旧文，其余重点理科各12篇，其他学科各10篇；新增每域1篇。关联修正不计深化数。",
+  "总计": {
+    "学科": 22,
+    "旧文深化": 239,
+    "新增文章": 22,
+    "关联修正": 2
+  },
+  "领域": {
+    "mathematics": {
+      "旧文深化": 13,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "chemistry": {
+      "旧文深化": 12,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "universe-physics": {
+      "旧文深化": 12,
+      "新增文章": 1,
+      "关联修正": 1
+    },
+    "cosmology": {
+      "旧文深化": 12,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "earth-science": {
+      "旧文深化": 12,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "life-science": {
+      "旧文深化": 12,
+      "新增文章": 1,
+      "关联修正": 1
+    },
+    "engineering": {
+      "旧文深化": 12,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "computer-science": {
+      "旧文深化": 12,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "medicine": {
+      "旧文深化": 12,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "psychology": {
+      "旧文深化": 10,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "economics": {
+      "旧文深化": 10,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "education": {
+      "旧文深化": 10,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "sociology": {
+      "旧文深化": 10,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "philosophy": {
+      "旧文深化": 10,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "political-science": {
+      "旧文深化": 10,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "law": {
+      "旧文深化": 10,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "human-history": {
+      "旧文深化": 10,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "religion": {
+      "旧文深化": 10,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "anthropology": {
+      "旧文深化": 10,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "arts": {
+      "旧文深化": 10,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "literature": {
+      "旧文深化": 10,
+      "新增文章": 1,
+      "关联修正": 0
+    },
+    "linguistics": {
+      "旧文深化": 10,
+      "新增文章": 1,
+      "关联修正": 0
+    }
+  },
+  "文章": [
+    {
+      "领域": "mathematics",
+      "类型": "旧文深化",
+      "路径": "content/mathematics/concepts/absolute-versus-conditional.mdx",
+      "标题": "绝对收敛不是条件收敛",
+      "原正文汉字": 2846,
+      "现正文汉字": 2419,
+      "正文SHA256": "cf119ad27d280f4bc3a5631d5d968704c10e4779e4b291243f95bb6b1d3e3604"
+    },
+    {
+      "领域": "mathematics",
+      "类型": "旧文深化",
+      "路径": "content/mathematics/concepts/compact-versus-connected.mdx",
+      "标题": "紧致不是连通",
+      "原正文汉字": 2901,
+      "现正文汉字": 2533,
+      "正文SHA256": "a981e9d05b4d70a9bd5bbeee05d9a496e5d36bc7febbf8e26ee87b67627577eb"
+    },
+    {
+      "领域": "mathematics",
+      "类型": "旧文深化",
+      "路径": "content/mathematics/concepts/consistency-versus-independence.mdx",
+      "标题": "相对一致不是独立",
+      "原正文汉字": 2955,
+      "现正文汉字": 2650,
+      "正文SHA256": "bf6a1291317aa336d19473d63ca7e935ffe918d08541ec3879be144d1582bfca"
+    },
+    {
+      "领域": "mathematics",
+      "类型": "旧文深化",
+      "路径": "content/mathematics/concepts/continuous-versus-differentiable.mdx",
+      "标题": "连续不是可导",
+      "原正文汉字": 3101,
+      "现正文汉字": 2390,
+      "正文SHA256": "b3d1200c5a883aa52a5dc6ccc3d7484b04070e730c5dbe20c30e7bbb6ff4fb9a"
+    },
+    {
+      "领域": "mathematics",
+      "类型": "旧文深化",
+      "路径": "content/mathematics/concepts/continuous-versus-uniform.mdx",
+      "标题": "逐点连续不是一致连续",
+      "原正文汉字": 2990,
+      "现正文汉字": 2325,
+      "正文SHA256": "e883028087c2f028f5d6c46bb752ebd17d2ca2bb47d4ead7a36686525eeb86c6"
+    },
+    {
+      "领域": "mathematics",
+      "类型": "旧文深化",
+      "路径": "content/mathematics/concepts/pointwise-versus-uniform.mdx",
+      "标题": "逐点收敛不是一致收敛",
+      "原正文汉字": 2707,
+      "现正文汉字": 2208,
+      "正文SHA256": "385fd2fdffd136e774debb700bcb19a7940703ce834d87bb2fd3f9c256f51047"
+    },
+    {
+      "领域": "mathematics",
+      "类型": "旧文深化",
+      "路径": "content/mathematics/concepts/dense-versus-uncountable.mdx",
+      "标题": "稠密不是不可数",
+      "原正文汉字": 3178,
+      "现正文汉字": 2498,
+      "正文SHA256": "f0d3cb725beda31511c624d140f887bd0fa41eb56ec53e3241688d3f1d902efe"
+    },
+    {
+      "领域": "mathematics",
+      "类型": "旧文深化",
+      "路径": "content/mathematics/concepts/homeomorphism-versus-homotopy.mdx",
+      "标题": "同胚不是同伦等价",
+      "原正文汉字": 2892,
+      "现正文汉字": 2412,
+      "正文SHA256": "e4b547441466a99cfa27c5cc10f5cca07c216469374a85c364b426b2a01612f0"
+    },
+    {
+      "领域": "mathematics",
+      "类型": "旧文深化",
+      "路径": "content/mathematics/concepts/necessary-versus-sufficient.mdx",
+      "标题": "充分条件不是必要条件",
+      "原正文汉字": 2813,
+      "现正文汉字": 2407,
+      "正文SHA256": "4e9d8a774af0028e58ac9a07d20817b5c80caba4112cd1e8ce99d069abcb47cb"
+    },
+    {
+      "领域": "mathematics",
+      "类型": "旧文深化",
+      "路径": "content/mathematics/concepts/independent-versus-uncorrelated.mdx",
+      "标题": "独立不是不相关",
+      "原正文汉字": 3033,
+      "现正文汉字": 2439,
+      "正文SHA256": "069f26126cad2e263d3e387ac475e329c7510c3ad7caa891af6a1f1a2116875a"
+    },
+    {
+      "领域": "mathematics",
+      "类型": "旧文深化",
+      "路径": "content/mathematics/concepts/lln-versus-clt.mdx",
+      "标题": "大数定律不是中心极限定理",
+      "原正文汉字": 2954,
+      "现正文汉字": 2452,
+      "正文SHA256": "f18723c8ce68e7534caeb9004faadc8447fedef1773a998170272075eedef6a5"
+    },
+    {
+      "领域": "mathematics",
+      "类型": "旧文深化",
+      "路径": "content/mathematics/concepts/weak-versus-norm-convergence.mdx",
+      "标题": "弱收敛不是范数收敛",
+      "原正文汉字": 3199,
+      "现正文汉字": 2489,
+      "正文SHA256": "5b04bff3917574c3c478643fadf967d7073f8a361f8338ba28a9c1e73314e34f"
+    },
+    {
+      "领域": "mathematics",
+      "类型": "旧文深化",
+      "路径": "content/mathematics/concepts/numerical-linear-algebra.mdx",
+      "标题": "数值线性代数",
+      "原正文汉字": 4987,
+      "现正文汉字": 2925,
+      "正文SHA256": "654f986633a05fecac5fb70767f2f490df00630ead435990d1030f378201ba45"
+    },
+    {
+      "领域": "mathematics",
+      "类型": "新增文章",
+      "路径": "content/mathematics/concepts/small-residual-large-error.mdx",
+      "标题": "小残差为何仍可能大误差",
+      "原正文汉字": 0,
+      "现正文汉字": 3823,
+      "正文SHA256": "c8f5bb57ed0bd79783ea31b243004d107b8bbdd1ec4c51410fcc986717faa407"
+    },
+    {
+      "领域": "chemistry",
+      "类型": "旧文深化",
+      "路径": "content/chemistry/concepts/acid-strength-is-not-concentration.mdx",
+      "标题": "酸的强度不是浓度",
+      "原正文汉字": 2762,
+      "现正文汉字": 2275,
+      "正文SHA256": "dfa74a62e78e0218094812fbe130b5d5a7babf3fa024165a2daf5428b39c933d"
+    },
+    {
+      "领域": "chemistry",
+      "类型": "旧文深化",
+      "路径": "content/chemistry/concepts/catalysis-and-equilibrium.mdx",
+      "标题": "催化与平衡",
+      "原正文汉字": 2434,
+      "现正文汉字": 2796,
+      "正文SHA256": "97cce927fd329cf3619633ef6ec78824830a8cc8ecd1efc246d438d8dbedaefe"
+    },
+    {
+      "领域": "chemistry",
+      "类型": "旧文深化",
+      "路径": "content/chemistry/reactions/equilibrium-constant-is-not-a-rate.mdx",
+      "标题": "平衡常数不是速率",
+      "原正文汉字": 2751,
+      "现正文汉字": 2621,
+      "正文SHA256": "74e28d697d552fe71cf520b23e4062527b17fc5d934fbf0619c95f3a46eaa302"
+    },
+    {
+      "领域": "chemistry",
+      "类型": "旧文深化",
+      "路径": "content/chemistry/concepts/electronegativity.mdx",
+      "标题": "电负性",
+      "原正文汉字": 2436,
+      "现正文汉字": 2694,
+      "正文SHA256": "a2faeed399d42cea1492f95d1b5a93f721dc8f76555a6caec4cc54180bd9b8c8"
+    },
+    {
+      "领域": "chemistry",
+      "类型": "旧文深化",
+      "路径": "content/chemistry/concepts/hydrogen-bond.mdx",
+      "标题": "氢键",
+      "原正文汉字": 2578,
+      "现正文汉字": 2820,
+      "正文SHA256": "c84f086763486eeed516e220874a91e7699d4ff538082c5227902b74688da6c5"
+    },
+    {
+      "领域": "chemistry",
+      "类型": "旧文深化",
+      "路径": "content/chemistry/concepts/hydrophobic-effect.mdx",
+      "标题": "疏水效应",
+      "原正文汉字": 2582,
+      "现正文汉字": 2926,
+      "正文SHA256": "f000f7d64aa58a4d78a558c8eee74046e20fe4e4ba21d001dcc32571877a9308"
+    },
+    {
+      "领域": "chemistry",
+      "类型": "旧文深化",
+      "路径": "content/chemistry/concepts/isotope-is-the-same-element.mdx",
+      "标题": "同位素仍是同一种元素",
+      "原正文汉字": 2684,
+      "现正文汉字": 2871,
+      "正文SHA256": "8173aa0f89a5d379c518259cc58f70d7db56e9b95fc450357298578693d0daa5"
+    },
+    {
+      "领域": "chemistry",
+      "类型": "旧文深化",
+      "路径": "content/chemistry/concepts/buffer-systems.mdx",
+      "标题": "缓冲体系",
+      "原正文汉字": 3958,
+      "现正文汉字": 2456,
+      "正文SHA256": "b15ecd5c93c343246c8a08d5972b73e548a1a9fbf6729a57360cd7d73a4dc829"
+    },
+    {
+      "领域": "chemistry",
+      "类型": "旧文深化",
+      "路径": "content/chemistry/concepts/chemical-equilibrium.mdx",
+      "标题": "化学平衡",
+      "原正文汉字": 4117,
+      "现正文汉字": 2583,
+      "正文SHA256": "356f4a9809e942cf0f094e5b12c075f65391231d0063cd1b3d7b718a8a01f5f1"
+    },
+    {
+      "领域": "chemistry",
+      "类型": "旧文深化",
+      "路径": "content/chemistry/concepts/chemical-thermodynamics.mdx",
+      "标题": "化学热力学",
+      "原正文汉字": 4010,
+      "现正文汉字": 4649,
+      "正文SHA256": "f6faf9b39decec6422699e9897a550f24d67f2a66de8df8b0e7d48879d05d51c"
+    },
+    {
+      "领域": "chemistry",
+      "类型": "旧文深化",
+      "路径": "content/chemistry/concepts/analytical-titration.mdx",
+      "标题": "化学分析与滴定",
+      "原正文汉字": 3887,
+      "现正文汉字": 2482,
+      "正文SHA256": "8b81d809ed306548bd0036bb861496b1d51cb8dd733ddd207eb8ae527ae5445e"
+    },
+    {
+      "领域": "chemistry",
+      "类型": "旧文深化",
+      "路径": "content/chemistry/concepts/mass-spectrometry.mdx",
+      "标题": "质谱法",
+      "原正文汉字": 4124,
+      "现正文汉字": 2921,
+      "正文SHA256": "48c51991e3f42e4030a5294e6ffd2643dffc7d66a85a4ea91283448f5b9de6ab"
+    },
+    {
+      "领域": "chemistry",
+      "类型": "新增文章",
+      "路径": "content/chemistry/concepts/isotope-pattern-mass-spectrum-workshop.mdx",
+      "标题": "同位素峰簇：从峰高推回原子数",
+      "原正文汉字": 0,
+      "现正文汉字": 3887,
+      "正文SHA256": "b3523b3c1dbb65487229d0d40385e3a8b0d5e43601f1de0459f88176b86b7c06"
+    },
+    {
+      "领域": "universe-physics",
+      "类型": "旧文深化",
+      "路径": "content/universe-physics/knowledge-base/量子物理/quantum-measurement.md",
+      "标题": "量子测量问题",
+      "原正文汉字": 4376,
+      "现正文汉字": 4912,
+      "正文SHA256": "6755d5a726ab3d0405eaba7cdd6dabed7ce8b1ebb21bdb68e86dec03496d83f1"
+    },
+    {
+      "领域": "universe-physics",
+      "类型": "旧文深化",
+      "路径": "content/universe-physics/knowledge-base/量子物理/quantum-decoherence.md",
+      "标题": "量子退相干",
+      "原正文汉字": 3870,
+      "现正文汉字": 4380,
+      "正文SHA256": "f1208eb3ece442ae4b3ed73106a287699d208743f139f60dada5ce59c3c2e273"
+    },
+    {
+      "领域": "universe-physics",
+      "类型": "旧文深化",
+      "路径": "content/universe-physics/knowledge-base/量子物理/不确定性原理.md",
+      "标题": "不确定性原理",
+      "原正文汉字": 4211,
+      "现正文汉字": 4681,
+      "正文SHA256": "8ded08e7cde6ad5be4499580345c469f4c44cbacb5a7ea83b1fc024d74d2c2f5"
+    },
+    {
+      "领域": "universe-physics",
+      "类型": "旧文深化",
+      "路径": "content/universe-physics/knowledge-base/量子物理/量子纠缠.md",
+      "标题": "量子纠缠",
+      "原正文汉字": 4265,
+      "现正文汉字": 4765,
+      "正文SHA256": "cbf8270350361260b54c5b97f5be73185c5d773c963151cc0ada1d3e281afaf3"
+    },
+    {
+      "领域": "universe-physics",
+      "类型": "旧文深化",
+      "路径": "content/universe-physics/knowledge-base/经典物理/能量守恒.md",
+      "标题": "能量守恒",
+      "原正文汉字": 3810,
+      "现正文汉字": 4245,
+      "正文SHA256": "2577f9926a7f66dd8effe17f378f6d2479561f707d500d822cb512d0d67f053b"
+    },
+    {
+      "领域": "universe-physics",
+      "类型": "旧文深化",
+      "路径": "content/universe-physics/knowledge-base/热力学/熵与时间之箭.md",
+      "标题": "熵与时间之箭",
+      "原正文汉字": 4051,
+      "现正文汉字": 4537,
+      "正文SHA256": "a58d0e6c6edd9631b0ccef5bf68e82f5847b1ede9f8046fff12ec4b777648082"
+    },
+    {
+      "领域": "universe-physics",
+      "类型": "旧文深化",
+      "路径": "content/universe-physics/knowledge-base/经典物理/fluid-mechanics-bernoulli.md",
+      "标题": "流体力学与伯努利原理",
+      "原正文汉字": 3663,
+      "现正文汉字": 4127,
+      "正文SHA256": "859f1d29d073b37b28062100d4d700a3bc5982ee6e8a902f36694cd76a6990f0"
+    },
+    {
+      "领域": "universe-physics",
+      "类型": "旧文深化",
+      "路径": "content/universe-physics/knowledge-base/经典物理/角动量与守恒律.md",
+      "标题": "角动量与守恒律",
+      "原正文汉字": 3368,
+      "现正文汉字": 3812,
+      "正文SHA256": "ce443f8048142bea334f1ce1d74dfafa4089e7609d0e176ae233e15f10f1878c"
+    },
+    {
+      "领域": "universe-physics",
+      "类型": "旧文深化",
+      "路径": "content/universe-physics/knowledge-base/相对论/狭义相对论.md",
+      "标题": "狭义相对论",
+      "原正文汉字": 1655,
+      "现正文汉字": 2223,
+      "正文SHA256": "5a7a18e5444672908a8630ae7112cc3daa5defd913343f243ac43ee991c844c7"
+    },
+    {
+      "领域": "universe-physics",
+      "类型": "旧文深化",
+      "路径": "content/universe-physics/knowledge-base/相对论/等效原理.md",
+      "标题": "等效原理",
+      "原正文汉字": 1636,
+      "现正文汉字": 2213,
+      "正文SHA256": "80ed67c1f7912071d9aac213ed13d12dc2d5633aab6dc33e5f8a1264fea9f44d"
+    },
+    {
+      "领域": "universe-physics",
+      "类型": "旧文深化",
+      "路径": "content/universe-physics/knowledge-base/相对论/双生子佯谬.md",
+      "标题": "双生子佯谬",
+      "原正文汉字": 1777,
+      "现正文汉字": 2246,
+      "正文SHA256": "c9e9184baaa17f61aa357e3ff3a1270a01eedb0546422a7c5fa7379dd86aed1a"
+    },
+    {
+      "领域": "universe-physics",
+      "类型": "旧文深化",
+      "路径": "content/universe-physics/knowledge-base/相对论/引力红移与引力时间膨胀.md",
+      "标题": "引力红移与引力时间膨胀",
+      "原正文汉字": 1677,
+      "现正文汉字": 2225,
+      "正文SHA256": "92d391992f4baff04374f5875c0735dc16c5cf6d73d2d88687b26f1c51c96301"
+    },
+    {
+      "领域": "universe-physics",
+      "类型": "新增文章",
+      "路径": "content/universe-physics/knowledge-base/经典物理/resonance-frequency-diagnosis.md",
+      "标题": "共振峰诊断：同一振子为何有三种频率",
+      "原正文汉字": 0,
+      "现正文汉字": 3895,
+      "正文SHA256": "c08009f5bf3d8e142b4f787aed638397cbddcba21dc4302716dd36c40c40aff4"
+    },
+    {
+      "领域": "universe-physics",
+      "类型": "关联修正",
+      "路径": "content/universe-physics/knowledge-base/经典物理/simple-harmonic-motion.md",
+      "标题": "简谐振动与共振",
+      "原正文汉字": 3235,
+      "现正文汉字": 3307,
+      "正文SHA256": "7e07234b91cf76b33e0d03e76c4ef438369153332d11ac80c8d15e96eb7824a4"
+    },
+    {
+      "领域": "cosmology",
+      "类型": "旧文深化",
+      "路径": "content/cosmology/knowledge-base/多信使天文学/gw150914.md",
+      "标题": "GW150914：从一段啁啾推回两个黑洞",
+      "原正文汉字": 1451,
+      "现正文汉字": 2500,
+      "正文SHA256": "381a3c282cffdfbd6ee060e51fc2e2392e2f5e85bc83473b5d34c06f62c67d1b"
+    },
+    {
+      "领域": "cosmology",
+      "类型": "旧文深化",
+      "路径": "content/cosmology/knowledge-base/宇宙学基础/共动距离与宇宙学红移.md",
+      "标题": "共动距离与宇宙学红移",
+      "原正文汉字": 4755,
+      "现正文汉字": 4980,
+      "正文SHA256": "0c7f76c2385e01f7976b369da69e82031f7882e22f9f62755e2b55e5f6142f7b"
+    },
+    {
+      "领域": "cosmology",
+      "类型": "旧文深化",
+      "路径": "content/cosmology/knowledge-base/星系天文学/dark-matter-halo.md",
+      "标题": "暗物质晕与星系旋转曲线",
+      "原正文汉字": 5009,
+      "现正文汉字": 5607,
+      "正文SHA256": "651fbb797d3d3d94473166ef5d3e97806a2174e9bcfe3b8ce666fe97b37fa217"
+    },
+    {
+      "领域": "cosmology",
+      "类型": "旧文深化",
+      "路径": "content/cosmology/knowledge-base/宇宙学基础/暗能量与状态方程.md",
+      "标题": "暗能量与状态方程",
+      "原正文汉字": 4521,
+      "现正文汉字": 4993,
+      "正文SHA256": "e780693112ee597cac57ee31b2279920c5e21b6da4ec63970917f31a23eb6126"
+    },
+    {
+      "领域": "cosmology",
+      "类型": "旧文深化",
+      "路径": "content/cosmology/knowledge-base/系外行星/凌星法.md",
+      "标题": "凌星法",
+      "原正文汉字": 4992,
+      "现正文汉字": 5547,
+      "正文SHA256": "0aa56f35742690a4dd8dd67f2547cc7e492cc5cf018d6a422d3f98bf76f5c814"
+    },
+    {
+      "领域": "cosmology",
+      "类型": "旧文深化",
+      "路径": "content/cosmology/knowledge-base/宇宙学观测/标准烛光与Ia超新星测距.md",
+      "标题": "标准烛光与Ia型超新星测距",
+      "原正文汉字": 4765,
+      "现正文汉字": 5402,
+      "正文SHA256": "05e76652ee3e5d60d7ac2360c94d70f812ccb82ae33befc32cdddca778083a8f"
+    },
+    {
+      "领域": "cosmology",
+      "类型": "旧文深化",
+      "路径": "content/cosmology/knowledge-base/宇宙学基础/哈勃张力.md",
+      "标题": "哈勃张力",
+      "原正文汉字": 4285,
+      "现正文汉字": 4822,
+      "正文SHA256": "6f482f7ff653f2b4f0ce748aebd78fc90675a8f2eae5c0d6e6b9c596fc443ebf"
+    },
+    {
+      "领域": "cosmology",
+      "类型": "旧文深化",
+      "路径": "content/cosmology/knowledge-base/宇宙学观测/宇宙距离阶梯.md",
+      "标题": "宇宙距离阶梯",
+      "原正文汉字": 5067,
+      "现正文汉字": 5649,
+      "正文SHA256": "320d131f00d6b27fa3e39f4b1c3f5b09b38bfd982cc84f1bf4a97f1ae373ca09"
+    },
+    {
+      "领域": "cosmology",
+      "类型": "旧文深化",
+      "路径": "content/cosmology/knowledge-base/宇宙学观测/弱引力透镜与宇宙剪切.md",
+      "标题": "弱引力透镜与宇宙剪切",
+      "原正文汉字": 4704,
+      "现正文汉字": 5443,
+      "正文SHA256": "323563fb390446c1ccf4170134ad249ea82e5ee33ea6ff0c517f8d4c5f6db445"
+    },
+    {
+      "领域": "cosmology",
+      "类型": "旧文深化",
+      "路径": "content/cosmology/knowledge-base/宇宙微波背景.md",
+      "标题": "宇宙微波背景辐射",
+      "原正文汉字": 4605,
+      "现正文汉字": 5122,
+      "正文SHA256": "e5dbe81187d64b8ff72384ac0b354c6bc9dac9994d00793a332aa015c02754a5"
+    },
+    {
+      "领域": "cosmology",
+      "类型": "旧文深化",
+      "路径": "content/cosmology/knowledge-base/宇宙学观测/eisenstein-2005-bao.md",
+      "标题": "Eisenstein 2005：四万六千个亮红星系上的声学峰",
+      "原正文汉字": 2521,
+      "现正文汉字": 3090,
+      "正文SHA256": "213940ab98834766f8eba8d835076c7ffb28809feb18c21fc65dd5239676e73b"
+    },
+    {
+      "领域": "cosmology",
+      "类型": "旧文深化",
+      "路径": "content/cosmology/knowledge-base/致密天体/neutron-star-interior-eos.md",
+      "标题": "中子星内部与状态方程",
+      "原正文汉字": 5188,
+      "现正文汉字": 5646,
+      "正文SHA256": "d9d00a4b478975104663aa3f6b47740f920cd650d7972cab104b16a8378558f6"
+    },
+    {
+      "领域": "cosmology",
+      "类型": "新增文章",
+      "路径": "content/cosmology/knowledge-base/系外行星/transit-impostor-diagnosis.md",
+      "标题": "假行星排查：一条光变曲线的三种解释",
+      "原正文汉字": 0,
+      "现正文汉字": 3809,
+      "正文SHA256": "9e98e0cd37ba8cb0e826c130c0bf6ceabe33aa22a099b61aaf9dc20107faa19e"
+    },
+    {
+      "领域": "earth-science",
+      "类型": "旧文深化",
+      "路径": "content/earth-science/concepts/magnitude-is-not-intensity.mdx",
+      "标题": "震级不是烈度",
+      "原正文汉字": 2552,
+      "现正文汉字": 2307,
+      "正文SHA256": "03818771945be43cedc57496d526bf32ec40788b3ab42cb4b60bf012de5a99c8"
+    },
+    {
+      "领域": "earth-science",
+      "类型": "旧文深化",
+      "路径": "content/earth-science/concepts/milankovitch-is-not-a-season.mdx",
+      "标题": "米兰科维奇周期不是季节",
+      "原正文汉字": 2614,
+      "现正文汉字": 2279,
+      "正文SHA256": "fffeefdac1b9fc2c57b6388f65c7a1b79d2d27e3ca63eabbe0eeacf2671d87c1"
+    },
+    {
+      "领域": "earth-science",
+      "类型": "旧文深化",
+      "路径": "content/earth-science/processes/isostasy-is-a-float.mdx",
+      "标题": "地壳均衡是一种浮力平衡",
+      "原正文汉字": 2616,
+      "现正文汉字": 2259,
+      "正文SHA256": "2a225c6a88129e08f24104be848480d5407f1e06d704af8def92fefd0842c2b7"
+    },
+    {
+      "领域": "earth-science",
+      "类型": "旧文深化",
+      "路径": "content/earth-science/concepts/mineral-is-not-a-rock.mdx",
+      "标题": "矿物不是岩石",
+      "原正文汉字": 2685,
+      "现正文汉字": 2361,
+      "正文SHA256": "c68c0e034719735c0e60589266272b90e7ff128b401e50335f6f846db7d13b4d"
+    },
+    {
+      "领域": "earth-science",
+      "类型": "旧文深化",
+      "路径": "content/earth-science/climate-risks/climate-proxy-is-not-a-thermometer.mdx",
+      "标题": "气候代用指标不是温度计",
+      "原正文汉字": 2770,
+      "现正文汉字": 2441,
+      "正文SHA256": "c5f2e792bd6ddf100f65a3f4572717d87438a96f2ab0c2a3eedb2aafa653ef30"
+    },
+    {
+      "领域": "earth-science",
+      "类型": "旧文深化",
+      "路径": "content/earth-science/concepts/silicate-weathering-thermostat.mdx",
+      "标题": "硅酸盐风化恒温器",
+      "原正文汉字": 2880,
+      "现正文汉字": 2269,
+      "正文SHA256": "e4cde3d611d5cf1bd406267ad834fc84e71f9d7a53d516199415f742426cfaed"
+    },
+    {
+      "领域": "earth-science",
+      "类型": "旧文深化",
+      "路径": "content/earth-science/concepts/ice-albedo-feedback.mdx",
+      "标题": "冰-反照率反馈",
+      "原正文汉字": 2972,
+      "现正文汉字": 2362,
+      "正文SHA256": "1b0eb4ff3f4e80bf24e041e75a94df2da187e186d288bdf32525873743dfab3e"
+    },
+    {
+      "领域": "earth-science",
+      "类型": "旧文深化",
+      "路径": "content/earth-science/concepts/tidal-locking.mdx",
+      "标题": "潮汐锁定不是海岸潮差",
+      "原正文汉字": 2976,
+      "现正文汉字": 2351,
+      "正文SHA256": "655650a1fdf097aca90b05870da523a7bb132d126ab5c2f98b303e03d1232aa5"
+    },
+    {
+      "领域": "earth-science",
+      "类型": "旧文深化",
+      "路径": "content/earth-science/event-analyses/hunga-tonga-eruption-observation-2022.mdx",
+      "标题": "2022 年洪阿汤加喷发事件剖析",
+      "原正文汉字": 2515,
+      "现正文汉字": 3119,
+      "正文SHA256": "06d2f07e88a26642a895b5b113d4185736214a42aa822c2bae98d9ced16bc9c3"
+    },
+    {
+      "领域": "earth-science",
+      "类型": "旧文深化",
+      "路径": "content/earth-science/event-analyses/pakistan-flood-attribution-2022.mdx",
+      "标题": "2022 年巴基斯坦洪水归因剖析",
+      "原正文汉字": 2769,
+      "现正文汉字": 3397,
+      "正文SHA256": "df02ede3800cbbaeef2a9597acf9e16a7804b4b92767e35b2434752559b89234"
+    },
+    {
+      "领域": "earth-science",
+      "类型": "旧文深化",
+      "路径": "content/earth-science/processes/watershed-hydrology.mdx",
+      "标题": "流域水文",
+      "原正文汉字": 4246,
+      "现正文汉字": 2541,
+      "正文SHA256": "00d24021f89378ccb3f8fbbac0b001a28dfdddf2de53cff33218419cac455f56"
+    },
+    {
+      "领域": "earth-science",
+      "类型": "旧文深化",
+      "路径": "content/earth-science/processes/groundwater-aquifers.mdx",
+      "标题": "地下水与含水层",
+      "原正文汉字": 4369,
+      "现正文汉字": 2436,
+      "正文SHA256": "d5cc4134c7ab31c1be97f1471b2208354276ba0ded8b505d76311354e2c05590"
+    },
+    {
+      "领域": "earth-science",
+      "类型": "新增文章",
+      "路径": "content/earth-science/processes/water-budget-forensics.mdx",
+      "标题": "流域失踪水调查：从一个不闭合的账本找原因",
+      "原正文汉字": 0,
+      "现正文汉字": 3849,
+      "正文SHA256": "a58da808f2f7fef5a64e10404bf11e22717be70e764d28a6faf9281db0157a7d"
+    },
+    {
+      "领域": "life-science",
+      "类型": "旧文深化",
+      "路径": "content/life-science/knowledge-base/morgan-1910-white-eye.mdx",
+      "标题": "摩尔根1910：白眼怎样跟随性别传递",
+      "原正文汉字": 1157,
+      "现正文汉字": 2205,
+      "正文SHA256": "9ec4869220947068fe97fc83c1c18a5d150d817e3ac6ad764bb63b57eb4703e2"
+    },
+    {
+      "领域": "life-science",
+      "类型": "旧文深化",
+      "路径": "content/life-science/knowledge-base/分子生物学/crick-1958-protein-synthesis.mdx",
+      "标题": "克里克1958：把物质、能量与序列信息分开",
+      "原正文汉字": 1305,
+      "现正文汉字": 2513,
+      "正文SHA256": "a24acb32cca430eaf9bb8883716150dddbb56f7baa94020e85bd64b986062be7"
+    },
+    {
+      "领域": "life-science",
+      "类型": "旧文深化",
+      "路径": "content/life-science/knowledge-base/分子生物学/jacob-monod-1961.mdx",
+      "标题": "雅各布与莫诺1961：从顺反作用推到调控开关",
+      "原正文汉字": 1779,
+      "现正文汉字": 2698,
+      "正文SHA256": "3d66b74e625bdb5a9b724e4b4c5184cec2af8d738d1bb96dc391bd004d9f1510"
+    },
+    {
+      "领域": "life-science",
+      "类型": "旧文深化",
+      "路径": "content/life-science/knowledge-base/founder-effect.mdx",
+      "标题": "奠基者效应",
+      "原正文汉字": 2714,
+      "现正文汉字": 2282,
+      "正文SHA256": "b14cb9ef439bdca08f07400c24385af9bfccac9797abd25411f370755774e554"
+    },
+    {
+      "领域": "life-science",
+      "类型": "旧文深化",
+      "路径": "content/life-science/knowledge-base/kin-selection.mdx",
+      "标题": "亲属选择",
+      "原正文汉字": 2773,
+      "现正文汉字": 2513,
+      "正文SHA256": "e1789dddab1dc6228933553d6399ce7bcdd3bebacda8aeeae363fb7e64fe5516"
+    },
+    {
+      "领域": "life-science",
+      "类型": "旧文深化",
+      "路径": "content/life-science/knowledge-base/进化机制/自然选择.md",
+      "标题": "自然选择：从差异繁殖到可以计算的预测",
+      "原正文汉字": 3811,
+      "现正文汉字": 2618,
+      "正文SHA256": "8dc9b95078717f4b6992a57d1f417b3923cf9a90eebf6bda90966fc5bed6ddce"
+    },
+    {
+      "领域": "life-science",
+      "类型": "旧文深化",
+      "路径": "content/life-science/knowledge-base/进化机制/遗传漂变.md",
+      "标题": "遗传漂变：从随机复制到固定概率",
+      "原正文汉字": 3988,
+      "现正文汉字": 2508,
+      "正文SHA256": "503849360efe7b18bf2564e1d5211813c2483a7445d428080bb71c3ca8853641"
+    },
+    {
+      "领域": "life-science",
+      "类型": "旧文深化",
+      "路径": "content/life-science/knowledge-base/分子生物学/酶与生物催化.md",
+      "标题": "酶与生物催化：速率、平衡与饱和怎样分开",
+      "原正文汉字": 3855,
+      "现正文汉字": 2222,
+      "正文SHA256": "ec907d96e0295202e5bae1bdad14640f06e92269de2789e48b8084dd159c390b"
+    },
+    {
+      "领域": "life-science",
+      "类型": "旧文深化",
+      "路径": "content/life-science/knowledge-base/分子生物学/蛋白质折叠.md",
+      "标题": "蛋白质折叠：结构、稳定性与到达时间是三道题",
+      "原正文汉字": 3895,
+      "现正文汉字": 2407,
+      "正文SHA256": "fad759f87245aa1989c48f5ffa9fd37ac595f1fc457914c714613539b4dc841c"
+    },
+    {
+      "领域": "life-science",
+      "类型": "旧文深化",
+      "路径": "content/life-science/knowledge-base/分子生物学/表观遗传.md",
+      "标题": "表观遗传：细胞记忆与跨代遗传如何分辨",
+      "原正文汉字": 3819,
+      "现正文汉字": 2648,
+      "正文SHA256": "d1796b296ce7fc723fd57e077a66f44ee54e5aa00f72de913d6a7a37fccb8f82"
+    },
+    {
+      "领域": "life-science",
+      "类型": "旧文深化",
+      "路径": "content/life-science/knowledge-base/分子生物学/photosynthesis.md",
+      "标题": "光合作用：把电子、碳和能量三本账对齐",
+      "原正文汉字": 3869,
+      "现正文汉字": 2668,
+      "正文SHA256": "4e0cfa261c6d8a951c7620bdd679285f290c96b65ce7386dddd1b4736053f484"
+    },
+    {
+      "领域": "life-science",
+      "类型": "旧文深化",
+      "路径": "content/life-science/knowledge-base/生态学/食物网.md",
+      "标题": "食物网：谁吃谁之外，还要问流量与反馈",
+      "原正文汉字": 4268,
+      "现正文汉字": 2644,
+      "正文SHA256": "1dab782cf0df3acbbc5ca945d3413136678528ed8c75fbc2f84acec62de863c1"
+    },
+    {
+      "领域": "life-science",
+      "类型": "新增文章",
+      "路径": "content/life-science/knowledge-base/selection-drift-trajectory-diagnosis.mdx",
+      "标题": "上升的等位基因，是选择还是漂变？",
+      "原正文汉字": 0,
+      "现正文汉字": 3909,
+      "正文SHA256": "ee91f980b145a00d35e8696cfdeab68daa170b2968e414d9d45fb0cde71dbd06"
+    },
+    {
+      "领域": "life-science",
+      "类型": "关联修正",
+      "路径": "content/life-science/dialogues/mendel-morgan.mdx",
+      "标题": "孟德尔 vs 摩尔根：遗传的机制",
+      "原正文汉字": 4124,
+      "现正文汉字": 4193,
+      "正文SHA256": "c4af86d3dce4a2919df022cd38d2dd8ecfd023c3a8cfd48d8e28e39f482874cd"
+    },
+    {
+      "领域": "engineering",
+      "类型": "旧文深化",
+      "路径": "content/engineering/foundations/factor-of-safety-is-a-margin.mdx",
+      "标题": "安全系数：比值、失效模式与概率不能混在一起",
+      "原正文汉字": 2734,
+      "现正文汉字": 2327,
+      "正文SHA256": "7897cb9edaacd55d8db914bd629328766c65c0359728d6c170ecfb4db9d007e6"
+    },
+    {
+      "领域": "engineering",
+      "类型": "旧文深化",
+      "路径": "content/engineering/machines/feedback-is-a-correction.mdx",
+      "标题": "反馈：修正方向正确，为何还会越调越晃",
+      "原正文汉字": 2633,
+      "现正文汉字": 2351,
+      "正文SHA256": "1c662f4ac03d2d7d4f60ab214ab5f582c154eb88ce4a8b6bbf27a75c10145c11"
+    },
+    {
+      "领域": "engineering",
+      "类型": "旧文深化",
+      "路径": "content/engineering/civil/redundancy-is-an-alternate-path.mdx",
+      "标题": "冗余：另一条路存在，还必须接得住载荷",
+      "原正文汉字": 2481,
+      "现正文汉字": 2400,
+      "正文SHA256": "5d7b9f089c732038833a3dab217c61ef18ed75be9fb7c181df946c0a6b751cb3"
+    },
+    {
+      "领域": "engineering",
+      "类型": "旧文深化",
+      "路径": "content/engineering/frontiers/common-mode-failure.mdx",
+      "标题": "共因失效：为什么两份备用不能直接平方",
+      "原正文汉字": 2649,
+      "现正文汉字": 2644,
+      "正文SHA256": "aeab9753d391c6e0bba56a5b80570ed050f2ec17e6784f4c382dabafea522abf"
+    },
+    {
+      "领域": "engineering",
+      "类型": "旧文深化",
+      "路径": "content/engineering/materials/fatigue-is-repeated-stress.mdx",
+      "标题": "疲劳：低于静强度，为什么还要数循环",
+      "原正文汉字": 2533,
+      "现正文汉字": 2390,
+      "正文SHA256": "f2e977135f88cf3361b105274f1f6ee18ec18190066559de3dcb74c49420885c"
+    },
+    {
+      "领域": "engineering",
+      "类型": "旧文深化",
+      "路径": "content/engineering/foundations/measurement-and-tolerance.mdx",
+      "标题": "测量与公差：读数在带内，为什么仍不能直接放行",
+      "原正文汉字": 4204,
+      "现正文汉字": 2519,
+      "正文SHA256": "cd08da27c99f2c95e3a3d48b82b7eb04f124cf7061598a3163dcea0cc9ca42d2"
+    },
+    {
+      "领域": "engineering",
+      "类型": "旧文深化",
+      "路径": "content/engineering/machines/reliability-engineering.mdx",
+      "标题": "可靠性工程：平均多久坏，与任务能否成功是两道题",
+      "原正文汉字": 4120,
+      "现正文汉字": 2528,
+      "正文SHA256": "a1124cea24ec27c3cad28ae2488e27cd9782e4f85d99be454212a7ad140c1ebd"
+    },
+    {
+      "领域": "engineering",
+      "类型": "旧文深化",
+      "路径": "content/engineering/foundations/experimental-design-and-uncertainty.mdx",
+      "标题": "实验设计与不确定度：多测几次，究竟多了哪种证据",
+      "原正文汉字": 3875,
+      "现正文汉字": 2670,
+      "正文SHA256": "c7a9d733332bb88fce1f44f8c8a8f9bb6520194067088197b3e5bad5391e2336"
+    },
+    {
+      "领域": "engineering",
+      "类型": "旧文深化",
+      "路径": "content/engineering/energy/energy-storage.mdx",
+      "标题": "储能：功率、能量与往返效率怎样一起算",
+      "原正文汉字": 4213,
+      "现正文汉字": 2796,
+      "正文SHA256": "2f9f1ab0b394543b3d53b6ef9c41d95ef59c2831c574ad0b2cca4115b70a71f8"
+    },
+    {
+      "领域": "engineering",
+      "类型": "旧文深化",
+      "路径": "content/engineering/foundations/control-and-feedback.mdx",
+      "标题": "控制与反馈：从误差到稳定，再到性能取舍",
+      "原正文汉字": 4142,
+      "现正文汉字": 2419,
+      "正文SHA256": "45e97f6bd98aa7db3a16b49c0aa690d834a34c2240efcf37d1481b19a2a6f71f"
+    },
+    {
+      "领域": "engineering",
+      "类型": "旧文深化",
+      "路径": "content/engineering/foundations/materials-strength.mdx",
+      "标题": "材料强度：承载、变形与裂纹要分开判断",
+      "原正文汉字": 4461,
+      "现正文汉字": 2678,
+      "正文SHA256": "6e94c14da461763424e98e8f3118085e152e2ec3859a8c6667ea7c30b563e9c1"
+    },
+    {
+      "领域": "engineering",
+      "类型": "旧文深化",
+      "路径": "content/engineering/machines/industrial-engineering-and-quality.mdx",
+      "标题": "工业工程与质量：稳定、合格与改进怎样分开",
+      "原正文汉字": 4163,
+      "现正文汉字": 2739,
+      "正文SHA256": "451ba775944b4e5a8a78c3e16cd0cd495e6355322ae42a9b9d353f06fe2d7b26"
+    },
+    {
+      "领域": "engineering",
+      "类型": "新增文章",
+      "路径": "content/engineering/foundations/pump-acceptance-forensics.mdx",
+      "标题": "泵的验收台：少用电15%，为什么还不能宣布更高效",
+      "原正文汉字": 0,
+      "现正文汉字": 3935,
+      "正文SHA256": "267f3dc1c814efbae14dae8e7ffa5d10f223d7659f432d07f31a053793038d0a"
+    },
+    {
+      "领域": "computer-science",
+      "类型": "旧文深化",
+      "路径": "content/computer-science/algorithms/amortized-versus-average.mdx",
+      "标题": "摊还不是平均情况",
+      "原正文汉字": 3152,
+      "现正文汉字": 2414,
+      "正文SHA256": "399bb39b4fe46ce3c85a6240725eaec061f5e7311eeca398b55e5ed7e9e1fafa"
+    },
+    {
+      "领域": "computer-science",
+      "类型": "旧文深化",
+      "路径": "content/computer-science/concepts/deadlock-conditions.mdx",
+      "标题": "死锁不是饥饿，也不是活锁",
+      "原正文汉字": 3109,
+      "现正文汉字": 2648,
+      "正文SHA256": "0c52c07e19198a671821e624e6a2693ad7b5ab8faa6435201b34ee42c9441bab"
+    },
+    {
+      "领域": "computer-science",
+      "类型": "旧文深化",
+      "路径": "content/computer-science/concepts/priority-inversion.mdx",
+      "标题": "优先级反转不是死锁",
+      "原正文汉字": 3067,
+      "现正文汉字": 2585,
+      "正文SHA256": "08eeac73e5d7cc7a0d5cba4d893137ca29636ea1df6e6dfb2e1946079349d0fd"
+    },
+    {
+      "领域": "computer-science",
+      "类型": "旧文深化",
+      "路径": "content/computer-science/concepts/semaphore-versus-mutex.mdx",
+      "标题": "信号量不是互斥锁",
+      "原正文汉字": 3006,
+      "现正文汉字": 2518,
+      "正文SHA256": "087ef2a89e33f99dbe14adc9b0bb20b778593cc3577a0caf07f36bf544eea85a"
+    },
+    {
+      "领域": "computer-science",
+      "类型": "旧文深化",
+      "路径": "content/computer-science/concepts/false-sharing.mdx",
+      "标题": "伪共享不是数据竞争",
+      "原正文汉字": 3008,
+      "现正文汉字": 2702,
+      "正文SHA256": "444a1499b4ecf87d4e667cac8515ba19a34756116a1498aba3633484f61b84c1"
+    },
+    {
+      "领域": "computer-science",
+      "类型": "旧文深化",
+      "路径": "content/computer-science/concepts/virtual-address-translation.mdx",
+      "标题": "虚拟地址翻译不是交换空间",
+      "原正文汉字": 3112,
+      "现正文汉字": 2626,
+      "正文SHA256": "ca03ed7abc386beac3c4dc871d22d21fd7c9c52a0fbb3eaa98d78d4047319969"
+    },
+    {
+      "领域": "computer-science",
+      "类型": "旧文深化",
+      "路径": "content/computer-science/concepts/consistency-vocabulary.mdx",
+      "标题": "事务一致性不是副本一致性",
+      "原正文汉字": 3159,
+      "现正文汉字": 2622,
+      "正文SHA256": "96c26576411d346fe9d15b1dac7d2d9b6aea1dfbe1af7c0015dc7fac12a29c64"
+    },
+    {
+      "领域": "computer-science",
+      "类型": "旧文深化",
+      "路径": "content/computer-science/concepts/quorum-intersection.mdx",
+      "标题": "法定人数相交不是线性一致",
+      "原正文汉字": 3175,
+      "现正文汉字": 2450,
+      "正文SHA256": "c63fa8d651488fa3718c44d3e8204d48cce1c5a618581610b766d898004a953a"
+    },
+    {
+      "领域": "computer-science",
+      "类型": "旧文深化",
+      "路径": "content/computer-science/concepts/two-phase-locking.mdx",
+      "标题": "两阶段锁不是两阶段提交",
+      "原正文汉字": 3155,
+      "现正文汉字": 2652,
+      "正文SHA256": "3c6ad2145c7611ca43ca67a9972cecf624f14ef78b5a33370123c44ae000a5ad"
+    },
+    {
+      "领域": "computer-science",
+      "类型": "旧文深化",
+      "路径": "content/computer-science/concepts/isolation-anomalies.mdx",
+      "标题": "隔离异常不是同一个旋钮",
+      "原正文汉字": 2790,
+      "现正文汉字": 2591,
+      "正文SHA256": "1ef10809ff6a3755107037f829446b28b46f3418c22c9d535019743d041a5911"
+    },
+    {
+      "领域": "computer-science",
+      "类型": "旧文深化",
+      "路径": "content/computer-science/concepts/delivery-semantics.mdx",
+      "标题": "传递语义不是业务上的恰好一次",
+      "原正文汉字": 3054,
+      "现正文汉字": 2780,
+      "正文SHA256": "f0b827e9eaddd3e8aa0f9ad2f5f5912724453dd340f3459ec5d18e351baba4cb"
+    },
+    {
+      "领域": "computer-science",
+      "类型": "旧文深化",
+      "路径": "content/computer-science/concepts/write-ahead-log.mdx",
+      "标题": "预写日志不是把数据页写两遍",
+      "原正文汉字": 3164,
+      "现正文汉字": 2695,
+      "正文SHA256": "6175a199fec753ba4d6d22783a346ddd5eb27992bb0ca8270e2fca1747e2cf35"
+    },
+    {
+      "领域": "computer-science",
+      "类型": "新增文章",
+      "路径": "content/computer-science/concepts/distributed-history-counterexample-workshop.mdx",
+      "标题": "执行历史工作坊：把三句系统承诺放上时间线",
+      "原正文汉字": 0,
+      "现正文汉字": 3946,
+      "正文SHA256": "4b0ae53e657c84bbeeede974c7fc35b2ba55704191c73d61811a508a09e3ec92"
+    },
+    {
+      "领域": "medicine",
+      "类型": "旧文深化",
+      "路径": "content/medicine/concepts/action-potential.mdx",
+      "标题": "动作电位",
+      "原正文汉字": 2958,
+      "现正文汉字": 2766,
+      "正文SHA256": "74c8628df502a57b45c1dee33f0e0694b2f8500a3328089d7e07b538b9db906a"
+    },
+    {
+      "领域": "medicine",
+      "类型": "旧文深化",
+      "路径": "content/medicine/concepts/haldane-effect.mdx",
+      "标题": "霍尔丹效应",
+      "原正文汉字": 2919,
+      "现正文汉字": 2567,
+      "正文SHA256": "f90fa9b16bca5102d6bcd934061ad6de01e4a8e20002966aad737405a4168287"
+    },
+    {
+      "领域": "medicine",
+      "类型": "旧文深化",
+      "路径": "content/medicine/concepts/confounding.mdx",
+      "标题": "混杂",
+      "原正文汉字": 2984,
+      "现正文汉字": 2539,
+      "正文SHA256": "4524b16f94032aefc9f02b1a85d9e90e16f5ad39389ee01389c53c626a5b05e4"
+    },
+    {
+      "领域": "medicine",
+      "类型": "旧文深化",
+      "路径": "content/medicine/concepts/incidence-and-prevalence.mdx",
+      "标题": "发病率与患病率",
+      "原正文汉字": 2988,
+      "现正文汉字": 2613,
+      "正文SHA256": "d51c68622d059ce2adb8997e39fb924a3442fb9039bc7aef1ec39bbe4ef79440"
+    },
+    {
+      "领域": "medicine",
+      "类型": "旧文深化",
+      "路径": "content/medicine/concepts/herd-immunity-threshold.mdx",
+      "标题": "群体免疫阈值",
+      "原正文汉字": 2995,
+      "现正文汉字": 2488,
+      "正文SHA256": "13d8553a035c549a0cccebc1391f2a209412ecde4651e41b0360b2baedabc284"
+    },
+    {
+      "领域": "medicine",
+      "类型": "旧文深化",
+      "路径": "content/medicine/concepts/sensitivity-and-specificity.mdx",
+      "标题": "敏感性与特异性",
+      "原正文汉字": 2974,
+      "现正文汉字": 2207,
+      "正文SHA256": "0c914e3f1c6516dc704b03d1187a6232f89157a76356883771fa024779914b0e"
+    },
+    {
+      "领域": "medicine",
+      "类型": "旧文深化",
+      "路径": "content/medicine/concepts/likelihood-ratio.mdx",
+      "标题": "似然比",
+      "原正文汉字": 2894,
+      "现正文汉字": 2264,
+      "正文SHA256": "f26f090abf59537b3a9ccdd06e3a687d76ef6e2f691d31c26c10aafca92ea464"
+    },
+    {
+      "领域": "medicine",
+      "类型": "旧文深化",
+      "路径": "content/medicine/concepts/differential-diagnosis-is-a-list.mdx",
+      "标题": "鉴别诊断是一张清单",
+      "原正文汉字": 2832,
+      "现正文汉字": 2670,
+      "正文SHA256": "3a500f2afbe5524137eaa5d464dd86e982e6a2c551756aaf3c8e3aaef26f0eec"
+    },
+    {
+      "领域": "medicine",
+      "类型": "旧文深化",
+      "路径": "content/medicine/concepts/incubation-is-not-latency.mdx",
+      "标题": "潜伏期不是窗口期",
+      "原正文汉字": 2901,
+      "现正文汉字": 2678,
+      "正文SHA256": "05b2dc5b5d39fe30d700363927a449434b86afdf928b6d7d478e404176858cc5"
+    },
+    {
+      "领域": "medicine",
+      "类型": "旧文深化",
+      "路径": "content/medicine/public-health/contact-tracing-is-a-case-tool.mdx",
+      "标题": "接触者追踪是病例工具",
+      "原正文汉字": 2771,
+      "现正文汉字": 2779,
+      "正文SHA256": "d16f65171b2c9719871676637e942b572c08eed8813b13082855973821cc8356"
+    },
+    {
+      "领域": "medicine",
+      "类型": "旧文深化",
+      "路径": "content/medicine/public-health/triage-is-a-sorting-rule.mdx",
+      "标题": "分诊是一条排序规则",
+      "原正文汉字": 2773,
+      "现正文汉字": 2602,
+      "正文SHA256": "1667807fc39b2897fd4ba107c0c92211e6c629f90f680ff8a6b4b869ef29302a"
+    },
+    {
+      "领域": "medicine",
+      "类型": "旧文深化",
+      "路径": "content/medicine/trial-analyses/cast-arrhythmia-suppression-trial.mdx",
+      "标题": "CAST 室性早搏抑制试验",
+      "原正文汉字": 3442,
+      "现正文汉字": 4460,
+      "正文SHA256": "63afb40bdbcc7031a56e361b33992c45705ba93ced0630d66bfbe7bfbc548b77"
+    },
+    {
+      "领域": "medicine",
+      "类型": "新增文章",
+      "路径": "content/medicine/concepts/screening-survival-evidence-workshop.mdx",
+      "标题": "筛查证据工作坊：活得更久，还是计时更早",
+      "原正文汉字": 0,
+      "现正文汉字": 3977,
+      "正文SHA256": "751345d8b0c3da4c8bf13296c1458231e24511d1ba547596e436fc80f2242d90"
+    },
+    {
+      "领域": "psychology",
+      "类型": "旧文深化",
+      "路径": "content/psychology/phenomena/habituation-is-not-fatigue.mdx",
+      "标题": "习惯化不是肌肉疲劳",
+      "原正文汉字": 2377,
+      "现正文汉字": 3068,
+      "正文SHA256": "e50dcf10c4697f90fb860d0587f7052132ea51fa3fa7894a403d3c9c0c9d6ecb"
+    },
+    {
+      "领域": "psychology",
+      "类型": "旧文深化",
+      "路径": "content/psychology/phenomena/regression-to-the-mean.mdx",
+      "标题": "回归均值",
+      "原正文汉字": 2916,
+      "现正文汉字": 2261,
+      "正文SHA256": "81f6bc87be94e0125ff9b5966e6f7a921d9ffb98005257e6bbee16d052076ae4"
+    },
+    {
+      "领域": "psychology",
+      "类型": "旧文深化",
+      "路径": "content/psychology/phenomena/state-dependent-memory.mdx",
+      "标题": "状态依赖记忆与场景依赖记忆",
+      "原正文汉字": 2864,
+      "现正文汉字": 2344,
+      "正文SHA256": "abd3fdb8bf6badfff09b9aeb409825b1d0d8515bce97ae73373ae75d23fd070d"
+    },
+    {
+      "领域": "psychology",
+      "类型": "旧文深化",
+      "路径": "content/psychology/methods/demand-characteristics.mdx",
+      "标题": "要求特征",
+      "原正文汉字": 2834,
+      "现正文汉字": 2312,
+      "正文SHA256": "1f8cfb49a41d47d607d58d33970782ec10c745fa12325e976da9c379baa0e2cb"
+    },
+    {
+      "领域": "psychology",
+      "类型": "旧文深化",
+      "路径": "content/psychology/experiments/sherif-1935-autokinetic.mdx",
+      "标题": "谢里夫 1935：光点没有动，标准却会留下来",
+      "原正文汉字": 1726,
+      "现正文汉字": 2331,
+      "正文SHA256": "b120a73128cbe0236b31917bb3427f7847f9a9190a3e75f9596eebb11047155c"
+    },
+    {
+      "领域": "psychology",
+      "类型": "旧文深化",
+      "路径": "content/psychology/experiments/tajfel-1971-minimal-group.mdx",
+      "标题": "泰弗尔 1971：最小群体偏的是差距，不是共同利益",
+      "原正文汉字": 1744,
+      "现正文汉字": 2256,
+      "正文SHA256": "0f2d6c49695bafd309b91977d6cf4e9e059168a52fcf5d3ecc5a7c64540e6af2"
+    },
+    {
+      "领域": "psychology",
+      "类型": "旧文深化",
+      "路径": "content/psychology/experiments/schachter-singer-1962.mdx",
+      "标题": "沙赫特与辛格 1962：同一份唤起没有自动变成两种情绪",
+      "原正文汉字": 1914,
+      "现正文汉字": 2368,
+      "正文SHA256": "36b04e30c0ba000d8912c0289e2d9ca5bff6421f97696ce5ec44ccbd546dd5eb"
+    },
+    {
+      "领域": "psychology",
+      "类型": "旧文深化",
+      "路径": "content/psychology/methods/psychophysics-and-signal-detection.mdx",
+      "标题": "心理物理学与信号检测论",
+      "原正文汉字": 3968,
+      "现正文汉字": 2416,
+      "正文SHA256": "31b182a55d3ba56cd5272993186d595e827db6ec51f3ad1a16929df19a8523c7"
+    },
+    {
+      "领域": "psychology",
+      "类型": "旧文深化",
+      "路径": "content/psychology/knowledge-base/psychometrics-reliability-validity.mdx",
+      "标题": "心理测量学：信度、效度与如何相信一个测验",
+      "原正文汉字": 4094,
+      "现正文汉字": 5123,
+      "正文SHA256": "086c58dc3e5521cdff0bd2df2f9653d7a170c6a49c1a5dfccb4656f7691a1165"
+    },
+    {
+      "领域": "psychology",
+      "类型": "旧文深化",
+      "路径": "content/psychology/methods/weird-samples-and-generalizability.mdx",
+      "标题": "WEIRD 样本与可推广性",
+      "原正文汉字": 3889,
+      "现正文汉字": 2844,
+      "正文SHA256": "26d8a6b051985451ee07fdd4aef4b6a3727e5cd8cdad527ce1508cfa8bae0958"
+    },
+    {
+      "领域": "psychology",
+      "类型": "新增文章",
+      "路径": "content/psychology/methods/reaction-time-evidence-workshop.mdx",
+      "标题": "反应时证据工作坊：快了五十毫秒，究竟变了什么",
+      "原正文汉字": 0,
+      "现正文汉字": 3805,
+      "正文SHA256": "bb4139047309bc065ea79091cd36a75ff18773698921ddec2c7cd7dce4b04414"
+    },
+    {
+      "领域": "economics",
+      "类型": "旧文深化",
+      "路径": "content/economics/concepts/adverse-selection.mdx",
+      "标题": "逆向选择",
+      "原正文汉字": 2995,
+      "现正文汉字": 2501,
+      "正文SHA256": "9528b6b6db366d8a4e8351732e4be9beb521ead171f94a0d5d3bff8dff3b593c"
+    },
+    {
+      "领域": "economics",
+      "类型": "旧文深化",
+      "路径": "content/economics/concepts/bank-run.mdx",
+      "标题": "银行挤兑",
+      "原正文汉字": 2925,
+      "现正文汉字": 2583,
+      "正文SHA256": "ff3393ab346b11497fdcecd5c5629382849d88ee294c46ec3a56bc9db576ede9"
+    },
+    {
+      "领域": "economics",
+      "类型": "旧文深化",
+      "路径": "content/economics/concepts/fisher-equation.mdx",
+      "标题": "费雪方程",
+      "原正文汉字": 2981,
+      "现正文汉字": 2350,
+      "正文SHA256": "03cfac8bed232a9abdf0677a05f7f11965e7e1468404a77414f61d6597ad5cee"
+    },
+    {
+      "领域": "economics",
+      "类型": "旧文深化",
+      "路径": "content/economics/concepts/crowding-out.mdx",
+      "标题": "挤出",
+      "原正文汉字": 2998,
+      "现正文汉字": 2437,
+      "正文SHA256": "07232000be62d95e4cfb176aa7451e766b5b8dae3a00f9254399c2b163295208"
+    },
+    {
+      "领域": "economics",
+      "类型": "旧文深化",
+      "路径": "content/economics/concepts/fiscal-multiplier.mdx",
+      "标题": "财政乘数",
+      "原正文汉字": 2983,
+      "现正文汉字": 2502,
+      "正文SHA256": "404e79b23f105518115d6da4f28acd3ff0efe25e5ef57ee3926f95c42b2ae8e4"
+    },
+    {
+      "领域": "economics",
+      "类型": "旧文深化",
+      "路径": "content/economics/concepts/liquidity-trap.mdx",
+      "标题": "流动性陷阱",
+      "原正文汉字": 3000,
+      "现正文汉字": 2316,
+      "正文SHA256": "00e5491d11bca8562a5ab408f6b6cca4d6454d4da2e6b540503ca57b99b0d0f2"
+    },
+    {
+      "领域": "economics",
+      "类型": "旧文深化",
+      "路径": "content/economics/concepts/elasticity.mdx",
+      "标题": "弹性",
+      "原正文汉字": 4190,
+      "现正文汉字": 2424,
+      "正文SHA256": "f8d0dcd9528a560a9759abcdce74cadde20d8e7fa6b83b283365afdca91fbbde"
+    },
+    {
+      "领域": "economics",
+      "类型": "旧文深化",
+      "路径": "content/economics/concepts/gdp.mdx",
+      "标题": "GDP（国内生产总值）",
+      "原正文汉字": 4341,
+      "现正文汉字": 2799,
+      "正文SHA256": "189050e9bce78b5ddcc51403fb0567afd102146439a6f0c8db4dd88059156108"
+    },
+    {
+      "领域": "economics",
+      "类型": "旧文深化",
+      "路径": "content/economics/concepts/coase-theorem.mdx",
+      "标题": "科斯定理",
+      "原正文汉字": 3827,
+      "现正文汉字": 2505,
+      "正文SHA256": "559eb1b619c4d67efea7bda0e99463e12ca71a921c399da1b708b401628432de"
+    },
+    {
+      "领域": "economics",
+      "类型": "旧文深化",
+      "路径": "content/economics/theories/comparative-advantage.mdx",
+      "标题": "比较优势理论",
+      "原正文汉字": 4795,
+      "现正文汉字": 2635,
+      "正文SHA256": "c1263eb02629d313ac448a7f1cbbf430e2c94ee3a237a7cd33cea91ad0bc83b0"
+    },
+    {
+      "领域": "economics",
+      "类型": "新增文章",
+      "路径": "content/economics/concepts/balance-sheet-money-workshop.mdx",
+      "标题": "双账本推演：贷款创造了什么",
+      "原正文汉字": 0,
+      "现正文汉字": 4262,
+      "正文SHA256": "3b04fe18600c79c9b227298ec95d1a60dae36720948adaa43795fce8e908a5d9"
+    },
+    {
+      "领域": "education",
+      "类型": "旧文深化",
+      "路径": "content/education/curriculum-and-teaching/wait-time-is-a-pause.mdx",
+      "标题": "等待时间是停顿",
+      "原正文汉字": 2518,
+      "现正文汉字": 2434,
+      "正文SHA256": "57bb5ed77b465132523cc5c52bdd4ca26d341352bf2df47677840e3012edc8c6"
+    },
+    {
+      "领域": "education",
+      "类型": "旧文深化",
+      "路径": "content/education/learning-foundations/teacher-expectation-is-not-a-measure.mdx",
+      "标题": "教师期望不是测量",
+      "原正文汉字": 2375,
+      "现正文汉字": 2558,
+      "正文SHA256": "db627836ee91bb7ab67e390d1d1a33a5e10fb6faaa06f6244a1382a13838ec67"
+    },
+    {
+      "领域": "education",
+      "类型": "旧文深化",
+      "路径": "content/education/assessment-and-equity/grading-on-a-curve-is-a-ranking.mdx",
+      "标题": "按曲线评分是排名",
+      "原正文汉字": 2950,
+      "现正文汉字": 2398,
+      "正文SHA256": "28710029a294ad65c6a11913cc10e91742a962e16f958ea53c81ac88f1a983ad"
+    },
+    {
+      "领域": "education",
+      "类型": "旧文深化",
+      "路径": "content/education/comparison-and-policy/summer-setback-is-not-one-number.mdx",
+      "标题": "夏季下滑不是一个数字",
+      "原正文汉字": 3020,
+      "现正文汉字": 2521,
+      "正文SHA256": "b4460f905017b478f44085d51e94de7c63a1d6e20d662e6e57464724b3fef66c"
+    },
+    {
+      "领域": "education",
+      "类型": "旧文深化",
+      "路径": "content/education/cognition-and-memory/memory-spacing-and-transfer.mdx",
+      "标题": "记忆、间隔与迁移",
+      "原正文汉字": 3873,
+      "现正文汉字": 2504,
+      "正文SHA256": "a803bcb004b7a2b27989b0c60b31aacfbfd8c877836d22c777b349d5e36a7bd8"
+    },
+    {
+      "领域": "education",
+      "类型": "旧文深化",
+      "路径": "content/education/frontier/covid-learning-loss-is-not-one-curve.md",
+      "标题": "疫情学习损失不是一条曲线",
+      "原正文汉字": 2216,
+      "现正文汉字": 2566,
+      "正文SHA256": "9584ef40beaf50c03403e66f3316c4e4a34df4a925f51c114f44b7111e7e056e"
+    },
+    {
+      "领域": "education",
+      "类型": "旧文深化",
+      "路径": "content/education/cognition-and-memory/working-memory-and-load.mdx",
+      "标题": "工作记忆与认知负荷",
+      "原正文汉字": 3852,
+      "现正文汉字": 2669,
+      "正文SHA256": "c20eaf4ffe99f4fed2d922fe58fd6f8b013d4600dc41c2f7401758898c1cdd5a"
+    },
+    {
+      "领域": "education",
+      "类型": "旧文深化",
+      "路径": "content/education/cognition-and-memory/worked-examples-and-self-explanation.mdx",
+      "标题": "样例与自我解释",
+      "原正文汉字": 3854,
+      "现正文汉字": 2557,
+      "正文SHA256": "d4e4f202972f88e7941f0ce01af3498024c8e389ebae2c290d32fc5367e374ba"
+    },
+    {
+      "领域": "education",
+      "类型": "旧文深化",
+      "路径": "content/education/cognition-and-memory/randomized-trials-in-education.mdx",
+      "标题": "教育里的随机对照",
+      "原正文汉字": 4077,
+      "现正文汉字": 2541,
+      "正文SHA256": "7324e393cf8c6d28564073c9d2e4a75c6bc9b005640571b00580cbdcdccde95c"
+    },
+    {
+      "领域": "education",
+      "类型": "旧文深化",
+      "路径": "content/education/cognition-and-memory/project-star-class-size.mdx",
+      "标题": "田纳西 STAR：班额被随机之后测到了什么",
+      "原正文汉字": 3864,
+      "现正文汉字": 2767,
+      "正文SHA256": "f09b6a693c63fed592ea528144647be8b9c63a7d2f8fb3c2e1c6ff9f7b8f5638"
+    },
+    {
+      "领域": "education",
+      "类型": "新增文章",
+      "路径": "content/education/cognition-and-memory/classroom-evidence-casebook.mdx",
+      "标题": "一堂课的证据案卷：答对之后还要看什么",
+      "原正文汉字": 0,
+      "现正文汉字": 4225,
+      "正文SHA256": "52b83e4767550d7b4664c5fa76e0e0a37d39d85c736bb0dce6b5465dac34765d"
+    },
+    {
+      "领域": "sociology",
+      "类型": "旧文深化",
+      "路径": "content/sociology/concepts/stigma-is-a-relation.mdx",
+      "标题": "污名是一种关系",
+      "原正文汉字": 2598,
+      "现正文汉字": 2487,
+      "正文SHA256": "4ccfb3ce5c1714bce3b92feeb297b0a1e0b6bda37c6f6909880b7aa509aabb2d"
+    },
+    {
+      "领域": "sociology",
+      "类型": "旧文深化",
+      "路径": "content/sociology/concepts/moral-panic-is-a-campaign.mdx",
+      "标题": "道德恐慌是一个社会过程",
+      "原正文汉字": 2609,
+      "现正文汉字": 2479,
+      "正文SHA256": "42ebe7a8e623215c90a96472637ae181985918cb62768afb2ffc4b72d316944c"
+    },
+    {
+      "领域": "sociology",
+      "类型": "旧文深化",
+      "路径": "content/sociology/methods/survey-is-not-the-population.mdx",
+      "标题": "调查不是总体",
+      "原正文汉字": 2666,
+      "现正文汉字": 2632,
+      "正文SHA256": "dd8a93d3d5085cd4db222996c2d4fa1b5070d6f38b1304d09be96e5cb316c1f3"
+    },
+    {
+      "领域": "sociology",
+      "类型": "旧文深化",
+      "路径": "content/sociology/institutions/profession-is-a-closure.mdx",
+      "标题": "专业职业与社会封闭",
+      "原正文汉字": 2771,
+      "现正文汉字": 2578,
+      "正文SHA256": "d097d0f237e01720a3919dc605b0732610b282ec09eda8ab31cef4b3035c3ed7"
+    },
+    {
+      "领域": "sociology",
+      "类型": "旧文深化",
+      "路径": "content/sociology/concepts/social-network-analysis.mdx",
+      "标题": "社会网络分析",
+      "原正文汉字": 3945,
+      "现正文汉字": 2672,
+      "正文SHA256": "3e7c0297761ce84f62cf9c7502dcf72b1bd7102d53266dc6c08b144672748cf7"
+    },
+    {
+      "领域": "sociology",
+      "类型": "旧文深化",
+      "路径": "content/sociology/concepts/social-capital.mdx",
+      "标题": "社会资本",
+      "原正文汉字": 4044,
+      "现正文汉字": 2809,
+      "正文SHA256": "df19745573bb3995769e8606fd2bda08cd26a952f3979a79bf3042be8852a9dc"
+    },
+    {
+      "领域": "sociology",
+      "类型": "旧文深化",
+      "路径": "content/sociology/concepts/emotions-and-emotional-labor.mdx",
+      "标题": "情感与情感劳动：被买下的那份笑容",
+      "原正文汉字": 3971,
+      "现正文汉字": 2929,
+      "正文SHA256": "8587d5a754470a76ef108125699e5c98d924eb6c4aa3db26c1dca8e043b1a485"
+    },
+    {
+      "领域": "sociology",
+      "类型": "旧文深化",
+      "路径": "content/sociology/methods/ethnography.mdx",
+      "标题": "民族志",
+      "原正文汉字": 3903,
+      "现正文汉字": 3061,
+      "正文SHA256": "7e166363b319cf7402f9a9c7df302da9117d01a69420c7ceee5f43e05fa52268"
+    },
+    {
+      "领域": "sociology",
+      "类型": "旧文深化",
+      "路径": "content/sociology/concepts/social-stratification.mdx",
+      "标题": "社会分层与流动",
+      "原正文汉字": 4030,
+      "现正文汉字": 2824,
+      "正文SHA256": "b888b8aa38eb65aabc16edcb068a87bed9bd1b05d4730dca04c9e10b95674e3b"
+    },
+    {
+      "领域": "sociology",
+      "类型": "旧文深化",
+      "路径": "content/sociology/methods/pager-criminal-record-audit.mdx",
+      "标题": "Pager 前科印记审计：案底怎样在入门岗位上被看见",
+      "原正文汉字": 3797,
+      "现正文汉字": 2865,
+      "正文SHA256": "2d20524013b917db61605236e2c2d49221457ae2445efb97cbe5fab04b78b24a"
+    },
+    {
+      "领域": "sociology",
+      "类型": "新增文章",
+      "路径": "content/sociology/methods/community-renewal-records-casebook.mdx",
+      "标题": "一项社区改造的三份记录",
+      "原正文汉字": 0,
+      "现正文汉字": 4113,
+      "正文SHA256": "e134462ed35c2b854ea8725972c0c80dc2a842efd2aa9e58edea1e8767adb161"
+    },
+    {
+      "领域": "philosophy",
+      "类型": "旧文深化",
+      "路径": "content/philosophy/experiments/wigner-1961-friend.mdx",
+      "标题": "维格纳的朋友",
+      "原正文汉字": 1714,
+      "现正文汉字": 2615,
+      "正文SHA256": "1bfd90d9deecc328b09ca71a43d2719942675b670633728dd4421fdbf27f719f"
+    },
+    {
+      "领域": "philosophy",
+      "类型": "旧文深化",
+      "路径": "content/philosophy/experiments/turing-1950-imitation-game.mdx",
+      "标题": "模仿游戏",
+      "原正文汉字": 1718,
+      "现正文汉字": 2688,
+      "正文SHA256": "23c3b8b573e8954cd7ca436a9d018ae52de41eb213a0910d2e2be277c25cd7fb"
+    },
+    {
+      "领域": "philosophy",
+      "类型": "旧文深化",
+      "路径": "content/philosophy/experiments/leibniz-1714-mill.mdx",
+      "标题": "磨坊论证",
+      "原正文汉字": 1867,
+      "现正文汉字": 2871,
+      "正文SHA256": "8075f8c546b9b97811548365a78a7cda7da96b0ca4f6c5d112cbf29d7995f4ad"
+    },
+    {
+      "领域": "philosophy",
+      "类型": "旧文深化",
+      "路径": "content/philosophy/experiments/singer-1972-famine-affluence.mdx",
+      "标题": "饥荒、富裕与道德",
+      "原正文汉字": 2328,
+      "现正文汉字": 2878,
+      "正文SHA256": "16678e7d69cb50354262f914bf52d6088e72f1fed37012d915076c91aa75a4ed"
+    },
+    {
+      "领域": "philosophy",
+      "类型": "旧文深化",
+      "路径": "content/philosophy/concepts/argument.mdx",
+      "标题": "论证",
+      "原正文汉字": 3975,
+      "现正文汉字": 2925,
+      "正文SHA256": "b40369aea08440b04cd744341a5ffe3d75df5172b8169e36fb91c57220d96d68"
+    },
+    {
+      "领域": "philosophy",
+      "类型": "旧文深化",
+      "路径": "content/philosophy/concepts/causation.mdx",
+      "标题": "因果性",
+      "原正文汉字": 3805,
+      "现正文汉字": 2850,
+      "正文SHA256": "422c1b07216926a7d4c251e9d9d415502a01eaad5e137ea7c4c45fea96142b7f"
+    },
+    {
+      "领域": "philosophy",
+      "类型": "旧文深化",
+      "路径": "content/philosophy/concepts/wu-wei.mdx",
+      "标题": "无为",
+      "原正文汉字": 3936,
+      "现正文汉字": 3063,
+      "正文SHA256": "cac159af18024ea77f1f88308946932ad97f1381b67730248fd03da21f224ddb"
+    },
+    {
+      "领域": "philosophy",
+      "类型": "旧文深化",
+      "路径": "content/philosophy/concepts/truth.mdx",
+      "标题": "真理",
+      "原正文汉字": 3806,
+      "现正文汉字": 3122,
+      "正文SHA256": "f40280d6caa047b07078fa43ae30143c3ec6b4f173fbaf280593d98589c58c2e"
+    },
+    {
+      "领域": "philosophy",
+      "类型": "旧文深化",
+      "路径": "content/philosophy/questions/what-is-knowledge.mdx",
+      "标题": "什么是知识？",
+      "原正文汉字": 3970,
+      "现正文汉字": 3150,
+      "正文SHA256": "8f6e6e714c02ea62d7ccc891e8cbdab0e7f0ba65015d9f446bd7c8e3fa0b8bda"
+    },
+    {
+      "领域": "philosophy",
+      "类型": "旧文深化",
+      "路径": "content/philosophy/frontier/free-will-neuroscience.md",
+      "标题": "自由意志与神经科学：Libet 实验之后",
+      "原正文汉字": 3046,
+      "现正文汉字": 3160,
+      "正文SHA256": "d3c1d16555c66646aaf0316d02e2e3de41a9605c2f143b52240d4fe6eccb00a9"
+    },
+    {
+      "领域": "philosophy",
+      "类型": "新增文章",
+      "路径": "content/philosophy/concepts/argument-revision-casebook.mdx",
+      "标题": "一封请愿书的论证修订",
+      "原正文汉字": 0,
+      "现正文汉字": 4230,
+      "正文SHA256": "a77cbcdd5febd01381aa18d26d8f2f82136686ab5fb95285676a37b901b55280"
+    },
+    {
+      "领域": "political-science",
+      "类型": "旧文深化",
+      "路径": "content/political-science/concepts/legitimacy-is-not-legality.mdx",
+      "标题": "正当性不是合法性",
+      "原正文汉字": 2829,
+      "现正文汉字": 2535,
+      "正文SHA256": "119b19baf3f4512de24d434fe4b233fc176fdfaf635c2986040cd7a727909df2"
+    },
+    {
+      "领域": "political-science",
+      "类型": "旧文深化",
+      "路径": "content/political-science/international-relations/alliance-is-a-treaty.mdx",
+      "标题": "同盟是一种安全承诺",
+      "原正文汉字": 2253,
+      "现正文汉字": 2651,
+      "正文SHA256": "f7cce4352ee04d3ea641d360b7050bde05c8b3e3e989390205cc423371a830be"
+    },
+    {
+      "领域": "political-science",
+      "类型": "旧文深化",
+      "路径": "content/political-science/methods/case-study-is-not-an-anecdote.mdx",
+      "标题": "个案研究不是轶事",
+      "原正文汉字": 2794,
+      "现正文汉字": 2810,
+      "正文SHA256": "b90f34d9e42dc3785732bea456426f6bb316d71cb437f280bc2e402e0a3823ab"
+    },
+    {
+      "领域": "political-science",
+      "类型": "旧文深化",
+      "路径": "content/political-science/methods/process-tracing.mdx",
+      "标题": "过程追踪与因果机制",
+      "原正文汉字": 4291,
+      "现正文汉字": 4943,
+      "正文SHA256": "28438d83e2d8ce2dfee5d714019267b29c2d23f46a22bc840cf7a3c8feb68d67"
+    },
+    {
+      "领域": "political-science",
+      "类型": "旧文深化",
+      "路径": "content/political-science/concepts/social-movements.mdx",
+      "标题": "社会运动与集体行动",
+      "原正文汉字": 3896,
+      "现正文汉字": 4759,
+      "正文SHA256": "84fe886720640f98932fd55d7a57f8b5073154e1524a8ff3d53b4765a7d1cc15"
+    },
+    {
+      "领域": "political-science",
+      "类型": "旧文深化",
+      "路径": "content/political-science/concepts/accountability.mdx",
+      "标题": "政治问责",
+      "原正文汉字": 4109,
+      "现正文汉字": 2667,
+      "正文SHA256": "6e777ce47ab9f97c669659561f5c9fafb1a4a3bec3efd52ff652dcf0eecde967"
+    },
+    {
+      "领域": "political-science",
+      "类型": "旧文深化",
+      "路径": "content/political-science/concepts/political-representation.mdx",
+      "标题": "政治代表",
+      "原正文汉字": 4434,
+      "现正文汉字": 2769,
+      "正文SHA256": "5efbb6307945266de0cdb8b86d778961502aaa6e684fed467aaf97d93c8c0f20"
+    },
+    {
+      "领域": "political-science",
+      "类型": "旧文深化",
+      "路径": "content/political-science/institutions/electoral-systems.mdx",
+      "标题": "选举制度：多数制与比例制",
+      "原正文汉字": 4673,
+      "现正文汉字": 2916,
+      "正文SHA256": "9ada3962ecbeff3e4e9ac5fb772d82072301d726eb51e26d08767be0374f885c"
+    },
+    {
+      "领域": "political-science",
+      "类型": "旧文深化",
+      "路径": "content/political-science/thinkers/james-madison.mdx",
+      "标题": "詹姆斯·麦迪逊",
+      "原正文汉字": 4293,
+      "现正文汉字": 3172,
+      "正文SHA256": "c722dd6d7dcaae913407f8941304abc0d9edb500fbbd39272ff57b42ddaf07ff"
+    },
+    {
+      "领域": "political-science",
+      "类型": "旧文深化",
+      "路径": "content/political-science/frontier/sortition-deliberative-democracy.md",
+      "标题": "公民大会：抽签、协商与制度回应",
+      "原正文汉字": 2288,
+      "现正文汉字": 3130,
+      "正文SHA256": "c89ff10b09a086de2044c5a9804811821c663946e9e7fd0c50c9d841b925ea3f"
+    },
+    {
+      "领域": "political-science",
+      "类型": "新增文章",
+      "路径": "content/political-science/institutions/ballot-to-seat-workshop.mdx",
+      "标题": "同一百张选票的制度工作坊",
+      "原正文汉字": 0,
+      "现正文汉字": 3869,
+      "正文SHA256": "d8a73688d5f751006cf10ecb6691810854bad75898384f6b937fb24ae494e73d"
+    },
+    {
+      "领域": "law",
+      "类型": "旧文深化",
+      "路径": "content/law/foundations/burden-of-proof-is-a-risk.mdx",
+      "标题": "证明责任是一种风险分配",
+      "原正文汉字": 2237,
+      "现正文汉字": 3006,
+      "正文SHA256": "639169e31291762bb4bc6adac7e713420009d4e910026c476209857a14975859"
+    },
+    {
+      "领域": "law",
+      "类型": "旧文深化",
+      "路径": "content/law/criminal-and-procedure/criminal-proportionality.mdx",
+      "标题": "刑罚比例：目的、替代与罪责怎样约束处罚",
+      "原正文汉字": 2992,
+      "现正文汉字": 3090,
+      "正文SHA256": "3820a302a6ac2ac88f965f0e186abaae6a0325d0609dd577c01c6b48bb20893e"
+    },
+    {
+      "领域": "law",
+      "类型": "旧文深化",
+      "路径": "content/law/criminal-and-procedure/double-jeopardy-is-a-bar.mdx",
+      "标题": "一事不再理：国家为什么不能反复重开刑事审判",
+      "原正文汉字": 2726,
+      "现正文汉字": 2682,
+      "正文SHA256": "3a04081ff3a41e316da67832ff496a0d17bbd437f2f203a99e9a39cc5df4f23f"
+    },
+    {
+      "领域": "law",
+      "类型": "旧文深化",
+      "路径": "content/law/legal-traditions/stare-decisis.mdx",
+      "标题": "遵循先例的垂直约束、水平约束与区分",
+      "原正文汉字": 2946,
+      "现正文汉字": 2716,
+      "正文SHA256": "ba739b8c42a814a6b563ea6523980abbbe52fa56a7cdd310c784e76232e48b42"
+    },
+    {
+      "领域": "law",
+      "类型": "旧文深化",
+      "路径": "content/law/public-law/delegation-keeps-a-principle.mdx",
+      "标题": "授权要留下原则：裁量、法定边界与责任",
+      "原正文汉字": 2593,
+      "现正文汉字": 2678,
+      "正文SHA256": "da2a06784644b68baf3eefcbbe881fd69b734b8712d42dfd3f9d2d67c174161e"
+    },
+    {
+      "领域": "law",
+      "类型": "旧文深化",
+      "路径": "content/law/judgment-analyses/brown-v-board-equal-protection.mdx",
+      "标题": "Brown v. Board of Education：从平等保护到实际入学",
+      "原正文汉字": 2500,
+      "现正文汉字": 2677,
+      "正文SHA256": "b76d387ef495caed97c62464cbb2ee62da5cc466cdecb5a5b10538c20e8e9227"
+    },
+    {
+      "领域": "law",
+      "类型": "旧文深化",
+      "路径": "content/law/judgment-analyses/donoghue-v-stevenson-duty-of-care.mdx",
+      "标题": "Donoghue v Stevenson：一只瓶子与三层判断",
+      "原正文汉字": 2345,
+      "现正文汉字": 2715,
+      "正文SHA256": "5adc5eb3339ffa14664f5b1874526bf51a2f19835c72981438ba57464dca213e"
+    },
+    {
+      "领域": "law",
+      "类型": "旧文深化",
+      "路径": "content/law/judgment-analyses/van-gend-en-loos-direct-effect.mdx",
+      "标题": "Van Gend en Loos：个人怎样在国内法院援引条约",
+      "原正文汉字": 2293,
+      "现正文汉字": 2861,
+      "正文SHA256": "30f07670c28ed619c8adc4bef43aadb0dea873c8f10730b34b359573bfb3f776"
+    },
+    {
+      "领域": "law",
+      "类型": "旧文深化",
+      "路径": "content/law/frontier/synthetic-media-evidence.md",
+      "标题": "合成媒体进入法庭：一段影像需要证明哪些事",
+      "原正文汉字": 1962,
+      "现正文汉字": 2856,
+      "正文SHA256": "7006143e0d46e65224946f269f08490cfd10837443c390a048f6b2744c84efdd"
+    },
+    {
+      "领域": "law",
+      "类型": "旧文深化",
+      "路径": "content/law/private-law/conflict-of-laws.mdx",
+      "标题": "冲突法：跨境民事关系适用哪一套规则",
+      "原正文汉字": 3971,
+      "现正文汉字": 3491,
+      "正文SHA256": "d14681a71a9a3eebca961ce7ffd76e5182bebffe7a2815cab113236cfecae552"
+    },
+    {
+      "领域": "law",
+      "类型": "新增文章",
+      "路径": "content/law/foundations/judgment-reading-casebook.mdx",
+      "标题": "同一卷宗，三种裁判问题",
+      "原正文汉字": 0,
+      "现正文汉字": 4281,
+      "正文SHA256": "65892373c5c275ec2f5d9c735c44aa20e3478a31167ffc74352b4b8aba1bb063"
+    },
+    {
+      "领域": "human-history",
+      "类型": "旧文深化",
+      "路径": "content/human-history/source-analyses/domesday-book-source-analysis.mdx",
+      "标题": "《末日审判书》：从一条庄园记录读出什么",
+      "原正文汉字": 2356,
+      "现正文汉字": 2909,
+      "正文SHA256": "8718fd5b8149c5c077a25bd88fb5dc4678682ddba593929829946a21e0223335"
+    },
+    {
+      "领域": "human-history",
+      "类型": "旧文深化",
+      "路径": "content/human-history/source-analyses/oracle-bones-source-analysis.mdx",
+      "标题": "甲骨文：占问、刻辞与历史事实之间",
+      "原正文汉字": 2324,
+      "现正文汉字": 3055,
+      "正文SHA256": "19d4d87c8e2e6718ee98923c02fa0473b59972f6802f97476e5bd2ff18b025a3"
+    },
+    {
+      "领域": "human-history",
+      "类型": "旧文深化",
+      "路径": "content/human-history/source-analyses/wpa-slave-narratives-source-analysis.mdx",
+      "标题": "WPA前奴隶口述：听见声音，也读出访谈场景",
+      "原正文汉字": 2766,
+      "现正文汉字": 3167,
+      "正文SHA256": "6b5d7851467f09a7b461e0a1cd8248bd5407ea72246e2593ee96c375b2080221"
+    },
+    {
+      "领域": "human-history",
+      "类型": "旧文深化",
+      "路径": "content/human-history/source-analyses/dunhuang-manuscripts-source-analysis.mdx",
+      "标题": "敦煌文书：一座洞窟怎样变成可研究的世界",
+      "原正文汉字": 2389,
+      "现正文汉字": 3073,
+      "正文SHA256": "51d32dda0806e89e5281c7343bda65020e54ca800070ae1f0a0d77135ccbba04"
+    },
+    {
+      "领域": "human-history",
+      "类型": "旧文深化",
+      "路径": "content/human-history/frontier/ancient-dna-revolution.md",
+      "标题": "古DNA革命：从骨骼片段到人口历史",
+      "原正文汉字": 3324,
+      "现正文汉字": 3093,
+      "正文SHA256": "1c8a00c763dc27f6ea020f17be555a4b50c1db52dbfb8ae15dee4af4980b1ab0"
+    },
+    {
+      "领域": "human-history",
+      "类型": "旧文深化",
+      "路径": "content/human-history/frontier/climate-and-history.md",
+      "标题": "气候与历史：从自然档案到社会后果",
+      "原正文汉字": 4261,
+      "现正文汉字": 3080,
+      "正文SHA256": "096c501eea7eda9a98f602320fbf9c4040551f603aed696816becf1a6a2f097a"
+    },
+    {
+      "领域": "human-history",
+      "类型": "旧文深化",
+      "路径": "content/human-history/knowledge-base/远古时期/农业革命.md",
+      "标题": "农业革命",
+      "原正文汉字": 4105,
+      "现正文汉字": 3107,
+      "正文SHA256": "ad12dfef6e13e40b9c3ef8adc3b8a781bd06c93edfaa0cce6f450e1daba0cda1"
+    },
+    {
+      "领域": "human-history",
+      "类型": "旧文深化",
+      "路径": "content/human-history/knowledge-base/经济史/工业革命的经济根源.md",
+      "标题": "工业革命的经济根源：为什么是英国？",
+      "原正文汉字": 4160,
+      "现正文汉字": 3049,
+      "正文SHA256": "5d4328b4fa2f14e2d9c7d8e50d45bf17d92ae0b86beb6be92b7ce80c6a58a616"
+    },
+    {
+      "领域": "human-history",
+      "类型": "旧文深化",
+      "路径": "content/human-history/knowledge-base/事件/黑死病.md",
+      "标题": "黑死病",
+      "原正文汉字": 5032,
+      "现正文汉字": 3007,
+      "正文SHA256": "89b59990e8450b8c416094d26787aea408a62c2c9c1d8fa6d57726f12b737797"
+    },
+    {
+      "领域": "human-history",
+      "类型": "旧文深化",
+      "路径": "content/human-history/knowledge-base/近代/大西洋奴隶贸易.md",
+      "标题": "大西洋奴隶贸易",
+      "原正文汉字": 3997,
+      "现正文汉字": 3368,
+      "正文SHA256": "016e73e32f76268cddc6147888c10610ddcc79ac677d5b57e1a447e328015798"
+    },
+    {
+      "领域": "human-history",
+      "类型": "新增文章",
+      "路径": "content/human-history/source-analyses/village-archive-evidence-workshop.mdx",
+      "标题": "消失村庄的六份档案：历史解释工作坊",
+      "原正文汉字": 0,
+      "现正文汉字": 4336,
+      "正文SHA256": "b862c36e189a75090ecf3c2405c70006989b7d2c963d04ca0f23d95fda933482"
+    },
+    {
+      "领域": "religion",
+      "类型": "旧文深化",
+      "路径": "content/religion/religion-foundations/what-is-religion.mdx",
+      "标题": "什么是宗教",
+      "原正文汉字": 4298,
+      "现正文汉字": 3292,
+      "正文SHA256": "7b212e3ad673d29c43a0b1d34fe47331cfc631a1db5cb028d913e1ee3240b074"
+    },
+    {
+      "领域": "religion",
+      "类型": "旧文深化",
+      "路径": "content/religion/religion-foundations/ritual-and-practice.mdx",
+      "标题": "仪式与实践",
+      "原正文汉字": 4331,
+      "现正文汉字": 3191,
+      "正文SHA256": "29384804e656d5e88d3a6519c7fd23ce21106174f1fb0e987718516429fca7ea"
+    },
+    {
+      "领域": "religion",
+      "类型": "旧文深化",
+      "路径": "content/religion/religion-foundations/religious-experience.mdx",
+      "标题": "宗教经验",
+      "原正文汉字": 4276,
+      "现正文汉字": 3368,
+      "正文SHA256": "f7a13c4070b03b69e64d91e7ac2e87b87dcaa1c38221e28e16af57f2761b4ae1"
+    },
+    {
+      "领域": "religion",
+      "类型": "旧文深化",
+      "路径": "content/religion/comparative-religion/gods-and-the-one.mdx",
+      "标题": "多神与一神",
+      "原正文汉字": 4263,
+      "现正文汉字": 3218,
+      "正文SHA256": "51d3b9dc52675e53d96dba89cfe0ba0421c1792c2788cf0d27cc2b1fa33dda4f"
+    },
+    {
+      "领域": "religion",
+      "类型": "旧文深化",
+      "路径": "content/religion/comparative-religion/three-teachings-are-not-one.mdx",
+      "标题": "三教不是一个宗教",
+      "原正文汉字": 2534,
+      "现正文汉字": 3146,
+      "正文SHA256": "348a6e25f2751a36ff179cbdb782eeae14ca8cd7b811a42aee3c7f06e6bd73b9"
+    },
+    {
+      "领域": "religion",
+      "类型": "旧文深化",
+      "路径": "content/religion/texts-and-canons/scripture-and-canon.mdx",
+      "标题": "经典与正典",
+      "原正文汉字": 4222,
+      "现正文汉字": 3396,
+      "正文SHA256": "011d9025240706c41213e9a8bf995b2768d63856be1163bd0f4d2ccbba31d43a"
+    },
+    {
+      "领域": "religion",
+      "类型": "旧文深化",
+      "路径": "content/religion/texts-and-canons/translation-of-sacred-texts.mdx",
+      "标题": "圣典翻译",
+      "原正文汉字": 4229,
+      "现正文汉字": 3637,
+      "正文SHA256": "ef3efbe56deb32bd7da4d2f9841922ceabbdfd98a85029540b3eef0806193f8f"
+    },
+    {
+      "领域": "religion",
+      "类型": "旧文深化",
+      "路径": "content/religion/secularization/secularization-debate.mdx",
+      "标题": "世俗化之争",
+      "原正文汉字": 4160,
+      "现正文汉字": 3335,
+      "正文SHA256": "94bb57e9249df4c44590d6a4c2aca2fde620ddd77662127d8f692416f1f59389"
+    },
+    {
+      "领域": "religion",
+      "类型": "旧文深化",
+      "路径": "content/religion/frontier/global-religious-demography-switching.md",
+      "标题": "全球宗教人口：生育率还是改宗",
+      "原正文汉字": 2243,
+      "现正文汉字": 3299,
+      "正文SHA256": "1fdcf2b592140fec1aeeb20c392a8c68a19974b9c824cf2e190d8f3c67841323"
+    },
+    {
+      "领域": "religion",
+      "类型": "旧文深化",
+      "路径": "content/religion/frontier/cognitive-science-religion-replication.md",
+      "标题": "宗教认知科学还剩多少可重复的结论",
+      "原正文汉字": 2337,
+      "现正文汉字": 3431,
+      "正文SHA256": "31dc80bd45eaf2a111a658caaef30d2c6221d0f579e57adc02639f5d870860be"
+    },
+    {
+      "领域": "religion",
+      "类型": "新增文章",
+      "路径": "content/religion/texts-and-canons/ashoka-edict-reading-workshop.mdx",
+      "标题": "读阿育王石诏：尊重别派怎样成为治理语言",
+      "原正文汉字": 0,
+      "现正文汉字": 4587,
+      "正文SHA256": "1fc91872f178ab01771862531cc75b2da4a117668408834bcf31171ca598aee1"
+    },
+    {
+      "领域": "anthropology",
+      "类型": "旧文深化",
+      "路径": "content/anthropology/culture-and-method/cultural-relativism-is-a-method.mdx",
+      "标题": "文化相对主义是一种方法",
+      "原正文汉字": 2972,
+      "现正文汉字": 3296,
+      "正文SHA256": "77905d02aeb8bc9f623f39cb51a8d649d995f2dc973ab54081c09bb7643772f3"
+    },
+    {
+      "领域": "anthropology",
+      "类型": "旧文深化",
+      "路径": "content/anthropology/culture-and-method/emic-and-etic.mdx",
+      "标题": "主位与客位",
+      "原正文汉字": 2512,
+      "现正文汉字": 3025,
+      "正文SHA256": "2027f74930dbc6b68b5023d6c6e863378184aa1f4b215f6c86d7cd648e306573"
+    },
+    {
+      "领域": "anthropology",
+      "类型": "旧文深化",
+      "路径": "content/anthropology/kinship-and-exchange/gift-and-reciprocity.mdx",
+      "标题": "礼物与互惠",
+      "原正文汉字": 2579,
+      "现正文汉字": 2982,
+      "正文SHA256": "4726bea46ba220691f6316073d060db232d66b0f9340d1af30c2cda1f6dc8dad"
+    },
+    {
+      "领域": "anthropology",
+      "类型": "旧文深化",
+      "路径": "content/anthropology/kinship-and-exchange/kinship-terminology.mdx",
+      "标题": "亲属称谓",
+      "原正文汉字": 2774,
+      "现正文汉字": 3115,
+      "正文SHA256": "b424c4fe3b0eb3b715c90cc61fbc9f6f32cc734e7640d054e9c89035b058df17"
+    },
+    {
+      "领域": "anthropology",
+      "类型": "旧文深化",
+      "路径": "content/anthropology/prehistory-and-archaeology/archaeological-dating.mdx",
+      "标题": "考古测年",
+      "原正文汉字": 2456,
+      "现正文汉字": 3078,
+      "正文SHA256": "363db2747dea17a6f65fa76bf4c142bb84f68d966197f8993058e2fa51e6d0d9"
+    },
+    {
+      "领域": "anthropology",
+      "类型": "旧文深化",
+      "路径": "content/anthropology/prehistory-and-archaeology/stratigraphy-and-context.mdx",
+      "标题": "地层与出土情境",
+      "原正文汉字": 2889,
+      "现正文汉字": 3077,
+      "正文SHA256": "866c07cbb18b0db616decaf13a1a363109d782f717822538c860f50dcee02f0e"
+    },
+    {
+      "领域": "anthropology",
+      "类型": "旧文深化",
+      "路径": "content/anthropology/material-culture/pottery-and-style.mdx",
+      "标题": "陶器与风格",
+      "原正文汉字": 2415,
+      "现正文汉字": 3152,
+      "正文SHA256": "8d0c9de6a5625b91666d390b0c2280ba7aca680d9f2f88fa815b0468e935bd3c"
+    },
+    {
+      "领域": "anthropology",
+      "类型": "旧文深化",
+      "路径": "content/anthropology/comparison-and-ethics/sampling-and-absence.mdx",
+      "标题": "取样与缺失",
+      "原正文汉字": 3022,
+      "现正文汉字": 3176,
+      "正文SHA256": "a4219c774e748db006d19738e2a23d3d494f18cf331bc2490d9baec0391812cb"
+    },
+    {
+      "领域": "anthropology",
+      "类型": "旧文深化",
+      "路径": "content/anthropology/comparison-and-ethics/fieldnotes-and-representation.mdx",
+      "标题": "田野笔记与再现",
+      "原正文汉字": 3832,
+      "现正文汉字": 3599,
+      "正文SHA256": "9487ab5df4c075d622d9454b2e365d3deb714db6d36027de73423badf982e0e7"
+    },
+    {
+      "领域": "anthropology",
+      "类型": "旧文深化",
+      "路径": "content/anthropology/urban-and-heritage/nagpra-and-repatriation.mdx",
+      "标题": "NAGPRA 与归还",
+      "原正文汉字": 3261,
+      "现正文汉字": 3668,
+      "正文SHA256": "c4af09a020fcd9e26d3a48ee0584dfdd4ab95d96964ba61fb42cf1dc8e705981"
+    },
+    {
+      "领域": "anthropology",
+      "类型": "新增文章",
+      "路径": "content/anthropology/material-culture/pot-biography-evidence-casebook.mdx",
+      "标题": "一只陶罐的五段履历：器物传记案卷",
+      "原正文汉字": 0,
+      "现正文汉字": 4873,
+      "正文SHA256": "4d245876c9ef866e555533feb0007ea5862c789a1ce7c744ec90acee1d363f8f"
+    },
+    {
+      "领域": "arts",
+      "类型": "旧文深化",
+      "路径": "content/arts/foundations/color-and-light.mdx",
+      "标题": "色彩与光",
+      "原正文汉字": 4306,
+      "现正文汉字": 3338,
+      "正文SHA256": "3d00f04bc5cc5f5a018f4b2052372f283f26dc880cebeed058851ee3952db314"
+    },
+    {
+      "领域": "arts",
+      "类型": "旧文深化",
+      "路径": "content/arts/foundations/perspective-and-space.mdx",
+      "标题": "透视与空间：一场视觉革命",
+      "原正文汉字": 4176,
+      "现正文汉字": 3852,
+      "正文SHA256": "a213909f72bbb33779c326c8dde6a7d0c1437c06b12fc1c74398f0e936f7b528"
+    },
+    {
+      "领域": "arts",
+      "类型": "旧文深化",
+      "路径": "content/arts/foundations/proportion-and-harmony.mdx",
+      "标题": "比例与和谐：美的数学",
+      "原正文汉字": 4180,
+      "现正文汉字": 3033,
+      "正文SHA256": "c32bb4e5939f4a718c2c4babbee928fdb666e1621a1787fbee707692a0b71eb4"
+    },
+    {
+      "领域": "arts",
+      "类型": "旧文深化",
+      "路径": "content/arts/architecture/building-as-structure.mdx",
+      "标题": "建筑作为结构：墙、梁与穹顶",
+      "原正文汉字": 4170,
+      "现正文汉字": 3198,
+      "正文SHA256": "e306cbe944202ad7a4f168a02189b0221e09fe2e61deaef37a61d3e11c06bf63"
+    },
+    {
+      "领域": "arts",
+      "类型": "旧文深化",
+      "路径": "content/arts/methods/iconography-iconology.mdx",
+      "标题": "图像志与图像学：如何破译一幅画的密码",
+      "原正文汉字": 4228,
+      "现正文汉字": 3140,
+      "正文SHA256": "a68d5796b3758dee4dfc9fb53dca6215c3c30f8ce94a78699bc8387622381414"
+    },
+    {
+      "领域": "arts",
+      "类型": "旧文深化",
+      "路径": "content/arts/methods/conservation-science.mdx",
+      "标题": "保护科学：让作品活过时间",
+      "原正文汉字": 4174,
+      "现正文汉字": 3387,
+      "正文SHA256": "117ebe56276bb487cdb6b62ddfdb08b933fbff44f150332b997d2dd8f8af066a"
+    },
+    {
+      "领域": "arts",
+      "类型": "旧文深化",
+      "路径": "content/arts/media/film-and-moving-image.mdx",
+      "标题": "电影与运动影像：静止的画格如何变成运动",
+      "原正文汉字": 4218,
+      "现正文汉字": 3190,
+      "正文SHA256": "ce582d0e3d3f4f64288ccd96e129f8b2bf3c86c38f28f39d81025cebd46dab2f"
+    },
+    {
+      "领域": "arts",
+      "类型": "旧文深化",
+      "路径": "content/arts/media/sound-and-listening.mdx",
+      "标题": "声音艺术与听觉：没有耳睑的那种感官",
+      "原正文汉字": 4689,
+      "现正文汉字": 3269,
+      "正文SHA256": "5c78b95baf5a556e37d335c4be37ec8672b304a949ec7ad0c7dd897cd82269c3"
+    },
+    {
+      "领域": "arts",
+      "类型": "旧文深化",
+      "路径": "content/arts/traditions/chinese-painting.mdx",
+      "标题": "中国书画：笔墨与意境",
+      "原正文汉字": 4100,
+      "现正文汉字": 3337,
+      "正文SHA256": "e779354831cf7c432c38555d9ceecdbcaeb73143636ae96e5bf7a7f66b29eb39"
+    },
+    {
+      "领域": "arts",
+      "类型": "旧文深化",
+      "路径": "content/arts/frontier/heritage-science-imaging.md",
+      "标题": "技术艺术史：当一幅画同时成为光谱、元素与时间的数据体",
+      "原正文汉字": 1947,
+      "现正文汉字": 3263,
+      "正文SHA256": "ea1e7eadafdcbfa0eb6ad1250c21b319732a41811399777412b5283ad84553b9"
+    },
+    {
+      "领域": "arts",
+      "类型": "新增文章",
+      "路径": "content/arts/methods/exhibition-decision-workshop.mdx",
+      "标题": "策展推演：两幅画、一段声音与三版展签",
+      "原正文汉字": 0,
+      "现正文汉字": 4771,
+      "正文SHA256": "3f148ba84f53f9e49ca0fce642fc95d4db7b2b8d7cbd619e01c5910b3f8df8f7"
+    },
+    {
+      "领域": "literature",
+      "类型": "旧文深化",
+      "路径": "content/literature/narrative-basics/narrative-point-of-view.mdx",
+      "标题": "叙述视角",
+      "原正文汉字": 4240,
+      "现正文汉字": 3209,
+      "正文SHA256": "f9102d5a4c0351dedbe8f7902b0a81b9f6abab67d7dbf521d3b2cd3f022aed59"
+    },
+    {
+      "领域": "literature",
+      "类型": "旧文深化",
+      "路径": "content/literature/poetics-and-form/free-indirect-style.mdx",
+      "标题": "自由间接文体不是作者插嘴",
+      "原正文汉字": 2638,
+      "现正文汉字": 3361,
+      "正文SHA256": "23b1d247d350fdb1811ddedd35229c7290874d02dd53f18d336740a949f0b0ad"
+    },
+    {
+      "领域": "literature",
+      "类型": "旧文深化",
+      "路径": "content/literature/narrative-basics/time-and-narrative-order.mdx",
+      "标题": "时间与叙述次序",
+      "原正文汉字": 4209,
+      "现正文汉字": 3677,
+      "正文SHA256": "b2825f2968dd43647f65d669b4b2d106bbcd69da98fe3a754e6f8def9442544b"
+    },
+    {
+      "领域": "literature",
+      "类型": "旧文深化",
+      "路径": "content/literature/poetics-and-form/lyric-is-not-confession.mdx",
+      "标题": "抒情不是自白",
+      "原正文汉字": 2410,
+      "现正文汉字": 3264,
+      "正文SHA256": "0e16315882a608c3695aac0f2f1b6ea797e12092ebcdf949efc54f5293f81f40"
+    },
+    {
+      "领域": "literature",
+      "类型": "旧文深化",
+      "路径": "content/literature/poetics-and-form/tragedy-is-not-a-sad-story.mdx",
+      "标题": "悲剧不是一个悲伤的结局",
+      "原正文汉字": 2730,
+      "现正文汉字": 3465,
+      "正文SHA256": "d1ef23d38b7e36236943d3b46e6548bd7762ee42f739625bd95f2cb06335848b"
+    },
+    {
+      "领域": "literature",
+      "类型": "旧文深化",
+      "路径": "content/literature/poetics-and-form/meter-and-the-line.mdx",
+      "标题": "韵律与诗行",
+      "原正文汉字": 4171,
+      "现正文汉字": 3129,
+      "正文SHA256": "3b57514053807a61aa19db2bf95e483be2f6f78ff7859dfa96aace3dcb369db4"
+    },
+    {
+      "领域": "literature",
+      "类型": "旧文深化",
+      "路径": "content/literature/reading-and-reception/translation-as-rewriting.mdx",
+      "标题": "翻译即改写",
+      "原正文汉字": 4308,
+      "现正文汉字": 2991,
+      "正文SHA256": "1ce765366b58d91a6db1bdeeea862b04943535cfe05397098680b1df56783d8d"
+    },
+    {
+      "领域": "literature",
+      "类型": "旧文深化",
+      "路径": "content/literature/theory-and-method/textual-criticism.mdx",
+      "标题": "文本考据",
+      "原正文汉字": 4223,
+      "现正文汉字": 3111,
+      "正文SHA256": "fa552a35eb912b0e72dd94c2cfc74ad7ee731d4aee969e83f47463d3a8055c43"
+    },
+    {
+      "领域": "literature",
+      "类型": "旧文深化",
+      "路径": "content/literature/theory-and-method/close-reading.mdx",
+      "标题": "细读",
+      "原正文汉字": 4082,
+      "现正文汉字": 3041,
+      "正文SHA256": "0e675efeac2e15f586ec06b69285333ee01a91b8612c8fe4a9106f72be415027"
+    },
+    {
+      "领域": "literature",
+      "类型": "旧文深化",
+      "路径": "content/literature/contemporary-edges/distant-reading.mdx",
+      "标题": "远读与数字人文",
+      "原正文汉字": 4229,
+      "现正文汉字": 3094,
+      "正文SHA256": "5d88ac2bc488086b131639635bc69d7d3422436b932d4d9b6b75332c3ee80371"
+    },
+    {
+      "领域": "literature",
+      "类型": "新增文章",
+      "路径": "content/literature/theory-and-method/fictional-page-reading-workshop.mdx",
+      "标题": "一页小说的三次重读：从场景到版本",
+      "原正文汉字": 0,
+      "现正文汉字": 4605,
+      "正文SHA256": "c2e8ce1e479ccfe2f97e25fe16c45c092c25ae7e3370565c67b799af000debd4"
+    },
+    {
+      "领域": "linguistics",
+      "类型": "旧文深化",
+      "路径": "content/linguistics/sounds-and-signs/phonemes-and-sound-systems.mdx",
+      "标题": "音位与音系系统",
+      "原正文汉字": 4147,
+      "现正文汉字": 2755,
+      "正文SHA256": "c86b9942392501ddea44f869ecacc66f92b181faf382a647be30c1e4448285d6"
+    },
+    {
+      "领域": "linguistics",
+      "类型": "旧文深化",
+      "路径": "content/linguistics/sounds-and-signs/voice-onset-time.mdx",
+      "标题": "嗓音起始时间：除阻与发声怎样形成对立",
+      "原正文汉字": 3829,
+      "现正文汉字": 2724,
+      "正文SHA256": "66af6b755074da501a1ff49340dbd45c3ec1af35b821ff0df3e8126a1936234d"
+    },
+    {
+      "领域": "linguistics",
+      "类型": "旧文深化",
+      "路径": "content/linguistics/words-sentences-meaning/morphology.mdx",
+      "标题": "形态学：词的内部结构",
+      "原正文汉字": 4131,
+      "现正文汉字": 2880,
+      "正文SHA256": "c71ddcf14b19c04bae2b70b7ee87759e85891bd07e5c5ea94865518315bbe864"
+    },
+    {
+      "领域": "linguistics",
+      "类型": "旧文深化",
+      "路径": "content/linguistics/words-sentences-meaning/syntax.mdx",
+      "标题": "句法学：结构与依存",
+      "原正文汉字": 3944,
+      "现正文汉字": 2866,
+      "正文SHA256": "d3f9d200d9c231552052c9d3ae3ae3ea983b49be26c73882bba36ef82f9f38f3"
+    },
+    {
+      "领域": "linguistics",
+      "类型": "旧文深化",
+      "路径": "content/linguistics/words-sentences-meaning/semantics.mdx",
+      "标题": "语义学：表达如何承载意义",
+      "原正文汉字": 3959,
+      "现正文汉字": 2890,
+      "正文SHA256": "8d4b9cebbb2697aaa529e12c870d4c47607a7daa0e110ffdea7d1376d58b8f21"
+    },
+    {
+      "领域": "linguistics",
+      "类型": "旧文深化",
+      "路径": "content/linguistics/words-sentences-meaning/pragmatics.mdx",
+      "标题": "语用学：语境、意图与会话",
+      "原正文汉字": 3926,
+      "现正文汉字": 3204,
+      "正文SHA256": "c2af2445e4b433eb6075fea2d331d6480a471606e04d508b4dc3d351feb9d806"
+    },
+    {
+      "领域": "linguistics",
+      "类型": "旧文深化",
+      "路径": "content/linguistics/acquisition-and-mind/children-learn-language.mdx",
+      "标题": "儿童怎样学会语言",
+      "原正文汉字": 4052,
+      "现正文汉字": 3075,
+      "正文SHA256": "7a4742b21ed56fdf12a6b37096ccc04bb6e5495735f08dce792812032ffc5663"
+    },
+    {
+      "领域": "linguistics",
+      "类型": "旧文深化",
+      "路径": "content/linguistics/history-typology-society/language-families.mdx",
+      "标题": "语系与比较方法",
+      "原正文汉字": 4329,
+      "现正文汉字": 2982,
+      "正文SHA256": "5ce0c1ef8139bd9d62cfbbead70fa1c59027625435b7691d9dda4574572db8bf"
+    },
+    {
+      "领域": "linguistics",
+      "类型": "旧文深化",
+      "路径": "content/linguistics/writing-systems/writing-system-types.mdx",
+      "标题": "文字系统的主要类型",
+      "原正文汉字": 4234,
+      "现正文汉字": 3083,
+      "正文SHA256": "85b341356cb575831629c82865c6e7369c3ff0fd92ac7ee8d3140747d085d33b"
+    },
+    {
+      "领域": "linguistics",
+      "类型": "旧文深化",
+      "路径": "content/linguistics/methods-and-frontiers/corpus-annotation-and-agreement.mdx",
+      "标题": "语料标注与一致性：标注方案如何决定结论",
+      "原正文汉字": 3882,
+      "现正文汉字": 2814,
+      "正文SHA256": "1061600fa0b0bdbe34af79db363f6b779a1c6ab770b1b1e307d08eedf07a22a6"
+    },
+    {
+      "领域": "linguistics",
+      "类型": "新增文章",
+      "路径": "content/linguistics/words-sentences-meaning/mini-language-analysis-workshop.mdx",
+      "标题": "六张材料卡，分析一套虚构语言",
+      "原正文汉字": 0,
+      "现正文汉字": 4223,
+      "正文SHA256": "3c94e388e0df876b8a60d92b0842507a36d4679fa16328dbb7f4f29cc4c318f2"
+    }
+  ]
+}

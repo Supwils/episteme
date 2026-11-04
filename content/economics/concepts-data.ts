@@ -8,6 +8,12 @@ export const ECONOMICS_CONCEPTS_DATA = [
     subtitle: "Auction Theory",
     field: "博弈论与市场设计",
   },
+  {
+    slug: "balance-sheet-money-workshop",
+    title: "双账本推演：贷款创造了什么",
+    subtitle: "A Balance Sheet Workshop on Money Creation",
+    field: "",
+  },
   { slug: "bank-run", title: "银行挤兑", subtitle: "", field: "博弈论" },
   {
     slug: "behavioral-finance",

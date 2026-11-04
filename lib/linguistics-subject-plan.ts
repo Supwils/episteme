@@ -81,7 +81,7 @@ export const LINGUISTICS_SECTIONS: readonly LinguisticsSectionPlan[] = [
       },
       {
         slug: "voice-onset-time",
-        title: "嗓音起始时间：连续气流怎样被切成清浊",
+        title: "嗓音起始时间：除阻与发声怎样形成对立",
         level: 4,
         bridgeDomains: ["psychology", "mathematics"],
       },
@@ -156,6 +156,12 @@ export const LINGUISTICS_SECTIONS: readonly LinguisticsSectionPlan[] = [
         title: "翻译与可译性：语言强迫你说出的东西",
         level: 3,
         bridgeDomains: ["philosophy", "computer-science", "law", "human-history"],
+      },
+      {
+        slug: "mini-language-analysis-workshop",
+        title: "六张材料卡，分析一套虚构语言",
+        level: 2,
+        bridgeDomains: ["philosophy", "mathematics"],
       },
     ],
   },

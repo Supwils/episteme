@@ -11,7 +11,7 @@
   },
   "/anthropology/comparison-and-ethics/fieldnotes-and-representation": {
     "t": "田野笔记与再现",
-    "e": "马林诺夫斯基写于新几内亚与特罗布里恩群岛的私人日记，1967 年以《严格意义上的日记》出版。此后的争论不是笔记该怎么记，而是印成书的文字究竟是谁的声音。",
+    "e": "用一则虚构会议区分所见、转述与推论，再读马林诺夫斯基日记、格尔茨斗鸡论文与《写文化》，说明叙事如何保留证据、不同声音和可修订的解释。",
     "d": "anthropology"
   },
   "/anthropology/comparison-and-ethics/informed-consent-in-ethnography": {
@@ -31,7 +31,7 @@
   },
   "/anthropology/comparison-and-ethics/sampling-and-absence": {
     "t": "取样与缺失",
-    "e": "考古报告里的“未见”不自动等于古代没有。希弗 1976 与 1987 年的形成过程理论指出，考古记录是经过丢弃、回收、扰动与腐烂之后，仍被写成记录的那一部分。",
+    "e": "区分未发现、未检查与未公开，再用发现概率、条件选择链和加权案例解释零记录何时有分量，说明保存、研究范围与数据库怎样共同塑造可见的过去。",
     "d": "anthropology"
   },
   "/anthropology/culture-and-method/anthropological-comparison": {
@@ -41,7 +41,7 @@
   },
   "/anthropology/culture-and-method/cultural-relativism-is-a-method": {
     "t": "文化相对主义是一种方法",
-    "e": "文化相对主义在这里是一种方法：先用当地范畴理解，再做比较。博厄斯拒绝欧洲阶梯。本尼迪克特写文化的模式。这种方法不等于任何伤害都可以接受，也不是怎么都行。",
+    "e": "从博厄斯的比较方法批评与1947、1999年人权声明，理解当地范畴、内部差异和明确标准怎样共同改善解释，使比较与批评都有可说明的依据。",
     "d": "anthropology"
   },
   "/anthropology/culture-and-method/culture-is-not-race": {
@@ -51,7 +51,7 @@
   },
   "/anthropology/culture-and-method/emic-and-etic": {
     "t": "主位与客位",
-    "e": "1954 年语言学家派克从 phonemic 与 phonetic 抽出 emic 与 etic：主位单位像音位，是系统内部会改变意义的差别；客位网格像国际音标。两者都不等于主观与客观。",
+    "e": "以两笔同额转账与亲属称谓为例，说明参与者的分类和研究者的比较单位如何互相检验，并厘清派克、哈里斯及主客观、定性定量之间常被混淆的区别。",
     "d": "anthropology"
   },
   "/anthropology/culture-and-method/ethnography-as-description": {
@@ -106,12 +106,12 @@
   },
   "/anthropology/kinship-and-exchange/gift-and-reciprocity": {
     "t": "礼物与互惠",
-    "e": "莫斯 1925 年的《礼物》用毛利人的 taonga、西北海岸的夸富宴与古代法条文追问：为什么赠出的东西还拖着一条线，迫使对方回赠？在他检视的制度里，回赠是公开义务。",
+    "e": "从莫斯的回赠义务、库拉的延迟交换，到萨林斯的互惠光谱与韦纳的边给边留，借具体案例解释礼物怎样维持关系、形成声望，也可能制造依赖。",
     "d": "anthropology"
   },
   "/anthropology/kinship-and-exchange/kinship-terminology": {
     "t": "亲属称谓",
-    "e": "1871 年摩尔根的《人类家庭的血亲和姻亲制度》核心是一组称谓对照表，这是可对质的事实层；把表格排进蒙昧—野蛮—文明的阶梯，则是十九世纪的单线进化论。",
+    "e": "从伯叔、堂表与谱系路径出发，理解称谓怎样合并或区分关系；区分摩尔根的比较材料与历史推论，并用照护案例连接词表、制度与日常责任。",
     "d": "anthropology"
   },
   "/anthropology/kinship-and-exchange/marriage-and-household": {
@@ -144,9 +144,14 @@
     "e": "大英博物馆由 1753 年立法创立，凯布朗利博物馆 2006 年开馆。本尼特 1995 年把博物馆写成十九世纪的治理装置；本条把贝宁远征、NAGPRA 与当代归还放回机构的年表。",
     "d": "anthropology"
   },
+  "/anthropology/material-culture/pot-biography-evidence-casebook": {
+    "t": "一只陶罐的五段履历：器物传记案卷",
+    "e": "围绕一只完全虚构的陶罐，逐段加入制作、修补、残留、埋藏与入藏材料，练习让解释随证据改变，并区分物理经历、社会身份和今天的分类。",
+    "d": "anthropology"
+  },
   "/anthropology/material-culture/pottery-and-style": {
     "t": "陶器与风格",
-    "e": "考古报告里的“陶系”“型”“式”是对器物群的分析切割，不是族名。谢泼德 1956 年把陶器分析收成描述语言，迪特勒与赫比希把风格放回学徒习惯与边界实践。",
+    "e": "从二十五片陶片究竟代表几只容器讲起，串起分类、数量、原料来源、工艺学习与风格解释，说明怎样用竞争假说研究流通与身份，而不让类型标签代替历史。",
     "d": "anthropology"
   },
   "/anthropology/material-culture/technology-and-skill": {
@@ -161,7 +166,7 @@
   },
   "/anthropology/prehistory-and-archaeology/archaeological-dating": {
     "t": "考古测年",
-    "e": "碳十四报告给出的是中心值、标准差与校准区间，测的是生物死亡那年的碳。利比 1949 年建立这一方法，1960 年获诺贝尔化学奖；石器、金属与空坑不能直接被这条时钟读出年代。",
+    "e": "以旧木与房屋倒塌的时间错位开篇，分清常规放射碳年龄、日历校准、储库效应、年轮和发光时钟，再解释怎样将样品年代连接到考古事件。",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/cities-and-early-states": {
@@ -186,7 +191,7 @@
   },
   "/anthropology/prehistory-and-archaeology/stratigraphy-and-context": {
     "t": "地层与出土情境",
-    "e": "展柜里的陶罐在发掘报告里首先是一个编号：来自哪个堆积单位，压在哪一层上，与哪些碎骨炭粒同出。出土情境是可核对的位置、基质与共出关系；地层也不是一年一层的生日蛋糕。",
+    "e": "沿旧地面、坑界面、填土与新地面的虚构案卷，理解叠压、切割和哈里斯矩阵如何约束先后，再分清钱币年代、共出组合与活动解释之间的推理。",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/three-age-system-is-not-a-ladder": {
@@ -211,7 +216,7 @@
   },
   "/anthropology/urban-and-heritage/nagpra-and-repatriation": {
     "t": "NAGPRA 与归还",
-    "e": "1990 年 11 月 16 日签署的《美国原住民墓葬保护与归还法》要求接受联邦资金的博物馆清点、咨询，并在符合条件时归还祖先遗骸与特定物品。法律把“谁有权讲述过去”做成了时间表。",
+    "e": "分清NAGPRA的机构与对象、文化联系、清册期限及研究同意，再沿古人归还、史密森尼与UNDRIP比较不同制度路径，理解证据和权利怎样进入具体程序。",
     "d": "anthropology"
   },
   "/anthropology/urban-and-heritage/urban-anthropology": {

@@ -30,6 +30,13 @@ export const CONCEPTS = [
     key_figures: ["aristotle", "toulmin", "hamblin", "dewey"],
   },
   {
+    slug: "argument-revision-casebook",
+    title: "一封请愿书的论证修订",
+    title_en: "Revising an Argument in a Library Petition",
+    field: "逻辑学 · 实践推理",
+    key_figures: ["toulmin", "dewey"],
+  },
+  {
     slug: "art",
     title: "艺术",
     title_en: "Art",

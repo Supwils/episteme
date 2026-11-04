@@ -16,7 +16,7 @@
   },
   "/literature/contemporary-edges/distant-reading": {
     "t": "远读与数字人文",
-    "e": "莫雷蒂 2000 年提出 distant reading，是一份方法主张：不把单部作品当终点，而把文类、标题与出版数量当作观察单位。它没有宣布细读作废，也不等于数字人文。",
+    "e": "用可手算的虚构书目解释构成变化、分母与频率，追踪语料、OCR、标签和分类评估怎样影响结论，再说明人物网络与文学史解释如何返回具体材料。",
     "d": "literature"
   },
   "/literature/contemporary-edges/generated-text-and-authorship": {
@@ -46,7 +46,7 @@
   },
   "/literature/narrative-basics/narrative-point-of-view": {
     "t": "叙述视角",
-    "e": "“第一人称视角”一词叠了三件事：谁在讲、按谁的知情范围裁剪信息、动词用第几人称。热奈特 1972 年用“聚焦”把后者分出来，《使节》是固定内聚焦的例子。",
+    "e": "用同一候车室的三种写法分开讲述者、人称、知识与评价，再对读回忆叙事和伊丽莎白读信，学习怎样分析局部聚焦变化，避免把限知、不可靠与同情混为一谈。",
     "d": "literature"
   },
   "/literature/narrative-basics/oral-storytelling": {
@@ -61,7 +61,7 @@
   },
   "/literature/narrative-basics/time-and-narrative-order": {
     "t": "时间与叙述次序",
-    "e": "《奥德赛》从特洛伊陷落十年后讲起，贺拉斯在《诗艺》里称之为把听者拉进事情中间。故事时间是事件推定的先后，话语时间是文本排出的先后、快慢与重复次数。",
+    "e": "用一把钥匙的事件表分清次序、时长与频率，再对读《奥德赛》和章回切线，检查回忆、预告、习惯概括与悬念怎样安排信息，而不把读者心理当成形式公式。",
     "d": "literature"
   },
   "/literature/narrative-basics/what-is-a-story": {
@@ -76,7 +76,7 @@
   },
   "/literature/poetics-and-form/free-indirect-style": {
     "t": "自由间接文体不是作者插嘴",
-    "e": "自由间接文体把叙述语法和人物评价叠在同一句里。《爱玛》出版在先，巴利后来才用术语固定它。科恩把它当作呈现意识的技术，班菲尔德从语法与非交际叙述理论解释它。讽刺与意识应当并列，不能互相取消。",
+    "e": "用三种自拟写法比较引语与意识呈现，再细读《爱玛》误判后的语气，分清人物立场、叙述距离与讽刺，讨论汉语诊断、理论分歧和翻译中可检查的选择。",
     "d": "literature"
   },
   "/literature/poetics-and-form/genre-as-contract": {
@@ -86,7 +86,7 @@
   },
   "/literature/poetics-and-form/lyric-is-not-confession": {
     "t": "抒情不是自白",
-    "e": "抒情诗里的「我」不自动等于作者生平的逐字记录，也不必一律被假定为虚构人物。钟嵘写的是物感与舞咏，华兹华斯把喷涌和事后重温放在同一段，后来的细读则拒绝用日记替换诗行。",
+    "e": "以自拟诗句和《无衣》练习人称、称呼、分行与重章，分清作者经历、发言位置和共同表达，再对读感情与制作、意图谬误及翻译和朗读的具体选择。",
     "d": "literature"
   },
   "/literature/poetics-and-form/metaphor-and-image": {
@@ -96,7 +96,7 @@
   },
   "/literature/poetics-and-form/meter-and-the-line": {
     "t": "韵律与诗行",
-    "e": "近体诗的平仄是中古汉语的调类，平声一类，上、去、入为仄。普通话没有入声，“白”“国”“石”“十”今读像平声，在近体里仍是仄；格律是可计数的格式，不是气氛。",
+    "e": "用自拟英语诗行与中文分行练习，分清音节、音步、调类和诗行，说明近体诗、旧音与现代朗读的关系，再从可检查的形式推进到意义解释。",
     "d": "literature"
   },
   "/literature/poetics-and-form/narrator-and-voice": {
@@ -111,7 +111,7 @@
   },
   "/literature/poetics-and-form/tragedy-is-not-a-sad-story": {
     "t": "悲剧不是一个悲伤的结局",
-    "e": "亚里士多德把悲剧定义为对严肃、完整、有一定长度的行动的摹仿。过失不等于后来所谓的性格缺陷。悲伤的结局、宣泄或澄清，都没有独占这个定义。黑格尔对《安提戈涅》的读法是他的解释。",
+    "e": "从两份梗概比较行动关系，回到《诗学》辨析突转、发现、过失与观众效果，再用《安提戈涅》检验伦理冲突模型，分清历史文类、文本与具体演出。",
     "d": "literature"
   },
   "/literature/reading-and-reception/fandom-and-secondary-creation": {
@@ -136,17 +136,22 @@
   },
   "/literature/reading-and-reception/translation-as-rewriting": {
     "t": "翻译即改写",
-    "e": "严复的《天演论》以赫胥黎 1893 年的罗马尼斯讲座为底本，1898 年刊行。伯尔尼公约与中国著作权法都承认译本有自己的著作权，翻译从来不是查表换词。",
+    "e": "从一盏灯的两种译法观察增补、语气与歧义，对照严复与赫胥黎的窗口段落，再比较对等、归化、改写与局部不可译，说明怎样用译本提出有根据的文学判断。",
     "d": "literature"
   },
   "/literature/theory-and-method/close-reading": {
     "t": "细读",
-    "e": "1920 年代瑞恰慈把不署作者、年代的诗发给剑桥本科生评论，1929 年写成《实用批评》。细读不是挖出作者心里的意思，也不等于新批评，而是对一行字放慢速度的纪律。",
+    "e": "从两把钥匙的自拟短段练习观察、替换、比较与反驳，再读《春望》的局部关系，说明措辞、句法、声音和版本怎样共同支持一段完整的文学论证。",
     "d": "literature"
   },
   "/literature/theory-and-method/comparative-literature-method": {
     "t": "比较文学的方法",
     "e": "歌德 1827 年 1 月 31 日谈 Weltliteratur，说的是期刊、翻译与各国互相看见的书信市场，不是一份名额均等的必读书单。比较文学被写成手续的，是影响的文献链与类比的条件。",
+    "d": "literature"
+  },
+  "/literature/theory-and-method/fictional-page-reading-workshop": {
+    "t": "一页小说的三次重读：从场景到版本",
+    "e": "用一份明确自拟的码头短篇、三个编辑改动与一段待修评论，依次练习事件排序、声音辨认、版本比较和证据论证，最后写出可以被讨论的短评。",
     "d": "literature"
   },
   "/literature/theory-and-method/intertextuality-is-not-plagiarism": {
@@ -166,7 +171,7 @@
   },
   "/literature/theory-and-method/textual-criticism": {
     "t": "文本考据",
-    "e": "1947 年库姆兰出土的 1QIsaᵃ 比通行的马索拉抄本早约一千年，而 4QJerᵇ 又接近《七十士译本》所据的短本《耶利米书》。一部作品是若干并行流通、可以互相核对的文本形态。",
+    "e": "从四份虚构异文记录理解见证与传抄关系，说明谱系、底本、校改和数字转录的边界，再用《李尔王》展示不同文本与现代编辑决定怎样影响阅读。",
     "d": "literature"
   },
   "/literature/world-traditions/african-oral-literature": {

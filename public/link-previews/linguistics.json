@@ -1,7 +1,7 @@
 {
   "/linguistics/acquisition-and-mind/children-learn-language": {
     "t": "儿童怎样学会语言",
-    "e": "婴儿在说出第一个词之前已在学习语言：听取节奏与声音分布、观察面孔与手势、在轮流互动中学会交流时机；切分连续言语依靠多个弱线索反复汇合。",
+    "e": "从识别、记忆、推广与产出区分学会一个词的不同证据，手算序列统计线索，比较互动、反馈、多语和自然手语经验，再说明习得理论与发展里程碑的适用范围。",
     "d": "linguistics"
   },
   "/linguistics/acquisition-and-mind/first-language-acquisition": {
@@ -106,7 +106,7 @@
   },
   "/linguistics/history-typology-society/language-families": {
     "t": "语系与比较方法",
-    "e": "说两种语言同属一个语系，是一个可检验的历史假说；1786 年威廉·琼斯首次明确提出共同祖语，比较方法靠音对应、重建与共享创新建立分支。",
+    "e": "从虚构词表寻找重复声音对应，区分同源、借用、祖音与共享创新，再比较内部重建、年代模型、孤立语言、手语和古DNA材料，让语系图的每条关系都能追踪证据。",
     "d": "linguistics"
   },
   "/linguistics/history-typology-society/language-identity-power": {
@@ -141,7 +141,7 @@
   },
   "/linguistics/methods-and-frontiers/corpus-annotation-and-agreement": {
     "t": "语料标注与一致性：标注方案如何决定结论",
-    "e": "标注方案是理论负载物，预先决定了后人能从语料里看见什么；本篇从宾州树库讲到一致性系数的悖论，以及标注偏差怎样传进模型评测。",
+    "e": "完整计算两张同为92%一致率却有不同κ的列联表，区分单位、粒度、独立判断、裁决与效度，再用NLI标注捷径说明模型分数为何需要追踪数据形成过程。",
     "d": "linguistics"
   },
   "/linguistics/methods-and-frontiers/corpus-linguistics": {
@@ -211,7 +211,7 @@
   },
   "/linguistics/sounds-and-signs/phonemes-and-sound-systems": {
     "t": "音位与音系系统",
-    "e": "音位是能解释一组对立与变体的功能单位，不是声波切片也不等于字母；特鲁别茨柯依 1939 年遗著《音系学原理》把音位定义为参与对立的单位。",
+    "e": "从送气对立和虚构四词表理解音位、变体与自然类，比较最小对立、分布、中和和感知证据，说明为何同一音位内部仍能听见细节，也不必只靠现成词对建立分析。",
     "d": "linguistics"
   },
   "/linguistics/sounds-and-signs/phonetics-and-ipa": {
@@ -240,8 +240,8 @@
     "d": "linguistics"
   },
   "/linguistics/sounds-and-signs/voice-onset-time": {
-    "t": "嗓音起始时间：连续气流怎样被切成清浊",
-    "e": "嗓音起始时间是从塞音除阻到声带开始振动的时间差，不是清浊的物理定义；各语言切分点不同，标注规则与范畴知觉曲线都不能当作世界尺子。",
+    "t": "嗓音起始时间：除阻与发声怎样形成对立",
+    "e": "用正负时差与缺测样本练习VOT计算，分清边界误差、音系对立和听者分类，解释跨语言比较、语速处理与自动标注为何需要具体条件，而非一条通用毫秒阈值。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/discourse-analysis": {
@@ -259,6 +259,11 @@
     "e": "词典是语言的记账簿而非官方档案，词典没收的词照样存在；本篇从 1604 年考德里的难词表、约翰逊的九年讲到默里与《牛津英语词典》的历史原则。",
     "d": "linguistics"
   },
+  "/linguistics/words-sentences-meaning/mini-language-analysis-workshop": {
+    "t": "六张材料卡，分析一套虚构语言",
+    "e": "从自拟词表、句子、时间情境和解释判断出发，逐步提出并修订复数、角色、语序与量化假说，再设计最有区分力的新材料，完成一份可以复查的语言分析。",
+    "d": "linguistics"
+  },
   "/linguistics/words-sentences-meaning/morphological-productivity": {
     "t": "形态生产性：规则什么时候是活的",
     "e": "-ness 几乎能加在任何形容词后，-th 却只剩化石：形态生产性是一个梯度，本篇讲如何用孤频词等指标度量它，以及阻塞与检索竞争的作用。",
@@ -266,17 +271,17 @@
   },
   "/linguistics/words-sentences-meaning/morphology": {
     "t": "形态学：词的内部结构",
-    "e": "形态学研究词内形式与功能的对应，汉字数不等于形态：“们”“的”是黏着形素，汉语也并非没有形态；孤立、黏着等类型是倾向维度，不是语言等级。",
+    "e": "从英语复数范式与词内层次理解形态，区分词位、词形、异形和异干，比较屈折、派生、汉语附着与非拼接结构，再检验生产性和计算模型的推广。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/pragmatics": {
     "t": "语用学：语境、意图与会话",
-    "e": "“这里有点冷”可以是温度判断，也可以是请人关窗；语用学研究语言形式在使用中获得的可重复语境解释，包括指示语、共同基础、会话含意与预设。",
+    "e": "从归档误解与修复对话研究共同基础，比较指示、标量含意、预设和言语行为，说明轮次、礼貌与实验怎样提供证据，避免把推断、处理代价或模型机制绝对化。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/semantics": {
     "t": "语义学：表达如何承载意义",
-    "e": "语义学研究语言形式中稳定、可组合的意义约束；弗雷格 1892 年区分含义与指称，解释了“晨星是暮星”为何有信息量。本篇还讲真值条件与组合性。",
+    "e": "用三名学生与两本书解释量词范围，用空集合和否定检验蕴涵，继续比较指称、词义、事件、模态与预设，让意义分析成为可由情境和反例核对的关系。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/stylistics": {
@@ -286,7 +291,7 @@
   },
   "/linguistics/words-sentences-meaning/syntax": {
     "t": "句法学：结构与依存",
-    "e": "句法学研究成分之间的层级与依存关系；乔姆斯基 1957 年的《句法结构》与泰尼埃尔 1959 年的《结构句法学原理》走了两条形式化道路。",
+    "e": "用望远镜歧义与两种结构表示理解层级，比较成分测试、论元、长距离关系和可接受度证据，说明语法角色、规范、类型学与计算标注怎样分别参与句法分析。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/translation-and-translatability": {
@@ -341,7 +346,7 @@
   },
   "/linguistics/writing-systems/writing-system-types": {
     "t": "文字系统的主要类型",
-    "e": "文字系统按符号映射的语言单位分为字母、辅音音素文字、元音附标文字、音节文字与语素音节文字；丹尼尔斯 1990 年引入 abjad 与 abugida，类型不是进化阶梯。",
+    "e": "从天城体、假名和谚文比较表示单位与视觉组合，区分语言、文字与正字法，解释汉字、元音标记、混合书写及数字编码的边界，让类型成为分析工具而非文明等级。",
     "d": "linguistics"
   }
 }

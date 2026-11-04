@@ -28,12 +28,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "地层与出土情境",
     },
     {
-      url: "/anthropology/prehistory-and-archaeology/archaeological-dating",
-      title: "考古测年",
-    },
-    {
-      url: "/anthropology/comparison-and-ethics/sampling-and-absence",
-      title: "取样与缺失",
+      url: "/anthropology/comparison-and-ethics/fieldnotes-and-representation",
+      title: "田野笔记与再现",
     },
     {
       url: "/anthropology/comparison-and-ethics/collaborative-indigenous-archaeology",
@@ -41,10 +37,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/anthropology/comparison-and-ethics/fieldnotes-and-representation": [
-    {
-      url: "/anthropology/prehistory-and-archaeology/stratigraphy-and-context",
-      title: "地层与出土情境",
-    },
     {
       url: "/anthropology/comparison-and-ethics/excavation-records",
       title: "发掘记录",
@@ -62,8 +54,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "抢救民族志的限度",
     },
     {
+      url: "/religion/comparative-religion/three-teachings-are-not-one",
+      title: "三教不是一个宗教",
+    },
+    {
+      url: "/human-history/source-analyses/village-archive-evidence-workshop",
+      title: "消失村庄的六份档案：历史解释工作坊",
+    },
+    {
       url: "/anthropology/comparison-and-ethics/collaborative-indigenous-archaeology",
       title: "协作与原住民考古",
+    },
+    {
+      url: "/religion/religion-foundations/ritual-and-practice",
+      title: "仪式与实践",
     },
     {
       url: "/anthropology/culture-and-method/ethnography-as-description",
@@ -87,6 +91,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/linguistics/methods-and-frontiers/language-documentation-ethics",
       title: "语言记录伦理：谁有权决定一段声音以后还能被怎样使用",
     },
+    {
+      url: "/anthropology/urban-and-heritage/nagpra-and-repatriation",
+      title: "NAGPRA 与归还",
+    },
   ],
   "/anthropology/comparison-and-ethics/oral-tradition-and-history": [
     {
@@ -95,6 +103,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/anthropology/comparison-and-ethics/sampling-and-absence": [
+    {
+      url: "/arts/methods/exhibition-decision-workshop",
+      title: "策展推演：两幅画、一段声音与三版展签",
+    },
     {
       url: "/anthropology/prehistory-and-archaeology/stratigraphy-and-context",
       title: "地层与出土情境",
@@ -116,14 +128,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "气候考古与正在消失的记录",
     },
     {
+      url: "/anthropology/material-culture/pottery-and-style",
+      title: "陶器与风格",
+    },
+    {
       url: "/anthropology/comparison-and-ethics/collaborative-indigenous-archaeology",
       title: "协作与原住民考古",
     },
   ],
   "/anthropology/culture-and-method/anthropological-comparison": [
     {
+      url: "/anthropology/kinship-and-exchange/kinship-terminology",
+      title: "亲属称谓",
+    },
+    {
       url: "/anthropology/culture-and-method/cultural-relativism-is-a-method",
       title: "文化相对主义是一种方法",
+    },
+    {
+      url: "/anthropology/culture-and-method/emic-and-etic",
+      title: "主位与客位",
     },
   ],
   "/anthropology/culture-and-method/culture-is-not-race": [
@@ -146,6 +170,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/anthropology/culture-and-method/emic-and-etic": [
     {
+      url: "/anthropology/kinship-and-exchange/gift-and-reciprocity",
+      title: "礼物与互惠",
+    },
+    {
+      url: "/anthropology/kinship-and-exchange/kinship-terminology",
+      title: "亲属称谓",
+    },
+    {
       url: "/anthropology/comparison-and-ethics/fieldnotes-and-representation",
       title: "田野笔记与再现",
     },
@@ -159,19 +191,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/anthropology/comparison-and-ethics/salvage-ethnography-and-its-limit",
       title: "抢救民族志的限度",
     },
-    {
-      url: "/anthropology/comparison-and-ethics/fieldnotes-and-representation",
-      title: "田野笔记与再现",
-    },
   ],
   "/anthropology/culture-and-method/what-is-culture": [
     {
       url: "/anthropology/prehistory-and-archaeology/foragers-and-farmers",
       title: "采集者与农人",
-    },
-    {
-      url: "/anthropology/prehistory-and-archaeology/stratigraphy-and-context",
-      title: "地层与出土情境",
     },
     {
       url: "/anthropology/urban-and-heritage/urban-anthropology",
@@ -186,24 +210,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "课堂是被组织的时间",
     },
     {
-      url: "/anthropology/comparison-and-ethics/sampling-and-absence",
-      title: "取样与缺失",
-    },
-    {
       url: "/anthropology/prehistory-and-archaeology/human-dispersals-and-fossils",
       title: "人类扩散与化石",
     },
     {
       url: "/education/curriculum-and-teaching/bilingual-education-is-a-design",
       title: "双语教育是一种设计",
-    },
-    {
-      url: "/anthropology/comparison-and-ethics/fieldnotes-and-representation",
-      title: "田野笔记与再现",
-    },
-    {
-      url: "/anthropology/culture-and-method/cultural-relativism-is-a-method",
-      title: "文化相对主义是一种方法",
     },
     {
       url: "/anthropology/urban-and-heritage/applied-anthropology",
@@ -244,8 +256,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "聘礼不是买人",
     },
     {
+      url: "/anthropology/material-culture/pot-biography-evidence-casebook",
+      title: "一只陶罐的五段履历：器物传记案卷",
+    },
+    {
       url: "/anthropology/culture-and-method/holism-and-context",
       title: "整体论与语境",
+    },
+    {
+      url: "/anthropology/culture-and-method/emic-and-etic",
+      title: "主位与客位",
     },
     {
       url: "/anthropology/culture-and-method/ethnography-as-description",
@@ -279,6 +299,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/anthropology/kinship-and-exchange/bridewealth-is-not-a-sale",
       title: "聘礼不是买人",
     },
+    {
+      url: "/anthropology/kinship-and-exchange/kinship-terminology",
+      title: "亲属称谓",
+    },
   ],
   "/anthropology/kinship-and-exchange/property-and-persons": [
     {
@@ -298,8 +322,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "抢救民族志的限度",
     },
     {
+      url: "/anthropology/material-culture/pottery-and-style",
+      title: "陶器与风格",
+    },
+    {
       url: "/anthropology/comparison-and-ethics/collaborative-indigenous-archaeology",
       title: "协作与原住民考古",
+    },
+    {
+      url: "/anthropology/material-culture/pot-biography-evidence-casebook",
+      title: "一只陶罐的五段履历：器物传记案卷",
+    },
+  ],
+  "/anthropology/material-culture/pot-biography-evidence-casebook": [
+    {
+      url: "/anthropology/material-culture/pottery-and-style",
+      title: "陶器与风格",
     },
   ],
   "/anthropology/material-culture/pottery-and-style": [
@@ -308,14 +346,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "操作链是工序",
     },
     {
+      url: "/anthropology/comparison-and-ethics/sampling-and-absence",
+      title: "取样与缺失",
+    },
+    {
       url: "/anthropology/prehistory-and-archaeology/three-age-system-is-not-a-ladder",
       title: "三期论不是世界阶梯",
+    },
+    {
+      url: "/anthropology/material-culture/pot-biography-evidence-casebook",
+      title: "一只陶罐的五段履历：器物传记案卷",
     },
   ],
   "/anthropology/material-culture/technology-and-skill": [
     {
       url: "/anthropology/material-culture/chaine-operatoire-is-a-sequence",
       title: "操作链是工序",
+    },
+    {
+      url: "/anthropology/material-culture/pottery-and-style",
+      title: "陶器与风格",
     },
     {
       url: "/linguistics/writing-systems/script-decipherment",
@@ -365,6 +415,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/anthropology/prehistory-and-archaeology/three-age-system-is-not-a-ladder",
       title: "三期论不是世界阶梯",
     },
+    {
+      url: "/anthropology/material-culture/pot-biography-evidence-casebook",
+      title: "一只陶罐的五段履历：器物传记案卷",
+    },
   ],
   "/anthropology/prehistory-and-archaeology/cities-and-early-states": [
     {
@@ -399,19 +453,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/anthropology/prehistory-and-archaeology/cities-and-early-states",
       title: "城市与早期国家",
     },
-    {
-      url: "/anthropology/prehistory-and-archaeology/archaeological-dating",
-      title: "考古测年",
-    },
   ],
   "/anthropology/prehistory-and-archaeology/human-dispersals-and-fossils": [
     {
       url: "/anthropology/frontier/ancient-dna-and-identity-claims",
       title: "古DNA能替谁认亲",
-    },
-    {
-      url: "/anthropology/prehistory-and-archaeology/archaeological-dating",
-      title: "考古测年",
     },
   ],
   "/anthropology/prehistory-and-archaeology/stratigraphy-and-context": [
@@ -440,8 +486,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "三期论不是世界阶梯",
     },
     {
+      url: "/anthropology/material-culture/pottery-and-style",
+      title: "陶器与风格",
+    },
+    {
       url: "/linguistics/writing-systems/script-decipherment",
       title: "文字释读：未知符号怎样变成可检验的假说",
+    },
+    {
+      url: "/human-history/source-analyses/village-archive-evidence-workshop",
+      title: "消失村庄的六份档案：历史解释工作坊",
+    },
+    {
+      url: "/anthropology/material-culture/pot-biography-evidence-casebook",
+      title: "一只陶罐的五段履历：器物传记案卷",
     },
     {
       url: "/anthropology/culture-and-method/holism-and-context",
@@ -508,10 +566,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/frontier/ancient-dna-and-identity-claims",
       title: "古DNA能替谁认亲",
-    },
-    {
-      url: "/anthropology/prehistory-and-archaeology/archaeological-dating",
-      title: "考古测年",
     },
     {
       url: "/anthropology/prehistory-and-archaeology/human-dispersals-and-fossils",
@@ -844,10 +898,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "摄影史：从达盖尔银版到艺术殿堂",
     },
     {
-      url: "/arts/methods/iconography-iconology",
-      title: "图像志与图像学：如何破译一幅画的密码",
-    },
-    {
       url: "/sociology/concepts/sociology-of-culture",
       title: "文化社会学：意义如何被生产与分配",
     },
@@ -880,6 +930,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "1889 年的铁塔：计算、外观与特许",
     },
     {
+      url: "/arts/foundations/proportion-and-harmony",
+      title: "比例与和谐：美的数学",
+    },
+    {
       url: "/engineering/frontier/low-carbon-cement-circularity",
       title: "低碳水泥与循环混凝土：怎样减掉石灰石必然释放的碳",
     },
@@ -897,23 +951,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/civil/redundancy-is-an-alternate-path",
-      title: "冗余是另一条传力路径",
+      title: "冗余：另一条路存在，还必须接得住载荷",
     },
     {
       url: "/arts/architecture/villa-savoye-1929",
       title: "萨伏伊别墅：五点的出版与1931年的防水故障",
-    },
-  ],
-  "/arts/architecture/crystal-palace-1851": [
-    {
-      url: "/arts/architecture/building-as-structure",
-      title: "建筑作为结构：墙、梁与穹顶",
-    },
-  ],
-  "/arts/architecture/eiffel-tower-1889": [
-    {
-      url: "/arts/architecture/building-as-structure",
-      title: "建筑作为结构：墙、梁与穹顶",
     },
   ],
   "/arts/architecture/landscape-and-gardens": [
@@ -1055,8 +1097,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/arts/methods/great-wave-kanagawa-close-reading",
       title: "《神奈川冲浪里》细读：浪比山高之后还看见什么",
     },
+    {
+      url: "/arts/traditions/chinese-painting",
+      title: "中国书画：笔墨与意境",
+    },
   ],
   "/arts/foundations/proportion-and-harmony": [
+    {
+      url: "/arts/architecture/building-as-structure",
+      title: "建筑作为结构：墙、梁与穹顶",
+    },
     {
       url: "/arts/architecture/orders-and-arches",
       title: "柱式、拱与穹顶",
@@ -1096,10 +1146,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "神经美学之后：大脑能解释审美，还是只解释一次按键",
     },
     {
-      url: "/arts/methods/iconography-iconology",
-      title: "图像志与图像学：如何破译一幅画的密码",
-    },
-    {
       url: "/arts/aesthetics/art-as-progress",
       title: "艺术进步论：一条被艺术自己走废的单行道",
     },
@@ -1108,12 +1154,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/methods/conservation-science",
       title: "保护科学：让作品活过时间",
-    },
-  ],
-  "/arts/frontier/generative-art-authorship-provenance": [
-    {
-      url: "/law/frontier/synthetic-media-evidence",
-      title: "合成媒体进入法庭：深伪时代怎样证明一段影像是真的",
     },
   ],
   "/arts/frontier/heritage-science-imaging": [
@@ -1133,7 +1173,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/source-analyses/dunhuang-manuscripts-source-analysis",
-      title: "敦煌藏经洞文书史料剖析",
+      title: "敦煌文书：一座洞窟怎样变成可研究的世界",
     },
     {
       url: "/arts/traditions/african-art-modernity",
@@ -1157,10 +1197,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/arts/media/animation-and-comics": [
-    {
-      url: "/arts/media/film-and-moving-image",
-      title: "电影与运动影像：静止的画格如何变成运动",
-    },
     {
       url: "/literature/reading-and-reception/fandom-and-secondary-creation",
       title: "粉丝与二次创作",
@@ -1214,10 +1250,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/arts/media/fresco-and-wall-painting": [
     {
-      url: "/arts/methods/conservation-science",
-      title: "保护科学：让作品活过时间",
-    },
-    {
       url: "/arts/media/painting-media",
       title: "蛋彩、油彩与丙烯：颜料如何改变绘画",
     },
@@ -1241,6 +1273,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/arts/media/collage-is-a-construction",
       title: "拼贴是一种构造",
     },
+    {
+      url: "/arts/foundations/color-and-light",
+      title: "色彩与光",
+    },
   ],
   "/arts/media/performance-and-body-art": [
     {
@@ -1258,10 +1294,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/核物理--blackett-1925-nitrogen",
       title: "布莱克特 1925：威尔逊云室怎样把氮上的质子分叉拍成径迹",
-    },
-    {
-      url: "/arts/media/film-and-moving-image",
-      title: "电影与运动影像：静止的画格如何变成运动",
     },
     {
       url: "/arts/traditions/japanese-ukiyoe",
@@ -1306,6 +1338,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "拼贴是一种构造",
     },
   ],
+  "/arts/media/sound-and-listening": [
+    {
+      url: "/arts/methods/exhibition-decision-workshop",
+      title: "策展推演：两幅画、一段声音与三版展签",
+    },
+  ],
   "/arts/media/textiles-and-fiber-arts": [
     {
       url: "/arts/traditions/african-art-modernity",
@@ -1326,6 +1364,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "博物馆与展示的政治：谁的故事挂在墙上",
     },
     {
+      url: "/arts/methods/exhibition-decision-workshop",
+      title: "策展推演：两幅画、一段声音与三版展签",
+    },
+    {
       url: "/chemistry/milestones/graebe-liebermann-1868-alizarin",
       title: "格雷贝与利贝曼一八六八年的茜素：蒽而非萘，以及第一种对打天然物的合成媒染染料",
     },
@@ -1336,6 +1378,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/frontier/heritage-science-imaging",
       title: "技术艺术史：当一幅画同时成为光谱、元素与时间的数据体",
+    },
+    {
+      url: "/arts/architecture/building-as-structure",
+      title: "建筑作为结构：墙、梁与穹顶",
     },
     {
       url: "/arts/methods/digital-humanities-art",
@@ -1349,11 +1395,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/arts/aesthetics/art-market-and-value",
       title: "艺术市场与价值：杰作的价格是如何被制造出来的",
     },
+    {
+      url: "/arts/traditions/chinese-painting",
+      title: "中国书画：笔墨与意境",
+    },
   ],
   "/arts/methods/curatorial-practice": [
     {
       url: "/arts/aesthetics/museums-and-display",
       title: "博物馆与展示的政治：谁的故事挂在墙上",
+    },
+    {
+      url: "/arts/methods/exhibition-decision-workshop",
+      title: "策展推演：两幅画、一段声音与三版展签",
     },
     {
       url: "/arts/aesthetics/art-market-and-value",
@@ -1374,6 +1428,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "数字重建的证据边界：三维古城里哪些是真的",
     },
   ],
+  "/arts/methods/exhibition-decision-workshop": [
+    {
+      url: "/arts/methods/conservation-science",
+      title: "保护科学：让作品活过时间",
+    },
+  ],
   "/arts/methods/formal-analysis": [
     {
       url: "/arts/methods/las-meninas-close-reading",
@@ -1382,6 +1442,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/methods/great-wave-kanagawa-close-reading",
       title: "《神奈川冲浪里》细读：浪比山高之后还看见什么",
+    },
+    {
+      url: "/arts/methods/exhibition-decision-workshop",
+      title: "策展推演：两幅画、一段声音与三版展签",
     },
     {
       url: "/arts/methods/provenance-and-attribution",
@@ -1394,6 +1458,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/methods/digital-humanities-art",
       title: "数字人文与艺术史：当计算机开始读画",
+    },
+    {
+      url: "/arts/foundations/perspective-and-space",
+      title: "透视与空间：一场视觉革命",
     },
     {
       url: "/arts/methods/iconography-iconology",
@@ -1447,6 +1515,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/arts/methods/digital-humanities-art",
       title: "数字人文与艺术史：当计算机开始读画",
     },
+    {
+      url: "/arts/traditions/chinese-painting",
+      title: "中国书画：笔墨与意境",
+    },
   ],
   "/arts/methods/las-meninas-close-reading": [
     {
@@ -1466,10 +1538,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/frontier/museum-restitution-after-2020s",
       title: "2020年代之后的博物馆归还",
-    },
-    {
-      url: "/arts/methods/conservation-science",
-      title: "保护科学：让作品活过时间",
     },
     {
       url: "/arts/frontier/museum-restitution-digital-repatriation",
@@ -1604,14 +1672,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "布朗斯特–劳里 1923：酸给出质子、碱接住质子怎样被写成定义",
     },
     {
-      url: "/chemistry/concepts/catalysis-and-equilibrium",
-      title: "催化与平衡",
-    },
-    {
-      url: "/earth-science/processes/groundwater-aquifers",
-      title: "地下水与含水层",
-    },
-    {
       url: "/chemistry/concepts/electronegativity",
       title: "电负性",
     },
@@ -1632,28 +1692,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "官能团",
     },
     {
-      url: "/earth-science/concepts/silicate-weathering-thermostat",
-      title: "硅酸盐风化恒温器",
-    },
-    {
       url: "/earth-science/concepts/ocean-acidification",
       title: "海洋酸化",
     },
     {
       url: "/earth-science/processes/fluvial-processes",
       title: "河流过程与地貌",
-    },
-    {
-      url: "/chemistry/concepts/analytical-titration",
-      title: "化学分析与滴定",
-    },
-    {
-      url: "/chemistry/concepts/chemical-equilibrium",
-      title: "化学平衡",
-    },
-    {
-      url: "/chemistry/concepts/buffer-systems",
-      title: "缓冲体系",
     },
     {
       url: "/chemistry/figures/gilbert-lewis",
@@ -1674,10 +1718,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/substances/water",
       title: "水",
-    },
-    {
-      url: "/chemistry/concepts/acid-strength-is-not-concentration",
-      title: "酸的强度不是浓度",
     },
     {
       url: "/medicine/concepts/humoral-theory",
@@ -1874,10 +1914,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "布莱克特 1925：威尔逊云室怎样把氮上的质子分叉拍成径迹",
     },
     {
-      url: "/chemistry/concepts/electronegativity",
-      title: "电负性",
-    },
-    {
       url: "/chemistry/milestones/faraday-electrolysis-laws",
       title: "法拉第电解定律：电荷怎样在电极上被称成质量",
     },
@@ -1988,10 +2024,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/periodic-table",
       title: "元素周期表",
-    },
-    {
-      url: "/chemistry/concepts/mass-spectrometry",
-      title: "质谱法",
     },
     {
       url: "/cosmology/knowledge-base/多信使天文学--kilonova-r-process",
@@ -2298,8 +2330,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "化学分析与滴定",
     },
     {
+      url: "/chemistry/concepts/chemical-equilibrium",
+      title: "化学平衡",
+    },
+    {
       url: "/medicine/diseases/anxiety-disorders",
       title: "焦虑障碍",
+    },
+    {
+      url: "/chemistry/concepts/acid-strength-is-not-concentration",
+      title: "酸的强度不是浓度",
     },
     {
       url: "/chemistry/reactions/acid-base-neutralization",
@@ -2311,6 +2351,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/chemistry/concepts/catalysis-and-equilibrium": [
+    {
+      url: "/life-science/knowledge-base/分子生物学--酶与生物催化",
+      title: "酶与生物催化：速率、平衡与饱和怎样分开",
+    },
     {
       url: "/chemistry/reactions/equilibrium-constant-is-not-a-rate",
       title: "平衡常数不是速率",
@@ -2332,10 +2376,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
       title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
-    },
-    {
-      url: "/chemistry/concepts/electronegativity",
-      title: "电负性",
     },
     {
       url: "/chemistry/concepts/intermolecular-forces",
@@ -2400,14 +2440,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/太阳系--gas-giants",
       title: "气态巨行星",
-    },
-    {
-      url: "/chemistry/concepts/hydrogen-bond",
-      title: "氢键",
-    },
-    {
-      url: "/chemistry/concepts/hydrophobic-effect",
-      title: "疏水效应",
     },
     {
       url: "/chemistry/substances/water",
@@ -2484,10 +2516,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "玻尔效应",
     },
     {
-      url: "/chemistry/concepts/catalysis-and-equilibrium",
-      title: "催化与平衡",
-    },
-    {
       url: "/chemistry/concepts/reaction-kinetics",
       title: "反应速率",
     },
@@ -2500,6 +2528,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "复合时期与最后散射面",
     },
     {
+      url: "/earth-science/concepts/silicate-weathering-thermostat",
+      title: "硅酸盐风化恒温器",
+    },
+    {
       url: "/chemistry/milestones/haber-bosch-process",
       title: "哈伯-博施合成氨（1913）",
     },
@@ -2510,10 +2542,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/星际介质--褐矮星",
       title: "褐矮星",
-    },
-    {
-      url: "/chemistry/concepts/analytical-titration",
-      title: "化学分析与滴定",
     },
     {
       url: "/chemistry/concepts/chemical-thermodynamics",
@@ -2554,10 +2582,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/collision-theory",
       title: "碰撞理论",
-    },
-    {
-      url: "/chemistry/reactions/equilibrium-constant-is-not-a-rate",
-      title: "平衡常数不是速率",
     },
     {
       url: "/earth-science/processes/erosion-deposition",
@@ -2605,6 +2629,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/chemistry/concepts/chemical-thermodynamics": [
+    {
+      url: "/chemistry/concepts/catalysis-and-equilibrium",
+      title: "催化与平衡",
+    },
     {
       url: "/mathematics/concepts/multivariable-calculus",
       title: "多元微积分",
@@ -2662,6 +2690,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "欧元区财政规则与能源转型（2026）",
     },
     {
+      url: "/chemistry/reactions/equilibrium-constant-is-not-a-rate",
+      title: "平衡常数不是速率",
+    },
+    {
+      url: "/chemistry/concepts/hydrogen-bond",
+      title: "氢键",
+    },
+    {
       url: "/chemistry/concepts/thermochemistry",
       title: "热化学",
     },
@@ -2674,8 +2710,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生物标志物",
     },
     {
+      url: "/chemistry/concepts/hydrophobic-effect",
+      title: "疏水效应",
+    },
+    {
       url: "/earth-science/concepts/water-cycle",
       title: "水循环",
+    },
+    {
+      url: "/chemistry/concepts/acid-strength-is-not-concentration",
+      title: "酸的强度不是浓度",
     },
     {
       url: "/medicine/events/smallpox-eradication",
@@ -2862,10 +2906,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "光谱学",
     },
     {
-      url: "/chemistry/concepts/analytical-titration",
-      title: "化学分析与滴定",
-    },
-    {
       url: "/chemistry/reactions/polymerization",
       title: "聚合反应",
     },
@@ -2884,6 +2924,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/calvin-benson-14c-path",
       title: "碳路径：棒棒糖里最先站住的3-磷酸甘油酸",
+    },
+    {
+      url: "/chemistry/concepts/isotope-pattern-mass-spectrum-workshop",
+      title: "同位素峰簇：从峰高推回原子数",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学前沿--modified-gravity-mond",
@@ -2906,10 +2950,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/reactions/enzymatic-catalysis",
       title: "酶催化",
-    },
-    {
-      url: "/life-science/knowledge-base/分子生物学--酶与生物催化",
-      title: "酶与生物催化：让不可能的反应在体温下发生",
     },
     {
       url: "/life-science/species/deinococcus",
@@ -2940,10 +2980,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "氨",
     },
     {
-      url: "/chemistry/concepts/electronegativity",
-      title: "电负性",
-    },
-    {
       url: "/universe-physics/knowledge-base/原子物理--electron-orbitals-quantum-numbers",
       title: "电子轨道与量子数",
     },
@@ -2962,10 +2998,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/spectroscopy",
       title: "光谱学",
-    },
-    {
-      url: "/chemistry/concepts/analytical-titration",
-      title: "化学分析与滴定",
     },
     {
       url: "/chemistry/concepts/chemical-bond",
@@ -3022,10 +3054,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "弗里茨·哈伯",
     },
     {
-      url: "/chemistry/concepts/analytical-titration",
-      title: "化学分析与滴定",
-    },
-    {
       url: "/chemistry/figures/michael-faraday",
       title: "迈克尔·法拉第",
     },
@@ -3041,7 +3069,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/energy/energy-storage",
-      title: "储能：电池、抽蓄与氢",
+      title: "储能：功率、能量与往返效率怎样一起算",
     },
     {
       url: "/human-history/knowledge/科学史--电的历史",
@@ -3118,6 +3146,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/hush-1961-electron-transfer",
       title: "Hush 1961：外层电子转移的绝热理论怎样把溶液里的速率写成核坐标",
+    },
+  ],
+  "/chemistry/concepts/electronegativity": [
+    {
+      url: "/chemistry/concepts/hydrogen-bond",
+      title: "氢键",
     },
   ],
   "/chemistry/concepts/functional-groups": [
@@ -3264,6 +3298,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "重子声学振荡",
     },
   ],
+  "/chemistry/concepts/hydrogen-bond": [
+    {
+      url: "/chemistry/concepts/hydrophobic-effect",
+      title: "疏水效应",
+    },
+  ],
+  "/chemistry/concepts/hydrophobic-effect": [
+    {
+      url: "/chemistry/concepts/hydrogen-bond",
+      title: "氢键",
+    },
+  ],
   "/chemistry/concepts/intermolecular-forces": [
     {
       url: "/chemistry/concepts/surface-and-colloid-chemistry",
@@ -3330,20 +3376,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "气体定律与理想气体",
     },
     {
-      url: "/chemistry/concepts/hydrogen-bond",
-      title: "氢键",
-    },
-    {
       url: "/chemistry/concepts/solutions-and-solubility",
       title: "溶液与溶解度",
     },
     {
       url: "/chemistry/concepts/chromatography",
       title: "色谱分离",
-    },
-    {
-      url: "/chemistry/concepts/hydrophobic-effect",
-      title: "疏水效应",
     },
     {
       url: "/chemistry/substances/water",
@@ -3452,6 +3490,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Woodward–Hoffmann 1965：电环化的立体化学怎样被写成 HOMO 的对称性",
     },
   ],
+  "/chemistry/concepts/isotope-is-the-same-element": [
+    {
+      url: "/chemistry/concepts/isotope-pattern-mass-spectrum-workshop",
+      title: "同位素峰簇：从峰高推回原子数",
+    },
+  ],
+  "/chemistry/concepts/isotope-pattern-mass-spectrum-workshop": [
+    {
+      url: "/chemistry/concepts/isotope-is-the-same-element",
+      title: "同位素仍是同一种元素",
+    },
+    {
+      url: "/chemistry/concepts/mass-spectrometry",
+      title: "质谱法",
+    },
+  ],
   "/chemistry/concepts/mass-spectrometry": [
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
@@ -3508,6 +3562,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/isomerism",
       title: "同分异构",
+    },
+    {
+      url: "/chemistry/concepts/isotope-pattern-mass-spectrum-workshop",
+      title: "同位素峰簇：从峰高推回原子数",
+    },
+    {
+      url: "/chemistry/concepts/isotope-is-the-same-element",
+      title: "同位素仍是同一种元素",
     },
     {
       url: "/chemistry/frontier/pfas-destruction",
@@ -3838,10 +3900,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "保护科学：让作品活过时间",
     },
     {
-      url: "/engineering/foundations/materials-strength",
-      title: "材料强度：钢、混凝土与复合材料",
-    },
-    {
       url: "/arts/media/painting-media",
       title: "蛋彩、油彩与丙烯：颜料如何改变绘画",
     },
@@ -3985,7 +4043,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/分子生物学--酶与生物催化",
-      title: "酶与生物催化：让不可能的反应在体温下发生",
+      title: "酶与生物催化：速率、平衡与饱和怎样分开",
     },
     {
       url: "/computer-science/algorithms/monte-carlo-methods",
@@ -4018,10 +4076,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/concepts/search-matching-theory",
       title: "搜寻与匹配理论",
-    },
-    {
-      url: "/chemistry/concepts/acid-strength-is-not-concentration",
-      title: "酸的强度不是浓度",
     },
     {
       url: "/chemistry/frontier/carbon-capture-chemistry",
@@ -4176,10 +4230,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "核化学与放射化学",
     },
     {
-      url: "/chemistry/concepts/analytical-titration",
-      title: "化学分析与滴定",
-    },
-    {
       url: "/chemistry/concepts/chemical-bond",
       title: "化学键",
     },
@@ -4242,10 +4292,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "化学热力学",
     },
     {
-      url: "/chemistry/concepts/buffer-systems",
-      title: "缓冲体系",
-    },
-    {
       url: "/chemistry/concepts/raoults-law",
       title: "拉乌尔定律",
     },
@@ -4262,16 +4308,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "气态巨行星",
     },
     {
-      url: "/chemistry/concepts/hydrogen-bond",
-      title: "氢键",
-    },
-    {
       url: "/medicine/concepts/renal-physiology",
       title: "肾脏生理",
-    },
-    {
-      url: "/chemistry/concepts/hydrophobic-effect",
-      title: "疏水效应",
     },
     {
       url: "/chemistry/substances/water",
@@ -4344,6 +4382,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "电分析化学",
     },
     {
+      url: "/chemistry/concepts/electronegativity",
+      title: "电负性",
+    },
+    {
       url: "/chemistry/methods/electron-microscopy-and-surface-analysis",
       title: "电子显微与表面表征：看见形貌，也要验证化学状态",
     },
@@ -4380,16 +4422,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "红外天文学",
     },
     {
-      url: "/chemistry/concepts/analytical-titration",
-      title: "化学分析与滴定",
-    },
-    {
       url: "/chemistry/concepts/chemical-bond",
       title: "化学键",
     },
     {
       url: "/cosmology/knowledge-base/多信使天文学--gamma-ray-bursts",
       title: "伽马射线暴",
+    },
+    {
+      url: "/cosmology/knowledge-base/系外行星--transit-impostor-diagnosis",
+      title: "假行星排查：一条光变曲线的三种解释",
     },
     {
       url: "/chemistry/reactions/polymerization",
@@ -4428,6 +4470,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "诺沃肖洛夫与盖姆二〇〇四年的石墨烯：单层与双极电场效应",
     },
     {
+      url: "/chemistry/concepts/hydrogen-bond",
+      title: "氢键",
+    },
+    {
       url: "/cosmology/knowledge-base/星系天文学--赛弗特星系",
       title: "赛弗特星系",
     },
@@ -4454,10 +4500,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--苏尼亚耶夫-泽尔多维奇效应",
       title: "苏尼亚耶夫-泽尔多维奇效应",
-    },
-    {
-      url: "/chemistry/concepts/acid-strength-is-not-concentration",
-      title: "酸的强度不是浓度",
     },
     {
       url: "/chemistry/concepts/isotope-is-the-same-element",
@@ -4506,10 +4548,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/经典物理--振动与简正模式",
       title: "振动与简正模式",
-    },
-    {
-      url: "/chemistry/concepts/mass-spectrometry",
-      title: "质谱法",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--neutron-capture-nucleosynthesis",
@@ -4596,10 +4634,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "化学分析与滴定",
     },
     {
-      url: "/chemistry/concepts/buffer-systems",
-      title: "缓冲体系",
-    },
-    {
       url: "/chemistry/milestones/karlsruhe-cannizzaro-atomic-weights",
       title: "卡尔斯鲁厄 1860：坎尼扎罗小册子怎样把原子量变成公共算法",
     },
@@ -4635,19 +4669,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/medicine/figures/zhang-zhongjing",
       title: "张仲景",
     },
-    {
-      url: "/chemistry/concepts/mass-spectrometry",
-      title: "质谱法",
-    },
   ],
   "/chemistry/concepts/thermochemistry": [
     {
       url: "/chemistry/figures/lavoisier",
       title: "安托万·拉瓦锡",
-    },
-    {
-      url: "/chemistry/concepts/catalysis-and-equilibrium",
-      title: "催化与平衡",
     },
     {
       url: "/chemistry/methods/process-safety",
@@ -4666,20 +4692,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "摩尔与物质的量",
     },
     {
-      url: "/chemistry/concepts/hydrogen-bond",
-      title: "氢键",
-    },
-    {
       url: "/chemistry/reactions/combustion",
       title: "燃烧",
     },
     {
       url: "/universe-physics/knowledge-base/热力学--热质说的兴衰",
       title: "热质说的兴衰",
-    },
-    {
-      url: "/chemistry/concepts/hydrophobic-effect",
-      title: "疏水效应",
     },
     {
       url: "/chemistry/substances/carbon-allotropes",
@@ -5061,10 +5079,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/chemistry/frontier/beyond-lithium-batteries": [
-    {
-      url: "/engineering/energy/energy-storage",
-      title: "储能：电池、抽蓄与氢",
-    },
     {
       url: "/chemistry/methods/thermal-analysis",
       title: "thermal-analysis",
@@ -6163,10 +6177,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/chemistry/milestones/fischer-1894-lock-and-key": [
-    {
-      url: "/life-science/knowledge-base/分子生物学--酶与生物催化",
-      title: "酶与生物催化：让不可能的反应在体温下发生",
-    },
     {
       url: "/chemistry/concepts/medicinal-chemistry",
       title: "药物化学",
@@ -7376,10 +7386,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "弗里德尔与克拉夫茨一八七七年的烷基苯：公报上的通式",
     },
     {
-      url: "/life-science/knowledge-base/分子生物学--photosynthesis",
-      title: "光合作用：一台把阳光拆进糖里的分子机器",
-    },
-    {
       url: "/chemistry/milestones/haber-bosch-process",
       title: "哈伯-博施合成氨（1913）",
     },
@@ -7570,10 +7576,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "克雷布斯1937：柠檬酸怎样被写成催化剂",
     },
     {
-      url: "/life-science/knowledge-base/分子生物学--酶与生物催化",
-      title: "酶与生物催化：让不可能的反应在体温下发生",
-    },
-    {
       url: "/life-science/knowledge-base/生态系统--深海热泉",
       title: "深海热泉：黑暗中的生命绿洲",
     },
@@ -7600,6 +7602,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/frontier/crispr-clinical-therapy",
       title: "CRISPR 进入临床：当基因编辑第一次真正治好了一种病",
+    },
+  ],
+  "/chemistry/reactions/equilibrium-constant-is-not-a-rate": [
+    {
+      url: "/chemistry/concepts/catalysis-and-equilibrium",
+      title: "催化与平衡",
+    },
+    {
+      url: "/chemistry/concepts/isotope-is-the-same-element",
+      title: "同位素仍是同一种元素",
     },
   ],
   "/chemistry/reactions/fermentation": [
@@ -7917,7 +7929,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/foundations/materials-strength",
-      title: "材料强度：钢、混凝土与复合材料",
+      title: "材料强度：承载、变形与裂纹要分开判断",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--光学望远镜",
@@ -7973,7 +7985,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/foundations/materials-strength",
-      title: "材料强度：钢、混凝土与复合材料",
+      title: "材料强度：承载、变形与裂纹要分开判断",
     },
     {
       url: "/human-history/knowledge/古典时期--亚洲--春秋战国",
@@ -8112,10 +8124,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "莱纳斯·鲍林",
     },
     {
-      url: "/chemistry/concepts/hydrogen-bond",
-      title: "氢键",
-    },
-    {
       url: "/medicine/concepts/medical-genetics-and-genomics",
       title: "医学遗传学与基因组医学",
     },
@@ -8153,7 +8161,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/substances/proteins-chemistry": [
     {
       url: "/life-science/knowledge-base/分子生物学--蛋白质折叠",
-      title: "蛋白质折叠：从氨基酸序列到三维结构",
+      title: "蛋白质折叠：结构、稳定性与到达时间是三道题",
     },
     {
       url: "/life-science/knowledge-base/分子生物学--蛋白质组学",
@@ -8300,10 +8308,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "命名与必然性",
     },
     {
-      url: "/chemistry/concepts/hydrogen-bond",
-      title: "氢键",
-    },
-    {
       url: "/chemistry/concepts/solutions-and-solubility",
       title: "溶液与溶解度",
     },
@@ -8380,10 +8384,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/words-sentences-meaning/translation-and-translatability",
       title: "翻译与可译性：语言强迫你说出的东西",
-    },
-    {
-      url: "/education/cognition-and-memory/working-memory-and-load",
-      title: "工作记忆与认知负荷",
     },
     {
       url: "/philosophy/schools/post-structuralism",
@@ -8504,10 +8504,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/algorithms/segment-trees",
       title: "线段树",
-    },
-    {
-      url: "/mathematics/concepts/continuous-versus-uniform",
-      title: "逐点连续不是一致连续",
     },
   ],
   "/computer-science/algorithms/bloom-filter": [
@@ -8774,16 +8770,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "酶催化",
     },
     {
-      url: "/life-science/knowledge-base/分子生物学--酶与生物催化",
-      title: "酶与生物催化：让不可能的反应在体温下发生",
-    },
-    {
       url: "/medicine/concepts/immune-system",
       title: "免疫系统",
     },
     {
       url: "/life-science/knowledge-base/进化机制--自然选择",
-      title: "自然选择：从达尔文到现代综合",
+      title: "自然选择：从差异繁殖到可以计算的预测",
     },
   ],
   "/computer-science/algorithms/gradient-descent-backprop": [
@@ -8812,10 +8804,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "人工智能的数学",
     },
     {
-      url: "/mathematics/concepts/weak-versus-norm-convergence",
-      title: "弱收敛不是范数收敛",
-    },
-    {
       url: "/computer-science/concepts/neural-networks-concept",
       title: "神经网络",
     },
@@ -8838,10 +8826,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/pioneers/yann-lecun",
       title: "杨·勒坤",
-    },
-    {
-      url: "/mathematics/concepts/pointwise-versus-uniform",
-      title: "逐点收敛不是一致收敛",
     },
     {
       url: "/mathematics/concepts/optimization",
@@ -9064,10 +9048,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/computer-science/algorithms/mapreduce": [
     {
-      url: "/computer-science/concepts/delivery-semantics",
-      title: "传递语义不是业务上的恰好一次",
-    },
-    {
       url: "/computer-science/pioneers/larry-page-and-sergey-brin",
       title: "拉里·佩奇与谢尔盖·布林",
     },
@@ -9110,10 +9090,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/ergodic-theory",
       title: "遍历理论",
-    },
-    {
-      url: "/chemistry/concepts/catalysis-and-equilibrium",
-      title: "催化与平衡",
     },
     {
       url: "/life-science/frontier/protein-design-revolution",
@@ -9610,10 +9586,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "路由与交换",
     },
     {
-      url: "/computer-science/algorithms/amortized-versus-average",
-      title: "摊还不是平均情况",
-    },
-    {
       url: "/computer-science/algorithms/graph-traversal",
       title: "图的遍历（BFS 与 DFS）",
     },
@@ -9728,10 +9700,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/operating-systems",
       title: "操作系统",
-    },
-    {
-      url: "/engineering/machines/feedback-is-a-correction",
-      title: "反馈是一种修正",
     },
     {
       url: "/mathematics/mathematicians/grothendieck",
@@ -9874,10 +9842,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "流算法与草图",
     },
     {
-      url: "/earth-science/processes/watershed-hydrology",
-      title: "流域水文",
-    },
-    {
       url: "/earth-science/pioneers/marie-tharp",
       title: "玛丽·撒普",
     },
@@ -9904,10 +9868,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/systems/bigtable-2006",
       title: "Bigtable：稀疏表、Tablet 与时间戳单元",
-    },
-    {
-      url: "/economics/concepts/gdp",
-      title: "GDP（国内生产总值）",
     },
     {
       url: "/computer-science/systems/gfs-2003",
@@ -9938,10 +9898,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/theory/interactive-proofs-and-zero-knowledge",
       title: "交互式证明与零知识",
-    },
-    {
-      url: "/economics/concepts/coase-theorem",
-      title: "科斯定理",
     },
     {
       url: "/political-science/thinkers/robert-nozick",
@@ -10014,10 +9970,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/operating-systems",
       title: "操作系统",
-    },
-    {
-      url: "/mathematics/concepts/dense-versus-uncountable",
-      title: "稠密不是不可数",
     },
     {
       url: "/computer-science/pioneers/grace-hopper",
@@ -10206,10 +10158,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "巴特勒·兰普森",
     },
     {
-      url: "/mathematics/concepts/necessary-versus-sufficient",
-      title: "充分条件不是必要条件",
-    },
-    {
       url: "/mathematics/mathematicians/fermat",
       title: "费马",
     },
@@ -10392,10 +10340,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "西蒙斯变化盲视实验",
     },
     {
-      url: "/psychology/methods/psychophysics-and-signal-detection",
-      title: "心理物理学与信号检测论",
-    },
-    {
       url: "/life-science/knowledge-base/进化专题--眼睛的进化",
       title: "眼睛的进化：从光敏细胞到相机眼",
     },
@@ -10442,10 +10386,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "分治算法",
     },
     {
-      url: "/computer-science/concepts/isolation-anomalies",
-      title: "隔离异常不是同一个旋钮",
-    },
-    {
       url: "/computer-science/concepts/functional-programming",
       title: "函数式编程",
     },
@@ -10464,10 +10404,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/databases-transactions",
       title: "数据库与事务",
-    },
-    {
-      url: "/computer-science/concepts/deadlock-conditions",
-      title: "死锁不是饥饿，也不是活锁",
     },
     {
       url: "/computer-science/algorithms/skip-lists",
@@ -10536,6 +10472,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "布里丹之驴",
     },
     {
+      url: "/computer-science/concepts/quorum-intersection",
+      title: "法定人数相交不是线性一致",
+    },
+    {
       url: "/economics/concepts/money-supply",
       title: "货币供应",
     },
@@ -10558,6 +10498,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/international-relations/the-un-system",
       title: "联合国体系",
+    },
+    {
+      url: "/computer-science/concepts/two-phase-locking",
+      title: "两阶段锁不是两阶段提交",
     },
     {
       url: "/economics/economists/robert-mundell",
@@ -10664,6 +10608,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "ZooKeeper：等待自由的协调，不是又一套 Chubby 说明书",
     },
   ],
+  "/computer-science/concepts/consistency-vocabulary": [
+    {
+      url: "/computer-science/concepts/isolation-anomalies",
+      title: "隔离异常不是同一个旋钮",
+    },
+  ],
   "/computer-science/concepts/containers-and-orchestration": [
     {
       url: "/computer-science/concepts/microservices-architecture",
@@ -10686,10 +10636,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/speculative-execution-and-side-channels",
       title: "投机执行与侧信道",
-    },
-    {
-      url: "/computer-science/concepts/false-sharing",
-      title: "伪共享不是数据竞争",
     },
     {
       url: "/computer-science/concepts/gpu-and-parallel-computing",
@@ -10722,6 +10668,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/algorithms/approximate-nearest-neighbor-search",
       title: "近似最近邻搜索",
+    },
+    {
+      url: "/computer-science/algorithms/amortized-versus-average",
+      title: "摊还不是平均情况",
     },
     {
       url: "/computer-science/theory/communication-complexity",
@@ -10759,6 +10709,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/computer-science/concepts/databases-transactions": [
+    {
+      url: "/computer-science/concepts/delivery-semantics",
+      title: "传递语义不是业务上的恰好一次",
+    },
     {
       url: "/computer-science/concepts/isolation-anomalies",
       title: "隔离异常不是同一个旋钮",
@@ -10802,6 +10756,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/database-indexing-and-query-optimization",
       title: "数据库索引与查询优化",
+    },
+    {
+      url: "/computer-science/concepts/deadlock-conditions",
+      title: "死锁不是饥饿，也不是活锁",
     },
     {
       url: "/computer-science/concepts/microservices-architecture",
@@ -10876,6 +10834,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Viewstamped Replication：视图、主副本与盖章请求，不是又一份 Paxos",
     },
   ],
+  "/computer-science/concepts/deadlock-conditions": [
+    {
+      url: "/computer-science/concepts/two-phase-locking",
+      title: "两阶段锁不是两阶段提交",
+    },
+    {
+      url: "/computer-science/concepts/semaphore-versus-mutex",
+      title: "信号量不是互斥锁",
+    },
+  ],
   "/computer-science/concepts/deep-learning-architectures": [
     {
       url: "/philosophy/thinkers/averroes",
@@ -10938,6 +10906,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "X 射线晶体学：从衍射斑点到三维结构",
     },
   ],
+  "/computer-science/concepts/delivery-semantics": [
+    {
+      url: "/computer-science/concepts/isolation-anomalies",
+      title: "隔离异常不是同一个旋钮",
+    },
+    {
+      url: "/computer-science/concepts/write-ahead-log",
+      title: "预写日志不是把数据页写两遍",
+    },
+    {
+      url: "/computer-science/concepts/distributed-history-counterexample-workshop",
+      title: "执行历史工作坊：把三句系统承诺放上时间线",
+    },
+  ],
   "/computer-science/concepts/design-patterns": [
     {
       url: "/computer-science/concepts/object-oriented-programming",
@@ -10946,6 +10928,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/software-engineering",
       title: "软件工程",
+    },
+  ],
+  "/computer-science/concepts/distributed-history-counterexample-workshop": [
+    {
+      url: "/computer-science/concepts/consistency-vocabulary",
+      title: "事务一致性不是副本一致性",
     },
   ],
   "/computer-science/concepts/distributed-systems": [
@@ -11044,6 +11032,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/consistency-vocabulary",
       title: "事务一致性不是副本一致性",
+    },
+    {
+      url: "/computer-science/concepts/deadlock-conditions",
+      title: "死锁不是饥饿，也不是活锁",
     },
     {
       url: "/philosophy/thinkers/kripke",
@@ -11182,6 +11174,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "史蒂夫·沃兹尼亚克",
     },
     {
+      url: "/computer-science/concepts/priority-inversion",
+      title: "优先级反转不是死锁",
+    },
+    {
       url: "/computer-science/systems/therac-25",
       title: "Therac-25：安全从硬件联锁挪进软件之后",
     },
@@ -11261,7 +11257,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/concepts/file-systems": [
     {
       url: "/life-science/knowledge-base/分子生物学--表观遗传",
-      title: "表观遗传：不改变DNA的遗传变化",
+      title: "表观遗传：细胞记忆与跨代遗传如何分辨",
     },
     {
       url: "/computer-science/concepts/operating-systems",
@@ -11272,8 +11268,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "存储引擎：B 树与 LSM 树",
     },
     {
+      url: "/computer-science/concepts/virtual-address-translation",
+      title: "虚拟地址翻译不是交换空间",
+    },
+    {
       url: "/computer-science/concepts/virtualization",
       title: "虚拟化与容器",
+    },
+    {
+      url: "/computer-science/concepts/write-ahead-log",
+      title: "预写日志不是把数据页写两遍",
     },
     {
       url: "/computer-science/systems/gfs-2003",
@@ -11316,6 +11320,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/programming-language-design",
       title: "程序设计语言设计",
+    },
+    {
+      url: "/mathematics/concepts/necessary-versus-sufficient",
+      title: "充分条件不是必要条件",
     },
     {
       url: "/political-science/institutions/rule-of-law",
@@ -11384,6 +11392,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/software-testing",
       title: "软件测试",
+    },
+    {
+      url: "/mathematics/concepts/numerical-linear-algebra",
+      title: "数值线性代数",
     },
     {
       url: "/mathematics/theorems/four-color-theorem",
@@ -11520,10 +11532,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "神经形态与后 CMOS 计算：当搬运数据比计算更贵",
     },
     {
-      url: "/mathematics/concepts/numerical-linear-algebra",
-      title: "数值线性代数",
-    },
-    {
       url: "/computer-science/algorithms/topological-sort",
       title: "拓扑排序",
     },
@@ -11648,10 +11656,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "循证医学",
     },
     {
-      url: "/literature/contemporary-edges/distant-reading",
-      title: "远读与数字人文",
-    },
-    {
       url: "/political-science/institutions/political-parties",
       title: "政党与政党制度",
     },
@@ -11666,6 +11670,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/algorithms/pagerank",
       title: "PageRank 算法",
+    },
+  ],
+  "/computer-science/concepts/isolation-anomalies": [
+    {
+      url: "/computer-science/concepts/two-phase-locking",
+      title: "两阶段锁不是两阶段提交",
+    },
+    {
+      url: "/computer-science/concepts/consistency-vocabulary",
+      title: "事务一致性不是副本一致性",
+    },
+    {
+      url: "/computer-science/concepts/distributed-history-counterexample-workshop",
+      title: "执行历史工作坊：把三句系统承诺放上时间线",
     },
   ],
   "/computer-science/concepts/load-balancing": [
@@ -11739,7 +11757,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/分子生物学--蛋白质折叠",
-      title: "蛋白质折叠：从氨基酸序列到三维结构",
+      title: "蛋白质折叠：结构、稳定性与到达时间是三道题",
     },
     {
       url: "/earth-science/frontier/earthquake-forecasting",
@@ -11756,10 +11774,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/complexity-philosophy",
       title: "复杂性哲学",
-    },
-    {
-      url: "/education/cognition-and-memory/working-memory-and-load",
-      title: "工作记忆与认知负荷",
     },
     {
       url: "/mathematics/theorems/pythagorean-theorem",
@@ -11812,10 +11826,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/methods-and-frontiers/computational-linguistics",
       title: "计算语言学与自然语言处理",
-    },
-    {
-      url: "/education/cognition-and-memory/memory-spacing-and-transfer",
-      title: "记忆、间隔与迁移",
     },
     {
       url: "/education/education-technology/what-edtech-records",
@@ -12018,10 +12028,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "维特根斯坦",
     },
     {
-      url: "/philosophy/concepts/wu-wei",
-      title: "无为",
-    },
-    {
       url: "/philosophy/experiments/veil-of-ignorance",
       title: "无知之幕",
     },
@@ -12048,10 +12054,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/methods-and-frontiers/speech-technology",
       title: "言语技术：机器如何听懂与说出语言",
-    },
-    {
-      url: "/education/cognition-and-memory/worked-examples-and-self-explanation",
-      title: "样例与自我解释",
     },
     {
       url: "/chemistry/concepts/medicinal-chemistry",
@@ -12164,8 +12166,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/computer-science/concepts/memory-consistency-models": [
     {
-      url: "/computer-science/concepts/consistency-vocabulary",
-      title: "事务一致性不是副本一致性",
+      url: "/computer-science/concepts/deadlock-conditions",
+      title: "死锁不是饥饿，也不是活锁",
+    },
+    {
+      url: "/computer-science/concepts/false-sharing",
+      title: "伪共享不是数据竞争",
     },
     {
       url: "/computer-science/theory/attiya-bar-noy-dolev-1995",
@@ -12250,6 +12256,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "睡眠的生物学：大脑为什么必须关机",
     },
     {
+      url: "/computer-science/algorithms/amortized-versus-average",
+      title: "摊还不是平均情况",
+    },
+    {
       url: "/computer-science/concepts/false-sharing",
       title: "伪共享不是数据竞争",
     },
@@ -12271,6 +12281,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/computer-science/concepts/message-queues-and-streaming": [
+    {
+      url: "/computer-science/concepts/delivery-semantics",
+      title: "传递语义不是业务上的恰好一次",
+    },
     {
       url: "/cosmology/knowledge-base/多信使天文学--multimessenger-astronomy-overview",
       title: "多信使天文学",
@@ -12352,10 +12366,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "形式文法与乔姆斯基谱系",
     },
     {
-      url: "/linguistics/words-sentences-meaning/morphology",
-      title: "形态学：词的内部结构",
-    },
-    {
       url: "/literature/theory-and-method/narratology",
       title: "叙事学",
     },
@@ -12370,10 +12380,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/sounds-and-signs/phonetics-and-ipa",
       title: "语音学与国际音标",
-    },
-    {
-      url: "/literature/contemporary-edges/distant-reading",
-      title: "远读与数字人文",
     },
     {
       url: "/philosophy/thinkers/searle",
@@ -12436,10 +12442,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/machines/telecommunications-networks",
       title: "通信与网络工程：让消息跑赢距离",
-    },
-    {
-      url: "/mathematics/concepts/homeomorphism-versus-homotopy",
-      title: "同胚不是同伦等价",
     },
     {
       url: "/economics/knowledge-base/forex-basics",
@@ -12634,12 +12636,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "嵌入式系统",
     },
     {
+      url: "/computer-science/concepts/deadlock-conditions",
+      title: "死锁不是饥饿，也不是活锁",
+    },
+    {
+      url: "/computer-science/concepts/semaphore-versus-mutex",
+      title: "信号量不是互斥锁",
+    },
+    {
       url: "/computer-science/concepts/virtual-address-translation",
       title: "虚拟地址翻译不是交换空间",
     },
     {
       url: "/computer-science/concepts/virtualization",
       title: "虚拟化与容器",
+    },
+    {
+      url: "/computer-science/concepts/priority-inversion",
+      title: "优先级反转不是死锁",
     },
     {
       url: "/computer-science/pioneers/john-mccarthy",
@@ -12654,6 +12668,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/expert-systems-and-the-second-ai-winter",
       title: "专家系统与第二次 AI 寒冬",
+    },
+  ],
+  "/computer-science/concepts/priority-inversion": [
+    {
+      url: "/computer-science/concepts/semaphore-versus-mutex",
+      title: "信号量不是互斥锁",
     },
   ],
   "/computer-science/concepts/privacy-engineering": [
@@ -12784,6 +12804,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "形式文法与乔姆斯基谱系",
     },
   ],
+  "/computer-science/concepts/quorum-intersection": [
+    {
+      url: "/computer-science/concepts/distributed-history-counterexample-workshop",
+      title: "执行历史工作坊：把三句系统承诺放上时间线",
+    },
+  ],
   "/computer-science/concepts/real-time-systems": [
     {
       url: "/engineering/frontiers/ariane-5-flight-501",
@@ -12824,6 +12850,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/embedded-systems",
       title: "嵌入式系统",
+    },
+    {
+      url: "/computer-science/algorithms/amortized-versus-average",
+      title: "摊还不是平均情况",
     },
     {
       url: "/medicine/concepts/surgery",
@@ -13106,10 +13136,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/dialogues/klein-winnicott-play",
       title: "克莱因与温尼科特论游戏",
-    },
-    {
-      url: "/engineering/foundations/control-and-feedback",
-      title: "控制与反馈：从恒温器到自动驾驶仪",
     },
     {
       url: "/life-science/frontier/organoids-and-brain-intelligence",
@@ -13474,6 +13500,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "TCP 与可靠传输",
     },
   ],
+  "/computer-science/concepts/two-phase-locking": [
+    {
+      url: "/computer-science/concepts/isolation-anomalies",
+      title: "隔离异常不是同一个旋钮",
+    },
+  ],
   "/computer-science/concepts/type-systems": [
     {
       url: "/computer-science/concepts/compilers",
@@ -13542,10 +13574,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "南亚婆罗米系文字",
     },
     {
-      url: "/linguistics/writing-systems/writing-system-types",
-      title: "文字系统的主要类型",
-    },
-    {
       url: "/linguistics/writing-systems/language-and-writing",
       title: "语言与文字不是一回事",
     },
@@ -13572,6 +13600,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "宪法",
     },
   ],
+  "/computer-science/concepts/virtual-address-translation": [
+    {
+      url: "/computer-science/concepts/false-sharing",
+      title: "伪共享不是数据竞争",
+    },
+  ],
   "/computer-science/concepts/virtualization": [
     {
       url: "/computer-science/concepts/operating-systems",
@@ -13582,6 +13616,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "存储层级与缓存",
     },
     {
+      url: "/computer-science/concepts/virtual-address-translation",
+      title: "虚拟地址翻译不是交换空间",
+    },
+    {
       url: "/computer-science/concepts/webassembly",
       title: "WebAssembly",
     },
@@ -13590,6 +13628,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/authentication-authorization",
       title: "身份验证与授权",
+    },
+  ],
+  "/computer-science/concepts/write-ahead-log": [
+    {
+      url: "/computer-science/concepts/delivery-semantics",
+      title: "传递语义不是业务上的恰好一次",
+    },
+    {
+      url: "/computer-science/concepts/distributed-history-counterexample-workshop",
+      title: "执行历史工作坊：把三句系统承诺放上时间线",
     },
   ],
   "/computer-science/frontier/ai-for-science": [
@@ -13794,10 +13842,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/methods-and-frontiers/multilingual-ai",
       title: "多语 AI、低资源语言与评测公平",
-    },
-    {
-      url: "/linguistics/acquisition-and-mind/children-learn-language",
-      title: "儿童怎样学会语言",
     },
     {
       url: "/law/foundations/legal-profession-and-education",
@@ -14507,12 +14551,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "感知机与第一次 AI 寒冬",
     },
   ],
-  "/computer-science/pioneers/robert-tarjan": [
-    {
-      url: "/computer-science/algorithms/amortized-versus-average",
-      title: "摊还不是平均情况",
-    },
-  ],
   "/computer-science/pioneers/ron-rivest": [
     {
       url: "/computer-science/pioneers/shafi-goldwasser",
@@ -14716,12 +14754,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "ZooKeeper：等待自由的协调，不是又一套 Chubby 说明书",
     },
   ],
-  "/computer-science/systems/cpython-gil": [
-    {
-      url: "/computer-science/concepts/false-sharing",
-      title: "伪共享不是数据竞争",
-    },
-  ],
   "/computer-science/systems/demers-1987-epidemic": [
     {
       url: "/computer-science/systems/dynamo-eventually-consistent",
@@ -14733,10 +14765,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/computer-science/systems/dynamo-eventually-consistent": [
-    {
-      url: "/computer-science/concepts/quorum-intersection",
-      title: "法定人数相交不是线性一致",
-    },
     {
       url: "/computer-science/systems/bigtable-2006",
       title: "Bigtable：稀疏表、Tablet 与时间戳单元",
@@ -14774,16 +14802,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "拜占庭将军问题",
     },
     {
-      url: "/computer-science/concepts/quorum-intersection",
-      title: "法定人数相交不是线性一致",
-    },
-    {
       url: "/computer-science/theory/paxos-lamport-1998",
       title: "兼职议会与 Paxos",
-    },
-    {
-      url: "/computer-science/concepts/write-ahead-log",
-      title: "预写日志不是把数据页写两遍",
     },
     {
       url: "/computer-science/theory/castro-liskov-1999-pbft",
@@ -14819,10 +14839,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/computer-science/systems/gfs-2003": [
-    {
-      url: "/computer-science/concepts/delivery-semantics",
-      title: "传递语义不是业务上的恰好一次",
-    },
     {
       url: "/computer-science/concepts/big-data-systems",
       title: "大数据系统",
@@ -14906,12 +14922,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Tapestry：邻接表、代理路由与就近副本，不是把对象搬到键上",
     },
   ],
-  "/computer-science/systems/kafka-log-abstraction": [
-    {
-      url: "/computer-science/concepts/delivery-semantics",
-      title: "传递语义不是业务上的恰好一次",
-    },
-  ],
   "/computer-science/systems/kubernetes-controller-pattern": [
     {
       url: "/computer-science/concepts/edge-versus-level-trigger",
@@ -14986,10 +14996,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/computer-science/systems/postgresql-mvcc": [
     {
-      url: "/computer-science/concepts/isolation-anomalies",
-      title: "隔离异常不是同一个旋钮",
-    },
-    {
       url: "/computer-science/pioneers/michael-stonebraker",
       title: "迈克尔·斯通布雷克",
     },
@@ -15038,10 +15044,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/sharding-versus-replication",
       title: "分片不是复制",
-    },
-    {
-      url: "/computer-science/concepts/two-phase-locking",
-      title: "两阶段锁不是两阶段提交",
     },
     {
       url: "/computer-science/concepts/data-structures",
@@ -15197,10 +15199,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/philosophy/experiments/parfit-teletransport",
       title: "帕菲特的传送：心理连续怎样把人格同一性从重要的事情里拆走",
     },
-    {
-      url: "/computer-science/concepts/write-ahead-log",
-      title: "预写日志不是把数据页写两遍",
-    },
   ],
   "/computer-science/systems/zookeeper-2010": [
     {
@@ -15266,10 +15264,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/thinkers/gorgias",
       title: "高尔吉亚",
-    },
-    {
-      url: "/philosophy/concepts/argument",
-      title: "论证",
     },
     {
       url: "/life-science/knowledge-base/进化专题--社会性的进化",
@@ -15394,6 +15388,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/theory/randomized-algorithms",
       title: "随机算法",
+    },
+    {
+      url: "/computer-science/algorithms/amortized-versus-average",
+      title: "摊还不是平均情况",
     },
     {
       url: "/computer-science/theory/blum-micali-1984",
@@ -16529,7 +16527,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/frontier/synthetic-media-evidence",
-      title: "合成媒体进入法庭：深伪时代怎样证明一段影像是真的",
+      title: "合成媒体进入法庭：一段影像需要证明哪些事",
     },
     {
       url: "/computer-science/frontier/post-quantum-cryptography",
@@ -16825,10 +16823,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "并发与并行",
     },
     {
-      url: "/computer-science/concepts/semaphore-versus-mutex",
-      title: "信号量不是互斥锁",
-    },
-    {
       url: "/computer-science/theory/herlihy-1991-wait-free",
       title: "Herlihy 1991：等待自由怎样按共识数给并发对象分层",
     },
@@ -16964,7 +16958,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/foundations/measurement-and-tolerance",
-      title: "测量与公差：精密的代价",
+      title: "测量与公差：读数在带内，为什么仍不能直接放行",
     },
     {
       url: "/computer-science/concepts/floating-point-and-ieee754",
@@ -17153,10 +17147,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "兼职议会与 Paxos",
     },
     {
-      url: "/computer-science/concepts/two-phase-locking",
-      title: "两阶段锁不是两阶段提交",
-    },
-    {
       url: "/computer-science/pioneers/cynthia-dwork",
       title: "辛西娅·德沃克",
     },
@@ -17218,10 +17208,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/computer-science/theory/formal-grammars-chomsky-hierarchy": [
-    {
-      url: "/linguistics/words-sentences-meaning/syntax",
-      title: "句法学：结构与依存",
-    },
     {
       url: "/philosophy/isms/rationalism-ism",
       title: "理性主义",
@@ -17323,10 +17309,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/computer-science/theory/gilbert-lynch-2002-cap": [
     {
-      url: "/computer-science/concepts/quorum-intersection",
-      title: "法定人数相交不是线性一致",
-    },
-    {
       url: "/computer-science/concepts/consensus-algorithms",
       title: "分布式共识算法",
     },
@@ -17337,10 +17319,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/distributed-systems",
       title: "分布式系统",
-    },
-    {
-      url: "/computer-science/concepts/consistency-vocabulary",
-      title: "事务一致性不是副本一致性",
     },
     {
       url: "/computer-science/concepts/databases-transactions",
@@ -17631,10 +17609,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "兼职议会与 Paxos",
     },
     {
-      url: "/computer-science/concepts/two-phase-locking",
-      title: "两阶段锁不是两阶段提交",
-    },
-    {
       url: "/computer-science/concepts/databases-transactions",
       title: "数据库与事务",
     },
@@ -17767,10 +17741,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/consensus-algorithms",
       title: "分布式共识算法",
-    },
-    {
-      url: "/computer-science/concepts/isolation-anomalies",
-      title: "隔离异常不是同一个旋钮",
     },
     {
       url: "/computer-science/concepts/memory-consistency-models",
@@ -18041,16 +18011,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "纠错码理论",
     },
     {
-      url: "/linguistics/words-sentences-meaning/syntax",
-      title: "句法学：结构与依存",
-    },
-    {
       url: "/economics/debates/keynes-vs-hayek",
       title: "凯恩斯vs哈耶克：政府干预之争",
     },
     {
       url: "/computer-science/theory/kolmogorov-complexity",
       title: "柯莫哥洛夫复杂度",
+    },
+    {
+      url: "/life-science/knowledge-base/分子生物学--crick-1958-protein-synthesis",
+      title: "克里克1958：把物质、能量与序列信息分开",
     },
     {
       url: "/life-science/knowledge-base/生物技术--克隆技术",
@@ -18165,10 +18135,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "文字的起源：从记账到书写语言",
     },
     {
-      url: "/linguistics/writing-systems/writing-system-types",
-      title: "文字系统的主要类型",
-    },
-    {
       url: "/life-science/species/honeybee",
       title: "西方蜜蜂",
     },
@@ -18195,10 +18161,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/information-philosophy",
       title: "信息哲学",
-    },
-    {
-      url: "/linguistics/words-sentences-meaning/morphology",
-      title: "形态学：词的内部结构",
     },
     {
       url: "/universe-physics/dialogues/schrodinger-darwin",
@@ -18229,10 +18191,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "语言的进化：FOXP2、布洛卡区与符号能力",
     },
     {
-      url: "/linguistics/words-sentences-meaning/semantics",
-      title: "语义学：表达如何承载意义",
-    },
-    {
       url: "/economics/economists/joseph-stiglitz",
       title: "约瑟夫·斯蒂格利茨",
     },
@@ -18247,10 +18205,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/philosophical-zombies",
       title: "哲学僵尸",
-    },
-    {
-      url: "/political-science/concepts/accountability",
-      title: "政治问责",
     },
     {
       url: "/human-history/knowledge/文化交流--纸的西传",
@@ -18507,10 +18461,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/computer-science/theory/lambda-calculus-type-theory": [
-    {
-      url: "/mathematics/concepts/dense-versus-uncountable",
-      title: "稠密不是不可数",
-    },
     {
       url: "/mathematics/concepts/category-theory",
       title: "范畴论",
@@ -18840,10 +18790,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/pioneers/leslie-lamport",
       title: "莱斯利·兰波特",
-    },
-    {
-      url: "/computer-science/concepts/two-phase-locking",
-      title: "两阶段锁不是两阶段提交",
     },
     {
       url: "/computer-science/concepts/databases-transactions",
@@ -20053,7 +19999,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/多信使天文学--gw150914",
-      title: "GW150914：两个黑洞并合的第一声，不是一张照片",
+      title: "GW150914：从一段啁啾推回两个黑洞",
     },
     {
       url: "/cosmology/knowledge-base/多信使天文学--nanograv-pta-gw-background",
@@ -20125,7 +20071,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/多信使天文学--gw150914",
-      title: "GW150914：两个黑洞并合的第一声，不是一张照片",
+      title: "GW150914：从一段啁啾推回两个黑洞",
     },
   ],
   "/cosmology/knowledge-base/多信使天文学--nanograv-pta-gw-background": [
@@ -20364,10 +20310,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/系外行星--超级地球与迷你海王星",
       title: "超级地球与迷你海王星",
-    },
-    {
-      url: "/earth-science/concepts/tidal-locking",
-      title: "潮汐锁定不是海岸潮差",
     },
   ],
   "/cosmology/knowledge-base/太阳系--planetary-moons": [
@@ -20693,6 +20635,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/cosmology/knowledge-base/宇宙学基础--宇宙学原理与可观测宇宙",
       title: "宇宙学原理与可观测宇宙",
     },
+    {
+      url: "/cosmology/knowledge-base/多信使天文学--gw150914",
+      title: "GW150914：从一段啁啾推回两个黑洞",
+    },
   ],
   "/cosmology/knowledge-base/宇宙学基础--原初引力波与B模式": [
     {
@@ -20886,10 +20832,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/series",
       title: "级数",
-    },
-    {
-      url: "/mathematics/concepts/absolute-versus-conditional",
-      title: "绝对收敛不是条件收敛",
     },
     {
       url: "/mathematics/paradoxes/infinity-hotel",
@@ -21182,12 +21124,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "暗物质与暗能量",
     },
   ],
-  "/cosmology/knowledge-base/宇宙学观测--cobe-firas-1990": [
-    {
-      url: "/cosmology/knowledge-base/多信使天文学--gw150914",
-      title: "GW150914：两个黑洞并合的第一声，不是一张照片",
-    },
-  ],
   "/cosmology/knowledge-base/宇宙学观测--eddington-1919-eclipse": [
     {
       url: "/cosmology/knowledge-base/宇宙学观测--hubble-1929-velocity-distance",
@@ -21253,7 +21189,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/多信使天文学--gw150914",
-      title: "GW150914：两个黑洞并合的第一声，不是一张照片",
+      title: "GW150914：从一段啁啾推回两个黑洞",
     },
   ],
   "/cosmology/knowledge-base/宇宙学观测--leavitt-1912-period-luminosity": [
@@ -21618,6 +21554,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "红巨星与渐近巨星支",
     },
     {
+      url: "/cosmology/knowledge-base/系外行星--transit-impostor-diagnosis",
+      title: "假行星排查：一条光变曲线的三种解释",
+    },
+    {
       url: "/cosmology/knowledge-base/多信使天文学--binary-neutron-star-merger-kilonova",
       title: "双中子星并合与千新星",
     },
@@ -21798,10 +21738,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学前沿--标准汽笛与引力波宇宙学",
       title: "标准汽笛与引力波宇宙学",
-    },
-    {
-      url: "/cosmology/knowledge-base/宇宙学基础--共动距离与宇宙学红移",
-      title: "共动距离与宇宙学红移",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--光学望远镜",
@@ -22576,10 +22512,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "红巨星与渐近巨星支",
     },
     {
-      url: "/arts/architecture/building-as-structure",
-      title: "建筑作为结构：墙、梁与穹顶",
-    },
-    {
       url: "/cosmology/knowledge-base/太阳系--solar-structure-activity",
       title: "太阳的结构与活动",
     },
@@ -23122,10 +23054,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "真核细胞起源：生命最大的跨越",
     },
   ],
+  "/cosmology/knowledge-base/系外行星--transit-impostor-diagnosis": [
+    {
+      url: "/cosmology/knowledge-base/系外行星--凌星法",
+      title: "凌星法",
+    },
+  ],
   "/cosmology/knowledge-base/系外行星--凌星法": [
     {
       url: "/cosmology/knowledge-base/系外行星--51-pegasi-b-1995",
       title: "飞马座51b：四天周期打开的热木星时代",
+    },
+    {
+      url: "/cosmology/knowledge-base/系外行星--transit-impostor-diagnosis",
+      title: "假行星排查：一条光变曲线的三种解释",
     },
     {
       url: "/cosmology/knowledge-base/天体生物学--habitable-worlds-observatory",
@@ -23164,10 +23106,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/系外行星--系外行星宜居性": [
     {
-      url: "/earth-science/concepts/tidal-locking",
-      title: "潮汐锁定不是海岸潮差",
-    },
-    {
       url: "/earth-science/events/great-oxidation-event",
       title: "大氧化事件",
     },
@@ -23184,6 +23122,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/星际介质--褐矮星",
       title: "褐矮星",
+    },
+    {
+      url: "/cosmology/knowledge-base/系外行星--transit-impostor-diagnosis",
+      title: "假行星排查：一条光变曲线的三种解释",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--天文光谱学方法",
@@ -23408,10 +23350,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学基础--复合时期与最后散射面",
       title: "复合时期与最后散射面",
-    },
-    {
-      url: "/cosmology/knowledge-base/宇宙学基础--共动距离与宇宙学红移",
-      title: "共动距离与宇宙学红移",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--哈勃张力",
@@ -23674,10 +23612,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/numerical-methods",
       title: "数值方法",
-    },
-    {
-      url: "/mathematics/concepts/numerical-linear-algebra",
-      title: "数值线性代数",
     },
     {
       url: "/earth-science/processes/weather-systems",
@@ -23973,7 +23907,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/分子生物学--photosynthesis",
-      title: "光合作用：一台把阳光拆进糖里的分子机器",
+      title: "光合作用：把电子、碳和能量三本账对齐",
     },
     {
       url: "/chemistry/concepts/photochemistry",
@@ -24188,6 +24122,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "冰期与冰川作用",
     },
     {
+      url: "/earth-science/processes/isostasy-is-a-float",
+      title: "地壳均衡是一种浮力平衡",
+    },
+    {
       url: "/life-science/knowledge-base/生态系统--冻土苔原",
       title: "冻土苔原：沉睡的碳库与气候定时炸弹",
     },
@@ -24197,7 +24135,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/frontier/ancient-dna-revolution",
-      title: "古DNA革命——基因组重写人类迁徙史",
+      title: "古DNA革命：从骨骼片段到人口历史",
     },
     {
       url: "/earth-science/processes/sea-level-change",
@@ -24456,6 +24394,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "地壳均衡是一种浮力平衡",
     },
     {
+      url: "/earth-science/processes/groundwater-aquifers",
+      title: "地下水与含水层",
+    },
+    {
       url: "/mathematics/concepts/multivariable-calculus",
       title: "多元微积分",
     },
@@ -24534,10 +24476,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "大氧化事件",
     },
     {
-      url: "/anthropology/prehistory-and-archaeology/stratigraphy-and-context",
-      title: "地层与出土情境",
-    },
-    {
       url: "/universe-physics/knowledge-base/核物理--radioactive-decay",
       title: "放射性衰变",
     },
@@ -24592,10 +24530,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/soddy-1913-isotope",
       title: "索迪 1913：放射链上化学无法分开的物种怎样被写成同位素",
-    },
-    {
-      url: "/anthropology/material-culture/pottery-and-style",
-      title: "陶器与风格",
     },
     {
       url: "/chemistry/substances/noble-gases",
@@ -24686,10 +24620,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/frontier/green-hydrogen",
       title: "绿氢：用电、水和催化剂把能源链条重写一遍",
-    },
-    {
-      url: "/earth-science/concepts/milankovitch-is-not-a-season",
-      title: "米兰科维奇周期不是季节",
     },
     {
       url: "/earth-science/climate-risks/climate-proxy-is-not-a-thermometer",
@@ -24786,10 +24716,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "海斯、因布里与沙克尔顿1976：三个周期，不是年总量",
     },
     {
-      url: "/anthropology/prehistory-and-archaeology/archaeological-dating",
-      title: "考古测年",
-    },
-    {
       url: "/anthropology/frontier/climate-archaeology-and-loss",
       title: "气候考古与正在消失的记录",
     },
@@ -24802,10 +24728,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/concepts/milankovitch-is-not-a-season",
       title: "米兰科维奇周期不是季节",
-    },
-    {
-      url: "/earth-science/climate-risks/climate-proxy-is-not-a-thermometer",
-      title: "气候代用指标不是温度计",
     },
   ],
   "/earth-science/concepts/igneous-sedimentary-metamorphic-rocks": [
@@ -24936,20 +24858,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "布鲁马迪纽：上游式尾矿坝里的流态液化",
     },
     {
-      url: "/engineering/foundations/materials-strength",
-      title: "材料强度：钢、混凝土与复合材料",
-    },
-    {
       url: "/engineering/materials/mining-and-extraction",
       title: "采矿与资源提取：现代生活的物质起点",
     },
     {
       url: "/chemistry/frontier/beyond-lithium-batteries",
       title: "超越锂离子：从材料承诺到可制造电池",
-    },
-    {
-      url: "/engineering/energy/energy-storage",
-      title: "储能：电池、抽蓄与氢",
     },
     {
       url: "/chemistry/substances/catalysts",
@@ -24962,10 +24876,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/frontier/single-atom-catalysis",
       title: "单原子催化：当催化剂被拆到一个原子",
-    },
-    {
-      url: "/economics/concepts/elasticity",
-      title: "弹性",
     },
     {
       url: "/chemistry/figures/mendeleev",
@@ -25031,10 +24941,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/chemistry/concepts/organometallic-chemistry",
       title: "有机金属化学",
     },
-    {
-      url: "/economics/concepts/gdp",
-      title: "GDP（国内生产总值）",
-    },
   ],
   "/earth-science/concepts/minerals": [
     {
@@ -25044,10 +24950,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/bunsen-kirchhoff-1860-cesium",
       title: "本生与基尔霍夫一八六〇年的铯：棱镜分光镜怎样用天蓝色谱线认出第一种新元素",
-    },
-    {
-      url: "/chemistry/concepts/electronegativity",
-      title: "电负性",
     },
     {
       url: "/earth-science/processes/weathering-soil",
@@ -25192,10 +25094,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "1968 年格洛玛·挑战者号：深海钻探怎样把离脊变老钉成岩芯年龄表",
     },
     {
-      url: "/anthropology/prehistory-and-archaeology/stratigraphy-and-context",
-      title: "地层与出土情境",
-    },
-    {
       url: "/earth-science/concepts/geologic-time-scale",
       title: "地质年代表",
     },
@@ -25258,10 +25156,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/the-plastics-age",
       title: "塑料时代（1907）",
-    },
-    {
-      url: "/anthropology/material-culture/pottery-and-style",
-      title: "陶器与风格",
     },
     {
       url: "/computer-science/concepts/file-systems",
@@ -25366,10 +25260,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "城市热风险与适应：从热岛到热健康行动",
     },
     {
-      url: "/anthropology/prehistory-and-archaeology/stratigraphy-and-context",
-      title: "地层与出土情境",
-    },
-    {
       url: "/earth-science/concepts/map-projections",
       title: "地图投影",
     },
@@ -25408,6 +25298,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/material-culture/landscape-and-dwelling",
       title: "景观与居住",
+    },
+    {
+      url: "/earth-science/processes/water-budget-forensics",
+      title: "流域失踪水调查：从一个不闭合的账本找原因",
     },
     {
       url: "/anthropology/frontier/climate-archaeology-and-loss",
@@ -25480,16 +25374,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "古生物学与地层学",
     },
     {
-      url: "/earth-science/concepts/silicate-weathering-thermostat",
-      title: "硅酸盐风化恒温器",
-    },
-    {
       url: "/earth-science/processes/volcanism",
       title: "火山作用",
-    },
-    {
-      url: "/arts/architecture/building-as-structure",
-      title: "建筑作为结构：墙、梁与穹顶",
     },
     {
       url: "/earth-science/concepts/mineral-is-not-a-rock",
@@ -25552,10 +25438,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/materials/chemical-engineering",
       title: "化学工程：把烧杯里的反应放大一百万倍",
-    },
-    {
-      url: "/chemistry/concepts/buffer-systems",
-      title: "缓冲体系",
     },
     {
       url: "/medicine/concepts/endocrine-system",
@@ -26146,10 +26028,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/earth-science/events/great-oxidation-event": [
     {
-      url: "/earth-science/concepts/ice-albedo-feedback",
-      title: "冰-反照率反馈",
-    },
-    {
       url: "/chemistry/concepts/cofactors-and-coenzymes",
       title: "辅酶与辅因子",
     },
@@ -26163,7 +26041,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/分子生物学--photosynthesis",
-      title: "光合作用：一台把阳光拆进糖里的分子机器",
+      title: "光合作用：把电子、碳和能量三本账对齐",
     },
     {
       url: "/life-science/knowledge-base/关键事件--寒武纪大爆发",
@@ -26347,10 +26225,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/earth-science/events/krakatoa-1883",
       title: "喀拉喀托火山爆发（1883）",
     },
-    {
-      url: "/human-history/frontier/climate-and-history",
-      title: "气候如何终结王朝——历史气候学的前沿",
-    },
   ],
   "/earth-science/events/tohoku-2011": [
     {
@@ -26494,10 +26368,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/event-analyses/cascadia-1700-orphan-tsunami",
       title: "1700 年 1 月 26 日卡斯卡迪亚巨型逆冲：日本孤儿海啸、淹没森林与浊积岩怎样对上同一时刻",
-    },
-    {
-      url: "/mathematics/concepts/lln-versus-clt",
-      title: "大数定律不是中心极限定理",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
@@ -27186,10 +27056,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "块体运动与滑坡",
     },
     {
-      url: "/earth-science/processes/watershed-hydrology",
-      title: "流域水文",
-    },
-    {
       url: "/earth-science/concepts/soil-science-and-pedology",
       title: "土壤学与土壤发生学",
     },
@@ -27206,10 +27072,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/古代文明--古埃及",
       title: "古埃及",
-    },
-    {
-      url: "/earth-science/processes/watershed-hydrology",
-      title: "流域水文",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--宇宙网与纤维状结构",
@@ -27240,6 +27102,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/event-analyses/hays-imbrie-shackleton-1976",
       title: "海斯、因布里与沙克尔顿1976：三个周期，不是年总量",
+    },
+    {
+      url: "/earth-science/concepts/milankovitch-is-not-a-season",
+      title: "米兰科维奇周期不是季节",
     },
     {
       url: "/earth-science/pioneers/milutin-milankovitch",
@@ -27296,10 +27162,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "流体方程奇点的计算机辅助证明",
     },
     {
-      url: "/earth-science/processes/watershed-hydrology",
-      title: "流域水文",
-    },
-    {
       url: "/earth-science/processes/weather-systems",
       title: "天气系统",
     },
@@ -27344,6 +27206,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/diseases/cholera",
       title: "霍乱",
+    },
+    {
+      url: "/earth-science/processes/water-budget-forensics",
+      title: "流域失踪水调查：从一个不闭合的账本找原因",
     },
     {
       url: "/earth-science/processes/watershed-hydrology",
@@ -27674,10 +27540,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "大氧化事件",
     },
     {
-      url: "/earth-science/processes/isostasy-is-a-float",
-      title: "地壳均衡是一种浮力平衡",
-    },
-    {
       url: "/earth-science/concepts/earth-interior",
       title: "地球内部结构",
     },
@@ -27875,7 +27737,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/frontier/climate-and-history",
-      title: "气候如何终结王朝——历史气候学的前沿",
+      title: "气候与历史：从自然档案到社会后果",
     },
     {
       url: "/human-history/knowledge/远古时期--人类起源",
@@ -27902,6 +27764,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "造山运动",
     },
   ],
+  "/earth-science/processes/water-budget-forensics": [
+    {
+      url: "/earth-science/processes/watershed-hydrology",
+      title: "流域水文",
+    },
+  ],
   "/earth-science/processes/watershed-hydrology": [
     {
       url: "/engineering/frontiers/banqiao-1975-cascade",
@@ -27910,6 +27778,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/substances/semiconductors-materials",
       title: "半导体材料",
+    },
+    {
+      url: "/earth-science/processes/groundwater-aquifers",
+      title: "地下水与含水层",
     },
     {
       url: "/political-science/international-relations/african-regional-organizations",
@@ -27924,8 +27796,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "供水与排水：城市的隐形系统",
     },
     {
-      url: "/chemistry/concepts/analytical-titration",
-      title: "化学分析与滴定",
+      url: "/earth-science/processes/water-budget-forensics",
+      title: "流域失踪水调查：从一个不闭合的账本找原因",
+    },
+    {
+      url: "/life-science/knowledge-base/生态学--食物网",
+      title: "食物网：谁吃谁之外，还要问流量与反馈",
     },
     {
       url: "/engineering/energy/hydro-power",
@@ -27986,10 +27862,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "混沌理论",
     },
     {
-      url: "/earth-science/processes/watershed-hydrology",
-      title: "流域水文",
-    },
-    {
       url: "/universe-physics/knowledge-base/热力学--latent-heat",
       title: "潜热不是热容台阶",
     },
@@ -28022,10 +27894,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/processes/mass-wasting",
       title: "块体运动与滑坡",
-    },
-    {
-      url: "/earth-science/processes/watershed-hydrology",
-      title: "流域水文",
     },
     {
       url: "/life-science/knowledge-base/关键事件--陆地化",
@@ -28169,10 +28037,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/arts/media/photography-history",
       title: "摄影史：从达盖尔银版到艺术殿堂",
     },
-    {
-      url: "/human-history/source-analyses/wpa-slave-narratives-source-analysis",
-      title: "WPA 前奴隶口述史料剖析",
-    },
   ],
   "/economics/case-studies/hyperinflation-cases": [
     {
@@ -28304,6 +28168,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "日本收益率正常化与财政老龄化（2026）",
     },
   ],
+  "/economics/concepts/adverse-selection": [
+    {
+      url: "/economics/concepts/bank-run",
+      title: "银行挤兑",
+    },
+  ],
   "/economics/concepts/auction-theory": [
     {
       url: "/mathematics/knowledge-base/应用--博弈论日常应用",
@@ -28352,6 +28222,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/algorithms/q-learning",
       title: "Q 学习与强化学习",
+    },
+  ],
+  "/economics/concepts/balance-sheet-money-workshop": [
+    {
+      url: "/economics/concepts/bank-run",
+      title: "银行挤兑",
+    },
+  ],
+  "/economics/concepts/bank-run": [
+    {
+      url: "/economics/concepts/liquidity-trap",
+      title: "流动性陷阱",
+    },
+    {
+      url: "/economics/concepts/balance-sheet-money-workshop",
+      title: "双账本推演：贷款创造了什么",
     },
   ],
   "/economics/concepts/behavioral-finance": [
@@ -28806,8 +28692,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "财政乘数",
     },
     {
-      url: "/economics/concepts/liquidity-trap",
-      title: "流动性陷阱",
+      url: "/economics/concepts/balance-sheet-money-workshop",
+      title: "双账本推演：贷款创造了什么",
     },
   ],
   "/economics/concepts/debt-sustainability-macro-framework": [
@@ -28942,10 +28828,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学前沿--标准汽笛与引力波宇宙学",
       title: "标准汽笛与引力波宇宙学",
-    },
-    {
-      url: "/mathematics/concepts/independent-versus-uncorrelated",
-      title: "独立不是不相关",
     },
     {
       url: "/mathematics/concepts/functional-analysis",
@@ -29233,7 +29115,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/energy/energy-storage",
-      title: "储能：电池、抽蓄与氢",
+      title: "储能：功率、能量与往返效率怎样一起算",
     },
     {
       url: "/computer-science/pioneers/dennis-ritchie",
@@ -29268,16 +29150,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "聚合物化学",
     },
     {
+      url: "/economics/concepts/coase-theorem",
+      title: "科斯定理",
+    },
+    {
       url: "/computer-science/concepts/type-systems",
       title: "类型系统",
     },
     {
       url: "/political-science/institutions/federalism",
       title: "联邦制与单一制",
-    },
-    {
-      url: "/earth-science/processes/watershed-hydrology",
-      title: "流域水文",
     },
     {
       url: "/economics/policy-analyses/london-congestion-charge",
@@ -29373,6 +29255,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/economics/concepts/liquidity-trap",
       title: "流动性陷阱",
     },
+    {
+      url: "/economics/concepts/gdp",
+      title: "GDP（国内生产总值）",
+    },
+  ],
+  "/economics/concepts/fisher-equation": [
+    {
+      url: "/economics/concepts/liquidity-trap",
+      title: "流动性陷阱",
+    },
+    {
+      url: "/economics/concepts/balance-sheet-money-workshop",
+      title: "双账本推演：贷款创造了什么",
+    },
   ],
   "/economics/concepts/foreign-exchange": [
     {
@@ -29382,6 +29278,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/concepts/fisher-equation",
       title: "费雪方程",
+    },
+    {
+      url: "/economics/concepts/crowding-out",
+      title: "挤出",
     },
     {
       url: "/economics/economists/robert-mundell",
@@ -29458,10 +29358,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "积极心理学",
     },
     {
-      url: "/economics/concepts/crowding-out",
-      title: "挤出",
-    },
-    {
       url: "/philosophy/thinkers/bentham",
       title: "杰里米·边沁",
     },
@@ -29496,6 +29392,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/dialogues/seligman-csikszentmihalyi-happiness",
       title: "塞利格曼vs契克森米哈赖：幸福是什么",
+    },
+    {
+      url: "/economics/concepts/balance-sheet-money-workshop",
+      title: "双账本推演：贷款创造了什么",
     },
     {
       url: "/mathematics/theorems/fundamental-theorem-of-calculus",
@@ -29544,10 +29444,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "集合论",
     },
     {
-      url: "/mathematics/concepts/compact-versus-connected",
-      title: "紧致不是连通",
-    },
-    {
       url: "/mathematics/concepts/matrix",
       title: "矩阵与行列式",
     },
@@ -29562,10 +29458,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/economists/leon-walras",
       title: "莱昂·瓦尔拉斯",
-    },
-    {
-      url: "/mathematics/concepts/continuous-versus-differentiable",
-      title: "连续不是可导",
     },
     {
       url: "/mathematics/concepts/continuity",
@@ -29588,10 +29480,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "拓扑学",
     },
     {
-      url: "/mathematics/concepts/homeomorphism-versus-homotopy",
-      title: "同胚不是同伦等价",
-    },
-    {
       url: "/mathematics/mathematicians/hilbert",
       title: "希尔伯特",
     },
@@ -29600,16 +29488,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "线性规划",
     },
     {
-      url: "/mathematics/concepts/consistency-versus-independence",
-      title: "相对一致不是独立",
-    },
-    {
       url: "/economics/economists/john-nash",
       title: "约翰·纳什",
-    },
-    {
-      url: "/mathematics/concepts/continuous-versus-uniform",
-      title: "逐点连续不是一致连续",
     },
     {
       url: "/computer-science/algorithms/floyd-warshall",
@@ -29692,10 +29572,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "纺织与纤维艺术：被降格为「工艺」的那门艺术",
     },
     {
-      url: "/engineering/machines/industrial-engineering-and-quality",
-      title: "工业工程与质量：把变异当作研究对象",
-    },
-    {
       url: "/psychology/knowledge-base/io-psychology",
       title: "工业与组织心理学：把科学带进办公室",
     },
@@ -29736,10 +29612,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "疲劳与断裂：裂纹怎样在远低于静强度时把结构写完",
     },
     {
-      url: "/sociology/concepts/emotions-and-emotional-labor",
-      title: "情感与情感劳动：被买下的那份笑容",
-    },
-    {
       url: "/arts/aesthetics/design-and-everyday-objects",
       title: "设计与日常物：为什么有的门会被推错",
     },
@@ -29778,10 +29650,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/economics/concepts/inflation": [
     {
-      url: "/economics/concepts/fiscal-multiplier",
-      title: "财政乘数",
-    },
-    {
       url: "/economics/concepts/engels-law",
       title: "恩格尔定律",
     },
@@ -29794,20 +29662,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "货币制度",
     },
     {
-      url: "/economics/concepts/crowding-out",
-      title: "挤出",
-    },
-    {
       url: "/economics/debates/cryptocurrency-debate",
       title: "加密货币：革命还是骗局？",
     },
     {
       url: "/political-science/international-relations/economic-sanctions",
       title: "经济制裁",
-    },
-    {
-      url: "/economics/concepts/liquidity-trap",
-      title: "流动性陷阱",
     },
     {
       url: "/human-history/knowledge/中世纪--非洲--马里帝国",
@@ -29836,6 +29696,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/institutions/central-bank-independence-political-economy",
       title: "中央银行独立的政治经济学",
+    },
+    {
+      url: "/economics/concepts/gdp",
+      title: "GDP（国内生产总值）",
     },
   ],
   "/economics/concepts/inflation-mechanism": [
@@ -29888,10 +29752,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/theories/keynesian-economics",
       title: "凯恩斯主义经济学",
-    },
-    {
-      url: "/economics/concepts/liquidity-trap",
-      title: "流动性陷阱",
     },
     {
       url: "/economics/case-studies/japan-yield-normalization-aging-fiscal-2026",
@@ -29950,10 +29810,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/古典时期--欧洲--古希腊",
       title: "古希腊",
-    },
-    {
-      url: "/human-history/knowledge/事件--黑死病",
-      title: "黑死病",
     },
     {
       url: "/economics/economists/gary-becker",
@@ -30048,10 +29904,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "移民与难民政治",
     },
     {
-      url: "/education/frontier/covid-learning-loss-is-not-one-curve",
-      title: "疫情学习损失不是一条曲线",
-    },
-    {
       url: "/economics/case-studies/india-macro-diagnosis-2026",
       title: "印度宏观经济诊断（2026）",
     },
@@ -30098,10 +29950,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "简单机械：杠杆、轮轴与斜面",
     },
     {
-      url: "/economics/concepts/adverse-selection",
-      title: "逆向选择",
-    },
-    {
       url: "/economics/case-studies/eurozone-crisis",
       title: "欧债危机",
     },
@@ -30112,20 +29960,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/knowledge-base/central-banking-monetary-transmission",
       title: "央行与货币政策传导：现代经济的神经中枢",
-    },
-    {
-      url: "/economics/concepts/bank-run",
-      title: "银行挤兑",
-    },
-  ],
-  "/economics/concepts/liquidity-trap": [
-    {
-      url: "/economics/concepts/fiscal-multiplier",
-      title: "财政乘数",
-    },
-    {
-      url: "/economics/concepts/crowding-out",
-      title: "挤出",
     },
     {
       url: "/economics/concepts/bank-run",
@@ -30184,10 +30018,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "剑桥资本争论：赢了论证，输了教科书",
     },
     {
-      url: "/mathematics/concepts/continuous-versus-differentiable",
-      title: "连续不是可导",
-    },
-    {
       url: "/computer-science/concepts/deep-learning-architectures",
       title: "深度学习架构",
     },
@@ -30222,10 +30052,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "行为经济学理论",
     },
     {
-      url: "/philosophy/concepts/truth",
-      title: "真理",
-    },
-    {
       url: "/economics/concepts/short-selling",
       title: "做空",
     },
@@ -30254,10 +30080,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/粒子物理--standard-model-overview",
       title: "标准模型概览",
-    },
-    {
-      url: "/political-science/frontier/sortition-deliberative-democracy",
-      title: "抽签治国的复兴：公民大会与协商民主的制度化实验",
     },
     {
       url: "/psychology/experiments/darley-latane-1968",
@@ -30542,6 +30364,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/events/antibiotic-era",
       title: "抗生素时代的开启（1942）",
+    },
+    {
+      url: "/economics/concepts/coase-theorem",
+      title: "科斯定理",
+    },
+    {
+      url: "/economics/concepts/adverse-selection",
+      title: "逆向选择",
     },
     {
       url: "/medicine/ethics/organ-allocation-ethics",
@@ -30980,10 +30810,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "比尔·盖茨",
     },
     {
-      url: "/engineering/foundations/measurement-and-tolerance",
-      title: "测量与公差：精密的代价",
-    },
-    {
       url: "/economics/concepts/industrial-organization",
       title: "产业组织理论",
     },
@@ -31202,6 +31028,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "存储引擎：B 树与 LSM 树",
     },
     {
+      url: "/economics/concepts/elasticity",
+      title: "弹性",
+    },
+    {
       url: "/economics/knowledge-base/real-estate-guide",
       title: "房地产经济学实用指南",
     },
@@ -31220,6 +31050,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--哈勃空间望远镜",
       title: "哈勃空间望远镜",
+    },
+    {
+      url: "/economics/concepts/crowding-out",
+      title: "挤出",
+    },
+    {
+      url: "/economics/concepts/coase-theorem",
+      title: "科斯定理",
     },
     {
       url: "/computer-science/concepts/garbage-collection",
@@ -31258,8 +31096,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "贪心算法",
     },
     {
-      url: "/computer-science/concepts/false-sharing",
-      title: "伪共享不是数据竞争",
+      url: "/education/cognition-and-memory/project-star-class-size",
+      title: "田纳西 STAR：班额被随机之后测到了什么",
     },
     {
       url: "/medicine/public-health/health-economic-evaluation-priority-setting",
@@ -31318,28 +31156,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "奥肯定律",
     },
     {
-      url: "/economics/concepts/fiscal-multiplier",
-      title: "财政乘数",
-    },
-    {
       url: "/economics/frontier/inflation-after-2021",
       title: "大通胀复盘：2021–2025 年的诊断之争与政策账单",
     },
     {
-      url: "/economics/concepts/fisher-equation",
-      title: "费雪方程",
-    },
-    {
-      url: "/economics/concepts/crowding-out",
-      title: "挤出",
-    },
-    {
       url: "/economics/debates/rational-expectations",
       title: "理性预期vs适应性预期",
-    },
-    {
-      url: "/economics/concepts/liquidity-trap",
-      title: "流动性陷阱",
     },
     {
       url: "/economics/policy-analyses/volcker-disinflation-policy",
@@ -31704,16 +31526,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "布隆过滤器",
     },
     {
-      url: "/engineering/foundations/measurement-and-tolerance",
-      title: "测量与公差：精密的代价",
-    },
-    {
       url: "/mathematics/theorems/law-of-large-numbers",
       title: "大数定律",
-    },
-    {
-      url: "/mathematics/concepts/lln-versus-clt",
-      title: "大数定律不是中心极限定理",
     },
     {
       url: "/engineering/energy/geothermal-and-tidal",
@@ -31788,10 +31602,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "明斯基与法玛对话：价格有效，金融为何仍会崩溃",
     },
     {
-      url: "/economics/concepts/adverse-selection",
-      title: "逆向选择",
-    },
-    {
       url: "/economics/knowledge-base/options-derivatives-black-scholes",
       title: "期权与Black-Scholes方程：为不确定性定价",
     },
@@ -31822,10 +31632,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/太阳系--solar-structure-activity",
       title: "太阳的结构与活动",
-    },
-    {
-      url: "/computer-science/algorithms/amortized-versus-average",
-      title: "摊还不是平均情况",
     },
     {
       url: "/economics/debates/carbon-tax-vs-cap-and-trade",
@@ -31870,10 +31676,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/formal-methods-and-verification",
       title: "形式化方法与程序验证",
-    },
-    {
-      url: "/economics/concepts/bank-run",
-      title: "银行挤兑",
     },
     {
       url: "/economics/knowledge-base/efficient-market-hypothesis",
@@ -31984,16 +31786,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "比雅尼·斯特劳斯特鲁普",
     },
     {
-      url: "/political-science/frontier/sortition-deliberative-democracy",
-      title: "抽签治国的复兴：公民大会与协商民主的制度化实验",
-    },
-    {
       url: "/philosophy/experiments/trolley-problem",
       title: "电车难题",
     },
     {
       url: "/computer-science/theory/distributed-computing-theory",
       title: "分布式计算理论",
+    },
+    {
+      url: "/political-science/frontier/sortition-deliberative-democracy",
+      title: "公民大会：抽签、协商与制度回应",
     },
     {
       url: "/medicine/frontier/fair-health-priority-setting",
@@ -32022,10 +31824,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/knowledge-base/应用--决策科学导论",
       title: "决策科学导论",
-    },
-    {
-      url: "/computer-science/concepts/two-phase-locking",
-      title: "两阶段锁不是两阶段提交",
     },
     {
       url: "/philosophy/thinkers/rousseau",
@@ -32070,6 +31868,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/experiments/tversky-1972-elimination-by-aspects",
       title: "特沃斯基 1972：选择怎样被写成按方面的隐蔽逐次剔除",
+    },
+    {
+      url: "/political-science/institutions/ballot-to-seat-workshop",
+      title: "同一百张选票的制度工作坊",
     },
     {
       url: "/political-science/institutions/constitutionalism-separation-of-powers",
@@ -32192,10 +31994,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "草原：火与草的共舞",
     },
     {
-      url: "/earth-science/processes/groundwater-aquifers",
-      title: "地下水与含水层",
-    },
-    {
       url: "/psychology/knowledge-base/cooperation-science",
       title: "合作的科学",
     },
@@ -32230,10 +32028,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--射电望远镜",
       title: "射电望远镜",
-    },
-    {
-      url: "/life-science/knowledge-base/生态学--食物网",
-      title: "食物网：营养级、关键种与级联效应",
     },
     {
       url: "/computer-science/theory/algorithmic-game-theory",
@@ -32313,10 +32107,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/economics/debates/free-trade-fair-trade": [
-    {
-      url: "/economics/theories/comparative-advantage",
-      title: "比较优势理论",
-    },
     {
       url: "/human-history/knowledge/人物--拿破仑",
       title: "拿破仑",
@@ -32562,10 +32352,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/economics/economists/david-ricardo": [
     {
-      url: "/economics/theories/comparative-advantage",
-      title: "比较优势理论",
-    },
-    {
       url: "/economics/theories/supply-demand",
       title: "供需理论",
     },
@@ -32806,12 +32592,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "自由意志主义",
     },
   ],
-  "/economics/economists/paul-krugman": [
-    {
-      url: "/economics/theories/comparative-advantage",
-      title: "比较优势理论",
-    },
-  ],
   "/economics/economists/paul-samuelson": [
     {
       url: "/economics/theories/heckscher-ohlin-model",
@@ -32845,10 +32625,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/economics/economists/ronald-coase": [
-    {
-      url: "/law/private-law/conflict-of-laws",
-      title: "冲突法：跨境民事关系适用哪一套规则",
-    },
     {
       url: "/economics/economists/douglass-north",
       title: "道格拉斯·诺思",
@@ -32964,10 +32740,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/frontier/computational-social-science-frontier",
       title: "计算社会科学的可审计测量",
-    },
-    {
-      url: "/education/cognition-and-memory/randomized-trials-in-education",
-      title: "教育里的随机对照",
     },
     {
       url: "/medicine/events/tobacco-control-movement",
@@ -33552,10 +33324,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "细胞呼吸与能量代谢：每个细胞里的发电厂",
     },
     {
-      url: "/political-science/thinkers/james-madison",
-      title: "詹姆斯·麦迪逊",
-    },
-    {
       url: "/human-history/knowledge/文明--中华文明",
       title: "中华文明",
     },
@@ -33638,10 +33406,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生物多样性：保护地球的生命网络",
     },
     {
-      url: "/mathematics/concepts/numerical-linear-algebra",
-      title: "数值线性代数",
-    },
-    {
       url: "/computer-science/algorithms/convex-hull",
       title: "凸包算法",
     },
@@ -33716,10 +33480,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "动态规划",
     },
     {
-      url: "/medicine/concepts/incidence-and-prevalence",
-      title: "发病率与患病率",
-    },
-    {
       url: "/medicine/diseases/liver-disease",
       title: "肝硬化与慢性肝病",
     },
@@ -33738,10 +33498,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/theorists/gabriele-oettingen",
       title: "加布里埃尔·厄廷根",
-    },
-    {
-      url: "/mathematics/concepts/absolute-versus-conditional",
-      title: "绝对收敛不是条件收敛",
     },
     {
       url: "/philosophy/experiments/repugnant-conclusion",
@@ -33864,10 +33620,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/learning-foundations/perry-preschool-study",
       title: "佩里学前：123 名儿童被随机之后，成年表上还剩什么",
-    },
-    {
-      url: "/education/cognition-and-memory/project-star-class-size",
-      title: "田纳西 STAR：班额被随机之后测到了什么",
     },
   ],
   "/economics/policy-analyses/volcker-disinflation-policy": [
@@ -34324,10 +34076,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "普罗泰戈拉",
     },
     {
-      url: "/medicine/concepts/herd-immunity-threshold",
-      title: "群体免疫阈值",
-    },
-    {
       url: "/philosophy/questions/what-is-justice",
       title: "什么是正义？",
     },
@@ -34394,10 +34142,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "超级工程：成本超支与风险政治",
     },
     {
-      url: "/computer-science/concepts/quorum-intersection",
-      title: "法定人数相交不是线性一致",
-    },
-    {
       url: "/law/private-law/law-and-economics",
       title: "法经济学：把激励写进规则",
     },
@@ -34428,10 +34172,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/thinkers/han-feizi-legalism",
       title: "韩非子与法家",
-    },
-    {
-      url: "/law/frontier/synthetic-media-evidence",
-      title: "合成媒体进入法庭：深伪时代怎样证明一段影像是真的",
     },
     {
       url: "/chemistry/concepts/analytical-titration",
@@ -34582,10 +34322,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "约瑟夫·斯蒂格利茨",
     },
     {
-      url: "/political-science/concepts/political-representation",
-      title: "政治代表",
-    },
-    {
       url: "/political-science/concepts/accountability",
       title: "政治问责",
     },
@@ -34620,10 +34356,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/systems/cpython-gil",
       title: "CPython 的 GIL",
-    },
-    {
-      url: "/law/judgment-analyses/donoghue-v-stevenson-duty-of-care",
-      title: "Donoghue v Stevenson 判决剖析",
     },
     {
       url: "/computer-science/systems/dynamo-eventually-consistent",
@@ -34696,10 +34428,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "程序设计语言设计",
     },
     {
-      url: "/computer-science/concepts/delivery-semantics",
-      title: "传递语义不是业务上的恰好一次",
-    },
-    {
       url: "/economics/concepts/creative-destruction",
       title: "创造性破坏",
     },
@@ -34738,10 +34466,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/制度--封建制度",
       title: "封建制度",
-    },
-    {
-      url: "/computer-science/concepts/isolation-anomalies",
-      title: "隔离异常不是同一个旋钮",
     },
     {
       url: "/human-history/knowledge/经济史--工业革命的经济根源",
@@ -34832,10 +34556,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "儒学扩展：从先秦到现代新儒家",
     },
     {
-      url: "/computer-science/concepts/consistency-vocabulary",
-      title: "事务一致性不是副本一致性",
-    },
-    {
       url: "/computer-science/concepts/databases-transactions",
       title: "数据库与事务",
     },
@@ -34876,10 +34596,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "郁金香狂热",
     },
     {
-      url: "/computer-science/concepts/write-ahead-log",
-      title: "预写日志不是把数据页写两遍",
-    },
-    {
       url: "/economics/economists/joseph-stiglitz",
       title: "约瑟夫·斯蒂格利茨",
     },
@@ -34901,10 +34617,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/judgment-analyses/van-gend-en-loos-direct-effect",
-      title: "Van Gend en Loos 判决剖析",
+      title: "Van Gend en Loos：个人怎样在国内法院援引条约",
     },
   ],
   "/economics/theories/keynesian-economics": [
+    {
+      url: "/economics/concepts/fiscal-multiplier",
+      title: "财政乘数",
+    },
     {
       url: "/economics/case-studies/great-depression",
       title: "大萧条",
@@ -34916,6 +34636,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/debates/rational-expectations",
       title: "理性预期vs适应性预期",
+    },
+    {
+      url: "/economics/concepts/liquidity-trap",
+      title: "流动性陷阱",
     },
     {
       url: "/economics/concepts/says-law",
@@ -35194,6 +34918,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "阿克苏姆王国",
     },
     {
+      url: "/economics/theories/comparative-advantage",
+      title: "比较优势理论",
+    },
+    {
       url: "/human-history/knowledge/文明--波斯",
       title: "波斯",
     },
@@ -35296,8 +35024,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "按曲线评分是排名",
     },
     {
+      url: "/education/cognition-and-memory/working-memory-and-load",
+      title: "工作记忆与认知负荷",
+    },
+    {
+      url: "/education/cognition-and-memory/memory-spacing-and-transfer",
+      title: "记忆、间隔与迁移",
+    },
+    {
       url: "/education/learning-foundations/teacher-expectation-is-not-a-measure",
       title: "教师期望不是测量",
+    },
+    {
+      url: "/education/cognition-and-memory/randomized-trials-in-education",
+      title: "教育里的随机对照",
     },
     {
       url: "/education/curriculum-and-teaching/lau-v-nichols-1974",
@@ -35319,11 +35059,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/education/cognition-and-memory/project-star-class-size",
       title: "田纳西 STAR：班额被随机之后测到了什么",
     },
+    {
+      url: "/education/comparison-and-policy/summer-setback-is-not-one-number",
+      title: "夏季下滑不是一个数字",
+    },
+    {
+      url: "/education/cognition-and-memory/worked-examples-and-self-explanation",
+      title: "样例与自我解释",
+    },
+    {
+      url: "/education/cognition-and-memory/classroom-evidence-casebook",
+      title: "一堂课的证据案卷：答对之后还要看什么",
+    },
   ],
   "/education/assessment-and-equity/formative-assessment-in-use": [
     {
       url: "/education/curriculum-and-teaching/wait-time-is-a-pause",
       title: "等待时间是停顿",
+    },
+    {
+      url: "/education/cognition-and-memory/classroom-evidence-casebook",
+      title: "一堂课的证据案卷：答对之后还要看什么",
     },
   ],
   "/education/assessment-and-equity/funding-formulas-and-teachability": [
@@ -35388,10 +35144,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "塞拉诺诉普里斯特：学区房产没有被写成儿童的智力",
     },
   ],
+  "/education/cognition-and-memory/classroom-evidence-casebook": [
+    {
+      url: "/education/cognition-and-memory/worked-examples-and-self-explanation",
+      title: "样例与自我解释",
+    },
+  ],
   "/education/cognition-and-memory/memory-spacing-and-transfer": [
     {
-      url: "/education/learning-foundations/teacher-expectation-is-not-a-measure",
-      title: "教师期望不是测量",
+      url: "/education/cognition-and-memory/worked-examples-and-self-explanation",
+      title: "样例与自我解释",
+    },
+    {
+      url: "/education/cognition-and-memory/classroom-evidence-casebook",
+      title: "一堂课的证据案卷：答对之后还要看什么",
     },
     {
       url: "/education/learning-foundations/play-is-a-practice",
@@ -35400,6 +35166,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/phenomena/state-dependent-memory",
       title: "状态依赖记忆与场景依赖记忆",
+    },
+  ],
+  "/education/cognition-and-memory/metacognition-is-a-judgment": [
+    {
+      url: "/education/cognition-and-memory/memory-spacing-and-transfer",
+      title: "记忆、间隔与迁移",
+    },
+    {
+      url: "/education/cognition-and-memory/worked-examples-and-self-explanation",
+      title: "样例与自我解释",
     },
   ],
   "/education/cognition-and-memory/project-star-class-size": [
@@ -35421,6 +35197,28 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/education/cognition-and-memory/project-star-class-size",
       title: "田纳西 STAR：班额被随机之后测到了什么",
     },
+    {
+      url: "/education/comparison-and-policy/summer-setback-is-not-one-number",
+      title: "夏季下滑不是一个数字",
+    },
+    {
+      url: "/education/frontier/covid-learning-loss-is-not-one-curve",
+      title: "疫情学习损失不是一条曲线",
+    },
+  ],
+  "/education/cognition-and-memory/worked-examples-and-self-explanation": [
+    {
+      url: "/education/cognition-and-memory/working-memory-and-load",
+      title: "工作记忆与认知负荷",
+    },
+    {
+      url: "/education/cognition-and-memory/memory-spacing-and-transfer",
+      title: "记忆、间隔与迁移",
+    },
+    {
+      url: "/education/cognition-and-memory/classroom-evidence-casebook",
+      title: "一堂课的证据案卷：答对之后还要看什么",
+    },
   ],
   "/education/cognition-and-memory/working-memory-and-load": [
     {
@@ -35434,6 +35232,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/phenomena/habituation-is-not-fatigue",
       title: "习惯化不是肌肉疲劳",
+    },
+    {
+      url: "/education/cognition-and-memory/worked-examples-and-self-explanation",
+      title: "样例与自我解释",
     },
   ],
   "/education/comparison-and-policy/colonial-curriculum-and-language": [
@@ -35455,6 +35257,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/education/comparison-and-policy/schooling-expansion-in-sub-saharan-africa": [
+    {
+      url: "/education/frontier/covid-learning-loss-is-not-one-curve",
+      title: "疫情学习损失不是一条曲线",
+    },
+  ],
+  "/education/comparison-and-policy/summer-setback-is-not-one-number": [
     {
       url: "/education/frontier/covid-learning-loss-is-not-one-curve",
       title: "疫情学习损失不是一条曲线",
@@ -35497,9 +35305,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/education/learning-foundations/teacher-expectation-is-not-a-measure",
       title: "教师期望不是测量",
     },
+  ],
+  "/education/curriculum-and-teaching/wait-time-is-a-pause": [
     {
-      url: "/education/comparison-and-policy/summer-setback-is-not-one-number",
-      title: "夏季下滑不是一个数字",
+      url: "/education/learning-foundations/teacher-expectation-is-not-a-measure",
+      title: "教师期望不是测量",
     },
   ],
   "/education/education-technology/adaptive-systems-are-not-tutors": [
@@ -35548,10 +35358,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/education/learning-foundations/perry-preschool-study": [
     {
-      url: "/education/cognition-and-memory/randomized-trials-in-education",
-      title: "教育里的随机对照",
-    },
-    {
       url: "/education/learning-foundations/early-childhood-is-an-institution",
       title: "学前是一种制度",
     },
@@ -35560,10 +35366,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/judgment-analyses/green-v-county-school-board-1968",
       title: "格林案：自由选择没有把双轨学校收成一所学校",
-    },
-    {
-      url: "/education/learning-foundations/teacher-expectation-is-not-a-measure",
-      title: "教师期望不是测量",
     },
     {
       url: "/education/curriculum-and-teaching/lau-v-nichols-1974",
@@ -35578,10 +35380,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "塞拉诺诉普里斯特：学区房产没有被写成儿童的智力",
     },
     {
-      url: "/education/comparison-and-policy/summer-setback-is-not-one-number",
-      title: "夏季下滑不是一个数字",
-    },
-    {
       url: "/law/judgment-analyses/handyside-v-uk-expression-margin",
       title: "Handyside v. United Kingdom 判决剖析",
     },
@@ -35594,19 +35392,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/education/learning-foundations/teacher-expectation-is-not-a-measure": [
     {
-      url: "/education/assessment-and-equity/grading-on-a-curve-is-a-ranking",
-      title: "按曲线评分是排名",
-    },
-  ],
-  "/education/learning-foundations/teaching-is-not-pouring": [
-    {
       url: "/education/curriculum-and-teaching/wait-time-is-a-pause",
       title: "等待时间是停顿",
     },
     {
-      url: "/education/learning-foundations/teacher-expectation-is-not-a-measure",
-      title: "教师期望不是测量",
+      url: "/education/cognition-and-memory/project-star-class-size",
+      title: "田纳西 STAR：班额被随机之后测到了什么",
     },
+  ],
+  "/education/learning-foundations/teaching-is-not-pouring": [
     {
       url: "/education/learning-foundations/play-is-a-practice",
       title: "游戏是一种实践",
@@ -35624,10 +35418,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/learning-foundations/play-is-a-practice",
       title: "游戏是一种实践",
-    },
-    {
-      url: "/law/judgment-analyses/brown-v-board-equal-protection",
-      title: "Brown v. Board of Education 判决剖析",
     },
     {
       url: "/sociology/methods/freedom-summer-political-process-analysis",
@@ -35665,7 +35455,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/civil/redundancy-is-an-alternate-path": [
     {
       url: "/engineering/frontiers/common-mode-failure",
-      title: "共因失效",
+      title: "共因失效：为什么两份备用不能直接平方",
     },
   ],
   "/engineering/civil/resilient-infrastructure": [
@@ -35694,12 +35484,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "城市公共空间：谁能停留、谁被请出去",
     },
     {
-      url: "/engineering/frontiers/common-mode-failure",
-      title: "共因失效",
-    },
-    {
       url: "/engineering/frontier/infrastructure-digital-twins",
       title: "基础设施数字孪生：什么时候模型才配替真实桥梁作决定",
+    },
+    {
+      url: "/earth-science/processes/watershed-hydrology",
+      title: "流域水文",
     },
     {
       url: "/engineering/civil/skyscrapers",
@@ -35711,7 +35501,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/civil/redundancy-is-an-alternate-path",
-      title: "冗余是另一条传力路径",
+      title: "冗余：另一条路存在，还必须接得住载荷",
     },
     {
       url: "/life-science/knowledge-base/生态系统--珊瑚礁",
@@ -35761,6 +35551,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/engineering/energy/energy-storage": [
+    {
+      url: "/engineering/foundations/pump-acceptance-forensics",
+      title: "泵的验收台：少用电15%，为什么还不能宣布更高效",
+    },
     {
       url: "/engineering/energy/power-grid",
       title: "电网：最大的实时平衡系统",
@@ -35818,10 +35612,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "核化学与放射化学",
     },
     {
-      url: "/engineering/machines/reliability-engineering",
-      title: "可靠性工程：把“不出事”变成可计算的指标",
-    },
-    {
       url: "/engineering/frontiers/chernobyl-1986-test",
       title: "切尔诺贝利四号：惰转试验中的功率骤增",
     },
@@ -35835,6 +35625,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/engineering/energy/power-grid": [
+    {
+      url: "/engineering/energy/energy-storage",
+      title: "储能：功率、能量与往返效率怎样一起算",
+    },
     {
       url: "/engineering/foundations/electricity-and-motors",
       title: "电与电动机：从琥珀静电到驱动世界的旋转磁场",
@@ -35918,8 +35712,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "2009 年法航 447：空速不一致之后的自动化退出",
     },
     {
-      url: "/engineering/foundations/measurement-and-tolerance",
-      title: "测量与公差：精密的代价",
+      url: "/engineering/foundations/pump-acceptance-forensics",
+      title: "泵的验收台：少用电15%，为什么还不能宣布更高效",
+    },
+    {
+      url: "/chemistry/concepts/catalysis-and-equilibrium",
+      title: "催化与平衡",
     },
     {
       url: "/engineering/energy/power-grid",
@@ -35928,6 +35726,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/foundations/electricity-and-motors",
       title: "电与电动机：从琥珀静电到驱动世界的旋转磁场",
+    },
+    {
+      url: "/engineering/machines/feedback-is-a-correction",
+      title: "反馈：修正方向正确，为何还会越调越晃",
+    },
+    {
+      url: "/universe-physics/knowledge-base/经典物理--resonance-frequency-diagnosis",
+      title: "共振峰诊断：同一振子为何有三种频率",
     },
     {
       url: "/engineering/machines/aviation-engineering",
@@ -35944,10 +35750,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/machines/biomedical-engineering",
       title: "生物医学工程：把机器放进身体里",
-    },
-    {
-      url: "/engineering/foundations/experimental-design-and-uncertainty",
-      title: "实验设计与测量不确定度：怎样知道一次试验能说明什么",
     },
     {
       url: "/engineering/frontiers/tacoma-narrows-and-the-textbook-error",
@@ -35973,7 +35775,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/machines/feedback-is-a-correction",
-      title: "反馈是一种修正",
+      title: "反馈：修正方向正确，为何还会越调越晃",
     },
   ],
   "/engineering/foundations/experimental-design-and-uncertainty": [
@@ -36006,12 +35808,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "巴德利 1966：词序列的即时记忆为何被声学相似拖垮而不是被语义相似拖垮",
     },
     {
+      url: "/engineering/foundations/pump-acceptance-forensics",
+      title: "泵的验收台：少用电15%，为什么还不能宣布更高效",
+    },
+    {
       url: "/psychology/experiments/peterson-peterson-1959",
       title: "彼得森 1959：倒数干扰怎样把单个项目的短时保持画成秒级曲线",
     },
     {
       url: "/psychology/experiments/brown-1958",
       title: "布朗 1958：即时记忆的衰减怎样被若干测验问到，却还没有画成一条间隔曲线",
+    },
+    {
+      url: "/engineering/foundations/measurement-and-tolerance",
+      title: "测量与公差：读数在带内，为什么仍不能直接放行",
     },
     {
       url: "/psychology/experiments/glanzer-cunitz-1966",
@@ -36030,6 +35840,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "麦克斯韦 vs 法拉第：场论的数学与直觉",
     },
     {
+      url: "/linguistics/sounds-and-signs/voice-onset-time",
+      title: "嗓音起始时间：除阻与发声怎样形成对立",
+    },
+    {
       url: "/psychology/experiments/tversky-kahneman-1974",
       title: "特沃斯基与卡尼曼 1974：不确定判断里的启发式怎样被写成可核对的偏差",
     },
@@ -36042,6 +35856,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
     },
     {
+      url: "/mathematics/concepts/small-residual-large-error",
+      title: "小残差为何仍可能大误差",
+    },
+    {
       url: "/engineering/machines/shewhart-control-chart",
       title: "休哈特控制图：一张把“该不该动手”写成界限的纸",
     },
@@ -36049,7 +35867,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/foundations/factor-of-safety-is-a-margin": [
     {
       url: "/engineering/materials/fatigue-is-repeated-stress",
-      title: "疲劳是反复受力",
+      title: "疲劳：低于静强度，为什么还要数循环",
     },
   ],
   "/engineering/foundations/fatigue-and-fracture": [
@@ -36059,11 +35877,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/foundations/materials-strength",
-      title: "材料强度：钢、混凝土与复合材料",
+      title: "材料强度：承载、变形与裂纹要分开判断",
     },
     {
       url: "/engineering/frontiers/comet-water-tank-fatigue",
       title: "彗星客机水槽：方形舷窗怎样在法恩伯勒被压到裂纹",
+    },
+    {
+      url: "/engineering/materials/fatigue-is-repeated-stress",
+      title: "疲劳：低于静强度，为什么还要数循环",
     },
     {
       url: "/engineering/frontier/solid-state-battery-manufacturing",
@@ -36105,7 +35927,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/foundations/factor-of-safety-is-a-margin",
-      title: "安全系数是一项裕度",
+      title: "安全系数：比值、失效模式与概率不能混在一起",
     },
     {
       url: "/engineering/materials/mining-and-extraction",
@@ -36113,7 +35935,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/foundations/measurement-and-tolerance",
-      title: "测量与公差：精密的代价",
+      title: "测量与公差：读数在带内，为什么仍不能直接放行",
     },
     {
       url: "/universe-physics/knowledge-base/经典物理--弹性与材料力学",
@@ -36153,7 +35975,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/materials/fatigue-is-repeated-stress",
-      title: "疲劳是反复受力",
+      title: "疲劳：低于静强度，为什么还要数循环",
     },
     {
       url: "/engineering/foundations/fatigue-and-fracture",
@@ -36161,7 +35983,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/civil/redundancy-is-an-alternate-path",
-      title: "冗余是另一条传力路径",
+      title: "冗余：另一条路存在，还必须接得住载荷",
     },
     {
       url: "/engineering/frontiers/st-francis-dam-1928",
@@ -36202,6 +36024,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "艾宾浩斯 1885：无意义音节与节省法怎样把遗忘写成可再学的差额",
     },
     {
+      url: "/engineering/foundations/pump-acceptance-forensics",
+      title: "泵的验收台：少用电15%，为什么还不能宣布更高效",
+    },
+    {
       url: "/psychology/experiments/peterson-peterson-1959",
       title: "彼得森 1959：倒数干扰怎样把单个项目的短时保持画成秒级曲线",
     },
@@ -36210,12 +36036,32 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "布朗 1958：即时记忆的衰减怎样被若干测验问到，却还没有画成一条间隔曲线",
     },
     {
+      url: "/engineering/foundations/materials-strength",
+      title: "材料强度：承载、变形与裂纹要分开判断",
+    },
+    {
       url: "/universe-physics/knowledge-base/相对论--等效原理",
       title: "等效原理",
     },
     {
       url: "/human-history/knowledge/科技史--电力革命",
       title: "电力革命",
+    },
+    {
+      url: "/engineering/machines/feedback-is-a-correction",
+      title: "反馈：修正方向正确，为何还会越调越晃",
+    },
+    {
+      url: "/psychology/methods/reaction-time-evidence-workshop",
+      title: "反应时证据工作坊：快了五十毫秒，究竟变了什么",
+    },
+    {
+      url: "/engineering/machines/industrial-engineering-and-quality",
+      title: "工业工程与质量：稳定、合格与改进怎样分开",
+    },
+    {
+      url: "/universe-physics/knowledge-base/经典物理--resonance-frequency-diagnosis",
+      title: "共振峰诊断：同一振子为何有三种频率",
     },
     {
       url: "/universe-physics/knowledge-base/相对论--广义相对论",
@@ -36262,6 +36108,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "克尔转动黑洞",
     },
     {
+      url: "/engineering/foundations/control-and-feedback",
+      title: "控制与反馈：从误差到稳定，再到性能取舍",
+    },
+    {
       url: "/universe-physics/knowledge-base/经典物理--michelson-morley-1887",
       title: "迈克尔逊–莫雷 1887：水银石板干涉仪怎样把预期 0.4 条纹写成近零",
     },
@@ -36278,6 +36128,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "庞德–雷布卡 1959—1960：液压多普勒怎样把 22.5 米写成引力频移",
     },
     {
+      url: "/engineering/materials/fatigue-is-repeated-stress",
+      title: "疲劳：低于静强度，为什么还要数循环",
+    },
+    {
       url: "/chemistry/milestones/ramsay-rayleigh-1894-argon",
       title: "瑞利与拉姆齐一八九四年的氩：两份氮的密度差怎样逼出一种不进化合的气体",
     },
@@ -36287,7 +36141,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/foundations/experimental-design-and-uncertainty",
-      title: "实验设计与测量不确定度：怎样知道一次试验能说明什么",
+      title: "实验设计与不确定度：多测几次，究竟多了哪种证据",
     },
     {
       url: "/universe-physics/knowledge-base/相对论--相对论性动力学与四维力",
@@ -36314,28 +36168,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "引力红移与引力时间膨胀",
     },
   ],
+  "/engineering/foundations/pump-acceptance-forensics": [
+    {
+      url: "/engineering/foundations/measurement-and-tolerance",
+      title: "测量与公差：读数在带内，为什么仍不能直接放行",
+    },
+  ],
   "/engineering/foundations/simple-machines": [
     {
       url: "/engineering/foundations/factor-of-safety-is-a-margin",
-      title: "安全系数是一项裕度",
-    },
-    {
-      url: "/engineering/machines/feedback-is-a-correction",
-      title: "反馈是一种修正",
-    },
-    {
-      url: "/engineering/materials/fatigue-is-repeated-stress",
-      title: "疲劳是反复受力",
+      title: "安全系数：比值、失效模式与概率不能混在一起",
     },
   ],
   "/engineering/foundations/steam-and-engines": [
     {
       url: "/engineering/frontiers/safety-engineering",
       title: "安全工程：为注定会出错的世界而设计",
-    },
-    {
-      url: "/engineering/machines/feedback-is-a-correction",
-      title: "反馈是一种修正",
     },
     {
       url: "/human-history/knowledge/事件--工业革命",
@@ -36584,10 +36432,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/engineering/frontiers/comet-water-tank-fatigue": [
     {
-      url: "/engineering/foundations/materials-strength",
-      title: "材料强度：钢、混凝土与复合材料",
-    },
-    {
       url: "/engineering/machines/aviation-engineering",
       title: "航空工程：机翼、适航认证与电动飞机的现实约束",
     },
@@ -36606,6 +36450,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/frontiers/silver-bridge-1967",
       title: "银桥：销孔里那条看不见的裂纹，把北链写断",
+    },
+  ],
+  "/engineering/frontiers/common-mode-failure": [
+    {
+      url: "/engineering/foundations/pump-acceptance-forensics",
+      title: "泵的验收台：少用电15%，为什么还不能宣布更高效",
+    },
+    {
+      url: "/engineering/machines/reliability-engineering",
+      title: "可靠性工程：平均多久坏，与任务能否成功是两道题",
+    },
+    {
+      url: "/engineering/civil/redundancy-is-an-alternate-path",
+      title: "冗余：另一条路存在，还必须接得住载荷",
     },
   ],
   "/engineering/frontiers/dilution-is-the-solution": [
@@ -36733,11 +36591,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/foundations/factor-of-safety-is-a-margin",
-      title: "安全系数是一项裕度",
-    },
-    {
-      url: "/engineering/foundations/materials-strength",
-      title: "材料强度：钢、混凝土与复合材料",
+      title: "安全系数：比值、失效模式与概率不能混在一起",
     },
     {
       url: "/engineering/frontiers/megaprojects",
@@ -36757,7 +36611,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/common-mode-failure",
-      title: "共因失效",
+      title: "共因失效：为什么两份备用不能直接平方",
     },
     {
       url: "/engineering/frontiers/hartford-civic-center-1978",
@@ -36781,7 +36635,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/machines/reliability-engineering",
-      title: "可靠性工程：把“不出事”变成可计算的指标",
+      title: "可靠性工程：平均多久坏，与任务能否成功是两道题",
     },
     {
       url: "/engineering/frontiers/quebec-bridge-1907-chord",
@@ -36805,7 +36659,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/materials/fatigue-is-repeated-stress",
-      title: "疲劳是反复受力",
+      title: "疲劳：低于静强度，为什么还要数循环",
     },
     {
       url: "/engineering/foundations/fatigue-and-fracture",
@@ -36814,10 +36668,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/machines/human-factors-engineering",
       title: "人因工程：为会犯错的人设计",
-    },
-    {
-      url: "/engineering/civil/redundancy-is-an-alternate-path",
-      title: "冗余是另一条传力路径",
     },
     {
       url: "/engineering/frontiers/st-francis-dam-1928",
@@ -36858,10 +36708,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/frontiers/silver-bridge-1967",
       title: "银桥：销孔里那条看不见的裂纹，把北链写断",
-    },
-    {
-      url: "/computer-science/concepts/write-ahead-log",
-      title: "预写日志不是把数据页写两遍",
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
@@ -36924,10 +36770,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/engineering/frontiers/hartford-civic-center-1978": [
     {
-      url: "/engineering/foundations/materials-strength",
-      title: "材料强度：钢、混凝土与复合材料",
-    },
-    {
       url: "/engineering/frontiers/engineering-ethics",
       title: "工程伦理：挑战者号与专业责任",
     },
@@ -36947,7 +36789,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/frontiers/hubble-primary-mirror-1990": [
     {
       url: "/engineering/foundations/experimental-design-and-uncertainty",
-      title: "实验设计与测量不确定度：怎样知道一次试验能说明什么",
+      title: "实验设计与不确定度：多测几次，究竟多了哪种证据",
     },
   ],
   "/engineering/frontiers/hyatt-regency-walkway-collapse": [
@@ -37007,7 +36849,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/frontiers/liberty-ship-schenectady-brittle-fracture": [
     {
       url: "/engineering/foundations/materials-strength",
-      title: "材料强度：钢、混凝土与复合材料",
+      title: "材料强度：承载、变形与裂纹要分开判断",
     },
     {
       url: "/engineering/foundations/fatigue-and-fracture",
@@ -37041,10 +36883,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/engineering/frontiers/mars-climate-orbiter-1999": [
-    {
-      url: "/engineering/foundations/measurement-and-tolerance",
-      title: "测量与公差：精密的代价",
-    },
     {
       url: "/computer-science/concepts/software-testing",
       title: "软件测试",
@@ -37164,10 +37002,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "737 MAX的机动特性增强系统：单侧迎角与事后才重估的权限",
     },
     {
-      url: "/engineering/foundations/factor-of-safety-is-a-margin",
-      title: "安全系数是一项裕度",
-    },
-    {
       url: "/engineering/frontiers/bhopal-1984-mic",
       title: "博帕尔：储罐泄漏不是一次把厂区炸平的爆炸",
     },
@@ -37181,7 +37015,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/common-mode-failure",
-      title: "共因失效",
+      title: "共因失效：为什么两份备用不能直接平方",
     },
     {
       url: "/engineering/frontiers/citicorp-center-lemessurier",
@@ -37214,10 +37048,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/frontiers/challenger-o-ring-organizational-failure",
       title: "挑战者号事故：密封失效如何穿过组织防线",
-    },
-    {
-      url: "/computer-science/concepts/write-ahead-log",
-      title: "预写日志不是把数据页写两遍",
     },
     {
       url: "/engineering/foundations/steam-and-engines",
@@ -37257,10 +37087,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/engineering/frontiers/silver-bridge-1967": [
-    {
-      url: "/engineering/foundations/materials-strength",
-      title: "材料强度：钢、混凝土与复合材料",
-    },
     {
       url: "/engineering/frontiers/engineering-ethics",
       title: "工程伦理：挑战者号与专业责任",
@@ -37317,10 +37143,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/engineering/frontiers/tacoma-narrows-and-the-textbook-error": [
-    {
-      url: "/engineering/foundations/materials-strength",
-      title: "材料强度：钢、混凝土与复合材料",
-    },
     {
       url: "/human-history/knowledge/思想史--黑暗时代",
       title: "黑暗时代：一个被史学界废弃的分期",
@@ -37450,10 +37272,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "2009 年法航 447：空速不一致之后的自动化退出",
     },
     {
-      url: "/engineering/machines/industrial-engineering-and-quality",
-      title: "工业工程与质量：把变异当作研究对象",
-    },
-    {
       url: "/sociology/institutions/work-and-labor-organizations",
       title: "工作、劳动与组织生活",
     },
@@ -37480,10 +37298,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "737 MAX的机动特性增强系统：单侧迎角与事后才重估的权限",
     },
     {
-      url: "/engineering/foundations/materials-strength",
-      title: "材料强度：钢、混凝土与复合材料",
-    },
-    {
       url: "/engineering/foundations/fatigue-and-fracture",
       title: "疲劳与断裂：裂纹怎样在远低于静强度时把结构写完",
     },
@@ -37502,14 +37316,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "1971 年亨斯菲尔德：EMI 的第一次临床扫描，以及 1973 年的系统描述",
     },
   ],
+  "/engineering/machines/feedback-is-a-correction": [
+    {
+      url: "/engineering/foundations/control-and-feedback",
+      title: "控制与反馈：从误差到稳定，再到性能取舍",
+    },
+  ],
   "/engineering/machines/human-factors-engineering": [
     {
       url: "/engineering/frontiers/af447-2009-pitot",
       title: "2009 年法航 447：空速不一致之后的自动化退出",
-    },
-    {
-      url: "/engineering/machines/industrial-engineering-and-quality",
-      title: "工业工程与质量：把变异当作研究对象",
     },
     {
       url: "/sociology/institutions/work-and-labor-organizations",
@@ -37524,8 +37340,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "具身人工智能的可靠性：机器人会说会看，为何仍不会收拾陌生厨房",
     },
     {
-      url: "/engineering/machines/reliability-engineering",
-      title: "可靠性工程：把“不出事”变成可计算的指标",
+      url: "/engineering/foundations/control-and-feedback",
+      title: "控制与反馈：从误差到稳定，再到性能取舍",
     },
     {
       url: "/engineering/frontiers/millennium-bridge-2000",
@@ -37544,6 +37360,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/architecture/crystal-palace-1851",
       title: "1851年海德公园水晶宫：铸铁、玻璃与预制",
+    },
+    {
+      url: "/engineering/foundations/measurement-and-tolerance",
+      title: "测量与公差：读数在带内，为什么仍不能直接放行",
     },
     {
       url: "/sociology/institutions/work-and-labor-organizations",
@@ -37568,10 +37388,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/frontier/hydrogen-direct-reduced-iron",
       title: "氢基直接还原铁：绿色钢铁卡在反应炉外的系统工程",
-    },
-    {
-      url: "/engineering/foundations/experimental-design-and-uncertainty",
-      title: "实验设计与测量不确定度：怎样知道一次试验能说明什么",
     },
     {
       url: "/engineering/machines/systems-engineering",
@@ -37626,20 +37442,28 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/engineering/machines/reliability-engineering": [
     {
+      url: "/engineering/foundations/factor-of-safety-is-a-margin",
+      title: "安全系数：比值、失效模式与概率不能混在一起",
+    },
+    {
+      url: "/engineering/foundations/pump-acceptance-forensics",
+      title: "泵的验收台：少用电15%，为什么还不能宣布更高效",
+    },
+    {
+      url: "/engineering/energy/energy-storage",
+      title: "储能：功率、能量与往返效率怎样一起算",
+    },
+    {
+      url: "/engineering/frontiers/common-mode-failure",
+      title: "共因失效：为什么两份备用不能直接平方",
+    },
+    {
       url: "/engineering/frontier/solid-state-battery-manufacturing",
       title: "全固态电池制造：去掉可燃电解液之后，失效为何没有消失",
     },
     {
       url: "/engineering/frontiers/three-mile-island-porv-indicator",
       title: "三里岛：卡住的泄压阀与只显示指令的指示灯",
-    },
-    {
-      url: "/engineering/foundations/experimental-design-and-uncertainty",
-      title: "实验设计与测量不确定度：怎样知道一次试验能说明什么",
-    },
-    {
-      url: "/computer-science/concepts/false-sharing",
-      title: "伪共享不是数据竞争",
     },
     {
       url: "/engineering/machines/systems-engineering",
@@ -37692,6 +37516,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "具身人工智能的可靠性：机器人会说会看，为何仍不会收拾陌生厨房",
     },
     {
+      url: "/engineering/foundations/control-and-feedback",
+      title: "控制与反馈：从误差到稳定，再到性能取舍",
+    },
+    {
       url: "/engineering/machines/biomedical-engineering",
       title: "生物医学工程：把机器放进身体里",
     },
@@ -37699,7 +37527,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/machines/shewhart-control-chart": [
     {
       url: "/engineering/machines/industrial-engineering-and-quality",
-      title: "工业工程与质量：把变异当作研究对象",
+      title: "工业工程与质量：稳定、合格与改进怎样分开",
     },
   ],
   "/engineering/machines/space-engineering": [
@@ -37735,7 +37563,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/machines/reliability-engineering",
-      title: "可靠性工程：把“不出事”变成可计算的指标",
+      title: "可靠性工程：平均多久坏，与任务能否成功是两道题",
     },
     {
       url: "/engineering/machines/human-factors-engineering",
@@ -37758,10 +37586,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/theory/saltzer-reed-clark-1984",
       title: "1984年的端到端论证：萨尔策、里德与克拉克",
-    },
-    {
-      url: "/computer-science/concepts/write-ahead-log",
-      title: "预写日志不是把数据页写两遍",
     },
     {
       url: "/computer-science/systems/envoy-service-mesh",
@@ -37838,10 +37662,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "1989 年洛马普里埃塔：柏树街高架桥倒塌与滨海区填土怎样把近场走滑钉成场地与结构证据",
     },
     {
-      url: "/engineering/foundations/materials-strength",
-      title: "材料强度：钢、混凝土与复合材料",
-    },
-    {
       url: "/engineering/frontier/low-carbon-cement-circularity",
       title: "低碳水泥与循环混凝土：怎样减掉石灰石必然释放的碳",
     },
@@ -37872,8 +37692,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/engineering/materials/fatigue-is-repeated-stress": [
     {
+      url: "/engineering/foundations/factor-of-safety-is-a-margin",
+      title: "安全系数：比值、失效模式与概率不能混在一起",
+    },
+    {
       url: "/universe-physics/knowledge-base/经典物理--弹性与材料力学",
       title: "弹性与材料力学",
+    },
+    {
+      url: "/engineering/machines/reliability-engineering",
+      title: "可靠性工程：平均多久坏，与任务能否成功是两道题",
     },
   ],
   "/engineering/materials/food-and-agricultural-engineering": [
@@ -37936,10 +37764,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "1889 年的铁塔：计算、外观与特许",
     },
     {
-      url: "/engineering/foundations/materials-strength",
-      title: "材料强度：钢、混凝土与复合材料",
-    },
-    {
       url: "/chemistry/substances/metals-and-alloys",
       title: "金属与合金",
     },
@@ -37960,10 +37784,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/frontier/political-economy-of-industrial-policy",
       title: "产业政策回潮：补贴竞赛与新政治经济学",
-    },
-    {
-      url: "/computer-science/concepts/delivery-semantics",
-      title: "传递语义不是业务上的恰好一次",
     },
     {
       url: "/computer-science/systems/build-systems-bazel",
@@ -38056,6 +37876,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "核酸的化学",
     },
     {
+      url: "/human-history/knowledge/事件--黑死病",
+      title: "黑死病",
+    },
+    {
       url: "/political-science/concepts/nation-and-nationalism",
       title: "民族与民族主义",
     },
@@ -38098,16 +37922,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "当代",
     },
     {
-      url: "/earth-science/processes/watershed-hydrology",
-      title: "流域水文",
-    },
-    {
       url: "/political-science/thinkers/montesquieu",
       title: "孟德斯鸠",
-    },
-    {
-      url: "/religion/frontier/global-religious-demography-switching",
-      title: "全球宗教人口：生育率还是改宗",
     },
     {
       url: "/engineering/energy/hydro-power",
@@ -38204,6 +38020,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/human-history/frontier/historiography-methods-debate": [
     {
+      url: "/human-history/source-analyses/domesday-book-source-analysis",
+      title: "《末日审判书》：从一条庄园记录读出什么",
+    },
+    {
       url: "/earth-science/event-analyses/cascadia-1700-orphan-tsunami",
       title: "1700 年 1 月 26 日卡斯卡迪亚巨型逆冲：日本孤儿海啸、淹没森林与浊积岩怎样对上同一时刻",
     },
@@ -38253,7 +38073,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/source-analyses/dunhuang-manuscripts-source-analysis",
-      title: "敦煌藏经洞文书史料剖析",
+      title: "敦煌文书：一座洞窟怎样变成可研究的世界",
     },
     {
       url: "/anthropology/comparison-and-ethics/excavation-records",
@@ -38274,6 +38094,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/debates/freud-wars",
       title: "弗洛伊德之争",
+    },
+    {
+      url: "/political-science/methods/case-study-is-not-an-anecdote",
+      title: "个案研究不是轶事",
     },
     {
       url: "/linguistics/frontier/ancient-dna-language-prehistory",
@@ -38301,11 +38125,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/source-analyses/oracle-bones-source-analysis",
-      title: "甲骨文史料剖析",
+      title: "甲骨文：占问、刻辞与历史事实之间",
     },
     {
       url: "/philosophy/concepts/decolonial-epistemology",
       title: "解殖民知识论",
+    },
+    {
+      url: "/religion/texts-and-canons/scripture-and-canon",
+      title: "经典与正典",
     },
     {
       url: "/cosmology/knowledge-base/太空探索--space-telescopes-as-time-machines",
@@ -38376,16 +38204,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "维苏威火山爆发与庞贝（公元 79 年）",
     },
     {
+      url: "/human-history/source-analyses/village-archive-evidence-workshop",
+      title: "消失村庄的六份档案：历史解释工作坊",
+    },
+    {
       url: "/psychology/phenomena/false-memory",
       title: "虚假记忆",
     },
     {
-      url: "/linguistics/history-typology-society/language-families",
-      title: "语系与比较方法",
-    },
-    {
       url: "/philosophy/thinkers/zera-yacob",
       title: "泽拉·雅各布",
+    },
+    {
+      url: "/political-science/thinkers/james-madison",
+      title: "詹姆斯·麦迪逊",
     },
     {
       url: "/sociology/thinkers/c-wright-mills",
@@ -38393,7 +38225,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/source-analyses/wpa-slave-narratives-source-analysis",
-      title: "WPA 前奴隶口述史料剖析",
+      title: "WPA前奴隶口述：听见声音，也读出访谈场景",
     },
   ],
   "/human-history/frontier/lidar-remote-sensing-civilizations": [
@@ -38590,10 +38422,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/文明--东南亚",
       title: "东南亚",
-    },
-    {
-      url: "/human-history/source-analyses/dunhuang-manuscripts-source-analysis",
-      title: "敦煌藏经洞文书史料剖析",
     },
     {
       url: "/arts/media/textiles-and-fiber-arts",
@@ -38835,16 +38663,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/political-science/institutions/theocracy",
       title: "神权政治",
     },
-    {
-      url: "/literature/theory-and-method/textual-criticism",
-      title: "文本考据",
-    },
   ],
   "/human-history/knowledge/事件--工业革命": [
-    {
-      url: "/economics/theories/comparative-advantage",
-      title: "比较优势理论",
-    },
     {
       url: "/human-history/knowledge/人物--达尔文",
       title: "达尔文",
@@ -39263,10 +39083,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/human-history/knowledge/制度--封建制度": [
-    {
-      url: "/human-history/source-analyses/domesday-book-source-analysis",
-      title: "《末日审判书》史料剖析",
-    },
     {
       url: "/human-history/knowledge/制度--法律制度",
       title: "法律制度",
@@ -40108,10 +39924,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "动画与漫画：意义发生在画格之间",
     },
     {
-      url: "/human-history/source-analyses/dunhuang-manuscripts-source-analysis",
-      title: "敦煌藏经洞文书史料剖析",
-    },
-    {
       url: "/law/foundations/sources-of-law",
       title: "法律渊源与效力层级：谁说了算数",
     },
@@ -40138,10 +39950,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/thinkers/thomas-paine",
       title: "托马斯·潘恩",
-    },
-    {
-      url: "/literature/theory-and-method/textual-criticism",
-      title: "文本考据",
     },
     {
       url: "/sociology/concepts/sociology-of-culture",
@@ -40427,10 +40235,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/human-history/knowledge/现代--概述",
       title: "现代",
     },
-    {
-      url: "/human-history/source-analyses/wpa-slave-narratives-source-analysis",
-      title: "WPA 前奴隶口述史料剖析",
-    },
   ],
   "/human-history/knowledge/近代--奥斯曼帝国": [
     {
@@ -40513,7 +40317,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/human-history/knowledge/远古时期--人类起源": [
     {
       url: "/human-history/frontier/ancient-dna-revolution",
-      title: "古DNA革命——基因组重写人类迁徙史",
+      title: "古DNA革命：从骨骼片段到人口历史",
     },
     {
       url: "/earth-science/processes/volcanism",
@@ -40555,7 +40359,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/frontier/climate-and-history",
-      title: "气候如何终结王朝——历史气候学的前沿",
+      title: "气候与历史：从自然档案到社会后果",
     },
     {
       url: "/human-history/knowledge/远古时期--人类起源",
@@ -40605,6 +40409,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/human-history/source-analyses/magna-carta-source-analysis",
       title: "《大宪章》史料剖析",
     },
+    {
+      url: "/human-history/source-analyses/village-archive-evidence-workshop",
+      title: "消失村庄的六份档案：历史解释工作坊",
+    },
   ],
   "/human-history/source-analyses/dunhuang-manuscripts-source-analysis": [
     {
@@ -40612,16 +40420,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "崩溃与韧性",
     },
     {
-      url: "/anthropology/prehistory-and-archaeology/stratigraphy-and-context",
-      title: "地层与出土情境",
-    },
-    {
       url: "/anthropology/comparison-and-ethics/excavation-records",
       title: "发掘记录",
-    },
-    {
-      url: "/anthropology/comparison-and-ethics/sampling-and-absence",
-      title: "取样与缺失",
     },
     {
       url: "/arts/media/fresco-and-wall-painting",
@@ -40650,10 +40450,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "城市与早期国家",
     },
     {
-      url: "/anthropology/prehistory-and-archaeology/stratigraphy-and-context",
-      title: "地层与出土情境",
-    },
-    {
       url: "/anthropology/comparison-and-ethics/excavation-records",
       title: "发掘记录",
     },
@@ -40662,16 +40458,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "汉字：形、音、义与历史层次",
     },
     {
-      url: "/anthropology/prehistory-and-archaeology/archaeological-dating",
-      title: "考古测年",
-    },
-    {
       url: "/anthropology/comparison-and-ethics/oral-tradition-and-history",
       title: "口头传统与历史",
-    },
-    {
-      url: "/anthropology/comparison-and-ethics/sampling-and-absence",
-      title: "取样与缺失",
     },
   ],
   "/human-history/source-analyses/rosetta-stone-source-analysis": [
@@ -40683,9 +40471,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/anthropology/prehistory-and-archaeology/cities-and-early-states",
       title: "城市与早期国家",
     },
+  ],
+  "/human-history/source-analyses/village-archive-evidence-workshop": [
     {
-      url: "/anthropology/culture-and-method/emic-and-etic",
-      title: "主位与客位",
+      url: "/human-history/source-analyses/domesday-book-source-analysis",
+      title: "《末日审判书》：从一条庄园记录读出什么",
+    },
+    {
+      url: "/literature/theory-and-method/fictional-page-reading-workshop",
+      title: "一页小说的三次重读：从场景到版本",
     },
   ],
   "/human-history/source-analyses/wpa-slave-narratives-source-analysis": [
@@ -40697,11 +40491,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/anthropology/comparison-and-ethics/oral-tradition-and-history",
       title: "口头传统与历史",
     },
+    {
+      url: "/human-history/source-analyses/village-archive-evidence-workshop",
+      title: "消失村庄的六份档案：历史解释工作坊",
+    },
   ],
   "/law/criminal-and-procedure/civil-procedure-and-remedies": [
     {
       url: "/law/criminal-and-procedure/criminal-proportionality",
-      title: "刑罚比例的三层约束",
+      title: "刑罚比例：目的、替代与罪责怎样约束处罚",
     },
   ],
   "/law/criminal-and-procedure/crime-and-punishment": [
@@ -40711,7 +40509,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/criminal-and-procedure/criminal-proportionality",
-      title: "刑罚比例的三层约束",
+      title: "刑罚比例：目的、替代与罪责怎样约束处罚",
     },
     {
       url: "/law/criminal-and-procedure/criminal-justice-reform",
@@ -40736,10 +40534,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/law/criminal-and-procedure/dispute-resolution": [
     {
-      url: "/computer-science/concepts/quorum-intersection",
-      title: "法定人数相交不是线性一致",
-    },
-    {
       url: "/law/criminal-and-procedure/civil-procedure-and-remedies",
       title: "民事程序与救济：权利如何变成结果",
     },
@@ -40754,34 +40548,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "犯罪与刑罚：国家为什么惩罚",
     },
     {
-      url: "/law/criminal-and-procedure/criminal-proportionality",
-      title: "刑罚比例的三层约束",
-    },
-    {
       url: "/law/criminal-and-procedure/double-jeopardy-is-a-bar",
-      title: "一事不再理是一条限制",
+      title: "一事不再理：国家为什么不能反复重开刑事审判",
     },
   ],
   "/law/criminal-and-procedure/evidence-and-proof": [
-    {
-      url: "/human-history/source-analyses/domesday-book-source-analysis",
-      title: "《末日审判书》史料剖析",
-    },
     {
       url: "/law/legal-traditions/civil-vs-common-law",
       title: "大陆法与普通法：两种法律心智",
     },
     {
       url: "/law/frontier/synthetic-media-evidence",
-      title: "合成媒体进入法庭：深伪时代怎样证明一段影像是真的",
+      title: "合成媒体进入法庭：一段影像需要证明哪些事",
     },
     {
       url: "/political-science/methods/regression-discontinuity-design",
       title: "回归不连续设计：门槛两边为什么可以比较",
-    },
-    {
-      url: "/human-history/source-analyses/oracle-bones-source-analysis",
-      title: "甲骨文史料剖析",
     },
     {
       url: "/human-history/source-analyses/rosetta-stone-source-analysis",
@@ -40867,15 +40649,33 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/criminal-and-procedure/criminal-proportionality",
-      title: "刑罚比例的三层约束",
+      title: "刑罚比例：目的、替代与罪责怎样约束处罚",
     },
     {
       url: "/law/criminal-and-procedure/criminal-justice-reform",
       title: "刑事司法改革的争议现场：认罪协商、陪审团与监狱的未来",
     },
     {
+      url: "/philosophy/concepts/argument-revision-casebook",
+      title: "一封请愿书的论证修订",
+    },
+    {
       url: "/law/criminal-and-procedure/evidence-and-proof",
       title: "证据与证明：法庭如何逼近真相",
+    },
+  ],
+  "/law/foundations/burden-of-proof-is-a-risk": [
+    {
+      url: "/law/foundations/judgment-reading-casebook",
+      title: "同一卷宗，三种裁判问题",
+    },
+    {
+      url: "/law/criminal-and-procedure/criminal-proportionality",
+      title: "刑罚比例：目的、替代与罪责怎样约束处罚",
+    },
+    {
+      url: "/law/criminal-and-procedure/double-jeopardy-is-a-bar",
+      title: "一事不再理：国家为什么不能反复重开刑事审判",
     },
   ],
   "/law/foundations/how-courts-decide": [
@@ -40952,10 +40752,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "是松诉美国：一项排除令，而不是营地日常",
     },
     {
-      url: "/law/public-law/delegation-keeps-a-principle",
-      title: "授权要留下原则",
-    },
-    {
       url: "/law/judgment-analyses/urgenda-v-netherlands-2019",
       title: "乌尔根达诉荷兰：百分之二十五是命令的下限",
     },
@@ -40968,10 +40764,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "言语行为中的意图与惯例",
     },
     {
-      url: "/law/criminal-and-procedure/double-jeopardy-is-a-bar",
-      title: "一事不再理是一条限制",
-    },
-    {
       url: "/law/foundations/burden-of-proof-is-a-risk",
       title: "证明责任是一种风险分配",
     },
@@ -40982,10 +40774,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/legal-traditions/stare-decisis",
       title: "遵循先例的垂直约束、水平约束与区分",
-    },
-    {
-      url: "/law/judgment-analyses/donoghue-v-stevenson-duty-of-care",
-      title: "Donoghue v Stevenson 判决剖析",
     },
     {
       url: "/law/judgment-analyses/handyside-v-uk-expression-margin",
@@ -41009,7 +40797,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/judgment-analyses/van-gend-en-loos-direct-effect",
-      title: "Van Gend en Loos 判决剖析",
+      title: "Van Gend en Loos：个人怎样在国内法院援引条约",
+    },
+  ],
+  "/law/foundations/judgment-reading-casebook": [
+    {
+      url: "/law/foundations/burden-of-proof-is-a-risk",
+      title: "证明责任是一种风险分配",
     },
   ],
   "/law/foundations/legal-persons-acts-liability": [
@@ -41116,10 +40910,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "加密货币编年史",
     },
     {
-      url: "/economics/concepts/coase-theorem",
-      title: "科斯定理",
-    },
-    {
       url: "/computer-science/pioneers/richard-stallman",
       title: "理查德·斯托曼",
     },
@@ -41200,10 +40990,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "小提琴家",
     },
     {
-      url: "/psychology/knowledge-base/psychometrics-reliability-validity",
-      title: "心理测量学：信度、效度与如何相信一个测验",
-    },
-    {
       url: "/law/public-law/administrative-law",
       title: "行政法：给行政权力装上刹车与方向盘",
     },
@@ -41214,6 +41000,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/phenomena/false-memory",
       title: "虚假记忆",
+    },
+    {
+      url: "/law/criminal-and-procedure/double-jeopardy-is-a-bar",
+      title: "一事不再理：国家为什么不能反复重开刑事审判",
     },
     {
       url: "/psychology/theorists/elizabeth-loftus",
@@ -41303,15 +41093,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/public-law/delegation-keeps-a-principle",
-      title: "授权要留下原则",
+      title: "授权要留下原则：裁量、法定边界与责任",
     },
     {
       url: "/law/judgment-analyses/youngstown-sheet-tube-v-sawyer-1952",
       title: "杨斯敦钢板公司诉索耶：无国会授权则不得接管钢厂",
-    },
-    {
-      url: "/law/criminal-and-procedure/double-jeopardy-is-a-bar",
-      title: "一事不再理是一条限制",
     },
     {
       url: "/law/legal-traditions/islamic-law-tradition",
@@ -41328,10 +41114,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/legal-traditions/stare-decisis",
       title: "遵循先例的垂直约束、水平约束与区分",
-    },
-    {
-      url: "/law/judgment-analyses/donoghue-v-stevenson-duty-of-care",
-      title: "Donoghue v Stevenson 判决剖析",
     },
     {
       url: "/law/judgment-analyses/mabo-v-queensland-native-title",
@@ -41386,14 +41168,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "是松诉美国：一项排除令，而不是营地日常",
     },
     {
-      url: "/law/criminal-and-procedure/double-jeopardy-is-a-bar",
-      title: "一事不再理是一条限制",
-    },
-    {
-      url: "/political-science/concepts/legitimacy-is-not-legality",
-      title: "正当性不是合法性",
-    },
-    {
       url: "/law/foundations/burden-of-proof-is-a-risk",
       title: "证明责任是一种风险分配",
     },
@@ -41432,6 +41206,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/frontier/brain-computer-interfaces",
       title: "脑机接口临床元年——从瘫痪患者的光标到被解码的内心语言",
+    },
+  ],
+  "/law/frontier/synthetic-media-evidence": [
+    {
+      url: "/law/foundations/judgment-reading-casebook",
+      title: "同一卷宗，三种裁判问题",
     },
   ],
   "/law/global-and-digital/ai-and-algorithm-governance": [
@@ -41562,6 +41342,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "权利与义务：霍菲尔德的解剖刀",
     },
     {
+      url: "/anthropology/culture-and-method/cultural-relativism-is-a-method",
+      title: "文化相对主义是一种方法",
+    },
+    {
       url: "/political-science/international-relations/migration-and-refugee-politics",
       title: "移民与难民政治",
     },
@@ -41687,10 +41471,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/law/judgment-analyses/marbury-v-madison-judicial-review",
       title: "Marbury v. Madison 判决剖析",
     },
-    {
-      url: "/human-history/source-analyses/wpa-slave-narratives-source-analysis",
-      title: "WPA 前奴隶口述史料剖析",
-    },
   ],
   "/law/judgment-analyses/carlill-v-carbolic-smoke-ball": [
     {
@@ -41716,10 +41496,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/public-law/separate-but-equal",
       title: "「分离但平等」：一条被推翻的宪法学说",
-    },
-    {
-      url: "/law/judgment-analyses/brown-v-board-equal-protection",
-      title: "Brown v. Board of Education 判决剖析",
     },
   ],
   "/law/judgment-analyses/handyside-v-uk-expression-margin": [
@@ -41780,10 +41556,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/public-law/constitution-what-it-does",
       title: "宪法做什么：高级法、政治实践与宪法变迁",
-    },
-    {
-      url: "/law/judgment-analyses/brown-v-board-equal-protection",
-      title: "Brown v. Board of Education 判决剖析",
     },
     {
       url: "/law/judgment-analyses/loper-bright-chevron-deference-overruled",
@@ -41880,10 +41652,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "民事程序与救济：权利如何变成结果",
     },
     {
-      url: "/law/legal-traditions/stare-decisis",
-      title: "遵循先例的垂直约束、水平约束与区分",
-    },
-    {
       url: "/law/judgment-analyses/mabo-v-queensland-native-title",
       title: "Mabo v Queensland (No 2) 判决剖析",
     },
@@ -41907,7 +41675,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/judgment-analyses/van-gend-en-loos-direct-effect",
-      title: "Van Gend en Loos 判决剖析",
+      title: "Van Gend en Loos：个人怎样在国内法院援引条约",
     },
   ],
   "/law/legal-traditions/customary-law-pluralism": [
@@ -41954,6 +41722,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/legal-traditions/islamic-law-tradition",
       title: "伊斯兰法传统：经训、理性与千年法学",
+    },
+  ],
+  "/law/legal-traditions/stare-decisis": [
+    {
+      url: "/law/foundations/judgment-reading-casebook",
+      title: "同一卷宗，三种裁判问题",
+    },
+    {
+      url: "/law/criminal-and-procedure/double-jeopardy-is-a-bar",
+      title: "一事不再理：国家为什么不能反复重开刑事审判",
+    },
+    {
+      url: "/law/judgment-analyses/donoghue-v-stevenson-duty-of-care",
+      title: "Donoghue v Stevenson：一只瓶子与三层判断",
     },
   ],
   "/law/private-law/bankruptcy-and-insolvency": [
@@ -42011,12 +41793,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/law/private-law/fiduciary-duty-and-corporate-control",
       title: "信义义务与控制权：董事到底对谁负责",
     },
-    {
-      url: "/law/judgment-analyses/donoghue-v-stevenson-duty-of-care",
-      title: "Donoghue v Stevenson 判决剖析",
-    },
   ],
   "/law/private-law/contract-lifecycle": [
+    {
+      url: "/law/private-law/conflict-of-laws",
+      title: "冲突法：跨境民事关系适用哪一套规则",
+    },
     {
       url: "/law/private-law/law-and-economics",
       title: "法经济学：把激励写进规则",
@@ -42042,10 +41824,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "劳动与雇佣法：当合同的一方是活人",
     },
     {
-      url: "/computer-science/concepts/two-phase-locking",
-      title: "两阶段锁不是两阶段提交",
-    },
-    {
       url: "/law/private-law/tort-and-liability",
       title: "侵权与责任：谁为损害买单",
     },
@@ -42063,17 +41841,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/judgment-analyses/donoghue-v-stevenson-duty-of-care",
-      title: "Donoghue v Stevenson 判决剖析",
+      title: "Donoghue v Stevenson：一只瓶子与三层判断",
     },
     {
       url: "/computer-science/theory/gray-1978-two-phase-commit",
       title: "Gray 1978：两阶段提交怎样把多处改动收成提交或中止",
-    },
-  ],
-  "/law/private-law/family-and-inheritance-law": [
-    {
-      url: "/law/private-law/conflict-of-laws",
-      title: "冲突法：跨境民事关系适用哪一套规则",
     },
   ],
   "/law/private-law/fiduciary-duty-and-corporate-control": [
@@ -42170,10 +41942,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "法律渊源与效力层级：谁说了算数",
     },
     {
-      url: "/engineering/machines/industrial-engineering-and-quality",
-      title: "工业工程与质量：把变异当作研究对象",
-    },
-    {
       url: "/sociology/institutions/work-and-labor-organizations",
       title: "工作、劳动与组织生活",
     },
@@ -42196,10 +41964,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/curriculum-and-teaching/lesson-study-is-professional-knowledge",
       title: "课例研究是专业知识",
-    },
-    {
-      url: "/sociology/concepts/emotions-and-emotional-labor",
-      title: "情感与情感劳动：被买下的那份笑容",
     },
     {
       url: "/law/foundations/rights-and-duties",
@@ -42292,10 +42056,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "737 MAX的机动特性增强系统：单侧迎角与事后才重估的权限",
     },
     {
-      url: "/law/private-law/conflict-of-laws",
-      title: "冲突法：跨境民事关系适用哪一套规则",
-    },
-    {
       url: "/law/private-law/law-and-economics",
       title: "法经济学：把激励写进规则",
     },
@@ -42321,7 +42081,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/judgment-analyses/donoghue-v-stevenson-duty-of-care",
-      title: "Donoghue v Stevenson 判决剖析",
+      title: "Donoghue v Stevenson：一只瓶子与三层判断",
     },
   ],
   "/law/public-law/administrative-law": [
@@ -42379,7 +42139,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/public-law/delegation-keeps-a-principle",
-      title: "授权要留下原则",
+      title: "授权要留下原则：裁量、法定边界与责任",
     },
     {
       url: "/engineering/frontiers/tay-bridge-1879",
@@ -42469,7 +42229,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/judgment-analyses/van-gend-en-loos-direct-effect",
-      title: "Van Gend en Loos 判决剖析",
+      title: "Van Gend en Loos：个人怎样在国内法院援引条约",
     },
   ],
   "/law/public-law/environmental-law": [
@@ -42545,7 +42305,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/criminal-and-procedure/criminal-proportionality",
-      title: "刑罚比例的三层约束",
+      title: "刑罚比例：目的、替代与罪责怎样约束处罚",
     },
     {
       url: "/law/judgment-analyses/handyside-v-uk-expression-margin",
@@ -42567,7 +42327,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/judgment-analyses/brown-v-board-equal-protection",
-      title: "Brown v. Board of Education 判决剖析",
+      title: "Brown v. Board of Education：从平等保护到实际入学",
     },
   ],
   "/law/public-law/separation-of-powers": [
@@ -42770,10 +42530,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "水平基因转移：超越亲代的遗传",
     },
     {
-      url: "/life-science/knowledge-base/分子生物学--jacob-monod-1961",
-      title: "雅各布–莫诺 1961：开关先写成阻遏物，不是一张纯化的蛋白",
-    },
-    {
       url: "/life-science/scientists/watson",
       title: "詹姆斯·沃森",
     },
@@ -42792,16 +42548,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "基因调控：从转录因子到增强子",
     },
     {
-      url: "/life-science/knowledge-base/分子生物学--crick-1958-protein-synthesis",
-      title: "克里克 1958：信息进了蛋白质就出不来",
-    },
-    {
       url: "/life-science/knowledge-base/lederberg-tatum-1946-conjugation",
       title: "莱德伯格–塔特姆 1946：选择平板上的原养型证明细菌会重组",
     },
     {
       url: "/life-science/knowledge-base/morgan-1910-white-eye",
-      title: "摩尔根 1910：白眼先写在孙子辈，比例并不整齐",
+      title: "摩尔根1910：白眼怎样跟随性别传递",
     },
     {
       url: "/life-science/knowledge-base/nirenberg-matthaei-1961-poly-u",
@@ -42813,7 +42565,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/分子生物学--jacob-monod-1961",
-      title: "雅各布–莫诺 1961：开关先写成阻遏物，不是一张纯化的蛋白",
+      title: "雅各布与莫诺1961：从顺反作用推到调控开关",
     },
     {
       url: "/life-science/knowledge-base/avery-macleod-mccarty-transformation",
@@ -42825,9 +42577,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/chemistry/reactions/photosynthesis",
       title: "光合作用",
     },
+  ],
+  "/life-science/knowledge-base/founder-effect": [
     {
-      url: "/life-science/knowledge-base/分子生物学--photosynthesis",
-      title: "光合作用：一台把阳光拆进糖里的分子机器",
+      url: "/life-science/knowledge-base/进化机制--遗传漂变",
+      title: "遗传漂变：从随机复制到固定概率",
     },
   ],
   "/life-science/knowledge-base/griffith-1928-transformation": [
@@ -42857,14 +42611,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/life-science/knowledge-base/当代议题--病毒学",
       title: "病毒学：在生与非生之间的存在",
     },
-    {
-      url: "/life-science/knowledge-base/morgan-1910-white-eye",
-      title: "摩尔根 1910：白眼先写在孙子辈，比例并不整齐",
-    },
-    {
-      url: "/life-science/knowledge-base/分子生物学--jacob-monod-1961",
-      title: "雅各布–莫诺 1961：开关先写成阻遏物，不是一张纯化的蛋白",
-    },
   ],
   "/life-science/knowledge-base/hodgkin-huxley-1952": [
     {
@@ -42874,6 +42620,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/分子生物学--细胞膜与跨膜运输",
       title: "细胞膜与跨膜运输：决定什么能进、什么能出的边界",
+    },
+  ],
+  "/life-science/knowledge-base/kin-selection": [
+    {
+      url: "/life-science/knowledge-base/进化机制--自然选择",
+      title: "自然选择：从差异繁殖到可以计算的预测",
     },
   ],
   "/life-science/knowledge-base/krebs-1937-citric-acid": [
@@ -42949,7 +42701,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/morgan-1910-white-eye",
-      title: "摩尔根 1910：白眼先写在孙子辈，比例并不整齐",
+      title: "摩尔根1910：白眼怎样跟随性别传递",
     },
     {
       url: "/life-science/knowledge-base/avery-macleod-mccarty-transformation",
@@ -43004,10 +42756,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/life-science/knowledge-base/nirenberg-matthaei-1961-poly-u": [
     {
-      url: "/life-science/knowledge-base/分子生物学--crick-1958-protein-synthesis",
-      title: "克里克 1958：信息进了蛋白质就出不来",
-    },
-    {
       url: "/life-science/knowledge-base/temin-baltimore-1970",
       title: "特明与巴尔的摩1970：颗粒里的依赖RNA的DNA聚合酶",
     },
@@ -43058,6 +42806,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/spontaneous-generation",
       title: "自然发生说：两千年、三轮实验、一场被操纵的评奖",
+    },
+  ],
+  "/life-science/knowledge-base/selection-drift-trajectory-diagnosis": [
+    {
+      url: "/life-science/knowledge-base/进化机制--自然选择",
+      title: "自然选择：从差异繁殖到可以计算的预测",
     },
   ],
   "/life-science/knowledge-base/spontaneous-generation": [
@@ -43302,10 +43056,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "波利尼西亚航海",
     },
     {
-      url: "/life-science/knowledge-base/founder-effect",
-      title: "奠基者效应",
-    },
-    {
       url: "/human-history/knowledge/文明--非洲文明",
       title: "非洲文明",
     },
@@ -43318,10 +43068,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "斯万特·帕博",
     },
     {
-      url: "/life-science/knowledge-base/进化机制--遗传漂变",
-      title: "遗传漂变：随机性的进化力量",
-    },
-    {
       url: "/computer-science/algorithms/principal-component-analysis",
       title: "主成分分析",
     },
@@ -43330,10 +43076,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/天体生物学--fermi-paradox",
       title: "费米悖论",
-    },
-    {
-      url: "/life-science/knowledge-base/分子生物学--photosynthesis",
-      title: "光合作用：一台把阳光拆进糖里的分子机器",
     },
     {
       url: "/life-science/knowledge-base/mitchell-1961-chemiosmotic",
@@ -43404,10 +43146,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/life-science/knowledge-base/关键事件--真核细胞起源": [
     {
-      url: "/life-science/knowledge-base/分子生物学--photosynthesis",
-      title: "光合作用：一台把阳光拆进糖里的分子机器",
-    },
-    {
       url: "/life-science/knowledge-base/进化机制--tree-of-life-phylogenetics",
       title: "生命之树与系统发育：如何读出 40 亿年的亲缘关系",
     },
@@ -43447,11 +43185,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/分子生物学--crick-1958-protein-synthesis",
-      title: "克里克 1958：信息进了蛋白质就出不来",
-    },
-    {
-      url: "/life-science/knowledge-base/morgan-1910-white-eye",
-      title: "摩尔根 1910：白眼先写在孙子辈，比例并不整齐",
+      title: "克里克1958：把物质、能量与序列信息分开",
     },
     {
       url: "/life-science/knowledge-base/temin-baltimore-1970",
@@ -43502,8 +43236,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "艾滋病",
     },
     {
+      url: "/life-science/knowledge-base/分子生物学--表观遗传",
+      title: "表观遗传：细胞记忆与跨代遗传如何分辨",
+    },
+    {
       url: "/life-science/knowledge-base/分子生物学--蛋白质折叠",
-      title: "蛋白质折叠：从氨基酸序列到三维结构",
+      title: "蛋白质折叠：结构、稳定性与到达时间是三道题",
     },
     {
       url: "/life-science/scientists/crick",
@@ -43531,7 +43269,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/分子生物学--crick-1958-protein-synthesis",
-      title: "克里克 1958：信息进了蛋白质就出不来",
+      title: "克里克1958：把物质、能量与序列信息分开",
     },
     {
       url: "/life-science/knowledge-base/lamarckism-and-its-afterlives",
@@ -43555,7 +43293,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/分子生物学--jacob-monod-1961",
-      title: "雅各布–莫诺 1961：开关先写成阻遏物，不是一张纯化的蛋白",
+      title: "雅各布与莫诺1961：从顺反作用推到调控开关",
     },
     {
       url: "/life-science/scientists/watson",
@@ -43569,15 +43307,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/分子生物学--表观遗传",
-      title: "表观遗传：不改变DNA的遗传变化",
+      title: "表观遗传：细胞记忆与跨代遗传如何分辨",
     },
     {
       url: "/life-science/knowledge-base/分子生物学--蛋白质组学",
       title: "蛋白质组学：从基因组到功能的桥梁",
     },
     {
+      url: "/engineering/machines/feedback-is-a-correction",
+      title: "反馈：修正方向正确，为何还会越调越晃",
+    },
+    {
       url: "/mathematics/concepts/control-theory",
       title: "控制论",
+    },
+    {
+      url: "/life-science/knowledge-base/分子生物学--酶与生物催化",
+      title: "酶与生物催化：速率、平衡与饱和怎样分开",
     },
     {
       url: "/life-science/knowledge-base/分子生物学--细胞信号",
@@ -43589,7 +43335,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/分子生物学--jacob-monod-1961",
-      title: "雅各布–莫诺 1961：开关先写成阻遏物，不是一张纯化的蛋白",
+      title: "雅各布与莫诺1961：从顺反作用推到调控开关",
     },
     {
       url: "/medicine/concepts/medical-genetics-and-genomics",
@@ -43788,8 +43534,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "晶体结构与布拉格衍射",
     },
     {
+      url: "/life-science/knowledge-base/分子生物学--crick-1958-protein-synthesis",
+      title: "克里克1958：把物质、能量与序列信息分开",
+    },
+    {
       url: "/life-science/knowledge-base/分子生物学--酶与生物催化",
-      title: "酶与生物催化：让不可能的反应在体温下发生",
+      title: "酶与生物催化：速率、平衡与饱和怎样分开",
     },
     {
       url: "/computer-science/algorithms/simulated-annealing",
@@ -43883,11 +43633,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/分子生物学--蛋白质折叠",
-      title: "蛋白质折叠：从氨基酸序列到三维结构",
+      title: "蛋白质折叠：结构、稳定性与到达时间是三道题",
     },
     {
       url: "/chemistry/milestones/fischer-1894-lock-and-key",
       title: "费歇尔 1894：锁与钥匙说的是糖苷，不是药片",
+    },
+    {
+      url: "/life-science/knowledge-base/分子生物学--photosynthesis",
+      title: "光合作用：把电子、碳和能量三本账对齐",
     },
     {
       url: "/chemistry/figures/gilbert-lewis",
@@ -43949,10 +43703,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/life-science/knowledge-base/医学--神经退行性疾病": [
-    {
-      url: "/life-science/knowledge-base/分子生物学--蛋白质折叠",
-      title: "蛋白质折叠：从氨基酸序列到三维结构",
-    },
     {
       url: "/life-science/knowledge-base/生理学--神经递质与突触传递",
       title: "神经递质与突触传递：大脑用化学语言对话",
@@ -44017,7 +43767,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/分子生物学--酶与生物催化",
-      title: "酶与生物催化：让不可能的反应在体温下发生",
+      title: "酶与生物催化：速率、平衡与饱和怎样分开",
     },
     {
       url: "/chemistry/milestones/miller-urey-experiment",
@@ -44091,7 +43841,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/生态学--食物网",
-      title: "食物网：营养级、关键种与级联效应",
+      title: "食物网：谁吃谁之外，还要问流量与反馈",
     },
     {
       url: "/economics/knowledge-base/portfolio-theory-diversification",
@@ -44177,7 +43927,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/分子生物学--photosynthesis",
-      title: "光合作用：一台把阳光拆进糖里的分子机器",
+      title: "光合作用：把电子、碳和能量三本账对齐",
     },
   ],
   "/life-science/knowledge-base/生态学--共生": [
@@ -44380,6 +44130,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/文化交流--大航海时代的物种交换",
       title: "大航海时代的物种交换",
+    },
+    {
+      url: "/life-science/knowledge-base/founder-effect",
+      title: "奠基者效应",
     },
     {
       url: "/earth-science/events/pangaea-breakup",
@@ -45169,10 +44923,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/life-science/knowledge-base/进化专题--驯化",
       title: "驯化：动物、植物与自我驯化",
     },
-    {
-      url: "/life-science/knowledge-base/进化机制--自然选择",
-      title: "自然选择：从达尔文到现代综合",
-    },
   ],
   "/life-science/knowledge-base/进化机制--性选择": [
     {
@@ -45446,6 +45196,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "人类起源",
     },
     {
+      url: "/life-science/knowledge-base/selection-drift-trajectory-diagnosis",
+      title: "上升的等位基因，是选择还是漂变？",
+    },
+    {
       url: "/life-science/knowledge-base/进化机制--tree-of-life-phylogenetics",
       title: "生命之树与系统发育：如何读出 40 亿年的亲缘关系",
     },
@@ -45502,6 +45256,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "亚里士多德主义",
     },
     {
+      url: "/life-science/knowledge-base/进化机制--遗传漂变",
+      title: "遗传漂变：从随机复制到固定概率",
+    },
+    {
       url: "/philosophy/concepts/emergence",
       title: "涌现",
     },
@@ -45520,8 +45278,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/life-science/knowledge-base/进化机制--遗传漂变": [
     {
+      url: "/life-science/knowledge-base/分子生物学--表观遗传",
+      title: "表观遗传：细胞记忆与跨代遗传如何分辨",
+    },
+    {
       url: "/life-science/knowledge-base/founder-effect",
       title: "奠基者效应",
+    },
+    {
+      url: "/life-science/knowledge-base/morgan-1910-white-eye",
+      title: "摩尔根1910：白眼怎样跟随性别传递",
+    },
+    {
+      url: "/life-science/knowledge-base/selection-drift-trajectory-diagnosis",
+      title: "上升的等位基因，是选择还是漂变？",
     },
     {
       url: "/life-science/knowledge-base/生态学--生物地理",
@@ -45551,6 +45321,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/economics/schools/institutional-school",
       title: "制度经济学派",
     },
+    {
+      url: "/life-science/knowledge-base/进化机制--自然选择",
+      title: "自然选择：从差异繁殖到可以计算的预测",
+    },
   ],
   "/life-science/scientists/crick": [
     {
@@ -45576,10 +45350,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/reactions/polymerization",
       title: "聚合反应",
-    },
-    {
-      url: "/life-science/knowledge-base/分子生物学--crick-1958-protein-synthesis",
-      title: "克里克 1958：信息进了蛋白质就出不来",
     },
     {
       url: "/life-science/scientists/franklin",
@@ -45732,10 +45502,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "理查德·道金斯",
     },
     {
-      url: "/life-science/knowledge-base/kin-selection",
-      title: "亲属选择",
-    },
-    {
       url: "/medicine/concepts/reproductive-system",
       title: "生殖系统",
     },
@@ -45805,7 +45571,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/morgan-1910-white-eye",
-      title: "摩尔根 1910：白眼先写在孙子辈，比例并不整齐",
+      title: "摩尔根1910：白眼怎样跟随性别传递",
     },
     {
       url: "/life-science/knowledge-base/nirenberg-matthaei-1961-poly-u",
@@ -45814,10 +45580,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/hematology",
       title: "血液学",
-    },
-    {
-      url: "/mathematics/concepts/continuous-versus-uniform",
-      title: "逐点连续不是一致连续",
     },
     {
       url: "/life-science/knowledge-base/meselson-stahl-replication",
@@ -46116,16 +45878,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "第一语言习得",
     },
     {
-      url: "/education/cognition-and-memory/memory-spacing-and-transfer",
-      title: "记忆、间隔与迁移",
-    },
-    {
       url: "/education/curriculum-and-teaching/classroom-as-time",
       title: "课堂是被组织的时间",
-    },
-    {
-      url: "/anthropology/kinship-and-exchange/kinship-terminology",
-      title: "亲属称谓",
     },
     {
       url: "/education/learning-foundations/what-is-learning",
@@ -46150,10 +45904,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/methods-and-frontiers/linguistic-fieldwork",
       title: "语言田野调查与社区协作",
-    },
-    {
-      url: "/anthropology/culture-and-method/emic-and-etic",
-      title: "主位与客位",
     },
   ],
   "/linguistics/acquisition-and-mind/first-language-acquisition": [
@@ -46263,10 +46013,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/psychology/experiments/rosch-1975-semantic-categories",
       title: "罗施 1975：语义范畴怎样被写成带内部结构的认知表征",
     },
-    {
-      url: "/linguistics/sounds-and-signs/voice-onset-time",
-      title: "嗓音起始时间：连续气流怎样被切成清浊",
-    },
   ],
   "/linguistics/acquisition-and-mind/language-and-brain": [
     {
@@ -46316,10 +46062,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "爱斯基摩雪词神话：一个学术都市传说的完整解剖",
     },
     {
-      url: "/literature/reading-and-reception/translation-as-rewriting",
-      title: "翻译即改写",
-    },
-    {
       url: "/linguistics/words-sentences-meaning/translation-and-translatability",
       title: "翻译与可译性：语言强迫你说出的东西",
     },
@@ -46352,6 +46094,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/acquisition-and-mind/second-language-acquisition",
       title: "第二语言习得",
+    },
+    {
+      url: "/linguistics/acquisition-and-mind/children-learn-language",
+      title: "儿童怎样学会语言",
     },
     {
       url: "/linguistics/acquisition-and-mind/psycholinguistic-processing",
@@ -46452,10 +46198,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "形态生产性：规则什么时候是活的",
     },
     {
-      url: "/linguistics/words-sentences-meaning/morphology",
-      title: "形态学：词的内部结构",
-    },
-    {
       url: "/literature/poetics-and-form/narrator-and-voice",
       title: "叙述者与声音",
     },
@@ -46482,6 +46224,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/linguistics/acquisition-and-mind/reading-and-dyslexia": [
     {
+      url: "/linguistics/writing-systems/writing-system-types",
+      title: "文字系统的主要类型",
+    },
+    {
       url: "/linguistics/acquisition-and-mind/psycholinguistic-processing",
       title: "语言理解与产生",
     },
@@ -46498,10 +46244,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/acquisition-and-mind/multilingual-mind",
       title: "多语心智与语言切换",
-    },
-    {
-      url: "/linguistics/acquisition-and-mind/children-learn-language",
-      title: "儿童怎样学会语言",
     },
     {
       url: "/political-science/international-relations/soft-power",
@@ -46538,10 +46280,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "第一语言习得",
     },
     {
-      url: "/linguistics/acquisition-and-mind/children-learn-language",
-      title: "儿童怎样学会语言",
-    },
-    {
       url: "/linguistics/methods-and-frontiers/experimental-pragmatics",
       title: "实验语用学：含义如何被测量",
     },
@@ -46552,10 +46290,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/acquisition-and-mind/infant-categorical-perception",
       title: "婴儿范畴知觉：高振幅吮吸怎样把时间差写成月龄证据",
-    },
-    {
-      url: "/linguistics/methods-and-frontiers/corpus-annotation-and-agreement",
-      title: "语料标注与一致性：标注方案如何决定结论",
     },
   ],
   "/linguistics/frontier/language-data-sovereignty": [
@@ -46571,7 +46305,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/linguistics/frontier/typology-sampling-bias": [
     {
       url: "/political-science/frontier/sortition-deliberative-democracy",
-      title: "抽签治国的复兴：公民大会与协商民主的制度化实验",
+      title: "公民大会：抽签、协商与制度回应",
     },
     {
       url: "/linguistics/history-typology-society/linguistic-typology",
@@ -46857,7 +46591,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/frontier/ancient-dna-revolution",
-      title: "古DNA革命——基因组重写人类迁徙史",
+      title: "古DNA革命：从骨骼片段到人口历史",
     },
     {
       url: "/linguistics/history-typology-society/chinese-dialects",
@@ -47084,10 +46818,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "形态生产性：规则什么时候是活的",
     },
     {
-      url: "/linguistics/sounds-and-signs/phonemes-and-sound-systems",
-      title: "音位与音系系统",
-    },
-    {
       url: "/linguistics/sounds-and-signs/language-speech-and-sign",
       title: "语言、言语与手语",
     },
@@ -47136,10 +46866,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/history-typology-society/constructed-languages",
       title: "人工语言：从世界语到道本语",
-    },
-    {
-      url: "/linguistics/history-typology-society/language-families",
-      title: "语系与比较方法",
     },
     {
       url: "/linguistics/sounds-and-signs/language-speech-and-sign",
@@ -47194,6 +46920,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "吉多·范罗苏姆",
     },
     {
+      url: "/linguistics/words-sentences-meaning/syntax",
+      title: "句法学：结构与依存",
+    },
+    {
       url: "/political-science/concepts/nation-and-nationalism",
       title: "民族与民族主义",
     },
@@ -47212,6 +46942,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/methods-and-frontiers/speech-technology",
       title: "言语技术：机器如何听懂与说出语言",
+    },
+    {
+      url: "/linguistics/sounds-and-signs/phonemes-and-sound-systems",
+      title: "音位与音系系统",
     },
     {
       url: "/linguistics/methods-and-frontiers/corpus-linguistics",
@@ -47294,6 +47028,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "计算语言学与自然语言处理",
     },
     {
+      url: "/linguistics/words-sentences-meaning/mini-language-analysis-workshop",
+      title: "六张材料卡，分析一套虚构语言",
+    },
+    {
+      url: "/linguistics/sounds-and-signs/voice-onset-time",
+      title: "嗓音起始时间：除阻与发声怎样形成对立",
+    },
+    {
       url: "/linguistics/methods-and-frontiers/experimental-pragmatics",
       title: "实验语用学：含义如何被测量",
     },
@@ -47364,10 +47106,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "解构",
     },
     {
-      url: "/mathematics/concepts/absolute-versus-conditional",
-      title: "绝对收敛不是条件收敛",
-    },
-    {
       url: "/political-science/thinkers/kautilya",
       title: "考底利耶",
     },
@@ -47416,10 +47154,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "语法理论的证据与争论",
     },
     {
-      url: "/linguistics/methods-and-frontiers/corpus-annotation-and-agreement",
-      title: "语料标注与一致性：标注方案如何决定结论",
-    },
-    {
       url: "/linguistics/methods-and-frontiers/language-documentation-ethics",
       title: "语言记录伦理：谁有权决定一段声音以后还能被怎样使用",
     },
@@ -47436,6 +47170,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "语言田野调查与社区协作",
     },
     {
+      url: "/linguistics/words-sentences-meaning/semantics",
+      title: "语义学：表达如何承载意义",
+    },
+    {
+      url: "/literature/contemporary-edges/distant-reading",
+      title: "远读与数字人文",
+    },
+    {
       url: "/computer-science/algorithms/lru-cache-eviction",
       title: "LRU 缓存淘汰算法",
     },
@@ -47448,14 +47190,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/methods-and-frontiers/computational-linguistics",
       title: "计算语言学与自然语言处理",
-    },
-    {
-      url: "/linguistics/words-sentences-meaning/syntax",
-      title: "句法学：结构与依存",
-    },
-    {
-      url: "/linguistics/sounds-and-signs/voice-onset-time",
-      title: "嗓音起始时间：连续气流怎样被切成清浊",
     },
     {
       url: "/linguistics/methods-and-frontiers/experimental-pragmatics",
@@ -47480,10 +47214,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/methods-and-frontiers/linguistic-fieldwork",
       title: "语言田野调查与社区协作",
-    },
-    {
-      url: "/linguistics/words-sentences-meaning/pragmatics",
-      title: "语用学：语境、意图与会话",
     },
     {
       url: "/linguistics/acquisition-and-mind/wug-test-morphology-analysis",
@@ -47515,10 +47245,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/linguistics/methods-and-frontiers/language-documentation-ethics": [
-    {
-      url: "/human-history/source-analyses/dunhuang-manuscripts-source-analysis",
-      title: "敦煌藏经洞文书史料剖析",
-    },
     {
       url: "/linguistics/frontier/community-led-language-revitalization",
       title: "社区主导的语言复振：技术能帮忙，但谁定义“语言活了”",
@@ -47620,6 +47346,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "口头传统与历史",
     },
     {
+      url: "/linguistics/words-sentences-meaning/mini-language-analysis-workshop",
+      title: "六张材料卡，分析一套虚构语言",
+    },
+    {
       url: "/anthropology/kinship-and-exchange/kinship-terminology",
       title: "亲属称谓",
     },
@@ -47628,24 +47358,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "社区主导的语言复振：技术能帮忙，但谁定义“语言活了”",
     },
     {
-      url: "/philosophy/questions/what-is-knowledge",
-      title: "什么是知识？",
-    },
-    {
       url: "/linguistics/methods-and-frontiers/experimental-linguistics",
       title: "实验语言学与因果推断",
     },
     {
-      url: "/anthropology/comparison-and-ethics/fieldnotes-and-representation",
-      title: "田野笔记与再现",
-    },
-    {
       url: "/anthropology/comparison-and-ethics/collaborative-indigenous-archaeology",
       title: "协作与原住民考古",
-    },
-    {
-      url: "/linguistics/history-typology-society/language-families",
-      title: "语系与比较方法",
     },
     {
       url: "/linguistics/history-typology-society/language-identity-power",
@@ -47664,10 +47382,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "语言类型学的抽样危机：两千四百种语言够代表人类语言吗",
     },
     {
-      url: "/linguistics/words-sentences-meaning/pragmatics",
-      title: "语用学：语境、意图与会话",
-    },
-    {
       url: "/philosophy/concepts/knowledge",
       title: "知识",
     },
@@ -47684,10 +47398,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/methods-and-frontiers/experimental-pragmatics",
       title: "实验语用学：含义如何被测量",
-    },
-    {
-      url: "/linguistics/methods-and-frontiers/corpus-annotation-and-agreement",
-      title: "语料标注与一致性：标注方案如何决定结论",
     },
     {
       url: "/linguistics/methods-and-frontiers/linguistic-fieldwork",
@@ -47747,7 +47457,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/linguistics/methods-and-frontiers/speech-technology": [
     {
       url: "/law/frontier/synthetic-media-evidence",
-      title: "合成媒体进入法庭：深伪时代怎样证明一段影像是真的",
+      title: "合成媒体进入法庭：一段影像需要证明哪些事",
     },
     {
       url: "/linguistics/frontier/community-led-language-revitalization",
@@ -47786,10 +47496,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/sounds-and-signs/how-speech-is-made",
       title: "人怎样发出语音",
-    },
-    {
-      url: "/linguistics/sounds-and-signs/voice-onset-time",
-      title: "嗓音起始时间：连续气流怎样被切成清浊",
     },
     {
       url: "/linguistics/sounds-and-signs/tone-and-prosody",
@@ -47836,10 +47542,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/narrative-basics/oral-storytelling",
       title: "口头讲述与记忆",
-    },
-    {
-      url: "/linguistics/sounds-and-signs/phonemes-and-sound-systems",
-      title: "音位与音系系统",
     },
     {
       url: "/linguistics/sounds-and-signs/language-speech-and-sign",
@@ -47894,10 +47596,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "第一语言习得",
     },
     {
-      url: "/linguistics/acquisition-and-mind/children-learn-language",
-      title: "儿童怎样学会语言",
-    },
-    {
       url: "/philosophy/isms/structuralism-ism",
       title: "结构主义",
     },
@@ -47918,10 +47616,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "人怎样发出语音",
     },
     {
-      url: "/linguistics/sounds-and-signs/voice-onset-time",
-      title: "嗓音起始时间：连续气流怎样被切成清浊",
-    },
-    {
       url: "/linguistics/sounds-and-signs/tone-and-prosody",
       title: "声调与韵律",
     },
@@ -47940,6 +47634,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/information-theory",
       title: "信息论",
+    },
+    {
+      url: "/linguistics/words-sentences-meaning/morphology",
+      title: "形态学：词的内部结构",
     },
     {
       url: "/linguistics/methods-and-frontiers/speech-technology",
@@ -47976,18 +47674,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "人怎样发出语音",
     },
     {
-      url: "/linguistics/writing-systems/writing-system-types",
-      title: "文字系统的主要类型",
-    },
-    {
-      url: "/linguistics/words-sentences-meaning/morphology",
-      title: "形态学：词的内部结构",
-    },
-    {
-      url: "/linguistics/sounds-and-signs/phonemes-and-sound-systems",
-      title: "音位与音系系统",
-    },
-    {
       url: "/linguistics/sounds-and-signs/language-speech-and-sign",
       title: "语言、言语与手语",
     },
@@ -48006,6 +47692,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/words-sentences-meaning/words-and-sentences",
       title: "词如何组成句子",
+    },
+    {
+      url: "/linguistics/acquisition-and-mind/children-learn-language",
+      title: "儿童怎样学会语言",
     },
     {
       url: "/linguistics/sounds-and-signs/how-speech-is-made",
@@ -48091,7 +47781,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/linguistics/sounds-and-signs/voice-onset-time",
-      title: "嗓音起始时间：连续气流怎样被切成清浊",
+      title: "嗓音起始时间：除阻与发声怎样形成对立",
     },
     {
       url: "/psychology/experiments/treisman-1960",
@@ -48120,10 +47810,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "人怎样发出语音",
     },
     {
-      url: "/linguistics/sounds-and-signs/phonemes-and-sound-systems",
-      title: "音位与音系系统",
-    },
-    {
       url: "/linguistics/sounds-and-signs/phonetics-and-ipa",
       title: "语音学与国际音标",
     },
@@ -48140,6 +47826,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/acquisition-and-mind/infant-categorical-perception",
       title: "婴儿范畴知觉：高振幅吮吸怎样把时间差写成月龄证据",
+    },
+    {
+      url: "/linguistics/methods-and-frontiers/corpus-annotation-and-agreement",
+      title: "语料标注与一致性：标注方案如何决定结论",
     },
   ],
   "/linguistics/words-sentences-meaning/discourse-analysis": [
@@ -48175,6 +47865,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/literature/poetics-and-form/narrator-and-voice",
       title: "叙述者与声音",
     },
+    {
+      url: "/linguistics/words-sentences-meaning/pragmatics",
+      title: "语用学：语境、意图与会话",
+    },
   ],
   "/linguistics/words-sentences-meaning/grammar-theories": [
     {
@@ -48188,10 +47882,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/theorems/godel-incompleteness",
       title: "哥德尔不完备定理",
-    },
-    {
-      url: "/linguistics/words-sentences-meaning/syntax",
-      title: "句法学：结构与依存",
     },
     {
       url: "/computer-science/concepts/type-systems",
@@ -48226,6 +47916,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/words-sentences-meaning/morphological-productivity",
       title: "形态生产性：规则什么时候是活的",
+    },
+  ],
+  "/linguistics/words-sentences-meaning/mini-language-analysis-workshop": [
+    {
+      url: "/linguistics/words-sentences-meaning/morphology",
+      title: "形态学：词的内部结构",
     },
   ],
   "/linguistics/words-sentences-meaning/morphological-productivity": [
@@ -48268,8 +47964,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "肯·汤普森",
     },
     {
+      url: "/linguistics/words-sentences-meaning/mini-language-analysis-workshop",
+      title: "六张材料卡，分析一套虚构语言",
+    },
+    {
       url: "/computer-science/concepts/data-structures",
       title: "数据结构",
+    },
+    {
+      url: "/linguistics/writing-systems/writing-system-types",
+      title: "文字系统的主要类型",
     },
     {
       url: "/linguistics/words-sentences-meaning/morphological-productivity",
@@ -48316,6 +48020,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/reading-and-reception/how-readers-make-meaning",
       title: "读者如何生产意义",
+    },
+    {
+      url: "/literature/reading-and-reception/translation-as-rewriting",
+      title: "翻译即改写",
     },
     {
       url: "/linguistics/words-sentences-meaning/translation-and-translatability",
@@ -48426,6 +48134,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "言语行为中的意图与惯例",
     },
     {
+      url: "/literature/theory-and-method/fictional-page-reading-workshop",
+      title: "一页小说的三次重读：从场景到版本",
+    },
+    {
       url: "/philosophy/experiments/grice-1957-meaning",
       title: "意义",
     },
@@ -48460,6 +48172,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/donnellan-1966-referring",
       title: "指称与限定摹状词",
+    },
+    {
+      url: "/literature/poetics-and-form/free-indirect-style",
+      title: "自由间接文体不是作者插嘴",
     },
     {
       url: "/philosophy/thinkers/austin",
@@ -48576,6 +48292,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "蒯因的 Gavagai：刺激意义下的翻译不确定性",
     },
     {
+      url: "/linguistics/words-sentences-meaning/mini-language-analysis-workshop",
+      title: "六张材料卡，分析一套虚构语言",
+    },
+    {
       url: "/philosophy/experiments/strawson-1950-on-referring",
       title: "论指称",
     },
@@ -48606,6 +48326,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/thinkers/shankara",
       title: "商羯罗",
+    },
+    {
+      url: "/religion/texts-and-canons/translation-of-sacred-texts",
+      title: "圣典翻译",
     },
     {
       url: "/linguistics/methods-and-frontiers/experimental-pragmatics",
@@ -48684,6 +48408,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "印度哲学六派",
     },
     {
+      url: "/linguistics/methods-and-frontiers/corpus-annotation-and-agreement",
+      title: "语料标注与一致性：标注方案如何决定结论",
+    },
+    {
       url: "/linguistics/sounds-and-signs/language-speech-and-sign",
       title: "语言、言语与手语",
     },
@@ -48694,6 +48422,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/philosophy-of-language",
       title: "语言哲学",
+    },
+    {
+      url: "/linguistics/words-sentences-meaning/pragmatics",
+      title: "语用学：语境、意图与会话",
     },
     {
       url: "/computer-science/pioneers/yoshua-bengio",
@@ -48725,6 +48457,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/literature/poetics-and-form/narrator-and-voice",
       title: "叙述者与声音",
     },
+    {
+      url: "/literature/theory-and-method/fictional-page-reading-workshop",
+      title: "一页小说的三次重读：从场景到版本",
+    },
+    {
+      url: "/literature/poetics-and-form/free-indirect-style",
+      title: "自由间接文体不是作者插嘴",
+    },
   ],
   "/linguistics/words-sentences-meaning/syntax": [
     {
@@ -48742,6 +48482,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/methods-and-frontiers/computational-linguistics",
       title: "计算语言学与自然语言处理",
+    },
+    {
+      url: "/linguistics/words-sentences-meaning/mini-language-analysis-workshop",
+      title: "六张材料卡，分析一套虚构语言",
     },
     {
       url: "/mathematics/concepts/graph-theory",
@@ -48812,14 +48556,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/linguistics/words-sentences-meaning/words-and-sentences": [
     {
-      url: "/mathematics/concepts/dense-versus-uncountable",
-      title: "稠密不是不可数",
-    },
-    {
-      url: "/linguistics/words-sentences-meaning/syntax",
-      title: "句法学：结构与依存",
-    },
-    {
       url: "/mathematics/theorems/cantors-theorem",
       title: "康托尔定理",
     },
@@ -48828,16 +48564,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "设计模式",
     },
     {
-      url: "/linguistics/words-sentences-meaning/morphology",
-      title: "形态学：词的内部结构",
-    },
-    {
       url: "/linguistics/sounds-and-signs/language-speech-and-sign",
       title: "语言、言语与手语",
-    },
-    {
-      url: "/linguistics/words-sentences-meaning/semantics",
-      title: "语义学：表达如何承载意义",
     },
   ],
   "/linguistics/writing-systems/arabic-and-african-scripts": [
@@ -48880,16 +48608,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "货币的演变：从贝壳到比特币",
     },
     {
-      url: "/human-history/source-analyses/oracle-bones-source-analysis",
-      title: "甲骨文史料剖析",
-    },
-    {
       url: "/human-history/knowledge/人物--孔子",
       title: "孔子",
-    },
-    {
-      url: "/anthropology/kinship-and-exchange/kinship-terminology",
-      title: "亲属称谓",
     },
     {
       url: "/human-history/knowledge/古典时期--亚洲--秦汉帝国",
@@ -48918,10 +48638,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/writing-systems/origin-of-writing",
       title: "文字的起源：从记账到书写语言",
-    },
-    {
-      url: "/linguistics/writing-systems/writing-system-types",
-      title: "文字系统的主要类型",
     },
     {
       url: "/human-history/knowledge/科技史--印刷术",
@@ -49056,10 +48772,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "文字释读：未知符号怎样变成可检验的假说",
     },
     {
-      url: "/linguistics/writing-systems/writing-system-types",
-      title: "文字系统的主要类型",
-    },
-    {
       url: "/linguistics/sounds-and-signs/language-speech-and-sign",
       title: "语言、言语与手语",
     },
@@ -49084,10 +48796,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/writing-systems/chinese-writing",
       title: "汉字：形、音、义与历史层次",
-    },
-    {
-      url: "/human-history/source-analyses/oracle-bones-source-analysis",
-      title: "甲骨文史料剖析",
     },
     {
       url: "/human-history/source-analyses/rosetta-stone-source-analysis",
@@ -49120,16 +48828,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/linguistics/writing-systems/script-decipherment": [
     {
-      url: "/human-history/source-analyses/dunhuang-manuscripts-source-analysis",
-      title: "敦煌藏经洞文书史料剖析",
-    },
-    {
       url: "/linguistics/frontier/ancient-dna-language-prehistory",
       title: "古 DNA 与语言史前史：基因能追踪迁徙，却不能直接读出语言",
-    },
-    {
-      url: "/human-history/source-analyses/oracle-bones-source-analysis",
-      title: "甲骨文史料剖析",
     },
     {
       url: "/human-history/source-analyses/rosetta-stone-source-analysis",
@@ -49192,8 +48892,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "文字的起源：从记账到书写语言",
     },
     {
-      url: "/linguistics/words-sentences-meaning/morphology",
-      title: "形态学：词的内部结构",
+      url: "/linguistics/writing-systems/writing-system-types",
+      title: "文字系统的主要类型",
     },
     {
       url: "/linguistics/sounds-and-signs/phonetics-and-ipa",
@@ -49210,16 +48910,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/linguistics/writing-systems/writing-system-types": [
     {
-      url: "/human-history/source-analyses/domesday-book-source-analysis",
-      title: "《末日审判书》史料剖析",
-    },
-    {
       url: "/psychology/experiments/baddeley-1966",
       title: "巴德利 1966：词序列的即时记忆为何被声学相似拖垮而不是被语义相似拖垮",
     },
     {
       url: "/human-history/source-analyses/dunhuang-manuscripts-source-analysis",
-      title: "敦煌藏经洞文书史料剖析",
+      title: "敦煌文书：一座洞窟怎样变成可研究的世界",
     },
     {
       url: "/human-history/knowledge/古代文明--腓尼基",
@@ -49243,7 +48939,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/source-analyses/oracle-bones-source-analysis",
-      title: "甲骨文史料剖析",
+      title: "甲骨文：占问、刻辞与历史事实之间",
     },
     {
       url: "/human-history/knowledge/远古时期--亚洲--两河流域早期",
@@ -49290,10 +48986,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "音位与音系系统",
     },
     {
-      url: "/linguistics/history-typology-society/language-families",
-      title: "语系与比较方法",
-    },
-    {
       url: "/linguistics/writing-systems/language-and-writing",
       title: "语言与文字不是一回事",
     },
@@ -49318,10 +49010,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/world-traditions/east-and-southeast-asian-modern",
       title: "东亚与东南亚现代文学",
-    },
-    {
-      url: "/literature/reading-and-reception/translation-as-rewriting",
-      title: "翻译即改写",
     },
     {
       url: "/literature/reading-and-reception/fandom-and-secondary-creation",
@@ -49366,10 +49054,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/frontier/llm-training-corpus-litigation",
       title: "训练语料诉讼还不是判决",
-    },
-    {
-      url: "/literature/contemporary-edges/distant-reading",
-      title: "远读与数字人文",
     },
     {
       url: "/literature/contemporary-edges/world-literature-as-a-market",
@@ -49450,20 +49134,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "训练语料诉讼还不是判决",
     },
   ],
-  "/literature/narrative-basics/fiction-and-make-believe": [
+  "/literature/narrative-basics/narrative-point-of-view": [
     {
-      url: "/literature/poetics-and-form/lyric-is-not-confession",
-      title: "抒情不是自白",
+      url: "/literature/narrative-basics/time-and-narrative-order",
+      title: "时间与叙述次序",
+    },
+    {
+      url: "/literature/theory-and-method/narratology",
+      title: "叙事学",
     },
     {
       url: "/literature/poetics-and-form/free-indirect-style",
       title: "自由间接文体不是作者插嘴",
-    },
-  ],
-  "/literature/narrative-basics/narrative-point-of-view": [
-    {
-      url: "/literature/theory-and-method/narratology",
-      title: "叙事学",
     },
   ],
   "/literature/narrative-basics/oral-storytelling": [
@@ -49526,14 +49208,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "情节、人物与冲突",
     },
     {
-      url: "/literature/narrative-basics/time-and-narrative-order",
-      title: "时间与叙述次序",
-    },
-    {
-      url: "/literature/theory-and-method/textual-criticism",
-      title: "文本考据",
-    },
-    {
       url: "/literature/poetics-and-form/genre-as-contract",
       title: "文类是一种约定",
     },
@@ -49549,19 +49223,17 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/literature/theory-and-method/narratology",
       title: "叙事学",
     },
-    {
-      url: "/literature/narrative-basics/narrative-point-of-view",
-      title: "叙述视角",
-    },
-    {
-      url: "/literature/contemporary-edges/distant-reading",
-      title: "远读与数字人文",
-    },
   ],
   "/literature/poetics-and-form/drama-and-performance-text": [
     {
       url: "/literature/poetics-and-form/tragedy-is-not-a-sad-story",
       title: "悲剧不是一个悲伤的结局",
+    },
+  ],
+  "/literature/poetics-and-form/free-indirect-style": [
+    {
+      url: "/literature/narrative-basics/narrative-point-of-view",
+      title: "叙述视角",
     },
   ],
   "/literature/poetics-and-form/genre-as-contract": [
@@ -49580,10 +49252,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/poetics-and-form/novel-as-a-form",
       title: "小说作为一种形式",
-    },
-    {
-      url: "/literature/poetics-and-form/free-indirect-style",
-      title: "自由间接文体不是作者插嘴",
     },
   ],
   "/literature/poetics-and-form/meter-and-the-line": [
@@ -49608,24 +49276,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "戏剧文本与演出",
     },
   ],
-  "/literature/poetics-and-form/narrator-and-voice": [
-    {
-      url: "/literature/poetics-and-form/lyric-is-not-confession",
-      title: "抒情不是自白",
-    },
-    {
-      url: "/literature/poetics-and-form/free-indirect-style",
-      title: "自由间接文体不是作者插嘴",
-    },
-  ],
   "/literature/poetics-and-form/novel-as-a-form": [
     {
       url: "/literature/world-traditions/chinese-narrative-tradition",
       title: "汉语叙事传统",
-    },
-    {
-      url: "/literature/poetics-and-form/free-indirect-style",
-      title: "自由间接文体不是作者插嘴",
     },
   ],
   "/literature/reading-and-reception/fandom-and-secondary-creation": [
@@ -49638,10 +49292,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/experiments/bartlett-1932",
       title: "巴特莱特 1932：回忆是图式重构，不是播放录音",
-    },
-    {
-      url: "/literature/reading-and-reception/translation-as-rewriting",
-      title: "翻译即改写",
     },
     {
       url: "/literature/reading-and-reception/fandom-and-secondary-creation",
@@ -49674,14 +49324,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/theory-and-method/narratology",
       title: "叙事学",
-    },
-    {
-      url: "/literature/narrative-basics/narrative-point-of-view",
-      title: "叙述视角",
-    },
-    {
-      url: "/literature/contemporary-edges/distant-reading",
-      title: "远读与数字人文",
     },
   ],
   "/literature/reading-and-reception/translation-as-rewriting": [
@@ -49722,6 +49364,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "训练语料诉讼还不是判决",
     },
     {
+      url: "/literature/poetics-and-form/free-indirect-style",
+      title: "自由间接文体不是作者插嘴",
+    },
+    {
       url: "/literature/contemporary-edges/world-literature-as-a-market",
       title: "作为市场的世界文学",
     },
@@ -49732,12 +49378,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "阿拉伯—波斯叙事",
     },
     {
-      url: "/literature/theory-and-method/comparative-literature-method",
-      title: "比较文学的方法",
+      url: "/literature/poetics-and-form/tragedy-is-not-a-sad-story",
+      title: "悲剧不是一个悲伤的结局",
     },
     {
-      url: "/literature/reading-and-reception/translation-as-rewriting",
-      title: "翻译即改写",
+      url: "/literature/theory-and-method/comparative-literature-method",
+      title: "比较文学的方法",
     },
     {
       url: "/literature/world-traditions/chinese-narrative-tradition",
@@ -49764,6 +49410,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生成文本与作者身份",
     },
     {
+      url: "/literature/narrative-basics/time-and-narrative-order",
+      title: "时间与叙述次序",
+    },
+    {
       url: "/literature/poetics-and-form/lyric-is-not-confession",
       title: "抒情不是自白",
     },
@@ -49788,16 +49438,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "叙事学",
     },
     {
-      url: "/literature/narrative-basics/narrative-point-of-view",
-      title: "叙述视角",
-    },
-    {
-      url: "/literature/contemporary-edges/distant-reading",
-      title: "远读与数字人文",
+      url: "/literature/poetics-and-form/meter-and-the-line",
+      title: "韵律与诗行",
     },
     {
       url: "/literature/poetics-and-form/free-indirect-style",
       title: "自由间接文体不是作者插嘴",
+    },
+  ],
+  "/literature/theory-and-method/fictional-page-reading-workshop": [
+    {
+      url: "/literature/theory-and-method/close-reading",
+      title: "细读",
     },
   ],
   "/literature/theory-and-method/narratology": [
@@ -49810,18 +49462,38 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "科学传播的对话：泰森与萨根",
     },
     {
-      url: "/literature/contemporary-edges/distant-reading",
-      title: "远读与数字人文",
+      url: "/literature/narrative-basics/time-and-narrative-order",
+      title: "时间与叙述次序",
     },
   ],
   "/literature/theory-and-method/textual-criticism": [
     {
       url: "/human-history/source-analyses/dunhuang-manuscripts-source-analysis",
-      title: "敦煌藏经洞文书史料剖析",
+      title: "敦煌文书：一座洞窟怎样变成可研究的世界",
+    },
+    {
+      url: "/literature/reading-and-reception/translation-as-rewriting",
+      title: "翻译即改写",
     },
     {
       url: "/literature/theory-and-method/intertextuality-is-not-plagiarism",
       title: "互文不是抄袭",
+    },
+    {
+      url: "/literature/narrative-basics/time-and-narrative-order",
+      title: "时间与叙述次序",
+    },
+    {
+      url: "/literature/theory-and-method/close-reading",
+      title: "细读",
+    },
+    {
+      url: "/literature/theory-and-method/fictional-page-reading-workshop",
+      title: "一页小说的三次重读：从场景到版本",
+    },
+    {
+      url: "/literature/contemporary-edges/distant-reading",
+      title: "远读与数字人文",
     },
   ],
   "/literature/world-traditions/african-oral-literature": [
@@ -49830,20 +49502,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "口头传统与历史",
     },
   ],
-  "/literature/world-traditions/arabic-persian-narrative": [
-    {
-      url: "/literature/reading-and-reception/translation-as-rewriting",
-      title: "翻译即改写",
-    },
-  ],
   "/literature/world-traditions/chinese-narrative-tradition": [
     {
       url: "/literature/world-traditions/east-and-southeast-asian-modern",
       title: "东亚与东南亚现代文学",
-    },
-    {
-      url: "/literature/reading-and-reception/translation-as-rewriting",
-      title: "翻译即改写",
     },
     {
       url: "/literature/reading-and-reception/libraries-and-the-book-trade",
@@ -49858,10 +49520,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/world-traditions/arabic-persian-narrative",
       title: "阿拉伯—波斯叙事",
-    },
-    {
-      url: "/literature/poetics-and-form/tragedy-is-not-a-sad-story",
-      title: "悲剧不是一个悲伤的结局",
     },
     {
       url: "/literature/world-traditions/african-oral-literature",
@@ -49883,10 +49541,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/literature/poetics-and-form/lyric-is-not-confession",
       title: "抒情不是自白",
     },
-    {
-      url: "/literature/theory-and-method/textual-criticism",
-      title: "文本考据",
-    },
   ],
   "/mathematics/concepts/algebraic-geometry": [
     {
@@ -49903,10 +49557,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/mathematics/concepts/axiom": [
-    {
-      url: "/mathematics/concepts/necessary-versus-sufficient",
-      title: "充分条件不是必要条件",
-    },
     {
       url: "/mathematics/paradoxes/fifth-postulate-proofs",
       title: "第五公设的证明史：两千年的失败如何造出一门新几何",
@@ -49934,6 +49584,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/pioneers/tony-hoare",
       title: "托尼·霍尔",
+    },
+    {
+      url: "/mathematics/concepts/consistency-versus-independence",
+      title: "相对一致不是独立",
     },
     {
       url: "/mathematics/concepts/proof",
@@ -49971,7 +49625,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/foundations/measurement-and-tolerance",
-      title: "测量与公差：精密的代价",
+      title: "测量与公差：读数在带内，为什么仍不能直接放行",
     },
     {
       url: "/philosophy/thinkers/peirce",
@@ -50050,6 +49704,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "技术艺术史：当一幅画同时成为光谱、元素与时间的数据体",
     },
     {
+      url: "/cosmology/knowledge-base/系外行星--transit-impostor-diagnosis",
+      title: "假行星排查：一条光变曲线的三种解释",
+    },
+    {
       url: "/computer-science/theory/kolmogorov-complexity",
       title: "柯莫哥洛夫复杂度",
     },
@@ -50066,6 +49724,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "理性预期vs适应性预期",
     },
     {
+      url: "/earth-science/processes/water-budget-forensics",
+      title: "流域失踪水调查：从一个不闭合的账本找原因",
+    },
+    {
       url: "/philosophy/experiments/russels-teapot",
       title: "罗素的茶壶",
     },
@@ -50080,6 +49742,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/algorithms/monte-carlo-methods",
       title: "蒙特卡洛方法",
+    },
+    {
+      url: "/earth-science/climate-risks/climate-proxy-is-not-a-thermometer",
+      title: "气候代用指标不是温度计",
     },
     {
       url: "/philosophy/questions/does-god-exist",
@@ -50206,6 +49872,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/物理学--普朗克常数与量子化",
       title: "普朗克常数与量子化",
+    },
+    {
+      url: "/mathematics/concepts/weak-versus-norm-convergence",
+      title: "弱收敛不是范数收敛",
     },
     {
       url: "/universe-physics/knowledge-base/相对论--时空弯曲与测地线",
@@ -50394,10 +50064,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/concepts/coriolis-effect",
       title: "科里奥利效应",
-    },
-    {
-      url: "/engineering/foundations/control-and-feedback",
-      title: "控制与反馈：从恒温器到自动驾驶仪",
     },
     {
       url: "/earth-science/processes/mass-wasting",
@@ -50618,6 +50284,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "WebAssembly",
     },
   ],
+  "/mathematics/concepts/compact-versus-connected": [
+    {
+      url: "/mathematics/concepts/continuous-versus-uniform",
+      title: "逐点连续不是一致连续",
+    },
+  ],
   "/mathematics/concepts/complex-analysis": [
     {
       url: "/mathematics/mathematicians/abel",
@@ -50702,6 +50374,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/mathematics/concepts/computability": [
     {
+      url: "/mathematics/concepts/dense-versus-uncountable",
+      title: "稠密不是不可数",
+    },
+    {
       url: "/mathematics/theorems/godel-incompleteness",
       title: "哥德尔不完备定理",
     },
@@ -50716,6 +50392,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/information-theory",
       title: "信息论",
+    },
+  ],
+  "/mathematics/concepts/consistency-versus-independence": [
+    {
+      url: "/mathematics/concepts/dense-versus-uncountable",
+      title: "稠密不是不可数",
     },
   ],
   "/mathematics/concepts/continuity": [
@@ -50754,6 +50436,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/knowledge-base/分析--微积分的故事",
       title: "微积分的故事",
+    },
+  ],
+  "/mathematics/concepts/continuous-versus-uniform": [
+    {
+      url: "/mathematics/concepts/pointwise-versus-uniform",
+      title: "逐点收敛不是一致收敛",
     },
   ],
   "/mathematics/concepts/control-theory": [
@@ -50910,6 +50598,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "直接成像法",
     },
     {
+      url: "/mathematics/concepts/continuous-versus-uniform",
+      title: "逐点连续不是一致连续",
+    },
+    {
       url: "/engineering/machines/automation-and-industry",
       title: "自动化与工业 4.0：从 PLC 到灯塔工厂",
     },
@@ -51020,6 +50712,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "动作电位",
     },
     {
+      url: "/universe-physics/knowledge-base/经典物理--resonance-frequency-diagnosis",
+      title: "共振峰诊断：同一振子为何有三种频率",
+    },
+    {
       url: "/universe-physics/knowledge-base/核物理--radioactive-decay-chains",
       title: "核衰变链",
     },
@@ -51036,10 +50732,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "凯恩斯学派",
     },
     {
-      url: "/engineering/foundations/control-and-feedback",
-      title: "控制与反馈：从恒温器到自动驾驶仪",
-    },
-    {
       url: "/universe-physics/knowledge-base/经典物理--fluid-mechanics-bernoulli",
       title: "流体力学与伯努利原理",
     },
@@ -51054,6 +50746,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/经典物理--牛顿三大定律",
       title: "牛顿三大定律",
+    },
+    {
+      url: "/chemistry/reactions/equilibrium-constant-is-not-a-rate",
+      title: "平衡常数不是速率",
     },
     {
       url: "/philosophy/questions/what-is-time",
@@ -51248,6 +50944,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "二叠纪大灭绝：地球历史上最惨烈的生命浩劫",
     },
     {
+      url: "/engineering/machines/feedback-is-a-correction",
+      title: "反馈：修正方向正确，为何还会越调越晃",
+    },
+    {
       url: "/chemistry/concepts/reaction-kinetics",
       title: "反应速率",
     },
@@ -51289,7 +50989,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/foundations/control-and-feedback",
-      title: "控制与反馈：从恒温器到自动驾驶仪",
+      title: "控制与反馈：从误差到稳定，再到性能取舍",
     },
     {
       url: "/universe-physics/knowledge-base/前沿物理--量子场论与重整化",
@@ -51332,6 +51032,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "热带雨林：地球生物多样性的宝库",
     },
     {
+      url: "/engineering/civil/redundancy-is-an-alternate-path",
+      title: "冗余：另一条路存在，还必须接得住载荷",
+    },
+    {
       url: "/life-science/knowledge-base/生态学--生物地理",
       title: "生物地理：岛屿生物地理学与隔离进化",
     },
@@ -51341,7 +51045,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/生态学--食物网",
-      title: "食物网：营养级、关键种与级联效应",
+      title: "食物网：谁吃谁之外，还要问流量与反馈",
     },
     {
       url: "/earth-science/concepts/carbon-cycle",
@@ -51390,6 +51094,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/events/snowball-earth",
       title: "雪球地球",
+    },
+    {
+      url: "/life-science/knowledge-base/分子生物学--jacob-monod-1961",
+      title: "雅各布与莫诺1961：从顺反作用推到调控开关",
     },
     {
       url: "/political-science/thinkers/ibn-khaldun",
@@ -51664,10 +51372,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "潮汐",
     },
     {
-      url: "/mathematics/concepts/necessary-versus-sufficient",
-      title: "充分条件不是必要条件",
-    },
-    {
       url: "/chemistry/concepts/electrochemistry",
       title: "电化学",
     },
@@ -51718,6 +51422,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/computer-graphics",
       title: "计算机图形学",
+    },
+    {
+      url: "/mathematics/concepts/absolute-versus-conditional",
+      title: "绝对收敛不是条件收敛",
     },
     {
       url: "/computer-science/algorithms/fast-fourier-transform",
@@ -51792,10 +51500,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "振动与简正模式",
     },
     {
-      url: "/mathematics/concepts/pointwise-versus-uniform",
-      title: "逐点收敛不是一致收敛",
-    },
-    {
       url: "/universe-physics/knowledge-base/凝聚态物理--quasicrystals",
       title: "准晶",
     },
@@ -51862,8 +51566,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "格罗滕迪克",
     },
     {
+      url: "/mathematics/concepts/compact-versus-connected",
+      title: "紧致不是连通",
+    },
+    {
       url: "/mathematics/theorems/spectral-theorem",
       title: "谱定理",
+    },
+    {
+      url: "/mathematics/concepts/weak-versus-norm-convergence",
+      title: "弱收敛不是范数收敛",
     },
     {
       url: "/computer-science/algorithms/support-vector-machines",
@@ -52018,6 +51730,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "梯度提升",
     },
     {
+      url: "/political-science/international-relations/alliance-is-a-treaty",
+      title: "同盟是一种安全承诺",
+    },
+    {
       url: "/political-science/thinkers/thomas-hobbes",
       title: "托马斯·霍布斯",
     },
@@ -52052,10 +51768,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/institutions/central-bank-independence",
       title: "央行独立性",
-    },
-    {
-      url: "/political-science/thinkers/james-madison",
-      title: "詹姆斯·麦迪逊",
     },
     {
       url: "/sociology/thinkers/james-coleman",
@@ -52220,6 +51932,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "拓扑学入门",
     },
     {
+      url: "/mathematics/concepts/homeomorphism-versus-homotopy",
+      title: "同胚不是同伦等价",
+    },
+    {
       url: "/computer-science/algorithms/graph-traversal",
       title: "图的遍历（BFS 与 DFS）",
     },
@@ -52232,8 +51948,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "网络流",
     },
     {
-      url: "/computer-science/concepts/false-sharing",
-      title: "伪共享不是数据竞争",
+      url: "/literature/theory-and-method/textual-criticism",
+      title: "文本考据",
     },
     {
       url: "/computer-science/theory/fine-grained-complexity",
@@ -52449,6 +52165,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/mathematics/knowledge-base/几何--拓扑学入门",
       title: "拓扑学入门",
     },
+    {
+      url: "/mathematics/concepts/homeomorphism-versus-homotopy",
+      title: "同胚不是同伦等价",
+    },
+  ],
+  "/mathematics/concepts/independent-versus-uncorrelated": [
+    {
+      url: "/mathematics/concepts/lln-versus-clt",
+      title: "大数定律不是中心极限定理",
+    },
   ],
   "/mathematics/concepts/information-geometry": [
     {
@@ -52476,6 +52202,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/ergodic-theory",
       title: "遍历理论",
+    },
+    {
+      url: "/mathematics/concepts/independent-versus-uncorrelated",
+      title: "独立不是不相关",
     },
     {
       url: "/mathematics/frontier/ramsey-and-combinatorics-progress",
@@ -52514,6 +52244,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学基础--宇宙的年龄测定",
       title: "宇宙的年龄测定",
+    },
+    {
+      url: "/mathematics/concepts/continuous-versus-uniform",
+      title: "逐点连续不是一致连续",
+    },
+    {
+      url: "/mathematics/concepts/pointwise-versus-uniform",
+      title: "逐点收敛不是一致收敛",
     },
     {
       url: "/mathematics/mathematicians/zu-chongzhi",
@@ -52636,6 +52374,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "人工智能的数学",
     },
     {
+      url: "/mathematics/concepts/numerical-linear-algebra",
+      title: "数值线性代数",
+    },
+    {
       url: "/computer-science/algorithms/greedy-algorithms",
       title: "贪心算法",
     },
@@ -52734,6 +52476,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "秩-零化度定理",
     },
   ],
+  "/mathematics/concepts/lln-versus-clt": [
+    {
+      url: "/mathematics/concepts/independent-versus-uncorrelated",
+      title: "独立不是不相关",
+    },
+  ],
   "/mathematics/concepts/manifold": [
     {
       url: "/mathematics/concepts/multivariable-calculus",
@@ -52742,10 +52490,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/knowledge-base/几何--非欧几何革命",
       title: "非欧几何革命",
-    },
-    {
-      url: "/mathematics/concepts/compact-versus-connected",
-      title: "紧致不是连通",
     },
     {
       url: "/mathematics/mathematicians/riemann",
@@ -52810,6 +52554,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/theory/differential-privacy",
       title: "差分隐私",
+    },
+    {
+      url: "/mathematics/concepts/dense-versus-uncountable",
+      title: "稠密不是不可数",
     },
     {
       url: "/computer-science/pioneers/patterson-and-hennessy",
@@ -52880,6 +52628,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/热力学--自由能与化学势",
       title: "自由能与化学势",
+    },
+  ],
+  "/mathematics/concepts/necessary-versus-sufficient": [
+    {
+      url: "/life-science/knowledge-base/selection-drift-trajectory-diagnosis",
+      title: "上升的等位基因，是选择还是漂变？",
+    },
+    {
+      url: "/chemistry/concepts/acid-strength-is-not-concentration",
+      title: "酸的强度不是浓度",
     },
   ],
   "/mathematics/concepts/network-science": [
@@ -52981,7 +52739,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/生态学--食物网",
-      title: "食物网：营养级、关键种与级联效应",
+      title: "食物网：谁吃谁之外，还要问流量与反馈",
     },
     {
       url: "/philosophy/questions/do-mathematical-objects-exist",
@@ -53092,6 +52850,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/mathematics/concepts/number-line": [
     {
+      url: "/mathematics/concepts/dense-versus-uncountable",
+      title: "稠密不是不可数",
+    },
+    {
       url: "/economics/case-studies/hyperinflation-cases",
       title: "恶性通胀编年史",
     },
@@ -53148,10 +52910,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/encryption-basics",
       title: "加密基础",
-    },
-    {
-      url: "/mathematics/concepts/absolute-versus-conditional",
-      title: "绝对收敛不是条件收敛",
     },
     {
       url: "/mathematics/concepts/computability",
@@ -53236,6 +52994,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "赫罗图",
     },
     {
+      url: "/life-science/knowledge-base/selection-drift-trajectory-diagnosis",
+      title: "上升的等位基因，是选择还是漂变？",
+    },
+    {
       url: "/mathematics/concepts/numerical-methods",
       title: "数值方法",
     },
@@ -53246,6 +53008,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/knowledge-base/代数--线性代数的几何意义",
       title: "线性代数的几何意义",
+    },
+    {
+      url: "/mathematics/concepts/small-residual-large-error",
+      title: "小残差为何仍可能大误差",
     },
     {
       url: "/computer-science/algorithms/pagerank",
@@ -53264,6 +53030,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/concepts/geodesy-and-geoid",
       title: "大地测量与大地水准面",
+    },
+    {
+      url: "/mathematics/concepts/lln-versus-clt",
+      title: "大数定律不是中心极限定理",
     },
     {
       url: "/earth-science/concepts/earth-interior",
@@ -53302,6 +53072,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "计算几何",
     },
     {
+      url: "/mathematics/concepts/absolute-versus-conditional",
+      title: "绝对收敛不是条件收敛",
+    },
+    {
       url: "/universe-physics/knowledge-base/粒子物理--quarks-and-leptons",
       title: "夸克与轻子",
     },
@@ -53310,16 +53084,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "流体湍流与雷诺数",
     },
     {
-      url: "/mathematics/concepts/weak-versus-norm-convergence",
-      title: "弱收敛不是范数收敛",
-    },
-    {
       url: "/mathematics/concepts/convergence",
       title: "收敛性",
-    },
-    {
-      url: "/mathematics/concepts/numerical-linear-algebra",
-      title: "数值线性代数",
     },
     {
       url: "/mathematics/theorems/taylor-theorem",
@@ -53348,6 +53114,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/knowledge-base/bond-yield-curve",
       title: "债券、收益率曲线与久期：固定收益的核心逻辑",
+    },
+    {
+      url: "/mathematics/concepts/continuous-versus-uniform",
+      title: "逐点连续不是一致连续",
     },
     {
       url: "/mathematics/concepts/pointwise-versus-uniform",
@@ -53406,6 +53176,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "变分法",
     },
     {
+      url: "/mathematics/concepts/necessary-versus-sufficient",
+      title: "充分条件不是必要条件",
+    },
+    {
       url: "/chemistry/substances/proteins-chemistry",
       title: "蛋白质的化学",
     },
@@ -53438,8 +53212,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "肌肉骨骼系统",
     },
     {
+      url: "/mathematics/concepts/compact-versus-connected",
+      title: "紧致不是连通",
+    },
+    {
       url: "/computer-science/theory/approximation-algorithms",
       title: "近似算法理论",
+    },
+    {
+      url: "/mathematics/concepts/continuous-versus-differentiable",
+      title: "连续不是可导",
     },
     {
       url: "/computer-science/frontier/quantum-algorithms",
@@ -53470,6 +53252,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "甚长基线干涉测量",
     },
     {
+      url: "/mathematics/concepts/numerical-linear-algebra",
+      title: "数值线性代数",
+    },
+    {
       url: "/computer-science/algorithms/gradient-boosting",
       title: "梯度提升",
     },
@@ -53480,6 +53266,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/graph-theory-applications",
       title: "图论应用",
+    },
+    {
+      url: "/mathematics/concepts/small-residual-large-error",
+      title: "小残差为何仍可能大误差",
     },
     {
       url: "/economics/schools/new-classical-school",
@@ -53511,7 +53301,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/进化机制--自然选择",
-      title: "自然选择：从达尔文到现代综合",
+      title: "自然选择：从差异繁殖到可以计算的预测",
     },
     {
       url: "/universe-physics/knowledge-base/凝聚态物理--spin-glass",
@@ -53592,6 +53382,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "时空弯曲与测地线",
     },
     {
+      url: "/mathematics/concepts/numerical-linear-algebra",
+      title: "数值线性代数",
+    },
+    {
       url: "/mathematics/mathematicians/sophie-germain",
       title: "索菲·热尔曼",
     },
@@ -53602,6 +53396,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/量子物理--schrodinger-equation",
       title: "薛定谔方程",
+    },
+  ],
+  "/mathematics/concepts/pointwise-versus-uniform": [
+    {
+      url: "/mathematics/concepts/weak-versus-norm-convergence",
+      title: "弱收敛不是范数收敛",
     },
   ],
   "/mathematics/concepts/probability": [
@@ -53698,12 +53498,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "多重宇宙假说",
     },
     {
-      url: "/mathematics/theorems/binomial-theorem",
-      title: "二项式定理",
+      url: "/linguistics/acquisition-and-mind/children-learn-language",
+      title: "儿童怎样学会语言",
     },
     {
-      url: "/computer-science/concepts/quorum-intersection",
-      title: "法定人数相交不是线性一致",
+      url: "/mathematics/theorems/binomial-theorem",
+      title: "二项式定理",
     },
     {
       url: "/computer-science/concepts/consensus-algorithms",
@@ -53724,6 +53524,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/scientists/mendel",
       title: "格雷戈尔·孟德尔",
+    },
+    {
+      url: "/engineering/frontiers/common-mode-failure",
+      title: "共因失效：为什么两份备用不能直接平方",
     },
     {
       url: "/computer-science/systems/build-systems-bazel",
@@ -53772,6 +53576,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/theory/interactive-proofs-and-zero-knowledge",
       title: "交互式证明与零知识",
+    },
+    {
+      url: "/mathematics/concepts/absolute-versus-conditional",
+      title: "绝对收敛不是条件收敛",
     },
     {
       url: "/computer-science/theory/kolmogorov-complexity",
@@ -53858,12 +53666,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "瑞利与拉姆齐一八九四年的氩：两份氮的密度差怎样逼出一种不进化合的气体",
     },
     {
-      url: "/linguistics/sounds-and-signs/voice-onset-time",
-      title: "嗓音起始时间：连续气流怎样被切成清浊",
-    },
-    {
       url: "/computer-science/pioneers/shafi-goldwasser",
       title: "沙菲·戈德瓦塞尔",
+    },
+    {
+      url: "/life-science/knowledge-base/selection-drift-trajectory-diagnosis",
+      title: "上升的等位基因，是选择还是漂变？",
     },
     {
       url: "/medicine/concepts/reproductive-system",
@@ -53871,7 +53679,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/foundations/experimental-design-and-uncertainty",
-      title: "实验设计与测量不确定度：怎样知道一次试验能说明什么",
+      title: "实验设计与不确定度：多测几次，究竟多了哪种证据",
     },
     {
       url: "/medicine/technologies/blood-transfusion",
@@ -53910,10 +53718,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "随机算法",
     },
     {
-      url: "/computer-science/algorithms/amortized-versus-average",
-      title: "摊还不是平均情况",
-    },
-    {
       url: "/psychology/experiments/treisman-1960",
       title: "特里斯曼 1960：衰减怎样把被拒绝通路从全关改写成阈值仍可能被情境接住",
     },
@@ -53928,6 +53732,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/theory/communication-complexity",
       title: "通信复杂度",
+    },
+    {
+      url: "/chemistry/concepts/isotope-pattern-mass-spectrum-workshop",
+      title: "同位素峰簇：从峰高推回原子数",
     },
     {
       url: "/computer-science/concepts/speculative-execution-and-side-channels",
@@ -53983,7 +53791,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/进化机制--遗传漂变",
-      title: "遗传漂变：随机性的进化力量",
+      title: "遗传漂变：从随机复制到固定概率",
     },
     {
       url: "/computer-science/concepts/privacy-engineering",
@@ -54040,10 +53848,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/pioneers/judea-pearl",
       title: "朱迪亚·珀尔",
-    },
-    {
-      url: "/mathematics/concepts/pointwise-versus-uniform",
-      title: "逐点收敛不是一致收敛",
     },
     {
       url: "/mathematics/concepts/combinatorics",
@@ -54252,6 +54056,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "参数化复杂度",
     },
     {
+      url: "/mathematics/concepts/necessary-versus-sufficient",
+      title: "充分条件不是必要条件",
+    },
+    {
       url: "/computer-science/concepts/recursion",
       title: "递归",
     },
@@ -54348,16 +54156,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "四色定理",
     },
     {
-      url: "/computer-science/algorithms/amortized-versus-average",
-      title: "摊还不是平均情况",
-    },
-    {
       url: "/psychology/experiments/tversky-1977-features-of-similarity",
       title: "特沃斯基 1977：相似性怎样被写成对共同与差异特征的匹配",
-    },
-    {
-      url: "/computer-science/concepts/false-sharing",
-      title: "伪共享不是数据竞争",
     },
     {
       url: "/computer-science/concepts/crdts",
@@ -54366,6 +54166,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/theory/fine-grained-complexity",
       title: "细粒度复杂度",
+    },
+    {
+      url: "/mathematics/concepts/consistency-versus-independence",
+      title: "相对一致不是独立",
     },
     {
       url: "/philosophy/experiments/searle-1969-speech-acts",
@@ -54610,10 +54414,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "圣彼得堡悖论",
     },
     {
-      url: "/computer-science/algorithms/amortized-versus-average",
-      title: "摊还不是平均情况",
-    },
-    {
       url: "/mathematics/paradoxes/two-envelope",
       title: "信封悖论",
     },
@@ -54642,10 +54442,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/mathematicians/godel",
       title: "哥德尔",
-    },
-    {
-      url: "/computer-science/concepts/isolation-anomalies",
-      title: "隔离异常不是同一个旋钮",
     },
     {
       url: "/mathematics/concepts/axiom",
@@ -54819,7 +54615,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/machines/industrial-engineering-and-quality",
-      title: "工业工程与质量：把变异当作研究对象",
+      title: "工业工程与质量：稳定、合格与改进怎样分开",
     },
     {
       url: "/universe-physics/knowledge-base/电磁学--光的本质",
@@ -54843,11 +54639,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/foundations/control-and-feedback",
-      title: "控制与反馈：从恒温器到自动驾驶仪",
+      title: "控制与反馈：从误差到稳定，再到性能取舍",
     },
     {
       url: "/universe-physics/knowledge-base/物理学--粒子物理与加速器",
       title: "粒子物理与加速器",
+    },
+    {
+      url: "/mathematics/concepts/continuous-versus-differentiable",
+      title: "连续不是可导",
     },
     {
       url: "/earth-science/pioneers/marie-tharp",
@@ -54863,7 +54663,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/linguistics/sounds-and-signs/voice-onset-time",
-      title: "嗓音起始时间：连续气流怎样被切成清浊",
+      title: "嗓音起始时间：除阻与发声怎样形成对立",
     },
     {
       url: "/chemistry/concepts/chromatography",
@@ -54946,6 +54746,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "中子星与脉冲星",
     },
     {
+      url: "/mathematics/concepts/pointwise-versus-uniform",
+      title: "逐点收敛不是一致收敛",
+    },
+    {
       url: "/economics/case-studies/commodity-exporters-fiscal-rules-sovereign-wealth-funds-2026",
       title: "资源出口国财政规则与主权财富基金（2026）",
     },
@@ -54966,6 +54770,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Prometheus：拉模型与时序数据的代价",
     },
   ],
+  "/mathematics/concepts/small-residual-large-error": [
+    {
+      url: "/universe-physics/knowledge-base/经典物理--resonance-frequency-diagnosis",
+      title: "共振峰诊断：同一振子为何有三种频率",
+    },
+    {
+      url: "/mathematics/concepts/numerical-linear-algebra",
+      title: "数值线性代数",
+    },
+    {
+      url: "/chemistry/concepts/isotope-pattern-mass-spectrum-workshop",
+      title: "同位素峰簇：从峰高推回原子数",
+    },
+  ],
   "/mathematics/concepts/spectral-graph-theory": [
     {
       url: "/mathematics/concepts/network-science",
@@ -54973,6 +54791,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/mathematics/concepts/statistics": [
+    {
+      url: "/human-history/source-analyses/domesday-book-source-analysis",
+      title: "《末日审判书》：从一条庄园记录读出什么",
+    },
     {
       url: "/earth-science/event-analyses/cascadia-1700-orphan-tsunami",
       title: "1700 年 1 月 26 日卡斯卡迪亚巨型逆冲：日本孤儿海啸、淹没森林与浊积岩怎样对上同一时刻",
@@ -55050,8 +54872,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "超级神冈 1998：大气中微子的上下不对称",
     },
     {
+      url: "/mathematics/concepts/lln-versus-clt",
+      title: "大数定律不是中心极限定理",
+    },
+    {
       url: "/psychology/phenomena/big-five-personality",
       title: "大五人格模型",
+    },
+    {
+      url: "/human-history/knowledge/近代--大西洋奴隶贸易",
+      title: "大西洋奴隶贸易",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--大型巡天SDSS与DESI",
@@ -55106,10 +54936,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "第一语言习得",
     },
     {
-      url: "/life-science/knowledge-base/founder-effect",
-      title: "奠基者效应",
-    },
-    {
       url: "/sociology/methods/survey-research",
       title: "调查研究",
     },
@@ -55120,6 +54946,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/events/tohoku-2011",
       title: "东日本大地震与海啸（2011）",
+    },
+    {
+      url: "/mathematics/concepts/independent-versus-uncorrelated",
+      title: "独立不是不相关",
     },
     {
       url: "/linguistics/acquisition-and-mind/multilingual-mind",
@@ -55160,6 +54990,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/scientists/mendel",
       title: "格雷戈尔·孟德尔",
+    },
+    {
+      url: "/human-history/knowledge/经济史--工业革命的经济根源",
+      title: "工业革命的经济根源：为什么是英国？",
     },
     {
       url: "/human-history/knowledge/科学史--古代天文学",
@@ -55262,6 +55096,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "伽马射线暴",
     },
     {
+      url: "/human-history/source-analyses/oracle-bones-source-analysis",
+      title: "甲骨文：占问、刻辞与历史事实之间",
+    },
+    {
       url: "/computer-science/pioneers/geoffrey-hinton",
       title: "杰弗里·辛顿",
     },
@@ -55287,7 +55125,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/machines/reliability-engineering",
-      title: "可靠性工程：把“不出事”变成可计算的指标",
+      title: "可靠性工程：平均多久坏，与任务能否成功是两道题",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--christenson-1964-k2-pipi",
@@ -55363,11 +55201,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/frontier/climate-and-history",
-      title: "气候如何终结王朝——历史气候学的前沿",
+      title: "气候与历史：从自然档案到社会后果",
     },
     {
       url: "/economics/theories/prospect-theory-econ",
       title: "前景理论与经济学",
+    },
+    {
+      url: "/life-science/knowledge-base/kin-selection",
+      title: "亲属选择",
     },
     {
       url: "/earth-science/processes/global-atmospheric-circulation",
@@ -55383,7 +55225,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/linguistics/sounds-and-signs/voice-onset-time",
-      title: "嗓音起始时间：连续气流怎样被切成清浊",
+      title: "嗓音起始时间：除阻与发声怎样形成对立",
     },
     {
       url: "/life-science/knowledge-base/医学--神经退行性疾病",
@@ -55399,7 +55241,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/foundations/experimental-design-and-uncertainty",
-      title: "实验设计与测量不确定度：怎样知道一次试验能说明什么",
+      title: "实验设计与不确定度：多测几次，究竟多了哪种证据",
     },
     {
       url: "/linguistics/methods-and-frontiers/experimental-linguistics",
@@ -55502,6 +55344,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "相对论性动量与能量",
     },
     {
+      url: "/human-history/source-analyses/village-archive-evidence-workshop",
+      title: "消失村庄的六份档案：历史解释工作坊",
+    },
+    {
+      url: "/mathematics/concepts/small-residual-large-error",
+      title: "小残差为何仍可能大误差",
+    },
+    {
       url: "/economics/case-studies/microfinance-experiment",
       title: "小额贷款实验",
     },
@@ -55571,7 +55421,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/进化机制--遗传漂变",
-      title: "遗传漂变：随机性的进化力量",
+      title: "遗传漂变：从随机复制到固定概率",
     },
     {
       url: "/psychology/methods/causal-inference-experiments-observational-studies",
@@ -55630,10 +55480,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "语料库语言学",
     },
     {
-      url: "/linguistics/history-typology-society/language-families",
-      title: "语系与比较方法",
-    },
-    {
       url: "/linguistics/history-typology-society/linguistic-typology",
       title: "语言类型学与跨语言共性",
     },
@@ -55670,6 +55516,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "质能等价 E=mc²",
     },
     {
+      url: "/chemistry/concepts/mass-spectrometry",
+      title: "质谱法",
+    },
+    {
       url: "/earth-science/events/valdivia-1960",
       title: "智利大地震（1960 · 瓦尔迪维亚）",
     },
@@ -55704,6 +55554,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/frontier/glp1-incretin-obesity",
       title: 'GLP-1 与肠促胰素：肥胖治疗从"减肥针"回到激素回路',
+    },
+    {
+      url: "/cosmology/knowledge-base/多信使天文学--gw150914",
+      title: "GW150914：从一段啁啾推回两个黑洞",
     },
     {
       url: "/computer-science/algorithms/k-means-clustering",
@@ -55746,6 +55600,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/public-health/infectious-disease-modeling-surveillance",
       title: "传染病建模、监测与公共卫生情报",
+    },
+    {
+      url: "/mathematics/concepts/lln-versus-clt",
+      title: "大数定律不是中心极限定理",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--radioactive-decay",
@@ -55794,10 +55652,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/concepts/interest-rates",
       title: "利率机制",
-    },
-    {
-      url: "/mathematics/concepts/continuous-versus-differentiable",
-      title: "连续不是可导",
     },
     {
       url: "/computer-science/algorithms/simulated-annealing",
@@ -55888,10 +55742,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "莱昂·瓦尔拉斯",
     },
     {
-      url: "/mathematics/concepts/continuous-versus-differentiable",
-      title: "连续不是可导",
-    },
-    {
       url: "/mathematics/concepts/continuity",
       title: "连续性",
     },
@@ -55946,10 +55796,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/前沿物理--弦理论",
       title: "弦理论",
-    },
-    {
-      url: "/mathematics/concepts/continuous-versus-uniform",
-      title: "逐点连续不是一致连续",
     },
   ],
   "/mathematics/concepts/trigonometry": [
@@ -56135,10 +55981,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/mathematics/mathematicians/euclid": [
-    {
-      url: "/arts/foundations/proportion-and-harmony",
-      title: "比例与和谐：美的数学",
-    },
     {
       url: "/mathematics/knowledge-base/几何--非欧几何革命",
       title: "非欧几何革命",
@@ -56486,6 +56328,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "过程追踪与因果机制",
     },
     {
+      url: "/law/frontier/synthetic-media-evidence",
+      title: "合成媒体进入法庭：一段影像需要证明哪些事",
+    },
+    {
       url: "/psychology/experiments/kahneman-tversky-1972",
       title: "卡尼曼与特沃斯基 1972：主观概率怎样被写成对代表性的判断",
     },
@@ -56582,6 +56428,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "拓扑学",
     },
     {
+      url: "/mathematics/concepts/homeomorphism-versus-homotopy",
+      title: "同胚不是同伦等价",
+    },
+    {
       url: "/economics/concepts/general-equilibrium",
       title: "一般均衡与阿罗-德布鲁模型",
     },
@@ -56607,10 +56457,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/mathematics/paradoxes/infinity-hotel",
       title: "希尔伯特旅馆",
     },
-    {
-      url: "/mathematics/concepts/consistency-versus-independence",
-      title: "相对一致不是独立",
-    },
   ],
   "/mathematics/theorems/cayley-hamilton": [
     {
@@ -56634,10 +56480,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/theorems/law-of-large-numbers",
       title: "大数定律",
-    },
-    {
-      url: "/mathematics/concepts/independent-versus-uncorrelated",
-      title: "独立不是不相关",
     },
     {
       url: "/cosmology/knowledge-base/天体生物学--fermi-paradox",
@@ -56890,6 +56732,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "莱布尼茨",
     },
     {
+      url: "/earth-science/processes/water-budget-forensics",
+      title: "流域失踪水调查：从一个不闭合的账本找原因",
+    },
+    {
       url: "/earth-science/processes/watershed-hydrology",
       title: "流域水文",
     },
@@ -57066,6 +56912,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "布劳威尔不动点定理",
     },
     {
+      url: "/mathematics/concepts/compact-versus-connected",
+      title: "紧致不是连通",
+    },
+    {
       url: "/mathematics/theorems/mean-value-theorem",
       title: "拉格朗日中值定理：弦的斜率必在某点被切线追上",
     },
@@ -57142,6 +56992,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/theorems/lagrange-group-theorem",
       title: "拉格朗日定理",
+    },
+    {
+      url: "/mathematics/concepts/continuous-versus-differentiable",
+      title: "连续不是可导",
     },
   ],
   "/mathematics/theorems/noethers-theorem": [
@@ -57487,19 +57341,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/medicine/concepts/vaccination",
       title: "疫苗原理",
     },
-    {
-      url: "/life-science/knowledge-base/进化机制--自然选择",
-      title: "自然选择：从达尔文到现代综合",
-    },
   ],
   "/medicine/concepts/bohr-effect": [
     {
       url: "/medicine/concepts/respiratory-system",
       title: "呼吸系统",
-    },
-    {
-      url: "/chemistry/concepts/buffer-systems",
-      title: "缓冲体系",
     },
     {
       url: "/medicine/concepts/haldane-effect",
@@ -57674,10 +57520,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "科胡特与科恩伯格论自恋",
     },
     {
-      url: "/medicine/concepts/sensitivity-and-specificity",
-      title: "敏感性与特异性",
-    },
-    {
       url: "/sociology/thinkers/erving-goffman",
       title: "欧文·戈夫曼",
     },
@@ -57786,10 +57628,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/theorems/law-of-large-numbers",
       title: "大数定律",
-    },
-    {
-      url: "/mathematics/concepts/lln-versus-clt",
-      title: "大数定律不是中心极限定理",
     },
     {
       url: "/psychology/debates/dodo-bird-verdict",
@@ -57950,6 +57788,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/trial-analyses/orbita-sham-controlled-pci-trial",
       title: "ORBITA 假手术对照试验",
+    },
+  ],
+  "/medicine/concepts/confounding": [
+    {
+      url: "/medicine/concepts/screening-survival-evidence-workshop",
+      title: "筛查证据工作坊：活得更久，还是计时更早",
     },
   ],
   "/medicine/concepts/digestive-system": [
@@ -58191,7 +58035,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/分子生物学--表观遗传",
-      title: "表观遗传：不改变DNA的遗传变化",
+      title: "表观遗传：细胞记忆与跨代遗传如何分辨",
     },
     {
       url: "/engineering/frontiers/bhopal-1984-mic",
@@ -58218,10 +58062,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "大洋洲",
     },
     {
-      url: "/mathematics/concepts/independent-versus-uncorrelated",
-      title: "独立不是不相关",
-    },
-    {
       url: "/medicine/concepts/incidence-and-prevalence",
       title: "发病率与患病率",
     },
@@ -58232,10 +58072,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/events/bloodletting-and-the-numerical-method",
       title: "放血疗法与第一次临床统计（1828）",
-    },
-    {
-      url: "/medicine/public-health/triage-is-a-sorting-rule",
-      title: "分诊是一条排序规则",
     },
     {
       url: "/medicine/events/framingham-heart-study",
@@ -58256,10 +58092,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/schools/utilitarianism",
       title: "功利主义",
-    },
-    {
-      url: "/human-history/knowledge/事件--黑死病",
-      title: "黑死病",
     },
     {
       url: "/cosmology/knowledge-base/恒星物理--stellar-metallicity-chemical-evolution",
@@ -58338,16 +58170,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "米歇尔·福柯",
     },
     {
-      url: "/medicine/concepts/sensitivity-and-specificity",
-      title: "敏感性与特异性",
-    },
-    {
       url: "/human-history/knowledge/远古时期--农业革命",
       title: "农业革命",
     },
     {
       url: "/human-history/frontier/climate-and-history",
-      title: "气候如何终结王朝——历史气候学的前沿",
+      title: "气候与历史：从自然档案到社会后果",
     },
     {
       url: "/medicine/concepts/incubation-is-not-latency",
@@ -58398,10 +58226,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "社会心理学",
     },
     {
-      url: "/political-science/concepts/social-movements",
-      title: "社会运动与集体行动",
-    },
-    {
       url: "/philosophy/questions/what-is-knowledge",
       title: "什么是知识？",
     },
@@ -58412,10 +58236,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/international-relations/failed-and-fragile-states",
       title: "失败国家与脆弱国家",
-    },
-    {
-      url: "/medicine/concepts/likelihood-ratio",
-      title: "似然比",
     },
     {
       url: "/mathematics/theorems/prime-number-theorem",
@@ -58912,10 +58732,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "玻尔效应",
     },
     {
-      url: "/chemistry/concepts/chemical-equilibrium",
-      title: "化学平衡",
-    },
-    {
       url: "/medicine/concepts/haldane-effect",
       title: "霍尔丹效应",
     },
@@ -58946,10 +58762,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/concepts/herd-immunity-threshold": [
     {
-      url: "/medicine/public-health/contact-tracing-is-a-case-tool",
-      title: "接触者追踪是病例工具",
-    },
-    {
       url: "/medicine/concepts/incubation-is-not-latency",
       title: "潜伏期不是窗口期",
     },
@@ -58976,6 +58788,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/ode",
       title: "常微分方程",
+    },
+    {
+      url: "/medicine/concepts/action-potential",
+      title: "动作电位",
     },
     {
       url: "/medicine/diseases/obesity",
@@ -59070,10 +58886,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/events/bloodletting-and-the-numerical-method",
       title: "放血疗法与第一次临床统计（1828）",
-    },
-    {
-      url: "/human-history/knowledge/事件--黑死病",
-      title: "黑死病",
     },
     {
       url: "/medicine/concepts/homeostasis",
@@ -59262,6 +59074,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/herd-immunity-threshold",
       title: "群体免疫阈值",
+    },
+    {
+      url: "/medicine/concepts/screening-survival-evidence-workshop",
+      title: "筛查证据工作坊：活得更久，还是计时更早",
+    },
+  ],
+  "/medicine/concepts/incubation-is-not-latency": [
+    {
+      url: "/medicine/public-health/contact-tracing-is-a-case-tool",
+      title: "接触者追踪是病例工具",
     },
   ],
   "/medicine/concepts/inflammation": [
@@ -59668,10 +59490,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "ACTT-1 瑞德西韦试验",
     },
     {
-      url: "/anthropology/urban-and-heritage/nagpra-and-repatriation",
-      title: "NAGPRA 与归还",
-    },
-    {
       url: "/medicine/trial-analyses/orbita-sham-controlled-pci-trial",
       title: "ORBITA 假手术对照试验",
     },
@@ -59692,6 +59510,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/differential-diagnosis-is-a-list",
       title: "鉴别诊断是一张清单",
+    },
+    {
+      url: "/medicine/concepts/sensitivity-and-specificity",
+      title: "敏感性与特异性",
     },
   ],
   "/medicine/concepts/medical-genetics-and-genomics": [
@@ -59778,10 +59600,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/methods/behavioral-genetics-methods",
       title: '行为遗传学方法：双生子、基因组与"遗传性"的正确读法',
-    },
-    {
-      url: "/life-science/knowledge-base/进化机制--遗传漂变",
-      title: "遗传漂变：随机性的进化力量",
     },
     {
       url: "/life-science/scientists/watson",
@@ -59987,10 +59805,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/medicine/concepts/pain-and-analgesia": [
-    {
-      url: "/medicine/concepts/action-potential",
-      title: "动作电位",
-    },
     {
       url: "/medicine/diseases/liver-disease",
       title: "肝硬化与慢性肝病",
@@ -60202,10 +60016,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "东日本大地震与海啸（2011）",
     },
     {
-      url: "/medicine/concepts/action-potential",
-      title: "动作电位",
-    },
-    {
       url: "/economics/concepts/engels-law",
       title: "恩格尔定律",
     },
@@ -60258,16 +60068,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "合法性与正当性",
     },
     {
-      url: "/human-history/knowledge/事件--黑死病",
-      title: "黑死病",
-    },
-    {
       url: "/medicine/public-health/environmental-occupational-health",
       title: "环境与职业健康：从暴露到预防",
-    },
-    {
-      url: "/medicine/concepts/confounding",
-      title: "混杂",
     },
     {
       url: "/life-science/knowledge-base/生物技术--基因测序",
@@ -60356,10 +60158,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/医学--神经退行性疾病",
       title: "神经退行性疾病：阿尔茨海默病与帕金森病",
-    },
-    {
-      url: "/arts/media/sound-and-listening",
-      title: "声音艺术与听觉：没有耳睑的那种感官",
     },
     {
       url: "/medicine/diseases/plague",
@@ -60452,10 +60250,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "沉淀反应",
     },
     {
-      url: "/chemistry/concepts/buffer-systems",
-      title: "缓冲体系",
-    },
-    {
       url: "/chemistry/concepts/solutions-and-solubility",
       title: "溶液与溶解度",
     },
@@ -60500,10 +60294,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/public-health/environmental-occupational-health",
       title: "环境与职业健康：从暴露到预防",
-    },
-    {
-      url: "/chemistry/concepts/buffer-systems",
-      title: "缓冲体系",
     },
     {
       url: "/medicine/concepts/haldane-effect",
@@ -60620,10 +60410,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生物标志物",
     },
     {
-      url: "/medicine/concepts/likelihood-ratio",
-      title: "似然比",
-    },
-    {
       url: "/philosophy/experiments/sorites-paradox",
       title: "秃头悖论",
     },
@@ -60634,10 +60420,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/knowledge-base/bond-yield-curve",
       title: "债券、收益率曲线与久期：固定收益的核心逻辑",
-    },
-    {
-      url: "/chemistry/concepts/mass-spectrometry",
-      title: "质谱法",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--中微子探测器",
@@ -60660,10 +60442,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "X 射线影像",
     },
   ],
-  "/medicine/concepts/sensitivity-and-specificity": [
+  "/medicine/concepts/screening-survival-evidence-workshop": [
     {
       url: "/medicine/concepts/incidence-and-prevalence",
       title: "发病率与患病率",
+    },
+  ],
+  "/medicine/concepts/sensitivity-and-specificity": [
+    {
+      url: "/medicine/public-health/triage-is-a-sorting-rule",
+      title: "分诊是一条排序规则",
     },
     {
       url: "/medicine/concepts/differential-diagnosis-is-a-list",
@@ -60674,8 +60462,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "潜伏期不是窗口期",
     },
     {
+      url: "/medicine/concepts/screening-survival-evidence-workshop",
+      title: "筛查证据工作坊：活得更久，还是计时更早",
+    },
+    {
       url: "/medicine/concepts/likelihood-ratio",
       title: "似然比",
+    },
+    {
+      url: "/psychology/methods/psychophysics-and-signal-detection",
+      title: "心理物理学与信号检测论",
     },
   ],
   "/medicine/concepts/surgery": [
@@ -60804,10 +60600,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "蛋白质的化学",
     },
     {
-      url: "/life-science/knowledge-base/分子生物学--蛋白质折叠",
-      title: "蛋白质折叠：从氨基酸序列到三维结构",
-    },
-    {
       url: "/life-science/knowledge-base/分子生物学--蛋白质组学",
       title: "蛋白质组学：从基因组到功能的桥梁",
     },
@@ -60878,10 +60670,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/scientists/mcclintock",
       title: "芭芭拉·麦克林托克",
-    },
-    {
-      url: "/life-science/knowledge-base/分子生物学--表观遗传",
-      title: "表观遗传：不改变DNA的遗传变化",
     },
     {
       url: "/life-science/knowledge-base/肠道微生物组",
@@ -61126,10 +60914,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/figures/frederick-sanger",
       title: "弗雷德里克·桑格",
-    },
-    {
-      url: "/chemistry/concepts/buffer-systems",
-      title: "缓冲体系",
     },
     {
       url: "/medicine/diseases/chronic-kidney-disease",
@@ -61673,10 +61457,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/anthropology/comparison-and-ethics/collaborative-indigenous-archaeology",
       title: "协作与原住民考古",
     },
-    {
-      url: "/anthropology/urban-and-heritage/nagpra-and-repatriation",
-      title: "NAGPRA 与归还",
-    },
   ],
   "/medicine/ethics/informed-consent-and-shared-decision-making": [
     {
@@ -61700,12 +61480,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "民族志中的知情同意",
     },
     {
-      url: "/medicine/ethics/medical-futility-and-treatment-withdrawal",
-      title: "医疗无效、治疗撤除与生命末期的决定边界",
+      url: "/medicine/concepts/screening-survival-evidence-workshop",
+      title: "筛查证据工作坊：活得更久，还是计时更早",
     },
     {
-      url: "/medicine/trial-analyses/cast-arrhythmia-suppression-trial",
-      title: "CAST 室性早搏抑制试验",
+      url: "/medicine/ethics/medical-futility-and-treatment-withdrawal",
+      title: "医疗无效、治疗撤除与生命末期的决定边界",
     },
     {
       url: "/medicine/trial-analyses/sprint-blood-pressure-target-trial",
@@ -61988,10 +61768,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/technologies/einthoven-1903-string-galvanometer",
       title: "1903 年爱因托芬弦线电流计：体表电位的时间曲线，不是血管的影像",
-    },
-    {
-      url: "/medicine/concepts/confounding",
-      title: "混杂",
     },
     {
       url: "/medicine/diseases/cardiovascular-disease",
@@ -62352,10 +62128,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/events/tobacco-control-movement": [
     {
-      url: "/economics/concepts/elasticity",
-      title: "弹性",
-    },
-    {
       url: "/medicine/events/framingham-heart-study",
       title: "弗雷明汉心脏研究：危险因素怎样从小镇队列里走出来",
     },
@@ -62408,10 +62180,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/ethics/clinical-trial-ethics",
       title: "临床试验伦理",
-    },
-    {
-      url: "/anthropology/comparison-and-ethics/sampling-and-absence",
-      title: "取样与缺失",
     },
     {
       url: "/sociology/methods/research-ethics-and-positionality",
@@ -63276,6 +63044,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "CRISPR 基因编辑",
     },
     {
+      url: "/economics/concepts/gdp",
+      title: "GDP（国内生产总值）",
+    },
+    {
       url: "/medicine/trial-analyses/orbita-sham-controlled-pci-trial",
       title: "ORBITA 假手术对照试验",
     },
@@ -63874,10 +63646,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "1971 年亨斯菲尔德：EMI 的第一次临床扫描，以及 1973 年的系统描述",
     },
     {
-      url: "/arts/methods/conservation-science",
-      title: "保护科学：让作品活过时间",
-    },
-    {
       url: "/universe-physics/knowledge-base/量子物理--不确定性原理",
       title: "不确定性原理",
     },
@@ -63956,10 +63724,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/machines/biomedical-engineering",
       title: "生物医学工程：把机器放进身体里",
-    },
-    {
-      url: "/mathematics/concepts/numerical-linear-algebra",
-      title: "数值线性代数",
     },
     {
       url: "/mathematics/concepts/linear-transformation",
@@ -64186,10 +63950,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "1971 年亨斯菲尔德：EMI 的第一次临床扫描，以及 1973 年的系统描述",
     },
     {
-      url: "/arts/methods/conservation-science",
-      title: "保护科学：让作品活过时间",
-    },
-    {
       url: "/medicine/technologies/ultrasound",
       title: "超声成像",
     },
@@ -64256,10 +64016,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/events/cobb-1959-mammary-ligation",
       title: "1959 年科布：胸廓内动脉结扎的双盲对照，不是一百八十人的膝关节试验",
-    },
-    {
-      url: "/psychology/phenomena/regression-to-the-mean",
-      title: "回归均值",
     },
     {
       url: "/philosophy/experiments/russels-teapot",
@@ -64378,6 +64134,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "RECOVERY 地塞米松试验",
     },
   ],
+  "/medicine/trial-analyses/cast-arrhythmia-suppression-trial": [
+    {
+      url: "/medicine/concepts/screening-survival-evidence-workshop",
+      title: "筛查证据工作坊：活得更久，还是计时更早",
+    },
+  ],
   "/medicine/trial-analyses/recovery-dexamethasone-platform-trial": [
     {
       url: "/medicine/trial-analyses/actt-1-remdesivir-trial",
@@ -64392,12 +64154,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/frontier/glp1-incretin-obesity",
       title: 'GLP-1 与肠促胰素：肥胖治疗从"减肥针"回到激素回路',
-    },
-  ],
-  "/medicine/trial-analyses/womens-health-initiative-hormone-trial": [
-    {
-      url: "/medicine/concepts/confounding",
-      title: "混杂",
     },
   ],
   "/philosophy/concepts/ai-ethics": [
@@ -64494,12 +64250,34 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "强相互作用与量子色动力学",
     },
     {
+      url: "/law/foundations/judgment-reading-casebook",
+      title: "同一卷宗，三种裁判问题",
+    },
+    {
       url: "/political-science/thinkers/cicero",
       title: "西塞罗",
     },
     {
       url: "/political-science/isms/neoconservatism",
       title: "新保守主义",
+    },
+    {
+      url: "/philosophy/concepts/argument-revision-casebook",
+      title: "一封请愿书的论证修订",
+    },
+    {
+      url: "/literature/theory-and-method/fictional-page-reading-workshop",
+      title: "一页小说的三次重读：从场景到版本",
+    },
+    {
+      url: "/law/legal-traditions/stare-decisis",
+      title: "遵循先例的垂直约束、水平约束与区分",
+    },
+  ],
+  "/philosophy/concepts/argument-revision-casebook": [
+    {
+      url: "/philosophy/concepts/argument",
+      title: "论证",
     },
   ],
   "/philosophy/concepts/art": [
@@ -64700,10 +64478,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "米尔格拉姆服从实验",
     },
     {
-      url: "/sociology/methods/ethnography",
-      title: "民族志",
-    },
-    {
       url: "/psychology/experiments/strange-situation",
       title: "陌生情境实验",
     },
@@ -64900,6 +64674,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "行星卫星系统",
     },
     {
+      url: "/philosophy/concepts/argument-revision-casebook",
+      title: "一封请愿书的论证修订",
+    },
+    {
       url: "/philosophy/schools/islamic-philosophy",
       title: "伊斯兰哲学",
     },
@@ -64922,6 +64700,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/events/miasma-theory",
       title: "瘴气说：一个错误的理论如何救了很多人",
+    },
+    {
+      url: "/philosophy/frontier/free-will-neuroscience",
+      title: "自由意志与神经科学：Libet 实验之后",
     },
     {
       url: "/computer-science/theory/chandy-lamport-1985-snapshots",
@@ -64969,19 +64751,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/life-science/knowledge-base/进化专题--生物发光",
       title: "生物发光：生命自己点亮的光",
     },
-    {
-      url: "/life-science/knowledge-base/进化机制--自然选择",
-      title: "自然选择：从达尔文到现代综合",
-    },
   ],
   "/philosophy/concepts/dao": [
     {
       url: "/philosophy/thinkers/laozi",
       title: "老子",
-    },
-    {
-      url: "/philosophy/concepts/wu-wei",
-      title: "无为",
     },
     {
       url: "/philosophy/thinkers/zhuangzi",
@@ -65434,10 +65208,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "崇高",
     },
     {
-      url: "/earth-science/processes/groundwater-aquifers",
-      title: "地下水与含水层",
-    },
-    {
       url: "/human-history/knowledge/思想史--环保主义",
       title: "环保主义",
     },
@@ -65492,10 +65262,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "测量等值与公平比较",
     },
     {
-      url: "/political-science/frontier/sortition-deliberative-democracy",
-      title: "抽签治国的复兴：公民大会与协商民主的制度化实验",
-    },
-    {
       url: "/human-history/knowledge/非洲--大津巴布韦",
       title: "大津巴布韦",
     },
@@ -65522,6 +65288,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/debates/freud-wars",
       title: "弗洛伊德之争",
+    },
+    {
+      url: "/political-science/frontier/sortition-deliberative-democracy",
+      title: "公民大会：抽签、协商与制度回应",
     },
     {
       url: "/sociology/institutions/bureaucracy",
@@ -65612,6 +65382,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "深度访谈",
     },
     {
+      url: "/philosophy/questions/what-is-knowledge",
+      title: "什么是知识？",
+    },
+    {
       url: "/mathematics/mathematicians/sophie-germain",
       title: "索菲·热尔曼",
     },
@@ -65658,6 +65432,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/thinkers/zera-yacob",
       title: "泽拉·雅各布",
+    },
+    {
+      url: "/philosophy/concepts/truth",
+      title: "真理",
     },
     {
       url: "/philosophy/concepts/modern-chinese-thought",
@@ -66250,10 +66028,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "水熊虫",
     },
     {
-      url: "/computer-science/algorithms/amortized-versus-average",
-      title: "摊还不是平均情况",
-    },
-    {
       url: "/chemistry/concepts/isomerism",
       title: "同分异构",
     },
@@ -66504,10 +66278,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "蒯因的 Gavagai：刺激意义下的翻译不确定性",
     },
     {
-      url: "/computer-science/concepts/two-phase-locking",
-      title: "两阶段锁不是两阶段提交",
-    },
-    {
       url: "/philosophy/experiments/moore-1939-hands",
       title: "摩尔的两只手",
     },
@@ -66656,10 +66426,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "法拉比",
     },
     {
-      url: "/computer-science/concepts/isolation-anomalies",
-      title: "隔离异常不是同一个旋钮",
-    },
-    {
       url: "/mathematics/concepts/axiom",
       title: "公理",
     },
@@ -66680,12 +66446,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "乔治·布尔",
     },
     {
-      url: "/philosophy/isms/positivism",
-      title: "实证主义",
+      url: "/religion/texts-and-canons/translation-of-sacred-texts",
+      title: "圣典翻译",
     },
     {
-      url: "/computer-science/concepts/consistency-vocabulary",
-      title: "事务一致性不是副本一致性",
+      url: "/philosophy/isms/positivism",
+      title: "实证主义",
     },
     {
       url: "/computer-science/concepts/databases-transactions",
@@ -66710,6 +66476,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/thinkers/xunzi-extended",
       title: "荀子深度扩展",
+    },
+    {
+      url: "/linguistics/words-sentences-meaning/semantics",
+      title: "语义学：表达如何承载意义",
     },
     {
       url: "/computer-science/theory/floyd-1967-assigning-meanings",
@@ -67146,10 +66916,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "接受美学",
     },
     {
-      url: "/linguistics/words-sentences-meaning/syntax",
-      title: "句法学：结构与依存",
-    },
-    {
       url: "/philosophy/experiments/kripke-quus",
       title: "克里普克的 quus：过去用法怎样钉不住加法",
     },
@@ -67202,16 +66968,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "文体学：风格作为选择的科学",
     },
     {
-      url: "/literature/theory-and-method/close-reading",
-      title: "细读",
-    },
-    {
       url: "/literature/narrative-basics/fiction-and-make-believe",
       title: "虚构与假装相信",
-    },
-    {
-      url: "/literature/narrative-basics/narrative-point-of-view",
-      title: "叙述视角",
     },
     {
       url: "/philosophy/experiments/searle-1969-speech-acts",
@@ -67248,14 +67006,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/writing-systems/language-and-writing",
       title: "语言与文字不是一回事",
-    },
-    {
-      url: "/linguistics/words-sentences-meaning/semantics",
-      title: "语义学：表达如何承载意义",
-    },
-    {
-      url: "/linguistics/words-sentences-meaning/pragmatics",
-      title: "语用学：语境、意图与会话",
     },
     {
       url: "/philosophy/experiments/donnellan-1966-referring",
@@ -67636,10 +67386,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "相对论性动量与能量",
     },
     {
-      url: "/mathematics/concepts/consistency-versus-independence",
-      title: "相对一致不是独立",
-    },
-    {
       url: "/economics/schools/new-classical-school",
       title: "新古典宏观经济学",
     },
@@ -67802,10 +67548,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "波粒二象性",
     },
     {
-      url: "/computer-science/concepts/delivery-semantics",
-      title: "传递语义不是业务上的恰好一次",
-    },
-    {
       url: "/computer-science/concepts/distributed-systems",
       title: "分布式系统",
     },
@@ -67826,10 +67568,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "莱斯利·兰波特",
     },
     {
-      url: "/computer-science/concepts/two-phase-locking",
-      title: "两阶段锁不是两阶段提交",
-    },
-    {
       url: "/universe-physics/knowledge-base/物理学--洛伦兹变换",
       title: "洛伦兹变换",
     },
@@ -67848,14 +67586,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/物理学--时间膨胀与长度收缩",
       title: "时间膨胀与长度收缩",
-    },
-    {
-      url: "/literature/narrative-basics/time-and-narrative-order",
-      title: "时间与叙述次序",
-    },
-    {
-      url: "/computer-science/concepts/consistency-vocabulary",
-      title: "事务一致性不是副本一致性",
     },
     {
       url: "/universe-physics/knowledge-base/相对论--双生子佯谬",
@@ -67994,12 +67724,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "王夫之",
     },
   ],
-  "/philosophy/concepts/reason": [
-    {
-      url: "/political-science/thinkers/james-madison",
-      title: "詹姆斯·麦迪逊",
-    },
-  ],
   "/philosophy/concepts/recognition": [
     {
       url: "/political-science/isms/multiculturalism",
@@ -68108,10 +67832,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/debates/free-will-debate",
       title: "自由意志存在吗",
-    },
-    {
-      url: "/philosophy/frontier/free-will-neuroscience",
-      title: "自由意志与神经科学：Libet 实验之后",
     },
     {
       url: "/cosmology/knowledge-base/系外行星--SETI地外文明搜寻",
@@ -68257,19 +67977,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/political-science/thinkers/han-feizi-legalism",
       title: "韩非子与法家",
     },
-    {
-      url: "/arts/traditions/chinese-painting",
-      title: "中国书画：笔墨与意境",
-    },
   ],
   "/philosophy/concepts/yin-yang": [
     {
       url: "/philosophy/thinkers/dong-zhongshu",
       title: "董仲舒",
-    },
-    {
-      url: "/arts/traditions/chinese-painting",
-      title: "中国书画：笔墨与意境",
     },
   ],
   "/philosophy/concepts/zhengming": [
@@ -68290,14 +68002,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/philosophy/dialogues/natural-religion": [
     {
-      url: "/religion/comparative-religion/gods-and-the-one",
-      title: "多神与一神",
-    },
-    {
-      url: "/religion/texts-and-canons/scripture-and-canon",
-      title: "经典与正典",
-    },
-    {
       url: "/religion/comparative-religion/mysticism-across-traditions",
       title: "跨传统的神秘主义",
     },
@@ -68306,20 +68010,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "祛魅与再魅",
     },
     {
-      url: "/religion/religion-foundations/what-is-religion",
-      title: "什么是宗教",
-    },
-    {
       url: "/religion/religion-foundations/myth-and-cosmos",
       title: "神话与宇宙论",
     },
     {
       url: "/religion/secularization/atheism-and-nonreligion",
       title: "无神论与非宗教",
-    },
-    {
-      url: "/religion/religion-foundations/religious-experience",
-      title: "宗教经验",
     },
     {
       url: "/religion/secularization/religion-and-science",
@@ -70288,10 +69984,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/philosophy/isms/humanism": [
     {
-      url: "/arts/foundations/proportion-and-harmony",
-      title: "比例与和谐：美的数学",
-    },
-    {
       url: "/arts/media/painting-media",
       title: "蛋彩、油彩与丙烯：颜料如何改变绘画",
     },
@@ -70306,10 +69998,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/media/drawing-and-sketching",
       title: "素描：一切造型艺术的基础",
-    },
-    {
-      url: "/arts/foundations/perspective-and-space",
-      title: "透视与空间：一场视觉革命",
     },
     {
       url: "/human-history/knowledge/事件--文艺复兴",
@@ -70615,6 +70303,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/psychology/frontier/psychedelic-therapy-revival",
       title: "致幻剂辅助心理治疗的复兴与争议",
     },
+    {
+      url: "/philosophy/frontier/free-will-neuroscience",
+      title: "自由意志与神经科学：Libet 实验之后",
+    },
   ],
   "/philosophy/questions/what-is-justice": [
     {
@@ -70679,10 +70371,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/philosophy/questions/what-is-truth": [
-    {
-      url: "/computer-science/concepts/delivery-semantics",
-      title: "传递语义不是业务上的恰好一次",
-    },
     {
       url: "/computer-science/systems/build-systems-bazel",
       title: "构建系统：从 Make 到可复现构建",
@@ -70830,10 +70518,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "东亚木构：斗拱与院落",
     },
     {
-      url: "/human-history/source-analyses/dunhuang-manuscripts-source-analysis",
-      title: "敦煌藏经洞文书史料剖析",
-    },
-    {
       url: "/philosophy/thinkers/al-farabi",
       title: "法拉比",
     },
@@ -70878,20 +70562,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "正念的神经科学",
     },
     {
-      url: "/arts/traditions/chinese-painting",
-      title: "中国书画：笔墨与意境",
-    },
-    {
       url: "/religion/religious-history/axial-age-religions",
       title: "轴心时代",
     },
     {
       url: "/religion/texts-and-canons/commentary-and-interpretation",
       title: "注疏与解释",
-    },
-    {
-      url: "/religion/religion-foundations/religious-experience",
-      title: "宗教经验",
     },
   ],
   "/philosophy/schools/confucianism": [
@@ -71096,10 +70772,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "冲突法：跨境民事关系适用哪一套规则",
     },
     {
-      url: "/computer-science/concepts/delivery-semantics",
-      title: "传递语义不是业务上的恰好一次",
-    },
-    {
       url: "/earth-science/concepts/map-projections",
       title: "地图投影",
     },
@@ -71113,7 +70785,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/frontier/ancient-dna-revolution",
-      title: "古DNA革命——基因组重写人类迁徙史",
+      title: "古DNA革命：从骨骼片段到人口历史",
     },
     {
       url: "/mathematics/frontier/geometric-langlands",
@@ -71130,10 +70802,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/theory/paxos-lamport-1998",
       title: "兼职议会与 Paxos",
-    },
-    {
-      url: "/education/cognition-and-memory/randomized-trials-in-education",
-      title: "教育里的随机对照",
     },
     {
       url: "/psychology/phenomena/psychoanalysis-culture",
@@ -71170,10 +70838,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/theorists/leon-festinger",
       title: "利昂·费斯廷格",
-    },
-    {
-      url: "/computer-science/concepts/two-phase-locking",
-      title: "两阶段锁不是两阶段提交",
     },
     {
       url: "/mathematics/mathematicians/liu-hui",
@@ -71220,20 +70884,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "认知心理学",
     },
     {
-      url: "/linguistics/sounds-and-signs/voice-onset-time",
-      title: "嗓音起始时间：连续气流怎样被切成清浊",
+      url: "/religion/religion-foundations/what-is-religion",
+      title: "什么是宗教",
     },
     {
       url: "/political-science/institutions/theocracy",
       title: "神权政治",
-    },
-    {
-      url: "/engineering/foundations/experimental-design-and-uncertainty",
-      title: "实验设计与测量不确定度：怎样知道一次试验能说明什么",
-    },
-    {
-      url: "/computer-science/concepts/consistency-vocabulary",
-      title: "事务一致性不是副本一致性",
     },
     {
       url: "/human-history/frontier/digital-humanities-big-data-history",
@@ -71266,6 +70922,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/private-law/consumer-protection",
       title: "消费者救济：格式合同对面那个人怎样被当成法律上的弱者",
+    },
+    {
+      url: "/human-history/source-analyses/village-archive-evidence-workshop",
+      title: "消失村庄的六份档案：历史解释工作坊",
     },
     {
       url: "/education/assessment-and-equity/validity-is-an-argument",
@@ -71342,6 +71002,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/事件--宗教改革",
       title: "宗教改革",
+    },
+    {
+      url: "/religion/religion-foundations/religious-experience",
+      title: "宗教经验",
     },
     {
       url: "/sociology/concepts/organizational-sociology",
@@ -71604,10 +71268,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "秦始皇",
     },
     {
-      url: "/philosophy/concepts/wu-wei",
-      title: "无为",
-    },
-    {
       url: "/law/public-law/china-constitutional-development",
       title: "中国宪法与法治发展：从五四宪法到全面依法治国",
     },
@@ -71717,10 +71377,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/philosophy/schools/philosophy-of-mathematics": [
-    {
-      url: "/mathematics/concepts/dense-versus-uncountable",
-      title: "稠密不是不可数",
-    },
     {
       url: "/mathematics/mathematicians/grothendieck",
       title: "格罗滕迪克",
@@ -71890,10 +71546,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "世界主义",
     },
     {
-      url: "/philosophy/concepts/wu-wei",
-      title: "无为",
-    },
-    {
       url: "/psychology/knowledge-base/self-analysis-guide",
       title: "自我分析入门指南",
     },
@@ -71948,10 +71600,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/architecture/landscape-and-gardens",
       title: "园林与景观：被设计的自然",
-    },
-    {
-      url: "/arts/traditions/chinese-painting",
-      title: "中国书画：笔墨与意境",
     },
   ],
   "/philosophy/schools/utilitarianism": [
@@ -72150,10 +71798,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "托马斯·阿奎那",
     },
     {
-      url: "/philosophy/concepts/wu-wei",
-      title: "无为",
-    },
-    {
       url: "/human-history/knowledge/古典时期--欧洲--希腊城邦",
       title: "希腊城邦",
     },
@@ -72198,10 +71842,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/comparative-religion/afterlife-and-salvation",
       title: "来世与救赎",
-    },
-    {
-      url: "/literature/narrative-basics/time-and-narrative-order",
-      title: "时间与叙述次序",
     },
     {
       url: "/philosophy/concepts/philosophy-of-time",
@@ -72462,10 +72102,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "墨家",
     },
     {
-      url: "/religion/comparative-religion/three-teachings-are-not-one",
-      title: "三教不是一个宗教",
-    },
-    {
       url: "/religion/religion-foundations/myth-and-cosmos",
       title: "神话与宇宙论",
     },
@@ -72608,10 +72244,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "摩尔的两只手",
     },
     {
-      url: "/arts/foundations/perspective-and-space",
-      title: "透视与空间：一场视觉革命",
-    },
-    {
       url: "/philosophy/concepts/ubuntu",
       title: "乌班图",
     },
@@ -72668,10 +72300,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/learning-foundations/school-is-an-institution",
       title: "学校是一种制度",
-    },
-    {
-      url: "/education/cognition-and-memory/worked-examples-and-self-explanation",
-      title: "样例与自我解释",
     },
   ],
   "/philosophy/thinkers/donald-davidson": [
@@ -72960,10 +72588,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "托马斯·霍布斯",
     },
     {
-      url: "/philosophy/concepts/wu-wei",
-      title: "无为",
-    },
-    {
       url: "/philosophy/thinkers/xunzi-extended",
       title: "荀子深度扩展",
     },
@@ -73009,6 +72633,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/philosophy/thinkers/hegel": [
+    {
+      url: "/literature/poetics-and-form/tragedy-is-not-a-sad-story",
+      title: "悲剧不是一个悲伤的结局",
+    },
     {
       url: "/political-science/thinkers/frantz-fanon",
       title: "弗朗兹·法农",
@@ -73056,10 +72684,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/thinkers/schopenhauer",
       title: "叔本华",
-    },
-    {
-      url: "/arts/methods/iconography-iconology",
-      title: "图像志与图像学：如何破译一幅画的密码",
     },
     {
       url: "/human-history/frontier/lidar-remote-sensing-civilizations",
@@ -73254,10 +72878,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "超验主义",
     },
     {
-      url: "/religion/comparative-religion/gods-and-the-one",
-      title: "多神与一神",
-    },
-    {
       url: "/mathematics/knowledge-base/几何--非欧几何革命",
       title: "非欧几何革命",
     },
@@ -73310,20 +72930,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "社群主义",
     },
     {
-      url: "/religion/religion-foundations/what-is-religion",
-      title: "什么是宗教",
-    },
-    {
       url: "/religion/religion-foundations/sacred-and-profane",
       title: "神圣与凡俗",
     },
     {
       url: "/arts/aesthetics/aesthetics-taste-judgment",
       title: "审美判断：休谟、康德与趣味的标准之争",
-    },
-    {
-      url: "/religion/texts-and-canons/translation-of-sacred-texts",
-      title: "圣典翻译",
     },
     {
       url: "/political-science/isms/cosmopolitanism",
@@ -73368,10 +72980,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/comparative-religion/religious-law-and-ethics",
       title: "宗教法与伦理",
-    },
-    {
-      url: "/religion/religion-foundations/religious-experience",
-      title: "宗教经验",
     },
     {
       url: "/religion/secularization/religion-and-science",
@@ -73432,10 +73040,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/schools/taoism",
       title: "道家哲学体系",
-    },
-    {
-      url: "/philosophy/concepts/wu-wei",
-      title: "无为",
     },
     {
       url: "/philosophy/thinkers/zhou-dunyi",
@@ -73566,16 +73170,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "来世与救赎",
     },
     {
-      url: "/religion/religion-foundations/what-is-religion",
-      title: "什么是宗教",
-    },
-    {
       url: "/religion/religious-history/formation-of-world-religions",
       title: "世界宗教的形成",
-    },
-    {
-      url: "/religion/secularization/secularization-debate",
-      title: "世俗化之争",
     },
     {
       url: "/religion/texts-and-canons/apocrypha-and-canon-contests",
@@ -73642,10 +73238,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/thinkers/parfit",
       title: "德里克·帕菲特",
-    },
-    {
-      url: "/philosophy/concepts/argument",
-      title: "论证",
     },
     {
       url: "/medicine/ethics/informed-consent-and-shared-decision-making",
@@ -73746,10 +73338,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "神圣与凡俗",
     },
     {
-      url: "/religion/texts-and-canons/translation-of-sacred-texts",
-      title: "圣典翻译",
-    },
-    {
       url: "/philosophy/thinkers/schopenhauer",
       title: "叔本华",
     },
@@ -73760,10 +73348,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/secularization/atheism-and-nonreligion",
       title: "无神论与非宗教",
-    },
-    {
-      url: "/religion/religion-foundations/religious-experience",
-      title: "宗教经验",
     },
     {
       url: "/religion/religion-and-society/religion-and-violence",
@@ -73850,10 +73434,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/philosophy/thinkers/plato": [
     {
-      url: "/arts/foundations/proportion-and-harmony",
-      title: "比例与和谐：美的数学",
-    },
-    {
       url: "/philosophy/thinkers/pythagoras",
       title: "毕达哥拉斯",
     },
@@ -73876,10 +73456,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/aesthetics/art-and-skill",
       title: "技艺之争：艺术何时成为艺术",
-    },
-    {
-      url: "/religion/texts-and-canons/scripture-and-canon",
-      title: "经典与正典",
     },
     {
       url: "/education/curriculum-and-teaching/curriculum-as-selection",
@@ -74000,10 +73576,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/economists/milton-friedman",
       title: "米尔顿·弗里德曼",
-    },
-    {
-      url: "/engineering/foundations/experimental-design-and-uncertainty",
-      title: "实验设计与测量不确定度：怎样知道一次试验能说明什么",
     },
     {
       url: "/philosophy/isms/positivism",
@@ -74741,10 +74313,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/arts/aesthetics/art-and-skill",
       title: "技艺之争：艺术何时成为艺术",
     },
-    {
-      url: "/philosophy/concepts/wu-wei",
-      title: "无为",
-    },
   ],
   "/political-science/concepts/accountability": [
     {
@@ -74768,8 +74336,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "地方与市政政府",
     },
     {
-      url: "/political-science/methods/case-study-is-not-an-anecdote",
-      title: "个案研究不是轶事",
+      url: "/political-science/frontier/sortition-deliberative-democracy",
+      title: "公民大会：抽签、协商与制度回应",
     },
     {
       url: "/political-science/institutions/ombudsman-institutions",
@@ -74840,6 +74408,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生成式模型之后评估还在测什么",
     },
     {
+      url: "/law/public-law/delegation-keeps-a-principle",
+      title: "授权要留下原则：裁量、法定边界与责任",
+    },
+    {
       url: "/political-science/concepts/taxes-and-public-budget",
       title: "税收与公共预算：共同的钱怎样变成共同选择",
     },
@@ -74890,6 +74462,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/concepts/legitimacy-is-not-legality",
       title: "正当性不是合法性",
+    },
+    {
+      url: "/political-science/concepts/political-representation",
+      title: "政治代表",
     },
     {
       url: "/political-science/concepts/political-corruption",
@@ -75038,6 +74614,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "域",
     },
     {
+      url: "/political-science/thinkers/james-madison",
+      title: "詹姆斯·麦迪逊",
+    },
+    {
       url: "/law/judgment-analyses/loper-bright-chevron-deference-overruled",
       title: "Loper Bright v. Raimondo 判决剖析",
     },
@@ -75082,6 +74662,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/international-relations/migration-and-refugee-politics",
       title: "移民与难民政治",
+    },
+    {
+      url: "/political-science/thinkers/james-madison",
+      title: "詹姆斯·麦迪逊",
     },
     {
       url: "/medicine/events/jenner-smallpox-vaccination",
@@ -75130,16 +74714,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "詹姆斯·S. 科尔曼",
     },
     {
-      url: "/law/judgment-analyses/brown-v-board-equal-protection",
-      title: "Brown v. Board of Education 判决剖析",
-    },
-    {
       url: "/sociology/methods/freedom-summer-political-process-analysis",
       title: "Freedom Summer 复核：谁去了密西西比，谁把机会写成组织",
-    },
-    {
-      url: "/law/judgment-analyses/van-gend-en-loos-direct-effect",
-      title: "Van Gend en Loos 判决剖析",
     },
   ],
   "/political-science/concepts/constitution": [
@@ -75171,10 +74747,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/law/public-law/constitution-what-it-does",
       title: "宪法做什么：高级法、政治实践与宪法变迁",
     },
-    {
-      url: "/political-science/institutions/electoral-systems",
-      title: "选举制度：多数制与比例制",
-    },
   ],
   "/political-science/concepts/deliberative-democracy": [
     {
@@ -75188,6 +74760,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/recognition",
       title: "承认",
+    },
+    {
+      url: "/political-science/frontier/sortition-deliberative-democracy",
+      title: "公民大会：抽签、协商与制度回应",
     },
     {
       url: "/medicine/frontier/fair-health-priority-setting",
@@ -75262,10 +74838,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/concepts/modernization-theory",
       title: "现代化理论：一条被现实反复绕开的单行道",
-    },
-    {
-      url: "/political-science/institutions/electoral-systems",
-      title: "选举制度：多数制与比例制",
     },
   ],
   "/political-science/concepts/distributive-justice": [
@@ -75410,10 +74982,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/knowledge-base/political-psychology-of-fiscal-austerity",
       title: "财政紧缩的政治心理",
-    },
-    {
-      url: "/economics/concepts/elasticity",
-      title: "弹性",
     },
     {
       url: "/political-science/institutions/local-and-municipal-government",
@@ -75584,6 +75152,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "拓扑学入门",
     },
     {
+      url: "/political-science/institutions/ballot-to-seat-workshop",
+      title: "同一百张选票的制度工作坊",
+    },
+    {
       url: "/mathematics/concepts/graph-theory-applications",
       title: "图论应用",
     },
@@ -75660,6 +75232,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/文明--东南亚",
       title: "东南亚",
+    },
+    {
+      url: "/religion/comparative-religion/gods-and-the-one",
+      title: "多神与一神",
     },
     {
       url: "/human-history/knowledge/古代文明--古埃及",
@@ -75764,16 +75340,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "罗伯特·诺齐克",
     },
     {
-      url: "/religion/texts-and-canons/translation-of-sacred-texts",
-      title: "圣典翻译",
-    },
-    {
       url: "/religion/secularization/atheism-and-nonreligion",
       title: "无神论与非宗教",
-    },
-    {
-      url: "/religion/religion-foundations/ritual-and-practice",
-      title: "仪式与实践",
     },
     {
       url: "/political-science/thinkers/isaiah-berlin",
@@ -75878,10 +75446,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/concepts/sociology-of-culture",
       title: "文化社会学：意义如何被生产与分配",
-    },
-    {
-      url: "/linguistics/writing-systems/writing-system-types",
-      title: "文字系统的主要类型",
     },
     {
       url: "/human-history/knowledge/现代--概述",
@@ -75990,6 +75554,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/case-studies/japan-macro-diagnosis-2026",
       title: "日本宏观经济诊断（2026）",
+    },
+    {
+      url: "/political-science/institutions/ballot-to-seat-workshop",
+      title: "同一百张选票的制度工作坊",
+    },
+    {
+      url: "/political-science/institutions/electoral-systems",
+      title: "选举制度：多数制与比例制",
     },
     {
       url: "/political-science/concepts/accountability",
@@ -76353,7 +75925,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/public-law/delegation-keeps-a-principle",
-      title: "授权要留下原则",
+      title: "授权要留下原则：裁量、法定边界与责任",
     },
     {
       url: "/engineering/frontiers/titanic-1912-hull",
@@ -76390,10 +75962,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/drug-development",
       title: "药物研发与临床试验",
-    },
-    {
-      url: "/education/frontier/covid-learning-loss-is-not-one-curve",
-      title: "疫情学习损失不是一条曲线",
     },
     {
       url: "/economics/concepts/growth-diagnostics",
@@ -76717,7 +76285,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/political-science/concepts/state-capacity": [
     {
       url: "/human-history/source-analyses/domesday-book-source-analysis",
-      title: "《末日审判书》史料剖析",
+      title: "《末日审判书》：从一条庄园记录读出什么",
     },
     {
       url: "/computer-science/pioneers/butler-lampson",
@@ -76830,10 +76398,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/frontier/cluster-training-systems",
       title: "集群训练系统：把模型铺到一千张卡上",
-    },
-    {
-      url: "/human-history/source-analyses/oracle-bones-source-analysis",
-      title: "甲骨文史料剖析",
     },
     {
       url: "/human-history/knowledge/事件--甲午战争",
@@ -77029,7 +76593,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/judgment-analyses/brown-v-board-equal-protection",
-      title: "Brown v. Board of Education 判决剖析",
+      title: "Brown v. Board of Education：从平等保护到实际入学",
     },
     {
       url: "/computer-science/frontier/ebpf-verifier",
@@ -77050,10 +76614,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/systems/sel4-verified-kernel",
       title: "seL4：被证明的微内核",
-    },
-    {
-      url: "/law/judgment-analyses/van-gend-en-loos-direct-effect",
-      title: "Van Gend en Loos 判决剖析",
     },
   ],
   "/political-science/concepts/taxes-and-public-budget": [
@@ -77126,10 +76686,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/美洲--阿兹特克帝国",
       title: "阿兹特克帝国",
-    },
-    {
-      url: "/political-science/methods/case-study-is-not-an-anecdote",
-      title: "个案研究不是轶事",
     },
     {
       url: "/political-science/concepts/citizenship-rights",
@@ -77282,6 +76838,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/knowledge-base/应用--网络科学导论",
       title: "网络科学导论",
+    },
+  ],
+  "/political-science/institutions/ballot-to-seat-workshop": [
+    {
+      url: "/political-science/institutions/electoral-systems",
+      title: "选举制度：多数制与比例制",
     },
   ],
   "/political-science/institutions/bureaucracy": [
@@ -77774,6 +77336,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "民族与民族主义",
     },
     {
+      url: "/political-science/institutions/ballot-to-seat-workshop",
+      title: "同一百张选票的制度工作坊",
+    },
+    {
       url: "/political-science/isms/authoritarianism",
       title: "威权主义",
     },
@@ -77838,10 +77404,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "多元文化主义",
     },
     {
-      url: "/computer-science/concepts/isolation-anomalies",
-      title: "隔离异常不是同一个旋钮",
-    },
-    {
       url: "/economics/concepts/commons-governance",
       title: "公地治理",
     },
@@ -77868,10 +77430,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/thinkers/jean-bodin",
       title: "让·博丹",
-    },
-    {
-      url: "/computer-science/concepts/consistency-vocabulary",
-      title: "事务一致性不是副本一致性",
     },
     {
       url: "/computer-science/concepts/databases-transactions",
@@ -77926,10 +77484,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/economists/jean-tirole",
       title: "让·梯若尔",
-    },
-    {
-      url: "/political-science/thinkers/james-madison",
-      title: "詹姆斯·麦迪逊",
     },
     {
       url: "/political-science/concepts/political-economy",
@@ -78134,10 +77688,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "联合政府",
     },
     {
-      url: "/political-science/institutions/electoral-systems",
-      title: "选举制度：多数制与比例制",
-    },
-    {
       url: "/law/judgment-analyses/youngstown-sheet-tube-v-sawyer-1952",
       title: "杨斯敦钢板公司诉索耶：无国会授权则不得接管钢厂",
     },
@@ -78166,6 +77716,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/institutions/one-party-states",
       title: "一党制国家",
+    },
+    {
+      url: "/political-science/thinkers/james-madison",
+      title: "詹姆斯·麦迪逊",
     },
   ],
   "/political-science/institutions/referendums-and-direct-democracy": [
@@ -78214,6 +77768,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/institutions/central-bank-independence",
       title: "央行独立性",
+    },
+    {
+      url: "/political-science/concepts/legitimacy-is-not-legality",
+      title: "正当性不是合法性",
     },
     {
       url: "/political-science/concepts/justice",
@@ -78469,7 +78027,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/frontier/climate-and-history",
-      title: "气候如何终结王朝——历史气候学的前沿",
+      title: "气候与历史：从自然档案到社会后果",
     },
     {
       url: "/political-science/international-relations/migration-and-refugee-politics",
@@ -78538,10 +78096,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/pioneers/tim-berners-lee",
       title: "蒂姆·伯纳斯-李",
-    },
-    {
-      url: "/computer-science/concepts/quorum-intersection",
-      title: "法定人数相交不是线性一致",
     },
     {
       url: "/computer-science/concepts/distributed-systems",
@@ -78844,10 +78398,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/isms/neoconservatism",
       title: "新保守主义",
-    },
-    {
-      url: "/religion/religion-foundations/ritual-and-practice",
-      title: "仪式与实践",
     },
     {
       url: "/religion/religion-and-society/religion-and-violence",
@@ -79620,10 +79170,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "孙中山",
     },
     {
-      url: "/linguistics/history-typology-society/language-families",
-      title: "语系与比较方法",
-    },
-    {
       url: "/psychology/knowledge-base/political-polarization-psychology",
       title: "政治极化心理",
     },
@@ -79858,10 +79404,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "比较法的方法：可比性从何而来",
     },
     {
-      url: "/law/private-law/conflict-of-laws",
-      title: "冲突法：跨境民事关系适用哪一套规则",
-    },
-    {
       url: "/economics/case-studies/great-depression",
       title: "大萧条",
     },
@@ -79956,6 +79498,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/political-science/methods/process-tracing": [
     {
+      url: "/political-science/methods/case-study-is-not-an-anecdote",
+      title: "个案研究不是轶事",
+    },
+    {
       url: "/political-science/methods/synthetic-control-method",
       title: "合成控制法：为一次政策寻找可信的未发生世界",
     },
@@ -79978,10 +79524,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/paradoxes/bertrands-box",
       title: "贝特朗盒子悖论",
-    },
-    {
-      url: "/political-science/frontier/sortition-deliberative-democracy",
-      title: "抽签治国的复兴：公民大会与协商民主的制度化实验",
     },
     {
       url: "/sociology/methods/survey-research",
@@ -80022,6 +79564,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/questions/what-can-we-know",
       title: "我们能知道什么？",
+    },
+    {
+      url: "/political-science/concepts/legitimacy-is-not-legality",
+      title: "正当性不是合法性",
     },
     {
       url: "/political-science/concepts/political-representation",
@@ -80340,10 +79886,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "世俗化之争",
     },
     {
-      url: "/religion/religion-foundations/ritual-and-practice",
-      title: "仪式与实践",
-    },
-    {
       url: "/law/legal-traditions/chinese-legal-tradition",
       title: "中华法传统与现代转型：从唐律到民法典",
     },
@@ -80651,10 +80193,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/psychology/debates/nature-vs-nurture": [
-    {
-      url: "/linguistics/acquisition-and-mind/children-learn-language",
-      title: "儿童怎样学会语言",
-    },
     {
       url: "/psychology/knowledge-base/developmental-psychology",
       title: '发展心理学：人是如何"长"成的',
@@ -81088,10 +80626,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/phenomena/groupthink",
       title: "群体思维",
-    },
-    {
-      url: "/psychology/experiments/tajfel-1971-minimal-group",
-      title: "泰弗尔 1971：最小群体偏的是差距，不是共同利益",
     },
     {
       url: "/economics/concepts/foreign-exchange",
@@ -81618,16 +81152,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "情绪普遍性之争",
     },
   ],
-  "/psychology/experiments/festinger-carlsmith-1959": [
-    {
-      url: "/psychology/experiments/tajfel-1971-minimal-group",
-      title: "泰弗尔 1971：最小群体偏的是差距，不是共同利益",
-    },
-    {
-      url: "/psychology/experiments/sherif-1935-autokinetic",
-      title: "谢里夫 1935：光点没有动，标准却会留下来",
-    },
-  ],
   "/psychology/experiments/free-association": [
     {
       url: "/psychology/experiments/dream-analysis-technique",
@@ -81692,10 +81216,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "读者如何生产意义",
     },
     {
-      url: "/arts/media/sound-and-listening",
-      title: "声音艺术与听觉：没有耳睑的那种感官",
-    },
-    {
       url: "/psychology/experiments/stroop-1935",
       title: "斯特鲁普实验",
     },
@@ -81723,10 +81243,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/psychology/experiments/hawthorne-illumination-1924": [
-    {
-      url: "/engineering/machines/industrial-engineering-and-quality",
-      title: "工业工程与质量：把变异当作研究对象",
-    },
     {
       url: "/psychology/knowledge-base/io-psychology",
       title: "工业与组织心理学：把科学带进办公室",
@@ -81868,10 +81384,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "卡尼曼与特沃斯基 1973：预测怎样被写成对代表性的判断，而基础比率被丢掉",
     },
     {
-      url: "/economics/concepts/coase-theorem",
-      title: "科斯定理",
-    },
-    {
       url: "/psychology/experiments/rosch-1975-cognitive-reference-points",
       title: "罗施 1975：原型怎样被写成认知参照点",
     },
@@ -81946,10 +81458,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/narrative-basics/plot-character-conflict",
       title: "情节、人物与冲突",
-    },
-    {
-      url: "/psychology/experiments/schachter-singer-1962",
-      title: "沙赫特与辛格 1962：同一份唤起没有自动变成两种情绪",
     },
     {
       url: "/psychology/phenomena/learned-helplessness-phenomenon",
@@ -82258,8 +81766,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "强迫性重复",
     },
     {
-      url: "/psychology/experiments/schachter-singer-1962",
-      title: "沙赫特与辛格 1962：同一份唤起没有自动变成两种情绪",
+      url: "/psychology/phenomena/habituation-is-not-fatigue",
+      title: "习惯化不是肌肉疲劳",
     },
     {
       url: "/psychology/experiments/watson-rayner-1920-little-albert",
@@ -82372,10 +81880,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "波普尔",
     },
     {
-      url: "/mathematics/concepts/independent-versus-uncorrelated",
-      title: "独立不是不相关",
-    },
-    {
       url: "/linguistics/acquisition-and-mind/multilingual-mind",
       title: "多语心智与语言切换",
     },
@@ -82436,10 +81940,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "软件测试",
     },
     {
-      url: "/mathematics/concepts/weak-versus-norm-convergence",
-      title: "弱收敛不是范数收敛",
-    },
-    {
       url: "/psychology/schools/social-psychology",
       title: "社会心理学",
     },
@@ -82482,6 +81982,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/proof",
       title: "证明",
+    },
+    {
+      url: "/psychology/phenomena/state-dependent-memory",
+      title: "状态依赖记忆与场景依赖记忆",
     },
     {
       url: "/religion/frontier/cognitive-science-religion-replication",
@@ -82603,10 +82107,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/psychology/experiments/rosenthal-jacobson-1968": [
-    {
-      url: "/psychology/phenomena/regression-to-the-mean",
-      title: "回归均值",
-    },
     {
       url: "/psychology/phenomena/self-fulfilling-prophecy",
       title: "自我实现预言",
@@ -82813,10 +82313,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/psychology/phenomena/social-identity",
       title: "社会认同理论",
     },
-    {
-      url: "/psychology/experiments/sherif-1935-autokinetic",
-      title: "谢里夫 1935：光点没有动，标准却会留下来",
-    },
   ],
   "/psychology/experiments/tolman-1948-cognitive-maps": [
     {
@@ -82968,10 +82464,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "丹尼尔·卡尼曼",
     },
     {
-      url: "/psychology/phenomena/regression-to-the-mean",
-      title: "回归均值",
-    },
-    {
       url: "/psychology/experiments/kahneman-tversky-1972",
       title: "卡尼曼与特沃斯基 1972：主观概率怎样被写成对代表性的判断",
     },
@@ -83056,10 +82548,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/reason",
       title: "理性",
-    },
-    {
-      url: "/philosophy/concepts/argument",
-      title: "论证",
     },
     {
       url: "/economics/economists/robert-lucas",
@@ -83208,10 +82696,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/concepts/social-darwinism-and-eugenics",
       title: "社会达尔文主义与优生学：一套披着科学外衣的社会安排",
-    },
-    {
-      url: "/sociology/concepts/social-stratification",
-      title: "社会分层与流动",
     },
     {
       url: "/psychology/theorists/steven-pinker",
@@ -83456,10 +82940,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/disorders/autism-spectrum",
       title: "自闭症谱系障碍",
-    },
-    {
-      url: "/philosophy/frontier/free-will-neuroscience",
-      title: "自由意志与神经科学：Libet 实验之后",
     },
   ],
   "/psychology/frontier/psychedelic-therapy-revival": [
@@ -83864,12 +83344,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "墨家",
     },
     {
-      url: "/life-science/knowledge-base/kin-selection",
-      title: "亲属选择",
-    },
-    {
       url: "/philosophy/concepts/ren",
       title: "仁",
+    },
+    {
+      url: "/psychology/experiments/tajfel-1971-minimal-group",
+      title: "泰弗尔 1971：最小群体偏的是差距，不是共同利益",
     },
     {
       url: "/life-science/scientists/hamilton",
@@ -84346,10 +83826,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "定理形式化与 AI 证明助手",
     },
     {
-      url: "/education/cognition-and-memory/memory-spacing-and-transfer",
-      title: "记忆、间隔与迁移",
-    },
-    {
       url: "/psychology/theorists/gabriele-oettingen",
       title: "加布里埃尔·厄廷根",
     },
@@ -84384,10 +83860,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/assessment-and-equity/formative-assessment-in-use",
       title: "形成性评价怎样被使用",
-    },
-    {
-      url: "/education/cognition-and-memory/worked-examples-and-self-explanation",
-      title: "样例与自我解释",
     },
     {
       url: "/education/cognition-and-memory/metacognition-is-a-judgment",
@@ -84642,10 +84114,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "大数定律",
     },
     {
-      url: "/mathematics/concepts/lln-versus-clt",
-      title: "大数定律不是中心极限定理",
-    },
-    {
       url: "/economics/knowledge-base/stock-market-explained",
       title: "股票市场完全指南",
     },
@@ -84712,6 +84180,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "道格拉斯·诺思",
     },
     {
+      url: "/psychology/methods/reaction-time-evidence-workshop",
+      title: "反应时证据工作坊：快了五十毫秒，究竟变了什么",
+    },
+    {
       url: "/psychology/knowledge-base/io-psychology",
       title: "工业与组织心理学：把科学带进办公室",
     },
@@ -84726,6 +84198,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/thinkers/husserl",
       title: "胡塞尔",
+    },
+    {
+      url: "/psychology/phenomena/regression-to-the-mean",
+      title: "回归均值",
     },
     {
       url: "/medicine/public-health/burden-of-disease-daly-qaly",
@@ -84766,6 +84242,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/schools/epistemology",
       title: "认识论",
+    },
+    {
+      url: "/psychology/experiments/schachter-singer-1962",
+      title: "沙赫特与辛格 1962：同一份唤起没有自动变成两种情绪",
     },
     {
       url: "/philosophy/questions/what-is-knowledge",
@@ -85014,10 +84494,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/psychology/knowledge-base/stress-and-brain": [
     {
-      url: "/life-science/knowledge-base/分子生物学--表观遗传",
-      title: "表观遗传：不改变DNA的遗传变化",
-    },
-    {
       url: "/economics/knowledge-base/inequality-economics",
       title: "不平等经济学：数据、原因与后果",
     },
@@ -85136,6 +84612,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "安萨里",
     },
     {
+      url: "/economics/concepts/fiscal-multiplier",
+      title: "财政乘数",
+    },
+    {
       url: "/economics/concepts/industrial-organization",
       title: "产业组织理论",
     },
@@ -85152,6 +84632,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "大语言模型：认知科学的预测模型、研究工具与研究对象",
     },
     {
+      url: "/economics/concepts/elasticity",
+      title: "弹性",
+    },
+    {
       url: "/economics/policy-analyses/germany-hartz-labor-reforms",
       title: "德国 Hartz 劳动力改革剖析",
     },
@@ -85160,8 +84644,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "恩德斯 1949 脊髓灰质炎组织培养：非神经组织上的增殖与细胞病变读出",
     },
     {
+      url: "/psychology/methods/reaction-time-evidence-workshop",
+      title: "反应时证据工作坊：快了五十毫秒，究竟变了什么",
+    },
+    {
       url: "/philosophy/experiments/gettier-problem",
       title: "盖梯尔问题",
+    },
+    {
+      url: "/political-science/methods/case-study-is-not-an-anecdote",
+      title: "个案研究不是轶事",
     },
     {
       url: "/political-science/concepts/public-policy",
@@ -85186,6 +84678,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/hempel-ravens",
       title: "亨佩尔的乌鸦悖论",
+    },
+    {
+      url: "/psychology/phenomena/regression-to-the-mean",
+      title: "回归均值",
     },
     {
       url: "/psychology/experiments/hawthorne-illumination-1924",
@@ -85220,6 +84716,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "权力",
     },
     {
+      url: "/psychology/experiments/schachter-singer-1962",
+      title: "沙赫特与辛格 1962：同一份唤起没有自动变成两种情绪",
+    },
+    {
       url: "/psychology/frontier/social-media-teen-mental-health",
       title: "社交媒体与青少年心理健康：从屏幕时间争论到机制证据",
     },
@@ -85236,8 +84736,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "算法歧视审计：公平指标能不能变成可举证的法律事实",
     },
     {
-      url: "/education/cognition-and-memory/project-star-class-size",
-      title: "田纳西 STAR：班额被随机之后测到了什么",
+      url: "/political-science/institutions/ballot-to-seat-workshop",
+      title: "同一百张选票的制度工作坊",
+    },
+    {
+      url: "/law/foundations/judgment-reading-casebook",
+      title: "同一卷宗，三种裁判问题",
     },
     {
       url: "/philosophy/thinkers/aquinas",
@@ -85258,6 +84762,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/thinkers/hume",
       title: "休谟",
+    },
+    {
+      url: "/political-science/institutions/electoral-systems",
+      title: "选举制度：多数制与比例制",
     },
     {
       url: "/education/learning-foundations/early-childhood-is-an-institution",
@@ -85308,12 +84816,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "政治代表",
     },
     {
+      url: "/political-science/concepts/accountability",
+      title: "政治问责",
+    },
+    {
+      url: "/psychology/phenomena/state-dependent-memory",
+      title: "状态依赖记忆与场景依赖记忆",
+    },
+    {
       url: "/medicine/trial-analyses/bnt162b2-pivotal",
       title: "BNT162b2 mRNA 疫苗关键试验",
     },
     {
-      url: "/medicine/trial-analyses/cast-arrhythmia-suppression-trial",
-      title: "CAST 室性早搏抑制试验",
+      url: "/law/judgment-analyses/brown-v-board-equal-protection",
+      title: "Brown v. Board of Education：从平等保护到实际入学",
     },
     {
       url: "/sociology/methods/coleman-report-educational-opportunity-analysis",
@@ -85321,7 +84837,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/judgment-analyses/donoghue-v-stevenson-duty-of-care",
-      title: "Donoghue v Stevenson 判决剖析",
+      title: "Donoghue v Stevenson：一只瓶子与三层判断",
     },
     {
       url: "/cosmology/knowledge-base/恒星物理--type-ia-supernovae",
@@ -85336,12 +84852,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "MRC 链霉素试验：随机数字怎样走进肺结核病房",
     },
     {
-      url: "/law/judgment-analyses/van-gend-en-loos-direct-effect",
-      title: "Van Gend en Loos 判决剖析",
+      url: "/psychology/methods/weird-samples-and-generalizability",
+      title: "WEIRD 样本与可推广性",
     },
     {
       url: "/medicine/trial-analyses/womens-health-initiative-hormone-trial",
       title: "WHI 激素治疗试验",
+    },
+  ],
+  "/psychology/methods/demand-characteristics": [
+    {
+      url: "/psychology/experiments/schachter-singer-1962",
+      title: "沙赫特与辛格 1962：同一份唤起没有自动变成两种情绪",
+    },
+    {
+      url: "/psychology/experiments/tajfel-1971-minimal-group",
+      title: "泰弗尔 1971：最小群体偏的是差距，不是共同利益",
+    },
+    {
+      url: "/psychology/experiments/sherif-1935-autokinetic",
+      title: "谢里夫 1935：光点没有动，标准却会留下来",
     },
   ],
   "/psychology/methods/digital-phenotyping-computational-ethics": [
@@ -85764,6 +85294,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "意识理论之争：全局工作空间、整合信息与实验判决的尝试",
     },
     {
+      url: "/religion/religion-foundations/religious-experience",
+      title: "宗教经验",
+    },
+    {
       url: "/medicine/trial-analyses/clarity-ad-lecanemab",
       title: "Clarity AD 仑卡奈单抗试验",
     },
@@ -85856,6 +85390,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "艾宾浩斯 1885：无意义音节与节省法怎样把遗忘写成可再学的差额",
     },
     {
+      url: "/psychology/methods/reaction-time-evidence-workshop",
+      title: "反应时证据工作坊：快了五十毫秒，究竟变了什么",
+    },
+    {
       url: "/psychology/experiments/miller-1956",
       title: "米勒 1956：绝对判断、即时记忆与组块怎样把容量从比特改写成结构",
     },
@@ -85871,6 +85409,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/linguistics/methods-and-frontiers/forensic-linguistics",
       title: "司法语言学：把语言当作证据",
     },
+    {
+      url: "/psychology/experiments/sherif-1935-autokinetic",
+      title: "谢里夫 1935：光点没有动，标准却会留下来",
+    },
+  ],
+  "/psychology/methods/reaction-time-evidence-workshop": [
+    {
+      url: "/psychology/methods/psychophysics-and-signal-detection",
+      title: "心理物理学与信号检测论",
+    },
   ],
   "/psychology/methods/weird-samples-and-generalizability": [
     {
@@ -85880,6 +85428,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/history-typology-society/eskimo-snow-words-hoax",
       title: "爱斯基摩雪词神话：一个学术都市传说的完整解剖",
+    },
+    {
+      url: "/psychology/methods/reaction-time-evidence-workshop",
+      title: "反应时证据工作坊：快了五十毫秒，究竟变了什么",
     },
     {
       url: "/education/cognition-and-memory/working-memory-and-load",
@@ -85898,12 +85450,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "情绪普遍性之争",
     },
     {
+      url: "/psychology/experiments/tajfel-1971-minimal-group",
+      title: "泰弗尔 1971：最小群体偏的是差距，不是共同利益",
+    },
+    {
       url: "/psychology/theorists/walter-mischel",
       title: "沃尔特·米歇尔",
     },
     {
       url: "/political-science/concepts/modernization-theory",
       title: "现代化理论：一条被现实反复绕开的单行道",
+    },
+    {
+      url: "/psychology/methods/demand-characteristics",
+      title: "要求特征",
     },
   ],
   "/psychology/phenomena/anchoring-bias": [
@@ -86113,11 +85673,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/machines/industrial-engineering-and-quality",
-      title: "工业工程与质量：把变异当作研究对象",
-    },
-    {
-      url: "/education/cognition-and-memory/working-memory-and-load",
-      title: "工作记忆与认知负荷",
+      title: "工业工程与质量：稳定、合格与改进怎样分开",
     },
     {
       url: "/economics/concepts/public-choice-theory",
@@ -86232,20 +85788,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "意识形态",
     },
     {
-      url: "/linguistics/methods-and-frontiers/corpus-annotation-and-agreement",
-      title: "语料标注与一致性：标注方案如何决定结论",
-    },
-    {
       url: "/linguistics/history-typology-society/language-identity-power",
       title: "语言、身份与权力",
     },
     {
       url: "/linguistics/acquisition-and-mind/language-thought-debate",
       title: "语言是否塑造思维",
-    },
-    {
-      url: "/linguistics/words-sentences-meaning/pragmatics",
-      title: "语用学：语境、意图与会话",
     },
     {
       url: "/human-history/knowledge/经济史--郁金香泡沫与早期投机",
@@ -86258,10 +85806,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/paradoxes/zeno-paradoxes",
       title: "芝诺悖论",
-    },
-    {
-      url: "/psychology/phenomena/state-dependent-memory",
-      title: "状态依赖记忆与场景依赖记忆",
     },
     {
       url: "/religion/frontier/cognitive-science-religion-replication",
@@ -86282,10 +85826,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/meselson-stahl-replication",
       title: "Meselson–Stahl：半保留复制怎样被称出来",
-    },
-    {
-      url: "/sociology/methods/pager-criminal-record-audit",
-      title: "Pager 前科印记审计：案底怎样在入门岗位上被看见",
     },
     {
       url: "/computer-science/systems/postgresql-mvcc",
@@ -86317,10 +85857,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/psychology/phenomena/cognitive-biases-evolutionary": [
-    {
-      url: "/mathematics/concepts/dense-versus-uncountable",
-      title: "稠密不是不可数",
-    },
     {
       url: "/economics/economists/daniel-kahneman",
       title: "丹尼尔·卡尼曼",
@@ -86376,16 +85912,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "情节、人物与冲突",
     },
     {
-      url: "/psychology/experiments/schachter-singer-1962",
-      title: "沙赫特与辛格 1962：同一份唤起没有自动变成两种情绪",
-    },
-    {
       url: "/philosophy/thinkers/socrates",
       title: "苏格拉底",
-    },
-    {
-      url: "/psychology/experiments/tajfel-1971-minimal-group",
-      title: "泰弗尔 1971：最小群体偏的是差距，不是共同利益",
     },
     {
       url: "/medicine/figures/ignaz-semmelweis",
@@ -86438,20 +85966,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "亨佩尔的乌鸦悖论",
     },
     {
-      url: "/education/learning-foundations/teacher-expectation-is-not-a-measure",
-      title: "教师期望不是测量",
-    },
-    {
       url: "/education/learning-foundations/teaching-is-not-pouring",
       title: "教学不是灌输",
     },
     {
       url: "/education/education-technology/what-edtech-records",
       title: "教育技术记录了什么",
-    },
-    {
-      url: "/education/cognition-and-memory/randomized-trials-in-education",
-      title: "教育里的随机对照",
     },
     {
       url: "/psychology/debates/neuromyths-in-education",
@@ -86516,10 +86036,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/education-technology/learning-analytics-are-inferences",
       title: "学习分析是推断",
-    },
-    {
-      url: "/education/cognition-and-memory/worked-examples-and-self-explanation",
-      title: "样例与自我解释",
     },
     {
       url: "/psychology/methods/demand-characteristics",
@@ -86814,10 +86330,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "公共艺术与纪念碑：谁被记住，由谁决定",
     },
     {
-      url: "/education/cognition-and-memory/memory-spacing-and-transfer",
-      title: "记忆、间隔与迁移",
-    },
-    {
       url: "/psychology/phenomena/memory-systems",
       title: "记忆系统",
     },
@@ -86907,7 +86419,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/source-analyses/wpa-slave-narratives-source-analysis",
-      title: "WPA 前奴隶口述史料剖析",
+      title: "WPA前奴隶口述：听见声音，也读出访谈场景",
     },
   ],
   "/psychology/phenomena/flow-state": [
@@ -87094,10 +86606,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/concepts/accountability",
       title: "政治问责",
-    },
-    {
-      url: "/psychology/methods/weird-samples-and-generalizability",
-      title: "WEIRD 样本与可推广性",
     },
   ],
   "/psychology/phenomena/groupthink": [
@@ -87336,10 +86844,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
     },
     {
-      url: "/computer-science/concepts/false-sharing",
-      title: "伪共享不是数据竞争",
-    },
-    {
       url: "/linguistics/writing-systems/origin-of-writing",
       title: "文字的起源：从记账到书写语言",
     },
@@ -87364,16 +86868,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "循环神经网络",
     },
     {
-      url: "/education/cognition-and-memory/worked-examples-and-self-explanation",
-      title: "样例与自我解释",
-    },
-    {
       url: "/psychology/knowledge-base/psycholinguistics",
       title: "语言心理学：大脑如何生产与理解语言",
-    },
-    {
-      url: "/computer-science/concepts/write-ahead-log",
-      title: "预写日志不是把数据页写两遍",
     },
     {
       url: "/philosophy/experiments/swampman",
@@ -87586,10 +87082,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "多语心智与语言切换",
     },
     {
-      url: "/linguistics/acquisition-and-mind/children-learn-language",
-      title: "儿童怎样学会语言",
-    },
-    {
       url: "/computer-science/pioneers/geoffrey-hinton",
       title: "杰弗里·辛顿",
     },
@@ -87608,10 +87100,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/phenomena/working-through",
       title: "修通",
-    },
-    {
-      url: "/linguistics/sounds-and-signs/phonemes-and-sound-systems",
-      title: "音位与音系系统",
     },
     {
       url: "/linguistics/acquisition-and-mind/language-and-brain",
@@ -87700,10 +87188,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/time",
       title: "时间",
-    },
-    {
-      url: "/literature/narrative-basics/time-and-narrative-order",
-      title: "时间与叙述次序",
     },
     {
       url: "/philosophy/concepts/philosophy-of-time",
@@ -87856,10 +87340,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "线性代数的几何意义",
     },
     {
-      url: "/psychology/methods/psychophysics-and-signal-detection",
-      title: "心理物理学与信号检测论",
-    },
-    {
       url: "/philosophy/schools/neoplatonism",
       title: "新柏拉图主义",
     },
@@ -87880,10 +87360,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "杨·勒坤",
     },
     {
-      url: "/linguistics/sounds-and-signs/phonemes-and-sound-systems",
-      title: "音位与音系系统",
-    },
-    {
       url: "/philosophy/schools/hindu-philosophy",
       title: "印度哲学六派",
     },
@@ -87898,10 +87374,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/perception",
       title: "知觉",
-    },
-    {
-      url: "/psychology/phenomena/state-dependent-memory",
-      title: "状态依赖记忆与场景依赖记忆",
     },
   ],
   "/psychology/phenomena/piaget-stages": [
@@ -87934,10 +87406,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/debates/dodo-bird-verdict",
       title: "渡渡鸟裁决：各种心理治疗真的等效吗",
-    },
-    {
-      url: "/psychology/phenomena/regression-to-the-mean",
-      title: "回归均值",
     },
     {
       url: "/psychology/experiments/dream-analysis-technique",
@@ -88000,6 +87468,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "精神分析的疗效之争",
     },
   ],
+  "/psychology/phenomena/regression-to-the-mean": [
+    {
+      url: "/psychology/knowledge-base/psychometrics-reliability-validity",
+      title: "心理测量学：信度、效度与如何相信一个测验",
+    },
+  ],
   "/psychology/phenomena/repetition-compulsion": [
     {
       url: "/psychology/phenomena/working-through",
@@ -88050,10 +87524,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "推荐系统",
     },
     {
-      url: "/psychology/methods/demand-characteristics",
-      title: "要求特征",
-    },
-    {
       url: "/economics/concepts/debt-sustainability-macro-framework",
       title: "债务可持续性与宏观框架",
     },
@@ -88066,10 +87536,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/methods/survey-research",
       title: "调查研究",
-    },
-    {
-      url: "/literature/narrative-basics/time-and-narrative-order",
-      title: "时间与叙述次序",
     },
     {
       url: "/computer-science/algorithms/lru-cache-eviction",
@@ -88202,6 +87668,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "谢里夫 1935：光点没有动，标准却会留下来",
     },
     {
+      url: "/religion/religion-foundations/ritual-and-practice",
+      title: "仪式与实践",
+    },
+    {
       url: "/political-science/international-relations/migration-and-refugee-politics",
       title: "移民与难民政治",
     },
@@ -88216,10 +87686,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/thinkers/w-e-b-du-bois",
       title: "W. E. B. 杜波依斯",
-    },
-    {
-      url: "/human-history/source-analyses/wpa-slave-narratives-source-analysis",
-      title: "WPA 前奴隶口述史料剖析",
     },
   ],
   "/psychology/phenomena/splitting": [
@@ -88245,10 +87711,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/psychology/phenomena/sunk-cost-fallacy": [
-    {
-      url: "/economics/theories/comparative-advantage",
-      title: "比较优势理论",
-    },
     {
       url: "/economics/concepts/marginal-analysis",
       title: "边际分析",
@@ -88356,10 +87818,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/theorists/edward-thorndike",
       title: "爱德华·桑代克",
-    },
-    {
-      url: "/mathematics/concepts/necessary-versus-sufficient",
-      title: "充分条件不是必要条件",
     },
     {
       url: "/philosophy/experiments/inverted-spectrum",
@@ -88742,10 +88200,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "理查德·道金斯",
     },
     {
-      url: "/life-science/knowledge-base/kin-selection",
-      title: "亲属选择",
-    },
-    {
       url: "/linguistics/frontier/animal-communication-ai",
       title: "人工智能与动物交流：发现组合结构，距离“翻译”还有多远",
     },
@@ -88844,10 +88298,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/debates/self-esteem-movement",
       title: "自尊运动的兴衰：一个被政策采纳的假设",
-    },
-    {
-      url: "/economics/concepts/gdp",
-      title: "GDP（国内生产总值）",
     },
   ],
   "/psychology/schools/psychoanalysis": [
@@ -89290,6 +88740,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/religion/comparative-religion/comparing-religions": [
     {
+      url: "/religion/texts-and-canons/ashoka-edict-reading-workshop",
+      title: "读阿育王石诏：尊重别派怎样成为治理语言",
+    },
+    {
+      url: "/religion/comparative-religion/gods-and-the-one",
+      title: "多神与一神",
+    },
+    {
       url: "/religion/comparative-religion/afterlife-and-salvation",
       title: "来世与救赎",
     },
@@ -89310,6 +88768,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/religion-and-society/monastic-rules-are-institutions",
       title: "修道院是制度",
+    },
+  ],
+  "/religion/frontier/global-religious-demography-switching": [
+    {
+      url: "/religion/secularization/secularization-debate",
+      title: "世俗化之争",
     },
   ],
   "/religion/religion-and-society/diaspora-and-conversion": [
@@ -89333,6 +88797,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/religion/religion-and-society/religion-and-politics": [
+    {
+      url: "/religion/texts-and-canons/ashoka-edict-reading-workshop",
+      title: "读阿育王石诏：尊重别派怎样成为治理语言",
+    },
     {
       url: "/religion/frontier/christian-nationalism-measurement",
       title: "基督教民族主义测的是什么",
@@ -89364,12 +88832,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "宗教与政治",
     },
   ],
-  "/religion/religion-foundations/myth-and-cosmos": [
-    {
-      url: "/religion/frontier/cognitive-science-religion-replication",
-      title: "宗教认知科学还剩多少可重复的结论",
-    },
-  ],
   "/religion/religion-foundations/religious-experience": [
     {
       url: "/religion/frontier/cognitive-science-religion-replication",
@@ -89377,6 +88839,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/religion/religion-foundations/ritual-and-practice": [
+    {
+      url: "/human-history/source-analyses/dunhuang-manuscripts-source-analysis",
+      title: "敦煌文书：一座洞窟怎样变成可研究的世界",
+    },
     {
       url: "/anthropology/material-culture/technology-and-skill",
       title: "技术与技艺",
@@ -89387,7 +88853,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/source-analyses/oracle-bones-source-analysis",
-      title: "甲骨文史料剖析",
+      title: "甲骨文：占问、刻辞与历史事实之间",
     },
     {
       url: "/anthropology/kinship-and-exchange/gift-and-reciprocity",
@@ -89398,8 +88864,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "人类学的比较",
     },
     {
-      url: "/religion/comparative-religion/three-teachings-are-not-one",
-      title: "三教不是一个宗教",
+      url: "/religion/religion-foundations/what-is-religion",
+      title: "什么是宗教",
     },
     {
       url: "/religion/religion-foundations/sacred-and-profane",
@@ -89408,10 +88874,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/frontier/digital-religion-ai-authority",
       title: "生成式AI能成为宗教权威吗",
-    },
-    {
-      url: "/anthropology/comparison-and-ethics/fieldnotes-and-representation",
-      title: "田野笔记与再现",
     },
     {
       url: "/religion/religion-and-society/monastic-rules-are-institutions",
@@ -89430,6 +88892,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "织物与价值",
     },
     {
+      url: "/religion/religion-foundations/religious-experience",
+      title: "宗教经验",
+    },
+    {
       url: "/religion/religion-and-society/religion-and-gender",
       title: "宗教与性别",
     },
@@ -89438,10 +88904,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/religion-and-society/monastic-rules-are-institutions",
       title: "修道院是制度",
-    },
-    {
-      url: "/religion/religion-foundations/ritual-and-practice",
-      title: "仪式与实践",
     },
     {
       url: "/religion/comparative-religion/dietary-rules-are-boundaries",
@@ -89476,10 +88938,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/secularization/privatization-is-not-disappearance",
       title: "私人化不是消失",
-    },
-    {
-      url: "/anthropology/comparison-and-ethics/fieldnotes-and-representation",
-      title: "田野笔记与再现",
     },
     {
       url: "/anthropology/material-culture/things-and-persons",
@@ -89546,10 +89004,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "基督教民族主义测的是什么",
     },
     {
-      url: "/religion/comparative-religion/three-teachings-are-not-one",
-      title: "三教不是一个宗教",
-    },
-    {
       url: "/religion/secularization/privatization-is-not-disappearance",
       title: "私人化不是消失",
     },
@@ -89586,7 +89040,17 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "私人化不是消失",
     },
   ],
+  "/religion/texts-and-canons/ashoka-edict-reading-workshop": [
+    {
+      url: "/religion/comparative-religion/gods-and-the-one",
+      title: "多神与一神",
+    },
+  ],
   "/religion/texts-and-canons/commentary-and-interpretation": [
+    {
+      url: "/religion/texts-and-canons/scripture-and-canon",
+      title: "经典与正典",
+    },
     {
       url: "/religion/frontier/digital-religion-ai-authority",
       title: "生成式AI能成为宗教权威吗",
@@ -89594,11 +89058,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/religion/texts-and-canons/oral-and-written-transmission": [
     {
+      url: "/religion/texts-and-canons/ashoka-edict-reading-workshop",
+      title: "读阿育王石诏：尊重别派怎样成为治理语言",
+    },
+    {
       url: "/anthropology/comparison-and-ethics/oral-tradition-and-history",
       title: "口头传统与历史",
     },
+    {
+      url: "/religion/texts-and-canons/translation-of-sacred-texts",
+      title: "圣典翻译",
+    },
   ],
   "/religion/texts-and-canons/scripture-and-canon": [
+    {
+      url: "/religion/texts-and-canons/ashoka-edict-reading-workshop",
+      title: "读阿育王石诏：尊重别派怎样成为治理语言",
+    },
+    {
+      url: "/religion/comparative-religion/gods-and-the-one",
+      title: "多神与一神",
+    },
     {
       url: "/religion/texts-and-canons/oral-and-written-transmission",
       title: "口传与书写",
@@ -89606,6 +89086,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/comparative-religion/three-teachings-are-not-one",
       title: "三教不是一个宗教",
+    },
+    {
+      url: "/religion/texts-and-canons/translation-of-sacred-texts",
+      title: "圣典翻译",
     },
     {
       url: "/religion/religion-and-society/monastic-rules-are-institutions",
@@ -89618,6 +89102,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/religious-history/axial-age-religions",
       title: "轴心时代",
+    },
+  ],
+  "/religion/texts-and-canons/translation-of-sacred-texts": [
+    {
+      url: "/religion/texts-and-canons/ashoka-edict-reading-workshop",
+      title: "读阿育王石诏：尊重别派怎样成为治理语言",
+    },
+    {
+      url: "/religion/texts-and-canons/scripture-and-canon",
+      title: "经典与正典",
     },
   ],
   "/sociology/concepts/chinese-social-thought": [
@@ -89736,10 +89230,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "米歇尔·福柯的社会学",
     },
     {
-      url: "/sociology/methods/ethnography",
-      title: "民族志",
-    },
-    {
       url: "/sociology/thinkers/norbert-elias",
       title: "诺贝特·埃利亚斯",
     },
@@ -89770,10 +89260,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/thinkers/jean-bodin",
       title: "让·博丹",
-    },
-    {
-      url: "/sociology/concepts/social-stratification",
-      title: "社会分层与流动",
     },
     {
       url: "/sociology/concepts/social-movements",
@@ -89936,6 +89422,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "诺特",
     },
     {
+      url: "/sociology/concepts/emotions-and-emotional-labor",
+      title: "情感与情感劳动：被买下的那份笑容",
+    },
+    {
       url: "/political-science/concepts/social-contract",
       title: "社会契约",
     },
@@ -89979,10 +89469,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/medicine/diseases/autoimmune-diseases",
       title: "自身免疫病",
     },
-    {
-      url: "/economics/concepts/gdp",
-      title: "GDP（国内生产总值）",
-    },
   ],
   "/sociology/concepts/indian-social-thought": [
     {
@@ -90006,10 +89492,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/concepts/gender-and-society",
       title: "社会性别与社会",
-    },
-    {
-      url: "/law/judgment-analyses/brown-v-board-equal-protection",
-      title: "Brown v. Board of Education 判决剖析",
     },
     {
       url: "/sociology/methods/pager-criminal-record-audit",
@@ -90156,6 +89638,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "大西洋奴隶贸易",
     },
     {
+      url: "/anthropology/prehistory-and-archaeology/stratigraphy-and-context",
+      title: "地层与出土情境",
+    },
+    {
       url: "/political-science/isms/multiculturalism",
       title: "多元文化主义",
     },
@@ -90164,12 +89650,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "弗朗兹·法农",
     },
     {
-      url: "/human-history/knowledge/经济史--工业革命的经济根源",
-      title: "工业革命的经济根源：为什么是英国？",
-    },
-    {
       url: "/human-history/frontier/ancient-dna-revolution",
-      title: "古DNA革命——基因组重写人类迁徙史",
+      title: "古DNA革命：从骨骼片段到人口历史",
     },
     {
       url: "/human-history/knowledge/近代--美洲--海地革命",
@@ -90228,10 +89710,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "社会达尔文主义与优生学：一套披着科学外衣的社会安排",
     },
     {
-      url: "/sociology/concepts/social-stratification",
-      title: "社会分层与流动",
-    },
-    {
       url: "/psychology/phenomena/social-identity",
       title: "社会认同理论",
     },
@@ -90268,12 +89746,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "医学遗传学与基因组医学",
     },
     {
-      url: "/law/judgment-analyses/brown-v-board-equal-protection",
-      title: "Brown v. Board of Education 判决剖析",
-    },
-    {
       url: "/sociology/methods/coleman-report-educational-opportunity-analysis",
       title: "Coleman Report 复核：学校、家庭与同伴怎样被放进同一个模型",
+    },
+    {
+      url: "/anthropology/urban-and-heritage/nagpra-and-repatriation",
+      title: "NAGPRA 与归还",
     },
     {
       url: "/sociology/thinkers/w-e-b-du-bois",
@@ -90281,7 +89759,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/source-analyses/wpa-slave-narratives-source-analysis",
-      title: "WPA 前奴隶口述史料剖析",
+      title: "WPA前奴隶口述：听见声音，也读出访谈场景",
     },
   ],
   "/sociology/concepts/science-and-technology-studies": [
@@ -90398,10 +89876,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "纠纷解决：法庭之外的那百分之九十几",
     },
     {
-      url: "/economics/concepts/coase-theorem",
-      title: "科斯定理",
-    },
-    {
       url: "/political-science/international-relations/alliances-and-nato",
       title: "联盟政治与北约",
     },
@@ -90428,6 +89902,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/economists/george-akerlof",
       title: "乔治·阿克洛夫",
+    },
+    {
+      url: "/sociology/concepts/social-stratification",
+      title: "社会分层与流动",
     },
     {
       url: "/sociology/concepts/social-network-analysis",
@@ -90476,6 +89954,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/hematology",
       title: "血液学",
+    },
+    {
+      url: "/sociology/methods/community-renewal-records-casebook",
+      title: "一项社区改造的三份记录",
     },
     {
       url: "/political-science/thinkers/ibn-khaldun",
@@ -90684,6 +90166,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "社会运动",
     },
     {
+      url: "/political-science/concepts/social-movements",
+      title: "社会运动与集体行动",
+    },
+    {
       url: "/sociology/concepts/social-support-mental-health",
       title: "社会支持、孤独与心理健康",
     },
@@ -90748,6 +90234,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "星系团与超星系团",
     },
     {
+      url: "/sociology/methods/community-renewal-records-casebook",
+      title: "一项社区改造的三份记录",
+    },
+    {
       url: "/philosophy/thinkers/ibn-khaldun",
       title: "伊本·赫勒敦",
     },
@@ -90781,10 +90271,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/sociology/concepts/social-stratification": [
-    {
-      url: "/human-history/source-analyses/domesday-book-source-analysis",
-      title: "《末日审判书》史料剖析",
-    },
     {
       url: "/sociology/thinkers/emile-durkheim",
       title: "埃米尔·涂尔干",
@@ -91050,10 +90536,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "伊格纳茨·塞麦尔维斯",
     },
     {
-      url: "/education/frontier/covid-learning-loss-is-not-one-curve",
-      title: "疫情学习损失不是一条曲线",
-    },
-    {
       url: "/sociology/concepts/indian-social-thought",
       title: "印度社会思想",
     },
@@ -91222,14 +90704,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "社会民主主义",
     },
     {
-      url: "/sociology/concepts/social-network-analysis",
-      title: "社会网络分析",
-    },
-    {
-      url: "/sociology/concepts/social-capital",
-      title: "社会资本",
-    },
-    {
       url: "/psychology/frontier/social-media-teen-mental-health",
       title: "社交媒体与青少年心理健康：从屏幕时间争论到机制证据",
     },
@@ -91364,6 +90838,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/contemporary-edges/world-literature-as-a-market",
       title: "作为市场的世界文学",
+    },
+  ],
+  "/sociology/concepts/stigma-is-a-relation": [
+    {
+      url: "/sociology/methods/pager-criminal-record-audit",
+      title: "Pager 前科印记审计：案底怎样在入门岗位上被看见",
     },
   ],
   "/sociology/frontier/ageing-societies": [
@@ -91643,10 +91123,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/sociology/concepts/chinese-social-thought",
       title: "中国社会思想",
     },
-    {
-      url: "/psychology/methods/weird-samples-and-generalizability",
-      title: "WEIRD 样本与可推广性",
-    },
   ],
   "/sociology/frontier/platform-governance": [
     {
@@ -91834,10 +91310,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/concepts/social-support-mental-health",
       title: "社会支持、孤独与心理健康",
-    },
-    {
-      url: "/sociology/concepts/social-capital",
-      title: "社会资本",
     },
     {
       url: "/philosophy/concepts/digital-ethics",
@@ -92299,7 +91771,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/law/judgment-analyses/brown-v-board-equal-protection",
-      title: "Brown v. Board of Education 判决剖析",
+      title: "Brown v. Board of Education：从平等保护到实际入学",
     },
     {
       url: "/sociology/thinkers/c-wright-mills",
@@ -92966,10 +92438,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "纸的西传",
     },
     {
-      url: "/religion/religion-foundations/religious-experience",
-      title: "宗教经验",
-    },
-    {
       url: "/religion/religion-and-society/religion-and-politics",
       title: "宗教与政治",
     },
@@ -93096,6 +92564,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "现代主义与国际式",
     },
     {
+      url: "/sociology/methods/community-renewal-records-casebook",
+      title: "一项社区改造的三份记录",
+    },
+    {
       url: "/economics/case-studies/india-growth-employment-constraints-2026",
       title: "印度增长与就业约束（2026）",
     },
@@ -93193,7 +92665,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/machines/industrial-engineering-and-quality",
-      title: "工业工程与质量：把变异当作研究对象",
+      title: "工业工程与质量：稳定、合格与改进怎样分开",
     },
     {
       url: "/psychology/knowledge-base/io-psychology",
@@ -93294,6 +92766,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/人物--乔布斯",
       title: "乔布斯",
+    },
+    {
+      url: "/sociology/concepts/emotions-and-emotional-labor",
+      title: "情感与情感劳动：被买下的那份笑容",
     },
     {
       url: "/psychology/knowledge-base/emotional-intelligence-practice",
@@ -93438,12 +92914,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "塞拉诺诉普里斯特：学区房产没有被写成儿童的智力",
     },
     {
-      url: "/education/cognition-and-memory/project-star-class-size",
-      title: "田纳西 STAR：班额被随机之后测到了什么",
-    },
-    {
       url: "/sociology/methods/research-ethics-and-positionality",
       title: "研究伦理与位置性：谁在被研究，谁在研究",
+    },
+  ],
+  "/sociology/methods/community-renewal-records-casebook": [
+    {
+      url: "/sociology/methods/ethnography",
+      title: "民族志",
+    },
+    {
+      url: "/philosophy/concepts/argument-revision-casebook",
+      title: "一封请愿书的论证修订",
     },
   ],
   "/sociology/methods/comparative-historical-analysis": [
@@ -93734,10 +93216,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "城市与早期国家",
     },
     {
-      url: "/law/private-law/conflict-of-laws",
-      title: "冲突法：跨境民事关系适用哪一套规则",
-    },
-    {
       url: "/philosophy/schools/continental-philosophy",
       title: "大陆哲学",
     },
@@ -93790,10 +93268,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "民族志中的知情同意",
     },
     {
-      url: "/anthropology/kinship-and-exchange/kinship-terminology",
-      title: "亲属称谓",
-    },
-    {
       url: "/political-science/international-relations/intelligence-and-espionage",
       title: "情报与间谍",
     },
@@ -93816,10 +93290,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/other",
       title: "他者",
-    },
-    {
-      url: "/anthropology/material-culture/pottery-and-style",
-      title: "陶器与风格",
     },
     {
       url: "/anthropology/comparison-and-ethics/fieldnotes-and-representation",
@@ -93854,6 +93324,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "研究伦理与位置性：谁在被研究，谁在研究",
     },
     {
+      url: "/sociology/methods/community-renewal-records-casebook",
+      title: "一项社区改造的三份记录",
+    },
+    {
       url: "/anthropology/urban-and-heritage/applied-anthropology",
       title: "应用人类学",
     },
@@ -93876,10 +93350,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/culture-and-method/ethnography-as-description",
       title: "作为描述的民族志",
-    },
-    {
-      url: "/human-history/source-analyses/wpa-slave-narratives-source-analysis",
-      title: "WPA 前奴隶口述史料剖析",
     },
   ],
   "/sociology/methods/experiments-and-quasi-experiments": [
@@ -93932,16 +93402,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "墨西哥 PROGRESA 政策剖析",
     },
     {
-      url: "/linguistics/sounds-and-signs/voice-onset-time",
-      title: "嗓音起始时间：连续气流怎样被切成清浊",
-    },
-    {
       url: "/political-science/isms/social-democracy",
       title: "社会民主主义",
     },
     {
       url: "/engineering/foundations/experimental-design-and-uncertainty",
-      title: "实验设计与测量不确定度：怎样知道一次试验能说明什么",
+      title: "实验设计与不确定度：多测几次，究竟多了哪种证据",
     },
     {
       url: "/medicine/events/snow-cholera-broad-street",
@@ -93962,10 +93428,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/methods/experiments-natural-experiments",
       title: "政治实验与自然实验",
-    },
-    {
-      url: "/sociology/methods/pager-criminal-record-audit",
-      title: "Pager 前科印记审计：案底怎样在入门岗位上被看见",
     },
     {
       url: "/cosmology/knowledge-base/致密天体--x-ray-binaries",
@@ -93996,10 +93458,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "玛莎·努斯鲍姆",
     },
     {
-      url: "/sociology/methods/ethnography",
-      title: "民族志",
-    },
-    {
       url: "/philosophy/concepts/epistemic-justice",
       title: "认识正义",
     },
@@ -94009,7 +93467,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/source-analyses/wpa-slave-narratives-source-analysis",
-      title: "WPA 前奴隶口述史料剖析",
+      title: "WPA前奴隶口述：听见声音，也读出访谈场景",
     },
   ],
   "/sociology/methods/research-ethics-and-positionality": [
@@ -94034,16 +93492,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "民族志中的知情同意",
     },
     {
-      url: "/psychology/experiments/schachter-singer-1962",
-      title: "沙赫特与辛格 1962：同一份唤起没有自动变成两种情绪",
-    },
-    {
       url: "/sociology/methods/in-depth-interviews",
       title: "深度访谈",
-    },
-    {
-      url: "/psychology/experiments/tajfel-1971-minimal-group",
-      title: "泰弗尔 1971：最小群体偏的是差距，不是共同利益",
     },
     {
       url: "/psychology/experiments/watson-rayner-1920-little-albert",
@@ -94054,20 +93504,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "协作与原住民考古",
     },
     {
-      url: "/psychology/experiments/sherif-1935-autokinetic",
-      title: "谢里夫 1935：光点没有动，标准却会留下来",
-    },
-    {
       url: "/anthropology/urban-and-heritage/applied-anthropology",
       title: "应用人类学",
     },
     {
       url: "/anthropology/culture-and-method/ethnography-as-description",
       title: "作为描述的民族志",
-    },
-    {
-      url: "/anthropology/urban-and-heritage/nagpra-and-repatriation",
-      title: "NAGPRA 与归还",
     },
   ],
   "/sociology/methods/statistical-modeling": [
@@ -94152,10 +93594,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "W. E. B. 杜波依斯",
     },
   ],
+  "/sociology/methods/survey-is-not-the-population": [
+    {
+      url: "/philosophy/concepts/argument-revision-casebook",
+      title: "一封请愿书的论证修订",
+    },
+    {
+      url: "/sociology/methods/community-renewal-records-casebook",
+      title: "一项社区改造的三份记录",
+    },
+  ],
   "/sociology/methods/survey-research": [
     {
       url: "/human-history/source-analyses/domesday-book-source-analysis",
-      title: "《末日审判书》史料剖析",
+      title: "《末日审判书》：从一条庄园记录读出什么",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学前沿--标准汽笛与引力波宇宙学",
@@ -94206,10 +93658,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "民粹主义与政治极化的成因之争",
     },
     {
-      url: "/sociology/methods/ethnography",
-      title: "民族志",
-    },
-    {
       url: "/psychology/experiments/murdock-1962",
       title: "默多克序列位置实验",
     },
@@ -94234,8 +93682,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "深度访谈",
     },
     {
+      url: "/religion/religion-foundations/what-is-religion",
+      title: "什么是宗教",
+    },
+    {
       url: "/sociology/methods/experiments-and-quasi-experiments",
       title: "实验与准实验",
+    },
+    {
+      url: "/religion/secularization/secularization-debate",
+      title: "世俗化之争",
     },
     {
       url: "/sociology/methods/statistical-modeling",
@@ -94278,6 +93734,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "政治学方法论与行为主义革命",
     },
     {
+      url: "/religion/religion-foundations/religious-experience",
+      title: "宗教经验",
+    },
+    {
       url: "/religion/frontier/cognitive-science-religion-replication",
       title: "宗教认知科学还剩多少可重复的结论",
     },
@@ -94291,7 +93751,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/human-history/source-analyses/wpa-slave-narratives-source-analysis",
-      title: "WPA 前奴隶口述史料剖析",
+      title: "WPA前奴隶口述：听见声音，也读出访谈场景",
     },
   ],
   "/sociology/thinkers/anthony-giddens": [
@@ -94372,10 +93832,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "离散与改宗",
     },
     {
-      url: "/anthropology/kinship-and-exchange/gift-and-reciprocity",
-      title: "礼物与互惠",
-    },
-    {
       url: "/political-science/thinkers/montesquieu",
       title: "孟德斯鸠",
     },
@@ -94408,16 +93864,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "世俗化理论：一个被作者自己撤回的预测",
     },
     {
-      url: "/religion/secularization/secularization-debate",
-      title: "世俗化之争",
-    },
-    {
       url: "/sociology/thinkers/talcott-parsons",
       title: "塔尔科特·帕森斯",
-    },
-    {
-      url: "/religion/religion-foundations/ritual-and-practice",
-      title: "仪式与实践",
     },
     {
       url: "/sociology/concepts/deviance-and-social-control",
@@ -94508,10 +93956,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/theorists/melanie-klein",
       title: "梅兰妮·克莱因",
-    },
-    {
-      url: "/sociology/concepts/emotions-and-emotional-labor",
-      title: "情感与情感劳动：被买下的那份笑容",
     },
     {
       url: "/psychology/knowledge-base/emotional-intelligence-practice",
@@ -94649,10 +94093,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/sociology/institutions/migration-and-diaspora",
       title: "迁移与离散",
     },
-    {
-      url: "/sociology/concepts/social-network-analysis",
-      title: "社会网络分析",
-    },
   ],
   "/sociology/thinkers/james-coleman": [
     {
@@ -94670,10 +94110,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/methods/coleman-report-educational-opportunity-analysis",
       title: "Coleman Report 复核：学校、家庭与同伴怎样被放进同一个模型",
-    },
-    {
-      url: "/sociology/methods/pager-criminal-record-audit",
-      title: "Pager 前科印记审计：案底怎样在入门岗位上被看见",
     },
   ],
   "/sociology/thinkers/mark-granovetter": [
@@ -94808,10 +94244,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "都市人类学",
     },
     {
-      url: "/literature/reading-and-reception/translation-as-rewriting",
-      title: "翻译即改写",
-    },
-    {
       url: "/education/curriculum-and-teaching/tracking-and-grouping",
       title: "分班与分组",
     },
@@ -94840,20 +94272,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "礼物与互惠",
     },
     {
-      url: "/sociology/methods/ethnography",
-      title: "民族志",
-    },
-    {
       url: "/sociology/thinkers/norbert-elias",
       title: "诺贝特·埃利亚斯",
     },
     {
       url: "/philosophy/concepts/power",
       title: "权力",
-    },
-    {
-      url: "/sociology/concepts/social-stratification",
-      title: "社会分层与流动",
     },
     {
       url: "/sociology/concepts/social-structure",
@@ -95443,7 +94867,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/凝聚态物理--crystal-structure-bragg-diffraction": [
     {
       url: "/engineering/foundations/materials-strength",
-      title: "材料强度：钢、混凝土与复合材料",
+      title: "材料强度：承载、变形与裂纹要分开判断",
     },
     {
       url: "/computer-science/algorithms/convolutional-neural-networks",
@@ -95732,20 +95156,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "陈省身",
     },
     {
-      url: "/mathematics/concepts/compact-versus-connected",
-      title: "紧致不是连通",
-    },
-    {
       url: "/universe-physics/knowledge-base/凝聚态物理--quantum-hall-effect",
       title: "量子霍尔效应",
     },
     {
       url: "/mathematics/concepts/topology",
       title: "拓扑学",
-    },
-    {
-      url: "/mathematics/concepts/homeomorphism-versus-homotopy",
-      title: "同胚不是同伦等价",
     },
   ],
   "/universe-physics/knowledge-base/凝聚态物理--磁性与铁磁体": [
@@ -95920,10 +95336,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "级数",
     },
     {
-      url: "/mathematics/concepts/absolute-versus-conditional",
-      title: "绝对收敛不是条件收敛",
-    },
-    {
       url: "/universe-physics/knowledge-base/粒子物理--quantum-chromodynamics",
       title: "强相互作用与量子色动力学",
     },
@@ -96036,10 +95448,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/原子物理--zeeman-1896",
       title: "塞曼 1896：莱顿磁铁里钠 D 线怎样先展宽后劈裂",
-    },
-    {
-      url: "/arts/foundations/color-and-light",
-      title: "色彩与光",
     },
     {
       url: "/cosmology/knowledge-base/星际介质--行星状星云",
@@ -96942,10 +96350,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "太初核合成",
     },
     {
-      url: "/chemistry/concepts/isotope-is-the-same-element",
-      title: "同位素仍是同一种元素",
-    },
-    {
       url: "/earth-science/concepts/karst-and-caves",
       title: "岩溶与洞穴",
     },
@@ -97128,10 +96532,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "潮汐瓦解事件",
     },
     {
-      url: "/mathematics/concepts/lln-versus-clt",
-      title: "大数定律不是中心极限定理",
-    },
-    {
       url: "/chemistry/milestones/daltons-atomic-theory",
       title: "道尔顿原子论（1808）",
     },
@@ -97203,10 +96603,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/mathematics/theorems/central-limit-theorem",
       title: "中心极限定理",
     },
-    {
-      url: "/mathematics/concepts/continuous-versus-uniform",
-      title: "逐点连续不是一致连续",
-    },
   ],
   "/universe-physics/knowledge-base/热力学--latent-heat": [
     {
@@ -97237,7 +96633,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/energy/energy-storage",
-      title: "储能：电池、抽蓄与氢",
+      title: "储能：功率、能量与往返效率怎样一起算",
     },
     {
       url: "/life-science/knowledge-base/人体--大脑",
@@ -97381,7 +96777,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/生态学--食物网",
-      title: "食物网：营养级、关键种与级联效应",
+      title: "食物网：谁吃谁之外，还要问流量与反馈",
     },
     {
       url: "/universe-physics/frontier/fusion-ignition-era",
@@ -97530,10 +96926,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "解析数论的新进展",
     },
     {
-      url: "/mathematics/concepts/compact-versus-connected",
-      title: "紧致不是连通",
-    },
-    {
       url: "/economics/knowledge-base/understanding-bubbles",
       title: "理解泡沫：为什么我们总是重蹈覆辙",
     },
@@ -97558,10 +96950,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "球堆积与编码：Viazovska 之后",
     },
     {
-      url: "/mathematics/concepts/weak-versus-norm-convergence",
-      title: "弱收敛不是范数收敛",
-    },
-    {
       url: "/philosophy/concepts/substance",
       title: "实体",
     },
@@ -97580,10 +96968,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/topology",
       title: "拓扑学",
-    },
-    {
-      url: "/mathematics/concepts/homeomorphism-versus-homotopy",
-      title: "同胚不是同伦等价",
     },
     {
       url: "/universe-physics/knowledge-base/热力学--statistical-mechanics-boltzmann",
@@ -97626,10 +97010,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "周敦颐",
     },
     {
-      url: "/mathematics/concepts/pointwise-versus-uniform",
-      title: "逐点收敛不是一致收敛",
-    },
-    {
       url: "/computer-science/algorithms/k-means-clustering",
       title: "K-means 聚类",
     },
@@ -97661,7 +97041,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/分子生物学--蛋白质折叠",
-      title: "蛋白质折叠：从氨基酸序列到三维结构",
+      title: "蛋白质折叠：结构、稳定性与到达时间是三道题",
     },
     {
       url: "/chemistry/milestones/debye-huckel-1923",
@@ -97786,10 +97166,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/恒星物理--stellar-populations",
       title: "星族I与星族II恒星",
-    },
-    {
-      url: "/life-science/knowledge-base/进化机制--遗传漂变",
-      title: "遗传漂变：随机性的进化力量",
     },
     {
       url: "/philosophy/concepts/emergence",
@@ -98070,12 +97446,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "非平衡态热力学",
     },
     {
-      url: "/chemistry/figures/gilbert-lewis",
-      title: "吉尔伯特·路易斯",
+      url: "/life-science/knowledge-base/分子生物学--photosynthesis",
+      title: "光合作用：把电子、碳和能量三本账对齐",
     },
     {
-      url: "/life-science/knowledge-base/分子生物学--酶与生物催化",
-      title: "酶与生物催化：让不可能的反应在体温下发生",
+      url: "/chemistry/figures/gilbert-lewis",
+      title: "吉尔伯特·路易斯",
     },
     {
       url: "/universe-physics/knowledge-base/物理学--osmosis",
@@ -98150,12 +97526,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/经典物理--cavendish-1798-density",
       title: "卡文迪许 1798：地球密度是水的 5.48 倍",
-    },
-  ],
-  "/universe-physics/knowledge-base/物理学--half-life": [
-    {
-      url: "/chemistry/concepts/isotope-is-the-same-element",
-      title: "同位素仍是同一种元素",
     },
   ],
   "/universe-physics/knowledge-base/物理学--参考系与惯性": [
@@ -99641,10 +99011,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/universe-physics/knowledge-base/粒子物理--neutrino-physics",
       title: "中微子物理",
     },
-    {
-      url: "/cosmology/knowledge-base/多信使天文学--gw150914",
-      title: "GW150914：两个黑洞并合的第一声，不是一张照片",
-    },
   ],
   "/universe-physics/knowledge-base/粒子物理--cp-violation-matter-antimatter": [
     {
@@ -99851,10 +99217,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/universe-physics/knowledge-base/物理学--相对论性动量与能量",
       title: "相对论性动量与能量",
     },
-    {
-      url: "/chemistry/concepts/mass-spectrometry",
-      title: "质谱法",
-    },
   ],
   "/universe-physics/knowledge-base/粒子物理--quantum-chromodynamics": [
     {
@@ -100044,6 +99406,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "阿基米德",
     },
     {
+      url: "/engineering/foundations/pump-acceptance-forensics",
+      title: "泵的验收台：少用电15%，为什么还不能宣布更高效",
+    },
+    {
       url: "/universe-physics/knowledge-base/经典物理--表面张力与毛细现象",
       title: "表面张力与毛细现象",
     },
@@ -100190,6 +99556,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "小行星带",
     },
   ],
+  "/universe-physics/knowledge-base/经典物理--resonance-frequency-diagnosis": [
+    {
+      url: "/universe-physics/knowledge-base/经典物理--simple-harmonic-motion",
+      title: "简谐振动与共振",
+    },
+  ],
   "/universe-physics/knowledge-base/经典物理--rigid-body-rotation": [
     {
       url: "/mathematics/mathematicians/euler",
@@ -100216,6 +99588,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/mathematicians/abel",
       title: "阿贝尔",
+    },
+    {
+      url: "/universe-physics/knowledge-base/经典物理--resonance-frequency-diagnosis",
+      title: "共振峰诊断：同一振子为何有三种频率",
     },
     {
       url: "/engineering/frontiers/millennium-bridge-2000",
@@ -100308,10 +99684,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "印度洋海啸（2004）",
     },
     {
-      url: "/literature/poetics-and-form/meter-and-the-line",
-      title: "韵律与诗行",
-    },
-    {
       url: "/cosmology/knowledge-base/重子声学振荡",
       title: "重子声学振荡",
     },
@@ -100328,10 +99700,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/concepts/tides",
       title: "潮汐",
-    },
-    {
-      url: "/earth-science/concepts/tidal-locking",
-      title: "潮汐锁定不是海岸潮差",
     },
     {
       url: "/earth-science/concepts/geodesy-and-geoid",
@@ -100612,10 +99980,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "拉格朗日与哈密顿力学",
     },
     {
-      url: "/mathematics/concepts/continuous-versus-differentiable",
-      title: "连续不是可导",
-    },
-    {
       url: "/universe-physics/knowledge-base/经典物理--fluid-mechanics-bernoulli",
       title: "流体力学与伯努利原理",
     },
@@ -100700,6 +100064,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/processes/ocean-surface-circulation",
       title: "表层洋流与风成环流",
+    },
+    {
+      url: "/earth-science/concepts/tidal-locking",
+      title: "潮汐锁定不是海岸潮差",
     },
     {
       url: "/universe-physics/knowledge-base/经典物理--rigid-body-rotation",
@@ -100972,10 +100340,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "多重宇宙假说",
     },
     {
-      url: "/life-science/knowledge-base/分子生物学--photosynthesis",
-      title: "光合作用：一台把阳光拆进糖里的分子机器",
-    },
-    {
       url: "/computer-science/concepts/encryption-basics",
       title: "加密基础",
     },
@@ -101058,10 +100422,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/原子物理--bohr-atom-model",
       title: "玻尔原子模型",
-    },
-    {
-      url: "/engineering/foundations/measurement-and-tolerance",
-      title: "测量与公差：精密的代价",
     },
     {
       url: "/mathematics/concepts/functional-analysis",

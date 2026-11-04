@@ -625,6 +625,16 @@ export const LINGUISTICS_NODES: GraphNode[] = [
     prerequisiteIds: ["linguistics:stylistics"],
   }),
   n({
+    slug: "mini-language-analysis-workshop",
+    label: "六张材料卡，分析一套虚构语言",
+    section: "words-sentences-meaning",
+    description: "通过自拟形式、情境与反例建立并修订形态、语序和意义假说。",
+    tags: ["分析练习", "形态", "句法", "语义"],
+    knowledgeLevel: 2,
+    evidenceMode: "formal",
+    prerequisiteIds: ["linguistics:words-and-sentences"],
+  }),
+  n({
     slug: "corpus-annotation-and-agreement",
     label: "语料标注与一致性",
     section: "methods-and-frontiers",
@@ -698,6 +708,10 @@ const e = (
 });
 
 export const LINGUISTICS_EDGES: GraphEdge[] = [
+  e("words-and-sentences", "mini-language-analysis-workshop", "从词句组合进入材料分析"),
+  e("morphology", "mini-language-analysis-workshop", "从范式对比进入材料分析", "cross-reference"),
+  e("syntax", "mini-language-analysis-workshop", "用前置材料检验角色解释", "cross-reference"),
+  e("semantics", "mini-language-analysis-workshop", "以情境检验量化假说", "cross-reference"),
   e("morphology", "wug-test-morphology-analysis", "从形态结构到新词推广"),
   e("first-language-acquisition", "wug-test-morphology-analysis", "用实验检验习得"),
   e("children-learn-language", "infant-categorical-perception", "从习得进入月龄辨别"),

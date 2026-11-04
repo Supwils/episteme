@@ -1,7 +1,7 @@
 {
   "/political-science/concepts/accountability": {
     "t": "政治问责",
-    "e": "伊拉克战争的关键理由被证伪后，布什与布莱尔几乎没有受到制度性追责；问责不只是惩罚，本篇区分水平与垂直问责，并检视选举能否真正问责。",
+    "e": "以一项虚构延期工程和努力—冲击模型拆解问责关系，区分交代、质询、评价与后果；再比较选举筛选、水平监督和社会曝光，说明为何处罚、公开与丑闻数都不能单独衡量问责。",
     "d": "political-science"
   },
   "/political-science/concepts/authority": {
@@ -91,7 +91,7 @@
   },
   "/political-science/concepts/legitimacy-is-not-legality": {
     "t": "正当性不是合法性",
-    "e": "韦伯把正当支配分成传统型、魅力型与法理型；合法性可以只指符合既定程序，正当性则是被统治者把服从当成应当，两件事可以分开发生。",
+    "e": "把法律有效、公众认可、实际服从与规范理由分开，以韦伯类型和一项虚构服务决定说明它们如何关联；再讨论何种证据能研究正当性，以及合法为何不能代替全部辩护。",
     "d": "political-science"
   },
   "/political-science/concepts/legitimacy": {
@@ -131,7 +131,7 @@
   },
   "/political-science/concepts/political-representation": {
     "t": "政治代表",
-    "e": "1774 年伯克告诉布里斯托尔选民，议员应运用自己的判断而非只听命令；代表不只是替人投票，皮特金与曼斯布里奇分别提出了代表类型。",
+    "e": "从授权、相似、象征与实际行动四层分析代表，以虚构委员会说明它们可以分离；再读伯克、曼斯布里奇、临界质量争论与代表性主张，讨论谁能进入、回应和挑战代表关系。",
     "d": "political-science"
   },
   "/political-science/concepts/political-violence": {
@@ -171,7 +171,7 @@
   },
   "/political-science/concepts/social-movements": {
     "t": "社会运动与集体行动",
-    "e": "1955 年罗莎·帕克斯拒绝让座，引发持续 381 天的蒙哥马利抵制运动；运动不是愤怒者自然聚集，本篇讲搭便车难题与从不满到街头的动员链条。",
+    "e": "从既有组织与触发事件出发，比较资源、机会和意义建构；用同平均不同分布的阈值算例解释动员差异，再读1954年原始信件，区分参与、持续与运动效果的证据。",
     "d": "political-science"
   },
   "/political-science/concepts/sovereignty": {
@@ -230,8 +230,13 @@
     "d": "political-science"
   },
   "/political-science/frontier/sortition-deliberative-democracy": {
-    "t": "抽签治国的复兴：公民大会与协商民主的制度化实验",
-    "e": "2018 年爱尔兰以 66.4% 的赞成票废除宪法第八修正案，议题先交给 99 名抽签公民组成的公民大会审议；抽签不是抓阄治国，正从一次性实验走向常设机构。",
+    "t": "公民大会：抽签、协商与制度回应",
+    "e": "沿招募、同意、分层、出席、讨论与建议回应追踪公民大会，以爱尔兰原报告和虚构招募算例区分构成、学习、授权与政策影响，说明随机程序为何不能独自保证民主质量。",
+    "d": "political-science"
+  },
+  "/political-science/institutions/ballot-to-seat-workshop": {
+    "t": "同一百张选票的制度工作坊",
+    "e": "固定五组选票，逐步复算相对多数、D’Hondt名单、补偿混合、并联与门槛；再切换排序资料检查循环多数，分清算票结果、行为反应、规范目标和改制效果。",
     "d": "political-science"
   },
   "/political-science/institutions/bureaucracy": {
@@ -276,7 +281,7 @@
   },
   "/political-science/institutions/electoral-systems": {
     "t": "选举制度：多数制与比例制",
-    "e": "2015 年英国大选，UKIP 得 12.6% 选票只赢 1 席，SNP 得约 4.7% 却赢 56 席；选票分布与选举制度决定结果，迪韦尔热定律连接制度与政党体系。",
+    "e": "以固定选票复算相对多数、名单分配与补偿/并联混合，补比例性指数和策略协调条件；区分规则计算、真实改制效果与规范目标，纠正把稳定性、温和化和数学限制写成制度必然后果的误读。",
     "d": "political-science"
   },
   "/political-science/institutions/executive-power": {
@@ -376,7 +381,7 @@
   },
   "/political-science/international-relations/alliance-is-a-treaty": {
     "t": "同盟是一种安全承诺",
-    "e": "同盟以安全支持承诺为核心；沃尔特1987年的定义包括正式与非正式安排，不能把条约当作唯一门槛。实力平衡与威胁平衡提出不同解释，北约提供正式条约的实例。",
+    "e": "从关系、承诺、制度与行动四层阅读同盟，以北大西洋公约和虚构承诺拆解触发范围；比较威胁解释、可信承诺与选择偏差，避免用一次派兵或和平直接判断同盟效果。",
     "d": "political-science"
   },
   "/political-science/international-relations/alliances-and-nato": {
@@ -651,7 +656,7 @@
   },
   "/political-science/methods/case-study-is-not-an-anecdote": {
     "t": "个案研究不是轶事",
-    "e": "乔治与贝内特 2005 年的《社会科学中的个案研究与理论发展》把个案写成对理论的检验；过程追踪核对机制留下的痕迹，一个个案可以削弱永远必要的说法，却不能独自估计频率。",
+    "e": "以一项虚构补助执行为线索，说明个案边界、竞争解释、过程证据与必要条件反例；区分个案数量和观察数量，再讨论个案内部统计、选择偏差与机制推广的条件。",
     "d": "political-science"
   },
   "/political-science/methods/comparative-method": {
@@ -791,7 +796,7 @@
   },
   "/political-science/thinkers/james-madison": {
     "t": "詹姆斯·麦迪逊",
-    "e": "1787 年费城会议上，麦迪逊准备的弗吉尼亚方案成为美国宪法最重要的思想来源；他不是简单的民主拥护者，核心关切是派系与制度设计，后来转向民主共和党。",
+    "e": "合读第十与第五十一篇，拆出派系、代议、规模与机构激励的机制；再看权利法案、宗教课税、奴隶制与州权争论，区分原典主张、制度实际效果和今天的规范评价。",
     "d": "political-science"
   },
   "/political-science/thinkers/jean-bodin": {

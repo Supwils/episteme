@@ -16,7 +16,7 @@
   },
   "/religion/comparative-religion/gods-and-the-one": {
     "t": "多神与一神",
-    "e": "阿肯那顿把阿吞推上祭仪中心，常被称作“第一次一神教”。可数量上的“一”与“只许拜这一个”是两回事，从万物有灵到一神的进化阶梯也装不下印度与中国的材料。",
+    "e": "从阿吞颂歌、圣经诫命、波斯铭文与《薄伽梵歌》，分清神的存在、崇拜规范、最高原理和日常实践，理解一神与多神为何不能排成进化阶梯。",
     "d": "religion"
   },
   "/religion/comparative-religion/mysticism-across-traditions": {
@@ -31,7 +31,7 @@
   },
   "/religion/comparative-religion/three-teachings-are-not-one": {
     "t": "三教不是一个宗教",
-    "e": "儒、释、道在汉语里可以被并称，并称是一种分类和行政语言。学官、僧籍和道官不是同一套制度。林兆恩的三一教是十六世纪莆田的一个运动，不是中国宗教的默认形态。",
+    "e": "从《牟子理惑论》、会昌诏令与林兆恩的三一教，区分三教并称、思想会通、实践结合和组织整合，看见交流与边界怎样同时存在。",
     "d": "religion"
   },
   "/religion/frontier/christian-nationalism-measurement": {
@@ -46,7 +46,7 @@
   },
   "/religion/frontier/cognitive-science-religion-replication": {
     "t": "宗教认知科学还剩多少可重复的结论",
-    "e": "2012 年《科学》上“分析性思维降低宗教信念”的启动实验，在 2017 年 941 人的预注册多地点重复里几乎测不到效应。宗教认知科学的许多机制正在被重新检验。",
+    "e": "从《思想者》直接重复、十三地相关研究到已撤稿的历史数据库论文，分清具体任务、效应精度、机制和推广范围，理解宗教认知科学如何检验与修正结论。",
     "d": "religion"
   },
   "/religion/frontier/digital-religion-ai-authority": {
@@ -56,7 +56,7 @@
   },
   "/religion/frontier/global-religious-demography-switching": {
     "t": "全球宗教人口：生育率还是改宗",
-    "e": "皮尤 2025 年核算 2010–2020 年的实际变化：穆斯林十年增加约 3.47 亿，基督徒约占世界人口 28.8%。版图的变动来自生育与年龄结构，还是来自改宗？",
+    "e": "对照皮尤2025年回溯研究，用人数与份额、人口收支和年龄结构算例，读懂自然增长、归属改换、迁移及估计修订怎样共同改变宗教版图。",
     "d": "religion"
   },
   "/religion/frontier/nones-plateau-after-rls": {
@@ -101,12 +101,12 @@
   },
   "/religion/religion-foundations/religious-experience": {
     "t": "宗教经验",
-    "e": "1901–1902 年威廉·詹姆斯的吉福德讲座，把个人皈依与出神叙述做成宗教研究的入口，也把新教阅读文化的偏见写进了学科。能核对的是报告、分类与测量。",
+    "e": "从詹姆斯四特征、德兰的辨别文字和祈祷成像研究，区分感受、解释、报告与证成，理解文化、身体和共同体如何参与宗教经验。",
     "d": "religion"
   },
   "/religion/religion-foundations/ritual-and-practice": {
     "t": "仪式与实践",
-    "e": "范热内普 1909 年把成年、丧葬与入会写成分离、阈限、聚合三段。仪式不是信念的空壳，常常正是被传承下来的那一层；本条描述序列，不教人举行仪式。",
+    "e": "从鞠躬、祭礼与1963年礼仪文件，解释仪式怎样连接态度、身体、物件和角色；辨清身份转换、共融、仪式化与不同效力的研究问题。",
     "d": "religion"
   },
   "/religion/religion-foundations/sacred-and-profane": {
@@ -116,7 +116,7 @@
   },
   "/religion/religion-foundations/what-is-religion": {
     "t": "什么是宗教",
-    "e": "1893 年世界宗教议会让“哪些传统算宗教”第一次可以列表。若以“相信一位上帝”为标准，佛教部派、儒家礼仪和许多地方崇拜都会被排除，定义之争由此而来。",
+    "e": "从归属、祭祖与共同体的边界问题，读懂泰勒、涂尔干和现代定义争论，区分行动者分类、学术比较与行政用途，说明定义怎样帮助而非替代解释。",
     "d": "religion"
   },
   "/religion/religious-history/axial-age-religions": {
@@ -171,12 +171,17 @@
   },
   "/religion/secularization/secularization-debate": {
     "t": "世俗化之争",
-    "e": "彼得·伯格 1968 年预言宗教终将只剩小教派，1999 年主编《世界的去世俗化》承认看错。世俗化可能指制度分化、信仰下降、退出公共生活或信仰变成选项，须分开记账。",
+    "e": "拆开制度分化、归属下降与宗教私人化，结合卡萨诺瓦、伯格、泰勒和有明确口径的调查，理解宗教为何能在现代社会中减少、持续与重组。",
     "d": "religion"
   },
   "/religion/texts-and-canons/apocrypha-and-canon-contests": {
     "t": "伪经与正典之争",
     "e": "1945 年纳格·哈马迪附近出土十三部科普特语抄本，其中有《多马福音》。“伪经”是正典争夺落败后的事后判决；亚塔那修 367 年的书单也只是一位地方主教的清单。",
+    "d": "religion"
+  },
+  "/religion/texts-and-canons/ashoka-edict-reading-workshop": {
+    "t": "读阿育王石诏：尊重别派怎样成为治理语言",
+    "e": "以第十二号大石诏为中心，对读面向佛教僧团的两类铭文，逐步辨认发言者、词义、论证与执行安排，理解尊重他派的要求和帝国权威怎样同时出现。",
     "d": "religion"
   },
   "/religion/texts-and-canons/commentary-and-interpretation": {
@@ -191,12 +196,12 @@
   },
   "/religion/texts-and-canons/scripture-and-canon": {
     "t": "经典与正典",
-    "e": "公元 367 年，阿塔那修在第三十九封《节日书信》中列出二十七卷新约。正典首先是一份被权威使用的书单；希伯来圣经、三藏、经学与古兰经的定型时间与裁决者各不相同。",
+    "e": "从阿塔那修书信、特伦托法令、古兰经读法与佛教藏经，分清书目、版本、使用和解释权，理解正典怎样形成且持续被阅读。",
     "d": "religion"
   },
   "/religion/texts-and-canons/translation-of-sacred-texts": {
     "t": "圣典翻译",
-    "e": "约公元 401 年鸠摩罗什入长安译场，口授、改译、当众勘定，要的是读得顺的汉语。圣典翻译也是赞助人、译场、差会和印刷厂的历史，译本常获得自己的礼拜权威。",
+    "e": "从道安与僧叡的译场记录、哲罗姆序言到《和合本》，理解底本、词义、读者和用途怎样共同约束翻译，并学习具体对读两个译本。",
     "d": "religion"
   }
 }

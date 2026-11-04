@@ -1,7 +1,7 @@
 {
   "/mathematics/concepts/absolute-versus-conditional": {
     "t": "绝对收敛不是条件收敛",
-    "e": "绝对收敛指绝对值级数仍收敛，它蕴含原级数收敛，反过来并不成立。条件收敛的和依赖排列，对任意实数乃至正负无穷都存在收敛到它的重排，只有绝对收敛与顺序无关。",
+    "e": "绝对收敛指绝对值级数仍收敛，它蕴含原级数收敛，反过来并不成立。条件收敛实级数可重排成任意给定的实数和，也可重排成发散。绝对收敛保证重排后仍收敛到原和。",
     "d": "mathematics"
   },
   "/mathematics/concepts/algebraic-geometry": {
@@ -76,7 +76,7 @@
   },
   "/mathematics/concepts/continuous-versus-differentiable": {
     "t": "连续不是可导",
-    "e": "可导必定连续，连续却不必可导。魏尔斯特拉斯在1872年用一致收敛的三角级数得到处处连续的函数，每一点的差商却发散。贝尔纲意义下，大多数连续函数处处不可导。",
+    "e": "可导要求差商趋向有限极限，因此蕴含连续；连续只控制函数值。尖角、无穷斜率与振荡都能使导数不存在，一致逼近也不自动保住导数。",
     "d": "mathematics"
   },
   "/mathematics/concepts/continuous-versus-uniform": {
@@ -96,7 +96,7 @@
   },
   "/mathematics/concepts/dense-versus-uncountable": {
     "t": "稠密不是不可数",
-    "e": "有理数在任意两个实数之间都会出现，却仍与自然数一样多。实数不可数。代数数可数，可数个可数集的并仍可数。连续统假设在来源页里不是已经证出的等式。",
+    "e": "有理数在任意两个实数之间都会出现，却仍与自然数一样多。实数不可数。代数数可数，可数个可数集的并仍可数。稠密、基数和测度分别描述位置、数量与长度，彼此不能替代。",
     "d": "mathematics"
   },
   "/mathematics/concepts/derivative": {
@@ -191,7 +191,7 @@
   },
   "/mathematics/concepts/homeomorphism-versus-homotopy": {
     "t": "同胚不是同伦等价",
-    "e": "同胚是空间之间的等价，同伦是映射之间的等价，同伦等价更弱。来源写明 R^n 与单点同伦等价但不同胚。同胚不蕴含微分同胚。",
+    "e": "同胚是空间之间的等价，同伦是映射之间的等价，同伦等价更弱。正维欧氏空间与单点同伦等价却不同胚。同胚不蕴含微分同胚。",
     "d": "mathematics"
   },
   "/mathematics/concepts/homology-cohomology": {
@@ -201,7 +201,7 @@
   },
   "/mathematics/concepts/independent-versus-uncorrelated": {
     "t": "独立不是不相关",
-    "e": "独立是两事件之交的概率等于各自概率相乘，不相关只是相关系数为零。概率总览写明前者蕴含后者，反过来除正态分布外不成立，并把辛普森悖论称作例子。",
+    "e": "独立要求联合概率对所有可测事件分解，不相关只要求协方差为零。二阶矩存在时独立推出不相关；反向一般失败，联合正态是重要的特殊情形。",
     "d": "mathematics"
   },
   "/mathematics/concepts/information-geometry": {
@@ -271,7 +271,7 @@
   },
   "/mathematics/concepts/necessary-versus-sufficient": {
     "t": "充分条件不是必要条件",
-    "e": "充分条件能推出结论，必要条件是结论成立时必须已成立。费马同余式只能证伪合数，挂谷证明只验收猜想链最弱的一环，图灵测试对智能两个方向都不成立。",
+    "e": "充分条件足以推出结论，必要条件是结论成立时不能缺少的要求。逆否命题与原命题等价，逆命题却未必成立。素性检验、极值和等价变形展示不同方向的保证。",
     "d": "mathematics"
   },
   "/mathematics/concepts/network-science": {
@@ -359,6 +359,11 @@
     "e": "信号处理把随时间起伏的曲线拆成不同频率的分量，于是时域中的卷积变成按频率相乘。带限信号在采样够密时可以无损重建；比这更密并不多出信息，采稀了则让高频伪装成低频。",
     "d": "mathematics"
   },
+  "/mathematics/concepts/small-residual-large-error": {
+    "t": "小残差为何仍可能大误差",
+    "e": "用一个可手算的二元方程组区分残差、前向误差与后向误差：两条几乎平行的观测可以被同时拟合得很好，却仍无法稳定分辨两个未知量。",
+    "d": "mathematics"
+  },
   "/mathematics/concepts/spectral-graph-theory": {
     "t": "谱图理论",
     "e": "谱图理论用邻接关系生成的矩阵特征值，判断图分成几块、好不好切、扩散快还是慢。这串数是强的不变量，却不是身份证：谱可以完全相同，图却并不是同一张。",
@@ -396,7 +401,7 @@
   },
   "/mathematics/concepts/weak-versus-norm-convergence": {
     "t": "弱收敛不是范数收敛",
-    "e": "弱收敛要求每个连续线性泛函都把序列收成数，页上写明它比范数收敛弱。ε-N 先点名极限，柯西只看项与项，三者量词不同，页内没有另给等价定理。",
+    "e": "弱收敛要求每个固定的连续线性观测收敛，范数收敛要求整体距离趋零。标准基展示二者的差别；希尔伯特空间中弱收敛加范数趋向极限范数，可以升级为强收敛。",
     "d": "mathematics"
   },
   "/mathematics/dialogues/bourbaki-poincare": {

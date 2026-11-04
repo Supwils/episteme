@@ -6,7 +6,7 @@ period: 18世纪 — 至今
 era: classical
 tags: [流体力学, 伯努利原理, 黏性, 湍流, 纳维-斯托克斯方程, 连续性方程, 升力, 雷诺数]
 status: published
-updated: 2026-10-30
+updated: 2026-11-04
 ---
 
 # 流体力学与伯努利原理
@@ -62,6 +62,35 @@ $$\rho\left(\frac{\partial \mathbf{v}}{\partial t} + (\mathbf{v}\cdot\nabla)\mat
 左端是单位体积的质量乘以物质加速度，右端依次是压力梯度、黏性项与重力体积力。还须满足 $\nabla\cdot\mathbf v=0$。高雷诺数说明惯性在所选整体尺度上较强，却不意味着壁面附近的黏性可以忽略，更不是自动进入湍流的充分条件。
 
 连续性约束与动量方程共同确定不可压缩流；压强的一个作用是使速度满足散度约束。数值离散和边界条件不一致会产生非物理的散度或质量收支误差。可压缩流通常还需要能量方程与状态方程。风洞相似律也不只匹配雷诺数：马赫数、边界条件、粗糙度和自由流扰动等是否重要，要由具体问题判断。
+
+## 算例：缩窄的管道如何联合使用两条方程
+
+构造一个定常、不可压、无黏的水平流动模型，假定所比较截面的速度近似均匀，无泵和涡轮。取密度 1000 kg/m³，截面积 A₁=2 cm²、A₂=1 cm²，第一截面速度为 1 m/s。先用连续性得到：
+
+$$
+A_1v_1=A_2v_2,\qquad v_2=2\ \mathrm{m/s}.
+$$
+
+再用同一流线的伯努利关系：
+
+$$
+p_1-p_2=\tfrac12\rho(v_2^2-v_1^2)=1500\ \mathrm{Pa}.
+$$
+
+连续性决定速度比，动量方程在相应近似下的积分关系决定压力差。没有质量流量或其他足够的边界条件，仅凭“管子变细”不能算出绝对速度，也不能算出两处的绝对压力。[13]
+
+若第二截面比第一截面高 0.20 m，同样的流速要求压力差再增加约 1960 Pa；若第二截面低足够多，速度更快的地方甚至可能压力也更高。因此“越快越低压”不是跨越不同高度、不同流线或不同机械输入的通用定律。
+
+真实管道还会损失机械能。以单位体积的损失量 Δp损 表示，并继续采用截面速度均匀的简化，有：
+
+$$
+p_1+\tfrac12\rho v_1^2+\rho gh_1
+=p_2+\tfrac12\rho v_2^2+\rho gh_2+\Delta p_{损}.
+$$
+
+在给定上述水平流量时，若损失为 200 Pa，就需 1700 Pa 压差，而不是 1500 Pa。若压差由外界固定，正确问题则是重新求可维持的流量；不能既固定所有速度，又拒绝补上额外驱动。
+
+若截面速度分布显著不均匀，能量通量还需动能修正系数，不能总把平均速度平方当作真实动能通量。接近汽化压力、出现空化或明显可压缩性时，原模型也需要改变。由简单算例走向工程计算，是逐项检查近似，而不是往理想式里增加没有依据的小数位。
 
 ## 湍流统计与三维光滑性：两个相关却不同的问题
 
@@ -131,3 +160,4 @@ $$\rho\left(\frac{\partial \mathbf{v}}{\partial t} + (\mathbf{v}\cdot\nabla)\mat
 10. Feynman, R. P. et al. [The Relation of Physics to Other Sciences，§3–7](https://www.feynmanlectures.caltech.edu/I_03.html). The Feynman Lectures on Physics, Vol. I.
 11. Bissell, M. M. et al. [4D Flow cardiovascular magnetic resonance consensus statement: 2023 update](https://doi.org/10.1186/s12968-023-00942-z). Journal of Cardiovascular Magnetic Resonance 25, 40, 2023.
 12. Nam, D. et al. [Partial carotid ligation is a model of acutely induced disturbed flow, leading to rapid endothelial dysfunction and atherosclerosis](https://doi.org/10.1152/ajpheart.00510.2009). American Journal of Physiology–Heart and Circulatory Physiology 297, H1535–H1543, 2009.（动物实验，不能直接等同于患者因果预测）
+13. Feynman, R. P. et al. [The Flow of Dry Water, Vol. II, Chapter 40](https://www.feynmanlectures.caltech.edu/II_40.html)。连续性、压力与理想流动；本文截面和速度为教学构造。

@@ -925,4 +925,10 @@ export const COSMOLOGY_KB_DATA = [
     titleEn: "51 Pegasi b: A 1995 Semiamplitude, Not a True Mass",
     category: "系外行星",
   },
+  {
+    slug: "系外行星--transit-impostor-diagnosis",
+    title: "假行星排查：一条光变曲线的三种解释",
+    titleEn: "Transit Impostor Diagnosis: Testing Competing Explanations",
+    category: "系外行星",
+  },
 ];

@@ -5,7 +5,7 @@ title: 量子退相干
 period: 1970年 — 至今
 era: modern
 tags: [量子力学, 退相干, 量子-经典边界, 环境相互作用, 密度矩阵, 指针态, 量子计算]
-updated: 2026-10-30
+updated: 2026-11-04
 ---
 
 # 量子退相干
@@ -68,6 +68,29 @@ $$\tau_{dec} \approx \tau_{relax} \left(\frac{\lambda_{th}}{\Delta x}\right)^2$$
 **指针态与 einselection**：环境耦合对某些态的辨别与扰动较小，使它们或其窄波包近似保持稳定。稳定基底由相互作用和系统自身动力学共同决定：位置耦合、能量弛豫等机制不必选出相同的态。理想位置本征态不可归一化，不能直接等同于实验中的有限局域波包；两个指针态的叠加仍可能因环境记录而退相干。[1]
 
 ---
+
+## 可计算的区别：失相不一定伴随能量流失
+
+令一个二能级系统初始为 $|+\rangle$，选择能量本征基 $|0\rangle,|1\rangle$。在已去除已知自由进动的参考描述中，构造纯失相模型：
+
+$$
+\rho(t)=\frac12\begin{pmatrix}1&e^{-\gamma t}\\e^{-\gamma t}&1\end{pmatrix},
+\qquad\gamma\ge0.
+$$
+
+两种能量结果的概率始终各为一半，因此系统平均能量不变；但非对角元衰减，说明相干在这个基底中减弱。测量能量占据看不出变化，测量相位敏感的 $X=|0\rangle\langle1|+|1\rangle\langle0|$，却得到 $\langle X\rangle=e^{-\gamma t}$。这给出区分实验：只记录布居不足以证明相干保持。[7]
+
+在这个模型中，以自然对数计算的局域 von Neumann 熵由零上升并趋近 ln2，因为矩阵本征值为 $(1\pm e^{-\gamma t})/2$。若这份约化演化来自系统与环境的整体幺正过程，整体熵仍可保持不变；局域熵增长来自相关与信息可访问性的改变。不能仅凭这一个熵增加，就断言系统吸收了某个固定热量。
+
+真实二能级器件还可能发生能量弛豫。在适用的弱耦合、Markov、独立弛豫与纯失相等常见近似下，衰减率有：
+
+$$
+\frac1{T_2}=\frac1{2T_1}+\frac1{T_\phi}.
+$$
+
+这里 $T_\phi$ 表示纯失相贡献；无额外纯失相时，该模型给出 $T_2=2T_1$。这不是任意噪声、任意回波序列或任意多能级拟合都要满足的一条无条件恒等式。对非指数衰减，也不能只用一个常数覆盖整个时间过程。
+
+相位漂移还可以是可部分重聚焦的：例如静态频率分散使重复测量的相位平均衰减，适当回波可逆转部分分散，却未必逆转真正的能量弛豫。比较 Ramsey 与回波实验，有助于识别噪声的时间结构。由此也能看出“退相干时间”必须连同观测量、序列与噪声模型报告，不能只作为器件永久不变的标签。
 
 ## 退相干之后，为什么仍然得不到唯一结果？
 
@@ -138,3 +161,4 @@ $$\tau_{dec} \approx \tau_{relax} \left(\frac{\lambda_{th}}{\Delta x}\right)^2$$
 4. Cao et al. (2020). [Quantum biology revisited](https://pmc.ncbi.nlm.nih.gov/articles/PMC7124948/). Science Advances 6, eaaz4888.
 5. Google Quantum AI (2024 在线 / 2025 卷期). [Quantum error correction below the surface code threshold](https://doi.org/10.1038/s41586-024-08449-y). Nature 638, 920–926.
 6. Whittle et al. (2021). [Approaching the motional ground state of a 10-kg object](https://arxiv.org/abs/2102.12665). Science 372, 1333–1336.
+7. Preskill, J. [Quantum Information, Chapter 3: Foundations II—Measurement and Evolution](https://www.preskill.caltech.edu/ph219/chap3_15.pdf), 2018 更新版。量子信道与开放系统；指数模型为本文解释性构造。

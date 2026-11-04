@@ -6,7 +6,7 @@
   },
   "/computer-science/algorithms/amortized-versus-average": {
     "t": "摊还不是平均情况",
-    "e": "摊还看的是一串操作的总账。它不是单次上界，也不是对一个分布取期望。塔扬那一页既写摊还是平均保证、不是最坏，也写对任意序列成立、没有概率假设。两句都保留，不合成新的复杂度。",
+    "e": "从倍增数组和二进制进位推导序列总成本，分清单次最坏、确定性摊还与概率期望，并检查初始化、缩容和延迟条件。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/approximate-nearest-neighbor-search": {
@@ -366,7 +366,7 @@
   },
   "/computer-science/concepts/consistency-vocabulary": {
     "t": "事务一致性不是副本一致性",
-    "e": "事务一致性是约束在事务前后仍成立。它不是副本上的单一历史。ACID 的 C、CAP 的 C、线性一致、可串行化和严格串行化各管一种合同，不能互相翻译。",
+    "e": "用业务不变量与读写历史区分ACID一致性、线性一致、可串行化、严格串行化与最终收敛，并把保证落实到具体接口。",
     "d": "computer-science"
   },
   "/computer-science/concepts/containers-and-orchestration": {
@@ -406,7 +406,7 @@
   },
   "/computer-science/concepts/deadlock-conditions": {
     "t": "死锁不是饥饿，也不是活锁",
-    "e": "死锁是线程互相持有对方正在等待的锁因而一起停住，它不是没有这种互相等待时仍然永远吃不上的饥饿，也不是无锁重试长期做不成的活锁。",
+    "e": "沿执行交错和资源依赖区分死锁、饥饿与活锁，解释统一取锁顺序的证明、等待环的模型边界，以及无锁进展保证。",
     "d": "computer-science"
   },
   "/computer-science/concepts/deep-learning-architectures": {
@@ -416,12 +416,17 @@
   },
   "/computer-science/concepts/delivery-semantics": {
     "t": "传递语义不是业务上的恰好一次",
-    "e": "传递语义只规定一次交接在失败后会丢失、重复，还是被去重。它不是业务上钱只动一次。至少一次、至多一次、恰好一次、幂等键和端到端边界各管一段。",
+    "e": "区分传输、处理尝试和业务效果，沿崩溃窗口解释消费进度、幂等身份、事务发件箱与Kafka事务能够覆盖的范围。",
     "d": "computer-science"
   },
   "/computer-science/concepts/design-patterns": {
     "t": "设计模式",
     "e": "设计模式的概念借自建筑学家亚历山大1977年的《建筑模式语言》，后来被引入软件；本文提醒模式不是万能套路，介绍三类模式和常见反模式。",
+    "d": "computer-science"
+  },
+  "/computer-science/concepts/distributed-history-counterexample-workshop": {
+    "t": "执行历史工作坊：把三句系统承诺放上时间线",
+    "e": "沿三份虚构执行案卷，检查多数派读写、稳定快照和幂等键能否支持完整系统承诺；逐步构造反例，再改变一个条件检验修补。",
     "d": "computer-science"
   },
   "/computer-science/concepts/distributed-systems": {
@@ -456,7 +461,7 @@
   },
   "/computer-science/concepts/false-sharing": {
     "t": "伪共享不是数据竞争",
-    "e": "伪共享是不同变量落在同一条缓存行上，写入让对方的行失效。它不是数据竞争。数据竞争要无同步地访问同一内存且至少有一个写。乒乓、数量级下跌和引用计数打脏各是来源里的原句。",
+    "e": "从实际地址与缓存行布局解释写写、写读伪共享，分清数据竞争和真正共享，并核算填充对空间、缓存与测量的影响。",
     "d": "computer-science"
   },
   "/computer-science/concepts/file-systems": {
@@ -511,7 +516,7 @@
   },
   "/computer-science/concepts/isolation-anomalies": {
     "t": "隔离异常不是同一个旋钮",
-    "e": "脏读、不可重复读、幻读和写偏斜挡住的不是同一种交错。快照隔离看的是一份旧切面，可串行化快照隔离还要再查读写依赖会不会成环。",
+    "e": "逐步追踪脏读、不可重复读、幻读、丢失更新和写偏斜，结合PostgreSQL 18说明快照、依赖检测与整笔重试的边界。",
     "d": "computer-science"
   },
   "/computer-science/concepts/load-balancing": {
@@ -591,7 +596,7 @@
   },
   "/computer-science/concepts/priority-inversion": {
     "t": "优先级反转不是死锁",
-    "e": "优先级反转是低优先级持着锁却被中优先级抢占，致使高优先级干等，它不是两把锁互相等待才出现的死锁。",
+    "e": "用三任务时间线计算间接阻塞，区分优先级继承、天花板协议与期限保证，并沿探路者负责人复盘还原真实依赖。",
     "d": "computer-science"
   },
   "/computer-science/concepts/privacy-engineering": {
@@ -606,7 +611,7 @@
   },
   "/computer-science/concepts/quorum-intersection": {
     "t": "法定人数相交不是线性一致",
-    "e": "写确认数与读确认数来自同一组固定副本且之和大于副本数，只保证两次访问的集合相交。相交不是线性一致。松散仲裁和只读本地内存都会把最新值读丢。",
+    "e": "从交集下界、版本选择与未完成写出发，解释读写回、成员变化和领导者确认为什么不能被多数派数字代替。",
     "d": "computer-science"
   },
   "/computer-science/concepts/raii-versus-collection": {
@@ -646,7 +651,7 @@
   },
   "/computer-science/concepts/semaphore-versus-mutex": {
     "t": "信号量不是互斥锁",
-    "e": "信号量是带申请与释放两个原子操作的计数器，计数上限为1时才退化成互斥锁，大于1时限制同时进入的人数，不能焊进1965年那一页互斥。",
+    "e": "从许可守恒、所有权和事件通知区分信号量与互斥锁，解释初值为何不是业务上限，以及异常、排队和资源池中的责任。",
     "d": "computer-science"
   },
   "/computer-science/concepts/sharding-versus-replication": {
@@ -686,7 +691,7 @@
   },
   "/computer-science/concepts/two-phase-locking": {
     "t": "两阶段锁不是两阶段提交",
-    "e": "两阶段锁在来源里是与串行执行并列的并发控制名字，没有给出加锁步骤。两阶段提交是另一份合同，协调者先收集已准备，再宣布提交或中止。",
+    "e": "用锁点证明、死锁交错和准备状态区分两阶段锁与两阶段提交，说明严格锁范围、全体准备和协调故障之间的关系。",
     "d": "computer-science"
   },
   "/computer-science/concepts/type-systems": {
@@ -711,7 +716,7 @@
   },
   "/computer-science/concepts/virtual-address-translation": {
     "t": "虚拟地址翻译不是交换空间",
-    "e": "虚拟地址翻译是页表把虚拟地址换成物理地址，它不是把页写进磁盘上的交换空间，工作集与抖动要分别按两页的原句来记。",
+    "e": "逐步计算虚拟页到物理页框的映射，分清TLB未命中、缺页与交换调入，解释分级页表、工作集和大页的收益与代价。",
     "d": "computer-science"
   },
   "/computer-science/concepts/virtualization": {
@@ -731,7 +736,7 @@
   },
   "/computer-science/concepts/write-ahead-log": {
     "t": "预写日志不是把数据页写两遍",
-    "e": "预写日志先把修改记到稳定存储，提交只等这条记录落稳，数据页可以仍留在内存。它不是把同一页再写一遍，也不是写时复制，重做和撤销要等崩溃之后才分开做。",
+    "e": "沿日志与数据页的持久顺序解释提交、崩溃、ARIES恢复和检查点，区分SQLite页面帧、同步策略与客户端未知结果。",
     "d": "computer-science"
   },
   "/computer-science/frontier/ai-for-science": {

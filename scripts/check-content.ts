@@ -697,7 +697,8 @@ function checkProseHygiene(): { errors: number; warnings: number } {
 
     // 2) "。 " (period + space mid-line) is the sentence-cramming artifact that
     //    hurts readability (see economics early batch). Flag dense cases.
-    const runOns = body.match(/。[ 　]+(?=\S)/g);
+    // Table-cell padding after a full stop is a delimiter, not another sentence.
+    const runOns = body.match(/。[ 　]+(?=[^\s|])/g);
     if (runOns && runOns.length >= 3) {
       console.log(
         `  \x1b[33mWARN\x1b[0m ${rel}: ${runOns.length} run-on sentences crammed on one line (split for readability)`

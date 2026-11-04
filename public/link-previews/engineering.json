@@ -10,8 +10,8 @@
     "d": "engineering"
   },
   "/engineering/civil/redundancy-is-an-alternate-path": {
-    "t": "冗余是另一条传力路径",
-    "e": "冗余指一个构件失效后，载荷还有另一条路径可走。1968年伦敦罗南角的墙板被推出后，上面楼层顺着一角坍塌，后来被称为不成比例的倒塌。",
+    "t": "冗余：另一条路存在，还必须接得住载荷",
+    "e": "两根并联弹簧在完整时均合格，局部退出后仍可能静态超载、变形超限或出现动态峰值。用手算模型解释路径、容量、延性、共享节点与恢复功能的区别。",
     "d": "engineering"
   },
   "/engineering/civil/resilient-infrastructure": {
@@ -35,8 +35,8 @@
     "d": "engineering"
   },
   "/engineering/energy/energy-storage": {
-    "t": "储能：电池、抽蓄与氢",
-    "e": "储能从来不是把电装进桶里，而是转换成势能、化学能或热能再转回来，每次转换都有往返效率损失；功率与容量是两个独立维度，比值是时长。",
+    "t": "储能：功率、能量与往返效率怎样一起算",
+    "e": "用完整充放账本和状态方程分清内部容量、可用输出、功率与时长，再检查多日缺口、辅助能耗、补燃边界、周转成本和退化，避免用一个牌铭数字替代系统服务。",
     "d": "engineering"
   },
   "/engineering/energy/geothermal-and-tidal": {
@@ -70,8 +70,8 @@
     "d": "engineering"
   },
   "/engineering/foundations/control-and-feedback": {
-    "t": "控制与反馈：从恒温器到自动驾驶仪",
-    "e": "控制工程的反馈是把输出量测回来与目标比较、用差值驱动调节；灵敏度与稳定性是一对天敌，增益太大会超调、振荡乃至发散。",
+    "t": "控制与反馈：从误差到稳定，再到性能取舍",
+    "e": "从PI闭环方程算出响应，再用灵敏度函数分开扰动与测量噪声。极点、零点、限幅、滤波、时间尺度和人的接管职责，共同决定控制是否满足任务。",
     "d": "engineering"
   },
   "/engineering/foundations/electricity-and-motors": {
@@ -80,13 +80,13 @@
     "d": "engineering"
   },
   "/engineering/foundations/experimental-design-and-uncertainty": {
-    "t": "实验设计与测量不确定度：怎样知道一次试验能说明什么",
-    "e": "多测几次取平均压不掉系统偏差；本篇从费希尔在罗森斯特的随机化与区组，到 GUM 对测量不确定度的定义，再到哈勃主镜“精确地测错”。",
+    "t": "实验设计与不确定度：多测几次，究竟多了哪种证据",
+    "e": "从实验单位、配对区组与四点析因表出发，分清处理重复、技术重复、交互与饱和拟合。再计算相关输入和共享校准项怎样进入不确定度，解释独立核对的作用。",
     "d": "engineering"
   },
   "/engineering/foundations/factor-of-safety-is-a-margin": {
-    "t": "安全系数是一项裕度",
-    "e": "安全系数常写成规定失效模式下的抗力与需求之比，也可作为规范规定的载荷乘数；两种用法须说明定义。它是对材料、载荷和施工不确定的政策，没有全世界共用的正确值。",
+    "t": "安全系数：比值、失效模式与概率不能混在一起",
+    "e": "由一根杆的屈服、屈曲和裕度定义开始，计算同样平均比值为何对应不同尾部概率，再解释分项系数、载荷组合与模型边界。所有参数均为教学假设。",
     "d": "engineering"
   },
   "/engineering/foundations/fatigue-and-fracture": {
@@ -95,13 +95,18 @@
     "d": "engineering"
   },
   "/engineering/foundations/materials-strength": {
-    "t": "材料强度：钢、混凝土与复合材料",
-    "e": "强度不是一个数，而是一张条件表；硬度、强度与韧性是三样东西，最危险的是强而脆。1943 年 T2 油轮斯克内克塔迪号在平静码头上断成两截。",
+    "t": "材料强度：承载、变形与裂纹要分开判断",
+    "e": "一根杆把强度和刚度分开，一条裂纹把应力与临界尺寸接上，再用理想混合模型解释方向性。材料、几何、缺陷、温度与时间共同定义可用的性能条件。",
     "d": "engineering"
   },
   "/engineering/foundations/measurement-and-tolerance": {
-    "t": "测量与公差：精密的代价",
-    "e": "测量不只是读数，背后是校准、溯源与温度控制；公差公开承认加工不可能绝对精确并规定功能仍成立的范围，精度成本则随公差收紧急剧上升。",
+    "t": "测量与公差：读数在带内，为什么仍不能直接放行",
+    "e": "公差、测量不确定度和接收规则是三个层次。用温度修正、预算合成、边界判定与孔轴间隙例题，说明显示位数、重复测量与统计公差各能支持什么。",
+    "d": "engineering"
+  },
+  "/engineering/foundations/pump-acceptance-forensics": {
+    "t": "泵的验收台：少用电15%，为什么还不能宣布更高效",
+    "e": "一张虚构验收表里，电功率下降15%，流量和压差却一起下降。沿单位、扬程、效率边界、测量不确定度与运行曲线逐步排查，区分少做功、真改进和证据不足。",
     "d": "engineering"
   },
   "/engineering/foundations/simple-machines": {
@@ -205,8 +210,8 @@
     "d": "engineering"
   },
   "/engineering/frontiers/common-mode-failure": {
-    "t": "共因失效",
-    "e": "共因失效指多个部件因共享原因与耦合机制，在相关时间范围内失效或退化。按独立失效计算会高估安全性。1979年三哩岛说明的是系统耦合，不是这个词的唯一定义。",
+    "t": "共因失效：为什么两份备用不能直接平方",
+    "e": "用条件概率算清共享事件、独立故障和单台边际概率，比较二台、三台与投票逻辑，再说明共享环境、多样化与稀有事件数据为何改变冗余收益。",
     "d": "engineering"
   },
   "/engineering/frontiers/dilution-is-the-solution": {
@@ -365,8 +370,8 @@
     "d": "engineering"
   },
   "/engineering/machines/feedback-is-a-correction": {
-    "t": "反馈是一种修正",
-    "e": "反馈是把输出送回并影响后续输入；负反馈常用来减小偏差，正反馈则可能增强变化。瓦特的离心调速器在转速升高时关小进汽；维纳1948年的《控制论》把这种圆形因果写成动物与机器共有的问题。",
+    "t": "反馈：修正方向正确，为何还会越调越晃",
+    "e": "用三个可手算模型区分负反馈、稳定与准确：相同修正因延迟而振荡，比例控制留下稳态误差，传感器偏差则让闭环忠实地追向错误目标。",
     "d": "engineering"
   },
   "/engineering/machines/human-factors-engineering": {
@@ -375,8 +380,8 @@
     "d": "engineering"
   },
   "/engineering/machines/industrial-engineering-and-quality": {
-    "t": "工业工程与质量：把变异当作研究对象",
-    "e": "质量管理不是加强检验，而是关注过程是否稳定；休哈特区分共同原因与特殊原因的变异，对共同原因作出反应只会放大波动，泰勒制与精益在关键处相反。",
+    "t": "工业工程与质量：稳定、合格与改进怎样分开",
+    "e": "用偏心过程、Cp与Cpk、连续虚警和逐点调整算例分清稳定、合格与改进，再把库存、瓶颈、一线权限和后续验证接回完整生产流程。",
     "d": "engineering"
   },
   "/engineering/machines/project-and-configuration-control": {
@@ -385,8 +390,8 @@
     "d": "engineering"
   },
   "/engineering/machines/reliability-engineering": {
-    "t": "可靠性工程：把“不出事”变成可计算的指标",
-    "e": "可靠性是在规定条件与时间内继续完成功能的概率，不是“质量好”；MTBF 只是寿命分布的均值，冗余也挡不住共因失效，福岛十三台应急柴油机即是代价。",
+    "t": "可靠性工程：平均多久坏，与任务能否成功是两道题",
+    "e": "用指数与Weibull寿命、可修复可用度、零故障上限及删失数据，分清MTBF、连续任务与恢复服务。更长试验和更多备用，都需要检查过程与独立性假设。",
     "d": "engineering"
   },
   "/engineering/machines/robotics-systems": {
@@ -430,8 +435,8 @@
     "d": "engineering"
   },
   "/engineering/materials/fatigue-is-repeated-stress": {
-    "t": "疲劳是反复受力",
-    "e": "低于一次拉断所需的应力，只要反复作用，仍可以产生裂纹。韦勒用铁路车轴留下应力-寿命曲线；1954年彗星客机的解体被写成金属疲劳。",
+    "t": "疲劳：低于静强度，为什么还要数循环",
+    "e": "先分应力幅、范围与平均值，再手算幂律寿命、线性损伤和已有裂纹的增长区间。检测能力与载荷历史决定如何解释预测，彗星事故与水槽证据也需分别读取。",
     "d": "engineering"
   },
   "/engineering/materials/food-and-agricultural-engineering": {
