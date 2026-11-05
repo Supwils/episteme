@@ -11,7 +11,6 @@ afterEach(cleanup);
 
 describe("Chinese inline mathematics", () => {
   it.each([
-    ["bellman-ford", String.raw`\text{ 的出队次数}`, "出队次数"],
     ["string-matching", String.raw`\text{输出}`, "输出"],
     ["convex-hull", String.raw`\text{近似值}`, "近似值"],
   ])("keeps the published %s formula intact at its dollar boundaries", (slug, marker, label) => {
@@ -28,6 +27,17 @@ describe("Chinese inline mathematics", () => {
       formulas.some((math) => math.querySelector(".katex-html")?.textContent?.includes(label))
     ).toBe(true);
     expect(toSearchableText(paragraph!)).not.toMatch(/[\\$]/);
+  });
+
+  it("keeps the original SPFA regression formula intact after its article is rewritten", () => {
+    const paragraph = String.raw`SPFA 的开销可以精确写成：**每次出队都要扫一遍该点的出边**，所以总工作量 = $\sum_v (v\text{ 的出队次数}) \times \deg^+(v)$。`;
+    const { container } = render(<MarkdownRenderer content={paragraph} />);
+    expect(container.querySelector(".katex-error")).toBeNull();
+    const formulas = container.querySelectorAll('[role="math"]');
+    expect(formulas).toHaveLength(1);
+    expect(formulas[0]?.querySelector(".katex-html")?.textContent).toContain("出队次数");
+    expect(toSearchableText(paragraph)).toContain("出队次数");
+    expect(toSearchableText(paragraph)).not.toMatch(/[\\$]/);
   });
 
   it.each([
