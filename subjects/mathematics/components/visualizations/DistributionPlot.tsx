@@ -404,9 +404,10 @@ export function DistributionPlot({
               onClick={() => setSigmaRegion(s)}
               className={`cursor-pointer border px-2.5 py-1 font-mono text-[10px] tracking-wider transition-all ${
                 sigmaRegion === s
-                  ? "border-accent-indigo/40 bg-accent-indigo/10 text-accent-indigo"
+                  ? "border-accent-indigo/40 bg-accent-indigo/10"
                   : "border-border-faint text-fg-muted hover:text-fg-secondary"
               }`}
+              style={sigmaRegion === s ? { color } : undefined}
             >
               {s}σ
             </button>

@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import matter from "gray-matter";
 import { COVERAGE_DOMAIN_COUNT } from "@/lib/knowledge-continuum-coverage-meta";
+
+const powerGridTitle = matter(readFileSync("content/engineering/energy/power-grid.mdx", "utf8"))
+  .data.title as string;
 
 test.describe("production smoke", () => {
   test("accepts repeated search parameters without a server error", async ({ page }) => {
@@ -162,7 +167,7 @@ test.describe("production smoke", () => {
 
     const article = await page.goto("/engineering/energy/power-grid");
     expect(article?.status()).toBe(200);
-    await expect(page.getByRole("heading", { name: "电网：最大的实时平衡系统" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: powerGridTitle, exact: true })).toBeVisible();
     await page.getByRole("link", { name: /打开实验室/ }).click();
     await expect(page).toHaveURL(/\/engineering\/grid-flow$/);
   });
