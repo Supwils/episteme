@@ -95,7 +95,7 @@ API、跨源、搜索 Worker、搜索索引和离线 Worker 代码保持直通�
 
 1. `vercel pull --environment=production`获取项目设置和生产环境变量。
 2. `vercel build --prod`生成`.vercel/output`。
-3. 对这次生产重建运行 `scripts/verify-production-build.sh`（渲染、资源、包体、Lighthouse、smoke），再由 `scripts/performance/vercel-output-audit.mjs` 校验实际打包目录、filePathMap 映射输入、OG 字体/WASM 和搜索资源，并记录 SHA-256 指纹。指纹覆盖函数及其 upload-time 映射输入、全部静态产物（含预渲染 HTML/RSC）、函数 fallback 和路由元数据；函数别名复用同一物理内容，目录循环明确报错，避免重复遍历或只记录 public/chunks。
+3. 对这次生产重建运行 `scripts/verify-production-build.sh`（渲染、资源、包体、Lighthouse、smoke），再由 `scripts/performance/vercel-output-audit.mjs` 校验实际打包目录、filePathMap 映射输入、OG 字体/WASM 和搜索资源，并记录 SHA-256 指纹。完整函数包统一执行225 MiB上限；OG的20 MiB仍由前一步按NFT追踪输入去重审计，不能误用于含Vercel封装、且可能与其他Node路由合并的完整包，实证与边界见任务清单决策37。指纹覆盖函数及其 upload-time 映射输入、全部静态产物（含预渲染 HTML/RSC）、函数 fallback 和路由元数据；函数别名复用同一物理内容，目录循环明确报错，避免重复遍历或只记录 public/chunks。
 4. `vercel deploy --prebuilt --prod --archive=tgz`部署同一份已验证产物，期间不再重建。
 
 归档模式用于绕过大规模Next函数产物的文件数和符号链接校验问题。`VERCEL_TOKEN`只存在GitHub Secrets；组织ID和项目ID是资源标识，不是凭证。

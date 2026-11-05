@@ -91,9 +91,7 @@ describe("the actual Vercel deployment payload", () => {
   it("reports directory cycles without recursing indefinitely", () => {
     mkdirSync(join(output, "functions/nested"));
     symlinkSync("..", join(output, "functions/nested/parent"));
-    expect(
-      audit().errors.some((error) => error.includes("directory cycle"))
-    ).toBe(true);
+    expect(audit().errors.some((error) => error.includes("directory cycle"))).toBe(true);
   });
 
   it("rejects runtime data omitted from the upload map even though the source exists", () => {
@@ -105,18 +103,35 @@ describe("the actual Vercel deployment payload", () => {
 
   it("rejects missing mapped bytes rather than counting only the launcher", () => {
     rmSync(join(root, "generated/corpus.txt"));
-    expect(audit().errors).toContain(
-      "api/search.func: missing packaged file generated/corpus.txt"
-    );
+    expect(audit().errors).toContain("api/search.func: missing packaged file generated/corpus.txt");
   });
 
   it("counts mapped runtime bytes against the final function budget", () => {
     write("generated/corpus.txt", "x".repeat(2048));
     expect(
-      audit(1024).errors.some((error) =>
-        /api\/search\.func: packaged bytes/.test(error)
-      )
+      audit(1024).errors.some((error) => /api\/search\.func: packaged bytes/.test(error))
     ).toBe(true);
+  });
+
+  it("keeps the complete OG payload budget separate from its NFT input budget", () => {
+    const config = JSON.parse(
+      readFileSync(join(output, "functions/api/og.func/.vc-config.json"), "utf8")
+    );
+    write("generated/corpus.txt", "x".repeat(21 * 1024 * 1024));
+    configure("api/search", {
+      ...config.filePathMap,
+      "generated/corpus.txt": "generated/corpus.txt",
+      "generated/corpus-meta.json": "generated/corpus-meta.json",
+    });
+    rmSync(join(output, "functions/api/og.func"), { recursive: true });
+    symlinkSync("search.func", join(output, "functions/api/og.func"));
+    const result = audit(22 * 1024 * 1024);
+    expect(result.errors).toEqual([]);
+    expect(result.uniqueFunctions).toBe(1);
+    expect(result.ogBytes).toBeGreaterThan(20 * 1024 * 1024);
+    expect(audit(20 * 1024 * 1024).errors).toContain(
+      `api/og.func: packaged bytes ${result.ogBytes} exceed ${20 * 1024 * 1024}`
+    );
   });
 
   it("rejects stale deployed chunks and worker bytes", () => {
