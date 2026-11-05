@@ -5,6 +5,7 @@
 export type WikiLinkTarget = string | Record<string, string>;
 
 export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
+  "2008-financial-crisis": "/economics/case-studies/2008-financial-crisis",
   "21cm宇宙学与再电离": "/cosmology/knowledge-base/宇宙学前沿--21cm宇宙学与再电离",
   "51-pegasi-b-1995": "/cosmology/knowledge-base/系外行星--51-pegasi-b-1995",
   DNA与遗传: "/life-science/knowledge-base/人体--DNA与遗传",
@@ -82,12 +83,15 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "alfred-marshall": "/economics/economists/alfred-marshall",
   "alfred-wegener": "/earth-science/pioneers/alfred-wegener",
   "algebraic-geometry": "/mathematics/concepts/algebraic-geometry",
+  "algorithm-counterexample-casebook":
+    "/computer-science/algorithms/algorithm-counterexample-casebook",
   "algorithmic-discrimination-audits": "/law/frontier/algorithmic-discrimination-audits",
   "algorithmic-game-theory": "/computer-science/theory/algorithmic-game-theory",
   "algorithmic-management-worker-power": "/sociology/frontier/algorithmic-management-worker-power",
   alienation: "/philosophy/concepts/alienation",
   "alliance-is-a-treaty": "/political-science/international-relations/alliance-is-a-treaty",
   "alliances-and-nato": "/political-science/international-relations/alliances-and-nato",
+  "allocation-mechanism-casebook": "/economics/concepts/allocation-mechanism-casebook",
   "alzheimer-amyloid-immunotherapy": "/medicine/frontier/alzheimer-amyloid-immunotherapy",
   "alzheimers-disease": "/medicine/diseases/alzheimers-disease",
   "am-i-still-me-personal-identity": "/philosophy/questions/am-i-still-me-personal-identity",
@@ -241,6 +245,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
     "/psychology/frontier/behavioral-genetics-polygenic-scores",
   behaviorism: "/psychology/schools/behaviorism",
   being: "/philosophy/concepts/being",
+  "belief-revision-workshop": "/philosophy/experiments/belief-revision-workshop",
   "bellare-rogaway-1993": "/computer-science/theory/bellare-rogaway-1993",
   "bellare-rogaway-1994-oaep": "/computer-science/theory/bellare-rogaway-1994-oaep",
   "bellare-rogaway-1996-pss": "/computer-science/theory/bellare-rogaway-1996-pss",
@@ -352,6 +357,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "calculus-of-variations": "/mathematics/concepts/calculus-of-variations",
   calligraphy: "/arts/traditions/calligraphy",
   "calvin-benson-14c-path": "/life-science/knowledge-base/calvin-benson-14c-path",
+  "cambrian-explosion-detail": "/life-science/timeline/cambrian-explosion",
   "cambridge-capital-controversy": "/economics/case-studies/cambridge-capital-controversy",
   camus: "/philosophy/thinkers/camus",
   "can-machines-think": "/philosophy/questions/can-machines-think",
@@ -454,6 +460,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "chinese-room": "/philosophy/experiments/chinese-room",
   "chinese-social-thought": "/sociology/concepts/chinese-social-thought",
   "chinese-writing": "/linguistics/writing-systems/chinese-writing",
+  "chiral-sample-identity-casebook": "/chemistry/methods/chiral-sample-identity-casebook",
   chirality: "/chemistry/concepts/chirality",
   cholera: "/medicine/diseases/cholera",
   "chord-2001": "/computer-science/systems/chord-2001",
@@ -528,6 +535,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "collision-theory": "/chemistry/concepts/collision-theory",
   "colonial-curriculum-and-language":
     "/education/comparison-and-policy/colonial-curriculum-and-language",
+  "colonization-of-land": "/life-science/timeline/plant-landing",
   "color-and-light": "/arts/foundations/color-and-light",
   "columbia-sts-107": "/engineering/frontiers/columbia-sts-107",
   combinatorics: "/mathematics/concepts/combinatorics",
@@ -677,6 +685,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "cramer-shoup-1998": "/computer-science/theory/cramer-shoup-1998",
   crdts: "/computer-science/concepts/crdts",
   "creative-destruction": "/economics/concepts/creative-destruction",
+  "cretaceous-paleogene-extinction": "/life-science/timeline/kpg-extinction",
   crick: "/life-science/scientists/crick",
   "crick-1958-protein-synthesis":
     "/life-science/knowledge-base/分子生物学--crick-1958-protein-synthesis",
@@ -1161,6 +1170,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "four-color-theorem": "/mathematics/theorems/four-color-theorem",
   "fourier-analysis": "/mathematics/concepts/fourier-analysis",
   fractal: "/mathematics/concepts/fractal",
+  "fraction-revision-workshop": "/education/curriculum-and-teaching/fraction-revision-workshop",
   "framing-effect": "/psychology/phenomena/framing-effect",
   "framingham-heart-study": "/medicine/events/framingham-heart-study",
   "frances-allen": "/computer-science/pioneers/frances-allen",
@@ -1193,6 +1203,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "friedman-kaldor-monetarism": "/economics/dialogues/friedman-kaldor-monetarism",
   "friedrich-hayek": "/economics/economists/friedrich-hayek",
   "fritz-haber": "/chemistry/figures/fritz-haber",
+  "fubini-order-of-integration-casebook":
+    "/mathematics/concepts/fubini-order-of-integration-casebook",
   "fujisaki-okamoto-pointcheval-stern-2001":
     "/computer-science/theory/fujisaki-okamoto-pointcheval-stern-2001",
   "fukui-1952-frontier-orbitals": "/chemistry/milestones/fukui-1952-frontier-orbitals",
@@ -1391,6 +1403,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "health-systems-universal-health-coverage":
     "/medicine/public-health/health-systems-universal-health-coverage",
   "heaps-and-priority-queues": "/computer-science/algorithms/heaps-and-priority-queues",
+  "heat-pump-boundary-casebook": "/engineering/energy/heat-pump-boundary-casebook",
   "heckscher-ohlin-model": "/economics/theories/heckscher-ohlin-model",
   hegel: "/philosophy/thinkers/hegel",
   "hegel-nietzsche": "/philosophy/dialogues/hegel-nietzsche",
@@ -1611,6 +1624,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "islamic-social-thought": "/sociology/concepts/islamic-social-thought",
   "islamic-visual-culture": "/arts/traditions/islamic-visual-culture",
   islamism: "/political-science/isms/islamism",
+  "isochrone-age-casebook": "/cosmology/knowledge-base/恒星物理--isochrone-age-casebook",
   "isolation-anomalies": "/computer-science/concepts/isolation-anomalies",
   isomerism: "/chemistry/concepts/isomerism",
   "isostasy-is-a-float": "/earth-science/processes/isostasy-is-a-float",
@@ -1979,6 +1993,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "message-queues-and-streaming": "/computer-science/concepts/message-queues-and-streaming",
   "messinian-salinity-crisis": "/earth-science/events/messinian-salinity-crisis",
   "meta-analysis-evidence-synthesis": "/psychology/methods/meta-analysis-evidence-synthesis",
+  "metabolic-isotope-flux-casebook": "/life-science/knowledge-base/metabolic-isotope-flux-casebook",
   "metacognition-is-a-judgment": "/education/cognition-and-memory/metacognition-is-a-judgment",
   "metacognition-training": "/psychology/knowledge-base/metacognition-training",
   "metals-and-alloys": "/chemistry/substances/metals-and-alloys",
@@ -2252,6 +2267,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   other: "/philosophy/concepts/other",
   "other-minds-problem": "/philosophy/questions/other-minds-problem",
   "otto-kernberg": "/psychology/theorists/otto-kernberg",
+  "oxygen-catastrophe": "/life-science/timeline/great-oxidation",
+  "oxygen-delivery-ledger-casebook": "/medicine/concepts/oxygen-delivery-ledger-casebook",
   "p-vs-np": "/mathematics/theorems/p-vs-np",
   "pager-criminal-record-audit": "/sociology/methods/pager-criminal-record-audit",
   pagerank: "/computer-science/algorithms/pagerank",
@@ -2307,6 +2324,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "performance-and-body-art": "/arts/media/performance-and-body-art",
   "periodic-table": "/chemistry/concepts/periodic-table",
   "perkin-1856-mauveine": "/chemistry/milestones/perkin-1856-mauveine",
+  "permian-extinction-detail": "/life-science/timeline/permian-extinction",
   "perovskite-silicon-tandem-scale-up": "/engineering/frontier/perovskite-silicon-tandem-scale-up",
   "perrin-1909-brownian": "/chemistry/milestones/perrin-1909-brownian",
   "perry-preschool-study": "/education/learning-foundations/perry-preschool-study",
@@ -2525,6 +2543,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "race-and-ethnicity": "/sociology/concepts/race-and-ethnicity",
   "rackoff-simon-1991": "/computer-science/theory/rackoff-simon-1991",
   "radia-perlman": "/computer-science/pioneers/radia-perlman",
+  "radiation-box-energy-momentum-ledger":
+    "/universe-physics/knowledge-base/物理学--radiation-box-energy-momentum-ledger",
   "radioactive-decay": "/universe-physics/knowledge-base/核物理--radioactive-decay",
   "radioactive-decay-chains": "/universe-physics/knowledge-base/核物理--radioactive-decay-chains",
   "raii-versus-collection": "/computer-science/concepts/raii-versus-collection",
@@ -2605,6 +2625,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   republicanism: "/political-science/isms/republicanism",
   "repugnant-conclusion": "/philosophy/experiments/repugnant-conclusion",
   "research-ethics-and-positionality": "/sociology/methods/research-ethics-and-positionality",
+  "research-inference-audit-casebook": "/psychology/methods/research-inference-audit-casebook",
   "resilience-science": "/psychology/knowledge-base/resilience-science",
   "resilient-infrastructure": "/engineering/civil/resilient-infrastructure",
   "resonance-frequency-diagnosis":
@@ -2722,6 +2743,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "sculpture-materials": "/arts/media/sculpture-materials",
   "sea-level-adaptation-pathways": "/earth-science/climate-risks/sea-level-adaptation-pathways",
   "sea-level-change": "/earth-science/processes/sea-level-change",
+  "sea-level-three-rulers-casebook": "/earth-science/processes/sea-level-three-rulers-casebook",
   "search-matching-theory": "/economics/concepts/search-matching-theory",
   searle: "/philosophy/thinkers/searle",
   "searle-1969-speech-acts": "/philosophy/experiments/searle-1969-speech-acts",
@@ -2813,6 +2835,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "sn1-sn2-nucleophilic-substitution": "/chemistry/reactions/sn1-sn2-nucleophilic-substitution",
   "snow-cholera-broad-street": "/medicine/events/snow-cholera-broad-street",
   "snowball-earth": "/earth-science/events/snowball-earth",
+  "snowball-earth-detail": "/life-science/timeline/snowball-earth",
   "social-anxiety": "/psychology/disorders/social-anxiety",
   "social-capital": "/sociology/concepts/social-capital",
   "social-choice-theory": "/economics/concepts/social-choice-theory",
@@ -3821,6 +3844,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
     "/cosmology/knowledge-base/恒星物理--core-collapse-supernovae",
   "恒星物理--hertzsprung-russell-diagram":
     "/cosmology/knowledge-base/恒星物理--hertzsprung-russell-diagram",
+  "恒星物理--isochrone-age-casebook": "/cosmology/knowledge-base/恒星物理--isochrone-age-casebook",
   "恒星物理--main-sequence-stars": "/cosmology/knowledge-base/恒星物理--main-sequence-stars",
   "恒星物理--massive-star-evolution": "/cosmology/knowledge-base/恒星物理--massive-star-evolution",
   "恒星物理--red-blue-supergiants": "/cosmology/knowledge-base/恒星物理--red-blue-supergiants",
@@ -4015,6 +4039,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
     "/universe-physics/knowledge-base/物理学--foucault-1851-pendulum",
   "物理学--half-life": "/universe-physics/knowledge-base/物理学--half-life",
   "物理学--osmosis": "/universe-physics/knowledge-base/物理学--osmosis",
+  "物理学--radiation-box-energy-momentum-ledger":
+    "/universe-physics/knowledge-base/物理学--radiation-box-energy-momentum-ledger",
   "物理学--参考系与惯性": "/universe-physics/knowledge-base/物理学--参考系与惯性",
   "物理学--多普勒效应与相对论多普勒":
     "/universe-physics/knowledge-base/物理学--多普勒效应与相对论多普勒",

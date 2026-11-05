@@ -1,7 +1,12 @@
 {
   "/computer-science/algorithms/a-star-search": {
-    "t": "A* 搜索算法",
-    "e": "1968年Hart、Nilsson与Raphael为机器人Shakey的导航提出A*，用f=g+h结合已走代价与启发估计，比Dijkstra更有方向；只要启发函数可接受，就能保证找到最短路径。",
+    "t": "A*搜索：下界、节点重开与停止条件怎样共同保证最优",
+    "e": "通过逐步小图解释可接受与一致启发、有效出队、节点重开和加权质量界，说明距离单位、状态建模、平局与不同图表示如何影响正确性和开销。",
+    "d": "computer-science"
+  },
+  "/computer-science/algorithms/algorithm-counterexample-casebook": {
+    "t": "算法反例审稿工坊：五份看似正确的设计",
+    "e": "围绕虚构仓库巡检系统，逐份审查状态去重、最短路定稿、网络骨架、发布依赖和数值等价，交出可逐步复核的反例、修复条件与输出证据。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/amortized-versus-average": {
@@ -25,23 +30,23 @@
     "d": "computer-science"
   },
   "/computer-science/algorithms/bellman-ford": {
-    "t": "贝尔曼-福特算法",
-    "e": "Dijkstra的贪心在负权边面前失效，Bellman与Ford各自给出的算法改为对全部边反复松弛；本文解释其核心思想，并在5节点带负权图上逐轮手算松弛过程。",
+    "t": "Bellman–Ford：标签修正、负环证据与有限距离",
+    "e": "用按边数递推与原地松弛解释距离标签，逐步定位负环影响范围，并以差分约束证书、路由更新和数值边界说明算法的正确性条件。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/binary-search": {
-    "t": "二分查找",
-    "e": "二分查找的真正前提不是有序数组，而是单调谓词；它思路最简单，却以难写正确著称。本文从查字典讲起，梳理边界写法与它作为有序搜索理论最优解的地位。",
+    "t": "二分查找：先确定边界的含义，再把区间减半",
+    "e": "从下界查询的区间不变式出发，逐步推演重复值、比较次数、非单调反例、答案二分、求根括区和整数溢出，区分数学保证与实现条件。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/bloom-filter": {
-    "t": "布隆过滤器",
-    "e": "1970年Burton Bloom用不到3页提出布隆过滤器：用位向量和多个哈希函数以极小空间判断成员，代价是允许误报而不会漏报；文中用16位向量和3个哈希手算一遍。",
+    "t": "布隆过滤器：可靠地排除，与带条件地怀疑",
+    "e": "用可手算位数组解释单侧误差，推导容量与哈希数近似，计算查询基率和完整成本，并说明删除、过期过滤器与合并操作的保证边界。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/consistent-hashing": {
-    "t": "一致性哈希",
-    "e": "1997年Karger等人为缓解万维网热点提出一致性哈希：把节点和键映射到同一个环上，增删节点只迁移少量数据；虚拟节点则用来解决环上负载不均。",
+    "t": "一致性哈希：成员变化时，哪些键必须换主人",
+    "e": "用百格环逐步计算扩容与删除的影响，区分期望迁移和实际搬运，推导虚拟节点的空间份额波动，并解释热点、故障域与副本协议的边界。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/convex-hull": {
@@ -100,8 +105,8 @@
     "d": "computer-science"
   },
   "/computer-science/algorithms/graph-traversal": {
-    "t": "图的遍历（BFS 与 DFS）",
-    "e": "网络爬虫、依赖分析和朋友推荐都要系统地访问图中每个可达节点；本文对比广度优先与深度优先两种策略，说明BFS为何保证无权最短路径，DFS为何天然对应递归。",
+    "t": "图的遍历：BFS 记录距离，DFS 记录探索过程",
+    "e": "通过同一张小图比较BFS层次、父指针与DFS完成事件，解释去重时机、权重反例、递归深度、有向与无向环判断，以及图表示和状态建模的条件。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/greedy-algorithms": {
@@ -110,8 +115,8 @@
     "d": "computer-science"
   },
   "/computer-science/algorithms/hashing": {
-    "t": "哈希",
-    "e": "哈希函数有两种性质迥异的用法：哈希表把键映射到小范围用于快速查找，密码学哈希则生成改一字节就面目全非的指纹；文中在8槽表上手算线性探测。",
+    "t": "哈希：快速定位、内容摘要与安全性各自需要什么",
+    "e": "区分桶碰撞与摘要碰撞、期望与均摊，手算开放地址探测和删除反例，再解释密码学三类抗性、生日效应、口令加盐与键相等规则。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/heaps-and-priority-queues": {
@@ -155,8 +160,8 @@
     "d": "computer-science"
   },
   "/computer-science/algorithms/minimum-spanning-tree": {
-    "t": "最小生成树",
-    "e": "1926年博鲁夫卡为摩拉维亚电网设计出第一个最小生成树算法，比Kruskal和Prim早约30年；本文澄清MST不是最短路径树，并讲Kruskal从小到大贪心加边的做法。",
+    "t": "最小生成树：为什么有些贪心选择可以交换证明",
+    "e": "从四点网络与等权三角形出发，解释MST目标、切割交换证明、严格环性质、平局与Borůvka协调，再给出可独立核查候选树的最优性判据。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/monte-carlo-methods": {
@@ -215,8 +220,8 @@
     "d": "computer-science"
   },
   "/computer-science/algorithms/regular-expressions": {
-    "t": "正则表达式",
-    "e": "正则表达式用三个算子描述一类字符串，理论上对应有限自动机；本文指出日常所用的“正则”大多已超出正则语言，并追溯从神经网络模型到grep的历史。",
+    "t": "正则表达式：匹配哪种文本，承担哪种计算代价",
+    "e": "区分搜索与全匹配、状态集合与历史回溯，手算失败输入的组合数量，澄清反向引用、环视、Unicode字符单位，以及格式验证与语法解析的边界。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/sat-solving": {
@@ -270,13 +275,13 @@
     "d": "computer-science"
   },
   "/computer-science/algorithms/topological-sort": {
-    "t": "拓扑排序",
-    "e": "make和npm install都要先把“谁依赖谁”理成一条可执行的顺序，这就是有向无环图的拓扑排序；本文给出形式定义，并手算Kahn算法如何逐步消去入度。",
+    "t": "拓扑排序：合法顺序、环的证据与实际调度",
+    "e": "手算Kahn剩余入度，区分受阻节点与真正的环，解释唯一性和字典序复杂度，再把合法次序、关键路径与有限资源调度分别展开。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/union-find": {
-    "t": "并查集",
-    "e": "并查集用一片森林维护动态连通性，只提供合并与查询两个操作；加上按秩合并和路径压缩后，均摊代价只有α(n)，本文说明这个函数到底增长得多慢。",
+    "t": "并查集：只记住哪些元素已经属于同一组",
+    "e": "从集合划分与根到根合并解释按大小、秩和路径压缩，给出完整迭代实现，并用两张图说明删边、路线证据、回滚和持久化的能力边界。",
     "d": "computer-science"
   },
   "/computer-science/concepts/abstraction": {
@@ -475,8 +480,8 @@
     "d": "computer-science"
   },
   "/computer-science/concepts/floating-point-and-ieee754": {
-    "t": "浮点数与 IEEE 754",
-    "e": "1985年卡亨领导的委员会发布IEEE 754，把符号、指数、尾数、舍入、无穷与NaN统一成一份可实现的合同；本文说明精度不等于小数点后几位，并演示一次减法如何吃掉有效位。",
+    "t": "浮点数与 IEEE 754：每一步准确舍入，仍可能算出坏答案",
+    "e": "从binary64非均匀间距出发，逐步计算输入舍入、抵消、重排与FMA反例，纠正渐进下溢和条件数的误读，并区分标准、语言接口与误差容差。",
     "d": "computer-science"
   },
   "/computer-science/concepts/flow-versus-congestion-control": {

@@ -291,7 +291,9 @@ export function auditContentReachability(nodes: readonly GraphNode[]): ContentRe
     const graphNodeUrls = nodes
       .filter((node) => node.domain === scope.domain && node.url)
       .map((node) => node.url!)
-      .filter((url) => scopedSections.has(url.split("/")[2] ?? ""));
+      // Composite routes (for example events embedded in /timeline/[slug])
+      // retain their content collection key in the inventory, not in the URL.
+      .filter((url) => articleUrlSet.has(url) || scopedSections.has(url.split("/")[2] ?? ""));
     const graphNodeUrlSet = new Set(graphNodeUrls);
     const coveredArticleUrls = articleUrls.filter((url) => graphNodeUrlSet.has(url));
 

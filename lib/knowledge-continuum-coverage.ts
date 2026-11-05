@@ -1,6 +1,6 @@
 import type { GraphNode } from "@/lib/graph-engine";
 import type { KnowledgeLevel } from "@/lib/knowledge-levels";
-import { ALL_NODES } from "@/subjects/knowledge-graph/data/graph-data";
+import { COGNITIVE_NODES as ALL_NODES } from "@/lib/cognitive-nodes";
 import {
   CURATED_LEARNING_PATHS,
   type CuratedLearningPath,

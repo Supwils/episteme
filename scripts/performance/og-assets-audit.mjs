@@ -52,6 +52,12 @@ export function auditOgAssets(
   const wasm = resolve(root, "node_modules/@resvg/resvg-wasm/index_bg.wasm");
   if (!existsSync(wasm) || !result.files.has(realpathSync(wasm)))
     result.errors.push("Resvg WASM is not packaged");
+  for (const name of ["hb.wasm", "LICENSE"]) {
+    const path = resolve(root, "node_modules/harfbuzzjs", name);
+    if (!existsSync(path) || !result.files.has(realpathSync(path))) {
+      result.errors.push(`HarfBuzz asset is not packaged: ${name}`);
+    }
+  }
   const edge = JSON.parse(
     readFileSync(resolve(nextDir, "server/middleware-manifest.json"), "utf8")
   );

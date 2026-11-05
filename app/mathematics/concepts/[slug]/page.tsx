@@ -11,7 +11,6 @@ import { SITE_URL } from "@/lib/constants";
 import { serializeJsonLd, createDefinedTermJsonLd } from "@/lib/jsonld";
 import SafeRender from "@/components/SafeRender";
 import RelatedContent from "@/components/RelatedContent";
-import GeometryExplorer from "@/subjects/mathematics/components/visualizations/GeometryExplorer";
 import { FractalExplorer } from "@/subjects/mathematics/components/visualizations/FractalExplorer";
 import { TableOfContents } from "@/components/TableOfContents";
 import { ArticleLayout } from "@/components/ArticleLayout";

@@ -38,6 +38,14 @@ describe("server function asset budgets", () => {
     expect(auditFunctionAssets(root, 1024).errors[0]).toContain("missing traced file");
   });
 
+  it("prevents lightweight catalogs from regressing to a full source-content trace", () => {
+    directory = join(root, "server/app/api/learning-targets");
+    mkdirSync(directory, { recursive: true });
+    writeFileSync(join(directory, "catalog.bin"), Buffer.alloc(13 * 1024 * 1024));
+    writeFileSync(join(directory, "route.js.nft.json"), JSON.stringify({ files: ["catalog.bin"] }));
+    expect(auditFunctionAssets(root).errors.join("\n")).toContain("12.00 MiB trace budget");
+  });
+
   it("rejects a build without function traces", () => {
     expect(auditFunctionAssets(root).errors).toContain("No server function traces found");
   });

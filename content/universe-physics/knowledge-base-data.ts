@@ -1195,4 +1195,10 @@ export const UNIVERSE_PHYSICS_KB_DATA = [
     category: "经典物理",
     excerpt: "共振、阻尼、实验推理、频率响应、参数识别",
   },
+  {
+    slug: "物理学--radiation-box-energy-momentum-ledger",
+    title: "盒子多了一束光，质量增加多少？",
+    category: "物理学",
+    excerpt: "系统边界、不变质量、四动量、辐射、反冲、思想实验",
+  },
 ];

@@ -101,7 +101,7 @@ export function SubjectHeader({ subject, mark }: { subject: string; mark?: React
     <header className="border-border-faint bg-bg-overlay sticky top-0 z-50 border-b backdrop-blur-xl">
       <nav
         aria-label={`${label}导航`}
-        className="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4 sm:px-6"
+        className="mx-auto flex h-14 max-w-[1400px] items-center gap-1 px-2 min-[400px]:gap-3 min-[400px]:px-4 sm:px-6"
       >
         <Link
           href="/"
@@ -185,7 +185,7 @@ export function SubjectHeader({ subject, mark }: { subject: string; mark?: React
           </div>
         )}
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 min-[400px]:gap-2">
           <AtlasMenu triggers="single" />
           <SearchTrigger />
           <ThemeToggle />

@@ -167,10 +167,11 @@ export const SUBJECT_NAV: Record<string, SubjectNavConfig> = {
   },
 };
 
-// Engine domains (computer-science / political-science) reuse their section
-// definitions from new-domains so there is no second copy to drift.
+// Engine definitions can cover only an extension (psychology's methods), so
+// explicit full-domain navigation takes precedence over derived sections.
 for (const [domain, config] of Object.entries(KNOWLEDGE_DOMAINS)) {
-  SUBJECT_NAV[domain] = {
+  if (config.kind !== "full") continue;
+  SUBJECT_NAV[domain] ??= {
     home: `/${domain}`,
     label: config.label,
     accent: config.accent,

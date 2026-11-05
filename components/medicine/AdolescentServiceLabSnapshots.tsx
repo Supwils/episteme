@@ -3,14 +3,14 @@
 import {
   selectAdolescentServicePortfolio,
   type AdolescentServiceAssumptions,
-} from "@/subjects/medicine/lib/adolescent-service-portfolio";
+} from "@/lib/medicine/adolescent-service-portfolio";
 import {
   MAX_ADOLESCENT_SERVICE_LAB_SNAPSHOTS,
   removeAdolescentServiceLabSnapshot,
   saveAdolescentServiceLabSnapshot,
   useAdolescentServiceLabSnapshots,
   type AdolescentServiceLabSnapshot,
-} from "@/subjects/medicine/lib/adolescent-service-lab-store";
+} from "@/lib/medicine/adolescent-service-lab-store";
 
 const ACCENT = "#d9a85a";
 

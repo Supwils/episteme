@@ -191,6 +191,7 @@ test("direct Earth route meets the 3D runtime budget", async ({ page, browserNam
   await expect(shell).toHaveAttribute("data-scene-ready", "true");
   await expect(shell).toHaveAttribute("data-postfx-ready", "true");
   await expect(shell).toHaveAttribute("data-renderer-geometries", /\d+/);
+  await expect(shell).toHaveAttribute("data-renderer-fps", /\d+/);
 
   const marks = await page.evaluate(() =>
     performance

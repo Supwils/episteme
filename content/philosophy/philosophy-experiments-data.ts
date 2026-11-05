@@ -10,6 +10,14 @@ export const PHILOSOPHY_EXPERIMENTS = [
     field: "语言哲学",
   },
   {
+    slug: "belief-revision-workshop",
+    title: "信念修订工作坊：新证据来了，应该放弃哪一句？",
+    title_en: "A Workshop on Belief Contraction and Revision",
+    philosopher: "原创教学练习（工具源于AGM理论）",
+    year: 2026,
+    field: "认识论 · 信念修订",
+  },
+  {
     slug: "block-1978-china-brain",
     title: "中国脑",
     title_en: "The China Brain",

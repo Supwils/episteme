@@ -13,7 +13,7 @@ import {
 import {
   ADOLESCENT_SERVICE_LAB_STORAGE_KEY,
   resetAdolescentServiceLabSnapshots,
-} from "@/subjects/medicine/lib/adolescent-service-lab-store";
+} from "@/lib/medicine/adolescent-service-lab-store";
 import {
   resetKnowledgeGapJourneys,
   saveKnowledgeGapJourney,

@@ -277,7 +277,7 @@ export function useHistoryGraphRenderer(state: HistoryGraphState, reducedMotion:
         // inside `new URL(..., import.meta.url)`, which silently fails to load
         // the worker and surfaces as an `[object Event]` error overlay.
         worker = new Worker(
-          new URL("../../../knowledge-graph/engine/force-layout.worker.ts", import.meta.url)
+          new URL("../../../../lib/graph-engine/force-layout.worker.ts", import.meta.url)
         );
         worker.onmessage = (
           e: MessageEvent<{ type: string; positions: [string, { x: number; y: number }][] }>

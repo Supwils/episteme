@@ -1,1 +1,1 @@
-export { getSearchIndex, type SearchDocument } from "./search-index/index";
+export { collectEntityDocuments, getSearchIndex, type SearchDocument } from "./search-index/index";

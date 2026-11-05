@@ -1,5 +1,6 @@
 import type { GraphEdge, GraphNode } from "@/lib/graph-engine";
-import { ALL_EDGES, ALL_NODES } from "@/subjects/knowledge-graph/data/graph-data";
+import { COGNITIVE_NODES as ALL_NODES } from "@/lib/cognitive-nodes";
+import { KNOWLEDGE_EDGES as ALL_EDGES } from "@/lib/knowledge-edges";
 import { CURATED_LEARNING_PATHS } from "@/subjects/knowledge-graph/data/curated-learning-paths";
 import {
   COVERAGE_DOMAIN_META,

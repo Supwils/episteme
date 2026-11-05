@@ -11,7 +11,7 @@ import {
   getCuratedConfluenceNodeIds,
   getCuratedKnowledgeConfluence,
 } from "@/subjects/knowledge-graph/data/curated-confluences";
-import { ALL_NODES } from "@/subjects/knowledge-graph/data/graph-data";
+import { COGNITIVE_NODES as ALL_NODES } from "@/lib/cognitive-nodes";
 import {
   CURATED_CONFLUENCE_EVIDENCE,
   CURATED_CONFLUENCE_EVIDENCE_SOURCES,

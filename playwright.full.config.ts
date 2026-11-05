@@ -12,6 +12,7 @@ export default defineConfig({
   testIgnore: ["smoke.spec.ts", "physics-runtime.spec.ts", "webkit-smoke.spec.ts"],
   fullyParallel: true,
   forbidOnly: isCI,
+  failOnFlakyTests: isCI,
   retries: isCI ? 1 : 0,
   workers: isCI ? 2 : 4,
   timeout: 60_000,

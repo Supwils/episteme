@@ -142,7 +142,9 @@ test("finds an article by a phrase that only exists in its prose", async ({ page
   // The body tier is a network round trip; mobile emulation can exceed the
   // 5s default when the dev server is busy compiling.
   await expect(bodyGroup).toBeVisible({ timeout: 15_000 });
-  await expect(bodyGroup.getByText(BODY_ONLY.title, { exact: false })).toBeVisible();
+  await expect(
+    bodyGroup.locator(".gs-item-title").filter({ hasText: BODY_ONLY.title })
+  ).toBeVisible();
 });
 
 test("the results page answers a shared query URL", async ({ page }) => {

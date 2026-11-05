@@ -1,154 +1,180 @@
 {
   "mingkwai-typewriter-patent": {
     "id": "mingkwai-typewriter-patent",
+    "generationHash": "77cc7c723895080fdb4903814c39642d430b99e26b49a654ae2add6d84d4c4ed",
     "width": 2000,
     "height": 2200,
     "variants": [
       {
         "width": 640,
         "file": "mingkwai-typewriter-patent-640.webp",
-        "bytes": 67550
+        "bytes": 67550,
+        "sha256": "454846810885531cb94e8c9216e9df9c9597b69b2b3818b534f9ddfe62407ec7"
       },
       {
         "width": 1280,
         "file": "mingkwai-typewriter-patent-1280.webp",
-        "bytes": 204060
+        "bytes": 204060,
+        "sha256": "363a2609f5a001dca6654d79e02b596c5fb1995f6e5ac5a8866fdc8dd0368b4e"
       },
       {
         "width": 1920,
         "file": "mingkwai-typewriter-patent-1920.webp",
-        "bytes": 373092
+        "bytes": 373092,
+        "sha256": "301eba99e03f39cc76f6db938caf57fa7b316e306cd5ecbeceb1ecbcc1aef645"
       }
     ],
     "title": "林语堂明快打字机（1952 年美国专利 US2613795 附图）"
   },
   "art-market-salvator-mundi": {
     "id": "art-market-salvator-mundi",
+    "generationHash": "7195381a3891aa2772988873a2d56eeb7c773b06c0503a27e5f8507fa270d5d8",
     "width": 1495,
     "height": 2200,
     "variants": [
       {
         "width": 640,
         "file": "art-market-salvator-mundi-640.webp",
-        "bytes": 61132
+        "bytes": 61132,
+        "sha256": "c43e21569c0950ce06c92fc47dfe9cd0261052161f8b68920b4a1bc92f9294c7"
       },
       {
         "width": 1280,
         "file": "art-market-salvator-mundi-1280.webp",
-        "bytes": 298690
+        "bytes": 298690,
+        "sha256": "216dad7383137823041853e7e571be9ab5697d2f5bffb1a7b11c460a7e4af17c"
       }
     ],
     "title": "莱奥纳多·达·芬奇（传）《救世主》（约1500），胡桃木板油画，2017 年以 4.503 亿美元创拍卖纪录"
   },
   "arts-amiens-flying-buttress": {
     "id": "arts-amiens-flying-buttress",
+    "generationHash": "9bdd64cad9a2057566a1972b8ec84824bf51190b0588bf55665918248019801a",
     "width": 700,
     "height": 662,
     "variants": [
       {
         "width": 640,
         "file": "arts-amiens-flying-buttress-640.webp",
-        "bytes": 34458
+        "bytes": 34458,
+        "sha256": "886b122568f868cd42b7b1bf865205a921b39ddc6eac4d9e12acb4c5201820bc"
       }
     ],
     "title": "亚眠大教堂飞扶壁剖面图解，维奥莱-勒-杜克《法国建筑词典》（1854–1868）插图"
   },
   "arts-arnolfini-portrait": {
     "id": "arts-arnolfini-portrait",
+    "generationHash": "0ec3ea747f2be96b9f487961f21ebfa0edfc2eac4fcc46d5180ccb8f98b3dba2",
     "width": 3840,
     "height": 5253,
     "variants": [
       {
         "width": 640,
         "file": "arts-arnolfini-portrait-640.webp",
-        "bytes": 34064
+        "bytes": 34064,
+        "sha256": "5c4cea911be66d112f66dc538d9a6245bca0b8f86551fee95738149f194037d7"
       },
       {
         "width": 1280,
         "file": "arts-arnolfini-portrait-1280.webp",
-        "bytes": 126654
+        "bytes": 126654,
+        "sha256": "4ec77cb4af3d1447ecc91200fdeb93a9d7192375d71fdc7763d1071b2e6556b2"
       },
       {
         "width": 1920,
         "file": "arts-arnolfini-portrait-1920.webp",
-        "bytes": 339208
+        "bytes": 339208,
+        "sha256": "a774a45da03686b502a97abea089f55d95859ca58357b008fc6cd1b2d2f0d525"
       }
     ],
     "title": "扬·凡·艾克《阿尔诺芬尼夫妇像》（1434），橡木板油画，伦敦国家美术馆藏"
   },
   "arts-birth-of-venus": {
     "id": "arts-birth-of-venus",
+    "generationHash": "28b9f38468b6cfb237aeb7a035546e1ee79b9775c2a6a967c7db50ff10f33b0e",
     "width": 1600,
     "height": 1005,
     "variants": [
       {
         "width": 640,
         "file": "arts-birth-of-venus-640.webp",
-        "bytes": 59592
+        "bytes": 59592,
+        "sha256": "a8c2789429dfc93ad82263b9900eb22c120cb728881c1345ac452a7ba713783c"
       },
       {
         "width": 1280,
         "file": "arts-birth-of-venus-1280.webp",
-        "bytes": 212214
+        "bytes": 212214,
+        "sha256": "df5087bb69e6dbdea57692f318649f6b884100ff0cb5e6c31bc0137a51baf750"
       }
     ],
     "title": "桑德罗·波提切利《维纳斯的诞生》（约1484—1486），布面蛋彩画，佛罗伦萨乌菲兹美术馆藏"
   },
   "arts-black-figure-amphora": {
     "id": "arts-black-figure-amphora",
+    "generationHash": "c9a5a2009788c93aea0ee6813d232f5e7a81791d3d08d6b748119355b14e7d22",
     "width": 3208,
     "height": 4000,
     "variants": [
       {
         "width": 640,
         "file": "arts-black-figure-amphora-640.webp",
-        "bytes": 48400
+        "bytes": 48400,
+        "sha256": "bfa0c066a3c0ae2d92af6f8dbc3e92fc3e7de3a74642bde53b9cb9c0b9cc1f98"
       },
       {
         "width": 1280,
         "file": "arts-black-figure-amphora-1280.webp",
-        "bytes": 159080
+        "bytes": 159080,
+        "sha256": "cf9392405c66f6fdbad106085a84aecfa4e23c525d3e38736ec00870910c334e"
       },
       {
         "width": 1920,
         "file": "arts-black-figure-amphora-1920.webp",
-        "bytes": 302048
+        "bytes": 302048,
+        "sha256": "754282c58026fb6c015b40f96f449c171a79b75aa3fdbcb4a54a39eb00f11c01"
       }
     ],
     "title": "古希腊黑绘陶颈双耳瓶（带盖），传为埃克塞基亚斯作，约公元前540年，纽约大都会艺术博物馆藏"
   },
   "arts-creation-of-adam": {
     "id": "arts-creation-of-adam",
+    "generationHash": "015f3ff028a332bc7fb175d76985efeaf6458d043b0187d00b16dd4f2ab2b095",
     "width": 1920,
     "height": 894,
     "variants": [
       {
         "width": 640,
         "file": "arts-creation-of-adam-640.webp",
-        "bytes": 29284
+        "bytes": 29284,
+        "sha256": "9f8665076cbec9f882fa03e91e9be57c58d0d6894415cc38f3f5c57f9130e6fe"
       },
       {
         "width": 1280,
         "file": "arts-creation-of-adam-1280.webp",
-        "bytes": 85270
+        "bytes": 85270,
+        "sha256": "d1cdb475327642ef4dbeb7bb159a4930aada3617aa31168aa6b9c75ef1eddedd"
       },
       {
         "width": 1920,
         "file": "arts-creation-of-adam-1920.webp",
-        "bytes": 176504
+        "bytes": 176504,
+        "sha256": "37f70750fedde6d2b91bcf3c7d457b049c46835ec9042216c047ee7d11b278a3"
       }
     ],
     "title": "米开朗基罗《创造亚当》（约1511—1512年），梵蒂冈西斯廷礼拜堂天顶湿壁画"
   },
   "arts-descartes-ocular-refraction": {
     "id": "arts-descartes-ocular-refraction",
+    "generationHash": "e75b023a645a08b35690981481be9a04919bd7ccb8fe800baa96edcc877e3ca3",
     "width": 1076,
     "height": 1964,
     "variants": [
       {
         "width": 640,
         "file": "arts-descartes-ocular-refraction-640.webp",
-        "bytes": 102462
+        "bytes": 102462,
+        "sha256": "5c166aa851f9c9a8143004d58b4fcefb8c2d3b6c5c98b6072ff6750e0b220659"
       }
     ],
     "title": "笛卡尔《屈光学》中的眼球折射图解：三个物体的光线经晶状体折射后在眼球底部汇聚成倒像（1637 年莱顿初版）",
@@ -156,85 +182,99 @@
   },
   "arts-durer-drawing-lute": {
     "id": "arts-durer-drawing-lute",
+    "generationHash": "09e18e738f1def45ff574e7db338337ff4ef5484754a82daedadf69954e53b74",
     "width": 998,
     "height": 710,
     "variants": [
       {
         "width": 640,
         "file": "arts-durer-drawing-lute-640.webp",
-        "bytes": 82780
+        "bytes": 82780,
+        "sha256": "16b250a1e2033db6df1911c5915eb5942b1aa18961cbcdc403c2662d7799cc25"
       }
     ],
     "title": "丢勒《量度四书》（1525）木刻插图：画师借助拉线与纱屏，把琵琶的透视缩短轮廓逐点誊画到纸面"
   },
   "arts-durer-lute-perspective": {
     "id": "arts-durer-lute-perspective",
+    "generationHash": "09e18e738f1def45ff574e7db338337ff4ef5484754a82daedadf69954e53b74",
     "width": 998,
     "height": 710,
     "variants": [
       {
         "width": 640,
         "file": "arts-durer-lute-perspective-640.webp",
-        "bytes": 82780
+        "bytes": 82780,
+        "sha256": "16b250a1e2033db6df1911c5915eb5942b1aa18961cbcdc403c2662d7799cc25"
       }
     ],
     "title": "丢勒《画家用透视装置画鲁特琴》，木刻，出自《度量教程》，1525 年"
   },
   "arts-great-wave-kanagawa": {
     "id": "arts-great-wave-kanagawa",
+    "generationHash": "87839c357e68417e01d01b81bec70d091d9b25720f958a3fd06caee177c5650e",
     "width": 4335,
     "height": 2990,
     "variants": [
       {
         "width": 640,
         "file": "arts-great-wave-kanagawa-640.webp",
-        "bytes": 61648
+        "bytes": 61648,
+        "sha256": "103b9b136f3793758cd1381b5700255f565abd786fd4f08935822c755c624a69"
       },
       {
         "width": 1280,
         "file": "arts-great-wave-kanagawa-1280.webp",
-        "bytes": 197128
+        "bytes": 197128,
+        "sha256": "4c05ae3a85e3403c15067e089475fbeee054347082f05c02fc009d20733760a3"
       },
       {
         "width": 1920,
         "file": "arts-great-wave-kanagawa-1920.webp",
-        "bytes": 452820
+        "bytes": 452820,
+        "sha256": "773777a953b3477690f399d2806f4091a8b5ac7abddc2ecf9367a495130611c0"
       }
     ],
     "title": "葛饰北斋《神奈川冲浪里》（约1830—1832），《富岳三十六景》之一，木版套色版画"
   },
   "arts-hagia-sophia-nave": {
     "id": "arts-hagia-sophia-nave",
+    "generationHash": "519b842d29640bf289fcdf66d9210bd4336f6326d66c11037a8ea409d554d84c",
     "width": 1280,
     "height": 1729,
     "variants": [
       {
         "width": 640,
         "file": "arts-hagia-sophia-nave-640.webp",
-        "bytes": 76938
+        "bytes": 76938,
+        "sha256": "9b029721c0171d535913fc4ff8d6ac47b7ceb9b9dfd3d1b67605e9add5451e3f"
       },
       {
         "width": 1280,
         "file": "arts-hagia-sophia-nave-1280.webp",
-        "bytes": 239814
+        "bytes": 239814,
+        "sha256": "6d06bfc4c7bd8afc080b77d67f860228435c2c33aba019c85e1e92bd94d7be00"
       }
     ],
     "title": "福萨蒂石版画《大礼拜厅全景，西望》（1852 年出版的圣索菲亚大教堂内景）"
   },
   "arts-houmuwu-ding": {
     "id": "arts-houmuwu-ding",
+    "generationHash": "31ba0a6c4632bb4c07c02937b1960b0a065b3529cbb951dbff02ca50acde46df",
     "width": 1400,
     "height": 1822,
     "variants": [
       {
         "width": 640,
         "file": "arts-houmuwu-ding-640.webp",
-        "bytes": 86074
+        "bytes": 86074,
+        "sha256": "a90e552f4306616d03914f1d26a63b289065ff8e7d3d442ad0c2988a58037e07"
       },
       {
         "width": 1280,
         "file": "arts-houmuwu-ding-1280.webp",
-        "bytes": 294398
+        "bytes": 294398,
+        "sha256": "c7dc4e67bd70534d27cdf041bf6735c517b3a18e302fb7011d13987c9af22e69"
       }
     ],
     "title": "商代后母戊青铜方鼎（旧称司母戊鼎），中国国家博物馆藏",
@@ -242,398 +282,465 @@
   },
   "arts-libyan-sibyl-study": {
     "id": "arts-libyan-sibyl-study",
+    "generationHash": "12565e974a1a74f3324d97782e4b57c63b961c89e688fd9595ecce1fd43f4de2",
     "width": 1024,
     "height": 1389,
     "variants": [
       {
         "width": 640,
         "file": "arts-libyan-sibyl-study-640.webp",
-        "bytes": 110536
+        "bytes": 110536,
+        "sha256": "2e1a763af53c183d374486fc59e0f42a2adc27d73e467fd1e067b8c501960f7e"
       }
     ],
     "title": "米开朗基罗《利比亚女先知习作》（约 1510–1511），红粉笔纸本，大都会艺术博物馆藏"
   },
   "arts-newton-colour-circle": {
     "id": "arts-newton-colour-circle",
+    "generationHash": "3290eedf9dcb1ceaccc519fe92ea4a3048550e91c2450da129f12dcb209e54ac",
     "width": 788,
     "height": 810,
     "variants": [
       {
         "width": 640,
         "file": "arts-newton-colour-circle-640.webp",
-        "bytes": 28344
+        "bytes": 28344,
+        "sha256": "d7040322dfc4ce85eaa729dbb2fe3bae44882e184701b72cdb5e74481239baf6"
       }
     ],
     "title": "牛顿的色环：《光学》第一卷插图，把光谱七色按音阶比例排列成圆，圆心为白色"
   },
   "arts-pantheon-panini": {
     "id": "arts-pantheon-panini",
+    "generationHash": "51e90a39aee65b4638ceef7970c8724ed883f079ee19996c49b86d6b46f85f79",
     "width": 1280,
     "height": 1669,
     "variants": [
       {
         "width": 640,
         "file": "arts-pantheon-panini-640.webp",
-        "bytes": 94404
+        "bytes": 94404,
+        "sha256": "e88b548b6c539e9774d0f959448d3057ddd2201ddac9921e33304d67ca1c7ac8"
       },
       {
         "width": 1280,
         "file": "arts-pantheon-panini-1280.webp",
-        "bytes": 364250
+        "bytes": 364250,
+        "sha256": "dc04943adb29077dbe02fb43653f5039a068d6206e3484d8ac9ddacc30a95e5f"
       }
     ],
     "title": "乔瓦尼·保罗·帕尼尼《罗马万神殿内景》（约1734年）：从地面仰望格构穹顶与圆孔天窗，游客与祈祷者衬托出巨大尺度"
   },
   "arts-vitruvian-man": {
     "id": "arts-vitruvian-man",
+    "generationHash": "5112eb0e832323faa73424263b6ec0b66cc5c8c3944ab3bcd72022b0741a1c78",
     "width": 1024,
     "height": 1392,
     "variants": [
       {
         "width": 640,
         "file": "arts-vitruvian-man-640.webp",
-        "bytes": 148162
+        "bytes": 148162,
+        "sha256": "13860737cf8e731c5bf2291e65963829cf8f88bb2ce3794456fcc1fc2c9048b4"
       }
     ],
     "title": "达·芬奇《维特鲁威人》：同时内接于圆形与正方形的人体比例研究"
   },
   "conservation-last-supper": {
     "id": "conservation-last-supper",
+    "generationHash": "09c85d99a6fda9dd1b2029b14cc994b1375961300b2e5f1310bcd21038b30c09",
     "width": 9600,
     "height": 4800,
     "variants": [
       {
         "width": 640,
         "file": "conservation-last-supper-640.webp",
-        "bytes": 28406
+        "bytes": 28406,
+        "sha256": "b2491561361eecd18b65c9dbcb1268cfc43130c97d820162ad0bf368dec2e849"
       },
       {
         "width": 1280,
         "file": "conservation-last-supper-1280.webp",
-        "bytes": 113206
+        "bytes": 113206,
+        "sha256": "d6be4d7af97862c51b51d18514e16320875441dfcc49ae2fa510451c94fe06af"
       },
       {
         "width": 1920,
         "file": "conservation-last-supper-1920.webp",
-        "bytes": 266094
+        "bytes": 266094,
+        "sha256": "b93e443b051c25e69f37cbd50693d476496f0c31c54895f2680b5e4581f474d0"
       }
     ],
     "title": "莱奥纳多·达·芬奇《最后的晚餐》（1495–1498），米兰圣玛利亚感恩教堂餐厅墙壁，图为 1978–1999 年大修后的面貌"
   },
   "digital-humanities-van-gogh-met": {
     "id": "digital-humanities-van-gogh-met",
+    "generationHash": "4b69a808e471a557c1ae5a54291e2a1922080601248c15122bb17a3097a7fc44",
     "width": 1503,
     "height": 1900,
     "variants": [
       {
         "width": 640,
         "file": "digital-humanities-van-gogh-met-640.webp",
-        "bytes": 143934
+        "bytes": 143934,
+        "sha256": "65c5c9d95f6b95e2c728e54314bf79b765802bf67740c3d127a54ef76d9a6113"
       },
       {
         "width": 1280,
         "file": "digital-humanities-van-gogh-met-1280.webp",
-        "bytes": 459684
+        "bytes": 459684,
+        "sha256": "89d7db12733399e85c856f7715906c935bc739b6fadb403cec4e79310542f095"
       }
     ],
     "title": "文森特·梵高《戴草帽的自画像》（1887），布面油画，大都会艺术博物馆藏——开放获取高清图像库的一例"
   },
   "farnsworth-house-exterior-highsmith": {
     "id": "farnsworth-house-exterior-highsmith",
+    "generationHash": "12e0fc78d5a6ca178fb22a04e9623155affde309cc511020855dfa898f78bb4d",
     "width": 1280,
     "height": 999,
     "variants": [
       {
         "width": 640,
         "file": "farnsworth-house-exterior-highsmith-640.webp",
-        "bytes": 72846
+        "bytes": 72846,
+        "sha256": "82b2746180ca6ce4a5974a65323351524df10204b182b7065995144bcb6370d6"
       },
       {
         "width": 1280,
         "file": "farnsworth-house-exterior-highsmith-1280.webp",
-        "bytes": 234412
+        "bytes": 234412,
+        "sha256": "1ad0017c5b189166fc5de8998b12c10c0f9cd4d11ce927b962a956f663e285ca"
       }
     ],
     "title": "范斯沃斯住宅外观——白色钢架悬挑出架空层，整面落地玻璃把室内完全敞开给福克斯河边的草地"
   },
   "generative-ai-theatre-opera-spatial": {
     "id": "generative-ai-theatre-opera-spatial",
+    "generationHash": "55f83b779b16ad2d4c4db1f6a089774fc3d44d7ebe1469c04ca22851deb7dfe9",
     "width": 2048,
     "height": 1365,
     "variants": [
       {
         "width": 640,
         "file": "generative-ai-theatre-opera-spatial-640.webp",
-        "bytes": 32860
+        "bytes": 32860,
+        "sha256": "25da02e117c499bd6924b621697fb068b1ca4015713a9e6d1713a42ee21b6601"
       },
       {
         "width": 1280,
         "file": "generative-ai-theatre-opera-spatial-1280.webp",
-        "bytes": 117516
+        "bytes": 117516,
+        "sha256": "619d18bf26b2eaaf09a64b4c3f5d447b592aabbff869c2491e419d146081d5f5"
       },
       {
         "width": 1920,
         "file": "generative-ai-theatre-opera-spatial-1920.webp",
-        "bytes": 229380
+        "bytes": 229380,
+        "sha256": "d0b1ab8a77d6b3a2a39f5a991b2eb9b75840d43cbf9eb7a16fa94b6321995504"
       }
     ],
     "title": "《太空歌剧院》（Théâtre D'opéra Spatial，2022），贾森·艾伦用 Midjourney 生成，获科罗拉多州博览会数字艺术一等奖"
   },
   "museums-grande-galerie-hubert-robert": {
     "id": "museums-grande-galerie-hubert-robert",
+    "generationHash": "7bdbc70b9d2c5573115cdfaa50c4fce3cfadb65810bff2ccef5afbf49e94a347",
     "width": 8472,
     "height": 6614,
     "variants": [
       {
         "width": 640,
         "file": "museums-grande-galerie-hubert-robert-640.webp",
-        "bytes": 55860
+        "bytes": 55860,
+        "sha256": "5230e7b2b8932b69957899e1769d62a0c8ce3701de24076ac5e2dc4c7d81ffca"
       },
       {
         "width": 1280,
         "file": "museums-grande-galerie-hubert-robert-1280.webp",
-        "bytes": 176724
+        "bytes": 176724,
+        "sha256": "9dac6e03ef7147c78b33a067623438fa9d5440a052897995be0d99ffb67abbc9"
       },
       {
         "width": 1920,
         "file": "museums-grande-galerie-hubert-robert-1920.webp",
-        "bytes": 370186
+        "bytes": 370186,
+        "sha256": "3996614cf4573a1bae79604012b914d780f14423bca4b638089684eec412c580"
       }
     ],
     "title": "于贝尔·罗贝尔《卢浮宫大画廊改造方案》（1796），布面油画，卢浮宫藏"
   },
   "ni-zan-woods-valleys-mount-yu": {
     "id": "ni-zan-woods-valleys-mount-yu",
+    "generationHash": "4ef02e15f79692f465290099d4a96dcce7cd8ff39ab0d6173a1fc187c1a8a30c",
     "width": 1457,
     "height": 1941,
     "variants": [
       {
         "width": 640,
         "file": "ni-zan-woods-valleys-mount-yu-640.webp",
-        "bytes": 68954
+        "bytes": 68954,
+        "sha256": "96fe8050786f70dc53935245e8b022ea08fbbefecf118f59a02df8de37d78a9d"
       },
       {
         "width": 1280,
         "file": "ni-zan-woods-valleys-mount-yu-1280.webp",
-        "bytes": 270168
+        "bytes": 270168,
+        "sha256": "40727ecad4acf22fd3b5f1b0fbd0122471d57f1d4e0734f36827652b4a0a1f93"
       }
     ],
     "title": "倪瓒《虞山林壑图》轴（1372 年，大都会艺术博物馆藏，编号 1973.120.8）"
   },
   "oceanic-tukukino-lindauer": {
     "id": "oceanic-tukukino-lindauer",
+    "generationHash": "3cc04b356d4d9c40b07c240e513d3a96d412eabf63e9a222bf246fc055ae2e1a",
     "width": 1968,
     "height": 2624,
     "variants": [
       {
         "width": 640,
         "file": "oceanic-tukukino-lindauer-640.webp",
-        "bytes": 53478
+        "bytes": 53478,
+        "sha256": "51145858696c733dfb1ceb00660bfc7897e386b53e77f8264ada453e2f2f15b1"
       },
       {
         "width": 1280,
         "file": "oceanic-tukukino-lindauer-1280.webp",
-        "bytes": 139066
+        "bytes": 139066,
+        "sha256": "2a3abaee164cc4c355ca24daa2f974c6aef43a3983f35b57cd053f2255e6ab8f"
       },
       {
         "width": 1920,
         "file": "oceanic-tukukino-lindauer-1920.webp",
-        "bytes": 247156
+        "bytes": 247156,
+        "sha256": "3947becf5dd7cd1f045c009a8951065fcd9b746edb204c6aab5f5e24d641c32f"
       }
     ],
     "title": "戈特弗里德·林道尔《图库基诺》（1878），描绘面带传统纹面（tā moko）的毛利酋长"
   },
   "provenance-emmaus-van-meegeren": {
     "id": "provenance-emmaus-van-meegeren",
+    "generationHash": "0b9ca3b7b86f9852b5721dff95e225c5442ddb6e008004c19507e17e345e7ee6",
     "width": 2880,
     "height": 2617,
     "variants": [
       {
         "width": 640,
         "file": "provenance-emmaus-van-meegeren-640.webp",
-        "bytes": 25622
+        "bytes": 25622,
+        "sha256": "4e17fea6746864ff7d9830bd774e3c40b37d33e26a671514b76f03cae48d8f0e"
       },
       {
         "width": 1280,
         "file": "provenance-emmaus-van-meegeren-1280.webp",
-        "bytes": 91264
+        "bytes": 91264,
+        "sha256": "fd69be89ffb3c1b40e0b0dfcc912a9b7aa78bb44008bc2330fdc4cee98062978"
       },
       {
         "width": 1920,
         "file": "provenance-emmaus-van-meegeren-1920.webp",
-        "bytes": 176348
+        "bytes": 176348,
+        "sha256": "2285bf84712d863cf3bfefdb949093da9317e531753abeec8390948ddfc71697"
       }
     ],
     "title": "汉·范·米格伦伪作《以马忤斯的晚餐》（1937），曾被鉴定为维米尔真迹，鹿特丹博伊曼斯·范伯宁恩美术馆藏"
   },
   "visual-culture-bruant-poster": {
     "id": "visual-culture-bruant-poster",
+    "generationHash": "ca5a77e584eca0a9340da4960195e032405df02457c14000aef9feccde669fb4",
     "width": 2053,
     "height": 3000,
     "variants": [
       {
         "width": 640,
         "file": "visual-culture-bruant-poster-640.webp",
-        "bytes": 49878
+        "bytes": 49878,
+        "sha256": "319893434982ff62dca2f428e6ebd58a8d657c3336d4cf662e64a328121ca474"
       },
       {
         "width": 1280,
         "file": "visual-culture-bruant-poster-1280.webp",
-        "bytes": 152538
+        "bytes": 152538,
+        "sha256": "7fe8ce520a7fddd732f140d8370a0b3b0516ec29712ba26ea6ee5221f3a2f779"
       },
       {
         "width": 1920,
         "file": "visual-culture-bruant-poster-1920.webp",
-        "bytes": 277558
+        "bytes": 277558,
+        "sha256": "3d72db59d7f56eddc3f04f32fb1c320f7bdcb74899fd3f22f348f91b830341f7"
       }
     ],
     "title": "图卢兹-罗特列克《大使酒馆：阿里斯蒂德·布吕昂》（1892），石版海报，大都会艺术博物馆藏"
   },
   "wen-zhengming-garden-album-leaf": {
     "id": "wen-zhengming-garden-album-leaf",
+    "generationHash": "5153d3a92ae772ede974029190f47dddab9650ed4cb8d65860f8ec7f1c8a566f",
     "width": 1280,
     "height": 1134,
     "variants": [
       {
         "width": 640,
         "file": "wen-zhengming-garden-album-leaf-640.webp",
-        "bytes": 54694
+        "bytes": 54694,
+        "sha256": "d4d6d729ed4cecc904a1ec79c10bda2bf2aabbcb2a906216532c296f661c3c8a"
       },
       {
         "width": 1280,
         "file": "wen-zhengming-garden-album-leaf-1280.webp",
-        "bytes": 313424
+        "bytes": 313424,
+        "sha256": "fb4db75120aa9e3621b1db4e4e3f1acb58df508dcb4c6b98a3f4da8e87499be0"
       }
     ],
     "title": "文徵明《拙政园图诗》册页之一（1551 年，大都会艺术博物馆藏，编号 1979.458.1a–ii）"
   },
   "yingzao-fashi-bracket-section": {
     "id": "yingzao-fashi-bracket-section",
+    "generationHash": "4955be1ae3921f6ec9bcd743ca93855bf683f85ab478e7d42cf01fe030cc0e68",
     "width": 837,
     "height": 1087,
     "variants": [
       {
         "width": 640,
         "file": "yingzao-fashi-bracket-section-640.webp",
-        "bytes": 44410
+        "bytes": 44410,
+        "sha256": "53fd42fc67b16d0e5605323d8436152526f606e467dde586226b502462e746bd"
       }
     ],
     "title": "《营造法式》图样：殿堂剖面侧样中的斗拱（民国影印本书页）"
   },
   "arts-duerer-self-portrait": {
     "id": "arts-duerer-self-portrait",
+    "generationHash": "bafce199f99cd46cd1f3e6bcdc1236c1a6ee91d53cc25f08736db4b6deff7f60",
     "width": 1600,
     "height": 2212,
     "variants": [
       {
         "width": 640,
         "file": "arts-duerer-self-portrait-640.webp",
-        "bytes": 37834
+        "bytes": 37834,
+        "sha256": "214dc333d59138432c529db43b467c70b655b73f1c54d0b560a815eea876aaff"
       },
       {
         "width": 1280,
         "file": "arts-duerer-self-portrait-1280.webp",
-        "bytes": 180518
+        "bytes": 180518,
+        "sha256": "5c00b1d03475c5b3ae0f1bf291300b85879d4aab54e3170302530e7e7a9a673a"
       }
     ],
     "title": "阿尔布雷希特·丢勒《自画像》，1500 年，木板油画，慕尼黑老绘画陈列馆藏"
   },
   "boulevard-du-temple-daguerre": {
     "id": "boulevard-du-temple-daguerre",
+    "generationHash": "e8c8eaefdbc984752cd72d04ce1ed5a9c01b90920e1dba463f389b907d08d8ae",
     "width": 1920,
     "height": 1379,
     "variants": [
       {
         "width": 640,
         "file": "boulevard-du-temple-daguerre-640.webp",
-        "bytes": 80452
+        "bytes": 80452,
+        "sha256": "b81ba9bcedb8df402459701078d597c6089163ca8b8ae193089d60d863cd01ab"
       },
       {
         "width": 1280,
         "file": "boulevard-du-temple-daguerre-1280.webp",
-        "bytes": 276574
+        "bytes": 276574,
+        "sha256": "47651fc623807f27de073fbf72a9c8e43e89b3da96519386bd0e43945259919d"
       },
       {
         "width": 1920,
         "file": "boulevard-du-temple-daguerre-1920.webp",
-        "bytes": 460966
+        "bytes": 460966,
+        "sha256": "d452a43859e7352466e8b9ec5ed381cbfc8c93f4d4957de9ac2c7dcc6e82edbe"
       }
     ],
     "title": "达盖尔《圣殿大道》（1838 年），人类历史上第一张拍到人物的摄影作品"
   },
   "durer-knight-death-devil": {
     "id": "durer-knight-death-devil",
+    "generationHash": "827862c62fb4c9d08c5ec3f9545f3d9ec35f8d4e1a53490e66106142014cca42",
     "width": 1280,
     "height": 1643,
     "variants": [
       {
         "width": 640,
         "file": "durer-knight-death-devil-640.webp",
-        "bytes": 125852
+        "bytes": 125852,
+        "sha256": "be9b8f687d77731a132ac3d5abbca6bc23bccbb1f9545fa32dc7efd38f431599"
       },
       {
         "width": 1280,
         "file": "durer-knight-death-devil-1280.webp",
-        "bytes": 450890
+        "bytes": 450890,
+        "sha256": "b5d6d4e447597176660c0c9867e53b63121a30c601b2ac5e1ded6ff87d3a811b"
       }
     ],
     "title": "丢勒铜版雕刻《骑士、死神与魔鬼》（1513 年，大都会艺术博物馆藏印本）"
   },
   "arts-ajanta-padmapani": {
     "id": "arts-ajanta-padmapani",
+    "generationHash": "23ae4ccdeec0b9ec055094e882575eafe0c790ab25b301965e90aa48f9effe18",
     "width": 1797,
     "height": 2104,
     "variants": [
       {
         "width": 640,
         "file": "arts-ajanta-padmapani-640.webp",
-        "bytes": 84794
+        "bytes": 84794,
+        "sha256": "901960ce80cef024b0e8ae17ebb2ebd82b416220525a64bef6fbfff534681f0f"
       },
       {
         "width": 1280,
         "file": "arts-ajanta-padmapani-1280.webp",
-        "bytes": 327358
+        "bytes": 327358,
+        "sha256": "eb786ec7dd865a83fbe2faef52b39cba06771571daa8fb9f6e85efe22edd8ad6"
       }
     ],
     "title": "阿旃陀第1窟壁画《持莲花菩萨》（Padmapani，约5—6世纪），印度马哈拉施特拉邦"
   },
   "arts-benin-oba-plaque": {
     "id": "arts-benin-oba-plaque",
+    "generationHash": "fbe2e088ba63df8c494fa07da0b735efc807db28d28e71bd9776ccc215b494f9",
     "width": 1600,
     "height": 2400,
     "variants": [
       {
         "width": 640,
         "file": "arts-benin-oba-plaque-640.webp",
-        "bytes": 84516
+        "bytes": 84516,
+        "sha256": "616f9427f3b2081b09a6294b498ffbc1072fb295de173d56292b81808e713b12"
       },
       {
         "width": 1280,
         "file": "arts-benin-oba-plaque-1280.webp",
-        "bytes": 326074
+        "bytes": 326074,
+        "sha256": "34dbf61a18b0758ed2893878693603711da556aebfbafbbf3214929089ac7b74"
       }
     ],
     "title": "贝宁王国黄铜饰板《奥巴（或首领）像》（16—17世纪，今尼日利亚），大都会艺术博物馆藏（1991.17.16）"
   },
   "arts-blue-quran-folio": {
     "id": "arts-blue-quran-folio",
+    "generationHash": "60d788e8fc68a958102bed95d3faaec3d998e762aad90b8642c5dcc27d7aa1d7",
     "width": 3791,
     "height": 2581,
     "variants": [
       {
         "width": 640,
         "file": "arts-blue-quran-folio-640.webp",
-        "bytes": 67984
+        "bytes": 67984,
+        "sha256": "13db4890179c3d3bd6fed52708d77865001c72414c1d4f9cb63551842ba4820f"
       },
       {
         "width": 1280,
         "file": "arts-blue-quran-folio-1280.webp",
-        "bytes": 238144
+        "bytes": 238144,
+        "sha256": "5907957b402393db3f93eb33cc1ec7f280df66d019ad2e6271e865b31bc75e62"
       },
       {
         "width": 1920,
         "file": "arts-blue-quran-folio-1920.webp",
-        "bytes": 461412
+        "bytes": 461412,
+        "sha256": "d51ec149b76e0102e90f2b87c5cb0dd7f6431252d82f6491c4a82abdfe0c20ab"
       }
     ],
     "title": "蓝色《古兰经》散叶（9—10世纪，可能为突尼斯凯鲁万），金汁库法体书于染蓝羊皮纸，大都会艺术博物馆藏（2004.88）",
@@ -641,113 +748,132 @@
   },
   "arts-christ-pantocrator-sinai": {
     "id": "arts-christ-pantocrator-sinai",
+    "generationHash": "404ef1ef7a424254403f87a9b6425270485aaaf92778dc4b60de4398191158b3",
     "width": 1280,
     "height": 2388,
     "variants": [
       {
         "width": 640,
         "file": "arts-christ-pantocrator-sinai-640.webp",
-        "bytes": 180274
+        "bytes": 180274,
+        "sha256": "410b778dad76831da242c40a4406f4175227c53a70f3e3e6ccd8496357063dac"
       },
       {
         "width": 1280,
         "file": "arts-christ-pantocrator-sinai-1280.webp",
-        "bytes": 498564
+        "bytes": 498564,
+        "sha256": "715e4a3bc73596cb68ed630c095312558e26ba78f9f092f9b2e6b5a948eb3020"
       }
     ],
     "title": "《全能者基督》蜡彩圣像（6世纪），西奈圣凯瑟琳修道院藏——拜占庭破坏圣像运动的幸存杰作"
   },
   "arts-hiroshige-kameido-plum": {
     "id": "arts-hiroshige-kameido-plum",
+    "generationHash": "09385d1e5d906e39835f3a86838d1c9732bdcd0e8ac6b69a1a7abb9c92199d3c",
     "width": 1024,
     "height": 1505,
     "variants": [
       {
         "width": 640,
         "file": "arts-hiroshige-kameido-plum-640.webp",
-        "bytes": 109486
+        "bytes": 109486,
+        "sha256": "fa88e07a278f44ee47995d8455f42c04bcd84f878ffbbccc7ce1891b028de822"
       }
     ],
     "title": "歌川广重《名所江户百景·龟户梅屋铺》（1857），木版套色版画，荷兰国立博物馆藏版"
   },
   "arts-hume-allan-ramsay": {
     "id": "arts-hume-allan-ramsay",
+    "generationHash": "ce5cf7ebdcf9b720762f22959454e59173eefab7a5996908d713da74893f6bdf",
     "width": 5776,
     "height": 7080,
     "variants": [
       {
         "width": 640,
         "file": "arts-hume-allan-ramsay-640.webp",
-        "bytes": 18112
+        "bytes": 18112,
+        "sha256": "c50453d217bde1207af0dcffcea10684dcbb249993ed3f810ab102f0f7c651f1"
       },
       {
         "width": 1280,
         "file": "arts-hume-allan-ramsay-1280.webp",
-        "bytes": 66982
+        "bytes": 66982,
+        "sha256": "54071b078f97c766a92f3ca0f5e9c0fab0d70de0dd6951d0775d014404ad35eb"
       },
       {
         "width": 1920,
         "file": "arts-hume-allan-ramsay-1920.webp",
-        "bytes": 145952
+        "bytes": 145952,
+        "sha256": "c35b566d47d6caab0fde2387e7eedf8bb74d56638617aba72545e6330b0c2634"
       }
     ],
     "title": "艾伦·拉姆齐《大卫·休谟肖像》（1766），布面油画，苏格兰国家画廊藏"
   },
   "arts-lantingxu-scroll": {
     "id": "arts-lantingxu-scroll",
+    "generationHash": "65fb1f023de89ae463340b78551ce636c4ef852b91c2dcdb6327c011a6d50c45",
     "width": 3840,
     "height": 1259,
     "variants": [
       {
         "width": 640,
         "file": "arts-lantingxu-scroll-640.webp",
-        "bytes": 37886
+        "bytes": 37886,
+        "sha256": "15a5d829ed00f7183d09e286b23e24bf805a136079d6efaf1c19d3f2e84cffd1"
       },
       {
         "width": 1280,
         "file": "arts-lantingxu-scroll-1280.webp",
-        "bytes": 128498
+        "bytes": 128498,
+        "sha256": "d374e312c345c5d162c4947b4c8bf4addb6d6884b6eeb62d7a3496dc83dc5060"
       },
       {
         "width": 1920,
         "file": "arts-lantingxu-scroll-1920.webp",
-        "bytes": 292932
+        "bytes": 292932,
+        "sha256": "4be338adcbad69d2940932f133889cf669d68ef46eb0f1c07704bc74f5031d83"
       }
     ],
     "title": "传（东晋）王羲之《兰亭集序》，唐冯承素摹本（神龙本）局部全卷，北京故宫博物院藏"
   },
   "arts-school-of-athens": {
     "id": "arts-school-of-athens",
+    "generationHash": "de7a13b305c15d4cbdf2e6d8ced5cc50dd788e7056a768c7733757b7d100c132",
     "width": 1700,
     "height": 1319,
     "variants": [
       {
         "width": 640,
         "file": "arts-school-of-athens-640.webp",
-        "bytes": 68700
+        "bytes": 68700,
+        "sha256": "83a889b96054749beac6cd1cb38d700fddc071ffa45b85c00159c1395d5796b6"
       },
       {
         "width": 1280,
         "file": "arts-school-of-athens-1280.webp",
-        "bytes": 238526
+        "bytes": 238526,
+        "sha256": "3df6c50bf42e841e5edf0cfc0881c153e5b18460dd0142d217eced9e52dbef84"
       }
     ],
     "title": "拉斐尔《雅典学院》（1509—1511），湿壁画，梵蒂冈宗座宫签字厅"
   },
   "arts-villalpando-plaza-mayor": {
     "id": "arts-villalpando-plaza-mayor",
+    "generationHash": "9127d0f2e4ffb0f7bca93675d72ea379a3eea009abbdb2b1dcaa27c61e2084bd",
     "width": 1700,
     "height": 1304,
     "variants": [
       {
         "width": 640,
         "file": "arts-villalpando-plaza-mayor-640.webp",
-        "bytes": 70646
+        "bytes": 70646,
+        "sha256": "1f57ad1a1cc5d77252ea6a1573c8649f2627163057d281a2441db923c830b060"
       },
       {
         "width": 1280,
         "file": "arts-villalpando-plaza-mayor-1280.webp",
-        "bytes": 248302
+        "bytes": 248302,
+        "sha256": "3c8de411c273838c8b7d2e204bcf646def11d600fb498c0f793d020522b2ac21"
       }
     ],
     "title": "克里斯托瓦尔·德·比利亚尔潘多《墨西哥城主广场图》（约1695），布面油画，墨西哥殖民时期巴洛克"

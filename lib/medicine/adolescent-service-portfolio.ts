@@ -138,8 +138,7 @@ function portfolioFrom(
   const selectedIds = new Set(options.map((option) => option.id));
   const equityWeight = clamp(constraints.equityWeight, 1, 3);
   const realizedOptions = options.map((option): RealizedAdolescentServiceOption => {
-    const assumedCostUnits =
-      option.costUnits * (assumptions[option.id]?.costMultiplier ?? 1);
+    const assumedCostUnits = option.costUnits * (assumptions[option.id]?.costMultiplier ?? 1);
     const assumedBenefitUnits =
       option.benefitUnits * (assumptions[option.id]?.effectMultiplier ?? 1);
     const modifier = pathwayModifier(option.id, selectedIds);
@@ -222,9 +221,7 @@ export function selectAdolescentServicePortfolio(
   let best = emptyPortfolio(constraints);
 
   for (let mask = 1; mask < 1 << ADOLESCENT_SERVICE_OPTIONS.length; mask++) {
-    const options = ADOLESCENT_SERVICE_OPTIONS.filter(
-      (_, index) => (mask & (1 << index)) !== 0
-    );
+    const options = ADOLESCENT_SERVICE_OPTIONS.filter((_, index) => (mask & (1 << index)) !== 0);
     const candidate = portfolioFrom(options, constraints, assumptions);
     if (!candidate.isFeasible) continue;
 

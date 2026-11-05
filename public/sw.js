@@ -102,10 +102,13 @@ async function readCached(request, cacheName) {
 }
 
 async function storeResponse(request, response, cacheName, limit) {
-  if (!permitsStorage(request) || !response.ok) return;
+  if (!permitsStorage(request)) return;
   // Chrome refuses a cached `redirected` response for navigations; serving it
   // offline would surface a network error instead of the fallback page.
-  if (!permitsResponse(request, response)) {
+  if (
+    hasDirective(response.headers, ["private", "no-store", "no-cache"]) ||
+    (response.redirected && request.mode === "navigate")
+  ) {
     try {
       await (await caches.open(cacheName)).delete(request);
     } catch {
@@ -113,6 +116,9 @@ async function storeResponse(request, response, cacheName, limit) {
     }
     return;
   }
+  // An ordinary outage keeps the previous public copy. Explicit revocation
+  // above must still remove it even when the response itself is an HTTP error.
+  if (!response.ok) return;
   // Clone BEFORE the first await: once the page starts reading the body,
   // clone() throws and the asset silently never reaches the cache.
   let copy;

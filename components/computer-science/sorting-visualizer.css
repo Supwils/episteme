@@ -1,0 +1,9 @@
+.sorting-visualizer {
+  --sorting-active: #e0a458;
+  --sorting-sorted: #98c379;
+}
+
+.light .sorting-visualizer {
+  --sorting-active: #8b4b16;
+  --sorting-sorted: #356f32;
+}

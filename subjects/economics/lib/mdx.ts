@@ -101,7 +101,7 @@ function readMdxFile<T>(
     safeParse: (data: unknown) => {
       success: boolean;
       data?: unknown;
-      error?: { issues: { path: (string | number)[]; message: string }[] };
+      error?: { issues: { path: PropertyKey[]; message: string }[] };
     };
   }
 ): T | null {
@@ -118,7 +118,7 @@ function readMdxFile<T>(
           frontmatter = parsed.data as Record<string, unknown>;
         } else if (process.env.NODE_ENV === "development") {
           const details = parsed
-            .error!.issues.map((i) => `${i.path.join(".")}: ${i.message}`)
+            .error!.issues.map((i) => `${i.path.map(String).join(".")}: ${i.message}`)
             .join("; ");
           console.warn(`[economics] frontmatter validation failed for ${nextSlug}: ${details}`);
         }

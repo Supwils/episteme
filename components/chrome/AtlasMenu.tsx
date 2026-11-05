@@ -96,7 +96,10 @@ export function AtlasMenu({ triggers }: { triggers: "clusters" | "single" }) {
   });
 
   return (
-    <div ref={rootRef} className="flex items-center">
+    <div
+      ref={rootRef}
+      className={triggers === "single" ? "hidden items-center lg:flex" : "flex items-center"}
+    >
       {triggers === "clusters" ? (
         <ul className="m-0 hidden list-none items-center gap-0.5 p-0 lg:flex">
           {DOMAIN_CLUSTERS.map((cluster) => (

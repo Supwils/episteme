@@ -2,7 +2,7 @@ import {
   ADOLESCENT_SERVICE_OPTIONS,
   type AdolescentServicePortfolio,
   type AdolescentServiceOption,
-} from "@/subjects/medicine/lib/adolescent-service-portfolio";
+} from "@/lib/medicine/adolescent-service-portfolio";
 
 const LAYER_COLORS: Record<AdolescentServiceOption["layer"], string> = {
   promotion: "#6aa7d8",
@@ -31,17 +31,8 @@ export function AdolescentServiceStackDiagram({
       }`}
       data-testid="adolescent-service-stack"
     >
-      <title>
-        六层服务栈从全校促进、定向支持和社区外展，连接适龄入口、匹配照护与连续导航
-      </title>
-      <line
-        x1="58"
-        y1="42"
-        x2="58"
-        y2="464"
-        stroke="var(--color-border-faint)"
-        strokeWidth="2"
-      />
+      <title>六层服务栈从全校促进、定向支持和社区外展，连接适龄入口、匹配照护与连续导航</title>
+      <line x1="58" y1="42" x2="58" y2="464" stroke="var(--color-border-faint)" strokeWidth="2" />
       <path
         d="M50 452 L58 466 L66 452"
         fill="none"

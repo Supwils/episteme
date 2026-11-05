@@ -1,5 +1,5 @@
 ---
-summary: "渗透由半透膜两侧溶剂的化学势差驱动，压力与活度共同决定方向。渗透压是维持平衡所需的压力差；水通道、溶质主动运输和离子驱动的化学渗透各有不同角色。"
+summary: "通过一毫摩尔溶液的水柱估算和化学势推导，解释渗透压、活度、外加压力与膜选择性。水通道主要改变通透性，细胞和组织的长期流向还需考虑溶质运输、屏障与压力反馈。"
 id: 渗透不是扩散
 title: 渗透：半透膜两侧的水为何净迁移
 title_en: "Osmosis: Solvent Chemical Potential across a Membrane"
@@ -7,7 +7,7 @@ period: 1887年 — 至今
 era: modern
 tags: [渗透, 渗透压, 化学势, 水通道, 依数性, 化学渗透]
 status: published
-updated: 2026-10-30
+updated: 2026-11-04
 related:
   [
     细胞膜与跨膜运输,
@@ -50,6 +50,34 @@ $$\Pi\simeq c_sRT.$$
 
 这个式子与理想气体状态方程相似，但不能据此说溶质在膜上像气体一样直接撞出全部渗透压。它们共享的是稀体系混合自由能中的统计结构。水分子在两个方向都能穿膜，净流量是两方向交换不平衡的结果；平衡时净流量为零，也不表示每个分子都停止通过。
 
+## 一个一毫摩尔溶液，能顶起多高的水柱
+
+取自拟理想稀溶液，溶质不解离也不能透膜，温度为300开尔文，浓度为1毫摩尔每升。换成SI单位是1摩尔每立方米，而不是0.001摩尔每立方米。范特霍夫式给出
+
+$$
+\Pi\simeq 1\times8.314\times300
+\simeq2.49\times10^3\ \mathrm{Pa}.
+$$
+
+若水密度近似为1000千克每立方米，这个压差对应 $h=\Pi/(\rho g)\simeq0.254$ 米的水柱。分子浓度看起来很小，平衡所需的机械压差仍能达到可见尺度。若用两侧大储液池近似维持浓度，可直接比较这两种压力；有限小容器中水迁移会稀释溶液，最终还需联立体积和溶质守恒。[6]
+
+如果在溶液侧施加3千帕的额外压力，在这套理想近似下就超过了2.49千帕的渗透压；水的净驱动力可以指向纯水侧。把方向仅由“浓”“稀”决定的口诀改成化学势比较，便能解释反渗透，无需改变水分子的热运动方向。
+
+## 为什么活度式会化成粒子浓度式
+
+在同温条件下，液态水化学势的压力微分为 $d\mu_w=\bar V_w\,dp$。纯水侧与溶液侧达到平衡时，压力贡献要抵消 $RT\ln a_w$。若偏摩尔体积近似不变，就得到上面的活度形式。
+
+对理想二元稀溶液，$a_w\simeq x_w$，且
+
+$$
+-\ln x_w=-\ln\frac{n_w}{n_w+n_s}
+\simeq\frac{n_s}{n_w}.
+$$
+
+再利用 $n_w\bar V_w\simeq V$，便得到 $\Pi\simeq RTn_s/V$。因此依数性来自稀混合的自由能近似；浓度增大、离子相互作用显著或组分不再被膜完全阻挡时，每一步都应重新检查。
+
+同一种溶质若能在两侧自由交换，其浓度差就可能随时间消失，不能持续维持原来的渗透驱动力。只列溶液中的粒子总数，还不足以预测特定膜两侧的长期体积变化；必须同时说明哪些粒子能过膜，以及观察的时间尺度。
+
 ## 水通道改变的是通透性
 
 1988 年，Denker、Smith、Kuhajda 与 Agre 报告从红细胞和肾小管膜纯化一种约 28 kDa 的蛋白；原论文仍把其生理功能列为未定。[3] 1992 年，Preston 等人将 CHIP28 的 RNA 注入非洲爪蟾卵母细胞，观察到渗透性水通透性显著增加，支持它作为膜水通道的功能。[4] 纯化蛋白与证明水通道功能是两步，不能合写成“1990 年代初才分离出来”。
@@ -77,3 +105,5 @@ $$\Pi\simeq c_sRT.$$
 3. Denker, B. M., et al. [“Identification, purification, and partial characterization of a novel Mr 28,000 integral membrane protein from erythrocytes and renal tubules.”](https://jscholarship.library.jhu.edu/bitstream/handle/1774.2/33905/J.%20Biol.%20Chem.-1988-Denker-15634-42.pdf) _Journal of Biological Chemistry_ 263 (1988): 15634–15642.
 4. Preston, G. M., et al. [“Appearance of water channels in Xenopus oocytes expressing red cell CHIP28 protein.”](https://pubmed.ncbi.nlm.nih.gov/1373524/) _Science_ 256 (1992): 385–387. DOI: 10.1126/science.256.5055.385.
 5. Levick, J. R., and Michel, C. C. [“Microvascular fluid exchange and the revised Starling principle.”](https://doi.org/10.1093/cvr/cvq062) _Cardiovascular Research_ 87 (2010): 198–210。[作者综述全文副本](https://www.vodderakademie.com/fileadmin/content_redakteure/revised_Starling_-___microvascular_fluid_exchange.pdf)。
+
+6. MIT 5.60，_Thermodynamics and Kinetics_，2008课程所附第14讲（2007版讲义）。用于化学势驱动平衡与半透膜的概念背景；正文显式列出压力换算的近似。[原始课程讲义](https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/55b68da1cdb6fbb096322a36b32bdc68_lec_14.pdf)。

@@ -1,34 +1,16 @@
+import { DOMAIN_IDENTITIES, type DomainId } from "./domain-identity";
 import { KNOWLEDGE_LEVELS, type KnowledgeLevel } from "./knowledge-levels";
 
 export const KNOWLEDGE_STAGES = KNOWLEDGE_LEVELS;
 export type KnowledgeStageId = KnowledgeLevel;
 
-export const KNOWLEDGE_DOMAINS = {
-  "universe-physics": { label: "物理学", href: "/universe-physics" },
-  cosmology: { label: "宇宙学", href: "/cosmology" },
-  chemistry: { label: "化学", href: "/chemistry" },
-  "earth-science": { label: "地球科学", href: "/earth-science" },
-  "life-science": { label: "生命科学", href: "/life-science" },
-  medicine: { label: "医学", href: "/medicine" },
-  mathematics: { label: "数学", href: "/mathematics" },
-  "computer-science": { label: "计算机科学", href: "/computer-science" },
-  psychology: { label: "心理学", href: "/psychology" },
-  philosophy: { label: "哲学", href: "/philosophy" },
-  "human-history": { label: "人类历史", href: "/human-history" },
-  sociology: { label: "社会学", href: "/sociology" },
-  economics: { label: "经济学", href: "/economics" },
-  "political-science": { label: "政治学", href: "/political-science" },
-  linguistics: { label: "语言学", href: "/linguistics" },
-  law: { label: "法学", href: "/law" },
-  arts: { label: "艺术", href: "/arts" },
-  literature: { label: "文学与叙事", href: "/literature" },
-  religion: { label: "宗教学", href: "/religion" },
-  anthropology: { label: "人类学与考古", href: "/anthropology" },
-  education: { label: "教育学与学习科学", href: "/education" },
-  engineering: { label: "工程与技术", href: "/engineering" },
-} as const;
-
-export type KnowledgeDomainId = keyof typeof KNOWLEDGE_DOMAINS;
+export const KNOWLEDGE_DOMAINS = Object.fromEntries(
+  DOMAIN_IDENTITIES.map((domain) => [
+    domain.id,
+    { label: domain.learningLabel, href: `/${domain.id}` },
+  ])
+) as Record<DomainId, { label: string; href: string }>;
+export type KnowledgeDomainId = DomainId;
 
 export type KnowledgeContinuumNode = {
   id: string;

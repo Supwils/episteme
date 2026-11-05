@@ -10,7 +10,7 @@ import {
   resetAdolescentServiceLabSnapshots,
   saveAdolescentServiceLabSnapshot,
   type AdolescentServiceLabSnapshot,
-} from "../adolescent-service-lab-store";
+} from "@/lib/medicine/adolescent-service-lab-store";
 
 const input = {
   constraints: {

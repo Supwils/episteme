@@ -3,19 +3,21 @@
  * 校验：
  *  1. 登记完整性——content-assets/images 每张原图的权利元数据存在且通过 Zod schema；
  *  2. 引用一致性——content/ 中所有 `![...](/images/<id>)` 必须指向已登记 id；
- *  3. 变体新鲜度——public/images 的响应式变体存在且不旧于原图；
+ *  3. 变体新鲜度——来源/编码配方哈希匹配，响应式变体存在且字节哈希/尺寸一致；
  *  4. 性能预算——单篇文章 1280w 档合计 ≤ ARTICLE_IMAGE_BUDGET_BYTES，
  *     单张最大变体 ≤ SINGLE_IMAGE_BUDGET_BYTES；
  *  5. 禁止外链热图——content/ 中不允许 http(s) 图片直链（必须登记本地化）。
  */
 import fs from "node:fs";
 import path from "node:path";
+import { imageFileHash, imageGenerationHash } from "./content-images/fingerprint.ts";
 import {
   CONTENT_ASSETS_DIR,
   PUBLIC_IMAGES_DIR,
   ARTICLE_IMAGE_BUDGET_BYTES,
   SINGLE_IMAGE_BUDGET_BYTES,
   ImageRightsSchema,
+  loadImageRights,
   loadImageManifest,
 } from "../lib/image-rights.ts";
 
@@ -93,17 +95,26 @@ for (const id of registeredIds) {
   const entry = manifest[id];
   const srcFile = sourceFiles.find((f) => f.startsWith(`${id}.src.`));
   if (!srcFile) continue;
-  const srcMtime = fs.statSync(path.join(CONTENT_ASSETS_DIR, srcFile)).mtimeMs;
   if (!entry) {
     issues.push(`${id}: manifest 缺失（需运行 pnpm gen-content-images）`);
     continue;
+  }
+  const rights = loadImageRights(id);
+  if (rights && (entry.title !== rights.title || entry.attribution !== rights.attribution)) {
+    issues.push(`${id}: 题名或署名与权利登记不一致（需运行 pnpm gen-content-images）`);
+  }
+  if (entry.generationHash !== imageGenerationHash(path.join(CONTENT_ASSETS_DIR, srcFile))) {
+    issues.push(`${id}: 原图或编码参数已变化（需运行 pnpm gen-content-images）`);
   }
   for (const variant of entry.variants) {
     const outPath = path.join(PUBLIC_IMAGES_DIR, variant.file);
     if (!fs.existsSync(outPath)) {
       issues.push(`${id}: 变体缺失 ${variant.file}`);
-    } else if (fs.statSync(outPath).mtimeMs < srcMtime) {
-      issues.push(`${id}: 变体 ${variant.file} 旧于原图（需重新生成）`);
+    } else if (
+      variant.sha256 !== imageFileHash(outPath) ||
+      variant.bytes !== fs.statSync(outPath).size
+    ) {
+      issues.push(`${id}: 变体 ${variant.file} 与登记哈希或大小不一致（需重新生成）`);
     }
   }
 }

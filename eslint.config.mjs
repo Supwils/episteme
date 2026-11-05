@@ -2,6 +2,7 @@ import { dirname } from "path";
 import { fileURLToPath } from "url";
 import { FlatCompat } from "@eslint/eslintrc";
 import tseslint from "typescript-eslint";
+import { domainBoundaryRule } from "./scripts/eslint/domain-boundaries.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -9,42 +10,6 @@ const __dirname = dirname(__filename);
 const compat = new FlatCompat({
   baseDirectory: __dirname,
 });
-
-// Knowledge domains — each keeps its frontend code in its own subjects/<name>
-// directory and must not import another domain's subjects/<name> directly.
-// Shared code belongs in lib/ or components/ (see docs/工程原则.md §三 架构边界).
-const DOMAINS = [
-  "physics",
-  "history",
-  "philosophy",
-  "life-science",
-  "cosmology",
-  "mathematics",
-  "economics",
-  "psychology",
-  "knowledge-graph",
-];
-
-const domainBoundaryConfigs = DOMAINS.map((self) => ({
-  files: [`subjects/${self}/**/*.{ts,tsx}`],
-  rules: {
-    "no-restricted-imports": [
-      "error",
-      {
-        patterns: [
-          {
-            group: DOMAINS.filter((d) => d !== self).flatMap((d) => [
-              `@/subjects/${d}`,
-              `@/subjects/${d}/**`,
-            ]),
-            message:
-              "跨知识领域 subjects/* 互相引用违反架构边界(docs/工程原则.md §三)。共享代码应抽到 lib/ 或 components/。",
-          },
-        ],
-      },
-    ],
-  },
-}));
 
 const eslintConfig = [
   // docs/ holds documentation and design-handoff artifacts (e.g. downloaded
@@ -60,7 +25,9 @@ const eslintConfig = [
       "coverage/",
       "playwright-report/",
       "docs/",
-      "public/",
+      "public/**/*",
+      "!public/sw.js",
+      "!public/sw-reading.js",
     ],
   },
   ...compat.extends("next/core-web-vitals"),
@@ -88,7 +55,18 @@ const eslintConfig = [
       "@typescript-eslint/no-explicit-any": "off",
     },
   },
-  ...domainBoundaryConfigs,
+  {
+    files: ["subjects/**/*.{ts,tsx,js,mjs}"],
+    ignores: ["**/*.test.*", "**/__tests__/**"],
+    plugins: { architecture: { rules: { "domain-boundaries": domainBoundaryRule } } },
+    rules: { "architecture/domain-boundaries": "error" },
+  },
+  {
+    files: ["public/sw.js", "public/sw-reading.js"],
+    languageOptions: {
+      globals: { self: "readonly", caches: "readonly", importScripts: "readonly" },
+    },
+  },
 ];
 
 export default eslintConfig;

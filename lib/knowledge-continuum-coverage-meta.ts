@@ -1,3 +1,4 @@
+import { DOMAIN_IDENTITIES } from "./domain-identity";
 import type { GraphNode } from "@/lib/graph-engine";
 import type { KnowledgeLevel } from "@/lib/knowledge-levels";
 
@@ -76,165 +77,150 @@ export interface KnowledgeCoverageSnapshot {
   bridgeTransitions: readonly CoverageBridgeTransition[];
 }
 
-export const COVERAGE_DOMAIN_META: Record<
+const DOMAIN_PRESENTATION: Record<
   CoverageDomainId,
-  { label: string; shortLabel: string; href: string; color: string; status: CoverageStatus }
+  { label: string; shortLabel: string; color: string; status: CoverageStatus }
 > = {
   physics: {
     label: "物理学",
     shortLabel: "物理",
-    href: "/universe-physics",
     color: "#6a6fd0",
     status: "established",
   },
   cosmology: {
     label: "宇宙学",
     shortLabel: "宇宙",
-    href: "/cosmology",
     color: "#4f8fd8",
     status: "established",
   },
   chemistry: {
     label: "化学",
     shortLabel: "化学",
-    href: "/chemistry",
     color: "#dc873d",
     status: "established",
   },
   "earth-science": {
     label: "地球科学",
     shortLabel: "地球",
-    href: "/earth-science",
     color: "#4f9d76",
     status: "established",
   },
   "life-science": {
     label: "生命科学",
     shortLabel: "生命",
-    href: "/life-science",
     color: "#58a86b",
     status: "established",
   },
   medicine: {
     label: "医学与公共卫生",
     shortLabel: "医学",
-    href: "/medicine",
     color: "#d45d57",
     status: "established",
   },
   mathematics: {
     label: "数学",
     shortLabel: "数学",
-    href: "/mathematics",
     color: "#8b67cf",
     status: "established",
   },
   "computer-science": {
     label: "计算机科学",
     shortLabel: "计算机",
-    href: "/computer-science",
     color: "#4f9cf0",
     status: "established",
   },
   psychology: {
     label: "心理学",
     shortLabel: "心理",
-    href: "/psychology",
     color: "#cf759a",
     status: "established",
   },
   philosophy: {
     label: "哲学",
     shortLabel: "哲学",
-    href: "/philosophy",
     color: "#c79b45",
     status: "established",
   },
   history: {
     label: "人类历史",
     shortLabel: "历史",
-    href: "/human-history",
     color: "#b96a52",
     status: "established",
   },
   sociology: {
     label: "社会学",
     shortLabel: "社会",
-    href: "/sociology",
     color: "#7f965a",
     status: "established",
   },
   economics: {
     label: "经济学",
     shortLabel: "经济",
-    href: "/economics",
     color: "#d6ad45",
     status: "established",
   },
   "political-science": {
     label: "政治学",
     shortLabel: "政治",
-    href: "/political-science",
     color: "#bd6262",
     status: "established",
   },
   linguistics: {
     label: "语言学",
     shortLabel: "语言",
-    href: "/linguistics",
     color: "#3f9b92",
     status: "established",
   },
   law: {
     label: "法学",
     shortLabel: "法",
-    href: "/law",
     color: "#a8843c",
     status: "established",
   },
   arts: {
     label: "艺术",
     shortLabel: "艺",
-    href: "/arts",
     color: "#b0785a",
     status: "established",
   },
   literature: {
     label: "文学与叙事",
     shortLabel: "文",
-    href: "/literature",
     color: "#8b5e4a",
     status: "established",
   },
   religion: {
     label: "宗教学",
     shortLabel: "宗",
-    href: "/religion",
     color: "#6b5c8a",
     status: "established",
   },
   anthropology: {
     label: "人类学与考古",
     shortLabel: "人",
-    href: "/anthropology",
     color: "#8b5a3c",
     status: "established",
   },
   education: {
     label: "教育学与学习科学",
     shortLabel: "教",
-    href: "/education",
     color: "#3d6b8a",
     status: "established",
   },
   engineering: {
     label: "工程与技术",
     shortLabel: "工",
-    href: "/engineering",
     color: "#8a919e",
     status: "established",
   },
 };
+
+export const COVERAGE_DOMAIN_META = Object.fromEntries(
+  Object.entries(DOMAIN_PRESENTATION).map(([graphId, presentation]) => {
+    const identity = DOMAIN_IDENTITIES.find((domain) => domain.graphId === graphId)!;
+    return [graphId, { ...presentation, href: `/${identity.id}` }];
+  })
+) as Record<CoverageDomainId, (typeof DOMAIN_PRESENTATION)[CoverageDomainId] & { href: string }>;
 
 /** Shared display count so loading fallbacks cannot drift from the registry. */
 export const COVERAGE_DOMAIN_COUNT = Object.keys(COVERAGE_DOMAIN_META).length;

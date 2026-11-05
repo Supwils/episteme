@@ -13,9 +13,8 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-vi.mock("next/navigation", () => ({
-  usePathname: () => "/",
-}));
+let pathname = "/";
+vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
 
 const GROUP: NavGroup = {
   label: "自然与数理",
@@ -33,9 +32,51 @@ const GROUP: NavGroup = {
   ],
 };
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  pathname = "/";
+});
 
 describe("NavDropdown keyboard support", () => {
+  it("closes an open menu when history changes the route", () => {
+    const view = render(<NavDropdown group={GROUP} />);
+    const trigger = screen.getByRole("button", { name: /自然与数理/ });
+    fireEvent.click(trigger);
+    expect(screen.getByRole("menu")).toBeTruthy();
+
+    pathname = "/cosmology";
+    view.rerender(<NavDropdown group={GROUP} />);
+
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("cancels a pending hover opening when the route changes", () => {
+    vi.useFakeTimers();
+    try {
+      const view = render(<NavDropdown group={GROUP} />);
+      const trigger = screen.getByRole("button", { name: /自然与数理/ });
+      fireEvent.mouseEnter(trigger.parentElement!);
+
+      pathname = "/cosmology";
+      view.rerender(<NavDropdown group={GROUP} />);
+      act(() => vi.advanceTimersByTime(100));
+
+      expect(screen.queryByRole("menu")).toBeNull();
+      expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps the menu open when rerendered on the same route", () => {
+    const view = render(<NavDropdown group={GROUP} />);
+    fireEvent.click(screen.getByRole("button", { name: /自然与数理/ }));
+    view.rerender(<NavDropdown group={GROUP} />);
+
+    expect(screen.getByRole("menu")).toBeTruthy();
+  });
+
   it("opens with ArrowDown on the trigger and focuses the first item", async () => {
     render(<NavDropdown group={GROUP} />);
     const trigger = screen.getByRole("button", { name: /自然与数理/ });

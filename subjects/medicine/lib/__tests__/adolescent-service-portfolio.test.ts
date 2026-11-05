@@ -4,7 +4,7 @@ import {
   DEFAULT_ADOLESCENT_SERVICE_CONSTRAINTS,
   evaluateAdolescentServicePortfolio,
   selectAdolescentServicePortfolio,
-} from "../adolescent-service-portfolio";
+} from "@/lib/medicine/adolescent-service-portfolio";
 
 describe("adolescent school-community service portfolio teaching model", () => {
   it("respects budget, equity floor and pathway requirements in every feasible scenario", () => {
@@ -12,9 +12,7 @@ describe("adolescent school-community service portfolio teaching model", () => {
       const portfolio = selectAdolescentServicePortfolio(scenario.constraints);
 
       expect(portfolio.isFeasible).toBe(true);
-      expect(portfolio.totalCostUnits).toBeLessThanOrEqual(
-        scenario.constraints.budgetUnits
-      );
+      expect(portfolio.totalCostUnits).toBeLessThanOrEqual(scenario.constraints.budgetUnits);
       expect(portfolio.underservedBenefitShare).toBeGreaterThanOrEqual(
         scenario.constraints.minimumUnderservedShare
       );
@@ -25,9 +23,7 @@ describe("adolescent school-community service portfolio teaching model", () => {
   });
 
   it("requires entry, matched care and continuity when a complete pathway is requested", () => {
-    const portfolio = selectAdolescentServicePortfolio(
-      DEFAULT_ADOLESCENT_SERVICE_CONSTRAINTS
-    );
+    const portfolio = selectAdolescentServicePortfolio(DEFAULT_ADOLESCENT_SERVICE_CONSTRAINTS);
     const selectedIds = portfolio.options.map((option) => option.id);
 
     expect(selectedIds).toContain("youth-friendly-entry");
@@ -43,10 +39,7 @@ describe("adolescent school-community service portfolio teaching model", () => {
       minimumUnderservedShare: 0,
       requireCompletePathway: false,
     };
-    const isolated = evaluateAdolescentServicePortfolio(
-      ["matched-clinical-care"],
-      unconstrained
-    );
+    const isolated = evaluateAdolescentServicePortfolio(["matched-clinical-care"], unconstrained);
     const connected = evaluateAdolescentServicePortfolio(
       [
         "whole-school-climate",
@@ -59,18 +52,14 @@ describe("adolescent school-community service portfolio teaching model", () => {
 
     expect(isolated.options[0]!.pathwayModifier).toBe(0.7);
     expect(
-      connected.options.find((option) => option.id === "matched-clinical-care")!
-        .pathwayModifier
+      connected.options.find((option) => option.id === "matched-clinical-care")!.pathwayModifier
     ).toBeGreaterThan(1);
   });
 
   it("can make a complete package infeasible when a pivotal cost assumption rises", () => {
-    const stressed = selectAdolescentServicePortfolio(
-      DEFAULT_ADOLESCENT_SERVICE_CONSTRAINTS,
-      {
-        "matched-clinical-care": { costMultiplier: 1.5 },
-      }
-    );
+    const stressed = selectAdolescentServicePortfolio(DEFAULT_ADOLESCENT_SERVICE_CONSTRAINTS, {
+      "matched-clinical-care": { costMultiplier: 1.5 },
+    });
 
     expect(stressed.isFeasible).toBe(false);
     expect(stressed.options).toHaveLength(0);
@@ -82,8 +71,6 @@ describe("adolescent school-community service portfolio teaching model", () => {
     )!;
     const portfolio = selectAdolescentServicePortfolio(equityScenario.constraints);
 
-    expect(portfolio.options.map((option) => option.id)).toContain(
-      "community-youth-outreach"
-    );
+    expect(portfolio.options.map((option) => option.id)).toContain("community-youth-outreach");
   });
 });

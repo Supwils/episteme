@@ -931,4 +931,10 @@ export const COSMOLOGY_KB_DATA = [
     titleEn: "Transit Impostor Diagnosis: Testing Competing Explanations",
     category: "系外行星",
   },
+  {
+    slug: "恒星物理--isochrone-age-casebook",
+    title: "星团年龄会诊：同一片星空为何给出三种时间",
+    titleEn: "A Cluster Age Casebook: Three Clocks under Review",
+    category: "恒星物理",
+  },
 ];

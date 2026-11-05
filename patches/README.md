@@ -63,3 +63,11 @@ T-ENG-23 沿实际依赖路径维护修补版本，不使用全局 audit fix：
 `postcss-source-map.test.ts` 从 Next 目录解析实际实例，检查无基准路径、越界路径和合法同目录 map，避免误测 Tailwind 的另一个版本；`katex-security.test.ts` 同时验证继承选项无效、显式信任选项与展开预算仍有效。ZIP64 诊断在自有临时子进程中运行并有 2.5 秒预算，普通 ZIP 为正对照。样例只访问自建文件，不读取其他项目或真实凭证。
 
 升级上述父包时检查选择器是否仍适用，并运行实际解析与行为对照；若上游已包含修复，先通过回归再移除对应约束。KaTeX 升级还须扫描现有选择器、完整正文渲染、中文/超宽公式与双主题排版，保留原有识别规则、最大尺寸和展开预算。`sprintf-js` 的审计项没有已发布修复版本，当前仅在 js-yaml 的 CLI 参数链中使用，应用的 gray-matter/YAML API 不加载该链；记录此边界，不用跨版本强换 argparse 破坏其 CLI。
+
+## 2026-11-04：Satori 与 Zod 修复版
+
+Satori 固定到 0.33.5，修复生成 SVG 的转义缺口；OG 仍仅返回服务端 Resvg 转换后的 PNG。其直接 fflate 仍在 0.7 分支，通过 `satori@0.33.5>fflate` 固定到兼容修复版 0.7.5。固定字体、WASM 和既有框架补丁保留。HarfBuzz 在 Node 中按安装位置读取 `hb.wasm`；Satori 经 `serverExternalPackages` 保留原生解析，OG 函数追踪显式携带该 WASM 与许可证。资源审计和生产 HTTP PNG 回归必须同时通过，单独的 SVG 单测不足以验证打包路径。
+
+Zod 固定到 4.6.6；经济学 schema 适配器允许新版 PropertyKey 错误路径并显式转字符串。新增受约束集合超限时不访问元素、正常集合仍通过的行为回归；无上限集合仍要求调用方建立输入预算。正文 schema 只处理仓库内容，前沿 POST 继续使用既有流式预算。
+
+依据：[Satori 官方公告](https://github.com/vercel/satori/security/advisories/GHSA-wx4j-mvgx-mqwp)、[Zod 修复](https://github.com/colinhacks/zod/pull/6652)。升级父包时重新核对实际传递依赖，确认已包含修复才移除定向覆盖。依赖审计按根应用与旧 importer 分开解释，不为清除历史目录的告警裁剪锁文件。

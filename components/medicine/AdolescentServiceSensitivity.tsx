@@ -4,7 +4,7 @@ import {
   type AdolescentServiceConstraints,
   type AdolescentServiceOptionId,
   type AdolescentServicePortfolio,
-} from "@/subjects/medicine/lib/adolescent-service-portfolio";
+} from "@/lib/medicine/adolescent-service-portfolio";
 
 const LEVELS = [
   { label: "低", multiplier: 0.75 },

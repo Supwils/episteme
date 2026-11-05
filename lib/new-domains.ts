@@ -1,3 +1,5 @@
+import type { DomainId } from "./domain-identity";
+
 /**
  * Configuration for domains driven by the generic knowledge-domain engine
  * (lib/knowledge-domain.ts). Adding a section here + dropping content +
@@ -25,8 +27,8 @@ export interface DomainTool {
   accent: string;
 }
 
-export interface DomainConfig {
-  domain: string;
+interface DomainConfigBase {
+  domain: DomainId;
   label: string;
   labelEn: string;
   /** Home hero subtitle. */
@@ -39,7 +41,12 @@ export interface DomainConfig {
   tools?: DomainTool[];
 }
 
-export const COMPUTER_SCIENCE: DomainConfig = {
+export type FullDomainConfig = DomainConfigBase & { kind: "full" };
+export type DomainExtensionConfig = DomainConfigBase & { kind: "extension" };
+export type DomainConfig = FullDomainConfig | DomainExtensionConfig;
+
+export const COMPUTER_SCIENCE: FullDomainConfig = {
+  kind: "full",
   domain: "computer-science",
   label: "计算机科学",
   labelEn: "Computer Science",
@@ -94,7 +101,8 @@ export const COMPUTER_SCIENCE: DomainConfig = {
   ],
 };
 
-export const POLITICAL_SCIENCE: DomainConfig = {
+export const POLITICAL_SCIENCE: FullDomainConfig = {
+  kind: "full",
   domain: "political-science",
   label: "政治学",
   labelEn: "Political Science",
@@ -156,7 +164,8 @@ export const POLITICAL_SCIENCE: DomainConfig = {
   ],
 };
 
-export const EARTH_SCIENCE: DomainConfig = {
+export const EARTH_SCIENCE: FullDomainConfig = {
+  kind: "full",
   domain: "earth-science",
   label: "地球科学",
   labelEn: "Earth Science",
@@ -218,7 +227,8 @@ export const EARTH_SCIENCE: DomainConfig = {
   ],
 };
 
-export const MEDICINE: DomainConfig = {
+export const MEDICINE: FullDomainConfig = {
+  kind: "full",
   domain: "medicine",
   label: "医学与公共卫生",
   labelEn: "Medicine & Public Health",
@@ -323,7 +333,8 @@ export const MEDICINE: DomainConfig = {
   ],
 };
 
-export const CHEMISTRY: DomainConfig = {
+export const CHEMISTRY: FullDomainConfig = {
+  kind: "full",
   domain: "chemistry",
   label: "化学",
   labelEn: "Chemistry",
@@ -385,7 +396,8 @@ export const CHEMISTRY: DomainConfig = {
   ],
 };
 
-export const SOCIOLOGY: DomainConfig = {
+export const SOCIOLOGY: FullDomainConfig = {
+  kind: "full",
   domain: "sociology",
   label: "社会学",
   labelEn: "Sociology",
@@ -433,7 +445,8 @@ export const SOCIOLOGY: DomainConfig = {
   ],
 };
 
-export const LAW: DomainConfig = {
+export const LAW: FullDomainConfig = {
+  kind: "full",
   domain: "law",
   label: "法学",
   labelEn: "Comparative Law & Legal Systems",
@@ -493,7 +506,8 @@ export const LAW: DomainConfig = {
   ],
 };
 
-export const ARTS: DomainConfig = {
+export const ARTS: FullDomainConfig = {
+  kind: "full",
   domain: "arts",
   label: "艺术、建筑与美学",
   labelEn: "Arts, Architecture & Aesthetics",
@@ -583,7 +597,8 @@ export const ARTS: DomainConfig = {
   ],
 };
 
-export const LITERATURE: DomainConfig = {
+export const LITERATURE: FullDomainConfig = {
+  kind: "full",
   domain: "literature",
   label: "文学与叙事",
   labelEn: "Literature & Narrative",
@@ -666,7 +681,8 @@ export const LITERATURE: DomainConfig = {
   ],
 };
 
-export const RELIGION: DomainConfig = {
+export const RELIGION: FullDomainConfig = {
+  kind: "full",
   domain: "religion",
   label: "宗教学",
   labelEn: "Religion Studies",
@@ -749,7 +765,8 @@ export const RELIGION: DomainConfig = {
   ],
 };
 
-export const ANTHROPOLOGY: DomainConfig = {
+export const ANTHROPOLOGY: FullDomainConfig = {
+  kind: "full",
   domain: "anthropology",
   label: "人类学与考古",
   labelEn: "Anthropology & Archaeology",
@@ -832,7 +849,8 @@ export const ANTHROPOLOGY: DomainConfig = {
   ],
 };
 
-export const EDUCATION: DomainConfig = {
+export const EDUCATION: FullDomainConfig = {
+  kind: "full",
   domain: "education",
   label: "教育学与学习科学",
   labelEn: "Education & Learning Sciences",
@@ -915,7 +933,8 @@ export const EDUCATION: DomainConfig = {
   ],
 };
 
-export const ENGINEERING: DomainConfig = {
+export const ENGINEERING: FullDomainConfig = {
+  kind: "full",
   domain: "engineering",
   label: "工程与技术",
   labelEn: "Engineering & Technology",
@@ -998,7 +1017,8 @@ export const ENGINEERING: DomainConfig = {
   ],
 };
 
-export const PSYCHOLOGY_METHODS: DomainConfig = {
+export const PSYCHOLOGY_METHODS: DomainExtensionConfig = {
+  kind: "extension",
   domain: "psychology",
   label: "心理学",
   labelEn: "Psychology",
@@ -1016,7 +1036,8 @@ export const PSYCHOLOGY_METHODS: DomainConfig = {
   ],
 };
 
-export const LINGUISTICS: DomainConfig = {
+export const LINGUISTICS: FullDomainConfig = {
+  kind: "full",
   domain: "linguistics",
   label: "语言学",
   labelEn: "Linguistics",
@@ -1092,6 +1113,7 @@ export const KNOWLEDGE_DOMAINS: Record<string, DomainConfig> = {
 // domains. Keep them out of KNOWLEDGE_DOMAINS to avoid replacing those homes.
 export const EXTENSION_DOMAINS: Record<string, DomainConfig> = {
   economics: {
+    kind: "extension",
     domain: "economics",
     label: "经济学",
     labelEn: "Economics",
@@ -1108,6 +1130,7 @@ export const EXTENSION_DOMAINS: Record<string, DomainConfig> = {
     ],
   },
   "human-history": {
+    kind: "extension",
     domain: "human-history",
     label: "人类历史",
     labelEn: "Human History",

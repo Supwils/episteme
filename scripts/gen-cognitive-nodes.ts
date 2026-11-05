@@ -1,32 +1,16 @@
 /**
- * Emits generated/cognitive-nodes.json — the level-annotated node list the
- * runtime knowledge-frontier POST routes need, without the graph module.
- *
- * Importing subjects/knowledge-graph/data/graph-data at request time costs
- * ~650 ms and ~98 MB of heap (it rebuilds 3.5k nodes / 27k edges and pulls the
- * 2.8 MB backlinks index) on every cold Vercel instance. The four dynamic
- * routes only read a dozen scalar fields per node, so they load this ~1 MB
- * snapshot instead. Runs inside `pnpm gen-all` after `gen-links`.
+ * Emits complete node and edge snapshots after gen-links. Runtime catalogs
+ * consume these independently instead of rebuilding the graph and scanning
+ * source content on cold start. Node ordering and optional metadata are kept
+ * intact so graph, orbit, summit and learning catalogs agree.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { ALL_NODES } from "../subjects/knowledge-graph/data/graph-data.ts";
+import { ALL_NODES, ALL_EDGES } from "../subjects/knowledge-graph/data/graph-data.ts";
 import type { CognitiveGraphNode } from "../subjects/knowledge-graph/data/cognitive-metadata.ts";
 
-const nodes = (ALL_NODES as CognitiveGraphNode[]).map((node) => ({
-  id: node.id,
-  label: node.label,
-  domain: node.domain,
-  type: node.type,
-  slug: node.slug,
-  tags: node.tags,
-  description: node.description,
-  ...(node.url ? { url: node.url } : {}),
-  knowledgeLevel: node.knowledgeLevel,
-  knowledgeLevelSource: node.knowledgeLevelSource,
-  prerequisiteIds: node.prerequisiteIds,
-  evidenceMode: node.evidenceMode,
-}));
+const nodes = ALL_NODES as CognitiveGraphNode[];
 
 mkdirSync("generated", { recursive: true });
 writeFileSync("generated/cognitive-nodes.json", JSON.stringify(nodes));
+writeFileSync("generated/graph-edges.json", JSON.stringify(ALL_EDGES));
 console.log(`✅ cognitive nodes → generated/cognitive-nodes.json (${nodes.length} nodes)`);

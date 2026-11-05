@@ -3,6 +3,12 @@
 export const ECONOMICS_CONCEPTS_DATA = [
   { slug: "adverse-selection", title: "逆向选择", subtitle: "", field: "信息经济学" },
   {
+    slug: "allocation-mechanism-casebook",
+    title: "小城公共项目案卷：算对净收益之后，规则还要过哪些关",
+    subtitle: "Allocation and Mechanism Casebook: A Town's Public Projects",
+    field: "福利与制度推演",
+  },
+  {
     slug: "auction-theory",
     title: "拍卖理论",
     subtitle: "Auction Theory",

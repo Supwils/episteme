@@ -6,6 +6,7 @@
  * θ = 0 在正北，也就是世界 −Z。俯视时 camera.up 取 (0, 0, −1)，正北在画面上方。
  */
 import type { KnowledgeLevel } from "@/lib/knowledge-levels";
+import { routeDomainForGraphId } from "@/lib/domain-identity";
 import {
   CORE_RADIUS,
   levelBand,
@@ -14,14 +15,9 @@ import {
   polarToXY,
 } from "@/lib/knowledge-geometry";
 
-const GRAPH_TO_ROUTE: Record<string, string> = {
-  physics: "universe-physics",
-  history: "human-history",
-};
-
 /** 图谱里的领域 id → 星盘环上的路由 id。 */
 export function routeDomainForGraph(graphDomain: string): string {
-  return GRAPH_TO_ROUTE[graphDomain] ?? graphDomain;
+  return routeDomainForGraphId(graphDomain);
 }
 
 /** FNV-1a，结果在 [0, 1)。同一 id 每次得到同一个数。 */

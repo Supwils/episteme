@@ -24,27 +24,33 @@ export const IMAGE_LICENSES = [
   "own",
 ] as const;
 
-export const ImageRightsSchema = z.object({
-  /** 图片标题（中文，用于 figcaption）。 */
-  title: z.string().min(1),
-  /** 作者/版权持有人。自研图填团队名。 */
-  author: z.string().min(1),
-  /** 可核验的来源页面（非直链）。 */
-  sourceUrl: z.string().url(),
-  license: z.enum(IMAGE_LICENSES),
-  /** 需要署名时的完整署名行；public-domain/own 可省略。 */
-  attribution: z.string().optional(),
-  /** 出处备注：获取日期、裁剪/修改说明。 */
-  provenance: z.string().min(1),
-});
+export const ImageRightsSchema = z
+  .object({
+    /** 图片标题（中文，用于 figcaption）。 */
+    title: z.string().min(1),
+    /** 作者/版权持有人。自研图填团队名。 */
+    author: z.string().min(1),
+    /** 可核验的来源页面（非直链）。 */
+    sourceUrl: z.string().url(),
+    license: z.enum(IMAGE_LICENSES),
+    /** 需要署名时的完整署名行；public-domain/own 可省略。 */
+    attribution: z.string().optional(),
+    /** 出处备注：获取日期、裁剪/修改说明。 */
+    provenance: z.string().min(1),
+  })
+  .refine((rights) => !rights.license.startsWith("cc-by") || Boolean(rights.attribution?.trim()), {
+    path: ["attribution"],
+    message: "cc-by 类许可证必须提供非空署名",
+  });
 
 export type ImageRights = z.infer<typeof ImageRightsSchema>;
 
 export type ImageManifestEntry = {
   id: string;
+  generationHash: string;
   width: number;
   height: number;
-  variants: { width: number; file: string; bytes: number }[];
+  variants: { width: number; file: string; bytes: number; sha256: string }[];
   title: string;
   attribution?: string;
 };

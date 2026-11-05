@@ -1,5 +1,5 @@
 ---
-summary: "指数近似中，半衰期既是单核等待时间分布的中位数，也是群体期望数减半的时间。有限核数、短窗泊松计数和电子环境效应各有条件；大气尺度高度则是另一个自变量上的指数。"
+summary: "从有限核数的二项涨落、母子衰变链和带背景的探测计数，区分半衰期、样品活度与仪器读数。指数近似、环境效应和放射性定年的时间约定也各需说明条件。"
 id: 半衰期的指数衰减
 title: 半衰期：单核的概率尺度与群体的指数衰减
 title_en: "Half-Life: A Probability Scale and Ensemble Decay"
@@ -7,7 +7,7 @@ period: 1902年 — 至今
 era: modern
 tags: [半衰期, 指数衰减, 衰变常数, 泊松过程, 放射性定年, 标高]
 status: published
-updated: 2026-10-30
+updated: 2026-11-04
 related:
   [
     radioactive-decay,
@@ -52,6 +52,45 @@ $$\mathbb{E}[N(t)]=N_0e^{-\lambda t}.$$
 
 在远短于样品半衰期的计数窗口里，总活度 $A\simeq\lambda N$ 变化很小，若探测事件独立、死时间等效应可忽略，计数常可近似为均值 $A\Delta t$ 的泊松分布。不能把单核的 $\lambda$ 直接当成整个样品的计数率，也不能把会逐渐耗竭的有限样品，在任意长时间内都写成恒定率泊松过程。二项分布与泊松近似回答的是不同层次的问题。
 
+## 一百颗核经过半衰期，为什么通常不会正好剩五十
+
+令初始核数 $N_0=100$，独立存活概率p为二分之一，则
+
+$$
+N\sim\mathrm{Binomial}(100,1/2),\qquad
+E[N]=50,\quad\operatorname{Var}(N)=25.
+$$
+
+标准差为五，恰好剩五十颗的概率是 $\binom{100}{50}/2^{100}$，约8%。大多数重复实验会在附近其他整数结束，而非每次都准确减半。若初始核数增加，绝对涨落仍会增加，但相对于核数的涨落按平方根规律缩小。
+
+更一般地，存活概率为p时，存活数的标准差为 $\sqrt{N_0p(1-p)}$。平滑指数曲线描述的是期望与大样本近似；从曲线读一个小数核数，不表示单次实验中真的存在半颗原子核。[4]
+
+## 子体会积累，测得的某条辐射不一定立即下降
+
+考虑一条理想母—子衰变链，母体以常数 $\lambda_p$ 变成子体，子体再以 $\lambda_d$ 衰变。若初始只有母体，期望数满足
+
+$$
+N_p'= -\lambda_pN_p,\qquad
+N_d'=\lambda_pN_p-\lambda_dN_d.
+$$
+
+对 $\lambda_d\ne\lambda_p$，直接解线性方程得
+
+$$
+N_d(t)=\frac{\lambda_pN_0}{\lambda_d-\lambda_p}
+\left(e^{-\lambda_pt}-e^{-\lambda_dt}\right).
+$$
+
+子体从零开始，先因母体供给而增加，再逐渐减少。取 $\lambda_d=2\lambda_p$，其最大值发生在 $t=\ln2/\lambda_p$，此时母体剩 $N_0/2$、子体为 $N_0/4$，母体与子体的活度恰好相等。
+
+这个算例没有改变任何一个核素的衰变常数，却允许某条主要来自子体的辐射先增强。因此，观察混合样品的总计数，必须说明探测了哪些通道与组分；不能把任意上升都解释为“半衰期变了”，也不能把混合曲线强行拟合为一个指数。
+
+## 计数率、探测效率与活度不能直接互换
+
+在短窗、近似稳定且死时间可忽略的模型中，设样品活度为100贝可、效率为0.2、独立背景为每秒两计数。十秒内平均信号为200计数、背景为20，总数为220。即使背景平均值已精确知道，总计数自身仍有约 $\sqrt{220}$ 的泊松涨落；扣除平均背景没有消除这些随机性。
+
+若背景也只用另一段十秒记录来估计，两个独立计数之差的方差要相加，约为220+20，而非只看净计数200。效率的不确定度、死时间和样品随时间衰减还会带来额外项。报告活度需要这条测量链，探测器每秒响了几次并不天然等于样品每秒衰变几次。
+
 ## 化学环境通常影响很小，但并非严格无效
 
 许多常用核素的衰变涉及核内能级和势垒，实验室温度、压强或化学键造成的变化，相比核尺度通常很小。对地质定年而言，这种稳定性非常有用。但“所有衰变常数完全不受电子环境影响”是错误的绝对化。
@@ -89,3 +128,5 @@ $$p(z)=p_0e^{-z/H}.$$
 1. Norman, E. B., et al. [“Influence of physical and chemical environments on the decay rates of 7Be and 40K.”](<https://doi.org/10.1016/S0370-2693(01)01097-8>) _Physics Letters B_ 519 (2001): 15–22。[作者上传原文](https://www.researchgate.net/publication/253498035_Influence_of_physical_and_chemical_environments_on_the_decay_rates_of_7Be_and_40K)。
 2. NASA/NSSDC. [“Earth Fact Sheet,” Terrestrial Atmosphere.](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html) 标称大气参数，不是全球恒温大气的精确剖面。
 3. Oxford Radiocarbon Accelerator Unit. [“Methods and Results.”](https://www.arch.ox.ac.uk/orau-methods-and-results) 利比半衰期、BP1950与校准约定。
+
+4. Samuel J. Ling、Jeff Sanny、William Moebs，_University Physics, Volume 3_，OpenStax，§10.3，Radioactive Decay。用于恒定概率率、指数律和活度定义；正文有限样本及母子链数值由所列概率与方程直接推算。[作者教材](https://openstax.org/books/university-physics-volume-3/pages/10-3-radioactive-decay)。

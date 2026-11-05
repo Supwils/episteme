@@ -8,7 +8,7 @@ import {
   type AdolescentServiceAssumptions,
   type AdolescentServiceConstraints,
   type AdolescentServiceOptionId,
-} from "@/subjects/medicine/lib/adolescent-service-portfolio";
+} from "@/lib/medicine/adolescent-service-portfolio";
 import { AdolescentServicePortfolioTable } from "./AdolescentServicePortfolioTable";
 import { AdolescentServiceSensitivity } from "./AdolescentServiceSensitivity";
 import { AdolescentServiceLabSnapshots } from "./AdolescentServiceLabSnapshots";

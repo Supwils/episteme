@@ -25,57 +25,7 @@ pnpm prepush
 step "Production build"
 pnpm build
 
-step "SSG and ISR strategy"
-pnpm audit-rendering
-
-step "OG Node function assets"
-pnpm audit-og-assets
-
-step "Server function asset budgets"
-pnpm audit-function-assets
-
-step "Bundle budget"
-pnpm bundle-check -- --skip-build
-
-# 3067 = pnpm dev, 3068 = Playwright smoke, 3000 = pnpm start (often occupied).
-LH_PORT="${LH_PORT:-3069}"
-LH_LOG="${TMPDIR:-/tmp}/episteme-predeploy-lh.log"
-
-if command -v lsof >/dev/null 2>&1 && lsof -nP -iTCP:"$LH_PORT" -sTCP:LISTEN >/dev/null 2>&1; then
-  echo "FAIL: port $LH_PORT is already in use. Free it or set LH_PORT to an open port."
-  exit 1
-fi
-
-step "Lighthouse performance budget (http://127.0.0.1:${LH_PORT})"
-pnpm exec next start -p "$LH_PORT" >"$LH_LOG" 2>&1 &
-server_pid=$!
-cleanup_lh() { kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; }
-trap cleanup_lh EXIT
-
-ready=0
-for _ in $(seq 1 30); do
-  if ! kill -0 "$server_pid" 2>/dev/null; then
-    cat "$LH_LOG"
-    echo "FAIL: next start exited before it accepted requests"
-    exit 1
-  fi
-  if curl --fail --silent "http://127.0.0.1:${LH_PORT}" >/dev/null; then
-    ready=1
-    break
-  fi
-  sleep 1
-done
-if [ "$ready" != 1 ]; then
-  cat "$LH_LOG"
-  echo "FAIL: next start did not become ready on port $LH_PORT"
-  exit 1
-fi
-
-LH_BASE="http://127.0.0.1:${LH_PORT}" pnpm lighthouse
-cleanup_lh
-trap - EXIT
-
-step "Playwright production smoke"
-CI=1 pnpm test:e2e:smoke
+step "Verify the production build"
+bash scripts/verify-production-build.sh
 
 printf '\nPASS: local quality + build gates match CI. Safe to push main.\n'

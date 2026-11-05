@@ -24,7 +24,7 @@ import {
 import {
   importAdolescentServiceLabSnapshots,
   useAdolescentServiceLabSnapshots,
-} from "@/subjects/medicine/lib/adolescent-service-lab-store";
+} from "@/lib/medicine/adolescent-service-lab-store";
 
 const ERROR_LABELS: Record<LocalRouteArchiveError | "invalid-json", string> = {
   "invalid-json": "文件不是有效的 JSON。",

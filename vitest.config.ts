@@ -11,7 +11,7 @@ export default defineConfig({
     include: ["**/*.test.ts", "**/*.test.tsx", "**/*.test.mjs"],
     exclude: [
       "e2e/**",
-      "node_modules/**",
+      "**/node_modules/**",
       ".next/**",
       ".next-*/**",
       ".pnpm-store/**",

@@ -1,5 +1,5 @@
 ---
-summary: "浮力来自静止流体的压强梯度，表面张力作用在界面与接触线上。排水重量给出一项合力；漂浮平衡、细针支撑和海冰融化，还须检查附加作用与密度差。"
+summary: "从排水压力合力、接触线支撑上界、Bond数和曲率压差出发，把浮力与表面张力放进同一份受力预算。漂浮冰融化与山根类比则需另行检查密度及力学假设。"
 id: 浮力不是表面张力
 title: 浮力与表面张力：两种支撑怎样共同记账
 title_en: Buoyancy, Surface Tension, and the Conditions of Floating
@@ -7,7 +7,7 @@ period: 约前287年 — 至今
 era: classical
 tags: [浮力, 阿基米德原理, 表面张力, 流体静力学, 海冰, 地壳均衡]
 status: published
-updated: 2026-10-30
+updated: 2026-11-04
 related:
   [archimedes, fluid-mechanics-bernoulli, sea-level-change, cryosphere, orogeny-mountain-building]
 ---
@@ -38,6 +38,33 @@ $$\ell_c=\sqrt{\frac{\gamma}{\Delta\rho\,g}}.$$
 
 水–空气界面的毛细长度为几毫米量级。因此小昆虫、细针和弯月面的问题常需认真计算界面作用，货轮的整体支撑则主要由排水重量决定。毛细长度是两类效应的比较尺度，不是一条超过它表面张力便突然消失的界限。润湿性、接触角与液面几何，也会改变接触线力的方向。
 
+## 接触线的支撑有多大：先算上界
+
+设一段接触线总长P，表面张力系数为γ。如果它处处提供竖直向上的最大分量，接触线合力也不会超过 $\gamma P$；真实值还要按局部液面倾角投影，并可能小得多。
+
+取自拟参数 $\gamma=0.072$ 牛顿每米、P=4厘米，最大接触线支撑约为 $2.88\times10^{-3}$ 牛顿，相当于约0.29克物体的重量。这里不包含额外的压力浮力，也不保证任意形状、任意润湿性的0.29克物体都能浮住。它只是一个力的预算上界，有助于判断表面张力是否可能参与。[3]
+
+同一组参数与 $\Delta\rho=1000$ 千克每立方米、$g=9.8$ 米每二次方秒一起给出毛细长度约2.7毫米。定义 Bond 数
+
+$$
+\mathrm{Bo}=\frac{\Delta\rho\,gL^2}{\gamma}
+=\left(\frac L{\ell_c}\right)^2,
+$$
+
+则L=1毫米时约0.14，L=1米时约 $1.4\times10^5$。对几何相似的比较，尺寸变化会使重力与界面效应的相对重要性跨越许多数量级；把小昆虫和货轮都画成“被水面托住”，会抹掉这个尺度差别。
+
+## 曲率压差与接触线力，怎样避免重复记账
+
+各向同性、常表面张力的静态界面满足 Young–Laplace 关系
+
+$$
+\Delta p=\gamma\left(\frac1{R_1}+\frac1{R_2}\right),
+$$
+
+曲率和压差符号需要同一法向约定。单个球形界面给出大小 $2\gamma/R$；很薄的球形肥皂泡有内外两层界面，在半径近似相同时才得到约 $4\gamma/R$。[3]
+
+求浮针受力时，可以将液体压力积分与实际接触线作用分别列出；如果采用某种包含界面整体效应的等效控制体方法，就不能再把已经计入的作用重复添加一次。弯月面的形状、曲率压差和接触角是一组相互约束的量，不是三份彼此独立的“额外浮力”。
+
 ## 冰融化与海平面：近似为什么要标出来
 
 冰块漂浮在淡水中、初末温度和盐度影响可忽略时，它原来排开的水重等于冰重；融水的体积因此近似等于原排水体积，水面基本不变。这与陆地冰融化后向海洋添加水不同。
@@ -62,3 +89,5 @@ $$\ell_c=\sqrt{\frac{\gamma}{\Delta\rho\,g}}.$$
 
 1. Feynman, R. P., Leighton, R. B., and Sands, M. [_The Feynman Lectures on Physics_, II, §40–1, “Hydrostatics.”](https://www.feynmanlectures.caltech.edu/II_40.html) 静力压强与压力梯度的推导。
 2. Noerdlinger, P. D., and Brower, K. R. [“The melting of floating ice raises the ocean level.”](https://doi.org/10.1111/j.1365-246X.2007.03472.x) _Geophysical Journal International_ 170 (2007): 145–150. 漂浮冰融化时的密度修正。
+
+3. John W. M. Bush，_Surface Tension: Capillary Pressure, Scaling, Wetting_，MIT 18.357，2025，第3讲。用于界面应力、Bond数和曲率压差。[作者课程讲义](https://thales.mit.edu/bush/wp-content/uploads/2025/02/18357-Lec3-slides-2025.pdf)。

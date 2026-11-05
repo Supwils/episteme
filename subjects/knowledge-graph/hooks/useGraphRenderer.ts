@@ -37,6 +37,7 @@ type RendererDeps = {
   hoveredNodeId: string | null;
   selectedNodeId: string | null;
   reducedMotion: boolean;
+  crossDomainOnly: boolean;
   searchMatchedIds: Set<string>;
   fitScaleMultiplier?: number;
   /** Build-time layout of the full graph; used only when it covers exactly these nodes. */
@@ -81,11 +82,20 @@ export function useGraphRenderer(
     hoveredNodeId,
     selectedNodeId,
     reducedMotion,
+    crossDomainOnly,
     searchMatchedIds,
     fitScaleMultiplier = 1,
     initialPositions,
   } = deps;
   const initialPositionsRef = useRef(initialPositions);
+  const crossDomainOnlyRef = useRef(crossDomainOnly);
+  const reducedMotionRef = useRef(reducedMotion);
+  const onNodeClickRef = useRef(onNodeClick);
+  const onNodeHoverRef = useRef(onNodeHover);
+  reducedMotionRef.current = reducedMotion;
+  crossDomainOnlyRef.current = crossDomainOnly;
+  onNodeClickRef.current = onNodeClick;
+  onNodeHoverRef.current = onNodeHover;
   initialPositionsRef.current = initialPositions;
   const positionOverrideRef = useRef(positionOverride);
   const nodeDepthRef = useRef(nodeDepth);
@@ -137,6 +147,10 @@ export function useGraphRenderer(
     nodeDepth,
     nodeImportance,
   ]);
+  // Layout may finish after filters, search or selection have changed. Its
+  // first frame must use the current view, just like subsequent updates do.
+  const pushRenderDataRef = useRef(pushRenderData);
+  pushRenderDataRef.current = pushRenderData;
 
   useEffect(() => {
     pushRenderData();
@@ -204,6 +218,7 @@ export function useGraphRenderer(
     let cancelled = false;
     let resizeObserver: ResizeObserver | null = null;
     let resizeFrame = 0;
+    let tooltipTimer: number | undefined;
 
     const initRenderer = (positions: Map<string, { x: number; y: number }>) => {
       if (cancelled) return;
@@ -213,22 +228,22 @@ export function useGraphRenderer(
 
       const renderer = new GraphRendererClass(canvas, renderConfig);
       rendererRef.current = renderer;
+      renderer.setCrossDomainOnly(crossDomainOnlyRef.current);
+      renderer.setReducedMotion(reducedMotionRef.current);
       renderer.setGuides(guidesRef.current ?? []);
 
       renderer.setCallbacks({
         onNodeHover: (renderNode) => {
           const id = renderNode?.id ?? null;
           setHoveredNodeId(id);
-          if (onNodeHover) {
-            onNodeHover(id ? (nodeMap.get(id) ?? null) : null);
-          }
+          onNodeHoverRef.current?.(id ? (nodeMap.get(id) ?? null) : null);
         },
         onNodeSelect: (renderNode) => {
           const id = renderNode?.id ?? null;
           setSelectedNodeId(id);
-          if (id && onNodeClick) {
+          if (id && onNodeClickRef.current) {
             const node = nodeMap.get(id);
-            if (node) onNodeClick(node);
+            if (node) onNodeClickRef.current(node);
           }
         },
         onPan: (ox, oy) => {
@@ -245,9 +260,13 @@ export function useGraphRenderer(
           if (id) {
             const node = nodeMap.get(id);
             if (node) {
+              window.clearTimeout(tooltipTimer);
               setTooltipNode(node);
               setTooltipPos({ x: screenX, y: screenY });
-              window.setTimeout(() => setTooltipNode(null), 3000);
+              tooltipTimer = window.setTimeout(() => {
+                tooltipTimer = undefined;
+                setTooltipNode(null);
+              }, 3000);
             }
           }
         },
@@ -336,26 +355,7 @@ export function useGraphRenderer(
       const completeInitialRender = () => {
         if (cancelled) return;
         positionsRef.current = finalPositions;
-        const rNodes = toRenderNodes(
-          nodes,
-          finalPositions,
-          null,
-          null,
-          activeDomains,
-          undefined,
-          searchMatchedIds,
-          nodeDepthRef.current,
-          nodeImportanceRef.current
-        );
-        const rEdges = toRenderEdges(
-          edges,
-          finalPositions,
-          activeDomains,
-          nodeDomainMap,
-          nodeDepthRef.current,
-          nodeImportanceRef.current
-        );
-        renderer.render(rNodes, rEdges);
+        pushRenderDataRef.current();
 
         if (initialFocus) {
           const pos = finalPositions.get(initialFocus);
@@ -365,7 +365,7 @@ export function useGraphRenderer(
               const w = container.clientWidth;
               const h = container.clientHeight;
               const targetScale = 1.5;
-              animateFocus(
+              cancelAnimRef.current = animateFocus(
                 { scale: 1, offsetX: 0, offsetY: 0 },
                 pos,
                 targetScale,
@@ -389,7 +389,7 @@ export function useGraphRenderer(
       // Rebuilding thousands of render objects and repainting the full canvas on
       // every entrance frame creates long tasks. Dense graphs become interactive
       // sooner with one complete frame; filtered views retain the staged reveal.
-      if (!shouldAnimateGraphEntrance(nodes.length, edges.length, reducedMotion)) {
+      if (!shouldAnimateGraphEntrance(nodes.length, edges.length, reducedMotionRef.current)) {
         completeInitialRender();
         setIsLoading(false);
         return;
@@ -464,7 +464,9 @@ export function useGraphRenderer(
       // runToStability() on 3.5k nodes freezes the main thread for seconds.
     } else if (typeof Worker !== "undefined") {
       try {
-        worker = new Worker(new URL("../engine/force-layout.worker.ts", import.meta.url));
+        worker = new Worker(
+          new URL("../../../lib/graph-engine/force-layout.worker.ts", import.meta.url)
+        );
         const requestId = ++layoutRequestSeq;
         worker.onmessage = (
           e: MessageEvent<{
@@ -506,6 +508,7 @@ export function useGraphRenderer(
       cancelled = true;
       cancelAnimationFrame(currentAnimFrame);
       cancelAnimRef.current?.();
+      window.clearTimeout(tooltipTimer);
       cancelAnimationFrame(resizeFrame);
       resizeObserver?.disconnect();
       worker?.terminate();
@@ -515,6 +518,14 @@ export function useGraphRenderer(
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nodes, edges, fitScaleMultiplier, hasPositionOverride, layoutConfig]);
+
+  useEffect(() => {
+    rendererRef.current?.setCrossDomainOnly(crossDomainOnly);
+  }, [crossDomainOnly, rendererRef]);
+
+  useEffect(() => {
+    rendererRef.current?.setReducedMotion(reducedMotion);
+  }, [reducedMotion, rendererRef]);
 
   useEffect(() => {
     const renderer = rendererRef.current;

@@ -1,0 +1,13 @@
+.distribution-explorer {
+  --distribution-normal: #a5b4fc;
+  --distribution-uniform: #22d3ee;
+  --distribution-exponential: #f472b6;
+  --distribution-binomial: #f59e0b;
+}
+
+.light .distribution-explorer {
+  --distribution-normal: #4f46e5;
+  --distribution-uniform: #0e7490;
+  --distribution-exponential: #be185d;
+  --distribution-binomial: #92400e;
+}

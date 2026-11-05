@@ -14,7 +14,7 @@ Quality与Build并行以缩短反馈时间。Deploy只在非PR的`main`运行；
 
 三个作业固定在`ubuntu-24.04`，不随`ubuntu-latest`漂到新系统（GitHub 2026-10-19 起把`ubuntu-latest`切到 26.04）；换系统要单独一轮验证 Lighthouse 与冒烟。
 
-另有`.github/workflows/e2e-nightly.yml`：每天 UTC 10:17 在生产构建上跑冒烟以外的全部 spec（`pnpm test:e2e:full`），也可手动触发。它不部署、不拦 push。部署门禁只跑冒烟，其余 spec 以前只在有人手动跑时才暴露过期：2026-09-25 第一次全量跑出 15 条失败，多是写死的篇数、写死的旋转角、小地图改画布后出现两个 canvas，外加一个真实的手机端布局问题（连接引擎面板一半在屏幕外）。
+另有`.github/workflows/e2e-nightly.yml`：每天 UTC 10:17 在生产构建上跑冒烟以外的全部 spec（`pnpm test:e2e:full`），也可手动触发。它不部署、不拦 push；CI 将重试后才通过的用例仍判为 flaky 失败，并始终保存报告。部署门禁只跑冒烟，其余 spec 以前只在有人手动跑时才暴露过期：2026-09-25 第一次全量跑出 15 条失败，多是写死的篇数、写死的旋转角、小地图改画布后出现两个 canvas，外加一个真实的手机端布局问题（连接引擎面板一半在屏幕外）。
 
 `e2e/reading-width.spec.ts` 覆盖 320 / 390px 双主题正文、原生键盘滚动、宽度变化、站内软导航和无 JavaScript。它随既有夜间全量运行，手动 `pnpm test:e2e:webkit` 也使用同一专项；WebKit 验收仍不能替代 Safari 真机。
 
@@ -32,7 +32,9 @@ Quality与Build并行以缩短反馈时间。Deploy只在非PR的`main`运行；
 
 ## 二、可复现构建
 
-`pnpm build`先通过`prebuild`执行`pnpm gen-all`，再用Next 15 Turbopack生产构建。Quality会提前执行同一生成链并要求工作区零差异，因此：
+首次接手运行 `pnpm bootstrap`：按锁文件安装后执行完整生成链，再启动开发服或类型检查。根 `/generated/` 不入 Git；`content/human-history/data/generated/` 的路由投影受跟踪，与内容一起维护。
+
+`pnpm build`先通过`prebuild`执行`pnpm gen-all`，再用Next 15 Turbopack生产构建。Quality会提前执行同一生成链并要求工作区零差异，再复用 `pnpm prepush`，避免本地与 CI 两份清单漂移，因此：
 
 - 内容索引、wiki-link、反向链接和预览必须已经提交且可重复生成。
 - 生成器必须主动使用仓库Prettier配置，不能依赖提交钩子二次改写。
@@ -93,7 +95,8 @@ API、跨源、搜索 Worker、搜索索引和离线 Worker 代码保持直通�
 
 1. `vercel pull --environment=production`获取项目设置和生产环境变量。
 2. `vercel build --prod`生成`.vercel/output`。
-3. `vercel deploy --prebuilt --prod --archive=tgz`部署已构建产物。
+3. 对这次生产重建运行 `scripts/verify-production-build.sh`（渲染、资源、包体、Lighthouse、smoke），再由 `scripts/performance/vercel-output-audit.mjs` 校验实际打包目录、filePathMap 映射输入、OG 字体/WASM 和搜索资源，并记录 SHA-256 指纹。指纹覆盖函数及其 upload-time 映射输入、全部静态产物（含预渲染 HTML/RSC）、函数 fallback 和路由元数据；函数别名复用同一物理内容，目录循环明确报错，避免重复遍历或只记录 public/chunks。
+4. `vercel deploy --prebuilt --prod --archive=tgz`部署同一份已验证产物，期间不再重建。
 
 归档模式用于绕过大规模Next函数产物的文件数和符号链接校验问题。`VERCEL_TOKEN`只存在GitHub Secrets；组织ID和项目ID是资源标识，不是凭证。
 
@@ -105,14 +108,14 @@ API、跨源、搜索 Worker、搜索索引和离线 Worker 代码保持直通�
 
 1. `pnpm gen-all`，工作区必须干净（上次文学预览 excerpt 漂移就是这里拦的）。
 2. `pnpm prepush`
-3. `pnpm build` → `audit-rendering` → `audit-og-assets` → `bundle-check --skip-build`（均识别 `NEXT_DIST_DIR`，所以 `NEXT_DIST_DIR=.next-prod pnpm predeploy` 可以不碰开发用的 `.next`）
+3. `pnpm build` → `audit-rendering` → `audit-og-assets` → `audit-function-assets` → `bundle-check --skip-build`（均识别 `NEXT_DIST_DIR`，所以 `NEXT_DIST_DIR=.next-prod pnpm predeploy` 可以不碰开发用的 `.next`）
 4. 在独占端口 **3069** 起生产 `next start`，跑 Lighthouse（本机 3000 常被占用，不能拿错进程的结果当预算）。
 5. `CI=1 pnpm test:e2e:smoke`（冒烟自己在 3068 起服务）
 
 不要把 `predeploy` 挂进 husky：生产构建和 TBT 抖动不该挡住只改 `docs/` 的 push。云端 Deploy（`vercel pull` / `vercel build --prod` / `--prebuilt --archive`）仍只在 GitHub Actions 上跑，本地没有 `VERCEL_TOKEN` 也不该替生产部署。
 
 ```bash
-pnpm install --frozen-lockfile
+pnpm bootstrap
 pnpm predeploy
 ```
 
@@ -154,3 +157,9 @@ E2E_BROWSER_CHANNEL=chromium pnpm diagnose:navigation
 ### 函数运行输入与体积门禁
 
 `pnpm audit-function-assets` 遍历生产 `.nft.json`，按每个函数实际文件的未压缩体积去重计数，225 MiB 上限为平台 250 MB 留出共享运行时和封装余量；缺文件、缺追踪或越界均失败，CI build 与本地 predeploy 同步执行。NFT 无法透过任意路径辅助调用恢复静态前缀，读取目录时应保持 `content` 前缀可见，避免把 `process.cwd()` 扩为整个工作区。函数不携带构建用原图、静态 WebP 和 reference；图像权利 JSON、manifest、对话和人物内容继续打包，静态图片仍由 public 资源发布。不能靠上传压缩率、删运行数据或开启大函数 beta 代替检查，最终仍需平台打包与隔离输入/线上读取验证。
+
+### 轻量目录快照与 OG 原生资源
+
+领域身份由 `lib/domain-identity.ts` 管理；共享知识目录仅消费 `generated/cognitive-nodes.json` 与 `generated/graph-edges.json`，不在请求时导入扫描正文的全图构建模块。`learning-targets` 与连续体 planner 两个函数的 NFT 输入另设 12 MiB 收紧预算；其余函数仍沿用 225 MiB 上限，依据见任务清单决策 36。
+
+Satori 0.33.5 的 HarfBuzz 在 Node 下需要相邻 `hb.wasm`。Satori 保留原生外部依赖解析，OG 追踪显式包含 HarfBuzz WASM/许可证及 Resvg WASM、字体等。生产构建后必须实际请求 PNG；资源存在性与 SVG 单测不能替代这一验证。最终 `.vercel/output` 审计同样要求这些资源，但本地产物审计不等于已经执行过 Vercel 生产打包。

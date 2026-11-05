@@ -50,6 +50,39 @@ function harness(names: string[] = []) {
 
 describe("service worker persistence permissions", () => {
   it.each([
+    [403, "no-store"],
+    [401, "private"],
+    [503, "public, no-cache"],
+  ])("revokes an old public copy after HTTP %i with %s", async (status, control) => {
+    const { sw, entries, fetch } = harness();
+    const request = new Request(origin + "/page");
+    entries.set(request.url, new Response("old public page"));
+    fetch.mockResolvedValue(
+      new Response("unavailable", {
+        status,
+        headers: { "Cache-Control": control },
+      })
+    );
+    expect((await sw.networkFirst(request, "pages")).status).toBe(status);
+    expect(entries.has(request.url)).toBe(false);
+    fetch.mockRejectedValue(new Error("offline"));
+    expect((await sw.networkFirst(request, "pages")).status).toBe(503);
+  });
+
+  it.each([404, 503])(
+    "retains the public offline copy after an ordinary HTTP %i",
+    async (status) => {
+      const { sw, entries, fetch } = harness();
+      const request = new Request(origin + "/page");
+      entries.set(request.url, new Response("old public page"));
+      fetch.mockResolvedValue(new Response("unavailable", { status }));
+      expect((await sw.networkFirst(request, "pages")).status).toBe(status);
+      fetch.mockRejectedValue(new Error("offline"));
+      expect(await (await sw.networkFirst(request, "pages")).text()).toBe("old public page");
+    }
+  );
+
+  it.each([
     "no-store",
     "PRIVATE, max-age=0",
     'public, no-cache="Set-Cookie"',

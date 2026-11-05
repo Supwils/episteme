@@ -93,7 +93,18 @@ describe("graph renderer resize invalidation", () => {
     notifyResize();
     expect([canvas.width, canvas.height]).toEqual([1600, 1200]);
     drawPendingFrame();
-    expect(context.fillRect).toHaveBeenLastCalledWith(0, 0, 800, 600);
+    expect(context.fillRect).toHaveBeenLastCalledWith(0, 0, 1600, 1200);
+  });
+
+  it("clears every backing pixel when fractional CSS dimensions round up", () => {
+    width = 640.4;
+    height = 480.4;
+    pixelRatio = 1.25;
+    notifyResize();
+    drawPendingFrame();
+    expect(context.fillRect).toHaveBeenLastCalledWith(0, 0, 801, 601);
+    expect(context.setTransform).toHaveBeenNthCalledWith(3, 1, 0, 0, 1, 0, 0);
+    expect(context.setTransform).toHaveBeenLastCalledWith(1.25, 0, 0, 1.25, 0, 0);
   });
 
   it("repaints when the display pixel ratio changes without a CSS resize", () => {

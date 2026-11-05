@@ -35,14 +35,14 @@
 ## 快速开始
 
 ```bash
-pnpm install         # 安装依赖（单包，Node 22）
+pnpm bootstrap       # 首次接手：锁定安装并生成全部运行输入（Node 22）
 pnpm dev             # ⚠️ http://localhost:3067（Turbopack）
 pnpm build           # 生产构建（prebuild 自动跑 gen-all 重生索引）
 pnpm start           # 生产模式 http://localhost:3000
 
 pnpm typecheck       # tsc --noEmit
 pnpm lint            # eslint . --max-warnings 0
-pnpm test            # Vitest（1049 测试 / 132 文件）
+pnpm test            # Vitest，数量以当前运行结果为准
 pnpm check-content   # 内容质量校验
 pnpm prepush         # 本地 quality 门禁
 pnpm predeploy       # push main 前：CI quality + build 本地全集
@@ -53,7 +53,7 @@ pnpm predeploy       # push main 前：CI quality + build 本地全集
 内容与代码解耦，统一存放在 `content/<领域>/`。类型化数据用 `@/content/...` 直接导入；散文 MDX/MD 由 loader 在运行时按路径读取。搜索镜像、wiki-link 正/反向索引、响应式图像等派生数据由生成脚本产出，并在每次构建前自动刷新：
 
 ```bash
-pnpm gen-all   # 11 步生成链：各域搜索镜像 → 历史路由数据 → wiki-link/反链 → 搜索索引 → 搜索 Worker → 内容图像
+pnpm gen-all   # 按 package.json 顺序生成索引、图谱快照、统计、格致山、Worker 与内容图像
 ```
 
 改了内容就要跑 `gen-all`，并把重生的产物一并提交——CI 会在干净 checkout 上验证生成幂等。
@@ -79,13 +79,13 @@ Vercel 原生 git 集成**刻意关闭**（`vercel.json`）——它会拒绝 Ne
 
 ```
 .
-├── app/             ← App Router 路由与 API（18 领域 + 探索页 + 15 个 route handler）
+├── app/             ← App Router 路由、布局与 API（入口以当前目录为准）
 ├── components/      ← 全局、跨领域与领域专属 UI 组件
 ├── subjects/        ← 12 个有专属前端逻辑的领域（物理 3D、历史 Canvas、图谱引擎…）
 ├── lib/             ← 内容加载器、领域引擎、搜索、图引擎、知识编排、生成索引
 ├── content/         ← 知识内容（按领域分目录，与代码解耦）
 ├── content-assets/  ← 内容图像原图 + 权利元数据
-├── generated/       ← corpus 与搜索统计（构建产物，已提交）
+├── generated/       ← corpus、知识图谱快照与统计（Git 忽略，由生成链重建）
 ├── scripts/         ← 生成 / 校验 / 审计 / 性能脚本
 ├── e2e/             ← Playwright 端到端测试
 ├── docs/            ← 平台文档与内容创作准则

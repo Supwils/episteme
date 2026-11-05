@@ -2,7 +2,7 @@ import {
   ADOLESCENT_SERVICE_OPTIONS,
   type AdolescentServiceAssumptions,
   type AdolescentServicePortfolio,
-} from "@/subjects/medicine/lib/adolescent-service-portfolio";
+} from "@/lib/medicine/adolescent-service-portfolio";
 
 export function AdolescentServicePortfolioTable({
   portfolio,

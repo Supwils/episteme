@@ -12,7 +12,7 @@ import {
   isAdolescentServiceLabSnapshot,
   MAX_ADOLESCENT_SERVICE_LAB_SNAPSHOTS,
   type AdolescentServiceLabSnapshot,
-} from "@/subjects/medicine/lib/adolescent-service-lab-store";
+} from "@/lib/medicine/adolescent-service-lab-store";
 
 export const LOCAL_ROUTE_ARCHIVE_FORMAT = "episteme-local-route-archive";
 export const LOCAL_ROUTE_ARCHIVE_VERSION = 1;

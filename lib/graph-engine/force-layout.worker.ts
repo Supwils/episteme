@@ -1,4 +1,4 @@
-import type { LayoutNode, LayoutEdge, LayoutConfig } from "@/lib/graph-engine";
+import type { LayoutNode, LayoutEdge, LayoutConfig } from "./types";
 
 type WorkerRequest = {
   type: "run";
@@ -18,7 +18,7 @@ type WorkerResponse = {
 self.onmessage = async (e: MessageEvent<WorkerRequest>) => {
   const { id, nodes, edges, config } = e.data;
 
-  const { ForceLayout } = await import("@/lib/graph-engine");
+  const { ForceLayout } = await import("./force-layout");
   const layout = new ForceLayout(nodes, edges, config);
   layout.runToStability();
 

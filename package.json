@@ -8,6 +8,7 @@
     "node": "22.x"
   },
   "scripts": {
+    "bootstrap": "pnpm install --frozen-lockfile && pnpm gen-all",
     "dev": "next dev --turbopack -p 3067",
     "build": "NODE_OPTIONS=--max-old-space-size=8192 next build --turbopack",
     "start": "next start -p 3000",
@@ -84,10 +85,10 @@
     "postprocessing": "^6.39.5",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "satori": "0.25.0",
+    "satori": "0.33.5",
     "sharp": "0.35.5",
     "three": "^0.170.0",
-    "zod": "^3.23.0",
+    "zod": "^4.6.6",
     "zustand": "^5.0.0"
   },
   "devDependencies": {
@@ -143,7 +144,8 @@
       "@babel/helper-compilation-targets@7>browserslist": "4.28.7",
       "browserslist@4.28.7>baseline-browser-mapping": "2.11.0",
       "three-stdlib@2.36.1>fflate": "0.6.11",
-      "@shuding/opentype.js@1.4.0-beta.0>fflate": "0.7.5"
+      "@shuding/opentype.js@1.4.0-beta.0>fflate": "0.7.5",
+      "satori@0.33.5>fflate": "0.7.5"
     },
     "onlyBuiltDependencies": [
       "esbuild",

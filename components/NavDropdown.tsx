@@ -104,13 +104,14 @@ export function NavDropdown({ group }: { group: NavGroup }) {
     }
   };
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    setOpen(false);
+    openedByHover.current = false;
+    return () => {
       if (openTimer.current) clearTimeout(openTimer.current);
       if (closeTimer.current) clearTimeout(closeTimer.current);
-    },
-    []
-  );
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;

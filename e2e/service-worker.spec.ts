@@ -192,6 +192,34 @@ test("activation retires owned legacy caches and leaves unrelated data intact", 
   }
 });
 
+test("a forbidden no-store response revokes a previously public offline document", async ({
+  page,
+  context,
+}) => {
+  const server = await serviceWorkerServer();
+  try {
+    await page.goto(server.origin);
+    await control(page);
+    const url = server.origin + "/doc/revocable";
+    expect((await page.goto(url))?.status()).toBe(200);
+    await expect
+      .poll(() => page.evaluate(async () => Boolean(await caches.match("/doc/revocable"))))
+      .toBe(true);
+    server.setDocumentResponse("/doc/revocable", { status: 403, cacheControl: "no-store" });
+    expect((await page.reload())?.status()).toBe(403);
+    await expect
+      .poll(() => page.evaluate(async () => Boolean(await caches.match("/doc/revocable"))))
+      .toBe(false);
+    await context.setOffline(true);
+    const offline = await page.reload();
+    expect(offline?.fromServiceWorker()).toBe(true);
+    expect(offline?.status()).toBe(503);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("当前离线");
+  } finally {
+    await server.close();
+  }
+});
+
 test("upgrades a controlling worker and retires its old no-store copy", async ({
   page,
   context,

@@ -15,11 +15,14 @@ function fixture() {
   mkdirSync(dirname(trace), { recursive: true });
   mkdirSync(join(root, "assets/og"), { recursive: true });
   mkdirSync(join(root, "node_modules/@resvg/resvg-wasm"), { recursive: true });
+  mkdirSync(join(root, "node_modules/harfbuzzjs"), { recursive: true });
   const font = Buffer.from("font fixture");
   const files = [
     "assets/og/font.ttf",
     "assets/og/OFL.txt",
     "node_modules/@resvg/resvg-wasm/index_bg.wasm",
+    "node_modules/harfbuzzjs/hb.wasm",
+    "node_modules/harfbuzzjs/LICENSE",
   ];
   files.forEach((name) => writeFileSync(join(root, name), font));
   writeFileSync(
@@ -45,15 +48,18 @@ it("accepts a complete Node function inventory", () => {
   expect(auditOgAssets(root, next).errors).toEqual([]);
 });
 
-it.each(["font.ttf", "OFL.txt", "index_bg.wasm"])("rejects a missing packaged %s", (name) => {
-  const { root, next, trace } = fixture();
-  const data = JSON.parse(readFileSync(trace, "utf8"));
-  data.files = data.files.filter((path) => !path.endsWith(name));
-  writeFileSync(trace, JSON.stringify(data));
-  expect(auditOgAssets(root, next).errors.join("\n")).toContain(
-    name === "index_bg.wasm" ? "WASM" : name
-  );
-});
+it.each(["font.ttf", "OFL.txt", "index_bg.wasm", "hb.wasm", "LICENSE"])(
+  "rejects a missing packaged %s",
+  (name) => {
+    const { root, next, trace } = fixture();
+    const data = JSON.parse(readFileSync(trace, "utf8"));
+    data.files = data.files.filter((path) => !path.endsWith(name));
+    writeFileSync(trace, JSON.stringify(data));
+    expect(auditOgAssets(root, next).errors.join("\n")).toContain(
+      name === "index_bg.wasm" ? "WASM" : name
+    );
+  }
+);
 
 it("rejects a corrupt font, an Edge function and an oversized inventory", () => {
   const { root, next } = fixture();

@@ -1,3 +1,5 @@
+import type { GraphDomainId } from "../domain-identity";
+
 export type GraphNodeType =
   | "thinker"
   | "school"
@@ -32,29 +34,7 @@ export type GraphNodeType =
 export type GraphNode = {
   id: string;
   label: string;
-  domain:
-    | "philosophy"
-    | "history"
-    | "physics"
-    | "life-science"
-    | "economics"
-    | "psychology"
-    | "computer-science"
-    | "political-science"
-    | "cosmology"
-    | "mathematics"
-    | "earth-science"
-    | "medicine"
-    | "chemistry"
-    | "sociology"
-    | "linguistics"
-    | "law"
-    | "arts"
-    | "literature"
-    | "religion"
-    | "anthropology"
-    | "education"
-    | "engineering";
+  domain: GraphDomainId;
   type: GraphNodeType;
   slug: string;
   era?: string;

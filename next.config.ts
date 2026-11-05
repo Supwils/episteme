@@ -64,6 +64,9 @@ const nextConfig: NextConfig = {
   // Unset in CI/Vercel, so the deployed layout is unchanged.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
+  // HarfBuzz resolves its WASM relative to the installed Satori dependency.
+  // Native Node resolution preserves that path through production bundling.
+  serverExternalPackages: ["satori"],
   reactStrictMode: true,
   pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
   // The body-phrase tier reads its corpus from disk at runtime via process.cwd().
@@ -71,7 +74,12 @@ const nextConfig: NextConfig = {
   // function would fall back to an empty corpus — search would quietly return no
   // prose matches in production while working perfectly in dev.
   outputFileTracingIncludes: {
-    "/api/og": ["./assets/og/**/*", "./node_modules/@resvg/resvg-wasm/index_bg.wasm"],
+    "/api/og": [
+      "./assets/og/**/*",
+      "./node_modules/@resvg/resvg-wasm/index_bg.wasm",
+      "./node_modules/harfbuzzjs/hb.wasm",
+      "./node_modules/harfbuzzjs/LICENSE",
+    ],
     "/api/search": ["./generated/corpus.txt", "./generated/corpus-meta.json"],
     "/search": [
       "./generated/corpus.txt",

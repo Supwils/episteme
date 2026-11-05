@@ -26,6 +26,7 @@ export type DrawContext = {
   edgesRef: RenderEdge[];
   guidesRef: RenderGuide[];
   crossDomainOnly: boolean;
+  reducedMotion?: boolean;
   markDirty: () => void;
 };
 
@@ -444,7 +445,9 @@ export function drawHoverGlow(dc: DrawContext, node: RenderNode): void {
 
 export function drawSelectionPulse(dc: DrawContext, node: RenderNode, now: number): void {
   const { ctx, config, transform } = dc;
-  const pulse = PULSE_MIN + (PULSE_MAX - PULSE_MIN) * (0.5 + 0.5 * Math.sin(now * PULSE_SPEED));
+  const pulse =
+    PULSE_MIN +
+    (PULSE_MAX - PULSE_MIN) * (dc.reducedMotion ? 0.5 : 0.5 + 0.5 * Math.sin(now * PULSE_SPEED));
   const r = node.radius + (6 * pulse) / transform.scale;
   ctx.beginPath();
   ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
@@ -453,7 +456,7 @@ export function drawSelectionPulse(dc: DrawContext, node: RenderNode, now: numbe
   ctx.globalAlpha = 0.5 + 0.3 * pulse;
   ctx.stroke();
   ctx.globalAlpha = 1;
-  dc.markDirty();
+  if (!dc.reducedMotion) dc.markDirty();
 }
 
 export function drawPathAnimation(dc: DrawContext, now: number): void {
@@ -463,11 +466,11 @@ export function drawPathAnimation(dc: DrawContext, now: number): void {
   const nodeMap = new Map<string, RenderNode>();
   for (const n of nodesRef) nodeMap.set(n.id, n);
 
-  const dashOffset = (now * 0.05) % 20;
+  const dashOffset = dc.reducedMotion ? 0 : (now * 0.05) % 20;
 
   ctx.save();
   ctx.setLineDash([8, 6]);
-  ctx.lineDashOffset = -dashOffset;
+  ctx.lineDashOffset = dc.reducedMotion ? 0 : -dashOffset;
   ctx.lineCap = "round";
   ctx.lineWidth = 3 / transform.scale;
 
@@ -487,12 +490,12 @@ export function drawPathAnimation(dc: DrawContext, now: number): void {
   ctx.setLineDash([]);
   ctx.globalAlpha = 1;
   ctx.restore();
-  dc.markDirty();
+  if (!dc.reducedMotion) dc.markDirty();
 }
 
 export function drawSearchGlow(dc: DrawContext, node: RenderNode, now: number): void {
   const { ctx, transform } = dc;
-  const pulse = 0.6 + 0.4 * Math.sin(now * 0.004);
+  const pulse = dc.reducedMotion ? 0.6 : 0.6 + 0.4 * Math.sin(now * 0.004);
   const r = node.radius + (10 * pulse) / transform.scale;
   ctx.beginPath();
   ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
@@ -501,5 +504,5 @@ export function drawSearchGlow(dc: DrawContext, node: RenderNode, now: number): 
   ctx.globalAlpha = 0.4 * pulse;
   ctx.stroke();
   ctx.globalAlpha = 1;
-  dc.markDirty();
+  if (!dc.reducedMotion) dc.markDirty();
 }

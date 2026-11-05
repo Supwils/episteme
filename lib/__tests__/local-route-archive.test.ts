@@ -29,7 +29,7 @@ import {
   importAdolescentServiceLabSnapshots,
   resetAdolescentServiceLabSnapshots,
   type AdolescentServiceLabSnapshot,
-} from "@/subjects/medicine/lib/adolescent-service-lab-store";
+} from "@/lib/medicine/adolescent-service-lab-store";
 
 const journey = createKnowledgeGapJourney(
   buildCatalogKnowledgeGapPlan("political-science:security-dilemma-war-peace", [], 45),

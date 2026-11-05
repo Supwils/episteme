@@ -2,11 +2,16 @@
  * 响应式内容图像生成（T-IMAGE-01）。
  * 读取 content-assets/images/<id>.src.<ext> 原图 + <id>.json 权利元数据，
  * 输出 public/images/<id>-<w>.webp 响应式变体与 manifest.json。
- * 幂等：变体新于原图且 manifest 字段完整时跳过。
+ * 幂等：源文件、编码配方及变体哈希一致时复用字节，元数据始终从权利登记派生。
  */
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
+import {
+  imageFileHash,
+  imageGenerationHash,
+  IMAGE_WEBP_OPTIONS,
+} from "./content-images/fingerprint.ts";
 import {
   CONTENT_ASSETS_DIR,
   PUBLIC_IMAGES_DIR,
@@ -43,7 +48,7 @@ async function main() {
     }
 
     const srcPath = path.join(CONTENT_ASSETS_DIR, file);
-    const srcMtime = fs.statSync(srcPath).mtimeMs;
+    const generationHash = imageGenerationHash(srcPath);
     const meta = await sharp(srcPath).metadata();
     if (!meta.width || !meta.height) {
       console.error(`❌ ${id}: 无法读取图片尺寸`);
@@ -52,41 +57,43 @@ async function main() {
     }
 
     const variants = [];
-    let fresh = true;
+    let fresh = manifest[id]?.generationHash === generationHash;
     for (const width of RESPONSIVE_WIDTHS) {
       if (meta.width < width) continue; // 不放大：只生成不超过原图宽度的档
       const outFile = `${id}-${width}.webp`;
       const outPath = path.join(PUBLIC_IMAGES_DIR, outFile);
-      if (!fs.existsSync(outPath) || fs.statSync(outPath).mtimeMs < srcMtime) fresh = false;
+      const previous = manifest[id]?.variants.find((variant) => variant.file === outFile);
+      if (!fs.existsSync(outPath) || previous?.sha256 !== imageFileHash(outPath)) fresh = false;
       variants.push({ width, file: outFile, path: outPath });
     }
 
-    if (fresh && manifest[id]?.variants.length === variants.length) {
+    if (fresh) {
       skipped += 1;
-      continue;
-    }
-
-    for (const variant of variants) {
-      await sharp(srcPath)
-        .resize({ width: variant.width, withoutEnlargement: true })
-        .webp({ quality: 80, effort: 5 })
-        .toFile(variant.path);
+    } else {
+      for (const variant of variants) {
+        await sharp(srcPath)
+          .resize({ width: variant.width, withoutEnlargement: true })
+          .webp(IMAGE_WEBP_OPTIONS)
+          .toFile(variant.path);
+      }
+      generated += 1;
+      console.log(`✅ ${id}: ${meta.width}x${meta.height} → ${variants.length} 档`);
     }
 
     manifest[id] = {
       id,
+      generationHash,
       width: meta.width,
       height: meta.height,
       variants: variants.map((v) => ({
         width: v.width,
         file: v.file,
         bytes: fs.statSync(v.path).size,
+        sha256: imageFileHash(v.path),
       })),
       title: rights.title,
       ...(rights.attribution ? { attribution: rights.attribution } : {}),
     };
-    generated += 1;
-    console.log(`✅ ${id}: ${meta.width}x${meta.height} → ${variants.length} 档`);
   }
 
   // 清理已从 content-assets 移除的条目

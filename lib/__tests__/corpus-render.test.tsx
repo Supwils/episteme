@@ -63,9 +63,10 @@ describe("article corpus through MarkdownRenderer", () => {
     for (const file of articleFiles("content")) {
       let content: string;
       try {
-        content = matter(readFileSync(file, "utf8")).content;
-      } catch {
-        continue; // Frontmatter the site's own loaders reject is covered by check-content.
+        content = matter(readFileSync(file, "utf8"), {}).content;
+      } catch (error) {
+        failures.push(`${file}: ${(error as Error).message}`);
+        continue;
       }
       try {
         const html = renderToStaticMarkup(

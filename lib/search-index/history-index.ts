@@ -1,14 +1,19 @@
 import type { SearchDocument } from "./types";
+import { z } from "zod";
+
+const EventRecords = z.array(z.object({ year: z.number(), title: z.string(), desc: z.string() }));
 
 export function indexHistory(
-  eventsMod: { EVENTS: Array<{ year: number; title: string; desc: string }> },
+  eventsMod: { EVENTS: readonly unknown[] },
   figuresMod: { FIGURES: Array<Record<string, unknown>> } | null,
-  simulationsDataMod: { SIMULATIONS: ReadonlyArray<{ id: string; title: string; year: string; tagline: string }> } | null,
+  simulationsDataMod: {
+    SIMULATIONS: ReadonlyArray<{ id: string; title: string; year: string; tagline: string }>;
+  } | null,
   kbDataMod: { KB_ARTICLES?: ReadonlyArray<{ slug: string; title: string; era: string }> } | null
 ): SearchDocument[] {
   const docs: SearchDocument[] = [];
 
-  const events = eventsMod.EVENTS;
+  const events = EventRecords.parse(eventsMod.EVENTS);
   for (const event of events) {
     docs.push({
       id: `event-${event.title}`,

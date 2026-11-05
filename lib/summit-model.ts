@@ -13,7 +13,8 @@ import {
 import { SUMMIT_GRID, SUMMIT_SPAN, summitHeightField } from "@/lib/summit-terrain";
 import type { SummitBeaconRecord, SummitLayoutFile } from "@/lib/summit-layout";
 import { SUMMIT_LAYOUT_VERSION, SUMMIT_NODE_STRIDE } from "@/lib/summit-layout";
-import { ALL_EDGES, ALL_NODES } from "@/subjects/knowledge-graph/data/graph-data";
+import { COGNITIVE_NODES as ALL_NODES } from "@/lib/cognitive-nodes";
+import { KNOWLEDGE_EDGES as ALL_EDGES } from "@/lib/knowledge-edges";
 import {
   CURATED_KNOWLEDGE_CONFLUENCES,
   getCuratedConfluenceNodeIds,

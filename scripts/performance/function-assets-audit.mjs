@@ -4,6 +4,11 @@ import { fileURLToPath } from "node:url";
 
 // Leave headroom below the platform's 250 MB uncompressed function limit.
 export const FUNCTION_TRACE_BUDGET = 225 * 1024 * 1024;
+export const CATALOG_TRACE_BUDGET = 12 * 1024 * 1024;
+const CATALOG_TRACES = new Set([
+  "api/learning-targets/route.js.nft.json",
+  "api/knowledge-continuum/planner/route.js.nft.json",
+]);
 
 export function auditFunctionAssets(nextDir, budget = FUNCTION_TRACE_BUDGET) {
   const root = resolve(nextDir, "server/app");
@@ -35,9 +40,10 @@ export function auditFunctionAssets(nextDir, budget = FUNCTION_TRACE_BUDGET) {
       bytes += entry.bytes;
     }
     entries.push({ trace: relative(root, trace), bytes });
-    if (bytes > budget) {
+    const routeBudget = CATALOG_TRACES.has(name) ? Math.min(budget, CATALOG_TRACE_BUDGET) : budget;
+    if (bytes > routeBudget) {
       errors.push(
-        `${name}: ${(bytes / 1024 / 1024).toFixed(2)} MiB exceeds ${(budget / 1024 / 1024).toFixed(2)} MiB trace budget`
+        `${name}: ${(bytes / 1024 / 1024).toFixed(2)} MiB exceeds ${(routeBudget / 1024 / 1024).toFixed(2)} MiB trace budget`
       );
     }
   }

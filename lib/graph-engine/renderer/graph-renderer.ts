@@ -81,6 +81,7 @@ export class GraphRenderer {
     pathNodes: [],
   };
   private crossDomainOnly = false;
+  private reducedMotion = false;
 
   private boundMouseMove: (e: MouseEvent) => void;
   private boundMouseDown: (e: MouseEvent) => void;
@@ -157,6 +158,11 @@ export class GraphRenderer {
   // the whole graph into a pure interdisciplinary map.
   setCrossDomainOnly(value: boolean): void {
     this.crossDomainOnly = value;
+    this.markDirty();
+  }
+
+  setReducedMotion(value: boolean): void {
+    this.reducedMotion = value;
     this.markDirty();
   }
 
@@ -260,6 +266,7 @@ export class GraphRenderer {
       edgesRef: this.edgesRef,
       guidesRef: this.guidesRef,
       crossDomainOnly: this.crossDomainOnly,
+      reducedMotion: this.reducedMotion,
       markDirty: () => {
         this.markDirty();
       },
@@ -267,13 +274,15 @@ export class GraphRenderer {
   }
 
   private drawFrame(): void {
-    const { ctx, width, height, dpr, config } = this;
+    const { ctx, dpr, config } = this;
     const { scale, offsetX, offsetY } = this.transform;
 
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
+    // Fractional CSS dimensions can round up to an extra backing pixel. Clear
+    // the whole bitmap so the last row cannot retain the previous frame.
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = config.backgroundColor;
-    ctx.fillRect(0, 0, width, height);
+    ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     ctx.save();
     ctx.translate(offsetX, offsetY);

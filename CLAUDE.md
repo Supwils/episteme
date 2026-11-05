@@ -25,7 +25,7 @@
 
 ### 构建（`pnpm build`）
 
-- **`prebuild` 钩子先跑 `pnpm gen-all`**，从 `content/` 重新生成**全部派生索引**，共 14 步（顺序即依赖顺序）：
+- **`prebuild` 钩子先跑 `pnpm gen-all`**，从 `content/` 重新生成**全部派生索引**，共 15 步（顺序即依赖顺序）：
 
   | 命令                     | 产物                                                                                                                                     |
   | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -37,10 +37,11 @@
   | `gen-history-route-data` | `content/human-history/data/generated/*`（event/figure catalog，按时代分片）                                                             |
   | `gen-kb`                 | 各域 knowledge-base 索引                                                                                                                 |
   | `gen-links`              | `lib/wiki-link-index.ts`、`lib/backlinks-index.ts`、`public/link-previews/<domain>.json`                                                 |
-  | `gen-cognitive-nodes`    | `generated/cognitive-nodes.json`（运行时 catalog 读的节点快照）                                                                          |
+  | `gen-cognitive-nodes`    | `generated/cognitive-nodes.json`、`generated/graph-edges.json`（完整节点与边快照，运行时按需读取）                                       |
   | `gen-article-exits`      | `generated/article-exits.json`（文章页「向上 / 向旁」出口：上一级前置 + 跨域邻居）                                                       |
   | `gen-search-index`       | `public/search-index.json`、`generated/corpus.txt`、`generated/corpus-meta.json`、`generated/search-stats.json`（含每域篇数 `byDomain`） |
   | `gen-site-stats`         | `generated/site-stats.json`：全站**唯一**计数来源（经 `lib/site-stats.ts` 读取），页面禁止手写计数                                       |
+  | `gen-summit-layout`      | `public/summit-layout.json`、`public/summit-cards.json`、`generated/summit-urls.json`（格致山布局与卡片）                                |
   | `gen-search-worker`      | `public/search.worker.js`（esbuild IIFE，避开 Turbopack worker 运行时）                                                                  |
   | `gen-content-images`     | `public/images/<id>-<w>.webp` + manifest                                                                                                 |
 
@@ -58,7 +59,7 @@
 
 - **触发**：push 到 `main`（`docs/` 目录下的改动被 `paths-ignore` 跳过，**不构建、不部署**）、面向 `main` 的 PR、手动 `workflow_dispatch`。
 - **三个 job**：
-  - **quality** — 生成索引幂等性（`gen-all` 后 `git status` 必须干净）→ `typecheck` → `lint` → `check-content` + 四项审计（`audit-graph-coverage` / `audit-learning-continuum` / `audit-subject-candidates` / `audit-linguistics-foundation`）→ `test`。
+  - **quality** — 生成索引幂等性（`gen-all` 后 `git status` 必须干净）→ `pnpm prepush`（类型、Lint、完整内容校验、四项学科审计、图像权利、单测）。
   - **build** — `pnpm build` → `audit-rendering` → `audit-og-assets` → `audit-function-assets` → `bundle-check --skip-build` → Lighthouse 预算 → Playwright 生产 smoke（`test:e2e:smoke`）。
   - **deploy** — 仅 `main` 且 quality+build 都过，`vercel pull` → `vercel build --prod` → **`vercel deploy --prebuilt --prod --archive=tgz`**。需仓库 secret `VERCEL_TOKEN`（org/project id 写在 workflow env 里，是资源标识不是凭证）。
 - **夜间全量 e2e**（`.github/workflows/e2e-nightly.yml`）：每天一次在生产构建上跑冒烟以外的全部 spec（`pnpm test:e2e:full`，配置 `playwright.full.config.ts`，端口 3070）。不部署、不拦 push，只让过期断言和深层流程回归在一天内暴露。spec 里的篇数、角度这类会随内容漂的值，从 `content/` 或布局函数推导，不要写死。
@@ -103,7 +104,7 @@
 ls package.json next.config.ts tsconfig.json     # 单一应用，全在仓库根目录
 ls apps packages turbo.json pnpm-workspace.yaml 2>/dev/null \
   && echo "⚠️ monorepo 残留" || echo "✅ 单一应用结构"
-pnpm install 2>&1 | tail -5                      # 单包，Node 22（.nvmrc）
+pnpm bootstrap                                  # 锁定安装 + gen-all，先生成首次类型检查所需输入
 pnpm typecheck && pnpm test                      # 基线应全绿
 ```
 
@@ -123,7 +124,7 @@ pnpm typecheck && pnpm test                      # 基线应全绿
 
 **Episteme · 格致** 是面向大众的**知识即服务平台（Knowledge as a Service）**，以浏览器为唯一交付方式，用可视化、沉浸式的方式探索人类知识。当前 **22 个知识领域**。篇数一律读 `generated/site-stats.json`（`pnpm gen-site-stats`），文档里不手写每域篇数——手写数字会漂。
 
-领域按 `docs/学科版图与导航架构.md` 的**六簇分类法**组织，`lib/data.tsx` 的 `DOMAINS`（含 `cluster` 字段）是**唯一真相源**，导航/首页/页脚/manifest 全部派生：
+领域按 `docs/学科版图与导航架构.md` 的**六簇分类法**组织，`lib/domain-identity.ts` 的 `DOMAIN_IDENTITIES` 是**领域身份唯一真相源**；`lib/data.tsx` 的 `DOMAINS` 添加图标和派生色板，导航/首页/页脚/manifest 全部派生：
 
 | 簇             | 领域（路由）                                                                                                               |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -161,7 +162,7 @@ universe-knowledge/
 ├── lib/                      ← 共享工具 + 内容加载器 + 知识编排
 │   ├── knowledge-domain.ts   ← 通用领域引擎（读 content/<域>/<板块>/*.mdx）
 │   ├── new-domains.ts        ← 引擎驱动域的配置（含 anthropology、education）
-│   ├── data.tsx              ← DOMAINS 真相源（含 cluster）；domain-clusters.ts 为派生层
+│   ├── data.tsx              ← DOMAINS 展示派生层；身份见 domain-identity.ts
 │   ├── graph-engine/         ← 力导向图引擎（Barnes-Hut + Web Worker）
 │   ├── search/ search-index/ ← 中文 bigram 两层检索（Worker 索引 + 服务端 corpus 短语层）
 │   ├── cross-links/ cross-domain-refs/ ← 跨领域链接与引用
@@ -226,7 +227,8 @@ universe-knowledge/
 - **测试**：Vitest + Testing Library + Playwright｜**部署**：Vercel（`--prebuilt --archive`）
 
 ```bash
-pnpm install               # 单包安装
+pnpm bootstrap             # 首次接手：安装锁定依赖并生成运行输入
+pnpm install               # 后续单包安装
 pnpm dev                   # ⚠️ localhost:3067（Turbopack）——不是 3000
 pnpm start                 # 生产模式 localhost:3000（Lighthouse 用）
 pnpm build                 # 生产构建（prebuild 自动 gen-all）

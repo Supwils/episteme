@@ -1,16 +1,11 @@
 import { CURATED_LEARNING_PATHS } from "@/subjects/knowledge-graph/data/curated-learning-paths";
-import { ALL_NODES } from "@/subjects/knowledge-graph/data/graph-data";
+import { COGNITIVE_NODES as ALL_NODES } from "@/lib/cognitive-nodes";
 import type { KnowledgeLevel } from "@/lib/knowledge-levels";
+import { nodePrefixForDomain } from "@/lib/domain-identity";
 
 /** Graph node ids predate three route ids; everything else matches. */
-const GRAPH_DOMAIN: Record<string, string> = {
-  "life-science": "lifescience",
-  "human-history": "history",
-  "universe-physics": "physics",
-};
-
 export function graphDomainId(routeDomain: string): string {
-  return GRAPH_DOMAIN[routeDomain] ?? routeDomain;
+  return nodePrefixForDomain(routeDomain);
 }
 
 export type SpineStep = {

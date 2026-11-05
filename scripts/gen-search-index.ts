@@ -19,7 +19,7 @@ import { join } from "node:path";
 import MiniSearch from "minisearch";
 import { collectArticles, type Article } from "../lib/search/articles";
 import { articleType, SECTION_BY_DOMAIN } from "../lib/search/article-meta";
-import { getSearchIndex } from "../lib/search-index";
+import { collectEntityDocuments } from "../lib/search-index";
 import { toSearchableText } from "../lib/search/extract";
 import { buildCorpus } from "../lib/search/corpus";
 import {
@@ -114,7 +114,7 @@ async function main(): Promise<void> {
   // Entity documents (history figures, species, economists…) live in typed data
   // modules rather than MDX. Reuse the existing collectors so the new pipeline
   // never covers less than the one it replaces.
-  const { documents: entities } = await getSearchIndex();
+  const entities = await collectEntityDocuments();
   const curiosities = entities.filter((d) => d.id.startsWith("curiosity-"));
   const rest = entities.filter((d) => !d.id.startsWith("curiosity-"));
   const entityByUrl = new Map(rest.map((d) => [d.url, d]));

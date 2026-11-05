@@ -41,7 +41,7 @@ jobs:
         run: pnpm test:e2e:full
 
       - name: Upload Playwright report
-        if: failure()
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: playwright-full-report

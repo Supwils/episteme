@@ -1,12 +1,12 @@
 {
   "/education/assessment-and-equity/assessment-as-inference": {
-    "t": "评估即推断",
-    "e": "1955 年克龙巴赫与米赫尔指出，测验分数不直接等于它声称的心理属性：分数是观察，属性是推断。学校却让分数替录取、分班与教师考核说话，推断的条件必须被说出来。",
+    "t": "评估即推断：答案与能力之间还有哪些步骤",
+    "e": "评估从有限反应推断知识与技能，需要任务、认知模型和解释相互配合。用两态概率与同分异项算例说明证据强弱，区分测量误差、能力解释、教学因果和政策决定各自的要求。",
     "d": "education"
   },
   "/education/assessment-and-equity/formative-assessment-in-use": {
-    "t": "形成性评价怎样被使用",
-    "e": "布莱克与威廉 1998 年的综述、塞德勒 1989 年的三件套都指向同一点：收集证据之后改变了下一步教学，才算形成性。多考几次、及时发分数，只是另一次记录。",
+    "t": "形成性评价：证据怎样进入下一步决定",
+    "e": "形成性评价让学习证据进入下一步教学决定，证据也可能支持继续原方案。用浮沉判断、取证分母和工时案例，解释目标、反馈与行动的关系，区分计分、用途和实际效果，纠正“未改教案就不算形成性”的误解。",
     "d": "education"
   },
   "/education/assessment-and-equity/funding-formulas-and-teachability": {
@@ -25,8 +25,8 @@
     "d": "education"
   },
   "/education/assessment-and-equity/inclusive-education-and-disability": {
-    "t": "融合教育与谁被当成可教",
-    "e": "1994 年萨拉曼卡宣言与 2006 年《残疾人权利公约》把融合教育写成权利。现场要看的是编制里有没有专业人员、建筑能不能进、评估是否只认一种表现；随班就读不等于同课同教。",
+    "t": "融合教育：共同学习需要改变哪些条件",
+    "e": "融合教育需要把共同空间转化为可访问的课程和实质参与。通过任务便利、入学到参与的分母和支持组织案例，区分环境障碍、个体需要、测量解释与权利要求，不以安置名称代替真实机会。",
     "d": "education"
   },
   "/education/assessment-and-equity/san-antonio-v-rodriguez-1973": {
@@ -40,8 +40,8 @@
     "d": "education"
   },
   "/education/assessment-and-equity/validity-is-an-argument": {
-    "t": "效度是一种论证",
-    "e": "从克龙巴赫与米希尔 1955 年的构念效度，到梅西克 1989 年把社会后果纳入效度、凯恩的论证链，效度说的是分数能支持哪些决定。一把稳定的尺也可以稳定地量错东西。",
+    "t": "效度是一种论证：一份分数究竟支持哪一种用途",
+    "e": "效度是对具体分数解释和用途的论证。用评分相关为一却相差十分、构念遗漏与无关负担等反例，说明精度、群体比较、后果和新用途各需什么证据，避免把一项技术结果扩成万能资格。",
     "d": "education"
   },
   "/education/cognition-and-memory/classroom-evidence-casebook": {
@@ -50,8 +50,8 @@
     "d": "education"
   },
   "/education/cognition-and-memory/desirable-difficulty-is-a-condition": {
-    "t": "必要难度是一种条件",
-    "e": "比约克 1994 年把间隔、变化条件与提取练习称为必要难度：练习时表现变差，延迟测验却可能更好。关键在“必要”，过载会摧毁生成；没有延迟测验，难度只是一种感觉。",
+    "t": "必要难度：费力何时会帮助学习",
+    "e": "必要难度指某些费力安排在适当条件下有利于后来的保持与迁移。通过提取研究、面积题和假想结果表，区分目标加工与旁支障碍，并说明失败、计分与即时表现各自能支持什么结论。",
     "d": "education"
   },
   "/education/cognition-and-memory/memory-spacing-and-transfer": {
@@ -60,8 +60,8 @@
     "d": "education"
   },
   "/education/cognition-and-memory/metacognition-is-a-judgment": {
-    "t": "元认知是一种判断",
-    "e": "弗拉维尔 1979 年把元认知写成对认知的知识与监控。纳尔逊与纳伦斯的监控—控制框架、科里亚特的线索研究显示，“看懂了”常常只是加工流畅，判断会错，也会决定下一分钟怎么复习。",
+    "t": "元认知：判断自己会什么，还要决定下一步做什么",
+    "e": "元认知包括对认知活动的认识、监控与调节。用四项预测表分清平均校准与项目辨别，解释延迟判断为何依赖提示，并区分信心、控制决策、实际学习及训练迁移的证据。",
     "d": "education"
   },
   "/education/cognition-and-memory/project-star-class-size": {
@@ -120,8 +120,8 @@
     "d": "education"
   },
   "/education/curriculum-and-teaching/bilingual-education-is-a-design": {
-    "t": "双语教育是一种设计",
-    "e": "1974 年劳诉尼科尔斯案判定，只用英语、不给语言支持的教学不等于平等教育。毛利语恢复学校与加拿大法语沉浸是可描述的设计：目标语言、年限、师资来源、评估用哪种语言。",
+    "t": "双语教育：把语言目标、学科任务和课程路径一起设计",
+    "e": "双语教育的效果取决于目标、人群、学科语言、师资和后续路径。用同配比不同课表、语言与学科任务对照及波特兰抽签研究，区分支持义务、实际参加、标准差效应和课程衔接。",
     "d": "education"
   },
   "/education/curriculum-and-teaching/classroom-as-time": {
@@ -130,8 +130,13 @@
     "d": "education"
   },
   "/education/curriculum-and-teaching/curriculum-as-selection": {
-    "t": "课程即选择",
-    "e": "泰勒 1949 年的四个问题看似中立：追求哪些目标、选择哪些经验、如何组织、如何评价。一学年只有那么多小时，放进代数就挤掉别的；课程的理由必须写出来，而不是“把知识教完”。",
+    "t": "课程即选择：在有限时间里，为知识、顺序和机会提出理由",
+    "e": "课程选择不仅决定教什么，也决定顺序、活动、评价和谁能实际进入。重读泰勒四问与杨的知识主张，用四十课时时间账说明取舍，区分课程文件、实施与学习结果，连接学科质量和机会公平。",
+    "d": "education"
+  },
+  "/education/curriculum-and-teaching/fraction-revision-workshop": {
+    "t": "一条分数线的四次改稿：从答案走到解释",
+    "e": "细读一份虚构的分数学案，从分子分母分别相加，到共同单位、等价分数和新情境解释，追踪反馈怎样改变作品，并区分订正成功、独立理解与学习迁移的证据。",
     "d": "education"
   },
   "/education/curriculum-and-teaching/lau-v-nichols-1974": {
@@ -145,8 +150,8 @@
     "d": "education"
   },
   "/education/curriculum-and-teaching/tracking-and-grouping": {
-    "t": "分班与分组",
-    "e": "奥克斯 1985 年的《保持轨道》发现，美国中学的能力分组同时分开了课程质量、教师经验与同伴资源。重点学校、偏差值排序与德国早期分流，都是把学生编进不同课程包的技术。",
+    "t": "分班与分组：怎样区分已有差异与被改变的机会",
+    "e": "分班效果取决于课程、同伴、教师与移动规则。用起点和结局、相同平均不同差距的算例，对读肯尼亚随机实验与美国高中调查，区分已有选择、整体处理、机制解释和长期学习机会。",
     "d": "education"
   },
   "/education/curriculum-and-teaching/vocational-schooling-is-a-track": {
@@ -170,8 +175,8 @@
     "d": "education"
   },
   "/education/education-technology/learning-analytics-are-inferences": {
-    "t": "学习分析是推断",
-    "e": "学习分析在 2010 年代前后被命名为从教育数据中提取模式、以理解与优化学习。模型把点击日志翻译成风险、掌握或参与，这一步是推断；没进日志的草稿、沉默与设备故障不会被发现。",
+    "t": "学习分析：从一次点击到一项决定，中间有什么模型",
+    "e": "学习分析用模型连接记录、状态、预测和行动。通过知识追踪的概率更新与千人预警表，分清掌握、答对、准确率和校准，再说明支持效果、反馈循环、数据用途与纠错为何需要单独评价。",
     "d": "education"
   },
   "/education/education-technology/open-resources-are-not-neutral": {

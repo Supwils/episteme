@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { repeatedFootnoteArticle } from "./fixtures/repeated-footnote";
 
 const errors = new WeakMap<Page, string[]>();
 test.beforeEach(({ page }) => {
@@ -31,10 +32,11 @@ test("keeps registered article images responsive, loaded and attributed", async 
 test("keeps repeated footnote citations unique and returns to the chosen citation", async ({
   page,
 }) => {
-  await page.goto("/cosmology/frontier/desi-dark-energy");
-  const references = page.locator('a[href="#fn-desi_dr2"]');
-  expect(await references.count()).toBeGreaterThan(1);
-  const note = page.locator('[id="fn-desi_dr2"]');
+  const sample = repeatedFootnoteArticle();
+  await page.goto(sample.url);
+  const references = page.locator(`a[href="#${sample.id}"]`);
+  await expect(references).toHaveCount(sample.count);
+  const note = page.locator(`[id="${sample.id}"]`);
   const referenceIds = await references.evaluateAll((links) => links.map((link) => link.id));
   expect(
     await note
@@ -45,7 +47,7 @@ test("keeps repeated footnote citations unique and returns to the chosen citatio
   const anchor = await reference.getAttribute("id");
   expect(anchor).toBeTruthy();
   await reference.click();
-  await expect(page).toHaveURL(/#fn-desi_dr2$/);
+  await expect(page).toHaveURL(new RegExp(`#${sample.id}$`));
   await expect(note).toBeVisible();
   await note.locator(`a[href="#${anchor}"]`).click();
   await expect(page).toHaveURL(new RegExp(`#${anchor}$`));

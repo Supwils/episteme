@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas } from "@react-three/fiber";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { ACESFilmicToneMapping, SRGBColorSpace, type WebGLRenderer } from "three";
 import { CameraRig } from "@/subjects/physics/camera/CameraRig";
@@ -15,19 +15,13 @@ import type { UniverseTierId } from "@/subjects/physics/lib/tier";
 import { ActiveScene, preloadAdjacentUniverseScene } from "@/subjects/physics/scenes/ActiveScene";
 import { useUiStore } from "@/subjects/physics/store/useUiStore";
 import { UniverseLoading } from "./UniverseLoading";
+import { RendererSampler, type RendererSample } from "./RendererSampler";
 
 const PostFX = lazy(() =>
   import("@/subjects/physics/components/post/PostFX").then((module) => ({
     default: module.PostFX,
   }))
 );
-
-type RendererSample = {
-  fps: number;
-  pixelRatio: number;
-  geometries: number;
-  textures: number;
-};
 
 type Props = {
   initialTier: UniverseTierId;
@@ -52,31 +46,6 @@ function PerfMonitorSync() {
     startMonitoring();
     return stopMonitoring;
   }, []);
-  return null;
-}
-
-function RendererSampler({ onSample }: { onSample: (sample: RendererSample) => void }) {
-  const frameCount = useRef(0);
-  const startedAt = useRef<number | null>(null);
-  const sampled = useRef(false);
-
-  useFrame(({ gl }) => {
-    if (sampled.current) return;
-    const now = performance.now();
-    startedAt.current ??= now;
-    frameCount.current += 1;
-    if (frameCount.current < 90) return;
-
-    const elapsedSeconds = Math.max((now - startedAt.current) / 1000, 0.001);
-    sampled.current = true;
-    onSample({
-      fps: Math.round((frameCount.current / elapsedSeconds) * 10) / 10,
-      pixelRatio: gl.getPixelRatio(),
-      geometries: gl.info.memory.geometries,
-      textures: gl.info.memory.textures,
-    });
-  });
-
   return null;
 }
 
@@ -189,7 +158,7 @@ export function UniverseWebGL({ initialTier, onContextLost }: Props) {
         <color attach="background" args={["#000000"]} />
         <ActiveScene initialTier={initialTier} onSceneReady={handleSceneReady} />
         <CameraRig tier={initialTier} />
-        <RendererSampler onSample={setSample} />
+        {sceneReady && postFxReady ? <RendererSampler onSample={setSample} /> : null}
         {postFxRequested ? (
           <Suspense fallback={null}>
             <PostFX />

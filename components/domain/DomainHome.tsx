@@ -31,7 +31,7 @@ function recentUpdates(domain: string, config: DomainConfig): DigestItem[] {
 /** The 14 engine-driven domains: config and content loaders mapped onto DomainLanding. */
 export function DomainHome({ domain }: { domain: string }) {
   const config = getDomainConfig(domain);
-  if (!config) notFound();
+  if (!config || config.kind !== "full") notFound();
 
   const sections: LandingSection[] = config.sections.map((section) => ({
     href: `/${domain}/${section.key}`,
