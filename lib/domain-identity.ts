@@ -272,6 +272,10 @@ const routeByGraph = new Map<string, string>(
   DOMAIN_IDENTITIES.map((domain) => [domain.graphId, domain.id])
 );
 
+export function getDomainIdentity(routeId: string) {
+  return identityByRoute.get(routeId);
+}
+
 export function routeDomainForGraphId(graphId: string): string {
   return routeByGraph.get(graphId) ?? graphId;
 }

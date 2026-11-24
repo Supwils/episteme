@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { KnowledgeGraphClient } from "./KnowledgeGraphClient";
 import { GraphIndex } from "./GraphIndex";
 import { SITE_TOTALS } from "@/lib/site-stats";
+import { GRAPH_DATA_URL } from "@/subjects/knowledge-graph/lib/graph-wire";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ export default function KnowledgeGraphPage() {
           slow connection each round trip costs ~0.5 s, and this removes the
           HTML → JS → fetch chain from the first draw. Matches the client's
           same-origin fetch, so the browser reuses this response. */}
-      <link rel="preload" href="/knowledge-graph/graph-data" as="fetch" crossOrigin="anonymous" />
+      <link rel="preload" href={GRAPH_DATA_URL} as="fetch" crossOrigin="anonymous" />
       <Suspense
         fallback={
           <div

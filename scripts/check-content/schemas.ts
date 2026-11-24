@@ -40,4 +40,11 @@ export const CommonArticleSchema = z.object({
   related: z.array(z.string()).optional(),
 });
 
+export const PracticeArticleSchema = CommonArticleSchema.extend({
+  status: z.literal("published"),
+  summary: z.string().trim().min(1),
+  order: z.number().int().positive(),
+  related: z.array(z.string().trim().min(1)).min(1),
+});
+
 export { FrontierSchema };

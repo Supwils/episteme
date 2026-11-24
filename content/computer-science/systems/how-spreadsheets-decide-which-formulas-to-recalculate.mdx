@@ -1,0 +1,64 @@
+---
+title: 改一个单价，电子表格怎样知道该重算哪些格子？
+title_en: How Spreadsheets Decide Which Formulas to Recalculate
+summary: "跟着一份活动预算的改单价操作，追踪 Excel 的依赖、重算顺序和易失性函数，解释有时秒算、有时整表等待的原因。"
+status: published
+updated: 2026-11-17
+category: 系统剖析
+field: 计算机科学 · 增量计算
+order: 57
+tags:
+  - 电子表格
+  - 依赖关系
+  - 重算
+related:
+  - topological-sort
+  - caching-strategies
+  - parallel-algorithms
+---
+
+# 改一个单价，电子表格怎样知道该重算哪些格子？
+
+一份活动预算有场地、茶歇和交通三个工作表。把茶歇的单价从三十元改为三十二元，屏幕上的茶歇小计、活动总计以及剩余额度相继变化，几百行场地和交通数据仍可沿用已经计算过的结果。电子表格知道哪些公式读取了刚修改的格子，也知道更新小计之后还有哪些结果受影响。多数编辑造成的变化能沿这些关系向下游传播，直到相关结果一致为止。
+
+## 一个单元格可以在另一个工作表里留下依赖
+
+设茶歇工作表上有两个输入格，一个是单价，一个是数量。小计公式读取这两格，预算汇总页再引用小计，加进场地与交通费用。最后一格从固定预算中减去汇总成本。编辑茶歇单价时，第一处受影响的输出是小计。汇总成本要用新的小计，余额又要使用新的汇总。程序可把这几层关系记录下来，并沿着依赖传播。Microsoft 对 Excel 的重算文档将哪些公式依赖哪些单元格的结构与计算排序分别描述。[Excel 重算机制](https://learn.microsoft.com/en-us/office/client-developer/excel/excel-recalculation)
+
+从关系图上理解，每条有方向的连线表达先前的值怎样进入另一个计算。当某个格子需要重新计算时，程序可以把它标记为待更新，再沿出边给相应结果做同样的标记。此时它还没有实际算出新结果，只确定了受影响部分。若同时改变茶歇的单价和数量，仍可把小计作为一个待算节点处理。实际调度要确保读取公式时它所需的新值已经准备好。这样使用旧缓存和采用新数据的边界能由依赖来维护。
+
+有时公式横跨纸面上毫不相干的位置。预算左上角的余额可能依赖第三张表最后一列，第三张表又使用一项表头输入。直接从左到右、从上到下计算，会在下游先拿到旧值。Excel 的计算链描述本次或上次采用的公式计算次序，重算时可针对新发现的依赖调整，后续可以利用已有顺序。把某个公式挪到页面的左侧，屏幕阅读的顺序变了，真正必须先确认的输入仍然由公式决定。[Excel 计算次序与优化说明](https://learn.microsoft.com/en-us/office/vba/excel/concepts/excel-performance/excel-improving-calculation-performance)
+
+## 重算链稳定后，为什么第二次操作可能更快
+
+第一次打开一份复杂预算，电子表格可能需要建立依赖关系，安排可用的计算顺序，并为多个工作区域准备数据。之后编辑时，相关结构和上次结果已经存在，增量工作可以只集中在改变的部分。随着公式被重新安排，一些迟到的输入以后也能被提前计算。微软的文档说明，第一次计算形成或修改计算链，后续计算可以利用已有次序和计算状态。这个过程各实现会有差异，Excel 的公开说明提供了一个可核对的系统案例。[Microsoft Excel 的性能说明](https://learn.microsoft.com/en-us/office/vba/excel/concepts/excel-performance/excel-improving-calculation-performance)
+
+重算的规模依赖数据关系。几百个互不相连的公式可能只因修正一条数据而改动其中一个。若工作簿有一格当前折扣比例，整张预算所有金额都乘上这格，新改一个折扣可以让数百格都需要更新。另有些依赖不显眼。单价发生变化而实际结果因舍入恰好不变，一些下游公式仍可能被标记并参与重算，软件首先按依赖确定可能影响范围。编辑人看见屏幕没有数字变化，程序内部仍可能进行了计算。
+
+作用域和调度还有时间上的差别。几个工作表各有独立小计时，其中一些计算可由不同线程并行，最后的总计仍要等各项结果。若公式形成很长的串行链，增加工作线程也难以缩短每一步等待上一项的时间。Microsoft 对多线程重算的说明还列出哪些计算具有额外限制，不能简单按公式数量估计并行工作量。[Excel 多线程重算文档](https://learn.microsoft.com/en-us/office/client-developer/excel/multithreaded-recalculation-in-excel)
+
+## 有些函数会在重算时主动刷新
+
+预算页有一格显示当前时间。相关函数的值能随时间改变，即使表里没有任何能指向时钟的输入被编辑。Excel 将这类会在重算时重新求值的函数称为易失性函数，其依赖的结果链也可能参与计算。例如，一格用当前日期决定某项付款是否超期，下面许多行再根据过期状态设定预算。时钟变化即使没有进入普通单元格的依赖图，日期那一格在触发重算时仍会成为会动的输入。至于重算何时发生，又取决于工作簿与程序采用的计算模式。[重算机制关于易失性函数的说明](https://learn.microsoft.com/en-us/office/client-developer/excel/excel-recalculation)
+
+另一个边界是相互引用的公式。若总额直接依赖余额，而余额又引用同一个总额，沿着关系没有可用作第一步的新值。普通依赖顺序无法给它们排出都满足条件的次序。对允许迭代的特殊工作簿，可以配置迭代计算停止条件，这相当于给模型规定另一个求解过程。日常预算通常希望引用关系可以从观察到的输入一路指向结果，这样金额变化的理由清楚，也更容易发现更新为什么耗时。
+
+当预算修改了公式本身，程序还要更新未来会追踪哪些输入。例如茶歇原来只读单价和人数，后来新增税率。重新求值得出这一次小计以后，程序还需要记住下次税率动了会影响它。如果税率设在整本表的总设定页，影响就可以穿过原先没有依赖的工作表。这样产生的结构变化，也解释了同样改一格数字通常比替换大量公式的工作要局部。
+
+软件也可以允许暂时把计算延后。有人导入数千行数据时，可以等批量修改结束后一次计算，以免每项输入都重复计算相关汇总。手工计算模式下，界面暂时展示的值可能仍由上一版输入得出。在阅读一份刚收到的复杂报表时，计算时间与编辑时间可以是两件不同的事。只有已经完成的计算结果才会包括进来后的所有修改。能留意这一点，在使用阶段也能解释数字怎么还没有变。[Excel 重算模式说明](https://support.microsoft.com/en-us/excel/change-formula-recalculation-iteration-or-precision-in-excel)
+
+电子表格的快速响应来自已有的计算结果、明确的依赖和准备好的求值顺序。改的是一个单价，影响范围可以局部，也能沿许多引用扩散。清楚地理解图中有哪些连线，往往比单数文件有多少行更能解释这一格为什么很快，另一格却触发一连串等待。
+
+## 跨域连接
+
+- **[[graph-theory|图论]]**可以把每个输入或公式当作节点，引用关系组织成有方向的边。两张表各自的小计可沿不同分支更新，汇总要等分支都得到新值。公式若形成环，就没有能满足所有前后要求的简单顺序，软件必须依据另设的求值规则或要求使用者修正引用。
+- **[[marginal-analysis|边际分析]]**关心一个输入多一点会让结果改变多少。改单价的影响会先进入茶歇小计，再进入总计，交通费用本身可以保持原值。单价多两元，最终增加的预算还取决于数量和有没有折扣。依赖关系指出哪些结果可能变化，边际分析则进一步衡量变化的幅度。
+- **[[parallel-algorithms|并行算法]]**关心同时能算的工作有多少。一批彼此独立的公式容易分组分配，而活动总计取决于几个合计结果。最长的依赖链、各工作块所需时间和函数的执行约束，有时比格数更能解释并行能节省多少时间。
+- **[[data-structures|数据结构]]**能将上次的值与下一次工作所需的依赖联系起来。变更传播需要追踪输入与派生结果的关系，表格把这种关系让普通编辑者看得见。它在重算次序、过期状态、外部输入三个位置的约定，决定了一次改变怎样穿过整本工作簿。表格看起来静止时也可能正在安排这些事件，改变计算模式之后，读到的汇总行和刚输入的数据未必处于同一进度。保存时留下的计算结果也可能具有自己的更新时间。
+
+## 参考文献
+
+- Microsoft Learn. [Excel Recalculation](https://learn.microsoft.com/en-us/office/client-developer/excel/excel-recalculation)。依赖关系、待重算标记、计算顺序与易失性函数。
+- Microsoft Learn. [Excel Performance — Improving Calculation Performance](https://learn.microsoft.com/en-us/office/vba/excel/concepts/excel-performance/excel-improving-calculation-performance)。智能重算、首次与后续计算、计算链调整。
+- Microsoft Learn. [Multithreaded Recalculation in Excel](https://learn.microsoft.com/en-us/office/client-developer/excel/multithreaded-recalculation-in-excel)。相互独立的计算如何进入线程调度及限制。
+- Microsoft Support. [Change Formula Recalculation, Iteration, or Precision in Excel](https://support.microsoft.com/en-us/excel/change-formula-recalculation-iteration-or-precision-in-excel)。自动及手动计算和迭代的用户文档。

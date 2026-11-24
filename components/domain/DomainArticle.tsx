@@ -2,7 +2,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
 import { createFrontier } from "@/lib/frontier";
-import { getDomainConfig, getSectionConfig } from "@/lib/new-domains";
+import { getDomainConfig, getSectionConfig, PRACTICE_SECTION } from "@/lib/new-domains";
+import { getDomainIdentity } from "@/lib/domain-identity";
+import { COGNITIVE_NODES } from "@/lib/cognitive-nodes";
+import { resolveWikiLink } from "@/lib/wiki-link-index";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { TableOfContents } from "@/components/TableOfContents";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
@@ -30,7 +33,7 @@ function getDomainRelatedIndex(domain: string): Map<string, RelatedLink> {
   if (cached) return cached;
   const index = new Map<string, RelatedLink>();
   const config = getDomainConfig(domain);
-  for (const sec of config?.sections ?? []) {
+  for (const sec of [...(config?.sections ?? []), PRACTICE_SECTION]) {
     for (const item of createKnowledgeSection(domain, sec.key).getAll()) {
       if (!index.has(item.slug)) {
         index.set(item.slug, {
@@ -54,6 +57,15 @@ function getDomainRelatedIndex(domain: string): Map<string, RelatedLink> {
   return index;
 }
 
+function resolvePracticeRelated(slug: string, domain: string): RelatedLink | undefined {
+  const href = resolveWikiLink(slug, domain);
+  if (!href?.startsWith(`/${domain}/`)) return;
+  const node = COGNITIVE_NODES.find(
+    (node) => node.url === href && (node.slug === slug || node.slug?.endsWith(`--${slug}`))
+  );
+  if (node) return { slug, href, title: node.label };
+}
+
 export function DomainArticle({
   domain,
   section,
@@ -63,9 +75,9 @@ export function DomainArticle({
   section: string;
   slug: string;
 }) {
-  const domainConfig = getDomainConfig(domain);
+  const domainLabel = getDomainConfig(domain)?.label ?? getDomainIdentity(domain)?.title;
   const sectionConfig = getSectionConfig(domain, section);
-  if (!domainConfig || !sectionConfig) notFound();
+  if (!domainLabel || !sectionConfig) notFound();
 
   const knowledge = createKnowledgeSection(domain, section);
   const article = knowledge.getBySlug(slug);
@@ -82,7 +94,9 @@ export function DomainArticle({
   const related: RelatedLink[] = [];
   for (const relSlug of article.related) {
     if (relSlug === article.slug) continue;
-    const hit = relatedIndex.get(relSlug);
+    const hit =
+      relatedIndex.get(relSlug) ??
+      (section === PRACTICE_SECTION.key ? resolvePracticeRelated(relSlug, domain) : undefined);
     if (hit && !related.some((r) => r.slug === hit.slug)) related.push(hit);
     if (related.length >= 5) break;
   }
@@ -91,7 +105,8 @@ export function DomainArticle({
 
   const jsonLd = createArticleJsonLd({
     title: article.title,
-    description: article.titleEn || article.title,
+    description:
+      section === PRACTICE_SECTION.key ? article.excerpt : article.titleEn || article.title,
     url: `${SITE_URL}/${domain}/${section}/${slug}`,
     keywords: [article.title, article.category, ...article.tags].filter((k): k is string =>
       Boolean(k)
@@ -113,7 +128,7 @@ export function DomainArticle({
         breadcrumb={
           <Breadcrumb
             items={[
-              { label: domainConfig.label, href: `/${domain}` },
+              { label: domainLabel, href: `/${domain}` },
               { label: sectionConfig.label, href: `/${domain}/${section}` },
               { label: article.title },
             ]}

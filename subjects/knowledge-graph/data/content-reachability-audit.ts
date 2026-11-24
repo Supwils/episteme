@@ -22,7 +22,7 @@ export type ContentReachabilityReport = {
 // These domains share stable, one-article-per-file routes. Keeping the audit
 // scope explicit prevents incompatible legacy loaders from producing misleading
 // coverage rates while still making expansion in mature domains measurable.
-export const CONTENT_REACHABILITY_AUDIT_SCOPES: readonly AuditScope[] = [
+const COLLECTION_SCOPES: readonly AuditScope[] = [
   {
     domain: "computer-science",
     sections: ["algorithms", "concepts", "frontier", "pioneers", "systems", "theory"],
@@ -269,6 +269,14 @@ export const CONTENT_REACHABILITY_AUDIT_SCOPES: readonly AuditScope[] = [
     minimumCoveragePercent: 100,
   },
 ];
+
+// Practice is a shared collection across every published domain.
+export const CONTENT_REACHABILITY_AUDIT_SCOPES: readonly AuditScope[] = COLLECTION_SCOPES.map(
+  (scope) => ({
+    ...scope,
+    sections: [...scope.sections, "practice"],
+  })
+);
 
 const routePrefix = (scope: AuditScope): string => scope.contentDirectory ?? scope.domain;
 

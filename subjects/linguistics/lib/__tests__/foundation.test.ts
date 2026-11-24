@@ -4,7 +4,7 @@ import matter from "gray-matter";
 import { describe, expect, it } from "vitest";
 import { buildValidRoutes } from "@/scripts/valid-routes";
 import { RELEASED_LINGUISTICS_ARTICLES } from "@/lib/linguistics-subject-plan";
-import { getDomainConfig } from "@/lib/new-domains";
+import { getDomainConfig, PRACTICE_SECTION } from "@/lib/new-domains";
 import { LinguisticsArticleSchema } from "@/subjects/linguistics/lib/schema";
 import { IPA_SOUNDS, getIpaSounds } from "@/subjects/linguistics/lib/ipa-explorer-data";
 import { SYNTAX_EXAMPLES, visibleSyntaxNodes } from "@/subjects/linguistics/lib/syntax-tree-data";
@@ -26,7 +26,12 @@ const root = path.join(process.cwd(), "content", "linguistics");
 const plannedRelease = RELEASED_LINGUISTICS_ARTICLES;
 const files = fs
   .readdirSync(root, { recursive: true })
-  .filter((file): file is string => typeof file === "string" && file.endsWith(".mdx"));
+  .filter(
+    (file): file is string =>
+      typeof file === "string" &&
+      file.endsWith(".mdx") &&
+      path.dirname(file) !== PRACTICE_SECTION.key
+  );
 
 describe("linguistics staged release", () => {
   it("implements exactly the articles in the released waves", () => {

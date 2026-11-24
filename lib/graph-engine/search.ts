@@ -50,6 +50,7 @@ export function searchNodes(
     maxResults?: number;
     domains?: string[];
     types?: string[];
+    descriptions?: ReadonlyMap<string, string> | null;
   },
 ): SearchResult[] {
   const raw = query.trim();
@@ -67,7 +68,8 @@ export function searchNodes(
     if (typeFilter && !typeFilter.includes(node.type)) continue;
 
     const labelNorm = normalizeText(node.label);
-    const descNorm = normalizeText(node.description);
+    const description = options?.descriptions?.get(node.id) ?? node.description;
+    const descNorm = normalizeText(description);
 
     if (labelNorm === q) {
       results.push({ node, score: 100, matchField: 'label-exact' });
@@ -101,7 +103,7 @@ export function searchNodes(
       continue;
     }
 
-    if (chineseMatch(raw, node.description)) {
+    if (chineseMatch(raw, description)) {
       results.push({ node, score: 28, matchField: 'description' });
       continue;
     }

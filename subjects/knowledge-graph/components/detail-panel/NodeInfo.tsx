@@ -1,10 +1,12 @@
 "use client";
 
 import { clsx } from "clsx";
+import { useContext } from "react";
 import type { GraphNode } from "../../data/types";
 import { DOMAIN_META, NODE_TYPE_LABEL } from "./constants";
 import { Reveal } from "./Reveal";
 import { KNOWLEDGE_LEVELS } from "@/lib/knowledge-levels";
+import { GraphDescriptionsContext } from "../../lib/graph-descriptions-context";
 
 const EVIDENCE_MODE_LABELS: Record<NonNullable<GraphNode["evidenceMode"]>, string> = {
   observation: "观察",
@@ -23,6 +25,7 @@ type NodeInfoProps = {
 
 export function NodeInfo({ node, connectedCount }: NodeInfoProps) {
   const meta = DOMAIN_META[node.domain];
+  const description = useContext(GraphDescriptionsContext)?.get(node.id) ?? node.description;
   const knowledgeLevel = KNOWLEDGE_LEVELS.find((level) => level.id === node.knowledgeLevel);
 
   return (
@@ -115,7 +118,7 @@ export function NodeInfo({ node, connectedCount }: NodeInfoProps) {
       ) : null}
 
       <Reveal>
-        <p className="text-fg-muted text-[13px] leading-relaxed">{node.description}</p>
+        <p className="text-fg-muted text-[13px] leading-relaxed">{description}</p>
       </Reveal>
     </>
   );

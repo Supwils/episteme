@@ -90,13 +90,19 @@ export function DomainSectionListBrowser({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="搜索本板块：标题、摘要、标签…"
             aria-label="搜索本板块文章"
-            className="border-border-subtle bg-bg-panel text-fg-primary placeholder:text-fg-disabled focus:border-accent-gold/60 w-full border px-4 py-2.5 font-mono text-[12px] tracking-wide transition-colors outline-none"
+            className={`border-border-subtle bg-bg-panel text-fg-primary placeholder:text-fg-disabled focus:border-accent-gold/60 w-full border py-2.5 pl-4 font-mono text-[12px] tracking-wide transition-colors outline-none ${filtering ? "pr-20" : "pr-4"}`}
           />
           {filtering && (
-            <span className="text-fg-disabled absolute top-1/2 right-3 -translate-y-1/2 font-mono text-[10px] tracking-[0.18em]">
+            <span
+              aria-hidden="true"
+              className="text-fg-muted pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-mono text-[10px] tracking-[0.18em]"
+            >
               {filtered.length}/{entries.length}
             </span>
           )}
+          <span role="status" className="sr-only">
+            {filtering ? `显示 ${filtered.length} 篇，共 ${entries.length} 篇` : ""}
+          </span>
         </div>
         {categories.length > 1 && (
           <div className="flex flex-wrap gap-2" role="group" aria-label="按分类筛选">
@@ -133,14 +139,14 @@ export function DomainSectionListBrowser({
 
       {grouped.map(([category, list]) => (
         <section key={category} className="mb-12">
-          {grouped.length > 1 && (
+          {categories.length > 1 && (
             <div className="mb-5 flex items-center gap-3">
-              <span
+              <h2
                 className="font-mono text-[10px] tracking-[0.32em] uppercase"
                 style={{ color: `color-mix(in oklab, ${accent} 42%, var(--color-fg-primary))` }}
               >
                 {category}
-              </span>
+              </h2>
               <span className="text-fg-disabled font-mono text-[10px] tracking-[0.22em]">
                 {list.length} 篇
               </span>

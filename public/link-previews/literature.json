@@ -39,9 +39,24 @@
     "e": "2023 年 12 月 27 日，纽约时报在纽约南区起诉微软与 OpenAI，此后同类诉讼并入多地区诉讼 25-md-3143。双方已提交即决判决动议，本案尚无终局版权判决。",
     "d": "literature"
   },
+  "/literature/narrative-basics/don-quixote-inn-as-castle": {
+    "t": "堂吉诃德把客栈当城堡，店主为什么陪他演下去？",
+    "e": "店主起初为了取乐，答应给堂吉诃德授封骑士。水槽边发生冲突后，他拿来记账簿充当仪式用书，只想赶紧送走这位客人。",
+    "d": "literature"
+  },
   "/literature/narrative-basics/fiction-and-make-believe": {
     "t": "虚构与假装相信",
     "e": "邻居谎报失火会失去信任，写失火的小说家却不会被告造谣。塞尔 1975 年把虚构写成假装的断言；本条再分开虚构真理如何生成，以及明知人物不存在为何仍会被打动。",
+    "d": "literature"
+  },
+  "/literature/narrative-basics/kafka-metamorphosis-apartment-doors": {
+    "t": "《变形记》里，格里高尔的门怎么变成由别人来开？",
+    "e": "格里高尔起初习惯自己把门锁好，后来只能躺在暗处等家人打开通往客厅的门。卡夫卡通过几次开门和关门，写出他在家庭中的位置怎样改变。",
+    "d": "literature"
+  },
+  "/literature/narrative-basics/mrs-dalloway-shared-clocktime": {
+    "t": "《达洛维夫人》里，同一声钟怎样响进两段人生？",
+    "e": "伦敦正午，克拉丽莎把晚宴的绿裙放上床，史密斯夫妇正走过哈利街。伍尔夫用同一声钟把从未谋面的人放在同一天里。",
     "d": "literature"
   },
   "/literature/narrative-basics/narrative-point-of-view": {
@@ -69,9 +84,19 @@
     "e": "“有个人想回家，海神不让他靠岸”会让人问后来呢，“昨天下了三小时雨”不会。海德与西梅尔 1944 年的动画实验显示，连几何图形一旦显得在追逐阻拦，也会被讲成故事。",
     "d": "literature"
   },
+  "/literature/poetics-and-form/dolls-house-two-letters": {
+    "t": "《玩偶之家》里的第二封信解除了什么危机？",
+    "e": "两封信一前一后到了海尔茂手里。一封把秘密带进客厅，一封退还借据，却已经来不及收回读完第一封信以后说过的话。",
+    "d": "literature"
+  },
   "/literature/poetics-and-form/drama-and-performance-text": {
     "t": "戏剧文本与演出",
     "e": "1603 年第一四开本《哈姆雷特》、1623 年对开本与臧懋循编刻的《元曲选》，都是可以默读的印刷品；演出则是只发生一次的事件。剧本不等于戏。",
+    "d": "literature"
+  },
+  "/literature/poetics-and-form/du-fu-stone-moat-night-voices": {
+    "t": "《石壕吏》里，差吏为什么只有吼声？",
+    "e": "杜甫写出老妇近乎完整的陈述，却省去差吏的每一道问话。声音与语言的分配，让一夜征役如何进入一家人的生活变得可闻。",
     "d": "literature"
   },
   "/literature/poetics-and-form/free-indirect-style": {
@@ -114,6 +139,106 @@
     "e": "从两份梗概比较行动关系，回到《诗学》辨析突转、发现、过失与观众效果，再用《安提戈涅》检验伦理冲突模型，分清历史文类、文本与具体演出。",
     "d": "literature"
   },
+  "/literature/practice/literature-align-an-adaptation-scene": {
+    "t": "改编怎样把小说的结局交给一面镜子？",
+    "e": "并排读玛丽·雪莱的小说与 1910 年默片，画出各自交代危险、行动和后果的顺序，再检验拿掉一个镜头会少掉什么。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-audit-an-attribution-by-word-frequency": {
+    "t": "两个人都可能写过一篇文章，怎样检验一个词能提供多少归属线索",
+    "e": "重数《联邦党人文集》中几个常见小词，记录清洗、分母、对照和暂时无法判别的结果。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-build-a-poem-variant-note": {
+    "t": "一首诗有几份手稿，怎样写出可复查的异文说明",
+    "e": "对照狄金森《安卧在雪花石膏墓室》的信件和手稿本，注明哪一处变化出现在谁的纸上。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-compare-a-books-paratext": {
+    "t": "还没读到正文，书已经让你期待什么？",
+    "e": "对照《弗兰肯斯坦》两个版本的题名页和开篇材料，追踪作者署名、出版介绍与读者预期之间的关系。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-compare-oral-performances": {
+    "t": "怎么对照同一个故事的两次讲述",
+    "e": "给可辨认的故事动作配对，再把讲述、现场声音和纸面整理分开，说明每一处差异来自哪一层。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-compare-poetry-translations": {
+    "t": "两种译文读起来都对，怎样说明它们各保留了什么？",
+    "e": "以芭蕉「古池」句为例，分别核对声音、数量和停顿，用两份自译为不同阅读任务作选择。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-compare-review-evidence": {
+    "t": "两篇书评为什么会对同一本书得出不同判断",
+    "e": "给评论里的对象、细节和评判标准配对，写一段有出处的早期接受史。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-map-a-nested-story": {
+    "t": "《一千零一夜》讲到天亮时，究竟谁停了下来？",
+    "e": "标出《商人与精灵》里讲故事的人、听众和悬而未决的约定，做一张能让录音演员在次夜接回原位的叙述图。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-map-what-the-audience-knows": {
+    "t": "戏里的人认错了人，怎样标出观众比角色早知道什么",
+    "e": "跟着《第十二夜》里薇奥拉的化装与戒指做知情表，逐场核对公开动作、私下话和角色推测。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-mark-a-serial-break": {
+    "t": "一部小说连载到哪里停下，怎样用当期读者的线索重读",
+    "e": "将《远大前程》的周刊首期和单行阅读对齐，画出期末边界并记录等下一期时哪些问题仍悬着。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-read-a-comment-in-the-margin": {
+    "t": "读《红楼梦》的脂批时，怎样知道一句话是谁说的",
+    "e": "对照甲戌本第一回的公开书影、转录和研究，分辨人物说话、叙事文字、夹批与现代标点。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-reconstruct-a-detective-clue": {
+    "t": "侦探说那是线索，第一次读时你真的有机会推出来吗？",
+    "e": "用柯南·道尔《银色马》里的沉默与重复出现的线索做一张读者可见表，重建解谜发生的时点。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-reconstruct-a-library-reception-sample": {
+    "t": "几张借阅卡，能说明一部小说受欢迎吗？",
+    "e": "在一组仿借阅卡上分别复算借出次数、借阅人数和版本可借日期，为文学展板写一条有证据边界的说明。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-reconstruct-a-rhyme-for-two-pronunciations": {
+    "t": "用今天的口音读乔叟，会漏掉怎样的韵？",
+    "e": "给《坎特伯雷故事集》总序做两遍朗读标记，分开检验韵脚相合、末尾音节和整行的重音，再为录音写一份说明。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-stage-dialogue-two-ways": {
+    "t": "同一段台词，怎样演出两种人物关系？",
+    "e": "用王尔德剧中的一次问答对照已有舞台提示，再给自拟对白试两种停顿和站位，说明演法增加了什么。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-test-a-narrators-account": {
+    "t": "读到一句「相信我」，怎样核对叙述者说的事？",
+    "e": "给坡《泄密的心》里的行为报告、感官经验与动机推断分别找依据，判断哪一层不宜直接接受。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-test-a-poetic-line-break": {
+    "t": "把断行挪一个词，诗里的期待会怎样改变？",
+    "e": "以狄金森的一处跨行句法为参照，用同一段原创文字试写两种断行，分清行尾提示和语法完成。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-test-two-critical-readings": {
+    "t": "怎么让同一场小说戏支持两种可以检验的读法",
+    "e": "把批评框架改写成对场景的具体问题，用共同的文本证据写出各自解释的力量和限度。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-trace-a-reused-poetic-line": {
+    "t": "同一句诗从《暴风雨》到《荒原》，换了谁的眼睛？",
+    "e": "从戏剧的歌声追到《荒原》两处引文，为每次重用写出可核查的来源、说话位置和语义变化。",
+    "d": "literature"
+  },
+  "/literature/practice/literature-track-a-recurring-motif": {
+    "t": "小说里同一个词反复出现，怎样读出每一次的变化？",
+    "e": "给《孔乙己》的笑声做一张出场表，比较谁发出、谁听见、哪种笑能够被人物回应。",
+    "d": "literature"
+  },
   "/literature/reading-and-reception/fandom-and-secondary-creation": {
     "t": "粉丝与二次创作",
     "e": "1967 年的《斯波克年鉴》第一期九十页，詹金斯 1992 年的民族志反驳了粉丝即沉迷者的刻板印象。读者在做什么可以观察，权利人是否许可要看合同、平台条款与制定法。",
@@ -132,6 +257,11 @@
   "/literature/reading-and-reception/school-canon-and-exams": {
     "t": "教材、考试与阅读制度",
     "e": "吉洛里 1993 年的《文化资本》把学校写成分配读写能力的地点，课表是分配的器具。文学考试测的是限时表现，教材目录、指定书单与评分细则才是可以核对的装置。",
+    "d": "literature"
+  },
+  "/literature/reading-and-reception/sor-juana-letter-audiences": {
+    "t": "索尔·胡安娜的回信写给谁看？",
+    "e": "索尔·胡安娜写信向一位用女修士笔名的主教答复，谈到秘密识字、求学受阻与厨房里的观察。出版又把这封有明确收信人的信送到公众面前。",
     "d": "literature"
   },
   "/literature/reading-and-reception/translation-as-rewriting": {
@@ -204,9 +334,29 @@
     "e": "阿诺德把文化写成认识“世上已被思想过、被说出过的最好的东西”，利维斯 1948 年列出“伟大传统”的英国小说课表。本条不巡礼作品，追的是这份清单怎样被编出、又被谁批评。",
     "d": "literature"
   },
+  "/literature/world-traditions/genji-utsusemi-unsent-poem": {
+    "t": "《源氏物语》里，空蝉为什么写了诗却不回信？",
+    "e": "源氏用一件蝉蜕般的衣服写诗，空蝉把自己的诗留在来信的空白处。两首借同一形象写出的诗，只有一首抵达它表面的收信人。",
+    "d": "literature"
+  },
   "/literature/world-traditions/latin-american-and-caribbean": {
     "t": "拉美与加勒比文学",
     "e": "1967 年南美出版社在布宜诺斯艾利斯推出《百年孤独》，初版八千册，拉巴萨英译本 1970 年出版。“爆炸”首先是一场可核对的出版与翻译事件，而不是大陆终获承认。",
+    "d": "literature"
+  },
+  "/literature/world-traditions/odyssey-olive-tree-bed": {
+    "t": "《奥德赛》重逢时，佩涅洛佩为什么让人搬床？",
+    "e": "奥德修斯听说床要搬出房间，立刻讲起自己怎样围着一棵橄榄树盖屋。佩涅洛佩借一句家务安排，引出二十年后两个人还记得的共同生活。",
+    "d": "literature"
+  },
+  "/literature/world-traditions/peach-blossom-spring-lost-marks": {
+    "t": "渔人沿路做了标记，为什么还是找不到桃花源？",
+    "e": "桃花源第一次靠一条溪流进入，第二次却无法沿标记寻回。从陶渊明笔下的两趟路，可以看见传闻怎样变成一则有地点而无入口的故事。",
+    "d": "literature"
+  },
+  "/literature/world-traditions/shakuntala-ring-and-recognition": {
+    "t": "《沙恭达罗》的戒指让国王想起了什么？",
+    "e": "宫廷里的沙恭达罗找不出戒指，岸边的渔夫却从鱼腹中找到它。迦梨陀娑借两次失物改换相认的次序，照见私人记忆和公开承认之间的距离。",
     "d": "literature"
   },
   "/literature/world-traditions/south-asian-epic-and-poetics": {

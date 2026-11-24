@@ -19,7 +19,7 @@ const content: TierContent = {
       label: "牧夫座原始红移缺口",
       latinLabel: "Boötes redshift gap",
       value: "6000 km/s",
-      hint: "Kirshner1981 · 约60 h⁻¹ Mpc的视线深度，h以100定义",
+      hint: "Kirshner 等（1981）· 133 个红移中仅 1 个落入这段区间",
     },
     {
       label: "Sloan 长城",
@@ -37,19 +37,19 @@ const content: TierContent = {
       label: "WHIM模拟重子份额",
       latinLabel: "Baryons in WHIM",
       value: "30–40%",
-      hint: "Davé2001的当代宇宙模型估计；分母为全部重子",
+      hint: "Davé 等（2001）对今天宇宙的六组模拟，分母为全部重子",
     },
     {
       label: "CfA长城原论文尺寸",
       latinLabel: "CfA Great Wall",
-      value: "≥60 × 170 h⁻¹ Mpc",
-      hint: "Geller与Huchra1989 · h=H₀/(100 km/s/Mpc)",
+      value: "≥60 与 ≥170 h⁻¹ Mpc",
+      hint: "Geller 与 Huchra（1989）给出的两个方向长度下限",
     },
     {
       label: "Hercules-Corona 长城",
       latinLabel: "Herc-Corona Borealis Wall",
       value: "2000–3000 Mpc（声称）",
-      hint: "Horváth2015的GRB聚集尺度；连续结构与显著性有争议",
+      hint: "Horváth 等（2015）由角跨度换算，红移切片 1.6 < z < 2.1",
     },
     {
       label: "冷暗物质/冷暗物质加重子",
@@ -88,7 +88,7 @@ const content: TierContent = {
       heading: "空洞：先说如何划定边界",
       body: [
         "空洞是相对于选定示踪物较低密度的区域，不是绝对没有物质。它的大小和体积分数随星系样本、红移、边界与识别算法变化；不能把一个固定直径范围和密度比例通用于全部空洞。",
-        "Kirshner等1981在三个天区的133个红移中发现6000 km/s的显著缺口，视线深度约60 h⁻¹ Mpc、横向间距约80 h⁻¹ Mpc，h以100 km/s/Mpc定义。这个牧夫座早期结果不能写成确定直径330 Mpc。KBC2013则根据近邻K波段光度密度提出约300 Mpc尺度的低密度解释；它依赖光与质量关系等条件，不等于已证实我们住在一个足以解决哈勃张力的球形空洞。",
+        "1981 年牧夫座的发现来自一张直方图。Kirshner 等在三个天区测得 133 个星系红移，均匀分布模型预期约 25 个亮星系落在 12,000 至 18,000 km/s 的区间，实测只有 1 个。论文也提醒，星系成群出现，区间还是看过数据才定出的，显著性不能直接按 25 个独立机会来算。缺口换算为约 60 h⁻¹ Mpc 的视线深度，三个观测天区的横向间距约为 80 h⁻¹ Mpc，h=H₀/(100 km/s/Mpc)。Keenan 等 2013 年的研究是在近邻 K 波段光度密度中讨论约 300 Mpc 尺度的低密度解释，光度密度要经过额外假设才能转为总质量密度。",
       ],
     },
     {
@@ -109,7 +109,7 @@ const content: TierContent = {
       heading: "多种探针各自测什么",
       body: [
         "红移巡天以星系位置和光谱红移重建三维分布；红移转距离依赖宇宙学模型与本动速度处理。弱引力透镜约束投影总质量，X射线与热SZ则对气体温度、密度和压力有不同权重，合起来才能比较星系、质量与气体的联系。",
-        "光学红移巡天不会凭自身取得X射线图像。若讨论某一条纤维的热气体，必须交代实际的X射线或微波仪器、样本与统计方法；不能把2MoST等光学项目的名字直接当成热气体已被其直接拍到的证据。这里展示的是结构示意，标记是阅读入口，不是这些真实对象的巡天坐标。",
+        "以 Tanimura 等的联合观测为例，SDSS 光谱帮助选出约 26 万对亮红星系，Planck 的热 SZ 图则用来比较它们之间有没有额外的气体压力信号。把星系对按统一方向与尺度对齐叠合，再扣除按圆对称模型估计的星系晕信号，研究得到 5.3σ 的统计残余。巡天星系的位置与微波观测的气体信号各有作用。这一三维场景用示意位置帮助辨认结构，标记里的实际距离和来源单独列出。",
       ],
     },
     {
@@ -195,7 +195,7 @@ const content: TierContent = {
     },
     {
       label: "Tully1988 · 双鱼–鲸鱼复合体会议摘要",
-      url: "https://doi.org/10.1017/S0074180900136101",
+      url: "https://www.cambridge.org/core/journals/symposium-international-astronomical-union/article/piscescetus-supercluster-complex/F9924105D7B56C842AD938D163F9669C",
       kind: "paper",
     },
     {
@@ -211,6 +211,11 @@ const content: TierContent = {
     {
       label: "Planck2018 VI · 指定基线的重子与冷暗物质密度",
       url: "https://arxiv.org/abs/1807.06209",
+      kind: "paper",
+    },
+    {
+      label: "Tanimura 等 · Planck 与 SDSS 星系对的热 SZ 叠合",
+      url: "https://arxiv.org/abs/1709.05024",
       kind: "paper",
     },
   ],
@@ -249,7 +254,7 @@ const content: TierContent = {
       },
       position: [-0.75, 0.4, 0.45],
       description:
-        "Kirshner等1981在三个天区的红移中报告稀少星系区：缺口6000 km/s，按论文h约定约60 h⁻¹ Mpc的视线深度，横向天区间距约80 h⁻¹ Mpc。早期稀疏样本并非完整边界或所有星系的清点，不能从它给出精确直径330 Mpc或固定星系总数。",
+        "1981 年的三个天区里，133 个星系红移中只有一个落在 6000 km/s 宽的缺口内。缺口换算为约 60 h⁻¹ Mpc 的视线深度，观测天区横向间距约 80 h⁻¹ Mpc。两种尺寸分别来自红移宽度和天区分离，空洞边界还需更密集的观测。",
       data: [
         {
           label: "原始红移缺口",
@@ -301,7 +306,7 @@ const content: TierContent = {
       },
       position: [-0.5, -0.3, -0.7],
       description:
-        "Horváth等从GRB分布提出并在2015样本中支持的大尺度聚集声称，估计2000–3000 Mpc。Christian2020指出选择效应与统计检验可能高估显著性。它是否对应连续的物质结构仍有争议，不能说已确认，或把它写成接近今日粒子视界大小。",
+        "Horváth 等在 2015 年分析红移 1.6 < z < 2.1 的伽马暴，按角跨度估计聚集横跨 2000–3000 Mpc。Christian 在 2020 年用各向同性模拟重做统计检验，指出显著性可能被高估。聚集是否对应连续的物质结构仍有争议。",
       data: [
         {
           label: "2015声称尺度",

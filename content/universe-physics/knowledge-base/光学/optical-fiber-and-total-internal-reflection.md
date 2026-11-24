@@ -23,6 +23,8 @@ $$
 
 强度的指数衰减长度是振幅尺度的一半。这个长度随波长、折射率和角度改变，接近临界角时会增大，不能普遍规定为某个固定的百纳米范围。[1]
 
+以水面为例，取水的折射率约 1.33、空气约 1.00，算得临界角约 48.8 度。若一束真空波长为 550 纳米的光以 60 度入射角从水中照向空气，沿界面法线每增加约 153 纳米距离，振幅降到原来的 $1/e$。强度降到同样比例只需增加约 77 纳米。另一个界面靠得足够近，就有可能接收到这段尚未明显衰减的光场。[1]
+
 在理想的稳态、无损、两个半无限介质模型中，倏逝场没有穿过界面指向远处的平均法向功率流，但可以有沿界面的能流。因此，不能把它简单称为“不携带任何能量的虚光”。若旁边有吸收体、荧光分子或第二个界面，边界条件改变，系统便可能向这些对象转移能量。
 
 ## 很窄的间隙，可以让全反射不再“全”
@@ -31,7 +33,7 @@ $$
 
 这与量子隧穿在数学上有相似之处，但不需要说光子临时借能量穿过禁区。实际问题应由整个多界面系统的场解和能流解释。第二界面加入后，不能继续把原先单界面解中“平均法向能流为零”的结论原样照搬。
 
-全内反射荧光显微镜利用界面附近的倏逝场，选择性激发靠近表面的分子。分子吸收使能量实际进入样品；它与双棱镜受抑全反射共享近场耦合思想，却不是完全相同的装置。类似地，两根光纤的侧向耦合器可以利用相邻导模的倏逝尾部；光纤端面对接主要是传播场的模式重叠与衍射，不能因为接头有小间隙，就一律称为光学隧穿。
+全内反射荧光显微镜利用界面附近的倏逝场，选择性地激发靠近表面的分子。1981 年，阿克塞尔罗德展示了这种照明如何把细胞与载片接触附近的荧光凸显出来。这里记录的是分子吸收近场能量后发出的光。两根光纤并排时也能利用彼此的倏逝尾部交换光功率。用端面对接的接头，主要依靠出射场与下一段光纤所能接收的导模在空间上彼此重叠。[1][9]
 
 ## 从玻璃细丝到可以通信的波导
 
@@ -47,9 +49,9 @@ $$
 
 普通实心光纤常以较高折射率的芯区和较低折射率的包层约束光。几何光线的全内反射图像有助于理解，但纤芯接近波长尺度时，更准确的对象是导模：它在横截面具有确定的场分布，部分场延伸进包层。传播常数和边界条件一起决定哪些模式能存在。
 
-对理想圆形阶跃、弱导光纤，归一化频率 $V=(2\pi a/\lambda_0)\sqrt{n_1^2-n_2^2}$ 控制高阶模式的截止，通常以 $V\lt2.405$ 作为单空间模条件。它不是所有微结构光纤、任意截面波导都通用的公式；基模仍可包含不同偏振自由度。
+对理想圆形阶跃、弱导光纤，归一化频率 $V=(2\pi a/\lambda_0)\sqrt{n_1^2-n_2^2}$ 控制高阶模式的截止，其中 $a$ 为纤芯半径，$n_1$、$n_2$ 分别为芯区和包层的折射率。在 $V\lt2.405$ 时，只有基空间模能稳定传播，它仍有两个偏振自由度。取固定折射率时，减小芯径或增大波长，都能在这个模型中降低 $V$。微结构光纤与其他截面需要各自的边界模型。[10]
 
-模场直径也不等于实物纤芯直径。ITU-T G.652规范分别规定模场、包层、截止波长和色散等属性；2024版对1310纳米处的标称模场直径给出范围，并把包层标称直径列为125微米。把常见的“约9微米”直接当作所有单模光纤的几何芯径，会混淆场分布与材料结构。[5]
+模场直径描述横截面上光场的展宽。国际电信联盟的 2024 版 G.652 建议书在表 2 中规定，G.652.D 类光纤在 1310 纳米处的标称模场直径可选 8.6 至 9.2 微米，公差为 ±0.4 微米，此外还另列了 125.0 微米的包层标称直径。接头两侧模场的空间大小会影响多少光能从一侧进入另一侧的导模，纤芯的物理直径属于材料结构，不能直接从模场直径栏读取。[5][10]
 
 弯曲使光场约束条件改变，过紧的弯曲可能增加辐射损耗。因此，理想直纤中的导模并不保证绕任意小的圆圈仍毫无损失。安装标准、弯曲不敏感设计和机械保护，与玻璃本身的低吸收同样关系到真实链路是否可靠。
 
@@ -59,7 +61,7 @@ $$
 
 色散补偿光纤曾是重要工具，但现代相干接收能恢复复光场，并使用数字滤波补偿许多线性损伤。研究者关于相干通信的综述明确讨论了色度色散和偏振模色散的数字补偿，因此不能说所有高速链路都必须依赖一段反色散光纤。[6]
 
-掺铒光纤放大器通过泵浦建立增益，可以在合适波段直接放大光信号。1987年米尔斯等人的论文报告了低噪声掺铒光纤放大器。但光放大同时带来放大的自发辐射噪声，也不会自动消除色散、重定时和判决所有数据；放大器与完整的光电再生器并非同一种器件。[7]
+掺铒光纤放大器通过泵浦建立增益，在合适波段直接放大光信号。1987 年，米尔斯等人报告在 1.54 微米附近测得最高 28 分贝增益，对应当时实验中约 630 倍的信号功率。光放大还会引入被共同放大的自发辐射。收到更多光的接收器仍需从带噪、展宽的脉冲里恢复数据，计算整条链路时，功率账与接收端对波形的处理要一并考虑。[6][7]
 
 提高入纤功率也有代价：克尔非线性、受激散射和器件限制都会变得更重要。链路设计必须一起管理带宽、功率、噪声和距离，不能由一项实验室损耗纪录直接推出所有系统容量。
 
@@ -87,9 +89,11 @@ $$
 
 1. Feynman, R. P., Leighton, R. B. & Sands, M. _The Feynman Lectures on Physics_, II，§33–6，“Total Internal Reflection”。[作者讲义](https://www.feynmanlectures.caltech.edu/II_33.html)。
 2. Kao, K. C. & Hockham, G. A. “Dielectric-Fibre Surface Waveguides for Optical Frequencies.” _Proceedings of the IEE_ 113 (1966): 1151–1158。[原论文](https://doi.org/10.1049/piee.1966.0189)。
-3. Kao, C. K. “Sand from Centuries Past: Send Future Voices Fast.” 2009年诺贝尔物理学奖讲演，尤其低损耗目标及1970年633纳米样品。[作者讲演](https://www.nobelprize.org/uploads/2018/06/kao_lecture.pdf)。
+3. Kao, C. K. “Sand from Centuries Past: Send Future Voices Fast.” 2009 年诺贝尔物理学奖讲演，尤其低损耗目标及 1970 年 633 纳米样品。[作者讲演，期刊版第 2301–2302 页](https://journals.aps.org/rmp/pdf/10.1103/RevModPhys.82.2299)。
 4. Corning. “History of Optical Fiber Innovation”，1970年研究团队与16–17分贝每千米样品。[研发机构记录](https://www.corning.com/optical-communications/emea/en/home/products/fiber/optical-fiber-innovation.html)。
-5. ITU-T. _Recommendation G.652 (08/2024): Characteristics of a Single-Mode Optical Fibre and Cable_，§6及§8。[标准正文](https://www.itu.int/epublications/publication/itu-t-g-652-2024-08-characteristics-of-a-single-mode-optical-fibre-and-cable)。
+5. ITU-T. _Recommendation G.652 (08/2024): Characteristics of a Single-Mode Optical Fibre and Cable_。见 §6.1、§6.2 及 §8 的表 2。[正式建议书，含中英文 PDF](https://www.itu.int/rec/T-REC-G.652-202408-I/en)。
 6. Li, G. “Recent Advances in Coherent Optical Communication.” _Advances in Optics and Photonics_ 1 (2009): 279–307。[研究者综述](https://doi.org/10.1364/AOP.1.000279)。
-7. Mears, R. J., Reekie, L., Jauncey, I. M. & Payne, D. N. “Low-Noise Erbium-Doped Fibre Amplifier Operating at 1.54 μm.” _Electronics Letters_ 23 (1987): 1026–1028。[作者单位保存的论文](https://eprints.soton.ac.uk/78511/1/304.pdf)。
-8. Iddan, G., Meron, G., Glukhovsky, A. & Swain, P. “Wireless Capsule Endoscopy.” _Nature_ 405 (2000): 417。[原论文与摘要](https://doi.org/10.1038/35013140)。
+7. Mears, R. J., Reekie, L., Jauncey, I. M. & Payne, D. N. “Low-Noise Erbium-Doped Fibre Amplifier Operating at 1.54 μm.” _Electronics Letters_ 23 (1987), 1026–1028。[原论文与摘要](https://doi.org/10.1049/el%3A19870719)。
+8. Iddan, G., Meron, G., Glukhovsky, A. & Swain, P. “Wireless Capsule Endoscopy.” _Nature_ 405 (2000), 417。[原论文与摘要](https://www.nature.com/articles/35013140)。
+9. Axelrod, D. (1981). [Cell-substrate contacts illuminated by total internal reflection fluorescence](https://doi.org/10.1083/jcb.89.1.141). _Journal of Cell Biology_, 89, 141–145. 近表面荧光成像的原始报告。
+10. Gloge, D. (1971). [Weakly Guiding Fibers](https://www.praktikumphysik.uni-hannover.de/fileadmin/praktikumphysik/FP/Gloge_-_Weakly_Guiding_Fibers.pdf). _Applied Optics_, 10, 2252–2258. 见归一化频率、模式截止与包层场分布。

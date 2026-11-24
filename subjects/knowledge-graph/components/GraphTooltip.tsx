@@ -1,9 +1,10 @@
 "use client";
 
-import { memo, useEffect, useState } from "react";
+import { memo, useContext, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { clsx } from "clsx";
 import type { GraphNode, GraphNodeType } from "../data/types";
+import { GraphDescriptionsContext } from "../lib/graph-descriptions-context";
 
 export type GraphTooltipProps = {
   node: GraphNode | null;
@@ -225,13 +226,14 @@ export const GraphTooltip = memo(function GraphTooltip({
 }: GraphTooltipProps) {
   const reducedMotion = useReducedMotion();
   const isMobile = useIsMobile();
+  const descriptions = useContext(GraphDescriptionsContext);
 
   if (!node) return null;
 
   const meta = DOMAIN_META[node.domain];
   const typeLabel = NODE_TYPE_LABEL[node.type] ?? node.type;
-  const truncatedDesc =
-    node.description.length > 80 ? node.description.slice(0, 80) + "…" : node.description;
+  const description = descriptions?.get(node.id) ?? node.description;
+  const truncatedDesc = description.length > 80 ? description.slice(0, 80) + "…" : description;
 
   return (
     <AnimatePresence>

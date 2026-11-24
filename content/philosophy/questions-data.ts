@@ -163,6 +163,20 @@ export const QUESTIONS = [
     tags: ["真理", "符合论"],
   },
   {
+    slug: "when-a-step-limits-a-life-and-when-it-limits-a-room",
+    title: "门口只有台阶，为什么不能据此判断一个人的生活",
+    field: "残障哲学与伦理学",
+    key_figures: ["Elizabeth Barnes"],
+    tags: ["残障", "社会障碍", "福祉", "经验"],
+  },
+  {
+    slug: "whether-a-good-life-leaves-room-for-an-unhelpful-hobby",
+    title: "一个人事事都选最有益的做法，还能给爱好留多少地方",
+    field: "伦理学",
+    key_figures: ["Susan Wolf", "Bernard Williams"],
+    tags: ["道德圣人", "道德要求", "爱好", "人生价值"],
+  },
+  {
     slug: "why-is-there-something",
     title: "为什么会有万物存在，而不是一无所有？",
     field: "形而上学",

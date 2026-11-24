@@ -36,7 +36,8 @@ function walk(dir: string, match: RegExp): string[] {
   return out;
 }
 
-const SLUG_ARTICLE_RENDERER = /@\/components\/MarkdownRenderer|DomainArticle|FrontierArticleView/;
+const SLUG_ARTICLE_RENDERER =
+  /@\/components\/MarkdownRenderer|DomainArticle|FrontierArticleView|@\/components\/domain\/PracticeArticle/;
 
 /**
  * [slug] pages that legitimately do NOT render article markdown through the
@@ -57,6 +58,11 @@ const RENDERER_EXCEPTIONS: Record<string, string> = {
 
 describe("render integrity", () => {
   it("every [slug] article page renders markdown through the wiki-capable shared renderer", () => {
+    const practiceRenderer = readFileSync(
+      join(ROOT, "components/domain/PracticeArticle.tsx"),
+      "utf8"
+    );
+    expect(practiceRenderer).toMatch(/<DomainArticle\b/);
     const slugPages = walk(join(ROOT, "app"), /page\.tsx$/).filter((f) => f.includes("[slug]"));
     const violations: string[] = [];
     for (const file of slugPages) {

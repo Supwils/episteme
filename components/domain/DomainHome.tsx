@@ -6,7 +6,8 @@ import type { LandingSection } from "@/components/landing/SectionIndex";
 import { buildDomainOrbit } from "@/lib/domain-orbit";
 import { createFrontier } from "@/lib/frontier";
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
-import { getDomainConfig, type DomainConfig } from "@/lib/new-domains";
+import { getDomainConfig, PRACTICE_SECTION, type DomainConfig } from "@/lib/new-domains";
+import { domainCollectionCount } from "@/lib/site-stats";
 
 const RECENT_ITEMS = 4;
 
@@ -49,10 +50,13 @@ export function DomainHome({ domain }: { domain: string }) {
   }
 
   const frontierArticles = createFrontier(domain).getAllArticles();
-  const articleCount = sections.reduce((sum, section) => sum + (section.count ?? 0), 0);
+  const articleCount = sections.reduce(
+    (sum, section) => sum + (section.count ?? 0),
+    domainCollectionCount(domain, PRACTICE_SECTION.label)
+  );
   const stats = [
     `${articleCount} 个条目`,
-    `${config.sections.length} 个板块`,
+    `${config.sections.length + 1} 个板块`,
     frontierArticles.length > 0 ? `${frontierArticles.length} 篇前沿` : "",
   ].filter(Boolean);
   const orbit = buildDomainOrbit(domain);

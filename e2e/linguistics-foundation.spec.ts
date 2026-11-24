@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { GRAPH_DATA_URL } from "@/subjects/knowledge-graph/lib/graph-wire";
 
 test("opens the linguistics landing and walks into a section", async ({ page }) => {
   await page.goto("/linguistics");
@@ -39,7 +40,7 @@ test("exposes linguistics as a connected knowledge graph domain", async ({ page 
     () => document.documentElement.scrollWidth - window.innerWidth
   );
   expect(graphOverflow).toBeLessThanOrEqual(1);
-  const graphData = await page.request.get("/knowledge-graph/graph-data");
+  const graphData = await page.request.get(GRAPH_DATA_URL);
   expect(graphData.ok()).toBe(true);
   const body = await graphData.text();
   expect(body).toContain("linguistics:language-speech-and-sign");

@@ -639,6 +639,106 @@
     "e": "2023 年诺贝尔奖授予 Karikó 与 Weissman 的核苷修饰发现，Karikó 曾长期申请不到经费；mRNA 不改变基因，难点在稳定与递送，平台的威力在于可编程和快。",
     "d": "medicine"
   },
+  "/medicine/practice/audit-an-antibiogram-denominator": {
+    "t": "耐药监测表的百分比变了，怎样追到分母和检测规则？",
+    "e": "用一份虚构的菌株表重算重复采样、首次分离和未测记录对累计结果的影响。",
+    "d": "medicine"
+  },
+  "/medicine/practice/audit-an-indirect-trial-comparison": {
+    "t": "两项试验都用了同一种对照，能间接比较新方案吗",
+    "e": "用共同对照复算两种方案的间接风险比与区间，再核对人群、结局和直接比较能否组成同一证据链。",
+    "d": "medicine"
+  },
+  "/medicine/practice/audit-reporting-odds-in-drug-safety": {
+    "t": "某药的不良事件报告比例更高，怎样读一条安全信号",
+    "e": "用自发报告四格表复算报告比值比，分别核对重复病例、其他事件组成和真正暴露人群的缺口。",
+    "d": "medicine"
+  },
+  "/medicine/practice/check-risk-calibration-by-predicted-group": {
+    "t": "模型报出十分之一风险，怎样用随访核对这个数字",
+    "e": "对齐同一随访期和结局定义，逐组复算预计事件、实际事件与预测误差，查总体校准为何会掩盖分组偏差。",
+    "d": "medicine"
+  },
+  "/medicine/practice/compare-age-adjusted-rates-under-two-standards": {
+    "t": "两个地区的就诊率谁更高，为什么换一套年龄权重会换答案？",
+    "e": "保留粗率与年龄别率，用两套共同人口权重找出排名翻转的条件。",
+    "d": "medicine"
+  },
+  "/medicine/practice/compare-measurement-methods-with-paired-differences": {
+    "t": "两台仪器的读数一起升降，怎样判断它们能否互换？",
+    "e": "逐对计算读数差和一致性界限，用预先规定的误差范围检验仪器互换的说法。",
+    "d": "medicine"
+  },
+  "/medicine/practice/compare-subgroup-effects-on-one-scale": {
+    "t": "一个亚组显著、另一个不显著，能说明效果有差别吗",
+    "e": "把两组的干预效果放到同一尺度，直接复算效应差及其区间，并审查预先分组和样本可比性。",
+    "d": "medicine"
+  },
+  "/medicine/practice/compare-two-respiratory-dead-space-estimates": {
+    "t": "同一口气算出两个死腔比例，差值里多了什么",
+    "e": "用肺泡气、混合呼出气和动脉血的二氧化碳分压复算两种指标，核对采样位置以及通气与灌注的影响。",
+    "d": "medicine"
+  },
+  "/medicine/practice/compare-wastewater-signals-after-normalization": {
+    "t": "下雨后污水浓度下降，怎样判断公共卫生信号有没有变弱",
+    "e": "从两天的污水浓度、总流量与粪便参照复算三种监测读数，核对稀释、采样和覆盖人群造成的差异。",
+    "d": "medicine"
+  },
+  "/medicine/practice/distinguish-recent-declines-from-reporting-delay": {
+    "t": "病例曲线最后一天骤降，怎样查是不是报告还没到齐？",
+    "e": "把发病日与报到日拆开，用历史版本计算同一成熟度下的报告完整比例。",
+    "d": "medicine"
+  },
+  "/medicine/practice/estimate-an-eligibility-jump-in-health-outcomes": {
+    "t": "医疗资格在生日当天改变，怎样读懂门槛两边的结果",
+    "e": "用年龄门槛附近的数据分别估资格效应与参与变化，复算局部比值并检验同时改变的其他规则。",
+    "d": "medicine"
+  },
+  "/medicine/practice/estimate-cluster-trial-information": {
+    "t": "一千名参与者来自二十家诊所，这项试验有多少独立信息",
+    "e": "识别以机构随机的试验，估算组内相关带来的设计效应，并核对患者数、随机单位数和分析方法。",
+    "d": "medicine"
+  },
+  "/medicine/practice/estimate-cumulative-incidence-with-competing-events": {
+    "t": "有人先发生另一种结局，怎样复算目标事件的累计概率",
+    "e": "用逐时风险表分别记下目标事件、竞争事件和删失，手算累计发生概率并核对何时不能直接读一减生存率。",
+    "d": "medicine"
+  },
+  "/medicine/practice/explain-creatinine-lag-with-a-mass-balance": {
+    "t": "清除突然变慢，为什么浓度过一阵才明显上升",
+    "e": "用肌酐生成、清除和分布容积建立自拟收支模型，复算初始斜率、半时间及新稳态，检查单次浓度的证据边界。",
+    "d": "medicine"
+  },
+  "/medicine/practice/read-a-noninferiority-interval": {
+    "t": "“差异不显著”和“达到非劣效”，怎样从区间里分开读？",
+    "e": "先给风险差定方向，再在零点与事先声明的界值上核对每一种结论。",
+    "d": "medicine"
+  },
+  "/medicine/practice/read-a-survival-curve-with-its-risk-table": {
+    "t": "生存曲线末端突然跌到零，先看图下哪一行？",
+    "e": "按每个事件时点重建风险人数和乘积，区分一次事件造成的陡降与有把握的长期估计。",
+    "d": "medicine"
+  },
+  "/medicine/practice/read-multiple-lab-flags-with-one-denominator": {
+    "t": "十项测量里出现一个箭头，怎样读懂这个标记？",
+    "e": "分开读参考区间、项目数和联合概率，核对参考标记为什么不能直接改写成诊断。",
+    "d": "medicine"
+  },
+  "/medicine/practice/rebuild-person-time-when-exposure-changes": {
+    "t": "有人中途加入项目，怎样把发病人时分到正确的组？",
+    "e": "逐人画进入、加入和退出的时间线，检查是否把必然无事件的等待期算给了已参加者。",
+    "d": "medicine"
+  },
+  "/medicine/practice/stress-test-a-trial-with-missing-outcomes": {
+    "t": "随访少了一批人，怎样判断试验结果会不会反过来？",
+    "e": "从随机分组人数重建结局表，用极端范围和转折点判断缺失记录对结论的影响。",
+    "d": "medicine"
+  },
+  "/medicine/practice/unpack-a-first-event-composite": {
+    "t": "论文说复合终点下降，怎样查出是哪一类事件在变？",
+    "e": "用住院与死亡的四格表还原“至少一项”和“第一次事件”，核对摘要能支持哪句话。",
+    "d": "medicine"
+  },
   "/medicine/public-health/adolescent-mental-health-school-community-services": {
     "t": "青少年心理健康：学校、社区与连续服务",
     "e": "一次心理筛查不是一套服务体系；若没有确认评估、危机响应、转介与随访，学校问卷只会更快发现无法承接的需要，青少年心理健康也不应被完全医学化。",
@@ -679,6 +779,26 @@
     "e": "全民健康覆盖不等于全部免费或人人有卡，它有人口、服务与费用三条轴；初级卫生保健不是低级医疗，卫生系统是一组协同功能。",
     "d": "medicine"
   },
+  "/medicine/public-health/how-a-checkbox-changed-maternal-mortality-records": {
+    "t": "死亡证明上多了一个勾选框，为什么孕产妇死亡统计会变？",
+    "e": "复原美国死亡证明上孕产状态栏的来历，对照同一批死亡的两套编码结果，解释漏记、误记和长期趋势为何要分开。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/how-flint-water-and-blood-records-converged": {
+    "t": "弗林特换水以后，水样和儿童血样怎样指向同一场公共卫生危机？",
+    "e": "沿着供水改变、管网释铅和儿童血铅检测三条记录，看弗林特如何识别暴露增加，以及受检样本能说明多大的问题。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/how-flour-fortification-showed-up-in-birth-records": {
+    "t": "面粉添加叶酸以后，美国出生记录里出现了什么变化？",
+    "e": "对照美国叶酸强化前后的出生证明和缺陷监测，解释食品政策怎样进入人群统计，以及产前记录为何影响估算。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/how-interpretation-changes-a-pediatric-emergency-visit": {
+    "t": "儿科急诊里的口译，怎样改变家长实际听到的信息？",
+    "e": "跟随两项美国儿科急诊研究，区分口译差错、家长能否复述诊断、为何漏用翻译，以及这些结果和实际健康伤害的距离。",
+    "d": "medicine"
+  },
   "/medicine/public-health/implementation-science-health-policy": {
     "t": "实施科学：从有效干预到真实世界",
     "e": "试验证明有效不等于交给系统就有效；实施科学研究干预如何被采用、执行、适配与持续，忠实度与适配并不对立，应从瓶颈而非方案出发。",
@@ -702,6 +822,36 @@
   "/medicine/public-health/vaccine-policy-programs-hesitancy": {
     "t": "疫苗政策、免疫项目与接种行为",
     "e": "接种率不足不都源于反科学，距离、缺货与缺少推荐同样重要；把所有未接种者标为“疫苗犹豫”会掩盖项目失败，WHO BeSD 提供了四个分析领域。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/what-a-hospital-readmission-rate-can-see": {
+    "t": "出院三十天内又回了医院，为什么不一定出现在再入院率里？",
+    "e": "从美国再入院项目追踪出院、再次住院和留院观察的记录，说明三十天指标如何划定人群，以及怎样解释两条此消彼长的曲线。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/what-dublin-coal-ban-mortality-studies-agreed-on": {
+    "t": "都柏林禁售烟煤以后，为什么两次研究对死亡变化的判断不同？",
+    "e": "对照美国与爱尔兰研究者的两次分析，从城市黑烟、呼吸系统死亡和全国心血管趋势辨认支持强度不同的结论。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/what-london-low-speed-zones-changed": {
+    "t": "伦敦把部分街道速度降下来，伤害会不会移到隔壁？",
+    "e": "从伦敦限速区的街段记录出发，区分工程改造、全市趋势与邻路风险，解释一个街区少发生伤害意味着什么。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/what-the-oregon-medicaid-lottery-revealed": {
+    "t": "俄勒冈州的医疗保险抽签，揭示了保险首先改变什么？",
+    "e": "对照俄勒冈州扩保抽签的一年与两年研究，解释申请机会、实际参保、医疗使用、财务负担和短期健康指标为何各有变化。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/why-an-nhs-waiting-list-counts-pathways": {
+    "t": "英格兰 NHS 等候名单上，为什么就医路径比患者更多？",
+    "e": "借英格兰 NHS 的一份月报区分在队路径、独立患者、当月完成和等待分布，解释一张等候名单究竟量了什么。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/why-chicago-heat-deaths-clustered-indoors": {
+    "t": "1995 年芝加哥热浪，为什么独居和难以出门的人更危险？",
+    "e": "从芝加哥热浪死亡调查追踪高温如何穿过住宅、交通与社交联系，并分清死因登记和超额死亡各自揭示了什么。",
     "d": "medicine"
   },
   "/medicine/technologies/anesthesia": {

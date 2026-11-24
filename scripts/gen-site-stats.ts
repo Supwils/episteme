@@ -37,6 +37,8 @@ import { ALL_EDGES, ALL_NODES } from "../subjects/knowledge-graph/data/graph-dat
 import { BACKLINKS_INDEX } from "../lib/backlinks-index.ts";
 import { collectArticles } from "../lib/search/articles.ts";
 import { selectRecentArticles } from "../lib/recent-articles.ts";
+import { createKnowledgeSection } from "../lib/knowledge-domain.ts";
+import { PRACTICE_SECTION } from "../lib/new-domains.ts";
 
 type Collection = { label: string; unit: string; count: number };
 
@@ -158,7 +160,14 @@ const domains = Object.fromEntries(
     id,
     {
       articles: searchStats.byDomain[id] ?? 0,
-      collections: COLLECTIONS[id] ?? [],
+      collections: [
+        ...(COLLECTIONS[id] ?? []),
+        {
+          label: PRACTICE_SECTION.label,
+          unit: "篇",
+          count: createKnowledgeSection(id, PRACTICE_SECTION.key).getAll().length,
+        },
+      ],
       graphNodes: graphNodeCount(id),
       hubs: hubsFor(id),
       bridges: bridgesFor(id),

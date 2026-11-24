@@ -37,6 +37,8 @@ interface DerivedArticle {
   relations: string[];
 }
 
+const DESCRIPTION_LIMIT = 144;
+
 function extractDescription(content: string): string {
   let desc = "";
   for (const line of content.split("\n")) {
@@ -47,7 +49,7 @@ function extractDescription(content: string): string {
     }
     if (/^(#|---|\||>|!\[|:::)/.test(trimmed)) continue;
     desc += (desc ? " " : "") + trimmed;
-    if (desc.length > 160) break;
+    if (desc.length > DESCRIPTION_LIMIT) break;
   }
   desc = desc
     .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, "$2")
@@ -58,7 +60,7 @@ function extractDescription(content: string): string {
     .replace(/`([^`]*)`/g, "$1")
     .replace(/\$\$?([^$]*)\$\$?/g, "$1")
     .trim();
-  return desc.length > 160 ? `${desc.slice(0, 158)}…` : desc;
+  return desc.length > DESCRIPTION_LIMIT ? `${desc.slice(0, DESCRIPTION_LIMIT - 1)}…` : desc;
 }
 
 function readArticles(allArticles: readonly Article[], domain: DerivedDomain): DerivedArticle[] {

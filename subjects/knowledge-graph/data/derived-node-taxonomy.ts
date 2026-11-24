@@ -36,7 +36,7 @@ export interface DerivedDomain {
   routeSectionAliases?: Readonly<Record<string, string>>;
 }
 
-export const DERIVED_DOMAINS: readonly DerivedDomain[] = [
+const DOMAIN_COLLECTIONS: readonly DerivedDomain[] = [
   {
     contentDirectory: "arts",
     graphDomain: "arts",
@@ -330,6 +330,12 @@ export const DERIVED_DOMAINS: readonly DerivedDomain[] = [
   },
 ];
 
+// Practice is a shared collection across every published domain.
+export const DERIVED_DOMAINS: readonly DerivedDomain[] = DOMAIN_COLLECTIONS.map((domain) => ({
+  ...domain,
+  sections: [...domain.sections, "practice"],
+}));
+
 /**
  * Section → knowledge level, the single ladder for derived nodes.
  *
@@ -421,6 +427,7 @@ export const SECTION_KNOWLEDGE_LEVEL: Readonly<Record<string, KnowledgeLevel>> =
   experiments: 4,
   "global-and-digital": 4,
   methods: 4,
+  practice: 4,
   "methods-and-frontiers": 4,
   systems: 4,
   "trial-analyses": 4,
@@ -466,6 +473,7 @@ export const SECTION_NODE_TYPE: Readonly<Record<string, GraphNodeType>> = {
   phenomena: "phenomenon",
   pioneers: "pioneer",
   processes: "process",
+  practice: "concept",
   questions: "question",
   reactions: "reaction",
   schools: "school",

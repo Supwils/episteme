@@ -31,13 +31,13 @@ const NEXT_DIR = join(ROOT, process.env.NEXT_DIST_DIR || ".next");
 const CHUNKS_DIR = join(NEXT_DIR, "static", "chunks");
 const HOMEPAGE_HTML = join(NEXT_DIR, "server", "app", "index.html");
 const HOMEPAGE_RSC = join(NEXT_DIR, "server", "app", "index.rsc");
-const GRAPH_DATA_BODY = join(NEXT_DIR, "server", "app", "knowledge-graph", "graph-data.body");
+const GRAPH_DATA_BODY = join(NEXT_DIR, "server", "app", "knowledge-graph", "graph-data-v4.body");
 const GRAPH_DESCRIPTIONS_BODY = join(
   NEXT_DIR,
   "server",
   "app",
   "knowledge-graph",
-  "graph-descriptions.body"
+  "graph-descriptions-v4.body"
 );
 
 // ---------------------------------------------------------------------------

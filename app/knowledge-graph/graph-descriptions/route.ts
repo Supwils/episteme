@@ -1,10 +1,13 @@
 import { ALL_NODES } from "@/subjects/knowledge-graph/data/graph-data";
-import { packGraphDescriptions } from "@/subjects/knowledge-graph/lib/graph-wire";
 
-// Second half of the graph payload (wire v3): node descriptions, fetched after
-// the graph has drawn. Force-static like graph-data, so it is one cached JSON.
 export const dynamic = "force-static";
 
 export function GET() {
-  return Response.json(packGraphDescriptions(ALL_NODES));
+  return Response.json({
+    v: 3,
+    count: ALL_NODES.length,
+    firstId: ALL_NODES[0]?.id ?? "",
+    lastId: ALL_NODES.at(-1)?.id ?? "",
+    descriptions: ALL_NODES.map((node) => node.description),
+  });
 }

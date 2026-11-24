@@ -49,7 +49,8 @@ import {
 } from "@/subjects/psychology/lib/mdx";
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
 import { createFrontier, FRONTIER_DOMAINS } from "@/lib/frontier";
-import { EXTENSION_DOMAINS, KNOWLEDGE_DOMAINS } from "@/lib/new-domains";
+import { DOMAIN_IDENTITIES } from "@/lib/domain-identity";
+import { EXTENSION_DOMAINS, KNOWLEDGE_DOMAINS, PRACTICE_SECTION } from "@/lib/new-domains";
 import { READING_PATHS } from "@/lib/reading-paths";
 import { CURATED_KNOWLEDGE_CONFLUENCES } from "@/subjects/knowledge-graph/data/curated-confluences";
 import {
@@ -552,6 +553,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
+  const practiceEntries: MetadataRoute.Sitemap = DOMAIN_IDENTITIES.flatMap(({ id }) => {
+    const base = `/${id}/${PRACTICE_SECTION.key}`;
+    return [
+      { url: `${SITE_URL}${base}` },
+      ...createKnowledgeSection(id, PRACTICE_SECTION.key)
+        .getAll()
+        .map((item) => ({
+          url: `${SITE_URL}${base}/${encodeURIComponent(item.slug)}`,
+          ...articleLastModified(item.updated),
+        })),
+    ];
+  });
+
   const readingPathEntries: MetadataRoute.Sitemap = READING_PATHS.map((p) => ({
     url: `${SITE_URL}/read/${p.slug}`,
     changeFrequency: "monthly" as const,
@@ -573,6 +587,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...newDomainEntries,
     ...extensionEntries,
     ...frontierEntries,
+    ...practiceEntries,
     ...thinkerEntries,
     ...schoolEntries,
     ...ismEntries,

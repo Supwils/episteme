@@ -741,7 +741,7 @@
   },
   "/psychology/phenomena/anchoring-bias": {
     "t": "锚定效应",
-    "e": "锚定效应指数值判断会偏向最先出现的数字，即便锚是转盘或社保号这类无关信息。外部锚和自己先生成的锚不是同一机制，知道锚是随机的，也并不保证调整足以把它抵消。",
+    "e": "先出现的数字怎样改变估计？从转盘、房产标价和模拟量刑研究出发，区分数字的影响与形成判断的过程。",
     "d": "psychology"
   },
   "/psychology/phenomena/attachment-styles": {
@@ -797,6 +797,11 @@
   "/psychology/phenomena/countertransference": {
     "t": "反移情",
     "e": "反移情是治疗师对来访者的无意识情感反应：弗洛伊德要求认出并克服盲点，后来有人把它改成临床工具。克服不是要求毫无情感；分析师自己的历史，也不能直接当成病人的无意识。",
+    "d": "psychology"
+  },
+  "/psychology/phenomena/cup-color-and-beverage-taste": {
+    "t": "换一个杯子，为什么同一口饮料可能尝着不同",
+    "e": "热巧克力和拿铁的杯色实验测出了不同的评分变化，也留下了关于感官预期的问题。",
     "d": "psychology"
   },
   "/psychology/phenomena/defense-mechanisms": {
@@ -866,7 +871,7 @@
   },
   "/psychology/phenomena/habituation-is-not-fatigue": {
     "t": "习惯化不是肌肉疲劳",
-    "e": "习惯化是刺激反复出现后，不能归因于感觉适应或运动疲劳的反应减弱，属于非联结学习。去习惯化、刺激特异性等证据帮助区分机制；单凭注视变短或一次反应恢复都不够。",
+    "e": "反复出现的声音或图案逐渐唤起较弱的反应。线虫和婴儿研究说明，区分习惯化、感觉适应和疲劳需要哪些证据。",
     "d": "psychology"
   },
   "/psychology/phenomena/id-ego-superego": {
@@ -874,9 +879,19 @@
     "e": "本我、自我与超我把犹豫拆成冲动、现实权衡和内化标准之间的张力，而不是单一理性决策者在发令。三分首先是功能模型，不是可切开的脑区，也不是性格好坏的卡通。",
     "d": "psychology"
   },
+  "/psychology/phenomena/infants-perceive-an-edge-in-motion": {
+    "t": "婴儿看见边缘以后，还要学会判断身体能到哪里",
+    "e": "从视觉悬崖和婴儿姿势研究出发，理解分辨地面高差与判断一个动作是否可行的距离。",
+    "d": "psychology"
+  },
   "/psychology/phenomena/learned-helplessness-phenomenon": {
     "t": "习得性无助（现象）",
     "e": "习得性无助指反复经历不可控负面事件后，即便控制权恢复，个体仍可能被动放弃。并非所有不可控都会变成抑郁，归因风格只是风险网的一环；2016年的修正把被动看成默认。",
+    "d": "psychology"
+  },
+  "/psychology/phenomena/liking-gap-after-first-conversation": {
+    "t": "第一次聊完天，为什么容易低估对方的好感",
+    "e": "从五分钟的初次交谈到一学年的宿舍调查，看人们怎样估计对方的好感，以及为什么这种估计容易偏低。",
     "d": "psychology"
   },
   "/psychology/phenomena/memory-systems": {
@@ -907,6 +922,11 @@
   "/psychology/phenomena/narcissism": {
     "t": "自恋",
     "e": "精神分析里的自恋既被写成早期的正常投注，也被科胡特改成可以走向成熟的发展路线。日常口语里的自恋离人格诊断很远，爱自己与爱他人也不是那篇水力学所设定的零和。",
+    "d": "psychology"
+  },
+  "/psychology/phenomena/navigation-directions-and-mental-map": {
+    "t": "跟着导航走到目的地，为什么不一定学会这条路",
+    "e": "对照步行导航任务和空间记忆实验，分辨到达、后来独立找路和理解周边地形。",
     "d": "psychology"
   },
   "/psychology/phenomena/neuroplasticity": {
@@ -942,6 +962,11 @@
   "/psychology/phenomena/perception-physiology": {
     "t": "感觉与知觉的生理基础",
     "e": "视网膜给出的是有盲点、会抖动的二维输入，看到的稳定世界是大脑加上先验之后的建构。心理物理不是一条对所有通道都一样的曲线，知道等长也取消不了缪勒-莱尔错觉。",
+    "d": "psychology"
+  },
+  "/psychology/phenomena/photographing-and-remembering-the-artwork": {
+    "t": "拍下博物馆里的东西，为什么自己未必记得更多",
+    "e": "从博物馆拍照实验到拍完立即删除照片的比较，分辨保存图像、观察细节和后来独立记得的差别。",
     "d": "psychology"
   },
   "/psychology/phenomena/piaget-stages": {
@@ -984,6 +1009,16 @@
     "e": "从四条虚构重测记录推到条件预测公式，解释极端选择为何产生平均回落，区分个体命运、总体分布、变化量的共享变量和真正干预效果。",
     "d": "psychology"
   },
+  "/psychology/phenomena/remembering-names-and-occupations": {
+    "t": "刚认识一个人，为什么记得他的工作却想不起名字",
+    "e": "同一个英文词作姓氏或职业时，回想难度会变化。三项研究比较了词义、线索和记忆任务。",
+    "d": "psychology"
+  },
+  "/psychology/phenomena/reminders-and-delayed-intentions": {
+    "t": "为什么出门前想得起来，到了门口却忘了",
+    "e": "从把快递放在门口的日常情景出发，对照外部提醒实验，分辨记得一件事与在正确时机做出行动。",
+    "d": "psychology"
+  },
   "/psychology/phenomena/repetition-compulsion": {
     "t": "强迫性重复",
     "e": "强迫性重复描述个体不由自主地重演痛苦体验，即便这违背快乐原则。它不是人总会把童年再演一遍；习惯、强化和机会收缩也能造出表面重复，而不必调用驱力。",
@@ -1004,6 +1039,16 @@
     "e": "序列位置效应指一串项目里开头和结尾更容易被回忆，中间最容易掉，这是位置造成的不对称。两端不是同一台机器：倒数可以洗掉近因、留下首因，听觉列表的近因也往往比视觉更陡。",
     "d": "psychology"
   },
+  "/psychology/phenomena/shared-rhythm-and-cooperation": {
+    "t": "一起踩准节拍以后，为什么有时更愿意合作",
+    "e": "从同步走路和群体动作实验出发，分辨动作恰好同时、共同目标和随后愿意投入公共资源。",
+    "d": "psychology"
+  },
+  "/psychology/phenomena/smell-and-autobiographical-return": {
+    "t": "一种气味为什么能让人像回到了从前",
+    "e": "对照两种自传体记忆研究，理解气味怎样影响某段往事被想起的年代和回到现场的感受。",
+    "d": "psychology"
+  },
   "/psychology/phenomena/social-identity": {
     "t": "社会认同理论",
     "e": "社会认同理论说自我概念有一块来自所属类别，相当无关的薄标签也足以偏向内群体。最小群体是偏见的下限，不是民族或阶级冲突的缩影；见面本身也不等于能减少偏见的接触。",
@@ -1017,6 +1062,11 @@
   "/psychology/phenomena/state-dependent-memory": {
     "t": "状态依赖记忆与场景依赖记忆",
     "e": "用两张四格表区分场景匹配与环境本身的效果，再对照潜水员原研究、重复和分析补充，讲清提取线索、情绪一致性与迁移的边界。",
+    "d": "psychology"
+  },
+  "/psychology/phenomena/summary-perception-crowd-faces": {
+    "t": "为什么一眼觉得全场在笑，却说不出是谁",
+    "e": "从比较一组圆点的大小到辨认一排脸的整体表情，看视觉怎样留下整体印象与个体细节。",
     "d": "psychology"
   },
   "/psychology/phenomena/sunk-cost-fallacy": {
@@ -1042,6 +1092,106 @@
   "/psychology/phenomena/working-through": {
     "t": "修通",
     "e": "修通指叫出冲突的名字之后，还得在移情里反复碰到它，直到重复被改写成回忆。一次解释并不自动带来改变，神经科学只能说明改变需要时间与重复，不能裁决哪一派谁对。",
+    "d": "psychology"
+  },
+  "/psychology/practice/audit-a-congruency-sequence-effect": {
+    "t": "上一道题有冲突，下一道就更会忽略干扰了吗",
+    "e": "复算连续两次一致性条件的交互差，按刺激重复拆表，再区分冲突调整与材料重复带来的捷径。",
+    "d": "psychology"
+  },
+  "/psychology/practice/audit-an-estimate-after-a-questionable-anchor": {
+    "t": "不同题的估计被起始数字带动多少，怎样放在同一张表比较",
+    "e": "用无锚样本选低锚和高锚，计算尺度一致的锚定指数，再用来源与无锚对照限定解释。",
+    "d": "psychology"
+  },
+  "/psychology/practice/audit-analysis-choices-before-a-claim": {
+    "t": "同一批行为记录跑出八个结果，怎样看出结论靠哪项选择",
+    "e": "给一组自拟估计建立分析分支表，分别检查定义变化与稳健性，用新的独立资料限定可以确认的声明。",
+    "d": "psychology"
+  },
+  "/psychology/practice/calibrate-confidence-against-answers": {
+    "t": "我有九成把握，怎样核对这句话说得准不准？",
+    "e": "在揭晓答案前记下把握程度，再用分档表和误差评分检查信心是否对应实际答对率。",
+    "d": "psychology"
+  },
+  "/psychology/practice/check-correlation-after-range-restriction": {
+    "t": "只看入选的人，为什么两个分数的相关会变小",
+    "e": "从分数范围与残差方差复算限制前后的相关，检查常见校正需要的证据，并区分直接与多条件筛选。",
+    "d": "psychology"
+  },
+  "/psychology/practice/choose-a-category-test-that-separates-two-rules": {
+    "t": "人在认一种新图形时，是想起典型样子，还是记得某个旧例子？",
+    "e": "用六张自拟卡片构造两种分类规则，挑一张会让它们给出相反预测的新卡。",
+    "d": "psychology"
+  },
+  "/psychology/practice/compare-a-choice-with-and-without-role-constraints": {
+    "t": "看到别人替某个方案说话，怎样核对那是不是他的立场？",
+    "e": "让同一段陈述出现在自由选择和分派角色的条件下，分开核对文字方向与选择余地。",
+    "d": "psychology"
+  },
+  "/psychology/practice/compare-gaze-preference-across-stimulus-positions": {
+    "t": "实验里大家总先看左边，怎样确认他们真偏好那张图？",
+    "e": "将目标图在左右位置轮换，分开计算先看目标与先看左侧，并核对无效记录的去向。",
+    "d": "psychology"
+  },
+  "/psychology/practice/compare-original-memory-with-a-new-foil": {
+    "t": "看完一段误导说明，怎样核对原画面还能不能认出来",
+    "e": "分开传统再认与改良再认的干扰选项，比较两种题型的误导差值，再写出可被下一组材料检验的解释。",
+    "d": "psychology"
+  },
+  "/psychology/practice/compare-task-switching-with-a-single-task-baseline": {
+    "t": "交替做两种题会变慢，怎样分开混合成本与切换成本？",
+    "e": "对照单一任务、混合中的重复与混合中的切换，计算两个不同的时间代价。",
+    "d": "psychology"
+  },
+  "/psychology/practice/separate-a-frame-from-its-implied-reference": {
+    "t": "同一比例换种说法就改了判断，怎样查是哪一层信息变了？",
+    "e": "先把两种说法译回同一张结果表，再核对听者是否从说话者的用词推断了不同基准。",
+    "d": "psychology"
+  },
+  "/psychology/practice/separate-cue-benefit-from-cue-cost": {
+    "t": "箭头指对时反应更快，怎样分开它带来的帮助和误导",
+    "e": "引入中性线索作为参照，复算方向正确的收益和方向错误的代价，并核对两者随预测率或时间改变。",
+    "d": "psychology"
+  },
+  "/psychology/practice/separate-daily-changes-from-person-differences": {
+    "t": "两个人的平均值相反，怎样看出同一个人每天的变化？",
+    "e": "从一张日记表算个人均值与每日偏差，复核跨人比较能否解释一个人的日常波动。",
+    "d": "psychology"
+  },
+  "/psychology/practice/separate-input-order-from-recall-order": {
+    "t": "最后听到的词记得好，是因为最后听到还是因为先说出来",
+    "e": "将词的呈现位置和回忆中的输出位置分栏，比较自由与顺序回忆，再检查近因优势随规则怎样改变。",
+    "d": "psychology"
+  },
+  "/psychology/practice/separate-peak-end-ratings-from-total-burden": {
+    "t": "最后一分钟好过一些，整段等待就真的更轻松吗",
+    "e": "用自拟等待记录分别计算累计不适、平均强度和峰末指标，再用事后评价区分几种摘要规则。",
+    "d": "psychology"
+  },
+  "/psychology/practice/separate-recognition-from-source-memory": {
+    "t": "记得这个词，却记不清是谁说的，怎样分开核对？",
+    "e": "用两种来路和一组新词制作核对表，区分熟悉、认出和认对来源。",
+    "d": "psychology"
+  },
+  "/psychology/practice/separate-search-slope-from-response-delay": {
+    "t": "图上多放几个干扰物，怎样判断是搜索更费力还是按键更慢",
+    "e": "在两种找图任务中分别估计有目标和无目标的搜索斜率，用新数量、错误率和布局对照检查解释。",
+    "d": "psychology"
+  },
+  "/psychology/practice/separate-two-task-waiting-from-processing": {
+    "t": "两个提示挨得太近，第二个反应慢在了哪个阶段",
+    "e": "给双任务排一张处理时间表，复算第二任务等待，再通过改变刺激难度的位置检验瓶颈模型。",
+    "d": "psychology"
+  },
+  "/psychology/practice/test-context-after-an-extinction-phase": {
+    "t": "学过的反应已经变弱，换回原场景为什么还会出现？",
+    "e": "把学习、消退和测试所在的场景逐段记下，用对照区分返回原场景与一般的新场景变化。",
+    "d": "psychology"
+  },
+  "/psychology/practice/test-what-a-norm-message-communicates": {
+    "t": "“大家一般只做这么多”，为什么这条提醒可能让两组人往相反方向走？",
+    "e": "把实际做法与受到肯定的行为分开写，再用原先做得多和少的两组检查提醒的影响。",
     "d": "psychology"
   },
   "/psychology/schools/behaviorism": {

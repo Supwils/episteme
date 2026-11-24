@@ -14,13 +14,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -300000,
     "title": "智人在非洲诞生",
-    "desc": "现代人类（Homo sapiens）在非洲出现，开始了漫长的演化之旅",
+    "desc": "摩洛哥与埃塞俄比亚的化石和地层，揭示智人在非洲早期演化的不同阶段。",
     "era": "prehistoric",
     "region": "africa",
     "cat": "science",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 6
   },
   {
     "year": -300000,

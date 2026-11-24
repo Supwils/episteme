@@ -226,8 +226,57 @@ test.describe("production smoke", () => {
   });
 });
 
+test("filters practice articles by level and query", async ({ page }) => {
+  const index = "/mathematics/practice";
+  const article = `${index}/stitch-a-one-way-inspection-route`;
+  const { data } = matter(readFileSync(`content${article}.mdx`, "utf8"));
+
+  expect((await page.goto(index))?.status()).toBe(200);
+  const basic = page.getByRole("heading", { level: 2, name: "基础练习" });
+  const advanced = page.getByRole("heading", { level: 2, name: "进阶练习" });
+  const advancedFilter = page.getByRole("button", { name: "进阶练习" });
+  const query = page.getByRole("searchbox", { name: "搜索本板块文章" });
+  const result = page.locator(`[data-testid="domain-section-list"] a[href="${article}"]`);
+
+  await expect(basic).toBeVisible();
+  await expect(advanced).toBeVisible();
+  await advancedFilter.click();
+  await expect(advancedFilter).toHaveAttribute("aria-pressed", "true");
+  await expect(basic).toHaveCount(0);
+  await expect(advanced).toBeVisible();
+  await query.fill(data.title);
+  await expect(page.getByRole("status")).toContainText("显示 1 篇");
+  await expect(result).toBeVisible();
+  await result.click();
+  await expect(page.getByRole("heading", { level: 1, name: data.title })).toBeVisible();
+});
+
 test.describe("progressive enhancement without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
+
+  test("opens a practice article from a legacy subject and styles its equations", async ({
+    page,
+  }) => {
+    const index = "/psychology/practice";
+    const article = `${index}/calibrate-confidence-against-answers`;
+    const { data } = matter(readFileSync(`content${article}.mdx`, "utf8"));
+
+    expect((await page.goto("/psychology"))?.status()).toBe(200);
+    await page.locator(`.section-index a[href="${index}"]`).click();
+    await expect(page.getByRole("heading", { level: 1, name: "方法与练习" })).toBeVisible();
+    await page.locator(`[data-testid="domain-section-list"] a[href="${article}"]`).click();
+    await expect(page.getByRole("heading", { level: 1, name: data.title })).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      new RegExp(`${article}$`)
+    );
+    await expect(page.locator(".katex").first()).toHaveCSS("font-family", /KaTeX_Main/);
+    await page
+      .getByRole("link", { name: /返回方法与练习/ })
+      .first()
+      .click();
+    await expect(page).toHaveURL(new RegExp(`${index}$`));
+  });
 
   test("keeps portal content, metadata and article links readable", async ({ page }) => {
     expect((await page.goto("/?utm_source=smoke"))?.status()).toBe(200);

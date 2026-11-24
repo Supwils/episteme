@@ -1,4 +1,9 @@
 {
+  "/engineering/civil/benthemplein-a-square-that-stores-rain": {
+    "t": "鹿特丹的下沉球场怎样替街区暂存雨水？",
+    "e": "从本特姆广场的三座蓄水池出发，理解城市雨水如何暂存，以及公共空间怎样兼容晴天和雨天。",
+    "d": "engineering"
+  },
   "/engineering/civil/bridges": {
     "t": "桥梁：受力路径、风与美学",
     "e": "桥梁设计的难题很少是材料强度，而是荷载沿哪些构件以拉还是压传到地基；1940 年塔科马桥毁于气动负阻尼的自激振动，不是教科书常说的共振。",
@@ -24,6 +29,11 @@
     "e": "超高层的关键词是“柔”：抗风设计多由人体舒适度控制；台北 101 的调谐质量阻尼器主要用于抗风，楼高的天花板则在核心筒的电梯井与设备占比。",
     "d": "engineering"
   },
+  "/engineering/civil/tallwood-building-returns-after-sway": {
+    "t": "十层木楼晃过以后，为什么还要量它有没有回到原处",
+    "e": "从美国十层大木结构振动台项目出发，读懂摇摆墙、残余变形和楼内非结构部件各自留下的证据。",
+    "d": "engineering"
+  },
   "/engineering/civil/tunnels-and-metro": {
     "t": "隧道与地铁：向地下要空间",
     "e": "修隧道的难题不在洞本身，而在会变形、坍塌和涌水的围岩；隧道工程是让地层自己承担荷载，盾构机也对地质条件极为敏感，需按地层选择工作模式。",
@@ -32,6 +42,21 @@
   "/engineering/civil/water-systems": {
     "t": "供水与排水：城市的隐形系统",
     "e": "城市供水的主战场在地下管网：国际水协会估计全球每天约 3.46 亿立方米水在输配中流失；合流制排水在暴雨时会把混合污水溢流进河道。",
+    "d": "engineering"
+  },
+  "/engineering/energy/austin-light-roof-two-way-metering": {
+    "t": "屋顶换成浅色以后，为什么要读两次电表",
+    "e": "沿美国奥斯汀一处商店的反射屋面实测，分清屋顶吸热、制冷耗电与高峰用电各回答什么。",
+    "d": "engineering"
+  },
+  "/engineering/energy/compressed-air-plant-energy-beyond-the-motor": {
+    "t": "工厂少开一台压缩机，为什么还能交付同样的工作",
+    "e": "从美国莱希水泥厂的压缩空气系统改造出发，分辨设备耗电、末端用气与可靠供给为何要一起看。",
+    "d": "engineering"
+  },
+  "/engineering/energy/drake-landing-summer-heat-for-winter": {
+    "t": "加拿大一处社区怎样把夏天的热留到冬天",
+    "e": "对照德雷克兰丁社区十年运行记录，理解储热跨季节需要几种不同时间的设备，以及太阳供热占比如何计算。",
     "d": "engineering"
   },
   "/engineering/energy/energy-storage": {
@@ -359,6 +384,11 @@
     "e": "“等时到达”解释升力是错的：机翼把气流向下偏转，反作用力托起飞机；客机停在 0.8 马赫附近是因为跨声速波阻陡增，协和式 2003 年退役是经济问题。",
     "d": "engineering"
   },
+  "/engineering/machines/ball-screws-rolling-warm-positioning": {
+    "t": "机床把转动变成直线，为什么走得快了还会偏几微米",
+    "e": "从滚珠丝杠的滚动与热伸长记录出发，理解进给的轻快与工作台实际到达的精度为什么要分别测量。",
+    "d": "engineering"
+  },
   "/engineering/machines/biomedical-engineering": {
     "t": "生物医学工程：把机器放进身体里",
     "e": "生物医学工程的难点在环境：三十七度、含盐、有免疫系统且不能停机；生物相容性不只是无毒，同一层纤维包膜对关节假体是稳定，对血糖传感器却是失效。",
@@ -387,6 +417,11 @@
   "/engineering/machines/industrial-engineering-and-quality": {
     "t": "工业工程与质量：稳定、合格与改进怎样分开",
     "e": "用偏心过程、Cp与Cpk、连续虚警和逐点调整算例分清稳定、合格与改进，再把库存、瓶颈、一线权限和后续验证接回完整生产流程。",
+    "d": "engineering"
+  },
+  "/engineering/machines/interlocking-brick-contact-geometry": {
+    "t": "积木底下的空管怎样抓住另一块积木",
+    "e": "从1958年乐高积木的结构档案和原始专利，理解凸柱、壁面及底管如何产生能保持又能拆开的夹持。",
     "d": "engineering"
   },
   "/engineering/machines/project-and-configuration-control": {
@@ -429,6 +464,11 @@
     "e": "增材制造只在小批量、高复杂度、高价值的少数场景经济成立；打印只占流程约三分之一，前有重新设计、后有去支撑与热处理，金属打印件内部难免有微米级缺陷。",
     "d": "engineering"
   },
+  "/engineering/materials/aluminum-can-body-one-piece": {
+    "t": "一片铝怎样成为罐壁和罐底",
+    "e": "顺着饮料罐制造档案，理解为何同一片铝能同时形成薄侧壁、较厚罐底与后来还需接上的罐盖。",
+    "d": "engineering"
+  },
   "/engineering/materials/chemical-engineering": {
     "t": "化学工程：反应、传递与分离怎样在同一流程里成立",
     "e": "用产热移热、Arrhenius、CSTR/PFR、纯度回收率和精馏操作线建立完整流程账，纠正回流斜率及混合釜停留时间的旧错误，补循环杂质与放大模型的适用条件。",
@@ -437,6 +477,11 @@
   "/engineering/materials/concrete-engineering": {
     "t": "混凝土工程：从万神殿穹顶到高性能混凝土",
     "e": "水泥只是混凝土里的胶，混凝土是骨料与水化物构成的复合材料；罗马人两千年前已浇筑混凝土，现代的发明是波特兰水泥与钢筋混凝土，而它也会碳化与锈胀。",
+    "d": "engineering"
+  },
+  "/engineering/materials/corrugated-cardboard-load-moves-through-edge": {
+    "t": "纸箱靠哪些边把上面一箱托起来",
+    "e": "对照瓦楞纸板与整箱受压测试，理解材料小样、箱体几何和侧壁开孔怎样分别改变堆放表现。",
     "d": "engineering"
   },
   "/engineering/materials/fatigue-is-repeated-stress": {
@@ -467,6 +512,111 @@
   "/engineering/materials/supply-chains": {
     "t": "供应链：全球制造的隐形骨架",
     "e": "供应链不只是物流，而是多级供应商网络加上订单、预测与库存的信息流；准时制是用信息替代库存的均衡，断供暴露的是企业只取了它的低库存而丢掉了协作。",
+    "d": "engineering"
+  },
+  "/engineering/materials/toughened-glass-compressed-surface": {
+    "t": "一片玻璃为什么要让最外层先承受压缩",
+    "e": "从化学强化玻璃表层的压应力出发，分辨划伤、裂纹张开和测得的剩余强度如何相互关联。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-alarm-event-audit": {
+    "t": "指示器一有波动就响，怎样检查报警有没有帮上忙",
+    "e": "用带真值的事件回放比较阈值和持续条件，按事件核算误报、漏报与延迟。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-bottleneck-and-buffer": {
+    "t": "装配台总在等料，怎样判断是缺缓冲还是整条线太慢",
+    "e": "用三站作业时间算出理想上限，按忙碌、缺料和阻塞记录损失，再决定改善哪一站。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-check-capability-before-pooling-batches": {
+    "t": "两台灌装头合起来很稳定，为什么仍要分开算过程能力？",
+    "e": "从按时序分组的纸面记录计算 Cp 与 Cpk，判断混合、漂移与测量误差何时使比较失效。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-clearance-tolerance-stack": {
+    "t": "每个零件都合格，为什么小抽屉仍可能卡住",
+    "e": "将通道、托盘和两侧垫片写成带正负号的间隙账，对照最坏组合与过程波动。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-critical-path-and-resource": {
+    "t": "想让项目早一天交付，怎样找到该缩短的任务",
+    "e": "从依赖关系计算最早、最晚时点和总浮时，再加入共享人员检查项目是否真的能并行。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-deduplicate-a-fault-tree": {
+    "t": "同一个故障画在两条支路上，怎样避免算成两次？",
+    "e": "从功能框图提取最小割集，合并重复的基础事件，用互斥分解复算失败概率与改动收益。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-estimate-inverter-clipping-from-intervals": {
+    "t": "逆变器正午到顶，怎样算全天少发了多少电？",
+    "e": "从模拟时段的直流输入与交流限值积分，区分削顶、转换损耗与按日平均造成的误差。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-froude-model-scale-transfer": {
+    "t": "水槽缩小到二十五分之一，流量该乘多少才能换回去",
+    "e": "从自由水面模型的弗劳德相似推导速度、时间和流量的换算，再查黏性与表面张力会限制哪些结论。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-gage-repeatability-reproducibility": {
+    "t": "同一批零件读数分散，怎样查是零件、量具还是人",
+    "e": "用交叉复测拆开重复性、操作者差异与特殊零件的影响，再决定先修测量还是先改工艺。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-heat-exchanger-energy-closure": {
+    "t": "换热器两侧算出的热量对不上，怎样定位差额？",
+    "e": "用同一时间窗的流量、温差与不确定度查能量闭合，再区分暂存、测量偏差和实际损失。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-identify-a-step-response": {
+    "t": "一条阶跃曲线里，怎样分清响应慢和开始得晚？",
+    "e": "从模拟过程曲线估计增益、延迟和时间常数，再用另一幅度的试验检查预测。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-life-cycle-break-even": {
+    "t": "一台旧设备还能用，修一下还是换掉更省排放",
+    "e": "让两种方案提供同等服务，分开一次性材料和运行排放，计算回本时点与适用范围。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-mesh-convergence-check": {
+    "t": "仿真网格越细，最大应力越大，怎样知道模型出了什么问题",
+    "e": "用不同网格检查位移与局部峰值，区分数值误差、尖角奇异和模型边界假设。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-pump-curve-operating-point": {
+    "t": "水泵的标称流量到了管道里为什么会变",
+    "e": "将泵提供的扬程与系统所需扬程画在同一图上，从交点估算流量并诊断两种阻力变化。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-rainflow-cycle-damage": {
+    "t": "一段载荷先起大浪、再起小浪，疲劳账该数几次",
+    "e": "用一段自拟应力记录提取转折点，手算嵌套循环及线性累积损伤，核对分段、幅值口径和寿命表的适用范围。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-regenerative-braking-energy-ledger": {
+    "t": "电机在发电，为什么制动能量仍进不了电池",
+    "e": "用三段自拟制动功率算回收能量，在同一边界对照电机上限、储能端接收上限和剩余容量。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-requirement-to-acceptance": {
+    "t": "把“还书提示要及时”改写成验收时能判断的一句话",
+    "e": "从实际使用情境提取可测条件，为需求写出对应测试，并区分通过样例与满足用户用途。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-survival-censored-maintenance": {
+    "t": "有些设备试验结束时还没坏，怎样把它们算进寿命表",
+    "e": "按每个失效时刻更新仍在观察的设备数，复算留存曲线，并区分按计划退出与异常退出。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-wall-thermal-bridge-paths": {
+    "t": "墙里只占两成的骨架，为什么能带走一半热量",
+    "e": "把自拟墙体分成并联导热路径，用同一面积和温差复算热损，再核对连续保温与连接处的附加项。",
+    "d": "engineering"
+  },
+  "/engineering/practice/engineering-zero-failure-stratified-demonstration": {
+    "t": "三百次测试全通过，冷启动也有同样多的证据吗",
+    "e": "用两类独立任务的零失效记录复算分层及同时置信上界，再按每种模式的目标反推测试预算。",
     "d": "engineering"
   }
 }

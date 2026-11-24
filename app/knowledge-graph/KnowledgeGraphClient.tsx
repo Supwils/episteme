@@ -4,11 +4,13 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import { LoadingSpinner } from "@/components/ui";
 import {
-  applyGraphDescriptions,
+  decodeGraphDescriptions,
+  GRAPH_DATA_URL,
+  GRAPH_DESCRIPTIONS_URL,
+  readGraphDescriptions,
   unpackGraphData,
-  type PackedGraphDescriptions,
 } from "@/subjects/knowledge-graph/lib/graph-wire";
-import type { GraphNode, GraphEdge } from "@/subjects/knowledge-graph/data/types";
+import { GraphDescriptionsContext } from "@/subjects/knowledge-graph/lib/graph-descriptions-context";
 
 const KnowledgeGraph = dynamic(
   () =>
@@ -29,49 +31,48 @@ const KnowledgeGraph = dynamic(
 
 type GraphData = ReturnType<typeof unpackGraphData>;
 
-// The dataset is fetched from the force-static /knowledge-graph/graph-data
-// route so the graph payload never enters the page RSC payload or JS bundle.
-// Wire format v3 (subjects/knowledge-graph/lib/graph-wire.ts) packs edges and
-// defers node descriptions to /knowledge-graph/graph-descriptions.
+// Static fetches keep graph data out of the page's RSC payload and JS bundle.
 export function KnowledgeGraphClient() {
   const [data, setData] = useState<GraphData | null>(null);
   const [failed, setFailed] = useState(false);
-  // Bumped once descriptions land so open tooltips/panels re-read the field.
-  const [, setDescriptionsLoaded] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [descriptions, setDescriptions] = useState<ReadonlyMap<string, string> | null>(null);
+  const handleReady = useCallback(() => setReady(true), []);
 
   useEffect(() => {
-    let cancelled = false;
-    fetch("/knowledge-graph/graph-data")
+    const controller = new AbortController();
+    fetch(GRAPH_DATA_URL, { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw new Error(`graph-data ${r.status}`);
         return r.json();
       })
       .then((d: Parameters<typeof unpackGraphData>[0]) => {
-        if (cancelled) return;
-        setData(unpackGraphData(d));
+        if (!controller.signal.aborted) setData(unpackGraphData(d));
       })
       .catch(() => {
         // An HTTP or parse failure must not masquerade as an empty graph.
-        if (!cancelled) setFailed(true);
+        if (!controller.signal.aborted) setFailed(true);
       });
-    return () => {
-      cancelled = true;
-    };
+    return () => controller.abort();
   }, []);
 
   // Descriptions only feed tooltips, the panel and search, so they are fetched
   // after the first layout draws — parsing them mid-layout delayed first paint.
   // A failure leaves them empty rather than failing the graph.
-  const nodes = data?.nodes;
-  const loadDescriptions = useCallback(() => {
-    if (!nodes) return;
-    fetch("/knowledge-graph/graph-descriptions")
-      .then((r) => (r.ok ? (r.json() as Promise<PackedGraphDescriptions>) : null))
-      .then((packed) => {
-        if (packed && applyGraphDescriptions(nodes, packed)) setDescriptionsLoaded(true);
+  useEffect(() => {
+    if (!ready || !data) return;
+    const controller = new AbortController();
+    fetch(GRAPH_DESCRIPTIONS_URL, { signal: controller.signal })
+      .then((response) => (response.ok ? response.arrayBuffer() : null))
+      .then((bytes) => {
+        if (!bytes || controller.signal.aborted) return;
+        setDescriptions(
+          readGraphDescriptions(data.nodes, data.revision, decodeGraphDescriptions(bytes))
+        );
       })
       .catch(() => {});
-  }, [nodes]);
+    return () => controller.abort();
+  }, [data, ready]);
 
   if (failed) {
     return (
@@ -103,13 +104,15 @@ export function KnowledgeGraphClient() {
   }
 
   return (
-    <div className="knowledge-graph-page">
-      <KnowledgeGraph
-        nodes={data.nodes}
-        edges={data.edges}
-        initialPositions={data.initialPositions}
-        onReady={loadDescriptions}
-      />
-    </div>
+    <GraphDescriptionsContext.Provider value={descriptions}>
+      <div className="knowledge-graph-page">
+        <KnowledgeGraph
+          nodes={data.nodes}
+          edges={data.edges}
+          initialPositions={data.initialPositions}
+          onReady={handleReady}
+        />
+      </div>
+    </GraphDescriptionsContext.Provider>
   );
 }

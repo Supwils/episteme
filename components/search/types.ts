@@ -87,6 +87,7 @@ export const TYPE_LABELS: Record<string, string> = {
   psychologist: "心理学家",
   knowledgeBase: "知识库",
   frontier: "研究前沿",
+  practice: "方法与练习",
   entry: "条目",
   curiosity: "奇趣知识",
 };

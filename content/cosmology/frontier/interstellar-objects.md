@@ -1,9 +1,9 @@
 ---
-summary: "从奥陌陌的无彗发加速到3I/ATLAS的分子与同位素测量，星际天体正在成为研究其他行星系统的样本。轨道、光谱与群体预测各有条件，三次来访还不足以给整个族群定型。"
-title: 星际访客元年：从奥陌陌到 3I/ATLAS，一个新兴学科的诞生
-title_en: The Era of Interstellar Objects — From 'Oumuamua to 3I/ATLAS
+summary: "星际来向由轨道确定，彗核和气体成分则要分别估计。奥陌陌、鲍里索夫和 3I/ATLAS 提供了三种观测条件，让研究者追问一次短暂来访能留下多少形成史。"
+title: 从奥陌陌到 3I/ATLAS，星际访客留下了什么证据
+title_en: What Interstellar Visitors Reveal, from ‘Oumuamua to 3I/ATLAS
 status: published
-updated: 2026-10-30
+updated: 2026-11-18
 category: 行星科学
 horizon: 2020s
 order: 9
@@ -12,132 +12,81 @@ tags:
   - 奥陌陌
   - 3I/ATLAS
   - 彗星
-  - 行星防御
+  - 同位素
 researchers:
-  - Karen Meech（夏威夷大学）
-  - Darryl Seligman（密歇根州立大学）
-  - Avi Loeb（哈佛大学）
-  - Gennady Borisov（业余天文学家，克里米亚）
-  - Martin Cordiner（NASA 戈达德航天中心）
+  - Karen Meech
+  - Marco Micheli
+  - Dennis Bodewits
+  - Darryl Seligman
+  - Luis E. Salazar Manzano
+  - Martin Cordiner
 institutions:
-  - ATLAS 巡天（夏威夷大学）
-  - Pan-STARRS1（夏威夷）
-  - NASA / ESA（HST、JWST、火星轨道器联合观测）
-  - 国际小行星预警网（IAWN）
+  - ATLAS 巡天
+  - 詹姆斯·韦布空间望远镜（JWST）
+  - 阿塔卡马大型毫米波／亚毫米波阵列（ALMA）
 related:
-  - k2-18b-atmosphere
-  - jwst-early-galaxies
-  - neutrino-mass-cosmology
+  - comets
+  - planetary-defense
 ---
 
-# 星际访客元年：从奥陌陌到 3I/ATLAS，一个新兴学科的诞生
+# 从奥陌陌到 3I/ATLAS，星际访客留下了什么证据
 
-2025年7月1日，位于智利 Río Hurtado 的 ATLAS 巡天望远镜记录到一个移动天体。随后积累的位置测量显示，它沿明显的双曲线轨道进入太阳系：初步分析给出轨道离心率约6.1、相对太阳的无穷远速度约58 km/s。它被命名为3I/ATLAS（C/2025 N1），成为第三个得到确认的星际访客。这里的58 km/s描述远离太阳时的来向速度，靠近太阳时还会受引力加速，不能把两种速度直接混用。[^seligman25]
+2025 年 7 月 1 日，智利的 ATLAS 巡天望远镜发现了一个相对于背景恒星移动的亮点。测量者把不同时刻的图像放在一起，再加上回查旧图得到的位置，拟合它的来路。计算显示，即便把太阳在近处增加的速度扣去，这个天体在远离太阳时仍以约每秒 58 公里的相对速度进入太阳系。它后来获名 3I/ATLAS，是继奥陌陌和鲍里索夫之后，第三个确认来访的星际天体。【1】
 
-从2017年的1I/'Oumuamua，到2019年的2I/Borisov，再到2025年的3I/ATLAS，三个天体给出的研究条件很不一样：第一位访客没有明显彗发，第二位有可测气体，第三位让地面与空间设备获得多时段观测。一个由少数发现开启的领域，正在学习如何从短暂来访中辨认其他行星系统留下的物质。
+轨道说明它来访前已经不受太阳束缚。光让研究者能问另一类问题，例如它的冰在什么条件下形成，又怎样在太阳加热时释放气体。此前两个访客留下的材料很不一样。奥陌陌快速远去，照片里几乎找不到活动迹象；鲍里索夫带着清楚的彗发，让天文学家第一次能量出星际彗星释出的多种气体。【1–4】
 
-## 问题与为什么是现在
+## 连续测位怎样辨认星际来向
 
-行星散射、恒星遭遇和恒星系统的长期演化，都可能把小天体释放到星际空间。它们没有自己的光源，绝大多数时候太暗，只有进入足够近、足够亮的发现窗口，才能被巡天抓住。**进入内太阳系的数量、被望远镜发现的数量和适合航天器访问的数量，是三个不同的问题。**
+一幅图只给出移动天体在天空中的方向。研究者将多晚、多台望远镜的观测一并拟合，把地球也在运行、太阳与行星会改变天体运动的情况纳入计算。一条受太阳束缚的椭圆轨道离心率小于 1，接近 1 时尤其要留意短弧段的测量误差和行星摄动。有些来自太阳系的彗星在行星附近改变速度，离开时也能走上双曲线。因此，星际身份要依据来访方向上的轨道，看它在遇到强摄动以前是否已经具有足以逃离太阳的速度。【1、3】
 
-Do等人2018年把奥陌陌的发现与Pan-STARRS探测效率结合，估计类似天体的数密度约为$0.2\,\mathrm{AU}^{-3}$，折合约$2\times10^{15}\,\mathrm{pc}^{-3}$。这是基于单个发现、尺寸和探测选择的推算，不能当成已经逐个数清的银河系总库存，也不能直接套用于更大、会产生彗发的天体。[^density]
+3I/ATLAS 的初期拟合给出来向离心率约 6.1，和临界轨道有很大差距。它在 2025 年 10 月底到达近日点，距太阳约 1.36 个天文单位。太阳的引力让它在这里比初来时更快。天文学家用距太阳以及距地球的两个不同距离理解观测条件。前者影响冰受热和释气的速率，后者影响图像中能辨出多少细节。12 月 19 日它离地球最近时仍相隔约 1.8 个天文单位。【1、5】
 
-巡天能力确实在改变：鲁宾天文台的十年LSST于2026年6月29日启动，2025年的首批公开图像和科学验证观测属于更早阶段。[^rubin]但预测仍要保留模型条件。Hoover等人的模拟以无彗星活动的奥陌陌类群体为对象，估计十年内可探测约15个；论文中的“1–3个”指具备所设想Bridge任务推进能力时可抵达的目标数量，并非“每年发现1–3个”的预报。[^hoover]
+## 奥陌陌和鲍里索夫留下了两种记录
 
-## 三个天体，三种观测条件
+2017 年的奥陌陌在望远镜图像里基本是一个点，亮度却随着转动大幅改变。大小差异明显的投影面积，能解释为什么转到某些角度就暗得多。表面不同区域反光能力的差异和复杂的转动也会改变测到的光变，因此单由亮暗变化只能限制形状。精密测位还显示，只用引力预测的位置与实际位置有系统偏差，Micheli 等人据此估计它受到额外加速。观测没有找到明亮的尘埃彗发，通常用于识别释气的线索也很有限。【2–3】
 
-**1I/'Oumuamua（2017）**的强烈光变支持极不寻常的投影形状，但并不是望远镜拍到了细长或扁平的表面照片；反照率差异和转动状态也参与解释。Micheli等人2018年从精密位置数据中识别出显著非引力加速度。常见彗星能靠释气获得额外推力，奥陌陌却没有显示通常用来识别活动的明显尘埃彗发与气体迹象，于是加速机制成为难题。[^meech][^micheli]
+一种后来提出的解释把奥陌陌视为曾受星际辐射作用的水冰体。Bergner 和 Seligman 的模型利用实验研究所知的水冰产氢与存氢过程，计算靠近太阳后逐步释放的氢可否提供推力。要把它确认为这个天体实际经历的机制，需要在适当的时间测到约束释放量或冰层性质的资料。奥陌陌的观测机会已经过去，测到的轨迹可以用来检验预测的推力，却不足以单独辨认推动它的物质。【2–3、6】
 
-Bialy与Loeb提出太阳辐射压作用于极低面密度薄片的方案，并讨论技术起源的可能；它需要特定物理条件，观测本身没有辨认出一张光帆。[^bialy]Bergner与Seligman在2023年提出另一机制：富水冰体在星际辐射下产生并储存分子氢，进入太阳系升温后释放氢，提供额外推力。实验知识支持冰的产氢和释放过程，作者据此建立模型；这仍不是对奥陌陌氢气的直接探测，也没有唯一确定它的组成与母系统。[^bergner]
+2019 年发现的鲍里索夫有明显的彗发。Hubble 与 Swift 的紫外观测约束了其中一氧化碳与水的产出。Bodewits 等人在一组近近日点的比较中发现，一氧化碳的产出高于水，这在内太阳系所观测到的彗星里很少见。类似的一组高比例可以来自本来就富含一氧化碳冰的材料，也会受到水和一氧化碳何时易于释放的影响。要比较来自不同恒星系统的冰，需要一起对照两颗彗星当时离太阳多远、取样的彗发范围，以及观测覆盖了哪段活动期。【4】
 
-**2I/Borisov（2019）**由业余天文学家Gennady Borisov发现，明确的彗发使光谱测量成为可能。它的尘气活动与熟悉的彗星有共通之处，化学组成却不宜简单称为“平平常常”：Bodewits等人的Hubble与Swift联合观测给出偏高的CO相对水丰度，支持在很冷、富CO环境中形成的解释。气体比例反映观测时的释气，也要结合升华、日心距和核内物质处理史，才能进一步讨论最初形成条件。[^borisov]
+## 3I/ATLAS 的气体会随路程改变
 
-**3I/ATLAS（2025）**在发现后的叠加图像中已有紧致彗发，提供了活动彗星的直接证据。它于2025年10月底在距太阳约1.36 AU处过近日点，12月19日与地球最近时仍相隔约1.8 AU，没有构成撞击威胁；哈勃、JWST和火星附近航天器等从不同位置跟踪它。[^seligman25][^nasa]
+早期图像叠加后可以看到 3I/ATLAS 的紧致彗发。它的彗核藏在中央，核和周围的尘埃都反射阳光。Hui 等人从 2025 年 12 月至 2026 年 1 月的 Hubble 图像中估计核贡献的光度，测得反照率与截面积的乘积。同样大小的核，反照率越低就越暗。采用彗星核常用的几何反照率 0.04，这项分析得到约 $1.3\pm0.2$ 公里的有效半径。反照率换用其他合理值，估算的半径也会随之改变。【1、7】
 
-尺寸也随数据更新而收紧。早期彗发掩盖了彗核，不能把整团亮斑当作固体。Hui等人用2025年12月至2026年1月的Hubble数据提取彗核亮度，得到反照率与截面积的乘积；**假定几何反照率为0.04时，有效半径为$1.3\pm0.2$ km**。这既不是直径，也不是完全不依赖反照率的直接测量。[^nucleus]
+3I/ATLAS 在入境途中距太阳 3.32 个天文单位时，韦布的近红外光谱仪把不同波段的发射绘成图。此时彗发里的二氧化碳分子相对水分子的比例约为 $7.6\pm0.3$。也能看到二氧化碳在朝向太阳的一侧释放较多。这样的分布支持太阳加热参与塑造彗发。核内的冰可能本来富含二氧化碳，水在当时也可能较难释放，两种因素都能推高所见比例。后来的韦布观测中，彗发里的二氧化碳与水之比已经降到入境时的大约七分之一。这一变化给出了研究核如何释气的直接材料。【8–9】
 
-JWST/NIRSpec在入境日心距3.32 AU时测得彗发CO2/H2O约$7.6\pm0.3$，明显高于相应比较样本的日心距趋势。作者讨论了本征富CO2、辐射处理和水升华受抑等可能性，不能只凭一个比例锁定唯一历史。该比例也不是整个来访期间保持不变的彗核成分：2026年的近近日点分析指出，水活动随接近太阳显著增强，跨时段比较必须保留距离、仪器和模型条件。[^cordiner][^water]
+## 水与碳的同位素各自记录什么
 
-2026年公布的同位素工作进一步扩展了问题。ALMA在2025年11月4日测得含氘水HDO，而普通水谱线未显著检出；Salazar Manzano等人由此在所设模型下给出很高的水D/H**下限**，支持更冷、处理史不同的形成环境。它不是把“高于某值”测成一个精确中心值。另一项JWST分析则把碳同位素比例与银河化学演化模型结合，提出可能很古老的形成时间；那种年龄依赖模型，不能仅由来向速度直接读出，更不能据此宣布找到了银河系第一代行星系统。[^water][^isotopes]
+2025 年 11 月初，彗星刚过近日点，ALMA 测到了含一个氘原子的水分子 HDO 的谱线。氘是氢的一种较重的同位素。同次观测未显著检出普通水的目标谱线。研究者用探测灵敏度给普通水的产出设上限，再换算水中氘与普通氢的比值下限。不同激发和水产出假设得到 $4.6\times10^{-3}$ 或 $6.6\times10^{-3}$ 的下限。光谱确定的是当时彗发里的分子，这两个值代表在所用条件下水至少有多富氘。【10】
 
-## 开放争议
+Cordiner 等人在 2026 年 6 月发表的《自然》论文使用另一时段的韦布光谱，同时拟合普通水和含氘水的发射，得到水的氘氢比为 $(0.98\pm0.06)\%$。这与 ALMA 在近日点附近得到的下限相容。水中的氘在很冷的分子云核或行星形成盘外围可以富集，也可能在形成了星周盘后继续发生化学变化。两项研究有部分作者重叠，观测来自不同时段和仪器。两组数据都支持把这颗彗星的富氘水同太阳系彗星比较。两次观察间的受热和释气情况仍可能造成差异。【9–10】
 
-**奥陌陌的加速机制是否已经确定？** 自然机制能在观测和实验约束下提出具体解释，但天体已经远去，失去了补测关键气体和表面性质的机会。一个模型能解释多项性质，并不等于它的全部微观过程都已在这个天体上得到验证。更有意义的进展，是让后续访客在发现早期就获得多波段、连续的观测，减少同样的歧义。
+同一篇《自然》论文还估计了一氧化碳和二氧化碳中的两种稳定碳同位素比例。团队用银河系化学演化模型解读高碳十二比例，发现它可能与很早形成的材料相容，某些设定推到约 120 亿年前。这个推断受银河系不同位置的历史、早期物质如何混合等假设影响。水给出低温化学的线索，碳的结果显示什么样的银河环境可以解释同位素构成。两者都还不能重建母恒星或确定彗核聚合的年代。【9–10】
 
-**3I/ATLAS的技术起源猜测如何评估？** Hibberd、Crowl与Loeb在2025年提出的文章把近行星轨迹等特征作为讨论起点，摘要同时将工作称为教学性的推演。其概率计算依赖选取怎样的轨道、事件和发现样本，不能把一个看起来很小的数直接理解为“人工起源概率很高”。[^loeb]彗发、气体谱线和轨道扰动为彗星物理提供了可测对象；目前这些观测没有建立技术造物的证据。2026年2月，IAU专门发布科学信息，回应围绕3I/ATLAS传播的失实说法。[^iau]
+## 三次发现怎样走向群体研究
 
-双曲线来向轨道支持星际来源，而“异常”必须相对于明确的比较群体来定义。未能解释一项细节，既不自动提供设计意图，也不应被包装成所有自然机制都已逐一证实。研究需要比较各模型究竟预测什么、现有数据排除了哪些参数，以及还缺什么观测。
+一颗活跃彗星带着大片发光的彗发，因而可能比同样大小、几乎没有活动的天体更早被发现。巡天覆盖的方向、两次成像之间的间隔、目标离得多远也会改变探测机会。奥陌陌、鲍里索夫和 3I/ATLAS 的来访目前提供了三个很具体的事例，群体组成要等到可以估计各种对象分别漏掉了多少，才有条件拿这些事例推向更大的范围。【1、7、11】
 
-**三个样本能否代表整个族群？** 无彗发、富CO或富CO2的差别可能包含形成环境和后续辐射史的信息，也受到观测时点、尺寸和活动状态影响。发现选择尤其关键：会产生亮彗发的天体，可能比同尺寸但不活动的天体更早被找到。更多探测能改善统计，但仍需要模拟“哪些对象容易漏掉”，才有机会把发现样本还原为族群分布。
-
-## 可检验的下一步
-
-1. **LSST样本与选择函数**：把实际发现数与给定数密度、尺寸分布、活动模型下的预测比较，同时测量漏检效率。十年约15个是一个研究模型的结果，不是保证交付的数额，也不能据此预先承诺上百个样本。[^hoover]
-2. **Comet Interceptor**：ESA与JAXA合作的任务仍在研制，ESA列出的计划发射窗口为2028年底或2029年初。三器组合先前往日地L2区域，等待合适的新彗星；目标也可能是可抵达的星际天体，但并未确定会遇到哪一颗，更不是已经向3I/ATLAS出发。[^interceptor]
-3. **提高彗星测位质量**：IAWN以3I/ATLAS为目标开展了2025年11月27日至2026年1月27日的观测练习，重点是减少彗发、彗尾结构造成的质心测量偏差。这是其常规演练的一次，不代表宣布撞击警报。[^iawn]
-4. **同位素与物质处理史**：用不同仪器、不同日心距的光谱检验同位素富集，区分彗发气体、彗核库存和化学模型的推断；把同一对象的时间变化先研究清楚，再与太阳系彗星进行系统比较。[^water][^isotopes]
+鲁宾天文台于 2026 年 6 月 29 日正式启动十年巡天，能够利用反复拍摄的图像寻找移动天体。Hoover 等人在正式启动前的模拟中，用类似奥陌陌的无活动天体和给定空间密度估计，十年可能检出约 15 颗。这个数量会随种群大小分布和真实观测效率而变。巡天逐年增加样本后，对照观测窗口就有机会估计暗弱对象的漏检，进而弄清我们见过的这些天体各自代表着多常见的形成环境。【11–12】
 
 ## 跨域连接
 
-- **[[comets|彗星]]**：星际访客把冰、尘埃、释气与非引力加速度的研究扩展到其他行星系统。彗发中的分子比随日心距变化，因此比较“异常”时需要相近观测条件，不能把某一天的比例直接当作整颗彗核的标签。
-- **[[planetary-defense|行星防御]]**：ATLAS等预警系统和IAWN观测网络，也能为没有撞击威胁的天体提供发现与测位能力。同一基础设施可以支持科学研究和防御演练，目标进入演练清单并不说明风险上升。
-- **[[statistics|统计学]]**：从少数发现推断数密度，必须计算巡天搜索体积与选择效率。光度、速度和活动造成的偏好，会影响我们对银河系碎片族群的认识。相同尺寸的天体若一颗强烈释气、另一颗几乎无彗发，进入目录的机会就可能不同；样本很少时，单个对象与探测效率的误差都会显著改变总体估计。
-- **[[philosophy-of-science|科学哲学]]**：技术起源和自然起源方案都需要明确可观测预测。模型能否拟合一条轨迹，与是否获得了支持其机制的独立证据，是评估时应分别回答的问题。
-- **[[spectroscopy|光谱学]]**：分子谱线和同位素比可以记录低温化学与物质处理史，但谱线强度还要经过激发、辐射传输和释气模型解释。观测量与形成历史之间，有一条需要逐步检验的推理链。把不同仪器、日心距和分子激发条件的观测联算，才能判断差异来自原始材料，还是经过太阳加热后的释放过程。
+- **[[phase-transitions-and-critical-phenomena|相变]]**。一氧化碳、二氧化碳和水冰转为气体的难易程度各不相同。冰释放的速率还取决于周围压力、表面是否被尘层覆盖，以及热传入内部有多快。出入近日点时气体比例的变化，可以提示哪些冰当时有机会升华，也让彗发的成分与整个彗核的物质储量需要分别估计。
+- **[[spectroscopy|光谱学]]**。把一个氢原子换成较重的氘，会改变分子转动和振动的频率，给含氘水留下不同的谱线。ALMA 的毫米波谱与韦布的近红外谱利用的是不同跃迁。比较测得的亮度仍需要推算分子温度和所处的气体状态，才可从不同仪器的记录换算出可比较的水中氘氢比。
+- **[[statistics|统计学]]**。亮彗发可以放大一次发现的机会，而快速划过天空的小天体可能只在有限数目的图像里留下可配对的轨迹。两类目标在原始目录中的比例会同时受实际数量和探测效率影响。统计群体时，模拟目标经过观测窗口并检查哪些能被找出来，才能解释目录中的比例。
+- **[[planetary-defense|行星防御]]**。预警巡天用反复测位区分恒星背景和移动物体，并把数据交给其他台站更新轨道。相同的流程也让科学团队能尽早准备星际彗星的光谱观测。彗发偏向某一侧时，图像里最亮区域的位置可能错开固体核，测位工具需要估计这种影响，才能减小轨道推算中的系统偏差。
 
 ## 参考文献
 
-- Meech et al. 2017. [A brief visit from a red and extremely elongated interstellar asteroid](https://doi.org/10.1038/nature25020). _Nature_ 552, 378–381.
-- Micheli et al. 2018. [Non-gravitational acceleration in the trajectory of 1I/2017 U1 ('Oumuamua)](https://doi.org/10.1038/s41586-018-0254-4). _Nature_ 559, 223–226.
-- Bergner & Seligman 2023. [Acceleration of 1I/'Oumuamua from radiolytically produced H2 in H2O ice](https://arxiv.org/abs/2303.13698). _Nature_ 615, 610–613. DOI: 10.1038/s41586-022-05687-w.
-- Bialy & Loeb 2018. [Could Solar Radiation Pressure Explain 'Oumuamua's Peculiar Acceleration?](https://arxiv.org/abs/1810.11490). _ApJL_ 868, L1.
-- Do, Tucker & Tonry 2018. [Interstellar Interlopers: Number Density and Origins of 'Oumuamua-like Objects](https://arxiv.org/abs/1801.02821).
-- Bodewits et al. 2020. [The carbon monoxide-rich interstellar comet 2I/Borisov](https://arxiv.org/abs/2004.08972). _Nature Astronomy_ 4, 867–871.
-- Seligman et al. 2025. [Discovery and Preliminary Characterization of a Third Interstellar Object: 3I/ATLAS](https://arxiv.org/abs/2507.02757).
-- Cordiner et al. 2025. [JWST detection of a carbon dioxide dominated gas coma surrounding interstellar object 3I/ATLAS](https://arxiv.org/abs/2508.18209). _ApJL_ 991, L43.
-- Hui et al. 2026. [Nucleus and Postperihelion Activity of Interstellar Object 3I/ATLAS Observed by Hubble Space Telescope](https://arxiv.org/abs/2601.21569).
-- Salazar Manzano et al. 2026. [Water D/H in 3I/ATLAS as a probe of formation conditions in another planetary system](https://doi.org/10.1038/s41550-026-02850-5). _Nature Astronomy_ 10, 988–1000.
-- Cordiner et al. 2026. [Isotopic Evidence for a Cold and Distant Origin of the Interstellar Object 3I/ATLAS](https://arxiv.org/abs/2603.06911). 此处按预印本版本讨论。
-- Hibberd, Crowl & Loeb 2025. [Is the Interstellar Object 3I/ATLAS Alien Technology?](https://arxiv.org/abs/2507.12213).
-- Hoover, Seligman & Payne 2022. [The Population of Interstellar Objects Detectable with the LSST and Accessible for In Situ Rendezvous with Various Mission Designs](https://arxiv.org/abs/2109.10406).
-- Rubin Observatory. [Survey Progress](https://survey-strategy.lsst.io/progress/index.html).
-- NASA. [3I/ATLAS Facts and FAQs](https://science.nasa.gov/solar-system/comets/3i-atlas/3i-atlas-facts-and-faqs/).
-- ESA. [Comet Interceptor factsheet](https://www.esa.int/Science_Exploration/Space_Science/Comet_Interceptor/Comet_Interceptor_factsheet).
-- IAWN. [3I/ATLAS Comet Astrometry Campaign](https://iawn.net/obscamp/3I_ATLAS/).
-- IAU 2026. [IAU Combats Misinformation on Interstellar Object Comet 3I/Atlas](https://iau.org/IAU/News/Ann2026/Comet-3IAtlas.aspx).
-
-[^seligman25]: Seligman等人的初步轨道与图像分析支持星际来向轨道及紧致彗发；速度为无穷远相对太阳的量。
-
-[^density]: Do等人结合Pan-STARRS选择效率估算奥陌陌类天体的数密度；此类单次发现推断具有群体与探测模型依赖。
-
-[^rubin]: 鲁宾官方Survey Progress区分2025年科学验证、随后Pre-LSST与2026年6月29日启动的十年巡天。
-
-[^hoover]: Hoover等人给出约十年15个探测、Bridge能力约1–3个可达目标；两项都是所建群体与任务模型中的总量估算。
-
-[^meech]: Meech等人的测光显示约2.5星等光变；形状推断依赖表面反照率等假设，非表面直接成像。
-
-[^micheli]: Micheli等人用位置数据测得显著非引力加速，并讨论彗星式释气的可行条件。
-
-[^bialy]: Bialy与Loeb研究极低面密度情况下辐射压能否提供加速，论文讨论并非技术结构的直接探测。
-
-[^bergner]: Bergner与Seligman以水冰辐解产氢、储氢及升温释放建立自然机制模型，不能写成在奥陌陌上直接发现氢气。
-
-[^borisov]: Bodewits等人的CO与水观测显示2I/Borisov具有显著化学差异，形成环境解释需要物理模型。
-
-[^nasa]: NASA资料给出安全距离、活动彗星性质及多任务观测。近日点在2025年10月底；不同概览页的日期有一天差异，此处不据此提供精确历表。
-
-[^nucleus]: Hui等人从Hubble数据提取核光度；$1.3\pm0.2$ km是以$p_V=0.04$计算的有效半径。
-
-[^cordiner]: Cordiner等人的$7.6\pm0.3$是入境3.32 AU时的彗发CO2/H2O比，不能直接当作全时段核内冰比。
-
-[^water]: Salazar Manzano等人由HDO探测与H2O上限约束水D/H。论文比较不同释气和激发假设，并讨论近近日点水活动变化。
-
-[^isotopes]: Cordiner等人的JWST同位素研究将年龄解释放在银河化学演化模型中，非直接放射性测年。
-
-[^loeb]: 该技术起源论文摘要明确含教学性推演与假设语境；不能把其轨道概率当成已测得的人工起源概率。
-
-[^iau]: IAU于2026年2月23日发布公众科学信息并回应失实传播，说明没有地球接近风险。
-
-[^interceptor]: ESA列明任务研制状态、2028年底或2029年初计划窗口，以及先赴L2等待尚未确定目标的架构。
-
-[^iawn]: IAWN原始公告给出练习日期与彗星质心测量问题，并明确3I/ATLAS不构成威胁。
+1. Seligman, D. Z. et al. (2025). Discovery and Preliminary Characterization of a Third Interstellar Object: 3I/ATLAS. _The Astrophysical Journal Letters_, 989, L36。轨道拟合和彗发图像。[期刊全文](https://orbi.uliege.be/bitstream/2268/335360/1/Seligman_2025_ApJL_989_L36.pdf)
+2. Meech, K. J. et al. (2017). A brief visit from a red and extremely elongated interstellar asteroid. _Nature_, 552, 378–381。奥陌陌光变及形状推断。[期刊论文](https://doi.org/10.1038/nature25020)
+3. Micheli, M. et al. (2018). Non-gravitational acceleration in the trajectory of 1I/2017 U1 (‘Oumuamua). _Nature_, 559, 223–226。非引力加速度与测位数据。[期刊论文](https://doi.org/10.1038/s41586-018-0254-4)
+4. Bodewits, D. et al. (2020). The carbon monoxide-rich interstellar comet 2I/Borisov. _Nature Astronomy_, 4, 867–871。鲍里索夫紫外气体观测。[期刊论文](https://doi.org/10.1038/s41550-020-1095-2) · [公开全文](https://arxiv.org/abs/2004.08972)
+5. NASA。[3I/ATLAS 官方资料](https://science.nasa.gov/solar-system/comets/3i-atlas/3i-atlas-facts-and-faqs/)。
+6. Bergner, J. B., & Seligman, D. Z. (2023). Acceleration of 1I/‘Oumuamua from radiolytically produced H₂ in H₂O ice. _Nature_, 615, 610–613。水冰辐解产氢与释气机制模型。[公开全文](https://arxiv.org/abs/2303.13698)
+7. Hui, M.-T. et al. (2026). Nucleus and Postperihelion Activity of Interstellar Object 3I/ATLAS Observed by the Hubble Space Telescope. _The Astrophysical Journal Letters_, 999, L37。核亮度估计及反照率假设。[期刊论文](https://doi.org/10.3847/2041-8213/ae471c) · [公开全文](https://arxiv.org/abs/2601.21569)
+8. Cordiner, M. A. et al. (2025). JWST Detection of a Carbon Dioxide Dominated Gas Coma Surrounding Interstellar Object 3I/ATLAS. _The Astrophysical Journal Letters_, 991, L43。入境光谱与气体比例。[正式全文存档](https://ntrs.nasa.gov/api/citations/20250009140/downloads/JWSTISO1.pdf)
+9. Cordiner, M. A. et al. (2026). Isotopic evidence for a cold and distant origin of 3I/ATLAS. _Nature_, 655, 870–874。韦布同位素谱、近远日心距气体比较与银河化学模型。[期刊论文](https://doi.org/10.1038/s41586-026-10771-6) · [公开全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13391348/)
+10. Salazar Manzano, L. E. et al. (2026). Water D/H in 3I/ATLAS as a probe of formation conditions in another planetary system. _Nature Astronomy_, 10, 988–1000。两种水产出估计下的氘氢比下限，见图 3。[期刊论文](https://www.nature.com/articles/s41550-026-02850-5)
+11. Hoover, D. J., Seligman, D. Z., & Payne, M. J. (2022). The Population of Interstellar Objects Detectable with the LSST and Accessible for In Situ Rendezvous with Various Mission Designs. _The Planetary Science Journal_, 3, 71。巡天探测效率与模型预测。[期刊论文](https://doi.org/10.3847/psj/ac58fe) · [公开全文](https://arxiv.org/abs/2109.10406)
+12. Vera C. Rubin Observatory。[十年巡天观测进度](https://survey-strategy.lsst.io/progress/index.html)。

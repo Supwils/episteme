@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { createFrontier, FRONTIER_DOMAIN_CONFIG, type FrontierDomain } from "@/lib/frontier";
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
 import { getDomainConfig, getSectionConfig } from "@/lib/new-domains";
+import { getDomainIdentity } from "@/lib/domain-identity";
 import { articleOgImagePath, buildArticleMetadata } from "@/lib/article-metadata";
 
 /**
@@ -41,11 +42,11 @@ export function engineArticleMetadata(domain: string, section: string, slug: str
   const article = createKnowledgeSection(domain, section).getBySlug(slug);
   if (!article) return {};
   const sc = getSectionConfig(domain, section);
-  const dc = getDomainConfig(domain);
+  const domainLabel = getDomainConfig(domain)?.label ?? getDomainIdentity(domain)?.title;
   return buildArticleMetadata({
     path: `/${domain}/${section}/${slug}`,
     title: article.title,
-    titleTrail: [sc?.label, dc?.label].filter((label): label is string => Boolean(label)),
+    titleTrail: [sc?.label, domainLabel].filter((label): label is string => Boolean(label)),
     description: article.excerpt,
     domain,
   });

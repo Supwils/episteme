@@ -164,6 +164,11 @@
     "e": "1891 年 11 月，石炭酸烟丸公司登报承诺：按说明每日三次、连续两周后仍染流感者获一百英镑，并称已存一千英镑。卡里尔照做仍病，公司拒付；上诉法院于 1892 年 12 月 7 日判她胜诉。",
     "d": "law"
   },
+  "/law/judgment-analyses/claude-reyes-2006-state-held-records": {
+    "t": "克洛德·雷耶斯案里，为什么只答复部分资料仍可能侵犯权利？",
+    "e": "美洲人权法院2006年依据《美洲人权公约》第13条，审查智利机关未交出部分投资资料且未说明理由的情形。",
+    "d": "law"
+  },
   "/law/judgment-analyses/donoghue-v-stevenson-duty-of-care": {
     "t": "Donoghue v Stevenson：一只瓶子与三层判断",
     "e": "区分诉状假定、注意义务与最终责任，并通过瓶子、分销和损害的虚构变体，理解普通法如何以类比发展规则。",
@@ -174,9 +179,34 @@
     "e": "1968 年 5 月 27 日，美国联邦最高法院在格林案中一致认定：新肯特县的自由选择计划没有完成布朗第二案所要求的、向单一学制的过渡。三年里没有一个白人儿童选择黑人学校，1967 年仍有百分之八十五的黑人儿童留在原校。",
     "d": "law"
   },
+  "/law/judgment-analyses/grootboom-2000-emergency-housing": {
+    "t": "格鲁特布姆案为什么要求住房计划照顾眼下无处可去的人？",
+    "e": "南非宪法法院2000年审查住房计划，认为长期建设还应回应无地、无屋或处境危急的人。判决要求合理编制及执行计划，救济范围由主文确定。",
+    "d": "law"
+  },
   "/law/judgment-analyses/handyside-v-uk-expression-margin": {
     "t": "Handyside v. United Kingdom 判决剖析",
     "e": "1976 年欧洲人权法院写下表达自由法上被引用最多的句子之一：它也适用于冒犯、震惊或扰乱国家或任何人群的观念。可申请人输了官司，书依然被没收，规范语言与个案结果朝相反方向运动。",
+    "d": "law"
+  },
+  "/law/judgment-analyses/infopaq-2009-eleven-word-extracts": {
+    "t": "Infopaq案里，十一词的摘录为什么没有被一概排除在著作权之外？",
+    "e": "欧洲法院2009年审理丹麦报刊监测的复制流程。十一词是否体现原创表达，与打印输出是否属于短暂复制，适用不同标准。",
+    "d": "law"
+  },
+  "/law/judgment-analyses/jandheur-1930-custody-of-things": {
+    "t": "让德尔案里，受害者为什么不必先证明司机开得有错？",
+    "e": "法国最高司法法院1930年解释旧民法典第1384条，车辆即使由人驾驶、未查出机械缺陷，也可进入物的管领责任。",
+    "d": "law"
+  },
+  "/law/judgment-analyses/japan-2008-nationality-and-parentage": {
+    "t": "日本2008年国籍案里，父亲认领以后为什么还要讨论父母结婚？",
+    "e": "日本最高裁判所2008年比较两组都获日本籍父亲出生后认领的子女，裁定以父母后来结婚区别取得国籍的机会违反平等条款。",
+    "d": "law"
+  },
+  "/law/judgment-analyses/jordan-2016-criminal-trial-delay": {
+    "t": "加拿大乔丹案为什么给刑事审理设了两条时间线？",
+    "e": "加拿大最高法院2016年在乔丹案中具体化合理审理期限。18个月与30个月是举证责任发生变化的界线，日历上经过的月份还要看延误归因。",
     "d": "law"
   },
   "/law/judgment-analyses/katz-v-united-states-1967": {
@@ -187,6 +217,11 @@
   "/law/judgment-analyses/korematsu-v-united-states-1944": {
     "t": "是松诉美国：一项排除令，而不是营地日常",
     "e": "1944 年多数意见只维持一项排除令下的有罪判决，并写明自己不审理此后的拘禁。2018 年的谴责没有改写 323 U.S. 214 的主文。",
+    "d": "law"
+  },
+  "/law/judgment-analyses/lebach-broadcast-timing-1973": {
+    "t": "莱巴赫案里，一部据实拍摄的节目为什么要暂缓播出？",
+    "e": "西德联邦宪法法院在1973年把节目播出的时间和辨认当事人的方式纳入审查。真实的旧事，在有人即将获释时可能产生新的影响。",
     "d": "law"
   },
   "/law/judgment-analyses/loper-bright-chevron-deference-overruled": {
@@ -234,6 +269,21 @@
     "e": "从关税争议与初步裁决机制解释直接效力，补清税负基准、重新归类和国内法院分工，并与直接适用及优先原则分别理解。",
     "d": "law"
   },
+  "/law/judgment-analyses/vishaka-1997-workplace-complaints": {
+    "t": "维沙卡案为什么要求职场投诉委员会纳入外部成员？",
+    "e": "印度最高法院1997年把职场性骚扰同平等和工作权联系起来，并在专门立法出台前要求建立有女性和外部成员参与的申诉机制。",
+    "d": "law"
+  },
+  "/law/judgment-analyses/waltons-v-maher-unexchanged-lease": {
+    "t": "沃尔顿案中，租约还没交换，拆楼的一方为什么得到保护？",
+    "e": "澳大利亚高等法院1988年审理了一桩未正式交换的租约。对方知道业主依约拆楼、继续施工，却迟迟没有说明顾虑。",
+    "d": "law"
+  },
+  "/law/judgment-analyses/wto-shrimp-1998-environmental-exception": {
+    "t": "世贸组织海龟案里，保护目标成立以后为什么还要审查进口办法？",
+    "e": "1998年上诉机构认可海龟可属可耗竭自然资源，再审查进口限制怎样对不同国家实施。保护目标与措施适用方式各有法律要求。",
+    "d": "law"
+  },
   "/law/judgment-analyses/youngstown-sheet-tube-v-sawyer-1952": {
     "t": "杨斯敦钢板公司诉索耶：无国会授权则不得接管钢厂",
     "e": "1952年杨斯敦钢板公司诉索耶案否定了总统在朝鲜战争期间接管钢厂。杰克逊的协同意见把总统权力分成国会授权、沉默与明确相反三区。无授权则不得接管。",
@@ -272,6 +322,106 @@
   "/law/legal-traditions/stare-decisis": {
     "t": "遵循先例的垂直约束、水平约束与区分",
     "e": "从法院层级、决定理由与案件差异理解先例：谁必须服从旧例，谁有权改变规则，以及区分为何需要与理由相关的事实差异。",
+    "d": "law"
+  },
+  "/law/practice/audit-a-change-of-data-purpose": {
+    "t": "报名时交的邮箱，可以再用来做什么",
+    "e": "以欧盟 GDPR 指定条款审读虚构报名数据的用途、依据、保留及删除请求，分别记录旧用途和后来想做的事。",
+    "d": "law"
+  },
+  "/law/practice/audit-a-privilege-clawback-record": {
+    "t": "案卷里误发了一封邮件，怎样区分保护、放弃和取回程序",
+    "e": "根据美国联邦规则复核律师保密特权与诉讼准备材料保护，整理误披露后的时间线与法院命令。",
+    "d": "law"
+  },
+  "/law/practice/build-a-statute-applicability-timeline": {
+    "t": "新法生效后才开庭，怎样判断哪一版适用",
+    "e": "为一份自拟过渡条款绘制公布、生效、行为、起诉与裁判时间线，分别查实体责任和程序规则。",
+    "d": "law"
+  },
+  "/law/practice/calculate-cover-damages-with-a-proof-ledger": {
+    "t": "买到了替代货，怎样列出能证明的损失",
+    "e": "对虚构货物买卖按纽约州 UCC 替代购买条文区分价差、附带费用、节省和其他损失，并核对每笔凭据。",
+    "d": "law"
+  },
+  "/law/practice/compare-claim-and-issue-preclusion": {
+    "t": "前案已经判完，怎样判断新案是重复请求还是沿用旧争点",
+    "e": "用两份联邦民事商标案卷和时间线，区分整个请求被排除与个别已决争点不再重审。",
+    "d": "law"
+  },
+  "/law/practice/compare-negligence-thresholds-before-calculating": {
+    "t": "原告有六成过失，怎样读减额规则与赔偿门槛",
+    "e": "用同一件虚构财产损害对照纽约州和宾夕法尼亚州的指定条文，先查可否获赔，再核算比例。",
+    "d": "law"
+  },
+  "/law/practice/compare-procedural-safeguards-under-mathews": {
+    "t": "行政机关停发既有给付前，怎样比较两种申辩程序",
+    "e": "在给付权益已确定的模拟案中，用 Mathews 三项因素核查错误风险、追加程序和行政负担。",
+    "d": "law"
+  },
+  "/law/practice/find-the-common-ground-in-a-split-opinion": {
+    "t": "五位法官同意判决结果，却没有五位同意同一理由",
+    "e": "把模拟分裂意见拆成同意结果、必要理由和覆盖范围，试着找共同规则并标出找不到的情形。",
+    "d": "law"
+  },
+  "/law/practice/limit-what-a-piece-of-evidence-can-prove": {
+    "t": "一封邮件可以证明收到过通知，能证明邮件里说的事吗",
+    "e": "在虚构联邦民事卷宗里为同一邮件标明用途和对象，写出证据限制与仍待证明的事实。",
+    "d": "law"
+  },
+  "/law/practice/map-material-facts-for-summary-judgment": {
+    "t": "一页案卷有很多争议，怎样找出能挡住简易判决的事实",
+    "e": "用要件、记录出处、真实争议和可采形式四列，复核美国联邦民事简易判决的判断路径。",
+    "d": "law"
+  },
+  "/law/practice/match-standing-to-the-relief-requested": {
+    "t": "有过一次损失，为什么还要分别查赔钱和禁令",
+    "e": "在虚构美国联邦卷宗里给赔偿与面向未来的救济分别列损害、被告行为和可救济性，避免把资格判断当成实体判决。",
+    "d": "law"
+  },
+  "/law/practice/reconcile-two-authentic-treaty-texts": {
+    "t": "两种正式语文读来不一样，怎样核对一条条约义务",
+    "e": "对照虚构报告期限的两份作准文本及一份译文，按《维也纳条约法公约》第 31 至 33 条记录差异与解释依据。",
+    "d": "law"
+  },
+  "/law/practice/reconstruct-an-agency-rule-explanation": {
+    "t": "行政机关撤掉一项规则，怎样复核证据能否撑起决定",
+    "e": "给每个行政理由匹配法定因素、案卷证据和可行替代项，复核美国联邦行政法的理由审查。",
+    "d": "law"
+  },
+  "/law/practice/review-segregable-records-under-foia": {
+    "t": "一份政府文件有隐私字段，怎样判断其余部分能否公开",
+    "e": "逐字段复核美国联邦信息自由法下的豁免、可预见损害和合理可分离性。",
+    "d": "law"
+  },
+  "/law/practice/separate-a-contract-condition-from-a-promise": {
+    "t": "少一张证明就不用交付吗？先查合同把它写成了什么",
+    "e": "用两份自拟仓储协议区分义务发生的条件、当事人的承诺与阻碍条件成就，逐项标出证据和后果。",
+    "d": "law"
+  },
+  "/law/practice/separate-award-recognition-from-a-new-hearing": {
+    "t": "拿到一份外国仲裁裁决，法院会重新审原纠纷吗",
+    "e": "用虚构仲裁文件区分文件要求、拒绝事由和撤销待决，练习按《纽约公约》核对承认与执行的范围。",
+    "d": "law"
+  },
+  "/law/practice/separate-preservation-from-harmless-error": {
+    "t": "证据裁定可能有错，怎样分别检查异议和结果影响",
+    "e": "用模拟联邦民事审判记录，区分及时提出异议、错误本身和影响实质权利三项上诉判断。",
+    "d": "law"
+  },
+  "/law/practice/test-a-liquidated-damages-clause": {
+    "t": "合同写了固定赔偿额，怎样检查它有没有合理估算损失",
+    "e": "从纽约州货物买卖的赔偿预定条款抽取触发条件、预计损失和证明困难，比较两种条款设计。",
+    "d": "law"
+  },
+  "/law/practice/test-final-rule-notice-against-proposal": {
+    "t": "最终监管规则改了，怎样核对公众原先有没有机会评论",
+    "e": "逐项对读拟议规则、公开问题、评论和最终条文，辨认可预见修改与新的义务范围。",
+    "d": "law"
+  },
+  "/law/practice/trace-choice-of-law-after-federal-transfer": {
+    "t": "案件搬到另一州的联邦法院，怎样追踪适用哪套选法规则",
+    "e": "根据移送的法源、移送前的管辖依据和法院选择条款，画出美国联邦多元管辖案件的选法路径。",
     "d": "law"
   },
   "/law/private-law/bankruptcy-and-insolvency": {

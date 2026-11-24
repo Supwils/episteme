@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { GRAPH_DESCRIPTIONS_URL } from "@/subjects/knowledge-graph/lib/graph-wire";
 
 async function openGraphFilters(page: Page) {
   const pathSelect = page.getByLabel("规范知识路径");
@@ -15,6 +16,38 @@ async function readNodeCount(canvas: ReturnType<Page["getByRole"]>): Promise<num
   if (!count) throw new Error(`Cannot read graph node count from: ${label}`);
   return Number(count);
 }
+
+test("draws before descriptions and updates an active description search", async ({
+  page,
+  isMobile,
+}) => {
+  const phrase = "用反例检验概念和价值判断";
+  const result = page.getByRole("option", { name: /从问题、理由与反例开始/ });
+  const descriptions = Promise.withResolvers<void>();
+  await page.route(GRAPH_DESCRIPTIONS_URL, async (route) => {
+    await descriptions.promise;
+    await route.continue();
+  });
+
+  try {
+    await page.goto("/knowledge-graph");
+    const graph = page.getByRole("application", { name: "知识图谱可视化区域" });
+    await expect(graph.getByRole("img", { name: /知识图谱，包含/ })).toBeVisible();
+    await expect(graph.getByText("正在计算力导向布局…")).toHaveCount(0);
+    if (isMobile) await page.getByRole("button", { name: "筛选", exact: true }).click();
+    const search = page.getByRole("combobox", { name: "搜索知识图谱节点" });
+    await search.fill(phrase);
+    await expect(search).toHaveAttribute("aria-expanded", "false");
+    await expect(result).toHaveCount(0);
+  } finally {
+    descriptions.resolve();
+  }
+
+  await expect(result).toBeVisible();
+  await result.click();
+  await expect(page.getByRole("heading", { name: "从问题、理由与反例开始" })).toBeVisible();
+  await expect(page.getByText(phrase, { exact: false })).toBeVisible();
+});
 
 test("opens and filters the graph by cognitive level", async ({ page }) => {
   await page.goto("/knowledge-graph?level=5&source=continuum");

@@ -114,6 +114,11 @@
     "e": "污名是属性、刻板期待与权力相连的社会关系。通过照护空档的招聘案例，区分信息处境、互动贬损、制度排除和预期歧视，并说明不同证据各能支持什么判断。",
     "d": "sociology"
   },
+  "/sociology/concepts/wikipedia-teahouse-first-reply": {
+    "t": "第一次编辑之后，维基百科怎样留住新人",
+    "e": "把英语维基百科的撤回日志与茶馆邀请研究放在一起，理解开放社区怎样在维护条目的同时接纳新人。",
+    "d": "sociology"
+  },
   "/sociology/frontier/ageing-societies": {
     "t": "人口老龄化的社会基础设施",
     "e": "老龄化正被从人口统计问题改写为社会基础设施问题：照护、住房、养老金与社区如何分配；联合国 2023 年报告与“健康老龄化十年”是政策背景。",
@@ -179,6 +184,16 @@
     "e": "家庭既是亲密关系也是制度，分配财产、身份、照护责任与代际机会；所谓传统家庭往往是特定阶段与阶层的理想类型，家庭问题有结构根源。",
     "d": "sociology"
   },
+  "/sociology/institutions/family-options-housing-subsidy-stability": {
+    "t": "一张长期住房补贴怎样改变全家的日程",
+    "e": "从美国住房部门对入住紧急庇护所家庭的比较出发，看持续租金资助如何影响住所、上学与家庭开支。",
+    "d": "sociology"
+  },
+  "/sociology/institutions/free-school-meals-without-individual-application": {
+    "t": "一所学校人人都能领午餐，会改变哪道门槛",
+    "e": "从美国学校餐的社区资格条款出发，分辨学校如何取得资格、餐厅是否需要核对家庭收入与学生实际用餐。",
+    "d": "sociology"
+  },
   "/sociology/institutions/media-and-public-sphere": {
     "t": "媒介与公共领域",
     "e": "媒介决定什么被看见、谁能发声；哈贝马斯的公共领域提供了理性讨论的理想型，后来的研究补上了它的排斥性、议程设置与平台化公共生活。",
@@ -189,6 +204,11 @@
     "e": "2020 年全球国际移民约 2.81 亿，仅占世界人口 3.6%，而中国农民工 2023 年达 2.98 亿；迁移嵌在战争、土地、劳动与政策结构之中，常是跨国多地的。",
     "d": "sociology"
   },
+  "/sociology/institutions/mumbai-dabbawala-lunch-by-rail": {
+    "t": "孟买午餐盒怎样赶在午饭前到桌上",
+    "e": "从孟买送餐员的田野记录出发，看家庭厨房、通勤铁路和互相交班怎样支撑一顿到点的午饭。",
+    "d": "sociology"
+  },
   "/sociology/institutions/profession-is-a-closure": {
     "t": "专业职业与社会封闭",
     "e": "从公共建筑漏水的任务分工出发，解释专业管辖权、社会封闭与职业内部层级；比较准入门槛的能力保障、机会分配和服务可及性，并说明怎样研究实际效果。",
@@ -197,6 +217,26 @@
   "/sociology/institutions/religion-and-secularization": {
     "t": "宗教与世俗化",
     "e": "宗教社会学不判定信仰真假，而研究宗教如何组织共同体与合法化权力；现代最稳定的变化是制度分化，而不是信仰消失。",
+    "d": "sociology"
+  },
+  "/sociology/institutions/seattle-schedule-notice-and-time": {
+    "t": "提前知道下周排班，对劳动者意味着什么",
+    "e": "用西雅图2017年排班规定及后续研究，分辨工作多久、提前多久知道与临时改动怎样分别影响生活。",
+    "d": "sociology"
+  },
+  "/sociology/institutions/sf-library-fines-and-frozen-cards": {
+    "t": "旧金山图书馆取消逾期罚款后，哪些借书证重新可用",
+    "e": "从旧金山图书馆制度改革出发，理解逾期、藏品丢失和因欠款失去借阅资格各有什么证据。",
+    "d": "sociology"
+  },
+  "/sociology/institutions/singapore-hdb-a-flat-and-a-quota": {
+    "t": "新加坡组屋的同一间房，为什么并非对所有买家开放",
+    "e": "从新加坡公共组屋的族群比例政策及转售研究出发，理解邻里构成如何改变一套房的可交易范围。",
+    "d": "sociology"
+  },
+  "/sociology/institutions/sweden-daddy-month-what-fathers-took": {
+    "t": "瑞典留给父亲的一个月，改变了哪些照护时间",
+    "e": "对读瑞典1995年育儿假改革与行政数据，分辨父亲休假增多和此后家庭日常分工怎样接受测量。",
     "d": "sociology"
   },
   "/sociology/institutions/urbanization": {
@@ -259,6 +299,16 @@
     "e": "深度访谈是有研究问题、设计、追问策略与伦理边界的资料生产方法；库瓦勒与布林克曼用矿工与旅行者两个隐喻区分两种访谈知识观。",
     "d": "sociology"
   },
+  "/sociology/methods/marienthal-when-the-work-clock-stopped": {
+    "t": "纺织厂关了以后，马林塔尔的一天怎样过",
+    "e": "从奥地利马林塔尔的街头计数、时间表和访谈，看工厂关闭后什么仍能为一天定下时刻。",
+    "d": "sociology"
+  },
+  "/sociology/methods/nyc-311-what-a-report-counts": {
+    "t": "纽约的311响了多少次，究竟说明了什么",
+    "e": "从纽约311服务请求数据出发，分辨一处街区的问题、居民报告的机会及记录所能描述的公众参与。",
+    "d": "sociology"
+  },
   "/sociology/methods/pager-criminal-record-audit": {
     "t": "Pager 前科印记审计：案底怎样在入门岗位上被看见",
     "e": "重读350家雇主的现场审计：区分履历信号与真实监禁、组内轮换与种族组间比较，复算绝对和相对差，保留交互及17%对14%差异的不确定性，限定初始回应与外推。",
@@ -282,6 +332,106 @@
   "/sociology/methods/survey-research": {
     "t": "调查研究",
     "e": "调查研究靠可检验的抽样、测量与统计推断把个体回答转为群体知识；有偏的十万人样本可能比严格抽样的一千人更误导，措辞与访谈情境也会制造答案。",
+    "d": "sociology"
+  },
+  "/sociology/practice/audit-a-paired-hiring-correspondence-study": {
+    "t": "两份简历投给同一个岗位，怎样复算回访差异",
+    "e": "用岗位内配对的四格表复算回访率差，检查只有一份得到回复的岗位如何影响证据强度。",
+    "d": "sociology"
+  },
+  "/sociology/practice/check-a-fuzzy-set-comparison": {
+    "t": "给社区条件打成零到一，怎样找出哪些行挑战了结论？",
+    "e": "为条件和结果各设成员程度，手算充分关系的一致性与覆盖，并追查反例与重新定标。",
+    "d": "sociology"
+  },
+  "/sociology/practice/compare-life-course-sequences-with-explicit-costs": {
+    "t": "两个人照护时长相同，怎样比较他们经历的先后",
+    "e": "把个人轨迹编码成状态序列，手算时点差异与最优匹配距离，解释编辑代价如何改变判断。",
+    "d": "sociology"
+  },
+  "/sociology/practice/compare-local-threshold-cascades": {
+    "t": "起初同样有两个人参与，为什么换个位置会改变后来的扩散？",
+    "e": "在同一张联系图上按同步轮次复算局部门槛，比较种子位置、桥接关系和可见行为。",
+    "d": "sociology"
+  },
+  "/sociology/practice/compare-occupational-class-with-income-rank": {
+    "t": "同样的收入能对应不同的工作位置，怎样把两套分类做进一张表",
+    "e": "把岗位的就业关系与个人劳动收入分别编码，用小样本排序和变动案例检验两类指标。",
+    "d": "sociology"
+  },
+  "/sociology/practice/compare-partner-homogamy-with-a-marginal-baseline": {
+    "t": "同学历伴侣的比例没变，怎样检验配对结构是否已经改变",
+    "e": "比较两期伴侣教育交叉表的同类配对、边际独立预期和优势比，辨认样本定义的影响。",
+    "d": "sociology"
+  },
+  "/sociology/practice/compare-program-rates-with-reclassified-cases": {
+    "t": "按时报结率变好了，怎样查是工作进步还是案件换了类别？",
+    "e": "按原始进入队列追踪普通、转介和未结事项，重算同期限完成率并定位指标影响的行为。",
+    "d": "sociology"
+  },
+  "/sociology/practice/count-overlapping-care-time": {
+    "t": "做饭时也在照护，这半小时该记在哪一栏",
+    "e": "将两小时虚构时间日记整理为主要活动和同时照护两层，复算时间占比、发生率和谁可以离开的限制。",
+    "d": "sociology"
+  },
+  "/sociology/practice/enumerate-a-constrained-contact-network": {
+    "t": "谁原本就能收到消息？用受限重连复核同组联系",
+    "e": "固定每个人的发送和接收次数，枚举可行的有向联系图，算出禁止自发自收和渠道限制如何改变机会基线。",
+    "d": "sociology"
+  },
+  "/sociology/practice/measure-segregation-at-two-scales": {
+    "t": "全区人数各占一半，为什么仍可能分开居住",
+    "e": "用四个自拟街块重算差异指数与潜在接触，并比较两种划区方式保留或掩盖了什么。",
+    "d": "sociology"
+  },
+  "/sociology/practice/project-a-membership-network-without-inventing-friendships": {
+    "t": "一起签到就算熟人吗？从活动名单画网络时先说明边的含义",
+    "e": "从一份自拟人与活动的两类名单出发，比较共同出现、共同任务和规模加权后的关系图。",
+    "d": "sociology"
+  },
+  "/sociology/practice/read-a-mobility-table-two-ways": {
+    "t": "更多人向上流动，出身的差别也变小了吗",
+    "e": "对两张自拟亲代与子代职业表分别算绝对流动和相对机会，核对岗位扩张为何能改变前者。",
+    "d": "sociology"
+  },
+  "/sociology/practice/read-age-period-and-cohort-separately": {
+    "t": "年轻人和年长者做法不同，怎样分清年龄、时代和出生队列",
+    "e": "给两期自拟调查标出年龄与出生年，构造两套同样贴合数据的解释，写清可识别的结论及待查条件。",
+    "d": "sociology"
+  },
+  "/sociology/practice/revise-an-interview-claim-with-negative-cases": {
+    "t": "五段访谈里有两段说不通，怎样用它们改写解释",
+    "e": "对照自拟志愿者访谈中的离开与留下，保留反例并提出可区分排班、替代支持和其他原因的追问。",
+    "d": "sociology"
+  },
+  "/sociology/practice/reweight-a-survey-with-nonresponse-by-stratum": {
+    "t": "有些人没答问卷，怎样按已知人口结构重算比例",
+    "e": "用社区名册和两层回收表复算后分层估计、缺失范围与零回答层的限制。",
+    "d": "sociology"
+  },
+  "/sociology/practice/separate-feed-inventory-from-exposure": {
+    "t": "首页刷到的大多数，怎样核对它是从哪一层变多的",
+    "e": "将自拟平台的投稿、可选内容、展示和点击逐层算清，比较同一候选池里两种排序的结果。",
+    "d": "sociology"
+  },
+  "/sociology/practice/trace-an-institutional-handoff": {
+    "t": "“材料已经交了”之后，怎样查它卡在谁的工作里",
+    "e": "从一条自拟社区设施申请出发，画出交接物、权限和等待时钟，定位申请人重复返工是在哪一步产生的。",
+    "d": "sociology"
+  },
+  "/sociology/practice/trace-an-organization-rule-adoption": {
+    "t": "两家机构换上同一种表，怎样查是照着抄还是都受同一规则影响",
+    "e": "将虚构机构的通知、草稿和交流记录按日期排好，用有区分力的证据比较外部要求、模仿和专业惯例。",
+    "d": "sociology"
+  },
+  "/sociology/practice/trace-how-a-label-changes-an-encounter": {
+    "t": "看见一个标签以后，怎样查它有没有改变别人获得的机会",
+    "e": "用虚构的服务记录追踪标签何时可见、怎样被解释及哪里改变了安排，写出区分制度与个人判断的证据表。",
+    "d": "sociology"
+  },
+  "/sociology/practice/value-unpaid-care-under-two-wage-bases": {
+    "t": "同样三小时无偿照护，为什么换一种估价办法就会变？",
+    "e": "将已去重的照护时数分别按通用替代价、分任务替代价和可观察的机会成本计算，核对各自适用范围。",
     "d": "sociology"
   },
   "/sociology/thinkers/anthony-giddens": {

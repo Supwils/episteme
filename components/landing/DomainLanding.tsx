@@ -10,7 +10,8 @@ import { isSealDomain } from "@/lib/design/seals";
 import { domainSpine } from "@/lib/domain-spine";
 import { domainCluster } from "@/lib/knowledge-geometry";
 import { createFrontier } from "@/lib/frontier";
-import { formatCollection, getDomainStats } from "@/lib/site-stats";
+import { PRACTICE_SECTION } from "@/lib/new-domains";
+import { domainCollectionCount, formatCollection, getDomainStats } from "@/lib/site-stats";
 import { DomainBridges } from "./DomainBridges";
 import { LandingDigest, type DigestItem } from "./LandingDigest";
 import { MiniAstrolabe } from "./MiniAstrolabe";
@@ -60,6 +61,7 @@ export function DomainLanding({
   const spine = domainSpine(domain);
   const frontierArticles = createFrontier(domain).getAllArticles();
   const domainStats = getDomainStats(domain);
+  const practiceCount = domainCollectionCount(domain, PRACTICE_SECTION.label);
   const heroStats =
     stats ??
     [
@@ -115,7 +117,17 @@ export function DomainLanding({
       </header>
 
       {spine ? <SpineAscent steps={spine.steps} /> : null}
-      <SectionIndex sections={sections} />
+      <SectionIndex
+        sections={[
+          ...sections,
+          {
+            href: `/${domain}/${PRACTICE_SECTION.key}`,
+            label: PRACTICE_SECTION.label,
+            description: PRACTICE_SECTION.description,
+            count: practiceCount,
+          },
+        ]}
+      />
       {children}
       <LandingDigest domain={domain} recent={recent} frontier={frontierDigest} />
       <DomainBridges bridges={domainStats.bridges} />

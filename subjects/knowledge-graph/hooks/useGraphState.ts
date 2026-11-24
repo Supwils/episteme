@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useMemo, useCallback } from "react";
+import { useState, useRef, useEffect, useMemo, useCallback, useContext } from "react";
 import type { GraphNode, GraphEdge } from "../data/types";
 import type { GraphRenderer, HighlightState, RenderConfig } from "@/lib/graph-engine";
 import type { ForceLayout } from "@/lib/graph-engine";
@@ -22,6 +22,7 @@ import {
   computeEdgeCounts,
 } from "../lib/constants";
 import { buildPrimaryPrerequisitePath } from "../data/cognitive-metadata";
+import { GraphDescriptionsContext } from "../lib/graph-descriptions-context";
 
 /** Relationship label for `${source}|${target}` (either direction). */
 export type EdgeLabelLookup = { get(key: string): string | undefined };
@@ -82,6 +83,7 @@ export function useGraphState(
   const [pathStartId, setPathStartId] = useState<string | null>(null);
   const [pathEndId, setPathEndId] = useState<string | null>(null);
   const [pathResult, setPathResult] = useState<string[] | null>(null);
+  const descriptions = useContext(GraphDescriptionsContext);
 
   const renderConfig = useMemo<RenderConfig>(
     () => ({
@@ -114,8 +116,8 @@ export function useGraphState(
   // the highlight id set — previously the same 960-node scan ran twice.
   const searchRaw = useMemo(() => {
     if (!searchQuery.trim()) return [];
-    return searchNodes(searchQuery, nodes, { maxResults: 30 });
-  }, [nodes, searchQuery]);
+    return searchNodes(searchQuery, nodes, { maxResults: 30, descriptions });
+  }, [nodes, searchQuery, descriptions]);
 
   const searchResults = useMemo<GroupedSearchResult[]>(() => {
     const grouped = new Map<string, GroupedSearchResult>();

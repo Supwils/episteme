@@ -1,4 +1,4 @@
-import type { DomainId } from "./domain-identity";
+import { getDomainIdentity, type DomainId } from "./domain-identity";
 
 /**
  * Configuration for domains driven by the generic knowledge-domain engine
@@ -17,6 +17,14 @@ export interface DomainSectionConfig {
   /** One-line description for nav/home card. */
   description: string;
 }
+
+export const PRACTICE_SECTION = {
+  key: "practice",
+  label: "方法与练习",
+  accent: "var(--color-accent-gold)",
+  icon: "✎",
+  description: "从一个具体问题开始，跟着案例练一遍，再换一组材料检验自己的判断。",
+} satisfies DomainSectionConfig;
 
 export interface DomainTool {
   /** Full route — tools are interactive pages, not content sections. */
@@ -1153,7 +1161,6 @@ export function getDomainConfig(domain: string): DomainConfig | null {
 }
 
 export function getSectionConfig(domain: string, section: string): DomainSectionConfig | null {
-  const config = KNOWLEDGE_DOMAINS[domain] ?? EXTENSION_DOMAINS[domain];
-  if (!config) return null;
-  return config.sections.find((s) => s.key === section) ?? null;
+  if (section === PRACTICE_SECTION.key && getDomainIdentity(domain)) return PRACTICE_SECTION;
+  return getDomainConfig(domain)?.sections.find((s) => s.key === section) ?? null;
 }

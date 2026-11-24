@@ -1,5 +1,10 @@
 import { contentPolicy } from "./inventory.ts";
-import { CommonArticleSchema, DOMAIN_SCHEMAS, FrontierSchema } from "./schemas.ts";
+import {
+  CommonArticleSchema,
+  DOMAIN_SCHEMAS,
+  FrontierSchema,
+  PracticeArticleSchema,
+} from "./schemas.ts";
 import { MIN_CJK_CHARS, MIN_LINES, depthIssue } from "./depth.ts";
 import type { AuditArticle, Issue } from "./types.ts";
 
@@ -10,7 +15,12 @@ const BIBLIOGRAPHY =
 function metadataIssues(article: AuditArticle): Issue[] {
   const policy = contentPolicy(article);
   if (policy === "legacy") return [];
-  const schema = policy === "frontier" ? FrontierSchema : CommonArticleSchema;
+  const schema =
+    article.section === "practice"
+      ? PracticeArticleSchema
+      : policy === "frontier"
+        ? FrontierSchema
+        : CommonArticleSchema;
   const specialized =
     policy === "structured" ? DOMAIN_SCHEMAS[article.domain]?.[article.section] : undefined;
   const messages = new Set<string>();

@@ -44,6 +44,12 @@ export const PHENOMENA_DATA = [
     category: "精神分析",
   },
   {
+    slug: "cup-color-and-beverage-taste",
+    title: "换一个杯子，为什么同一口饮料可能尝着不同",
+    subtitle: "Why the Same Drink Can Taste Different in Another Cup",
+    category: "认知",
+  },
+  {
     slug: "defense-mechanisms",
     title: "防御机制",
     subtitle: "Defense Mechanisms",
@@ -104,10 +110,22 @@ export const PHENOMENA_DATA = [
     category: "精神分析",
   },
   {
+    slug: "infants-perceive-an-edge-in-motion",
+    title: "婴儿看见边缘以后，还要学会判断身体能到哪里",
+    subtitle: "Infants Who See an Edge Still Have to Learn How Far They Can Go",
+    category: "认知",
+  },
+  {
     slug: "learned-helplessness-phenomenon",
     title: "习得性无助（现象）",
     subtitle: "Learned Helplessness",
     category: "认知",
+  },
+  {
+    slug: "liking-gap-after-first-conversation",
+    title: "聊完天以后，为什么容易低估对方喜欢这次交谈的程度",
+    subtitle: "Why People Tend to Underestimate How Much a New Conversation Partner Liked Them",
+    category: "社会",
   },
   { slug: "memory-systems", title: "记忆系统", subtitle: "Memory Systems", category: "认知" },
   {
@@ -125,6 +143,12 @@ export const PHENOMENA_DATA = [
     category: "社会心理学",
   },
   { slug: "narcissism", title: "自恋", subtitle: "Narcissism", category: "精神分析" },
+  {
+    slug: "navigation-directions-and-mental-map",
+    title: "跟着导航走到目的地，为什么不一定学会这条路",
+    subtitle: "Why Following Directions Can Get You There Without Teaching the Route",
+    category: "认知",
+  },
   {
     slug: "neuroplasticity",
     title: "神经可塑性",
@@ -161,6 +185,12 @@ export const PHENOMENA_DATA = [
     title: "感觉与知觉的生理基础",
     subtitle: "The Physiology of Sensation and Perception",
     category: "认知神经科学",
+  },
+  {
+    slug: "photographing-and-remembering-the-artwork",
+    title: "拍下博物馆里的东西，为什么自己未必记得更多",
+    subtitle: "Why Photographing a Museum Object May Leave You Remembering Less",
+    category: "认知",
   },
   {
     slug: "piaget-stages",
@@ -201,6 +231,18 @@ export const PHENOMENA_DATA = [
     category: "认知",
   },
   {
+    slug: "remembering-names-and-occupations",
+    title: "刚认识一个人，为什么记得他的工作却想不起名字",
+    subtitle: "Why a New Acquaintance's Job Can Be Easier to Recall Than Their Name",
+    category: "认知",
+  },
+  {
+    slug: "reminders-and-delayed-intentions",
+    title: "为什么出门前想得起来，到了门口却忘了",
+    subtitle: "Why an Intention Can Slip Away Right at the Door",
+    category: "认知",
+  },
+  {
     slug: "repetition-compulsion",
     title: "强迫性重复",
     subtitle: "Repetition Compulsion",
@@ -220,6 +262,18 @@ export const PHENOMENA_DATA = [
     category: "记忆",
   },
   {
+    slug: "shared-rhythm-and-cooperation",
+    title: "一起踩准节拍以后，为什么有时更愿意合作",
+    subtitle: "Why Moving in Time Together Can Sometimes Change Cooperation",
+    category: "社会",
+  },
+  {
+    slug: "smell-and-autobiographical-return",
+    title: "一种气味为什么能让人像回到了从前",
+    subtitle: "Why a Smell Can Make the Past Feel Near Again",
+    category: "认知",
+  },
+  {
     slug: "social-identity",
     title: "社会认同理论",
     subtitle: "Social Identity Theory",
@@ -231,6 +285,12 @@ export const PHENOMENA_DATA = [
     title: "状态依赖记忆",
     subtitle: "State-Dependent Memory",
     category: "现象",
+  },
+  {
+    slug: "summary-perception-crowd-faces",
+    title: "为什么一眼觉得全场在笑，却说不出是谁",
+    subtitle: "Why You Can Sense a Crowd Is Smiling Without Naming Who",
+    category: "认知",
   },
   {
     slug: "sunk-cost-fallacy",

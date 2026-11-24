@@ -119,6 +119,106 @@
     "e": "拓扑保护要先有无争议的马约拉纳零模并能操控它，这一步仍未完成，不是容错计算已经实现。零偏压峰可以由普通束缚态冒充；进入某种拓扑相的宣称，也不等于零模已经编码并完成编织。",
     "d": "universe-physics"
   },
+  "/universe-physics/practice/physics-causal-order-lightcone": {
+    "t": "两件事能交换先后吗，用光的走时检验因果顺序",
+    "e": "先分清发生时刻和收到消息的时刻，再用光锥和洛伦兹变换检验观察者能否改变事件顺序。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-chsh-count-audit": {
+    "t": "从四张计数表复核一次贝尔不等式检验",
+    "e": "用同号和异号计数计算 CHSH 量，检查分母和入样规则，并用局域模型演示事后筛选造成的越界。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-collision-vector-residual": {
+    "t": "碰撞录像少了一段轨迹，怎样用动量找回它的方向",
+    "e": "逐轴核对碰撞前后动量，用缺口重建未见物体的候选速度，再以能量和轨道证据检验。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-cooling-time-constant": {
+    "t": "两杯水冷得一样快，能说明保温能力一样吗",
+    "e": "用超出室温的温差估计冷却时间常数，再用一次已知热容量的变化分开储热和散热。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-dilepton-invariant-mass": {
+    "t": "从两条粒子径迹重建一次衰变的质量",
+    "e": "用 CERN 开放双缪子数据合成能量与动量，在参考系改变前后核对不变质量，再理解为何认出粒子需要一组事件。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-focal-length-two-images": {
+    "t": "不知道透镜中心在哪里，怎样用两个清晰像求焦距",
+    "e": "固定物体和屏幕，寻找两处成像位置，再用位置差复算焦距并检查薄透镜近似。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-grating-order-overlap": {
+    "t": "辨认光栅光谱里重合的一级线和二级线",
+    "e": "用汞的标准谱线校准光栅，再借级次、滤片透射率和对照波段判断一条近红外峰是否含可见光。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-half-life-background-counts": {
+    "t": "计数没有降到一半，怎样从背景里找出半衰期",
+    "e": "先换算同一时长的背景计数，再用等间隔窗口检查指数衰减和低计数的不确定度。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-induction-pulse-flux": {
+    "t": "用感应电压的面积还原磁通变化",
+    "e": "先扣除基线，再按时间积累正负电压，区分磁通差、移动速度和未记录完的脉冲。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-photoelectric-slope-contact": {
+    "t": "把光电曲线的共同斜率和截距偏移分开",
+    "e": "对同一发射面在两种收集条件下的截止电压分别拟合，判断哪些量支持光子能量关系，哪些还需要接触势校准。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-polarization-angle-audit": {
+    "t": "转一圈偏振片，怎样分清光强和偏振",
+    "e": "从四个角度的强度差求线偏振方向与比例，再用暗读数和独立参照排查伪偏振。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-rc-step-response": {
+    "t": "从一条充电曲线读出仪表输入电阻",
+    "e": "同时利用充电平台和到达平台的速度，判断电容参数与测量负载，并用中途撤掉电源后的曲线核对电路拓扑。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-rotation-inertia-friction-fit": {
+    "t": "转盘加速很慢，怎样分清惯量大还是轴上摩擦大",
+    "e": "用多档力矩画角加速度关系，从斜率和截距拆开惯量与阻力，再用松手后的减速验算。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-sequential-spin-analyzers": {
+    "t": "连测三次自旋，怎样判断中途的测量改变了什么",
+    "e": "把理想自旋分析器的出射路径画成概率树，比较保留哪条路、是否读取路径和能否相干合束。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-sound-speed-resonance-spacing": {
+    "t": "用两个响起来的位置测声速",
+    "e": "找出管内相邻驻波，用长度差抵消端口修正，再检查漏掉一个峰会造成什么误差。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-terminal-settling-viscosity": {
+    "t": "小球在液体里匀速下沉，怎样从速度估算黏度",
+    "e": "先从位置记录确认进入终速，再用两种球半径检验斯托克斯模型的适用范围。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-thermal-camera-emissivity": {
+    "t": "热像里两块同温表面为什么一冷一热",
+    "e": "把表面发射和反射背景拆开，用辐射模型反推温度，并为不同发射率的读数给出可复算范围。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-two-rate-aliasing": {
+    "t": "录像里转盘慢了下来，怎样用两种帧率找真实频率",
+    "e": "从等时采样列出会产生相同记录的频率，再用第二种帧率和独立记录排除混叠。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-video-acceleration": {
+    "t": "从五帧录像中量出一个物体的加速度",
+    "e": "先定长度与时间刻度，再从等间隔位置求加速度，用残差检查镜头移动和定位误差。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/practice/physics-voltmeter-loading": {
+    "t": "两块电压表测同一点，为何读数会不同",
+    "e": "把电表内阻纳入简单分压模型，用两种已知负载反推未接电表时的端口电压。",
+    "d": "universe-physics"
+  },
   "/universe-physics/knowledge-base/光学--fraunhofer-1817-dark-lines": {
     "t": "弗劳恩霍夫 1817：574 条暗线是刻度",
     "e": "1817年刊印的玻璃折射与色散论文，把太阳光谱B至H间约574条暗线变成可重复读取的刻度。同篇也比较了金星和恒星的谱带，却尚未把它们译成元素组成。",
@@ -142,6 +242,11 @@
   "/universe-physics/knowledge-base/光学--polarization": {
     "t": "偏振",
     "e": "偏振描述光场横向分量的振幅、相对相位与统计相关性。偏振片、反射和波片用不同机制改变它；旋光方向不等于分子D/L构型，天空B模和量子密钥也都需要带条件地解释。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/knowledge-base/光学--why-a-soap-film-turns-black-before-it-breaks": {
+    "t": "肥皂膜变黑了，怎么知道它还没破？",
+    "e": "从一张仍连着边框的黑色薄膜，看反射光、排液和真正出现孔洞之间的区别。",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/光学--光的色散与彩虹": {
@@ -176,7 +281,7 @@
   },
   "/universe-physics/knowledge-base/凝聚态物理--anderson-localization": {
     "t": "安德森局域化",
-    "e": "无序强到一定程度，电子不再扩散而成为指数衰减的局域态，材料可以因此绝缘，不只是电阻变大。这种绝缘不靠能隙或缺少载流子，费米能附近态密度仍可非零；半经典散射图像到此失效。",
+    "e": "冷原子在随机光场里先扩展，随后形成稳定的指数密度尾部。这一空间读数把无序介质中的波干涉，与普通散射、吸收和有限时间的输运抑制分开。",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/凝聚态物理--bose-einstein-condensate": {
@@ -369,6 +474,11 @@
     "e": "超新星是两类机制不同的爆发共用的历史名字，铁钙和金也不是同一座工厂。核坍缩是核心熄火后的坍缩而非烧得更旺，金的主证据来自中子星并合，核坍缩通道仍未定量结案。",
     "d": "universe-physics"
   },
+  "/universe-physics/knowledge-base/应用物理--why-electronic-paper-keeps-the-last-page": {
+    "t": "关掉电源，电子纸为什么还留着上一页",
+    "e": "以电泳墨水和翻转小球为例，区分刷新图像、保持像素状态和把字照亮所需的能量。",
+    "d": "universe-physics"
+  },
   "/universe-physics/knowledge-base/应用物理--地球物理与地震波": {
     "t": "地球物理与地震波",
     "e": "地幔与地核的结构来自地震波走时、折射和反射的间接重建，不是钻井直接看见的。不能凭单次大震讲故事；短期精确预报时间、地点和震级仍做不到，覆盖不足处也不能靠色标填实。",
@@ -487,6 +597,11 @@
   "/universe-physics/knowledge-base/热力学--statistical-mechanics-boltzmann": {
     "t": "统计力学与玻尔兹曼分布",
     "e": "统计力学在给定模型和系综中建立精确关系，再用适当近似解释真实物质。配分函数、系综等价、量子占据数和非平衡功关系各有前提，不能把模型恒等式写成无条件推导一切热力学。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/knowledge-base/热力学--why-water-can-skate-on-a-hot-surface": {
+    "t": "表面明明更烫，水滴为什么能停留得更久",
+    "e": "从受热水滴底部的蒸气层解释莱顿弗罗斯特现象，以及为什么更热和更快蒸发有时不再同行。",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/热力学--制冷与热泵": {
@@ -674,6 +789,11 @@
     "e": "等离子体的核心是带电粒子与自洽电磁场的集体响应，不能只用高温定义。德拜屏蔽、准中性和磁力线冻结都有适用尺度；工业低温放电、空间重联与聚变研究需要不同模型。",
     "d": "universe-physics"
   },
+  "/universe-physics/knowledge-base/电磁学--why-a-magnet-falls-slowly-through-copper": {
+    "t": "铜管吸不住磁铁，为什么磁铁在里面落得慢",
+    "e": "磁铁下落时不断改变穿过铜管的磁通。感应电流怎样拖慢它，以及少掉的机械能到哪里去了。",
+    "d": "universe-physics"
+  },
   "/universe-physics/knowledge-base/电磁学--young-1801-interference": {
     "t": "杨 1801：干涉定律先写在薄板上，不是两条狭缝",
     "e": "杨在1801年的贝克讲演中用干涉解释薄板颜色，论文1802年刊出；1803年讲演、1804年发表的纸条实验与1807年讲义中的双孔或双缝描述，应分开阅读。关键证据是路径差、条纹及遮住一侧后条纹消失。",
@@ -725,13 +845,13 @@
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/相对论--cassini-2003-shapiro": {
-    "t": "卡西尼 2003：2002 年测到的夏皮罗延迟",
-    "e": "卡西尼2002年太阳合期间的相干无线电链路，用频率变化检验太阳附近的引力传播时延。2003年论文报告γ−1=(2.1±2.3)×10⁻⁵；误差条不能改写成偏差的硬上限。",
+    "t": "卡西尼怎样用无线电测出太阳附近的引力时延？",
+    "e": "卡西尼的无线电信号掠过太阳附近时，额外的往返时延随路径改变。沿原论文两幅图，了解频移如何留下这项效应的证据。",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/相对论--pound-rebka-1959": {
-    "t": "庞德–雷布卡 1959—1960：液压多普勒怎样把 22.5 米写成引力频移",
-    "e": "塔上的无反冲谱线把竖直落差写成两端核共振频率的可计数差值。不对调源与吸收体，化学位移就和高度缠在一起；它检验的是势差下的一阶频移，钉不住完整的场方程。",
+    "t": "庞德–雷布卡实验：怎样量出 22.5 米高度差的引力红移",
+    "e": "哈佛塔楼的 22.5 米高度差只产生约 2.46×10⁻¹⁵ 的一程相对频移。庞德与雷布卡怎样从核共振计数里把它测出来？",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/相对论--克尔转动黑洞": {
@@ -756,7 +876,7 @@
   },
   "/universe-physics/knowledge-base/相对论--广义相对论的实验检验": {
     "t": "广义相对论的实验检验",
-    "e": "广义相对论在已测精度内与实验一致，并不表示检验已经结束或它已是终极理论。三个经典检验分属不同层次，引力红移主要检验等效原理而非完整场方程。",
+    "e": "从水星轨道、楼塔里的频率到双星并合的波形，辨认各套实验真正读出的量、需要扣除的影响，以及在哪些条件下能比较理论。",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/相对论--引力波": {
@@ -791,7 +911,7 @@
   },
   "/universe-physics/knowledge-base/相对论--等效原理": {
     "t": "等效原理",
-    "e": "在足够小的区域内，引力效应与加速参考系的惯性效应在物理上不可区分。这不是一切尺度上都等价，潮汐会揭开差别；局部不可区分也没有把引力彻底解释掉。",
+    "e": "自由落体中的加速度计读零，相邻物体却仍可能因潮汐而分开。等效原理怎样连接局域物理、自由落体和实际实验？",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/相对论--闵可夫斯基时空与四维矢量": {
@@ -830,8 +950,8 @@
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/粒子物理--daya-bay-2012-theta13": {
-    "t": "大亚湾 2012：反应堆反中微子测到的 θ13",
-    "e": "2012年大亚湾用反应堆反中微子测得 sin²2θ13 为0.092，统计误差0.016，系统误差0.005，显著不为零。这一篇没有测定质量顺序，也没有测定CP相位。",
+    "t": "大亚湾 2012：少了 6% 的反中微子怎样测出 θ13",
+    "e": "2012 年大亚湾远厅比无振荡预期少约 6% 的电子反中微子。近远比较怎样把这点差异变成混合角的测量？",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/粒子物理--feynman-diagrams-perturbation": {
@@ -875,8 +995,8 @@
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/粒子物理--super-kamiokande-1998-atmospheric": {
-    "t": "超级神冈 1998：大气中微子的上下不对称",
-    "e": "1998年超级神冈把大气μ子中微子的上下不对称写成振荡证据，从而表明中微子有质量。这一篇没有称出绝对质量，也没有解开太阳中微子缺失。",
+    "t": "超级神冈 1998：为什么穿过地球的 μ 型事例偏少",
+    "e": "1998 年超级神冈发现，穿过地球而来的 μ 型大气中微子事例明显偏少。这个方向差异怎样揭示了中微子振荡？",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/粒子物理--wu-1956-parity": {
@@ -885,8 +1005,8 @@
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/经典物理--cavendish-1798-density": {
-    "t": "卡文迪许 1798：地球密度是水的 5.48 倍",
-    "e": "1798 年《哲学汇刊》第 88 卷里，卡文迪许用米歇尔留下的扭秤，把地球密度收成水的 5.48 倍。两根悬丝给出同一个平均数。这篇没有公布一条独立的引力常数，也没有用后世的单位给出地球质量。",
+    "t": "卡文迪许 1798：一根悬丝怎样量出地球的密度",
+    "e": "1798 年卡文迪许用两颗大铅球扭动一根悬丝，据此估计地球的平均密度。原文写的是水的 5.48 倍，表中 29 个数的平均值约为 5.448。",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/经典物理--chaos-three-body-problem": {
@@ -899,14 +1019,19 @@
     "e": "机翼升力不能用上下表面必须同时到达后缘来解释，对称翼在正攻角下照样产生升力。伯努利关系只在理想、不可压且定常的流线上把速度差记成压差，不是上表面更快的原因。",
     "d": "universe-physics"
   },
+  "/universe-physics/knowledge-base/经典物理--how-a-riderless-bicycle-can-right-itself": {
+    "t": "没有人扶车把，自行车为什么有时能自己回正",
+    "e": "一辆特殊自行车抵消了车轮的净自旋角动量，仍能在受扰后回正。它让平衡与转向的关系变得可见。",
+    "d": "universe-physics"
+  },
   "/universe-physics/knowledge-base/经典物理--lagrangian-hamiltonian-mechanics": {
     "t": "拉格朗日与哈密顿力学",
     "e": "分析力学借助广义坐标、驻定作用量与相空间，揭示对称和守恒的关系。哈密顿量是否等于机械能、是否守恒，需要分别检查坐标选择、拉格朗日量和时间依赖。",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/经典物理--michelson-morley-1887": {
-    "t": "迈克尔逊–莫雷 1887：水银石板干涉仪怎样把预期 0.4 条纹写成近零",
-    "e": "1887年的等臂干涉仪未出现静止以太模型预期的约0.4条纹位移。原论文区分确定小于预期的1/20与可能小于1/40；这约束一组模型假设，不能单独证明以太不存在或相对论成立。",
+    "t": "迈克尔逊–莫雷 1887：干涉仪转向后，条纹移动了多少",
+    "e": "静止以太模型预期干涉仪转过 90° 时移动约 0.4 条纹。1887 年实验怎样从漂移的读数中判断，这种随方位改变的位移要小得多？",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/经典物理--momentum-conservation-collisions": {
@@ -932,6 +1057,31 @@
   "/universe-physics/knowledge-base/经典物理--waves-and-acoustics": {
     "t": "波动与声学",
     "e": "空气中的声音主要以压强和密度的小扰动传播，空气并不以声速从声源流向听者。声压、声强、响度与音调是不同的量；驻波、噪声风险和超声成像也各有边界条件。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/knowledge-base/经典物理--why-a-flat-stone-bounces-off-water": {
+    "t": "石头比水密，为什么还能在湖面跳几次",
+    "e": "打水漂的每次弹起，都发生在石片很短地压过湖面时。水的反作用、石片姿态和自转要一起看。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/knowledge-base/经典物理--why-a-starch-suspension-can-harden-on-impact": {
+    "t": "一盆淀粉水能慢慢流动，为什么突然受力会变硬",
+    "e": "从高速影像、测力和超声看高浓度悬浮液里传播的堵塞，以及为什么迅速变硬和一直黏稠是两种现象。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/knowledge-base/经典物理--why-an-hourglass-runs-at-a-steady-rate": {
+    "t": "沙漏上面越来越空，为什么下面还在匀速落沙",
+    "e": "相比漏水，干沙的排出速率更多由出口附近的颗粒运动决定。料仓测量显示，局部压力变小也可以保持流量。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/knowledge-base/经典物理--why-ice-slides-without-a-visible-layer-of-water": {
+    "t": "冰面上看不见水，冰刀为什么仍然滑得远",
+    "e": "从静止冰面到快速滑动的接触区，解释表层分子、摩擦升温和薄膜为何要分开考察。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/knowledge-base/经典物理--why-noise-cancelling-headphones-hush-the-hum": {
+    "t": "为什么降噪耳机容易压住轰鸣，却常让人听见说话声",
+    "e": "从耳边的安静区域解释主动降噪。持续的低声轰鸣、人声和短促响声，对时机与位置有不同要求。",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/经典物理--万有引力": {

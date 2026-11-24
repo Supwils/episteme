@@ -182,13 +182,15 @@ export function buildValidRoutes(): Set<string> {
     if (!existsSync(root)) continue;
     for (const section of readdirSync(root)) {
       if (!statSync(join(root, section)).isDirectory()) continue;
-      if (section === "knowledge-base" || section === "frontier") continue;
+      if (section === "knowledge-base" || section === "frontier" || section === "practice")
+        continue;
       add(`/${domain}/${section}`, walkRel(join(root, section)));
     }
   }
 
   // Frontier + KB for every domain (KB slug = relative path with "/" → "--").
   for (const domain of DOMAINS) {
+    add(`/${domain}/practice`, dirSlugs(`${domain}/practice`));
     for (const slug of walkRel(join(CONTENT, domain, "frontier"))) {
       valid.add(`/${domain}/frontier/${slug.replace(/\//g, "--")}`);
     }

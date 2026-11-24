@@ -204,6 +204,11 @@
     "e": "同调把各维的洞记成闭链模掉边缘所得的群，上同调用对偶的赋值，并多出一个乘法。同调不同则必不同胚，相同却不保证同胚；洞的个数也装不下挠率。",
     "d": "mathematics"
   },
+  "/mathematics/concepts/how-pascal-divided-an-unfinished-game": {
+    "t": "比赛只打了一半，领先方为什么能分到四分之三",
+    "e": "重算帕斯卡与费马通信中的 48 比 16，解释中断时的比分怎样转换成剩余机会。",
+    "d": "mathematics"
+  },
   "/mathematics/concepts/independent-versus-uncorrelated": {
     "t": "独立不是不相关",
     "e": "独立要求联合概率对所有可测事件分解，不相关只要求协方差为零。二阶矩存在时独立推出不相关；反向一般失败，联合正态是重要的特殊情形。",
@@ -326,7 +331,7 @@
   },
   "/mathematics/concepts/pointwise-versus-uniform": {
     "t": "逐点收敛不是一致收敛",
-    "e": "逐点收敛的早晚可以随点改变，一致收敛要求同一个早晚对所有点同时够用。幂函数列在闭区间上逐点收到断开的极限，上确界偏差等于1且不趋向零。",
+    "e": "同一列幂函数在每个固定点都有极限，却总在靠近端点的地方留下误差。它说明两种收敛的差别，以及交换极限、积分和求导分别需要的条件。",
     "d": "mathematics"
   },
   "/mathematics/concepts/probability": {
@@ -407,6 +412,41 @@
   "/mathematics/concepts/weak-versus-norm-convergence": {
     "t": "弱收敛不是范数收敛",
     "e": "弱收敛要求每个固定的连续线性观测收敛，范数收敛要求整体距离趋零。标准基展示二者的差别；希尔伯特空间中弱收敛加范数趋向极限范数，可以升级为强收敛。",
+    "d": "mathematics"
+  },
+  "/mathematics/concepts/why-a-short-route-bends-on-a-world-map": {
+    "t": "地图上绕了一个弯，为什么在地球上反而更近",
+    "e": "在同纬度两地之间比较等纬航线与大圆短弧，说明平面地图上的直线取决于投影。",
+    "d": "mathematics"
+  },
+  "/mathematics/concepts/why-an-isbn-can-detect-a-typing-error": {
+    "t": "一本书的编号写错一位，最后一位为什么常能发现",
+    "e": "从一个 ISBN 的加权和算出校验位，再解释哪些抄写错误一定会被发现，哪些会留下相同余数。",
+    "d": "mathematics"
+  },
+  "/mathematics/concepts/why-first-digits-are-not-evenly-spread": {
+    "t": "为什么有些数表里，以一开头的数字特别多",
+    "e": "从不同数量级的长度读数和等比数列，看本福特定律何时会出现，又如何识别不适合的数表。",
+    "d": "mathematics"
+  },
+  "/mathematics/concepts/why-someone-usually-gets-their-own-envelope": {
+    "t": "信封都打乱了，为什么常有人还拿回自己的那一封",
+    "e": "从四个信封的完整计数出发，解释错排怎样计算，以及为什么平均一人和至少一人是不同结论。",
+    "d": "mathematics"
+  },
+  "/mathematics/concepts/why-the-last-two-sliding-tiles-cannot-swap": {
+    "t": "滑块棋盘上只剩十四和十五反着，为什么永远排不回去",
+    "e": "从四乘四滑块棋盘的逆序数出发，看每次横移和竖移如何留下一个始终相同的奇偶量。",
+    "d": "mathematics"
+  },
+  "/mathematics/concepts/why-the-round-trip-average-favors-the-slower-leg": {
+    "t": "同一条路快去慢回，为什么平均速度偏向较慢的一趟",
+    "e": "从等距离与等时间两种行程算出不同的平均速度，再说明调和平均在这一差别里测到了什么。",
+    "d": "mathematics"
+  },
+  "/mathematics/concepts/why-twelve-perfect-fifths-do-not-close": {
+    "t": "连走十二次纯五度，为什么回不到整整七个八度",
+    "e": "用频率比解释五度循环差的一点音高，再从朱载堉的密率看十二平均律怎样安排这道差额。",
     "d": "mathematics"
   },
   "/mathematics/dialogues/bourbaki-poincare": {
@@ -689,6 +729,11 @@
     "e": "哥德尔句像说谎者一样自指，但在足够强且一致的系统里它不可判定，并不造成矛盾。暴露的是把真等同于在这个系统里可证，以及想在系统内部证明自身一致。",
     "d": "mathematics"
   },
+  "/mathematics/paradoxes/how-a-majority-can-go-in-a-circle": {
+    "t": "每次都按多数表决，为什么三个选项能互相赢一圈",
+    "e": "从三组读者对三种图书馆方案的完整排序，算出两两多数如何循环，以及表决议程如何影响结果。",
+    "d": "mathematics"
+  },
   "/mathematics/paradoxes/infinity-hotel": {
     "t": "希尔伯特旅馆",
     "e": "客满的可数旅馆仍能再住客人，因为无穷集可以和自己的真子集一一对应。暴露的是有限世界里整体严格大于部分；实数那么多的客人则住不下。",
@@ -706,7 +751,7 @@
   },
   "/mathematics/paradoxes/simpsons-paradox": {
     "t": "辛普森悖论",
-    "e": "各子组里的趋势合并之后可以反转，这并不违反概率公理。暴露的是把合并表上的关联当成因果效应，忽略同时影响处理与结果的混杂。",
+    "e": "用一张可以复算的通过人数表解释辛普森反转，再看伯克利招生数据和因果图分别能说明什么。",
     "d": "mathematics"
   },
   "/mathematics/paradoxes/st-petersburg-paradox": {
@@ -719,9 +764,114 @@
     "e": "看到金额后把另一封是两倍或一半各派一半，换似乎总更优。这个对半只对一种不能归一的先验才对所有金额成立；没有合法先验，按期望决策就没有定义。",
     "d": "mathematics"
   },
+  "/mathematics/paradoxes/why-a-new-road-can-make-every-trip-longer": {
+    "t": "新路明明可以不走，为什么通车后大家还是更慢",
+    "e": "用一张四节点路网算完布雷斯悖论，说明个人想走快些时，路线选择如何改变其他人的用时。",
+    "d": "mathematics"
+  },
   "/mathematics/paradoxes/zeno-paradoxes": {
     "t": "芝诺悖论",
     "e": "芝诺以为无穷多段正的路程必然耗掉无穷时间，所以追不上。公比小于一的几何级数可以收成有限和，这只解决求和，并不裁定物理时空是否连续。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/audit-an-interpolated-reading": {
+    "t": "一条曲线经过了所有测量点，点与点之间能信到什么程度？",
+    "e": "构造两条完全通过校准点的曲线，再用新测点和曲率变化界检查插值与外推。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/average-directions-across-zero-degrees": {
+    "t": "三支箭都朝北，为什么算出的平均方向却偏向南？",
+    "e": "将方向变成单位向量，计算合成角和集中度，检验跨零度、双峰与无头轴线的不同读法。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/bound-volume-between-meter-readings": {
+    "t": "只知道几次流速，怎样给累计水量划出上下界？",
+    "e": "给单调变化的流量画上下两排矩形，按误差目标选择最值得补读的时刻。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/certify-which-side-of-a-line-a-point-lies": {
+    "t": "测点看起来在线的一侧，误差会不会让结论翻转？",
+    "e": "从有符号面积判断三点方向，用坐标区间验符号，再区分计算精度与原始测量的不确定性。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/check-what-rank-one-compression-loses": {
+    "t": "把一张数表压成一个模式，怎样检查丢掉了什么？",
+    "e": "手算一个二乘二矩阵的最佳秩一近似，分辨总体误差、关键单元和换单位后的结论。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/choose-a-difference-step-with-noisy-readings": {
+    "t": "两个测点离得更近，为什么算出的斜率反而更不稳？",
+    "e": "用中心差分估计局部斜率，同时预算曲线弯曲与读数噪声，选择有依据的步长和误差区间。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/clock-dial-reachability": {
+    "t": "转盘只能跳八格或十四格，怎样判断它能停在哪里？",
+    "e": "在循环刻度上先用余数排除到不了的位置，再写出确实能按出来的按键序列。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/combine-readings-with-a-shared-error": {
+    "t": "两次测量共用同一台仪器，平均值能精确多少？",
+    "e": "把共同误差写入协方差，用二次式求加权平均，再核对忽略相关性会怎样缩窄误差范围。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/compare-wait-times-for-two-patterns": {
+    "t": "两种颜色各半，等到两个连红和等到先红后蓝一样久吗？",
+    "e": "只记住会影响下一步的部分结果，用状态表算平均等待和限定轮次内的成功率。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/count-constrained-kits-with-generating-functions": {
+    "t": "三种材料各有数量限制，怎样数出恰好装满的方案？",
+    "e": "把每种选择写成一项多项式，用系数手算配装数，再检查零件可区分和跨组约束时如何改表。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/design-a-sample-to-break-aliasing": {
+    "t": "两种振动留下相同读数，怎样补一帧把它们分开？",
+    "e": "在两种频率预测明显分开的时刻补样，区分延长原采样记录与改变采样间隔。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/hall-bottleneck-repair": {
+    "t": "五件物品配五个柜格，怎样找出安排卡住的地方？",
+    "e": "用一份具体的柜格分配表和一个位置不足的小组，分别证明方案可行与不可行。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/measure-how-fast-a-markov-chain-forgets": {
+    "t": "算出了长期比例，怎样知道过程过几步才会接近它？",
+    "e": "从两态转移表求平稳分布、最坏初值与混合时间，再用交替链检验平稳和收敛的差别。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/overlap-audit-without-raw-records": {
+    "t": "三张报名表有重叠，怎样算出究竟覆盖了多少人？",
+    "e": "用两两交集给覆盖人数划出可行范围，再用八个互斥区域检验一份汇总表能否成立。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/place-a-station-to-shorten-the-worst-walk": {
+    "t": "在方格路网上设服务点，怎样让最远的人少走一点？",
+    "e": "将横竖距离改写成两条坐标约束，从最远点对得到下界，再验证候选位置能达到它。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/price-a-production-upper-bound": {
+    "t": "一份排产表得了高分，怎样证明没有更好的排法？",
+    "e": "把切割和装配的容量各乘一个权重，让任意排产方案的收益都有同一个可核对的上界。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/reconstruct-a-paired-randomization-test": {
+    "t": "只有四对观察，怎样重做一遍随机化检验？",
+    "e": "从原始分配规则列出可发生的换签结果，精确计算尾部比例，检查按对与跨对打乱的差别。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/shortest-route-via-an-allowed-wall-segment": {
+    "t": "中途必须经过墙边，怎样找到最短的折线路线？",
+    "e": "先用镜像找全墙上的最佳经过点，再把门的位置和坐标误差纳入比较。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/stitch-a-one-way-inspection-route": {
+    "t": "单行路段都要巡一遍，怎样判断一条路线走不走得通？",
+    "e": "给每条有向边编号，用进出账确定起终点，再把提前走完的路线与遗漏回路接起来。",
+    "d": "mathematics"
+  },
+  "/mathematics/practice/stop-an-iteration-with-error-budget": {
+    "t": "迭代表上的两个数已经很接近，什么时候可以停？",
+    "e": "把最近一步变化、收缩速度和舍入误差换成对最终答案的误差上限。",
     "d": "mathematics"
   },
   "/mathematics/theorems/banach-fixed-point": {
@@ -731,7 +881,7 @@
   },
   "/mathematics/theorems/bayes-theorem": {
     "t": "贝叶斯定理",
-    "e": "贝叶斯定理把先验概率与新证据结合，算出条件改变后的后验概率。看到阳性结果时，判断还取决于原先的患病基数；检测的准确程度不能直接当成患病概率。",
+    "e": "贝叶斯定理把先验概率与新证据结合，算出条件改变后的后验概率。虚构筛查中，阳性结果的含义取决于患病比例、灵敏度和特异度。本文用一张人数表推导定理，再说明重复证据如何入账。",
     "d": "mathematics"
   },
   "/mathematics/theorems/binomial-theorem": {
@@ -756,7 +906,7 @@
   },
   "/mathematics/theorems/central-limit-theorem": {
     "t": "中心极限定理",
-    "e": "对独立同分布、方差有限且非零的随机变量，标准化后的样本均值趋于正态分布。中心极限定理描述的是均值的分布，不是单个观测；不能据此把所有现实数据都当成钟形曲线。",
+    "e": "对独立同分布、方差有限且非零的随机变量，标准化后的样本均值趋于正态分布。用硬币计数说明这个近似如何计算，以及有限样本、厚尾和相关性会在哪一步改变结果。",
     "d": "mathematics"
   },
   "/mathematics/theorems/chinese-remainder-theorem": {
@@ -811,7 +961,7 @@
   },
   "/mathematics/theorems/fundamental-theorem-of-calculus": {
     "t": "微积分基本定理",
-    "e": "微积分基本定理把累积与变化率接在一起：对连续函数先积分再求导，可以还原被积函数。反过来，定积分可由一个原函数的端点差计算，求面积与求斜率因此成为互逆的两步。",
+    "e": "积分记录沿途累积的量，导数读出这一刻的变化率。微积分基本定理说明何时可以从累积读回速率，以及何时可用原函数的端点差计算定积分。",
     "d": "mathematics"
   },
   "/mathematics/theorems/gauss-bonnet": {
@@ -855,7 +1005,7 @@
     "d": "mathematics"
   },
   "/mathematics/theorems/mean-value-theorem": {
-    "t": "拉格朗日中值定理：弦的斜率必在某点被切线追上",
+    "t": "拉格朗日中值定理：从平均变化率到瞬时变化率",
     "e": "函数在闭区间连续、在开区间可导时，至少有一点的导数等于两端的差商。拉格朗日中值定理把全程平均变化率与瞬时变化率联系起来；它保证这样的点存在，却不提供位置公式。",
     "d": "mathematics"
   },
@@ -871,7 +1021,7 @@
   },
   "/mathematics/theorems/pigeonhole-principle": {
     "t": "鸽巢原理",
-    "e": "多于盒子个数的物件放进去，必有一只盒子至少装两个。这条存在性陈述不指出是哪一只，也不等于二十三人的生日概率，更不是变分法里那条能量最小值原理。",
+    "e": "用月份、生日和一段数轴说明鸽巢原理。选好分类以后，只比较物件数和每类能容纳的上限，就能推出某种重复必然发生。",
     "d": "mathematics"
   },
   "/mathematics/theorems/poincare-conjecture": {

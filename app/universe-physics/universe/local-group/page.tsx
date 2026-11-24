@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import LocalGroupPageClient from "./LocalGroupPageClient";
 
+const description = "本星系群包含银河系、仙女座星系、它们的矮卫星星系及较孤立的近邻成员。";
+
 export const metadata: Metadata = {
   title: "本星系群 — 宇宙物理 — Episteme · 格致",
-  description: "本星系群——银河系与仙女座星系所在的星系群，包含50余个星系",
+  description,
   openGraph: {
     title: "本星系群 — 宇宙物理",
-    description: "本星系群——银河系与仙女座星系所在的星系群，包含50余个星系",
+    description,
     type: "website",
   },
 };

@@ -44,6 +44,11 @@
     "e": "“过了 12 岁就学不好外语”压缩了有争议的证据：从约翰逊与纽波特 1989 年的 46 名移民实验，到 2018 年约 66.9 万人的在线语法测试。",
     "d": "linguistics"
   },
+  "/linguistics/acquisition-and-mind/why-some-made-up-words-sound-round": {
+    "t": "一个词明明是现编的，为什么有人听出了圆角",
+    "e": "从 bouba 和 kiki 的跨语言研究看，声音怎样与形状产生可重复的联想，实验又能说明多少。",
+    "d": "linguistics"
+  },
   "/linguistics/acquisition-and-mind/wug-test-morphology-analysis": {
     "t": "Wug Test 实验剖析：儿童怎样生成没听过的词",
     "e": "1958 年伯科用虚构词 wug 和 27 张图卡检验儿童能否把英语形态规则用于没听过的词；本篇拆开结果支持什么、不规则形式的反证与不能推出的结论。",
@@ -97,6 +102,11 @@
   "/linguistics/history-typology-society/eskimo-snow-words-hoax": {
     "t": "爱斯基摩雪词神话：一个学术都市传说的完整解剖",
     "e": "“爱斯基摩人有上百个雪词”起于博厄斯 1911 年的几个词根例子，数字是编的、“爱斯基摩”也不是一种语言；它的引用链被完整查清，成了学术错误的病理切片。",
+    "d": "linguistics"
+  },
+  "/linguistics/history-typology-society/how-yinz-became-a-city-word": {
+    "t": "匹兹堡人怎样把一句“你们”穿在身上",
+    "e": "从匹兹堡的代词 yinz 与方言纪念衫，看普通话语怎样被挑出、印刷并听作地方身份。",
     "d": "linguistics"
   },
   "/linguistics/history-typology-society/language-contact": {
@@ -194,9 +204,119 @@
     "e": "语音识别难在连续语流没有词间静音、同一音位声学面目多变；本篇从 1952 年贝尔实验室只能识别十个数字的 Audrey，讲到隐马尔可夫模型与端到端模型。",
     "d": "linguistics"
   },
+  "/linguistics/practice/audit-asr-error-denominators": {
+    "t": "字幕错了几个字，为什么不能只看一个错误率",
+    "e": "手工对齐自拟转写，按字符计替换、漏字和多字，再比较逐句平均、按字符汇总与关键语义错误。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/audit-interlinear-gloss-alignment": {
+    "t": "一行原文三层记录，怎样读懂语言学论文里的例句",
+    "e": "用一张自拟例句卡定位分词、语素注释和自然译文的对应关系，保留没有声音或还未确定的成分。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/audit-parallel-translation-evidence": {
+    "t": "同一个“请”怎么译？先核对平行语料的分母",
+    "e": "对照六条自拟服务文本，审查原文、译文、指令功能和文本来源，重算去重后能支持的译法结论。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/audit-text-equality-for-search": {
+    "t": "眼睛看起来一样，馆藏检索为何找不到",
+    "e": "给一组自拟馆藏名建立精确匹配和检索副键，区分规范等价、兼容折叠和拼写差异，并核对误合并。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/calculate-word-dispersion-by-document": {
+    "t": "一个词出现二十次，为什么还不能说它常见",
+    "e": "在四篇长度不同的自拟语料中复算标准化频率和离散度，再看文档划分与转引怎样改变结论。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/check-a-sign-minimal-pair-on-video": {
+    "t": "两个手语词只差一处吗，怎样暂停视频做逐项复核",
+    "e": "用美国手语的真实最小对立与学术图例检查位置、手形、动作和朝向，记录镜像与变体会怎样影响判断。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/check-text-order-in-a-bidi-catalog": {
+    "t": "阿拉伯书名放进英文目录，怎样修好标点又保留原文",
+    "e": "用 W3C 的双向文本实测页核对逻辑字符序、段落方向和嵌套隔离，并写出一份可重放的目录验收表。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/check-what-a-word-order-map-measures": {
+    "t": "地图说一种语言是 SVO，哪些句子可以拿来核对",
+    "e": "对照 WALS 的主宾动语序与主谓语序地图，为一组自拟例句筛选合适材料，并区分无优势和资料不足。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/compare-pitch-contours-in-semitones": {
+    "t": "两个人的语调升了多少？把赫兹换成半音再比较",
+    "e": "用两组自拟基频数据比较相对升幅，标出对齐位置，辨认突然跳高的测量点，并说明归一化后还能比较什么。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/compare-speaker-and-community-change": {
+    "t": "年轻人用得更多，是语言在变还是人到年长就会少用",
+    "e": "从重复横截面和同一发话者的随访中复算变体使用率，定位年龄、世代与时期解释各缺什么材料。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/count-languages-on-public-signs": {
+    "t": "同一条街上有哪些语言？先说清楚数的是哪一种牌",
+    "e": "用一组自拟街区牌面区分语言可见度、文字系统、内容可用性和发布者，复算多语比例。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/design-an-n400-category-comparison": {
+    "t": "两个词都没人猜到，为什么还要看它们和预期词有多相像",
+    "e": "用填词比例与自拟脑电汇总做一次三条件比较，判断哪些数据能区分词语预期与语义邻近。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/identify-conversation-repair-sequences": {
+    "t": "听见“哪一个”以后，怎样标出误会在哪一轮解决",
+    "e": "对三段虚构会话区分麻烦来源、修复发起、修复完成和确认，用下一话轮核对自己的转录判断。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/predict-two-turkish-suffixes-in-sequence": {
+    "t": "土耳其语两个词尾连着加，后一个该看哪个元音",
+    "e": "从土耳其语四组词形归纳复数和宾格的和谐条件，再用留出的形式区分两种关于词尾顺序的假说。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/test-a-conversational-implicature": {
+    "t": "“有些”究竟排除了“全部”吗",
+    "e": "用情境对照和取消测试，拆开一句“有些人交了材料”的真值条件、听者推断与制度上的信息要求。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/test-final-devoicing-with-word-forms": {
+    "t": "两个词在词尾都像 t，怎样用复数找回对立",
+    "e": "对照真实德语词形和一组模拟时长，区分词尾清化、底层对立与细小的声学残留。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/test-strict-and-sloppy-ellipsis-readings": {
+    "t": "“梅也查了”究竟查谁的草稿，用两种情境还原省略",
+    "e": "为英语动词短语省略制作人物与物件对照卡，用互斥情境区分固定指向和随主语变化的读法。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/test-who-ziji-can-refer-to": {
+    "t": "“自己”可以指谁，用上下文把两个候选分开",
+    "e": "对照普通话自拟句的局部与跨小句解读，改一个人称和一段背景，记录哪些读法容易获得。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/trace-iberian-inherited-and-learned-forms": {
+    "t": "为什么 lleno 和 pleno 都追到拉丁语，词源表要怎样分层",
+    "e": "核对伊比利亚罗曼语真实词条，区分继承词、书面再引入的形式与跨语言借词。",
+    "d": "linguistics"
+  },
+  "/linguistics/practice/trace-subject-and-agent-in-a-treebank": {
+    "t": "被动句的主语是谁，怎样在树库里和施事分开标",
+    "e": "对照英语主动、被动和日语格助词，用真实通用依存指南读出中心词、依存关系及语义角色。",
+    "d": "linguistics"
+  },
   "/linguistics/sounds-and-signs/acoustic-phonetics": {
     "t": "声学语音学与语音测量",
     "e": "声学测量的对象是气压变化而非音位：录音是一条测量链，采样率受奈奎斯特限制，基频不等于音高，元音空间还要处理说话者差异。",
+    "d": "linguistics"
+  },
+  "/linguistics/sounds-and-signs/how-a-whistle-carries-a-sentence-across-a-valley": {
+    "t": "隔着山谷听见一串口哨，为什么有人能听懂一句话",
+    "e": "从戈梅拉岛口哨语看，一句西班牙语怎样改用音高轮廓传播，熟练听者又怎样补回线索。",
+    "d": "linguistics"
+  },
+  "/linguistics/sounds-and-signs/how-mandarin-puts-a-word-in-focus": {
+    "t": "声调已经在分辨字音，普通话怎样再把一个词说重",
+    "e": "同样一句话可以回答两个不同的问题。用普通话录音研究解释词汇声调、重读和焦点之后的音高变化。",
     "d": "linguistics"
   },
   "/linguistics/sounds-and-signs/how-speech-is-made": {
@@ -242,6 +362,16 @@
   "/linguistics/sounds-and-signs/voice-onset-time": {
     "t": "嗓音起始时间：除阻与发声怎样形成对立",
     "e": "用正负时差与缺测样本练习VOT计算，分清边界误差、音系对立和听者分类，解释跨语言比较、语速处理与自动标注为何需要具体条件，而非一条通用毫秒阈值。",
+    "d": "linguistics"
+  },
+  "/linguistics/sounds-and-signs/when-fingerspelling-becomes-a-sign": {
+    "t": "在美国手语里，用手拼出的字母怎样变成一个词",
+    "e": "从新名字的逐字母指拼到约定俗成的“返回”，看美国手语怎样吸收外来形式，也保存自己的结构。",
+    "d": "linguistics"
+  },
+  "/linguistics/sounds-and-signs/why-a-listener-hears-a-vowel-that-was-not-spoken": {
+    "t": "录音里没有这个元音，为什么有人还是听见了",
+    "e": "从日语和法语听者对同一录音的反应，解释熟悉的音节结构怎样改变对陌生辅音组合的感知。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/discourse-analysis": {
@@ -299,6 +429,16 @@
     "e": "翻译不是换词，而是在两套不重合的范畴之间取舍：英语 blue 在俄语里必须选深蓝或浅蓝。不可译是局部的、可以具体指出的损失。",
     "d": "linguistics"
   },
+  "/linguistics/words-sentences-meaning/when-an-answer-starts-before-the-question-ends": {
+    "t": "一句话还没说完，另一人为什么已经准备好接话",
+    "e": "从十种语言的会话录音与问答实验，解释听者怎样同时理解、准备回应，并判断何时开口。",
+    "d": "linguistics"
+  },
+  "/linguistics/words-sentences-meaning/why-wrote-a-letter-can-leave-it-unfinished": {
+    "t": "“写了一封信”以后，为什么还能说“没写完”",
+    "e": "对读“写了”“写完了”和“修好了”，看普通话怎样分别表达做过一件事和达成预期结果。",
+    "d": "linguistics"
+  },
   "/linguistics/words-sentences-meaning/words-and-sentences": {
     "t": "词如何组成句子",
     "e": "句子不只是词排成一行，而是有层级：“我看见拿望远镜的人”有两种分组。英语关系从句在名词后，汉语用“的”放在名词前。",
@@ -312,6 +452,11 @@
   "/linguistics/writing-systems/chinese-writing": {
     "t": "汉字：形、音、义与历史层次",
     "e": "汉字记录语言而非直接记录思想，更准确的描述是语素—音节型系统；形声结构是主干，字形标准化经历多次，隶变重组了今天看到的部件。",
+    "d": "linguistics"
+  },
+  "/linguistics/writing-systems/how-readers-find-words-in-unspaced-chinese": {
+    "t": "汉字之间没有空格，读者怎样找到一个个词",
+    "e": "从中文眼动研究看，文字的字格、词的边界与眼睛停住的位置为什么要分别理解。",
     "d": "linguistics"
   },
   "/linguistics/writing-systems/input-methods": {
@@ -342,6 +487,11 @@
   "/linguistics/writing-systems/unicode-and-digital-writing": {
     "t": "Unicode 与数字文字基础设施",
     "e": "屏幕上的字形来自编码、字体、塑形引擎与渲染器的多层协作；字节、码元、码点与字符必须分开，Unicode 编码的是字符而不是字形。",
+    "d": "linguistics"
+  },
+  "/linguistics/writing-systems/why-du-fu-spring-view-stops-rhyming-in-mandarin": {
+    "t": "杜甫《春望》的“深、心、金、簪”，为什么今天听着不押韵",
+    "e": "从《春望》的四个句末字和韵书记载，分清现代读音、历史分类和我们能重建的声音。",
     "d": "linguistics"
   },
   "/linguistics/writing-systems/writing-system-types": {

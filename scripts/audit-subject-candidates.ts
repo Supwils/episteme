@@ -19,15 +19,11 @@ const domainIds = new Set(Object.keys(KNOWLEDGE_DOMAINS));
 for (const candidate of RANKED_SUBJECT_CANDIDATES) {
   const levels = candidate.learningSpine.map((stage) => stage.level).join(",");
   if (levels !== "1,2,3,4,5") issues.push(`${candidate.id}: incomplete L1-L5 spine`);
-  // The 30-50 band was a launch-gate for a new subject's first release. Live
-  // subjects keep growing after launch (linguistics passed 50 on 2026-08-02,
-  // then 60 on 2026-09-12 when language-documentation-ethics and
-  // script-decipherment joined, then 62 when voice-onset-time joined,
-  // then 63 when infant-categorical-perception joined), so the upper bound
-  // moved to 70; the lower bound and the launch-size guidance in the matrix
-  // itself are unchanged.
-  if (candidate.releaseArticleCount < 30 || candidate.releaseArticleCount > 70) {
-    issues.push(`${candidate.id}: release size must be 30-70 articles`);
+  if (candidate.releaseArticleCount < 30) {
+    issues.push(`${candidate.id}: release must include at least 30 articles`);
+  }
+  if (!LAUNCHED_SUBJECT_CANDIDATE_IDS.has(candidate.id) && candidate.releaseArticleCount > 70) {
+    issues.push(`${candidate.id}: first release must include at most 70 articles`);
   }
   if (candidate.visualizations.length < 3 || candidate.visualizations.length > 5) {
     issues.push(`${candidate.id}: release must include 3-5 visualizations`);

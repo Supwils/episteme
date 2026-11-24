@@ -134,6 +134,106 @@
     "e": "基因编辑猪器官目前证明的是超急性排斥可以被推迟，不是它已经能常规替代人类器官。活体案例多无对照，数周后抗体介导的损伤仍会回来；短期测不到病毒，也排除不了以年计的传播。",
     "d": "life-science"
   },
+  "/life-science/practice/biology-behavior-sampling-notes": {
+    "t": "看一段动物录像，怎样把“它一直在找食”变成可核对的记录",
+    "e": "先定义行为与观察单位，再分别估计状态时间和短事件次数，保留遮挡与观察者差异。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-cell-count-density": {
+    "t": "显微镜下只数了四格，怎样估计原样中有多少细胞",
+    "e": "从计数格的体积和稀释倍率复算细胞密度，再用格间差异查混匀、边界和团簇。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-character-matrix-tree": {
+    "t": "几个物种长得相似，怎样用性状表比较两棵进化树",
+    "e": "把可比较特征编码为矩阵，用最少变化数检验候选分支，再看遗漏性状与趋同会怎样改变结果。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-cis-trans-hybrid-expression": {
+    "t": "两个亲本的基因表达不同，杂交后代能帮我们分清调控来源吗",
+    "e": "用亲本总表达与杂交后代的等位基因比值分解顺式和反式信号，再查比对偏差与亲本来源效应。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-fitness-epistasis-null-model": {
+    "t": "两个有利突变放在一起，怎样判断收益比预期少",
+    "e": "给四种基因型建立乘法基准，算出突变在两个背景下的作用，区分收益递减、符号反转和测量尺度。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-gene-trees-incomplete-lineage-sorting": {
+    "t": "基因片段给出三棵树，怎样判断是祖先变异留下了分歧",
+    "e": "用三物种的基因树频数复算不完全谱系排序的预期，比较两种不一致树的数量并提出可区分的后续证据。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-growth-rate-and-biomass-yield": {
+    "t": "曲线起初爬得快，为什么最后留下的生物量更少",
+    "e": "从微生物的生物量和底物记录分别复算增长速率、翻倍时间与产率，定位起点、转折及终点各提供的证据。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-linkage-testcross": {
+    "t": "四种后代的数量不均，怎样判断两个基因是否连锁",
+    "e": "用测交后代还原亲本配子，辨认组合相位与重组比例，再检查存活偏差和远距离连锁。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-mark-recapture-population": {
+    "t": "两次拍到一些相同动物，怎样估算这一带共有多少只",
+    "e": "用两次识别记录的重叠推算种群规模，检查迁移、识别错误与个体可见性会怎样改变结果。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-microbiome-load-and-shares": {
+    "t": "测序饼图里的菌占比翻倍，每克样品里真的更多了吗",
+    "e": "将测序份额与独立总量结合，复算单位质量的微生物数量，并用参照比值、负对照和取样口径校验解释。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-pathway-rescue-order": {
+    "t": "少了一个蛋白，另一个能把功能救回来吗",
+    "e": "用失活与功能补回结果排列候选信号通路，区分上游顺序、旁路与非特异补偿。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-qpcr-relative-expression": {
+    "t": "荧光早了三轮出现，怎样判断基因表达变了多少",
+    "e": "用目标和参照的循环数差估计相对表达，再用参照稳定性和扩增效率检查倍数是否可信。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-rarefaction-community": {
+    "t": "一块地找到了更多物种，怎样排除只是查得更久",
+    "e": "将两份群落记录缩到同样的个体样本数，手工复算稀释丰富度，并辨别哪些遗漏仍无法修正。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-reaction-norm-crossing": {
+    "t": "换到另一种环境，两个植物品系的表现会互换吗",
+    "e": "用互换环境的四格数据画反应规范，计算交互差与环境权重的翻转点，再区分可塑性和局部适应证据。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-respiration-oxygen-accounting": {
+    "t": "耗氧升高，怎样看有多少和线粒体合成 ATP 有关",
+    "e": "从同一细胞样本的四段耗氧曲线复算非线粒体背景、ATP 合成关联分量与呼吸储备，再核对直接测量和推断的边界。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-signal-adaptation-washout": {
+    "t": "刺激仍在，细胞反应却退了，怎样找出变化发生在哪",
+    "e": "对照输入与输出的时间序列，再交换环境与细胞状态，区分外部信号减弱和内部适应。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-single-cell-donor-aggregation": {
+    "t": "测了一千个细胞，真正独立的样本有几个",
+    "e": "把单细胞读数按供体和细胞类型重组成表，查一个高产供体怎样把细胞层面的比较方向翻过来。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-site-occupancy-from-repeat-visits": {
+    "t": "两次都没听见蛙叫，怎样估计真正没被占用的池塘",
+    "e": "用两次访问的探测序列拆开占域和漏检，再用天气及听音条件检查估计能否跨地点比较。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-stage-matrix-projection": {
+    "t": "幼体增加得快，为什么成年种群仍可能继续缩小",
+    "e": "用两阶段种群的年度转移表比较短期数量与长期增长倍数，再检查不同保护措施改变了哪条路径。",
+    "d": "life-science"
+  },
+  "/life-science/practice/biology-trophic-isotope-baseline": {
+    "t": "鱼体内的氮同位素值更高，怎样判断它吃在食物网哪一层",
+    "e": "先找到同地的食物网基线，再把氮同位素差换成营养位置并检验不同食物来源的影响。",
+    "d": "life-science"
+  },
   "/life-science/scientists/crick": {
     "t": "弗朗西斯·克里克",
     "e": "克里克坚持双螺旋必须解释复制，并提出信息从核酸流向蛋白质、中间必有接头。逆转录只补上核酸互抄，蛋白质仍不能把序列写回核酸；意识的神经关联也不消解体验为何存在。",
@@ -584,9 +684,29 @@
     "e": "当前灭绝远快于背景，驱动力是栖息地、利用、入侵、污染与气候的协同，不是自然波动。更危险的是数量与功能先崩溃；高速率尚未积成地质大灭绝，复活物种不能代替保住栖息地。",
     "d": "life-science"
   },
+  "/life-science/knowledge-base/植物生物学--how-redwoods-supply-their-highest-leaves": {
+    "t": "红杉的叶子离地面一百米，树顶从哪里得到水？",
+    "e": "从加州红杉树冠实测出发，看蒸腾如何牵动树内水柱，以及树高和海雾怎样改变最上层叶片的供水。",
+    "d": "life-science"
+  },
+  "/life-science/knowledge-base/植物生物学--what-trees-recover-before-autumn-leaves-fall": {
+    "t": "秋叶变黄快要掉下来时，树已经从叶子里收回了什么？",
+    "e": "叶绿素减少的同时，一些氮和磷正在被运回枝干。在美国和日本的落叶植物研究中，颜色怎样提供线索，又为什么不能代替营养测量？",
+    "d": "life-science"
+  },
+  "/life-science/knowledge-base/植物生物学--why-raindrops-roll-dirt-off-lotus-leaves": {
+    "t": "雨点在荷叶上滚成圆珠，为什么还能顺手带走灰尘？",
+    "e": "荷叶上的蜡与不同尺度的凸起怎样让水珠滚开？叶面显微观察和落尘对照揭示了拒水与自洁之间的关系。",
+    "d": "life-science"
+  },
   "/life-science/knowledge-base/植物生物学--植物生物学概览": {
     "t": "植物生物学概览：固定不动的生命如何征服陆地",
     "e": "植物扎在原地不能逃离，于是靠可塑生长、远距信号和每个细胞都能启动的免疫来回应。三条光合路径是环境权衡而不是更先进；表面识别与胞内识别会互相增效，不宜画成彼此独立的接力。",
+    "d": "life-science"
+  },
+  "/life-science/knowledge-base/生态学--how-sea-otters-slowed-salt-marsh-erosion": {
+    "t": "海獭回来吃螃蟹，为什么盐沼的泥岸也退得慢了？",
+    "e": "加州埃尔克霍恩河口的长期观测与野外对照，把海獭吃蟹、蟹洞、植物根和溪岸侵蚀连接成一条因果链。",
     "d": "life-science"
   },
   "/life-science/knowledge-base/生态学--共生": {
@@ -684,6 +804,16 @@
     "e": "转基因改的是性状与食用、生态条件，不是食物DNA会写进人的基因组。已批准产品目前未见不同于常规食品的健康风险，这不等于凡转基因都无害，也不取消抗性演化。",
     "d": "life-science"
   },
+  "/life-science/knowledge-base/生理学--how-frigatebirds-sleep-while-flying": {
+    "t": "大军舰鸟飞过海上时，脑电怎么显示它真的睡过？",
+    "e": "在海上飞行的鸟可能一直滑翔。研究怎样用脑电、头部动作和飞行轨迹区分滑翔、警觉与真正的睡眠？",
+    "d": "life-science"
+  },
+  "/life-science/knowledge-base/生理学--how-wood-frogs-survive-partial-freezing": {
+    "t": "北美林蛙身体里已经结了冰，开春以后为什么还能动？",
+    "e": "阿拉斯加的林蛙在越冬时能承受部分组织结冰。冰长在哪里，体内的糖和尿素又改变了哪些条件？",
+    "d": "life-science"
+  },
   "/life-science/knowledge-base/生理学--人体生理系统概览": {
     "t": "人体生理系统概览：稳态如何把你维持在'活着'的窄缝里",
     "e": "健康不是把血压、体温或免疫拧到更高，而是把诸多变量维持在匹配当前负荷的窄区间。稳态靠持续测量和负反馈纠偏，但设定点是否真实存在仍有争论；发烧是设定点被调高，不是恒温器失灵。",
@@ -724,44 +854,64 @@
     "e": "肠道微生物参与消化、免疫训练和肠脑通讯，无菌小鼠的异常行为可被特定细菌部分逆转。情绪障碍里的菌群差异多半仍是相关；粪菌移植的明确成功集中在艰难梭菌，不能当成万能疗法。",
     "d": "life-science"
   },
+  "/life-science/knowledge-base/进化专题--how-bumblebees-detect-floral-electric-fields": {
+    "t": "熊蜂飞近花朵时，除了颜色和香味，还能感到电场吗？",
+    "e": "行为对照显示熊蜂能分辨花附近的弱电场。体毛的微小偏转和感觉神经记录如何解释这种短距离知觉？",
+    "d": "life-science"
+  },
+  "/life-science/knowledge-base/进化专题--how-fossil-feathers-preserve-color-clues": {
+    "t": "中华龙鸟的化石是一块灰石头，科学家怎么知道它尾巴有深色条带？",
+    "e": "岩石保存了中华龙鸟体表细丝的结构和色素微粒线索。尾部的图案、原来的色调和动物的生活环境，各有怎样的证据？",
+    "d": "life-science"
+  },
+  "/life-science/knowledge-base/进化专题--how-seals-follow-a-wake-with-their-whiskers": {
+    "t": "鱼已经游过去，海豹为什么还能用胡须找到它留下的路？",
+    "e": "港海豹的触须能感受水的细微运动。水池里的转弯尾流和触须的起伏形状，各自提供了什么证据？",
+    "d": "life-science"
+  },
+  "/life-science/knowledge-base/进化专题--what-early-whale-ankles-reveal-about-kinship": {
+    "t": "早期鲸的脚踝，为什么能说明它和鹿、牛有亲缘？",
+    "e": "从两项始新世鲸类骨架研究出发，认识双滑车距骨如何改变鲸类亲缘解释，以及骨骼能否指认一个最近祖先。",
+    "d": "life-science"
+  },
   "/life-science/knowledge-base/进化专题--动物行为与本能": {
-    "t": "动物行为与本能：基因里写好的剧本与后天的学习",
-    "e": "行为由遗传偏置与环境共同写成，固定动作靠简单信号触发，印记只在关键期填入对象。机制、发育、进化与功能必须一起回答，缺一层就各说各话；社会学习仍受物种准备性限制。",
+    "t": "动物行为与本能：雏鸟为何啄，蜜蜂如何学跳舞",
+    "e": "雏银鸥会啄亲鸟喙上的斑点，工蜂初学摇摆舞又会受同伴影响。动物行为的触发、发育、用途与演化各有怎样的证据？",
     "d": "life-science"
   },
   "/life-science/knowledge-base/进化专题--生物发光": {
     "t": "生物发光：生命自己点亮的光",
-    "e": "生物发光是底物被酶氧化后直接放出冷光，不靠外部光源，不能与荧光混同。酶可多次独立起源；深海黑暗使它容易到达，共生发光还要密度够高才开灯，统计不能把荧光算进去。",
+    "e": "水母的绿光如何出现？从水母素、乌贼向下发出的光和深海潜水器记录，认识发光的来源、用途与演化。",
     "d": "life-science"
   },
   "/life-science/knowledge-base/进化专题--眼睛的进化": {
     "t": "眼睛的进化：从光敏细胞到相机眼",
-    "e": "从感光到成像，每一级都因当下的定向或分辨而有优势，零件是古老视蛋白和共享开关。独立组装不等于祖先已有相机眼；感受器变多也不等于颜色分辨更细。",
+    "e": "鹦鹉螺怎样用针孔看光，透镜又带来什么？通过现生动物和光学模型，认识眼睛的形态、感光分子和实际视觉如何分别演化。",
     "d": "life-science"
   },
   "/life-science/knowledge-base/进化专题--社会性的进化": {
     "t": "社会性的进化：利他、亲缘选择与群体选择",
-    "e": "利他在亲缘收益超过成本时，能靠帮助带有相同基因的亲属留下。这要求遗传相关，高姐妹亲缘依赖单配等条件；非亲属还要重复互动与惩罚，群体选择常是另一种记账。",
+    "e": "从吸血蝙蝠分享食物到工蜂与裸鼹鼠的繁殖分工，亲缘、长期伙伴关系和群体差异怎样成为合作演化的证据？",
     "d": "life-science"
   },
   "/life-science/knowledge-base/进化专题--语言的进化": {
-    "t": "语言的进化：FOXP2、布洛卡区与符号能力",
-    "e": "语言是发声、序列学习与社会认知的重组，真正少见的是可无限嵌套的递归。喉位和听觉只说明语音硬件就绪，不等于已有句法；FOXP2 是回路节点，不是单独打开语言的开关。",
+    "t": "语言的进化：声道、听觉与组合表达",
+    "e": "猕猴声道、尼安德特人耳骨和现代手语分别保存了哪些证据？从发声、听觉与组合表达理解语言演化的推断范围。",
     "d": "life-science"
   },
   "/life-science/knowledge-base/进化专题--飞行的进化": {
     "t": "飞行的进化：昆虫、翼龙、鸟与蝙蝠",
-    "e": "动力飞行至少四次独立解决升力、推力、控制与能量，昆虫的翅却不是前肢改装。滑翔不等于持续拍打；树栖起源只是鸟类飞行的一种假说，地栖拍打是另一条路径。",
+    "e": "拍动的蛾翼、压在岩板上的翼龙薄膜、始祖鸟和早期蝙蝠骨骼，各能说明动物如何飞，又留下哪些飞行起源的问题？",
     "d": "life-science"
   },
   "/life-science/knowledge-base/进化专题--驯化": {
-    "t": "驯化：动物、植物与自我驯化",
-    "e": "驯化先是物种进入人类身边的生态位，选择随后跟上，只选温顺也能牵出整套综合征。不落粒等性状是收获约束下的清单，不是统一配方；自我驯化的基因组印记仍未定论。",
+    "t": "驯化：麦穗、家猪与早期犬的证据",
+    "e": "炭化麦穗、家猪古 DNA 与早期犬遗骸记录了驯化的不同阶段。耕种、种群谱系和动物行为分别能说明什么？",
     "d": "life-science"
   },
   "/life-science/knowledge-base/进化心理学基础": {
     "t": "进化心理学基础",
-    "e": "进化心理学主张大脑含有被自然选择塑造的心理机制，它们随环境激活，不是不可改变的本能。择偶的跨文化差异只是统计趋势；适应故事容易事后编造，描述也不等于为现状发许可证。",
+    "e": "实验测到的是恐惧、注意，还是任务里的选择？通过视觉搜索、规则推理和择偶研究，理解进化心理学怎样检验关于过去的假说。",
     "d": "life-science"
   },
   "/life-science/knowledge-base/进化机制--evo-devo": {

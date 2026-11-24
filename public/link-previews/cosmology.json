@@ -30,63 +30,163 @@
     "d": "cosmology"
   },
   "/cosmology/frontier/cmb-inflation-tests": {
-    "t": "下一代 CMB 实验对暴胀的检验：寻找宇宙最初的引力波",
-    "e": "下一代微波背景实验仍在寻找暴胀预言的原初引力波，原初偏振指纹尚未被确认。银河尘埃曾被当成宇宙起源信号，去透镜与多频段前景分离仍是未完成的门槛。",
+    "t": "微波背景的 B 模式怎样检验宇宙暴胀",
+    "e": "微波背景里已经测到 B 模式偏振。研究者用不同频率辨认银河前景，用引力透镜模板估计传播效应，再约束其中可能来自暴胀的那一部分。",
     "d": "cosmology"
   },
   "/cosmology/frontier/cosmic-reionization": {
-    "t": "宇宙再电离与第一代恒星：JWST 正在逼近的\"宇宙黎明\"",
-    "e": "再电离是延展过程，主要电离源是早期星系还是类星体，至今仍有争议。第一代恒星从未被直接观测到，最接近的天体仍只是候选，高红移宇宙黎明和再电离的弥散21厘米信号尚待独立确认。",
+    "t": "宇宙再电离与第一代恒星",
+    "e": "微波背景、类星体吸收与21厘米观测从不同角度限定氢再电离，JWST的LAP1-B光谱则给出了第一代恒星族群的候选证据。",
     "d": "cosmology"
   },
   "/cosmology/frontier/desi-dark-energy": {
-    "t": "DESI 与演化的暗能量：宇宙学常数的挑战",
-    "e": "暗能量状态方程似乎随宇宙年龄改变，这是强暗示，还不是发现。显著性随超新星样本浮动，BAO同时约束横向距离和径向膨胀；绝对标定与膨胀史形状的约束须区分。",
+    "t": "DESI 如何检验暗能量是否随时间变化",
+    "e": "从DESI的横向和径向距离比开始，比较不同超新星资料和2026年莱曼森林分析如何改变暗能量模型的拟合。",
     "d": "cosmology"
   },
   "/cosmology/frontier/hubble-tension": {
-    "t": "哈勃张力：宇宙学的5σ裂缝",
-    "e": "本地阶梯与早期宇宙反推的膨胀率长期对不上，分歧的真正根源仍无人知道。新物理方案往往在别的观测上添出新问题，还没有被学界广泛接受。",
+    "t": "哈勃张力中的膨胀率从哪里来",
+    "e": "哈勃张力来自不同方式估计今天的膨胀率。比较本地距离网络、早期微波背景、透镜时延和引力波各自读到的东西。",
     "d": "cosmology"
   },
   "/cosmology/frontier/interstellar-objects": {
-    "t": "星际访客元年：从奥陌陌到 3I/ATLAS，一个新兴学科的诞生",
-    "e": "从奥陌陌的无彗发加速到3I/ATLAS的分子与同位素测量，星际天体正在成为研究其他行星系统的样本。轨道、光谱与群体预测各有条件，三次来访还不足以给整个族群定型。",
+    "t": "从奥陌陌到 3I/ATLAS，星际访客留下了什么证据",
+    "e": "星际来向由轨道确定，彗核和气体成分则要分别估计。奥陌陌、鲍里索夫和 3I/ATLAS 提供了三种观测条件，让研究者追问一次短暂来访能留下多少形成史。",
     "d": "cosmology"
   },
   "/cosmology/frontier/jwst-early-galaxies": {
-    "t": "JWST 与早期宇宙的\"过早成熟\"星系之谜",
-    "e": "早期亮星系偏多，把星系形成理论推向极限，却还不是对标准宇宙学的决定性推翻。红移是波长比，距离和年龄要结合宇宙学推算，光度拟合的质量还依赖星族模型，大视场也尚未把超额写成定案。",
+    "t": "JWST 怎样确认早期星系并估计它们的质量",
+    "e": "韦布望远镜用成像寻找早期星系候选，再用光谱辨认红移。对比两次后续核查，说明恒星质量如何估计，以及巡天怎样判断早期亮星系是否比模型预期更常见。",
     "d": "cosmology"
   },
   "/cosmology/frontier/k2-18b-atmosphere": {
-    "t": "K2-18b 大气之争：一次\"生命迹象\"声称的解剖",
-    "e": "K2-18b的DMS/DMDS候选吸收仍未获得跨方法的一致确认。独立重分析、新凌星和2026年后续工作分别检验噪声、分子身份与内部结构，显示海洋及生物来源仍需更多证据。",
+    "t": "K2-18 b 的凌星光谱能认出哪些分子",
+    "e": "K2-18 b 凌星时，韦布记录到恒星光随波长的减弱。不同团队用同一批数据、新凌星及实验室光谱检验甲烷、二氧化碳和含硫分子，借此限定大气与内部结构。",
     "d": "cosmology"
   },
   "/cosmology/frontier/nanohertz-gravitational-waves": {
-    "t": "纳赫兹引力波背景：脉冲星阵列开启引力波天文学新窗口",
-    "e": "四大脉冲星计时阵列同步给出纳赫兹引力波背景的证据，但来源并未钉死。社区称之为证据而非发现，黑洞双星最受共识，早期宇宙解释也未被排除。",
+    "t": "脉冲星的计时偏差怎样显出纳赫兹引力波",
+    "e": "脉冲星的射电脉冲到达时间稍有偏差。长年监测许多方向后，研究者用偏差随视线夹角的相关形状辨认纳赫兹引力波，并估计背景可能来自什么天体。",
     "d": "cosmology"
   },
   "/cosmology/frontier/neutrino-mass-cosmology": {
-    "t": "宇宙学正在逼近中微子质量：一把卡住下限的\"宇宙天平\"",
-    "e": "宇宙学给出的是中微子质量之和的上限，不是已经称出的质量，上限正在贴近振荡实验的下限。这个紧贴依赖宇宙学模型，一旦放开随时间变化的暗能量，缝就会松开。",
+    "t": "宇宙学怎样约束三种中微子的质量之和",
+    "e": "振荡实验测质量平方差，氚衰变限制有效质量，而 BAO 与微波背景在给定宇宙模型下限制质量之和。DESI 的分析展示了数据和模型怎样改变上限。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-audit-a-supernova-distance-residual": {
+    "t": "同一颗超新星出现在两行，怎样查清距离残差",
+    "e": "用 Pantheon+ 公布的光变行与造父变星宿主距离复算残差，区分标定、重复观测和哈勃流样本。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-audit-balmer-attenuation": {
+    "t": "两条氢谱线强度不成比例，怎样估计尘埃衰减",
+    "e": "复算巴耳末线比对尘埃的约束，用弱线误差和恒星吸收检查校正后的通量是否可信。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-cross-correlate-cmb-splits": {
+    "t": "把微波天空图分成两份再算功率谱",
+    "e": "对两份观测同一天空的图像比较自谱、互谱和差图，复算何时噪声均值会消失以及哪种污染仍会留下。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-decode-bao-distance-ratios": {
+    "t": "从重子声学振荡数据读出宇宙尺的比例",
+    "e": "复算 DESI 一行数据的横向与径向距离比，辨认绝对标定从何而来，以及相关误差怎样改变比值精度。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-dedisperse-a-radio-burst": {
+    "t": "低频的射电闪光迟到了，怎样把各频段对齐",
+    "e": "用快速射电暴的实测色散量复算到时差，试出错误的色散量如何留下斜率，并估计频率通道内剩余的展宽。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-differential-star-photometry": {
+    "t": "两张照片里的星都暗了，怎样找出哪颗真的变暗",
+    "e": "扣掉星点周围的天空背景，用同一画面的比较星校正透明度，再用一颗检查星验证结果。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-image-angular-scale": {
+    "t": "一张星系照片的宽度，怎样从像素换成光年",
+    "e": "先读出图像的天球刻度，再用角直径距离复算横向尺度，并检查裁剪、投影与边界定义。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-infer-eclipse-brightness-temperature": {
+    "t": "行星躲到恒星后面，怎样用变暗的一刻推算亮温",
+    "e": "以 HD 189733 b 的红外掩食资料为例，分开面积比与表面辐射，复算两个波段的行星亮温。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-light-echo-depth": {
+    "t": "恒星闪光后的亮环在变大，怎样推算被照亮的尘埃在哪",
+    "e": "结合光回声的延迟与投影半径，计算尘埃在恒星前后的位置，并检验扩张是否需要物质移动。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-parallax-versus-proper-motion": {
+    "t": "恒星在照片上挪了位置，怎样把视差从自行里拆出来",
+    "e": "用同一季节的观测估计线性漂移，再从相反视差因子的残差求视差并检验轨迹。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-radio-baseline-recovery": {
+    "t": "射电图很锐利，为什么一整片云却不见了",
+    "e": "分别用最长和最短基线估算能分辨与能恢复的角尺度，再用短基线或单天线数据检验缺失。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-recover-a-planet-mass": {
+    "t": "恒星和行星各自摇摆多快，怎样复算行星质量",
+    "e": "用飞马座 51 b 的公开半振幅检验两条速度曲线如何解除质量与倾角的简并，并核对不同研究为何给出不同质量。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-redshift-by-line-pattern": {
+    "t": "光谱上只有一个亮峰，怎样找证据确认它的红移",
+    "e": "把同一亮峰代入多个谱线候选，用预测的伴线、覆盖范围和误差检验哪种解释更可靠。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-rotation-curve-inclination": {
+    "t": "用星系两边的速度，复算盘面真正转得多快",
+    "e": "先消去星系整体运动，再按盘面倾角修正视线速度，用两侧与不同半径检查圆转近似。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-source-width-from-psf": {
+    "t": "图上的光斑有多大，怎样判断它是星系还是模糊的星点",
+    "e": "用同图未饱和星点估计仪器的模糊宽度，复算目标的本征宽度并判断是否已分辨。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-stack-a-tangential-shear": {
+    "t": "围绕前景星系叠加背景星系的切向形变",
+    "e": "把一组椭率转到各自的透镜方向，复算切向和交叉分量，并用随机点和背景源筛选检验信号。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-test-a-standard-siren-velocity": {
+    "t": "给近邻引力波标准汽笛扣除宿主的局部运动",
+    "e": "用 GW170817 论文的距离与速度复算哈勃常数的数量级，再检查局部流动修正和距离后验各带来多大影响。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-transit-ephemeris-window": {
+    "t": "下一次凌星何时发生，怎样给观测留够时间",
+    "e": "用已测中心时刻和周期推算未来凌星，传播计时误差，并核对多台望远镜的时间标度。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-volume-limited-sample": {
+    "t": "巡天目录里远处星系更亮，怎样检验是不是入选门槛造成的",
+    "e": "从通量门槛推回共同的光度门槛，手工建立一个体积限制样本，再按有效体积比较。",
+    "d": "cosmology"
+  },
+  "/cosmology/practice/cosmology-weigh-an-einstein-ring": {
+    "t": "从爱因斯坦环复算一座星系的投影质量",
+    "e": "用宇宙马蹄的环直径与两套光谱红移算出环内投影质量，并测试误读角度和距离会怎样改变结果。",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/black-holes": {
-    "t": "黑洞",
-    "e": "视界语言来自理想度规，真实黑洞要靠吸积、成像和动力学质量约束，照片或波形都不是终审。史瓦西解假定球对称、不旋转且不带电，不能直接套到每一个观测候选上。",
+    "t": "black-holes",
+    "e": "title: 黑洞 titleEn: Black Holes summary: \"从银河系中心的恒星轨道到天鹅座 X-1 的视差和偏振，黑洞的质量、周围气体与视界尺度分别由不同观测约束。\"",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/cosmic-inflation": {
-    "t": "宇宙暴胀",
-    "e": "暴胀是热大爆炸之前空间本身的指数膨胀，不是大爆炸的同义词，也不是物质在舞台上飞散。它处理视界与平坦疑难，但暴胀子、张量模和永恒暴胀的概率测度都还未闭合。",
+    "t": "cosmic-inflation",
+    "e": "title: 宇宙暴胀 titleEn: Cosmic Inflation summary: \"早期加速膨胀如何改变曾经能够互通的区域，并使空间显得近乎平坦。",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/stellar-evolution": {
-    "t": "恒星演化",
-    "e": "恒星长期供能来自核聚变，主序时压力梯度平衡引力。初始质量是演化主线，但金属丰度、旋转、质量损失和双星相互作用共同影响白矮星、中子星或黑洞的结局。",
+    "t": "stellar-evolution",
+    "e": "title: 恒星演化 titleEn: Stellar Evolution summary: \"开普勒用亮度振荡区分两类红巨星，Borexino 用中微子检验太阳核心的聚变。",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/中子星与脉冲星": {
@@ -137,6 +237,11 @@
   "/cosmology/knowledge-base/多信使天文学--nanograv-pta-gw-background": {
     "t": "NANOGrav与纳赫兹引力波背景",
     "e": "纳赫兹背景的指纹是脉冲星对随夹角变化的Hellings–Downs相关，不是各星共享的低频红噪声。十五年数据给出角相关证据；谱斜率带模型和统计误差，不能单凭中心值唯一确定来源。",
+    "d": "cosmology"
+  },
+  "/cosmology/knowledge-base/多信使天文学--sn1987a-neutrinos-before-visible-light": {
+    "t": "为什么超新星 SN 1987A 先传来中微子，几小时后才让星空变亮？",
+    "e": "1987 年 2 月 23 日，两座地下探测器记录到几十秒内聚集的少量事例。中微子为何会在可见光变亮前到达，这段先后又能说明哪些事？",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/多重宇宙假说": {
@@ -202,6 +307,16 @@
   "/cosmology/knowledge-base/太阳系--gas-giants": {
     "t": "气态巨行星",
     "e": "木星与土星以氢氦为主，天王星与海王星内部更富重元素。重力、磁场和热预算共同约束深部结构；环年龄、弥散核成因与行星迁移仍需明确模型条件。",
+    "d": "cosmology"
+  },
+  "/cosmology/knowledge-base/太阳系--hyakutake-ion-tail-far-from-the-comet": {
+    "t": "彗核远在数亿千米外，尤利西斯号怎么会穿过它的彗尾？",
+    "e": "尤利西斯号离百武彗星数亿千米，却先后为研究团队留下磁场和离子成分证据。飞船怎样辨认出自己穿过了彗尾？",
+    "d": "cosmology"
+  },
+  "/cosmology/knowledge-base/太阳系--juno-gravity-and-jupiter-deep-winds": {
+    "t": "木星的风吹多深，为什么要量飞船受到的引力？",
+    "e": "木星的彩色云带标记了上层风。朱诺号为何能从无线电的频率变化判断，部分喷流可能延伸到云下约三千千米？",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/太阳系--kuiper-belt-oort-cloud": {
@@ -429,6 +544,11 @@
     "e": "小麦哲伦云里这些变星几乎等距，周期对数与视星等才排成相对光度台阶。短讯没有几何零点，因而不是百万秒差距的尺子，也没有写出脉动机制；星族是后来才拆开的。",
     "d": "cosmology"
   },
+  "/cosmology/knowledge-base/宇宙学观测--lmc-distance-from-eclipsing-binaries": {
+    "t": "双星互相遮挡，天文学家怎么知道大麦哲伦云有多远？",
+    "e": "大麦哲伦云的两颗恒星轮流挡住彼此，光变、谱线与恒星表面亮度怎样合起来给出约五万秒差距？",
+    "d": "cosmology"
+  },
   "/cosmology/knowledge-base/宇宙学观测--shapley-curtis-1920": {
     "t": "1920 沙普利–柯蒂斯辩论：大银河与岛宇宙怎样在史密森被写成两套账",
     "e": "那一晚把银河尺度和旋涡身份绑成同一道题，两边各有部分真证据和错误假设，并立不是宣判。事后公报是加厚文本，不是当晚逐字稿；当时河外造父变星还没把两套账拆开。",
@@ -442,6 +562,11 @@
   "/cosmology/knowledge-base/宇宙学观测--supernova-acceleration-1998": {
     "t": "1998–1999：两支 Ia 型超新星样本怎样把加速写进哈勃图",
     "e": "两支样本不要并成一年：1998 年 Riess 等人是 16 颗高红移加 34 颗近邻，新写的 10 颗红移到 0.62；1999 年 Perlmutter 等人的 42 颗才到 0.83。平坦先验下的 7σ 与 9σ 不能挪到不假定平坦时的 2.8σ 到 4.0σ。偏暗是更远，不是粒子照片。",
+    "d": "cosmology"
+  },
+  "/cosmology/knowledge-base/宇宙学观测--why-distant-supernovae-fade-more-slowly": {
+    "t": "远处的超新星，为什么在望远镜里亮得更久？",
+    "e": "同一类超新星到了更大的红移，为什么连亮起到暗下去的时长都变了？暗能量巡天用 1504 颗超新星将这个效应同爆发本身的差异分开。",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/宇宙学观测--中微子探测器": {
@@ -664,6 +789,11 @@
     "e": "正常Ia型超新星通常是碳氧白矮星热核解体，校正后可作距离烛光。单简并与双简并都未被观测关成唯一通道，爆燃转爆轰的密度阈值仍是模型参数，标准化须检验群体变化是否带来亮度残差。",
     "d": "cosmology"
   },
+  "/cosmology/knowledge-base/恒星物理--white-dwarf-pulsations-and-a-solid-core": {
+    "t": "白矮星里面有没有结晶，为什么能从星光的起伏找线索？",
+    "e": "高质量白矮星 BPM 37093 的微弱亮度起伏，为内部结晶提供了线索。为什么同一组周期会给出不同的固体核心比例？",
+    "d": "cosmology"
+  },
   "/cosmology/knowledge-base/恒星物理--white-dwarfs": {
     "t": "白矮星",
     "e": "从质量—半径比例、表面重力和引力红移的交叉核对，理解电子简并的可检验后果；再把冷却速度接到光度函数。质量上限、组成推断和人口计数各有模型边界。",
@@ -702,6 +832,11 @@
   "/cosmology/knowledge-base/星系天文学--spiral-galaxies": {
     "t": "旋涡星系",
     "e": "旋涡星系的旋臂不是固定的一串恒星，否则较差旋转会把它们缠死。经典密度波让气体和恒星穿越图案，短寿命重现旋臂和潮汐驱动也是候选机制，近红外看到的老盘振幅通常弱于被年轻星点亮的光学臂。",
+    "d": "cosmology"
+  },
+  "/cosmology/knowledge-base/星系天文学--why-cluster-gas-strips-a-galaxy": {
+    "t": "星系穿过团内热气体，为什么它会留下一条气体尾巴？",
+    "e": "室女座星系团中的 NGC 4522 仍有可见的恒星盘，原子氢却离开了外盘。射电和光学图像如何追踪被团内气体吹走的物质？",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/星系天文学--哈勃星系形态序列": {
@@ -799,9 +934,19 @@
     "e": "地外文明搜寻以射电、光学和余热研究技术标志，零结果约束的是已覆盖的功率、频段和时间范围。德雷克方程只拆开未知，给不出文明总数；费米问题是期望与零检测的张力，不是证明文明不存在。",
     "d": "cosmology"
   },
+  "/cosmology/knowledge-base/系外行星--planet-transits-and-stellar-spin-direction": {
+    "t": "行星遮住恒星的一角，光谱怎么知道它往哪边走？",
+    "e": "行星从自转恒星的一边走到另一边，谱线依次失去不同方向的速度成分。HD 209458 b 和 HAT-P-6 b 展示了怎样读出轨道的投影朝向。",
+    "d": "cosmology"
+  },
   "/cosmology/knowledge-base/系外行星--transit-impostor-diagnosis": {
     "t": "假行星排查：一条光变曲线的三种解释",
     "e": "一条约1%的周期性变暗，既能像巨行星，也可能来自被亮星稀释的背景食双星。这个教学案例把亮度、颜色、光心和光谱放进同一套可计算的竞争解释，说明什么证据排除了什么。",
+    "d": "cosmology"
+  },
+  "/cosmology/knowledge-base/系外行星--trappist-1-transit-timing-planet-masses": {
+    "t": "行星经过恒星时经常迟到，天文学家为什么用它称重？",
+    "e": "TRAPPIST-1 的行星有时提早、有时推迟经过母星。这个微小的时差怎样揭示行星的质量和彼此作用？",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/系外行星--凌星法": {
@@ -872,6 +1017,11 @@
   "/cosmology/knowledge-base/致密天体--pulsar-timing-array": {
     "t": "脉冲星计时阵列",
     "e": "PTA以毫秒脉冲星到达时间的跨星角关联检验纳赫兹引力波。Hellings–Downs曲线需区分不同星与自相关；各阵列数据、显著性和噪声条件分别报告，双黑洞种群是可行来源而非唯一解释。",
+    "d": "cosmology"
+  },
+  "/cosmology/knowledge-base/致密天体--s2-extra-redshift-near-the-galactic-black-hole": {
+    "t": "银河中心的 S2 星掠过黑洞，谱线为什么额外偏红？",
+    "e": "银河系中心的恒星 S2 在 2018 年掠过近心点。把天空位置与谱线一起测，可以测到狭义和广义相对论共同留下的额外红移。",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/致密天体--stellar-mass-black-holes": {

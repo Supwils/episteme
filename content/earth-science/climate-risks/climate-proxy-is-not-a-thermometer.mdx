@@ -3,7 +3,7 @@ title: 气候代用指标不是温度计
 title_en: "A Climate Proxy Is Not a Thermometer"
 summary: "冰芯气泡、树轮宽度和有孔虫壳体的氧同位素都不是直接读出的气温。解释这些记录需要现代观测、实验或物理模型的校准与验证，超出校准范围的推断要标明为推断。"
 status: published
-updated: 2026-11-04
+updated: 2026-11-18
 category: 气候风险
 field: 古气候
 tags:
@@ -42,24 +42,28 @@ $$
 
 校准可以来自现代仪器对照、实验、生理或地球化学关系，以及物理约束，不只来自一段仪器年代。但它必须涵盖相应环境条件。某项指标在温和湿润条件下与温度呈线性关系，不保证严重干旱或生长停滞后还保持同一斜率。外推可以做，新增的不确定性和模型假设也要进入结果。
 
-## 同位素练习：相同曲线可以有不同温度解释
+## 壳体氧同位素如何区分温度和海水变化
 
-同位素δ值比较样品与标准物质的同位素比值：$\delta=1000(R/R_{\rm std}-1)$，常以千分数表示。碳酸盐与水的标准标尺可能不同，实际计算必须使用一致约定；下面只研究相对于参考状态的变化，采用一个**虚构线性响应**，不把系数当作真实古温度标定式：
+同位素 $\delta$ 值比较样品与标准物质的同位素比值，常以千分数表示。碳酸盐与水可能采用不同标准，实际计算要先把标尺换成同一约定。为看清某个壳体读数如何对应多种海况，下面只比较相对于参考状态的变化，并以一个简化的线性关系说明计算。系数是这里设定的数值，适用于这段说明。
 
 $$
 \Delta\delta_c=-0.20\,\Delta T+\Delta\delta_w.
 $$
 
-温度变化用摄氏度，两个δ变化均以千分数为单位。若壳体指标增加0.8‰，海水组成不变时，模型推得降温4°C。但若海水组成同时增加0.4‰，相同壳体变化只需降温2°C。这不是挑选两个任意故事：它展示一个指标对两个输入的退化。
+温度变化用摄氏度，两个 $\delta$ 变化均以千分数为单位。若壳体指标增加 0.8‰，海水组成不变时，模型推得降温 4°C。若海水组成同时增加 0.4‰，相同壳体变化只需降温 2°C。测到一项变化，两种解释都能满足公式，因此还要有别的观测来约束温度或海水组成。
 
-现在另有独立温度信息，给出 $\Delta T=-1.5\pm0.5$°C；壳体变化为 $0.80\pm0.05$‰。按该教学模型，海水组分变化为 $0.80+0.20(-1.5)=0.50$‰。若两项误差独立、系数精确，传播后的标准差为
+再设另一项观测给出温度变化 $\Delta T=-1.5\pm0.5$°C，壳体变化为 $0.80\pm0.05$‰。假定两个正负范围都表示一个标准差，按上式，海水组分变化的中心值为 $0.80+0.20(-1.5)=0.50$‰。若两项误差独立、系数精确，合并后的标准差为
 
 $$
 \sigma_w=\sqrt{0.05^2+(0.20\times0.5)^2}
 \approx0.112\ \text{‰}.
 $$
 
-若温度信息与壳体指标共享校准或样品，独立假设可能不成立，还须加入协方差；真实关系的系数本身也有误差。这个练习的价值在于把“需要额外约束”化成可以检查的计算，而非说一句“代用指标不可靠”就结束。
+若温度估计与壳体指标共享校准或样品，两项误差可能同向或反向变化。此时方差还要加进协方差项。实际研究里的响应系数本身也有误差。用另一项观测能帮助拆分原来的两个未知量，最终区间有多宽，仍取决于两种观测怎样获得以及彼此如何相关。
+
+其中一种实际做法，是分别测有孔虫壳体的氧同位素和镁钙比。利亚等人在 2000 年用赤道太平洋沉积岩芯做了这样的重建，原文报告末次冰盛期所研究热带太平洋的海表比现代参照低约 $2.8\pm0.7$°C。镁钙比先用于约束温度，之后才可估计氧同位素记录里有多少变化与海水组成有关。这是特定岩芯与校准下的重建，覆盖不了所有海盆或季节。[3]
+
+镁钙比也含有非温度信号。格雷等人在 2018 年汇集大西洋、太平洋和印度洋 20 个站点的 440 份沉积捕获器与浮游拖网样品，对同一种表层有孔虫作校准。将两个不同的海水碳酸盐化学模型应用于末次冰盛期的深度序列，得到热带海表降温约 $2.4\pm1.6$°C 与 $1.5\pm1.4$°C。这里的范围彼此重叠，差别展示同一批测量会怎样受校准选择影响。研究区域和校准口径也与前一个赤道太平洋结果有别，几个数字适合用来理解推断条件。[4]
 
 ## 校准得很好，为什么重建仍可能偏
 
@@ -92,4 +96,5 @@ $$
 
 1. NOAA/NCEI. [Paleoclimatology](https://www.ncei.noaa.gov/products/paleoclimatology)。区分自然档案的测量序列与重建环境变量。
 2. National Research Council(2006). *Surface Temperature Reconstructions for the Last 2,000 Years*. National Academies Press. [报告](https://nap.nationalacademies.org/catalog/11676/surface-temperature-reconstructions-for-the-last-2000-years)。重建方法、校准、代表性与不确定性。
-3. NASA Earth Observatory. [Paleoclimatology: The Oxygen Balance](https://www.earthobservatory.nasa.gov/Features/Paleoclimatology_OxygenBalance/)。温度、海水同位素与冰量的共同影响；正文线性系数与数值均为独立教学模型。
+3. Lea, D. W., Pak, D. K. & Spero, H. J. (2000). Climate Impact of Late Quaternary Equatorial Pacific Sea Surface Temperature Variations. *Science* 289, 1719–1724。[论文 DOI](https://doi.org/10.1126/science.289.5485.1719)；[NOAA 原始数据与元数据](https://www.ncei.noaa.gov/access/paleo-search/study/2540)。正文所用简化方程与示例误差参数为单独设定。
+4. Gray, W. R. 等 (2018). The effects of temperature, salinity, and the carbonate system on Mg/Ca in *Globigerinoides ruber* (white): A global sediment trap calibration. *Earth and Planetary Science Letters* 482, 607–620，式 3–4 与图 9。[原论文](https://weldeab.geol.ucsb.edu/sites/secure.lsit.ucsb.edu.geol.d7_weldeab/files/sitefiles/publications/Gray%20et%20al%202017.pdf)。

@@ -6,7 +6,7 @@ import type {
 import { groupBacklinks } from "@/lib/backlinks";
 import { DOMAINS } from "@/lib/data";
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
-import { getDomainConfig, getSectionConfig } from "@/lib/new-domains";
+import { getSectionConfig, PRACTICE_SECTION } from "@/lib/new-domains";
 import { notFound } from "next/navigation";
 
 // Same accent source as <CrossDomainBadge> — the badge itself stays server-only
@@ -17,12 +17,12 @@ const ACCENT_BY_DOMAIN: Record<string, string> = Object.fromEntries(
 );
 
 export function DomainSectionList({ domain, section }: { domain: string; section: string }) {
-  const domainConfig = getDomainConfig(domain);
   const sectionConfig = getSectionConfig(domain, section);
-  if (!domainConfig || !sectionConfig) notFound();
+  if (!sectionConfig) notFound();
 
   const items = createKnowledgeSection(domain, section).getAll();
   const accent = sectionConfig.accent;
+  const defaultCategory = section === PRACTICE_SECTION.key ? "基础练习" : sectionConfig.label;
 
   const entries: SectionListEntry[] = items.map((item) => ({
     slug: item.slug,
@@ -30,7 +30,7 @@ export function DomainSectionList({ domain, section }: { domain: string; section
     titleEn: item.titleEn,
     excerpt: item.excerpt,
     tags: item.tags,
-    category: item.category || sectionConfig.label,
+    category: item.category || defaultCategory,
     info0: item.info[0]?.value,
   }));
 

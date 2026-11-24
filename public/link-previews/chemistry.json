@@ -1,27 +1,27 @@
 {
   "/chemistry/concepts/acid-strength-is-not-concentration": {
     "t": "酸的强度不是浓度",
-    "e": "酸的强度是把质子给出去的倾向，浓度是一定体积里有多少这种物质。弱酸可以很浓，强酸稀释后仍不改成弱酸。酸碱度同时受强度和浓度影响。",
+    "e": "室温下，浓度相差约五十八倍的乙酸与盐酸，在理想模型中能有相近的 pH。这个算例把酸的强度、分析浓度、解离比例与电极读数分开。",
     "d": "chemistry"
   },
   "/chemistry/concepts/acids-and-bases": {
     "t": "酸与碱",
-    "e": "酸碱描述的是最普遍的化学行为：谁给出质子、谁接住质子；酸不一定危险，碱也不一定温和，血液、土壤与海洋都受这套语言支配。",
+    "e": "从苏打水中的碳酸氢根出发，追踪质子怎样在不同物种间转移，并用光谱实例解释路易斯酸碱如何把这套语言扩展到成键。",
     "d": "chemistry"
   },
   "/chemistry/concepts/analytical-titration": {
     "t": "化学分析与滴定",
-    "e": "分析化学要回答“里面有什么、有多少”，定量分析追求逼近精确而非估摸；滴定用已知浓度的溶液称量未知，再由体积读数换算化学计量。",
+    "e": "从俄勒冈溪水的一组 pH 记录出发，看滴定怎样用曲线估计当量点、换算样品的中和能力，再用一个空白校正算例说明结果可信到哪一位。",
     "d": "chemistry"
   },
   "/chemistry/concepts/aromaticity": {
     "t": "芳香性",
-    "e": "先检查环状轨道与电子态，再用六元环能级推导休克尔计数；以杂环孤对、非平面八元环和多类证据说明芳香、反芳香与非芳香的边界。",
+    "e": "从苯的等长碳键与环辛四烯的长短键出发，用环状轨道的能级解释休克尔规则，再看杂环孤对和大环的核磁共振怎样检验它的适用范围。",
     "d": "chemistry"
   },
   "/chemistry/concepts/atomic-structure": {
     "t": "原子结构",
-    "e": "从核与电子计数、氢原子径向概率和束缚/电离能谱，理解原子结构的可计算内容。轨道容量不等于填充顺序，物质的稳定也需要库仑作用与量子统计共同解释。",
+    "e": "从普通氢与重氢相隔不到 0.2 纳米的两条红线出发，理解原子核怎样影响光谱。再用氢的电子云和铁的电离能级区分探测概率、轨道容量与实际占据。",
     "d": "chemistry"
   },
   "/chemistry/concepts/battery-performance-safety-and-circularity": {
@@ -36,22 +36,22 @@
   },
   "/chemistry/concepts/bonding-theory": {
     "t": "价键理论与分子轨道理论",
-    "e": "以可手算的两态耦合、氧分子离子和氢分子解离比较价键与分子轨道近似，分清轨道图、总电子状态、可观测量与模型截断。",
+    "e": "从氧气实测磁性、氧分子离子键长和氢分子的断键极限，理解价键与分子轨道理论各自怎样组织电子状态、在哪些近似下能给出相同结果。",
     "d": "chemistry"
   },
   "/chemistry/concepts/buffer-systems": {
     "t": "缓冲体系",
-    "e": "同样的初始 pH，为何承受加酸扰动的能力不同？从共轭酸碱对、活度和缓冲容量的算例，理解缓冲的机制、近似与边界。",
+    "e": "两杯缓冲液可以有相同的 pH，却能承受不同分量的酸。用共轭酸碱对的算例解释缓冲容量，再从实测 HEPES 数据看升温会怎样改变读数。",
     "d": "chemistry"
   },
   "/chemistry/concepts/catalysis-and-equilibrium": {
     "t": "催化与平衡",
-    "e": "对同一净反应和相同热力学条件，纯粹的催化路径变化不改变平衡常数。有限时间产量、动力学选择性和开放装置的稳态组成仍可改变，需要与平衡结果分别判断。",
+    "e": "用葡萄糖旋光数据和一个可逆反应模型，解释催化怎样改变反应等待时间，以及为什么流动反应器的出口比例会随之改变。",
     "d": "chemistry"
   },
   "/chemistry/concepts/chemical-bond": {
     "t": "化学键",
-    "e": "从势能曲线、断键与成键账本、自由能和反应速率理解化学键；用材料连通性与弱束缚氦二聚体说明离子、共价、金属图像的用途与边界。",
+    "e": "从氢分子的解离光谱和氦二聚体的弱束缚测量，理解键长、键能和刚度各自反映什么，再看原子连接怎样决定食盐、石墨与金刚石的性质。",
     "d": "chemistry"
   },
   "/chemistry/concepts/chemical-equilibrium": {
@@ -227,6 +227,26 @@
   "/chemistry/concepts/thermochemistry": {
     "t": "热化学",
     "e": "冰会自己融化，锈不会自己变回铁；放热不等于一定发生，反应是否自发由焓与熵共同决定，即吉布斯自由能，盖斯定律则源于焓是状态函数。",
+    "d": "chemistry"
+  },
+  "/chemistry/concepts/why-bigleaf-hydrangeas-turn-blue": {
+    "t": "同一种绣球能开粉花和蓝花，土壤里的铝在做什么？",
+    "e": "早期研究在蓝色细胞里测到了比红色细胞更高的液泡 pH。土壤、铝的吸收、色素配位和细胞内酸度如何各自影响颜色？",
+    "d": "chemistry"
+  },
+  "/chemistry/concepts/why-clear-tap-water-leaves-kettle-scale": {
+    "t": "水龙头里流出的是清水，烧水壶底为什么越积越白？",
+    "e": "水中透明的钙离子与碳酸体系经过升温、逸气和冷却，会在壶壁留下矿物。烧壶模拟实验解释了附着的位置与时间。",
+    "d": "chemistry"
+  },
+  "/chemistry/concepts/why-road-salt-melts-ice-below-zero": {
+    "t": "路面已经低于零度，撒下的盐为什么还能让冰变成水？",
+    "e": "路上的冰遇盐后形成更难结冰的盐水。为什么融冰会吸热，盐水会重新结冰，而且道路上的盐还可能在其他季节进入河流？",
+    "d": "chemistry"
+  },
+  "/chemistry/concepts/why-sparkling-drinks-bubble-in-chains": {
+    "t": "汽水刚倒进玻璃杯，气泡为什么总从几个地方排队上升？",
+    "e": "一杯过饱和的饮料可以在许多位置失去二氧化碳，持续冒泡却常从固定的小地方开始。高速摄影揭开了玻璃与纤维上的起泡过程。",
     "d": "chemistry"
   },
   "/chemistry/figures/berzelius": {
@@ -734,6 +754,106 @@
     "e": "1965 年伍德沃德与霍夫曼用开链共轭多烯 HOMO 的端基相位，解释电环化反应的立体化学，以及热反应与光反应为何方向相反。",
     "d": "chemistry"
   },
+  "/chemistry/practice/chemistry-calorimeter-energy-correction": {
+    "t": "量热杯里的温度降了，怎样求出溶解吸收的热",
+    "e": "用已知能量校准系统热容，扣掉可比的温度背景，再把热量折算到每摩尔物质。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-chromatographic-resolution-triage": {
+    "t": "色谱上两座峰靠得太近，先该拉开间距还是缩窄峰宽",
+    "e": "从保留时间和峰宽区分分离改进的来源，选择下一项色谱对照，并用低含量杂质验证实际定量。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-concentration-cell-junction": {
+    "t": "同种金属的浓差电池，电压多出的几毫伏从哪里来",
+    "e": "用能斯特关系算理想开路电压，结合等活度空白、溶液互换与盐桥对照辨认额外的电势差。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-consecutive-reaction-harvest": {
+    "t": "想多留一点中间产物，反应应该在何时停止",
+    "e": "从原料、中间体与副产物的时间记录建立串联速率模型，复算收率高点与可接受的采样窗口。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-detection-limit-reading": {
+    "t": "化验单上的“未检出”，怎样放进一张比较表",
+    "e": "区分检出限、定量限和报告限，保留带阈值的记录，并测试换算法会不会改变样品排序。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-gypsum-thermal-mass-steps": {
+    "t": "从石膏的两级失重判断结晶水去了多少",
+    "e": "把热重台阶换算成每摩尔固体失去的水，再结合热信号和衍射数据检验中间相归属。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-initial-rate-model-check": {
+    "t": "从一张速率表找出哪种反应物真正改变了速度",
+    "e": "每次只比较一个浓度变化，算表观级数，再用新数据检查速率式在哪一段失效。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-isotope-effect-masked-step": {
+    "t": "换成重氢后反应只慢一点，怎样查是哪一步掩盖了差异",
+    "e": "比较本征和整轮周转的同位素效应，用等待时间模型识别遮蔽，再判断快速阶段和标签核查能说明什么。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-nitrate-label-reconciliation": {
+    "t": "两份硝酸盐报告怎么比，先看毫克称的是谁",
+    "e": "区分硝酸根质量、其中的氮质量和样品体积，再把报告值、稀释与误差放到同一口径。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-partition-weak-acid": {
+    "t": "一种弱酸留在水里还是进入另一相，怎样从 pH 估算",
+    "e": "先分清中性分子的分配与所有形态的总分布，再加入两相体积复算物料去向。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-ph-electrode-drift": {
+    "t": "pH 变了，怎样判断是水样变化还是电极漂移",
+    "e": "从两点校准重建电极的斜率和零点，再用未参与拟合的缓冲液检查报告值。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-polymer-mass-distribution": {
+    "t": "两卷塑料的平均链长一样，怎样看出分布不同",
+    "e": "先按分子条数平均，再按质量平均，用简化链群复算分散度并检查报告的测量口径。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-precipitation-after-mixing": {
+    "t": "两杯清液混在一起，会留下多少沉淀",
+    "e": "先算混合稀释后的离子积，再用平衡与物料账求固体量，并检查什么时候需要重建模型。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-process-mass-intensity": {
+    "t": "高产率路线一定省材料吗，给两份工艺记录称一次总账",
+    "e": "用同等产品作为分母，把原料、水和溶剂列入物料账，复算过程质量强度并核对回收边界。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-residence-time-conversion": {
+    "t": "平均停留时间一样，两台反应器为什么给出不同转化率",
+    "e": "把示踪出口曲线按流量和时间归一化，算出停留时间分布与一阶反应的实际转化率，再检查漏掉的尾部。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-standard-addition-matrix": {
+    "t": "同样多的成分在两种液体里给出不同信号，怎样重新校准",
+    "e": "对照溶剂曲线和同样品加标数据，求出未知浓度，并区分斜率变化与额外背景。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-tandem-ms-reference-match": {
+    "t": "两份样品的母离子一样重，怎样用碎片谱多排除一种解释",
+    "e": "读两份公开的咖啡因串联质谱，核对前体、碎片与中性质量差，并给共同出峰的候选安排独立验证。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-two-wavelength-unmixing": {
+    "t": "两种成分的颜色叠在一起，怎样从两个波长分别定量",
+    "e": "用已知的双组分吸光系数求浓度，比较不同波长搭配的抗误差能力，再用第三个波长或稀释结果检查模型。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-vapor-liquid-tie-line": {
+    "t": "从一条汽液相图的连线读出两相比例",
+    "e": "用真实纯物质蒸气压系数构造理想二元模型，由同温同压两相组成复算气相份额，并检查泡点和露点。",
+    "d": "chemistry"
+  },
+  "/chemistry/practice/chemistry-water-ion-balance": {
+    "t": "把一份水质化验单的正负电荷对上",
+    "e": "将主要离子的质量浓度换成电荷当量，找出造成不闭合的口径或漏项，并为下一次复核排序。",
+    "d": "chemistry"
+  },
   "/chemistry/reactions/acid-base-neutralization": {
     "t": "酸碱中和",
     "e": "酸碱中和的核心是 H⁺ 与 OH⁻ 结合成水，但中和不等于变成纯水；强弱、浓稀与 pH 是三件事，化学灼伤也不能靠用碱涂酸来处理。",
@@ -809,6 +929,11 @@
     "e": "1896 年瓦尔登让旋光的氯代琥珀酸经几步反应变成旋光相反的异构体；SN2 一步背面进攻、构型翻转，SN1 两步经碳正离子、趋于外消旋。",
     "d": "chemistry"
   },
+  "/chemistry/reactions/why-cut-apples-brown-at-different-speeds": {
+    "t": "苹果一切开就变褐，为什么不同品种的速度不一样？",
+    "e": "从十四种苹果切面的时间记录看酶、多酚、氧气和抗氧化物怎样相遇，以及初期颜色为何不能代表后来的变化。",
+    "d": "chemistry"
+  },
   "/chemistry/substances/ammonia": {
     "t": "氨",
     "e": "多项估计认为当今约一半人口的食物依赖合成氨化肥；氨是能形成氢键的极性小分子，并非天然就够用，合成氨让人类用空气造面包。",
@@ -872,6 +997,31 @@
   "/chemistry/substances/water": {
     "t": "水",
     "e": "几乎所有物质冷却时都会变密下沉，水在 4°C 以下却膨胀变轻，冰因此浮在水面；水是弯折的极性分子，而不是惰性的背景溶剂。",
+    "d": "chemistry"
+  },
+  "/chemistry/substances/why-chocolate-develops-a-white-bloom": {
+    "t": "巧克力表面的白霜，是可可脂还是糖跑了出来？",
+    "e": "白霜可以来自可可脂的重排与迁移，也可以来自糖的溶解和再结晶。两种机制在哪里分开，仪器怎样看出来？",
+    "d": "chemistry"
+  },
+  "/chemistry/substances/why-milk-sets-into-yogurt": {
+    "t": "牛奶没有蒸干，为什么会变成能用勺挖起来的酸奶？",
+    "e": "酸奶里的多数水仍在原处。乳酸改变酪蛋白颗粒，先前加热又改变乳清蛋白，两者共同决定凝胶怎样成形与出水。",
+    "d": "chemistry"
+  },
+  "/chemistry/substances/why-old-paper-yellows-and-becomes-brittle": {
+    "t": "旧书会发黄，也会一翻就碎，两种变化来自同一件事吗？",
+    "e": "纸的颜色能记录有色分子的形成，耐折程度则关乎纤维强度。纸张老化实验怎样让这两种损伤分别可测？",
+    "d": "chemistry"
+  },
+  "/chemistry/substances/why-photochromic-lenses-darken-and-clear": {
+    "t": "变色眼镜出门变暗，回到室内为什么又会变透明？",
+    "e": "从早期含卤化银的变色玻璃，到会转换分子形状的镜片，同一副眼镜如何随光谱与温度变化重设透光率？",
+    "d": "chemistry"
+  },
+  "/chemistry/substances/why-silver-tarnish-changes-color": {
+    "t": "银器先发黄又变黑，表面发生了什么？",
+    "e": "一层薄到肉眼看不见厚度的硫化物为什么会改变银器颜色？从馆藏银杯的彩斑读出空气、表面反应与薄膜干涉。",
     "d": "chemistry"
   }
 }

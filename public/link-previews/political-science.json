@@ -139,6 +139,11 @@
     "e": "法国大革命恐怖统治期间革命法庭正式处决约 16,594 人；政治暴力不是单一现象，本篇讲其类型学与韦伯所说的国家对暴力的垄断。",
     "d": "political-science"
   },
+  "/political-science/concepts/porto-alegre-budget-priority-rules": {
+    "t": "阿雷格里港的社区预算，怎样把缺设施的地区排到前面？",
+    "e": "阿雷格里港把社区偏好、人口与设施缺口放进公共投资排序。居民表达需求之后，分数、计划和施工各自改变了什么？",
+    "d": "political-science"
+  },
   "/political-science/concepts/power": {
     "t": "权力",
     "e": "权力不只是强制；本篇先区分权力是能力还是关系，再讲权力的三张面孔，并以斯坦福监狱实验的宣称为引子。",
@@ -294,6 +299,16 @@
     "e": "《邦联条例》下的中央政府连征税权都没有，谢司起义暴露了其松散；联邦制的思想谱系比美国更古老，也有多种面孔。",
     "d": "political-science"
   },
+  "/political-science/institutions/germany-1982-constructive-no-confidence": {
+    "t": "1982年的德国联邦议院，为何用同一票罢免并选出总理？",
+    "e": "1982年，联邦议院撤换施密特时必须选出科尔。建设性不信任投票把撤换政府的意愿与接手政府所需的多数放在一起。",
+    "d": "political-science"
+  },
+  "/political-science/institutions/ghana-2012-pink-sheet-petition": {
+    "t": "加纳2012年总统选举的粉色表单，为什么成了法庭证据？",
+    "e": "同一份投票站结果表可以帮助各方核对票数，也可能遗留空栏或签名争议。2013年加纳最高法院面对的问题是怎样从表单判断实际投票。",
+    "d": "political-science"
+  },
   "/political-science/institutions/impeachment-and-recall": {
     "t": "弹劾与罢免",
     "e": "约翰逊以一票之差躲过弹劾，尼克松在弹劾推进前辞职，克林顿被众议院弹劾而未被定罪；本篇讲弹劾的制度逻辑、全球实践与罢免这条直接民主路径。",
@@ -302,6 +317,11 @@
   "/political-science/institutions/interest-groups-and-lobbying": {
     "t": "利益集团与游说",
     "e": "“游说”源自议会大厅（lobby），1817 年纽约报纸已有此用法；利益集团不等于腐败，本篇讲人们为何结成利益集团以及游说的多种形式。",
+    "d": "political-science"
+  },
+  "/political-science/institutions/japan-1996-dual-candidacy": {
+    "t": "日本众议院选举中，选区落败的人为什么还能获得议席？",
+    "e": "日本1996年并行制选举以两张票决定不同席位，部分候选人可以同时出现于两种竞争。东京名单解释了选区票如何影响同党候选人的先后。",
     "d": "political-science"
   },
   "/political-science/institutions/judiciary-and-judicial-review": {
@@ -359,6 +379,16 @@
     "e": "1215 年约翰王在兰尼米德为《大宪章》加盖印玺，第 39 条规定自由人非经合法判决不得被逮捕监禁；“依法而治”不等于法治，司法独立是制度保障。",
     "d": "political-science"
   },
+  "/political-science/institutions/south-africa-2003-floor-crossing": {
+    "t": "南非议员2003年可以转党留席，为什么同一个门槛对小党不一样？",
+    "e": "2003年的南非修宪允许特定时段内转党议员保留席位，门槛按原党团人数计算。同样是一名议员，处在不同党团便有不同选择。",
+    "d": "political-science"
+  },
+  "/political-science/institutions/swiss-2020-double-majority": {
+    "t": "2020年瑞士这项倡议获得多数票，为什么还是没有通过？",
+    "e": "瑞士负责任企业倡议获得50.73%的全国赞成票，但未获州的多数。两个计票层次为什么会给出不同结果？",
+    "d": "political-science"
+  },
   "/political-science/institutions/the-electoral-college": {
     "t": "美国选举人团制度",
     "e": "2000 年戈尔普选票多出约 54 万却输掉大选，2016 年希拉里也是如此；本篇讲选举人团的制宪起源、运作机制，以及它是扭曲民主还是保障联邦制的争论。",
@@ -414,6 +444,11 @@
     "e": "2022 年俄罗斯入侵乌克兰后，西方把俄主要银行排除出 SWIFT，冻结其央行约 3000 亿美元储备；本篇讲制裁的类型、有效性之争与政治经济逻辑。",
     "d": "political-science"
   },
+  "/political-science/international-relations/elysee-1963-ratification-preamble": {
+    "t": "德法已签下《爱丽舍条约》，西德议会为什么还要加一段序言？",
+    "e": "1963年法德签署合作条约，西德联邦议院在批准法中重申同美国、英国和北约的联系。两份文件让国内多数和外交承诺同时可见。",
+    "d": "political-science"
+  },
   "/political-science/international-relations/failed-and-fragile-states": {
     "t": "失败国家与脆弱国家",
     "e": "1991 年索马里中央政府崩溃，此后成了“失败国家”的代名词，但那里也有正常运营的集市和侨汇网络；本篇梳理概念争议、主要案例与国家失败的原因。",
@@ -462,6 +497,11 @@
   "/political-science/international-relations/migration-and-refugee-politics": {
     "t": "移民与难民政治",
     "e": "1951 年《难民公约》为因迫害而逃离的人提供国际法保护，至今仍是难民保护的核心；本篇区分移民、难民与寻求庇护者，并分析移民议题的政治化。",
+    "d": "political-science"
+  },
+  "/political-science/international-relations/montreal-protocol-multilateral-fund": {
+    "t": "淘汰消耗臭氧层的物质，为什么还要设立多边基金？",
+    "e": "1990年伦敦会议同意为部分缔约方的履约增量成本安排资金。把淘汰期限、生产转换和资金资格放在一起，才能看见各国得以承诺的条件。",
     "d": "political-science"
   },
   "/political-science/international-relations/mutually-assured-destruction": {
@@ -674,6 +714,11 @@
     "e": "实验的核心是构造可信的反事实，随机分配让处理组与对照组在平均意义上可比；自然实验也不是任何自然事件，而需要近似随机的制度规则、边界或抽签。",
     "d": "political-science"
   },
+  "/political-science/methods/finland-basic-income-outcomes": {
+    "t": "芬兰的基本收入试验，为什么就业和生活感受给出不同结果？",
+    "e": "芬兰2017至2018年的试验发现，就业效果很小，填写问卷的领取者却更常报告经济安稳。两项结论怎样得来，又能回答多大范围的问题？",
+    "d": "political-science"
+  },
   "/political-science/methods/formal-models-game-theory": {
     "t": "形式模型与政治博弈论",
     "e": "形式模型不是把常识写成方程，而是迫使研究者明确行动者、信息、偏好与制度规则如何连接；它有意舍弃细节，问题在于简化能否隔离出一种政治逻辑。",
@@ -682,6 +727,11 @@
   "/political-science/methods/gerber-green-new-haven-gotv": {
     "t": "Gerber 与 Green 的纽黑文动员实验：上门、邮件和电话怎样改变投票",
     "e": "1998 年 Gerber 与 Green 在纽黑文把登记选民随机分到上门、邮件、电话或对照组，再用公共投票记录检验谁真的投了票；动员效果不是问卷里的“我被说服了”。",
+    "d": "political-science"
+  },
+  "/political-science/methods/india-village-council-women-water": {
+    "t": "印度村议会给女性保留主席职位后，为什么有些地方先修饮水设施？",
+    "e": "印度西孟加拉邦和拉贾斯坦邦的村议会保留职位后，饮水投入同向变化，道路投入方向却不同。当地提出的需求有助于解释这些差异。",
     "d": "political-science"
   },
   "/political-science/methods/process-tracing": {
@@ -707,6 +757,106 @@
   "/political-science/methods/text-as-data-political-analysis": {
     "t": "文本即数据与计算政治分析",
     "e": "把十万篇演讲输入模型，并不比细读十篇更客观；计算文本分析降低了规模成本，却没有消除语料选择、概念定义、标注与模型假设的问题。",
+    "d": "political-science"
+  },
+  "/political-science/practice/audit-exhausted-ranked-choice-ballots": {
+    "t": "排序选票耗尽后，怎样核对胜选者的多数",
+    "e": "用一张转移账核对每轮剩余选票、耗尽选票和多数门槛，再到缅因州官方结果核验两种分母。",
+    "d": "political-science"
+  },
+  "/political-science/practice/build-a-policy-diffusion-risk-set": {
+    "t": "邻市先采用一项政策，怎样整理证据判断有没有扩散",
+    "e": "把城市年度记录变成首次采用风险集，比较此前是否有邻市采用，并识别同年顺序和共同命令。",
+    "d": "political-science"
+  },
+  "/political-science/practice/compare-open-and-closed-amendment-rules": {
+    "t": "同一批议员换一条修正规则，怎样重算议案结果",
+    "e": "用议员的政策位置和两张表决路径，比较开放修正与封闭表决如何改变最终提案。",
+    "d": "political-science"
+  },
+  "/political-science/practice/compare-regime-claims-component-by-component": {
+    "t": "两地都定期选举，怎样核对竞争和参与是否真的相近",
+    "e": "对照虚构地区的参选、竞选、信息和复查证据，比较同分结果如何掩盖不同制度条件。",
+    "d": "political-science"
+  },
+  "/political-science/practice/compare-representation-per-seat": {
+    "t": "都是一张选票，为什么不同地方一席代表的人数差很多",
+    "e": "用自拟议席和人口复算每席代表人数，核对居民、登记选民与实际投票的口径，比较两套分配方案。",
+    "d": "political-science"
+  },
+  "/political-science/practice/compare-two-poll-waves-with-their-errors": {
+    "t": "支持率升了五个百分点，两次调查真能证明意见变了吗",
+    "e": "复算两份自拟独立抽样的比例差和误差范围，检查题目、目标人群与调查方式是否可比。",
+    "d": "political-science"
+  },
+  "/political-science/practice/count-pivotal-coalition-swings": {
+    "t": "票数不等于左右结果的机会，怎样数关键联盟",
+    "e": "列出加权表决中会因成员进出而翻转的联盟，比较票权、班扎夫指标和现实谈判条件。",
+    "d": "political-science"
+  },
+  "/political-science/practice/count-who-can-sustain-a-government": {
+    "t": "内阁自己没有过半，怎样查它能不能获得支持",
+    "e": "对一百席虚构议会列出最小获胜组合，分别核对内阁名单、信任投票与预算投票的多数要求。",
+    "d": "political-science"
+  },
+  "/political-science/practice/estimate-sensitive-opinion-with-a-list-experiment": {
+    "t": "不问每个人选了哪项，怎样估计一种敏感意见的比例",
+    "e": "由两份匿名清单的计数分布估计一种政策意见，复算均值差、标准误与回答暴露风险。",
+    "d": "political-science"
+  },
+  "/political-science/practice/follow-a-citizen-panel-recommendation": {
+    "t": "公民小组提出建议以后，怎样查它有没有进入决定",
+    "e": "对照虚构讨论小组的原建议、正式回应、执行和既有计划，分开逐项核对采纳与实际影响。",
+    "d": "political-science"
+  },
+  "/political-science/practice/map-who-pays-and-who-decides-across-levels": {
+    "t": "上级出钱、地方执行，怎样查哪一层能改变一项服务",
+    "e": "用虚构的场馆配套经费分清资助上限、本地负担、服务决定权与后续维护，再比较两地能否实际参加。",
+    "d": "political-science"
+  },
+  "/political-science/practice/read-a-security-council-vote-by-rule": {
+    "t": "九票赞成为什么有时还没通过？按规则读安理会投票",
+    "e": "依据《联合国宪章》第 27 条及安理会官方说明，对照自拟的程序、实质、弃权和不足九票四种记录。",
+    "d": "political-science"
+  },
+  "/political-science/practice/read-vote-cohesion-with-missing-members": {
+    "t": "表决记录显示全票一致，怎样核对党团实际上有多少人投票",
+    "e": "用党团赞成、反对、在场表态和未投票四列，计算投票一致度、参与率与未知意见的范围。",
+    "d": "political-science"
+  },
+  "/political-science/practice/rebuild-staggered-policy-comparisons": {
+    "t": "政策分批上线时，怎样用尚未上线的地区做对照",
+    "e": "把分期政策展开成批次和年份比较表，发现已处理对照造成的误判，并复算同暴露时长的平均效应。",
+    "d": "political-science"
+  },
+  "/political-science/practice/test-a-sanctions-rerouting-claim-with-mirror-trade": {
+    "t": "贸易经第三地改道了吗，怎样用两边海关记录复核",
+    "e": "用同一种商品的出口、进口和再出口账区分贸易转向、正常镜像差异和仍待证实的货源联系。",
+    "d": "political-science"
+  },
+  "/political-science/practice/test-a-sanctions-success-claim": {
+    "t": "政策在制裁后改变了，怎样检查两件事是否有因果关系",
+    "e": "用虚构外交材料核对要求、预告、实施与回应的时间，并区分已实施样本、提前让步和其他解释。",
+    "d": "political-science"
+  },
+  "/political-science/practice/test-an-accountability-forum": {
+    "t": "公布了投诉表，下一步怎样知道谁必须回答",
+    "e": "对比两套虚构班车投诉程序，逐项核对资料、答问、决定及复查权限，找出透明之后仍缺的环节。",
+    "d": "political-science"
+  },
+  "/political-science/practice/test-frame-coding-agreement-before-counting": {
+    "t": "统计政治发言里的框架前，怎样检查两人是否在数同一件事",
+    "e": "用双人编码的交叉表计算一致率与 κ，再根据分歧原文改规则、换样本复测。",
+    "d": "political-science"
+  },
+  "/political-science/practice/trace-a-veto-through-multiple-votes": {
+    "t": "两院都表决通过，为什么一项议案仍然没有生效",
+    "e": "在虚构两院和行政首长之间追踪同一议案的版本、退回与复议票数，核对谁在何时能阻止变更。",
+    "d": "political-science"
+  },
+  "/political-science/practice/verify-ceasefire-compliance-by-clause-and-time": {
+    "t": "读到停火被违反，怎样逐条核对期限、地点和证据",
+    "e": "从停火文件抽取义务和核查范围，将公开报告里的已核实行为、归属不明和无观察资料分别记录。",
     "d": "political-science"
   },
   "/political-science/thinkers/alexis-de-tocqueville": {

@@ -11,7 +11,7 @@ related:
 
 # 弗劳恩霍夫 1817：574 条暗线是刻度
 
-一片玻璃能把白光分成彩色，却也让望远镜的星点拖出彩边。十九世纪初，制造更好的消色差物镜，先要回答一个看似朴素的问题：不同玻璃究竟把“同一种颜色”折弯多少？如果只靠眼睛在渐变的红绿蓝中挑位置，今天和明天读到的角度就未必可比。约瑟夫·弗劳恩霍夫找到了一组已经刻在阳光里的标记：太阳光谱中的暗线。[1]
+一片玻璃能把白光分成彩色，却也让望远镜的星点拖出彩边。十九世纪初，制造更好的消色差物镜，先要回答一个看似朴素的问题：不同玻璃究竟把“同一种颜色”折弯多少？如果只靠眼睛在渐变的红绿蓝中挑位置，今天和明天读到的角度就未必可比。约瑟夫·弗劳恩霍夫（也译夫琅禾费）在太阳光谱的暗线里找到了稳定的标记。[1]
 
 他的论文题目谈的是玻璃的折射与色散，以及如何改进消色差望远镜。它收入慕尼黑皇家科学院《纪要》第5卷，正文页193–226。卷名涵盖1814与1815年，印本出版于1817年；ETH收藏的单行本也著录为1817年。卷标年份、实验发生时间和出版时间应分别理解，不能看见“1814–1815”就把1817年的印本误记成另一篇论文。[1][2]
 
@@ -23,11 +23,13 @@ related:
 
 重要的并非数目多得惊人，而是这些位置能承担测量基准。肉眼判断的颜色是一段范围，窄暗线则能把范围压成更清楚的参照。原文按这些位置列出玻璃及若干液体的折射数据。水和松节油出现在比较中，不意味着作者正在分析它们的成分，而是同一测量方法可以用于不同透明材料。[1]
 
+原著第 225 页的表三可以读出两种玻璃的差别。13 号火石玻璃在 B 线和 F 线处的折射率分别约为 1.62775 和 1.64826，两者相差 0.02051。9 号冕牌玻璃在同两条线处分别约为 1.52583 和 1.53605，相差 0.01022。后一种玻璃把同一段光谱的折射率拉开的幅度只有前一种的一半左右。对要配对的镜片来说，两条线各自的折射率告诉制镜者能折弯多少光，两数之差则补上了色散的信息。[1]
+
 ## 仪器造出的条纹，还是光源带来的结构
 
-一条暗纹可能来自光源，也可能来自仪器。弗劳恩霍夫改变入射孔径和装置的相对位置，检查线的位置与形貌，试图区分太阳光自身的结构和装置造成的效果。这些对照不能独自给出暗线的微观机制，却能削弱“全是棱镜偶然造出来的污点”这一解释。[1]
+一条暗纹可能来自入射光，也可能来自仪器。弗劳恩霍夫把进光狭缝放宽，细纹变得模糊甚至辨不出来；更换棱镜的材料和顶角之后，谱线随光谱整体展开，仍能从同一颜色区域和相对排列认出。他还用柱面镜把细长的光谱在横向展开，在改变入光装置后辨认出同一组线。这使他能区分随棱镜一同出现的偶然结构和已经存在于进光中的强度差异。[1]
 
-灯焰又提供了另一种对照。原文描述，一些火焰在接近D标记的位置产生明亮的线，而且能看出它由两条线组成。阳光中相应位置是暗的，某些火焰中则是亮的。这种对应后来对吸收与发射研究非常重要，但在这里还不能把后来的钠元素解释直接写成作者已经证明的结论。观察到位置相合，与知道是哪一种原子、通过什么能级跃迁造成，是不同层次的工作。[1]
+灯焰又提供了另一种对照。原文第 222 页记录了靠近 D 标记的一对亮线，间隔与太阳光谱的 D 暗双线相似。这个对应在后来有了实验解释：基尔霍夫和本生用实验室的发射和吸收结果来辨认元素。地面仪器收到的阳光还经过地球大气，像 B 附近约 687 纳米的吸收带来自地球大气中的氧。谱线出现在同一位置便足以充当光学刻度；如果要判断它来自哪里，还需要额外的光源或大气证据。[1][4][5]
 
 这种审慎也适用于沃拉斯顿。1802年的论文已报告太阳光谱里的少数暗的间断，并把它们解释成颜色分区的边界。弗劳恩霍夫所呈现的密集结构显然远超几条色带边界。他的贡献既包括更细致的观察，也包括把稳定谱线用于折射与色散的定量比较；若只说“他第一个看见暗线”，就会抹掉前人的观察与他自己的测量创新。[1][3]
 
@@ -59,11 +61,13 @@ related:
 - **[[光的色散与彩虹|光的色散与彩虹]]**：棱镜把不同波长分到不同方向，暗线才能显露为可定位的结构。彩虹说明材料折射率随波长变化，谱线测量则反过来为这种变化提供精细坐标。从连续的颜色观感走向稳定的角度读数，是定量色散研究的重要一步。
 - **[[geometric-optics-and-lenses|几何光学与透镜]]**：消色差物镜把不同玻璃和不同曲率配合起来，使选定颜色的焦点靠近。可靠设计既需要成像公式，也需要材料色散数据。暗线标尺解决后一个问题，因此仪器制造不能只把理论几何算准，还要把输入的材料参数测准。
 - **[[spectroscopy|光谱学]]**：同一装置看到不同光源具有不同结构，提供了把谱线作为光源特征的理由。但“特征不同”还不能直接推出“某元素存在”，后者需要实验室发射、吸收与天体观测的对应关系。这一区分有助于判断光谱测量究竟支持辨认、定量还是仅仅发现差异。
-- **[[young-1801-interference|杨的干涉研究]]**：薄膜干涉的条纹会随厚度和光路条件变化，太阳光谱暗线则在适当对照下保持光谱位置。两种暗纹看起来相似，却不能用同一个机制草率解释。改变仪器条件、比较光源、追踪条纹如何移动，才能从外观走向原因。
+- **[[experimental-design-and-uncertainty|实验设计与不确定度]]**：改变狭缝和棱镜让光谱图像变得更清楚或更模糊，也提供了识别暗线出处的对照。宽缝让不同入射方向的光在同一处重叠，细节可以因此被抹平。记录哪些线在什么条件下仍能辨认，给出的信息比只记一共数到多少条更完整。
 - **[[电磁波谱|电磁波谱]]**：B至H处在可见光范围，历史上的574条计数没有覆盖整个电磁波谱。今天把这些标记与波长或频率联系起来，能接入更宽的光谱体系；同时也要记得原作者直接读到的是测角装置中的位置，现代单位换算属于后来的表述层。
 
 ## 参考文献
 
 1. Fraunhofer, J. “Bestimmung des Brechungs- und Farbenzerstreuungs-Vermögens verschiedener Glasarten, in Bezug auf die Vervollkommnung achromatischer Fernröhre.” _Denkschriften der königlichen Akademie der Wissenschaften zu München_ 5 (1817): 193–226。[原始印本扫描，重点见202–205及220–221页](https://commons.princeton.edu/josephhenry/wp-content/uploads/sites/71/2021/01/Fraunhofer-1814-Denkschriften-der-Ko%CC%88niglichen-Akademie-der-Wissenschaften-zu-Mu%CC%88nchen.pdf)。
-2. ETH-Bibliothek. _VIII. Bestimmung des Brechungs- und Farbenzerstreuungs-Vermögens verschiedener Glasarten_，1817年单行本，馆藏Rar 5099。[馆藏与数字版本](https://doi.org/10.3931/e-rara-3769)。
-3. Wollaston, W. H. “A Method of Examining Refractive and Dispersive Powers, by Prismatic Reflection.” _Philosophical Transactions_ 92 (1802): 365–380。[原论文](https://doi.org/10.1098/rstl.1802.0014)。
+2. ETH-Bibliothek. _VIII. Bestimmung des Brechungs- und Farbenzerstreuungs-Vermögens verschiedener Glasarten_，1817 年单行本，馆藏 Rar 5099。[馆藏与数字版本](https://www.e-rara.ch/zut/content/titleinfo/1162692)。
+3. Wollaston, W. H. “A Method of Examining Refractive and Dispersive Powers, by Prismatic Reflection.” _Philosophical Transactions_ 92 (1802), 365–380。[皇家学会手稿档案](https://makingscience.royalsociety.org/items/l-and-p_12_30/paper-method-of-examining-refractive-and-dispersive-powers-by-prismatic-reflection-by-william-hyde-wollaston)。
+4. Kirchhoff, G., & Bunsen, R. (1860). [Chemische Analyse durch Spectralbeobachtungen](https://onlinelibrary.wiley.com/doi/abs/10.1002/andp.18601860602). _Annalen der Physik_. 见光谱化学分析及 D 线的讨论。
+5. European Southern Observatory (1992). [The Messenger, No. 67](https://www.eso.org/sci/publications/messenger/archive/no.67-mar92/messenger-no67.pdf). 见表 1B、地球大气的 687 与 760 纳米氧吸收带。

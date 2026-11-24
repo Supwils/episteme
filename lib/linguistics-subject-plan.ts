@@ -85,6 +85,30 @@ export const LINGUISTICS_SECTIONS: readonly LinguisticsSectionPlan[] = [
         level: 4,
         bridgeDomains: ["psychology", "mathematics"],
       },
+      {
+        slug: "when-fingerspelling-becomes-a-sign",
+        title: "在美国手语里，用手拼出的字母怎样变成一个词",
+        level: 3,
+        bridgeDomains: ["psychology", "arts", "computer-science"],
+      },
+      {
+        slug: "how-mandarin-puts-a-word-in-focus",
+        title: "声调已经在分辨字音，普通话怎样再把一个词说重",
+        level: 4,
+        bridgeDomains: ["mathematics", "education", "computer-science", "arts"],
+      },
+      {
+        slug: "why-a-listener-hears-a-vowel-that-was-not-spoken",
+        title: "录音里没有这个元音，为什么有人还是听见了",
+        level: 4,
+        bridgeDomains: ["psychology", "mathematics", "computer-science"],
+      },
+      {
+        slug: "how-a-whistle-carries-a-sentence-across-a-valley",
+        title: "隔着山谷听见一串口哨，为什么有人能听懂一句话",
+        level: 3,
+        bridgeDomains: ["universe-physics", "engineering", "psychology", "anthropology"],
+      },
     ],
   },
   {
@@ -163,6 +187,18 @@ export const LINGUISTICS_SECTIONS: readonly LinguisticsSectionPlan[] = [
         level: 2,
         bridgeDomains: ["philosophy", "mathematics"],
       },
+      {
+        slug: "when-an-answer-starts-before-the-question-ends",
+        title: "一句话还没说完，另一人为什么已经准备好接话",
+        level: 4,
+        bridgeDomains: ["education", "psychology", "engineering", "literature"],
+      },
+      {
+        slug: "why-wrote-a-letter-can-leave-it-unfinished",
+        title: "“写了一封信”以后，为什么还能说“没写完”",
+        level: 3,
+        bridgeDomains: ["literature", "philosophy", "engineering", "economics"],
+      },
     ],
   },
   {
@@ -229,12 +265,24 @@ export const LINGUISTICS_SECTIONS: readonly LinguisticsSectionPlan[] = [
         level: 4,
         bridgeDomains: ["psychology", "mathematics"],
       },
+      {
+        slug: "why-some-made-up-words-sound-round",
+        title: "一个词明明是现编的，为什么有人听出了圆角",
+        level: 4,
+        bridgeDomains: ["psychology", "arts", "political-science"],
+      },
     ],
   },
   {
     id: "history-typology-society",
     label: "历史、类型与社会",
     articles: [
+      {
+        slug: "how-yinz-became-a-city-word",
+        title: "匹兹堡人怎样把一句“你们”穿在身上",
+        level: 3,
+        bridgeDomains: ["sociology", "anthropology", "arts", "psychology"],
+      },
       {
         slug: "languages-change",
         title: "语言为什么会变化",
@@ -360,6 +408,18 @@ export const LINGUISTICS_SECTIONS: readonly LinguisticsSectionPlan[] = [
         title: "文字释读：未知符号怎样变成可检验的假说",
         level: 3,
         bridgeDomains: ["human-history", "philosophy"],
+      },
+      {
+        slug: "how-readers-find-words-in-unspaced-chinese",
+        title: "汉字之间没有空格，读者怎样找到一个个词",
+        level: 4,
+        bridgeDomains: ["computer-science", "education", "arts"],
+      },
+      {
+        slug: "why-du-fu-spring-view-stops-rhyming-in-mandarin",
+        title: "杜甫《春望》的“深、心、金、簪”，为什么今天听着不押韵",
+        level: 3,
+        bridgeDomains: ["literature", "engineering", "philosophy"],
       },
     ],
   },
@@ -521,6 +581,22 @@ export const LINGUISTICS_RELEASE_WAVES: readonly LinguisticsReleaseWave[] = [
       "multilingual-ai",
       "llm-and-linguistic-theory",
       "forensic-linguistics",
+    ],
+  },
+  {
+    id: "everyday-language-reading",
+    label: "日常表达与语言证据",
+    articleSlugs: [
+      "when-fingerspelling-becomes-a-sign",
+      "how-mandarin-puts-a-word-in-focus",
+      "why-a-listener-hears-a-vowel-that-was-not-spoken",
+      "how-a-whistle-carries-a-sentence-across-a-valley",
+      "when-an-answer-starts-before-the-question-ends",
+      "why-wrote-a-letter-can-leave-it-unfinished",
+      "why-some-made-up-words-sound-round",
+      "how-yinz-became-a-city-word",
+      "how-readers-find-words-in-unspaced-chinese",
+      "why-du-fu-spring-view-stops-rhyming-in-mandarin",
     ],
   },
 ] as const;

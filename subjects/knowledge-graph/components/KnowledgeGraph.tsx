@@ -36,7 +36,7 @@ export type KnowledgeGraphProps = {
   initialFocus?: string;
   /** Called once, after the first layout has drawn. */
   onReady?: () => void;
-  /** Build-time layout of the full graph (wire v3). */
+  /** Build-time layout of the full graph (wire v4). */
   initialPositions?: ReadonlyMap<string, { x: number; y: number }>;
 };
 

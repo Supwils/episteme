@@ -29,9 +29,129 @@
     "e": "激光雷达只能剥掉植被、看见地表起伏，不能穿透土壤，雨林下的密度重估仍要地面验证。高程异常可能是地质过程，人口估算带着数量级的不确定，吴哥衰落也是旱涝与水利失修叠合。",
     "d": "human-history"
   },
+  "/human-history/practice/history-audit-a-missing-census-entry": {
+    "t": "一个人没出现在普查表里时该如何查缺项",
+    "e": "从 1911 年英国普查抵制的馆藏记录出发，区分拒填、异地登记、索引失败和档案缺失，给结论保留上下限。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-audit-a-muster-roll": {
+    "t": "用军籍状态表分清纸面编制与实际点到的人",
+    "e": "复算福吉谷一支旅的月报，分清在册、当场和可执勤人数，并用同一人反复出现的清单检验变动解释。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-audit-a-petition-count": {
+    "t": "给一场历史请愿重建签名、动议和表决三张表",
+    "e": "用宪章运动的议会记录区分组织者报数、档案机构估计和议员表决，核查人数差异能支持哪一种历史判断。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-audit-photographic-versions": {
+    "t": "一张历史照片的哪个版本能支持你的展签？",
+    "e": "用兰格《移民母亲》的底片与印相练习辨认画面、修版和图说，为展签划出可见证据的边界。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-bound-voyage-route-counts": {
+    "t": "一条船走过四个港口，怎样画出有证据的迁移路线？",
+    "e": "用登船与下船登记的边际总数，给历史航线的人数画出可核对的范围，同时保留不在档案里的人。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-choose-informative-comparisons": {
+    "t": "怎样选一个能检验历史解释的对照案例？",
+    "e": "比较四个虚构港镇的机器采用史，区分反例、竞争机制和共同背景，并为下一步查档设定明确目标。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-compare-real-wage-baskets": {
+    "t": "工资涨了，日子更好过吗？用两份价目表做一次历史比较",
+    "e": "把旧工资账本和市场价目表配在一起，计算固定生活篮子的可负担程度，找出结论依赖哪些家庭和工时假设。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-harmonize-census-categories": {
+    "t": "普查表上的一类人消失了，怎样检查人口是否真的变了？",
+    "e": "对照两次美国人口普查的填报规则，重建一个能跨年比较的指标，并把无法回填的类别留在表里。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-link-people-across-records": {
+    "t": "同名者是同一个人吗？从两份档案重建一段生平",
+    "e": "试着用姓名、出生地、亲属与档号筛出候选，把确证、待定和排除分别记入一张人物对照表。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-map-a-disputed-boundary": {
+    "t": "让两条候选边界同时出现在一张历史地图上",
+    "e": "将 1846 年俄勒冈条约逐段译成地图指令，标出同一句话容许的两条水道，并用后续仲裁更新图例。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-read-a-strike-ledger": {
+    "t": "用停工工日重读一份劳工争议年报",
+    "e": "复算美国劳工统计局历史表里的事件数与损失工日，检查统计门槛、跨年停工和逐日参与怎样改变结论。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-read-insurance-map-layers": {
+    "t": "怎样用旧地图确认一栋建筑何时出现？",
+    "e": "从旧金山的火险地图练习定位、读图例和识别修订层，为一栋建筑写出带时间区间的档案说明。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-rebuild-an-excess-death-baseline": {
+    "t": "给历史死亡簿重建一条能说明来路的基线",
+    "e": "由同季节的旧记录估计原本预期死亡，再复算流行期间超额死亡，并检查人群、时间窗和死因口径。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-reconcile-archival-dates": {
+    "t": "同一件事为何有两个日期？把旧历档案排进一条时间线",
+    "e": "用华盛顿生日和英国历法改革拆开年首、日期编号与记录时间，为档案写一条可复查的换算说明。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-test-a-rail-timetable": {
+    "t": "用旧铁路时刻表检验一天内能否往返",
+    "e": "统一时区、营业日和换站时间后复算可走的行程，说明铁路通达为何不能直接写成日常出行机会。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-test-a-retrospective-interview": {
+    "t": "把口述中的亲历、听说和事后理解逐句标出来",
+    "e": "以日裔美国人乔治·阿祖马诺的访谈为例，区分总统命令、街头公告与个人记忆的证据范围，并练习校勘时间。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-trace-a-declaration-edit": {
+    "t": "从《独立宣言》草稿追到获准公开的文字",
+    "e": "对照手稿删改、草稿转录与早期印本，分别记录文字变动、文件权限和对删改动机的证据。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-trace-a-ration-coupon": {
+    "t": "从配给券和店账追查一户人家实际买到多少",
+    "e": "以英国战时儿童配给簿的规则为背景，核对领用、剪券、取货、退货和缺档各自能证明什么。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-trace-newspaper-reprints": {
+    "t": "三家报纸都这么说，有几条独立消息？",
+    "e": "练习用罕见措辞、异文和出版时间画转载关系，区分报道传得很广和事件得到独立核实。",
+    "d": "human-history"
+  },
+  "/human-history/practice/history-trace-policy-implementation": {
+    "t": "一道政令什么时候改变了人的生活？",
+    "e": "用美国内战时期三份原始文书拆开宣布、管辖与落实，再给地方档案里的行动分别找证据。",
+    "d": "human-history"
+  },
+  "/human-history/source-analyses/belitung-shipwreck-dated-bowl": {
+    "t": "沉船上的一只碗，能告诉我们船是哪年开的吗？",
+    "e": "印尼勿里洞沉船出水了一只刻着宝历二年纪年的长沙窑碗。一起看碗上的字、船木测年和成摞货物，可以分辨它们各自能说明多少年代和航线信息。",
+    "d": "human-history"
+  },
+  "/human-history/source-analyses/codex-mendoza-tochtepec-tribute": {
+    "t": "《门多萨手稿》画下的是贡赋清单，还是交货收据？",
+    "e": "托奇特佩克的一页贡赋记录列出衣料、羽毛和金饰。图像与西班牙语注释写出了征收要求，还给实际生产和交付留下了哪些问题？",
+    "d": "human-history"
+  },
+  "/human-history/source-analyses/dejima-factory-day-registers": {
+    "t": "出岛商馆的日簿，记录了怎样一道对外边界？",
+    "e": "荷兰商馆迁到长崎出岛后，管桥的人、传话的通事和办理交接的馆长都进入日簿。连船遇风返港，也让同一份记录多出一个版本。",
+    "d": "human-history"
+  },
   "/human-history/source-analyses/domesday-book-source-analysis": {
     "t": "《末日审判书》：从一条庄园记录读出什么",
     "e": "对读Patcham原条目与数字化摘要，复算三时点价值、评估变化和汇总差异，区分财政单位、人口外推与历史原因。",
+    "d": "human-history"
+  },
+  "/human-history/source-analyses/dresden-codex-venus-table": {
+    "t": "玛雅抄本的金星表为什么需要一页订正？",
+    "e": "德累斯顿抄本用584天排出一轮金星表，并在另一页留下校正数值。认识两处如何配合，可以看见观测、历法和仪式怎样同时使用一张表。",
     "d": "human-history"
   },
   "/human-history/source-analyses/dunhuang-manuscripts-source-analysis": {
@@ -44,9 +164,19 @@
     "e": "这份封建和解公文处理的是继承、司法与资源冲突，不是民主与人权的开端。最高宗教权威随即宣布它无效，后来的法治象征来自再颁布与后世重读。",
     "d": "human-history"
   },
+  "/human-history/source-analyses/nansen-identity-certificate-stamps": {
+    "t": "南森护照为什么要靠各国接着盖章？",
+    "e": "从1922年安排和一份留有签章的身份证明，可看见一张给无国籍难民的证件怎样使部分跨境旅行成为可能。",
+    "d": "human-history"
+  },
   "/human-history/source-analyses/oracle-bones-source-analysis": {
     "t": "甲骨文：占问、刻辞与历史事实之间",
     "e": "从典藏编号、墨迹与拓片读到命辞和验辞，用记录选择算例区分占问、预测与事件，并说明非王卜辞、断代和互证的范围。",
+    "d": "human-history"
+  },
+  "/human-history/source-analyses/pretoria-1956-women-pass-petition": {
+    "t": "1956年的比勒陀利亚请愿，为什么仍管登记簿叫通行证？",
+    "e": "南非1952年法案以废除旧通行证为名创设登记簿。四年后女性请愿者仍称它为通行证，因为新文件继续影响就业、迁居和家庭生活。",
     "d": "human-history"
   },
   "/human-history/source-analyses/rosetta-stone-source-analysis": {
@@ -54,9 +184,29 @@
     "e": "这块残碑首先是托勒密王权的宗教与政治法令，不是一台自动翻译机。三种文字并非逐字对译，破译靠长期协作与语言知识，而不是一人瞬间看懂。",
     "d": "human-history"
   },
+  "/human-history/source-analyses/songo-mnara-glass-beads": {
+    "t": "斯瓦希里港城的玻璃珠，在哪里变成珠子？",
+    "e": "松戈姆纳拉出土的折叠玻璃珠，可能用远道而来的玻璃在东非沿岸制成。探方里的瑕疵珠、玻璃管和彩线成分，怎样支持这个推断？",
+    "d": "human-history"
+  },
+  "/human-history/source-analyses/ur-copper-complaint": {
+    "t": "乌尔的一封铜锭投诉，为什么还在卖家手里？",
+    "e": "古巴比伦时期乌尔出土的泥板记下了一笔未按约交货的买卖。从信中的口信、验货和使者，可以看见跨海交易怎样处理争议。",
+    "d": "human-history"
+  },
   "/human-history/source-analyses/village-archive-evidence-workshop": {
     "t": "消失村庄的六份档案：历史解释工作坊",
     "e": "用一组明确虚构的税册、工程计划、赈济记录、沉积材料与口述，亲手检验户数减少、洪灾与迁村之间的解释，学习怎样写出有证据层次的历史。",
+    "d": "human-history"
+  },
+  "/human-history/source-analyses/vindolanda-birthday-two-hands": {
+    "t": "罗马边境的一封生日请柬，为什么有两种笔迹？",
+    "e": "文多兰达木牍第 291 号是一封九月十一日的生日请柬。正文、末尾四行和背面的收信人信息，留下了两种笔迹的分工。",
+    "d": "human-history"
+  },
+  "/human-history/source-analyses/waitangi-two-language-texts": {
+    "t": "怀唐伊的两种条约文本，各自交出了什么权力？",
+    "e": "1840年的英语和毛利语条约都谈到将权力交给英国女王，却用不同的措辞界定首领保有的权力。两份文本及签署记录让分歧有迹可循。",
     "d": "human-history"
   },
   "/human-history/source-analyses/wpa-slave-narratives-source-analysis": {
@@ -116,7 +266,7 @@
   },
   "/human-history/knowledge/中世纪--维京人": {
     "t": "维京人",
-    "e": "维京人既劫掠也经商、定居和立法，头戴角盔的蛮族形象是后来的舞台发明。维京更像一种出行方式而不是统一民族，庭会上的平等也不包括奴隶。",
+    "e": "从林迪斯法恩书信、都柏林船材、波罗的海银币和纽芬兰的定年木片，理解维京时代的劫掠、贸易、迁移与地方权力。",
     "d": "human-history"
   },
   "/human-history/knowledge/中世纪--罗姆人": {
@@ -511,7 +661,7 @@
   },
   "/human-history/knowledge/文化交流--伊斯兰科学传播": {
     "t": "伊斯兰科学传播",
-    "e": "伊斯兰科学是多源合流后的再创造，不是只把希腊文献保管起来再送回欧洲。衰落不能收成一场战祸或一次神学批判，制度能否把知识循环复制更可检验。",
+    "e": "从巴格达的盖伦译本、花拉子密的代数和马拉盖的行星模型，追踪中世纪科学怎样在多种语言、城市和制度之间改变。",
     "d": "human-history"
   },
   "/human-history/knowledge/文化交流--佛教东传": {
@@ -616,7 +766,7 @@
   },
   "/human-history/knowledge/文明--美索不达米亚": {
     "t": "美索不达米亚",
-    "e": "两河城市文明由灌溉与城邦争霸催生，不是从苏美尔直线走到巴比伦的单一帝国剧本。汉谟拉比的同态复仇被说成法律面前人人平等，但这一说法只在理论上成立。",
+    "e": "从乌鲁克谷物账、汉谟拉比石碑和尼尼微泥板出发，理解两河流域的城市、贸易、王权和书写如何在三千年间改变。",
     "d": "human-history"
   },
   "/human-history/knowledge/文明--非洲文明": {
@@ -746,7 +896,7 @@
   },
   "/human-history/knowledge/近代--大西洋奴隶贸易": {
     "t": "大西洋奴隶贸易",
-    "e": "从航次与总体估计、贸易网络和保险诉讼理解强制制度，分开废贸易、废奴与实际自由，并核对长期影响研究及赔偿讨论的不同对象。",
+    "e": "从被掳者的自述、横渡大西洋的航次和各地法令，理解奴隶贸易如何运作、谁从中获利，以及禁运与获得自由之间的距离。",
     "d": "human-history"
   },
   "/human-history/knowledge/近代--奥斯曼帝国": {
@@ -791,7 +941,7 @@
   },
   "/human-history/knowledge/远古时期--农业革命": {
     "t": "农业革命",
-    "e": "区分栽培、驯化、定居与农业，借田螺山、奥哈洛和早期陶器理解多条路径，并分别计算土地、劳动、健康与制度的变化。",
+    "e": "从田螺山稻穗、库克沼泽的植硅体和安纳托利亚的动物骨骼出发，理解种植、驯化和定居为何在不同地方走出不同道路。",
     "d": "human-history"
   },
   "/human-history/knowledge/远古时期--大洋洲--波利尼西亚航海": {
@@ -801,7 +951,7 @@
   },
   "/human-history/knowledge/远古时期--大洋洲--澳大利亚原住民": {
     "t": "澳大利亚原住民",
-    "e": "澳大利亚原住民不是停滞在石器时代的落后一级，无农业不等于知识系统不精密。居住年代仍是有争议的区间，有没有农业的论战也没有定论，更不该成为衡量尊严的标尺。",
+    "e": "从马杰德贝贝岩棚、布季比姆水道和原住民社群留下的记录，理解澳大利亚各地的古老居住史、土地照护与近现代地权。",
     "d": "human-history"
   },
   "/human-history/knowledge/远古时期--概述": {

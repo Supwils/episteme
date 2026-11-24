@@ -24,6 +24,11 @@
     "e": "1977 年中国恢复高考，日本共通测试与韩国修能同样是可核对的时间表、题型与录取接口。利害一高，课程会被收成试卷表面，黛安娜·沃尔称之为洗刷效应。考试是制度，不是气质。",
     "d": "education"
   },
+  "/education/assessment-and-equity/how-paperwork-filters-student-aid": {
+    "t": "一张助学金申请表，为什么会左右谁能去上大学",
+    "e": "从一次美国助学金申请协助研究出发，分清正式资格、取得资助的过程，以及手续如何使机会在入学前就发生分化。",
+    "d": "education"
+  },
   "/education/assessment-and-equity/inclusive-education-and-disability": {
     "t": "融合教育：共同学习需要改变哪些条件",
     "e": "融合教育需要把共同空间转化为可访问的课程和实质参与。通过任务便利、入学到参与的分母和支持组织案例，区分环境障碍、个体需要、测量解释与权利要求，不以安置名称代替真实机会。",
@@ -51,7 +56,7 @@
   },
   "/education/cognition-and-memory/desirable-difficulty-is-a-condition": {
     "t": "必要难度：费力何时会帮助学习",
-    "e": "必要难度指某些费力安排在适当条件下有利于后来的保持与迁移。通过提取研究、面积题和假想结果表，区分目标加工与旁支障碍，并说明失败、计分与即时表现各自能支持什么结论。",
+    "e": "必要难度指某些费力安排在适当条件下有利于后来的保持与迁移。通过交错练习实验、面积题和假想结果表，区分目标加工与旁支障碍，并说明失败、计分与即时表现各自能支持什么结论。",
     "d": "education"
   },
   "/education/cognition-and-memory/memory-spacing-and-transfer": {
@@ -65,13 +70,28 @@
     "d": "education"
   },
   "/education/cognition-and-memory/project-star-class-size": {
-    "t": "田纳西 STAR：班额被随机之后测到了什么",
-    "e": "STAR在参与学校内随机分配学生与教师到三类班级。本文核对同期成绩与2001年远期报考的不同分母，解释转班、考生选择、机制和推广成本。",
+    "t": "田纳西 STAR：随机分到小班的学生，成绩和报考率怎样变化",
+    "e": "田纳西的校内随机试验怎样比较三种班级，为什么同期测验成绩和多年后的大学入学考试报考率要用不同的证据来读。",
     "d": "education"
   },
   "/education/cognition-and-memory/randomized-trials-in-education": {
     "t": "教育里的随机对照",
     "e": "随机分配建立有依据的对照，不等于每个样本精确平衡或能直接推广。本文用邀请、参与、整群相关与失访算例，解释意向处理、额外假设和结果测量。",
+    "d": "education"
+  },
+  "/education/cognition-and-memory/when-stories-pull-a-lesson-off-course": {
+    "t": "为什么一张难忘的照片，会让人忘了整页在讲什么",
+    "e": "从一篇讲闪电的文章出发，解释有趣的细节怎样改变读者组织信息的方式，以及故事何时能帮人理解科学。",
+    "d": "education"
+  },
+  "/education/cognition-and-memory/why-a-smooth-lecture-can-feel-like-learning": {
+    "t": "下课时觉得全听懂了，为什么自己讲起来会卡住",
+    "e": "从两项比较课堂与讲演的研究，看懂听讲的流畅感为何会影响对自身理解的判断，以及这些感受各能说明什么。",
+    "d": "education"
+  },
+  "/education/cognition-and-memory/why-more-notes-may-tell-less": {
+    "t": "笔记抄得更完整，为什么回头还看不懂",
+    "e": "比较手写和打字笔记的实验与复验，分清保存讲课原话、当时理解和后来复习需要的三类信息。",
     "d": "education"
   },
   "/education/cognition-and-memory/worked-examples-and-self-explanation": {
@@ -119,6 +139,16 @@
     "e": "夏季绝对下降、少增长与差距扩大是不同问题。本文对照季节研究与测量批评，手算月份换算、量尺扩张与失访，说明怎样读一个有条件的损失数字。",
     "d": "education"
   },
+  "/education/comparison-and-policy/when-retraining-shows-up-in-pay": {
+    "t": "学完一门新手艺，为什么工资过几年才看得出差别",
+    "e": "从美国四地的职业培训项目看上课、找到工作、留下来和收入上升如何发生在不同时间。",
+    "d": "education"
+  },
+  "/education/comparison-and-policy/why-transfer-credits-do-not-always-count": {
+    "t": "同样上过一门课，为什么转学后学分不一定算数",
+    "e": "从转学生的成绩单看课程被承认、计入总学分和满足专业要求之间的距离。",
+    "d": "education"
+  },
   "/education/curriculum-and-teaching/bilingual-education-is-a-design": {
     "t": "双语教育：把语言目标、学科任务和课程路径一起设计",
     "e": "双语教育的效果取决于目标、人群、学科语言、师资和后续路径。用同配比不同课表、语言与学科任务对照及波特兰抽签研究，区分支持义务、实际参加、标准差效应和课程衔接。",
@@ -164,6 +194,11 @@
     "e": "等待时间分为提问后与学生回答后的停顿。本文读罗的研究设计，配课堂转录与计数反例，区分参与、表达、理解和迁移，说明秒数为何不能独自评价教学。",
     "d": "education"
   },
+  "/education/curriculum-and-teaching/why-classmates-change-the-explanation": {
+    "t": "为什么同桌也没答对，两个人聊过却都懂了",
+    "e": "从大学遗传学课堂的两次近似问题出发，看讨论如何暴露各自漏掉的条件、何时只是随别人改了答案。",
+    "d": "education"
+  },
   "/education/education-technology/adaptive-systems-are-not-tutors": {
     "t": "自适应系统不是家教",
     "e": "布鲁姆 1984 年的“二西格玛问题”问的是如何用可扩展的方法逼近一对一辅导，不是宣布软件已能替代家教。卡内基梅隆的认知导师把解题步骤写成规则并给提示，它不是一个会关心学生的人。",
@@ -184,6 +219,11 @@
     "e": "教科文组织 2012 年巴黎宣言之后，开放教育资源被定义为可复制、改编、再分享的材料，威利用 5R 描述这种自由。许可是法律技术，材料仍有作者、语言、平台与维护劳动。",
     "d": "education"
   },
+  "/education/education-technology/subtitles-follow-story-or-hear-speech": {
+    "t": "看懂了字幕，为什么耳朵还跟不上",
+    "e": "同一部外语影片可以让观众理解情节，也可以帮助听者认出口音。两种字幕在这两个目标上提供不同线索。",
+    "d": "education"
+  },
   "/education/education-technology/teacher-labor-and-platforms": {
     "t": "教师劳动与平台",
     "e": "2020 年春季，许多学校几天内把教学搬上视频会议与作业平台，教师同时成了主播、技术支持和出勤统计员。平台留下之后，备课要适应模板，家长消息在下班后到达，劳动被重新度量。",
@@ -192,6 +232,16 @@
   "/education/education-technology/what-edtech-records": {
     "t": "教育技术记录了什么",
     "e": "学习管理系统把到场、提交、点击与停留变成可检索的日志。谁能看、看多久、能否导出给学生本人，写在合同、隐私政策和法规里，美国 1974 年的 FERPA 与欧盟 GDPR 是两套文本。",
+    "d": "education"
+  },
+  "/education/education-technology/when-the-university-entered-the-living-room": {
+    "t": "大学搬到客厅以后，谁把一门课撑起来",
+    "e": "从英国开放大学 1971 年的电视节目、邮寄教材和辅导网络看远程教育怎样成为一所大学。",
+    "d": "education"
+  },
+  "/education/education-technology/why-the-same-course-changes-online": {
+    "t": "同一门课搬到网上，学生经历了哪些变化",
+    "e": "两项大学课程研究比较网络与面授，解释课堂的效果、学生的选择和能够上课为何要分别看。",
     "d": "education"
   },
   "/education/frontier/ai-act-and-education-inference": {
@@ -257,6 +307,106 @@
   "/education/learning-foundations/what-is-learning": {
     "t": "什么是学习",
     "e": "1898 年桑代克把饿猫放进迷笼，记录逃脱时间如何随重复缩短，并提出效果律。学习若只等于“听懂了”，就无法对质；本条追问凭什么说学会了，是作业变对、能迁移，还是别的证据。",
+    "d": "education"
+  },
+  "/education/practice/adapt-an-open-learning-resource-with-a-rights-table": {
+    "t": "一份开放讲义能直接翻译重发吗？逐项检查再改",
+    "e": "用一张虚构课件的素材清单，核对开放许可覆盖范围、署名、学习任务和可读替代，再决定怎样发布改稿。",
+    "d": "education"
+  },
+  "/education/practice/audit-an-item-against-the-rest-of-the-test": {
+    "t": "两道题都约七成答对，为什么只有一道值得先复核",
+    "e": "用其余题的得分分组，计算同一题在各组的正确率与干扰项分布，再查错键、读题和构念变化。",
+    "d": "education"
+  },
+  "/education/practice/audit-language-demands-in-a-content-task": {
+    "t": "明明要比较证据，怎样判断长句把题变成了阅读测试",
+    "e": "在两种同内容题面中标出必要术语和可改写指令，用合成分组表核对表现差异与构念边界。",
+    "d": "education"
+  },
+  "/education/practice/audit-where-rubric-raters-disagree": {
+    "t": "两位评分者大多只差一级，怎样找出真正需要重看的答卷",
+    "e": "用双评交叉表复算精确、相邻与加权一致性，再按争议边界挑出适合复核的匿名样例。",
+    "d": "education"
+  },
+  "/education/practice/build-a-rubric-from-a-learning-claim": {
+    "t": "评分表究竟在评什么？先写一句你要证明的能力",
+    "e": "为一份成人信息素养任务设计三格评分表，用两份同分作品发现权重与判定规则中的问题。",
+    "d": "education"
+  },
+  "/education/practice/check-two-learning-representations": {
+    "t": "课件里有图又有表，怎样确认它们真的在帮助理解",
+    "e": "用模拟的逐小时降雨与累计量对照，画出表、图和文字的对应关系，找出能分辨理解与误读的新问题。",
+    "d": "education"
+  },
+  "/education/practice/choose-feedback-that-leaves-a-next-step": {
+    "t": "批注写完以后，学习者下一步到底能做什么",
+    "e": "对照同一张自拟说明卡的四条批注，选出最能帮作者处理当前缺口的一条，并约定如何查看修改证据。",
+    "d": "education"
+  },
+  "/education/practice/choose-which-worked-step-to-remove": {
+    "t": "看完例题就会了？选一步撤掉提示再试",
+    "e": "用图上路线长度的自拟样例，把整份解答改成逐步撤去支持的练习，并辨别需要补哪项知识。",
+    "d": "education"
+  },
+  "/education/practice/compare-cases-before-explaining": {
+    "t": "怎样选两道例子，让读者自己看出关键差别",
+    "e": "排列两组自拟热量故事，先让学习者写出相同和不同，再检验他们能否解释新情境中的保温与供热。",
+    "d": "education"
+  },
+  "/education/practice/compare-cluster-and-learner-weighted-results": {
+    "t": "四个培训小组的结果，为什么按组和按人算方向不同",
+    "e": "用一份成人培训的模拟分组试验，复算平均小组和平均学员两个目标，并记录招生人数怎样决定权重。",
+    "d": "education"
+  },
+  "/education/practice/compare-training-trends-before-and-after-a-change": {
+    "t": "课程改时段后到课率上升，怎样把原本也在涨的部分扣出来",
+    "e": "用两家成人培训中心的三个时点复算到课率差分，再判断需要哪些材料才能把差值解释为制度影响。",
+    "d": "education"
+  },
+  "/education/practice/compare-two-cut-score-panels": {
+    "t": "多少分才算达到要求，怎样复算专家小组给出的两条线",
+    "e": "用边缘达标者定义复算 Angoff 式阈值，分开专家差、整数取整和实际分类影响。",
+    "d": "education"
+  },
+  "/education/practice/distinguish-course-delivery-from-design": {
+    "t": "两个班都用了同一套方案，为什么先查实际做了什么",
+    "e": "为一次自拟成人课程核对计划、送达、参与及结果，从执行差异中找下一项证据，再决定方案该怎么改。",
+    "d": "education"
+  },
+  "/education/practice/link-two-forms-with-a-stable-anchor": {
+    "t": "两份卷的分数差了几分，怎样查连接它们的共同题有没有变",
+    "e": "用共同题和总分分别核对两个成人测验版本，比较简化平移在锚题漂移时会给出怎样的结果。",
+    "d": "education"
+  },
+  "/education/practice/map-what-a-course-actually-taught": {
+    "t": "教案写了“会比较证据”，课堂和测验给过这个机会吗",
+    "e": "为一节自拟口述史小课画出计划、实际活动和评分点的内容矩阵，定位一项被挤掉的学习机会。",
+    "d": "education"
+  },
+  "/education/practice/plan-two-matched-review-calendars": {
+    "t": "同样两次复习，怎样排进一张能核对的日历",
+    "e": "按固定交付日画出两份成人自学日历，匹配提取次数与反馈，再用延迟结果区分熟悉和能用。",
+    "d": "education"
+  },
+  "/education/practice/recompute-mastery-after-a-hinted-answer": {
+    "t": "一次带提示的答对，为什么不宜给掌握概率同样多的证据",
+    "e": "用简化的知识追踪模型复算一次作答更新，比较提示与无提示的参数，再用独立任务约束解释。",
+    "d": "education"
+  },
+  "/education/practice/reconcile-school-participation-denominators": {
+    "t": "八成孩子在校，先核对“在校”是怎样数出来的",
+    "e": "用同一张自拟人口表复算本地学籍、学龄净入学与近一周出勤，记录转学和访问缺失给比例带来的差异。",
+    "d": "education"
+  },
+  "/education/practice/reconcile-training-allocation-with-delivered-hours": {
+    "t": "预算把钱按需求加权以后，支持小时真的到了课堂吗",
+    "e": "用两家成人培训中心的虚构账表核对加权拨款、实际人员小时和未交付原因，区分分配与使用证据。",
+    "d": "education"
+  },
+  "/education/practice/trace-who-can-switch-training-tracks": {
+    "t": "课程说可以换轨，怎样从两期名单看出机会是否兑现",
+    "e": "用成人培训的自拟流向表区分转入、保持和离开，再将名额、申请与实际入读分开核算。",
     "d": "education"
   }
 }

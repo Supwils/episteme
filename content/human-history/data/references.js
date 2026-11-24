@@ -213,6 +213,11 @@ export const REFERENCES = {
   // Prehistory / paleoanthropology primary sources (peer-reviewed), added to
   // strengthen deep-past events that previously cited only popular syntheses.
   'hublin-jebel-irhoud': { author: '于布兰 等（Hublin et al.）', title: '杰贝尔依罗新化石与智人的泛非起源', titleEn: 'New fossils from Jebel Irhoud, Morocco and the pan-African origin of Homo sapiens', year: 2017, lang: 'en' },
+  'richter-jebel-irhoud': { author: '里希特等（Richter et al.）', title: '杰贝尔依罗古人类化石的年代与中石器时代的起源', titleEn: 'The age of the hominin fossils from Jebel Irhoud, Morocco, and the origins of the Middle Stone Age', year: 2017, lang: 'en' },
+  'grosman-nahal-ein-gev': { author: '格罗斯曼等（Grosman et al.）', title: '加利利湖畔的晚期纳图夫社群', titleEn: 'Nahal Ein Gev II, a Late Natufian Community at the Sea of Galilee', year: 2016, lang: 'en' },
+  'vidal-omo-kibish': { author: '维达尔等（Vidal et al.）', title: '东非早期智人的年代下限', titleEn: 'Age of the oldest known Homo sapiens from eastern Africa', year: 2022, lang: 'en' },
+  'ragsdale-africa-stem': { author: '拉格斯代尔等（Ragsdale et al.）', title: '非洲早期人群起源的弱结构模型', titleEn: 'A weakly structured stem for human origins in Africa', year: 2023, lang: 'en' },
+  'sehasseh-bizmoune': { author: '塞哈塞等（Sehasseh et al.）', title: '摩洛哥比兹穆恩洞穴早期中石器时代装饰物', titleEn: 'Early Middle Stone Age personal ornaments from Bizmoune Cave, Essaouira, Morocco', year: 2021, lang: 'en' },
   'wrangham-catching-fire': { author: '理查德·兰厄姆', title: '《生火：烹饪如何造就人类》', titleEn: 'Catching Fire: How Cooking Made Us Human', year: 2009, lang: 'en' },
   'dunbar-neocortex': { author: '罗宾·邓巴', title: '新皮层大小对灵长类群体规模的约束', titleEn: 'Neocortex size as a constraint on group size in primates', year: 1992, lang: 'en' },
   'green-neanderthal-genome': { author: '格林 等（Green et al.）', title: '尼安德特人基因组草图', titleEn: 'A Draft Sequence of the Neandertal Genome', year: 2010, lang: 'en' },

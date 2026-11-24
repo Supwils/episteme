@@ -124,6 +124,11 @@
     "e": "优先队列像急诊室，按紧迫程度而非到达顺序出队；堆靠堆序性把取最值和插入都降到对数时间，本文手算7个元素的建堆和一次extract-min。",
     "d": "computer-science"
   },
+  "/computer-science/algorithms/how-a-location-trace-is-matched-to-roads": {
+    "t": "定位点明明落在楼里，地图怎样判断车辆正在走哪条路？",
+    "e": "用一对平行道路解释地图匹配如何综合定位误差、道路连通和时间顺序，以及数据太稀时为何可能出现多种路线。",
+    "d": "computer-science"
+  },
   "/computer-science/algorithms/huffman-coding": {
     "t": "霍夫曼编码",
     "e": "1951年，学生Huffman为免去Fano课程的期末考试，找到了比Shannon-Fano更优的编码：用贪心反复合并频率最低的两个符号；本文讲构造过程并证明其最优性。",
@@ -509,6 +514,16 @@
     "e": "AlexNet用两块GTX 580显卡训练而成，成为深度学习革命的转折点；本文澄清GPU不是更强的CPU，讲Flynn分类与SIMD、SIMT，以及GPU如何源于图形渲染的数学。",
     "d": "computer-science"
   },
+  "/computer-science/concepts/how-a-long-list-feels-short-to-the-browser": {
+    "t": "一万条消息滑得很顺，浏览器同时画出了多少条？",
+    "e": "从聊天记录的滚动位置和行高入手，解释列表虚拟化怎样保留完整距离、只绘制附近内容，以及图片加载为何会让画面跳动。",
+    "d": "computer-science"
+  },
+  "/computer-science/concepts/how-a-sparse-file-can-be-bigger-than-its-disk-use": {
+    "t": "一个显示十 GiB 的文件，为什么实际可能只占几千字节？",
+    "e": "以只有末尾写入少量数据的文件为例，分清文件逻辑长度、零值区间和分配空间，并解释复制后体积暴涨的条件。",
+    "d": "computer-science"
+  },
   "/computer-science/concepts/human-computer-interaction": {
     "t": "人机交互",
     "e": "1968年恩格尔巴特在旧金山演示鼠标、超文本与实时协同编辑；本文说明人机交互不是把界面做好看，讲交互如何被量化与设计，以及从增强智能到图形界面的里程碑。",
@@ -737,6 +752,21 @@
   "/computer-science/concepts/webassembly": {
     "t": "WebAssembly",
     "e": "2017年3月四大浏览器同时宣布支持WebAssembly MVP，为C、C++、Rust提供可验证的低层编译目标；本文澄清它既不替代JavaScript也不等于原生，并讲线性内存、模块与验证。",
+    "d": "computer-science"
+  },
+  "/computer-science/concepts/what-a-screen-reader-gets-from-a-web-page": {
+    "t": "屏幕阅读器为什么能读出一个没有文字的按钮？",
+    "e": "跟着一个筛选图标从 HTML 走到无障碍接口，了解角色、名称、展开状态和焦点如何帮助用户操作。",
+    "d": "computer-science"
+  },
+  "/computer-science/concepts/why-screenshots-and-photos-compress-differently": {
+    "t": "为什么截图里的小字适合存成 PNG，而风景照片常用 JPEG？",
+    "e": "从一张文字截图和一张树影照片出发，追踪 PNG 的逐行预测与 JPEG 的图像分块，解释像素、清晰度和文件大小如何分开。",
+    "d": "computer-science"
+  },
+  "/computer-science/concepts/why-weekly-meetings-shift-across-time-zones": {
+    "t": "每周同一时间的会议，为什么在另一座城市突然提前一小时？",
+    "e": "沿纽约与上海的周期会议了解日历如何表达当地钟点、重复规则和例外，并解释夏令时切换时屏幕上的时间为何改变。",
     "d": "computer-science"
   },
   "/computer-science/concepts/write-ahead-log": {
@@ -1064,6 +1094,106 @@
     "e": "2003年本希奥等人发表《神经概率语言模型》，用神经网络把词映射到低维连续向量，即词嵌入；本文说明他不只是“深度学习三剑客”之一，讲他在蒙特利尔的坚持与主要技术贡献。",
     "d": "computer-science"
   },
+  "/computer-science/practice/audit-a-speedup-across-workloads": {
+    "t": "一个步骤快了一倍，怎样验证整项工作真的更快？",
+    "e": "从请求内耗时账算理论收益，再用冷热两组试验判断优化是否适合实际工作负载。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/backfill-a-table-with-concurrent-writes": {
+    "t": "旧表仍在接单，怎样回填新表而不让删除记录复活？",
+    "e": "用一致快照、事件水位、单键版本和删除标记核对回填，再验证迟到与重试。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/bound-backlog-under-a-burst": {
+    "t": "平均吞吐量够用，为什么两秒的高峰还是挤爆了队列？",
+    "e": "按秒画出到达、入队和完成的账，计算峰值积压，再验证限流与上游等待会怎样改变结果。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/bound-retries-with-an-end-to-end-budget": {
+    "t": "服务一慢，怎样算出重试会不会把它压得更慢？",
+    "e": "从调用树计算重试放大量，给尝试分配总截止时间，并核查幂等与错峰。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/check-a-build-for-hidden-inputs": {
+    "t": "同一个提交做出两个文件，怎样找出构建偷读的输入？",
+    "e": "用双构建比较、逐层解包与单变量对照，定位时间戳、环境和未声明依赖。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/compare-indexes-with-the-actual-scan": {
+    "t": "结果都是二十行，怎样判断哪条索引少读了数据？",
+    "e": "先区分候选扫描、过滤和返回行，再按查询范围、缓存与写入代价选择复合索引。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/debug-a-cached-language-variant": {
+    "t": "切换语言后还是旧页面，怎样查是缓存拿错了副本？",
+    "e": "用四次请求核对语言协商、缓存键和条件响应，找出错误是首次取错还是验证错了。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/design-a-test-without-an-exact-answer": {
+    "t": "一张复杂图没有标准答案，怎样给识别程序设计测试？",
+    "e": "通过平移和镜像生成可预期的图像变化，检查识别结果怎样随输入移动，再用小样例补足验证。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/estimate-errors-from-a-biased-trace-sample": {
+    "t": "追踪面板里的失败请求占一半，实际错误率有多高？",
+    "e": "按保留概率还原成功与失败请求的数量，检查两级采样、漏报和独立计数。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/find-future-data-in-a-prediction-test": {
+    "t": "预测模型离线表现很好，怎样找出它是否偷看了未来？",
+    "e": "为每个特征标记首次可用时间，按训练截点和标签成熟时间重做一遍回测。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/find-what-keeps-a-closed-view-in-memory": {
+    "t": "关掉页面后内存没有降，怎样查出是谁留住了对象？",
+    "e": "在同一操作点比较堆快照，沿保留路径定位引用，并用受控重放排除缓存与分配器的解释。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/reconcile-a-trace-across-uncertain-clocks": {
+    "t": "日志显示响应比请求还早，怎样重建可信的调用顺序？",
+    "e": "先用发送和接收建立因果顺序，再用时钟偏移的范围估算两段延迟。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/reject-ambiguous-json-before-validating-it": {
+    "t": "网关和后端对同一份 JSON 理解不同，怎样定位差异？",
+    "e": "从原始成员序列复查重复键，分别测试解码、校验和签名使用的表示。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/replay-a-lost-update-with-a-barrier": {
+    "t": "两次扣减都说成功，怎样稳定重现丢掉的一次更新？",
+    "e": "用栅栏控制并发读改写的顺序，验证原子操作、锁和业务不变量各自覆盖的范围。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/restore-a-database-before-a-bad-commit": {
+    "t": "备份显示成功，怎样证明数据能回到误操作之前？",
+    "e": "用基础备份、日志覆盖和业务核对表设计一次隔离恢复，计算丢失窗口与恢复耗时。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/review-pagination-with-tied-timestamps": {
+    "t": "翻到第二页时少了一条又重复一条，怎样修复分页顺序？",
+    "e": "用同一时间戳与两次请求之间的插入做试验，分清稳定排序、游标翻页和固定快照。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/size-a-bloom-filter-around-real-queries": {
+    "t": "索引说“可能有”，一天下来会多查多少次数据库？",
+    "e": "从真实查询分母估算布隆过滤器误报成本，手演删除冲突和完整重建条件。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/test-an-access-matrix-with-object-ownership": {
+    "t": "两个人都能打开编辑器，怎样确认只能改各自有权修改的文档？",
+    "e": "把身份、所在小组、文档归属和操作写成可运行的权限对照表。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/trace-a-broken-utf8-stream": {
+    "t": "下载时偶尔把一个字变成乱码，怎样找出是哪一步损坏了字节？",
+    "e": "用一份短字节流复现跨块字符，分别检查原始输入、解码状态和结束处理，再验证改动能承受任意分块。",
+    "d": "computer-science"
+  },
+  "/computer-science/practice/trace-join-row-multiplication": {
+    "t": "报表把一笔报名费算了三遍，怎样追到重复发生在哪一步？",
+    "e": "先用四张小表推演多对一和一对多连接，再用每场活动的独立小计还原应有总额。",
+    "d": "computer-science"
+  },
   "/computer-science/systems/bigtable-2006": {
     "t": "Bigtable：稀疏表、Tablet 与时间戳单元",
     "e": "2006年OSDI上发表的Bigtable把数据存成以行、列、时间戳为索引的稀疏表，按列族组织，并用Webtable举例；本文讲Tablet的三级定位以及对Chubby的依赖。",
@@ -1147,6 +1277,26 @@
   "/computer-science/systems/hotspot-jvm": {
     "t": "JVM：字节码、JIT 与垃圾回收",
     "e": "HotSpot的名字来自一个判断：值得优化的只是一小撮反复执行的热点代码，它的血统可追溯到Strongtalk与Self；本文讲剖面、内联与JIT编译，以及共用一份堆的各种垃圾收集器。",
+    "d": "computer-science"
+  },
+  "/computer-science/systems/how-a-download-resumes-at-the-right-byte": {
+    "t": "大文件下载中断后，软件怎样知道从哪个字节继续？",
+    "e": "跟随一次资料包下载，解释 HTTP 范围请求、文件版本和本地断点如何配合，以及为什么有时只能重新下载。",
+    "d": "computer-science"
+  },
+  "/computer-science/systems/how-parquet-reads-only-the-needed-columns": {
+    "t": "查询出租车行程时，为什么可以跳过文件里的许多字节？",
+    "e": "用纽约出租车行程的一个统计问题说明列块、行组和元数据怎样减少读盘，并指出过滤条件在哪些情形下帮不上忙。",
+    "d": "computer-science"
+  },
+  "/computer-science/systems/how-spreadsheets-decide-which-formulas-to-recalculate": {
+    "t": "改一个单价，电子表格怎样知道该重算哪些格子？",
+    "e": "跟着一份活动预算的改单价操作，追踪 Excel 的依赖、重算顺序和易失性函数，解释有时秒算、有时整表等待的原因。",
+    "d": "computer-science"
+  },
+  "/computer-science/systems/how-video-changes-quality-without-restarting": {
+    "t": "视频播着播着变模糊，播放器为什么还能接着上一帧往下播？",
+    "e": "沿 HTTP Live Streaming 的清单、分段和缓冲区，解释网络变慢时为什么能只给接下来的几秒换成更小的一版。",
     "d": "computer-science"
   },
   "/computer-science/systems/kademlia-2002": {
