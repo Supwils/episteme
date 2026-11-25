@@ -6,8 +6,9 @@ import { searchPhrasePage } from "./phrase";
 import type { SearchIndexArtifact } from "./types";
 import { normalizeSearchQuery } from "./query";
 
-const TITLE_LIMIT = 60;
-const BODY_LIMIT = 40;
+// Page both tiers together so a broad title match cannot bury matching passages.
+export const TITLE_LIMIT = 12;
+export const BODY_LIMIT = 20;
 
 export interface ServerSearchResult {
   title: string;
@@ -32,9 +33,18 @@ export interface SearchPage {
   /** Every match in scope (the selected domain, or all of them); the result
    *  lists are capped, this is not. */
   total: number;
+  pageCount: number;
+  titleTotal: number;
 }
 
-const EMPTY: SearchPage = { titleResults: [], bodyResults: [], facets: [], total: 0 };
+const EMPTY: SearchPage = {
+  titleResults: [],
+  bodyResults: [],
+  facets: [],
+  total: 0,
+  pageCount: 1,
+  titleTotal: 0,
+};
 
 /** MiniSearch scores every match anyway; asking for all of them only costs the
  *  mapping, and lets the domain filter and the facet counts see past the cap. */
@@ -59,7 +69,11 @@ function getTitleEngine(): SearchEngine | null {
   return engine;
 }
 
-export async function searchEverything(query: string, domain?: string): Promise<SearchPage> {
+export async function searchEverything(
+  query: string,
+  domain?: string,
+  page = 1
+): Promise<SearchPage> {
   const trimmed = normalizeSearchQuery(query);
   if (!trimmed) return EMPTY;
 
@@ -70,6 +84,7 @@ export async function searchEverything(query: string, domain?: string): Promise<
   // matched by title is not listed (or counted) twice.
   const body = searchPhrasePage(corpus, docs, trimmed, BODY_LIMIT, {
     section: domain,
+    offset: (page - 1) * BODY_LIMIT,
     exclude: new Set(allTitleHits.map((hit) => hit.url)),
   });
 
@@ -89,9 +104,15 @@ export async function searchEverything(query: string, domain?: string): Promise<
     : facets.reduce((sum, facet) => sum + facet.count, 0);
 
   return {
-    titleResults: titleInScope.slice(0, TITLE_LIMIT),
+    titleResults: titleInScope.slice((page - 1) * TITLE_LIMIT, page * TITLE_LIMIT),
     bodyResults: body.hits.map((hit) => ({ ...hit, subtitle: "" })),
     facets,
     total,
+    titleTotal: titleInScope.length,
+    pageCount: Math.max(
+      1,
+      Math.ceil(titleInScope.length / TITLE_LIMIT),
+      Math.ceil((total - titleInScope.length) / BODY_LIMIT)
+    ),
   };
 }

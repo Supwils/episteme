@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { parseSearchPage, searchPageHref } from "./search-navigation";
+import { PassageExcerpt } from "./PassageExcerpt";
 import SEARCH_STATS from "@/generated/search-stats.json";
-import { searchEverything } from "@/lib/search/server";
+import { searchEverything, TITLE_LIMIT, BODY_LIMIT } from "@/lib/search/server";
 import { normalizeSearchQuery } from "@/lib/search/query";
 import { SearchQueryInput } from "@/components/search/SearchQueryInput";
 import { DOMAINS } from "@/lib/data";
@@ -50,8 +53,31 @@ function SearchExits() {
   );
 }
 
+function ResultRange({
+  page,
+  perPage,
+  count,
+  total,
+}: {
+  page: number;
+  perPage: number;
+  count: number;
+  total: number;
+}) {
+  const offset = (page - 1) * perPage;
+  return (
+    <span className="text-fg-muted ml-2 font-normal">
+      第 {offset + 1}–{offset + count} 条 / 共 {total} 条
+    </span>
+  );
+}
+
 interface SearchPageProps {
-  searchParams: Promise<{ q?: string | string[]; domain?: string | string[] }>;
+  searchParams: Promise<{
+    q?: string | string[];
+    domain?: string | string[];
+    page?: string | string[];
+  }>;
 }
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
@@ -60,17 +86,19 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   const rawQuery = Array.isArray(params.q) ? params.q[0] : params.q;
   const query = normalizeSearchQuery(rawQuery ?? "");
   const domain = Array.isArray(params.domain) ? params.domain[0] : params.domain;
+  const page = parseSearchPage(params.page);
   const {
     titleResults: rawTitleResults,
     bodyResults: rawBodyResults,
     facets,
     total,
-  } = await searchEverything(query, domain);
+    pageCount,
+    titleTotal,
+  } = await searchEverything(query, domain, page);
+  if (page > pageCount) redirect(searchPageHref(query, domain, pageCount));
   const titleResults = rawTitleResults.filter((result) => isSafeInternalPath(result.url));
   const bodyResults = rawBodyResults.filter((result) => isSafeInternalPath(result.url));
 
-  const href = (nextDomain?: string) =>
-    `/search?q=${encodeURIComponent(query)}${nextDomain ? `&domain=${encodeURIComponent(nextDomain)}` : ""}`;
   const shown = titleResults.length + bodyResults.length;
 
   return (
@@ -111,13 +139,14 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           <p className="text-fg-muted mt-8" data-testid="search-summary">
             「{query}」共 {total} 条结果
             {domain ? `（已筛选：${sectionLabel(domain)}）` : ""}
-            {shown < total ? `，下面列出最相关的 ${shown} 条` : ""}
+            {pageCount > 1 ? `，第 ${page} / ${pageCount} 页，本页 ${shown} 条` : ""}
           </p>
 
           {facets.length > 0 && (
             <nav className="mt-4 flex flex-wrap gap-2" aria-label="按学科筛选">
               <Link
-                href={href()}
+                href={searchPageHref(query)}
+                aria-current={!domain ? "page" : undefined}
                 data-active={!domain}
                 className="border-border-subtle text-fg-secondary data-[active=true]:text-fg-primary data-[active=true]:border-fg-primary rounded-full border px-3 py-1 text-sm"
               >
@@ -126,7 +155,8 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               {facets.map((facet) => (
                 <Link
                   key={facet.section}
-                  href={href(facet.section)}
+                  href={searchPageHref(query, facet.section)}
+                  aria-current={domain === facet.section ? "page" : undefined}
                   data-active={domain === facet.section}
                   style={{
                     color: `color-mix(in oklab, ${sectionColor(facet.section)} 42%, var(--color-fg-primary))`,
@@ -152,6 +182,14 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             <section className="mt-10" data-testid="title-results">
               <h2 className="text-fg-secondary text-sm font-semibold tracking-wide uppercase">
                 标题匹配
+                {pageCount > 1 && (
+                  <ResultRange
+                    page={page}
+                    perPage={TITLE_LIMIT}
+                    count={titleResults.length}
+                    total={titleTotal}
+                  />
+                )}
               </h2>
               <ul className="mt-4 space-y-4">
                 {titleResults.map((result, index) => (
@@ -179,6 +217,14 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             <section className="mt-12" data-testid="body-results">
               <h2 className="text-fg-secondary text-sm font-semibold tracking-wide uppercase">
                 正文中提到
+                {pageCount > 1 && (
+                  <ResultRange
+                    page={page}
+                    perPage={BODY_LIMIT}
+                    count={bodyResults.length}
+                    total={total - titleTotal}
+                  />
+                )}
               </h2>
               <ul className="mt-4 space-y-5">
                 {bodyResults.map((result) => (
@@ -191,34 +237,39 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                         {sectionLabel(result.section)}
                       </span>
                     </Link>
-                    {result.snippet && (
-                      <p className="text-fg-secondary mt-1 text-sm leading-relaxed">
-                        …
-                        {result.matchStart !== undefined &&
-                        result.matchStart >= 0 &&
-                        result.matchStart < result.snippet.length ? (
-                          <>
-                            {result.snippet.slice(0, result.matchStart)}
-                            <mark className="rounded-sm bg-[var(--highlight-bg)] px-0.5 text-[var(--highlight-text)]">
-                              {result.snippet.slice(
-                                result.matchStart,
-                                result.matchStart + (result.matchLength ?? query.length)
-                              )}
-                            </mark>
-                            {result.snippet.slice(
-                              result.matchStart + (result.matchLength ?? query.length)
-                            )}
-                          </>
-                        ) : (
-                          result.snippet
-                        )}
-                        …
-                      </p>
-                    )}
+                    {result.snippet && <PassageExcerpt result={result} />}
                   </li>
                 ))}
               </ul>
             </section>
+          )}
+          {pageCount > 1 && (
+            <nav
+              aria-label="搜索结果分页"
+              className="border-border-subtle mt-10 flex items-center justify-between gap-3 border-t pt-4"
+            >
+              {page > 1 && (
+                <Link
+                  className="text-accent inline-flex min-h-11 items-center"
+                  rel="prev"
+                  href={searchPageHref(query, domain, page - 1)}
+                >
+                  上一页
+                </Link>
+              )}
+              <span className="text-fg-muted text-sm">
+                第 {page} / {pageCount} 页
+              </span>
+              {page < pageCount && (
+                <Link
+                  className="text-accent inline-flex min-h-11 items-center"
+                  rel="next"
+                  href={searchPageHref(query, domain, page + 1)}
+                >
+                  下一页
+                </Link>
+              )}
+            </nav>
           )}
         </>
       )}

@@ -71,6 +71,7 @@ describe("mobile table of contents sheet", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(document.getElementById("two"));
     expect(document.activeElement?.getAttribute("tabindex")).toBe("-1");
+    expect(window.location.hash).toBe("#two");
     expect(document.body.style.overflowY).toBe("");
   });
 

@@ -56,8 +56,16 @@ describe("searchEverything", () => {
     const economics = all.facets.find((f) => f.section === "economics")?.count ?? 0;
     const filtered = await searchEverything("博弈", "economics");
     expect(filtered.total).toBe(economics);
-    expect(filtered.titleResults.length + filtered.bodyResults.length).toBe(
-      Math.min(economics, 100)
+    const pages = await Promise.all(
+      Array.from({ length: filtered.pageCount }, (_, i) =>
+        searchEverything("博弈", "economics", i + 1)
+      )
+    );
+    const hits = pages.flatMap((p) => [...p.titleResults, ...p.bodyResults]);
+    expect(hits).toHaveLength(economics);
+    expect(new Set(hits.map((hit) => JSON.stringify(hit))).size).toBe(economics);
+    expect(pages.every((p) => p.titleResults.length <= 12 && p.bodyResults.length <= 20)).toBe(
+      true
     );
   });
 

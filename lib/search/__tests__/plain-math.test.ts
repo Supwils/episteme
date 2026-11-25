@@ -25,6 +25,9 @@ describe("plainMath", () => {
 
 describe("replaceSearchMath", () => {
   it.each([
+    "[0,1]",
+    "(-2.5, 3]",
+    "(0,0)",
     String.raw`I(\text{明文}; \text{密文}) = 0`,
     String.raw`\text{LP 值} \leq \text{OPT}`,
     String.raw`\rho_{流体}`,

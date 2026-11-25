@@ -33,6 +33,7 @@ interface TableOfContentsProps {
 export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProps) {
   const [items, setItems] = useState<TocItem[]>([]);
   const [activeId, setActiveId] = useState<string>("");
+  const [headerSlot, setHeaderSlot] = useState<HTMLElement | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLOListElement>(null);
@@ -59,6 +60,7 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
       level: h.tagName === "H2" ? 2 : 3,
       share: ((tops[index + 1] ?? end) - tops[index]!) / span,
     }));
+    setHeaderSlot(document.getElementById("subject-mobile-toc"));
     setItems(tocItems);
     headingsRef.current = Array.from(headings);
 
@@ -75,6 +77,20 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
     headings.forEach((h) => observer.observe(h));
     return () => observer.disconnect();
   }, []);
+
+  // A streamed article can mount after the browser first resolves its fragment.
+  // Preserve the browser's own scroll restoration on reload and history traversal.
+  useEffect(() => {
+    if (!items.length || !window.location.hash) return;
+    const navigation = performance.getEntriesByType("navigation")[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    if (navigation && navigation.type !== "navigate") return;
+    const target = document.querySelector<HTMLElement>(":target");
+    if (!target || !headingsRef.current.includes(target)) return;
+    const frame = requestAnimationFrame(() => jumpToHeading(target));
+    return () => cancelAnimationFrame(frame);
+  }, [items]);
 
   // The brass line fills the rail row by row: inside section i it advances by
   // how far the reader is through that section, so the fill tracks the text.
@@ -155,9 +171,13 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
   }, [sheetOpen]);
 
   const handleClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     const target = document.getElementById(id);
     if (!target) return;
+    e.preventDefault();
+    if (window.location.href !== e.currentTarget.href) {
+      window.history.pushState(null, "", e.currentTarget.href);
+    }
 
     if (sheetRef.current) {
       selectedHeading.current = target;
@@ -212,27 +232,27 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
         </div>
       </nav>
 
-      {/* Mobile: the sidebar sits below the article in DOM order, so an inline
-          TOC would be unreachable until after the whole body. A floating
-          button + bottom sheet keeps navigation one tap away instead. */}
+      {createPortal(
+        <button
+          ref={buttonRef}
+          type="button"
+          aria-expanded={sheetOpen}
+          aria-controls={sheetOpen ? "mobile-toc-sheet" : undefined}
+          aria-haspopup="dialog"
+          onClick={() => setSheetOpen(true)}
+          inert={sheetOpen || undefined}
+          className={`print-hidden text-fg-primary cursor-pointer text-[13px] lg:hidden ${
+            headerSlot
+              ? "hover:bg-bg-panel flex min-h-11 min-w-11 items-center justify-center rounded-md"
+              : "border-border-subtle bg-bg-panel fixed bottom-6 left-4 z-40 rounded-full border px-4 py-2.5 shadow-lg [[data-narration-active]_&]:bottom-24"
+          }`}
+        >
+          目录
+        </button>,
+        headerSlot ?? document.body
+      )}
       {createPortal(
         <div className="print-hidden lg:hidden">
-          <button
-            ref={buttonRef}
-            type="button"
-            aria-expanded={sheetOpen}
-            aria-controls="mobile-toc-sheet"
-            onClick={() => setSheetOpen(true)}
-            inert={sheetOpen || undefined}
-            className="border-border-subtle bg-bg-panel text-fg-primary fixed bottom-6 left-4 z-40 flex items-center gap-2 rounded-full border px-4 py-2.5 text-[13px] shadow-lg transition-colors [[data-narration-active]_&]:bottom-24"
-            style={sheetOpen ? { opacity: 0, pointerEvents: "none" } : undefined}
-          >
-            <span
-              aria-hidden="true"
-              className="bg-fg-primary inline-block h-1.5 w-1.5 rounded-full"
-            />
-            目录
-          </button>
           {sheetOpen && (
             <div
               className="fixed inset-0 z-50 flex items-end"
@@ -254,7 +274,7 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
                   <button
                     type="button"
                     onClick={() => setSheetOpen(false)}
-                    className="text-fg-muted hover:text-fg-primary text-[13px] transition-colors"
+                    className="text-fg-muted hover:text-fg-primary min-h-11 min-w-11 text-[13px] transition-colors"
                   >
                     关闭
                   </button>
@@ -264,6 +284,7 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
                     <a
                       key={item.id}
                       href={`#${item.id}`}
+                      aria-current={activeId === item.id ? "location" : undefined}
                       className={`block py-1.5 text-[14px] leading-relaxed transition-colors duration-200 ${
                         item.level === 3 ? "pl-3" : ""
                       } ${activeId === item.id ? "font-medium" : "text-fg-muted hover:opacity-80"}`}

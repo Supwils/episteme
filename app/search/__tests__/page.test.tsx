@@ -3,7 +3,10 @@ import SearchPage, { metadata } from "../page";
 import { searchEverything } from "@/lib/search/server";
 import { DOMAINS } from "@/lib/data";
 
-vi.mock("@/lib/search/server", () => ({ searchEverything: vi.fn() }));
+vi.mock("@/lib/search/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/search/server")>()),
+  searchEverything: vi.fn(),
+}));
 
 beforeEach(() => {
   vi.mocked(searchEverything).mockReset().mockResolvedValue({
@@ -11,6 +14,8 @@ beforeEach(() => {
     bodyResults: [],
     facets: [],
     total: 0,
+    pageCount: 1,
+    titleTotal: 0,
   });
 });
 
@@ -35,7 +40,7 @@ describe("server search parameter boundary", () => {
   ])("normalizes $params before searching", async ({ params, query, domain }) => {
     await SearchPage({ searchParams: Promise.resolve(params) });
     expect(searchEverything).toHaveBeenCalledTimes(1);
-    expect(searchEverything).toHaveBeenCalledWith(query, domain);
+    expect(searchEverything).toHaveBeenCalledWith(query, domain, 1);
   });
 });
 

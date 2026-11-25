@@ -156,6 +156,7 @@ function bigramMatches(corpus: Corpus, query: string): Map<number, Match> {
 export interface PhraseSearchOptions {
   /** Only articles in this section are returned; applied before `limit`. */
   section?: string;
+  offset?: number;
   /** URLs to leave out (already answered by another tier); applied before `limit`. */
   exclude?: ReadonlySet<string>;
 }
@@ -192,9 +193,10 @@ export function searchPhrasePage(
     if (!options.section || doc.c === options.section) eligible.push(match);
   }
 
+  const offset = options.offset ?? 0;
   const hits = eligible
     .sort((a, b) => b.coverage - a.coverage || b.occurrences - a.occurrences || a.first - b.first)
-    .slice(0, limit)
+    .slice(offset, offset + limit)
     .flatMap((match) => {
       const doc = docs[match.document]!;
       const length = match.firstLength;

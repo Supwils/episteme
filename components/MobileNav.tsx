@@ -87,7 +87,7 @@ export function MobileNav() {
         className="border-border-subtle hover:border-accent-gold flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-lg border transition-colors"
         aria-label={open ? "关闭菜单" : "打开菜单"}
         aria-expanded={open}
-        aria-controls={drawerId}
+        aria-controls={open ? drawerId : undefined}
         type="button"
         onClick={() => setOpen(!open)}
         onPointerEnter={() => void loadAtlas()}
@@ -148,6 +148,16 @@ export function MobileNav() {
               </button>
             </div>
             <div className="p-4 pt-2">
+              <div className="flex items-center justify-between px-1">
+                <h2 className="text-fg-muted text-xs">学科</h2>
+                <Link
+                  href="/#atlas-title"
+                  onClick={closeMenu}
+                  className="text-brass-ink inline-flex min-h-11 items-center text-sm"
+                >
+                  查看学科目录 →
+                </Link>
+              </div>
               <AtlasGrid variant="sheet" onNavigate={closeMenu} />
               <h2 className="text-fg-muted mt-4 mb-1 px-1 text-xs">探索</h2>
               <ul className="m-0 grid list-none grid-cols-2 gap-1 p-0">

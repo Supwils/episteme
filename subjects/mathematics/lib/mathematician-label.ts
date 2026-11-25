@@ -17,6 +17,7 @@ const LABEL_WITHOUT_PAGE: Record<string, string> = {
   cook: "库克",
   green: "格林",
   hadamard: "阿达马",
+  kolmogorov: "柯尔莫哥洛夫",
   lagrange: "拉格朗日",
   laplace: "拉普拉斯",
   matiyasevich: "Matiyasevich",

@@ -28,6 +28,27 @@ const SEAL = { radius: 1.13, size: 9 };
 const fmt = (value: number) => Number((value * SCALE).toFixed(2));
 const TITLE_BY_DOMAIN = new Map<string, string>(DOMAINS.map((d) => [d.id, d.title]));
 
+const OPENING_QUESTIONS = [
+  {
+    question: "硬币会记住上次的结果吗？",
+    title: "概率论",
+    path: "/mathematics/concepts/probability",
+    section: "连续五次正面-究竟告诉了我们什么",
+  },
+  {
+    question: "为什么更相信支持自己的证据？",
+    title: "确认偏误",
+    path: "/psychology/phenomena/confirmation-bias",
+    section: "心理机制",
+  },
+  {
+    question: "知道自己不知道，有什么用？",
+    title: "苏格拉底",
+    path: "/philosophy/thinkers/socrates",
+    section: "3-我知道我什么都不知道",
+  },
+];
+
 function tickPath(): string {
   const parts: string[] = [];
   for (let deg = 0; deg < 360; deg += 5) {
@@ -191,11 +212,18 @@ export function Astrolabe({ selected }: { selected: string }) {
               篇文章。从一个问题找到解释它的文章，再顺着概念之间的联系继续读下去。
             </p>
             <nav className="astrolabe__questions" aria-label="从一个问题开始">
-              <Link href="/mathematics/concepts/probability">硬币会记住上次的结果吗？</Link>
-              <Link href="/psychology/phenomena/confirmation-bias">
-                为什么更相信支持自己的证据？
-              </Link>
-              <Link href="/philosophy/thinkers/socrates">知道自己不知道，有什么用？</Link>
+              {OPENING_QUESTIONS.map(({ question, title, path, section }) => (
+                <div className="astrolabe__question" key={path}>
+                  <Link href={`${path}#${section}`}>{question}</Link>
+                  <Link
+                    href={path}
+                    className="astrolabe__full-article"
+                    aria-label={`从头读《${title}》`}
+                  >
+                    读《{title}》
+                  </Link>
+                </div>
+              ))}
             </nav>
           </header>
         }

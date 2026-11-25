@@ -101,12 +101,12 @@ export function SubjectHeader({ subject, mark }: { subject: string; mark?: React
     <header className="border-border-faint bg-bg-overlay sticky top-0 z-50 border-b backdrop-blur-xl">
       <nav
         aria-label={`${label}导航`}
-        className="mx-auto flex h-14 max-w-[1400px] items-center gap-1 px-2 min-[400px]:gap-3 min-[400px]:px-4 sm:px-6"
+        className="mx-auto flex h-14 max-w-[1400px] items-center gap-1 px-2 min-[400px]:gap-3 min-[400px]:px-4 sm:px-6 max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-0 max-sm:py-1"
       >
         <Link
           href="/"
           aria-label="返回首页"
-          className="text-fg-secondary hover:text-fg-primary flex shrink-0 items-center gap-1 text-[12px] transition-colors"
+          className="text-fg-secondary hover:text-fg-primary flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 text-[12px] transition-colors"
         >
           <svg
             width="13"
@@ -129,7 +129,7 @@ export function SubjectHeader({ subject, mark }: { subject: string; mark?: React
         <Link
           href={home}
           aria-current={onHome ? "page" : undefined}
-          className="font-display flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight transition-opacity hover:opacity-80"
+          className="font-display flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 text-sm font-semibold tracking-tight transition-opacity hover:opacity-80"
           style={{ color: tint }}
         >
           {mark}
@@ -140,7 +140,7 @@ export function SubjectHeader({ subject, mark }: { subject: string; mark?: React
         <div
           ref={stripRef}
           onScroll={measureFade}
-          className="relative flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-1 overflow-x-auto [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          className="relative flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-1 overflow-x-auto max-sm:order-last max-sm:w-full max-sm:flex-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           style={{ maskImage: `linear-gradient(to right, ${fadeMask})` }}
         >
           {/* Vertical centering lives in the inline transform: Tailwind v4's
@@ -185,7 +185,8 @@ export function SubjectHeader({ subject, mark }: { subject: string; mark?: React
           </div>
         )}
 
-        <div className="flex shrink-0 items-center gap-1 min-[400px]:gap-2">
+        <div className="flex shrink-0 items-center gap-1 max-sm:ml-auto min-[400px]:gap-2">
+          <div id="subject-mobile-toc" className="empty:hidden lg:hidden" />
           <AtlasMenu triggers="single" />
           <SearchTrigger />
           <ThemeToggle />

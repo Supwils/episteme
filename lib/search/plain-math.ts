@@ -17,6 +17,8 @@ export function isInlineMath(tex: string): boolean {
     /^(?:[A-Za-z]|-?\d+(?:[./+*-]\d+)*)$/.test(tex) ||
     /^-?\d+(?:[./+*-]\d+)*[*/+-][A-Za-z][A-Za-z0-9]*$/.test(tex) ||
     /^\s*[A-Za-z][A-Za-z0-9]*(?:\s*[=<>+*/-]\s*-?[A-Za-z0-9]+)+\s*$/.test(tex) ||
+    // Numeric intervals and coordinate pairs delimit both endpoints, unlike currency.
+    /^[[(]\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*[\])]$/.test(tex) ||
     // Function notation followed by a relation — T(n) = 2T(n/2) + O(n), d(x,y)=0.
     // A dollar amount never opens with a letter applied to an argument list.
     /^\s*[A-Za-z](?:_\w)?\([A-Za-z0-9,\s]*\)\s*(?:[=<>]|\\le|\\ge)/.test(tex)

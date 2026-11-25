@@ -211,8 +211,6 @@ export function ArticleLayout({
         <ArticleSidebar contentClassName={sidebarClassName}>{sidebar}</ArticleSidebar>
       </div>
 
-      <Backlinks url={url} />
-
       <ArticleExits
         url={url}
         content={content}
@@ -221,6 +219,7 @@ export function ArticleLayout({
         nextLabel={nextLabel}
         prevLabel={prevLabel}
       />
+      <Backlinks url={url} />
     </div>
   );
 }

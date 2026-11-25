@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { DOMAINS } from "@/lib/data";
-import { groupBacklinks, type Backlink } from "@/lib/backlinks";
+import { domainLabelOf, domainOf, groupBacklinks, type Backlink } from "@/lib/backlinks";
 
 // Canonical per-domain accents (lib/data is the same source the domain cards and
 // nav use). Colour is carried by the dot and never by the label text, so both
@@ -9,19 +9,12 @@ const ACCENT_BY_DOMAIN: Record<string, string> = Object.fromEntries(
   DOMAINS.map((d) => [d.id, d.glowColor])
 );
 
-function BacklinkPill({ link, accent }: { link: Backlink; accent?: string }) {
+function BacklinkPill({ link }: { link: Backlink }) {
   return (
     <Link
       href={link.url}
-      className="border-border-faint text-fg-secondary hover:border-accent-gold hover:text-accent-gold inline-flex items-center gap-2 rounded-full border py-1.5 pr-3 pl-2.5 text-[13px] transition-colors"
+      className="border-border-faint text-fg-secondary hover:border-accent-gold hover:text-accent-gold inline-flex items-center rounded-full border px-3 py-1.5 text-[13px] transition-colors"
     >
-      {accent && (
-        <span
-          aria-hidden
-          className="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
-          style={{ backgroundColor: accent }}
-        />
-      )}
       {link.title}
     </Link>
   );
@@ -44,49 +37,47 @@ export function Backlinks({ url }: { url: string }) {
 
   const crossCount = total - sameDomain.length;
 
+  const home = domainOf(url);
+  const groups = [...crossDomain];
+  if (sameDomain.length > 0) {
+    groups.push({ domain: home, label: domainLabelOf(home), links: sameDomain });
+  }
+
   return (
-    <section className="print-hidden border-border-faint mt-14 border-t pt-6" aria-label="被引用">
-      <h2 className="text-fg-muted mb-4 font-mono text-[10px] tracking-[0.22em] uppercase">
-        正文中引用本条 · {total}
-        {crossCount > 0 && (
-          <span className="text-fg-secondary">
-            {" · "}其中 {crossCount} 条来自其他领域
-          </span>
-        )}
-      </h2>
-
-      {crossDomain.length > 0 && (
-        <div className="mb-5 flex flex-col gap-3">
-          {crossDomain.map((group) => {
-            const accent = ACCENT_BY_DOMAIN[group.domain];
-            return (
-              <div key={group.domain} className="flex flex-wrap items-center gap-2">
-                <span className="text-fg-muted inline-flex shrink-0 items-center gap-1.5 font-mono text-[10px] tracking-[0.18em]">
-                  <span
-                    aria-hidden
-                    className="inline-block h-2 w-2 rounded-full"
-                    style={{ backgroundColor: accent ?? "currentColor" }}
-                  />
-                  {group.label}
-                </span>
-                {group.links.map((link) => (
-                  <BacklinkPill key={link.url} link={link} accent={accent} />
-                ))}
-              </div>
-            );
-          })}
-        </div>
-      )}
-
-      {sameDomain.length > 0 && (
-        <ul className="flex flex-wrap gap-2">
-          {sameDomain.map((link) => (
-            <li key={link.url}>
-              <BacklinkPill link={link} />
-            </li>
-          ))}
-        </ul>
-      )}
+    <section className="print-hidden border-border-faint mt-10 border-t pt-6" aria-label="被引用">
+      <h2 className="font-display text-fg-primary text-lg font-semibold">引用这篇文章的条目</h2>
+      <p className="text-fg-muted mt-1 mb-4 text-sm">
+        共 {total} 篇{crossCount > 0 && `，其中 ${crossCount} 篇来自其他学科`}
+      </p>
+      <div className="grid grid-cols-2 items-start gap-2 md:grid-cols-3">
+        {groups.map(({ domain, label, links }) => (
+          <details
+            key={domain}
+            open={total <= 3}
+            className="group border-border-faint bg-bg-panel rounded-md border open:col-span-full"
+          >
+            <summary className="text-fg-primary flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 py-2 text-sm [&::-webkit-details-marker]:hidden">
+              <span
+                aria-hidden
+                className="h-2 w-2 shrink-0 rounded-full"
+                style={{ backgroundColor: ACCENT_BY_DOMAIN[domain] ?? "currentColor" }}
+              />
+              <span>{label}</span>
+              <span className="text-fg-muted ml-auto tabular-nums">{links.length}</span>
+              <span aria-hidden className="text-fg-muted group-open:rotate-90">
+                ›
+              </span>
+            </summary>
+            <ul className="flex flex-wrap gap-2 px-3 pb-3">
+              {links.map((link) => (
+                <li key={link.url}>
+                  <BacklinkPill link={link} />
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
     </section>
   );
 }

@@ -280,12 +280,12 @@ export default async function KnowledgeArticlePage({ params }: Props) {
         <div className="kb-detail-body">{renderMarkdown(article.content, resolveLink)}</div>
       </article>
 
-      <Backlinks url={`/human-history/knowledge/${slug}`} />
       <div className="kb-detail-footer">
         <Link href="/human-history/knowledge" className="kb-back-bottom">
           ← 返回知识库
         </Link>
       </div>
+      <Backlinks url={`/human-history/knowledge/${slug}`} />
     </div>
   );
 }
