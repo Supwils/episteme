@@ -59,8 +59,12 @@ describe("energy storage evidence chain", () => {
   });
 
   it("connects chemistry substitution to real mineral and processing constraints", () => {
-    expect(reviewedPages.criticalMinerals).toContain("替代路线不会自动消除关键性");
-    expect(reviewedPages.criticalMinerals).toContain("回收设施公布的处理能力");
+    const paragraphs = reviewedPages.criticalMinerals.split(/\r?\n\s*\r?\n/);
+    const substitution = paragraphs.find((paragraph) => paragraph.includes("磷酸铁锂"));
+    expect(substitution).toMatch(/不需要镍或钴.*仍需要锂和磷酸盐/);
+    expect(substitution).toContain("其他加工环节的产能要求");
+    const recycling = paragraphs.find((paragraph) => paragraph.includes("制造废料和退役设备"));
+    expect(recycling).toMatch(/空余能力.*等原料实际回流.*分选/);
     expect(graphNodeIds.has("earth-science:mineral-resources-and-critical-metals")).toBe(true);
     expect(
       edgeKeys.has(

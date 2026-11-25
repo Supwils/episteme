@@ -45,6 +45,7 @@ pnpm lint            # eslint . --max-warnings 0
 pnpm test            # Vitest，数量以当前运行结果为准
 pnpm check-content   # 内容质量校验
 pnpm prepush         # 本地 quality 门禁
+pnpm ci:local        # 未提交工作树的生成幂等、quality 与构建验收
 pnpm predeploy       # push main 前：CI quality + build 本地全集
 ```
 

@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 export const KNOWLEDGE_PROFILE_STORAGE_KEY = "uk-knowledge-profile-v1";
+export const KNOWLEDGE_PROFILE_FORMAT = "episteme-knowledge-profile";
 
 export interface KnowledgeProfileEntry {
   nodeId: string;
@@ -21,25 +22,22 @@ const listeners = new Set<() => void>();
 let storageListenerAttached = false;
 let profileSnapshot = typeof window === "undefined" ? EMPTY_PROFILE : readProfile();
 
-function normalizeProfile(value: unknown): KnowledgeProfileSnapshot {
-  if (!value || typeof value !== "object") return EMPTY_PROFILE;
-  const entries = (value as { entries?: unknown }).entries;
-  if (!Array.isArray(entries)) return EMPTY_PROFILE;
+function isProfileEntry(value: unknown): value is KnowledgeProfileEntry {
+  if (!value || typeof value !== "object") return false;
+  const { nodeId, confirmedAt } = value as Partial<KnowledgeProfileEntry>;
+  return (
+    typeof nodeId === "string" &&
+    nodeId.length > 0 &&
+    nodeId.length <= MAX_NODE_ID_LENGTH &&
+    typeof confirmedAt === "string" &&
+    confirmedAt.length > 0 &&
+    confirmedAt.length <= MAX_CONFIRMED_AT_LENGTH
+  );
+}
+
+function profileFromEntries(entries: readonly KnowledgeProfileEntry[]): KnowledgeProfileSnapshot {
   const unique = new Map<string, KnowledgeProfileEntry>();
-  for (const entry of entries) {
-    if (!entry || typeof entry !== "object") continue;
-    const nodeId = (entry as { nodeId?: unknown }).nodeId;
-    const confirmedAt = (entry as { confirmedAt?: unknown }).confirmedAt;
-    if (
-      typeof nodeId !== "string" ||
-      nodeId.length === 0 ||
-      nodeId.length > MAX_NODE_ID_LENGTH ||
-      typeof confirmedAt !== "string" ||
-      confirmedAt.length === 0 ||
-      confirmedAt.length > MAX_CONFIRMED_AT_LENGTH
-    ) {
-      continue;
-    }
+  for (const { nodeId, confirmedAt } of entries) {
     unique.set(nodeId, { nodeId, confirmedAt });
   }
   return { version: 1, entries: [...unique.values()] };
@@ -48,7 +46,10 @@ function normalizeProfile(value: unknown): KnowledgeProfileSnapshot {
 function readProfile(): KnowledgeProfileSnapshot {
   try {
     const raw = window.localStorage.getItem(KNOWLEDGE_PROFILE_STORAGE_KEY);
-    return raw ? normalizeProfile(JSON.parse(raw)) : EMPTY_PROFILE;
+    const entries: unknown = raw ? JSON.parse(raw)?.entries : null;
+    return Array.isArray(entries)
+      ? profileFromEntries(entries.filter(isProfileEntry))
+      : EMPTY_PROFILE;
   } catch {
     return EMPTY_PROFILE;
   }
@@ -99,7 +100,20 @@ export function setKnowledgeNodeMastered(nodeId: string, mastered: boolean): voi
 }
 
 export function replaceKnowledgeProfile(value: unknown): KnowledgeProfileSnapshot {
-  const normalized = normalizeProfile(value);
+  if (!value || typeof value !== "object") throw new Error("Invalid knowledge profile");
+  const { format, version, entries } = value as Record<string, unknown>;
+  // Early exports have only entries. An empty unlabelled list cannot identify a profile.
+  if (
+    (format !== undefined && format !== KNOWLEDGE_PROFILE_FORMAT) ||
+    (version !== undefined && version !== 1) ||
+    (format === KNOWLEDGE_PROFILE_FORMAT && version !== 1) ||
+    !Array.isArray(entries) ||
+    (entries.length === 0 && format !== KNOWLEDGE_PROFILE_FORMAT) ||
+    !entries.every(isProfileEntry)
+  ) {
+    throw new Error("Invalid knowledge profile");
+  }
+  const normalized = profileFromEntries(entries);
   persist(normalized);
   return normalized;
 }

@@ -142,11 +142,11 @@
       },
       "linguistics": {
         "total": 100,
-        "levels": [6, 20, 24, 38, 12],
+        "levels": [6, 12, 27, 43, 12],
         "curatedCount": 6,
         "dominantLevel": 4,
-        "dominantCount": 38,
-        "advancedCount": 50,
+        "dominantCount": 43,
+        "advancedCount": 55,
         "missingLevels": []
       },
       "law": {

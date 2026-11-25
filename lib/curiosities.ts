@@ -155,6 +155,10 @@ export function isCrossDomainCuriosity(item: CuriosityWithSubject): boolean {
   return item.tags?.includes(CROSS_DOMAIN_TAG) === true;
 }
 
+export function curiosityCardId(item: Pick<CuriosityWithSubject, "subject" | "id">): string {
+  return `curiosity-${item.subject}-${item.id}`;
+}
+
 /** Lands the wall on the coincidence chip. Safe to use as a Next `<Link href>`. */
 export const COINCIDENCE_WALL_HREF = "/curiosities?filter=cross-domain";
 

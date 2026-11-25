@@ -162,7 +162,13 @@ describe("summit model", () => {
     expect(bytes.length).toBeLessThanOrEqual(640 * 1024);
     expect(brotliCompressSync(bytes).length).toBeLessThanOrEqual(200 * 1024);
     const cards = summitCardFile(model.nodes);
-    const parsed = JSON.parse(bytes.toString()) as { l: string[]; u: string[] };
+    const parsed = JSON.parse(bytes.toString()) as { l: string[]; u: string[]; revision: string };
+    const layout = JSON.parse(readFileSync("public/summit-layout.json", "utf8"));
+    expect(parsed.revision).toMatch(/^[a-f0-9]{64}$/);
+    expect(layout.revision).toBe(parsed.revision);
+    expect(JSON.parse(readFileSync("generated/summit-revision.json", "utf8"))).toBe(
+      parsed.revision
+    );
     expect(parsed.l).toEqual(cards.l);
     expect(parsed.u).toEqual(cards.u);
     const page = readFileSync("app/knowledge-summit/[domain]/page.tsx", "utf8");

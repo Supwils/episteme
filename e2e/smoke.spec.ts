@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import matter from "gray-matter";
 import { COVERAGE_DOMAIN_COUNT } from "@/lib/knowledge-continuum-coverage-meta";
+import { clickNoScriptLink } from "./fixtures/no-script-link";
 
 const powerGridTitle = matter(readFileSync("content/engineering/energy/power-grid.mdx", "utf8"))
   .data.title as string;
@@ -262,19 +263,18 @@ test.describe("progressive enhancement without JavaScript", () => {
     const { data } = matter(readFileSync(`content${article}.mdx`, "utf8"));
 
     expect((await page.goto("/psychology"))?.status()).toBe(200);
-    await page.locator(`.section-index a[href="${index}"]`).click();
+    await clickNoScriptLink(page.locator(`.section-index a[href="${index}"]`));
     await expect(page.getByRole("heading", { level: 1, name: "方法与练习" })).toBeVisible();
-    await page.locator(`[data-testid="domain-section-list"] a[href="${article}"]`).click();
+    await clickNoScriptLink(
+      page.locator(`[data-testid="domain-section-list"] a[href="${article}"]`)
+    );
     await expect(page.getByRole("heading", { level: 1, name: data.title })).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
       new RegExp(`${article}$`)
     );
     await expect(page.locator(".katex").first()).toHaveCSS("font-family", /KaTeX_Main/);
-    await page
-      .getByRole("link", { name: /返回方法与练习/ })
-      .first()
-      .click();
+    await clickNoScriptLink(page.getByRole("link", { name: /返回方法与练习/ }).first());
     await expect(page).toHaveURL(new RegExp(`${index}$`));
   });
 
@@ -295,9 +295,7 @@ test.describe("progressive enhancement without JavaScript", () => {
     await expect(page.locator('.domain-card[href="/anthropology"]')).toHaveCount(1);
     await expect(page.locator('.domain-card[href="/education"]')).toHaveCount(1);
     const card = page.locator('.domain-card[href="/philosophy"]');
-    await card.scrollIntoViewIfNeeded();
-    await expect(card).toHaveCSS("opacity", "1");
-    await card.click();
+    await clickNoScriptLink(card);
     await expect(page).toHaveURL(/\/philosophy$/);
 
     expect((await page.goto("/philosophy/thinkers/socrates?utm_source=smoke"))?.status()).toBe(200);
@@ -307,7 +305,7 @@ test.describe("progressive enhancement without JavaScript", () => {
       "href",
       /\/philosophy\/thinkers\/socrates$/
     );
-    await page.locator('main a[href="/philosophy/thinkers/plato"]').first().click();
+    await clickNoScriptLink(page.locator('main a[href="/philosophy/thinkers/plato"]').first());
     await expect(page).toHaveURL(/\/philosophy\/thinkers\/plato$/);
     await expect(page.getByRole("heading", { name: "柏拉图", exact: true })).toBeVisible();
   });

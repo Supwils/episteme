@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import matter from "gray-matter";
 import { listContentSlugs } from "../lib/content-paths";
+import { extractH2Headings } from "../lib/markdown-heading";
 
 test("lists all climate-risk articles and renders an article", async ({ page }) => {
   await page.goto("/earth-science/climate-risks");
@@ -14,10 +17,12 @@ test("lists all climate-risk articles and renders an article", async ({ page }) 
     await articles.evaluateAll((links) => links.map((link) => link.getAttribute("href")).sort())
   ).toEqual(expected);
 
-  await page.goto("/earth-science/climate-risks/extreme-event-attribution");
-  await expect(
-    page.getByRole("heading", { name: "极端事件归因：气候变化在这场灾害中改变了什么" })
-  ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "一项归因研究的五步" })).toBeVisible();
+  const route = "/earth-science/climate-risks/extreme-event-attribution";
+  const article = matter(readFileSync(`content${route}.mdx`, "utf8"));
+  const sections = extractH2Headings(article.content);
+  expect(sections.length).toBeGreaterThan(1);
+  await page.locator(`a[href="${route}"]`).click();
+  await expect(page.getByRole("heading", { level: 1, name: article.data.title })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: sections[0]!.text })).toBeVisible();
   await expect(page.getByRole("heading", { name: "参考文献" })).toBeVisible();
 });

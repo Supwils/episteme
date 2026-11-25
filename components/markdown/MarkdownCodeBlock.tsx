@@ -64,8 +64,7 @@ export function MarkdownCodeBlock({
       <button
         type="button"
         onClick={handleCopy}
-        className="border-border-faint bg-bg-panel/80 hover:bg-bg-elevated absolute top-2 right-2 rounded-md border px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase opacity-0 backdrop-blur-sm transition-opacity group-focus-within/code:opacity-100 group-hover/code:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
-        style={{ color: copied ? "#6bae8a" : accentColor }}
+        className="border-border-faint bg-bg-panel/80 text-fg-primary hover:bg-bg-elevated absolute top-2 right-2 rounded-md border px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase opacity-0 backdrop-blur-sm transition-opacity group-focus-within/code:opacity-100 group-hover/code:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
         aria-label={copied ? "已复制" : "复制代码"}
       >
         {copied ? "已复制 ✓" : "复制"}

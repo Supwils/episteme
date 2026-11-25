@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { orderResultsForDisplay, type SearchResult } from "../search/types";
+import { groupTitleResults, type SearchResult } from "../search/types";
 
 const hit = (url: string, section: string): SearchResult => ({
   title: url,
@@ -9,22 +9,20 @@ const hit = (url: string, section: string): SearchResult => ({
   kind: "article",
 });
 
-describe("orderResultsForDisplay", () => {
-  it("groups title hits by section order and trails body hits", () => {
-    // Score order (as MiniSearch returns): medicine, physics, philosophy.
+describe("groupTitleResults", () => {
+  it("orders domains by their best hit and preserves rank within each domain", () => {
     const title = [
       hit("/medicine/a", "medicine"),
       hit("/universe-physics/a", "physics"),
       hit("/philosophy/a", "philosophy"),
+      hit("/medicine/b", "medicine"),
     ];
-    const body = [hit("/law/a", "law")];
-    const ordered = orderResultsForDisplay(title, body);
-    // physics precedes philosophy and medicine in SEARCH_SECTIONS order.
+    const ordered = Array.from(groupTitleResults(title).values()).flat();
     expect(ordered.map((r) => r.url)).toEqual([
+      "/medicine/a",
+      "/medicine/b",
       "/universe-physics/a",
       "/philosophy/a",
-      "/medicine/a",
-      "/law/a",
     ]);
   });
 
@@ -34,9 +32,11 @@ describe("orderResultsForDisplay", () => {
       hit("/philosophy/b", "philosophy"),
       hit("/philosophy/a", "philosophy"),
     ];
-    expect(orderResultsForDisplay(title, []).map((r) => r.url)).toEqual([
-      "/philosophy/b",
-      "/philosophy/a",
-    ]);
+    expect(
+      groupTitleResults(title)
+        .get("philosophy")
+        ?.map((r) => r.url)
+    ).toEqual(["/philosophy/b", "/philosophy/a"]);
+    expect(groupTitleResults(title).size).toBe(1);
   });
 });

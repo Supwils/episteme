@@ -29,6 +29,23 @@ afterEach(() => {
 });
 
 describe("search result previews", () => {
+  it("offers graph location only for hits with a verified target", () => {
+    const view = render(
+      <SearchPreview
+        result={{ ...result, graphAvailable: true, snippet: "正文" }}
+        onNavigate={vi.fn()}
+      />
+    );
+    expect(screen.getByRole("link", { name: "在图谱中定位" }).getAttribute("href")).toBe(
+      `/knowledge-graph?at=${encodeURIComponent(result.url)}&source=search`
+    );
+    view.rerender(
+      <SearchPreview result={{ ...result, snippet: "无图谱目标" }} onNavigate={vi.fn()} />
+    );
+    expect(screen.queryByRole("link", { name: "在图谱中定位" })).toBeNull();
+    expect(screen.getByRole("link", { name: "打开 ↵" }).getAttribute("href")).toBe(result.url);
+  });
+
   it("loads an article lead alongside its classification", async () => {
     vi.mocked(loadLinkPreviews).mockResolvedValue({
       [result.url]: {

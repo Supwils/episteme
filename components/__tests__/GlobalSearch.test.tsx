@@ -177,6 +177,51 @@ describe("GlobalSearch", () => {
 });
 
 describe("GlobalSearch keyboard and session behaviour", () => {
+  it.each([false, true])(
+    "keeps an explicit body choice when late title hits arrive (%s)",
+    async (move) => {
+      const exact = {
+        ...socrates,
+        title: "博弈论",
+        section: "mathematics",
+        url: "/mathematics/concepts/game-theory",
+      };
+      const other = {
+        ...exact,
+        title: "博弈论基础",
+        section: "economics",
+        url: "/economics/theories/game-theory-basics",
+      };
+      const body = [
+        { ...socrates, url: "/philosophy/body-one" },
+        { ...socrates, url: "/philosophy/body-two" },
+      ];
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue({
+          ok: true,
+          json: async () => ({ query: exact.title, hits: body }),
+        })
+      );
+      open();
+      type(exact.title);
+      await screen.findByTestId("gs-body-group");
+      const input = screen.getByRole("textbox", { name: "搜索" });
+      if (move) fireEvent.keyDown(input, { key: "ArrowDown" });
+      await act(async () => releaseTitleSearch?.([exact, other]));
+      const options = screen.getAllByRole("option");
+      expect(options.map((option) => option.getAttribute("href"))).toEqual([
+        exact.url,
+        other.url,
+        body[0]!.url,
+        body[1]!.url,
+      ]);
+      expect(options[move ? 3 : 0]?.getAttribute("aria-selected")).toBe("true");
+      fireEvent.keyDown(input, { key: "Enter" });
+      expect(routerPush).toHaveBeenCalledWith(move ? body[1]!.url : exact.url);
+    }
+  );
+
   it("sends Enter before the input debounce to the full results for the typed text, not an old result", async () => {
     vi.useFakeTimers();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));

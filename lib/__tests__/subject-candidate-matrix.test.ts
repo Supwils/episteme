@@ -53,10 +53,9 @@ describe("new subject candidate matrix", () => {
   it("enforces platform launch scope and global coverage", () => {
     for (const candidate of SUBJECT_CANDIDATES) {
       expect(candidate.releaseArticleCount, candidate.id).toBeGreaterThanOrEqual(30);
-      // Upper bound moved 50 → 60 on 2026-08-02 (T-CONTENT-47), then 60 → 70
-      // on 2026-09-12: the band was a launch gate, but live subjects keep
-      // growing — linguistics foundation corpus is now 63.
-      expect(candidate.releaseArticleCount, candidate.id).toBeLessThanOrEqual(70);
+      if (!LAUNCHED_SUBJECT_CANDIDATE_IDS.has(candidate.id)) {
+        expect(candidate.releaseArticleCount, candidate.id).toBeLessThanOrEqual(70);
+      }
       expect(candidate.visualizations.length, candidate.id).toBeGreaterThanOrEqual(3);
       expect(candidate.visualizations.length, candidate.id).toBeLessThanOrEqual(5);
       expect(candidate.globalCoverageCommitments.length, candidate.id).toBeGreaterThanOrEqual(6);
@@ -128,6 +127,7 @@ describe("linguistics release plan", () => {
     const linguisticsCandidate = SUBJECT_CANDIDATES.find(
       (candidate) => candidate.id === "linguistics"
     )!;
+    expect(linguisticsCandidate.releaseArticleCount).toBe(ALL_LINGUISTICS_ARTICLES.length);
     for (const domain of linguisticsCandidate.bridgeDomains) {
       expect(represented.has(domain), domain).toBe(true);
     }

@@ -54,7 +54,6 @@ export default async function SchoolDetailPage({ params }: { params: Promise<{ s
     title: school.title,
     description: extractExcerpt(school.content),
     url: `${SITE_URL}/philosophy/schools/${slug}`,
-    author: founder || "Episteme · 格致",
     keywords: [school.title, school.school ?? "", ...keyFigures, ...school.tags],
   });
 

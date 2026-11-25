@@ -5,6 +5,7 @@ import { buildKnowledgeFrontierView } from "@/lib/knowledge-frontier-catalog";
 import { buildCatalogKnowledgeGapPlan } from "@/lib/knowledge-gap-plan-catalog";
 import { buildCatalogKnowledgeRelationReview } from "@/lib/knowledge-relation-review-catalog";
 import { KNOWLEDGE_GAP_CHECKPOINT_KEYS } from "@/lib/knowledge-gap-journey";
+import { MAX_KNOWN_NODE_IDS } from "@/lib/knowledge-profile-limits";
 
 const PROFILE_KEY = "uk-knowledge-profile-v1";
 const JOURNEY_KEY = "uk-knowledge-gap-journeys-v1";
@@ -53,6 +54,47 @@ test("defers the private frontier request until the lab approaches the viewport"
   const lab = await revealFrontierLab(page);
   await expect(lab.getByTestId("frontier-result-computer-science:abstraction")).toBeVisible();
   expect(requests).toHaveLength(1);
+});
+
+test("keeps local backups accessible when the first frontier calculation cannot run", async ({
+  page,
+}) => {
+  const confirmedAt = "2026-11-01T00:00:00Z";
+  const entries = Array.from({ length: MAX_KNOWN_NODE_IDS + 1 }, (_, i) => ({
+    nodeId: `previous:${i}`,
+    confirmedAt,
+  }));
+  await page.addInitScript(
+    ({ key, entries }) => {
+      localStorage.setItem(key, JSON.stringify({ version: 1, entries }));
+    },
+    { key: PROFILE_KEY, entries }
+  );
+  let calls = 0;
+  await page.route("**/api/knowledge-frontier", (route) => {
+    calls++;
+    return calls === 1
+      ? route.fulfill({ status: 503, body: "temporarily unavailable" })
+      : route.continue();
+  });
+  await page.goto("/");
+  const lab = await revealFrontierLab(page);
+  await expect(lab.getByRole("alert")).toContainText(`档案有 ${entries.length} 项记录`);
+  expect(calls).toBe(0);
+  const backup = page.waitForEvent("download");
+  await lab.getByRole("button", { name: "导出档案" }).click();
+  expect((await backup).suggestedFilename()).toBe("episteme-knowledge-profile.json");
+  await lab.getByLabel("导入知识档案 JSON").setInputFiles({
+    name: "profile.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({ entries: [{ nodeId: "mathematics:axiom", confirmedAt }] })
+    ),
+  });
+  await expect(lab.getByRole("alert")).toContainText("学习前沿暂时无法计算");
+  await lab.getByRole("button", { name: "重新计算" }).click();
+  await expect(lab.getByRole("button", { name: /已掌握 1/ })).toBeVisible();
+  expect(calls).toBe(2);
 });
 
 test("builds and restores an explicit cross-subject knowledge profile", async ({ page }) => {
@@ -150,6 +192,44 @@ test("builds and restores an explicit cross-subject knowledge profile", async ({
     () => document.documentElement.scrollWidth - window.innerWidth
   );
   expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test("preserves profile entries across a mistaken import and a backup round trip", async ({
+  page,
+}) => {
+  const entries = ["mathematics:axiom", "retired:previous-catalog-node"].map((nodeId) => ({
+    nodeId,
+    confirmedAt: "2026-07-12T00:00:00.000Z",
+  }));
+  await page.goto("/");
+  const lab = await revealFrontierLab(page);
+  const input = lab.getByLabel("导入知识档案 JSON");
+  const readProfile = () => page.evaluate((key) => localStorage.getItem(key), PROFILE_KEY);
+  const selectJson = (value: unknown) =>
+    input.setInputFiles({
+      name: "archive.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(value)),
+    });
+
+  await selectJson({ entries });
+  const expected = JSON.stringify({ version: 1, entries });
+  await expect.poll(readProfile).toBe(expected);
+  await selectJson({ format: "episteme-gap-journeys", version: 1, entries: [] });
+  await expect(lab.getByRole("alert")).toContainText("原有记录已保留");
+  expect(await readProfile()).toBe(expected);
+
+  const downloading = page.waitForEvent("download");
+  await lab.getByRole("button", { name: "导出档案" }).click();
+  const download = await downloading;
+  const file = test.info().outputPath(download.suggestedFilename());
+  await download.saveAs(file);
+  await lab.getByRole("button", { name: "清空档案" }).click();
+  await lab.getByRole("button", { name: "确认清空" }).click();
+  await expect.poll(readProfile).toBe(JSON.stringify({ version: 1, entries: [] }));
+  await input.setInputFiles(file);
+  await expect.poll(readProfile).toBe(expected);
+  await expect(lab.getByRole("alert")).toHaveCount(0);
 });
 
 test("builds an exact prerequisite gap route for a blocked target", async ({ page }) => {

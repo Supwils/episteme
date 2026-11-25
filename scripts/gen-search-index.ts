@@ -22,6 +22,8 @@ import { articleType, SECTION_BY_DOMAIN } from "../lib/search/article-meta";
 import { collectEntityDocuments } from "../lib/search-index";
 import { toSearchableText } from "../lib/search/extract";
 import { buildCorpus } from "../lib/search/corpus";
+import { COGNITIVE_NODES } from "../lib/cognitive-nodes";
+import { resolveNodeUrl } from "../subjects/knowledge-graph/components/detail-panel/constants";
 import {
   SEARCH_INDEX_OPTIONS,
   SEARCH_INDEX_VERSION,
@@ -97,7 +99,14 @@ function buildHeadingSelector(articles: Article[]): {
     select(article) {
       const kept: string[] = [];
       let used = 0;
-      for (const heading of new Set(article.headings.map((h) => h.trim()))) {
+      // A question-shaped title may never name its subject. Let the author's
+      // first tag share the heading budget so that subject is still findable.
+      const topic = article.tags[0]?.trim();
+      const terms =
+        topic && topic.length <= HEADING_CHAR_BUDGET && !article.title.includes(topic)
+          ? [topic, ...article.headings]
+          : article.headings;
+      for (const heading of new Set(terms.map((h) => h.trim()))) {
         if (!heading || stopwordSet.has(heading)) continue;
         if (used + heading.length > HEADING_CHAR_BUDGET) break;
         kept.push(heading);
@@ -187,6 +196,14 @@ async function main(): Promise<void> {
     docs.push(doc);
   }
 
+  // The graph owns URL resolution. Ship only a capability bit with each hit;
+  // both tiers share the same SearchDoc instance for a prose article.
+  const graphUrls = new Set(COGNITIVE_NODES.map(resolveNodeUrl));
+  for (const doc of docs) {
+    if (doc.k !== "page" && doc.k !== "curiosity" && graphUrls.has(doc.u.split(/[?#]/)[0]!)) {
+      doc.g = 1;
+    }
+  }
   const index = new MiniSearch<Indexed>(SEARCH_INDEX_OPTIONS);
   index.addAll(indexed);
 

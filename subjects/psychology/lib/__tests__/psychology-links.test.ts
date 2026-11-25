@@ -1,86 +1,33 @@
 import { describe, it, expect } from "vitest";
+import { resolveWikiLink } from "@/lib/wiki-link-index";
+import { buildValidRoutes } from "@/scripts/valid-routes";
 import {
   getAllTheorists,
   getAllExperiments,
   getAllPhenomena,
-  getAllSchools,
-  getAllDisorders,
-  getAllDebates,
-  getAllDialogues,
   getTheoristSlugs,
   getExperimentSlugs,
   getPhenomenonSlugs,
 } from "../mdx";
 
 describe("psychology data integrity", () => {
-  const allTheoristSlugs = new Set(getTheoristSlugs());
-  const allExperimentSlugs = new Set(getExperimentSlugs());
-  const allPhenomenonSlugs = new Set(getPhenomenonSlugs());
-  const allValidSlugs = new Set([
-    ...allTheoristSlugs,
-    ...allExperimentSlugs,
-    ...allPhenomenonSlugs,
-  ]);
-
-  describe("theorist related links", () => {
-    it("related slugs reference existing content across all types", () => {
-      const missing: string[] = [];
-
-      for (const theorist of getAllTheorists()) {
-        for (const rel of theorist.related) {
-          if (!allValidSlugs.has(rel)) {
-            missing.push(`theorist ${theorist.slug} → ${rel}`);
-          }
+  const validRoutes = buildValidRoutes();
+  describe.each([
+    { kind: "theorist", getArticles: getAllTheorists, getSlugs: getTheoristSlugs },
+    { kind: "experiment", getArticles: getAllExperiments, getSlugs: getExperimentSlugs },
+    { kind: "phenomenon", getArticles: getAllPhenomena, getSlugs: getPhenomenonSlugs },
+  ])("$kind related links", ({ getArticles, getSlugs }) => {
+    it("resolves every related slug to a published route across subjects", () => {
+      for (const article of getArticles()) {
+        for (const related of article.related) {
+          const url = resolveWikiLink(related, "psychology");
+          expect(url && validRoutes.has(url), `${article.slug} → ${related}`).toBe(true);
         }
       }
-
-      expect(missing).toEqual([]);
     });
 
     it("no duplicate slugs", () => {
-      const slugs = getTheoristSlugs();
-      expect(new Set(slugs).size).toBe(slugs.length);
-    });
-  });
-
-  describe("experiment related links", () => {
-    it("relatedTheorists reference existing content across all types", () => {
-      const missing: string[] = [];
-
-      for (const experiment of getAllExperiments()) {
-        for (const rel of experiment.related) {
-          if (!allValidSlugs.has(rel)) {
-            missing.push(`experiment ${experiment.slug} → ${rel}`);
-          }
-        }
-      }
-
-      expect(missing).toEqual([]);
-    });
-
-    it("no duplicate slugs", () => {
-      const slugs = getExperimentSlugs();
-      expect(new Set(slugs).size).toBe(slugs.length);
-    });
-  });
-
-  describe("phenomenon related links", () => {
-    it("related slugs reference existing content across all types", () => {
-      const missing: string[] = [];
-
-      for (const phenomenon of getAllPhenomena()) {
-        for (const rel of phenomenon.related) {
-          if (!allValidSlugs.has(rel)) {
-            missing.push(`phenomenon ${phenomenon.slug} → ${rel}`);
-          }
-        }
-      }
-
-      expect(missing).toEqual([]);
-    });
-
-    it("no duplicate slugs", () => {
-      const slugs = getPhenomenonSlugs();
+      const slugs = getSlugs();
       expect(new Set(slugs).size).toBe(slugs.length);
     });
   });

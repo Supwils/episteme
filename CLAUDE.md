@@ -14,7 +14,7 @@
 2. **`git commit` 只在用户明确说"commit / 提交"时执行。** 平时不要一边做一边频繁提交；等用户喊 commit 时，再把当前工作收敛成**最小数量**的 commit（理想 1 个；多个互不相干的逻辑单元可各自成 commit，零碎的先 `git reset --soft` 合并）。
 3. **集成到 `main` 用本地 merge，绝不用 PR。** 用户说"merge"时执行 `git checkout main && git merge <branch>`（本地合并），**不要 `gh pr create`**。
 4. **`git push` 只在用户明确说"push / 部署 / 上线 / deploy"时执行。** 本仓库 `main` 一旦被 push，GitHub Actions 会自动触发生产部署（`vercel deploy --prebuilt --prod`）；用户不希望部署被频繁触发。
-5. **验证靠本地命令，不靠 push 触发 CI。** 用 `pnpm prepush` 拦 quality；内容或前端轮次用 `pnpm predeploy` 把 build job（构建、包体、Lighthouse、冒烟）也在本地跑绿，不要为了"看 CI 绿不绿"而 push。
+5. **验证靠本地命令，不靠 push 触发 CI。** 用 `pnpm prepush` 拦 quality；内容或前端轮次用 `pnpm ci:local` 在未提交工作树验证，准备推送 `main` 时再用 `pnpm predeploy` 把 build job（构建、包体、Lighthouse、冒烟）也在本地跑绿，不要为了"看 CI 绿不绿"而 push。
 6. 历史改写（`reset` / force-push）属重操作，仍需用户明确授权（见第十节）。
 
 ---
@@ -57,12 +57,12 @@
 
 ### CI-CD（`.github/workflows/ci.yml`，push 到 `main` 触发）
 
-- **触发**：push 到 `main`（`docs/` 目录下的改动被 `paths-ignore` 跳过，**不构建、不部署**）、面向 `main` 的 PR、手动 `workflow_dispatch`。
+- **触发**：push 到 `main`（只有 `docs/**` 改动时跳过）、面向 `main` 的 PR、手动 `workflow_dispatch`。手动选择 `main` 也会在门禁通过后发布。
 - **三个 job**：
   - **quality** — 生成索引幂等性（`gen-all` 后 `git status` 必须干净）→ `pnpm prepush`（类型、Lint、完整内容校验、四项学科审计、图像权利、单测）。
   - **build** — `pnpm build` → `audit-rendering` → `audit-og-assets` → `audit-function-assets` → `bundle-check --skip-build` → Lighthouse 预算 → Playwright 生产 smoke（`test:e2e:smoke`）。
-  - **deploy** — 仅 `main` 且 quality+build 都过，`vercel pull` → `vercel build --prod` → **`vercel deploy --prebuilt --prod --archive=tgz`**。需仓库 secret `VERCEL_TOKEN`（org/project id 写在 workflow env 里，是资源标识不是凭证）。
-- **夜间全量 e2e**（`.github/workflows/e2e-nightly.yml`）：每天一次在生产构建上跑冒烟以外的全部 spec（`pnpm test:e2e:full`，配置 `playwright.full.config.ts`，端口 3070）。不部署、不拦 push，只让过期断言和深层流程回归在一天内暴露。spec 里的篇数、角度这类会随内容漂的值，从 `content/` 或布局函数推导，不要写死。
+  - **deploy** — 仅 `main` 且 quality+build 都过，`vercel pull` → `vercel build --prod` → 复验生产构建并审计实际 Vercel 函数包与静态文件 → **`vercel deploy --prebuilt --prod --archive=tgz`**。需仓库 secret `VERCEL_TOKEN`（org/project id 写在 workflow env 里，是资源标识不是凭证）。
+- **夜间全量 e2e**（`.github/workflows/e2e-nightly.yml`）：每天一次在生产构建上跑 Chromium 桌面及移动视口功能回归，发布冒烟、物理运行时与 WebKit 专项冒烟各自单跑（`pnpm test:e2e:full`，配置 `playwright.full.config.ts`，端口 3070）。不部署、不拦 push，只让过期断言和深层流程回归在一天内暴露。spec 里的篇数、角度这类会随内容漂的值，从 `content/` 或布局函数推导，不要写死。
 - **为什么不用 Vercel 原生 git 集成**：`vercel.json` 的 `git.deploymentEnabled.main = false` 是**故意关掉**的——原生集成的 deploy 会拒绝 Next 的 serverless 函数去重**符号链接**；`--prebuilt --archive` 是当前唯一可靠路径（同时绕开 15000 文件上限的校验）。**别重新打开它。**
 
 ### 本地 pre-push 门禁（`.husky/pre-push`）
@@ -178,7 +178,7 @@ universe-knowledge/
 ├── generated/                ← corpus.txt / corpus-meta.json / search-stats.json（构建产物，Git 忽略，prebuild 重生）
 ├── public/                   ← 静态资源（search-index.json、link-previews/（按域分片）、images/、textures/）
 ├── scripts/                  ← 生成（gen-*）· 校验（check-content）· 审计（audit-*）· 性能（physics/、performance/）
-├── e2e/                      ← Playwright（部署门禁只跑 smoke.spec.ts；其余每晚全量跑）
+├── e2e/                      ← Playwright（部署门禁只跑 smoke.spec.ts；功能用例每晚用 Chromium 跑，WebKit 与物理运行时另跑）
 ├── docs/                     ← 平台文档（代理读写区；一次性报告在 docs/archive/）
 ├── reference/                ← 旧位置参考代码，禁止删除；已排除出 tsconfig/vitest/vercel
 └── package.json next.config.ts tsconfig.json vercel.json vitest.config.ts playwright*.config.ts eslint.config.mjs
@@ -239,6 +239,7 @@ pnpm lint                  # eslint . --max-warnings 0
 pnpm test                  # Vitest
 pnpm check-content         # 内容质量校验（当前 0 error / 0 warning）
 pnpm prepush               # 上面这些 + 五项审计，一条命令跑完本地 quality
+pnpm ci:local              # 未提交工作树的生成幂等、quality 和生产构建验收
 pnpm predeploy             # ⭐ push `main` 前：gen-all 幂等 + prepush + 生产构建 + Lighthouse + 冒烟
 
 pnpm bundle-check -- --skip-build   # JS/CSS/搜索索引预算（先跑过 build）
@@ -248,7 +249,7 @@ pnpm audit-function-assets # 全部 Node 函数追踪输入 ≤ 225 MiB，预留
 pnpm audit-cross-domain    # 跨域连接节达标口径
 pnpm audit-image-rights    # 图像权利与性能预算
 pnpm test:e2e:smoke        # Playwright 生产冒烟（CI 门禁同款）
-pnpm test:e2e:full         # 冒烟以外全部 spec（夜间工作流同款，先 build）
+pnpm test:e2e:full         # Chromium 桌面与移动视口功能回归（夜间工作流同款，先 build）
 pnpm test:e2e:browser-lifecycle # 独立浏览器启动/关闭诊断（默认系统 Chrome，30 秒有界）
 pnpm wiki-slug <关键词>     # 查某篇文章的正确 wiki slug（写内链前用）
 pnpm update-graph-snapshot # 图谱聚合快照（改图谱数据后必跑，测试读它）

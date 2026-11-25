@@ -86,8 +86,8 @@ export function KnowledgeTerrainDiagnostics({
               type="button"
               aria-pressed={active}
               onClick={() => setActiveDomainId(candidate.id)}
-              style={active ? { borderColor: candidate.color, color: candidate.color } : undefined}
-              className="border-border-faint text-fg-muted hover:text-fg-primary min-h-9 border px-3 text-[10px] transition-colors motion-reduce:transition-none"
+              style={active ? { borderColor: candidate.color } : undefined}
+              className="border-border-faint text-fg-muted hover:text-fg-primary aria-pressed:text-fg-primary min-h-9 border px-3 text-[10px] transition-colors motion-reduce:transition-none"
             >
               {candidate.shortLabel} · {candidate.diagnostics.length}
             </button>

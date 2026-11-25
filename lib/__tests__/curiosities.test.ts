@@ -7,6 +7,7 @@ import {
   COINCIDENCE_WALL_HREF,
   coincidenceFollowHref,
   curiosityArticleHref,
+  curiosityCardId,
   curiosityFollowLabel,
   curiosityTeaser,
   getAllCuriosities,
@@ -183,12 +184,20 @@ describe("curiosity deep links", () => {
     expect(broken).toEqual([]);
   });
 
-  it("indexes curiosities onto article routes or /curiosities, never a domain home", () => {
+  it("indexes every curiosity onto its own article or a unique wall card", () => {
     const docs = indexCuriosities({ getAllCuriosities });
-    const leftover = docs
-      .filter((d) => /^\/[a-z-]+$/.test(d.url) && d.url !== "/curiosities")
-      .map((d) => `${d.id} → ${d.url}`);
-    expect(leftover).toEqual([]);
+    const items = getAllCuriosities();
+    expect(docs).toHaveLength(items.length);
+    const urls = new Map(docs.map((doc) => [doc.id, doc.url]));
+    for (const item of items) {
+      expect(urls.get(curiosityCardId(item))).toBe(
+        curiosityArticleHref(item.url) ?? `/curiosities#${curiosityCardId(item)}`
+      );
+    }
+    const fragments = docs
+      .filter((doc) => doc.url.startsWith("/curiosities#"))
+      .map((doc) => doc.url);
+    expect(new Set(fragments).size).toBe(fragments.length);
   });
 
   it("maps high-value former section dumps onto real articles", () => {
@@ -250,7 +259,7 @@ describe("curiosity deep links", () => {
   it("does not index section-list dumps either", () => {
     const docs = indexCuriosities({ getAllCuriosities });
     const leftover = docs
-      .filter((d) => d.url !== "/curiosities")
+      .filter((d) => !d.url.startsWith("/curiosities#curiosity-"))
       .filter((d) => d.url.split("/").filter(Boolean).length < 3)
       .map((d) => `${d.id} → ${d.url}`);
     expect(leftover).toEqual([]);

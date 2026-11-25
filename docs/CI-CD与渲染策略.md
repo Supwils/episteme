@@ -2,7 +2,7 @@
 
 ## 一、交付流水线
 
-GitHub Actions 的唯一生产工作流是`.github/workflows/ci.yml`，在`main`推送、面向`main`的PR和手动触发时运行。仅修改`docs/`不会触发部署。
+GitHub Actions 的唯一生产工作流是`.github/workflows/ci.yml`，在`main`推送、面向`main`的PR和手动触发时运行。仅修改 `docs/**` 的 push 会被跳过；在 Actions 手动选择 `main` 运行 CI，门禁通过后同样会发布。
 
 | 作业    | 职责                                                                      | 生产门禁               |
 | ------- | ------------------------------------------------------------------------- | ---------------------- |
@@ -14,7 +14,7 @@ Quality与Build并行以缩短反馈时间。Deploy只在非PR的`main`运行；
 
 三个作业固定在`ubuntu-24.04`，不随`ubuntu-latest`漂到新系统（GitHub 2026-10-19 起把`ubuntu-latest`切到 26.04）；换系统要单独一轮验证 Lighthouse 与冒烟。
 
-另有`.github/workflows/e2e-nightly.yml`：每天 UTC 10:17 在生产构建上跑冒烟以外的全部 spec（`pnpm test:e2e:full`），也可手动触发。它不部署、不拦 push；CI 将重试后才通过的用例仍判为 flaky 失败，并始终保存报告。部署门禁只跑冒烟，其余 spec 以前只在有人手动跑时才暴露过期：2026-09-25 第一次全量跑出 15 条失败，多是写死的篇数、写死的旋转角、小地图改画布后出现两个 canvas，外加一个真实的手机端布局问题（连接引擎面板一半在屏幕外）。
+另有`.github/workflows/e2e-nightly.yml`：每天 UTC 10:17 在生产构建上运行 Chromium 桌面与移动视口功能回归（`pnpm test:e2e:full`，排除发布冒烟、物理运行时和 WebKit 专项冒烟），也可手动触发。它不部署、不拦 push；CI 将重试后才通过的用例仍判为 flaky 失败，并始终保存报告。部署门禁只跑冒烟，其余 spec 以前只在有人手动跑时才暴露过期：2026-09-25 第一次全量跑出 15 条失败，多是写死的篇数、写死的旋转角、小地图改画布后出现两个 canvas，外加一个真实的手机端布局问题（连接引擎面板一半在屏幕外）。
 
 `e2e/reading-width.spec.ts` 覆盖 320 / 390px 双主题正文、原生键盘滚动、宽度变化、站内软导航和无 JavaScript。它随既有夜间全量运行，手动 `pnpm test:e2e:webkit` 也使用同一专项；WebKit 验收仍不能替代 Safari 真机。
 
@@ -34,7 +34,7 @@ Quality与Build并行以缩短反馈时间。Deploy只在非PR的`main`运行；
 
 首次接手运行 `pnpm bootstrap`：按锁文件安装后执行完整生成链，再启动开发服或类型检查。根 `/generated/` 不入 Git；`content/human-history/data/generated/` 的路由投影受跟踪，与内容一起维护。
 
-`pnpm build`先通过`prebuild`执行`pnpm gen-all`，再用Next 15 Turbopack生产构建。Quality会提前执行同一生成链并要求工作区零差异，再复用 `pnpm prepush`，避免本地与 CI 两份清单漂移，因此：
+`pnpm build`先通过`prebuild`执行`pnpm gen-all`，再用Next 15 Turbopack生产构建。Quality 会提前执行同一生成链并要求工作区零差异，再复用 `pnpm prepush`。本地 CI、云端 Build、夜间回归和 Vercel 生产重建还在各自的 `prebuild` 中比较生成前后的工作树。一旦生成改变可提交的文件，构建会在 Next 编译前退出，因此：
 
 - 内容索引、wiki-link、反向链接和预览必须已经提交且可重复生成。
 - 生成器必须主动使用仓库Prettier配置，不能依赖提交钩子二次改写。
@@ -79,7 +79,7 @@ Lighthouse保留逐路由固定预算。每条路由和每次确认采样都启�
 
 Bundle门禁按App Router的逐路由manifest对JS与CSS资源去重求和，不使用全目录总量替代用户实际加载量。全目录JS只作为库存，并拆分报告“路由引用资产”和“延迟资产”；真正阻断部署的是共享首载、通用文章、逐路由CSS、最大单块与搜索索引预算。CSS 自 2026-09-23 起按 brotli 计：全站共享表 ≤30 KB、单路由增量 ≤10 KB、首访合计 ≤40 KB，依据见`任务清单.md`决策记录第 15 条；`app/globals.css`必须是`app/`下唯一Tailwind编译入口，领域样式通过`@reference`向根入口注册主题token。该约束防止新学科再次生成一份完整工具类，同时允许领域变量和页面组件样式继续按路由加载。完整预算表见`docs/工程原则.md`第四节。
 
-Playwright smoke在同一Build作业内复用已完成的`.next`生产产物，不重复构建，不使用Turbopack开发服务器。门禁用runner已有Chrome执行桌面和移动端各两次核心旅程：门户搜索到首次请求SSG文章，以及知识图谱深链恢复与步骤推进。Lighthouse先于smoke执行，避免性能基准继承功能浏览器测试的runner资源压力；两者仍都是部署硬门禁。CI保留一次重试以生成trace，但启用`failOnFlakyTests`，任何依赖重试的用例仍会阻断部署。smoke失败时上传HTML报告、截图和trace并保留7天；完整E2E仍留在本地或专项回归，避免每次push运行138项造成慢反馈。
+Playwright smoke在同一Build作业内复用已完成的`.next`生产产物，不重复构建，不使用Turbopack开发服务器。门禁用runner已有Chrome执行桌面和移动端各两次核心旅程：门户搜索到首次请求SSG文章，以及知识图谱深链恢复与步骤推进。Lighthouse先于smoke执行，避免性能基准继承功能浏览器测试的runner资源压力；两者仍都是部署硬门禁。CI保留一次重试以生成trace，但启用`failOnFlakyTests`，任何依赖重试的用例仍会阻断部署。smoke失败时上传HTML报告、截图和trace并保留7天；其余 Chromium 功能回归随夜间工作流运行，WebKit 和物理运行时分别手动验证。
 
 ### Service Worker 与离线缓存
 
@@ -103,6 +103,8 @@ API、跨源、搜索 Worker、搜索索引和离线 Worker 代码保持直通�
 ## 六、本地复现
 
 `pnpm prepush` 镜像 Quality 作业里的确定性命令（类型、Lint、内容、四项图谱/学科审计、图像权利、单测）。它**不**跑 `gen-all` 幂等，也**不**跑 Build 作业。
+
+已有未提交改动时运行 `pnpm ci:local`。它先比较生成前后所有已跟踪和未忽略的新文件，核对路径、字节、可执行位和符号链接目标，再执行下列第 2 至 5 步。第 3 步在构建钩子内再次核对实际使用的生成结果，检查范围止于 Next 编译前。单独运行 `pnpm build` 会生成最新索引并继续构建。
 
 内容或前端轮次在授权 `git push origin main` 之前，跑 **`pnpm predeploy`**。这条命令按 CI 顺序在本地做完全集：
 

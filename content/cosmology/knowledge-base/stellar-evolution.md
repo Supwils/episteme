@@ -1,4 +1,3 @@
-
 ---
 title: 恒星演化
 titleEn: Stellar Evolution
@@ -51,9 +50,9 @@ updated: 2026-11-18
 
 ## 参考文献
 
-1. Bedding, T. R. et al. (2011). *Gravity modes as a way to distinguish between hydrogen- and helium-burning red giant stars*. 开普勒测光、偶极振荡的间距和红巨星阶段分类。[Nature 作者稿](https://arxiv.org/abs/1103.5805)
-2. Borexino Collaboration (2018). *Comprehensive measurement of pp-chain solar neutrinos*. 四种质子–质子链反应的中微子与电子散射率。[合作组原文页](https://borex.lngs.infn.it/papers/articles/solar_nu/comprehensive-measurement-of-pp-chain-solar-neutrinos/)
-3. Borexino Collaboration (2023). *Final results of Borexino on CNO solar neutrinos*. 方向和能谱联合约束及地球处通量推断。[Physical Review D](https://doi.org/10.1103/PhysRevD.108.102005)
-4. Gaia Collaboration (2018). *Gaia Data Release 2: Observational Hertzsprung-Russell diagrams*. 视差和测光构出的各类恒星、星团样本赫罗图。[Astronomy & Astrophysics 作者稿](https://arxiv.org/abs/1804.09378)
-5. Sukhbold, T. et al. (2016). *Core-Collapse Supernovae from 9 to 120 Solar Masses Based on Neutrino-powered Explosions*. 恒星结构、爆炸模型与遗骸的比较，图 1 给出塌缩前核心致密程度。[The Astrophysical Journal](https://doi.org/10.3847/0004-637X/821/1/38)
-6. Sana, H. et al. (2012). *Binary interaction dominates the evolution of massive stars*. O 型星的群体观测与双星物质转移预测。[Science 作者稿](https://arxiv.org/abs/1207.6397)
+1. Bedding, T. R. et al. (2011). _Gravity modes as a way to distinguish between hydrogen- and helium-burning red giant stars_. 开普勒测光、偶极振荡的间距和红巨星阶段分类。[Nature 作者稿](https://arxiv.org/abs/1103.5805)
+2. Borexino Collaboration (2018). _Comprehensive measurement of pp-chain solar neutrinos_. 四种质子–质子链反应的中微子与电子散射率。[合作组原文页](https://borex.lngs.infn.it/papers/articles/solar_nu/comprehensive-measurement-of-pp-chain-solar-neutrinos/)
+3. Borexino Collaboration (2023). _Final results of Borexino on CNO solar neutrinos_. 方向和能谱联合约束及地球处通量推断。[Physical Review D](https://doi.org/10.1103/PhysRevD.108.102005)
+4. Gaia Collaboration (2018). _Gaia Data Release 2: Observational Hertzsprung-Russell diagrams_. 视差和测光构出的各类恒星、星团样本赫罗图。[Astronomy & Astrophysics 作者稿](https://arxiv.org/abs/1804.09378)
+5. Sukhbold, T. et al. (2016). _Core-Collapse Supernovae from 9 to 120 Solar Masses Based on Neutrino-powered Explosions_. 恒星结构、爆炸模型与遗骸的比较，图 1 给出塌缩前核心致密程度。[The Astrophysical Journal](https://doi.org/10.3847/0004-637X/821/1/38)
+6. Sana, H. et al. (2012). _Binary interaction dominates the evolution of massive stars_. O 型星的群体观测与双星物质转移预测。[Science 作者稿](https://arxiv.org/abs/1207.6397)

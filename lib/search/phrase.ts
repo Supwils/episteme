@@ -11,6 +11,7 @@ export const MIN_LATIN_QUERY = 3;
 const SNIPPET_RADIUS = 40;
 
 export interface PhraseHit {
+  graphAvailable?: boolean;
   title: string;
   url: string;
   section: string;
@@ -204,6 +205,7 @@ export function searchPhrasePage(
           url: doc.u,
           section: doc.c,
           kind: doc.k,
+          graphAvailable: doc.g === 1,
           snippet: context.text,
           matchStart: context.matchStart,
           matchLength: length,

@@ -8,6 +8,7 @@ import { KNOWLEDGE_LEVELS } from "@/lib/knowledge-levels";
 import { sidewaysExit, upwardExit, type Exit } from "@/lib/article-exits";
 import { readingPathChaptersFor } from "@/lib/reading-paths";
 import { summitLocateForUrl } from "@/lib/summit-url";
+import { summitNodeHref } from "@/lib/summit-anchor";
 import "./article-exits.css";
 
 type Direction = { key: string; word: string; note: string; exit: Exit };
@@ -116,7 +117,7 @@ export function ArticleExits({
         <span className="article-exits__locate">
           {summitPlace && (
             <Link
-              href={`/knowledge-summit/${summitPlace.domain}#summit-node-${summitPlace.index}`}
+              href={summitNodeHref(summitPlace.domain, summitPlace.nodeId)}
               className="article-exits__minor article-exits__graph"
             >
               <Glyph name="graph" size={16} />

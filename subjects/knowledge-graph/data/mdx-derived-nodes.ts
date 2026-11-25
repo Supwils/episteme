@@ -1,4 +1,4 @@
-import type { KnowledgeLevel } from "@/lib/knowledge-levels";
+import { RELEASED_LINGUISTICS_ARTICLES } from "@/lib/linguistics-subject-plan";
 import { collectArticles, type Article } from "@/lib/search/articles";
 import type { GraphEdge, GraphNode } from "./types";
 import {
@@ -38,6 +38,9 @@ interface DerivedArticle {
 }
 
 const DESCRIPTION_LIMIT = 144;
+const linguisticsLevels = new Map(
+  RELEASED_LINGUISTICS_ARTICLES.map((article) => [article.slug, article.level])
+);
 
 function extractDescription(content: string): string {
   let desc = "";
@@ -93,10 +96,6 @@ function nodeTypeFor(article: DerivedArticle): GraphNode["type"] {
   );
 }
 
-function levelFor(section: string): KnowledgeLevel {
-  return SECTION_KNOWLEDGE_LEVEL[section] ?? 2;
-}
-
 function anchorFor(article: DerivedArticle): string | null {
   return (
     SECTION_ANCHOR_OVERRIDES[`${article.domain.contentDirectory}/${article.section}`] ??
@@ -105,6 +104,8 @@ function anchorFor(article: DerivedArticle): string | null {
 }
 
 function toNode(article: DerivedArticle, id: string): GraphNode {
+  const curatedLevel =
+    article.domain.graphDomain === "linguistics" ? linguisticsLevels.get(article.slug) : undefined;
   return {
     id,
     label: article.title,
@@ -115,7 +116,8 @@ function toNode(article: DerivedArticle, id: string): GraphNode {
     url: article.url,
     description: article.description,
     tags: article.tags,
-    knowledgeLevel: levelFor(article.section),
+    knowledgeLevel: curatedLevel ?? SECTION_KNOWLEDGE_LEVEL[article.section] ?? 2,
+    knowledgeLevelSource: curatedLevel ? "curated" : "inferred",
   };
 }
 
@@ -201,7 +203,7 @@ function build(): { nodes: GraphNode[]; edges: GraphEdge[] } {
   for (const article of articles) {
     const source = idByArticle.get(article);
     if (!source) continue;
-    const level = levelFor(article.section);
+    const level = levelById.get(source)!;
     let hasLowerNeighbour = false;
 
     for (const ref of article.relations) {

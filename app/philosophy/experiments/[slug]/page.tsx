@@ -63,7 +63,6 @@ export default async function ExperimentDetailPage({
     title: `${experiment.title}（${experiment.title_en}）`,
     description: `${experiment.philosopher} 的思想实验：${experiment.title_en}`,
     url: `${SITE_URL}/philosophy/experiments/${slug}`,
-    author: experiment.philosopher,
     keywords: [
       experiment.title,
       experiment.title_en,

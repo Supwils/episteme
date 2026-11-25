@@ -9,6 +9,29 @@ test.beforeEach(({ page }) => {
 });
 test.afterEach(({ page }) => expect(errors.get(page)).toEqual([]));
 
+test("credits the editorial organization on articles about historical figures", async ({
+  page,
+}) => {
+  for (const route of [
+    "/philosophy/experiments/trolley-problem",
+    "/philosophy/dialogues/apology",
+    "/philosophy/isms/absolutism",
+    "/philosophy/schools/african-philosophy",
+    "/philosophy/questions/am-i-still-me-personal-identity",
+    "/mathematics/paradoxes/banach-tarski",
+    "/mathematics/dialogues/bourbaki-poincare",
+    "/life-science/dialogues/darwin-lyell",
+  ]) {
+    const response = await page.goto(route, { waitUntil: "domcontentloaded" });
+    expect(response?.status(), route).toBe(200);
+    const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const article = scripts
+      .map((text) => JSON.parse(text))
+      .find((item) => item["@type"] === "Article");
+    expect(article?.author, route).toEqual({ "@type": "Organization", name: "Episteme · 格致" });
+  }
+});
+
 test("keeps registered article images responsive, loaded and attributed", async ({
   page,
 }, testInfo) => {

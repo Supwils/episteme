@@ -48,7 +48,6 @@ export default async function IsmDetailPage({ params }: { params: Promise<{ slug
     title: `${ism.title}（${ism.title_en}）`,
     description: extractExcerpt(ism.content),
     url: `${SITE_URL}/philosophy/isms/${slug}`,
-    author: ism.key_figures[0] ?? "Episteme · 格致",
     keywords: [ism.title, ism.title_en, ism.category, ...ism.key_figures],
   });
 

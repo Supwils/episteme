@@ -16,6 +16,8 @@ export function writeCuriosityFilter(filter: WallFilter) {
   const url = new URL(window.location.href);
   if (filter === "all") url.searchParams.delete("filter");
   else url.searchParams.set("filter", filter);
+  // Selecting a different wall view ends the jump to an individual result.
+  if (url.hash.startsWith("#curiosity-")) url.hash = "";
   const next = `${url.pathname}${url.search}${url.hash}`;
   if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
     window.history.replaceState(null, "", next);

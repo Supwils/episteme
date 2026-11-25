@@ -3,6 +3,7 @@ import { CURIOSITY_SUBJECTS, getAllCuriosities, isCrossDomainCuriosity } from ".
 import type { WallFilter } from "../components/curiosities/CuriosityFilterSync";
 
 const items = getAllCuriosities();
+const bibleCodeCard = "#curiosity-religion-bible-code-is-multiple-testing";
 const errors = new WeakMap<Page, string[]>();
 declare global {
   interface Window {
@@ -136,8 +137,32 @@ test("same-document filter traversal preserves the reader's shuffled order", asy
   expect(await cards(page).allTextContents()).toEqual(order);
 });
 
+test("search opens the matching card from a wall filtered to another subject", async ({ page }) => {
+  await page.goto("/curiosities?filter=physics");
+  await expectFilter(page, "physics");
+  await page.keyboard.press("Control+k");
+  const dialog = page.getByRole("dialog", { name: "全站搜索" });
+  await dialog.getByRole("textbox", { name: "搜索", exact: true }).fill("圣经密码");
+  await dialog.locator(`a[role="option"][href="/curiosities${bibleCodeCard}"]`).click();
+  // App Router changes the fragment with pushState. The URL, focus and viewport
+  // describe the reader's landing even when the browser does not assign :target.
+  await expect(page).toHaveURL(
+    (url) => url.pathname === "/curiosities" && url.search === "" && url.hash === bibleCodeCard
+  );
+  const card = page.locator(bibleCodeCard);
+  await expect(card.getByRole("heading")).toContainText("圣经密码");
+  await expect(card).toBeFocused();
+  await expect(card).toBeInViewport();
+});
+
 test.describe("static curiosity fallback", () => {
   test.use({ javaScriptEnabled: false });
+  test("opens a search result at its card without JavaScript", async ({ page }) => {
+    await page.goto(`/search?q=${encodeURIComponent("圣经密码")}`);
+    await page.locator(`a[href="/curiosities${bibleCodeCard}"]`).click();
+    await expect(page.locator(":target")).toContainText("圣经密码");
+    await expect(page.locator(bibleCodeCard)).toBeInViewport();
+  });
   test("keeps every card and its article links readable without JavaScript", async ({ page }) => {
     const response = await page.goto("/curiosities?filter=physics");
     expect(response?.status()).toBe(200);

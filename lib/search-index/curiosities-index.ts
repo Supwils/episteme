@@ -1,11 +1,11 @@
-import type { CuriositySubject } from "@/lib/curiosities";
+import {
+  curiosityArticleHref,
+  curiosityCardId,
+  type CuriositySubject,
+  type CuriosityWithSubject,
+} from "@/lib/curiosities";
 import type { Section } from "@/components/search/types";
 import type { SearchDocument } from "./types";
-
-function articleHref(url?: string): string | undefined {
-  if (!url) return undefined;
-  return url.split("/").filter(Boolean).length >= 3 ? url : undefined;
-}
 
 /** Curiosity subjects map onto the search UI's section keys. */
 const SUBJECT_TO_SECTION: Record<CuriositySubject, Section> = {
@@ -35,23 +35,17 @@ const SUBJECT_TO_SECTION: Record<CuriositySubject, Section> = {
 
 export function indexCuriosities(
   mod: {
-    getAllCuriosities: () => ReadonlyArray<{
-      id: string;
-      title: string;
-      detail: string;
-      url?: string;
-      subject: string;
-    }>;
+    getAllCuriosities: () => readonly CuriosityWithSubject[];
   } | null
 ): SearchDocument[] {
   if (!mod) return [];
   return mod.getAllCuriosities().map((c) => ({
-    id: `curiosity-${c.subject}-${c.id}`,
+    id: curiosityCardId(c),
     title: c.title,
     subtitle: "奇趣知识",
     content: c.detail,
-    section: SUBJECT_TO_SECTION[c.subject as CuriositySubject] ?? "physics",
-    url: articleHref(c.url) ?? "/curiosities",
+    section: SUBJECT_TO_SECTION[c.subject],
+    url: curiosityArticleHref(c.url) ?? `/curiosities#${curiosityCardId(c)}`,
     type: "curiosity",
   }));
 }

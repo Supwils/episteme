@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { SEARCH_NO_RESULTS_EXITS, SEARCH_SECTIONS, SECTION_META, TYPE_LABELS } from "../types";
+import { groupTitleResults, SEARCH_NO_RESULTS_EXITS, SECTION_META, TYPE_LABELS } from "../types";
 import { buildValidRoutes } from "@/scripts/valid-routes";
+import { COGNITIVE_NODES } from "@/lib/cognitive-nodes";
+import { findNodeIdByUrl } from "@/subjects/knowledge-graph/hooks/useLocateByUrl";
 import type { SearchIndexArtifact } from "@/lib/search/types";
 
 /**
@@ -15,14 +17,42 @@ const artifact = JSON.parse(
 ) as SearchIndexArtifact;
 
 describe("search result grouping", () => {
+  it("marks only graph-locatable articles in both tiers", () => {
+    const expected = new Map<string, boolean>();
+    const { docs: corpus } = JSON.parse(
+      readFileSync("generated/corpus-meta.json", "utf-8")
+    ) as Pick<SearchIndexArtifact, "docs">;
+    const wrong: string[] = [];
+    for (const doc of [...artifact.docs, ...corpus]) {
+      const key = `${doc.k}:${doc.u}`;
+      const locatable =
+        expected.get(key) ??
+        (doc.k !== "curiosity" &&
+          doc.k !== "page" &&
+          findNodeIdByUrl(COGNITIVE_NODES, doc.u) !== null);
+      expected.set(key, locatable);
+      if ((doc.g === 1) !== locatable) wrong.push(key);
+    }
+    expect(wrong).toEqual([]);
+  });
+
   it("can render every section present in the index", () => {
     const indexed = [...new Set(artifact.docs.map((d) => d.c))].sort();
     const renderable = Object.keys(SECTION_META).sort();
     expect(indexed.filter((s) => !renderable.includes(s))).toEqual([]);
   });
 
-  it("lists every section it has metadata for", () => {
-    expect([...SEARCH_SECTIONS].sort()).toEqual(Object.keys(SECTION_META).sort());
+  it("renders a group for every indexed domain", () => {
+    const groups = groupTitleResults(
+      artifact.docs.map((doc) => ({
+        title: doc.t,
+        subtitle: doc.s,
+        section: doc.c,
+        kind: doc.k,
+        url: doc.u,
+      }))
+    );
+    expect([...groups.keys()].sort()).toEqual(Object.keys(SECTION_META).sort());
   });
 
   it("has a label for every content type in the index", () => {

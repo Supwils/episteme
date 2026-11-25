@@ -12,7 +12,7 @@ import { SearchHistory, SearchHistoryHeader } from "./search/SearchHistory";
 import { SearchPreview } from "./search/SearchPreview";
 import { SearchResults } from "./search/SearchResults";
 import { searchResultDomId } from "./search/SearchResultItem";
-import { orderResultsForDisplay, SEARCH_NO_RESULTS_EXITS } from "./search/types";
+import { groupTitleResults, SEARCH_NO_RESULTS_EXITS } from "./search/types";
 import { useKnowledgeSearch } from "./search/useKnowledgeSearch";
 import "./search/search.css";
 
@@ -30,6 +30,7 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
   const previousLocationRef = useRef(location);
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const readerMovedSelection = useRef(false);
   const [history, setHistory] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -41,9 +42,10 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
 
   // Keyboard navigation walks this list top to bottom, so it must match the
   // visual grouping exactly (score order here would jump across sections).
+  const titleGroups = useMemo(() => groupTitleResults(titleResults), [titleResults]);
   const flatResults = useMemo(
-    () => orderResultsForDisplay(titleResults, bodyResults),
-    [titleResults, bodyResults]
+    () => [...Array.from(titleGroups.values()).flat(), ...bodyResults],
+    [titleGroups, bodyResults]
   );
 
   const loadHistory = useCallback(() => setHistory(getSearchHistory()), []);
@@ -101,15 +103,22 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
 
   useModalDialog(open, dialogRef, { initialFocusRef: inputRef });
 
-  useEffect(() => setActiveIndex(0), [query]);
+  useEffect(() => {
+    readerMovedSelection.current = false;
+    setActiveIndex(0);
+  }, [query]);
 
-  // Title and body results arrive separately; a late title batch is inserted
-  // ahead of the body rows, so the selection follows the result, not the index.
+  // Until the reader moves, Enter opens the top hit. After they move, a late
+  // title batch must not displace the result they picked from the body rows.
   const previousResultsRef = useRef(flatResults);
   useEffect(() => {
     const previous = previousResultsRef.current;
     previousResultsRef.current = flatResults;
     if (previous === flatResults) return;
+    if (!readerMovedSelection.current) {
+      setActiveIndex(0);
+      return;
+    }
     setActiveIndex((index) => {
       const selected = previous[index];
       const moved = selected ? flatResults.indexOf(selected) : -1;
@@ -142,10 +151,12 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
       if (e.target !== inputRef.current) return;
       if (e.key === "ArrowDown") {
         e.preventDefault();
+        readerMovedSelection.current = walkLength > 0;
         setActiveIndex((prev) => Math.min(prev + 1, Math.max(walkLength - 1, 0)));
       }
       if (e.key === "ArrowUp") {
         e.preventDefault();
+        readerMovedSelection.current = walkLength > 0;
         setActiveIndex((prev) => Math.max(prev - 1, 0));
       }
       if (e.key !== "Enter") return;
@@ -270,11 +281,14 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
               <div id="gs-result-list" role="listbox" aria-label="搜索结果">
                 <SearchResults
                   query={trimmed}
-                  titleResults={titleResults}
+                  titleGroups={titleGroups}
                   bodyResults={bodyResults}
                   flatResults={flatResults}
                   activeIndex={activeIndex}
-                  onActivate={setActiveIndex}
+                  onActivate={(index) => {
+                    readerMovedSelection.current = true;
+                    setActiveIndex(index);
+                  }}
                   onSelect={handleItemClick}
                 />
               </div>

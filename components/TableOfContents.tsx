@@ -1,12 +1,22 @@
 "use client";
 
 import { isInOpenDialog } from "./interaction/dialog-events";
+import { lockDocumentScroll } from "./interaction/scroll-lock";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { createPortal } from "react-dom";
 import { subscribeToScrollFrame } from "@/lib/scroll-frame";
 import "./toc-rail.css";
 
 const HEADING_SCROLL_OFFSET = 96;
+
+function jumpToHeading(heading: HTMLElement) {
+  if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+  heading.focus({ preventScroll: true });
+  window.scrollTo({
+    top: heading.getBoundingClientRect().top + window.scrollY - HEADING_SCROLL_OFFSET,
+    behavior: "instant",
+  });
+}
 
 type TocItem = {
   id: string;
@@ -29,6 +39,7 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
   const headingsRef = useRef<HTMLElement[]>([]);
   const sheetRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const selectedHeading = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const headings = document.querySelectorAll<HTMLElement>("h2[id], h3[id]");
@@ -98,8 +109,13 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
     const sheet = sheetRef.current;
     const trigger = buttonRef.current;
     if (!sheet) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setSheetOpen(false);
+    };
+    closeOnDesktop();
+    desktop.addEventListener("change", closeOnDesktop);
+    const unlock = lockDocumentScroll(document);
 
     const focusable = sheet.querySelectorAll<HTMLElement>(
       'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -128,9 +144,13 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
     };
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      unlock();
+      desktop.removeEventListener("change", closeOnDesktop);
       document.removeEventListener("keydown", onKeyDown);
-      trigger?.focus();
+      const heading = selectedHeading.current;
+      selectedHeading.current = null;
+      if (heading?.isConnected) jumpToHeading(heading);
+      else if (!desktop.matches && trigger?.isConnected) trigger.focus({ preventScroll: true });
     };
   }, [sheetOpen]);
 
@@ -139,17 +159,12 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
     const target = document.getElementById(id);
     if (!target) return;
 
-    setSheetOpen(false);
-    const root = document.documentElement;
-    const previousScrollBehavior = root.style.scrollBehavior;
-    root.style.scrollBehavior = "auto";
-    window.scrollTo({
-      top: target.getBoundingClientRect().top + window.scrollY - HEADING_SCROLL_OFFSET,
-      behavior: "auto",
-    });
-    window.requestAnimationFrame(() => {
-      root.style.scrollBehavior = previousScrollBehavior;
-    });
+    if (sheetRef.current) {
+      selectedHeading.current = target;
+      setSheetOpen(false);
+    } else {
+      jumpToHeading(target);
+    }
     setActiveId(id);
   }, []);
 

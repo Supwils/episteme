@@ -1,13 +1,19 @@
 import Link from "next/link";
+import { summitAnchor } from "@/lib/summit-anchor";
+import publishedNodeIds from "@/lib/summit-legacy-ac228317.json";
 import type { SummitClusterGroup } from "@/lib/summit-catalog";
 import type { SummitNodeRecord } from "@/lib/summit-model";
 
 type RelationLink = {
   i: number;
+  k: string;
   d: string;
   l: string;
   h: string | null;
 };
+
+// Frozen from the graph shipped in ac228317. Its positions were public URLs.
+const publishedIndexes = new Map(publishedNodeIds.map((id, index) => [id, index]));
 
 /** 山体页：簇、领域名、五条汇流。文章在学科页。 */
 export function SummitOverview({
@@ -70,7 +76,14 @@ export function SummitDirectory({
                   </h3>
                   <ul>
                     {level.nodes.map((node) => (
-                      <li key={node.id}>
+                      <li
+                        key={node.id}
+                        id={
+                          publishedIndexes.has(node.id)
+                            ? `summit-node-${publishedIndexes.get(node.id)}`
+                            : undefined
+                        }
+                      >
                         <NodeLink node={node} nodes={nodes} />
                       </li>
                     ))}
@@ -102,7 +115,8 @@ function BeaconList({ beacons }: { beacons: readonly { id: string; title: string
 
 function NodeLink({ node, nodes }: { node: SummitNodeRecord; nodes: readonly SummitNodeRecord[] }) {
   const extras = {
-    id: `summit-node-${node.index}`,
+    id: summitAnchor(node.id),
+    "data-summit-index": node.index,
     "data-level": node.level,
     "data-dek": node.dek || undefined,
     "data-links": JSON.stringify({
@@ -125,6 +139,8 @@ function relationLinks(
   return indexes.flatMap((index) => {
     const target = nodes[index];
     if (!target) return [];
-    return [{ i: target.index, d: target.routeDomain, l: target.label, h: target.url }];
+    return [
+      { i: target.index, k: target.id, d: target.routeDomain, l: target.label, h: target.url },
+    ];
   });
 }

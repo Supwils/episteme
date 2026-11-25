@@ -1942,7 +1942,8 @@
             url: doc.u,
             section: doc.c,
             kind: doc.k,
-            score: result.score
+            score: result.score,
+            graphAvailable: doc.g === 1
           });
           if (scanned.length >= window) break;
         }

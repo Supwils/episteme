@@ -47,19 +47,28 @@ describe("full graph knowledge terrain", () => {
     expect(history.metrics.dominantShare).toBeCloseTo(
       historySnapshot.dominantCount / historySnapshot.total
     );
-    expect(history.diagnostics.map((diagnosis) => diagnosis.kind)).toEqual(
-      expect.arrayContaining(["stage-concentration", "advanced-thin", "thin-backbone"])
-    );
+    for (const domain of terrain.domains) {
+      const hasSignal = (kind: string) => domain.diagnostics.some((item) => item.kind === kind);
+      const advancedCount = domain.levels[3] + domain.levels[4];
+      expect(hasSignal("advanced-thin"), domain.id).toBe(
+        domain.total >= 20 && advancedCount < 0.08 * domain.total
+      );
+      expect(hasSignal("stage-concentration"), domain.id).toBe(
+        domain.total > 0 && Math.max(...domain.levels) >= 0.6 * domain.total
+      );
+      expect(hasSignal("thin-backbone"), domain.id).toBe(domain.metrics.curatedShare < 0.12);
+      for (const diagnosis of domain.diagnostics.filter(
+        (item) => item.kind === "stage-concentration"
+      )) {
+        expect(diagnosis.description).toContain("不能解读为学科重要性");
+      }
+    }
     // The nested history knowledge base now contributes its real prose links,
     // so fewer than 15% of its nodes remain three or more hops from the curated
     // spine. Reintroducing this signal would mean those bridges regressed.
     expect(history.diagnostics.some((diagnosis) => diagnosis.kind === "distant-branches")).toBe(
       false
     );
-    expect(
-      history.diagnostics.find((diagnosis) => diagnosis.kind === "stage-concentration")?.description
-    ).toContain("不能解读为学科重要性");
-
     const philosophySnapshot = graphSnapshot.terrain.domains.philosophy;
     const philosophy = terrain.domains.find((domain) => domain.id === "philosophy")!;
     expect(philosophy.metrics.curatedCount).toBe(philosophySnapshot.curatedCount);

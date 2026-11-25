@@ -65,9 +65,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # `build` runs the `prebuild` hook (gen-all) first, so the search
-      # mirrors are always regenerated from content before bundling.
+      # Check generation in this checkout, before Next can consume its output.
       - name: Build
+        env:
+          EPISTEME_CHECK_GENERATED_WORKTREE: "1"
         run: pnpm build
 
       - name: Verify production build
@@ -130,6 +131,7 @@ jobs:
       - name: Build Vercel output (Turbopack, via pnpm build)
         run: vercel build --prod --token="$VERCEL_TOKEN"
         env:
+          EPISTEME_CHECK_GENERATED_WORKTREE: "1"
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
       - name: Verify the production rebuild and its packaged output

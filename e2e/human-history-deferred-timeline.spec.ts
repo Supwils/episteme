@@ -1,4 +1,20 @@
 import { expect, test } from "@playwright/test";
+import { clickNoScriptLink } from "./fixtures/no-script-link";
+
+test.describe("history timeline without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("reaches the server-rendered events from the timeline", async ({ page }) => {
+    await page.goto("/human-history/timeline");
+    await expect(page.getByRole("heading", { level: 1, name: "历史时间线" })).toBeVisible();
+    await clickNoScriptLink(page.getByRole("link", { name: "从远古时期开始，按时代阅读历史事件" }));
+    await expect(page).toHaveURL(/\/human-history\/eras\/prehistoric$/);
+    await expect(page.getByRole("heading", { level: 1, name: "远古时期" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "重大事件年表" })).toBeVisible();
+    await expect(page.locator(".era-timeline-title").first()).toBeVisible();
+    await clickNoScriptLink(page.getByRole("link", { name: /下一个时代/ }));
+    await expect(page.getByRole("heading", { level: 1, name: "古典时期" })).toBeVisible();
+  });
+});
 
 test("loads the secondary history timeline only after explicit interaction", async ({ page }) => {
   await page.goto("/human-history");

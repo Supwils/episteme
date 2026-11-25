@@ -3,7 +3,7 @@ import type { AnchorHTMLAttributes } from "react";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SearchResults } from "../SearchResults";
-import type { SearchResult } from "../types";
+import { groupTitleResults, type SearchResult } from "../types";
 
 vi.mock("next/link", () => ({
   default: (props: AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props} />,
@@ -24,7 +24,7 @@ describe("SearchResults", () => {
     render(
       <SearchResults
         query="黑洞"
-        titleResults={results}
+        titleGroups={groupTitleResults(results)}
         bodyResults={[]}
         flatResults={results}
         activeIndex={0}

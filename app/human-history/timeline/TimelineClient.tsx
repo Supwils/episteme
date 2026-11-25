@@ -1,13 +1,20 @@
-'use client';
+"use client";
 
-import PageWrapper from '@/subjects/history/components/PageWrapper';
+import PageWrapper from "@/subjects/history/components/PageWrapper";
 
-const renderTimeline = async () => {
-  const { renderTimeline: render, cleanupTimeline } = await import('@/subjects/history/page-renderers/timeline');
-  render();
-  return cleanupTimeline;
-};
+async function loadTimeline() {
+  const { renderTimeline, cleanupTimeline } =
+    await import("@/subjects/history/page-renderers/timeline");
+  return { render: renderTimeline, cleanup: cleanupTimeline };
+}
 
 export default function TimelineClient() {
-  return <PageWrapper render={renderTimeline} />;
+  return (
+    <PageWrapper
+      load={loadTimeline}
+      title="历史时间线"
+      fallbackHref="/human-history/eras/prehistoric"
+      fallbackLabel="从远古时期开始，按时代阅读历史事件"
+    />
+  );
 }

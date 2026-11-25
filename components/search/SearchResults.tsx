@@ -1,11 +1,11 @@
 import type { SearchResult, Section } from "./types";
-import { SEARCH_SECTIONS, SECTION_META, orderResultsForDisplay } from "./types";
+import { SECTION_META } from "./types";
 import { SearchResultItem, searchResultDomId } from "./SearchResultItem";
 import { SectionMark } from "./SectionMark";
 
 interface SearchResultsProps {
   query: string;
-  titleResults: SearchResult[];
+  titleGroups: ReadonlyMap<Section, SearchResult[]>;
   bodyResults: SearchResult[];
   flatResults: SearchResult[];
   activeIndex: number;
@@ -17,7 +17,7 @@ interface SearchResultsProps {
  *  "the phrase appears in this article" is a different kind of answer. */
 export function SearchResults({
   query,
-  titleResults,
+  titleGroups,
   bodyResults,
   flatResults,
   activeIndex,
@@ -27,14 +27,6 @@ export function SearchResults({
   // Grouping reuses the same objects, so identity maps each row back to its
   // place in the keyboard walk.
   const indexOf = new Map(flatResults.map((result, index) => [result, index]));
-
-  const grouped = new Map<Section, SearchResult[]>();
-  for (const result of orderResultsForDisplay(titleResults, [])) {
-    const section = result.section as Section;
-    const bucket = grouped.get(section);
-    if (bucket) bucket.push(result);
-    else grouped.set(section, [result]);
-  }
 
   const renderItem = (result: SearchResult, showSectionLabel = false) => {
     const index = indexOf.get(result) ?? -1;
@@ -55,9 +47,7 @@ export function SearchResults({
 
   return (
     <>
-      {SEARCH_SECTIONS.map((section) => {
-        const results = grouped.get(section);
-        if (!results?.length) return null;
+      {Array.from(titleGroups, ([section, results]) => {
         return (
           <div
             key={section}

@@ -1,10 +1,11 @@
 "use client";
 
-import { Suspense, useMemo, useState, useCallback } from "react";
+import { Suspense, useEffect, useMemo, useState, useCallback } from "react";
 import Link from "next/link";
 import {
   CURIOSITY_SUBJECTS,
   curiosityArticleHref,
+  curiosityCardId,
   isCrossDomainCuriosity,
   type CuriosityWithSubject,
 } from "@/lib/curiosities";
@@ -30,6 +31,17 @@ export function CuriositiesWall({
 }) {
   const [active, setActive] = useState<WallFilter>(initialFilter);
   const [order, setOrder] = useState<string[] | null>(null);
+
+  // On same-document navigation the previous subject can still hide the target
+  // when Next first tries to scroll. Retry once the URL filter has rendered.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id.startsWith("curiosity-")) {
+      const card = document.getElementById(id);
+      card?.focus({ preventScroll: true });
+      card?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [active]);
 
   const selectFilter = useCallback((next: WallFilter) => {
     setActive(next);
@@ -194,12 +206,15 @@ export function CuriositiesWall({
             </div>
           );
           const href = curiosityArticleHref(item.url);
+          const id = curiosityCardId(item);
           return href ? (
-            <Link key={`${item.subject}:${item.id}`} href={href} className="block no-underline">
+            <Link key={id} id={id} href={href} className="block scroll-mt-24 no-underline">
               {card}
             </Link>
           ) : (
-            <div key={`${item.subject}:${item.id}`}>{card}</div>
+            <div key={id} id={id} tabIndex={-1} className="scroll-mt-24">
+              {card}
+            </div>
           );
         })}
       </div>

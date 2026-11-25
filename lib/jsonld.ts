@@ -22,7 +22,6 @@ interface ArticleJsonLdParams {
   datePublished?: string;
   dateModified?: string;
   image?: string;
-  author?: string;
   keywords?: string[];
   citations?: string[];
 }
@@ -34,7 +33,6 @@ export function createArticleJsonLd({
   datePublished,
   dateModified,
   image,
-  author = "Episteme · 格致",
   keywords,
   citations,
 }: ArticleJsonLdParams): Record<string, unknown> {
@@ -44,7 +42,7 @@ export function createArticleJsonLd({
     headline: title,
     description,
     url,
-    author: { "@type": "Organization", name: author },
+    author: { "@type": "Organization", name: "Episteme · 格致" },
     publisher: {
       "@type": "Organization",
       name: "Episteme · 格致",

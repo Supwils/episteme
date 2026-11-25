@@ -154,6 +154,39 @@ test("the results page answers a shared query URL", async ({ page }) => {
   await expect(page.locator(`a[href="${MID_TITLE.url}"]`).first()).toBeVisible();
 });
 
+test("the graph action follows the selected search result's real node", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const input = await openDialog(page, byTrigger);
+  const preview = page.getByRole("complementary", { name: "结果预览" });
+  await input.fill("叠层石");
+  const missing = page.locator('a[role="option"][href="/life-science/species/stromatolite"]');
+  await missing.hover();
+  await expect(preview.getByRole("heading")).toHaveText("叠层石");
+  await expect(preview.getByRole("link", { name: "在图谱中定位" })).toHaveCount(0);
+  await input.fill("博弈论");
+  await page.locator('a[role="option"][href="/mathematics/concepts/game-theory"]').first().hover();
+  await expect(preview.getByRole("link", { name: "在图谱中定位" })).toBeVisible();
+});
+
+test("an exact title leads the full page and the dialog's default keyboard selection", async ({
+  page,
+}) => {
+  const query = "博弈论";
+  const article = "/mathematics/concepts/game-theory";
+  await page.goto(`/search?q=${encodeURIComponent(query)}`);
+  await expect(page.getByTestId("title-results").getByRole("link").first()).toHaveAttribute(
+    "href",
+    article
+  );
+  const input = await openDialog(page, byTrigger);
+  await input.fill(query);
+  const first = page.getByRole("option").first();
+  await expect(first).toHaveAttribute("href", article);
+  await expect(first).toHaveAttribute("aria-selected", "true");
+  await input.press("Enter");
+  await expect(page).toHaveURL(/\/mathematics\/concepts\/game-theory$/);
+});
+
 test("the results page reaches prose that title search cannot", async ({ page }) => {
   await page.goto(`/search?q=${encodeURIComponent(BODY_ONLY.query)}`);
 

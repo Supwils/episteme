@@ -1,51 +1,70 @@
-'use client';
+"use client";
 
-// @ts-check
-import { useEffect, useRef } from 'react';
-import type { RenderFn, AsyncRenderFn } from '@/subjects/history/types';
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
 interface PageWrapperProps {
-  render: RenderFn | AsyncRenderFn;
+  load: () => Promise<{ render: () => void; cleanup: () => void }>;
+  title: string;
+  fallbackHref: string;
+  fallbackLabel: string;
 }
 
-function isPromise(value: unknown): value is Promise<unknown> {
-  return value !== null && typeof value === 'object' && typeof (value as Record<string, unknown>).then === 'function';
-}
-
-export default function PageWrapper({ render }: PageWrapperProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
+export default function PageWrapper({
+  load,
+  title,
+  fallbackHref,
+  fallbackLabel,
+}: PageWrapperProps) {
+  const host = useRef<HTMLDivElement>(null);
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    let app = container.querySelector('#app') as HTMLElement;
-    if (!app) {
-      app = document.createElement('div');
-      app.id = 'app';
-      container.appendChild(app);
-    }
-    let cleanupFn: (() => void) | undefined;
+    const element = host.current;
+    if (!element) return;
     let cancelled = false;
-
-    const result = render(app);
-    if (isPromise(result)) {
-      result.then((fn) => {
-        if (cancelled) {
-          if (typeof fn === 'function') fn();
-        } else {
-          cleanupFn = typeof fn === 'function' ? fn : undefined;
-        }
+    let cleanup: (() => void) | undefined;
+    void load()
+      .then(({ render, cleanup: dispose }) => {
+        // History renderers target #app. A late chunk must not render into the next route.
+        if (cancelled) return;
+        cleanup = dispose;
+        render();
+        setStatus("ready");
+      })
+      .catch(() => {
+        if (cancelled) return;
+        cleanup?.();
+        cleanup = undefined;
+        element.replaceChildren();
+        setStatus("failed");
       });
-    } else {
-      cleanupFn = typeof result === 'function' ? result : undefined;
-    }
-
     return () => {
       cancelled = true;
-      if (typeof cleanupFn === 'function') cleanupFn();
-      if (container.contains(app)) container.removeChild(app);
+      cleanup?.();
+      element.replaceChildren();
     };
-  }, [render]);
+  }, [load]);
 
-  return <div ref={containerRef} style={{ minHeight: '100%' }} />;
+  return (
+    <div style={{ minHeight: "100%" }}>
+      {status !== "ready" && (
+        <section className="px-4 py-6">
+          <h1 className="section-title">{title}</h1>
+          {status === "failed" && (
+            <p role="alert">
+              交互内容未能载入。
+              <button type="button" className="underline" onClick={() => window.location.reload()}>
+                重新载入
+              </button>
+            </p>
+          )}
+          <Link href={fallbackHref} className="underline">
+            {fallbackLabel}
+          </Link>
+        </section>
+      )}
+      <div id="app" ref={host} />
+    </div>
+  );
 }

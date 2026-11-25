@@ -42,7 +42,11 @@ export function readAuditInventory(root = process.cwd()): {
   const failures: CheckResult[] = checkInventoryCoverage(root, sources);
   for (const source of sources) {
     try {
-      const parsed = matter(readFileSync(source.file, "utf8"), {});
+      const raw = readFileSync(source.file, "utf8");
+      // gray-matter treats indented frontmatter as article prose without reporting a parse error.
+      if (/^[\t \r\n]+---\r?\n[\w-]+:[\t ]/.test(raw))
+        throw new Error("The opening frontmatter delimiter must start on the first line");
+      const parsed = matter(raw, {});
       articles.push({
         ...source,
         frontmatter: parsed.data as Record<string, unknown>,

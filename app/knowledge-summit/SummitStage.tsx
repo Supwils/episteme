@@ -16,12 +16,12 @@ import {
 } from "@/lib/summit-cards";
 import { parseSummitLayout, SUMMIT_NODE_STRIDE, type SummitLayoutFile } from "@/lib/summit-layout";
 import { SummitPanel } from "./SummitPanel";
-import { revealSummitNode, summitNodeElement } from "./summit-dom";
+import { revealSummitNode, summitIndexFromHash } from "./summit-dom";
 import type { SummitLens, SummitScene } from "./summit-scene";
 
 const NARROW = "(max-width: 767px)";
 
-export function SummitStage({ children }: { children: ReactNode }) {
+export function SummitStage({ children, revision }: { children: ReactNode; revision: string }) {
   const [mode, setMode] = useState<"plan" | "solid" | "failed">("plan");
   const [lens, setLens] = useState<SummitLens>("domain");
   const [selected, setSelected] = useState<number | null>(null);
@@ -32,7 +32,7 @@ export function SummitStage({ children }: { children: ReactNode }) {
   const labelRef = useRef<HTMLDivElement>(null);
   const hoverRef = useRef<HTMLParagraphElement>(null);
   const sceneRef = useRef<SummitScene | null>(null);
-  const startingRef = useRef(false);
+  const pendingRef = useRef<AbortController | null>(null);
   const layoutRef = useRef<SummitLayoutFile | null>(null);
   const cardsRef = useRef<SummitCardFile | null>(null);
   const lensRef = useRef(lens);
@@ -44,38 +44,43 @@ export function SummitStage({ children }: { children: ReactNode }) {
     setPanel(null);
   }, []);
 
-  const stopScene = useCallback(() => {
+  const releaseScene = useCallback(() => {
+    pendingRef.current?.abort();
+    pendingRef.current = null;
     sceneRef.current?.dispose();
     sceneRef.current = null;
-    startingRef.current = false;
-    setMode("plan");
   }, []);
 
   const startScene = useCallback(async () => {
     const canvas = canvasRef.current;
     const labels = labelRef.current;
-    if (!canvas || !labels || sceneRef.current || startingRef.current) return;
-    startingRef.current = true;
+    if (!canvas || !labels || sceneRef.current || pendingRef.current) return;
+    const controller = new AbortController();
+    pendingRef.current = controller;
+    const { signal } = controller;
+    setNotice("");
     setMode("solid");
-    await new Promise((resolve) => requestAnimationFrame(resolve));
     try {
       const [layoutResponse, cardResponse] = await Promise.all([
-        fetch("/summit-layout.json"),
-        fetch("/summit-cards.json"),
+        fetch("/summit-layout.json", { signal, cache: "no-cache" }),
+        fetch("/summit-cards.json", { signal, cache: "no-cache" }),
       ]);
       if (!layoutResponse.ok) throw new Error("layout");
       const parsed = parseSummitLayout(await layoutResponse.json());
-      if (!parsed) throw new Error("layout");
-      layoutRef.current = parsed;
-      cardsRef.current = cardResponse.ok ? parseSummitCards(await cardResponse.json()) : null;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!parsed || parsed.revision !== revision) throw new Error("layout");
+      const cards = cardResponse.ok ? parseSummitCards(await cardResponse.json()) : null;
+      if (cards && cards.revision !== revision) {
+        throw new Error("summit asset revision mismatch");
+      }
+      if (signal.aborted) return;
       const { mountSummitScene } = await import("./summit-scene");
+      if (signal.aborted) return;
       const mounted = mountSummitScene(
         canvas,
         labels,
         parsed,
-        (index) => cardsRef.current?.l[index] ?? "",
-        reduced,
+        (index) => cards?.l[index] ?? "",
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches,
         (text, x, y) => placeHover(hoverRef.current, rootRef.current, text, x, y),
         (index) => {
           revealSummitNode(index);
@@ -83,19 +88,23 @@ export function SummitStage({ children }: { children: ReactNode }) {
         }
       );
       if (!mounted) {
-        startingRef.current = false;
         setMode("failed");
         setNotice("这部浏览器画不出立体图。平面图和目录仍然可用。");
         return;
       }
+      layoutRef.current = parsed;
+      cardsRef.current = cards;
       mounted.setLens(lensRef.current);
       sceneRef.current = mounted;
     } catch {
-      startingRef.current = false;
+      if (signal.aborted) return;
+      controller.abort();
       setMode("failed");
       setNotice("立体图没有载入。平面图和目录仍然可用。");
+    } finally {
+      if (pendingRef.current === controller) pendingRef.current = null;
     }
-  }, []);
+  }, [revision]);
 
   useEffect(() => {
     const media = window.matchMedia(NARROW);
@@ -106,10 +115,9 @@ export function SummitStage({ children }: { children: ReactNode }) {
     media.addEventListener("change", onChange);
     return () => {
       media.removeEventListener("change", onChange);
-      sceneRef.current?.dispose();
-      sceneRef.current = null;
+      releaseScene();
     };
-  }, [startScene]);
+  }, [startScene, releaseScene]);
 
   useEffect(() => {
     sceneRef.current?.setLens(lens);
@@ -168,8 +176,10 @@ export function SummitStage({ children }: { children: ReactNode }) {
           aria-pressed={mode === "solid"}
           onClick={() => {
             chosen.current = true;
-            if (mode === "solid") stopScene();
-            else void startScene();
+            if (mode === "solid") {
+              releaseScene();
+              setMode("plan");
+            } else void startScene();
           }}
         >
           {mode === "solid" ? "看平面" : "看立体"}
@@ -221,10 +231,8 @@ function placeHover(
 }
 
 function openSummitHash(select: (index: number) => void) {
-  const match = /^#summit-node-(\d+)$/.exec(window.location.hash);
-  if (match) {
-    const index = Number(match[1]);
-    if (!summitNodeElement(index)) return;
+  const index = summitIndexFromHash(window.location.hash);
+  if (index !== null) {
     revealSummitNode(index);
     select(index);
     return;

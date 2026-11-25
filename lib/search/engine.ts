@@ -11,6 +11,7 @@ export interface SearchHit {
   section: string;
   kind: string;
   score: number;
+  graphAvailable?: boolean;
 }
 
 export interface SearchEngine {
@@ -49,6 +50,7 @@ export function loadEngine(artifact: SearchIndexArtifact): SearchEngine {
           section: doc.c,
           kind: doc.k,
           score: result.score,
+          graphAvailable: doc.g === 1,
         });
         if (scanned.length >= window) break;
       }

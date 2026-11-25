@@ -61,7 +61,6 @@ export default async function QuestionDetailPage({
     title: question.title,
     description: `${question.field}：${keyFigureNames.join("、")}`,
     url: `${SITE_URL}/philosophy/questions/${slug}`,
-    author: keyFigureNames[0] ?? "Episteme · 格致",
     keywords: [question.title, question.field, ...keyFigureNames],
   });
 

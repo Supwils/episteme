@@ -77,6 +77,18 @@ describe("public article audit coverage", () => {
     });
   });
 
+  it("reports a misplaced metadata block even in a legacy knowledge article", () => {
+    const { root, file } = fixture(
+      "cosmology",
+      "knowledge-base",
+      "md",
+      "\n---\ntitle: 宇宙暴胀\n---\n\n# 暴胀改变了哪些尺度\n"
+    );
+    expect(readAuditInventory(root).failures).toMatchObject([
+      { file, issues: [{ type: "error", message: expect.stringContaining("first line") }] },
+    ]);
+  });
+
   it.each(["2008-financial-crisis", "中文条目"])(
     "audits routable %s slugs without silently dropping them",
     (slug) => {

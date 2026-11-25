@@ -19,6 +19,8 @@ export interface SearchDoc {
   c: string;
   /** kind — the content type, e.g. "thinker" / "knowledgeBase" */
   k: string;
+  /** This result can be located by article URL in the graph. Absent in older indexes. */
+  g?: 1;
 }
 
 export interface SearchIndexArtifact {

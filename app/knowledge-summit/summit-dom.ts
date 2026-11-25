@@ -3,7 +3,25 @@ import type { KnowledgeLevel } from "@/lib/knowledge-levels";
 
 export function summitNodeElement(index: number): HTMLElement | null {
   if (!Number.isInteger(index) || index < 0) return null;
-  return document.getElementById(`summit-node-${index}`);
+  return document.querySelector<HTMLElement>(`[data-summit-index="${index}"]`);
+}
+
+/** The numeric alias belongs to the published list item; its child carries today's scene index. */
+export function summitIndexFromHash(hash: string): number | null {
+  let id: string;
+  try {
+    id = decodeURIComponent(hash.slice(1));
+  } catch {
+    return null;
+  }
+  const anchor = document.getElementById(id);
+  const entry = /^summit-node-\d+$/.test(id)
+    ? anchor?.querySelector<HTMLElement>("[data-summit-index]")
+    : id.startsWith("summit-id-")
+      ? anchor
+      : null;
+  if (!entry?.dataset.summitIndex) return null;
+  return Number(entry.dataset.summitIndex);
 }
 
 export function summitNodeLabel(index: number): string {
@@ -53,11 +71,12 @@ function linkList(value: unknown): SummitPanelLink[] {
   if (!Array.isArray(value)) return [];
   return value.flatMap((item) => {
     if (!item || typeof item !== "object") return [];
-    const link = item as { i?: unknown; d?: unknown; l?: unknown; h?: unknown };
+    const link = item as { i?: unknown; k?: unknown; d?: unknown; l?: unknown; h?: unknown };
     if (typeof link.i !== "number" || !Number.isInteger(link.i) || link.i < 0) return [];
-    if (typeof link.d !== "string" || typeof link.l !== "string") return [];
+    if (typeof link.k !== "string" || typeof link.d !== "string" || typeof link.l !== "string")
+      return [];
     const href = typeof link.h === "string" && link.h.startsWith("/") ? link.h : null;
-    return [{ index: link.i, domain: link.d, label: link.l, href }];
+    return [{ index: link.i, nodeId: link.k, domain: link.d, label: link.l, href }];
   });
 }
 

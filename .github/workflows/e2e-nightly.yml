@@ -1,9 +1,7 @@
 name: E2E nightly
 
-# The deploy gate runs only the smoke spec. This runs every other feature spec
-# against a production build once a day, so a stale spec or a regression in a
-# deep flow surfaces within a day instead of whenever someone runs it by hand.
-# It never deploys and never blocks a push.
+# Chromium desktop and mobile feature coverage. The main workflow runs release smoke.
+# WebKit and physics runtime have their own Playwright configurations.
 on:
   schedule:
     - cron: "17 10 * * *"
@@ -35,6 +33,8 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build
+        env:
+          EPISTEME_CHECK_GENERATED_WORKTREE: "1"
         run: pnpm build
 
       - name: Full e2e

@@ -27,7 +27,7 @@ test("restores a thought tour step from the URL and follows browser history", as
   ).toHaveAttribute("aria-current", "step");
   await expect(page.getByRole("heading", { name: "通胀预期与信任" })).toBeVisible();
 
-  await page.getByRole("button", { name: "下一步" }).click();
+  await page.getByRole("button", { name: "下一步", exact: true }).click();
   await expect(page).toHaveURL(/tourId=macro-politics-psychology&step=4/);
   await expect(
     page.getByRole("button", { name: "聚焦路线步骤：通胀进入日常感受" })
@@ -190,14 +190,14 @@ test("moves from social support to community mental-health care in spatial mode"
     "/sociology/concepts/social-support-mental-health"
   );
 
-  await page.getByRole("button", { name: "下一步" }).click();
+  await page.getByRole("button", { name: "下一步", exact: true }).click();
   await expect(page).toHaveURL(/tourId=from-distress-to-rights-based-mental-health-care&step=4/);
   await expect(page.getByRole("link", { name: "阅读当前文章 →" })).toHaveAttribute(
     "href",
     "/medicine/diseases/depression"
   );
 
-  await page.getByRole("button", { name: "下一步" }).click();
+  await page.getByRole("button", { name: "下一步", exact: true }).click();
   await expect(page).toHaveURL(/tourId=from-distress-to-rights-based-mental-health-care&step=5/);
   await expect(page.getByRole("link", { name: "阅读当前文章 →" })).toHaveAttribute(
     "href",
@@ -219,15 +219,16 @@ test("moves from digital exposure evidence to adolescent service design", async 
     "/psychology/frontier/social-media-teen-mental-health"
   );
 
-  await page.getByRole("button", { name: "下一步" }).click();
+  await page.getByRole("button", { name: "下一步", exact: true }).click();
   await expect(page).toHaveURL(/tourId=from-adolescent-development-to-continuous-support&step=6/);
   await expect(page.getByRole("link", { name: "阅读当前文章 →" })).toHaveAttribute(
     "href",
-    "/psychology\/methods\/causal-inference-experiments-observational-studies"
+    "/psychology/methods/causal-inference-experiments-observational-studies"
   );
 
-  await page.getByRole("button", { name: "下一步" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
+  await page.getByRole("button", { name: "下一步", exact: true }).click();
+  await expect(page).toHaveURL(/tourId=from-adolescent-development-to-continuous-support&step=7/);
+  await page.getByRole("button", { name: "下一步", exact: true }).click();
   await expect(page).toHaveURL(/tourId=from-adolescent-development-to-continuous-support&step=8/);
   await expect(page.getByRole("link", { name: "阅读当前文章 →" })).toHaveAttribute(
     "href",

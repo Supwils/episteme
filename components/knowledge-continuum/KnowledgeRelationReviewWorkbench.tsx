@@ -57,7 +57,7 @@ export function KnowledgeRelationReviewWorkbench({ knownIds }: { knownIds: reado
             多前置关系审校台
           </h4>
           <p className="text-fg-muted mt-1 max-w-3xl text-[10px] leading-5">
-            回放关系版本如何改变路线与可达前沿。平台不采集访问量，因此只按汇流影响、依赖扇出、路线增量和你的本地档案排序。
+            打开审校台会把已掌握的节点编号发送给本站，用来比较前置关系更新前后，你能开始哪些路线。
           </p>
         </div>
         <button
@@ -125,7 +125,7 @@ export function KnowledgeRelationReviewWorkbench({ knownIds }: { knownIds: reado
                       : "当前 5 个汇流目标在两个版本中的状态相同"}
                   </p>
                   <p className="text-fg-muted mt-1 text-[9px] leading-4">
-                    仅在浏览器内计算，不上传学习档案，也不推断掌握程度。
+                    掌握状态来自你在浏览器中主动确认的记录。
                   </p>
                 </div>
               </div>

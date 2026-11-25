@@ -13,6 +13,7 @@ export type SummitBeaconRecord = {
 
 export type SummitLayoutFile = {
   v: number;
+  revision?: string;
   scale: number;
   grid: number;
   span: number;

@@ -1,4 +1,3 @@
-
 ---
 title: 黑洞
 titleEn: Black Holes
@@ -49,11 +48,11 @@ S2 的轨道不是望远镜里一次拍到的完整椭圆。研究者要多年�
 
 ## 参考文献
 
-1. Ghez, A. M. et al. (2008). *Measuring Distance and Properties of the Milky Way’s Central Supermassive Black Hole with Stellar Orbits*. 凯克望远镜的历年天体位置与速度资料。[ApJ 作者稿](https://arxiv.org/abs/0808.2870)
-2. GRAVITY Collaboration (2022). *Mass distribution in the Galactic Center based on interferometric astrometry of multiple stellar orbits*. 多轨道质量模型、近星点和误差来源。[Astronomy & Astrophysics](https://doi.org/10.1051/0004-6361/202142465)
-3. GRAVITY Collaboration (2024). *Improving constraints on the extended mass distribution in the Galactic center with stellar orbits*. 对两个候选密度剖面的扩展质量限制。[Astronomy & Astrophysics](https://doi.org/10.1051/0004-6361/202452274)
-4. Miller-Jones, J. C. A. et al. (2021). *Cygnus X-1 contains a 21-solar mass black hole—Implications for massive star winds*. 视差轨迹与双星质量联合估计。[Science 作者稿](https://arxiv.org/abs/2102.09091)
-5. Krawczynski, H. et al. (2022). *Polarized x-rays constrain the disk-jet geometry in the black hole X-ray binary Cygnus X-1*. 偏振幅度、方向与高温气体结构。[Science 公开全文](https://authors.library.caltech.edu/records/61e8x-ptd66)
-6. Event Horizon Telescope Collaboration (2019). *First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole*. M87 中心亮环的测量尺度。[Astrophysical Journal Letters](https://doi.org/10.3847/2041-8213/ab0ec7)
-7. LIGO Scientific Collaboration and Virgo Collaboration (2016). *Observation of Gravitational Waves from a Binary Black Hole Merger*. 并合波形及其质量区间。[Physical Review Letters](https://doi.org/10.1103/PhysRevLett.116.061102)
-8. Hawking, S. W. (1975). *Particle creation by black holes*. 黑洞发射的量子场论推导。[Communications in Mathematical Physics](https://doi.org/10.1007/BF02345020)
+1. Ghez, A. M. et al. (2008). _Measuring Distance and Properties of the Milky Way’s Central Supermassive Black Hole with Stellar Orbits_. 凯克望远镜的历年天体位置与速度资料。[ApJ 作者稿](https://arxiv.org/abs/0808.2870)
+2. GRAVITY Collaboration (2022). _Mass distribution in the Galactic Center based on interferometric astrometry of multiple stellar orbits_. 多轨道质量模型、近星点和误差来源。[Astronomy & Astrophysics](https://doi.org/10.1051/0004-6361/202142465)
+3. GRAVITY Collaboration (2024). _Improving constraints on the extended mass distribution in the Galactic center with stellar orbits_. 对两个候选密度剖面的扩展质量限制。[Astronomy & Astrophysics](https://doi.org/10.1051/0004-6361/202452274)
+4. Miller-Jones, J. C. A. et al. (2021). _Cygnus X-1 contains a 21-solar mass black hole—Implications for massive star winds_. 视差轨迹与双星质量联合估计。[Science 作者稿](https://arxiv.org/abs/2102.09091)
+5. Krawczynski, H. et al. (2022). _Polarized x-rays constrain the disk-jet geometry in the black hole X-ray binary Cygnus X-1_. 偏振幅度、方向与高温气体结构。[Science 公开全文](https://authors.library.caltech.edu/records/61e8x-ptd66)
+6. Event Horizon Telescope Collaboration (2019). _First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole_. M87 中心亮环的测量尺度。[Astrophysical Journal Letters](https://doi.org/10.3847/2041-8213/ab0ec7)
+7. LIGO Scientific Collaboration and Virgo Collaboration (2016). _Observation of Gravitational Waves from a Binary Black Hole Merger_. 并合波形及其质量区间。[Physical Review Letters](https://doi.org/10.1103/PhysRevLett.116.061102)
+8. Hawking, S. W. (1975). _Particle creation by black holes_. 黑洞发射的量子场论推导。[Communications in Mathematical Physics](https://doi.org/10.1007/BF02345020)

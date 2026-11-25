@@ -1,4 +1,3 @@
-
 ---
 title: 宇宙暴胀
 titleEn: Cosmic Inflation
@@ -53,7 +52,7 @@ updated: 2026-11-18
 
 ## 参考文献
 
-1. Guth, A. H. (1981). *Inflationary universe: A possible solution to the horizon and flatness problems*. 早期暴胀的视界、曲率及磁单极子论证，同时讨论气泡结束方案的困难。[Physical Review D](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.23.347)
-2. Kofman, L., Linde, A., & Starobinsky, A. A. (1997). *Towards the Theory of Reheating After Inflation*. 从场振荡到粒子产生的再加热研究，区分预热与后续过程。[Physical Review D](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.56.3258)
-3. Planck Collaboration (2020). *Planck 2018 results. X. Constraints on inflation*. 温度、偏振和透镜联合约束及暴胀模型比较。[Astronomy & Astrophysics](https://doi.org/10.1051/0004-6361/201833887)
-4. Planck Collaboration (2020). *Planck 2018 results. IX. Constraints on primordial non-Gaussianity*. 不同非高斯模板的温度和偏振检验。[Astronomy & Astrophysics](https://doi.org/10.1051/0004-6361/201935891)
+1. Guth, A. H. (1981). _Inflationary universe: A possible solution to the horizon and flatness problems_. 早期暴胀的视界、曲率及磁单极子论证，同时讨论气泡结束方案的困难。[Physical Review D](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.23.347)
+2. Kofman, L., Linde, A., & Starobinsky, A. A. (1997). _Towards the Theory of Reheating After Inflation_. 从场振荡到粒子产生的再加热研究，区分预热与后续过程。[Physical Review D](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.56.3258)
+3. Planck Collaboration (2020). _Planck 2018 results. X. Constraints on inflation_. 温度、偏振和透镜联合约束及暴胀模型比较。[Astronomy & Astrophysics](https://doi.org/10.1051/0004-6361/201833887)
+4. Planck Collaboration (2020). _Planck 2018 results. IX. Constraints on primordial non-Gaussianity_. 不同非高斯模板的温度和偏振检验。[Astronomy & Astrophysics](https://doi.org/10.1051/0004-6361/201935891)

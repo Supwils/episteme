@@ -178,6 +178,29 @@ test("navigation exits, history traversal and backdrop dismissal release their o
   await expectUnlocked(page);
 });
 
+test("mobile contents releases scrolling on desktop resize and focuses a chosen heading", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mathematics/concepts/derivative");
+  const trigger = page.getByRole("button", { name: "目录", exact: true });
+  const sheet = page.getByRole("dialog", { name: "目录", exact: true });
+  await trigger.click();
+  await expect(sheet).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await expect(sheet).toHaveCount(0);
+  await expectUnlocked(page);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await trigger.click();
+  const link = sheet.getByRole("link").nth(1);
+  const fragment = await link.getAttribute("href");
+  await link.press("Enter");
+  await expect(sheet).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => "#" + document.activeElement?.id)).toBe(fragment);
+  await expectUnlocked(page);
+});
+
 for (const kind of ["atlas", "explore", "toc"] as const) {
   test(`${kind} yields Escape to the overlaid search and preserves the parent's focus`, async ({
     page,

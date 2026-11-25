@@ -175,18 +175,18 @@
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/black-holes": {
-    "t": "black-holes",
-    "e": "title: 黑洞 titleEn: Black Holes summary: \"从银河系中心的恒星轨道到天鹅座 X-1 的视差和偏振，黑洞的质量、周围气体与视界尺度分别由不同观测约束。\"",
+    "t": "黑洞",
+    "e": "从银河系中心的恒星轨道到天鹅座 X-1 的视差和偏振，黑洞的质量、周围气体与视界尺度分别由不同观测约束。",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/cosmic-inflation": {
-    "t": "cosmic-inflation",
-    "e": "title: 宇宙暴胀 titleEn: Cosmic Inflation summary: \"早期加速膨胀如何改变曾经能够互通的区域，并使空间显得近乎平坦。",
+    "t": "宇宙暴胀",
+    "e": "早期加速膨胀如何改变曾经能够互通的区域，并使空间显得近乎平坦。理论还需要说明暴胀怎样结束、热宇宙怎样形成。",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/stellar-evolution": {
-    "t": "stellar-evolution",
-    "e": "title: 恒星演化 titleEn: Stellar Evolution summary: \"开普勒用亮度振荡区分两类红巨星，Borexino 用中微子检验太阳核心的聚变。",
+    "t": "恒星演化",
+    "e": "开普勒用亮度振荡区分两类红巨星，Borexino 用中微子检验太阳核心的聚变。两种观测揭示恒星从核心供能到遗骸形成的路径。",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/中子星与脉冲星": {

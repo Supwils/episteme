@@ -7,6 +7,7 @@ export const SUMMIT_CARDS_VERSION = 1;
 
 export type SummitCardFile = {
   v: number;
+  revision?: string;
   l: string[];
   u: string[];
   d: Record<string, string>;
@@ -16,6 +17,8 @@ export type SummitCardFile = {
 
 export type SummitPanelLink = {
   index: number;
+  /** Present in server-rendered directories; the 3D scene only uses the array index. */
+  nodeId?: string;
   domain: string;
   label: string;
   href: string | null;

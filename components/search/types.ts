@@ -47,10 +47,6 @@ export const SECTION_META: Record<Section, { label: string; color: string }> = {
   engineering: { label: "工程", color: "#8a919e" },
 };
 
-/** Order results are listed in. Every key of SECTION_META must appear — a
- *  section missing here is a section whose articles are unreachable by search. */
-export const SEARCH_SECTIONS: Section[] = Object.keys(SECTION_META) as Section[];
-
 /** Curated exits when a query returns nothing — never a dead-end page. */
 export const SEARCH_NO_RESULTS_EXITS = [
   { href: "/read", label: "阅读路线" },
@@ -94,6 +90,7 @@ export const TYPE_LABELS: Record<string, string> = {
 
 /** One row in the results list, from either tier. */
 export interface SearchResult {
+  graphAvailable?: boolean;
   title: string;
   subtitle: string;
   url: string;
@@ -107,21 +104,16 @@ export interface SearchResult {
   matchLength?: number;
 }
 
-/** Display order shared by SearchResults (visual grouping) and GlobalSearch
- *  (keyboard navigation) — the two must walk the same sequence, or arrow keys
- *  jump across the screen. Title hits group by domain in SEARCH_SECTIONS order
- *  (score order within a group), body hits trail in one group. */
-export function orderResultsForDisplay(
-  titleResults: SearchResult[],
-  bodyResults: SearchResult[]
-): SearchResult[] {
+/** The highest-ranked hit determines the first domain shown; each domain keeps
+ *  the engine's order. The panel and its keyboard walk share these groups. */
+export function groupTitleResults(titleResults: SearchResult[]) {
   const bySection = new Map<Section, SearchResult[]>();
   for (const result of titleResults) {
     const section = result.section as Section;
-    if (!(section in SECTION_META)) continue;
+    if (!Object.hasOwn(SECTION_META, section)) continue;
     const bucket = bySection.get(section);
     if (bucket) bucket.push(result);
     else bySection.set(section, [result]);
   }
-  return [...SEARCH_SECTIONS.flatMap((section) => bySection.get(section) ?? []), ...bodyResults];
+  return bySection;
 }

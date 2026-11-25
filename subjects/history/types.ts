@@ -107,7 +107,3 @@ export interface NodeBounds {
   minY: number;
   maxY: number;
 }
-
-export type CleanupFn = () => void;
-export type RenderFn = (app: HTMLElement) => CleanupFn | void;
-export type AsyncRenderFn = (app: HTMLElement) => Promise<CleanupFn | void>;

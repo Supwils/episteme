@@ -139,7 +139,7 @@ export function generateStaticParams() {
 
 - push 到 main → 在 GitHub 的 Linux 机器上 `vercel build` → `vercel deploy --prebuilt --prod --archive=tgz`。
 - `vercel.json` 里 `git.deploymentEnabled.main=false`，把 Vercel 自己那个**会红的**原生构建关掉，眼不见心不烦。
-- 顺手加了个 `pnpm deploy` 脚本当应急的手动通道。
+- 当时加了 `pnpm deploy` 作为应急通道。2026-11-24 已移除该脚本，手动发布统一从 Actions 对 `main` 发起 CI。
 
 这套不是另起炉灶——它做的就是**那次唯一成功的命令，只是从"我手动敲"变成"push 后自动敲"，还搬到了正确的
 Linux 环境上**。

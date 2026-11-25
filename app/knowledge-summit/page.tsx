@@ -3,6 +3,7 @@ import Link from "next/link";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { summitOverview } from "@/lib/summit-catalog";
 import { buildSummitModel } from "@/lib/summit-model";
+import summitRevision from "@/generated/summit-revision.json";
 import { SummitOverview } from "./SummitDirectory";
 import { SummitPlan } from "./SummitPlan";
 import { SummitStage } from "./SummitStage";
@@ -28,7 +29,7 @@ export default function KnowledgeSummitPage() {
           <Link href="/knowledge-graph">网络视图</Link>
         </p>
       </header>
-      <SummitStage>
+      <SummitStage revision={summitRevision}>
         <SummitPlan beacons={model.beacons} />
       </SummitStage>
       <SummitOverview groups={summitOverview()} beacons={model.beacons} />

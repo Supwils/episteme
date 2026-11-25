@@ -45,8 +45,8 @@ export type SummitModel = {
   nodes: SummitNodeRecord[];
   beacons: Array<SummitBeaconRecord & { angleDeg: number }>;
   layout: SummitLayoutFile;
-  /** 文章路径 → [路由领域, 节点序号]。同一路径只保留先出现的节点。 */
-  urls: Record<string, [string, number]>;
+  /** 同一路径只保留先出现的节点；公开链接使用图谱 ID。 */
+  urls: Record<string, [string, string]>;
 };
 
 const DOMAIN_INDEX = new Map(DOMAIN_WEDGES.map((wedge, index) => [wedge.domain, index]));
@@ -222,13 +222,13 @@ function layoutFile(nodes: readonly SummitNodeRecord[]): SummitLayoutFile {
   };
 }
 
-function urlIndex(nodes: readonly SummitNodeRecord[]): Record<string, [string, number]> {
-  const entries: Array<[string, [string, number]]> = [];
+function urlIndex(nodes: readonly SummitNodeRecord[]): Record<string, [string, string]> {
+  const entries: Array<[string, [string, string]]> = [];
   const seen = new Set<string>();
   for (const node of nodes) {
     if (!node.url || seen.has(node.url)) continue;
     seen.add(node.url);
-    entries.push([node.url, [node.routeDomain, node.index]]);
+    entries.push([node.url, [node.routeDomain, node.id]]);
   }
   entries.sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0));
   return Object.fromEntries(entries);

@@ -1,8 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 import { resolveBrowserChannel } from "./scripts/e2e/browser-channel";
 
-// Every feature spec against a production server. Smoke gates each deploy;
-// this suite runs nightly so drift in the slower specs surfaces within a day.
+// Nightly Chromium features. Release smoke, WebKit and physics runtime use separate configs.
 const isCI = Boolean(process.env.CI);
 const port = Number(process.env.E2E_PORT ?? 3070);
 const channel = resolveBrowserChannel();

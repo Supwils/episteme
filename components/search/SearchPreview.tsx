@@ -7,7 +7,7 @@ import { SectionMark } from "./SectionMark";
 import { SECTION_META, TYPE_LABELS, type SearchResult, type Section } from "./types";
 
 // Kinds that are cards or site pages rather than knowledge nodes.
-const NOT_IN_GRAPH = new Set(["curiosity", "page"]);
+const WITHOUT_ARTICLE_PREVIEW = new Set(["curiosity", "page"]);
 
 /** Where the graph resolves an article URL to its node (see KnowledgeGraph `at`). */
 export function graphLocateHref(url: string): string {
@@ -26,7 +26,7 @@ export function SearchPreview({
   onNavigate: (url: string) => void;
 }) {
   const url = result?.url;
-  const loadable = Boolean(result && !result.snippet && !NOT_IN_GRAPH.has(result.kind));
+  const loadable = Boolean(result && !result.snippet && !WITHOUT_ARTICLE_PREVIEW.has(result.kind));
   const [loaded, setLoaded] = useState<{ url: string; excerpt: string } | null>(null);
 
   useEffect(() => {
@@ -78,7 +78,7 @@ export function SearchPreview({
         >
           打开 <kbd className="gs-kbd-sm">↵</kbd>
         </a>
-        {!NOT_IN_GRAPH.has(result.kind) && (
+        {result.graphAvailable && (
           <a
             href={graphLocateHref(result.url)}
             className="gs-preview-action"

@@ -56,8 +56,8 @@ export default async function SummitDomainPage({
         </h1>
         <p>这一科的条目按层级列在下面。点开一篇就能读。带脚本时，从山上过来的链接会打开侧栏。</p>
       </header>
-      <SummitDirectory groups={groups} nodes={model.nodes} />
       <SummitHashPanel domain={domain} />
+      <SummitDirectory groups={groups} nodes={model.nodes} />
     </article>
   );
 }

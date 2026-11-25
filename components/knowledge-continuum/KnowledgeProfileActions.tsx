@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { downloadJson, readBoundedJson } from "@/lib/local-json-file";
-import type { KnowledgeProfileSnapshot } from "@/lib/knowledge-profile";
+import { KNOWLEDGE_PROFILE_FORMAT, type KnowledgeProfileSnapshot } from "@/lib/knowledge-profile";
 import type { KnowledgeProfileNodeSummary } from "@/lib/knowledge-frontier-view";
 
 export function KnowledgeProfileActions({
@@ -19,21 +19,20 @@ export function KnowledgeProfileActions({
   const inputRef = useRef<HTMLInputElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [importError, setImportError] = useState(false);
+  const [importing, setImporting] = useState(false);
 
   const exportProfile = () => {
-    const confirmedAt = new Map(profile.entries.map((entry) => [entry.nodeId, entry.confirmedAt]));
+    const summaries = new Map(knownNodes.map((node) => [node.id, node]));
     const payload = {
-      format: "episteme-knowledge-profile",
+      format: KNOWLEDGE_PROFILE_FORMAT,
       version: 1,
       exportedAt: new Date().toISOString(),
-      entries: knownNodes.map((node) => ({
-        nodeId: node.id,
-        label: node.label,
-        domainId: node.domainId,
-        domainLabel: node.domainLabel,
-        level: node.level,
-        confirmedAt: confirmedAt.get(node.id),
-      })),
+      entries: profile.entries.map((entry) => {
+        const summary = summaries.get(entry.nodeId);
+        if (!summary) return entry;
+        const { label, domainId, domainLabel, level } = summary;
+        return { ...entry, label, domainId, domainLabel, level };
+      }),
     };
     downloadJson("episteme-knowledge-profile.json", payload);
   };
@@ -43,7 +42,7 @@ export function KnowledgeProfileActions({
       <button
         type="button"
         onClick={exportProfile}
-        disabled={knownNodes.length === 0}
+        disabled={profile.entries.length === 0}
         className="border-border-faint text-fg-muted hover:text-fg-primary h-9 border px-3 text-[10px] disabled:opacity-40"
       >
         导出档案
@@ -51,6 +50,7 @@ export function KnowledgeProfileActions({
       <button
         type="button"
         onClick={() => inputRef.current?.click()}
+        disabled={importing}
         className="border-border-faint text-fg-muted hover:text-fg-primary h-9 border px-3 text-[10px]"
       >
         导入档案
@@ -59,23 +59,22 @@ export function KnowledgeProfileActions({
         ref={inputRef}
         type="file"
         accept="application/json,.json"
+        disabled={importing}
         className="sr-only"
         aria-label="导入知识档案 JSON"
         onChange={async (event) => {
           const file = event.target.files?.[0];
           if (!file) return;
+          event.target.value = "";
+          setImporting(true);
           try {
-            const value = await readBoundedJson(file);
-            const entries =
-              value && typeof value === "object" && "entries" in value
-                ? (value as { entries: unknown }).entries
-                : undefined;
-            onImport({ version: 1, entries });
+            onImport(await readBoundedJson(file));
             setImportError(false);
           } catch {
             setImportError(true);
+          } finally {
+            setImporting(false);
           }
-          event.target.value = "";
         }}
       />
       {profile.entries.length > 0 ? (
@@ -112,7 +111,7 @@ export function KnowledgeProfileActions({
       ) : null}
       {importError ? (
         <span role="alert" className="text-fg-secondary text-[10px]">
-          无法读取该档案。
+          导入失败。请选择格致知识档案 JSON，原有记录已保留。
         </span>
       ) : null}
     </div>

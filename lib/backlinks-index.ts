@@ -8520,6 +8520,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "航空工程：机翼、适航认证与电动飞机的现实约束",
     },
     {
+      url: "/cosmology/knowledge-base/stellar-evolution",
+      title: "恒星演化",
+    },
+    {
       url: "/human-history/knowledge/科技史--火药",
       title: "火药",
     },
@@ -8542,10 +8546,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/文明--中华文明",
       title: "中华文明",
-    },
-    {
-      url: "/cosmology/knowledge-base/stellar-evolution",
-      title: "stellar-evolution",
     },
     {
       url: "/cosmology/knowledge-base/致密天体--x-ray-binaries",
@@ -21384,12 +21384,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "脉冲星的计时偏差怎样显出纳赫兹引力波",
     },
     {
-      url: "/cosmology/knowledge-base/宇宙微波背景",
-      title: "宇宙微波背景辐射",
+      url: "/cosmology/knowledge-base/cosmic-inflation",
+      title: "宇宙暴胀",
     },
     {
-      url: "/cosmology/knowledge-base/cosmic-inflation",
-      title: "cosmic-inflation",
+      url: "/cosmology/knowledge-base/宇宙微波背景",
+      title: "宇宙微波背景辐射",
     },
   ],
   "/cosmology/frontier/cosmic-reionization": [
@@ -21480,12 +21480,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/black-holes": [
     {
-      url: "/cosmology/knowledge-base/中子星与脉冲星",
-      title: "中子星与脉冲星",
+      url: "/cosmology/knowledge-base/stellar-evolution",
+      title: "恒星演化",
     },
     {
-      url: "/cosmology/knowledge-base/stellar-evolution",
-      title: "stellar-evolution",
+      url: "/cosmology/knowledge-base/中子星与脉冲星",
+      title: "中子星与脉冲星",
     },
     {
       url: "/cosmology/knowledge-base/致密天体--x-ray-binaries",
@@ -21602,6 +21602,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "费米液体理论",
     },
     {
+      url: "/cosmology/knowledge-base/stellar-evolution",
+      title: "恒星演化",
+    },
+    {
       url: "/cosmology/knowledge-base/快速射电暴",
       title: "快速射电暴",
     },
@@ -21645,10 +21649,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/cosmology/knowledge-base/宇宙学观测--hulse-taylor-b1913",
       title: "PSR B1913+16：1974 年的双星脉冲星与后来的轨道周期导数",
     },
-    {
-      url: "/cosmology/knowledge-base/stellar-evolution",
-      title: "stellar-evolution",
-    },
   ],
   "/cosmology/knowledge-base/多信使天文学--binary-neutron-star-merger-kilonova": [
     {
@@ -21690,6 +21690,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/多信使天文学--event-horizon-telescope": [
     {
+      url: "/cosmology/knowledge-base/black-holes",
+      title: "黑洞",
+    },
+    {
       url: "/cosmology/knowledge-base/活动星系核与类星体",
       title: "活动星系核与类星体",
     },
@@ -21700,10 +21704,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--甚长基线干涉",
       title: "甚长基线干涉测量",
-    },
-    {
-      url: "/cosmology/knowledge-base/black-holes",
-      title: "black-holes",
     },
   ],
   "/cosmology/knowledge-base/多信使天文学--fast-radio-bursts": [
@@ -21787,7 +21787,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/cosmology/knowledge-base/多信使天文学--gw150914": [
     {
       url: "/cosmology/knowledge-base/black-holes",
-      title: "black-holes",
+      title: "黑洞",
     },
   ],
   "/cosmology/knowledge-base/多信使天文学--kilonova-r-process": [
@@ -23794,6 +23794,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "修改引力理论MOND",
     },
     {
+      url: "/cosmology/knowledge-base/cosmic-inflation",
+      title: "宇宙暴胀",
+    },
+    {
       url: "/cosmology/knowledge-base/宇宙学基础--宇宙的年龄测定",
       title: "宇宙的年龄测定",
     },
@@ -23840,10 +23844,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--cobe-firas-1990",
       title: "COBE 的 FIRAS：怎样把天空光谱与黑体比较",
-    },
-    {
-      url: "/cosmology/knowledge-base/cosmic-inflation",
-      title: "cosmic-inflation",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--eisenstein-2005-bao",
@@ -24074,6 +24074,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "恒星形成",
     },
     {
+      url: "/cosmology/knowledge-base/stellar-evolution",
+      title: "恒星演化",
+    },
+    {
       url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
       title: "时域天文学",
     },
@@ -24089,10 +24093,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/cosmology/knowledge-base/多信使天文学--kilonova-r-process",
       title: "kilonova与r过程核合成",
     },
-    {
-      url: "/cosmology/knowledge-base/stellar-evolution",
-      title: "stellar-evolution",
-    },
   ],
   "/cosmology/knowledge-base/恒星物理--hertzsprung-russell-diagram": [
     {
@@ -24102,6 +24102,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/恒星物理--star-formation",
       title: "恒星形成",
+    },
+    {
+      url: "/cosmology/knowledge-base/stellar-evolution",
+      title: "恒星演化",
     },
     {
       url: "/cosmology/knowledge-base/恒星物理--red-blue-supergiants",
@@ -24130,10 +24134,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/恒星物理--main-sequence-stars",
       title: "主序星",
-    },
-    {
-      url: "/cosmology/knowledge-base/stellar-evolution",
-      title: "stellar-evolution",
     },
   ],
   "/cosmology/knowledge-base/恒星物理--isochrone-age-casebook": [
@@ -24236,6 +24236,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "黑洞吸积盘与相对论喷流",
     },
     {
+      url: "/cosmology/knowledge-base/stellar-evolution",
+      title: "恒星演化",
+    },
+    {
       url: "/cosmology/knowledge-base/系外行星--热木星",
       title: "热木星",
     },
@@ -24246,10 +24250,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/恒星物理--main-sequence-stars",
       title: "主序星",
-    },
-    {
-      url: "/cosmology/knowledge-base/stellar-evolution",
-      title: "stellar-evolution",
     },
   ],
   "/cosmology/knowledge-base/恒星物理--stellar-metallicity-chemical-evolution": [
@@ -25176,16 +25176,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/黑洞热力学与霍金辐射": [
     {
+      url: "/cosmology/knowledge-base/black-holes",
+      title: "黑洞",
+    },
+    {
       url: "/universe-physics/knowledge-base/前沿物理--弦理论",
       title: "弦理论",
     },
     {
       url: "/cosmology/knowledge-base/宇宙的最终命运",
       title: "宇宙的最终命运",
-    },
-    {
-      url: "/cosmology/knowledge-base/black-holes",
-      title: "black-holes",
     },
   ],
   "/cosmology/practice/cosmology-audit-balmer-attenuation": [
@@ -37812,6 +37812,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "赫斯为什么提出海底会不断更新",
     },
     {
+      url: "/cosmology/knowledge-base/black-holes",
+      title: "黑洞",
+    },
+    {
       url: "/life-science/knowledge-base/植物生物学--how-redwoods-supply-their-highest-leaves",
       title: "红杉的叶子离地面一百米，树顶从哪里得到水？",
     },
@@ -38182,10 +38186,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/avery-macleod-mccarty-transformation",
       title: "Avery–MacLeod–McCarty：怎样把遗传作用追到DNA",
-    },
-    {
-      url: "/cosmology/knowledge-base/black-holes",
-      title: "black-holes",
     },
     {
       url: "/cosmology/frontier/desi-dark-energy",
@@ -55620,6 +55620,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "广义相对论",
     },
     {
+      url: "/cosmology/knowledge-base/black-holes",
+      title: "黑洞",
+    },
+    {
       url: "/universe-physics/knowledge-base/相对论--黑洞",
       title: "黑洞",
     },
@@ -55688,12 +55692,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "引力透镜的物理",
     },
     {
-      url: "/cosmology/knowledge-base/black-holes",
-      title: "black-holes",
-    },
-    {
       url: "/cosmology/knowledge-base/cosmic-inflation",
-      title: "cosmic-inflation",
+      title: "宇宙暴胀",
     },
   ],
   "/mathematics/concepts/dynamical-systems": [
@@ -55934,6 +55934,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "阴阳",
     },
     {
+      url: "/cosmology/knowledge-base/cosmic-inflation",
+      title: "宇宙暴胀",
+    },
+    {
       url: "/economics/economists/john-nash",
       title: "约翰·纳什",
     },
@@ -55948,10 +55952,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/theory/automata-formal-languages",
       title: "自动机与形式语言",
-    },
-    {
-      url: "/cosmology/knowledge-base/cosmic-inflation",
-      title: "cosmic-inflation",
     },
     {
       url: "/computer-science/concepts/tcp-and-reliable-transport",
@@ -58252,6 +58252,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "黑洞吸积盘与相对论喷流",
     },
     {
+      url: "/cosmology/knowledge-base/stellar-evolution",
+      title: "恒星演化",
+    },
+    {
       url: "/engineering/frontiers/mars-climate-orbiter-1999",
       title: "火星气候轨道器：地面文件里的磅力秒",
     },
@@ -58378,10 +58382,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
       title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
-    },
-    {
-      url: "/cosmology/knowledge-base/stellar-evolution",
-      title: "stellar-evolution",
     },
   ],
   "/mathematics/concepts/ode": [
@@ -60042,12 +60042,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "和达—贝尼奥夫带怎样显出俯冲板片的形状",
     },
     {
+      url: "/cosmology/knowledge-base/black-holes",
+      title: "黑洞",
+    },
+    {
       url: "/cosmology/knowledge-base/致密天体--black-hole-spin-measurement",
       title: "黑洞自旋测量",
     },
     {
       url: "/cosmology/knowledge-base/恒星物理--stellar-metallicity-chemical-evolution",
       title: "恒星金属丰度与化学演化",
+    },
+    {
+      url: "/cosmology/knowledge-base/stellar-evolution",
+      title: "恒星演化",
     },
     {
       url: "/economics/knowledge-base/economic-indicators-guide",
@@ -60194,6 +60202,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "英厄·莱曼",
     },
     {
+      url: "/cosmology/knowledge-base/cosmic-inflation",
+      title: "宇宙暴胀",
+    },
+    {
       url: "/cosmology/knowledge-base/宇宙学基础--宇宙黑暗时代",
       title: "宇宙黑暗时代",
     },
@@ -60234,14 +60246,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "资源出口国财政规则与主权财富基金（2026）",
     },
     {
-      url: "/cosmology/knowledge-base/black-holes",
-      title: "black-holes",
-    },
-    {
-      url: "/cosmology/knowledge-base/cosmic-inflation",
-      title: "cosmic-inflation",
-    },
-    {
       url: "/cosmology/frontier/jwst-early-galaxies",
       title: "JWST 怎样确认早期星系并估计它们的质量",
     },
@@ -60260,10 +60264,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/systems/prometheus-pull-model",
       title: "Prometheus：拉模型与时序数据的代价",
-    },
-    {
-      url: "/cosmology/knowledge-base/stellar-evolution",
-      title: "stellar-evolution",
     },
   ],
   "/mathematics/concepts/small-residual-large-error": [
@@ -105182,16 +105182,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "涌现",
     },
     {
+      url: "/cosmology/knowledge-base/cosmic-inflation",
+      title: "宇宙暴胀",
+    },
+    {
       url: "/cosmology/knowledge-base/宇宙学基础--cosmic-thermal-history",
       title: "宇宙的热历史",
     },
     {
       url: "/philosophy/thinkers/zhou-dunyi",
       title: "周敦颐",
-    },
-    {
-      url: "/cosmology/knowledge-base/cosmic-inflation",
-      title: "cosmic-inflation",
     },
     {
       url: "/computer-science/algorithms/k-means-clustering",
@@ -107218,6 +107218,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "参考系与惯性",
     },
     {
+      url: "/cosmology/knowledge-base/black-holes",
+      title: "黑洞",
+    },
+    {
       url: "/universe-physics/knowledge-base/相对论--pound-rebka-1959",
       title: "庞德–雷布卡实验：怎样量出 22.5 米高度差的引力红移",
     },
@@ -107232,10 +107236,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学基础--宇宙学常数问题",
       title: "宇宙学常数问题",
-    },
-    {
-      url: "/cosmology/knowledge-base/black-holes",
-      title: "black-holes",
     },
   ],
   "/universe-physics/knowledge-base/相对论--闵可夫斯基时空与四维矢量": [
@@ -107502,6 +107502,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "恒星结构与演化",
     },
     {
+      url: "/cosmology/knowledge-base/stellar-evolution",
+      title: "恒星演化",
+    },
+    {
       url: "/universe-physics/knowledge-base/粒子物理--cowan-reines-1956",
       title: "科温–莱因斯 1956：反应堆反中微子的延迟符合",
     },
@@ -107548,10 +107552,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学前沿--S8结构增长张力",
       title: "S8 结构增长张力",
-    },
-    {
-      url: "/cosmology/knowledge-base/stellar-evolution",
-      title: "stellar-evolution",
     },
   ],
   "/universe-physics/knowledge-base/粒子物理--particle-accelerators": [

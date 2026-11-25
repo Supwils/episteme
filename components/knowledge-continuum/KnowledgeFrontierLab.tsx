@@ -3,6 +3,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type { KnowledgeFrontierStatus } from "@/lib/knowledge-frontier";
 import { fetchKnowledgeFrontier, type KnowledgeFrontierView } from "@/lib/knowledge-frontier-view";
+import { MAX_KNOWN_NODE_IDS } from "@/lib/knowledge-profile-limits";
 import {
   replaceKnowledgeProfile,
   resetKnowledgeProfile,
@@ -33,6 +34,7 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
   const [enabled, setEnabled] = useState(false);
   const profile = useKnowledgeProfile();
   const knownIds = useMemo(() => profile.entries.map((entry) => entry.nodeId), [profile.entries]);
+  const exceedsLimit = knownIds.length > MAX_KNOWN_NODE_IDS;
   const masteredIdSet = useMemo(() => new Set(knownIds), [knownIds]);
   const [status, setStatus] = useState<KnowledgeFrontierStatus>("ready");
   const [domainId, setDomainId] = useState<CoverageDomainId | undefined>();
@@ -43,6 +45,7 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
   const [view, setView] = useState<KnowledgeFrontierView | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
+  const [requestAttempt, setRequestAttempt] = useState(0);
   const [planTargetId, setPlanTargetId] = useState<string | null>(null);
   const [planMinutes, setPlanMinutes] = useState<LearningPlanMinutes>(45);
   const [gapPlan, setGapPlan] = useState<KnowledgeGapPlan | null>(null);
@@ -68,7 +71,7 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
   }, []);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || exceedsLimit) return;
     const controller = new AbortController();
     setLoading(true);
     setFailed(false);
@@ -77,7 +80,9 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
       { status, domainId, level, query: deferredQuery, offset, limit: PAGE_SIZE },
       controller.signal
     )
-      .then((next) => setView(next))
+      .then((next) => {
+        if (!controller.signal.aborted) setView(next);
+      })
       .catch(() => {
         if (!controller.signal.aborted) setFailed(true);
       })
@@ -85,10 +90,20 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
         if (!controller.signal.aborted) setLoading(false);
       });
     return () => controller.abort();
-  }, [deferredQuery, domainId, enabled, knownIds, level, offset, status]);
+  }, [
+    deferredQuery,
+    domainId,
+    enabled,
+    exceedsLimit,
+    knownIds,
+    level,
+    offset,
+    requestAttempt,
+    status,
+  ]);
 
   useEffect(() => {
-    if (!enabled || !planTargetId) return;
+    if (!enabled || exceedsLimit || !planTargetId) return;
     const controller = new AbortController();
     setPlanLoading(true);
     setPlanFailed(false);
@@ -101,7 +116,7 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
         if (!controller.signal.aborted) setPlanLoading(false);
       });
     return () => controller.abort();
-  }, [enabled, knownIds, planMinutes, planTargetId]);
+  }, [enabled, exceedsLimit, knownIds, planMinutes, planTargetId]);
 
   useEffect(() => {
     if (!gapPlan || !scrollToPlanRef.current) return;
@@ -138,7 +153,7 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
             用你真正掌握的知识，计算下一步
           </h3>
           <p className="text-fg-muted mt-2 max-w-3xl text-xs leading-5">
-            你只需主动确认已知节点。系统公开检查每条前置关系，把全图分为已掌握、现在可学和仍被阻塞；不读取浏览时长，也不生成能力分数。
+            掌握记录保存在这个浏览器。使用知识前沿时，浏览器会把你确认的节点编号发送给本站，按前置关系计算下一步可以读什么。
           </p>
         </div>
         <KnowledgeProfileSearch
@@ -147,7 +162,34 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
         />
       </div>
 
-      {view ? (
+      <div className="border-border-faint border-b px-4 py-3 sm:px-6">
+        <KnowledgeProfileActions
+          profile={profile}
+          knownNodes={view?.knownNodes ?? []}
+          onImport={replaceKnowledgeProfile}
+          onReset={resetKnowledgeProfile}
+        />
+      </div>
+
+      {exceedsLimit ? (
+        <p role="alert" className="text-fg-secondary px-4 py-8 text-sm sm:px-6">
+          档案有 {knownIds.length} 项记录，单次计算上限是 {MAX_KNOWN_NODE_IDS}{" "}
+          项。请先导出完整备份，再导入较小的档案。
+        </p>
+      ) : failed ? (
+        <div className="flex flex-wrap items-center gap-3 px-4 py-8 sm:px-6">
+          <p role="alert" className="text-fg-secondary text-sm">
+            学习前沿暂时无法计算。你仍可在这里备份或恢复档案。
+          </p>
+          <button
+            type="button"
+            onClick={() => setRequestAttempt((n) => n + 1)}
+            className="border-border-faint text-fg-primary min-h-10 border px-3 text-xs"
+          >
+            重新计算
+          </button>
+        </div>
+      ) : view ? (
         <>
           <div className="border-border-faint grid border-b sm:grid-cols-4">
             <div className="border-border-faint border-b px-4 py-4 sm:border-r sm:border-b-0 sm:px-6">
@@ -201,21 +243,13 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
           />
 
           <div className="border-border-faint border-b px-4 py-5 sm:px-6">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p className="text-fg-muted font-mono text-[9px] tracking-[0.18em] uppercase">
-                  diverse next steps
-                </p>
-                <p className="text-fg-secondary mt-1 text-[10px]">
-                  每门当前可达学科只取一个候选，优先紧接已掌握前置和人工策展节点。
-                </p>
-              </div>
-              <KnowledgeProfileActions
-                profile={profile}
-                knownNodes={view.knownNodes}
-                onImport={replaceKnowledgeProfile}
-                onReset={resetKnowledgeProfile}
-              />
+            <div className="mb-3">
+              <p className="text-fg-muted font-mono text-[9px] tracking-[0.18em] uppercase">
+                diverse next steps
+              </p>
+              <p className="text-fg-secondary mt-1 text-[10px]">
+                每门当前可达学科只取一个候选，优先紧接已掌握前置和人工策展节点。
+              </p>
             </div>
             <div className="grid border-t border-l border-[var(--color-border-faint)] sm:grid-cols-3 lg:grid-cols-5">
               {view.recommendations.map((result) => (
@@ -257,68 +291,58 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
             }}
           />
 
-          {failed ? (
-            <p role="alert" className="text-fg-secondary px-4 py-10 text-sm sm:px-6">
-              学习前沿暂时无法计算，请稍后重试。
-            </p>
-          ) : loading && !view ? (
-            <p role="status" className="text-fg-muted px-4 py-10 text-sm sm:px-6">
-              正在核对全图前置关系…
-            </p>
-          ) : (
-            <div className={loading ? "opacity-60" : undefined} aria-busy={loading}>
-              <KnowledgeFrontierResults
-                results={view.results}
-                onSetMastered={setKnowledgeNodeMastered}
-                onBuildPlan={(nodeId) => {
-                  setGapPlan(null);
-                  setPlanTargetId(nodeId);
-                }}
-                selectedTargetId={planTargetId}
-              />
-              <div className="border-border-faint flex items-center justify-between gap-4 border-t px-4 py-3 sm:px-6">
-                <p className="text-fg-disabled text-[9px]">
-                  {pageStart}–{pageEnd} / {view.resultCount}
-                </p>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    disabled={offset === 0}
-                    onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}
-                    className="border-border-faint text-fg-muted h-9 border px-3 text-[10px] disabled:opacity-35"
-                  >
-                    上一页
-                  </button>
-                  <button
-                    type="button"
-                    disabled={offset + PAGE_SIZE >= view.resultCount}
-                    onClick={() => setOffset(offset + PAGE_SIZE)}
-                    className="border-border-faint text-fg-muted h-9 border px-3 text-[10px] disabled:opacity-35"
-                  >
-                    下一页
-                  </button>
-                </div>
+          <div className={loading ? "opacity-60" : undefined} aria-busy={loading}>
+            <KnowledgeFrontierResults
+              results={view.results}
+              onSetMastered={setKnowledgeNodeMastered}
+              onBuildPlan={(nodeId) => {
+                setGapPlan(null);
+                setPlanTargetId(nodeId);
+              }}
+              selectedTargetId={planTargetId}
+            />
+            <div className="border-border-faint flex items-center justify-between gap-4 border-t px-4 py-3 sm:px-6">
+              <p className="text-fg-disabled text-[9px]">
+                {pageStart}–{pageEnd} / {view.resultCount}
+              </p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  disabled={offset === 0}
+                  onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}
+                  className="border-border-faint text-fg-muted h-9 border px-3 text-[10px] disabled:opacity-35"
+                >
+                  上一页
+                </button>
+                <button
+                  type="button"
+                  disabled={offset + PAGE_SIZE >= view.resultCount}
+                  onClick={() => setOffset(offset + PAGE_SIZE)}
+                  className="border-border-faint text-fg-muted h-9 border px-3 text-[10px] disabled:opacity-35"
+                >
+                  下一页
+                </button>
               </div>
-              {planTargetId ? (
-                <div ref={planPanelRef}>
-                  <KnowledgeGapPlanPanel
-                    plan={gapPlan}
-                    loading={planLoading}
-                    failed={planFailed}
-                    minutes={planMinutes}
-                    onMinutesChange={setPlanMinutes}
-                    masteredIds={masteredIdSet}
-                    onConfirmMastered={(nodeId) => setKnowledgeNodeMastered(nodeId, true)}
-                    onClose={() => {
-                      setPlanTargetId(null);
-                      setGapPlan(null);
-                      setPlanFailed(false);
-                    }}
-                  />
-                </div>
-              ) : null}
             </div>
-          )}
+            {planTargetId ? (
+              <div ref={planPanelRef}>
+                <KnowledgeGapPlanPanel
+                  plan={gapPlan}
+                  loading={planLoading}
+                  failed={planFailed}
+                  minutes={planMinutes}
+                  onMinutesChange={setPlanMinutes}
+                  masteredIds={masteredIdSet}
+                  onConfirmMastered={(nodeId) => setKnowledgeNodeMastered(nodeId, true)}
+                  onClose={() => {
+                    setPlanTargetId(null);
+                    setGapPlan(null);
+                    setPlanFailed(false);
+                  }}
+                />
+              </div>
+            ) : null}
+          </div>
 
           <KnowledgeFrontierConfluences confluences={view.confluences} />
           <KnowledgeRelationReviewWorkbench knownIds={knownIds} />

@@ -1,7 +1,7 @@
 import type { GraphEdge } from "./types";
 
-// Editorial semantic links for previously isolated graph components. These are
-// related-knowledge edges, never prerequisites in a curated learning path.
+// Editorial links connect isolated components and topics lacking a lower-level
+// neighbor. They can support inferred prerequisites without changing curated paths.
 export const FULL_GRAPH_ATTACHMENT_EDGES: readonly GraphEdge[] = [
   {
     source: "philosophy:ai-ethics",
@@ -110,6 +110,24 @@ export const FULL_GRAPH_ATTACHMENT_EDGES: readonly GraphEdge[] = [
     target: "psychology:sunk-cost-fallacy",
     type: "cross-reference",
     label: "沉没成本偏差的实验检验",
+  },
+  {
+    source: "psychology:shared-rhythm-and-cooperation",
+    target: "psychology:behavior-mind-evidence",
+    type: "cross-reference",
+    label: "从可观察的同步动作和合作选择判断实验证据",
+  },
+  {
+    source: "religion:gregorian-calendar-two-octobers",
+    target: "religion:sacred-and-profane",
+    type: "cross-reference",
+    label: "宗教节期如何组织日常历法中的时间",
+  },
+  {
+    source: "medicine:what-the-oregon-medicaid-lottery-revealed",
+    target: "medicine:evidence-based-medicine",
+    type: "cross-reference",
+    label: "用随机分配与结局指标解读医保抽签研究",
   },
   {
     source: "psychology:libet-free-will",
