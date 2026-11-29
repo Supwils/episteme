@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 const BASE_COLORS: Record<string, string> = {
   A: "#ef4444",
@@ -97,14 +98,15 @@ interface DNAHelixProps {
 }
 
 export default function DNAHelix({ className }: DNAHelixProps) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
+  const diagramRef = useRef<SVGSVGElement>(null);
+  const inView = useInView(diagramRef);
   const [rotation, setRotation] = useState(0);
   const [selectedPair, setSelectedPair] = useState<number | null>(null);
   const [showFork, setShowFork] = useState(false);
   const [forkProgress, setForkProgress] = useState(0);
   const [paused, setPaused] = useState(false);
-  const rafRef = useRef<number>(0);
-  const lastTimeRef = useRef<number>(0);
+  const rotationPaused = paused || selectedPair !== null;
 
   const svgWidth = 900;
   const svgHeight = 360;
@@ -120,23 +122,26 @@ export default function DNAHelix({ className }: DNAHelixProps) {
   const gcContent = useMemo(() => computeGCContent(ALL_PAIRS), []);
 
   useEffect(() => {
-    if (reduce || paused) return;
+    if (reduce || rotationPaused || !inView) return;
 
+    let frame: number;
+    let lastTime: number | undefined;
     const animate = (time: number) => {
-      if (lastTimeRef.current === 0) lastTimeRef.current = time;
-      const delta = time - lastTimeRef.current;
-      lastTimeRef.current = time;
-      setRotation((r) => r + (delta / 1000) * 0.4);
-      rafRef.current = requestAnimationFrame(animate);
+      if (lastTime !== undefined) {
+        const delta = Math.min(time - lastTime, 50);
+        setRotation((r) => r + (delta / 1000) * 0.4);
+      }
+      lastTime = time;
+      frame = requestAnimationFrame(animate);
     };
 
-    rafRef.current = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [reduce, paused]);
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, [reduce, rotationPaused, inView]);
 
   useEffect(() => {
-    if (!showFork) {
-      setForkProgress(0);
+    if (!showFork || reduce) {
+      setForkProgress(showFork ? 1 : 0);
       return;
     }
     let progress = 0;
@@ -149,16 +154,10 @@ export default function DNAHelix({ className }: DNAHelixProps) {
       setForkProgress(progress);
     }, 30);
     return () => clearInterval(interval);
-  }, [showFork]);
+  }, [showFork, reduce]);
 
   const handleBaseClick = useCallback((index: number) => {
     setSelectedPair((prev) => (prev === index ? null : index));
-    setPaused(true);
-  }, []);
-
-  const handleResetSelection = useCallback(() => {
-    setSelectedPair(null);
-    setPaused(false);
   }, []);
 
   const handleToggleFork = useCallback(() => {
@@ -167,6 +166,10 @@ export default function DNAHelix({ className }: DNAHelixProps) {
 
   const selectedPairData = selectedPair !== null ? ALL_PAIRS[selectedPair] : null;
   const selectedPoint = selectedPair !== null ? points[selectedPair] : null;
+  const tooltipX = selectedPoint ? Math.max(4, Math.min(selectedPoint.x - 90, svgWidth - 184)) : 0;
+  const tooltipY = selectedPoint
+    ? Math.min(Math.max(selectedPoint.y5, selectedPoint.y3) + 14, svgHeight - 84)
+    : 0;
 
   const forkIndex = Math.floor(ALL_PAIRS.length * 0.5);
   const forkX = points[forkIndex]?.x ?? svgWidth / 2;
@@ -174,32 +177,53 @@ export default function DNAHelix({ className }: DNAHelixProps) {
   return (
     <div className={className}>
       <div className="border-border-faint bg-bg-near relative overflow-hidden border">
-        <div className="border-border-faint flex items-center justify-between border-b px-4 py-2">
+        <div className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
           <span className="text-fg-muted font-mono text-[10px] tracking-[0.28em] uppercase">
             DNA 双螺旋 · double helix
           </span>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="text-fg-secondary flex items-center gap-2 text-xs">
+              碱基对
+              <select
+                className="border-border-subtle bg-bg-near rounded-sm border px-2 py-1"
+                value={selectedPair ?? ""}
+                onChange={(event) =>
+                  setSelectedPair(event.target.value === "" ? null : Number(event.target.value))
+                }
+              >
+                <option value="">全部位置</option>
+                {ALL_PAIRS.map((pair) => (
+                  <option key={pair.index} value={pair.index}>
+                    {pair.index + 1} · {pair.base5}–{pair.base3}
+                  </option>
+                ))}
+              </select>
+            </label>
             <button
               onClick={handleToggleFork}
               className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200"
             >
               {showFork ? "重置" : "复制"}
             </button>
-            {selectedPairData && (
+            {!reduce && (
               <button
-                onClick={handleResetSelection}
+                onClick={() => {
+                  if (rotationPaused) setSelectedPair(null);
+                  setPaused(!rotationPaused);
+                }}
                 className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200"
               >
-                继续旋转
+                {rotationPaused ? "继续旋转" : "暂停旋转"}
               </button>
             )}
           </div>
         </div>
 
         <svg
+          ref={diagramRef}
           viewBox={`0 0 ${svgWidth} ${svgHeight}`}
           className="h-auto w-full"
-          role="group"
+          role="img"
           aria-label="DNA 双螺旋结构交互式可视化"
         >
           <defs>
@@ -315,20 +339,7 @@ export default function DNAHelix({ className }: DNAHelixProps) {
             const baseOpacity = show5 || show3 ? 0.85 : 0.4;
 
             return (
-              <g
-                key={i}
-                onClick={() => handleBaseClick(i)}
-                className="cursor-pointer"
-                role="button"
-                tabIndex={0}
-                aria-label={`${pair.base5}-${pair.base3} 碱基对，位置 ${i + 1}`}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    handleBaseClick(i);
-                  }
-                }}
-              >
+              <g key={i} onClick={() => handleBaseClick(i)} className="cursor-pointer">
                 <rect
                   x={pt.x - 3}
                   y={Math.min(pt.y5, pt.y3)}
@@ -450,10 +461,8 @@ export default function DNAHelix({ className }: DNAHelixProps) {
           </text>
 
           {selectedPairData && selectedPoint && (
-            <g>
+            <g pointerEvents="none" transform={`translate(${tooltipX} ${tooltipY})`}>
               <rect
-                x={Math.min(selectedPoint.x - 90, svgWidth - 200)}
-                y={Math.max(selectedPoint.y5, selectedPoint.y3) + 14}
                 width={180}
                 height={80}
                 rx={0}
@@ -463,14 +472,12 @@ export default function DNAHelix({ className }: DNAHelixProps) {
                 strokeWidth={1}
               />
               {(() => {
-                const boxX = Math.min(selectedPoint.x - 90, svgWidth - 200);
-                const boxY = Math.max(selectedPoint.y5, selectedPoint.y3) + 14;
                 const rule = BASE_PAIR_RULES[selectedPairData.base5]!;
                 return (
                   <>
                     <text
-                      x={boxX + 10}
-                      y={boxY + 18}
+                      x={10}
+                      y={18}
                       fill={BASE_COLORS[selectedPairData.base5]}
                       fontSize="11"
                       fontFamily="monospace"
@@ -478,40 +485,16 @@ export default function DNAHelix({ className }: DNAHelixProps) {
                     >
                       {selectedPairData.base5} — {selectedPairData.base3}
                     </text>
-                    <text
-                      x={boxX + 10}
-                      y={boxY + 34}
-                      fill="#aaa"
-                      fontSize="9"
-                      fontFamily="monospace"
-                    >
+                    <text x={10} y={34} fill="#aaa" fontSize="9" fontFamily="monospace">
                       {rule.type}
                     </text>
-                    <text
-                      x={boxX + 10}
-                      y={boxY + 48}
-                      fill="#888"
-                      fontSize="9"
-                      fontFamily="monospace"
-                    >
+                    <text x={10} y={48} fill="#888" fontSize="9" fontFamily="monospace">
                       {rule.bonds}
                     </text>
-                    <text
-                      x={boxX + 10}
-                      y={boxY + 64}
-                      fill="#666"
-                      fontSize="8"
-                      fontFamily="monospace"
-                    >
+                    <text x={10} y={64} fill="#666" fontSize="8" fontFamily="monospace">
                       {BASE_NAMES[selectedPairData.base5]} = {BASE_NAMES[selectedPairData.base3]}
                     </text>
-                    <text
-                      x={boxX + 10}
-                      y={boxY + 76}
-                      fill="#555"
-                      fontSize="7"
-                      fontFamily="monospace"
-                    >
+                    <text x={10} y={76} fill="#555" fontSize="7" fontFamily="monospace">
                       位置: {selectedPairData.index + 1} bp
                     </text>
                   </>
@@ -521,8 +504,8 @@ export default function DNAHelix({ className }: DNAHelixProps) {
           )}
         </svg>
 
-        <div className="border-border-faint flex items-center justify-between border-t px-4 py-2">
-          <div className="flex items-center gap-4">
+        <div className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2">
+          <div className="flex flex-wrap items-center gap-4">
             {Object.entries(BASE_COLORS).map(([base, color]) => (
               <div key={base} className="flex items-center gap-1.5">
                 <span
@@ -547,7 +530,7 @@ export default function DNAHelix({ className }: DNAHelixProps) {
       {selectedPairData && (
         <motion.div
           className="border-border-faint bg-bg-near mt-3 border p-4"
-          initial={{ opacity: 0, y: 8 }}
+          initial={reduce ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
         >

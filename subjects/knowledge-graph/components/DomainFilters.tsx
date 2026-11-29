@@ -1,30 +1,21 @@
 "use client";
 
 import { clsx } from "clsx";
+import { ALL_DOMAINS, DOMAIN_COLORS } from "../lib/constants";
+import { DOMAIN_META } from "./detail-panel/constants";
 
-const DOMAINS = [
-  { id: "physics", label: "物理", color: "#6366f1" },
-  { id: "history", label: "历史", color: "#f59e0b" },
-  { id: "philosophy", label: "哲学", color: "#10b981" },
-  { id: "life-science", label: "生命科学", color: "#ec4899" },
-  { id: "economics", label: "经济学", color: "#e8b84a" },
-  { id: "psychology", label: "心理学", color: "#d4789c" },
-  { id: "computer-science", label: "计算机", color: "#4f9cf0" },
-  { id: "political-science", label: "政治学", color: "#c25b5b" },
-  { id: "cosmology", label: "宇宙学", color: "#3b82f6" },
-  { id: "mathematics", label: "数学", color: "#8b5cf6" },
-  { id: "earth-science", label: "地球科学", color: "#4f9d76" },
-  { id: "medicine", label: "医学", color: "#d9544d" },
-  { id: "chemistry", label: "化学", color: "#e08a3c" },
-  { id: "sociology", label: "社会学", color: "#7a8f5a" },
-  { id: "linguistics", label: "语言学", color: "#3f8f8a" },
-] as const;
+const DOMAINS = ALL_DOMAINS.map((id) => ({
+  id,
+  label: DOMAIN_META[id].label,
+  color: DOMAIN_COLORS[id],
+}));
 
 type DomainFiltersProps = {
   activeDomains: Set<string>;
   onDomainToggle: (domain: string) => void;
   isMobile?: boolean;
   showCloseButton?: boolean;
+  closeButtonRef?: React.Ref<HTMLButtonElement>;
   onClose?: () => void;
 };
 
@@ -34,18 +25,22 @@ export function DomainFilters({
   isMobile = false,
   showCloseButton = false,
   onClose,
+  closeButtonRef,
 }: DomainFiltersProps) {
   return (
     <div
       className={clsx(
         "flex items-center gap-1.5",
-        isMobile && "w-full max-w-full min-w-0 overflow-x-auto overscroll-x-contain pb-1"
+        isMobile
+          ? "w-full max-w-full min-w-0 overflow-x-auto overscroll-x-contain pb-1"
+          : "min-w-0 flex-wrap"
       )}
       data-testid="domain-filters"
     >
       {showCloseButton && onClose && (
         <button
           type="button"
+          ref={closeButtonRef}
           onClick={onClose}
           className={clsx(
             "text-fg-muted hover:text-fg-primary/70 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors",
@@ -66,10 +61,13 @@ export function DomainFilters({
       )}
       {DOMAINS.map((domain) => {
         const isActive = activeDomains.has(domain.id);
+        const isLastActive = isActive && activeDomains.size === 1;
         return (
           <button
             key={domain.id}
             type="button"
+            disabled={isLastActive}
+            title={isLastActive ? "至少保留一个学科" : undefined}
             onClick={() => onDomainToggle(domain.id)}
             className={clsx(
               "flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium",

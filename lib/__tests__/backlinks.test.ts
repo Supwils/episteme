@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Backlinks } from "@/components/Backlinks";
 import { BACKLINKS_INDEX } from "@/lib/backlinks-index";
 import { domainLabelOf, domainOf, groupBacklinks, normalizeArticleUrl } from "@/lib/backlinks";
 
@@ -111,5 +114,16 @@ describe("groupBacklinks", () => {
       const all = [...g.sameDomain, ...g.crossDomain.flatMap((d) => d.links)];
       expect(all.some((l) => normalizeArticleUrl(l.url) === url)).toBe(false);
     }
+  });
+});
+
+describe("rendered backlink labels", () => {
+  it("distinguishes two real same-title links inside their philosophy group", () => {
+    const url = "/computer-science/algorithms/attention-and-transformers";
+    const html = renderToStaticMarkup(createElement(Backlinks, { url }));
+    expect(html).toMatch(/href="\/philosophy\/isms\/structuralism-ism"[^>]*>结构主义 · 主义<\/a>/);
+    expect(html).toMatch(/href="\/philosophy\/schools\/structuralism"[^>]*>结构主义 · 流派<\/a>/);
+
+    expect(html).toMatch(/href="\/philosophy\/thinkers\/derrida"[^>]*>德里达<\/a>/);
   });
 });

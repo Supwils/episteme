@@ -20,13 +20,13 @@ test("species prose: record-backed species shows taxonomy + appended essay", asy
   await expect(page.getByText("分布式神经系统").first()).toBeVisible();
 });
 
-test("earth-science interactive: plate-boundaries tabs switch content", async ({ page }) => {
+test("earth-science interactive: plate-boundaries controls switch content", async ({ page }) => {
   await page.goto("/earth-science/concepts/plate-boundaries");
-  const tablist = page.getByRole("tablist", { name: "板块边界类型" });
-  await expect(tablist).toBeVisible();
-  await tablist.getByRole("tab", { name: "汇聚边界" }).click();
+  const controls = page.getByRole("group", { name: "板块边界类型" });
+  await expect(controls).toBeVisible();
+  await controls.getByRole("button", { name: "汇聚边界" }).click();
   await expect(page.getByText("海沟 · 俯冲带 · 火山弧")).toBeVisible();
-  await tablist.getByRole("tab", { name: "转换边界" }).click();
+  await controls.getByRole("button", { name: "转换边界" }).click();
   await expect(page.getByText("走滑断层")).toBeVisible();
 });
 

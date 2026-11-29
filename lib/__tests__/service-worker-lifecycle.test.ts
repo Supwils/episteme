@@ -77,6 +77,19 @@ describe("service worker browser lifecycle", () => {
     expect(harness.getRegistration).not.toHaveBeenCalled();
   });
 
+  it("keeps production usable when worker access is restricted", async () => {
+    const harness = createHarness();
+    Object.defineProperty(harness.navigatorMock, "serviceWorker", {
+      get: () => {
+        throw new DOMException("Service Worker access is restricted", "SecurityError");
+      },
+    });
+
+    await expect(execute("production", harness)).resolves.toBeUndefined();
+    expect(harness.register).not.toHaveBeenCalled();
+    expect(harness.reload).not.toHaveBeenCalled();
+  });
+
   it("unregisters a worker left on the development origin", async () => {
     const registration = { unregister: vi.fn().mockResolvedValue(true) };
     const harness = createHarness({ registration });

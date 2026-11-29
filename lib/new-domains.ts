@@ -1,4 +1,4 @@
-import { getDomainIdentity, type DomainId } from "./domain-identity";
+import type { DomainId } from "./domain-identity";
 
 /**
  * Configuration for domains driven by the generic knowledge-domain engine
@@ -572,7 +572,7 @@ export const ARTS: FullDomainConfig = {
       label: "作品细节比较器",
       icon: "◎",
       accent: "#b0785a",
-      description: "对照轮廓优先与色块优先的同一母题，移动放大窗看局部如何改判断",
+      description: "对照轮廓优先与色块优先的同一母题，移动观察框看局部如何改判断",
     },
     {
       href: "/arts/perspective-lab",
@@ -600,7 +600,7 @@ export const ARTS: FullDomainConfig = {
       label: "建筑空间探索器",
       icon: "🏛",
       accent: "#c08a52",
-      description: "在平面、剖面与轴测之间切换，比较游行路线与承重",
+      description: "切换同一座三开间厅堂的平面、剖面与轴测，观察开间、屋面和空间轮廓",
     },
   ],
 };
@@ -1161,6 +1161,5 @@ export function getDomainConfig(domain: string): DomainConfig | null {
 }
 
 export function getSectionConfig(domain: string, section: string): DomainSectionConfig | null {
-  if (section === PRACTICE_SECTION.key && getDomainIdentity(domain)) return PRACTICE_SECTION;
   return getDomainConfig(domain)?.sections.find((s) => s.key === section) ?? null;
 }

@@ -1,4 +1,4 @@
-import { KNOWLEDGE_DOMAINS, PRACTICE_SECTION } from "./new-domains";
+import { KNOWLEDGE_DOMAINS } from "./new-domains";
 
 /** One sub-section tab inside a subject's header. */
 export interface SubjectNavItem {
@@ -187,11 +187,4 @@ for (const [domain, config] of Object.entries(KNOWLEDGE_DOMAINS)) {
 
 export function getSubjectNav(subject: string): SubjectNavConfig | null {
   return SUBJECT_NAV[subject] ?? null;
-}
-
-for (const config of Object.values(SUBJECT_NAV)) {
-  config.items.push({
-    href: `${config.home}/${PRACTICE_SECTION.key}`,
-    label: PRACTICE_SECTION.label,
-  });
 }

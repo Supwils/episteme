@@ -1,6 +1,7 @@
-import { readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match.js";
 import ts from "typescript";
 
 const CONFLUENCE_IDS = [
@@ -49,8 +50,8 @@ const DYNAMIC_ROUTE_HANDLERS = [
   "/api/og/route",
 ];
 
-// Request input and the current site day must not be frozen in a route snapshot.
-const DYNAMIC_PAGES = ["/search", "/daily"];
+// Search input, the current site day and the random draw are resolved per request.
+const DYNAMIC_PAGES = ["/search", "/daily", "/random"];
 
 export function auditRenderingStrategy(nextDir, appDir = resolve(nextDir, "..", "app")) {
   const prerender = readJson(resolve(nextDir, "prerender-manifest.json"));
@@ -98,10 +99,16 @@ function auditAggregatedManifests(nextDir, prerender) {
     }
   }
 
+  const prerenderedSourceRoutes = new Set(
+    Object.values(prerender.routes).map((entry) => entry.srcRoute)
+  );
   for (const route of ON_DEMAND_SSG_PATTERNS) {
     const entry = prerender.dynamicRoutes[route];
     if (!entry || entry.fallback !== null) {
       errors.push(`${route}: expected on-demand SSG with a blocking first render`);
+    }
+    if (prerenderedSourceRoutes.has(route)) {
+      errors.push(`${route}: expected empty static params, found prerendered pages`);
     }
   }
 
@@ -125,6 +132,9 @@ function auditAggregatedManifests(nextDir, prerender) {
   }
 
   for (const route of DYNAMIC_PAGES) {
+    if (!appPaths[`${route}/page`]) {
+      errors.push(`${route}: missing runtime page from app paths manifest`);
+    }
     if (prerender.routes[route] || prerender.dynamicRoutes[route]) {
       errors.push(`${route}: expected per-request rendering, found in prerender manifest`);
     }
@@ -136,7 +146,13 @@ function auditAggregatedManifests(nextDir, prerender) {
 function auditSplitTurbopackOutput(nextDir, appDir) {
   const serverAppDir = resolve(nextDir, "server", "app");
   const routeManifest = readJson(resolve(nextDir, "app-path-routes-manifest.json"));
+  const explicitPages = new Set(
+    Object.entries(routeManifest)
+      .filter(([module]) => module.endsWith("/page"))
+      .map(([, route]) => route)
+  );
   const errors = [];
+  auditSplitDefaultCsp(nextDir, errors);
 
   for (const [route, expectedSeconds] of ISR_ROUTES) {
     const sourceRoute = route.replace(
@@ -152,6 +168,8 @@ function auditSplitTurbopackOutput(nextDir, appDir) {
     }
     if (!hasStaticArtifact(serverAppDir, route, kind)) {
       errors.push(`${route}: missing prerendered ${kind === "route" ? "body" : "HTML"} artifact`);
+    } else if (kind === "route" && !hasRouteMetadata(serverAppDir, route)) {
+      errors.push(`${route}: missing or invalid prerendered route metadata`);
     }
   }
 
@@ -167,12 +185,16 @@ function auditSplitTurbopackOutput(nextDir, appDir) {
       !contract ||
       !contract.hasGenerateStaticParams ||
       !contract.generateStaticParamsReturnsEmpty ||
-      contract.dynamicParams === false
+      contract.dynamicParams === false ||
+      contract.dynamic === "force-dynamic" ||
+      contract.revalidate === 0
     ) {
       errors.push(`${route}: expected empty static params with blocking on-demand generation`);
     }
     if (!hasServerModule(serverAppDir, route, "page")) {
       errors.push(`${route}: missing server page module`);
+    } else if (hasPrerenderedArticle(serverAppDir, route, explicitPages)) {
+      errors.push(`${route}: expected empty static params, found prerendered pages`);
     }
   }
 
@@ -202,6 +224,9 @@ function auditSplitTurbopackOutput(nextDir, appDir) {
       errors.push(`${route}: missing runtime handler from app path routes manifest`);
     }
     const publicRoute = route.replace(/\/route$/, "");
+    if (!hasServerModule(serverAppDir, publicRoute, "route")) {
+      errors.push(`${publicRoute}: missing server route module`);
+    }
     if (hasStaticArtifact(serverAppDir, publicRoute, "route")) {
       errors.push(`${publicRoute}: expected runtime rendering, found a static body artifact`);
     }
@@ -217,6 +242,26 @@ function auditSplitTurbopackOutput(nextDir, appDir) {
   }
 
   return errors;
+}
+
+function auditSplitDefaultCsp(nextDir, errors) {
+  // A development server may refresh this manifest alongside old production HTML.
+  const { headers = [] } = readJson(resolve(nextDir, "routes-manifest.json"));
+  for (const route of ["/", "/sw.js"]) {
+    const policies = headers.flatMap((rule) => {
+      if (!getPathMatch(rule.source, { strict: true })(route)) return [];
+      const conditional = Boolean(rule.has?.length || rule.missing?.length);
+      return rule.headers
+        .filter(({ key }) => key.toLowerCase() === "content-security-policy")
+        .map(({ value }) => ({ value, conditional }));
+    });
+    const [policy] = policies;
+    if (policies.length !== 1 || policy.conditional || !policy.value.trim()) {
+      errors.push(`${route}: expected one unconditional CSP in split output`);
+    } else if (/(?:^|[\s;,])'unsafe-eval'(?=[\s;,]|$)/i.test(policy.value)) {
+      errors.push(`${route}: split output default CSP permits unsafe-eval`);
+    }
+  }
 }
 
 function readRouteContract(appDir, route, kind, errors) {
@@ -236,6 +281,7 @@ function readRouteContract(appDir, route, kind, errors) {
   );
   const contract = {
     revalidate: undefined,
+    dynamic: undefined,
     dynamicParams: undefined,
     hasGenerateStaticParams: false,
     generateStaticParamsReturnsEmpty: false,
@@ -250,6 +296,7 @@ function readRouteContract(appDir, route, kind, errors) {
         if (!ts.isIdentifier(declaration.name) || !declaration.initializer) continue;
         const value = literalValue(declaration.initializer);
         if (declaration.name.text === "revalidate") contract.revalidate = value;
+        if (declaration.name.text === "dynamic") contract.dynamic = value;
         if (declaration.name.text === "dynamicParams") contract.dynamicParams = value;
       }
     }
@@ -293,9 +340,44 @@ function findRouteSource(appDir, route, kind) {
 function hasStaticArtifact(serverAppDir, route, kind) {
   const routePath = route === "/" ? "index" : route.slice(1);
   const extension = kind === "route" ? ".body" : ".html";
-  return Boolean(
-    statSync(resolve(serverAppDir, `${routePath}${extension}`), { throwIfNoEntry: false })
+  const artifact = statSync(resolve(serverAppDir, `${routePath}${extension}`), {
+    throwIfNoEntry: false,
+  });
+  return kind === "route" ? Boolean(artifact?.isFile()) : Boolean(artifact);
+}
+
+function hasRouteMetadata(serverAppDir, route) {
+  try {
+    const { headers, status } = readJson(resolve(serverAppDir, `${route.slice(1)}.meta`)) ?? {};
+    // Next defaults to 200 and always constructs the response with the cached body.
+    const validStatus =
+      status === undefined ||
+      (Number.isInteger(status) &&
+        status >= 200 &&
+        status <= 599 &&
+        ![204, 205, 304].includes(status));
+    return (
+      headers !== null && typeof headers === "object" && !Array.isArray(headers) && validStatus
+    );
+  } catch {
+    return false;
+  }
+}
+
+function hasPrerenderedArticle(serverAppDir, route, explicitPages) {
+  const section = route.slice(0, -"/[slug]".length);
+  const files = new Set(
+    readdirSync(resolve(serverAppDir, section.slice(1)), { withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => entry.name)
   );
+  for (const file of files) {
+    if (!file.endsWith(".html")) continue;
+    const slug = file.slice(0, -".html".length);
+    // Next emits metadata beside prerendered HTML. A concrete page owns its own output.
+    if (files.has(`${slug}.meta`) && !explicitPages.has(`${section}/${slug}`)) return true;
+  }
+  return false;
 }
 
 function hasServerModule(serverAppDir, route, kind) {

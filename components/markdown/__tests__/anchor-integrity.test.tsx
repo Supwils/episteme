@@ -1,7 +1,9 @@
 // @vitest-environment happy-dom
+import { readFileSync } from "node:fs";
+import matter from "gray-matter";
 import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { extractH2Headings } from "@/lib/markdown-heading";
 
@@ -20,6 +22,27 @@ function assertAnchors(container: HTMLElement) {
 }
 
 describe("article fragment target integrity", () => {
+  it("names Taylor theorem citations and keeps their footnote focusable with return links", () => {
+    const { content } = matter(
+      readFileSync("content/mathematics/theorems/taylor-theorem.mdx", "utf8")
+    );
+    const { container } = render(<MarkdownRenderer content={content} domain="mathematics" />);
+    const citations = screen.getAllByRole("link", { name: "查看脚注 analysis" });
+    expect(citations.length).toBeGreaterThan(1);
+    for (const citation of citations) {
+      expect(citation.getAttribute("href")).toBe("#fn-analysis");
+    }
+
+    const footnote = container.querySelector<HTMLLIElement>("li#fn-analysis")!;
+    expect(footnote.getAttribute("tabindex")).toBe("-1");
+    footnote.focus();
+    expect(document.activeElement).toBe(footnote);
+    const returns = Array.from(footnote.querySelectorAll(".md-footnotes__back"), (link) =>
+      link.getAttribute("href")
+    );
+    expect(returns).toEqual(citations.map((citation) => `#${citation.id}`));
+  });
+
   it("keeps an unreferenced definition without inventing a return link", () => {
     const { container } = render(
       <MarkdownRenderer content={"正文。\n\n[^unused]: 只列出的来源。"} />

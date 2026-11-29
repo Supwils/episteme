@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { hasLearningRouteUrlState } from "@/lib/learning-route-url";
+import { hasExplicitLearningRoute, hasLearningRouteUrlState } from "@/lib/learning-route-url";
 import type {
   KnowledgeConfluenceCatalogPayload,
   KnowledgeCoveragePayload,
@@ -187,6 +187,11 @@ function DeferredLearningPlanner() {
     "/api/knowledge-continuum/planner",
     loadPlannerModule
   );
+  const activate = deferred.activate;
+  useEffect(() => {
+    if (hasExplicitLearningRoute(new URLSearchParams(window.location.search))) activate();
+  }, [activate]);
+
   return (
     <DeferredKnowledgePanel
       containerRef={deferred.containerRef}

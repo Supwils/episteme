@@ -46,7 +46,7 @@
   background-color: var(--hover-bg);
 }
 
-.atlas-cell[aria-current="page"] {
+.atlas-cell[aria-current] {
   background-color: color-mix(in oklab, var(--pigment) 12%, transparent);
 }
 

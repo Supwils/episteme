@@ -23,18 +23,18 @@ beforeEach(() => {
 });
 
 describe("Markdown interactions", () => {
-  it("fetches a wiki preview only after keyboard focus settles", async () => {
+  it("revalidates the wiki preview shard after keyboard focus settles", async () => {
     vi.useFakeTimers();
-    const fetchMock = vi.fn().mockResolvedValue({
+    const fetchMock = vi.fn(async (_url: string, options?: RequestInit) => ({
       ok: true,
       json: async () => ({
         "/sociology/institutions/bureaucracy": {
           t: "科层制",
-          e: "以职位、规则与层级组织行政行动。",
+          e: options?.cache === "no-cache" ? "以职位、规则与层级组织行政行动。" : "旧版本摘要",
           d: "sociology",
         },
       }),
-    });
+    }));
     vi.stubGlobal("fetch", fetchMock);
 
     render(<WikiLinkPreview href="/sociology/institutions/bureaucracy" label="科层制" />);
@@ -45,7 +45,10 @@ describe("Markdown interactions", () => {
       await vi.advanceTimersByTimeAsync(200);
     });
 
-    expect(fetchMock).toHaveBeenCalledWith("/link-previews/sociology.json");
+    expect(fetchMock).toHaveBeenCalledWith("/link-previews/sociology.json", {
+      cache: "no-cache",
+      signal: expect.any(AbortSignal),
+    });
     expect(screen.getByRole("tooltip").textContent).toContain("社会学");
     expect(screen.getByRole("tooltip").textContent).toContain("以职位、规则与层级组织行政行动。");
   });

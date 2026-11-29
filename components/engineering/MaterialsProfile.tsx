@@ -43,7 +43,7 @@ export function MaterialsProfile() {
         {current.grade} · {current.strengthKind} {current.strengthMpa} MPa。{current.note}
       </p>
 
-      <div className="space-y-3" role="img" aria-label={`${current.name}与其他教学材料的性能条`}>
+      <div className="space-y-3" role="group" aria-label={`${current.name}与其他教学材料的性能条`}>
         {METRICS.map((metric) => (
           <MetricBar
             key={metric.key}
@@ -76,7 +76,7 @@ function MetricBar({
           {value.toFixed(metric.key === "specificStrength" ? 0 : 0)} {metric.unit}
         </span>
       </div>
-      <div className="bg-bg-elevated h-2.5 overflow-hidden rounded-full">
+      <div className="bg-bg-elevated h-2.5 overflow-hidden rounded-full" aria-hidden="true">
         <div className="h-full rounded-full bg-[#5b9da0]" style={{ width }} />
       </div>
     </div>

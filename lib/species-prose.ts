@@ -1,7 +1,7 @@
 import path from "node:path";
 import { readContentBySlug } from "./content-article";
 import { getDomainContentDir } from "./content-paths";
-import { authorSummary, decodeSlug, stripLeadingHeading } from "./content-utils";
+import { articleDateOnly, authorSummary, decodeSlug, stripLeadingHeading } from "./content-utils";
 
 /**
  * The species detail route is data-driven (taxonomy/traits from
@@ -20,6 +20,7 @@ export interface SpeciesProse {
   tags: string[];
   content: string;
   summary?: string;
+  updated?: string;
 }
 
 const speciesRoot = path.join(getDomainContentDir("life-science"), "species");
@@ -45,5 +46,6 @@ export function getSpeciesProse(slug: string): SpeciesProse | null {
       : [],
     content: stripLeadingHeading(entry.content),
     summary: authorSummary(data),
+    updated: data.status === "published" ? articleDateOnly(data.updated) : undefined,
   };
 }

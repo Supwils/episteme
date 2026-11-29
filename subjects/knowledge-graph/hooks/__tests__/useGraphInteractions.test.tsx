@@ -14,20 +14,18 @@ function setup(zoom: number, offsetX: number, offsetY: number) {
   const setOffsetY = vi.fn();
 
   const { result } = renderHook(() =>
-    useGraphInteractions([], [], new Set(), zoom, offsetX, offsetY, -1, null, false, {
+    useGraphInteractions([], [], new Set(), zoom, offsetX, offsetY, null, false, {
       canvasRef: { current: null },
       containerRef: { current: container },
       rendererRef: { current: { setTransform } as unknown as GraphRenderer },
       positionsRef: { current: new Map() },
       cancelAnimRef: { current: null },
-      searchInputRef: { current: null },
       setHoveredNodeId: vi.fn(),
       setSelectedNodeId: vi.fn(),
       setSearchQuery: vi.fn(),
       setZoom,
       setOffsetX,
       setOffsetY,
-      setFocusedNodeIndex: vi.fn(),
       setCursorPos: vi.fn(),
       setShowMinimap: vi.fn(),
       nodeDomainMap: new Map(),

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useId } from "react";
 
 export function LabSlider({
   label,
@@ -21,6 +22,8 @@ export function LabSlider({
   hint: string;
   accent?: string;
 }) {
+  const hintId = useId();
+
   return (
     <label className="block">
       <span className="mb-1 flex items-center justify-between text-[12.5px]">
@@ -34,11 +37,15 @@ export function LabSlider({
         step={step}
         value={value}
         aria-label={label}
+        aria-valuetext={display}
+        aria-describedby={hintId}
         onChange={(event) => onChange(Number.parseFloat(event.target.value))}
         className="w-full"
         style={{ accentColor: accent }}
       />
-      <span className="text-fg-muted mt-1 block text-[10.5px] leading-snug">{hint}</span>
+      <span id={hintId} className="text-fg-muted mt-1 block text-[10.5px] leading-snug">
+        {hint}
+      </span>
     </label>
   );
 }

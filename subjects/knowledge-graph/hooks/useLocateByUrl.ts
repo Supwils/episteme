@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { articleHrefVariants, normalizeArticleHref } from "@/lib/article-path";
+import { mergedArticleTarget } from "@/lib/merged-article-paths";
 import type { GraphNode } from "../data/types";
 import { resolveNodeUrl } from "../components/detail-panel/constants";
 
@@ -11,8 +13,14 @@ import { resolveNodeUrl } from "../components/detail-panel/constants";
  * graph owns that mapping. An URL with no node simply opens the graph unfocused.
  */
 export function findNodeIdByUrl(nodes: readonly GraphNode[], url: string): string | null {
-  const path = url.split(/[?#]/)[0];
-  return nodes.find((node) => resolveNodeUrl(node) === path)?.id ?? null;
+  const findByPath = (href: string) => {
+    const paths = articleHrefVariants(href);
+    return nodes.find((node) => paths.includes(resolveNodeUrl(node) ?? ""))?.id ?? null;
+  };
+  const directId = findByPath(url);
+  if (directId) return directId;
+  const mergedPath = mergedArticleTarget(normalizeArticleHref(url));
+  return mergedPath ? findByPath(mergedPath) : null;
 }
 
 export function useLocateByUrl(nodes: readonly GraphNode[]) {

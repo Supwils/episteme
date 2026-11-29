@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { loadLinkPreviews } from "@/lib/link-preview-client";
 import { isSafeInternalPath } from "@/lib/urls";
+import { isPlainSearchLinkClick } from "./link-click";
 import { SectionMark } from "./SectionMark";
 import { SECTION_META, TYPE_LABELS, type SearchResult, type Section } from "./types";
 
@@ -54,7 +55,7 @@ export function SearchPreview({
   const kind = TYPE_LABELS[result.kind];
   const excerpt = loaded?.url === result.url ? loaded.excerpt : "";
   const follow = (href: string) => (event: React.MouseEvent) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    if (!isPlainSearchLinkClick(event)) return;
     event.preventDefault();
     onNavigate(href);
   };

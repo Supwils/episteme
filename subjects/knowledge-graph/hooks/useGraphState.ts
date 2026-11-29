@@ -56,7 +56,6 @@ export function useGraphState(
   const rendererRef = useRef<GraphRenderer | null>(null);
   const layoutRef = useRef<ForceLayout | null>(null);
   const positionsRef = useRef<Map<string, { x: number; y: number }>>(new Map());
-  const searchInputRef = useRef<HTMLInputElement>(null);
   const animFrameRef = useRef<number>(0);
   const cancelAnimRef = useRef<(() => void) | null>(null);
   const spreadOffsetsRef = useRef<Map<string, { x: number; y: number }>>(new Map());
@@ -74,7 +73,6 @@ export function useGraphState(
   const [offsetY, setOffsetY] = useState(0);
   const [animatedPath, setAnimatedPath] = useState<string[]>([]);
   const [clusterMode, setClusterMode] = useState(false);
-  const [focusedNodeIndex, setFocusedNodeIndex] = useState<number>(-1);
   const [announcerProps, setAnnouncerProps] = useState<Partial<GraphA11yAnnouncerProps>>({});
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [showMinimap, setShowMinimap] = useState(!isMobile);
@@ -400,7 +398,6 @@ export function useGraphState(
     rendererRef,
     layoutRef,
     positionsRef,
-    searchInputRef,
     animFrameRef,
     cancelAnimRef,
     spreadOffsetsRef,
@@ -424,8 +421,6 @@ export function useGraphState(
     setAnimatedPath,
     clusterMode,
     setClusterMode,
-    focusedNodeIndex,
-    setFocusedNodeIndex,
     announcerProps,
     cursorPos,
     setCursorPos,

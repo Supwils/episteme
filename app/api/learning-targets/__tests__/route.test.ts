@@ -6,6 +6,8 @@ import {
   searchKnowledgeBranchTargets,
 } from "@/lib/knowledge-branch-catalog";
 import * as branchCatalog from "@/lib/knowledge-branch-catalog";
+import { buildKnowledgeTargetPlan, type KnowledgeBranchTarget } from "@/lib/knowledge-branch";
+import { buildLearningPlanCatalog } from "@/lib/knowledge-learning-plan-catalog";
 
 describe("learning target API", () => {
   it.each([
@@ -71,6 +73,37 @@ describe("learning target API", () => {
     // 正文跨域链接会改写 top-3 成员，故不断言具体锚点 id。
     expect(detail.target.anchorCandidates.length).toBeGreaterThan(0);
     expect(detail.target.branchPath).toHaveLength(2);
+  });
+
+  it.each([
+    { slug: "miller", articleHref: undefined },
+    { slug: "darwin", articleHref: "/life-science/scientists/darwin" },
+  ])("plans a scientist route with only available links: $slug", async ({ slug, articleHref }) => {
+    const id = `lifescience:${slug}`;
+    const response = await GET(
+      new Request(`https://episteme.test/api/learning-targets?id=${encodeURIComponent(id)}`)
+    );
+    expect(response.status).toBe(200);
+    const { target } = (await response.json()) as { target: KnowledgeBranchTarget };
+    expect(target.id).toBe(id);
+    expect(target.articleHref).toBe(articleHref);
+    for (const candidate of target.anchorCandidates) {
+      expect(candidate.branchPath.at(-1)).toMatchObject({
+        nodeId: id,
+        graphHref: expect.stringContaining(`focus=${encodeURIComponent(id)}`),
+      });
+      expect(candidate.branchPath.at(-1)?.articleHref).toBe(articleHref);
+    }
+
+    const plan = buildKnowledgeTargetPlan(buildLearningPlanCatalog(), target, {
+      startLevel: 1,
+      minutes: 45,
+    });
+    expect(plan.steps.at(-1)).toMatchObject({
+      nodeId: id,
+      graphHref: expect.stringContaining(`focus=${encodeURIComponent(id)}`),
+    });
+    expect(plan.steps.at(-1)?.articleHref).toBe(articleHref);
   });
 
   it("filters aggregate terrain selections and rejects malformed filters", async () => {

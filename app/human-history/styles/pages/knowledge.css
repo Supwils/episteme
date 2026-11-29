@@ -430,6 +430,30 @@
   border-color: var(--gold);
 }
 
+@media print {
+  /* Legacy articles use the history palette directly. */
+  .human-history-root article.kb-detail-article {
+    color-scheme: light;
+    --bg-card: #ffffff;
+    --bg-elev: #ffffff;
+    --parchment: #111111;
+    --parchment-dim: #333333;
+    --parchment-mute: #555555;
+    --gold: #8b6914;
+    --border: #cccccc;
+    --border-soft: #dddddd;
+  }
+
+  .human-history-root .kb-detail-article a {
+    color: var(--parchment) !important;
+  }
+
+  .human-history-root .kb-detail-article .kb-detail-era {
+    color: var(--gold) !important;
+    border-color: currentColor !important;
+  }
+}
+
 /* === RESPONSIVE === */
 @media (max-width: 720px) {
   .human-history-root .kb-page {

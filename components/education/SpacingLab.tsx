@@ -9,6 +9,7 @@ const ACCENT = "var(--color-accent-gold)";
 export function SpacingLab() {
   const [id, setId] = useState<SpacingId>("massed");
   const current = SPACING_SCHEDULES.find((item) => item.id === id)!;
+  const measures = `即时表现约 ${current.immediate}，延迟保持约 ${current.delayed}。`;
 
   return (
     <div className="border-border-faint bg-bg-near rounded-2xl border p-5 sm:p-6">
@@ -23,7 +24,7 @@ export function SpacingLab() {
         viewBox="0 0 320 120"
         className="mb-4 h-auto w-full"
         role="img"
-        aria-label={`当前为${current.label}。即时表现约 ${current.immediate}，延迟保持约 ${current.delayed}。`}
+        aria-label={`当前为${current.label}。${measures}`}
       >
         {(
           [
@@ -49,6 +50,9 @@ export function SpacingLab() {
         ))}
       </svg>
       <p className="text-fg-secondary text-[14.5px] leading-relaxed">{current.tease}</p>
+      <p className="sr-only" role="status">
+        {measures}
+      </p>
     </div>
   );
 }

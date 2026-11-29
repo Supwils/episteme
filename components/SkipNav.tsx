@@ -10,6 +10,16 @@ const SKIP_TARGET_ID = "main-content";
  * #main-content jump, which is also what readers without JS get.
  */
 function focusSectionContent(event: React.MouseEvent<HTMLAnchorElement>) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return;
+  }
   const sectionTarget = document.querySelector<HTMLElement>("[data-skip-target]");
   if (!sectionTarget) return;
   event.preventDefault();

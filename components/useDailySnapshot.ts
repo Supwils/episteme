@@ -2,13 +2,18 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { calendarDateString, millisecondsUntilNextCalendarDay } from "@/lib/calendar-day";
+import { isDailyDate } from "@/lib/daily-date";
 import { DAILY_REFRESH_HEADER } from "@/lib/daily-refresh";
 
 const RETRY_MS = 30_000;
 const REQUEST_TIMEOUT_MS = 15_000;
 
 /** One snapshot owns the date and all its content; clocks are read after hydration. */
-export function useDailySnapshot<T extends { date: string }>(initial: T, endpoint: string) {
+export function useDailySnapshot<T extends { date: string }>(
+  initial: T,
+  endpoint: string,
+  acceptsPayload?: (value: unknown) => boolean
+) {
   const [baseline, setBaseline] = useState(initial);
   const [snapshot, setSnapshot] = useState(initial);
   const [loading, setLoading] = useState(false);
@@ -44,6 +49,10 @@ export function useDailySnapshot<T extends { date: string }>(initial: T, endpoin
       controller?.abort();
       controller = new AbortController();
       const activeController = controller;
+      const { signal } = activeController;
+      const cancelled = new Promise<never>((_, reject) => {
+        signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+      });
       window.clearTimeout(requestTimeout);
       const timeout = (requestTimeout = window.setTimeout(
         () => activeController.abort(),
@@ -51,11 +60,20 @@ export function useDailySnapshot<T extends { date: string }>(initial: T, endpoin
       ));
       setLoading(true);
       try {
-        const response = await fetch(url, { cache: "no-store", signal: activeController.signal });
-        if (!response.ok) throw new Error("Daily snapshot request failed");
-        const next: T = await response.json();
-        const delay = Number(response.headers.get(DAILY_REFRESH_HEADER));
-        if (!next?.date || !Number.isFinite(delay) || delay <= 0 || delay > 86_400_000)
+        const pending = (async () => {
+          const response = await fetch(url, { cache: "no-store", signal });
+          if (!response.ok) throw new Error("Daily snapshot request failed");
+          const next: T = await response.json();
+          return { next, delay: Number(response.headers.get(DAILY_REFRESH_HEADER)) };
+        })();
+        const { next, delay } = await Promise.race([pending, cancelled]);
+        if (
+          !isDailyDate(next?.date) ||
+          !Number.isFinite(delay) ||
+          delay <= 0 ||
+          delay > 86_400_000 ||
+          (acceptsPayload && !acceptsPayload(next))
+        )
           throw new Error("Invalid daily snapshot response");
         if (disposed || version !== generation) return null;
         current = next;
@@ -87,6 +105,7 @@ export function useDailySnapshot<T extends { date: string }>(initial: T, endpoin
     if (calendarDateString(now) !== baseline.date) void load(endpoint);
     else schedule(millisecondsUntilNextCalendarDay(now));
     document.addEventListener("visibilitychange", resume);
+    window.addEventListener("online", resume);
     return () => {
       disposed = true;
       generation += 1;
@@ -94,9 +113,10 @@ export function useDailySnapshot<T extends { date: string }>(initial: T, endpoin
       window.clearTimeout(timer);
       window.clearTimeout(requestTimeout);
       document.removeEventListener("visibilitychange", resume);
+      window.removeEventListener("online", resume);
       request.current = async () => null;
     };
-  }, [baseline, endpoint]);
+  }, [baseline, endpoint, acceptsPayload]);
 
   const load = useCallback((url = endpoint) => request.current(url), [endpoint]);
   return { snapshot, loading, isDefault, ready, load };

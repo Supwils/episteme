@@ -142,4 +142,36 @@ describe("CuriositiesWall subject filter", () => {
     );
     expect(screen.queryByText("一条巧合")).toBeNull();
   });
+
+  it("turns a page, reopens the same item from its URL and returns to it in the list", () => {
+    const view = render(<CuriositiesWall {...wallProps} />);
+    fireEvent.click(screen.getByRole("button", { name: "逐条阅读" }));
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: /下一条/ }));
+    expect(window.location.hash).toBe("#curiosity-chemistry-coincidence");
+    view.unmount();
+    render(<CuriositiesWall {...wallProps} />);
+    expect(screen.getByRole("button", { name: /下一条/ }).getAttribute("aria-disabled")).toBe(
+      "true"
+    );
+    expect(screen.getByRole("heading", { level: 3 }).textContent).toBe("一条巧合");
+    fireEvent.click(screen.getByRole("button", { name: "回到列表" }));
+    expect(new URLSearchParams(window.location.search).has("view")).toBe(false);
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(2);
+    expect(document.activeElement?.id).toBe("curiosity-chemistry-coincidence");
+  });
+
+  it("recovers a shuffled deck from its address and restores catalog order", () => {
+    const view = render(<CuriositiesWall {...wallProps} />);
+    const titles = () => screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+    fireEvent.click(screen.getByRole("button", { name: "换个顺序" }));
+    expect(new URLSearchParams(window.location.search).get("mix")).toMatch(/^\d+$/);
+    const order = titles();
+    view.unmount();
+    render(<CuriositiesWall {...wallProps} />);
+    expect(titles()).toEqual(order);
+    fireEvent.click(screen.getByRole("button", { name: "恢复原序" }));
+    expect(new URLSearchParams(window.location.search).has("mix")).toBe(false);
+    expect(titles()).toEqual(items.map((item) => item.title));
+  });
 });

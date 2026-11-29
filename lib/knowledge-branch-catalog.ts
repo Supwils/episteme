@@ -1,6 +1,7 @@
 import type { GraphEdge, GraphNode } from "@/lib/graph-engine";
 import { COGNITIVE_NODES as ALL_NODES } from "@/lib/cognitive-nodes";
 import { KNOWLEDGE_EDGES as ALL_EDGES } from "@/lib/knowledge-edges";
+import { availableScientistArticleHref } from "@/lib/scientist-article-href";
 import { CURATED_LEARNING_PATHS } from "@/subjects/knowledge-graph/data/curated-learning-paths";
 import {
   COVERAGE_DOMAIN_META,
@@ -60,7 +61,7 @@ function graphStep(
     evidenceLabel: evidence.label,
     evidenceColor: evidence.color,
     transition,
-    articleHref: node.url,
+    articleHref: availableScientistArticleHref(node.url) ?? undefined,
     graphHref: `/knowledge-graph?${params.toString()}`,
   };
 }
@@ -206,7 +207,7 @@ export function buildKnowledgeBranchCatalog(): KnowledgeBranchCatalog {
       domainColor: domain.color,
       evidenceMode: target.evidenceMode!,
       evidenceLabel: evidence.label,
-      articleHref: target.url,
+      articleHref: availableScientistArticleHref(target.url) ?? undefined,
       anchorNodeId: selectedAnchor.anchorNodeId,
       anchorLabel: selectedAnchor.anchorLabel,
       anchorPathId: selectedAnchor.anchorPathId,

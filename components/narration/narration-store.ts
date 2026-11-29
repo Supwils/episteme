@@ -1,5 +1,11 @@
 import { create } from "zustand";
 
+export const NARRATION_PLAYER_ID = "narration-player";
+
+export function narrationTriggerId(id: string): string {
+  return `${NARRATION_PLAYER_ID}-trigger-${id}`;
+}
+
 export interface ActiveNarration {
   /** Stable id so a button knows whether it is the one currently playing. */
   id: string;

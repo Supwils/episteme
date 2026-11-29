@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { SpotlightGrid } from "@/components/motion/SpotlightGrid";
 import { ListSearchFilter, ListEmptyState } from "@/components/ListSearchFilter";
@@ -25,6 +25,7 @@ export type MathParadoxItem = {
 };
 
 export function MathParadoxesListBrowser({ paradoxes }: { paradoxes: MathParadoxItem[] }) {
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [activeField, setActiveField] = useState<string | null>(null);
 
@@ -74,6 +75,7 @@ export function MathParadoxesListBrowser({ paradoxes }: { paradoxes: MathParadox
   return (
     <div>
       <ListSearchFilter
+        searchInputRef={searchInputRef}
         query={query}
         onQueryChange={setQuery}
         chips={chips}
@@ -89,6 +91,7 @@ export function MathParadoxesListBrowser({ paradoxes }: { paradoxes: MathParadox
 
       {filtered.length === 0 ? (
         <ListEmptyState
+          searchInputRef={searchInputRef}
           onReset={() => {
             setQuery("");
             setActiveField(null);

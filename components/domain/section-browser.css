@@ -1,0 +1,271 @@
+@reference "../../app/globals.css";
+
+.section-browser {
+  color: var(--color-fg-primary);
+  --section-ink: color-mix(in oklab, var(--section-accent) 32%, var(--color-fg-primary));
+}
+
+.section-browser__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border-block: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-panel);
+}
+
+.section-browser__search {
+  flex: 1 1 17rem;
+  max-width: 32rem;
+}
+
+.section-browser__search label,
+.section-browser__select {
+  display: grid;
+  gap: 0.375rem;
+  color: var(--color-fg-secondary);
+  font-size: 0.875rem;
+}
+
+.section-browser__search input,
+.section-browser__select select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.25rem;
+  background: var(--color-bg-base);
+  color: var(--color-fg-primary);
+  font-size: 1rem;
+}
+
+.section-browser__search input {
+  margin-top: 0.375rem;
+}
+
+.section-browser__categories {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.section-browser__chips {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .section-browser__categories[data-chips] {
+    flex: 1 1 24rem;
+  }
+
+  .section-browser__categories[data-chips] .section-browser__select {
+    display: none;
+  }
+
+  .section-browser__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .section-browser__chips button {
+    min-height: 2.75rem;
+    padding: 0.375rem 0.8rem;
+    border: 1px solid transparent;
+    color: var(--color-fg-secondary);
+    font-size: 0.875rem;
+  }
+
+  .section-browser__chips button[aria-pressed="true"] {
+    border-color: var(--color-border-strong);
+    background: var(--color-bg-base);
+    color: var(--color-fg-primary);
+    font-weight: 600;
+  }
+}
+
+.section-browser__bar,
+.section-browser__view,
+.section-browser__heading,
+.section-browser__empty > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 1rem;
+}
+
+.section-browser__bar {
+  padding: 0.625rem 0;
+  color: var(--color-fg-secondary);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.section-browser__bar > button,
+.section-browser__empty :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--brass-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.section-browser__view {
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  gap: 0;
+}
+
+.section-browser__view label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.section-browser__view label:has(:checked) {
+  border-color: var(--section-ink);
+  color: var(--color-fg-primary);
+  font-weight: 600;
+}
+
+.section-browser__view input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.section-browser__view label:has(:focus-visible) {
+  outline: 2px solid var(--section-ink);
+  outline-offset: -2px;
+}
+
+.section-browser__group + .section-browser__group {
+  margin-top: 2.75rem;
+}
+
+.section-browser__heading {
+  align-items: baseline;
+  margin: 1rem 0 0.75rem;
+}
+
+.section-browser__heading h2,
+.section-browser__empty h2 {
+  font: 600 1.375rem/1.4 var(--font-display);
+}
+
+.section-browser__heading span,
+.section-browser__info,
+.section-browser__tags,
+.section-browser__badge {
+  font-size: 0.8125rem;
+  color: var(--color-fg-secondary);
+}
+
+.section-browser__entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 0.75rem;
+}
+
+.section-browser__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  gap: 0.5rem;
+  padding: clamp(1rem, 2vw, 1.375rem);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-panel);
+  overflow-wrap: anywhere;
+}
+
+.section-browser__card:is(:hover, :focus-visible) {
+  border-color: var(--section-ink);
+}
+
+.section-browser__card:is(:hover, :focus-visible) h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.section-browser__card h3 {
+  color: var(--color-fg-primary);
+  font: 600 1.2rem/1.4 var(--font-display);
+}
+
+.section-browser__info {
+  color: var(--section-ink);
+}
+
+.section-browser__en {
+  font: italic 0.9375rem/1.4 var(--font-display);
+  color: var(--color-fg-muted);
+}
+
+.section-browser__excerpt {
+  flex: 1;
+  color: var(--color-fg-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.section-browser__badge,
+.section-browser__badge > span[aria-hidden] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.section-browser__badge i {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+}
+
+.section-browser:has(input[value="compact"]:checked) .section-browser__entries {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 0 1.5rem;
+}
+
+.section-browser:has(input[value="compact"]:checked) .section-browser__card {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.25rem;
+  padding: 0.625rem 0.25rem;
+  border-width: 0 0 1px;
+  background: transparent;
+}
+
+.section-browser:has(input[value="compact"]:checked) .section-browser__card p {
+  display: none;
+}
+
+.section-browser:has(input[value="compact"]:checked) .section-browser__card h3 {
+  order: -1;
+  font-size: 1.0625rem;
+}
+
+.section-browser__empty {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border-inline-start: 3px solid var(--section-accent);
+  background: var(--color-bg-panel);
+}
+
+.section-browser__empty p {
+  margin-top: 0.5rem;
+  color: var(--color-fg-secondary);
+}
+
+.section-browser__empty > div {
+  margin-top: 0.5rem;
+}

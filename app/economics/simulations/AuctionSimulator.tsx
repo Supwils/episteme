@@ -43,18 +43,18 @@ export function AuctionSimulator() {
           if (intervalRef.current !== null) clearInterval(intervalRef.current);
           intervalRef.current = null;
           const winIdx = trueValues.current.findIndex((v) => v > price);
-          setWinner(winIdx);
+          const outcome =
+            winIdx < 0 ? "无人接受当前报价，流拍" : `赢家: 玩家${winIdx + 1}，成交价: ¥${price}`;
+          setWinner(winIdx < 0 ? null : winIdx);
           setCurrentPrice(price);
-          setLog((prev) => [...prev, `赢家: 玩家${winIdx + 1}，成交价: ¥${price}`]);
+          setLog((prev) => [...prev, outcome]);
           setRunning(false);
           return;
         }
+        const round = `当前价: ¥${price}，剩余竞拍者: ${activeBidders.length}`;
         price += Math.round(5 + Math.random() * 10);
         setCurrentPrice(price);
-        setLog((prev) => [
-          ...prev.slice(-15),
-          `当前价: ¥${price}，剩余竞拍者: ${activeBidders.length}`,
-        ]);
+        setLog((prev) => [...prev.slice(-15), round]);
       }, 300);
     } else if (type === "dutch") {
       let price = 200;

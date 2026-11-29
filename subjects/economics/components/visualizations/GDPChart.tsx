@@ -49,9 +49,16 @@ const COUNTRIES: CountryConfig[] = [
     nameEn: "United States",
     color: "#3b82f6",
     data: interpolateGDP([
-      [1960, 0.54], [1970, 1.07], [1980, 2.86], [1990, 5.96],
-      [2000, 10.25], [2005, 13.04], [2010, 14.99], [2015, 18.24],
-      [2020, 21.06], [2025, 25.46],
+      [1960, 0.54],
+      [1970, 1.07],
+      [1980, 2.86],
+      [1990, 5.96],
+      [2000, 10.25],
+      [2005, 13.04],
+      [2010, 14.99],
+      [2015, 18.24],
+      [2020, 21.06],
+      [2025, 25.46],
     ]),
   },
   {
@@ -60,9 +67,16 @@ const COUNTRIES: CountryConfig[] = [
     nameEn: "China",
     color: "#ef4444",
     data: interpolateGDP([
-      [1960, 0.06], [1970, 0.09], [1980, 0.19], [1990, 0.36],
-      [2000, 1.21], [2005, 2.29], [2010, 6.09], [2015, 11.06],
-      [2020, 14.69], [2025, 18.53],
+      [1960, 0.06],
+      [1970, 0.09],
+      [1980, 0.19],
+      [1990, 0.36],
+      [2000, 1.21],
+      [2005, 2.29],
+      [2010, 6.09],
+      [2015, 11.06],
+      [2020, 14.69],
+      [2025, 18.53],
     ]),
   },
   {
@@ -71,9 +85,16 @@ const COUNTRIES: CountryConfig[] = [
     nameEn: "Japan",
     color: "#10b981",
     data: interpolateGDP([
-      [1960, 0.04], [1970, 0.21], [1980, 1.09], [1990, 3.13],
-      [2000, 4.89], [2005, 4.76], [2010, 5.70], [2015, 4.39],
-      [2020, 5.04], [2025, 4.19],
+      [1960, 0.04],
+      [1970, 0.21],
+      [1980, 1.09],
+      [1990, 3.13],
+      [2000, 4.89],
+      [2005, 4.76],
+      [2010, 5.7],
+      [2015, 4.39],
+      [2020, 5.04],
+      [2025, 4.19],
     ]),
   },
   {
@@ -82,9 +103,16 @@ const COUNTRIES: CountryConfig[] = [
     nameEn: "Germany",
     color: "#f59e0b",
     data: interpolateGDP([
-      [1960, 0.07], [1970, 0.22], [1980, 0.95], [1990, 1.77],
-      [2000, 1.95], [2005, 2.86], [2010, 3.42], [2015, 3.38],
-      [2020, 3.89], [2025, 4.52],
+      [1960, 0.07],
+      [1970, 0.22],
+      [1980, 0.95],
+      [1990, 1.77],
+      [2000, 1.95],
+      [2005, 2.86],
+      [2010, 3.42],
+      [2015, 3.38],
+      [2020, 3.89],
+      [2025, 4.52],
     ]),
   },
   {
@@ -93,9 +121,16 @@ const COUNTRIES: CountryConfig[] = [
     nameEn: "India",
     color: "#8b5cf6",
     data: interpolateGDP([
-      [1960, 0.04], [1970, 0.06], [1980, 0.19], [1990, 0.32],
-      [2000, 0.47], [2005, 0.83], [2010, 1.68], [2015, 2.10],
-      [2020, 2.67], [2025, 3.94],
+      [1960, 0.04],
+      [1970, 0.06],
+      [1980, 0.19],
+      [1990, 0.32],
+      [2000, 0.47],
+      [2005, 0.83],
+      [2010, 1.68],
+      [2015, 2.1],
+      [2020, 2.67],
+      [2025, 3.94],
     ]),
   },
 ];
@@ -154,9 +189,11 @@ export function GDPChart() {
   const [animated, setAnimated] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const canObserve = typeof IntersectionObserver === "function";
+  const curveOpacity = animated || !canObserve ? 1 : 0;
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (!containerRef.current || !canObserve) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
@@ -168,7 +205,7 @@ export function GDPChart() {
     );
     observer.observe(containerRef.current);
     return () => observer.disconnect();
-  }, []);
+  }, [canObserve]);
 
   const toggleCountry = useCallback((id: string) => {
     setActiveCountries((prev) => {
@@ -197,28 +234,23 @@ export function GDPChart() {
     });
   }, [hoveredYear, activeCountries]);
 
-  const handleMouseMove = useCallback(
-    (e: React.MouseEvent<SVGSVGElement>) => {
-      const svg = svgRef.current;
-      if (!svg) return;
-      const rect = svg.getBoundingClientRect();
-      const scaleX = SVG_W / rect.width;
-      const mouseX = (e.clientX - rect.left) * scaleX;
-      const year = Math.round(
-        YEAR_MIN + ((mouseX - PAD.left) / PLOT_W) * (YEAR_MAX - YEAR_MIN)
-      );
-      if (year >= YEAR_MIN && year <= YEAR_MAX) {
-        setHoveredYear(year);
-      } else {
-        setHoveredYear(null);
-      }
-    },
-    []
-  );
+  const handleMouseMove = useCallback((e: React.MouseEvent<SVGSVGElement>) => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const rect = svg.getBoundingClientRect();
+    const scaleX = SVG_W / rect.width;
+    const mouseX = (e.clientX - rect.left) * scaleX;
+    const year = Math.round(YEAR_MIN + ((mouseX - PAD.left) / PLOT_W) * (YEAR_MAX - YEAR_MIN));
+    if (year >= YEAR_MIN && year <= YEAR_MAX) {
+      setHoveredYear(year);
+    } else {
+      setHoveredYear(null);
+    }
+  }, []);
 
-  const yTicks = logScale
-    ? [0.05, 0.1, 0.5, 1, 5, 10, 25]
-    : [0, 5, 10, 15, 20, 25];
+  const linearTicks =
+    valueToY(5, maxVal, false) < PAD.top ? [0, 1, 2, 3, 4] : [0, 5, 10, 15, 20, 25];
+  const yTicks = logScale ? [0.05, 0.1, 0.5, 1, 5, 10, 25] : linearTicks;
 
   const xTicks = [1960, 1970, 1980, 1990, 2000, 2010, 2020];
 
@@ -237,12 +269,8 @@ export function GDPChart() {
             onClick={() => toggleCountry(c.id)}
             className="flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] tracking-wide transition-all duration-150"
             style={{
-              borderColor: activeCountries.has(c.id)
-                ? `${c.color}80`
-                : "var(--color-border-faint)",
-              backgroundColor: activeCountries.has(c.id)
-                ? `${c.color}18`
-                : "transparent",
+              borderColor: activeCountries.has(c.id) ? `${c.color}80` : "var(--color-border-faint)",
+              backgroundColor: activeCountries.has(c.id) ? `${c.color}18` : "transparent",
               color: activeCountries.has(c.id) ? c.color : "var(--color-fg-muted)",
               opacity: activeCountries.has(c.id) ? 1 : 0.5,
             }}
@@ -266,9 +294,7 @@ export function GDPChart() {
             onClick={() => setLogScale((v) => !v)}
             className="relative h-5 w-9 rounded-full transition-colors duration-200"
             style={{
-              backgroundColor: logScale
-                ? "var(--color-accent-gold)"
-                : "var(--color-bg-elevated)",
+              backgroundColor: logScale ? "var(--color-accent-gold)" : "var(--color-bg-elevated)",
               border: "1px solid var(--color-border-subtle)",
             }}
             aria-label={logScale ? "切换为线性刻度" : "切换为对数刻度"}
@@ -300,14 +326,7 @@ export function GDPChart() {
       >
         <defs>
           {COUNTRIES.map((c) => (
-            <linearGradient
-              key={`grad-${c.id}`}
-              id={`grad-${c.id}`}
-              x1="0"
-              y1="0"
-              x2="0"
-              y2="1"
-            >
+            <linearGradient key={`grad-${c.id}`} id={`grad-${c.id}`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={c.color} stopOpacity="0.3" />
               <stop offset="100%" stopColor={c.color} stopOpacity="0" />
             </linearGradient>
@@ -417,10 +436,13 @@ export function GDPChart() {
           {COUNTRIES.filter((c) => activeCountries.has(c.id)).map((c) => (
             <path
               key={`area-${c.id}`}
-              d={buildPath(c.data, maxVal, logScale) + `L${yearToX(YEAR_MAX)},${PAD.top + PLOT_H}L${yearToX(YEAR_MIN)},${PAD.top + PLOT_H}Z`}
+              d={
+                buildPath(c.data, maxVal, logScale) +
+                `L${yearToX(YEAR_MAX)},${PAD.top + PLOT_H}L${yearToX(YEAR_MIN)},${PAD.top + PLOT_H}Z`
+              }
               fill={`url(#grad-${c.id})`}
               className={animated ? "gdp-area-animate" : ""}
-              style={{ opacity: animated ? 1 : 0 }}
+              style={{ opacity: curveOpacity }}
             />
           ))}
           {COUNTRIES.filter((c) => activeCountries.has(c.id)).map((c) => (
@@ -433,7 +455,7 @@ export function GDPChart() {
               strokeLinecap="round"
               strokeLinejoin="round"
               className={animated ? "gdp-line-animate" : ""}
-              style={{ opacity: animated ? 1 : 0 }}
+              style={{ opacity: curveOpacity }}
             />
           ))}
         </g>
@@ -469,7 +491,8 @@ export function GDPChart() {
           </g>
         )}
 
-        {hoveredYear !== null && hoveredData && (
+        {hoveredYear !== null &&
+          hoveredData &&
           (() => {
             const tooltipX = yearToX(hoveredYear);
             const tooltipOnRight = tooltipX < SVG_W / 2;
@@ -503,12 +526,7 @@ export function GDPChart() {
                 </text>
                 {hoveredData.map((d, i) => (
                   <g key={d.id}>
-                    <circle
-                      cx={boxX + 14}
-                      cy={boxY + 30 + i * 18}
-                      r={3}
-                      fill={d.color}
-                    />
+                    <circle cx={boxX + 14} cy={boxY + 30 + i * 18} r={3} fill={d.color} />
                     <text
                       x={boxX + 24}
                       y={boxY + 34 + i * 18}
@@ -533,8 +551,7 @@ export function GDPChart() {
                 ))}
               </g>
             );
-          })()
-        )}
+          })()}
 
         {RECESSIONS.map(([start, end], i) => {
           const midX = (yearToX(start) + yearToX(end)) / 2;

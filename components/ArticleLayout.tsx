@@ -28,7 +28,7 @@ export const ARTICLE_SURFACE_CLASS = `${ARTICLE_SURFACE_BASE_CLASS} max-w-[40rem
 /** Title card inside the reading column. Custom shells should reuse this so
  *  h1 inset matches DomainArticle / FrontierArticleView. */
 export const ARTICLE_HEADER_CLASS =
-  "border-border-faint bg-bg-panel relative mb-12 overflow-hidden border p-8";
+  "border-border-faint bg-bg-panel relative mb-7 overflow-hidden border p-4 min-[420px]:p-6 sm:mb-12 sm:p-8";
 
 interface PrevNextLink {
   href: string;
@@ -125,12 +125,12 @@ export function ArticleLayout({
   const askPrompts = deriveAskPrompts(content);
 
   return (
-    <div className="mx-auto w-full max-w-[1800px] px-6 py-12 sm:px-10 lg:px-16">
+    <div className="mx-auto w-full max-w-[1800px] px-4 py-6 sm:px-10 sm:py-12 lg:px-16">
       <ReadingProgressBar />
       <OfflineArticle url={url} />
       <Link
         href={backHref}
-        className="text-fg-secondary hover:text-accent-gold mb-6 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.22em] uppercase transition-colors"
+        className="text-fg-secondary hover:text-accent-gold mb-2 inline-flex min-h-11 items-center gap-2 text-sm transition-colors"
       >
         {backLabel}
       </Link>
@@ -151,7 +151,7 @@ export function ArticleLayout({
             <div className="relative">
               <div className="article-header__enter mb-3 flex flex-wrap items-center gap-3">
                 <span
-                  className="border px-2.5 py-1 font-mono text-[10px] tracking-[0.32em] uppercase"
+                  className="border px-2.5 py-1 text-xs"
                   style={{
                     borderColor: `${accent}50`,
                     color: `color-mix(in oklab, ${accent} 42%, var(--color-fg-primary))`,
@@ -160,16 +160,11 @@ export function ArticleLayout({
                   {eyebrow}
                 </span>
                 {eyebrowMeta?.map((m) => (
-                  <span key={m} className="text-fg-muted font-mono text-[10px] tracking-[0.22em]">
+                  <span key={m} className="text-fg-muted text-[0.8125rem]">
                     {m}
                   </span>
                 ))}
-                <span className="text-fg-muted font-mono text-[10px] tracking-[0.22em]">
-                  约 {readMinutes} 分钟阅读
-                </span>
-                <span className="ml-auto">
-                  <ReadingModeControls />
-                </span>
+                <span className="text-fg-muted text-[0.8125rem]">约 {readMinutes} 分钟阅读</span>
               </div>
               <h1 className="article-header__enter font-display text-fg-primary mb-2 text-[2rem] leading-tight font-semibold tracking-tight md:text-[2.8rem]">
                 {title}
@@ -202,6 +197,7 @@ export function ArticleLayout({
                   ))}
                 </div>
               )}
+              <ReadingModeControls />
             </div>
           </header>
           <AskThisArticle prompts={askPrompts} accent={accent} />

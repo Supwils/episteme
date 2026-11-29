@@ -217,7 +217,7 @@ export function CircularFlowDiagram() {
       <svg
         viewBox={`0 0 ${SVG_W} ${SVG_H}`}
         className="h-auto w-full select-none"
-        role="img"
+        role="group"
         aria-label="经济循环流动图"
       >
         <defs>
@@ -300,7 +300,8 @@ export function CircularFlowDiagram() {
               onClick={() => handleSectorClick(sector.id)}
               style={{ cursor: "pointer" }}
               role="button"
-              aria-label={`${sector.label} — 点击查看详情`}
+              aria-label={`${sector.label}详情`}
+              aria-expanded={isSelected}
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {

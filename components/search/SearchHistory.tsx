@@ -4,16 +4,18 @@ interface SearchHistoryProps {
   history: string[];
   activeIndex?: number;
   onHistoryClick: (term: string) => void;
-  onHistoryChange: () => void;
+  onHistoryChange: (source: HTMLButtonElement) => void;
   onActivate?: (index: number) => void;
 }
 
 /** Header lives outside the listbox: a listbox may only contain options and
  *  groups, and the clear control is a button. */
-export function SearchHistoryHeader({ onHistoryChange }: { onHistoryChange: () => void }) {
-  const handleClearHistory = () => {
+export function SearchHistoryHeader({
+  onHistoryChange,
+}: Pick<SearchHistoryProps, "onHistoryChange">) {
+  const handleClearHistory = (event: React.MouseEvent<HTMLButtonElement>) => {
     clearSearchHistory();
-    onHistoryChange();
+    onHistoryChange(event.currentTarget);
   };
   return (
     <div className="gs-group-header">
@@ -39,10 +41,10 @@ export function SearchHistory({
   onHistoryChange,
   onActivate,
 }: SearchHistoryProps) {
-  const handleHistoryRemove = (e: React.MouseEvent, term: string) => {
+  const handleHistoryRemove = (e: React.MouseEvent<HTMLButtonElement>, term: string) => {
     e.stopPropagation();
     removeFromSearchHistory(term);
-    onHistoryChange();
+    onHistoryChange(e.currentTarget);
   };
 
   return (

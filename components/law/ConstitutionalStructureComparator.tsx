@@ -154,14 +154,14 @@ export function ConstitutionalStructureComparator() {
         >
           宪法权力结构 · 交互
         </span>
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="比较维度">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="比较维度">
           {(Object.keys(DIMENSIONS) as DimensionId[]).map((id) => {
             const active = id === dimension;
             return (
               <button
                 key={id}
-                role="tab"
-                aria-selected={active}
+                type="button"
+                aria-pressed={active}
                 onClick={() => setDimension(id)}
                 className="rounded-full border px-3 py-1 font-mono text-[11px] tracking-[0.08em] transition-colors"
                 style={{

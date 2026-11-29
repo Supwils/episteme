@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { clsx } from "clsx";
 import type { KnowledgeLevel } from "@/lib/knowledge-levels";
+import { availableScientistArticleHref } from "@/lib/scientist-article-href";
 import type { GraphNode } from "../data/types";
 import type { SpatialDomainSummary } from "../lib/spatial-aggregation";
 import { DOMAIN_COLORS } from "../lib/constants";
@@ -154,35 +155,38 @@ export function SpatialClusterSummary({
 
             <div className="border-border-faint mt-2 border-t pt-1.5">
               {anchors.length > 0 ? (
-                anchors.map((node) => (
-                  <div
-                    key={node.id}
-                    className="border-border-faint grid min-h-8 grid-cols-[minmax(0,1fr)_2rem] items-center border-b last:border-b-0"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => onNodeFocus(node.id)}
-                      className="text-fg-primary/58 hover:text-fg-primary min-w-0 py-1.5 pr-2 text-left text-[10.5px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400"
+                anchors.map((node) => {
+                  const href = availableScientistArticleHref(node.url);
+                  return (
+                    <div
+                      key={node.id}
+                      className="border-border-faint grid min-h-8 grid-cols-[minmax(0,1fr)_2rem] items-center border-b last:border-b-0"
                     >
-                      <span className="block truncate">{node.label}</span>
-                      <span className="text-fg-disabled block text-[9px]">
-                        L{node.knowledgeLevel ?? 2}
-                      </span>
-                    </button>
-                    {node.url ? (
-                      <a
-                        href={node.url}
-                        className="text-fg-muted hover:text-fg-primary flex h-8 w-8 items-center justify-center hover:bg-[var(--hover-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400"
-                        aria-label={`阅读${node.label}`}
-                        title={`阅读${node.label}`}
+                      <button
+                        type="button"
+                        onClick={() => onNodeFocus(node.id)}
+                        className="text-fg-primary/58 hover:text-fg-primary min-w-0 py-1.5 pr-2 text-left text-[10.5px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400"
                       >
-                        <ArticleIcon />
-                      </a>
-                    ) : (
-                      <span aria-hidden="true" />
-                    )}
-                  </div>
-                ))
+                        <span className="block truncate">{node.label}</span>
+                        <span className="text-fg-disabled block text-[9px]">
+                          L{node.knowledgeLevel ?? 2}
+                        </span>
+                      </button>
+                      {href ? (
+                        <a
+                          href={href}
+                          className="text-fg-muted hover:text-fg-primary flex h-8 w-8 items-center justify-center hover:bg-[var(--hover-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400"
+                          aria-label={`阅读${node.label}`}
+                          title={`阅读${node.label}`}
+                        >
+                          <ArticleIcon />
+                        </a>
+                      ) : (
+                        <span aria-hidden="true" />
+                      )}
+                    </div>
+                  );
+                })
               ) : (
                 <p className="text-fg-muted py-2 text-[10px]">该阶段暂无可显示节点。</p>
               )}

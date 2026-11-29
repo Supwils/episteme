@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { OfflineArticle } from "@/components/article/OfflineArticle";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { getEventBySlug } from "@/subjects/history/lib/events";
 import { getEventRouteRecord } from "@/subjects/history/lib/event-route-data";
@@ -52,6 +53,7 @@ export default async function EventDetailPage({ params }: Props) {
 
   return (
     <>
+      <OfflineArticle url={`/human-history/events/${slug}`} />
       <style>{EVENT_DETAIL_STYLES}</style>
 
       <div className="ev-detail-page">

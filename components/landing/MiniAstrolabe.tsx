@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pigmentVar } from "@/lib/design/palette";
 import {
   CLUSTER_ARCS,
@@ -48,7 +49,11 @@ export function MiniAstrolabe({ domain, clusterLabel }: { domain: string; cluste
         <line x1={0} y1={0} x2={fmt(tip.x)} y2={fmt(tip.y)} className="mini-astrolabe__alidade" />
         <circle r={2.5} className="mini-astrolabe__pivot" />
       </svg>
-      <figcaption>{clusterLabel}</figcaption>
+      <figcaption>
+        <Link href={`/#cluster-${here.cluster}`} aria-label={`查看「${clusterLabel}」的全部学科`}>
+          {clusterLabel} <span aria-hidden="true">↗</span>
+        </Link>
+      </figcaption>
     </figure>
   );
 }

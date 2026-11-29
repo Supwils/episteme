@@ -394,6 +394,7 @@ function Slider({
   min,
   max,
   color,
+  unit = "N",
   onChange,
 }: {
   label: string;
@@ -401,6 +402,7 @@ function Slider({
   min: number;
   max: number;
   color: string;
+  unit?: "N" | "kg";
   onChange: (v: number) => void;
 }) {
   return (
@@ -423,7 +425,7 @@ function Slider({
         }}
       />
       <span className="w-16 text-right text-xs text-gray-400 tabular-nums">
-        {value.toFixed(1)} N
+        {value.toFixed(1)} {unit}
       </span>
     </div>
   );
@@ -456,21 +458,21 @@ export function ForceDiagram({ className }: { className?: string }) {
 
   const updateForceMagnitude = useCallback(
     (forceId: string, value: number) => {
+      const normalMagnitude =
+        forceId === "gravity" && scenario.inclineAngle !== undefined
+          ? value * Math.cos(degToRad(scenario.inclineAngle))
+          : null;
       setForces((prev) =>
         prev.map((f) => {
-          if (f.id !== forceId) return f;
-          const updated = { ...f, magnitude: value };
-          if (scenarioId === "incline" && f.id === "gravity") {
-            const rad = degToRad(30);
-            const fgParallel = value * Math.sin(rad);
-            const normalForce = value * Math.cos(rad);
-            return updated;
+          if (f.id === forceId) return { ...f, magnitude: value };
+          if (f.id === "normal" && normalMagnitude !== null) {
+            return { ...f, magnitude: normalMagnitude };
           }
-          return updated;
+          return f;
         })
       );
     },
-    [scenarioId]
+    [scenario.inclineAngle]
   );
 
   const netForce = computeNetForce(forces);
@@ -621,7 +623,15 @@ export function ForceDiagram({ className }: { className?: string }) {
             ) : null
           )}
           <div className="border-t border-gray-700 pt-2">
-            <Slider label="m" value={mass} min={1} max={50} color="#9ca3af" onChange={setMass} />
+            <Slider
+              label="m"
+              value={mass}
+              min={1}
+              max={50}
+              color="#9ca3af"
+              unit="kg"
+              onChange={setMass}
+            />
           </div>
         </div>
 

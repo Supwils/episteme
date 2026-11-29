@@ -105,6 +105,36 @@ export interface KnowledgeTargetSearchResult {
   candidateCount: number;
 }
 
+function isKnowledgeTargetSearchResult(value: unknown): value is KnowledgeTargetSearchResult {
+  if (!value || typeof value !== "object") return false;
+  const result = value as Partial<KnowledgeTargetSearchResult>;
+  return (
+    typeof result.id === "string" &&
+    result.id.length > 0 &&
+    typeof result.label === "string" &&
+    typeof result.domainLabel === "string" &&
+    typeof result.domainColor === "string" &&
+    typeof result.anchorLabel === "string" &&
+    typeof result.level === "number" &&
+    Number.isInteger(result.level) &&
+    result.level >= 1 &&
+    result.level <= 5 &&
+    (result.levelSource === "curated" || result.levelSource === "inferred") &&
+    typeof result.confidence === "string" &&
+    Object.hasOwn(KNOWLEDGE_BRANCH_CONFIDENCE_META, result.confidence) &&
+    Number.isInteger(result.distance) &&
+    Number.isInteger(result.candidateCount)
+  );
+}
+
+export function parseKnowledgeTargetSearchResults(
+  value: unknown
+): readonly KnowledgeTargetSearchResult[] | null {
+  if (!value || typeof value !== "object" || !("results" in value)) return null;
+  const results = value.results;
+  return Array.isArray(results) && results.every(isKnowledgeTargetSearchResult) ? results : null;
+}
+
 export interface KnowledgeTargetFilter {
   domainId?: LearningGoalStep["domainId"];
   level?: KnowledgeLevel;

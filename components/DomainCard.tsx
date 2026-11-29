@@ -45,7 +45,9 @@ export function DomainCard({ domain }: { domain: Domain }) {
           {seal ? <SpriteSeal domain={seal} size={26} color={pigment} /> : null}
           <h4 className="domain-card__title">{domain.title}</h4>
         </div>
-        <p className="domain-card__subtitle">{domain.titleEn}</p>
+        <p className="domain-card__subtitle" lang="en">
+          {domain.titleEn}
+        </p>
         <p className="domain-card__description">{domain.description}</p>
       </div>
       <div className="domain-card__footer">

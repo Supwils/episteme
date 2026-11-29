@@ -98,7 +98,13 @@ export default async function LifeScienceDialoguePage({
         url={`/life-science/dialogues/${slug}`}
         backLabel="← 返回生命科学对话"
         breadcrumb={
-          <Breadcrumb category="dialogues" domain="life-science" currentTitle={dialogue.title} />
+          <Breadcrumb
+            items={[
+              { label: "生命科学", href: "/life-science" },
+              { label: "对话", href: "/life-science/dialogues" },
+              { label: dialogue.title },
+            ]}
+          />
         }
         accent={ACCENT}
         eyebrow={dialogue.field}

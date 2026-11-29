@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildCorpus, type Corpus } from "./corpus";
 import { toSearchableText } from "./extract";
-import type { SearchDoc } from "./types";
+import { SEARCH_INDEX_VERSION, type SearchDoc } from "./types";
+import { isSearchDoc } from "./validate-artifact";
 
 export interface PhraseCorpus {
   corpus: Corpus;
@@ -14,19 +15,33 @@ const GENERATED = join(process.cwd(), "generated");
 /** Fast path: the artifact `pnpm gen-search-index` writes during `prebuild`.
  *  ~60ms for 10M characters, versus ~560ms to rebuild it from `content/`. */
 export function parsePhraseCorpusArtifact(text: string, metaJson: string): PhraseCorpus {
-  const meta = JSON.parse(metaJson) as { offsets?: unknown; docs?: unknown };
-  if (!Array.isArray(meta.offsets) || !Array.isArray(meta.docs)) {
+  const meta = JSON.parse(metaJson) as { v?: unknown; offsets?: unknown; docs?: unknown };
+  if (!meta || !Array.isArray(meta.offsets) || !Array.isArray(meta.docs)) {
     throw new Error("invalid corpus meta");
+  }
+  if (meta.v !== SEARCH_INDEX_VERSION) {
+    throw new Error(`invalid corpus meta version; expected ${SEARCH_INDEX_VERSION}`);
   }
   if (meta.offsets.length !== meta.docs.length) {
     throw new Error("corpus offsets/docs length mismatch");
   }
-  if (meta.offsets.some((offset) => typeof offset !== "number" || !Number.isFinite(offset))) {
+  if (!meta.docs.every(isSearchDoc)) {
+    throw new Error("invalid corpus document fields");
+  }
+
+  // buildCorpus separates each body with a newline and uses UTF-16 string offsets.
+  let nextOffset: number | null = 0;
+  for (const offset of meta.offsets) {
+    if (nextOffset === null || offset !== nextOffset) throw new Error("invalid corpus offsets");
+    const separator = text.indexOf("\n", nextOffset);
+    nextOffset = separator === -1 ? null : separator + 1;
+  }
+  if (meta.offsets.length === 0 ? text.length !== 0 : nextOffset !== null) {
     throw new Error("invalid corpus offsets");
   }
   return {
     corpus: { text, offsets: meta.offsets as number[] },
-    docs: meta.docs as SearchDoc[],
+    docs: meta.docs,
   };
 }
 

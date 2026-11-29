@@ -20,12 +20,45 @@ import {
   routeDomainForGraph,
   SUMMIT_NODE_LIFT,
 } from "@/lib/summit-place";
-import { summitCardFile } from "@/lib/summit-cards";
+import { parseSummitCards, summitCardFile } from "@/lib/summit-cards";
 import { summitRouteDomains } from "@/lib/summit-catalog";
+import { parseSummitLayout } from "@/lib/summit-layout";
 import { buildSummitModel, type SummitModel } from "@/lib/summit-model";
 import { SUMMIT_GRID, summitTerrainMesh } from "@/lib/summit-terrain";
 
 describe("summit placement", () => {
+  it("accepts the shipped layout and rejects unusable coordinates, terrain and beacons", () => {
+    const layout = JSON.parse(readFileSync("public/summit-layout.json", "utf8"));
+    expect(parseSummitLayout(layout)?.revision).toBe(layout.revision);
+    const invalid = [
+      { ...layout, nodes: [null, ...layout.nodes.slice(1)] },
+      { ...layout, height: layout.height.slice(1) },
+      { ...layout, beacons: [null] },
+      { ...layout, span: 0 },
+    ];
+    expect(invalid.map((payload) => parseSummitLayout(payload) === null)).toEqual([
+      true,
+      true,
+      true,
+      true,
+    ]);
+  });
+
+  it("accepts the shipped cards and rejects non-text links and relation indexes", () => {
+    const cards = JSON.parse(readFileSync("public/summit-cards.json", "utf8"));
+    expect(parseSummitCards(cards)?.revision).toBe(cards.revision);
+    const invalid = [
+      { ...cards, u: [{ pathname: "/article" }, ...cards.u.slice(1)] },
+      { ...cards, n: [7, ...cards.n.slice(1)] },
+      { ...cards, d: { 0: ["not a description"] } },
+    ];
+    expect(invalid.map((payload) => parseSummitCards(payload) === null)).toEqual([
+      true,
+      true,
+      true,
+    ]);
+  });
+
   it("points the homepage climb link at the summit", () => {
     const invite = readFileSync("components/portal/ClimbInvite.tsx", "utf8");
     expect(invite).toContain('href="/knowledge-summit"');

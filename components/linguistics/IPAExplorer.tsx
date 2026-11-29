@@ -93,7 +93,14 @@ function ArticulationMap({ sound }: { sound: IpaSound }) {
         </>
       ) : (
         <>
-          <circle cx={sound.x} cy={sound.y} r="7" fill={`${ACCENT}22`} stroke={ACCENT} />
+          <circle
+            cx={sound.x}
+            cy={sound.y}
+            r="7"
+            fill={ACCENT}
+            fillOpacity={0x22 / 255}
+            stroke={ACCENT}
+          />
           <circle cx={sound.x} cy={sound.y} r="2.2" fill={ACCENT} />
         </>
       )}
@@ -118,32 +125,47 @@ export function IPAExplorer() {
   const sounds = useMemo(() => getIpaSounds(kind), [kind]);
   const [symbol, setSymbol] = useState("p");
   const [playing, setPlaying] = useState(false);
+  const [cueError, setCueError] = useState(false);
   const contextRef = useRef<AudioContext | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cueAttemptRef = useRef(0);
   const sound = sounds.find((candidate) => candidate.symbol === symbol) ?? sounds[0]!;
 
   useEffect(() => {
     return () => {
+      cueAttemptRef.current += 1;
       if (timerRef.current) clearTimeout(timerRef.current);
-      void contextRef.current?.close();
+      void contextRef.current?.close().catch(() => undefined);
     };
   }, []);
 
   const changeKind = (nextKind: SoundKind) => {
+    const nextSymbol = getIpaSounds(nextKind)[0]!.symbol;
+    if (nextKind !== kind || nextSymbol !== sound.symbol) cueAttemptRef.current += 1;
     setKind(nextKind);
-    setSymbol(getIpaSounds(nextKind)[0]!.symbol);
+    setSymbol(nextSymbol);
     setPlaying(false);
   };
 
   const playCue = async () => {
+    const attempt = ++cueAttemptRef.current;
     if (timerRef.current) clearTimeout(timerRef.current);
-    if (!contextRef.current || contextRef.current.state === "closed") {
-      contextRef.current = new AudioContext();
+    setCueError(false);
+    try {
+      if (!contextRef.current || contextRef.current.state === "closed") {
+        contextRef.current = new AudioContext();
+      }
+      const context = contextRef.current;
+      await context.resume();
+      if (cueAttemptRef.current !== attempt) return;
+      createVoicingCue(context, sound.voicing);
+      setPlaying(true);
+      timerRef.current = setTimeout(() => setPlaying(false), 620);
+    } catch {
+      if (cueAttemptRef.current !== attempt) return;
+      setPlaying(false);
+      setCueError(true);
     }
-    await contextRef.current.resume();
-    createVoicingCue(contextRef.current, sound.voicing);
-    setPlaying(true);
-    timerRef.current = setTimeout(() => setPlaying(false), 620);
   };
 
   return (
@@ -166,7 +188,7 @@ export function IPAExplorer() {
         </div>
         <div
           className="flex w-fit border"
-          style={{ borderColor: `${ACCENT}66` }}
+          style={{ borderColor: `color-mix(in srgb, ${ACCENT} 40%, transparent)` }}
           role="group"
           aria-label="声音类型"
         >
@@ -183,7 +205,9 @@ export function IPAExplorer() {
                   color: selected
                     ? `color-mix(in oklab, ${ACCENT} 42%, var(--color-fg-primary))`
                     : "var(--color-fg-muted)",
-                  background: selected ? `${ACCENT}14` : "transparent",
+                  background: selected
+                    ? `color-mix(in srgb, ${ACCENT} 7.84%, transparent)`
+                    : "transparent",
                 }}
               >
                 {value === "consonant" ? "辅音" : "元音"}
@@ -210,14 +234,19 @@ export function IPAExplorer() {
                     type="button"
                     aria-pressed={selected}
                     aria-label={`${candidate.symbol}，${candidate.name}`}
-                    onClick={() => setSymbol(candidate.symbol)}
+                    onClick={() => {
+                      if (!selected) cueAttemptRef.current += 1;
+                      setSymbol(candidate.symbol);
+                    }}
                     className="border-border-subtle flex min-h-14 w-full items-center justify-center border text-2xl transition-colors motion-reduce:transition-none"
                     style={{
                       borderColor: selected ? ACCENT : undefined,
                       color: selected
                         ? `color-mix(in oklab, ${ACCENT} 42%, var(--color-fg-primary))`
                         : "var(--color-fg-secondary)",
-                      background: selected ? `${ACCENT}12` : "transparent",
+                      background: selected
+                        ? `color-mix(in srgb, ${ACCENT} 7.06%, transparent)`
+                        : "transparent",
                     }}
                   >
                     {candidate.symbol}
@@ -296,6 +325,11 @@ export function IPAExplorer() {
             >
               {playing ? "正在播放机制示意" : "播放声带状态示意"}
             </button>
+            {cueError && (
+              <p className="text-fg-secondary mt-3 text-xs leading-5">
+                暂时无法播放机制示意。可以重试，或参考发音动作与身体练习。
+              </p>
+            )}
             <p className="text-fg-disabled mt-3 text-xs leading-5">
               这段合成声只对比周期振动与湍流噪声，不是 {sound.symbol}{" "}
               的标准发音录音。音频关闭时，发音动作与练习提示提供等价结构信息。

@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { clsx } from "clsx";
 import type { KnowledgeLevel } from "@/lib/knowledge-levels";
 import type { GraphLayoutMode } from "../lib/cognitive-layout";
@@ -21,15 +22,15 @@ type ViewportProps = {
     | "canvasRef"
     | "containerRef"
     | "cursorPos"
+    | "filteredEdges"
     | "filteredNodes"
-    | "focusedNodeIndex"
     | "hoveredNodeConnectedCount"
     | "hoveredNodeId"
     | "isLoading"
     | "minimapNodes"
+    | "nodeDomainMap"
     | "nodeMap"
     | "selectedNodeId"
-    | "setFocusedNodeIndex"
     | "setShowMinimap"
     | "showMinimap"
     | "tooltipNode"
@@ -39,7 +40,8 @@ type ViewportProps = {
   >;
   interactions: Pick<
     ReturnType<typeof useGraphInteractions>,
-    | "focusNodeByIndex"
+    | "handleCanvasBlur"
+    | "handleCanvasFocus"
     | "handleCanvasKeyDown"
     | "handleFitToScreen"
     | "handleMinimapNavigate"
@@ -51,8 +53,7 @@ type ViewportProps = {
   knowledgeLevel: KnowledgeLevel | null;
   isMobile: boolean;
   reducedMotion: boolean;
-  visibleNodes: GraphScene["visibleNodes"];
-  visibleEdges: GraphScene["visibleEdges"];
+  crossDomainOnly: boolean;
   spatialProjection: GraphScene["spatialProjection"];
   spatialSummary: GraphScene["spatialSummary"];
   spatialMinimap: {
@@ -72,8 +73,7 @@ export function GraphCanvasViewport({
   knowledgeLevel,
   isMobile,
   reducedMotion,
-  visibleNodes,
-  visibleEdges,
+  crossDomainOnly,
   spatialProjection,
   spatialSummary,
   spatialMinimap,
@@ -82,6 +82,17 @@ export function GraphCanvasViewport({
   setSpatialRotation,
   handleSpatialLevelChange,
 }: ViewportProps) {
+  const { filteredNodes, filteredEdges, nodeDomainMap } = state;
+  const edgeCount = useMemo(
+    () =>
+      crossDomainOnly
+        ? filteredEdges.filter(
+            ({ source, target }) => nodeDomainMap.get(source) !== nodeDomainMap.get(target)
+          ).length
+        : filteredEdges.length,
+    [crossDomainOnly, filteredEdges, nodeDomainMap]
+  );
+
   return (
     <div
       ref={state.containerRef}
@@ -120,16 +131,10 @@ export function GraphCanvasViewport({
         style={{ touchAction: "none" }}
         tabIndex={0}
         role="img"
-        aria-label={`知识图谱，包含 ${visibleNodes.length} 个节点和 ${visibleEdges.length} 条边。使用方向键浏览节点，回车键查看详情，斜杠键搜索。`}
+        aria-label={`知识图谱，当前筛选包含 ${filteredNodes.length} 个节点和 ${edgeCount} 条边。使用方向键浏览节点，回车键查看详情，斜杠键搜索。`}
         onKeyDown={interactions.handleCanvasKeyDown}
-        onFocus={() => {
-          if (state.focusedNodeIndex < 0 && state.filteredNodes.length > 0) {
-            interactions.focusNodeByIndex(0);
-          }
-        }}
-        onBlur={() => {
-          state.setFocusedNodeIndex(-1);
-        }}
+        onFocus={interactions.handleCanvasFocus}
+        onBlur={interactions.handleCanvasBlur}
       />
 
       {state.isLoading && (

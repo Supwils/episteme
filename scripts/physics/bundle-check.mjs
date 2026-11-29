@@ -2,12 +2,9 @@
 /**
  * Bundle size checker.
  *
- * Runs `next build`, then inspects `.next/static/chunks/` to measure
- * gzipped JS and CSS sizes. Exits 1 if any threshold from
- * `docs/工程原则.md` is exceeded.
- *
- * Usage:  node scripts/bundle-check.mjs
- *         pnpm bundle-check
+ * Audits JS and CSS against the budgets in `docs/工程原则.md`.
+ * `pnpm bundle-check` starts a Next production build.
+ * `pnpm bundle-check -- --skip-build` requires an existing production build.
  */
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -19,6 +16,7 @@ import {
   analyzeRouteAssets,
   findTailwindEntrypoints,
   analyzeCssDelivery,
+  graphSnapshotPairError,
   isGenericArticleRoute,
 } from "../performance/bundle-budget.mjs";
 
@@ -31,13 +29,20 @@ const NEXT_DIR = join(ROOT, process.env.NEXT_DIST_DIR || ".next");
 const CHUNKS_DIR = join(NEXT_DIR, "static", "chunks");
 const HOMEPAGE_HTML = join(NEXT_DIR, "server", "app", "index.html");
 const HOMEPAGE_RSC = join(NEXT_DIR, "server", "app", "index.rsc");
-const GRAPH_DATA_BODY = join(NEXT_DIR, "server", "app", "knowledge-graph", "graph-data-v4.body");
+const GRAPH_WIRE_VERSION = 4;
+const GRAPH_DATA_BODY = join(
+  NEXT_DIR,
+  "server",
+  "app",
+  "knowledge-graph",
+  `graph-data-v${GRAPH_WIRE_VERSION}.body`
+);
 const GRAPH_DESCRIPTIONS_BODY = join(
   NEXT_DIR,
   "server",
   "app",
   "knowledge-graph",
-  "graph-descriptions-v4.body"
+  `graph-descriptions-v${GRAPH_WIRE_VERSION}.body`
 );
 
 // ---------------------------------------------------------------------------
@@ -157,17 +162,16 @@ function findJsEntriesContaining(markers) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. Run next build (skipped when --skip-build is passed and .next exists,
-//    typically because CI just ran the standalone build step)
+// 1. Build explicitly or require an existing production build with --skip-build.
 // ---------------------------------------------------------------------------
-const buildManifestPath = join(NEXT_DIR, "build-manifest.json");
-const reusableProductionBuild = (() => {
+function hasReusableProductionBuild() {
+  const buildManifestPath = join(NEXT_DIR, "build-manifest.json");
   if (!statSync(join(NEXT_DIR, "BUILD_ID"), { throwIfNoEntry: false })) return false;
   if (!statSync(buildManifestPath, { throwIfNoEntry: false })) return false;
   const manifest = JSON.parse(readFileSync(buildManifestPath, "utf-8"));
   return !(manifest.lowPriorityFiles ?? []).some((file) => file.includes("/development/"));
-})();
-const skipBuild = process.argv.includes("--skip-build") && reusableProductionBuild;
+}
+const skipBuild = process.argv.includes("--skip-build");
 
 console.log("");
 console.log("=".repeat(70));
@@ -176,7 +180,11 @@ console.log("=".repeat(70));
 console.log("");
 
 if (skipBuild) {
-  console.log("  --skip-build set and .next/ is present → reusing existing build.");
+  if (!hasReusableProductionBuild()) {
+    console.error(`  ✗ --skip-build requires a reusable production build in ${NEXT_DIR}.`);
+    process.exit(1);
+  }
+  console.log(`  Reusing existing production build in ${NEXT_DIR}.`);
   console.log("");
 } else {
   console.log("  Running `next build` …");
@@ -262,12 +270,15 @@ function sharedInitialJsGzip() {
   const manifestPath = join(NEXT_DIR, "build-manifest.json");
   if (!statSync(manifestPath, { throwIfNoEntry: false })) return null;
   const manifest = JSON.parse(readFileSync(manifestPath, "utf-8"));
-  const sharedKeys = [...(manifest.rootMainFiles ?? []), ...(manifest.polyfillFiles ?? [])];
   let total = 0;
-  for (const rel of sharedKeys) {
-    const full = join(NEXT_DIR, rel);
-    if (!statSync(full, { throwIfNoEntry: false })) continue;
-    total += gzipSize(full);
+  for (const key of ["rootMainFiles", "polyfillFiles"]) {
+    for (const asset of manifest[key] ?? []) {
+      const path = join(NEXT_DIR, asset);
+      if (!statSync(path, { throwIfNoEntry: false })?.isFile()) {
+        throw new Error(`${manifestPath}: ${key} references a missing or non-file asset: ${asset}`);
+      }
+      total += gzipSize(path);
+    }
   }
   return total;
 }
@@ -296,16 +307,19 @@ const summitLayoutBrotli = summitLayoutRaw === null ? null : brotliFile(SUMMIT_L
 const SUMMIT_CARDS = join(ROOT, "public", "summit-cards.json");
 const summitCardsRaw = statSync(SUMMIT_CARDS, { throwIfNoEntry: false })?.size ?? null;
 const summitCardsBrotli = summitCardsRaw === null ? null : brotliFile(SUMMIT_CARDS);
-const graphDescriptionsRaw =
-  statSync(GRAPH_DESCRIPTIONS_BODY, { throwIfNoEntry: false })?.size ?? null;
+const graphDescriptionsBody = statSync(GRAPH_DESCRIPTIONS_BODY, { throwIfNoEntry: false })?.isFile()
+  ? readFileSync(GRAPH_DESCRIPTIONS_BODY)
+  : null;
 const graphDescriptionsBrotli =
-  graphDescriptionsRaw === null ? null : brotliFile(GRAPH_DESCRIPTIONS_BODY);
-const graphDataFileRaw = statSync(GRAPH_DATA_BODY, { throwIfNoEntry: false })?.size ?? null;
+  graphDescriptionsBody === null ? null : brotliCompressSync(graphDescriptionsBody).length;
+const graphDataBody = statSync(GRAPH_DATA_BODY, { throwIfNoEntry: false })?.isFile()
+  ? readFileSync(GRAPH_DATA_BODY)
+  : null;
 const graphDataRaw =
-  graphDataFileRaw === null || graphDescriptionsRaw === null
+  graphDataBody === null || graphDescriptionsBody === null
     ? null
-    : graphDataFileRaw + graphDescriptionsRaw;
-const graphDataBrotli = graphDataFileRaw === null ? null : brotliFile(GRAPH_DATA_BODY);
+    : graphDataBody.length + graphDescriptionsBody.length;
+const graphDataBrotli = graphDataBody === null ? null : brotliCompressSync(graphDataBody).length;
 
 // ---------------------------------------------------------------------------
 // 3. Report
@@ -518,6 +532,9 @@ if (graphDataRaw === null || graphDataBrotli === null) {
     violations.push(
       `Knowledge graph data (${fmt(graphDataRaw)} raw) exceeds budget (${fmt(BUDGET.graphDataRaw)})`
     );
+  } else {
+    const error = graphSnapshotPairError(graphDataBody, graphDescriptionsBody, GRAPH_WIRE_VERSION);
+    if (error) violations.push(error);
   }
   if (graphDataBrotli > BUDGET.graphDataBrotli) {
     violations.push(

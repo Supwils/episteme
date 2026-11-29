@@ -143,6 +143,38 @@ test("keeps generated reading fragments attached to exactly one target", async (
   }
 });
 
+test("jumps in the physics reading container and updates progress", async ({ page, isMobile }) => {
+  const response = await page.goto(
+    "/universe-physics/knowledge-base/经典物理--lagrangian-hamiltonian-mechanics"
+  );
+  expect(response?.status()).toBe(200);
+  const scrollContainer = page.locator("[data-reading-scroll-container]");
+  const progress = scrollContainer.locator("[data-reading-progress]");
+  const toc = isMobile
+    ? page.getByRole("dialog", { name: "目录" })
+    : page.getByRole("navigation", { name: "目录" });
+  if (isMobile) {
+    await page.getByRole("button", { name: "目录", exact: true }).click();
+    await expect(toc).toBeVisible();
+    await expect(scrollContainer).toHaveCSS("overflow-y", "hidden");
+  }
+  const section = toc.getByRole("link").nth(4);
+  const fragment = (await section.getAttribute("href")) ?? "";
+  expect(fragment).toMatch(/^#.+/);
+  const heading = page.locator(`[id=${JSON.stringify(fragment.slice(1))}]`);
+  await section.click();
+  if (isMobile) await expect(toc).toBeHidden();
+  await expect(heading).toBeFocused();
+  await expect(heading).toBeInViewport();
+  await expect(scrollContainer).toHaveCSS("overflow-y", "auto");
+  await expect
+    .poll(() => scrollContainer.evaluate((element) => element.scrollTop))
+    .toBeGreaterThan(0);
+  await expect
+    .poll(() => progress.evaluate((element) => element.style.transform))
+    .not.toBe("scaleX(0)");
+});
+
 test.describe("article without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("keeps image attribution and the following prose in the server document", async ({

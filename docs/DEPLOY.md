@@ -10,9 +10,11 @@
 
 ## 本地验证
 
+代理先核对[本地验证授权](../CLAUDE.md#本地验证授权优先于下文所有接手与交付清单)。本节的完整验证和 Husky 的推送前钩子都包含重型检查。
+
 首次接手用 `pnpm bootstrap` 安装锁定依赖并生成索引。工作区已有未提交改动时运行 `pnpm ci:local`。它比较 `gen-all` 前后所有受 Git 跟踪及未忽略的新文件，检查路径、文件字节、可执行位和符号链接目标。检测到变化时会列出路径，生成结果留在工作树，核对后可以重跑。
 
-准备推送 `main` 时，在已提交的工作区运行 `pnpm predeploy`。它要求生成后工作区干净。两个入口随后都运行 `pnpm prepush`、生产构建及 `scripts/verify-production-build.sh`。构建钩子会再次检查这次生成的索引，发现变化就停在 Next 编译前。若本地开发服务正在运行，可用 `NEXT_DIST_DIR=.next-prod` 指定独立的生产构建目录。
+准备推送 `main` 时，在已提交的工作区运行 `pnpm predeploy`，生成前后都须干净。两个入口随后都运行 `pnpm prepush`、生产构建及 `scripts/verify-production-build.sh`。构建钩子会再次检查这次生成的索引，发现变化就停在 Next 编译前。若本地开发服务正在运行，可用 `NEXT_DIST_DIR=.next-prod` 指定独立的生产构建目录。
 
 ## CI 各阶段
 
@@ -28,7 +30,7 @@ Quality 与 Build 并行，Deploy 依赖二者通过。夜间工作流在生产�
 
 - **Vercel 项目**：Framework Next.js，Root Directory 为仓库根目录，Build `pnpm build`，Install `pnpm install`（写在 `vercel.json`）。
 - **凭证**：仓库 secret `VERCEL_TOKEN`。`VERCEL_ORG_ID` / `VERCEL_PROJECT_ID` 写在 workflow env 里——它们是资源标识，不是凭证。
-- **环境变量**：运行时不依赖额外环境变量；SEO/OG 用 `NEXT_PUBLIC_SITE_URL` 指向生产域名（未设置时有默认值）。
+- **生产域名**。默认用 `PRODUCTION_SITE_URL`。启用自定义域名时，在 Vercel Production 设置 `NEXT_PUBLIC_SITE_URL`，并在 GitHub 仓库变量 `EPISTEME_PRODUCTION_CANONICAL_ORIGIN` 独立登记同一个 HTTPS 域名。Deploy 冒烟会以 GitHub 端的域名校验规范地址、robots 和站点地图。
 - **排除项**：`.vercelignore` 排除 `reference/`、`docs/`、`e2e/`。
 
 ## 常见故障与定位

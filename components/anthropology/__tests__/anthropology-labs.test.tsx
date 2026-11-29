@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
 import React from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
+import ChronologyScalePage from "@/app/anthropology/chronology-scale/page";
 import { KinshipDiagram } from "../KinshipDiagram";
 import { MaterialCultureMap } from "../MaterialCultureMap";
-import { ChronologyScale } from "../ChronologyScale";
 import { ReciprocityLab } from "../ReciprocityLab";
 
 afterEach(cleanup);
@@ -33,13 +34,26 @@ describe("anthropology labs", () => {
     expect(screen.getByText(/贝宁铜饰板/)).toBeDefined();
   });
 
-  it("switches chronology from relative to absolute", () => {
-    render(<ChronologyScale />);
+  it("explains superposition and keeps the selected layer when switching to absolute dating", () => {
+    const markup = renderToStaticMarkup(<ChronologyScalePage />);
+    expect(markup.includes("上层覆盖下层，先沉积的在下")).toBe(true);
+
+    render(<ChronologyScalePage />);
+    const layers = within(screen.getByRole("group", { name: "史前年代标尺" }));
+    const upper = layers.getByRole("button", { name: "上层" });
+    const middle = layers.getByRole("button", { name: "中层" });
+    const lower = layers.getByRole("button", { name: "下层" });
+    expect(middle.getAttribute("aria-pressed")).toBe("true");
+    expect(upper.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(lower);
+
     fireEvent.click(screen.getByRole("button", { name: "绝对测年" }));
     expect(screen.getByRole("button", { name: "绝对测年" }).getAttribute("aria-pressed")).toBe(
       "true"
     );
+    expect(lower.getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByText(/碳十四/)).toBeDefined();
+    expect(screen.getByText(/更老的样品仍可能被后期坑打破/)).toBeDefined();
   });
 
   it("selects balanced reciprocity", () => {

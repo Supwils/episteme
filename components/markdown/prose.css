@@ -544,6 +544,13 @@
   }
 }
 
+/* A 50rem spacious column needs a wider viewport for the same left gutter. */
+@media (width < 98rem) {
+  html[data-reading-mode="spacious"] .article-reading-surface .md-sidenote {
+    display: none;
+  }
+}
+
 .md-sidenote__id {
   margin-right: 0.25rem;
   font-family: var(--font-mono);

@@ -6,8 +6,7 @@ import type { LandingSection } from "@/components/landing/SectionIndex";
 import { buildDomainOrbit } from "@/lib/domain-orbit";
 import { createFrontier } from "@/lib/frontier";
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
-import { getDomainConfig, PRACTICE_SECTION, type DomainConfig } from "@/lib/new-domains";
-import { domainCollectionCount } from "@/lib/site-stats";
+import { getDomainConfig, type DomainConfig } from "@/lib/new-domains";
 
 const RECENT_ITEMS = 4;
 
@@ -50,13 +49,10 @@ export function DomainHome({ domain }: { domain: string }) {
   }
 
   const frontierArticles = createFrontier(domain).getAllArticles();
-  const articleCount = sections.reduce(
-    (sum, section) => sum + (section.count ?? 0),
-    domainCollectionCount(domain, PRACTICE_SECTION.label)
-  );
+  const articleCount = sections.reduce((sum, section) => sum + (section.count ?? 0), 0);
   const stats = [
     `${articleCount} 个条目`,
-    `${config.sections.length + 1} 个板块`,
+    `${config.sections.length} 个板块`,
     frontierArticles.length > 0 ? `${frontierArticles.length} 篇前沿` : "",
   ].filter(Boolean);
   const orbit = buildDomainOrbit(domain);
@@ -77,13 +73,7 @@ export function DomainHome({ domain }: { domain: string }) {
           <p className="landing-block__note">
             五圈是五个层级，由内向外从直觉到前沿；亮起的一串是学习主线。点任意一颗星打开那篇文章。
           </p>
-          <div className="landing-orbit__stage">
-            <DomainOrbit
-              payload={orbit}
-              accent={config.accent}
-              className="absolute inset-0 h-full w-full"
-            />
-          </div>
+          <DomainOrbit payload={orbit} accent={config.accent} />
         </section>
       ) : null}
     </DomainLanding>

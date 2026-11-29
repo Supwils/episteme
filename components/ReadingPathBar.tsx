@@ -29,22 +29,21 @@ export function ReadingPathBar() {
   const onPathIndex =
     path && path.steps.length > 0 ? path.steps.findIndex((step) => step.href === articleHref) : -1;
   if (path && onPathIndex >= 0) {
-    return <ActiveReadingPathBar path={path} pathname={pathname} step={onPathIndex + 1} />;
+    return <ActiveReadingPathBar path={path} step={onPathIndex + 1} />;
   }
   const chapters = readingPathChaptersFor(pathname);
   if (chapters.length === 0) return null;
   return <ReadingPathInvite chapters={chapters} pathname={pathname} />;
 }
 
-function ActiveReadingPathBar({
-  path,
-  pathname,
-  step,
-}: {
-  path: ReadingPath;
-  pathname: string;
-  step: number;
-}) {
+function exitReadingPath() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("path");
+  url.searchParams.delete("step");
+  window.history.pushState(null, "", url);
+}
+
+function ActiveReadingPathBar({ path, step }: { path: ReadingPath; step: number }) {
   const total = path.steps.length;
   if (total === 0) return null;
   const idx = step - 1;
@@ -59,8 +58,9 @@ function ActiveReadingPathBar({
         className="flex items-stretch gap-1 rounded-2xl border border-[var(--nav-border)] bg-[var(--nav-bg)] p-1.5 backdrop-blur-md"
         style={{ boxShadow: "var(--card-shadow)" }}
       >
-        <Link
-          href={pathname}
+        <button
+          type="button"
+          onClick={exitReadingPath}
           aria-label="退出阅读路线"
           className="flex w-11 shrink-0 items-center justify-center rounded-xl text-[var(--muted)] transition-colors hover:bg-[var(--hover-bg)] hover:text-[var(--foreground)]"
         >
@@ -75,7 +75,7 @@ function ActiveReadingPathBar({
           >
             <path d="M3 3l8 8M11 3l-8 8" />
           </svg>
-        </Link>
+        </button>
         {prev ? (
           <Link
             href={stepLink(prev, step - 1)}
@@ -101,14 +101,17 @@ function ActiveReadingPathBar({
           <div className="hidden flex-1 sm:block" />
         )}
         <Link
-          href={`/read/${path.slug}`}
+          href={`/read/${path.slug}#chapter-${step}`}
           className="flex shrink-0 flex-col items-center justify-center gap-1 px-3 py-1 text-center"
-          aria-label={`${path.title} 目录`}
+          aria-label={`${path.title} 目录，第 ${step} 章，共 ${total} 章`}
         >
           <span className="max-w-[10rem] truncate text-[12px] font-medium text-[var(--foreground)]">
             {path.title}
           </span>
-          <span className="flex items-center gap-1.5 text-[11px] text-[var(--muted)] tabular-nums">
+          <span
+            aria-hidden="true"
+            className="flex items-center gap-1.5 text-[11px] text-[var(--muted)] tabular-nums"
+          >
             <span>{step}</span>
             <span className="h-1 w-16 overflow-hidden rounded-full bg-[var(--hover-bg)]">
               <span
@@ -139,14 +142,12 @@ function ActiveReadingPathBar({
           </Link>
         ) : (
           <Link
-            href={`/read/${path.slug}`}
+            href={`/read/${path.slug}#continue-reading`}
             className="flex flex-1 items-center justify-end gap-2 rounded-xl px-3 py-2 text-right transition-colors hover:bg-[var(--hover-bg)]"
           >
             <span className="flex min-w-0 flex-col items-end">
-              <span className="text-[11px] tracking-wide text-[var(--muted)]">本路线读完</span>
-              <span className="text-[13px] font-medium" style={{ color: path.accent }}>
-                回到目录
-              </span>
+              <span className="text-[11px] tracking-wide text-[var(--muted)]">最后一章</span>
+              <span className="text-brass-ink text-[13px] font-medium">接着读</span>
             </span>
           </Link>
         )}

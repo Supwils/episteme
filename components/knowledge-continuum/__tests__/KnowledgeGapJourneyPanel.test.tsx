@@ -1,10 +1,23 @@
 // @vitest-environment happy-dom
 import React from "react";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { COGNITIVE_NODES } from "@/lib/cognitive-nodes";
 import type { GraphNode } from "@/lib/graph-engine";
+import { MAX_KNOWLEDGE_GAP_JOURNEYS } from "@/lib/knowledge-gap-journey-archive";
 import { buildKnowledgeGapPlan } from "@/lib/knowledge-gap-plan";
-import { KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY } from "@/lib/knowledge-gap-journey-store";
+import { buildCatalogKnowledgeGapPlan } from "@/lib/knowledge-gap-plan-catalog";
+import {
+  createKnowledgeGapJourney,
+  updateKnowledgeGapCheckpoint,
+  type KnowledgeGapJourney,
+} from "@/lib/knowledge-gap-journey";
+import {
+  KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY,
+  importKnowledgeGapJourneyArchive,
+  resetKnowledgeGapJourneys,
+  saveKnowledgeGapJourney,
+} from "@/lib/knowledge-gap-journey-store";
 import { KnowledgeGapJourneyPanel } from "../KnowledgeGapJourneyPanel";
 
 function node(id: string, level: 1 | 2 | 3, prerequisiteIds: string[] = []): GraphNode {
@@ -38,13 +51,125 @@ const nextPlan = buildKnowledgeGapPlan(
   [],
   45
 );
+const securityPlan = buildCatalogKnowledgeGapPlan(
+  "political-science:security-dilemma-war-peace",
+  [],
+  45
+);
+
+function storedJourneys(): Record<string, KnowledgeGapJourney> {
+  const raw = window.localStorage.getItem(KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY);
+  return (JSON.parse(raw ?? "null") as { journeys: Record<string, KnowledgeGapJourney> }).journeys;
+}
 
 afterEach(() => {
   cleanup();
+  resetKnowledgeGapJourneys();
   window.localStorage.clear();
 });
 
 describe("KnowledgeGapJourneyPanel", () => {
+  it("preserves the archive order when leaving a blank note unchanged", () => {
+    const otherPlans = COGNITIVE_NODES.filter(
+      (node) => node.knowledgeLevel && node.id !== securityPlan.target.id
+    )
+      .slice(0, MAX_KNOWLEDGE_GAP_JOURNEYS)
+      .map((node) => buildCatalogKnowledgeGapPlan(node.id, [], 45));
+    const archive = [securityPlan, ...otherPlans.slice(0, -1)].map((plan, index) =>
+      createKnowledgeGapJourney(plan, `2026-01-${String(index + 1).padStart(2, "0")}T00:00:00.000Z`)
+    );
+    importKnowledgeGapJourneyArchive({ journeys: archive }, "keep-existing");
+    render(
+      <KnowledgeGapJourneyPanel
+        plan={securityPlan}
+        masteredIds={new Set()}
+        onConfirmMastered={vi.fn()}
+      />
+    );
+
+    const note = screen.getAllByRole("textbox")[0]!;
+    fireEvent.focus(note);
+    fireEvent.blur(note);
+    expect(storedJourneys()[securityPlan.target.id]).toEqual(archive[0]);
+
+    const newPlan = otherPlans.at(-1)!;
+    act(() => saveKnowledgeGapJourney(newPlan));
+    const retained = storedJourneys();
+    expect(Object.keys(retained)).toHaveLength(MAX_KNOWLEDGE_GAP_JOURNEYS);
+    expect(retained[newPlan.target.id]).toBeDefined();
+    expect(retained[otherPlans[0]!.target.id]).toBeDefined();
+    expect(retained[securityPlan.target.id]).toBeUndefined();
+  });
+
+  it("saves edits and removal while leaving a non-empty unchanged note alone", () => {
+    const instant = "2026-01-01T00:00:00.000Z";
+    const stepId = securityPlan.steps[0]!.id;
+    const archived = updateKnowledgeGapCheckpoint(
+      createKnowledgeGapJourney(securityPlan, instant),
+      stepId,
+      { note: "已检查原始材料" },
+      instant
+    );
+    importKnowledgeGapJourneyArchive({ journeys: [archived] }, "keep-existing");
+    render(
+      <KnowledgeGapJourneyPanel
+        plan={securityPlan}
+        masteredIds={new Set()}
+        onConfirmMastered={vi.fn()}
+      />
+    );
+
+    const note = screen.getAllByRole("textbox")[0]!;
+    fireEvent.focus(note);
+    fireEvent.blur(note);
+    expect(storedJourneys()[securityPlan.target.id]).toEqual(archived);
+
+    fireEvent.change(note, { target: { value: "已补充第二手资料" } });
+    fireEvent.blur(note);
+    expect(storedJourneys()[securityPlan.target.id]?.checkpoints[stepId]?.note).toBe(
+      "已补充第二手资料"
+    );
+
+    fireEvent.change(note, { target: { value: "" } });
+    fireEvent.blur(note);
+    expect(storedJourneys()[securityPlan.target.id]?.checkpoints[stepId]?.note).toBe("");
+  });
+
+  it("keeps a note being typed when another tab updates the saved evidence", () => {
+    const saved = createKnowledgeGapJourney(securityPlan);
+    const stepId = saved.steps[0]!.id;
+    importKnowledgeGapJourneyArchive({ journeys: [saved] }, "keep-existing");
+    render(
+      <KnowledgeGapJourneyPanel
+        plan={securityPlan}
+        masteredIds={new Set()}
+        onConfirmMastered={vi.fn()}
+      />
+    );
+
+    const field = screen.getAllByRole<HTMLTextAreaElement>("textbox")[0]!;
+    fireEvent.focus(field);
+    fireEvent.change(field, { target: { value: "当前页正在填写的笔记" } });
+    const remote = updateKnowledgeGapCheckpoint(saved, stepId, {
+      note: "另一页笔记",
+      reading: true,
+    });
+    act(() => {
+      window.localStorage.setItem(
+        KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY,
+        JSON.stringify({ version: 1, journeys: { [saved.target.id]: remote } })
+      );
+      window.dispatchEvent(new StorageEvent("storage", { key: KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY }));
+    });
+
+    expect(field.value).toBe("当前页正在填写的笔记");
+    fireEvent.blur(field);
+    expect(storedJourneys()[saved.target.id]?.checkpoints[stepId]).toMatchObject({
+      note: "当前页正在填写的笔记",
+      reading: true,
+    });
+  });
+
   it("separates evidence from mastery and requires an explicit route migration", async () => {
     const onConfirmMastered = vi.fn();
     const { rerender } = render(

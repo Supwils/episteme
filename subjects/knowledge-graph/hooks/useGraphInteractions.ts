@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { GraphNode, GraphEdge } from "../data/types";
 import type { GraphRenderer } from "@/lib/graph-engine";
 import { animateFocus } from "@/lib/graph-engine";
@@ -19,14 +19,12 @@ type InteractionDeps = {
   rendererRef: React.MutableRefObject<GraphRenderer | null>;
   positionsRef: React.MutableRefObject<Map<string, { x: number; y: number }>>;
   cancelAnimRef: React.MutableRefObject<(() => void) | null>;
-  searchInputRef: React.RefObject<HTMLInputElement | null>;
-  setHoveredNodeId: (v: string | null) => void;
+  setHoveredNodeId: React.Dispatch<React.SetStateAction<string | null>>;
   setSelectedNodeId: (v: string | null) => void;
   setSearchQuery: (v: string) => void;
   setZoom: (v: number) => void;
   setOffsetX: (v: number) => void;
   setOffsetY: (v: number) => void;
-  setFocusedNodeIndex: (v: number) => void;
   setCursorPos: (v: { x: number; y: number }) => void;
   setShowMinimap: (v: boolean | ((prev: boolean) => boolean)) => void;
   nodeDomainMap: Map<string, string>;
@@ -45,7 +43,6 @@ export function useGraphInteractions(
   zoom: number,
   offsetX: number,
   offsetY: number,
-  focusedNodeIndex: number,
   selectedNodeId: string | null,
   focusPrerequisitePath: boolean,
   deps: InteractionDeps
@@ -56,14 +53,12 @@ export function useGraphInteractions(
     rendererRef,
     positionsRef,
     cancelAnimRef,
-    searchInputRef,
     setHoveredNodeId,
     setSelectedNodeId,
     setSearchQuery,
     setZoom,
     setOffsetX,
     setOffsetY,
-    setFocusedNodeIndex,
     setCursorPos,
     nodeDomainMap,
     filteredNodes,
@@ -73,6 +68,19 @@ export function useGraphInteractions(
     nodeImportance,
     fitScaleMultiplier = 1,
   } = deps;
+
+  const [focusedNodeId, setFocusedNodeId] = useState<string | null>(null);
+  const nodeIndexById = useMemo(
+    () => new Map(filteredNodes.map((node, index) => [node.id, index])),
+    [filteredNodes]
+  );
+  const focusedNodeIndex = focusedNodeId ? (nodeIndexById.get(focusedNodeId) ?? -1) : -1;
+
+  useEffect(() => {
+    if (!focusedNodeId || focusedNodeIndex >= 0) return;
+    setFocusedNodeId(null);
+    setHoveredNodeId((nodeId) => (nodeId === focusedNodeId ? null : nodeId));
+  }, [focusedNodeId, focusedNodeIndex, setHoveredNodeId]);
 
   const getFocusTarget = useCallback(
     (nodeId: string) => {
@@ -330,13 +338,11 @@ export function useGraphInteractions(
 
   const focusNodeByIndex = useCallback(
     (index: number) => {
-      const visibleNodes = filteredNodes;
-      if (visibleNodes.length === 0) return;
+      if (filteredNodes.length === 0) return;
       const clampedIndex =
-        ((index % visibleNodes.length) + visibleNodes.length) % visibleNodes.length;
-      setFocusedNodeIndex(clampedIndex);
-      const node = visibleNodes[clampedIndex];
-      if (!node) return;
+        ((index % filteredNodes.length) + filteredNodes.length) % filteredNodes.length;
+      const node = filteredNodes[clampedIndex]!;
+      setFocusedNodeId(node.id);
       const pos = positionsRef.current.get(node.id);
       const renderer = rendererRef.current;
       if (!pos || !renderer) return;
@@ -374,10 +380,15 @@ export function useGraphInteractions(
       nodeImportance,
       positionsRef,
       rendererRef,
-      setFocusedNodeIndex,
       setHoveredNodeId,
     ]
   );
+
+  const handleCanvasFocus = useCallback(() => {
+    if (focusedNodeIndex < 0) focusNodeByIndex(0);
+  }, [focusedNodeIndex, focusNodeByIndex]);
+
+  const handleCanvasBlur = useCallback(() => setFocusedNodeId(null), []);
 
   const handleCanvasKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -386,7 +397,7 @@ export function useGraphInteractions(
         if (selectedNodeId) {
           setSelectedNodeId(null);
         }
-        setFocusedNodeIndex(-1);
+        setFocusedNodeId(null);
         setHoveredNodeId(null);
         return;
       }
@@ -402,7 +413,7 @@ export function useGraphInteractions(
         case "ArrowLeft":
         case "ArrowUp":
           e.preventDefault();
-          focusNodeByIndex(focusedNodeIndex - 1);
+          focusNodeByIndex(focusedNodeIndex < 0 ? -1 : focusedNodeIndex - 1);
           break;
         case "Enter":
         case " ":
@@ -416,10 +427,6 @@ export function useGraphInteractions(
             }
           }
           break;
-        case "/":
-          e.preventDefault();
-          searchInputRef.current?.focus();
-          break;
       }
     },
     [
@@ -428,9 +435,7 @@ export function useGraphInteractions(
       filteredNodes,
       focusNodeByIndex,
       setSelectedNodeId,
-      setFocusedNodeIndex,
       setHoveredNodeId,
-      searchInputRef,
       positionsRef,
       centerOn,
     ]
@@ -446,24 +451,6 @@ export function useGraphInteractions(
     return () => container.removeEventListener("mousemove", onMouseMove);
   }, [containerRef, setCursorPos]);
 
-  useEffect(() => {
-    const handleGlobalKeyDown = (e: KeyboardEvent) => {
-      if (
-        e.key === "/" &&
-        !e.ctrlKey &&
-        !e.metaKey &&
-        !e.altKey &&
-        document.activeElement?.tagName !== "INPUT" &&
-        document.activeElement?.tagName !== "TEXTAREA"
-      ) {
-        e.preventDefault();
-        searchInputRef.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", handleGlobalKeyDown);
-    return () => window.removeEventListener("keydown", handleGlobalKeyDown);
-  }, [searchInputRef]);
-
   return {
     handleSearchChange,
     handleSearchSelect,
@@ -473,7 +460,8 @@ export function useGraphInteractions(
     handleMinimapNavigate,
     handleDetailPanelClose,
     handleDetailNodeClick,
-    focusNodeByIndex,
+    handleCanvasFocus,
+    handleCanvasBlur,
     handleCanvasKeyDown,
   };
 }

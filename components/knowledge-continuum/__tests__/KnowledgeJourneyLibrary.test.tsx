@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
 import React from "react";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { GraphNode } from "@/lib/graph-engine";
 import { buildKnowledgeGapPlan } from "@/lib/knowledge-gap-plan";
+import { buildCatalogKnowledgeGapPlan } from "@/lib/knowledge-gap-plan-catalog";
 import { createKnowledgeGapJourneyArchive } from "@/lib/knowledge-gap-journey-archive";
 import { createLocalRouteArchive } from "@/lib/local-route-archive";
 import {
@@ -12,7 +13,10 @@ import {
 } from "@/lib/mental-health-tour-comparison-store";
 import {
   ADOLESCENT_SERVICE_LAB_STORAGE_KEY,
+  importAdolescentServiceLabSnapshots,
+  MAX_ADOLESCENT_SERVICE_LAB_SNAPSHOTS,
   resetAdolescentServiceLabSnapshots,
+  type AdolescentServiceLabSnapshot,
 } from "@/lib/medicine/adolescent-service-lab-store";
 import {
   resetKnowledgeGapJourneys,
@@ -23,6 +27,7 @@ import {
   createKnowledgeGapJourney,
   updateKnowledgeGapCheckpoint,
 } from "@/lib/knowledge-gap-journey";
+import { KnowledgeJourneyArchiveActions } from "../KnowledgeJourneyArchiveActions";
 import { KnowledgeJourneyLibrary } from "../KnowledgeJourneyLibrary";
 
 function node(id: string, level: 1 | 2, prerequisiteIds: string[] = []): GraphNode {
@@ -69,6 +74,51 @@ afterEach(() => {
 });
 
 describe("KnowledgeJourneyLibrary", () => {
+  it.each(["edges", "relationReleases"])(
+    "preserves healthy local journeys when another journey has malformed %s",
+    (field) => {
+      const keptPlan = buildCatalogKnowledgeGapPlan(
+        "political-science:security-dilemma-war-peace",
+        [],
+        45
+      );
+      const kept = updateKnowledgeGapCheckpoint(
+        createKnowledgeGapJourney(keptPlan),
+        keptPlan.steps[0]!.id,
+        { reading: true, note: "已核对正文" }
+      );
+      const damaged = createKnowledgeGapJourney(
+        buildCatalogKnowledgeGapPlan("economics:us-macro-diagnosis-2026", [], 45)
+      );
+      render(
+        <KnowledgeJourneyLibrary knownIds={[]} masteredIds={new Set()} onOpenJourney={vi.fn()} />
+      );
+
+      window.localStorage.setItem(
+        KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY,
+        JSON.stringify({
+          version: 1,
+          journeys: {
+            [kept.target.id]: kept,
+            [damaged.target.id]: { ...damaged, [field]: [null] },
+          },
+        })
+      );
+      act(() => {
+        window.dispatchEvent(
+          new StorageEvent("storage", { key: KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY })
+        );
+      });
+      expect(screen.getByText(/本机保存 1\/16 条路线/)).toBeDefined();
+
+      act(() => saveKnowledgeGapJourney(plan));
+      const stored = JSON.parse(window.localStorage.getItem(KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY)!);
+      expect(stored.journeys[kept.target.id]).toEqual(kept);
+      expect(stored.journeys[plan.target.id]).toBeDefined();
+      expect(stored.journeys[damaged.target.id]).toBeUndefined();
+    }
+  );
+
   it("loads versions on demand and filters a route by lifecycle and evidence", async () => {
     saveKnowledgeGapJourney(plan);
     render(
@@ -201,5 +251,103 @@ describe("KnowledgeJourneyLibrary", () => {
       "lab-unified-1"
     );
     expect(window.localStorage.getItem("uk-knowledge-profile-v1")).toBeNull();
+  });
+
+  it("previews only the latest file when an older archive finishes reading later", async () => {
+    resetMentalHealthComparisonRecord();
+    const archive = (checkedIds: string[]) =>
+      JSON.stringify(
+        createLocalRouteArchive({
+          journeys: [],
+          comparison: { schemaVersion: 1, checkedIds, updatedAt: "2026-11-25T00:00:00Z" },
+          serviceLabSnapshots: [],
+        })
+      );
+    let finishOlder!: (text: string) => void;
+    const slow = new File(["waiting"], "older.json");
+    Object.defineProperty(slow, "text", {
+      value: () => new Promise<string>((resolve) => (finishOlder = resolve)),
+    });
+
+    render(<KnowledgeJourneyArchiveActions journeys={[]} />);
+    const input = screen.getByLabelText("导入路线档案 JSON");
+    fireEvent.change(input, {
+      target: { files: [new File([archive(["rights-and-agency"])], "initial.json")] },
+    });
+    await screen.findByText("导入前预览");
+    fireEvent.change(input, { target: { files: [slow] } });
+    expect(screen.queryByRole("button", { name: "确认导入" })).toBeNull();
+    const newest = ["rights-and-agency", "care-continuity"];
+    fireEvent.change(input, {
+      target: { files: [new File([archive(newest)], "newest.json")] },
+    });
+    await screen.findByText(/双路线核对记录 2 项/);
+    await act(async () => finishOlder(archive(["unit-of-analysis"])));
+
+    expect(screen.getByText(/双路线核对记录 2 项/)).toBeDefined();
+    fireEvent.click(screen.getByRole("button", { name: "确认导入" }));
+    expect(
+      JSON.parse(window.localStorage.getItem(MENTAL_HEALTH_COMPARISON_STORAGE_KEY)!)
+    ).toMatchObject({
+      checkedIds: newest,
+    });
+  });
+
+  it.each([
+    {
+      entry: "oldest",
+      second: 0,
+      added: 0,
+      detail: "超出上限的 1 份导入快照不会保留。",
+      evicted: "incoming",
+    },
+    {
+      entry: "newest",
+      second: 9,
+      added: 1,
+      detail: "导入后将移除本机 1 份较早的快照。",
+      evicted: "existing-0",
+    },
+  ])("shows which snapshots are retained when importing the $entry at capacity", async (test) => {
+    resetAdolescentServiceLabSnapshots();
+    const snapshot = (id: string, second: number): AdolescentServiceLabSnapshot => ({
+      id,
+      savedAt: `2026-07-20T02:00:0${second}.000Z`,
+      constraints: {
+        budgetUnits: 24,
+        equityWeight: 2,
+        minimumUnderservedShare: 0.4,
+        requireCompletePathway: true,
+      },
+      sensitivityOptionId: "community-youth-outreach",
+      costMultiplier: 1,
+      effectMultiplier: 1.25,
+    });
+    const existing = Array.from({ length: MAX_ADOLESCENT_SERVICE_LAB_SNAPSHOTS }, (_, index) =>
+      snapshot(`existing-${index}`, index + 1)
+    );
+    importAdolescentServiceLabSnapshots(existing);
+    const archive = createLocalRouteArchive({
+      journeys: [],
+      comparison: null,
+      serviceLabSnapshots: [snapshot("incoming", test.second)],
+    });
+
+    render(<KnowledgeJourneyArchiveActions journeys={[]} />);
+    fireEvent.change(screen.getByLabelText("导入路线档案 JSON"), {
+      target: { files: [new File([JSON.stringify(archive)], "snapshots.json")] },
+    });
+    await screen.findByText("导入前预览");
+    const preview = screen.getByText(/档案含服务实验快照 1 份/);
+    expect(preview.textContent).toContain(`其中新增 ${test.added} 份`);
+    expect(preview.textContent).toContain(test.detail);
+
+    fireEvent.click(screen.getByRole("button", { name: "确认导入" }));
+    const stored = JSON.parse(window.localStorage.getItem(ADOLESCENT_SERVICE_LAB_STORAGE_KEY)!);
+    expect(stored.snapshots).toHaveLength(MAX_ADOLESCENT_SERVICE_LAB_SNAPSHOTS);
+    const expected = [...existing, ...archive.serviceLabSnapshots].filter(
+      ({ id }) => id !== test.evicted
+    );
+    expect(stored.snapshots).toEqual(expect.arrayContaining(expected));
   });
 });

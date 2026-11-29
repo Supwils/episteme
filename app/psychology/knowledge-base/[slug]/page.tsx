@@ -4,6 +4,7 @@ import { withCanonicalPath } from "@/lib/article-canonical";
 import { extractExcerpt } from "@/lib/content-utils";
 import { getKnowledgeBaseBySlug, getAllKnowledgeBase } from "@/subjects/psychology/lib/mdx";
 import { ArticleLayout } from "@/components/ArticleLayout";
+import Breadcrumb from "@/components/Breadcrumb";
 import { TableOfContents } from "@/components/TableOfContents";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { SITE_URL } from "@/lib/constants";
@@ -62,6 +63,15 @@ export default async function PsychologyKnowledgeBaseDetailPage({
         backHref="/psychology/knowledge-base"
         url={`/psychology/knowledge-base/${slug}`}
         backLabel="← 返回知识库"
+        breadcrumb={
+          <Breadcrumb
+            items={[
+              { label: "心理学", href: "/psychology" },
+              { label: "知识库", href: "/psychology/knowledge-base" },
+              { label: article.title },
+            ]}
+          />
+        }
         accent={ACCENT}
         eyebrow={article.category}
         title={article.title}

@@ -123,9 +123,9 @@ test("opens and filters the graph by cognitive level", async ({ page }) => {
   await expect.poll(() => readNodeCount(canvas)).not.toBe(levelFiveCount);
   const levelFourCount = await readNodeCount(canvas);
 
-  await page.getByRole("button", { name: "类型" }).click();
-  await page.getByRole("option", { name: "实验", exact: true }).click();
-  await expect(page.getByRole("button", { name: "实验", exact: true })).toBeVisible();
+  const type = page.getByRole("combobox", { name: "节点类型筛选" });
+  await type.selectOption("experiment");
+  await expect(type).toHaveValue("experiment");
   await expect.poll(() => readNodeCount(canvas)).toBeLessThan(levelFourCount);
   await expect.poll(() => readNodeCount(canvas)).toBeGreaterThan(0);
 });

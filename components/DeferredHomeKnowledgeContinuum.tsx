@@ -2,7 +2,9 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { COVERAGE_DOMAIN_COUNT } from "@/lib/knowledge-continuum-coverage-meta";
+import { hasExplicitLearningRoute } from "@/lib/learning-route-url";
 import { useDeferredActivation } from "./knowledge-continuum/useDeferredKnowledgeData";
 
 const loadKnowledgeContinuum = () => import("./KnowledgeContinuumSection");
@@ -21,10 +23,22 @@ const DeferredContinuum = dynamic(
 );
 
 export function DeferredHomeKnowledgeContinuum() {
-  const deferred = useDeferredActivation(loadKnowledgeContinuum);
+  const { active, activate, containerRef } = useDeferredActivation(loadKnowledgeContinuum);
+  const openedSharedRoute = useRef(false);
+
+  useEffect(() => {
+    if (openedSharedRoute.current) return;
+    if (!hasExplicitLearningRoute(new URLSearchParams(window.location.search))) return;
+    openedSharedRoute.current = true;
+    if (!window.location.href.includes("#")) {
+      containerRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
+    }
+    activate();
+  }, [activate, containerRef]);
+
   return (
-    <div ref={deferred.containerRef} data-testid="home-knowledge-continuum">
-      {deferred.active ? <DeferredContinuum /> : <ContinuumFallback onLoad={deferred.activate} />}
+    <div id="knowledge-continuum" ref={containerRef} data-testid="home-knowledge-continuum">
+      {active ? <DeferredContinuum /> : <ContinuumFallback onLoad={activate} />}
     </div>
   );
 }

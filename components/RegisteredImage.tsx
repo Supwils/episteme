@@ -1,4 +1,22 @@
+import { Fragment } from "react";
 import { loadImageManifest } from "@/lib/image-rights";
+import { isSafeHref } from "@/lib/urls";
+
+function renderAttribution(attribution: string) {
+  return attribution.split(/<(https?:\/\/[^<>\s]+)>/gi).map((part, index) => {
+    if (index % 2 === 0) return part;
+    if (!isSafeHref(part)) return `<${part}>`;
+    return (
+      <Fragment key={index}>
+        {"<"}
+        <a href={part} className="[overflow-wrap:anywhere] underline underline-offset-2">
+          {part}
+        </a>
+        {">"}
+      </Fragment>
+    );
+  });
+}
 
 /**
  * 登记图像的服务端渲染（T-IMAGE-01）：文章中 `![alt](/images/<id>)` 渲染为
@@ -44,7 +62,9 @@ export function RegisteredImage({
       />
       <Caption className="text-fg-muted mt-2.5 block text-[12px] leading-relaxed">
         {entry.title}
-        {entry.attribution ? <span className="text-fg-disabled">　{entry.attribution}</span> : null}
+        {entry.attribution ? (
+          <span className="text-fg-disabled">　{renderAttribution(entry.attribution)}</span>
+        ) : null}
       </Caption>
     </Frame>
   );

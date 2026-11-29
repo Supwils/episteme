@@ -1,6 +1,7 @@
 import { replaceSearchMath } from "@/lib/search/plain-math";
 import { parseHeadingLine, takeHeadingId } from "@/lib/markdown-heading";
 import { fencedCode } from "@/lib/markdown-fences";
+import { WIKI_LINK_AT_START } from "@/lib/markdown-link";
 import { MarkdownCodeBlock } from "@/components/markdown/MarkdownInteractions";
 import { MarkdownImage, matchMarkdownImage } from "./image";
 import { renderInline, type Footnotes } from "./inline";
@@ -20,14 +21,6 @@ function wikiLinkLabels(source: string): string {
   return source.replace(
     /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,
     (_match, target: string, label?: string) => (label ?? target).trim()
-  );
-}
-
-/** Permalink name. The heading id stays derived from the source line. */
-function headingAnchorText(source: string): string {
-  return wikiLinkLabels(source).replace(
-    /\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g,
-    (_match, display?: string, inline?: string) => (display ?? inline ?? "").trim()
   );
 }
 
@@ -51,21 +44,22 @@ export function renderSectionHeading({
   accentColor: string;
   ctx: BlockContext;
 }) {
+  const label = headingPlainText(text);
   return (
     <h2
       id={id}
-      data-toc-label={headingPlainText(text)}
+      data-toc-label={label}
       className="md-h2 group"
       style={{ color: `color-mix(in oklab, ${accentColor} 42%, var(--color-fg-primary))` }}
     >
       {renderInline(text, ctx.footnotes, ctx.domain)}
-      <HeadingAnchor id={id} text={headingAnchorText(text)} />
+      <HeadingAnchor id={id} text={label} />
     </h2>
   );
 }
 
 /**
- * The TOC reads this instead of the heading's DOM text: KaTeX emits each
+ * The TOC and permalinks share this readable label: KaTeX emits each
  * formula twice (MathML + HTML), so `textContent` would repeat it.
  */
 function headingPlainText(source: string): string {
@@ -86,16 +80,19 @@ function mathSpanEnd(row: string, start: number): number {
 }
 
 /**
- * Splits a table row on `|`, except inside inline code or `$…$` math and for
- * an escaped `\|`. Inside math `\|` is TeX's norm bar and stays as written.
+ * Splits a table row on `|`, except inside inline code, math, or wiki links
+ * and for an escaped `\|`. Inside math `\|` is TeX's norm bar and stays as written.
  */
 export function splitTableRow(row: string): string[] {
   const cells: string[] = [];
   let cell = "";
   for (let i = 0; i < row.length; i++) {
     const char = row[i]!;
-    const spanEnd =
-      char === "`" ? row.indexOf("`", i + 1) : char === "$" ? mathSpanEnd(row, i) : -1;
+    let spanEnd = char === "`" ? row.indexOf("`", i + 1) : char === "$" ? mathSpanEnd(row, i) : -1;
+    if (char === "[" && row[i + 1] === "[") {
+      const wiki = row.slice(i).match(WIKI_LINK_AT_START);
+      if (wiki) spanEnd = i + wiki[0].length - 1;
+    }
     if (spanEnd > i) {
       cell += row.slice(i, spanEnd + 1);
       i = spanEnd;
@@ -118,13 +115,31 @@ export function splitTableRow(row: string): string[] {
 
 function renderTable({ text, ctx }: { text: string; ctx: BlockContext }) {
   const rows = text.split("\n").filter((row) => !row.match(/^\|[\s-:|]+\|$/));
+  const headers = rows[0] ? splitTableRow(rows[0]) : [];
+  const maxTitleLength = 24;
+  const label = headers
+    .map(headingPlainText)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((title) => {
+      const characters = [...title];
+      return characters.length > maxTitleLength
+        ? `${characters.slice(0, maxTitleLength).join("")}…`
+        : title;
+    })
+    .join("、");
   return (
-    <div tabIndex={0} role="region" aria-label="可横向滚动的数据表" className="md-table">
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label={label ? `可横向滚动的数据表，${label}` : "可横向滚动的数据表"}
+      className="md-table"
+    >
       <table>
         <thead>
           {rows.length > 0 && (
             <tr>
-              {splitTableRow(rows[0]!).map((cell, ci) => (
+              {headers.map((cell, ci) => (
                 <th key={ci}>{renderInline(cell, ctx.footnotes, ctx.domain)}</th>
               ))}
             </tr>
@@ -205,10 +220,11 @@ export function renderMarkdownBlock({ text, ctx }: { text: string; ctx: BlockCon
     const parsed = parseHeadingLine(text.slice(4));
     const headingText = parsed.text;
     const id = takeHeadingId(parsed.id, ctx.usedHeadingIds);
+    const label = headingPlainText(headingText);
     return (
-      <h3 id={id} data-toc-label={headingPlainText(headingText)} className="md-h3 group">
+      <h3 id={id} data-toc-label={label} className="md-h3 group">
         {renderInline(headingText, ctx.footnotes, ctx.domain)}
-        <HeadingAnchor id={id} text={headingAnchorText(headingText)} />
+        <HeadingAnchor id={id} text={label} />
       </h3>
     );
   }

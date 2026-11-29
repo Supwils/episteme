@@ -1,12 +1,10 @@
 import { isSafeInternalPath } from "@/lib/urls";
 import { locate, snippet, type Corpus } from "./corpus";
-import { normalizeSearchText, tokenize } from "./tokenize";
+import { MIN_HAN_QUERY, MIN_LATIN_QUERY, normalizePhraseQuery } from "./phrase-query";
+import { tokenize } from "./tokenize";
 import type { SearchDoc } from "./types";
 
-/** A single Han character matches thousands of articles and tells us nothing. */
-export const MIN_HAN_QUERY = 2;
-/** Latin terms are whole words, so two letters is still mostly noise. */
-export const MIN_LATIN_QUERY = 3;
+export { MIN_HAN_QUERY, MIN_LATIN_QUERY };
 
 const SNIPPET_RADIUS = 40;
 
@@ -28,12 +26,6 @@ export interface PhraseHit {
   coverage: number;
 }
 
-function tooShort(query: string): boolean {
-  const han = query.match(/\p{Script=Han}/gu)?.length ?? 0;
-  if (han > 0) return han < MIN_HAN_QUERY;
-  return [...query].length < MIN_LATIN_QUERY;
-}
-
 /**
  * Latin letters folded to lower case, everything else untouched. ASCII folding
  * keeps every character at its original offset, so a hit found in the folded
@@ -44,15 +36,66 @@ export function foldAsciiCase(text: string): string {
   return text.replace(/[A-Z]+/g, (run) => run.toLowerCase());
 }
 
-const foldedTexts = new WeakMap<Corpus, string>();
+interface NormalizedSpan {
+  sourceStart: number;
+  sourceEnd: number;
+  viewEnd: number;
+}
 
-function foldedText(corpus: Corpus): string {
-  let folded = foldedTexts.get(corpus);
-  if (folded === undefined) {
-    folded = foldAsciiCase(corpus.text);
-    foldedTexts.set(corpus, folded);
+interface NormalizedDocument {
+  sourceStart: number;
+  text: string;
+  spanStarts: number[];
+  spans: NormalizedSpan[];
+}
+
+interface PhraseText {
+  text: string;
+  normalized: NormalizedDocument[];
+}
+
+const phraseTexts = new WeakMap<Corpus, PhraseText>();
+
+function phraseText(corpus: Corpus): PhraseText {
+  const cached = phraseTexts.get(corpus);
+  if (cached) return cached;
+  const normalized: NormalizedDocument[] = [];
+  let graphemes: Intl.Segmenter | undefined;
+  for (const [document, start] of corpus.offsets.entries()) {
+    const body = corpus.text.slice(start, corpus.offsets[document + 1]);
+    const canonical = body.normalize("NFC");
+    if (canonical === body) continue;
+    graphemes ??= new Intl.Segmenter("und", { granularity: "grapheme" });
+    const spanStarts: number[] = [];
+    const spans: NormalizedSpan[] = [];
+    let shift = 0;
+    for (const { index, segment } of graphemes.segment(body)) {
+      const composed = segment.normalize("NFC");
+      if (segment === composed) continue;
+      const sourceStart = start + index;
+      const sourceEnd = sourceStart + segment.length;
+      const viewStart = index + shift;
+      spanStarts.push(viewStart);
+      spans.push({ sourceStart, sourceEnd, viewEnd: viewStart + composed.length });
+      shift += composed.length - segment.length;
+    }
+    normalized.push({ sourceStart: start, text: foldAsciiCase(canonical), spanStarts, spans });
   }
-  return folded;
+  // Keep the original searchable view. Only the few affected articles need an NFC view.
+  const view = { text: foldAsciiCase(corpus.text), normalized };
+  phraseTexts.set(corpus, view);
+  return view;
+}
+
+function originalIndex(view: NormalizedDocument, position: number, end = false): number {
+  const index = locate(view.spanStarts, position);
+  const span = view.spans[index];
+  const start = view.spanStarts[index];
+  if (!span || start === undefined || position < start) return view.sourceStart + position;
+  if (position === start) return span.sourceStart;
+  // A hit that covers part of a changed grapheme highlights its full original spelling.
+  if (position < span.viewEnd) return end ? span.sourceEnd : span.sourceStart;
+  return span.sourceEnd + position - span.viewEnd;
 }
 
 /** Every position of `needle` in `haystack`. */
@@ -65,12 +108,47 @@ function* positions(haystack: string, needle: string): Generator<number> {
   }
 }
 
+function* phrasePositions(view: PhraseText, needle: string) {
+  const normalized = new Map<number, number>();
+  for (const document of view.normalized) {
+    for (const position of positions(document.text, needle)) {
+      const end = position + needle.length;
+      const lastSpan = locate(document.spanStarts, end - 1);
+      const span = document.spans[lastSpan];
+      // The full raw scan already sees matches that do not touch a changed grapheme.
+      if (!span || document.spanStarts[lastSpan]! >= end || span.viewEnd <= position) continue;
+      const at = originalIndex(document, position);
+      const length = originalIndex(document, end, true) - at;
+      normalized.set(at, Math.max(normalized.get(at) ?? 0, length));
+    }
+  }
+  const additional = normalized.entries();
+  let next = additional.next().value;
+  for (const at of positions(view.text, needle)) {
+    while (next && next[0] < at) {
+      yield { at: next[0], length: next[1] };
+      next = additional.next().value;
+    }
+    if (next?.[0] === at) {
+      yield { at, length: Math.max(needle.length, next[1]) };
+      next = additional.next().value;
+    } else {
+      yield { at, length: needle.length };
+    }
+  }
+  while (next) {
+    yield { at: next[0], length: next[1] };
+    next = additional.next().value;
+  }
+}
+
 /** An article sharing fewer than this many of the query's bigrams is a
  *  coincidence, not an answer. */
 export const MIN_BIGRAM_COVERAGE = 0.6;
 
 interface Match {
   document: number;
+  exact: boolean;
   first: number;
   /** Length of the term found at `first`. */
   firstLength: number;
@@ -80,15 +158,18 @@ interface Match {
 
 function exactMatches(corpus: Corpus, query: string): Map<number, Match> {
   const byDocument = new Map<number, Match>();
-  for (const at of positions(foldedText(corpus), foldAsciiCase(query))) {
+  for (const { at, length } of phrasePositions(phraseText(corpus), foldAsciiCase(query))) {
     const document = locate(corpus.offsets, at);
+    const nextDocument = corpus.offsets[document + 1];
+    if (nextDocument !== undefined && at + length >= nextDocument) continue;
     const existing = byDocument.get(document);
     if (existing) existing.occurrences += 1;
     else
       byDocument.set(document, {
         document,
+        exact: true,
         first: at,
-        firstLength: query.length,
+        firstLength: length,
         occurrences: 1,
         coverage: 1,
       });
@@ -114,29 +195,38 @@ function isInformativeTerm(term: string): boolean {
  */
 export const MAX_BIGRAM_TERMS = 16;
 
-function bigramMatches(corpus: Corpus, query: string): Map<number, Match> {
+function bigramMatches(
+  corpus: Corpus,
+  query: string,
+  inFallbackSection: (document: number) => boolean
+): Map<number, Match> {
   const terms = [...new Set(tokenize(query))].filter(isInformativeTerm).slice(0, MAX_BIGRAM_TERMS);
-  if (terms.length === 0) return new Map();
+  // A lone term identical to the phrase cannot find a new candidate.
+  if (terms.length === 0 || (terms.length === 1 && terms[0] === foldAsciiCase(query))) {
+    return new Map();
+  }
 
-  const text = foldedText(corpus);
+  const view = phraseText(corpus);
   const byDocument = new Map<number, Match>();
   for (const term of terms) {
     const seen = new Set<number>();
-    for (const at of positions(text, term)) {
+    for (const { at, length } of phrasePositions(view, term)) {
       const document = locate(corpus.offsets, at);
+      if (!inFallbackSection(document)) continue;
       const existing = byDocument.get(document);
       if (existing) {
         existing.occurrences += 1;
         if (at < existing.first) {
           existing.first = at;
-          existing.firstLength = term.length;
+          existing.firstLength = length;
         }
         if (!seen.has(document)) existing.coverage += 1;
       } else {
         byDocument.set(document, {
           document,
+          exact: false,
           first: at,
-          firstLength: term.length,
+          firstLength: length,
           occurrences: 1,
           coverage: 1,
         });
@@ -163,39 +253,61 @@ export interface PhraseSearchOptions {
 
 export interface PhraseSearchPage {
   hits: PhraseHit[];
-  /** Matching articles per section before `section` and `limit` were applied. */
+  /** Uncapped counts for every section, independent of the selected section. */
   sectionCounts: Map<string, number>;
 }
 
-export function searchPhrasePage(
+function searchCorpus(
   corpus: Corpus,
   docs: readonly SearchDoc[],
   query: string,
   limit: number,
-  options: PhraseSearchOptions = {}
+  options: PhraseSearchOptions,
+  fallbackBySection: boolean
 ): PhraseSearchPage {
-  const trimmed = normalizeSearchText(query).trim();
-  if (!trimmed || tooShort(trimmed)) return { hits: [], sectionCounts: new Map() };
+  const trimmed = normalizePhraseQuery(query);
+  if (!trimmed) return { hits: [], sectionCounts: new Map() };
 
-  let exact = true;
-  let matches = exactMatches(corpus, trimmed);
-  if (matches.size === 0) {
-    exact = false;
-    matches = bigramMatches(corpus, trimmed);
-  }
+  const available = (document: number): boolean => {
+    const doc = docs[document];
+    return Boolean(doc && isSafeInternalPath(doc.u) && !options.exclude?.has(doc.u));
+  };
+  const exact = [...exactMatches(corpus, trimmed).values()].filter(({ document }) =>
+    available(document)
+  );
+  // A section falls back only when it has no exact match left after title deduplication.
+  const exactSections = new Set(exact.map(({ document }) => docs[document]!.c));
+  const inFallbackSection = (document: number): boolean => {
+    const doc = docs[document];
+    return Boolean(doc && !exactSections.has(doc.c) && !options.exclude?.has(doc.u));
+  };
+  const hasFallbackSection =
+    exact.length === 0 ||
+    (fallbackBySection &&
+      docs.some((_, document) => inFallbackSection(document) && available(document)));
+  const partial = hasFallbackSection
+    ? [...bigramMatches(corpus, trimmed, inFallbackSection).values()].filter(({ document }) =>
+        available(document)
+      )
+    : [];
 
   const sectionCounts = new Map<string, number>();
   const eligible: Match[] = [];
-  for (const match of matches.values()) {
-    const doc = docs[match.document];
-    if (!doc || !isSafeInternalPath(doc.u) || options.exclude?.has(doc.u)) continue;
-    sectionCounts.set(doc.c, (sectionCounts.get(doc.c) ?? 0) + 1);
-    if (!options.section || doc.c === options.section) eligible.push(match);
+  for (const match of [...exact, ...partial]) {
+    const section = docs[match.document]!.c;
+    sectionCounts.set(section, (sectionCounts.get(section) ?? 0) + 1);
+    if (!options.section || section === options.section) eligible.push(match);
   }
 
   const offset = options.offset ?? 0;
   const hits = eligible
-    .sort((a, b) => b.coverage - a.coverage || b.occurrences - a.occurrences || a.first - b.first)
+    .sort(
+      (a, b) =>
+        Number(b.exact) - Number(a.exact) ||
+        b.coverage - a.coverage ||
+        b.occurrences - a.occurrences ||
+        a.first - b.first
+    )
     .slice(offset, offset + limit)
     .flatMap((match) => {
       const doc = docs[match.document]!;
@@ -212,12 +324,22 @@ export function searchPhrasePage(
           matchStart: context.matchStart,
           matchLength: length,
           occurrences: match.occurrences,
-          exact,
+          exact: match.exact,
           coverage: match.coverage,
         },
       ];
     });
   return { hits, sectionCounts };
+}
+
+export function searchPhrasePage(
+  corpus: Corpus,
+  docs: readonly SearchDoc[],
+  query: string,
+  limit: number,
+  options: PhraseSearchOptions = {}
+): PhraseSearchPage {
+  return searchCorpus(corpus, docs, query, limit, options, true);
 }
 
 export function searchPhrases(
@@ -226,5 +348,5 @@ export function searchPhrases(
   query: string,
   limit: number
 ): PhraseHit[] {
-  return searchPhrasePage(corpus, docs, query, limit).hits;
+  return searchCorpus(corpus, docs, query, limit, {}, false).hits;
 }

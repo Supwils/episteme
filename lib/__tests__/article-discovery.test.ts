@@ -67,6 +67,21 @@ describe("deriveTakeaway", () => {
 });
 
 describe("deriveAskPrompts", () => {
+  it("takes the reader to a body chapter rather than the core fact card", () => {
+    const content = readFileSync("content/philosophy/questions/what-is-truth.mdx", "utf8");
+    const conformingTheory = extractH2Headings(content).find(({ text }) =>
+      text.startsWith("符合论")
+    );
+    const prompts = deriveAskPrompts(content);
+
+    expect(conformingTheory).toBeDefined();
+    expect(prompts.find(({ label }) => label === "往下看核心章节")?.href).toBe(
+      `#${conformingTheory!.id}`
+    );
+    expect(prompts.some(({ href }) => href === "#核心事实卡")).toBe(false);
+    expect(prompts.some(({ href }) => href === "#跨域连接")).toBe(true);
+  });
+
   it("skips keyword and fact-card apparatus in the published decoherence article", () => {
     const content = readFileSync(
       "content/universe-physics/knowledge-base/量子物理/quantum-decoherence.md",

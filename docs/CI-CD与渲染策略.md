@@ -1,8 +1,12 @@
 # CI/CD 与渲染策略
 
+代理执行本页的本地命令前须核对[本地验证授权](../CLAUDE.md#本地验证授权优先于下文所有接手与交付清单)。
+
 ## 一、交付流水线
 
 GitHub Actions 的唯一生产工作流是`.github/workflows/ci.yml`，在`main`推送、面向`main`的PR和手动触发时运行。仅修改 `docs/**` 的 push 会被跳过；在 Actions 手动选择 `main` 运行 CI，门禁通过后同样会发布。
+
+纯文档 push 推进 `main` 时，发布检查会拒绝旧 SHA，也不会启动接替的 CI。排查先看原运行回执。获得明确生产发布授权后，才可在 Actions 对当前 `main` 启动完整 CI 和发布。
 
 | 作业    | 职责                                                                      | 生产门禁               |
 | ------- | ------------------------------------------------------------------------- | ---------------------- |
@@ -104,22 +108,17 @@ API、跨源、搜索 Worker、搜索索引和离线 Worker 代码保持直通�
 
 `pnpm prepush` 镜像 Quality 作业里的确定性命令（类型、Lint、内容、四项图谱/学科审计、图像权利、单测）。它**不**跑 `gen-all` 幂等，也**不**跑 Build 作业。
 
-已有未提交改动时运行 `pnpm ci:local`。它先比较生成前后所有已跟踪和未忽略的新文件，核对路径、字节、可执行位和符号链接目标，再执行下列第 2 至 5 步。第 3 步在构建钩子内再次核对实际使用的生成结果，检查范围止于 Next 编译前。单独运行 `pnpm build` 会生成最新索引并继续构建。
+获准执行完整本地验证时，未提交工作树使用 `pnpm ci:local`。它先比较生成前后所有已跟踪和未忽略的新文件，核对路径、字节、可执行位和符号链接目标，再执行下列第 2 至 5 步。第 3 步在构建钩子内再次核对实际使用的生成结果，检查范围止于 Next 编译前。单独运行 `pnpm build` 会生成最新索引并继续构建。
 
-内容或前端轮次在授权 `git push origin main` 之前，跑 **`pnpm predeploy`**。这条命令按 CI 顺序在本地做完全集：
+内容或前端轮次准备推送 `main` 时，先取得本地完整验证授权，再用 **`pnpm predeploy`** 执行以下检查：
 
-1. `pnpm gen-all`，工作区必须干净（上次文学预览 excerpt 漂移就是这里拦的）。
+1. 核对发布工作区干净，运行 `pnpm gen-all`，再核对工作区干净。
 2. `pnpm prepush`
 3. `pnpm build` → `audit-rendering` → `audit-og-assets` → `audit-function-assets` → `bundle-check --skip-build`（均识别 `NEXT_DIST_DIR`，所以 `NEXT_DIST_DIR=.next-prod pnpm predeploy` 可以不碰开发用的 `.next`）
 4. 在独占端口 **3069** 起生产 `next start`，跑 Lighthouse（本机 3000 常被占用，不能拿错进程的结果当预算）。
 5. `CI=1 pnpm test:e2e:smoke`（冒烟自己在 3068 起服务）
 
-不要把 `predeploy` 挂进 husky：生产构建和 TBT 抖动不该挡住只改 `docs/` 的 push。云端 Deploy（`vercel pull` / `vercel build --prod` / `--prebuilt --archive`）仍只在 GitHub Actions 上跑，本地没有 `VERCEL_TOKEN` 也不该替生产部署。
-
-```bash
-pnpm bootstrap
-pnpm predeploy
-```
+Husky 的推送前钩子仍会执行 `pnpm prepush`（含全量单测）。生产构建、Lighthouse 和浏览器冒烟由独立验证入口执行。云端 Deploy（`vercel pull` / `vercel build --prod` / `--prebuilt --archive`）由 GitHub Actions 执行。
 
 ### 浏览器通道与关闭诊断
 
@@ -164,4 +163,4 @@ E2E_BROWSER_CHANNEL=chromium pnpm diagnose:navigation
 
 领域身份由 `lib/domain-identity.ts` 管理；共享知识目录仅消费 `generated/cognitive-nodes.json` 与 `generated/graph-edges.json`，不在请求时导入扫描正文的全图构建模块。`learning-targets` 与连续体 planner 两个函数的 NFT 输入另设 12 MiB 收紧预算；其余函数仍沿用 225 MiB 上限，依据见任务清单决策 36。
 
-Satori 0.33.5 的 HarfBuzz 在 Node 下需要相邻 `hb.wasm`。Satori 保留原生外部依赖解析，OG 追踪显式包含 HarfBuzz WASM/许可证及 Resvg WASM、字体等。生产构建后必须实际请求 PNG；资源存在性与 SVG 单测不能替代这一验证。最终 `.vercel/output` 审计同样要求这些资源，但本地产物审计不等于已经执行过 Vercel 生产打包。
+Satori 0.33.5 的 HarfBuzz 在 Node 下需要相邻 `hb.wasm`。Satori 保留原生外部依赖解析，发布门禁在 NFT 追踪和 `.vercel/output` 中核对 HarfBuzz WASM、许可证、Resvg WASM 及字体。实际 OG PNG 请求与解码由夜间 Chromium 的 [`e2e/og-image.spec.ts`](../e2e/og-image.spec.ts) 在 Next 生产构建上验证。

@@ -1,12 +1,14 @@
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { gzipSync } from "node:zlib";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   analyzeJsAssetOwnership,
   analyzeRouteAssets,
   findTailwindEntrypoints,
   analyzeCssDelivery,
+  graphSnapshotPairError,
   isGenericArticleRoute,
 } from "./bundle-budget.mjs";
 import {
@@ -15,6 +17,11 @@ import {
   hasValidLighthouseMetrics,
   shouldConfirmLighthouseBudget,
 } from "./lighthouse-budget.mjs";
+
+vi.mock("node:zlib", async (importOriginal) => {
+  const zlib = await importOriginal();
+  return { ...zlib, gzipSync: vi.fn(zlib.gzipSync) };
+});
 
 const temporaryDirectories = [];
 
@@ -52,6 +59,39 @@ function createBuildFixture() {
 }
 
 describe("performance budgets", () => {
+  it("accepts graph artifacts with matching versions, revisions and node counts", () => {
+    const graph = Buffer.from(JSON.stringify({ v: 4, revision: "current", nodes: [{ id: "a" }] }));
+    const descriptions = Buffer.from(
+      JSON.stringify({ v: 4, revision: "current", descriptions: ["地形𠮷"] }),
+      "utf16le"
+    );
+    expect(graphSnapshotPairError(graph, descriptions, 4)).toBeNull();
+  });
+
+  it.each([
+    [{ v: 3 }, "Knowledge graph artifacts must both use wire version 4"],
+    [{ revision: "previous" }, "Knowledge graph artifacts have different or missing revisions"],
+    [{ descriptions: [] }, "Knowledge graph descriptions must contain one string per node"],
+    [{ descriptions: [null] }, "Knowledge graph descriptions must contain one string per node"],
+  ])("rejects graph artifacts with a mismatched field %j", (descriptionFields, error) => {
+    const graph = Buffer.from(JSON.stringify({ v: 4, revision: "current", nodes: [{ id: "a" }] }));
+    const descriptions = Buffer.from(
+      JSON.stringify({ v: 4, revision: "current", descriptions: ["地形"], ...descriptionFields }),
+      "utf16le"
+    );
+    expect(graphSnapshotPairError(graph, descriptions, 4)).toBe(error);
+  });
+
+  it("rejects graph artifacts with incorrect description encoding", () => {
+    const graph = Buffer.from(JSON.stringify({ v: 4, revision: "current", nodes: [{ id: "a" }] }));
+    const json = JSON.stringify({ v: 4, revision: "current", descriptions: ["地形"] });
+    for (const descriptions of [Buffer.from(json), Buffer.from(json, "utf16le").subarray(1)]) {
+      expect(graphSnapshotPairError(graph, descriptions, 4)).toBe(
+        "Knowledge graph descriptions are not valid UTF-16LE JSON"
+      );
+    }
+  });
+
   it("sums and deduplicates the assets referenced by each route manifest", () => {
     const root = createBuildFixture();
     const [route] = analyzeRouteAssets(root);
@@ -67,6 +107,33 @@ describe("performance budgets", () => {
     expect(ownership.deferredOnly.assets).toEqual(["static/chunks/deferred.js"]);
     expect(ownership.routeReferenced.gzip).toBeGreaterThan(0);
     expect(ownership.deferredOnly.gzip).toBeGreaterThan(0);
+  });
+
+  it("reuses asset gzip sizes across routes during one analysis", () => {
+    const root = createBuildFixture();
+    const [single] = analyzeRouteAssets(root);
+    const other = join(root, "server/app/other/page");
+    mkdirSync(other, { recursive: true });
+    writeFileSync(
+      join(other, "app-build-manifest.json"),
+      JSON.stringify({ pages: { "/other/page": [...single.js, ...single.css] } })
+    );
+
+    vi.mocked(gzipSync).mockClear();
+    expect(analyzeRouteAssets(root)).toEqual([single, { ...single, route: "/other/page" }]);
+    expect(gzipSync).toHaveBeenCalledTimes(3);
+
+    const content = "const updatedRoute = 'different compressed size';".repeat(256);
+    const expected = gzipSync(Buffer.from(content)).length;
+    writeFileSync(join(root, single.js[0]), content);
+    vi.mocked(gzipSync).mockClear();
+    expect(analyzeRouteAssets(root).map(({ jsGzip }) => jsGzip)).toEqual([expected, expected]);
+    expect(gzipSync).toHaveBeenCalledTimes(3);
+
+    rmSync(join(root, single.js[0]));
+    expect(() => analyzeRouteAssets(root)).toThrow(
+      `Route manifest references a missing asset: ${single.js[0]}`
+    );
   });
 
   it("reports every failed Lighthouse metric instead of relying on a zero score floor", () => {
@@ -86,6 +153,21 @@ describe("performance budgets", () => {
     expect(hasValidLighthouseMetrics({ performance: 79, lcpMs: 4100, tbtMs: 350, cls: 0.12 })).toBe(
       true
     );
+  });
+
+  it.each([
+    ["performance", NaN],
+    ["performance", Infinity],
+    ["lcpMs", NaN],
+    ["tbtMs", NaN],
+    ["cls", NaN],
+  ])("reports invalid Lighthouse samples with %s = %s as a violation", (metric, value) => {
+    const budget = { minPerformance: 85, maxLcpMs: 3800, maxTbtMs: 250, maxCls: 0.1 };
+    const metrics = { performance: 98, lcpMs: 2400, tbtMs: 12, cls: 0, [metric]: value };
+
+    expect(hasValidLighthouseMetrics(metrics)).toBe(false);
+    expect(shouldConfirmLighthouseBudget(metrics, budget)).toBe(true);
+    expect(evaluateLighthouseBudget(metrics, budget)).toEqual(["invalid Lighthouse metrics"]);
   });
 
   it("confirms only invalid or over-budget Lighthouse samples", () => {

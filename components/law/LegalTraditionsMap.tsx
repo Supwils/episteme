@@ -31,8 +31,8 @@ const TRADITIONS: Record<
     features:
       "以成文法典为中心（法国民法典 1804、德国民法典 1900 是两座源头）；法官「适用」法典，判例原则上无正式约束力；法律教育以法典与教义学体系为骨架。",
     link: {
-      href: "/law/legal-traditions/civil-vs-common-law",
-      text: "大陆法与普通法：两种法律心智",
+      href: "/law/legal-traditions/comparative-law-methods",
+      text: "比较法的方法：可比性从何而来",
     },
   },
   common: {
@@ -43,8 +43,8 @@ const TRADITIONS: Record<
     features:
       "遵循先例（stare decisis）：判例本身就是正式法源，法官在裁判中「造法」；诉讼采对抗制，律师主导举证，法官更像裁判而非调查官。",
     link: {
-      href: "/law/legal-traditions/civil-vs-common-law",
-      text: "大陆法与普通法：两种法律心智",
+      href: "/law/legal-traditions/stare-decisis",
+      text: "遵循先例的垂直约束、水平约束与区分",
     },
   },
   mixed: {
@@ -105,14 +105,14 @@ export function LegalTraditionsMap() {
         >
           法律传统地图 · 交互
         </span>
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="法律传统">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="法律传统">
           {(Object.keys(TRADITIONS) as TraditionId[]).map((id) => {
             const selected = id === active;
             return (
               <button
                 key={id}
-                role="tab"
-                aria-selected={selected}
+                type="button"
+                aria-pressed={selected}
                 onClick={() => setActive(id)}
                 className="rounded-full border px-3 py-1 font-mono text-[11px] tracking-[0.08em] transition-colors"
                 style={{

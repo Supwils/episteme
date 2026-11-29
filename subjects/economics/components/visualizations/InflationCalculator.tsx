@@ -222,9 +222,9 @@ export function InflationCalculator() {
   );
   const inflationRate = useMemo(() => calcInflationRate(fromYear, toYear), [fromYear, toYear]);
   const annualizedRate = useMemo(() => calcAnnualizedRate(fromYear, toYear), [fromYear, toYear]);
-  const lossPercent = useMemo(
-    () => ((equivalent - amount) / equivalent) * 100,
-    [amount, equivalent]
+  const purchasingPowerChange = useMemo(
+    () => (getCPI(fromYear) / getCPI(toYear) - 1) * 100,
+    [fromYear, toYear]
   );
 
   const animatedEquiv = useAnimatedValue(equivalent);
@@ -372,9 +372,12 @@ export function InflationCalculator() {
           <div>
             <span className="data-label">累计通胀率</span>
             <div className="data-value" style={{ color: "#d47850" }}>
-              +{inflationRate.toFixed(1)}%
+              {inflationRate > 0 ? "+" : ""}
+              {inflationRate.toFixed(1)}%
             </div>
-            <span className="text-fg-muted font-mono text-[10px]">总涨幅</span>
+            <span className="text-fg-muted font-mono text-[10px]">
+              {inflationRate < 0 ? "总跌幅" : "总涨幅"}
+            </span>
           </div>
           <div>
             <span className="data-label">年化通胀率</span>
@@ -409,11 +412,19 @@ export function InflationCalculator() {
           </span>
           <span className="text-fg-muted"> 于 </span>
           <span className="text-accent-gold font-mono">{toYear}</span>
-          <span className="text-fg-muted">。这意味着美元购买力下降了约 </span>
-          <span className="font-mono" style={{ color: "#d47850" }}>
-            {lossPercent.toFixed(1)}%
-          </span>
-          <span className="text-fg-muted">。</span>
+          {purchasingPowerChange === 0 ? (
+            <span className="text-fg-muted">。美元购买力没有变化。</span>
+          ) : (
+            <>
+              <span className="text-fg-muted">
+                。这意味着美元购买力{purchasingPowerChange < 0 ? "下降" : "上升"}了约{" "}
+              </span>
+              <span className="font-mono" style={{ color: "#d47850" }}>
+                {Math.abs(purchasingPowerChange).toFixed(1)}%
+              </span>
+              <span className="text-fg-muted">。</span>
+            </>
+          )}
         </p>
       </div>
 

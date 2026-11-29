@@ -1,4 +1,5 @@
 import { withCanonicalPath } from "@/lib/article-canonical";
+import { bibliographyToJsonLd } from "@/lib/citations";
 import { serializeJsonLd } from "@/lib/jsonld";
 import { notFound } from "next/navigation";
 import { universePhysicsKB } from "@/lib/universe-physics-kb";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
   const article = universePhysicsKB.getArticleBySlug(slug);
   if (!article) notFound();
   const ogImage = `${SITE_URL}/api/og?title=${encodeURIComponent(article.title)}&section=universe-physics&description=${encodeURIComponent(article.excerpt)}`;
-  return withCanonicalPath(`/universe-physics/knowledge-base/${slug}`, {
+  return withCanonicalPath(`/universe-physics/knowledge-base/${article.slug}`, {
     title: `${article.title} — 物理学知识库`,
     description: article.summary ?? article.excerpt,
     openGraph: {
@@ -45,6 +46,7 @@ export default async function PhysicsKnowledgeArticlePage({ params }: Props) {
   const next =
     currentIndex >= 0 && currentIndex < articles.length - 1 ? articles[currentIndex + 1] : null;
   const url = `/universe-physics/knowledge-base/${article.slug}`;
+  const citations = bibliographyToJsonLd(article.content);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -55,6 +57,7 @@ export default async function PhysicsKnowledgeArticlePage({ params }: Props) {
     author: { "@type": "Organization", name: "Episteme · 格致" },
     publisher: { "@type": "Organization", name: "Episteme · 格致", url: SITE_URL },
     keywords: article.tags.join(", "),
+    ...(citations.length > 0 && { citation: citations }),
   };
 
   return (

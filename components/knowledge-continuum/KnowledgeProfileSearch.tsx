@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import type { KnowledgeTargetSearchResult } from "@/lib/knowledge-branch";
+import {
+  parseKnowledgeTargetSearchResults,
+  type KnowledgeTargetSearchResult,
+} from "@/lib/knowledge-branch";
 
 export function KnowledgeProfileSearch({
   masteredIds,
@@ -21,17 +24,21 @@ export function KnowledgeProfileSearch({
   useEffect(() => {
     if (!open) return;
     const controller = new AbortController();
+    setLoading(true);
+    setFailed(false);
+    setActiveIndex(-1);
     const timeout = window.setTimeout(async () => {
-      setLoading(true);
-      setFailed(false);
       try {
         const response = await fetch(
           `/api/learning-targets?q=${encodeURIComponent(query.trim())}`,
           { signal: controller.signal }
         );
         if (!response.ok) throw new Error("Knowledge profile search failed");
-        const data = (await response.json()) as { results: KnowledgeTargetSearchResult[] };
-        setResults(data.results);
+        const data: unknown = await response.json();
+        if (controller.signal.aborted) return;
+        const next = parseKnowledgeTargetSearchResults(data);
+        if (!next) throw new Error("Invalid knowledge target search results");
+        setResults(next);
         setActiveIndex(-1);
       } catch {
         if (!controller.signal.aborted) {
@@ -68,15 +75,25 @@ export function KnowledgeProfileSearch({
         aria-expanded={open}
         aria-controls={`${id}-results`}
         aria-autocomplete="list"
-        aria-activedescendant={activeIndex >= 0 ? `${id}-option-${activeIndex}` : undefined}
+        aria-activedescendant={
+          open && !loading && activeIndex >= 0 ? `${id}-option-${activeIndex}` : undefined
+        }
         value={query}
         placeholder="例如：水循环、概率、因果关系、社会结构"
         onFocus={() => setOpen(true)}
         onChange={(event) => {
           setQuery(event.target.value);
           setOpen(true);
+          setActiveIndex(-1);
         }}
         onKeyDown={(event) => {
+          if (!open) return;
+          if (event.key === "Escape") {
+            setOpen(false);
+            setActiveIndex(-1);
+            return;
+          }
+          if (loading) return;
           if (event.key === "ArrowDown" && results.length > 0) {
             event.preventDefault();
             setActiveIndex((current) => Math.min(results.length - 1, current + 1));
@@ -87,8 +104,6 @@ export function KnowledgeProfileSearch({
             event.preventDefault();
             const result = results[activeIndex];
             if (result && !masteredIds.has(result.id)) confirm(result);
-          } else if (event.key === "Escape") {
-            setOpen(false);
           }
         }}
         onBlur={(event) => {

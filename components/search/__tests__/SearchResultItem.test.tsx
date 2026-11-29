@@ -39,6 +39,14 @@ describe("search result link navigation", () => {
     expect(event.defaultPrevented).toBe(true);
   });
 
+  it("does not navigate for a click that was already canceled", () => {
+    const { link, onClick } = setup();
+    const event = new MouseEvent("click", { bubbles: true, cancelable: true });
+    event.preventDefault();
+    fireEvent(link, event);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   it("labels body hits with the knowledge domain", () => {
     render(
       <SearchResultItem

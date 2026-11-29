@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import {
   DISCOURSE_MODES,
   discourseSequence,
@@ -13,6 +13,7 @@ export function NarrativeGraph() {
   const [mode, setMode] = useState<DiscourseMode>("chronological");
   const events = useMemo(() => discourseSequence(mode), [mode]);
   const active = DISCOURSE_MODES.find((item) => item.id === mode)!;
+  const descriptionId = useId();
 
   return (
     <div className="border-border-faint bg-bg-near rounded-2xl border p-5 sm:p-6">
@@ -21,7 +22,12 @@ export function NarrativeGraph() {
         className="mb-4 h-auto w-full"
         role="img"
         aria-label={`守株待兔的${active.label}`}
+        aria-describedby={descriptionId}
       >
+        <desc id={descriptionId}>
+          讲述顺序依次为
+          {events.map((event) => `情节 ${event.storyIndex} ${event.shortLabel}`).join("、")}。
+        </desc>
         {events.map((event, index) => {
           const x = 28 + index * 84;
           return (

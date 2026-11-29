@@ -131,19 +131,19 @@ export const KNOWLEDGE_CONFLUENCE_ROLE_META: Record<
     label: "必要主线",
     shortLabel: "必要",
     description: "缺少这条线，就无法形成对研究问题的基本解释或判断。",
-    color: "#d6a85f",
+    color: "var(--brass-ink)",
   },
   complementary: {
     label: "互补视角",
     shortLabel: "互补",
     description: "补入另一种尺度、机制或制度条件，防止单学科过度外推。",
-    color: "#55a897",
+    color: "var(--verdigris-ink)",
   },
   contested: {
     label: "争议检验",
     shortLabel: "检验",
     description: "主动寻找测量边界、替代解释与受忽略经验，暴露结论的不确定性。",
-    color: "#c17882",
+    color: "var(--cinnabar-ink)",
   },
 };
 
@@ -192,17 +192,17 @@ export const KNOWLEDGE_CONFLUENCE_REVIEW_META: Record<
   reviewed: {
     label: "已复核",
     description: "来源、主张和边界已在当前审阅日期核对。",
-    color: "#55a897",
+    color: "var(--verdigris-ink)",
   },
   monitor: {
     label: "持续跟踪",
     description: "基础证据已复核，但领域变化较快，需要按期更新。",
-    color: "#d6a85f",
+    color: "var(--brass-ink)",
   },
   "needs-review": {
     label: "待复核",
     description: "存在来源、时效或可迁移性缺口，不应作为稳定结论使用。",
-    color: "#c17882",
+    color: "var(--cinnabar-ink)",
   },
 };
 

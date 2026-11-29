@@ -75,6 +75,22 @@ describe("daily snapshot lifetime", () => {
     expect(result.current.snapshot).toEqual(AFTER);
   });
 
+  it("refreshes a stale day when the connection returns before the retry timer", async () => {
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockRejectedValueOnce(new TypeError("offline"))
+      .mockImplementation(() => Promise.resolve(response()));
+    vi.stubGlobal("fetch", fetcher);
+    const { result } = fixture();
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(result.current.snapshot).toEqual(BEFORE);
+
+    await act(async () => window.dispatchEvent(new Event("online")));
+
+    expect(result.current.snapshot).toEqual(AFTER);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
   it("does not let a delayed previous-day shuffle overwrite a newer daily snapshot", async () => {
     let finish!: (value: Response) => void;
     const delayed = new Promise<Response>((resolve) => {
@@ -152,6 +168,56 @@ describe("daily snapshot lifetime", () => {
     fetcher.mockImplementation(() => Promise.resolve(response()));
     await act(() => vi.advanceTimersByTimeAsync(30_000));
     expect(result.current.snapshot).toEqual(AFTER);
+  });
+
+  it("clears loading even when decoding a timed-out response never settles", async () => {
+    vi.setSystemTime(new Date("2026-12-31T12:00:00Z"));
+    let finishBody!: (value: typeof AFTER) => void;
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce({
+        ok: true,
+        headers: response().headers,
+        json: () =>
+          new Promise((resolve) => {
+            finishBody = resolve;
+          }),
+      } as Response)
+      .mockImplementation(async () => response());
+    vi.stubGlobal("fetch", fetcher);
+    const { result } = fixture();
+    let pending!: Promise<unknown>;
+    await act(async () => {
+      pending = result.current.load();
+    });
+    await act(() => vi.advanceTimersByTimeAsync(15_000));
+    expect(result.current.loading).toBe(false);
+    expect(await pending).toBeNull();
+    expect(result.current.snapshot).toEqual(BEFORE);
+    await act(async () => {
+      finishBody(AFTER);
+    });
+    expect(result.current.snapshot).toEqual(BEFORE);
+    await act(async () => {
+      await result.current.load();
+    });
+    expect(result.current.snapshot).toEqual(AFTER);
+  });
+
+  it("does not replace the current edition with an invalid calendar date", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn<typeof fetch>().mockResolvedValue(
+        response({
+          ...AFTER,
+          date: "2027-02-29",
+        })
+      )
+    );
+    const { result } = fixture();
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(result.current.snapshot).toEqual(BEFORE);
+    expect(result.current.loading).toBe(false);
   });
 
   it.each(["", "NaN", "-1", "86400001"])(

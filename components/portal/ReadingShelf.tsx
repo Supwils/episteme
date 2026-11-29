@@ -2,23 +2,23 @@ import Link from "next/link";
 import { pigmentVar } from "@/lib/design/palette";
 import { domainCluster } from "@/lib/knowledge-geometry";
 import { READING_PATHS } from "@/lib/reading-paths";
+import { READING_GUIDES } from "@/lib/reading-guides";
 import { BookShelf, type ShelfBook } from "./BookShelf";
 
 const PREVIEW_CHAPTERS = 4;
 
-/** ④ 读完一个主题：每条阅读路线是一本书，书脊颜色是学科所属簇的颜料，刻度是章数。 */
+/** ④ 读完一个主题：每条阅读路线是一本书，书脊颜色是学科所属簇的颜料，书脊标出章数。 */
 export function ReadingShelf() {
   const books: ShelfBook[] = READING_PATHS.map((path) => {
     const cluster = domainCluster(path.domain);
     return {
       slug: path.slug,
       title: path.title,
-      subtitle: path.subtitle,
+      question: READING_GUIDES[path.slug]?.question ?? path.subtitle,
       domainLabel: path.domainLabel,
       pigment: cluster ? pigmentVar(cluster) : "var(--brass)",
       chapterCount: path.steps.length,
-      preview: path.steps.slice(0, PREVIEW_CHAPTERS).map((step) => step.title),
-      startHref: `${path.steps[0]!.href}?path=${path.slug}&step=1`,
+      preview: path.steps.slice(0, PREVIEW_CHAPTERS).map((step) => [step.title, step.href]),
     };
   });
 

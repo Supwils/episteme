@@ -40,7 +40,7 @@
   display: flex;
   align-items: baseline;
   gap: 0.5rem;
-  padding: 0.3rem 0;
+  padding: 0;
 }
 
 .toc-rail__list li[data-level="3"] {
@@ -67,7 +67,11 @@
 }
 
 .toc-rail__list a {
-  font-size: 0.8125rem;
+  flex: 1;
+  min-width: 0;
+  padding-block: 0.38rem;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--color-fg-muted);
   transition: color var(--duration-fast) var(--ease-paper);
@@ -79,4 +83,72 @@
 
 .toc-rail__list li[data-active] a {
   font-weight: 500;
+}
+
+.toc-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: min(80dvh, 44rem);
+  padding: 0 1rem env(safe-area-inset-bottom);
+  border-top: 1px solid var(--color-border-subtle);
+  border-radius: 1rem 1rem 0 0;
+  background: var(--color-bg-panel);
+}
+.toc-sheet header {
+  flex: none;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+.toc-sheet__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.toc-sheet h2 {
+  font: 600 1.125rem/1.4 var(--font-display);
+}
+.toc-sheet button {
+  min-height: 2.75rem;
+  padding-inline: 0.6rem;
+  color: var(--brass-ink);
+}
+.toc-sheet input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.25rem;
+  background: var(--color-bg-base);
+  font-size: 1rem;
+}
+.toc-sheet__count {
+  margin-top: 0.25rem;
+  color: var(--color-fg-secondary);
+  font-size: 0.8125rem;
+}
+.toc-sheet__links {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: 0.375rem;
+}
+.toc-sheet__links a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 3px solid transparent;
+  color: var(--color-fg-primary);
+  overflow-wrap: anywhere;
+}
+.toc-sheet__links [data-level="3"] {
+  padding-inline-start: 1.75rem;
+  color: var(--color-fg-secondary);
+}
+.toc-sheet__links [aria-current="location"] {
+  border-color: var(--brass-ink);
+  background: var(--color-bg-elevated);
+  color: var(--color-fg-primary);
+  font-weight: 600;
 }

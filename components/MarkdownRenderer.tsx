@@ -20,6 +20,7 @@ interface MarkdownRendererProps {
   accentColor?: string;
   className?: string;
   domain?: string;
+  afterOpeningSection?: React.ReactNode;
 }
 
 /**
@@ -37,6 +38,7 @@ export function MarkdownRenderer({
   accentColor = "#c8a45a",
   className,
   domain = "",
+  afterOpeningSection,
 }: MarkdownRendererProps) {
   const footnotes = extractFootnotes(content);
   const usedHeadingIds = new Set<string>();
@@ -45,6 +47,7 @@ export function MarkdownRenderer({
   const body = sections.map((section, index) => (
     <Fragment key={section.heading?.id ?? `lead-${index}`}>
       {renderSection({ section, ctx })}
+      {index === 0 && afterOpeningSection}
     </Fragment>
   ));
   const notes = Array.from(footnotes, ([id, text]) => ({
@@ -73,7 +76,7 @@ function FootnotesSection({
       <h2 className="md-footnotes__title">脚注</h2>
       <ol>
         {notes.map(({ id, content }) => (
-          <li key={id} id={footnoteDefinitionAnchor(footnotes, id)}>
+          <li key={id} id={footnoteDefinitionAnchor(footnotes, id)} tabIndex={-1}>
             <span className="md-footnotes__id">[{id}]</span>
             {content}
             {footnoteReturnAnchors(footnotes, id).map((anchor, index, anchors) => (

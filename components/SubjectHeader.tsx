@@ -1,19 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AtlasMenu } from "./chrome/AtlasMenu";
 import { MobileNav } from "./MobileNav";
 import { NavDropdown } from "./NavDropdown";
-import type { NavGroup } from "./nav-data";
+import { currentNavLocation, type NavGroup } from "./nav-data";
 import { SearchTrigger } from "./SearchTrigger";
 import { ThemeToggle } from "./ThemeToggle";
 import { getSubjectNav } from "@/lib/subject-nav";
-
-function isItemActive(pathname: string, href: string): boolean {
-  return pathname === href || pathname.startsWith(href + "/");
-}
 
 type Indicator = { left: number; width: number } | null;
 
@@ -37,37 +33,39 @@ export function SubjectHeader({ subject, mark }: { subject: string; mark?: React
     const strip = stripRef.current;
     if (!strip) return;
     const max = strip.scrollWidth - strip.clientWidth;
-    setFade({ start: strip.scrollLeft > 2, end: strip.scrollLeft < max - 2 });
+    const start = strip.scrollLeft > 2;
+    const end = strip.scrollLeft < max - 2;
+    setFade((previous) =>
+      previous.start === start && previous.end === end ? previous : { start, end }
+    );
   }, []);
 
+  // Scroll the strip only. Calling scrollIntoView on a tab can move the
+  // keyboard starting point as well as the whole document.
   useLayoutEffect(() => {
-    const tab = activeRef.current;
-    setIndicator(tab ? { left: tab.offsetLeft, width: tab.offsetWidth } : null);
-  }, [pathname]);
-
-  // Keep the active tab in view when landing deep in a subject. Scrolls the strip
-  // itself: Chrome moves the Tab starting point to whatever scrollIntoView
-  // targets, so the first Tab skipped the skip link and landed in the tabs.
-  useEffect(() => {
-    const strip = stripRef.current;
-    const tab = activeRef.current;
-    if (strip && tab) {
-      strip.scrollLeft = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
-    }
-    measureFade();
-  }, [pathname, measureFade]);
-
-  useEffect(() => {
     const strip = stripRef.current;
     if (!strip) return;
-    const observer = new ResizeObserver(() => {
-      measureFade();
+    const align = () => {
       const tab = activeRef.current;
       setIndicator(tab ? { left: tab.offsetLeft, width: tab.offsetWidth } : null);
-    });
+      if (tab) {
+        const right = tab.offsetLeft + tab.offsetWidth;
+        if (tab.offsetLeft < strip.scrollLeft || right > strip.scrollLeft + strip.clientWidth) {
+          strip.scrollLeft = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
+        }
+      }
+      measureFade();
+    };
+    align();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", align);
+      return () => window.removeEventListener("resize", align);
+    }
+    const observer = new ResizeObserver(align);
     observer.observe(strip);
+    if (activeRef.current) observer.observe(activeRef.current);
     return () => observer.disconnect();
-  }, [measureFade]);
+  }, [pathname, measureFade]);
 
   if (!config) return null;
   const { home, label, accent, items } = config;
@@ -101,7 +99,7 @@ export function SubjectHeader({ subject, mark }: { subject: string; mark?: React
     <header className="border-border-faint bg-bg-overlay sticky top-0 z-50 border-b backdrop-blur-xl">
       <nav
         aria-label={`${label}导航`}
-        className="mx-auto flex h-14 max-w-[1400px] items-center gap-1 px-2 min-[400px]:gap-3 min-[400px]:px-4 sm:px-6 max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-0 max-sm:py-1"
+        className="mx-auto flex h-14 max-w-[1400px] items-center gap-1 px-2 max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-0 max-sm:py-1 min-[400px]:gap-3 min-[400px]:px-4 sm:px-6"
       >
         <Link
           href="/"
@@ -128,19 +126,19 @@ export function SubjectHeader({ subject, mark }: { subject: string; mark?: React
 
         <Link
           href={home}
+          aria-label={label}
           aria-current={onHome ? "page" : undefined}
-          className="font-display flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 text-sm font-semibold tracking-tight transition-opacity hover:opacity-80"
+          className="font-display flex min-h-11 min-w-0 flex-1 items-center gap-1.5 overflow-hidden text-sm font-semibold tracking-tight transition-opacity hover:opacity-80 sm:flex-none sm:gap-2"
           style={{ color: tint }}
         >
           {mark}
-          <span className="hidden sm:inline">{label}</span>
-          <span className="sr-only sm:hidden">{label}</span>
+          <span className="truncate">{label}</span>
         </Link>
 
         <div
           ref={stripRef}
           onScroll={measureFade}
-          className="relative flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-1 overflow-x-auto max-sm:order-last max-sm:w-full max-sm:flex-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          className="relative flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-1 overflow-x-auto [-ms-overflow-style:none] max-sm:order-last max-sm:w-full max-sm:flex-none [&::-webkit-scrollbar]:hidden"
           style={{ maskImage: `linear-gradient(to right, ${fadeMask})` }}
         >
           {/* Vertical centering lives in the inline transform: Tailwind v4's
@@ -159,19 +157,19 @@ export function SubjectHeader({ subject, mark }: { subject: string; mark?: React
             />
           )}
           {items.map((item) => {
-            const active = isItemActive(pathname, item.href);
+            const current = currentNavLocation(pathname, item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                ref={active ? activeRef : undefined}
-                aria-current={active ? "page" : undefined}
+                ref={current ? activeRef : undefined}
+                aria-current={current}
                 className={`relative shrink-0 rounded-full px-3 py-1.5 text-[13px] whitespace-nowrap transition-colors ${
-                  active ? "font-medium" : "text-fg-secondary hover:text-fg-primary"
+                  current ? "font-medium" : "text-fg-secondary hover:text-fg-primary"
                 }`}
                 // Mix toward the theme's foreground so both themes keep the
                 // subject hue while clearing WCAG AA.
-                style={active ? { color: tint } : undefined}
+                style={current ? { color: tint } : undefined}
               >
                 {item.label}
               </Link>

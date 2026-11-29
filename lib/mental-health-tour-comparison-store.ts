@@ -30,10 +30,15 @@ export function isMentalHealthComparisonRecord(
   );
 }
 
-function readRecord(): MentalHealthComparisonRecord | null {
+function readRecord(): MentalHealthComparisonRecord | null | undefined {
+  let raw: string | null;
   try {
-    const raw = window.localStorage.getItem(MENTAL_HEALTH_COMPARISON_STORAGE_KEY);
-    if (!raw) return null;
+    raw = window.localStorage.getItem(MENTAL_HEALTH_COMPARISON_STORAGE_KEY);
+  } catch {
+    return undefined;
+  }
+  if (!raw) return null;
+  try {
     const parsed: unknown = JSON.parse(raw);
     return isMentalHealthComparisonRecord(parsed) ? parsed : null;
   } catch {
@@ -42,41 +47,63 @@ function readRecord(): MentalHealthComparisonRecord | null {
 }
 
 const listeners = new Set<() => void>();
-let storageListenerAttached = false;
+const pendingChecks = new Map<string, boolean>();
+let pendingReplacement = false;
 let recordSnapshot: MentalHealthComparisonRecord | null =
-  typeof window === "undefined" ? null : readRecord();
+  typeof window === "undefined" ? null : (readRecord() ?? null);
 
 function notify(): void {
   for (const listener of listeners) listener();
 }
 
-function persist(next: MentalHealthComparisonRecord | null): void {
+function latestRecord(
+  stored: MentalHealthComparisonRecord | null | undefined
+): MentalHealthComparisonRecord | null {
+  if (pendingReplacement || stored === undefined) return recordSnapshot;
+  if (pendingChecks.size === 0 || !recordSnapshot) return stored;
+
+  const checkedIds = new Set(stored?.checkedIds);
+  for (const [id, checked] of pendingChecks) {
+    if (checked) checkedIds.add(id);
+    else checkedIds.delete(id);
+  }
+  return { ...recordSnapshot, checkedIds: [...checkedIds] };
+}
+
+function persist(next: MentalHealthComparisonRecord | null, canWrite: boolean): void {
   recordSnapshot = next;
-  try {
-    if (next) {
-      window.localStorage.setItem(MENTAL_HEALTH_COMPARISON_STORAGE_KEY, JSON.stringify(next));
-    } else {
-      window.localStorage.removeItem(MENTAL_HEALTH_COMPARISON_STORAGE_KEY);
+  if (canWrite) {
+    try {
+      if (next) {
+        window.localStorage.setItem(MENTAL_HEALTH_COMPARISON_STORAGE_KEY, JSON.stringify(next));
+      } else {
+        window.localStorage.removeItem(MENTAL_HEALTH_COMPARISON_STORAGE_KEY);
+      }
+      pendingChecks.clear();
+      pendingReplacement = false;
+    } catch {
+      // The in-memory record remains usable when browser storage is unavailable.
     }
-  } catch {
-    // The in-memory record remains usable when browser storage is unavailable.
   }
   notify();
 }
 
 function handleStorage(event: StorageEvent): void {
-  if (event.key !== MENTAL_HEALTH_COMPARISON_STORAGE_KEY) return;
-  recordSnapshot = readRecord();
+  if (event.key !== null && event.key !== MENTAL_HEALTH_COMPARISON_STORAGE_KEY) return;
+  recordSnapshot = latestRecord(readRecord());
   notify();
 }
 
 function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  if (!storageListenerAttached) {
+  if (listeners.size === 0) {
     window.addEventListener("storage", handleStorage);
-    storageListenerAttached = true;
+    recordSnapshot = latestRecord(readRecord());
   }
-  return () => listeners.delete(listener);
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size === 0) window.removeEventListener("storage", handleStorage);
+  };
 }
 
 export function readMentalHealthComparisonRecord(): MentalHealthComparisonRecord | null {
@@ -100,22 +127,29 @@ export function useMentalHealthComparisonCheckedIds(): ReadonlySet<string> {
   return useMemo(() => new Set(record?.checkedIds ?? []), [record]);
 }
 
-export function toggleMentalHealthComparisonCheckpoint(checkpointId: string): void {
+export function setMentalHealthComparisonCheckpoint(checkpointId: string, checked: boolean): void {
   if (!VALID_CHECKPOINT_IDS.has(checkpointId)) return;
-  const checked = new Set(recordSnapshot?.checkedIds ?? []);
-  if (checked.has(checkpointId)) checked.delete(checkpointId);
-  else checked.add(checkpointId);
-  persist({
-    schemaVersion: 1,
-    checkedIds: [...checked],
-    updatedAt: new Date().toISOString(),
-  });
+  const stored = readRecord();
+  const checkedIds = new Set(latestRecord(stored)?.checkedIds);
+  if (checked) checkedIds.add(checkpointId);
+  else checkedIds.delete(checkpointId);
+  pendingChecks.set(checkpointId, checked);
+  persist(
+    { schemaVersion: 1, checkedIds: [...checkedIds], updatedAt: new Date().toISOString() },
+    pendingReplacement || stored !== undefined
+  );
+}
+
+function replaceRecord(next: MentalHealthComparisonRecord | null): void {
+  pendingChecks.clear();
+  pendingReplacement = true;
+  persist(next, true);
 }
 
 export function replaceMentalHealthComparisonRecord(record: MentalHealthComparisonRecord): void {
-  persist(record.checkedIds.length > 0 ? record : null);
+  replaceRecord(record.checkedIds.length > 0 ? record : null);
 }
 
 export function resetMentalHealthComparisonRecord(): void {
-  persist(null);
+  replaceRecord(null);
 }

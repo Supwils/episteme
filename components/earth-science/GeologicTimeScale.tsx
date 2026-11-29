@@ -207,12 +207,11 @@ function Bar({
             aria-pressed={isSel}
             aria-label={`${d.zh}，${fmtAge(d.from)} 至 ${fmtAge(d.to)}`}
             title={`${d.zh} ${d.en}`}
-            className="flex min-w-0 items-center justify-center overflow-hidden border-r border-[color:var(--color-bg-near)] px-0.5 transition-all last:border-r-0"
+            className="geologic-time-scale__segment flex min-w-0 items-center justify-center overflow-hidden border-r border-[color:var(--color-bg-near)] px-0.5 transition-all last:border-r-0"
             style={{
               flexBasis: `${pct}%`,
               backgroundColor: `${d.color}${isSel ? "" : "cc"}`,
-              outline: isSel ? "2px solid var(--color-fg-primary)" : "none",
-              outlineOffset: "-2px",
+              boxShadow: isSel ? "inset 0 0 0 2px var(--color-fg-primary)" : undefined,
             }}
           >
             <span className="truncate text-[10px] font-medium text-black/75">{d.zh}</span>
@@ -243,7 +242,7 @@ export function GeologicTimeScale() {
       <div className="px-4 py-5 sm:px-6">
         {/* eon bar — linear over all 4567 Ma; Phanerozoic is only a sliver */}
         <div className="text-fg-disabled mb-1.5 flex justify-between font-mono text-[9px]">
-          <span>46.7 亿年前</span>
+          <span>{(EON_TOTAL / 100).toFixed(2)} 亿年前</span>
           <span>四个宙（按时长）</span>
           <span>至今</span>
         </div>

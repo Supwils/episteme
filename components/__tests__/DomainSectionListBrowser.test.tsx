@@ -32,7 +32,10 @@ const entries: SectionListEntry[] = [
   },
 ];
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  window.history.replaceState(null, "", "/");
+});
 
 function renderBrowser() {
   return render(
@@ -81,6 +84,61 @@ describe("DomainSectionListBrowser", () => {
     expect(screen.getByText("没有匹配的条目")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "清除筛选" }));
     expect(screen.queryByText("社会资本")).toBeTruthy();
+  });
+
+  it("restores a shared search and can widen its category without losing the query", () => {
+    const params = new URLSearchParams({ q: "信任", category: "思想家", from: "read" });
+    window.history.replaceState(null, "", `/sociology/concepts?${params}`);
+    renderBrowser();
+    const input = screen.getByRole<HTMLInputElement>("searchbox", { name: "搜索本板块文章" });
+    expect(input.value).toBe("信任");
+    fireEvent.click(screen.getByRole("button", { name: "查看所有分类的结果" }));
+    expect(screen.getByRole("link", { name: "社会资本" })).toBeTruthy();
+    expect(document.activeElement).toBe(input);
+    expect(new URLSearchParams(window.location.search).get("q")).toBe("信任");
+    expect(new URLSearchParams(window.location.search).get("from")).toBe("read");
+    expect(new URLSearchParams(window.location.search).has("category")).toBe(false);
+  });
+
+  it("preserves a fresh filter when opening an article without first blurring the search", () => {
+    const sectionPath = "/computer-science/systems";
+    const articlePath = `${sectionPath}/chord-2001`;
+    window.history.replaceState(null, "", `${sectionPath}?from=atlas`);
+    const renderSystems = () =>
+      render(
+        <DomainSectionListBrowser
+          domain="computer-science"
+          section="systems"
+          accent="#7a8f5a"
+          entries={[
+            { ...entries[0]!, slug: "chord-2001", title: "Chord", tags: ["手指表"] },
+            { ...entries[1]!, slug: "chubby-2006", title: "Chubby" },
+          ]}
+          badges={{}}
+        />
+      );
+    const list = renderSystems();
+    const input = screen.getByRole<HTMLInputElement>("searchbox");
+    input.focus();
+    fireEvent.change(input, { target: { value: "手指表" } });
+    const article = screen.getByRole("link", { name: "Chord" });
+    expect(article.getAttribute("href")).toBe(articlePath);
+    const preventNavigation = (event: MouseEvent) => event.preventDefault();
+    document.addEventListener("click", preventNavigation);
+    try {
+      fireEvent.click(article, { ctrlKey: true });
+      expect(new URLSearchParams(window.location.search).has("q")).toBe(false);
+      fireEvent.click(article, { detail: 0 });
+      expect(document.activeElement).toBe(input);
+      expect(new URLSearchParams(window.location.search).get("q")).toBe("手指表");
+      expect(new URLSearchParams(window.location.search).get("from")).toBe("atlas");
+    } finally {
+      document.removeEventListener("click", preventNavigation);
+    }
+    list.unmount();
+    renderSystems();
+    expect(screen.getByRole<HTMLInputElement>("searchbox").value).toBe("手指表");
+    expect(screen.queryByRole("link", { name: "Chubby" })).toBeNull();
   });
 
   it("renders precomputed cross-domain badge data without the server index", () => {

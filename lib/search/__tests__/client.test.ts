@@ -6,8 +6,10 @@ import {
   isSafeSearchHit,
   loadArtifact,
   SEARCH_WORKER_COLD_TIMEOUT_MS,
+  SEARCH_WORKER_TIMEOUT_MS,
 } from "../client";
 import { SEARCH_INDEX_URL, SEARCH_INDEX_VERSION } from "../types";
+import type { WorkerRequest, WorkerResponse } from "../worker-runtime";
 
 const artifactJson = readFileSync("public/search-index.json", "utf-8");
 
@@ -84,12 +86,49 @@ describe("createSearchClient without a Worker", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  it("skips a cancelled main-thread query without evicting the shared index load", async () => {
+    vi.stubGlobal("Worker", undefined);
+    const fetchMock = mockFetch(artifactJson);
+    let release!: (data: unknown) => void;
+    const body = new Promise((resolve) => (release = resolve));
+    fetchMock.mockResolvedValueOnce({ ok: true, json: () => body });
+    const controller = new AbortController();
+    const onUnavailable = vi.fn();
+    const client = createSearchClient();
+    const obsolete = client.search("热力学", 5, { signal: controller.signal, onUnavailable });
+    const active = client.search("量子纠缠", 5);
+    controller.abort();
+    release(JSON.parse(artifactJson));
+
+    await expect(obsolete).resolves.toEqual([]);
+    expect((await active).length).toBeGreaterThan(0);
+    expect(onUnavailable).not.toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    client.dispose();
+  });
+
   it("reports no results rather than throwing when the index cannot load", async () => {
     vi.stubGlobal("Worker", undefined);
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
 
     const client = createSearchClient();
+    const onUnavailable = vi.fn();
+    await expect(client.search("熵", 5, { onUnavailable })).resolves.toEqual([]);
+    expect(onUnavailable).toHaveBeenCalledTimes(1);
+  });
+
+  it("retries after receiving an index with missing documents", async () => {
+    vi.stubGlobal("Worker", undefined);
+    const fetchMock = mockFetch(artifactJson);
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ ...JSON.parse(artifactJson), docs: undefined }),
+    });
+
+    const client = createSearchClient();
     await expect(client.search("熵", 5)).resolves.toEqual([]);
+    expect((await client.search("熵", 5)).length).toBeGreaterThan(0);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it("schedules warmup on idle instead of parsing inside the open handler", async () => {
@@ -111,6 +150,108 @@ describe("createSearchClient without a Worker", () => {
 });
 
 describe("createSearchClient with a Worker", () => {
+  function stubWorkerResponses() {
+    const posted: WorkerRequest[] = [];
+    const terminate = vi.fn();
+    let emit: (message: WorkerResponse) => void;
+    class FakeWorker {
+      onmessage: ((event: { data: WorkerResponse }) => void) | null = null;
+      terminate = terminate;
+      constructor() {
+        emit = (data) => this.onmessage?.({ data });
+      }
+      postMessage(message: WorkerRequest) {
+        posted.push(message);
+      }
+    }
+    vi.stubGlobal("Worker", FakeWorker);
+    return { posted, terminate, send: (message: WorkerResponse) => emit(message) };
+  }
+
+  it("cancels an obsolete Worker query without falling back when its deadline passes", async () => {
+    vi.useFakeTimers();
+    const fetchMock = mockFetch(artifactJson);
+    const worker = stubWorkerResponses();
+    const controller = new AbortController();
+    const onUnavailable = vi.fn();
+    const client = createSearchClient();
+    worker.send({ type: "ready" });
+    const obsolete = client.search("旧词", 5, { signal: controller.signal, onUnavailable });
+    controller.abort();
+    const active = client.search("新词", 5);
+    worker.send({ type: "result", id: 2, hits: [] });
+    await expect(active).resolves.toEqual([]);
+
+    await vi.advanceTimersByTimeAsync(SEARCH_WORKER_TIMEOUT_MS);
+    expect(worker.terminate).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+    await expect(obsolete).resolves.toEqual([]);
+    expect(onUnavailable).not.toHaveBeenCalled();
+
+    worker.send({ type: "error", id: 1, message: "obsolete request" });
+    const next = client.search("后来", 5);
+    expect(worker.posted.at(-1)).toMatchObject({ type: "search", query: "后来" });
+    worker.send({ type: "result", id: 3, hits: [] });
+    await expect(next).resolves.toEqual([]);
+    client.dispose();
+  });
+
+  it("keeps the worker after grouped protocol errors and recovers on the next search", async () => {
+    vi.useFakeTimers();
+    const timer = vi.spyOn(globalThis, "setTimeout");
+    const worker = stubWorkerResponses();
+    const fetchMock = mockFetch(artifactJson);
+    const client = createSearchClient();
+    client.warmup();
+    const first = client.search("热力学", 5);
+    const second = client.search("量子纠缠", 5);
+    worker.send({ type: "error", message: "index temporarily unavailable" });
+    worker.send({ type: "error", id: 1, message: "index temporarily unavailable" });
+    worker.send({ type: "error", id: 2, message: "index temporarily unavailable" });
+    const [firstHits, secondHits] = await Promise.all([first, second]);
+    expect(firstHits.length).toBeGreaterThan(0);
+    expect(secondHits.length).toBeGreaterThan(0);
+    expect(worker.terminate).not.toHaveBeenCalled();
+
+    worker.send({ type: "error", id: 99, message: "unknown request" });
+    worker.send({ type: "result", id: 2, hits: [] });
+    const recovery = client.search("热力学", 5);
+    expect(worker.posted.at(-1)).toMatchObject({ type: "search", id: 3 });
+    expect(timer).toHaveBeenLastCalledWith(expect.any(Function), SEARCH_WORKER_COLD_TIMEOUT_MS);
+    worker.send({ type: "result", id: 3, hits: firstHits });
+    await expect(recovery).resolves.toEqual(firstHits);
+
+    const warm = client.search("量子纠缠", 5);
+    expect(timer).toHaveBeenLastCalledWith(expect.any(Function), SEARCH_WORKER_TIMEOUT_MS);
+    worker.send({ type: "result", id: 4, hits: secondHits });
+    await expect(warm).resolves.toEqual(secondHits);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    client.dispose();
+  });
+
+  it("retires the worker when a fresh retry still has a protocol error", async () => {
+    const worker = stubWorkerResponses();
+    const fetchMock = mockFetch(artifactJson);
+    const client = createSearchClient();
+    const first = client.search("热力学", 5);
+    worker.send({ type: "error", id: 1, message: "index unavailable" });
+    expect((await first).length).toBeGreaterThan(0);
+    expect(worker.terminate).not.toHaveBeenCalled();
+
+    const retry = client.search("量子纠缠", 5);
+    const other = client.search("潮汐", 5);
+    worker.send({ type: "error", id: 2, message: "index still unavailable" });
+    worker.send({ type: "result", id: 3, hits: [] });
+    const [retryHits, otherHits] = await Promise.all([retry, other]);
+    expect(retryHits.length).toBeGreaterThan(0);
+    expect(otherHits.length).toBeGreaterThan(0);
+    expect(worker.terminate).toHaveBeenCalledTimes(1);
+    expect((await client.search("热力学", 5)).length).toBeGreaterThan(0);
+    expect(worker.posted).toHaveLength(3);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    client.dispose();
+  });
+
   it("answers title queries through the worker protocol", async () => {
     class FakeWorker {
       onmessage: ((event: MessageEvent) => void) | null = null;
@@ -143,9 +284,11 @@ describe("createSearchClient with a Worker", () => {
     vi.stubGlobal("Worker", FakeWorker);
 
     const client = createSearchClient();
-    const hits = await client.search("热力学", 5);
+    const onUnavailable = vi.fn();
+    const hits = await client.search("热力学", 5, { onUnavailable });
 
     expect(hits[0]?.url).toBe("/universe-physics/physics/thermodynamics");
+    expect(onUnavailable).not.toHaveBeenCalled();
     client.dispose();
   });
 
@@ -210,6 +353,46 @@ describe("createSearchClient with a Worker", () => {
     const hits = await searchPromise;
     expect(hits.length).toBeGreaterThan(0);
     expect(hits[0]!.url.startsWith("/")).toBe(true);
+    client.dispose();
+  });
+
+  it("settles a hung fallback body for every waiting query and permits a fresh load", async () => {
+    class FakeWorker {
+      onerror: ((event: ErrorEvent) => void) | null = null;
+      constructor() {
+        queueMicrotask(() => this.onerror?.(new ErrorEvent("error")));
+      }
+      postMessage() {}
+      terminate() {}
+    }
+    vi.useFakeTimers();
+    vi.stubGlobal("Worker", FakeWorker);
+    const fetchMock = mockFetch(artifactJson);
+    let started!: () => void;
+    const bodyStarted = new Promise<void>((resolve) => (started = resolve));
+    let rejectOldBody!: (error: Error) => void;
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: () => {
+        started();
+        return new Promise((_resolve, reject) => (rejectOldBody = reject));
+      },
+    });
+
+    const client = createSearchClient();
+    const searches = [client.search("热力学", 5), client.search("量子纠缠", 5)];
+    await bodyStarted;
+    const signal = fetchMock.mock.calls[0]?.[1]?.signal;
+    await vi.advanceTimersByTimeAsync(SEARCH_WORKER_COLD_TIMEOUT_MS);
+    expect(signal?.aborted).toBe(true);
+    await expect(Promise.all(searches)).resolves.toEqual([[], []]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    expect((await client.search("量子纠缠", 5)).length).toBeGreaterThan(0);
+    rejectOldBody(new Error("old response failed after expiry"));
+    await vi.advanceTimersByTimeAsync(0);
+    expect((await client.search("热力学", 5)).length).toBeGreaterThan(0);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
     client.dispose();
   });
 

@@ -47,34 +47,36 @@ export function MarkdownCodeBlock({
   }, [code]);
 
   return (
-    <div className="group/code border-border-faint relative my-6 overflow-hidden rounded-lg border">
-      {language ? (
-        <div className="border-border-faint bg-bg-elevated/50 border-b px-4 py-1.5">
+    <div className="border-border-faint my-6 overflow-hidden rounded-lg border">
+      <div
+        className={`border-border-faint bg-bg-elevated/50 flex items-center gap-2 border-b px-4 py-1.5 ${language ? "" : "print-hidden"}`}
+      >
+        {language ? (
           <span
             className="font-mono text-[10px] tracking-[0.15em] uppercase"
             style={{ color: `color-mix(in oklab, ${accentColor} 42%, var(--color-fg-primary))` }}
           >
             {language}
           </span>
-        </div>
-      ) : null}
+        ) : null}
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="print-hidden border-border-faint bg-bg-panel/80 text-fg-primary hover:bg-bg-elevated ml-auto shrink-0 rounded-md border px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors"
+          aria-label={copied ? "已复制" : "复制代码"}
+        >
+          {copied ? "已复制 ✓" : "复制"}
+        </button>
+      </div>
       <pre tabIndex={0} className="bg-bg-elevated overflow-x-auto p-4">
         <code className="text-fg-primary font-mono text-sm leading-relaxed">{code}</code>
       </pre>
-      <button
-        type="button"
-        onClick={handleCopy}
-        className="border-border-faint bg-bg-panel/80 text-fg-primary hover:bg-bg-elevated absolute top-2 right-2 rounded-md border px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase opacity-0 backdrop-blur-sm transition-opacity group-focus-within/code:opacity-100 group-hover/code:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
-        aria-label={copied ? "已复制" : "复制代码"}
-      >
-        {copied ? "已复制 ✓" : "复制"}
-      </button>
       <span
         role="status"
         className={
           copyError
-            ? "border-border-faint text-fg-muted block border-t px-4 py-2 text-xs"
-            : "sr-only"
+            ? "print-hidden border-border-faint text-fg-muted block border-t px-4 py-2 text-xs"
+            : "print-hidden sr-only"
         }
       >
         {copyError ? "复制失败，请手动选择代码，或重试。" : copied ? "代码已复制。" : ""}

@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { DomainError } from "@/components/domain/DomainError";
 import { DomainNotFound } from "@/components/domain/DomainNotFound";
 import { queryFromPath } from "@/components/chrome/UnchartedSearch";
+import DailyError from "@/app/daily/error";
 
 const refresh = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", async (importOriginal) => ({
@@ -28,6 +29,12 @@ describe("DomainError", () => {
     expect(screen.getByRole("link", { name: "返回哲学思想" }).getAttribute("href")).toBe(
       "/philosophy"
     );
+  });
+
+  it("offers a way back to the homepage when daily knowledge cannot load", () => {
+    render(<DailyError error={new Error("Unavailable")} reset={vi.fn()} />);
+    expect(screen.getByRole("button", { name: "重试" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "返回首页" }).getAttribute("href")).toBe("/");
   });
 });
 

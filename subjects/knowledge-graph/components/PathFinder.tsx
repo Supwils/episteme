@@ -6,6 +6,7 @@ import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { clsx } from "clsx";
+import { availableScientistArticleHref } from "@/lib/scientist-article-href";
 import type { GraphNode } from "../data/types";
 import type { ThoughtTour } from "../data/thought-tours";
 import { DOMAIN_COLORS } from "../lib/constants";
@@ -271,6 +272,7 @@ export function PathFinder({
   const activeTourNode = activeTourSteps[activeStepIndex]
     ? (nodeMap.get(activeTourSteps[activeStepIndex]!.nodeId) ?? null)
     : null;
+  const activeTourArticleHref = availableScientistArticleHref(activeTourNode?.url);
 
   useEffect(() => {
     if (activeStepIndex >= activeTourSteps.length) {
@@ -605,9 +607,9 @@ export function PathFinder({
                         {activeTourNode.label}
                       </h3>
                     ) : null}
-                    {activeTourNode?.url ? (
+                    {activeTourArticleHref ? (
                       <Link
-                        href={activeTourNode.url}
+                        href={activeTourArticleHref}
                         className="text-fg-primary hover:text-fg-primary mt-2 inline-flex min-h-8 items-center border-b border-indigo-300/40 text-[10px] transition-colors hover:border-indigo-200"
                       >
                         阅读当前文章 →

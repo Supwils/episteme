@@ -4,7 +4,7 @@ import { collectArticles } from "../articles";
 import { buildCorpus } from "../corpus";
 import { toSearchableText } from "../extract";
 import { isEmptyPhraseCorpus, parsePhraseCorpusArtifact } from "../corpus-store";
-import type { SearchDoc } from "../types";
+import { SEARCH_INDEX_VERSION, type SearchDoc } from "../types";
 
 /**
  * Production reads the generated corpus; `pnpm dev` rebuilds it from `content/`
@@ -40,33 +40,75 @@ describe.skipIf(!existsSync("generated/corpus.txt"))("phrase corpus", () => {
 });
 
 describe("parsePhraseCorpusArtifact", () => {
+  const article: SearchDoc = {
+    t: "熵",
+    s: "",
+    u: "/universe-physics/physics/thermodynamics",
+    c: "physics",
+    k: "article",
+  };
+
   it("rejects metadata whose offsets and docs do not line up", () => {
     expect(() =>
-      parsePhraseCorpusArtifact("abc", JSON.stringify({ offsets: [0], docs: [] }))
+      parsePhraseCorpusArtifact(
+        "abc",
+        JSON.stringify({ v: SEARCH_INDEX_VERSION, offsets: [0], docs: [] })
+      )
     ).toThrow(/mismatch/);
     expect(() =>
-      parsePhraseCorpusArtifact("abc", JSON.stringify({ offsets: "nope", docs: [] }))
+      parsePhraseCorpusArtifact(
+        "abc",
+        JSON.stringify({ v: SEARCH_INDEX_VERSION, offsets: "nope", docs: [] })
+      )
     ).toThrow(/invalid corpus meta/);
+  });
+
+  it.each([undefined, SEARCH_INDEX_VERSION + 1])("rejects corpus meta version %s", (v) => {
+    expect(() =>
+      parsePhraseCorpusArtifact("abc", JSON.stringify({ v, offsets: [0], docs: [article] }))
+    ).toThrow(/invalid corpus meta version/);
+  });
+
+  it("rejects a non-string URL with matching offsets and version", () => {
+    expect(() =>
+      parsePhraseCorpusArtifact(
+        "abc",
+        JSON.stringify({ v: SEARCH_INDEX_VERSION, offsets: [0], docs: [{ ...article, u: 42 }] })
+      )
+    ).toThrow(/invalid corpus document fields/);
   });
 
   it("accepts a matching artifact", () => {
     const parsed = parsePhraseCorpusArtifact(
       "abc",
-      JSON.stringify({
-        offsets: [0],
-        docs: [
-          {
-            t: "熵",
-            s: "",
-            u: "/universe-physics/physics/thermodynamics",
-            c: "physics",
-            k: "article",
-          },
-        ],
-      })
+      JSON.stringify({ v: SEARCH_INDEX_VERSION, offsets: [0], docs: [article] })
     );
     expect(parsed.docs).toHaveLength(1);
     expect(isEmptyPhraseCorpus(parsed)).toBe(false);
+  });
+
+  it.each([
+    { reason: "nonzero start", text: "abc", offsets: [1] },
+    { reason: "truncated corpus", text: "abc", offsets: [0, 4] },
+    { reason: "non-separator boundary", text: "ab\nc", offsets: [0, 2] },
+    { reason: "unlisted block", text: "a\nb", offsets: [0] },
+    { reason: "text without documents", text: "abc", offsets: [] },
+    { reason: "code-point boundary", text: "𠀀\nc", offsets: [0, 2] },
+  ])("rejects invalid offsets ($reason)", ({ text, offsets }) => {
+    expect(() =>
+      parsePhraseCorpusArtifact(
+        text,
+        JSON.stringify({ v: SEARCH_INDEX_VERSION, offsets, docs: offsets.map(() => article) })
+      )
+    ).toThrow(/invalid corpus offsets/);
+  });
+
+  it("accepts UTF-16 offsets and a trailing empty article", () => {
+    const parsed = parsePhraseCorpusArtifact(
+      "𠀀\n",
+      JSON.stringify({ v: SEARCH_INDEX_VERSION, offsets: [0, 3], docs: [article, article] })
+    );
+    expect(parsed.corpus.offsets).toEqual([0, 3]);
   });
 
   it("treats a zero-length fallback as empty so it is not process-cached", () => {

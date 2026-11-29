@@ -1,8 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { clsx } from "clsx";
+import type { GraphNode as FullGraphNode } from "../data/types";
+import { DOMAIN_COLORS } from "../lib/constants";
+import { DOMAIN_META } from "./detail-panel/constants";
 
 export type GraphNode = {
   id: string;
@@ -35,24 +38,9 @@ const NODE_TYPES = [
   { id: "experiment", label: "实验" },
 ] as const;
 
-const DOMAINS = [
-  { id: "physics", label: "物理", color: "#6366f1" },
-  { id: "history", label: "历史", color: "#f59e0b" },
-  { id: "philosophy", label: "哲学", color: "#10b981" },
-  { id: "life-science", label: "生命科学", color: "#ec4899" },
-] as const;
-
 const TYPE_LABEL_MAP: Record<string, string> = Object.fromEntries(
   NODE_TYPES.map((t) => [t.id, t.label])
 );
-
-const DOMAIN_LABEL_MAP: Record<string, string> = Object.fromEntries(
-  DOMAINS.map((d) => [d.id, d.label])
-);
-
-function getDomainColor(domainId: string): string {
-  return DOMAINS.find((d) => d.id === domainId)?.color ?? "#9ca3af";
-}
 
 function highlightMatch(text: string, query: string): React.ReactNode {
   if (!query.trim()) return text;
@@ -107,62 +95,48 @@ export function GraphSearch({
   const searchRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const inputRef = useRef<HTMLInputElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
 
   const flatResults = flattenResults(searchResults);
   const showAutocomplete = isSearchFocused && searchQuery.length > 0 && flatResults.length > 0;
+  const activeOptionId =
+    showAutocomplete && flatResults[activeIndex] ? `${listId}-${activeIndex}` : undefined;
+  const closeSuggestions = useCallback(() => {
+    setIsSearchFocused(false);
+    setActiveIndex(-1);
+  }, []);
 
   useEffect(() => {
     setActiveIndex(-1);
   }, [searchQuery]);
 
   useEffect(() => {
-    if (activeIndex >= 0 && listRef.current) {
-      const items = listRef.current.querySelectorAll("[data-result-item]");
-      items[activeIndex]?.scrollIntoView({ block: "nearest" });
+    if (activeOptionId) {
+      document.getElementById(activeOptionId)?.scrollIntoView({ block: "nearest" });
     }
-  }, [activeIndex]);
-
-  useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if ((e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey))) && !e.defaultPrevented) {
-        const target = e.target as HTMLElement;
-        if (
-          target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.isContentEditable
-        ) {
-          return;
-        }
-        e.preventDefault();
-        inputRef.current?.focus();
-      }
-    }
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [activeOptionId]);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
-        setIsSearchFocused(false);
+        closeSuggestions();
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  }, [closeSuggestions]);
 
   const handleSearchSelect = useCallback(
     (nodeId: string) => {
       onSearchSelect(nodeId);
-      setIsSearchFocused(false);
-      setActiveIndex(-1);
+      closeSuggestions();
     },
-    [onSearchSelect]
+    [closeSuggestions, onSearchSelect]
   );
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
+      if (e.nativeEvent.isComposing || e.keyCode === 229) return;
       if (!showAutocomplete) {
         if (e.key === "Escape") {
           onSearchChange("");
@@ -201,7 +175,13 @@ export function GraphSearch({
   let flatIdx = 0;
 
   return (
-    <div className="relative max-w-[280px] min-w-[140px] flex-1" ref={searchRef}>
+    <div
+      className="relative max-w-[280px] min-w-[140px] flex-1"
+      ref={searchRef}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeSuggestions();
+      }}
+    >
       <div
         className={clsx(
           "flex items-center gap-2 rounded-lg border px-2.5 py-1.5 transition-all duration-200",
@@ -230,12 +210,14 @@ export function GraphSearch({
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           onFocus={() => setIsSearchFocused(true)}
+          onKeyDown={handleKeyDown}
           placeholder="搜索节点…… (按 / 聚焦)"
           className="text-fg-secondary placeholder:text-fg-disabled w-full bg-transparent text-xs outline-none"
           aria-label="搜索知识图谱节点"
           role="combobox"
           aria-expanded={showAutocomplete}
-          aria-controls="search-results"
+          aria-controls={showAutocomplete ? listId : undefined}
+          aria-activedescendant={activeOptionId}
           aria-autocomplete="list"
         />
         {searchQuery && (
@@ -271,16 +253,17 @@ export function GraphSearch({
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
             transition={{ duration: reducedMotion ? 0 : 0.15 }}
             className="border-border-faint bg-bg-floating absolute top-full right-0 left-0 z-50 mt-1 max-h-[280px] overflow-y-auto overscroll-contain rounded-lg border shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-xl"
-            id="search-results"
+            id={listId}
             role="listbox"
             aria-label="搜索结果"
           >
             {searchResults.map((group) => {
-              const domainColor = getDomainColor(group.domain);
-              const domainLabel = DOMAIN_LABEL_MAP[group.domain] ?? group.domain;
+              const domainColor = DOMAIN_COLORS[group.domain] ?? "#9ca3af";
+              const domainLabel =
+                DOMAIN_META[group.domain as FullGraphNode["domain"]]?.label ?? group.domain;
               return (
-                <div key={group.domain}>
-                  <div className="flex items-center gap-1.5 px-3 pt-2 pb-1" role="presentation">
+                <div key={group.domain} role="group" aria-label={domainLabel}>
+                  <div className="flex items-center gap-1.5 px-3 pt-2 pb-1" aria-hidden="true">
                     <span
                       className="h-1.5 w-1.5 shrink-0 rounded-full"
                       style={{ backgroundColor: domainColor }}
@@ -296,10 +279,10 @@ export function GraphSearch({
                     return (
                       <button
                         key={item.node.id}
-                        id={`search-result-${idx}`}
-                        data-result-item
+                        id={`${listId}-${idx}`}
                         type="button"
                         role="option"
+                        tabIndex={-1}
                         aria-selected={isActive}
                         onClick={() => handleSearchSelect(item.node.id)}
                         onMouseEnter={() => setActiveIndex(idx)}

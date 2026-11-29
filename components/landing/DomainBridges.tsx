@@ -24,13 +24,14 @@ export function DomainBridges({ bridges }: { bridges: DomainBridge[] }) {
       <h2 id="landing-bridges" className="landing-block__title">
         与其他领域的桥
       </h2>
-      <p className="landing-block__note">正文里的内链跨到别的学科，最常在这些地方相遇。</p>
+      <p className="landing-block__note">沿着文章之间的引用，看看一个问题如何延伸到另一门学科。</p>
       <div className="bridges">
         <svg
           className="bridges__arcs"
           viewBox={`0 0 ${ORIGIN_X + REACH} ${height}`}
           width={ORIGIN_X + REACH}
           height={height}
+          preserveAspectRatio="none"
           aria-hidden
           focusable="false"
         >
@@ -41,6 +42,7 @@ export function DomainBridges({ bridges }: { bridges: DomainBridge[] }) {
                 key={bridge.domain}
                 d={`M ${ORIGIN_X} ${originY} C ${ORIGIN_X + REACH * 0.6} ${originY}, ${ORIGIN_X + REACH * 0.4} ${y}, ${ORIGIN_X + REACH} ${y}`}
                 strokeWidth={1 + (bridge.links / strongest) * 3}
+                vectorEffect="non-scaling-stroke"
               />
             );
           })}
@@ -48,17 +50,18 @@ export function DomainBridges({ bridges }: { bridges: DomainBridge[] }) {
         </svg>
         <ol className="bridges__list">
           {rows.map((bridge) => (
-            <li key={bridge.domain} className="bridges__row" style={{ height: ROW }}>
-              <Seal domain={bridge.domain as keyof typeof DOMAIN_SEALS} size={26} label={false} />
-              <span className="bridges__text">
-                <Link href={`/${bridge.domain}`} className="bridges__domain">
-                  {DOMAIN_SEALS[bridge.domain as keyof typeof DOMAIN_SEALS].name}
-                </Link>
-                <span className="bridges__via">
-                  {bridge.links} 条内链 · 常在
-                  <Link href={bridge.via.url}>{bridge.via.title}</Link>
+            <li key={bridge.domain} className="bridges__row">
+              <Link href={`/${bridge.domain}`} className="bridges__domain">
+                <Seal domain={bridge.domain as keyof typeof DOMAIN_SEALS} size={26} label={false} />
+                <span>
+                  <strong>{DOMAIN_SEALS[bridge.domain as keyof typeof DOMAIN_SEALS].name}</strong>
+                  <small>{bridge.links} 处关联</small>
                 </span>
-              </span>
+              </Link>
+              <Link href={bridge.via.url} className="bridges__via">
+                <span>{bridge.via.title}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
             </li>
           ))}
         </ol>

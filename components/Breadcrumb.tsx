@@ -41,73 +41,49 @@ function Chevron() {
   );
 }
 
-export default function Breadcrumb(props: BreadcrumbProps) {
-  if ("items" in props && props.items) {
-    return (
-      <nav
-        aria-label="当前位置"
-        className="text-fg-secondary mb-8 flex items-center gap-1.5 overflow-hidden font-mono text-[10px] tracking-[0.18em] uppercase"
-      >
-        <Link
-          href="/"
-          className="hover:text-fg-secondary hover:decoration-accent-gold/30 shrink-0 transition-colors duration-200 hover:underline hover:underline-offset-4"
-        >
-          首页
-        </Link>
-        {props.items.map((item, i) => (
-          // Linked crumbs must never shrink (their label is a `shrink-0` Link
-          // that would overflow and overlap the next crumb); only the current
-          // title crumb may shrink so its inner `truncate` can engage.
-          <span
-            key={i}
-            className={
-              item.href ? "flex shrink-0 items-center gap-1.5" : "flex min-w-0 items-center gap-1.5"
-            }
-          >
-            <Chevron />
-            {item.href ? (
-              <Link
-                href={item.href}
-                className="hover:text-fg-secondary hover:decoration-accent-gold/30 shrink-0 transition-colors duration-200 hover:underline hover:underline-offset-4"
-              >
-                {item.label}
-              </Link>
-            ) : (
-              <span className="text-fg-secondary min-w-0 truncate">{item.label}</span>
-            )}
-          </span>
-        ))}
-      </nav>
-    );
-  }
+const LINK_CLASS =
+  "hover:text-fg-secondary hover:decoration-accent-gold/30 transition-colors duration-200 hover:underline hover:underline-offset-4";
 
-  const { category, currentTitle, domain = "philosophy" } = props as BreadcrumbLegacyProps;
-  const label = CATEGORY_LABELS[category] ?? category;
+export default function Breadcrumb(props: BreadcrumbProps) {
+  let items = props.items;
+  if (!items) {
+    const { category, currentTitle, domain = "philosophy" } = props as BreadcrumbLegacyProps;
+    items = [];
+    if (category) {
+      items.push({ label: CATEGORY_LABELS[category] ?? category, href: `/${domain}/${category}` });
+    }
+    items.push({ label: currentTitle });
+  }
 
   return (
     <nav
       aria-label="当前位置"
-      className="text-fg-secondary mb-8 flex items-center gap-1.5 overflow-hidden font-mono text-[10px] tracking-[0.18em] uppercase"
+      className="text-fg-secondary mb-8 font-mono text-[10px] tracking-[0.18em] uppercase"
     >
-      <Link
-        href="/"
-        className="hover:text-fg-secondary hover:decoration-accent-gold/30 shrink-0 transition-colors duration-200 hover:underline hover:underline-offset-4"
-      >
-        首页
-      </Link>
-      <Chevron />
-      {category && (
-        <>
-          <Link
-            href={`/${domain}/${category}`}
-            className="hover:text-fg-secondary hover:decoration-accent-gold/30 shrink-0 transition-colors duration-200 hover:underline hover:underline-offset-4"
-          >
-            {label}
+      <ol role="list" className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
+        <li>
+          <Link href="/" className={LINK_CLASS}>
+            首页
           </Link>
-          <Chevron />
-        </>
-      )}
-      <span className="text-fg-secondary min-w-0 truncate">{currentTitle}</span>
+        </li>
+        {items.map((item, index) => (
+          <li key={index} className="flex max-w-full min-w-0 items-center gap-1.5">
+            <Chevron />
+            {item.href ? (
+              <Link href={item.href} className={LINK_CLASS}>
+                {item.label}
+              </Link>
+            ) : (
+              <span
+                aria-current={index === items.length - 1 ? "page" : undefined}
+                className="min-w-0 truncate"
+              >
+                {item.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
     </nav>
   );
 }

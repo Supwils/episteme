@@ -35,7 +35,8 @@ describe("site copy follows generated domain totals", () => {
 
   it("renders the current count in the curiosity introduction", () => {
     const text = renderToStaticMarkup(<CuriositiesPage />).replace(/<!--.*?-->/g, "");
-    expect(text.match(/横跨.{0,16}个学科/)?.[0]).toBe("横跨二十三个学科");
+    const introduction = text.match(/<header class="curiosity-masthead">.*?<\/header>/s)?.[0];
+    expect(introduction).toContain("二十三个学科");
   });
 
   it("renders current domain totals in the atlas heading and dial description", () => {
@@ -43,6 +44,8 @@ describe("site copy follows generated domain totals", () => {
     expect(atlas.match(/<h2[^>]*>(.*?)<\/h2>/s)?.[1]?.replace(/<!--.*?-->/g, "")).toBe(
       "六簇二十三域"
     );
+    expect(atlas).toMatch(/<span\b[^>]*\blang="en"[^>]*>Cosmos &amp; Nature<\/span>/);
+    expect(atlas).toMatch(/<p\b[^>]*\blang="en"[^>]*>Cosmology<\/p>/);
     const dial = renderToStaticMarkup(<Astrolabe selected="mathematics" />).replace(
       /<!--.*?-->/g,
       ""

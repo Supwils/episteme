@@ -1,5 +1,6 @@
 import { el } from '../../lib/dom.js';
 import { SCHOLARLY_TITLES } from '@/content/human-history/data/scholarly-titles.js';
+import { isInOpenDialog } from '@/components/interaction/dialog-events';
 import { loadScholarlyDetail } from '../../lib/scholarly-data';
 import { saveReadingProgress } from '../../lib/reading-progress.js';
 import { renderReferences } from '../../lib/references.js';
@@ -12,7 +13,9 @@ export function hasScholarlyDetail(title) {
 
 function attachOverlay(overlay, onClose) {
   overlay.addEventListener('click', (e) => { if (e.target === overlay) onClose(); });
-  const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+  const onKey = (e) => {
+    if (e.key === 'Escape' && !e.defaultPrevented && !isInOpenDialog(e.target)) onClose();
+  };
   document.addEventListener('keydown', onKey);
   document.body.appendChild(overlay);
   activeCleanup = () => {
@@ -21,12 +24,22 @@ function attachOverlay(overlay, onClose) {
     activeCleanup = null;
   };
   requestAnimationFrame(() => {
+    if (!overlay.isConnected) return;
     overlay.classList.add('open');
     overlay.querySelector('.modal-close')?.focus();
   });
 }
 
-function showScholarlyLoading(eventTitle) {
+function closeAndRestoreFocus(overlay, returnFocus) {
+  if (!overlay.isConnected) return;
+  const focusWasInOverlay = overlay.contains(document.activeElement);
+  cleanupScholarlyModal();
+  if (focusWasInOverlay && returnFocus?.isConnected) {
+    returnFocus.focus({ preventScroll: true });
+  }
+}
+
+function showScholarlyLoading(eventTitle, returnFocus) {
   const overlay = el('div', { class: 'modal-overlay scholarly-overlay' });
   overlay.innerHTML = `
     <div class="modal-card scholarly-modal" role="dialog" aria-modal="true" aria-busy="true" aria-label="深度阅读：${eventTitle}">
@@ -42,8 +55,9 @@ function showScholarlyLoading(eventTitle) {
       </div>
     </div>
   `;
-  overlay.querySelector('.modal-close').addEventListener('click', () => cleanupScholarlyModal());
-  attachOverlay(overlay, cleanupScholarlyModal);
+  const close = () => closeAndRestoreFocus(overlay, returnFocus);
+  overlay.querySelector('.modal-close').addEventListener('click', close);
+  attachOverlay(overlay, close);
   return overlay;
 }
 
@@ -59,22 +73,26 @@ function showScholarlyLoadError(overlay, retry) {
 }
 
 export async function openScholarlyModal(eventTitle, options = {}) {
+  const returnFocus = options.returnFocus ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
   cleanupScholarlyModal();
-  const loadingOverlay = showScholarlyLoading(eventTitle);
+  const loadingOverlay = showScholarlyLoading(eventTitle, returnFocus);
 
   let data;
   try {
     data = await loadScholarlyDetail(eventTitle);
   } catch {
     if (loadingOverlay.isConnected) {
-      showScholarlyLoadError(loadingOverlay, () => openScholarlyModal(eventTitle, options));
+      showScholarlyLoadError(loadingOverlay, () => openScholarlyModal(eventTitle, { ...options, returnFocus }));
     }
     return;
   }
   // The reader may have closed the overlay while the batch was downloading.
   if (!loadingOverlay.isConnected) return;
+  if (!data) {
+    closeAndRestoreFocus(loadingOverlay, returnFocus);
+    return;
+  }
   cleanupScholarlyModal();
-  if (!data) return;
 
   const scrollMode = options.scrollMode ?? false;
 
@@ -112,13 +130,12 @@ export async function openScholarlyModal(eventTitle, options = {}) {
 
   const close = () => {
     saveReadingProgress({ title: eventTitle, page: 0, type: 'scholarly' });
-    cleanupScholarlyModal();
+    closeAndRestoreFocus(overlay, returnFocus);
   };
 
   overlay.querySelector('.modal-close').addEventListener('click', close);
   overlay.querySelector('.sch-mode-toggle').addEventListener('click', () => {
-    cleanupScholarlyModal();
-    openScholarlyModal(eventTitle, { scrollMode: !scrollMode });
+    openScholarlyModal(eventTitle, { scrollMode: !scrollMode, returnFocus });
   });
   attachOverlay(overlay, close);
 }

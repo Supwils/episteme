@@ -1,0 +1,26 @@
+@keyframes black-hole-rotation {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* The outer SVG group projects the rotating disk onto the viewing plane. */
+@media (prefers-reduced-motion: no-preference) {
+  .black-hole-disk,
+  .black-hole-lensing {
+    animation: black-hole-rotation 20.94s linear infinite paused;
+  }
+
+  .black-hole-disk {
+    transform-origin: 0 0;
+  }
+
+  .black-hole-lensing {
+    transform-origin: 50% 50%;
+    animation-duration: 41.89s;
+  }
+
+  svg[data-rotating="true"] :is(.black-hole-disk, .black-hole-lensing) {
+    animation-play-state: running;
+  }
+}

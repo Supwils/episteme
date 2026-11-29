@@ -62,11 +62,21 @@ function permitsStorage(request) {
   );
 }
 
+function hasExpectedNextStaticType(request, response) {
+  const { origin, pathname } = new URL(request.url);
+  if (!pathname.startsWith("/_next/static/") || origin !== self.location.origin) return true;
+  const type = response.headers.get("content-type") || "";
+  if (/\.css$/i.test(pathname)) return /^text\/css(?:;|$)/i.test(type);
+  if (/\.js$/i.test(pathname)) return /^(?:text|application)\/javascript(?:;|$)/i.test(type);
+  return true;
+}
+
 function permitsResponse(request, response) {
   return (
     response.ok &&
     !(response.redirected && request.mode === "navigate") &&
-    !hasDirective(response.headers, ["private", "no-store", "no-cache"])
+    !hasDirective(response.headers, ["private", "no-store", "no-cache"]) &&
+    hasExpectedNextStaticType(request, response)
   );
 }
 
@@ -86,15 +96,48 @@ function obsoleteCache(name) {
 
 // --- cache strategies ---
 
+// A response can revoke an earlier public copy while its body is still being
+// written. Apply mutations to the same URL in the order responses arrive.
+const pendingCacheMutations = new Map();
+
+function cacheMutationKey(request, cacheName) {
+  return `${cacheName}\n${request.url}`;
+}
+
+function mutateCache(request, cacheName, revoke, apply) {
+  const key = cacheMutationKey(request, cacheName);
+  const state = pendingCacheMutations.get(key) ?? { completion: Promise.resolve(), revocations: 0 };
+  if (revoke) state.revocations++;
+  const completion = state.completion
+    .then(async () => apply(await caches.open(cacheName)))
+    .catch(() => {
+      // CacheStorage is best-effort, including permission revocation.
+    })
+    .finally(() => {
+      if (revoke) state.revocations--;
+      if (state.completion === completion) pendingCacheMutations.delete(key);
+    });
+  state.completion = completion;
+  pendingCacheMutations.set(key, state);
+  return completion;
+}
+
 // CacheStorage is best-effort: private browsing, eviction and quota failures
 // must not turn a successful network request into stale content or an error.
 async function readCached(request, cacheName) {
   if (!permitsStorage(request)) return undefined;
+  const key = cacheMutationKey(request, cacheName);
+  if (pendingCacheMutations.get(key)?.revocations) return undefined;
   try {
     const cache = await caches.open(cacheName);
     const response = await cache.match(request);
+    if (pendingCacheMutations.get(key)?.revocations) return undefined;
     if (!response || permitsResponse(request, response)) return response;
-    await cache.delete(request);
+    await mutateCache(request, cacheName, false, async (currentCache) => {
+      // A successful network request may have replaced the invalid snapshot.
+      const current = await currentCache.match(request);
+      if (current && !permitsResponse(request, current)) await currentCache.delete(request);
+    });
     return undefined;
   } catch {
     return undefined;
@@ -109,16 +152,12 @@ async function storeResponse(request, response, cacheName, limit) {
     hasDirective(response.headers, ["private", "no-store", "no-cache"]) ||
     (response.redirected && request.mode === "navigate")
   ) {
-    try {
-      await (await caches.open(cacheName)).delete(request);
-    } catch {
-      /* CacheStorage is best-effort, including permission revocation. */
-    }
-    return;
+    // An offline companion may still be gathering assets before queuing its HTML write.
+    if (cacheName === PAGES_CACHE) cancelReadingCompanions(request.url);
+    return mutateCache(request, cacheName, true, (cache) => cache.delete(request));
   }
-  // An ordinary outage keeps the previous public copy. Explicit revocation
-  // above must still remove it even when the response itself is an HTTP error.
-  if (!response.ok) return;
+  // An HTTP error or HTML fallback leaves the previous public copy available.
+  if (!response.ok || !hasExpectedNextStaticType(request, response)) return;
   // Clone BEFORE the first await: once the page starts reading the body,
   // clone() throws and the asset silently never reaches the cache.
   let copy;
@@ -127,13 +166,10 @@ async function storeResponse(request, response, cacheName, limit) {
   } catch {
     return;
   }
-  try {
-    const cache = await caches.open(cacheName);
+  return mutateCache(request, cacheName, false, async (cache) => {
     await cache.put(request, copy);
     if (limit) await trimCache(cache, limit);
-  } catch {
-    // The online response remains usable even if offline storage is unavailable.
-  }
+  });
 }
 
 // `waitUntil` (the fetch event's) lets the response stream to the page while
@@ -213,7 +249,14 @@ a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
 .retry{border:1px solid var(--accent);text-decoration:none}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 </style></head><body><main><div class="brand">格致 · 阅读</div><h1>当前离线</h1>
 <p>此页面暂时没有可用的离线副本。连接网络后，可重新加载继续阅读。</p>
-<nav aria-label="离线页面操作"><a class="retry" href="">重新加载</a><a href="/">返回首页</a></nav>
+<nav aria-label="离线页面操作"><a id="offline-retry" class="retry" href="">重新加载</a><a href="/">返回首页</a></nav>
+<script>
+document.getElementById("offline-retry").addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  location.reload();
+});
+</script>
 </main></body></html>`,
     {
       status: 503,

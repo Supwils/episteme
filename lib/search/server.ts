@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { getPhraseCorpus } from "./corpus-store";
+import { getPhraseCorpus, isEmptyPhraseCorpus } from "./corpus-store";
 import { loadEngine, type SearchEngine } from "./engine";
 import { searchPhrasePage } from "./phrase";
-import type { SearchIndexArtifact } from "./types";
+import { normalizePhraseQuery } from "./phrase-query";
 import { normalizeSearchQuery } from "./query";
+import { validateSearchIndexArtifact } from "./validate-artifact";
 
 // Page both tiers together so a broad title match cannot bury matching passages.
 export const TITLE_LIMIT = 12;
@@ -27,6 +28,8 @@ export interface DomainFacet {
 }
 
 export interface SearchPage {
+  titleAvailable: boolean;
+  bodyAvailable: boolean;
   titleResults: ServerSearchResult[];
   bodyResults: ServerSearchResult[];
   facets: DomainFacet[];
@@ -38,6 +41,8 @@ export interface SearchPage {
 }
 
 const EMPTY: SearchPage = {
+  titleAvailable: true,
+  bodyAvailable: true,
   titleResults: [],
   bodyResults: [],
   facets: [],
@@ -57,9 +62,9 @@ let engine: SearchEngine | null = null;
 function getTitleEngine(): SearchEngine | null {
   if (engine) return engine;
   try {
-    const artifact = JSON.parse(
-      readFileSync(join(process.cwd(), "public", "search-index.json"), "utf-8")
-    ) as SearchIndexArtifact;
+    const artifact = validateSearchIndexArtifact(
+      JSON.parse(readFileSync(join(process.cwd(), "public", "search-index.json"), "utf-8"))
+    );
     engine = loadEngine(artifact);
   } catch (error) {
     console.error("[search] title index unavailable:", error);
@@ -77,16 +82,19 @@ export async function searchEverything(
   const trimmed = normalizeSearchQuery(query);
   if (!trimmed) return EMPTY;
 
-  const allTitleHits = getTitleEngine()?.search(trimmed, ALL_TITLE_HITS) ?? [];
-  const { corpus, docs } = await getPhraseCorpus();
+  const titleEngine = getTitleEngine();
+  const allTitleHits = titleEngine?.search(trimmed, ALL_TITLE_HITS) ?? [];
+  const phraseCorpus = normalizePhraseQuery(trimmed) ? await getPhraseCorpus() : null;
 
   // Body hits answer "which other articles mention it", so an article already
   // matched by title is not listed (or counted) twice.
-  const body = searchPhrasePage(corpus, docs, trimmed, BODY_LIMIT, {
-    section: domain,
-    offset: (page - 1) * BODY_LIMIT,
-    exclude: new Set(allTitleHits.map((hit) => hit.url)),
-  });
+  const body = phraseCorpus
+    ? searchPhrasePage(phraseCorpus.corpus, phraseCorpus.docs, trimmed, BODY_LIMIT, {
+        section: domain,
+        offset: (page - 1) * BODY_LIMIT,
+        exclude: new Set(allTitleHits.map((hit) => hit.url)),
+      })
+    : { hits: [], sectionCounts: new Map<string, number>() };
 
   // Facets describe the whole query, so narrowing to one domain still shows what
   // the other domains hold.
@@ -104,6 +112,8 @@ export async function searchEverything(
     : facets.reduce((sum, facet) => sum + facet.count, 0);
 
   return {
+    titleAvailable: titleEngine !== null,
+    bodyAvailable: phraseCorpus === null || !isEmptyPhraseCorpus(phraseCorpus),
     titleResults: titleInScope.slice((page - 1) * TITLE_LIMIT, page * TITLE_LIMIT),
     bodyResults: body.hits.map((hit) => ({ ...hit, subtitle: "" })),
     facets,

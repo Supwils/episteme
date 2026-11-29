@@ -1,4 +1,7 @@
 import type { Citation } from "./content-schemas";
+import { splitMarkdownFences } from "./markdown-fences";
+import { parseHeadingLine } from "./markdown-heading";
+import { MARKDOWN_LINK_TARGET } from "./markdown-link";
 
 // Headings under which authors list sources. Matches the four historical
 // variants (参考文献 / 延伸阅读 / References / 推荐阅读) plus close synonyms so
@@ -12,6 +15,7 @@ import type { Citation } from "./content-schemas";
 // bibliography". Add a heading here only if it actually lists sources.
 const CITATION_HEADING =
   /^(参考文献|延伸阅读|进一步阅读|参考书目|参考资料|参考来源|学术文献|推荐阅读|推荐阅读书目|references?|further\s+reading)$/i;
+const MARKDOWN_LINK = new RegExp(String.raw`\[([^\]]+)\]` + MARKDOWN_LINK_TARGET, "g");
 
 /**
  * Pull the bibliography out of an article body. Existing content stores sources
@@ -23,14 +27,15 @@ const CITATION_HEADING =
 export function extractBibliography(content: string): string[] {
   const entries: string[] = [];
   let inSection = false;
-  for (const line of content.split("\n")) {
+  const prose = splitMarkdownFences(content).filter((segment) => !segment.fenced);
+  for (const line of prose.flatMap((segment) => segment.text.split("\n"))) {
     const heading = line.match(/^(#{2,4})\s+(.+?)\s*$/);
     if (heading) {
-      inSection = CITATION_HEADING.test(heading[2]!.trim());
+      inSection = CITATION_HEADING.test(parseHeadingLine(heading[2]!.trim()).text);
       continue;
     }
     if (!inSection) continue;
-    const item = line.match(/^\s*(?:[-*]|\d+\.)\s+(.+?)\s*$/);
+    const item = line.match(/^\s*(?:[-*]|\d+\.|\[\d+\])\s+(.+?)\s*$/);
     if (item) entries.push(stripInline(item[1]!));
   }
   return entries;
@@ -42,7 +47,7 @@ function stripInline(text: string): string {
     .replace(/\*(.+?)\*/g, "$1")
     .replace(/_(.+?)_/g, "$1")
     .replace(/`(.+?)`/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(MARKDOWN_LINK, "$1")
     .trim();
 }
 

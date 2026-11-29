@@ -22,6 +22,7 @@ export function ClassroomTalkLab() {
             key={item.id}
             pressed={item.id === mode}
             onClick={() => {
+              if (item.id === mode) return;
               setMode(item.id);
               setTurnId(TALK_TURNS[item.id][0]!.id);
             }}

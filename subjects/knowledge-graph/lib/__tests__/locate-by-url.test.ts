@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { MERGED_ARTICLES } from "@/lib/merged-articles";
 import { ALL_NODES } from "../../data/graph-data";
 import { resolveNodeUrl } from "../../components/detail-panel/constants";
 import { findNodeIdByUrl } from "../../hooks/useLocateByUrl";
@@ -20,5 +21,26 @@ describe("locating a graph node from an article URL", () => {
     const node = ALL_NODES.find((n) => resolveNodeUrl(n))!;
     expect(findNodeIdByUrl(ALL_NODES, `${resolveNodeUrl(node)}?from=search#top`)).not.toBeNull();
     expect(findNodeIdByUrl(ALL_NODES, "/no/such/article")).toBeNull();
+  });
+
+  it("resolves pasted article paths with different CJK encoding", () => {
+    const buoyancy = "/universe-physics/knowledge-base/物理学--buoyancy";
+    const figure = "/human-history/figures/孔子";
+
+    expect(findNodeIdByUrl(ALL_NODES, encodeURI(buoyancy))).toBe("physics:kb:物理学--buoyancy");
+    expect(findNodeIdByUrl(ALL_NODES, `${figure}?from=search#top`)).toBe("history:figure-孔子");
+    expect(findNodeIdByUrl(ALL_NODES, "/human-history/figures%2F孔子")).toBeNull();
+  });
+
+  it.each(Object.entries(MERGED_ARTICLES))("resolves the merged bookmark %s to %s", (from, to) => {
+    const expected = findNodeIdByUrl(ALL_NODES, to);
+    if (to === "/life-science/species/coelacanth") {
+      // This detail exists, but neither reader URL has a graph node.
+      expect(expected).toBeNull();
+    } else {
+      expect(expected).not.toBeNull();
+    }
+    expect(findNodeIdByUrl(ALL_NODES, from)).toBe(expected);
+    expect(findNodeIdByUrl(ALL_NODES, `${encodeURI(from)}?from=search#top`)).toBe(expected);
   });
 });

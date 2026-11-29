@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Glyph } from "@/components/design/Glyph";
-import type { NavGroup } from "./nav-data";
+import { currentNavLocation, type NavGroup } from "./nav-data";
 
 /**
  * A single category trigger + dropdown panel. Opens on hover (with a small
@@ -27,9 +27,8 @@ export function NavDropdown({ group }: { group: NavGroup }) {
   const openedByHover = useRef(false);
   const panelId = `nav-dropdown-${group.label}`;
 
-  const isItemActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
   const allItems = group.sections.flatMap((s) => s.items);
-  const isActive = allItems.some((i) => isItemActive(i.href));
+  const isActive = allItems.some((item) => currentNavLocation(pathname, item.href));
   const multiSection = group.sections.length > 1;
 
   const openSoon = () => {
@@ -211,12 +210,13 @@ export function NavDropdown({ group }: { group: NavGroup }) {
                     </div>
                   )}
                   {section.items.map((item, i) => {
-                    const active = isItemActive(item.href);
+                    const active = currentNavLocation(pathname, item.href);
                     return (
                       <Link
                         key={item.href}
                         href={item.href}
                         role="menuitem"
+                        aria-current={active}
                         onClick={() => setOpen(false)}
                         style={{ animationDelay: `${Math.min(i, 6) * 35}ms` }}
                         className="nav-dropdown-item hover:bg-bg-elevated group/item flex items-center gap-3 rounded-xl px-3 py-2 transition-colors"

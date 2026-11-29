@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import type { OrbitPayload } from "@/lib/domain-orbit";
+import { KNOWLEDGE_LEVELS } from "@/lib/knowledge-levels";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const RING_INNER = 0.16; // fraction of max radius for L1
 const RING_SPEEDS = [0.05, -0.036, 0.028, -0.022, 0.017]; // rad/s per level, alternating
 const HIT_RADIUS = 16; // px
@@ -25,20 +27,16 @@ function hexToRgb(color: string): string {
  * The domain's knowledge graph as an orrery: one ring per cognitive level
  * (L1 at the centre, L5 outermost), nodes drifting along their rings, the
  * curated learning spine lit as a path through them. Hover lights a node
- * and its edges; click opens the article. Decorative on top of the same
- * links the spine preview renders as HTML, so nothing is only reachable here.
+ * and its edges; click opens the article. The adjoining directory offers
+ * the same destinations as ordinary, keyboard-accessible links.
  */
-export function DomainOrbit({
-  payload,
-  accent,
-  className = "absolute inset-y-0 right-0 hidden h-full w-[46%] lg:block",
-}: {
-  payload: OrbitPayload;
-  accent: string;
-  className?: string;
-}) {
+export function DomainOrbit({ payload, accent }: { payload: OrbitPayload; accent: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const phaseRef = useRef([0, 0, 0, 0, 0]);
   const router = useRouter();
+  const [paused, setPaused] = useState(false);
+  const reduced = usePrefersReducedMotion();
+  const stationary = reduced || paused;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -46,7 +44,6 @@ export function DomainOrbit({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const reduced = window.matchMedia(REDUCED_MOTION_QUERY).matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const accentRgb = hexToRgb(accent);
     let inkRgb = "230, 227, 218";
@@ -82,7 +79,7 @@ export function DomainOrbit({
     let px = NaN;
     let py = NaN;
     let last = performance.now();
-    const phase = [0, 0, 0, 0, 0];
+    const phase = phaseRef.current;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -107,13 +104,12 @@ export function DomainOrbit({
       }
     };
 
-    const pickHovered = () => {
-      if (Number.isNaN(px)) return -1;
+    const pickNode = (x: number, y: number) => {
       let best = -1;
       let bestD2 = HIT_RADIUS * HIT_RADIUS;
       for (let i = 0; i < placed.length; i++) {
         const p = placed[i]!;
-        const d2 = (p.x - px) ** 2 + (p.y - py) ** 2;
+        const d2 = (p.x - x) ** 2 + (p.y - y) ** 2;
         if (d2 < bestD2) {
           bestD2 = d2;
           best = i;
@@ -212,7 +208,7 @@ export function DomainOrbit({
       last = now;
       for (let ring = 0; ring < 5; ring++) phase[ring] = phase[ring]! + RING_SPEEDS[ring]! * dt;
       layout();
-      const next = pickHovered();
+      const next = pickNode(px, py);
       if (next !== hovered) {
         hovered = next;
         canvas.style.cursor = hovered >= 0 ? "pointer" : "";
@@ -223,14 +219,14 @@ export function DomainOrbit({
 
     const renderStatic = () => {
       layout();
-      const next = pickHovered();
+      const next = pickNode(px, py);
       hovered = next;
       canvas.style.cursor = hovered >= 0 ? "pointer" : "";
       draw();
     };
 
-    let onScreen = true;
-    const canRun = () => !reduced && !document.hidden && onScreen;
+    let onScreen = false;
+    const canRun = () => !stationary && !document.hidden && onScreen && w > 0 && h > 0;
     const play = () => {
       cancelAnimationFrame(raf);
       if (canRun()) {
@@ -240,12 +236,11 @@ export function DomainOrbit({
     };
 
     resize();
-    if (reduced) renderStatic();
-    else play();
+    renderStatic();
 
     const onResize = () => {
       resize();
-      if (reduced) renderStatic();
+      if (stationary) renderStatic();
       else play();
     };
     const onVisibility = () => {
@@ -256,15 +251,16 @@ export function DomainOrbit({
       const rect = canvas.getBoundingClientRect();
       px = event.clientX - rect.left;
       py = event.clientY - rect.top;
-      if (reduced) renderStatic();
+      if (stationary) renderStatic();
     };
     const onPointerLeave = () => {
       px = NaN;
       py = NaN;
-      if (reduced) renderStatic();
+      if (stationary) renderStatic();
     };
-    const onClick = () => {
-      const target = hovered >= 0 ? nodes[hovered] : undefined;
+    const onClick = (event: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      const target = nodes[pickNode(event.clientX - rect.left, event.clientY - rect.top)];
       if (target) router.push(target.url);
     };
     const io = new IntersectionObserver(
@@ -278,7 +274,7 @@ export function DomainOrbit({
     io.observe(canvas);
     const themeWatcher = new MutationObserver(() => {
       readInk();
-      if (reduced) renderStatic();
+      if (stationary) renderStatic();
     });
     themeWatcher.observe(document.documentElement, {
       attributes: true,
@@ -300,7 +296,50 @@ export function DomainOrbit({
       canvas.removeEventListener("pointerleave", onPointerLeave);
       canvas.removeEventListener("click", onClick);
     };
-  }, [payload, accent, router]);
+  }, [payload, accent, router, stationary]);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className={`text-fg-primary ${className}`} />;
+  return (
+    <>
+      <div className="landing-orbit__stage">
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className="text-fg-primary absolute inset-0 h-full w-full"
+        />
+        <button
+          type="button"
+          className="border-border-subtle bg-bg-panel text-fg-secondary absolute top-2 right-2 min-h-11 rounded border px-3 text-sm motion-reduce:hidden"
+          onClick={() => setPaused((current) => !current)}
+        >
+          {paused ? "继续星轨转动" : "暂停星轨转动"}
+        </button>
+      </div>
+      <details className="border-border-faint mt-2 border-b">
+        <summary className="text-brass-ink cursor-pointer py-3 text-sm">按层级浏览星轨文章</summary>
+        {KNOWLEDGE_LEVELS.map((level) => {
+          const nodes = payload.nodes.filter((node) => node.level === level.id);
+          if (nodes.length === 0) return null;
+          return (
+            <section key={level.id} className="mb-4">
+              <h3 className="font-display text-fg-primary">{level.label}</h3>
+              <ul className="grid gap-x-4 sm:grid-cols-2 lg:grid-cols-3">
+                {nodes.map((node, index) => (
+                  <li key={index}>
+                    <Link
+                      href={node.url}
+                      prefetch={false}
+                      className="text-fg-secondary inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+                    >
+                      {node.label}
+                      {node.spine && "（主线）"}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </details>
+    </>
+  );
 }

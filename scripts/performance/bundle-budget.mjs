@@ -73,6 +73,12 @@ export function analyzeRouteAssets(nextDir) {
     }
   }
 
+  const gzipByAsset = new Map();
+  function measureGzip(asset) {
+    if (!gzipByAsset.has(asset)) gzipByAsset.set(asset, gzipAsset(nextDir, asset));
+    return gzipByAsset.get(asset);
+  }
+
   return [...assetsByRoute.entries()]
     .map(([route, assets]) => {
       const js = [...assets].filter((asset) => asset.endsWith(".js"));
@@ -81,8 +87,8 @@ export function analyzeRouteAssets(nextDir) {
         route,
         js,
         css,
-        jsGzip: js.reduce((total, asset) => total + gzipAsset(nextDir, asset), 0),
-        cssGzip: css.reduce((total, asset) => total + gzipAsset(nextDir, asset), 0),
+        jsGzip: js.reduce((total, asset) => total + measureGzip(asset), 0),
+        cssGzip: css.reduce((total, asset) => total + measureGzip(asset), 0),
       };
     })
     .sort((a, b) => a.route.localeCompare(b.route));
@@ -102,6 +108,44 @@ export function analyzeJsAssetOwnership(nextDir, routeEntries) {
     routeReferenced: summarize(allAssets.filter((asset) => routeReferencedAssets.has(asset))),
     deferredOnly: summarize(allAssets.filter((asset) => !routeReferencedAssets.has(asset))),
   };
+}
+
+export function graphSnapshotPairError(graphBody, descriptionsBody, wireVersion) {
+  let graph;
+  try {
+    graph = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(graphBody));
+  } catch {
+    return "Knowledge graph data is not valid UTF-8 JSON";
+  }
+
+  let descriptions;
+  try {
+    descriptions = JSON.parse(
+      new TextDecoder("utf-16le", { fatal: true }).decode(descriptionsBody)
+    );
+  } catch {
+    return "Knowledge graph descriptions are not valid UTF-16LE JSON";
+  }
+
+  if (graph?.v !== wireVersion || descriptions?.v !== wireVersion) {
+    return `Knowledge graph artifacts must both use wire version ${wireVersion}`;
+  }
+  if (
+    typeof graph.revision !== "string" ||
+    !graph.revision ||
+    graph.revision !== descriptions.revision
+  ) {
+    return "Knowledge graph artifacts have different or missing revisions";
+  }
+  if (
+    !Array.isArray(graph.nodes) ||
+    !Array.isArray(descriptions.descriptions) ||
+    descriptions.descriptions.length !== graph.nodes.length ||
+    !descriptions.descriptions.every((description) => typeof description === "string")
+  ) {
+    return "Knowledge graph descriptions must contain one string per node";
+  }
+  return null;
 }
 
 function brotliAsset(nextDir, asset) {

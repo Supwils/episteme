@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { Seal } from "@/components/design/Seal";
 import { SITE_URL } from "@/lib/constants";
 import { serializeJsonLd } from "@/lib/jsonld";
@@ -10,8 +11,7 @@ import { isSealDomain } from "@/lib/design/seals";
 import { domainSpine } from "@/lib/domain-spine";
 import { domainCluster } from "@/lib/knowledge-geometry";
 import { createFrontier } from "@/lib/frontier";
-import { PRACTICE_SECTION } from "@/lib/new-domains";
-import { domainCollectionCount, formatCollection, getDomainStats } from "@/lib/site-stats";
+import { formatCollection, getDomainStats } from "@/lib/site-stats";
 import { DomainBridges } from "./DomainBridges";
 import { LandingDigest, type DigestItem } from "./LandingDigest";
 import { MiniAstrolabe } from "./MiniAstrolabe";
@@ -61,7 +61,6 @@ export function DomainLanding({
   const spine = domainSpine(domain);
   const frontierArticles = createFrontier(domain).getAllArticles();
   const domainStats = getDomainStats(domain);
-  const practiceCount = domainCollectionCount(domain, PRACTICE_SECTION.label);
   const heroStats =
     stats ??
     [
@@ -78,6 +77,8 @@ export function DomainLanding({
     }));
   const headline = question ?? entry.question ?? spine?.question ?? entry.description;
   const pigment = pigmentVar(cluster);
+  const startingPoint = spine?.steps[0];
+  const clusterLabel = getCluster(cluster).label;
 
   return (
     <div className="landing" style={{ ["--landing-pigment" as string]: pigment }}>
@@ -106,28 +107,41 @@ export function DomainLanding({
           </h1>
           <p className="landing-hero__question">{headline}</p>
           <p className="landing-hero__lede">{lede}</p>
+          {startingPoint && (
+            <Link href={startingPoint.url} className="landing-start">
+              <span>
+                <small>从这篇读起</small>
+                <strong>{startingPoint.label}</strong>
+              </span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          )}
           {heroStats.length > 0 ? (
             <p className="landing-hero__stats">{heroStats.join(" · ")}</p>
           ) : null}
         </div>
         <div className="landing-hero__figure" data-landing-plate={domain}>
           <SpecimenPlate domain={domain} accent={pigment} className="landing-hero__plate" />
-          <MiniAstrolabe domain={domain} clusterLabel={getCluster(cluster).label} />
+          <MiniAstrolabe domain={domain} clusterLabel={clusterLabel} />
         </div>
       </header>
 
-      {spine ? <SpineAscent steps={spine.steps} /> : null}
-      <SectionIndex
-        sections={[
-          ...sections,
-          {
-            href: `/${domain}/${PRACTICE_SECTION.key}`,
-            label: PRACTICE_SECTION.label,
-            description: PRACTICE_SECTION.description,
-            count: practiceCount,
-          },
-        ]}
-      />
+      <nav aria-label={`${entry.title}页内导航`} className="landing-contents">
+        {spine && spine.steps.length >= 2 && <a href="#landing-spine">学习主线</a>}
+        <a href="#landing-sections">板块目录</a>
+        {recent.length > 0 && <a href="#landing-recent">最近更新</a>}
+        {frontierDigest.length > 0 && <a href="#landing-frontier">研究前沿</a>}
+        {domainStats.bridges.some((bridge) => isSealDomain(bridge.domain)) && (
+          <a href="#landing-bridges">跨学科阅读</a>
+        )}
+      </nav>
+      {spine ? (
+        <SpineAscent
+          steps={spine.steps}
+          question={headline === spine.question ? undefined : spine.question}
+        />
+      ) : null}
+      <SectionIndex domain={domain} domainLabel={entry.title} sections={sections} />
       {children}
       <LandingDigest domain={domain} recent={recent} frontier={frontierDigest} />
       <DomainBridges bridges={domainStats.bridges} />

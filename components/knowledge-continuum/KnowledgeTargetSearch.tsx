@@ -6,7 +6,10 @@ import type {
   KnowledgeTargetFilter,
   KnowledgeTargetSearchResult,
 } from "@/lib/knowledge-branch";
-import { KNOWLEDGE_BRANCH_CONFIDENCE_META } from "@/lib/knowledge-branch";
+import {
+  KNOWLEDGE_BRANCH_CONFIDENCE_META,
+  parseKnowledgeTargetSearchResults,
+} from "@/lib/knowledge-branch";
 import { COVERAGE_DOMAIN_META } from "@/lib/knowledge-continuum-coverage-meta";
 import { KNOWLEDGE_LEVELS } from "@/lib/knowledge-levels";
 
@@ -38,18 +41,19 @@ export function KnowledgeTargetSearch({
   ].filter(Boolean);
 
   const selectResult = async (result: KnowledgeTargetSearchResult) => {
-    await onSelect(result.id);
     setOpen(false);
     setQuery("");
     setActiveIndex(-1);
+    await onSelect(result.id);
   };
 
   useEffect(() => {
     if (!open) return;
     const controller = new AbortController();
+    setLoading(true);
+    setSearchError(false);
+    setActiveIndex(-1);
     const timeout = window.setTimeout(async () => {
-      setLoading(true);
-      setSearchError(false);
       try {
         const params = new URLSearchParams({ q: query });
         if (domainId) params.set("domain", domainId);
@@ -59,8 +63,11 @@ export function KnowledgeTargetSearch({
           signal: controller.signal,
         });
         if (!response.ok) throw new Error("Knowledge target search failed");
-        const data = (await response.json()) as { results: KnowledgeTargetSearchResult[] };
-        setResults(data.results);
+        const data: unknown = await response.json();
+        if (controller.signal.aborted) return;
+        const next = parseKnowledgeTargetSearchResults(data);
+        if (!next) throw new Error("Invalid knowledge target search results");
+        setResults(next);
         setActiveIndex(-1);
       } catch {
         if (!controller.signal.aborted) {
@@ -103,7 +110,7 @@ export function KnowledgeTargetSearch({
         aria-autocomplete="list"
         aria-haspopup="listbox"
         aria-activedescendant={
-          open && activeIndex >= 0 ? `${listboxId}-option-${activeIndex}` : undefined
+          open && !loading && activeIndex >= 0 ? `${listboxId}-option-${activeIndex}` : undefined
         }
         value={open ? query : (selectedTarget?.label ?? "")}
         placeholder="输入概念、人物、事件或方法"
@@ -118,6 +125,13 @@ export function KnowledgeTargetSearch({
           setActiveIndex(-1);
         }}
         onKeyDown={(event) => {
+          if (!open) return;
+          if (event.key === "Escape") {
+            setOpen(false);
+            setActiveIndex(-1);
+            return;
+          }
+          if (loading) return;
           if (event.key === "ArrowDown" && results.length > 0) {
             event.preventDefault();
             setActiveIndex((current) => Math.min(current + 1, results.length - 1));
@@ -128,9 +142,6 @@ export function KnowledgeTargetSearch({
             event.preventDefault();
             const result = results[activeIndex];
             if (result) void selectResult(result);
-          } else if (event.key === "Escape") {
-            setOpen(false);
-            setActiveIndex(-1);
           }
         }}
         onBlur={(event) => {

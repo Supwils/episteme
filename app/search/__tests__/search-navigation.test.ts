@@ -22,4 +22,22 @@ describe("search result navigation", () => {
   it("keeps an existing anchor and quotes text directive delimiters", () => {
     expect(passageHref("/page#section", "a-b,c&d", 1, 5)).toBe("/page#section:~:text=%2Db%2Cc%26");
   });
+
+  it.each(["avaScr", "Java", "Script"])("expands %s to the complete Latin word", (match) => {
+    const snippet = "Use JavaScript here.";
+    const href = passageHref("/page", snippet, snippet.indexOf(match), match.length);
+    expect(decodeURIComponent(href)).toBe("/page#:~:text=JavaScript");
+  });
+
+  it.each([
+    { snippet: "Use JavaScript here.", match: "JavaScript" },
+    { snippet: "Use type safety here.", match: "type safety" },
+    { snippet: "研究黑洞的演化。", match: "黑洞" },
+    { snippet: "JavaScript here.", match: "avaScr" },
+    { snippet: "Use JavaScript", match: "avaScr" },
+    { snippet: "Use a JavaScript2 token.", match: "avaScr" },
+  ])("preserves $match in $snippet", ({ snippet, match }) => {
+    const href = passageHref("/page", snippet, snippet.indexOf(match), match.length);
+    expect(decodeURIComponent(href)).toBe(`/page#:~:text=${match}`);
+  });
 });

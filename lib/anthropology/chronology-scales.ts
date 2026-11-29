@@ -4,7 +4,7 @@ export const CHRONOLOGY_MODES: readonly { id: ChronologyMode; label: string; tea
   {
     id: "relative",
     label: "相对地层",
-    tease: "下压上。能说的是先后，不是日历年。",
+    tease: "未受扰动的叠压地层中，上层覆盖下层，先沉积的在下。日历年代需要另外测定。",
   },
   {
     id: "absolute",

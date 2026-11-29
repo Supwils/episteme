@@ -5,7 +5,9 @@ import { useEffect, useRef } from "react";
 import { DOMAIN_SEALS } from "@/lib/design/seals";
 import { KNOWLEDGE_LEVELS } from "@/lib/knowledge-levels";
 import type { SummitPanelLink, SummitPanelNode } from "@/lib/summit-cards";
+import { isInOpenDialog } from "@/components/interaction/dialog-events";
 import { lockDocumentScroll } from "@/components/interaction/scroll-lock";
+import { availableScientistArticleHref } from "@/lib/scientist-article-href";
 
 export function SummitPanel({
   node,
@@ -20,6 +22,7 @@ export function SummitPanel({
   const closeRef = useRef<HTMLButtonElement>(null);
   const seal = node.domainId ? DOMAIN_SEALS[node.domainId as keyof typeof DOMAIN_SEALS] : undefined;
   const levelMeta = KNOWLEDGE_LEVELS.find((item) => item.id === node.level);
+  const href = availableScientistArticleHref(node.href);
 
   useEffect(() => {
     const panel = panelRef.current;
@@ -28,6 +31,7 @@ export function SummitPanel({
     const previous = document.activeElement;
     closeRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
+      if (isInOpenDialog(event.target)) return;
       if (event.key === "Escape") {
         event.preventDefault();
         onClose();
@@ -75,8 +79,8 @@ export function SummitPanel({
         {node.dek ? <p>{node.dek}</p> : null}
         <Relation title="前置" links={node.prereq} onOpen={onOpen} />
         <Relation title="相邻学科" links={node.neighbors} onOpen={onOpen} />
-        {node.href ? (
-          <Link className="summit-button summit-panel__read" href={node.href}>
+        {href ? (
+          <Link className="summit-button summit-panel__read" href={href}>
             开始阅读
           </Link>
         ) : (
@@ -101,14 +105,17 @@ function Relation({
     <section>
       <h3>{title}</h3>
       <ul>
-        {links.map((link) => (
-          <li key={link.index}>
-            {link.href ? <Link href={link.href}>{link.label}</Link> : <span>{link.label}</span>}
-            <button type="button" onClick={() => onOpen(link)}>
-              在山上查看
-            </button>
-          </li>
-        ))}
+        {links.map((link) => {
+          const href = availableScientistArticleHref(link.href);
+          return (
+            <li key={link.index}>
+              {href ? <Link href={href}>{link.label}</Link> : <span>{link.label}</span>}
+              <button type="button" onClick={() => onOpen(link)}>
+                在山上查看
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

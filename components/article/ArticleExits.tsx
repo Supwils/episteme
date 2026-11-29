@@ -61,6 +61,13 @@ export function ArticleExits({
   const levelName = (level?: number) =>
     KNOWLEDGE_LEVELS.find((item) => item.id === level)?.label ?? "";
   const summitPlace = summitLocateForUrl(url);
+  // Both graph views use the same article-node snapshot.
+  const graphExit = summitPlace
+    ? {
+        href: `/knowledge-graph?at=${encodeURIComponent(url)}&source=article-exit`,
+        label: "在知识图谱中定位",
+      }
+    : { href: "/knowledge-graph", label: "浏览知识图谱" };
   const directions: Direction[] = [
     forward && { key: "forward", word: "向前", note: forward.note, exit: forward.exit },
     up && { key: "up", word: "向上", note: `L${up.level} ${levelName(up.level)}`, exit: up },
@@ -95,7 +102,7 @@ export function ArticleExits({
         </ul>
       )}
       {chapters.length > 0 && (
-        <nav aria-label="阅读路线" className="article-exits__routes">
+        <nav aria-label="本文所在路线" className="article-exits__routes">
           <span>这篇也在阅读路线里</span>
           {chapters.map((chapter) => (
             <Link
@@ -124,12 +131,9 @@ export function ArticleExits({
               在格致山中查看
             </Link>
           )}
-          <Link
-            href={`/knowledge-graph?at=${encodeURIComponent(url)}&source=article-exit`}
-            className="article-exits__minor article-exits__graph"
-          >
+          <Link href={graphExit.href} className="article-exits__minor article-exits__graph">
             <Glyph name="graph" size={16} />
-            在知识图谱中定位
+            {graphExit.label}
           </Link>
         </span>
       </div>

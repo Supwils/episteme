@@ -199,7 +199,11 @@ export function PeriodicTable() {
       </figcaption>
 
       {/* selected element detail */}
-      <div className="border-border-faint flex items-stretch gap-4 border-b px-4 py-4 sm:px-6">
+      <div
+        className="border-border-faint flex items-stretch gap-4 border-b px-4 py-4 sm:px-6"
+        aria-live="polite"
+        aria-atomic="true"
+      >
         <div
           className="flex h-20 w-20 shrink-0 flex-col items-center justify-center border"
           style={{ borderColor: CATS[sel[3]].color, backgroundColor: `${CATS[sel[3]].color}1f` }}

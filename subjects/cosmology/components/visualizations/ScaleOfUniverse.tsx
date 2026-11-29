@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useCallback, useMemo, useRef } from "react";
+import { useId, useMemo, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 type ScaleObject = {
@@ -148,14 +148,6 @@ const MIN_EXPONENT = -35;
 const MAX_EXPONENT = 26;
 const EXPONENT_RANGE = MAX_EXPONENT - MIN_EXPONENT;
 
-function exponentToPercent(exp: number): number {
-  return ((exp - MIN_EXPONENT) / EXPONENT_RANGE) * 100;
-}
-
-function percentToExponent(pct: number): number {
-  return MIN_EXPONENT + (pct / 100) * EXPONENT_RANGE;
-}
-
 function formatExponent(exp: number): string {
   const superscripts: Record<string, string> = {
     "0": "⁰",
@@ -193,7 +185,7 @@ function findClosestObject(exp: number): ScaleObject {
 
 function getVisualSize(exponent: number): number {
   const normalized = (exponent - MIN_EXPONENT) / EXPONENT_RANGE;
-  return 8 + normalized * 92;
+  return 32 + normalized * 144;
 }
 
 type SliderTrackProps = {
@@ -202,169 +194,48 @@ type SliderTrackProps = {
 };
 
 function SliderTrack({ value, onChange }: SliderTrackProps) {
-  const trackRef = useRef<SVGSVGElement | null>(null);
-
-  const handlePointer = useCallback(
-    (clientX: number) => {
-      const el = trackRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const viewBoxX = ((clientX - rect.left) / rect.width) * 1000;
-      const pct = Math.max(0, Math.min(100, ((viewBoxX - 40) / 920) * 100));
-      onChange(percentToExponent(pct));
-    },
-    [onChange]
-  );
-
-  const handleMouseDown = useCallback(
-    (e: React.MouseEvent<SVGSVGElement>) => {
-      handlePointer(e.clientX);
-      const onMove = (ev: MouseEvent) => handlePointer(ev.clientX);
-      const onUp = () => {
-        window.removeEventListener("mousemove", onMove);
-        window.removeEventListener("mouseup", onUp);
-      };
-      window.addEventListener("mousemove", onMove);
-      window.addEventListener("mouseup", onUp);
-    },
-    [handlePointer]
-  );
-
-  const handleTouchStart = useCallback(
-    (e: React.TouchEvent<SVGSVGElement>) => {
-      const touch = e.touches[0];
-      if (touch) handlePointer(touch.clientX);
-      const onMove = (ev: TouchEvent) => {
-        const t = ev.touches[0];
-        if (t) handlePointer(t.clientX);
-      };
-      const onEnd = () => {
-        window.removeEventListener("touchmove", onMove);
-        window.removeEventListener("touchend", onEnd);
-        window.removeEventListener("touchcancel", onEnd);
-      };
-      window.addEventListener("touchmove", onMove);
-      window.addEventListener("touchend", onEnd);
-      window.addEventListener("touchcancel", onEnd);
-    },
-    [handlePointer]
-  );
-
-  const currentPct = exponentToPercent(value);
+  const tickList = useId();
   const closest = findClosestObject(value);
+  const label = formatExponent(Math.round(value));
 
   return (
-    <div className="relative w-full">
-      <svg
-        ref={(el) => {
-          trackRef.current = el;
-        }}
-        className="w-full cursor-pointer select-none"
-        height="100"
-        viewBox="0 0 1000 100"
-        preserveAspectRatio="none"
-        onMouseDown={handleMouseDown}
-        onTouchStart={handleTouchStart}
-        role="slider"
+    <div className="w-full">
+      <input
+        type="range"
+        list={tickList}
+        min={MIN_EXPONENT}
+        max={MAX_EXPONENT}
+        step={0.1}
+        value={value}
         aria-label="宇宙尺度滑块"
-        aria-valuemin={MIN_EXPONENT}
-        aria-valuemax={MAX_EXPONENT}
-        aria-valuenow={Math.round(value)}
-        aria-valuetext={`${formatExponent(Math.round(value))}，接近${closest.nameCn}`}
-        tabIndex={0}
-        onKeyDown={(e) => {
-          const step = e.shiftKey ? 5 : 1;
-          if (e.key === "ArrowRight" || e.key === "ArrowUp") {
-            e.preventDefault();
-            onChange(Math.min(MAX_EXPONENT, value + step));
-          } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
-            e.preventDefault();
+        aria-valuetext={`${label}，接近${closest.nameCn}`}
+        className="block h-11 w-full cursor-pointer"
+        style={{ accentColor: closest.color }}
+        onChange={(event) => onChange(event.currentTarget.valueAsNumber)}
+        onKeyDown={(event) => {
+          const step = event.shiftKey ? 5 : 1;
+          if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
+            event.preventDefault();
             onChange(Math.max(MIN_EXPONENT, value - step));
-          } else if (e.key === "Home") {
-            e.preventDefault();
-            onChange(MIN_EXPONENT);
-          } else if (e.key === "End") {
-            e.preventDefault();
-            onChange(MAX_EXPONENT);
+          } else if (event.key === "ArrowRight" || event.key === "ArrowUp") {
+            event.preventDefault();
+            onChange(Math.min(MAX_EXPONENT, value + step));
           }
         }}
+      />
+      <datalist id={tickList}>
+        {SCALE_OBJECTS.map((obj) => (
+          <option key={obj.id} value={obj.exponent} />
+        ))}
+      </datalist>
+      <div
+        aria-hidden="true"
+        className="text-fg-muted flex items-baseline justify-between gap-2 text-xs"
       >
-        <defs>
-          <linearGradient id="track-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#a78bfa" stopOpacity="0.3" />
-            <stop offset="50%" stopColor="#3b82f6" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#ec4899" stopOpacity="0.3" />
-          </linearGradient>
-          <linearGradient id="track-fill" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#a78bfa" />
-            <stop offset="50%" stopColor="#3b82f6" />
-            <stop offset="100%" stopColor="#ec4899" />
-          </linearGradient>
-        </defs>
-
-        {/* Background track */}
-        <rect x="40" y="44" width="920" height="12" rx="6" fill="url(#track-gradient)" />
-
-        {/* Filled portion */}
-        <rect
-          x="40"
-          y="44"
-          width={Math.max(0, (currentPct / 100) * 920)}
-          height="12"
-          rx="6"
-          fill="url(#track-fill)"
-        />
-
-        {/* Scale object markers */}
-        {SCALE_OBJECTS.map((obj) => {
-          const px = 40 + (exponentToPercent(obj.exponent) / 100) * 920;
-          const isActive = obj.id === closest.id;
-          return (
-            <g key={obj.id}>
-              <circle
-                cx={px}
-                cy="50"
-                r={isActive ? 6 : 4}
-                fill={obj.color}
-                opacity={isActive ? 1 : 0.5}
-              />
-              <text
-                x={px}
-                y="82"
-                textAnchor="middle"
-                fill={isActive ? "#f5f6fa" : "#868da0"}
-                fontSize="9"
-                fontFamily="var(--font-sans)"
-              >
-                {obj.nameCn}
-              </text>
-            </g>
-          );
-        })}
-
-        {/* Thumb */}
-        <circle
-          cx={40 + (currentPct / 100) * 920}
-          cy="50"
-          r="10"
-          fill={closest.color}
-          stroke="#f5f6fa"
-          strokeWidth="2"
-          style={{ filter: "drop-shadow(0 0 6px rgba(255,255,255,0.3))" }}
-        />
-
-        {/* Scale label */}
-        <text
-          x={40 + (currentPct / 100) * 920}
-          y="28"
-          textAnchor="middle"
-          fill="#f5f6fa"
-          fontSize="11"
-          fontFamily="var(--font-mono)"
-        >
-          {formatExponent(Math.round(value))}
-        </text>
-      </svg>
+        <span>普朗克长度</span>
+        <span className="text-fg-primary font-mono">{label}</span>
+        <span>可观测宇宙</span>
+      </div>
     </div>
   );
 }
@@ -414,7 +285,7 @@ function DetailCard({ obj, onClose }: DetailCardProps) {
 export function ScaleOfUniverse() {
   const reduceMotion = useReducedMotion();
   const [exponent, setExponent] = useState(0);
-  const [selectedObject, setSelectedObject] = useState<ScaleObject | null>(null);
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   const closest = useMemo(() => findClosestObject(exponent), [exponent]);
   const visualSize = useMemo(() => getVisualSize(exponent), [exponent]);
@@ -425,6 +296,12 @@ export function ScaleOfUniverse() {
       (a, b) => Math.abs(a.exponent - exponent) - Math.abs(b.exponent - exponent)
     );
   }, [exponent]);
+
+  const comparisonObjects = SCALE_OBJECTS.filter(
+    (obj) => exponent > obj.exponent && exponent - obj.exponent <= 12
+  )
+    .slice(-4)
+    .reverse();
 
   return (
     <section className="landing-block w-full" aria-labelledby="scale-of-universe-title">
@@ -438,46 +315,37 @@ export function ScaleOfUniverse() {
       {/* Visual representation */}
       <div className="relative mb-8 flex h-64 items-center justify-center">
         <AnimatePresence mode="wait">
-          <motion.div
+          <motion.button
+            type="button"
             key={closest.id}
             initial={false}
             animate={{ scale: 1, opacity: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { scale: 1.2, opacity: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.35, ease: "easeOut" }}
             className="flex cursor-pointer flex-col items-center gap-3"
-            role="button"
-            tabIndex={0}
             aria-label={`查看${closest.nameCn}详情`}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                setSelectedObject(closest);
-              }
-            }}
-            onClick={() => setSelectedObject(closest)}
+            onClick={() => setDetailsOpen(true)}
           >
-            <div
-              className="flex items-center justify-center rounded-full transition-all duration-300"
+            <span
+              className="flex items-center justify-center rounded-full transition-all duration-300 motion-reduce:transition-none"
               style={{
-                width: `${visualSize}%`,
+                width: visualSize,
                 aspectRatio: "1",
-                maxWidth: "220px",
-                minWidth: "32px",
                 backgroundColor: `${closest.color}15`,
                 border: `2px solid ${closest.color}40`,
                 color: closest.color,
-                fontSize: `${Math.max(14, visualSize * 0.4)}px`,
+                fontSize: `${Math.max(14, visualSize * 0.24)}px`,
               }}
             >
               {closest.icon}
-            </div>
-            <div className="text-center">
-              <p className="text-fg-primary text-lg font-semibold">{closest.nameCn}</p>
-              <p className="font-mono text-sm" style={{ color: closest.color }}>
+            </span>
+            <span className="text-center">
+              <span className="text-fg-primary block text-lg font-semibold">{closest.nameCn}</span>
+              <span className="block font-mono text-sm" style={{ color: closest.color }}>
                 {closest.size}
-              </p>
-            </div>
-          </motion.div>
+              </span>
+            </span>
+          </motion.button>
         </AnimatePresence>
       </div>
 
@@ -492,7 +360,7 @@ export function ScaleOfUniverse() {
           <button
             key={obj.id}
             onClick={() => {
-              setSelectedObject(obj);
+              setDetailsOpen(true);
               setExponent(obj.exponent);
             }}
             className="rounded-full border px-3 py-1.5 text-xs font-medium transition-all"
@@ -508,17 +376,12 @@ export function ScaleOfUniverse() {
       </div>
 
       {/* Size comparison */}
-      <div className="mx-auto mb-8 max-w-lg rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-        <p className="text-fg-muted mb-3 text-xs tracking-wider uppercase">数量级对比</p>
-        <div className="space-y-2">
-          {SCALE_OBJECTS.filter((obj) => {
-            const diff = exponent - obj.exponent;
-            return diff >= 0 && diff <= 12;
-          })
-            .slice(0, 4)
-            .map((obj) => {
+      {comparisonObjects.length > 0 && (
+        <div className="mx-auto mb-8 max-w-lg rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
+          <p className="text-fg-muted mb-3 text-xs tracking-wider uppercase">数量级对比</p>
+          <div className="space-y-2">
+            {comparisonObjects.map((obj) => {
               const ratio = exponent - obj.exponent;
-              if (ratio === 0) return null;
               return (
                 <div key={obj.id} className="flex items-center gap-3 text-sm">
                   <span className="text-fg-muted w-20 shrink-0 text-right">{obj.nameCn}</span>
@@ -537,14 +400,13 @@ export function ScaleOfUniverse() {
                 </div>
               );
             })}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Detail card */}
       <AnimatePresence>
-        {selectedObject && (
-          <DetailCard obj={selectedObject} onClose={() => setSelectedObject(null)} />
-        )}
+        {detailsOpen && <DetailCard obj={closest} onClose={() => setDetailsOpen(false)} />}
       </AnimatePresence>
 
       <p className="text-fg-muted mt-4 text-xs leading-relaxed">
@@ -573,7 +435,7 @@ export function ScaleOfUniverse() {
             key={obj.id}
             onClick={() => {
               setExponent(obj.exponent);
-              setSelectedObject(obj);
+              setDetailsOpen(true);
             }}
             className="rounded-lg border border-white/[0.04] bg-white/[0.01] p-2 text-left transition-all hover:border-white/[0.08] hover:bg-white/[0.04]"
           >

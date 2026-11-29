@@ -97,6 +97,7 @@ export type KnowledgeBaseFrontmatter = {
   category: string;
   tags: string[];
   related: string[];
+  status: "stub" | "draft" | "published";
   updated: string;
 };
 

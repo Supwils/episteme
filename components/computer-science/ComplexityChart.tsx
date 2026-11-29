@@ -70,6 +70,7 @@ export function ComplexityChart() {
   const [marker, setMarker] = useState(16);
 
   const visible = CLASSES.filter((c) => on[c.key]);
+  const hasCurves = visible.length > 0;
 
   // Log-scale y so classes spanning many orders of magnitude stay distinguishable.
   // The axis is normalised to the tallest visible curve at n = N_MAX.
@@ -141,7 +142,11 @@ export function ComplexityChart() {
           preserveAspectRatio="none"
           className="h-52 w-full"
           role="img"
-          aria-label={`复杂度增长曲线，输入规模 n = ${marker} 时各复杂度类的运算次数对比`}
+          aria-label={
+            hasCurves
+              ? `复杂度增长曲线，输入规模 n = ${marker} 时各复杂度类的运算次数对比`
+              : `复杂度增长图，输入规模 n = ${marker}，未选择曲线`
+          }
         >
           {/* horizontal gridlines */}
           {[20, 40, 60, 80].map((y) => (
@@ -213,6 +218,9 @@ export function ComplexityChart() {
 
       {/* readout */}
       <div className="border-border-faint grid grid-cols-2 gap-x-4 gap-y-1.5 border-t px-4 py-3 font-mono text-[11px] sm:grid-cols-3 sm:px-6">
+        <p role="status" className={hasCurves ? "sr-only" : "text-fg-muted col-span-full"}>
+          {hasCurves ? null : "请选择至少一条复杂度曲线。"}
+        </p>
         {visible.map((c) => (
           <span key={c.key} className="flex items-center gap-1.5">
             <span
@@ -226,9 +234,9 @@ export function ComplexityChart() {
       </div>
 
       <p className="text-fg-muted border-border-faint border-t px-4 py-3 text-xs leading-relaxed sm:px-6">
-        纵轴是<span className="text-fg-secondary">对数刻度</span>下的运算次数——读数面板给出 n =
-        {marker} 时各类的真实数量级。注意 O(2ⁿ) 与 O(n!)
-        如何迅速冲破图顶：这正是为什么指数与阶乘级算法只能用于极小输入。
+        纵轴以<span className="text-fg-secondary">对数刻度</span>显示运算次数，范围随所选曲线调整。
+        {hasCurves && `读数面板对应 n = ${marker}。`}开启 O(2ⁿ) 与
+        O(n!)，可对照它们与多项式曲线的增长速度。
         <span className="text-fg-disabled"> 数值为示意性的渐近估计，忽略常数因子。</span>
       </p>
     </figure>

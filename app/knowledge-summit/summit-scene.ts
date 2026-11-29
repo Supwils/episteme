@@ -11,6 +11,7 @@ import {
   Points,
   Scene,
   ShaderMaterial,
+  Vector2,
   Vector3,
   WebGLRenderer,
 } from "three";
@@ -124,9 +125,11 @@ export function mountSummitScene(
   let lastStamp = started;
   const projected = new Float32Array(count * 2);
   const scratch = new Vector3();
+  const viewport = new Vector2();
   const labels = createLabels(labelRoot);
 
-  const paint = () =>
+  const paint = () => {
+    renderer.setClearColor(summitGroundColor(summitThemeName(document.documentElement)));
     paintScene(
       layout,
       colorAttr,
@@ -138,6 +141,7 @@ export function mountSummitScene(
       lens,
       selected
     );
+  };
   const render = (stamp?: number) => {
     const now = stamp ?? performance.now();
     if (intro) {
@@ -145,14 +149,14 @@ export function mountSummitScene(
       view.tilt = 1 - (1 - t) ** 3;
       if (t >= 1) intro = false;
     }
-    resize(renderer, camera, canvas);
+    if (!resize(renderer, camera, canvas, viewport)) return;
     const eye = summitEye(view);
     camera.position.set(eye.x, eye.y, eye.z);
     camera.up.set(SUMMIT_CAMERA_UP.x, SUMMIT_CAMERA_UP.y, SUMMIT_CAMERA_UP.z);
     camera.lookAt(SUMMIT_LOOK_AT.x, SUMMIT_LOOK_AT.y, SUMMIT_LOOK_AT.z);
     renderer.render(scene, camera);
-    projectPoints(camera, canvas, positions, projected, scratch);
-    placeLabels(camera, canvas, labels, scratch);
+    projectPoints(camera, viewport, positions, projected, scratch);
+    placeLabels(camera, viewport, labels, scratch);
     if (view.tilt >= 1 && samples.length < 24) {
       samples.push(now - lastStamp);
       lastStamp = now;
@@ -335,7 +339,7 @@ function appendLabel(
 
 function placeLabels(
   camera: PerspectiveCamera,
-  canvas: HTMLCanvasElement,
+  viewport: Vector2,
   labels: HTMLElement[],
   scratch: Vector3
 ) {
@@ -345,14 +349,14 @@ function placeLabels(
     const hidden = scratch.z > 1;
     label.hidden = hidden;
     if (hidden) continue;
-    label.style.left = `${(scratch.x * 0.5 + 0.5) * canvas.clientWidth}px`;
-    label.style.top = `${(-scratch.y * 0.5 + 0.5) * canvas.clientHeight}px`;
+    label.style.left = `${(scratch.x * 0.5 + 0.5) * viewport.x}px`;
+    label.style.top = `${(-scratch.y * 0.5 + 0.5) * viewport.y}px`;
   }
 }
 
 function projectPoints(
   camera: PerspectiveCamera,
-  canvas: HTMLCanvasElement,
+  viewport: Vector2,
   positions: Float32Array,
   projected: Float32Array,
   scratch: Vector3
@@ -360,22 +364,28 @@ function projectPoints(
   for (let index = 0; index < positions.length / 3; index++) {
     scratch.fromArray(positions, index * 3);
     scratch.project(camera);
-    projected[index * 2] =
-      scratch.z > 1 ? Number.NaN : (scratch.x * 0.5 + 0.5) * canvas.clientWidth;
-    projected[index * 2 + 1] =
-      scratch.z > 1 ? Number.NaN : (-scratch.y * 0.5 + 0.5) * canvas.clientHeight;
+    projected[index * 2] = scratch.z > 1 ? Number.NaN : (scratch.x * 0.5 + 0.5) * viewport.x;
+    projected[index * 2 + 1] = scratch.z > 1 ? Number.NaN : (-scratch.y * 0.5 + 0.5) * viewport.y;
   }
 }
 
-function resize(renderer: WebGLRenderer, camera: PerspectiveCamera, canvas: HTMLCanvasElement) {
+function resize(
+  renderer: WebGLRenderer,
+  camera: PerspectiveCamera,
+  canvas: HTMLCanvasElement,
+  viewport: Vector2
+): boolean {
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
-  if (width === 0 || height === 0) return;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-  renderer.setSize(width, height, false);
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
-  renderer.setClearColor(summitGroundColor(summitThemeName(document.documentElement)));
+  if (!width || !height) return false;
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.75);
+  if (width !== viewport.x || height !== viewport.y || pixelRatio !== renderer.getPixelRatio()) {
+    viewport.set(width, height);
+    renderer.setDrawingBufferSize(width, height, pixelRatio);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+  return true;
 }
 
 function writeLinks(

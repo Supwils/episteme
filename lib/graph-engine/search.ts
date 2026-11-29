@@ -1,9 +1,9 @@
-import type { GraphNode } from './graph-types';
+import type { GraphNode } from "./graph-types";
 
 export type SearchResult = {
   node: GraphNode;
   score: number;
-  matchField: 'label-exact' | 'label-substring' | 'tag' | 'description' | 'label-fuzzy';
+  matchField: "label-exact" | "label-substring" | "tag" | "description" | "label-fuzzy";
 };
 
 export function levenshtein(a: string, b: string): number {
@@ -51,7 +51,7 @@ export function searchNodes(
     domains?: string[];
     types?: string[];
     descriptions?: ReadonlyMap<string, string> | null;
-  },
+  }
 ): SearchResult[] {
   const raw = query.trim();
   if (!raw) return [];
@@ -68,16 +68,14 @@ export function searchNodes(
     if (typeFilter && !typeFilter.includes(node.type)) continue;
 
     const labelNorm = normalizeText(node.label);
-    const description = options?.descriptions?.get(node.id) ?? node.description;
-    const descNorm = normalizeText(description);
 
     if (labelNorm === q) {
-      results.push({ node, score: 100, matchField: 'label-exact' });
+      results.push({ node, score: 100, matchField: "label-exact" });
       continue;
     }
 
     if (chineseMatch(raw, node.label)) {
-      results.push({ node, score: 95, matchField: 'label-exact' });
+      results.push({ node, score: 95, matchField: "label-exact" });
       continue;
     }
 
@@ -87,30 +85,33 @@ export function searchNodes(
       results.push({
         node,
         score: 70 + positionBonus + lengthRatio * 10,
-        matchField: 'label-substring',
+        matchField: "label-substring",
       });
       continue;
     }
 
     const tagMatch = node.tags.some((t) => normalizeText(t).includes(q));
     if (tagMatch) {
-      results.push({ node, score: 50, matchField: 'tag' });
+      results.push({ node, score: 50, matchField: "tag" });
       continue;
     }
 
-    if (descNorm.includes(q)) {
-      results.push({ node, score: 30, matchField: 'description' });
+    const description = options?.descriptions?.get(node.id) ?? node.description;
+    if (normalizeText(description).includes(q)) {
+      results.push({ node, score: 30, matchField: "description" });
       continue;
     }
 
     if (chineseMatch(raw, description)) {
-      results.push({ node, score: 28, matchField: 'description' });
+      results.push({ node, score: 28, matchField: "description" });
       continue;
     }
 
+    // Every excess character already costs one edit, before comparing text.
+    if (q.length < 3 || Math.abs(q.length - labelNorm.length) > 2) continue;
     const dist = levenshtein(q, labelNorm);
-    if (dist <= 2 && q.length >= 3) {
-      results.push({ node, score: 10 - dist * 3, matchField: 'label-fuzzy' });
+    if (dist <= 2) {
+      results.push({ node, score: 10 - dist * 3, matchField: "label-fuzzy" });
     }
   }
 

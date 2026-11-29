@@ -1,0 +1,272 @@
+.curiosity-wall {
+  max-width: 82rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3.6vw, 3.5rem) 5rem;
+  color: var(--color-fg-primary);
+}
+.curiosity-masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-block-end: 1rem;
+  border-bottom: 3px double var(--brass);
+}
+.curiosity-masthead h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 6vw, 4.25rem);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.curiosity-masthead p,
+.curiosity-results__head small {
+  color: var(--color-fg-secondary);
+  font-size: 0.875rem;
+}
+.curiosity-layout {
+  margin-top: 1.25rem;
+}
+.curiosity-wall button {
+  cursor: pointer;
+  min-height: 44px;
+}
+.curiosity-wall :is(button, a):focus-visible,
+.curiosity-card:focus-visible {
+  outline: 2px solid var(--brass-ink);
+  outline-offset: -2px;
+}
+.curiosity-filters {
+  min-width: 0;
+  color: var(--color-fg-secondary);
+}
+.curiosity-filters__head,
+.curiosity-results__head,
+.curiosity-reader__controls {
+  display: flex;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.curiosity-filters__head h2 {
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+.curiosity-filter-toggle,
+.curiosity-sort button,
+.curiosity-results__head button {
+  padding-inline: 0.65rem;
+  font-size: 0.875rem;
+  color: var(--brass-ink);
+  text-underline-offset: 0.22em;
+}
+.curiosity-filter-toggle:hover,
+.curiosity-sort button:hover,
+.curiosity-results__head button:hover {
+  text-decoration: underline;
+}
+.curiosity-filters__rail {
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-block: 0.15rem 0.4rem;
+}
+.curiosity-filters__rail[data-expanded="true"] {
+  flex-wrap: wrap;
+}
+.curiosity-filters__rail button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 0.25rem;
+  padding: 0.35rem 0.75rem;
+  color: var(--color-fg-secondary);
+  font-size: 0.875rem;
+}
+.curiosity-filters__rail button span {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.curiosity-filters__rail button[aria-pressed="true"] {
+  color: var(--brass-ink);
+  border-color: var(--brass);
+  box-shadow: inset 0 -2px var(--brass);
+}
+.curiosity-sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.curiosity-sort button:first-child {
+  padding-inline-start: 0;
+}
+.curiosity-results {
+  min-width: 0;
+}
+.curiosity-results__head {
+  scroll-margin-top: 6rem;
+  border-bottom: 1px solid var(--color-border-strong);
+  margin-bottom: 0.875rem;
+}
+.curiosity-results__head h2 {
+  font: 600 1.25rem/1.5 var(--font-display);
+}
+.curiosity-results__head small {
+  margin-left: 0.35rem;
+  font-weight: 400;
+}
+.curiosity-grid {
+  display: grid;
+  gap: 0.875rem;
+}
+.curiosity-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-panel);
+  scroll-margin: 6rem;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+a.curiosity-card:hover {
+  border-color: var(--curiosity-accent);
+}
+.curiosity-card__copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: flex-start;
+  padding: clamp(1rem, 2.4vw, 1.65rem);
+}
+.curiosity-card__subject {
+  border-inline-start: 3px solid var(--curiosity-accent);
+  padding-inline-start: 0.55rem;
+  font-size: 0.81rem;
+  color: var(--color-fg-secondary);
+}
+.curiosity-card h3 {
+  margin-block: 0.7rem 0.45rem;
+  font: 600 1.2rem/1.5 var(--font-display);
+  text-wrap: pretty;
+}
+.curiosity-card__detail {
+  font-size: 0.97rem;
+  line-height: 1.82;
+  color: var(--color-fg-secondary);
+}
+.curiosity-card__source {
+  margin-block-start: auto;
+  padding-block-start: 1rem;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--color-fg-muted);
+}
+.curiosity-card__source span {
+  font-weight: 600;
+}
+.curiosity-card__follow {
+  display: inline-block;
+  margin-block-start: 0.8rem;
+  color: var(--brass-ink);
+  font-size: 0.85rem;
+}
+a.curiosity-card:hover .curiosity-card__follow {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.curiosity-card__art {
+  flex: 0 0 28%;
+  background: var(--color-bg-deep);
+  color: var(--color-fg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.curiosity-card__art svg {
+  width: 100%;
+  height: 6rem;
+}
+.curiosity-card--illustrated {
+  border-top: 3px solid var(--curiosity-accent);
+}
+.curiosity-card--illustrated h3 {
+  font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+  line-height: 1.4;
+}
+.curiosity-reader__controls {
+  padding: 0.25rem 0.25rem 0.8rem;
+}
+.curiosity-reader__controls button {
+  padding-inline: 0.85rem;
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-fg-primary);
+  border-radius: 0.25rem;
+}
+.curiosity-reader__controls button[aria-disabled="true"] {
+  color: var(--color-fg-muted);
+  cursor: default;
+  border-style: dashed;
+}
+.curiosity-reader__controls span {
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 52rem) {
+  .curiosity-layout {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  .curiosity-filters {
+    align-self: start;
+    position: sticky;
+    top: 5rem;
+  }
+  .curiosity-filters__head {
+    min-height: 44px;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+  .curiosity-filter-toggle {
+    display: none;
+  }
+  .curiosity-filters__rail {
+    display: grid;
+    gap: 0;
+    max-height: 58vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .curiosity-filters__rail button {
+    border: 0;
+    padding-inline: 0.65rem;
+  }
+  .curiosity-filters__rail button[aria-pressed="true"] {
+    background: var(--color-bg-panel);
+    box-shadow: inset 3px 0 var(--brass);
+  }
+  .curiosity-sort {
+    border-top: 1px solid var(--color-border-subtle);
+  }
+  .curiosity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .curiosity-card--illustrated {
+    flex-direction: row;
+    grid-column: 1/-1;
+  }
+  .curiosity-card__art svg {
+    height: auto;
+  }
+  .curiosity-reader .curiosity-card__copy {
+    padding: clamp(1.25rem, 3vw, 2.3rem);
+  }
+  .curiosity-reader .curiosity-card__detail {
+    font-size: 1.0625rem;
+  }
+}

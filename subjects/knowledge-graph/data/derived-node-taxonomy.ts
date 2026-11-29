@@ -330,11 +330,7 @@ const DOMAIN_COLLECTIONS: readonly DerivedDomain[] = [
   },
 ];
 
-// Practice is a shared collection across every published domain.
-export const DERIVED_DOMAINS: readonly DerivedDomain[] = DOMAIN_COLLECTIONS.map((domain) => ({
-  ...domain,
-  sections: [...domain.sections, "practice"],
-}));
+export const DERIVED_DOMAINS: readonly DerivedDomain[] = DOMAIN_COLLECTIONS;
 
 /**
  * Section → knowledge level, the single ladder for derived nodes.

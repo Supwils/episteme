@@ -15,6 +15,15 @@ describe("simple beam", () => {
     expect(result.maxMomentXm).toBeCloseTo(3, 5);
     expect(result.maxMomentKnm).toBeCloseTo(result.leftKn * 3);
   });
+
+  it("includes an off-grid load point in the curve and exact peak moment", () => {
+    const result = beamDiagram(75, 10, 4.1);
+    expect(result.maxMomentKnm).toBeCloseTo(181.425, 6);
+    expect(result.maxMomentXm).toBe(4.1);
+    const loadPoint = result.points.find((point) => point.x === 4.1);
+    expect(loadPoint?.moment).toBeCloseTo(181.425, 6);
+    expect(loadPoint?.shear).toBe(0);
+  });
 });
 
 describe("article lab invites", () => {

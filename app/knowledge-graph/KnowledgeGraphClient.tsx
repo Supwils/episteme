@@ -7,6 +7,7 @@ import {
   decodeGraphDescriptions,
   GRAPH_DATA_URL,
   GRAPH_DESCRIPTIONS_URL,
+  isPackedGraphDescriptions,
   readGraphDescriptions,
   unpackGraphData,
 } from "@/subjects/knowledge-graph/lib/graph-wire";
@@ -30,18 +31,27 @@ const KnowledgeGraph = dynamic(
 );
 
 type GraphData = ReturnType<typeof unpackGraphData>;
+const GRAPH_REQUEST_TIMEOUT_MS = 30_000;
 
 // Static fetches keep graph data out of the page's RSC payload and JS bundle.
 export function KnowledgeGraphClient() {
   const [data, setData] = useState<GraphData | null>(null);
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [ready, setReady] = useState(false);
   const [descriptions, setDescriptions] = useState<ReadonlyMap<string, string> | null>(null);
   const handleReady = useCallback(() => setReady(true), []);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(GRAPH_DATA_URL, { signal: controller.signal })
+    const timeout = window.setTimeout(() => {
+      controller.abort();
+      setFailed(true);
+    }, GRAPH_REQUEST_TIMEOUT_MS);
+    fetch(GRAPH_DATA_URL, {
+      signal: controller.signal,
+      cache: attempt === 0 ? "default" : "no-cache",
+    })
       .then((r) => {
         if (!r.ok) throw new Error(`graph-data ${r.status}`);
         return r.json();
@@ -52,9 +62,13 @@ export function KnowledgeGraphClient() {
       .catch(() => {
         // An HTTP or parse failure must not masquerade as an empty graph.
         if (!controller.signal.aborted) setFailed(true);
-      });
-    return () => controller.abort();
-  }, []);
+      })
+      .finally(() => window.clearTimeout(timeout));
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [attempt]);
 
   // Descriptions only feed tooltips, the panel and search, so they are fetched
   // after the first layout draws — parsing them mid-layout delayed first paint.
@@ -62,16 +76,36 @@ export function KnowledgeGraphClient() {
   useEffect(() => {
     if (!ready || !data) return;
     const controller = new AbortController();
-    fetch(GRAPH_DESCRIPTIONS_URL, { signal: controller.signal })
-      .then((response) => (response.ok ? response.arrayBuffer() : null))
-      .then((bytes) => {
-        if (!bytes || controller.signal.aborted) return;
-        setDescriptions(
-          readGraphDescriptions(data.nodes, data.revision, decodeGraphDescriptions(bytes))
+    const timeout = window.setTimeout(() => controller.abort(), GRAPH_REQUEST_TIMEOUT_MS);
+    const fetchDescriptions = (cache: RequestCache) =>
+      fetch(GRAPH_DESCRIPTIONS_URL, { signal: controller.signal, cache })
+        .then((response) => (response.ok ? response.arrayBuffer() : null))
+        .then((bytes) =>
+          bytes && !controller.signal.aborted ? decodeGraphDescriptions(bytes) : null
         );
+
+    fetchDescriptions("default")
+      .then((packed) => {
+        if (
+          !controller.signal.aborted &&
+          packed?.revision !== data.revision &&
+          isPackedGraphDescriptions(packed)
+        ) {
+          return fetchDescriptions("no-cache");
+        }
+        return packed;
       })
-      .catch(() => {});
-    return () => controller.abort();
+      .then((packed) => {
+        if (packed && !controller.signal.aborted) {
+          setDescriptions(readGraphDescriptions(data.nodes, data.revision, packed));
+        }
+      })
+      .catch(() => {})
+      .finally(() => window.clearTimeout(timeout));
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
   }, [data, ready]);
 
   if (failed) {
@@ -81,7 +115,10 @@ export function KnowledgeGraphClient() {
           知识图谱数据暂时无法加载。
           <button
             type="button"
-            onClick={() => window.location.reload()}
+            onClick={() => {
+              setFailed(false);
+              setAttempt((current) => current + 1);
+            }}
             className="text-accent-gold ml-2 underline underline-offset-4"
           >
             重试

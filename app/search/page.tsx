@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { parseSearchPage, searchPageHref } from "./search-navigation";
+import { Fragment } from "react";
+import { parseSearchDomain, parseSearchPage, searchPageHref } from "./search-navigation";
 import { PassageExcerpt } from "./PassageExcerpt";
+import { SearchResultSummary } from "./SearchResultSummary";
 import SEARCH_STATS from "@/generated/search-stats.json";
 import { searchEverything, TITLE_LIMIT, BODY_LIMIT } from "@/lib/search/server";
 import { normalizeSearchQuery } from "@/lib/search/query";
@@ -85,9 +87,11 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   // Match URLSearchParams.get(): repeated keys use their first value.
   const rawQuery = Array.isArray(params.q) ? params.q[0] : params.q;
   const query = normalizeSearchQuery(rawQuery ?? "");
-  const domain = Array.isArray(params.domain) ? params.domain[0] : params.domain;
+  const domain = parseSearchDomain(params.domain);
   const page = parseSearchPage(params.page);
   const {
+    titleAvailable,
+    bodyAvailable,
     titleResults: rawTitleResults,
     bodyResults: rawBodyResults,
     facets,
@@ -95,27 +99,51 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     pageCount,
     titleTotal,
   } = await searchEverything(query, domain, page);
-  if (page > pageCount) redirect(searchPageHref(query, domain, pageCount));
+  const complete = titleAvailable && bodyAvailable;
+  const pageInRange = page <= pageCount;
+  if (complete && !pageInRange) redirect(searchPageHref(query, domain, pageCount));
   const titleResults = rawTitleResults.filter((result) => isSafeInternalPath(result.url));
   const bodyResults = rawBodyResults.filter((result) => isSafeInternalPath(result.url));
 
   const shown = titleResults.length + bodyResults.length;
+  const unavailable = titleAvailable ? "正文" : bodyAvailable ? "标题与主题" : "标题与正文";
+  const pageNumbers = [...new Set([1, page - 1, page, page + 1, pageCount])].filter(
+    (number) => number >= 1 && number <= pageCount
+  );
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-6 py-16">
+    <div className="mx-auto w-full max-w-4xl px-4 py-10 [overflow-wrap:anywhere] sm:px-6 sm:py-16">
       <h1 className="font-display text-fg-primary text-3xl font-semibold">搜索</h1>
 
-      <form action="/search" className="mt-6 flex gap-3">
+      {domain && (
+        <div className="text-fg-secondary mt-4 flex flex-wrap items-center gap-x-3 text-sm">
+          <span>搜索范围 · {sectionLabel(domain)}</span>
+          <Link
+            href={searchPageHref(query)}
+            className="text-brass-ink inline-flex min-h-11 items-center underline underline-offset-4"
+          >
+            切换为全站搜索
+          </Link>
+        </div>
+      )}
+      <form
+        action="/search"
+        role="search"
+        aria-label={domain ? `搜索${sectionLabel(domain)}` : "全站搜索"}
+        className="mt-3 flex gap-2 sm:gap-3"
+      >
+        {domain && <input type="hidden" name="domain" value={domain} />}
         <label className="sr-only" htmlFor="search-q">
           搜索关键词
         </label>
         <SearchQueryInput
+          key={query}
           id="search-q"
           name="q"
           type="search"
           defaultValue={query}
           placeholder="输入标题关键词，或你记得的一句话"
-          className="border-border-subtle bg-bg-elevated text-fg-primary placeholder:text-fg-muted focus:border-accent flex-1 rounded-lg border px-4 py-3 outline-none"
+          className="border-border-subtle bg-bg-elevated text-fg-primary placeholder:text-fg-muted focus:border-accent min-w-0 flex-1 rounded-lg border px-4 py-3 outline-none"
         />
         <button
           type="submit"
@@ -128,7 +156,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
       {!query && (
         <div className="mt-8" data-testid="search-idle">
           <p className="text-fg-muted">
-            标题与小标题即时匹配；正文检索会扫描全部 {SEARCH_STATS.articles} 篇文章的原文。
+            可检索标题、章节标题和主题描述，也可在 {SEARCH_STATS.articles} 篇文章中查找原文。
           </p>
           <SearchExits />
         </div>
@@ -136,11 +164,36 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
       {query && (
         <>
-          <p className="text-fg-muted mt-8" data-testid="search-summary">
-            「{query}」共 {total} 条结果
+          <SearchResultSummary query={query} domain={domain} page={page}>
+            「{query}」{complete ? "共" : "当前有"} {total} 条{complete ? "结果" : "可用结果"}
             {domain ? `（已筛选：${sectionLabel(domain)}）` : ""}
-            {pageCount > 1 ? `，第 ${page} / ${pageCount} 页，本页 ${shown} 条` : ""}
-          </p>
+            {pageInRange && pageCount > 1 ? `，第 ${page} / ${pageCount} 页，本页 ${shown} 条` : ""}
+            {!complete && (
+              <span className="text-fg-secondary mt-2 block">
+                {unavailable}检索暂时不可用。
+                {!pageInRange && `当前无法显示第 ${page} 页。`}
+              </span>
+            )}
+          </SearchResultSummary>
+
+          {!complete && (
+            <div className="text-accent mt-2 flex flex-wrap gap-x-4 text-sm">
+              <a
+                href={searchPageHref(query, domain, page)}
+                className="inline-flex min-h-11 items-center underline underline-offset-4"
+              >
+                重试搜索
+              </a>
+              {!pageInRange && total > 0 && (
+                <Link
+                  href={searchPageHref(query, domain)}
+                  className="inline-flex min-h-11 items-center underline underline-offset-4"
+                >
+                  查看可用{titleAvailable ? "标题" : "正文"}结果
+                </Link>
+              )}
+            </div>
+          )}
 
           {facets.length > 0 && (
             <nav className="mt-4 flex flex-wrap gap-2" aria-label="按学科筛选">
@@ -170,10 +223,12 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           )}
 
           {total === 0 && (
-            <div className="mt-10" data-testid="search-empty">
-              <p className="text-fg-muted">
-                没有找到结果。试试更短的关键词，或直接输入你记得的一句原文。
-              </p>
+            <div className="mt-10" data-testid={complete ? "search-empty" : undefined}>
+              {complete && (
+                <p className="text-fg-muted">
+                  没有找到结果。试试更短的关键词，或直接输入你记得的一句原文。
+                </p>
+              )}
               <SearchExits />
             </div>
           )}
@@ -181,7 +236,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           {titleResults.length > 0 && (
             <section className="mt-10" data-testid="title-results">
               <h2 className="text-fg-secondary text-sm font-semibold tracking-wide uppercase">
-                标题匹配
+                标题与主题匹配
                 {pageCount > 1 && (
                   <ResultRange
                     page={page}
@@ -195,7 +250,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                 {titleResults.map((result, index) => (
                   // Curiosity hooks share one URL and kind, so only position is unique.
                   <li key={`${index}:${result.kind}:${result.url}`}>
-                    <Link href={result.url} className="group block">
+                    <Link href={result.url} prefetch={false} className="group block">
                       <span className="text-fg-primary group-hover:text-accent font-medium">
                         {result.title}
                       </span>
@@ -229,7 +284,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               <ul className="mt-4 space-y-5">
                 {bodyResults.map((result) => (
                   <li key={result.url}>
-                    <Link href={result.url} className="group block">
+                    <Link href={result.url} prefetch={false} className="group block">
                       <span className="text-fg-primary group-hover:text-accent font-medium">
                         {result.title}
                       </span>
@@ -243,10 +298,10 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               </ul>
             </section>
           )}
-          {pageCount > 1 && (
+          {pageInRange && pageCount > 1 && (
             <nav
               aria-label="搜索结果分页"
-              className="border-border-subtle mt-10 flex items-center justify-between gap-3 border-t pt-4"
+              className="border-border-subtle mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-4"
             >
               {page > 1 && (
                 <Link
@@ -257,9 +312,35 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                   上一页
                 </Link>
               )}
-              <span className="text-fg-muted text-sm">
-                第 {page} / {pageCount} 页
-              </span>
+              <div className="flex flex-wrap items-center gap-1">
+                {pageNumbers.map((number, index) => (
+                  <Fragment key={number}>
+                    {index > 0 && number > pageNumbers[index - 1]! + 1 && (
+                      <span aria-hidden="true" className="text-fg-muted text-sm">
+                        …
+                      </span>
+                    )}
+                    {number === page ? (
+                      <span
+                        aria-current="page"
+                        className="border-border-subtle text-fg-primary inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border px-2 text-sm font-semibold"
+                      >
+                        <span className="sr-only">第 </span>
+                        {number}
+                        <span className="sr-only"> 页</span>
+                      </span>
+                    ) : (
+                      <Link
+                        aria-label={`第 ${number} 页`}
+                        className="text-accent hover:bg-bg-elevated inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-2 text-sm"
+                        href={searchPageHref(query, domain, number)}
+                      >
+                        {number}
+                      </Link>
+                    )}
+                  </Fragment>
+                ))}
+              </div>
               {page < pageCount && (
                 <Link
                   className="text-accent inline-flex min-h-11 items-center"

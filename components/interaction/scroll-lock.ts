@@ -6,7 +6,7 @@ type SavedStyle = {
   applied: string;
 };
 type ScrollLock = { count: number; styles: SavedStyle[] };
-const locks = new WeakMap<Document, ScrollLock>();
+const locks = new WeakMap<Document | HTMLElement, ScrollLock>();
 
 function setLockedStyle(
   styles: SavedStyle[],
@@ -46,24 +46,12 @@ function retainLayoutWidth(doc: Document, styles: SavedStyle[], width: number) {
   setLockedStyle(styles, doc.documentElement, "padding-right", `${padding + gap}px`);
 }
 
-export function lockDocumentScroll(doc: Document) {
-  let lock = locks.get(doc);
+function holdScrollLock(target: Document | HTMLElement, setup: (styles: SavedStyle[]) => void) {
+  let lock = locks.get(target);
   if (!lock) {
     lock = { count: 0, styles: [] };
-    const root = doc.documentElement;
-    const view = doc.defaultView;
-    const width = doc.body.getBoundingClientRect().width;
-    const gutter = view?.getComputedStyle(root).scrollbarGutter;
-    const hasScrollbar = view && root.clientWidth < view.innerWidth;
-    for (const element of [root, doc.body]) {
-      setLockedStyle(lock.styles, element, "overflow-x", "hidden");
-      setLockedStyle(lock.styles, element, "overflow-y", "hidden");
-    }
-    if (hasScrollbar && gutter === "auto") {
-      setLockedStyle(lock.styles, root, "scrollbar-gutter", "stable");
-    }
-    retainLayoutWidth(doc, lock.styles, width);
-    locks.set(doc, lock);
+    setup(lock.styles);
+    locks.set(target, lock);
   }
   const owned = lock;
   owned.count++;
@@ -72,7 +60,31 @@ export function lockDocumentScroll(doc: Document) {
     if (released) return;
     released = true;
     if (--owned.count !== 0) return;
-    locks.delete(doc);
+    locks.delete(target);
     restoreStyles(owned.styles);
   };
+}
+
+export function lockElementScroll(element: HTMLElement) {
+  return holdScrollLock(element, (styles) =>
+    setLockedStyle(styles, element, "overflow-y", "hidden")
+  );
+}
+
+export function lockDocumentScroll(doc: Document) {
+  return holdScrollLock(doc, (styles) => {
+    const root = doc.documentElement;
+    const view = doc.defaultView;
+    const width = doc.body.getBoundingClientRect().width;
+    const gutter = view?.getComputedStyle(root).scrollbarGutter;
+    const hasScrollbar = view && root.clientWidth < view.innerWidth;
+    for (const element of [root, doc.body]) {
+      setLockedStyle(styles, element, "overflow-x", "hidden");
+      setLockedStyle(styles, element, "overflow-y", "hidden");
+    }
+    if (hasScrollbar && gutter === "auto") {
+      setLockedStyle(styles, root, "scrollbar-gutter", "stable");
+    }
+    retainLayoutWidth(doc, styles, width);
+  });
 }

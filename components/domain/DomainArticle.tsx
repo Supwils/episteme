@@ -15,6 +15,7 @@ import RelatedContent from "@/components/RelatedContent";
 import { DomainLabInvite } from "@/components/domain/DomainLabInvite";
 import type { Domain } from "@/lib/cross-domain-refs";
 import { SITE_URL } from "@/lib/constants";
+import { articleDateOnly } from "@/lib/content-utils";
 import { serializeJsonLd, createArticleJsonLd } from "@/lib/jsonld";
 import { bibliographyToJsonLd } from "@/lib/citations";
 import { getNarration } from "@/lib/narration";
@@ -101,13 +102,15 @@ export function DomainArticle({
     if (related.length >= 5) break;
   }
 
-  const narration = getNarration(domain, section, slug);
+  const url = `/${domain}/${section}/${article.slug}`;
+  const narration = getNarration(domain, section, article.slug);
 
   const jsonLd = createArticleJsonLd({
     title: article.title,
     description:
       section === PRACTICE_SECTION.key ? article.excerpt : article.titleEn || article.title,
-    url: `${SITE_URL}/${domain}/${section}/${slug}`,
+    url: `${SITE_URL}${url}`,
+    dateModified: articleDateOnly(article.updated),
     keywords: [article.title, article.category, ...article.tags].filter((k): k is string =>
       Boolean(k)
     ),
@@ -123,7 +126,7 @@ export function DomainArticle({
       <ArticleLayout
         domain={domain}
         backHref={`/${domain}/${section}`}
-        url={`/${domain}/${section}/${slug}`}
+        url={url}
         backLabel={`← 返回${sectionConfig.label}`}
         breadcrumb={
           <Breadcrumb
@@ -194,7 +197,7 @@ export function DomainArticle({
       >
         {narration && (
           <NarrationButton
-            id={`${domain}/${section}/${slug}`}
+            id={`${domain}/${section}/${article.slug}`}
             title={narration.title}
             script={narration.script}
             audioUrl={narration.audioUrl}
@@ -210,8 +213,8 @@ export function DomainArticle({
             title={article.title}
           />
         ) : null}
-        <DomainLabInvite domain={domain} section={section} slug={slug} />
-        <RelatedContent slug={slug} domain={domain as Domain} entityId={slug} />
+        <DomainLabInvite domain={domain} section={section} slug={article.slug} />
+        <RelatedContent slug={article.slug} domain={domain as Domain} entityId={article.slug} />
       </ArticleLayout>
     </>
   );

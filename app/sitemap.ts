@@ -1,20 +1,32 @@
 import type { MetadataRoute } from "next";
-import { getThinkerSlugs, getQuestionSlugs } from "@/lib/mdx";
-import { getSchoolSlugs } from "@/lib/schools";
-import { getIsmSlugs } from "@/lib/isms";
-import { getExperimentSlugs } from "@/lib/experiments";
-import { getConceptSlugs as getPhiloConceptSlugs } from "@/lib/concepts";
-import { getDialogueSlugs as getPhiloDialogueSlugs } from "@/lib/dialogues";
-import { getMathParadoxSlugs } from "@/subjects/mathematics/lib/paradoxes";
-import { getDialogueSlugs as getLifeDialogueSlugs } from "@/subjects/life-science/lib/dialogues";
+import { getQuestionBySlug, getQuestionSlugs, getThinkerBySlug, getThinkerSlugs } from "@/lib/mdx";
+import { getSchoolBySlug, getSchoolSlugs } from "@/lib/schools";
+import { getIsmBySlug, getIsmSlugs } from "@/lib/isms";
+import { getExperimentBySlug, getExperimentSlugs } from "@/lib/experiments";
+import {
+  getConceptBySlug as getPhiloConceptBySlug,
+  getConceptSlugs as getPhiloConceptSlugs,
+} from "@/lib/concepts";
+import {
+  getDialogueBySlug as getPhiloDialogueBySlug,
+  getDialogueSlugs as getPhiloDialogueSlugs,
+} from "@/lib/dialogues";
+import { getMathParadoxBySlug, getMathParadoxSlugs } from "@/subjects/mathematics/lib/paradoxes";
+import {
+  getDialogueBySlug as getLifeDialogueBySlug,
+  getDialogueSlugs as getLifeDialogueSlugs,
+} from "@/subjects/life-science/lib/dialogues";
 import { getAllSpecies } from "@/subjects/life-science/lib/species";
 import { getAllScientists } from "@/subjects/life-science/lib/scientists";
+import { getSpeciesProse } from "@/lib/species-prose";
+import { getScientistArticle } from "@/subjects/life-science/lib/scientist-article";
 import { getAllExtinctions } from "@/subjects/life-science/lib/extinctions";
 import { getAllTimelineEvents } from "@/subjects/life-science/lib/timeline-events";
 import { getAllDomains as getLifeTreeDomains } from "@/subjects/life-science/lib/tree-data";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { getAllArticles } from "@/lib/knowledge-base";
+import type { KnowledgeBase } from "@/lib/generic-kb";
 import { universePhysicsKB } from "@/lib/universe-physics-kb";
 import { cosmologyKB } from "@/lib/cosmology-kb";
 import { mathematicsKB } from "@/lib/mathematics-kb";
@@ -22,35 +34,57 @@ import { lifeScienceKB } from "@/lib/life-science-kb";
 import { universePhysicsDialogues } from "@/lib/universe-physics-dialogues";
 import { cosmologyDialogues } from "@/lib/cosmology-dialogues";
 import { SITE_URL } from "@/lib/constants";
+import { articleDateOnly } from "@/lib/content-utils";
 import { summitRouteDomains } from "@/lib/summit-catalog";
-import { getMathematicianSlugs } from "@/subjects/mathematics/lib/mathematicians";
-import { getTheoremSlugs } from "@/subjects/mathematics/lib/theorems";
-import { getMathConceptSlugs } from "@/subjects/mathematics/lib/concepts";
-import { getMathDialogueSlugs } from "@/subjects/mathematics/lib/dialogues";
 import {
+  getMathematicianBySlug,
+  getMathematicianSlugs,
+} from "@/subjects/mathematics/lib/mathematicians";
+import { getTheoremBySlug, getTheoremSlugs } from "@/subjects/mathematics/lib/theorems";
+import { getMathConceptBySlug, getMathConceptSlugs } from "@/subjects/mathematics/lib/concepts";
+import { getMathDialogueBySlug, getMathDialogueSlugs } from "@/subjects/mathematics/lib/dialogues";
+import {
+  getEconomistBySlug,
   getEconomistSlugs,
+  getTheoryBySlug as getEconTheoryBySlug,
   getTheorySlugs as getEconTheorySlugs,
+  getConceptBySlug as getEconConceptBySlug,
   getConceptSlugs as getEconConceptSlugs,
+  getCaseStudyBySlug,
   getCaseStudySlugs,
+  getSchoolBySlug as getEconSchoolBySlug,
   getSchoolSlugs as getEconSchoolSlugs,
+  getDebateBySlug as getEconDebateBySlug,
   getDebateSlugs as getEconDebateSlugs,
+  getDialogueBySlug as getEconDialogueBySlug,
   getDialogueSlugs as getEconDialogueSlugs,
+  getKnowledgeBaseBySlug as getEconKnowledgeBaseBySlug,
   getKnowledgeBaseSlugs as getEconKnowledgeBaseSlugs,
 } from "@/subjects/economics/lib/mdx";
 import {
+  getTheoristBySlug,
   getTheoristSlugs,
+  getExperimentBySlug as getPsyExperimentBySlug,
   getExperimentSlugs as getPsyExperimentSlugs,
-  getPhenomenonSlugs,
+  getSchoolBySlug as getPsySchoolBySlug,
   getSchoolSlugs as getPsySchoolSlugs,
+  getDisorderBySlug,
   getDisorderSlugs,
+  getDebateBySlug as getPsyDebateBySlug,
   getDebateSlugs as getPsyDebateSlugs,
+  getDialogueBySlug as getPsyDialogueBySlug,
   getDialogueSlugs as getPsyDialogueSlugs,
+  getKnowledgeBaseBySlug as getPsyKnowledgeBaseBySlug,
   getKnowledgeBaseSlugs as getPsyKnowledgeBaseSlugs,
 } from "@/subjects/psychology/lib/mdx";
+import {
+  getPhenomenonBySlug,
+  getPhenomenonSlugs,
+  publishedPhenomenonLastModified,
+} from "@/subjects/psychology/lib/mdx/phenomena";
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
 import { createFrontier, FRONTIER_DOMAINS } from "@/lib/frontier";
-import { DOMAIN_IDENTITIES } from "@/lib/domain-identity";
-import { EXTENSION_DOMAINS, KNOWLEDGE_DOMAINS, PRACTICE_SECTION } from "@/lib/new-domains";
+import { EXTENSION_DOMAINS, KNOWLEDGE_DOMAINS } from "@/lib/new-domains";
 import { READING_PATHS } from "@/lib/reading-paths";
 import { CURATED_KNOWLEDGE_CONFLUENCES } from "@/subjects/knowledge-graph/data/curated-confluences";
 import {
@@ -66,7 +100,6 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "", priority: 1 },
   // Daily
   { path: "/daily", priority: 0.8 },
-  { path: "/search", priority: 0.8 },
   // Reading paths
   { path: "/read", priority: 0.7 },
   // Curiosities
@@ -204,8 +237,36 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
 /** Only real dates go out: a `lastModified` of "now" on every URL at every
  *  build tells crawlers nothing and devalues the field for the pages that do
  *  carry a frontmatter `updated`. */
-function articleLastModified(updated: string): { lastModified?: string } {
-  return /^\d{4}-\d{2}-\d{2}$/.test(updated) ? { lastModified: updated } : {};
+function articleLastModified(updated?: string): { lastModified?: string } {
+  const lastModified = articleDateOnly(updated);
+  return lastModified ? { lastModified } : {};
+}
+
+function knowledgeBaseEntries(domain: string, kb: KnowledgeBase): MetadataRoute.Sitemap {
+  // Nested KB slugs are one `--`-joined segment, sometimes with CJK characters.
+  return kb.getAllArticles().map(({ slug, updated }) => ({
+    url: `${SITE_URL}/${domain}/knowledge-base/${encodeURIComponent(slug)}`,
+    ...articleLastModified(updated),
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+}
+
+function publishedArticleEntries(
+  path: string,
+  slugs: readonly string[],
+  getArticle: (slug: string) => { status?: string; updated?: string } | null,
+  formatSlug = (slug: string) => slug
+): MetadataRoute.Sitemap {
+  return slugs.map((slug) => {
+    const article = getArticle(slug);
+    return {
+      url: `${SITE_URL}${path}/${formatSlug(slug)}`,
+      ...articleLastModified(article?.status === "published" ? article.updated : undefined),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    };
+  });
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -215,47 +276,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
   }));
 
-  const thinkerEntries: MetadataRoute.Sitemap = getThinkerSlugs().map((slug) => ({
-    url: `${SITE_URL}/philosophy/thinkers/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const schoolEntries: MetadataRoute.Sitemap = getSchoolSlugs().map((slug) => ({
-    url: `${SITE_URL}/philosophy/schools/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const ismEntries: MetadataRoute.Sitemap = getIsmSlugs().map((slug) => ({
-    url: `${SITE_URL}/philosophy/isms/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const experimentEntries: MetadataRoute.Sitemap = getExperimentSlugs().map((slug) => ({
-    url: `${SITE_URL}/philosophy/experiments/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const questionEntries: MetadataRoute.Sitemap = getQuestionSlugs().map((slug) => ({
-    url: `${SITE_URL}/philosophy/questions/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const philoConceptEntries: MetadataRoute.Sitemap = getPhiloConceptSlugs().map((slug) => ({
-    url: `${SITE_URL}/philosophy/concepts/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const philoDialogueEntries: MetadataRoute.Sitemap = getPhiloDialogueSlugs().map((slug) => ({
-    url: `${SITE_URL}/philosophy/dialogues/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const thinkerEntries = publishedArticleEntries(
+    "/philosophy/thinkers",
+    getThinkerSlugs(),
+    getThinkerBySlug
+  );
+  const schoolEntries = publishedArticleEntries(
+    "/philosophy/schools",
+    getSchoolSlugs(),
+    getSchoolBySlug
+  );
+  const ismEntries = publishedArticleEntries("/philosophy/isms", getIsmSlugs(), getIsmBySlug);
+  const experimentEntries = publishedArticleEntries(
+    "/philosophy/experiments",
+    getExperimentSlugs(),
+    getExperimentBySlug
+  );
+  const questionEntries = publishedArticleEntries(
+    "/philosophy/questions",
+    getQuestionSlugs(),
+    getQuestionBySlug
+  );
+  const philoConceptEntries = publishedArticleEntries(
+    "/philosophy/concepts",
+    getPhiloConceptSlugs(),
+    getPhiloConceptBySlug
+  );
+  const philoDialogueEntries = publishedArticleEntries(
+    "/philosophy/dialogues",
+    getPhiloDialogueSlugs(),
+    getPhiloDialogueBySlug
+  );
 
   // Event and figure slugs are their Chinese titles and names.
   const historyDetailEntries: MetadataRoute.Sitemap = [
@@ -274,29 +325,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const knowledgeEntries: MetadataRoute.Sitemap = getAllArticles().map((article) => ({
     url: `${SITE_URL}/human-history/knowledge/${encodeURIComponent(article.slug)}`,
+    ...articleLastModified(article.updated),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
-  // KB detail slugs are a single `--`-joined segment with CJK characters;
-  // encode the whole segment so the sitemap emits valid URLs.
-  const physicsKbEntries: MetadataRoute.Sitemap = universePhysicsKB.getSlugs().map((slug) => ({
-    url: `${SITE_URL}/universe-physics/knowledge-base/${encodeURIComponent(slug)}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const cosmologyKbEntries: MetadataRoute.Sitemap = cosmologyKB.getSlugs().map((slug) => ({
-    url: `${SITE_URL}/cosmology/knowledge-base/${encodeURIComponent(slug)}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const physicsKbEntries = knowledgeBaseEntries("universe-physics", universePhysicsKB);
+  const cosmologyKbEntries = knowledgeBaseEntries("cosmology", cosmologyKB);
 
   // Dialogue slugs are ASCII filenames (tesla-edison, hubble-lemaitre).
+  const physicsDialogueDates = new Map(
+    universePhysicsDialogues.getAll().map(({ slug, updated }) => [slug, updated])
+  );
   const physicsDialogueEntries: MetadataRoute.Sitemap = universePhysicsDialogues
     .getSlugs()
     .map((slug) => ({
       url: `${SITE_URL}/universe-physics/dialogues/${slug}`,
+      ...articleLastModified(physicsDialogueDates.get(slug)),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     }));
@@ -309,50 +354,38 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     }));
 
-  const mathematicianEntries: MetadataRoute.Sitemap = getMathematicianSlugs().map((slug) => ({
-    url: `${SITE_URL}/mathematics/mathematicians/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const mathematicianEntries = publishedArticleEntries(
+    "/mathematics/mathematicians",
+    getMathematicianSlugs(),
+    getMathematicianBySlug
+  );
+  const theoremEntries = publishedArticleEntries(
+    "/mathematics/theorems",
+    getTheoremSlugs(),
+    getTheoremBySlug
+  );
+  const mathConceptEntries = publishedArticleEntries(
+    "/mathematics/concepts",
+    getMathConceptSlugs(),
+    getMathConceptBySlug
+  );
+  const mathDialogueEntries = publishedArticleEntries(
+    "/mathematics/dialogues",
+    getMathDialogueSlugs(),
+    getMathDialogueBySlug
+  );
+  const mathParadoxEntries = publishedArticleEntries(
+    "/mathematics/paradoxes",
+    getMathParadoxSlugs(),
+    getMathParadoxBySlug
+  );
 
-  const theoremEntries: MetadataRoute.Sitemap = getTheoremSlugs().map((slug) => ({
-    url: `${SITE_URL}/mathematics/theorems/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const mathConceptEntries: MetadataRoute.Sitemap = getMathConceptSlugs().map((slug) => ({
-    url: `${SITE_URL}/mathematics/concepts/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const mathDialogueEntries: MetadataRoute.Sitemap = getMathDialogueSlugs().map((slug) => ({
-    url: `${SITE_URL}/mathematics/dialogues/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const mathParadoxEntries: MetadataRoute.Sitemap = getMathParadoxSlugs().map((slug) => ({
-    url: `${SITE_URL}/mathematics/paradoxes/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const mathKnowledgeBaseEntries: MetadataRoute.Sitemap = mathematicsKB.getSlugs().map((slug) => ({
-    url: `${SITE_URL}/mathematics/knowledge-base/${encodeURIComponent(slug)}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const lifeScienceKbEntries: MetadataRoute.Sitemap = lifeScienceKB.getSlugs().map((slug) => ({
-    url: `${SITE_URL}/life-science/knowledge-base/${encodeURIComponent(slug)}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const mathKnowledgeBaseEntries = knowledgeBaseEntries("mathematics", mathematicsKB);
+  const lifeScienceKbEntries = knowledgeBaseEntries("life-science", lifeScienceKB);
 
   const lifeDialogueEntries: MetadataRoute.Sitemap = getLifeDialogueSlugs().map((slug) => ({
     url: `${SITE_URL}/life-science/dialogues/${slug}`,
+    ...articleLastModified(getLifeDialogueBySlug(slug)?.updated),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
@@ -364,12 +397,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...new Set([...getAllSpecies().map((s) => s.id), ...speciesMdxSlugs]),
   ].map((slug) => ({
     url: `${SITE_URL}/life-science/species/${slug}`,
+    ...articleLastModified(getSpeciesProse(slug)?.updated),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
   const lifeScientistEntries: MetadataRoute.Sitemap = getAllScientists().map((s) => ({
     url: `${SITE_URL}/life-science/scientists/${s.id}`,
+    ...articleLastModified(getScientistArticle(s.id)?.updated),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
@@ -394,105 +429,106 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // ── Economics dynamic entries ───────────────────────────────────────
 
-  const economistEntries: MetadataRoute.Sitemap = getEconomistSlugs().map((slug) => ({
-    url: `${SITE_URL}/economics/economists/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const economistEntries = publishedArticleEntries(
+    "/economics/economists",
+    getEconomistSlugs(),
+    getEconomistBySlug
+  );
 
-  const econTheoryEntries: MetadataRoute.Sitemap = getEconTheorySlugs().map((slug) => ({
-    url: `${SITE_URL}/economics/theories/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const econTheoryEntries = publishedArticleEntries(
+    "/economics/theories",
+    getEconTheorySlugs(),
+    getEconTheoryBySlug
+  );
 
-  const econConceptEntries: MetadataRoute.Sitemap = getEconConceptSlugs().map((slug) => ({
-    url: `${SITE_URL}/economics/concepts/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const econConceptEntries = publishedArticleEntries(
+    "/economics/concepts",
+    getEconConceptSlugs(),
+    getEconConceptBySlug
+  );
 
-  const caseStudyEntries: MetadataRoute.Sitemap = getCaseStudySlugs().map((slug) => ({
-    url: `${SITE_URL}/economics/case-studies/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const caseStudyEntries = publishedArticleEntries(
+    "/economics/case-studies",
+    getCaseStudySlugs(),
+    getCaseStudyBySlug
+  );
 
-  const econSchoolEntries: MetadataRoute.Sitemap = getEconSchoolSlugs().map((slug) => ({
-    url: `${SITE_URL}/economics/schools/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const econSchoolEntries = publishedArticleEntries(
+    "/economics/schools",
+    getEconSchoolSlugs(),
+    getEconSchoolBySlug
+  );
 
-  const econDebateEntries: MetadataRoute.Sitemap = getEconDebateSlugs().map((slug) => ({
-    url: `${SITE_URL}/economics/debates/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const econDebateEntries = publishedArticleEntries(
+    "/economics/debates",
+    getEconDebateSlugs(),
+    getEconDebateBySlug
+  );
 
-  const econDialogueEntries: MetadataRoute.Sitemap = getEconDialogueSlugs().map((slug) => ({
-    url: `${SITE_URL}/economics/dialogues/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const econDialogueEntries = publishedArticleEntries(
+    "/economics/dialogues",
+    getEconDialogueSlugs(),
+    getEconDialogueBySlug
+  );
 
-  const econKnowledgeBaseEntries: MetadataRoute.Sitemap = getEconKnowledgeBaseSlugs().map(
-    (slug) => ({
-      url: `${SITE_URL}/economics/knowledge-base/${encodeURIComponent(slug)}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })
+  const econKnowledgeBaseEntries = publishedArticleEntries(
+    "/economics/knowledge-base",
+    getEconKnowledgeBaseSlugs(),
+    getEconKnowledgeBaseBySlug,
+    encodeURIComponent
   );
 
   // ── Psychology dynamic entries ──────────────────────────────────────
 
-  const theoristEntries: MetadataRoute.Sitemap = getTheoristSlugs().map((slug) => ({
-    url: `${SITE_URL}/psychology/theorists/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const theoristEntries = publishedArticleEntries(
+    "/psychology/theorists",
+    getTheoristSlugs(),
+    getTheoristBySlug
+  );
 
-  const psyExperimentEntries: MetadataRoute.Sitemap = getPsyExperimentSlugs().map((slug) => ({
-    url: `${SITE_URL}/psychology/experiments/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const psyExperimentEntries = publishedArticleEntries(
+    "/psychology/experiments",
+    getPsyExperimentSlugs(),
+    getPsyExperimentBySlug
+  );
 
   const phenomenonEntries: MetadataRoute.Sitemap = getPhenomenonSlugs().map((slug) => ({
     url: `${SITE_URL}/psychology/phenomena/${slug}`,
+    ...articleLastModified(publishedPhenomenonLastModified(getPhenomenonBySlug(slug))),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
-  const psySchoolEntries: MetadataRoute.Sitemap = getPsySchoolSlugs().map((slug) => ({
-    url: `${SITE_URL}/psychology/schools/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const psySchoolEntries = publishedArticleEntries(
+    "/psychology/schools",
+    getPsySchoolSlugs(),
+    getPsySchoolBySlug
+  );
 
-  const disorderEntries: MetadataRoute.Sitemap = getDisorderSlugs().map((slug) => ({
-    url: `${SITE_URL}/psychology/disorders/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const disorderEntries = publishedArticleEntries(
+    "/psychology/disorders",
+    getDisorderSlugs(),
+    getDisorderBySlug
+  );
 
-  const psyDebateEntries: MetadataRoute.Sitemap = getPsyDebateSlugs().map((slug) => ({
-    url: `${SITE_URL}/psychology/debates/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const psyDebateEntries = publishedArticleEntries(
+    "/psychology/debates",
+    getPsyDebateSlugs(),
+    getPsyDebateBySlug
+  );
 
-  const psyDialogueEntries: MetadataRoute.Sitemap = getPsyDialogueSlugs().map((slug) => ({
-    url: `${SITE_URL}/psychology/dialogues/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const psyDialogueEntries = publishedArticleEntries(
+    "/psychology/dialogues",
+    getPsyDialogueSlugs(),
+    getPsyDialogueBySlug
+  );
 
-  const psyKnowledgeBaseEntries: MetadataRoute.Sitemap = getPsyKnowledgeBaseSlugs().map((slug) => ({
-    url: `${SITE_URL}/psychology/knowledge-base/${encodeURIComponent(slug)}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const psyKnowledgeBaseEntries = publishedArticleEntries(
+    "/psychology/knowledge-base",
+    getPsyKnowledgeBaseSlugs(),
+    getPsyKnowledgeBaseBySlug,
+    encodeURIComponent
+  );
 
   const newDomainEntries: MetadataRoute.Sitemap = [];
   for (const config of Object.values(KNOWLEDGE_DOMAINS)) {
@@ -544,27 +580,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.7,
     });
-    for (const slug of createFrontier(domain).getSlugs()) {
+    for (const { slug, updated } of createFrontier(domain).getAllArticles()) {
       frontierEntries.push({
         url: `${SITE_URL}/${domain}/frontier/${encodeURIComponent(slug)}`,
+        ...articleLastModified(updated),
         changeFrequency: "monthly" as const,
         priority: 0.6,
       });
     }
   }
-
-  const practiceEntries: MetadataRoute.Sitemap = DOMAIN_IDENTITIES.flatMap(({ id }) => {
-    const base = `/${id}/${PRACTICE_SECTION.key}`;
-    return [
-      { url: `${SITE_URL}${base}` },
-      ...createKnowledgeSection(id, PRACTICE_SECTION.key)
-        .getAll()
-        .map((item) => ({
-          url: `${SITE_URL}${base}/${encodeURIComponent(item.slug)}`,
-          ...articleLastModified(item.updated),
-        })),
-    ];
-  });
 
   const readingPathEntries: MetadataRoute.Sitemap = READING_PATHS.map((p) => ({
     url: `${SITE_URL}/read/${p.slug}`,
@@ -587,7 +611,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...newDomainEntries,
     ...extensionEntries,
     ...frontierEntries,
-    ...practiceEntries,
     ...thinkerEntries,
     ...schoolEntries,
     ...ismEntries,
@@ -632,8 +655,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...historyDetailEntries,
   ];
 
-  // Hand-listed pages overlap the generated ones (/psychology, the two math
-  // concept labs); the first listing wins.
-  const seen = new Set<string>();
-  return entries.filter((entry) => !seen.has(entry.url) && Boolean(seen.add(entry.url)));
+  // Preserve the first listing's position and settings, and use an editorial
+  // date from a later listing when it describes the same URL.
+  const unique = new Map<string, MetadataRoute.Sitemap[number]>();
+  for (const entry of entries) {
+    const first = unique.get(entry.url);
+    if (!first) unique.set(entry.url, entry);
+    else if (!first.lastModified && entry.lastModified) {
+      unique.set(entry.url, { ...first, lastModified: entry.lastModified });
+    }
+  }
+  return [...unique.values()];
 }

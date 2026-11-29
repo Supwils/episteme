@@ -51,6 +51,28 @@ describe("knowledge frontier API", () => {
     expect(data.results).toHaveLength(3);
   });
 
+  it.each([
+    { slug: "miller", query: "米勒", status: "ready", articleHref: undefined },
+    {
+      slug: "darwin",
+      query: "达尔文",
+      status: "blocked",
+      articleHref: "/life-science/scientists/darwin",
+    },
+  ])("exposes only published scientist articles in the frontier: $slug", async (fixture) => {
+    const { slug, query, status, articleHref } = fixture;
+    const id = `lifescience:${slug}`;
+    const response = await POST(request({ knownIds: [], filter: { status, query } }));
+    const data = (await response.json()) as {
+      results: { id: string; articleHref?: string; graphHref: string }[];
+    };
+    const result = data.results.find((node) => node.id === id);
+    expect(response.status).toBe(200);
+    expect(result).toBeDefined();
+    expect(result?.articleHref).toBe(articleHref);
+    expect(result?.graphHref).toContain(`focus=${encodeURIComponent(id)}`);
+  });
+
   it("moves an explicitly confirmed node into mastered state", async () => {
     const response = await POST(
       request({

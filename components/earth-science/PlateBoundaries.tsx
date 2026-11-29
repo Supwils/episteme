@@ -60,14 +60,14 @@ export function PlateBoundaries() {
         >
           板块边界 · 交互
         </span>
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="板块边界类型">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="板块边界类型">
           {ORDER.map((id) => {
             const selected = id === active;
             return (
               <button
                 key={id}
-                role="tab"
-                aria-selected={selected}
+                type="button"
+                aria-pressed={selected}
                 onClick={() => setActive(id)}
                 className="rounded-full border px-3 py-1 font-mono text-[11px] tracking-[0.08em] transition-colors"
                 style={{

@@ -1,6 +1,7 @@
 "use client";
 
 import { clsx } from "clsx";
+import { availableScientistArticleHref } from "@/lib/scientist-article-href";
 import type { GraphNode } from "../../data/types";
 import { DOMAIN_META, resolveNodeUrl } from "./constants";
 import { Reveal } from "./Reveal";
@@ -10,7 +11,7 @@ type NodeActionsProps = {
 };
 
 export function NodeActions({ node }: NodeActionsProps) {
-  const detailUrl = node.url ?? resolveNodeUrl(node);
+  const detailUrl = availableScientistArticleHref(node.url ?? resolveNodeUrl(node));
   if (!detailUrl) return null;
 
   const meta = DOMAIN_META[node.domain];

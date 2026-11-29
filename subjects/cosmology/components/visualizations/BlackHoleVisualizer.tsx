@@ -1,9 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef, useMemo } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-
-const PRODUCT_EASE: [number, number, number, number] = [0.22, 0.61, 0.36, 1];
+import { useRef, useState } from "react";
+import { useInView } from "framer-motion";
+import "./black-hole-visualizer.css";
 
 // Deterministic 0..1 pseudo-random keyed by index, so per-point radius/size stay
 // fixed across frames and match between server and client (no jitter, no
@@ -13,88 +12,45 @@ function pseudoRandom(seed: number): number {
   return x - Math.floor(x);
 }
 
-interface BlackHoleVisualizerProps {
-  className?: string;
-}
+const svgSize = 500;
+const cx = svgSize / 2;
+const cy = svgSize / 2;
+const eventHorizonR = 50;
+const photonSphereR = 75;
+const accretionInnerR = 150;
+const accretionOuterR = 180;
 
-export function BlackHoleVisualizer({ className }: BlackHoleVisualizerProps) {
-  const reduce = useReducedMotion();
-  const [rotation, setRotation] = useState(0);
+const diskParticles = Array.from({ length: 200 }, (_, index) => {
+  const angle = (index / 200) * Math.PI * 2;
+  const radius = accretionInnerR + pseudoRandom(index) * (accretionOuterR - accretionInnerR);
+  const halfWidth = (accretionOuterR - accretionInnerR) / 2;
+  const distance = Math.abs(radius - accretionInnerR - halfWidth) / halfWidth;
+  return {
+    x: Math.cos(angle) * radius,
+    y: Math.sin(angle) * radius,
+    opacity: (1 - distance * 0.8) * 0.6,
+    size: 1.5 + pseudoRandom(index + 0.5),
+  };
+});
+
+const lensingArcs = Array.from({ length: 8 }, (_, index) => {
+  const angle = (index / 8) * Math.PI * 2;
+  const radius = eventHorizonR + 10 + index * 3;
+  const x1 = cx + Math.cos(angle - 0.3) * radius;
+  const y1 = cy + Math.sin(angle - 0.3) * radius;
+  const x2 = cx + Math.cos(angle + 0.3) * radius;
+  const y2 = cy + Math.sin(angle + 0.3) * radius;
+  return {
+    d: `M ${x1} ${y1} A ${radius} ${radius} 0 0 1 ${x2} ${y2}`,
+    opacity: 0.3 - index * 0.03,
+  };
+});
+
+export function BlackHoleVisualizer({ className }: { className?: string }) {
+  const diagramRef = useRef<SVGSVGElement>(null);
+  const inView = useInView(diagramRef);
+  const [paused, setPaused] = useState(false);
   const [showLabels, setShowLabels] = useState(true);
-  const rafRef = useRef<number>(0);
-  const lastTimeRef = useRef<number>(0);
-
-  const svgSize = 500;
-  const cx = svgSize / 2;
-  const cy = svgSize / 2;
-  const eventHorizonR = 50;
-  const photonSphereR = 75;
-  const accretionInnerR = 150;
-  const accretionOuterR = 180;
-
-  useEffect(() => {
-    if (reduce) return;
-    const animate = (time: number) => {
-      if (lastTimeRef.current === 0) lastTimeRef.current = time;
-      const delta = time - lastTimeRef.current;
-      lastTimeRef.current = time;
-      setRotation((r) => r + (delta / 1000) * 0.3);
-      rafRef.current = requestAnimationFrame(animate);
-    };
-    rafRef.current = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [reduce]);
-
-  // Stable per-point data (radius, opacity, size, base angle) computed once —
-  // only the rotation offset changes each frame, so don't redo pseudoRandom &c.
-  const diskBase = useMemo(() => {
-    const count = 200;
-    return Array.from({ length: count }, (_, i) => {
-      const r = accretionInnerR + pseudoRandom(i) * (accretionOuterR - accretionInnerR);
-      const distFromCenter =
-        Math.abs(r - (accretionInnerR + accretionOuterR) / 2) /
-        ((accretionOuterR - accretionInnerR) / 2);
-      return {
-        baseAngle: (i / count) * Math.PI * 2,
-        r,
-        opacity: Math.max(0.1, 1 - distFromCenter * 0.8),
-        size: 1.5 + pseudoRandom(i + 0.5),
-      };
-    });
-  }, [accretionInnerR, accretionOuterR]);
-
-  const accretionDiskPoints = useMemo(
-    () =>
-      diskBase.map((p) => {
-        const angle = p.baseAngle + rotation;
-        return {
-          x: cx + Math.cos(angle) * p.r,
-          y: cy + Math.sin(angle) * p.r * 0.3,
-          opacity: p.opacity,
-          size: p.size,
-        };
-      }),
-    [diskBase, rotation, cx, cy]
-  );
-
-  const lensingArcs = useMemo(() => {
-    const arcs: { d: string; opacity: number }[] = [];
-    for (let i = 0; i < 8; i++) {
-      const angle = (i / 8) * Math.PI * 2 + rotation * 0.5;
-      const r = eventHorizonR + 10 + i * 3;
-      const startAngle = angle - 0.3;
-      const endAngle = angle + 0.3;
-      const x1 = cx + Math.cos(startAngle) * r;
-      const y1 = cy + Math.sin(startAngle) * r;
-      const x2 = cx + Math.cos(endAngle) * r;
-      const y2 = cy + Math.sin(endAngle) * r;
-      arcs.push({
-        d: `M ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2}`,
-        opacity: 0.3 - i * 0.03,
-      });
-    }
-    return arcs;
-  }, [rotation, cx, cy, eventHorizonR]);
 
   return (
     <div className={className}>
@@ -103,11 +59,18 @@ export function BlackHoleVisualizer({ className }: BlackHoleVisualizerProps) {
         吸积盘只存在于有物质供给的黑洞周围。视界内部的经典奇点并不能被直接看见。
       </p>
       <div className="border-border-faint bg-bg-near relative overflow-hidden border">
-        <div className="border-border-faint flex items-center justify-between border-b px-4 py-2">
+        <div className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
           <span className="text-fg-muted font-mono text-[10px] tracking-[0.28em] uppercase">
             黑洞可视化 · black hole
           </span>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPaused((value) => !value)}
+              className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary border px-3 py-1 font-mono text-[10px] motion-reduce:hidden"
+            >
+              {paused ? "继续旋转" : "暂停旋转"}
+            </button>
             <button
               onClick={() => setShowLabels((prev) => !prev)}
               className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200"
@@ -124,6 +87,8 @@ export function BlackHoleVisualizer({ className }: BlackHoleVisualizerProps) {
           tabIndex={0}
         >
           <svg
+            ref={diagramRef}
+            data-rotating={inView && !paused}
             viewBox={`0 0 ${svgSize} ${svgSize}`}
             className="h-auto w-full min-w-[500px]"
             role="img"
@@ -199,29 +164,36 @@ export function BlackHoleVisualizer({ className }: BlackHoleVisualizerProps) {
               );
             })}
 
-            {accretionDiskPoints.map((pt, i) => (
-              <circle
-                key={`disk-${i}`}
-                cx={pt.x}
-                cy={pt.y}
-                r={pt.size}
-                fill={i % 3 === 0 ? "#f97316" : i % 3 === 1 ? "#fbbf24" : "#ef4444"}
-                opacity={pt.opacity * 0.6}
-              />
-            ))}
+            <g transform={`translate(${cx} ${cy}) scale(1 0.3)`}>
+              <g className="black-hole-disk">
+                {diskParticles.map((particle, i) => (
+                  <path
+                    key={i}
+                    d={`M ${particle.x} ${particle.y} h 0`}
+                    stroke={i % 3 === 0 ? "#f97316" : i % 3 === 1 ? "#fbbf24" : "#ef4444"}
+                    strokeWidth={particle.size * 2}
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                    opacity={particle.opacity}
+                  />
+                ))}
+              </g>
+            </g>
 
             <circle cx={cx} cy={cy} r={photonSphereR} fill="url(#photon-glow)" />
 
-            {lensingArcs.map((arc, i) => (
-              <path
-                key={`lensing-${i}`}
-                d={arc.d}
-                fill="none"
-                stroke="#f97316"
-                strokeWidth={1.5}
-                opacity={arc.opacity}
-              />
-            ))}
+            <g className="black-hole-lensing">
+              {lensingArcs.map((arc, i) => (
+                <path
+                  key={i}
+                  d={arc.d}
+                  fill="none"
+                  stroke="#f97316"
+                  strokeWidth={1.5}
+                  opacity={arc.opacity}
+                />
+              ))}
+            </g>
 
             <circle
               cx={cx}
@@ -302,7 +274,7 @@ export function BlackHoleVisualizer({ className }: BlackHoleVisualizerProps) {
           </svg>
         </div>
 
-        <div className="border-border-faint flex items-center justify-between border-t px-4 py-2">
+        <div className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1.5">
               <span className="inline-block h-2.5 w-2.5 rounded-full bg-orange-500" />

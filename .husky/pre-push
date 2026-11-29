@@ -1,8 +1,5 @@
-# Local gate before pushing — mirrors CI's `quality` job (fast + deterministic):
-# typecheck · lint · content/graph audits · test. Pushing main triggers the full cloud
-# pipeline (quality → build → vercel deploy --prebuilt), so catch cheap failures here.
-# Deliberately EXCLUDES the heavy `build` job (next build + bundle-check + Lighthouse
-# + Playwright) — a flaky perf budget must never block a local push.
-# Bypass in an emergency: git push --no-verify
+# Local quality gate: typecheck, lint, content and graph audits, and the full unit suite.
+# A main push with release changes can trigger cloud verification and production deployment.
+# --no-verify skips only this local hook. A push still requires authorization.
 echo "▶ pre-push: episteme — typecheck · lint · content/graph audits · test (pnpm prepush)…"
 pnpm prepush

@@ -1,6 +1,38 @@
 import { extractH2Headings } from "@/lib/markdown-heading";
 
-const APPARATUS = new Set(["参考文献", "延伸阅读", "跨域连接", "关键词", "事实卡"]);
+export type SectionKind =
+  | "narrative"
+  | "misconception"
+  | "facts"
+  | "insight"
+  | "quotes"
+  | "cross-domain"
+  | "references"
+  | "keywords";
+
+// Exact titles keep narrative sections that mention these words from being restyled.
+const KIND_BY_TITLE: Record<string, SectionKind> = {
+  破除误解: "misconception",
+  打破一个常见误解: "misconception",
+  常见误区: "misconception",
+  常见误解: "misconception",
+  事实卡: "facts",
+  核心事实卡: "facts",
+  关键洞察: "insight",
+  经典名言: "quotes",
+  引用: "quotes",
+  原典引文: "quotes",
+  跨域连接: "cross-domain",
+  参考文献: "references",
+  延伸阅读: "references",
+  学术文献: "references",
+  关键词: "keywords",
+};
+
+export function sectionKind(title: string): SectionKind {
+  const bare = title.replace(/^第\s*\d+\s*页\s*·\s*/, "").trim();
+  return Object.hasOwn(KIND_BY_TITLE, bare) ? KIND_BY_TITLE[bare]! : "narrative";
+}
 
 // Scope notices ("本篇……不构成法律建议") often close the 破除误解 section; they
 // are true but they are not the insight, and the body already shows them once.
@@ -99,16 +131,16 @@ export function deriveAskPrompts(content: string): AskPrompt[] {
     prompts.push({ label: "这篇在破除什么误解？", href: `#${myth.id}` });
   }
 
-  const mechanism = headings.find((h) => {
-    if (APPARATUS.has(h.text) || h.text.startsWith("破除误解")) return false;
-    return /^(核心|增长|机制|原理|通胀|财政|认同|规范|霸权|制度|方法)/.test(h.text);
-  });
+  const bodyHeadings = headings.filter(
+    ({ text }) => sectionKind(text) === "narrative" && !/^(破除误解|跨域连接)/.test(text)
+  );
+  const mechanism = bodyHeadings.find(({ text }) =>
+    /^(核心|增长|机制|原理|通胀|财政|认同|规范|霸权|制度|方法)/.test(text)
+  );
   if (mechanism) {
     prompts.push({ label: "关键机制或规律是什么？", href: `#${mechanism.id}` });
   } else {
-    const firstBody = headings.find(
-      (h) => !APPARATUS.has(h.text) && !h.text.startsWith("破除误解") && !h.text.startsWith("代价")
-    );
+    const firstBody = bodyHeadings.find(({ text }) => !text.startsWith("代价"));
     if (firstBody) {
       prompts.push({ label: "往下看核心章节", href: `#${firstBody.id}` });
     }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   buildPersonalLearningPlan,
   type LearningPlanCatalog,
@@ -21,7 +21,26 @@ import { AnchorCandidateComparison } from "./AnchorCandidateComparison";
 import { LearningPlannerControls } from "./LearningPlannerControls";
 import type { LearningRouteUrlState } from "@/lib/learning-route-url";
 import { LearningRouteShareButton } from "./LearningRouteShareButton";
-import { useLearningPlannerPersistence } from "./useLearningPlannerPersistence";
+import {
+  useLearningPlannerPersistence,
+  type LearningTargetFailure,
+} from "./useLearningPlannerPersistence";
+
+const TARGET_LOAD_TIMEOUT_MS = 30_000;
+
+async function requestBranchTarget(
+  targetId: string,
+  signal: AbortSignal
+): Promise<KnowledgeBranchTarget | false> {
+  const response = await fetch(`/api/learning-targets?id=${encodeURIComponent(targetId)}`, {
+    signal,
+  });
+  if (response.status === 404) return false;
+  if (!response.ok) throw new Error("Unable to load knowledge target");
+  const data = (await response.json()) as { target: KnowledgeBranchTarget };
+  if (data.target?.id !== targetId) throw new Error("Unexpected knowledge target");
+  return data.target;
+}
 
 export function KnowledgeLearningPlanner({
   catalog,
@@ -32,18 +51,18 @@ export function KnowledgeLearningPlanner({
   terrain: KnowledgeTerrainSnapshot;
   embedded?: boolean;
 }) {
-  const defaultSelection: LearningPlanSelection = {
-    goalId: catalog.goals[0]!.id,
-    startLevel: 1,
-    minutes: 45,
-  };
+  const defaultSelection = useMemo<LearningPlanSelection>(
+    () => ({ goalId: catalog.goals[0]!.id, startLevel: 1, minutes: 45 }),
+    [catalog.goals]
+  );
   const [selection, setSelection] = useState(defaultSelection);
   const [mode, setMode] = useState<LearningTargetSelection["mode"]>("curated");
   const [branchTarget, setBranchTarget] = useState<KnowledgeBranchTarget | null>(null);
   const [activeAnchorId, setActiveAnchorId] = useState<string | null>(null);
   const [terrainFilter, setTerrainFilter] = useState<KnowledgeTargetFilter | null>(null);
   const [targetLoading, setTargetLoading] = useState(false);
-  const [targetError, setTargetError] = useState<string | null>(null);
+  const [targetError, setTargetError] = useState<LearningTargetFailure | null>(null);
+  const targetRequest = useRef<AbortController | null>(null);
   const curatedPlan = useMemo(
     () => buildPersonalLearningPlan(catalog, selection),
     [catalog, selection]
@@ -66,37 +85,83 @@ export function KnowledgeLearningPlanner({
     [catalog, resolvedBranchTarget, selection.minutes, selection.startLevel]
   );
 
+  useEffect(() => {
+    return () => {
+      targetRequest.current?.abort();
+      targetRequest.current = null;
+    };
+  }, []);
+
+  const cancelTargetRequest = () => {
+    targetRequest.current?.abort();
+    targetRequest.current = null;
+    setTargetLoading(false);
+  };
+
   const loadBranchTarget = useCallback(
-    async (targetId: string, preferredAnchorId: string | null = null) => {
-      const response = await fetch(`/api/learning-targets?id=${encodeURIComponent(targetId)}`);
-      if (!response.ok) throw new Error("Unable to load knowledge target");
-      const data = (await response.json()) as { target: KnowledgeBranchTarget };
-      const preferredAnchorExists = data.target.anchorCandidates.some(
-        (candidate) => candidate.anchorNodeId === preferredAnchorId
-      );
-      setBranchTarget(data.target);
-      setActiveAnchorId(preferredAnchorExists ? preferredAnchorId : data.target.anchorNodeId);
+    async (targetId: string, preferredAnchorId: string | null = null): Promise<boolean | null> => {
+      targetRequest.current?.abort();
+      const controller = new AbortController();
+      targetRequest.current = controller;
+      setTargetLoading(true);
+      let timedOut = false;
+      let onAbort = () => {};
+      const cancelled = new Promise<null>((resolve) => {
+        onAbort = () => resolve(null);
+        controller.signal.addEventListener("abort", onAbort, { once: true });
+      });
+      const deadline = window.setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, TARGET_LOAD_TIMEOUT_MS);
+      try {
+        const target = await Promise.race([
+          requestBranchTarget(targetId, controller.signal),
+          cancelled,
+        ]);
+        if (timedOut) throw new Error("Knowledge target request timed out");
+        if (controller.signal.aborted) return null;
+        if (!target) return target;
+        const preferredAnchorExists = target.anchorCandidates.some(
+          (candidate) => candidate.anchorNodeId === preferredAnchorId
+        );
+        setBranchTarget(target);
+        setActiveAnchorId(preferredAnchorExists ? preferredAnchorId : target.anchorNodeId);
+        return true;
+      } catch (error) {
+        if (targetRequest.current !== controller || (controller.signal.aborted && !timedOut)) {
+          return null;
+        }
+        throw error;
+      } finally {
+        window.clearTimeout(deadline);
+        controller.signal.removeEventListener("abort", onAbort);
+        if (targetRequest.current === controller) {
+          targetRequest.current = null;
+          setTargetLoading(false);
+        }
+      }
     },
     []
   );
 
   const selectBranchTarget = useCallback(
     async (targetId: string) => {
-      setTargetLoading(true);
       setTargetError(null);
       try {
-        await loadBranchTarget(targetId);
+        if ((await loadBranchTarget(targetId)) === false) {
+          setTargetError({ message: "此知识节点已不可用，请尝试其他目标。" });
+        }
       } catch {
-        setTargetError("节点路线暂时无法生成，请尝试其他目标。");
-      } finally {
-        setTargetLoading(false);
+        setTargetError({ message: "节点路线暂时无法生成，请尝试其他目标。" });
       }
     },
     [loadBranchTarget]
   );
 
-  useLearningPlannerPersistence({
+  const changeSelection = useLearningPlannerPersistence({
     catalog,
+    defaultSelection,
     selection,
     setSelection,
     mode,
@@ -105,14 +170,11 @@ export function KnowledgeLearningPlanner({
     activeAnchorId,
     terrainFilter,
     setTerrainFilter,
-    setTargetLoading,
+    preserveTargetSelection: targetLoading || Boolean(targetError?.retry),
     setTargetError,
     loadBranchTarget,
   });
 
-  const changeSelection = (partial: Partial<LearningPlanSelection>) => {
-    setSelection((current) => ({ ...current, ...partial }));
-  };
   const confidence = resolvedBranchTarget
     ? KNOWLEDGE_BRANCH_CONFIDENCE_META[resolvedBranchTarget.confidence]
     : null;
@@ -121,9 +183,12 @@ export function KnowledgeLearningPlanner({
     filter: terrainFilter,
     targetId: mode === "all-nodes" ? (branchTarget?.id ?? null) : null,
     anchorNodeId: mode === "all-nodes" ? activeAnchorId : null,
+    startLevel: selection.startLevel,
+    minutes: selection.minutes,
   };
 
   const selectTerrainRegion = (filter: KnowledgeTargetFilter) => {
+    cancelTargetRequest();
     setTerrainFilter(filter);
     setMode("all-nodes");
     setBranchTarget(null);
@@ -179,7 +244,11 @@ export function KnowledgeLearningPlanner({
           mode={mode}
           selectedTarget={branchTarget}
           terrainFilter={terrainFilter}
-          onModeChange={setMode}
+          onModeChange={(nextMode) => {
+            if (nextMode === "curated" && nextMode !== mode) cancelTargetRequest();
+            if (nextMode !== mode && targetError?.retry) setTargetError(null);
+            setMode(nextMode);
+          }}
           onSelectionChange={changeSelection}
           onClearFilter={() => setTerrainFilter(null)}
           onSelectTarget={selectBranchTarget}
@@ -196,12 +265,24 @@ export function KnowledgeLearningPlanner({
             }`}
             steps={curatedPlan.steps}
           />
+        ) : targetError ? (
+          <div className="text-fg-secondary px-4 py-10 text-sm sm:px-6">
+            <p role={targetLoading ? "status" : "alert"}>
+              {targetLoading ? "正在构建节点接入路线…" : targetError.message}
+            </p>
+            {targetError.retry && (
+              <button
+                type="button"
+                onClick={targetError.retry}
+                disabled={targetLoading}
+                className="text-fg-primary border-border-faint mt-3 min-h-10 border px-4 text-xs disabled:opacity-55"
+              >
+                重试载入
+              </button>
+            )}
+          </div>
         ) : targetLoading ? (
           <p className="text-fg-muted px-4 py-10 text-sm sm:px-6">正在构建节点接入路线…</p>
-        ) : targetError ? (
-          <p role="alert" className="text-fg-secondary px-4 py-10 text-sm sm:px-6">
-            {targetError}
-          </p>
         ) : branchTarget && resolvedBranchTarget && branchPlan && confidence ? (
           <>
             <div className="border-border-faint grid gap-3 border-b px-4 py-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">

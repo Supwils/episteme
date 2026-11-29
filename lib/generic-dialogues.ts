@@ -1,8 +1,7 @@
-import { authorSummary } from "@/lib/content-utils";
 import path from "node:path";
 import { readContentBySlug, readContentEntries } from "./content-article";
 import { getDomainContentDir, listContentSlugs } from "./content-paths";
-import { firstHeading, stripLeadingHeading } from "./content-utils";
+import { articleDateOnly, authorSummary, firstHeading, stripLeadingHeading } from "./content-utils";
 
 export interface DialogueSummary {
   summary?: string;
@@ -13,6 +12,7 @@ export interface DialogueSummary {
   /** Display names of the two interlocutors. */
   participants: string[];
   tags: string[];
+  updated?: string;
 }
 
 export interface DialogueFull extends DialogueSummary {
@@ -48,18 +48,22 @@ export function createDialogues(domain: string): DialogueCollection {
     slug: string,
     data: Record<string, unknown>,
     content: string
-  ): DialogueSummary => ({
-    slug,
-    summary: authorSummary(data),
-    title:
-      typeof data.title === "string" && data.title ? data.title : (firstHeading(content) ?? slug),
-    description:
-      (typeof data.question === "string" && data.question) ||
-      (typeof data.topic === "string" && data.topic) ||
-      "",
-    participants: parseParticipants(data.participants),
-    tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
-  });
+  ): DialogueSummary => {
+    const updated = data.status === "published" ? articleDateOnly(data.updated) : undefined;
+    return {
+      slug,
+      summary: authorSummary(data),
+      title:
+        typeof data.title === "string" && data.title ? data.title : (firstHeading(content) ?? slug),
+      description:
+        (typeof data.question === "string" && data.question) ||
+        (typeof data.topic === "string" && data.topic) ||
+        "",
+      participants: parseParticipants(data.participants),
+      tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
+      ...(updated ? { updated } : {}),
+    };
+  };
 
   const getSlugs = (): string[] => listContentSlugs(root);
 

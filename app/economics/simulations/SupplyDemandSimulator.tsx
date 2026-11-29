@@ -2,12 +2,22 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 
+const MAX_QUANTITY = 100;
+const MAX_PRICE = 120;
+
 export function SupplyDemandSimulator() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [demandIntercept, setDemandIntercept] = useState(100);
   const [demandSlope, setDemandSlope] = useState(1);
   const [supplyIntercept, setSupplyIntercept] = useState(10);
   const [supplySlope, setSupplySlope] = useState(0.8);
+  const eqQ = (demandIntercept - supplyIntercept) / (demandSlope + supplySlope);
+  const eqP = supplyIntercept + supplySlope * eqQ;
+  const hasPositiveEquilibrium = eqQ > 0 && eqP > 0;
+  const equilibriumIsVisible = hasPositiveEquilibrium && eqQ < MAX_QUANTITY && eqP < MAX_PRICE;
+  const chartLabel = hasPositiveEquilibrium
+    ? `供需曲线图，均衡点在产量${eqQ.toFixed(1)}，价格${eqP.toFixed(1)}${equilibriumIsVisible ? "" : "，图中未标出"}`
+    : "供需曲线图，当前参数下没有正交易量的均衡点";
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -51,16 +61,13 @@ export function SupplyDemandSimulator() {
     ctx.fillText("Q", pad + plotW - 10, pad + plotH + 20);
     ctx.fillText("P", pad - 15, pad + 10);
 
-    const maxQ = 100;
-    const maxP = 120;
-
-    const toX = (q: number) => pad + (q / maxQ) * plotW;
-    const toY = (p: number) => pad + plotH - (p / maxP) * plotH;
+    const toX = (q: number) => pad + (q / MAX_QUANTITY) * plotW;
+    const toY = (p: number) => pad + plotH - (p / MAX_PRICE) * plotH;
 
     ctx.strokeStyle = "#d47850";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    for (let q = 0; q <= maxQ; q++) {
+    for (let q = 0; q <= MAX_QUANTITY; q++) {
       const p = demandIntercept - demandSlope * q;
       if (p < 0) break;
       const x = toX(q);
@@ -73,9 +80,9 @@ export function SupplyDemandSimulator() {
     ctx.strokeStyle = "#6bae8a";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    for (let q = 0; q <= maxQ; q++) {
+    for (let q = 0; q <= MAX_QUANTITY; q++) {
       const p = supplyIntercept + supplySlope * q;
-      if (p > maxP) break;
+      if (p > MAX_PRICE) break;
       const x = toX(q);
       const y = toY(p);
       if (q === 0) ctx.moveTo(x, y);
@@ -83,9 +90,7 @@ export function SupplyDemandSimulator() {
     }
     ctx.stroke();
 
-    const eqQ = (demandIntercept - supplyIntercept) / (demandSlope + supplySlope);
-    const eqP = supplyIntercept + supplySlope * eqQ;
-    if (eqQ > 0 && eqQ < maxQ && eqP > 0 && eqP < maxP) {
+    if (equilibriumIsVisible) {
       const eqX = toX(eqQ);
       const eqY = toY(eqP);
 
@@ -122,7 +127,7 @@ export function SupplyDemandSimulator() {
     ctx.fillRect(pad + plotW - 100, pad + 28, 12, 3);
     ctx.fillStyle = "rgba(200, 164, 90, 0.6)";
     ctx.fillText("供给", pad + plotW - 84, pad + 32);
-  }, [demandIntercept, demandSlope, supplyIntercept, supplySlope]);
+  }, [demandIntercept, demandSlope, supplyIntercept, supplySlope, eqQ, eqP, equilibriumIsVisible]);
 
   useEffect(() => {
     draw();
@@ -138,19 +143,19 @@ export function SupplyDemandSimulator() {
 
   return (
     <div className="chart-container">
-      <h3 className="font-display text-fg-primary mb-4 text-lg font-semibold">
-        供需模拟器
-      </h3>
+      <h3 className="font-display text-fg-primary mb-4 text-lg font-semibold">供需模拟器</h3>
       <canvas
         ref={canvasRef}
         className="w-full rounded-lg"
         style={{ maxWidth: 500 }}
         role="img"
-        aria-label={`供需曲线图，均衡点在产量${((demandIntercept - supplyIntercept) / (demandSlope + supplySlope)).toFixed(1)}，价格${(supplyIntercept + supplySlope * ((demandIntercept - supplyIntercept) / (demandSlope + supplySlope))).toFixed(1)}`}
+        aria-label={chartLabel}
       />
       <div className="mt-4 grid grid-cols-2 gap-4">
         <div>
-          <label htmlFor="sd-demand-intercept" className="data-label">需求截距: {demandIntercept}</label>
+          <label htmlFor="sd-demand-intercept" className="data-label">
+            需求截距: {demandIntercept}
+          </label>
           <input
             id="sd-demand-intercept"
             type="range"
@@ -162,7 +167,9 @@ export function SupplyDemandSimulator() {
           />
         </div>
         <div>
-          <label htmlFor="sd-demand-slope" className="data-label">需求斜率: {demandSlope.toFixed(1)}</label>
+          <label htmlFor="sd-demand-slope" className="data-label">
+            需求斜率: {demandSlope.toFixed(1)}
+          </label>
           <input
             id="sd-demand-slope"
             type="range"
@@ -175,7 +182,9 @@ export function SupplyDemandSimulator() {
           />
         </div>
         <div>
-          <label htmlFor="sd-supply-intercept" className="data-label">供给截距: {supplyIntercept}</label>
+          <label htmlFor="sd-supply-intercept" className="data-label">
+            供给截距: {supplyIntercept}
+          </label>
           <input
             id="sd-supply-intercept"
             type="range"
@@ -187,7 +196,9 @@ export function SupplyDemandSimulator() {
           />
         </div>
         <div>
-          <label htmlFor="sd-supply-slope" className="data-label">供给斜率: {supplySlope.toFixed(1)}</label>
+          <label htmlFor="sd-supply-slope" className="data-label">
+            供给斜率: {supplySlope.toFixed(1)}
+          </label>
           <input
             id="sd-supply-slope"
             type="range"

@@ -59,18 +59,23 @@ export function isAdolescentServiceLabSnapshot(
   );
 }
 
-function sortSnapshots(
+export function recentAdolescentServiceLabSnapshots(
   snapshots: readonly AdolescentServiceLabSnapshot[]
 ): readonly AdolescentServiceLabSnapshot[] {
   return snapshots
     .slice()
-    .sort((left, right) => right.savedAt.localeCompare(left.savedAt))
+    .sort((left, right) => Date.parse(right.savedAt) - Date.parse(left.savedAt))
     .slice(0, MAX_ADOLESCENT_SERVICE_LAB_SNAPSHOTS);
 }
 
-function readStore(): AdolescentServiceLabStore {
+function readStore(): AdolescentServiceLabStore | null {
+  let raw: string | null;
   try {
-    const raw = window.localStorage.getItem(ADOLESCENT_SERVICE_LAB_STORAGE_KEY);
+    raw = window.localStorage.getItem(ADOLESCENT_SERVICE_LAB_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+  try {
     if (!raw) return EMPTY_STORE;
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object") return EMPTY_STORE;
@@ -78,7 +83,9 @@ function readStore(): AdolescentServiceLabStore {
     if (!Array.isArray(snapshots)) return EMPTY_STORE;
     return {
       version: 1,
-      snapshots: sortSnapshots(snapshots.filter(isAdolescentServiceLabSnapshot)),
+      snapshots: recentAdolescentServiceLabSnapshots(
+        snapshots.filter(isAdolescentServiceLabSnapshot)
+      ),
     };
   } catch {
     return EMPTY_STORE;
@@ -86,27 +93,67 @@ function readStore(): AdolescentServiceLabStore {
 }
 
 const listeners = new Set<() => void>();
+const pendingSnapshots = new Map<string, AdolescentServiceLabSnapshot | null>();
+let pendingReset = false;
 let storageListenerAttached = false;
 let storeSnapshot: AdolescentServiceLabStore =
-  typeof window === "undefined" ? EMPTY_STORE : readStore();
+  typeof window === "undefined" ? EMPTY_STORE : (readStore() ?? EMPTY_STORE);
+
+function latestSnapshots(stored: AdolescentServiceLabStore | null) {
+  if (!stored || pendingReset) return storeSnapshot.snapshots;
+  if (pendingSnapshots.size === 0) return stored.snapshots;
+
+  const snapshots = new Map(stored.snapshots.map((snapshot) => [snapshot.id, snapshot]));
+  for (const [id, snapshot] of pendingSnapshots) {
+    if (snapshot) snapshots.set(id, snapshot);
+    else snapshots.delete(id);
+  }
+  return recentAdolescentServiceLabSnapshots([...snapshots.values()]);
+}
 
 function notify(): void {
   for (const listener of listeners) listener();
 }
 
-function persist(next: AdolescentServiceLabStore): void {
+function persist(
+  next: AdolescentServiceLabStore,
+  previous: readonly AdolescentServiceLabSnapshot[] = [],
+  canWrite = true
+): void {
+  const previousIds = new Set(previous.map((snapshot) => snapshot.id));
+  const nextIds = new Set(next.snapshots.map((snapshot) => snapshot.id));
+  for (const id of previousIds) {
+    if (!nextIds.has(id)) pendingSnapshots.set(id, null);
+  }
+  for (const snapshot of next.snapshots) {
+    if (!previousIds.has(snapshot.id)) pendingSnapshots.set(snapshot.id, snapshot);
+  }
   storeSnapshot = next;
-  try {
-    window.localStorage.setItem(ADOLESCENT_SERVICE_LAB_STORAGE_KEY, JSON.stringify(next));
-  } catch {
-    // The current page keeps usable in-memory snapshots when storage is unavailable.
+  if (canWrite) {
+    try {
+      window.localStorage.setItem(ADOLESCENT_SERVICE_LAB_STORAGE_KEY, JSON.stringify(next));
+      pendingSnapshots.clear();
+      pendingReset = false;
+    } catch {
+      // Keep the pending edits available until a write succeeds.
+    }
   }
   notify();
 }
 
+function updateSnapshots(
+  change: (
+    current: readonly AdolescentServiceLabSnapshot[]
+  ) => readonly AdolescentServiceLabSnapshot[]
+): void {
+  const stored = readStore();
+  const current = latestSnapshots(stored);
+  persist({ version: 1, snapshots: change(current) }, current, stored !== null || pendingReset);
+}
+
 function handleStorage(event: StorageEvent): void {
   if (event.key !== ADOLESCENT_SERVICE_LAB_STORAGE_KEY) return;
-  storeSnapshot = readStore();
+  storeSnapshot = { version: 1, snapshots: latestSnapshots(readStore()) };
   notify();
 }
 
@@ -136,15 +183,12 @@ export function saveAdolescentServiceLabSnapshot(
     id: `lab-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
     savedAt: new Date().toISOString(),
   };
-  persist({ version: 1, snapshots: sortSnapshots([snapshot, ...storeSnapshot.snapshots]) });
+  updateSnapshots((current) => recentAdolescentServiceLabSnapshots([snapshot, ...current]));
   return snapshot;
 }
 
 export function removeAdolescentServiceLabSnapshot(id: string): void {
-  persist({
-    version: 1,
-    snapshots: storeSnapshot.snapshots.filter((snapshot) => snapshot.id !== id),
-  });
+  updateSnapshots((current) => current.filter((snapshot) => snapshot.id !== id));
 }
 
 export function mergeAdolescentServiceLabSnapshots(
@@ -155,18 +199,17 @@ export function mergeAdolescentServiceLabSnapshots(
   for (const snapshot of incoming) {
     if (!merged.has(snapshot.id)) merged.set(snapshot.id, snapshot);
   }
-  return sortSnapshots([...merged.values()]);
+  return recentAdolescentServiceLabSnapshots([...merged.values()]);
 }
 
 export function importAdolescentServiceLabSnapshots(
   incoming: readonly AdolescentServiceLabSnapshot[]
 ): void {
-  persist({
-    version: 1,
-    snapshots: mergeAdolescentServiceLabSnapshots(storeSnapshot.snapshots, incoming),
-  });
+  updateSnapshots((current) => mergeAdolescentServiceLabSnapshots(current, incoming));
 }
 
 export function resetAdolescentServiceLabSnapshots(): void {
+  pendingSnapshots.clear();
+  pendingReset = true;
   persist(EMPTY_STORE);
 }

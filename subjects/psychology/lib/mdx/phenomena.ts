@@ -1,4 +1,4 @@
-import { authorSummary } from "@/lib/content-utils";
+import { articleDateOnly, authorSummary } from "@/lib/content-utils";
 import type { Phenomenon, PhenomenonFrontmatter } from "../types";
 import { DIRS, caches, listCaches, getSlugs, getBySlug, getAll } from "./normalize";
 
@@ -17,7 +17,7 @@ function castPhenomenon(data: unknown, s: string, c: string): Phenomenon {
     tags: Array.isArray(d.tags) ? (d.tags as string[]) : [],
     related: Array.isArray(d.related) ? (d.related as string[]) : [],
     status: (d.status as PhenomenonFrontmatter["status"]) ?? "draft",
-    updated: (d.updated as string) ?? "",
+    updated: articleDateOnly(d.updated) ?? "",
     slug: s,
     content: c,
   };
@@ -25,6 +25,10 @@ function castPhenomenon(data: unknown, s: string, c: string): Phenomenon {
 
 export function getPhenomenonBySlug(slug: string): Phenomenon | null {
   return getBySlug(DIRS.phenomena, slug, caches.phenomena, castPhenomenon);
+}
+
+export function publishedPhenomenonLastModified(phenomenon: Phenomenon | null): string | undefined {
+  return phenomenon?.status === "published" ? phenomenon.updated || undefined : undefined;
 }
 
 export function getAllPhenomena(): Phenomenon[] {

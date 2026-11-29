@@ -46,16 +46,14 @@ export function AstrolabeController({
   initial,
   initialAim,
   domains,
-  intro,
-  actions,
   dial,
+  confluences,
 }: {
   initial: AstrolabeReadout;
   initialAim: number;
   domains: DomainName[];
-  intro: ReactNode;
-  actions: ReactNode;
   dial: ReactNode;
+  confluences: ReactNode;
 }) {
   const router = useRouter();
   const dialRef = useRef<HTMLDivElement>(null);
@@ -66,15 +64,23 @@ export function AstrolabeController({
   );
   const selectedRef = useRef(selected);
   const fetched = useRef(false);
+  const [readoutStatus, setReadoutStatus] = useState<"loading" | "ready" | "error">("loading");
 
   const loadReadouts = useCallback(() => {
     if (fetched.current) return;
     fetched.current = true;
+    setReadoutStatus("loading");
     fetch(READOUTS_URL)
       .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
-      .then((list: AstrolabeReadout[]) => setReadouts(new Map(list.map((r) => [r.domain, r]))))
+      .then((list: AstrolabeReadout[]) => {
+        setReadouts(
+          (previous) => new Map([...previous, ...list.map((r) => [r.domain, r] as const)])
+        );
+        setReadoutStatus("ready");
+      })
       .catch(() => {
         fetched.current = false;
+        setReadoutStatus("error");
       });
   }, []);
 
@@ -145,8 +151,10 @@ export function AstrolabeController({
 
     // One gesture model for all pointers: a press that travels is a drag (turn
     // the rule, or on phones swipe the disc); a press that stays is a click.
-    let press: { x: number; y: number; stepped: number; dragging: boolean } | null = null;
+    let press: { id: number; x: number; y: number; stepped: number; dragging: boolean } | null =
+      null;
     let suppressClick = false;
+    let tappedFrom: string | null = null;
     const angleFromCenter = (event: PointerEvent) => {
       const svg = root.querySelector("svg")!.getBoundingClientRect();
       const dx = event.clientX - (svg.left + svg.width / 2);
@@ -154,12 +162,22 @@ export function AstrolabeController({
       return (Math.atan2(dx, -dy) * 180) / Math.PI;
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (event.button !== 0) return;
-      press = { x: event.clientX, y: event.clientY, stepped: 0, dragging: false };
+      if (event.button !== 0 || !event.isPrimary) return;
+      // Touch focus may select the wedge before click. Keep the pre-focus
+      // selection so the first tap previews it and a second tap follows it.
+      tappedFrom =
+        event.pointerType === "touch" || event.pointerType === "pen" ? selectedRef.current : null;
+      press = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        stepped: 0,
+        dragging: false,
+      };
       suppressClick = false;
     };
     const onPointerMove = (event: PointerEvent) => {
-      if (!press) return;
+      if (!press || press.id !== event.pointerId) return;
       const dx = event.clientX - press.x;
       const dy = event.clientY - press.y;
       if (!press.dragging && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
@@ -180,11 +198,11 @@ export function AstrolabeController({
         select(wedgeAtAngle(angleFromCenter(event)));
       }
     };
-    const onPointerUp = () => {
-      press = null;
+    const onPointerUp = (event: PointerEvent) => {
+      if (press?.id === event.pointerId) press = null;
     };
     const onClick = (event: MouseEvent) => {
-      if (suppressClick) {
+      if (suppressClick && event.detail > 0) {
         event.preventDefault();
         suppressClick = false;
         return;
@@ -193,7 +211,9 @@ export function AstrolabeController({
       if (!wedge || event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
       // A tap on a wedge that is not yet aimed at aims first; the second tap enters.
-      if (wedge.dataset.wedge !== selectedRef.current) select(wedge.dataset.wedge!);
+      const previous = event.detail > 0 && tappedFrom ? tappedFrom : selectedRef.current;
+      tappedFrom = null;
+      if (event.detail > 0 && wedge.dataset.wedge !== previous) select(wedge.dataset.wedge!);
       else router.push(wedge.getAttribute("href")!);
     };
 
@@ -202,8 +222,8 @@ export function AstrolabeController({
     root.addEventListener("keydown", onKeyDown);
     root.addEventListener("pointerdown", onPointerDown);
     root.addEventListener("pointermove", onPointerMove);
-    root.addEventListener("pointerup", onPointerUp);
-    root.addEventListener("pointercancel", onPointerUp);
+    window.addEventListener("pointerup", onPointerUp, true);
+    window.addEventListener("pointercancel", onPointerUp, true);
     root.addEventListener("click", onClick);
     // A dragged SVG link would otherwise start a native link drag mid-gesture.
     const onDragStart = (event: DragEvent) => event.preventDefault();
@@ -215,8 +235,8 @@ export function AstrolabeController({
       root.removeEventListener("keydown", onKeyDown);
       root.removeEventListener("pointerdown", onPointerDown);
       root.removeEventListener("pointermove", onPointerMove);
-      root.removeEventListener("pointerup", onPointerUp);
-      root.removeEventListener("pointercancel", onPointerUp);
+      window.removeEventListener("pointerup", onPointerUp, true);
+      window.removeEventListener("pointercancel", onPointerUp, true);
       root.removeEventListener("click", onClick);
     };
   }, [domains, router, select]);
@@ -226,47 +246,81 @@ export function AstrolabeController({
   const cluster = domainCluster(selected);
 
   return (
-    <div className="astrolabe__body" style={{ ["--aim" as string]: `${aim}deg` }}>
-      <div className="astrolabe__copy">
-        {intro}
-        <div className="astrolabe-readout" aria-live="polite">
-          <p className="astrolabe-readout__head">
-            {isSealDomain(selected) && cluster ? (
-              <SpriteSeal domain={selected} size={30} color={pigmentVar(cluster)} />
-            ) : null}
-            <span className="astrolabe-readout__title">{title}</span>
-            <span className="astrolabe-readout__caption">学习主线</span>
-          </p>
-          {readout ? (
-            <>
-              <p className="astrolabe-readout__question">{readout.question}</p>
-              <ol className="astrolabe-readout__steps">
-                {readout.steps.map((step) => (
-                  <li key={step.url}>
-                    <span className="astrolabe-readout__level">L{step.level}</span>
-                    <Link href={step.url}>{step.label}</Link>
-                  </li>
-                ))}
-              </ol>
-              <Link href={readout.href} className="astrolabe-readout__enter">
-                进入{readout.title} →
-              </Link>
-            </>
-          ) : (
-            <p className="astrolabe-readout__question">正在读取这门学科的主线……</p>
-          )}
-        </div>
-        {actions}
+    <section
+      className="astrolabe__instrument"
+      aria-label="格致仪学科浏览"
+      style={{ ["--aim" as string]: `${aim}deg` }}
+    >
+      <div className="astrolabe__instrument-head">
+        <h2>格致仪</h2>
+        <label>
+          选学科
+          <select value={selected} onChange={(event) => select(event.target.value)}>
+            {domains.map((domain) => (
+              <option key={domain.id} value={domain.id}>
+                {domain.title}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
       <div className="astrolabe__dial" ref={dialRef}>
         {dial}
-        <p className="astrolabe__hint">
-          <span className="astrolabe__hint-desktop">
-            悬停或拖动照准规选学科，方向键逐个扫过，回车进入
-          </span>
-          <span className="astrolabe__hint-mobile">左右滑动转盘，点两下进入学科</span>
-        </p>
       </div>
-    </div>
+      <p className="astrolabe__hint">
+        <span className="astrolabe__hint-desktop">悬停查看学科，方向键切换，回车进入</span>
+        <span className="astrolabe__hint-mobile">左右滑动转盘，或在上方直接选学科</span>
+      </p>
+      <div
+        className="astrolabe-readout"
+        style={{ ["--readout-accent" as string]: cluster ? pigmentVar(cluster) : "var(--brass)" }}
+      >
+        <div className="astrolabe-readout__head">
+          {isSealDomain(selected) && cluster && (
+            <SpriteSeal domain={selected} size={28} color={pigmentVar(cluster)} />
+          )}
+          <h3 className="astrolabe-readout__title" aria-live="polite">
+            {title}
+          </h3>
+          <Link
+            href={readout?.href ?? `/${selected}`}
+            className="astrolabe-readout__enter"
+            aria-label={`进入${title}`}
+          >
+            进入学科 →
+          </Link>
+        </div>
+        {readout ? (
+          <>
+            <p className="astrolabe-readout__question">{readout.question}</p>
+            {readout.steps.length > 0 && (
+              <details className="astrolabe-readout__path">
+                <summary>查看学习主线 · {readout.steps.length} 步</summary>
+                <ol className="astrolabe-readout__steps">
+                  {readout.steps.map((step) => (
+                    <li key={step.url}>
+                      <Link href={step.url}>
+                        <span className="astrolabe-readout__level">L{step.level}</span>
+                        {step.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            )}
+          </>
+        ) : (
+          <div className="astrolabe-readout__question" role="status">
+            {readoutStatus === "loading" ? "正在读取学习主线…" : "暂时无法显示学习主线。"}
+            {readoutStatus === "error" && (
+              <button onClick={loadReadouts} type="button">
+                重新读取
+              </button>
+            )}
+          </div>
+        )}
+        {confluences}
+      </div>
+    </section>
   );
 }

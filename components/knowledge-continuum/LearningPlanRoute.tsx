@@ -5,7 +5,7 @@ import type { LearningPlanStep } from "@/lib/knowledge-learning-plan";
 import type { KnowledgePlanStepSource } from "@/lib/knowledge-branch";
 import {
   resetLearningPlanProgress,
-  toggleLearningPlanStep,
+  setLearningPlanStepCompleted,
   useLearningPlanProgress,
 } from "@/lib/learning-plan-progress";
 
@@ -66,7 +66,9 @@ export function LearningPlanRoute({
                 <input
                   type="checkbox"
                   checked={checked}
-                  onChange={() => toggleLearningPlanStep(planId, step.nodeId)}
+                  onChange={(event) =>
+                    setLearningPlanStepCompleted(planId, step.nodeId, event.currentTarget.checked)
+                  }
                   aria-label={`标记“${step.label}”为已完成`}
                   className="accent-accent-gold mt-1 h-4 w-4"
                 />

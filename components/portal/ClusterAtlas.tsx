@@ -1,3 +1,4 @@
+import { CatalogView } from "@/components/CatalogView";
 import { DomainCard } from "@/components/DomainCard";
 import { pigmentVar } from "@/lib/design/palette";
 import { DOMAINS } from "@/lib/data";
@@ -15,7 +16,13 @@ export function ClusterAtlas() {
         <h2 id="atlas-title" className="home-section__title">
           {formatChineseCount(clusters.length)}簇{SITE_DOMAIN_COUNT_TEXT}域
         </h2>
-        <p className="home-section__meta">按星盘上的顺序，从宇宙与自然一路走回数理与技术</p>
+        <CatalogView
+          id="atlas"
+          label="学科目录显示方式"
+          full="图版"
+          compact="简明索引"
+          className="home-atlas__view"
+        />
       </header>
       <nav className="home-atlas__jump" aria-label="按知识簇定位">
         {clusters.map((cluster) => (
@@ -35,7 +42,9 @@ export function ClusterAtlas() {
             <h3 id={`cluster-${cluster.id}`} className="home-cluster__title">
               {cluster.label}
             </h3>
-            <span className="home-cluster__en">{cluster.en}</span>
+            <span className="home-cluster__en" lang="en">
+              {cluster.en}
+            </span>
             <span className="home-cluster__rule" aria-hidden="true" />
             <span className="home-cluster__count">{cluster.domains.length} 个领域</span>
           </header>

@@ -4,8 +4,11 @@ import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { LinkPreview } from "@/lib/link-preview-shards";
 import { loadLinkPreviews } from "@/lib/link-preview-client";
+import { getReadingScrollContainer } from "@/lib/scroll-frame";
 import { LazySeal } from "@/components/design/LazySeal";
 import { DOMAIN_SEALS, isSealDomain } from "@/lib/design/seals";
+import { lockElementScroll } from "@/components/interaction/scroll-lock";
+import { useModalDialog } from "@/components/interaction/useModalDialog";
 import { sectionDomain } from "@/components/search/section-domain";
 
 /** Preview shards name a few domains by their legacy keys (physics, history). */
@@ -17,23 +20,31 @@ function domainName(key: string): string {
 const MARGIN_MIN_VIEWPORT = 1280;
 const MARGIN_GAP = 24;
 const MARGIN_CARD_WIDTH = 256;
+const PREVIEW_VIEWPORT_GAP = 12;
 
-type MarginPlacement = { left: number; top: number };
+type PreviewPlacement = { left: number; top: number } | { left: number; width: number };
 
 /**
  * On wide screens the preview sits in the page margin beside the paragraph
  * that holds the link (T-DESIGN-06c) instead of dropping over the text below.
  * Coordinates are relative to the link's own positioned wrapper.
  */
-function marginPlacement(anchor: HTMLElement): MarginPlacement | null {
-  if (window.innerWidth < MARGIN_MIN_VIEWPORT) return null;
-  const surface = anchor.closest(".article-reading-surface");
-  if (!surface) return null;
-  const column = surface.getBoundingClientRect();
-  if (column.right + MARGIN_GAP + MARGIN_CARD_WIDTH > window.innerWidth) return null;
+function placePreview(anchor: HTMLElement, allowMargin: boolean): PreviewPlacement {
+  const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
   const own = anchor.getBoundingClientRect();
-  const block = (anchor.closest("p, li") ?? anchor).getBoundingClientRect();
-  return { left: column.right - own.left + MARGIN_GAP, top: block.top - own.top };
+  if (allowMargin && viewportWidth >= MARGIN_MIN_VIEWPORT) {
+    const surface = anchor.closest(".article-reading-surface");
+    const column = surface?.getBoundingClientRect();
+    if (column && column.right + MARGIN_GAP + MARGIN_CARD_WIDTH <= viewportWidth) {
+      const block = (anchor.closest("p, li") ?? anchor).getBoundingClientRect();
+      return { left: column.right - own.left + MARGIN_GAP, top: block.top - own.top };
+    }
+  }
+  const rootFontSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const width = Math.min(20 * rootFontSize, viewportWidth * 0.8);
+  const rightmostLeft = viewportWidth - PREVIEW_VIEWPORT_GAP - width;
+  const left = Math.max(PREVIEW_VIEWPORT_GAP, Math.min(own.left, rightmostLeft));
+  return { left: left - own.left, width };
 }
 
 export { MarkdownCodeBlock } from "./MarkdownCodeBlock";
@@ -42,11 +53,12 @@ export function WikiLinkPreview({ href, label }: { href: string; label: string }
   const [preview, setPreview] = useState<LinkPreview | null>(null);
   const [open, setOpen] = useState(false);
   const [isTouch, setIsTouch] = useState(false);
-  const [touchPending, setTouchPending] = useState(false);
-  const [margin, setMargin] = useState<MarginPlacement | null>(null);
-  const tooltipId = useId();
+  const [pending, setPending] = useState(false);
+  const [placement, setPlacement] = useState<PreviewPlacement | null>(null);
+  const previewId = useId();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rootRef = useRef<HTMLSpanElement>(null);
+  const triggerRef = useRef<HTMLAnchorElement>(null);
   const requestVersion = useRef(0);
 
   const cancelPending = useCallback(() => {
@@ -56,7 +68,7 @@ export function WikiLinkPreview({ href, label }: { href: string; label: string }
   }, []);
   const hide = useCallback(() => {
     cancelPending();
-    setTouchPending(false);
+    setPending(false);
     setOpen(false);
   }, [cancelPending]);
 
@@ -73,7 +85,7 @@ export function WikiLinkPreview({ href, label }: { href: string; label: string }
   }, []);
 
   useEffect(() => {
-    if (!isTouch || (!open && !touchPending)) return;
+    if (!isTouch || (!open && !pending)) return;
     const onPointerDown = (e: PointerEvent) => {
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
         hide();
@@ -81,7 +93,29 @@ export function WikiLinkPreview({ href, label }: { href: string; label: string }
     };
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, [open, isTouch, touchPending, hide]);
+  }, [open, isTouch, pending, hide]);
+
+  useEffect(() => {
+    if (!pending && (!open || !preview)) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      const restoreFocus =
+        isTouch && document.getElementById(previewId)?.contains(document.activeElement);
+      hide();
+      if (restoreFocus) triggerRef.current?.focus({ preventScroll: true });
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [hide, isTouch, open, pending, preview, previewId]);
+
+  useEffect(() => {
+    if (!open || !preview) return;
+    const onResize = () => {
+      if (rootRef.current) setPlacement(placePreview(rootRef.current, !isTouch));
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [isTouch, open, preview]);
 
   const reveal = useCallback(
     (version: number) => {
@@ -89,8 +123,8 @@ export function WikiLinkPreview({ href, label }: { href: string; label: string }
         // Shard requests are shared; invalidate this interaction, not the fetch.
         if (version !== requestVersion.current) return;
         setPreview(previews[href] ?? null);
-        setMargin(rootRef.current && !isTouch ? marginPlacement(rootRef.current) : null);
-        setTouchPending(false);
+        if (rootRef.current) setPlacement(placePreview(rootRef.current, !isTouch));
+        setPending(false);
         setOpen(true);
       });
     },
@@ -99,6 +133,7 @@ export function WikiLinkPreview({ href, label }: { href: string; label: string }
 
   const show = useCallback(() => {
     cancelPending();
+    setPending(true);
     const version = requestVersion.current;
     timer.current = setTimeout(() => {
       timer.current = null;
@@ -108,14 +143,22 @@ export function WikiLinkPreview({ href, label }: { href: string; label: string }
 
   const handleClick = useCallback(
     (e: React.MouseEvent) => {
-      if (!isTouch || open) return; // desktop, or second tap while open → navigate
+      if (!isTouch || open || e.detail === 0 || e.button !== 0) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (pending) {
+        hide();
+        return;
+      }
       e.preventDefault();
       cancelPending();
-      setTouchPending(true);
+      setPending(true);
       reveal(requestVersion.current);
     },
-    [isTouch, open, cancelPending, reveal]
+    [isTouch, open, pending, hide, cancelPending, reveal]
   );
+
+  const inMargin = placement !== null && "top" in placement;
+  const hasPreview = Boolean(open && preview);
 
   return (
     <span
@@ -125,25 +168,28 @@ export function WikiLinkPreview({ href, label }: { href: string; label: string }
       onMouseLeave={isTouch ? undefined : hide}
     >
       <Link
+        ref={triggerRef}
         href={href}
         onFocus={isTouch ? undefined : show}
         onBlur={isTouch ? undefined : hide}
         onClick={handleClick}
-        aria-expanded={isTouch ? open : undefined}
-        aria-describedby={open && preview ? tooltipId : undefined}
+        aria-expanded={isTouch ? hasPreview : undefined}
+        aria-controls={isTouch && hasPreview ? previewId : undefined}
+        aria-describedby={!isTouch && hasPreview ? previewId : undefined}
         className="text-accent-gold font-medium underline decoration-dotted decoration-from-font underline-offset-2 transition-opacity hover:opacity-80"
       >
         {label}
       </Link>
       {open && preview ? (
         <span
-          id={tooltipId}
-          role="tooltip"
-          data-placement={margin ? "margin" : "below"}
+          id={previewId}
+          role={isTouch ? "group" : "tooltip"}
+          aria-label={isTouch ? `${label}的阅读预览` : undefined}
+          data-placement={inMargin ? "margin" : "below"}
           className={`wiki-preview border-border-subtle bg-bg-elevated/95 absolute z-50 block rounded-lg border p-3 text-left shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl ${
-            margin ? "w-64" : "top-full left-0 mt-1.5 w-[min(20rem,80vw)]"
+            inMargin ? "w-64" : "top-full mt-1.5"
           } ${isTouch ? "pointer-events-auto" : "pointer-events-none"}`}
-          style={margin ? { left: margin.left, top: margin.top } : undefined}
+          style={placement ?? undefined}
         >
           <span className="text-fg-muted mb-1.5 flex items-center gap-1.5 text-[11px]">
             <LazySeal domain={sectionDomain(preview.d)} size={16} />
@@ -183,16 +229,11 @@ export function MarkdownZoomableImage({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
+  useModalDialog(zoomed, dialogRef, { initialFocusRef: closeRef, returnFocusRef: triggerRef });
   useEffect(() => {
     if (!zoomed) return;
-    const dialog = dialogRef.current;
-    const trigger = triggerRef.current;
-    dialog?.showModal();
-    closeRef.current?.focus();
-    return () => {
-      dialog?.close();
-      trigger?.focus();
-    };
+    const container = getReadingScrollContainer(triggerRef.current);
+    if (container) return lockElementScroll(container);
   }, [zoomed]);
 
   return (

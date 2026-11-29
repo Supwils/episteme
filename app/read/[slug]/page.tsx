@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import Link from "next/link";
+import { ChapterQuestions, RouteContinuation } from "../ReadingGuide";
 import { notFound } from "next/navigation";
 import { READING_PATHS, getReadingPath } from "@/lib/reading-paths";
 
@@ -96,22 +97,29 @@ export default async function ReadingPathPage({ params }: { params: Promise<{ sl
         </Link>
       </header>
 
-      {/* Vertical storyboard with connector spine */}
-      <ol className="relative mt-10 space-y-0">
-        <span
-          aria-hidden
-          className="absolute top-4 bottom-4 left-[1.35rem] w-px"
-          style={{ background: `${path.accent}35` }}
-        />
+      <ChapterQuestions path={path} />
+      <h2 className="font-display text-fg-primary mt-8 text-lg font-semibold">章节目录</h2>
+      <ol
+        role="list"
+        aria-label="章节目录"
+        className="relative mt-2 before:pointer-events-none before:absolute before:inset-y-4 before:left-[1.35rem] before:w-px before:bg-[var(--chapter-line)]"
+        style={{ "--chapter-line": `${path.accent}35` } as React.CSSProperties}
+      >
         {path.steps.map((s, i) => (
-          <li key={s.href} className="relative">
+          <li
+            key={s.href}
+            id={`chapter-${i + 1}`}
+            tabIndex={-1}
+            className="target:bg-bg-elevated target:outline-brass relative scroll-mt-20 rounded-xl target:outline"
+          >
             <Link
               href={`${s.href}?path=${path.slug}&step=${i + 1}`}
               className="group hover:bg-bg-elevated flex items-start gap-4 rounded-xl px-3 py-4 transition-colors"
             >
               <span
-                className="relative z-1 mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border bg-[var(--color-bg-base)] font-mono text-[11px] font-medium"
-                style={{ borderColor: path.accent, color: path.accent }}
+                aria-hidden="true"
+                className="text-fg-primary relative z-1 mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border bg-[var(--color-bg-base)] font-mono text-[11px] font-medium"
+                style={{ borderColor: path.accent }}
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -146,6 +154,7 @@ export default async function ReadingPathPage({ params }: { params: Promise<{ sl
           </li>
         ))}
       </ol>
+      <RouteContinuation path={path} />
     </div>
   );
 }

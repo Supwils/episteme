@@ -29,6 +29,8 @@ function flatSources(root: string, domain: string, section: string): ArticleSour
   const directory = join(root, "content", domain, section);
   return readdirSync(directory).flatMap((file) => {
     if (file.endsWith(".narration.md")) return [];
+    // The shared singular frontier detail route only loads .md files.
+    if (section === "frontier" && !file.endsWith(".md")) return [];
     const match = file.match(/^(.+)\.(mdx|md)$/);
     if (!match || !statSync(join(directory, file)).isFile()) return [];
     const slug = match[1]!;
@@ -92,6 +94,7 @@ export function collectArticleSources(root = process.cwd()): ArticleSource[] {
     const directory = join(content, domain);
     if (!isDirectory(directory)) continue;
     for (const section of readdirSync(directory)) {
+      if (section === "practice") continue;
       if (!isDirectory(join(directory, section))) continue;
       if (section === "knowledge-base") knowledgeBases.push(...knowledgeBaseSources(root, domain));
       else

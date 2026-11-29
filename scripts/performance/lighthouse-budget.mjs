@@ -71,12 +71,16 @@ export function evaluateLighthouseBudget(metrics, budget, globalMinPerformance) 
   if (metrics.cls > budget.maxCls) {
     violations.push(`CLS ${metrics.cls.toFixed(3)} > ${budget.maxCls}`);
   }
+  if (violations.length === 0 && !hasValidLighthouseMetrics(metrics)) {
+    violations.push("invalid Lighthouse metrics");
+  }
 
   return violations;
 }
 
 export function hasValidLighthouseMetrics(metrics) {
   return (
+    Number.isFinite(metrics.performance) &&
     metrics.performance > 0 &&
     Number.isFinite(metrics.lcpMs) &&
     Number.isFinite(metrics.tbtMs) &&
@@ -85,10 +89,7 @@ export function hasValidLighthouseMetrics(metrics) {
 }
 
 export function shouldConfirmLighthouseBudget(metrics, budget, globalMinPerformance) {
-  return (
-    !hasValidLighthouseMetrics(metrics) ||
-    evaluateLighthouseBudget(metrics, budget, globalMinPerformance).length > 0
-  );
+  return evaluateLighthouseBudget(metrics, budget, globalMinPerformance).length > 0;
 }
 
 /** Extra traces after a failed or invalid first sample. CI Chrome on `/` often

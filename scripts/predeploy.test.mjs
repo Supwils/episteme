@@ -128,8 +128,12 @@ touch generated/first-run
     expect(existsSync(log)).toBe(false);
   });
 
-  it("still requires a clean checkout in release mode", () => {
-    expect(check().status).toBe(1);
-    expect(readFileSync(log, "utf8")).toBe("gen-all\n");
+  it("rejects a dirty release checkout before running generation", () => {
+    write("generate.sh", "printf 'version 3' > 'old index'\n");
+    const result = check();
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("FAIL: release verification requires a clean working tree.");
+    expect(existsSync(log)).toBe(false);
+    expect(readFileSync(join(root, "old index"), "utf8")).toBe("version 2");
   });
 });

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { ChipProcessFlow } from "@/components/engineering/ChipProcessFlow";
 import { EngineeringDisclaimer, LabLinks } from "@/components/engineering/lab-ui";
+import { withCanonicalPath } from "@/lib/article-canonical";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withCanonicalPath("/engineering/chip-process", {
   title: "芯片制造流程图 — 工程与技术 — Episteme · 格致",
   description: "从氧化、光刻到封装，按公开教科书顺序走一遍平面工艺，不涉及可操作配方。",
-};
+  openGraph: { type: "website" },
+});
 
 export default function ChipProcessPage() {
   return (

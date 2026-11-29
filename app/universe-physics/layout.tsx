@@ -28,7 +28,10 @@ export const viewport: Viewport = {
 
 export default function PhysicsLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${spaceGrotesk.variable} ${plexMono.variable} physics-root`}>
+    <div
+      data-reading-scroll-container
+      className={`${spaceGrotesk.variable} ${plexMono.variable} physics-root`}
+    >
       <DomainHeader subject="universe-physics" />
       <div data-skip-target tabIndex={-1} className="focus:outline-none">
         <PageTransition>{children}</PageTransition>

@@ -30,6 +30,7 @@ export function WorldReligionMap() {
             key={item.id}
             pressed={item.id === epoch}
             onClick={() => {
+              if (item.id === epoch) return;
               setEpoch(item.id);
               const next = traditionsInEpoch(item.id)[0];
               if (next) setSelectedId(next.id);

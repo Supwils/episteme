@@ -1,4 +1,5 @@
 import "../../styles/pages/figures.css";
+import { OfflineArticle } from "@/components/article/OfflineArticle";
 import { ERAS } from "@/subjects/history/lib/eras";
 import {
   HISTORY_FIGURE_CATALOG,
@@ -81,6 +82,7 @@ export default async function FigureDetailPage({ params }: Props) {
 
   return (
     <>
+      <OfflineArticle url={`/human-history/figures/${slug}`} />
       <style>{`
         .figure-detail-page {
           padding: 80px 24px 60px;

@@ -24,6 +24,7 @@ export function acceptRandomArticleUrl(raw: string): string | null {
   if (!isSafeInternalPath(raw)) return null;
   const encoded = encodeLastSegment(raw);
   if (!isSafeInternalPath(encoded)) return null;
+  if (encoded.split("/")[2] === "practice") return null;
   if (encoded.split("/").filter(Boolean).length < 3) return null;
   return encoded;
 }
@@ -33,17 +34,22 @@ let cachedUrls: string[] | null = null;
 function loadArticleUrls(): string[] {
   if (cachedUrls) return cachedUrls;
   const file = path.join(process.cwd(), "public/search-index.json");
-  const raw = JSON.parse(fs.readFileSync(file, "utf-8")) as { docs: SearchDoc[] };
-  cachedUrls = [
-    ...new Set(
-      raw.docs.flatMap((doc) => {
-        if (typeof doc.u !== "string") return [];
-        const url = acceptRandomArticleUrl(doc.u);
-        return url ? [url] : [];
-      })
-    ),
-  ];
-  return cachedUrls;
+  try {
+    const raw = JSON.parse(fs.readFileSync(file, "utf-8")) as { docs: SearchDoc[] };
+    cachedUrls = [
+      ...new Set(
+        raw.docs.flatMap((doc) => {
+          if (typeof doc?.u !== "string") return [];
+          const url = acceptRandomArticleUrl(doc.u);
+          return url ? [url] : [];
+        })
+      ),
+    ];
+    return cachedUrls;
+  } catch (error) {
+    console.error("[random article] search index unavailable:", error);
+    return [];
+  }
 }
 
 /** Article-depth URLs the random picker draws from (thinkers, entries, KB, …). */

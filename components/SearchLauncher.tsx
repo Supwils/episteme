@@ -26,7 +26,7 @@ export function SearchLauncher() {
       if (event.isComposing || event.keyCode === 229) return;
       if ((event.metaKey || event.ctrlKey) && event.key === "k") {
         event.preventDefault();
-        request();
+        if (!event.repeat) request();
       }
     };
     document.addEventListener("keydown", onKey);

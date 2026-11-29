@@ -1,7 +1,7 @@
-import Link from "next/link";
 import type { SearchResult, Section } from "./types";
 import { TYPE_LABELS, SECTION_META } from "./types";
 import { isSafeInternalPath } from "@/lib/urls";
+import { isPlainSearchLinkClick } from "./link-click";
 
 /** Highlight the query where it appears verbatim. Chinese queries are typed as
  *  a contiguous run, so a plain substring match marks what the reader looked
@@ -65,7 +65,7 @@ export function SearchResultItem({
   if (!isSafeInternalPath(result.url)) return null;
 
   return (
-    <Link
+    <a
       id={domId}
       href={result.url}
       role="option"
@@ -74,15 +74,7 @@ export function SearchResultItem({
       className="gs-item"
       data-active={isActive}
       onClick={(event) => {
-        if (
-          event.button !== 0 ||
-          event.metaKey ||
-          event.ctrlKey ||
-          event.shiftKey ||
-          event.altKey
-        ) {
-          return;
-        }
+        if (!isPlainSearchLinkClick(event)) return;
         event.preventDefault();
         onClick(result.url);
       }}
@@ -105,6 +97,6 @@ export function SearchResultItem({
           )}
         </div>
       )}
-    </Link>
+    </a>
   );
 }

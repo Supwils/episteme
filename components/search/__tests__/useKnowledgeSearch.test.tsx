@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useKnowledgeSearch } from "../useKnowledgeSearch";
-import type { SearchHit } from "@/lib/search/client";
+import { BODY_SEARCH_TIMEOUT_MS, useKnowledgeSearch } from "../useKnowledgeSearch";
+import type { SearchHit, SearchOptions } from "@/lib/search/client";
 
 const titleHit = (url: string, title = url): SearchHit => ({
   title,
@@ -13,7 +13,8 @@ const titleHit = (url: string, title = url): SearchHit => ({
   score: 1,
 });
 
-const searchMock = vi.fn<(q: string, limit?: number) => Promise<SearchHit[]>>();
+const searchMock =
+  vi.fn<(q: string, limit?: number, options?: SearchOptions) => Promise<SearchHit[]>>();
 
 vi.mock("@/lib/search/client", () => ({
   createSearchClient: () => ({ search: searchMock, dispose: () => {} }),
@@ -21,10 +22,12 @@ vi.mock("@/lib/search/client", () => ({
 
 function mockPhraseApi(hits: unknown[], echo?: string) {
   const fetchMock = vi.fn().mockImplementation((url: string) => {
-    const query = new URL(url, "http://localhost").searchParams.get("q") ?? "";
+    const params = new URL(url, "http://localhost").searchParams;
+    const query = params.get("q") ?? "";
+    const limit = Number(params.get("limit") ?? 20);
     return Promise.resolve({
       ok: true,
-      json: async () => ({ query: echo ?? query, hits }),
+      json: async () => ({ query: echo ?? query, hits: hits.slice(0, limit) }),
     });
   });
   vi.stubGlobal("fetch", fetchMock);
@@ -50,7 +53,10 @@ describe("useKnowledgeSearch", () => {
     const { result } = renderHook(() => useKnowledgeSearch());
     act(() => result.current.setQuery(input));
     await waitFor(() => expect(result.current.searching).toBe(false));
-    expect(searchMock).toHaveBeenCalledWith(expected, 30);
+    expect(searchMock).toHaveBeenCalledWith(expected, 30, {
+      signal: expect.any(AbortSignal),
+      onUnavailable: expect.any(Function),
+    });
     expect(
       new URL(fetchMock.mock.calls[0]![0] as string, "http://localhost").searchParams.get("q")
     ).toBe(expected);
@@ -76,9 +82,9 @@ describe("useKnowledgeSearch", () => {
   });
 
   it.each(["replace", "clear", "unmount"])(
-    "aborts the in-flight body request on %s",
+    "aborts in-flight title and body requests on %s",
     async (action) => {
-      searchMock.mockResolvedValue([]);
+      searchMock.mockReturnValue(new Promise(() => {}));
       let signal: AbortSignal | undefined;
       const fetchMock = vi.fn().mockImplementation((_url: string, init?: RequestInit) => {
         signal = init?.signal ?? undefined;
@@ -93,11 +99,13 @@ describe("useKnowledgeSearch", () => {
       act(() => result.current.setQuery("旧查询"));
       await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
       const oldSignal = signal;
+      const titleSignal = searchMock.mock.calls[0]?.[2]?.signal;
       await act(async () => {
         if (action === "unmount") unmount();
         else result.current.setQuery(action === "replace" ? "新查询" : "");
       });
       expect(oldSignal?.aborted).toBe(true);
+      expect(titleSignal?.aborted).toBe(true);
       if (action !== "unmount") expect(result.current.searching).toBe(action === "replace");
     }
   );
@@ -178,6 +186,8 @@ describe("useKnowledgeSearch", () => {
     await waitFor(() => expect(result.current.bodyResults).toHaveLength(1));
     expect(result.current.searching).toBe(false);
     expect(result.current.titleResults).toEqual([]);
+    expect(result.current.titleUnavailable).toBe(true);
+    expect(result.current.bodyUnavailable).toBe(false);
   });
 
   it("shows title matches without waiting for the body search", async () => {
@@ -223,6 +233,24 @@ describe("useKnowledgeSearch", () => {
     expect(result.current.bodyResults).toEqual([]);
   });
 
+  it("fills the body result quota even when the first 20 passages repeat title hits", async () => {
+    const shared = Array.from({ length: 20 }, (_, index) => titleHit(`/shared/${index}`));
+    const bodyOnly = Array.from({ length: 30 }, (_, index) => titleHit(`/body/${index}`));
+    searchMock.mockResolvedValue(shared);
+    const fetchMock = mockPhraseApi([...shared, ...bodyOnly]);
+
+    const { result } = renderHook(() => useKnowledgeSearch());
+    act(() => result.current.setQuery("黑洞"));
+    await waitFor(() => expect(result.current.searching).toBe(false));
+
+    expect(result.current.bodyResults.map((hit) => hit.url)).toEqual(
+      bodyOnly.slice(0, 20).map((hit) => hit.url)
+    );
+    expect(fetchMock).toHaveBeenCalledWith("/api/search?q=%E9%BB%91%E6%B4%9E&limit=50", {
+      signal: expect.any(AbortSignal),
+    });
+  });
+
   it("discards a body response that answers an older query", async () => {
     searchMock.mockResolvedValue([]);
     // The API always echoes "旧查询", i.e. never the current one.
@@ -256,6 +284,54 @@ describe("useKnowledgeSearch", () => {
 
     await waitFor(() => expect(result.current.searching).toBe(false));
     expect(result.current.titleResults).toHaveLength(1);
+    expect(result.current.bodyResults).toEqual([]);
+    expect(result.current.titleUnavailable).toBe(false);
+    expect(result.current.bodyUnavailable).toBe(true);
+  });
+
+  it.each(["headers", "json"])("times out a hung %s read and ignores late hits", async (stage) => {
+    vi.useFakeTimers();
+    const title = titleHit("/title");
+    searchMock.mockResolvedValue([title]);
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const fetchBody = vi.fn(async (_url: string, _init: RequestInit) => {
+      if (stage === "headers") await gate;
+      return {
+        ok: true,
+        json: async () => {
+          if (stage === "json") await gate;
+          return { query: "热力学", hits: [titleHit("/late-body")] };
+        },
+      };
+    });
+    vi.stubGlobal("fetch", fetchBody);
+    const { result } = renderHook(() => useKnowledgeSearch());
+    act(() => result.current.setQuery("热力学"));
+    await act(async () => vi.advanceTimersByTimeAsync(180));
+    expect(result.current.searching).toBe(true);
+    await act(async () => vi.advanceTimersByTimeAsync(BODY_SEARCH_TIMEOUT_MS));
+    expect(fetchBody.mock.calls[0]?.[1].signal?.aborted).toBe(true);
+    expect(result.current.searching).toBe(false);
+    expect(result.current.bodyUnavailable).toBe(true);
+    expect(result.current.titleResults).toEqual([title]);
+    await act(async () => release());
+    expect(result.current.bodyResults).toEqual([]);
+    expect(result.current.bodyUnavailable).toBe(true);
+  });
+
+  it.each([
+    null,
+    { ...titleHit("/unsafe"), url: "//invalid.test" },
+    { ...titleHit("/bad"), snippet: {} },
+  ])("keeps malformed body hits out of the result list (%j)", async (hit) => {
+    searchMock.mockResolvedValue([]);
+    mockPhraseApi([hit]);
+    const { result } = renderHook(() => useKnowledgeSearch());
+    act(() => result.current.setQuery("热力学"));
+    await waitFor(() => expect(result.current.bodyUnavailable).toBe(true));
     expect(result.current.bodyResults).toEqual([]);
   });
 });

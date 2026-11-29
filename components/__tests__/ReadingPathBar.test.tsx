@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import React from "react";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const nav = vi.hoisted(() => ({
@@ -30,8 +30,12 @@ vi.mock("next/link", () => ({
 }));
 
 import { ReadingPathBar } from "../ReadingPathBar";
+import ReadingPathPage from "@/app/read/[slug]/page";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  window.history.replaceState(null, "", "/");
+});
 
 describe("ReadingPathBar", () => {
   it("invites a chapter article into its path without query params", () => {
@@ -49,9 +53,39 @@ describe("ReadingPathBar", () => {
     nav.params = new URLSearchParams("path=from-learning-to-comparison&step=3");
     render(<ReadingPathBar />);
     expect(screen.getByRole("navigation", { name: "阅读路线" })).toBeDefined();
-    expect(screen.getByRole("link", { name: "从学会到国际比较 目录" })).toBeDefined();
+    expect(
+      screen.getByRole("link", { name: "从学会到国际比较 目录，第 3 章，共 7 章" })
+    ).toBeDefined();
     expect(screen.getByRole("link", { name: "上一篇：教学不是灌输" })).toBeDefined();
     expect(screen.getByRole("link", { name: "下一篇：课堂是被组织的时间" })).toBeDefined();
+  });
+
+  it("keeps the route active on a percent-encoded Chinese chapter pathname", () => {
+    nav.pathname = new URL("/cosmology/knowledge-base/大爆炸理论", "https://example.com").pathname;
+    nav.params = new URLSearchParams("path=cosmos-story&step=1");
+    render(<ReadingPathBar />);
+    expect(screen.getByRole("link", { name: "下一篇：宇宙暴胀" }).getAttribute("href")).toBe(
+      "/cosmology/knowledge-base/cosmic-inflation?path=cosmos-story&step=2"
+    );
+  });
+
+  it("exits at the latest section and preserves unrelated query values", () => {
+    nav.pathname = new URL("/cosmology/knowledge-base/大爆炸理论", window.location.href).pathname;
+    nav.params = new URLSearchParams("path=cosmos-story&step=1&via=search&tag=天文&tag=物理");
+    window.history.replaceState(null, "", `${nav.pathname}?${nav.params}#previous`);
+    render(<ReadingPathBar />);
+    window.history.pushState(null, "", "#宇宙年龄");
+    const destination = new URL(window.location.href);
+
+    fireEvent.click(screen.getByRole("button", { name: "退出阅读路线" }));
+
+    expect(window.location.pathname).toBe(destination.pathname);
+    expect(window.location.hash).toBe(destination.hash);
+    expect([...new URLSearchParams(window.location.search)]).toEqual([
+      ["via", "search"],
+      ["tag", "天文"],
+      ["tag", "物理"],
+    ]);
   });
 
   it("uses the current article as the step even if the query disagrees", () => {
@@ -68,4 +102,16 @@ describe("ReadingPathBar", () => {
     const { container } = render(<ReadingPathBar />);
     expect(container.innerHTML).toBe("");
   });
+});
+
+it("renders the directory as chapter list items with one spoken chapter number", async () => {
+  render(
+    await ReadingPathPage({ params: Promise.resolve({ slug: "from-learning-to-comparison" }) })
+  );
+  const list = screen.getByRole("list");
+  expect(Array.from(list.children)).toEqual(within(list).getAllByRole("listitem"));
+  const firstChapter = within(list).getByRole("link", { name: /^第 1 章 什么是学习/ });
+  expect(firstChapter.getAttribute("href")).toBe(
+    "/education/learning-foundations/what-is-learning?path=from-learning-to-comparison&step=1"
+  );
 });

@@ -4,7 +4,7 @@ import { ArtsDisclaimer, ArtsLinks } from "@/components/arts/lab-ui";
 
 export const metadata: Metadata = {
   title: "建筑空间探索器 — 艺术、建筑与美学 — Episteme · 格致",
-  description: "在平面、剖面与轴测之间切换，比较游行路线与承重。",
+  description: "切换同一座三开间厅堂的平面、剖面与轴测，观察开间、屋面和空间轮廓。",
 };
 
 export default function SpaceExplorerPage() {
@@ -14,7 +14,7 @@ export default function SpaceExplorerPage() {
         <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">图示</p>
         <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">建筑空间探索器</h1>
         <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
-          同一座三开间厅堂，平面告诉你怎么走，剖面告诉你多高、光从哪来，轴测把承重和空间叠在一张图上。三种图不是三种建筑，是三种提问。
+          同一座三开间厅堂，平面划出开间，剖面显示屋面轮廓与开口位置，轴测把底部轮廓与竖向线条画在一起。三种图不是三种建筑，是三种提问。
         </p>
       </header>
       <SpaceExplorer />

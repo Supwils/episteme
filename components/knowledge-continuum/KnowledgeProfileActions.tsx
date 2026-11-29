@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { downloadJson, readBoundedJson } from "@/lib/local-json-file";
 import { KNOWLEDGE_PROFILE_FORMAT, type KnowledgeProfileSnapshot } from "@/lib/knowledge-profile";
 import type { KnowledgeProfileNodeSummary } from "@/lib/knowledge-frontier-view";
@@ -17,9 +17,16 @@ export function KnowledgeProfileActions({
   onReset: () => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const importVersion = useRef(0);
   const [confirmReset, setConfirmReset] = useState(false);
   const [importError, setImportError] = useState(false);
   const [importing, setImporting] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      importVersion.current += 1;
+    };
+  }, []);
 
   const exportProfile = () => {
     const summaries = new Map(knownNodes.map((node) => [node.id, node]));
@@ -63,17 +70,20 @@ export function KnowledgeProfileActions({
         className="sr-only"
         aria-label="导入知识档案 JSON"
         onChange={async (event) => {
-          const file = event.target.files?.[0];
+          const file = event.currentTarget.files?.[0];
           if (!file) return;
-          event.target.value = "";
+          event.currentTarget.value = "";
+          const version = ++importVersion.current;
           setImporting(true);
           try {
-            onImport(await readBoundedJson(file));
+            const value = await readBoundedJson(file);
+            if (importVersion.current !== version) return;
+            onImport(value);
             setImportError(false);
           } catch {
-            setImportError(true);
+            if (importVersion.current === version) setImportError(true);
           } finally {
-            setImporting(false);
+            if (importVersion.current === version) setImporting(false);
           }
         }}
       />
@@ -84,6 +94,9 @@ export function KnowledgeProfileActions({
             <button
               type="button"
               onClick={() => {
+                importVersion.current += 1;
+                setImporting(false);
+                setImportError(false);
                 onReset();
                 setConfirmReset(false);
               }}

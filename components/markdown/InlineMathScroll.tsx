@@ -40,6 +40,11 @@ function observeMath(root: HTMLElement) {
       }
     }
   }
+  if (typeof ResizeObserver === "undefined") {
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }
   const observer = new ResizeObserver(update);
   for (const { region, container } of regions) {
     observer.observe(container);
@@ -55,7 +60,7 @@ export function InlineMathScroll() {
   // Server navigation can replace the prose while retaining this boundary.
   useEffect(() => {
     const root = marker.current?.parentElement;
-    if (root && typeof ResizeObserver !== "undefined") return observeMath(root);
+    if (root) return observeMath(root);
   });
   return (
     <>

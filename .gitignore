@@ -59,6 +59,9 @@ visual-baseline/
 # build. Committing it would grow git history by that much per content change.
 /generated/
 
+# Frozen practice manuscripts stay on this machine and outside build inputs.
+/reference/archived-practice/
+
 # Scratch space for parallel content-authoring agents (helper scripts only —
 # nothing here is an input to the build).
 .agent-tmp/

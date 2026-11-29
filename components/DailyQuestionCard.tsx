@@ -1,44 +1,19 @@
-"use client";
+import Link from "next/link";
+import { DAILY_QUESTION_READINGS } from "@/lib/daily-questions";
 
-import { motion } from "framer-motion";
-
-type DailyQuestionCardProps = {
-  question: string;
-};
-
-export function DailyQuestionCard({ question }: DailyQuestionCardProps) {
+export function DailyQuestionCard({ question }: { question: string }) {
+  const reading = DAILY_QUESTION_READINGS.find((entry) => entry.question === question);
   return (
-    <motion.section
-      className="mx-auto w-full max-w-3xl overflow-hidden rounded-2xl backdrop-blur-xl"
-      style={{
-        background: "var(--color-bg-panel)",
-        border: "1px solid var(--color-border-faint)",
-        boxShadow: "var(--card-shadow)",
-      }}
-      initial={false}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.15 }}
-    >
-      <div
-        aria-hidden="true"
-        className="h-[3px]"
-        style={{
-          background: "linear-gradient(90deg, #eab308, #f59e0b)",
-        }}
-      />
-
-      <div className="p-6 sm:p-8">
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 shrink-0 text-2xl">❓</span>
-          <div>
-            <h3 className="font-display text-fg-primary mb-3 text-lg font-semibold">今日一问</h3>
-            <p className="text-fg-secondary m-0 text-[0.95rem] leading-relaxed">{question}</p>
-            <p className="text-fg-muted m-0 mt-3 text-[0.82rem]">
-              思考这个问题，和朋友分享你的答案
-            </p>
-          </div>
-        </div>
-      </div>
-    </motion.section>
+    <aside className="edition-question" aria-labelledby="edition-question-title">
+      <h2 id="edition-question-title" className="edition-kicker">
+        今日一问
+      </h2>
+      <p>{question}</p>
+      {reading && (
+        <Link href={reading.href} prefetch={false} className="edition-question__link">
+          延伸阅读 · {reading.title} <span aria-hidden="true">→</span>
+        </Link>
+      )}
+    </aside>
   );
 }

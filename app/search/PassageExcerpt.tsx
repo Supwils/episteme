@@ -28,6 +28,7 @@ export function PassageExcerpt({ result }: { result: ServerSearchResult }) {
       …
       {hasMatch && (
         <a
+          aria-label={`跳到匹配段落 · ${result.title}`}
           className="text-accent ml-2 inline-flex min-h-8 items-center underline underline-offset-4"
           href={passageHref(url, snippet, matchStart, matchLength)}
         >

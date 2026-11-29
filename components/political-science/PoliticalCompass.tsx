@@ -20,10 +20,13 @@ const REFS: Ref[] = [
   { label: "无政府主义", econ: -5, social: -8 },
 ];
 
-function quadrant(econ: number, social: number): string {
-  const e = econ >= 0 ? "右翼" : "左翼";
-  const s = social >= 0 ? "威权" : "自由";
-  return `${e}${s}`;
+function positionLabel(econ: number, social: number): string {
+  if (econ === 0 && social === 0) return "双轴中点";
+  const economicSide = econ > 0 ? "右" : "左";
+  const socialSide = social > 0 ? "威权" : "自由";
+  if (econ === 0) return `经济居中 · 社会偏${socialSide}`;
+  if (social === 0) return `经济偏${economicSide} · 社会居中`;
+  return `${economicSide}翼${socialSide}`;
 }
 
 // SVG plane is 200×200 with a 0,0 origin at the centre (100,100).
@@ -163,13 +166,13 @@ export function PoliticalCompass() {
           />
           <div className="border-border-faint border-t pt-4">
             <p className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-              你所在象限
+              你所在位置
             </p>
             <p
               className="mt-1 text-lg font-semibold"
               style={{ color: `color-mix(in oklab, ${ACCENT} 42%, var(--color-fg-primary))` }}
             >
-              {quadrant(econ, social)}
+              {positionLabel(econ, social)}
             </p>
             <p className="text-fg-muted mt-1 text-xs">
               最接近：<span className="text-fg-secondary">{nearest.label}</span>

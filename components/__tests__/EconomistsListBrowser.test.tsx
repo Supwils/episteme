@@ -2,6 +2,7 @@
 import React from "react";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { describe, it, expect, afterEach } from "vitest";
+import EconomistsPage from "@/app/economics/economists/page";
 import { EconomistsListBrowser } from "../economics/EconomistsListBrowser";
 import type { EconomistItem } from "../economics/EconomistsListBrowser";
 
@@ -76,13 +77,31 @@ describe("EconomistsListBrowser", () => {
     expect(screen.queryByText("凯恩斯")).toBeTruthy();
   });
 
-  it("shows an empty state with a reset action when nothing matches", () => {
-    renderBrowser();
-    fireEvent.change(screen.getByLabelText("搜索经济学家"), {
+  it("restores focus for the published directory's clear button and preserves other focus", () => {
+    render(
+      <>
+        <button type="button">列表外控件</button>
+        <EconomistsPage />
+      </>
+    );
+    const input = screen.getByRole("searchbox", { name: "搜索经济学家" });
+    fireEvent.change(input, {
       target: { value: "不存在的经济学家" },
     });
     expect(screen.getByText("没有匹配的条目")).toBeTruthy();
+    const outside = screen.getByRole("button", { name: "列表外控件" });
+    outside.focus();
     fireEvent.click(screen.getByRole("button", { name: "清除筛选" }));
-    expect(screen.queryByText("亚当·斯密")).toBeTruthy();
+    expect(screen.getByRole("link", { name: /亚当·斯密/ }).getAttribute("href")).toBe(
+      "/economics/economists/adam-smith"
+    );
+    expect(document.activeElement).toBe(outside);
+
+    fireEvent.change(input, { target: { value: "不存在的经济学家" } });
+    const clear = screen.getByRole("button", { name: "清除筛选" });
+    clear.focus();
+    expect(document.activeElement).toBe(clear);
+    fireEvent.click(clear);
+    expect(document.activeElement === input).toBe(true);
   });
 });

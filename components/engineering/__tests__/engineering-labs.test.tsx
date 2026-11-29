@@ -22,10 +22,43 @@ describe("engineering labs", () => {
   it("moves the peak moment with the load position", () => {
     render(<StructureLoadLab />);
     expect(screen.getByLabelText("简支梁弯矩图")).toBeDefined();
+    const load = screen.getByRole("slider", {
+      name: "集中力",
+      description: "向下的教学荷载，不是施工吊重",
+    });
+    const position = screen.getByRole("slider", {
+      name: "作用位置",
+      description: "跨度 10 m 简支梁，从左支座量起",
+    });
+    expect(load.getAttribute("aria-valuetext")).toBe("80 kN");
+    expect(position.getAttribute("aria-valuetext")).toBe("4.0 m");
     const before = screen.getByText(/最大弯矩/).nextElementSibling?.textContent;
-    fireEvent.change(screen.getByLabelText("作用位置"), { target: { value: "5" } });
+    fireEvent.change(position, { target: { value: "5" } });
     const after = screen.getByText(/最大弯矩/).nextElementSibling?.textContent;
     expect(after).not.toBe(before);
+    expect(position.getAttribute("aria-valuetext")).toBe("5.0 m");
+  });
+
+  it("plots an off-grid beam peak above the teaching threshold", () => {
+    render(<StructureLoadLab />);
+    fireEvent.change(screen.getByRole("slider", { name: "集中力" }), { target: { value: "75" } });
+    fireEvent.change(screen.getByRole("slider", { name: "作用位置" }), {
+      target: { value: "4.1" },
+    });
+
+    expect(screen.getByText("最大弯矩").nextElementSibling?.textContent).toBe("181 kN·m");
+    expect(screen.getByText("约在 4.1 m")).toBeTruthy();
+    expect(screen.getByText("已越过虚线")).toBeTruthy();
+
+    const chart = screen.getByRole("img", { name: "简支梁弯矩图" });
+    const loadLine = chart.querySelector('line[stroke-dasharray="2 3"]')!;
+    const peak = `L ${loadLine.getAttribute("x1")} ${loadLine.getAttribute("y1")}`;
+    expect(
+      chart
+        .querySelector("path")
+        ?.getAttribute("d")
+        ?.split(/ (?=[ML] )/)
+    ).toContain(peak);
   });
 
   it("switches the materials profile", () => {

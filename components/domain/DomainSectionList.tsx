@@ -7,6 +7,7 @@ import { groupBacklinks } from "@/lib/backlinks";
 import { DOMAINS } from "@/lib/data";
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
 import { getSectionConfig, PRACTICE_SECTION } from "@/lib/new-domains";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 // Same accent source as <CrossDomainBadge> — the badge itself stays server-only
@@ -22,6 +23,7 @@ export function DomainSectionList({ domain, section }: { domain: string; section
 
   const items = createKnowledgeSection(domain, section).getAll();
   const accent = sectionConfig.accent;
+  const domainLabel = DOMAINS.find((entry) => entry.id === domain)?.title ?? domain;
   const defaultCategory = section === PRACTICE_SECTION.key ? "基础练习" : sectionConfig.label;
 
   const entries: SectionListEntry[] = items.map((item) => ({
@@ -47,22 +49,23 @@ export function DomainSectionList({ domain, section }: { domain: string; section
   }
 
   return (
-    <div data-testid="domain-section-list" className="w-full px-6 py-16 sm:px-10 lg:px-16">
-      <header className="mb-12 max-w-3xl">
-        <p className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.42em] uppercase">
-          {domain} / {section}
-        </p>
+    <div
+      data-testid="domain-section-list"
+      className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-10 sm:py-14 lg:px-16"
+    >
+      <header className="mb-7 max-w-3xl">
+        <Link
+          href={`/${domain}#landing-sections`}
+          className="text-brass-ink mb-3 inline-flex min-h-11 items-center gap-2 text-sm underline-offset-4 hover:underline"
+        >
+          <span aria-hidden="true">←</span> {domainLabel}板块目录
+        </Link>
         <h1 className="font-display text-fg-primary text-[2.4rem] leading-tight tracking-tight md:text-[3.2rem]">
           {sectionConfig.label}
         </h1>
         <p className="text-fg-secondary mt-4 text-[15px] leading-relaxed">
           {sectionConfig.description}
         </p>
-        {items.length > 0 && (
-          <p className="text-fg-disabled mt-3 font-mono text-[11px] tracking-[0.22em]">
-            {items.length} 篇
-          </p>
-        )}
       </header>
 
       {items.length > 0 ? (
@@ -78,7 +81,13 @@ export function DomainSectionList({ domain, section }: { domain: string; section
           <p className="text-fg-muted font-mono text-[11px] tracking-[0.22em] uppercase">
             内容撰写中
           </p>
-          <p className="text-fg-secondary mt-2 text-sm">该板块的内容正在整理中，敬请期待。</p>
+          <p className="text-fg-secondary mt-2 text-sm">本板块正在整理中。</p>
+          <Link
+            href={`/${domain}#landing-sections`}
+            className="text-brass-ink mt-3 inline-flex min-h-11 items-center underline underline-offset-4"
+          >
+            浏览其他板块
+          </Link>
         </div>
       )}
     </div>

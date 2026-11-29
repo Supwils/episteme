@@ -2,8 +2,10 @@ import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import matter from "gray-matter";
 import { COVERAGE_DOMAIN_COUNT } from "@/lib/knowledge-continuum-coverage-meta";
+import { expectedProductionOrigin, matchesProductionUrl } from "@/lib/production-origin";
 import { clickNoScriptLink } from "./fixtures/no-script-link";
 
+const productionOrigin = expectedProductionOrigin(process.env.EPISTEME_EXPECTED_PRODUCTION_ORIGIN);
 const powerGridTitle = matter(readFileSync("content/engineering/energy/power-grid.mdx", "utf8"))
   .data.title as string;
 
@@ -227,61 +229,43 @@ test.describe("production smoke", () => {
   });
 });
 
-test("filters practice articles by level and query", async ({ page }) => {
+test("keeps archived practice out of public routes and discovery", async ({ request }) => {
   const index = "/mathematics/practice";
   const article = `${index}/stitch-a-one-way-inspection-route`;
-  const { data } = matter(readFileSync(`content${article}.mdx`, "utf8"));
+  for (const path of [index, article]) {
+    expect((await request.get(path)).status()).toBe(404);
+  }
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBe(true);
+  expect(await sitemap.text()).not.toMatch(/<loc>https?:\/\/[^/]+\/[^/]+\/practice(?:\/|<)/);
 
-  expect((await page.goto(index))?.status()).toBe(200);
-  const basic = page.getByRole("heading", { level: 2, name: "基础练习" });
-  const advanced = page.getByRole("heading", { level: 2, name: "进阶练习" });
-  const advancedFilter = page.getByRole("button", { name: "进阶练习" });
-  const query = page.getByRole("searchbox", { name: "搜索本板块文章" });
-  const result = page.locator(`[data-testid="domain-section-list"] a[href="${article}"]`);
-
-  await expect(basic).toBeVisible();
-  await expect(advanced).toBeVisible();
-  await advancedFilter.click();
-  await expect(advancedFilter).toHaveAttribute("aria-pressed", "true");
-  await expect(basic).toHaveCount(0);
-  await expect(advanced).toBeVisible();
-  await query.fill(data.title);
-  await expect(page.getByRole("status")).toContainText("显示 1 篇");
-  await expect(result).toBeVisible();
-  await result.click();
-  await expect(page.getByRole("heading", { level: 1, name: data.title })).toBeVisible();
+  const search = await request.get("/search-index.json");
+  expect(search.ok()).toBe(true);
+  const { docs } = (await search.json()) as { docs: { u: string }[] };
+  expect(docs.length).toBeGreaterThan(0);
+  expect(docs.some(({ u }) => u.split("/")[2] === "practice")).toBe(false);
 });
 
 test.describe("progressive enhancement without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("opens a practice article from a legacy subject and styles its equations", async ({
-    page,
-  }) => {
-    const index = "/psychology/practice";
-    const article = `${index}/calibrate-confidence-against-answers`;
-    const { data } = matter(readFileSync(`content${article}.mdx`, "utf8"));
-
+  test("keeps archived practice out of the legacy subject home", async ({ page }) => {
     expect((await page.goto("/psychology"))?.status()).toBe(200);
-    await clickNoScriptLink(page.locator(`.section-index a[href="${index}"]`));
-    await expect(page.getByRole("heading", { level: 1, name: "方法与练习" })).toBeVisible();
-    await clickNoScriptLink(
-      page.locator(`[data-testid="domain-section-list"] a[href="${article}"]`)
-    );
-    await expect(page.getByRole("heading", { level: 1, name: data.title })).toBeVisible();
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-      "href",
-      new RegExp(`${article}$`)
-    );
-    await expect(page.locator(".katex").first()).toHaveCSS("font-family", /KaTeX_Main/);
-    await clickNoScriptLink(page.getByRole("link", { name: /返回方法与练习/ }).first());
-    await expect(page).toHaveURL(new RegExp(`${index}$`));
+    await expect(page.locator('a[href^="/psychology/practice"]')).toHaveCount(0);
+    expect((await page.request.get("/psychology/practice")).status()).toBe(404);
+    expect(
+      (await page.request.get("/psychology/practice/calibrate-confidence-against-answers")).status()
+    ).toBe(404);
   });
 
-  test("keeps portal content, metadata and article links readable", async ({ page }) => {
+  test("keeps portal content, metadata and article links readable", async ({ page, isMobile }) => {
     expect((await page.goto("/?utm_source=smoke"))?.status()).toBe(200);
     const homeCanonical = page.locator('link[rel="canonical"]');
     await expect(homeCanonical).toHaveAttribute("href", /^https?:\/\/[^/?#]+\/?$/);
+    if (productionOrigin) {
+      const canonical = await homeCanonical.getAttribute("href");
+      expect(matchesProductionUrl(canonical, productionOrigin, "/"), canonical ?? "").toBe(true);
+    }
     await expect(page).toHaveTitle("Episteme · 格致 — 从问题出发");
     await expect(page.getByRole("heading", { level: 1, name: "从问题出发" })).toBeVisible();
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
@@ -305,9 +289,33 @@ test.describe("progressive enhancement without JavaScript", () => {
       "href",
       /\/philosophy\/thinkers\/socrates$/
     );
+    if (productionOrigin) {
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+      expect(
+        matchesProductionUrl(canonical, productionOrigin, "/philosophy/thinkers/socrates"),
+        canonical ?? ""
+      ).toBe(true);
+    }
     await clickNoScriptLink(page.locator('main a[href="/philosophy/thinkers/plato"]').first());
     await expect(page).toHaveURL(/\/philosophy\/thinkers\/plato$/);
     await expect(page.getByRole("heading", { name: "柏拉图", exact: true })).toBeVisible();
+
+    if (productionOrigin && !isMobile) {
+      const robots = await page.request.get("/robots.txt");
+      expect(robots.ok()).toBe(true);
+      const sitemapDirectives = (await robots.text()).match(/^Sitemap:\s*[^\r\n]+/gim) ?? [];
+      expect(sitemapDirectives.map((line) => line.slice("Sitemap:".length).trim())).toEqual([
+        `${productionOrigin}/sitemap.xml`,
+      ]);
+
+      const sitemap = await page.request.get("/sitemap.xml");
+      expect(sitemap.ok()).toBe(true);
+      const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+        (match) => match[1]!
+      );
+      expect(urls.length).toBeGreaterThan(0);
+      expect(urls.find((url) => !matchesProductionUrl(url, productionOrigin))).toBeUndefined();
+    }
   });
 });
 

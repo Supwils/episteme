@@ -287,6 +287,11 @@
 }
 
 .human-history-root .tl-expand-hint {
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
   font-size: 0.7rem;
   color: var(--gold);
   opacity: 0.5;
@@ -294,7 +299,8 @@
   transition: opacity 0.2s;
 }
 
-.human-history-root .tl-event:hover .tl-expand-hint {
+.human-history-root .tl-event:hover .tl-expand-hint,
+.human-history-root .tl-expand-hint:focus-visible {
   opacity: 1;
 }
 

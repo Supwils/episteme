@@ -1,18 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { CatalogView } from "@/components/CatalogView";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { SpotlightGrid } from "@/components/motion/SpotlightGrid";
-
-/**
- * Client-side browser for engine-driven section lists: full-text search over
- * title/EN title/excerpt/tags plus category chips. Replaces the previous
- * render-everything static grid — long sections (e.g. medicine, chemistry)
- * were unscannable without any filtering.
- *
- * Cross-domain badge data is precomputed on the server (the backlink index is
- * server-only) and passed in as plain props.
- */
+import { SearchQueryInput } from "@/components/search/SearchQueryInput";
+import { isPlainSearchLinkClick } from "@/components/search/link-click";
+import { truncateSearchQuery } from "@/lib/search/query";
+import "./section-browser.css";
 
 export type SectionListEntry = {
   slug: string;
@@ -30,8 +24,6 @@ export type SectionListBadge = {
   names: string;
 };
 
-const MAX_DOTS = 5;
-
 export function DomainSectionListBrowser({
   domain,
   section,
@@ -46,200 +38,245 @@ export function DomainSectionListBrowser({
   badges: Record<string, SectionListBadge>;
 }) {
   const [query, setQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [category, setCategory] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  const pending = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const categories = useMemo(
+    () => Array.from(new Set(entries.map((entry) => entry.category))),
+    [entries]
+  );
+  const index = useMemo(
+    () =>
+      entries.map((entry) => ({
+        entry,
+        text: [entry.title, entry.titleEn, entry.excerpt, entry.category, ...entry.tags]
+          .filter(Boolean)
+          .join("\n")
+          .toLowerCase(),
+      })),
+    [entries]
+  );
 
-  const categories = useMemo(() => {
-    const seen: string[] = [];
-    for (const entry of entries) {
-      if (!seen.includes(entry.category)) seen.push(entry.category);
+  // Static HTML contains the complete catalogue. Restore the reader's location
+  // on hydration and when returning from an article through browser history.
+  useEffect(() => {
+    function restore() {
+      clearTimeout(pending.current);
+      const params = new URLSearchParams(window.location.search);
+      const restoredQuery = truncateSearchQuery(params.get("q") ?? "");
+      const restoredCategory = params.get("category") ?? "";
+      setQuery(restoredQuery);
+      setCategory(categories.includes(restoredCategory) ? restoredCategory : "");
+      if (input.current) input.current.value = restoredQuery;
     }
-    return seen;
-  }, [entries]);
+    restore();
+    window.addEventListener("popstate", restore);
+    return () => {
+      clearTimeout(pending.current);
+      window.removeEventListener("popstate", restore);
+    };
+  }, [domain, section, categories]);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return entries.filter((entry) => {
-      if (activeCategory && entry.category !== activeCategory) return false;
-      if (!q) return true;
-      const haystack = [entry.title, entry.titleEn ?? "", entry.excerpt, ...entry.tags]
-        .join("\n")
-        .toLowerCase();
-      return haystack.includes(q);
-    });
-  }, [entries, query, activeCategory]);
+  function writeFilters(nextQuery: string, nextCategory: string) {
+    clearTimeout(pending.current);
+    const url = new URL(window.location.href);
+    if (nextQuery.trim()) url.searchParams.set("q", nextQuery.trim());
+    else url.searchParams.delete("q");
+    if (nextCategory) url.searchParams.set("category", nextCategory);
+    else url.searchParams.delete("category");
+    if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+  }
 
-  const grouped = useMemo(() => {
-    const map = new Map<string, SectionListEntry[]>();
-    for (const entry of filtered) {
-      const list = map.get(entry.category) ?? [];
-      list.push(entry);
-      map.set(entry.category, list);
+  function updateQuery(value: string) {
+    setQuery(value);
+    clearTimeout(pending.current);
+    pending.current = setTimeout(() => writeFilters(value, category), 250);
+  }
+
+  function chooseCategory(value: string) {
+    setCategory(value);
+    writeFilters(query, value);
+  }
+
+  function reset() {
+    setQuery("");
+    setCategory("");
+    writeFilters("", "");
+    if (input.current) {
+      input.current.value = "";
+      input.current.focus();
     }
-    return Array.from(map.entries());
-  }, [filtered]);
+  }
 
-  const filtering = query.trim() !== "" || activeCategory !== null;
+  const matches = useMemo(() => {
+    const text = query.trim().toLowerCase();
+    const groups = new Map<string, SectionListEntry[]>();
+    for (const item of index) {
+      if (text && !item.text.includes(text)) continue;
+      const group = groups.get(item.entry.category);
+      if (group) group.push(item.entry);
+      else groups.set(item.entry.category, [item.entry]);
+    }
+    return groups;
+  }, [index, query]);
+  const grouped = [...matches].filter(([key]) => !category || key === category);
+  const visible = grouped.reduce((sum, [, items]) => sum + items.length, 0);
+  const filtering = Boolean(query.trim() || category);
+  const showChips = categories.length <= 7;
 
   return (
-    <div>
-      <div className="mb-10 flex flex-col gap-4">
-        <div className="relative max-w-md">
-          <input
+    <div className="section-browser" style={{ "--section-accent": accent } as CSSProperties}>
+      <div className="section-browser__tools">
+        <div className="section-browser__search">
+          <label htmlFor="section-search">搜索本板块文章</label>
+          <SearchQueryInput
+            ref={input}
+            id="section-search"
             type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜索本板块：标题、摘要、标签…"
-            aria-label="搜索本板块文章"
-            className={`border-border-subtle bg-bg-panel text-fg-primary placeholder:text-fg-disabled focus:border-accent-gold/60 w-full border py-2.5 pl-4 font-mono text-[12px] tracking-wide transition-colors outline-none ${filtering ? "pr-20" : "pr-4"}`}
+            placeholder="输入标题、关键词或标签"
+            onQueryChange={updateQuery}
+            onBlur={() => writeFilters(query, category)}
           />
-          {filtering && (
-            <span
-              aria-hidden="true"
-              className="text-fg-muted pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-mono text-[10px] tracking-[0.18em]"
-            >
-              {filtered.length}/{entries.length}
-            </span>
-          )}
-          <span role="status" className="sr-only">
-            {filtering ? `显示 ${filtered.length} 篇，共 ${entries.length} 篇` : ""}
-          </span>
         </div>
         {categories.length > 1 && (
-          <div className="flex flex-wrap gap-2" role="group" aria-label="按分类筛选">
-            <button
-              type="button"
-              onClick={() => setActiveCategory(null)}
-              aria-pressed={activeCategory === null}
-              className={`rounded-full border px-3 py-1 font-mono text-[10px] tracking-[0.14em] transition-colors ${
-                activeCategory === null
-                  ? "border-accent-gold/50 text-accent-gold"
-                  : "border-border-faint text-fg-muted hover:text-fg-primary"
-              }`}
-            >
-              全部
-            </button>
-            {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setActiveCategory(activeCategory === category ? null : category)}
-                aria-pressed={activeCategory === category}
-                className={`rounded-full border px-3 py-1 font-mono text-[10px] tracking-[0.14em] transition-colors ${
-                  activeCategory === category
-                    ? "border-accent-gold/50 text-accent-gold"
-                    : "border-border-faint text-fg-muted hover:text-fg-primary"
-                }`}
-              >
-                {category}
-              </button>
-            ))}
+          <div className="section-browser__categories" data-chips={showChips || undefined}>
+            <label className="section-browser__select">
+              按分类筛选
+              <select value={category} onChange={(event) => chooseCategory(event.target.value)}>
+                <option value="">全部分类</option>
+                {categories.map((name) => (
+                  <option key={name} value={name}>
+                    {name}（{matches.get(name)?.length ?? 0}）
+                  </option>
+                ))}
+              </select>
+            </label>
+            {showChips && (
+              <div role="group" aria-label="按分类筛选" className="section-browser__chips">
+                {["", ...categories].map((name) => (
+                  <button
+                    key={name}
+                    type="button"
+                    aria-pressed={category === name}
+                    onClick={() => chooseCategory(category === name ? "" : name)}
+                  >
+                    {name || "全部"}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>
 
-      {grouped.map(([category, list]) => (
-        <section key={category} className="mb-12">
-          {categories.length > 1 && (
-            <div className="mb-5 flex items-center gap-3">
-              <h2
-                className="font-mono text-[10px] tracking-[0.32em] uppercase"
-                style={{ color: `color-mix(in oklab, ${accent} 42%, var(--color-fg-primary))` }}
-              >
-                {category}
-              </h2>
-              <span className="text-fg-disabled font-mono text-[10px] tracking-[0.22em]">
-                {list.length} 篇
+      <div className="section-browser__bar">
+        <p role="status" aria-atomic="true">
+          {filtering ? (
+            <>
+              <span aria-hidden="true">
+                {visible}/{entries.length}
               </span>
-              <span className="bg-border-faint h-px flex-1" />
+              <span className="sr-only">
+                显示 {visible} 篇，共 {entries.length} 篇
+              </span>
+            </>
+          ) : (
+            `共 ${entries.length} 篇`
+          )}
+        </p>
+        {filtering && visible > 0 && (
+          <button type="button" onClick={reset}>
+            清除筛选
+          </button>
+        )}
+        {entries.length > 1 && (
+          <CatalogView
+            id="section"
+            label="文章显示方式"
+            full="摘要"
+            compact="目录"
+            className="section-browser__view"
+          />
+        )}
+      </div>
+      {grouped.map(([name, items]) => (
+        <section key={name} className="section-browser__group">
+          {categories.length > 1 && (
+            <div className="section-browser__heading">
+              <h2>{name}</h2>
+              <span>{items.length} 篇</span>
             </div>
           )}
-          <SpotlightGrid className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {list.map((entry, i) => {
-              const badge = badges[entry.slug] ?? null;
+          <ul className="section-browser__entries">
+            {items.map((entry) => {
+              const badge = badges[entry.slug];
               return (
-                <Link
-                  key={entry.slug}
-                  href={`/${domain}/${section}/${entry.slug}`}
-                  data-spotlight
-                  className="group list-enter border-border-faint bg-bg-panel hover:border-fg-disabled/30 relative flex flex-col gap-2 overflow-hidden border p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
-                  style={{ "--spot": accent, "--i": Math.min(i, 11) } as React.CSSProperties}
-                >
-                  <div
-                    className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-15"
-                    style={{ backgroundColor: accent }}
-                  />
-                  <div className="relative flex items-center gap-2">
-                    <div
-                      className="h-5 w-0.5 rounded-full opacity-60"
-                      style={{ backgroundColor: accent }}
-                    />
-                    {entry.info0 && (
-                      <span
-                        className="font-mono text-[9px] tracking-[0.22em] uppercase"
-                        style={{
-                          color: `color-mix(in oklab, ${accent} 42%, var(--color-fg-primary))`,
-                        }}
-                      >
-                        {entry.info0}
-                      </span>
+                <li key={entry.slug}>
+                  <Link
+                    href={`/${domain}/${section}/${entry.slug}`}
+                    prefetch={false}
+                    className="section-browser__card"
+                    aria-labelledby={`entry-${entry.slug}`}
+                    onClick={(event) => {
+                      if (isPlainSearchLinkClick(event)) writeFilters(query, category);
+                    }}
+                  >
+                    {entry.info0 && <span className="section-browser__info">{entry.info0}</span>}
+                    <h3 id={`entry-${entry.slug}`}>{entry.title}</h3>
+                    {entry.titleEn && (
+                      <p lang="en" className="section-browser__en">
+                        {entry.titleEn}
+                      </p>
                     )}
-                  </div>
-                  <h3 className="font-display text-fg-primary group-hover:text-accent-gold relative text-lg leading-snug font-semibold transition-colors">
-                    {entry.title}
-                  </h3>
-                  {entry.titleEn && (
-                    <p className="text-fg-muted font-display -mt-1 text-sm tracking-wide italic opacity-60">
-                      {entry.titleEn}
-                    </p>
-                  )}
-                  <p className="text-fg-secondary relative flex-1 text-sm leading-relaxed">
-                    {entry.excerpt}
-                  </p>
-                  {entry.tags.length > 0 && (
-                    <p className="text-fg-disabled relative font-mono text-[10px] tracking-wider">
-                      {entry.tags.slice(0, 3).join(" · ")}
-                    </p>
-                  )}
-                  {badge && (
-                    <p className="text-fg-disabled relative flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em]">
-                      <span aria-hidden className="flex items-center gap-1">
-                        {badge.colors.slice(0, MAX_DOTS).map((color, i) => (
-                          <span
-                            key={i}
-                            className="inline-block h-1.5 w-1.5 rounded-full"
-                            style={{ backgroundColor: color }}
-                          />
-                        ))}
-                      </span>
-                      被 {badge.count} 个领域引用
-                      <span className="sr-only">（{badge.names}）</span>
-                    </p>
-                  )}
-                </Link>
+                    <p className="section-browser__excerpt">{entry.excerpt}</p>
+                    {entry.tags.length > 0 && (
+                      <p className="section-browser__tags">{entry.tags.slice(0, 3).join(" · ")}</p>
+                    )}
+                    {badge && (
+                      <p className="section-browser__badge">
+                        <span aria-hidden="true">
+                          {badge.colors.slice(0, 5).map((color, i) => (
+                            <i key={i} style={{ backgroundColor: color }} />
+                          ))}
+                        </span>
+                        被 {badge.count} 个领域引用
+                        <span className="sr-only">（{badge.names}）</span>
+                      </p>
+                    )}
+                  </Link>
+                </li>
               );
             })}
-          </SpotlightGrid>
+          </ul>
         </section>
       ))}
-
-      {filtered.length === 0 && (
-        <div className="border-border-faint bg-bg-panel border p-12 text-center">
-          <p className="text-fg-muted font-mono text-[11px] tracking-[0.22em] uppercase">
-            没有匹配的条目
-          </p>
-          <p className="text-fg-secondary mt-2 text-sm">
-            换个关键词，或
-            <button
-              type="button"
-              onClick={() => {
-                setQuery("");
-                setActiveCategory(null);
-              }}
-              className="text-accent-gold ml-1 underline underline-offset-4 transition-opacity hover:opacity-80"
-            >
+      {visible === 0 && (
+        <div className="section-browser__empty">
+          <h2>没有匹配的条目</h2>
+          {category && matches.size > 0 ? (
+            <p>
+              其他分类中仍有匹配。
+              <button
+                type="button"
+                onClick={() => {
+                  chooseCategory("");
+                  input.current?.focus();
+                }}
+              >
+                查看所有分类的结果
+              </button>
+            </p>
+          ) : (
+            <p>试试更短的关键词，或查看其他学科的内容。</p>
+          )}
+          <div>
+            <button type="button" onClick={reset}>
               清除筛选
             </button>
-          </p>
+            {query.trim() && (
+              <Link href={`/search?${new URLSearchParams({ q: query.trim() })}`}>在全站搜索</Link>
+            )}
+          </div>
         </div>
       )}
     </div>

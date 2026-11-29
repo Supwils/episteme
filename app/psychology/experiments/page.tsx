@@ -13,7 +13,17 @@ export const metadata: Metadata = {
 };
 
 export default function ExperimentsPage() {
-  const experiments = getAllExperiments();
+  const experiments = getAllExperiments().map(
+    ({ slug, title, title_en, field, year, researcher, tags }) => ({
+      slug,
+      title,
+      title_en,
+      field,
+      year,
+      researcher,
+      tags: tags.slice(0, 3),
+    })
+  );
 
   return (
     <div className="w-full px-6 py-16 sm:px-10 lg:px-16">
@@ -28,6 +38,14 @@ export default function ExperimentsPage() {
           {experiments.length}{" "}
           项改变心理学进程的里程碑实验，从巴甫洛夫的条件反射到米尔格拉姆的服从研究。
         </p>
+        {experiments.length > 0 && (
+          <a
+            href="#experiment-catalog"
+            className="text-brass-ink mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+          >
+            跳至实验目录
+          </a>
+        )}
       </header>
 
       <div className="mb-12">
@@ -43,7 +61,14 @@ export default function ExperimentsPage() {
       </div>
 
       {experiments.length > 0 ? (
-        <ExperimentsGrid experiments={experiments} />
+        <section
+          id="experiment-catalog"
+          aria-label="实验目录"
+          tabIndex={-1}
+          className="scroll-mt-24"
+        >
+          <ExperimentsGrid experiments={experiments} />
+        </section>
       ) : (
         <div className="border-border-faint bg-bg-panel mt-12 border p-12 text-center">
           <p className="text-fg-muted font-mono text-[11px] tracking-[0.22em] uppercase">

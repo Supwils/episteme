@@ -8,6 +8,21 @@ import { MarkdownRenderer } from "../MarkdownRenderer";
 afterEach(cleanup);
 
 describe("MarkdownRenderer document outline", () => {
+  it("places an interactive example between the opening section and the next heading", () => {
+    const { container } = render(
+      <MarkdownRenderer
+        content={"## 第一节\n\n第一段。\n\n## 第二节"}
+        afterOpeningSection={<section aria-label="抽样实验" />}
+      />
+    );
+    const example = container.querySelector('[aria-label="抽样实验"]')!;
+    const [first, second] = container.querySelectorAll("h2");
+    expect(first!.compareDocumentPosition(example) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      example.compareDocumentPosition(second!) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  });
+
   it("drops a leading title-level `# ` block (the page shell owns the document h1)", () => {
     const { container } = render(
       <MarkdownRenderer content={"# 文章标题\n\n## 第一节\n\n正文。"} />
@@ -48,6 +63,7 @@ describe("MarkdownRenderer document outline", () => {
     expect(h3!.textContent).not.toContain("[[");
     const link = h3!.querySelector('a[href="/earth-science/processes/weathering-soil"]');
     expect(link?.textContent).toBe("风化成土");
+    expect(h3!.dataset.tocLabel).toBe("与 风化成土 的分工");
     expect(h3!.querySelector("[data-heading-anchor]")?.getAttribute("aria-label")).toBe(
       "链接到本节：与 风化成土 的分工"
     );
@@ -62,8 +78,9 @@ describe("MarkdownRenderer document outline", () => {
     expect(h2!.id).toBe("zeta-函数的特殊值");
     expect(h2!.textContent).not.toContain("$");
     expect(h2!.querySelector('[role="math"]')?.getAttribute("aria-label")).toBe("\\zeta");
+    expect(h2!.dataset.tocLabel).toBe("ζ 函数的特殊值");
     expect(h2!.querySelector("[data-heading-anchor]")?.getAttribute("aria-label")).toBe(
-      "链接到本节：\\zeta 函数的特殊值"
+      "链接到本节：ζ 函数的特殊值"
     );
   });
 
@@ -186,6 +203,18 @@ describe("MarkdownRenderer DOI links", () => {
     const { container } = render(<MarkdownRenderer content={"本文不含 DOI 编号。"} />);
     expect(container.querySelectorAll('a[href^="https://doi.org/"]')).toHaveLength(0);
     expect(container.textContent).toContain("本文不含 DOI 编号。");
+  });
+
+  it.each([
+    ["doi:", "10.1145/945445.945450", "（单主节点的块定位，与对等查找对照）"],
+    ["DOI: ", "10.1103/PhysRev.43.279", "。群论表与对称适配的线性组合在次年二月才写全。"],
+    ["DOI: ", "10.1016/0005-1098(83)90046-8", "；用于技能保持与异常接管。"],
+  ])("keeps prose outside %s%s", (prefix, identifier, prose) => {
+    const { container } = render(<MarkdownRenderer content={prefix + identifier + prose} />);
+    const link = container.querySelector('a[href^="https://doi.org/"]');
+    expect(link?.getAttribute("href")).toBe(`https://doi.org/${identifier}`);
+    expect(link?.textContent).toBe(prefix + identifier);
+    expect(container.textContent).toBe(prefix + identifier + prose);
   });
 });
 
@@ -319,6 +348,17 @@ describe("MarkdownRenderer heading anchors", () => {
     expect(h3Anchor).not.toBeNull();
     expect(h2Anchor!.textContent).toBe("#");
     expect(h2Anchor!.getAttribute("aria-label")).toContain("第一节");
+  });
+
+  it("shares the readable heading name without changing the permalink or code", () => {
+    const { container, getByRole } = render(
+      <MarkdownRenderer content={"## `unsafe`：证明责任的转移，而不是检查的关闭"} />
+    );
+    const heading = container.querySelector("h2")!;
+    expect(heading.dataset.tocLabel).toBe("unsafe：证明责任的转移，而不是检查的关闭");
+    expect(heading.querySelector("code")?.textContent).toBe("unsafe");
+    const anchor = getByRole("link", { name: `链接到本节：${heading.dataset.tocLabel}` });
+    expect(anchor.getAttribute("href")).toBe("#unsafe-证明责任的转移-而不是检查的关闭");
   });
 
   it("points the anchor at the explicit {#anchor} id when present", () => {
@@ -556,6 +596,52 @@ describe("MarkdownRenderer corpus regressions", () => {
     expect(rows[3]![1]).toBe("$100");
   });
 
+  it("keeps closed wiki links in their cells and leaves malformed pipes as separators", () => {
+    const { container } = render(
+      <MarkdownRenderer
+        domain="mathematics"
+        content={[
+          "| 概念 | 公式 |",
+          "| --- | --- |",
+          "| [[euler-polyhedron-formula|Euler 公式]] | $V - E + F = 2$（平面图） |",
+          "| [[unknown-wiki-table-fixture|尚无条目]] | 仍是第二格 |",
+          "| [[未闭合 | 仍是第二格 |",
+        ].join("\n")}
+      />
+    );
+    const [resolved, unresolved, malformed] = [...container.querySelectorAll("tbody tr")].map(
+      (row) => [...row.querySelectorAll("td")]
+    );
+    expect(resolved).toHaveLength(2);
+    expect(resolved![0]!.querySelector("a")?.getAttribute("href")).toBe(
+      "/mathematics/theorems/euler-polyhedron-formula"
+    );
+    expect(resolved![0]!.textContent).toBe("Euler 公式");
+    expect(unresolved?.map((cell) => cell.textContent)).toEqual(["尚无条目", "仍是第二格"]);
+    expect(unresolved![0]!.querySelector("a")).toBeNull();
+    expect(malformed?.map((cell) => cell.textContent)).toEqual(["[[未闭合", "仍是第二格"]);
+  });
+
+  it("distinguishes scrollable tables by a short selection of their column titles", () => {
+    const longTitle = "连接".repeat(13);
+    const content = [
+      "| 维度 | 多进程 worker（nginx） | 单进程多线程（线程池／work-stealing） |\n| --- | --- | --- |\n| 示例 | 甲 | 乙 |",
+      "| 机制 | 平台 / 年份 | 每次调用的代价 | 描述符上限 | 状态保存在哪 |\n| --- | --- | --- | --- | --- |\n| 示例 | 甲 | 乙 | 丙 | 丁 |",
+      `| | **${longTitle}** |\n| --- | --- |\n| 指标 | 数值 |`,
+      "| | |\n| --- | --- |",
+    ].join("\n\n");
+    const { getAllByRole } = render(<MarkdownRenderer content={content} />);
+    expect(getAllByRole("region").map((region) => region.getAttribute("aria-label"))).toEqual([
+      "可横向滚动的数据表，维度、多进程 worker（nginx）",
+      "可横向滚动的数据表，机制、平台 / 年份",
+      `可横向滚动的数据表，${"连接".repeat(12)}…`,
+      "可横向滚动的数据表",
+    ]);
+    expect(getAllByRole("columnheader").some((header) => header.textContent === longTitle)).toBe(
+      true
+    );
+  });
+
   it("gives math headings a plain TOC label", () => {
     const { container } = render(
       <MarkdownRenderer
@@ -609,5 +695,20 @@ describe("MarkdownRenderer corpus regressions", () => {
     expect(container.querySelector(".md-p")?.textContent).toBe(
       "DOI: 10.1016/S0140-6736(25)01375-3。"
     );
+  });
+
+  it("links angle-delimited citation destinations without relaxing protocol checks", () => {
+    const { container } = render(
+      <MarkdownRenderer
+        content={
+          "[DOI](<https://doi.org/10.1016/S0370-1573(02)00219-3>)；" +
+          "[转载](<ftp://example.org/source>)；[预览](<//example.org/preview>)。"
+        }
+      />
+    );
+    const links = container.querySelectorAll("a");
+    expect(links).toHaveLength(1);
+    expect(links[0]!.getAttribute("href")).toBe("https://doi.org/10.1016/S0370-1573(02)00219-3");
+    expect(container.textContent).toBe("DOI；转载；预览。");
   });
 });

@@ -226,11 +226,50 @@
   --color-border-subtle: rgba(255, 255, 255, 0.14);
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 30;
   overflow-y: auto;
   overflow-x: clip;
   background-color: #000000;
   color: var(--color-fg-primary, #f5f6fa);
+}
+
+/* The fixed article scrolls inside .physics-root, outside the document's bottom padding. */
+@media screen {
+  :where(body:has(.reading-path-bar--active, #narration-player))
+    .physics-root[data-reading-scroll-container]:has(.article-reading-surface) {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  :where(body:has(.reading-path-bar--active):has(#narration-player))
+    .physics-root[data-reading-scroll-container]:has(.article-reading-surface) {
+    padding-bottom: calc(11rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  :where(body:has(#narration-transcript))
+    .physics-root[data-reading-scroll-container]:has(.article-reading-surface) {
+    padding-bottom: calc(18rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media print {
+  .physics-root:has(.article-reading-surface) {
+    position: static;
+    overflow: visible;
+    color-scheme: light;
+    background-color: var(--color-bg-base);
+    --color-bg-deep: inherit;
+    --color-bg-base: inherit;
+    --color-bg-near: inherit;
+    --color-bg-panel: inherit;
+    --color-bg-elevated: inherit;
+    --color-bg-overlay: inherit;
+    --color-fg-primary: inherit;
+    --color-fg-secondary: inherit;
+    --color-fg-muted: inherit;
+    --color-fg-disabled: inherit;
+    --color-border-faint: inherit;
+    --color-border-subtle: inherit;
+  }
 }
 
 @layer base {

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { spaceGrotesk, plexMono } from "@/lib/fonts";
 import { PageTransition } from "@/components/PageTransition";
+import { withCanonicalPath } from "@/lib/article-canonical";
 import "../domain-shared.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withCanonicalPath("/read", {
   title: "阅读路线 — Episteme · 格致",
   description: "像读一本书那样探索知识：沿一条精心编排的路线，把一个主题从头读到尾。",
   openGraph: {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
     description: "像读一本书那样，沿一条精心编排的路线读完一个主题。",
     type: "website",
   },
-};
+});
 
 export default function ReadLayout({ children }: { children: React.ReactNode }) {
   const fontVars = `${spaceGrotesk.variable} ${plexMono.variable}`;

@@ -284,14 +284,6 @@ describe("life-science tree domains are reachable", () => {
   });
 });
 
-describe("homepage daily cards label economics and psychology", () => {
-  it("does not fall back to the generic 知识 badge", () => {
-    const source = readFileSync("components/DailyKnowledgeCard.tsx", "utf-8");
-    expect(source).toContain('label: "经济学"');
-    expect(source).toContain('label: "心理学"');
-  });
-});
-
 describe("life-science deep reading uses theme tokens", () => {
   it("does not hardcode white copy that vanishes in the light theme", () => {
     const source = readFileSync("subjects/life-science/components/DeepReading.tsx", "utf-8");

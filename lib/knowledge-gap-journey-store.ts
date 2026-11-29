@@ -12,6 +12,7 @@ import {
   type KnowledgeGapJourney,
 } from "./knowledge-gap-journey";
 import {
+  compareKnowledgeGapJourneyRecency,
   isKnowledgeGapJourney,
   MAX_KNOWLEDGE_GAP_JOURNEYS,
   mergeKnowledgeGapJourneyArchive,
@@ -26,7 +27,10 @@ interface KnowledgeGapJourneyStore {
 }
 
 const EMPTY_STORE: KnowledgeGapJourneyStore = { version: 1, journeys: {} };
+type StoreChange = (current: KnowledgeGapJourneyStore) => KnowledgeGapJourneyStore;
+
 const listeners = new Set<() => void>();
+const pendingChanges: StoreChange[] = [];
 let storageListenerAttached = false;
 
 function normalizeStore(value: unknown): KnowledgeGapJourneyStore {
@@ -40,34 +44,52 @@ function normalizeStore(value: unknown): KnowledgeGapJourneyStore {
   };
 }
 
-function readStore(): KnowledgeGapJourneyStore {
+function readStore(): KnowledgeGapJourneyStore | null {
+  let raw: string | null;
   try {
-    const raw = window.localStorage.getItem(KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY);
+    raw = window.localStorage.getItem(KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+  try {
     return raw ? normalizeStore(JSON.parse(raw)) : EMPTY_STORE;
   } catch {
     return EMPTY_STORE;
   }
 }
 
-let storeSnapshot = typeof window === "undefined" ? EMPTY_STORE : readStore();
+let storeSnapshot = typeof window === "undefined" ? EMPTY_STORE : (readStore() ?? EMPTY_STORE);
 
 function notify(): void {
   for (const listener of listeners) listener();
 }
 
-function persist(next: KnowledgeGapJourneyStore): void {
+function latestStore(stored: KnowledgeGapJourneyStore | null): KnowledgeGapJourneyStore {
+  return stored
+    ? pendingChanges.reduce((current, change) => change(current), stored)
+    : storeSnapshot;
+}
+
+function updateStore(change: StoreChange): void {
+  const stored = readStore();
+  const current = latestStore(stored);
+  const next = change(current);
   storeSnapshot = next;
-  try {
-    window.localStorage.setItem(KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY, JSON.stringify(next));
-  } catch {
-    // The current page keeps a usable in-memory journey when storage is unavailable.
+  if (next !== current) pendingChanges.push(change);
+  if (stored && pendingChanges.length > 0) {
+    try {
+      window.localStorage.setItem(KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY, JSON.stringify(next));
+      pendingChanges.length = 0;
+    } catch {
+      // Replay the original edits on the next readable snapshot instead of overwriting it.
+    }
   }
   notify();
 }
 
 function handleStorage(event: StorageEvent): void {
-  if (event.key !== KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY) return;
-  storeSnapshot = readStore();
+  if (event.key !== null && event.key !== KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY) return;
+  storeSnapshot = latestStore(readStore());
   notify();
 }
 
@@ -80,14 +102,36 @@ function subscribe(listener: () => void): () => void {
   return () => listeners.delete(listener);
 }
 
-function saveJourney(journey: KnowledgeGapJourney): void {
-  const journeys = { ...storeSnapshot.journeys, [journey.target.id]: journey };
+function withJourney(
+  store: KnowledgeGapJourneyStore,
+  journey: KnowledgeGapJourney
+): KnowledgeGapJourneyStore {
+  const journeys = { ...store.journeys, [journey.target.id]: journey };
   const retained = Object.values(journeys)
-    .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
+    .sort(compareKnowledgeGapJourneyRecency)
     .slice(0, MAX_KNOWLEDGE_GAP_JOURNEYS);
-  persist({
+  return {
     version: 1,
     journeys: Object.fromEntries(retained.map((item) => [item.target.id, item])),
+  };
+}
+
+function updateJourney(
+  journey: KnowledgeGapJourney,
+  change: (latest: KnowledgeGapJourney, now: string) => KnowledgeGapJourney
+): void {
+  const id = journey.target.id;
+  const now = new Date().toISOString();
+  updateStore((store) => {
+    const latest = Object.hasOwn(store.journeys, id) ? store.journeys[id] : undefined;
+    if (
+      !latest ||
+      latest.capturedAt !== journey.capturedAt ||
+      latest.relationFingerprint !== journey.relationFingerprint
+    )
+      return store;
+    const next = change(latest, now);
+    return next === latest ? store : withJourney(store, next);
   });
 }
 
@@ -107,30 +151,32 @@ export function useKnowledgeGapJourneys(): readonly KnowledgeGapJourney[] {
     () => EMPTY_STORE
   );
   return useMemo(
-    () =>
-      Object.values(snapshot.journeys).sort((left, right) =>
-        right.updatedAt.localeCompare(left.updatedAt)
-      ),
+    () => Object.values(snapshot.journeys).sort(compareKnowledgeGapJourneyRecency),
     [snapshot]
   );
 }
 
 export function saveKnowledgeGapJourney(plan: KnowledgeGapPlan): void {
-  saveJourney(createKnowledgeGapJourney(plan));
+  const journey = createKnowledgeGapJourney(plan);
+  updateStore((store) =>
+    Object.hasOwn(store.journeys, journey.target.id) ? store : withJourney(store, journey)
+  );
 }
 
 export function migrateSavedKnowledgeGapJourney(
   journey: KnowledgeGapJourney,
   plan: KnowledgeGapPlan
 ): void {
-  saveJourney(migrateKnowledgeGapJourney(journey, plan));
+  updateJourney(journey, (latest, now) => migrateKnowledgeGapJourney(latest, plan, now));
 }
 
 export function keepSavedKnowledgeGapJourney(
   journey: KnowledgeGapJourney,
   currentFingerprint: string
 ): void {
-  saveJourney(keepPreviousKnowledgeGapJourney(journey, currentFingerprint));
+  updateJourney(journey, (latest, now) =>
+    keepPreviousKnowledgeGapJourney(latest, currentFingerprint, now)
+  );
 }
 
 export function updateSavedKnowledgeGapJourneyBudget(
@@ -138,7 +184,9 @@ export function updateSavedKnowledgeGapJourneyBudget(
   plan: KnowledgeGapPlan
 ): void {
   if (journey.relationFingerprint !== plan.version.fingerprint) return;
-  saveJourney(updateKnowledgeGapJourneyBudget(journey, plan.totalMinutes));
+  updateJourney(journey, (latest, now) =>
+    updateKnowledgeGapJourneyBudget(latest, plan.totalMinutes, now)
+  );
 }
 
 export function setKnowledgeGapCheckpoint(
@@ -147,7 +195,9 @@ export function setKnowledgeGapCheckpoint(
   key: KnowledgeGapCheckpointKey,
   checked: boolean
 ): void {
-  saveJourney(updateKnowledgeGapCheckpoint(journey, stepId, { [key]: checked }));
+  updateJourney(journey, (latest, now) =>
+    updateKnowledgeGapCheckpoint(latest, stepId, { [key]: checked }, now)
+  );
 }
 
 export function setKnowledgeGapCheckpointNote(
@@ -155,29 +205,37 @@ export function setKnowledgeGapCheckpointNote(
   stepId: string,
   note: string
 ): void {
-  saveJourney(updateKnowledgeGapCheckpoint(journey, stepId, { note: note.slice(0, 500) }));
+  updateJourney(journey, (latest, now) =>
+    updateKnowledgeGapCheckpoint(latest, stepId, { note: note.slice(0, 500) }, now)
+  );
 }
 
 export function removeKnowledgeGapJourney(targetId: string): void {
-  const { [targetId]: _removed, ...remaining } = storeSnapshot.journeys;
-  persist({ version: 1, journeys: remaining });
+  updateStore((store) => {
+    if (!Object.hasOwn(store.journeys, targetId)) return store;
+    const { [targetId]: _removed, ...remaining } = store.journeys;
+    return { version: 1, journeys: remaining };
+  });
 }
 
 export function resetKnowledgeGapJourneys(): void {
-  persist(EMPTY_STORE);
+  pendingChanges.length = 0;
+  updateStore(() => ({ ...EMPTY_STORE }));
 }
 
 export function importKnowledgeGapJourneyArchive(
   archive: Pick<KnowledgeGapJourneyArchive, "journeys">,
   resolution: KnowledgeGapJourneyConflictResolution
 ): void {
-  const merged = mergeKnowledgeGapJourneyArchive(
-    Object.values(storeSnapshot.journeys),
-    archive.journeys,
-    resolution
-  );
-  persist({
-    version: 1,
-    journeys: Object.fromEntries(merged.map((journey) => [journey.target.id, journey])),
+  updateStore((store) => {
+    const merged = mergeKnowledgeGapJourneyArchive(
+      Object.values(store.journeys),
+      archive.journeys,
+      resolution
+    );
+    return {
+      version: 1,
+      journeys: Object.fromEntries(merged.map((journey) => [journey.target.id, journey])),
+    };
   });
 }

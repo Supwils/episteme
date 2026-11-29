@@ -10,13 +10,24 @@ import { AdaptivePathLab } from "../AdaptivePathLab";
 afterEach(cleanup);
 
 describe("education labs", () => {
-  it("switches spacing from massed to spaced", () => {
+  it("reports current spacing measures as the focused control switches schedules", () => {
     render(<SpacingLab />);
-    fireEvent.click(screen.getByRole("button", { name: "间隔练习" }));
-    expect(screen.getByRole("button", { name: "间隔练习" }).getAttribute("aria-pressed")).toBe(
-      "true"
+    const summary = screen.getByRole("status");
+    expect(summary.textContent).toBe("即时表现约 92，延迟保持约 38。");
+
+    const spaced = screen.getByRole("button", { name: "间隔练习" });
+    spaced.focus();
+    fireEvent.click(spaced);
+    expect(document.activeElement).toBe(spaced);
+    expect(spaced.getAttribute("aria-pressed")).toBe("true");
+    expect(summary.textContent).toBe("即时表现约 61，延迟保持约 74。");
+    expect(screen.getByRole("img").getAttribute("aria-label")).toBe(
+      `当前为间隔练习。${summary.textContent}`
     );
     expect(screen.getByText(/不是背词器/)).toBeDefined();
+
+    fireEvent.click(screen.getByRole("button", { name: "集中练习" }));
+    expect(summary.textContent).toBe("即时表现约 92，延迟保持约 38。");
   });
 
   it("selects a wait-time classroom turn", () => {

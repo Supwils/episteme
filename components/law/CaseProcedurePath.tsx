@@ -119,6 +119,7 @@ export function CaseProcedurePath() {
   const step = steps[selected] ?? steps[0];
 
   const switchTrack = (id: TrackId) => {
+    if (id === track) return;
     setTrack(id);
     setSelected(0);
   };
@@ -132,14 +133,14 @@ export function CaseProcedurePath() {
         >
           案件程序路径 · 交互
         </span>
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="案件类型">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="案件类型">
           {(Object.keys(TRACKS) as TrackId[]).map((id) => {
             const active = id === track;
             return (
               <button
                 key={id}
-                role="tab"
-                aria-selected={active}
+                type="button"
+                aria-pressed={active}
                 onClick={() => switchTrack(id)}
                 className="rounded-full border px-3 py-1 font-mono text-[11px] tracking-[0.08em] transition-colors"
                 style={{

@@ -4,6 +4,7 @@ import { readParsedFile } from "./content-article";
 import { getDomainContentDir, existingContentFile } from "./content-paths";
 import { contentTreeStamp } from "./content-freshness";
 import {
+  articleDateOnly,
   authorSummary,
   decodeSlug,
   extractExcerpt,
@@ -18,6 +19,8 @@ export interface KBArticle {
   tags: string[];
   excerpt: string;
   summary?: string;
+  /** An explicit editorial date from published frontmatter. */
+  updated?: string;
 }
 
 export interface KBArticleFull extends KBArticle {
@@ -75,6 +78,7 @@ export function createKnowledgeBase(domain: string): KnowledgeBase {
     const parsed = readParsedFile(path.join(root, rel), "safe");
     if (!parsed) return null;
     const { data, content } = parsed;
+    const updated = data.status === "published" ? articleDateOnly(data.updated) : undefined;
     return {
       slug: slugOf(rel),
       title: titleOf(rel, data, content),
@@ -84,6 +88,7 @@ export function createKnowledgeBase(domain: string): KnowledgeBase {
         : [],
       excerpt: authorSummary(data) ?? extractExcerpt(content, 150),
       summary: authorSummary(data),
+      ...(updated ? { updated } : {}),
     };
   };
 
@@ -126,6 +131,7 @@ export function createKnowledgeBase(domain: string): KnowledgeBase {
         : [],
       excerpt: authorSummary(data) ?? extractExcerpt(content, 150),
       summary: authorSummary(data),
+      ...(match.updated ? { updated: match.updated } : {}),
       content: stripLeadingHeading(content),
     };
   };

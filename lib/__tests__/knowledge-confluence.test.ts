@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   buildKnowledgeConfluenceCatalog,
   buildKnowledgeConfluenceSummaryCatalog,
 } from "@/lib/knowledge-confluence-catalog";
+import { requestKnowledgeConfluence } from "@/lib/knowledge-confluence-client";
 import {
   buildKnowledgeConfluenceGraphHref,
   buildKnowledgeConfluencePlan,
@@ -20,6 +21,46 @@ import {
 
 const catalog = buildKnowledgeConfluenceCatalog(buildLearningPlanCatalog());
 const summaryCatalog = buildKnowledgeConfluenceSummaryCatalog();
+
+it("retries a malformed confluence payload and caches only the recovered result", async () => {
+  const [confluence] = catalog.confluences;
+  const [firstStrand, ...otherStrands] = confluence!.strands;
+  const malformed = [
+    { ...confluence, strands: [null, ...otherStrands] },
+    { ...confluence, strands: [{ ...firstStrand, steps: [null] }, ...otherStrands] },
+    {
+      ...confluence,
+      strands: [
+        { ...firstStrand, evidence: { ...firstStrand!.evidence, sources: [null] } },
+        ...otherStrands,
+      ],
+    },
+  ];
+  const fetcher = vi.fn().mockImplementation(async () => Response.json({ confluence }));
+  for (const broken of malformed) {
+    fetcher.mockImplementationOnce(async () => Response.json({ confluence: broken }));
+  }
+  vi.stubGlobal("fetch", fetcher);
+  try {
+    for (const _ of malformed) {
+      await expect(requestKnowledgeConfluence(confluence!.id)).rejects.toThrow(
+        "Invalid confluence response"
+      );
+    }
+    const recovered = await requestKnowledgeConfluence(confluence!.id);
+    expect(buildKnowledgeConfluencePlan(recovered, 45).checkpointCount).toBe(9);
+    expect(await requestKnowledgeConfluence(confluence!.id)).toBe(recovered);
+    expect(fetcher).toHaveBeenCalledTimes(4);
+    expect(fetcher).toHaveBeenLastCalledWith(
+      expect.any(String),
+      expect.objectContaining({
+        cache: "no-cache",
+      })
+    );
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
 
 describe("knowledge confluences", () => {
   it("curates five multi-domain L1-L4 routes into real L5 targets", () => {

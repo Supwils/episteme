@@ -1,5 +1,6 @@
 import { readServiceWorkerSource } from "./service-worker-source";
 import { describe, expect, it, vi } from "vitest";
+import { Window } from "happy-dom";
 
 type Strategy = "networkFirst" | "cacheFirst" | "staleWhileRevalidate";
 const strategies: Strategy[] = ["networkFirst", "cacheFirst", "staleWhileRevalidate"];
@@ -121,6 +122,48 @@ describe("navigation offline fallback", () => {
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(await response.text()).toContain('href="/"');
     expect(cache.match).not.toHaveBeenCalledWith("/");
+  });
+
+  it("retries the current section without intercepting modified clicks", async () => {
+    const { sw, fetch } = harness();
+    const section = new URL(
+      "https://episteme.example/mathematics/concepts/probability#连续五次正面-究竟告诉了我们什么"
+    );
+    fetch.mockRejectedValue(new Error("offline"));
+    const response = await sw.networkFirst(new Request(section), "pages");
+    const window = new Window({
+      url: section.href,
+      settings: {
+        disableJavaScriptEvaluation: true,
+        disableJavaScriptFileLoading: true,
+        disableCSSFileLoading: true,
+      },
+    });
+    try {
+      const { document, location } = window;
+      document.write(await response.text());
+      const reload = vi.spyOn(location, "reload").mockImplementation(() => {
+        expect(location.href).toBe(section.href);
+      });
+      const script = document.querySelector("main script")?.textContent ?? "";
+      new Function("document", "location", script)(document, location);
+      const retry = document.querySelector("a.retry")!;
+      expect(retry.getAttribute("href")).toBe("");
+
+      const intercepted: boolean[] = [];
+      retry.addEventListener("click", (event) => {
+        intercepted.push(event.defaultPrevented);
+        event.preventDefault();
+      });
+      for (const ctrlKey of [false, true]) {
+        retry.dispatchEvent(new window.MouseEvent("click", { cancelable: true, ctrlKey }));
+      }
+      expect(reload).toHaveBeenCalledOnce();
+      expect(intercepted).toEqual([true, false]);
+      expect(document.querySelectorAll("#offline-retry")).toHaveLength(1);
+    } finally {
+      await window.happyDOM.close();
+    }
   });
 
   it.each(["cacheFirst", "staleWhileRevalidate"] as const)(

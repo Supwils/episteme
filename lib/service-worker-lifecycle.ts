@@ -2,8 +2,12 @@ const DEV_RESET_KEY = "episteme:dev-service-worker-reset";
 
 const registerServiceWorker = `
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(() => {});
+  window.addEventListener("load", async () => {
+    try {
+      await navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" });
+    } catch {
+      // The article can still be read when service workers are restricted.
+    }
   });
 }
 `;

@@ -28,6 +28,7 @@ describe("GET /api/search", () => {
     expect(response.status).toBe(200);
     expect(body.hits.length).toBeGreaterThan(0);
     expect(body.hits.every((h) => h.url.startsWith("/"))).toBe(true);
+    expect(body).not.toHaveProperty("bodyAvailable");
   });
 
   it("returns the phrase in context, positioned for highlighting", async () => {
@@ -42,17 +43,45 @@ describe("GET /api/search", () => {
     expect(response.headers.get("cache-control")).toBe(SEARCH_CACHE_CONTROL);
   });
 
-  it("rejects a query below the minimum length instead of scanning", async () => {
-    const { response, body } = await call("熵".repeat(MIN_HAN_QUERY - 1));
+  it("keeps the complete response shape and cache policy for a query with no hits", async () => {
+    const query = "xqzvtrfakephrase";
+    const { response, body } = await call(query);
     expect(response.status).toBe(200);
-    expect(body.hits).toEqual([]);
+    expect(response.headers.get("cache-control")).toBe(SEARCH_CACHE_CONTROL);
+    expect(body).toEqual({ query, hits: [] });
   });
 
-  it("treats a missing query as empty rather than failing", async () => {
-    const response = await GET(new Request("http://localhost/api/search"));
-    expect(response.status).toBe(200);
-    expect(((await response.json()) as Body).hits).toEqual([]);
-  });
+  it.each(["熵".repeat(MIN_HAN_QUERY - 1), "AI"])(
+    "skips loading the corpus for a query below the phrase minimum: %s",
+    async (query) => {
+      const spy = vi.spyOn(corpusStore, "getPhraseCorpus");
+      try {
+        const { response, body } = await call(query);
+        expect(response.status).toBe(200);
+        expect(response.headers.get("cache-control")).toBe(SEARCH_CACHE_CONTROL);
+        expect(body).toEqual({ query, hits: [] });
+        expect(spy).not.toHaveBeenCalled();
+      } finally {
+        spy.mockRestore();
+      }
+    }
+  );
+
+  it.each(["", "?q=%20%20"])(
+    "returns a cacheable empty response without loading the corpus (%s)",
+    async (suffix) => {
+      const spy = vi.spyOn(corpusStore, "getPhraseCorpus");
+      try {
+        const response = await GET(new Request(`http://localhost/api/search${suffix}`));
+        expect(response.status).toBe(200);
+        expect(response.headers.get("cache-control")).toBe(SEARCH_CACHE_CONTROL);
+        await expect(response.json()).resolves.toEqual({ query: "", hits: [] });
+        expect(spy).not.toHaveBeenCalled();
+      } finally {
+        spy.mockRestore();
+      }
+    }
+  );
 
   it("caps the number of hits a caller can request", async () => {
     const { body } = await call("知识", "&limit=9999");
@@ -94,7 +123,7 @@ describe("GET /api/search", () => {
     expect(body.query.isWellFormed()).toBe(true);
   });
 
-  it.each(["q=熵&q=引力", "q=熵&limit=5&limit=50"])(
+  it.each(["q=熵&q=引力", "q=&q=", "q=熵&limit=5&limit=50"])(
     "rejects repeated query parameters instead of picking one silently (%s)",
     async (queryString) => {
       const response = await GET(new Request(`http://localhost/api/search?${queryString}`));
@@ -103,7 +132,7 @@ describe("GET /api/search", () => {
     }
   );
 
-  it("does not let the CDN cache an empty fallback corpus", async () => {
+  it("marks an unavailable corpus without letting the CDN cache the response", async () => {
     const spy = vi.spyOn(corpusStore, "getPhraseCorpus").mockResolvedValue({
       corpus: { text: "", offsets: [] },
       docs: [],
@@ -112,6 +141,11 @@ describe("GET /api/search", () => {
       const response = await GET(new Request("http://localhost/api/search?q=热力学"));
       expect(response.status).toBe(200);
       expect(response.headers.get("cache-control")).toBe("private, no-store");
+      await expect(response.json()).resolves.toEqual({
+        query: "热力学",
+        hits: [],
+        bodyAvailable: false,
+      });
     } finally {
       spy.mockRestore();
     }

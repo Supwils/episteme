@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { SpotlightGrid } from "@/components/motion/SpotlightGrid";
 import { ListSearchFilter, ListEmptyState } from "@/components/ListSearchFilter";
@@ -30,6 +30,7 @@ export function MathematiciansListBrowser({
 }: {
   mathematicians: MathematicianItem[];
 }) {
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [activeEra, setActiveEra] = useState<string | null>(null);
 
@@ -62,6 +63,7 @@ export function MathematiciansListBrowser({
   return (
     <div>
       <ListSearchFilter
+        searchInputRef={searchInputRef}
         query={query}
         onQueryChange={setQuery}
         chips={chips}
@@ -77,6 +79,7 @@ export function MathematiciansListBrowser({
 
       {filtered.length === 0 ? (
         <ListEmptyState
+          searchInputRef={searchInputRef}
           onReset={() => {
             setQuery("");
             setActiveEra(null);

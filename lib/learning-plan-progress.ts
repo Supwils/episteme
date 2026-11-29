@@ -14,6 +14,7 @@ export type LearningTargetSelection = {
 };
 
 type PlanProgressMap = Record<string, readonly string[]>;
+type PlanProgressEdits = { reset: boolean; steps: Map<string, boolean> };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -26,10 +27,16 @@ function completedStepIds(value: unknown): readonly string[] | null {
   return ids.length === value.length ? ids : null;
 }
 
-function readProgress(): PlanProgressMap {
-  if (typeof window === "undefined") return {};
+function readProgress(): PlanProgressMap | null {
+  if (typeof window === "undefined") return null;
+  let stored: string | null;
   try {
-    const parsed: unknown = JSON.parse(window.localStorage.getItem(PROGRESS_KEY) ?? "{}");
+    stored = window.localStorage.getItem(PROGRESS_KEY);
+  } catch {
+    return null;
+  }
+  try {
+    const parsed: unknown = JSON.parse(stored ?? "{}");
     if (!isRecord(parsed)) return {};
     const clean: PlanProgressMap = {};
     for (const [planId, steps] of Object.entries(parsed)) {
@@ -42,41 +49,85 @@ function readProgress(): PlanProgressMap {
   }
 }
 
-let progressMap = readProgress();
-const listeners = new Set<() => void>();
 const EMPTY_PROGRESS: PlanProgressMap = {};
+let progressMap = readProgress() ?? EMPTY_PROGRESS;
+const listeners = new Set<() => void>();
+const pendingProgress = new Map<string, PlanProgressEdits>();
+
+function latestProgress(stored = readProgress()): PlanProgressMap {
+  if (!stored) return { ...progressMap };
+  for (const [planId, edits] of pendingProgress) {
+    if (edits.reset) delete stored[planId];
+    if (edits.steps.size === 0) continue;
+    const completed = new Set(stored[planId] ?? []);
+    for (const [nodeId, isComplete] of edits.steps) {
+      if (isComplete) completed.add(nodeId);
+      else completed.delete(nodeId);
+    }
+    stored[planId] = [...completed];
+  }
+  return stored;
+}
 
 function notify(): void {
   for (const listener of listeners) listener();
 }
 
-function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-
-function writeProgress(): void {
-  try {
-    window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(progressMap));
-  } catch {
-    // Progress remains usable for the current page when storage is unavailable.
-  }
-}
-
-export function toggleLearningPlanStep(planId: string, nodeId: string): void {
-  const current = new Set(progressMap[planId] ?? []);
-  if (current.has(nodeId)) current.delete(nodeId);
-  else current.add(nodeId);
-  progressMap = { ...progressMap, [planId]: [...current] };
-  writeProgress();
+function syncProgress(event: StorageEvent): void {
+  if (event.key !== null && event.key !== PROGRESS_KEY) return;
+  progressMap = latestProgress();
   notify();
+}
+
+function subscribe(listener: () => void): () => void {
+  if (listeners.size === 0) {
+    window.addEventListener("storage", syncProgress);
+    progressMap = latestProgress();
+  }
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size === 0) window.removeEventListener("storage", syncProgress);
+  };
+}
+
+function saveProgress(latest: PlanProgressMap, canWrite: boolean): void {
+  progressMap = latest;
+  if (canWrite) {
+    try {
+      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(progressMap));
+      pendingProgress.clear();
+    } catch {
+      // Progress remains usable for the current page when storage is unavailable.
+    }
+  }
+  notify();
+}
+
+export function setLearningPlanStepCompleted(
+  planId: string,
+  nodeId: string,
+  isComplete: boolean
+): void {
+  const stored = readProgress();
+  const latest = latestProgress(stored);
+  const completed = new Set(latest[planId] ?? []);
+  if (isComplete) completed.add(nodeId);
+  else completed.delete(nodeId);
+  latest[planId] = [...completed];
+
+  const edits = pendingProgress.get(planId) ?? { reset: false, steps: new Map() };
+  edits.steps.set(nodeId, isComplete);
+  pendingProgress.set(planId, edits);
+  saveProgress(latest, stored !== null);
 }
 
 export function resetLearningPlanProgress(planId: string): void {
-  const { [planId]: _removed, ...remaining } = progressMap;
-  progressMap = remaining;
-  writeProgress();
-  notify();
+  const stored = readProgress();
+  const latest = latestProgress(stored);
+  delete latest[planId];
+  pendingProgress.set(planId, { reset: true, steps: new Map() });
+  saveProgress(latest, stored !== null);
 }
 
 export function useLearningPlanProgress(planId: string): readonly string[] {

@@ -154,7 +154,12 @@ export function MentalHealthAccessLab() {
         </div>
       </div>
 
-      <div className="overflow-x-auto">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="可横向滚动的级联数据表"
+        className="overflow-x-auto"
+      >
         <table className="w-full min-w-[720px] border-collapse text-left">
           <caption className="sr-only">
             心理健康服务照护级联中总体与服务不足群体的虚构教学人数

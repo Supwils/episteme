@@ -92,7 +92,7 @@ export const TYPE_LABELS: Record<string, string> = {
 export interface SearchResult {
   graphAvailable?: boolean;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   url: string;
   section: string;
   kind: string;

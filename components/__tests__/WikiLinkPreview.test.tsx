@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import React from "react";
-import { render, screen, fireEvent, cleanup, waitFor } from "@testing-library/react";
+import { act, render, screen, fireEvent, cleanup, waitFor, within } from "@testing-library/react";
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
 import { WikiLinkPreview } from "../markdown/MarkdownInteractions";
 
@@ -44,12 +44,20 @@ describe("WikiLinkPreview touch behavior", () => {
     render(<WikiLinkPreview href="/sociology/concepts/social-capital" label="社会资本" />);
 
     const link = screen.getByRole("link", { name: "社会资本" });
-    fireEvent.click(link);
+    fireEvent.click(link, { detail: 1 });
 
     // Navigation suppressed on first tap; preview card appears with a go-link.
-    await waitFor(() => expect(screen.getByRole("tooltip")).toBeTruthy());
-    expect(screen.getByText("前往阅读 →")).toBeTruthy();
+    const card = await screen.findByRole("group", { name: "社会资本的阅读预览" });
+    const follow = within(card).getByRole("link", { name: "前往阅读 →" });
     expect(link.getAttribute("aria-expanded")).toBe("true");
+    expect(link.getAttribute("aria-controls")).toBe(card.id);
+    expect(link.hasAttribute("aria-describedby")).toBe(false);
+
+    act(() => follow.focus());
+    expect(document.activeElement).toBe(follow);
+    fireEvent.keyDown(follow, { key: "Escape" });
+    expect(screen.queryByRole("group", { name: "社会资本的阅读预览" })).toBeNull();
+    expect(document.activeElement).toBe(link);
   });
 
   it("hover still drives the preview on non-touch devices", async () => {

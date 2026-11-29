@@ -31,10 +31,7 @@ export function WritingSystemTimeline() {
       (relation === "all" || event.relation === relation) &&
       (region === "all" || event.region === region)
   );
-  const selected =
-    visibleEvents.find((event) => event.id === selectedId) ??
-    visibleEvents[0] ??
-    WRITING_TIMELINE_EVENTS[0]!;
+  const selected = visibleEvents.find((event) => event.id === selectedId) ?? visibleEvents[0];
 
   return (
     <section
@@ -132,7 +129,7 @@ export function WritingSystemTimeline() {
               <div className="border-border-faint relative mt-3 space-y-2 border-l pl-3">
                 {events.length > 0 ? (
                   events.map((event) => {
-                    const active = selected.id === event.id;
+                    const active = selected?.id === event.id;
                     const color = RELATION_COLORS[event.relation];
                     return (
                       <button
@@ -169,50 +166,52 @@ export function WritingSystemTimeline() {
         })}
       </div>
 
-      <article className="border-border-faint border-t p-4 sm:p-6" aria-live="polite">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)]">
-          <div>
-            <p
-              className="font-mono text-[10px] tracking-[0.16em] uppercase"
-              style={{ color: RELATION_COLORS[selected.relation] }}
-            >
-              {selected.dateLabel} · {selected.region}
-            </p>
-            <h3 className="text-fg-primary mt-1 text-lg font-medium">
-              {selected.title}
-              {selected.localLabel ? (
-                <span className="text-fg-muted ml-2 font-normal">{selected.localLabel}</span>
-              ) : null}
-            </h3>
-            <p className="text-fg-muted mt-3 text-sm leading-6">{selected.summary}</p>
-            <a
-              href={selected.sourceUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm underline underline-offset-4"
-              style={{ color: RELATION_COLORS[selected.relation] }}
-            >
-              {selected.sourceLabel}
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+      {selected && (
+        <article className="border-border-faint border-t p-4 sm:p-6" aria-live="polite">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)]">
+            <div>
+              <p
+                className="font-mono text-[10px] tracking-[0.16em] uppercase"
+                style={{ color: RELATION_COLORS[selected.relation] }}
+              >
+                {selected.dateLabel} · {selected.region}
+              </p>
+              <h3 className="text-fg-primary mt-1 text-lg font-medium">
+                {selected.title}
+                {selected.localLabel ? (
+                  <span className="text-fg-muted ml-2 font-normal">{selected.localLabel}</span>
+                ) : null}
+              </h3>
+              <p className="text-fg-muted mt-3 text-sm leading-6">{selected.summary}</p>
+              <a
+                href={selected.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm underline underline-offset-4"
+                style={{ color: RELATION_COLORS[selected.relation] }}
+              >
+                {selected.sourceLabel}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
 
-          <dl className="grid gap-4 sm:grid-cols-3">
-            <div className="border-border-faint border-l pl-3">
-              <dt className="text-fg-disabled text-xs">关系</dt>
-              <dd className="text-fg-muted mt-2 text-xs leading-5">{selected.relationSummary}</dd>
-            </div>
-            <div className="border-border-faint border-l pl-3">
-              <dt className="text-fg-disabled text-xs">证据</dt>
-              <dd className="text-fg-muted mt-2 text-xs leading-5">{selected.evidence}</dd>
-            </div>
-            <div className="border-border-faint border-l pl-3">
-              <dt className="text-fg-disabled text-xs">边界</dt>
-              <dd className="text-fg-muted mt-2 text-xs leading-5">{selected.caution}</dd>
-            </div>
-          </dl>
-        </div>
-      </article>
+            <dl className="grid gap-4 sm:grid-cols-3">
+              <div className="border-border-faint border-l pl-3">
+                <dt className="text-fg-disabled text-xs">关系</dt>
+                <dd className="text-fg-muted mt-2 text-xs leading-5">{selected.relationSummary}</dd>
+              </div>
+              <div className="border-border-faint border-l pl-3">
+                <dt className="text-fg-disabled text-xs">证据</dt>
+                <dd className="text-fg-muted mt-2 text-xs leading-5">{selected.evidence}</dd>
+              </div>
+              <div className="border-border-faint border-l pl-3">
+                <dt className="text-fg-disabled text-xs">边界</dt>
+                <dd className="text-fg-muted mt-2 text-xs leading-5">{selected.caution}</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      )}
     </section>
   );
 }

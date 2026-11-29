@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { APP_URLS, SECTION_SHELL_PREFIXES } from "../lib/urls";
-import { DOMAINS } from "../lib/data";
+import { DOMAIN_IDENTITIES } from "../lib/domain-identity";
 import { getClustersWithDomains } from "../lib/domain-clusters";
 
 const LINK_CLASS = "text-sm text-fg-secondary transition-colors hover:text-accent-gold";
+const clusters = getClustersWithDomains(DOMAIN_IDENTITIES);
 
 const COLUMN_HEADING_CLASS =
   "mb-3 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-fg-muted";
@@ -39,8 +40,8 @@ export function SectionAwareFooter() {
         className="via-accent-gold/40 pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent to-transparent"
       />
       <div className="mx-auto max-w-6xl">
-        <div className="mb-12 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-10">
-          <div className="max-w-xs">
+        <div className="mb-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-10">
+          <div className="max-w-xs sm:col-span-2 lg:col-span-1">
             <div className="mb-3 flex items-center gap-2">
               <span aria-hidden="true" className="text-accent-gold">
                 ✦
@@ -54,18 +55,21 @@ export function SectionAwareFooter() {
             </p>
           </div>
 
-          <div className="col-span-2">
+          <div className="min-w-0 sm:col-span-2">
             <h3 className={COLUMN_HEADING_CLASS}>知识领域</h3>
             <nav aria-label="知识领域导航">
-              <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-x-8 gap-y-6">
-                {getClustersWithDomains(DOMAINS).map((cluster) => (
+              <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-2">
+                {clusters.map((cluster) => (
                   <div key={cluster.id}>
-                    <div className="text-fg-disabled mb-2 font-mono text-[10px] tracking-[0.24em] uppercase">
-                      {cluster.label}
-                    </div>
+                    <div className="text-fg-muted mb-2 text-xs">{cluster.label}</div>
                     <div className="flex flex-col gap-2.5">
                       {cluster.domains.map((domain) => (
-                        <Link key={domain.id} href={`/${domain.id}`} className={LINK_CLASS}>
+                        <Link
+                          key={domain.id}
+                          href={`/${domain.id}`}
+                          prefetch={false}
+                          className={LINK_CLASS}
+                        >
                           {domain.title}
                         </Link>
                       ))}
@@ -80,7 +84,7 @@ export function SectionAwareFooter() {
             <h3 className={COLUMN_HEADING_CLASS}>探索方式</h3>
             <div className="flex flex-col gap-2.5">
               {EXPLORE_LINKS.map((item) => (
-                <Link key={item.href} href={item.href} className={LINK_CLASS}>
+                <Link key={item.href} href={item.href} prefetch={false} className={LINK_CLASS}>
                   {item.label}
                 </Link>
               ))}

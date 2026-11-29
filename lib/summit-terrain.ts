@@ -1,10 +1,7 @@
 import { ridgeHeight } from "@/lib/summit-place";
+import { SUMMIT_GRID, SUMMIT_SPAN } from "@/lib/summit-layout";
 
-/** 高度场边长。48² 足够看出五级台阶，又不会把布局文件撑大。 */
-export const SUMMIT_GRID = 48;
-
-/** 网格覆盖的半宽（归一化）。比山体半径略大，四角落在平地上。 */
-export const SUMMIT_SPAN = 1.12;
+export { SUMMIT_GRID, SUMMIT_SPAN } from "@/lib/summit-layout";
 
 export function summitHeightField(): number[] {
   const height: number[] = [];

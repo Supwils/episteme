@@ -10,15 +10,21 @@ cd "$root"
 
 step() { printf '\n▶ %s\n' "$1"; }
 
-if [ "$#" -eq 0 ]; then
-  step "Generated indexes are current in the release checkout"
-  pnpm gen-all
+require_clean_worktree() {
+  local status
   status=$(git status --porcelain --untracked-files=all)
   if [ -n "$status" ]; then
     printf '%s\n' "$status"
-    echo "FAIL: release verification requires a clean working tree."
+    printf 'FAIL: %s\n' "$1"
     exit 1
   fi
+}
+
+if [ "$#" -eq 0 ]; then
+  require_clean_worktree "release verification requires a clean working tree."
+  step "Generated indexes are current in the release checkout"
+  pnpm gen-all
+  require_clean_worktree "pnpm gen-all changed the working tree."
 elif [ "$#" -eq 1 ] && [ "$1" = "--working-tree" ]; then
   step "Generated indexes match the current working tree"
   node scripts/check-generated-worktree.mjs

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   SYNTAX_EXAMPLES,
   visibleSyntaxNodes,
@@ -12,27 +12,22 @@ const ACCENT = "#d28a38";
 const STAGES = ["观察词序", "组成局部关系", "连接完整结构", "解释角色"] as const;
 
 function TreeCanvas({
-  nodes,
+  visibleNodes,
   edges,
   mode,
   stage,
   selectedId,
   onSelect,
 }: {
-  nodes: readonly SyntaxNode[];
+  visibleNodes: readonly SyntaxNode[];
   edges: readonly { source: string; target: string; label?: string }[];
   mode: SyntaxMode;
   stage: number;
   selectedId: string | null;
   onSelect: (id: string) => void;
 }) {
-  const visibleStage = mode === "dependency" && stage > 0 ? Math.min(stage + 1, 2) : stage;
-  const visible = visibleSyntaxNodes(nodes, visibleStage);
-  const visibleIds = new Set(visible.map((node) => node.id));
-  const nodeMap = new Map(nodes.map((node) => [node.id, node]));
-  const visibleEdges = edges.filter(
-    (edge) => visibleIds.has(edge.source) && visibleIds.has(edge.target)
-  );
+  const nodeMap = new Map(visibleNodes.map((node) => [node.id, node]));
+  const visibleEdges = edges.filter((edge) => nodeMap.has(edge.source) && nodeMap.has(edge.target));
 
   return (
     <div
@@ -87,7 +82,7 @@ function TreeCanvas({
         })}
       </svg>
 
-      {visible.map((node) => {
+      {visibleNodes.map((node) => {
         const selected = node.id === selectedId;
         return (
           <button
@@ -95,7 +90,7 @@ function TreeCanvas({
             type="button"
             onClick={() => onSelect(node.id)}
             aria-pressed={selected}
-            aria-label={`${node.label}：${node.role}`}
+            aria-label={stage === STAGES.length - 1 ? `${node.label}：${node.role}` : undefined}
             className="absolute flex min-h-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center border px-2 py-1 text-center text-xs leading-4 transition-colors motion-reduce:transition-none sm:min-h-10 sm:px-3 sm:text-sm"
             style={{
               left: `${node.x}%`,
@@ -134,10 +129,9 @@ export function SyntaxTreeBuilder() {
   const analysis =
     example.analyses.find((candidate) => candidate.id === analysisId) ?? example.analyses[0]!;
   const tree = analysis[mode];
-  const selectedNode = useMemo(
-    () => tree.nodes.find((node) => node.id === selectedId) ?? null,
-    [selectedId, tree.nodes]
-  );
+  const visibleStage = mode === "dependency" && stage > 0 ? Math.min(stage + 1, 2) : stage;
+  const visibleNodes = visibleSyntaxNodes(tree.nodes, visibleStage);
+  const selectedNode = visibleNodes.find((node) => node.id === selectedId);
 
   useEffect(() => {
     setAnalysisId(example.analyses[0]!.id);
@@ -264,7 +258,7 @@ export function SyntaxTreeBuilder() {
 
           <div className="mt-5">
             <TreeCanvas
-              nodes={tree.nodes}
+              visibleNodes={visibleNodes}
               edges={tree.edges}
               mode={mode}
               stage={stage}

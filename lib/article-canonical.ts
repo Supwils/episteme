@@ -44,7 +44,7 @@ export function engineArticleMetadata(domain: string, section: string, slug: str
   const sc = getSectionConfig(domain, section);
   const domainLabel = getDomainConfig(domain)?.label ?? getDomainIdentity(domain)?.title;
   return buildArticleMetadata({
-    path: `/${domain}/${section}/${slug}`,
+    path: `/${domain}/${section}/${article.slug}`,
     title: article.title,
     titleTrail: [sc?.label, domainLabel].filter((label): label is string => Boolean(label)),
     description: article.excerpt,
@@ -56,7 +56,7 @@ export function frontierArticleMetadata(domain: FrontierDomain, slug: string): M
   const article = createFrontier(domain).getArticleBySlug(slug);
   if (!article) return {};
   return buildArticleMetadata({
-    path: `/${domain}/frontier/${slug}`,
+    path: `/${domain}/frontier/${article.slug}`,
     title: article.title,
     titleTrail: ["研究前沿", FRONTIER_DOMAIN_CONFIG[domain].label],
     description: article.excerpt,

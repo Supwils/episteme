@@ -23,14 +23,27 @@ export function AtlasMenu({ triggers }: { triggers: "clusters" | "single" }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
+  const focusObserver = useRef<MutationObserver | null>(null);
   const open = active !== null;
 
-  const close = useCallback((returnFocus: boolean) => {
-    setActive(null);
-    if (returnFocus) openerRef.current?.focus();
+  const cancelFocus = useCallback(() => {
+    focusObserver.current?.disconnect();
+    focusObserver.current = null;
   }, []);
 
-  useEffect(() => setActive(null), [pathname]);
+  const close = useCallback(
+    (returnFocus: boolean) => {
+      cancelFocus();
+      setActive(null);
+      if (returnFocus) openerRef.current?.focus();
+    },
+    [cancelFocus]
+  );
+
+  useEffect(() => {
+    setActive(null);
+    return cancelFocus;
+  }, [pathname, triggers, cancelFocus]);
 
   useEffect(() => {
     if (!open) return;
@@ -51,17 +64,31 @@ export function AtlasMenu({ triggers }: { triggers: "clusters" | "single" }) {
   }, [open, close]);
 
   const focusColumn = (cluster: DomainClusterId | "all") => {
+    cancelFocus();
+    const panel = panelRef.current;
+    if (!panel) return;
     const col = cluster === "all" ? 0 : DOMAIN_CLUSTERS.findIndex((c) => c.id === cluster);
-    // The grid may still be loading; try for a few frames.
-    let attempts = 30;
-    const tick = () => {
-      const cell = panelRef.current?.querySelector<HTMLElement>(
-        `[data-col="${col}"][data-row="0"]`
-      );
-      if (cell) cell.focus();
-      else if (attempts-- > 0) requestAnimationFrame(tick);
+    const focusedAtOpen = document.activeElement;
+    const focusCell = () => {
+      if (document.activeElement !== focusedAtOpen) {
+        cancelFocus();
+        return;
+      }
+      if (panel.hidden) return;
+      const cell = panel.querySelector<HTMLElement>(`[data-col="${col}"][data-row="0"]`);
+      if (!cell) return;
+      cancelFocus();
+      cell.focus();
     };
-    requestAnimationFrame(tick);
+    const observer = new MutationObserver(focusCell);
+    focusObserver.current = observer;
+    observer.observe(panel, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["hidden"],
+    });
+    focusCell();
   };
 
   const toggle = (cluster: DomainClusterId | "all", button: HTMLButtonElement, byKey: boolean) => {
@@ -72,6 +99,7 @@ export function AtlasMenu({ triggers }: { triggers: "clusters" | "single" }) {
     }
     setActive(cluster);
     if (byKey) focusColumn(cluster);
+    else cancelFocus();
   };
 
   const triggerProps = (cluster: DomainClusterId | "all") => ({
@@ -81,9 +109,15 @@ export function AtlasMenu({ triggers }: { triggers: "clusters" | "single" }) {
     onPointerEnter: () => {
       void loadAtlas();
       // Once the panel is open, pointing at another cluster just moves the highlight.
-      if (open && cluster !== "all") setActive(cluster);
+      if (open && cluster !== "all" && cluster !== active) {
+        cancelFocus();
+        setActive(cluster);
+      }
     },
     onFocus: () => void loadAtlas(),
+    onBlur: (event: React.FocusEvent<HTMLButtonElement>) => {
+      if (event.currentTarget === openerRef.current) cancelFocus();
+    },
     onClick: (event: React.MouseEvent<HTMLButtonElement>) =>
       toggle(cluster, event.currentTarget, event.detail === 0),
     onKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => {

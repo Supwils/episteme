@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import type {
   KnowledgeGapCheckpoint,
   KnowledgeGapCheckpointKey,
@@ -33,12 +33,9 @@ export function KnowledgeGapCheckpointRow({
   onConfirmMastered: () => void;
 }) {
   const noteId = useId();
-  const [note, setNote] = useState(checkpoint?.note ?? "");
+  const [draft, setDraft] = useState<string | null>(null);
+  const savedNote = checkpoint?.note ?? "";
   const completedCount = CHECKPOINT_LABELS.filter(({ key }) => checkpoint?.[key]).length;
-
-  useEffect(() => {
-    setNote(checkpoint?.note ?? "");
-  }, [checkpoint?.note]);
 
   return (
     <li className="border-border-faint grid gap-4 border-b py-4 last:border-b-0 lg:grid-cols-[minmax(180px,0.7fr)_minmax(0,1.3fr)]">
@@ -94,12 +91,15 @@ export function KnowledgeGapCheckpointRow({
         </label>
         <textarea
           id={noteId}
-          value={note}
+          value={draft ?? savedNote}
           maxLength={500}
           rows={2}
           placeholder="记录练习结果、复述要点或来源疑问"
-          onChange={(event) => setNote(event.target.value)}
-          onBlur={() => onNoteChange(note)}
+          onChange={(event) => setDraft(event.target.value)}
+          onBlur={() => {
+            if (draft !== null && draft !== savedNote) onNoteChange(draft);
+            setDraft(null);
+          }}
           className="border-border-faint bg-bg-base text-fg-secondary placeholder:text-fg-disabled mt-1 w-full resize-y border px-3 py-2 text-[10px] leading-5 outline-none focus:border-[var(--color-fg-muted)]"
         />
       </div>

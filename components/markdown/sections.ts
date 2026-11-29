@@ -4,18 +4,8 @@
  * 从不改写内容；认不出的段一律按普通叙事渲染。
  */
 import { parseHeadingLine, takeHeadingId } from "@/lib/markdown-heading";
-import { DISCLAIMER } from "@/lib/article-discovery";
-import { splitMarkdownFences } from "@/lib/markdown-fences";
-
-export type SectionKind =
-  | "narrative"
-  | "misconception"
-  | "facts"
-  | "insight"
-  | "quotes"
-  | "cross-domain"
-  | "references"
-  | "keywords";
+import { DISCLAIMER, sectionKind, type SectionKind } from "@/lib/article-discovery";
+import { fenceOpening, splitMarkdownFences } from "@/lib/markdown-fences";
 
 export type Heading = { text: string; id: string };
 
@@ -24,31 +14,6 @@ export type Section = {
   kind: SectionKind;
   blocks: string[];
 };
-
-// Exact titles only (after stripping a 「第N页 · 」 page prefix), so a narrative
-// heading that merely contains one of these words is never restyled.
-const KIND_BY_TITLE: Record<string, SectionKind> = {
-  破除误解: "misconception",
-  打破一个常见误解: "misconception",
-  常见误区: "misconception",
-  常见误解: "misconception",
-  事实卡: "facts",
-  核心事实卡: "facts",
-  关键洞察: "insight",
-  经典名言: "quotes",
-  引用: "quotes",
-  原典引文: "quotes",
-  跨域连接: "cross-domain",
-  参考文献: "references",
-  延伸阅读: "references",
-  学术文献: "references",
-  关键词: "keywords",
-};
-
-export function sectionKind(title: string): SectionKind {
-  const bare = title.replace(/^第\s*\d+\s*页\s*·\s*/, "").trim();
-  return Object.hasOwn(KIND_BY_TITLE, bare) ? KIND_BY_TITLE[bare]! : "narrative";
-}
 
 /**
  * Footnote ids are any run without `]` or whitespace: the corpus cites
@@ -254,12 +219,16 @@ export function parseQuote(block: string): Quote | null {
 
 export type Neighbor = { target: string; label: string };
 
-/** 跨域连接列表项开头的 `[[slug|名称]]`（可包在 ** 里）。 */
+/** 跨域连接的列表项，以及用粗体链接加冒号开头的独立段落。 */
 export function parseNeighbors(blocks: string[]): Neighbor[] {
   const neighbors: Neighbor[] = [];
   for (const block of blocks) {
-    for (const line of block.split("\n")) {
-      const match = line.match(/^[-*]\s+\**\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/);
+    const lines = block.split("\n");
+    if (fenceOpening(lines[0] ?? "")) continue;
+    for (const [index, line] of lines.entries()) {
+      const match =
+        line.match(/^[-*]\s+\**\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/) ??
+        (index === 0 ? line.match(/^\*\*\[\[([^\]|]+)(?:\|([^\]]+))?\]\]\*\*[ \t]*[：:]/) : null);
       if (match)
         neighbors.push({ target: match[1]!.trim(), label: (match[2] ?? match[1])!.trim() });
     }

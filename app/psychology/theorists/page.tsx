@@ -8,7 +8,15 @@ export const metadata: Metadata = {
 };
 
 export default function TheoristsPage() {
-  const theorists = getAllTheorists();
+  const theorists = getAllTheorists().map(({ slug, title, name_en, era, years, school, tags }) => ({
+    slug,
+    title,
+    name_en,
+    era,
+    years,
+    school,
+    tags: tags.slice(0, 3),
+  }));
 
   return (
     <div className="w-full px-6 py-16 sm:px-10 lg:px-16">

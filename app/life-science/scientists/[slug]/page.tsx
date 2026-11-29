@@ -2,7 +2,11 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { withCanonicalPath } from "@/lib/article-canonical";
-import { getAllScientists, getScientistById } from "@/subjects/life-science/lib/scientists";
+import {
+  DARWIN_NATURAL_SELECTION_PARAPHRASE,
+  getAllScientists,
+  getScientistById,
+} from "@/subjects/life-science/lib/scientists";
 import { getScientistArticle } from "@/subjects/life-science/lib/scientist-article";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import type { Scientist } from "@/subjects/life-science/lib/types";
@@ -16,9 +20,12 @@ import { ArticleLayout } from "@/components/ArticleLayout";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const SUPPLEMENT: Record<string, { quote: string; latin: string; accent: string }> = {
+const SUPPLEMENT: Record<
+  string,
+  { quote?: string; paraphrase?: string; latin: string; accent: string }
+> = {
   darwin: {
-    quote: "能够生存下来的物种，不是最强壮的，也不是最聪明的，而是最能适应变化的。",
+    paraphrase: DARWIN_NATURAL_SELECTION_PARAPHRASE,
     latin: "Charles Darwin",
     accent: "#4a9e6f",
   },
@@ -67,7 +74,7 @@ const SUPPLEMENT: Record<string, { quote: string; latin: string; accent: string 
 };
 
 function getSupp(s: Scientist) {
-  return SUPPLEMENT[s.id] ?? { quote: "", latin: s.nameEn, accent: "#4a9e6f" };
+  return SUPPLEMENT[s.id] ?? { latin: s.nameEn, accent: "#4a9e6f" };
 }
 
 export function generateStaticParams() {
@@ -203,7 +210,16 @@ export default async function ScientistDetailPage({ params }: Props) {
         </FadeInSection>
       )}
 
-      {supp.quote && (
+      {supp.paraphrase ? (
+        <FadeInSection className="mb-12">
+          <p
+            className="text-fg-secondary border-l-2 py-2 pl-6 text-lg leading-relaxed"
+            style={{ borderColor: `${supp.accent}40` }}
+          >
+            {supp.paraphrase}
+          </p>
+        </FadeInSection>
+      ) : supp.quote ? (
         <FadeInSection className="mb-12">
           <blockquote className="border-l-2 py-2 pl-6" style={{ borderColor: `${supp.accent}40` }}>
             <p className="text-fg-secondary text-lg leading-relaxed italic">
@@ -211,7 +227,7 @@ export default async function ScientistDetailPage({ params }: Props) {
             </p>
           </blockquote>
         </FadeInSection>
-      )}
+      ) : null}
 
       <SafeRender>
         <RelatedContent slug={slug} domain="life-science" entityId={slug} />

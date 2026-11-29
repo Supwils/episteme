@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import katex from "katex";
 import { resolveWikiLink } from "@/lib/wiki-link-index";
+import { MARKDOWN_LINK_TARGET, WIKI_LINK_AT_START } from "@/lib/markdown-link";
 import { isInlineMath } from "@/lib/search/plain-math";
 import { isSafeHref } from "@/lib/urls";
 import { WikiLinkPreview } from "@/components/markdown/MarkdownInteractions";
@@ -11,9 +12,7 @@ import { registerFootnoteReference, type Footnotes } from "./footnotes";
 import { FootnoteCitation } from "./FootnoteCitation";
 
 const FOOTNOTE_REF = new RegExp(String.raw`^\[\^(${FOOTNOTE_ID})\]`);
-// One level of balanced parentheses: DOIs such as 10.1016/S0140-6736(25)01375-3.
-const LINK_TARGET = String.raw`\(((?:[^()]|\([^()]*\))+)\)`;
-const LINK = new RegExp(String.raw`^\[([^\]]+)\]` + LINK_TARGET);
+const LINK = new RegExp(String.raw`^\[([^\]]+)\]` + MARKDOWN_LINK_TARGET);
 // CommonMark flanking: `π* 轨道` and `A* 搜索` are not emphasis, and a `**`
 // never closes a single `*`.
 const ITALIC = /^\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?!\*)/;
@@ -162,7 +161,7 @@ function wiki(input: SegmentInput): Segment | null {
   // real internal link, preferring the reader's current domain for slugs that
   // exist in several. Unresolved targets stay an emphasized non-link chip so a
   // dead reference never becomes a broken link. Checked before `[label](url)`.
-  const match = input.remaining.match(/^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/);
+  const match = input.remaining.match(WIKI_LINK_AT_START);
   if (!match) return null;
   const target = match[1]!.trim();
   const label = (match[2] ?? match[1])!.trim();
@@ -185,7 +184,7 @@ function wiki(input: SegmentInput): Segment | null {
 function link(input: SegmentInput): Segment | null {
   const match = input.remaining.match(LINK);
   if (!match) return null;
-  const href = match[2]!.trim();
+  const href = match[2]!.trim().replace(/^<([^<>]+)>$/, "$1");
   const key = input.takeKey();
   return {
     consumed: match[0].length,
@@ -244,12 +243,13 @@ function image(input: SegmentInput): Segment | null {
 
 function doi(input: SegmentInput): Segment | null {
   // Bibliographies cite papers as plain `DOI: 10.xxxx/…` text; link the DOI
-  // to doi.org. Authors also write `doi:` in lowercase. Trailing punctuation
-  // (CJK 。，； or ASCII .,;) is sentence punctuation, never part of the
-  // identifier, so it stays outside the link. The prefix is kept as written.
-  const match = input.remaining.match(/^([Dd][Oo][Ii]:\s*)(10\.\d{4,9}\/\S+)/);
+  // to doi.org. CJK punctuation can start the next phrase without a space.
+  // Keep ASCII punctuation inside identifiers and trim it only at the end.
+  const match = input.remaining.match(
+    /^([Dd][Oo][Ii]:\s*)(10\.\d{4,9}\/[^\s。，；、：！？（）【】「」『』《》]+)/
+  );
   if (!match) return null;
-  const doiText = match[2]!.replace(/[.,;:!?。，；、！？）)】」』》"'”’]+$/, "");
+  const doiText = match[2]!.replace(/[.,;:!?)"'”’]+$/, "");
   const trailing = match[2]!.slice(doiText.length);
   const nodes: ReactNode[] = [
     <a

@@ -7,12 +7,12 @@
   width: 100%;
   max-width: 80rem;
   margin: 0 auto;
-  padding: 4.5rem 1rem 5rem;
+  padding: 1.8rem 1rem 5rem;
 }
 
 @media (min-width: 768px) {
   .home {
-    padding-top: 5.5rem;
+    padding-top: clamp(2rem, 4vw, 4rem);
   }
 }
 
@@ -32,14 +32,16 @@
 .astrolabe__body {
   display: grid;
   gap: 1.5rem;
-  align-items: center;
+  align-items: start;
 }
 
 @media (min-width: 768px) {
   .astrolabe__body {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 3rem;
-    min-height: min(44rem, calc(100svh - 6rem));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
+    gap: clamp(1.75rem, 5vw, 4.5rem);
+  }
+  .astrolabe__copy {
+    padding-top: clamp(1.2rem, 3.4vw, 3.4rem);
   }
 }
 
@@ -53,7 +55,7 @@
 .astrolabe__title {
   margin-top: 0.75rem;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+  font-size: clamp(2.75rem, 1.5rem + 4vw, 4.9rem);
   line-height: 1.1;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -68,52 +70,130 @@
   color: var(--color-fg-secondary);
 }
 
-.astrolabe-readout {
-  margin-top: 1.75rem;
-  padding: 1.25rem 1.25rem 1rem;
-  border: 1px solid var(--color-border-subtle);
+.astrolabe__lead a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.25em;
+  color: var(--brass-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+#atlas-title {
+  scroll-margin-top: 4rem;
+}
+
+.astrolabe-search {
+  display: flex;
+  gap: 0.35rem;
+  align-items: stretch;
+  padding: 0.25rem;
+  margin-block: 1.35rem 0.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.4rem;
   background: var(--color-bg-panel);
-  /* Tall enough for any domain's five steps, so a new selection never shifts the page. */
-  min-height: 19rem;
 }
-
+.astrolabe-search:focus-within {
+  outline: 2px solid var(--brass-ink);
+  outline-offset: 2px;
+}
+.astrolabe-search input {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 0.75rem;
+  background: transparent;
+  color: var(--color-fg-primary);
+  outline: none;
+  font: inherit;
+}
+.astrolabe-search input::placeholder {
+  color: var(--color-fg-muted);
+}
+.astrolabe-search button {
+  min-height: 44px;
+  padding-inline: 1rem;
+  border-radius: 0.2rem;
+  color: var(--color-bg-base);
+  background: var(--color-fg-primary);
+  cursor: pointer;
+}
+.astrolabe-search button:focus-visible {
+  outline: 2px solid var(--brass-ink);
+  outline-offset: -4px;
+}
 .astrolabe__questions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  margin-top: 0.75rem;
-  font-size: 0.875rem;
-  color: var(--color-fg-secondary);
+  margin-block-start: 0.75rem;
 }
-
 .astrolabe__question {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: 0.625rem;
+  gap: 0.6rem;
   border-bottom: 1px solid var(--color-border-subtle);
 }
-
 .astrolabe__questions a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
-  padding-block: 0.375rem;
+  min-height: 44px;
+  padding-block: 0.45rem;
+  color: var(--color-fg-primary);
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+.astrolabe__questions .astrolabe__full-article {
+  color: var(--color-fg-secondary);
+  font-size: 0.81rem;
+}
+.astrolabe__questions a:hover,
+.astrolabe__questions a:focus-visible {
+  color: var(--brass-ink);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-
-.astrolabe__questions .astrolabe__full-article {
-  font-size: 0.8125rem;
-  text-decoration: none;
+.astrolabe__instrument {
+  min-width: 0;
+  border: 1px solid var(--color-border-subtle);
+  background:
+    radial-gradient(
+      ellipse at 50% 32%,
+      color-mix(in srgb, var(--brass) 5%, transparent),
+      transparent 61%
+    ),
+    var(--color-bg-base);
 }
-
-.astrolabe__questions a:hover,
-.astrolabe__questions a:focus-visible {
+.astrolabe__instrument-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.25rem clamp(0.75rem, 2.3vw, 1.35rem);
+  border-bottom: 1px solid var(--color-border-faint);
+}
+.astrolabe__instrument-head h2 {
   color: var(--color-fg-primary);
+  font: 600 1.1rem var(--font-display);
 }
-
+.astrolabe__instrument-head label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-fg-muted);
+  font-size: 0.81rem;
+}
+.astrolabe__instrument-head select {
+  min-height: 44px;
+  max-width: 12rem;
+  padding-inline: 0.35rem;
+  color: var(--color-fg-primary);
+  background: var(--color-bg-base);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.astrolabe-readout {
+  padding: 0.6rem clamp(0.875rem, 2.5vw, 1.5rem) 0.5rem;
+  border-block-start: 2px solid var(--readout-accent);
+  background: var(--color-bg-panel);
+}
 .home-today__milestones {
   margin-top: 1.5rem;
   font-size: 0.8125rem;
@@ -138,62 +218,59 @@
   color: var(--color-fg-primary);
 }
 
-.astrolabe-readout__caption {
-  margin-left: auto;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  color: var(--color-fg-muted);
-}
-
 .astrolabe-readout__question {
-  margin-top: 0.75rem;
-  font-size: 0.9375rem;
-  line-height: 1.7;
+  margin: 0.3rem 0;
+  min-height: 3.2em;
   color: var(--color-fg-secondary);
-  text-wrap: pretty;
+  font-size: 0.935rem;
+  line-height: 1.65;
 }
-
-.astrolabe-readout__steps {
-  margin-top: 0.875rem;
-  display: grid;
-  gap: 0.375rem;
+.astrolabe-readout__enter,
+.astrolabe-readout__path summary,
+.astrolabe-readout__question button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--brass-ink);
+  font-size: 0.875rem;
+  cursor: pointer;
 }
-
-.astrolabe-readout__steps li {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  font-size: 0.9375rem;
+.astrolabe-readout__enter {
+  margin-left: auto;
+  font-weight: 600;
+  white-space: nowrap;
 }
-
-.astrolabe-readout__steps a {
-  color: var(--color-fg-primary);
+.astrolabe-readout__path summary {
+  display: list-item;
+  padding-block: 0.6rem;
+}
+.astrolabe-readout__question button {
+  padding-inline: 0.5rem;
   text-decoration: underline;
-  text-decoration-color: var(--color-border-strong);
+}
+:is(.astrolabe-readout__steps, .astrolabe-readout__confluences) {
+  margin-block: 0.2rem 0.5rem;
+}
+:is(.astrolabe-readout__steps, .astrolabe-readout__confluences) a {
+  display: flex;
+  min-height: 44px;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 0.55rem 0;
+  font-size: 0.94rem;
+  color: var(--color-fg-primary);
+  border-top: 1px solid var(--color-border-subtle);
+}
+:is(.astrolabe-readout__steps, .astrolabe-readout__confluences) a:hover,
+.astrolabe-readout__enter:hover {
+  text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-
-.astrolabe-readout__steps a:hover,
-.astrolabe-readout__steps a:focus-visible {
-  text-decoration-color: currentColor;
-}
-
 .astrolabe-readout__level {
-  flex-shrink: 0;
-  width: 1.75rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
   color: var(--color-fg-muted);
+  font-size: 0.8rem;
 }
-
-.astrolabe-readout__enter {
-  display: inline-block;
-  margin-top: 0.875rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--brass-ink);
-}
-
 .astrolabe__actions {
   margin-top: 1.5rem;
   display: flex;
@@ -241,7 +318,7 @@
 .astrolabe__svg {
   display: block;
   width: 100%;
-  max-width: 35rem;
+  max-width: clamp(16rem, 28vw, 24rem);
   margin: 0 auto;
   overflow: visible;
 }
@@ -343,7 +420,7 @@
 }
 
 .astrolabe__hint {
-  margin-top: 0.75rem;
+  margin: 0 0.75rem 0.55rem;
   text-align: center;
   font-size: 0.8125rem;
   color: var(--color-fg-muted);
@@ -353,48 +430,28 @@
   display: none;
 }
 
-/* Phones: the rule stays at twelve o'clock and the disc turns under it;
-   only the top half of the dial shows, under the readout. */
+/* A fixed pointer on phones lets swipes turn the disc. The picker offers
+   the same destinations without requiring the reader to decode a seal. */
 @media (max-width: 767px) {
-  .astrolabe__dial {
-    height: 13.5rem;
-    overflow: hidden;
-    margin-inline: -1rem;
-  }
-
   .astrolabe__svg {
-    width: 140%;
-    max-width: none;
-    margin-left: -20%;
+    max-width: min(70vw, 16rem);
   }
-
   .astrolabe__rule {
     transform: none;
   }
-
   .astrolabe__disc {
     transform: rotate(calc(var(--aim, 0deg) * -1));
   }
-
-  .astrolabe__hint {
-    position: absolute;
-    inset: auto 0 0.25rem;
-    margin: 0;
-  }
-
   .astrolabe__hint-desktop {
     display: none;
   }
-
   .astrolabe__hint-mobile {
     display: inline;
   }
-
-  .astrolabe-readout {
+  .astrolabe-readout__question {
     min-height: 0;
   }
 }
-
 /* One orchestrated entrance (≤ 1200 ms): rings are engraved, then the rule
    swings from twelve o'clock to today's domain. Nothing moves after that
    unless the reader turns it. */
@@ -688,6 +745,95 @@
   }
 }
 
+.home-atlas__view {
+  display: none;
+}
+@supports selector(:has(*)) {
+  .home-atlas__view {
+    display: inline-flex;
+    gap: 0.2rem;
+    margin-left: auto;
+    padding: 0.15rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 0.35rem;
+  }
+  .home-atlas__view label {
+    position: relative;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding-inline: 0.8rem;
+    color: var(--color-fg-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .home-atlas__view input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .home-atlas__view label:has(:checked) {
+    background: var(--color-bg-panel);
+    color: var(--brass-ink);
+    box-shadow: inset 0 -2px var(--brass);
+  }
+  .home-atlas__view label:focus-within {
+    outline: 2px solid var(--brass-ink);
+    outline-offset: -2px;
+  }
+  .home-atlas:has(#atlas-compact:checked) .home-cluster {
+    margin-top: 1.5rem;
+  }
+  .home-atlas:has(#atlas-compact:checked) .home-cluster__grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0 0.875rem;
+  }
+  .home-atlas:has(#atlas-compact:checked) .domain-card {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 52px;
+    padding: 0.5rem 0.2rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+  .home-atlas:has(#atlas-compact:checked) .domain-card__head > svg {
+    display: block;
+  }
+  .home-atlas:has(#atlas-compact:checked)
+    :is(
+      .domain-card__plate,
+      .domain-card__subtitle,
+      .domain-card__description,
+      .domain-card__cta,
+      .domain-card__stats-detail
+    ) {
+    display: none;
+  }
+  .home-atlas:has(#atlas-compact:checked) :is(.domain-card__copy, .domain-card__footer) {
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+  .home-atlas:has(#atlas-compact:checked) .domain-card__title {
+    font-size: 1rem;
+  }
+  .home-atlas:has(#atlas-compact:checked) .domain-card__stats {
+    white-space: nowrap;
+  }
+  .home-atlas:has(#atlas-compact:checked) .domain-card:focus-visible {
+    outline: 2px solid var(--brass-ink);
+  }
+  .home-atlas:has(#atlas-compact:checked) .domain-card:hover .domain-card__title {
+    text-decoration: underline;
+  }
+}
+
 /* ── ③ 今天 ─────────────────────────────────────────────────────────── */
 .home-today__grid {
   margin-top: 1.5rem;
@@ -703,9 +849,23 @@
 }
 
 .home-today__lead {
-  padding: 1.5rem;
+  align-self: start;
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
   border: 1px solid var(--color-border-subtle);
   background: var(--color-bg-panel);
+}
+
+.home-today__plate {
+  display: grid;
+  place-items: center;
+  height: clamp(7.5rem, 13vw, 10.5rem);
+  margin: 0 0 1rem;
+  border-bottom: 1px solid var(--color-border-faint);
+}
+.home-today__plate svg {
+  width: 100%;
+  height: 100%;
 }
 
 .home-today__eyebrow,
@@ -754,16 +914,18 @@
 }
 
 .home-today__more {
-  display: inline-block;
-  margin-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
   font-size: 0.875rem;
   color: var(--brass-ink);
 }
 
 .home-today__heading {
-  font-size: 0.8125rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
   color: var(--color-fg-secondary);
 }
 
@@ -826,21 +988,42 @@
   margin-top: 1.5rem;
 }
 
-.book-shelf__row {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.25rem;
-  height: 15rem;
-  padding: 0 0.25rem;
-  overflow-x: auto;
-  border-bottom: 3px solid var(--color-border-strong);
-  scrollbar-width: thin;
+.book-shelf__picker {
+  display: grid;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--color-fg-secondary);
 }
 
-.book-shelf__row li {
-  display: flex;
-  align-items: flex-end;
-  height: 100%;
+.book-shelf__picker select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-panel);
+  color: var(--color-fg-primary);
+  font: inherit;
+}
+
+.book-shelf__row {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .book-shelf__picker {
+    display: none;
+  }
+  .book-shelf__row {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.25rem;
+    height: 15rem;
+    min-inline-size: 0;
+    padding: 1rem 0.25rem 0;
+    overflow-x: auto;
+    border-bottom: 3px solid var(--color-border-strong);
+    scrollbar-width: thin;
+  }
 }
 
 .book-shelf__spine {
@@ -848,7 +1031,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 2.5rem;
+  flex: 0 0 2.75rem;
   height: var(--spine-height, 80%);
   padding: 0.75rem 0 0.5rem;
   border: 1px solid var(--color-border-subtle);
@@ -863,7 +1046,7 @@
   transform: translateY(-0.375rem);
 }
 
-.book-shelf__spine[aria-expanded="true"] {
+.book-shelf__spine:has(:checked) {
   transform: translateY(-0.75rem);
   border-color: var(--spine-color);
   border-top-width: 4px;
@@ -880,18 +1063,16 @@
   max-height: calc(100% - 2.5rem);
 }
 
-.book-shelf__ticks {
+.book-shelf__spine:focus-within {
+  outline: 2px solid var(--brass-ink);
+  outline-offset: -3px;
+}
+.book-shelf__count {
   margin-top: auto;
-  display: grid;
-  grid-template-columns: repeat(3, 0.25rem);
-  gap: 0.1875rem;
+  font-size: 0.75rem;
+  color: var(--color-fg-muted);
+  font-variant-numeric: tabular-nums;
 }
-
-.book-shelf__ticks span {
-  height: 0.1875rem;
-  background: var(--spine-color);
-}
-
 .book-shelf__preview {
   margin-top: 1.25rem;
   padding: 1.25rem 1.5rem;
@@ -921,38 +1102,50 @@
 }
 
 .book-shelf__chapters {
-  margin-top: 0.875rem;
-  display: grid;
-  gap: 0.25rem;
-  padding-left: 1.25rem;
-  list-style: decimal;
-  font-size: 0.9375rem;
-  color: var(--color-fg-secondary);
-}
-
-.book-shelf__more {
   list-style: none;
-  margin-left: -1.25rem;
-  color: var(--color-fg-muted);
+  padding: 0;
+  margin: 1rem 0 0;
+  border-top: 1px solid var(--color-border-subtle);
 }
-
-.book-shelf__actions {
-  margin-top: 1rem;
+.book-shelf__chapters a {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  font-size: 0.875rem;
+  gap: 0.65rem;
+  align-items: baseline;
+  min-height: 44px;
+  padding: 0.65rem 0.25rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-fg-primary);
 }
-
-.book-shelf__start {
-  font-weight: 600;
+.book-shelf__chapters a:hover {
   color: var(--brass-ink);
 }
-
+.book-shelf__number,
+.book-shelf__arrow {
+  color: var(--color-fg-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.book-shelf__arrow {
+  margin-inline-start: auto;
+}
 .book-shelf__toc {
-  color: var(--color-fg-secondary);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--brass-ink);
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+@media (min-width: 48rem) {
+  .book-shelf__preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .book-shelf__chapters {
+    margin: 0;
+  }
 }
 
 /* ── ⑤ 知识连续体：页签与骨架 ───────────────────────────────────────── */

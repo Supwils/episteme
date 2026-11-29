@@ -3,6 +3,7 @@ import { withCanonicalPath } from "@/lib/article-canonical";
 import { extractExcerpt } from "@/lib/content-utils";
 import { getKnowledgeBaseBySlug, getAllKnowledgeBase } from "@/subjects/economics/lib/mdx";
 import { ArticleLayout } from "@/components/ArticleLayout";
+import Breadcrumb from "@/components/Breadcrumb";
 import { TableOfContents } from "@/components/TableOfContents";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 
@@ -54,6 +55,15 @@ export default async function KnowledgeBaseDetailPage({
       backHref="/economics/knowledge-base"
       url={`/economics/knowledge-base/${slug}`}
       backLabel="← 返回知识库"
+      breadcrumb={
+        <Breadcrumb
+          items={[
+            { label: "经济学", href: "/economics" },
+            { label: "知识库", href: "/economics/knowledge-base" },
+            { label: article.title },
+          ]}
+        />
+      }
       accent={accent}
       eyebrow={article.category}
       title={article.title}

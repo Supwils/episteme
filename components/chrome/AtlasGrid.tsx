@@ -7,11 +7,8 @@ import { Seal } from "@/components/design/Seal";
 import { ATLAS, type AtlasCluster, type AtlasDomain } from "@/lib/atlas";
 import { pigmentVar } from "@/lib/design/palette";
 import type { DomainClusterId } from "@/lib/domain-clusters";
+import { currentNavLocation } from "../nav-data";
 import "./atlas.css";
-
-function isCurrent(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
 
 /**
  * 图册（T-DESIGN-03b）：六簇六栏，每行一方学科印、名称、篇数、一句话。
@@ -44,16 +41,17 @@ function AtlasCell({
 }: {
   domain: AtlasDomain;
   cluster: DomainClusterId;
-  current: boolean;
+  current: ReturnType<typeof currentNavLocation>;
   onNavigate?: () => void;
   position?: { col: number; row: number };
 }) {
   return (
     <Link
       href={domain.href}
+      prefetch={false}
       data-col={position?.col}
       data-row={position?.row}
-      aria-current={current ? "page" : undefined}
+      aria-current={current}
       className="atlas-cell"
       onClick={onNavigate}
     >
@@ -127,7 +125,7 @@ function PanelGrid({
                 <AtlasCell
                   domain={domain}
                   cluster={cluster.id}
-                  current={isCurrent(pathname, domain.href)}
+                  current={currentNavLocation(pathname, domain.href)}
                   onNavigate={onNavigate}
                   position={{ col, row }}
                 />
@@ -141,7 +139,9 @@ function PanelGrid({
 }
 
 function SheetList({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
-  const here = ATLAS.find((cluster) => cluster.domains.some((d) => isCurrent(pathname, d.href)));
+  const here = ATLAS.find((cluster) =>
+    cluster.domains.some((domain) => currentNavLocation(pathname, domain.href))
+  );
   const [open, setOpen] = useState<DomainClusterId | null>(here?.id ?? null);
   return (
     <ul className="atlas-sheet">
@@ -166,7 +166,7 @@ function SheetList({ pathname, onNavigate }: { pathname: string; onNavigate?: ()
                   <AtlasCell
                     domain={domain}
                     cluster={cluster.id}
-                    current={isCurrent(pathname, domain.href)}
+                    current={currentNavLocation(pathname, domain.href)}
                     onNavigate={onNavigate}
                   />
                 </li>

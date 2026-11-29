@@ -1,5 +1,7 @@
 "use client";
 
+import type { RefObject } from "react";
+
 /**
  * Shared search box + filter chips + empty state for custom list pages
  * (economics, mathematics), following the DomainSectionListBrowser pattern.
@@ -15,6 +17,7 @@ export type ListFilterChip = {
 };
 
 export function ListSearchFilter({
+  searchInputRef,
   query,
   onQueryChange,
   chips,
@@ -27,6 +30,7 @@ export function ListSearchFilter({
   chipsLabel,
   focusAccentClass = "focus:border-accent-gold/60",
 }: {
+  searchInputRef: RefObject<HTMLInputElement | null>;
   query: string;
   onQueryChange: (q: string) => void;
   chips: ListFilterChip[];
@@ -45,6 +49,7 @@ export function ListSearchFilter({
     <div className="mb-10 flex flex-col gap-4">
       <div className="relative max-w-md">
         <input
+          ref={searchInputRef}
           type="search"
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
@@ -102,7 +107,13 @@ export function ListSearchFilter({
   );
 }
 
-export function ListEmptyState({ onReset }: { onReset: () => void }) {
+export function ListEmptyState({
+  searchInputRef,
+  onReset,
+}: {
+  searchInputRef: RefObject<HTMLInputElement | null>;
+  onReset: () => void;
+}) {
   return (
     <div className="border-border-faint bg-bg-panel border p-12 text-center">
       <p className="text-fg-muted font-mono text-[11px] tracking-[0.22em] uppercase">
@@ -112,7 +123,12 @@ export function ListEmptyState({ onReset }: { onReset: () => void }) {
         换个关键词，或
         <button
           type="button"
-          onClick={onReset}
+          onClick={({ currentTarget }) => {
+            if (currentTarget.ownerDocument.activeElement === currentTarget) {
+              searchInputRef.current?.focus();
+            }
+            onReset();
+          }}
           className="text-accent-gold ml-1 underline underline-offset-4 transition-opacity hover:opacity-80"
         >
           清除筛选

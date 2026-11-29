@@ -120,4 +120,14 @@ describe("graph wire v4", () => {
     expect(restored.get("c")).toEqual({ x: -301, y: 440 });
     expect(unpackGraphData(packGraphData(NODES, EDGES, REVISION)).initialPositions).toBeUndefined();
   });
+
+  it("falls back to a computed layout when the coordinates do not fit the topology", () => {
+    const packed = packGraphData(ALL_NODES, ALL_EDGES, REVISION);
+    for (const p of [[], [1, 2], Array(ALL_NODES.length * 2).fill(null)]) {
+      const restored = unpackGraphData(JSON.parse(JSON.stringify({ ...packed, p })));
+      expect(restored.initialPositions === undefined).toBe(true);
+      expect(restored.nodes.map((node) => node.id)).toEqual(ALL_NODES.map((node) => node.id));
+      expect(restored.edges).toEqual(ALL_EDGES);
+    }
+  });
 });

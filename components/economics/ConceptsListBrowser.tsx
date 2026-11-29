@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { SpotlightGrid } from "@/components/motion/SpotlightGrid";
 import { ListSearchFilter, ListEmptyState } from "@/components/ListSearchFilter";
@@ -27,6 +27,7 @@ export type ConceptItem = {
 };
 
 export function ConceptsListBrowser({ concepts }: { concepts: ConceptItem[] }) {
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
@@ -73,6 +74,7 @@ export function ConceptsListBrowser({ concepts }: { concepts: ConceptItem[] }) {
   return (
     <div>
       <ListSearchFilter
+        searchInputRef={searchInputRef}
         query={query}
         onQueryChange={setQuery}
         chips={chips}
@@ -87,6 +89,7 @@ export function ConceptsListBrowser({ concepts }: { concepts: ConceptItem[] }) {
 
       {filtered.length === 0 ? (
         <ListEmptyState
+          searchInputRef={searchInputRef}
           onReset={() => {
             setQuery("");
             setActiveCategory(null);

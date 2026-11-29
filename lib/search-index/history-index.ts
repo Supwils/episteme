@@ -21,7 +21,7 @@ export function indexHistory(
       subtitle: event.year < 0 ? `公元前${Math.abs(event.year)}年` : `${event.year}年`,
       content: event.desc,
       section: "history",
-      url: "/human-history/timeline",
+      url: `/human-history/events/${encodeURIComponent(event.title)}`,
       type: "event",
     });
   }
@@ -37,7 +37,7 @@ export function indexHistory(
         subtitle: String(fig.title ?? ""),
         content: String(fig.desc ?? ""),
         section: "history",
-        url: "/human-history/figures",
+        url: `/human-history/figures/${encodeURIComponent(name)}`,
         type: "figure",
       });
     }

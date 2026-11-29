@@ -13,7 +13,7 @@ export function DetailComparator() {
       </div>
       <label className="mt-5 block">
         <span className="text-fg-secondary mb-1 flex justify-between text-[12.5px]">
-          <span>放大窗位置</span>
+          <span>观察框位置</span>
           <span className="font-mono">{zoomX}%</span>
         </span>
         <input
@@ -22,7 +22,7 @@ export function DetailComparator() {
           max={78}
           value={zoomX}
           onChange={(event) => setZoomX(Number.parseInt(event.target.value, 10))}
-          aria-label="放大窗位置"
+          aria-label="观察框位置"
           className="w-full"
           style={{ accentColor: "var(--color-accent-gold)" }}
         />

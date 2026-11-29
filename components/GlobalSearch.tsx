@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef, type MouseEvent } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { getSearchHistory, addToSearchHistory } from "@/lib/search-history";
 import { trackEvent } from "@/lib/analytics";
@@ -12,6 +12,7 @@ import { SearchHistory, SearchHistoryHeader } from "./search/SearchHistory";
 import { SearchPreview } from "./search/SearchPreview";
 import { SearchResults } from "./search/SearchResults";
 import { searchResultDomId } from "./search/SearchResultItem";
+import { isPlainSearchLinkClick } from "./search/link-click";
 import { groupTitleResults, SEARCH_NO_RESULTS_EXITS } from "./search/types";
 import { useKnowledgeSearch } from "./search/useKnowledgeSearch";
 import "./search/search.css";
@@ -29,6 +30,7 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
   const location = `${pathname}?${searchParams.toString()}`;
   const previousLocationRef = useRef(location);
   const [open, setOpen] = useState(false);
+  const [draftQuery, setDraftQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const readerMovedSelection = useRef(false);
   const [history, setHistory] = useState<string[]>([]);
@@ -38,7 +40,17 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const openedOnMountRef = useRef(false);
 
-  const { query, setQuery, titleResults, bodyResults, searching, warmup } = useKnowledgeSearch();
+  const {
+    query,
+    setQuery,
+    titleResults,
+    bodyResults,
+    searching,
+    hasSettledResults,
+    titleUnavailable,
+    bodyUnavailable,
+    warmup,
+  } = useKnowledgeSearch();
 
   // Keyboard navigation walks this list top to bottom, so it must match the
   // visual grouping exactly (score order here would jump across sections).
@@ -55,6 +67,7 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
   }, []);
   const closeSearch = useCallback(() => {
     cancelPendingQuery();
+    setDraftQuery("");
     setQuery("");
     setOpen(false);
   }, [cancelPendingQuery, setQuery]);
@@ -73,6 +86,7 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
       cancelPendingQuery();
       // The input unmounts on close, so reopening must reset the query too —
       // otherwise the box is empty but last session's results still show.
+      setDraftQuery("");
       setQuery("");
       if (inputRef.current) inputRef.current.value = "";
       setActiveIndex(0);
@@ -85,6 +99,7 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
       if (e.isComposing || e.keyCode === 229) return;
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
+        if (e.repeat) return;
         if (open) closeSearch();
         else openSearch();
       }
@@ -108,8 +123,8 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
     setActiveIndex(0);
   }, [query]);
 
-  // Until the reader moves, Enter opens the top hit. After they move, a late
-  // title batch must not displace the result they picked from the body rows.
+  // Until the reader moves, Enter opens the top hit. A body hit can move to the
+  // title group when the title batch arrives and removes duplicate URLs.
   const previousResultsRef = useRef(flatResults);
   useEffect(() => {
     const previous = previousResultsRef.current;
@@ -121,20 +136,55 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
     }
     setActiveIndex((index) => {
       const selected = previous[index];
-      const moved = selected ? flatResults.indexOf(selected) : -1;
-      return moved === -1 ? 0 : moved;
+      if (!selected) return 0;
+      const moved = flatResults.indexOf(selected);
+      if (moved >= 0) return moved;
+      if (selected.snippet === undefined) return 0;
+      const replacement = flatResults.findIndex((result) => result.url === selected.url);
+      return Math.max(0, replacement);
     });
   }, [flatResults]);
 
   const trimmed = normalizeSearchQuery(query);
+  const trackSearch = useCallback(
+    (trackedQuery: string) => {
+      trackEvent({
+        type: "search",
+        query: trackedQuery,
+        ...(hasSettledResults && trackedQuery === trimmed
+          ? { resultCount: flatResults.length }
+          : {}),
+      });
+    },
+    [flatResults.length, hasSettledResults, trimmed]
+  );
   const showHistory = !trimmed && history.length > 0;
   // With no query the walkable list is the search history.
   const walkLength = trimmed ? flatResults.length : showHistory ? history.length : 0;
+
+  const handleHistoryChange = useCallback(
+    (source: HTMLButtonElement) => {
+      const nextHistory = getSearchHistory();
+      setHistory(nextHistory);
+      setActiveIndex((index) => {
+        const selected = history[index];
+        const remainingIndex = selected === undefined ? -1 : nextHistory.indexOf(selected);
+        return remainingIndex >= 0
+          ? remainingIndex
+          : Math.min(index, Math.max(0, nextHistory.length - 1));
+      });
+      if (document.activeElement === source && nextHistory.length < history.length) {
+        inputRef.current?.focus({ preventScroll: true });
+      }
+    },
+    [history]
+  );
 
   const handleHistoryClick = useCallback(
     (term: string) => {
       const normalized = normalizeSearchQuery(term);
       cancelPendingQuery();
+      setDraftQuery(normalized);
       setQuery(normalized);
       setActiveIndex(0);
       if (inputRef.current) inputRef.current.value = normalized;
@@ -168,13 +218,13 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
       if (typed && target) {
         e.preventDefault();
         addToSearchHistory(typed);
-        trackEvent({ type: "search", query: typed, resultCount: flatResults.length });
+        trackSearch(typed);
         closeSearch();
         router.push(target.url);
       } else if (typed) {
         e.preventDefault();
         addToSearchHistory(typed);
-        trackEvent({ type: "search", query: typed, resultCount: flatResults.length });
+        trackSearch(typed);
         closeSearch();
         router.push(`/search?q=${encodeURIComponent(typed)}`);
       } else {
@@ -197,6 +247,7 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
     router,
     handleHistoryClick,
     closeSearch,
+    trackSearch,
   ]);
 
   useEffect(() => {
@@ -206,6 +257,7 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
   const handleQueryChange = useCallback(
     (value: string) => {
       cancelPendingQuery();
+      setDraftQuery(normalizeSearchQuery(value));
       debounceRef.current = setTimeout(() => {
         debounceRef.current = null;
         setQuery(value);
@@ -217,18 +269,25 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
   const handleItemClick = useCallback(
     (url: string) => {
       addToSearchHistory(trimmed);
-      trackEvent({ type: "search", query: trimmed, resultCount: flatResults.length });
+      trackSearch(trimmed);
       closeSearch();
       router.push(url);
     },
-    [trimmed, flatResults.length, router, closeSearch]
+    [trimmed, trackSearch, router, closeSearch]
   );
 
   useEffect(() => cancelPendingQuery, [cancelPendingQuery]);
 
   if (!open) return null;
 
+  const closeOnLinkClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (isPlainSearchLinkClick(event)) closeSearch();
+  };
   const hasResults = flatResults.length > 0;
+  const showingCurrentQuery = Boolean(trimmed) && draftQuery === trimmed;
+  const unavailable = [titleUnavailable && "标题与主题", bodyUnavailable && "正文"]
+    .filter(Boolean)
+    .join("、");
   const activeId = trimmed
     ? flatResults[activeIndex]
       ? searchResultDomId(activeIndex)
@@ -267,12 +326,12 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
               plain content so AT never announces them as selectable items. */}
             {showHistory && (
               <>
-                <SearchHistoryHeader onHistoryChange={loadHistory} />
+                <SearchHistoryHeader onHistoryChange={handleHistoryChange} />
                 <SearchHistory
                   history={history}
                   activeIndex={activeIndex}
                   onHistoryClick={handleHistoryClick}
-                  onHistoryChange={loadHistory}
+                  onHistoryChange={handleHistoryChange}
                   onActivate={setActiveIndex}
                 />
               </>
@@ -294,6 +353,10 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
               </div>
             )}
 
+            <div role="status" className="gs-body-status">
+              {showingCurrentQuery && unavailable ? `${unavailable}搜索暂不可用` : null}
+            </div>
+
             {!trimmed && !showHistory && (
               <div className="gs-empty">
                 输入关键词开始搜索
@@ -306,7 +369,7 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
                       key={exit.href}
                       className="gs-empty-exit"
                       href={exit.href}
-                      onClick={closeSearch}
+                      onClick={closeOnLinkClick}
                     >
                       {exit.label}
                     </a>
@@ -315,21 +378,25 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
               </div>
             )}
 
-            {trimmed && searching && !hasResults && (
+            {showingCurrentQuery && searching && !hasResults && (
               <div className="gs-empty">正在检索「{trimmed}」…</div>
             )}
 
-            {trimmed && !searching && !hasResults && (
+            {showingCurrentQuery && !searching && !hasResults && (
               <div className="gs-empty">
-                未找到「{trimmed.length > 40 ? `${trimmed.slice(0, 40)}…` : trimmed}」相关结果
-                <span className="gs-empty-hint">试试更短的关键词，或直接输入记得的一句话</span>
+                {hasSettledResults && (
+                  <>
+                    未找到「{trimmed.length > 40 ? `${trimmed.slice(0, 40)}…` : trimmed}」相关结果
+                    <span className="gs-empty-hint">试试更短的关键词，或直接输入记得的一句话</span>
+                  </>
+                )}
                 <span className="gs-empty-exits">
                   {SEARCH_NO_RESULTS_EXITS.map((exit) => (
                     <a
                       key={exit.href}
                       className="gs-empty-exit"
                       href={exit.href}
-                      onClick={closeSearch}
+                      onClick={closeOnLinkClick}
                     >
                       {exit.label}
                     </a>
@@ -353,11 +420,11 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
           <span>
             <kbd className="gs-kbd-sm">esc</kbd> 关闭
           </span>
-          {trimmed && (
+          {draftQuery && (
             <a
               className="gs-footer-link"
-              href={`/search?q=${encodeURIComponent(trimmed)}`}
-              onClick={closeSearch}
+              href={`/search?q=${encodeURIComponent(draftQuery)}`}
+              onClick={closeOnLinkClick}
             >
               查看全部结果
             </a>

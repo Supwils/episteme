@@ -1,7 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { TRANSLATION_PAIRS, translationPairById } from "@/lib/literature/translation-pairs";
+import {
+  TRANSLATION_PAIRS,
+  translationPairById,
+  type TranslationSide,
+} from "@/lib/literature/translation-pairs";
 
 export function TranslationComparator() {
   const [pairId, setPairId] = useState(TRANSLATION_PAIRS[0]!.id);
@@ -27,7 +31,7 @@ export function TranslationComparator() {
         ))}
       </div>
       <p className="text-fg-muted mb-3 text-[12px]">{pair.sourceLabel}</p>
-      <p className="text-fg-primary mb-4 text-[15px] leading-relaxed">
+      <p className="text-fg-primary mb-4 text-[15px] leading-relaxed" lang={pair.sourceLang}>
         {pair.sourceLines.join("　")}
       </p>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -39,13 +43,9 @@ export function TranslationComparator() {
   );
 }
 
-function Side({
-  side,
-}: {
-  side: { translator: string; edition: string; lines: readonly string[] };
-}) {
+function Side({ side }: { side: TranslationSide }) {
   return (
-    <figure className="border-border-faint bg-bg-elevated rounded-xl border p-3">
+    <figure className="border-border-faint bg-bg-elevated rounded-xl border p-3" lang={side.lang}>
       <figcaption className="text-fg-muted mb-2 text-[12px]">
         {side.translator}
         <span className="mt-0.5 block">{side.edition}</span>

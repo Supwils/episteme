@@ -132,6 +132,7 @@ export function KnowledgeGraph({
     selection,
     requestedGraphView,
     setLayoutMode,
+    activeDomains: state.activeDomains,
     setActiveDomains,
   });
 
@@ -212,7 +213,6 @@ export function KnowledgeGraph({
     state.zoom,
     state.offsetX,
     state.offsetY,
-    state.focusedNodeIndex,
     state.selectedNodeId,
     layoutMode === "cognitive",
     {
@@ -221,14 +221,12 @@ export function KnowledgeGraph({
       rendererRef: state.rendererRef,
       positionsRef: state.positionsRef,
       cancelAnimRef: state.cancelAnimRef,
-      searchInputRef: state.searchInputRef,
       setHoveredNodeId: state.setHoveredNodeId,
       setSelectedNodeId: state.setSelectedNodeId,
       setSearchQuery: state.setSearchQuery,
       setZoom: state.setZoom,
       setOffsetX: state.setOffsetX,
       setOffsetY: state.setOffsetY,
-      setFocusedNodeIndex: state.setFocusedNodeIndex,
       setCursorPos: state.setCursorPos,
       setShowMinimap: state.setShowMinimap,
       nodeDomainMap: state.nodeDomainMap,
@@ -463,7 +461,6 @@ export function KnowledgeGraph({
           activeCuratedPathId={activeCuratedPath?.id ?? null}
           onCuratedPathChange={handleCuratedPathChange}
           isMobile={isMobile}
-          searchInputRef={state.searchInputRef}
           nodes={visibleNodes}
           pathStartId={state.pathStartId}
           pathEndId={state.pathEndId}
@@ -496,8 +493,7 @@ export function KnowledgeGraph({
           knowledgeLevel={knowledgeLevel}
           isMobile={isMobile}
           reducedMotion={reducedMotion}
-          visibleNodes={visibleNodes}
-          visibleEdges={visibleEdges}
+          crossDomainOnly={crossDomainOnly}
           spatialProjection={spatialProjection}
           spatialSummary={spatialSummary}
           spatialMinimap={spatialMinimap}

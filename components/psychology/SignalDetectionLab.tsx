@@ -54,7 +54,8 @@ export function SignalDetectionLab() {
       <p className="text-fg-secondary mt-4 text-[14.5px] leading-relaxed">
         由击中率与虚报率算回的 d′ 是 {formatSigned(recoveredD)}，判断标准 c 是{" "}
         {formatSigned(recoveredC)}
-        。信号和噪声各半时，正确率是 {formatPercent(accuracy)}。只移动标准时，d′ 停住，正确率会变。
+        。信号和噪声各半时，正确率是 {formatPercent(accuracy)}。只移动标准时，d′ 保持不变。
+        {separation === 0 ? "两条分布重合，正确率始终为 50%。" : "两条分布分离，正确率可能变化。"}
       </p>
       <p className="sr-only" aria-live="polite">
         {`分布距离 ${formatSigned(separation)}，判断标准 ${formatSigned(criterion)}。击中 ${formatPercent(rates.hit)}，虚报 ${formatPercent(rates.falseAlarm)}。算回的 d′ ${formatSigned(recoveredD)}。示意，不是被试成绩。`}

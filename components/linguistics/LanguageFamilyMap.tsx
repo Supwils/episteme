@@ -130,11 +130,13 @@ export function LanguageFamilyMap() {
     () => [...new Set(LANGUAGE_PROFILES.map((language) => language.family))].sort(),
     []
   );
-  const selected =
-    LANGUAGE_PROFILES.find((language) => language.id === selectedId) ?? LANGUAGE_PROFILES[0]!;
   const visibleLanguages = LANGUAGE_PROFILES.filter(
     (language) => family === "all" || language.family === family
   );
+  const selected =
+    visibleLanguages.find((language) => language.id === selectedId) ??
+    visibleLanguages[0] ??
+    LANGUAGE_PROFILES[0]!;
   const legendEntries = useMemo(() => {
     if (mode === "genealogy") {
       return families.map((name) => ({ name, color: familyColor(name) }));

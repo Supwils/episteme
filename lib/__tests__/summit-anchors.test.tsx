@@ -1,7 +1,9 @@
 // @vitest-environment happy-dom
 import { renderToStaticMarkup } from "react-dom/server";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { SummitDirectory } from "@/app/knowledge-summit/SummitDirectory";
+import { SummitHashPanel } from "@/app/knowledge-summit/[domain]/SummitHashPanel";
 import { panelNodeFromElement, summitIndexFromHash } from "@/app/knowledge-summit/summit-dom";
 import { summitAnchor, summitNodeHref } from "@/lib/summit-anchor";
 import { summitCatalog } from "@/lib/summit-catalog";
@@ -12,9 +14,25 @@ const publishedArticle = "/philosophy/concepts/effective-altruism-detail";
 const model = buildSummitModel();
 const article = model.nodes.find((node) => node.url === publishedArticle)!;
 
-afterEach(() => document.body.replaceChildren());
+afterEach(() => {
+  cleanup();
+  document.body.replaceChildren();
+  window.history.replaceState(null, "", "/");
+});
 
 describe("summit deep links", () => {
+  it("resolves CJK article paths in either URL form", () => {
+    const buoyancy = "/universe-physics/knowledge-base/物理学--buoyancy";
+    expect(summitLocateForUrl(`${encodeURI(buoyancy)}?path=physics-grand-tour#flow`)).toEqual({
+      domain: "universe-physics",
+      nodeId: "physics:kb:物理学--buoyancy",
+    });
+    expect(summitLocateForUrl("/human-history/figures/孔子")).toEqual({
+      domain: "human-history",
+      nodeId: "history:figure-孔子",
+    });
+  });
+
   it("keeps the published anchor for effective altruism when its array position changes", () => {
     // Render the directory without hydration, at a position reserved for a different old article.
     const moved = { ...article, index: 0, neighbors: [], prereq: [] };
@@ -50,5 +68,59 @@ describe("summit deep links", () => {
     expect(url.pathname).toBe(`/knowledge-summit/${neighbor.routeDomain}`);
     expect(summitIndexFromHash(url.hash)).toBe(1);
     expect(summitIndexFromHash("#summit-id-%")).toBeNull();
+  });
+
+  function mountPhilosophyPanel() {
+    const domain = "philosophy";
+    const source = model.nodes.find((node) => node.id === "philosophy:african-philosophy")!;
+    const plato = model.nodes.find((node) => node.id === "philosophy:plato")!;
+    expect(source.prereq).toContain(plato.index);
+    const nodes = [
+      { ...source, index: 0, prereq: [1], neighbors: [] },
+      { ...plato, index: 1, prereq: [], neighbors: [] },
+    ];
+    const path = `/knowledge-summit/${domain}?view=compact`;
+    const hashFor = (id: string) => `#${encodeURIComponent(summitAnchor(id))}`;
+    const state = { __NA: true, view: "compact" };
+    window.history.replaceState(state, "", path + hashFor(source.id));
+    render(
+      <>
+        <SummitHashPanel domain={domain} />
+        <SummitDirectory groups={summitCatalog(nodes)} nodes={nodes} />
+      </>
+    );
+    return { path, state, platoHash: hashFor(plato.id) };
+  }
+
+  it("keeps query and history state on related nodes and removes its own hash on close", () => {
+    const { state, platoHash } = mountPhilosophyPanel();
+    const historyLength = window.history.length;
+    expect(screen.getByRole("dialog", { name: "非洲哲学" })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "在山上查看" }));
+    expect(screen.getByRole("dialog", { name: "柏拉图" })).toBeTruthy();
+    expect(window.location.hash).toBe(platoHash);
+    expect(window.location.search).toBe("?view=compact");
+    expect(window.history.state).toEqual(state);
+
+    fireEvent.click(screen.getByRole("button", { name: "关闭" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(window.location.hash).toBe("");
+    expect(window.location.search).toBe("?view=compact");
+    expect(window.history.state).toEqual(state);
+    expect(window.history.length).toBe(historyLength);
+  });
+
+  it("does not erase an unrelated hash and follows a later location change", () => {
+    const { path, state, platoHash } = mountPhilosophyPanel();
+    window.history.replaceState(state, "", `${path}#summit-catalog-title`);
+    fireEvent.click(screen.getByRole("button", { name: "关闭" }));
+    expect(window.location.hash).toBe("#summit-catalog-title");
+
+    act(() => {
+      window.history.replaceState(state, "", path + platoHash);
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+    expect(screen.getByRole("dialog", { name: "柏拉图" })).toBeTruthy();
   });
 });

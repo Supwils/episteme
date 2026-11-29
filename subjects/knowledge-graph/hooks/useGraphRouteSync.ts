@@ -16,9 +16,11 @@ export function useGraphRouteNormalization({
   selection,
   requestedGraphView,
   setLayoutMode,
+  activeDomains,
   setActiveDomains,
 }: RouteContext & {
   setLayoutMode: (mode: GraphLayoutMode) => void;
+  activeDomains: Set<string>;
   setActiveDomains: (domains: Set<string>) => void;
 }) {
   const {
@@ -35,7 +37,7 @@ export function useGraphRouteNormalization({
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const appliedDomainRef = useRef<string | null>(null);
+  const appliedDomainRef = useRef<{ id: string; previousDomains: Set<string> | null } | null>(null);
   const appliedConfluenceRef = useRef<string | null>(null);
   useEffect(() => {
     if (!requestedFrontierValue || requestedFrontierStatus) return;
@@ -123,13 +125,32 @@ export function useGraphRouteNormalization({
       router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
       return;
     }
-    if (!requestedDomainId || appliedDomainRef.current === requestedDomainId) return;
-    appliedDomainRef.current = requestedDomainId;
+    if (!requestedDomainId) {
+      const previousDomains = appliedDomainRef.current?.previousDomains;
+      appliedDomainRef.current = null;
+      if (previousDomains && !activeConfluence) setActiveDomains(previousDomains);
+      return;
+    }
+    if (appliedDomainRef.current?.id === requestedDomainId) return;
+    appliedDomainRef.current = {
+      id: requestedDomainId,
+      previousDomains: appliedDomainRef.current?.previousDomains ?? activeDomains,
+    };
     setActiveDomains(new Set([requestedDomainId]));
-  }, [pathname, requestedDomainId, requestedDomainIsValid, router, searchParams, setActiveDomains]);
+  }, [
+    activeConfluence,
+    activeDomains,
+    pathname,
+    requestedDomainId,
+    requestedDomainIsValid,
+    router,
+    searchParams,
+    setActiveDomains,
+  ]);
 
   const clearAppliedDomain = useCallback(() => {
-    appliedDomainRef.current = null;
+    // Keep the current id until the URL update arrives, so it cannot undo a manual toggle.
+    if (appliedDomainRef.current) appliedDomainRef.current.previousDomains = null;
   }, []);
   const clearAppliedConfluence = useCallback(() => {
     appliedConfluenceRef.current = null;

@@ -64,16 +64,21 @@ export function parseSummitCards(value: unknown): SummitCardFile | null {
   const record = value as SummitCardFile;
   if (record.v !== SUMMIT_CARDS_VERSION) return null;
   if (
-    !Array.isArray(record.l) ||
-    !Array.isArray(record.u) ||
-    !Array.isArray(record.p) ||
-    !Array.isArray(record.n)
+    ![record.l, record.u, record.p, record.n].every(
+      (column) => Array.isArray(column) && column.every((entry) => typeof entry === "string")
+    )
   ) {
     return null;
   }
   if (record.l.length === 0 || record.u.length !== record.l.length) return null;
   if (record.p.length !== record.l.length || record.n.length !== record.l.length) return null;
-  if (!record.d || typeof record.d !== "object") return null;
+  if (
+    !record.d ||
+    typeof record.d !== "object" ||
+    Array.isArray(record.d) ||
+    !Object.values(record.d).every((description) => typeof description === "string")
+  )
+    return null;
   return record;
 }
 

@@ -270,13 +270,7 @@ const COLLECTION_SCOPES: readonly AuditScope[] = [
   },
 ];
 
-// Practice is a shared collection across every published domain.
-export const CONTENT_REACHABILITY_AUDIT_SCOPES: readonly AuditScope[] = COLLECTION_SCOPES.map(
-  (scope) => ({
-    ...scope,
-    sections: [...scope.sections, "practice"],
-  })
-);
+export const CONTENT_REACHABILITY_AUDIT_SCOPES: readonly AuditScope[] = COLLECTION_SCOPES;
 
 const routePrefix = (scope: AuditScope): string => scope.contentDirectory ?? scope.domain;
 

@@ -94,9 +94,24 @@ describe("inline math keyboard access", () => {
     expect(disconnect).toHaveBeenCalledTimes(2);
   });
 
-  it("preserves focusable server markup when ResizeObserver is unavailable", () => {
+  it("measures overflowing math and cleans up resize when ResizeObserver is unavailable", () => {
     vi.stubGlobal("ResizeObserver", undefined);
-    const { container } = render(<Prose />);
-    expect(container.querySelectorAll('[tabindex="0"]').length).toBe(2);
+    const view = render(<Prose />);
+    const root = view.container.firstElementChild as HTMLElement;
+    const [short, long] = root.querySelectorAll<HTMLElement>(".md-math-inline");
+    expect(short!.hasAttribute("tabindex")).toBe(false);
+    expect(long!.hasAttribute("data-overflow")).toBe(true);
+    expect(long!.tabIndex).toBe(0);
+    expect(long!.getAttribute("aria-description")).toContain("左右方向键");
+
+    root.dataset.width = "640";
+    window.dispatchEvent(new Event("resize"));
+    expect(long!.hasAttribute("data-overflow")).toBe(false);
+    expect(long!.hasAttribute("tabindex")).toBe(false);
+
+    view.unmount();
+    root.dataset.width = "272";
+    window.dispatchEvent(new Event("resize"));
+    expect(long!.hasAttribute("data-overflow")).toBe(false);
   });
 });

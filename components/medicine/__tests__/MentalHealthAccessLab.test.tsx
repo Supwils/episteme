@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import React from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { MentalHealthAccessLab } from "../MentalHealthAccessLab";
 
@@ -34,6 +34,21 @@ describe("MentalHealthAccessLab", () => {
       expect(screen.getByRole("button", { name: scenario }).getAttribute("aria-pressed")).toBe(
         "false"
       );
+    }
+  });
+
+  it("gives the wide graph and table named keyboard focus targets", () => {
+    render(<MentalHealthAccessLab />);
+
+    const graph = screen.getByRole("region", { name: "可横向滚动的级联图" });
+    const data = screen.getByRole("region", { name: "可横向滚动的级联数据表" });
+    expect(within(graph).getByRole("img", { name: /心理健康服务有效覆盖级联/ })).toBeTruthy();
+    expect(within(data).getByRole("table", { name: /心理健康服务照护级联/ })).toBeTruthy();
+
+    for (const region of [graph, data]) {
+      expect(region.tabIndex).toBe(0);
+      region.focus();
+      expect(document.activeElement).toBe(region);
     }
   });
 });

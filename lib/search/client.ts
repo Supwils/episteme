@@ -15,8 +15,14 @@ export const SEARCH_WORKER_TIMEOUT_MS = 4000;
  *  redo exactly that work on the UI thread on slow connections. */
 export const SEARCH_WORKER_COLD_TIMEOUT_MS = 20000;
 
+export interface SearchOptions {
+  signal?: AbortSignal;
+  /** Distinguishes an unavailable title index from a completed empty search. */
+  onUnavailable?: () => void;
+}
+
 export interface SearchClient {
-  search(query: string, limit?: number): Promise<SearchHit[]>;
+  search(query: string, limit?: number, options?: SearchOptions): Promise<SearchHit[]>;
   /** Start loading + parsing the index before the first query (overlay open). */
   warmup(): void;
   dispose(): void;
@@ -38,12 +44,34 @@ function createMainThreadClient(): SearchClient {
   let idleHandle: number | null = null;
 
   const engine = () => {
-    enginePromise ??= Promise.all([import("./artifact"), import("./engine")])
-      .then(([{ loadArtifact }, { loadEngine }]) => loadArtifact().then(loadEngine))
-      .catch(() => {
-        enginePromise = null;
-        return null;
+    if (enginePromise) return enginePromise;
+
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const deadline = new Promise<null>((resolve) => {
+      timer = setTimeout(() => {
+        controller.abort();
+        resolve(null);
+      }, SEARCH_WORKER_COLD_TIMEOUT_MS);
+    });
+    const load = Promise.all([
+      import("./artifact"),
+      import("./engine"),
+      import("./validate-artifact"),
+    ]).then(async ([{ loadArtifact }, { loadEngine }, { validateSearchIndexArtifact }]) => {
+      if (controller.signal.aborted) return null;
+      const artifact = await loadArtifact(controller.signal);
+      return controller.signal.aborted ? null : loadEngine(validateSearchIndexArtifact(artifact));
+    });
+    // Settle searches even if the response body does not react to abort.
+    const attempt: Promise<SearchEngine | null> = Promise.race([load, deadline])
+      .catch(() => null)
+      .then((result) => {
+        clearTimeout(timer);
+        if (!result && enginePromise === attempt) enginePromise = null;
+        return result;
       });
+    enginePromise = attempt;
     return enginePromise;
   };
 
@@ -53,12 +81,17 @@ function createMainThreadClient(): SearchClient {
   };
 
   return {
-    async search(query, limit = 20) {
+    async search(query, limit = 20, { onUnavailable, signal } = {}) {
+      if (signal?.aborted) return [];
       if (idleHandle !== null && typeof cancelIdleCallback === "function") {
         cancelIdleCallback(idleHandle);
         idleHandle = null;
       }
-      return (await engine())?.search(query, limit) ?? [];
+      const loaded = await engine();
+      if (signal?.aborted) return [];
+      if (loaded) return loaded.search(query, limit);
+      onUnavailable?.();
+      return [];
     },
     warmup() {
       if (enginePromise || idleHandle !== null) return;
@@ -81,8 +114,9 @@ function createMainThreadClient(): SearchClient {
 type PendingSearch = {
   query: string;
   limit: number;
+  options: SearchOptions;
   resolve: (hits: SearchHit[]) => void;
-  timer: ReturnType<typeof setTimeout>;
+  cleanup: () => void;
 };
 
 /** Title-index hits must be same-origin article paths. A compromised or
@@ -113,14 +147,24 @@ function createWorkerClient(): SearchClient | null {
   let nextId = 1;
   let failed = false;
   let ready = false;
+  let retryFromId: number | null = null;
   const pending = new Map<number, PendingSearch>();
 
   const takePending = (id: number): PendingSearch | undefined => {
     const item = pending.get(id);
     if (!item) return undefined;
     pending.delete(id);
-    clearTimeout(item.timer);
+    item.cleanup();
     return item;
+  };
+
+  const resolveOnMain = async (item: PendingSearch) => {
+    try {
+      item.resolve(safeHits(await main.search(item.query, item.limit, item.options)));
+    } catch {
+      if (!item.options.signal?.aborted) item.options.onUnavailable?.();
+      item.resolve([]);
+    }
   };
 
   const failToMain = async () => {
@@ -128,15 +172,10 @@ function createWorkerClient(): SearchClient | null {
     failed = true;
     const waiting = [...pending.values()];
     pending.clear();
-    for (const item of waiting) clearTimeout(item.timer);
+    for (const item of waiting) item.cleanup();
     worker.terminate();
-    for (const item of waiting) {
-      try {
-        item.resolve(safeHits(await main.search(item.query, item.limit)));
-      } catch {
-        item.resolve([]);
-      }
-    }
+    // The entire failed batch shares one main-thread load and its deadline.
+    await Promise.all(waiting.map(resolveOnMain));
   };
 
   worker.onerror = () => {
@@ -145,35 +184,63 @@ function createWorkerClient(): SearchClient | null {
 
   worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
     const data = event.data;
-    if (!data) return;
+    if (failed || !data) return;
     if (data.type === "error") {
-      void failToMain();
+      if (data.id === undefined) return; // Warmup has no waiting search.
+      const item = pending.get(data.id);
+      if (!item) return;
+      if (retryFromId !== null && data.id >= retryFromId) {
+        void failToMain();
+        return;
+      }
+      // All requests already sent may share the same failed index load.
+      retryFromId ??= nextId;
+      ready = false;
+      takePending(data.id);
+      void resolveOnMain(item);
       return;
     }
     if (data.type === "ready") {
       ready = true;
+      retryFromId = null;
       return;
     }
     if (data.type === "result") {
-      ready = true;
       const item = takePending(data.id);
       if (!item) return;
+      if (retryFromId === null || data.id >= retryFromId) {
+        ready = true;
+        retryFromId = null;
+      }
       item.resolve(safeHits(data.hits));
     }
   };
 
   return {
-    async search(query, limit = 20) {
-      if (failed) return safeHits(await main.search(query, limit));
+    async search(query, limit = 20, options = {}) {
+      const { signal } = options;
+      if (signal?.aborted) return [];
+      if (failed) return safeHits(await main.search(query, limit, options));
       const id = nextId++;
       return new Promise<SearchHit[]>((resolve) => {
+        const abort = () => takePending(id)?.resolve([]);
         const timer = setTimeout(
           () => {
             void failToMain();
           },
           ready ? SEARCH_WORKER_TIMEOUT_MS : SEARCH_WORKER_COLD_TIMEOUT_MS
         );
-        pending.set(id, { query, limit, resolve, timer });
+        pending.set(id, {
+          query,
+          limit,
+          options,
+          resolve,
+          cleanup: () => {
+            clearTimeout(timer);
+            signal?.removeEventListener("abort", abort);
+          },
+        });
+        signal?.addEventListener("abort", abort, { once: true });
         const message: WorkerRequest = { type: "search", id, query, limit };
         try {
           worker.postMessage(message);
@@ -197,7 +264,7 @@ function createWorkerClient(): SearchClient | null {
     dispose() {
       failed = true;
       for (const item of pending.values()) {
-        clearTimeout(item.timer);
+        item.cleanup();
         item.resolve([]);
       }
       pending.clear();
@@ -211,6 +278,6 @@ export function createSearchClient(): SearchClient {
   const client = createWorkerClient() ?? createMainThreadClient();
   return {
     ...client,
-    search: (query, limit) => client.search(normalizeSearchQuery(query), limit),
+    search: (query, limit, options) => client.search(normalizeSearchQuery(query), limit, options),
   };
 }

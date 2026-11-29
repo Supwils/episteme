@@ -2,6 +2,7 @@
 import React from "react";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { describe, it, expect, afterEach } from "vitest";
+import MathematiciansPage from "@/app/mathematics/mathematicians/page";
 import { MathematiciansListBrowser } from "../mathematics/MathematiciansListBrowser";
 import type { MathematicianItem } from "../mathematics/MathematiciansListBrowser";
 
@@ -74,13 +75,20 @@ describe("MathematiciansListBrowser", () => {
     expect(screen.queryByText("高斯")).toBeTruthy();
   });
 
-  it("shows an empty state with a reset action when nothing matches", () => {
-    renderBrowser();
-    fireEvent.change(screen.getByLabelText("搜索数学家"), {
+  it("returns keyboard focus to the search box when clearing the published directory", () => {
+    render(<MathematiciansPage />);
+    const input = screen.getByRole("searchbox", { name: "搜索数学家" });
+    fireEvent.change(input, {
       target: { value: "不存在的数学家" },
     });
     expect(screen.getByText("没有匹配的条目")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "清除筛选" }));
-    expect(screen.queryByText("欧几里得")).toBeTruthy();
+    const clear = screen.getByRole("button", { name: "清除筛选" });
+    clear.focus();
+    expect(document.activeElement).toBe(clear);
+    fireEvent.click(clear);
+    expect(screen.getByRole("link", { name: /欧几里得/ }).getAttribute("href")).toBe(
+      "/mathematics/mathematicians/euclid"
+    );
+    expect(document.activeElement === input).toBe(true);
   });
 });

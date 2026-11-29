@@ -107,6 +107,8 @@ export function isKnowledgeGapJourney(value: unknown): value is KnowledgeGapJour
   return (
     journey.edges.every(
       (edge) =>
+        typeof edge === "object" &&
+        edge !== null &&
         typeof edge.sourceId === "string" &&
         typeof edge.targetId === "string" &&
         stepIds.has(edge.sourceId) &&
@@ -114,7 +116,11 @@ export function isKnowledgeGapJourney(value: unknown): value is KnowledgeGapJour
     ) &&
     journey.knownBoundary.every(isReference) &&
     journey.relationReleases.every(
-      (release) => typeof release.releaseId === "string" && typeof release.version === "string"
+      (release) =>
+        typeof release === "object" &&
+        release !== null &&
+        typeof release.releaseId === "string" &&
+        typeof release.version === "string"
     ) &&
     journey.relationIds.every((relationId) => typeof relationId === "string") &&
     Object.entries(journey.checkpoints).every(
@@ -127,6 +133,13 @@ export function isKnowledgeGapJourney(value: unknown): value is KnowledgeGapJour
   );
 }
 
+export function compareKnowledgeGapJourneyRecency(
+  left: KnowledgeGapJourney,
+  right: KnowledgeGapJourney
+): number {
+  return Date.parse(right.updatedAt) - Date.parse(left.updatedAt);
+}
+
 export function createKnowledgeGapJourneyArchive(
   journeys: readonly KnowledgeGapJourney[],
   exportedAt = new Date().toISOString()
@@ -137,7 +150,7 @@ export function createKnowledgeGapJourneyArchive(
     exportedAt,
     journeys: journeys
       .slice()
-      .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
+      .sort(compareKnowledgeGapJourneyRecency)
       .slice(0, MAX_KNOWLEDGE_GAP_JOURNEYS),
   };
 }
@@ -196,6 +209,6 @@ export function mergeKnowledgeGapJourneyArchive(
     }
   }
   return [...merged.values()]
-    .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
+    .sort(compareKnowledgeGapJourneyRecency)
     .slice(0, MAX_KNOWLEDGE_GAP_JOURNEYS);
 }

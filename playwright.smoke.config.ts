@@ -35,7 +35,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm exec next start -p 3068",
+    command: "pnpm exec next start -H 127.0.0.1 -p 3068",
     url: "http://127.0.0.1:3068",
     reuseExistingServer: !isCI,
     timeout: 30_000,

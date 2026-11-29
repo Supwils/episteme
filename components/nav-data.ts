@@ -23,10 +23,18 @@ export interface NavGroup {
   sections: NavSection[];
 }
 
+export function currentNavLocation(
+  pathname: string,
+  href: string
+): "page" | "location" | undefined {
+  if (pathname === href) return "page";
+  if (pathname.startsWith(`${href}/`)) return "location";
+}
+
 /**
  * Cross-domain entry points. The 22 domains themselves are not listed here:
  * the header's six cluster buttons and 全部领域 open the atlas panel, which is
- * derived from DOMAINS (lib/atlas.ts).
+ * derived from the domain identities (lib/atlas.ts).
  */
 export const EXPLORE_GROUP: NavGroup = {
   label: "探索",

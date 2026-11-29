@@ -70,6 +70,7 @@ export type LifeScienceDialogue = {
   field: string;
   tags: string[];
   body: string;
+  updated?: string;
 };
 
 export type PhylogeneticNode = {

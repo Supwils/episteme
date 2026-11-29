@@ -56,7 +56,7 @@ export function DomainCardLink({
       return;
     }
     const cardPlate = event.currentTarget.querySelector<SVGElement>(".domain-card__plate");
-    if (!cardPlate) return;
+    if (!cardPlate?.getClientRects().length) return;
     event.preventDefault();
 
     cardPlate.style.viewTransitionName = TRANSITION_NAME;

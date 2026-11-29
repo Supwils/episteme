@@ -1,13 +1,17 @@
 import "../../styles/pages/knowledge.css";
 import { withCanonicalPath } from "@/lib/article-canonical";
+import { OfflineArticle } from "@/components/article/OfflineArticle";
 import Link from "next/link";
 import { serializeJsonLd } from "@/lib/jsonld";
 import { notFound } from "next/navigation";
 import { getAllArticles, getArticleBySlug } from "@/lib/knowledge-base";
+import { fencedCode, splitMarkdownFences } from "@/lib/markdown-fences";
+import { parseHeadingLine, takeHeadingId } from "@/lib/markdown-heading";
 import { resolveWikiLink } from "@/lib/wiki-link-index";
 import { SITE_URL } from "@/lib/constants";
 import { Backlinks } from "@/components/Backlinks";
 import { redirectIfMerged } from "@/lib/merged-articles";
+import { isSafeHref } from "@/lib/urls";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -95,33 +99,42 @@ function renderMarkdown(content: string, resolveLink: LinkResolver): React.React
     });
   };
 
-  const blocks = content.split("\n\n");
+  const blocks = splitMarkdownFences(content).flatMap(({ text, fenced }) =>
+    fenced ? [text] : text.split("\n\n")
+  );
+  const headingIds = new Set<string>();
   return blocks.map((block, i) => {
+    const diagram = fencedCode(block);
+    if (diagram) {
+      return (
+        <pre
+          key={i}
+          tabIndex={0}
+          className="my-6 overflow-x-auto rounded-md p-4 font-mono text-sm"
+          style={{ backgroundColor: "var(--bg-elev)", color: "var(--parchment)" }}
+        >
+          <code>{diagram.code}</code>
+        </pre>
+      );
+    }
     const text = block.trim();
     if (!text) return null;
 
     if (text.startsWith("# ")) {
       return null;
     }
-    if (text.startsWith("## ")) {
+    const heading = text.match(/^(#{2,4}) ([\s\S]+)$/);
+    if (heading) {
+      const Tag = `h${heading[1]!.length}` as "h2" | "h3" | "h4";
+      const parsed = parseHeadingLine(heading[2]!);
       return (
-        <h2 key={i} className="kb-detail-h2">
-          {text.slice(3)}
-        </h2>
-      );
-    }
-    if (text.startsWith("### ")) {
-      return (
-        <h3 key={i} className="kb-detail-h3">
-          {text.slice(4)}
-        </h3>
-      );
-    }
-    if (text.startsWith("#### ")) {
-      return (
-        <h4 key={i} className="kb-detail-h4">
-          {text.slice(5)}
-        </h4>
+        <Tag
+          key={i}
+          id={takeHeadingId(parsed.id, headingIds)}
+          className={`kb-detail-${Tag} scroll-mt-24`}
+        >
+          {parsed.text}
+        </Tag>
       );
     }
     if (text.startsWith("> ")) {
@@ -206,7 +219,8 @@ export default async function KnowledgeArticlePage({ params }: Props) {
     ? article.filePath.slice(0, article.filePath.lastIndexOf("/"))
     : "";
   const resolveLink = (target: string): string | null => {
-    if (!target.endsWith(".md") || /^https?:/i.test(target)) return null;
+    if (isSafeHref(target)) return target.trim();
+    if (!target.endsWith(".md")) return null;
     const stack = currentDir ? currentDir.split("/") : [];
     for (const seg of target.replace(/\.md$/, "").split("/")) {
       if (seg === "..") stack.pop();
@@ -238,13 +252,13 @@ export default async function KnowledgeArticlePage({ params }: Props) {
       "@type": "WebPage",
       "@id": `${SITE_URL}/human-history/knowledge/${slug}`,
     },
-    datePublished: article.date || "2026-01-01",
-    dateModified: article.date || "2026-06-03",
+    ...(article.updated ? { dateModified: article.updated } : {}),
     keywords: article.tags?.join(", ") || "",
   };
 
   return (
     <div className="kb-detail-page">
+      <OfflineArticle url={`/human-history/knowledge/${article.slug}`} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}

@@ -23,6 +23,7 @@ import {
 } from "@/lib/mental-health-tour-comparison-store";
 import {
   importAdolescentServiceLabSnapshots,
+  mergeAdolescentServiceLabSnapshots,
   useAdolescentServiceLabSnapshots,
 } from "@/lib/medicine/adolescent-service-lab-store";
 
@@ -46,6 +47,7 @@ export function KnowledgeJourneyArchiveActions({
   journeys: readonly KnowledgeGapJourney[];
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const readVersionRef = useRef(0);
   const comparison = useMentalHealthComparisonRecord();
   const serviceLabSnapshots = useAdolescentServiceLabSnapshots();
   const [incoming, setIncoming] = useState<LocalRouteArchive | null>(null);
@@ -57,10 +59,25 @@ export function KnowledgeJourneyArchiveActions({
     () => (incoming ? previewKnowledgeGapJourneyImport(journeys, incoming.journeys) : null),
     [incoming, journeys]
   );
-  const newSnapshotCount = useMemo(() => {
-    if (!incoming) return 0;
+  const snapshotPreview = useMemo(() => {
+    if (!incoming || incoming.serviceLabSnapshots.length === 0) return null;
     const existingIds = new Set(serviceLabSnapshots.map((snapshot) => snapshot.id));
-    return incoming.serviceLabSnapshots.filter((snapshot) => !existingIds.has(snapshot.id)).length;
+    const incomingNewCount = incoming.serviceLabSnapshots.filter(
+      (snapshot) => !existingIds.has(snapshot.id)
+    ).length;
+    const retained = mergeAdolescentServiceLabSnapshots(
+      serviceLabSnapshots,
+      incoming.serviceLabSnapshots
+    );
+    const retainedExistingCount = retained.filter((snapshot) =>
+      existingIds.has(snapshot.id)
+    ).length;
+    const addedCount = retained.length - retainedExistingCount;
+    return {
+      addedCount,
+      discardedIncomingCount: incomingNewCount - addedCount,
+      evictedExistingCount: existingIds.size - retainedExistingCount,
+    };
   }, [incoming, serviceLabSnapshots]);
   const hasArchiveData =
     journeys.length > 0 || comparison !== null || serviceLabSnapshots.length > 0;
@@ -71,6 +88,7 @@ export function KnowledgeJourneyArchiveActions({
   };
 
   const closePreview = () => {
+    readVersionRef.current += 1;
     setIncoming(null);
     setResolution("keep-existing");
   };
@@ -100,23 +118,24 @@ export function KnowledgeJourneyArchiveActions({
           className="sr-only"
           aria-label="导入路线档案 JSON"
           onChange={async (event) => {
-            const file = event.target.files?.[0];
+            const file = event.currentTarget.files?.[0];
             if (!file) return;
+            event.currentTarget.value = "";
+            closePreview();
+            const version = readVersionRef.current;
+            setImportError(null);
             try {
-              const parsed = parseLocalRouteArchive(await readBoundedJson(file));
+              const value = await readBoundedJson(file);
+              if (readVersionRef.current !== version) return;
+              const parsed = parseLocalRouteArchive(value);
               if (!parsed.ok) {
                 setImportError(parsed.error);
-                setIncoming(null);
               } else {
                 setIncoming(parsed.archive);
-                setImportError(null);
-                setResolution("keep-existing");
               }
             } catch {
-              setImportError("invalid-json");
-              setIncoming(null);
+              if (readVersionRef.current === version) setImportError("invalid-json");
             }
-            event.target.value = "";
           }}
         />
         {journeys.length > 0 ? (
@@ -175,10 +194,16 @@ export function KnowledgeJourneyArchiveActions({
               项，导入后覆盖本机核对记录。
             </p>
           ) : null}
-          {incoming.serviceLabSnapshots.length > 0 ? (
+          {snapshotPreview ? (
             <p className="text-fg-muted mt-1 text-[9px] leading-5">
               档案含服务实验快照 {incoming.serviceLabSnapshots.length} 份，其中新增{" "}
-              {newSnapshotCount} 份；与本机重复的快照保留本机版本。
+              {snapshotPreview.addedCount} 份；重复时优先使用本机版本。
+              {snapshotPreview.discardedIncomingCount > 0
+                ? ` 超出上限的 ${snapshotPreview.discardedIncomingCount} 份导入快照不会保留。`
+                : ""}
+              {snapshotPreview.evictedExistingCount > 0
+                ? ` 导入后将移除本机 ${snapshotPreview.evictedExistingCount} 份较早的快照。`
+                : ""}
             </p>
           ) : null}
           <p className="text-fg-disabled mt-1 text-[9px] leading-5">

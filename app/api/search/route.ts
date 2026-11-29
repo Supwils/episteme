@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { getPhraseCorpus } from "@/lib/search/corpus-store";
+import { getPhraseCorpus, isEmptyPhraseCorpus } from "@/lib/search/corpus-store";
 import { searchPhrases } from "@/lib/search/phrase";
+import { normalizePhraseQuery } from "@/lib/search/phrase-query";
 import { normalizeSearchQuery } from "@/lib/search/query";
 
 // Dynamic (reads ?q). The title tier answers in the browser; this endpoint is
@@ -31,12 +32,23 @@ export async function GET(request: Request): Promise<NextResponse> {
     return NextResponse.json({ error: "Duplicate query parameter" }, { status: 400 });
   }
   const query = normalizeSearchQuery(searchParams.get("q") ?? "");
+  if (!normalizePhraseQuery(query)) {
+    return NextResponse.json(
+      { query, hits: [] },
+      { headers: { "Cache-Control": SEARCH_CACHE_CONTROL } }
+    );
+  }
   const limit = parseLimit(searchParams.get("limit"));
 
-  const { corpus, docs } = await getPhraseCorpus();
+  const phraseCorpus = await getPhraseCorpus();
+  if (isEmptyPhraseCorpus(phraseCorpus)) {
+    return NextResponse.json(
+      { query, hits: [], bodyAvailable: false },
+      { headers: { "Cache-Control": "private, no-store" } }
+    );
+  }
+  const { corpus, docs } = phraseCorpus;
   const hits = searchPhrases(corpus, docs, query, limit);
-  const cacheControl =
-    docs.length === 0 && corpus.text.length === 0 ? "private, no-store" : SEARCH_CACHE_CONTROL;
 
-  return NextResponse.json({ query, hits }, { headers: { "Cache-Control": cacheControl } });
+  return NextResponse.json({ query, hits }, { headers: { "Cache-Control": SEARCH_CACHE_CONTROL } });
 }

@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { Children, isValidElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { EVENTS } from "@/content/human-history/data/events.js";
 import { FIGURES } from "@/content/human-history/data/figures.js";
@@ -15,6 +17,7 @@ import { getFigureRouteRecord } from "@/subjects/history/lib/figure-route-data";
 import { loadTimelineDetail } from "@/subjects/history/lib/timeline-detail-loader";
 import { resolveNodeUrl } from "@/subjects/history/components/history-graph/useHistoryGraphState";
 import type { HistoryGraphNode } from "@/subjects/history/lib/graph-data";
+import { OfflineArticle } from "@/components/article/OfflineArticle";
 
 const ROOT = process.cwd();
 
@@ -62,6 +65,62 @@ describe("human-history route data split", () => {
     const record = await loadTimelineDetail("prehistoric", "农业革命");
     expect(record?.detail?.pages.length).toBeGreaterThan(0);
     expect(record?.longDesc.length).toBeGreaterThan(100);
+  });
+
+  it.each([
+    ["events", "工业革命", () => import("@/app/human-history/events/[slug]/page")],
+    ["figures", "孔子", () => import("@/app/human-history/figures/[slug]/page")],
+    [
+      "knowledge",
+      "近代--美洲--海地革命",
+      () => import("@/app/human-history/knowledge/[slug]/page"),
+    ],
+  ] as const)("prepares %s details for offline reading", async (section, slug, load) => {
+    const Page = (await load()).default;
+    const article = await Page({ params: Promise.resolve({ slug }) });
+    const companion = Children.toArray(article.props.children).find(
+      (child) => isValidElement(child) && child.type === OfflineArticle
+    );
+    expect(isValidElement<{ url: string }>(companion) && companion.props.url).toBe(
+      `/human-history/${section}/${slug}`
+    );
+  });
+
+  it("keeps published history citations clickable", async () => {
+    const { default: Page } = await import("@/app/human-history/knowledge/[slug]/page");
+    const article = await Page({ params: Promise.resolve({ slug: "文明--美索不达米亚" }) });
+    const html = renderToStaticMarkup(article);
+
+    expect(html).toContain('href="https://www.metmuseum.org/art/collection/search/327384"');
+    expect(html).toContain("早期谷物泥板，藏品1988.433.2");
+  });
+
+  it("gives repeated section titles separate anchors on the modern history overview", async () => {
+    const { default: Page } = await import("@/app/human-history/knowledge/[slug]/page");
+    const article = await Page({ params: Promise.resolve({ slug: "现代--概述" }) });
+    const html = renderToStaticMarkup(article);
+    expect(html).toMatch(/<h3[^>]+id="两次世界大战"[^>]*>两次世界大战<\/h3>/);
+    expect(html).toMatch(/<h2[^>]+id="两次世界大战-2"[^>]*>两次世界大战<\/h2>/);
+    expect(html.match(/<pre\b/g)).toHaveLength(1);
+    expect(html).toMatch(/<code>[\s\S]+?<\/code><\/pre>/);
+  });
+
+  it.each([
+    ["近代--美洲--海地革命", "2026-06-19"],
+    ["远古时期--大洋洲--波利尼西亚航海", undefined],
+  ])("uses the editorial date in structured data for %s", async (slug, updated) => {
+    const { default: Page } = await import("@/app/human-history/knowledge/[slug]/page");
+    const article = await Page({ params: Promise.resolve({ slug }) });
+    const script = Children.toArray(article.props.children).find(
+      (child) => isValidElement(child) && child.type === "script"
+    );
+    expect(isValidElement(script)).toBe(true);
+    if (!isValidElement<{ dangerouslySetInnerHTML: { __html: string } }>(script)) return;
+
+    const schema = JSON.parse(script.props.dangerouslySetInnerHTML.__html);
+    expect(schema).not.toHaveProperty("datePublished");
+    if (updated) expect(schema).toHaveProperty("dateModified", updated);
+    else expect(schema).not.toHaveProperty("dateModified");
   });
 
   it("keeps full prose modules out of the timeline shell and graph catalogs", () => {

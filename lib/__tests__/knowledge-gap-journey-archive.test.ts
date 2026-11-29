@@ -42,6 +42,24 @@ describe("knowledge gap journey archive", () => {
     expect(parsed.archive.journeys[1]?.target.id).toBe(macro.target.id);
   });
 
+  it("keeps journey-only archives in canonical UTC order without rewriting tied offsets", () => {
+    const first = { ...security, updatedAt: "2026-07-13T09:00:00+01:00" };
+    const second = { ...macro, updatedAt: "2026-07-13T10:00:00+02:00" };
+    const withOffsets = createKnowledgeGapJourneyArchive([first, second]);
+    const withUtc = createKnowledgeGapJourneyArchive(
+      [first, second].map((entry) => ({
+        ...entry,
+        updatedAt: new Date(entry.updatedAt).toISOString(),
+      }))
+    );
+    const parsed = parseKnowledgeGapJourneyArchive(JSON.parse(JSON.stringify(withOffsets)));
+    if (!parsed.ok) throw new Error(parsed.error);
+    expect(parsed.archive.journeys.map(({ target }) => target.id)).toEqual(
+      withUtc.journeys.map(({ target }) => target.id)
+    );
+    expect(parsed.archive.journeys).toEqual([first, second]);
+  });
+
   it("rejects incompatible, oversized and malformed archives", () => {
     const base = createKnowledgeGapJourneyArchive([security]);
     expect(parseKnowledgeGapJourneyArchive({ ...base, version: 2 })).toEqual({
@@ -61,6 +79,22 @@ describe("knowledge gap journey archive", () => {
       parseKnowledgeGapJourneyArchive({
         ...base,
         journeys: [{ ...security, checkpoints: { orphan: { reading: true } } }],
+      })
+    ).toEqual({ ok: false, error: "invalid-journeys" });
+    expect(
+      parseKnowledgeGapJourneyArchive({
+        ...base,
+        journeys: [{ ...security, updatedAt: "not a date" }],
+      })
+    ).toEqual({ ok: false, error: "invalid-journeys" });
+  });
+
+  it.each(["edges", "relationReleases"])("rejects an imported null %s entry safely", (field) => {
+    const base = createKnowledgeGapJourneyArchive([security, macro]);
+    expect(
+      parseKnowledgeGapJourneyArchive({
+        ...base,
+        journeys: [security, { ...macro, [field]: [null] }],
       })
     ).toEqual({ ok: false, error: "invalid-journeys" });
   });

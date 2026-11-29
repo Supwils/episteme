@@ -32,17 +32,20 @@
   position: relative;
   width: min(100%, 72vh);
   margin: 1.75rem auto 0;
-  aspect-ratio: 1;
-  max-height: 72vh;
   background: var(--color-bg-deep);
   border: 1px solid var(--color-border-subtle);
 }
 
-.summit-plan,
+.summit-plan {
+  aspect-ratio: 1;
+}
+
 .summit-canvas,
 .summit-labels {
   position: absolute;
-  inset: 0;
+  inset: 0 auto auto 0;
+  width: 100%;
+  aspect-ratio: 1;
 }
 
 .summit-plan__svg {
@@ -67,8 +70,7 @@
 }
 
 .summit-canvas {
-  width: 100%;
-  height: 100%;
+  height: auto;
   visibility: hidden;
   pointer-events: none;
   touch-action: none;
@@ -109,11 +111,10 @@
 }
 
 .summit-toolbar {
-  position: absolute;
-  z-index: 4;
-  left: 0.75rem;
-  bottom: 0.75rem;
+  position: relative;
   display: flex;
+  border-top: 1px solid var(--color-border-subtle);
+  padding: 0.55rem 0.75rem;
   flex-wrap: wrap;
   gap: 0.5rem;
   align-items: center;
@@ -125,7 +126,7 @@
 }
 
 .summit-button,
-.summit-lenses button,
+.summit-lenses label span,
 .summit-panel button,
 .summit-panel a.summit-button {
   border: 1px solid var(--color-border-strong);
@@ -136,8 +137,16 @@
   cursor: pointer;
 }
 
+.summit-lenses label span {
+  display: inline-block;
+}
+
+.summit-lenses input:checked + span {
+  box-shadow: inset 0 -2px var(--brass);
+}
+
 .summit-button[aria-pressed="true"],
-.summit-lenses button[aria-checked="true"] {
+.summit-lenses input:checked + span {
   border-color: var(--brass);
 }
 
@@ -148,6 +157,7 @@
   left: 0.75rem;
   right: 0.75rem;
   margin: 0;
+  pointer-events: none;
   color: var(--color-fg-secondary);
 }
 
@@ -254,15 +264,10 @@
 .summit a:focus-visible,
 .summit button:focus-visible,
 .summit summary:focus-visible,
+.summit-lenses input:focus-visible + span,
 .summit-canvas:focus-visible {
   outline: 2px solid var(--brass);
   outline-offset: 2px;
-}
-
-@media (max-width: 767px) {
-  .summit-stage {
-    max-height: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

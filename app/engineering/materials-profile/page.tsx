@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { MaterialsProfile } from "@/components/engineering/MaterialsProfile";
 import { EngineeringDisclaimer, LabLinks } from "@/components/engineering/lab-ui";
+import { withCanonicalPath } from "@/lib/article-canonical";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withCanonicalPath("/engineering/materials-profile", {
   title: "材料性能剖面 — 工程与技术 — Episteme · 格致",
   description: "比较结构钢、混凝土、铝合金与结构木材的强度、密度与刚度教学口径。",
-};
+  openGraph: { type: "website" },
+});
 
 export default function MaterialsProfilePage() {
   return (

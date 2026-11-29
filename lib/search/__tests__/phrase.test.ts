@@ -49,6 +49,49 @@ describe("searchPhrases", () => {
     expect(hit.snippet.slice(hit.matchStart, hit.matchStart + 6)).toBe("边际效用递减");
   });
 
+  it("looks up canonically equivalent text and highlights the original characters", () => {
+    const formula = "H\u0302 是哈密顿算符";
+    const input = buildCorpus([`例子😀 这里 ${formula}，这里 ${formula}。`, "下一篇的查找"]);
+    const normalizedQuery = "Ĥ 是哈密顿算符";
+    const hits = searchPhrases(input, docs, normalizedQuery, 10);
+    expect(hits).toHaveLength(1);
+    const [hit] = hits;
+    expect(hit).toMatchObject({ url: "/a/0", exact: true, occurrences: 2 });
+    expect(hit?.snippet.slice(hit.matchStart, hit.matchStart + hit.matchLength)).toBe(formula);
+
+    const [other] = searchPhrases(input, docs, "下一篇", 10);
+    expect(other).toMatchObject({ url: "/a/1", matchStart: 0, snippet: "下一篇的查找" });
+  });
+
+  it("maps matches inside a reordered combining sequence to the original grapheme", () => {
+    const sample = "a\u0301\u0323";
+    const input = buildCorpus([`标注 ${sample} 后文`]);
+    const [hit] = searchPhrases(input, docs, "标注 ạ", 10);
+    expect(hit?.exact).toBe(true);
+    expect(hit?.snippet.slice(hit.matchStart, hit.matchStart + hit.matchLength)).toBe(
+      `标注 ${sample}`
+    );
+  });
+
+  it("keeps exact literal matches that end before a combining mark", () => {
+    const sample = "运行时间 O\u0303(n)";
+    const [literal] = searchPhrases(buildCorpus([sample]), docs, "运行时间 O", 10);
+    expect(literal).toMatchObject({ exact: true, occurrences: 1 });
+    expect(
+      literal?.snippet.slice(literal.matchStart, literal.matchStart + literal.matchLength)
+    ).toBe("运行时间 O");
+  });
+
+  it("never treats the separator between two articles as part of an exact quote", () => {
+    const input = buildCorpus(["前文统一", "定义继续"]);
+    expect(searchPhrases(input, docs, "统一\n定义", 10)).toEqual([]);
+    expect(searchPhrases(input, docs, "统一", 10)[0]).toMatchObject({
+      exact: true,
+      snippet: "前文统一",
+      matchLength: 2,
+    });
+  });
+
   it("matches a phrase mid-sentence, which title search cannot reach", () => {
     expect(run("统计解释").map((h) => h.url)).toEqual(["/a/1"]);
   });
@@ -185,6 +228,12 @@ describe("searchPhrases", () => {
   });
 
   describe("searchPhrasePage", () => {
+    const exactAndPartial = buildCorpus([
+      "热力学第二定律",
+      "热力学第二节与第二定律，热力学第二节与第二定律",
+    ]);
+    const exactAndPartialDocs: SearchDoc[] = [docs[0]!, { ...docs[1]!, c: "history" }];
+
     it("filters to a section before applying the limit", () => {
       const page = searchPhrasePage(
         corpus,
@@ -210,6 +259,44 @@ describe("searchPhrases", () => {
       });
       expect(page.hits.map((h) => h.url)).toEqual(["/a/1"]);
       expect(page.sectionCounts.get("physics")).toBe(1);
+    });
+
+    it("keeps facets stable and ranks exact matches before other sections' fallback matches", () => {
+      const query = "热力学第二定律";
+      const unfiltered = searchPhrasePage(exactAndPartial, exactAndPartialDocs, query, 10);
+      expect(unfiltered.hits).toMatchObject([
+        { url: "/a/0", exact: true },
+        { url: "/a/1", exact: false, coverage: 1 },
+      ]);
+      expect([...unfiltered.sectionCounts]).toEqual([
+        ["physics", 1],
+        ["history", 1],
+      ]);
+
+      const filtered = searchPhrasePage(exactAndPartial, exactAndPartialDocs, query, 10, {
+        section: "history",
+      });
+      expect(filtered.hits).toMatchObject([{ url: "/a/1", exact: false }]);
+      expect(filtered.sectionCounts).toEqual(unfiltered.sectionCounts);
+    });
+
+    it("keeps fallback hits out of sections with an exact hit and keeps the overlay exact-first", () => {
+      const query = "热力学第二定律";
+      const singleSection = [docs[0]!, docs[1]!];
+      const page = searchPhrasePage(exactAndPartial, singleSection, query, 10);
+      expect(page.hits).toMatchObject([{ url: "/a/0", exact: true }]);
+      expect([...page.sectionCounts]).toEqual([["physics", 1]]);
+      expect(searchPhrases(exactAndPartial, exactAndPartialDocs, query, 10)).toMatchObject([
+        { url: "/a/0", exact: true },
+      ]);
+    });
+
+    it("falls back when the only exact match is excluded as a title result", () => {
+      const page = searchPhrasePage(exactAndPartial, exactAndPartialDocs, "热力学第二定律", 10, {
+        exclude: new Set(["/a/0"]),
+      });
+      expect(page.hits).toMatchObject([{ url: "/a/1", exact: false }]);
+      expect([...page.sectionCounts]).toEqual([["history", 1]]);
     });
   });
 });

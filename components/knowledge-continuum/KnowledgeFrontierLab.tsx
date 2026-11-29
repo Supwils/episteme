@@ -27,6 +27,13 @@ import { KnowledgeJourneyLibrary } from "./KnowledgeJourneyLibrary";
 
 const PAGE_SIZE = 12;
 
+function scrollToPlan(panel: HTMLElement | null) {
+  panel?.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "start",
+  });
+}
+
 export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const planPanelRef = useRef<HTMLDivElement>(null);
@@ -51,6 +58,7 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
   const [gapPlan, setGapPlan] = useState<KnowledgeGapPlan | null>(null);
   const [planLoading, setPlanLoading] = useState(false);
   const [planFailed, setPlanFailed] = useState(false);
+  const [planRequestAttempt, setPlanRequestAttempt] = useState(0);
 
   useEffect(() => {
     const element = containerRef.current;
@@ -116,16 +124,29 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
         if (!controller.signal.aborted) setPlanLoading(false);
       });
     return () => controller.abort();
-  }, [enabled, exceedsLimit, knownIds, planMinutes, planTargetId]);
+  }, [enabled, exceedsLimit, knownIds, planMinutes, planRequestAttempt, planTargetId]);
 
   useEffect(() => {
     if (!gapPlan || !scrollToPlanRef.current) return;
     scrollToPlanRef.current = false;
-    planPanelRef.current?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "start",
-    });
+    scrollToPlan(planPanelRef.current);
   }, [gapPlan]);
+
+  function openGapPlan(targetId: string, minutes = planMinutes, scrollOnLoad = false) {
+    if (targetId !== planTargetId || minutes !== planMinutes) {
+      scrollToPlanRef.current = scrollOnLoad;
+      setGapPlan(null);
+      setPlanMinutes(minutes);
+      setPlanTargetId(targetId);
+      return;
+    }
+    if (gapPlan && !planLoading && !planFailed) {
+      scrollToPlan(planPanelRef.current);
+      return;
+    }
+    scrollToPlanRef.current = true;
+    if (planFailed) setPlanRequestAttempt((attempt) => attempt + 1);
+  }
 
   const changeStatus = (next: KnowledgeFrontierStatus) => {
     setStatus(next);
@@ -225,12 +246,7 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
           <KnowledgeJourneyLibrary
             knownIds={knownIds}
             masteredIds={masteredIdSet}
-            onOpenJourney={(targetId, minutes) => {
-              scrollToPlanRef.current = true;
-              setGapPlan(null);
-              setPlanMinutes(minutes);
-              setPlanTargetId(targetId);
-            }}
+            onOpenJourney={(targetId, minutes) => openGapPlan(targetId, minutes, true)}
           />
 
           <KnowledgeFrontierDomainStrip
@@ -295,10 +311,7 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
             <KnowledgeFrontierResults
               results={view.results}
               onSetMastered={setKnowledgeNodeMastered}
-              onBuildPlan={(nodeId) => {
-                setGapPlan(null);
-                setPlanTargetId(nodeId);
-              }}
+              onBuildPlan={openGapPlan}
               selectedTargetId={planTargetId}
             />
             <div className="border-border-faint flex items-center justify-between gap-4 border-t px-4 py-3 sm:px-6">
@@ -335,6 +348,7 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
                   masteredIds={masteredIdSet}
                   onConfirmMastered={(nodeId) => setKnowledgeNodeMastered(nodeId, true)}
                   onClose={() => {
+                    scrollToPlanRef.current = false;
                     setPlanTargetId(null);
                     setGapPlan(null);
                     setPlanFailed(false);

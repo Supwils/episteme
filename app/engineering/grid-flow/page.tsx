@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { GridFlowSimulator } from "@/components/engineering/GridFlowSimulator";
 import { EngineeringDisclaimer, LabLinks } from "@/components/engineering/lab-ui";
+import { withCanonicalPath } from "@/lib/article-canonical";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withCanonicalPath("/engineering/grid-flow", {
   title: "电网潮流模拟器 — 工程与技术 — Episteme · 格致",
   description: "在五节点教学电网上调节火电、风电与负荷，看直流潮流如何把功率挤进走廊。",
-};
+  openGraph: { type: "website" },
+});
 
 export default function GridFlowPage() {
   return (

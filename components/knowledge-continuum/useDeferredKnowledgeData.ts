@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 export type DeferredKnowledgeStatus = "idle" | "loading" | "ready" | "error";
 
+const DEFERRED_LOAD_TIMEOUT_MS = 30_000;
+
 export function useDeferredActivation(preload: () => void) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
@@ -46,6 +48,10 @@ export function useDeferredKnowledgeData<T>(url: string, preload: () => void) {
     if (!active) return;
     const controller = new AbortController();
     setStatus("loading");
+    const deadline = window.setTimeout(() => {
+      controller.abort();
+      setStatus("error");
+    }, DEFERRED_LOAD_TIMEOUT_MS);
 
     void fetch(url, { signal: controller.signal })
       .then((response) => {
@@ -59,9 +65,15 @@ export function useDeferredKnowledgeData<T>(url: string, preload: () => void) {
       })
       .catch(() => {
         if (!controller.signal.aborted) setStatus("error");
+      })
+      .finally(() => {
+        window.clearTimeout(deadline);
       });
 
-    return () => controller.abort();
+    return () => {
+      window.clearTimeout(deadline);
+      controller.abort();
+    };
   }, [active, attempt, url]);
 
   const retry = useCallback(() => {

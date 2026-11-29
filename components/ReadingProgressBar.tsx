@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { subscribeToScrollFrame } from "@/lib/scroll-frame";
+import { getReadingScrollContainer, subscribeToScrollFrame } from "@/lib/scroll-frame";
 
 /**
  * Thin fixed progress bar at the very top of every article page. The sidebar
@@ -13,9 +13,11 @@ export function ReadingProgressBar() {
   const indicatorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const indicator = indicatorRef.current;
+    if (!indicator) return;
     return subscribeToScrollFrame(({ progress }) => {
-      if (indicatorRef.current) indicatorRef.current.style.transform = `scaleX(${progress})`;
-    });
+      indicator.style.transform = `scaleX(${progress})`;
+    }, getReadingScrollContainer(indicator));
   }, []);
 
   return (
@@ -25,6 +27,7 @@ export function ReadingProgressBar() {
     >
       <div
         ref={indicatorRef}
+        data-reading-progress
         className="bg-accent-gold/70 h-full origin-left will-change-transform"
         style={{ transform: "scaleX(0)" }}
       />

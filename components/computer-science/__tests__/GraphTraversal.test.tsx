@@ -49,4 +49,21 @@ describe("GraphTraversal BFS order", () => {
     expect(order).toBe("访问顺序 C");
     expect(screen.getByRole("button", { name: "C" }).getAttribute("aria-pressed")).toBe("true");
   });
+
+  it("explains orange as queued in BFS and an already visited ancestor in DFS", () => {
+    render(<GraphTraversal />);
+    const graph = screen.getByRole("img", { name: /当前访问节点 A/ });
+    const nodeA = graph.querySelector('circle[cx="15"][cy="18"]');
+    const nodeB = graph.querySelector('circle[cx="50"][cy="12"]');
+    expect(nodeB?.getAttribute("fill")).toBe("#e0a458");
+    expect(screen.getByText(/橙色为队列中待访问的节点/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "深度优先 DFS", pressed: false }));
+    fireEvent.click(screen.getByRole("button", { name: "单步" }));
+    expect(screen.getByRole("img", { name: /当前访问节点 B/ })).toBe(graph);
+    expect(nodeA?.getAttribute("fill")).toBe("#e0a458");
+    expect(screen.getByText("A → B")).toBeTruthy();
+    expect(screen.getByText(/橙色为仍在递归栈中的祖先节点/)).toBeTruthy();
+    expect(screen.queryByText(/橙色为队列中待访问的节点/)).toBeNull();
+  });
 });

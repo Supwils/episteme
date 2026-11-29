@@ -1,12 +1,13 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { articleHrefVariants } from "./article-path";
 
 export type SummitLocation = {
   domain: string;
   nodeId: string;
 };
 
-let urls: Record<string, unknown> | null | undefined;
+let urls: Record<string, unknown> | undefined;
 
 /**
  * 文章出口用的 url → 学科页与节点 ID。文件由 gen-summit-layout 写到 generated/，
@@ -15,9 +16,10 @@ let urls: Record<string, unknown> | null | undefined;
 export function summitLocateForUrl(url: string): SummitLocation | null {
   const table = loadSummitUrls();
   if (!table) return null;
-  const pathOnly = url.split("?")[0] ?? url;
-  const value = table[pathOnly];
-  if (!Array.isArray(value)) return null;
+  const value = articleHrefVariants(url)
+    .map((href) => table[href])
+    .find(Array.isArray);
+  if (!value) return null;
   const domain = value[0];
   const nodeId = value[1];
   if (typeof domain !== "string" || !domain || typeof nodeId !== "string" || !nodeId) return null;
@@ -27,11 +29,14 @@ export function summitLocateForUrl(url: string): SummitLocation | null {
 function loadSummitUrls(): Record<string, unknown> | null {
   if (urls !== undefined) return urls;
   const file = path.join(process.cwd(), "generated", "summit-urls.json");
-  if (!existsSync(file)) {
-    urls = null;
+  if (!existsSync(file)) return null;
+  try {
+    const parsed: unknown = JSON.parse(readFileSync(file, "utf8"));
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+    urls = parsed as Record<string, unknown>;
+    return urls;
+  } catch (error) {
+    console.warn("[summit] article locator index unavailable:", error);
     return null;
   }
-  const parsed: unknown = JSON.parse(readFileSync(file, "utf8"));
-  urls = parsed && typeof parsed === "object" ? (parsed as Record<string, unknown>) : null;
-  return urls;
 }

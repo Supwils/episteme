@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { readParsedFile } from "./content-article";
-import { authorSummary, extractExcerpt } from "./content-utils";
+import { readParsedFile, type ParsedMatter } from "./content-article";
+import { articleDateOnly, authorSummary, extractExcerpt } from "./content-utils";
 import { getDomainContentDir, existingContentFile } from "./content-paths";
 
 // Hand-written frontmatter parsed in "lenient" mode: `title: 1984` arrives as a
@@ -40,6 +40,8 @@ export interface KBArticle {
   excerpt: string;
   /** Author dek. List cards keep the body excerpt. */
   summary?: string;
+  /** An explicit editorial date from published frontmatter. */
+  updated?: string;
   filePath: string;
 }
 
@@ -101,10 +103,8 @@ export function orderedEraKeys(eras: Iterable<string>): string[] {
 
 let articlesCache: KBArticle[] | null = null;
 
-function buildArticle(rel: string): KBArticle | null {
-  const parsed = readParsedFile(path.join(KB_ROOT, rel), "lenient");
-  if (!parsed) return null;
-  const { data, content } = parsed;
+function buildArticle(rel: string, { data, content }: ParsedMatter): KBArticle {
+  const updated = data.status === "published" ? articleDateOnly(data.updated) : undefined;
   const era = getEraFromPath(rel);
   const parts = rel.replace(/\.md$/, "").split("/");
   const category =
@@ -122,6 +122,7 @@ function buildArticle(rel: string): KBArticle | null {
     tags: strArray(data.tags),
     excerpt: extractExcerpt(content),
     summary: authorSummary(data),
+    ...(updated ? { updated } : {}),
     filePath: rel,
   };
 }
@@ -131,8 +132,8 @@ export function getAllArticles(): KBArticle[] {
   const relPaths = walkDir(KB_ROOT);
   const articles: KBArticle[] = [];
   for (const rel of relPaths) {
-    const article = buildArticle(rel);
-    if (article) articles.push(article);
+    const parsed = readParsedFile(path.join(KB_ROOT, rel), "lenient");
+    if (parsed) articles.push(buildArticle(rel, parsed));
   }
   articlesCache = articles.sort((a, b) => {
     const ea = ERA_MAP[a.era]?.order ?? 99;
@@ -160,27 +161,7 @@ export function getArticleBySlug(slug: string): KBArticleFull | null {
   if (!fullPath) return null;
   const parsed = readParsedFile(fullPath, "lenient");
   if (!parsed) return null;
-  const { data, content } = parsed;
-  const era = getEraFromPath(relPath);
-  const parts = relPath.replace(/\.md$/, "").split("/");
-  const category =
-    parts.length > 2 ? (parts[1] ?? "概述") : parts.length > 1 ? (parts[1] ?? "概述") : "概述";
-
-  return {
-    slug,
-    title: str(data.title) || (parts[parts.length - 1] ?? ""),
-    era,
-    eraLabel: ERA_MAP[era]?.label ?? era,
-    category,
-    region: strOrUndefined(data.region),
-    period: strOrUndefined(data.period),
-    date: strOrUndefined(data.date),
-    tags: strArray(data.tags),
-    excerpt: extractExcerpt(content),
-    summary: authorSummary(data),
-    filePath: relPath,
-    content,
-  };
+  return { ...buildArticle(relPath, parsed), slug, content: parsed.content };
 }
 
 export function getArticlesByEra(): Map<string, KBArticle[]> {

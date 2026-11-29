@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SearchQueryInput } from "@/components/search/SearchQueryInput";
 import { SITE_TOTALS } from "@/lib/site-stats";
 import { SITE_DOMAIN_COUNT_TEXT } from "@/lib/site-copy";
 import { formatChineseCount } from "@/lib/format-count";
@@ -17,7 +18,12 @@ import {
   polarToXY,
 } from "@/lib/knowledge-geometry";
 import type { KnowledgeLevel } from "@/lib/knowledge-levels";
-import { astrolabeConfluences, astrolabeReadout, type AstrolabeReadout } from "@/lib/astrolabe";
+import {
+  astrolabeConfluences,
+  astrolabeReadout,
+  type AstrolabeReadout,
+  type AstrolabeConfluence,
+} from "@/lib/astrolabe";
 import { AstrolabeController } from "./AstrolabeController";
 
 /** Normalized geometry × SCALE = SVG user units; the ring's rim sits at 100. */
@@ -66,7 +72,7 @@ function bandMiddle(level: KnowledgeLevel): number {
   return (band.inner + band.outer) / 2;
 }
 
-function Dial({ selected }: { selected: string }) {
+function Dial({ selected, confluences }: { selected: string; confluences: AstrolabeConfluence[] }) {
   return (
     <svg
       viewBox={`${-VIEW} ${-VIEW} ${VIEW * 2} ${VIEW * 2}`}
@@ -156,7 +162,7 @@ function Dial({ selected }: { selected: string }) {
           ))}
         </g>
 
-        {astrolabeConfluences().map((confluence) => {
+        {confluences.map((confluence) => {
           const point = polarToXY(confluence.angleDeg, CORE_RADIUS * 0.55);
           return (
             <a
@@ -189,6 +195,7 @@ function Dial({ selected }: { selected: string }) {
  * `AstrolabeController` 只接管选择状态（照准规角度、面板内容），不重画 SVG。
  */
 export function Astrolabe({ selected }: { selected: string }) {
+  const confluences = astrolabeConfluences();
   const initial: AstrolabeReadout = astrolabeReadout(selected);
   const domains = DOMAIN_WEDGES.map((wedge) => ({
     id: wedge.domain,
@@ -197,20 +204,38 @@ export function Astrolabe({ selected }: { selected: string }) {
 
   return (
     <section className="astrolabe" aria-labelledby="home-title">
-      <AstrolabeController
-        initial={initial}
-        initialAim={domainWedge(selected).centerDeg}
-        domains={domains}
-        intro={
+      <div className="astrolabe__body">
+        <div className="astrolabe__copy">
           <header className="astrolabe__intro">
-            <p className="astrolabe__kicker">Episteme · 格致</p>
+            <p className="astrolabe__kicker">格致 · 知识图册</p>
             <h1 id="home-title" className="astrolabe__title">
               从问题出发
             </h1>
             <p className="astrolabe__lead">
-              {SITE_TOTALS.domains} 个学科，{SITE_TOTALS.articles.toLocaleString("en-US")}{" "}
-              篇文章。从一个问题找到解释它的文章，再顺着概念之间的联系继续读下去。
+              <a href="#atlas-title">
+                {SITE_TOTALS.domains} 个学科 <span aria-hidden="true">↓</span>
+              </a>
+              <span aria-hidden="true"> · </span>
+              {SITE_TOTALS.articles.toLocaleString("en-US")} 篇文章
             </p>
+            <form
+              role="search"
+              aria-label="搜索知识图册"
+              action="/search"
+              className="astrolabe-search"
+            >
+              <label htmlFor="home-query" className="sr-only">
+                搜索概念或文章原文
+              </label>
+              <SearchQueryInput
+                type="search"
+                name="q"
+                id="home-query"
+                placeholder="搜索概念或文章原文"
+                enterKeyHint="search"
+              />
+              <button type="submit">搜索</button>
+            </form>
             <nav className="astrolabe__questions" aria-label="从一个问题开始">
               {OPENING_QUESTIONS.map(({ question, title, path, section }) => (
                 <div className="astrolabe__question" key={path}>
@@ -226,22 +251,39 @@ export function Astrolabe({ selected }: { selected: string }) {
               ))}
             </nav>
           </header>
-        }
-        actions={
           <nav className="astrolabe__actions" aria-label="开始阅读">
-            <Link href="/random" className="astrolabe__cta astrolabe__cta--primary">
-              随机一篇
-            </Link>
-            <Link href="/read" className="astrolabe__cta">
-              阅读路线
-            </Link>
-            <Link href="/curiosities" className="astrolabe__cta">
-              奇趣知识
-            </Link>
+            {[
+              { href: "/random", label: "随机一篇" },
+              { href: "/read", label: "阅读路线" },
+              { href: "/curiosities", label: "奇趣知识" },
+            ].map((action) => (
+              <Link key={action.href} href={action.href} className="astrolabe__cta">
+                {action.label}
+              </Link>
+            ))}
           </nav>
-        }
-        dial={<Dial selected={selected} />}
-      />
+        </div>
+        <AstrolabeController
+          initial={initial}
+          initialAim={domainWedge(selected).centerDeg}
+          domains={domains}
+          confluences={
+            <details key="confluences" className="astrolabe-readout__path">
+              <summary>盘心的跨学科问题 · {confluences.length} 个</summary>
+              <ul className="astrolabe-readout__confluences">
+                {confluences.map((item) => (
+                  <li key={item.id}>
+                    <Link href={`/knowledge-confluence/${item.id}`} prefetch={false}>
+                      {item.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          }
+          dial={<Dial selected={selected} confluences={confluences} />}
+        />
+      </div>
     </section>
   );
 }

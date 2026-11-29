@@ -1,16 +1,52 @@
 import { describe, it, expect } from "vitest";
 import { buildValidRoutes, normalizeRoute } from "@/scripts/valid-routes";
 import { CROSS_REFERENCES, DOMAIN_ROUTES } from "@/lib/cross-domain-refs";
-import { getSearchIndex } from "@/lib/search-index";
+import { collectEntityDocuments, getSearchIndex } from "@/lib/search-index";
 import { APP_URLS, SECTION_SHELL_PREFIXES } from "@/lib/urls";
+import {
+  HISTORY_EVENT_CATALOG,
+  HISTORY_FIGURE_CATALOG,
+} from "@/subjects/history/lib/history-catalog";
+import { PHYSICS_TIER_ROUTES } from "@/subjects/physics/lib/physics-tier";
 
 const valid = buildValidRoutes();
+
+it("discovers all real physics tiers from their static routes", () => {
+  for (const tier of Object.values(PHYSICS_TIER_ROUTES)) {
+    expect(valid.has(`/universe-physics/physics/${tier}`), tier).toBe(true);
+  }
+  expect(valid.has("/universe-physics/physics/particle-physics")).toBe(false);
+});
 
 describe("route integrity: registry-driven history pages", () => {
   it("includes exact event, figure, and era detail routes", () => {
     expect(valid.has(`/human-history/events/${encodeURIComponent("洞窟壁画")}`)).toBe(true);
     expect(valid.has(`/human-history/figures/${encodeURIComponent("孔子")}`)).toBe(true);
     expect(valid.has("/human-history/eras/earlyModern")).toBe(true);
+  });
+
+  it("excludes historical knowledge-base editorial documents from the public route catalog", () => {
+    const editorialSlugs = [
+      "索引",
+      "工程守则",
+      "审校工作台",
+      "开发规范",
+      "内容深度规范",
+      "项目规划",
+    ];
+    for (const section of ["knowledge", "knowledge-base"]) {
+      for (const slug of editorialSlugs) {
+        const href = `/human-history/${section}/${slug}`;
+        expect(valid.has(normalizeRoute(encodeURI(href))), href).toBe(false);
+      }
+    }
+    expect(valid.has("/human-history/knowledge/近代--大西洋奴隶贸易")).toBe(true);
+  });
+
+  it("registers historical articles under the actual knowledge prefix", () => {
+    const slug = "中世纪--亚洲--吴哥王朝";
+    expect(valid.has(`/human-history/knowledge/${slug}`)).toBe(true);
+    expect(valid.has(`/human-history/knowledge-base/${slug}`)).toBe(false);
   });
 });
 
@@ -30,8 +66,15 @@ describe("normalizeRoute", () => {
     const history = "/human-history/knowledge/近代--俄罗斯帝国";
     expect(normalizeRoute(kb)).toBe(kb);
     expect(normalizeRoute(history)).toBe(history);
+    expect(normalizeRoute(`https://example.com${encodeURI(kb)}`)).toBe(kb);
+    expect(normalizeRoute(encodeURI(history))).toBe(history);
     expect(valid.has(kb)).toBe(true);
     expect(valid.has(history)).toBe(true);
+  });
+
+  it("keeps encoded path delimiters and recognizes the canonical home URL", () => {
+    expect(normalizeRoute("/read%2Fcosmos-story")).toBe("/read%2Fcosmos-story");
+    expect(normalizeRoute("https://example.com")).toBe("/");
   });
 
   it("does not throw on a malformed percent in a figure slug", () => {
@@ -62,6 +105,25 @@ describe("route integrity: cross-domain references", () => {
 });
 
 describe("route integrity: search index URLs", () => {
+  it("keeps separate searchable destinations for registered history events and figures", async () => {
+    const documents = await collectEntityDocuments();
+    const history = documents.filter(
+      (doc) => doc.section === "history" && (doc.type === "event" || doc.type === "figure")
+    );
+    // The title-index generator keeps one entity per URL.
+    const urls = new Set(history.map((doc) => doc.url));
+    const expected = [
+      ...HISTORY_EVENT_CATALOG.map(
+        ({ title }) => `/human-history/events/${encodeURIComponent(title)}`
+      ),
+      ...HISTORY_FIGURE_CATALOG.map(
+        ({ name }) => `/human-history/figures/${encodeURIComponent(name)}`
+      ),
+    ];
+    expect(urls.size).toBe(new Set(expected).size);
+    expect(expected.filter((url) => !urls.has(url) || !valid.has(url))).toEqual([]);
+  });
+
   it("every search result links to a real route", async () => {
     const { documents } = await getSearchIndex();
     // Sanity: the index actually built (guards against vacuous pass on import failure).

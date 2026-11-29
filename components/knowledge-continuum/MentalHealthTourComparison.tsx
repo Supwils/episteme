@@ -8,7 +8,7 @@ import {
   type MentalHealthComparisonKind,
 } from "@/lib/mental-health-tour-comparison";
 import {
-  toggleMentalHealthComparisonCheckpoint,
+  setMentalHealthComparisonCheckpoint,
   useMentalHealthComparisonCheckedIds,
 } from "@/lib/mental-health-tour-comparison-store";
 import { MentalHealthTourComparisonDiagram } from "./MentalHealthTourComparisonDiagram";
@@ -29,10 +29,6 @@ export function MentalHealthTourComparison() {
   );
   const selected =
     visibleCheckpoints.find((checkpoint) => checkpoint.id === selectedId) ?? visibleCheckpoints[0]!;
-
-  const toggleCheckpoint = () => {
-    toggleMentalHealthComparisonCheckpoint(selected.id);
-  };
 
   const selectMode = (nextMode: ComparisonMode) => {
     setMode(nextMode);
@@ -149,7 +145,9 @@ export function MentalHealthTourComparison() {
             <input
               type="checkbox"
               checked={checkedIds.has(selected.id)}
-              onChange={toggleCheckpoint}
+              onChange={(event) =>
+                setMentalHealthComparisonCheckpoint(selected.id, event.currentTarget.checked)
+              }
               className="h-4 w-4 accent-current"
             />
             已核对这个{selected.kind === "shared" ? "共同锚点" : "分歧检查点"}

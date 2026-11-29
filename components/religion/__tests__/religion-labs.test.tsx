@@ -40,11 +40,25 @@ describe("religion labs", () => {
     expect(screen.queryByRole("button", { name: "吠陀祭祀" })).toBeNull();
   });
 
-  it("opens a tradition note from the modern band", () => {
+  it("keeps the selected tradition when the active epoch is chosen again", () => {
     render(<WorldReligionMap />);
-    fireEvent.click(screen.getByRole("button", { name: "现代" }));
+    const modern = screen.getByRole("button", { name: "现代" });
+    fireEvent.click(modern);
     fireEvent.click(screen.getByRole("button", { name: "无宗教身份示意位置" }));
     expect(screen.getByText(/29%/)).toBeDefined();
+
+    fireEvent.click(modern);
+    expect(screen.getByRole("button", { name: "无宗教身份" }).getAttribute("aria-pressed")).toBe(
+      "true"
+    );
+    expect(screen.getByRole("link", { name: /无宗教身份的走平/ }).getAttribute("href")).toBe(
+      "/religion/frontier/nones-plateau-after-rls"
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "中古" }));
+    expect(
+      screen.getByRole("button", { name: "早期伊斯兰共同体" }).getAttribute("aria-pressed")
+    ).toBe("true");
   });
 
   it("switches canon openings", () => {

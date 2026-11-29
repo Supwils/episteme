@@ -3,8 +3,10 @@ import React from "react";
 import { render, screen, fireEvent, cleanup, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
+const nav = vi.hoisted(() => ({ pathname: "/" }));
+
 vi.mock("next/link", () => ({
-  default: ({ children, href, ...props }: any) => (
+  default: ({ children, href, prefetch: _prefetch, ...props }: any) => (
     <a href={href} {...props}>
       {children}
     </a>
@@ -13,7 +15,7 @@ vi.mock("next/link", () => ({
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
-  usePathname: () => "/",
+  usePathname: () => nav.pathname,
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }),
 }));
 
@@ -122,22 +124,24 @@ describe("BookShelf", () => {
   const book = (slug: string, title: string, chapterCount: number) => ({
     slug,
     title,
-    subtitle: `${title}的副题`,
+    question: `${title}讨论什么？`,
     domainLabel: "哲学思想",
     pigment: "var(--brass)",
     chapterCount,
-    preview: ["第一章", "第二章"],
-    startHref: `/philosophy/thinkers/thales?path=${slug}&step=1`,
+    preview: [
+      ["第一章", "/philosophy/thinkers/thales"],
+      ["第二章", "/philosophy/thinkers/socrates"],
+    ] as [string, string][],
   });
 
   it("pulls out the first book, then whichever spine the reader picks", () => {
     render(<BookShelf books={[book("west", "西方哲学之旅", 14), book("east", "东方思想", 6)]} />);
     expect(screen.getByRole("heading", { name: "西方哲学之旅" })).toBeDefined();
 
-    const east = screen.getByRole("button", { name: /东方思想/ });
-    expect(east.getAttribute("aria-expanded")).toBe("false");
+    const east = screen.getByRole("radio", { name: /东方思想/ }) as HTMLInputElement;
+    expect(east.checked).toBe(false);
     fireEvent.click(east);
-    expect(east.getAttribute("aria-expanded")).toBe("true");
+    expect(east.checked).toBe(true);
     expect(screen.getByRole("heading", { name: "东方思想" })).toBeDefined();
     expect(screen.getByRole("link", { name: "看完整目录" }).getAttribute("href")).toBe(
       "/read/east"
@@ -178,6 +182,11 @@ describe("ScrollToTop", () => {
     Object.defineProperty(window, "scrollY", { value: 0, writable: true, configurable: true });
   });
 
+  afterEach(() => {
+    nav.pathname = "/";
+    vi.unstubAllGlobals();
+  });
+
   it("is hidden when not scrolled", () => {
     render(<ScrollToTop />);
     expect(screen.queryByRole("button")).toBeNull();
@@ -190,14 +199,15 @@ describe("ScrollToTop", () => {
     expect(await screen.findByRole("button")).toBeDefined();
   });
 
-  it("has correct aria-label", async () => {
+  it("has an accessible name and a stable hook for positioning around the reading bar", async () => {
     render(<ScrollToTop />);
     Object.defineProperty(window, "scrollY", { value: 400 });
     fireEvent.scroll(window);
-    expect(await screen.findByLabelText("回到顶部")).toBeDefined();
+    const button = await screen.findByRole("button", { name: "回到顶部" });
+    expect(button.classList.contains("scroll-to-top")).toBe(true);
   });
 
-  it("calls scrollTo on click", async () => {
+  it("scrolls the document back to the top when no reading container is present", async () => {
     const scrollToSpy = vi.fn();
     vi.stubGlobal("scrollTo", scrollToSpy);
     vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: true }));
@@ -208,6 +218,41 @@ describe("ScrollToTop", () => {
 
     fireEvent.click(await screen.findByRole("button"));
     await waitFor(() => expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, behavior: "auto" }));
+  });
+
+  it("scrolls the physical reading surface and reconnects to the document on navigation", async () => {
+    nav.pathname = "/universe-physics/knowledge-base/经典物理--能量守恒";
+    const scrollWindow = vi.fn();
+    vi.stubGlobal("scrollTo", scrollWindow);
+    vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: false }));
+
+    const view = render(
+      <>
+        <ScrollToTop />
+        <div data-reading-scroll-container data-testid="physics-reader" />
+      </>
+    );
+    const container = screen.getByTestId("physics-reader");
+    const scrollElement = vi.spyOn(container, "scrollTo").mockImplementation(() => {});
+    container.scrollTop = 400;
+    fireEvent.scroll(container);
+    fireEvent.click(await screen.findByRole("button", { name: "回到顶部" }));
+    expect(scrollElement).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+    expect(scrollWindow).not.toHaveBeenCalled();
+
+    nav.pathname = "/education/learning-foundations/what-is-learning";
+    view.rerender(
+      <>
+        <ScrollToTop />
+      </>
+    );
+    expect(screen.queryByRole("button", { name: "回到顶部" })).toBeNull();
+    Object.defineProperty(window, "scrollY", { value: 400 });
+    fireEvent.scroll(window);
+    fireEvent.click(await screen.findByRole("button", { name: "回到顶部" }));
+    expect(scrollWindow).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+    expect(scrollElement).toHaveBeenCalledTimes(1);
+    scrollElement.mockRestore();
   });
 });
 

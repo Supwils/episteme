@@ -35,6 +35,7 @@ export function SortingVisualizer() {
   const [speedIdx, setSpeedIdx] = useState(1);
 
   const algo = ALGOS.find((a) => a.key === algoKey) ?? ALGOS[0]!;
+  const operationLabel = algo.key === "merge" ? "写回" : "交换";
 
   // algo + array fully determine the frame list, so it's memoised and
   // regenerated only when either changes ("打乱" swaps in a fresh array).
@@ -83,10 +84,10 @@ export function SortingVisualizer() {
         <span className="text-fg-muted font-mono text-[10px]">{N} 个元素</span>
       </figcaption>
 
-      {/* algorithm tabs */}
+      {/* algorithm choices */}
       <div
         className="border-border-faint flex flex-wrap gap-1.5 border-b px-4 py-3"
-        role="tablist"
+        role="group"
         aria-label="排序算法"
       >
         {ALGOS.map((a) => {
@@ -94,8 +95,8 @@ export function SortingVisualizer() {
           return (
             <button
               key={a.key}
-              role="tab"
-              aria-selected={on}
+              type="button"
+              aria-pressed={on}
               onClick={() => setAlgoKey(a.key)}
               className="border px-2.5 py-1 font-mono text-[11px] transition-colors"
               style={{
@@ -117,7 +118,7 @@ export function SortingVisualizer() {
         <div
           className="flex h-44 items-end justify-center gap-[3px]"
           role="img"
-          aria-label={`${algo.label}过程：当前第 ${Math.min(frame + 1, steps.length)} / ${steps.length} 步，已完成 ${cur.swaps} 次交换`}
+          aria-label={`${algo.label}过程：当前第 ${Math.min(frame + 1, steps.length)} / ${steps.length} 步，已完成 ${cur.swaps} 次${operationLabel}`}
         >
           {cur.arr.map((h, i) => {
             const isActive = cur.active && (i === cur.active[0] || i === cur.active[1]);
@@ -195,7 +196,7 @@ export function SortingVisualizer() {
             比较 <span className="text-fg-secondary">{cur.comps}</span>
           </span>
           <span>
-            交换 <span className="text-fg-secondary">{cur.swaps}</span>
+            {operationLabel} <span className="text-fg-secondary">{cur.swaps}</span>
           </span>
         </div>
       </div>
@@ -221,7 +222,7 @@ export function SortingVisualizer() {
         <span className="text-fg-disabled">
           {" "}
           条形高度即数值；
-          <span style={{ color: "var(--sorting-active)" }}>橙色</span>为正在比较/交换、
+          <span style={{ color: "var(--sorting-active)" }}>橙色</span>为正在比较/{operationLabel}、
           <span style={{ color: "var(--sorting-sorted)" }}>绿色</span>为已就位。
         </span>
       </p>

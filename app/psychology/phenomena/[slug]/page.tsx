@@ -1,3 +1,4 @@
+import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { extractExcerpt } from "@/lib/content-utils";
@@ -6,13 +7,21 @@ import { SITE_URL } from "@/lib/constants";
 import { createArticleJsonLd, serializeJsonLd } from "@/lib/jsonld";
 import Link from "next/link";
 import { readerKeyFigureLabel } from "@/lib/reader-key-figure-label";
-import { getPhenomenonBySlug, getAllPhenomena } from "@/subjects/psychology/lib/mdx";
+import {
+  getAllPhenomena,
+  getPhenomenonBySlug,
+  publishedPhenomenonLastModified,
+} from "@/subjects/psychology/lib/mdx/phenomena";
 import { CATEGORY_COLORS } from "@/subjects/psychology/lib/constants";
 import { DomainLabInvite } from "@/components/domain/DomainLabInvite";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { TableOfContents } from "@/components/TableOfContents";
 import AttachmentStyles from "@/subjects/psychology/components/visualizations/AttachmentStyles";
+
+const SequenceExperiment = dynamic(
+  () => import("@/subjects/psychology/components/visualizations/SequenceExperiment")
+);
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -54,7 +63,7 @@ export default async function PhenomenonDetailPage({
     title: phenomenon.title,
     description: phenomenon.summary ?? extractExcerpt(phenomenon.content),
     url: `${SITE_URL}/psychology/phenomena/${slug}`,
-    dateModified: phenomenon.updated,
+    dateModified: publishedPhenomenonLastModified(phenomenon),
     keywords: phenomenon.tags,
     citations: bibliographyToJsonLd(phenomenon.content),
   });
@@ -144,7 +153,12 @@ export default async function PhenomenonDetailPage({
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       {slug === "attachment-styles" && <AttachmentStyles />}
-      <MarkdownRenderer domain="psychology" content={phenomenon.content} accentColor={catColor} />
+      <MarkdownRenderer
+        domain="psychology"
+        content={phenomenon.content}
+        accentColor={catColor}
+        afterOpeningSection={slug === "confirmation-bias" ? <SequenceExperiment /> : undefined}
+      />
       <DomainLabInvite domain="psychology" section="phenomena" slug={slug} />
     </ArticleLayout>
   );

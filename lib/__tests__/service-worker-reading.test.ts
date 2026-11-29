@@ -27,9 +27,9 @@ function harness() {
     }),
   };
   const fetch = vi.fn(async (request: Request) =>
-    request.url.endsWith(".css")
+    new URL(request.url).pathname.endsWith(".css")
       ? new Response("body{}", { headers: { "Content-Type": "text/css" } })
-      : request.url.endsWith(".js")
+      : new URL(request.url).pathname.endsWith(".js")
         ? new Response("void 0", { headers: { "Content-Type": "text/javascript" } })
         : documentResponse()
   );
@@ -43,10 +43,11 @@ function harness() {
     "caches",
     "fetch",
     readServiceWorkerSource() +
-      "\nreturn { retainReadingPage, retainReading, boundedBody, readingAssets, readingPath, PAGES_CACHE, STATIC_CACHE, readingJobs };"
+      "\nreturn { retainReadingPage, retainReading, boundedBody, readingAssets, readingPath, PAGES_CACHE, STATIC_CACHE, readingJobs, networkFirst };"
   )(self, storage, fetch) as {
     retainReadingPage(path: string, signal: AbortSignal): Promise<void>;
     retainReading(event: ReturnType<typeof message>): Promise<void> | undefined;
+    networkFirst(request: Request, name: string): Promise<Response>;
     boundedBody(response: Response, budget: { remaining: number }): Promise<Blob>;
     readingAssets(html: string): string[];
     readingPath(value: unknown): string | undefined;
@@ -96,6 +97,39 @@ describe("soft-navigation offline companions", () => {
     }
   );
 
+  it("discards a companion already preparing assets when navigation revokes the page", async () => {
+    const { sw, fetch, retained } = harness();
+    const normalResponse = fetch.getMockImplementation()!;
+    let signalAssetStarted!: () => void;
+    let finishAsset!: () => void;
+    const assetStarted = new Promise<void>((resolve) => {
+      signalAssetStarted = resolve;
+    });
+    const assetBlocked = new Promise<void>((resolve) => {
+      finishAsset = resolve;
+    });
+    fetch.mockImplementation(async (request) => {
+      if (request.url.endsWith(".css")) {
+        signalAssetStarted();
+        await assetBlocked;
+      }
+      if (request.url.endsWith(path) && !request.headers.has("accept")) {
+        return documentResponse("private", { "Cache-Control": "no-store" });
+      }
+      return normalResponse(request);
+    });
+
+    const companion = sw.retainReading(message());
+    await assetStarted;
+    const previous = sw.readingJobs.get("reader")!;
+    await sw.networkFirst(new Request(origin + path), sw.PAGES_CACHE);
+    finishAsset();
+    await companion;
+
+    expect(retained()).toBeUndefined();
+    expect(previous.controller.signal.aborted).toBe(true);
+  });
+
   it.each(["text/x-component", "application/json"])(
     "never stores %s as a document",
     async (type) => {
@@ -125,10 +159,68 @@ describe("soft-navigation offline companions", () => {
   });
 
   it.each([
+    ["/_next/static/a.js", "text/javascript"],
+    ["/_next/static/a.css", "text/css"],
+  ])("replaces a cached HTML fallback before keeping offline bootstrap %s", async (asset, type) => {
+    const { sw, entries, fetch, retained } = harness();
+    const url = origin + asset;
+    entries.set(sw.STATIC_CACHE, new Map([[url, documentResponse("Fallback page")]]));
+
+    await sw.retainReadingPage(path, new AbortController().signal);
+
+    expect(fetch.mock.calls.map(([request]) => request.url)).toContain(url);
+    expect(entries.get(sw.STATIC_CACHE)?.get(url)?.headers.get("content-type")).toBe(type);
+    expect(await retained()?.text()).toContain("苏格拉底");
+  });
+
+  it("stores deployment-tagged styles and scripts with their complete request URLs", async () => {
+    const { sw, entries, fetch, retained } = harness();
+    const deploymentQuery = "?dpl=dpl_83-f";
+    const tagged = html.replace(/\.(css|js)"/g, `.$1${deploymentQuery}"`);
+    fetch.mockResolvedValueOnce(documentResponse(tagged));
+    await sw.retainReadingPage(path, new AbortController().signal);
+    expect(await retained()?.text()).toContain("苏格拉底");
+    expect([...(entries.get(sw.STATIC_CACHE)?.keys() ?? [])]).toEqual([
+      origin + "/_next/static/a.css" + deploymentQuery,
+      origin + "/_next/static/a.js" + deploymentQuery,
+    ]);
+    expect(sw.readingAssets('<script src="/_next/static/chunk.js?token=other"></script>')).toEqual(
+      []
+    );
+  });
+
+  it.each(["天体物理--致密星——白矮星与中子星", "宇宙学基础--暗物质候选粒子WIMP与轴子"])(
+    "retains a canonical Chinese article (%s) and its bootstrap",
+    async (slug) => {
+      const { entries, fetch, sw } = harness();
+      const article = encodeURI(`/cosmology/knowledge-base/${slug}`);
+      await sw.retainReading(message(article));
+
+      expect(fetch.mock.calls[0]?.[0].url).toBe(origin + article);
+      expect(
+        await entries
+          .get(sw.PAGES_CACHE)
+          ?.get(origin + article)
+          ?.text()
+      ).toContain("<h1>");
+      expect(entries.get(sw.STATIC_CACHE)?.size).toBe(2);
+    }
+  );
+
+  it.each([
     "/api/search/private",
     "/_next/static/a.js",
     path + "?draft=1",
     path + "#notes",
+    "/cosmology/knowledge-base/%2e%2e",
+    "/cosmology/knowledge-base/%2Fx",
+    "/cosmology/knowledge-base/%5Cx",
+    "/cosmology/knowledge-base/%00x",
+    "/cosmology/knowledge-base/x%3Fq",
+    "/cosmology/knowledge-base/x%23hash",
+    "/cosmology/knowledge-base/%73lug",
+    "/cosmology/knowledge-base/%E9",
+    "/cosmology/knowledge-base/中子星与脉冲星",
     "https://other.example/a/b/c",
     "/daily",
   ])("rejects non-canonical target %s", (value) => {

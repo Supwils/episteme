@@ -1,6 +1,6 @@
 "use client";
 
-import { useNarrationStore } from "./narration-store";
+import { NARRATION_PLAYER_ID, narrationTriggerId, useNarrationStore } from "./narration-store";
 
 /**
  * The "🎧 讲解" trigger placed at the top of an article. Clicking loads this
@@ -29,9 +29,20 @@ export function NarrationButton({
 
   return (
     <button
+      id={narrationTriggerId(id)}
       type="button"
-      onClick={() => open({ id, title, script, audioUrl })}
-      aria-pressed={isActive}
+      onClick={() => {
+        if (isActive) {
+          document
+            .getElementById(NARRATION_PLAYER_ID)
+            ?.querySelector<HTMLButtonElement>("button:not([disabled])")
+            ?.focus();
+          return;
+        }
+        open({ id, title, script, audioUrl });
+      }}
+      aria-controls={isActive ? NARRATION_PLAYER_ID : undefined}
+      aria-label={isActive ? "讲解已打开，前往播放器" : undefined}
       className="print-hidden group border-border-faint hover:border-border-subtle bg-bg-elevated/40 mb-6 inline-flex items-center gap-2.5 rounded-full border px-4 py-2 transition-colors"
       style={isActive ? { borderColor: accent } : undefined}
     >
@@ -43,7 +54,7 @@ export function NarrationButton({
         {isActive ? "♪" : "🎧"}
       </span>
       <span className="text-fg-primary text-sm font-medium">
-        {isActive ? "正在讲解" : "听讲解"}
+        {isActive ? "讲解已打开" : "听讲解"}
       </span>
       <span className="text-fg-muted font-mono text-[11px] tracking-wide">约 {minutes} 分钟</span>
     </button>

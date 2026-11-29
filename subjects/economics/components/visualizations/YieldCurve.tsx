@@ -13,13 +13,13 @@ interface YieldPoint {
 }
 
 const YIELD_DATA: YieldPoint[] = [
-  { label: "3M", months: 3, normal: 4.5, inverted: 5.3, flat: 4.0 },
-  { label: "6M", months: 6, normal: 4.45, inverted: 5.1, flat: 4.0 },
-  { label: "1Y", months: 12, normal: 4.35, inverted: 4.9, flat: 4.0 },
-  { label: "2Y", months: 24, normal: 4.2, inverted: 4.8, flat: 4.0 },
-  { label: "5Y", months: 60, normal: 4.15, inverted: 4.2, flat: 4.0 },
-  { label: "10Y", months: 120, normal: 4.0, inverted: 3.8, flat: 4.0 },
-  { label: "30Y", months: 360, normal: 4.1, inverted: 3.9, flat: 4.0 },
+  { label: "3M", months: 3, normal: 3.5, inverted: 5.3, flat: 4.0 },
+  { label: "6M", months: 6, normal: 3.6, inverted: 5.1, flat: 4.0 },
+  { label: "1Y", months: 12, normal: 3.8, inverted: 4.9, flat: 4.0 },
+  { label: "2Y", months: 24, normal: 4.0, inverted: 4.8, flat: 4.0 },
+  { label: "5Y", months: 60, normal: 4.2, inverted: 4.2, flat: 4.0 },
+  { label: "10Y", months: 120, normal: 4.4, inverted: 3.8, flat: 4.0 },
+  { label: "30Y", months: 360, normal: 4.6, inverted: 3.9, flat: 4.0 },
 ];
 
 const SHAPE_CONFIG: Record<
@@ -133,6 +133,7 @@ export function YieldCurve() {
         ))}
       </div>
 
+      <p className="text-fg-muted mb-2 text-xs">各期限收益率为示意值。</p>
       <svg
         viewBox={`0 0 ${SVG_W} ${SVG_H}`}
         className="w-full"

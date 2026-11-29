@@ -17,6 +17,10 @@ function calendarParts(dateStr: string) {
   return { year, month, day, date };
 }
 
+export function isDailyDate(value: unknown): value is string {
+  return typeof value === "string" && calendarParts(value) !== null;
+}
+
 export function formatDisplayDate(dateStr: string): string {
   const parts = calendarParts(dateStr);
   return parts ? `${parts.year}年${parts.month}月${parts.day}日` : dateStr;

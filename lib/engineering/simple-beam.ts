@@ -27,17 +27,19 @@ export function beamDiagram(
   const { leftKn, rightKn } = beamReactions(loadKn, spanM, positionM);
   const span = Math.max(spanM, 0.1);
   const position = Math.min(Math.max(positionM, 0), span);
+  const loadMoment = leftKn * position;
+  const maxMomentKnm = loadMoment > 0 ? loadMoment : 0;
+  const maxMomentXm = maxMomentKnm > 0 ? position : 0;
   const points: BeamPoint[] = [];
-  let maxMomentKnm = 0;
-  let maxMomentXm = 0;
   for (let i = 0; i < samples; i++) {
     const x = (span * i) / (samples - 1);
+    const previous = points.at(-1);
+    // The moment is linear on each side of the load. Keep the vertex between samples.
+    if (previous && previous.x < position && position < x) {
+      points.push({ x: position, shear: 0, moment: loadMoment });
+    }
     const shear = x < position - 1e-9 ? leftKn : x > position + 1e-9 ? -rightKn : 0;
     const moment = x <= position ? leftKn * x : rightKn * (span - x);
-    if (moment > maxMomentKnm) {
-      maxMomentKnm = moment;
-      maxMomentXm = x;
-    }
     points.push({ x, shear, moment });
   }
   return { points, maxMomentKnm, maxMomentXm, leftKn, rightKn };

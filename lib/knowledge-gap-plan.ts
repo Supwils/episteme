@@ -12,6 +12,7 @@ import {
   type CoverageEvidenceMode,
 } from "./knowledge-continuum-coverage-meta";
 import type { KnowledgeLevel } from "./knowledge-levels";
+import { availableScientistArticleHref } from "./scientist-article-href";
 import type {
   LearningRelationRole,
   ReviewedLearningRelation,
@@ -256,7 +257,7 @@ export function buildKnowledgeGapPlan(
         node.id === targetId
           ? "这是本次补缺路线的目标节点。"
           : `完成后可解锁：${dependentLabels.join("、")}。`,
-      articleHref: node.url,
+      articleHref: availableScientistArticleHref(node.url) ?? undefined,
       graphHref: `/knowledge-graph?${params.toString()}`,
     };
   });

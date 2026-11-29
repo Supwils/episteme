@@ -20,7 +20,7 @@
 2. **`git commit` 只在用户明确说"commit / 提交"时执行。** 平时不要一边做一边频繁提交；等用户喊 commit 时，再把当前工作收敛成**最小数量**的 commit（理想 1 个；多个互不相干的逻辑单元可各自成 commit，零碎的先 `git reset --soft` 合并）。
 3. **集成到 `main` 用本地 merge，绝不用 PR。** 用户说"merge"时执行 `git checkout main && git merge <branch>`（本地合并），**不要 `gh pr create`**。
 4. **`git push` 只在用户明确说"push / 部署 / 上线 / deploy"时执行。** 本仓库 `main` 一旦被 push，GitHub Actions 会自动触发生产部署（`vercel deploy --prebuilt --prod`）；用户不希望部署被频繁触发。
-5. **验证靠本地命令，不靠 push 触发 CI。** 用 `pnpm prepush` 拦 quality；内容或前端轮次用 `pnpm ci:local` 在未提交工作树验证，准备推送 `main` 时再用 `pnpm predeploy` 把 build job（构建、包体、Lighthouse、冒烟）也在本地跑绿，不要为了"看 CI 绿不绿"而 push。
+5. **使用已获授权的本地命令验证。** 需要完整本地验证时，按上方规则另行取得授权。推送 `main` 用于发布。
 6. 历史改写（`reset` / force-push）属重操作，仍需用户明确授权（见第十节）。
 
 ---
@@ -74,8 +74,8 @@
 ### 本地 pre-push 门禁（`.husky/pre-push`）
 
 - 每次 `git push` 前自动跑 `pnpm prepush` 九条命令：`typecheck` → `lint` → `check-content` → `audit-graph-coverage` → `audit-learning-continuum` → `audit-subject-candidates` → `audit-linguistics-foundation` → `audit-image-rights` → `test`，镜像 CI `quality` job 的确定性部分。
-- **pre-push 钩子刻意不跑** build job 那套（生产构建、包体、Lighthouse、Playwright 不适合阻塞每次本地 push）。**内容或前端轮次在用户授权 push `main` 之前，必须先跑 `pnpm predeploy`**：`gen-all` 后工作区必须干净 → `prepush` → `build` → `audit-rendering` → `audit-og-assets` → `audit-function-assets` → `bundle-check --skip-build` → 独占端口 Lighthouse → `CI=1 pnpm test:e2e:smoke`。这才是 CI quality+build 的本地全集；漏跑就是人类学那次红的三处（索引幂等、首页 TBT、冒烟卡数）。
-- husky 已激活（`prepare` 脚本）。紧急绕过：`git push --no-verify`。
+- 内容或前端轮次准备推送 `main` 时，`pnpm predeploy` 可复现 CI 的 Quality 与 Build。执行前须另行取得本地完整验证授权。
+- Git 的 `--no-verify` 仅跳过本机 Husky 钩子。推送仍须获得授权，推送 `main` 仍可能触发云端验收与生产发布。
 - `audit-graph-coverage` 对低于领域覆盖率底线的报告以 **1** 退出；单元测试另行验证覆盖率与悬空图谱 URL。脚本与测试都必须通过。
 
 ### 代理注意事项（部署相关）
@@ -294,7 +294,8 @@ CSS / HTML / RSC / JSON 按 brotli 计（生产实际编码），JS 按 gzip 计
 
 ## 7. 代理工作日志协议（强制）
 
-**每次会话结束前，在 `docs/工作日志.md` 末尾追加一条，不超过约 20 行**：做了什么和为什么、踩到的坑、验证结果、下一步。模板在该文件开头。不写文件清单、逐函数流水账或字数播报；设计决定写进 `docs/设计方向-观测台与手记.md`，任务状态改 `docs/任务清单.md`，日志只指过去。日志超过约 400 行时把较早的记录挪进 `docs/archive/`。
+**每次会话结束在 `docs/工作日志.md` 追加一条，标题下最多三行**。只写结果、实际验证和必要的待办。
+证据和细节链接到对应文档。日志超过约 400 行时归档较早的记录。
 
 ---
 

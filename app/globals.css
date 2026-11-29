@@ -397,6 +397,22 @@ body:has(.reading-path-bar--active) #main-content {
   padding-bottom: 6rem;
 }
 
+.scroll-to-top {
+  bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+:root[data-narration-active] .scroll-to-top,
+body:has(.reading-path-bar--active) .scroll-to-top {
+  bottom: 6rem;
+}
+
+/* The centered 680px route bar can reach the right-side button on narrow screens. */
+@media (max-width: 52rem) {
+  :root[data-narration-active] body:has(.reading-path-bar--active) .scroll-to-top {
+    bottom: 11rem;
+  }
+}
+
 /* Subject header: one indicator slides to the active tab (T-DESIGN-03c). The
    global reduced-motion rule collapses the transition to an instant move. */
 .subject-tab-indicator {

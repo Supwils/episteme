@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { SpotlightGrid } from "@/components/motion/SpotlightGrid";
 import { ListSearchFilter, ListEmptyState } from "@/components/ListSearchFilter";
@@ -30,6 +30,7 @@ export type TheoremItem = {
 };
 
 export function TheoremsListBrowser({ theorems }: { theorems: TheoremItem[] }) {
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [activeField, setActiveField] = useState<string | null>(null);
 
@@ -79,6 +80,7 @@ export function TheoremsListBrowser({ theorems }: { theorems: TheoremItem[] }) {
   return (
     <div>
       <ListSearchFilter
+        searchInputRef={searchInputRef}
         query={query}
         onQueryChange={setQuery}
         chips={chips}
@@ -94,6 +96,7 @@ export function TheoremsListBrowser({ theorems }: { theorems: TheoremItem[] }) {
 
       {filtered.length === 0 ? (
         <ListEmptyState
+          searchInputRef={searchInputRef}
           onReset={() => {
             setQuery("");
             setActiveField(null);

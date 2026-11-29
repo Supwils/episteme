@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { useModalDialog } from "./interaction/useModalDialog";
 import "./interaction/mobile-nav.css";
 import { Glyph } from "@/components/design/Glyph";
-import { EXPLORE_GROUP } from "./nav-data";
+import { currentNavLocation, EXPLORE_GROUP } from "./nav-data";
 
 const loadAtlas = () => import("./chrome/AtlasGrid").then((m) => m.AtlasGrid);
 const AtlasGrid = dynamic(loadAtlas, { ssr: false });
@@ -28,11 +28,6 @@ export function MobileNav() {
   const [dragY, setDragY] = useState(0);
   const touchStartY = useRef<number | null>(null);
 
-  function isActive(href: string) {
-    if (href === "/") return pathname === "/";
-    return pathname.startsWith(href);
-  }
-
   const closeMenu = useCallback(() => {
     setOpen(false);
     setDragY(0);
@@ -40,15 +35,18 @@ export function MobileNav() {
   }, []);
 
   const onTouchStart = (e: React.TouchEvent) => {
-    if (menuRef.current && menuRef.current.scrollTop <= 0) {
+    if (e.touches.length === 1 && menuRef.current && menuRef.current.scrollTop <= 0) {
       touchStartY.current = e.touches[0]!.clientY;
+    } else {
+      touchStartY.current = null;
+      setDragY(0);
     }
   };
   const onTouchMove = (e: React.TouchEvent) => {
     if (touchStartY.current === null) return;
     const dy = e.touches[0]!.clientY - touchStartY.current;
-    if (dy > 0) setDragY(dy);
-    else touchStartY.current = null; // upward scroll intent — hand back to the list
+    setDragY(Math.max(0, dy));
+    if (dy < 0) touchStartY.current = null;
   };
   const onTouchEnd = () => {
     if (dragY > 80) closeMenu();
@@ -161,25 +159,28 @@ export function MobileNav() {
               <AtlasGrid variant="sheet" onNavigate={closeMenu} />
               <h2 className="text-fg-muted mt-4 mb-1 px-1 text-xs">探索</h2>
               <ul className="m-0 grid list-none grid-cols-2 gap-1 p-0">
-                {EXPLORE_GROUP.sections[0]!.items.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      aria-current={isActive(item.href) ? "page" : undefined}
-                      className={`flex min-h-[44px] items-center gap-2.5 rounded px-2 text-[0.95rem] transition-colors ${
-                        isActive(item.href)
-                          ? "bg-hover-bg text-accent-gold"
-                          : "text-fg-secondary hover:bg-hover-bg hover:text-fg-primary"
-                      }`}
-                      onClick={closeMenu}
-                    >
-                      {item.glyph && (
-                        <Glyph name={item.glyph} size={20} className="text-fg-muted" />
-                      )}
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
+                {EXPLORE_GROUP.sections[0]!.items.map((item) => {
+                  const current = currentNavLocation(pathname, item.href);
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        aria-current={current}
+                        className={`flex min-h-[44px] items-center gap-2.5 rounded px-2 text-[0.95rem] transition-colors ${
+                          current
+                            ? "bg-hover-bg text-accent-gold"
+                            : "text-fg-secondary hover:bg-hover-bg hover:text-fg-primary"
+                        }`}
+                        onClick={closeMenu}
+                      >
+                        {item.glyph && (
+                          <Glyph name={item.glyph} size={20} className="text-fg-muted" />
+                        )}
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

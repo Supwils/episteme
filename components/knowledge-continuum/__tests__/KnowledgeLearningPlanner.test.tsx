@@ -1,9 +1,11 @@
 // @vitest-environment happy-dom
 import React from "react";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { GET as getLearningTarget } from "@/app/api/learning-targets/route";
 import { KnowledgeLearningPlanner } from "@/components/knowledge-continuum/KnowledgeLearningPlanner";
 import { KNOWLEDGE_LEVELS } from "@/lib/knowledge-levels";
+import { buildPersonalLearningPlan } from "@/lib/knowledge-learning-plan";
 import { buildLearningPlanCatalog } from "@/lib/knowledge-learning-plan-catalog";
 import {
   buildKnowledgeBranchCatalog,
@@ -33,6 +35,8 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
@@ -78,6 +82,33 @@ describe("KnowledgeLearningPlanner", () => {
     expect(screen.getByText("0/3")).toBeDefined();
   });
 
+  it.each([true, false])(
+    "applies the reader's explicit checkbox state (%s) after an unseen same-step update",
+    (desired) => {
+      const key = "uk-learning-plan-progress";
+      const plan = buildPersonalLearningPlan(catalog, {
+        goalId: catalog.goals[0]!.id,
+        startLevel: 1,
+        minutes: 45,
+      });
+      const first = plan.steps[0]!;
+      window.localStorage.setItem(
+        key,
+        JSON.stringify({ [plan.id]: desired ? [] : [first.nodeId] })
+      );
+      render(<KnowledgeLearningPlanner catalog={catalog} terrain={terrain} />);
+      const checkbox = screen.getAllByRole("checkbox")[0] as HTMLInputElement;
+      expect(checkbox.checked).toBe(!desired);
+
+      const latest = { [plan.id]: desired ? [first.nodeId] : [], "other plan": ["kept"] };
+      window.localStorage.setItem(key, JSON.stringify(latest));
+      fireEvent.click(checkbox);
+
+      expect(checkbox.checked).toBe(desired);
+      expect(JSON.parse(window.localStorage.getItem(key)!)).toEqual(latest);
+    }
+  );
+
   it("searches all graph nodes and marks the inferred branch boundary", async () => {
     vi.stubGlobal(
       "fetch",
@@ -110,6 +141,72 @@ describe("KnowledgeLearningPlanner", () => {
     expect(screen.getAllByRole("link", { name: "看图谱" }).at(-1)?.getAttribute("href")).toContain(
       "focus=philosophy%3Aai-ethics"
     );
+  });
+
+  it("keeps the latest selected node when the shared route body arrives late", async () => {
+    window.history.replaceState(
+      {},
+      "",
+      `/?learn=all&learnTarget=${encodeURIComponent(aiEthics.id)}`
+    );
+    let finishShared!: (value: { target: typeof aiEthics }) => void;
+    const sharedBody = vi.fn(
+      () => new Promise<{ target: typeof aiEthics }>((resolve) => (finishShared = resolve))
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string) => {
+        const target = new URL(input, "https://episteme.test").searchParams.get("id");
+        if (target === aiEthics.id) return { ok: true, status: 200, json: sharedBody };
+        return Response.json(
+          target === bodyEvidence.id
+            ? { target: bodyEvidence }
+            : { results: [toKnowledgeTargetSearchResult(bodyEvidence)] }
+        );
+      })
+    );
+    render(<KnowledgeLearningPlanner catalog={catalog} terrain={terrain} />);
+    await waitFor(() => expect(sharedBody).toHaveBeenCalledOnce());
+    const search = screen.getByRole("combobox", { name: "搜索全部知识节点" });
+    fireEvent.focus(search);
+    fireEvent.change(search, { target: { value: bodyEvidence.label } });
+    fireEvent.click(await screen.findByRole("option", { name: new RegExp(bodyEvidence.label) }));
+    await screen.findAllByRole("heading", { name: bodyEvidence.label });
+
+    await act(async () => finishShared({ target: aiEthics }));
+    expect(screen.queryAllByRole("heading", { name: bodyEvidence.label }).length).toBeGreaterThan(
+      0
+    );
+    expect(new URLSearchParams(window.location.search).get("learnTarget")).toBe(bodyEvidence.id);
+  });
+
+  it("makes a shared route with a hanging body retryable without dropping its target", async () => {
+    vi.useFakeTimers();
+    window.history.replaceState(
+      {},
+      "",
+      `/?learn=all&learnTarget=${encodeURIComponent(bodyEvidence.id)}`
+    );
+    const body = vi.fn(() => new Promise(() => {}));
+    const fetchTarget = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: true, status: 200, json: body })
+      .mockResolvedValueOnce(Response.json({ target: bodyEvidence }));
+    vi.stubGlobal("fetch", fetchTarget);
+    render(<KnowledgeLearningPlanner catalog={catalog} terrain={terrain} />);
+
+    await act(async () => vi.advanceTimersByTimeAsync(29_999));
+    expect(body).toHaveBeenCalledOnce();
+    expect(screen.queryByText("正在构建节点接入路线…")).toBeTruthy();
+    await act(async () => vi.advanceTimersByTimeAsync(1));
+    expect(screen.queryByText("暂时无法载入分享路线。")).toBeTruthy();
+    expect(new URLSearchParams(window.location.search).get("learnTarget")).toBe(bodyEvidence.id);
+
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "重试载入" })));
+    expect(screen.queryAllByRole("heading", { name: bodyEvidence.label }).length).toBeGreaterThan(
+      0
+    );
+    expect(fetchTarget).toHaveBeenCalledTimes(2);
   });
 
   it("reports a target search failure without an unhandled rejection", async () => {
@@ -214,5 +311,140 @@ describe("KnowledgeLearningPlanner", () => {
       `learnAnchor=${encodeURIComponent(alternative.anchorNodeId)}`
     );
     expect(screen.getByRole("button", { name: "复制当前路线链接" })).toBeDefined();
+  });
+
+  it("copies and reloads Darwin's route without overwriting recipient preferences", async () => {
+    vi.stubGlobal("fetch", (path: string) =>
+      getLearningTarget(new Request(new URL(path, window.location.href)))
+    );
+    const clipboard = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
+    window.history.replaceState(
+      { retained: true },
+      "",
+      "/?learn=all&learnTarget=lifescience%3Adarwin&ref=notes#learning-planner"
+    );
+    const sender = render(<KnowledgeLearningPlanner catalog={catalog} terrain={terrain} />);
+    await screen.findByText(/从 L1 人工骨架出发 · 2 步.*共 45 分钟/);
+    fireEvent.change(screen.getByLabelText("学习起点"), { target: { value: "2" } });
+    fireEvent.click(screen.getByRole("button", { name: "20 分钟" }));
+    expect(screen.getByText(/从 L2 人工骨架出发 · 1 步.*共 20 分钟/)).toBeDefined();
+
+    fireEvent.click(screen.getByRole("button", { name: "复制当前路线链接" }));
+    await screen.findByRole("button", { name: "路线链接已复制" });
+    const copied = new URL(clipboard.mock.calls[0]![0]);
+    expect(copied.searchParams.get("learnStart")).toBe("2");
+    expect(copied.searchParams.get("learnMinutes")).toBe("20");
+    expect(copied.searchParams.get("ref")).toBe("notes");
+    expect(copied.hash).toBe("#learning-planner");
+    sender.unmount();
+
+    const preferences = { goalId: catalog.goals[0]!.id, startLevel: 1, minutes: 45 };
+    const preferenceKey = "uk-learning-plan-selection";
+    window.localStorage.setItem(preferenceKey, JSON.stringify(preferences));
+    window.history.replaceState({ retained: true }, "", copied.href);
+    const recipient = render(<KnowledgeLearningPlanner catalog={catalog} terrain={terrain} />);
+    await screen.findByText(/从 L2 人工骨架出发 · 1 步.*共 20 分钟/);
+    expect(window.localStorage.getItem(preferenceKey)).toBe(JSON.stringify(preferences));
+    expect(window.history.state).toEqual({ retained: true });
+    recipient.unmount();
+
+    render(<KnowledgeLearningPlanner catalog={catalog} terrain={terrain} />);
+    await screen.findByText(/从 L2 人工骨架出发 · 1 步.*共 20 分钟/);
+    fireEvent.click(screen.getByRole("button", { name: "90 分钟" }));
+    await screen.findByText(/从 L2 人工骨架出发 · 1 步.*共 90 分钟/);
+    expect(window.localStorage.getItem(preferenceKey)).toBe(
+      JSON.stringify({ ...preferences, minutes: 90 })
+    );
+    expect(new URLSearchParams(window.location.search).get("learnMinutes")).toBe("90");
+  });
+
+  it.each(["", "&learnStart=9&learnMinutes=30"])(
+    "uses local preferences for old or invalid shared settings: %s",
+    async (settings) => {
+      vi.stubGlobal("fetch", (path: string) =>
+        getLearningTarget(new Request(new URL(path, window.location.href)))
+      );
+      const preferences = { goalId: catalog.goals[0]!.id, startLevel: 1, minutes: 90 };
+      const preferenceKey = "uk-learning-plan-selection";
+      window.localStorage.setItem(preferenceKey, JSON.stringify(preferences));
+      window.history.replaceState(
+        {},
+        "",
+        `/?learn=all&learnTarget=lifescience%3Adarwin${settings}`
+      );
+
+      render(<KnowledgeLearningPlanner catalog={catalog} terrain={terrain} />);
+
+      await screen.findByText(/从 L1 人工骨架出发 · 2 步.*共 90 分钟/);
+      expect(window.localStorage.getItem(preferenceKey)).toBe(JSON.stringify(preferences));
+      expect(new URLSearchParams(window.location.search).has("learnStart")).toBe(false);
+      expect(new URLSearchParams(window.location.search).has("learnMinutes")).toBe(false);
+    }
+  );
+
+  it("preserves the shared anchor and saved target through a transient restoration failure", async () => {
+    const alternative = bodyEvidence.anchorCandidates[1]!;
+    const storedTarget = { mode: "all-nodes", targetId: aiEthics.id, anchorNodeId: null };
+    window.localStorage.setItem("uk-learning-target-selection", JSON.stringify(storedTarget));
+    const params = new URLSearchParams({
+      learn: "all",
+      learnTarget: bodyEvidence.id,
+      learnAnchor: alternative.anchorNodeId,
+      view: "compact",
+    });
+    window.history.replaceState({}, "", `/?${params}#learning-planner`);
+    const originalHref = window.location.href;
+    let releaseRetry!: (response: Response) => void;
+    const retryResponse = new Promise<Response>((resolve) => {
+      releaseRetry = resolve;
+    });
+    const fetchTarget = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(null, { status: 503 }))
+      .mockReturnValueOnce(retryResponse);
+    vi.stubGlobal("fetch", fetchTarget);
+    render(<KnowledgeLearningPlanner catalog={catalog} terrain={terrain} />);
+
+    expect((await screen.findByRole("alert")).textContent).toContain("暂时");
+    expect(window.location.href).toBe(originalHref);
+    expect(JSON.parse(window.localStorage.getItem("uk-learning-target-selection")!)).toEqual(
+      storedTarget
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "重试载入" }));
+    expect(screen.getByRole("status").textContent).toContain("正在构建");
+    expect(window.location.href).toBe(originalHref);
+    await act(async () => {
+      releaseRetry(new Response(JSON.stringify({ target: bodyEvidence }), { status: 200 }));
+    });
+    const alternativeButton = await screen.findByRole("button", {
+      name: `选择锚点“${alternative.anchorLabel}”`,
+    });
+    expect(alternativeButton.getAttribute("aria-pressed")).toBe("true");
+    expect(fetchTarget).toHaveBeenCalledTimes(2);
+    expect(fetchTarget.mock.calls[0]).toEqual(fetchTarget.mock.calls[1]);
+    expect(window.location.hash).toBe("#learning-planner");
+    expect(new URLSearchParams(window.location.search).get("learnAnchor")).toBe(
+      alternative.anchorNodeId
+    );
+    expect(new URLSearchParams(window.location.search).get("view")).toBe("compact");
+    expect(JSON.parse(window.localStorage.getItem("uk-learning-target-selection")!)).toMatchObject({
+      targetId: bodyEvidence.id,
+      anchorNodeId: alternative.anchorNodeId,
+    });
+  });
+
+  it("offers target reselection for a confirmed missing shared node", async () => {
+    window.history.replaceState(
+      {},
+      "",
+      "/?learn=all&learnTarget=retired%3Aunknown#learning-planner"
+    );
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 404 })));
+    render(<KnowledgeLearningPlanner catalog={catalog} terrain={terrain} />);
+
+    expect((await screen.findByRole("alert")).textContent).toContain("请重新选择目标");
+    expect(screen.queryByRole("button", { name: "重试载入" })).toBeNull();
+    expect(screen.getByRole("combobox", { name: "搜索全部知识节点" })).toBeDefined();
   });
 });

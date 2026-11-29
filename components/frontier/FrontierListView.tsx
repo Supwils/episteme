@@ -45,15 +45,20 @@ export function FrontierListView({ domain }: { domain: FrontierDomain }) {
   const grouped = groupByCategory(articles);
 
   return (
-    <div className="w-full px-6 py-16 sm:px-10 lg:px-16">
-      <header className="mb-12 max-w-3xl">
-        <p className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.42em] uppercase">
-          {domain} / frontier
-        </p>
+    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-10 sm:py-14 lg:px-16">
+      <header className="mb-8 max-w-3xl">
+        <Link
+          href={articles.length > 0 ? `${config.backHref}#landing-frontier` : config.backHref}
+          className="text-brass-ink mb-3 inline-flex min-h-11 items-center gap-2 text-sm underline-offset-4 hover:underline"
+        >
+          <span aria-hidden="true">←</span> {config.label}首页
+        </Link>
         <h1 className="font-display text-fg-primary text-[2.4rem] leading-tight tracking-tight md:text-[3.2rem]">
           研究
-          <em className="italic" style={{ color: config.accent }}>
-            {" "}
+          <em
+            className="italic"
+            style={{ color: `color-mix(in oklab, ${config.accent} 32%, var(--color-fg-primary))` }}
+          >
             前沿
           </em>
         </h1>
@@ -70,15 +75,13 @@ export function FrontierListView({ domain }: { domain: FrontierDomain }) {
 
       {grouped.map(([category, items]) => {
         const accent = accentForCategory(category, config.accent);
+        const categoryInk = `color-mix(in oklab, ${accent} 32%, var(--color-fg-primary))`;
         return (
           <section key={category} className="mb-14">
             <div className="mb-5 flex items-center gap-3">
-              <span
-                className="font-mono text-[10px] tracking-[0.32em] uppercase"
-                style={{ color: accent }}
-              >
+              <h2 className="font-display text-lg font-semibold" style={{ color: categoryInk }}>
                 {category}
-              </span>
+              </h2>
               <span className="text-fg-disabled font-mono text-[10px] tracking-[0.22em]">
                 {items.length} 篇
               </span>
@@ -90,6 +93,8 @@ export function FrontierListView({ domain }: { domain: FrontierDomain }) {
                 <Link
                   key={article.slug}
                   href={`/${domain}/frontier/${article.slug}`}
+                  aria-labelledby={`frontier-${article.slug}`}
+                  prefetch={false}
                   data-spotlight
                   style={{ "--spot": accent } as React.CSSProperties}
                   className="group border-border-faint bg-bg-panel hover:border-fg-disabled/30 relative flex flex-col gap-3 overflow-hidden border p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
@@ -104,19 +109,22 @@ export function FrontierListView({ domain }: { domain: FrontierDomain }) {
                       style={{ backgroundColor: accent }}
                     />
                     {article.horizon && (
-                      <span
-                        className="font-mono text-[9px] tracking-[0.22em] uppercase"
-                        style={{ color: accent }}
-                      >
+                      <span className="font-mono text-xs" style={{ color: categoryInk }}>
                         {article.horizon}
                       </span>
                     )}
                   </div>
-                  <h3 className="font-display text-fg-primary group-hover:text-accent-gold relative text-lg leading-snug font-semibold transition-colors">
+                  <h3
+                    id={`frontier-${article.slug}`}
+                    className="font-display text-fg-primary group-hover:text-accent-gold relative text-lg leading-snug font-semibold transition-colors"
+                  >
                     {article.title}
                   </h3>
                   {article.titleEn && (
-                    <p className="text-fg-muted font-display -mt-1 text-sm tracking-wide italic opacity-60">
+                    <p
+                      lang="en"
+                      className="text-fg-muted font-display -mt-1 text-sm tracking-wide italic"
+                    >
                       {article.titleEn}
                     </p>
                   )}

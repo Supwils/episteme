@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { RouteFinder } from "./RouteFinder";
 import { SpotlightGrid } from "@/components/motion/SpotlightGrid";
 import { pigmentVar } from "@/lib/design/palette";
 import { DOMAIN_CLUSTERS } from "@/lib/domain-clusters";
 import { getDomainIdentity } from "@/lib/domain-identity";
+import { READING_GUIDES } from "@/lib/reading-guides";
 import { READING_PATHS, totalReadingSteps, type ReadingPath } from "@/lib/reading-paths";
 
 export const dynamic = "force-static";
@@ -28,7 +30,9 @@ function RouteCard({ path }: { path: ReadingPath }) {
           {path.title}
         </Link>
       </h3>
-      <p className="text-fg-secondary grow text-sm">{path.subtitle}</p>
+      <p className="text-fg-secondary grow text-sm">
+        {READING_GUIDES[path.slug]?.question ?? path.subtitle}
+      </p>
       <div className="border-border-faint flex flex-wrap items-center justify-between gap-x-4 border-t pt-1">
         <Link
           href={`${first.href}?path=${path.slug}&step=1`}
@@ -63,40 +67,48 @@ export default function ReadIndexPage() {
           选一个学科，从第一章开始，顺着「下一篇」读完一个主题。
         </p>
       </header>
-      <nav aria-label="按学科查找阅读路线" className="mb-10 grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {clusters.map(({ id, label, paths }) => (
-          <a
-            key={id}
-            href={`#routes-${id}`}
-            className="border-border-subtle hover:border-brass rounded-lg border p-3"
-          >
-            <span className="block text-sm font-semibold" style={{ color: pigmentVar(id, "ink") }}>
-              {label}
-            </span>
-            <span className="text-fg-muted mt-1 block text-xs leading-relaxed">
-              {[...new Set(paths.map((path) => path.domainLabel))].join("、")}
-            </span>
-          </a>
-        ))}
-      </nav>
-      <SpotlightGrid className="space-y-10">
-        {clusters.map(({ id, label, paths }) => (
-          <section key={id} aria-labelledby={`routes-${id}`}>
-            <h2
-              id={`routes-${id}`}
-              tabIndex={-1}
-              className="font-display text-fg-primary mb-4 scroll-mt-20 text-2xl font-semibold"
+      <RouteFinder>
+        <nav
+          aria-label="按学科查找阅读路线"
+          className="mb-10 grid grid-cols-2 gap-2 sm:grid-cols-3"
+        >
+          {clusters.map(({ id, label, paths }) => (
+            <a
+              key={id}
+              href={`#routes-${id}`}
+              className="border-border-subtle hover:border-brass rounded-lg border p-3"
             >
-              {label}
-            </h2>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {paths.map((path) => (
-                <RouteCard key={path.slug} path={path} />
-              ))}
-            </div>
-          </section>
-        ))}
-      </SpotlightGrid>
+              <span
+                className="block text-sm font-semibold"
+                style={{ color: pigmentVar(id, "ink") }}
+              >
+                {label}
+              </span>
+              <span className="text-fg-muted mt-1 block text-xs leading-relaxed">
+                {[...new Set(paths.map((path) => path.domainLabel))].join("、")}
+              </span>
+            </a>
+          ))}
+        </nav>
+        <SpotlightGrid className="space-y-10">
+          {clusters.map(({ id, label, paths }) => (
+            <section key={id} aria-labelledby={`routes-${id}`}>
+              <h2
+                id={`routes-${id}`}
+                tabIndex={-1}
+                className="font-display text-fg-primary mb-4 scroll-mt-20 text-2xl font-semibold"
+              >
+                {label}
+              </h2>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {paths.map((path) => (
+                  <RouteCard key={path.slug} path={path} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </SpotlightGrid>
+      </RouteFinder>
       <Link
         href="/random"
         className="text-fg-secondary mt-8 inline-flex min-h-11 items-center text-sm underline"

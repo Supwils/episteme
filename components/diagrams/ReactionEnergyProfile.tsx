@@ -5,8 +5,9 @@ const ACCENT = "#e08a3c";
 
 export function ReactionEnergyProfile() {
   // an exothermic profile: reactants high-ish, transition-state peak, products lower
-  const uncat = "M20 70 C 70 70, 90 18, 160 18 S 250 55, 300 55";
-  const cat = "M20 70 C 80 70, 110 40, 160 40 S 250 55, 300 55";
+  const productY = 76;
+  const uncat = `M20 70 C 70 70, 90 18, 160 18 S 250 ${productY}, 300 ${productY}`;
+  const cat = `M20 70 C 80 70, 110 40, 160 40 S 250 ${productY}, 300 ${productY}`;
   return (
     <figure className="border-border-faint bg-bg-near my-8 border">
       <figcaption className="border-border-faint border-b px-4 py-2.5">
@@ -94,7 +95,14 @@ export function ReactionEnergyProfile() {
           </text>
 
           {/* ΔH (reactant → product level) */}
-          <line x1="290" y1="55" x2="290" y2="70" stroke="var(--color-success)" strokeWidth="0.8" />
+          <line
+            x1="290"
+            y1="70"
+            x2="290"
+            y2={productY}
+            stroke="var(--color-success)"
+            strokeWidth="0.8"
+          />
           <text x="248" y="68" fontSize="6.5" fontFamily="monospace" fill="var(--color-success)">
             ΔH &lt; 0
           </text>
@@ -111,7 +119,7 @@ export function ReactionEnergyProfile() {
           </text>
           <text
             x="300"
-            y="51"
+            y={productY - 5}
             fontSize="6.5"
             fontFamily="monospace"
             textAnchor="end"

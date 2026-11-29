@@ -11,6 +11,7 @@ import {
 import {
   isAdolescentServiceLabSnapshot,
   MAX_ADOLESCENT_SERVICE_LAB_SNAPSHOTS,
+  recentAdolescentServiceLabSnapshots,
   type AdolescentServiceLabSnapshot,
 } from "@/lib/medicine/adolescent-service-lab-store";
 
@@ -56,10 +57,7 @@ export function createLocalRouteArchive(
     journeys: sections.journeys,
     comparison:
       sections.comparison && sections.comparison.checkedIds.length > 0 ? sections.comparison : null,
-    serviceLabSnapshots: sections.serviceLabSnapshots
-      .slice()
-      .sort((left, right) => right.savedAt.localeCompare(left.savedAt))
-      .slice(0, MAX_ADOLESCENT_SERVICE_LAB_SNAPSHOTS),
+    serviceLabSnapshots: recentAdolescentServiceLabSnapshots(sections.serviceLabSnapshots),
   };
 }
 

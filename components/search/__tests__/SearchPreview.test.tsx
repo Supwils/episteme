@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { loadLinkPreviews } from "@/lib/link-preview-client";
 import { SearchPreview } from "../SearchPreview";
@@ -29,6 +29,31 @@ afterEach(() => {
 });
 
 describe("search result previews", () => {
+  it("preserves Alt clicks and clicks already canceled on the preview destination", () => {
+    const onNavigate = vi.fn();
+    render(<SearchPreview result={{ ...result, snippet: "正文" }} onNavigate={onNavigate} />);
+    const link = screen.getByRole("link", { name: "打开 ↵" });
+    let canceledBySearch: boolean | undefined;
+    window.addEventListener(
+      "click",
+      (event) => {
+        canceledBySearch = event.defaultPrevented;
+        event.preventDefault();
+      },
+      { once: true }
+    );
+    fireEvent.click(link, { altKey: true });
+    expect(canceledBySearch).toBe(false);
+
+    const canceled = new MouseEvent("click", { bubbles: true, cancelable: true });
+    canceled.preventDefault();
+    fireEvent(link, canceled);
+    expect(onNavigate).not.toHaveBeenCalled();
+    fireEvent.click(link);
+    expect(onNavigate).toHaveBeenCalledTimes(1);
+    expect(onNavigate).toHaveBeenCalledWith(result.url);
+  });
+
   it("offers graph location only for hits with a verified target", () => {
     const view = render(
       <SearchPreview

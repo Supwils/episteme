@@ -44,6 +44,29 @@ describe("article canonical helpers", () => {
     });
   });
 
+  it("uses the resolved article path for encoded engine and frontier slugs", () => {
+    const expected = [
+      [
+        engineArticleMetadata("computer-science", "concepts", "%64ns"),
+        "/computer-science/concepts/dns",
+      ],
+      [
+        frontierArticleMetadata("computer-science", "%69nference-time-compute-and-reasoning"),
+        "/computer-science/frontier/inference-time-compute-and-reasoning",
+      ],
+    ] as const;
+    for (const [metadata, canonical] of expected) {
+      expect(metadata.alternates?.canonical).toBe(canonical);
+      expect(metadata.openGraph?.url).toBe(canonical);
+    }
+  });
+
+  it("does not advertise an archived article's canonical address", () => {
+    expect(
+      engineArticleMetadata("computer-science", "practice", "%74race-a-broken-utf8-stream")
+    ).toEqual({});
+  });
+
   it("covers every generateMetadata page, including non-engine thinker and physics dialogue routes", () => {
     const pages = walkPages("app");
     const missing = pages.filter((file) => {

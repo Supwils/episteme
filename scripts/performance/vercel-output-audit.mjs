@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FUNCTION_TRACE_BUDGET } from "./function-assets-audit.mjs";
 
@@ -104,12 +104,16 @@ export function auditVercelOutput(
     errors.push("Missing or invalid Vercel output config");
   }
 
-  const directories = functionDirectories(resolve(outputDir, "functions"), errors);
+  const functionsDirectory = resolve(outputDir, "functions");
+  const directories = functionDirectories(functionsDirectory, errors);
   if (!directories.length) errors.push("No packaged functions found");
+  const canonicalFunctionsDirectory = directories.length
+    ? realpathSync(functionsDirectory)
+    : functionsDirectory;
   const functions = new Map();
   const shared = new Map();
   for (const directory of directories) {
-    const name = relative(resolve(outputDir, "functions"), directory);
+    const name = relative(functionsDirectory, directory);
     const canonical = realpathSync(directory);
     let packaged = shared.get(canonical);
     if (!packaged) {
@@ -129,7 +133,9 @@ export function auditVercelOutput(
       shared.set(canonical, packaged);
     }
     functions.set(name, packaged);
-    fingerprint.update(`alias:${name}\n`);
+    // The name alone cannot detect a route that now resolves to another shared payload.
+    const target = relative(canonicalFunctionsDirectory, canonical);
+    fingerprint.update(`alias:${JSON.stringify([name, target])}\n`);
   }
 
   // Pre-rendered HTML/RSC, fallback files and routing metadata can sit outside
@@ -162,6 +168,52 @@ export function auditVercelOutput(
     }
   }
 
+  function packagedOutputPath(path) {
+    function isInside(directory, file) {
+      const child = relative(directory, file);
+      return child !== "" && !isAbsolute(child) && child.split(sep)[0] !== "..";
+    }
+    if (!isInside(outputDir, path)) throw new Error("path escapes the Vercel output");
+    const canonical = realpathSync(path);
+    if (!isInside(realpathSync(outputDir), canonical)) {
+      throw new Error("path escapes the Vercel output");
+    }
+    return canonical;
+  }
+
+  for (const [route, kind] of [
+    ["robots.txt", "metadata"],
+    ["sitemap.xml", "metadata"],
+    ["sprites/seals.svg", "sprite"],
+    ["sprites/plates.svg", "sprite"],
+  ]) {
+    if (!functions.has(`${route}.func`)) {
+      errors.push(`${route}: missing packaged ${kind} function`);
+      continue;
+    }
+    try {
+      const configPath = resolve(functionsDirectory, `${route}.prerender-config.json`);
+      const config = JSON.parse(readFileSync(packagedOutputPath(configPath), "utf8"));
+      const path = config.fallback?.fsPath;
+      if (
+        config.type !== "Prerender" ||
+        config.fallback?.type !== "FileFsRef" ||
+        typeof path !== "string" ||
+        !path ||
+        isAbsolute(path)
+      ) {
+        throw new Error("expected a relative file reference");
+      }
+      const deployed = packagedOutputPath(resolve(dirname(configPath), path));
+      const source = resolve(nextDir, "server/app", `${route}.body`);
+      if (asset(deployed).hash !== asset(source).hash) {
+        errors.push(`${route}: packaged ${kind} fallback differs from Next`);
+      }
+    } catch (error) {
+      errors.push(`${route}: cannot verify packaged ${kind} fallback: ${error.message}`);
+    }
+  }
+
   function requireAsset(route, name) {
     const files = functions.get(`${route}.func`)?.files;
     const source = files?.get(name);
@@ -177,6 +229,14 @@ export function auditVercelOutput(
     requireAsset(route, "generated/corpus.txt");
     requireAsset(route, "generated/corpus-meta.json");
   }
+  requireAsset("search", "public/search-index.json");
+  requireAsset("random", "public/search-index.json");
+  requireAsset("arts/methods/[slug]", "public/images/manifest.json");
+  const learningTargets = "api/learning-targets";
+  const learningModule = relative(root, resolve(nextDir, "server/app", learningTargets, "route.js"))
+    .split(sep)
+    .join("/");
+  requireAsset(learningTargets, learningModule);
   const og = functions.get("api/og.func");
   if (typeof og?.config.runtime !== "string" || !og.config.runtime.startsWith("nodejs"))
     errors.push("Packaged OG function must use Node");

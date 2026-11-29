@@ -1,0 +1,168 @@
+.prob-lab {
+  margin-block: 2rem;
+  min-width: 0;
+  padding: clamp(1rem, 4%, 1.6rem);
+  border: 1px solid var(--color-border-subtle);
+  border-top: 3px solid var(--brass);
+  background: var(--color-bg-panel);
+  color: var(--color-fg-primary);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.prob-lab h3 {
+  margin: 0 0 0.9rem;
+  font:
+    600 clamp(1.25rem, 3vw, 1.65rem)/1.4 var(--prose-font),
+    serif;
+}
+.prob-modes,
+.prob-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.prob-lab button {
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  color: var(--color-fg-secondary);
+  cursor: pointer;
+}
+.prob-lab button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.prob-lab :is(button, input):focus-visible {
+  outline: 2px solid var(--brass-ink);
+  outline-offset: 2px;
+}
+.prob-modes {
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+.prob-modes button {
+  border-bottom: 2px solid transparent;
+}
+.prob-modes button[aria-pressed="true"] {
+  color: var(--brass-ink);
+  border-color: currentColor;
+}
+.prob-parameter {
+  display: grid;
+  margin-block: 0.85rem;
+}
+.prob-parameter label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.prob-parameter b {
+  font-weight: 600;
+  color: var(--brass-ink);
+}
+.prob-parameter input,
+.prob-inspect input {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--brass-ink);
+  cursor: pointer;
+}
+.prob-lab small,
+.prob-note,
+.prob-outcomes legend {
+  color: var(--color-fg-secondary);
+  font-size: 0.85rem;
+}
+.prob-note {
+  margin: 0.8rem 0 0;
+  line-height: 1.7;
+}
+.prob-actions {
+  margin-block: 0.85rem;
+}
+.prob-actions button,
+.prob-outcomes button {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 0.3rem;
+}
+.prob-actions button:first-child,
+.prob-actions button:enabled:hover {
+  border-color: var(--brass-ink);
+  color: var(--brass-ink);
+}
+.prob-trace {
+  margin: 1rem 0;
+  padding: 0.85rem;
+  background: var(--color-bg-near);
+  border: 1px solid var(--color-border-faint);
+}
+.prob-trace figcaption,
+.prob-legend {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+.prob-trace figcaption {
+  justify-content: space-between;
+}
+.prob-trace figcaption span,
+.prob-legend {
+  font-size: 0.84rem;
+  color: var(--color-fg-secondary);
+}
+.prob-legend {
+  margin-block: 0.45rem;
+}
+.prob-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 1.3rem;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+  border-top: 2px dashed var(--brass-ink);
+}
+.prob-legend span + span::before {
+  border-top: 3px solid var(--verdigris-ink);
+}
+.prob-trace svg {
+  display: block;
+  width: 100%;
+}
+.prob-trace text {
+  fill: var(--color-fg-muted);
+  font-size: 15px;
+}
+.prob-outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+  gap: 0.4rem;
+  min-inline-size: 0;
+}
+.prob-outcomes legend {
+  margin-bottom: 0.45rem;
+}
+.prob-outcomes small {
+  display: block;
+}
+.prob-outcomes button[aria-pressed="true"] {
+  border-color: var(--verdigris-ink);
+  box-shadow: inset 0 -2px var(--verdigris-ink);
+}
+@media print {
+  .prob-lab {
+    display: none;
+  }
+}
+
+.prob-inspect {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.65rem;
+  justify-content: space-between;
+  color: var(--color-fg-secondary);
+  font-size: 0.85rem;
+}
+.prob-inspect input {
+  accent-color: var(--verdigris-ink);
+}

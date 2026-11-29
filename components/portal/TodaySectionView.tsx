@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SpriteSeal } from "@/components/design/SpriteSeal";
+import { SpritePlate, SpriteSeal } from "@/components/design/SpriteSeal";
+import { pigmentVar } from "@/lib/design/palette";
+import { acceptsHomeTodayPayload } from "@/lib/daily-payload";
 import type { HomeToday } from "@/lib/home-today";
 import { useDailySnapshot } from "@/components/useDailySnapshot";
 
@@ -22,7 +24,7 @@ export function TodaySectionView({
   initial: HomeToday;
   children: ReactNode;
 }) {
-  const { snapshot: daily } = useDailySnapshot(initial, "/api/daily/home");
+  const { snapshot: daily } = useDailySnapshot(initial, "/api/daily/home", acceptsHomeTodayPayload);
   const { lead, shelf, coincidence } = daily;
 
   return (
@@ -37,8 +39,13 @@ export function TodaySectionView({
       </header>
 
       <div className="home-today__grid">
-        {lead ? (
+        {lead && (
           <article className="home-today__lead">
+            {lead.domain && lead.cluster && (
+              <div className="home-today__plate">
+                <SpritePlate fit="meet" domain={lead.domain} accent={pigmentVar(lead.cluster)} />
+              </div>
+            )}
             <p className="home-today__eyebrow">
               今日一篇 · {lead.label}
               {lead.year !== undefined ? ` · ${formatYear(lead.year)}` : ""}
@@ -55,7 +62,7 @@ export function TodaySectionView({
               更多每日知识 →
             </Link>
           </article>
-        ) : null}
+        )}
 
         <div className="home-today__column">
           <h3 className="home-today__heading">今日书架</h3>

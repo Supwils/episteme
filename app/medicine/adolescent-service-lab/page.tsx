@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdolescentServicePortfolioLab } from "@/components/medicine/AdolescentServicePortfolioLab";
+import { ADOLESCENT_MENTAL_HEALTH_TOUR } from "@/subjects/knowledge-graph/data/adolescent-mental-health-tour";
+import { buildTourUrl } from "@/subjects/knowledge-graph/lib/tour-url-state";
 
 export const metadata: Metadata = {
   title: "青少年学校与社区服务方案实验室 — 医学与公共卫生 — Episteme · 格致",
@@ -22,6 +24,21 @@ const EVIDENCE_SOURCES = [
     href: "https://iris.who.int/bitstream/handle/10665/379114/9789240100374-eng.pdf",
   },
 ] as const;
+
+const SERVICE_NODE_ID = "medicine:adolescent-mental-health-school-community-services";
+const serviceTour = ADOLESCENT_MENTAL_HEALTH_TOUR;
+const serviceStepIndex =
+  serviceTour.steps?.findIndex((step) => step.nodeId === SERVICE_NODE_ID) ??
+  serviceTour.waypoints.indexOf(SERVICE_NODE_ID);
+const serviceGraphHref = buildTourUrl(
+  "/knowledge-graph",
+  new URLSearchParams({
+    layout: "spatial",
+    focus: SERVICE_NODE_ID,
+    source: "adolescent-service-lab",
+  }),
+  serviceStepIndex >= 0 ? { tourId: serviceTour.id, stepIndex: serviceStepIndex } : null
+);
 
 export default function AdolescentServiceLabPage() {
   return (
@@ -95,10 +112,7 @@ export default function AdolescentServiceLabPage() {
         >
           阅读学校、社区与连续服务 →
         </Link>
-        <Link
-          className="text-accent-gold hover:underline"
-          href="/knowledge-graph?layout=spatial&tourId=from-adolescent-development-to-continuous-support&step=7&focus=medicine%3Aadolescent-mental-health-school-community-services&source=adolescent-service-lab"
-        >
+        <Link className="text-accent-gold hover:underline" href={serviceGraphHref}>
           在知识图谱定位服务步骤 →
         </Link>
         <Link className="text-accent-gold hover:underline" href="/medicine/mental-health-access">

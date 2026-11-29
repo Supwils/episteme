@@ -3,6 +3,7 @@ import { summitAnchor } from "@/lib/summit-anchor";
 import publishedNodeIds from "@/lib/summit-legacy-ac228317.json";
 import type { SummitClusterGroup } from "@/lib/summit-catalog";
 import type { SummitNodeRecord } from "@/lib/summit-model";
+import { availableScientistArticleHref } from "@/lib/scientist-article-href";
 
 type RelationLink = {
   i: number;
@@ -114,6 +115,7 @@ function BeaconList({ beacons }: { beacons: readonly { id: string; title: string
 }
 
 function NodeLink({ node, nodes }: { node: SummitNodeRecord; nodes: readonly SummitNodeRecord[] }) {
+  const href = availableScientistArticleHref(node.url);
   const extras = {
     id: summitAnchor(node.id),
     "data-summit-index": node.index,
@@ -124,9 +126,9 @@ function NodeLink({ node, nodes }: { node: SummitNodeRecord; nodes: readonly Sum
       n: relationLinks(node.neighbors, nodes),
     }),
   };
-  if (!node.url) return <span {...extras}>{node.label}</span>;
+  if (!href) return <span {...extras}>{node.label}</span>;
   return (
-    <Link {...extras} href={node.url}>
+    <Link {...extras} href={href}>
       {node.label}
     </Link>
   );
@@ -140,7 +142,13 @@ function relationLinks(
     const target = nodes[index];
     if (!target) return [];
     return [
-      { i: target.index, k: target.id, d: target.routeDomain, l: target.label, h: target.url },
+      {
+        i: target.index,
+        k: target.id,
+        d: target.routeDomain,
+        l: target.label,
+        h: availableScientistArticleHref(target.url),
+      },
     ];
   });
 }

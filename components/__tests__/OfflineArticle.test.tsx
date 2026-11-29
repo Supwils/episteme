@@ -27,6 +27,20 @@ afterEach(() => {
 });
 
 describe("committed article offline preparation", () => {
+  it("keeps the article usable without scheduling work when worker access throws", () => {
+    Object.defineProperty(navigator, "serviceWorker", {
+      configurable: true,
+      get() {
+        throw new DOMException("Service worker disabled", "SecurityError");
+      },
+    });
+    const timers = vi.getTimerCount();
+
+    expect(() => render(<OfflineArticle url={url} />)).not.toThrow();
+    expect(vi.getTimerCount()).toBe(timers);
+    expect(worker.controller!.postMessage).not.toHaveBeenCalled();
+  });
+
   it("delays preparation and cancels when a reader moves on immediately", () => {
     const { unmount } = render(<OfflineArticle url={url} />);
     vi.advanceTimersByTime(1000);
@@ -46,6 +60,18 @@ describe("committed article offline preparation", () => {
     document.dispatchEvent(new Event("visibilitychange"));
     vi.advanceTimersByTime(1500);
     expect(worker.controller!.postMessage).toHaveBeenCalledOnce();
+  });
+
+  it("retains a Chinese article using the browser's canonical encoded pathname", () => {
+    const chineseArticle = "/cosmology/knowledge-base/中子星与脉冲星";
+    const encoded = encodeURI(chineseArticle);
+    window.history.replaceState(null, "", `${encoded}#观测`);
+    render(<OfflineArticle url={chineseArticle} />);
+    vi.advanceTimersByTime(1500);
+    expect(worker.controller!.postMessage).toHaveBeenCalledWith({
+      type: "episteme:retain-article",
+      path: encoded,
+    });
   });
 
   it("waits for the first controlling worker", () => {
@@ -104,5 +130,19 @@ describe("committed article offline preparation", () => {
     window.dispatchEvent(new Event("online"));
     vi.advanceTimersByTime(1500);
     expect(worker.controller!.postMessage).toHaveBeenCalledTimes(2);
+  });
+
+  it("rechecks the connection after the delay and retries once online", () => {
+    const online = vi.spyOn(navigator, "onLine", "get");
+    render(<OfflineArticle url={url} />);
+    vi.advanceTimersByTime(1000);
+    online.mockReturnValue(false);
+    vi.advanceTimersByTime(500);
+    expect(worker.controller!.postMessage).not.toHaveBeenCalled();
+
+    online.mockReturnValue(true);
+    window.dispatchEvent(new Event("online"));
+    vi.advanceTimersByTime(1500);
+    expect(worker.controller!.postMessage).toHaveBeenCalledOnce();
   });
 });

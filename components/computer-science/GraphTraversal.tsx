@@ -159,7 +159,7 @@ export function GraphTraversal() {
       {/* algorithm tabs */}
       <div
         className="border-border-faint flex flex-wrap gap-1.5 border-b px-4 py-3"
-        role="tablist"
+        role="group"
         aria-label="遍历算法"
       >
         {ALGOS.map((a) => {
@@ -167,8 +167,8 @@ export function GraphTraversal() {
           return (
             <button
               key={a.key}
-              role="tab"
-              aria-selected={on}
+              type="button"
+              aria-pressed={on}
               onClick={() => setAlgoKey(a.key)}
               className="border px-2.5 py-1 font-mono text-[11px] transition-colors"
               style={{
@@ -334,7 +334,11 @@ export function GraphTraversal() {
         逐层向外扩展，先访问近邻；
         <span style={{ color: ACCENT }}>DFS</span> 用<span className="text-fg-secondary">栈</span>
         一路走到底再回溯。 切换算法、点击任意节点设为起点，观察访问顺序如何不同。
-        <span className="text-fg-disabled"> 橙色为待访问的边界，绿色为已访问。</span>
+        <span className="text-fg-disabled">
+          {" "}
+          {algo.key === "bfs" ? "橙色为队列中待访问的节点。" : "橙色为仍在递归栈中的祖先节点。"}
+          蓝色为当前节点，绿色为其他已访问节点。 蓝色连线连接当前节点与已访问的邻居。
+        </span>
       </p>
     </figure>
   );

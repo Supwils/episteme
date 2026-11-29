@@ -1,4 +1,4 @@
-import { authorSummary } from "@/lib/content-utils";
+import { articleDateOnly, authorSummary } from "@/lib/content-utils";
 import path from "node:path";
 import { loadAllContent, loadContentBySlug } from "@/lib/content-article";
 import { getDomainContentDir, listContentSlugs } from "@/lib/content-paths";
@@ -20,6 +20,7 @@ function toDialogue(
   slug: string
 ): LifeScienceDialogue {
   const body = content.replace(/^\s*---\s*\n/, "").trim();
+  const updated = data.status === "published" ? articleDateOnly(data.updated) : undefined;
   return {
     slug,
     summary: authorSummary(data),
@@ -29,6 +30,7 @@ function toDialogue(
     field: typeof data.field === "string" ? data.field : "",
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     body,
+    ...(updated ? { updated } : {}),
   };
 }
 

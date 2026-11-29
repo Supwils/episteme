@@ -36,15 +36,17 @@ export function SpritePlate({
   domain,
   accent,
   className,
+  fit = "slice",
 }: {
   domain: SealDomain;
   accent: string;
+  fit?: "meet" | "slice";
   className?: string;
 }) {
   return (
     <svg
       viewBox={`0 0 ${PLATE_WIDTH} ${PLATE_HEIGHT}`}
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio={`xMidYMid ${fit}`}
       className={className}
       aria-hidden="true"
       focusable="false"

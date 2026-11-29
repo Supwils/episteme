@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DOMAINS } from "@/lib/data";
 import { domainLabelOf, domainOf, groupBacklinks, type Backlink } from "@/lib/backlinks";
+import { getSubjectNav } from "@/lib/subject-nav";
 
 // Canonical per-domain accents (lib/data is the same source the domain cards and
 // nav use). Colour is carried by the dot and never by the label text, so both
@@ -9,13 +10,32 @@ const ACCENT_BY_DOMAIN: Record<string, string> = Object.fromEntries(
   DOMAINS.map((d) => [d.id, d.glowColor])
 );
 
-function BacklinkPill({ link }: { link: Backlink }) {
+function backlinkSection(url: string) {
+  const nav = getSubjectNav(domainOf(url));
+  const path = url.split("/").slice(0, 3).join("/");
+  return (
+    nav?.items.find((item) => item.href === path)?.label ??
+    nav?.more?.find((item) => item.href === path)?.label
+  );
+}
+
+function BacklinkPill({ link, group }: { link: Backlink; group: Backlink[] }) {
+  const namesakes = group.filter((other) => other.url !== link.url && other.title === link.title);
+  let title = link.title;
+  if (namesakes.length > 0) {
+    const section = backlinkSection(link.url);
+    const qualifier =
+      section && namesakes.every((other) => backlinkSection(other.url) !== section)
+        ? section
+        : link.url;
+    title = `${title} · ${qualifier}`;
+  }
   return (
     <Link
       href={link.url}
       className="border-border-faint text-fg-secondary hover:border-accent-gold hover:text-accent-gold inline-flex items-center rounded-full border px-3 py-1.5 text-[13px] transition-colors"
     >
-      {link.title}
+      {title}
     </Link>
   );
 }
@@ -71,7 +91,7 @@ export function Backlinks({ url }: { url: string }) {
             <ul className="flex flex-wrap gap-2 px-3 pb-3">
               {links.map((link) => (
                 <li key={link.url}>
-                  <BacklinkPill link={link} />
+                  <BacklinkPill link={link} group={links} />
                 </li>
               ))}
             </ul>

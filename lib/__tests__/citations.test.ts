@@ -22,6 +22,53 @@ describe("extractBibliography", () => {
     expect(extractBibliography(md)).toEqual(["A. 第一本", "B. second"]);
   });
 
+  it("collects bracket-numbered sources without collecting footnote definitions or body text", () => {
+    const md = [
+      "## 正文",
+      "[1] 正文中的编号",
+      "## 参考文献",
+      "[1] *第一项*。[原文](https://example.org)。",
+      "[^1]: 脚注内容",
+      "[2] 第二项",
+      "- 延伸资料",
+    ].join("\n");
+    expect(extractBibliography(md)).toEqual(["第一项。原文。", "第二项", "延伸资料"]);
+  });
+
+  it("ignores fenced bibliography headings and entries while retaining the active prose section", () => {
+    const md = [
+      "## 正文",
+      "```markdown",
+      "## References",
+      "- Fenced bibliography entry",
+      "```",
+      "- Body list item",
+      "## 参考文献",
+      "- First source",
+      "~~~markdown",
+      "[1] Fenced number",
+      "## 正文",
+      "~~~",
+      "- Last source",
+    ].join("\n");
+    expect(extractBibliography(md)).toEqual(["First source", "Last source"]);
+  });
+
+  it("keeps explicitly anchored bibliography entries in page order", () => {
+    const md = [
+      "## 学术文献 {#bibliography}",
+      "- Hadot, Pierre. *Philosophy as a Way of Life*. Blackwell, 1995.",
+      "## 正文 {#body}",
+      "- 不属于文献",
+      "## 参考文献",
+      "- 斯多亚原典",
+    ].join("\n");
+    expect(extractBibliography(md)).toEqual([
+      "Hadot, Pierre. Philosophy as a Way of Life. Blackwell, 1995.",
+      "斯多亚原典",
+    ]);
+  });
+
   it("stops collecting once a new section heading appears", () => {
     const md = ["## 参考文献", "1. Kept entry", "## 相关条目", "1. Not a citation"].join("\n");
     expect(extractBibliography(md)).toEqual(["Kept entry"]);
@@ -35,6 +82,18 @@ describe("extractBibliography", () => {
   it("strips markdown links down to their label", () => {
     const md = "## 参考文献\n1. [NASA Exoplanet Archive](https://example.org)";
     expect(extractBibliography(md)).toEqual(["NASA Exoplanet Archive"]);
+  });
+
+  it("keeps citation prose after balanced DOI destinations and link titles", () => {
+    const md = [
+      "## 参考文献",
+      "1. [DOI:10.1016/0005-1098(83)90046-8](https://doi.org/10.1016/0005-1098(83)90046-8)，用于技能保持与异常接管的原始论证。",
+      '2. [DOI](<https://doi.org/10.1016/S0370-1573(02)00219-3> "出版社说明")；[作者全文](https://arxiv.org/abs/cond-mat/0012164)。',
+    ].join("\n");
+    expect(bibliographyToJsonLd(md)).toEqual([
+      "DOI:10.1016/0005-1098(83)90046-8，用于技能保持与异常接管的原始论证。",
+      "DOI；作者全文。",
+    ]);
   });
 });
 

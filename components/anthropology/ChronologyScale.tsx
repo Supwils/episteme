@@ -42,7 +42,7 @@ export function ChronologyScale() {
               role="button"
               tabIndex={0}
               aria-pressed={on}
-              aria-label={`${item.label}层`}
+              aria-label={item.label}
               className={SVG_LAB_BUTTON_CLASS}
               onClick={() => setBandId(item.id)}
               onKeyDown={(event) => {

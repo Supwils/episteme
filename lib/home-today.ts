@@ -1,25 +1,19 @@
 import { dailyShelf } from "./astrolabe";
-import { calendarSeed } from "./calendar-day";
-import { getDailyKnowledge } from "./daily-knowledge";
-import { dailyLabelFor, dedupeDailyEvents } from "./daily-display";
-import {
-  coincidenceFollowHref,
-  curiosityTeaser,
-  getSpotlightCoincidence,
-  SPOTLIGHT_COINCIDENCE_SALT,
-} from "./curiosities";
+import { getDailySelected } from "./daily-selector";
+import { dailyEdition } from "./daily-display";
+import { coincidenceFollowHref, curiosityTeaser } from "./curiosities";
 import { pigmentVar } from "./design/palette";
 import { isSealDomain } from "./design/seals";
 import { domainCluster } from "./knowledge-geometry";
 
 export function getHomeToday(now = new Date()) {
-  const daily = getDailyKnowledge(now);
-  const lead = dedupeDailyEvents(daily.items)[0];
-  const coincidence = getSpotlightCoincidence(calendarSeed(now) + SPOTLIGHT_COINCIDENCE_SALT);
+  const daily = getDailySelected(now);
+  const { lead } = dailyEdition(daily);
+  const coincidence = daily.curiosity;
   return {
     date: daily.date,
     fact: daily.fact,
-    lead: lead ? { ...lead, label: dailyLabelFor(lead.url, "知识") } : null,
+    lead,
     shelf: dailyShelf(now).map((pick) => {
       const cluster = domainCluster(pick.domain);
       return {

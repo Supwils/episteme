@@ -1,7 +1,7 @@
 import path from "node:path";
 import { loadContentBySlug } from "@/lib/content-article";
 import { getDomainContentDir } from "@/lib/content-paths";
-import { authorSummary } from "@/lib/content-utils";
+import { articleDateOnly, authorSummary } from "@/lib/content-utils";
 
 /**
  * The scientist detail page is registry-driven (scientists.ts), but some
@@ -11,12 +11,15 @@ import { authorSummary } from "@/lib/content-utils";
  */
 const SCIENTISTS_DIR = path.join(getDomainContentDir("life-science"), "scientists");
 
-const scientistBodyCache = new Map<string, { body: string; summary?: string } | null>();
+type ScientistArticle = { body: string; summary?: string; updated?: string };
 
-export function getScientistArticle(id: string): { body: string; summary?: string } | null {
+const scientistBodyCache = new Map<string, ScientistArticle | null>();
+
+export function getScientistArticle(id: string): ScientistArticle | null {
   const article = loadContentBySlug(SCIENTISTS_DIR, id, scientistBodyCache, (data, content) => ({
     body: content.replace(/^\s*#\s+.+\n+/, "").trim(),
     summary: authorSummary(data),
+    updated: data.status === "published" ? articleDateOnly(data.updated) : undefined,
   }));
   if (!article || !article.body) return null;
   return article;

@@ -2,26 +2,27 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { isLocalRouteChange, NAVIGATION_START_EVENT } from "@/lib/navigation-progress";
 
 const FAILSAFE_MS = 6_000;
 
-function isNavigationLink(event: MouseEvent): HTMLAnchorElement | null {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-    return null;
-  }
-
-  const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>("a[href]");
-  if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return null;
-
-  const destination = new URL(anchor.href, window.location.href);
-  if (destination.origin !== window.location.origin) return null;
+function isNativeNavigation(event: MouseEvent): boolean {
   if (
-    destination.pathname === window.location.pathname &&
-    destination.search === window.location.search
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey ||
+    !(event.target instanceof Element)
   ) {
-    return null;
+    return false;
   }
-  return anchor;
+
+  const anchor = event.target.closest<HTMLAnchorElement>("a[href]");
+  if (!anchor || anchor.hasAttribute("download")) return false;
+  const target = anchor.target.toLowerCase();
+  return (!target || target === "_self") && isLocalRouteChange(anchor.href);
 }
 
 /**
@@ -60,21 +61,25 @@ export function NavigationProgress() {
   }, []);
 
   useEffect(() => {
-    const start = (event: MouseEvent) => {
-      // Bubble phase so React handlers run first: a link that called
-      // preventDefault (touch wiki previews) must not light the indicator.
-      if (event.defaultPrevented || !isNavigationLink(event)) return;
+    const start = () => {
       if (timerRef.current) clearTimeout(timerRef.current);
       setActive(true);
       // Covers failed or cancelled navigations, where no route ever commits.
       timerRef.current = setTimeout(stop, FAILSAFE_MS);
     };
+    // Bubble phase lets canceled clicks pass through without starting progress.
+    // Next Link cancels the click itself and signals an App Router navigation separately.
+    const onClick = (event: MouseEvent) => {
+      if (isNativeNavigation(event)) start();
+    };
 
-    document.addEventListener("click", start);
+    document.addEventListener("click", onClick);
+    window.addEventListener(NAVIGATION_START_EVENT, start);
     window.addEventListener("pageshow", stop);
     window.addEventListener("popstate", stop);
     return () => {
-      document.removeEventListener("click", start);
+      document.removeEventListener("click", onClick);
+      window.removeEventListener(NAVIGATION_START_EVENT, start);
       window.removeEventListener("pageshow", stop);
       window.removeEventListener("popstate", stop);
       if (timerRef.current) clearTimeout(timerRef.current);

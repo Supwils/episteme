@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { KnowledgeProfileSearch } from "../KnowledgeProfileSearch";
 import { KnowledgeTargetSearch } from "../KnowledgeTargetSearch";
@@ -36,6 +36,25 @@ function mockTargets(results: KnowledgeTargetSearchResult[]) {
   );
 }
 
+function renderSearch(
+  kind: "profile" | "target",
+  onSelect: (id: string) => void | Promise<void> = () => {}
+) {
+  render(
+    kind === "profile" ? (
+      <KnowledgeProfileSearch masteredIds={new Set()} onConfirm={onSelect} />
+    ) : (
+      <KnowledgeTargetSearch
+        selectedTarget={null}
+        filter={null}
+        onClearFilter={() => {}}
+        onSelect={async (id) => onSelect(id)}
+      />
+    )
+  );
+  return screen.getByRole("combobox");
+}
+
 describe("knowledge search comboboxes", () => {
   it("marks the highlighted profile option as selected, not the mastered one", async () => {
     mockTargets([socrates, plato]);
@@ -69,4 +88,126 @@ describe("knowledge search comboboxes", () => {
     expect(options[0]!.getAttribute("aria-selected")).toBe("false");
     expect(options[1]!.getAttribute("aria-selected")).toBe("true");
   });
+
+  it.each(["profile", "target"] as const)(
+    "retains the latest %s results after an old body resolves",
+    async (kind) => {
+      let finishOld!: (value: { results: KnowledgeTargetSearchResult[] }) => void;
+      const oldBody = vi.fn(
+        () =>
+          new Promise<{ results: KnowledgeTargetSearchResult[] }>(
+            (resolve) => (finishOld = resolve)
+          )
+      );
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string) => ({
+          ok: true,
+          json:
+            new URL(url, "https://example.test").searchParams.get("q") === "苏格拉底"
+              ? oldBody
+              : async () => ({ results: [plato] }),
+        }))
+      );
+      const input = renderSearch(kind);
+      fireEvent.focus(input);
+      fireEvent.change(input, { target: { value: "苏格拉底" } });
+      await waitFor(() => expect(oldBody).toHaveBeenCalledOnce());
+      fireEvent.change(input, { target: { value: "柏拉图" } });
+      await screen.findByRole("option", { name: /柏拉图/ });
+
+      await act(async () => finishOld({ results: [socrates] }));
+      expect(screen.queryByRole("option", { name: /柏拉图/ })).toBeTruthy();
+    }
+  );
+
+  it.each(["profile", "target"] as const)(
+    "does not select a hidden %s result after Escape",
+    async (kind) => {
+      mockTargets([socrates, plato]);
+      const choose = vi.fn();
+      const input = renderSearch(kind, choose);
+      fireEvent.focus(input);
+      await screen.findByRole("option", { name: /苏格拉底/ });
+      fireEvent.keyDown(input, { key: "ArrowDown" });
+      fireEvent.keyDown(input, { key: "Escape" });
+      fireEvent.keyDown(input, { key: "ArrowDown" });
+      fireEvent.keyDown(input, { key: "Enter" });
+
+      expect(choose).not.toHaveBeenCalled();
+      expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    }
+  );
+
+  it("keeps a fresh target search open when an earlier selection finishes", async () => {
+    mockTargets([socrates, plato]);
+    let finishChoice!: () => void;
+    const input = renderSearch(
+      "target",
+      () => new Promise<void>((resolve) => (finishChoice = resolve))
+    );
+    fireEvent.focus(input);
+    fireEvent.click(await screen.findByRole("option", { name: /苏格拉底/ }));
+    fireEvent.change(input, { target: { value: "柏拉图" } });
+    await act(async () => finishChoice());
+
+    expect((input as HTMLInputElement).value).toBe("柏拉图");
+    await screen.findByRole("option", { name: /柏拉图/ });
+  });
+
+  it.each(["profile", "target"] as const)(
+    "prevents keyboard selection of previous %s results during an edited query",
+    async (kind) => {
+      let finish!: (value: { results: KnowledgeTargetSearchResult[] }) => void;
+      const current = vi.fn(
+        () =>
+          new Promise<{ results: KnowledgeTargetSearchResult[] }>((resolve) => (finish = resolve))
+      );
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string) => ({
+          ok: true,
+          json:
+            new URL(url, "https://episteme.test").searchParams.get("q") === "柏拉图"
+              ? current
+              : async () => ({ results: [socrates] }),
+        }))
+      );
+      const choose = vi.fn();
+      const input = renderSearch(kind, choose);
+      fireEvent.focus(input);
+      await screen.findByRole("option", { name: /苏格拉底/ });
+
+      fireEvent.change(input, { target: { value: "柏拉图" } });
+      await waitFor(() => expect(current).toHaveBeenCalledOnce());
+      expect(screen.queryByRole("option", { name: /苏格拉底/ })).toBeNull();
+      fireEvent.keyDown(input, { key: "ArrowDown" });
+      await act(async () => fireEvent.keyDown(input, { key: "Enter" }));
+      expect(choose).not.toHaveBeenCalled();
+
+      await act(async () => finish({ results: [plato] }));
+      await screen.findByRole("option", { name: /柏拉图/ });
+    }
+  );
+
+  it.each(["profile", "target"] as const)(
+    "rejects an invalid %s result and recovers on the next query",
+    async (kind) => {
+      const fetchTarget = vi
+        .fn()
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({ results: [{ ...socrates, confidence: "unknown" }] }),
+        })
+        .mockResolvedValueOnce({ ok: true, json: async () => ({ results: [plato] }) });
+      vi.stubGlobal("fetch", fetchTarget);
+      const input = renderSearch(kind);
+      fireEvent.focus(input);
+
+      expect(await screen.findByRole("status")).toBeTruthy();
+      expect(screen.queryByRole("option")).toBeNull();
+      fireEvent.change(input, { target: { value: "柏拉图" } });
+      await screen.findByRole("option", { name: /柏拉图/ });
+    }
+  );
 });

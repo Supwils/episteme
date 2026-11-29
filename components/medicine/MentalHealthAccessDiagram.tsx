@@ -21,7 +21,12 @@ export function MentalHealthAccessDiagram({
   const depth = 12;
 
   return (
-    <div className="overflow-x-auto px-3 py-5 sm:px-5">
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label="可横向滚动的级联图"
+      className="overflow-x-auto px-3 py-5 sm:px-5"
+    >
       <svg
         viewBox="0 0 1040 350"
         className="h-auto w-full min-w-[760px]"

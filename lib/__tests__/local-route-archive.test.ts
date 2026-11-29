@@ -1,12 +1,25 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it } from "vitest";
+import { act, renderHook } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { buildCatalogKnowledgeGapPlan } from "../knowledge-gap-plan-catalog";
-import { createKnowledgeGapJourney } from "../knowledge-gap-journey";
-import { createKnowledgeGapJourneyArchive } from "../knowledge-gap-journey-archive";
+import {
+  createKnowledgeGapJourney,
+  updateKnowledgeGapCheckpoint,
+  type KnowledgeGapJourney,
+} from "../knowledge-gap-journey";
+import {
+  createKnowledgeGapJourneyArchive,
+  MAX_KNOWLEDGE_GAP_JOURNEYS,
+} from "../knowledge-gap-journey-archive";
 import {
   KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY,
   importKnowledgeGapJourneyArchive,
+  migrateSavedKnowledgeGapJourney,
+  removeKnowledgeGapJourney,
   resetKnowledgeGapJourneys,
+  setKnowledgeGapCheckpoint,
+  setKnowledgeGapCheckpointNote,
+  useKnowledgeGapJourney,
 } from "../knowledge-gap-journey-store";
 import {
   KNOWLEDGE_PROFILE_STORAGE_KEY,
@@ -27,7 +40,10 @@ import {
 import {
   ADOLESCENT_SERVICE_LAB_STORAGE_KEY,
   importAdolescentServiceLabSnapshots,
+  removeAdolescentServiceLabSnapshot,
   resetAdolescentServiceLabSnapshots,
+  saveAdolescentServiceLabSnapshot,
+  useAdolescentServiceLabSnapshots,
   type AdolescentServiceLabSnapshot,
 } from "@/lib/medicine/adolescent-service-lab-store";
 
@@ -72,6 +88,215 @@ beforeEach(() => {
   resetAdolescentServiceLabSnapshots();
 });
 
+describe("journey storage", () => {
+  const stepId = journey.steps[0]!.id;
+  const other = createKnowledgeGapJourney(
+    buildCatalogKnowledgeGapPlan("economics:us-macro-diagnosis-2026", [], 45)
+  );
+  const withRemoteNote = updateKnowledgeGapCheckpoint(journey, stepId, { note: "另页笔记" });
+
+  function writeFromOtherTab(...journeys: KnowledgeGapJourney[]) {
+    window.localStorage.setItem(
+      KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        journeys: Object.fromEntries(journeys.map((entry) => [entry.target.id, entry])),
+      })
+    );
+  }
+
+  function persistedJourneys(): Record<string, KnowledgeGapJourney> {
+    return JSON.parse(window.localStorage.getItem(KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY)!).journeys;
+  }
+
+  it("merges a checkbox with the latest note and routes before the storage event arrives", () => {
+    importKnowledgeGapJourneyArchive({ journeys: [journey] }, "keep-existing");
+    writeFromOtherTab(withRemoteNote, other);
+
+    setKnowledgeGapCheckpoint(journey, stepId, "reading", true);
+
+    expect(persistedJourneys()[journey.target.id]?.checkpoints[stepId]).toMatchObject({
+      reading: true,
+      note: "另页笔记",
+    });
+    expect(persistedJourneys()[other.target.id]).toEqual(other);
+  });
+
+  it("does not restore a route removed in a different tab and respects import conflict choices", () => {
+    importKnowledgeGapJourneyArchive({ journeys: [journey] }, "keep-existing");
+    writeFromOtherTab(other);
+
+    setKnowledgeGapCheckpoint(journey, stepId, "reading", true);
+    expect(Object.values(persistedJourneys())).toEqual([other]);
+    writeFromOtherTab(withRemoteNote, other);
+    importKnowledgeGapJourneyArchive({ journeys: [journey] }, "keep-existing");
+    expect(persistedJourneys()[journey.target.id]).toEqual(withRemoteNote);
+    importKnowledgeGapJourneyArchive({ journeys: [journey] }, "replace-existing");
+    expect(persistedJourneys()[journey.target.id]).toEqual(journey);
+    removeKnowledgeGapJourney(journey.target.id);
+    expect(Object.values(persistedJourneys())).toEqual([other]);
+  });
+
+  it("migrates from the latest evidence and ignores edits still pointing to the previous version", () => {
+    const plan = buildCatalogKnowledgeGapPlan(journey.target.id, [], 45);
+    const next = { ...plan, version: { ...plan.version, fingerprint: "next-route" } };
+    importKnowledgeGapJourneyArchive({ journeys: [journey] }, "keep-existing");
+    writeFromOtherTab(withRemoteNote, other);
+
+    migrateSavedKnowledgeGapJourney(journey, next);
+    setKnowledgeGapCheckpointNote(journey, stepId, "旧页面笔记");
+
+    expect(persistedJourneys()[journey.target.id]).toMatchObject({
+      capturedAt: journey.capturedAt,
+      relationFingerprint: next.version.fingerprint,
+      checkpoints: { [stepId]: { note: "另页笔记" } },
+    });
+    expect(persistedJourneys()[other.target.id]).toEqual(other);
+  });
+
+  it("preserves local field changes through read and write failures without replacing a remote note", () => {
+    importKnowledgeGapJourneyArchive({ journeys: [journey] }, "keep-existing");
+    const { result } = renderHook(() => useKnowledgeGapJourney(journey.target.id));
+    writeFromOtherTab(withRemoteNote, other);
+    const storage = window.localStorage;
+    const read = vi.spyOn(storage, "getItem").mockImplementation(() => {
+      throw new Error("read unavailable");
+    });
+    try {
+      act(() => setKnowledgeGapCheckpoint(journey, stepId, "reading", true));
+      expect(result.current?.checkpoints[stepId]?.reading).toBe(true);
+    } finally {
+      read.mockRestore();
+    }
+    expect(persistedJourneys()[journey.target.id]).toEqual(withRemoteNote);
+
+    const write = vi.spyOn(storage, "setItem").mockImplementation(() => {
+      throw new Error("write unavailable");
+    });
+    try {
+      act(() => setKnowledgeGapCheckpoint(journey, stepId, "practice", true));
+      expect(result.current?.checkpoints[stepId]).toMatchObject({
+        reading: true,
+        practice: true,
+        note: "另页笔记",
+      });
+    } finally {
+      write.mockRestore();
+    }
+    writeFromOtherTab(
+      updateKnowledgeGapCheckpoint(withRemoteNote, stepId, { note: "另页新笔记" }),
+      other
+    );
+    act(() => setKnowledgeGapCheckpointNote(journey, journey.steps[1]!.id, "当前页备注"));
+    expect(persistedJourneys()[journey.target.id]?.checkpoints[stepId]).toMatchObject({
+      reading: true,
+      practice: true,
+      note: "另页新笔记",
+    });
+    expect(persistedJourneys()[other.target.id]).toEqual(other);
+  });
+});
+
+describe("service snapshot storage", () => {
+  const original = snapshot("original", "2026-07-20T00:00:00.000Z");
+  const otherTab = snapshot("other-tab", "2026-07-20T02:00:00.000Z");
+
+  function writeFromOtherTab(snapshots: readonly AdolescentServiceLabSnapshot[]) {
+    window.localStorage.setItem(
+      ADOLESCENT_SERVICE_LAB_STORAGE_KEY,
+      JSON.stringify({ version: 1, snapshots })
+    );
+  }
+
+  function persistedSnapshots(): AdolescentServiceLabSnapshot[] {
+    return JSON.parse(window.localStorage.getItem(ADOLESCENT_SERVICE_LAB_STORAGE_KEY)!).snapshots;
+  }
+
+  it("keeps another tab's save and removal before its storage event arrives", () => {
+    importAdolescentServiceLabSnapshots([original]);
+    writeFromOtherTab([otherTab]);
+
+    const saved = saveAdolescentServiceLabSnapshot(original);
+
+    expect(persistedSnapshots()).toHaveLength(2);
+    expect(persistedSnapshots()).toEqual(expect.arrayContaining([saved, otherTab]));
+  });
+
+  it("removes one snapshot without overwriting an unseen tab addition", () => {
+    importAdolescentServiceLabSnapshots([original]);
+    writeFromOtherTab([original, otherTab]);
+
+    removeAdolescentServiceLabSnapshot(original.id);
+
+    expect(persistedSnapshots()).toEqual([otherTab]);
+  });
+
+  it("replays pending additions and removals after snapshot storage recovers", () => {
+    importAdolescentServiceLabSnapshots([original]);
+    const { result, unmount } = renderHook(useAdolescentServiceLabSnapshots);
+    const pending = snapshot("pending", "2026-07-20T03:00:00.000Z");
+    const write = vi.spyOn(window.localStorage, "setItem").mockImplementation(() => {
+      throw new Error("Storage quota exceeded");
+    });
+    try {
+      act(() => removeAdolescentServiceLabSnapshot(original.id));
+      act(() => importAdolescentServiceLabSnapshots([pending]));
+      expect(result.current).toEqual([pending]);
+    } finally {
+      write.mockRestore();
+    }
+
+    writeFromOtherTab([original, otherTab]);
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent("storage", { key: ADOLESCENT_SERVICE_LAB_STORAGE_KEY })
+      );
+    });
+    expect(result.current).toEqual([pending, otherTab]);
+    const duplicate = { ...otherTab, costMultiplier: 1.5 };
+    act(() => importAdolescentServiceLabSnapshots([duplicate]));
+    expect(persistedSnapshots()).toEqual([pending, otherTab]);
+    unmount();
+  });
+
+  it("keeps an explicit reset when snapshot storage denies the first write", () => {
+    importAdolescentServiceLabSnapshots([original]);
+    const write = vi.spyOn(window.localStorage, "setItem").mockImplementation(() => {
+      throw new Error("Storage quota exceeded");
+    });
+    try {
+      resetAdolescentServiceLabSnapshots();
+    } finally {
+      write.mockRestore();
+    }
+    expect(persistedSnapshots()).toEqual([original]);
+
+    importAdolescentServiceLabSnapshots([otherTab]);
+    expect(persistedSnapshots()).toEqual([otherTab]);
+  });
+
+  it("keeps snapshot edits in memory when reading the latest storage is denied", () => {
+    importAdolescentServiceLabSnapshots([original]);
+    writeFromOtherTab([original, otherTab]);
+    const pending = snapshot("pending", "2026-07-20T03:00:00.000Z");
+    const read = vi.spyOn(window.localStorage, "getItem").mockImplementation(() => {
+      throw new Error("Storage access denied");
+    });
+    const write = vi.spyOn(window.localStorage, "setItem");
+    try {
+      importAdolescentServiceLabSnapshots([pending]);
+      expect(write).not.toHaveBeenCalled();
+    } finally {
+      read.mockRestore();
+      write.mockRestore();
+    }
+    expect(persistedSnapshots()).toEqual([original, otherTab]);
+
+    removeAdolescentServiceLabSnapshot(original.id);
+    expect(persistedSnapshots()).toEqual([pending, otherTab]);
+  });
+});
+
 describe("local route archive", () => {
   it("round-trips journeys, comparison records and service lab snapshots", () => {
     const archive = createLocalRouteArchive(baseSections, "2026-07-20T03:00:00.000Z");
@@ -102,6 +327,53 @@ describe("local route archive", () => {
     expect(parseLocalRouteArchive(JSON.parse(JSON.stringify(archive))).ok).toBe(true);
   });
 
+  it("retains newer imported service snapshots across timezone offsets", () => {
+    const older = snapshot("older", "2026-07-20T10:00:00+08:00");
+    const newer = snapshot("newer", "2026-07-20T09:00:00+01:00");
+    importAdolescentServiceLabSnapshots([
+      older,
+      ...Array.from({ length: 7 }, (_, index) =>
+        snapshot(`recent-${index}`, `2026-07-20T${11 + index}:00:00.000Z`)
+      ),
+    ]);
+    const archive = createLocalRouteArchive({ ...baseSections, serviceLabSnapshots: [newer] });
+    const parsed = parseLocalRouteArchive(JSON.parse(JSON.stringify(archive)));
+    if (!parsed.ok) throw new Error(parsed.error);
+    importAdolescentServiceLabSnapshots(parsed.archive.serviceLabSnapshots);
+
+    const stored = JSON.parse(window.localStorage.getItem(ADOLESCENT_SERVICE_LAB_STORAGE_KEY)!);
+    expect(stored.snapshots).toHaveLength(8);
+    expect(stored.snapshots).not.toContainEqual(older);
+    expect(stored.snapshots.at(-1)).toEqual(newer);
+  });
+
+  it("exports the latest service snapshots in UTC order and preserves input order for ties", () => {
+    const older = snapshot("older", "2026-07-20T10:00:00+08:00");
+    const first = snapshot("first", "2026-07-20T09:00:00+01:00");
+    const second = snapshot("second", "2026-07-20T10:00:00+02:00");
+    const serviceLabSnapshots = [
+      older,
+      first,
+      second,
+      ...Array.from({ length: 6 }, (_, index) =>
+        snapshot(`recent-${index}`, `2026-07-20T${11 + index}:00:00.000Z`)
+      ),
+    ];
+    const offsetArchive = createLocalRouteArchive({ ...baseSections, serviceLabSnapshots });
+    const utcArchive = createLocalRouteArchive({
+      ...baseSections,
+      serviceLabSnapshots: serviceLabSnapshots.map((entry) => ({
+        ...entry,
+        savedAt: new Date(entry.savedAt).toISOString(),
+      })),
+    });
+    expect(offsetArchive.serviceLabSnapshots).toHaveLength(8);
+    expect(offsetArchive.serviceLabSnapshots.map(({ id }) => id)).toEqual(
+      utcArchive.serviceLabSnapshots.map(({ id }) => id)
+    );
+    expect(offsetArchive.serviceLabSnapshots.slice(-2)).toEqual([first, second]);
+  });
+
   it("migrates legacy journey-only archives into the unified shape", () => {
     const legacy = createKnowledgeGapJourneyArchive([journey], "2026-07-13T03:00:00.000Z");
     const parsed = parseLocalRouteArchive(JSON.parse(JSON.stringify(legacy)));
@@ -112,6 +384,30 @@ describe("local route archive", () => {
     expect(parsed.archive.journeys).toHaveLength(1);
     expect(parsed.archive.comparison).toBeNull();
     expect(parsed.archive.serviceLabSnapshots).toEqual([]);
+  });
+
+  it("retains the newer imported journey across timezone offsets at capacity", () => {
+    const older = { ...journey, updatedAt: "2026-07-20T10:00:00+08:00" };
+    const newer = createKnowledgeGapJourney(
+      buildCatalogKnowledgeGapPlan("economics:us-macro-diagnosis-2026", [], 45),
+      "2026-07-20T09:00:00+01:00"
+    );
+    const recent = Array.from({ length: MAX_KNOWLEDGE_GAP_JOURNEYS - 1 }, (_, index) => ({
+      ...journey,
+      target: { ...journey.target, id: `recent-${index}` },
+      updatedAt: new Date(Date.UTC(2026, 6, 21, index)).toISOString(),
+    }));
+    importKnowledgeGapJourneyArchive({ journeys: [older, ...recent] }, "keep-existing");
+
+    const archive = createLocalRouteArchive({ ...baseSections, journeys: [newer] });
+    const parsed = parseLocalRouteArchive(JSON.parse(JSON.stringify(archive)));
+    if (!parsed.ok) throw new Error(parsed.error);
+    importKnowledgeGapJourneyArchive(parsed.archive, "keep-existing");
+
+    const stored = JSON.parse(window.localStorage.getItem(KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY)!);
+    expect(Object.keys(stored.journeys)).toHaveLength(MAX_KNOWLEDGE_GAP_JOURNEYS);
+    expect(stored.journeys[older.target.id]).toBeUndefined();
+    expect(stored.journeys[newer.target.id]).toEqual(newer);
   });
 
   it("rejects malformed unified archives section by section", () => {

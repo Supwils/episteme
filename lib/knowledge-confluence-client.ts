@@ -1,21 +1,111 @@
-import type { KnowledgeConfluence } from "@/lib/knowledge-confluence";
+import {
+  KNOWLEDGE_CONFLUENCE_EVIDENCE_META,
+  KNOWLEDGE_CONFLUENCE_REVIEW_META,
+  KNOWLEDGE_CONFLUENCE_ROLE_META,
+  type KnowledgeConfluence,
+  type KnowledgeConfluenceStrand,
+} from "@/lib/knowledge-confluence";
 import type { LearningPlanMinutes } from "@/lib/knowledge-learning-plan";
 
 const confluenceCache = new Map<string, KnowledgeConfluence>();
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isString(value: unknown): value is string {
+  return typeof value === "string";
+}
+
+function isLinkedNode(value: unknown, level: number): value is Record<string, unknown> {
+  return (
+    isRecord(value) &&
+    value.level === level &&
+    [value.nodeId, value.label, value.domainLabel, value.graphHref].every(isString) &&
+    (value.articleHref === undefined || isString(value.articleHref))
+  );
+}
+
+function isStep(value: unknown, level: number): boolean {
+  return (
+    isLinkedNode(value, level) &&
+    [
+      value.domainId,
+      value.domainColor,
+      value.evidenceMode,
+      value.evidenceLabel,
+      value.evidenceColor,
+      value.transition,
+    ].every(isString)
+  );
+}
+
+function isStrand(value: unknown): value is KnowledgeConfluenceStrand {
+  if (!isRecord(value) || !isRecord(value.evidence)) return false;
+  const { evidence } = value;
+  return (
+    [
+      value.id,
+      value.pathId,
+      value.title,
+      value.contribution,
+      value.boundary,
+      value.reviewQuestion,
+    ].every(isString) &&
+    isString(value.role) &&
+    Object.hasOwn(KNOWLEDGE_CONFLUENCE_ROLE_META, value.role) &&
+    Array.isArray(value.domainIds) &&
+    value.domainIds.every(isString) &&
+    Array.isArray(value.steps) &&
+    value.steps.length === 4 &&
+    value.steps.every((step, index) => isStep(step, index + 1)) &&
+    [
+      evidence.strandId,
+      evidence.claim,
+      evidence.dispute,
+      evidence.reviewedAt,
+      evidence.sourcePathId,
+      evidence.sourcePathTitle,
+    ].every(isString) &&
+    isString(evidence.evidenceType) &&
+    Object.hasOwn(KNOWLEDGE_CONFLUENCE_EVIDENCE_META, evidence.evidenceType) &&
+    isString(evidence.reviewStatus) &&
+    Object.hasOwn(KNOWLEDGE_CONFLUENCE_REVIEW_META, evidence.reviewStatus) &&
+    isLinkedNode(evidence.sourceNode, 4) &&
+    Array.isArray(evidence.sources) &&
+    evidence.sources.every(
+      (source) =>
+        isRecord(source) &&
+        [source.id, source.title, source.publisher, source.href].every(isString) &&
+        Number.isFinite(source.year)
+    )
+  );
 }
 
 function isConfluencePayload(value: unknown): value is { confluence: KnowledgeConfluence } {
   if (!isRecord(value) || !isRecord(value.confluence)) return false;
-  const confluence = value.confluence;
+  const { confluence } = value;
+  const { strands } = confluence;
   return (
-    typeof confluence.id === "string" &&
-    typeof confluence.question === "string" &&
-    Array.isArray(confluence.strands) &&
-    confluence.strands.length === 4 &&
-    isRecord(confluence.target)
+    [
+      confluence.id,
+      confluence.title,
+      confluence.question,
+      confluence.summary,
+      confluence.targetPathId,
+      confluence.synthesisTask,
+    ].every(isString) &&
+    Number.isInteger(confluence.domainCount) &&
+    Number.isInteger(confluence.nodeCount) &&
+    Array.isArray(confluence.unresolvedQuestions) &&
+    confluence.unresolvedQuestions.every(isString) &&
+    isStep(confluence.target, 5) &&
+    Array.isArray(strands) &&
+    strands.length === 4 &&
+    strands.every(isStrand) &&
+    Object.keys(KNOWLEDGE_CONFLUENCE_ROLE_META).every((role) =>
+      strands.some((strand) => strand.role === role)
+    )
   );
 }
 
@@ -35,7 +125,7 @@ export async function requestKnowledgeConfluence(
   if (cached) return cached;
   const response = await fetch(`/api/knowledge-confluences/${encodeURIComponent(id)}`, {
     signal,
-    cache: "force-cache",
+    cache: "no-cache",
     headers: { Accept: "application/json" },
   });
   if (!response.ok) throw new Error(`Unable to load confluence: ${response.status}`);

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { StructureLoadLab } from "@/components/engineering/StructureLoadLab";
 import { EngineeringDisclaimer, LabLinks } from "@/components/engineering/lab-ui";
+import { withCanonicalPath } from "@/lib/article-canonical";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withCanonicalPath("/engineering/structure-lab", {
   title: "结构受力实验室 — 工程与技术 — Episteme · 格致",
   description: "移动简支梁上的集中力，观察支座反力与弯矩图如何跟着变。",
-};
+  openGraph: { type: "website" },
+});
 
 export default function StructureLabPage() {
   return (

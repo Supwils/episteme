@@ -18,7 +18,13 @@ export const metadata: Metadata = {
 };
 
 export default function PhenomenaPage() {
-  const phenomena = getAllPhenomena();
+  const phenomena = getAllPhenomena().map(({ slug, title, title_en, category, tags }) => ({
+    slug,
+    title,
+    title_en,
+    category,
+    tags: tags.slice(0, 3),
+  }));
 
   return (
     <div className="w-full px-6 py-16 sm:px-10 lg:px-16">
@@ -32,6 +38,14 @@ export default function PhenomenaPage() {
         <p className="text-fg-secondary max-w-xl text-sm leading-relaxed md:text-base">
           {phenomena.length} 个认知偏差、社会效应与令人惊奇的心理规律，揭示人类心智的隐秘运作。
         </p>
+        {phenomena.length > 0 && (
+          <a
+            href="#phenomenon-catalog"
+            className="text-brass-ink mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+          >
+            跳至现象目录
+          </a>
+        )}
       </header>
 
       <div className="mb-12">
@@ -67,7 +81,14 @@ export default function PhenomenaPage() {
       </div>
 
       {phenomena.length > 0 ? (
-        <PhenomenaGrid phenomena={phenomena} />
+        <section
+          id="phenomenon-catalog"
+          aria-label="现象目录"
+          tabIndex={-1}
+          className="scroll-mt-24"
+        >
+          <PhenomenaGrid phenomena={phenomena} />
+        </section>
       ) : (
         <div className="border-border-faint bg-bg-panel mt-12 border p-12 text-center">
           <p className="text-fg-muted font-mono text-[11px] tracking-[0.22em] uppercase">

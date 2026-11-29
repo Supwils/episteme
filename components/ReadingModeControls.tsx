@@ -8,22 +8,31 @@ import {
   type ReadingMode,
 } from "@/lib/reading-mode";
 
-const MODES: { id: ReadingMode; label: string; description: string }[] = [
-  { id: "standard", label: "标准", description: "标准阅读模式" },
-  { id: "focus", label: "专注", description: "专注阅读模式" },
-  { id: "spacious", label: "宽松", description: "宽松阅读模式" },
+const MODES: { id: ReadingMode; label: string; hint: string }[] = [
+  { id: "standard", label: "标准", hint: "标准字号与行距" },
+  { id: "focus", label: "专注", hint: "随滚动突出当前段落" },
+  { id: "spacious", label: "宽松", hint: "放大字号，增加行距" },
 ];
+
+let unsavedMode: ReadingMode | null = null;
 
 export function ReadingModeControls() {
   const [mode, setMode] = useState<ReadingMode>("standard");
   useFocusParagraph(mode === "focus");
 
   useEffect(() => {
+    // A failed write still applies to the current document across article navigation.
+    if (unsavedMode && document.documentElement.dataset.readingMode === unsavedMode) {
+      setMode(unsavedMode);
+      return;
+    }
+    unsavedMode = null;
     let saved: string | null = null;
     try {
       saved = window.localStorage.getItem(STORAGE_KEY);
     } catch {
-      // Storage may be disabled; reading controls still work for this page.
+      // Keep the mode already applied by the head script or the previous article.
+      saved = document.documentElement.dataset.readingMode ?? null;
     }
     const initialMode = isReadingMode(saved) ? saved : "standard";
     setMode(initialMode);
@@ -35,32 +44,35 @@ export function ReadingModeControls() {
     document.documentElement.dataset.readingMode = nextMode;
     try {
       window.localStorage.setItem(STORAGE_KEY, nextMode);
+      unsavedMode = null;
     } catch {
-      // Persistence is optional, not a prerequisite for changing the layout.
+      unsavedMode = nextMode;
     }
   }
 
   return (
-    <div
-      className="print-hidden border-border-faint bg-bg-panel/80 inline-flex rounded-full border p-1 backdrop-blur"
-      aria-label="文章阅读模式"
-    >
-      {MODES.map((item) => (
-        <button
-          key={item.id}
-          type="button"
-          aria-label={item.description}
-          aria-pressed={mode === item.id}
-          onClick={() => selectMode(item.id)}
-          className={`rounded-full px-3 py-1.5 text-[12px] transition-colors ${
-            mode === item.id
-              ? "bg-accent-gold/15 text-fg-primary border-accent-gold/40 border"
-              : "text-fg-muted hover:text-fg-primary hover:bg-bg-elevated border border-transparent"
-          }`}
-        >
-          {item.label}
-        </button>
-      ))}
+    <div className="print-hidden border-border-faint mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 border-t pt-2">
+      <span className="text-fg-secondary text-sm">阅读版式</span>
+      <div role="group" aria-label="文章阅读模式" className="inline-flex flex-wrap gap-1">
+        {MODES.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            aria-label={`${item.label}阅读模式`}
+            title={item.hint}
+            aria-pressed={mode === item.id}
+            onClick={() => selectMode(item.id)}
+            className="text-fg-secondary hover:text-fg-primary aria-pressed:border-brass-ink aria-pressed:text-fg-primary min-h-11 min-w-12 border-b-2 border-transparent px-2.5 text-sm aria-pressed:font-semibold"
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+      {mode !== "standard" && (
+        <span className="text-fg-secondary text-sm" role="status">
+          {MODES.find((item) => item.id === mode)?.hint}
+        </span>
+      )}
     </div>
   );
 }

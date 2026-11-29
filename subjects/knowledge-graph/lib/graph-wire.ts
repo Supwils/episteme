@@ -121,9 +121,11 @@ export function unpackGraphData(packed: PackedGraphData): {
     throw new Error("Unsupported graph payload");
   }
   const p = packed.p;
+  const hasLayout =
+    Array.isArray(p) && p.length === packed.nodes.length * 2 && p.every(Number.isFinite);
   return {
     revision: packed.revision,
-    ...(p
+    ...(hasLayout
       ? {
           initialPositions: new Map(
             packed.nodes.map((node, i) => [
@@ -147,17 +149,29 @@ export function decodeGraphDescriptions(bytes: ArrayBuffer): PackedGraphDescript
   return JSON.parse(new TextDecoder("utf-16le", { fatal: true }).decode(bytes));
 }
 
+export function isPackedGraphDescriptions(
+  packed: PackedGraphDescriptions | null
+): packed is PackedGraphDescriptions {
+  return (
+    packed?.v === GRAPH_WIRE_VERSION &&
+    typeof packed.revision === "string" &&
+    Boolean(packed.revision) &&
+    Array.isArray(packed.descriptions) &&
+    packed.descriptions.every((description) => typeof description === "string")
+  );
+}
+
 export function readGraphDescriptions(
   nodes: readonly GraphNode[],
   revision: string,
   packed: PackedGraphDescriptions
 ): ReadonlyMap<string, string> | null {
-  const matches =
-    packed?.v === GRAPH_WIRE_VERSION &&
-    packed.revision === revision &&
-    Array.isArray(packed.descriptions) &&
-    packed.descriptions.length === nodes.length &&
-    packed.descriptions.every((description) => typeof description === "string");
-  if (!matches) return null;
+  if (
+    packed?.revision !== revision ||
+    !isPackedGraphDescriptions(packed) ||
+    packed.descriptions.length !== nodes.length
+  ) {
+    return null;
+  }
   return new Map(nodes.map((node, index) => [node.id, packed.descriptions[index]!]));
 }

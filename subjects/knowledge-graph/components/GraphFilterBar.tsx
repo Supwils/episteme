@@ -1,8 +1,10 @@
 "use client";
 
 import type { EdgeLabelLookup } from "../hooks/useGraphState";
-import { useState, useRef, useEffect } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { isInOpenDialog } from "@/components/interaction/dialog-events";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ALL_DOMAINS } from "../lib/constants";
+import { DOMAIN_META, NODE_TYPE_LABEL } from "./detail-panel/constants";
 import { clsx } from "clsx";
 import { DomainFilters } from "./DomainFilters";
 import { GraphLayoutModeControl } from "./GraphLayoutModeControl";
@@ -23,21 +25,6 @@ import { LearningFrontierFilter } from "./LearningFrontierFilter";
 
 export type { SearchMatchField, GroupedSearchResult };
 export type { FullGraphNode as GraphNode };
-
-const NODE_TYPES = [
-  { id: "thinker", label: "思想家" },
-  { id: "event", label: "事件" },
-  { id: "species", label: "物种" },
-  { id: "concept", label: "概念" },
-  { id: "experiment", label: "实验" },
-] as const;
-
-const DOMAINS = [
-  { id: "physics", label: "物理", color: "#6366f1" },
-  { id: "history", label: "历史", color: "#f59e0b" },
-  { id: "philosophy", label: "哲学", color: "#10b981" },
-  { id: "life-science", label: "生命科学", color: "#ec4899" },
-] as const;
 
 type GraphFilterBarProps = {
   activeDomains: Set<string>;
@@ -65,7 +52,6 @@ type GraphFilterBarProps = {
   crossDomainOnly: boolean;
   onCrossDomainToggle: () => void;
   isMobile?: boolean;
-  searchInputRef?: React.RefObject<HTMLInputElement | null>;
   nodes: FullGraphNode[];
   pathStartId: string | null;
   pathEndId: string | null;
@@ -107,7 +93,6 @@ export function GraphFilterBar({
   crossDomainOnly,
   onCrossDomainToggle,
   isMobile = false,
-  searchInputRef,
   nodes,
   pathStartId,
   pathEndId,
@@ -122,15 +107,60 @@ export function GraphFilterBar({
   isGraphReady,
   detailPanelOpen,
 }: GraphFilterBarProps) {
-  const [isTypeDropdownOpen, setIsTypeDropdownOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(false);
 
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const opener = useRef<"search" | "filters" | null>(null);
+  const searchButton = useRef<HTMLButtonElement>(null);
+  const filterButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+
+  useLayoutEffect(() => {
+    if (!isMobile || !opener.current) return;
+    const search = opener.current === "search";
+    if (mobileExpanded) {
+      (search ? searchInputRef : closeButton).current?.focus();
+    } else {
+      (search ? searchButton : filterButton).current?.focus();
+      opener.current = null;
+    }
+  }, [isMobile, mobileExpanded]);
+
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key !== "/" || e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || isInOpenDialog(e.target)) return;
+      const target = e.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.matches("input, textarea, select") || target.isContentEditable)
+      )
+        return;
+      e.preventDefault();
+      if (searchInputRef.current) searchInputRef.current.focus();
+      else {
+        opener.current = "search";
+        setMobileExpanded(true);
+      }
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  function expand(trigger: "search" | "filters") {
+    opener.current = trigger;
+    setMobileExpanded(true);
+  }
+
   if (isMobile && !mobileExpanded) {
+    const singleDomain =
+      activeDomains.size === 1 && ALL_DOMAINS.find((id) => activeDomains.has(id));
     return (
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          onClick={() => setMobileExpanded(true)}
+          ref={searchButton}
+          onClick={() => expand("search")}
           className="border-border-faint bg-bg-floating/80 text-fg-muted hover:text-fg-primary flex h-9 w-9 items-center justify-center rounded-lg border backdrop-blur-xl transition-colors"
           aria-label="搜索"
         >
@@ -147,7 +177,8 @@ export function GraphFilterBar({
         </button>
         <button
           type="button"
-          onClick={() => setMobileExpanded(true)}
+          ref={filterButton}
+          onClick={() => expand("filters")}
           className="border-border-faint bg-bg-floating/80 text-fg-muted hover:text-fg-primary flex h-9 w-9 items-center justify-center rounded-lg border backdrop-blur-xl transition-colors"
           aria-label="筛选"
         >
@@ -192,17 +223,13 @@ export function GraphFilterBar({
                 : "被阻塞"}
           </span>
         ) : null}
-        {Array.from(activeDomains).map((domainId) => {
-          const domain = DOMAINS.find((d) => d.id === domainId);
-          if (!domain) return null;
-          return (
-            <span
-              key={domainId}
-              className="h-2.5 w-2.5 rounded-full"
-              style={{ backgroundColor: domain.color }}
-            />
-          );
-        })}
+        <span className="text-fg-muted text-xs">
+          {singleDomain
+            ? DOMAIN_META[singleDomain].label
+            : activeDomains.size === ALL_DOMAINS.length
+              ? "全部学科"
+              : `已选 ${activeDomains.size} 科`}
+        </span>
       </div>
     );
   }
@@ -212,9 +239,9 @@ export function GraphFilterBar({
       className={clsx(
         "flex flex-wrap items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4 sm:py-2.5",
         "border-border-faint rounded-xl border",
-        "bg-bg-floating/80 backdrop-blur-xl",
+        "bg-bg-floating",
         "shadow-[0_8px_24px_-16px_rgba(0,0,0,0.45)]",
-        isMobile && "w-full max-w-full min-w-0 overflow-hidden"
+        isMobile ? "w-full max-w-full min-w-0" : "backdrop-blur-xl"
       )}
     >
       <DomainFilters
@@ -222,18 +249,25 @@ export function GraphFilterBar({
         onDomainToggle={onDomainToggle}
         isMobile={isMobile}
         showCloseButton={isMobile}
+        closeButtonRef={closeButton}
         onClose={() => setMobileExpanded(false)}
       />
 
       <div className="hidden h-5 w-px bg-[var(--hover-bg)] sm:block" aria-hidden="true" />
 
-      <TypeFilterDropdown
-        selectedType={selectedType}
-        setSelectedType={onTypeChange}
-        isOpen={isTypeDropdownOpen}
-        setIsOpen={setIsTypeDropdownOpen}
-        isMobile={isMobile}
-      />
+      <select
+        aria-label="节点类型筛选"
+        value={selectedType ?? ""}
+        onChange={(event) => onTypeChange((event.target.value || null) as GraphNodeType | null)}
+        className="border-border-faint bg-bg-floating text-fg-muted h-8 rounded-lg border px-2 text-xs"
+      >
+        <option value="">全部类型</option>
+        {Object.entries(NODE_TYPE_LABEL).map(([type, label]) => (
+          <option key={type} value={type}>
+            {label}
+          </option>
+        ))}
+      </select>
 
       <KnowledgeLevelSelect
         value={knowledgeLevel}
@@ -336,116 +370,5 @@ function KnowledgeLevelSelect({
         ))}
       </select>
     </label>
-  );
-}
-
-function TypeFilterDropdown({
-  selectedType,
-  setSelectedType,
-  isOpen,
-  setIsOpen,
-  isMobile,
-}: {
-  selectedType: GraphNodeType | null;
-  setSelectedType: (v: GraphNodeType | null) => void;
-  isOpen: boolean;
-  setIsOpen: (v: boolean | ((prev: boolean) => boolean)) => void;
-  isMobile: boolean;
-}) {
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setIsOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [setIsOpen]);
-
-  return (
-    <div className="relative" ref={dropdownRef}>
-      <button
-        type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        className={clsx(
-          "flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs",
-          "border transition-all duration-200",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366f1]",
-          isOpen
-            ? "border-border-faint text-fg-secondary bg-[var(--input-bg)]"
-            : "border-border-faint text-fg-muted hover:border-border-subtle hover:text-fg-primary"
-        )}
-        aria-expanded={isOpen}
-        aria-haspopup="listbox"
-      >
-        <svg
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          className="h-3.5 w-3.5"
-        >
-          <path d="M2 4h12M4 8h8M6 12h4" strokeLinecap="round" />
-        </svg>
-        <span className={isMobile ? "inline" : "hidden sm:inline"}>
-          {selectedType ? (NODE_TYPES.find((t) => t.id === selectedType)?.label ?? "类型") : "类型"}
-        </span>
-      </button>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.95 }}
-            animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.95 }}
-            transition={{ duration: reducedMotion ? 0 : 0.15 }}
-            className="border-border-faint bg-bg-floating absolute top-full left-0 z-50 mt-1 min-w-[120px] rounded-lg border py-1 shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-xl"
-            role="listbox"
-            aria-label="节点类型筛选"
-          >
-            <button
-              type="button"
-              role="option"
-              aria-selected={selectedType === null}
-              onClick={() => {
-                setSelectedType(null);
-                setIsOpen(false);
-              }}
-              className={clsx(
-                "w-full px-3 py-1.5 text-left text-xs transition-colors duration-150",
-                selectedType === null
-                  ? "text-fg-primary bg-[var(--hover-bg)]"
-                  : "text-fg-muted hover:text-fg-primary hover:bg-[var(--input-bg)]"
-              )}
-            >
-              全部类型
-            </button>
-            {NODE_TYPES.map((nodeType) => (
-              <button
-                key={nodeType.id}
-                type="button"
-                role="option"
-                aria-selected={selectedType === nodeType.id}
-                onClick={() => {
-                  setSelectedType(nodeType.id === selectedType ? null : nodeType.id);
-                  setIsOpen(false);
-                }}
-                className={clsx(
-                  "w-full px-3 py-1.5 text-left text-xs transition-colors duration-150",
-                  selectedType === nodeType.id
-                    ? "text-fg-primary bg-[var(--hover-bg)]"
-                    : "text-fg-muted hover:text-fg-primary hover:bg-[var(--input-bg)]"
-                )}
-              >
-                {nodeType.label}
-              </button>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
   );
 }

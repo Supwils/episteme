@@ -7,13 +7,16 @@ import {
   COVERAGE_DOMAIN_META,
   type CoverageDomainId,
 } from "@/lib/knowledge-continuum-coverage-meta";
-import { parseKnowledgeLevel } from "@/lib/knowledge-levels";
+import { KNOWLEDGE_LEVELS, parseKnowledgeLevel, type KnowledgeLevel } from "@/lib/knowledge-levels";
+import { LEARNING_PLAN_DURATIONS, type LearningPlanMinutes } from "@/lib/knowledge-learning-plan";
 
 export interface LearningRouteUrlState {
   mode: "curated" | "all-nodes";
   filter: KnowledgeTargetFilter | null;
   targetId: string | null;
   anchorNodeId: string | null;
+  startLevel?: KnowledgeLevel;
+  minutes?: LearningPlanMinutes;
 }
 
 const PARAMS = {
@@ -26,9 +29,15 @@ const PARAMS = {
 } as const;
 
 const LEARNING_ROUTE_PARAMS = Object.values(PARAMS);
+const PLAN_PARAMS = { startLevel: "learnStart", minutes: "learnMinutes" } as const;
 
 export function hasLearningRouteUrlState(searchParams: URLSearchParams): boolean {
   return LEARNING_ROUTE_PARAMS.some((parameter) => searchParams.has(parameter));
+}
+
+function singleValue(searchParams: URLSearchParams, key: string): string | undefined {
+  const values = searchParams.getAll(key);
+  return values.length === 1 ? values[0] : undefined;
 }
 
 export function parseLearningRouteUrlState(searchParams: URLSearchParams): LearningRouteUrlState {
@@ -45,6 +54,12 @@ export function parseLearningRouteUrlState(searchParams: URLSearchParams): Learn
       : undefined;
   const targetId = searchParams.get(PARAMS.target)?.trim() || null;
   const anchorNodeId = targetId ? searchParams.get(PARAMS.anchor)?.trim() || null : null;
+  const requestedStart = targetId ? singleValue(searchParams, PLAN_PARAMS.startLevel) : undefined;
+  const requestedMinutes = targetId ? singleValue(searchParams, PLAN_PARAMS.minutes) : undefined;
+  const startLevel = KNOWLEDGE_LEVELS.find(({ id }) => String(id) === requestedStart)?.id;
+  const minutes = LEARNING_PLAN_DURATIONS.find(
+    (duration) => String(duration.minutes) === requestedMinutes
+  )?.minutes;
   const filter = domainId || level || confidence ? { domainId, level, confidence } : null;
   const hasAllNodeState =
     searchParams.get(PARAMS.mode) === "all" || Boolean(filter || targetId || anchorNodeId);
@@ -53,7 +68,15 @@ export function parseLearningRouteUrlState(searchParams: URLSearchParams): Learn
     filter,
     targetId,
     anchorNodeId,
+    startLevel,
+    minutes,
   };
+}
+
+export function hasExplicitLearningRoute(searchParams: URLSearchParams): boolean {
+  if (searchParams.has("confluence") || !hasLearningRouteUrlState(searchParams)) return false;
+  const { filter, targetId } = parseLearningRouteUrlState(searchParams);
+  return Boolean(filter || targetId);
 }
 
 export function updateLearningRouteSearchParams(
@@ -61,15 +84,21 @@ export function updateLearningRouteSearchParams(
   state: LearningRouteUrlState
 ): URLSearchParams {
   const next = new URLSearchParams(current);
-  for (const parameter of LEARNING_ROUTE_PARAMS) next.delete(parameter);
+  for (const parameter of [...LEARNING_ROUTE_PARAMS, ...Object.values(PLAN_PARAMS)]) {
+    next.delete(parameter);
+  }
   if (state.mode !== "all-nodes") return next;
 
   next.set(PARAMS.mode, "all");
   if (state.filter?.domainId) next.set(PARAMS.domain, state.filter.domainId);
   if (state.filter?.level) next.set(PARAMS.level, String(state.filter.level));
   if (state.filter?.confidence) next.set(PARAMS.confidence, state.filter.confidence);
-  if (state.targetId) next.set(PARAMS.target, state.targetId);
-  if (state.targetId && state.anchorNodeId) next.set(PARAMS.anchor, state.anchorNodeId);
+  if (state.targetId) {
+    next.set(PARAMS.target, state.targetId);
+    if (state.anchorNodeId) next.set(PARAMS.anchor, state.anchorNodeId);
+    if (state.startLevel) next.set(PLAN_PARAMS.startLevel, String(state.startLevel));
+    if (state.minutes) next.set(PLAN_PARAMS.minutes, String(state.minutes));
+  }
   return next;
 }
 

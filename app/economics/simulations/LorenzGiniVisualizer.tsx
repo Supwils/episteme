@@ -55,7 +55,8 @@ export function LorenzGiniVisualizer() {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    const alpha = 1 / (1 - gini * 0.8);
+    // 对 L(x) = x^alpha，基尼系数为 1 - 2 / (alpha + 1)。
+    const alpha = (1 + gini) / (1 - gini);
     ctx.strokeStyle = "#c8a45a";
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -134,7 +135,7 @@ export function LorenzGiniVisualizer() {
           onChange={(e) => setGini(Number(e.target.value))}
           className="sim-slider"
         />
-        <div className="flex justify-between text-fg-disabled font-mono text-[9px] mt-1">
+        <div className="text-fg-disabled mt-1 flex justify-between font-mono text-[9px]">
           <span>0 (完全平等)</span>
           <span>1 (完全不平等)</span>
         </div>

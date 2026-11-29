@@ -15,20 +15,43 @@ export function auditFunctionAssets(nextDir, budget = FUNCTION_TRACE_BUDGET) {
   const errors = [];
   const entries = [];
   const sizes = new Map();
-  const paths = readdirSync(root, { recursive: true }).filter((name) =>
-    name.endsWith(".js.nft.json")
+  const paths = new Set(
+    readdirSync(root, { recursive: true }).filter((name) => name.endsWith(".js.nft.json"))
   );
-  if (paths.length === 0) errors.push("No server function traces found");
+  if (paths.size === 0) errors.push("No server function traces found");
+  for (const name of CATALOG_TRACES) {
+    if (!paths.has(name)) errors.push(`${name}: missing required function trace`);
+  }
   for (const name of paths) {
     const trace = resolve(root, name);
+    let files;
+    try {
+      files = JSON.parse(readFileSync(trace, "utf8"))?.files;
+    } catch {
+      errors.push(`${name}: cannot read function trace JSON`);
+      continue;
+    }
+    if (!Array.isArray(files) || files.some((file) => typeof file !== "string" || !file.length)) {
+      errors.push(`${name}: invalid traced file list`);
+      continue;
+    }
+    if (!files.length && CATALOG_TRACES.has(name)) {
+      errors.push(`${name}: required function trace is empty`);
+      continue;
+    }
     const seen = new Set();
     let bytes = 0;
-    for (const file of JSON.parse(readFileSync(trace, "utf8")).files) {
+    for (const file of files) {
       const path = resolve(dirname(trace), file);
       let entry = sizes.get(path);
       if (!entry) {
         try {
-          entry = { canonical: realpathSync(path), bytes: statSync(path).size };
+          const stat = statSync(path);
+          if (!stat.isFile()) {
+            errors.push(`${name}: traced path is not a file ${file}`);
+            continue;
+          }
+          entry = { canonical: realpathSync(path), bytes: stat.size };
           sizes.set(path, entry);
         } catch {
           errors.push(`${name}: missing traced file ${file}`);

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import React from "react";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AtlasGrid } from "../chrome/AtlasGrid";
 import { AtlasMenu } from "../chrome/AtlasMenu";
@@ -8,21 +8,54 @@ import { ATLAS, ATLAS_LINES } from "@/lib/atlas";
 import { DOMAINS } from "@/lib/data";
 
 vi.mock("next/link", () => ({
-  default: ({ children, href, ...props }: any) => (
+  default: ({ children, href, prefetch: _prefetch, ...props }: any) => (
     <a href={href} {...props}>
       {children}
     </a>
   ),
 }));
 
-vi.mock("next/navigation", () => ({
-  usePathname: () => "/law/foundations",
+let pathname = "/law/foundations";
+vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
+
+const gridLoad = vi.hoisted(() => ({ pending: null as Promise<void> | null }));
+vi.mock("next/dynamic", () => ({
+  default: () =>
+    function DelayedGrid(props: React.ComponentProps<typeof AtlasGrid>) {
+      const [ready, setReady] = React.useState(!gridLoad.pending);
+      React.useEffect(() => {
+        void gridLoad.pending?.then(() => setReady(true));
+      }, []);
+      return ready ? <AtlasGrid {...props} /> : null;
+    },
 }));
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  pathname = "/law/foundations";
+  gridLoad.pending = null;
+  vi.unstubAllGlobals();
+});
 
 const cell = (col: number, row: number) =>
   document.querySelector<HTMLElement>(`[data-col="${col}"][data-row="${row}"]`)!;
+
+function delayGrid() {
+  let release!: () => void;
+  gridLoad.pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const frames: FrameRequestCallback[] = [];
+  vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => frames.push(callback));
+  return {
+    release: () => act(async () => release()),
+    frames: (count: number) => {
+      for (let frame = 0; frame < count; frame++) {
+        frames.splice(0).forEach((callback) => callback(frame * 16));
+      }
+    },
+  };
+}
 
 describe("atlas data", () => {
   it("lists every domain once, in its cluster, with a short line and a count", () => {
@@ -57,9 +90,13 @@ describe("atlas panel keyboard", () => {
     expect(document.activeElement).toBe(cell(ATLAS.length - 1, 0));
   });
 
-  it("marks the current domain", () => {
+  it.each([
+    ["/law/foundations", "location"],
+    ["/law", "page"],
+  ] as const)("marks %s as the current %s", (route, current) => {
+    pathname = route;
     render(<AtlasGrid variant="panel" />);
-    expect(screen.getByRole("link", { current: "page" }).getAttribute("href")).toBe("/law");
+    expect(screen.getByRole("link", { current }).getAttribute("href")).toBe("/law");
   });
 
   it("opens from a cluster button and returns focus to it on Escape", async () => {
@@ -75,6 +112,59 @@ describe("atlas panel keyboard", () => {
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
     expect(document.activeElement).toBe(trigger);
   });
+
+  it("focuses the requested column even when the grid mounts after 35 frames", async () => {
+    const grid = delayGrid();
+    render(<AtlasMenu triggers="clusters" />);
+    const trigger = screen.getByRole("button", { name: "历史与文明" });
+    trigger.focus();
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    grid.frames(35);
+    expect(screen.queryByRole("link", { name: /人类历史/ })).toBeNull();
+    await grid.release();
+    const history = await screen.findByRole("link", { name: /人类历史/ });
+    await waitFor(() => expect(document.activeElement).toBe(history));
+  });
+
+  it.each(["focus change", "Escape", "routing", "pointer switch"])(
+    "does not apply an old keyboard focus request after %s",
+    async (reason) => {
+      const grid = delayGrid();
+      const tree = () => (
+        <>
+          <AtlasMenu triggers="clusters" />
+          <button type="button">面板之外</button>
+        </>
+      );
+      const view = render(tree());
+      const history = screen.getByRole("button", { name: "历史与文明" });
+      const society = screen.getByRole("button", { name: "社会与制度" });
+      history.focus();
+      fireEvent.keyDown(history, { key: "ArrowDown" });
+
+      let expectedFocus = history;
+      if (reason === "focus change") {
+        expectedFocus = screen.getByRole("button", { name: "面板之外" });
+        expectedFocus.focus();
+      } else if (reason === "pointer switch") {
+        fireEvent.pointerEnter(society);
+        expect(society.getAttribute("aria-expanded")).toBe("true");
+      } else {
+        if (reason === "Escape") fireEvent.keyDown(history, { key: "Escape" });
+        else {
+          pathname = "/daily";
+          view.rerender(tree());
+        }
+        expect(history.getAttribute("aria-expanded")).toBe("false");
+        fireEvent.click(society, { detail: 1 });
+      }
+
+      await grid.release();
+      await screen.findByRole("link", { name: /人类历史/ });
+      grid.frames(1);
+      expect(document.activeElement).toBe(expectedFocus);
+    }
+  );
 });
 
 describe("atlas sheet", () => {

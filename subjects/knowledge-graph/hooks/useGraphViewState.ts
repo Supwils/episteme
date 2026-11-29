@@ -76,10 +76,15 @@ export function useSpatialGraphViewSync(
     }
     const timeout = window.setTimeout(
       () => {
-        // Rotation is view state, not navigation. A synchronous replaceState on
-        // the live URL cannot land after a pending tour push and roll the step
-        // back, which an async router.replace could under load.
+        // Back can update the address before the new view reaches this effect.
+        // Keep newer tour and fragment state when the spatial view is still current.
         const currentParams = new URLSearchParams(window.location.search);
+        if (
+          window.location.pathname !== pathname ||
+          graphViewUrlKey(currentParams) !== requestedGraphView.key
+        ) {
+          return;
+        }
         const nextParams = writeGraphViewUrlState(
           currentParams,
           "spatial",
@@ -89,7 +94,8 @@ export function useSpatialGraphViewSync(
         );
         if (nextParams.toString() === currentParams.toString()) return;
         markAppliedView(nextParams);
-        window.history.replaceState(null, "", `${pathname}?${nextParams.toString()}`);
+        const fragment = window.location.hash || (window.location.href.endsWith("#") ? "#" : "");
+        window.history.replaceState(null, "", `${pathname}?${nextParams.toString()}${fragment}`);
       },
       reducedMotion ? 0 : 160
     );
@@ -98,6 +104,7 @@ export function useSpatialGraphViewSync(
     layoutMode,
     pathname,
     reducedMotion,
+    requestedGraphView.key,
     requestedGraphView.state.layoutMode,
     searchParams,
     spatialProjection,

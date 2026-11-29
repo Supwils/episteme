@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import * as corpusStore from "../corpus-store";
 import { searchEverything } from "../server";
 
 describe("searchEverything", () => {
@@ -14,6 +15,22 @@ describe("searchEverything", () => {
     expect(titleResults.length).toBeGreaterThan(0);
     expect(titleResults.every((r) => r.url.startsWith("/"))).toBe(true);
   });
+
+  it.each(["熵", "AI"])(
+    "keeps titles without loading the corpus for short queries: %s",
+    async (query) => {
+      const loadCorpus = vi.spyOn(corpusStore, "getPhraseCorpus");
+      try {
+        const result = await searchEverything(query);
+        expect(result.titleResults.some(({ title }) => title.includes(query))).toBe(true);
+        expect(result.bodyResults).toEqual([]);
+        expect(result.bodyAvailable).toBe(true);
+        expect(loadCorpus).not.toHaveBeenCalled();
+      } finally {
+        loadCorpus.mockRestore();
+      }
+    }
+  );
 
   it("finds articles that only mention the phrase in their prose", async () => {
     const { bodyResults } = await searchEverything("热力学第二定律");
@@ -48,7 +65,17 @@ describe("searchEverything", () => {
   it("reports facet counts for the whole query, not just the filtered domain", async () => {
     const all = await searchEverything("科学");
     const filtered = await searchEverything("科学", "philosophy");
-    expect(filtered.facets.map((f) => f.section)).toEqual(all.facets.map((f) => f.section));
+    expect(filtered.facets).toEqual(all.facets);
+  });
+
+  it("makes fallback-only domains reachable from the whole-query facets", async () => {
+    const all = await searchEverything("市场经济");
+    const psychology = await searchEverything("市场经济", "psychology");
+    expect(psychology.bodyResults.length).toBeGreaterThan(0);
+    expect(all.facets.find((facet) => facet.section === "psychology")?.count).toBe(
+      psychology.total
+    );
+    expect(psychology.facets).toEqual(all.facets);
   });
 
   it("filters to a domain before capping, so a narrow domain is not starved by the global top-N", async () => {

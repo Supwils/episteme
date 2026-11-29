@@ -1,0 +1,15 @@
+import { normalizeSearchText } from "./tokenize";
+
+/** A single Han character matches too many articles to rank passages usefully. */
+export const MIN_HAN_QUERY = 2;
+/** A two-letter Latin fragment likewise offers little signal for passages. */
+export const MIN_LATIN_QUERY = 3;
+
+export function normalizePhraseQuery(query: string): string | null {
+  const normalized = normalizeSearchText(query).trim();
+  if (!normalized) return null;
+
+  const han = normalized.match(/\p{Script=Han}/gu)?.length ?? 0;
+  if (han > 0 ? han < MIN_HAN_QUERY : [...normalized].length < MIN_LATIN_QUERY) return null;
+  return normalized;
+}

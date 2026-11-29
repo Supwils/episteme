@@ -12,6 +12,7 @@ import {
   type CoverageDomainId,
 } from "@/lib/knowledge-continuum-coverage-meta";
 import { COGNITIVE_NODES as ALL_NODES } from "@/lib/cognitive-nodes";
+import { availableScientistArticleHref } from "@/lib/scientist-article-href";
 import {
   CURATED_KNOWLEDGE_CONFLUENCES,
   getCuratedConfluenceNodeIds,
@@ -67,7 +68,7 @@ function resultFor(
     gapPreview: references(state.gapIds.slice(0, 5)),
     gapCount: state.gapIds.length,
     metadataGap: state.metadataGap,
-    articleHref: node.url,
+    articleHref: availableScientistArticleHref(node.url) ?? undefined,
     graphHref: `/knowledge-graph?${params.toString()}`,
   };
 }

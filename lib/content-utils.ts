@@ -9,6 +9,18 @@ import { parseMatterSafe } from "./content-article";
 /** Parse frontmatter, falling back to "no frontmatter" instead of throwing. */
 export const safeParseMatter = parseMatterSafe;
 
+/** Normalize editorial dates from YAML to YYYY-MM-DD. */
+export function articleDateOnly(value: unknown): string | undefined {
+  if (value instanceof Date) {
+    return Number.isFinite(value.getTime()) ? value.toISOString().slice(0, 10) : undefined;
+  }
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
+    ? value
+    : undefined;
+}
+
 /** Only author-written plain-text leads belong in the article header. */
 export function authorSummary(data: Record<string, unknown>): string | undefined {
   for (const value of [data.summary, data.dek]) {

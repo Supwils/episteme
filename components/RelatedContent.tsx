@@ -110,7 +110,7 @@ function CrossDomainGroup({
           const resolved = resolveReference(ref, currentDomain);
           return (
             <Link
-              key={`${resolved.targetDomain}-${resolved.targetId}`}
+              key={`${resolved.direction}-${resolved.targetDomain}-${resolved.targetId}`}
               href={resolved.targetRoute}
               className="group/mini border-fg-disabled/20 bg-bg-panel hover:border-border-subtle hover:bg-bg-elevated flex items-start gap-3 border px-3 py-2.5 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5"
             >

@@ -1,6 +1,7 @@
 export type TranslationSide = {
   translator: string;
   edition: string;
+  lang: string;
   lines: readonly string[];
 };
 
@@ -8,6 +9,7 @@ export type TranslationPair = {
   id: string;
   title: string;
   sourceLabel: string;
+  sourceLang: string;
   sourceLines: readonly string[];
   left: TranslationSide;
   right: TranslationSide;
@@ -19,10 +21,12 @@ export const TRANSLATION_PAIRS: readonly TranslationPair[] = [
     id: "jingyesi",
     title: "静夜思",
     sourceLabel: "李白《静夜思》（通行二十字本）",
+    sourceLang: "zh-Hans",
     sourceLines: ["床前明月光", "疑是地上霜", "举头望明月", "低头思故乡"],
     left: {
       translator: "Herbert A. Giles",
       edition: "Chinese Poetry in English Verse, 1898",
+      lang: "en",
       lines: [
         "I wake, and moonbeams play around my bed,",
         "Glittering like hoar-frost to my wondering eyes;",
@@ -33,6 +37,7 @@ export const TRANSLATION_PAIRS: readonly TranslationPair[] = [
     right: {
       translator: "Witter Bynner",
       edition: "The Jade Mountain, 1929",
+      lang: "en",
       lines: [
         "So bright a gleam on the foot of my bed—",
         "Could there have been a frost already?",
@@ -47,15 +52,18 @@ export const TRANSLATION_PAIRS: readonly TranslationPair[] = [
     id: "odyssey",
     title: "奥德赛起句",
     sourceLabel: "荷马《奥德赛》1.1（希腊文教学转写）",
+    sourceLang: "grc",
     sourceLines: ["Ἄνδρα μοι ἔννεπε, Μοῦσα, πολύτροπον"],
     left: {
       translator: "A. T. Murray",
       edition: "Loeb Classical Library, 1919",
+      lang: "en",
       lines: ["Tell me, O Muse, of the man of many devices, who wandered full many ways"],
     },
     right: {
       translator: "Samuel Butler",
       edition: "The Odyssey, 1900",
+      lang: "en",
       lines: ["Tell me, O muse, of that ingenious hero who travelled far and wide"],
     },
     contrast:

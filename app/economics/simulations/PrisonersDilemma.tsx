@@ -3,36 +3,30 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
+type Strategy = "cooperate" | "defect";
+
 export function PrisonersDilemma() {
   const reduce = useReducedMotion();
-  const [strategy, setStrategy] = useState<"cooperate" | "defect" | null>(null);
-  const [opponentStrategy, setOpponentStrategy] = useState<"cooperate" | "defect" | null>(null);
-  const [result, setResult] = useState<{ player: number; opponent: number } | null>(null);
+  const [strategy, setStrategy] = useState<Strategy | null>(null);
   const [history, setHistory] = useState<
-    { player: string; opponent: string; pPayoff: number; oPayoff: number }[]
+    { player: Strategy; opponent: Strategy; pPayoff: number; oPayoff: number }[]
   >([]);
+  const result = history.at(-1);
 
-  const payoffs: Record<string, Record<string, [number, number]>> = {
+  const payoffs: Record<Strategy, Record<Strategy, [number, number]>> = {
     cooperate: { cooperate: [3, 3], defect: [0, 5] },
     defect: { cooperate: [5, 0], defect: [1, 1] },
   };
 
   const play = () => {
     if (!strategy) return;
-    const opp: "cooperate" | "defect" = Math.random() > 0.5 ? "cooperate" : "defect";
-    setOpponentStrategy(opp);
-    const [pPayoff, oPayoff] = payoffs[strategy]![opp]!;
-    setResult({ player: pPayoff, opponent: oPayoff });
-    setHistory((prev) => [
-      ...prev.slice(-9),
-      { player: strategy, opponent: opp, pPayoff, oPayoff },
-    ]);
+    const opponent = Math.random() > 0.5 ? "cooperate" : "defect";
+    const [pPayoff, oPayoff] = payoffs[strategy][opponent];
+    setHistory((prev) => [...prev.slice(-9), { player: strategy, opponent, pPayoff, oPayoff }]);
   };
 
   const reset = () => {
     setStrategy(null);
-    setOpponentStrategy(null);
-    setResult(null);
     setHistory([]);
   };
 
@@ -107,25 +101,25 @@ export function PrisonersDilemma() {
             <div>
               <span className="data-label">你的收益</span>
               <span
-                className={`data-value ${result.player >= 3 ? "stat-positive" : "stat-negative"}`}
+                className={`data-value ${result.pPayoff >= 3 ? "stat-positive" : "stat-negative"}`}
               >
                 {" "}
-                {result.player}
+                {result.pPayoff}
               </span>
             </div>
             <div className="text-right">
               <span className="data-label">对手收益</span>
               <span
-                className={`data-value ${result.opponent >= 3 ? "stat-positive" : "stat-negative"}`}
+                className={`data-value ${result.oPayoff >= 3 ? "stat-positive" : "stat-negative"}`}
               >
                 {" "}
-                {result.opponent}
+                {result.oPayoff}
               </span>
             </div>
           </div>
           <p className="text-fg-muted mt-2 text-xs">
-            你: {strategy === "cooperate" ? "合作" : "背叛"} · 对手:{" "}
-            {opponentStrategy === "cooperate" ? "合作" : "背叛"}
+            你: {result.player === "cooperate" ? "合作" : "背叛"} · 对手:{" "}
+            {result.opponent === "cooperate" ? "合作" : "背叛"}
           </p>
         </motion.div>
       )}

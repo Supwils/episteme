@@ -64,11 +64,12 @@ export function FrontierArticleView({ domain, slug }: { domain: FrontierDomain; 
   const prev = currentIndex > 0 ? all[currentIndex - 1] : null;
   const next = currentIndex >= 0 && currentIndex < all.length - 1 ? all[currentIndex + 1] : null;
   const accent = config.accent;
+  const url = `/${domain}/frontier/${article.slug}`;
 
   const jsonLd = createArticleJsonLd({
     title: article.title,
-    description: article.titleEn || article.title,
-    url: `${SITE_URL}/${domain}/frontier/${slug}`,
+    description: article.excerpt.trim() || article.titleEn || article.title,
+    url: `${SITE_URL}${url}`,
     dateModified: article.updated || undefined,
     keywords: [article.title, article.category, ...article.tags].filter((k): k is string =>
       Boolean(k)
@@ -85,7 +86,7 @@ export function FrontierArticleView({ domain, slug }: { domain: FrontierDomain; 
       <ArticleLayout
         domain={domain}
         backHref={`/${domain}/frontier`}
-        url={`/${domain}/frontier/${slug}`}
+        url={url}
         backLabel="← 返回研究前沿"
         breadcrumb={
           <Breadcrumb
@@ -144,9 +145,9 @@ export function FrontierArticleView({ domain, slug }: { domain: FrontierDomain; 
         }
       >
         <MarkdownRenderer content={article.content} accentColor={accent} domain={domain} />
-        <DomainLabInvite domain={domain} section="frontier" slug={slug} />
+        <DomainLabInvite domain={domain} section="frontier" slug={article.slug} />
         {CROSS_DOMAINS.has(domain) && (
-          <RelatedContent slug={slug} domain={domain as Domain} entityId={slug} />
+          <RelatedContent slug={article.slug} domain={domain as Domain} entityId={article.slug} />
         )}
       </ArticleLayout>
     </>

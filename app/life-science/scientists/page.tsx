@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getAllScientists } from "@/subjects/life-science/lib/scientists";
+import {
+  DARWIN_NATURAL_SELECTION_PARAPHRASE,
+  getAllScientists,
+} from "@/subjects/life-science/lib/scientists";
 import { StaggerGrid, StaggerItem } from "@/components/StaggerGrid";
 
 export const metadata: Metadata = {
@@ -18,9 +21,9 @@ export const metadata: Metadata = {
   },
 };
 
-const SUPPLEMENT: Record<string, { quote: string; accent: string }> = {
+const SUPPLEMENT: Record<string, { quote?: string; paraphrase?: string; accent: string }> = {
   darwin: {
-    quote: "能够生存下来的物种，不是最强壮的，也不是最聪明的，而是最能适应变化的。",
+    paraphrase: DARWIN_NATURAL_SELECTION_PARAPHRASE,
     accent: "#4a9e6f",
   },
   wallace: { quote: "大自然的每一个角落都充满了奇迹。", accent: "#4a9e6f" },
@@ -58,7 +61,7 @@ export default function ScientistsPage() {
 
       <StaggerGrid className="grid grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-3">
         {SCIENTISTS.map((scientist) => {
-          const supp = SUPPLEMENT[scientist.id] ?? { quote: "", accent: "#4a9e6f" };
+          const supp = SUPPLEMENT[scientist.id] ?? { accent: "#4a9e6f" };
           const lifespan = scientist.deathYear
             ? `${scientist.birthYear}—${scientist.deathYear}`
             : `${scientist.birthYear}—至今`;
@@ -94,14 +97,21 @@ export default function ScientistsPage() {
                 <p className="text-fg-secondary text-sm leading-relaxed">
                   {scientist.keyContribution}
                 </p>
-                {supp.quote && (
+                {supp.paraphrase ? (
+                  <p
+                    className="text-fg-muted border-l-2 pl-4 text-sm"
+                    style={{ borderColor: `${supp.accent}40` }}
+                  >
+                    {supp.paraphrase}
+                  </p>
+                ) : supp.quote ? (
                   <blockquote
                     className="text-fg-muted border-l-2 pl-4 text-sm italic"
                     style={{ borderColor: `${supp.accent}40` }}
                   >
                     &ldquo;{supp.quote}&rdquo;
                   </blockquote>
-                )}
+                ) : null}
                 <span
                   className="absolute bottom-0 left-0 h-px w-0 transition-all duration-500 group-hover:w-full"
                   style={{ backgroundColor: supp.accent }}

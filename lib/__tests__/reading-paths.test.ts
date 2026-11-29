@@ -3,6 +3,7 @@ import { buildValidRoutes } from "@/scripts/valid-routes";
 import {
   READING_PATHS,
   getReadingPath,
+  normalizeArticleHref,
   readingPathChaptersFor,
   totalReadingSteps,
 } from "@/lib/reading-paths";
@@ -67,5 +68,24 @@ describe("reading paths", () => {
       readingPathChaptersFor("/education/cognition-and-memory/memory-spacing-and-transfer/")
     ).toEqual(education);
     expect(readingPathChaptersFor("/education/spacing-lab")).toEqual([]);
+  });
+
+  it("finds the same Chinese chapter from canonical and percent-encoded paths", () => {
+    const chapter = "/cosmology/knowledge-base/大爆炸理论";
+    const matches = readingPathChaptersFor(chapter);
+    expect(matches[0]?.path.slug).toBe("cosmos-story");
+    expect(matches[0]?.step).toBe(1);
+    expect(readingPathChaptersFor(`${encodeURI(chapter)}/?path=cosmos-story&step=1`)).toEqual(
+      matches
+    );
+  });
+
+  it("preserves malformed escapes and encoded path separators", () => {
+    const malformed = "/cosmology/knowledge-base/大爆炸理论%";
+    expect(normalizeArticleHref(`${malformed}/?step=1`)).toBe(malformed);
+
+    const encodedSeparator = `/cosmology/knowledge-base%2F${encodeURIComponent("大爆炸理论")}`;
+    expect(normalizeArticleHref(encodedSeparator)).toBe("/cosmology/knowledge-base%2F大爆炸理论");
+    expect(readingPathChaptersFor(encodedSeparator)).toEqual([]);
   });
 });

@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import fs from "node:fs";
 import { buildValidRoutes } from "@/scripts/valid-routes";
 import {
   acceptRandomArticleUrl,
@@ -12,6 +13,26 @@ afterEach(() => {
 });
 
 describe("pickRandomArticleUrl", () => {
+  it("drops archived practice URLs even if the local search file predates the archive", () => {
+    expect(
+      acceptRandomArticleUrl("/mathematics/practice/stitch-a-one-way-inspection-route")
+    ).toBeNull();
+    expect(listRandomArticleUrls().some((url) => url.split("/")[2] === "practice")).toBe(false);
+  });
+  it("falls back on an unavailable index and retries the next request", async () => {
+    vi.resetModules();
+    const picker = await import("../random-article");
+    const readIndex = vi.spyOn(fs, "readFileSync").mockImplementationOnce(() => {
+      throw new Error("temporary read failure");
+    });
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(Math, "random").mockReturnValue(0);
+
+    expect(picker.pickRandomArticleUrl()).toBe("/daily");
+    expect(picker.pickRandomArticleUrl()).toBe(picker.listRandomArticleUrls()[0]);
+    expect(readIndex).toHaveBeenCalledTimes(2);
+  });
+
   it("returns a real search-index article route, not a fallback shell", () => {
     vi.spyOn(Math, "random").mockReturnValue(0);
     const urls = listRandomArticleUrls();

@@ -20,10 +20,14 @@ import { revealSummitNode, summitIndexFromHash } from "./summit-dom";
 import type { SummitLens, SummitScene } from "./summit-scene";
 
 const NARROW = "(max-width: 767px)";
+const CARDS_TIMEOUT_MS = 5_000;
+const LAYOUT_TIMEOUT_MS = 30_000;
 
 export function SummitStage({ children, revision }: { children: ReactNode; revision: string }) {
-  const [mode, setMode] = useState<"plan" | "solid" | "failed">("plan");
+  const [mode, setMode] = useState<"plan" | "loading" | "solid" | "failed">("plan");
+  const [canvasKey, setCanvasKey] = useState(0);
   const [lens, setLens] = useState<SummitLens>("domain");
+  const [cursor, setCursor] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [notice, setNotice] = useState("");
   const [panel, setPanel] = useState<SummitPanelNode | null>(null);
@@ -35,9 +39,15 @@ export function SummitStage({ children, revision }: { children: ReactNode; revis
   const pendingRef = useRef<AbortController | null>(null);
   const layoutRef = useRef<SummitLayoutFile | null>(null);
   const cardsRef = useRef<SummitCardFile | null>(null);
+  const keyboardGroups = useRef<number[][]>([]);
   const lensRef = useRef(lens);
   const chosen = useRef(false);
   lensRef.current = lens;
+
+  const openNode = useCallback((index: number) => {
+    setCursor(index);
+    setSelected(index);
+  }, []);
 
   const closePanel = useCallback(() => {
     setSelected(null);
@@ -49,6 +59,9 @@ export function SummitStage({ children, revision }: { children: ReactNode; revis
     pendingRef.current = null;
     sceneRef.current?.dispose();
     sceneRef.current = null;
+    layoutRef.current = null;
+    cardsRef.current = null;
+    keyboardGroups.current = [];
   }, []);
 
   const startScene = useCallback(async () => {
@@ -59,19 +72,22 @@ export function SummitStage({ children, revision }: { children: ReactNode; revis
     pendingRef.current = controller;
     const { signal } = controller;
     setNotice("");
-    setMode("solid");
+    setMode("loading");
     try {
-      const [layoutResponse, cardResponse] = await Promise.all([
-        fetch("/summit-layout.json", { signal, cache: "no-cache" }),
-        fetch("/summit-cards.json", { signal, cache: "no-cache" }),
+      const [parsed, fetchedCards] = await Promise.all([
+        loadSummitAsset("/summit-layout.json", LAYOUT_TIMEOUT_MS, signal, parseSummitLayout).then(
+          (data) => {
+            if (!data || data.revision !== revision) throw new Error("layout");
+            return data;
+          }
+        ),
+        loadSummitAsset("/summit-cards.json", CARDS_TIMEOUT_MS, signal, parseSummitCards),
       ]);
-      if (!layoutResponse.ok) throw new Error("layout");
-      const parsed = parseSummitLayout(await layoutResponse.json());
-      if (!parsed || parsed.revision !== revision) throw new Error("layout");
-      const cards = cardResponse.ok ? parseSummitCards(await cardResponse.json()) : null;
-      if (cards && cards.revision !== revision) {
-        throw new Error("summit asset revision mismatch");
-      }
+      const cards =
+        fetchedCards?.revision === revision &&
+        fetchedCards.l.length === parsed.nodes.length / SUMMIT_NODE_STRIDE
+          ? fetchedCards
+          : null;
       if (signal.aborted) return;
       const { mountSummitScene } = await import("./summit-scene");
       if (signal.aborted) return;
@@ -84,7 +100,7 @@ export function SummitStage({ children, revision }: { children: ReactNode; revis
         (text, x, y) => placeHover(hoverRef.current, rootRef.current, text, x, y),
         (index) => {
           revealSummitNode(index);
-          setSelected(index);
+          openNode(index);
         }
       );
       if (!mounted) {
@@ -94,8 +110,11 @@ export function SummitStage({ children, revision }: { children: ReactNode; revis
       }
       layoutRef.current = parsed;
       cardsRef.current = cards;
+      keyboardGroups.current = groupSummitNodes(parsed);
       mounted.setLens(lensRef.current);
       sceneRef.current = mounted;
+      setMode("solid");
+      if (!cards) setNotice("立体图已载入，节点说明暂不可用。可用下方目录继续阅读。");
     } catch {
       if (signal.aborted) return;
       controller.abort();
@@ -104,7 +123,7 @@ export function SummitStage({ children, revision }: { children: ReactNode; revis
     } finally {
       if (pendingRef.current === controller) pendingRef.current = null;
     }
-  }, [revision]);
+  }, [revision, openNode]);
 
   useEffect(() => {
     const media = window.matchMedia(NARROW);
@@ -124,7 +143,15 @@ export function SummitStage({ children, revision }: { children: ReactNode; revis
   }, [lens]);
 
   useEffect(() => {
-    sceneRef.current?.setSelected(selected, neighborIndexes(cardsRef.current, selected));
+    if (mode === "solid")
+      sceneRef.current?.setSelected(cursor, neighborIndexes(cardsRef.current, cursor));
+  }, [cursor, mode]);
+
+  useEffect(() => {
+    if (mode !== "solid") {
+      setPanel(null);
+      return;
+    }
     if (selected === null || !cardsRef.current || !layoutRef.current) {
       setPanel(null);
       if (selected !== null) setNotice("这篇的说明没有载入。平面图和目录仍然可用。");
@@ -134,15 +161,21 @@ export function SummitStage({ children, revision }: { children: ReactNode; revis
   }, [selected, mode]);
 
   useEffect(() => {
-    const apply = () => openSummitHash(setSelected);
+    const apply = () => openSummitHash(openNode);
     apply();
     window.addEventListener("hashchange", apply);
     return () => window.removeEventListener("hashchange", apply);
-  }, []);
+  }, [openNode]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLCanvasElement>) => {
     if (event.key === "Escape") {
-      setSelected(null);
+      setCursor(null);
+      closePanel();
+      return;
+    }
+    if (event.key === "Enter") {
+      event.preventDefault();
+      openNode(cursor ?? keyboardGroups.current[0]?.[0] ?? 0);
       return;
     }
     const delta =
@@ -153,17 +186,20 @@ export function SummitStage({ children, revision }: { children: ReactNode; revis
           : 0;
     if (delta === 0) return;
     event.preventDefault();
-    setSelected((current) => stepWithinDomain(layoutRef.current, current, delta));
+    const switchDomain = event.key === "ArrowLeft" || event.key === "ArrowRight";
+    setCursor((current) => stepSummitCursor(keyboardGroups.current, current, delta, switchDomain));
   };
 
+  const cursorLabel = mode === "solid" && cursor !== null ? cardsRef.current?.l[cursor] : "";
   return (
     <div ref={rootRef} className="summit-stage" data-mode={mode}>
       <div className="summit-plan">{children}</div>
       <canvas
+        key={canvasKey}
         ref={canvasRef}
         className="summit-canvas"
         role="img"
-        aria-label="格致山立体图。左右方向键在同一学科里移动，Escape 关闭说明。"
+        aria-label="格致山立体图。左右键切换学科，上下键浏览该学科的节点，回车打开说明。"
         tabIndex={mode === "solid" ? 0 : -1}
         onKeyDown={onKeyDown}
       />
@@ -176,39 +212,77 @@ export function SummitStage({ children, revision }: { children: ReactNode; revis
           aria-pressed={mode === "solid"}
           onClick={() => {
             chosen.current = true;
-            if (mode === "solid") {
+            if (mode === "solid" || mode === "loading") {
               releaseScene();
+              // The disposed renderer permanently loses this canvas's WebGL context.
+              if (mode === "solid") setCanvasKey((key) => key + 1);
+              closePanel();
+              setCursor(null);
               setMode("plan");
+              setNotice("");
             } else void startScene();
           }}
         >
-          {mode === "solid" ? "看平面" : "看立体"}
+          {mode === "loading" ? "取消载入立体图" : mode === "solid" ? "看平面" : "看立体"}
         </button>
-        <div className="summit-lenses" role="radiogroup" aria-label="上色">
-          <button
-            type="button"
-            role="radio"
-            aria-checked={lens === "domain"}
-            onClick={() => setLens("domain")}
-          >
-            按学科
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked={lens === "level"}
-            onClick={() => setLens("level")}
-          >
-            按阶段
-          </button>
-        </div>
+        {mode === "solid" && (
+          <fieldset className="summit-lenses">
+            <legend className="sr-only">立体图上色</legend>
+            {(["domain", "level"] as const).map((value) => (
+              <label key={value}>
+                <input
+                  className="sr-only"
+                  type="radio"
+                  name="summit-lens"
+                  value={value}
+                  checked={lens === value}
+                  onChange={() => setLens(value)}
+                />
+                <span>{value === "domain" ? "按学科" : "按阶段"}</span>
+              </label>
+            ))}
+          </fieldset>
+        )}
       </div>
-      {notice ? <p className="summit-notice">{notice}</p> : null}
+      {mode === "loading" || notice || (cursorLabel && !panel) ? (
+        <p className="summit-notice" role="status">
+          {mode === "loading" ? "正在载入立体图，仍可查看平面图。" : notice || cursorLabel}
+        </p>
+      ) : null}
       {panel ? (
-        <SummitPanel node={panel} onOpen={(link) => setSelected(link.index)} onClose={closePanel} />
+        <SummitPanel node={panel} onOpen={(link) => openNode(link.index)} onClose={closePanel} />
       ) : null}
     </div>
   );
+}
+
+function loadSummitAsset<T>(
+  path: string,
+  timeoutMs: number,
+  signal: AbortSignal,
+  parse: (value: unknown) => T | null
+): Promise<T | null> {
+  if (signal.aborted) return Promise.resolve(null);
+  const controller = new AbortController();
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (data: T | null) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timeout);
+      signal.removeEventListener("abort", cancel);
+      resolve(data);
+    };
+    const cancel = () => {
+      controller.abort();
+      finish(null);
+    };
+    const timeout = window.setTimeout(cancel, timeoutMs);
+    signal.addEventListener("abort", cancel, { once: true });
+    fetch(path, { signal: controller.signal, cache: "no-cache" })
+      .then(async (response) => (response.ok ? parse(await response.json()) : null))
+      .then(finish, () => finish(null));
+  });
 }
 
 function placeHover(
@@ -252,19 +326,30 @@ function neighborIndexes(cards: SummitCardFile | null, index: number | null): nu
   });
 }
 
-function stepWithinDomain(
-  layout: SummitLayoutFile | null,
-  current: number | null,
-  delta: number
-): number {
-  if (!layout) return current ?? 0;
-  const count = layout.nodes.length / SUMMIT_NODE_STRIDE;
-  const start = current ?? 0;
-  const domain = layout.nodes[start * SUMMIT_NODE_STRIDE + 4];
-  let index = start;
-  for (let step = 0; step < count; step++) {
-    index = (index + delta + count) % count;
-    if (layout.nodes[index * SUMMIT_NODE_STRIDE + 4] === domain) return index;
+function groupSummitNodes(layout: SummitLayoutFile): number[][] {
+  const groups = new Map<number, number[]>();
+  for (let offset = 0; offset < layout.nodes.length; offset += SUMMIT_NODE_STRIDE) {
+    const domain = layout.nodes[offset + 4]!;
+    const group = groups.get(domain) ?? [];
+    group.push(offset / SUMMIT_NODE_STRIDE);
+    groups.set(domain, group);
   }
-  return start;
+  const level = (index: number) => layout.nodes[index * SUMMIT_NODE_STRIDE + 3]!;
+  return [...groups.entries()]
+    .sort(([a], [b]) => a - b)
+    .map(([, group]) => group.sort((a, b) => level(a) - level(b)));
+}
+
+function stepSummitCursor(
+  groups: number[][],
+  current: number | null,
+  delta: number,
+  switchDomain: boolean
+): number | null {
+  if (current === null) return groups[0]?.[0] ?? null;
+  const sector = groups.findIndex((group) => group.includes(current));
+  const group = groups[sector];
+  if (!group) return groups[0]?.[0] ?? null;
+  if (switchDomain) return groups[(sector + delta + groups.length) % groups.length]![0]!;
+  return group[(group.indexOf(current) + delta + group.length) % group.length]!;
 }

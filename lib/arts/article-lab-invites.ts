@@ -27,7 +27,7 @@ const EXCHANGE: LabInviteData = {
 const SPACE: LabInviteData = {
   href: "/arts/space-explorer",
   label: "建筑空间探索器",
-  tease: "同一座厅堂在平面、剖面与轴测之间切换，看路线和承重怎么被提问。",
+  tease: "切换同一座三开间厅堂的平面、剖面与轴测，观察开间、屋面和空间轮廓。",
 };
 
 const BY_SLUG: Record<string, LabInviteData> = {

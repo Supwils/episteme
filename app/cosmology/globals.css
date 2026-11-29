@@ -65,6 +65,24 @@
   font-family: var(--font-sans);
 }
 
+@media print {
+  .cosmology-root:has(.article-reading-surface) {
+    color-scheme: light;
+    --color-bg-deep: inherit;
+    --color-bg-base: inherit;
+    --color-bg-near: inherit;
+    --color-bg-panel: inherit;
+    --color-bg-elevated: inherit;
+    --color-bg-overlay: inherit;
+    --color-fg-primary: inherit;
+    --color-fg-secondary: inherit;
+    --color-fg-muted: inherit;
+    --color-fg-disabled: inherit;
+    --color-border-faint: inherit;
+    --color-border-subtle: inherit;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cosmology-root *,
   .cosmology-root *::before,

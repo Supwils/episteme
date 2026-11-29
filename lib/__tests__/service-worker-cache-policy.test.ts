@@ -49,6 +49,39 @@ function harness(names: string[] = []) {
 }
 
 describe("service worker persistence permissions", () => {
+  it("keeps an overlapping public cache write from restoring a revoked page", async () => {
+    const { sw, cache, entries } = harness();
+    const request = new Request(origin + "/page");
+    entries.set(request.url, new Response("previous public page"));
+    let signalWrite!: () => void;
+    let finishWrite!: () => void;
+    const writeStarted = new Promise<void>((resolve) => {
+      signalWrite = resolve;
+    });
+    const writeBlocked = new Promise<void>((resolve) => {
+      finishWrite = resolve;
+    });
+    cache.put.mockImplementationOnce(async (key, response) => {
+      signalWrite();
+      await writeBlocked;
+      entries.set(key.url, response);
+    });
+
+    const write = sw.storeResponse(request, new Response("public page"), "pages");
+    await writeStarted;
+    const revoke = sw.storeResponse(
+      request,
+      new Response("private page", { headers: { "Cache-Control": "no-store" } }),
+      "pages"
+    );
+    const duringRevocation = await sw.readCached(request, "pages");
+    finishWrite();
+    await Promise.all([write, revoke]);
+
+    expect(duringRevocation).toBeUndefined();
+    expect(entries.has(request.url)).toBe(false);
+  });
+
   it.each([
     [403, "no-store"],
     [401, "private"],
@@ -119,6 +152,58 @@ describe("service worker persistence permissions", () => {
 });
 
 describe("cached entry validation", () => {
+  it.each([
+    ["/_next/static/a.js?dpl=dpl_fixture", "application/javascript"],
+    ["/_next/static/a.css", "text/css"],
+  ])(
+    "retains a valid Next asset when a fresh request returns an HTML fallback (%s)",
+    async (path, type) => {
+      const { sw, cache } = harness();
+      const request = new Request(origin + path);
+      await sw.storeResponse(
+        request,
+        new Response("valid asset", { headers: { "Content-Type": type } }),
+        "static"
+      );
+      await sw.storeResponse(
+        request,
+        new Response("Fallback page", { headers: { "Content-Type": "text/html" } }),
+        "static"
+      );
+
+      expect(cache.put).toHaveBeenCalledOnce();
+      expect(cache.delete).not.toHaveBeenCalled();
+      expect(await (await sw.readCached(request, "static"))?.text()).toBe("valid asset");
+    }
+  );
+
+  it("does not remove a public replacement while clearing an invalid cached snapshot", async () => {
+    const { sw, cache, entries } = harness();
+    const request = new Request(origin + "/universe-physics/physics/classical-mechanics");
+    const stale = new Response("old private page", { headers: { "Cache-Control": "private" } });
+    entries.set(request.url, stale);
+    let lookupStarted!: () => void;
+    let releaseLookup!: (response: Response) => void;
+    const started = new Promise<void>((resolve) => {
+      lookupStarted = resolve;
+    });
+    const lookup = new Promise<Response>((resolve) => {
+      releaseLookup = resolve;
+    });
+    cache.match.mockImplementationOnce(() => {
+      lookupStarted();
+      return lookup;
+    });
+
+    const fallback = sw.readCached(request, "pages");
+    await started;
+    await sw.storeResponse(request, new Response("new public page"), "pages");
+    releaseLookup(stale);
+    expect(await fallback).toBeUndefined();
+    const fresh = await sw.readCached(request, "pages");
+    expect(await fresh?.text()).toBe("new public page");
+  });
+
   it.each(["no-store", "private", "no-cache"])(
     "does not replay a cached %s response",
     async (control) => {

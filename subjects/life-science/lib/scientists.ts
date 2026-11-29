@@ -1,5 +1,9 @@
 import type { Scientist } from "./types";
 
+// On the Origin of Species, 1859, chapter IV, p. 81.
+export const DARWIN_NATURAL_SELECTION_PARAPHRASE =
+  "达尔文在《物种起源》第四章指出，在特定生存条件下，有利于个体生存和繁殖的变异，即使很小，也更可能保留下来。";
+
 const SCIENTISTS: Scientist[] = [
   {
     id: "darwin",

@@ -19,6 +19,29 @@ afterEach(() => {
 });
 
 describe("code clipboard boundary", () => {
+  it.each([
+    {
+      language: "",
+      code: "Map(input_key, input_value) -> list of (intermediate_key, intermediate_value)",
+    },
+    { language: "python", code: "def map_function(key, value):" },
+  ])("keeps code copy on screen and language in print ($language)", ({ code, language }) => {
+    render(<MarkdownCodeBlock code={code} language={language} accentColor="#fff" />);
+
+    const copy = screen.getByRole("button", { name: "复制代码" });
+    const toolbar = copy.parentElement!;
+    const pre = screen.getByText(code).closest("pre");
+    expect(toolbar.nextElementSibling).toBe(pre);
+    expect(toolbar.textContent).toBe(`${language}复制`);
+    expect(pre?.tabIndex).toBe(0);
+    expect(toolbar.classList.contains("print-hidden")).toBe(language === "");
+    expect(copy.classList.contains("print-hidden")).toBe(true);
+    expect(screen.getByRole("status").classList.contains("print-hidden")).toBe(true);
+    expect(pre?.closest(".print-hidden")).toBeNull();
+    copy.focus();
+    expect(document.activeElement).toBe(copy);
+  });
+
   it("reports denied permission and allows a successful retry", async () => {
     const writeText = vi
       .fn()

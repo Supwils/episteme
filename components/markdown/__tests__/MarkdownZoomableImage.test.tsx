@@ -31,4 +31,22 @@ describe("zoomed image keyboard access", () => {
     render(<MarkdownZoomableImage src="/example.png" alt="" accentColor="#fff" />);
     expect(screen.getByRole("button", { name: "放大图片" })).toBeTruthy();
   });
+
+  it("locks the page and its reading container until the image closes", () => {
+    const { container } = render(
+      <div data-reading-scroll-container style={{ overflowY: "auto" }}>
+        <MarkdownZoomableImage src="/example.png" alt="示意图" accentColor="#fff" />
+      </div>
+    );
+    const readingContainer = container.firstElementChild as HTMLElement;
+    fireEvent.click(screen.getByRole("button", { name: "放大图片：示意图" }));
+    expect(document.documentElement.style.overflowY).toBe("hidden");
+    expect(document.body.style.overflowY).toBe("hidden");
+    expect(readingContainer.style.overflowY).toBe("hidden");
+
+    fireEvent.click(screen.getByRole("button", { name: "关闭图片预览" }));
+    expect(document.documentElement.style.overflowY).toBe("");
+    expect(document.body.style.overflowY).toBe("");
+    expect(readingContainer.style.overflowY).toBe("auto");
+  });
 });

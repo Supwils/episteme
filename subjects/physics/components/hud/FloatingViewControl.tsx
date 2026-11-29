@@ -18,7 +18,7 @@ import {
   type SectionId,
   type ViewMode,
 } from "@/subjects/physics/lib/section";
-import { parseControlPosition } from "@/subjects/physics/lib/control-position";
+import { fitViewControl, parseControlPosition } from "@/subjects/physics/lib/control-position";
 import { getViewMode } from "@/subjects/physics/lib/tier";
 import { useHandwrittenStore } from "@/subjects/physics/store/useHandwrittenStore";
 import { useUniverseStore } from "@/subjects/physics/store/useUniverseStore";
@@ -27,7 +27,14 @@ const STORAGE_KEY = "universe-physics-control-pos";
 
 type Pos = { x: number; y: number };
 
-const noopSubscribe = () => () => {};
+function subscribeViewport(onResize: () => void) {
+  window.addEventListener("resize", onResize);
+  return () => window.removeEventListener("resize", onResize);
+}
+
+const serverSize = () => 0;
+const viewportWidth = () => window.innerWidth;
+const viewportHeight = () => window.innerHeight;
 
 function readPersistedPos(): Pos {
   if (typeof window === "undefined") return { x: 0, y: 0 };
@@ -43,8 +50,8 @@ function readPersistedPos(): Pos {
 /**
  * Single draggable puck that hosts the view-mode toggle (3D ↔
  * handwritten) and, when the user is on the handwritten variant, the
- * theme switch (deep ↔ near). Hover or focus expands the puck into a
- * popover; pointer-leave snaps it back. Position persists in
+ * theme switch (deep ↔ near). Hover previews the controls and
+ * activating the puck pins them open. Position persists in
  * localStorage so the puck respects each user's spatial preference.
  */
 export function FloatingViewControl() {
@@ -64,21 +71,17 @@ export function FloatingViewControl() {
   const universeBackdrop = useHandwrittenStore((s) => s.universeBackdrop);
   const setUniverseBackdrop = useHandwrittenStore((s) => s.setUniverseBackdrop);
 
-  const [expanded, setExpanded] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const expanded = pinned || hovered;
   const constraintsRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const dragControls = useDragControls();
   const wasDragging = useRef(false);
 
-  // Hydrate position from localStorage on the client via useSyncExternalStore
-  // so we never touch setState inside an effect (RFC: react-hooks/set-state-in-effect).
-  // On the server the snapshot is null → component renders nothing until hydration.
-  const isClient = useSyncExternalStore(
-    noopSubscribe,
-    () => true,
-    () => false
-  );
+  const width = useSyncExternalStore(subscribeViewport, viewportWidth, serverSize);
+  const height = useSyncExternalStore(subscribeViewport, viewportHeight, serverSize);
   const [localPos, setLocalPos] = useState<Pos | null>(null);
-  const pos: Pos | null = isClient ? (localPos ?? readPersistedPos()) : null;
 
   const persistPos = (next: Pos) => {
     setLocalPos(next);
@@ -101,11 +104,21 @@ export function FloatingViewControl() {
     router.push(defaultRouteForSection(target));
   };
 
-  if (!pos) return null;
+  if (!width || !height) return null;
+  const { position: pos, panelStyle } = fitViewControl(
+    localPos ?? readPersistedPos(),
+    width,
+    height
+  );
+  const closePanel = () => {
+    setPinned(false);
+    setHovered(false);
+  };
 
   return (
     <div ref={constraintsRef} className="pointer-events-none fixed inset-0 z-40">
       <motion.div
+        initial={false}
         drag
         dragListener={false}
         dragControls={dragControls}
@@ -114,7 +127,7 @@ export function FloatingViewControl() {
         dragElastic={0.05}
         onDragStart={() => {
           wasDragging.current = true;
-          setExpanded(false);
+          closePanel();
         }}
         onDragEnd={(_, info) => {
           persistPos({ x: pos.x + info.offset.x, y: pos.y + info.offset.y });
@@ -125,21 +138,32 @@ export function FloatingViewControl() {
         }}
         animate={{ x: pos.x, y: pos.y }}
         transition={{ type: "spring", stiffness: 300, damping: 32 }}
-        onHoverStart={() => !wasDragging.current && setExpanded(true)}
-        onHoverEnd={() => setExpanded(false)}
+        onHoverStart={() => !wasDragging.current && setHovered(true)}
+        onHoverEnd={() => setHovered(false)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) closePanel();
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== "Escape" || !expanded) return;
+          event.stopPropagation();
+          closePanel();
+          triggerRef.current?.focus();
+        }}
         className="pointer-events-auto absolute top-0 left-0"
       >
         <motion.button
+          ref={triggerRef}
           type="button"
-          aria-label="View controls"
+          aria-label="视图设置"
           aria-expanded={expanded}
           onPointerDown={(e) => dragControls.start(e)}
           onClick={() => {
             if (wasDragging.current) return;
-            setExpanded((v) => !v);
+            setHovered(false);
+            setPinned((value) => !value);
           }}
           className={cn(
-            "border-fg-disabled/40 bg-bg-deep/70 text-fg-primary flex h-12 w-12 cursor-grab items-center justify-center rounded-full border backdrop-blur-md transition-colors duration-200 active:cursor-grabbing",
+            "border-fg-disabled/40 bg-bg-deep/70 text-fg-primary flex h-12 w-12 cursor-grab touch-none items-center justify-center rounded-full border backdrop-blur-md transition-colors duration-200 active:cursor-grabbing",
             "hover:border-accent-warm/70"
           )}
         >
@@ -154,7 +178,9 @@ export function FloatingViewControl() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -4, scale: 0.96 }}
               transition={{ duration: 0.18, ease: [0.22, 0.61, 0.36, 1] }}
-              className="border-fg-disabled/40 bg-bg-deep/85 absolute top-14 left-1/2 flex w-[232px] -translate-x-1/2 flex-col gap-2 rounded-2xl border p-3 backdrop-blur-xl"
+              style={panelStyle}
+              onFocusCapture={() => setPinned(true)}
+              className="border-fg-disabled/40 bg-bg-deep/85 absolute flex flex-col gap-2 overflow-y-auto overscroll-contain rounded-2xl border p-3 backdrop-blur-xl"
             >
               <SegmentGroup
                 label="section"
@@ -309,7 +335,7 @@ function SegmentGroup({
         ) : null}
       </div>
       <div
-        role="tablist"
+        role="group"
         aria-label={label}
         className="bg-bg-elevated/60 flex flex-col gap-1 rounded-lg p-1"
       >
@@ -319,10 +345,9 @@ function SegmentGroup({
           return (
             <button
               key={opt.id}
-              role="tab"
               type="button"
               disabled={disabled}
-              aria-selected={isActive}
+              aria-pressed={isActive}
               aria-disabled={disabled || undefined}
               onClick={() => !disabled && onChange(opt.id)}
               className={cn(

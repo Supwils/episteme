@@ -3,6 +3,7 @@ import React from "react";
 import { render, screen, fireEvent, cleanup, act } from "@testing-library/react";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { NavDropdown } from "../NavDropdown";
+import { SubjectHeader } from "../SubjectHeader";
 import type { NavGroup } from "../nav-data";
 
 vi.mock("next/link", () => ({
@@ -38,6 +39,27 @@ afterEach(() => {
 });
 
 describe("NavDropdown keyboard support", () => {
+  it("identifies the current arts tool in the real subject menu", () => {
+    pathname = "/arts/space-explorer";
+    const view = render(<SubjectHeader subject="arts" />);
+    const trigger = screen.getByRole("button", { name: "更多" });
+    fireEvent.click(trigger);
+
+    const current = screen.getByRole("menuitem", { name: "建筑空间探索器" });
+    expect(current.getAttribute("href")).toBe(pathname);
+    expect(current.getAttribute("aria-current")).toBe("page");
+    expect(
+      screen.getByRole("menuitem", { name: "作品细节比较器" }).getAttribute("aria-current")
+    ).toBeNull();
+
+    pathname = "/arts/architecture/building-as-structure";
+    view.rerender(<SubjectHeader subject="arts" />);
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(screen.getByRole("link", { name: "建筑与空间" }).getAttribute("aria-current")).toBe(
+      "location"
+    );
+  });
+
   it("closes an open menu when history changes the route", () => {
     const view = render(<NavDropdown group={GROUP} />);
     const trigger = screen.getByRole("button", { name: /自然与数理/ });

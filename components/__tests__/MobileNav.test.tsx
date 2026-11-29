@@ -57,6 +57,18 @@ describe("mobile navigation modal", () => {
     fireEvent.click(trigger);
     expect((screen.getByRole("dialog").firstElementChild as HTMLElement).style.transform).toBe("");
   });
+  it("keeps the drawer open when a pull reverses into scrolling or pinching", () => {
+    const { panel } = open();
+    for (const reverse of ["scroll", "pinch"]) {
+      fireEvent.touchStart(panel, { touches: [{ clientY: 100 }] });
+      fireEvent.touchMove(panel, { touches: [{ clientY: 220 }] });
+      if (reverse === "scroll") fireEvent.touchMove(panel, { touches: [{ clientY: 90 }] });
+      else fireEvent.touchStart(panel, { touches: [{ clientY: 220 }, { clientY: 160 }] });
+      expect(panel.style.transform).toBe("");
+      fireEvent.touchEnd(panel);
+      expect(screen.getByRole("dialog")).toBeTruthy();
+    }
+  });
   it("closes on a route change and releases its owned scroll lock", () => {
     const view = open();
     pathname = "/read";

@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 import React from "react";
 import { cleanup, render } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
-import { loadImageManifest } from "@/lib/image-rights";
+import * as imageRights from "@/lib/image-rights";
 import { extractFootnotes, finalizeFootnoteAnchors, footnoteReturnAnchors } from "../footnotes";
 import { splitSections } from "../sections";
 import { renderSection } from "../SectionViews";
@@ -101,7 +101,7 @@ describe("Markdown source boundaries", () => {
   it.each(["", "前文。"])(
     "keeps a registered image responsive and attributed alongside prose: %s",
     (prefix) => {
-      const [id, entry] = Object.entries(loadImageManifest()).find(
+      const [id, entry] = Object.entries(imageRights.loadImageManifest()).find(
         ([, entry]) => entry.attribution
       )!;
       const { container } = render(
@@ -120,6 +120,38 @@ describe("Markdown source boundaries", () => {
       expect(container.textContent).toContain("后文。");
     }
   );
+
+  it("links the license URL in the registered Shang vessel caption", () => {
+    const id = "arts-houmuwu-ding";
+    const entry = imageRights.loadImageManifest()[id]!;
+    const { container, getByRole } = render(
+      <MarkdownRenderer content={`![后母戊鼎](/images/${id})`} />
+    );
+    const licenseUrl = "https://creativecommons.org/licenses/by-sa/3.0";
+    expect(getByRole("link", { name: licenseUrl }).getAttribute("href")).toBe(licenseUrl);
+    expect(container.querySelector("figcaption")?.textContent).toBe(
+      `${entry.title}　${entry.attribution}`
+    );
+  });
+
+  it("leaves bare and invalid URLs in an attribution as text", () => {
+    const id = "arts-houmuwu-ding";
+    const manifest = imageRights.loadImageManifest();
+    const attribution =
+      "署名，https://example.org/bare，<https://[invalid]>，<ftp://example.org/file>";
+    const mocked = vi.spyOn(imageRights, "loadImageManifest").mockReturnValue({
+      [id]: { ...manifest[id]!, attribution },
+    });
+    try {
+      const { container, queryByRole } = render(
+        <MarkdownRenderer content={`![后母戊鼎](/images/${id})`} />
+      );
+      expect(queryByRole("link")).toBeNull();
+      expect(container.querySelector("figcaption")?.textContent).toContain(attribution);
+    } finally {
+      mocked.mockRestore();
+    }
+  });
 
   it.each([
     "````text\n```\n[^demo]: 代码中的短围栏。\n````",

@@ -1,6 +1,8 @@
-'use client';
+"use client";
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
+import type { GraphNode } from "../data/types";
+import { DOMAIN_META } from "./detail-panel/constants";
 
 export type GraphA11yAnnouncerProps = {
   nodeCount: number;
@@ -9,13 +11,6 @@ export type GraphA11yAnnouncerProps = {
   selectedType?: string | null;
   selectedDomain?: string | null;
   filteredNodeCount?: number | null;
-};
-
-const DOMAIN_LABELS: Record<string, string> = {
-  physics: '宇宙物理',
-  history: '人类历史',
-  philosophy: '哲学思想',
-  'life-science': '生命科学',
 };
 
 export function GraphA11yAnnouncer({
@@ -38,7 +33,8 @@ export function GraphA11yAnnouncer({
 
   useEffect(() => {
     if (selectedLabel && selectedType && selectedDomain) {
-      const domainLabel = DOMAIN_LABELS[selectedDomain] ?? selectedDomain;
+      const domainLabel =
+        DOMAIN_META[selectedDomain as GraphNode["domain"]]?.label ?? selectedDomain;
       announce(`已选择：${selectedLabel}，类型：${selectedType}，属于：${domainLabel}`);
     }
   }, [selectedLabel, selectedType, selectedDomain]);
@@ -51,7 +47,7 @@ export function GraphA11yAnnouncer({
 
   function announce(message: string) {
     if (!regionRef.current) return;
-    regionRef.current.textContent = '';
+    regionRef.current.textContent = "";
     requestAnimationFrame(() => {
       if (regionRef.current) {
         regionRef.current.textContent = message;
@@ -60,12 +56,6 @@ export function GraphA11yAnnouncer({
   }
 
   return (
-    <div
-      ref={regionRef}
-      role="status"
-      aria-live="polite"
-      aria-atomic="true"
-      className="sr-only"
-    />
+    <div ref={regionRef} role="status" aria-live="polite" aria-atomic="true" className="sr-only" />
   );
 }

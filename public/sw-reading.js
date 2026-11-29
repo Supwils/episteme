@@ -4,12 +4,25 @@ const READING_HTML_LIMIT = 1024 * 1024;
 const READING_ASSET_LIMIT = 8 * 1024 * 1024;
 const READING_TIMEOUT = 20_000;
 
+function cancelReadingCompanions(url) {
+  for (const { path, controller } of readingJobs.values()) {
+    if (url === self.location.origin + path) controller.abort();
+  }
+}
+
 function readingPath(value) {
-  return typeof value === "string" &&
-    /^\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+$/.test(value) &&
-    !value.startsWith("/api/")
-    ? value
-    : undefined;
+  if (typeof value !== "string" || value.startsWith("/api/")) return;
+  const slug = /^\/[a-z0-9-]+\/[a-z0-9-]+\/([^/]+)$/.exec(value)?.[1];
+  if (!slug) return;
+  try {
+    const decoded = decodeURIComponent(slug);
+    // Keep one cache key for the article. Separators and encoded aliases are invalid here.
+    if (/^[A-Za-z0-9\p{Script=Han}·—-]+$/u.test(decoded) && encodeURIComponent(decoded) === slug) {
+      return value;
+    }
+  } catch {
+    // Malformed UTF-8 is not a canonical slug.
+  }
 }
 
 async function boundedBody(response, budget) {
@@ -48,8 +61,12 @@ function readingAssets(html) {
   const assets = new Set();
   for (const [tag] of html.matchAll(/<(?:script|link)\b[^>]*>/gi)) {
     if (!/^<script\b/i.test(tag) && !/\brel=["']stylesheet["']/i.test(tag)) continue;
-    const path = tag.match(/\b(?:src|href)=["'](\/_next\/static\/[^"'?#]+\.(?:js|css))["']/i)?.[1];
-    if (path && new URL(path, self.location.origin).pathname === path) assets.add(path);
+    const path = tag.match(
+      /\b(?:src|href)=["'](\/_next\/static\/[^"'?#]+\.(?:js|css)(?:\?dpl=[A-Za-z0-9_-]+)?)["']/i
+    )?.[1];
+    if (!path) continue;
+    const url = new URL(path, self.location.origin);
+    if (url.origin === self.location.origin && url.pathname + url.search === path) assets.add(path);
   }
   if (assets.size > 48) throw new Error("Offline bootstrap exceeds budget");
   return [...assets];
@@ -70,11 +87,7 @@ async function retainReadingAsset(path, signal, budget) {
   const request = readingRequest(path, signal);
   if (await readCached(request, STATIC_CACHE)) return;
   const response = await fetch(request);
-  const type = response.headers.get("content-type") || "";
-  const expected = path.endsWith(".css")
-    ? /^text\/css(?:;|$)/i
-    : /^(?:text|application)\/javascript(?:;|$)/i;
-  if (!permitsResponse(request, response) || response.redirected || !expected.test(type)) {
+  if (!permitsResponse(request, response) || response.redirected) {
     await response.body?.cancel();
     throw new Error("Offline asset is not public");
   }
@@ -124,7 +137,7 @@ function retainReading(event) {
   const path = readingPath(event.data?.path);
   if (event.data?.type !== "episteme:retain-article" || !path) return;
   const previous = readingJobs.get(client.id);
-  if (previous?.path === path) return previous.work;
+  if (previous?.path === path && !previous.controller.signal.aborted) return previous.work;
   previous?.controller.abort();
   if (!previous && readingJobs.size >= 2) return;
   const controller = new AbortController();

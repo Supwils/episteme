@@ -26,10 +26,6 @@ const ProbabilityVisualizer = dynamic(
 const NumberLineConcepts = dynamic(
   () => import("@/subjects/mathematics/components/visualizations/NumberLineConcepts")
 );
-const CONCEPT_LABS: Record<string, () => React.ReactNode> = {
-  probability: () => <ProbabilityVisualizer />,
-  "number-line": () => <NumberLineConcepts />,
-};
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -126,10 +122,19 @@ export default async function MathConceptDetailPage({
         </div>
       )}
 
-      {CONCEPT_LABS[slug] && <div className="mb-12">{CONCEPT_LABS[slug]()}</div>}
+      {slug === "number-line" && (
+        <div className="mb-12">
+          <NumberLineConcepts />
+        </div>
+      )}
 
       {concept.content ? (
-        <MarkdownRenderer content={concept.content} accentColor={fieldColor} domain="mathematics" />
+        <MarkdownRenderer
+          content={concept.content}
+          accentColor={fieldColor}
+          domain="mathematics"
+          afterOpeningSection={slug === "probability" ? <ProbabilityVisualizer /> : undefined}
+        />
       ) : (
         <div className="border-border-faint bg-bg-panel border p-8 text-center">
           <p className="text-fg-muted text-sm">详细内容正在编写中。</p>

@@ -14,6 +14,7 @@ export function FootnoteCitation({
     <a
       id={reference.anchor}
       href={footnoteFragment(reference.target)}
+      aria-label={`查看脚注 ${label}`}
       className="text-accent-gold align-super font-mono text-xs"
       title={title}
     >

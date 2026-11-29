@@ -1,40 +1,78 @@
 import Link from "next/link";
+import { SearchQueryInput } from "@/components/search/SearchQueryInput";
 
 export type LandingSection = {
   href: string;
   label: string;
   description: string;
-  /** Article count; omitted for tools and other non-article entries. */
   count?: number;
-  /** Replaces the count, e.g. 「互动工具」. */
+  /** The kind of interactive view, e.g. 「时间线」 or 「地图」. */
   tag?: string;
 };
 
-/**
- * 板块索引：不配 emoji、不配彩虹色。每格顶上一道簇颜料细线，名称、篇数、一句话。
- */
-export function SectionIndex({ sections }: { sections: LandingSection[] }) {
+function SectionLinks({ sections }: { sections: LandingSection[] }) {
+  return (
+    <ul className="section-index">
+      {sections.map((section) => (
+        <li key={section.href}>
+          <Link href={section.href} className="section-index__card">
+            <span className="section-index__head">
+              <span className="section-index__label">{section.label}</span>
+              <span className="section-index__count">
+                {section.tag ?? (section.count !== undefined ? `${section.count} 篇` : "")}
+              </span>
+            </span>
+            <span className="section-index__line">{section.description}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function SectionIndex({
+  sections,
+  domain,
+  domainLabel,
+}: {
+  sections: LandingSection[];
+  domain: string;
+  domainLabel: string;
+}) {
   if (sections.length === 0) return null;
+  const articles = sections.filter((section) => !section.tag);
+  const explorations = sections.filter((section) => section.tag);
+  const searchLabel = `搜索${domainLabel}文章`;
   return (
     <section className="landing-block" aria-labelledby="landing-sections">
-      <h2 id="landing-sections" className="landing-block__title">
-        板块
-      </h2>
-      <ul className="section-index">
-        {sections.map((section) => (
-          <li key={section.href}>
-            <Link href={section.href} className="section-index__card">
-              <span className="section-index__head">
-                <span className="section-index__label">{section.label}</span>
-                <span className="section-index__count">
-                  {section.tag ?? (section.count ? `${section.count} 篇` : "")}
-                </span>
-              </span>
-              <span className="section-index__line">{section.description}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className="section-index__bar">
+        <h2 id="landing-sections" className="landing-block__title">
+          板块目录
+        </h2>
+        <form
+          action="/search"
+          role="search"
+          aria-label={searchLabel}
+          className="section-index__search"
+        >
+          <input type="hidden" name="domain" value={domain} />
+          <SearchQueryInput
+            type="search"
+            name="q"
+            aria-label={searchLabel}
+            placeholder={searchLabel}
+            required
+          />
+          <button type="submit">搜索</button>
+        </form>
+      </div>
+      {articles.length > 0 && <SectionLinks sections={articles} />}
+      {explorations.length > 0 && (
+        <>
+          <h3 className="section-index__subtitle">互动探索</h3>
+          <SectionLinks sections={explorations} />
+        </>
+      )}
     </section>
   );
 }

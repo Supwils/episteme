@@ -12,7 +12,7 @@ import {
 import { LEARNING_PLAN_DURATIONS, type LearningPlanMinutes } from "@/lib/knowledge-learning-plan";
 import {
   resetLearningPlanProgress,
-  toggleLearningPlanStep,
+  setLearningPlanStepCompleted,
   useLearningPlanProgress,
 } from "@/lib/learning-plan-progress";
 
@@ -100,7 +100,13 @@ export function KnowledgeConfluencePlan({
                       <input
                         type="checkbox"
                         checked={checked}
-                        onChange={() => toggleLearningPlanStep(plan.id, step.nodeId)}
+                        onChange={(event) =>
+                          setLearningPlanStepCompleted(
+                            plan.id,
+                            step.nodeId,
+                            event.currentTarget.checked
+                          )
+                        }
                         aria-label={`标记“${step.label}”为已完成`}
                         className="accent-accent-gold mt-0.5 h-3.5 w-3.5"
                       />
@@ -137,7 +143,13 @@ export function KnowledgeConfluencePlan({
         <input
           type="checkbox"
           checked={completed.has(plan.synthesis.nodeId)}
-          onChange={() => toggleLearningPlanStep(plan.id, plan.synthesis.nodeId)}
+          onChange={(event) =>
+            setLearningPlanStepCompleted(
+              plan.id,
+              plan.synthesis.nodeId,
+              event.currentTarget.checked
+            )
+          }
           aria-label={`标记“${plan.synthesis.label}”为已完成`}
           className="accent-accent-gold mt-0.5 h-3.5 w-3.5"
         />

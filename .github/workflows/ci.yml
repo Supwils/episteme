@@ -13,9 +13,11 @@ on:
 permissions:
   contents: read
 
-# Cancel superseded runs on the same ref to save CI minutes.
+# Cancel superseded runs on the same ref. Keep production retries in their own group.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: >-
+    ${{ github.ref == 'refs/heads/main' && fromJSON(github.run_attempt) > 1 &&
+    format('ci-main-retry-{0}', github.run_id) || format('ci-{0}', github.ref) }}
   cancel-in-progress: true
 
 jobs:
@@ -39,7 +41,8 @@ jobs:
       - name: Generated indexes are current
         run: |
           pnpm gen-all
-          if [ -n "$(git status --porcelain)" ]; then
+          generated_status="$(git status --porcelain)"
+          if [ -n "$generated_status" ]; then
             git status --short
             git diff --exit-code
             exit 1
@@ -78,6 +81,7 @@ jobs:
 
       - name: Upload Lighthouse diagnostics
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: lighthouse-diagnostics
@@ -87,6 +91,7 @@ jobs:
 
       - name: Upload Playwright smoke report
         if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: playwright-smoke-report
@@ -120,6 +125,9 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
 
+      - name: Check that the release commit is still current
+        run: node scripts/check-production-ref.mjs
+
       - name: Install Vercel CLI
         run: npm i -g "vercel@$VERCEL_CLI_VERSION"
 
@@ -137,12 +145,22 @@ jobs:
       - name: Verify the production rebuild and its packaged output
         env:
           LH_ARTIFACT_DIR: ${{ runner.temp }}/deploy-lighthouse
+          EPISTEME_EXPECTED_PRODUCTION_ORIGIN: ${{ vars.EPISTEME_PRODUCTION_CANONICAL_ORIGIN || 'default' }}
         run: |
           bash scripts/verify-production-build.sh
           node scripts/performance/vercel-output-audit.mjs
 
+      - name: Deploy prebuilt output (archive bypasses 15000-file limit + symlink validation)
+        shell: bash
+        run: |
+          node scripts/check-production-ref.mjs
+          vercel deploy --prebuilt --prod --archive=tgz --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
       - name: Upload production rebuild diagnostics
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: deploy-build-diagnostics
@@ -152,8 +170,3 @@ jobs:
             test-results/
           if-no-files-found: ignore
           retention-days: 7
-
-      - name: Deploy prebuilt output (archive bypasses 15000-file limit + symlink validation)
-        run: vercel deploy --prebuilt --prod --archive=tgz --token="$VERCEL_TOKEN"
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

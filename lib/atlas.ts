@@ -1,8 +1,8 @@
 /**
  * 图册面板（T-DESIGN-03b）的数据：六簇 × 领域，每行一方学科印、名称、篇数与一句话。
- * 篇数取 generated/site-stats.json（全站唯一计数源），领域与簇取 DOMAINS。
+ * 篇数取 generated/site-stats.json（全站唯一计数源），领域与簇取领域身份表。
  */
-import { DOMAINS } from "@/lib/data";
+import { DOMAIN_IDENTITIES } from "@/lib/domain-identity";
 import { getClustersWithDomains, type DomainClusterId } from "@/lib/domain-clusters";
 import type { SealDomain } from "@/lib/design/seals";
 import { getDomainStats } from "@/lib/site-stats";
@@ -47,7 +47,7 @@ export type AtlasCluster = {
   domains: AtlasDomain[];
 };
 
-export const ATLAS: AtlasCluster[] = getClustersWithDomains(DOMAINS).map((cluster) => ({
+export const ATLAS: AtlasCluster[] = getClustersWithDomains(DOMAIN_IDENTITIES).map((cluster) => ({
   id: cluster.id,
   label: cluster.label,
   domains: cluster.domains.map((domain) => ({

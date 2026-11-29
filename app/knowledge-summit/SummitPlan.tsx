@@ -21,7 +21,7 @@ export function SummitPlan({ beacons }: { beacons: readonly Beacon[] }) {
     <svg
       className="summit-plan__svg"
       viewBox="-124 -124 248 248"
-      role="img"
+      role="group"
       aria-label="格致山平面图"
     >
       <title>格致山平面图</title>
@@ -40,12 +40,16 @@ export function SummitPlan({ beacons }: { beacons: readonly Beacon[] }) {
         const seal = DOMAIN_SEALS[wedge.domain as keyof typeof DOMAIN_SEALS];
         const pos = polarToXY(wedge.centerDeg, 1.16);
         return (
-          <a key={wedge.domain} href={`/knowledge-summit/${wedge.domain}`}>
+          <a
+            key={wedge.domain}
+            href={`/knowledge-summit/${wedge.domain}`}
+            aria-label={seal?.name ?? wedge.domain}
+          >
             <text
               className="summit-plan__seal"
               x={pos.x * SCALE}
               y={pos.y * SCALE}
-              fill={pigmentVar(wedge.cluster)}
+              fill={pigmentVar(wedge.cluster, "ink")}
             >
               {seal?.char ?? ""}
             </text>
@@ -53,7 +57,7 @@ export function SummitPlan({ beacons }: { beacons: readonly Beacon[] }) {
         );
       })}
       {beacons.map((beacon) => (
-        <a key={beacon.id} href={`/knowledge-confluence/${beacon.id}`}>
+        <a key={beacon.id} href={`/knowledge-confluence/${beacon.id}`} aria-label={beacon.title}>
           <circle
             className="summit-plan__beacon"
             cx={beacon.x * SCALE}

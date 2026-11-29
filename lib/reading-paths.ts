@@ -11,7 +11,9 @@
  */
 
 import { READING_PATHS } from "./reading-paths-data";
+import { normalizeArticleHref } from "./article-path";
 export { READING_PATHS };
+export { normalizeArticleHref };
 
 export interface ReadingStep {
   /** Display title for the chapter (the article's own title). */
@@ -43,13 +45,6 @@ export type ReadingPathChapter = {
 
 export function getReadingPath(slug: string): ReadingPath | undefined {
   return READING_PATHS.find((p) => p.slug === slug);
-}
-
-/** Strip query and a trailing slash so invite lookup matches catalog hrefs. */
-export function normalizeArticleHref(href: string): string {
-  const withoutQuery = href.split("?")[0] ?? href;
-  if (withoutQuery.length > 1) return withoutQuery.replace(/\/+$/, "");
-  return withoutQuery || "/";
 }
 
 /** Total chapters across all paths — used for the index header. */

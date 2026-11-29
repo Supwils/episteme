@@ -1,88 +1,291 @@
-/*
- * 每日知识卡（/daily 的洗牌区用）。首页在 E4 改为「今天」一段后，
- * 这张卡只剩 /daily 一处用，样式随组件放在这里。
- */
-@reference "../app/globals.css";
-
-.home-daily {
-  @apply mx-auto w-full max-w-3xl overflow-hidden rounded-2xl backdrop-blur-xl;
+.daily-edition {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 3rem) 5rem;
+  color: var(--color-fg-primary);
+  overflow-wrap: anywhere;
 }
-
-.home-daily__body {
-  @apply p-6 sm:p-8;
+.edition-masthead,
+.edition-toolbar,
+.edition-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
 }
-
-.home-daily__heading {
-  @apply font-display text-fg-primary mb-1 text-xl font-semibold;
+.edition-masthead {
+  padding-bottom: 1rem;
+  border-bottom: 3px double var(--brass);
 }
-
-.home-daily__date {
-  @apply text-fg-muted text-[0.85rem];
+.edition-masthead h1 {
+  margin: 0;
+  font: 600 clamp(2.3rem, 5vw, 4.15rem)/1.15 var(--font-display);
+  letter-spacing: -0.045em;
 }
-
-.home-daily__list {
-  @apply flex flex-col gap-3;
+.edition-masthead time,
+.edition-kicker,
+.edition-toolbar,
+.edition-section-head > span,
+.edition-entry__identity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-fg-secondary);
+  font-size: 0.8125rem;
 }
-
-.home-daily__link {
-  @apply bg-bg-near border-border-faint hover:bg-bg-elevated block rounded-xl border p-4 no-underline transition-colors duration-300;
+.home-daily__date,
+.edition-history__year {
+  font-variant-numeric: tabular-nums;
 }
-
-.home-daily__row {
-  @apply flex items-start gap-3;
+.edition-toolbar {
+  align-items: center;
+  padding-block: 0.55rem;
 }
-
-.home-daily__icon {
-  @apply mt-0.5 shrink-0 text-xl;
+.edition-toolbar > span {
+  color: var(--brass-ink);
+  font-weight: 600;
 }
-
-.home-daily__copy {
-  @apply min-w-0 flex-1;
+.edition-toolbar > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
-
-.home-daily__meta {
-  @apply mb-1.5 flex flex-wrap items-center gap-2;
+.edition-toolbar button,
+.edition-filters button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 0.25rem;
+  color: var(--color-fg-secondary);
+  cursor: pointer;
 }
-
-.home-daily__badge {
-  @apply rounded-full px-2 py-0.5 text-[0.75rem] font-semibold;
+.edition-toolbar button span {
+  font-size: 1.1rem;
 }
-
-.home-daily__year {
-  @apply text-fg-muted text-[0.75rem];
+.edition-toolbar button:enabled:hover,
+.edition-filters button:hover {
+  color: var(--color-fg-primary);
+  border-color: var(--brass);
 }
-
-.home-daily__title {
-  @apply text-fg-primary mb-1 text-[1rem] leading-snug font-semibold transition-colors;
+.edition-toolbar button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: default;
 }
-
-.home-daily__link:hover .home-daily__title,
-.home-daily__link:focus-visible .home-daily__title {
-  color: var(--color-accent-gold);
+.edition-feedback {
+  padding-block: 0.5rem;
+  color: var(--color-fg-secondary);
 }
-
-.home-daily__description {
-  @apply text-fg-secondary m-0 line-clamp-2 text-[0.9rem] leading-relaxed;
+.edition-feature {
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border-subtle);
+  border-top: 3px solid var(--edition-pigment);
 }
-
-.home-daily__arrow {
-  @apply text-fg-muted mt-1 shrink-0 transition-transform duration-200;
+.edition-feature__link {
+  display: grid;
+  color: inherit;
 }
-
-.home-daily__link:hover .home-daily__arrow,
-.home-daily__link:focus-visible .home-daily__arrow {
-  color: var(--color-accent-gold);
-  transform: translateX(0.125rem);
+.edition-feature__copy {
+  padding: clamp(1.2rem, 4vw, 3rem);
+  align-self: center;
+  min-width: 0;
 }
-
-.home-daily__fact {
-  @apply mt-5 flex items-start gap-2 pt-4;
+.edition-feature h2 {
+  font: 600 clamp(1.6rem, 3.3vw, 2.75rem)/1.32 var(--font-display);
+  margin: 0.875rem 0;
+  text-wrap: balance;
 }
-
-.home-daily__fact-label {
-  @apply text-accent-gold font-semibold;
+.edition-feature__summary,
+.edition-notes p,
+.edition-coincidence p {
+  color: var(--color-fg-secondary);
+  line-height: 1.8;
 }
-
-.home-daily__fact-text {
-  @apply text-fg-muted m-0 text-[0.85rem] leading-relaxed;
+.edition-feature__art {
+  display: grid;
+  place-items: center;
+  background: var(--color-bg-deep, var(--color-bg-base));
+  color: var(--color-fg-secondary);
+  border-top: 1px solid var(--color-border-subtle);
+}
+.edition-feature__art svg {
+  display: block;
+  width: 100%;
+  height: clamp(6rem, 25vw, 13rem);
+}
+.edition-text-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--brass-ink);
+  text-underline-offset: 0.22em;
+  font-weight: 600;
+}
+.edition-feature__link:hover .edition-text-link,
+a.edition-text-link:hover {
+  text-decoration: underline;
+}
+.edition-notes {
+  display: grid;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+.edition-question__link {
+  display: inline-block;
+  align-content: center;
+  min-block-size: 2.75rem;
+  margin-top: 0.25rem;
+  padding-block: 0.5rem;
+  color: var(--brass-ink);
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.edition-question,
+.edition-fact {
+  padding-block: 1rem;
+}
+.edition-question p,
+.edition-fact p {
+  margin: 0.45rem 0 0;
+}
+.edition-question p {
+  font-family: var(--font-display);
+  color: var(--color-fg-primary);
+  font-size: 1.125rem;
+}
+.edition-fact {
+  border-top: 1px solid var(--color-border-faint);
+}
+.edition-contents {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+}
+.edition-contents a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--brass-ink);
+  text-underline-offset: 0.2em;
+}
+.edition-contents a:hover {
+  text-decoration: underline;
+}
+.edition-index,
+#daily-history,
+.edition-coincidence {
+  scroll-margin-block-start: 5rem;
+  margin-block-start: clamp(2rem, 5vw, 4rem);
+}
+.edition-section-head {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border-strong);
+}
+.edition-section-head h2,
+.edition-coincidence h2 {
+  font: 600 clamp(1.4rem, 2.6vw, 2.1rem)/1.4 var(--font-display);
+}
+.edition-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.9rem 0;
+}
+.edition-filters button {
+  font-size: 0.875rem;
+}
+.edition-filters button[aria-pressed="true"] {
+  background: var(--color-bg-panel);
+  color: var(--brass-ink);
+  border-color: var(--brass);
+  box-shadow: inset 0 -2px var(--brass);
+}
+.edition-entries {
+  display: grid;
+  gap: 0 2rem;
+}
+.edition-entries li {
+  min-width: 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+.edition-entries a {
+  display: block;
+  height: 100%;
+  padding-block: 1rem;
+}
+.edition-entries h3,
+.edition-history h3 {
+  margin-block: 0.45rem 0.25rem;
+  font: 600 1.12rem/1.5 var(--font-display);
+}
+.edition-entries a:hover h3,
+.edition-history a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.edition-entries p,
+.edition-history p {
+  color: var(--color-fg-secondary);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+.edition-coincidence {
+  border-left: 3px solid var(--brass);
+  background: var(--color-bg-panel);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+.edition-coincidence h2 {
+  margin: 0.6rem 0;
+}
+.edition-coincidence p {
+  max-width: 46rem;
+}
+.edition-history li {
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+.edition-history a {
+  display: grid;
+  grid-template-columns: minmax(5.2rem, auto) 1fr;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+.edition-history__year {
+  color: var(--brass-ink);
+  font-size: 0.94rem;
+}
+.daily-edition :is(a, button):focus-visible {
+  outline: 2px solid var(--brass-ink);
+  outline-offset: 2px;
+}
+@media (min-width: 40rem) {
+  .edition-feature__link {
+    grid-template-columns: 3fr 2fr;
+  }
+  .edition-feature__art {
+    border-top: 0;
+    border-left: 1px solid var(--color-border-subtle);
+  }
+  .edition-feature__art svg {
+    height: auto;
+  }
+  .edition-notes {
+    grid-template-columns: 1fr 1fr;
+    padding-block: 1.25rem;
+  }
+  .edition-question {
+    padding: 0 2rem 0 0;
+  }
+  .edition-fact {
+    border-top: 0;
+    border-left: 1px solid var(--color-border-subtle);
+    padding: 0 0 0 2rem;
+  }
+  .edition-entries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

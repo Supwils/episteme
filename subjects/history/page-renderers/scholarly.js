@@ -18,7 +18,7 @@ export function renderScholarly() {
   const header = el('div', { class: 'scholarly-header' });
   header.innerHTML = `
     <h1 class="section-title">深度<em>讲稿</em></h1>
-    <p class="section-sub">81篇顶级教授讲课式的历史解读——有现场感、有结构、有争议意识、有跨区域连接。每篇包含5个讲稿页面、4条事实卡和核心引言。</p>
+    <p class="section-sub">历史讲稿按主题分节，附事实卡、引言和参考资料。</p>
   `;
   page.appendChild(header);
 

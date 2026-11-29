@@ -15,6 +15,9 @@ import { getAllExtinctions } from "@/subjects/life-science/lib/extinctions";
 import { getAllTimelineEvents } from "@/subjects/life-science/lib/timeline-events";
 import { getAllDomains as getLifeTreeDomains } from "@/subjects/life-science/lib/tree-data";
 import { KNOWLEDGE_DOMAINS } from "@/lib/new-domains";
+import { getAllArticles as getHistoryKnowledgeArticles } from "@/lib/knowledge-base";
+import { READING_PATHS } from "@/lib/reading-paths";
+import { summitRouteDomains } from "@/lib/summit-catalog";
 import { ERAS } from "@/content/human-history/data/eras.js";
 import { CURATED_KNOWLEDGE_CONFLUENCES } from "@/subjects/knowledge-graph/data/curated-confluences";
 import { EVENT_CATALOG } from "@/content/human-history/data/generated/event-catalog.js";
@@ -72,7 +75,8 @@ function staticRoutes(): string[] {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       if (entry.isDirectory()) {
         const name = entry.name;
-        if (name === "api" || name.startsWith("_")) continue;
+        if (name === "api" || name.startsWith("_") || (segs.length === 1 && name === "practice"))
+          continue;
         // Route groups `(group)` don't contribute a URL segment.
         const next = name.startsWith("(") && name.endsWith(")") ? segs : [...segs, name];
         walk(join(dir, name), next);
@@ -190,16 +194,17 @@ export function buildValidRoutes(): Set<string> {
 
   // Frontier + KB for every domain (KB slug = relative path with "/" → "--").
   for (const domain of DOMAINS) {
-    add(`/${domain}/practice`, dirSlugs(`${domain}/practice`));
     for (const slug of walkRel(join(CONTENT, domain, "frontier"))) {
       valid.add(`/${domain}/frontier/${slug.replace(/\//g, "--")}`);
     }
-    for (const slug of walkRel(join(CONTENT, domain, "knowledge-base"))) {
-      valid.add(`/${domain}/knowledge-base/${slug.replace(/\//g, "--")}`);
+    if (domain !== "human-history") {
+      for (const slug of walkRel(join(CONTENT, domain, "knowledge-base"))) {
+        valid.add(`/${domain}/knowledge-base/${slug.replace(/\//g, "--")}`);
+      }
     }
   }
 
-  // Tier walkers (both media) + human-history knowledge articles + per-domain homes.
+  // Cosmology tiers share one dynamic route. Physics tiers are discovered from app/.
   const tiers = [
     "observable",
     "cosmic-web",
@@ -211,26 +216,20 @@ export function buildValidRoutes(): Set<string> {
     "earth",
   ];
   for (const t of tiers) {
-    valid.add(`/universe-physics/universe/${t}`);
     valid.add(`/cosmology/universe/${t}`);
   }
-  for (const t of [
-    "classical-mechanics",
-    "quantum-mechanics",
-    "relativity",
-    "thermodynamics",
-    "electromagnetism",
-    "particle-physics",
-    "frontier",
-  ]) {
-    valid.add(`/universe-physics/physics/${t}`);
-  }
-  // human-history knowledge-base articles render under /human-history/knowledge/<slug>.
-  for (const slug of walkRel(join(CONTENT, "human-history", "knowledge-base"))) {
-    valid.add(`/human-history/knowledge/${slug.replace(/\//g, "--")}`);
-  }
+  // The history catalog serves only its public articles under /human-history/knowledge.
+  add(
+    "/human-history/knowledge",
+    getHistoryKnowledgeArticles().map(({ slug }) => slug)
+  );
   for (const d of DOMAINS) valid.add(`/${d}`);
 
+  add(
+    "/read",
+    READING_PATHS.map(({ slug }) => slug)
+  );
+  add("/knowledge-summit", summitRouteDomains());
   add(
     "/knowledge-confluence",
     CURATED_KNOWLEDGE_CONFLUENCES.map((confluence) => confluence.id)
@@ -241,10 +240,9 @@ export function buildValidRoutes(): Set<string> {
 
 /** Normalize a URL for membership testing: strip origin, query, hash, trailing slash. */
 export function normalizeRoute(url: string): string {
-  let u = url
-    .replace(/^https?:\/\/[^/]+/, "")
-    .split("#")[0]!
-    .split("?")[0]!;
+  const withoutOrigin = url.replace(/^https?:\/\/[^/?#]+/, "");
+  let u = withoutOrigin.split(/[?#]/)[0]!;
+  if (!u && withoutOrigin !== url) return "/";
   if (u.length > 1 && u.endsWith("/")) u = u.slice(0, -1);
   // Event/figure catalogs are registered with encodeURIComponent; search and
   // daily catalogs often store the raw CJK slug. Knowledge-base slugs stay UTF-8.
@@ -257,8 +255,12 @@ export function normalizeRoute(url: string): string {
       } catch {
         parts[parts.length - 1] = encodeURIComponent(last);
       }
-      u = parts.join("/");
+      return parts.join("/");
     }
   }
-  return u;
+  try {
+    return decodeURI(u);
+  } catch {
+    return u;
+  }
 }

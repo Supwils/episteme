@@ -29,7 +29,7 @@ test.describe("without JavaScript", () => {
   });
 });
 
-test("falls back to the directory when the 3D card and layout revisions differ", async ({
+test("keeps the 3D map and directory available when the detail cards are stale", async ({
   page,
 }) => {
   await page.route("**/summit-cards.json", async (route) => {
@@ -40,6 +40,30 @@ test("falls back to the directory when the 3D card and layout revisions differ",
   if (await page.evaluate(() => matchMedia("(max-width: 767px)").matches)) {
     await page.getByRole("button", { name: "看立体" }).click();
   }
-  await expect(page.getByText("立体图没有载入。平面图和目录仍然可用。")).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "节点说明暂不可用" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "看平面" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "按学科查阅" })).toBeVisible();
+});
+
+test("renders the 3D summit again after switching to the plan", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/knowledge-summit");
+  if (await page.evaluate(() => matchMedia("(max-width: 767px)").matches)) {
+    await page.getByRole("button", { name: "看立体" }).click();
+  }
+
+  const canvas = page.locator("canvas.summit-canvas");
+  await expect(canvas).toHaveAttribute("data-frame-ms", /\d/);
+  const firstCanvas = await canvas.elementHandle();
+  await page.getByRole("button", { name: "看平面" }).click();
+  await expect(canvas).toBeHidden();
+  expect(await firstCanvas?.evaluate((element) => element.isConnected)).toBe(false);
+
+  await page.getByRole("button", { name: "看立体" }).click();
+  await expect(canvas).toHaveAttribute("data-frame-ms", /\d/);
+  expect(
+    await canvas.evaluate(
+      (element: HTMLCanvasElement) => element.getContext("webgl2")?.isContextLost() === false
+    )
+  ).toBe(true);
 });

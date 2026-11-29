@@ -21,6 +21,7 @@ function castKnowledgeBase(data: unknown, s: string, c: string): KnowledgeBaseAr
     category: (d.category as string) ?? "",
     tags: Array.isArray(d.tags) ? (d.tags as string[]) : [],
     related: Array.isArray(d.related) ? (d.related as string[]) : [],
+    status: d.status === "published" || d.status === "stub" ? d.status : "draft",
     updated: toDateStr(d.updated),
     slug: s,
     content: c,

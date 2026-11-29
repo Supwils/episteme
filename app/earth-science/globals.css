@@ -7,3 +7,8 @@
 .domain-root.light {
   --color-accent-gold: #256043;
 }
+
+.geologic-time-scale__segment:focus-visible {
+  outline-color: var(--color-fg-inverse);
+  outline-offset: -2px;
+}
