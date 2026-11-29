@@ -28,6 +28,8 @@ import { GraphDescriptionsContext } from "../lib/graph-descriptions-context";
 export type EdgeLabelLookup = { get(key: string): string | undefined };
 
 const EMPTY_EMPHASIZED_IDS: ReadonlySet<string> = new Set();
+// Deferred descriptions must not invalidate canvas highlights when search is idle.
+const EMPTY_SEARCH_RESULTS: Readonly<ReturnType<typeof searchNodes>> = [];
 
 export function useIsMobile() {
   const [isMobile, setIsMobile] = useState(() =>
@@ -113,7 +115,7 @@ export function useGraphState(
   // One search pass (top 30) feeds both the grouped result list (top 12) and
   // the highlight id set — previously the same 960-node scan ran twice.
   const searchRaw = useMemo(() => {
-    if (!searchQuery.trim()) return [];
+    if (!searchQuery.trim()) return EMPTY_SEARCH_RESULTS;
     return searchNodes(searchQuery, nodes, { maxResults: 30, descriptions });
   }, [nodes, searchQuery, descriptions]);
 
