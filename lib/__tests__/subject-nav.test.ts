@@ -18,8 +18,10 @@ describe("subject navigation", () => {
     (domain) => {
       const config = getSubjectNav(domain)!;
       const hrefs = [...config.items, ...(config.more ?? [])].map((item) => item.href);
+      const archivedPractice = `/${domain}/practice`;
       expect(config.home).toBe(`/${domain}`);
       expect(new Set(hrefs).size).toBe(hrefs.length);
+      expect(hrefs).not.toContain(archivedPractice);
       for (const href of [config.home, ...hrefs]) {
         expect(fs.existsSync(path.join(process.cwd(), "app", href, "page.tsx")), href).toBe(true);
       }
@@ -34,7 +36,7 @@ describe("subject navigation", () => {
             fs.existsSync(path.join(root, entry.name, "[slug]/page.tsx"))
         )
         .map((entry) => `/${domain}/${entry.name}`)
-        .filter((href) => !REDIRECTING_COLLECTIONS.has(href));
+        .filter((href) => href !== archivedPractice && !REDIRECTING_COLLECTIONS.has(href));
       expect(hrefs).toEqual(expect.arrayContaining(collections));
     }
   );

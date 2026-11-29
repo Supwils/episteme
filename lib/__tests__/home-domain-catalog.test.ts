@@ -160,35 +160,6 @@ describe("homepage domain catalog", () => {
   });
 });
 
-describe("static sitemap exploration routes", () => {
-  it("includes the molecule gallery next to other discovery walls", () => {
-    const source = readFileSync("app/sitemap.ts", "utf-8");
-    expect(source).toContain('path: "/curiosities"');
-    expect(source).toContain('path: "/molecules"');
-    expect(source).toContain('path: "/search"');
-    // /random answers with a different 307 on every request, so it stays out.
-    expect(source).not.toContain('path: "/random"');
-    expect(source).toContain('path: "/philosophy/tree"');
-    expect(source).toContain('path: "/life-science/food-web"');
-    expect(source).toContain('path: "/cosmology/stellar-evolution"');
-    expect(source).toContain('path: "/mathematics/distributions"');
-    expect(source).toContain("lifeScienceKB.getSlugs()");
-    expect(source).toContain("lifeSpeciesEntries");
-    expect(source).toContain("/life-science/species/");
-    expect(source).toContain(
-      "`${SITE_URL}/mathematics/knowledge-base/${encodeURIComponent(slug)}`"
-    );
-    expect(source).toContain(
-      "`${SITE_URL}/human-history/knowledge/${encodeURIComponent(article.slug)}`"
-    );
-    expect(source).toContain('path: "/economics/knowledge-base"');
-    expect(source).toContain('path: "/medicine/simulator"');
-    expect(source).toContain('path: "/human-history/civilizations"');
-    expect(source).toContain("lifeTreeDomainEntries");
-    expect(source).toContain("econKnowledgeBaseEntries");
-  });
-});
-
 describe("cosmology home uses theme tokens for chrome", () => {
   it("does not hardcode a white hover that vanishes in the light theme", () => {
     const source = readFileSync("app/cosmology/page.tsx", "utf-8");

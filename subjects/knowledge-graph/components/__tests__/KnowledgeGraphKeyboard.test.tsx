@@ -60,9 +60,18 @@ afterEach(() => {
 describe("knowledge graph keyboard during URL filter changes", () => {
   it("describes the current node and edge filters on the keyboard canvas", () => {
     const { canvas } = mountGraph();
-    expect(canvas.getAttribute("aria-label")).toContain("267 个节点和 925 条边");
+    const physicsIds = new Set(
+      ALL_NODES.filter((node) => node.domain === "physics").map((node) => node.id)
+    );
+    const edges = ALL_EDGES.filter(
+      ({ source, target }) => physicsIds.has(source) && physicsIds.has(target)
+    );
+    expect(edges.length).toBeGreaterThan(0);
+    expect(canvas.getAttribute("aria-label")).toContain(
+      `${physicsIds.size} 个节点和 ${edges.length} 条边`
+    );
     fireEvent.click(screen.getByRole("button", { name: "只看跨学科连接" }));
-    expect(canvas.getAttribute("aria-label")).toContain("267 个节点和 0 条边");
+    expect(canvas.getAttribute("aria-label")).toContain(`${physicsIds.size} 个节点和 0 条边`);
   });
 
   it("opens the focused physics node after its position changes on return to the full graph", () => {
@@ -91,12 +100,15 @@ describe("knowledge graph keyboard during URL filter changes", () => {
     const { canvas } = mountGraph("");
     const filter = screen.getByRole("combobox", { name: "节点类型筛选" });
     fireEvent.change(filter, { target: { value: "experiment" } });
-    expect(canvas.getAttribute("aria-label")).toContain("159 个节点");
+    const experiments = ALL_NODES.filter((node) => node.type === "experiment");
+    expect(experiments.length).toBeGreaterThan(1);
+    expect(canvas.getAttribute("aria-label")).toContain(
+      `当前筛选包含 ${experiments.length} 个节点`
+    );
     act(() => canvas.focus());
     fireEvent.keyDown(canvas, { key: "ArrowRight" });
     fireEvent.keyDown(canvas, { key: "Enter" });
-    const experiment = ALL_NODES.find((node) => node.id === "philosophy:belief-revision-workshop")!;
-    expect(detailName()).toBe(`${experiment.label} 详情`);
+    expect(detailName()).toBe(`${experiments[1]!.label} 详情`);
   });
 });
 

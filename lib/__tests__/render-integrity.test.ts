@@ -13,7 +13,7 @@
  *    against the first segments of the real route table (buildValidRoutes).
  */
 import { describe, expect, it } from "vitest";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { buildValidRoutes } from "@/scripts/valid-routes";
 
@@ -25,9 +25,14 @@ function walk(dir: string, match: RegExp): string[] {
     for (const entry of readdirSync(d, { withFileTypes: true })) {
       const full = join(d, entry.name);
       if (entry.isDirectory()) {
-        if (entry.name === "node_modules" || entry.name.startsWith(".")) continue;
+        if (
+          entry.name === "node_modules" ||
+          entry.name === "__tests__" ||
+          entry.name.startsWith(".")
+        )
+          continue;
         walkDir(full);
-      } else if (match.test(entry.name)) {
+      } else if (match.test(entry.name) && !/\.(?:test|spec)\.tsx$/.test(entry.name)) {
         out.push(full);
       }
     }

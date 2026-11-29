@@ -339,47 +339,6 @@
     box-shadow: var(--glow-copper);
   }
 
-  /* ── Pull Quote ───────────────────────────────────────────────────── */
-
-  .economics-root .pull-quote {
-    position: relative;
-    padding: var(--space-xl) var(--space-2xl);
-    margin: var(--space-3xl) 0;
-    border-left: 3px solid var(--color-accent-gold);
-    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-  }
-
-  .economics-root .pull-quote::before {
-    content: "\201C";
-    position: absolute;
-    top: -0.15em;
-    left: var(--space-sm);
-    font-family: var(--font-display);
-    font-size: var(--text-display-lg);
-    color: var(--color-accent-gold-dim);
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  .economics-root .pull-quote p {
-    font-family: var(--font-display);
-    font-size: var(--text-body-lg);
-    line-height: var(--leading-relaxed);
-    color: var(--color-fg-primary);
-    font-style: italic;
-  }
-
-  .economics-root .pull-quote cite {
-    display: block;
-    margin-top: var(--space-md);
-    font-family: var(--font-sans);
-    font-style: normal;
-    font-size: var(--text-body-sm);
-    color: var(--color-fg-muted);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-  }
-
   /* ── Info Card ────────────────────────────────────────────────────── */
 
   .economics-root .info-card {
@@ -442,44 +401,6 @@
   .economics-root .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
-  }
-
-  /* ── Search Input ────────────────────────────────────────────────── */
-
-  .economics-root .search-input {
-    width: 100%;
-    padding: 0.75rem 1rem 0.75rem 2.75rem;
-    background: var(--color-bg-elevated);
-    border: 1px solid var(--color-border-faint);
-    border-radius: var(--radius-lg);
-    color: var(--color-fg-primary);
-    font-family: var(--font-sans);
-    font-size: var(--text-body-sm);
-    transition:
-      border-color var(--duration-fast) var(--ease-smooth),
-      box-shadow var(--duration-fast) var(--ease-smooth);
-  }
-
-  .economics-root .search-input::placeholder {
-    color: var(--color-fg-disabled);
-  }
-
-  .economics-root .search-input:focus {
-    outline: none;
-    border-color: var(--color-accent-gold);
-    box-shadow: 0 0 0 3px rgba(200, 164, 90, 0.1);
-  }
-
-  /* ── Card Styles ─────────────────────────────────────────────────── */
-
-  .economics-root .card-hover {
-    transition: all var(--duration-normal) var(--ease-product);
-  }
-
-  .economics-root .card-hover:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 32px rgba(200, 164, 90, 0.06);
-    border-color: rgba(200, 164, 90, 0.2);
   }
 
   /* ── Chart / Data Containers ─────────────────────────────────────── */
@@ -653,13 +574,6 @@
 @layer utilities {
   .economics-root .animate-slide-up {
     animation: slide-up var(--duration-slow) var(--ease-product) both;
-  }
-
-  .economics-root .full-width {
-    width: 100%;
-    max-width: 100%;
-    padding-left: clamp(1.5rem, 4vw, 4rem);
-    padding-right: clamp(1.5rem, 4vw, 4rem);
   }
 }
 

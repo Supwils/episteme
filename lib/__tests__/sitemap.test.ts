@@ -51,7 +51,21 @@ describe("sitemap emission", () => {
 
   it("emits exploration routes and encoded CJK knowledge URLs", () => {
     const urls = new Set(sitemap().map((entry) => entry.url));
-    expect(urls.has(`${SITE_URL}/molecules`)).toBe(true);
+    for (const path of [
+      "/curiosities",
+      "/molecules",
+      "/philosophy/tree",
+      "/life-science/food-web",
+      "/cosmology/stellar-evolution",
+      "/mathematics/distributions",
+      "/economics/knowledge-base",
+      "/medicine/simulator",
+      "/human-history/civilizations",
+      "/life-science/knowledge-base/griffith-1928-transformation",
+      `/mathematics/knowledge-base/${encodeURIComponent("代数--群论与对称")}`,
+    ]) {
+      expect(urls.has(`${SITE_URL}${path}`), path).toBe(true);
+    }
     expect(urls.has(`${SITE_URL}/life-science/tree/bacteria`)).toBe(true);
     expect(urls.has(`${SITE_URL}/life-science/species/naked-mole-rat`)).toBe(true);
     expect(
