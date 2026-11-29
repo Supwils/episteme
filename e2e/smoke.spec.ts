@@ -193,11 +193,19 @@ test.describe("production smoke", () => {
     const response = await page.goto("/education/learning-foundations/what-is-learning");
     expect(response?.status()).toBe(200);
     await page
-      .getByRole("navigation", { name: "阅读路线" })
+      .getByRole("navigation", { name: "本文所在路线" })
       .getByRole("link", { name: /从学会到国际比较/ })
       .click();
     await expect(page).toHaveURL(/path=from-learning-to-comparison/);
-    await expect(page.getByRole("link", { name: "从学会到国际比较 目录" })).toBeVisible();
+    const route = page.getByRole("navigation", { name: "阅读路线" });
+    await expect(
+      route.getByRole("link", { name: /^从学会到国际比较 目录，第 1 章/ })
+    ).toHaveAttribute("href", "/read/from-learning-to-comparison#chapter-1");
+    await route.getByRole("link", { name: "下一篇：教学不是灌输" }).click();
+    await expect(page).toHaveURL(
+      /teaching-is-not-pouring\?path=from-learning-to-comparison&step=2$/
+    );
+    await expect(page.getByRole("heading", { name: "教学不是灌输", exact: true })).toBeVisible();
   });
 
   test("restores and advances a knowledge graph thought tour", async ({ page, isMobile }) => {
