@@ -151,6 +151,8 @@ it("restores lost pagination focus to the summary and preserves existing focus",
     await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
   vi.mocked(searchEverything).mockImplementation(realSearch.searchEverything);
   const params = { q: "黑洞", domain: "cosmology" };
+  const results = await realSearch.searchEverything(params.q, params.domain, 2);
+  expect(results.pageCount).toBeGreaterThanOrEqual(3);
   const { rerender } = render(await SearchPage({ searchParams: Promise.resolve(params) }));
   const summary = screen.getByTestId("search-summary");
   expect(document.activeElement).toBe(document.body);
@@ -161,7 +163,7 @@ it("restores lost pagination focus to the summary and preserves existing focus",
   rerender(await SearchPage({ searchParams: Promise.resolve({ ...params, page: "2" }) }));
   expect(pageLink.isConnected).toBe(false);
   expect(document.activeElement).toBe(summary);
-  expect(summary.textContent).toContain("第 2 / 3 页");
+  expect(summary.textContent).toContain(`第 2 / ${results.pageCount} 页`);
 
   const input = screen.getByRole("searchbox", { name: "搜索关键词" });
   input.focus();
@@ -178,12 +180,14 @@ it("preserves a real deeper search page during a corpus outage and offers availa
   const realSearch =
     await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
   vi.mocked(searchEverything).mockImplementation(realSearch.searchEverything);
+  const params = { q: "黑洞", domain: "cosmology" };
+  const availableResults = await realSearch.searchEverything(params.q, params.domain, 2);
+  expect(availableResults.pageCount).toBeGreaterThanOrEqual(2);
   const unavailableCorpus = { corpus: { text: "", offsets: [] }, docs: [] };
   const corpus = vi
     .spyOn(corpusStore, "getPhraseCorpus")
     .mockResolvedValueOnce(unavailableCorpus)
     .mockResolvedValueOnce(unavailableCorpus);
-  const params = { q: "黑洞", domain: "cosmology" };
   const deeper = Promise.resolve({ ...params, page: "2" });
   try {
     const { rerender } = render(await SearchPage({ searchParams: deeper }));
@@ -204,7 +208,7 @@ it("preserves a real deeper search page during a corpus outage and offers availa
 
     rerender(await SearchPage({ searchParams: deeper }));
     expect(screen.getByTestId("body-results")).toBeDefined();
-    expect(summary.textContent).toContain("第 2 / 3 页");
+    expect(summary.textContent).toContain(`第 2 / ${availableResults.pageCount} 页`);
     expect(summary.textContent).not.toContain("暂时不可用");
   } finally {
     corpus.mockRestore();

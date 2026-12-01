@@ -5,9 +5,9 @@
     "anchorCount": 265,
     "inferredBranchCount": 3807,
     "maximumDistance": 5,
-    "ambiguousTargetCount": 2674,
-    "maximumCandidateCount": 54,
-    "confidenceCounts": { "curated": 265, "direct": 3035, "contextual": 717, "exploratory": 55 }
+    "ambiguousTargetCount": 2678,
+    "maximumCandidateCount": 52,
+    "confidenceCounts": { "curated": 265, "direct": 3051, "contextual": 701, "exploratory": 55 }
   },
   "terrain": {
     "diagnosticCount": 28,
