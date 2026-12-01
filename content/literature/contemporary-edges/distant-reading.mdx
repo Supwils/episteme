@@ -1,9 +1,9 @@
 ---
 title: 远读与数字人文
 title_en: Distant Reading and Digital Humanities
-summary: "用可手算的虚构书目解释构成变化、分母与频率，追踪语料、OCR、标签和分类评估怎样影响结论，再说明人物网络与文学史解释如何返回具体材料。"
+summary: "用比例和词频的小例子说明远读的分母，再看澳大利亚报刊语料与斯坦福文类配对实验，追查抽样、标签和测量怎样改变文学史解释。"
 status: published
-updated: 2026-11-04
+updated: 2026-11-29
 category: 当代边界
 order: 2
 tags: [远读, 数字人文, 计量, 莫雷蒂]
@@ -16,7 +16,7 @@ related: [close-reading, canon-wars, how-readers-make-meaning]
 
 一首诗怎样在第三行转折，可以逐字分析；某种叙述形式在一批小说中如何分布，则需要比较更多文本。远读将注意力转向书目、文类、词汇分布、出版关系或人物网络等单位，通过抽象发现单部阅读不易看见的模式。
 
-莫雷蒂 2000 年《世界文学猜想》的出发点是规模与选择：研究者熟悉的正典只是已出版文学的一部分，扩大问题不能仅靠延长个人书单。他提出的方法与解释可以争论，但“远读”并不天然等于让计算机替人读完全部作品。
+莫雷蒂在 2000 年《世界文学猜想》的「远读」一节提出，逐部细读能够覆盖的作品有限。他用的是现有研究的汇总，把不同地区小说如何吸收外来形式和地方材料放到同一个问题下比较。原文还列出两种可变的尺度，可以比一部作品更小，如主题和修辞手法，也可以更大，如文类和文学系统。这个例子中，扩大尺度靠改变比较单位和借用已有研究。[莫雷蒂《世界文学猜想》“Distant reading”](https://newleftreview.org/issues/ii1/articles/franco-moretti-conjectures-on-world-literature)
 
 数字人文的范围又更广，包含数字档案、文本编码、校勘、检索和展览等工作。扫描一份手稿与统计一万部小说，都可能使用数字工具，却未必在回答同一种问题。方法名称应说明正在做什么，而不是代替研究问题。
 
@@ -35,7 +35,7 @@ related: [close-reading, canon-wars, how-readers-make-meaning]
 
 因此，“整体比例上升”可以准确描述这份书目，却不足以证明每种文类的作家都越来越偏爱同一种叙述。还需要区分文类内部变化与构成变化，并研究这种构成反映真实出版，还是数字库恰好多收了某类书。
 
-这并不是说总比例没有意义。如果问题就是一个读者可能遇到怎样的出版组合，构成本身可能正是研究对象。关键是让结论对应问题，不要在计算后悄悄更换解释层次。
+如果问题是书目里任选一部书有多大概率碰到这种叙述，32% 和 38% 都有用。若要让两期的文类构成可比，可以用统一比例重算。例如假定甲乙各占一半，两期都得到 30% × 0.5 + 40% × 0.5 = 35%。这两个 35% 描述的是同样组成的假想书目。若问题改成当时有多少读者真的碰到过这种小说，还需要发行、借阅或阅读记录。
 
 ## 单位一变，数值的含义就变
 
@@ -63,15 +63,17 @@ related: [close-reading, canon-wars, how-readers-make-meaning]
 
 OCR 也会改变测量。旧字形、破损、分栏、页眉与脚注都可能产生系统差异；若一时期印本更难识别，词频变化便可能混合语言变化与识别变化。抽查应覆盖不同年代、版式和识别质量，不能只检查最清楚的十页。
 
-Bode 对数字文学史的讨论特别重视这些材料形成过程。她并非要求研究者等到拥有完美全集才开始，而是要求让对象、缺漏与处理历史成为论证的一部分。整理语料本身已包含解释责任。
+凯瑟琳·博德用澳大利亚国家图书馆的 Trove 寻找历史报刊上连载的小说。她的研究说明演示了一个编目步骤：报纸数字记录的标题栏可能混记作品题名、署名、章次和版权信息。团队把它们拆成独立字段，再用书目调查核对不同题名、署名或刊载地点怎样对应作品。一部小说在不同报纸上重刊，作品仍可归在同一条名下，各次刊载则须留下记录。按作品数研究文类份额，和按刊载次数研究传播，便都能回到同一批报纸核查。[博德 2018 年报告，第 9–13 张幻灯片](https://trove.nla.gov.au/sites/default/files/presentation/2019-03/KatherineBode_AHA2018Presentation.pdf)
 
-## 分类器分得开，究竟说明了什么
+## 把两批文类配成一对有多难
 
-斯坦福文学实验室 2011 年《定量形式主义：一次实验》比较了文类与不同层次的语言特征，包括 Docuscope 的词语串类别和高频词等。它不是只数几个虚词、便宣告机器发现了文学本质的一次演示。
+斯坦福文学实验室 2011 年《定量形式主义：一次实验》记录了好几轮尝试。头两轮小说实验分别用 Docuscope 登记词语串所属的语言类别，以及用高频词和标点作比较。比如 Docuscope 会把 *I*、*me* 登记在第一人称类别下，这种登记本身还分不出叙述者的声音和人物的台词。[原研究第 1–3 节](https://litlab.stanford.edu/LiteraryLabPamphlet1.pdf#page=4)
 
-研究中有一个关键问题：能区分文类的特征，是否也能帮助解释其形式？分类成功与文学解释相关，却不是同一成果。一个模型分得准，首先说明输入特征在给定材料与评估安排中带有可区分信号。
+该报告第二节可以用样本数复查。研究者从一套 250 部英国小说的语料选出 36 部，先组成六组、每组四部，再组成六组、每组两部。后一批只有三组的文类与前一批重合。附注列出各组书名，也说明选书尽量拉开了同类内的差异。标签先给了小组，实验再比较小组：研究者知道哪些作品按文类放在了一起，负责配对的人拿到的是已经分好的组，文本文件已去掉扉页，须找出能跨批次相配的三组。[原研究第 2 节，附注 6](https://litlab.stanford.edu/LiteraryLabPamphlet1.pdf#page=5)
 
-还要检查信号来源。若同一作者的章节同时进入训练与测试，模型可能主要认出作者；若同一作品不同扫描版被拆到两边，又可能识别近乎重复的文本。依据研究目标按作品、作者或时间划分，才能更认真地检验能否推广到新材料。
+揭晓前，研究者比较了词语类别的组合，也用 Frown 语料作参照。三个首选配对中，工业小说和成长小说各找到同类，后一批的哥特小说却排在前一批历史小说旁，原有的哥特组是第二选择。若按报告列出的首选来计，命中的是三个配对中的两个。要给从未见过的单部小说判文类，先得另设按书划分的测试，连分母都要换成书。[原研究第 2 节](https://litlab.stanford.edu/LiteraryLabPamphlet1.pdf#page=6)
+
+研究扩大到 106 部小说，部分按文类分组的图仍难判读。脚注给出一个可以回头检查的构成：28 部历史小说有 14 部出自司各特。后来研究者也看到有些同一作者、不同文类的作品彼此相近。假如要用相似词汇预测陌生作者写的文类，可以把同一作者的书全部留在同一边，再比较结果；同一部书的扫描副本也要跟着原书划分。这样才知道测到的信号能否离开熟悉的作者或文本。[原研究第 5–6 节，附注 14](https://litlab.stanford.edu/LiteraryLabPamphlet1.pdf#page=14)
 
 文类标签也来自编辑、书评、作者自称或后来的研究判断。模型与标签一致，不等于证明文类是没有历史争议的自然种类。标签本身可以成为研究对象，尤其在混合文类与边界作品中。
 
@@ -79,7 +81,7 @@ Bode 对数字文学史的讨论特别重视这些材料形成过程。她并非
 
 把人物画成点，把同场出现画成边，会得到一种网络；改用相互说话、提及对方或共同参与事件，可能得到另一种网络。中心性计算回答的是这套关系定义中的位置，不会直接测出道德重要性或人物的叙事能动性。
 
-没有台词的受害者可能驱动全剧，一个经常传话的角色也可能连接最多场景。不同量可以帮助发现值得解释的结构，但“中心人物”必须说明所指：互动位置、叙述注意、因果作用还是读者评价。
+可以用一个自拟片段检查边是怎么来的。第一场甲、乙、丙同在场，只有甲对乙说话。若同场就连边，三个人各有两位邻居；若只有直接对话才连边，甲乙各有一位，丙是零。同一份人物名单得到两张图，都没有告诉我们谁的决定改变了后续情节。解释丙为什么没有边，要回到那一场看他如何行动、是否被别人提到。
 
 地图也一样。人物提到一个地点、实际到达一个地点、在梦中看见一个地点，不应不加区别地变成同一种旅行点。抽象可以保留某些关系、舍去另一些关系；图例与编码规则，决定图真正表达了什么。
 
@@ -111,7 +113,8 @@ Bode 对数字文学史的讨论特别重视这些材料形成过程。她并非
 
 - Moretti, Franco. [“Conjectures on World Literature.”](https://newleftreview.org/issues/ii1/articles/franco-moretti-conjectures-on-world-literature) *New Left Review* 1 (2000): 54–68。规模、正典切片与研究方法的问题。
 - Allison, Sarah, Ryan Heuser, Matthew Jockers, Franco Moretti, and Michael Witmore. [“Quantitative Formalism: An Experiment.”](https://litlab.stanford.edu/LiteraryLabPamphlet1.pdf) *Stanford Literary Lab Pamphlets* 1, 2011。参看语言特征、文类区分与最后对解释问题的反思。
-- Bode, Katherine. “The Equivalence of ‘Close’ and ‘Distant’ Reading; Or, Toward a New Object for Data-Rich Literary History.” *Modern Language Quarterly* 78, no. 1 (2017): 77–106；另见作者[回应与阐释](https://katherinebode.wordpress.com/a-response-to-some-responses/)。语料、传承历史与数字文学史对象。
+- Bode, Katherine. “The Equivalence of ‘Close’ and ‘Distant’ Reading; Or, Toward a New Object for Data-Rich Literary History.” *Modern Language Quarterly* 78, no. 1 (2017): 77–106。[期刊 DOI](https://doi.org/10.1215/00267929-3699787)
+- Bode, Katherine. [*A World of Fiction: Digital Collections and the Future of Literary History*](https://www.fulcrum.org/concern/monographs/5q47rp73f). University of Michigan Press, 2018。第三章追踪澳大利亚历史报刊如何进入语料。
 - Underwood, Ted. *Distant Horizons: Digital Evidence and Literary Change*. University of Chicago Press, 2019。
 
 ## 延伸阅读

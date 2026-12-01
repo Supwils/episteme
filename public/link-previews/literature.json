@@ -16,7 +16,7 @@
   },
   "/literature/contemporary-edges/distant-reading": {
     "t": "远读与数字人文",
-    "e": "用可手算的虚构书目解释构成变化、分母与频率，追踪语料、OCR、标签和分类评估怎样影响结论，再说明人物网络与文学史解释如何返回具体材料。",
+    "e": "用比例和词频的小例子说明远读的分母，再看澳大利亚报刊语料与斯坦福文类配对实验，追查抽样、标签和测量怎样改变文学史解释。",
     "d": "literature"
   },
   "/literature/contemporary-edges/generated-text-and-authorship": {
@@ -41,12 +41,12 @@
   },
   "/literature/narrative-basics/don-quixote-inn-as-castle": {
     "t": "堂吉诃德把客栈当城堡，店主为什么陪他演下去？",
-    "e": "店主起初为了取乐，答应给堂吉诃德授封骑士。水槽边发生冲突后，他拿来记账簿充当仪式用书，只想赶紧送走这位客人。",
+    "e": "堂吉诃德把猪倌的号声听成城堡的迎客信号。店主起先为了取乐答应给他授封，后来为免再出乱子提前行礼。次一章，骑士带着新身份出门，一句誓言就让他放心离开。",
     "d": "literature"
   },
   "/literature/narrative-basics/fiction-and-make-believe": {
     "t": "虚构与假装相信",
-    "e": "邻居谎报失火会失去信任，写失火的小说家却不会被告造谣。塞尔 1975 年把虚构写成假装的断言；本条再分开虚构真理如何生成，以及明知人物不存在为何仍会被打动。",
+    "e": "《血字的研究》墙上确实有五个字母，侦探给出的解释却未必是真的。用这条线索区分现实断言、小说里成立的事，以及读者为什么会为虚构情节紧张。",
     "d": "literature"
   },
   "/literature/narrative-basics/kafka-metamorphosis-apartment-doors": {
@@ -56,7 +56,7 @@
   },
   "/literature/narrative-basics/mrs-dalloway-shared-clocktime": {
     "t": "《达洛维夫人》里，同一声钟怎样响进两段人生？",
-    "e": "伦敦正午，克拉丽莎把晚宴的绿裙放上床，史密斯夫妇正走过哈利街。伍尔夫用同一声钟把从未谋面的人放在同一天里。",
+    "e": "伦敦正午，克拉丽莎把绿裙放在床上，史密斯夫妇走在哈利街去赴医生的约。伍尔夫用大本钟把两件事写进同一句，到晚宴才让一个人的消息传到另一个人耳中。",
     "d": "literature"
   },
   "/literature/narrative-basics/narrative-point-of-view": {
@@ -66,17 +66,17 @@
   },
   "/literature/narrative-basics/oral-storytelling": {
     "t": "口头讲述与记忆",
-    "e": "《东京梦华录》记下汴京勾栏“不以风雨寒暑，诸棚看人，日日如是”。帕里—洛德的研究表明，口头讲述靠格律与短语库存当场编织，而不是背诵一份固定原文。",
+    "e": "并读荷马诗行、哈佛口头文学档案和汴京演出名录，区分格律中的套语、田野口述稿与记忆实验能证明的事。",
     "d": "literature"
   },
   "/literature/narrative-basics/plot-character-conflict": {
     "t": "情节、人物与冲突",
-    "e": "情节是事件怎样被编排，人物是谁在要什么，冲突是挡在“要”前面的障碍。从亚里士多德到福斯特 1927 年的扁平与圆形人物，三个词各有可核对的来历。",
+    "e": "《韩非子》的楚人为什么答不出来？从两次夸口、一次反问和一句收尾出发，看事件怎样相接、人物怎样显露、阻力又怎样改变下一步。",
     "d": "literature"
   },
   "/literature/narrative-basics/time-and-narrative-order": {
     "t": "时间与叙述次序",
-    "e": "用一把钥匙的事件表分清次序、时长与频率，再对读《奥德赛》和章回切线，检查回忆、预告、习惯概括与悬念怎样安排信息，而不把读者心理当成形式公式。",
+    "e": "从一把钥匙的事件表区分次序、时长与频率，再对照《奥德赛》的席间讲述和《三国演义》第七回，练习定位插入的旧事与中断点。",
     "d": "literature"
   },
   "/literature/narrative-basics/what-is-a-story": {
@@ -86,7 +86,7 @@
   },
   "/literature/poetics-and-form/dolls-house-two-letters": {
     "t": "《玩偶之家》里的第二封信解除了什么危机？",
-    "e": "两封信一前一后到了海尔茂手里。一封把秘密带进客厅，一封退还借据，却已经来不及收回读完第一封信以后说过的话。",
+    "e": "第一封信揭开娜拉的借款，第二封信把借据还给她。两封信都由海尔茂先读，危机消退以后，娜拉让他坐下谈刚才说过的话。",
     "d": "literature"
   },
   "/literature/poetics-and-form/drama-and-performance-text": {
@@ -96,7 +96,7 @@
   },
   "/literature/poetics-and-form/du-fu-stone-moat-night-voices": {
     "t": "《石壕吏》里，差吏为什么只有吼声？",
-    "e": "杜甫写出老妇近乎完整的陈述，却省去差吏的每一道问话。声音与语言的分配，让一夜征役如何进入一家人的生活变得可闻。",
+    "e": "先数杜甫给每个人多少行，再对读《潼关吏》和两个旧本异文，分清这一夜里叙述者听清了什么、读者又补出了什么。",
     "d": "literature"
   },
   "/literature/poetics-and-form/free-indirect-style": {
@@ -121,7 +121,7 @@
   },
   "/literature/poetics-and-form/meter-and-the-line": {
     "t": "韵律与诗行",
-    "e": "用自拟英语诗行与中文分行练习，分清音节、音步、调类和诗行，说明近体诗、旧音与现代朗读的关系，再从可检查的形式推进到意义解释。",
+    "e": "从莎士比亚的五音步、杜甫的平仄和日语的拍入手，分清诗律在数什么，再用两种分行读出同一串词语的不同节奏。",
     "d": "literature"
   },
   "/literature/poetics-and-form/narrator-and-voice": {
@@ -131,7 +131,7 @@
   },
   "/literature/poetics-and-form/novel-as-a-form": {
     "t": "小说作为一种形式",
-    "e": "瓦特 1957 年的《小说的兴起》只谈笛福、理查逊与菲尔丁，而《堂吉诃德》两部分别印于 1605 与 1615 年，“小说”在《汉书·艺文志》里先是目录分类。谁发明了小说无法对质。",
+    "e": "《堂吉诃德》因为一本续书改变路线，《三国志通俗演义》的头两节在后本合为一回。循着扉页、回目和月刊封面，可以比较长篇故事怎样安排阅读。",
     "d": "literature"
   },
   "/literature/poetics-and-form/tragedy-is-not-a-sad-story": {
@@ -151,7 +151,7 @@
   },
   "/literature/reading-and-reception/libraries-and-the-book-trade": {
     "t": "图书馆与书籍市场",
-    "e": "1850 年英国《公共图书馆法》允许自治市征半便士地方税开办免费图书馆，1876 年杜威刊行四十四页的分类小册子。书能流通，靠的是呈缴、书坊、分类号与外借制度。",
+    "e": "《傲慢与偏见》初版分三卷，扉页没有印奥斯汀的姓名。沿着书的扉页、编目规则、借阅广告和购书条款，可以追出一本书如何被识别、找到和读到。",
     "d": "literature"
   },
   "/literature/reading-and-reception/school-canon-and-exams": {
@@ -161,7 +161,7 @@
   },
   "/literature/reading-and-reception/sor-juana-letter-audiences": {
     "t": "索尔·胡安娜的回信写给谁看？",
-    "e": "索尔·胡安娜写信向一位用女修士笔名的主教答复，谈到秘密识字、求学受阻与厨房里的观察。出版又把这封有明确收信人的信送到公众面前。",
+    "e": "索尔·胡安娜在一六九一年给署名索尔·菲洛特娅的人回信，细说求学门槛和厨房里的观察。对读署名、经文和一七〇〇年马德里初版，可以看见一封答信怎样获得第二批读者。",
     "d": "literature"
   },
   "/literature/reading-and-reception/translation-as-rewriting": {
@@ -191,7 +191,7 @@
   },
   "/literature/theory-and-method/narratology": {
     "t": "叙事学",
-    "e": "1969 年托多罗夫在《十日谈的语法》里用了 narratologie 一词，热奈特 1972 年的术语表至今最常进课堂。叙事学是一项研究计划和一组分析格子，不是故事的周期律。",
+    "e": "从《十日谈的语法》到普鲁斯特的玛德莱娜：用行动的作用、事件的次序和叙述频率拆解故事，再看《叶限》和一封可隔行读的信怎样考验这些分类。",
     "d": "literature"
   },
   "/literature/theory-and-method/reception-aesthetics": {
@@ -201,12 +201,12 @@
   },
   "/literature/theory-and-method/textual-criticism": {
     "t": "文本考据",
-    "e": "从四份虚构异文记录理解见证与传抄关系，说明谱系、底本、校改和数字转录的边界，再用《李尔王》展示不同文本与现代编辑决定怎样影响阅读。",
+    "e": "从四份自拟异文入手，分清见证与独立来源，再查《李尔王》印本和陈垣《元典章校补释例》，看校记怎样说明一处文字为什么这样读。",
     "d": "literature"
   },
   "/literature/world-traditions/african-oral-literature": {
     "t": "非洲口头文学",
-    "e": "1968 年，杰利法-迪吉·西索科对着录音机唱完一部松迪亚塔史诗，约翰逊 1986 年整理出版。那是一次有日期、有表演者的二十世纪事件，不是十三世纪的“原文”。",
+    "e": "一九六八年在马里基塔录下的松迪亚塔史诗，保留了法-迪吉·西索科的叙述和本巴的应声。循着史诗印本、林巴录音和刚果鼓语，读者可以看到不同媒介各自留下了什么。",
     "d": "literature"
   },
   "/literature/world-traditions/arabic-persian-narrative": {
@@ -236,7 +236,7 @@
   },
   "/literature/world-traditions/genji-utsusemi-unsent-poem": {
     "t": "《源氏物语》里，空蝉为什么写了诗却不回信？",
-    "e": "源氏用一件蝉蜕般的衣服写诗，空蝉把自己的诗留在来信的空白处。两首借同一形象写出的诗，只有一首抵达它表面的收信人。",
+    "e": "源氏为一件蝉蜕般的薄衣写诗，小君私自把诗纸带给姐姐。空蝉在同一张纸的边上题写旧歌，小说的读者能看到她没有交给源氏的答复。",
     "d": "literature"
   },
   "/literature/world-traditions/latin-american-and-caribbean": {
@@ -246,22 +246,22 @@
   },
   "/literature/world-traditions/odyssey-olive-tree-bed": {
     "t": "《奥德赛》重逢时，佩涅洛佩为什么让人搬床？",
-    "e": "奥德修斯听说床要搬出房间，立刻讲起自己怎样围着一棵橄榄树盖屋。佩涅洛佩借一句家务安排，引出二十年后两个人还记得的共同生活。",
+    "e": "佩涅洛佩让人把婚床挪出房间，奥德修斯却讲起橄榄树就在床柱底下扎根。对照第二十三卷的说话、相拥与海难比喻，追问辨认身份和重获亲近分别发生在什么时候。",
     "d": "literature"
   },
   "/literature/world-traditions/peach-blossom-spring-lost-marks": {
     "t": "渔人沿路做了标记，为什么还是找不到桃花源？",
-    "e": "桃花源第一次靠一条溪流进入，第二次却无法沿标记寻回。从陶渊明笔下的两趟路，可以看见传闻怎样变成一则有地点而无入口的故事。",
+    "e": "第一次进桃花源，渔人靠溪流、树林和洞口辨路。第二次，太守派人随他找记号，却走不回去。对照《桃花源记》和并行的诗篇，可以看清作品写下了哪些线索，又在哪里断开叙述。",
     "d": "literature"
   },
   "/literature/world-traditions/shakuntala-ring-and-recognition": {
     "t": "《沙恭达罗》的戒指让国王想起了什么？",
-    "e": "宫廷里的沙恭达罗找不出戒指，岸边的渔夫却从鱼腹中找到它。迦梨陀娑借两次失物改换相认的次序，照见私人记忆和公开承认之间的距离。",
+    "e": "第五幕的戒指失踪，第六幕由渔夫带回。官差靠刻字辨认王戒，国王却想起他要沙恭达罗逐字数的旧约；两人最终相认，还要经过画像、护符与当面道歉。",
     "d": "literature"
   },
   "/literature/world-traditions/south-asian-epic-and-poetics": {
     "t": "南亚史诗与诗学",
-    "e": "加德满都一份纽瓦里文贝叶《罗摩衍那》题记合公元 1020 年，比学者估计的蚁垤本核心晚了一千多年。本条追两大史诗的层累传本、《舞论》的味论与泰米尔桑伽姆诗。",
+    "e": "加德满都一份梵语贝叶本的题记写纪元一〇七六年，换算因纪年而异。从这片贝叶、蚁垤的四个八音节诗节和泰米尔短诗的红土，理解史诗、舞台和诗歌如何留下可查的证据。",
     "d": "literature"
   }
 }

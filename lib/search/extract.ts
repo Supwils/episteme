@@ -1,7 +1,10 @@
-import { replaceSearchMath } from "./plain-math";
+import { plainMath, replaceSearchMath } from "./plain-math";
 
 const FENCED_CODE = /^```[\s\S]*?^```/gm;
 const HEADING_2_3 = /^#{2,3}[ \t]+(.+)$/gm;
+// Require a tag name and valid attribute boundaries so comparisons cannot consume prose.
+const HTML_MARKUP =
+  /<!--[\s\S]*?-->|<\/?[A-Za-z][\w:-]*(?:\s+[A-Za-z_:][\w:.-]*(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*\/?>/g;
 const KEYWORD_SECTION =
   /^##[ \t]+关键词[ \t]*(?:\{#[^}]+\})?[ \t]*\r?\n[\s\S]*?(?=^#{1,2}[ \t]+|(?![\s\S]))/gm;
 
@@ -42,11 +45,13 @@ export function extractHeadings(markdown: string): string[] {
  */
 export function toSearchableText(markdown: string): string {
   return stripInline(
-    replaceSearchMath(markdown.replace(FENCED_CODE, " "))
+    replaceSearchMath(markdown.replace(FENCED_CODE, " "), (tex) =>
+      plainMath(tex).replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    )
       .replace(KEYWORD_SECTION, " ")
-      .replace(/<[^>]+>/g, " ")
+      .replace(HTML_MARKUP, " ")
       .replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)[ \t]+/gm, " ")
       .replace(/^\s*([-*_])\s*\1\s*\1[\s\S]*?$/gm, " ")
       .replace(/^\s*\|/gm, " ")
-  );
+  ).replaceAll("&lt;", "<").replaceAll("&gt;", ">");
 }

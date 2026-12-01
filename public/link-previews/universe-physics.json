@@ -311,7 +311,7 @@
   },
   "/universe-physics/knowledge-base/原子物理--franck-hertz-experiment": {
     "t": "弗兰克–赫兹：汞蒸气里的电子怎样把能量一份一份交出去",
-    "e": "汞管里收集极电流的周期性下跌，登记的是一份激发能，不是电离，也不是轨道照片。他们自己的标题曾把临界电压叫成电离；紫外共振线才把台阶认成激发，真电离是另一道更高的门。",
+    "e": "1914 年的汞蒸气实验用相邻电流峰测得约 4.9 伏，又在独立的光谱实验中找到了对应的紫外线。电流峰间距、紫外线和后来的电离测量，分别说明电子在碰撞中失去了多少能量、汞原子怎样发光、何时真正失去电子。",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/原子物理--hydrogen-atom-quantum-theory": {
@@ -1111,7 +1111,7 @@
   },
   "/universe-physics/knowledge-base/量子物理--stern-gerlach-experiment": {
     "t": "施特恩–格拉赫：银原子束怎样在不均匀磁场里裂成两条斑",
-    "e": "银原子束在不均匀磁场里裂成两条沉积斑，否决了磁矩的连续取向。当时读成空间量子化，电子自旋是后来的词汇；板是系综沉积，不是逐个比特读出。",
+    "e": "关掉磁场时，玻璃板上只有一道银迹。通电后，银束分成两支，吸向磁极刀口的一支偏得更远。原刊对照图检验了磁矩投影的方向量子化，后续校准才给出磁矩大小。",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/量子物理--wave-function-probability": {

@@ -41,7 +41,7 @@
   },
   "/chemistry/concepts/buffer-systems": {
     "t": "缓冲体系",
-    "e": "两杯缓冲液可以有相同的 pH，却能承受不同分量的酸。用共轭酸碱对的算例解释缓冲容量，再从实测 HEPES 数据看升温会怎样改变读数。",
+    "e": "比较两杯同 pH 溶液接受相同酸量后的变化，再用守恒关系算到弱碱耗尽，并对读 HEPES 的测量修正和温度效应。",
     "d": "chemistry"
   },
   "/chemistry/concepts/catalysis-and-equilibrium": {

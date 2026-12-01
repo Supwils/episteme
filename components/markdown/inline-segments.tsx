@@ -54,7 +54,7 @@ function displayMath(input: SegmentInput): Segment | null {
 function inlineMath(input: SegmentInput): Segment | null {
   // Compact variables/fractions and relations also use paired dollars. Currency separated
   // by prose ("$100 万" / "$75,000") is not a compact token or a TeX formula.
-  const match = input.remaining.match(/^\$([^$\n]+?)\$/);
+  const match = input.remaining.match(/^\$([^$\n]+?)\$(?!\d)/);
   if (!match || !isInlineMath(match[1]!)) return null;
   const latex = match[1]!;
   const html = katex.renderToString(latex, { ...KATEX_OPTIONS, displayMode: false });

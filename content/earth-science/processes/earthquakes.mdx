@@ -29,7 +29,7 @@ related:
 
 # 地震
 
-1994 年 1 月 17 日凌晨，美国加州北岭地震开始破裂。地表没有与主震相对应的大片断层错动，研究人员后来却能描出一片向南倾斜的地下断层面。就在距震中约六公里的塔扎纳，一个在小丘上的台站记录到东西向峰值加速度约为重力加速度的 1.78 倍。同一次地震，目录里的矩震级是 6.7。断层埋得多深、整次破裂有多大和地面某处摇得多剧烈，分别要靠不同的观测回答。[^catalog][^wald][^tarzana]
+1994 年 1 月 17 日凌晨，美国加州北岭地震开始破裂。地表没有与主震相对应的大片断层错动，研究人员后来却能描出一片向南倾斜的地下断层面。塔扎纳小丘位于震中以南约六公里，丘顶仪器记录的东西向峰值加速度约为重力加速度的 1.78 倍。地震目录给出的起裂深度为 18.2 公里，矩震级为 6.7。起裂点埋得多深、整次破裂有多大和地面某处摇得多剧烈，分别要靠不同的观测回答。[^catalog][^wald][^tarzana]
 
 ## 地面先缓慢变形，断层随后快速滑动
 
@@ -41,9 +41,9 @@ related:
 
 ## 台站怎样知道地震从哪里开始
 
-震源是一次地震开始破裂的地下位置。它在地面正上方的投影叫**震中**。一次地震还可以有几万米长的余下破裂，所以地图上的震中只是确定起点的一种简洁画法。地震仪记录的信号里，首先到来的通常是 **P 波**。它使介质沿传播方向发生压缩和伸张，在固体和液体中都能传播。随后到来的 **S 波**使质点在垂直于传播方向的方向振动。液体无法维持这种剪切波传播。靠近地表还会出现面波，在不少地震的远处记录中占很大幅度。近断层的强震动也可能来自很强的 S 波脉冲。[^usgs][^wald]
+震源点记录的是破裂起点。这个地下位置在地面上的投影叫**震中**。破裂随后可能延伸几十公里。用长周期地震波求得的**矩心**，是把整次地震矩释放近似成一个点时得到的位置，可以与起点相距很远。地震仪记录的信号里，首先到来的通常是 **P 波**。它使介质沿传播方向发生压缩和伸张，在固体和液体中都能传播。随后到来的 **S 波**使质点在垂直于传播方向的方向振动。液体无法维持这种剪切波传播。靠近地表还会出现面波，在不少地震的远处记录中占很大幅度。近断层的强震动也可能来自很强的 S 波脉冲。[^location][^usgs][^wald]
 
-在一个均匀地层中，知道两种波速和到时差，可以粗估台站到震源的距离。例如，若 P 波每秒六公里、S 波每秒约三点五公里，两者相差十秒，估算距离为约八十四公里。单站的到时差给出的是距离条件，多个已知位置的台站提供各自的约束。实际定位还要用分层速度模型拟合波在地下的路径，连同地震的起始时刻和深度一起求解。附近台站少、观测只来自震源一侧、地下速度估得有偏差，都可能影响定位。[^usgs]
+在均匀地层里，假设 P 波和 S 波沿直线传播，台站到地下起点的直线距离为 $d=(t_S-t_P)/(1/v_S-1/v_P)$。P 波每秒 6 公里、S 波每秒 3.5 公里时，10 秒的到时差对应 84 公里。如果起点深 36 公里，在平坦地面模型下，台站到震中的水平距离约为 $\sqrt{84^2-36^2}\approx76$ 公里。单站到时差给出距离约束，多站记录才有助于同时求深度、水平位置和起始时刻。附近台站少、观测只来自震源一侧或地下速度模型有偏差，都会影响实际定位。[^location][^usgs]
 
 波到时回答的是最早的破裂在哪里。不同位置的记录还有振幅和初动方向。研究人员用这些信息推断断层可能是逆冲、正断还是走滑，或有哪些运动分量混在一起。仅由地震波求出的双力偶机制常有两个候选节面。要判断真正滑动的是哪一个，还可对照已知断层的走向、震后地表位移和余震的空间分布。北岭模型选择了倾角约四十度、朝南偏西倾斜的逆冲面。三类断层与边界的常见组合可参见 [[plate-boundaries|板块边界]]。[^wald][^cgs]
 
@@ -55,15 +55,17 @@ $$
 M_w=\frac{2}{3}\left(\log_{10} M_0-9.1\right).
 $$
 
-北岭地震的联合反演给出地震矩约为 $1.3\times10^{19}$ 牛顿·米，代入得约 $M_w$ 6.7。震级升一级，地震矩可明确换算为约 31.6 倍。把这个比值用于**辐射地震能量**，则是一种经验近似。同样的矩可以由不同的破裂速度、应力变化和断层条件产生，因此辐射到地震波里的能量可以不同。新闻或旧目录同时出现地方震级、面波震级和矩震级时，数字差异有时来自标尺不同。[^wald][^mag][^hanks][^energy]
+把北岭主要滑动区粗略看作 15 公里乘 20 公里的矩形，取平均滑动 1.3 米，假设剪切模量为 30 吉帕，便算得地震矩约 $1.2\times10^{19}$ 牛顿·米。联合反演给出约 $(1.3\pm0.2)\times10^{19}$ 牛顿·米，中央值换算为约 $M_w$ 6.7。震级升一级，地震矩增加到约 31.6 倍。把这个比值用来估算**辐射地震能量**只是一种经验近似。即使地震矩相同，应力变化和破裂过程也会影响传入地震波的能量。新闻或旧目录同时出现地方震级、面波震级和矩震级时，可以先确认使用了哪一种标尺。[^wald][^mag][^hanks][^energy]
 
 **烈度**描述某个地点的震动影响。它可以由人的感受、物体位移和建筑损伤等现场资料评估，也可由加速度与速度记录，经经验关系估算。一次地震的报告会给出一片烈度分布。地面相对断层的位置、破裂沿什么方向扩展、波穿过什么地层，都会改变这张图。峰值加速度是台站记录的物理量，烈度分级综合了当地的震动影响，阅读时需要留意图例采用哪一种。[^dyfi][^wald]
 
-塔扎纳的 1.78 倍重力加速度，引出了一个问题。假如山丘本身放大了摇晃，丘顶和丘脚在较小的余震里也应该有可观察的差别。研究人员在山丘布设台阵，发现约 3.2 赫兹、近于垂直山脊的水平运动，丘顶相对丘脚放大约 4.5 倍。沿主震所报峰值的东西向附近，观测放大约两倍。这里的两个倍数来自余震及指定方向和频率，不能乘到整片城区或任意位置的主震记录上。观测支持局部地形有影响，同时还要考虑地层和主震波的来向。另一种场地响应可参见 [[mexico-city-1985-site-effect|墨西哥城湖床的实测波形]]。[^tarzana][^local]
+塔扎纳的 1.78 倍重力加速度，引出了一个问题。假如山丘本身放大了摇晃，丘顶和丘脚在较小的余震里也应该有可观察的差别。研究人员在山丘布设台阵，发现在约 3.2 赫兹下，近于垂直山脊的水平运动在丘顶的振幅约为丘脚的 4.5 倍，平行山脊的分量约为两倍。这个频率每振一次约需 0.31 秒。两组比值刻画的是余震记录在这一频率的振幅，研究者还要结合地层和波的来向解释主震峰值。距小丘不足两公里的另外两个主震台站，测得的地面加速度已明显较低。另一种场地响应可参见 [[mexico-city-1985-site-effect|墨西哥城湖床的实测波形]]。[^tarzana][^local]
 
 ## 观测起到什么作用
 
 一台地震仪收到信号时，破裂已经发生。**地震预警**利用近处台站较早收到的波形，估计震源和震动范围，让一部分较远地点有机会在强震动到来前收到消息。台站探测、模型计算和通信传输都要用掉时间。离破裂区很近的地点可能已经在摇晃，后续破裂也会让早期的范围估计继续更新。地震长期危险评估回答的是所定时段内可能遇到多强的摇晃。两种用途、实际局限及观测案例见 [[earthquake-forecasting|地震预测与预警]]。[^alert]
+
+用一组示意速度算预警能剩多少时间。若 P 波每秒 6 公里、S 波每秒 3.5 公里，最先用于探测的测站距震源点 12 公里，约两秒收到 P 波。再假定从收到第一条信号到算出警报并传到用户共用 3 秒，警报约在震后第 5 秒到达。用 S 波首到作为简化参照，距震源点 60 公里的地点约第 17.1 秒收到 S 波，可能有约 12.1 秒间隔。距震源点 14 公里的地点约第 4 秒收到，早于警报。真实系统的探测和传输时间随事件和接收方式而变，一些地点的最强震动也可能出现在其后的面波阶段。[^alert]
 
 ## 跨域连接
 
@@ -77,9 +79,10 @@ $$
 [^catalog]: U.S. Geological Survey，[1994 年北岭地震目录](https://earthquake.usgs.gov/earthquakes/eventpage/ci3144585/executive)，位置、原时及震级。
 [^wald]: Wald, D. J., Heaton, T. H. & Hudnut, K. W., [“The Slip History of the 1994 Northridge, California, Earthquake Determined from Strong-Motion, Teleseismic, GPS, and Leveling Data”](https://central.scec.org/publication/239), *Bulletin of the Seismological Society of America* 86, S49–S70 (1996)，断层几何、地震矩和联合反演。
 [^tarzana]: Spudich, P., Hellweg, M. & Lee, W. H. K., [“Directional Topographic Site Response at Tarzana Observed in Aftershocks of the 1994 Northridge, California, Earthquake”](https://pubs.usgs.gov/publication/70019342), *Bulletin of the Seismological Society of America* 86, S193–S208 (1996)。
-[^local]: U.S. Geological Survey，[*The 1994 Northridge Earthquake: Local Effects*](https://pubs.usgs.gov/of/1996/0263/report.pdf)，Open-File Report 96-263，塔扎纳章节。
+[^local]: U.S. Geological Survey，[*The 1994 Northridge Earthquake: Local Effects*](https://pubs.usgs.gov/of/1996/ofr-96-0263/localeff.htm)，Open-File Report 96–263，塔扎纳章节。
 [^reid]: Reid, H. F., [*The Mechanics of the Earthquake*](https://publicationsonline.carnegiescience.edu/publications_online/earthquake_volume.pdf), California Earthquake Commission Report, Vol. II, 1910。
 [^usgs]: U.S. Geological Survey，[Seismographs – Keeping Track of Earthquakes](https://www.usgs.gov/programs/earthquake-hazards/seismographs-keeping-track-earthquakes)，地震波与多站定位。
+[^location]: Havskov, J., Bormann, P. & Schweitzer, J.，[Seismic Source Location](https://doi.org/10.2312/GFZ.NMSOP-2_IS_11.1)，德国地球科学研究中心《地震观测实践手册》资料页 11.1，起裂点与矩心的定义。
 [^cgs]: California Geological Survey，[Northridge 强震动资料报告](https://www.conservation.ca.gov/cgs/pages/program-smi/reports/eqdata/osms94-07.aspx)，局地强震观测与机制。
 [^mag]: U.S. Geological Survey，[Magnitude Types](https://www.usgs.gov/programs/earthquake-hazards/magnitude-types)，矩震级的单位换算及其他震级标尺。
 [^hanks]: Hanks, T. C. & Kanamori, H., [“A Moment Magnitude Scale”](https://doi.org/10.1029/JB084iB05p02348), *Journal of Geophysical Research* 84, 2348–2350 (1979)。

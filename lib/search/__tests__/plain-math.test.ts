@@ -24,6 +24,24 @@ describe("plainMath", () => {
 });
 
 describe("replaceSearchMath", () => {
+  it.each(["0.013,0.020,0.070,0.200", "a=0.2,b=0.4", "(1/2,1/2)", "O(n)", "2m", "[L(X),U(X)]"])(
+    "recognizes unadorned algebra %s",
+    (tex) => expect(replaceSearchMath(`算式 $${tex}$。`)).toBe(`算式  ${tex} 。`),
+  );
+
+  it.each([
+    "US$5.00, C$7.00. Let ",
+    "CAD$25 / US$20. Let ",
+    "It costs $5, so ",
+    "Budget $2.5m ",
+    "Budget $2.5m (see price_list), with ",
+    "Price ($2.5m)",
+    "Price [$2.5m]",
+    String.raw`It costs $5 (see C:\Work\notes); use `,
+  ])("preserves the price and still reads the next formula after %s", (context) => {
+    expect(replaceSearchMath(`${context}$x=2$.`)).toBe(`${context} x=2 .`);
+  });
+
   it.each([
     "[0,1]",
     "(-2.5, 3]",
@@ -73,6 +91,11 @@ describe("replaceSearchMath", () => {
 });
 
 describe("toSearchableText math", () => {
+  it("does not interpret a table separator as an expression", () => {
+    expect(isInlineMath(" | ")).toBe(false);
+    expect(toSearchableText(String.raw`| $30^\circ$ | $\pi/6$ |`)).toContain("π/6");
+  });
+
   it("shows the convergence sentence without TeX source", () => {
     const text = toSearchableText(CONVERGENCE);
     expect(text).toContain("中心极限定理");

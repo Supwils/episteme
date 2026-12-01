@@ -16,7 +16,7 @@
   },
   "/computer-science/algorithms/approximate-nearest-neighbor-search": {
     "t": "近似最近邻搜索",
-    "e": "高维空间里精确最近邻会退化成暴力扫描，近似最近邻于是成为向量数据库与检索增强生成的地基；本文比较理论最干净的局部敏感哈希与工程上胜出的图索引两条路线。",
+    "e": "比较精确扫描、局部敏感哈希、分层图和乘积量化。复算碰撞、编码大小与带过滤的召回，说明精排能修正哪些误差。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/attention-and-transformers": {
@@ -71,7 +71,7 @@
   },
   "/computer-science/algorithms/dynamic-programming": {
     "t": "动态规划",
-    "e": "“动态规划”这个名字是Bellman为了让军方资助人无法反对而取的；本文澄清DP不是某个固定算法，而是复用重叠子问题解的思路，从斐波那契数列讲起。",
+    "e": "以斐波那契、最长递增子序列、编辑距离和硬币交换说明状态如何记录后续决定所需的信息，并区分表格大小、方案回溯和伪多项式时间。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/edit-distance-algorithms": {
@@ -131,7 +131,7 @@
   },
   "/computer-science/algorithms/huffman-coding": {
     "t": "霍夫曼编码",
-    "e": "1951年，学生Huffman为免去Fano课程的期末考试，找到了比Shannon-Fano更优的编码：用贪心反复合并频率最低的两个符号；本文讲构造过程并证明其最优性。",
+    "e": "已知一组符号的频率，怎样让二进制前缀码占用最少的位？从六符号算例出发，证明合并两个最小权重为何最优，并对照 DEFLATE、JPEG 和 HPACK 解释实际格式的约束。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/k-means-clustering": {
@@ -151,7 +151,7 @@
   },
   "/computer-science/algorithms/lru-cache-eviction": {
     "t": "LRU 缓存淘汰算法",
-    "e": "缓存满了该删哪一项？LRU淘汰最久未被访问的条目；本文讲缓存替换问题，以及栈性质为何让LRU不会出现Bélády异常，并给出哈希表加双向链表的O(1)实现。",
+    "e": "从十二次访问复算 LRU 与 FIFO 的缺页，再比较哈希链表、硬件树形近似和数据库缓冲池怎样权衡最近性、扫描和写回。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/mapreduce": {
@@ -231,7 +231,7 @@
   },
   "/computer-science/algorithms/sat-solving": {
     "t": "SAT 求解",
-    "e": "1971年库克证明SAT是NP完全问题，但工业级求解器仍能解开含百万变量的实例；本文从DPLL的回溯与单元传播讲到CDCL的冲突驱动子句学习。",
+    "e": "SAT 的 NP 完全性把多项式时间求解与 P 对 NP 联系起来。用三个变量的算例看懂单元传播如何省去枚举，以及冲突学习和竞赛实测各能说明什么。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/segment-trees": {
@@ -366,7 +366,7 @@
   },
   "/computer-science/concepts/concurrency": {
     "t": "并发与并行",
-    "e": "2004年英特尔放弃4GHz的奔腾4计划转向多核，功耗与散热终结了单核提速；本文澄清并发不等于并行，讲进程与线程，以及竞态条件和互斥。",
+    "e": "用两次原子更新之间的时序区分竞态和数据竞争，结合 Dijkstra 原稿与探路者号事故说明互斥、计数许可和优先级继承，再按固定工作量复算多核加速。",
     "d": "computer-science"
   },
   "/computer-science/concepts/consensus-algorithms": {
@@ -401,17 +401,17 @@
   },
   "/computer-science/concepts/data-structures": {
     "t": "数据结构",
-    "e": "同样的16GB内存可以用十几种方式组织数据，选择决定了程序的快慢甚至问题能否解决；本文澄清数据结构不是存储格式，讲四种基础结构，并用摊还分析解释末尾追加为何是O(1)。",
+    "e": "比较按位置、按键和按范围的操作。复算动态数组扩容、B+ 树页树高与跳表层级，辨认常数、期望和最坏界各在何处适用。",
     "d": "computer-science"
   },
   "/computer-science/concepts/database-indexing-and-query-optimization": {
     "t": "数据库索引与查询优化",
-    "e": "十亿行的表没有索引要扫描几十分钟，有了合适的索引只需几毫秒；本文说明索引并非越多越好，讲数据库索引的主力B树及各种索引类型。",
+    "e": "用 B 树页数和执行计划拆解索引的作用，理解覆盖索引、回表、复合索引与基数估计如何影响查询成本。",
     "d": "computer-science"
   },
   "/computer-science/concepts/databases-transactions": {
     "t": "数据库与事务",
-    "e": "两台ATM同时取款可能只扣一次钱，写到一半断电又会留下半条账；本文从这两个场景出发，说明数据库不只是存数据的地方，并讲事务的ACID四个承诺。",
+    "e": "从丢失更新和转账反例入手，理解 ACID、预写日志、快照读与可串行化各自承诺什么。",
     "d": "computer-science"
   },
   "/computer-science/concepts/deadlock-conditions": {
@@ -566,7 +566,7 @@
   },
   "/computer-science/concepts/message-queues-and-streaming": {
     "t": "消息队列与流处理",
-    "e": "LinkedIn数十条点对点数据管道带来O(n²)的连接复杂度，他们为此发明了统一日志Kafka；本文说明消息队列不只是缓冲区，比较两种核心范式，并讲Kafka的设计。",
+    "e": "从 LinkedIn 的 Kafka 统一日志出发，比较队列确认、流式重放、窗口水位线和恰好一次处理的边界。",
     "d": "computer-science"
   },
   "/computer-science/concepts/microservices-architecture": {
@@ -651,7 +651,7 @@
   },
   "/computer-science/concepts/recursion": {
     "t": "递归",
-    "e": "递归用自身定义自身，是许多算法和数据结构的钥匙，这种能力并非编程语言生来就有；本文澄清递归不等于循环，用汉诺塔和目录遍历演示，并强调必须有终止条件。",
+    "e": "从汉诺塔、目录遍历和斐波那契数理解递归，区分终止证明、调用总数、栈深度和尾调用。",
     "d": "computer-science"
   },
   "/computer-science/concepts/reinforcement-learning-concept": {
@@ -1445,8 +1445,8 @@
     "d": "computer-science"
   },
   "/computer-science/theory/chandy-lamport-1985-snapshots": {
-    "t": "Chandy–Lamport 1985：标记消息怎样把全局状态收成一致割",
-    "e": "1985年Chandy与兰波特提出分布式快照算法，靠沿FIFO通道发送标记消息记录出一致割；本文澄清快照不需要全员同时按快门，并辨析它证明了什么。",
+    "t": "钱迪–兰波特快照如何记录在途消息",
+    "e": "两台机器可以在不同时刻保存各自的状态。标记借助先进先出的通道划定每个方向上应记下的在途消息，使合成后的状态仍符合原计算的因果关系。",
     "d": "computer-science"
   },
   "/computer-science/theory/circuit-complexity": {
@@ -1466,7 +1466,7 @@
   },
   "/computer-science/theory/computational-complexity": {
     "t": "计算复杂性理论",
-    "e": "1971年库克提出P是否等于NP，这个问题牵动密码学的根基和AI的边界，至今未解；本文澄清难题不等于不可计算，并讲P与NP的定义。",
+    "e": "从库克与卡普的原论文出发，区分可计算性、最坏情况与归约。用布尔公式到团的例子解释 NP 完全性，再说明随机验证与近似下界各自的条件。",
     "d": "computer-science"
   },
   "/computer-science/theory/computational-geometry": {
@@ -1475,8 +1475,8 @@
     "d": "computer-science"
   },
   "/computer-science/theory/cook-1971-np-completeness": {
-    "t": "Cook 1971：定理证明手续的复杂度怎样把 SAT 写成 NP 完全",
-    "e": "1971年库克在STOC上发表《定理证明程序的复杂性》，把非确定性机器的接受计算写成公式，证明SAT是NP完全的；本文澄清完全性不等于没有算法，也区别于1972年的多一归约。",
+    "t": "Cook 1971：怎样把接受计算写成布尔公式",
+    "e": "库克把一次非确定性计算的全部条件写进布尔公式。找一组满足赋值就能找到接受路径，问公式的否定是否恒真则要翻转答案。两种问法对应不同的归约。",
     "d": "computer-science"
   },
   "/computer-science/theory/counting-complexity": {
@@ -1685,8 +1685,8 @@
     "d": "computer-science"
   },
   "/computer-science/theory/karp-1972-reducibility": {
-    "t": "Karp 1972：组合问题之间的可归约性怎样把二十一个问题写成多项式完全",
-    "e": "1972年卡普在《组合问题之间的可归约性》中用多一归约从SAT出发，证明二十一个组合问题都是NP完全的；本文澄清完全性不等于旅行商问题没有算法，并辨析它证明了什么。",
+    "t": "卡普的二十一个组合问题，从布尔公式到团",
+    "e": "给布尔公式里的文字画出顶点，以相容边连出一个团，就能让图回答公式是否可满足。卡普用这类保持答案的归约，把可满足性和二十个组合问题联系起来。",
     "d": "computer-science"
   },
   "/computer-science/theory/karp-lipton-1980": {
@@ -1715,23 +1715,23 @@
     "d": "computer-science"
   },
   "/computer-science/theory/lamport-1974-bakery": {
-    "t": "Lamport 1974：面包店算法怎样给互斥加上先来先服务",
-    "e": "1974年兰波特提出面包店算法：进程像顾客一样取号排队，从而为互斥加上先来先服务；本文讲门口、号码，以及读可以出错、写必须正确的前提，并辨析它证明了什么。",
+    "t": "兰波特面包店算法如何让共享内存中的请求排队",
+    "e": "两台机器可以领到同号，仍能按机器编号排出进入临界区的次序。算法只允许各自写自己的寄存器，并处理读写重叠时的读数不确定性。",
     "d": "computer-science"
   },
   "/computer-science/theory/lamport-1978-clocks": {
-    "t": "Lamport 1978：先于关系怎样把分布式事件收成不靠墙钟的偏序",
-    "e": "1978年兰波特用“先于”关系把分布式事件排成不依赖墙钟的偏序，并用逻辑时钟扩展为全序；本文澄清时钟编号不是时刻，全序也不是唯一的历史。",
+    "t": "兰波特逻辑时钟如何给分布式事件排序",
+    "e": "同一进程的事件次序与消息的发送、接收关系，可以约束全局排序。三个进程的算例展示逻辑时间戳怎样生成，以及哪些先后仍由约定决定。",
     "d": "computer-science"
   },
   "/computer-science/theory/lamport-1979-sequential-consistency": {
-    "t": "Lamport 1979：顺序一致性怎样把多处理器程序收成某一条尊重程序序的交错",
-    "e": "1979年兰波特定义顺序一致性：多处理器的执行结果应等同于某一条尊重各自程序顺序的交错；本文用互斥例子和两条充分条件说明，并区分它与缓存连贯和线性化。",
+    "t": "Lamport 1979：两次读零能否排进同一条交错",
+    "e": "两个处理器各自先写后读，却都读到零。兰波特用这个互斥例子说明，整台机器还需要一条能解释全部读值、且尊重各处理器程序顺序的全局交错。",
     "d": "computer-science"
   },
   "/computer-science/theory/levin-1973-universal-search": {
-    "t": "Levin 1973：通用顺序搜索怎样把 NP 搜索写成一个万能问题",
-    "e": "1973年列文在一篇两页短讯中提出通用顺序搜索，把NP类搜索问题写成“万能问题”，与库克的工作平行；本文澄清万能搜索不等于没有算法，并辨析它证明了什么。",
+    "t": "列文的通用搜索怎样把答案带回原问题",
+    "e": "列文的搜索归约不仅要变换问题，还要在两边翻译证据。用填格和图着色的算例，可以检查判断是否有解与交回一个解之间的差别。",
     "d": "computer-science"
   },
   "/computer-science/theory/logic-and-computation": {
@@ -1815,8 +1815,8 @@
     "d": "computer-science"
   },
   "/computer-science/theory/savitch-1970-theorem": {
-    "t": "Savitch 1970：非确定性空间怎样被确定性平方空间模拟",
-    "e": "1970年萨维奇证明，非确定性空间s(n)可以被确定性空间s(n)²模拟，方法是在格局图上递归地取中点；本文澄清这既不是P对NP，也没有解决NL对L。",
+    "t": "Savitch 1970：把路径折半来省空间",
+    "e": "萨维奇把一条可能很长的接受路径拆成两段，先后复用同一块空间。从格局的长度和对半的层数，可以算出确定性模拟的平方空间上界。",
     "d": "computer-science"
   },
   "/computer-science/theory/shapiro-2011-crdts": {
@@ -1845,8 +1845,8 @@
     "d": "computer-science"
   },
   "/computer-science/theory/turing-1936-halting": {
-    "t": "1936：图灵证明没有一般过程能判定机器是否无圆",
-    "e": "1936年艾伦·图灵证明：没有一般过程能在有限步内判定任意机器是否无圆。无圆指印出无穷多个第一类符号，有圆只印有限个。这不是后来所称的停机。更正刊于1937年。",
+    "t": "图灵 1936：怎样证明一般的判定手续不存在",
+    "e": "图灵先证明无法通判机器会不会一直产出数字，再证明无法通判它是否曾印出 0。第 11 节用后一个结果证明逻辑判定问题无解。沿原文拆开三问，也能看懂 1937 年更正改了哪一步。",
     "d": "computer-science"
   },
   "/computer-science/theory/valiant-1979-permanent": {
@@ -1860,8 +1860,8 @@
     "d": "computer-science"
   },
   "/computer-science/theory/yao-1979-communication-complexity": {
-    "t": "Yao 1979：分布式计算的复杂度问题怎样把通信写成资源",
-    "e": "1979年姚期智在STOC上提出通信复杂度，把两方协议中交换的比特数当作资源，并把随机协议的分析转成对最坏输入分布的分析；本文澄清它不是网络课程。",
+    "t": "Yao 1979：两个人合看一张表，要交换多少比特",
+    "e": "一方只知道行号，另一方只知道列号。姚期智用二者交换的比特数计量查出答案的代价，并用矩形分解和随机相等性说明哪些信息必须传递。",
     "d": "computer-science"
   },
   "/computer-science/theory/yao-1982-trapdoor-functions": {

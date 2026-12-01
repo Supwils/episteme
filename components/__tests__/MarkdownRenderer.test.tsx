@@ -390,6 +390,16 @@ describe("MarkdownRenderer unsafe URLs", () => {
 });
 
 describe("MarkdownRenderer math", () => {
+  it("renders decimal sequences and function notation without consuming adjacent prices", () => {
+    const prices = "US$5.00, C$7.00. A second bid was $5, so ";
+    const { container } = render(
+      <MarkdownRenderer content={`${prices}$x=2$. 取 $0.013,0.020,0.070,0.200$ 和 $N(0,1)$。`} />,
+    );
+    expect(container.textContent).toContain(prices);
+    expect(Array.from(container.querySelectorAll('[role="math"]'), (node) => node.getAttribute("aria-label")))
+      .toEqual(["x=2", "0.013,0.020,0.070,0.200", "N(0,1)"]);
+  });
+
   it("renders the P vs NP article's plain relations without consuming prices or code", () => {
     const { container } = render(
       <MarkdownRenderer

@@ -1,7 +1,7 @@
 ---
 title: 数据库与事务
 title_en: Databases and Transactions
-summary: "两台ATM同时取款可能只扣一次钱，写到一半断电又会留下半条账；本文从这两个场景出发，说明数据库不只是存数据的地方，并讲事务的ACID四个承诺。"
+summary: "从丢失更新和转账反例入手，理解 ACID、预写日志、快照读与可串行化各自承诺什么。"
 status: published
 updated: 2026-09-09
 category: 系统与架构
@@ -31,35 +31,31 @@ related:
 
 # 数据库与事务
 
-设想一个最朴素的取款程序：先读出账户余额，减去取款金额，再把新余额写回。当两台 ATM 在同一瞬间为同一个账户执行这段逻辑——都读到了 1000 元、都各自算出 900 元、都写回 900 元——结果是取走了 200 元，账户却只少了 100 元。再设想写回的那一刻服务器恰好断电：扣款记下了一半，钱却没真正划走。
+设想用两次柜员操作演算余额。两个程序各自读到 1000 元，各减 100 元，再把算出的 900 元写回。最后余额是 900 元，而两次各扣 100 元串行执行应剩 800 元。这个现象叫丢失更新。另一个问题出现在转账中：如果扣款和入账分属两次独立提交，在中间崩溃时，就可能只记下扣款。
 
 这类"并发"与"崩溃"交织出的错误，正是数据库系统要解决的核心问题：**当多件事同时发生、当机器随时可能崩溃，如何确保数据的正确性？**
 
 ## 破除误解：数据库不只是"存数据的地方"
 
-普通人通常把数据库理解为一种更高级的 Excel——用于存储和查询数据。这个理解缺少了最重要的部分：**数据库的核心价值不在于存储，而在于保证并发访问下的数据正确性。**
-
-如果只需要存数据，文件就够了。数据库的独特贡献是：在数千个用户同时读写、服务器随时可能断电崩溃的环境下，保证每一笔操作要么完整成功，要么完全没有发生——不存在"一半完成"的状态。把"正确性"从应用代码里抽成系统契约，才让业务逻辑可以假设世界是一致的；否则每个模块都要自己防并发与崩溃，复杂度会爆炸。
-
-这个保证，在数据库领域叫做**事务（Transaction）**，它的形式化属性叫 **ACID**。
+数据库可以把一组修改组织成**事务（Transaction）**。数据库内的事务性变更可以一起提交或一起回滚；发短信、吐钞等外部动作需要另行协调，因为数据库回滚无法收回已完成的外部动作。应用仍要决定哪些操作属于一笔业务，以及怎样检查结果。**ACID** 归纳了事务系统对这类工作的几项承诺。
 
 ## 历史：从文件到关系型数据库
 
 **1960 年代：层次型与网状型数据库**
 
-早期数据库（如 IBM IMS，1966）使用树状（层次型）或图状（网状型）结构存储数据，查询需要程序员按照特定路径导航——就像在文件系统里沿着目录路径查找。这种结构与物理存储强耦合，更换存储格式就要重写所有查询代码。
+早期的层次型和网状型数据库允许程序员沿预先定义的访问路径找到数据。应用通常依赖这些路径，改变记录之间的导航结构时，相关查询也可能需要改写。
 
 **1970 年：关系模型的革命**
 
 1970 年 6 月，IBM 研究员埃德加·科德（Edgar F. Codd）发表了论文《大型共享数据库数据的关系模型》（A Relational Model of Data for Large Shared Data Banks），对象见 [[codd-1970-relational|Codd 1970]]。这篇不到 12 页的论文，彻底改变了数据库的设计方式。
 
-科德的核心思想：把数据表示成**关系（Relation）**，也就是我们熟悉的**表（Table）**。数据之间的关联不通过指针或路径，而通过**值的匹配**（外键）表达。查询用数学上的**关系代数**描述——这为后来的 SQL 奠定了理论基础。
+科德把数据表示为**关系（Relation）**，也就是可以用表格展示的元组集合。两张表可以根据值匹配来关联，外键则负责声明和约束某些引用关系。关系代数等形式化工具为后来的查询语言奠定了基础。
 
-关系模型的优雅之处：数据的逻辑结构与物理存储完全解耦。程序员只需说"我想要什么数据"，不需要说"如何找到它"——这是声明式（declarative）查询的开端。解耦的另一面是：优化器必须足够聪明，否则声明式会变成性能陷阱；索引、统计信息与执行计划，正是把"说什么"重新翻译成"怎么做"的工程层。
+关系模型给查询提供了不依赖具体访问路径的逻辑表达。同一查询可以在改变物理布局后照常运行，性能则可能变化。[[database-indexing-and-query-optimization|索引、统计信息与执行计划]]处理的是从查询到可执行路径的转换。
 
 **1974 年：SQL 的诞生**
 
-IBM 在科德工作的基础上，开发了 SEQUEL 语言（后改名为 SQL，Structured Query Language）。SQL 是第一个成功的声明式查询语言：
+Donald Chamberlin 和 Raymond Boyce 于 1974 年发表了 SEQUEL 论文，后来语言名称简化为 SQL。下面的 SQL 用表、筛选条件和排序描述所需结果：
 
 ```sql
 -- 找出所有余额超过 10000 元的活期账户
@@ -74,75 +70,65 @@ ORDER BY balance DESC;
 
 ## ACID：事务的四个承诺
 
-事务概念的成形有清晰的文献轨迹。1981 年，吉姆·格雷（Jim Gray）在 VLDB 上发表《The Transaction Concept: Virtues and Limitations》，把事务系统化为"要么全做、要么不做"的一致性单元，给出了整个领域沿用至今的词汇。跨节点原子提交的阻塞协议见 [[gray-1978-two-phase-commit|Gray 1978 两阶段提交]]，那一页不是本页的隔离级别。1983 年，特奥·哈尔德（Theo Härder）和安德烈亚斯·罗伊特（Andreas Reuter）在《ACM Computing Surveys》的论文《Principles of Transaction-Oriented Database Recovery》中，把事务的核心保障归纳为 ACID 这四个属性——这个缩写正是他们造的（实际上 IBM IMS 系统早在 1973 年就实现了 ACID 事务，但术语是后来命名的）：
+1981 年，Jim Gray 在 VLDB 论文中用原子性、持久性和一致性描述事务。1983 年，Theo Härder 与 Andreas Reuter 将原子性、一致性、隔离性和持久性归纳为 ACID。跨节点的事务还需要让参与者接受同一个提交决定，[[gray-1978-two-phase-commit|两阶段提交]]解决的是这个问题。
 
-**原子性（Atomicity）**：事务是不可分割的最小单元。银行转账：从 A 账户扣钱 + 向 B 账户加钱，必须同时成功或同时失败——不能只执行一半。
+**原子性（Atomicity）**：提交或回滚以事务为单位。转账通常要让扣款和入账都在同一事务里，并在提交前确认两项业务操作确实执行了：
 
 ```sql
-BEGIN TRANSACTION;
-  UPDATE accounts SET balance = balance - 100 WHERE id = 'A';
-  UPDATE accounts SET balance = balance + 100 WHERE id = 'B';
-COMMIT;  -- 两条语句要么都生效，要么都不生效
+BEGIN;
+  UPDATE accounts SET balance = balance - 100
+    WHERE id = 'A' AND balance >= 100 RETURNING id;
+  UPDATE accounts SET balance = balance + 100
+    WHERE id = 'B' RETURNING id;
+-- 调用方确认两条语句各返回一行后 COMMIT，否则 ROLLBACK。
 ```
 
-**一致性（Consistency）**：事务执行前后，数据库必须从一个有效状态转换到另一个有效状态。"有效"由数据库约束定义（如账户余额不能为负、外键必须存在）。
+**语句执行成功仍可能没有更新任何行**。假设 `id` 是主键，A 有 1000 元，表中没有 B。第一条语句返回一行，第二条返回零行。PostgreSQL 的 `UPDATE 0` 不报错。若这时仍提交，账上就只有 900 元；按事务边界回滚才会恢复到 1000 元。[PostgreSQL 18 对 UPDATE 返回结果的说明](https://www.postgresql.org/docs/18/sql-update.html#SQL-UPDATE-OUTPUTS)
 
-**隔离性（Isolation）**：并发执行的事务，彼此之间不应相互干扰——每个事务运行时，就像系统中只有它一个事务在运行。这是最难实现的属性，也是性能与正确性之间最大的权衡点。
+**一致性（Consistency）**：完成事务后应保持定义好的数据约束，例如主键唯一、外键有效、余额非负。数据库只能执行已声明的约束，业务特有的规则也要由事务逻辑检查。上面的两行检查就是一例。
 
-**持久性（Durability）**：一旦事务提交，其结果必须永久保存，即使随后发生服务器崩溃、断电。实现方式是**预写日志（Write-Ahead Log，WAL）**：修改真正写入磁盘之前，先把操作记录到日志文件。
+**隔离性（Isolation）**：隔离级别定义并发事务可以观察到什么，以及哪些执行结果允许提交。可串行化要求已提交事务可按某个串行顺序解释，较弱级别允许更多交错。
 
-WAL 的工作机制值得拆开看，它是持久性、原子性和性能三者的交汇点：
+**持久性（Durability）**：事务确认提交后，系统应能在承诺覆盖的故障类型下恢复它的效果。常用方法是**预写日志（Write-Ahead Log，WAL）**。
 
-- **先日志，后数据**：任何数据页落盘之前，描述这次修改的日志记录必须先落盘。这样崩溃后总能凭日志重建现场。
-- **提交即刷日志**：`COMMIT` 返回成功的那一刻，只需保证日志已顺序追加到磁盘；被修改的数据页可以留在内存里慢慢写。数据库借此把昂贵的随机写换成了便宜的顺序追加——这是 WAL 同时提升持久性和写性能的关键。
-- **崩溃恢复 = 重做 + 撤销**：重启后重放日志把已提交的修改重做（redo），把没提交完的事务撤销（undo），数据库回到"所有已提交事务生效、所有未完成事务如同从未发生"的状态。
+- **先日志，后数据**：数据库将某项变更写进数据文件之前，要先把对应 WAL 刷到持久存储。恢复时可以从合适的起点重放尚未反映到数据文件的日志。
+- **确认时点取决于提交策略**：PostgreSQL 的常规同步提交在返回成功前确保事务的 WAL 已刷盘，被修改的数据页可以稍后写。异步提交可提前返回，故障时近期获确认的事务可能丢失，但恢复保持事务原子性。
+- **写日志与恢复事务状态是不同步骤**：IBM 的 ARIES 在重启时先重演需要重做的历史记录，包括后来要撤销的事务，然后执行撤销。使用 WAL 的数据库可以采用不同的恢复步骤。
 
-这套恢复框架的成熟形态是 IBM 研究院的 ARIES 算法，由 C. Mohan 等人 1992 年发表于《ACM Transactions on Database Systems》。它的一个著名口号是"repeating history"：恢复时先把数据库重演到崩溃瞬间的原样，再从容撤销未提交的事务。今天 PostgreSQL、MySQL InnoDB、SQL Server 的恢复子系统，本质上都是 ARIES 的变体；SQLite 的 WAL 模式则是同一思想的精简实现（见 [[sqlite-internals|SQLite 内核剖析]]）。
+Mohan 等人发表的 ARIES 论文说明了日志如何支持重做与撤销。PostgreSQL 和 [[sqlite-internals|SQLite]] 也用 WAL，但它们的日志形式和恢复机制各自定义。阅读提交保证时，还要看配置所指的是本地磁盘还是副本，以及要承受的是进程崩溃、单机故障还是站点丢失。
 
 ## 隔离级别：正确性与性能的权衡
 
-完全的隔离性（Serializable，可串行化）意味着并发事务的执行结果等同于某种顺序执行——代价是极低的并发性（因为需要大量锁）。对象级的[[herlihy-wing-1990|线性化]]是另一张合同，管的是单对象操作何时看起来像瞬时发生，不是多行事务的隔离级别。实践中，SQL 标准定义了四个隔离级别：
+可串行化（Serializable）要求成功提交的事务效果等同于某种逐个执行的顺序。并发代价取决于实现和访问冲突，有的系统让冲突事务等待，有的检测依赖后中止并要求重试。对象级的[[herlihy-wing-1990|线性化]]约束操作与实时顺序的关系。下表是 SQL 标准允许各级别出现的异常；具体产品可以提供更强的保证：
 
-| 隔离级别 | 脏读 | 不可重复读 | 幻读 | 说明 |
+| 隔离级别 | 脏读 | 不可重复读 | 幻读 | 串行化异常 |
 |---------|------|-----------|------|------|
-| Read Uncommitted | 可能 | 可能 | 可能 | 最弱，性能最高 |
-| Read Committed | 不可能 | 可能 | 可能 | PostgreSQL 默认 |
-| Repeatable Read | 不可能 | 不可能 | 可能 | MySQL 默认 |
-| Serializable | 不可能 | 不可能 | 不可能 | 最强，性能最低 |
+| Read Uncommitted | 允许 | 允许 | 允许 | 允许 |
+| Read Committed | 禁止 | 允许 | 允许 | 允许 |
+| Repeatable Read | 禁止 | 禁止 | 允许 | 允许 |
+| Serializable | 禁止 | 禁止 | 禁止 | 禁止 |
 
 - **脏读**：读到其他事务尚未提交的数据（若那个事务回滚，读到的数据就是无效的）
 - **不可重复读**：同一事务内，两次读同一行，数据不同（因为其他事务在中间提交了修改）
-- **幻读**：同一事务内，两次相同查询返回了不同数量的行（因为其他事务插入或删除了行）
+- **幻读**：同一事务重新运行相同的条件查询时，另一事务的提交改变了匹配行集合，例如有行新近插入或更新后才符合条件。即使一进一出、总行数没变，匹配集合也已变。
 
-大多数 Web 应用使用 Read Committed 或 Repeatable Read，接受一定程度的异常，换取更高的并发性。选择隔离级别等于显式承认：哪些业务异常可以靠应用层重试或幂等消化，哪些必须由数据库挡住。把一切推到 Serializable，往往只是把锁竞争与中止率转移到用户可见的延迟上。
+PostgreSQL 18 默认使用 Read Committed，将 Read Uncommitted 按 Read Committed 处理，其 Repeatable Read 也阻止幻读。MySQL 8.4 的 InnoDB 默认使用 Repeatable Read，普通一致性读和锁定读各有规则。先用业务约束确定需要的保证，再按引擎、查询方式和争用情况判断代价。
 
 ### 快照读：MVCC 如何让读不阻塞写
 
-上面那张表隐含着"隔离 = 加锁"的假设，但现代数据库的主流做法是多版本并发控制（MVCC）。它的核心机制是：**写不覆盖旧值，而是生成一个新版本**。每行数据因此同时存在多个版本，各自携带版本号或时间戳。读事务开始时领到一个"快照"，之后看到的就是那个时刻的一致切面——写者在旁边改得再热闹，读者读的仍是历史版本，读写互不阻塞。
+MVCC 为行保留可见性不同的版本。快照在什么时候取得，取决于隔离级别和查询种类。以 PostgreSQL 18 的普通 `SELECT` 为例，设事务甲先读到库存 5，随后事务乙把它更新为 4 并提交，甲再查一次。在 Read Committed 下，第二条查询取得新的语句快照，可以读到 4；在 Repeatable Read 下，同一事务的普通查询仍使用首条非事务控制语句取得的快照，这个例子会继续读到 5。锁定读和更新还有自己的等待与重试规则。[PostgreSQL 18 事务隔离](https://www.postgresql.org/docs/18/transaction-iso.html)
 
-快照不是免费的午餐。旧版本必须保留到没有事务再需要它为止：PostgreSQL 把旧版本留在堆表里形成"死元组"，靠 `VACUUM` 后台清理；InnoDB 把旧版本存在 undo log 里。一个忘记关闭的长事务会拖住全库的清理进度，这是生产环境里真实的事故来源（现场细节见 [[postgresql-mvcc|PostgreSQL 的 MVCC 实现]]）。
+旧版本必须保留至相关快照都用不到为止。PostgreSQL 将行版本留在堆表里，`VACUUM` 回收已无法再被事务看到的版本；InnoDB 可借 undo 记录重构旧版本。长期持有旧快照会延后这部分清理（见 [[postgresql-mvcc|PostgreSQL 的 MVCC 实现]]）。普通快照读通常与行写并行，锁定读和结构修改仍可能等待。
 
-还有一个更隐蔽的坑：**快照隔离不等于可串行化**。经典反例是"写偏斜"（write skew）：医院规定至少一名医生在岗，两个医生各自查到"有两人在岗"、各自提交请假，两个事务检查都通过，合起来却无人值班。这类异常靠"各自读到的数据没变"检测不出来。早在 1995 年，Berenson 等人就在 SIGMOD 论文《A Critique of ANSI SQL Isolation Levels》中指出，SQL 标准用三种异常来定义隔离级别的做法根本不完备。工程上的启示是：约束若跨越多行，仅靠单行版本校验不够；要么显式加锁/物化约束，要么启用能检测读写依赖环的可串行化实现。
+**快照隔离下的写偏斜（write skew）**可以用两行排班记录复算。规则要求至少一人当班。两人各查一次快照，都看到 2 人，并只修改自己的记录；因为写入不同的行，两个事务都可能提交，留下 0 人当班。如果甲先串行完成，乙就只会读到 1 人，从而不请假；若乙先完成也一样。两个串行顺序都不能产生并发结果。Berenson 等人在 1995 年描述了这类超出脏读、不可重复读和幻读之外的现象。
 
-修补方案到 2008 年才出现：Cahill、Röhm 与 Fekete 在 SIGMOD 发表可串行化快照隔离（SSI）——在快照之上检测危险的读写依赖结构，发现可能成环就中止其中一个事务。PostgreSQL 9.1（2011 年）率先落地了 SSI，让 Serializable 级别第一次有了不依赖严格两阶段锁的实用实现。
+Cahill、Röhm 与 Fekete 在 2008 年给出可串行化快照隔离（SSI），从读写依赖监测可能成环的危险结构。PostgreSQL 9.1 引入 SSI。应用收到串行化失败 `40001` 时，应按新的快照重新执行整个事务，包含决定写什么的读取步骤。
 
 ## 索引：查询性能的核心
 
-没有索引的数据库，每次查询都要扫描整张表（Full Table Scan）。如果表有 1 亿行，一次 `WHERE email = 'user@example.com'` 的查询就需要检查 1 亿条记录——秒级延迟，完全不可用。
+无分区可裁剪或合适索引时，按邮箱查一张堆表可能需要扫描数据页。有了 B+ 树，可以先定位索引叶页：假设有一亿个项，每个叶页放 100 项，内部页各指向 100 个子页，各层装满，则页数由叶到根是 100 万、1 万、100、1。点查沿一条路径访问 4 个索引页，真正要读盘多少次取决于缓存，是否还需读表取决于所需列和可见性。
 
-**B+ 树索引**（大多数关系数据库的默认索引结构）把查询时间从 $O(n)$ 降低到 $O(\log n)$。但这个对数的底数不是 2，而是每个节点的扇出——B+ 树一个节点就是磁盘上的一页，能存数百到上千个键：
-
-```
-1 亿行，按扇出 1000 估算：1000³ = 10 亿
-树高只有约 3 层，根与上层节点常驻内存
-一次点查通常只需 1 次磁盘 I/O，而非扫描 1 亿行
-```
-
-（若误把它当二叉树算，$\log_2(10^8) \approx 27$ 层——那正是 B+ 树要避免的结果：每层都是一次磁盘寻道。）
-
-B+ 树特别适合**范围查询**（`WHERE age BETWEEN 20 AND 30`）——叶子节点形成链表，范围查询只需找到起点然后顺序遍历。
-
-**哈希索引**适合精确查询（`WHERE id = 12345`），查找时间 $O(1)$，但不支持范围查询。
+范围查询还要从起点沿叶页读到终点，返回范围越大，读页数越多。哈希索引能直接定位某个键的桶，碰撞与返回行数仍会增加工作量，桶也无法按键顺序扫描。
 
 ## NoSQL：关系模型的挑战者
 
@@ -157,7 +143,7 @@ Google（[[bigtable-2006|Bigtable]]，论文发表于 OSDI 2006）和 Amazon（D
 | 列族型 | Cassandra、HBase | 时序数据、大规模写入 |
 | 图数据库 | Neo4j、Amazon Neptune | 社交网络、推荐系统 |
 
-NoSQL 系统通常选择牺牲部分 ACID 属性（尤其是强一致性），换取更高的可用性和扩展性——这正是 CAP 定理（见后文）描述的权衡。牺牲不是免费午餐：最终一致意味着冲突解决、补偿事务与"读到旧数据"的产品设计必须前移到业务层。选 NoSQL，往往是在选一套不同的失败模式，而不是摆脱一致性问题。
+数据模型、事务范围与一致性策略可以分别选择。2007 年的 Dynamo 论文描述了为可用性容忍多个版本、再解决冲突的设计。文档数据库 MongoDB 则提供多文档事务，具体保证还受读写确认设置影响。评估一个系统时，应针对操作确认读到的版本、提交时的确认条件，以及事务覆盖哪些对象。
 
 ## CAP 定理与分布式一致性
 
@@ -165,26 +151,26 @@ NoSQL 系统通常选择牺牲部分 ACID 属性（尤其是强一致性），�
 
 - **一致性**：单对象读写可线性化，存在一种尊重实时次序的单副本顺序
 - **可用性**：非故障节点接到的每一个请求都必须返回
-- **分区容错性**：组件之间的邮件可以被丢掉
+- **分区容错性**：模型允许节点之间的消息持续丢失，保证须覆盖这类执行
 
 互联网环境下，丢信无法事先排除。这并不把 HBase、ZooKeeper、Cassandra 或 DynamoDB 整库永久标成 CP 或 AP。
 
-CAP 定理后来被精化为 PACELC 模型：即使没有分区，也存在延迟（L）与一致性（C）的权衡。日常流量下更常碰到的是这条 EL/EC 曲线：同步复制换强一致但写变慢，异步复制写快却可能读到陈旧副本。把"有没有分区"当成唯一开关，会低估平静时期的延迟—一致权衡。
+Abadi 的 PACELC 框架还讨论没有分区（Else）时的一致性与延迟取舍。一次读取如果等远端确认，就会多付通信时间；读取尚未追上写入的副本则可能得到旧值。是否需要等待，取决于协议、操作及它承诺的一致性。
 
 ## 代价与争议
 
 **ORM 的双刃剑**：对象关系映射（ORM，如 Hibernate、Django ORM）简化了数据库操作，但也遮蔽了 SQL 的运作方式，容易产生隐蔽的性能问题（如 N+1 查询问题：循环中每次迭代都触发一次数据库查询，导致 1000 条记录触发 1001 次查询）。ORM 适合表达领域对象，不适合代替执行计划意识：关键路径仍需看生成的 SQL、索引命中与事务边界，否则"写起来快"会变成"跑起来慢且难查"。
 
-**"NewSQL"的声称**：Google Spanner（论文发表于 OSDI 2012）、CockroachDB 等系统宣称同时提供 NoSQL 的水平扩展能力和传统关系数据库的 ACID 事务。Spanner 的关键装置是 TrueTime：数据中心的 GPS 接收机与原子钟给出的是一个带误差界的**时间区间**而非一个时刻；事务提交时若区间的"最早可能时刻"还没过完，就主动等它过去（commit-wait），用几毫秒的等待换来全球范围的外部一致性。CockroachDB 没有专用硬件，用混合逻辑时钟逼近同一目标。代价同样真实：这些系统的写延迟和运营成本显著更高，跨大洲的事务尤其昂贵。
+**分布式事务与外部一致性**：Spanner 的 2012 年论文描述了用 TrueTime 给出包含真实时刻的区间。协调者选择提交时间戳 $s$ 后，要等当前区间的最早可能时刻严格晚于 $s$，客户端才可观察到这次提交。这样，先完成的事务和其后才开始的事务会按实际先后排列。等待可以和部分副本通信重叠，耗时取决于时钟不确定性与部署条件。
 
-**科德原始论文的误解**：科德的关系代数中，NULL 值没有良好定义。SQL 对 NULL 的三值逻辑（TRUE/FALSE/UNKNOWN）是后来引入的，在许多情况下违反直觉。科德本人晚年对 SQL 的很多设计感到不满，认为 SQL 并没有忠实地实现关系模型。实践里最危险的不是 NULL 本身，而是谓词在 UNKNOWN 上静默丢行：用二值直觉写的过滤条件会悄悄缩小结果集，测试若只用"有值"样例，这类缺陷极难暴露。
+**空值与三值逻辑**：SQL 的 `WHERE` 只保留真值谓词。把 `2 NOT IN (1, NULL)` 拆成 `2 <> 1 AND 2 <> NULL`，左边是真，右边未知，整个条件为未知，使用它筛选时不留这一行。把 2 改成 1，左边已是假，合取结果就是假。测试过滤条件时要把空值这一类输入纳入。
 
 ## 跨域连接
 
-- **[[concurrency|并发与并行]]**：隔离性本质上是并发控制：完全串行化等价于给所有事务排一条全序，代价是并发度骤降。多版本并发控制换了个思路——让读者看到一个一致快照而不阻塞写者，把"排队"换成"多留几份历史"。推论是：隔离级别的选择等于选择容忍哪些异常，而不是选择要不要正确。
-- **[[logic|逻辑]]**：空值让查询语言变成三值逻辑，排中律随之失效：一个值等于自身不再恒真，否定式的集合判定碰上空值会返回未知，从而过滤掉全部行。可检验推论：凭二值直觉写出的谓词会静默丢行，而不是报错——这是最难察觉的一类缺陷。
+- **[[concurrency|并发与并行]]**。可串行化约束已经提交的结果。PostgreSQL 能让普通查询继续从快照读取，同时监视可能导致串行化异常的依赖。在有风险时，数据库可中止一个事务，应用应能重试整个事务。[PostgreSQL 18 可串行化隔离](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-SERIALIZABLE)
+- **[[logic|逻辑]]**：SQL 的三值逻辑里，若谓词是未知，其否定也未知，两者的析取仍未知。因此 `WHERE p OR NOT p` 可能丢掉让 `p` 取未知的行。多写一条 `IS NULL` 分支会改变条件的含义，应明确业务如何处理缺失。
 - **[[set-theory|集合论]]**：关系代数建立在集合与一阶谓词逻辑上，查询重写就是代数等价变换。但只有当算子真正满足交换、结合、分配律时，谓词下推与连接重排才安全；允许重复行的多重集语义，恰恰破坏了其中一部分等价。推论是：优化器的每一次重写，背后都有一条必须成立的代数恒等式。
-- **[[institutional-economics|制度经济学]]**：事务是一份可回滚的契约：双方义务要么同时生效，要么当作从未发生。复式记账把这条约束直接写进账簿结构——借贷必须相等，于是"半完成"在形式上无法表达，错账立刻显形。
+- **[[institutional-economics|制度经济学]]**：复式记账要求同一笔分录的借贷平衡，事务可以保证记账系统共同提交这些行。账簿平衡只能说明这一条规则通过，例如金额相等但收款方错误仍需要其他检查。如果另一项义务发生在数据库外，双方系统还要约定何时算完成以及如何更正。
 - **[[federalism|联邦制]]**：中央与地方失联时，地方是继续自行决策，还是停摆等待授权？这正是网络分区时的两难。可检验推论：把整个数据库永久标成一致优先或可用优先是错的，真正的选择粒度是具体操作——唯一性必须一致，浏览可以读旧。同理，跨节点的原子提交与共识密切相关，却受制于所有参与者能否准备完成。共识复制的是命令顺序，不是隔离级别本身，见 [[paxos-lamport-1998|兼职议会与 Paxos]]。
 
 ---
@@ -192,11 +178,16 @@ CAP 定理后来被精化为 PACELC 模型：即使没有分区，也存在延�
 ## 参考文献
 
 - Codd, E. F. *A Relational Model of Data for Large Shared Data Banks.* CACM 13(6), 1970.（关系模型原始论文）
-- Gray, J. "The Transaction Concept: Virtues and Limitations." *Proc. VLDB*, 1981.（事务概念的经典表述）
-- Härder, T. & Reuter, A. "Principles of Transaction-Oriented Database Recovery." *ACM Computing Surveys* 15(4), 1983.（ACID 术语的出处）
-- Mohan, C., Haderle, D., Lindsay, B., Pirahesh, H. & Schwarz, P. "ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging." *ACM Transactions on Database Systems* 17(1), 1992.（ARIES 恢复算法）
-- Berenson, H., Bernstein, P., Gray, J., Melton, J., O'Neil, E. & O'Neil, P. "A Critique of ANSI SQL Isolation Levels." *Proc. ACM SIGMOD*, 1995.（指出 SQL 隔离级别定义的不完备）
-- Cahill, M. J., Röhm, U. & Fekete, A. D. "Serializable Isolation for Snapshot Databases." *Proc. ACM SIGMOD*, 2008.（SSI，PostgreSQL 9.1 可串行化实现的理论基础）
+- Gray, J. [The Transaction Concept: Virtues and Limitations](https://web.stanford.edu/class/archive/cs/cs240/cs240.1106/readings/Gray81.pdf). *Proc. VLDB*, 1981.
+- Härder, T. & Reuter, A. [Principles of Transaction-Oriented Database Recovery](https://www.cs.cmu.edu/~dga/15-712/F07/papers/haerder83.pdf). *ACM Computing Surveys* 15(4), 1983.
+- Mohan, C., Haderle, D., Lindsay, B., Pirahesh, H. & Schwarz, P. [ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging](https://research.ibm.com/publications/aries-a-transaction-recovery-method-supporting-fine-granularity-locking-and-partial-rollbacks-using-write-ahead-logging). *ACM Transactions on Database Systems* 17(1), 1992.
+- Berenson, H., Bernstein, P., Gray, J., Melton, J., O'Neil, E. & O'Neil, P. [A Critique of ANSI SQL Isolation Levels](https://arxiv.org/abs/cs/0701157). *Proc. ACM SIGMOD*, 1995.
+- Cahill, M. J., Röhm, U. & Fekete, A. D. [Serializable Isolation for Snapshot Databases](https://people.eecs.berkeley.edu/~kubitron/courses/cs262a-F13/handouts/papers/p729-cahill.pdf). *Proc. ACM SIGMOD*, 2008.
+- Ports, D. R. K. & Grittner, K. [Serializable Snapshot Isolation in PostgreSQL](https://arxiv.org/abs/1208.4179). *Proc. VLDB Endowment* 5(12), 2012.
+- PostgreSQL 18：[异步提交](https://www.postgresql.org/docs/18/wal-async-commit.html)、[三值逻辑下的 NOT IN](https://www.postgresql.org/docs/18/functions-comparisons.html#FUNCTIONS-COMPARISONS-NOT-IN)。MySQL 8.4：[InnoDB 隔离级别](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)。
+- DeCandia, G. 等. [Dynamo: Amazon's Highly Available Key-value Store](https://web.stanford.edu/class/cs244/papers/amazon-dynamo-sosp2007.pdf). *SOSP*, 2007. [MongoDB 事务手册](https://www.mongodb.com/docs/manual/core/transactions/)。
+- Abadi, D. [Consistency Tradeoffs in Modern Distributed Database System Design](https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf). *IEEE Computer* 45(2), 2012.
+- Corbett, J. C. 等. [Spanner: Google’s Globally-Distributed Database](https://static.googleusercontent.com/media/research.google.com/zh-CN//archive/spanner-osdi2012.pdf). *OSDI*, 2012（§4.1.2、§4.2.1）。
 - Gray, J. & Reuter, A. *Transaction Processing: Concepts and Techniques.* Morgan Kaufmann, 1992.（事务处理的圣经级著作）
 - Hellerstein, J. M. & Stonebraker, M. *Readings in Database Systems.* 5th ed. MIT Press, 2015.（经典论文合集）
 

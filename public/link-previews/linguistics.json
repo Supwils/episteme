@@ -91,7 +91,7 @@
   },
   "/linguistics/history-typology-society/constructed-languages": {
     "t": "人工语言：从世界语到道本语",
-    "e": "人工语言是设计文档齐备的语言学对照组：从沃拉匹克、柴门霍夫的世界语与 1907 年伊多语分裂，到托尔金、克林贡语、逻辑语与道本语。",
+    "e": "从世界语与伊多语的宾格词尾，到电影里的克林贡语和日常使用的道本语，看一条语言规则怎样写进教材、由社群传递，又怎样在真实说话中变化。",
     "d": "linguistics"
   },
   "/linguistics/history-typology-society/endangered-language-revitalization": {
@@ -101,7 +101,7 @@
   },
   "/linguistics/history-typology-society/eskimo-snow-words-hoax": {
     "t": "爱斯基摩雪词神话：一个学术都市传说的完整解剖",
-    "e": "“爱斯基摩人有上百个雪词”起于博厄斯 1911 年的几个词根例子，数字是编的、“爱斯基摩”也不是一种语言；它的引用链被完整查清，成了学术错误的病理切片。",
+    "e": "四条雪词举例怎样变成九个、一百个和两百个？沿着原始引文与尤皮克语词典，查清词位、词形与地方雪地知识各自能说明什么。",
     "d": "linguistics"
   },
   "/linguistics/history-typology-society/how-yinz-became-a-city-word": {
@@ -111,12 +111,12 @@
   },
   "/linguistics/history-typology-society/language-contact": {
     "t": "语言接触、借词与混合",
-    "e": "语言接触发生在多语使用者的日常选择中：借词会被本地音系与形态重新分析，语码转换不是能力失败，结构借用通常是模式复制。",
+    "e": "从两份词典同列的“面包”出发，用双语会话、代词变化和厄瓜多尔录音区分借词、语码转换、模式复制与长期接触形成的系统。",
     "d": "linguistics"
   },
   "/linguistics/history-typology-society/language-families": {
     "t": "语系与比较方法",
-    "e": "从虚构词表寻找重复声音对应，区分同源、借用、祖音与共享创新，再比较内部重建、年代模型、孤立语言、手语和古DNA材料，让语系图的每条关系都能追踪证据。",
+    "e": "先从一张练习词表找声音对应，再查赫梯语的泥板拼写与印欧语系年代模型，区分同源、借用、祖音重建和分支断代各自需要的证据。",
     "d": "linguistics"
   },
   "/linguistics/history-typology-society/language-identity-power": {
@@ -136,12 +136,12 @@
   },
   "/linguistics/history-typology-society/primitive-languages-myth": {
     "t": "「原始语言」神话：一个被语言学自己推翻的排序",
-    "e": "十九世纪语言学把屈折语排在榜首、孤立语垫底，这张排行榜被语言学自己推翻：错误不在排序偏差，而在被排序的那个维度根本不存在。",
+    "e": "从一场球赛的图尤卡语词尾出发，查十九世纪语言演化的等级观如何形成，以及今天的田野工作与统计模型能怎样比较具体结构。",
     "d": "linguistics"
   },
   "/linguistics/history-typology-society/sociolinguistic-variation": {
     "t": "社会语言学变异",
-    "e": "社会语言学发现言语变异是有结构的：从玛莎葡萄园岛与纽约百货公司实验，到拉波夫 1969 年证明非裔美国人英语的系动词省略同样有规则。",
+    "e": "从纽约百货公司和玛莎葡萄园岛的调查，读懂发音变项的分母、系动词省略的条件与蒙特利尔法语的长期变化。",
     "d": "linguistics"
   },
   "/linguistics/methods-and-frontiers/computational-linguistics": {
@@ -156,7 +156,7 @@
   },
   "/linguistics/methods-and-frontiers/corpus-linguistics": {
     "t": "语料库语言学",
-    "e": "语料库是按研究目标设计的语言样本，规模大不能补救来源不明；1964 年的布朗语料库收录约 101 万词、五百篇 1961 年美国书面英语样本。",
+    "e": "从布朗语料库和英国国家语料库的计数口径出发，复算体裁混合、词例离散度和搭配分数，核查语料结论可以推广到哪里。",
     "d": "linguistics"
   },
   "/linguistics/methods-and-frontiers/experimental-linguistics": {
@@ -206,7 +206,7 @@
   },
   "/linguistics/sounds-and-signs/acoustic-phonetics": {
     "t": "声学语音学与语音测量",
-    "e": "声学测量的对象是气压变化而非音位：录音是一条测量链，采样率受奈奎斯特限制，基频不等于音高，元音空间还要处理说话者差异。",
+    "e": "从麦克风采样、时间窗到基频与共振峰，用可复算的例子说明哪些语音差别能测到，以及元音图和听辨实验的结果如何对照。",
     "d": "linguistics"
   },
   "/linguistics/sounds-and-signs/how-a-whistle-carries-a-sentence-across-a-valley": {
@@ -236,12 +236,12 @@
   },
   "/linguistics/sounds-and-signs/phonetics-and-ipa": {
     "t": "语音学与国际音标",
-    "e": "国际音标让研究者跨语言说明语音怎样发出与听见；它的前史包括贝尔 1867 年的“可视语言”与 1886 年帕西等人成立的语音教师协会。",
+    "e": "读懂音标表的行列、灰格和附标，用英语和普通话的送气例子分辨语音转写与音位分析，并检查鼻化符号的字符编码。",
     "d": "linguistics"
   },
   "/linguistics/sounds-and-signs/sign-language-research": {
     "t": "手语研究：一门学科的诞生",
-    "e": "1960 年前手语被默认不是语言：本篇从德雷佩神父的聋校、1880 年米兰会议与口语主义的世纪，讲到斯托科 1960 年的《手语结构》。",
+    "e": "从米兰大会的课堂语言决议、美国手语词典的词形排序，追到尼加拉瓜手语和儿童早期语言经验的研究。",
     "d": "linguistics"
   },
   "/linguistics/sounds-and-signs/sign-language-structure": {
@@ -251,12 +251,12 @@
   },
   "/linguistics/sounds-and-signs/speech-perception": {
     "t": "言语感知：从连续声波到离散单位",
-    "e": "语音信号是连续的，听者的体验却是离散的；本篇从哈斯金斯实验室的阅读机失败讲到 VOT 范畴边界、麦格克效应与运动理论之争。",
+    "e": "从哈斯金斯实验室的合成语音、ABX 辨别和 VOT 实验出发，比较词汇、邻音与口型怎样改变听者的分类。",
     "d": "linguistics"
   },
   "/linguistics/sounds-and-signs/tone-and-prosody": {
     "t": "声调与韵律",
-    "e": "声调不是东方语言的特色：WALS 统计的 527 种语言中 220 种有声调，撒哈拉以南非洲最密集。本篇讲调类、连读变调、语调、下阶与声调生成。",
+    "e": "比较声调、重音和语调怎样共用音高，读懂 WALS 的声调分类、阿坎语下阶与越南语调类的历史来源。",
     "d": "linguistics"
   },
   "/linguistics/sounds-and-signs/voice-onset-time": {
@@ -296,7 +296,7 @@
   },
   "/linguistics/words-sentences-meaning/morphological-productivity": {
     "t": "形态生产性：规则什么时候是活的",
-    "e": "-ness 几乎能加在任何形容词后，-th 却只剩化石：形态生产性是一个梯度，本篇讲如何用孤频词等指标度量它，以及阻塞与检索竞争的作用。",
+    "e": "从英语 -ness、-ity 和 -th 出发，区分已见词型、孤频词与新增词，借报纸语料和虚构词实验检验构词模式的可用范围。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/morphology": {
@@ -371,12 +371,12 @@
   },
   "/linguistics/writing-systems/origin-of-writing": {
     "t": "文字的起源：从记账到书写语言",
-    "e": "已知最早成系统的文字几乎都来自账房：谷物入库、牲畜清点与劳役配给。文字首先是行政技术，本篇比较美索不达米亚、埃及、中国与中美洲的证据。",
+    "e": "从乌鲁克泥板、阿拜多斯标签、商代甲骨与中美洲铭文出发，比较符号何时提供了记录语言的证据，以及这些证据如何定年。",
     "d": "linguistics"
   },
   "/linguistics/writing-systems/script-decipherment": {
     "t": "文字释读：未知符号怎样变成可检验的假说",
-    "e": "成功的释读是一套可公开检验的假说，不是灵光一现：罗塞塔石碑提供了平行文本，线性文字 B 靠内部结构论证，玛雅文字的释读则被类型学偏见推迟。",
+    "e": "以罗塞塔和菲莱王名、皮洛斯三脚器清单及玛雅抄本为例，看符号的读音和释义如何用其他文本反复核对。",
     "d": "linguistics"
   },
   "/linguistics/writing-systems/south-asian-scripts": {

@@ -6,7 +6,7 @@
   },
   "/sociology/concepts/deviance-and-social-control": {
     "t": "越轨与社会控制",
-    "e": "越轨指违反群体重要规范的行为或身份，不等于犯罪；涂尔干 1895 年把犯罪写成正常的社会事实，标签理论与医学化研究则追问谁有权定义越轨。",
+    "e": "把违规、被认定违规和后续机会分开考察，通过贝克尔的四格与佩杰的招聘实验理解社会控制如何运作。",
     "d": "sociology"
   },
   "/sociology/concepts/emotions-and-emotional-labor": {
@@ -16,7 +16,7 @@
   },
   "/sociology/concepts/gender-and-society": {
     "t": "社会性别与社会",
-    "e": "社会学区分身体差异与社会赋予它的意义、角色和权力；性别规范经家庭、学校与劳动市场习得，法律平等之外还要看照护分工与职场结构。",
+    "e": "从时间日志、儿童画和乐团盲听看性别规范怎样进入照护、职业与评价制度，区分可观察差距和仍待检验的形成机制。",
     "d": "sociology"
   },
   "/sociology/concepts/indian-social-thought": {
@@ -25,8 +25,8 @@
     "d": "sociology"
   },
   "/sociology/concepts/intersectionality": {
-    "t": "交叉性：范畴如何相乘",
-    "e": "克伦肖 1989 年提出交叉性，针对的是反歧视法一次只认一个维度、让交叉处的人掉出保护；其可检验主张是范畴相乘而非相加。",
+    "t": "交叉性：制度怎样漏掉交叉群体",
+    "e": "从克伦肖引用的就业歧视判例出发，说明交叉群体如何在代表资格、申诉证据和汇总统计中被遗漏，并区分不同尺度的统计交互。",
     "d": "sociology"
   },
   "/sociology/concepts/islamic-social-thought": {
@@ -36,17 +36,17 @@
   },
   "/sociology/concepts/latin-american-dependency-liberation-sociology": {
     "t": "拉美依附理论与解放社会学",
-    "e": "依附理论源自普雷维什与拉美经委会的中心—外围分析，解放社会学强调与被压迫者共同生产知识；东亚工业化迫使其强版本命题修正。",
+    "e": "从普雷维什的历史价格表、卡多佐与法莱托的比较和哥伦比亚农民的土地故事入手，分清贸易、国内联盟和参与式研究需要的证据。",
     "d": "sociology"
   },
   "/sociology/concepts/moral-panic-is-a-campaign": {
     "t": "道德恐慌是一个社会过程",
-    "e": "从虚构滑板场争议出发，区分真实伤害、威胁图像和控制要求；解释道德恐慌的五个观察维度、数字比较与发动模型，避免把所有公共关切都当成不理性。",
+    "e": "对读英国海滨冲突的照片、同期报道与立法原件，分辨伤害、群体标记和制度回应，再用滑板场算例演示如何比较风险和报道量。",
     "d": "sociology"
   },
   "/sociology/concepts/organizational-sociology": {
     "t": "组织社会学：组织为何彼此越来越像",
-    "e": "组织采用某种结构常为显得合法而非提高效率：西蒙的有限理性、迈耶与罗万 1977 年的脱耦、迪马吉奥与鲍威尔 1983 年的三种制度性同构。",
+    "e": "以美国城市公务员制度的采纳记录比较强制与渐进扩散，区分组织为什么采用相似规则、执行到哪一步，以及规则是否奏效。",
     "d": "sociology"
   },
   "/sociology/concepts/race-and-ethnicity": {
@@ -60,13 +60,13 @@
     "d": "sociology"
   },
   "/sociology/concepts/secularization-thesis": {
-    "t": "世俗化理论：一个被作者自己撤回的预测",
-    "e": "现代化必致宗教衰亡的预测，糅合了孔德、韦伯与涂尔干三条方向不同的线；1960 年代成为教科书立场，后被反例和作者本人修正。",
+    "t": "世俗化理论：社会变了，宗教的哪一部分在变",
+    "e": "区分制度分化、个人信仰与公共宗教，对读中国、东亚及美国的问卷和全球人口统计，重看伯格修正了哪一种预测。",
     "d": "sociology"
   },
   "/sociology/concepts/social-capital": {
     "t": "社会资本",
-    "e": "通过社区托育互助区分连接、资源可达与实际动员；比较布迪厄、科尔曼和帕特南的研究层级，分析桥接与结合、圈内支持与对外排除，以及测量和因果识别的边界。",
+    "e": "通过社区托育互助、跨阶层友谊数据和招聘平台实验，区分人们有机会相遇、建立关系、获得资源和实际求助的几个环节。",
     "d": "sociology"
   },
   "/sociology/concepts/social-darwinism-and-eugenics": {
@@ -76,7 +76,7 @@
   },
   "/sociology/concepts/social-movements": {
     "t": "社会运动",
-    "e": "不满无处不在，运动却很少：资源动员、政治机会结构与框架分析解释不满何时变成组织化行动，麦克亚当 1982 年对民权运动的模型是范例。",
+    "e": "用历史档案与调查追查集体主张怎样持续，区分资源、政治机会和框架，并复算地方抗争报道与自由之夏调查各自的分母。",
     "d": "sociology"
   },
   "/sociology/concepts/social-network-analysis": {
@@ -186,7 +186,7 @@
   },
   "/sociology/institutions/family-options-housing-subsidy-stability": {
     "t": "一张长期住房补贴怎样改变全家的日程",
-    "e": "从美国住房部门对入住紧急庇护所家庭的比较出发，看持续租金资助如何影响住所、上学与家庭开支。",
+    "e": "对读美国 12 个研究点的住房试验和家庭访谈，厘清长期补贴优先机会如何影响再度失去住处、上学和食物保障，以及三年内花了多少钱。",
     "d": "sociology"
   },
   "/sociology/institutions/free-school-meals-without-individual-application": {
@@ -276,7 +276,7 @@
   },
   "/sociology/methods/content-analysis": {
     "t": "内容分析",
-    "e": "内容分析是系统研究文本、图像与符号材料的方法：界定总体、抽样、编码、检验信度再解释；克里彭多夫强调信度只是门槛，不能证明概念测对了。",
+    "e": "从选取新闻、划定编码单位到评估一致性，用两种分母和一张列联表说明内容分析怎样支持对报道框架的判断。",
     "d": "sociology"
   },
   "/sociology/methods/ethnography": {
@@ -286,7 +286,7 @@
   },
   "/sociology/methods/experiments-and-quasi-experiments": {
     "t": "实验与准实验",
-    "e": "社会学可以做随机实验，准实验则利用政策变化、制度门槛与自然冲击构造可比组；双重差分、断点回归与工具变量模仿随机化的位置各不相同。",
+    "e": "重算招聘审计、最低工资和培训邀请的比较，区分配对、未处理趋势、门槛与依从者各自识别的效应。",
     "d": "sociology"
   },
   "/sociology/methods/freedom-summer-political-process-analysis": {
@@ -321,7 +321,7 @@
   },
   "/sociology/methods/statistical-modeling": {
     "t": "统计模型",
-    "e": "统计模型是连接理论问题、数据结构与不确定性的推理工具，复杂不等于高级；弗里德曼提醒，回归是描述装置，把系数读成因果效应是最常见的越界。",
+    "e": "用培训邀请、录取率和班级数据复算选择偏差、条件与总体几率比、聚类误差，说明数据和设计各能支持哪种结论。",
     "d": "sociology"
   },
   "/sociology/methods/survey-is-not-the-population": {

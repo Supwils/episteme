@@ -141,7 +141,7 @@
   },
   "/political-science/concepts/porto-alegre-budget-priority-rules": {
     "t": "阿雷格里港的社区预算，怎样把缺设施的地区排到前面？",
-    "e": "阿雷格里港把社区偏好、人口与设施缺口放进公共投资排序。居民表达需求之后，分数、计划和施工各自改变了什么？",
+    "e": "以巴西阿雷格里港 2023 年的章程为例，算出居民优先项、人口和设施缺口各占多少分，再沿着市府记录追查项目怎样从入选走到施工。",
     "d": "political-science"
   },
   "/political-science/concepts/power": {
@@ -191,7 +191,7 @@
   },
   "/political-science/concepts/taxes-and-public-budget": {
     "t": "税收与公共预算：共同的钱怎样变成共同选择",
-    "e": "从一所公立学校出发：共同的钱从哪里来，由谁决定花在哪里？税收与公共预算分别回答这两个问题，税收也不是购买公共服务的普通门票。",
+    "e": "用一所学校的维修预算追踪授权、合同、付款与验收，再用竞争市场算例看法定缴税人和实际税负怎样分开。",
     "d": "political-science"
   },
   "/political-science/concepts/the-state": {
@@ -306,7 +306,7 @@
   },
   "/political-science/institutions/ghana-2012-pink-sheet-petition": {
     "t": "加纳2012年总统选举的粉色表单，为什么成了法庭证据？",
-    "e": "同一份投票站结果表可以帮助各方核对票数，也可能遗留空栏或签名争议。2013年加纳最高法院面对的问题是怎样从表单判断实际投票。",
+    "e": "2013年加纳总统选举诉讼中，最高法院从粉色结果表核对超额投票、身份核验和签名争议。复核先要分清表单份数、投票站数和有效票数。",
     "d": "political-science"
   },
   "/political-science/institutions/impeachment-and-recall": {
@@ -345,8 +345,8 @@
     "d": "political-science"
   },
   "/political-science/institutions/new-york-times-v-sullivan-1964": {
-    "t": "纽约时报诉沙利文：公职人员诽谤须证明实际恶意",
-    "e": "1964年最高法院以九比零裁定，公职人员诉媒体诽谤须另证实际恶意。实际恶意是明知虚假，或全然不顾真假。本页不写陈述怎样起草。",
+    "t": "纽约时报诉沙利文：何时须证明实际恶意？",
+    "e": "一份民权运动募款广告引发了 50 万美元的赔偿判决。1964 年美国最高法院撤销该判决，规定公职人员就有关其履职的诽谤性虚假陈述索赔时，须证明陈述者明知其虚假，或罔顾其真假。",
     "d": "political-science"
   },
   "/political-science/institutions/ombudsman-institutions": {
@@ -380,8 +380,8 @@
     "d": "political-science"
   },
   "/political-science/institutions/south-africa-2003-floor-crossing": {
-    "t": "南非议员2003年可以转党留席，为什么同一个门槛对小党不一样？",
-    "e": "2003年的南非修宪允许特定时段内转党议员保留席位，门槛按原党团人数计算。同样是一名议员，处在不同党团便有不同选择。",
+    "t": "南非议员如何转党保席？从2003年首轮到10%的门槛",
+    "e": "南非2003年首轮转党保席适用过渡条款。此后的常规窗口按原提名政党所占席位设10%门槛，2005年的判决说明分母何时确定。",
     "d": "political-science"
   },
   "/political-science/institutions/swiss-2020-double-majority": {
@@ -706,7 +706,7 @@
   },
   "/political-science/methods/difference-in-differences": {
     "t": "双重差分：没有随机实验时怎样评估政策",
-    "e": "把政策前后的差直接当成政策效果是最常见的评估错误；双重差分用对照组再减一次，核心不是公式，而是平行趋势假设能否成立。",
+    "e": "用未受政策组的变化重建反事实。对照新泽西快餐店的两种就业口径，算出趋势偏离和分批施行怎样改变估计。",
     "d": "political-science"
   },
   "/political-science/methods/experiments-natural-experiments": {
@@ -716,7 +716,7 @@
   },
   "/political-science/methods/finland-basic-income-outcomes": {
     "t": "芬兰的基本收入试验，为什么就业和生活感受给出不同结果？",
-    "e": "芬兰2017至2018年的试验发现，就业效果很小，填写问卷的领取者却更常报告经济安稳。两项结论怎样得来，又能回答多大范围的问题？",
+    "e": "芬兰试验首年没有检出明确的就业天数差异，试验组受访者却更常说能按时付账单。理解这些数字，要核对就业的观察期和电话调查的分母。",
     "d": "political-science"
   },
   "/political-science/methods/formal-models-game-theory": {
@@ -730,8 +730,8 @@
     "d": "political-science"
   },
   "/political-science/methods/india-village-council-women-water": {
-    "t": "印度村议会给女性保留主席职位后，为什么有些地方先修饮水设施？",
-    "e": "印度西孟加拉邦和拉贾斯坦邦的村议会保留职位后，饮水投入同向变化，道路投入方向却不同。当地提出的需求有助于解释这些差异。",
+    "t": "印度村议会为女性保留主席职位后，饮水设施有什么变化？",
+    "e": "印度两个地区的调查发现，主席职位保留给女性后，新建或修复的饮水设施更多，道路状况的差异却方向相反。研究用行政轮换形成的分组检验这些变化。",
     "d": "political-science"
   },
   "/political-science/methods/process-tracing": {
@@ -741,7 +741,7 @@
   },
   "/political-science/methods/regression-discontinuity-design": {
     "t": "回归不连续设计：门槛两边为什么可以比较",
-    "e": "奖学金 80 分、得票 50% 等门槛两侧待遇突变，回归不连续设计比较刚好落在两边的单位；门槛不会自动制造实验，关键在连续性假设。",
+    "e": "比较资格门槛两侧的结果与待遇概率，用奖学金和整数分数算例解释局部效应、连续性和离散分数的外推限制。",
     "d": "political-science"
   },
   "/political-science/methods/survey-public-opinion-measurement": {

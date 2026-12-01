@@ -6,22 +6,22 @@
   },
   "/anthropology/comparison-and-ethics/excavation-records": {
     "t": "发掘记录",
-    "e": "探方会被回填，当事人会退休，留下的是编号、层位描述、器物清单与插图。合格的发掘专刊把篇幅给单位与共出关系，而不是最漂亮的那件器物；本条不复述任何发掘步骤。",
+    "e": "从加泰土丘的建筑报告和动物骨骼数据读起，辨认构造编号、层位、缺失关系和筛选口径，再看归档如何让它们可追查。",
     "d": "anthropology"
   },
   "/anthropology/comparison-and-ethics/fieldnotes-and-representation": {
     "t": "田野笔记与再现",
-    "e": "用一则虚构会议区分所见、转述与推论，再读马林诺夫斯基日记、格尔茨斗鸡论文与《写文化》，说明叙事如何保留证据、不同声音和可修订的解释。",
+    "e": "用一则虚构会议区分所见、转述与推论，再对照马林诺夫斯基的档案目录与格尔茨发表的斗鸡记录，辨认不同材料能支持哪些结论。",
     "d": "anthropology"
   },
   "/anthropology/comparison-and-ethics/informed-consent-in-ethnography": {
     "t": "民族志中的知情同意",
-    "e": "美国人类学会 1998 年的伦理守则把知情同意写成连续的协商过程，明说不必采取书面签字形式；2012 年的七条原则保留“质量重于格式”，并规定研究变化后须重新协商。",
+    "e": "对读美国人类学会 1998 年守则与 2012 年声明，分清同意、签字、公共观察和再使用，再看美国法规如何界定需要审查的研究。",
     "d": "anthropology"
   },
   "/anthropology/comparison-and-ethics/oral-tradition-and-history": {
     "t": "口头传统与历史",
-    "e": "旺西纳 1961 年的《论口头传统》问的是：没有欧洲式官文书的社会，是否仍有可被批评方法处理的历史证据。特鲁约 1995 年的《使过去沉默》追问沉默在哪些档案环节被制造。",
+    "e": "用旺西纳的口头传统研究、特鲁约的历史生产分析和联邦作家计划的访谈档案，辨认一次传述如何成为可引用的史料。",
     "d": "anthropology"
   },
   "/anthropology/comparison-and-ethics/salvage-ethnography-and-its-limit": {
@@ -31,7 +31,7 @@
   },
   "/anthropology/comparison-and-ethics/sampling-and-absence": {
     "t": "取样与缺失",
-    "e": "区分未发现、未检查与未公开，再用发现概率、条件选择链和加权案例解释零记录何时有分量，说明保存、研究范围与数据库怎样共同塑造可见的过去。",
+    "e": "用秘鲁海岸遗址的配对筛选案例与可复算的发现概率，解释何时能从零记录约束过去，以及怎样区分未发现、未检查与未公开。",
     "d": "anthropology"
   },
   "/anthropology/comparison-and-ethics/two-row-wampum-parallel-lines": {
@@ -46,7 +46,7 @@
   },
   "/anthropology/culture-and-method/anthropological-comparison": {
     "t": "人类学的比较",
-    "e": "1890 年弗雷泽的《金枝》把世界各地的习俗剪贴到巫术—宗教—科学的阶梯上；六年后博厄斯发表《人类学比较方法的限度》。比较是有成本的方法，不是给文明打分的天平。",
+    "e": "对读《金枝》、泰勒的婚后居住统计与博厄斯的批评，区分习俗共现、传播路径和地方制度形成所需要的证据。",
     "d": "anthropology"
   },
   "/anthropology/culture-and-method/cultural-relativism-is-a-method": {
@@ -56,7 +56,7 @@
   },
   "/anthropology/culture-and-method/culture-is-not-race": {
     "t": "文化不是种族",
-    "e": "1911 年博厄斯出版《原始人的心灵》，同年他主持的移民后裔体型报告显示头型在一代人里会随环境改变。习得的差异不能改写成血统的说明书，“文化”也不该是种族的礼貌说法。",
+    "e": "从博厄斯的移民头型数据及其复分析、杜波依斯的田纳西见闻与遗传多样性研究出发，辨别体质测量、遗传祖源、种族分类和文化实践各自能解释什么。",
     "d": "anthropology"
   },
   "/anthropology/culture-and-method/emic-and-etic": {
@@ -66,17 +66,17 @@
   },
   "/anthropology/culture-and-method/ethnography-as-description": {
     "t": "作为描述的民族志",
-    "e": "马林诺夫斯基 1922 年的《西太平洋的航海者》写库拉交换：项链与臂镯沿相反方向在岛屿间流转。开篇那句“想象你突然置身……”首先是建立在场权威的修辞，不是田野配方。",
+    "e": "对读《西太平洋的航海者》的导言、库拉地图和第十四章，看马林诺夫斯基怎样组织在场证据，以及韦纳如何扩大交换研究的范围。",
     "d": "anthropology"
   },
   "/anthropology/culture-and-method/holism-and-context": {
     "t": "整体论与语境",
-    "e": "本尼迪克特 1934 年的《文化模式》把祖尼、多布、夸扣特尔写成三种构型，反对博物馆式的特质清单。整体论的风险也藏在成功里：模式太完整，内部的争吵与殖民史就成了噪音。",
+    "e": "从本尼迪克特所记祖尼的仪式筹备、多布的互助网络和夸夸嘉夸瓦库面具的去向，理解怎样用可查的社会关系与历史材料解释一项实践。",
     "d": "anthropology"
   },
   "/anthropology/culture-and-method/what-is-culture": {
     "t": "什么是文化",
-    "e": "1871 年泰勒在《原始文化》里把文化定义为知识、信仰、艺术、道德、法律、习俗等习得能力构成的复杂整体。这是给民族志材料找的比较容器，不是“有没有修养”的评判。",
+    "e": "从泰勒的习得范畴、博厄斯的纹样案例到命名传递实验，理解人类学怎样用文化概念比较做法、解释意义和检验历史。",
     "d": "anthropology"
   },
   "/anthropology/frontier/ancient-dna-and-identity-claims": {
@@ -101,17 +101,17 @@
   },
   "/anthropology/kinship-and-exchange/bridewealth-is-not-a-sale": {
     "t": "聘礼不是买人",
-    "e": "聘礼从新郎一方亲属流向新娘一方亲属，并创立持续的权利要求。嫁妆常从新娘的原生家庭转移给她或新家户。古迪与坦比亚指出，仅比较方向不足以解释制度。努尔人的牛群转移并不结束关系。这不是买人。",
+    "e": "从努尔人的聘礼牛分配、古迪的间接嫁妆和乌干达最高法院的退礼案，分别追查婚姻财物的去向、亲属主张与当事人的选择。",
     "d": "anthropology"
   },
   "/anthropology/kinship-and-exchange/descent-and-alliance": {
     "t": "继嗣与联姻",
-    "e": "1949 年福特斯的《塔伦西人的亲属之网》与列维-斯特劳斯的《亲属关系的基本结构》几乎同时出版，一边强调继嗣群体如何延续，一边把婚姻写成群体间的交换。继嗣是规则，不是血液。",
+    "e": "从塔伦西人的祭祀资格、列维－斯特劳斯的联姻模型和里维埃的圭亚那材料，区分继嗣群体的资格、跨亲属关系的婚姻以及共同居住。",
     "d": "anthropology"
   },
   "/anthropology/kinship-and-exchange/gender-and-personhood": {
     "t": "性别与人格",
-    "e": "1974 年奥特纳发问：为何那么多象征体系把女性放到更靠近“自然”的一侧？这是一条结构主义解释，不是生物学定律。人类学处理的是称谓、分工、仪式位置与法律资格。",
+    "e": "从恩诺比的土地继承、奥约约鲁巴亲属称谓和哈根的礼物交换出发，考察身体分类、关系位置和承担权利义务的资格怎样相连。",
     "d": "anthropology"
   },
   "/anthropology/kinship-and-exchange/gift-and-reciprocity": {
@@ -121,12 +121,12 @@
   },
   "/anthropology/kinship-and-exchange/kinship-terminology": {
     "t": "亲属称谓",
-    "e": "从伯叔、堂表与谱系路径出发，理解称谓怎样合并或区分关系；区分摩尔根的比较材料与历史推论，并用照护案例连接词表、制度与日常责任。",
+    "e": "从伯叔、堂表与谱系路径出发，对照摩尔根的塞内卡记录、克罗伯的英语词表和 Kinbank 数据，厘清称谓、婚配与照护各需要什么证据。",
     "d": "anthropology"
   },
   "/anthropology/kinship-and-exchange/marriage-and-household": {
     "t": "婚姻与家户",
-    "e": "1950 年《中华人民共和国婚姻法》规定一夫一妻、婚姻自由，禁止包办买卖与童养媳。它改的是国家承认的结婚与离婚条件；同灶共财的家户与分家文书不会一夜之间变成条文的复印件。",
+    "e": "一份 1878 年的分家文书让兄弟各自开灶，却为母亲养老和祖先祭祀保留共同账目。把它与开弦弓的家户调查、1950 年的婚姻法并读，可以分清婚姻登记、家户日常和亲属义务。",
     "d": "anthropology"
   },
   "/anthropology/kinship-and-exchange/property-and-persons": {
@@ -151,7 +151,7 @@
   },
   "/anthropology/material-culture/cochiti-storyteller-children-around-one-voice": {
     "t": "科契蒂陶塑上的孩子为什么围住讲故事的人",
-    "e": "从海伦·科尔德罗捏塑的讲故事者及其祖父的记忆出发，读一种陶塑如何让听众也进入传统。",
+    "e": "一件 1964 年的陶塑有五个孩子，约 1985 年的一件有二十个。海伦·科尔德罗用祖父的形象和孩子攀坐的位置，把讲故事时彼此依偎的样子做进泥里。",
     "d": "anthropology"
   },
   "/anthropology/material-culture/gullah-sweetgrass-basket-materials": {
@@ -166,7 +166,7 @@
   },
   "/anthropology/material-culture/marshallese-stick-charts-before-sea": {
     "t": "马绍尔群岛的航海图为什么常留在岸上",
-    "e": "从马绍尔群岛的木条航海图及领航员共同署名的海上研究，理解模型、涌浪和身体感受怎样相接。",
+    "e": "从大都会艺术博物馆的椰叶航海图，到领航员指认、浮标和卫星观测的同一类涌浪线索，理解马绍尔群岛怎样在岸上教会人从船身起伏中辨认陆地。",
     "d": "anthropology"
   },
   "/anthropology/material-culture/museums-and-collections": {
@@ -181,17 +181,17 @@
   },
   "/anthropology/material-culture/pottery-and-style": {
     "t": "陶器与风格",
-    "e": "从二十五片陶片究竟代表几只容器讲起，串起分类、数量、原料来源、工艺学习与风格解释，说明怎样用竞争假说研究流通与身份，而不让类型标签代替历史。",
+    "e": "从新墨西哥州佩科斯的陶器调查出发，理解同批陶片为何会因计数办法而看起来多寡不同，以及胎里的火山碎屑能为器物流通提供什么证据。",
     "d": "anthropology"
   },
   "/anthropology/material-culture/technology-and-skill": {
     "t": "技术与技艺",
-    "e": "莫斯 1934 年的《身体的技术》指出，走路、游泳、挖掘、分娩的方式都是社会教会的习惯。有没有轮子不能衡量文明，同一项任务选用哪种材料与步骤，本身需要解释。",
+    "e": "从莫斯论游泳的教法、陶片薄片和纸飞机传递实验，理解技艺怎样在身体、器具、材料与共同劳动中学会和改变。",
     "d": "anthropology"
   },
   "/anthropology/material-culture/things-and-persons": {
     "t": "物与人",
-    "e": "阿帕杜莱 1986 年编成《物的社会生命》，追踪物如何换主人、进出市场、在某段路上被禁止出售。把轨迹归给物是一条分析主张，用来看清人如何用物组织彼此。",
+    "e": "沿一尊贝宁王头像的掠夺、拍卖、入藏与归还，理解阿帕杜莱怎样追踪物的流通，科皮托夫怎样解释传家物的价值，格尔怎样研究人借物影响彼此。",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/archaeological-dating": {
@@ -216,7 +216,7 @@
   },
   "/anthropology/prehistory-and-archaeology/foragers-and-farmers": {
     "t": "采集者与农人",
-    "e": "从矛到犁再到城墙的进步之箭，考古记录并不支持：有的群体种植却不定居，有的定居却长期采集。柴尔德 1936 年提出的“新石器革命”是一个解释模型，不是发掘出来的事件名。",
+    "e": "从约旦河谷的粮仓、墨西哥石器上的玉米残留和浙江田螺山的稻小穗基部，区分食物采集、种植、驯化与居住方式的证据。",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/human-dispersals-and-fossils": {
@@ -226,7 +226,7 @@
   },
   "/anthropology/prehistory-and-archaeology/stratigraphy-and-context": {
     "t": "地层与出土情境",
-    "e": "沿旧地面、坑界面、填土与新地面的虚构案卷，理解叠压、切割和哈里斯矩阵如何约束先后，再分清钱币年代、共出组合与活动解释之间的推理。",
+    "e": "从旧地面、坑界面和填土的模拟案卷出发，对照真实发掘中的地层编号与钱币记录，读懂哈里斯矩阵、日期上下界和二次堆积。",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/sweet-track-timber-path": {
@@ -236,7 +236,7 @@
   },
   "/anthropology/prehistory-and-archaeology/three-age-system-is-not-a-ladder": {
     "t": "三期论不是世界阶梯",
-    "e": "汤姆森 1836 年用丹麦馆藏把器物分成石器、青铜和铁。这是一套博物馆分类和相对顺序。它不是每个社会必须依次爬完的楼梯，也不是摩尔根那种社会阶段论。",
+    "e": "对读汤姆森的北欧古物指南、沃尔索的墓丘记录和晚期青铜时代燧石刀，理解器物组合怎样建立地方相对年代，以及年代为什么需要另行检验。",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/walrus-ivory-beyond-norse-greenland": {
@@ -266,7 +266,7 @@
   },
   "/anthropology/urban-and-heritage/urban-anthropology": {
     "t": "都市人类学",
-    "e": "怀特 1943 年的《街角社会》写波士顿北端的意大利裔街区，用化名、保龄球记分表和方法附录，把街角写成可以核对的社会组织。城市居民不是“被去部落化的原始人”。",
+    "e": "怀特笔下，一场保龄球赛如何显露波士顿北端街角青年的地位？再顺着约翰内斯堡商贩的周转路线和国际劳工组织的统计条文，看看都市人类学怎样辨认日常协作和制度边界。",
     "d": "anthropology"
   },
   "/anthropology/urban-and-heritage/whanganui-river-two-voices": {

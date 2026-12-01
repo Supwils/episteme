@@ -1,17 +1,17 @@
 {
   "/education/assessment-and-equity/assessment-as-inference": {
     "t": "评估即推断：答案与能力之间还有哪些步骤",
-    "e": "评估从有限反应推断知识与技能，需要任务、认知模型和解释相互配合。用两态概率与同分异项算例说明证据强弱，区分测量误差、能力解释、教学因果和政策决定各自的要求。",
+    "e": "用分数比较、两种取证任务和相同总分的答案，追踪从表现到能力的推断。复算先前信息、共用提示和行动代价怎样改变判断。",
     "d": "education"
   },
   "/education/assessment-and-equity/formative-assessment-in-use": {
     "t": "形成性评价：证据怎样进入下一步决定",
-    "e": "形成性评价让学习证据进入下一步教学决定，证据也可能支持继续原方案。用浮沉判断、取证分母和工时案例，解释目标、反馈与行动的关系，区分计分、用途和实际效果，纠正“未改教案就不算形成性”的误解。",
+    "e": "从浮沉题、离堂作答和作文修改看证据怎样决定下一步。用一项学校随机试验区分反馈机制、综合成绩与干预效果。",
     "d": "education"
   },
   "/education/assessment-and-equity/funding-formulas-and-teachability": {
     "t": "经费公式与谁被当成可教",
-    "e": "1966 年科尔曼报告测量资源、家庭与成绩的相关。1971 年塞拉诺案问学区财富是否把教育质量写成邻居房产的函数。1973 年罗德里格斯案未把教育写成联邦基本权利。经费公式里的权重，决定了谁被当成可教。",
+    "e": "用两学区算账说明税基与加权拨款的作用。对照塞拉诺案、罗德里格斯案和美国第一编经费研究，区分财政承诺、学校得到的资源与学生实际获得的支持。",
     "d": "education"
   },
   "/education/assessment-and-equity/grading-on-a-curve-is-a-ranking": {
@@ -21,17 +21,17 @@
   },
   "/education/assessment-and-equity/high-stakes-exams-are-institutions": {
     "t": "高利害考试是一种制度",
-    "e": "1977 年中国恢复高考，日本共通测试与韩国修能同样是可核对的时间表、题型与录取接口。利害一高，课程会被收成试卷表面，黛安娜·沃尔称之为洗刷效应。考试是制度，不是气质。",
+    "e": "从高考恢复、日本共通测试与韩国修能的录取用途，到斯里兰卡英语课堂和芝加哥问责，分别看考试测什么、分数触发何种决定，以及课堂如何回应。",
     "d": "education"
   },
   "/education/assessment-and-equity/how-paperwork-filters-student-aid": {
     "t": "一张助学金申请表，为什么会左右谁能去上大学",
-    "e": "从一次美国助学金申请协助研究出发，分清正式资格、取得资助的过程，以及手续如何使机会在入学前就发生分化。",
+    "e": "美国报税柜台的一次随机试验比较了普通资料、个别化估算和填表协助，分开观察申请提交、大学入学和助学金实际取得。",
     "d": "education"
   },
   "/education/assessment-and-equity/inclusive-education-and-disability": {
     "t": "融合教育：共同学习需要改变哪些条件",
-    "e": "融合教育需要把共同空间转化为可访问的课程和实质参与。通过任务便利、入学到参与的分母和支持组织案例，区分环境障碍、个体需要、测量解释与权利要求，不以安置名称代替真实机会。",
+    "e": "从《萨拉曼卡宣言》、残疾人权利公约与普通高中同伴支持试验出发，检查学生是否实际获得可访问的材料、合理便利和共同学习机会。",
     "d": "education"
   },
   "/education/assessment-and-equity/san-antonio-v-rodriguez-1973": {
@@ -56,7 +56,7 @@
   },
   "/education/cognition-and-memory/desirable-difficulty-is-a-condition": {
     "t": "必要难度：费力何时会帮助学习",
-    "e": "必要难度指某些费力安排在适当条件下有利于后来的保持与迁移。通过交错练习实验、面积题和假想结果表，区分目标加工与旁支障碍，并说明失败、计分与即时表现各自能支持什么结论。",
+    "e": "交错体积题在练习时拖低正确率，却在一周后的同类新题上提高成绩。用两项原始实验辨认练习顺序、反馈时点和测验条件怎样改变学习结果。",
     "d": "education"
   },
   "/education/cognition-and-memory/memory-spacing-and-transfer": {
@@ -70,8 +70,8 @@
     "d": "education"
   },
   "/education/cognition-and-memory/project-star-class-size": {
-    "t": "田纳西 STAR：随机分到小班的学生，成绩和报考率怎样变化",
-    "e": "田纳西的校内随机试验怎样比较三种班级，为什么同期测验成绩和多年后的大学入学考试报考率要用不同的证据来读。",
+    "t": "田纳西 STAR：随机分到小班的学生，成绩和升学考试参与率怎样变化",
+    "e": "田纳西的校内随机试验怎样比较三种班级，为什么同期测验成绩和多年后的大学入学考试参与率要用不同的证据来读。",
     "d": "education"
   },
   "/education/cognition-and-memory/randomized-trials-in-education": {
@@ -81,7 +81,7 @@
   },
   "/education/cognition-and-memory/when-stories-pull-a-lesson-off-course": {
     "t": "为什么一张难忘的照片，会让人忘了整页在讲什么",
-    "e": "从一篇讲闪电的文章出发，解释有趣的细节怎样改变读者组织信息的方式，以及故事何时能帮人理解科学。",
+    "e": "对照闪电说明文的四种编排，区分记住故事、回忆关键观点和应用机制。再用反应时与眼动回顾研究说明注意和理解各怎样测量。",
     "d": "education"
   },
   "/education/cognition-and-memory/why-a-smooth-lecture-can-feel-like-learning": {
@@ -91,12 +91,12 @@
   },
   "/education/cognition-and-memory/why-more-notes-may-tell-less": {
     "t": "笔记抄得更完整，为什么回头还看不懂",
-    "e": "比较手写和打字笔记的实验与复验，分清保存讲课原话、当时理解和后来复习需要的三类信息。",
+    "e": "对读手写与打字笔记的原实验、直接复验及一周后的复习比较，再用三词重合率和港口水位题区分文字保存、即时理解与后续迁移。",
     "d": "education"
   },
   "/education/cognition-and-memory/worked-examples-and-self-explanation": {
     "t": "样例与自我解释",
-    "e": "样例提供可检查路径，自我解释连接步骤与理由。本文以方程推演说明错误比较、渐隐与专长反转，区分出声表现、因果证据和独立迁移。",
+    "e": "对照代数样例、力学出声报告和血液循环文本的提示实验，用方程说明何时能省一步、何时必须检查除数，并区分练习表现、无提示迁移和解释的证据。",
     "d": "education"
   },
   "/education/cognition-and-memory/working-memory-and-load": {
@@ -106,62 +106,62 @@
   },
   "/education/comparison-and-policy/colonial-curriculum-and-language": {
     "t": "殖民课程与语言",
-    "e": "1835 年麦考莱备忘录要用英语培养“趣味与智识上是英国人”的印度中间阶层；恩古吉 1986 年回忆在肯尼亚学校因说吉库尤语受罚。教学语言决定谁能合法进入课程。",
+    "e": "对读 1835 年英属印度的教育经费决议、恩古吉回忆中的肯尼亚升学门槛，以及喀麦隆科姆语试点，追查一种语言如何进入教材、课堂和考试。",
     "d": "education"
   },
   "/education/comparison-and-policy/comprehensive-school-is-a-design": {
-    "t": "综合学校是一种设计",
-    "e": "瑞典 1962 年推行九年一贯综合学校，芬兰 1970 年代改革并把教师教育抬进大学，英国 1965 年的 10/65 通告鼓励转向综合中学。综合学校是共同年限、分流时点与回流规则的设计。",
+    "t": "综合学校如何推迟分流",
+    "e": "瑞典把义务教育延至九年，芬兰分区推广共同学校，英格兰和威尔士允许过渡方案。用历史文件和两项后续研究比较分流、课程与转轨。",
     "d": "education"
   },
   "/education/comparison-and-policy/conditional-cash-and-enrollment": {
     "t": "条件现金与就学",
-    "e": "1997 年墨西哥的普罗格雷萨计划以入学和体检为条件向贫困家庭发放现金，并设对照组评估，就学率随之上升。现金能改变到场，到场不等于学会，教室里的教学质量仍要另算。",
+    "e": "墨西哥普罗格雷萨计划将部分现金补助与上学和预防保健挂钩。村级分期评估发现，纳入计划后初中入学率上升，幅度大于小学。出勤率、完成年级和学习成绩各有自己的测量与分母。",
     "d": "education"
   },
   "/education/comparison-and-policy/pisa-is-not-civilization": {
-    "t": "PISA 不是文明",
-    "e": "PISA 自 2000 年起抽测接近十五岁的在校学生，测阅读、数学与科学的应用素养，再发布排名。分数是测量产物，测什么、抽样谁、如何缩放都是选择，“某国文明更高”不是测量结果。",
+    "t": "PISA 的分数代表谁",
+    "e": "用 PISA 2022 数学公开题、覆盖率和名次区间，读懂一张国际测评表代表的是哪些学生、怎样的表现，以及分数能为政策提供什么。",
     "d": "education"
   },
   "/education/comparison-and-policy/schooling-expansion-in-sub-saharan-africa": {
     "t": "撒哈拉以南的学校扩张",
-    "e": "乌干达 1997 年、肯尼亚 2003 年取消小学学费后，注册人数短期内急升。扩张首先是容量事件：教室、教师、课本与教学语言是否跟上，班额、合同教师与复式教学都是可观察的反应。",
+    "e": "从乌干达 1997 年与肯尼亚 2003 年的免费小学政策出发，核对在册人数、适龄入学、学习时间和阅读结果。用原始调查厘清这些指标为何会朝不同方向变化。",
     "d": "education"
   },
   "/education/comparison-and-policy/shadow-education-is-a-market": {
     "t": "补习是一种市场",
-    "e": "马克·布雷把模仿学校课程的付费教学称为影子教育：主流考什么，影子就卖什么。它是高利害证书加上可购买的课外时间，双减之后转向线上与一对一，变形不等于消失。",
+    "e": "校外补习把学校课程、升学机会与家庭预算接在一起。用韩国调查读懂总支出、参与率与参与者支出的不同走势，再看课时监管和中国“双减”分别需要怎样的证据。",
     "d": "education"
   },
   "/education/comparison-and-policy/summer-setback-is-not-one-number": {
     "t": "夏季下滑不是一个数字",
-    "e": "夏季绝对下降、少增长与差距扩大是不同问题。本文对照季节研究与测量批评，手算月份换算、量尺扩张与失访，说明怎样读一个有条件的损失数字。",
+    "e": "巴尔的摩追踪曾发现暑期扩大成绩差距，后来的量尺重析解释了季节比较为何会变。把这个结果与跨州测验和暑期寄书试验对读，就能分清成绩下降、差距变化与干预效果。",
     "d": "education"
   },
   "/education/comparison-and-policy/when-retraining-shows-up-in-pay": {
-    "t": "学完一门新手艺，为什么工资过几年才看得出差别",
-    "e": "从美国四地的职业培训项目看上课、找到工作、留下来和收入上升如何发生在不同时间。",
+    "t": "职业培训何时反映在收入上",
+    "e": "从美国 WorkAdvance 的四家机构看职业服务机会怎样影响第十年收入，并区分全年收入、就业、累计收入和机制证据。",
     "d": "education"
   },
   "/education/comparison-and-policy/why-transfer-credits-do-not-always-count": {
     "t": "同样上过一门课，为什么转学后学分不一定算数",
-    "e": "从转学生的成绩单看课程被承认、计入总学分和满足专业要求之间的距离。",
+    "e": "从美国转学数据、学校的课程对应表和毕业日程，区分原校学分被接收、满足专业要求和真正改善毕业进度。",
     "d": "education"
   },
   "/education/curriculum-and-teaching/bilingual-education-is-a-design": {
     "t": "双语教育：把语言目标、学科任务和课程路径一起设计",
-    "e": "双语教育的效果取决于目标、人群、学科语言、师资和后续路径。用同配比不同课表、语言与学科任务对照及波特兰抽签研究，区分支持义务、实际参加、标准差效应和课程衔接。",
+    "e": "用波特兰两种沉浸课表和入学抽签，区分语言支持、实际参加、英语考试成绩和双语课程各自要回答的问题。",
     "d": "education"
   },
   "/education/curriculum-and-teaching/classroom-as-time": {
-    "t": "课堂是被组织的时间",
-    "e": "杰克逊 1968 年的《课堂里的生活》把排队、等待与假装注意称为隐性课程；梅汉 1979 年用课堂录音写出“发起—应答—评价”的 IRE 结构。一节看似讨论的课，可能是一串短测验。",
+    "t": "课堂时间如何分给不同的学习活动",
+    "e": "从杰克逊的日常观察、梅汉的课堂话轮和阅读数学实地记录出发，分清课表时间、实际投入、发言机会与学习证据。",
     "d": "education"
   },
   "/education/curriculum-and-teaching/curriculum-as-selection": {
     "t": "课程即选择：在有限时间里，为知识、顺序和机会提出理由",
-    "e": "课程选择不仅决定教什么，也决定顺序、活动、评价和谁能实际进入。重读泰勒四问与杨的知识主张，用四十课时时间账说明取舍，区分课程文件、实施与学习结果，连接学科质量和机会公平。",
+    "e": "用四十课时的安排和一张可复算的命题表，看学校怎样选择知识、组织学习、检查承诺。重读泰勒与杨，并用波特的课程对齐研究区分教过、考过和学会。",
     "d": "education"
   },
   "/education/curriculum-and-teaching/fraction-revision-workshop": {
@@ -171,12 +171,12 @@
   },
   "/education/curriculum-and-teaching/lau-v-nichols-1974": {
     "t": "劳诉尼科尔斯：同样的英语课不等于可懂的课",
-    "e": "1974 年 1 月 21 日，美国联邦最高法院在劳诉尼科尔斯案中一致认为：旧金山约 1800 名不会英语的华裔学生没有得到英语补习，只给他们与他人相同的英语课程，违反 1964 年民权法第六条。意见没有指定唯一的双语模型。",
+    "e": "阅读 1974 年劳诉尼科尔斯原判，核对旧金山无法有效参与课程的学生人数、联邦资助条款和实施规则，区分多数意见、同意意见及发回救济。",
     "d": "education"
   },
   "/education/curriculum-and-teaching/lesson-study-is-professional-knowledge": {
     "t": "课例研究是专业知识",
-    "e": "日本的授业研究由教师共同计划一节课、观察真实学生、再修订，1990 年代经刘易斯等人介绍到英语世界。中国教研组的集体备课也是同类装置，关键在失败能否被公开讨论。",
+    "e": "从五年级的摆实验和分数课出发，看教师如何用预期与作答的差别修改下一课，再比较课堂录像和美国教研组随机研究各能说明什么。",
     "d": "education"
   },
   "/education/curriculum-and-teaching/tracking-and-grouping": {
@@ -186,7 +186,7 @@
   },
   "/education/curriculum-and-teaching/vocational-schooling-is-a-track": {
     "t": "职业教育是一种轨道",
-    "e": "德国双元制把学习分在学校与企业，西伦把这种技能形成写成工会、雇主与国家分担成本的政治制度。职业教育是一条公开的轨道，要看课时、数学与语言天花板和回流规则。",
+    "e": "从德国双元制、职业资格升学规则和康涅狄格州技术高中研究出发，分开考察学校课程、企业训练、资格承认与继续学习的机会。",
     "d": "education"
   },
   "/education/curriculum-and-teaching/wait-time-is-a-pause": {
@@ -196,12 +196,12 @@
   },
   "/education/curriculum-and-teaching/why-classmates-change-the-explanation": {
     "t": "为什么同桌也没答对，两个人聊过却都懂了",
-    "e": "从大学遗传学课堂的两次近似问题出发，看讨论如何暴露各自漏掉的条件、何时只是随别人改了答案。",
+    "e": "从大学遗传学课堂的同构题与小组录音出发，区分跟随同伴改票、独立应用同一概念与讨论中真正发生的推理。",
     "d": "education"
   },
   "/education/education-technology/adaptive-systems-are-not-tutors": {
     "t": "自适应系统不是家教",
-    "e": "布鲁姆 1984 年的“二西格玛问题”问的是如何用可扩展的方法逼近一对一辅导，不是宣布软件已能替代家教。卡内基梅隆的认知导师把解题步骤写成规则并给提示，它不是一个会关心学生的人。",
+    "e": "从布鲁姆的辅导比较、知识追踪与认知导师代数试验，辨明一次答对能说明什么、整套课程评估回答了什么，以及分班使用还需要哪些证据。",
     "d": "education"
   },
   "/education/education-technology/generative-models-change-conditions": {
@@ -241,7 +241,7 @@
   },
   "/education/education-technology/why-the-same-course-changes-online": {
     "t": "同一门课搬到网上，学生经历了哪些变化",
-    "e": "两项大学课程研究比较网络与面授，解释课堂的效果、学生的选择和能够上课为何要分别看。",
+    "e": "三项大学教育研究分别追踪讲授媒介、受面授排课影响的学生与在线项目新增的入学机会，并说明各项结果的估计范围。",
     "d": "education"
   },
   "/education/frontier/ai-act-and-education-inference": {
@@ -271,12 +271,12 @@
   },
   "/education/learning-foundations/homework-allocates-family-time": {
     "t": "作业分配的是家庭时间",
-    "e": "库珀自 1989 年前后综述作业与成绩的关系，效应随年级变化。作业是把课表切下的一块，转移到学校不再覆盖的时段，效果取决于谁家里有时间、桌椅、带宽和能读题的人。",
+    "e": "区分作业频率、学生报告的耗时和独立学习结果，核对作业综述、PISA 调查与义务教育作业限时，并用例子算出学校与家庭分别承担的时间。",
     "d": "education"
   },
   "/education/learning-foundations/perry-preschool-study": {
-    "t": "佩里学前：123 名儿童被随机之后，成年表上还剩什么",
-    "e": "1962 至 1967 年，佩里学前研究把 123 名非裔幼儿随机分为 58 人项目组与 65 人对照组，跟踪到 40 岁。本条核对随机规则、测验、犯罪与收入表，以及后来被重估的回报率。",
+    "t": "佩里学前：123 名儿童怎样分组，长大后发生了什么",
+    "e": "佩里学前试验将 123 名儿童分进项目组与对照组，并在实施中因家访和接送调整部分分派。长期随访显示两组在毕业、就业和逮捕记录上有差异。不同的经济估计使用了不同的时间范围、假设与指标。",
     "d": "education"
   },
   "/education/learning-foundations/play-is-a-practice": {
@@ -286,17 +286,17 @@
   },
   "/education/learning-foundations/school-is-an-institution": {
     "t": "学校是一种制度",
-    "e": "法国 1880 年代的费里法把初等教育推向义务、免费与世俗，中国 1986 年《义务教育法》写入九年义务教育。学校是年龄分级、课表、出勤与文凭组成的制度，不只是放大的书房。",
+    "e": "用法国费里法、中国 1986 年义务教育法与美国卡内基单位，区分学校怎样保障入学、编排课时和给出可互认的资格。",
     "d": "education"
   },
   "/education/learning-foundations/teacher-education-is-preparation": {
     "t": "教师教育是专业准备",
-    "e": "洛蒂 1975 年的《学校教师》指出，教师在自己当学生的上万小时里已经通过观察学会“教学看起来像什么”。舒尔曼 1986 年提出学科教学知识：会解题不等于会教。",
+    "e": "从洛蒂的观察学徒制和舒尔曼的学科教学知识讲到美国教师入职试验，辨明听课、诊断学生错误、带教工时和课堂结果各需要什么证据。",
     "d": "education"
   },
   "/education/learning-foundations/teacher-expectation-is-not-a-measure": {
     "t": "教师期望不是测量",
-    "e": "教师期望可能准确预测，也可能经待遇影响学习。本文拆开标签实验、机会分配、学生回应与结果测量，说明如何区分自我实现、既有差异和能力推断。",
+    "e": "教师听说几个孩子即将取得显著进步，名单其实是随机抽的。从皮格马利翁实验的分组与计分，到四间教室里的第二次作答机会，辨别预测、待遇和学习效果。",
     "d": "education"
   },
   "/education/learning-foundations/teaching-is-not-pouring": {

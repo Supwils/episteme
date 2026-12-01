@@ -1,7 +1,7 @@
 ---
 title: 言语感知：从连续声波到离散单位
 title_en: "Speech Perception: From Continuous Waves to Discrete Units"
-summary: "语音信号是连续的，听者的体验却是离散的；本篇从哈斯金斯实验室的阅读机失败讲到 VOT 范畴边界、麦格克效应与运动理论之争。"
+summary: "从哈斯金斯实验室的合成语音、ABX 辨别和 VOT 实验出发，比较词汇、邻音与口型怎样改变听者的分类。"
 status: published
 updated: 2026-09-07
 category: 言语感知
@@ -27,104 +27,73 @@ related:
 
 # 言语感知：从连续声波到离散单位
 
-## 先拆掉一个直觉：你听到的不是声波本身
+听一个英语词时，即使开头的音模糊得介于 /d/ 与 /t/ 之间，听者也常能辨认出这个词。声波里很少有和书面空格一一对应的间隔，同一个辅音的声学形状也会随相邻的音改变。辨认一个词，需要在这些变化中找到听者实际会用的线索。
 
-多数人对听语音的想象是一台录音机：声波进来，耳朵忠实地转录，大脑播放。这个图景几乎每一处都是错的。语音信号是连续的——没有空格，没有整齐的单位边界，同一个音位在不同说话人、不同语境下的声学实现差异巨大。但听者的体验却是离散的：你听到的是一个个音位、一个个词，而不是一团渐变的声音。
+要研究这个过程，可以让听者单独给一个声音归类，也可以请他比较两个声音有没有区别。再把同一个声音搬到不同的词、口型或谈话中，便能查出哪些线索在改变结果。几种实验各有一个能直接核对的动作：报出标签、选出相同的音，或认出一句话里的词。
 
-把连续变成离散，不是信号的功劳，而是感知系统的主动建构。言语感知研究的核心问题就是：这个建构过程是怎样完成的，它依据什么线索，又在什么意义上是“专门为语言”的。
+## 相距两步，分辨起来可以差很多
 
-## 历史脉络：从阅读机失败到范畴感知
+哈斯金斯实验室早期尝试把书面文字转成声音，供盲人使用。用与语音无关的声学符号逐个读字，难以取得足够的流畅度。此后实验室发展了「模式回放」仪器，可以从绘制的声谱图合成声音，让研究人员逐项改变不同的声学线索。第一个关键问题是，声音每次变动同样多，听者的答案是否也跟着均匀地变。［1；2］
 
-二十世纪四五十年代，哈斯金斯实验室（Haskins Laboratories）的研究者想为盲人制造阅读机：把文字转成一串声音信号，让人“听读”。他们很快发现，任意拼凑的声学符号无论怎么训练都难以流畅识别——言语不是随便什么声音都能替代的编码。这个工程失败直接催生了一个科学问题：语音里到底什么是不变量？
+1957 年，利伯曼等人把第二共振峰的起始频率每次改动 120 赫兹，做出 14 个合成音。共振峰是声道加强某一带频率留下的峰。参与者在一种任务里把声音认作 /b/、/d/ 或 /g/。在另一种叫 ABX 的任务里，先听 A 和 B，再听与其中一个完全相同的 X，回答它和谁一样。这样，同一份材料产生了两种证据：每一级的名称和相邻几级之间的分辨成绩。［2，图 1–2］
 
-1957 年，利伯曼（Alvin Liberman）和同事用“模式回放”（Pattern Playback）语音合成器做出一组音节：只让第二共振峰的起始频率等步长变化，形成从 /b/ 经 /d/ 到 /g/ 的声学连续统。听者的识别曲线不是渐变的斜坡，而是在某个位置陡然翻转；更关键的是辨别实验（ABX）：跨越范畴边界的两音容易被区分，落在同一范畴内的两音即使物理差距相同也很难分开。这就是范畴感知（categorical perception）的经典操作定义：识别函数陡峭，辨别峰值落在范畴边界上。
+例如，论文记录的一位听者通常把第 1 和第 3 音都听成 /b/，在 ABX 中分辨它们的正确率是 55%。第 3 音和第 5 音也相距两步，后者却稳定听成 /d/，这对材料在同一听者手中达到 100%。**每一对都差两步，答案却相差四十五个百分点**。这是一位听者的例子，其他人的曲线有起伏。研究还把实测结果和「听者只依据标签判断」的预测并列，发现某些条件下实际分辨比预测更好。同一个标签仍可容纳声音细节。［2，图 2、表 1］
 
-十年后，利伯曼等人在 1967 年的综述《言语码的感知》（Perception of the Speech Code）中把这些结果系统化，提出言语感知运动理论（motor theory）：听者感知语音的对象不是声学信号本身，而是产生这些信号的发音动作——你听到 /ba/，是因为你的感知系统“反推”出了双唇闭合再放开这个姿态。这一理论影响了此后半个世纪的争论。
+## 发音时间是一个线索
 
-## 核心机制一：VOT 与范畴边界
+[[voice-onset-time|嗓音起始时间]]（VOT）测量的是塞音释放与声带开始周期振动之间的时间差。英语词首重读位置的 /p/ 通常比 /b/ 有更长的正延迟。增加合成音的延迟，标签选择会在某一区域较快变化。边界的位置会因材料、听者和任务而变。同一语言的连音位置和重音也会改变用于区分的线索。［3–4］
 
-最干净的范畴感知例子是嗓音起始时间（voice onset time, VOT）。发 /pa/ 时，双唇爆破后声带要延迟几十毫秒才开始振动；发 /ba/ 时，声带几乎与爆破同时启动。用合成语音把这段延迟从零毫秒逐步加大，听者会在某一延迟附近从清一色的“ba”翻转为清一色的“pa”。
+利斯克与艾布拉姆森测量 11 种语言的词首塞音，观察声音在时间轴上怎样聚集。泰语有可借这种测量区分的三类辅音，西班牙语与英语的两类则分布在不同区间。那项研究主要测的是发音样本，不能直接从各组均值读出听者在哪个毫秒数换标签。辨别、打标签、从语料测量声音，各需要自己的证据。［3］
 
-利斯科与艾布拉姆森（Lisker & Abramson, 1964）测量了十一种语言的词首塞音，表明不同语言把范畴边界放在 VOT 连续统的不同位置——英语一个边界，泰语三个范畴，西班牙语边界偏向短延迟一侧。范畴不是声学给的，是语言给的。测量本身见[[acoustic-phonetics|声学语音学]]；感知研究问的是听者把哪一段听成哪一类。
+婴儿的结果又来自第三种任务。艾马斯等人用奶嘴记录吮吸，对同样相差二十毫秒的合成音作比较。跨成人标签的条件比同类条件和不换音条件恢复更多。婴儿没有报告听成什么，后续跨语言转头任务也测的是另一组辅音。[[infant-categorical-perception|婴儿范畴知觉]]列出这两类实验的具体分组，它们分别能回答很早能否分辨和不同经历下分辨如何变化。［4–5］
 
-婴儿研究的发现把问题推向纵深。艾马斯等人（Eimas et al., 1971）用高振幅吸吮范式测量一个月与四个月大的婴儿，发现婴儿对跨越英语 /ba/-/pa/ 边界的 VOT 变化敏感，对范畴内同等大小的变化不敏感。这个结果最初被解读为人类天生带有语音范畴。
+## 听到的前一个音，也会改变后一个音
 
-后来的工作把图景改得更细腻。沃克等人（Werker & Tees, 1984）发现六至八个月的婴儿仍能分辨母语中不存在的对立（如印地语的舌尖后音对立），到十至十二个月这种能力在缺乏输入的情况下明显下降。起点是开放的听觉敏感性，经验把它雕刻成特定语言的范畴系统——先天提供的是可塑性，不是成品。
+说话时，舌头和嘴唇已开始为下个音调整，研究者称为协同发音。曼恩（Virginia Mann）把同一组 /da/ 到 /ga/ 的合成音接在自然发出的 /al/ 或 /ar/ 后面。/al/ 后听者更常选择 /ga/。另外有不加前缀的比较：/al/ 明显提高了 /g/ 回答，/ar/ 与单独播放的差在这项实验里未达显著。只比较 /al/ 和 /ar/ 会知道两者不同，加上单播才看得出这次差异主要由哪一边推动。［6，图 2］
 
-## 核心机制二：没有不变量，感知靠补偿
+听者可能在估计舌头从上一段位置移动会使后段声音怎样改变。这接近利伯曼等人在 1967 年集中提出的一种解释，称为言语感知的运动理论。对这类效应也有另一个解释：前后声音连续出现，引起普遍的听觉对比。洛托等人把类似材料给受过训练的日本鹌鹑，得到方向相近的结果。鸟类实验给第二种解释增加了证据，因为获得报酬的反应也随前段声音变化。它没有检验人听自然对话时是否还用到了发音知识。研究者因此要用更多不同的语音和非语音片段作对照，才能查清听者依赖哪一种线索。［6–7；15］
 
-范畴感知解释了“离散从哪来”，但另一个难题同样深刻：协同发音（coarticulation）。发音器官不会等你发完一个音再动，/d/ 在 /di/ 和 /du/ 里的共振峰走向完全不同——声学上几乎没有一段固定的“/d/”。信号里没有不变量，听者却听得稳定，怎么办？
+词汇也能改变分类。加农（William Ganong）分别做出 *dash–tash* 与 *dask–task* 两组连续统。第一组选择 /d/ 得到真词，第二组选择 /t/ 才得到真词。中间的音最模糊，听者在那里更偏向能构成真词的一头。把两个真词安排在相反的端点，可以检查变化是否单纯源于听者爱答同一个字母。接下来要解释的是，词汇信息直接改变了对音段的处理，还是从音段辨别到作答的过程中，几条证据才汇到一起。TRACE 模型允许词和声音单位相互影响，诺里斯等人的模型也演示了可以在作答前合并证据而不回写前面的声音分析。［8–10］
 
-答案是感知系统在做补偿。曼恩（Mann, 1980）的经典实验：同一个 /da/-/ga/ 连续统，前面接 /al/ 时听者报告更多“ga”，前面接 /ar/ 时报告更多“da”。感知把前一个音对后一个音的声学影响“扣除”了——这正是运动理论预言的行为：感知参照发音姿态，而不是声学表面。
+## 眼睛和耳朵提供不同的信息
 
-但故事在此分叉：洛托等人（Lotto, Kluender & Holt, 1997）发现日本鹌鹑经过训练后也表现出类似的对比效应。鸟类没有人类的发音姿态知识，这说明至少部分“补偿”可以由一般的听觉对比机制完成，无需诉诸发音系统。已确证的是效应本身，有争议的是它的机制归属。
+麦格克与麦克唐纳把发 /ba/ 的声音配到说 /ga/ 的脸上，部分听者报告一个与两者都不同的 /da/。这样的回答说明，看到的口型不仅能补上没听清的词，也能改变一个本来清楚的声音怎么被归类。它在具体的视听材料和记录条件中出现，是否会选 /da/ 随人和材料而异。想检查口型究竟在何时起作用，可以把单听音轨、只看口型和同时呈现三组摆在一起，观察变化出现在哪个条件。［11］
 
-音位复原把同一类补偿推到更极端的位置。沃伦（Warren, 1970）把录音句子里的一个音段整段换成咳嗽声：听者报告自己听到了那个被抹掉的音，而且往往把咳嗽定位到句子的别处。换成静音缺口时，缺口更容易被察觉，缺失也更容易被承认。这说明感知系统会用词汇和句法语境「修好」被破坏的信号，而不是把缺段如实登记为空白。
+沃伦（Richard Warren）在另一类实验中用咳嗽声遮去句子中的一个语音片段。有的听者感觉自己仍听到了原来的辅音，甚至把咳嗽指认到别处。换成静音时，缺口较易定位。咳嗽提供了可以掩盖声音的来源，词汇和句子提供了可能的原貌。两种处理对应声学上不同的证据，恰好说明实验者移除了同一个片段，听者仍可能在有遮挡、无声缺口中得到不同的结果。［12］
 
-## 核心机制三：眼睛也参与“听”——麦格克效应
+## 怎样分开理解和复述
 
-1976 年，麦格克与麦克唐纳（McGurk & MacDonald）在《自然》发表了一个令人不安的演示：把一个说 /ba/ 的声音配在一个发 /ga/ 的口型画面上，大量听者报告听到的是 /da/——一个两个通道里都不存在的音。视听信息在知觉层面融合，产生第三种知觉，而且知道原理也无法靠意志力消除。
+希科克与波佩尔的双流模型把听话时的工作拆开。腹侧通路在两侧半球都有参与，主要把声音形式接到词和意义。背侧通路更多依赖左半球，把声音形式接到用于说话的动作。这让两种观察可以放在一张图里理解：有的人能明白词义，却不容易复述；有的任务即使要求把听见的声音重新说出来，也还没有检验是否理解句意。脑损伤、成像和行为测试可分别约束这个模型。两条通路都是对任务分工的解释，不能靠一幅脑区图判断每一次听见声音时哪条通路已经足够。［13］
 
-麦格克效应颠覆了“言语感知是纯听觉过程”的假设。读唇在噪音中显著提升可懂度，面对面交谈的感知鲁棒性远高于电话。这为运动理论的支持者提供了弹药（你看见的是发音动作），但视听整合本身并不预设运动机制——贝叶斯式的多感觉线索整合同样能解释：大脑把听觉和视觉当作同一事件的两个噪声观测，按可靠性加权合并。今天的共识更接近后者：整合是事实，机制仍有多种竞争模型。
-
-## 核心机制四：大脑里的两条通路
-
-神经证据把感知问题放进了脑结构。希科克与波佩尔（Hickok & Poeppel, 2007）综合失语症和脑成像研究，提出言语加工的双重流模型，与视觉系统的“是什么/在哪里”分工同构：
-
-- 腹侧流（ventral stream）偏双侧分布，把声音映射到意义，负责语音识别与理解；
-- 背侧流（dorsal stream）偏左半球，把声音映射到发音动作，负责感觉—运动整合，支撑跟读、复述和学习新词的发音。
-
-这个模型的妙处在于它给运动理论之争提供了一个折中出口：发音运动表征确实参与言语加工（背侧流），但主要负责理解的是不经过运动系统的通路（腹侧流）。运动理论说“没有动作表征就没有感知”是错的；纯听觉理论说“运动系统与感知无关”同样站不住。需要说明，双重流是得到广泛采用的工作框架，不是已盖棺的解剖定论——各区域的精确分工、句法加工的归属仍在修订中。
-
-## 争议与边界：运动理论 vs 听觉理论
-
-还要纠正一个教科书式的过度简化：范畴感知从来不是“范畴内完全听不出差别”。从利伯曼最初的实验起，范畴内的辨别成绩就高于随机水平，只是显著低于跨范畴的辨别。后来的研究因此把范畴感知描述为一种**梯度效应**：范畴中心像磁石一样把邻近刺激拉向自己，边界附近差别被放大，但声学细节并未被完全丢弃——听者的语音记忆确实保留了说话人音色、语速这类“理论上多余”的信息。把范畴感知讲成全有全无，是把 1957 年的理想化模型当成了最终结论。
-
-把半个世纪的争论压缩成一句话：感知语音的对象是发音姿态还是声音本身？运动理论（Liberman & Mattingly, 1985 修订版）主张前者，依据是范畴感知、补偿效应和声学不变量的缺失；听觉理论主张后者，依据是一般听觉机制能复现许多关键现象（鹌鹑实验、非语音连续统上的类似范畴化）、以及不理解也能分辨语音的事实。
-
-还有第三条路。福勒（Fowler, 1986）的直接实在论主张：听者感知的是发音事件本身，但不必经由自己的运动系统去「反推」——姿态是可被听觉直接拾取的远端对象。它与运动理论共享「对象是姿态」这一结论，却拒绝把感知绑定到听者自己的发音知识。三方争的是对象和机制，不是范畴边界或补偿效应是否存在。
-
-行为层面，计算模型给出了另一条路径：TRACE 模型（McClelland & Elman, 1986）用词与音位之间的双向激活竞争模拟实时识别，说明许多“特殊”效应可以从一般的交互激活原则涌现，不必假设专门的言语模块。诺里斯等人（Norris, McQueen & Cutler, 2000）则反过来论证词汇层对音位层的反馈并非必需。这场争论至今没有终审判决，但它划定了一个可靠的工作区：感知是多线索、概率性、受经验调谐的，无论最终机制归谁。
-
-实时词识别把「连续声波如何变成离散单位」推到词这一层。马斯伦-威尔逊与韦尔什（Marslen-Wilson & Welsh, 1978）用跟读和错读检测表明：听者在词尚未说完时就已经开始选择候选。后来的队列模型（cohort model；Marslen-Wilson, 1987）把过程写成三步：词首几个音段把所有匹配的词同时激活成一个队列，后续输入逐步淘汰不匹配者，最后把胜出者的句法—语义信息送入更高层。
-
-与 TRACE 的交互激活不同，1987 年的版本把语境从形式选择里拿出去，只让它在整合阶段起作用。关键预测是共同的：识别不是等词说完再查词典，而是边听边淘汰。详见[[psycholinguistic-processing|语言理解与产生]]。
-
-加农（Ganong, 1980）把同一条浊—清连续统嵌进词和非词：一端构成 dash、另一端是非词 tash，或者反过来构成 task。听者更愿意把模糊音段听成能构成真词的那一端，而且这种偏向在范畴边界附近最强。词汇知识因此不只在「认出词」之后才登场，它会把范畴边界本身往有词的一侧推。这并不自动支持运动理论，它支持的是：感知是多线索、受经验调谐的概率推断。
-
-噪音中的言语是另一处边界。切里（Cherry, 1953）用双耳分听开创了鸡尾酒会问题研究：人如何在一屋子的谈话中锁定一个声音。通常强调的是注意的分离功能，但另一面同样重要——在噪音里，听者利用视觉线索、语境预测和范畴知识“补全”被掩蔽的片段，感知表现得像概率推断而非声学解码。电话线上的语音工程、助听设备、语音识别的前端设计，都建立在对这套机制的理解上。
-
-## 为什么今天仍然重要：二语感知是活证据
-
-这套理论最直接的日常后果是：成年人学外语，首先卡在耳朵而不是嘴。日语的音系里没有 /r/ 与 /l/ 的对立——两者都映射到日语的闪音。后藤（Goto, 1971）发现日语母语者连分辨自己录下的 /r/、/l/ 发音都很困难；宫胁等人（Miyawaki et al., 1975）进一步发现，日语听者在 /r/-/l/ 合成连续统上没有范畴边界式的辨别峰，而英语听者有。有趣的是，当同样的声学材料只保留第三共振峰过渡、听起来不像语音时，日语听者的辨别能力恢复了——困难不在听觉硬件，而在母语音系对信号的过滤方式。
-
-感知重组在婴儿期完成第一轮雕刻，但并未封死。洛根、莱夫利与皮索尼（Logan, Lively & Pisoni, 1991）用多个说话人、多种语音环境里的自然 /r/–/l/ 最小对，训练日语听者做识别：前后测成绩有可靠提高，而且能部分推广到未训练的词。高强度、以范畴分布为目标的知觉训练能重塑成人的范畴边界，但这是有限度的重组，不是把婴儿期的开放敏感性完整请回来。反过来说，二语感知的难点是验证整个理论框架的天然实验场：范畴是学来的，声学线索的权重是语言特定的，而感知系统的可塑性有真实的限度。
+听觉训练的结果同样依赖怎么测。洛根、莱夫利和皮索尼训练六名日语使用者辨认英语的 /r/–/l/，材料来自多个说话人，辅音在词中的位置也有变化。前后的自然语音测试表明，辨认成绩有小幅但可靠的提高。训练中同一个人的成绩仍因说话人和词中位置而异。因而「能在课上分辨」和「能在另一个人的话里认出同样的对立」可以用不同材料去测，听辨的提高也不等同于发音变化。［14］
 
 ## 跨域连接
 
-- **[[waves-and-acoustics|波与声学]]**：言语感知的全部困难都从声学的连续性开始——共振峰过渡平滑渐变，VOT 是一个以毫秒计的连续延迟，**信号里不存在任何一条天然的“范畴分界线”**。范畴边界是感知系统外加的，这是声学测量反复确认、也是最容易被日常直觉忽略的一点。
-- **[[signal-processing|信号处理]]**：鸡尾酒会问题在工程上叫盲源分离，但人类听者的解法远超分离：**大脑用视觉、语境和范畴知识对被掩蔽的信号做概率补全**，而不是等待一个干净的声学输入。语音增强算法与助听器设计至今仍在追赶这套策略。
-- **[[acoustic-phonetics|声学语音学]]**：声学语音学负责刻画信号里有什么线索，言语感知回答听者实际用了哪些。**VOT 连续统实验是两边的接口**：声学上均匀变化的延迟，在感知端变成陡然的范畴翻转——测量连续性与知觉离散性的对照，正是这门学科的立身之本。
-- **[[second-language-acquisition|第二语言习得]]**：日语母语者的 /r/-/l/ 困难证明**二语学习的第一个瓶颈是感知而非发音**——母语音系在婴儿期就完成了对声学空间的切割，成年学习者是在一套已切好的范畴地图上工作。知觉训练之所以有效，是因为它直接改地图，而不是只练发音。
-- **[[language-and-brain|语言、脑与失语症]]**：双重流模型把行为层面的运动理论之争翻译成了解剖语言：**腹侧流管“听懂”，背侧流管“对得上发音动作”**。失语症与脑成像证据各自约束模型，也提醒我们框架仍在修订，不可把通路图当作定论。
+- **[[waves-and-acoustics|波与声学]]**说明声谱上的线条代表什么。先用频率刻度确认两组音真的各差两步，再对照听者的判断，才有条件问同样的物理变化为何出现在两种不同的知觉结果里。
+- **[[signal-processing|信号处理]]**可以把掩蔽和补足分开。即使消除录音中的咳嗽也不能取回早被实验者剪除的原辅音。听者用已有的声音与句子帮助猜测缺了什么，而噪音消除和内容重建面对的可用证据不同。
+- **[[acoustic-phonetics|声学语音学]]**在同一条 VOT 轴上记录说话人怎样发音。要知道听者换标签的地方，可以用合成音一步一步改变时间并记录选择。语料里的产出分布有助于设计刺激，真正的标签曲线还需要行为数据来估计。
+- **[[second-language-acquisition|第二语言习得]]**能用说话人和语音环境检验学习的迁移。练习只收录一个人的录音时，即使测试成绩提高，也要增加另一位说话人的材料，才有办法知道学习者是适应了录音还是掌握了能再用的线索。
+- **[[language-and-brain|语言、脑与失语症]]**用任务之间的差来衡量认知过程。研究者可以用同一批词分别考句意选择和出声复述，观察其中哪一项在神经损伤后保留。双流模型就需要解释这种分离及其例外。分别记录错误的音段位置和词义选择，还能看到困难出现在哪一步。
 
 ## 参考文献
 
-- Liberman, A. M., Harris, K. S., Hoffman, H. S., & Griffith, B. C. “The Discrimination of Speech Sounds within and across Phoneme Boundaries.” *Journal of Experimental Psychology* 54 (1957).
-- Liberman, A. M., Cooper, F. S., Shankweiler, D. P., & Studdert-Kennedy, M. “Perception of the Speech Code.” *Psychological Review* 74 (1967): 431–461.
-- McGurk, H., & MacDonald, J. “Hearing Lips and Seeing Voices.” *Nature* 264 (1976): 746–748.
-- Hickok, G., & Poeppel, D. “The Cortical Organization of Speech Processing.” *Nature Reviews Neuroscience* 8 (2007): 393–402.
-- Eimas, P. D., Siqueland, E. R., Jusczyk, P., & Vigorito, J. “Speech Perception in Infants.” *Science* 171 (1971): 303–306.
-- Miyawaki, K., Strange, W., Verbrugge, R., Liberman, A. M., Jenkins, J. J., & Fujimura, O. “An Effect of Linguistic Experience: The Discrimination of [r] and [l] by Native Speakers of Japanese and English.” *Perception & Psychophysics* 18 (1975).
-- Warren, R. M. “Perceptual Restoration of Missing Speech Sounds.” *Science* 167 (1970): 392–393.
-- Marslen-Wilson, W. D., and A. Welsh. “Processing Interactions and Lexical Access during Word Recognition in Continuous Speech.” *Cognitive Psychology* 10 (1978): 29–63.
-- Marslen-Wilson, W. D. “Functional Parallelism in Spoken Word-Recognition.” *Cognition* 25 (1987): 71–102.
-- Ganong, W. F. “Phonetic Categorization in Auditory Word Perception.” *Journal of Experimental Psychology: Human Perception and Performance* 6 (1980): 110–125.
-- Fowler, C. A. “An Event Approach to the Study of Speech Perception from a Direct-Realist Perspective.” *Journal of Phonetics* 14 (1986): 3–28.
-- Logan, J. S., S. E. Lively, and D. B. Pisoni. “Training Japanese Listeners to Identify English /r/ and /l/: A First Report.” *Journal of the Acoustical Society of America* 89 (1991): 874–886.
+1. Haskins Laboratories。[Pattern Playback](https://www.haskinslaboratories.org/pattern-playback)。实验室仪器历史。
+2. Liberman, A. M., Harris, K. S., Hoffman, H. S. 与 Griffith, B. C.（1957）。[The Discrimination of Speech Sounds Within and Across Phoneme Boundaries](https://linguistics.berkeley.edu/~kjohnson/readings/liberman_et_al_1957%20copy.pdf)。*Journal of Experimental Psychology* 54，358–368。
+3. Lisker, L. 与 Abramson, A. S.（1964）。[A Cross-Language Study of Voicing in Initial Stops: Acoustical Measurements](https://doi.org/10.1080/00437956.1964.11659830)。*WORD* 20，384–422。
+4. Eimas, P. D., Siqueland, E. R., Jusczyk, P. 与 Vigorito, J.（1971）。[Speech Perception in Infants](https://pzacad.pitzer.edu/~dmoore/psych152_S23/9_1971_eimas-et-al_speech.pdf)。*Science* 171，303–306。
+5. Werker, J. F. 与 Tees, R. C.（1984）。[Cross-Language Speech Perception: Evidence for Perceptual Reorganization During the First Year of Life](https://doi.org/10.1016/S0163-6383(84)80022-3)。*Infant Behavior and Development* 7，49–63。
+6. Mann, V. A.（1980）。[Influence of Preceding Liquid on Stop-Consonant Perception](https://dbao.leo-varnet.fr/wp-content/uploads/2020/10/Mann-V.-1980.-Perception-Psychophysics-28-407-412.pdf)。*Perception & Psychophysics* 28，407–412。
+7. Lotto, A. J., Kluender, K. R. 与 Holt, L. L.（1997）。[Perceptual Compensation for Coarticulation by Japanese Quail (Coturnix coturnix japonica)](https://doi.org/10.1121/1.419865)。*Journal of the Acoustical Society of America* 102，1134–1140。
+8. Ganong, W. F.（1980）。[Phonetic Categorization in Auditory Word Perception](https://pubmed.ncbi.nlm.nih.gov/6444985/)。*Journal of Experimental Psychology: Human Perception and Performance* 6，110–125。
+9. McClelland, J. L. 与 Elman, J. L.（1986）。[The TRACE Model of Speech Perception](https://doi.org/10.1016/0010-0285(86)90015-0)。*Cognitive Psychology* 18，1–86。
+10. Norris, D., McQueen, J. M. 与 Cutler, A.（2000）。[Merging Information in Speech Recognition: Feedback Is Never Necessary](https://linguistics.berkeley.edu/~kjohnson/ling210/Norris_McQueen_Cutler_2000.pdf)。*Behavioral and Brain Sciences* 23，299–325。
+11. McGurk, H. 与 MacDonald, J.（1976）。[Hearing Lips and Seeing Voices](https://doi.org/10.1038/264746a0)。*Nature* 264，746–748。
+12. Warren, R. M.（1970）。[Perceptual Restoration of Missing Speech Sounds](https://linguistics.berkeley.edu/~kjohnson/readings/Warren_1970%20copy.pdf)。*Science* 167，392–393。
+13. Hickok, G. 与 Poeppel, D.（2007）。[The Cortical Organization of Speech Processing](https://doi.org/10.1038/nrn2113)。*Nature Reviews Neuroscience* 8，393–402。
+14. Logan, J. S., Lively, S. E. 与 Pisoni, D. B.（1991）。[Training Japanese Listeners to Identify English /r/ and /l/: A First Report](https://doi.org/10.1121/1.1894649)。*Journal of the Acoustical Society of America* 89，874–886。
+15. Liberman, A. M., Cooper, F. S., Shankweiler, D. P. 与 Studdert-Kennedy, M.（1967）。[Perception of the Speech Code](https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/7/4019/files/2013/12/liberman-etal-1967-psych-rev-74-6-431.pdf)。*Psychological Review* 74，431–461。
 
 ## 延伸阅读
 
-- Liberman, A. M. *Speech: A Special Code*. MIT Press, 1996.
-- Holt, L. L., & Lotto, A. J. “Speech Perception as Categorization.” *Attention, Perception, & Psychophysics* 72 (2010).
-- Hickok, G. *The Myth of Mirror Neurons*. W. W. Norton, 2014.（关于运动理论与背侧流的批判性重估）
+- Liberman, A. M.（1996）。*Speech: A Special Code*。MIT Press。
+- Holt, L. L. 与 Lotto, A. J.（2010）。[Speech Perception as Categorization](https://doi.org/10.3758/APP.72.5.1218)。*Attention, Perception, & Psychophysics* 72，1218–1227。

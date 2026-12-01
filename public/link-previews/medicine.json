@@ -881,7 +881,7 @@
   },
   "/medicine/trial-analyses/cast-arrhythmia-suppression-trial": {
     "t": "CAST 室性早搏抑制试验",
-    "e": "CAST 用恩卡尼与氟卡尼压下心梗后患者的室性早搏，死亡却没有一起下降；这说明替代终点可能背叛临床终点，但不等于所有抗心律失常药都有害。",
+    "e": "对读 CAST 两版报告和 CAST-II，区分滴定筛选、随机比较及死亡与复苏的复合终点，复算不同随访阶段的风险差。",
     "d": "medicine"
   },
   "/medicine/trial-analyses/clarity-ad-lecanemab": {

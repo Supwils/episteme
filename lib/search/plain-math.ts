@@ -4,9 +4,14 @@
  * phrase search runs beside the shared search worker.
  */
 
+const BARE_ALGEBRA = /^[=+-]?[A-Za-z\d([|](?:[A-Za-z\d\s.,()[\]+*/<>=!|'-]*[A-Za-z\d)\]!'|])?$/;
+const GROUPED_AMOUNT = /^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/;
+
 /** Shared with the renderer: establish TeX intent before Han prose, so a later
  *  command or Windows path cannot turn an earlier dollar price into math. */
 export function isInlineMath(tex: string): boolean {
+  if (/^\d/.test(tex) && /\s$/.test(tex)) return false;
+  if (/^\d+(?:[.,]\d+)*[A-Za-z]?\s+(?:[([]\s*)?[A-Za-z]{2,}\b/.test(tex)) return false;
   const firstHan = tex.search(/\p{Script=Han}/u);
   if (firstHan !== -1) {
     const marker = tex.search(/\\[A-Za-z]+|[_^]\s*\{/);
@@ -17,12 +22,31 @@ export function isInlineMath(tex: string): boolean {
     /^(?:[A-Za-z]|-?\d+(?:[./+*-]\d+)*)$/.test(tex) ||
     /^-?\d+(?:[./+*-]\d+)*[*/+-][A-Za-z][A-Za-z0-9]*$/.test(tex) ||
     /^\s*[A-Za-z][A-Za-z0-9]*(?:\s*[=<>+*/-]\s*-?[A-Za-z0-9]+)+\s*$/.test(tex) ||
+    /^\s*-?\d+(?:\.\d+)?(?:\s*[<>]\s*-?[A-Za-z0-9]+(?:\.\d+)?)+\s*$/.test(tex) ||
     // Numeric intervals and coordinate pairs delimit both endpoints, unlike currency.
     /^[[(]\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*[\])]$/.test(tex) ||
     // Function notation followed by a relation — T(n) = 2T(n/2) + O(n), d(x,y)=0.
     // A dollar amount never opens with a letter applied to an argument list.
-    /^\s*[A-Za-z](?:_\w)?\([A-Za-z0-9,\s]*\)\s*(?:[=<>]|\\le|\\ge)/.test(tex)
+    /^\s*[A-Za-z](?:_\w)?\([A-Za-z0-9,\s]*\)\s*(?:[=<>]|\\le|\\ge)/.test(tex) ||
+    isBareAlgebra(tex)
   );
+}
+
+function isBareAlgebra(tex: string): boolean {
+  // Short symbols, argument lists and equations can all occur without a TeX
+  // command. Keep thousands separators and words between two prices literal.
+  const expression = tex.trim();
+  if (!BARE_ALGEBRA.test(expression) || !/[A-Za-z\d]/.test(expression) || GROUPED_AMOUNT.test(expression) ||
+    /[A-Za-z]{3,}\b(?!\[)|(?<!\d)\.|\.(?!\d)|[A-Za-z\d)\]'!]\s+[A-Za-z\d([]/.test(expression)) {
+    return false;
+  }
+  let depth = 0;
+  // Half-open intervals may mix round and square brackets.
+  for (const bracket of expression.match(/[()[\]]/g) ?? []) {
+    depth += bracket === "(" || bracket === "[" ? 1 : -1;
+    if (depth < 0) return false;
+  }
+  return depth === 0;
 }
 
 const SYMBOLS: Record<string, string> = {
@@ -227,14 +251,14 @@ export function plainMath(tex: string): string {
 
 /** Walk left to right, the way the renderer does, so a rejected `$…$` does
  *  not swallow the next real formula. */
-export function replaceSearchMath(text: string): string {
+export function replaceSearchMath(text: string, renderMath = plainMath): string {
   let out = "";
   let index = 0;
   while (index < text.length) {
     if (text.startsWith("$$", index)) {
       const end = text.indexOf("$$", index + 2);
       if (end !== -1) {
-        out += ` ${plainMath(text.slice(index + 2, end))} `;
+        out += ` ${renderMath(text.slice(index + 2, end))} `;
         index = end + 2;
         continue;
       }
@@ -242,10 +266,10 @@ export function replaceSearchMath(text: string): string {
     if (text[index] === "$") {
       const end = text.indexOf("$", index + 1);
       const newline = text.indexOf("\n", index + 1);
-      if (end !== -1 && (newline === -1 || end < newline)) {
+      if (end !== -1 && (newline === -1 || end < newline) && !/\d/.test(text[end + 1] ?? "")) {
         const tex = text.slice(index + 1, end);
         if (isInlineMath(tex)) {
-          out += ` ${plainMath(tex)} `;
+          out += ` ${renderMath(tex)} `;
           index = end + 1;
           continue;
         }

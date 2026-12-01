@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文章审查目录 · 格致</title>
+  <style>
+    :root { color-scheme: light; --ink: #222824; --muted: #515a51; --accent: #185b45; --line: #d4d9ca; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #f9f8f2; font: 1rem/1.65 system-ui, sans-serif; }
+    header, main { max-width: 68rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+    header { padding-top: clamp(2rem, 6vw, 4.5rem); padding-bottom: 1.5rem; }
+    h1, h2, h3, p, ol, dl { margin-block: 0; }
+    h1 { font: 650 clamp(2.1rem, 6vw, 3.4rem)/1.18 "Songti SC", "Noto Serif CJK SC", serif; }
+    header > p { max-width: 48rem; color: var(--muted); margin-top: .75rem; }
+    .totals { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding-block: 1rem; }
+    .totals > div { display: flex; align-items: baseline; gap: .45rem; }
+    dt { color: var(--muted); }
+    dd { order: -1; margin: 0; color: var(--accent); font-size: 1.3rem; font-weight: 680; }
+    .filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: .5rem; }
+    label { display: grid; gap: .25rem; font-weight: 600; }
+    input, select, button { font: inherit; padding: .45rem .65rem; border: 1px solid #768474; border-radius: .25rem; color: var(--ink); background: #fffefa; }
+    input, select { min-width: 0; width: 100%; }
+    button:not(:disabled), summary { cursor: pointer; }
+    button:disabled { opacity: .55; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    main { padding-bottom: 3rem; }
+    .results-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; padding-block: 1.25rem .65rem; }
+    h2 { font-size: 1.2rem; }
+    .rows { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .rows > li { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.05rem; font-weight: 650; }
+    a, summary { color: var(--accent); text-underline-offset: .2em; overflow-wrap: anywhere; }
+    .meta, .soft, #result-count, #page-number { color: var(--muted); font-size: .9rem; }
+    .meta a { margin-inline-start: .75rem; }
+    .note { margin-top: .3rem; }
+    details { margin-top: .25rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; margin-block: .35rem 0; padding: .75rem; background: #eeefe6; font: .86rem/1.6 ui-monospace, monospace; }
+    .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: 1rem; }
+    .draft-navigation { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: 1.5rem; }
+    .draft-view { --color-fg-primary: var(--ink); --color-fg-secondary: var(--muted); max-width: 52rem; }
+    .draft-title { font: 650 clamp(1.7rem, 4vw, 2.5rem)/1.35 "Songti SC", "Noto Serif CJK SC", serif; }
+    .draft-body { margin-top: 1.5rem; overflow-wrap: anywhere; }
+    .draft-body p, .draft-body li { margin-block: .6em; }
+    .draft-body h2, .draft-body h3, .draft-body h4 { margin-block: 1.4em .35em; }
+    .draft-body img { max-width: 100%; height: auto; }
+    .draft-body table { display: block; overflow-x: auto; border-collapse: collapse; }
+    .draft-body th, .draft-body td { border: 1px solid var(--line); padding: .35em .65em; text-align: start; }
+    .draft-body blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 3px solid var(--line); }
+    .draft-body .md-math-display { display: block; overflow-x: auto; }
+    .draft-body .md-anchor { margin-inline-start: .4em; color: var(--muted); }
+    @media (max-width: 40rem) {
+      .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filters > label:first-child { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <header id="catalog-header">
+    <h1>格致文章审查目录</h1>
+    <p>按学科和审查进度查找正文。标题打开正式站已发布的版本。核对过版本的修订稿可以直接阅读本地全文。</p>
+    <dl class="totals">
+      <div><dt>篇正文</dt><dd id="total"></dd></div>
+      <div><dt>个学科</dt><dd id="subjects"></dd></div>
+      <div><dt>篇有本地修订</dt><dd id="revised"></dd></div>
+      <div><dt>篇通过新一轮全文复核</dt><dd id="full-review"></dd></div>
+    </dl>
+    <p class="soft" id="coverage"></p>
+  </header>
+  <main id="catalog-view">
+    <div class="filters">
+      <label>搜索正文<input type="search" id="query" placeholder="输入标题、编号或网址"></label>
+      <label>学科<select id="domain"><option value="">全部学科</option></select></label>
+      <label>审查进度
+        <select id="status">
+          <option value="">全部状态</option>
+          <option value="recent">有本地修订</option>
+          <option value="full">本轮全文已复核</option>
+          <option value="earlier">有早期审查记录</option>
+          <option value="pending">待全文复核</option>
+          <option value="unreviewed">暂无审查或修订记录</option>
+        </select>
+      </label>
+    </div>
+    <div class="results-heading">
+      <h2 id="results-heading" tabindex="-1">正文链接</h2>
+      <p id="result-count" role="status"></p>
+    </div>
+    <ol class="rows" id="rows" aria-labelledby="results-heading"></ol>
+    <p id="empty" hidden>没有匹配的文章。可以清除搜索或筛选条件。</p>
+    <nav class="pagination" aria-label="正文分页">
+      <button type="button" id="previous">上一页</button>
+      <span id="page-number"></span>
+      <button type="button" id="next">下一页</button>
+    </nav>
+    <noscript>请在浏览器中启用 JavaScript，以便搜索和浏览正文链接。</noscript>
+  </main>
+  <main class="draft-view" id="draft-view" hidden>
+    <nav class="draft-navigation" aria-label="本地全文导航">
+      <a id="draft-back">返回目录条目</a>
+      <a id="draft-published" target="_blank" rel="noopener">打开正式站已发布稿</a>
+    </nav>
+    <article aria-labelledby="draft-title">
+      <h1 id="draft-title" class="draft-title" tabindex="-1"></h1>
+      <div id="draft-body" class="draft-body"></div>
+    </article>
+  </main>
+  <template id="row">
+    <li>
+      <h3><a target="_blank" rel="noopener"></a></h3>
+      <p class="meta"><span></span><a>本目录定位</a><a class="local-draft" hidden>阅读本地全文</a></p>
+      <p class="note" hidden></p>
+      <details hidden><summary></summary><pre></pre></details>
+    </li>
+  </template>
+  <script type="application/json" id="catalog">__ARTICLE_REVIEW_DATA__</script>
+  <script>
+    const get = (id) => document.getElementById(id);
+    const catalogTitle = document.title;
+    const { articles, domains } = JSON.parse(get("catalog").textContent);
+    const articlesById = new Map(articles.map((article) => [article.id, article]));
+    const domainTitles = new Map(domains.map(({ id, title }) => [id, title]));
+    const statusLabels = {
+      recent: "有本地修订",
+      full: "本轮全文已复核",
+      earlier: "有早期审查记录",
+      pending: "待全文复核",
+    };
+    const awaitsReview = ({ fullReview }) => !fullReview;
+    const matchesStatus = {
+      "": () => true,
+      recent: ({ change }) => Boolean(change),
+      full: ({ fullReview }) => fullReview,
+      earlier: ({ earlier }) => earlier,
+      pending: awaitsReview,
+      unreviewed: ({ note, earlier }) => !note && !earlier,
+    };
+    const folded = (value) => value.normalize("NFKC").toLowerCase();
+    for (const article of articles) {
+      article.searchText = folded([article.id, article.title, article.subtitle, article.path, article.url].join(" "));
+    }
+    const number = new Intl.NumberFormat("zh-Hans");
+    const reviewed = articles.filter(matchesStatus.full).length;
+    const target = Math.ceil(articles.length * 0.8);
+    get("total").textContent = number.format(articles.length);
+    get("subjects").textContent = number.format(domains.length);
+    get("revised").textContent = number.format(articles.filter(matchesStatus.recent).length);
+    get("full-review").textContent = number.format(reviewed);
+    get("coverage").textContent = `还有 ${number.format(articles.length - reviewed)} 篇待全文复核。80% 目标为 ${number.format(target)} 篇，距离目标还差 ${number.format(Math.max(0, target - reviewed))} 篇。`;
+    const domain = get("domain");
+    const status = get("status");
+    const query = get("query");
+    const rows = get("rows");
+    const previous = get("previous");
+    const next = get("next");
+    const pageSize = 50;
+    let page = 0;
+    let bookmarkedId = "";
+    let draftId = "";
+
+    for (const { id, title } of domains) {
+      const option = document.createElement("option");
+      option.value = id;
+      option.textContent = title;
+      domain.append(option);
+    }
+
+    function renderRow(article) {
+      const row = get("row").content.cloneNode(true);
+      const link = row.querySelector("a");
+      link.href = article.url;
+      link.textContent = article.title;
+      row.querySelector("li").id = article.id;
+      const bookmark = row.querySelector(".meta a");
+      bookmark.href = "#" + article.id;
+      bookmark.setAttribute("aria-label", "在目录中定位《" + article.title + "》");
+      if (article.localBody) {
+        const draft = row.querySelector(".local-draft");
+        draft.href = "#" + article.id + "-draft";
+        draft.hidden = false;
+        draft.setAttribute("aria-label", "阅读本地全文《" + article.title + "》");
+      }
+      const labels = [domainTitles.get(article.domain), article.id];
+      if (article.change) {
+        labels.push("标题链接为已发布稿", statusLabels.recent);
+        link.setAttribute("aria-label", "打开正式站正文，将显示已发布版本：" + article.title);
+      }
+      if (article.fullReview) labels.push(statusLabels.full);
+      if (article.earlier) labels.push(statusLabels.earlier);
+      if (awaitsReview(article)) labels.push(statusLabels.pending);
+      if (article.verified === false) labels.push("正文在记录后有改动");
+      row.querySelector(".meta span").textContent = labels.join(" · ");
+      if (article.note) {
+        const note = row.querySelector(".note");
+        note.textContent = article.note;
+        note.hidden = false;
+      }
+      if (article.change && article.patch) {
+        const details = row.querySelector("details");
+        details.hidden = false;
+        details.open = article.id === bookmarkedId;
+        const { added, removed } = article.change;
+        row.querySelector("summary").textContent = `查看本地差异（增 ${added} 行，删 ${removed} 行）`;
+        row.querySelector("pre").textContent = article.patch;
+      }
+      return row;
+    }
+
+    function render() {
+      const terms = folded(query.value).trim().split(/\s+/).filter(Boolean);
+      const filtered = articles.filter((article) =>
+        (!bookmarkedId || article.id === bookmarkedId) &&
+        (!domain.value || article.domain === domain.value) &&
+        matchesStatus[status.value](article) &&
+        terms.every((term) => article.searchText.includes(term))
+      );
+      const pageCount = Math.ceil(filtered.length / pageSize);
+      page = Math.min(page, Math.max(0, pageCount - 1));
+      rows.replaceChildren(...filtered.slice(page * pageSize, (page + 1) * pageSize).map(renderRow));
+      get("empty").hidden = Boolean(pageCount);
+      get("result-count").textContent = `${number.format(filtered.length)} 篇`;
+      get("page-number").textContent = pageCount ? `第 ${page + 1} / ${pageCount} 页` : "";
+      previous.disabled = page === 0;
+      next.disabled = page + 1 >= pageCount;
+    }
+
+    function renderFirstPage() {
+      page = 0;
+      render();
+    }
+
+    function applyBookmark(id = window.location.hash.slice(1)) {
+      if (!articlesById.has(id) && !bookmarkedId) return false;
+      bookmarkedId = articlesById.has(id) ? id : "";
+      query.value = bookmarkedId;
+      domain.value = "";
+      status.value = "";
+      renderFirstPage();
+      if (bookmarkedId) get(bookmarkedId).querySelector("h3 a").focus();
+      return true;
+    }
+
+    function decodedFragment(fragment) {
+      try { return decodeURIComponent(fragment); }
+      catch { return fragment; }
+    }
+
+    function applyLocation() {
+      const [, id, section] = window.location.hash.match(/^#(A\d+)-draft(?:\/(.+))?$/) ?? [];
+      const article = articlesById.get(id);
+      const hasDraft = Boolean(article?.localBody);
+      const body = get("draft-body");
+      get("catalog-header").hidden = hasDraft;
+      get("catalog-view").hidden = hasDraft;
+      get("draft-view").hidden = !hasDraft;
+      document.title = hasDraft ? article.title + " · 本地修订稿 · 格致" : catalogTitle;
+      if (!hasDraft) {
+        if (draftId) body.replaceChildren();
+        draftId = "";
+        return applyBookmark(id);
+      }
+
+      const prefix = id + "-draft/";
+      if (id !== draftId) {
+        draftId = id;
+        get("draft-title").textContent = article.title;
+        get("draft-back").href = "#" + id;
+        get("draft-published").href = article.url;
+        const draft = document.createElement("template");
+        draft.innerHTML = article.localBody;
+        const localIds = new Set();
+        for (const target of draft.content.querySelectorAll("[id]")) {
+          target.id = prefix + target.id;
+          localIds.add(target.id);
+        }
+        for (const link of draft.content.querySelectorAll("a[href]")) {
+          const href = link.getAttribute("href");
+          const localId = prefix + decodedFragment(href.slice(1));
+          link.href = href.startsWith("#") && localIds.has(localId)
+            ? "#" + prefix + encodeURIComponent(localId.slice(prefix.length))
+            : new URL(href, article.url).href;
+        }
+        for (const img of draft.content.querySelectorAll("img[src]")) {
+          img.src = new URL(img.getAttribute("src"), article.url).href;
+          if (img.srcset) {
+            img.srcset = img.srcset.replace(/(^|,\s*)(\/[^/\s][^\s]*)/g,
+              (_, space, path) => space + new URL(path, article.url).href);
+          }
+        }
+        for (const button of draft.content.querySelectorAll('button[aria-label="复制代码"]')) button.remove();
+        body.replaceChildren(draft.content);
+      }
+      const target = (section && get(prefix + decodedFragment(section))) || get("draft-title");
+      target.tabIndex = -1;
+      target.focus();
+      return true;
+    }
+
+    function changeFilters(event) {
+      if (bookmarkedId) {
+        if (event.target !== query) query.value = "";
+        bookmarkedId = "";
+        window.history.replaceState(null, "", window.location.href.split("#")[0]);
+      }
+      renderFirstPage();
+    }
+
+    function changePage(step) {
+      page += step;
+      render();
+      get("results-heading").focus();
+    }
+
+    query.addEventListener("input", changeFilters);
+    domain.addEventListener("change", changeFilters);
+    status.addEventListener("change", changeFilters);
+    previous.addEventListener("click", () => changePage(-1));
+    next.addEventListener("click", () => changePage(1));
+    window.addEventListener("hashchange", () => {
+      if (!applyLocation()) render();
+    });
+    if (!applyLocation()) render();
+  </script>
+</body>
+</html>

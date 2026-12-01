@@ -38,6 +38,18 @@ describe("toSearchableText", () => {
     expect(toSearchableText("参见[热力学](/physics/thermo)一文")).toBe("参见热力学一文");
   });
 
+  it("keeps prose between inequalities and drops only HTML markup", () => {
+    const body = [
+      "当 $0<g<1$ 时。",
+      "误差不会衰减。",
+      '仍有 $K>0$。<!-- note --> <span title="a > b">补充</span>',
+    ].join("\n\n");
+    expect(toSearchableText(body)).toBe("当 0<g<1 时。 误差不会衰减。 仍有 K>0 。 补充");
+    expect(toSearchableText("两端都较小：$a<b>c$。原始文本中 1 < 2 与 3 > 2。")).toBe(
+      "两端都较小： a<b>c 。原始文本中 1 < 2 与 3 > 2。"
+    );
+  });
+
   it("keeps wiki-link text and drops the brackets", () => {
     expect(toSearchableText("参见[[熵增原理]]")).toBe("参见熵增原理");
     expect(toSearchableText("参见[[entropy|熵增原理]]")).toBe("参见熵增原理");
