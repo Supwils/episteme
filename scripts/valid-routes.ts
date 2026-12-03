@@ -18,6 +18,16 @@ import { KNOWLEDGE_DOMAINS } from "@/lib/new-domains";
 import { getAllArticles as getHistoryKnowledgeArticles } from "@/lib/knowledge-base";
 import { READING_PATHS } from "@/lib/reading-paths";
 import { summitRouteDomains } from "@/lib/summit-catalog";
+import {
+  CUISINES,
+  DISHES,
+  REGIONS,
+  cuisineHref,
+  dishHref,
+  guideHref,
+  regionHref,
+} from "@/lib/world-cuisine";
+import { cuisineGuides } from "@/lib/world-cuisine-guides";
 import { ERAS } from "@/content/human-history/data/eras.js";
 import { CURATED_KNOWLEDGE_CONFLUENCES } from "@/subjects/knowledge-graph/data/curated-confluences";
 import { EVENT_CATALOG } from "@/content/human-history/data/generated/event-catalog.js";
@@ -235,6 +245,10 @@ export function buildValidRoutes(): Set<string> {
     CURATED_KNOWLEDGE_CONFLUENCES.map((confluence) => confluence.id)
   );
 
+  for (const { slug } of REGIONS) valid.add(regionHref(slug));
+  for (const { slug } of CUISINES) valid.add(cuisineHref(slug));
+  for (const { slug } of DISHES) valid.add(dishHref(slug));
+  for (const slug of cuisineGuides.getSlugs()) valid.add(guideHref(slug));
   return valid;
 }
 

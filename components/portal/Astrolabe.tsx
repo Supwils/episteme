@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CUISINE_ROOT, CUISINE_TITLE } from "@/lib/world-cuisine-identity";
 import { SearchQueryInput } from "@/components/search/SearchQueryInput";
 import { SITE_TOTALS } from "@/lib/site-stats";
 import { SITE_DOMAIN_COUNT_TEXT } from "@/lib/site-copy";
@@ -256,6 +257,7 @@ export function Astrolabe({ selected }: { selected: string }) {
               { href: "/random", label: "随机一篇" },
               { href: "/read", label: "阅读路线" },
               { href: "/curiosities", label: "奇趣知识" },
+              { href: CUISINE_ROOT, label: CUISINE_TITLE },
             ].map((action) => (
               <Link key={action.href} href={action.href} className="astrolabe__cta">
                 {action.label}

@@ -1,5 +1,6 @@
 export const MIN_LINES: Record<string, number> = {
   concepts: 100,
+  guides: 100,
   thinkers: 100,
   mathematicians: 100,
   theorems: 80,
@@ -57,6 +58,7 @@ export const MIN_LINES: Record<string, number> = {
 // We treat a file as too short only when it is thin by BOTH measures (see below).
 export const MIN_CJK_CHARS: Record<string, number> = {
   concepts: 2200,
+  guides: 2200,
   thinkers: 2200,
   mathematicians: 2200,
   theorems: 1700,

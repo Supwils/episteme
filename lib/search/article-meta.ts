@@ -25,6 +25,7 @@ export function articleType(article: Pick<Article, "url" | "domain">): string {
   if (article.url.includes("/frontier/")) return "frontier";
   const [, domain, section] = article.url.split("/");
   if (section === "practice") return "practice";
+  if (domain === "world-cuisine" && section === "guides") return "guide";
   if (ENGINE_SECTIONS.has(`${domain}/${section}`) || article.domain === "mathematics") {
     return "entry";
   }

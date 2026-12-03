@@ -1,3 +1,5 @@
+import { CUISINE_ACCENT, CUISINE_SECTION, CUISINE_TITLE } from "@/lib/world-cuisine-identity";
+
 export type Section =
   | "physics"
   | "history"
@@ -20,7 +22,8 @@ export type Section =
   | "religion"
   | "anthropology"
   | "education"
-  | "engineering";
+  | "engineering"
+  | typeof CUISINE_SECTION;
 
 export const SECTION_META: Record<Section, { label: string; color: string }> = {
   physics: { label: "宇宙物理", color: "#6ad0ff" },
@@ -45,6 +48,7 @@ export const SECTION_META: Record<Section, { label: string; color: string }> = {
   anthropology: { label: "人类学与考古", color: "#8b5a3c" },
   education: { label: "教育学与学习科学", color: "#3d6b8a" },
   engineering: { label: "工程", color: "#8a919e" },
+  [CUISINE_SECTION]: { label: CUISINE_TITLE, color: CUISINE_ACCENT },
 };
 
 /** Curated exits when a query returns nothing — never a dead-end page. */
@@ -86,6 +90,8 @@ export const TYPE_LABELS: Record<string, string> = {
   practice: "方法与练习",
   entry: "条目",
   curiosity: "奇趣知识",
+  dish: "菜品",
+  guide: "专题文章",
 };
 
 /** One row in the results list, from either tier. */

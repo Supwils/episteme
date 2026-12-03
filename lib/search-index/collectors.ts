@@ -106,4 +106,5 @@ export const ENTITY_COLLECTORS = {
   psychology: psychologyDocuments,
   cosmology: cosmologyDocuments,
   curiosities: async () => indexCuriosities(await import("@/lib/curiosities")),
+  "world-cuisine": async () => (await import("./world-cuisine-index")).worldCuisineDocuments(),
 };

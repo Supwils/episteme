@@ -7,16 +7,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import {
-  imageFileHash,
-  imageGenerationHash,
-  IMAGE_WEBP_OPTIONS,
-} from "./content-images/fingerprint.ts";
+import { imageFileHash, imageGenerationHash, imageEncoding } from "./content-images/fingerprint.ts";
 import {
   CONTENT_ASSETS_DIR,
   PUBLIC_IMAGES_DIR,
   MANIFEST_PATH,
-  RESPONSIVE_WIDTHS,
   loadImageRights,
   loadImageManifest,
   type ImageManifest,
@@ -48,7 +43,8 @@ async function main() {
     }
 
     const srcPath = path.join(CONTENT_ASSETS_DIR, file);
-    const generationHash = imageGenerationHash(srcPath);
+    const encoding = imageEncoding(rights.profile);
+    const generationHash = imageGenerationHash(srcPath, rights.profile);
     const meta = await sharp(srcPath).metadata();
     if (!meta.width || !meta.height) {
       console.error(`❌ ${id}: 无法读取图片尺寸`);
@@ -58,7 +54,7 @@ async function main() {
 
     const variants = [];
     let fresh = manifest[id]?.generationHash === generationHash;
-    for (const width of RESPONSIVE_WIDTHS) {
+    for (const width of encoding.widths) {
       if (meta.width < width) continue; // 不放大：只生成不超过原图宽度的档
       const outFile = `${id}-${width}.webp`;
       const outPath = path.join(PUBLIC_IMAGES_DIR, outFile);
@@ -73,13 +69,19 @@ async function main() {
       for (const variant of variants) {
         await sharp(srcPath)
           .resize({ width: variant.width, withoutEnlargement: true })
-          .webp(IMAGE_WEBP_OPTIONS)
+          .webp(encoding.webp)
           .toFile(variant.path);
       }
       generated += 1;
       console.log(`✅ ${id}: ${meta.width}x${meta.height} → ${variants.length} 档`);
     }
 
+    const generatedFiles = new Set(variants.map((variant) => variant.file));
+    for (const previous of manifest[id]?.variants ?? []) {
+      if (!generatedFiles.has(previous.file)) {
+        fs.rmSync(path.join(PUBLIC_IMAGES_DIR, previous.file), { force: true });
+      }
+    }
     manifest[id] = {
       id,
       generationHash,

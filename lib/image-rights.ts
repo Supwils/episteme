@@ -37,6 +37,7 @@ export const ImageRightsSchema = z
     attribution: z.string().optional(),
     /** 出处备注：获取日期、裁剪/修改说明。 */
     provenance: z.string().min(1),
+    profile: z.literal("compact").optional(),
   })
   .refine((rights) => !rights.license.startsWith("cc-by") || Boolean(rights.attribution?.trim()), {
     path: ["attribution"],
@@ -44,6 +45,7 @@ export const ImageRightsSchema = z
   });
 
 export type ImageRights = z.infer<typeof ImageRightsSchema>;
+export type ImageProfile = ImageRights["profile"];
 
 export type ImageManifestEntry = {
   id: string;
@@ -62,6 +64,8 @@ export const PUBLIC_IMAGES_DIR = path.join(process.cwd(), "public", "images");
 export const MANIFEST_PATH = path.join(PUBLIC_IMAGES_DIR, "manifest.json");
 
 export const RESPONSIVE_WIDTHS = [640, 1280, 1920] as const;
+export const COMPACT_WIDTHS = [320, 640, 960] as const;
+export const COMPACT_IMAGE_BUDGET_BYTES = 140 * 1024;
 
 /** 性能预算：单篇文章引用的全部图片在 1280w 档的合计字节数上限。 */
 export const ARTICLE_IMAGE_BUDGET_BYTES = 800 * 1024;

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CUISINE_ROOT, CUISINE_TITLE } from "@/lib/world-cuisine-identity";
 import { usePathname } from "next/navigation";
 import { APP_URLS, SECTION_SHELL_PREFIXES } from "../lib/urls";
 import { DOMAIN_IDENTITIES } from "../lib/domain-identity";
@@ -19,6 +20,7 @@ const EXPLORE_LINKS = [
   { href: "/read", label: "阅读路线" },
   { href: "/random", label: "随机一篇" },
   { href: "/curiosities", label: "奇趣知识" },
+  { href: CUISINE_ROOT, label: CUISINE_TITLE },
   { href: "/search", label: "全站搜索" },
   { href: "/molecules", label: "分子图鉴" },
   { href: APP_URLS["human-history"] + "/timeline", label: "时间线" },

@@ -124,6 +124,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "策展推演：两幅画、一段声音与三版展签",
     },
     {
+      url: "/world-cuisine/guides/michelin-guide-and-beyond",
+      title: "从米其林星到非遗名录，读懂餐饮信号的四个问题",
+    },
+    {
       url: "/anthropology/prehistory-and-archaeology/stratigraphy-and-context",
       title: "地层与出土情境",
     },
@@ -150,6 +154,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/material-culture/pottery-and-style",
       title: "陶器与风格",
+    },
+    {
+      url: "/world-cuisine/guides/african-staples-and-stews",
+      title: "因杰拉、乔洛夫饭与粗麦粒，怎样接住一勺炖汁",
     },
   ],
   "/anthropology/culture-and-method/anthropological-comparison": [
@@ -208,8 +216,28 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/anthropology/culture-and-method/ethnography-as-description": [
     {
+      url: "/world-cuisine/guides/hunan-chopped-chili-fish-head-and-steam",
+      title: "湖南剁椒鱼头，盘底的汁从哪里来？",
+    },
+    {
+      url: "/world-cuisine/guides/mongolian-aaruul-and-milk-tea",
+      title: "蒙古干乳酪的棱和纹，怎样在干燥以前做出来？",
+    },
+    {
+      url: "/world-cuisine/guides/nice-socca-and-copper-pans",
+      title: "尼斯的鹰嘴豆薄饼，为什么要烤到起斑？",
+    },
+    {
       url: "/anthropology/comparison-and-ethics/salvage-ethnography-and-its-limit",
       title: "抢救民族志的限度",
+    },
+    {
+      url: "/world-cuisine/guides/minnan-and-taiwan-oyster-fritters",
+      title: "厦门海蛎煎与台湾蚵仔煎，什么时候放粉和蛋？",
+    },
+    {
+      url: "/world-cuisine/guides/ukrainian-borscht-at-the-table",
+      title: "乌克兰红菜汤，甜菜怎样进锅？",
     },
     {
       url: "/psychology/phenomena/smell-and-autobiographical-return",
@@ -368,6 +396,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Mabo v Queensland (No 2) 判决剖析",
     },
   ],
+  "/anthropology/material-culture/chaine-operatoire-is-a-sequence": [
+    {
+      url: "/world-cuisine/guides/mongolian-aaruul-and-milk-tea",
+      title: "蒙古干乳酪的棱和纹，怎样在干燥以前做出来？",
+    },
+    {
+      url: "/world-cuisine/guides/nice-socca-and-copper-pans",
+      title: "尼斯的鹰嘴豆薄饼，为什么要烤到起斑？",
+    },
+  ],
   "/anthropology/material-culture/cloth-and-value": [
     {
       url: "/human-history/source-analyses/codex-mendoza-tochtepec-tribute",
@@ -504,8 +542,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "操作链是工序",
     },
     {
+      url: "/world-cuisine/guides/osaka-kitsune-udon-and-dashi",
+      title: "大阪狐狸乌冬的油豆腐，为什么要另锅煮？",
+    },
+    {
       url: "/anthropology/material-culture/gullah-sweetgrass-basket-materials",
       title: "古拉甜草篮为什么要从路边摊讲起",
+    },
+    {
+      url: "/world-cuisine/guides/jianshui-steam-pot-chicken-and-condensation",
+      title: "建水汽锅鸡，汤是怎样沿着锅盖积起来的？",
+    },
+    {
+      url: "/world-cuisine/guides/cornish-pasty-crimping-and-pgi",
+      title: "康沃尔肉馅饼的褶边，为什么在侧面？",
+    },
+    {
+      url: "/world-cuisine/guides/sri-lankan-rice-and-coconut",
+      title: "斯里兰卡的一餐里，米怎么变成脆饼、细丝和椰浆饭？",
     },
     {
       url: "/human-history/source-analyses/songo-mnara-glass-beads",
@@ -516,12 +570,36 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "陶器与风格",
     },
     {
+      url: "/world-cuisine/guides/tianjin-jianbing-and-breakfast-stalls",
+      title: "天津煎饼馃子，圆铛上的薄饼怎样包住两种脆？",
+    },
+    {
+      url: "/world-cuisine/guides/philippine-adobo-and-vinegar",
+      title: "同是菲律宾醋炖鸡，酱油、盐和椰乳怎样改变锅汁？",
+    },
+    {
       url: "/anthropology/culture-and-method/ambrym-sand-drawing-carries-a-story",
       title: "瓦努阿图沙画被擦掉以后，什么还在被传讲",
     },
     {
+      url: "/world-cuisine/guides/trinidad-doubles-and-breakfast-stalls",
+      title: "为什么特立尼达的早餐摊要用两张软饼托一勺豆？",
+    },
+    {
       url: "/linguistics/writing-systems/origin-of-writing",
       title: "文字的起源：从记账到书写语言",
+    },
+    {
+      url: "/world-cuisine/guides/wuhan-hot-dry-noodles-and-sesame-paste",
+      title: "武汉热干面，出碗之前有哪两次沾水？",
+    },
+    {
+      url: "/world-cuisine/guides/yangzhou-tofu-and-knife-work",
+      title: "扬州文思豆腐和大煮干丝，同样切细为何要两口锅？",
+    },
+    {
+      url: "/world-cuisine/guides/flatbreads-of-anatolia-and-caucasus",
+      title: "一张薄面饼怎样从铁板、炉壁和包馅的手中成形？",
     },
     {
       url: "/religion/religion-and-society/ise-two-sites-one-sanctuary",
@@ -530,6 +608,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/religion-foundations/ifa-tray-verses-and-memory",
       title: "约鲁巴伊法占盘为什么没有把故事刻在盘心",
+    },
+    {
+      url: "/world-cuisine/guides/javanese-tempe-and-frying",
+      title: "爪哇的天贝为什么能切成薄片，炸出软边或脆口？",
     },
   ],
   "/anthropology/material-culture/things-and-persons": [
@@ -786,6 +868,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《拉奥孔》弯回去的右臂",
     },
     {
+      url: "/world-cuisine/guides/egyptian-koshari-and-the-counter",
+      title: "埃及豆面饭是怎样从几口锅聚到一只碗里的？",
+    },
+    {
+      url: "/world-cuisine/guides/bahia-acaraje-and-street-stalls",
+      title: "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾酱？",
+    },
+    {
       url: "/religion/secularization/france-1905-keeping-use-of-churches",
       title: "法国政教分离以后，旧教堂仍能怎样使用",
     },
@@ -798,12 +888,32 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "隔着山谷听见一串口哨，为什么有人能听懂一句话",
     },
     {
+      url: "/world-cuisine/guides/jianshui-steam-pot-chicken-and-condensation",
+      title: "建水汽锅鸡，汤是怎样沿着锅盖积起来的？",
+    },
+    {
       url: "/arts/architecture/djenne-mosque-renewed-surface",
       title: "杰内大清真寺的土墙为什么要反复重抹",
     },
     {
+      url: "/world-cuisine/guides/ivorian-attieke-from-lagoons",
+      title: "科特迪瓦的木薯细粒怎样从泻湖作坊来到街头？",
+    },
+    {
       url: "/religion/religion-and-society/lalibela-jerusalem-in-rock",
       title: "拉利贝拉怎样在埃塞俄比亚的岩石里安置耶路撒冷",
+    },
+    {
+      url: "/world-cuisine/guides/lanzhou-beef-noodles-and-the-counter",
+      title: "兰州牛肉面，细面与宽面怎样配同一锅清汤？",
+    },
+    {
+      url: "/world-cuisine/guides/mongolian-aaruul-and-milk-tea",
+      title: "蒙古干乳酪的棱和纹，怎样在干燥以前做出来？",
+    },
+    {
+      url: "/world-cuisine/guides/nice-socca-and-copper-pans",
+      title: "尼斯的鹰嘴豆薄饼，为什么要烤到起斑？",
     },
     {
       url: "/anthropology/frontier/climate-archaeology-and-loss",
@@ -812,6 +922,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/urban-and-heritage/who-owns-the-past",
       title: "谁拥有过去",
+    },
+    {
+      url: "/world-cuisine/guides/shunde-double-skin-milk-and-steaming",
+      title: "顺德双皮奶的两层奶皮，分别在何时形成？",
+    },
+    {
+      url: "/world-cuisine/guides/ukrainian-borscht-at-the-table",
+      title: "乌克兰红菜汤，甜菜怎样进锅？",
+    },
+    {
+      url: "/world-cuisine/guides/flatbreads-of-anatolia-and-caucasus",
+      title: "一张薄面饼怎样从铁板、炉壁和包馅的手中成形？",
+    },
+    {
+      url: "/world-cuisine/guides/javanese-tempe-and-frying",
+      title: "爪哇的天贝为什么能切成薄片，炸出软边或脆口？",
     },
   ],
   "/anthropology/urban-and-heritage/nagpra-and-repatriation": [
@@ -854,12 +980,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/anthropology/urban-and-heritage/urban-anthropology": [
     {
+      url: "/world-cuisine/guides/osaka-kitsune-udon-and-dashi",
+      title: "大阪狐狸乌冬的油豆腐，为什么要另锅煮？",
+    },
+    {
       url: "/anthropology/urban-and-heritage/anthropology-of-the-contemporary",
       title: "当代人类学",
     },
     {
       url: "/sociology/institutions/sf-library-fines-and-frozen-cards",
       title: "旧金山图书馆取消逾期罚款后，哪些借书证重新可用",
+    },
+    {
+      url: "/world-cuisine/guides/trinidad-doubles-and-breakfast-stalls",
+      title: "为什么特立尼达的早餐摊要用两张软饼托一勺豆？",
     },
   ],
   "/anthropology/urban-and-heritage/who-owns-the-past": [
@@ -1346,6 +1480,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "阿雷格里港的社区预算，怎样把缺设施的地区排到前面？",
     },
     {
+      url: "/world-cuisine/guides/bahia-acaraje-and-street-stalls",
+      title: "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾酱？",
+    },
+    {
       url: "/law/judgment-analyses/grootboom-2000-emergency-housing",
       title: "格鲁特布姆案为什么要求住房计划照顾眼下无处可去的人？",
     },
@@ -1514,6 +1652,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/methods/conservation-science",
       title: "保护科学：让作品活过时间",
+    },
+    {
+      url: "/world-cuisine/guides/michelin-guide-and-beyond",
+      title: "从米其林星到非遗名录，读懂餐饮信号的四个问题",
+    },
+    {
+      url: "/world-cuisine/guides/french-table-and-service",
+      title: "法国人的美食餐如何分道，家里的炖菜又怎样上桌",
+    },
+    {
+      url: "/world-cuisine/guides/mexican-maize-and-nixtamal",
+      title: "一张能折而不断的玉米饼，从碱煮玉米开始",
     },
   ],
   "/arts/frontier/heritage-science-imaging": [
@@ -2112,6 +2262,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/acids-and-bases",
       title: "酸与碱",
+    },
+    {
+      url: "/world-cuisine/guides/philippine-adobo-and-vinegar",
+      title: "同是菲律宾醋炖鸡，酱油、盐和椰乳怎样改变锅汁？",
     },
   ],
   "/chemistry/concepts/acids-and-bases": [
@@ -4384,6 +4538,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "纺织与纤维艺术：图案怎样进入织物",
     },
     {
+      url: "/world-cuisine/guides/roman-cacio-e-pepe-and-pasta-water",
+      title: "罗马黑胡椒羊奶酪面，奶酪为什么会结团？",
+    },
+    {
       url: "/mathematics/concepts/knot-theory",
       title: "纽结理论",
     },
@@ -5108,6 +5266,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "冰面上看不见水，冰刀为什么仍然滑得远",
     },
     {
+      url: "/world-cuisine/guides/osaka-kitsune-udon-and-dashi",
+      title: "大阪狐狸乌冬的油豆腐，为什么要另锅煮？",
+    },
+    {
       url: "/arts/media/painting-media",
       title: "蛋彩、油彩与丙烯：黏结料如何改变画法",
     },
@@ -5132,6 +5294,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "混沌与分形",
     },
     {
+      url: "/world-cuisine/guides/roman-cacio-e-pepe-and-pasta-water",
+      title: "罗马黑胡椒羊奶酪面，奶酪为什么会结团？",
+    },
+    {
       url: "/universe-physics/knowledge-base/经典物理--摩擦与耗散",
       title: "摩擦与耗散",
     },
@@ -5142,6 +5308,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/hydrophobic-effect",
       title: "疏水效应",
+    },
+    {
+      url: "/world-cuisine/guides/shunde-double-skin-milk-and-steaming",
+      title: "顺德双皮奶的两层奶皮，分别在何时形成？",
+    },
+    {
+      url: "/world-cuisine/guides/philippine-adobo-and-vinegar",
+      title: "同是菲律宾醋炖鸡，酱油、盐和椰乳怎样改变锅汁？",
+    },
+    {
+      url: "/world-cuisine/guides/ukrainian-borscht-at-the-table",
+      title: "乌克兰红菜汤，甜菜怎样进锅？",
+    },
+    {
+      url: "/world-cuisine/guides/wuhan-hot-dry-noodles-and-sesame-paste",
+      title: "武汉热干面，出碗之前有哪两次沾水？",
     },
     {
       url: "/cosmology/knowledge-base/天体生物学--exoplanet-atmosphere",
@@ -8004,6 +8186,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/chemistry/reactions/fermentation": [
     {
+      url: "/world-cuisine/guides/washoku-and-dashi",
+      title: "出汁如何把一杯茶碗蒸变得更鲜、更软",
+    },
+    {
+      url: "/world-cuisine/guides/korean-table-and-kimjang",
+      title: "从一碗拌饭读韩国餐桌，泡菜为什么有自己的时间",
+    },
+    {
       url: "/medicine/events/fleming-1928-penicillin-plate",
       title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
     },
@@ -8016,12 +8206,32 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "路易·巴斯德",
     },
     {
+      url: "/world-cuisine/guides/sichuan-layered-seasoning",
+      title: "麻婆豆腐的一勺红油，为什么要分几次下锅？",
+    },
+    {
+      url: "/world-cuisine/guides/neapolitan-pizza-and-standards",
+      title: "那不勒斯披萨上，为什么边缘会鼓起而中间仍软",
+    },
+    {
       url: "/engineering/materials/food-and-agricultural-engineering",
       title: "农业与食品工程：从一粒种子到一顿饭",
     },
     {
+      url: "/world-cuisine/guides/fermented-staples",
+      title: "同样发酵过，因杰拉能夹菜，米豆蒸糕却能立住",
+    },
+    {
+      url: "/world-cuisine/guides/indian-regional-kitchens",
+      title: "同一勺香料，下在热油里和撒在饭上有什么差别？",
+    },
+    {
       url: "/medicine/concepts/germ-theory",
       title: "细菌致病论",
+    },
+    {
+      url: "/world-cuisine/guides/african-staples-and-stews",
+      title: "因杰拉、乔洛夫饭与粗麦粒，怎样接住一勺炖汁",
     },
     {
       url: "/chemistry/reactions/organic-synthesis",
@@ -8298,6 +8508,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--光学望远镜",
       title: "光学望远镜",
+    },
+    {
+      url: "/world-cuisine/guides/jianshui-steam-pot-chicken-and-condensation",
+      title: "建水汽锅鸡，汤是怎样沿着锅盖积起来的？",
     },
     {
       url: "/chemistry/substances/metals-and-alloys",
@@ -31280,6 +31494,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/economics/economists/adam-smith": [
     {
+      url: "/world-cuisine/guides/egyptian-koshari-and-the-counter",
+      title: "埃及豆面饭是怎样从几口锅聚到一只碗里的？",
+    },
+    {
       url: "/sociology/thinkers/emile-durkheim",
       title: "埃米尔·涂尔干",
     },
@@ -33380,6 +33598,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "创造性破坏",
     },
     {
+      url: "/world-cuisine/guides/michelin-guide-and-beyond",
+      title: "从米其林星到非遗名录，读懂餐饮信号的四个问题",
+    },
+    {
       url: "/philosophy/concepts/dharma",
       title: "法",
     },
@@ -33486,6 +33708,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/frontier/democratic-backsliding",
       title: "民主衰退：指标、争论与路径",
+    },
+    {
+      url: "/world-cuisine/guides/neapolitan-pizza-and-standards",
+      title: "那不勒斯披萨上，为什么边缘会鼓起而中间仍软",
     },
     {
       url: "/economics/dialogues/piketty-milanovic-inequality",
@@ -33988,6 +34214,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/中世纪--概述",
       title: "中世纪",
+    },
+    {
+      url: "/world-cuisine/guides/central-asian-pilaf",
+      title: "抓饭锅中，为什么要让米最后才遇见肉汤",
     },
   ],
   "/education/assessment-and-equity/assessment-as-inference": [
@@ -37874,6 +38104,70 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/engineering/materials/food-and-agricultural-engineering": [
     {
+      url: "/world-cuisine/guides/egyptian-koshari-and-the-counter",
+      title: "埃及豆面饭是怎样从几口锅聚到一只碗里的？",
+    },
+    {
+      url: "/world-cuisine/guides/peking-duck-two-ovens",
+      title: "北京烤鸭为什么要分挂炉和焖炉？",
+    },
+    {
+      url: "/world-cuisine/guides/washoku-and-dashi",
+      title: "出汁如何把一杯茶碗蒸变得更鲜、更软",
+    },
+    {
+      url: "/world-cuisine/guides/korean-table-and-kimjang",
+      title: "从一碗拌饭读韩国餐桌，泡菜为什么有自己的时间",
+    },
+    {
+      url: "/world-cuisine/guides/osaka-kitsune-udon-and-dashi",
+      title: "大阪狐狸乌冬的油豆腐，为什么要另锅煮？",
+    },
+    {
+      url: "/world-cuisine/guides/osaka-and-hiroshima-okonomiyaki",
+      title: "大阪御好烧把菜拌进糊，广岛御好烧为什么一层层叠？",
+    },
+    {
+      url: "/world-cuisine/guides/hunan-chopped-chili-fish-head-and-steam",
+      title: "湖南剁椒鱼头，盘底的汁从哪里来？",
+    },
+    {
+      url: "/world-cuisine/guides/cornish-pasty-crimping-and-pgi",
+      title: "康沃尔肉馅饼的褶边，为什么在侧面？",
+    },
+    {
+      url: "/world-cuisine/guides/ivorian-attieke-from-lagoons",
+      title: "科特迪瓦的木薯细粒怎样从泻湖作坊来到街头？",
+    },
+    {
+      url: "/world-cuisine/guides/quebec-poutine-and-cheese-curds",
+      title: "魁北克肉汁奶酪薯条里的凝块为什么有时会响？",
+    },
+    {
+      url: "/world-cuisine/guides/lanzhou-beef-noodles-and-the-counter",
+      title: "兰州牛肉面，细面与宽面怎样配同一锅清汤？",
+    },
+    {
+      url: "/world-cuisine/guides/roman-cacio-e-pepe-and-pasta-water",
+      title: "罗马黑胡椒羊奶酪面，奶酪为什么会结团？",
+    },
+    {
+      url: "/world-cuisine/guides/sichuan-layered-seasoning",
+      title: "麻婆豆腐的一勺红油，为什么要分几次下锅？",
+    },
+    {
+      url: "/world-cuisine/guides/mongolian-aaruul-and-milk-tea",
+      title: "蒙古干乳酪的棱和纹，怎样在干燥以前做出来？",
+    },
+    {
+      url: "/world-cuisine/guides/peruvian-coast-and-highlands",
+      title: "秘鲁柑汁鱼旁边，那块红薯从哪里进入一餐",
+    },
+    {
+      url: "/world-cuisine/guides/nice-socca-and-copper-pans",
+      title: "尼斯的鹰嘴豆薄饼，为什么要烤到起斑？",
+    },
+    {
       url: "/chemistry/substances/why-milk-sets-into-yogurt",
       title: "牛奶没有蒸干，为什么会变成能用勺挖起来的酸奶？",
     },
@@ -37886,8 +38180,72 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "巧克力表面的白霜，是可可脂还是糖跑了出来？",
     },
     {
+      url: "/world-cuisine/guides/minnan-and-taiwan-oyster-fritters",
+      title: "厦门海蛎煎与台湾蚵仔煎，什么时候放粉和蛋？",
+    },
+    {
+      url: "/world-cuisine/guides/shunde-double-skin-milk-and-steaming",
+      title: "顺德双皮奶的两层奶皮，分别在何时形成？",
+    },
+    {
+      url: "/world-cuisine/guides/pacific-earth-ovens",
+      title: "太平洋地炉关上以后，石头和叶子各在做什么",
+    },
+    {
+      url: "/world-cuisine/guides/pacific-coconut-fish",
+      title: "太平洋三碗椰乳拌鱼，柑汁、椰乳和脆菜各管什么？",
+    },
+    {
+      url: "/world-cuisine/guides/tianjin-jianbing-and-breakfast-stalls",
+      title: "天津煎饼馃子，圆铛上的薄饼怎样包住两种脆？",
+    },
+    {
+      url: "/world-cuisine/guides/fermented-staples",
+      title: "同样发酵过，因杰拉能夹菜，米豆蒸糕却能立住",
+    },
+    {
       url: "/philosophy/questions/what-do-we-owe-animals",
       title: "我们对动物负有什么义务？",
+    },
+    {
+      url: "/world-cuisine/guides/ukrainian-borscht-at-the-table",
+      title: "乌克兰红菜汤，甜菜怎样进锅？",
+    },
+    {
+      url: "/world-cuisine/guides/wuhan-hot-dry-noodles-and-sesame-paste",
+      title: "武汉热干面，出碗之前有哪两次沾水？",
+    },
+    {
+      url: "/world-cuisine/guides/yangzhou-tofu-and-knife-work",
+      title: "扬州文思豆腐和大煮干丝，同样切细为何要两口锅？",
+    },
+    {
+      url: "/world-cuisine/guides/southeast-asian-street-food",
+      title: "一碗东南亚街食，为什么总有一些配料最后才加",
+    },
+    {
+      url: "/world-cuisine/guides/mexican-maize-and-nixtamal",
+      title: "一张能折而不断的玉米饼，从碱煮玉米开始",
+    },
+    {
+      url: "/world-cuisine/guides/iranian-tahdig-and-steamed-rice",
+      title: "伊朗锅巴和松散的蒸米，怎样从同一锅里出来？",
+    },
+    {
+      url: "/world-cuisine/guides/african-staples-and-stews",
+      title: "因杰拉、乔洛夫饭与粗麦粒，怎样接住一勺炖汁",
+    },
+    {
+      url: "/world-cuisine/guides/cantonese-dim-sum-and-teahouses",
+      title: "粤式茶楼同桌的虾饺、肠粉与萝卜糕，为什么口感各不相同？",
+    },
+    {
+      url: "/world-cuisine/guides/baguette-and-croissant",
+      title: "长棍的孔和可颂的层，为什么在同一座炉里长得不一样？",
+    },
+    {
+      url: "/world-cuisine/guides/central-asian-pilaf",
+      title: "抓饭锅中，为什么要让米最后才遇见肉汤",
     },
   ],
   "/engineering/materials/mining-and-extraction": [
@@ -37962,12 +38320,36 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "产业政策回潮：补贴竞赛与新政治经济学",
     },
     {
+      url: "/world-cuisine/guides/french-table-and-service",
+      title: "法国人的美食餐如何分道，家里的炖菜又怎样上桌",
+    },
+    {
       url: "/computer-science/systems/build-systems-bazel",
       title: "构建系统：从 Make 到可复现构建",
     },
     {
       url: "/anthropology/material-culture/gullah-sweetgrass-basket-materials",
       title: "古拉甜草篮为什么要从路边摊讲起",
+    },
+    {
+      url: "/world-cuisine/guides/hunan-chopped-chili-fish-head-and-steam",
+      title: "湖南剁椒鱼头，盘底的汁从哪里来？",
+    },
+    {
+      url: "/world-cuisine/guides/cornish-pasty-crimping-and-pgi",
+      title: "康沃尔肉馅饼的褶边，为什么在侧面？",
+    },
+    {
+      url: "/world-cuisine/guides/quebec-poutine-and-cheese-curds",
+      title: "魁北克肉汁奶酪薯条里的凝块为什么有时会响？",
+    },
+    {
+      url: "/world-cuisine/guides/lanzhou-beef-noodles-and-the-counter",
+      title: "兰州牛肉面，细面与宽面怎样配同一锅清汤？",
+    },
+    {
+      url: "/world-cuisine/guides/peruvian-coast-and-highlands",
+      title: "秘鲁柑汁鱼旁边，那块红薯从哪里进入一餐",
     },
     {
       url: "/medicine/public-health/how-flour-fortification-showed-up-in-birth-records",
@@ -37986,8 +38368,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "设计与日常物：为什么有的门会被推错",
     },
     {
+      url: "/world-cuisine/guides/pacific-coconut-fish",
+      title: "太平洋三碗椰乳拌鱼，柑汁、椰乳和脆菜各管什么？",
+    },
+    {
       url: "/computer-science/theory/communication-complexity",
       title: "通信复杂度",
+    },
+    {
+      url: "/world-cuisine/guides/indian-regional-kitchens",
+      title: "同一勺香料，下在热油里和撒在饭上有什么差别？",
+    },
+    {
+      url: "/world-cuisine/guides/wuhan-hot-dry-noodles-and-sesame-paste",
+      title: "武汉热干面，出碗之前有哪两次沾水？",
+    },
+    {
+      url: "/world-cuisine/guides/southeast-asian-street-food",
+      title: "一碗东南亚街食，为什么总有一些配料最后才加",
     },
     {
       url: "/economics/case-studies/india-macro-diagnosis-2026",
@@ -38212,6 +38610,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "鲍尔比与精神分析",
     },
     {
+      url: "/world-cuisine/guides/peking-duck-two-ovens",
+      title: "北京烤鸭为什么要分挂炉和焖炉？",
+    },
+    {
       url: "/sociology/methods/comparative-historical-analysis",
       title: "比较历史分析",
     },
@@ -38226,6 +38628,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/knowledge-base/trauma-and-ptsd",
       title: "创伤与 PTSD：当记忆无法过去",
+    },
+    {
+      url: "/world-cuisine/guides/osaka-and-hiroshima-okonomiyaki",
+      title: "大阪御好烧把菜拌进糊，广岛御好烧为什么一层层叠？",
     },
     {
       url: "/law/legal-traditions/civil-vs-common-law",
@@ -38316,6 +38722,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "米尔格拉姆服从实验",
     },
     {
+      url: "/world-cuisine/guides/peruvian-coast-and-highlands",
+      title: "秘鲁柑汁鱼旁边，那块红薯从哪里进入一餐",
+    },
+    {
       url: "/sociology/methods/content-analysis",
       title: "内容分析",
     },
@@ -38352,6 +38762,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "斯坦利·米尔格拉姆",
     },
     {
+      url: "/world-cuisine/guides/pacific-coconut-fish",
+      title: "太平洋三碗椰乳拌鱼，柑汁、椰乳和脆菜各管什么？",
+    },
+    {
       url: "/medicine/concepts/humoral-theory",
       title: "体液学说",
     },
@@ -38384,6 +38798,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "驯化：麦穗、家猪与早期犬的证据",
     },
     {
+      url: "/world-cuisine/guides/yangzhou-tofu-and-knife-work",
+      title: "扬州文思豆腐和大煮干丝，同样切细为何要两口锅？",
+    },
+    {
+      url: "/world-cuisine/guides/southeast-asian-street-food",
+      title: "一碗东南亚街食，为什么总有一些配料最后才加",
+    },
+    {
+      url: "/world-cuisine/guides/iranian-tahdig-and-steamed-rice",
+      title: "伊朗锅巴和松散的蒸米，怎样从同一锅里出来？",
+    },
+    {
       url: "/life-science/knowledge-base/进化专题--语言的进化",
       title: "语言的进化：声道、听觉与组合表达",
     },
@@ -38398,6 +38824,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/thinkers/james-madison",
       title: "詹姆斯·麦迪逊",
+    },
+    {
+      url: "/world-cuisine/guides/baguette-and-croissant",
+      title: "长棍的孔和可颂的层，为什么在同一座炉里长得不一样？",
     },
     {
       url: "/sociology/thinkers/c-wright-mills",
@@ -41910,6 +42340,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/当代议题--合成生物学",
       title: "合成生物学：从解读生命到创造生命",
+    },
+    {
+      url: "/world-cuisine/guides/cornish-pasty-crimping-and-pgi",
+      title: "康沃尔肉馅饼的褶边，为什么在侧面？",
+    },
+    {
+      url: "/world-cuisine/guides/ivorian-attieke-from-lagoons",
+      title: "科特迪瓦的木薯细粒怎样从泻湖作坊来到街头？",
     },
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
@@ -45473,6 +45911,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/medicine/concepts/microbiome-and-health",
       title: "微生物组与健康",
     },
+    {
+      url: "/world-cuisine/guides/javanese-tempe-and-frying",
+      title: "爪哇的天贝为什么能切成薄片，炸出软边或脆口？",
+    },
   ],
   "/life-science/species/neuron": [
     {
@@ -46002,6 +46444,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/writing-systems/chinese-writing",
       title: "汉字：形、音、义与历史层次",
+    },
+    {
+      url: "/world-cuisine/guides/minnan-and-taiwan-oyster-fritters",
+      title: "厦门海蛎煎与台湾蚵仔煎，什么时候放粉和蛋？",
     },
     {
       url: "/linguistics/history-typology-society/language-families",
@@ -60142,6 +60588,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "行为经济学日常应用：用科学方法改善你的每一个决定",
     },
     {
+      url: "/world-cuisine/guides/mexican-maize-and-nixtamal",
+      title: "一张能折而不断的玉米饼，从碱煮玉米开始",
+    },
+    {
       url: "/chemistry/concepts/periodic-table",
       title: "元素周期表",
     },
@@ -60458,6 +60908,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/herd-immunity-threshold",
       title: "群体免疫阈值",
+    },
+    {
+      url: "/world-cuisine/guides/minnan-and-taiwan-oyster-fritters",
+      title: "厦门海蛎煎与台湾蚵仔煎，什么时候放粉和蛋？",
     },
     {
       url: "/life-science/knowledge-base/生态系统--珊瑚礁",
@@ -75444,6 +75898,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "课例研究是专业知识",
     },
     {
+      url: "/world-cuisine/guides/lanzhou-beef-noodles-and-the-counter",
+      title: "兰州牛肉面，细面与宽面怎样配同一锅清汤？",
+    },
+    {
       url: "/economics/concepts/monopoly-oligopoly",
       title: "垄断与寡头：企业数量之外，还要看它们如何竞争",
     },
@@ -75510,6 +75968,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/frontiers/titanic-1912-hull",
       title: "泰坦尼克号船体：1912年调查写了什么，夏比试验又是后来的事",
+    },
+    {
+      url: "/world-cuisine/guides/tianjin-jianbing-and-breakfast-stalls",
+      title: "天津煎饼馃子，圆铛上的薄饼怎样包住两种脆？",
     },
     {
       url: "/economics/concepts/externalities",
@@ -86592,8 +87054,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/psychology/phenomena/perception-physiology": [
     {
+      url: "/world-cuisine/guides/peking-duck-two-ovens",
+      title: "北京烤鸭为什么要分挂炉和焖炉？",
+    },
+    {
       url: "/philosophy/thinkers/pythagoras",
       title: "毕达哥拉斯",
+    },
+    {
+      url: "/world-cuisine/guides/osaka-and-hiroshima-okonomiyaki",
+      title: "大阪御好烧把菜拌进糊，广岛御好烧为什么一层层叠？",
     },
     {
       url: "/philosophy/experiments/inverted-spectrum",
@@ -86610,6 +87080,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/media/film-and-moving-image",
       title: "电影与运动影像：静止的画格如何变成运动",
+    },
+    {
+      url: "/world-cuisine/guides/french-table-and-service",
+      title: "法国人的美食餐如何分道，家里的炖菜又怎样上桌",
     },
     {
       url: "/philosophy/thinkers/jackson",
@@ -86650,6 +87124,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/algorithms/convolutional-neural-networks",
       title: "卷积神经网络",
+    },
+    {
+      url: "/world-cuisine/guides/sichuan-layered-seasoning",
+      title: "麻婆豆腐的一勺红油，为什么要分几次下锅？",
     },
     {
       url: "/philosophy/experiments/marys-room",
@@ -86700,6 +87178,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "声音艺术与听觉：没有耳睑的那种感官",
     },
     {
+      url: "/world-cuisine/guides/shunde-double-skin-milk-and-steaming",
+      title: "顺德双皮奶的两层奶皮，分别在何时形成？",
+    },
+    {
+      url: "/world-cuisine/guides/sri-lankan-rice-and-coconut",
+      title: "斯里兰卡的一餐里，米怎么变成脆饼、细丝和椰浆饭？",
+    },
+    {
+      url: "/world-cuisine/guides/pacific-coconut-fish",
+      title: "太平洋三碗椰乳拌鱼，柑汁、椰乳和脆菜各管什么？",
+    },
+    {
+      url: "/world-cuisine/guides/indian-regional-kitchens",
+      title: "同一勺香料，下在热油里和撒在饭上有什么差别？",
+    },
+    {
       url: "/arts/foundations/perspective-and-space",
       title: "透视与空间：一场视觉革命",
     },
@@ -86748,12 +87242,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "信息论基础",
     },
     {
+      url: "/world-cuisine/guides/yangzhou-tofu-and-knife-work",
+      title: "扬州文思豆腐和大煮干丝，同样切细为何要两口锅？",
+    },
+    {
       url: "/computer-science/pioneers/yann-lecun",
       title: "杨·勒坤",
     },
     {
       url: "/computer-science/concepts/how-a-long-list-feels-short-to-the-browser",
       title: "一万条消息滑得很顺，浏览器同时画出了多少条？",
+    },
+    {
+      url: "/world-cuisine/guides/iranian-tahdig-and-steamed-rice",
+      title: "伊朗锅巴和松散的蒸米，怎样从同一锅里出来？",
     },
     {
       url: "/philosophy/schools/hindu-philosophy",
@@ -86770,6 +87272,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/figures/dalton",
       title: "约翰·道尔顿",
+    },
+    {
+      url: "/world-cuisine/guides/cantonese-dim-sum-and-teahouses",
+      title: "粤式茶楼同桌的虾饺、肠粉与萝卜糕，为什么口感各不相同？",
+    },
+    {
+      url: "/world-cuisine/guides/baguette-and-croissant",
+      title: "长棍的孔和可颂的层，为什么在同一座炉里长得不一样？",
     },
     {
       url: "/philosophy/concepts/perception",
@@ -88206,6 +88716,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《哈加达》为什么在逾越节家宴讲四个孩子",
     },
     {
+      url: "/world-cuisine/guides/bahia-acaraje-and-street-stalls",
+      title: "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾酱？",
+    },
+    {
       url: "/human-history/source-analyses/dunhuang-manuscripts-source-analysis",
       title: "敦煌文书：一座洞窟怎样变成可研究的世界",
     },
@@ -88246,12 +88760,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生成式AI能成为宗教权威吗",
     },
     {
+      url: "/world-cuisine/guides/sri-lankan-rice-and-coconut",
+      title: "斯里兰卡的一餐里，米怎么变成脆饼、细丝和椰浆饭？",
+    },
+    {
       url: "/literature/narrative-basics/don-quixote-inn-as-castle",
       title: "堂吉诃德把客栈当城堡，店主为什么陪他演下去？",
     },
     {
       url: "/religion/religious-history/gregorian-calendar-two-octobers",
       title: "为了定复活节，十月少了十天",
+    },
+    {
+      url: "/world-cuisine/guides/ukrainian-borscht-at-the-table",
+      title: "乌克兰红菜汤，甜菜怎样进锅？",
     },
     {
       url: "/religion/religion-and-society/langar-the-common-floor",
@@ -89286,6 +89808,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "博弈论如何解释日常行为",
     },
     {
+      url: "/world-cuisine/guides/korean-table-and-kimjang",
+      title: "从一碗拌饭读韩国餐桌，泡菜为什么有自己的时间",
+    },
+    {
       url: "/political-science/institutions/local-and-municipal-government",
       title: "地方与市政政府",
     },
@@ -89370,6 +89896,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "塔斯基吉梅毒研究（1932–1972）",
     },
     {
+      url: "/world-cuisine/guides/pacific-earth-ovens",
+      title: "太平洋地炉关上以后，石头和叶子各在做什么",
+    },
+    {
       url: "/psychology/knowledge-base/inflation-expectations-and-trust",
       title: "通胀预期与信任",
     },
@@ -89408,6 +89938,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/concepts/chinese-social-thought",
       title: "中国社会思想",
+    },
+    {
+      url: "/world-cuisine/guides/central-asian-pilaf",
+      title: "抓饭锅中，为什么要让米最后才遇见肉汤",
     },
     {
       url: "/sociology/institutions/religion-and-secularization",
@@ -91670,6 +92204,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "精神分裂症",
     },
     {
+      url: "/world-cuisine/guides/cornish-pasty-crimping-and-pgi",
+      title: "康沃尔肉馅饼的褶边，为什么在侧面？",
+    },
+    {
       url: "/arts/media/lawrence-migration-painted-in-sequence",
       title: "劳伦斯把大迁徙画成六十幅小画",
     },
@@ -91752,6 +92290,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/中世纪--维京人",
       title: "维京人",
+    },
+    {
+      url: "/world-cuisine/guides/trinidad-doubles-and-breakfast-stalls",
+      title: "为什么特立尼达的早餐摊要用两张软饼托一勺豆？",
     },
     {
       url: "/political-science/international-relations/migration-and-refugee-politics",
@@ -92778,8 +93320,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/sociology/methods/ethnography": [
     {
+      url: "/world-cuisine/guides/egyptian-koshari-and-the-counter",
+      title: "埃及豆面饭是怎样从几口锅聚到一只碗里的？",
+    },
+    {
       url: "/economics/economists/elinor-ostrom",
       title: "埃莉诺·奥斯特罗姆",
+    },
+    {
+      url: "/world-cuisine/guides/bahia-acaraje-and-street-stalls",
+      title: "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾酱？",
     },
     {
       url: "/anthropology/prehistory-and-archaeology/collapse-and-resilience",
@@ -92846,8 +93396,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "纠纷解决：法庭之外的那百分之九十几",
     },
     {
+      url: "/world-cuisine/guides/ivorian-attieke-from-lagoons",
+      title: "科特迪瓦的木薯细粒怎样从泻湖作坊来到街头？",
+    },
+    {
       url: "/sociology/concepts/science-and-technology-studies",
       title: "科学与技术研究（STS）",
+    },
+    {
+      url: "/world-cuisine/guides/quebec-poutine-and-cheese-curds",
+      title: "魁北克肉汁奶酪薯条里的凝块为什么有时会响？",
     },
     {
       url: "/anthropology/comparison-and-ethics/informed-consent-in-ethnography",
@@ -92882,8 +93440,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "田野笔记与再现",
     },
     {
+      url: "/world-cuisine/guides/philippine-adobo-and-vinegar",
+      title: "同是菲律宾醋炖鸡，酱油、盐和椰乳怎样改变锅汁？",
+    },
+    {
       url: "/philosophy/thinkers/wittgenstein",
       title: "维特根斯坦",
+    },
+    {
+      url: "/world-cuisine/guides/trinidad-doubles-and-breakfast-stalls",
+      title: "为什么特立尼达的早餐摊要用两张软饼托一勺豆？",
     },
     {
       url: "/anthropology/material-culture/things-and-persons",
@@ -92914,8 +93480,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "一项社区改造的三份记录",
     },
     {
+      url: "/world-cuisine/guides/flatbreads-of-anatolia-and-caucasus",
+      title: "一张薄面饼怎样从铁板、炉壁和包馅的手中成形？",
+    },
+    {
       url: "/anthropology/urban-and-heritage/applied-anthropology",
       title: "应用人类学",
+    },
+    {
+      url: "/world-cuisine/guides/cantonese-dim-sum-and-teahouses",
+      title: "粤式茶楼同桌的虾饺、肠粉与萝卜糕，为什么口感各不相同？",
+    },
+    {
+      url: "/world-cuisine/guides/javanese-tempe-and-frying",
+      title: "爪哇的天贝为什么能切成薄片，炸出软边或脆口？",
     },
     {
       url: "/political-science/concepts/political-violence",
@@ -96108,12 +96686,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/universe-physics/knowledge-base/热力学--latent-heat": [
     {
+      url: "/world-cuisine/guides/peking-duck-two-ovens",
+      title: "北京烤鸭为什么要分挂炉和焖炉？",
+    },
+    {
       url: "/earth-science/concepts/ice-albedo-feedback",
       title: "冰-反照率反馈",
     },
     {
       url: "/earth-science/concepts/cryosphere",
       title: "冰冻圈",
+    },
+    {
+      url: "/world-cuisine/guides/washoku-and-dashi",
+      title: "出汁如何把一杯茶碗蒸变得更鲜、更软",
     },
     {
       url: "/earth-science/processes/what-an-atmospheric-river-category-measures",
@@ -96128,6 +96714,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "路面已经低于零度，撒下的盐为什么还能让冰变成水？",
     },
     {
+      url: "/world-cuisine/guides/neapolitan-pizza-and-standards",
+      title: "那不勒斯披萨上，为什么边缘会鼓起而中间仍软",
+    },
+    {
       url: "/universe-physics/knowledge-base/热力学--热质说的兴衰",
       title: "热质说的兴衰",
     },
@@ -96136,16 +96726,36 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "水循环",
     },
     {
+      url: "/world-cuisine/guides/sri-lankan-rice-and-coconut",
+      title: "斯里兰卡的一餐里，米怎么变成脆饼、细丝和椰浆饭？",
+    },
+    {
+      url: "/world-cuisine/guides/pacific-earth-ovens",
+      title: "太平洋地炉关上以后，石头和叶子各在做什么",
+    },
+    {
       url: "/earth-science/processes/why-weather-radar-can-show-rain-on-a-dry-street",
       title: "天气雷达已经显示下雨，街上为什么还是干的？",
+    },
+    {
+      url: "/world-cuisine/guides/fermented-staples",
+      title: "同样发酵过，因杰拉能夹菜，米豆蒸糕却能立住",
     },
     {
       url: "/universe-physics/knowledge-base/热力学--phase-transitions-and-critical-phenomena",
       title: "相变与临界现象",
     },
     {
+      url: "/world-cuisine/guides/iranian-tahdig-and-steamed-rice",
+      title: "伊朗锅巴和松散的蒸米，怎样从同一锅里出来？",
+    },
+    {
       url: "/earth-science/processes/when-rain-on-snow-turns-into-a-flood",
       title: "雨落在积雪上，会有更多水还是更少水流下山？",
+    },
+    {
+      url: "/world-cuisine/guides/baguette-and-croissant",
+      title: "长棍的孔和可颂的层，为什么在同一座炉里长得不一样？",
     },
   ],
   "/universe-physics/knowledge-base/热力学--laws-of-thermodynamics": [
@@ -96484,6 +97094,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "路面已经低于零度，撒下的盐为什么还能让冰变成水？",
     },
     {
+      url: "/world-cuisine/guides/roman-cacio-e-pepe-and-pasta-water",
+      title: "罗马黑胡椒羊奶酪面，奶酪为什么会结团？",
+    },
+    {
       url: "/chemistry/concepts/why-sparkling-drinks-bubble-in-chains",
       title: "汽水刚倒进玻璃杯，气泡为什么总从几个地方排队上升？",
     },
@@ -96790,6 +97404,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "城市热风险与适应：从热岛到热健康行动",
     },
     {
+      url: "/world-cuisine/guides/osaka-and-hiroshima-okonomiyaki",
+      title: "大阪御好烧把菜拌进糊，广岛御好烧为什么一层层叠？",
+    },
+    {
       url: "/earth-science/concepts/atmosphere-structure",
       title: "大气层的结构",
     },
@@ -96818,6 +97436,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "红外天文学",
     },
     {
+      url: "/world-cuisine/guides/hunan-chopped-chili-fish-head-and-steam",
+      title: "湖南剁椒鱼头，盘底的汁从哪里来？",
+    },
+    {
       url: "/earth-science/processes/volcanism",
       title: "火山怎样喷出熔岩、碎屑和气体",
     },
@@ -96832,6 +97454,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/energy/drake-landing-summer-heat-for-winter",
       title: "加拿大一处社区怎样把夏天的热留到冬天",
+    },
+    {
+      url: "/world-cuisine/guides/jianshui-steam-pot-chicken-and-condensation",
+      title: "建水汽锅鸡，汤是怎样沿着锅盖积起来的？",
     },
     {
       url: "/earth-science/processes/water-budget-forensics",
@@ -96858,6 +97484,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "碳移除与地球工程：怎样改变碳收支与太阳辐射",
     },
     {
+      url: "/world-cuisine/guides/tianjin-jianbing-and-breakfast-stalls",
+      title: "天津煎饼馃子，圆铛上的薄饼怎样包住两种脆？",
+    },
+    {
       url: "/earth-science/processes/weather-systems",
       title: "同一场气旋为什么能带来暴雪和雷暴",
     },
@@ -96876,6 +97506,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/materials/toughened-glass-compressed-surface",
       title: "一片玻璃为什么要让最外层先承受压缩",
+    },
+    {
+      url: "/world-cuisine/guides/flatbreads-of-anatolia-and-caucasus",
+      title: "一张薄面饼怎样从铁板、炉壁和包馅的手中成形？",
+    },
+    {
+      url: "/world-cuisine/guides/cantonese-dim-sum-and-teahouses",
+      title: "粤式茶楼同桌的虾饺、肠粉与萝卜糕，为什么口感各不相同？",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--詹姆斯韦伯空间望远镜",
@@ -99476,6 +100114,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "喀拉喀托火山爆发（1883）",
     },
     {
+      url: "/world-cuisine/guides/quebec-poutine-and-cheese-curds",
+      title: "魁北克肉汁奶酪薯条里的凝块为什么有时会响？",
+    },
+    {
       url: "/mathematics/concepts/why-twelve-perfect-fifths-do-not-close",
       title: "连走十二次纯五度，为什么回不到整整七个八度",
     },
@@ -100686,6 +101328,68 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/核物理--cockcroft-walton-1932",
       title: "考克饶夫与瓦尔顿：加速质子打锂怎样放出氦核，并把动能与质量亏损对上账",
+    },
+  ],
+  "/world-cuisine/guides/african-staples-and-stews": [
+    {
+      url: "/world-cuisine/guides/michelin-guide-and-beyond",
+      title: "从米其林星到非遗名录，读懂餐饮信号的四个问题",
+    },
+  ],
+  "/world-cuisine/guides/baguette-and-croissant": [
+    {
+      url: "/world-cuisine/guides/french-table-and-service",
+      title: "法国人的美食餐如何分道，家里的炖菜又怎样上桌",
+    },
+  ],
+  "/world-cuisine/guides/french-table-and-service": [
+    {
+      url: "/world-cuisine/guides/michelin-guide-and-beyond",
+      title: "从米其林星到非遗名录，读懂餐饮信号的四个问题",
+    },
+  ],
+  "/world-cuisine/guides/korean-table-and-kimjang": [
+    {
+      url: "/world-cuisine/guides/fermented-staples",
+      title: "同样发酵过，因杰拉能夹菜，米豆蒸糕却能立住",
+    },
+  ],
+  "/world-cuisine/guides/mexican-maize-and-nixtamal": [
+    {
+      url: "/world-cuisine/guides/fermented-staples",
+      title: "同样发酵过，因杰拉能夹菜，米豆蒸糕却能立住",
+    },
+  ],
+  "/world-cuisine/guides/michelin-guide-and-beyond": [
+    {
+      url: "/world-cuisine/guides/french-table-and-service",
+      title: "法国人的美食餐如何分道，家里的炖菜又怎样上桌",
+    },
+    {
+      url: "/world-cuisine/guides/cornish-pasty-crimping-and-pgi",
+      title: "康沃尔肉馅饼的褶边，为什么在侧面？",
+    },
+    {
+      url: "/world-cuisine/guides/neapolitan-pizza-and-standards",
+      title: "那不勒斯披萨上，为什么边缘会鼓起而中间仍软",
+    },
+  ],
+  "/world-cuisine/guides/neapolitan-pizza-and-standards": [
+    {
+      url: "/world-cuisine/guides/michelin-guide-and-beyond",
+      title: "从米其林星到非遗名录，读懂餐饮信号的四个问题",
+    },
+  ],
+  "/world-cuisine/guides/pacific-coconut-fish": [
+    {
+      url: "/world-cuisine/guides/pacific-earth-ovens",
+      title: "太平洋地炉关上以后，石头和叶子各在做什么",
+    },
+  ],
+  "/world-cuisine/guides/pacific-earth-ovens": [
+    {
+      url: "/world-cuisine/guides/fermented-staples",
+      title: "同样发酵过，因杰拉能夹菜，米豆蒸糕却能立住",
     },
   ],
 };

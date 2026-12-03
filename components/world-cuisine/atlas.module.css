@@ -1,0 +1,258 @@
+.shell {
+  --atlas-rule: var(--color-border-faint);
+  --atlas-accent: color-mix(in oklab, #c27454 73%, var(--color-fg-primary));
+  max-width: 86rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 5vw, 4.5rem) clamp(1rem, 5.5vw, 5rem) clamp(4rem, 8vw, 8rem);
+  color: var(--color-fg-primary);
+}
+
+:global(.light) .shell {
+  --atlas-accent: #8e4228;
+}
+
+.hero {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.75rem, 5.5vw, 5rem);
+  padding-block-end: clamp(2.5rem, 5vw, 5rem);
+  border-block-end: 1px solid var(--atlas-rule);
+}
+
+@media (min-width: 850px) {
+  .hero {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
+.shell h1,
+.shell h2,
+.shell h3 {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+  overflow-wrap: anywhere;
+}
+
+.shell h1 {
+  font-size: clamp(2.25rem, 6.5vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+}
+
+.pageHeading {
+  margin: 1.4rem 0 0;
+  padding-block-end: 2rem;
+  border-block-end: 1px solid var(--atlas-rule);
+}
+
+.pageHeading h1 {
+  font-size: clamp(2.1rem, 5vw, 3.75rem);
+  line-height: 1.2;
+}
+
+.shell h2 {
+  font-size: clamp(1.45rem, 3.2vw, 2.65rem);
+  line-height: 1.25;
+  font-weight: 650;
+}
+
+.shell h3 {
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.lede {
+  max-width: 48ch;
+  margin-block-start: 1.1rem;
+  color: var(--color-fg-secondary);
+  font-size: clamp(1rem, 2.3vw, 1.2rem);
+  line-height: 1.8;
+}
+
+.nativeName,
+.meta,
+.caption {
+  color: var(--color-fg-muted);
+}
+
+.nativeName {
+  margin-block-start: 0.4rem;
+  font-size: 1.15rem;
+}
+
+.meta {
+  font-size: 0.82rem;
+  font-weight: 450;
+}
+
+.photo {
+  min-width: 0;
+  margin: 0;
+}
+
+.thumbnail {
+  margin: 0 0 0.75rem;
+}
+
+.thumbnail .photoImage {
+  max-width: 18rem;
+}
+
+.photoImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 1px solid var(--atlas-rule);
+}
+
+.caption {
+  margin-block-start: 0.45rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.search {
+  max-width: 32rem;
+  margin-block-start: 1.6rem;
+}
+
+.search label {
+  display: block;
+  margin-block-end: 0.35rem;
+  color: var(--color-fg-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.search div {
+  display: flex;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.search input {
+  min-width: 0;
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  color: var(--color-fg-primary);
+  background: var(--color-bg-panel);
+}
+
+.search button {
+  flex: none;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border-left: 1px solid var(--color-border-subtle);
+  color: var(--color-fg-primary);
+  background: var(--color-bg-raised, var(--color-bg-panel));
+  cursor: pointer;
+}
+
+.search button:hover {
+  text-decoration: underline;
+}
+
+.shell :is(a, input, button):focus-visible {
+  outline: 2px solid var(--atlas-accent);
+  outline-offset: 3px;
+}
+
+.section,
+.groups > section {
+  margin-block-start: clamp(2.5rem, 6vw, 5rem);
+  scroll-margin-block-start: 6rem;
+}
+
+.cards,
+.dishList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0 1.8rem;
+  margin-block-start: 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cards > li,
+.dishList > li {
+  min-width: 0;
+  padding-block: 1rem 1.25rem;
+  border-block-start: 1px solid var(--atlas-rule);
+}
+
+.cards .photo {
+  margin-block-end: 0.9rem;
+}
+
+.cards p,
+.dishList p,
+.prose p {
+  color: var(--color-fg-secondary);
+  margin-block: 0.35rem;
+  line-height: 1.75;
+}
+
+.shell a:not(:hover):not(:focus-visible) {
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+}
+
+.cards h3 a,
+.dishLink,
+.atlasLinks a,
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.dishLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  min-height: 1.65rem;
+  font-weight: 650;
+}
+
+.atlasLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.95rem;
+  margin-block-start: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.atlasLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.detail {
+  display: grid;
+  gap: clamp(1rem, 6vw, 4rem);
+  align-items: start;
+  margin-block-start: 1.7rem;
+}
+
+@media (min-width: 850px) {
+  .detail:has(figure) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.prose {
+  max-width: 62ch;
+  overflow-wrap: anywhere;
+}
+
+.prose h3 {
+  margin-block-start: 1.25rem;
+}
+
+.prose :is(ol, ul) {
+  padding-inline-start: 1.5rem;
+  margin-block: 0.75rem 1.2rem;
+  line-height: 1.8;
+}

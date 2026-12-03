@@ -1,0 +1,107 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { AtlasPhoto } from "@/components/world-cuisine/AtlasPhoto";
+import { AtlasSearch } from "@/components/world-cuisine/AtlasNavigation";
+import { GuideList } from "@/components/world-cuisine/AtlasDirectory";
+import styles from "@/components/world-cuisine/atlas.module.css";
+import {
+  CUISINES,
+  CUISINE_DESCRIPTION,
+  CUISINE_ROOT,
+  CUISINE_TITLE,
+  DISHES,
+  REGIONS,
+  dishHref,
+  getCuisinesInRegion,
+  regionHref,
+} from "@/lib/world-cuisine";
+import { cuisineGuides } from "@/lib/world-cuisine-guides";
+
+export const dynamic = "force-static";
+
+export const metadata: Metadata = {
+  title: `${CUISINE_TITLE} — Episteme · 格致`,
+  description: CUISINE_DESCRIPTION,
+  alternates: { canonical: CUISINE_ROOT },
+  openGraph: {
+    title: CUISINE_TITLE,
+    description: CUISINE_DESCRIPTION,
+    url: CUISINE_ROOT,
+    type: "website",
+    images: [
+      {
+        url: "/images/cuisine-atlas-1280.webp",
+        width: 1280,
+        height: 853,
+        alt: "来自不同饮食传统的三道菜",
+      },
+    ],
+  },
+};
+
+const FEATURED_DISHES = ["mapo-tofu", "ethiopian-injera", "pizza-napoletana"] as const;
+
+export default function WorldCuisinePage() {
+  const guides = cuisineGuides.getAll();
+  const featured = FEATURED_DISHES.flatMap((id) => DISHES.find((dish) => dish.slug === id) ?? []);
+
+  return (
+    <div className={styles.shell}>
+      <header className={styles.hero}>
+        <div>
+          <h1>{CUISINE_TITLE}</h1>
+          <p className={styles.lede}>{CUISINE_DESCRIPTION}</p>
+          <p className={styles.meta}>
+            {REGIONS.length} 个地域 · {CUISINES.length} 个饮食分区 · {DISHES.length} 道菜
+          </p>
+          <AtlasSearch />
+        </div>
+        <AtlasPhoto subject="atlas" priority />
+      </header>
+      <section className={styles.section} aria-labelledby="atlas-regions">
+        <h2 id="atlas-regions">按地域浏览</h2>
+        <ul className={styles.cards}>
+          {REGIONS.map((region) => {
+            const cuisines = getCuisinesInRegion(region.slug);
+            return (
+              <li key={region.slug}>
+                <h3>
+                  <Link href={regionHref(region.slug)}>{region.name}</Link>
+                </h3>
+                <p>{region.description}</p>
+                <p className={styles.meta}>
+                  {cuisines
+                    .slice(0, 3)
+                    .map((cuisine) => cuisine.name)
+                    .join("、")}
+                  {cuisines.length > 3 ? `等 ${cuisines.length} 个分区` : ""}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+      <section className={styles.section} aria-labelledby="atlas-guides">
+        <h2 id="atlas-guides">专题文章</h2>
+        <GuideList guides={guides.slice(0, 3)} illustrated />
+        <Link className={styles.dishLink} href={`${CUISINE_ROOT}/guides`}>
+          浏览全部专题文章
+        </Link>
+      </section>
+      <section className={styles.section} aria-labelledby="atlas-dishes">
+        <h2 id="atlas-dishes">三道菜的看点</h2>
+        <ul className={styles.cards}>
+          {featured.map((dish) => (
+            <li key={dish.slug}>
+              <AtlasPhoto subject={dish.slug} />
+              <h3>
+                <Link href={dishHref(dish.slug)}>{dish.name}</Link>
+              </h3>
+              <p>{dish.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}

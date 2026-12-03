@@ -1,4 +1,5 @@
 import type { GlyphName } from "@/components/design/Glyph";
+import { CUISINE_ROOT, CUISINE_TITLE } from "@/lib/world-cuisine-identity";
 
 export interface NavItem {
   href: string;
@@ -67,6 +68,13 @@ export const EXPLORE_GROUP: NavGroup = {
           en: "Curiosities",
           color: "",
           glyph: "curiosity",
+        },
+        {
+          href: CUISINE_ROOT,
+          label: CUISINE_TITLE,
+          en: "World Cuisine",
+          color: "",
+          glyph: "route",
         },
         { href: "/search", label: "全站搜索", en: "Search", color: "", glyph: "search" },
         { href: "/molecules", label: "分子图鉴", en: "Molecules", color: "", glyph: "molecules" },

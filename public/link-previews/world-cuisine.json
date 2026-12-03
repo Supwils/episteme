@@ -1,0 +1,217 @@
+{
+  "/world-cuisine/guides/african-staples-and-stews": {
+    "t": "因杰拉、乔洛夫饭与粗麦粒，怎样接住一勺炖汁",
+    "e": "从非洲之角、西非和马格里布选取几个具体例子，看主食吸汤、裹酱、做餐具和一桌多人共享时各需要什么。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/baguette-and-croissant": {
+    "t": "长棍的孔和可颂的层，为什么在同一座炉里长得不一样？",
+    "e": "掰开法国长棍和可颂，比较发酵、切口、黄油薄层与炉内水分怎样共同决定气孔、脆壳和片层。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/bahia-acaraje-and-street-stalls": {
+    "t": "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾酱？",
+    "e": "顺着萨尔瓦多街头的炸豆包、蕉叶蒸豆糕和虾酱，认识烹调的区别、摊贩的工作，以及巴西如何记录这一门技艺。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/cantonese-dim-sum-and-teahouses": {
+    "t": "粤式茶楼同桌的虾饺、肠粉与萝卜糕，为什么口感各不相同？",
+    "e": "从香港茶楼的一桌点心出发，比较虾饺、烧卖、肠粉与萝卜糕的成形和火候，再读一组测量同类点心的抽样数据。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/central-asian-pilaf": {
+    "t": "抓饭锅中，为什么要让米最后才遇见肉汤",
+    "e": "用乌兹别克抓饭对煮肉面、炉烤面饼，看绿洲和草原的食物怎样借锅、炉及分享规则联系起来。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/cornish-pasty-crimping-and-pgi": {
+    "t": "康沃尔肉馅饼的褶边，为什么在侧面？",
+    "e": "把半圆饼皮打开，看牛肉与根菜如何在里面熟成，再读康沃尔的地理标志和伊达尔戈的地方做法。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/egyptian-koshari-and-the-counter": {
+    "t": "埃及豆面饭是怎样从几口锅聚到一只碗里的？",
+    "e": "从豆面饭的米、豆、面和炸洋葱读装碗顺序，看看一道埃及日常菜怎样在家庭、餐馆和街车之间传习。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/fermented-staples": {
+    "t": "同样发酵过，因杰拉能夹菜，米豆蒸糕却能立住",
+    "e": "对照薄饼、蒸糕和发酵调味料，理解酸味、起泡与成形的不同作用。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/flatbreads-of-anatolia-and-caucasus": {
+    "t": "一张薄面饼怎样从铁板、炉壁和包馅的手中成形？",
+    "e": "沿土耳其尤夫卡、奶酪薄馅饼和亚美尼亚拉瓦什的做法追踪面饼成形，再读两项联合国教科文组织名录各自记录的实践。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/french-table-and-service": {
+    "t": "法国人的美食餐如何分道，家里的炖菜又怎样上桌",
+    "e": "从一锅普罗旺斯炖蔬菜和一片长棍面包出发，看家厨、宴餐与餐馆使用不同的时间表。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/hunan-chopped-chili-fish-head-and-steam": {
+    "t": "湖南剁椒鱼头，盘底的汁从哪里来？",
+    "e": "顺着蒸汽、剁椒和浅盘里的液体，读懂一份家用蒸法和长沙连锁餐馆的另一套做法。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/indian-regional-kitchens": {
+    "t": "同一勺香料，下在热油里和撒在饭上有什么差别？",
+    "e": "从一张多萨饼和一锅豆汤出发，比较印度南北、西部和东北部不同的主食、香料与餐桌次序。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/iranian-tahdig-and-steamed-rice": {
+    "t": "伊朗锅巴和松散的蒸米，怎样从同一锅里出来？",
+    "e": "从锅底的一层金黄脆壳切开，看伊朗蒸米如何先煮沥水、再合盖续熟，理解同一锅里的米为何能同时有两种质地。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/ivorian-attieke-from-lagoons": {
+    "t": "科特迪瓦的木薯细粒怎样从泻湖作坊来到街头？",
+    "e": "从木薯蒸粒和阿比让的炸鱼配餐读成粒、分工和上桌，再对照联合国教科文组织条目与区域性的地理标志。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/javanese-tempe-and-frying": {
+    "t": "爪哇的天贝为什么能切成薄片，炸出软边或脆口？",
+    "e": "从中爪哇班尤马斯的薄炸天贝与天贝脆片，认识把豆粒连成薄饼的菌丝、地方摊贩的做法和一份原料标准所管的范围。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/jianshui-steam-pot-chicken-and-condensation": {
+    "t": "建水汽锅鸡，汤是怎样沿着锅盖积起来的？",
+    "e": "循着下锅水、陶制汽嘴和锅盖走一遍，看蒸汽在何处成汤，鸡肉怎样在同一件厨具里熟透。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/korean-table-and-kimjang": {
+    "t": "从一碗拌饭读韩国餐桌，泡菜为什么有自己的时间",
+    "e": "从各吃各的小菜到最后才拌匀的饭，再到一家人分工做泡菜，理解餐桌和季节储藏怎样连接。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/lanzhou-beef-noodles-and-the-counter": {
+    "t": "兰州牛肉面，细面与宽面怎样配同一锅清汤？",
+    "e": "沿着点单、抻面、煮面和浇汤走一遍，再辨认门店现做和预包装产品所用的不同记录。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/mexican-maize-and-nixtamal": {
+    "t": "一张能折而不断的玉米饼，从碱煮玉米开始",
+    "e": "通过手压薄饼和大粒玉米汤，理解碱处理给食物质地带来的变化，以及米却肯的非遗项目为何把农田和厨房一起纳入。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/michelin-guide-and-beyond": {
+    "t": "从米其林星到非遗名录，读懂餐饮信号的四个问题",
+    "e": "把餐馆评鉴、国际榜单、行业奖项、食物名称认证与活态遗产放回各自的评价对象。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/minnan-and-taiwan-oyster-fritters": {
+    "t": "厦门海蛎煎与台湾蚵仔煎，什么时候放粉和蛋？",
+    "e": "把厦门、金门和台湾摊贩的用料与下锅顺序放在一起，从同一类小海蛎吃出不同的粉皮和酱汁。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/mongolian-aaruul-and-milk-tea": {
+    "t": "蒙古干乳酪的棱和纹，怎样在干燥以前做出来？",
+    "e": "跟着色楞格一户人家的影像，区分压模、线切和挤条的手势，再看干乳食怎样与奶茶同桌。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/neapolitan-pizza-and-standards": {
+    "t": "那不勒斯披萨上，为什么边缘会鼓起而中间仍软",
+    "e": "从推面、炉温和配料水分理解一张披萨，再比较披萨师技艺与欧盟传统特色保证的不同对象。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/nice-socca-and-copper-pans": {
+    "t": "尼斯的鹰嘴豆薄饼，为什么要烤到起斑？",
+    "e": "跟着一盘鹰嘴豆薄糊从铜盘、热炉到市场纸包，再比较尼斯和热那亚怎样记录相近的食物。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/osaka-and-hiroshima-okonomiyaki": {
+    "t": "大阪御好烧把菜拌进糊，广岛御好烧为什么一层层叠？",
+    "e": "看两种御好烧的切面和铁板上的动作，从拌糊、翻面到炒面与薄蛋的叠放，读懂同名小吃背后的地方习惯。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/osaka-kitsune-udon-and-dashi": {
+    "t": "大阪狐狸乌冬的油豆腐，为什么要另锅煮？",
+    "e": "沿着一片油豆腐从焯水、调味到搭上乌冬，比较大阪的出汁和香川把菜煮进汤里的做法。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/pacific-coconut-fish": {
+    "t": "太平洋三碗椰乳拌鱼，柑汁、椰乳和脆菜各管什么？",
+    "e": "比较萨摩亚 oka、斐济 kokoda 和大溪地 poisson cru，从一勺里的鱼肉、椰汁和蔬菜读出搭配，也认识酸浸与充分熟制的区别。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/pacific-earth-ovens": {
+    "t": "太平洋地炉关上以后，石头和叶子各在做什么",
+    "e": "从萨摩亚芋叶椰浆包、毛利地炉和斐济共享餐看蓄热、蒸气以及为什么这类做法常与多人聚会相连。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/peking-duck-two-ovens": {
+    "t": "北京烤鸭为什么要分挂炉和焖炉？",
+    "e": "从一张荷叶饼追到炉膛，看挂炉和焖炉怎样处理热、鸭油与水分，再读烤鸭师的刀法如何改变每一口的质地。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/peruvian-coast-and-highlands": {
+    "t": "秘鲁柑汁鱼旁边，那块红薯从哪里进入一餐",
+    "e": "把秘鲁柑汁鱼的脆洋葱、柑汁、玉米和根茎分开尝，再从海岸市场走到高地食物传统。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/philippine-adobo-and-vinegar": {
+    "t": "同是菲律宾醋炖鸡，酱油、盐和椰乳怎样改变锅汁？",
+    "e": "从酱油、盐和椰乳三种锅汁看菲律宾醋炖菜，再用一份家庭做法认识酸味、收汁与上桌顺序。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/quebec-poutine-and-cheese-curds": {
+    "t": "魁北克肉汁奶酪薯条里的凝块为什么有时会响？",
+    "e": "从新鲜奶酪凝块、热肉汁与脆薯条各自的状态入手，认识魁北克的出餐顺序和关于这盘食物的地方记忆。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/roman-cacio-e-pepe-and-pasta-water": {
+    "t": "罗马黑胡椒羊奶酪面，奶酪为什么会结团？",
+    "e": "从罗马的细面和羊奶酪入手，看煮面水、温度与搅拌顺序怎样改变挂在面上的薄酱。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/shunde-double-skin-milk-and-steaming": {
+    "t": "顺德双皮奶的两层奶皮，分别在何时形成？",
+    "e": "沿着一碗奶的冷却、倒出、回碗和隔水蒸，认清双皮奶里薄膜与凝乳的不同口感。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/sichuan-layered-seasoning": {
+    "t": "麻婆豆腐的一勺红油，为什么要分几次下锅？",
+    "e": "跟着麻婆豆腐的锅里顺序，读懂豆瓣的咸鲜、辣椒的热感、花椒的麻感，以及川菜怎样用同一套手法调出不同味型。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/southeast-asian-street-food": {
+    "t": "一碗东南亚街食，为什么总有一些配料最后才加",
+    "e": "对照河内牛肉粉、泰国虾汤与新加坡摊档饮食，看看高峰时段如何平衡批量出餐和现调风味。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/sri-lankan-rice-and-coconut": {
+    "t": "斯里兰卡的一餐里，米怎么变成脆饼、细丝和椰浆饭？",
+    "e": "从碗形米饼的脆边、米线蒸团的细丝和椰浆饭的切面入手，看斯里兰卡厨师怎样用同类谷物做出不同主食。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/tianjin-jianbing-and-breakfast-stalls": {
+    "t": "天津煎饼馃子，圆铛上的薄饼怎样包住两种脆？",
+    "e": "顺着绿豆面浆、鸡蛋和折好的外皮，辨认油条与馃箅儿，并看摊头工艺如何进入团体标准。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/trinidad-doubles-and-breakfast-stalls": {
+    "t": "为什么特立尼达的早餐摊要用两张软饼托一勺豆？",
+    "e": "从双炸饼、咖喱鹰嘴豆和点单时选的蘸汁，看特立尼达早餐摊怎样出餐，并读两份关于叫法和经营者的历史材料。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/ukrainian-borscht-at-the-table": {
+    "t": "乌克兰红菜汤，甜菜怎样进锅？",
+    "e": "看甜菜、汤底和卷心菜怎样分步下锅，再沿食谱、家宴和联合国教科文组织的档案认识红菜汤的多种做法。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/washoku-and-dashi": {
+    "t": "出汁如何把一杯茶碗蒸变得更鲜、更软",
+    "e": "从日本茶碗蒸的一杯蛋羹，认识昆布、柴鱼和香菇汤底的区别，再回看地方料理怎样利用同一种‘出汁’观念。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/wuhan-hot-dry-noodles-and-sesame-paste": {
+    "t": "武汉热干面，出碗之前有哪两次沾水？",
+    "e": "从早点摊备面、沥水到趁热拌酱，分清掸面与临上桌回烫。",
+    "d": "world-cuisine"
+  },
+  "/world-cuisine/guides/yangzhou-tofu-and-knife-work": {
+    "t": "扬州文思豆腐和大煮干丝，同样切细为何要两口锅？",
+    "e": "从一勺清羹和一筷干丝，理解刀工怎样随着豆腐的质地、入汤顺序与上桌方式改变。",
+    "d": "world-cuisine"
+  }
+}

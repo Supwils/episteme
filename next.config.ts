@@ -80,6 +80,7 @@ const nextConfig: NextConfig = {
       "./node_modules/harfbuzzjs/hb.wasm",
       "./node_modules/harfbuzzjs/LICENSE",
     ],
+    "/world-cuisine/**": ["./content/world-cuisine/guides/*.mdx", "./public/images/manifest.json"],
     "/api/search": ["./generated/corpus.txt", "./generated/corpus-meta.json"],
     "/search": [
       "./generated/corpus.txt",

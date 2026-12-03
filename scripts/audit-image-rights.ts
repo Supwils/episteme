@@ -9,15 +9,17 @@
  *  5. 禁止外链热图——content/ 中不允许 http(s) 图片直链（必须登记本地化）。
  */
 import fs from "node:fs";
+import { CUISINE_PHOTOS } from "../content/world-cuisine/photos.ts";
 import path from "node:path";
-import { imageFileHash, imageGenerationHash } from "./content-images/fingerprint.ts";
+import { imageEncoding, imageFileHash, imageGenerationHash } from "./content-images/fingerprint.ts";
 import {
   CONTENT_ASSETS_DIR,
   PUBLIC_IMAGES_DIR,
   ARTICLE_IMAGE_BUDGET_BYTES,
+  COMPACT_IMAGE_BUDGET_BYTES,
   SINGLE_IMAGE_BUDGET_BYTES,
   ImageRightsSchema,
-  loadImageRights,
+  type ImageRights,
   loadImageManifest,
 } from "../lib/image-rights.ts";
 
@@ -44,6 +46,7 @@ const sourceFiles = fs.existsSync(CONTENT_ASSETS_DIR)
 
 // 1. 登记完整性
 const registeredIds = new Set<string>();
+const rightsById = new Map<string, ImageRights>();
 for (const file of rightsFiles) {
   const id = file.replace(/\.json$/, "");
   registeredIds.add(id);
@@ -54,6 +57,7 @@ for (const file of rightsFiles) {
     issues.push(`${id}: 权利元数据未通过 schema（${parsed.error.issues[0]?.message}）`);
     continue;
   }
+  rightsById.set(id, parsed.data);
   if (!sourceFiles.some((f) => f.startsWith(`${id}.src.`))) {
     issues.push(`${id}: 有元数据但缺原图（${id}.src.<ext>）`);
   }
@@ -67,6 +71,10 @@ for (const file of sourceFiles) {
 const IMAGE_REF_RE = /!\[[^\]]*\]\(([^)\s]+)[^)]*\)/g;
 const articleImages = new Map<string, string[]>();
 const usedIds = new Set<string>();
+for (const { id } of Object.values(CUISINE_PHOTOS)) {
+  if (registeredIds.has(id)) usedIds.add(id);
+  else issues.push(`专题或学科首页: 引用未登记的图像 ${id}`);
+}
 for (const file of walk(CONTENT_DIR)) {
   const text = fs.readFileSync(file, "utf-8");
   const rel = path.relative(process.cwd(), file);
@@ -99,11 +107,21 @@ for (const id of registeredIds) {
     issues.push(`${id}: manifest 缺失（需运行 pnpm gen-content-images）`);
     continue;
   }
-  const rights = loadImageRights(id);
+  const rights = rightsById.get(id);
   if (rights && (entry.title !== rights.title || entry.attribution !== rights.attribution)) {
     issues.push(`${id}: 题名或署名与权利登记不一致（需运行 pnpm gen-content-images）`);
   }
-  if (entry.generationHash !== imageGenerationHash(path.join(CONTENT_ASSETS_DIR, srcFile))) {
+  const widths = imageEncoding(rights?.profile).widths.filter((width) => width <= entry.width);
+  if (
+    widths.length === 0 ||
+    widths.join(",") !== entry.variants.map(({ width }) => width).join(",")
+  ) {
+    issues.push(`${id}: manifest 变体宽度与编码配置不符`);
+  }
+  if (
+    entry.generationHash !==
+    imageGenerationHash(path.join(CONTENT_ASSETS_DIR, srcFile), rights?.profile)
+  ) {
     issues.push(`${id}: 原图或编码参数已变化（需运行 pnpm gen-content-images）`);
   }
   for (const variant of entry.variants) {
@@ -124,9 +142,13 @@ for (const id of registeredIds) {
   const entry = manifest[id];
   if (!entry) continue;
   const largest = entry.variants.at(-1);
-  if (largest && largest.bytes > SINGLE_IMAGE_BUDGET_BYTES) {
+  const budget =
+    rightsById.get(id)?.profile === "compact"
+      ? COMPACT_IMAGE_BUDGET_BYTES
+      : SINGLE_IMAGE_BUDGET_BYTES;
+  if (largest && largest.bytes > budget) {
     issues.push(
-      `${id}: 最大变体 ${(largest.bytes / 1024).toFixed(0)}KB 超过单图预算 ${SINGLE_IMAGE_BUDGET_BYTES / 1024}KB`
+      `${id}: 最大变体 ${(largest.bytes / 1024).toFixed(0)}KB 超过单图预算 ${budget / 1024}KB`
     );
   }
 }
@@ -145,12 +167,12 @@ for (const [rel, ids] of articleImages) {
 
 // 登记了但未被引用：警告（允许图库预登记，但提醒）
 for (const id of registeredIds) {
-  if (!usedIds.has(id)) warnings.push(`${id}: 已登记但暂未被任何文章引用`);
+  if (!usedIds.has(id)) warnings.push(`${id}: 已登记但暂未被任何页面引用`);
 }
 
 console.log("Image Rights & Performance Audit\n");
 console.log(`Registered images: ${registeredIds.size}`);
-console.log(`Referenced by articles: ${usedIds.size}`);
+console.log(`Referenced images: ${usedIds.size}`);
 console.log(`Articles with images: ${articleImages.size}`);
 if (warnings.length > 0) {
   console.log("\nWarnings:");

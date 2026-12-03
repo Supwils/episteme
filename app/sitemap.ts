@@ -34,6 +34,16 @@ import { lifeScienceKB } from "@/lib/life-science-kb";
 import { universePhysicsDialogues } from "@/lib/universe-physics-dialogues";
 import { cosmologyDialogues } from "@/lib/cosmology-dialogues";
 import { SITE_URL } from "@/lib/constants";
+import {
+  CUISINES,
+  CUISINE_ROOT,
+  DISHES,
+  REGIONS,
+  cuisineHref,
+  dishHref,
+  regionHref,
+} from "@/lib/world-cuisine";
+import { cuisineGuides } from "@/lib/world-cuisine-guides";
 import { articleDateOnly } from "@/lib/content-utils";
 import { summitRouteDomains } from "@/lib/summit-catalog";
 import {
@@ -106,6 +116,11 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/curiosities", priority: 0.7 },
   // Molecule gallery
   { path: "/molecules", priority: 0.7 },
+  { path: CUISINE_ROOT, priority: 0.7 },
+  { path: `${CUISINE_ROOT}/guides`, priority: 0.6 },
+  ...REGIONS.map(({ slug }) => ({ path: regionHref(slug), priority: 0.6 })),
+  ...CUISINES.map(({ slug }) => ({ path: cuisineHref(slug), priority: 0.6 })),
+  ...DISHES.map(({ slug }) => ({ path: dishHref(slug), priority: 0.5 })),
   // Universe Physics
   { path: "/universe-physics", priority: 0.8 },
   { path: "/universe-physics/universe/observable", priority: 0.6 },
@@ -606,6 +621,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const entries: MetadataRoute.Sitemap = [
     ...staticEntries,
+    ...publishedArticleEntries(`${CUISINE_ROOT}/guides`, cuisineGuides.getSlugs(), (slug) => {
+      const item = cuisineGuides.getBySlug(slug);
+      return item && { status: "published" as const, updated: item.updated };
+    }),
     ...readingPathEntries,
     ...knowledgeConfluenceEntries,
     ...newDomainEntries,

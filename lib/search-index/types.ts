@@ -35,5 +35,6 @@ export interface SearchDocument {
     | "knowledgeBase"
     | "frontier"
     | "entry"
-    | "curiosity";
+    | "curiosity"
+    | "dish";
 }

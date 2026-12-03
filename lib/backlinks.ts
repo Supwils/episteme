@@ -1,6 +1,7 @@
 import { getBacklinks, type Backlink } from "./backlinks-index";
 import { DOMAIN_LABELS } from "./cross-domain-refs/types";
 import { getDomainConfig } from "./new-domains";
+import { CUISINE_SECTION, CUISINE_TITLE } from "./world-cuisine-identity";
 
 export type { Backlink };
 
@@ -41,6 +42,7 @@ export function domainOf(url: string): string {
 }
 
 export function domainLabelOf(domain: string): string {
+  if (domain === CUISINE_SECTION) return CUISINE_TITLE;
   return (
     DOMAIN_LABELS[domain as keyof typeof DOMAIN_LABELS] ?? getDomainConfig(domain)?.label ?? domain
   );

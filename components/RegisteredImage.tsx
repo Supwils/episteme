@@ -1,6 +1,8 @@
-import { Fragment } from "react";
+import { cache, Fragment } from "react";
 import { loadImageManifest } from "@/lib/image-rights";
 import { isSafeHref } from "@/lib/urls";
+
+const getManifest = cache(() => loadImageManifest());
 
 function renderAttribution(attribution: string) {
   return attribution.split(/<(https?:\/\/[^<>\s]+)>/gi).map((part, index) => {
@@ -27,25 +29,32 @@ export function RegisteredImage({
   id,
   alt,
   inline = false,
+  priority = false,
+  className,
+  sizes = "(min-width: 900px) 880px, 100vw",
 }: {
   id: string;
   alt: string;
   inline?: boolean;
+  priority?: boolean;
+  className?: string;
+  sizes?: string;
 }) {
-  const entry = loadImageManifest()[id];
+  const entry = getManifest()[id];
   if (!entry || entry.variants.length === 0) return null;
 
   const srcSet = entry.variants.map((v) => `/images/${v.file} ${v.width}w`).join(", ");
   const fallback = entry.variants[entry.variants.length - 1]!;
-  // 展示尺寸按 900px 文章栏宽估算 DPR 选择，小屏全宽。
-  const sizes = "(min-width: 900px) 880px, 100vw";
   // Inline Markdown must stay phrasing content inside its paragraph. Preserve
   // the figure semantics and attribution without an invalid nested <figure>.
   const Frame = inline ? "span" : "figure";
   const Caption = inline ? "span" : "figcaption";
 
   return (
-    <Frame className={inline ? "my-8 block" : "my-8"} role={inline ? "figure" : undefined}>
+    <Frame
+      className={className ?? (inline ? "my-8 block" : "my-8")}
+      role={inline ? "figure" : undefined}
+    >
       {/* 刻意用原生 img：变体在构建期由 gen-content-images 生成（webp srcset），
           next/image 的运行时优化与静态导出部署模型不符（同 MarkdownInteractions 的既有取舍）。 */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -56,7 +65,8 @@ export function RegisteredImage({
         width={entry.width}
         height={entry.height}
         alt={alt || entry.title}
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
         decoding="async"
         className="border-border-faint h-auto w-full rounded-lg border"
       />

@@ -2,13 +2,15 @@ import Link from "next/link";
 import { DOMAINS } from "@/lib/data";
 import { domainLabelOf, domainOf, groupBacklinks, type Backlink } from "@/lib/backlinks";
 import { getSubjectNav } from "@/lib/subject-nav";
+import { CUISINE_ACCENT, CUISINE_SECTION } from "@/lib/world-cuisine-identity";
 
 // Canonical per-domain accents (lib/data is the same source the domain cards and
 // nav use). Colour is carried by the dot and never by the label text, so both
 // themes keep using foreground tokens that already clear WCAG AA.
-const ACCENT_BY_DOMAIN: Record<string, string> = Object.fromEntries(
-  DOMAINS.map((d) => [d.id, d.glowColor])
-);
+const ACCENT_BY_DOMAIN: Record<string, string> = Object.fromEntries([
+  ...DOMAINS.map((d) => [d.id, d.glowColor]),
+  [CUISINE_SECTION, CUISINE_ACCENT],
+]);
 
 function backlinkSection(url: string) {
   const nav = getSubjectNav(domainOf(url));
@@ -67,7 +69,7 @@ export function Backlinks({ url }: { url: string }) {
     <section className="print-hidden border-border-faint mt-10 border-t pt-6" aria-label="被引用">
       <h2 className="font-display text-fg-primary text-lg font-semibold">引用这篇文章的条目</h2>
       <p className="text-fg-muted mt-1 mb-4 text-sm">
-        共 {total} 篇{crossCount > 0 && `，其中 ${crossCount} 篇来自其他学科`}
+        共 {total} 篇{crossCount > 0 && `，其中 ${crossCount} 篇来自其他栏目`}
       </p>
       <div className="grid grid-cols-2 items-start gap-2 md:grid-cols-3">
         {groups.map(({ domain, label, links }) => (
