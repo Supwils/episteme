@@ -1,0 +1,8 @@
+{
+  "title": "水的密度随温度变化，约 3.98°C 到达最大值。原研究拟合式重绘。",
+  "author": "Episteme editorial team",
+  "sourceUrl": "https://doi.org/10.1088/0026-1394/38/4/3",
+  "provenance": "按 Tanaka 等（2001）的纯水密度拟合式计算 101,325 Pa、0–10°C 的密度，每 0.1°C 一个计算点。公式与常数对照 NISTIR 7383 水密度计算条目；图线是拟合结果，纵轴放大约 4°C 附近的变化。",
+  "license": "own",
+  "attribution": "Density relation: Tanaka et al., Metrologia 38, 301–309 (2001); graph redrawn by Episteme."
+}

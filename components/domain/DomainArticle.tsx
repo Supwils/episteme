@@ -71,10 +71,14 @@ export function DomainArticle({
   domain,
   section,
   slug,
+  afterOpeningSection,
+  plateExperiment,
 }: {
   domain: string;
   section: string;
   slug: string;
+  afterOpeningSection?: React.ReactNode;
+  plateExperiment?: React.ReactNode;
 }) {
   const domainLabel = getDomainConfig(domain)?.label ?? getDomainIdentity(domain)?.title;
   const sectionConfig = getSectionConfig(domain, section);
@@ -127,6 +131,7 @@ export function DomainArticle({
         domain={domain}
         backHref={`/${domain}/${section}`}
         url={url}
+        plateExperiment={plateExperiment}
         backLabel={`← 返回${sectionConfig.label}`}
         breadcrumb={
           <Breadcrumb
@@ -204,7 +209,12 @@ export function DomainArticle({
             accent={accent}
           />
         )}
-        <MarkdownRenderer content={article.content} accentColor={accent} domain={domain} />
+        <MarkdownRenderer
+          content={article.content}
+          accentColor={accent}
+          domain={domain}
+          afterOpeningSection={afterOpeningSection}
+        />
         {article.molecule || article.interactive ? (
           <DomainArticleExtras
             accent={accent}

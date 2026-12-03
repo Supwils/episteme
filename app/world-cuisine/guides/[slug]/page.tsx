@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleLayout } from "@/components/ArticleLayout";
+import { GuideVisual } from "@/components/world-cuisine/GuideVisual";
 import { TableOfContents } from "@/components/TableOfContents";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { AtlasBreadcrumb } from "@/components/world-cuisine/AtlasNavigation";
@@ -72,6 +73,7 @@ export default async function CuisineGuidePage({ params }: PageProps) {
           content={item.content}
           accentColor={CUISINE_ACCENT}
           domain="world-cuisine"
+          afterOpeningSection={<GuideVisual slug={item.slug} />}
         />
       </ArticleLayout>
     </>

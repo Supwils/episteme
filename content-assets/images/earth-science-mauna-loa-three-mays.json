@@ -1,0 +1,7 @@
+{
+  "title": "莫纳罗亚的 36 个实测月均值（1980–1982 年）。圆点为月均值，橙色标出三年的五月。",
+  "author": "NOAA Global Monitoring Laboratory（观测）；Episteme（重绘）",
+  "sourceUrl": "https://gml.noaa.gov/ccgg/trends/data.html",
+  "license": "own",
+  "provenance": "2026-11-30 从 NOAA 月均浓度 CSV co2_mm_mlo.csv 选取 1980 年 1 月至 1982 年 12 月数据，使用 average 列，36 个月 ndays 和 unc 均为正。按月直接绘制，无季节调整或插值。基础观测数据源为 NOAA GML 莫纳罗亚连续测量开放数据（CC0）。"
+}

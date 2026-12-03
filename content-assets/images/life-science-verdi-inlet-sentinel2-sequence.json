@@ -1,0 +1,8 @@
+{
+  "title": "2022 年 Verdi Inlet 三期 Sentinel-2 原始卫星影像。由上至下是 10 月 21 日、10 月 28 日和 11 月 4 日。",
+  "author": "Peter T. Fretwell, Aude Boutet and Norman Ratcliffe",
+  "sourceUrl": "https://www.nature.com/articles/s43247-023-00927-x/figures/5",
+  "provenance": "摘自论文图 5 的 Verdi Inlet 栏，裁出三期原始 Sentinel-2 影像，用普通插值调整为网页尺寸后转为 WebP，保留作者黄圈和原始日期。黄圈标记群落粪迹所在像元。影像数据来自 Copernicus Sentinel-2，图 5 按论文注明的 CC BY 4.0 使用。",
+  "license": "cc-by",
+  "attribution": "Fretwell, Boutet & Ratcliffe (2023), Commun Earth Environ 4, 273, Fig. 5 excerpt. Contains modified Copernicus Sentinel-2 data (2022). Cropped and converted to WebP. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/."
+}

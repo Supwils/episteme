@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getMathConceptBySlug, getAllMathConcepts } from "@/subjects/mathematics/lib/concepts";
 import { mathFigureLabel } from "@/subjects/mathematics/lib/mathematician-label";
 import { MATH_FIELD_COLORS, mathBadgeColor } from "@/subjects/mathematics/lib/constants";
+import { GaloisFigure } from "@/components/article-visuals/GaloisFigure";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { FunctionPlotter } from "@/subjects/mathematics/components/visualizations";
 import { SITE_URL } from "@/lib/constants";
@@ -25,6 +26,9 @@ const ProbabilityVisualizer = dynamic(
 );
 const NumberLineConcepts = dynamic(
   () => import("@/subjects/mathematics/components/visualizations/NumberLineConcepts")
+);
+const SlidingPuzzleControls = dynamic(
+  () => import("@/components/article-visuals/SlidingPuzzleControls")
 );
 
 export function generateStaticParams() {
@@ -94,6 +98,11 @@ export default async function MathConceptDetailPage({
       titleEn={concept.title_en}
       lede={concept.summary}
       content={concept.content}
+      plateExperiment={
+        slug === "why-the-last-two-sliding-tiles-cannot-swap" ? (
+          <SlidingPuzzleControls />
+        ) : undefined
+      }
       meta={concept.key_figures.length > 0 ? <>关键人物：{figureLabels.join("、")}</> : undefined}
       tags={concept.tags}
       sidebar={<TableOfContents accentColor={fieldColor} />}
@@ -133,7 +142,13 @@ export default async function MathConceptDetailPage({
           content={concept.content}
           accentColor={fieldColor}
           domain="mathematics"
-          afterOpeningSection={slug === "probability" ? <ProbabilityVisualizer /> : undefined}
+          afterOpeningSection={
+            slug === "probability" ? (
+              <ProbabilityVisualizer />
+            ) : slug === "galois-theory" ? (
+              <GaloisFigure />
+            ) : undefined
+          }
         />
       ) : (
         <div className="border-border-faint bg-bg-panel border p-8 text-center">

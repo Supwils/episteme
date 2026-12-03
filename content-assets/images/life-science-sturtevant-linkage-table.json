@@ -1,0 +1,8 @@
+{
+  "title": "1913 年果蝇连锁测量。B–M 的实测交换率 37.6%，图上累积距离为 57.6 个历史作图单位。",
+  "author": "Alfred H. Sturtevant 原始数据，格致重绘",
+  "sourceUrl": "https://www.sturtevant.com/sturtevant/ahs_1913_paper.pdf#page=13",
+  "provenance": "按 Sturtevant 1913 年原论文表 3 的全部五组实测交换率和计算距离重绘。圆点为实测百分比，方块为论文根据图 1 计算的历史作图距离，两列共用数字刻度。没有补点、拟合或模拟。原论文于 1913 年在美国出版，属公共领域。",
+  "license": "public-domain",
+  "attribution": "Data: Alfred H. Sturtevant (1913), Journal of Experimental Zoology 14(1):43–59, Table 3. Redrawn by Episteme."
+}

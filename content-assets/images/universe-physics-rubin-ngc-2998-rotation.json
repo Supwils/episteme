@@ -1,0 +1,8 @@
+{
+  "title": "按鲁宾等人表 2 重绘的 NGC 2998 星系旋转曲线。空心点是原表标注的插值，虚线为中心点质量对照。",
+  "author": "Episteme · 格致",
+  "sourceUrl": "https://articles.adsabs.harvard.edu/pdf/1980ApJ...238..471R#page=8",
+  "provenance": "从 Rubin、Ford 与 Thonnard 1980 年原刊第 478 页表 2 的 NGC 2998 一列转录正半径的 25 个数值。原表以冒号注明 24 和 26 kpc 两处为插值。虚线是以 12 kpc 处 204 km/s 归一化的点质量圆轨道模型，仅在 12–34 kpc 绘制。保留原文采用的距离标尺。",
+  "license": "own",
+  "attribution": "Data: Vera C. Rubin, W. Kent Ford, Jr., and Norbert Thonnard, Rotational Properties of 21 Sc Galaxies, The Astrophysical Journal 238 (1980), p. 478, Table 2."
+}

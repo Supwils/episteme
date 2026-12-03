@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { VISUAL_READING_PATH } from "@/lib/visual-reading-path";
 import { CUISINE_ROOT, CUISINE_TITLE } from "@/lib/world-cuisine-identity";
 import { SearchQueryInput } from "@/components/search/SearchQueryInput";
 import { SITE_TOTALS } from "@/lib/site-stats";
@@ -256,6 +257,7 @@ export function Astrolabe({ selected }: { selected: string }) {
             {[
               { href: "/random", label: "随机一篇" },
               { href: "/read", label: "阅读路线" },
+              { href: VISUAL_READING_PATH, label: "看图与动手" },
               { href: "/curiosities", label: "奇趣知识" },
               { href: CUISINE_ROOT, label: CUISINE_TITLE },
             ].map((action) => (

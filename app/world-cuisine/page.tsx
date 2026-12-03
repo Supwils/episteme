@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { VISUAL_READING_PATH } from "@/lib/visual-reading-path";
+import { VISUAL_GUIDE_ANCHORS } from "@/content/world-cuisine/visual-guides";
 import { AtlasPhoto } from "@/components/world-cuisine/AtlasPhoto";
 import { AtlasSearch } from "@/components/world-cuisine/AtlasNavigation";
 import { GuideList } from "@/components/world-cuisine/AtlasDirectory";
@@ -42,7 +44,9 @@ export const metadata: Metadata = {
 const FEATURED_DISHES = ["mapo-tofu", "ethiopian-injera", "pizza-napoletana"] as const;
 
 export default function WorldCuisinePage() {
-  const guides = cuisineGuides.getAll();
+  const guides = Object.keys(VISUAL_GUIDE_ANCHORS).flatMap(
+    (slug) => cuisineGuides.getBySlug(slug) ?? []
+  );
   const featured = FEATURED_DISHES.flatMap((id) => DISHES.find((dish) => dish.slug === id) ?? []);
 
   return (
@@ -58,6 +62,20 @@ export default function WorldCuisinePage() {
         </div>
         <AtlasPhoto subject="atlas" priority />
       </header>
+      <section className={styles.section} aria-labelledby="atlas-guides">
+        <h2 id="atlas-guides">看图读懂三种做法</h2>
+        <GuideList guides={guides} anchors={VISUAL_GUIDE_ANCHORS} illustrated />
+        <Link className={styles.dishLink} href={`${CUISINE_ROOT}/guides`}>
+          浏览全部专题文章
+        </Link>
+        <Link
+          className={styles.dishLink}
+          href={`${VISUAL_READING_PATH}#visual-cuisine`}
+          prefetch={false}
+        >
+          看图与动手
+        </Link>
+      </section>
       <section className={styles.section} aria-labelledby="atlas-regions">
         <h2 id="atlas-regions">按地域浏览</h2>
         <ul className={styles.cards}>
@@ -80,13 +98,6 @@ export default function WorldCuisinePage() {
             );
           })}
         </ul>
-      </section>
-      <section className={styles.section} aria-labelledby="atlas-guides">
-        <h2 id="atlas-guides">专题文章</h2>
-        <GuideList guides={guides.slice(0, 3)} illustrated />
-        <Link className={styles.dishLink} href={`${CUISINE_ROOT}/guides`}>
-          浏览全部专题文章
-        </Link>
       </section>
       <section className={styles.section} aria-labelledby="atlas-dishes">
         <h2 id="atlas-dishes">三道菜的看点</h2>

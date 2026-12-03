@@ -25615,5 +25615,1213 @@
       }
     ],
     "title": "院落中的石水钵。AI 生成示意图。"
+  },
+  "chemistry-lavoisier-ice-calorimeter-1789": {
+    "id": "chemistry-lavoisier-ice-calorimeter-1789",
+    "generationHash": "4c44a2b1bab3d8c73d7ef57703d9b8750fe4b05458896d7683c50f785f2e8c74",
+    "width": 716,
+    "height": 863,
+    "variants": [
+      {
+        "width": 640,
+        "file": "chemistry-lavoisier-ice-calorimeter-1789-640.webp",
+        "bytes": 86944,
+        "sha256": "193951eac47144f78149947575c4196b8ac327ff6316e9cf9229ccd6fc1aa48a"
+      }
+    ],
+    "title": "1789 年版《化学基础论》图版 VI 图 3 局部，冰量热计的纵剖面。",
+    "attribution": "Engraving by Marie-Anne Pierrette Paulze Lavoisier, Traité Élémentaire de Chimie (Paris: Cuchet, 1789), plate VI, fig. 3. Courtesy of Science History Institute."
+  },
+  "chemistry-water-density-near-four-degrees": {
+    "id": "chemistry-water-density-near-four-degrees",
+    "generationHash": "a6d1cca817d88cea3d43a9215de2967970653af19942cda48369040cb31feb5a",
+    "width": 1080,
+    "height": 585,
+    "variants": [
+      {
+        "width": 640,
+        "file": "chemistry-water-density-near-four-degrees-640.webp",
+        "bytes": 11740,
+        "sha256": "1fe72362719f4852335b953718155006535a36465c0f128351c7b39c8c80c330"
+      }
+    ],
+    "title": "水的密度随温度变化，约 3.98°C 到达最大值。原研究拟合式重绘。",
+    "attribution": "Density relation: Tanaka et al., Metrologia 38, 301–309 (2001); graph redrawn by Episteme."
+  },
+  "computer-science-png-jpeg-encoding-comparison": {
+    "id": "computer-science-png-jpeg-encoding-comparison",
+    "generationHash": "8a8447d67a8183bb1ded39ffc2d9eaacf3f72b870e10203f30105e3cad92e8a6",
+    "width": 826,
+    "height": 370,
+    "variants": [
+      {
+        "width": 640,
+        "file": "computer-science-png-jpeg-encoding-comparison-640.webp",
+        "bytes": 13170,
+        "sha256": "82a0fcb1f2c21fa6499f93d4a5c37edfeffc9c60839248614193ac4d08b219d2"
+      }
+    ],
+    "title": "自绘测试画面的同一片段。左为实际 PNG 解码结果，右为实际低质量 JPEG 解码结果。",
+    "attribution": "Episteme original test chart. JPEG mechanism reference: ITU-T T.81."
+  },
+  "cosmology-1919-sobral-plate-equations": {
+    "id": "cosmology-1919-sobral-plate-equations",
+    "generationHash": "24412e4fc31843f66e7f3f7038cec926edf5497e9bdae21c6c87abd33d0ce97a",
+    "width": 1552,
+    "height": 742,
+    "variants": [
+      {
+        "width": 640,
+        "file": "cosmology-1919-sobral-plate-equations-640.webp",
+        "bytes": 15258,
+        "sha256": "3f399608ffac7d6eb9efd2cebfa9ca17cce2af7cd1e3da0ff0870c800ec3a352"
+      },
+      {
+        "width": 1280,
+        "file": "cosmology-1919-sobral-plate-equations-1280.webp",
+        "bytes": 31660,
+        "sha256": "a93ec46081b2cd90490e6ed435b08de52bb5e088a98e14f02441485a0461e73d"
+      }
+    ],
+    "title": "档案原件节选。1919 年日食调查原刊第 311 页，索布拉尔底片的组合法方程。"
+  },
+  "cosmology-cassini-enceladus-jets": {
+    "id": "cosmology-cassini-enceladus-jets",
+    "generationHash": "d6515a2978fa2f3c4b4c2e6af7d9bbb39db2b6de6bc1638cc6365a160583473c",
+    "width": 1580,
+    "height": 977,
+    "variants": [
+      {
+        "width": 640,
+        "file": "cosmology-cassini-enceladus-jets-640.webp",
+        "bytes": 6158,
+        "sha256": "658dd45cf2bdd5b668685d19e941bf0d0535fea40040df28b3917124aa917722"
+      },
+      {
+        "width": 1280,
+        "file": "cosmology-cassini-enceladus-jets-1280.webp",
+        "bytes": 15318,
+        "sha256": "a72198729a594b7086e526ab3fc4b6155c49c00c52e1e2470cdcc2c725456462"
+      }
+    ],
+    "title": "卡西尼号 2009 年 11 月 21 日原始观测拼接 PIA11688。土卫二的窄喷流沿南极地平线分布。",
+    "attribution": "NASA/JPL/Space Science Institute"
+  },
+  "cosmology-dawn-vesta-overlapping-basins": {
+    "id": "cosmology-dawn-vesta-overlapping-basins",
+    "generationHash": "8c49c26ae3b4d2902e05a8a494c4cb9776920bb2fc433aece29cd541cf5f03fe",
+    "width": 1600,
+    "height": 1007,
+    "variants": [
+      {
+        "width": 640,
+        "file": "cosmology-dawn-vesta-overlapping-basins-640.webp",
+        "bytes": 30248,
+        "sha256": "caea83a8acbc8a3296f4bb5803720a55b5d5fbd11553f443d33b9cfe52e8f631"
+      },
+      {
+        "width": 1280,
+        "file": "cosmology-dawn-vesta-overlapping-basins-1280.webp",
+        "bytes": 75016,
+        "sha256": "59a38e6722a849d5084cab766ca2571ce08a1cd3feb94ee0092b007915466960"
+      }
+    ],
+    "title": "黎明号观测地形图 PIA15665。灶神星南极两条坑缘交叠，较年轻的 Rheasilvia 覆盖部分 Veneneia。",
+    "attribution": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA/PSI"
+  },
+  "cosmology-sdo-three-wavelengths": {
+    "id": "cosmology-sdo-three-wavelengths",
+    "generationHash": "0662769aba735257ce5ce0343dc6e2575df77c277c971aa32bca15607b0d5ce4",
+    "width": 1320,
+    "height": 516,
+    "variants": [
+      {
+        "width": 640,
+        "file": "cosmology-sdo-three-wavelengths-640.webp",
+        "bytes": 16152,
+        "sha256": "a42f9d58bd64cd49bce082f20a86e33c5e53aed686db7c2b3d8dcde1f67ee133"
+      },
+      {
+        "width": 1280,
+        "file": "cosmology-sdo-three-wavelengths-1280.webp",
+        "bytes": 39944,
+        "sha256": "6fa875a1a694547f52c12d8824fcc2a08cfe497a5387d31068a557ba9f6705b3"
+      }
+    ],
+    "title": "原始观测拼图节选。4500、304、171 埃通道分别突出光球、色球与过渡区、日冕结构。",
+    "attribution": "NASA/SDO/Goddard Space Flight Center"
+  },
+  "earth-science-bolinas-fence-1906": {
+    "id": "earth-science-bolinas-fence-1906",
+    "generationHash": "4456aea71b0e4a0606fe3dd376adc543ceaae24102947915ad423264a35d8e58",
+    "width": 776,
+    "height": 804,
+    "variants": [
+      {
+        "width": 640,
+        "file": "earth-science-bolinas-fence-1906-640.webp",
+        "bytes": 84586,
+        "sha256": "ccb5c416c78268eb55efb67fec8b51e6fa9d87242d98c2688fa510bb4f1acda2"
+      }
+    ],
+    "title": "档案原照。1906 年博利纳斯围栏错移约 8.5 英尺，折合 2.6 米。"
+  },
+  "earth-science-mauna-loa-three-mays": {
+    "id": "earth-science-mauna-loa-three-mays",
+    "generationHash": "77487122970f92bcd2a4544e9da81cc20fef38ad461d1226eb9bc38814aab122",
+    "width": 1600,
+    "height": 924,
+    "variants": [
+      {
+        "width": 640,
+        "file": "earth-science-mauna-loa-three-mays-640.webp",
+        "bytes": 11566,
+        "sha256": "fe1f1bb9300e95489ab24923f0f7470f9febafc695b7503b419b6e06a88dcb92"
+      },
+      {
+        "width": 1280,
+        "file": "earth-science-mauna-loa-three-mays-1280.webp",
+        "bytes": 23854,
+        "sha256": "4b928b176fb1d33151cb8434d274c112e7fbe867f4a1c5ea15e062e4a0c00c33"
+      }
+    ],
+    "title": "莫纳罗亚的 36 个实测月均值（1980–1982 年）。圆点为月均值，橙色标出三年的五月。"
+  },
+  "earth-science-oldham-1906-travel-times": {
+    "id": "earth-science-oldham-1906-travel-times",
+    "generationHash": "e369afe0b756089fe196b4d5e6c94d66609dfd524842dcdaf25469ce58afa76c",
+    "width": 1201,
+    "height": 2268,
+    "variants": [
+      {
+        "width": 640,
+        "file": "earth-science-oldham-1906-travel-times-640.webp",
+        "bytes": 90180,
+        "sha256": "b9cae9170114b560540754410236e4f0622b9f9ffedd527f4684d6ce3bb0eb84"
+      }
+    ],
+    "title": "档案原件节选。奥尔德姆 1906 年论文表 II、III，列有台站震中距与两类波的到时。"
+  },
+  "earth-science-sandy-battery-tide": {
+    "id": "earth-science-sandy-battery-tide",
+    "generationHash": "c646e101f218141f5e7c4473666be4f27397ca2e61f03046995682506b81a6dc",
+    "width": 1298,
+    "height": 770,
+    "variants": [
+      {
+        "width": 640,
+        "file": "earth-science-sandy-battery-tide-640.webp",
+        "bytes": 31116,
+        "sha256": "4401d89700c3dc45eed4f6b901161ea89cacedb043c9969fa5648426ce1e91a6"
+      },
+      {
+        "width": 1280,
+        "file": "earth-science-sandy-battery-tide-1280.webp",
+        "bytes": 66046,
+        "sha256": "db6c58978d75ed40b67aaa591968fbb525ea32c665a61b68fdfd7735adeea465"
+      }
+    ],
+    "title": "原始观测图。桑迪经过纽约时，Battery 站的观测水位、预测潮位与残差。"
+  },
+  "engineering-corrugated-board-cross-section": {
+    "id": "engineering-corrugated-board-cross-section",
+    "generationHash": "5282bd8f65fe6dfa1c6e9796bb041592a76b9102ceaeae5ff8ffc0904dbf50c1",
+    "width": 1600,
+    "height": 533,
+    "variants": [
+      {
+        "width": 640,
+        "file": "engineering-corrugated-board-cross-section-640.webp",
+        "bytes": 14834,
+        "sha256": "095d18e88e45624810e942eb67821237048c192e9e1cee506ff9c46c2dfdb416"
+      },
+      {
+        "width": 1280,
+        "file": "engineering-corrugated-board-cross-section-1280.webp",
+        "bytes": 46812,
+        "sha256": "98ce641a8c99199f9a0dfcc2402f5415494ed029292c9171ef523a0471c1faef"
+      }
+    ],
+    "title": "AI 生成示意图。单瓦楞纸板的两个平直面层，中间由同一张起伏的芯纸相连。"
+  },
+  "life-science-graneledone-observed-scars": {
+    "id": "life-science-graneledone-observed-scars",
+    "generationHash": "e395cbb573a4154ed2eb757efda51a22cecdce97cc7da6bea41b61b516bd8aa0",
+    "width": 665,
+    "height": 752,
+    "variants": [
+      {
+        "width": 640,
+        "file": "life-science-graneledone-observed-scars-640.webp",
+        "bytes": 77488,
+        "sha256": "c49dd7f23d5af4b65a8297a3e85c859e66cde8d5140e2ba94520819f8a3cf806"
+      }
+    ],
+    "title": "深海章鱼六次观测中的个体识别疤痕。椭圆标记同一处疤痕，图 b 可见部分卵囊。",
+    "attribution": "Robison, Seibel & Drazen (2014), PLOS ONE 9(7): e103437, Fig. 2. Converted to WebP. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/."
+  },
+  "life-science-sturtevant-linkage-table": {
+    "id": "life-science-sturtevant-linkage-table",
+    "generationHash": "ac7651b1926714e0a949ea91af4f832151621a6e91eea4d7a6b379a0b1546b90",
+    "width": 1436,
+    "height": 871,
+    "variants": [
+      {
+        "width": 640,
+        "file": "life-science-sturtevant-linkage-table-640.webp",
+        "bytes": 12844,
+        "sha256": "d8e5ed99bcbfc15d3daac6a7e55c3759033c2bb7eedac1881a6bfa33e65cc621"
+      },
+      {
+        "width": 1280,
+        "file": "life-science-sturtevant-linkage-table-1280.webp",
+        "bytes": 26398,
+        "sha256": "03da3a77af49e099b5b3d5d111ce00594deb849290659330e5af53abafa8cff3"
+      }
+    ],
+    "title": "1913 年果蝇连锁测量。B–M 的实测交换率 37.6%，图上累积距离为 57.6 个历史作图单位。",
+    "attribution": "Data: Alfred H. Sturtevant (1913), Journal of Experimental Zoology 14(1):43–59, Table 3. Redrawn by Episteme."
+  },
+  "life-science-verdi-inlet-sentinel2-sequence": {
+    "id": "life-science-verdi-inlet-sentinel2-sequence",
+    "generationHash": "e9b36c8cd8649f32688a525ccb55184e8285ec370829a5b3b281ba58b33c32ec",
+    "width": 720,
+    "height": 903,
+    "variants": [
+      {
+        "width": 640,
+        "file": "life-science-verdi-inlet-sentinel2-sequence-640.webp",
+        "bytes": 23340,
+        "sha256": "a0141f962275d42b2c00f1c9e009890106547729f0c69f29ea1d529777716715"
+      }
+    ],
+    "title": "2022 年 Verdi Inlet 三期 Sentinel-2 原始卫星影像。由上至下是 10 月 21 日、10 月 28 日和 11 月 4 日。",
+    "attribution": "Fretwell, Boutet & Ratcliffe (2023), Commun Earth Environ 4, 273, Fig. 5 excerpt. Contains modified Copernicus Sentinel-2 data (2022). Cropped and converted to WebP. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/."
+  },
+  "medicine-flint-blood-lead-odds": {
+    "id": "medicine-flint-blood-lead-odds",
+    "generationHash": "51bf854ac823f6afca755b10e2127a5292fa7ac2b229acb288129cadb3600904",
+    "width": 1436,
+    "height": 1014,
+    "variants": [
+      {
+        "width": 640,
+        "file": "medicine-flint-blood-lead-odds-640.webp",
+        "bytes": 18130,
+        "sha256": "0d5144e1232caa984cda0a360578d9f2ba33681012304ac27546d9c058f1c43c"
+      },
+      {
+        "width": 1280,
+        "file": "medicine-flint-blood-lead-odds-1280.webp",
+        "bytes": 36798,
+        "sha256": "6b77cbf032a6581ed008e560122ab7e619053615c29f74ead2a56de100be7f75"
+      }
+    ],
+    "title": "弗林特儿童血铅监测。圆点为未纳入协变量的估计，方块为调整值，线段为 95% 置信区间。",
+    "attribution": "Data: Kennedy et al. (2016), MMWR 65(25):650–654, Tables 2 and 3. Redrawn by Episteme."
+  },
+  "medicine-vesalius-title-page-1543": {
+    "id": "medicine-vesalius-title-page-1543",
+    "generationHash": "90116c97c15df6738be1b6a5b014d1ad97eb6a2daeb757eadb532321b5c1730b",
+    "width": 1100,
+    "height": 1567,
+    "variants": [
+      {
+        "width": 640,
+        "file": "medicine-vesalius-title-page-1543-640.webp",
+        "bytes": 232910,
+        "sha256": "3671fd021116700db12380183cedd9f470c5205f72018160233a0400333e76f3"
+      }
+    ],
+    "title": "《人体的构造》1543 年初版卷首。看中央骨架斜持的长杆，以及画面左侧攀柱的人。",
+    "attribution": "Andreas Vesalius, De humani corporis fabrica, 1543 title page, M0008925. Wellcome Collection. Public Domain Mark."
+  },
+  "medicine-vesalius-title-page-1555": {
+    "id": "medicine-vesalius-title-page-1555",
+    "generationHash": "975f20024af6d1562e5ef9626450afdcee1602f2bab772661baf1b25e69f9f61",
+    "width": 1100,
+    "height": 1729,
+    "variants": [
+      {
+        "width": 640,
+        "file": "medicine-vesalius-title-page-1555-640.webp",
+        "bytes": 193990,
+        "sha256": "250a471e7d75208e5a64e18ba35e09e08e89fed4a5427c24e5e125e214d7a1c1"
+      }
+    ],
+    "title": "《人体的构造》1555 年再版卷首。骨架手中的长杆顶端加了镰刀，左侧攀柱人已穿衣。",
+    "attribution": "Andreas Vesalius, De humani corporis fabrica, 1555 title page. WZ240V575d1555_title. University of Illinois Chicago Library of the Health Sciences, Special Collections and University Archives, via CARLI Digital Collections."
+  },
+  "subject-chemistry": {
+    "id": "subject-chemistry",
+    "generationHash": "f6367d2cdb71980f6d2b576d4e458a7c81dca33ede1d3d4e4d261998a39bf6e3",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-chemistry-320.webp",
+        "bytes": 6834,
+        "sha256": "9428419d1a0636d56264f84ffccd615d48615c4212faf887812c49df0658ab87"
+      },
+      {
+        "width": 640,
+        "file": "subject-chemistry-640.webp",
+        "bytes": 18686,
+        "sha256": "53c5c6b8d1ea0ee199a327a816479e89176739bf29afa984b72b66d16615f6e7"
+      },
+      {
+        "width": 960,
+        "file": "subject-chemistry-960.webp",
+        "bytes": 39690,
+        "sha256": "fb6bab115daed308f66a7daddc8edd0007106a1d7813c42cb169e335151e1baa"
+      }
+    ],
+    "title": "烧杯内形成的蓝色硫酸铜晶体。AI 生成示意图。"
+  },
+  "subject-computer-science": {
+    "id": "subject-computer-science",
+    "generationHash": "ec97650c04e44392b2cce8a2d405012d4db2409d3104df8275690f086759a0a6",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-computer-science-320.webp",
+        "bytes": 10964,
+        "sha256": "b4daff98e74ab81243cfaec3f274cbecf882364ca2c7037402d96874cc80064c"
+      },
+      {
+        "width": 640,
+        "file": "subject-computer-science-640.webp",
+        "bytes": 29458,
+        "sha256": "82fce10eda906e195ceab583ad82d4fba9bd3013c677bcc44748de6036c22f2e"
+      },
+      {
+        "width": 960,
+        "file": "subject-computer-science-960.webp",
+        "bytes": 63726,
+        "sha256": "bfd594917d0bd56d82cc0bb215ad588042e8e00fac5404ed1cdbd7350a56a7c6"
+      }
+    ],
+    "title": "电路板芯片和布线。AI 生成示意图。"
+  },
+  "subject-cosmology": {
+    "id": "subject-cosmology",
+    "generationHash": "1e68ddaa146409d3e7a09de4d164a83573d7e20f45001822b4b6be70433c8d0d",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-cosmology-320.webp",
+        "bytes": 4078,
+        "sha256": "bf63f323d956a3dabc4aa3dcf85ad7cccec5c2854733a4057ef8c7ee393a51ee"
+      },
+      {
+        "width": 640,
+        "file": "subject-cosmology-640.webp",
+        "bytes": 10092,
+        "sha256": "270df178fc0d4ea183898bed554da2f18a8ba2700ac3f906023349736a199f48"
+      },
+      {
+        "width": 960,
+        "file": "subject-cosmology-960.webp",
+        "bytes": 20376,
+        "sha256": "6726416d5cc0162e0c3a99227b30aeb14d0b1101a1ee95595767182219911d79"
+      }
+    ],
+    "title": "引力透镜造成的弯曲光弧。AI 生成示意图。"
+  },
+  "subject-earth-science": {
+    "id": "subject-earth-science",
+    "generationHash": "3d1bf79235c22a0a7789b2b09b163ec82e869e8f802d78d7edeaf35dcdf94b85",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-earth-science-320.webp",
+        "bytes": 16128,
+        "sha256": "c5dfd5d604ff34ceff9af59cc184d2e496803b534ccde0b2b2b77e91cdda804d"
+      },
+      {
+        "width": 640,
+        "file": "subject-earth-science-640.webp",
+        "bytes": 56370,
+        "sha256": "f07d6a76487acd0ac236729316e0f7637ac6892c83b11e6c224b8851b9e1c7e8"
+      },
+      {
+        "width": 960,
+        "file": "subject-earth-science-960.webp",
+        "bytes": 141738,
+        "sha256": "387a21982206674ed6bc42e4fc61e2068a6a61e24957b63b38ff19fa96c94627"
+      }
+    ],
+    "title": "连续岩层弯折形成的褶皱。AI 生成示意图。"
+  },
+  "subject-education": {
+    "id": "subject-education",
+    "generationHash": "9a0bb8eae81c9e5897c8c7ced0ac3e26edb13b14a7578785685df73f0b9a0faf",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-education-320.webp",
+        "bytes": 8436,
+        "sha256": "02677656487573671da15491863942a9b3516955bc5d4a67fe64092d863979ae"
+      },
+      {
+        "width": 640,
+        "file": "subject-education-640.webp",
+        "bytes": 20478,
+        "sha256": "0297e2707293c97d3524491d4ff87c00baf789a08cac10950d77abc1c6deb8bb"
+      },
+      {
+        "width": 960,
+        "file": "subject-education-960.webp",
+        "bytes": 39902,
+        "sha256": "388e850b8da8710368e30476a5bee546ede38bb4ec1ef88516130cde21eb7936"
+      }
+    ],
+    "title": "学生用木尺和砝码观察平衡。AI 生成示意图。"
+  },
+  "subject-engineering": {
+    "id": "subject-engineering",
+    "generationHash": "21a347f6a14f20cbf2be40740ab4566f7e716d1dced16bfd6b4995eda2fdb971",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-engineering-320.webp",
+        "bytes": 11954,
+        "sha256": "ba582ad242cab1a6d45f5abdc0607510240fadbb1c4b55ee12bef052d786c9e7"
+      },
+      {
+        "width": 640,
+        "file": "subject-engineering-640.webp",
+        "bytes": 37194,
+        "sha256": "eed09526056dee7098d3cde42047464bf187485024356009d9a7c76920ff9570"
+      },
+      {
+        "width": 960,
+        "file": "subject-engineering-960.webp",
+        "bytes": 89342,
+        "sha256": "f1f10e3a0b03b91a9e4223a5ed5e63b2e6ed84c2f45c026f7ad99d238334af60"
+      }
+    ],
+    "title": "桥侧桁架上的斜杆和节点连接。AI 生成示意图。"
+  },
+  "subject-human-history": {
+    "id": "subject-human-history",
+    "generationHash": "654d966bc077f2275678b250e1e9407ecf46c6ed4c84c82e85ef6f3de7be39ee",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-human-history-320.webp",
+        "bytes": 8118,
+        "sha256": "5098782759f5f8006c65d5a96d50cba8041b8f30d82c2d4232f501c53410299e"
+      },
+      {
+        "width": 640,
+        "file": "subject-human-history-640.webp",
+        "bytes": 23908,
+        "sha256": "7fa8fd7af684933c9ba940055c323dd625b53493a64abfc82a1af5b540de68a7"
+      },
+      {
+        "width": 960,
+        "file": "subject-human-history-960.webp",
+        "bytes": 57516,
+        "sha256": "b459cfdfdd0a808b14748467e50c42d42983ad4a0825383b15ab16ac9db94d9d"
+      }
+    ],
+    "title": "档案桌上的旧地图。AI 生成示意图。"
+  },
+  "subject-life-science": {
+    "id": "subject-life-science",
+    "generationHash": "a9aea251356f48c62342c32d9ae875de8d3f8dc75a537e948dbbf1b743061350",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-life-science-320.webp",
+        "bytes": 14576,
+        "sha256": "88ec19ecc5bb03236a704915a9bc3f616df57a11c415bfbcff88563144b685ad"
+      },
+      {
+        "width": 640,
+        "file": "subject-life-science-640.webp",
+        "bytes": 40958,
+        "sha256": "e86573af1d2a867cf8e87061bb8c4c70489e6cacda85621ee2f7ffac8df4a04c"
+      },
+      {
+        "width": 960,
+        "file": "subject-life-science-960.webp",
+        "bytes": 87310,
+        "sha256": "2a72bc0a2ca57508f2f24998102b18c7e6b1b2e92d89227ee85eec2c46afd5ad"
+      }
+    ],
+    "title": "蕨类嫩叶的卷曲叶尖。AI 生成示意图。"
+  },
+  "subject-literature": {
+    "id": "subject-literature",
+    "generationHash": "4332955c98841ac4e66f791bd2d08d784eaf8caedf103a760a5b6285f2c71fbf",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-literature-320.webp",
+        "bytes": 6564,
+        "sha256": "7e1354fd5699358af7dc38e7d530bc9533e60191d2a8f3ed9ae54e498ba8b47a"
+      },
+      {
+        "width": 640,
+        "file": "subject-literature-640.webp",
+        "bytes": 16032,
+        "sha256": "8bb335a23b918af974f45c4536cf76fea1bbc6eaf38f0095677821fcd1a80705"
+      },
+      {
+        "width": 960,
+        "file": "subject-literature-960.webp",
+        "bytes": 30228,
+        "sha256": "006fa00cbdbd841309183a392fd3602b078ba9cef143da4fc11ffd89845fce4a"
+      }
+    ],
+    "title": "书、纸张和书写工具。AI 生成示意图。"
+  },
+  "subject-mathematics": {
+    "id": "subject-mathematics",
+    "generationHash": "6bb399f1d98e0e3c9c0fde52aeb1c2dc33ff704356d41dc8cca0bc4e9a7e0eb3",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-mathematics-320.webp",
+        "bytes": 4506,
+        "sha256": "339be79c3512d96d9a5ce67214f3505cc7d4ad619123f6f901428b401a3cbf8b"
+      },
+      {
+        "width": 640,
+        "file": "subject-mathematics-640.webp",
+        "bytes": 10434,
+        "sha256": "fbcbaebfe0d652bb80ffd1d76be539ed7017bedd82373bdf311cecfdd8a58f25"
+      },
+      {
+        "width": 960,
+        "file": "subject-mathematics-960.webp",
+        "bytes": 19382,
+        "sha256": "d6b1758893563928cb6af4c0f71e3741448baec3b224f42c9c8af50694ce3add"
+      }
+    ],
+    "title": "金属线框上的五边形与几何投影。AI 生成示意图。"
+  },
+  "subject-philosophy": {
+    "id": "subject-philosophy",
+    "generationHash": "7d582aa2612a17803ee6fb4716d202ba12ac6693d0220a9d84bdafaa4e14ecb2",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-philosophy-320.webp",
+        "bytes": 4640,
+        "sha256": "dca7e819acfbeb08a7eb315dfb86cf7ba4dbfe8dc8d226e95e0553a657f8562d"
+      },
+      {
+        "width": 640,
+        "file": "subject-philosophy-640.webp",
+        "bytes": 12904,
+        "sha256": "c87175a27e4f0650417f7309a44916a981a9ffd6a7d2793a1b31b0c5598546c2"
+      },
+      {
+        "width": 960,
+        "file": "subject-philosophy-960.webp",
+        "bytes": 29358,
+        "sha256": "2a974e0f37bbf008c76346adf9c73fba464df571169bc1236e06ce3e5ae24265"
+      }
+    ],
+    "title": "两件几何物体与墙上的投影。AI 生成示意图。"
+  },
+  "subject-sociology": {
+    "id": "subject-sociology",
+    "generationHash": "4f18c3e9b3eb7b83a59dbc0e85c66b71b670c640badb4056341094c81aa87472",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-sociology-320.webp",
+        "bytes": 17720,
+        "sha256": "c0646f0f61f2143eaf1073640234376aebde008dde23deb8919b63475433b015"
+      },
+      {
+        "width": 640,
+        "file": "subject-sociology-640.webp",
+        "bytes": 50326,
+        "sha256": "bbfbfdc14cd15b59f5cc22f279ef0778912e51f194fbf448fb0e839062d35b46"
+      },
+      {
+        "width": 960,
+        "file": "subject-sociology-960.webp",
+        "bytes": 109366,
+        "sha256": "18aba4e0f846f44eb798d2b896bafe1625558d1afa7f47d94cdd0f3dc0c07ea3"
+      }
+    ],
+    "title": "社区居民共同修理自行车。AI 生成示意图。"
+  },
+  "universe-physics-coulomb-torsion-record-1785": {
+    "id": "universe-physics-coulomb-torsion-record-1785",
+    "generationHash": "f9baa9e64519801838d64d10e7b03eb788eecebd26f79378ac59a0c17d257fe1",
+    "width": 860,
+    "height": 430,
+    "variants": [
+      {
+        "width": 640,
+        "file": "universe-physics-coulomb-torsion-record-1785-640.webp",
+        "bytes": 33604,
+        "sha256": "16365d9fac46e42c791c35d543fd5df97a5957b479f6c4480d6b4b64e67ca075"
+      }
+    ],
+    "title": "库仑第一篇电学报告第 573 页。三次试验的小球角间距为 36°、18° 和 8.5°。",
+    "attribution": "Charles-Augustin de Coulomb, Premier mémoire sur l’électricité et le magnétisme, p. 573, Académie royale des sciences (1785, published 1788)."
+  },
+  "universe-physics-joule-1850-table-ix": {
+    "id": "universe-physics-joule-1850-table-ix",
+    "generationHash": "44ac474e3989c44cae58f59e403698446af73bfbbb1e55394649be1b1fe355db",
+    "width": 765,
+    "height": 358,
+    "variants": [
+      {
+        "width": 640,
+        "file": "universe-physics-joule-1850-table-ix-640.webp",
+        "bytes": 23974,
+        "sha256": "f2deae367b405a5f375b4217b0c0dbebd8caefb07c43eb80248d001f01883891"
+      }
+    ],
+    "title": "焦耳 1850 年《论热功当量》第 82 页表九。空气和真空栏对应不同称量归算。",
+    "attribution": "James Prescott Joule, On the Mechanical Equivalent of Heat, Philosophical Transactions of the Royal Society of London 140 (1850), p. 82, Table IX. Scan via JSTOR and Internet Archive."
+  },
+  "universe-physics-rubin-ngc-2998-rotation": {
+    "id": "universe-physics-rubin-ngc-2998-rotation",
+    "generationHash": "3e4b06da43d0461d4ddef80340ad78d7c6e9b32cf26fde65327eb3b4e83c9a73",
+    "width": 1440,
+    "height": 1192,
+    "variants": [
+      {
+        "width": 640,
+        "file": "universe-physics-rubin-ngc-2998-rotation-640.webp",
+        "bytes": 16486,
+        "sha256": "cf0979150534f3432dd9f55bd847a39daad50faeeb9eed8cb1d8e5366e0743bf"
+      },
+      {
+        "width": 1280,
+        "file": "universe-physics-rubin-ngc-2998-rotation-1280.webp",
+        "bytes": 33868,
+        "sha256": "ddb8d1d46da1be1ad89a6ef3f47bb2067739643d636147eb3acc5dc383c05adf"
+      }
+    ],
+    "title": "按鲁宾等人表 2 重绘的 NGC 2998 星系旋转曲线。空心点是原表标注的插值，虚线为中心点质量对照。",
+    "attribution": "Data: Vera C. Rubin, W. Kent Ford, Jr., and Norbert Thonnard, Rotational Properties of 21 Sc Galaxies, The Astrophysical Journal 238 (1980), p. 478, Table 2."
+  },
+  "universe-physics-webb-hexagonal-array": {
+    "id": "universe-physics-webb-hexagonal-array",
+    "generationHash": "7934789d13901fb3ae9b44b53ee7a757290b3acae60dabd4dade4a2b41f986c7",
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "width": 640,
+        "file": "universe-physics-webb-hexagonal-array-640.webp",
+        "bytes": 13444,
+        "sha256": "2d2052554bf304d504d320aba19da6961f9d8b7f72181dc1e604e33d77fa297c"
+      }
+    ],
+    "title": "镜段初步识别后，同一颗星的 18 个像被移到六角阵列。",
+    "attribution": "NASA/STScI/J. DePasquale"
+  },
+  "universe-physics-webb-segment-mosaic": {
+    "id": "universe-physics-webb-segment-mosaic",
+    "generationHash": "0718828a39b822f6356d0f663719475b7593e3e8b9daf909848b26d041dc86ee",
+    "width": 1024,
+    "height": 694,
+    "variants": [
+      {
+        "width": 640,
+        "file": "universe-physics-webb-segment-mosaic-640.webp",
+        "bytes": 8044,
+        "sha256": "a037abc1e4330b5274af52519133961a15e7e34173bf7d1e242fc7bacf0b0366"
+      }
+    ],
+    "title": "韦伯主镜镜段对准的起始拼图，同一颗星在多处成像。",
+    "attribution": "NASA"
+  },
+  "subject-home-anthropology": {
+    "id": "subject-home-anthropology",
+    "generationHash": "41a337881050f6dc5a0dff91c18a49f13cb18af41ff4753ee6e1c95d2fbbc710",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-anthropology-640.webp",
+        "bytes": 52324,
+        "sha256": "86f55fe1a7e2643d70d5eababcf9120fb9691c600b9556a451ccb40cff7451d0"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-anthropology-1280.webp",
+        "bytes": 194664,
+        "sha256": "fbbcb0b45e0c08c4bc1a28f82c8cdda114662721173c4daa03c630c29d2e6c41"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-arts": {
+    "id": "subject-home-arts",
+    "generationHash": "14357e25faf0d1dff3c5699bf1095a2f5ffbedfabce628407bd76afc379b9890",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-arts-640.webp",
+        "bytes": 16426,
+        "sha256": "28643d4a1a0c6a465e48401139d981660c67a7f8fed5b295f3dd92edadf34532"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-arts-1280.webp",
+        "bytes": 59350,
+        "sha256": "4ab63555dca767aebf8f4fe44b80dca98abd7de5150567965d870936a8fc7ea0"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-chemistry": {
+    "id": "subject-home-chemistry",
+    "generationHash": "b2362cddd426923c27e33bc77e54273941d74d11146a195409570436d89944a0",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-chemistry-640.webp",
+        "bytes": 21616,
+        "sha256": "fa1d87508ec6d804c771927ec4eac815759424f2e5dc79687ecd49e387fae32a"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-chemistry-1280.webp",
+        "bytes": 67484,
+        "sha256": "d5a542f3301dae7b80084a9ae2356c0bd0f9e2ad9f35c5fca0abba7904c070cf"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-computer-science": {
+    "id": "subject-home-computer-science",
+    "generationHash": "a0cdb2129e01cfc6091f9f82ea3b96737c2c4636666764605043be782a74f297",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-computer-science-640.webp",
+        "bytes": 17448,
+        "sha256": "ecf8a4ddd288adb9eedd70210cf98bbe05c10d4ab53e8732359786226245bf2e"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-computer-science-1280.webp",
+        "bytes": 65568,
+        "sha256": "8ccc99dc6537fb8c5234837bc57af32b04fc1c0644adf2edc257de0f6b4c1dd2"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-cosmology": {
+    "id": "subject-home-cosmology",
+    "generationHash": "76c54c1b654389528db5e90fc9d9590bc0a80995e005f2270142d8ccd3f0605f",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-cosmology-640.webp",
+        "bytes": 10422,
+        "sha256": "418a2671660c8a04ef6594ffcd2e7c801e326a74fea702b72881d2e56264be63"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-cosmology-1280.webp",
+        "bytes": 35814,
+        "sha256": "869e2148d018b24d7dfb66845daf522963c8eec71fcca1070309c47a5245986a"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-earth-science": {
+    "id": "subject-home-earth-science",
+    "generationHash": "524bfe71c3467a3f70ab53b6f3433a24f625974692e64a5277c9cfd41d597ead",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-earth-science-640.webp",
+        "bytes": 72410,
+        "sha256": "48ae1c0a22f5e84dcc5e2c60acc493b50a36e80c7ef6def1388f88c19928058d"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-earth-science-1280.webp",
+        "bytes": 278204,
+        "sha256": "95f6e9c8f95e625fa3cf907cbfed561b901d6450aab205f2cbfb8fd41f8955b2"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-economics": {
+    "id": "subject-home-economics",
+    "generationHash": "066ce58e89d398e53d9f6773209725752f79bead2abdbd056bb3b942c8537901",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-economics-640.webp",
+        "bytes": 63024,
+        "sha256": "fa9be7dafe60d9290647c8a3d263e98355a02dc5871ba593832208f32fdb8304"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-economics-1280.webp",
+        "bytes": 209554,
+        "sha256": "71dd4656de18fc453a3c871458cc3fc7f757a8f6954055f10f227c0c9113ba07"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-education": {
+    "id": "subject-home-education",
+    "generationHash": "e7da81ba559916413afedb6ba6d9918b3a6f77566e1f53b0376a213f67d86034",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-education-640.webp",
+        "bytes": 24532,
+        "sha256": "afcc8e8246a861f9082d5d3fa96b6061a37a27426c21752602e76e391ef68982"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-education-1280.webp",
+        "bytes": 105610,
+        "sha256": "7b2175e92ee485fe343553b8e777cce4d9fb825e14a8e464e1bcc2abb6c8f8d6"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-engineering": {
+    "id": "subject-home-engineering",
+    "generationHash": "93669c584f82ef3de16b79f10ee3bba2140692722396d4befcd4fdb00ccd7b93",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-engineering-640.webp",
+        "bytes": 17976,
+        "sha256": "8c383ca51125f88fb4d80dff527b5a01e0b7d5a583ab1561fb622306eaed6340"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-engineering-1280.webp",
+        "bytes": 58512,
+        "sha256": "b6c30b0191de35da29e928479764747eda808592bb68ef75b1751a50c4c01efb"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-human-history": {
+    "id": "subject-home-human-history",
+    "generationHash": "8d876b9e18299a1a92b00fb657b4ebc64890de86ea1fd9d896299a917d42b6c3",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-human-history-640.webp",
+        "bytes": 46172,
+        "sha256": "679e8fe0c689b6205e1d72f14cb7de5cb27bb41b66bda71219b852f5d72f9356"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-human-history-1280.webp",
+        "bytes": 168322,
+        "sha256": "85500ef813cc9482d44c28bcc2a0697d159d4d30ef192b12d0253ac4aecca591"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-law": {
+    "id": "subject-home-law",
+    "generationHash": "c6350d065cabd4aa008e09aa3024ffbdb44c98f3eff3d6264533b787cd242f98",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-law-640.webp",
+        "bytes": 29332,
+        "sha256": "09344b9652080ce9800971173a420e7ebc1549b20be530e8401a610175d51be8"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-law-1280.webp",
+        "bytes": 135628,
+        "sha256": "e130051d48ef2975192f17c11779931aa65c65849271582bf319d4feda29c5b0"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-life-science": {
+    "id": "subject-home-life-science",
+    "generationHash": "eff03a1942c3b37abc5833af61c3955af57837568790cdc02ee53dd75d75011e",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-life-science-640.webp",
+        "bytes": 35734,
+        "sha256": "6f1812e73cc5babe2294ce29667a133fc18bcca5599017135f9406d37c5ad39a"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-life-science-1280.webp",
+        "bytes": 96878,
+        "sha256": "23c3dce7aac0a8db152000fb4d563400f06ef081478a6f61652fd73e9500951a"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-linguistics": {
+    "id": "subject-home-linguistics",
+    "generationHash": "3f4f96f2d4078ae839f9ae4c35632c4ba5d40b2749589e6b8451a2a21311ddb3",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-linguistics-640.webp",
+        "bytes": 51652,
+        "sha256": "411adeac8438ded1a718acf1d9b0a23c7ee6ef2e9507e73c1541e71a9ce3dfa3"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-linguistics-1280.webp",
+        "bytes": 234004,
+        "sha256": "c4393a3a937dec65e4cd3a7fda09eb3be732fcd1f697296d02326249eda66e54"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-literature": {
+    "id": "subject-home-literature",
+    "generationHash": "0c48a0d2dc7cb7fe139ae40b064b6aab5022dcb1af01cc1645b1800c7165da94",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-literature-640.webp",
+        "bytes": 24666,
+        "sha256": "f1a242c3f60dd5d8e8d8d8ac971d41903d149c7131cfd1975eb4d6e171dfe539"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-literature-1280.webp",
+        "bytes": 111840,
+        "sha256": "28ab88dd93a4afa1fcd601ebfb07f610a50cfe1476df1e6046cd482662a383e7"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-mathematics": {
+    "id": "subject-home-mathematics",
+    "generationHash": "754459eab5fee3df9adc048da50bbfb6637d689c1da5746d83ebb39fba20e5e0",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-mathematics-640.webp",
+        "bytes": 11732,
+        "sha256": "05636979397a914904dd15017933e27e3fb743dc67f00f164725b55714e8dce4"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-mathematics-1280.webp",
+        "bytes": 117544,
+        "sha256": "4ee1a92e0a06b08f157d575365264dd55d245841ef183d44064f8499297098f3"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-medicine": {
+    "id": "subject-home-medicine",
+    "generationHash": "d806e9200e77d00d143d71d1ae1f71aa8e3473cca41bee3c773aca55064e8f2d",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-medicine-640.webp",
+        "bytes": 26034,
+        "sha256": "1d28ac8ce89bad3789fd09e71df6203040f9ceb10dd6d5a28d3bc12601691d8f"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-medicine-1280.webp",
+        "bytes": 75578,
+        "sha256": "7044f900934f187225aa067439ba85de85f68d0299755aefcf6c93339fb08975"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-philosophy": {
+    "id": "subject-home-philosophy",
+    "generationHash": "4d889e993cb1b297962d5ff4823837cf42ba92c6ffe7bf7c33d9406778194b3f",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-philosophy-640.webp",
+        "bytes": 15176,
+        "sha256": "9876d7aa7b911917083032732231148c9692b50a695e03e64c77f1176ee0232f"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-philosophy-1280.webp",
+        "bytes": 56478,
+        "sha256": "d60055ce2d13225c9736fe6cf9410e177d94f9388186a85bc2b55dd922ae099e"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-political-science": {
+    "id": "subject-home-political-science",
+    "generationHash": "5b88c08ec0202dc84be5f06cadebeab825072e61aa82c8636cbeb220ba5e021b",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-political-science-640.webp",
+        "bytes": 35514,
+        "sha256": "534ae42ed279aa6d340070ba0930db380924cf813a47dd841ef071f6706246ce"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-political-science-1280.webp",
+        "bytes": 124108,
+        "sha256": "e496d764df192b620cda00290bd800bf273655b3c19791e711422557c929734e"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-psychology": {
+    "id": "subject-home-psychology",
+    "generationHash": "6b65effe22dc86482548094bbc3b976237f10511049563ef4574145ce6f1bb9b",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-psychology-640.webp",
+        "bytes": 13846,
+        "sha256": "1079e90888898290f40a8e64063f61bd0796a39a54ac22547313cc47c407d2e4"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-psychology-1280.webp",
+        "bytes": 49792,
+        "sha256": "5d80cedca7e79e906fbcd69c712d1d753d8eefb5fd6bf6eb79415febcfcfc69f"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-religion": {
+    "id": "subject-home-religion",
+    "generationHash": "cfda35b76744ed778865ba90c868520090ee36f6678aee442f5879c79d32691c",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-religion-640.webp",
+        "bytes": 37668,
+        "sha256": "166f375f63493898cf9dbb917404826c0780c9f15e4446c927000f2bc24a2949"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-religion-1280.webp",
+        "bytes": 128712,
+        "sha256": "fd1ed667679552893471e68ceb45ed67d833555ba9b5dd6d419684218fd3478a"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-sociology": {
+    "id": "subject-home-sociology",
+    "generationHash": "9a73c706740facf33b835cb5b8b21930fb10761a14ab2bebd29d42080ee7f296",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-sociology-640.webp",
+        "bytes": 39482,
+        "sha256": "909dcc79bd8510778289307764ace1998977c486599a4cd606062e05c0bbd037"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-sociology-1280.webp",
+        "bytes": 144998,
+        "sha256": "77f3754757b86db5d00e1e45fc0d600133fc624328ffdfd42cae714e38912af9"
+      }
+    ],
+    "title": "AI 生成示意图"
+  },
+  "subject-home-universe-physics": {
+    "id": "subject-home-universe-physics",
+    "generationHash": "2c5bc5c351ccba7de1600bf114eaccbb4b191a1567ff33fc00beafd5af3e1c8f",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "subject-home-universe-physics-640.webp",
+        "bytes": 32408,
+        "sha256": "0ea3c4519430fa3172d0272141763623707bcb801609bfad6fd5fb949815e316"
+      },
+      {
+        "width": 1280,
+        "file": "subject-home-universe-physics-1280.webp",
+        "bytes": 84754,
+        "sha256": "a774a35fd2d0c86d3b9c296c542f7a6c4b5130142fdd8bfdc5cd9d338655447a"
+      }
+    ],
+    "title": "AI 生成示意图"
   }
 }

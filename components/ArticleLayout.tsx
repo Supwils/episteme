@@ -12,6 +12,8 @@ import { DomainHeroMotif } from "@/components/domain/DomainHeroMotif";
 import { deriveAskPrompts, deriveTakeaway } from "@/lib/article-discovery";
 import { readingMinutes } from "@/lib/reading-time";
 import { OfflineArticle } from "@/components/article/OfflineArticle";
+import { ArticlePlateView } from "@/components/article-visuals/ArticlePlateView";
+import { getArticlePlate } from "@/content/visual-reading";
 
 /** Article + sticky sidebar. Wide screens center the pair so every subject
  *  shares one reading column instead of hugging the left edge. Title lives
@@ -70,6 +72,8 @@ interface ArticleLayoutProps {
   tags?: readonly string[];
   /** The article body, rendered inside <article>. */
   children: ReactNode;
+  /** Optional interactive control inside this article’s registered plate. */
+  plateExperiment?: ReactNode;
   /** Contents of the sticky sidebar (TOC + info cards). */
   sidebar: ReactNode;
   prev?: PrevNextLink | null;
@@ -111,6 +115,7 @@ export function ArticleLayout({
   takeaway: takeawayProp,
   tags,
   children,
+  plateExperiment,
   sidebar,
   prev,
   next,
@@ -123,6 +128,7 @@ export function ArticleLayout({
   const readMinutes = readingMinutes(content);
   const takeaway = deriveTakeaway(content, takeawayProp);
   const askPrompts = deriveAskPrompts(content);
+  const plate = getArticlePlate(url);
 
   return (
     <div className="mx-auto w-full max-w-[1800px] px-4 py-6 sm:px-10 sm:py-12 lg:px-16">
@@ -201,6 +207,7 @@ export function ArticleLayout({
             </div>
           </header>
           <AskThisArticle prompts={askPrompts} accent={accent} />
+          {plate && <ArticlePlateView plate={plate} experiment={plateExperiment} />}
           {children}
           {takeaway ? <ArticleTakeaway text={takeaway} accent={accent} /> : null}
         </article>

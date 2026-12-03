@@ -5,13 +5,17 @@ import { SITE_URL } from "@/lib/constants";
 import { serializeJsonLd } from "@/lib/jsonld";
 import { SpecimenPlate } from "@/components/design/SpecimenPlate";
 import { DOMAINS } from "@/lib/data";
+import { visualLinksForDomain } from "@/content/visual-reading";
 import { getCluster } from "@/lib/domain-clusters";
 import { pigmentVar } from "@/lib/design/palette";
 import { isSealDomain } from "@/lib/design/seals";
+import { loadImageManifest } from "@/lib/image-rights";
+import { DOMAIN_HOME_COVERS, domainHomeCoverId } from "@/lib/domain-home-covers";
 import { domainSpine } from "@/lib/domain-spine";
 import { domainCluster } from "@/lib/knowledge-geometry";
 import { createFrontier } from "@/lib/frontier";
 import { formatCollection, getDomainStats } from "@/lib/site-stats";
+import { VISUAL_READING_PATH } from "@/lib/visual-reading-path";
 import { DomainBridges } from "./DomainBridges";
 import { LandingDigest, type DigestItem } from "./LandingDigest";
 import { MiniAstrolabe } from "./MiniAstrolabe";
@@ -20,6 +24,12 @@ import { SpineAscent } from "./SpineAscent";
 import "./landing.css";
 
 const FRONTIER_ITEMS = 4;
+const FEATURED_VISUAL_READS = 4;
+const COVER_SIZES = {
+  panorama: "(min-width: 1280px) 610px, (min-width: 800px) 52vw, 100vw",
+  folio: "(min-width: 1280px) 510px, (min-width: 800px) 46vw, 100vw",
+  study: "(min-width: 1280px) 455px, (min-width: 800px) 42vw, 100vw",
+};
 
 export type DomainLandingProps = {
   /** Route id, e.g. `law`. */
@@ -79,6 +89,13 @@ export function DomainLanding({
   const pigment = pigmentVar(cluster);
   const startingPoint = spine?.steps[0];
   const clusterLabel = getCluster(cluster).label;
+  const cover = DOMAIN_HOME_COVERS[domain];
+  const visualReads = visualLinksForDomain(domain);
+  const coverImage = loadImageManifest()[domainHomeCoverId(domain)];
+  const coverVariant = coverImage?.variants[0];
+  const coverSources = coverImage?.variants
+    .map(({ file, width }) => `/images/${file} ${width}w`)
+    .join(", ");
 
   return (
     <div className="landing" style={{ ["--landing-pigment" as string]: pigment }}>
@@ -96,7 +113,7 @@ export function DomainLanding({
           }),
         }}
       />
-      <header className="landing-hero">
+      <header className="landing-hero" data-cover={coverVariant ? cover.layout : undefined}>
         <div className="landing-hero__text">
           <h1 className="landing-hero__title">
             <Seal domain={domain} size={40} label={false} />
@@ -121,10 +138,64 @@ export function DomainLanding({
           ) : null}
         </div>
         <div className="landing-hero__figure" data-landing-plate={domain}>
-          <SpecimenPlate domain={domain} accent={pigment} className="landing-hero__plate" />
-          <MiniAstrolabe domain={domain} clusterLabel={clusterLabel} />
+          {coverImage && coverVariant && (
+            <figure className="landing-cover">
+              {/* The registered WebP variants are generated at build time. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="landing-cover__image"
+                src={`/images/${coverVariant.file}`}
+                srcSet={coverSources}
+                sizes={COVER_SIZES[cover.layout]}
+                width={coverImage.width}
+                height={coverImage.height}
+                alt={cover.alt}
+                fetchPriority="high"
+                decoding="async"
+              />
+              <figcaption className="landing-cover__caption">
+                <Link className="landing-cover__read" href={cover.href} prefetch={false}>
+                  <span>{cover.label}</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <span className="landing-cover__credit">{coverImage.title}</span>
+              </figcaption>
+            </figure>
+          )}
+          <div className="landing-hero__instruments">
+            <SpecimenPlate
+              domain={domain}
+              accent={pigment}
+              className="landing-hero__plate"
+              animate={!coverVariant}
+            />
+            <MiniAstrolabe domain={domain} clusterLabel={clusterLabel} />
+          </div>
         </div>
       </header>
+
+      {visualReads.slice(0, FEATURED_VISUAL_READS).map((visualRead) => (
+        <Link
+          key={visualRead.href}
+          className="landing-visual-read"
+          href={visualRead.href}
+          prefetch={false}
+        >
+          <small>{visualRead.kind}</small>
+          <strong>{visualRead.title}</strong>
+          <span aria-hidden="true">→</span>
+        </Link>
+      ))}
+
+      {visualReads.length > FEATURED_VISUAL_READS && (
+        <Link
+          className="landing-visual-index"
+          href={`${VISUAL_READING_PATH}#visual-${domain}`}
+          prefetch={false}
+        >
+          查看本学科全部 {visualReads.length} 篇图解 <span aria-hidden="true">→</span>
+        </Link>
+      )}
 
       <nav aria-label={`${entry.title}页内导航`} className="landing-contents">
         {spine && spine.steps.length >= 2 && <a href="#landing-spine">学习主线</a>}

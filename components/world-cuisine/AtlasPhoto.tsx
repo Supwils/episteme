@@ -10,10 +10,12 @@ export function AtlasPhoto({
   subject,
   priority = false,
   thumbnail = false,
+  sizes,
 }: {
   subject: string;
   priority?: boolean;
   thumbnail?: boolean;
+  sizes?: string;
 }) {
   const photo = CUISINE_PHOTOS[subject];
   if (!photo) return null;
@@ -34,11 +36,12 @@ export function AtlasPhoto({
           .map((variant) => `/images/${variant.file} ${variant.width}w`)
           .join(", ")}
         sizes={
-          thumbnail
+          sizes ??
+          (thumbnail
             ? "(min-width: 850px) 288px, (min-width: 520px) 45vw, 90vw"
             : priority
               ? "(min-width: 850px) 55vw, 100vw"
-              : "(min-width: 850px) 45vw, 100vw"
+              : "(min-width: 850px) 45vw, 100vw")
         }
         alt={photo.alt}
         width={image.width}

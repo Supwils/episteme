@@ -4,6 +4,7 @@ import { extractExcerpt } from "@/lib/content-utils";
 import Link from "next/link";
 import { getExperimentBySlug, getAllExperiments } from "@/subjects/psychology/lib/mdx";
 import { FIELD_COLORS } from "@/subjects/psychology/lib/constants";
+import { AschFigure } from "@/components/article-visuals/AschFigure";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { TableOfContents } from "@/components/TableOfContents";
@@ -131,7 +132,12 @@ export default async function ExperimentDetailPage({
           accent={fieldColor}
         />
       )}
-      <MarkdownRenderer domain="psychology" content={experiment.content} accentColor={fieldColor} />
+      <MarkdownRenderer
+        domain="psychology"
+        content={experiment.content}
+        accentColor={fieldColor}
+        afterOpeningSection={slug === "asch-conformity" ? <AschFigure /> : undefined}
+      />
     </ArticleLayout>
   );
 }

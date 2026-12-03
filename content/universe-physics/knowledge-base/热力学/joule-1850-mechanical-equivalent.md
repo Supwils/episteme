@@ -63,7 +63,7 @@ related: [laws-of-thermodynamics]
 
 从[焦耳 1850 年原刊第 82 页](https://upload.wikimedia.org/wikipedia/commons/5/50/On_the_Mechanical_Equivalent_of_Heat_%28IA_jstor-108427%29.pdf#page=23)表九读第一行。水系列在空气和真空归算两栏分别是 773.640 与 772.692 英尺磅。两数相差 0.948，约为归算后数值的 0.12%。这两栏用的是同一组实验，差值来自称量时对空气浮力的修正。
 
-图解位置 · 焦耳 1850 年表九原件，水摩擦行的空气和真空归算列为 773.640 和 772.692 英尺磅。
+[图解位置 · 焦耳 1850 年表九原件，水摩擦行的空气和真空归算列为 773.640 和 772.692 英尺磅。](#visual-reading-step-1)
 
 再看第 2、3 和第 4、5 行。最右栏的括号各跨两行，分别表示两次汞系列和两次铸铁系列的分组结果。横读比较同一实验的称量口径，竖读比较不同材料或实验系列。要核对装置中重物、转轴及桨轮的位置，可比照[科学博物馆收藏的实验装置](https://collection.sciencemuseumgroup.org.uk/objects/co2526/mechanical-equivalent-of-heat-apparatus)。
 

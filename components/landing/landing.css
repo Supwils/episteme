@@ -128,6 +128,108 @@
   background: var(--color-bg-panel);
 }
 
+/* The cover changes the scale of the art while keeping the shared reading order. */
+.landing-hero__instruments {
+  display: contents;
+}
+
+.landing-hero[data-cover] .landing-hero__figure {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+@media (min-width: 800px) {
+  .landing-hero[data-cover="panorama"] {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  }
+
+  .landing-hero[data-cover="folio"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .landing-hero[data-cover="study"] {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  }
+}
+
+.landing-cover {
+  margin: 0;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-panel);
+}
+
+.landing-cover__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.landing-cover__caption {
+  padding: 0.125rem clamp(0.75rem, 2vw, 1.125rem) 0.65rem;
+  border-block-start: 2px solid var(--landing-pigment);
+}
+
+.landing-cover__read {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding-block: 0.375rem;
+  color: var(--color-fg-primary);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.landing-cover__read:hover,
+.landing-cover__read:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.landing-cover__credit {
+  color: var(--color-fg-muted);
+  font-size: 0.75rem;
+}
+
+.landing-hero[data-cover] .landing-hero__instruments {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.625rem;
+}
+
+.landing-hero[data-cover] .landing-hero__plate {
+  width: 4.75rem;
+  height: auto;
+  flex: 0 0 auto;
+  background: transparent;
+}
+
+.landing-hero[data-cover] .mini-astrolabe {
+  position: static;
+  display: flex;
+  align-items: center;
+  width: auto;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.landing-hero[data-cover] .mini-astrolabe svg {
+  width: 2.375rem;
+  flex: 0 0 auto;
+}
+
 /* ── Mini astrolabe ───────────────────────────────────────────────── */
 .mini-astrolabe {
   position: absolute;
@@ -735,4 +837,43 @@ a.era-strip__card:focus-visible .era-strip__title {
 
 .landing-action:hover {
   background: var(--color-bg-elevated);
+}
+
+.landing-visual-read {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(0.6rem, 2vw, 1.15rem);
+  align-items: baseline;
+  padding: 0.85rem 0.15rem;
+  border-block-end: 1px solid var(--color-border-subtle);
+  color: var(--color-fg-primary);
+  text-decoration: none;
+}
+
+.landing-visual-read small {
+  color: var(--color-fg-secondary);
+  font-size: 0.8rem;
+}
+
+.landing-visual-read strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.landing-visual-read:hover strong,
+.landing-visual-read:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.landing-visual-index {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-fg-secondary);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

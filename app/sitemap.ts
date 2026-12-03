@@ -95,6 +95,7 @@ import {
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
 import { createFrontier, FRONTIER_DOMAINS } from "@/lib/frontier";
 import { EXTENSION_DOMAINS, KNOWLEDGE_DOMAINS } from "@/lib/new-domains";
+import { VISUAL_READING_PATH } from "@/lib/visual-reading-path";
 import { READING_PATHS } from "@/lib/reading-paths";
 import { CURATED_KNOWLEDGE_CONFLUENCES } from "@/subjects/knowledge-graph/data/curated-confluences";
 import {
@@ -112,6 +113,7 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/daily", priority: 0.8 },
   // Reading paths
   { path: "/read", priority: 0.7 },
+  { path: VISUAL_READING_PATH, priority: 0.7 },
   // Curiosities
   { path: "/curiosities", priority: 0.7 },
   // Molecule gallery

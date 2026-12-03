@@ -31,6 +31,7 @@ export function RegisteredImage({
   inline = false,
   priority = false,
   className,
+  openFullSize = false,
   sizes = "(min-width: 900px) 880px, 100vw",
 }: {
   id: string;
@@ -39,6 +40,7 @@ export function RegisteredImage({
   priority?: boolean;
   className?: string;
   sizes?: string;
+  openFullSize?: boolean;
 }) {
   const entry = getManifest()[id];
   if (!entry || entry.variants.length === 0) return null;
@@ -72,6 +74,16 @@ export function RegisteredImage({
       />
       <Caption className="text-fg-muted mt-2.5 block text-[12px] leading-relaxed">
         {entry.title}
+        {openFullSize && (
+          <a
+            className="ms-2 underline underline-offset-2"
+            href={`/images/${fallback.file}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            打开大图（新标签页）
+          </a>
+        )}
         {entry.attribution ? (
           <span className="text-fg-disabled">　{renderAttribution(entry.attribution)}</span>
         ) : null}

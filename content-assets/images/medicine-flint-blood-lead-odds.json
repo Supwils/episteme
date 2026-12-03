@@ -1,0 +1,8 @@
+{
+  "title": "弗林特儿童血铅监测。圆点为未纳入协变量的估计，方块为调整值，线段为 95% 置信区间。",
+  "author": "CDC 与密歇根州研究人员原始数据，格致重绘",
+  "sourceUrl": "https://www.cdc.gov/mmwr/volumes/65/wr/mm6525e1.htm",
+  "provenance": "按 Kennedy 等 2016 年 MMWR 表 2 总体行和表 3 供水时期三个调整值重绘。以换水前为参照，每时期分别展示比值比及 95% 置信区间，不对时期之间插值。所有数值来自美国联邦机构发布的原始统计报告。",
+  "license": "public-domain",
+  "attribution": "Data: Kennedy et al. (2016), MMWR 65(25):650–654, Tables 2 and 3. Redrawn by Episteme."
+}

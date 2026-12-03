@@ -69,19 +69,28 @@ export function CuisineList({ cuisines }: { cuisines: readonly Cuisine[] }) {
 export function GuideList({
   guides,
   illustrated = false,
+  anchors,
 }: {
   guides: readonly KnowledgeItem[];
   illustrated?: boolean;
+  anchors?: Readonly<Record<string, string>>;
 }) {
   return (
     <ul className={styles.cards}>
       {guides.map((guide) => {
         const photo = GUIDE_PHOTOS[guide.slug];
+        const anchor = anchors?.[guide.slug];
+        const href = guideHref(guide.slug);
         return (
           <li key={guide.slug}>
             {illustrated && photo ? <AtlasPhoto subject={photo} /> : null}
             <h3>
-              <Link href={guideHref(guide.slug)}>{guide.title}</Link>
+              <Link
+                href={anchor ? href + "#" + anchor : href}
+                prefetch={anchor ? false : undefined}
+              >
+                {guide.title}
+              </Link>
             </h3>
             <p>{guide.excerpt}</p>
           </li>

@@ -9,6 +9,11 @@
  *  5. 禁止外链热图——content/ 中不允许 http(s) 图片直链（必须登记本地化）。
  */
 import fs from "node:fs";
+import { ARTICLE_PLATES } from "../content/visual-reading/index.ts";
+import { collectArticleSources } from "../lib/search/article-sources.ts";
+import { SUBJECT_COVERS } from "../content/subject-covers.ts";
+import { DOMAIN_IDENTITIES } from "../lib/domain-identity.ts";
+import { domainHomeCoverId } from "../lib/domain-home-covers.ts";
 import { CUISINE_PHOTOS } from "../content/world-cuisine/photos.ts";
 import path from "node:path";
 import { imageEncoding, imageFileHash, imageGenerationHash } from "./content-images/fingerprint.ts";
@@ -76,10 +81,18 @@ const VARIANT_WIDTH_SUFFIX = new RegExp(
 );
 const articleImages = new Map<string, string[]>();
 const usedIds = new Set<string>();
-for (const { id } of Object.values(CUISINE_PHOTOS)) {
-  if (registeredIds.has(id)) usedIds.add(id);
-  else issues.push(`专题或学科首页: 引用未登记的图像 ${id}`);
+const catalogIds = [
+  ...(fs.existsSync(path.join(CONTENT_DIR, "world-cuisine"))
+    ? [...Object.values(CUISINE_PHOTOS), ...Object.values(SUBJECT_COVERS)].map(({ id }) => id)
+    : []),
+  ...(fs.existsSync(path.join(process.cwd(), "lib", "domain-home-covers.ts"))
+    ? DOMAIN_IDENTITIES.map(({ id }) => domainHomeCoverId(id))
+    : []),
+];
+for (const id of catalogIds) {
+  if (!registeredIds.has(id)) issues.push(`专题或学科图片: 引用未登记的图像 ${id}`);
 }
+const pageIds = new Set(catalogIds);
 for (const file of walk(CONTENT_DIR)) {
   const text = fs.readFileSync(file, "utf-8");
   const rel = path.relative(process.cwd(), file);
@@ -103,6 +116,29 @@ for (const file of walk(CONTENT_DIR)) {
     const list = articleImages.get(rel) ?? [];
     list.push(id);
     articleImages.set(rel, list);
+  }
+}
+
+if (fs.existsSync(path.join(CONTENT_DIR, "visual-reading"))) {
+  const sourcesByUrl = new Map(collectArticleSources().map(({ url, file }) => [url, file]));
+  for (const { path: url, steps } of ARTICLE_PLATES) {
+    const file = sourcesByUrl.get(url);
+    if (!file) {
+      issues.push(`${url}: 图解缺少对应正文`);
+      continue;
+    }
+    const rel = path.relative(process.cwd(), file);
+    for (const { media } of steps) {
+      if (media.type !== "image") continue;
+      if (!registeredIds.has(media.id)) {
+        issues.push(`${rel}: 图解引用未登记的图像 ${media.id}`);
+        continue;
+      }
+      usedIds.add(media.id);
+      const list = articleImages.get(rel) ?? [];
+      list.push(media.id);
+      articleImages.set(rel, list);
+    }
   }
 }
 
@@ -175,12 +211,13 @@ for (const [rel, ids] of articleImages) {
 
 // 登记了但未被引用：警告（允许图库预登记，但提醒）
 for (const id of registeredIds) {
-  if (!usedIds.has(id)) warnings.push(`${id}: 已登记但暂未被任何页面引用`);
+  if (!usedIds.has(id) && !pageIds.has(id)) warnings.push(`${id}: 已登记但暂未被任何页面引用`);
 }
 
 console.log("Image Rights & Performance Audit\n");
 console.log(`Registered images: ${registeredIds.size}`);
-console.log(`Referenced images: ${usedIds.size}`);
+console.log(`Referenced by articles: ${usedIds.size}`);
+console.log(`Registered catalog images: ${pageIds.size}`);
 console.log(`Articles with images: ${articleImages.size}`);
 if (warnings.length > 0) {
   console.log("\nWarnings:");

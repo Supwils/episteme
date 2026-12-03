@@ -1,0 +1,8 @@
+{
+  "title": "自绘测试画面的同一片段。左为实际 PNG 解码结果，右为实际低质量 JPEG 解码结果。",
+  "author": "格致",
+  "sourceUrl": "https://www.itu.int/rec/T-REC-T.81/en",
+  "license": "own",
+  "attribution": "Episteme original test chart. JPEG mechanism reference: ITU-T T.81.",
+  "provenance": "同一自绘的 256×144 RGB 画面分别用 libvips 保存为 PNG（压缩级别 9，5141 字节）和 JPEG（质量 15，色度采样 4:2:0，1094 字节）。两份解码结果截取同一坐标与尺寸，以最近邻等倍放大。图中文字为对比说明，字节数为完整文件的产物长度。"
+}

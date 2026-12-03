@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { VenusTableFigure } from "@/components/article-visuals/VenusTableFigure";
 import { DomainArticle } from "@/components/domain/DomainArticle";
 import { engineArticleMetadata } from "@/lib/article-canonical";
 
@@ -18,5 +19,13 @@ export async function generateMetadata({
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  return <DomainArticle domain={DOMAIN} section={SECTION} slug={(await params).slug} />;
+  const { slug } = await params;
+  return (
+    <DomainArticle
+      domain={DOMAIN}
+      section={SECTION}
+      slug={slug}
+      afterOpeningSection={slug === "dresden-codex-venus-table" ? <VenusTableFigure /> : undefined}
+    />
+  );
 }

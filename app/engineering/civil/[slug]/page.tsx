@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BridgeScourFigure } from "@/components/article-visuals/BridgeScourFigure";
 import { DomainArticle } from "@/components/domain/DomainArticle";
 import { engineArticleMetadata } from "@/lib/article-canonical";
 
@@ -19,5 +20,12 @@ export async function generateMetadata({
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  return <DomainArticle domain={DOMAIN} section={SECTION} slug={slug} />;
+  return (
+    <DomainArticle
+      domain={DOMAIN}
+      section={SECTION}
+      slug={slug}
+      afterOpeningSection={slug === "bridges" ? <BridgeScourFigure /> : undefined}
+    />
+  );
 }

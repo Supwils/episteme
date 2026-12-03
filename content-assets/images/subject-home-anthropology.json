@@ -1,0 +1,7 @@
+{
+  "title": "AI 生成示意图",
+  "author": "格致（OpenAI ImageGen）",
+  "sourceUrl": "https://episteme-self.vercel.app/anthropology",
+  "license": "own",
+  "provenance": "内置 OpenAI ImageGen 为学科首页创作的示意。使用生成原图的全部画幅，等比缩至 1280 像素后转 WebP。\n\nImageGen prompt:\nUse case: stylized-concept\nAsset type: original editorial cover image for the anthropology subject homepage of a Chinese public knowledge library.\nPrimary request: A fictional archaeological excavation with profile layers, a pottery fragment stationary at the exact edge of one layer, a restrained close field illustration, terracotta and charcoal soil, visual emphasis on the artifact's relationship to its undisturbed context, no text or measurement marks.\nComposition: wide landscape 3:2, full bleed, tight intentional focal composition, the important idea readable at 340 pixels wide. Reserve no space for type; all website text is outside the artwork. Refined human art direction, tactile materials, realistic lighting where relevant, a few large shapes, no stock banner gloss.\nText: none. No text, lettering, logo, watermark, graphic frame, or infographic labels. This is an illustration, not a documented artifact, observation or dataset."
+}
