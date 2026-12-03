@@ -67,6 +67,12 @@ related:
 
 当一段时间小震较多时，公众需要知道信息说的是哪段时间和哪片区域、强震概率相对于常态上升多少，以及评估依据会随哪些新观测而改变。帕克菲尔德展示了时间窗口可能落空，里奇克雷斯特展示了低概率分支也会成真。把概率写清楚，是让人知道一份预报可以据以做什么的起点。[1][3][12]
 
+### 系统在震后 15.1 秒发出首报，某部手机还能提前几秒？
+
+[加州应急部门的 2024 年 12 月 5 日岬外地震技术简报，第 7 个 PDF 页面](https://www.caloes.ca.gov/wp-content/uploads/Earthquake-Tsunami-Volcano/Documents/Cal-OES-EEW-Presentation-for-June-25.pdf#page=7)记录 ShakeAlert 在震后约 15.1 秒发出首报。简报给出首报到首部设备送达相隔 0.7 秒，因此首部设备约在震后 15.8 秒收到。图的横轴为距震中距离，纵轴已经减好了预计 S 波到时与通知送达时刻之差。任选一处资料点，读数为正表示通知早于该处预计 S 波到时。
+
+首报用的是震源起时，个体提前量则从当地提醒和当地震动开始计。送达记录只涵盖图里列的点，S 波到时也不一定是个人感受到最强震动的时刻。用三个时刻读图，可以把震后预警与震前预测清楚分开。
+
 ## 跨域连接
 
 - **[[probability|概率论]]**：概率必须附带所指的事件、门槛、地区和期限。预报是否经过校准要结合重复案例检验。若一种类型的事件多次被赋予 10% 概率，长期观察频率是检验这一口径的依据之一。
@@ -77,15 +83,15 @@ related:
 
 ## 参考文献
 
-[1] Milner, K. R., et al. (2020). [2019 年里奇克雷斯特地震的 UCERF3-ETAS 预报研究](https://central.scec.org/publication/9937)；[参与团队发布的初次模拟时间和 2.8% 口径](https://southern.scec.org/article/587)。*Seismological Research Letters*, 91, 1567–1578。
+[1] Milner, K. R., et al. (2020). [2019 年里奇克雷斯特地震的 UCERF3-ETAS 预报研究](https://central.scec.org/publication/9937)；[参与团队发布的初次模拟时间和 2.8% 口径](https://southern.scec.org/article/587)。_Seismological Research Letters_, 91, 1567–1578。
 
-[2] Bakun, W. H. & Lindh, A. G. (1985). [帕克菲尔德原始预报，图 2 及其说明](https://earthquake.usgs.gov/learn/parkfield/bakunLindh85.html)。*Science*, 229, 619–624。
+[2] Bakun, W. H. & Lindh, A. G. (1985). [帕克菲尔德原始预报，图 2 及其说明](https://earthquake.usgs.gov/learn/parkfield/bakunLindh85.html)。_Science_, 229, 619–624。
 
-[3] Bakun, W. H., et al. (2005). [2004 年帕克菲尔德地震的实测与复核](https://www.ldeo.columbia.edu/~felixw/papers/Bakun_etal_Nature2005.pdf)；[拟合样本和区间选择的早期复核](https://www.usgs.gov/publications/parkfield-prediction-fallacy)。前者载 *Nature*, 437, 969–974。
+[3] Bakun, W. H., et al. (2005). [2004 年帕克菲尔德地震的实测与复核](https://www.ldeo.columbia.edu/~felixw/papers/Bakun_etal_Nature2005.pdf)；[拟合样本和区间选择的早期复核](https://www.usgs.gov/publications/parkfield-prediction-fallacy)。前者载 _Nature_, 437, 969–974。
 
 [4] USGS. [地震预测的三项条件与前兆分析](https://www.usgs.gov/faqs/can-you-predict-earthquakes)。
 
-[5] Savran, W. J., et al. (2020). [里奇克雷斯特概率预报的准前瞻评估](https://pubs.usgs.gov/publication/70212518)。*Bulletin of the Seismological Society of America*, 110, 1799–1817。
+[5] Savran, W. J., et al. (2020). [里奇克雷斯特概率预报的准前瞻评估](https://pubs.usgs.gov/publication/70212518)。_Bulletin of the Seismological Society of America_, 110, 1799–1817。
 
 [6] USGS. [ShakeAlert 的预警时间技术报告，第 7 页起](https://pubs.usgs.gov/of/2021/1026/ofr20211026_v1.1.pdf)。
 
@@ -93,9 +99,9 @@ related:
 
 [8] NASA. [NISAR 任务阶段和雷达观测说明](https://science.nasa.gov/mission/nisar/mission-overview/)。
 
-[9] Rouet-Leduc, B., et al. (2017). [实验室断层的声发射与失稳时间估计](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2017GL074677)。*Geophysical Research Letters*, 44, 9276–9282。
+[9] Rouet-Leduc, B., et al. (2017). [实验室断层的声发射与失稳时间估计](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2017GL074677)。_Geophysical Research Letters_, 44, 9276–9282。
 
-[10] Girona, T. & Drymoni, K. (2024). [阿拉斯加及加州小震目录的回顾研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC11358139/)。*Nature Communications*, 15, 7429。
+[10] Girona, T. & Drymoni, K. (2024). [阿拉斯加及加州小震目录的回顾研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC11358139/)。_Nature Communications_, 15, 7429。
 
 [11] 意大利民防部门。[2009 年阿布鲁佐地震与人员伤亡记录](https://emergenze.protezionecivile.gov.it/en/seismic/abruzzo-2009-earthquake/)。
 

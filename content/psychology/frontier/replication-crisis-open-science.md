@@ -103,6 +103,12 @@ Bem 报告的 9 个实验中有 8 个达到传统的统计显著标准，合并�
 
 由 Nosek 等人组织的 Many Labs 项目在全球多个实验室同时复制同一批研究，有助于估计平均效应及地点间异质性。Many Labs 2（2018）在来自 36 个国家和地区的样本中检验了 28 个效应，结果高度分化：有的效应跨地点较一致，有的整体接近于零，而地点间差异并不总能由预先提出的样本特征解释[^ml2]。
 
+### 同样有显著结果，方向翻转还叫复现吗？
+
+打开 Many Labs 2 表二，找到 Schwarz 等人的问卷题序效应。原研究的效应量为 0.48，95% 置信区间从 0.07 到 0.88。多地点合并的估计为 −0.07，区间从 −0.12 到 −0.02。对照图二中零轴两边的位置，两次估计都离开零，但复制得到的方向与原报告相反，幅度也更小。[克莱因等，2018 年 Many Labs 2，表二和图二](https://researchmgt.monash.edu/ws/portalfiles/portal/288520633/288150591_oa.pdf#page=26)
+
+把图二里的各个地点与合并结果一起读。表二显示，这个题序效应的单独地点结果中约 92% 没达到 0.05 的显著性门槛；合并数据后区间变窄。只报合并结果的显著性容易漏掉方向问题，只报逐地点过线比例又容易漏掉汇总后可见的小幅差异。
+
 ## 代价与争议：开放科学运动的张力
 
 变革从来不是无代价的。
@@ -140,7 +146,7 @@ Bem 报告的 9 个实验中有 8 个达到传统的统计显著标准，合并�
 - Chambers, C. _The Seven Deadly Sins of Psychology: A Manifesto for Reforming the Culture of Scientific Practice._ Princeton University Press, 2017.
 - Henrich, J., Heine, S.J., & Norenzayan, A. _The weirdest people in the world?_ Behavioral and Brain Sciences 33, 61–83 (2010).
 - Hagger, M.S. et al. _A multilab preregistered replication of the ego-depletion effect._ Perspectives on Psychological Science 11, 546–573 (2016).
-- Klein, R.A. et al. (Many Labs 2). _Investigating variation in replicability: A "many labs" replication project._ Advances in Methods and Practices in Psychological Science 1, 443–490 (2018).
+- Klein, R.A. et al. (Many Labs 2). [_Many Labs 2: Investigating Variation in Replicability Across Samples and Settings_](https://doi.org/10.1177/2515245918810225). Advances in Methods and Practices in Psychological Science 1, 443–490 (2018).
 - Scheel, A.M., Schijen, M.R.M.J., & Lakens, D. _An excess of positive results: Comparing the standard psychology literature with Registered Reports._ Advances in Methods and Practices in Psychological Science 4(2), 2021.
 
 [^fpp]: Simmons, Nelson & Simonsohn, _Psychological Science_ 22 (2011)，展示了未披露分析自由度如何在真零效应数据上抬高假阳性率。

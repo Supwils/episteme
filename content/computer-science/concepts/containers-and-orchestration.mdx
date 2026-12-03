@@ -148,6 +148,12 @@ Kubernetes 催生了整个**云原生（Cloud Native）**生态，由 CNCF（云
 
 **替代方案复苏**：Nomad（HashiCorp）、AWS ECS/Fargate、托管 Lambda（Serverless）都是 Kubernetes 的替代路线，针对 Kubernetes 过于复杂的批评进行了取舍。
 
+### 镜像交给运行时以后，谁决定进程看到的环境？
+
+OCI 运行时规范将一个运行包的配置和根文件系统作为输入，随后说明执行进程、挂载和平台特定配置等内容。Linux 配置一节进一步解释不同隔离命名空间的作用。镜像之外，运行时需要消费这些对进程环境的约定。[OCI Runtime Specification，配置与 Linux 专章](https://specs.opencontainers.org/runtime-spec/config/)；[Linux 配置规范](https://specs.opencontainers.org/runtime-spec/config-linux/)
+
+排查两个生产副本为何看到的文件不同，可以先检查它们是否使用同样的文件系统内容，再比对启动配置如何挂载可写路径。调度系统何时放置、更新和重新创建容器则有另外的事件记录。沿这几层对照，才能把差别落到正确的入口。
+
 ## 跨域连接
 
 - **[[observability-and-monitoring|可观测性与监控]]**：容器寿命短、名字会变、节点会漂移，靠主机名定位问题的老办法因此失效。必须先有统一的标签与追踪上下文，才能把一次请求从入口、网格、服务到数据库重新拼起来，否则事故现场只剩碎片。推论是：把日志与指标的标签体系留到出事后再补，基本等于没有。

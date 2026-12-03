@@ -62,6 +62,12 @@ XQR−30 的新分析采用 34 条经过长时间曝光的类星体光谱，合�
 
 HERA 的第二阶段首篇结果于 2026 年发表。团队用该阶段的两周数据，在八个频段给出 21 厘米功率上限。功率谱量化选定空间尺度上的起伏强度。以红移 $7.05$、波数 $k=0.70\,h\,\mathrm{Mpc}^{-1}$ 为例，报告的两倍标准差上限约为 $1.78\times10^3$ 平方毫开尔文。这项结果排查了能产生过强起伏的一些模型，尚未绘出每片中性氢所在的位置。也正因这条观测还在发展，再电离的空间形状及各处最初由什么光源电离，依然是开放的问题。【3、6】
 
+### 两条波段同时读出负亮度，怎么转成看不见的像元比例？
+
+在[Davies 等用类星体光谱估计暗区的表 2](https://arxiv.org/html/2510.25829v1#:~:text=Dark%20pixel%20statistics)，选 Lyβ 与 Lyγ 两列的联合统计。红移 5.35–5.55 档有 8 条视线、132 个对齐的像元，其中 1 对的两条波段通量都为负。零通量在独立、正负对称的噪声下，出现两个负数的机会为四分之一。因此这一档估计暗像元比例为 4 × 1 ÷ 132，约 0.030。
+
+把一档提高到 5.95–6.15，再用表里的 7 对和 141 个像元复算，约得 0.199。两点估计还带样本间变动和测量噪声，表另给不确定度。饱和吸收也会让已经部分电离的地方全暗，因此暗区用来给中性体积分数设上限。
+
 ## 跨域连接
 
 - **[[光电效应与量子化光|光的量子化]]**有助于理解恒星辐射的谱为何重要。基态氢吸收的单个光子需要达到约 13.6 电子伏特，才能把电子移出原子。两片天体在可见光中一样亮，也可能发出截然不同数量的氢电离光子。再看能够进一步电离氦的辐射，还需要检查更高能量的部分。
@@ -71,9 +77,9 @@ HERA 的第二阶段首篇结果于 2026 年发表。团队用该阶段的两周
 
 ## 参考文献
 
-1. Planck Collaboration（2020）。[Planck 2018 results. VI. Cosmological parameters](https://www.aanda.org/articles/aa/pdf/2020/09/aa33910-18.pdf)。*Astronomy & Astrophysics*，641，A6。表 2 与第 7.8 节给出光深和过渡函数。
-2. Davies, F. B., et al.（2026）。[Updated dark pixel fraction constraints on reionization’s end from the Lyman-series forests of XQR−30](https://doi.org/10.1093/mnras/staf1862)。*Monthly Notices of the Royal Astronomical Society*，545，staf1862。莱曼森林暗像素和中性氢上限。
-3. HERA Collaboration（2026）。[First Results from HERA Phase II](https://authors.library.caltech.edu/records/r9k2z-s9620)。*The Astrophysical Journal*，998，33。第二阶段首篇 21 厘米功率谱上限分析。
-4. Nakajima, K., et al.（2026）。[An ultra-faint, chemically primitive galaxy forming in the reionization era](https://www.nature.com/articles/s41586-026-10374-1)。*Nature*，653，363–367。LAP1-B 光谱、气体丰度与硬辐射诊断，另见[全文图 3、扩展数据表 1](https://arxiv.org/html/2506.11846v2)。
-5. Visbal, E., Hazlett, R., & Bryan, G. L.（2025）。[LAP1-B is the First Observed System Consistent with Theoretical Predictions for Population III Stars](https://arxiv.org/abs/2508.03842)。*The Astrophysical Journal Letters*，993，L17。第三星族模型及可观测性。
-6. Pritchard, J. R., & Loeb, A.（2012）。[21 cm cosmology in the 21st century](https://arxiv.org/abs/1109.6012)。*Reports on Progress in Physics*，75，086901。信号生成、热史与观测限制。
+1. Planck Collaboration（2020）。[Planck 2018 results. VI. Cosmological parameters](https://www.aanda.org/articles/aa/pdf/2020/09/aa33910-18.pdf)。_Astronomy & Astrophysics_，641，A6。表 2 与第 7.8 节给出光深和过渡函数。
+2. Davies, F. B., et al.（2026）。[Updated dark pixel fraction constraints on reionization’s end from the Lyman-series forests of XQR−30](https://doi.org/10.1093/mnras/staf1862)。_Monthly Notices of the Royal Astronomical Society_，545，staf1862。莱曼森林暗像素和中性氢上限。
+3. HERA Collaboration（2026）。[First Results from HERA Phase II](https://authors.library.caltech.edu/records/r9k2z-s9620)。_The Astrophysical Journal_，998，33。第二阶段首篇 21 厘米功率谱上限分析。
+4. Nakajima, K., et al.（2026）。[An ultra-faint, chemically primitive galaxy forming in the reionization era](https://www.nature.com/articles/s41586-026-10374-1)。_Nature_，653，363–367。LAP1-B 光谱、气体丰度与硬辐射诊断，另见[全文图 3、扩展数据表 1](https://arxiv.org/html/2506.11846v2)。
+5. Visbal, E., Hazlett, R., & Bryan, G. L.（2025）。[LAP1-B is the First Observed System Consistent with Theoretical Predictions for Population III Stars](https://arxiv.org/abs/2508.03842)。_The Astrophysical Journal Letters_，993，L17。第三星族模型及可观测性。
+6. Pritchard, J. R., & Loeb, A.（2012）。[21 cm cosmology in the 21st century](https://arxiv.org/abs/1109.6012)。_Reports on Progress in Physics_，75，086901。信号生成、热史与观测限制。

@@ -54,6 +54,8 @@ related:
 
 霍尼曼作为慈善机构，不受大英博物馆那条处置禁令束缚。2022 年 11 月 28 日的权属移交因此成为英国制度对照：能还的馆与不能还的馆，差别在立法，不在展签上的忏悔程度。六件实物先走，其余暂以借展留在伦敦。再次：权属可以先于物。
 
+霍尼曼博物馆的公告可以逐份查。二〇二二年十一月的交接公告回顾了受托人七月同意移交的决定，记录办理所有权转移的有七十二件，并说明其中六件进入第一批实物归还。八月的公告可查英国慈善委员会八月五日确认支持该决定。两年后的展讯交代，当时留馆的六十六件藏品适用借用协议，这次展览陈列了其中二十四件。读者可以分别记下批准、签署和实物所在地，给二十四件标上「本次展出」，给六十六件标上「留馆借展」。[霍尼曼八月公告，第 2 页](https://www.horniman.ac.uk/wp-content/uploads/2022/08/Horniman_returns_ownership_of_Benin_bronzes-_Release_final_accessible.pdf#page=2) · [十一月交接公告](https://www.horniman.ac.uk/story/six-objects-to-return-to-nigeria-as-horniman-formally-transfers-ownership-of-benin-bronzes/) · [2024 年展讯与借用协议说明](https://www.horniman.ac.uk/story/new-benin-display-at-the-horniman-includes-returned-bronzes-on-loan/)
+
 ## 谁在做、做到了哪一步
 
 数字贝宁（Digital Benin）把全球超过五千件相关物品的下落做成可检索的公共知识。可见性改变了谈判：来源国不必再从零证明某馆“可能有”。目录本身成为基础设施。数字目录不是归还，但它削弱了“我们也不清楚自己有什么”的旧话术。

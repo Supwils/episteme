@@ -47,6 +47,12 @@ related:
 
 一条再入院曲线最清楚地说明的是在规定的人群和观察窗里，有多少合格出院后又发生了合格住院。拿它评价照护，下一步首先发生在数据里：接起出院、随访、回院类别和结局，才有机会看清工程改进从哪里开始发挥作用。
 
+### 做了同一种手术，为什么两份记录可能一份算再入院、一份不算？
+
+CMS 早期医院全因再入院技术报告举了胆囊切除的例子。若后续住院的主要诊断是胆道疾病，并且做了胆囊切除，报告里的算法可将它归为计划住院；若同一程序所在的记录同时体现急性状况，其归类可以不同。读规则时需要把程序代码与住院诊断放在一起。这个历史例子说明，预约记录和索赔分类各有用途。[CMS/CORE 技术报告，原始分类示例](https://www.cms.gov/medicare/quality-initiatives-patient-assessment-instruments/mms/downloads/mmshospital-wideall-conditionreadmissionrate.pdf#page=11)
+
+这份报告开发的是医院全因再入院指标。医院再入院减少项目本身按指定病种或手术建立各自的初始住院队列。分析人员遇到表头只有「30 天再入院率」时，还需要查队列和所用算法版本，才知道这项比较里谁有资格进入分母。[CMS，两个报告项目的适用范围](https://www.cms.gov/medicare/quality/value-based-programs/hospital-readmissions)
+
 ## 跨域连接
 
 - **[[implementation-science-health-policy|实施科学]]**关注制度在不同医院怎样改变行为。若再入院项目改善了居家支持，改变可能先发生在随访记录；若负责登记的人换了分类方法，则会先看到类别比例移动。相同的月底分数可以来自不同流程，找到过程证据有助于解释真实变化。

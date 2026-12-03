@@ -1,0 +1,7 @@
+{
+  "title": "根据 NIST AM-Bench 2018 图 2 标注值重绘。各凸脊的向上变形是切割前后高差，每点为三个测点的平均。",
+  "author": "Episteme · 格致；试验数据来自 NIST AM-Bench",
+  "sourceUrl": "https://www.nist.gov/ambench/chal-amb2018-01-pd",
+  "license": "own",
+  "provenance": "2026-11-30 转录 NIST 图 2 两件试样各 11 个标注值，自绘为顺序编号横轴，保留毫米单位、零线及第 1 道凸脊两项原始标注。原图还给出了毫米位置和试件照片；首个数值也可从页面结果段核对。"
+}

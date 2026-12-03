@@ -40976,6 +40976,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/law/criminal-and-procedure/criminal-proportionality": [
     {
+      url: "/law/criminal-and-procedure/crime-and-punishment",
+      title: "犯罪与刑罚：国家为什么惩罚",
+    },
+    {
       url: "/law/foundations/burden-of-proof-is-a-risk",
       title: "证明责任是一种风险分配",
     },
@@ -101342,16 +101346,70 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "法国人的美食餐如何分道，家里的炖菜又怎样上桌",
     },
   ],
+  "/world-cuisine/guides/bahia-acaraje-and-street-stalls": [
+    {
+      url: "/arts/architecture/urban-public-space",
+      title: "城市公共空间：谁能停留、谁被请出去",
+    },
+  ],
+  "/world-cuisine/guides/cantonese-dim-sum-and-teahouses": [
+    {
+      url: "/engineering/materials/food-and-agricultural-engineering",
+      title: "农业与食品工程：从一粒种子到一顿饭",
+    },
+  ],
+  "/world-cuisine/guides/cornish-pasty-crimping-and-pgi": [
+    {
+      url: "/law/private-law/intellectual-property",
+      title: "知识产权：给无形之物划边界",
+    },
+  ],
+  "/world-cuisine/guides/egyptian-koshari-and-the-counter": [
+    {
+      url: "/economics/economists/adam-smith",
+      title: "亚当·斯密",
+    },
+  ],
+  "/world-cuisine/guides/flatbreads-of-anatolia-and-caucasus": [
+    {
+      url: "/universe-physics/knowledge-base/热力学--热传导对流与辐射",
+      title: "热传导对流与辐射",
+    },
+  ],
   "/world-cuisine/guides/french-table-and-service": [
     {
       url: "/world-cuisine/guides/michelin-guide-and-beyond",
       title: "从米其林星到非遗名录，读懂餐饮信号的四个问题",
     },
   ],
+  "/world-cuisine/guides/hunan-chopped-chili-fish-head-and-steam": [
+    {
+      url: "/universe-physics/knowledge-base/热力学--热传导对流与辐射",
+      title: "热传导对流与辐射",
+    },
+  ],
+  "/world-cuisine/guides/ivorian-attieke-from-lagoons": [
+    {
+      url: "/engineering/materials/food-and-agricultural-engineering",
+      title: "农业与食品工程：从一粒种子到一顿饭",
+    },
+  ],
+  "/world-cuisine/guides/javanese-tempe-and-frying": [
+    {
+      url: "/life-science/species/mycorrhiza",
+      title: "菌根",
+    },
+  ],
   "/world-cuisine/guides/korean-table-and-kimjang": [
     {
       url: "/world-cuisine/guides/fermented-staples",
       title: "同样发酵过，因杰拉能夹菜，米豆蒸糕却能立住",
+    },
+  ],
+  "/world-cuisine/guides/lanzhou-beef-noodles-and-the-counter": [
+    {
+      url: "/political-science/concepts/public-policy",
+      title: "公共政策",
     },
   ],
   "/world-cuisine/guides/mexican-maize-and-nixtamal": [
@@ -101374,10 +101432,38 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "那不勒斯披萨上，为什么边缘会鼓起而中间仍软",
     },
   ],
+  "/world-cuisine/guides/minnan-and-taiwan-oyster-fritters": [
+    {
+      url: "/medicine/concepts/public-health",
+      title: "公共卫生",
+    },
+    {
+      url: "/linguistics/history-typology-society/chinese-dialects",
+      title: "汉语方言与变体",
+    },
+  ],
+  "/world-cuisine/guides/mongolian-aaruul-and-milk-tea": [
+    {
+      url: "/anthropology/material-culture/technology-and-skill",
+      title: "技术与技艺",
+    },
+  ],
   "/world-cuisine/guides/neapolitan-pizza-and-standards": [
     {
       url: "/world-cuisine/guides/michelin-guide-and-beyond",
       title: "从米其林星到非遗名录，读懂餐饮信号的四个问题",
+    },
+  ],
+  "/world-cuisine/guides/nice-socca-and-copper-pans": [
+    {
+      url: "/anthropology/material-culture/chaine-operatoire-is-a-sequence",
+      title: "操作链是工序",
+    },
+  ],
+  "/world-cuisine/guides/osaka-kitsune-udon-and-dashi": [
+    {
+      url: "/engineering/materials/food-and-agricultural-engineering",
+      title: "农业与食品工程：从一粒种子到一顿饭",
     },
   ],
   "/world-cuisine/guides/pacific-coconut-fish": [
@@ -101390,6 +101476,52 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/world-cuisine/guides/fermented-staples",
       title: "同样发酵过，因杰拉能夹菜，米豆蒸糕却能立住",
+    },
+  ],
+  "/world-cuisine/guides/philippine-adobo-and-vinegar": [
+    {
+      url: "/chemistry/concepts/acid-strength-is-not-concentration",
+      title: "酸的强度不是浓度",
+    },
+  ],
+  "/world-cuisine/guides/quebec-poutine-and-cheese-curds": [
+    {
+      url: "/universe-physics/knowledge-base/经典物理--waves-and-acoustics",
+      title: "波动与声学",
+    },
+  ],
+  "/world-cuisine/guides/roman-cacio-e-pepe-and-pasta-water": [
+    {
+      url: "/chemistry/concepts/surface-and-colloid-chemistry",
+      title: "表面与胶体化学",
+    },
+  ],
+  "/world-cuisine/guides/shunde-double-skin-milk-and-steaming": [
+    {
+      url: "/psychology/phenomena/perception-physiology",
+      title: "感觉与知觉的生理基础",
+    },
+  ],
+  "/world-cuisine/guides/sri-lankan-rice-and-coconut": [
+    {
+      url: "/anthropology/material-culture/technology-and-skill",
+      title: "技术与技艺",
+    },
+  ],
+  "/world-cuisine/guides/trinidad-doubles-and-breakfast-stalls": [
+    {
+      url: "/anthropology/urban-and-heritage/urban-anthropology",
+      title: "都市人类学",
+    },
+  ],
+  "/world-cuisine/guides/ukrainian-borscht-at-the-table": [
+    {
+      url: "/chemistry/concepts/solutions-and-solubility",
+      title: "溶液与溶解度",
+    },
+    {
+      url: "/religion/religion-foundations/ritual-and-practice",
+      title: "仪式与实践",
     },
   ],
 };

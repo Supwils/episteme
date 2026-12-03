@@ -118,6 +118,12 @@ Moore 1965年的外推是集成电路复杂度约**每年**翻倍，1975年才�
 - **卡3**：2023年M2 Ultra公开规格为1340亿晶体管、第二代5 nm工艺和双裸片互连；“节点”名称不等于器件中每个尺寸。[6]
 - **卡4**：Moore1965年提出约每年翻倍的外推，1975年改为后续约每两年翻倍；这不是保证未来每代产品都实现的物理定律。[5]
 
+### 从硅的历史拟合表算一遍室温带隙
+
+Varshni 1967 年用经验式 $E_g(T)=E_0-\alpha T^2/(T+\beta)$ 比较多种半导体。查原论文表 I 的 Si 行，$E_0=1.1557\,\mathrm{eV}$，$\alpha=7.021\times10^{-4}\,\mathrm{eV/K}$，$\beta=1108\,\mathrm K$。代入 $T=300\,\mathrm K$，温度项约为 $0.0449\,\mathrm{eV}$，因此这组参数给出约 $1.111\,\mathrm{eV}$。查同一列的 $E_{gi}$，还能确认这是硅的间接带隙。[Varshni，经验式与表 I](https://websrv.physik.uni-halle.de/F-Praktikum/PDF/Varshni_Temperature_dependence_of_the_energy_gap_in_semiconductors_1967.pdf#page=4)
+
+再检查锗的两行。同一种元素在表中分别有间接和直接带隙的拟合，分别使用各自的一整组参数。比较材料时，要先确认带隙的定义，再比较参考温度和数值。刚才得到的硅结果属于这份历史数据的拟合，把它作为今天各种样品、不同测量条件下的固定值，会丢掉这层条件。[同文表 I](https://websrv.physik.uni-halle.de/F-Praktikum/PDF/Varshni_Temperature_dependence_of_the_energy_gap_in_semiconductors_1967.pdf#page=4)
+
 ## 跨域连接
 
 - **[[quantum-hall-effect|量子霍尔效应]]**：场效应管或异质结能把电子运动限制在量子化横向子带中，形成近似二维电子系统；这不要求电子层恰好只有一个原子厚。栅压调节面密度，磁场调节朗道简并度，填充因子便成为可扫描的实验变量。能带工程提供平台，无序、能级分裂与接触条件则共同决定能否看到清晰量子化。

@@ -60,6 +60,12 @@ NeuralGCM 把大尺度大气运动留给动力方程，再用神经网络近似�
 
 研究者还给海表加上从未见过的温度变化。海表均匀提高 1 或 2 开尔文时，模型表现出若干已知的增暖响应。提高 4 开尔文时，一些响应偏离预期，增暖实验也出现随运行时间拉长的漂移。指定海温后观察大气怎样变化，与让一个海气耦合模式从二氧化碳浓度变化出发、自己算出海温和大气变化，是两个不同的实验。第一个实验可以验证部分大气机制，第二个还要核算海洋吸热和云等反馈。[^neuralgcm]
 
+### 全球预报平均得分不错，为什么仍可能漏过一条窄水汽带？
+
+看[Zhang 等大气河基准研究图 8](https://www.nature.com/articles/s43247-025-02823-y#Fig8)。给 2023 年 12 月 5 日 00 UTC 的美国西北岸选同一个验证窗口，先圈 ERA5 再分析中的水汽带，再对比不同模型提前 1、5、10 天得到的面板。GraphCast 的十天图没有给出这次大气河，一些其他面板画出了比较窄而偏南的水汽带。
+
+依次记录「出现」「在哪里」「有多宽」，然后才看全样本评分。ERA5 是综合观测与模型的再分析，水汽输送图也不直接等于地面雨量。把地形附近的窄带找出来，能看到总体评分没有专门回答的个案误差。
+
 ## 跨域连接
 
 - **[[probability|概率]]**让一张有许多条风暴路径的图可以转成可检验的陈述。若一组地区在多次独立预报中都落入两成登陆概率区，长期观测到的登陆频率也应大致与该比例相符。校准须同时考虑高低概率事件、样本数量与统计范围。单一大风暴的图展示了一次分布收缩，连续多年的结果才提供校准证据。
@@ -70,11 +76,19 @@ NeuralGCM 把大尺度大气运动留给动力方程，再用神经网络近似�
 ## 参考文献
 
 [^aifs]: ECMWF，[AIFS Single 业务上线公告](https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational)，2025 年 2 月 25 日。
+
 [^ens]: ECMWF，[AIFS ENS 上线与训练说明](https://www.ecmwf.int/en/newsletter/185/earth-system-science/aifs-ens-becomes-operational)，2025。
+
 [^upgrade]: ECMWF，[IFS Cycle 50r1 与 AIFS v2 升级](https://www.ecmwf.int/en/about/media-centre/news/2026/ifs-cycle-50r1-aifsv2-live)，2026 年 5 月 12 日。
-[^graphcast]: Lam, R. et al., [“Learning skillful medium-range global weather forecasting”](https://doi.org/10.1126/science.adi2336), *Science* 382, 1416–1421 (2023)，图 2 与评估方法。
-[^gencast]: Price, I. et al., [“Probabilistic weather forecasting with machine learning”](https://pmc.ncbi.nlm.nih.gov/articles/PMC11666454/), *Nature* 637, 84–90 (2025)，图 2、3 与补充资料。
-[^bench]: Rasp, S. et al., [“WeatherBench 2: A Benchmark for the Next Generation of Data-Driven Global Weather Models”](https://doi.org/10.1029/2023MS004019), *Journal of Advances in Modeling Earth Systems* 16 (2024)，空间谱、极值与不同模型的预报案例。
-[^scale]: ECMWF，[“Scale-dependent verification of precipitation and cloudiness at ECMWF”](https://www.ecmwf.int/sites/default/files/elibrary/012023/81337-scale-dependent-verification-of-precipitation-and-cloudiness-at-ecmwf.pdf)，*Newsletter* 174，逐格与邻域对照。
+
+[^graphcast]: Lam, R. et al., [“Learning skillful medium-range global weather forecasting”](https://doi.org/10.1126/science.adi2336), _Science_ 382, 1416–1421 (2023)，图 2 与评估方法。
+
+[^gencast]: Price, I. et al., [“Probabilistic weather forecasting with machine learning”](https://pmc.ncbi.nlm.nih.gov/articles/PMC11666454/), _Nature_ 637, 84–90 (2025)，图 2、3 与补充资料。
+
+[^bench]: Rasp, S. et al., [“WeatherBench 2: A Benchmark for the Next Generation of Data-Driven Global Weather Models”](https://doi.org/10.1029/2023MS004019), _Journal of Advances in Modeling Earth Systems_ 16 (2024)，空间谱、极值与不同模型的预报案例。
+
+[^scale]: ECMWF，[“Scale-dependent verification of precipitation and cloudiness at ECMWF”](https://www.ecmwf.int/sites/default/files/elibrary/012023/81337-scale-dependent-verification-of-precipitation-and-cloudiness-at-ecmwf.pdf)，_Newsletter_ 174，逐格与邻域对照。
+
 [^subseason]: ECMWF，[IFS Sub-seasonal Forecast](https://www.ecmwf.int/en/forecasts/datasets/set-vi)，次季节产品、变量和时效。
-[^neuralgcm]: Kochkov, D. et al., [“Neural general circulation models for weather and climate”](https://pmc.ncbi.nlm.nih.gov/articles/PMC11357988/), *Nature* 632, 1060–1066 (2024)，图 4、方法、补充图 37–38。
+
+[^neuralgcm]: Kochkov, D. et al., [“Neural general circulation models for weather and climate”](https://pmc.ncbi.nlm.nih.gov/articles/PMC11357988/), _Nature_ 632, 1060–1066 (2024)，图 4、方法、补充图 37–38。

@@ -25,6 +25,10 @@ related: [heritage-science-imaging, museum-restitution-digital-repatriation]
 
 知识图谱和参数化建模正在改变工作流。构件不只是一堆多边形，而是携带“来源—推断—反对意见—版本”的节点。相互冲突的复原方案可以并存，观众可切换屋顶坡度或年代状态，观察哪些结论随假设改变。这样的模型牺牲一点沉浸感，却获得可复核性。
 
+### 面包炉的炉底和炉顶，有一样扎实的依据吗？
+
+在西班牙托雷帕雷多内斯的「面包师之家」，实物保留下来的是炉底。卡塞雷斯－克里亚多等人把拱顶记为 RU-15、炉口记为 RU-16，借别处面包炉的形制补出，均判为证据等级 2。遗址原存的墙体残段另列 RU-19，等级为 10。看论文表 3 时，从构件号回到遗址，再去看图 5 中按证据着色的模型图解。这样读能知道哪些几何来自留存构件，哪些来自实例类比。等级标的是这套复原方法分配给各构件的证据类型。将来即使找到一处新的炉口残迹，需更新的也首先是对应构件及其依据。[科尔多瓦大学存档原论文，表 3 与炉体说明](https://helvia.uco.es/xmlui/bitstream/handle/10396/27177/graphic_representation.pdf?isAllowed=y&sequence=1#page=9) · [墙体残段](https://helvia.uco.es/xmlui/bitstream/handle/10396/27177/graphic_representation.pdf?isAllowed=y&sequence=1#page=10) · [证据等级图 5](https://helvia.uco.es/xmlui/bitstream/handle/10396/27177/graphic_representation.pdf?isAllowed=y&sequence=1#page=7)
+
 ## 不确定性该长什么样
 
 简单地把不确定部分做成透明或灰色会产生新误导：透明容易被理解为“这里不存在”，灰色又可能显得次要。更好的设计应按任务选择编码。例如研究界面可显示置信区间、证据类型与备选模型；公众叙事可在关键分歧处主动停顿，解释为什么有两个版本；教育应用可让学习者修改假设并观察后果。目标不是把所有疑问铺满屏幕，而是在会改变历史理解的位置保留分歧。

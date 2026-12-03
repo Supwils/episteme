@@ -93,7 +93,11 @@ const q = {}; q.y = 2; q.x = 1;   // 走 A→D→E，最终 map = E
 
 - **形状爆炸**。把对象当哈希表用（键是用户 ID、单词、URL），每加一个键就生成一个新 map，转移树膨胀成一条长链，占内存且毫无复用。这类场景应该用 `Map`，它内部就是真哈希表，不参与隐藏类体系。
 - **字典模式**（dictionary mode）。`delete obj.x` 无法在转移树上表达（转移边只描述"加"），V8 的处理是把对象整体降级成字典模式：属性搬回一张真正的哈希表，对象从此没有稳定的 map 可供比较。属性数量过多、形状变化过频时 V8 也会主动降级。这个降级基本是单向的。
-- **数组另有一套**。数组的下标元素不走 map 的属性槽，而是存在独立的 elements 存储里，用 **elements kind** 标记。V8 区分 21 种 elements kind，它们构成一个只能向下走的格（lattice）：`[1,2,3]` 是 `PACKED_SMI_ELEMENTS`（紧凑小整数，最快）；push 一个 `1.5` 变成 `PACKED_DOUBLE_ELEMENTS`；push 一个字符串变成 `PACKED_ELEMENTS`（装的是任意堆对象指针）；一旦出现空洞（`a[100] = 1` 或 `new Array(3)`）就变成对应的 `HOLEY_*` 版本，此后每次读取都要额外检查这一格是不是洞、要不要去原型链上找。**这些转移都不可逆**：把浮点数删掉，数组也回不到小整数状态；把洞填满，它依然是 holey。
+- **数组另有一套**。数组的下标元素不走 map 的属性槽，而是存在独立的 elements 存储里，用 **elements kind** 标记。V8 区分 21 种 elements kind，它们构成一个只能向下走的格（lattice）：`[1,2,3]` 是 `PACKED_SMI_ELEMENTS`（紧凑小整数，最快）；push 一个 `1.5` 变成 `PACKED_DOUBLE_ELEMENTS`；push 一个字符串变成 `PACKED_ELEMENTS`（装的是任意堆对象指针）；一旦出现空洞（`a[100] = 1` 或 `new Array(3)`）就变成对应的 `HOLEY_*` 版本，此后每次读取都要额外检查这一格是不是洞、要不要去原型链上找。一般的逐项写入不会倒转这些转换；`Array.prototype.fill()` 有专门的例外。
+
+### 单独补洞与用 `fill()` 一次写全，有相同的表示结果吗？
+
+把 `new Array(3)` 放到 V8 元素类别格上，它一开始带洞。在项目文档给出的通常规则下，逐个赋值把三个下标补齐，运行时也不会因此一般性地逆转 HOLEY 状态。但 V8 团队在 2025 年 2 月为原图补了一条例外，合适的 `Array.prototype.fill()` 路径可以转回紧凑表示。用逐项赋值和全段 `fill()` 这两个写入方式核对格子上的箭头，就知道该格描述的是引擎内部如何跟踪数组，JavaScript 层即使读出相同的三个值，也不保证二者用了同一种内部表示。[V8 项目《Elements kinds》，2025 年更新](https://v8.dev/blog/elements-kinds#the-elements-kind-lattice)
 
 ## 内联缓存：在每个访问点记一本小账
 

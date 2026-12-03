@@ -65,11 +65,11 @@ related:
 
 坚守塞尔路线的哲学家认为，大语言模型与规则手册在本质上是同构的——尽管神经网络用的不是显式规则，而是亿万个权重参数，但操纵符号的本质没有改变。模型做的是**下一个词元的预测**：给定前文，计算下一个 token 的概率分布。这个过程在数学上是清晰的，但与"理解这句话在说什么"之间，有一道原则性的鸿沟。
 
-Emily Bender、Timnit Gebru 等人 2021 年在 ACL 发表的论文将大语言模型称为"随机鹦鹉"（stochastic parrots）：它们在统计意义上极其流利地重组了训练数据里的模式，但没有接触模式背后的实际世界——它们从未看过一棵树，却能写出关于树的诗歌。
+Emily Bender、Timnit Gebru 等人 2021 年在 ACM FAccT 发表的论文将大语言模型称为"随机鹦鹉"（stochastic parrots）：它们在统计意义上极其流利地重组了训练数据里的模式，但没有接触模式背后的实际世界——它们从未看过一棵树，却能写出关于树的诗歌。
 
 ### 立场二：理解是程度性的，LLM 具有某种形式的理解
 
-纽约大学哲学家大卫·查尔默斯（David Chalmers）在 2023 年提出了一个更细腻的框架。他区分了"理解"的不同维度：**功能理解**（在对话中正确使用概念）、**因果-历史理解**（追溯到世界中的指称）、**现象理解**（伴随理解的主观感受）。他的论断是：大语言模型在功能理解上表现出色，在因果-历史理解上存在争议，在现象理解上——按照塞尔和他自己"困难问题"的框架——仍然是开放问题。
+可以将争论拆成三个问题。在对话中能否使用概念？用词怎样接上世界中的对象？处理这些信息时有没有主观体验？查尔默斯 2023 年的文章具体讨论的是第三项，并列出几类意识理论对模型结构可能提出的额外要求。[查尔默斯〈Could a Large Language Model Be Conscious?〉](https://www.bostonreview.net/articles/could-a-large-language-model-be-conscious/)
 
 普林斯顿计算机科学家 Sanjeev Arora 等人则从经验角度论证：大语言模型的训练过程迫使它内化了大量关于世界的结构性知识——词向量之间的关系不只是统计相关，还编码了概念之间的关联。这是否构成"理解"，取决于你如何定义理解。
 
@@ -88,6 +88,8 @@ Emily Bender、Timnit Gebru 等人 2021 年在 ACL 发表的论文将大语言�
 **机器人反驳的升级版**：有人论证，如果给 LLM 配上身体、传感器和与世界的真实互动，它就能获得"接地"（grounding）——语言符号将与真实世界的感知经验挂钩。这类研究在 2020 年代以"具身 AI"（embodied AI）的名义蓬勃发展。塞尔的反驳是：增加感知通道仍然只是增加更多的符号操纵。
 
 **突现反驳**：大语言模型在规模增大到某个阈值后，展现出训练数据中没有显式教过的能力——比如某种形式的逻辑推理、类比迁移。支持者认为这是理解的"突现"。怀疑者认为这仍然是更复杂的模式匹配。
+
+哈纳德用汉语词典里的斑马展示了词义从哪里起步。看原论文图 1，问读者已能用经验认出马和条纹时，「马加条纹」能给他什么线索。如果读者从未掌握这两个词，继续查释义只会得到更多需要解释的词。第 3.3 节把后一种处境和从既有分类组合出新类别分开。可以据此改一道模型试题：先看它会不会从文字给出释义，再看可靠的指认能否在陌生图像和反馈中保持。这两个设计会检验不同的能力，图文表现本身并不能诊断主观体验。[哈纳德〈符号接地问题〉原论文第 3.3 节，印刷第 343 页及图 1](https://cs.brown.edu/courses/csci2951-k/papers/harnad90.pdf#page=9)
 
 ## 谁在推进这个问题？
 
@@ -129,7 +131,7 @@ Emily Bender、Timnit Gebru 等人 2021 年在 ACL 发表的论文将大语言�
 
 - Searle, J. "Minds, Brains, and Programs." _Behavioral and Brain Sciences_ 3(3), 417–424 (1980). 中文屋论证的原始文本。
 - Bender, E., Gebru, T., McMillan-Major, A. & Shmitchell, S. "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?" _FAccT 2021_. ACM. "随机鹦鹉"框架。
-- Chalmers, D. "Could a Large Language Model be Conscious?" 未出版手稿，2023 年在多个场合演讲。
+- Chalmers, D. “Could a Large Language Model Be Conscious?” _Boston Review_, 2023. [作者文章](https://www.bostonreview.net/articles/could-a-large-language-model-be-conscious/)。
 - Titus, C. "LLMs, Turing Tests and Chinese Rooms: The Prospects for Meaning in Large Language Models." _Inquiry_ (2024). DOI: 10.1080/0020174X.2024.2446241.
 - Arora, S. & Goyal, A. "A Theory for Emergence of Complex Skills in Language Models." arXiv:2307.15936 (2023).
 - Wittgenstein, L. _Philosophische Untersuchungen_ [《哲学研究》]. 1953.（"意义即使用"的经典来源）

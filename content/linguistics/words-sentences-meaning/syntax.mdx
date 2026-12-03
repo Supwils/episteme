@@ -3,7 +3,7 @@ title: 句法学：结构与依存
 title_en: "Syntax: Structure and Dependency"
 summary: "用望远镜歧义与两种结构表示理解层级，比较成分测试、论元、长距离关系和可接受度证据，说明语法角色、规范、类型学与计算标注怎样分别参与句法分析。"
 status: published
-updated: 2026-11-04
+updated: 2026-11-30
 category: 核心结构
 order: 3
 field: 句法学
@@ -49,6 +49,10 @@ related:
 Universal Dependencies 的基本表示采用特定依存树，并为跨语言标注作出规则选择；增强表示还可以加入其他关系而不再是一棵简单树。不能把一个标注标准的全部约定当成所有依存理论的共同本体，也不能说任何句子的根必定都是一个动词。
 
 买东西的人有时只出现一次。在 UD 的 *Mary wants to buy a book* 示例里，基本树给 *wants* 加到 *Mary* 的主语边，并用 `xcomp` 把 *buy* 连作补语。查询 *buy* 的主语时，增强图会补上 `nsubj:xsubj(buy, Mary)`，让同一个词可回应两个查询。若改成 *Mary made me buy the house*，增强关系就连接 *buy* 和 *me*。从属补语的主语不能一律从主句主语复制。[UD 增强依存规范](https://universaldependencies.org/u/overview/enhanced-syntax.html#controlledraised-subjects)
+
+### 同一个介词短语，依存线该连到动词还是名词？
+
+通用依存关系的示例把 *the house on the hill* 的 *hill* 连到 *house*，将介词 *on* 标作 *hill* 的格标记。这条介词短语修饰名词的基础依存关系是 nmod。同样的介词短语若用在自拟句 *They ran on the hill* 里交代跑步发生在哪里，可把 *hill* 连到动词 *ran*，标为 obl。读者可把两种接法画在并排两行，再用「哪一栋房子」或「在哪里跑」分别提问。短语内部的词没有改变，所依存的对象却变了。若原句两种接法都说得通，仍要靠前后文检验哪条线符合这次表达。[UD 关系定义 nmod](https://universaldependencies.org/u/dep/nmod.html) · [obl](https://universaldependencies.org/u/dep/obl.html) · [原规范的增强标注示例](https://universaldependencies.org/u/overview/enhanced-syntax.html)
 
 ## 怎样用成分测试提供证据
 

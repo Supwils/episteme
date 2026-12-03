@@ -171,7 +171,7 @@ Envoy  → 控制面   DiscoveryRequest{ version_info: "7", response_nonce: "n-4
                                    error_detail: { message: "..." } }            # NACK：版本停在 7
 ```
 
-ACK 与 NACK 的唯一区别，是 `version_info` 有没有向前走、以及带不带 `error_detail`。**NACK 的时候 Envoy 会保留旧配置继续服务**——拒绝一份坏配置显然比加载它更好，但它也制造了服务网格里最常见的困惑：控制面显示"已下发"，数据面的行为却纹丝不动。所以排查网格问题的第一动作永远是去看代理**实际持有**的配置（`istioctl proxy-config` 或 admin 端点的 `/config_dump`），而不是看控制面的意图。
+请求带有 `error_detail` 表明 NACK，即至少一项资源未通过验证，其他资源仍可能被接受。资源的订阅范围也可能变化，所以只看 `version_info` 有没有变化不足以区分 ACK 和 NACK。所以排查网格问题的第一动作永远是去看代理**实际持有**的配置（`istioctl proxy-config` 或 admin 端点的 `/config_dump`），而不是看控制面的意图。
 
 第三个是**全量与增量之争**。原始的 xDS 是"世界状态"（State of the World）语义：任何一个端点变化，控制面都要把该类型的**全部资源**重发一遍。一个 5000 端点的集群里挂掉一个 Pod，推送的是完整的 5000 条列表。规模上去以后，控制面的 CPU 和出网带宽都被这件事吃掉。
 
@@ -180,6 +180,12 @@ ACK 与 NACK 的唯一区别，是 `version_info` 有没有向前走、以及带
 顺带一提：xDS 早期的 v2 API 在 2020 年被弃用、2021 年从 Envoy 中移除，现在通行的是 v3。这套协议也早已不只属于 Envoy——它被当作一个通用的数据面 API 来标准化，gRPC 自身就实现了 xDS 客户端，可以完全不要代理直接从控制面拿服务发现与负载均衡策略。
 
 **最后是配置规模这个隐藏炸弹。** 默认情况下，控制面不知道服务 A 会调用谁，于是给**每一个** sidecar 推送**整个网格所有服务**的监听器、集群和路由。1000 个服务 × 每个服务若干 Pod，推送量与每个代理的内存占用都朝着平方级走。Istio 为此提供了 `Sidecar` 资源和 `exportTo` 字段来手工收窄可见范围——这是一个必须由人来提供信息的补丁，因为调用关系这件事，系统本身并不知道。
+
+### 收到 ACK，就能宣布新集群已接流量吗？
+
+xDS 规范把一条 ACK 能证明的事写得很窄。代理逐项验证通过，有意应用这些配置。以一个新集群为例，集群定义可以先通过校验；还在等待端点列表时，它仍处于预热阶段。上线记录因此可以有三个时间点，集群定义被接受、端点资料到达、请求开始实际到达新集群。[Envoy xDS 协议，「ACK and NACK semantics summary」](https://www.envoyproxy.io/docs/envoy/latest/api-docs/xds_protocol#ack-and-nack-semantics-summary) [同一规范，「Resource warming」](https://www.envoyproxy.io/docs/envoy/latest/api-docs/xds_protocol#resource-warming)
+
+要区分三者，可以把控制面收到的 ACK、代理所见的集群状态和代理实际成功处理的请求分开对照。收到 ACK 但下游请求没有切过来时，先看卡住的是哪一步，这比把所有等待都算作配置传播延迟更有意义。
 
 ## 五、mTLS 与身份：这一块最难在库里做对
 

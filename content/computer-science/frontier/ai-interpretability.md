@@ -103,6 +103,10 @@ h \approx W_d z + b,\qquad z=\operatorname{SparseEncode}(h)
 
 稳定也不等于忠实。一个方法可以稳定地提取与数据相关但不参与模型计算的方向。
 
+### 图上两个特征相邻，能推断它们会一起工作吗？
+
+看 Anthropic 2024 年报告配图里「内心冲突」周围的方向。与它接近的包括权衡取舍、关系冲突和两难处境。团队这里按分解后特征方向在激活空间的相似性找邻居。顺着图读，可以提出一个可检验的问题：把「取舍」和「两难」分别写进留出文本，二者的激活会怎样分开？要说前一个方向真的推动后一个方向，还要控制输入并干预前者，观察后者或输出是否按预想改变。邻居图提供了候选关系，图中距离没有方向箭头。[Anthropic 研究团队「Inner Conflict」特征邻域图](https://www.anthropic.com/research/mapping-mind-language-model#:~:text=A%20map%20of%20the%20features%20near%20an%20%22Inner%20Conflict%22%20feature)
+
 ## 从特征走向电路
 
 **电路**是假定共同实现某个行为的一组组件和连接。归纳头是经典案例：某些注意力头能利用前文重复模式帮助预测后续 token。

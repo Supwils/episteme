@@ -84,11 +84,17 @@ updated: 2026-09-09
 
 **无穷区间**：$\int_a^{\infty} f(x) \, dx = \lim_{b \to \infty} \int_a^b f(x) \, dx$，若极限存在则称反常积分收敛。
 
-**无界函数**：若 $f$ 在 $c \in (a,b]$ 附近无界，$\int_a^b f(x) \, dx = \lim_{\varepsilon \to 0^+} \int_a^{c-\varepsilon} f(x) \, dx$。
+**无界函数**：若唯一奇点在右端点 $b$，$\int_a^b f(x)\,dx$ 由 $\lim_{\varepsilon\to0^+}\int_a^{b-\varepsilon}f(x)\,dx$ 定义。若奇点 $c$ 在区间内部，要各自计算 $\int_a^c f(x)\,dx$ 与 $\int_c^b f(x)\,dx$ 的单侧反常积分，两侧都收敛才可相加。
 
 **绝对收敛与条件收敛**：$\int_0^{\infty} \frac{\sin x}{x} dx = \frac{\pi}{2}$ 条件收敛（振荡抵消），但 $\int_0^{\infty} \left|\frac{\sin x}{x}\right| dx$ 发散。
 
 **伽马函数**：$\Gamma(s) = \int_0^{\infty} x^{s-1} e^{-x} dx$，满足 $\Gamma(n+1) = n!$——将阶乘推广到实数和复数。
+
+### 曲线两边一样大，为什么一正一负仍可能加不起来？
+
+在页内函数绘图器选「1/x — 反比例」，点开「∫f(x) 积分」。横轴两侧填色一正一负，但绘图器只把采样点与横轴围起来，不能判断零点附近的积分是否收敛。先在纸上挖去 $(-\varepsilon,\varepsilon)$，再分别用 $\log|x|$ 算 $[-1,-\varepsilon]$ 与 $[\varepsilon,1]$。两段的值是 $\log\varepsilon$ 和 $-\log\varepsilon$，每次相加都为零。
+
+把右侧的截点改成 $2\varepsilon$，保留左侧的 $-\varepsilon$，和就变成 $-\log 2$。普通反常积分要求两侧各自收敛，这里两侧都没有有限极限。[NIST《数字数学函数库》式 1.4.24](https://dlmf.nist.gov/1.4.E24)规定两边截掉相同的宽度，这样定义的柯西主值才是零。
 
 ## 多重积分与向量积分
 

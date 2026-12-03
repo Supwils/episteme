@@ -51,6 +51,12 @@ updated: 2026-11-18
 
 带测量误差的调节问题也能见到这一区别。假定某个旋钮的设置为 $u$，实际偏离目标的量是连续的 $g(u)$。某套量具若能保证误差不超过 0.02，读数 −0.10 和 +0.08 就足以确认两端异号。读数 +0.01 的符号却还没有确定，它对应的真值有可能低至 −0.01。此时实数定理仍保证原来的区间内至少有一个目标点，但单凭中点的读数，无法知道该留下哪一半。提高比较的精度和增加二分次数，分别解决两个不同的问题。
 
+### 两端异号，直线插值为何可能几乎没缩短区间？
+
+布伦特 1971 年论文第 3 节用 $f(x)=x\exp(-1/x^2)$ 展示插值接近零点时可能很慢，在 $0$ 处按连续性令 $f(0)=0$。试选区间 $[-1/2,1]$。两端函数值约为 $-0.00916$ 和 $0.36788$，连接两点的直线与横轴交在 $x\approx-0.4636$。由于真实的 $f$ 在这个位置仍为负，若接受这步，区间的左端只向内挪了约 $0.0364$。[布伦特原论文，第 3 节算例及第 4 节算法](https://maths-people.anu.edu.au/brent/pd/rpb005.pdf)
+
+再试二分。中点是 $1/4$，函数值虽很小却严格为正，保留区间 $[-1/2,1/4]$ 的宽度已减到一半。这个算例只比较各走一步的效果。布伦特的方法用具体规则约束何时接受新的插值点，并允许退回二分。介值定理提供的是异号区间内必有零点这份保证，每一步能把区间缩短多少还需要额外设计。
+
 ## 哪些问题还需要额外条件
 
 两端异号在连续时足以保证有根，但有根也可以不变号。例如 $g(x)=x^2$ 在 $0$ 处等于零，左右两边都为正。相反，不连续的阶跃函数可以在 $x<0$ 时恒为 $-1$、在 $x\ge0$ 时恒为 $1$，直接越过零。连续性、异号条件和根的实际存在是三个不同的判断。
@@ -70,5 +76,5 @@ updated: 2026-11-18
 ## 参考文献
 
 1. Bolzano, B. (1817). *Rein analytischer Beweis des Lehrsatzes…*；Russ, S. B. (1980). A translation of Bolzano's paper on the intermediate value theorem. *Historia Mathematica*, 7(2), 156–185。开篇、定义与末段定理。[德文正文 §§1–18](https://www.dml.cz/handle/10338.dmlcz/400019)；[英译与书目](https://www.sciencedirect.com/science/article/pii/0315086080900361)。
-2. Brent, R. P. (1971). An Algorithm with Guaranteed Convergence for Finding a Zero of a Function. *The Computer Journal*, 14(4), 422–425。摘要和算法说明。[作者存档](https://maths-people.anu.edu.au/~brent/pd/rpb005a.pdf)。
+2. Brent, R. P. (1971). An Algorithm with Guaranteed Convergence for Finding a Zero of a Function. *The Computer Journal*, 14(4), 422–425。摘要和算法说明。[作者全文存档](https://maths-people.anu.edu.au/brent/pd/rpb005.pdf)。
 3. Darboux, G. (1875). Mémoire sur les fonctions discontinues. *Annales scientifiques de l'École normale supérieure*, 2e série, 4, 57–112，尤第 109–110 页。[期刊档案](https://archive.numdam.org/item/ASENS_1875_2_4__57_0/)。

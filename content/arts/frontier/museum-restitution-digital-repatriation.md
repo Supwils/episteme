@@ -25,6 +25,10 @@ related: [generative-art-authorship-provenance, digital-reconstruction-evidence]
 
 实体与数字也不是替代关系。某些对象的材料、祖先联系和仪式位置不可复制；另一些脆弱录音或照片的数字版本确实能支持语言复振与教育。是否有意义，应由相关社区按对象类别、知识规则和现实需求判断。对某些敏感材料，“归还”甚至意味着从公共网站撤下，而不是让更多人访问。
 
+### 归还以后，展品为什么还能留在原来的博物馆？
+
+史密森尼学会 2022 年 6 月的理事会文书批准将 29 件贝宁王宫物品注销馆藏，转移所有权。公告记录了 10 月 11 日向尼日利亚国家博物馆与古迹委员会完成所有权转移。再查后续展览的说明，贝宁王国批准将其中 9 件长期借给原馆，另外 20 件回到尼日利亚。并读决定、移交文书和展览记录，可以为一件作品分别注明所有权转移的日期、实物去向和展陈条件。只看展柜里的位置，无法分辨是原来的机构继续持有，还是新持有者依协议借出。数字著录也需要保留这样的字段，读者才知道下一次使用要查看哪份安排。[史密森尼理事会 6 月 13 日纪要](https://www.si.edu/sites/default/files/unit/regents/approved_board_minutes_june_2022.pdf) · [所有权移交公告](https://www.si.edu/newsdesk/releases/smithsonian-returns-29-benin-bronzes-national-commission-museums-and-monuments) · [馆方展览记录](https://africa.si.edu/exhibitions/benin-bronzes-ambassadors-oba)
+
 ## 来源研究正在改变角色
 
 传统来源研究多为机构确认合法所有权，新的协作模式则把档案视为可被质询的权力记录。军事实录、传教士笔记、交易账册和旧目录中的“赠予”可能发生在强迫、不对等或根本不承认集体权利的背景下。研究团队需要公开证据缺口，也要把口述史和社区记忆视为知识来源，而不是只承认殖民机构留下的纸张。

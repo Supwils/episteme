@@ -43,6 +43,12 @@ related: [coulomb-law-electrostatics, dielectrics-and-polarization, computing-ha
 
 关机后还能读到的那行数字，折射出两个分开的动作。电极早先付出了让颜料移位的功，光线此刻仍从外面照来。数字留在哪里由材料状态决定，看见它需要读者有光。把这两个动作摆在同一块透明截面上，就能解释为什么电池已经拿走，纸面仍可以有字。
 
+### 原型墨水翻得越快，黑白还能分得清吗
+
+康米斯基等人 1998 年的图 3a 纵轴是反射光功率最大值和最小值之差，横轴是电场交替切换的频率。沿同一组圆点从左往右看，施加的场强保持不变，频率越高，反射光明暗之间的差越小。再看图 3b，在相同场强处比较 1 赫兹和 75 赫兹的测量，也能读到高速切换时的差值更小。每次反转给颜料移动的时间变短，于是还未达到原来那样的明暗差，就要往回走。[康米斯基等人原论文，第 255 页图 3](https://facultystaff.richmond.edu/~sabrash/seminar/Outside%20Speaker%20Papers%20and%20Abstracts/Zehner%20-%20eink%20nature%20paper.pdf#page=3)
+
+这组数据来自白颜料悬在染色液体中的一种印刷墨层，纵轴也是仪器的相对单位。图能回答这片墨层在持续切换时还能拉开多大的明暗差。若要比较两种面板停电后能留图多久，应在关掉驱动后再追踪反射光随时间的变化，图 3 的读数给不了这段保持时间。[原论文，图 3 与相邻的双稳态说明](https://facultystaff.richmond.edu/~sabrash/seminar/Outside%20Speaker%20Papers%20and%20Abstracts/Zehner%20-%20eink%20nature%20paper.pdf#page=3)
+
 ## 跨域连接
 
 - **[[surface-and-colloid-chemistry|表面与胶体化学]]**关注粒子怎样稳定地散在液体里，以及为何靠近壁面时可能停留。把许多颜料做成一套可切换的显示材料，需要控制粒子之间的团聚、分散和与包覆层的作用。电场能移动粒子只是起点，是否每次都能留下均匀图案还取决于界面。

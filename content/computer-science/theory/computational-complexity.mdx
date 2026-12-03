@@ -138,6 +138,12 @@ NP 难要求所有 NP 问题都能归约到该问题。对语言，若它还属�
 
 确定性时间层次定理要求两档可构造时间界有足够大的间隔。可用它构造一个在指数时间中可判、却超出所有多项式时间界的语言，故 P 真包含于 EXPTIME。这个跨越整个区间的分离并未指出 $\mathrm{P}\subseteq\mathrm{NP}\subseteq\mathrm{PSPACE}\subseteq\mathrm{EXPTIME}$ 中具体哪一处必为严格包含。见 [[hartmanis-stearns-1965|Hartmanis–Stearns 1965]]。
 
+### 怎样从 1965 年的时间层级原文读出「快一点」的量级？
+
+Hartmanis 与 Stearns 用 $S_T$ 记能在指定时间表内依次输出的二进制序列。第 291 页推论 2.3 说，两个时间表之比若趋于有限正数，所得序列类相同。用 $n^2$ 和 $3n^2$ 代入，看到的就是一个常数差。这是多带机器计算模型中的结论，时间表示生成前 $n$ 位的预算。[Hartmanis–Stearns 1965 年原文第 291 页，推论 2.3](https://www3.risc.jku.at/people/schreine/courses/compcomp/HartmanisStearns1965.pdf#page=8)
+
+到第 298 页定理 9，比的是 $T(n)^2/U(n)$ 的下极限。用 $T(n)=n^2$ 时，较大预算 $U(n)=n^3$ 虽已超过 $T(n)$，却没有通过这个比值测试。换成 $U(n)=n^5$，比值才趋于零。定理另外要求两个时间表单调且能实时计数。这是原证明确保模拟来得及完成的代价；读它时应先查看定理给的时间差和机器模型。[同文第 298 页，定理 9](https://www3.risc.jku.at/people/schreine/courses/compcomp/HartmanisStearns1965.pdf#page=15)
+
 ## 代价与争议
 
 **P = NP 的后果**：NP 的判定问题会有最坏情况多项式算法。若还知道证书长度有多项式上界，可以逐位询问某个前缀能否扩展为证书，把判定算法变成搜索算法。这个结论适用于这类有界证书的任务；单凭“NP 难”这一标签，无法给任意问题推出算法。多项式时间的次数与常数也决定算法是否实用。与安全性的关系见 [[cryptography-foundations]]。

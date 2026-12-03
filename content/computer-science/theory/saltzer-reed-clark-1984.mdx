@@ -229,6 +229,12 @@ ZFS页的结论方向相反：内存一侧不在那份校验的保护里。
 年份顺序不等于引用方向已被仓库逐句核对。
 本页只保持两篇分开。
 
+### 网络已经核验每个数据包，为什么目标磁盘仍需要验证整份文件？
+
+Saltzer、Reed 与 Clark 在《End-to-End Arguments》用文件传输说明，环节内部的校验能及早发现某些损坏。但要知道写到目标磁盘后仍等于原文件，需要在端点把读到的最终数据和已知原件或其可信校验值对照。这项确认跨过网络协议以外的读取、写盘与主机状态。[Saltzer、Reed 与 Clark，1984，《End-to-End Arguments in System Design》，Careful File Transfer](https://pages.cs.wisc.edu/~pb/740/end-to-end.pdf#page=3)
+
+把两端与每一段传输分别画出来，可以标记每项检验实际看到了哪份副本。分段检查降低重试的代价，端点检查针对最后要交付的结果。两项可以同时存在，而且需要各自的成功条件。
+
 ## 跨域连接
 
 - **[[telecommunications-networks|电信网络]]**：工程页把端到端原则放在分组交换之后，当作第二次抽象。

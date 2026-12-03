@@ -47,10 +47,10 @@ DESI 于 2024 年公布第一年观测得到的距离结果，2025 年 3 月公�
 
 论文用 $w=p/\varepsilon$ 表示暗能量压力与能量密度之比。宇宙学常数对应 $w=-1$。用两个参数表示随时间变化时，分析设定 $w(a)=w_0+w_a(1-a)$，其中 $a=1$ 表示今天，$w_0$ 是今天的取值，$w_a$ 控制这个关系随尺度因子如何改动。给定这些量和其他宇宙学参数，模型能计算过去的膨胀率和光走过的距离，再与数据比较。【1】
 
-| 2025 年正式论文使用的数据 | 两参数模型相对常数模型的拟合偏好 |
-| --- | --- |
-| DESI 振荡距离及论文的微波背景组合 | $3.1\sigma$ |
-| 再加入 Pantheon+ 超新星 | $2.8\sigma$ |
+| 2025 年正式论文使用的数据               | 两参数模型相对常数模型的拟合偏好  |
+| --------------------------------------- | --------------------------------- |
+| DESI 振荡距离及论文的微波背景组合       | $3.1\sigma$                       |
+| 再加入 Pantheon+ 超新星                 | $2.8\sigma$                       |
 | 再加入 Union3 超新星或 DES-SN5YR 超新星 | 分别为 $3.8\sigma$ 或 $4.2\sigma$ |
 
 这些值是论文对两种模型拟合差异的统计换算。加入超新星的每一种比较都重新使用了 DESI 与微波背景数据，不能将不同显著性视为彼此独立的发现。微波背景组合也并非只有一份 Planck 光谱，论文使用了 Planck 温度、偏振和 Planck 与 ACT 的微波背景透镜资料。两参数模型通常偏好今天的 $w_0$ 大于 $-1$，且 $w_a$ 偏负，偏好曲线的具体位置仍随所用观测而变。【1】
@@ -65,6 +65,12 @@ DESI 在 2026 年 7 月又发布同一次三年观测中莱曼 α 森林的空�
 
 星系距离和超新星亮度随红移的变化已经能对晚期膨胀史提出精细要求。若允许 $w$ 随时间变动，有些组合能得到更好的拟合。还需要用更新校准与不同观测检验这种改善是否稳定，以及同一个模型能否同时解释距离、微波背景和其他观测。2025 年论文与 2026 年预印本给出了可直接比较的数据和判断条件。它们所能确定的是哪些膨胀历史更能配合各自的数据，暗能量究竟对应怎样的物理仍要另行检验。【1、5–6】
 
+### 新增森林信息后，误差椭圆变小，中心为何也动了一点？
+
+在[DESI 2026 年对莱曼 α 森林的全形状分析 v3，图 9 下图](https://arxiv.org/html/2607.27410v3#:~:text=Adding%20the%20new%20Ly)，把黑虚线与蓝线放在一张坐标纸上读。蓝线保留较低红移数据，并把原先森林的 BAO 量换成森林全形状分析。物质密度与 hr_d 的不确定度分别缩小约 9% 和 7%，相对粉色 CMB 结果的二维差从 2.4σ 到 2.2σ。
+
+点的位置由最相容的参数决定，椭圆大小由允许范围决定，同一次分析可以改变两者。这里比较的是平直 ΛCDM 下两类数据是否相容。若想核查演化暗能量的偏好，还需换到允许相应参数变化的模型。也要留意蓝线替换了同一项森林结果，不能将其当成把两套森林结果全加上。
+
 ## 跨域连接
 
 - **[[optimization|最优化]]**有助于理解论文怎样比较模型。允许两个状态方程参数变化以后，拟合可以选择更能接近资料的膨胀历史。固定状态方程的模型所能给出的曲线范围较窄。比较两者时需要说明拟合改善了多少、增加了多少可调参数，以及比较所使用的数据到底有哪些。
@@ -74,9 +80,9 @@ DESI 在 2026 年 7 月又发布同一次三年观测中莱曼 α 森林的空�
 
 ## 参考文献
 
-1. DESI Collaboration（2025）。[DESI DR2 results. II. Measurements of baryon acoustic oscillations and cosmological constraints](https://journals.aps.org/prd/pdf/10.1103/tr6y-kpc6)。*Physical Review D*，112，083515。表 IV 的距离比、第 V 节的 CMB 组合及第 VII 节的演化模型。
-2. DESI Collaboration（2025）。[DESI 2024 VI: Cosmological constraints from the measurements of baryon acoustic oscillations](https://escholarship.org/uc/item/2dt5w83t)。*Journal of Cosmology and Astroparticle Physics*，02，021。第一年观测得出的距离与参数。
-3. DESI Collaboration（2025）。[DESI DR2 results. I. Baryon acoustic oscillations from the Lyman alpha forest](https://discovery.ucl.ac.uk/id/eprint/10219062/1/DESI%20DR2%20results%20I.pdf)。*Physical Review D*，112，083514。莱曼 α 森林的振荡尺度。
+1. DESI Collaboration（2025）。[DESI DR2 results. II. Measurements of baryon acoustic oscillations and cosmological constraints](https://journals.aps.org/prd/pdf/10.1103/tr6y-kpc6)。_Physical Review D_，112，083515。表 IV 的距离比、第 V 节的 CMB 组合及第 VII 节的演化模型。
+2. DESI Collaboration（2025）。[DESI 2024 VI: Cosmological constraints from the measurements of baryon acoustic oscillations](https://escholarship.org/uc/item/2dt5w83t)。_Journal of Cosmology and Astroparticle Physics_，02，021。第一年观测得出的距离与参数。
+3. DESI Collaboration（2025）。[DESI DR2 results. I. Baryon acoustic oscillations from the Lyman alpha forest](https://discovery.ucl.ac.uk/id/eprint/10219062/1/DESI%20DR2%20results%20I.pdf)。_Physical Review D_，112，083514。莱曼 α 森林的振荡尺度。
 4. DESI。[DR2 Publications](https://data.desi.lbl.gov/doc/papers/dr2/)。三年资料的 2025 年 3 月与 2026 年 7 月公布时间和分析索引。
-5. Popovic, B., et al.（2026）。[The Dark Energy Survey supernova program: a reanalysis of cosmology results and evidence for evolving dark energy with an updated Type Ia supernova calibration](https://doi.org/10.1093/mnras/stag632)。*Monthly Notices of the Royal Astronomical Society*，548，stag632。DES-Dovekie 重标定。
+5. Popovic, B., et al.（2026）。[The Dark Energy Survey supernova program: a reanalysis of cosmology results and evidence for evolving dark energy with an updated Type Ia supernova calibration](https://doi.org/10.1093/mnras/stag632)。_Monthly Notices of the Royal Astronomical Society_，548，stag632。DES-Dovekie 重标定。
 6. DESI Collaboration（2026）。[DESI DR2 Results IV: Alcock–Paczyński Measurements from the Lyman Alpha Forest and Cosmological Constraints](https://arxiv.org/html/2607.27410v3)。预印本第 3 版。表 3 与相关正文给出更新后的联合约束。

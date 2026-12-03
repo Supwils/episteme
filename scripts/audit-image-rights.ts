@@ -17,6 +17,8 @@ import {
   PUBLIC_IMAGES_DIR,
   ARTICLE_IMAGE_BUDGET_BYTES,
   COMPACT_IMAGE_BUDGET_BYTES,
+  COMPACT_WIDTHS,
+  RESPONSIVE_WIDTHS,
   SINGLE_IMAGE_BUDGET_BYTES,
   ImageRightsSchema,
   type ImageRights,
@@ -69,6 +71,9 @@ for (const file of sourceFiles) {
 
 // 2 + 5. 引用一致性与外链热图
 const IMAGE_REF_RE = /!\[[^\]]*\]\(([^)\s]+)[^)]*\)/g;
+const VARIANT_WIDTH_SUFFIX = new RegExp(
+  `-(?:${[...RESPONSIVE_WIDTHS, ...COMPACT_WIDTHS].join("|")})$`
+);
 const articleImages = new Map<string, string[]>();
 const usedIds = new Set<string>();
 for (const { id } of Object.values(CUISINE_PHOTOS)) {
@@ -84,9 +89,12 @@ for (const file of walk(CONTENT_DIR)) {
       issues.push(`${rel}: 外链热图 ${src}（必须先登记本地化）`);
       continue;
     }
-    const idMatch = src.match(/^\/images\/([a-z0-9-]+?)(?:-\d+)?(?:\.\w+)?$/);
+    const idMatch = src.match(/^\/images\/([a-z0-9-]+)(\.\w+)?$/);
     if (!idMatch) continue; // 非登记路径的历史图片（当前不存在），暂不约束
-    const id = idMatch[1]!;
+    const stem = idMatch[1]!;
+    // Extensionless references use exact IDs, including dates such as "-1892".
+    const id =
+      idMatch[2] && !registeredIds.has(stem) ? stem.replace(VARIANT_WIDTH_SUFFIX, "") : stem;
     usedIds.add(id);
     if (!registeredIds.has(id)) {
       issues.push(`${rel}: 引用未登记的图像 ${src}`);

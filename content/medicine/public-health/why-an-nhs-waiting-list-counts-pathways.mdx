@@ -47,6 +47,12 @@ NHS 的 RTT 指从转诊到治疗的等待统计。这里涉及的是由专科�
 
 当某张图的名单看起来变短，最接近患者经验的解释要同时辨认有多少人、哪些事项结束了、等得最久的人的处境发生了什么。740 万条路径和 630 万人留下的，正是一句话装不下的两份现实。
 
+### 等待停表后，为什么一次治疗决定可以再启动一块表？
+
+NHS England 2025 年发布的登记指南给出了一个顺序。专科团队与患者决定进入主动观察阶段时，转诊到治疗的计时可以停止。之后在随访中，从观察改为需要治疗，并把决定告知患者时，指南要求从新决定的日期开始一次新计时。这样，一条实际照护经历可能对应报表里前后两段记录。[NHS England，登记指南第 3.4.4 节](https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/08/Recording-and-reporting-RTT-waiting-times-guidance-v5.1-Feb25.pdf#page=15)
+
+把转诊、主动观察和新决定在纸上标成三个点，分别记录月报的路径时钟和病人经历的日历时间。若患者从自己选择的暂停中回来，指南还区分统计起始日与排程时如何恢复既有位置。只有知道每个日期对应哪种记录，才能判断短时段汇总表如何受流程变化影响。[NHS England，登记指南第 35 页](https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/08/Recording-and-reporting-RTT-waiting-times-guidance-v5.1-Feb25.pdf#page=35)
+
 ## 跨域连接
 
 - **[[message-queues-and-streaming|消息队列与流式处理]]**有助于理解快照和事件流。月末积压是一张特定时刻的照片，转诊启动和结束则在整个月发生。医疗路径还有临床优先、跨机构转介和病情变化，所以存量流量的记账方式可以借用，执行次序仍由照护规则决定。

@@ -61,6 +61,12 @@ NASA 对地球撞击概率的计算在 2025 年 2 月 18 日达到 3.1%。补到
 
 巡天提供发现，后续观测进一步缩小未来路径范围。若需要改变轨道，提前多久发现以及目标质量有多大，都会进入工程判断。一张曝光只留下某时刻的一点，能支撑多年以后判断的证据往往来自多夜、多地点和多种仪器的连续记录。[^webb][^survey]
 
+### 阿波菲斯的雷达照片不清晰，为什么仍能改进几十年后的轨道判断？
+
+在[NASA 与 JPL 公布的 2021 年 3 月 8–10 日雷达观测](https://www.jpl.nasa.gov/news/nasa-analysis-earth-is-safe-from-asteroid-apophis-for-100-plus-years/)，看三张图的日期和观测说明。光学测位善于定位天球方向，雷达还能给沿视线的距离和速度信息。清晰地画出小行星表面细节，对提高距离精度并非必要。
+
+在一张纸上画出视线方向与距离范围，再想象多个日期的线和范围如何交会。研究把雷达与多年光学观测共同纳入轨道解，才缩窄对未来位置的估计。排除 2068 年碰撞来自轨道及其误差传播，不是因为照片直接显示那一年发生什么。[原测位研究](https://doi.org/10.3847/psj/ac66eb)
+
 ## 跨域连接
 
 - **[[probability|概率]]**。同一个天体，在只有少数位置记录时，可以有一批拟合得差不多的轨道。加入更精确的测位后，一些轨道与数据不再相容，原先落在撞击路径附近的权重也会改变。读概率时，需要同时看计算日期、碰撞对象和采用了哪一批观测。
@@ -70,16 +76,28 @@ NASA 对地球撞击概率的计算在 2025 年 2 月 18 日达到 3.1%。补到
 
 ## 参考文献
 
-[^daly]: Daly, R. T. et al., [“Successful kinetic impact into an asteroid for planetary defence”](https://doi.org/10.1038/s41586-023-05810-5), *Nature* 616, 443–447 (2023)。
-[^thomas]: Thomas, C. A. et al., [“Orbital period change of Dimorphos due to the DART kinetic impact”](https://doi.org/10.1038/s41586-023-05805-2), *Nature* 616, 448–451 (2023)，光变曲线、雷达和初次周期估计。
+[^daly]: Daly, R. T. et al., [“Successful kinetic impact into an asteroid for planetary defence”](https://doi.org/10.1038/s41586-023-05810-5), _Nature_ 616, 443–447 (2023)。
+
+[^thomas]: Thomas, C. A. et al., [“Orbital period change of Dimorphos due to the DART kinetic impact”](https://doi.org/10.1038/s41586-023-05805-2), _Nature_ 616, 448–451 (2023)，光变曲线、雷达和初次周期估计。
+
 [^naidu]: NASA JPL，[对撞击后轨道和形状的研究](https://www.jpl.nasa.gov/news/nasa-study-asteroids-orbit-shape-changed-after-dart-impact/)，2024 年 3 月，介绍 Naidu 等同期论文。
-[^cheng]: Cheng, A. F. et al., [“Momentum transfer from the DART mission kinetic impact on asteroid Dimorphos”](https://doi.org/10.1038/s41586-023-05878-z), *Nature* 616, 457–460 (2023)，质量假设和动量估算。
-[^helio]: Makadia, R. et al., [“Direct detection of an asteroid’s heliocentric deflection: The Didymos system after DART”](https://doi.org/10.1126/sciadv.aea4259), *Science Advances* 12, eaea4259 (2026)。
+
+[^cheng]: Cheng, A. F. et al., [“Momentum transfer from the DART mission kinetic impact on asteroid Dimorphos”](https://doi.org/10.1038/s41586-023-05878-z), _Nature_ 616, 457–460 (2023)，质量假设和动量估算。
+
+[^helio]: Makadia, R. et al., [“Direct detection of an asteroid’s heliocentric deflection: The Didymos system after DART”](https://doi.org/10.1126/sciadv.aea4259), _Science Advances_ 12, eaea4259 (2026)。
+
 [^jpl]: NASA JPL，[DART 改变双星系统的绕日轨道](https://www.jpl.nasa.gov/news/nasas-dart-mission-changed-orbit-of-asteroid-didymos-around-sun/)，2026 年 3 月，掩星样本与绕日周期。
+
 [^herafirst]: ESA，[赫拉号的首张近距离图像](https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-first-close-up-view-of-didymos-asteroids)，2026 年 11 月 5 日。
+
 [^heranew]: ESA，[赫拉号的可见光、多光谱和热红外观测](https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-surveying-asteroids-with-superhuman-vision)，2026 年 11 月 17 日。
+
 [^yr4notice]: NASA Planetary Defense Coordination Office，[2024 YR4 轨道与地球风险最终通知](https://assets.science.nasa.gov/content/dam/science/psd/planetary-science-division/2025/2025-05%20Lessons%20Learned%202024%20YR4.pdf)，2025 年 2 月 24 日通报及变化过程。
+
 [^yr4]: NASA，[根据新资料排除 2032 年月球撞击](https://science.nasa.gov/blogs/planetary-defense/2026/03/05/new-nasa-asteroid-observations-eliminate-chance-of-2032-lunar-impact/)，2026 年 3 月。
+
 [^webb]: NASA Webb 团队，[韦布如何排除 2024 YR4 的 2032 年月球撞击](https://science.nasa.gov/blogs/webb/2026/03/06/how-nasas-webb-helped-rule-out-asteroids-chance-of-2032-lunar-impact/)，2026 年 2 月 26 日的叠图与测位。
+
 [^survey]: NASA JPL，[Near-Earth Object Surveyor](https://www.jpl.nasa.gov/missions/near-earth-object-surveyor/)，发射计划、观测波段与基础巡天。
+
 [^size]: NASA，[2024 YR4 的红外直径估算](https://science.nasa.gov/blogs/planetary-defense/2025/04/02/nasa-update-on-the-size-estimate-and-lunar-impact-probability-of-asteroid-2024-yr4/)，2025 年 4 月。

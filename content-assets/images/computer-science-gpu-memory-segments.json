@@ -1,0 +1,8 @@
+{
+  "title": "32 个线程各读取 4 字节时，地址对齐与偏移所触及的 32 字节分段。自绘示意。",
+  "author": "格致",
+  "sourceUrl": "https://docs.nvidia.com/cuda/archive/12.6.0/cuda-c-best-practices-guide/index.html#coalesced-access-to-global-memory",
+  "license": "own",
+  "attribution": "Episteme diagram from the access model in the NVIDIA CUDA C++ Best Practices Guide 12.6, §§9.2.1.1–2.",
+  "provenance": "依照 NVIDIA CUDA 12.6 指南图 3、4 说明的地址条件重算并自绘。深色为实际请求字节，背景盒为触及分段的边界。不是带宽实测。"
+}

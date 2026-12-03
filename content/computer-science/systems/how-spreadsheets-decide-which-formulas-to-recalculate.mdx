@@ -37,6 +37,12 @@ related:
 
 作用域和调度还有时间上的差别。几个工作表各有独立小计时，其中一些计算可由不同线程并行，最后的总计仍要等各项结果。若公式形成很长的串行链，增加工作线程也难以缩短每一步等待上一项的时间。Microsoft 对多线程重算的说明还列出哪些计算具有额外限制，不能简单按公式数量估计并行工作量。[Excel 多线程重算文档](https://learn.microsoft.com/en-us/office/client-developer/excel/multithreaded-recalculation-in-excel)
 
+### 工作簿记着 B2 先于 C2，可以反推出 C2 引用了 B2 吗？
+
+对照微软公开的 SpreadsheetML 说明。工作簿的 Calculation Chain 部分可以记录上一次先算 B2 再算 C2，却不保存两者的公式依赖。设 B2 是茶歇小计，C2 是交通小计，两栏各读各的价格和数量，仍然可能按这个次序计算。也可以让 C2 改成含茶歇的小计，这时相同顺序才来自 B2 到 C2 的公式引用。[Microsoft，SpreadsheetML「Working with the calculation chain」](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-the-calculation-chain)
+
+要判断改单价会不会影响 C2，需要回头读公式的引用关系。历史求值顺序可以帮助下一轮安排工作，文件也允许省略这部分，由工作簿应用按公式重建。
+
 ## 有些函数会在重算时主动刷新
 
 预算页有一格显示当前时间。相关函数的值能随时间改变，即使表里没有任何能指向时钟的输入被编辑。Excel 将这类会在重算时重新求值的函数称为易失性函数，其依赖的结果链也可能参与计算。例如，一格用当前日期决定某项付款是否超期，下面许多行再根据过期状态设定预算。时钟变化即使没有进入普通单元格的依赖图，日期那一格在触发重算时仍会成为会动的输入。至于重算何时发生，又取决于工作簿与程序采用的计算模式。[重算机制关于易失性函数的说明](https://learn.microsoft.com/en-us/office/client-developer/excel/excel-recalculation)

@@ -3,7 +3,7 @@ title: 「阅读科学」立法改的是什么
 title_en: What Science-of-Reading Statutes Actually Change
 summary: "美国国家教师质量委员会 2024 年报告，2013 年至 2023 年 7 月有 32 个州通过了阅读科学相关法律或政策，但几乎都还没有把教师准备、许可考试与课程选用连成可核对的实施链。"
 status: published
-updated: 2026-09-12
+updated: 2026-11-30
 category: 课程与识字政策
 horizon: 2020s
 order: 2
@@ -57,6 +57,10 @@ NCTQ 把实施写成五条可打分的政策。被评为强的州几乎覆盖五
 政策侧，NCTQ 2024 年报告与各州数据档案成为倡导团体和立法助理的共同引用物。它的五项行动是一种测量选择：测教师系统，不直接测儿童阅读增长。用教师政策分数代替儿童阅读分数，会把倡导团体的仪表盘写成学生结果。两类证据必须分开写。
 
 若干州把专业学习做成强制学时。学时可以是实施，也可以是合规。没有课堂观察与学生重复测量，学时只证明谁坐进了会场。本条目不提供观察清单。它只指出：强制学时与学会条件不是同一个变量。
+
+### 一份阅读法案，分别把材料交给谁检查？
+
+阿拉巴马州议会保存的 2025 年 HB9 众议院通过稿，在第 3 节把读物和教师培养分开写。用于公立中小学的阅读教材，要在教材审核或遴选时查看是否符合列举的要求。教师培养项目还要用另一套审查，法案拟要求州教育委员会为阅读师资培养的课程与材料制定审查规则。看档案时可以分别标出「哪家机构审」「审哪一类材料」和「发现问题后通知谁」。这份通过稿最终未成为该会期的法律；它保存了提案如何把阅读研究写进两个检查流程，实际实施记录需要另找已生效制度和对应机构记录。[阿拉巴马州议会，HB9 教材条款](https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2025RS/HB9-eng.pdf#page=3) · [通知与师资培养条款](https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2025RS/HB9-eng.pdf#page=4) · [众议院表决记录](https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2025RS/HB9-eng.pdf#page=7)
 
 ## 代价与争议
 

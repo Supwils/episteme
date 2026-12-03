@@ -1,0 +1,7 @@
+{
+  "title": "土耳其高中数学试验。有辅助练习与随后的独立测试分列，点是相对无 AI 对照组的差，线为根据表 1 标准误重算的近似 95% 置信区间。",
+  "author": "Bastani 等人（公布估计）；Episteme（重绘）",
+  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/#:~:text=Regression%20results%20on%20normalized%20student%20performance",
+  "license": "own",
+  "provenance": "2026-11-30 根据 PNAS 原论文表 1 的四项意向处理回归估计与班级聚类标准误自绘。点估计和估计值±1.96倍标准误从 0–1 量尺统一换算为百分制分数。"
+}

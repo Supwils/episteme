@@ -63,6 +63,12 @@ Planck 测量天空不同方向的微波温度和偏振。温度图样里有一�
 
 引力波的波形与振幅能估计源的距离。要换成膨胀率，还需要知道源所在时代的红移。2017 年的双中子星并合 GW170817 可通过电磁对应体认出宿主；在多数事件中，潜在宿主只能在星系表里找并按概率组合。使用 GWTC-5.0 的 2026 年合作组预印本，结合单个能辨认宿主的事件、其他事件的星系资料和源质量分布，得到 $71.0^{+9.0}_{-7.1}$。这个区间仍容许本地阶梯和早期微波背景的代表值。更多精确的独立观测可以帮助判断，是距离校准、早期宇宙模型，还是其他因素造成了现有差值。【10】
 
+### 去掉哈勃或韦布望远镜的数据，哪个更会拉宽这组结果？
+
+在[近邻距离阶梯交叉检验，第 5.2.2 节表 4 与图 8](https://doi.org/10.1051/0004-6361/202557993#:~:text=without%20HST%2C%2073.75)，基准哈勃常数为 73.50±0.81。去掉 HST 后为 73.75±1.33，去掉 JWST 后为 73.00±0.86，单位均为千米每秒每兆秒差距。用 1.33 ÷ 0.81 检验误差条变宽约 64%，再分别在图上看中心值的移动。
+
+删去 HST 也失去银河系与大麦哲伦云的造父锚点。两次删减仍共享 NGC 4258 和许多哈勃流示踪对象。相比三条独立测量，这项检验更像从同一本账里拿掉不同资料，观察结论依赖哪些校准路径。
+
 ## 跨域连接
 
 - **[[statistics|统计学]]**解释为什么基于同一批恒星的数据不会随研究数量增加而无限缩小误差。不同分析若共享同一座锚定星系，它的误差也会共同传入两条结果。联合估计需要保留这种关联，检验单一方法的影响还要分清后来减少了哪些天体和标定信息。
@@ -72,14 +78,14 @@ Planck 测量天空不同方向的微波温度和偏振。温度图样里有一�
 
 ## 参考文献
 
-1. H0DN Collaboration（2026）。[The Local Distance Network: A community consensus report on the measurement of the Hubble constant at ∼1% precision](https://eprints.whiterose.ac.uk/id/eprint/240623/1/aa57993-25.pdf)。*Astronomy & Astrophysics*，708，A166。图 4、7、8 和第 5 节涵盖共同误差、不同数据组合及比较。
-2. Planck Collaboration（2020）。[Planck 2018 results. VI. Cosmological parameters](https://www.aanda.org/articles/aa/pdf/2020/09/aa33910-18.pdf)。*Astronomy & Astrophysics*，641，A6。表 2 与第 3 节为基准宇宙学模型。
-3. Riess, A. G., et al.（2022）。[A Comprehensive Measurement of the Local Value of the Hubble Constant](https://doi.org/10.3847/2041-8213/ac5c5b)。*The Astrophysical Journal Letters*，934，L7。距离锚点和 SH0ES 基准结果。
-4. Riess, A. G., et al.（2024）。[JWST Observations Reject Unrecognized Crowding of Cepheid Photometry as an Explanation for the Hubble Tension at 8σ Confidence](https://doi.org/10.3847/2041-8213/ad1ddd)。*The Astrophysical Journal Letters*，962，L17。不同仪器的造父变星测光及距离相关偏差检验。
-5. Freedman, W. L., et al.（2025）。[Status Report on the Chicago-Carnegie Hubble Program](https://doi.org/10.3847/1538-4357/adce78)。*The Astrophysical Journal*，985，203。TRGB 路径的观测、估计与三项误差。
-6. Roy Choudhury, S.（2026）。[Updated 1.1% Precision Values of the Hubble Constant with Corrected Pantheon+ and Dark Energy Survey (DES)-DOVEKIE Type Ia Supernovae](https://doi.org/10.3847/2041-8213/ae9d80)。*The Astrophysical Journal Letters*，1008，L50。保留原网络协方差、红移和速度处理的校正值。
-7. Calabrese, E., et al.（2025）。[The Atacama Cosmology Telescope: DR6 constraints on extended cosmological models](https://doi.org/10.1088/1475-7516/2025/11/063)。*Journal of Cosmology and Astroparticle Physics*，11，063。检验早期暗能量等模型的观测与外部数据依赖。
-8. TDCOSMO Collaboration（2025）。[TDCOSMO 2025: Cosmological constraints from strong lensing time delays](https://doi.org/10.1051/0004-6361/202555801)。*Astronomy & Astrophysics*，704，A63。质量模型、视线和时延。
+1. H0DN Collaboration（2026）。[The Local Distance Network: A community consensus report on the measurement of the Hubble constant at ∼1% precision](https://eprints.whiterose.ac.uk/id/eprint/240623/1/aa57993-25.pdf)。_Astronomy & Astrophysics_，708，A166。图 4、7、8 和第 5 节涵盖共同误差、不同数据组合及比较。
+2. Planck Collaboration（2020）。[Planck 2018 results. VI. Cosmological parameters](https://www.aanda.org/articles/aa/pdf/2020/09/aa33910-18.pdf)。_Astronomy & Astrophysics_，641，A6。表 2 与第 3 节为基准宇宙学模型。
+3. Riess, A. G., et al.（2022）。[A Comprehensive Measurement of the Local Value of the Hubble Constant](https://doi.org/10.3847/2041-8213/ac5c5b)。_The Astrophysical Journal Letters_，934，L7。距离锚点和 SH0ES 基准结果。
+4. Riess, A. G., et al.（2024）。[JWST Observations Reject Unrecognized Crowding of Cepheid Photometry as an Explanation for the Hubble Tension at 8σ Confidence](https://doi.org/10.3847/2041-8213/ad1ddd)。_The Astrophysical Journal Letters_，962，L17。不同仪器的造父变星测光及距离相关偏差检验。
+5. Freedman, W. L., et al.（2025）。[Status Report on the Chicago-Carnegie Hubble Program](https://doi.org/10.3847/1538-4357/adce78)。_The Astrophysical Journal_，985，203。TRGB 路径的观测、估计与三项误差。
+6. Roy Choudhury, S.（2026）。[Updated 1.1% Precision Values of the Hubble Constant with Corrected Pantheon+ and Dark Energy Survey (DES)-DOVEKIE Type Ia Supernovae](https://doi.org/10.3847/2041-8213/ae9d80)。_The Astrophysical Journal Letters_，1008，L50。保留原网络协方差、红移和速度处理的校正值。
+7. Calabrese, E., et al.（2025）。[The Atacama Cosmology Telescope: DR6 constraints on extended cosmological models](https://doi.org/10.1088/1475-7516/2025/11/063)。_Journal of Cosmology and Astroparticle Physics_，11，063。检验早期暗能量等模型的观测与外部数据依赖。
+8. TDCOSMO Collaboration（2025）。[TDCOSMO 2025: Cosmological constraints from strong lensing time delays](https://doi.org/10.1051/0004-6361/202555801)。_Astronomy & Astrophysics_，704，A63。质量模型、视线和时延。
 9. TDCOSMO Collaboration（2026）。[TDCOSMO 2026: A 3% measurement of the Hubble constant from strong lensing and stellar kinematics](https://arxiv.org/abs/2610.14781)。预印本，十一套透镜系统。
 10. LIGO–Virgo–KAGRA Collaboration（2026）。[GWTC-5.0: Constraints on the Cosmic Expansion Rate and Modified Gravitational-wave Propagation](https://arxiv.org/abs/2605.27227)。预印本。另见[合作组图解](https://ligo.org/science-summaries/o4b_cosmology/)。
-11. Camphuis, E., et al.（2026）。[SPT-3G D1: CMB temperature and polarization power spectra and cosmology](https://journals.aps.org/prd/abstract/10.1103/7wt3-9v2y)。*Physical Review D*。另见[距网论文引用的早期版本](https://pole.uchicago.edu/public/data/camphuis25/C25.pdf)。
+11. Camphuis, E., et al.（2026）。[SPT-3G D1: CMB temperature and polarization power spectra and cosmology](https://journals.aps.org/prd/abstract/10.1103/7wt3-9v2y)。_Physical Review D_。另见[距网论文引用的早期版本](https://pole.uchicago.edu/public/data/camphuis25/C25.pdf)。

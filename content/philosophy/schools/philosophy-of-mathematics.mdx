@@ -63,9 +63,15 @@ updated: 2026-06-04
 
 唯名论者则否认抽象对象的存在。数学陈述如果为真，其真值条件中不涉及任何抽象对象。哈特里·菲尔德（Hartry Field）尝试证明数学可以被"去指称化"——数学只是有用的虚构，物理学可以用唯名论的语言重写。
 
-贝纳塞拉夫（Paul Benacerraf）提出了一个著名挑战：如果数学对象是抽象的、无因果力的，那么我们的数学信念如何与数学真理可靠地联系起来？我们的认知系统似乎无法"接触"到柏拉图天堂中的抽象对象，但数学知识却惊人地可靠——这个认识论难题至今没有公认的解答。贝纳塞拉夫（1973）进一步指出，同一数学结构可以有不同的集合论实现（如冯·诺依曼和策梅洛的自然数定义），但数学实践对两者一视同仁——这暗示数学关心的是结构而非对象身份。
+贝纳塞拉夫（Paul Benacerraf）提出了一个著名挑战：如果数学对象是抽象的、无因果力的，那么我们的数学信念如何与数学真理可靠地联系起来？我们的认知系统似乎无法"接触"到柏拉图天堂中的抽象对象，但数学知识却惊人地可靠——这个认识论难题至今没有公认的解答。贝纳塞拉夫在 1965 年另一篇论文中指出，同一数学结构可以有不同的集合论实现（如冯·诺依曼和策梅洛的自然数定义），但数学实践对两者一视同仁——这暗示数学关心的是结构而非对象身份。
 
 ---
+
+### 两种集合都能写出“2”，为什么一个有两个成员，另一个只有一个？
+
+从空集作 0 开始，分别走两步。采用冯·诺依曼式的写法，下一数收进以前所有的数，因而 $1=\{0\}$，$2=\{0,1\}$。按策梅洛式写法，每一步只把上一个数套进单元素集合，因而仍有 $1=\{0\}$，到 2 就成了 $\{1\}$。两列在第一步相合，到第二步才分开。
+
+把“0 是 2 的直接成员”分别拿去核对，第一列回答是，第二列回答否。两列仍然都可以用各自的后继规则从 0 数到 2。贝纳塞拉夫 1965 年用两个孩子受不同教法的故事追问，数学上可交换的两种实现，为什么还要挑其中一套来定义“2 本身”？这里比较的是直接成员关系，不能因为两种表示支持同一套自然数运算，就把两套集合说成完全相同。[贝纳塞拉夫《数不可能是什么》印刷第 54–55 页](https://gwern.net/doc/philosophy/ontology/1965-benacerraf.pdf#page=8)
 
 ## 哥德尔不完备定理的哲学影响
 
@@ -121,7 +127,8 @@ updated: 2026-06-04
 
 1. Frege, G. (1884). *Die Grundlagen der Arithmetik*. Breslau: Koebner.
 2. Gödel, K. (1931). Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I. *Monatshefte für Mathematik und Physik*, 38, 173-198.
-3. Benacerraf, P. (1973). Mathematical truth. *The Journal of Philosophy*, 70(19), 661-679.
+3. Benacerraf, P. (1973). Mathematical truth. *The Journal of Philosophy*, 70(19), 661–679.
+4. Benacerraf, P. (1965). What numbers could not be. *The Philosophical Review*, 74(1), 47–73.
 4. Shapiro, S. (1997). *Philosophy of Mathematics: Structure and Ontology*. Oxford University Press.
 5. Field, H. (1980). *Science Without Numbers*. Princeton University Press.
 6. Wigner, E. P. (1960). The unreasonable effectiveness of mathematics in the natural sciences. *Communications in Pure and Applied Mathematics*, 13(1), 1-14.

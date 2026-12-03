@@ -16,7 +16,7 @@ related:
 
 一张代谢组图显示，处理后某种代谢物的峰面积翻倍；另一张示踪图显示，它在十秒内被标记的比例也比以前高。报告准备写成：“这条代谢通路被激活了。”这个句子听起来顺畅，但两张图究竟支持到了哪一步？
 
-下面是一份完全虚构的判读案卷。样本、时间、池量与参数均为教学设定，不对应真实实验或患者。我们将逐张打开材料，先给出可以成立的判断，再补入会改变结论的测量。重点是读懂数据与模型的关系，而非提供实验操作流程。
+前七页的样本、时间、池量与参数均为自拟教学设定。每一页先读手头的材料，再辨认哪项补充测量会改变结论。最后用拟南芥论文的时间序列检验这些读法。
 
 ## 案卷首页：先把四个容易混用的量分开
 
@@ -132,6 +132,12 @@ $$N\frac{df}{dt}=uJ_A-(J_A+J_B)f.$$
 
 多重复可以降低部分随机误差，却不能修正一直错误的化合物身份或网络结构。拟合残差很小，也不保证机制唯一。模型应报告单位、边界、参数范围和仍不可辨识的部分，而不仅是给每条箭头填上一个小数。
 
+## 拟南芥叶里的两种糖，十分钟相差多少
+
+Szecówka 等测量光照下的拟南芥叶片，追踪新固定的碳何时进入不同糖。图 3A 的纵轴是 ¹³C 富集百分比。沿同一时间从一个点横着看向另一个点，10 分钟时麦芽糖约为 44%，蔗糖约为 9%，相差 35 个百分点。60 分钟时两者分别约为 47% 和 45%，只差 2 个百分点。图中的数值是三个生物重复的均值，误差线是标准差。[4]
+
+若只取末点，两条曲线近乎相同，中途的区别就消失了。若只取十分钟，又容易把单位错换成「麦芽糖的合成量几乎是蔗糖的五倍」。百分比描述的是论文所测糖片段的标记富集。再打开表 1，蔗糖的总池比麦芽糖大得多。较小的池即使先得到高富集，也可能只含较少的标记碳。图 5 的通量模型另用池量与分室信息，把池的周转接到光合反应网络上。[4]
+
 ## 案卷结论：怎样写一段与证据相称的报告
 
 “X信号增大，所以通路激活”可以改写为：在相同归一化下，独立定量显示X池量增加；两组标记曲线的周转常数相近。在单一充分混合池、恒定池量和已知输入标记等假设下，模型估计总通过量增加。可逆交换、来源混合与分室是否影响解释，仍需相应测量约束。
@@ -151,6 +157,7 @@ $$N\frac{df}{dt}=uJ_A-(J_A+J_B)f.$$
 1. Yuan, J., Bennett, B. D. & Rabinowitz, J. D. (2008). Kinetic Flux Profiling for Quantitation of Cellular Metabolic Fluxes. *Nature Protocols*, 3(8), 1328–1340。[原始方法论文](https://doi.org/10.1038/nprot.2008.131)，用于池量、标记动力学、自然丰度以及总通量和净通量的区分。
 2. Bennett, B. D., Kimball, E. H., Gao, M., Osterhout, R., Van Dien, S. J. & Rabinowitz, J. D. (2009). Absolute Metabolite Concentrations and Implied Enzyme Active Site Occupancy in Escherichia coli. *Nature Chemical Biology*, 5(8), 593–599。[原始研究](https://doi.org/10.1038/nchembio.186)，用于绝对浓度定量的研究背景。
 3. Metallo, C. M., Walther, J. L. & Stephanopoulos, G. (2009). Evaluation of ¹³C Isotopic Tracers for Metabolic Flux Analysis in Mammalian Cells. *Journal of Biotechnology*, 144(3), 167–174。[原始研究](https://doi.org/10.1016/j.jbiotec.2009.07.010)，用于示踪选择与通量可辨识性的关系。
+4. Szecówka, M. et al. (2013). Metabolic Fluxes in an Illuminated Arabidopsis Rosette. *The Plant Cell*, 25, 694–714。[原论文，图 3A、表 1 与图 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC3608787/)。
 
 ## 延伸阅读
 

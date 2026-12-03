@@ -49,11 +49,17 @@ related:
 
 **约翰斯·霍普金斯的重度抑郁试验（2021）**：Davis 等人在《JAMA 精神病学》发表了一项针对重度抑郁症患者（非难治性）的随机对照试验，采用"立即治疗 vs. 等待名单延迟治疗"的设计。24 名参与者接受两次裸盖菇素辅助会话，结合约 11 小时心理支持。治疗后一周，71% 的参与者达到临床显著反应（GRID-HAMD 评分下降 ≥50%），其中 58% 达到缓解标准；四周后，仍有 71% 维持显著反应、54% 维持缓解。这些数字相当可观，但样本小（N=24）、随访期短，仍需更大规模、含安慰剂对照的试验验证[^davis2021]。
 
-**帝国理工学院的对照试验（2021）**：Robin Carhart-Harris 团队在《新英格兰医学杂志》发表了迄今为止裸盖菇素与 SSRI 对照的最严格比较研究（N=59）。难治性抑郁患者被随机分配至裸盖菇素组或艾司西酞普兰（escitalopram，一种 SSRI）组。主要终点（抑郁评分改变）两组没有显著差异，但裸盖菇素组在多项次要指标（情感联结感、性快感、工作意义感、自我接受度）上显示出更广泛的心理改善[^carhart2021]。**重要提醒**：这是一个小样本、开放标签试验（研究者和受试者均知道分组），结果需要谨慎解读。
+**帝国理工学院的对照试验（2021）**：卡哈特-哈里斯等人将 59 名长期患中重度抑郁症的成人随机分组，双盲比较裸盖菇素与艾司西酞普兰。六周时自评抑郁量表的主要终点没有显著组间差异。一些次要指标倾向裸盖菇素组，论文未对多重比较作校正[^carhart2021]。[原论文摘要](https://www.nejm.org/doi/full/10.1056/NEJMoa2032994)
 
-**COMPASS Pathways 的 2b 期试验（2022）**：这是裸盖菇素用于难治性抑郁（TRD）的最大规模随机对照试验（N=233），在《新英格兰医学杂志》发表。结果：25mg 剂量组在治疗后三周的抑郁改善显著优于 1mg 对照组；但在 12 周时，三个剂量组之间差异不再显著，且高剂量组有约 12% 的参与者出现严重不良事件（主要是治疗后的情绪低落和头痛）[^compass2022]。这一结果被不同立场的人解读为"有希望"或"令人担忧"，体现了该领域的复杂性。
+**COMPASS Pathways 的 2b 期试验（2022）**：这项纳入 233 人的难治性抑郁随机试验，在三周时的主要抑郁评分结局上观察到较高剂量组与最低剂量对照组的差异。持续反应的十二周结果没有给出同样的支持。总体有 179 人报告过不良事件，作者记录了头痛、恶心和头晕等，也报告三个组均出现过自杀意念、行为或自伤[^compass2022]。[原论文摘要](https://pubmed.ncbi.nlm.nih.gov/36322843/)
 
-**2025 年的 EPISODE 试验**：发表于 _JAMA Psychiatry_（2025），是一项在多中心进行的随机双盲安慰剂对照 2b 期试验，进一步检验了不同剂量裸盖菇素对 TRD 的疗效，但具体数据在本文写作时（2026年6月）尚在同行评审讨论阶段[^episode]。
+**EPISODE 试验（2026）**：两中心随机双盲试验比较了两个裸盖菇素研究组和烟酰胺对照组。主要终点为六周时达到预设临床改善阈值的比例[^episode]。
+
+### 平均分下降，为什么主要终点仍无显著差异？
+
+EPISODE 试验纳入 144 名难治性重度抑郁症成人。表二把汉密尔顿抑郁量表六周评分的平均变化和达到规定改善幅度的比例分开列。以后一项作为预设主要终点，较高剂量研究组为 8/47，烟酰胺对照组为 5/47。论文的第一个正式比较未达到预设显著性门槛，按分层检验顺序，也就没有接着正式检验后续假设。[默滕斯等，2026 年 EPISODE 随机试验，表二及结果](https://jamanetwork.com/journals/jamapsychiatry/fullarticle/2846478#:~:text=At%20week%206%20%28primary%20end%20point%29)
+
+再沿着表二找到六周量表平均变化。两组均值的差异提示值得继续跟踪，但这项分析在主要检验未通过后只能作为探索证据。平均改善与多少人跨过预定阈值回答的是两个问题，也可以在同一数据里分开核对。
 
 ### 作用机制：不只是"迷幻体验"
 
@@ -69,7 +75,7 @@ MDMA（亚甲基二氧甲基苯丙胺，俗称摇头丸）不是经典意义上�
 
 2021 和 2023 年，MAPS 发布的两项大型 3 期随机对照试验显示，MDMA 辅助疗法组 PTSD 症状改善显著优于安慰剂+心理治疗组，且效应量相当可观（Cohen's d 约为 0.9）[^maps3]。MAPS 于 2023 年向 FDA 提交了新药申请（NDA），申请 MDMA 辅助心理治疗用于 PTSD 的适应症。
 
-**2024 年 6 月，FDA 专家咨询委员会以 9 比 2 的压倒性多数投票建议不批准**。2024 年 8 月 9 日，FDA 正式发出完整答复函（CRL），拒绝批准[^fda2024]。
+**2024 年 6 月，FDA 专家咨询委员会分别表决疗效证据和效益风险。**FDA 的完整答复函（CRL）于 2024 年 8 月 8 日签署，申请方次日公开宣布收到完整答复函，申请当时未获批准[^fda2024]。
 
 **FDA 拒批的核心理由包括**：
 
@@ -77,7 +83,7 @@ MDMA（亚甲基二氧甲基苯丙胺，俗称摇头丸）不是经典意义上�
 
 2. **治疗师行为问题**：FDA 咨询委员会审查了部分试验视频，发现个别治疗师采用了可能影响患者的引导性或具有建议性的行为，引发了对试验实施规范性的疑虑。
 
-3. **数据分析问题**：部分参与者的数据被以有争议的方式排除；效应量主要来自自我报告量表，功能性结果（如就业率、社会功能）的改善更为有限。
+3. **持续疗效证据**：两项三期试验的主要结局来自独立评估员按 CAPS-5 评定的第 18 周 PTSD 症状。FDA 认为，之后的开放补充随访访视时间差异大、部分参与者接受了其他干预，难以判断疗效是否持续。
 
 4. **安全性数据不足**：MDMA 的心血管风险（高血压、心律不齐）和潜在滥用风险在长期随访数据中尚不充分。
 
@@ -127,10 +133,10 @@ FDA 要求 Lykos Therapeutics（MAPS 的商业分拆公司）提交新的临床�
 ## 参考文献
 
 - Carhart-Harris, R. et al. _Trial of psilocybin versus escitalopram for depression._ New England Journal of Medicine 384, 1402–1411 (2021). DOI: 10.1056/NEJMoa2032994.
-- Goodwin, G.M. et al. (COMPASS Pathways). _Single-dose psilocybin for a treatment-resistant episode of major depression._ New England Journal of Medicine 387, 1637–1648 (2022). DOI: 10.1056/NEJMoa2205287.
+- Goodwin, G.M. et al. (COMPASS Pathways). _Single-dose psilocybin for a treatment-resistant episode of major depression._ New England Journal of Medicine 387, 1637–1648 (2022). DOI: 10.1056/NEJMoa2206443.
 - Mitchell, J.M. et al. _MDMA-assisted therapy for severe PTSD: A randomized, double-blind, placebo-controlled phase 3 study._ Nature Medicine 27, 1025–1033 (2021). DOI: 10.1038/s41591-021-01336-3.
 - Pollan, M. _How to Change Your Mind: What the New Science of Psychedelics Teaches Us About Consciousness, Dying, Addiction, Depression, and Transcendence._ Penguin Press, 2018.（最佳科普导读）
-- FDA. _Complete Response Letter for Lykos Therapeutics MDMA-assisted therapy application._ 2024-08-09.
+- FDA. [_Complete Response Letter for NDA 215455_](https://download.open.fda.gov/crl/CRL_NDA215455_20240808.pdf). 2024-08-08.
 - Greenfield, B.L. et al. _Issues of internal validity in psychedelic drug trials._ Frontiers in Psychiatry 12, 661591 (2021).（关于盲法问题的系统性分析）
 
 [^griffiths2006]: Griffiths, R.R. et al. (2006). _Psychopharmacology_ 187, 268–283。志愿者研究，14 个月随访，80% 评为最有意义体验之一。
@@ -141,10 +147,10 @@ FDA 要求 Lykos Therapeutics（MAPS 的商业分拆公司）提交新的临床�
 
 [^compass2022]: Goodwin, G.M. et al. (2022). _New England Journal of Medicine_ 387, 1637–1648。N=233，25mg 组 3 周结果显著，12 周结果趋弱。
 
-[^episode]: EPISODE trial data, _JAMA Psychiatry_ (2025)，PMC13000742。
+[^episode]: Mertens, L.J. et al. (2026). [Efficacy and Safety of Psilocybin in Treatment-Resistant Major Depression](https://doi.org/10.1001/jamapsychiatry.2026.0132). _JAMA Psychiatry_ 83, 448–460。
 
 [^maps3]: Mitchell, J.M. et al. _Nature Medicine_ 27 (2021)；第二项 3 期结果发表于 2023 年 _Nature Medicine_，总体效应量 Cohen's d ≈ 0.9。
 
-[^fda2024]: FDA Complete Response Letter，2024年8月9日，拒绝批准 Lykos Therapeutics MDMA 辅助疗法 NDA。
+[^fda2024]: FDA [完整答复函，NDA 215455（2024 年 8 月 8 日签署）](https://download.open.fda.gov/crl/CRL_NDA215455_20240808.pdf)，第 2–4 页。
 
 [^carhart_mech]: Carhart-Harris, R. & Friston, K.J. (2019). _Pharmacological Reviews_ 71，REBUS 模型：裸盖菇素通过降低先验精度促进认知灵活性。

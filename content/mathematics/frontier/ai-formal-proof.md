@@ -29,7 +29,7 @@ related:
 
 # 定理形式化与 AI 证明助手
 
-2023 年 11 月 9 日深夜，Timothy Gowers、Ben Green、Freddie Manners、Terence Tao 四人在 arXiv 上挂出了一篇 33 页的论文，题为"On a conjecture of Marton"，证明了组合数论里悬而未决几十年的"多项式 Freiman–Ruzsa 猜想"。
+2023 年 11 月 9 日，Timothy Gowers、Ben Green、Freddie Manners、Terence Tao 四人在 arXiv 上挂出了一篇题为《On a conjecture of Marton》的初版 28 页论文，证明了组合数论里悬而未决几十年的"多项式 Freiman–Ruzsa 猜想"。
 
 论文发出后不到一周，Tao 就在博客上宣布：他们正在用 Lean 4 对整个证明进行形式化验证。三周之内，包括 Tao 本人在内的 25 位数学家和程序员协同完成了这件事。这不仅是一次数学突破，也是整个数学界第一次亲眼看到：**一项刚诞生的重要证明几乎在同步被计算机全面核实。**
 
@@ -47,7 +47,7 @@ related:
 
 传统数学依赖同行评审：你写一篇论文，几位专家花数月或数年审阅，发现错误就打回来。这套体系运转了几个世纪，但问题在不断积累。
 
-2023 年，法国数学家 Peter Scholze 发起了"Liquid Tensor Experiment"，邀请 Lean 社区形式化他与 Dustin Clausen 关于液态张量积的一个关键引理——那是他自己在若干月内也无法对正确性完全确信的结果。2022 年 7 月，形式化项目宣布完成：引理是对的。Scholze 后来说，这是他迄今感受最深的一次数学体验。
+2020 年 12 月，Peter Scholze 发起 Liquid Tensor Experiment，邀请 Lean 社区形式化他与 Dustin Clausen 的液态向量空间理论中的核心定理。2022 年 7 月，团队宣布完成该主定理的形式化。[Scholze 的原始倡议](https://xenaproject.wordpress.com/2020/12/05/liquid-tensor-experiment/) · [形式化团队的完成记录](https://leanprover-community.github.io/blog/posts/lte-final/)
 
 这种"机器审计"并非全新——早在 2005 年，Georges Gonthier 与 Benjamin Werner 就在 **Coq** 证明助手中完整形式化了"四色定理"（原计算机辅助证明来自 1976 年，一直有人怀疑其上千种情形的机器枚举可能有漏洞），把信任压缩到只需相信 Coq 内核。素数定理也先后在 Isabelle/HOL、HOL Light 等系统中被形式化，并在 2024 年前后由 Tao、Kontorovich 等人推进了 Lean 4 中的版本。随着 Mathlib 库中的已形式化定理数量在 2024 年前后突破 20 万条，Lean 4 事实上成为了数学知识的另一种编码格式。
 
@@ -59,13 +59,13 @@ related:
 
 Lean 4 是由微软研究院的 Leonardo de Moura 等人在 2021 年正式发布的定理证明器，它的前身 Lean 3 已积累了庞大的 Mathlib 库。Mathlib 是一个由社区维护的数学库，涵盖从基础代数到分析学、代数几何、表示论的大量定理。
 
-| 里程碑                         | 时间              | 主导方                        |
-| ------------------------------ | ----------------- | ----------------------------- |
-| Lean 4 正式发布                | 2021              | Microsoft Research / de Moura |
-| Liquid Tensor Experiment 完成  | 2022 年 7 月      | Scholze + Lean 社区           |
-| PFR 猜想证明形式化完成         | 2023 年 11 月下旬 | Tao + 25 位贡献者             |
-| Mathlib 形式化定理数超 20 万   | 2024 年前后       | Lean 社区                     |
-| Viazovska 球填充证明形式化完成 | 2024              | EPFL 团队                     |
+| 里程碑                           | 时间              | 主导方                        |
+| -------------------------------- | ----------------- | ----------------------------- |
+| Lean 4 正式发布                  | 2021              | Microsoft Research / de Moura |
+| Liquid Tensor Experiment 完成    | 2022 年 7 月      | Scholze + Lean 社区           |
+| PFR 猜想证明形式化完成           | 2023 年 11 月下旬 | Tao + 25 位贡献者             |
+| Mathlib 形式化定理数超 20 万     | 2024 年前后       | Lean 社区                     |
+| Viazovska 八维堆积证明开始形式化 | 2024 年 3 月      | EPFL 项目团队                 |
 
 值得注意的是 PFR 形式化项目的工作流：Tao 使用了 Patrick Massot 开发的 Blueprint 工具，把数学证明写成一个人类可读、又与 Lean 代码实时链接的"蓝图"文档。任何人打开网页就能看到哪些步骤已经形式化（绿色）、哪些尚待完成（红色）。这把一个原本需要数年的个人努力，变成了一场可见的全球协作冲刺。
 
@@ -89,7 +89,7 @@ AlphaGeometry 2 则专门针对几何题，用符号推导与语言模型配合�
 
 形式化数学并非没有摩擦。
 
-**翻译成本极高。** 即使是 Tao 这样的大师，把一篇 33 页的论文形式化也需要动员 25 人花三周。一篇普通数学论文的形式化可能需要数百甚至数千人时。目前全球 Lean 社区高度依赖少数几个核心维护者——Mathlib 的抗脆弱性是一个实际隐忧。
+**翻译成本极高。** 即使是 Tao 这样的大师，把一篇篇幅近三十页的论文也需要组织协作者连续数周形式化。一篇普通数学论文的形式化可能需要数百甚至数千人时。目前全球 Lean 社区高度依赖少数几个核心维护者——Mathlib 的抗脆弱性是一个实际隐忧。
 
 **AI 自动证明的局限性仍然显著。** AlphaProof 解决的 IMO 题目，是已经翻译成 Lean 形式的竞赛题——自然语言到形式化语言的"自动翻译"本身仍是瓶颈，两道组合题因形式化困难而未被尝试。对于需要真正"创造性洞察"的研究级猜想，现有 AI 系统依然无能为力。
 
@@ -119,7 +119,7 @@ Mathlib 的规模也容易被合成一句"二十万"。2025 年 10 月 Lean Find
 形式化数学与 AI 证明的交汇是一个快速演变的领域，几乎每隔数月就有新里程碑：
 
 - **2020**：Scholze 提出 Liquid Tensor Experiment，打破了顶级数学家与形式化社区的隔阂。
-- **2022**：Liquid Tensor Experiment 宣告完成；Viazovska 的 E8 球填充证明被 EPFL 团队形式化。
+- **2022**：Liquid Tensor Experiment 宣告完成。
 - **2023 年 11 月**：Gowers-Green-Manners-Tao 证明 Marton 猜想，三周内完成 Lean 形式化。
 - **2024 年 1 月**：Tao 与 Kontorovich 发起"强素数定理"的 Lean 形式化挑战，由 AI 辅助团队三周完成。
 - **2024 年 7 月**：AlphaProof+AlphaGeometry 2 在 IMO 2024 达到银牌水平（28/42 分）。
@@ -127,6 +127,12 @@ Mathlib 的规模也容易被合成一句"二十万"。2025 年 10 月 Lean Find
 - **2025 年 11 月**：AlphaProof 方法论文刊于《自然》；Lean 核验与自然语言金牌仍是两条路。
 
 这条时间线的节奏——一年内多次突破——在过去的数学史上是罕见的。
+
+### 三个点的加法表，怎样读出 Lean 究竟检查了什么？
+
+把 $A=\{0,e_1,e_2\}$ 放在二元域上的二维向量空间中。将 $A$ 的元素两两相加，得到四个不同的和。原论文第一条定理把 $|A+A|/|A|$ 当作衡量膨胀的倍数，再找大小至多为 $|A|$ 的子空间，让少数平移副本盖住 $A$。这个小例子里，取 $\{0,e_1\}$，用它本身和平移 $e_2$ 后的副本就够。
+
+打开蓝图的第 7 章，从定理描述点进 Lean 的声明，逐项认出有限集合、和集大小、子空间与平移覆盖。手算能给这道翻译做一次检查。形式核验接着检查的是声明中的全称结论，其前提有没有译得符合原意仍要对照原文。[Gowers 等原论文定理 1.1](https://arxiv.org/pdf/2311.05762v1#page=1) · [PFR 当事团队的蓝图与 Lean 定理入口](https://teorth.github.io/pfr/blueprint/sect0007.html)
 
 ## 跨域连接
 

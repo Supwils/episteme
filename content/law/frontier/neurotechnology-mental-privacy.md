@@ -3,7 +3,7 @@ title: 神经技术与精神隐私：大脑数据需要一种新权利吗
 title_en: Neurotechnology, Mental Privacy, and Cognitive Liberty
 summary: "脑电头戴设备与脑机接口产生的信号不是可直接读取的“思想文本”，算法却能推断注意、疲劳与运动意图，并被用于雇佣与保险。教科文组织 2023 年起推进神经技术伦理规范，争论在于是否需要新权利。"
 status: published
-updated: 2026-08-07
+updated: 2026-11-30
 category: 新型权利
 horizon: 2024–2032
 order: 1
@@ -17,7 +17,7 @@ related: [cross-border-data-governance, algorithmic-discrimination-audits]
 
 脑电头戴设备、植入式脑机接口和神经影像产生的信号，并不是可以直接读取的“思想文本”。算法却能从特定任务下的数据推断注意、运动意图、疲劳或疾病相关模式。随着消费设备、工作场所监测和人工智能结合，法律面对的不是科幻读心，而是概率性推断被用于雇佣、保险、教育或操纵。即使推断不准确，它也可能改变一个人的机会。
 
-UNESCO 自 2023 年启动全球神经技术伦理规范进程，2025 年完成政府间文本阶段，重点包括人格尊严、自主、自由思想、精神完整性和脑数据保密。争论核心是：现有隐私、身体完整、自由思想和反歧视权能否通过解释覆盖新风险，还是需要“精神隐私”“认知自由”等独立权利。
+UNESCO 自 2023 年启动全球神经技术伦理规范进程，2025 年 11 月 11 日由教科文组织大会通过正式建议书，重点包括人格尊严、自主、自由思想、精神完整性和脑数据保密。争论核心是：现有隐私、身体完整、自由思想和反歧视权能否通过解释覆盖新风险，还是需要“精神隐私”“认知自由”等独立权利。
 
 ## 脑数据为何既像医疗数据又不完全像
 
@@ -55,6 +55,10 @@ UNESCO 自 2023 年启动全球神经技术伦理规范进程，2025 年完成�
 
 > **法律与健康边界：** 本文不构成法律或医疗建议。神经设备涉及高度敏感健康数据与潜在身体风险，具体使用、研究、合规和权利救济应由有资质的临床、工程及法律专业人士依据当地有效规则处理。
 
+### 下班以后，同一副耳机还可以记录什么
+
+教科文组织 2025 年正式通过的《神经技术伦理建议书》第 128 段举出多用途设备，例如带神经传感器、可在工作和家中使用的耳机。它建议成员国禁止雇主在工作场所和工作时间之外采集相关数据，并要求以技术措施在非工作时间自动停用采集。可沿第 125、128、129 段分别标记用途限制、采集时段和员工可申请取得的数据与解释。由系统产生的疲劳推断和原始信号都值得记录其去向。这是对成员国制度建设的建议，具体约束还须看当地采用了什么措施。[联合国教科文组织正式文本，第 125–130 段](https://www.unesco.org/en/legal-affairs/recommendation-ethics-neurotechnology)
+
 ## 跨域连接
 
 - **[[digital-rights-and-privacy|数字权利与隐私]]** 提供目的限定、数据最小化和访问权。神经技术使重点从原始数据扩展到推断和干预；若只允许删除原始脑电却保留人格模型，保护就可能落空。被删的是波形，留下的是可再识别的推断，权利就走错了对象。
@@ -66,7 +70,7 @@ UNESCO 自 2023 年启动全球神经技术伦理规范进程，2025 年完成�
 
 ## 参考文献
 
-- UNESCO. _Recommendation on the Ethics of Neurotechnology: standard-setting process and final draft materials._ 2023–2025.
+- UNESCO. [_Recommendation on the Ethics of Neurotechnology._](https://www.unesco.org/en/legal-affairs/recommendation-ethics-neurotechnology) 2025 年 11 月 11 日通过。
 - Ienca, M. & Andorno, R. _Towards new human rights in the age of neuroscience and neurotechnology._ Life Sciences, Society and Policy 13 (2017). DOI: 10.1186/s40504-017-0050-1.
 - Bublitz, J. C. & Merkel, R. _Crimes Against Minds._ Criminal Law and Philosophy 8 (2014). DOI: 10.1007/s11572-012-9172-y.
 - OECD. _Recommendation on Responsible Innovation in Neurotechnology._ 2019. DOI: 10.1787/4e4a0f5c-en.

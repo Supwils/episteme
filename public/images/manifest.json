@@ -24031,5 +24031,1589 @@
       }
     ],
     "title": "回烫用的面篓与调味。AI 生成示意图。"
+  },
+  "anthropology-budj-bim-charcoal-intervals": {
+    "id": "anthropology-budj-bim-charcoal-intervals",
+    "generationHash": "4e26fcd501881f4af3b68e7ceb9d87632d3e4f2a5bed1ccb9a0120a995f3778e",
+    "width": 1600,
+    "height": 800,
+    "variants": [
+      {
+        "width": 640,
+        "file": "anthropology-budj-bim-charcoal-intervals-640.webp",
+        "bytes": 13650,
+        "sha256": "f616987fb086e73027956edbaeb0224297633495735878fde274e28e0c5f92f2"
+      },
+      {
+        "width": 1280,
+        "file": "anthropology-budj-bim-charcoal-intervals-1280.webp",
+        "bytes": 28568,
+        "sha256": "5e85e635527a8fa8e87282eb4cd5b2c8b14773019c2c61172f132f241ce5c8d2"
+      }
+    ],
+    "title": "布吉比姆 F10 构造相邻的三份木炭样品及其 95.4% 校准年代区间。棕色一行来自较深且可能早于开渠的沉积。"
+  },
+  "arts-looshaus-reiffenstein": {
+    "id": "arts-looshaus-reiffenstein",
+    "generationHash": "ef38aab19704e2a4a73f04f99407e064fc2356c1666e1e4452b53f7efa7bb2f8",
+    "width": 1600,
+    "height": 2082,
+    "variants": [
+      {
+        "width": 640,
+        "file": "arts-looshaus-reiffenstein-640.webp",
+        "bytes": 75456,
+        "sha256": "5c1aeda6e67a0e3258373e1d53c07181fdd04dd442042adf061b7828489974ac"
+      },
+      {
+        "width": 1280,
+        "file": "arts-looshaus-reiffenstein-1280.webp",
+        "bytes": 214636,
+        "sha256": "9845a32e2491ca5ef14577876b37d6d60e062c7b66b0a87dcd5439013faa5804"
+      }
+    ],
+    "title": "布鲁诺·赖芬施泰因拍摄的卢斯住宅，约 1920–1930 年",
+    "attribution": "Bruno Reiffenstein, 1., Michaelerplatz 3 – Looshaus, Wien Museum, 79000/8879, CC0"
+  },
+  "arts-maya-lin-memorial-submission": {
+    "id": "arts-maya-lin-memorial-submission",
+    "generationHash": "da6cd96e421d1abb6a2e17760fdb57ba57895d65a5da002a05208faaafa92f13",
+    "width": 770,
+    "height": 1024,
+    "variants": [
+      {
+        "width": 640,
+        "file": "arts-maya-lin-memorial-submission-640.webp",
+        "bytes": 32352,
+        "sha256": "0cd79a453d9183145013cde6c91a68e754f5121d26760056c558768297064b1f"
+      }
+    ],
+    "title": "林璎《越战阵亡将士纪念碑》竞赛图 1026，原件扫描",
+    "attribution": "Library of Congress, Prints & Photographs Division, Vietnam Veterans Memorial Fund Collection, LC-DIG-ppmsca-09504"
+  },
+  "arts-rembrandt-three-crosses-fourth": {
+    "id": "arts-rembrandt-three-crosses-fourth",
+    "generationHash": "9523dd49063070b8c86d3d008e6316ed9a00a7b15a80fcbb668bf03d0d9e87a9",
+    "width": 1200,
+    "height": 1039,
+    "variants": [
+      {
+        "width": 640,
+        "file": "arts-rembrandt-three-crosses-fourth-640.webp",
+        "bytes": 78510,
+        "sha256": "ca4f9101d430eaef8394cba8fd5c0520a71d1cb88e384978431fcb0c2b74dae8"
+      }
+    ],
+    "title": "伦勃朗《三座十字架》，第四状态",
+    "attribution": "Rembrandt van Rijn, The Three Crosses, The Metropolitan Museum of Art, 41.1.33, Open Access"
+  },
+  "arts-rembrandt-three-crosses-second": {
+    "id": "arts-rembrandt-three-crosses-second",
+    "generationHash": "3fec76908e64d3ce2735a4917e24cc5bcc5d1e267c94dc530338b7d6dd560e98",
+    "width": 1200,
+    "height": 1045,
+    "variants": [
+      {
+        "width": 640,
+        "file": "arts-rembrandt-three-crosses-second-640.webp",
+        "bytes": 88372,
+        "sha256": "65d138f221c2ad08474c3183d0cb406abd04a4d3f3db913166428fbe4b549b4a"
+      }
+    ],
+    "title": "伦勃朗《三座十字架》，第二状态",
+    "attribution": "Rembrandt van Rijn, The Three Crosses, The Metropolitan Museum of Art, 41.1.31, Open Access"
+  },
+  "chemistry-basf-indigo-label-1900": {
+    "id": "chemistry-basf-indigo-label-1900",
+    "generationHash": "6c91b52f88183ed7be764e7c0adce91b96724608b39796ad8434080d1772e0b7",
+    "width": 1280,
+    "height": 1553,
+    "variants": [
+      {
+        "width": 640,
+        "file": "chemistry-basf-indigo-label-1900-640.webp",
+        "bytes": 113500,
+        "sha256": "7e97e01aca6e997f41365f546fead9513439a9e4be3df0a7ab0512caa8df9e83"
+      },
+      {
+        "width": 1280,
+        "file": "chemistry-basf-indigo-label-1900-1280.webp",
+        "bytes": 360326,
+        "sha256": "b64d598b5e8feb7300eb41e1fe241ce5a83401e2001817fba2154245250cdd9f"
+      }
+    ],
+    "title": "约 1900 年 BASF 合成靛蓝商品标签原件。",
+    "attribution": "Badische Anilin- & Soda-Fabrik, indigo dye label, Ludwigshafen, circa 1900. Courtesy of Science History Institute."
+  },
+  "chemistry-photochromic-glass-patent-cycles": {
+    "id": "chemistry-photochromic-glass-patent-cycles",
+    "generationHash": "b5f8664323cee263a95d42053f5aec21759062a464a0b4c1aa70580881882567",
+    "width": 866,
+    "height": 858,
+    "variants": [
+      {
+        "width": 640,
+        "file": "chemistry-photochromic-glass-patent-cycles-640.webp",
+        "bytes": 33730,
+        "sha256": "d23b45965d8e9f7be021b96d8c7e53306de808f8e802bad582e3317a8b523cb6"
+      }
+    ],
+    "title": "变色玻璃十轮透射率记录，美国专利 US3208860A 原图 1。",
+    "attribution": "W. H. Armistead and S. D. Stookey, Phototropic material and article made therefrom, US 3,208,860, figure 1."
+  },
+  "computer-science-chromium-site-isolation-cost": {
+    "id": "computer-science-chromium-site-isolation-cost",
+    "generationHash": "3e344e6333a5f683d0af12c828ed5f3bd47347d2e3de1606c2db3d0b375724b5",
+    "width": 1440,
+    "height": 1408,
+    "variants": [
+      {
+        "width": 640,
+        "file": "computer-science-chromium-site-isolation-cost-640.webp",
+        "bytes": 30824,
+        "sha256": "6fa4888644834dd654ed723f06bf161063136cd70b776775bc70d643b71932c0"
+      },
+      {
+        "width": 1280,
+        "file": "computer-science-chromium-site-isolation-cost-1280.webp",
+        "bytes": 65526,
+        "sha256": "bcf8139f5912ab11b1a3e5f0fba276fb43c6734a4c8606b58660d82a682839c4"
+      }
+    ],
+    "title": "开启站点隔离后，渲染进程数和总私有内存的相对增幅。采用 2018 年 Windows 上 Chrome 69 的原论文观测数据重绘。",
+    "attribution": "Data: Reis, Moshchuk & Oskov, Site Isolation, USENIX Security 2019, §5.3.1 and Figures 2–3. Chart by Episteme."
+  },
+  "computer-science-gpu-memory-segments": {
+    "id": "computer-science-gpu-memory-segments",
+    "generationHash": "5526a0bca09f835b0263afcf9bb6ab6ce64ac36debf534c1a501b60c0817de6e",
+    "width": 826,
+    "height": 515,
+    "variants": [
+      {
+        "width": 640,
+        "file": "computer-science-gpu-memory-segments-640.webp",
+        "bytes": 15886,
+        "sha256": "5e2211d25d22d18e8091709106308d631c4c6155bb078f2d446673b10f3b8868"
+      }
+    ],
+    "title": "32 个线程各读取 4 字节时，地址对齐与偏移所触及的 32 字节分段。自绘示意。",
+    "attribution": "Episteme diagram from the access model in the NVIDIA CUDA C++ Best Practices Guide 12.6, §§9.2.1.1–2."
+  },
+  "economics-japan-debt-interest-scenario": {
+    "id": "economics-japan-debt-interest-scenario",
+    "generationHash": "6914f0af737cec1e3c65869b3ad745768cbea639b6c1ac10af931c3e93ee222c",
+    "width": 1100,
+    "height": 570,
+    "variants": [
+      {
+        "width": 640,
+        "file": "economics-japan-debt-interest-scenario-640.webp",
+        "bytes": 15862,
+        "sha256": "3f6fd4ef54a6497525f0425c687a24f779b7465e67a282882bfb166179b21ab5"
+      }
+    ],
+    "title": "日本国债利率持续高出基线 1 个百分点时，各财年额外利息支出。原始情景试算重绘。",
+    "attribution": "Data: Japan Ministry of Finance, Fiscal System Council, May 2025, figure II-2-8. Chart redrawn by Episteme."
+  },
+  "economics-prebisch-terms-of-trade": {
+    "id": "economics-prebisch-terms-of-trade",
+    "generationHash": "9732b54ccb4a72b90bbd383d1de0f26fc8f1550b56e9b3df506ba3d37b71707b",
+    "width": 1100,
+    "height": 570,
+    "variants": [
+      {
+        "width": 640,
+        "file": "economics-prebisch-terms-of-trade-640.webp",
+        "bytes": 14534,
+        "sha256": "4297a9bce15ffbc88488cabc4f6c5879adb87fa28f360f57d8793b8bf5bc98c8"
+      }
+    ],
+    "title": "英国贸易价格中的初级品与制成品交换指数，按普雷维什原表 1 重绘。",
+    "attribution": "Data: Raúl Prebisch, The Economic Development of Latin America and Its Principal Problems, United Nations E/CN.12/89/Rev.1, 1950, Table 1."
+  },
+  "education-ai-math-practice-test": {
+    "id": "education-ai-math-practice-test",
+    "generationHash": "bda41266c66eb0e4a59c0310d4bab49b59560f6f0c771c82167fe25e2dd91962",
+    "width": 1500,
+    "height": 1050,
+    "variants": [
+      {
+        "width": 640,
+        "file": "education-ai-math-practice-test-640.webp",
+        "bytes": 21748,
+        "sha256": "39b7b65e860f5addaafacb9af507bd6fa36ec5656f383ab9b6159d43259628a7"
+      },
+      {
+        "width": 1280,
+        "file": "education-ai-math-practice-test-1280.webp",
+        "bytes": 46940,
+        "sha256": "07242456404a4dc6ada90a1bd81dfe9d9821d599ae738bb73537a9628a586e5d"
+      }
+    ],
+    "title": "土耳其高中数学试验。有辅助练习与随后的独立测试分列，点是相对无 AI 对照组的差，线为根据表 1 标准误重算的近似 95% 置信区间。"
+  },
+  "education-rodriguez-funding-components": {
+    "id": "education-rodriguez-funding-components",
+    "generationHash": "806439812f00634d8494d43d9623e9c6d62fd9a4edd5999a1558fbeb79a3950d",
+    "width": 1600,
+    "height": 875,
+    "variants": [
+      {
+        "width": 640,
+        "file": "education-rodriguez-funding-components-640.webp",
+        "bytes": 14196,
+        "sha256": "37bacc5d7bd838f1e1b5ff35b18cdbf79a01c012cf3567406fd7ecb5479377ad"
+      },
+      {
+        "width": 1280,
+        "file": "education-rodriguez-funding-components-1280.webp",
+        "bytes": 28698,
+        "sha256": "c2f53d1e7277e05208c1990307f77c34f11c47ef19ddf319d79b10364e9c300c"
+      }
+    ],
+    "title": "罗德里格斯案援引的两个学区 1967–68 学年生均筹资。分段依次为最低基础项目、地方追加及联邦经费。"
+  },
+  "education-working-memory-probe-layout": {
+    "id": "education-working-memory-probe-layout",
+    "generationHash": "e05bb7d8fcb409f6a087a7d97d0b8e4d580ee1416b43decfc236d69625ab2668",
+    "width": 1600,
+    "height": 1509,
+    "variants": [
+      {
+        "width": 640,
+        "file": "education-working-memory-probe-layout-640.webp",
+        "bytes": 18362,
+        "sha256": "1e86f52ee6dde008bd917dfa4a9dea057806949b0589357f4b5b2b9f3dfee239"
+      },
+      {
+        "width": 1280,
+        "file": "education-working-memory-probe-layout-1280.webp",
+        "bytes": 37390,
+        "sha256": "92f5a27eb2da6f4a3e60b0173fd6fd910795cf9d147b53593b22e0c45dedd8d3"
+      }
+    ],
+    "title": "教学示意图。上图用字母把部位与说明分开，下图将同样的说明放在所指部位旁边。"
+  },
+  "engineering-am-bench-cut-deflection": {
+    "id": "engineering-am-bench-cut-deflection",
+    "generationHash": "99d373c17fac85026098b86a4a13c9431931ff8256121cf33d42143cfa19e6fe",
+    "width": 1320,
+    "height": 860,
+    "variants": [
+      {
+        "width": 640,
+        "file": "engineering-am-bench-cut-deflection-640.webp",
+        "bytes": 14258,
+        "sha256": "b1b7ce553376ab653a6745554b5cd7c87c501314af5a8ae3bfca6d8736a03bc6"
+      },
+      {
+        "width": 1280,
+        "file": "engineering-am-bench-cut-deflection-1280.webp",
+        "bytes": 29354,
+        "sha256": "9f5531905d6a884ac38f472121d9a91e07efd41093205506b1203d2687d91999"
+      }
+    ],
+    "title": "根据 NIST AM-Bench 2018 图 2 标注值重绘。各凸脊的向上变形是切割前后高差，每点为三个测点的平均。"
+  },
+  "human-history-lavoisier-simple-substances-1789": {
+    "id": "human-history-lavoisier-simple-substances-1789",
+    "generationHash": "03032cee7c0a8d8f1796bc57cce8aecbefe6610bcd2f527edd6018739262fc94",
+    "width": 1128,
+    "height": 657,
+    "variants": [
+      {
+        "width": 640,
+        "file": "human-history-lavoisier-simple-substances-1789-640.webp",
+        "bytes": 38574,
+        "sha256": "7467c8b47693ebf98027ee8c938eabbf450e716fc2ac7ed805da681b224b8dd7"
+      }
+    ],
+    "title": "拉瓦锡《化学基础论》1789 年印刷页 192 局部，列出光、热质、氧与当时使用的旧称。",
+    "attribution": "Antoine Laurent de Lavoisier, Traité élémentaire de chimie (1789), vol. 1, p. 192."
+  },
+  "human-history-nippur-carnelian-bead": {
+    "id": "human-history-nippur-carnelian-bead",
+    "generationHash": "9dc29bbf1524d6a88ac10c49d584694f8cbe08d588e1c21b1d02ef88aa5ff23f",
+    "width": 1280,
+    "height": 1293,
+    "variants": [
+      {
+        "width": 640,
+        "file": "human-history-nippur-carnelian-bead-640.webp",
+        "bytes": 22410,
+        "sha256": "f6d636acbc8f1086726f48291192d9772c7db869096bdb581baed54570ec9861"
+      },
+      {
+        "width": 1280,
+        "file": "human-history-nippur-carnelian-bead-1280.webp",
+        "bytes": 85110,
+        "sha256": "41dffb340e11fd48136864232b35621f888a47f88d96b4ceb5e3e5b5db369eab"
+      }
+    ],
+    "title": "尼普尔红玉髓珠，约公元前 2900–2350 年，大都会艺术博物馆 59.41.42。",
+    "attribution": "The Metropolitan Museum of Art, Bead, Rogers Fund, 1959, 59.41.42."
+  },
+  "human-history-pli-survey-density": {
+    "id": "human-history-pli-survey-density",
+    "generationHash": "9f0d467f5c4f0d8f31f77da5a2667de150cad9c27201487f64d7ac95b37d34cc",
+    "width": 1080,
+    "height": 600,
+    "variants": [
+      {
+        "width": 640,
+        "file": "human-history-pli-survey-density-640.webp",
+        "bytes": 9276,
+        "sha256": "d34162cd8dbf65dd6566e5c21815e424347f0d5a68d761ff47c3b9232f44baaf"
+      }
+    ],
+    "title": "危地马拉北部玛雅激光雷达调查中，识别结构的密度随扫描区显著变化。"
+  },
+  "law-green-school-enrollment-page-441": {
+    "id": "law-green-school-enrollment-page-441",
+    "generationHash": "2574d4c899a360336b5c7a9adc9276946640d3650e707ffae00ee69671209d99",
+    "width": 1309,
+    "height": 1359,
+    "variants": [
+      {
+        "width": 640,
+        "file": "law-green-school-enrollment-page-441-640.webp",
+        "bytes": 66748,
+        "sha256": "fd2ef7e745ba10f02d069e056b1d4a91c1143fdb56bd6fc773088a39d6c72d55"
+      },
+      {
+        "width": 1280,
+        "file": "law-green-school-enrollment-page-441-1280.webp",
+        "bytes": 150148,
+        "sha256": "67a00b9b8f8dc8690281b9cdfaeb4e95327f33e81766ccd586a4cedfb0d990f8"
+      }
+    ],
+    "title": "档案原件节选。《美国判例汇编》391 卷第 441 页，格林案意见列出新肯特县择校数据。"
+  },
+  "law-miranda-westover-page-496": {
+    "id": "law-miranda-westover-page-496",
+    "generationHash": "8fae833141874ee2e3b355ccb559959763bbb5d8770c2ccc9a6d55f5f3cfe55a",
+    "width": 1280,
+    "height": 1386,
+    "variants": [
+      {
+        "width": 640,
+        "file": "law-miranda-westover-page-496-640.webp",
+        "bytes": 73452,
+        "sha256": "191b12a2208c1366716f479757246c2ca98d7ae7eb19c6fe1106cd50d0119a73"
+      },
+      {
+        "width": 1280,
+        "file": "law-miranda-westover-page-496-1280.webp",
+        "bytes": 152664,
+        "sha256": "05bd4fe13a26836549011e19d9a0dc9fbfe065f26f50ff931ca543de6c44c0bd"
+      }
+    ],
+    "title": "档案原件节选。《美国判例汇编》384 卷第 496 页，法院在韦斯托弗部分解释连续讯问。"
+  },
+  "law-nix-hedden-opinion": {
+    "id": "law-nix-hedden-opinion",
+    "generationHash": "986b4de486a9ae52bde653e7f58b8ab6121d534222049d8abd4c10e7dd5f17f1",
+    "width": 1307,
+    "height": 1114,
+    "variants": [
+      {
+        "width": 640,
+        "file": "law-nix-hedden-opinion-640.webp",
+        "bytes": 57372,
+        "sha256": "ad7f837d28f87590947b7366af8cf87fcc637dee0d3cae80718e7b5b2617c3ed"
+      },
+      {
+        "width": 1280,
+        "file": "law-nix-hedden-opinion-1280.webp",
+        "bytes": 136036,
+        "sha256": "61819a0b1103552d302e3cec0fad0e5797b6bf49237ec136931a226534ea3d67"
+      }
+    ],
+    "title": "档案原件节选。《美国判例汇编》149 卷第 307 页，尼克斯诉赫登案对餐桌用语的说明。"
+  },
+  "linguistics-russian-blue-color-distance": {
+    "id": "linguistics-russian-blue-color-distance",
+    "generationHash": "64a5631eaf9f33ed5f59fab966b79902656975fb9965372e4f9547de22cde2d8",
+    "width": 1540,
+    "height": 1160,
+    "variants": [
+      {
+        "width": 640,
+        "file": "linguistics-russian-blue-color-distance-640.webp",
+        "bytes": 15316,
+        "sha256": "96b790bcc9e40b204b6c28295e0ba22d2bc25086fd8075741f1b25b854234af7"
+      },
+      {
+        "width": 1280,
+        "file": "linguistics-russian-blue-color-distance-1280.webp",
+        "bytes": 31726,
+        "sha256": "3405663d3e13dfec4ed100c6919c271b60fe948618bd1bb0fe3b3260374fab72"
+      }
+    ],
+    "title": "俄语组在相近蓝色辨别中，无干扰与空间干扰时跨类别反应较快。图为组均值的描述性差值，按原表已舍入的反应时间计算。"
+  },
+  "literature-mendenhall-vanity-fair-word-lengths": {
+    "id": "literature-mendenhall-vanity-fair-word-lengths",
+    "generationHash": "e734885cb84f204d4053a1c6130b777cfb10f0499e086b842b18684ce55d8816",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "width": 640,
+        "file": "literature-mendenhall-vanity-fair-word-lengths-640.webp",
+        "bytes": 13438,
+        "sha256": "90c83e9c93573b98347aab57bb1648fae062674a46bc65d8daa9e70f15998b08"
+      },
+      {
+        "width": 1280,
+        "file": "literature-mendenhall-vanity-fair-word-lengths-1280.webp",
+        "bytes": 26130,
+        "sha256": "0b87b647663e6e65d6d2c7f42bcb4505a5d3eff00edfa93532421dc4fe855d60"
+      }
+    ],
+    "title": "《名利场》两段连续样本各一千词。按门登霍尔 1887 年第 241 页原表重绘，图中仅列 3 至 5 个字母三档。图例括号内是按全部词复算的平均词长（字母数）。"
+  },
+  "literature-odyssey-rooted-bed": {
+    "id": "literature-odyssey-rooted-bed",
+    "generationHash": "233a7cd2e257444db3ff2dc9168de4c805e82d5859c4769d3eda8c4bfee4c6ae",
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      {
+        "width": 640,
+        "file": "literature-odyssey-rooted-bed-640.webp",
+        "bytes": 41792,
+        "sha256": "5d40562fc0861154bc8bdea9d83d3aa6a8b3d8a2d42a7dbd1567530f6012bad3"
+      },
+      {
+        "width": 1280,
+        "file": "literature-odyssey-rooted-bed-1280.webp",
+        "bytes": 138400,
+        "sha256": "708d216af5889763b5708ad90dc466db2d56005b6a6bb0f48139a7b6cc62eb30"
+      }
+    ],
+    "title": "AI 生成示意图。床架的一角接在扎根的橄榄树干上。床柱方位、房间和陈设为插画设定。"
+  },
+  "mathematics-byrne-euclid-ii5": {
+    "id": "mathematics-byrne-euclid-ii5",
+    "generationHash": "b24896d04ee43b383b2990bb12bb242353aa9a9ea322097f0a8b8c79a9af727a",
+    "width": 640,
+    "height": 399,
+    "variants": [
+      {
+        "width": 640,
+        "file": "mathematics-byrne-euclid-ii5-640.webp",
+        "bytes": 26112,
+        "sha256": "6b7c40e0e47a33c9ee4b885dbe1a1167e50d2c12d73ee12d0da870b8f360d671"
+      }
+    ],
+    "title": "1847 年 Byrne 版《几何原本》第 58 页节选。正方形左下蓝块对应两处切点之间的线段所作的小方形。",
+    "attribution": "Oliver Byrne, The First Six Books of the Elements of Euclid (1847). University of British Columbia Library."
+  },
+  "mathematics-leibniz-1684-product-rule": {
+    "id": "mathematics-leibniz-1684-product-rule",
+    "generationHash": "9100dd6697c26f2906f8fc31caebd79a1fbfb2a99d8f9203e911147ab7fed3c3",
+    "width": 1044,
+    "height": 196,
+    "variants": [
+      {
+        "width": 640,
+        "file": "mathematics-leibniz-1684-product-rule-640.webp",
+        "bytes": 21378,
+        "sha256": "112fbecc1395eeb1fb0f1a65ba4f53c23e19f832c6036846615139033e4b8d16"
+      }
+    ],
+    "title": "莱布尼茨《求极大极小的新方法》，1684 年《学艺纪事》第 467 页节选。中间的 Multiplicatio 一行给出乘积微分法。",
+    "attribution": "Gottfried Wilhelm Leibniz, Acta Eruditorum (October 1684), p. 467."
+  },
+  "mathematics-newton-equal-areas-1729": {
+    "id": "mathematics-newton-equal-areas-1729",
+    "generationHash": "e0122aaa53ada9b35ee49175d75bc485f153a259e478768eb666568531762019",
+    "width": 794,
+    "height": 795,
+    "variants": [
+      {
+        "width": 640,
+        "file": "mathematics-newton-equal-areas-1729-640.webp",
+        "bytes": 30636,
+        "sha256": "1044f16c92cd093fce326ce6696d970bd0380fcd52ebf4112597e0643faf58ca"
+      }
+    ],
+    "title": "牛顿《自然哲学的数学原理》1729 年英译本，图版 II 图 5 局部。实线折线与虚线延长给出命题一比较的三角形。",
+    "attribution": "Isaac Newton, The Mathematical Principles of Natural Philosophy, trans. Andrew Motte (1729), Vol. I, Plate II, Fig. 5."
+  },
+  "philosophy-camus-sisyphus-descent": {
+    "id": "philosophy-camus-sisyphus-descent",
+    "generationHash": "1c2d732b72443c56ba27c83d35915617ea38cc42d0004aa1f70501588bbb5979",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "width": 640,
+        "file": "philosophy-camus-sisyphus-descent-640.webp",
+        "bytes": 33612,
+        "sha256": "9407b0b57ddd042d8d9c7f44faf08b4f12e23bf3c851fe5b9cadf97e5c8770d8"
+      },
+      {
+        "width": 1280,
+        "file": "philosophy-camus-sisyphus-descent-1280.webp",
+        "bytes": 143432,
+        "sha256": "0e5e86b352c6ce1bf29509a66805be7a8d9055c9e6b152298c6d90f74a86a449"
+      }
+    ],
+    "title": "AI 生成示意图。石头已经滚到下方，西西弗斯独自沿山路走下去。"
+  },
+  "philosophy-elga-awakenings": {
+    "id": "philosophy-elga-awakenings",
+    "generationHash": "87fdbc00cfbb13e12e14bc96b06dfc7b2b184d04e404c9c76e0a5d96712013e2",
+    "width": 826,
+    "height": 410,
+    "variants": [
+      {
+        "width": 640,
+        "file": "philosophy-elga-awakenings-640.webp",
+        "bytes": 13642,
+        "sha256": "a60347071e1e0333f292f620bc226c923700bc47354633e360df67edb1fce0db"
+      }
+    ],
+    "title": "两轮睡美人思想实验的计数示意。条件为第一次正面、第二次反面。",
+    "attribution": "Episteme diagram derived from the two waking schedules in Adam Elga, “Self-Locating Belief and the Sleeping Beauty Problem” (2000)."
+  },
+  "philosophy-frege-morning-evening-star-1892": {
+    "id": "philosophy-frege-morning-evening-star-1892",
+    "generationHash": "d50e0415c6d8ae13c7917d734520302052486bd627e20e35f0fe1d52f994e7c0",
+    "width": 1440,
+    "height": 360,
+    "variants": [
+      {
+        "width": 640,
+        "file": "philosophy-frege-morning-evening-star-1892-640.webp",
+        "bytes": 19696,
+        "sha256": "fa3353235cb6f62bedbfe5bf55e7bc5e7bff770ab1b8c338c1271391d1a4edac"
+      },
+      {
+        "width": 1280,
+        "file": "philosophy-frege-morning-evening-star-1892-1280.webp",
+        "bytes": 43318,
+        "sha256": "add793e3310bd2394d70318e8f84c45b9a95b7e3753162e950eea5697404d198"
+      }
+    ],
+    "title": "弗雷格《论涵义与指称》1892 年原刊第 27 页页首节选，保留页码和晨星、暮星原文。",
+    "attribution": "Gottlob Frege, Über Sinn und Bedeutung, Zeitschrift für Philosophie und philosophische Kritik, NF 100 (1892), p. 27. Digitized original via Wikimedia Commons."
+  },
+  "philosophy-wetland-recovery-trajectories": {
+    "id": "philosophy-wetland-recovery-trajectories",
+    "generationHash": "ac0655c230b12afc943f1a1c8f23f6342508b252a484bf53629763d6ef0b13a6",
+    "width": 1440,
+    "height": 890,
+    "variants": [
+      {
+        "width": 640,
+        "file": "philosophy-wetland-recovery-trajectories-640.webp",
+        "bytes": 23270,
+        "sha256": "d57689b087914a19649c355a305a38d68e66efe22cd43dfd1ab0ae9d045f868e"
+      },
+      {
+        "width": 1280,
+        "file": "philosophy-wetland-recovery-trajectories-1280.webp",
+        "bytes": 47826,
+        "sha256": "b0d68938d355b73af54ea7c4ce6b3aa62809b2e27b581f4b3b1b79fe6bc774bd"
+      }
+    ],
+    "title": "湿地恢复原论文图 1A。横轴为恢复后年数，零线对应参考湿地。蓝色为水文，绿色为生物结构，橙色为生物地球化学过程。",
+    "attribution": "Moreno-Mateos et al. (2012), Structural and Functional Loss in Restored Wetland Ecosystems, PLOS Biology, Figure 1A. © 2012, CC BY. Cropped from the published figure. <https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.1001247#pbio-1001247-g001>"
+  },
+  "political-science-cbo-fiscal-payment-shifts": {
+    "id": "political-science-cbo-fiscal-payment-shifts",
+    "generationHash": "a77719ba0a1cc508cbfd74b1fad34784df076ab6ee14d178fda8f4dd4e8eafe9",
+    "width": 1436,
+    "height": 863,
+    "variants": [
+      {
+        "width": 640,
+        "file": "political-science-cbo-fiscal-payment-shifts-640.webp",
+        "bytes": 18234,
+        "sha256": "09f4d8d506aa5873d4d370b7c0d949e7954fe416d4713891d46e2ae0a5a8b0b7"
+      },
+      {
+        "width": 1280,
+        "file": "political-science-cbo-fiscal-payment-shifts-1280.webp",
+        "bytes": 37248,
+        "sha256": "597c1df4ff7348d2e286bced5e7eebed23e213376d911d9908f736dbf74db429"
+      }
+    ],
+    "title": "美国 2024 财年支出较上年增加 6,170 亿美元。按 CBO 消除两个跨财年的支付时点影响后，增量为 7,030 亿美元。",
+    "attribution": "Data: Congressional Budget Office, Monthly Budget Review: Summary for Fiscal Year 2024, Table 3 and accompanying text. Redrawn by Episteme."
+  },
+  "political-science-porto-alegre-budget-weights": {
+    "id": "political-science-porto-alegre-budget-weights",
+    "generationHash": "d1f37681242fa706e7e9a9204289f64281112f62f067fe440b41a3bb0552ffe4",
+    "width": 1436,
+    "height": 877,
+    "variants": [
+      {
+        "width": 640,
+        "file": "political-science-porto-alegre-budget-weights-640.webp",
+        "bytes": 18612,
+        "sha256": "abceaf4932db9c6361e73df466eede3853e7cccc4bd236c332d691e276862b19"
+      },
+      {
+        "width": 1280,
+        "file": "political-science-porto-alegre-budget-weights-1280.webp",
+        "bytes": 38396,
+        "sha256": "16dd479917417a21ca2f68efc32bc1e233e7d867bbaec0ca921bd1c5e579b3c7"
+      }
+    ],
+    "title": "参与式预算算分示意。两地区均为假设，权重取自阿雷格里港 2023 年市政规则。"
+  },
+  "psychology-jung-word-association-1910": {
+    "id": "psychology-jung-word-association-1910",
+    "generationHash": "449da0a924589ab388b5c617f431dcbe2e77409dda4512e7f7c3c89d4aab13a2",
+    "width": 1450,
+    "height": 1102,
+    "variants": [
+      {
+        "width": 640,
+        "file": "psychology-jung-word-association-1910-640.webp",
+        "bytes": 32032,
+        "sha256": "9abd6e01982d02555f581ccb0391788a6a621ddb3440c7565924104b623ba04d"
+      },
+      {
+        "width": 1280,
+        "file": "psychology-jung-word-association-1910-1280.webp",
+        "bytes": 80268,
+        "sha256": "7dbd6a8c4dad62bea3a007fd713f3cdf88c3ff59caf265f6f387183a37f3eaca"
+      }
+    ],
+    "title": "荣格 1910 年词语联想记录原图。两道细斜格表示没有作答，实色柱表示留下了反应时间。",
+    "attribution": "C. G. Jung, ‘The Association Method’, The American Journal of Psychology 21(2), 1910, p. 224. Scan from the University of Toronto Libraries copy via Internet Archive and Wikimedia Commons."
+  },
+  "psychology-thorndike-cat-12-trials": {
+    "id": "psychology-thorndike-cat-12-trials",
+    "generationHash": "00703e2f27c485fda68a28591e6f789a600c052cf8fce05b9560408bf1944ac2",
+    "width": 1436,
+    "height": 894,
+    "variants": [
+      {
+        "width": 640,
+        "file": "psychology-thorndike-cat-12-trials-640.webp",
+        "bytes": 15244,
+        "sha256": "b3cefe3072b5f63c944f2841ba5a4a631ef3dde3b2cd4a1a08b727d0d498896b"
+      },
+      {
+        "width": 1280,
+        "file": "psychology-thorndike-cat-12-trials-1280.webp",
+        "bytes": 31036,
+        "sha256": "c5a72eec52e808759a531e1dbd67121265bfa217e3470cf337fe264a89ca1dfd"
+      }
+    ],
+    "title": "桑代克的 12 号猫在 A 箱内的 24 次实测结果重绘。横轴是试验序号。",
+    "attribution": "Data: Edward L. Thorndike, Animal Intelligence (1911), pp. 38–39, Fig. 2, ‘12 in A.’ Redrawn by Episteme."
+  },
+  "religion-ifa-tray-cleveland": {
+    "id": "religion-ifa-tray-cleveland",
+    "generationHash": "64d78a68c632597bc660da88aadcc033f6331bd3db1dabab5c1a3c265e1c79a1",
+    "width": 1600,
+    "height": 1667,
+    "variants": [
+      {
+        "width": 640,
+        "file": "religion-ifa-tray-cleveland-640.webp",
+        "bytes": 51830,
+        "sha256": "a2294520e36affb6325d02ec0ce6de61a5d89e6b0c18bb97cbeebd97eb32733d"
+      },
+      {
+        "width": 1280,
+        "file": "religion-ifa-tray-cleveland-1280.webp",
+        "bytes": 172158,
+        "sha256": "ceddd23c51b6db2b9e76805b613ff8853db08bb121613f757afbfe2b0793be77"
+      }
+    ],
+    "title": "馆藏原件。约鲁巴式伊法占盘，20 世纪，克利夫兰艺术博物馆 1993.235。"
+  },
+  "sociology-census-2000-questions": {
+    "id": "sociology-census-2000-questions",
+    "generationHash": "11e6d72f74a364bd8207b10f8d206bb8ff45dc18fc9e172961a5e6a05c529869",
+    "width": 704,
+    "height": 1384,
+    "variants": [
+      {
+        "width": 640,
+        "file": "sociology-census-2000-questions-640.webp",
+        "bytes": 53418,
+        "sha256": "729de90c2ef9296fcab1edd0664937cd552d222b2515512cae8cf0b8c5d73407"
+      }
+    ],
+    "title": "美国 2000 年个人普查表第 5 和第 6 题，原件节选",
+    "attribution": "U.S. Census Bureau, Census 2000 Individual Census Report, Form D-20A, questions 5–6"
+  },
+  "sociology-dubois-georgia-occupations": {
+    "id": "sociology-dubois-georgia-occupations",
+    "generationHash": "2530d62b4dc54861932c6256e3ce002279347d226fa11f38bf85c1a744a7c3c2",
+    "width": 811,
+    "height": 1024,
+    "variants": [
+      {
+        "width": 640,
+        "file": "sociology-dubois-georgia-occupations-640.webp",
+        "bytes": 34858,
+        "sha256": "f233d1ea14797f6e728b46b3808f0468183fb55839e5398e8007414be146dbb9"
+      }
+    ],
+    "title": "杜波依斯《佐治亚州黑人与白人的职业》，约 1900 年巴黎世博会展板原件",
+    "attribution": "Library of Congress, Prints & Photographs Division, LC-DIG-ppmsca-33889"
+  },
+  "sociology-omb-2024-question": {
+    "id": "sociology-omb-2024-question",
+    "generationHash": "4093364d2a0315e3f699cc637516f7c7fc113d86cb2dda7590d33c5f81c7dd6d",
+    "width": 910,
+    "height": 1453,
+    "variants": [
+      {
+        "width": 640,
+        "file": "sociology-omb-2024-question-640.webp",
+        "bytes": 72786,
+        "sha256": "feda38cb5e9cee97498aa59bc9c424c84ab2ba5e51885955043cded2a0f90338"
+      }
+    ],
+    "title": "美国 2024 年联邦统计标准图 1 合并问法，原件节选",
+    "attribution": "U.S. Office of Management and Budget, 89 FR 22193, Figure 1"
+  },
+  "story-backlit-leaf": {
+    "id": "story-backlit-leaf",
+    "generationHash": "455c37dca0b95694b74b3de186528342ddc00bebacd211322b2c0795bcc8d2c2",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-backlit-leaf-320.webp",
+        "bytes": 6696,
+        "sha256": "07808019c15f34ff6622ddab771f6e27a6f3765c86b8d2d668ad1f3ebbda466b"
+      },
+      {
+        "width": 640,
+        "file": "story-backlit-leaf-640.webp",
+        "bytes": 23380,
+        "sha256": "33ac247a26fe95fafd0c086488af9328a1eb1cafb703458818e18c35b5a2f1be"
+      },
+      {
+        "width": 960,
+        "file": "story-backlit-leaf-960.webp",
+        "bytes": 60750,
+        "sha256": "fd7694fda74cd12d2eced3ae54ffabf7fec5979a1a9ef9bf5f74573bf16ad0f3"
+      }
+    ],
+    "title": "一片透光的绿色叶片与可见叶脉。AI 生成示意图。"
+  },
+  "story-borscht-visit-table": {
+    "id": "story-borscht-visit-table",
+    "generationHash": "274a4f2535b7893c03e18ac20f852ceb82cd15c9f819833c56dbb5148b6d7ee0",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-borscht-visit-table-320.webp",
+        "bytes": 8116,
+        "sha256": "7e81a8669da31af1b40bef082a0be51a823e4eb4c4e92a163d5f04af064d2e92"
+      },
+      {
+        "width": 640,
+        "file": "story-borscht-visit-table-640.webp",
+        "bytes": 22326,
+        "sha256": "c2f2a1b90d0d2a019125f661faadb1a1eb9e810825bebc0fac5b3d68df961495"
+      },
+      {
+        "width": 960,
+        "file": "story-borscht-visit-table-960.webp",
+        "bytes": 49606,
+        "sha256": "fe3b593ab89cec71c5617cc6fa5643ef93af69249444146bce0efbe98c5bfdda"
+      }
+    ],
+    "title": "做客时端汤与放碗的桌面示意。AI 生成示意图。"
+  },
+  "story-bridge-truss": {
+    "id": "story-bridge-truss",
+    "generationHash": "748b91589a7b11c1868533e6a1d125f4602879cee925f02bc0b3f2e173129791",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-bridge-truss-320.webp",
+        "bytes": 6538,
+        "sha256": "9290c395eaa0c6eefaf9d98e5dcc67d38eb04257eb30093ec1f1ef240c58209a"
+      },
+      {
+        "width": 640,
+        "file": "story-bridge-truss-640.webp",
+        "bytes": 17414,
+        "sha256": "4416d6eb974d75143bff19073b00a90a258ec33cb9db73e26b622d95aba97a03"
+      },
+      {
+        "width": 960,
+        "file": "story-bridge-truss-960.webp",
+        "bytes": 34644,
+        "sha256": "b5406de7270a0a9555b7455b299aaff3d989cebbf2e012064a29b40855725ce6"
+      }
+    ],
+    "title": "教学用桥侧桁架模型。AI 生成示意图。"
+  },
+  "story-cave-shadow": {
+    "id": "story-cave-shadow",
+    "generationHash": "5d403b5709ab8fae1878c0441c5fb84a02515d110d432860d3ece3b7b1e0c7a3",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-cave-shadow-320.webp",
+        "bytes": 5424,
+        "sha256": "c1eff2ca4a5475355bddb492f6ae9f71d4feff524cbf74dacc3d6658d2bb6f7f"
+      },
+      {
+        "width": 640,
+        "file": "story-cave-shadow-640.webp",
+        "bytes": 18914,
+        "sha256": "50982f5e146b80667450f7f4f2e87fb4c8d99bd06849bd02d4fb1bb7b661c003"
+      },
+      {
+        "width": 960,
+        "file": "story-cave-shadow-960.webp",
+        "bytes": 62558,
+        "sha256": "2cbbba0685bb742dc537dc846d2daf1a25f2dc33965cd7aad76a3d6fd870b43a"
+      }
+    ],
+    "title": "洞穴比喻里的墙面鸟影示意。AI 生成示意图。"
+  },
+  "story-classroom-time-and-distance": {
+    "id": "story-classroom-time-and-distance",
+    "generationHash": "6fd5cf4dd88dffd6068fe1d98cfe768ba34877be27ffde81c6ef90d683701b0a",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-classroom-time-and-distance-320.webp",
+        "bytes": 8068,
+        "sha256": "0e361ec3aef55ce7efce256a0210baffc83e7f0876e51594d32c6171dab73ebb"
+      },
+      {
+        "width": 640,
+        "file": "story-classroom-time-and-distance-640.webp",
+        "bytes": 20630,
+        "sha256": "ffef7b00ee12a9d025323335c459d3eb5a5272c380673610d8d61380f65318e9"
+      },
+      {
+        "width": 960,
+        "file": "story-classroom-time-and-distance-960.webp",
+        "bytes": 40164,
+        "sha256": "72674300a65ffc63323a20a31fada48af352ee00574f90a45c5170beed074fff"
+      }
+    ],
+    "title": "比较行驶条件的课堂道具。AI 生成示意图。"
+  },
+  "story-compare-rock-textures": {
+    "id": "story-compare-rock-textures",
+    "generationHash": "2a7ff67bb038569cb794de982c30406def064a0e2c679f94bf2ac9c89afab164",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-compare-rock-textures-320.webp",
+        "bytes": 9244,
+        "sha256": "a5552f01de437ae6fd6eb41c9ca9ca9c9c0d27133dad311154e9af8ad9cf03bb"
+      },
+      {
+        "width": 640,
+        "file": "story-compare-rock-textures-640.webp",
+        "bytes": 34270,
+        "sha256": "30d503a43127a28b6c6bdc111b43ba828c53b95be8370584634c8fca1ad655be"
+      },
+      {
+        "width": 960,
+        "file": "story-compare-rock-textures-960.webp",
+        "bytes": 98578,
+        "sha256": "7ed803c605e188239e47b8c6781692aaef9b86fc983ead109e9dfcda83190ba8"
+      }
+    ],
+    "title": "花岗岩、砂岩和片麻岩三种典型纹理的示意。AI 生成示意图。"
+  },
+  "story-cross-check-records": {
+    "id": "story-cross-check-records",
+    "generationHash": "85439d93750a6e638f91186449cfe4fad8ac4a48278929ca49806cc064eba127",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-cross-check-records-320.webp",
+        "bytes": 7104,
+        "sha256": "5ec6c33bbadea0b42df34973b1994c545c4f90a85fa7a3f909619161f4f7cc0c"
+      },
+      {
+        "width": 640,
+        "file": "story-cross-check-records-640.webp",
+        "bytes": 21756,
+        "sha256": "f003638db17c53fafea165c8dbaae422462ee3b7e332b06b43a339066dddfbd3"
+      },
+      {
+        "width": 960,
+        "file": "story-cross-check-records-960.webp",
+        "bytes": 55222,
+        "sha256": "cfed74cf630ff245af13ad353ecfef9e2f156b48984c39743007ae5aa733803f"
+      }
+    ],
+    "title": "教学档案中的登记册、图件与阅读笔记示意。AI 生成示意图。"
+  },
+  "story-crystal-sample": {
+    "id": "story-crystal-sample",
+    "generationHash": "decee6022fa406b943c7bd4dd2d5ccb959be9c7c607988c8e748e28ad7cab4b1",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-crystal-sample-320.webp",
+        "bytes": 3764,
+        "sha256": "d31bafc45013ecdfa25c141996c95e6256835cd0e0971f2bab1e9d391e2b3c70"
+      },
+      {
+        "width": 640,
+        "file": "story-crystal-sample-640.webp",
+        "bytes": 10464,
+        "sha256": "b8c095b849648dbbd8445048d6e9b092c37af6cf6de5517fc0316c9f2dbfa80e"
+      },
+      {
+        "width": 960,
+        "file": "story-crystal-sample-960.webp",
+        "bytes": 24080,
+        "sha256": "991803368d1a04845670759fd36b1aa7bb6aed0965d770aad48a22311b1adb09"
+      }
+    ],
+    "title": "供挑选的带晶面小晶体示意。AI 生成示意图。"
+  },
+  "story-eclipse-overlap": {
+    "id": "story-eclipse-overlap",
+    "generationHash": "25a0da2073902416d80cf657febe6f1c87a19ae5dfb836e41fb4337b111d4cbf",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-eclipse-overlap-320.webp",
+        "bytes": 1544,
+        "sha256": "60447e073ba5cc73ca689199bb0c6b2050b9b51490b550b6ebb3d7d4721245e2"
+      },
+      {
+        "width": 640,
+        "file": "story-eclipse-overlap-640.webp",
+        "bytes": 3184,
+        "sha256": "6eb02d859275a07b3c57b94170af3c8c01c569504fe789135394360c147f96ae"
+      },
+      {
+        "width": 960,
+        "file": "story-eclipse-overlap-960.webp",
+        "bytes": 5568,
+        "sha256": "a0f9a1bb995bbb64e775534a66a240e663e82c4727c6c1aee213f4178143d897"
+      }
+    ],
+    "title": "两个不同大小圆盘的食双星遮掩示意。AI 生成示意图。"
+  },
+  "story-flatbread-griddle": {
+    "id": "story-flatbread-griddle",
+    "generationHash": "b733321098c0599b27d6d0a8580c078c26c94dc61a6d967bac4751d238367f90",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-flatbread-griddle-320.webp",
+        "bytes": 7554,
+        "sha256": "b25a4b274e2d0873fe1ff98d54b0cd8e8716157fa0bdb891a84dc2a3f0249e00"
+      },
+      {
+        "width": 640,
+        "file": "story-flatbread-griddle-640.webp",
+        "bytes": 24248,
+        "sha256": "877df6a3f45608dc8bba73ba9760d3db0cdd34aec20d65c301fe8abdff2b77ec"
+      },
+      {
+        "width": 960,
+        "file": "story-flatbread-griddle-960.webp",
+        "bytes": 71404,
+        "sha256": "1141e0d3f367297d69a5fdf042e4fb5f775ac90bbcc20eb4ccc6cb2af8ea53d3"
+      }
+    ],
+    "title": "薄饼与金属烙板的接触面。AI 生成示意图。"
+  },
+  "story-narrative-ticket-window": {
+    "id": "story-narrative-ticket-window",
+    "generationHash": "bc495e3f2ad7e9f4d4451090995c31d84d68884141bf1b61caedf97c063a5095",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-narrative-ticket-window-320.webp",
+        "bytes": 7450,
+        "sha256": "db4f55bd99bda09a4a1a47efbd519802ee3fb0bb6b4565ac6b0c1e6e412a7690"
+      },
+      {
+        "width": 640,
+        "file": "story-narrative-ticket-window-640.webp",
+        "bytes": 20044,
+        "sha256": "af4722ec8b7cb8270c3bc6b87574c4f86183f81a768cd93305166377c6de3ead"
+      },
+      {
+        "width": 960,
+        "file": "story-narrative-ticket-window-960.webp",
+        "bytes": 42568,
+        "sha256": "d919cff3d1ae9c28507f72718095a10a7853c40cd01e6271e8a8695b74b7ba07"
+      }
+    ],
+    "title": "从等候者一侧看售票窗的虚构场景。AI 生成示意图。"
+  },
+  "story-oil-water-emulsion": {
+    "id": "story-oil-water-emulsion",
+    "generationHash": "891e04d54dedb696b37ee5ac0db17b77f9c4628e096448120cd43ce449242464",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-oil-water-emulsion-320.webp",
+        "bytes": 4630,
+        "sha256": "d6017eeb52362b60da4bc2a91bd4e1a1780fa7185df9e007612f213bd687b92e"
+      },
+      {
+        "width": 640,
+        "file": "story-oil-water-emulsion-640.webp",
+        "bytes": 13210,
+        "sha256": "e84a2cb139b06625c9899bf63aff7b5bcf7f6ef7777d6cd5e516f4860d446ae2"
+      },
+      {
+        "width": 960,
+        "file": "story-oil-water-emulsion-960.webp",
+        "bytes": 28078,
+        "sha256": "44d580fd57c9c341b1d119e1ebb9c4d7929d940ec092a2739914dbc01669af94"
+      }
+    ],
+    "title": "油水静置分层与刚摇匀时短暂分散的外观。AI 生成示意图。"
+  },
+  "story-probability-coins": {
+    "id": "story-probability-coins",
+    "generationHash": "67485562b680ed25dba5beaabf29a04c4de87be88608800a30799d64574a26c5",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-probability-coins-320.webp",
+        "bytes": 5802,
+        "sha256": "bb815d0418827c6673e83dc47a6a76d353d2352c7c9cb54a845bee6e0918c5ed"
+      },
+      {
+        "width": 640,
+        "file": "story-probability-coins-640.webp",
+        "bytes": 17816,
+        "sha256": "d8599c69aabd869bcefa3a7341fa0cae78dd4a98ae5df0682191ac3a599bc067"
+      },
+      {
+        "width": 960,
+        "file": "story-probability-coins-960.webp",
+        "bytes": 45470,
+        "sha256": "35c6beb2619a8143a0c9c68fcb2c4017a42dd64898c88597d3ac7168df2ab998"
+      }
+    ],
+    "title": "用不同面朝向摆放的两枚圆形筹码。AI 生成示意图。"
+  },
+  "story-rice-milling-stages": {
+    "id": "story-rice-milling-stages",
+    "generationHash": "a28a3dafb8ac5d3cfb5b7d7fac9958699d94ff33266a2af9af2612e49c635579",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-rice-milling-stages-320.webp",
+        "bytes": 7216,
+        "sha256": "37e69aea22983b3a8de4ad350b35be95e9d2eb5aed6b213b0d1b9dfb1686c031"
+      },
+      {
+        "width": 640,
+        "file": "story-rice-milling-stages-640.webp",
+        "bytes": 21432,
+        "sha256": "3ccfb5e23d8f6a514a9adefc4b4577fe26f3f018d675c273338091d17ac186a2"
+      },
+      {
+        "width": 960,
+        "file": "story-rice-milling-stages-960.webp",
+        "bytes": 48490,
+        "sha256": "52e333770988684115607084f3c95720da823be755f7bb03e5c819d59bbeaeb9"
+      }
+    ],
+    "title": "稻谷、糙米至白米的不同加工状态。AI 生成示意图。"
+  },
+  "story-rice-slurry-steaming": {
+    "id": "story-rice-slurry-steaming",
+    "generationHash": "3c6c5c59cba5f61751c5eb5345da2a56b54dab04244875ca50fcb4b77c80c6e6",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-rice-slurry-steaming-320.webp",
+        "bytes": 7578,
+        "sha256": "67bf9daa309829831365299adfb12fdaee17bd5b2dae452d781b1970c4de3c60"
+      },
+      {
+        "width": 640,
+        "file": "story-rice-slurry-steaming-640.webp",
+        "bytes": 19792,
+        "sha256": "8c76784fe9e62877f5cb68cab541e078103e5d0cdd86a314d1d253fe177e99fa"
+      },
+      {
+        "width": 960,
+        "file": "story-rice-slurry-steaming-960.webp",
+        "bytes": 41480,
+        "sha256": "dd5994bf686f3e78e32c33285fa4f8d26fe3de416ad25ac0b1284eebd271b59e"
+      }
+    ],
+    "title": "同一类米浆加热前的流动状态与蒸熟后能揭起的薄片。AI 生成示意图。"
+  },
+  "story-service-window": {
+    "id": "story-service-window",
+    "generationHash": "a6d148af3e8be5d1398c3087f00167b85110652f77d6a866d9c8cfc55780918c",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-service-window-320.webp",
+        "bytes": 7918,
+        "sha256": "a5767111fa182d1bd771f30b12c5d4b6bbb194298109a0e25ea92f86a192031a"
+      },
+      {
+        "width": 640,
+        "file": "story-service-window-640.webp",
+        "bytes": 20142,
+        "sha256": "66642b340eeadcd4998f7e94036067298345f45eb1303a91ed61222776370239"
+      },
+      {
+        "width": 960,
+        "file": "story-service-window-960.webp",
+        "bytes": 41726,
+        "sha256": "23a4439e7eee790d2909846aa87f9a7c96785c4cd85e81e83361a97a4648e315"
+      }
+    ],
+    "title": "供观察练习使用的虚构办事窗口。AI 生成示意图。"
+  },
+  "story-shellfish-cold-and-hot-stations": {
+    "id": "story-shellfish-cold-and-hot-stations",
+    "generationHash": "807cf2b7c599c46ac8c7f95e6265cfd40cef85b6ce4b45efc2e45950c7120d1c",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-shellfish-cold-and-hot-stations-320.webp",
+        "bytes": 12228,
+        "sha256": "f7beb70fb3367524af42d070a55b3aa0d9abd4d2e6e5e509d7f85e8eec4e7bb5"
+      },
+      {
+        "width": 640,
+        "file": "story-shellfish-cold-and-hot-stations-640.webp",
+        "bytes": 33076,
+        "sha256": "0fde59a5205212864900b6c461f313a3d87a99d1118e92cbc1613ea7135db373"
+      },
+      {
+        "width": 960,
+        "file": "story-shellfish-cold-and-hot-stations-960.webp",
+        "bytes": 76642,
+        "sha256": "9b672be26bb163538467058313e545166160c80f9e5ff73bb0eba8d4e845cab2"
+      }
+    ],
+    "title": "摊位上的生熟食材分区。AI 生成示意图。"
+  },
+  "story-sorting-pieces": {
+    "id": "story-sorting-pieces",
+    "generationHash": "4c4338b1b6ffd6e881524a18a39dde0a32c2be71d5174ca881fb303214c398e5",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-sorting-pieces-320.webp",
+        "bytes": 2446,
+        "sha256": "4a00d72e3d4ea0e32cdce01a3874d90435bab43ea0e0d46a5f4cf0e3a0bce307"
+      },
+      {
+        "width": 640,
+        "file": "story-sorting-pieces-640.webp",
+        "bytes": 6548,
+        "sha256": "a302b7f526de4b45c5c4e45f347f7c878e2d38f9e585b1e8d17122297e9ce4cb"
+      },
+      {
+        "width": 960,
+        "file": "story-sorting-pieces-960.webp",
+        "bytes": 15332,
+        "sha256": "8c4260875bef4757de4b9bf9fac3d21f1aa76ad92bdcc1c758cf8a8af964ea16"
+      }
+    ],
+    "title": "用于比较高度和次序的一排木块。AI 生成示意图。"
+  },
+  "story-street-food-stall-layout": {
+    "id": "story-street-food-stall-layout",
+    "generationHash": "f6b8ae20338d754559b2d763333da37183810649c00edf0a8cc969d854b86e76",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-street-food-stall-layout-320.webp",
+        "bytes": 11058,
+        "sha256": "1b810dc9e5073d30c9400f8760772f05e614900e4c838002d0ea69d08a7ae8a6"
+      },
+      {
+        "width": 640,
+        "file": "story-street-food-stall-layout-640.webp",
+        "bytes": 35576,
+        "sha256": "714d4b0e47adaaba90d0a0bb3fcc82b7bb31907ce3c0077d297835ed9804f96f"
+      },
+      {
+        "width": 960,
+        "file": "story-street-food-stall-layout-960.webp",
+        "bytes": 96834,
+        "sha256": "29513363e21b2218ebb26b1cf8d630d1807f5f36483a1a6f626f4b45f5c15eac"
+      }
+    ],
+    "title": "贴近街墙的移动食摊与留出的人行道。AI 生成示意图。"
+  },
+  "story-string-hopper-press": {
+    "id": "story-string-hopper-press",
+    "generationHash": "4a0d5c9096818caedee0f95354683e03fd5c3aa82541829a607645e310632b0a",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-string-hopper-press-320.webp",
+        "bytes": 11222,
+        "sha256": "92f20693eaa8faccd5db09dab5656b2e09bc0883b6be93505d4b486e4ec6a2ea"
+      },
+      {
+        "width": 640,
+        "file": "story-string-hopper-press-640.webp",
+        "bytes": 32002,
+        "sha256": "79e5e59bd909d26a19024e23a43dc8220cfb7cca0235b5edc1207deeb1dcc1c4"
+      },
+      {
+        "width": 960,
+        "file": "story-string-hopper-press-960.webp",
+        "bytes": 76056,
+        "sha256": "a25eec061fffc02584d7e0e29954ecd1446cf3831b42430dfe88c92f20177fa7"
+      }
+    ],
+    "title": "米线压具的分件和竹托垫上已经成形的细丝。AI 生成示意图。"
+  },
+  "story-vinegar-label-and-ph": {
+    "id": "story-vinegar-label-and-ph",
+    "generationHash": "1a7bb54e63816b4d1154c4213700ca227df2f19fd78a35b3554cee4a20d23664",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "story-vinegar-label-and-ph-320.webp",
+        "bytes": 4886,
+        "sha256": "efe31fd50f343a2011ee54b3825abd401fdaac40a0dd73c6a00b4fddfbd98098"
+      },
+      {
+        "width": 640,
+        "file": "story-vinegar-label-and-ph-640.webp",
+        "bytes": 12948,
+        "sha256": "e71cb9e76e1b991915bef7319177b79b86516c280f2fb252118a05cb2c5708d2"
+      },
+      {
+        "width": 960,
+        "file": "story-vinegar-label-and-ph-960.webp",
+        "bytes": 25572,
+        "sha256": "4af51de18432b5fe0bf02b0b838d6306b51ca92a887349d9e1c7cfb795efe975"
+      }
+    ],
+    "title": "用酸碱度计观察两杯醋样。AI 生成示意图。"
+  },
+  "subject-anthropology": {
+    "id": "subject-anthropology",
+    "generationHash": "82c6bfbb66c72ac7af2c802505e64c0de9c701694fbcb48a9fb342276d427e85",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-anthropology-320.webp",
+        "bytes": 13274,
+        "sha256": "788e117f458d9fda8b7774c3800be21331389bfd348ea0b2aee7754b7d9e821a"
+      },
+      {
+        "width": 640,
+        "file": "subject-anthropology-640.webp",
+        "bytes": 51492,
+        "sha256": "1501d69c410bc43c200b7a9f17e121a1c59567e54d4757d840e877f8ef05402a"
+      },
+      {
+        "width": 960,
+        "file": "subject-anthropology-960.webp",
+        "bytes": 143026,
+        "sha256": "ec4070dcbeddefaa371f2626014ef9f45e1ecc63d41cd96d1bfe6d605f5a799a"
+      }
+    ],
+    "title": "发掘剖面中的陶片与比例尺。AI 生成示意图。"
+  },
+  "subject-arts": {
+    "id": "subject-arts",
+    "generationHash": "c67d9c6d7936491eef42deeabcacb7b49f8dab923969a42ded1e6d586c5b71aa",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-arts-320.webp",
+        "bytes": 14132,
+        "sha256": "648f71dfed0e1e6f85523c0bf77e12e230abde82815b1f5da20872ebd901f1d7"
+      },
+      {
+        "width": 640,
+        "file": "subject-arts-640.webp",
+        "bytes": 43702,
+        "sha256": "f7af424ccd39b54b5cc10725f5fe11abd12fcc9473188787663a0688a0f580dc"
+      },
+      {
+        "width": 960,
+        "file": "subject-arts-960.webp",
+        "bytes": 111600,
+        "sha256": "116f5093749351889c0228da8732d838e4d326900831302543650237abcb292f"
+      }
+    ],
+    "title": "版画工作台上的版、纸与滚筒。AI 生成示意图。"
+  },
+  "subject-economics": {
+    "id": "subject-economics",
+    "generationHash": "48c858d029de8c267dc492cfe98be98f0431c83be3d218799237202419027d89",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-economics-320.webp",
+        "bytes": 15986,
+        "sha256": "db782d058f681c53e1c42a99665ec054c814aa0a7607cda3878604f7fa38f79b"
+      },
+      {
+        "width": 640,
+        "file": "subject-economics-640.webp",
+        "bytes": 41970,
+        "sha256": "3f4e7f53de75f73b238ddf786773aa423b73a322cf98b3df0bd084c131c2bf23"
+      },
+      {
+        "width": 960,
+        "file": "subject-economics-960.webp",
+        "bytes": 90986,
+        "sha256": "f19a73017a21c0659fb3e5d9e9403e186eb002e0a8d89978ef46ead68323744d"
+      }
+    ],
+    "title": "批发市场的生鲜供应。AI 生成示意图。"
+  },
+  "subject-law": {
+    "id": "subject-law",
+    "generationHash": "44f310d793239fe94065272e1fce46fc96f2f6da2c283b000ade57db17d4daaa",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-law-320.webp",
+        "bytes": 6474,
+        "sha256": "e61c2e49999454bb985324de561b06f05ef52a6e909f76e26e53fa308ae5108b"
+      },
+      {
+        "width": 640,
+        "file": "subject-law-640.webp",
+        "bytes": 18400,
+        "sha256": "ba39b9650b7d4d93a39a261af9245397acef4b1fc4f524a7d386378b3ce0e591"
+      },
+      {
+        "width": 960,
+        "file": "subject-law-960.webp",
+        "bytes": 40680,
+        "sha256": "b2b34884df96c0dd5d73d1eccfe3b2a8612b28a13a16f942621548ba1f847b60"
+      }
+    ],
+    "title": "空庭的审判席与旁听区。AI 生成示意图。"
+  },
+  "subject-linguistics": {
+    "id": "subject-linguistics",
+    "generationHash": "306ac228791f5f32bb519cd919916f2c720167931e44ffff67ed59e60c57991e",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-linguistics-320.webp",
+        "bytes": 4132,
+        "sha256": "afb3da3ae593c702a37612115c2cca1c3988f127e887f9665d768498e7446ccc"
+      },
+      {
+        "width": 640,
+        "file": "subject-linguistics-640.webp",
+        "bytes": 11160,
+        "sha256": "169bfe33b5155487e167a843538f8701b4f44a5b45068689727e18762df38451"
+      },
+      {
+        "width": 960,
+        "file": "subject-linguistics-960.webp",
+        "bytes": 24850,
+        "sha256": "96ce34e4581d3b1e26f2abfb354d4064ac44da74c9ed287b5a3bcfb637b57993"
+      }
+    ],
+    "title": "语言记录中的话筒与发音者。AI 生成示意图。"
+  },
+  "subject-medicine": {
+    "id": "subject-medicine",
+    "generationHash": "56f1f3ca7bf3bdac000ce95f50a433b60d0cf3592ee6491efa01e01e3904d4d8",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-medicine-320.webp",
+        "bytes": 5598,
+        "sha256": "9ce55a765b5491365e9870ae974b8657e951b9db278238f996286b74e35c7b4c"
+      },
+      {
+        "width": 640,
+        "file": "subject-medicine-640.webp",
+        "bytes": 13390,
+        "sha256": "f8c77dbbb19f93c0201e968a417173c2283d205b75e620670e53a86921374f65"
+      },
+      {
+        "width": 960,
+        "file": "subject-medicine-960.webp",
+        "bytes": 28290,
+        "sha256": "478e9494aa66e60185eba1ce25c86a0f8bb67d4f14437ccba943fbcc7ceff758"
+      }
+    ],
+    "title": "测量血压所用的上臂袖带与指针压力计。AI 生成示意图。"
+  },
+  "subject-physics": {
+    "id": "subject-physics",
+    "generationHash": "dfaca122cae3a985fe4367d3a7bd63f99288472b571196aea320985824d3867d",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-physics-320.webp",
+        "bytes": 7798,
+        "sha256": "9f9ca076cdd2d3617581fa81c757d0516af0b3be9fba0739a96818d2057678e9"
+      },
+      {
+        "width": 640,
+        "file": "subject-physics-640.webp",
+        "bytes": 20240,
+        "sha256": "957693abdc3229688be1bff61de72260168d2067f0e694d277693297a6bad4ad"
+      },
+      {
+        "width": 960,
+        "file": "subject-physics-960.webp",
+        "bytes": 40430,
+        "sha256": "0dc2d899ff819df6f74e2c147ce7c985130d264ed7b9bc0067dd0e5485028018"
+      }
+    ],
+    "title": "双波源在水面形成相交的波纹。AI 生成示意图。"
+  },
+  "subject-political-science": {
+    "id": "subject-political-science",
+    "generationHash": "b2ec23d828b877496a96b81f8153b3bd5f9da0313157eeba127d9cafa847a0d3",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-political-science-320.webp",
+        "bytes": 9102,
+        "sha256": "505df44d49b77dcfb8d2ad21b6d54095f9ea88842635c3a2b4ac247b6f285f76"
+      },
+      {
+        "width": 640,
+        "file": "subject-political-science-640.webp",
+        "bytes": 24382,
+        "sha256": "088081fcf2b0773f116753dd6351c5c49436633fa3a7336c26ac048789d25cb2"
+      },
+      {
+        "width": 960,
+        "file": "subject-political-science-960.webp",
+        "bytes": 53284,
+        "sha256": "50e9eb2a666ad89c774c838891463ccc47cc43da8d3f07b1912061499c039ad8"
+      }
+    ],
+    "title": "议事厅中的环形席位。AI 生成示意图。"
+  },
+  "subject-psychology": {
+    "id": "subject-psychology",
+    "generationHash": "cdaa19d5ee42b713b860bc9fe07af4931d2d1825c93688a10f61e1edd27d5771",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-psychology-320.webp",
+        "bytes": 2974,
+        "sha256": "ce18525b45745298c51bbad1cfafa073d61c8924f93e9b7a43b2a3c211791419"
+      },
+      {
+        "width": 640,
+        "file": "subject-psychology-640.webp",
+        "bytes": 7448,
+        "sha256": "8af88f10ccfdb09aaf970188b77f59082cd3d15275b93e4eab2fb88bd2a8cab8"
+      },
+      {
+        "width": 960,
+        "file": "subject-psychology-960.webp",
+        "bytes": 16518,
+        "sha256": "6bfeeaeae6e95ade9a687a37b3df530fe31b30b29869a7cc384b9009903da1ea"
+      }
+    ],
+    "title": "木方块在不同光照下的投影。AI 生成示意图。"
+  },
+  "subject-religion": {
+    "id": "subject-religion",
+    "generationHash": "da8d503b1018c7b98542104f36d6e8ce94ee19a42e9965637ea8802805942429",
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "width": 320,
+        "file": "subject-religion-320.webp",
+        "bytes": 13062,
+        "sha256": "be8101670f7f7d7d3d1a1a36984a94473f542b8eadef551e7a0c5cf9daa973b5"
+      },
+      {
+        "width": 640,
+        "file": "subject-religion-640.webp",
+        "bytes": 41706,
+        "sha256": "5dfeefa59f68d73d9fe81ac230b798a966c442f88278d1b78931435e816c45fc"
+      },
+      {
+        "width": 960,
+        "file": "subject-religion-960.webp",
+        "bytes": 103714,
+        "sha256": "dc236d26ef1cbb4ab6ecafe4c6a519db2faa1aa8264ac081e860d29c95582419"
+      }
+    ],
+    "title": "院落中的石水钵。AI 生成示意图。"
   }
 }

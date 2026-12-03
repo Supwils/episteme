@@ -32,6 +32,8 @@ related: [canon-wars, how-readers-make-meaning, close-reading]
 
 ELIZA 证明：一段看起来像对话的文本，可以在没有意图说话者的条件下被生成，并且仍然被当成对话来读。它并不证明后来的大模型只是同一程序放大。没变的是：流畅不等于有人在说。
 
+可以拿一句自编的话按论文第 37 页的简化规则走一次。输入 `I am tired`，脚本识别 `I am` 后保留 `tired`，把它填进问句，得到 `How long have you been tired?`。把输入改成 `I am awake`，问句只替换最后那个词。这个演示只用论文讲解用的一条规则。读者听见追问的语气时，可以指认其中哪些词来自说话者、哪些来自写脚本的人。要研究完整的 DOCTOR 对话，还得考察多个符合条件的关键词由谁先匹配。[魏泽鲍姆论文，第 37 页的拆分与重组](https://courses.cs.umbc.edu/471/papers/weizenbaum.eliza.1966.pdf#page=2)
+
 ## 下一词预测，不是一位隐藏的作者
 
 下一词预测比聊天机器人更老。一九五一年一月，《贝尔系统技术期刊》第三十卷第一期刊出克劳德·香农（Claude E. Shannon）的《印刷英语的预测与熵》（"Prediction and Entropy of Printed English"）。他让受试者在已知前文的条件下猜下一个字母，用猜对的难度来估计英语的熵。实验测的是统计可预测性，不是某位作者当时想说什么。

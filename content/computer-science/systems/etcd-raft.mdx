@@ -225,7 +225,7 @@ leader 直接返回本地状态机的值会违反它，原因前面说过——�
 | `mod_revision` | 该 key 最后一次被修改时的全局 revision | 单 key |
 | `version` | 该 key 自创建以来被修改的次数，删除后重建归 1 | 单 key |
 
-Kubernetes 的 `resourceVersion` 就是 etcd 的全局 revision。它全局单调、可比较、可以当作时间轴上的一个点——这三条性质是控制器模式能成立的全部基础。
+Kubernetes 客户端通过 API 返回的 `resourceVersion` 接续列表与监听。这个字符串要原样传回服务器。当前 kube-apiserver 的文档允许比较同一 API 组和资源类型的版本，扩展 API 有附加条件，跨资源类型的版本没有共同的排序保证。[Kubernetes API 对资源版本的约定](https://kubernetes.io/docs/reference/using-api/api-concepts/#resource-versions)
 
 ### watch 不是"订阅未来"
 
@@ -233,7 +233,7 @@ Kubernetes 的 `resourceVersion` 就是 etcd 的全局 revision。它全局单�
 etcdctl watch --rev 8000 --prefix /registry/pods
 ```
 
-这条命令的语义是：**从 revision 8000 开始，先把 8000 之后已经发生的事件按序回放，放完之后转入实时推送。** 它是一条从某个时间点开始的连续事件流，不是"从现在起通知我"。
+这条命令的语义是：**从 revision 8000 开始，先把 8000 及之后已经发生的事件按序回放，放完之后转入实时推送。** 它是一条从某个时间点开始的连续事件流，不是"从现在起通知我"。
 
 这正是 informer 的 `list-then-watch` 能做到不漏事件的原因：list 返回数据的同时返回一个 revision，watch 从这个 revision 之后接上，两者之间**没有窗口**。同一个事务里改的多个 key，会作为同一 revision 的一批事件一起到达，所以也不存在"看到一半"的中间态。控制器模式要求"重新读一遍当前状态就能正确工作"，而 watch 只负责叫醒它——但如果事件流能断在中间且客户端察觉不到，这个模型就塌了。MVCC 提供的连续 revision 轴，正是"察觉得到"的来源。
 
@@ -248,6 +248,12 @@ etcd 为此加了两个补丁：`WithProgressNotify`（长期无事件时也周�
 租约（lease）是另一个被 Kubernetes 大量使用的原语：key 可以绑定到一个有 TTL 的租约上，租约过期，挂在它下面的所有 key 一起被删。leader 选举、节点心跳都建在这上面。
 
 ---
+
+### 一个 watch 没收到变化，客户端能把恢复点向前推吗？
+
+设客户端只关心库存键，最后收到的库存更新是 revision 51。随后很多事务只修改别的键，库存监听仍然安静。etcd 的 API 保证，如果这个监听收到进度通知 revision 73，在它监听范围内，直到 73 的事件都已经交付。只要历史仍在，断开后可以从 74 接续。单凭别处的线性一致读已经看到 73，不能把这条监听也当成已追到 73。[etcd 3.6 官方 API 保证，「Watch APIs」](https://etcd.io/docs/v3.6/learning/api_guarantees/#watch-apis)
+
+这是库存的合成例子。真实的恢复要记录通知属于哪条监听和哪个范围。落后到历史已被压缩之后需要重新读取快照；收到进度通知意味着已越过一段当前没有匹配事件的历史。
 
 ## 六、为什么它明确不适合当通用数据库
 

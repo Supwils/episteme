@@ -59,6 +59,12 @@ related:
 
 现场研究往后还需要把孔位、温度、裂隙和出流量放在同一幅图上。某个孔取到蛇纹石化的岩石，能约束过去水进入过该种岩石。若在有水流过的裂隙附近取得时序记录，还能分辨目前依然活跃的路径。要算整片热液场的热量输送，还得知道各处流量，含有多少热量的一小股高温水和大量稍暖的弥散出流，对总量可以有迥异的贡献。白塔标出了混合物从地下抵达海床的位置，地下供水和热量的账则仍有空白。[4][6][7]
 
+### 还没看到喷口，怎样靠水柱把搜索范围缩小？
+
+看[German 等开曼海隆原始调查图 2A 与图 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC2922602/)。图 2A 的 Piccard 剖面中，约 3,900 米和 4,250 米的两层羽流都出现颗粒散射、总可溶铁与氦同位素异常。图 4 来自另一次剖面测量，约 4,400–4,500 米深处测到浮升羽流信号。后者帮助把约 5,000 米深海底的来源缩小到约 250 米范围。
+
+先为三种传感或采样量分别标注位置，再把海底推断范围画在另一层。水柱观测可以检验热液来源的解释，喷口在哪里和喷出流体多热仍需到海底直接查。这样能用剖面追踪发现过程，也能区分照片取得前后各自具备什么证据。
+
 ## 跨域连接
 
 - **[[acids-and-bases|酸碱与溶液平衡]]**让烟囱的外形与水样联系起来。pH 改变海水中溶解无机碳在几种形态之间的比例，钙、镁与周边海水也在混合前沿相遇。一块已经长成的碳酸盐能保存那里的反应结果。溶液中不同矿物各自达到饱和的时刻和位置，还会随着流路、温度和混合量变化，这解释了塔壁上隔得很近的两处为什么会长出不同矿物。
@@ -68,10 +74,10 @@ related:
 
 ## 参考文献
 
-[1] Kelley, D. S., et al. (2001). [An off-axis hydrothermal vent field near the Mid-Atlantic Ridge at 30° N](https://fire.biol.wwu.edu/cmoyer/zztemp_fire/biol508_W02/Kelley_01_lostcity.pdf). *Nature*, 412, 145–149. 见图 1–3 和表 1。
-[2] Kelley, D. S., et al. (2005). [A serpentinite-hosted ecosystem: The Lost City hydrothermal field](https://pubmed.ncbi.nlm.nih.gov/15746419/). *Science*, 307, 1428–1434. 见喷口温度、pH 和矿物组成报告。
-[3] Ludwig, K. A., et al. (2006). [Formation and evolution of carbonate chimneys at the Lost City Hydrothermal Field](https://www.pmel.noaa.gov/public/pmel/publications-search/search_abstract.php?fmContributionNum=2973). *Geochimica et Cosmochimica Acta*, 70, 3625–3645. 烟囱沉淀的位置、矿相及后续演化。
-[4] McCaig, A. M., Lang, S. Q., Blum, P., et al. (2025). [Site U1601](https://publications.iodp.org/proceedings/399/104/399_104.html). *Proceedings of the International Ocean Discovery Program*, 399. 见 Operations、Igneous petrology、Alteration petrology。
-[5] Lissenberg, C. J., et al. (2024). [A long section of serpentinized depleted mantle peridotite](https://eprints.whiterose.ac.uk/id/eprint/227502/1/Science%20paper%20FINAL%20combined%20PDF.pdf). *Science*, 385, 623–629. 见图 1 与正文的岩芯描述。
-[6] Lowell, R. P. (2017). [A fault-driven circulation model for the Lost City Hydrothermal Field](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2016GL072326). *Geophysical Research Letters*, 44, 2703–2709. §2、表 1、§5 和附录 A。
-[7] Ludwig, K. A., et al. (2011). [U–Th systematics and ²³⁰Th ages of carbonate chimneys at the Lost City Hydrothermal Field](https://experts.umn.edu/en/publications/u-th-systematics-and-sup230sup-th-ages-of-carbonate-chimneys-at-t/). *Geochimica et Cosmochimica Acta*, 75, 1869–1888. 见校正后的烟囱碳酸盐年龄。
+[1] Kelley, D. S., et al. (2001). [An off-axis hydrothermal vent field near the Mid-Atlantic Ridge at 30° N](https://fire.biol.wwu.edu/cmoyer/zztemp_fire/biol508_W02/Kelley_01_lostcity.pdf). _Nature_, 412, 145–149. 见图 1–3 和表 1。
+[2] Kelley, D. S., et al. (2005). [A serpentinite-hosted ecosystem: The Lost City hydrothermal field](https://pubmed.ncbi.nlm.nih.gov/15746419/). _Science_, 307, 1428–1434. 见喷口温度、pH 和矿物组成报告。
+[3] Ludwig, K. A., et al. (2006). [Formation and evolution of carbonate chimneys at the Lost City Hydrothermal Field](https://www.pmel.noaa.gov/public/pmel/publications-search/search_abstract.php?fmContributionNum=2973). _Geochimica et Cosmochimica Acta_, 70, 3625–3645. 烟囱沉淀的位置、矿相及后续演化。
+[4] McCaig, A. M., Lang, S. Q., Blum, P., et al. (2025). [Site U1601](https://publications.iodp.org/proceedings/399/104/399_104.html). _Proceedings of the International Ocean Discovery Program_, 399. 见 Operations、Igneous petrology、Alteration petrology。
+[5] Lissenberg, C. J., et al. (2024). [A long section of serpentinized depleted mantle peridotite](https://eprints.whiterose.ac.uk/id/eprint/227502/1/Science%20paper%20FINAL%20combined%20PDF.pdf). _Science_, 385, 623–629. 见图 1 与正文的岩芯描述。
+[6] Lowell, R. P. (2017). [A fault-driven circulation model for the Lost City Hydrothermal Field](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2016GL072326). _Geophysical Research Letters_, 44, 2703–2709. §2、表 1、§5 和附录 A。
+[7] Ludwig, K. A., et al. (2011). [U–Th systematics and ²³⁰Th ages of carbonate chimneys at the Lost City Hydrothermal Field](https://experts.umn.edu/en/publications/u-th-systematics-and-sup230sup-th-ages-of-carbonate-chimneys-at-t/). _Geochimica et Cosmochimica Acta_, 75, 1869–1888. 见校正后的烟囱碳酸盐年龄。

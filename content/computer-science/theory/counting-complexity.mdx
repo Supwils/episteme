@@ -57,6 +57,12 @@ $n\times n$ 矩阵 $A$ 的行列式是 $\sum_{\sigma\in S_n}\mathrm{sgn}(\sigma)
 
 积和式模 2 等于行列式模 2，因为 $-1\equiv1\pmod 2$。上面的全 1 矩阵若改取模 4，积和式余数是 2，行列式余数仍是 0，这时不能直接用行列式代替。Valiant 仍给出了固定 $k$ 时求积和式模 $2^k$ 的多项式时间算法。对固定的、不是二的幂的正整数模数，他证明的是 UP 难，其中 UP 的机器每个输入至多有一条接受路径。精确整数积和式的 #P 完全性不能直接套给固定模数。[Valiant，定理 2 和 3](https://sites.math.washington.edu/~billey/colombia/references/valiant.permanent.1979pdf.pdf)
 
+### 只问积和式的奇偶，为什么行列式突然够用了？
+
+对零一矩阵，积和式把各个排列项直接加起来，行列式则给奇置换的项加负号。若只保留除以 $2$ 的余数，正负号没有区别。试算二阶全一矩阵：积和式为 $2$，行列式为 $0$，完整的值不同，奇偶相同。[Valiant 1979 年原论文第 189 页，积和式定义](https://cs-web.bu.edu/faculty/gacs/courses/cs535/papers/Valiant_permanent.pdf#page=1)
+
+因此用模 $2$ 的行列式就能算奇偶。同文第 194 页的定理 1 说，精确算零一矩阵的积和式是 #P 完全的。紧接着的定理 2 改用固定模数，且排除 $2$ 的幂，给出的困难性类别是 UP。读到「取模」时，要看清楚模数和定理比较的计算类。[同文第 194 页，定理 1–2](https://cs-web.bu.edu/faculty/gacs/courses/cs535/papers/Valiant_permanent.pdf#page=6)
+
 ## 户田定理：一次计数查询吞掉多项式层级
 
 多项式层级 PH 把 NP、coNP、$\Sigma_2^p$、$\Pi_2^p$ 一层层叠上去，每一层对应多一层存在/全称交替。户田的证明分两步，至今仍是「随机性与计数如何互换」的示范。

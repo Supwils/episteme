@@ -207,6 +207,10 @@ fn get_or_insert<'r, K: Eq + Hash + Clone, V: Default>(
 
 （一个相关的细节：早期 `unsafe fn` 的函数体自动被视为一个巨大的 unsafe 块，导致里面每一处危险操作都不需要显式标注、审查时无从聚焦。`unsafe_op_in_unsafe_fn` lint 修正了这个设计，在 2024 edition 中默认开启警告——即使在 unsafe 函数里，危险操作也要自己再套一层 `unsafe {}`。）
 
+### 为什么可写引用里的生命周期不能随意缩短？
+
+先想一个声明存着 `&'static str` 的格子，调用方确信格子里的文字引用可以长期使用。如果它能把 `&mut &'static str` 当成 `&mut &'short str` 借给短作用域，接收方就可以把自己的局部字符串引用写回原格子；收回借用后，调用方依原类型读出的文字却可能已经失效。Rust 的型变表要求 `&mut T` 对 `T` 不变，正好在借用交出去时禁止这一转换。读表时分清外层借用自己的期限与内层可写内容的类型，缩短前者不会授权把后一项换成短命引用。[Rustonomicon 型变表及 `assign` 例](https://doc.rust-lang.org/nomicon/subtyping.html#variance)
+
 ## 代价一：正确的程序被拒绝，以及逃生舱
 
 不完备是数学上的必然，但落到日常写代码上是具体的摩擦。最常见的一类是**编译器只能看函数签名**：

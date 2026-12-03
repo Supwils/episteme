@@ -64,6 +64,12 @@ related:
 
 这些进度把问题变得可以检验：在已经取到的冰里，哪些层位依然保持时间顺序，哪些气体还能分辨冰期各阶段？要把约 120 万年的估计转成可与其他档案逐层比较的连续气体曲线，时间锚点与测量分辨率和样本年龄同样重要。[12][13]
 
+### 两极冰层都有硫峰，怎样判断是不是同一个时期？
+
+在[Sigl 等的冰芯与树轮原研究图 5](https://www.whoi.edu/cms/files/sigl15nat_240284.pdf#page=5)，沿同一条年轴比较格陵兰和南极冰芯。约公元 540 年，两极独立年代标尺的相应硫峰接近。再对读中间的树轮与欧洲夏温重建。536 年已有一次冷夏，早于与双极硫峰对应的第二次喷发。把这两个事件分开，才读得出后续低温可能有多次强迫。
+
+硫酸盐沉降被记录在冰层中，所用的是冰层年代，和夹在冰里的气泡年龄不能混用。远处都见硫峰支持一次广泛的沉降解释。指定具体火山仍需空间与化学指纹等资料，树轮则检验冷却与沉降的先后关系。
+
 ## 跨域连接
 
 - **[[milankovitch-is-not-a-season|米兰科维奇循环]]**：轨道变化重新分配不同季节与纬度的日照，冰期节奏还取决于冰盖反应。约 4.1 万年和十万年的周期描述的是记录中比较显眼的反复间隔。将它们与轨道计算比较，需要说明年代里哪些锚点已经用到了轨道信息。
@@ -76,25 +82,25 @@ related:
 
 [1] British Antarctic Survey（2025）。[小冰穹 C 钻探通报](https://www.bas.ac.uk/news/historic-drilling-campaign-reaches-ice-more-than-1-2-million-years-old/)；意大利国家新技术、能源与可持续经济发展署。[2480 米深度与压缩程度的现场估计](https://www.media.enea.it/en/press-releases-and-news/years-archive/year-2025/antarctica-historic-drilling-campaign-reaches-more-than-1-2-million-year-old-ice.html)。
 
-[2] Loulergue, L., et al. (2007). [Dome C 与 Dronning Maud Land 冰芯的气龄和冰龄约束](https://cp.copernicus.org/articles/3/527/2007/)。*Climate of the Past*, 3, 527–540。
+[2] Loulergue, L., et al. (2007). [Dome C 与 Dronning Maud Land 冰芯的气龄和冰龄约束](https://cp.copernicus.org/articles/3/527/2007/)。_Climate of the Past_, 3, 527–540。
 
-[3] Epifanio, J., et al. (2020). [南极点冰芯气体年代与扩散平滑](https://cp.copernicus.org/articles/16/2431/2020/)。*Climate of the Past*, 16, 2431–2444。
+[3] Epifanio, J., et al. (2020). [南极点冰芯气体年代与扩散平滑](https://cp.copernicus.org/articles/16/2431/2020/)。_Climate of the Past_, 16, 2431–2444。
 
-[4] Lüthi, D., et al. (2008). [距今 65 万至 80 万年的二氧化碳记录](https://pubmed.ncbi.nlm.nih.gov/18480821/)。*Nature*, 453, 379–382。
+[4] Lüthi, D., et al. (2008). [距今 65 万至 80 万年的二氧化碳记录](https://pubmed.ncbi.nlm.nih.gov/18480821/)。_Nature_, 453, 379–382。
 
-[5] Bereiter, B., et al. (2015). [原冰穹 C 记录复测及修订，图 2 与讨论](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2014GL061957)。*Geophysical Research Letters*, 42, 542–549。
+[5] Bereiter, B., et al. (2015). [原冰穹 C 记录复测及修订，图 2 与讨论](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2014GL061957)。_Geophysical Research Letters_, 42, 542–549。
 
 [6] NOAA Global Monitoring Laboratory。[Annual Greenhouse Gas Index，2025 年全球测量](https://gml.noaa.gov/aggi/aggi.html)。
 
-[7] Willeit, M., Ganopolski, A., Calov, R. & Brovkin, V. (2019). [二氧化碳下降与风化层移除的联合模拟](https://pmc.ncbi.nlm.nih.gov/articles/PMC6447376/)。*Science Advances*, 5, eaav7337。
+[7] Willeit, M., Ganopolski, A., Calov, R. & Brovkin, V. (2019). [二氧化碳下降与风化层移除的联合模拟](https://pmc.ncbi.nlm.nih.gov/articles/PMC6447376/)。_Science Advances_, 5, eaav7337。
 
-[8] Hönisch, B., et al. (2009). [跨中更新世转型的有孔虫硼同位素重建](https://geosci.uchicago.edu/~archer/reprints/honisch.2009.mid_pleist_co2.pdf)。*Science*, 324, 1551–1554。
+[8] Hönisch, B., et al. (2009). [跨中更新世转型的有孔虫硼同位素重建](https://geosci.uchicago.edu/~archer/reprints/honisch.2009.mid_pleist_co2.pdf)。_Science_, 324, 1551–1554。
 
-[9] Shackleton, S., et al. (2025). [艾伦丘陵中新世和上新世的冰与空气](https://doi.org/10.1073/pnas.2502681122)。*PNAS*, 122, e2502681122。
+[9] Shackleton, S., et al. (2025). [艾伦丘陵中新世和上新世的冰与空气](https://doi.org/10.1073/pnas.2502681122)。_PNAS_, 122, e2502681122。
 
-[10] Marks-Peterson, J., et al. (2026). [间断冰样的二氧化碳与甲烷测量](https://pubmed.ncbi.nlm.nih.gov/41851327/)；[样品数据存档](https://www.usap-dc.org/view/dataset/602036)。*Nature*, 651, 647–652。
+[10] Marks-Peterson, J., et al. (2026). [间断冰样的二氧化碳与甲烷测量](https://pubmed.ncbi.nlm.nih.gov/41851327/)；[样品数据存档](https://www.usap-dc.org/view/dataset/602036)。_Nature_, 651, 647–652。
 
-[11] Steffensen, J. P., et al. (2008). [北格陵兰冰芯的同位素与快速转变](https://epic.awi.de/id/eprint/17919/1/Ste2007b.pdf)。*Science*, 321, 680–684。
+[11] Steffensen, J. P., et al. (2008). [北格陵兰冰芯的同位素与快速转变](https://epic.awi.de/id/eprint/17919/1/Ste2007b.pdf)。_Science_, 321, 680–684。
 
 [12] British Antarctic Survey（2025）。[深部 190 米样品的初步分析](https://www.bas.ac.uk/news/a-historical-moment-over-1-2-million-years-of-earths-climate-history-captured-from-an-antarctic-ice-core/)。
 

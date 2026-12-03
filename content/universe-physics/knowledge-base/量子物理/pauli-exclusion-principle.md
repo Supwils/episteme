@@ -134,6 +134,12 @@ $$
 
 本节采用可核对的定理表述：稳定性要求粒子数增大时基态能仍有线性下界。把它改写成“某物在多少秒内坍缩”需要另一套动力学模型，不能作为原论文结论或引语。[2]
 
+### 从钠离子基态倒数已填满的电子位置
+
+打开 NIST 的 Na I 与 Na II 基态表。Na II 只有 $1s^2 2s^2 2p^6$，Na I 还多一个 $3s$ 电子。取 $2p$ 为例，$l=1$，所以磁量子数可取 $-1,0,1$；每个空间态又有两个不同的自旋投影。依次列出六个组合，正好数出闭合 $2p$ 副壳层的六个位置。电子也不能再塞到已经占满的 $1s$、$2s$ 位置，因此中性钠要到下一允许状态，基态组态把它记为 $3s$。[NIST，钠原子与一价离子基态表](https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable1.htm)
+
+再看两行的项符号。闭壳层的 Na II 是 ¹S₀，三个 $2p$ 空间态各有自旋相反的一对，整个闭壳层净轨道角动量与净自旋均为零。Na I 的 ²S₁∕₂ 则保留外层电子的总角动量。泡利原理约束可占据的组合，基态实际选中 $3s$ 还依赖钠的能量次序，后者不能从排斥规则单独推出。[NIST 基态表](https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable1.htm) · [苏黎世联邦理工学院，泡利原理档案](https://library.ethz.ch/en/collections-and-archives/platforms/virtual-exhibitions/wolfgang-pauli-and-modern-physics/the-pauli-principle.html)
+
 ## 跨域连接
 
 - **[[致密星——白矮星与中子星|致密星]]**：电子简并压在零温仍存在，但其密度关系在电子变得相对论性时改变，因而出现白矮星质量上限。这里称量的是残骸，不能直接用母恒星的初始质量代入。超过理想支撑极限之后是否爆炸或坍缩，还需核反应、吸积历史等信息。

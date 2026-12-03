@@ -122,6 +122,12 @@ deltas  : 3,  4,  2,  3, 28,  1,  2,  1, ...
 
 代价也在这里：**文档号必须是段内连续的小整数**。Lucene 的 docID 是段内序号，不是你的业务主键，而且**合并之后会重新编号**。任何把 Lucene docID 当作稳定标识存到外部的做法都会在某次合并后炸掉。
 
+### 一个词只出现在一份文档里，还需要专门的倒排块吗？
+
+打开 Lucene 10.1 的 Lucene101PostingsFormat，找到 TermMetadata 中 DocFPDelta 和 SingletonDocID 两个可选项。若某个词在当前索引段只出现在一份文档，词典直接记录那份文档的 ID。这样的词无需再沿文件指针去 `.doc` 文件读只含一个 ID 的小块。[Apache Lucene 10.1，Lucene101PostingsFormat「Notes」](https://lucene.apache.org/core/10_1_0/core/org/apache/lucene/codecs/lucene101/Lucene101PostingsFormat.html#:~:text=SingletonDocID%20is%20an%20optimization)
+
+这里数的是出现该词的文档数。一段里某个专名只出现于文档 37，即使这份文档正文中重复了几次，仍然可以用这个单文档表示。若要知道出现的位置、词频或处理其他段，所需资料还要看这一检索字段存了哪些内容。这个存储选择属于特定 codec 版本。
+
 ## 打分：TF-IDF、BM25，以及它在流程里的位置
 
 匹配和排序是两件事。倒排表求交回答"哪些文档匹配"，打分回答"哪些排在前面"。Lucene 的执行流程是：迭代匹配的文档 → 逐个算分 → 丢进一个容量为 k 的最小堆 → 堆顶就是当前第 k 名。

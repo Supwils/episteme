@@ -178,6 +178,12 @@ Unique SAT 作为语言，在随机多项式归约下对 $\mathrm{D}^{\mathrm{p}
 本页把「这种切割在数学上存在、且成功概率与规模倒数同阶」写成结构事实。
 两句都不是操作单。
 
+### 本来有不止一个解，怎样把“一次只剩一个”与“已经能判断”分开？
+
+Valiant 与 Vazirani 的归约在给定公式外添加随机约束，以一定概率隔离唯一满足赋值。空的解集合添加条件后仍为空。有多个解时，一次随机选择可能留下一个、零个或多个。原证明进一步分析了适当抽取约束时获得恰一解的概率。[Valiant 与 Vazirani，1986，《NP Is as Easy as Detecting Unique Solutions》，Theorem 1.1 与归约](https://ics.uci.edu/~vazirani/ValVaz.pdf)
+
+可以把几个抽象候选画成点，再考察几次筛选后留下的点数。这个过程说明成功概率声明的对象是随机筛选。要把剩余唯一候选识别为答案，归约仍需要求助相应的判定任务。
+
 ## 跨域连接
 
 - **[[counting-complexity|计数复杂度]]**：总览页把 $\#\mathrm{P}$、户田定理、FPRAS 与 Holant 收成一张学科地图。

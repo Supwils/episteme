@@ -60,6 +60,12 @@ IPCC 第六次评估认为，AMOC 在本世纪极有可能减弱，并对 2100 �
 
 《全球临界点报告 2025》把暖水珊瑚礁的热临界门槛中央估计写为高于工业化前约 1.2℃。这是一项基于多种证据的全球评估，讨论暖水礁能否持续维持原有的生态状态。卫星报告中的 84.4% 则是一次事件的热压力范围。把这两个数字连到一起，所缺的环节是各地白化以后是否有足够时间恢复、补充幼体并维持造礁。[^coralreport][^noaa]
 
+### 海温回落后，为什么礁上幼珊瑚还可能大幅减少？
+
+在[Hughes 等大堡礁原研究图 1](https://www.nature.com/articles/s41586-019-1081-y/figures/1)辨认前后复测点。2016 与 2017 年两次热浪过后，2018 年附着板记录的珊瑚幼体补充较历史水平低约 89%。看清百分数的分母是新补充，不是原有成体存活数。
+
+热浪过后温度可先恢复，而能产出幼体的成体、可定殖的表面或后续补充仍可能不足。把白化面积、成体状态和新定殖量分开画，能问清恢复在哪一步变慢。这次调查提供了时序和地点证据，全球阈值需要另外的跨区域检验。[附着板调查数据](https://researchdata.edu.au/global-warming-impairs-dynamics-corals/1462139)
+
 ## 跨域连接
 
 - **[[dynamical-systems|动力系统与分岔]]**研究系统受扰以后离原来的状态有多远、多久能够回来。一些分岔模型预言，接近门槛时恢复较慢，因此前后两段观测的相关性会上升。如果海洋内部过程或外来扰动本身也有变动，相关性的上升就可能有多个原因。需要同时检验哪些机制会留下类似信号。
@@ -69,17 +75,30 @@ IPCC 第六次评估认为，AMOC 在本世纪极有可能减弱，并对 2100 �
 
 ## 参考文献
 
-[^mckay]: Armstrong McKay, D. I. et al., [“Exceeding 1.5°C global warming could trigger multiple climate tipping points”](https://doi.org/10.1126/science.abn7950), *Science* 377, eabn7950 (2022)，表 1。
-[^bochow]: Bochow, N. et al., [“Overshooting the critical threshold for the Greenland ice sheet”](https://www.nature.com/articles/s41586-023-06503-9), *Nature* 622, 528–536 (2023)，两套冰盖模型与暂时超调情景。
+[^mckay]: Armstrong McKay, D. I. et al., [“Exceeding 1.5°C global warming could trigger multiple climate tipping points”](https://doi.org/10.1126/science.abn7950), _Science_ 377, eabn7950 (2022)，表 1。
+
+[^bochow]: Bochow, N. et al., [“Overshooting the critical threshold for the Greenland ice sheet”](https://www.nature.com/articles/s41586-023-06503-9), _Nature_ 622, 528–536 (2023)，两套冰盖模型与暂时超调情景。
+
 [^rapid]: RAPID–MOCHA–WBTS，[北纬约 26° 观测阵列 2004–2024 资料说明](https://rapid.ac.uk/sites/default/files/rapid_data/data/moc_transports_supporting_information_2026.pdf)，v2024-2 数据版。
-[^obs]: McCarthy, G. D. et al., [“Signal and Noise in the Atlantic Meridional Overturning Circulation at 26°N”](https://doi.org/10.1029/2025GL115055), *Geophysical Research Letters* (2025)，2004–2023 年趋势。
-[^ditlevsen]: Ditlevsen, P. & Ditlevsen, S., [“Warning of a forthcoming collapse of the Atlantic meridional overturning circulation”](https://doi.org/10.1038/s41467-023-39810-w), *Nature Communications* 14, 4254 (2023)，图 6 和拟合区间。
-[^ben]: Ben-Yami, M. et al., [“Uncertainties too large to predict tipping times of major Earth system components from historical data”](https://doi.org/10.1126/sciadv.adl4841), *Science Advances* (2024)，代理指标、强迫设定与拟合差异。
-[^vanwesten]: van Westen, R. M., Kliphuis, M. & Dijkstra, H. A., [“Physics-based early warning signal shows that AMOC is on tipping course”](https://doi.org/10.1126/sciadv.adk1189), *Science Advances* 10, eadk1189 (2024)。
-[^baker]: Baker, J. A. et al., [“Continued Atlantic overturning circulation even under climate extremes”](https://doi.org/10.1038/s41586-024-08544-0), *Nature* 638, 987–994 (2025)。
-[^rate]: van Westen, R. M. et al., [“Failure to track a stable AMOC state under rapid climate change”](https://doi.org/10.1038/s41558-026-02730-w), *Nature Climate Change* 16, 1195–1206 (2026)。
+
+[^obs]: McCarthy, G. D. et al., [“Signal and Noise in the Atlantic Meridional Overturning Circulation at 26°N”](https://doi.org/10.1029/2025GL115055), _Geophysical Research Letters_ (2025)，2004–2023 年趋势。
+
+[^ditlevsen]: Ditlevsen, P. & Ditlevsen, S., [“Warning of a forthcoming collapse of the Atlantic meridional overturning circulation”](https://doi.org/10.1038/s41467-023-39810-w), _Nature Communications_ 14, 4254 (2023)，图 6 和拟合区间。
+
+[^ben]: Ben-Yami, M. et al., [“Uncertainties too large to predict tipping times of major Earth system components from historical data”](https://doi.org/10.1126/sciadv.adl4841), _Science Advances_ (2024)，代理指标、强迫设定与拟合差异。
+
+[^vanwesten]: van Westen, R. M., Kliphuis, M. & Dijkstra, H. A., [“Physics-based early warning signal shows that AMOC is on tipping course”](https://doi.org/10.1126/sciadv.adk1189), _Science Advances_ 10, eadk1189 (2024)。
+
+[^baker]: Baker, J. A. et al., [“Continued Atlantic overturning circulation even under climate extremes”](https://doi.org/10.1038/s41586-024-08544-0), _Nature_ 638, 987–994 (2025)。
+
+[^rate]: van Westen, R. M. et al., [“Failure to track a stable AMOC state under rapid climate change”](https://doi.org/10.1038/s41558-026-02730-w), _Nature Climate Change_ 16, 1195–1206 (2026)。
+
 [^ipcc]: IPCC，[第六次评估报告第一工作组第 9 章](https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/)，§9.2.3，评估减弱与突然崩溃。
+
 [^iceland]: 冰岛政府，[2025 年 12 月 8 日联合国发言](https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2025/12/08/Statement-Oceans-and-Law-of-the-Sea-Resolutions/)。
+
 [^exercise]: 冰岛政府，[2026 年 10 月环流减弱情景演练记录](https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-10-15-svidsmyndaaefing-um-mogulega-veikingu-veltihringrasar-atlantshafsins/)。
+
 [^noaa]: NOAA Coral Reef Watch，[第四次大规模珊瑚白化事件统计](https://www.coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php)，白化级热压力的覆盖范围。
+
 [^coralreport]: Global Tipping Points Report 2025，[暖水珊瑚礁与临界要素案例](https://global-tipping-points.org/case-studies/)，热阈值与长期群落变化。

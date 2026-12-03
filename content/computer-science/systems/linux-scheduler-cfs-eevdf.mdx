@@ -176,7 +176,7 @@ deadline_i = vruntime_i + slice_i × 1024 / weight_i
 
 ### 数据结构：增广红黑树
 
-CFS 只需要"最左节点"，所以缓存一个指针就够了。EEVDF 要在**合格集合**（按 vruntime 排序的一个前缀）里找**截止期最早**的节点——两个不同的键。实现方式是**增广红黑树**：树仍按 vruntime 排序，但每个节点额外维护"以我为根的子树中最小的截止期"。`pick_eevdf()` 沿树下行时用这个增广字段剪枝，仍是 O(log n)。插入时用 `rb_add_augmented_cached()` 顺带维护增广值。
+CFS 只需要"最左节点"，所以缓存一个指针就够了。EEVDF 要在**合格集合**里选**截止期最早**的节点。以 Linux 6.12 为例，增广红黑树按虚拟截止期排序，每个节点还维护以自己为根的子树中的最小虚拟运行时间。`pick_eevdf()` 沿树下行时用这个增广字段剪枝，仍是 O(log n)。插入时用 `rb_add_augmented_cached()` 顺带维护增广值。
 
 配套的参数只剩一个：`sched_base_slice_ns`，默认 750000 ns（0.75 ms），同样按 CPU 数对数放大。从 6.12 起，用户态可以用 `sched_setattr()` 的 `sched_runtime` 字段为普通任务指定 slice，范围 100 µs 到 100 ms——这就是 `latency-nice` 争论多年没做成的那个接口，最终以"请求大小"的形式落地。
 
@@ -193,6 +193,12 @@ CFS 只需要"最左节点"，所以缓存一个指针就够了。EEVDF 要在**
 | 抢占条件 | vruntime 差超过 `wakeup_granularity` | 截止期更早 |
 | 数据结构 | 红黑树 + 缓存最左节点 | 增广红黑树（子树最小截止期） |
 | 关键旋钮 | `sched_latency` / `min_granularity` / `wakeup_granularity` + 若干特性开关 | `sched_base_slice_ns` 一个 |
+
+### 截止期更早的那一枝，为什么整枝可以跳过？
+
+读 Linux 6.12 的 `pick_eevdf` 注释和左子树判断。树以虚拟截止期排序，子树另存最小虚拟运行时间。设零滞后点为 10，左子树截止期更早，最小虚拟运行时间却是 11。那么这个子树里的任务全都超前于应得份额，当前没有资格。若最小值改成 9，就至少有一位可能合格，需要继续向下找。[Linux 6.12，`kernel/sched/fair.c` 中 EEVDF 选取和剪枝](https://github.com/torvalds/linux/blob/v6.12/kernel/sched/fair.c#L833-L891)
+
+这个例子只演示树内的两个比较条件。真实选择还要看正在运行的实体等状态。区分这两列数，可以解释一个进程的截止期虽然排在最早，为何这一轮仍没被选中。
 
 ## EEVDF 放弃了什么
 

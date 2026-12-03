@@ -68,6 +68,12 @@ related:
 
 因此，对数空间这一档得到的是 $\mathrm{NL}\subseteq\mathrm{DSPACE}((\log n)^2)$，还无法据此判定 $\mathrm{L}$ 是否等于 $\mathrm{NL}$。但若允许任意多项式空间，平方之后仍是多项式。把各个多项式界合起来，就得到 $\mathrm{NPSPACE}\subseteq\mathrm{PSPACE}$。确定性是非确定模型只有一种选择的特例，反方向也成立，所以两类相等。伊默尔曼和塞莱普切尼后来分别证明非确定性空间的补封闭性。取对数空间界得到 $\mathrm{NL}=\mathrm{coNL}$，从而能在原空间量级内用非确定性算法判定不存在路径的情形。[伊默尔曼原文](https://epubs.siam.org/doi/10.1137/0217058) · [塞莱普切尼原文](https://link.springer.com/article/10.1007/BF00299636)
 
+### 只记住两个端点，怎么检查路径能否在指定步数内走完？
+
+Savitch 把有限空间机器的格局看作顶点，合法的一步看作边。检查在给定长度界内能否由起点抵达终点时，依次试过候选中点，再分别验证两半能否抵达。两半可以先后做，已经验证完的一半所用的工作空间可重用。[Savitch，1970，《Relationships Between Nondeterministic and Deterministic Tape Complexities》](https://www.sciencedirect.com/science/article/pii/S002200007080006X)
+
+在一条八步的教学路径上，从允许 8 步、4 步到 2 步画递归层级。再加一条失败的分支，能看出依次枚举中点增加了运行时间，而空间账主要保留当前端点、候选中点和层数。这正是读定理时要分开计算的两项资源。
+
 ## 跨域连接
 
 - **[[graph-theory|图论]]**提供了核对编码的办法。把上面五点图的 $b\to t$ 改成 $t\to b$，顶点数和边数都没变，可达性却消失。如果只在无向图上圈出连通分量，就看不见这一变化。比较两版时，可以保留同一组顶点编号，写下从入口走不超过四步实际能到的点，再核对方向约束在哪一步改变结果。赖因戈尔德的确定性对数空间算法明确处理的是无向图。[赖因戈尔德原文，第 1 节](https://omereingold.wordpress.com/wp-content/uploads/2014/10/sl.pdf)

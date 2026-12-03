@@ -1,0 +1,8 @@
+{
+  "title": "两轮睡美人思想实验的计数示意。条件为第一次正面、第二次反面。",
+  "author": "格致",
+  "sourceUrl": "https://swh.princeton.edu/~adame/papers/sleeping/sleeping.pdf",
+  "license": "own",
+  "attribution": "Episteme diagram derived from the two waking schedules in Adam Elga, “Self-Locating Belief and the Sleeping Beauty Problem” (2000).",
+  "provenance": "依据 Elga 原文对正、反面唤醒周次的设定。图上人为令两轮各出一次正、反面，用两个分母展示计数。数字来自条件与计数，不是实测数据或对争议的裁决。"
+}

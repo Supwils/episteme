@@ -70,6 +70,12 @@ related:
 
 Dijkstra的EWD123手稿讨论了信号量P/V及生产者消费者同步，手稿年份与后来收入出版物的年份可以分别注明。共享变量互斥算法、信号量抽象和现代POSIX接口属于相关却不同的层次：前者研究如何建立同步，后者规定程序可以依赖的操作合同。历史不必用互相矛盾的年份转述来代替机制说明。[作者原稿](https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html)
 
+### 一个线程完成准备工作，另一个线程可以替它解锁吗？
+
+POSIX 分别定义了互斥量与信号量的操作。互斥量要按所有权和类型的规则释放。以错误检查类型为例，非持有线程释放会返回错误。信号量的计数表示可获取的单位，可由完成工作的生产者发布一个单位，消费者随后获取。[The Open Group，POSIX `pthread_mutex_lock` 与 `pthread_mutex_unlock`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutex_lock.html)，[POSIX `sem_post`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/sem_post.html)
+
+把双线程过程分别画成“今天谁能进入共享区域”和“现在有几份成品可取”。如果要保护队列内部结构，跟踪持有互斥量的是谁。如果要让消费者知道队列有新项，则跟踪信号量计数。两个保护目标在同一应用里可以同时存在。
+
 ## 跨域连接
 
 - **[[concurrency|并发]]**要求把状态不变量与同步机制对应起来。许可数控制可以同时占用多少份资源，互斥锁控制谁能修改共享结构；同一个资源池常同时需要这两层。只保证最多三人进入，并没有保证三个人分到的连接彼此不同，也没有保证异常路径会正确归还。

@@ -1,0 +1,7 @@
+{
+  "title": "AI 生成示意图。石头已经滚到下方，西西弗斯独自沿山路走下去。",
+  "author": "格致（OpenAI ImageGen）",
+  "sourceUrl": "https://mediterranees.net/arago/latin/terminale/documents/Sisyphe_Camus.pdf",
+  "license": "own",
+  "provenance": "内置 OpenAI ImageGen 根据加缪原著末篇描述创作的神话场景。不使用参考图片。保留全幅，等比缩至 1280 像素并转 WebP。ImageGen prompt:\nUse case: illustration-story\nAsset type: landscape editorial illustration for an article about Camus and the absurd.\nScene: on a bare mountain after the boulder has rolled down, the single adult figure of Sisyphus walks down the zigzag path, with both hands free. The large boulder is already stopped well below him, visibly separate from him.\nNarrative focus: the quiet interval of the descent, when he can look at the whole repeated task. Show his feet clearly descending and his gaze toward the stone. Place the path, figure, and boulder in the central four fifths of the width so the action remains clear at mobile article size.\nStyle: modern editorial gouache on paper, clear ochre rock shapes, dark slate shadows, dusk blue, sparse background, wide 3:2 framing. Keep the figure and the stone large enough to read as separate silhouettes.\nAvoid type, lettering, symbols, arrows, borders, additional figures, photographic effects, famous paintings or book covers."
+}

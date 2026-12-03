@@ -162,6 +162,12 @@ cgroup v1 的每个控制器各有一棵独立的层级树，一个进程在 cpu
 
 ---
 
+### 容器还活着，为什么请求会突然变慢？
+
+在 Linux cgroup v2 里，`memory.high` 越界会限速并让进程承担回收工作，单是这条阈值不会触发 OOM killer。读取 `memory.events` 的 `high` 字段，可以看到因越过该阈值而走直接回收路径的次数。再看 `oom_kill`，它记录的是该组中被 OOM killer 杀死的进程数。两栏的计数对象不同。[Linux 内核，cgroup v2「Memory Interface Files」](https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-interface-files)
+
+例如延迟上升的一分钟内，`high` 增加而 `oom_kill` 未动，可以沿回收和限速查证。计数不能单独证明这一分钟究竟慢在哪里；把同一时间段的内存用量、进程等待与请求延迟对起来，才能检验是不是这条回收路径占了时间。
+
 ## 联合文件系统：镜像为什么能分层
 
 第三样东西回答的是："容器的根目录从哪来，而且为什么启动时不用复制几百 MB 文件。"

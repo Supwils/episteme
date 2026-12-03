@@ -96,6 +96,12 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 
 ---
 
+### 同一个对象在处理中又来两次通知，会多跑两轮吗？
+
+client-go 工作队列把待处理键和处理中键分别记在 dirty、processing 两个集合内。取出键时，它进入 processing 并清掉原先的 dirty 标记。如果某次处理尚未完成，同一个键又收到通知，队列只把它标回 dirty。再来一次相同通知，也只保留这个标志。等原来的调用完成，Done 看到 dirty，给这个键安排一轮新的处理。[Kubernetes client-go v0.36.0，工作队列的 Add、Get 与 Done](https://github.com/kubernetes/client-go/blob/v0.36.0/util/workqueue/queue.go#L175-L280)
+
+逐步跟踪这两个集合，就知道为什么这里可以补一次调谐而无需重放所有通知。此处说的是同一个队列中用相同键表示的对象。新的调谐应读取可用的当前状态，若要逐个保留通知所携带的前后值，需要另外的事件记录。
+
 ## etcd 与 watch：这套东西凭什么成立
 
 整个控制平面里，**只有 etcd 是有状态的**。scheduler、controller-manager、kubelet 全是无状态进程，随时可以被杀掉重来——它们本地缓存里的一切都能从 etcd 重建。这个性质是所有其他好处的地基。

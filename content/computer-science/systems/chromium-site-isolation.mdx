@@ -142,35 +142,11 @@ if (!ChildProcessSecurityPolicy::GetInstance()
 
 ---
 
-## 2018 年：同进程内的内存隔离不再可信
+## 2018 年：浏览器重新划定站点隔离边界
 
-2018 年 1 月 3 日，Spectre 与 Meltdown 公开（Spectre 变体一 CVE-2017-5753、变体二 CVE-2017-5715，Meltdown CVE-2017-5754）。对浏览器打击最直接的是**变体一：边界检查绕过**，因为它可以用纯 JavaScript 触发。
+2018 年 1 月，Spectre 和 Meltdown 公开后，Chromium 更新了对渲染进程的威胁模型。即使浏览器按同源策略拒绝脚本直接访问别的站点，已经进入同一渲染进程的响应内容仍可能暴露给处理器侧信道。浏览器团队因此将跨站保护的重点移到进程边界，并尽量让无需交给当前渲染器的敏感响应留在外面。[Chromium 对处理器侧信道的历史响应](https://new.chromium.org/Home/chromium-security/ssca/)
 
-机制拆开只有四步，经典的 gadget 长这样：
-
-```js
-if (index < simpleByteArray.length) {      // ① 先用合法 index 反复训练分支预测器
-  index = simpleByteArray[index | 0];      // ② 越界那次，CPU 推测条件成立，先读了再说
-  index = (index & 1) * 4096;              // ③ 把读到的某一位放大成 4 KB 的地址偏移
-  localJunk ^= probeTable[index | 0];      // ④ 拿它访问探测数组，在缓存里留下痕迹
-}
-```
-
-关键在于：**架构层面上 ②③④ 从未发生**。分支预测错了，CPU 会把寄存器和内存的改动全部回滚，程序看起来什么都没做。但 ④ 已经把 `probeTable` 的某一个 4 KB 页拉进了 L1 缓存，而**缓存不在回滚范围内**。接下来逐页读 `probeTable` 并计时，访问最快的那一页，就编码了越界读到的那一位。重复足够多次，逐位重建整块进程内存。
-
-这件事对浏览器安全模型的杀伤力在于：**这条读取路径不经过任何软件检查。** V8 的类型检查、堆分区、边界断言、同源策略的那串 if——全部在架构层，全部被绕过。进程地址空间里的任何字节，对同进程的 JavaScript 都是可读的。
-
-Chrome 最初的反应是抬高信噪比门槛：把 `performance.now()` 的精度降到 100 微秒量级并加入抖动，2018 年 1 月在桌面关掉 `SharedArrayBuffer`（用两个共享内存的 worker 可以自己造出纳秒级计时器）。
-
-**这些都不是修复，只是加噪。** 2021 年 3 月 Google 自己发布了 `leaky.page` 演示：在 Chrome 88、Intel i7-6500U（Skylake）上，只用标准 JavaScript 与被降精度的计时器，泄漏速率约 **1 kB/s**；改动很小就能在 Apple M1 上跑起来。计时器精度只是常数因子，不是边界。
-
-V8 层面的软件缓解（推测屏障、指针掩码之类）被评估过，代价是全局性能损失且覆盖不完整。剩下的答案只有一个，而且是唯一的一个：
-
-> **别把跨站数据放进同一个地址空间。**
-
-Chrome 63（2017 年 12 月）已经把站点隔离作为企业策略提供出来；Spectre 之后，**Chrome 67（2018 年 7 月）在 Windows、macOS、Linux、Chrome OS 上为 99% 的用户默认开启**。Reis、Moshchuk 与 Oskov 在 USENIX Security 2019 上记录了这次迁移。
-
----
+在桌面版 Chrome 67 的部署中，来自不同站点的文档分到不同的沙箱化渲染进程，跨站嵌套框架也能独立运行。组装页面的浏览器进程同时限制子进程可获得的跨源响应，减少另一站点的机密内容被放入该地址空间的机会。官方项目文档区分两个节点：2018 年 Chrome 67 的默认部署针对同进程侧信道风险，Chrome 77 又在浏览器进程增加了对桌面上已完全失陷的渲染器的防护。两项措施都依赖操作系统进程边界以及浏览器对进程间请求的授权检查。[Chromium 站点隔离设计与发布状态](https://www.chromium.org/developers/design-documents/site-isolation/)
 
 ## 跨站通信被重新组织
 
@@ -259,6 +235,14 @@ CORS、SameSite、CORP、COOP、COEP，看起来是五套互不相干的规范�
 
 ---
 
+### 进程增加一半，整台浏览器的私有内存增加多少？
+
+读 Reis 等人的图二和图三时，先把分位对齐。在第 99 分位，未启用和启用隔离时渲染进程数为 35.0 和 52.7，论文报告增加 50.6%。同一分位的浏览器总私有内存是 5,777 和 6,274 MB，增加约 8.6%。这里的总内存包括浏览器、渲染器以及辅助进程。[Reis、Moshchuk 与 Oskov，2019 年 USENIX Security 实测，图二与图三](https://www.usenix.org/system/files/sec19-reis.pdf#page=12)
+
+![2018 年 Windows Chrome 69 实测。第 50 分位，渲染进程数增加 43.5%，总私有内存增加 12.3%。第 99 分位，两项增加分别为 50.6% 与 8.6%。](/images/computer-science-chromium-site-isolation-cost)
+
+在第 50 分位，渲染进程数的原报增幅是 43.5%，总私有内存由 610 MB 升至 685 MB，增加约 12.3%。这两组统计来自 2018 年 10 月起两周内、启用指标上报的 Windows 台式机与笔记本 Chrome 69 用户。研究比较等规模试验组与对照组的分布，各分位的变化量无法直接解释成单个用户的负担。
+
 ## 跨域连接
 
 - **[[set-theory|集合论]]**：站点隔离的第一步不是写代码，而是在全部文档上定义一个等价关系——`scheme + eTLD+1` 相同者为一类，进程分配就是这个等价关系的商映射。这解释了为什么"站点"而非"源"的选择如此关键：**等价类越粗，商集越小、进程越省，但每个类内部就有越多本该互不信任的成员被强制同居**。`document.domain` 之所以必须先死，是因为它允许运行时**修改等价关系本身**，而任何一个建立在划分之上的静态资源分配都无法容忍类的边界在运行中漂移。公共后缀列表则是这个划分的外部公理集——`github.io` 被列入，`alice.github.io` 与 `bob.github.io` 才落进不同的类。
@@ -273,7 +257,6 @@ CORS、SameSite、CORP、COOP、COEP，看起来是五套互不相干的规范�
 
 - Barth, A., Jackson, C., Reis, C. & The Google Chrome Team. *The Security Architecture of the Chromium Browser* (2008). （浏览器内核 / 渲染引擎两分与沙箱威胁模型的原始论述）
 - Reis, C. & Gribble, S. D. *Isolating Web Programs in Modern Browser Architectures.* EuroSys (2009). （多进程浏览器架构的动机与程序边界定义）
-- Kocher, P. 等. *Spectre Attacks: Exploiting Speculative Execution.* arXiv (2018)；IEEE Symposium on Security and Privacy (2019). （变体一 gadget 与缓存计时提取的原始描述）
 - Reis, C., Moshchuk, A. & Oskov, N. *Site Isolation: Process Separation for Web Sites within the Browser.* USENIX Security Symposium (2019), pp. 1661–1678. （站点隔离全量上线的设计、开销与限制）
 - The Chromium Projects. *Site Isolation* 与 *Process Model and Site Isolation*（`docs/process_model_and_site_isolation.md`）。（SiteInstance、BrowsingInstance、ProcessLock 的权威定义）
 - W3C TAG. *Post-Spectre Web Development* (2021). （COOP/COEP/CORP 为何存在，以及站点该怎么配）
@@ -281,5 +264,4 @@ CORS、SameSite、CORP、COOP、COEP，看起来是五套互不相干的规范�
 ## 延伸阅读
 
 - Google Online Security Blog. *Mitigating Spectre with Site Isolation in Chrome* (2018-07-11). （Chrome 67 默认开启时的官方说明与开销数字）
-- Google Online Security Blog. *A Spectre proof-of-concept for a Spectre-proof web* (2021-03-12)，配套演示 `leaky.page`。（降精度计时器下仍可行的实测泄漏）
 - web.dev. *Making your website "cross-origin isolated" using COOP and COEP*. （从站点侧一步步启用跨源隔离的操作指南）

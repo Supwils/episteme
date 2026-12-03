@@ -79,23 +79,25 @@ IIT 做出了几个反直觉的预测：
 
 ## 2023 年的对抗性合作：结果与争议
 
-这项由 Melloni 领导、多国 25 个实验室参与的研究，于 2023 年在 bioRxiv 发布预印本，后续更完整的结果于 2025 年发表在《自然》期刊（Nature, 2025）。
+COGITATE 合作组于 2023 年在 bioRxiv 发布预印本，正式论文于 2025 年发表在《自然》。研究开始前，理论提出者与合作组登记了要比较的预测及其解释。
 
 **两大理论的预测**：
 
-|                            | IIT 的预测               | GNW 的预测         |
-| -------------------------- | ------------------------ | ------------------ |
-| 意识内容的神经关联在哪里？ | 后皮层（枕叶、顶后部）   | 前额叶和顶叶       |
-| 信号时序？                 | 早期、持续的后皮层活动   | 延迟的前额叶"点火" |
-| 全局广播是否必要？         | 否，局部整合即可产生意识 | 是，这是核心机制   |
+|                            | IIT 的预测               | GNW 的预测                                     |
+| -------------------------- | ------------------------ | ---------------------------------------------- |
+| 意识内容的神经关联在哪里？ | 后皮层（枕叶、顶后部）   | 前额叶和顶叶                                   |
+| 刺激出现和消失之间的信号？ | 后皮层活动随体验持续     | 预期前额叶在两端点火，中间可保持无显著持续活动 |
+| 全局广播是否必要？         | 否，局部整合即可产生意识 | 是，这是核心机制                               |
 
 **实验结果（简要）**：
 
-- 颅内电脑图数据显示，有意识感知确实与**后皮层**的持续活动有更强的关联——这对 IIT 有利
-- 但预期中的前额叶"点火"（GNW 的核心预测）在多个测量方法中仅有弱支持，部分分析结论相互矛盾
-- 两个理论都被数据部分否定，也都被部分支持
+- 视觉、腹侧颞叶与额下皮层可读出某些内容，枕叶与外侧颞叶有随刺激时长维持的反应。
+- 后皮层没有出现 IIT 预期的持续同步。
+- 刺激消失时普遍没有出现 GNW 预期的前额叶点火；能从前额叶读出的感知内容也有限。
 
 研究人员的诚实结论是：两个理论都**没有被裁决**。双方都承认自己的预测受到了数据的挑战，但都认为现有结果不足以宣判理论失败。
+
+图 3 把问题放在刺激消失的一刹那。沿 b 图按刺激出现时间对齐，比较持续 0.5、1.0、1.5 秒的反应，再查看 c 图中少见的出现与消失均有短暂活动的前额叶电极例。这样能区分「某处活动维持得更久」与「刺激消失时发生预期的前额叶点火」。图 4 另测脑区之间的同步。后部局部反应持续，并不会在数据上自动产生 IIT 所预期的后部持续同步。研究用 256 名参与者观看可见刺激，三种测量各有自己的样本与分辨率，结果约束的是预先写出的预测，不宜当作对所有意识形式的总判决。[COGITATE 正式论文，图 3 与图 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC12137136/#Fig3)
 
 ## 更大的风暴：IIT 被指为"伪科学"
 
@@ -141,7 +143,7 @@ IIT 做出了几个反直觉的预测：
 
 - Tononi, G. "Consciousness as Integrated Information: A Provisional Manifesto." _Biological Bulletin_ 215(3), 216–242 (2008). IIT 的经典陈述。
 - Dehaene, S., Lau, H., & Kouider, S. "What is consciousness, and could machines have it?" _Science_ 358(6362), 486–492 (2017). GNW 的现代综述。
-- Melloni, L. et al. (COGITATE Consortium). "An adversarial collaboration to critically evaluate theories of consciousness." _Nature_ (2025). DOI: 10.1038/s41586-025-08888-1. 对抗性合作的正式结果。
+- Cogitate Consortium, Ferrante, O., Gorska-Klimowska, U., et al. “Adversarial testing of global neuronal workspace and integrated information theories of consciousness.” _Nature_ 642, 133–142 (2025). [正式论文](https://doi.org/10.1038/s41586-025-08888-1)。
 - Doerig, A. et al. "The unfolding argument: Why IIT and other causal structure theories cannot explain consciousness." _Consciousness and Cognition_ 93, 103170 (2021). 对 IIT 的哲学批评。
 - Seth, A. "Theories of consciousness." _Nature Reviews Neuroscience_ 23, 439–452 (2022). 清晰的全景综述。
 - Seth, A. _Being You: A New Science of Consciousness_. Dutton, 2021. 预测编码视角的大众化读本。

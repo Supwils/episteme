@@ -59,6 +59,12 @@ GeoMIP 的一组理想化试验用了几个气候模式。研究人员把二氧�
 
 哈佛的 SCoPEx 计划曾拟在瑞典先做设备平台试飞。试飞方案自身没有颗粒释放。独立顾问委员会收到当地和萨米组织等方面的意见后，建议等更充分的公众沟通再开展，原定瑞典试飞随后取消。研究团队于 2024 年 3 月终止整个项目。这里实际发生的是对一项拟议设备测试的治理过程，便于区分仪器试飞、少量释放研究与大规模干预各自需要哪些授权、哪些记录和怎样的参与。[^scopex]
 
+### 抓住一公斤二氧化碳，为什么出厂时还需要算另一笔账？
+
+在[Deutz 与 Bardow 的直接空气捕集生命周期原研究图 1](https://doi.org/10.1038/s41560-020-00771-9)，横向比较供电碳强度，纵向读每公斤捕集量对应的从摇篮到出厂净碳足迹。捕集的一公斤在各种情景都同量，足迹却随过程所依赖的能源发生变化。可以用作者存档把图注中的系统边界查清。[研究机构存档](https://juser.fz-juelich.de/record/889915/files/How__Carbon__Negative_Is_Direct_Air_Capture__Life_Cycle_Assessment_of_an_Industrial_Temperature-Vacuum_Swing_Adsorption__v1.pdf?version=1)
+
+把截点放在工厂门口，标出这张图没有算到的出厂后用途。评价长期移除，还需看运输、后续用途或储存，以及时间尺度。图 1 让人复查捕集一侧的收支，不会凭一条曲线替后半段签字。
+
 ## 跨域连接
 
 - **[[carbon-capture-chemistry|碳捕集化学]]**。空气中二氧化碳十分稀薄，吸附材料要在大量其他分子和变化的水汽条件下反复捕集、释放。材料能用多少个周期，需要供应多热的热源，都会影响净移除。把设备出气口的计量和能源来源放在一张表里看，可以判断等量毛捕集背后的排放是否相近。
@@ -69,11 +75,19 @@ GeoMIP 的一组理想化试验用了几个气候模式。研究人员把二氧�
 ## 参考文献
 
 [^plant]: Climeworks，[Mammoth 投运公告](https://climeworks.com/press-release/climeworks-switches-on-worlds-largest-direct-air-capture-plant-mammoth)，2024 年 5 月，年设计上限与分期安装。
+
 [^upgrade]: Climeworks，[Mammoth 部分捕集模块升级公告](https://climeworks.com/news/climeworks-announces-key-performance-improvements-at-mammoth)，2026 年 9 月。
+
 [^budget]: Global Carbon Project，[2025 全球碳预算说明](https://globalcarbonbudget.org/download/2392/?tmstv=1762819035)，化石及土地利用变化排放的估算。
+
 [^ipcc]: IPCC，[AR6 第三工作组技术摘要](https://www.ipcc.ch/report/ar6/wg3/chapter/technical-summary/)，移除与净排放；[第一工作组第 5 章](https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-5/)，碳循环与太阳辐射干预。
-[^field]: Beerling, D. J. et al., [“Enhanced weathering in the US Corn Belt delivers carbon removal with agronomic benefits”](https://doi.org/10.1073/pnas.2319436121), *PNAS* 121, e2319436121 (2024)，试验、图 2 与碳移除潜力估算。
-[^pinatubo]: Minnis, P. et al., [“Radiative Climate Forcing by the Mount Pinatubo Eruption”](https://doi.org/10.1126/science.259.5100.1411), *Science* 259, 1411–1415 (1993)，卫星辐射记录。
-[^geo]: Kravitz, B. et al., [“Climate model response from the Geoengineering Model Intercomparison Project”](https://doi.org/10.1002/jgrd.50646), *Journal of Geophysical Research: Atmospheres* (2013)，G1 试验与水循环差异。
-[^termination]: Jones, A. et al., [“The impact of abrupt suspension of solar radiation management”](https://doi.org/10.1002/jgrd.50762), *Journal of Geophysical Research: Atmospheres* (2013)，G2 中止试验。
+
+[^field]: Beerling, D. J. et al., [“Enhanced weathering in the US Corn Belt delivers carbon removal with agronomic benefits”](https://doi.org/10.1073/pnas.2319436121), _PNAS_ 121, e2319436121 (2024)，试验、图 2 与碳移除潜力估算。
+
+[^pinatubo]: Minnis, P. et al., [“Radiative Climate Forcing by the Mount Pinatubo Eruption”](https://doi.org/10.1126/science.259.5100.1411), _Science_ 259, 1411–1415 (1993)，卫星辐射记录。
+
+[^geo]: Kravitz, B. et al., [“Climate model response from the Geoengineering Model Intercomparison Project”](https://doi.org/10.1002/jgrd.50646), _Journal of Geophysical Research: Atmospheres_ (2013)，G1 试验与水循环差异。
+
+[^termination]: Jones, A. et al., [“The impact of abrupt suspension of solar radiation management”](https://doi.org/10.1002/jgrd.50762), _Journal of Geophysical Research: Atmospheres_ (2013)，G2 中止试验。
+
 [^scopex]: [SCoPEx 顾问委员会最终报告](https://salatainstitute.harvard.edu/wp-content/uploads/2025/04/Final-SCoPEx-AC-Report-With-Appendices.pdf)，时间线及瑞典机构、公众参与资料；[研究团队公告](https://www.keutschgroup.com/scopex/statements)，2024 年 3 月。

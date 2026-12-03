@@ -52,6 +52,12 @@ DESI 观测星系和类星体等目标的光谱，得到天空方向和红移，
 
 这场研究的进展可以落在一个明确问题上。假如后续独立的数据组合在多种合理的膨胀和结构模型下，都把质量之和推向同一小段范围，就能和实验室结果做更强的交叉检验。目前最紧的上限说明标准模型下数据的偏好已接近振荡下限，而不同分析之间仍留有足够大的条件差异。振荡、中微子衰变与宇宙学分别固定质量的差值、加权组合与总和。它们的互补性，使单个数字引起的紧张可以被拆成可检验的物理问题。
 
+### 同一个负的质量平方拟合值，怎么会给出两个正的质量上限？
+
+在[KATRIN 259 天数据的补充材料第 4.4 节图 18](https://arxiv.org/html/2406.13516v1#:~:text=The%20construction%20of%20the%20confidence%20interval)，沿拟合值 −0.14 eV² 的竖线分别找两条置信带的上端。注意图纵轴还是质量平方，读数开平方后，分别给约 0.45 和 0.31 eV 的质量上限，均按 90% 置信水平构造。
+
+图上蓝线在负拟合区域趋平，橙线仍会移动。差别来自处理物理边界与负统计波动的方法。两者用的是同一批氚衰变谱，允许拟合在零以下波动并不意味着中微子具有负的质量平方。这项实验约束的是电子反中微子的有效质量，换成宇宙学中的质量和还需其他信息。[正式期刊记录](https://doi.org/10.1126/science.adq9592)
+
 ## 跨域连接
 
 - **[[neutrino-physics|中微子物理]]**里的味态与质量态来自量子混合。振荡频谱只保留传播状态之间的相位差，氚衰变的电子谱则取决于这些状态各自对端点形状的贡献。同一组质量在两种实验中以不同数学形式出现，这解释了把实验室限制拿来与宇宙质量总和比较时为何要先换成同一组参数。
@@ -61,8 +67,8 @@ DESI 观测星系和类星体等目标的光谱，得到天空方向和红移，
 
 ## 参考文献
 
-1. Elbers, W. et al. (DESI Collaboration, 2025). *Constraints on neutrino physics from DESI DR2 BAO and DR1 full shape*. 中微子质量专题论文表 VI 与统计比较。[Physical Review D，112, 083513](https://journals.aps.org/prd/abstract/10.1103/w9pk-xsk7)
-2. JUNO Collaboration (2026). *First measurement of neutrino oscillation parameters with the JUNO experiment*. 59.1 天曝光的反应堆中微子数据及质量平方差。[Nature，654, 343–348](https://doi.org/10.1038/s41586-026-10538-z)
-3. Esteban, I. et al. (2024). *NuFit-6.0: Updated global analysis of three-flavor neutrino oscillations*. 给出两种质量顺序下的振荡全局参数。[JHEP 作者公开稿](https://arxiv.org/abs/2410.05380)
-4. KATRIN Collaboration (2025). *Direct neutrino-mass measurement based on 259 days of KATRIN data*. 氚衰变端点的能谱分析与有效质量上限。[Science，388, eadq9592](https://doi.org/10.1126/science.adq9592)
-5. DESI Collaboration (2026). *DESI DR2 Results IV: Alcock-Paczyński Measurements from the Lyman Alpha Forest and Cosmological Constraints*. 预印本，第 VI.1、VI.4.2 节与图 11，列出新版微波背景、森林几何和不同宇宙模型的质量限制。[arXiv 全文](https://arxiv.org/html/2607.27410)
+1. Elbers, W. et al. (DESI Collaboration, 2025). _Constraints on neutrino physics from DESI DR2 BAO and DR1 full shape_. 中微子质量专题论文表 VI 与统计比较。[Physical Review D，112, 083513](https://journals.aps.org/prd/abstract/10.1103/w9pk-xsk7)
+2. JUNO Collaboration (2026). _First measurement of neutrino oscillation parameters with the JUNO experiment_. 59.1 天曝光的反应堆中微子数据及质量平方差。[Nature，654, 343–348](https://doi.org/10.1038/s41586-026-10538-z)
+3. Esteban, I. et al. (2024). _NuFit-6.0: Updated global analysis of three-flavor neutrino oscillations_. 给出两种质量顺序下的振荡全局参数。[JHEP 作者公开稿](https://arxiv.org/abs/2410.05380)
+4. KATRIN Collaboration (2025). _Direct neutrino-mass measurement based on 259 days of KATRIN data_. 氚衰变端点的能谱分析与有效质量上限。[Science，388, eadq9592](https://doi.org/10.1126/science.adq9592)
+5. DESI Collaboration (2026). _DESI DR2 Results IV: Alcock-Paczyński Measurements from the Lyman Alpha Forest and Cosmological Constraints_. 预印本，第 VI.1、VI.4.2 节与图 11，列出新版微波背景、森林几何和不同宇宙模型的质量限制。[arXiv 全文](https://arxiv.org/html/2607.27410)

@@ -265,6 +265,10 @@ sum by (job) (rate(http_requests_total[5m]))
 
 ---
 
+### P99 显示 1 秒，能排除超慢请求吗？
+
+取一个教学用累计直方图，0.5 秒、1 秒和 `+Inf` 三档分别累积到 90、97 和 100 个请求。P95 落在 0.5 到 1 秒的桶里，按经典直方图的线性假设，估值为 `0.5 + (95 - 90) / 7 × 0.5`，约 0.857 秒。P99 落到 `+Inf` 桶里，Prometheus 会返回前一档的上界 1 秒。把尾部的三个请求全改成 20 秒，这个图仍显示 P99 为 1 秒。因而同一条面板里，有的分位值是区间内插，有的只是落入无上界桶后退回的显示值。[Prometheus `histogram_quantile` 规则](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile)
+
 ## 它明确不做的事
 
 | 不做           | 为什么                                     | 该用什么                                       |

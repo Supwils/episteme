@@ -1,0 +1,8 @@
+{
+  "title": "开启站点隔离后，渲染进程数和总私有内存的相对增幅。采用 2018 年 Windows 上 Chrome 69 的原论文观测数据重绘。",
+  "author": "格致绘图。原始观测由 Charles Reis、Alexander Moshchuk 与 Nasko Oskov 报告。",
+  "sourceUrl": "https://www.usenix.org/system/files/sec19-reis.pdf#page=12",
+  "license": "own",
+  "attribution": "Data: Reis, Moshchuk & Oskov, Site Isolation, USENIX Security 2019, §5.3.1 and Figures 2–3. Chart by Episteme.",
+  "provenance": "由第 5.3.1 节正文及图二、图三的公开读数重绘，未使用原论文图像。数据来自 2018 年 10 月 1 日起两周，在 Windows 台式机或笔记本上启用匿名指标上报的 Chrome 69 用户。图示各组分布的第 50、99 分位，进程数相对变化采用原文报告，总私有内存百分比按两组分位值计算。"
+}

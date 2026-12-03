@@ -63,6 +63,12 @@ related:
 
 同一项研究还对一种用途做了换算。假设估计出的沉积盆地容量都用于净移除大气二氧化碳，不分配给工业点源减排，并在模型中计入碳循环与温度响应，得到可能降低的全球平均温度约为 0.7℃，估计区间为 0.35 至 1.2℃。这里的温度来自全球模型中的假设用途，可被工程兑现的容量则需要逐盆地核实。单井现场监测确认的注入结果无法直接换成这个气候量。[^gidden]
 
+### 海床重力减小，怎样成为羽流证据而不是一台二氧化碳秤？
+
+打开[Arts 等 Sleipner 重复海底重力图 11](https://people.uncw.edu/nooners/Nooner/Publications_files/fbjan08_05.pdf#page=6)。比较 2002–2005 年测站沿线的重力变化与三条模型预测。图上的观测和预测均做过邻点平滑，核读时先圈最低处与两侧测点，再去原始记录看各站数值。
+
+重力对地下密度变化敏感，孔隙流体替换只是可能来源之一。模型要用储层几何和流体性质来解释测得的谷。与反射地震提供的空间资料对读可加强约束，重力图单独不能直接报出每吨二氧化碳所在的位置。[重复测量原始记录](https://doi.pangaea.de/10.1594/PANGAEA.803869)
+
 ## 跨域连接
 
 - **[[groundwater-aquifers|地下水与含水层]]**。注入开始后，压力扰动和碳所到的区域会以不同方式展开。盐水受压时，井外可能很快观测到水压力变化，而含二氧化碳的流体还没有走那么远。只画羽流面积容易漏掉周边的水力联系，同盆地的项目因而需要把压力记录一起看。
@@ -73,11 +79,19 @@ related:
 ## 参考文献
 
 [^nl]: Northern Lights，[首批二氧化碳封存凭证](https://norlights.com/news/northern-lights-has-issued-first-co%E2%82%82-storage-certificates/)，2025 年 12 月，记录货源、管道、深度与证书范围。
+
 [^milestones]: Northern Lights，[首批注入的项目时间线](https://norlights.com/wp-content/uploads/2025/11/Northern-Lights-5114-GS-one-pagers-Milestone-RGB.pdf)，2025。
+
 [^expansion]: Northern Lights，[二期扩建计划](https://norlights.com/news/northern-lights-phase-2-expanding-europes-co%E2%82%82-storage-capacity/)，2026 年 3 月。
-[^ipcc]: IPCC，[*Special Report on Carbon Dioxide Capture and Storage*](https://www.ipcc.ch/report/carbon-dioxide-capture-and-storage/)，2005，第 5 章，地质储层和圈闭机制。
-[^sleipner]: Boait, F. C. et al., [“Spatial and temporal evolution of injected CO₂ at the Sleipner Field, North Sea”](https://doi.org/10.1029/2011JB008603), *Journal of Geophysical Research: Solid Earth* (2012)，七次调查、图像与层位。
-[^chadwick]: Chadwick, R. A. et al., [“4D seismic quantification of a growing CO₂ plume at Sleipner, North Sea”](https://repository.tno.nl/SingleDoc?docId=85458), *Petroleum Geology Conference Series* 6, 1385–1399 (2005)，注入量、薄层与反演局限。
-[^insalah]: White, J. A. et al., [“Geomechanical behavior of the reservoir and caprock system at the In Salah CO₂ storage project”](https://doi.org/10.1073/pnas.1316465111), *PNAS* 111, 8747–8752 (2014)，图 3 和候选机制。
-[^carbfix]: Matter, J. M. et al., [“Rapid carbon mineralization for permanent disposal of anthropogenic carbon dioxide emissions”](https://discovery.ucl.ac.uk/id/eprint/1504571/), *Science* 352, 1312–1314 (2016)，两期注入、监测井与示踪估算。
-[^gidden]: Gidden, M. J. et al., [“A prudent planetary limit for geologic carbon storage”](https://doi.org/10.1038/s41586-025-09423-y), *Nature* 645, 124–132 (2025)，空间筛选规则、容量范围及情景。
+
+[^ipcc]: IPCC，[_Special Report on Carbon Dioxide Capture and Storage_](https://www.ipcc.ch/report/carbon-dioxide-capture-and-storage/)，2005，第 5 章，地质储层和圈闭机制。
+
+[^sleipner]: Boait, F. C. et al., [“Spatial and temporal evolution of injected CO₂ at the Sleipner Field, North Sea”](https://doi.org/10.1029/2011JB008603), _Journal of Geophysical Research: Solid Earth_ (2012)，七次调查、图像与层位。
+
+[^chadwick]: Chadwick, R. A. et al., [“4D seismic quantification of a growing CO₂ plume at Sleipner, North Sea”](https://repository.tno.nl/SingleDoc?docId=85458), _Petroleum Geology Conference Series_ 6, 1385–1399 (2005)，注入量、薄层与反演局限。
+
+[^insalah]: White, J. A. et al., [“Geomechanical behavior of the reservoir and caprock system at the In Salah CO₂ storage project”](https://doi.org/10.1073/pnas.1316465111), _PNAS_ 111, 8747–8752 (2014)，图 3 和候选机制。
+
+[^carbfix]: Matter, J. M. et al., [“Rapid carbon mineralization for permanent disposal of anthropogenic carbon dioxide emissions”](https://discovery.ucl.ac.uk/id/eprint/1504571/), _Science_ 352, 1312–1314 (2016)，两期注入、监测井与示踪估算。
+
+[^gidden]: Gidden, M. J. et al., [“A prudent planetary limit for geologic carbon storage”](https://doi.org/10.1038/s41586-025-09423-y), _Nature_ 645, 124–132 (2025)，空间筛选规则、容量范围及情景。

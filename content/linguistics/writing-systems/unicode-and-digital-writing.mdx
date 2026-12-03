@@ -3,7 +3,7 @@ title: Unicode 与数字文字基础设施
 title_en: Unicode and Digital Writing Infrastructure
 summary: "屏幕上的字形来自编码、字体、塑形引擎与渲染器的多层协作；字节、码元、码点与字符必须分开，Unicode 编码的是字符而不是字形。"
 status: published
-updated: 2026-09-07
+updated: 2026-11-30
 category: 数字文字
 order: 6
 field: 文字学 · 计算语言学
@@ -75,6 +75,10 @@ Unicode 定义 NFC、NFD、NFKC、NFKD 四种规范化形式。NFC 进行规范�
 两组字符串能看出这几个目标的差别。`é` 可写成单个 `U+00E9`，也可写成 `U+0065 U+0301`。两串 UTF-8 字节分别是 `C3 A9` 和 `65 CC 81`，经过 NFC 后都成为前一串。罗马数字 `Ⅳ`（`U+2163`）经过 NFC 仍保持原码点，但 NFKC 会把它转成拉丁大写 `I` 与 `V` 两个码点。图书目录可以在检索键上折叠这两种写法，同时在原始题名记录中保留最初录入的字符序列。[Unicode UAX #15，§§1–2](https://www.unicode.org/reports/tr15/)
 
 假如 `e` 和单独的组合重音各从一段输入中读取，它们分别是 NFC，直接拼起来却不是。若系统把片段接起来生成同一个检索键，应对接合后的结果再执行相应规范化，或使用正确处理接缝的算法。流式文本的传输分块并不标记正字法边界。[UAX #15，§1.4](https://www.unicode.org/reports/tr15/tr15-57.html#Concatenation)
+
+### 两个已经编码的单字符，做 NFC 以后还会一样吗？
+
+Unicode 18 的规范化附件给出埃符号的例子。输入 U+212B（埃符号）与 U+00C5（带环大写 A）是两个不同码点。逐个做 NFC，两者结果都为 U+00C5；进一步做 NFD，两者均为 U+0041、U+030A。读者可按原表复算，先写下输入，再把两种规范化的输出分列，避免只看字形。如果一份档案必须重现最初的录入序列，就需要同时保留原字符串，因为只留 NFC 的结果时，无法从该输出倒推出此前输入的是哪一个字符。[Unicode UAX #15，第 6 节表 6，示例 j、k](https://www.unicode.org/reports/tr15/tr15-58.html#Examples)
 
 ## 大小写与排序不是通用字节操作
 
