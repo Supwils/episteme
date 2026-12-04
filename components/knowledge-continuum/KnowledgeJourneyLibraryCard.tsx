@@ -89,6 +89,8 @@ export function KnowledgeJourneyLibraryCard({
           </p>
           <p className="text-fg-disabled mt-1 text-[8px] leading-4">
             迁移可保留 {diff.preservedCheckpointCount} 个仍在当前路线中的节点记录。
+            {diff.removedSteps.length > 0 &&
+              "移除步骤的笔记和核验记录会从本机档案中删除。需要保留时，请先导出路线档案。"}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             <button

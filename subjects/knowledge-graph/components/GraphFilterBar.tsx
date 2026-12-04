@@ -3,8 +3,8 @@
 import type { EdgeLabelLookup } from "../hooks/useGraphState";
 import { isInOpenDialog } from "@/components/interaction/dialog-events";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ALL_DOMAINS } from "../lib/constants";
-import { DOMAIN_META, NODE_TYPE_LABEL } from "./detail-panel/constants";
+import { ALL_DOMAINS, NODE_TYPE_LABELS } from "../lib/constants";
+import { DOMAIN_META } from "./detail-panel/constants";
 import { clsx } from "clsx";
 import { DomainFilters } from "./DomainFilters";
 import { GraphLayoutModeControl } from "./GraphLayoutModeControl";
@@ -55,6 +55,7 @@ type GraphFilterBarProps = {
   nodes: FullGraphNode[];
   pathStartId: string | null;
   pathEndId: string | null;
+  pathEndpointsVisible: boolean;
   pathResult: string[] | null;
   onPathFind: (startId: string, endId: string) => void;
   onPathClear: () => void;
@@ -96,6 +97,7 @@ export function GraphFilterBar({
   nodes,
   pathStartId,
   pathEndId,
+  pathEndpointsVisible,
   pathResult,
   onPathFind,
   onPathClear,
@@ -152,170 +154,132 @@ export function GraphFilterBar({
     setMobileExpanded(true);
   }
 
-  if (isMobile && !mobileExpanded) {
-    const singleDomain =
-      activeDomains.size === 1 && ALL_DOMAINS.find((id) => activeDomains.has(id));
-    return (
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          ref={searchButton}
-          onClick={() => expand("search")}
-          className="border-border-faint bg-bg-floating/80 text-fg-muted hover:text-fg-primary flex h-9 w-9 items-center justify-center rounded-lg border backdrop-blur-xl transition-colors"
-          aria-label="搜索"
-        >
-          <svg
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            className="h-4 w-4"
-          >
-            <circle cx="7" cy="7" r="4.5" />
-            <path d="M10.5 10.5L14 14" strokeLinecap="round" />
-          </svg>
-        </button>
-        <button
-          type="button"
-          ref={filterButton}
-          onClick={() => expand("filters")}
-          className="border-border-faint bg-bg-floating/80 text-fg-muted hover:text-fg-primary flex h-9 w-9 items-center justify-center rounded-lg border backdrop-blur-xl transition-colors"
-          aria-label="筛选"
-        >
-          <svg
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            className="h-4 w-4"
-          >
-            <path d="M2 4h12M4 8h8M6 12h4" strokeLinecap="round" />
-          </svg>
-        </button>
-        <PathFinder
-          nodes={nodes}
-          pathStartId={pathStartId}
-          pathEndId={pathEndId}
-          pathResult={pathResult}
-          onPathFind={onPathFind}
-          onPathClear={onPathClear}
-          nodeMap={nodeMap}
-          edgeLabelMap={edgeLabelMap}
-          tours={tours}
-          onTourSelect={onTourSelect}
-          onTourStepSelect={onTourStepSelect}
-          isGraphReady={isGraphReady}
-          detailPanelOpen={detailPanelOpen}
-          isMobile
-        />
-        <div className="flex-1" />
-        {knowledgeLevel ? (
-          <span className="border-border-faint text-fg-muted border px-2 py-1 font-mono text-[10px]">
-            L{knowledgeLevel}
-          </span>
-        ) : null}
-        {frontierStatus ? (
-          <span className="border-border-faint text-fg-muted border px-2 py-1 font-mono text-[10px]">
-            {frontierStatus === "mastered"
-              ? "已掌握"
-              : frontierStatus === "ready"
-                ? "可学习"
-                : "被阻塞"}
-          </span>
-        ) : null}
-        <span className="text-fg-muted text-xs">
-          {singleDomain
-            ? DOMAIN_META[singleDomain].label
-            : activeDomains.size === ALL_DOMAINS.length
-              ? "全部学科"
-              : `已选 ${activeDomains.size} 科`}
-        </span>
-      </div>
-    );
-  }
+  const compact = isMobile && !mobileExpanded;
+  const singleDomain = activeDomains.size === 1 && ALL_DOMAINS.find((id) => activeDomains.has(id));
 
   return (
     <div
       className={clsx(
-        "flex flex-wrap items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4 sm:py-2.5",
-        "border-border-faint rounded-xl border",
-        "bg-bg-floating",
-        "shadow-[0_8px_24px_-16px_rgba(0,0,0,0.45)]",
+        "flex flex-wrap items-center gap-2",
+        !compact &&
+          "border-border-faint bg-bg-floating rounded-xl border px-3 py-2 shadow-[0_8px_24px_-16px_rgba(0,0,0,0.45)] sm:gap-3 sm:px-4 sm:py-2.5",
         isMobile ? "w-full max-w-full min-w-0" : "backdrop-blur-xl"
       )}
     >
-      <DomainFilters
-        activeDomains={activeDomains}
-        onDomainToggle={onDomainToggle}
-        isMobile={isMobile}
-        showCloseButton={isMobile}
-        closeButtonRef={closeButton}
-        onClose={() => setMobileExpanded(false)}
-      />
+      {compact ? (
+        <>
+          <button
+            type="button"
+            ref={searchButton}
+            onClick={() => expand("search")}
+            className="border-border-faint bg-bg-floating/80 text-fg-muted hover:text-fg-primary flex h-9 w-9 items-center justify-center rounded-lg border backdrop-blur-xl transition-colors"
+            aria-label="搜索"
+          >
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              className="h-4 w-4"
+            >
+              <circle cx="7" cy="7" r="4.5" />
+              <path d="M10.5 10.5L14 14" strokeLinecap="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            ref={filterButton}
+            onClick={() => expand("filters")}
+            className="border-border-faint bg-bg-floating/80 text-fg-muted hover:text-fg-primary flex h-9 w-9 items-center justify-center rounded-lg border backdrop-blur-xl transition-colors"
+            aria-label="筛选"
+          >
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              className="h-4 w-4"
+            >
+              <path d="M2 4h12M4 8h8M6 12h4" strokeLinecap="round" />
+            </svg>
+          </button>
+        </>
+      ) : (
+        <>
+          <DomainFilters
+            activeDomains={activeDomains}
+            onDomainToggle={onDomainToggle}
+            isMobile={isMobile}
+            showCloseButton={isMobile}
+            closeButtonRef={closeButton}
+            onClose={() => setMobileExpanded(false)}
+          />
 
-      <div className="hidden h-5 w-px bg-[var(--hover-bg)] sm:block" aria-hidden="true" />
+          <div className="hidden h-5 w-px bg-[var(--hover-bg)] sm:block" aria-hidden="true" />
 
-      <select
-        aria-label="节点类型筛选"
-        value={selectedType ?? ""}
-        onChange={(event) => onTypeChange((event.target.value || null) as GraphNodeType | null)}
-        className="border-border-faint bg-bg-floating text-fg-muted h-8 rounded-lg border px-2 text-xs"
-      >
-        <option value="">全部类型</option>
-        {Object.entries(NODE_TYPE_LABEL).map(([type, label]) => (
-          <option key={type} value={type}>
-            {label}
-          </option>
-        ))}
-      </select>
+          <select
+            aria-label="节点类型筛选"
+            value={selectedType ?? ""}
+            onChange={(event) => onTypeChange((event.target.value || null) as GraphNodeType | null)}
+            className="border-border-faint bg-bg-floating text-fg-muted h-8 max-w-full rounded-lg border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+          >
+            <option value="">全部类型</option>
+            {Object.entries(NODE_TYPE_LABELS).map(([type, label]) => (
+              <option key={type} value={type}>
+                {label}
+              </option>
+            ))}
+          </select>
 
-      <KnowledgeLevelSelect
-        value={knowledgeLevel}
-        onChange={onKnowledgeLevelChange}
-        isMobile={isMobile}
-      />
+          <KnowledgeLevelSelect
+            value={knowledgeLevel}
+            onChange={onKnowledgeLevelChange}
+            isMobile={isMobile}
+          />
 
-      <LearningFrontierFilter
-        value={frontierStatus}
-        summary={frontierSummary}
-        onChange={onFrontierStatusChange}
-        isMobile={isMobile}
-      />
+          <LearningFrontierFilter
+            value={frontierStatus}
+            summary={frontierSummary}
+            onChange={onFrontierStatusChange}
+            isMobile={isMobile}
+          />
 
-      <div className="hidden h-5 w-px bg-[var(--hover-bg)] sm:block" aria-hidden="true" />
+          <div className="hidden h-5 w-px bg-[var(--hover-bg)] sm:block" aria-hidden="true" />
 
-      <GraphLayoutModeControl value={layoutMode} onChange={onLayoutModeChange} />
+          <GraphLayoutModeControl value={layoutMode} onChange={onLayoutModeChange} />
 
-      <CuratedPathSelect
-        paths={curatedPaths}
-        value={activeCuratedPathId}
-        onChange={onCuratedPathChange}
-        isMobile={isMobile}
-      />
+          <CuratedPathSelect
+            paths={curatedPaths}
+            value={activeCuratedPathId}
+            onChange={onCuratedPathChange}
+            isMobile={isMobile}
+          />
 
-      <CrossDomainToggle
-        active={crossDomainOnly}
-        onToggle={onCrossDomainToggle}
-        isMobile={isMobile}
-      />
+          <CrossDomainToggle
+            active={crossDomainOnly}
+            onToggle={onCrossDomainToggle}
+            isMobile={isMobile}
+          />
 
-      <div className="hidden h-5 w-px bg-[var(--hover-bg)] sm:block" aria-hidden="true" />
+          <div className="hidden h-5 w-px bg-[var(--hover-bg)] sm:block" aria-hidden="true" />
 
-      <GraphSearch
-        searchQuery={searchQuery}
-        onSearchChange={onSearchChange}
-        searchResults={searchResults}
-        onSearchSelect={onSearchSelect}
-        isMobile={isMobile}
-        searchInputRef={searchInputRef}
-      />
+          <GraphSearch
+            searchQuery={searchQuery}
+            onSearchChange={onSearchChange}
+            searchResults={searchResults}
+            onSearchSelect={onSearchSelect}
+            searchInputRef={searchInputRef}
+          />
 
-      <div className="hidden h-5 w-px bg-[var(--hover-bg)] sm:block" aria-hidden="true" />
+          <div className="hidden h-5 w-px bg-[var(--hover-bg)] sm:block" aria-hidden="true" />
+        </>
+      )}
 
       <PathFinder
         nodes={nodes}
         pathStartId={pathStartId}
         pathEndId={pathEndId}
+        pathEndpointsVisible={pathEndpointsVisible}
         pathResult={pathResult}
         onPathFind={onPathFind}
         onPathClear={onPathClear}
@@ -329,14 +293,47 @@ export function GraphFilterBar({
         isMobile={isMobile}
       />
 
-      <div className="flex-1" />
+      {compact ? (
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          {selectedType ? (
+            <span className="border-border-faint text-fg-muted rounded border px-2 py-1 text-[10px]">
+              {NODE_TYPE_LABELS[selectedType]}
+            </span>
+          ) : null}
+          {knowledgeLevel ? (
+            <span className="border-border-faint text-fg-muted border px-2 py-1 font-mono text-[10px]">
+              L{knowledgeLevel}
+            </span>
+          ) : null}
+          {frontierStatus ? (
+            <span className="border-border-faint text-fg-muted border px-2 py-1 font-mono text-[10px]">
+              {frontierStatus === "mastered"
+                ? "已掌握"
+                : frontierStatus === "ready"
+                  ? "可学习"
+                  : "被阻塞"}
+            </span>
+          ) : null}
+          <span className="text-fg-muted text-xs">
+            {singleDomain
+              ? DOMAIN_META[singleDomain].label
+              : activeDomains.size === ALL_DOMAINS.length
+                ? "全部学科"
+                : `已选 ${activeDomains.size} 科`}
+          </span>
+        </div>
+      ) : (
+        <>
+          <div className="flex-1" />
 
-      <ZoomControls
-        zoom={zoom}
-        onZoomIn={onZoomIn}
-        onZoomOut={onZoomOut}
-        onFitToScreen={onFitToScreen}
-      />
+          <ZoomControls
+            zoom={zoom}
+            onZoomIn={onZoomIn}
+            onZoomOut={onZoomOut}
+            onFitToScreen={onFitToScreen}
+          />
+        </>
+      )}
     </div>
   );
 }

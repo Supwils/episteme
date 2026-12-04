@@ -1,407 +1,208 @@
 "use client";
 
-import { useState, useEffect, useRef, useMemo } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
+import { useId, useState } from "react";
+import {
+  ENERGY_CHAINS,
+  energyBudget,
+  EXAMPLE_DETRITUS,
+  EXAMPLE_TRANSFER,
+  PRIMARY_PRODUCTION,
+} from "../../lib/trophic-energy";
 
-type EcosystemType = "forest" | "ocean";
+const FORMAT = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 2 });
+const TRANSFER_LABELS = ["第一段传递效率", "第二段传递效率"] as const;
+const CONTROL =
+  "border-border-faint bg-bg-deep text-fg-secondary hover:text-fg-primary focus-visible:outline-accent-green min-h-11 border px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2";
+const LINK =
+  "text-accent-green focus-visible:outline-accent-green inline-flex min-h-11 items-center text-sm underline underline-offset-4 focus-visible:outline-2";
 
-interface TrophicLevel {
-  name: string;
-  nameEn: string;
-  icon: string;
-  color: string;
-  energyPercent: number;
-  biomassForest: string;
-  biomassOcean: string;
-  examples: string;
-}
-
-const TROPHIC_LEVELS: TrophicLevel[] = [
-  {
-    name: "生产者",
-    nameEn: "Producers",
-    icon: "🌿",
-    color: "#22c55e",
-    energyPercent: 100,
-    biomassForest: "植物、藻类",
-    biomassOcean: "浮游植物",
-    examples: "草、树、藻类",
-  },
-  {
-    name: "初级消费者",
-    nameEn: "Primary Consumers",
-    icon: "🐛",
-    color: "#3b82f6",
-    energyPercent: 10,
-    biomassForest: "食草动物",
-    biomassOcean: "浮游动物",
-    examples: "兔、鹿、蝗虫",
-  },
-  {
-    name: "次级消费者",
-    nameEn: "Secondary Consumers",
-    icon: "🦊",
-    color: "#f97316",
-    energyPercent: 1,
-    biomassForest: "小型食肉动物",
-    biomassOcean: "小鱼",
-    examples: "狐、蛇、蛙",
-  },
-  {
-    name: "三级消费者",
-    nameEn: "Tertiary Consumers",
-    icon: "🦅",
-    color: "#ef4444",
-    energyPercent: 0.1,
-    biomassForest: "大型食肉动物",
-    biomassOcean: "大型鱼类",
-    examples: "鹰、狼、鲨鱼",
-  },
-  {
-    name: "分解者",
-    nameEn: "Decomposers",
-    icon: "🍄",
-    color: "#a855f7",
-    energyPercent: 0,
-    biomassForest: "真菌、细菌",
-    biomassOcean: "深海细菌",
-    examples: "蘑菇、霉菌",
-  },
-];
-
-const ECOSYSTEM_DATA: Record<EcosystemType, { label: string; description: string; sunColor: string }> = {
-  forest: {
-    label: "森林生态系统",
-    description: "陆地生态系统中生产力最高，层次结构明显，从林冠到地被层。",
-    sunColor: "#fbbf24",
-  },
-  ocean: {
-    label: "海洋生态系统",
-    description: "覆盖地球 71% 表面，浮游植物贡献全球 50% 以上的氧气产量。",
-    sunColor: "#60a5fa",
-  },
-};
-
-function AnimatedEnergyArrow({
-  fromY,
-  toY,
-  x,
-  progress,
-  color,
+function RateSlider({
+  label,
+  detail,
+  value,
+  max,
+  onChange,
 }: {
-  fromY: number;
-  toY: number;
-  x: number;
-  progress: number;
-  color: string;
+  label: string;
+  detail?: string;
+  value: number;
+  max: number;
+  onChange: (value: number) => void;
 }) {
-  const height = toY - fromY;
-  const currentH = height * Math.min(progress, 1);
-
+  const detailId = useId();
   return (
-    <g>
-      <rect
-        x={x - 3}
-        y={fromY}
-        width={6}
-        height={currentH}
-        fill={color}
-        fillOpacity={0.3}
-        rx={3}
+    <label className="text-fg-secondary grid min-w-0 gap-1 text-sm">
+      <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <span className="text-fg-primary">{label}</span>
+        <span aria-hidden="true" className="font-mono tabular-nums">
+          {value}%
+        </span>
+      </span>
+      {detail ? (
+        <span id={detailId} className="text-fg-muted text-xs">
+          {detail}
+        </span>
+      ) : null}
+      <input
+        type="range"
+        aria-label={label}
+        aria-describedby={detail ? detailId : undefined}
+        aria-valuetext={`${value}%`}
+        min={0}
+        max={max}
+        value={value}
+        onChange={(event) => onChange(event.currentTarget.valueAsNumber)}
+        className="accent-accent-green focus-visible:outline-accent-green m-0 h-11 w-full focus-visible:outline-2"
       />
-      {progress > 0.1 && (
-        <polygon
-          points={`${x - 6},${fromY + currentH - 8} ${x + 6},${fromY + currentH - 8} ${x},${fromY + currentH}`}
-          fill={color}
-          fillOpacity={0.6}
-        />
-      )}
-    </g>
+    </label>
   );
 }
 
-function EnergyPyramid({
-  ecosystem,
-  animProgress,
+export function EcosystemEnergyFlow({
+  className,
+  showFoodWebLink = true,
 }: {
-  ecosystem: EcosystemType;
-  animProgress: number;
-}) {
-  const svgWidth = 700;
-  const svgHeight = 400;
-  const pyramidTop = 60;
-  const pyramidBottom = 360;
-  const pyramidLeft = 150;
-  const pyramidRight = 550;
-  const centerX = svgWidth / 2;
-
-  const levelHeight = (pyramidBottom - pyramidTop) / TROPHIC_LEVELS.length;
-
-  return (
-    <svg
-      viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-      className="h-auto w-full"
-      role="img"
-      aria-label={`${ECOSYSTEM_DATA[ecosystem].label}能量金字塔`}
-    >
-      <defs>
-        <filter id="pyramid-glow">
-          <feGaussianBlur stdDeviation="3" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
-      <text
-        x={centerX}
-        y={30}
-        textAnchor="middle"
-        fill="#fbbf24"
-        fontSize="14"
-        fontFamily="monospace"
-      >
-        ☀ 太阳能
-      </text>
-
-      {TROPHIC_LEVELS.map((level, i) => {
-        const y1 = pyramidTop + i * levelHeight;
-        const y2 = y1 + levelHeight;
-        const widthAtTop = ((pyramidBottom - y1) / (pyramidBottom - pyramidTop)) * (pyramidRight - pyramidLeft);
-        const widthAtBottom = ((pyramidBottom - y2) / (pyramidBottom - pyramidTop)) * (pyramidRight - pyramidLeft);
-        const x1 = centerX - widthAtTop / 2;
-        const x2 = centerX + widthAtTop / 2;
-        const x3 = centerX + widthAtBottom / 2;
-        const x4 = centerX - widthAtBottom / 2;
-
-        const isVisible = animProgress > i / TROPHIC_LEVELS.length;
-        const opacity = isVisible ? Math.min((animProgress - i / TROPHIC_LEVELS.length) * TROPHIC_LEVELS.length, 1) : 0;
-
-        return (
-          <g key={level.name} opacity={opacity}>
-            <polygon
-              points={`${x1},${y1} ${x2},${y1} ${x3},${y2} ${x4},${y2}`}
-              fill={level.color}
-              fillOpacity={0.15}
-              stroke={level.color}
-              strokeWidth={1.5}
-              strokeOpacity={0.6}
-            />
-
-            <text
-              x={centerX}
-              y={y1 + levelHeight / 2 - 8}
-              textAnchor="middle"
-              fill={level.color}
-              fontSize="13"
-              fontFamily="sans-serif"
-              fontWeight="600"
-            >
-              {level.icon} {level.name}
-            </text>
-            <text
-              x={centerX}
-              y={y1 + levelHeight / 2 + 8}
-              textAnchor="middle"
-              fill="#888"
-              fontSize="10"
-              fontFamily="monospace"
-            >
-              {level.energyPercent > 0 ? `${level.energyPercent}% 能量` : "分解有机物"}
-            </text>
-
-            <text
-              x={x2 + 12}
-              y={y1 + levelHeight / 2}
-              dominantBaseline="middle"
-              fill="#666"
-              fontSize="9"
-              fontFamily="monospace"
-            >
-              {ecosystem === "forest" ? level.biomassForest : level.biomassOcean}
-            </text>
-          </g>
-        );
-      })}
-
-      {TROPHIC_LEVELS.slice(0, -1).map((level, i) => {
-        const y1 = pyramidTop + i * levelHeight + levelHeight;
-        return (
-          <AnimatedEnergyArrow
-            key={`arrow-${i}`}
-            fromY={y1 - 10}
-            toY={y1 + 10}
-            x={centerX + 80}
-            progress={animProgress * TROPHIC_LEVELS.length - i - 0.5}
-            color={level.color}
-          />
-        );
-      })}
-
-      <text
-        x={centerX + 80}
-        y={pyramidBottom + 20}
-        textAnchor="middle"
-        fill="#555"
-        fontSize="9"
-        fontFamily="monospace"
-      >
-        能量流动 →
-      </text>
-
-      <text
-        x={centerX}
-        y={pyramidBottom + 20}
-        textAnchor="middle"
-        fill="#444"
-        fontSize="8"
-        fontFamily="monospace"
-      >
-        10% 定律：每个营养级仅传递约 10% 的能量
-      </text>
-    </svg>
-  );
-}
-
-interface EcosystemEnergyFlowProps {
   className?: string;
-}
-
-export function EcosystemEnergyFlow({ className }: EcosystemEnergyFlowProps) {
-  const reduce = useReducedMotion();
-  const [ecosystem, setEcosystem] = useState<EcosystemType>("forest");
-  const [animProgress, setAnimProgress] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const rafRef = useRef<number>(0);
-  const lastTimeRef = useRef<number>(0);
-
-  const handlePlay = () => {
-    if (isPlaying) {
-      setIsPlaying(false);
-      return;
-    }
-    setAnimProgress(0);
-    setIsPlaying(true);
-    lastTimeRef.current = performance.now();
-  };
-
-  useEffect(() => {
-    if (!isPlaying) return;
-
-    const animate = (time: number) => {
-      if (lastTimeRef.current === 0) lastTimeRef.current = time;
-      const delta = time - lastTimeRef.current;
-      lastTimeRef.current = time;
-      setAnimProgress((prev) => {
-        const next = prev + (delta / 1000) * 0.5;
-        if (next >= 1.2) {
-          setIsPlaying(false);
-          return 1.2;
-        }
-        return next;
-      });
-      rafRef.current = requestAnimationFrame(animate);
-    };
-
-    rafRef.current = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [isPlaying]);
-
-  useEffect(() => {
-    if (reduce) {
-      setAnimProgress(1.2);
-    }
-  }, [reduce]);
-
-  const ecoData = ECOSYSTEM_DATA[ecosystem];
+  showFoodWebLink?: boolean;
+}) {
+  const [chain, setChain] = useState(ENERGY_CHAINS[0]!);
+  const [transfer, setTransfer] = useState<readonly [number, number]>(EXAMPLE_TRANSFER);
+  const [detritusFraction, setDetritusFraction] = useState(EXAMPLE_DETRITUS);
+  const budget = energyBudget(transfer, detritusFraction);
 
   return (
     <div className={className}>
-      <div className="border-border-faint bg-bg-near relative overflow-hidden border">
-        <div className="flex items-center justify-between border-b border-border-faint px-4 py-2">
-          <span className="font-mono text-[10px] tracking-[0.28em] text-fg-muted uppercase">
-            生态系统能量流动 · energy flow
-          </span>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => {
-                setEcosystem("forest");
-                setAnimProgress(0);
-                setIsPlaying(false);
-              }}
-              className={`border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 ${
-                ecosystem === "forest"
-                  ? "border-accent-cool/40 bg-accent-cool/10 text-accent-cool"
-                  : "border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary"
-              }`}
-            >
-              森林
-            </button>
-            <button
-              onClick={() => {
-                setEcosystem("ocean");
-                setAnimProgress(0);
-                setIsPlaying(false);
-              }}
-              className={`border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 ${
-                ecosystem === "ocean"
-                  ? "border-accent-cool/40 bg-accent-cool/10 text-accent-cool"
-                  : "border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary"
-              }`}
-            >
-              海洋
-            </button>
-            <button
-              onClick={handlePlay}
-              className="border border-accent-cool/30 bg-accent-cool/10 px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-accent-cool uppercase transition-colors duration-200 hover:bg-accent-cool/20"
-            >
-              {isPlaying ? "暂停" : "播放"}
-            </button>
-          </div>
-        </div>
-
-        <EnergyPyramid ecosystem={ecosystem} animProgress={animProgress} />
-
-        <div className="flex items-center justify-between border-t border-border-faint px-4 py-2">
-          <p className="text-fg-muted text-xs">{ecoData.description}</p>
-          <span className="font-mono text-[9px] text-fg-disabled">
-            10% 能量传递定律
-          </span>
-        </div>
-      </div>
-
-      <div className="mt-3 grid grid-cols-2 gap-3">
-        <div className="border-border-faint bg-bg-near border p-4">
-          <h4 className="font-display text-fg-primary mb-2 text-sm font-semibold">能量传递</h4>
-          <div className="space-y-2">
-            {TROPHIC_LEVELS.slice(0, -1).map((level, i) => {
-              const next = TROPHIC_LEVELS[i + 1]!;
-              return (
-                <div key={level.name} className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-none" style={{ backgroundColor: level.color }} />
-                  <span className="font-mono text-[9px] text-fg-muted">
-                    {level.name} → {next.name}: ~10%
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-        <div className="border-border-faint bg-bg-near border p-4">
-          <h4 className="font-display text-fg-primary mb-2 text-sm font-semibold">
-            {ecosystem === "forest" ? "森林" : "海洋"}特点
-          </h4>
-          <div className="space-y-1">
-            {TROPHIC_LEVELS.map((level) => (
-              <div key={level.name} className="flex items-center gap-2">
-                <span>{level.icon}</span>
-                <span className="font-mono text-[9px] text-fg-muted">
-                  {level.name}: {ecosystem === "forest" ? level.biomassForest : level.biomassOcean}
-                </span>
-              </div>
+      <div className="border-border-faint bg-bg-near min-w-0 border p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div role="group" aria-label="能量算例生态系统" className="flex flex-wrap gap-2">
+            {ENERGY_CHAINS.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                className={
+                  CONTROL +
+                  (option.id === chain.id
+                    ? " border-accent-green/50 bg-accent-green/10 text-fg-primary"
+                    : "")
+                }
+                aria-pressed={option.id === chain.id}
+                onClick={() => setChain(option)}
+              >
+                {option.name}
+              </button>
             ))}
           </div>
+          <button
+            type="button"
+            className={CONTROL}
+            onClick={() => {
+              setTransfer(EXAMPLE_TRANSFER);
+              setDetritusFraction(EXAMPLE_DETRITUS);
+            }}
+          >
+            恢复示例参数
+          </button>
+        </div>
+        <p className="text-fg-secondary my-4 max-w-3xl text-sm leading-relaxed">
+          从每年每平方米 {FORMAT.format(PRIMARY_PRODUCTION)}{" "}
+          千焦初级生产开始。两段传递效率可以分别调节，切换食物链保留参数。各数值为算例设定。
+        </p>
+
+        <div className="border-border-faint grid gap-x-6 gap-y-1 border-y py-3 sm:grid-cols-2">
+          {TRANSFER_LABELS.map((label, index) => (
+            <RateSlider
+              key={label}
+              label={label}
+              detail={`${chain.nodes[index]!.name} → ${chain.nodes[index + 1]!.name}`}
+              value={transfer[index]!}
+              max={35}
+              onChange={(value) =>
+                setTransfer(index === 0 ? [value, transfer[1]] : [transfer[0], value])
+              }
+            />
+          ))}
+          <div className="sm:col-span-2 sm:max-w-sm">
+            <RateSlider
+              label="未传递部分流入残体的比例"
+              detail="两段均使用此比例，其余按热耗散计。"
+              value={detritusFraction}
+              max={100}
+              onChange={setDetritusFraction}
+            />
+          </div>
+        </div>
+
+        <p className="text-fg-muted mt-4 text-xs">
+          各营养级生产量（每年每平方米的千焦数），条形统一以初级生产为尺度。
+        </p>
+        <ol role="list" aria-label="各营养级的生产量" className="my-3 space-y-3">
+          {chain.nodes.map(({ id, name }, index) => {
+            const stage = budget.stages[index];
+            const production = stage?.production ?? budget.finalProduction;
+            return (
+              <li key={id} className="border-border-faint bg-bg-deep border p-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <h3 className="text-fg-primary text-sm font-semibold">{name}</h3>
+                  <span className="text-fg-primary font-mono text-sm tabular-nums">
+                    {FORMAT.format(production)}
+                  </span>
+                </div>
+                <div aria-hidden="true" className="bg-bg-elevated mt-2 h-2">
+                  <div
+                    className="bg-accent-green h-full"
+                    style={{ width: `${(production / PRIMARY_PRODUCTION) * 100}%` }}
+                  />
+                </div>
+                {stage ? (
+                  <p className="text-fg-secondary mt-2 text-xs leading-relaxed">
+                    传至下一层 {FORMAT.format(stage.forwarded)} · 流入有机残体{" "}
+                    {FORMAT.format(stage.detritus)} · 热耗散 {FORMAT.format(stage.heat)}
+                  </p>
+                ) : (
+                  <p className="text-fg-secondary mt-2 text-xs">
+                    这条链以这一层的生产量为计算终点。
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+
+        <dl className="border-border-faint grid gap-3 border-t pt-4 min-[460px]:grid-cols-3">
+          {[
+            { label: "流入有机残体", value: budget.detritus },
+            { label: "热耗散", value: budget.heat },
+            { label: "末级生产", value: budget.finalProduction },
+          ].map(({ label, value }) => (
+            <div
+              key={label}
+              className="flex items-baseline justify-between gap-3 min-[460px]:block"
+            >
+              <dt className="text-fg-secondary text-sm">{label}</dt>
+              <dd className="text-fg-primary font-mono text-base tabular-nums">
+                {FORMAT.format(value)}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="text-fg-muted mt-3 text-xs leading-relaxed">
+          三项合计为 {FORMAT.format(PRIMARY_PRODUCTION)}
+          。残体还可以成为分解者的能源，本算例到达残体时停止计入后续去向。
+        </p>
+
+        <div className="mt-3 flex flex-wrap gap-x-4">
+          <a className={LINK} href="https://doi.org/10.1126/sciadv.aeg4002">
+            营养传递效率的跨生态系统研究
+          </a>
+          {showFoodWebLink ? (
+            <Link
+              className={LINK}
+              href={`/life-science/food-web?ecosystem=${chain.id}&organism=${chain.nodes[1]!.id}#food-web-simulation`}
+            >
+              在食物网中查看{chain.nodes[1]!.name}
+            </Link>
+          ) : null}
         </div>
       </div>
     </div>

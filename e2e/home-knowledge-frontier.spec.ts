@@ -390,12 +390,12 @@ test("shares the local frontier with the knowledge graph and node detail", async
   await page.goto(
     "/knowledge-graph?frontier=mastered&level=1&focus=computer-science%3Aabstraction&source=knowledge-frontier"
   );
-  await page.getByRole("img", { name: /知识图谱，包含 1 个节点/ }).waitFor();
+  await page.getByRole("img", { name: /知识图谱，当前筛选包含 1 个节点/ }).waitFor();
   if (!(await page.evaluate(() => window.matchMedia("(max-width: 768px)").matches))) {
     await expect(page.getByLabel("学习前沿状态筛选")).toHaveValue("mastered");
   }
   await expect(page).toHaveURL(/frontier=mastered/);
-  await expect(page.getByRole("img", { name: /知识图谱，包含 1 个节点/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /知识图谱，当前筛选包含 1 个节点/ })).toBeVisible();
   // The detail panel is a non-modal `complementary` aside on desktop and a
   // `dialog` sheet on mobile (see GraphDetailPanel) — accept either role.
   const detail = page

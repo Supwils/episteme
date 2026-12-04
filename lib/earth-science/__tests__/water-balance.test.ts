@@ -5,9 +5,12 @@ import {
   DEFAULT_EVAPOTRANSPIRATION,
   DEFAULT_PRECIPITATION,
   DEFAULT_RUNOFF,
+  EVAPOTRANSPIRATION_DEMAND,
   FLUX_MAX,
   FLUX_MIN,
   FLUX_STEP,
+  RAINFALL_PATTERNS,
+  soilWaterYear,
   storageChange,
   storageRegime,
   waterBalance,
@@ -75,12 +78,56 @@ describe("earth science lab invite", () => {
     expect(earthScienceLabInvite("concepts", "water-cycle")).toEqual({
       href: "/earth-science/water-balance-lab",
       label: "水量平衡示意",
-      tease: "改降水、蒸散发和径流，看储蓄项怎么变。不是气候预测。",
+      tease: "算一笔水量账，再看相同雨量均匀分布或集中在雨季时，土壤储水怎样变化。",
     });
     expect(earthScienceLabInvite("processes", "water-cycle")?.href).toBe(
       "/earth-science/water-balance-lab"
     );
     expect(earthScienceLabInvite("concepts", "carbon-cycle")).toBeNull();
     expect(earthScienceLabInvite("events", "snowball-earth")).toBeNull();
+  });
+});
+
+describe("monthly soil storage", () => {
+  it("carries reserve water forward, limits evaporation and spills only above capacity", () => {
+    const result = soilWaterYear([0, 70, 0], [50, 10, 40], 30, 20);
+    expect(
+      result.months.map(({ evapotranspiration, overflow, end }) => [
+        evapotranspiration,
+        overflow,
+        end,
+      ])
+    ).toEqual([
+      [20, 0, 0],
+      [10, 30, 30],
+      [30, 0, 0],
+    ]);
+    expect(result.evapotranspiration).toBe(60);
+    expect(result.overflow).toBe(30);
+  });
+
+  it("balances every month and the whole year across the two equal-rainfall patterns", () => {
+    for (const capacity of [30, 90, 200]) {
+      for (const initial of [0, capacity / 2, capacity]) {
+        const [even, concentrated] = RAINFALL_PATTERNS.map(({ months }) =>
+          soilWaterYear(months, EVAPOTRANSPIRATION_DEMAND, capacity, initial)
+        );
+        for (const year of [even!, concentrated!]) {
+          expect(year.precipitation).toBe(720);
+          expect(initial + year.precipitation).toBe(
+            year.evapotranspiration + year.overflow + year.finalStorage
+          );
+          year.months.forEach((row, index) => {
+            expect(row.start).toBe(index ? year.months[index - 1]!.end : initial);
+            expect(row.start + row.precipitation).toBe(
+              row.evapotranspiration + row.overflow + row.end
+            );
+            expect(row.end).toBeGreaterThanOrEqual(0);
+            expect(row.end).toBeLessThanOrEqual(capacity);
+            expect(row.evapotranspiration).toBeLessThanOrEqual(row.demand);
+          });
+        }
+      }
+    }
   });
 });

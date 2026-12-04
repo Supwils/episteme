@@ -14,6 +14,17 @@ const DEFAULT_CIRCUIT: CircuitComponent[] = [
   { id: "r2", type: "resistor", value: 200, label: "R₂" },
 ];
 
+const significantDigits = new Intl.NumberFormat("zh-CN", {
+  maximumSignificantDigits: 5,
+  useGrouping: false,
+});
+
+function formatElectricalQuantity(value: number, unit: "A" | "V" | "W") {
+  if (value === 0 || value >= 1) return `${significantDigits.format(value)} ${unit}`;
+  if (value >= 0.001) return `${significantDigits.format(value * 1_000)} m${unit}`;
+  return `${significantDigits.format(value * 1_000_000)} µ${unit}`;
+}
+
 function BatterySymbol({ x, y, voltage }: { x: number; y: number; voltage: number }) {
   return (
     <g>
@@ -104,6 +115,7 @@ export function CircuitBuilder({ className }: CircuitBuilderProps) {
   const [newValue, setNewValue] = useState(100);
 
   const result = useMemo(() => computeSeriesCircuit(components), [components]);
+  const current = result.current === null ? null : formatElectricalQuantity(result.current, "A");
   const nextId = useRef(DEFAULT_CIRCUIT.length + 1);
   const valueId = useId();
 
@@ -206,7 +218,7 @@ export function CircuitBuilder({ className }: CircuitBuilderProps) {
                 textAnchor="middle"
                 fontSize={12}
               >
-                I = {result.current.toFixed(4)} A（约定电流方向）
+                I ≈ {current}（约定电流方向）
               </text>
             </g>
           ) : null}
@@ -227,8 +239,9 @@ export function CircuitBuilder({ className }: CircuitBuilderProps) {
         <p className="text-accent-cool font-mono text-xs">
           {result.shortCircuit
             ? "短路：理想非零电源与零电阻回路没有有限直流解；真实电流还需内阻等模型。"
-            : `V = IR · ${result.totalVoltage} V = ${(result.current ?? 0).toFixed(4)} A × ${result.totalResistance} Ω`}
-          {batteries.length === 0 ? "（无电源，忽略初始储能）" : ""}
+            : result.totalResistance > 0
+              ? `I = V/R = ${result.totalVoltage} V / ${result.totalResistance} Ω ${result.current === 0 ? "=" : "≈"} ${current}`
+              : "I = 0 A（无电源，忽略初始储能）"}
         </p>
       </div>
 
@@ -324,7 +337,7 @@ export function CircuitBuilder({ className }: CircuitBuilderProps) {
             <div className="border-fg-disabled/30 flex justify-between border-t pt-2">
               <span className="text-accent-cool font-medium">电流 I</span>
               <span className="text-accent-cool font-mono font-medium">
-                {result.current === null ? "无有限解" : `${result.current.toFixed(4)} A`}
+                {current ?? "无有限解"}
               </span>
             </div>
             <div className="flex justify-between">
@@ -332,7 +345,7 @@ export function CircuitBuilder({ className }: CircuitBuilderProps) {
               <span className="text-fg-primary font-mono">
                 {result.totalPower === null
                   ? "不可由此模型求得"
-                  : `${result.totalPower.toFixed(4)} W`}
+                  : formatElectricalQuantity(result.totalPower, "W")}
               </span>
             </div>
           </div>
@@ -351,7 +364,7 @@ export function CircuitBuilder({ className }: CircuitBuilderProps) {
                       />
                     </div>
                     <span className="w-16 text-right font-mono text-xs text-orange-400">
-                      {vd.voltage.toFixed(2)} V
+                      {formatElectricalQuantity(vd.voltage, "V")}
                     </span>
                   </div>
                 </div>

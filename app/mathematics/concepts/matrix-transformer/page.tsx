@@ -1,40 +1,44 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import MatrixTransformer from "@/subjects/mathematics/components/visualizations/MatrixTransformer";
 
 export const metadata: Metadata = {
   title: "矩阵变换 — Episteme · 格致",
-  description: "交互式矩阵变换可视化——观察2x2矩阵如何旋转、缩放、剪切和反射二维空间",
+  description: "试验二维线性变换，交换两个矩阵的作用顺序，观察基向量、面积和朝向如何变化。",
 };
 
 export default function MatrixTransformerPage() {
   return (
-    <div className="w-full px-6 py-12 sm:px-10 lg:px-16">
+    <div className="mx-auto w-full max-w-5xl px-5 py-12 sm:px-8">
       <header className="mb-8">
-        <p className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.42em] uppercase">
-          mathematics / concepts / matrix-transformer
-        </p>
         <h1 className="font-display text-fg-primary text-[2rem] font-semibold tracking-tight md:text-[2.4rem]">
           矩阵<em className="text-accent-indigo italic"> 变换</em>
         </h1>
         <p className="text-fg-secondary mt-3 max-w-2xl text-sm leading-relaxed">
-          2×2 矩阵如何变换二维空间？拖动滑块或选择预设，观察单位正方形如何被旋转、缩放、剪切或反射。
-          红色和绿色箭头显示变换后的基向量。
+          先变换一个单位正方形，再试着交换剪切与拉伸的顺序。图上两支箭头是基向量的去向，
+          它们的坐标就是结果矩阵的两列。
         </p>
       </header>
 
       <MatrixTransformer />
 
       <section className="border-border-faint mt-12 border-t pt-8">
-        <h2 className="font-display text-fg-primary mb-4 text-lg font-semibold">关于线性变换</h2>
+        <h2 className="font-display text-fg-primary mb-4 text-lg font-semibold">从图形读出矩阵</h2>
         <div className="text-fg-secondary max-w-2xl space-y-3 text-sm leading-relaxed">
           <p>
-            线性代数的核心思想是：矩阵表示线性变换。一个 2×2
-            矩阵将二维空间中的每个点映射到另一个点， 同时保持原点不动、直线不变、比例关系不变。
+            线性变换固定原点，把直线映成直线或一个点。输入若是两个基向量的线性组合，
+            输出就是它们的像按同样系数组合。
           </p>
           <p>
-            行列式（det）表示变换对面积的缩放因子。当行列式为零时，空间被&ldquo;压扁&rdquo;到一条线或一个点，
-            变换不可逆（奇异矩阵）。当行列式为负时，空间被翻转。
+            行列式的绝对值等于面积倍数。行列式为负，三角形的顶点次序会翻转。
+            行列式为零，平面发生降维。秩为一时图形落到一条直线上，秩为零时全部落在原点。
           </p>
+          <Link
+            href="/mathematics/concepts/linear-algebra"
+            className="text-fg-primary inline-block underline underline-offset-4"
+          >
+            阅读线性代数中的矩阵乘法
+          </Link>
         </div>
       </section>
     </div>

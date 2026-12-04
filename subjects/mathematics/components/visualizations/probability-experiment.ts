@@ -1,3 +1,5 @@
+export const PROBABILITY_EXPERIMENT_ID = "probability-sampling";
+
 export const EXPERIMENTS = {
   coin: { label: "抛硬币", outcomes: ["正面", "反面"] },
   dice: { label: "掷骰子", outcomes: ["1 点", "2 点", "3 点", "4 点", "5 点", "6 点"] },

@@ -40,6 +40,7 @@ import {
 } from "./frontier-prerequisite-relations";
 import { CROSS_LINKS } from "@/lib/cross-links/api";
 import { BACKLINKS_INDEX } from "@/lib/backlinks-index";
+import { lifeScienceGraphArticleHref } from "@/lib/life-science-graph-article";
 import type { GraphNode, GraphEdge } from "./types";
 
 export type { GraphNodeType, GraphNode, GraphEdge } from "./types";
@@ -126,8 +127,9 @@ function computeUrl(node: {
       if (node.type === "ism") return `/philosophy/isms/${node.slug}`;
       return undefined;
     case "life-science":
-      if (node.type === "species") return `/life-science/species`;
-      if (node.type === "extinction") return `/life-science/extinctions`;
+      if (node.type === "species" || node.type === "extinction" || node.type === "event") {
+        return lifeScienceGraphArticleHref(node.type, node.slug);
+      }
       if (node.type === "scientist") return `/life-science/scientists/${node.slug}`;
       return `/life-science`;
     case "economics":

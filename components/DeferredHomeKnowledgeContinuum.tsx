@@ -28,9 +28,17 @@ export function DeferredHomeKnowledgeContinuum() {
 
   useEffect(() => {
     if (openedSharedRoute.current) return;
-    if (!hasExplicitLearningRoute(new URLSearchParams(window.location.search))) return;
+    const params = new URLSearchParams(window.location.search);
+    const confluence = params.get("confluence");
+    const opensConfluence = CONFLUENCE_LINKS.some(
+      ({ href }) => href === `/knowledge-confluence/${confluence}`
+    );
+    if (!opensConfluence && !hasExplicitLearningRoute(params)) return;
     openedSharedRoute.current = true;
-    if (!window.location.href.includes("#")) {
+    if (
+      !window.location.href.includes("#") ||
+      (opensConfluence && window.location.hash === "#knowledge-confluence")
+    ) {
       containerRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
     }
     activate();

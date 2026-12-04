@@ -13,6 +13,11 @@ import { SearchPreview } from "./search/SearchPreview";
 import { SearchResults } from "./search/SearchResults";
 import { searchResultDomId } from "./search/SearchResultItem";
 import { isPlainSearchLinkClick } from "./search/link-click";
+import {
+  hasTextFragment,
+  navigateToTextFragment,
+  searchResultHref,
+} from "./search/result-navigation";
 import { groupTitleResults, SEARCH_NO_RESULTS_EXITS } from "./search/types";
 import { useKnowledgeSearch } from "./search/useKnowledgeSearch";
 import "./search/search.css";
@@ -121,7 +126,7 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
   useEffect(() => {
     readerMovedSelection.current = false;
     setActiveIndex(0);
-  }, [query]);
+  }, [draftQuery]);
 
   // Until the reader moves, Enter opens the top hit. A body hit can move to the
   // title group when the title batch arrives and removes duplicate URLs.
@@ -158,9 +163,26 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
     },
     [flatResults.length, hasSettledResults, trimmed]
   );
-  const showHistory = !trimmed && history.length > 0;
+  const showingCurrentQuery = Boolean(draftQuery) && draftQuery === trimmed;
+  const showHistory = (!trimmed || !draftQuery) && history.length > 0;
   // With no query the walkable list is the search history.
-  const walkLength = trimmed ? flatResults.length : showHistory ? history.length : 0;
+  const walkLength = showingCurrentQuery ? flatResults.length : showHistory ? history.length : 0;
+
+  const navigateFromSearch = useCallback(
+    (href: string, currentQuery: string) => {
+      addToSearchHistory(currentQuery);
+      trackSearch(currentQuery);
+      closeSearch();
+      if (hasTextFragment(href)) {
+        // Remove the modal's inertness before a possible same-document match.
+        dialogRef.current?.close();
+        navigateToTextFragment(href);
+      } else {
+        router.push(href);
+      }
+    },
+    [trackSearch, closeSearch, router]
+  );
 
   const handleHistoryChange = useCallback(
     (source: HTMLButtonElement) => {
@@ -214,20 +236,13 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
       // and results may still be loading. Rather than swallow the keypress, hand
       // the typed text to the full results page.
       const typed = normalizeSearchQuery(inputRef.current?.value ?? trimmed);
-      const target = typed === trimmed ? flatResults[activeIndex] : undefined;
-      if (typed && target) {
+      const target =
+        showingCurrentQuery && typed === trimmed ? flatResults[activeIndex] : undefined;
+      if (typed) {
         e.preventDefault();
-        addToSearchHistory(typed);
-        trackSearch(typed);
-        closeSearch();
-        router.push(target.url);
-      } else if (typed) {
-        e.preventDefault();
-        addToSearchHistory(typed);
-        trackSearch(typed);
-        closeSearch();
-        router.push(`/search?q=${encodeURIComponent(typed)}`);
-      } else {
+        const href = target ? searchResultHref(target) : `/search?q=${encodeURIComponent(typed)}`;
+        navigateFromSearch(href, typed);
+      } else if (showHistory) {
         const term = history[activeIndex];
         if (term) {
           e.preventDefault();
@@ -242,12 +257,12 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
     flatResults,
     activeIndex,
     trimmed,
+    showingCurrentQuery,
+    showHistory,
     walkLength,
     history,
-    router,
     handleHistoryClick,
-    closeSearch,
-    trackSearch,
+    navigateFromSearch,
   ]);
 
   useEffect(() => {
@@ -257,23 +272,23 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
   const handleQueryChange = useCallback(
     (value: string) => {
       cancelPendingQuery();
-      setDraftQuery(normalizeSearchQuery(value));
+      const normalized = normalizeSearchQuery(value);
+      setDraftQuery(normalized);
+      if (!normalized) {
+        setQuery("");
+        return;
+      }
       debounceRef.current = setTimeout(() => {
         debounceRef.current = null;
-        setQuery(value);
+        setQuery(normalized);
       }, INPUT_DEBOUNCE_MS);
     },
     [setQuery, cancelPendingQuery]
   );
 
   const handleItemClick = useCallback(
-    (url: string) => {
-      addToSearchHistory(trimmed);
-      trackSearch(trimmed);
-      closeSearch();
-      router.push(url);
-    },
-    [trimmed, trackSearch, router, closeSearch]
+    (href: string) => navigateFromSearch(href, trimmed),
+    [trimmed, navigateFromSearch]
   );
 
   useEffect(() => cancelPendingQuery, [cancelPendingQuery]);
@@ -283,12 +298,12 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
   const closeOnLinkClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (isPlainSearchLinkClick(event)) closeSearch();
   };
-  const hasResults = flatResults.length > 0;
-  const showingCurrentQuery = Boolean(trimmed) && draftQuery === trimmed;
+  const hasResults = showingCurrentQuery && flatResults.length > 0;
+  const loading = Boolean(draftQuery) && (!showingCurrentQuery || searching);
   const unavailable = [titleUnavailable && "标题与主题", bodyUnavailable && "正文"]
     .filter(Boolean)
     .join("、");
-  const activeId = trimmed
+  const activeId = showingCurrentQuery
     ? flatResults[activeIndex]
       ? searchResultDomId(activeIndex)
       : undefined
@@ -314,7 +329,7 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
         <SearchInput
           inputRef={inputRef}
           activeId={activeId}
-          hasList={Boolean(trimmed) || showHistory}
+          hasList={showingCurrentQuery || showHistory}
           onChange={handleQueryChange}
           onClose={closeSearch}
         />
@@ -336,7 +351,7 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
                 />
               </>
             )}
-            {trimmed && (
+            {showingCurrentQuery && (
               <div id="gs-result-list" role="listbox" aria-label="搜索结果">
                 <SearchResults
                   query={trimmed}
@@ -357,7 +372,7 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
               {showingCurrentQuery && unavailable ? `${unavailable}搜索暂不可用` : null}
             </div>
 
-            {!trimmed && !showHistory && (
+            {!draftQuery && !showHistory && (
               <div className="gs-empty">
                 输入关键词开始搜索
                 <span className="gs-empty-hint">
@@ -378,9 +393,7 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
               </div>
             )}
 
-            {showingCurrentQuery && searching && !hasResults && (
-              <div className="gs-empty">正在检索「{trimmed}」…</div>
-            )}
+            {loading && !hasResults && <div className="gs-empty">正在检索「{draftQuery}」…</div>}
 
             {showingCurrentQuery && !searching && !hasResults && (
               <div className="gs-empty">
@@ -405,7 +418,7 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
               </div>
             )}
           </div>
-          {trimmed && hasResults && (
+          {hasResults && (
             <SearchPreview result={flatResults[activeIndex]} onNavigate={handleItemClick} />
           )}
         </div>

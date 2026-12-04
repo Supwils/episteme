@@ -3,6 +3,8 @@
  * The article renderer still uses KaTeX; this file must not import it, because
  * phrase search runs beside the shared search worker.
  */
+import { markdownLiteralAt, type MarkdownLiteral } from "../markdown-literals";
+import { matchMarkdownEmphasis } from "../markdown-emphasis";
 
 const BARE_ALGEBRA = /^[=+-]?[A-Za-z\d([|](?:[A-Za-z\d\s.,()[\]+*/<>=!|'-]*[A-Za-z\d)\]!'|])?$/;
 const GROUPED_AMOUNT = /^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/;
@@ -36,8 +38,12 @@ function isBareAlgebra(tex: string): boolean {
   // Short symbols, argument lists and equations can all occur without a TeX
   // command. Keep thousands separators and words between two prices literal.
   const expression = tex.trim();
-  if (!BARE_ALGEBRA.test(expression) || !/[A-Za-z\d]/.test(expression) || GROUPED_AMOUNT.test(expression) ||
-    /[A-Za-z]{3,}\b(?!\[)|(?<!\d)\.|\.(?!\d)|[A-Za-z\d)\]'!]\s+[A-Za-z\d([]/.test(expression)) {
+  if (
+    !BARE_ALGEBRA.test(expression) ||
+    !/[A-Za-z\d]/.test(expression) ||
+    GROUPED_AMOUNT.test(expression) ||
+    /[A-Za-z]{3,}\b(?!\[)|(?<!\d)\.|\.(?!\d)|[A-Za-z\d)\]'!]\s+[A-Za-z\d([]/.test(expression)
+  ) {
     return false;
   }
   let depth = 0;
@@ -251,7 +257,11 @@ export function plainMath(tex: string): string {
 
 /** Walk left to right, the way the renderer does, so a rejected `$…$` does
  *  not swallow the next real formula. */
-export function replaceSearchMath(text: string, renderMath = plainMath): string {
+export function replaceSearchMath(
+  text: string,
+  renderMath = plainMath,
+  renderLiteral?: (literal: MarkdownLiteral) => string
+): string {
   let out = "";
   let index = 0;
   while (index < text.length) {
@@ -274,6 +284,20 @@ export function replaceSearchMath(text: string, renderMath = plainMath): string 
           continue;
         }
       }
+    }
+    if (renderLiteral && (text[index] === "*" || text[index] === "_")) {
+      const emphasis = matchMarkdownEmphasis(text.slice(index), text[index - 1]);
+      if (emphasis) {
+        out += replaceSearchMath(emphasis.content, renderMath, renderLiteral);
+        index += emphasis.length;
+        continue;
+      }
+    }
+    const literal = markdownLiteralAt(text, index);
+    if (literal) {
+      out += renderLiteral ? renderLiteral(literal) : literal.source;
+      index += literal.source.length;
+      continue;
     }
     out += text[index];
     index += 1;

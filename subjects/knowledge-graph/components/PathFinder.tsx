@@ -2,7 +2,7 @@
 
 import type { EdgeLabelLookup } from "../hooks/useGraphState";
 import Link from "next/link";
-import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+import { useState, useRef, useEffect, useCallback, useMemo, useId } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { clsx } from "clsx";
@@ -11,11 +11,13 @@ import type { GraphNode } from "../data/types";
 import type { ThoughtTour } from "../data/thought-tours";
 import { DOMAIN_COLORS } from "../lib/constants";
 import { buildTourUrl, resolveTourUrlState } from "../lib/tour-url-state";
+import { GraphPathNodePicker } from "./GraphPathNodePicker";
 
 type PathFinderProps = {
   nodes: GraphNode[];
   pathStartId: string | null;
   pathEndId: string | null;
+  pathEndpointsVisible: boolean;
   pathResult: string[] | null;
   onPathFind: (startId: string, endId: string) => void;
   onPathClear: () => void;
@@ -33,107 +35,11 @@ function domainColor(domain: string): string {
   return DOMAIN_COLORS[domain] ?? "#9ca3af";
 }
 
-function NodeSelector({
-  label,
-  value,
-  nodes,
-  onSelect,
-  placeholder,
-}: {
-  label: string;
-  value: string | null;
-  nodes: GraphNode[];
-  onSelect: (id: string) => void;
-  placeholder: string;
-}) {
-  const [query, setQuery] = useState("");
-  const [isOpen, setIsOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  const selectedNode = value ? nodes.find((n) => n.id === value) : null;
-
-  const filtered = useMemo(() => {
-    if (!query.trim()) return nodes.slice(0, 20);
-    const q = query.toLowerCase();
-    return nodes
-      .filter((n) => n.label.toLowerCase().includes(q) || n.id.toLowerCase().includes(q))
-      .slice(0, 20);
-  }, [nodes, query]);
-
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setIsOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  return (
-    <div className="flex flex-col gap-1" ref={ref}>
-      <span className="text-fg-muted text-[10px] font-medium tracking-wider uppercase">
-        {label}
-      </span>
-      <div className="relative">
-        <input
-          type="text"
-          value={isOpen ? query : (selectedNode?.label ?? "")}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setIsOpen(true);
-          }}
-          onFocus={() => {
-            setIsOpen(true);
-            setQuery("");
-          }}
-          placeholder={placeholder}
-          className="border-border-faint text-fg-secondary placeholder:text-fg-disabled w-full rounded-lg border bg-[var(--input-bg)] px-2.5 py-1.5 text-xs outline-none focus:border-indigo-500/40"
-        />
-        <AnimatePresence>
-          {isOpen && filtered.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.12 }}
-              className="border-border-faint bg-bg-floating absolute top-full right-0 left-0 z-50 mt-1 max-h-[180px] overflow-y-auto rounded-lg border shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-xl"
-            >
-              {filtered.map((node) => (
-                <button
-                  key={node.id}
-                  type="button"
-                  onClick={() => {
-                    onSelect(node.id);
-                    setQuery("");
-                    setIsOpen(false);
-                  }}
-                  className={clsx(
-                    "flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs transition-colors",
-                    node.id === value
-                      ? "text-fg-primary bg-indigo-500/15"
-                      : "text-fg-secondary hover:bg-[var(--hover-bg)]"
-                  )}
-                >
-                  <span
-                    className="h-2 w-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: domainColor(node.domain) }}
-                  />
-                  <span className="truncate">{node.label}</span>
-                </button>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </div>
-  );
-}
-
 export function PathFinder({
   nodes,
   pathStartId,
   pathEndId,
+  pathEndpointsVisible,
   pathResult,
   onPathFind,
   onPathClear,
@@ -150,6 +56,8 @@ export function PathFinder({
   const router = useRouter();
   const searchParams = useSearchParams();
   const searchParamsString = searchParams.toString();
+  const panelId = useId();
+  const openerRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [localStart, setLocalStart] = useState<string | null>(pathStartId);
   const [localEnd, setLocalEnd] = useState<string | null>(pathEndId);
@@ -181,6 +89,14 @@ export function PathFinder({
     () => resolveTourUrlState(new URLSearchParams(searchParamsString), tourDescriptors),
     [searchParamsString, tourDescriptors]
   );
+  const hasTour = Boolean(activeTourId || resolvedUrlState.state);
+  const canFind = Boolean(
+    localStart &&
+    localEnd &&
+    localStart !== localEnd &&
+    nodes.some(({ id }) => id === localStart) &&
+    nodes.some(({ id }) => id === localEnd)
+  );
 
   const navigateToTourState = useCallback(
     (tourId: string | null, stepIndex = 0, replace = false) => {
@@ -207,14 +123,14 @@ export function PathFinder({
   }, [pathEndId]);
 
   const handleFind = useCallback(() => {
-    if (localStart && localEnd) {
-      setActiveTourId(null);
-      setActiveStepIndex(0);
-      appliedUrlTourIdRef.current = null;
-      navigateToTourState(null);
-      onPathFind(localStart, localEnd);
-    }
-  }, [localStart, localEnd, navigateToTourState, onPathFind]);
+    if (!canFind || !localStart || !localEnd) return;
+    setIsTourPlaying(false);
+    setActiveTourId(null);
+    setActiveStepIndex(0);
+    appliedUrlTourIdRef.current = null;
+    if (hasTour) navigateToTourState(null);
+    onPathFind(localStart, localEnd);
+  }, [canFind, hasTour, localStart, localEnd, navigateToTourState, onPathFind]);
 
   const handleTourClick = useCallback(
     (tour: ThoughtTour) => {
@@ -232,9 +148,11 @@ export function PathFinder({
     setActiveTourId(null);
     setActiveStepIndex(0);
     appliedUrlTourIdRef.current = null;
-    navigateToTourState(null);
+    setLocalStart(null);
+    setLocalEnd(null);
+    if (hasTour) navigateToTourState(null);
     onPathClear();
-  }, [navigateToTourState, onPathClear]);
+  }, [hasTour, navigateToTourState, onPathClear]);
 
   // Build the explained chain: each step carries the relationship label (the
   // "why") on the edge to the next node, turning a node list into a genealogy.
@@ -391,10 +309,73 @@ export function PathFinder({
     return () => window.clearTimeout(timeout);
   }, [activeStepIndex, activeTour, activeTourSteps.length, handleTourStepSelect, isTourPlaying]);
 
+  const manualControls = (
+    <div className="flex flex-col gap-2.5">
+      <span className="text-fg-muted text-[10px] font-medium tracking-wider uppercase">
+        选择两个节点，查看它们如何相连
+      </span>
+      <GraphPathNodePicker
+        label="起点"
+        value={localStart}
+        nodes={nodes}
+        excludedId={localEnd}
+        onSelect={setLocalStart}
+      />
+      <GraphPathNodePicker
+        label="终点"
+        value={localEnd}
+        nodes={nodes}
+        excludedId={localStart}
+        onSelect={setLocalEnd}
+      />
+
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={handleFind}
+          disabled={!canFind}
+          className={clsx(
+            "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-200",
+            canFind
+              ? "text-fg-primary border border-indigo-500/30 bg-indigo-500/20 hover:bg-indigo-500/30"
+              : "border-border-faint text-fg-disabled cursor-not-allowed border bg-[var(--input-bg)]"
+          )}
+        >
+          查找路径
+        </button>
+        {(pathStartId || pathEndId || localStart || localEnd || activeTour) && (
+          <button
+            type="button"
+            onClick={handleClear}
+            className="border-border-faint text-fg-muted hover:border-border-subtle hover:text-fg-primary rounded-lg border px-3 py-1.5 text-xs transition-all duration-200"
+          >
+            清除
+          </button>
+        )}
+      </div>
+    </div>
+  );
+
   return (
-    <div className={clsx(!isMobile && detailPanelOpen ? "static" : "relative")}>
+    <div
+      className={isMobile || detailPanelOpen ? "static" : "relative"}
+      onKeyDown={(event) => {
+        if (
+          !isOpen ||
+          event.key !== "Escape" ||
+          event.nativeEvent.isComposing ||
+          event.keyCode === 229
+        )
+          return;
+        event.preventDefault();
+        event.stopPropagation();
+        setIsOpen(false);
+        openerRef.current?.focus();
+      }}
+    >
       <button
         type="button"
+        ref={openerRef}
         onClick={() => setIsOpen((v) => !v)}
         className={clsx(
           "flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs",
@@ -404,6 +385,7 @@ export function PathFinder({
             : "border-border-faint text-fg-muted hover:border-border-subtle hover:text-fg-primary"
         )}
         aria-expanded={isOpen}
+        aria-controls={isOpen ? panelId : undefined}
         aria-label="连接引擎"
       >
         <svg
@@ -429,10 +411,8 @@ export function PathFinder({
             transition={{ duration: reducedMotion ? 0 : 0.15 }}
             className={clsx(
               "border-border-faint bg-bg-floating z-50 overflow-y-auto rounded-xl border p-3 shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-xl",
-              // The trigger sits mid-header on phones, so a panel anchored to it
-              // would hang off the left edge; pin it to the viewport instead.
               isMobile
-                ? "fixed inset-x-3 top-[3.25rem] max-h-[72vh]"
+                ? "absolute inset-x-3 top-full max-h-[60dvh]"
                 : detailPanelOpen
                   ? "absolute top-full z-[70] mt-2 w-[320px] max-w-[calc(100vw-2rem)]"
                   : "absolute top-full left-0 mt-2 max-h-[72vh] w-[320px] max-w-[calc(100vw-2rem)]"
@@ -443,16 +423,17 @@ export function PathFinder({
                 : undefined
             }
             role="region"
+            id={panelId}
             aria-label="连接引擎面板"
           >
             <div className="flex flex-col gap-3">
-              {/* Curated thought lines */}
+              {activeTour ? null : manualControls}
               {tours.length > 0 && (
-                <div className="flex flex-col gap-1.5">
-                  <span className="text-fg-muted text-[10px] font-medium tracking-wider uppercase">
-                    思想之线
-                  </span>
-                  <div className="flex flex-col gap-1">
+                <details className="border-border-faint border-t pt-2">
+                  <summary className="text-fg-secondary cursor-pointer px-1 py-1.5 text-xs font-medium">
+                    思想之线 · {tours.length} 条导览
+                  </summary>
+                  <div className="flex max-h-44 flex-col gap-1 overflow-y-auto overscroll-contain">
                     {tours.map((tour) => (
                       <button
                         key={tour.id}
@@ -474,7 +455,7 @@ export function PathFinder({
                       </button>
                     ))}
                   </div>
-                </div>
+                </details>
               )}
 
               {activeTour && activeTourSteps.length > 0 && (
@@ -671,66 +652,21 @@ export function PathFinder({
                 </div>
               )}
 
-              <div className="h-px bg-[var(--hover-bg)]" aria-hidden="true" />
+              {activeTour ? manualControls : null}
 
-              <div className="flex flex-col gap-2.5">
-                <span className="text-fg-muted text-[10px] font-medium tracking-wider uppercase">
-                  自选两个概念，看它们如何相连
-                </span>
-                <NodeSelector
-                  label="起点"
-                  value={localStart}
-                  nodes={nodes}
-                  onSelect={setLocalStart}
-                  placeholder="选择起点节点…"
-                />
-                <NodeSelector
-                  label="终点"
-                  value={localEnd}
-                  nodes={nodes}
-                  onSelect={setLocalEnd}
-                  placeholder="选择终点节点…"
-                />
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={handleFind}
-                    disabled={!localStart || !localEnd}
-                    className={clsx(
-                      "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-200",
-                      localStart && localEnd
-                        ? "text-fg-primary border border-indigo-500/30 bg-indigo-500/20 hover:bg-indigo-500/30"
-                        : "border-border-faint text-fg-disabled cursor-not-allowed border bg-[var(--input-bg)]"
-                    )}
-                  >
-                    查找路径
-                  </button>
-                  {pathResult && (
-                    <button
-                      type="button"
-                      onClick={handleClear}
-                      className="border-border-faint text-fg-muted hover:border-border-subtle hover:text-fg-primary rounded-lg border px-3 py-1.5 text-xs transition-all duration-200"
-                    >
-                      清除
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {pathResult && chain.length > 0 && (
+              {chain.length > 0 && (
                 <div className="border-border-faint border-t pt-2.5">
                   <div className="mb-2 flex items-center gap-1.5">
                     <span className="text-fg-muted text-[10px] font-medium tracking-wider uppercase">
                       连接路径
                     </span>
-                    <span className="text-[10px] text-indigo-400">
-                      {chain.length} 个概念 · {chain.length - 1} 段关系
+                    <span role="status" className="text-[10px] text-indigo-400">
+                      {chain.length} 个节点 · {chain.length - 1} 段关系
                     </span>
                   </div>
                   <div className="max-h-[280px] overflow-y-auto pr-1">
-                    {chain.map((item) => (
-                      <div key={item.id} className="flex flex-col">
+                    {chain.map((item, index) => (
+                      <div key={`${item.id}-${index}`} className="flex flex-col">
                         <div className="flex items-center gap-2">
                           <span
                             className="h-2.5 w-2.5 shrink-0 rounded-full ring-2 ring-white/5"
@@ -762,11 +698,16 @@ export function PathFinder({
                 </div>
               )}
 
-              {pathResult && chain.length === 0 && (
-                <div className="border-border-faint border-t pt-2.5">
-                  <p className="text-fg-muted text-center text-[11px]">未找到路径</p>
-                </div>
-              )}
+              <p
+                role="status"
+                className="border-border-faint text-fg-muted border-t pt-2.5 text-center text-[11px] empty:border-0 empty:p-0"
+              >
+                {pathStartId && pathEndId && !pathResult
+                  ? pathEndpointsVisible
+                    ? "当前筛选下找不到连接路径。试试扩大筛选范围。"
+                    : "起点或终点已被筛选隐藏。请选择可见节点或扩大筛选范围。"
+                  : null}
+              </p>
             </div>
           </motion.div>
         )}

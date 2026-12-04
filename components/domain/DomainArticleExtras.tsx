@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
+import { articleInteractiveAnchor } from "@/lib/article-interactives";
 
 const MoleculeViewer = dynamic(() =>
   import("@/components/molecule/MoleculeViewer").then((module) => module.MoleculeViewer)
@@ -94,7 +95,11 @@ export function DomainArticleExtras({
   return (
     <>
       {molecule ? <MoleculeViewer pdbId={molecule} title={title} accent={accent} /> : null}
-      {Interactive ? <Interactive /> : null}
+      {interactive && Interactive ? (
+        <div id={articleInteractiveAnchor(interactive)} className="scroll-mt-28" tabIndex={-1}>
+          <Interactive />
+        </div>
+      ) : null}
     </>
   );
 }

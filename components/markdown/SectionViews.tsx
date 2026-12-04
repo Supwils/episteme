@@ -9,8 +9,9 @@ import {
   parseMisconceptions,
   parseNeighbors,
   parseQuote,
+  splitEpigraphs,
   type Section,
-} from "./sections";
+} from "@/lib/markdown-sections";
 
 type ViewProps = { section: Section; ctx: BlockContext; title?: string; heading?: ReactNode };
 
@@ -121,7 +122,7 @@ function renderQuotes({ section, ctx, heading }: ViewProps) {
         if (!block.startsWith(">"))
           return [<Fragment key={index}>{renderMarkdownBlock({ text: block, ctx })}</Fragment>];
         // One blockquote block may carry several quotes separated by a bare `>`.
-        return block.split(/\n>\s*\n/).map((part, pi) => {
+        return splitEpigraphs(block).map((part, pi) => {
           const quote = parseQuote(part.trim());
           if (!quote)
             return (
@@ -203,8 +204,6 @@ const VIEWS: Record<Section["kind"], (props: ViewProps) => ReactNode> = {
 /** Prepare every inline citation before RSC can serialize deferred client children. */
 export function renderSection(props: ViewProps) {
   const { section, ctx } = props;
-  const heading = section.heading
-    ? renderSectionHeading({ ...section.heading, accentColor: ctx.accentColor, ctx })
-    : null;
+  const heading = section.heading ? renderSectionHeading({ ...section.heading, ctx }) : null;
   return VIEWS[section.kind]({ ...props, heading });
 }

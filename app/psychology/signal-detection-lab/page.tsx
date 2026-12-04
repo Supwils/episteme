@@ -9,7 +9,8 @@ const SignalDetectionLab = dynamic(
 
 export const metadata: Metadata = {
   title: "信号检测示意 — 心理学 — Episteme · 格致",
-  description: "移动分布距离和判断标准，看击中率与虚报率怎样分开。不是被试成绩。",
+  description:
+    "移动判断标准并比较击中、虚报和 ROC 曲线，再改变信号出现的比例，观察报「有」的结果。",
 };
 
 export default function Page() {
@@ -21,20 +22,25 @@ export default function Page() {
         </p>
         <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">信号检测示意</h1>
         <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
-          噪声和信号加噪声是两条等宽的正态曲线。报「有」的门槛一动，击中和虚报一起动。分布拉得更开，才是敏感度变了。
+          拖动报「有」的门槛，观察击中和虚报怎样一起变化。再把信号比例调到
+          1%，比较击中率与报「有」后真有信号的概率。
         </p>
       </header>
       <SignalDetectionLab />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
         <p>
-          专页写的是 d′ = z(击中率) − z(虚报率)。这里的判断标准 c = −½(z(击中率) +
-          z(虚报率))，零点在两条分布的中点。等方差是方便的起点，再认记忆里信号分布常常更宽，那时不要把这一个
-          d′ 当成没有假设的成绩。
+          这个模型把噪声和信号加噪声画成等宽的正态曲线。敏感度 d′ = z(击中率) − z(虚报率)，判断标准
+          c = −½(z(击中率) + z(虚报率))。当 c 为零时，阈值正好在两条曲线的中心之间。
         </p>
         <p>
-          知觉页把二择一任务里 d′ ≈ 1 称为中等、d′ ≥ 1.5
-          称为很强。本页是「有没有」判断，刻度只用来看标准移动时比率怎么走，不把滑杆读成那一档评语。
+          ROC
+          图将所有可能的阈值放在一起。等方差模型下，曲线下面积等于任取一次信号证据和一次噪声证据，前者高于后者的概率。
+        </p>
+        <p>
+          <a href="https://doi.org/10.3758/BF03207704" className="underline underline-offset-4">
+            Stanislaw 与 Todorov · 信号检测量的计算
+          </a>
         </p>
         <PsychologyLabDisclaimer />
         <PsychologyLabLinks

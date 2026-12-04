@@ -143,7 +143,7 @@ test("opens and exits a complete confluence subgraph", async ({ page }) => {
   await expect(notice).toContainText("4 条人工路线 · 17 个高亮节点");
   await expect(page).toHaveURL(/level=5/);
   await expect(page).toHaveURL(/focus=computer-science%3Aformal-methods-and-verification/);
-  await expect(page.getByRole("img", { name: /知识图谱，包含/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /知识图谱，当前筛选包含/ })).toBeVisible();
 
   await notice.getByRole("button", { name: "退出汇流视图" }).click();
   await expect(page).not.toHaveURL(/confluence=/);

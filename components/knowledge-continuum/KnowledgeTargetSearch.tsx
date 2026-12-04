@@ -106,7 +106,7 @@ export function KnowledgeTargetSearch({
         role="combobox"
         aria-label="搜索全部知识节点"
         aria-expanded={open}
-        aria-controls={listboxId}
+        aria-controls={open ? listboxId : undefined}
         aria-autocomplete="list"
         aria-haspopup="listbox"
         aria-activedescendant={
@@ -119,13 +119,21 @@ export function KnowledgeTargetSearch({
           setOpen(true);
           setActiveIndex(-1);
         }}
+        onClick={() => setOpen(true)}
         onChange={(event) => {
           setQuery(event.target.value);
           setOpen(true);
           setActiveIndex(-1);
         }}
         onKeyDown={(event) => {
-          if (!open) return;
+          if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+          if (!open) {
+            if (event.key === "ArrowDown") {
+              event.preventDefault();
+              setOpen(true);
+            }
+            return;
+          }
           if (event.key === "Escape") {
             setOpen(false);
             setActiveIndex(-1);

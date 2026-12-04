@@ -4,10 +4,10 @@ import { HRDiagram } from "@/subjects/cosmology/components/visualizations";
 
 export const metadata: Metadata = {
   title: "恒星演化 — 宇宙学 — Episteme · 格致",
-  description: "通过赫罗图探索恒星的生命周期：从主序星到红巨星、白矮星的演化路径",
+  description: "在赫罗图上选取两颗恒星，比较有效温度、光度和球面等效半径，再读各演化阶段。",
   openGraph: {
     title: "恒星演化 — 宇宙学",
-    description: "通过赫罗图探索恒星的生命周期",
+    description: "在赫罗图上对照不同恒星的温度、光度和半径，再读各演化阶段。",
     type: "website",
   },
 };
@@ -38,6 +38,18 @@ export default function StellarEvolutionPage() {
 
       <section className="mb-16">
         <HRDiagram />
+        <p className="text-fg-secondary mt-4 max-w-3xl text-sm leading-relaxed">
+          等半径线来自斯特藩–玻尔兹曼关系。固定半径时，绝对温度加倍，光度会增至 16 倍。
+          图上读取的是由光度与有效温度推算的球面等效半径。快速旋转的织女星有不同的赤道半径和极半径，详情同时保留文献半径。
+          温度和单位约定见{" "}
+          <a
+            className="text-accent-blue underline"
+            href="https://doi.org/10.3847/0004-6256/152/2/41"
+          >
+            IAU 2015 年太阳标称参数
+          </a>
+          。
+        </p>
       </section>
 
       <section className="mb-16 max-w-3xl">

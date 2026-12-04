@@ -105,6 +105,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   ambedkar: "/philosophy/thinkers/ambedkar",
   "ambrym-sand-drawing-carries-a-story":
     "/anthropology/culture-and-method/ambrym-sand-drawing-carries-a-story",
+  ambulocetus: "/life-science/species/ambulocetus",
   ammonia: "/chemistry/substances/ammonia",
   "amortized-versus-average": "/computer-science/algorithms/amortized-versus-average",
   "amos-tversky": {
@@ -127,6 +128,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "animal-communication-ai": "/linguistics/frontier/animal-communication-ai",
   "animation-and-comics": "/arts/media/animation-and-comics",
   "anna-freud": "/psychology/theorists/anna-freud",
+  anomalocaris: "/life-science/species/anomalocaris",
   anscombe: "/philosophy/thinkers/anscombe",
   "anthony-giddens": "/sociology/thinkers/anthony-giddens",
   "anthropological-comparison": "/anthropology/culture-and-method/anthropological-comparison",
@@ -152,6 +154,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "arabic-and-african-scripts": "/linguistics/writing-systems/arabic-and-african-scripts",
   "arabic-persian-narrative": "/literature/world-traditions/arabic-persian-narrative",
   "archaeological-dating": "/anthropology/prehistory-and-archaeology/archaeological-dating",
+  archaeopteris: "/life-science/species/archaeopteris",
+  archaeopteryx: "/life-science/species/archaeopteryx",
   archimedes: "/mathematics/mathematicians/archimedes",
   argument: "/philosophy/concepts/argument",
   "argument-revision-casebook": "/philosophy/concepts/argument-revision-casebook",
@@ -227,6 +231,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "ballot-to-seat-workshop": "/political-science/institutions/ballot-to-seat-workshop",
   "banach-fixed-point": "/mathematics/theorems/banach-fixed-point",
   "banach-tarski": "/mathematics/paradoxes/banach-tarski",
+  bangiomorpha: "/life-science/species/bangiomorpha",
   "bank-run": "/economics/concepts/bank-run",
   "bankruptcy-and-insolvency": "/law/private-law/bankruptcy-and-insolvency",
   "banqiao-1975-cascade": "/engineering/frontiers/banqiao-1975-cascade",
@@ -640,6 +645,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   confucius: "/philosophy/thinkers/confucius",
   "confucius-political-thought": "/political-science/thinkers/confucius-political-thought",
   "confucius-socrates": "/philosophy/dialogues/confucius-socrates",
+  confuciusornis: "/life-science/species/confuciusornis",
   "conrad-1964": "/psychology/experiments/conrad-1964",
   "consciousness-hard-problem": "/psychology/debates/consciousness-hard-problem",
   "consciousness-iit-gnw": "/philosophy/frontier/consciousness-iit-gnw",
@@ -754,6 +760,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "curl-and-maintainer-burden": "/computer-science/systems/curl-and-maintainer-burden",
   "curriculum-as-selection": "/education/curriculum-and-teaching/curriculum-as-selection",
   "customary-law-pluralism": "/law/legal-traditions/customary-law-pluralism",
+  cyanobacteria: "/life-science/species/cyanobacteria",
   "cyber-warfare": "/political-science/international-relations/cyber-warfare",
   cynicism: "/philosophy/schools/cynicism",
   "cynthia-dwork": "/computer-science/pioneers/cynthia-dwork",
@@ -850,6 +857,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   diabetes: "/medicine/diseases/diabetes",
   dialysis: "/medicine/technologies/dialysis",
   "diaspora-and-conversion": "/religion/religion-and-society/diaspora-and-conversion",
+  dickinsonia: "/life-science/species/dickinsonia",
   "dielectrics-and-polarization":
     "/universe-physics/knowledge-base/电磁学--dielectrics-and-polarization",
   "diels-alder-1928": "/chemistry/milestones/diels-alder-1928",
@@ -1436,6 +1444,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   group: "/mathematics/concepts/group",
   groupthink: "/psychology/phenomena/groupthink",
   "growth-diagnostics": "/economics/concepts/growth-diagnostics",
+  grypania: "/life-science/species/grypania",
   "guido-van-rossum": "/computer-science/pioneers/guido-van-rossum",
   "gullah-sweetgrass-basket-materials":
     "/anthropology/material-culture/gullah-sweetgrass-basket-materials",
@@ -1449,6 +1458,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "habitable-zone": "/cosmology/knowledge-base/天体生物学--habitable-zone",
   "habituation-is-not-fatigue": "/psychology/phenomena/habituation-is-not-fatigue",
   "haggadah-four-children": "/religion/texts-and-canons/haggadah-four-children",
+  haikouichthys: "/life-science/species/haikouichthys",
   "haldane-effect": "/medicine/concepts/haldane-effect",
   "half-life": "/universe-physics/knowledge-base/物理学--half-life",
   hamilton: "/life-science/scientists/hamilton",
@@ -1636,6 +1646,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "hypatia-hildegard": "/philosophy/dialogues/hypatia-hildegard",
   "hyperinflation-cases": "/economics/case-studies/hyperinflation-cases",
   "hyperinflation-zimbabwe": "/economics/case-studies/hyperinflation-zimbabwe",
+  hyracotherium: "/life-science/species/hyracotherium",
   hysteria: "/psychology/disorders/hysteria",
   "i35w-minneapolis-2007": "/engineering/frontiers/i35w-minneapolis-2007",
   "ibn-khaldun": {
@@ -1985,6 +1996,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "leibniz-1714-mill": "/philosophy/experiments/leibniz-1714-mill",
   "leon-festinger": "/psychology/theorists/leon-festinger",
   "leon-walras": "/economics/economists/leon-walras",
+  lepidodendron: "/life-science/species/lepidodendron",
   "leslie-lamport": "/computer-science/pioneers/leslie-lamport",
   "lesson-study-is-professional-knowledge":
     "/education/curriculum-and-teaching/lesson-study-is-professional-knowledge",
@@ -2150,6 +2162,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
     "/medicine/ethics/medical-futility-and-treatment-withdrawal",
   "medical-genetics-and-genomics": "/medicine/concepts/medical-genetics-and-genomics",
   "medicinal-chemistry": "/chemistry/concepts/medicinal-chemistry",
+  meganeuropsis: "/life-science/species/meganeuropsis",
   megaprojects: "/engineering/frontiers/megaprojects",
   "meitner-frisch-1938-fission":
     "/universe-physics/knowledge-base/核物理--meitner-frisch-1938-fission",
@@ -2192,6 +2205,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "michelson-morley-1887": "/universe-physics/knowledge-base/经典物理--michelson-morley-1887",
   "microbiome-and-health": "/medicine/concepts/microbiome-and-health",
   "microfinance-experiment": "/economics/case-studies/microfinance-experiment",
+  microraptor: "/life-science/species/microraptor",
   "microservices-architecture": "/computer-science/concepts/microservices-architecture",
   "migration-and-diaspora": "/sociology/institutions/migration-and-diaspora",
   "migration-and-refugee-politics":
@@ -2477,6 +2491,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "paimio-room-from-the-bed": "/arts/architecture/paimio-room-from-the-bed",
   "pain-and-analgesia": "/medicine/concepts/pain-and-analgesia",
   "painting-media": "/arts/media/painting-media",
+  pakicetus: "/life-science/species/pakicetus",
   "pakistan-flood-attribution-2022":
     "/earth-science/event-analyses/pakistan-flood-attribution-2022",
   "paleoclimate-ice-cores": "/earth-science/frontier/paleoclimate-ice-cores",
@@ -2519,6 +2534,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "peak-end-rule": "/psychology/phenomena/peak-end-rule",
   peirce: "/philosophy/thinkers/peirce",
   "peking-duck-two-ovens": "/world-cuisine/guides/peking-duck-two-ovens",
+  "peking-man": "/life-science/species/peking-man",
   "penrose-hawking": "/cosmology/dialogues/penrose-hawking",
   "penrose-hawking-singularity": "/cosmology/dialogues/penrose-hawking-singularity",
   "penrose-wheeler": "/universe-physics/dialogues/penrose-wheeler",
@@ -2926,6 +2942,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "sacred-and-profane": "/religion/religion-foundations/sacred-and-profane",
   "sacred-spaces": "/arts/architecture/sacred-spaces",
   "safety-engineering": "/engineering/frontiers/safety-engineering",
+  sahelanthropus: "/life-science/species/sahelanthropus",
   "salk-1954-polio-trial": "/medicine/events/salk-1954-polio-trial",
   "saltzer-reed-clark-1984": "/computer-science/theory/saltzer-reed-clark-1984",
   "salvage-ethnography-and-its-limit":
@@ -3049,6 +3066,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "singer-1972-famine-affluence": "/philosophy/experiments/singer-1972-famine-affluence",
   "single-atom-catalysis": "/chemistry/frontier/single-atom-catalysis",
   "single-cell-human-cell-atlas": "/life-science/frontier/single-cell-human-cell-atlas",
+  sinosauropteryx: "/life-science/species/sinosauropteryx",
   skepticism: "/philosophy/schools/skepticism",
   "skinner-chomsky-language": "/psychology/dialogues/skinner-chomsky-language",
   "skip-lists": "/computer-science/algorithms/skip-lists",
@@ -3141,6 +3159,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "spiral-galaxies": "/cosmology/knowledge-base/星系天文学--spiral-galaxies",
   splitting: "/psychology/phenomena/splitting",
   "spontaneous-generation": "/life-science/knowledge-base/spontaneous-generation",
+  spriggina: "/life-science/species/spriggina",
   "sprint-blood-pressure-target-trial":
     "/medicine/trial-analyses/sprint-blood-pressure-target-trial",
   "sqlite-internals": "/computer-science/systems/sqlite-internals",
@@ -3316,6 +3335,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "tidal-disruption-events": "/cosmology/knowledge-base/致密天体--tidal-disruption-events",
   "tidal-locking": "/earth-science/concepts/tidal-locking",
   tides: "/earth-science/concepts/tides",
+  tiktaalik: "/life-science/species/tiktaalik",
   "tim-berners-lee": "/computer-science/pioneers/tim-berners-lee",
   timaeus: "/philosophy/dialogues/timaeus",
   time: "/philosophy/concepts/time",

@@ -20,6 +20,9 @@ export type TeachingLine = {
   limitMw: number;
 };
 
+export const GRID_BASE_MVA = 100;
+const OVERLOAD_EPSILON = 1e-6;
+
 /** Five-bus toy network. Slack (bus 0) always balances generation and load. */
 export const TEACHING_BUSES: readonly TeachingBus[] = [
   { id: 0, name: "平衡节点", kind: "slack", x: 48, y: 118 },
@@ -66,9 +69,9 @@ function injections(input: PowerFlowInjection): number[] {
   return [0, input.thermalMw, -Math.abs(input.cityMw), -Math.abs(input.industryMw), input.windMw];
 }
 
-function susceptanceMatrix(busCount: number): number[][] {
+function susceptanceMatrix(busCount: number, lines: readonly TeachingLine[]): number[][] {
   const matrix = Array.from({ length: busCount }, () => Array.from({ length: busCount }, () => 0));
-  for (const line of TEACHING_LINES) {
+  for (const line of lines) {
     const b = 1 / line.reactance;
     matrix[line.from]![line.from]! += b;
     matrix[line.to]![line.to]! += b;
@@ -78,19 +81,26 @@ function susceptanceMatrix(busCount: number): number[][] {
   return matrix;
 }
 
-export function solveDcPowerFlow(input: PowerFlowInjection): PowerFlowResult {
+export function solveDcPowerFlow(
+  input: PowerFlowInjection,
+  inactiveLine?: string
+): PowerFlowResult {
   const busCount = TEACHING_BUSES.length;
   const p = injections(input);
   const slackMw = -p.slice(1).reduce((sum, value) => sum + value, 0);
   p[0] = slackMw;
 
-  const fullB = susceptanceMatrix(busCount);
+  const activeLines = TEACHING_LINES.filter((line) => line.id !== inactiveLine);
+  const fullB = susceptanceMatrix(busCount, activeLines);
   const reduced = fullB.slice(1).map((row) => row.slice(1));
-  const anglesInterior = solveLinear(reduced, p.slice(1));
+  const anglesInterior = solveLinear(
+    reduced,
+    p.slice(1).map((mw) => mw / GRID_BASE_MVA)
+  );
   const anglesRad = [0, ...anglesInterior];
 
-  const lineFlows: LineFlow[] = TEACHING_LINES.map((line) => {
-    const mw = (anglesRad[line.from]! - anglesRad[line.to]!) / line.reactance;
+  const lineFlows: LineFlow[] = activeLines.map((line) => {
+    const mw = (GRID_BASE_MVA * (anglesRad[line.from]! - anglesRad[line.to]!)) / line.reactance;
     const loading = Math.abs(mw) / line.limitMw;
     return {
       id: line.id,
@@ -99,7 +109,7 @@ export function solveDcPowerFlow(input: PowerFlowInjection): PowerFlowResult {
       mw,
       limitMw: line.limitMw,
       loading,
-      overloaded: loading > 1 + 1e-6,
+      overloaded: loading > 1 + OVERLOAD_EPSILON,
     };
   });
 
@@ -112,7 +122,7 @@ export function solveDcPowerFlow(input: PowerFlowInjection): PowerFlowResult {
 }
 
 export function lineStroke(loading: number): string {
-  if (loading >= 1) return "#c25b5b";
+  if (loading > 1 + OVERLOAD_EPSILON) return "#c25b5b";
   if (loading >= 0.75) return "#e08a3c";
   return "#5b9da0";
 }

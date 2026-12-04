@@ -92,11 +92,20 @@ test("keeps code literal, formulas rendered and Wiki previews usable", async ({
     .locator('a[href="/computer-science/theory/lambda-calculus-type-theory"]')
     .first();
   await link.scrollIntoViewIfNeeded();
-  if (isMobile) await link.click();
-  else await link.focus();
-  await expect(page.getByRole("tooltip")).toBeVisible();
+  if (isMobile) {
+    await link.tap();
+    const preview = page.getByRole("group", { name: /的阅读预览$/ });
+    const follow = preview.getByRole("link", { name: "前往阅读 →" });
+    await expect(follow).toBeVisible();
+    await expect(follow).toHaveAttribute(
+      "href",
+      "/computer-science/theory/lambda-calculus-type-theory"
+    );
+  } else {
+    await link.focus();
+    await expect(page.getByRole("tooltip")).toBeVisible();
+  }
   await expect(page).toHaveURL(/\/computer-science\/theory\/logic-and-computation$/);
-  if (isMobile) await expect(page.getByRole("link", { name: "前往阅读 →" })).toBeVisible();
 });
 
 test("keeps generated reading fragments attached to exactly one target", async ({ page }) => {
@@ -161,7 +170,7 @@ test("jumps in the physics reading container and updates progress", async ({ pag
   const section = toc.getByRole("link").nth(4);
   const fragment = (await section.getAttribute("href")) ?? "";
   expect(fragment).toMatch(/^#.+/);
-  const heading = page.locator(`[id=${JSON.stringify(fragment.slice(1))}]`);
+  const heading = page.locator(`[id=${JSON.stringify(decodeURIComponent(fragment.slice(1)))}]`);
   await section.click();
   if (isMobile) await expect(toc).toBeHidden();
   await expect(heading).toBeFocused();
@@ -182,9 +191,13 @@ test.describe("article without JavaScript", () => {
   }) => {
     const response = await page.goto("/arts/foundations/seeing-and-perception");
     expect(response?.status()).toBe(200);
-    await expect(page.locator("figure figcaption").filter({ hasText: "CC BY 4.0" })).toBeAttached();
+    const figure = page.locator("figure").filter({
+      has: page.locator('img[src*="arts-descartes-ocular-refraction"]'),
+    });
+    await expect(figure.locator("figcaption")).toContainText("CC BY 4.0");
+    await expect(figure.locator("xpath=following::p[1]")).toContainText("视网膜");
     await expect(
-      page.getByRole("heading", { level: 2, name: /^眼睛真正交给大脑的是什么/ })
+      page.getByRole("heading", { level: 2, name: "清晰的地方会随注视移动", exact: true })
     ).toBeAttached();
   });
 });

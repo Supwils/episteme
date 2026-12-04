@@ -2,9 +2,11 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import SearchPage, { metadata } from "../page";
+import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { searchEverything } from "@/lib/search/server";
 import * as corpusStore from "@/lib/search/corpus-store";
 import { DOMAINS } from "@/lib/data";
+import { getKnowledgeBaseBySlug } from "@/subjects/economics/lib/mdx";
 
 vi.mock("@/lib/search/server", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/search/server")>()),
@@ -25,6 +27,14 @@ beforeEach(() => {
 });
 
 afterEach(cleanup);
+
+function passageTarget(link: Element | undefined) {
+  const [path, directives] = (link?.getAttribute("href") ?? "").split(":~:");
+  return [
+    decodeURIComponent(path!.replace(/#$/, "")),
+    new URLSearchParams(directives).getAll("text").at(-1),
+  ];
+}
 
 describe("server search parameter boundary", () => {
   it.each([
@@ -91,7 +101,7 @@ it("resets a search draft only when the effective query changes", async () => {
   );
 });
 
-it("identifies passage links by article without changing their visible label or deep link", async () => {
+it("uses the matching body paragraph when the article lede repeats the same word", async () => {
   const realSearch =
     await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
   vi.mocked(searchEverything).mockImplementationOnce(realSearch.searchEverything);
@@ -104,9 +114,28 @@ it("identifies passage links by article without changing their visible label or 
   expect(new Set(links.map((link) => link.getAttribute("aria-label"))).size).toBeGreaterThan(1);
   const passage = body.getByRole("link", { name: "跳到匹配段落 · 潮汐瓦解事件" });
   expect(passage.textContent).toBe("跳到匹配段落");
-  expect(decodeURIComponent(passage.getAttribute("href") ?? "")).toBe(
-    "/cosmology/knowledge-base/致密天体--tidal-disruption-events#:~:text=黑洞"
+  const slug = "致密天体--tidal-disruption-events";
+  const [path, directives] = (passage.getAttribute("href") ?? "").split("#:~:");
+  expect(path).toBe(`/cosmology/knowledge-base/${slug}`);
+  const [preferred, fallback] = directives?.split("&") ?? [];
+  expect(preferred).toMatch(/^text=.+-,.+,-.+$/);
+  expect(decodeURIComponent(fallback ?? "")).toBe("text=黑洞");
+  expect(passage.closest("p")?.textContent).toContain("足够大质量的黑洞时");
+  expect(passage.closest("p")?.querySelector("mark")?.textContent).toBe("黑洞");
+
+  const [prefix, matchAndSuffix] = preferred!.slice(5).split("-,");
+  const [match, suffix] = matchAndSuffix!.split(",-");
+  expect(decodeURIComponent(match!)).toBe("黑洞");
+  const quote = [prefix, match, suffix].map((part) => decodeURIComponent(part!)).join("");
+  const { default: Article } = await import("@/app/cosmology/knowledge-base/[slug]/page");
+  const { container } = render(await Article({ params: Promise.resolve({ slug }) }));
+  const lede = container.querySelector(".article-header__lede");
+  expect(lede?.textContent).toContain("黑洞");
+  expect(lede?.textContent).not.toContain(quote);
+  const matchingParagraphs = [...container.querySelectorAll(".md-prose p")].filter((p) =>
+    p.textContent?.includes(quote)
   );
+  expect(matchingParagraphs).toHaveLength(1);
 });
 
 it("links to the complete word while highlighting its matched substring", async () => {
@@ -119,8 +148,197 @@ it("links to the complete word while highlighting its matched substring", async 
   const body = within(screen.getByTestId("body-results"));
   const passage = body.getByRole("link", { name: /跳到匹配段落 · V8 的分层 JIT/ });
   expect(passage.closest("p")?.querySelector("mark")?.textContent).toBe("avaScr");
-  expect(passage.getAttribute("href")).toBe("/computer-science/systems/v8-jit#:~:text=JavaScript");
+  expect(passageTarget(passage)).toEqual(["/computer-science/systems/v8-jit", "JavaScript"]);
 });
+
+it.each([
+  {
+    q: "ncaré",
+    domain: "mathematics",
+    path: "/mathematics/concepts/topology",
+    highlight: "ncaré",
+    fragment: "Poincaré",
+  },
+  {
+    q: "yp3",
+    domain: "medicine",
+    path: "/medicine/concepts/pharmacology",
+    highlight: "YP3",
+    fragment: "CYP3A4",
+  },
+  {
+    q: "POINCARÉ",
+    domain: "mathematics",
+    path: "/mathematics/concepts/topology",
+    highlight: "Poincaré",
+    fragment: "Poincaré",
+  },
+  {
+    q: "SCHRÖDINGER",
+    domain: "mathematics",
+    path: "/mathematics/knowledge-base/应用--复杂系统入门",
+    highlight: "Schrödinger",
+    fragment: "Schrödinger",
+  },
+])("links $q to its complete published word", async ({ q, domain, path, highlight, fragment }) => {
+  const realSearch =
+    await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
+  vi.mocked(searchEverything).mockImplementationOnce(realSearch.searchEverything);
+  render(await SearchPage({ searchParams: Promise.resolve({ q, domain }) }));
+
+  const body = within(screen.getByTestId("body-results"));
+  const links = body.getAllByRole("link", { name: /^跳到匹配段落 · / });
+  const passage = links.find((link) => link.getAttribute("href")?.startsWith(`${path}#`));
+  expect(passage?.closest("p")?.querySelector("mark")?.textContent).toBe(highlight);
+  expect(passageTarget(passage)).toEqual([path, fragment]);
+});
+
+it("links a normalized formula to its real section and preserves the excerpt highlight", async () => {
+  const realSearch =
+    await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
+  vi.mocked(searchEverything).mockImplementationOnce(realSearch.searchEverything);
+  const q = "央行政策利率 → 银行间拆借利率";
+  render(await SearchPage({ searchParams: Promise.resolve({ q, domain: "economics" }) }));
+
+  const body = within(screen.getByTestId("body-results"));
+  const passage = body.getByRole("link", { name: /跳到公式所在章节 · 央行与货币政策传导/ });
+  expect(passage.closest("p")?.querySelector("mark")?.textContent).toBe(q);
+  const [path, targetId] = decodeURIComponent(passage.getAttribute("href") ?? "").split("#");
+  expect(path).toBe("/economics/knowledge-base/central-banking-monetary-transmission");
+  expect(targetId).toBe("货币政策的传统工具箱");
+
+  const article = getKnowledgeBaseBySlug("central-banking-monetary-transmission")!;
+  const { container } = render(<MarkdownRenderer content={article.content} domain="economics" />);
+  const heading = container.querySelector(`[id="${targetId}"]`);
+  expect(heading?.tagName).toBe("H2");
+  const section = heading?.closest("section");
+  expect(section?.querySelector('[role="math"][aria-label*="央行政策利率"]')).not.toBeNull();
+  expect(section?.textContent).not.toContain("央行政策利率 → 银行间拆借利率");
+});
+
+it("preserves a published image description and links it to the visible figure caption", async () => {
+  const realSearch =
+    await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
+  vi.mocked(searchEverything).mockImplementationOnce(realSearch.searchEverything);
+  const q = "器身布满饕餮纹与盘龙纹";
+  const slug = "sculpture-materials";
+  render(await SearchPage({ searchParams: Promise.resolve({ q, domain: "arts" }) }));
+
+  const results = within(screen.getByTestId("body-results"));
+  const link = results.getByRole("link", {
+    name: "跳到图注 · 石雕、青铜与木雕：雕塑材料的逻辑",
+  });
+  const excerpt = link.closest("p");
+  expect(excerpt?.querySelector("mark")?.textContent).toBe(q);
+  expect(excerpt?.textContent).not.toContain("大都会艺术博物馆");
+  const [path, caption] = passageTarget(link);
+  expect(path).toBe(`/arts/media/${slug}#石块的来处与铜器的形状`);
+  expect(caption).toBe("商代后母戊青铜方鼎（旧称司母戊鼎），中国国家博物馆藏");
+
+  const { default: Article } = await import("@/app/arts/media/[slug]/page");
+  const { container } = render(await Article({ params: Promise.resolve({ slug }) }));
+  const figure = container.querySelector(`img[alt*="${q}"]`)?.closest("figure");
+  expect(figure?.querySelector("figcaption")?.textContent).toContain(caption);
+  expect(figure?.textContent).not.toContain(q);
+  expect(container.querySelector('[id="石块的来处与铜器的形状"]')?.tagName).toBe("H2");
+});
+
+it("finds the visible text of the published Platonic levels diagram", async () => {
+  const realSearch =
+    await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
+  vi.mocked(searchEverything).mockImplementationOnce(realSearch.searchEverything);
+  const q = "对影子与倒影的把握";
+  render(await SearchPage({ searchParams: Promise.resolve({ q, domain: "philosophy" }) }));
+
+  const results = within(screen.getByTestId("body-results"));
+  const link = results.getByRole("link", { name: "跳到匹配段落 · 柏拉图" });
+  const excerpt = link.closest("p");
+  expect(excerpt?.querySelector("mark")?.textContent).toBe(q);
+  expect(excerpt?.textContent).toBe(`…${q}（eikasia）…跳到匹配段落`);
+  expect(passageTarget(link)).toEqual(["/philosophy/thinkers/plato", q]);
+
+  const { default: Plato } = await import("@/app/philosophy/thinkers/[slug]/page");
+  const { container } = render(await Plato({ params: Promise.resolve({ slug: "plato" }) }));
+  expect(container.querySelector(".kit-levels__body")?.textContent).toBe(`${q}（eikasia）`);
+});
+
+it("takes a partial match to the published explanation that brings the query terms together", async () => {
+  const realSearch =
+    await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
+  vi.mocked(searchEverything).mockImplementationOnce(realSearch.searchEverything);
+  const q = "马尔可夫 链 稳态 分布";
+  render(await SearchPage({ searchParams: Promise.resolve({ q, domain: "computer-science" }) }));
+
+  const results = within(screen.getByTestId("body-results"));
+  const link = results.getByRole("link", { name: "跳到匹配段落 · 蒙特卡洛方法" });
+  const excerpt = link.closest("p");
+  expect(excerpt?.textContent).toContain("马尔可夫链");
+  expect(excerpt?.textContent).toContain("稳态分布");
+  expect(excerpt?.querySelector("mark")?.textContent).toBe("分布");
+  expect(passageTarget(link)).toEqual(["/computer-science/algorithms/monte-carlo-methods", "分布"]);
+
+  const [contextual] = new URLSearchParams(link.getAttribute("href")?.split(":~:")[1]).getAll(
+    "text"
+  );
+  const prefix = "马尔可夫链蒙特卡洛（MCMC）：当目标";
+  expect(contextual).toBe(`${prefix}-,分布`);
+  const { default: Article } = await import("@/app/computer-science/algorithms/[slug]/page");
+  const { container } = render(
+    await Article({ params: Promise.resolve({ slug: "monte-carlo-methods" }) })
+  );
+  const paragraph = Array.from(container.querySelectorAll("p")).find((p) =>
+    p.textContent?.includes(`${prefix}分布`)
+  );
+  expect(paragraph?.textContent).toContain("稳态分布");
+});
+
+it("uses visible text for a literal dollar expression in a published citation label", async () => {
+  const realSearch =
+    await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
+  vi.mocked(searchEverything).mockImplementationOnce(realSearch.searchEverything);
+  const q = "库克原文，磁头位置约束 $B_t$";
+  render(await SearchPage({ searchParams: Promise.resolve({ q, domain: "computer-science" }) }));
+
+  const body = within(screen.getByTestId("body-results"));
+  const links = body.getAllByRole("link", { name: /^跳到匹配段落 · / });
+  const passage = links.find((link) =>
+    link.getAttribute("href")?.includes("/cook-1971-np-completeness#")
+  );
+  expect(passage?.closest("p")?.querySelector("mark")?.textContent).toBe(q);
+  expect(passageTarget(passage)).toEqual(["/computer-science/theory/cook-1971-np-completeness", q]);
+});
+
+it.each([
+  {
+    q: "A* 搜索：按估计总代价",
+    domain: "computer-science",
+    path: "/computer-science/algorithms/heaps-and-priority-queues",
+  },
+  {
+    q: "10.1162/isec_a_00383",
+    domain: "political-science",
+    path: "/political-science/frontier/multipolar-world",
+  },
+  {
+    q: "1. 封装（Encapsulation）",
+    domain: "computer-science",
+    path: "/computer-science/concepts/object-oriented-programming",
+  },
+])(
+  "preserves visible punctuation in published passage links for $q",
+  async ({ q, domain, path }) => {
+    const realSearch =
+      await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
+    vi.mocked(searchEverything).mockImplementationOnce(realSearch.searchEverything);
+    render(await SearchPage({ searchParams: Promise.resolve({ q, domain }) }));
+
+    const body = within(screen.getByTestId("body-results"));
+    const links = body.getAllByRole("link", { name: /^跳到匹配段落 · / });
+    const result = links.find((link) => link.getAttribute("href")?.startsWith(`${path}#`));
+    expect(result?.closest("p")?.querySelector("mark")?.textContent).toBe(q);
+    expect(passageTarget(result)).toEqual([path, q]);
+  }
+);
 
 it("links directly to the first, last and nearby results pages under an active filter", async () => {
   vi.mocked(searchEverything).mockResolvedValueOnce({
@@ -144,6 +362,26 @@ it("links directly to the first, last and nearby results pages under an active f
     expect(link.getAttribute("href")).toBe(page === 1 ? baseHref : `${baseHref}&page=${page}`);
   }
   expect(pagination.querySelector('[aria-current="page"]')?.textContent).toBe("第 40 页");
+});
+
+it("links to the literal equation rendered by the history knowledge-base page", async () => {
+  const realSearch =
+    await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
+  const { default: HistoryArticle } = await import("@/app/human-history/knowledge/[slug]/page");
+  const slug = "文化交流--伊斯兰科学传播";
+  const q = "$x^2+10x=39$";
+  vi.mocked(searchEverything).mockImplementationOnce(realSearch.searchEverything);
+  render(await SearchPage({ searchParams: Promise.resolve({ q, domain: "human-history" }) }));
+
+  const results = within(screen.getByTestId("body-results"));
+  const passage = results.getByRole("link", { name: /跳到匹配段落 · 伊斯兰科学传播/ });
+  expect(passage.closest("p")?.querySelector("mark")?.textContent).toBe(q);
+  expect(passageTarget(passage)).toEqual([`/human-history/knowledge/${slug}`, q]);
+
+  const page = render(await HistoryArticle({ params: Promise.resolve({ slug }) }));
+  const articleBody = page.container.querySelector(".kb-detail-body");
+  expect(articleBody?.textContent).toContain(q);
+  expect(articleBody?.querySelector('[role="math"]')).toBeNull();
 });
 
 it("restores lost pagination focus to the summary and preserves existing focus", async () => {

@@ -1,198 +1,115 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import type { Scenario } from './types';
+import {
+  ScenarioReader,
+  type HistoryScenarioDetail,
+  type ScenarioRouteProps,
+} from "./ScenarioReader";
 
-const scenario: Scenario = {
-  id: 'internet-delayed',
-  title: '如果互联网推迟30年',
-  year: '1990年',
-  description: 'ARPANET始终停留在军用网络阶段，万维网从未被发明。信息时代被推迟到2020年代。',
-  context: '1990年，蒂姆·伯纳斯-李在欧洲核子研究中心(CERN)提出了万维网(World Wide Web)的概念。在真实历史中，这一发明彻底改变了人类社会。如果这一发明从未发生，世界将如何不同？',
-  choices: [
+const scenario: HistoryScenarioDetail = {
+  id: "internet-delayed",
+  question:
+    "保留已有的互联网通信协议，只改变网页系统的发布条件。观察可读取的内容、可寻址的资源和互操作性会怎样变化。",
+  evidence: [
     {
-      id: 'different-comm',
-      label: '不同的通信技术',
-      description: '传真机、电话会议和卫星电视成为主要远程通信方式',
-      consequences: [
-        { year: '1995年', event: '传真机和固定电话仍是主要通信工具，电子邮件从未普及', impact: 'neutral' },
-        { year: '2000年', event: '移动电话普及，但只能打电话和发短信，没有移动互联网', impact: 'neutral' },
-        { year: '2005年', event: '电视和广播仍是主要信息来源，媒体集中度更高，话语权更集中', impact: 'negative' },
-        { year: '2008年', event: '奥巴马的网络筹款策略不可能实现，政治动员方式不同', impact: 'neutral' },
-        { year: '2010年', event: '阿拉伯之春未能发生，信息封锁更难突破，威权政府更稳定', impact: 'negative' },
-        { year: '2015年', event: '电子商务未兴起，全球贸易效率较低，实体店仍是唯一选择', impact: 'negative' },
-        { year: '2020年', event: 'COVID-19疫情期间无法远程工作和在线教育，经济冲击更大', impact: 'negative' },
-        { year: '2025年', event: '人工智能发展受限，缺乏大规模数据集和云计算基础设施', impact: 'negative' },
-      ],
+      time: "1981 年",
+      fact: "RFC 791 已描述互联网协议和数据报，说明用于跨网络传送数据的基础在 Web 之前就已形成。",
+      source: {
+        label: "RFC Editor · RFC 791 原文",
+        url: "https://www.rfc-editor.org/info/rfc791/",
+      },
     },
     {
-      id: 'corporate-only',
-      label: '仅限企业网络',
-      description: '大型企业建立内部网络系统，但互联网从未向公众开放',
-      consequences: [
-        { year: '1995年', event: '企业内部网(Intranet)在大公司普及，但公众无法访问', impact: 'neutral' },
-        { year: '2000年', event: '数字鸿沟加深：企业精英与普通民众的信息差距如同天堑', impact: 'negative' },
-        { year: '2005年', event: '谷歌、亚马逊、Facebook等公司从未诞生，硅谷发展路径完全不同', impact: 'neutral' },
-        { year: '2008年', event: '社交媒体不存在，公众舆论完全由传统媒体和政府主导', impact: 'negative' },
-        { year: '2010年', event: '假新闻问题较少，但政府审查和信息控制更加严重', impact: 'negative' },
-        { year: '2015年', event: '远程办公不可能，全球化进程放缓，跨国协作效率低下', impact: 'negative' },
-        { year: '2020年', event: '开源运动和维基百科从未出现，知识共享极其有限', impact: 'negative' },
-        { year: '2025年', event: '企业掌握所有数据和信息，公众知情权极度受限', impact: 'negative' },
-      ],
+      time: "1989 年",
+      fact: "伯纳斯-李在 CERN 提交信息管理方案，希望分散的计算机和研究资料可以通过超文本相连。",
+      source: {
+        label: "W3C · 1989 年信息管理提案",
+        url: "https://www.w3.org/History/1989/proposal.html",
+      },
     },
     {
-      id: 'government-controlled',
-      label: '政府控制网络',
-      description: '各国建立封闭的国家信息网络，类似朝鲜的光明网，互相隔离',
-      consequences: [
-        { year: '1995年', event: '各国建立国家信息网络，严格控制跨境信息流动', impact: 'negative' },
-        { year: '2000年', event: '跨国信息交流极其困难，文化全球化进程停滞', impact: 'negative' },
-        { year: '2005年', event: '政府监控所有数字通信，隐私权概念从未出现', impact: 'negative' },
-        { year: '2008年', event: '各国网络互相隔离，国际合作更加困难，冷战思维延续', impact: 'negative' },
-        { year: '2010年', event: '开源运动和维基百科从未出现，知识被国家垄断', impact: 'negative' },
-        { year: '2015年', event: '人工智能发展受限，缺乏跨国数据共享和学术交流', impact: 'negative' },
-        { year: '2020年', event: '世界更加分裂，信息孤岛加剧误解和冲突', impact: 'negative' },
-        { year: '2025年', event: '技术发展速度仅为真实历史的三分之一，创新生态萎缩', impact: 'negative' },
+      time: "1993 年 4 月 30 日",
+      fact: "CERN 将 Web 客户端、服务器和共享代码放入公有领域，其他机构能够自由复制、修改和发布。",
+      source: {
+        label: "CERN · Web 软件开放声明",
+        url: "https://home.cern/science/computing/the-birth-of-the-web/licensing-web/",
+      },
+    },
+  ],
+  branches: [
+    {
+      id: "different-comm",
+      title: "电子邮件和文件传输承担更多工作",
+      premise: "研究者继续使用已有网络服务，通用网页客户端还未被广泛采用。",
+      steps: [
+        {
+          title: "现有服务继续增长",
+          reasoning:
+            "邮件、邮件列表、远程访问和文件传输仍可传递消息与文档。跨机构合作不会因缺少网页而失去所有渠道。",
+        },
+        {
+          title: "寻找资料更加分散",
+          reasoning:
+            "读者需要从独立目录或通信中获知文件位置，资料之间的链接难以在不同服务里统一使用。",
+        },
+        {
+          title: "替代服务可能填补缺口",
+          reasoning:
+            "目录服务或新的超文本平台也会吸引投入。对照它们能否在同一界面浏览不同机构的资源，可以解释采纳速度。",
+        },
       ],
+      limit:
+        "若替代平台也实现统一地址和开放访问，长期差异可能大幅缩小。检验依据是实际互操作性和部署成本。",
+    },
+    {
+      id: "corporate-net",
+      title: "商业网络先推广网页式服务",
+      premise: "少数商业提供者率先提供文档浏览，发布仍由各家平台控制。",
+      steps: [
+        {
+          title: "内容先聚在各自平台",
+          reasoning:
+            "用户最初可在一家平台内通过目录找到内容。出版者可能需要为多个平台分别维护版本。",
+        },
+        {
+          title: "跨站链接成为竞争条件",
+          reasoning:
+            "能否沿链接访问另一家的内容，会影响内容发现和切换成本。商业提供者对互联的激励可能各不相同。",
+        },
+        {
+          title: "开放标准仍可能形成",
+          reasoning: "若出版者与读者都要求跨平台访问，协议兼容可能成为提供者扩大市场的方式。",
+        },
+      ],
+      limit: "封闭起点并不能确定长期市场结构。需继续观察付费模式、公共研究投入和跨平台标准的采纳。",
+    },
+    {
+      id: "restricted-net",
+      title: "Web 实现晚开放",
+      premise: "Web 原型继续存在，复制和修改软件的明确许可比 1993 年更晚出现。",
+      steps: [
+        {
+          title: "复制决策更慢",
+          reasoning:
+            "新机构需要先了解授权条款，或另行开发兼容客户端。愿意承担成本的早期发布者可能较少。",
+        },
+        {
+          title: "兼容实现可能分化",
+          reasoning:
+            "不同机构若先以自己的需求为重，文档格式与链接行为就可能出现差异，增加互访成本。",
+        },
+        {
+          title: "开放时点影响恢复速度",
+          reasoning:
+            "开放后，推广的速度还取决于浏览器、出版工作流和已经累积的内容。已有的开放服务可以降低迁移成本。",
+        },
+      ],
+      limit:
+        "延迟开放不等于延迟发明，也无法换算成固定三十年。关键证据是许可障碍持续多久，以及同时有哪些可互通的替代方案。",
     },
   ],
 };
 
-const impactLabels: Record<string, string> = {
-  positive: '积极',
-  negative: '消极',
-  neutral: '中性',
-};
-
-export default function WhatIfInternetDelayed() {
-  const [phase, setPhase] = useState<'intro' | 'choosing' | 'consequences' | 'complete'>('intro');
-  const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
-  const [visibleConsequences, setVisibleConsequences] = useState<number>(0);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const activeChoice = selectedChoice !== null ? scenario.choices[selectedChoice] : null;
-
-  const showNextConsequence = useCallback(() => {
-    if (!activeChoice) return;
-    setVisibleConsequences((prev) => {
-      if (prev >= activeChoice.consequences.length) return prev;
-      return prev + 1;
-    });
-  }, [activeChoice]);
-
-  useEffect(() => {
-    if (phase !== 'consequences' || !activeChoice) return;
-    if (visibleConsequences >= activeChoice.consequences.length) {
-      timerRef.current = setTimeout(() => setPhase('complete'), 1200);
-      return;
-    }
-    timerRef.current = setTimeout(showNextConsequence, 900);
-    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [phase, visibleConsequences, activeChoice, showNextConsequence]);
-
-  const handleChoice = (index: number) => {
-    setSelectedChoice(index);
-    setVisibleConsequences(0);
-    setPhase('consequences');
-  };
-
-  const handleReset = () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    setPhase('intro');
-    setSelectedChoice(null);
-    setVisibleConsequences(0);
-  };
-
-  return (
-    <div className="sim-container">
-      <AnimatePresence mode="wait">
-        {phase === 'intro' && (
-          <motion.div key="intro" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="sim-intro">
-            <div className="sim-badge">{scenario.year}</div>
-            <h2 className="sim-title">{scenario.title}</h2>
-            <p className="sim-context">{scenario.context}</p>
-            <p className="sim-description">{scenario.description}</p>
-            <button className="sim-btn-primary" onClick={() => setPhase('choosing')}>
-              探索可能性
-            </button>
-          </motion.div>
-        )}
-
-        {phase === 'choosing' && (
-          <motion.div key="choosing" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="sim-choices">
-            <h3 className="sim-subtitle">做出你的选择</h3>
-            <p className="sim-context" style={{ marginBottom: '1.5rem' }}>
-              互联网是人类历史上最伟大的信息革命。没有它，我们的日常生活将如何不同？
-            </p>
-            <div className="sim-choice-grid">
-              {scenario.choices.map((choice, i) => (
-                <motion.button
-                  key={choice.id}
-                  className="sim-choice-card"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.15 }}
-                  whileHover={{ scale: 1.02, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => handleChoice(i)}
-                >
-                  <span className="sim-choice-label">{choice.label}</span>
-                  <span className="sim-choice-desc">{choice.description}</span>
-                </motion.button>
-              ))}
-            </div>
-            <button className="sim-btn-secondary" onClick={handleReset}>返回</button>
-          </motion.div>
-        )}
-
-        {(phase === 'consequences' || phase === 'complete') && activeChoice && (
-          <motion.div key="consequences" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="sim-consequences">
-            <div className="sim-header-row">
-              <h3 className="sim-subtitle">{activeChoice.label}</h3>
-              {phase === 'complete' && <span className="sim-complete-badge">模拟完成</span>}
-            </div>
-
-            <div className="sim-timeline">
-              <div className="sim-timeline-line" />
-              <AnimatePresence>
-                {activeChoice.consequences.slice(0, visibleConsequences).map((c, i) => (
-                  <motion.div
-                    key={i}
-                    className={`sim-timeline-item sim-impact-${c.impact}`}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.4 }}
-                  >
-                    <div className="sim-timeline-dot" />
-                    <div className="sim-timeline-content">
-                      <div className="sim-timeline-meta">
-                        <span className="sim-timeline-year">{c.year}</span>
-                        <span className={`sim-impact-tag sim-impact-tag-${c.impact}`}>
-                          {impactLabels[c.impact]}
-                        </span>
-                      </div>
-                      <p className="sim-timeline-event">{c.event}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </div>
-
-            {phase === 'complete' && (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="sim-complete">
-                <p className="sim-complete-text">
-                  互联网不仅改变了我们获取信息的方式，更重塑了政治、经济和人际关系的每一个层面。
-                  没有它，21世纪将是一个截然不同的时代。
-                </p>
-                <div className="sim-actions">
-                  <button className="sim-btn-secondary" onClick={handleReset}>重新模拟</button>
-                </div>
-              </motion.div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
+export default function WhatIfInternetDelayed(props: ScenarioRouteProps) {
+  return <ScenarioReader scenario={scenario} {...props} />;
 }

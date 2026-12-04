@@ -8,59 +8,57 @@ test.beforeEach(({ page }) => {
 });
 test.afterEach(({ page }) => expect(errors.get(page)).toEqual([]));
 
-async function expectChineseDefinitions(page: Page) {
-  await page.goto("/mathematics/concepts/fractal");
+async function expectChineseCases(page: Page) {
+  await page.goto("/mathematics/mathematicians/turing");
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  for (const [name, label] of [
-    [/^M = \\{/, "序列"],
-    [/^K_c = \\{/, "迭代"],
+  const halt = page.getByRole("math", { name: /^H\(P, x\) = \\begin\{cases\}/ });
+  const diagonal = page.getByRole("math", { name: /^D\(P\) = \\begin\{cases\}/ });
+  for (const [formula, branches] of [
+    [halt, ["如果程序", "否则"]],
+    [diagonal, ["loop forever", "halt"]],
   ] as const) {
-    const formula = page.getByRole("math", { name });
-    await expect(formula.locator(".katex-html")).toContainText(label);
+    const rows = formula.locator(".katex-html");
+    for (const branch of branches) await expect(rows).toContainText(branch);
     await expect(formula.locator(".katex-error")).toHaveCount(0);
     expect(
       await formula.evaluate((element) => element.getBoundingClientRect().right)
     ).toBeLessThanOrEqual(320);
   }
+  await expect
+    .poll(() => halt.evaluate((el) => el.scrollWidth - el.clientWidth))
+    .toBeGreaterThan(1);
+  await expect(halt).toHaveAttribute("tabindex", "0");
+  await halt.scrollIntoViewIfNeeded();
+  await halt.focus();
+  await expect(halt).toBeFocused();
+  await page.keyboard.press("ArrowRight", { delay: 120 });
+  await expect.poll(() => halt.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  await halt.evaluate((element) => {
+    element.scrollLeft = 0;
+  });
+  return halt;
 }
 
-async function expectChineseCasesScroll(page: Page) {
-  await page.goto("/mathematics/concepts/number-theory");
+async function expectChineseInlineFormula(page: Page) {
+  await page.goto("/economics/knowledge-base/central-banking-monetary-transmission");
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  const formula = page.getByRole("math", { name: /\\begin\{cases\}.*二次非剩余/ });
-  await expect(formula.locator(".katex-html")).toContainText("二次非剩余");
+  const formula = page.getByRole("math", { name: /^\\text\{央行政策利率\}/ });
+  const visible = formula.locator(".katex-html");
+  await expect(visible).toContainText("央行政策利率");
+  await expect(visible).toContainText("总需求与通胀");
   await expect(formula.locator(".katex-error")).toHaveCount(0);
-  // CJK width depends on the installed font. A narrower fallback can fit the
-  // column; only a formula that actually overflows must stay keyboard-scrollable.
-  const layout = await formula.evaluate((element) => ({
-    overflows: element.scrollWidth > element.clientWidth + 1,
-    spill: element.getBoundingClientRect().right - document.documentElement.clientWidth,
-  }));
-  expect(layout.spill).toBeLessThanOrEqual(1);
-  if (!layout.overflows) return;
-  await expect(formula).toHaveAttribute("tabindex", "0");
-  await formula.scrollIntoViewIfNeeded();
-  await formula.focus();
-  await expect(formula).toBeFocused();
-  await page.keyboard.press("ArrowRight", { delay: 120 });
-  await expect.poll(() => formula.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  expect(await formula.evaluate((el) => el.getBoundingClientRect().right)).toBeLessThanOrEqual(320);
 }
 
 for (const theme of ["dark", "light"]) {
-  test(`${theme}: renders Chinese definitions and scrolls wide cases on a narrow screen`, async ({
+  test(`${theme}: renders Chinese inline math and scrolls wide cases on a narrow screen`, async ({
     page,
   }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
-    await expectChineseDefinitions(page);
-    const formula = page.getByRole("math", { name: /^K_c = \\{/ });
-    await formula.evaluate((element) => {
-      element.scrollLeft = 0;
-    });
-    await formula
-      .locator("..")
-      .screenshot({ path: testInfo.outputPath(`chinese-formula-${theme}.png`) });
-    await expectChineseCasesScroll(page);
+    const formula = await expectChineseCases(page);
+    await formula.screenshot({ path: testInfo.outputPath(`chinese-formula-${theme}.png`) });
+    await expectChineseInlineFormula(page);
   });
 }
 
@@ -115,9 +113,9 @@ test("serves readable Chinese formula snippets from the generated search corpus"
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
-  test("keeps Chinese definitions rendered and keyboard-scrollable", async ({ page }) => {
+  test("renders Chinese inline math and keeps wide cases keyboard-scrollable", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
-    await expectChineseDefinitions(page);
-    await expectChineseCasesScroll(page);
+    await expectChineseCases(page);
+    await expectChineseInlineFormula(page);
   });
 });

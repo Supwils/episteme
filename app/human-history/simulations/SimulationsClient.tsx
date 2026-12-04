@@ -1,137 +1,132 @@
-'use client';
+"use client";
 
-import { useState, lazy, Suspense } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { useSearchParams } from 'next/navigation';
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  type ComponentType,
+  type LazyExoticComponent,
+} from "react";
+import {
+  getHistorySimulationHref,
+  HISTORY_SCENARIOS,
+  type HistoryScenarioId,
+} from "@/subjects/history/components/simulations/catalog";
+import type { ScenarioRouteProps } from "@/subjects/history/components/simulations/ScenarioReader";
 
-const WhatIfNoColumbus = lazy(() => import('@/subjects/history/components/simulations/WhatIfNoColumbus'));
-const WhatIfGreeceFalls = lazy(() => import('@/subjects/history/components/simulations/WhatIfGreeceFalls'));
-const WhatIfPrintingNever = lazy(() => import('@/subjects/history/components/simulations/WhatIfPrintingNever'));
-const WhatIfWWIAverted = lazy(() => import('@/subjects/history/components/simulations/WhatIfWWIAverted'));
-const WhatIfInternetDelayed = lazy(() => import('@/subjects/history/components/simulations/WhatIfInternetDelayed'));
+const scenarioReaders: Record<
+  HistoryScenarioId,
+  LazyExoticComponent<ComponentType<ScenarioRouteProps>>
+> = {
+  "no-columbus": lazy(() => import("@/subjects/history/components/simulations/WhatIfNoColumbus")),
+  "greece-falls": lazy(() => import("@/subjects/history/components/simulations/WhatIfGreeceFalls")),
+  "printing-never": lazy(
+    () => import("@/subjects/history/components/simulations/WhatIfPrintingNever")
+  ),
+  "wwi-averted": lazy(() => import("@/subjects/history/components/simulations/WhatIfWWIAverted")),
+  "internet-delayed": lazy(
+    () => import("@/subjects/history/components/simulations/WhatIfInternetDelayed")
+  ),
+};
 
-interface SimMeta {
-  id: string;
-  title: string;
-  year: string;
-  tagline: string;
-  component: React.LazyExoticComponent<React.ComponentType>;
+function ScenarioCatalog({ search = "" }: { search?: string }) {
+  return (
+    <>
+      <header className="sim-gallery-header">
+        <h1 className="sim-gallery-title">历史模拟</h1>
+        <p className="sim-gallery-desc">
+          先看史实，再改变一个条件。沿假设推演追问，哪些后果有据可依，哪些取决于后续选择？
+        </p>
+      </header>
+
+      <ul className="sim-gallery-grid" aria-label="历史模拟场景">
+        {HISTORY_SCENARIOS.map(({ id, title, year, tagline }) => (
+          <li key={id}>
+            <Link
+              id={`history-scenario-${id}`}
+              href={getHistorySimulationHref(id, undefined, search)}
+              className="sim-gallery-card"
+              aria-labelledby={`history-scenario-title-${id}`}
+              aria-describedby={`history-scenario-desc-${id}`}
+              prefetch={false}
+              scroll={false}
+            >
+              <span className="sim-gallery-card-year">{year}</span>
+              <h2 id={`history-scenario-title-${id}`} className="sim-gallery-card-title">
+                {title}
+              </h2>
+              <p id={`history-scenario-desc-${id}`} className="sim-gallery-card-tagline">
+                {tagline}
+              </p>
+              <span className="sim-gallery-card-cta" aria-hidden="true">
+                打开场景 →
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
 }
 
-const simulations: SimMeta[] = [
-  {
-    id: 'no-columbus',
-    title: '如果没有哥伦布',
-    year: '1492年',
-    tagline: '大西洋仍是一道无人跨越的屏障',
-    component: WhatIfNoColumbus,
-  },
-  {
-    id: 'greece-falls',
-    title: '如果希腊败于波斯',
-    year: '公元前480年',
-    tagline: '萨拉米斯海战的结局被改写',
-    component: WhatIfGreeceFalls,
-  },
-  {
-    id: 'printing-never',
-    title: '如果没有印刷术',
-    year: '1440年',
-    tagline: '知识的传播仍依赖手抄本',
-    component: WhatIfPrintingNever,
-  },
-  {
-    id: 'wwi-averted',
-    title: '如果一战没有发生',
-    year: '1914年',
-    tagline: '萨拉热窝的枪声从未响起',
-    component: WhatIfWWIAverted,
-  },
-  {
-    id: 'internet-delayed',
-    title: '如果互联网推迟30年',
-    year: '1990年',
-    tagline: '万维网从未被发明',
-    component: WhatIfInternetDelayed,
-  },
-];
+function ScenarioSelection() {
+  const params = useSearchParams();
+  const search = params?.toString() ?? "";
+  const scenario = HISTORY_SCENARIOS.find(({ id }) => id === params?.get("sim"));
+  const id = scenario?.id;
+  const previousId = useRef(id);
+  const heading = useRef<HTMLHeadingElement>(null);
 
-function SimLoading() {
+  useEffect(() => {
+    const previous = previousId.current;
+    if (id === previous) return;
+    previousId.current = id;
+    if (id) heading.current?.focus();
+    else document.getElementById(`history-scenario-${previous}`)?.focus();
+  }, [id]);
+
+  if (!scenario) return <ScenarioCatalog search={search} />;
+
+  const Scenario = scenarioReaders[scenario.id];
   return (
-    <div style={{ textAlign: 'center', padding: '3rem 1rem', color: 'var(--parchment-dim)' }}>
-      加载中…
-    </div>
+    <article aria-labelledby="history-scenario-heading">
+      <Link
+        href={getHistorySimulationHref(undefined, undefined, search)}
+        className="sim-gallery-back"
+        prefetch={false}
+        scroll={false}
+      >
+        <span aria-hidden="true">←</span> 场景列表
+      </Link>
+      <header className="sim-gallery-header">
+        <p className="sim-gallery-card-year">{scenario.year}</p>
+        <h1 id="history-scenario-heading" className="sim-gallery-title" ref={heading} tabIndex={-1}>
+          {scenario.title}
+        </h1>
+        <p className="sim-gallery-desc">{scenario.tagline}</p>
+      </header>
+      <Suspense
+        fallback={
+          <p className="sim-loading" role="status">
+            正在加载史料与推演…
+          </p>
+        }
+      >
+        <Scenario key={scenario.id} branch={params?.get("branch") ?? null} search={search} />
+      </Suspense>
+    </article>
   );
 }
 
 export default function SimulationsClient() {
-  const searchParams = useSearchParams();
-  const prefersReduced = useReducedMotion();
-  const initialSim = searchParams.get('sim');
-  const [activeSim, setActiveSim] = useState<string | null>(
-    initialSim && simulations.some((s) => s.id === initialSim) ? initialSim : null
-  );
-
-  const activeMeta = activeSim ? simulations.find((s) => s.id === activeSim) : null;
-  const yOffset = prefersReduced ? 0 : 16;
-
   return (
     <div className="sim-gallery">
-      <AnimatePresence mode="wait">
-        {!activeSim ? (
-          <motion.div
-            key="gallery"
-            initial={{ opacity: 0, y: yOffset }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -yOffset }}
-          >
-            <header className="sim-gallery-header">
-              <h1 className="sim-gallery-title">历史模拟：如果……</h1>
-              <p className="sim-gallery-desc">
-                探索历史的关键转折点。如果某个重大事件的结局被改写，世界将走向何方？
-                选择一个场景，做出你的判断，观察历史的蝴蝶效应。
-              </p>
-            </header>
-
-            <div className="sim-gallery-grid">
-              {simulations.map((sim, i) => (
-                <motion.button
-                  key={sim.id}
-                  className="sim-gallery-card"
-                  initial={{ opacity: 0, y: prefersReduced ? 0 : 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: prefersReduced ? 0 : i * 0.1 }}
-                  whileHover={prefersReduced ? undefined : { scale: 1.02, y: -3 }}
-                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  onClick={() => setActiveSim(sim.id)}
-                >
-                  <span className="sim-gallery-card-year">{sim.year}</span>
-                  <h2 className="sim-gallery-card-title">{sim.title}</h2>
-                  <p className="sim-gallery-card-tagline">{sim.tagline}</p>
-                  <span className="sim-gallery-card-cta">开始模拟 →</span>
-                </motion.button>
-              ))}
-            </div>
-          </motion.div>
-        ) : (
-          <motion.div
-            key={activeSim}
-            initial={{ opacity: 0, y: yOffset }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -yOffset }}
-          >
-            <div className="sim-gallery-nav">
-              <button className="sim-btn-secondary" onClick={() => setActiveSim(null)}>
-                ← 返回场景列表
-              </button>
-            </div>
-
-            <Suspense fallback={<SimLoading />}>
-              {activeMeta && <activeMeta.component />}
-            </Suspense>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Suspense fallback={<ScenarioCatalog />}>
+        <ScenarioSelection />
+      </Suspense>
     </div>
   );
 }

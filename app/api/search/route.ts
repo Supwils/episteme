@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPhraseCorpus, isEmptyPhraseCorpus } from "@/lib/search/corpus-store";
+import { passageDestination } from "@/lib/search/passage-navigation";
 import { searchPhrases } from "@/lib/search/phrase";
 import { normalizePhraseQuery } from "@/lib/search/phrase-query";
 import { normalizeSearchQuery } from "@/lib/search/query";
@@ -48,7 +49,17 @@ export async function GET(request: Request): Promise<NextResponse> {
     );
   }
   const { corpus, docs } = phraseCorpus;
-  const hits = searchPhrases(corpus, docs, query, limit);
+  const hits = searchPhrases(corpus, docs, query, limit).map(
+    ({ fragment, imageLocation, ...hit }) => {
+      const { href } = passageDestination({
+        url: hit.url,
+        formulaSectionId: hit.formulaSectionId,
+        imageLocation,
+        fragment,
+      });
+      return href === hit.url ? hit : { ...hit, passageHash: href.slice(href.indexOf("#")) };
+    }
+  );
 
   return NextResponse.json({ query, hits }, { headers: { "Cache-Control": SEARCH_CACHE_CONTROL } });
 }

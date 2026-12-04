@@ -16,6 +16,7 @@ export const ERAS = getAllEras().map((era) => ({
 export const SPECIES = getAllSpecies().map((s) => ({
   id: s.id,
   name: s.name,
+  nameEn: s.nameEn,
   era: s.era,
   description: s.keyTraits.join("、"),
 }));

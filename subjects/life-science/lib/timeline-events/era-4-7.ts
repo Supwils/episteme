@@ -1,3 +1,4 @@
+import { homoSapiensReading, humanOriginsSources } from "../human-origins";
 import type { TimelineEvent } from "./types";
 
 export const ERA_4_7_EVENTS: TimelineEvent[] = [
@@ -5,7 +6,7 @@ export const ERA_4_7_EVENTS: TimelineEvent[] = [
     id: "permian-extinction",
     era: "2.52 亿年前",
     event: "二叠纪大灭绝",
-    detail: "地球历史上最严重的灭绝事件——96% 的海洋物种消失。西伯利亚暗色岩火山活动是主因。",
+    detail: "海洋物种大规模消失，西伯利亚岩浆侵入的测年与灭绝高峰接近。",
     accent: "#d85a5a",
     category: "animals",
     significance: "二叠纪大灭绝重塑了地球生态系统，为恐龙的崛起创造了条件。",
@@ -21,20 +22,20 @@ export const ERA_4_7_EVENTS: TimelineEvent[] = [
     ],
     deepReading: {
       introduction:
-        "二叠纪-三叠纪大灭绝发生在约2.52亿年前，是地球历史上最严重的生物危机。这次灭绝事件消灭了约96%的海洋物种和70%的陆地脊椎动物物种，彻底重塑了地球的生态系统。",
+        "二叠纪末发生了显生宙最大规模的灭绝。Barnosky 等（2011）的汇编列出约 96% 的海洋物种损失，Stanley（2016）按不同方法重新估计为约 81%。属级计数有另外的分母，详见灭绝事件的专题对照。",
       sections: [
         {
           title: "灭绝原因",
           content: [
-            "二叠纪大灭绝的主要原因是西伯利亚暗色岩的大规模火山活动。这次火山活动持续了约200万年，喷出了约700万立方千米的熔岩，覆盖面积超过700万平方公里。火山活动释放了大量的二氧化碳、二氧化硫和卤代烃，导致了全球变暖、海洋酸化和臭氧层破坏。",
-            "火山熔岩穿过煤层和蒸发岩时，释放了大量的有机碳和卤素化合物，加剧了温室效应和臭氧层破坏。海洋温度升高导致溶解氧减少，形成了大范围的缺氧水域，这是海洋生物大量灭绝的直接原因。",
+            "西伯利亚大火成岩省持续活动很久。铀铅测年将早期大规模岩床侵入与海洋生物急剧消失的时间放在一起。岩浆加热富含有机质的沉积物，有可能快速释放大量温室气体。",
+            "海水变暖会降低溶氧，同时让许多动物需要更多氧气。模型将温度与供氧条件一同纳入，能解释部分生物地理上的损失分布。酸化和硫化还可能对不同地方及类群造成额外压力。",
           ],
         },
         {
           title: "生态恢复与演化后果",
           content: [
-            "二叠纪大灭绝后的生态恢复花了约1000万年，远长于其他大灭绝事件。三叠纪早期的生态系统结构简单，物种多样性低，被称为“死区”。幸存的物种包括犬齿兽类（哺乳动物的祖先）、某些爬行动物类群和少量海洋无脊椎动物。",
-            "这次大灭绝为恐龙的崛起创造了生态条件。在三叠纪中期，恐龙开始从小型掠食者逐渐演化为多样化的类群，最终在三叠纪末期成为陆地生态系统的主导者。二叠纪大灭绝提醒我们，地球生态系统在极端扰动下可以发生根本性的重组。",
+            "部分群落的化石数量较快回升，持续性的造礁环境和复杂食物网则可能需要数百万年重组。物种数和功能群的恢复时间，各受群落所在地区与当时水体条件影响。",
+            "灭绝重组了三叠纪早期的陆地群落。最早广为接受的恐龙化石来自更晚的三叠纪，两段记录之间还有长时间的陆地生态变化。",
           ],
         },
       ],
@@ -43,7 +44,7 @@ export const ERA_4_7_EVENTS: TimelineEvent[] = [
           id: "erwin-2002",
           authors: "Erwin, D.H.",
           year: 2002,
-          title: "The Permiar Mass Extinction",
+          title: "The Permian Mass Extinction",
           journal: "Annual Review of Ecology and Systematics",
           doi: "10.1146/annurev.ecolsys.33.1.1",
         },
@@ -55,6 +56,23 @@ export const ERA_4_7_EVENTS: TimelineEvent[] = [
             "Initial pulse of Siberian Traps sills as the trigger of the end-Permian mass extinction",
           journal: "Nature Communications",
           doi: "10.1038/s41467-017-00083-9",
+        },
+        {
+          id: "stanley-2016",
+          authors: "Stanley, S. M.",
+          year: 2016,
+          title: "Estimates of the magnitudes of major marine mass extinctions in earth history",
+          journal: "Proceedings of the National Academy of Sciences",
+          doi: "10.1073/pnas.1613094113",
+        },
+        {
+          id: "penn-2018",
+          authors: "Penn, J. L. et al.",
+          year: 2018,
+          title:
+            "Temperature-dependent hypoxia explains biogeography and severity of end-Permian marine mass extinction",
+          journal: "Science",
+          doi: "10.1126/science.aat1327",
         },
       ],
     },
@@ -175,54 +193,56 @@ export const ERA_4_7_EVENTS: TimelineEvent[] = [
     id: "archaeopteryx",
     era: "1.5 亿年前",
     event: "始祖鸟",
-    detail: "侏罗纪晚期，始祖鸟展示了恐龙向鸟类演化的过渡形态。",
+    detail:
+      "晚侏罗世的始祖鸟保留长骨尾、带牙齿的颌和排列成翼面的羽毛。不同标本给出了飞行构造的独立证据。",
     accent: "#98c379",
     category: "animals",
-    significance: "始祖鸟是演化论最有力的化石证据之一，证明了鸟类是从兽脚类恐龙演化而来。",
+    significance: "翼骨的截面、内翼羽毛与关节所在位置可以分别检验对早期鸟翼类飞行能力的解释。",
     keyFigures: [],
     context: {
-      before: "兽脚类恐龙已经演化出了羽毛，可能用于保温或展示，而非飞行。",
-      after: "白垩纪，真正的鸟类多样化发展，与非鸟类恐龙共存直到K-Pg大灭绝。",
+      before: "鸟翼类早期历史的部分枝条在侏罗纪已有化石。羽毛具有多种形态和用途。",
+      after: "早白垩世多条支系留下不同翼形和羽毛排列。白垩纪末，现生鸟类所属支系中有成员延续。",
     },
     connections: ["恐龙崛起", "K-Pg 大灭绝"],
     openQuestions: [
-      "飞行能力是单次起源还是多次独立起源？",
-      "始祖鸟是否能进行主动飞行，还是只能滑翔？",
+      "哪些翼骨和关节特征能区分短时拍翼与持续飞行？",
+      "内翼和外翼的羽毛搭接，会如何改变气流与起飞条件？",
     ],
     deepReading: {
       introduction:
-        "始祖鸟是已知最著名的过渡化石之一，生活在约1.5亿年前的晚侏罗世。它同时拥有爬行动物和鸟类的特征，完美展示了演化过程中“中间形态”的概念。",
+        "约 1.5 亿年前的始祖鸟把长骨尾、牙齿和长翼羽保存在同一副身体上。这些构造的化石记录分布于多个近缘支系，适合比较各部件出现的顺序。",
       sections: [
         {
-          title: "过渡特征",
+          title: "从羽区复原翼面",
           content: [
-            "始祖鸟的化石展示了爬行动物和鸟类特征的完美结合。它拥有羽毛和翅膀（鸟类特征），但也拥有带牙齿的颚部、长而骨化的尾椎以及前肢上的爪（爬行动物特征）。这种“镶嵌演化”的特征使始祖鸟成为理解鸟类起源的关键。",
-            "始祖鸟的羽毛结构与现代鸟类几乎相同，具有不对称的飞羽，暗示它至少具备一定的飞行或滑翔能力。但它的骨骼结构仍保留了大量恐龙特征，如缺乏现代鸟类的龙骨突（飞行肌肉的附着点）和愈合的尾综骨。",
+            "芝加哥标本的翼内侧保留上臂附近的长羽。发现这些羽毛后，翼面模型可以进一步估计原先容易留在图上的近身体缺口。",
+            "鸟类和近缘支系的带羽化石能互为参照。比较外翼、内翼、腿与尾的羽毛时，先确认羽毛生长于哪个位置，再推断可能的护温、展示和飞行功能。",
           ],
         },
         {
-          title: "鸟类起源的争论",
+          title: "翼骨与运动范围",
           content: [
-            "始祖鸟的发现（1861年）正值达尔文发表《物种起源》之后不久，为演化论提供了有力的支持。关于鸟类起源的争论持续了一个多世纪：鸟类是起源于恐龙还是其他爬行动物？中国发现的大量带羽毛恐龙化石（如中华龙鸟、尾羽龙）最终证明了鸟类确实是从兽脚类恐龙演化而来。",
-            "今天的鸟类是唯一存活的恐龙后代。从这个意义上说，恐龙并没有完全灭绝——每一只麻雀、每一只鸽子，都是活着的恐龙。这一认识彻底改变了我们对鸟类的理解，也深化了我们对演化连续性的认识。",
+            "始祖鸟的肱骨与尺骨截面可与现生鸟类比较。断层研究支持主动拍翼的解释，肩部构造还需要纳入复原，才能讨论它采用的动作幅度和起飞条件。",
+            "始祖鸟、小盗龙与孔子鸟留下的身体材料不同，已知的化石年代也不同。把它们视为早期鸟类附近的几个分支，有助于分别追踪不同飞行构造。",
           ],
         },
       ],
       citations: [
         {
-          id: "wellnhofer-2009",
-          authors: "Wellnhofer, P.",
-          year: 2009,
-          title: "Archaeopteryx: The Icon of Evolution",
-          journal: "Verlag Dr. Friedrich Pfeil",
+          id: "oconnor-2025",
+          authors: "O’Connor, J. et al.",
+          year: 2025,
+          title: "Chicago Archaeopteryx informs on the early evolution of the avian bauplan",
+          journal: "Nature",
+          doi: "10.1038/s41586-025-08912-4",
         },
         {
-          id: "xu-2014",
-          authors: "Xu, X. et al.",
-          year: 2014,
-          title: "An Integrative Approach to Understanding Bird Origins",
-          journal: "Science",
-          doi: "10.1126/science.1253293",
+          id: "voeten-2018",
+          authors: "Voeten, D. F. A. E. et al.",
+          year: 2018,
+          title: "Wing bone geometry reveals active flight in Archaeopteryx",
+          journal: "Nature Communications",
+          doi: "10.1038/s41467-018-03296-8",
         },
       ],
     },
@@ -350,55 +370,64 @@ export const ERA_4_7_EVENTS: TimelineEvent[] = [
     id: "whale-return",
     era: "5500 万年前",
     event: "鲸鱼回到海洋",
-    detail: "陆生的偶蹄目动物重新进入海洋，演化为今天的鲸鱼和海豚。",
+    detail: "始新世早期鲸类留下耳区、四肢和牙齿记录。由浅水到开阔海域的变化发生在不同支系与时期。",
     accent: "#5a9ad8",
     category: "animals",
-    significance: "鲸鱼的演化是生物适应性演化的经典案例，展示了哺乳动物从陆地回到海洋的完整过程。",
+    significance:
+      "鲸类亲缘可以从多种耳区特征辨认，栖地和游泳方式还需要分别与牙齿化学及肢体证据核对。",
     keyFigures: [],
     context: {
-      before: "K-Pg大灭绝后，哺乳动物迅速辐射演化，偶蹄目动物在亚洲和非洲多样化发展。",
-      after: "鲸鱼成为海洋中的顶级掠食者和滤食者，对全球营养循环产生了深远影响。",
+      before: "古近纪的偶蹄类哺乳动物已出现多种形态和生活方式。",
+      after: "后续鲸类中有完全水生的支系，现生鲸再分成齿鲸和须鲸等不同取食类群。",
     },
     connections: ["K-Pg 大灭绝", "人类与黑猩猩分化"],
     openQuestions: [
-      "鲸鱼从陆生到完全水生的转变经历了多少个中间阶段？",
+      "水中推进什么时候更多由躯干和尾部承担？",
       "回声定位能力是在鲸鱼演化的哪个阶段出现的？",
     ],
     deepReading: {
       introduction:
-        "鲸鱼的演化是生物演化史上最引人入胜的故事之一。约5500万年前，一群陆生的偶蹄目动物开始进入海洋生活，经过数千万年的演化，它们完全适应了水生环境，成为地球上最大的动物。",
+        "早期鲸类化石在始新世的南亚及随后更多海域留下记录。耳区、踝骨、牙齿与脊椎可以回答不同的问题。与岸边和浅水有关的物种可能使用多种游泳动作。",
       sections: [
         {
-          title: "从陆地到海洋",
+          title: "耳区亲缘与游泳推进",
           content: [
-            "已知最早的鲸鱼祖先——巴基鲸（Pakicetus），生活在约5300万年前的巴基斯坦。巴基鲸外貌类似狼，四肢适合奔跑，但它的耳骨结构已经显示出适应水下听觉的特征。随后的演化阶段包括走鲸（Ambulocetus，既能行走又能游泳）和龙王鲸（Basilosaurus，已经完全水生）。",
-            "鲸鱼演化过程中经历了深刻的解剖学变化：后肢退化、前肢演化为鳍状肢、尾部演化为水平尾鳍、鼻孔从吻部前端移到头顶（形成喷气孔）、身体呈流线型以减少水阻。这些变化在化石记录中有着清晰的序列，是演化论最有力的证据之一。",
+            "巴基鲸的耳区有早期鲸类特征，距骨与四肢保留陆地承重线索。游走鲸有大的后足，可以探讨划水时后足和躯干怎样一起发力。",
+            "更晚的鲸类化石可用于追踪四肢、椎骨与鼻孔位置的变化。比较这些构造得到的是支系上发生的多项改变。复原每种动物的动作，还要保留软组织缺失造成的不确定性。",
           ],
         },
         {
-          title: "鲸鱼对海洋生态的影响",
+          title: "化石牙齿怎样保留水源信号",
           content: [
-            "鲸鱼在海洋生态系统中扮演着关键角色。须鲸（如蓝鲸）通过滤食浮游生物，将深海的营养物质带到表层（“鲸鱼泵”效应），促进了海洋初级生产力。抹香鲸则通过深潜捕食，将碳从表层输送到深海（“鲸鱼升降机”效应）。",
-            "鲸鱼的排泄物富含铁和氮，是海洋浮游植物的重要营养来源。最近的研究表明，鲸鱼对全球海洋生产力的贡献可能远超此前的估计。保护鲸鱼种群不仅是为了生物多样性，也是为了维持海洋生态系统的健康。",
+            "牙齿矿化时保留的氧同位素比例，与动物水分来源和代谢条件有关。游走鲸样本允许淡水摄入的解释，围岩又为近岸埋藏提供了独立线索。",
+            "一些早期鲸可以接触多种水体。一条化学记录能限制哪些生活环境更可能，需要与岩层、骨骼及牙齿保存状况同读。",
           ],
         },
       ],
       citations: [
         {
           id: "thewissen-2007",
-          authors: "Thewissen, J.G.M. et al.",
+          authors: "Thewissen, J. G. M. et al.",
           year: 2007,
           title: "Whales originated from aquatic artiodactyls in the Eocene epoch of India",
           journal: "Nature",
           doi: "10.1038/nature06343",
         },
         {
-          id: "roman-2014",
-          authors: "Roman, J. et al.",
-          year: 2014,
-          title: "Whales as marine ecosystem engineers",
-          journal: "Frontiers in Ecology and the Environment",
-          doi: "10.1890/130220",
+          id: "thewissen-1994",
+          authors: "Thewissen, J. G. M., Hussain, S. T. & Arif, M.",
+          year: 1994,
+          title: "Fossil evidence for the origin of aquatic locomotion in archaeocete whales",
+          journal: "Science",
+          doi: "10.1126/science.263.5144.210",
+        },
+        {
+          id: "thewissen-1996",
+          authors: "Thewissen, J. G. M. et al.",
+          year: 1996,
+          title: "Evolution of cetacean osmoregulation",
+          journal: "Nature",
+          doi: "10.1038/381379b0",
         },
       ],
     },
@@ -416,7 +445,7 @@ export const ERA_4_7_EVENTS: TimelineEvent[] = [
       before: "灵长类在新生代多样化发展，大型类人猿在非洲和亚洲繁盛。",
       after: "人类祖先经历了直立行走、脑容量增大、工具使用等关键创新，最终演化为智人。",
     },
-    connections: ["哺乳动物出现", "智人出现"],
+    connections: ["哺乳动物出现", "杰贝尔伊罗的早期智人"],
     openQuestions: [
       "人猿分化的确切时间和地点是否已经确定？",
       "气候变化（非洲干旱化）在人猿分化中扮演了什么角色？",
@@ -462,127 +491,91 @@ export const ERA_4_7_EVENTS: TimelineEvent[] = [
   },
   {
     id: "homo-sapiens",
-    era: "30 万年前",
-    event: "智人出现",
-    detail: "解剖学意义上的现代智人在非洲出现，最终成为地球上最具影响力的物种。",
+    era: "约 31.5 万年前",
+    event: "杰贝尔伊罗的早期智人",
+    detail: "摩洛哥杰贝尔伊罗的早期智人已经具有接近现生人类的面部，脑颅轮廓仍较长。",
     accent: "#4a9e6f",
     category: "animals",
     significance:
-      "智人的出现标志着地球演化进入了一个全新的阶段——一个物种能够理解并主动改变整个星球的命运。",
+      "把骨骼形态和伴生石器的测年结合起来，研究者得以确定智人部分性状在更新世中期已经出现。",
     keyFigures: [],
     context: {
-      before: "人属在非洲经历了多次物种分化，直立人、海德堡人等先后出现。",
-      after: "智人扩散到全球，经历了认知革命和农业革命，创造了人类文明。",
+      before: "非洲不同地点留下了多种人属化石，反映当时人群的多样性。",
+      after: "西亚出现早期智人化石。远为晚近的基因组记录保存了智人与其他古人类相遇的信号。",
     },
-    connections: ["人类与黑猩猩分化", "全新世开始"],
+    connections: ["人类与黑猩猩分化", "走出非洲", "全新世开始"],
     openQuestions: [
-      "智人与其他古人类（尼安德特人、丹尼索瓦人）的杂交对现代人有什么影响？",
-      "是什么赋予了智人独特的认知能力——语言、抽象思维和文化积累？",
+      "非洲不同地点的化石各保留了哪些性状？它们之间的关系可以怎样检验？",
+      "石器和化石出现在同一层时，还有哪些线索可以验证它们的年代是否一致？",
     ],
-    deepReading: {
-      introduction:
-        "智人（Homo sapiens）约30万年前在非洲出现，是人属中唯一幸存的物种。凭借独特的认知能力、语言和文化，智人从一个非洲物种迅速扩散到全球，深刻改变了地球的生态系统。",
-      sections: [
-        {
-          title: "起源与扩散",
-          content: [
-            "解剖学意义上的现代智人最早出现在约30万年前的非洲。摩洛哥的杰贝尔·伊古德化石（约30万年前）是目前已知最早的智人化石，但这些早期智人的面部和脑颅形态与现代人仍有差异。完全现代形态的智人约在20万年前出现。",
-            "智人于约7-5万年前离开非洲，沿着海岸线和内陆通道扩散到亚洲、澳大利亚和欧洲。约1.5万年前，智人通过白令陆桥到达美洲。智人的扩散伴随着与其他古人类的多次杂交事件——现代非洲以外人群的基因组中约含1-4%的尼安德特人DNA。",
-          ],
-        },
-        {
-          title: "认知革命与文化积累",
-          content: [
-            "约7万年前，智人经历了一场“认知革命”，开始使用符号思维、抽象语言和复杂的工具技术。这一转变使智人能够进行大规模合作（远超血缘关系的社会网络）、积累文化知识（通过语言传承经验）和创造象征性文化（洞穴艺术、装饰品）。",
-            "认知革命的核心可能是语言能力的飞跃。与其他动物的沟通系统不同，人类语言具有无限的组合性——有限的词汇和语法规则可以组合出无限的句子。这种能力使智人能够讨论抽象概念、规划未来和讲述虚构的故事，从而建立起超越血缘的社会组织。",
-          ],
-        },
-      ],
-      citations: [
-        {
-          id: "hublin-2017",
-          authors: "Hublin, J.J. et al.",
-          year: 2017,
-          title: "New fossils from Jebel Irhoud and the pan-African origin of Homo sapiens",
-          journal: "Nature",
-          doi: "10.1038/nature22336",
-        },
-        {
-          id: "harari-2011",
-          authors: "Harari, Y.N.",
-          year: 2011,
-          title: "Sapiens: A Brief History of Humankind",
-          journal: "Harper",
-        },
-        {
-          id: "reich-2018",
-          authors: "Reich, D.",
-          year: 2018,
-          title: "Who We Are and How We Got Here",
-          journal: "Pantheon Books",
-        },
-      ],
-    },
+    deepReading: homoSapiensReading,
   },
   {
     id: "holocene",
     era: "1.17 万年前",
     event: "全新世开始",
-    detail: "末次冰期结束，农业革命即将到来，人类将永久改变地球的面貌。",
+    detail: "格陵兰冰芯保存了新仙女木冷期结束时的气候突变，成为界定全新世起点的标志。",
     accent: "#4a9e6f",
     category: "earth",
-    significance: "全新世的气候稳定为农业革命和人类文明的诞生提供了必要条件。",
+    significance:
+      "冰芯的年层为更新世与全新世划出可比较的时间基准。各地区的气候变化、定居及食物生产有各自的节奏。",
     keyFigures: [],
     context: {
-      before: "末次冰期持续了约10万年，海平面比现在低约120米，人类以狩猎采集为生。",
-      after: "农业革命（约1.2万年前）使人类定居成为可能，人口爆炸式增长，城市和国家相继出现。",
+      before:
+        "晚更新世高纬度经历冰盖退缩与新仙女木冷期。部分西亚人群已维持较稳定的聚落并利用野生谷物。",
+      after: "早全新世不同地区继续发展植物栽培与动物管理，稳定的驯化性状在更晚的遗存中逐步增多。",
     },
-    connections: ["智人出现"],
+    connections: ["杰贝尔伊罗的早期智人", "农业革命"],
     openQuestions: [
-      "全新世的气候稳定是偶然事件还是地球气候系统的内在特征？",
-      "人类活动是否已经使地球进入了一个新的地质时代——人类世？",
+      "格陵兰冰芯的年层有哪些独立指标可以互相校对？",
+      "把花粉、湖泊沉积和聚落遗存对齐后，各地变化相隔多久？",
     ],
     deepReading: {
       introduction:
-        "全新世始于约1.17万年前，是地球最近的一个地质时代。末次冰期的结束带来了温暖稳定的气候，为人类文明的诞生创造了条件。全新世也是人类对地球影响急剧加速的时期。",
+        "全新世的正式起点依据格陵兰北部 NGRIP 冰芯中的一个层位。计数年层得到距公元 2000 年 11,700 年，最大计数误差为 99 年。这个日期可以作为比较世界各地环境变化的参照。",
       sections: [
         {
-          title: "气候稳定与农业起源",
+          title: "冰芯时间与农业时间",
           content: [
-            "全新世的气候相比更新世更加稳定和温暖。这种稳定性使人类能够驯化动植物、发展农业和建立永久定居点。最早的农业实践出现在约1.2万年前的新月沃地（小麦、大麦、绵羊、山羊），随后在中国（水稻、粟）、中美洲（玉米）和非洲（高粱）独立发展。",
-            "农业革命是人类历史上最深刻的转变之一。定居生活使人口密度大幅增加，社会分工和专业化成为可能。文字、数学、法律和宗教等文化创新相继出现，人类从游牧的狩猎采集者转变为定居的文明建造者。",
+            "冰芯里氘盈余的跃变，以及尘埃、氧同位素和年层厚度的变化，记录了格陵兰气候的一次转折。其他地区的气候响应需要用当地的沉积和年代衡量。",
+            "西亚从采集野生谷物到栽培，再到出现可辨认的驯化性状，前后跨越很长时间。考古时间线把早期转变约记在 1.2 万年前，与全新世边界接近。驯化过程在后来的不同地点以不同速度延续。",
           ],
         },
         {
-          title: "人类世的开始",
+          title: "人类影响与地质年代",
           content: [
-            "全新世后期，人类对地球的影响已经达到了地质尺度。森林砍伐、农业扩张、城市化和工业化改变了地球表面的大部分区域。大气中二氧化碳和甲烷浓度的急剧上升（主要由化石燃料燃烧和农业活动导致）引发了全球变暖。",
-            "许多科学家认为，人类活动的影响已经足以在地质记录中留下永久性的痕迹，因此提议将当前时代定义为“人类世”（Anthropocene）。人类世的开始时间存在争议——有人认为始于农业革命（约8000年前），有人认为始于工业革命（约200年前），还有人认为始于核武器试验（1945年后）。",
+            "土地利用、工业生产与农业扩大在花粉、沉积和大气记录中留下了变化。研究者用“人类世”讨论这些变化的尺度以及人类活动在地球系统中的作用。",
+            "国际地层委员会和国际地质科学联合会在 2024 年确认，增设正式人类世的提案未获通过。现行国际地质年代表继续使用全新世，“人类世”仍可用作描述人类环境影响的概念。",
           ],
         },
       ],
       citations: [
         {
-          id: "crutzen-2000",
-          authors: "Crutzen, P.J. & Stoermer, E.F.",
-          year: 2000,
-          title: "The 'Anthropocene'",
-          journal: "Global Change Newsletter",
+          id: "walker-2009",
+          authors: "Walker, M. et al.",
+          year: 2009,
+          title:
+            "Formal definition and dating of the GSSP for the base of the Holocene using the Greenland NGRIP ice core",
+          journal: "Journal of Quaternary Science",
+          doi: "10.1002/jqs.1227",
         },
         {
-          id: "diamond-1997",
-          authors: "Diamond, J.",
-          year: 1997,
-          title: "Guns, Germs, and Steel: The Fates of Human Societies",
-          journal: "W.W. Norton & Company",
+          id: "arranz-otaegui-2016",
+          authors: "Arranz-Otaegui, A. et al.",
+          year: 2016,
+          title:
+            "Regional diversity on the timing for the initial appearance of cereal cultivation and domestication in southwest Asia",
+          journal: "Proceedings of the National Academy of Sciences",
+          doi: "10.1073/pnas.1612797113",
         },
         {
-          id: "richerson-2001",
-          authors: "Richerson, P.J. et al.",
-          year: 2001,
-          title: "Was the agricultural crisis a catastrophe or a blessing?",
-          journal: "Evolutionary Anthropology",
-          doi: "10.1002/evan.10018",
+          id: "iugs-ics-2024",
+          authors:
+            "International Union of Geological Sciences and International Commission on Stratigraphy",
+          year: 2024,
+          title:
+            "Joint statement by the IUGS and ICS on the vote by the ICS Subcommission on Quaternary Stratigraphy",
+          journal: "Subcommission on Quaternary Stratigraphy",
         },
       ],
     },
@@ -700,7 +693,7 @@ export const ERA_4_7_EVENTS: TimelineEvent[] = [
       before: "人族成员已能直立行走，脑容量略有增大，但尚未使用工具。",
       after: "石器技术不断进步，从奥尔德万文化到阿舍利文化，最终演化出了复合工具和符号系统。",
     },
-    connections: ["人类与黑猩猩分化", "智人出现"],
+    connections: ["人类与黑猩猩分化", "杰贝尔伊罗的早期智人"],
     openQuestions: [
       "最早的石器是哪个人族物种制造的——南方古猿还是早期人属？",
       "石器制造是否需要语言来传授技艺？",
@@ -749,7 +742,7 @@ export const ERA_4_7_EVENTS: TimelineEvent[] = [
       before: "早期人属以生食为主，食物加工方式有限，社会互动主要发生在白天。",
       after: "烹饪使食物更易消化、更安全，篝火旁的社交时间促进了语言和文化的发展。",
     },
-    connections: ["石器出现", "智人出现"],
+    connections: ["石器出现", "杰贝尔伊罗的早期智人"],
     openQuestions: [
       "人类是先学会利用自然火还是先学会生火？",
       "烹饪对人类大脑的增大到底有多大贡献？",
@@ -786,100 +779,96 @@ export const ERA_4_7_EVENTS: TimelineEvent[] = [
   },
   {
     id: "first-art",
-    era: "10 万年前",
-    event: "艺术的诞生",
-    detail: "最早的象征性行为出现——赭石颜料的使用、贝壳珠饰和洞穴壁画。",
+    era: "至少 14.2 万年前",
+    event: "早期贝壳珠饰",
+    detail: "摩洛哥比兹穆恩洞穴的穿孔海螺壳保存着磨损与色素痕迹，部分记录至少有 14.2 万年历史。",
     accent: "#a88adf",
     category: "animals",
-    significance: "艺术的出现标志着人类认知能力的根本性飞跃——抽象思维、象征表达和审美意识的诞生。",
+    significance:
+      "装饰物留下了可检验的社会行为痕迹。即使绳线等材料腐烂，珠孔仍可能保留反复穿系的磨损。",
     keyFigures: [],
     context: {
-      before: "智人已具备基本的语言和工具能力，但缺乏象征性的表达方式。",
-      after: "艺术传统不断丰富，从洞壁画到雕塑，最终演化为文字和书写系统。",
+      before: "中石器时代的遗址保留了人群加工石料和利用赭石的线索。",
+      after: "南非布隆博斯等其他遗址保存了穿孔贝壳与刻划赭石，为比较不同地区的行为提供了材料。",
     },
-    connections: ["智人出现", "走出非洲"],
+    connections: ["杰贝尔伊罗的早期智人", "走出非洲"],
     openQuestions: [
-      "尼安德特人是否也具备艺术创作能力？布隆博斯洞穴的赭石刻画是否由智人创作？",
-      "艺术的出现是否与语言能力的突变有关？",
+      "怎样区分穿系造成的磨痕与埋藏过程中产生的磨损？",
+      "不同遗址出现相似的珠饰时，怎样判断人群之间是否存在交流？",
     ],
     deepReading: {
       introduction:
-        "艺术的诞生是人类认知演化中最引人注目的里程碑之一。最早的象征性行为证据来自约10万年前的南非布隆博斯洞穴——刻有几何纹样的赭石块和穿孔贝壳珠饰，暗示智人已具备抽象思维和符号表达能力。",
+        "比兹穆恩洞穴位于摩洛哥西部。那里发现的海螺壳尺寸相近，许多壳体在孔口有磨光或划痕，部分还带有红色颜料。研究者结合这些特征和出土位置，提出海螺壳可能被人带入洞穴并用来制作饰物。",
       sections: [
         {
-          title: "象征性思维的起源",
+          title: "贝壳本身留下了什么",
           content: [
-            "象征性思维是指使用一个事物（符号）来代表另一个事物（意义）的能力。赭石颜料的使用、身体装饰品和刻划纹样都是象征性行为的表现。这些行为需要创作者和观看者共享一套符号系统——本质上是早期的「语言」。",
-            "南非布隆博斯洞穴发现的赭石块（约10万年前）上刻有交叉网格纹样，是已知最古老的抽象艺术。肯尼亚的皮克波拉遗址（约10万年前）发现了经过加工的鸵鸟蛋壳珠饰。这些发现将象征性行为的起源推到了远早于智人走出非洲的时间。",
+            "绳线如果经过贝壳孔口，反复摩擦会在接触位置积累磨光。研究者比较了不同部位受磨损的比例，也检查了壳上的色素和孔周边缘。这几类痕迹一起约束解释。",
+            "穿孔贝壳可以被当作装饰。以佩戴者的身份、关系或传统来解释它们，还需要其他遗址、成组器物与出土位置提供旁证。",
           ],
         },
         {
-          title: "洞穴艺术与文化爆发",
+          title: "怎样给珠饰定年代",
           content: [
-            "约4万年前，欧洲出现了壮观的洞穴艺术传统。法国肖维岩洞（约3.6万年前）保存了数百幅精美的动物壁画，包括马、犀牛、狮子和猛犸象。西班牙阿尔塔米拉洞穴（约3.5万年前）以其色彩丰富的野牛壁画闻名于世。",
-            "洞穴艺术不仅仅是装饰——它可能承载着宗教仪式、狩猎魔法、图腾崇拜或知识传承的功能。一些洞穴壁画中的动物形象极为准确，展现了创作者对动物行为的深刻观察。这些艺术传统证明，3万多年前的人类已经具备了与现代人相同的认知能力。",
+            "研究团队用铀系测定相关洞穴碳酸盐的年代。约 14.2 万年前形成的一处沉积，位于许多珠饰的上方；地层关系让研究者据此估计下方珠饰的最低年龄。",
+            "这给某批器物提供了时间下限。布隆博斯洞穴的刻划赭石则记录了另一地点、另一类可保存的行为证据。",
           ],
         },
       ],
       citations: [
+        humanOriginsSources.bizmouneShells,
         {
           id: "henshilwood-2002",
-          authors: "Henshilwood, C.S. et al.",
+          authors: "Henshilwood, C. S. et al.",
           year: 2002,
           title:
             "Emergence of modern human behavior: Middle Stone Age engravings from South Africa",
           journal: "Science",
           doi: "10.1126/science.1067575",
         },
-        {
-          id: "chwitzgabe-2009",
-          authors: "Chauvet, J.M. et al.",
-          year: 1996,
-          title: "Dawn of Art: The Chauvet Cave",
-          journal: "Harry N. Abrams",
-        },
       ],
     },
   },
   {
     id: "out-of-africa",
-    era: "7 万年前",
+    era: "约 7–5 万年前",
     event: "走出非洲",
-    detail: "智人开始大规模离开非洲，沿陆路和海路扩散到亚洲、欧洲和大洋洲。",
+    detail: "后期大规模扩散多以距今约 7 至 5 万年为线索；西亚化石还记录了早得多的到访。",
     accent: "#a88adf",
     category: "animals",
-    significance: "走出非洲是人类成为全球性物种的关键事件，智人在扩散过程中与其他古人类多次杂交。",
+    significance: "出土化石标记具体地点的到访，古基因组则能估计跨人群的遗传交流和后来保留的祖源。",
     keyFigures: [],
     context: {
-      before: "智人在非洲经历了认知革命，获得了语言、符号思维和复杂工具技术。",
-      after:
-        "智人扩散到除南极洲外的所有大陆，在约1.5万年前到达美洲，最终成为地球上分布最广的大型哺乳动物。",
+      before: "米斯利亚上颌骨记录了智人约 19.4 万至 17.7 万年前已经到达东地中海沿岸。",
+      after: "古基因组保存了后来的多次相遇。部分曾经存在的人群在今天样本中的直接遗传延续难以识别。",
     },
-    connections: ["智人出现", "农业革命"],
+    connections: ["杰贝尔伊罗的早期智人", "农业革命"],
     openQuestions: [
-      "智人走出非洲是一次大规模迁徙还是多次小规模扩散？",
-      "智人是否通过海岸线快速扩散（沿海路线假说）还是主要通过内陆通道？",
+      "早期扩散人群与后来扩散的人群之间有多少延续？",
+      "不同地区的化石、沉积年代与基因组证据能怎样共同检验迁徙路径？",
     ],
     deepReading: {
       introduction:
-        "智人走出非洲是人类演化史上最重大的迁徙事件。约7-5万年前，智人开始离开非洲大陆，沿着多条路线扩散到欧亚大陆和大洋洲，最终到达美洲。在这一过程中，智人与其他古人类（尼安德特人、丹尼索瓦人）多次杂交。",
+        "考古地点能提供人群在何时出现在何地的证据。基因组允许研究者追踪留下后代的人群。走出非洲的记录包括更早的区域到访，也包括为今天许多非洲以外人群留下大量祖源的后期扩散。",
       sections: [
         {
           title: "扩散的路线与时间",
           content: [
-            "基因组学研究表明，走出非洲的智人可能在约7万年前通过非洲之角（今索马里和埃塞俄比亚）跨越红海到达阿拉伯半岛。随后，一部分人沿海岸线向东扩散，约6.5万年前到达澳大利亚（需要跨越海洋）；另一部分人向北进入中东和欧洲，约4.5万年前到达欧洲。",
-            "到达美洲的时间较晚——约1.5-2万年前，智人通过白令陆桥（当时海平面较低，白令海峡是陆地）从亚洲进入北美。在约1万年前，智人已到达南美洲南端。从走出非洲到覆盖全球，智人用了不到5万年。",
+            "研究人员将米斯利亚遗址的部分上颌骨及其牙齿归入智人。约 19.4 万至 17.7 万年的年龄范围将西亚的这处记录推到后期扩散之前。",
+            "现在常用的后期扩散时间窗来自多种证据的比较。重建一条具体路径还需要沿线的材料和可靠测年，海平面变化也会影响早期沿海遗址的保存和发现。",
           ],
         },
         {
-          title: "与古人类的杂交",
+          title: "与古人类的基因交流",
           content: [
-            "基因组学研究揭示了智人与其他古人类之间多次杂交的证据。现代非洲以外人群的基因组中约含1-4%的尼安德特人DNA，美拉尼西亚人和澳大利亚原住民的基因组中还含有约3-6%的丹尼索瓦人DNA。这些杂交事件发生在智人与这些古人类相遇的不同地点和时间。",
-            "古人类的基因对现代人的生理特征产生了影响。例如，尼安德特人的基因影响了现代人的免疫系统、皮肤和毛发特征；丹尼索瓦人的基因则赋予了藏族人群适应高海拔环境的能力（EPAS1基因）。从这个意义上说，人类的演化历史是一个交织着分化和融合的复杂网络。",
+            "尼安德特人来源的染色体片段会随重组而变短。研究者将不同年代的基因组放在一起，利用片段的分布与长度估计共享基因流的时间。",
+            "丹尼索瓦洞穴样本还帮助识别了另一支古人类的祖源。两个古人类支系留下的遗传信号，与化石提供的地理信息可以互相校验。",
           ],
         },
       ],
       citations: [
+        humanOriginsSources.misliyaJaw,
+        humanOriginsSources.neanderthalGeneFlow,
         {
           id: "mellars-2006",
           authors: "Mellars, P.",
@@ -903,13 +892,13 @@ export const ERA_4_7_EVENTS: TimelineEvent[] = [
     id: "agricultural-revolution",
     era: "1.2 万年前",
     event: "农业革命",
-    detail: "人类从狩猎采集转向农业定居，驯化了动植物，永久定居成为可能。",
+    detail: "西亚等地的食物生产逐步发展，栽培、驯化和定居在不同地点各有进程。",
     accent: "#4a9e6f",
     category: "animals",
     significance: "农业革命是人类历史上最深刻的转变，使人口爆炸、社会分工和文明诞生成为可能。",
     keyFigures: [],
     context: {
-      before: "人类以狩猎采集为生，人口密度低，群体规模小，生活方式灵活但不稳定。",
+      before: "一些人群已能长期留在同一聚落，并有系统地收集野生资源。",
       after: "农业定居导致人口爆炸、城市兴起、社会阶层分化，最终催生了文字、法律和国家。",
     },
     connections: ["走出非洲", "文明起源"],

@@ -30,7 +30,7 @@ import {
 import { getAllEras } from "../subjects/life-science/lib/eras.ts";
 import { getAllExtinctions } from "../subjects/life-science/lib/extinctions.ts";
 import { getAllScientists } from "../subjects/life-science/lib/scientists.ts";
-import { getAllSpecies } from "../subjects/life-science/lib/species/index.ts";
+import { getSpeciesCatalog } from "../lib/species-catalog.ts";
 import { HISTORY_HOME_COUNTS } from "../content/human-history/data/home-summary.js";
 import { getAllArticles as getHistoryArticles } from "../lib/knowledge-base.ts";
 import { ALL_EDGES, ALL_NODES } from "../subjects/knowledge-graph/data/graph-data.ts";
@@ -53,7 +53,7 @@ const COLLECTIONS: Record<string, Collection[]> = {
   ],
   "life-science": [
     { label: "地质时代", unit: "个", count: getAllEras().length },
-    { label: "关键物种", unit: "个", count: getAllSpecies().length },
+    { label: "图鉴记录", unit: "条", count: getSpeciesCatalog().length },
     { label: "大灭绝", unit: "次", count: getAllExtinctions().length },
     { label: "科学家", unit: "位", count: getAllScientists().length },
   ],

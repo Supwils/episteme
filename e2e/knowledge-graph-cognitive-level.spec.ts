@@ -32,7 +32,7 @@ test("draws before descriptions and updates an active description search", async
   try {
     await page.goto("/knowledge-graph");
     const graph = page.getByRole("application", { name: "知识图谱可视化区域" });
-    await expect(graph.getByRole("img", { name: /知识图谱，包含/ })).toBeVisible();
+    await expect(graph.getByRole("img", { name: /知识图谱，当前筛选包含/ })).toBeVisible();
     await expect(graph.getByText("正在计算力导向布局…")).toHaveCount(0);
     if (isMobile) await page.getByRole("button", { name: "筛选", exact: true }).click();
     const search = page.getByRole("combobox", { name: "搜索知识图谱节点" });
@@ -52,7 +52,7 @@ test("draws before descriptions and updates an active description search", async
 test("opens and filters the graph by cognitive level", async ({ page }) => {
   await page.goto("/knowledge-graph?level=5&source=continuum");
 
-  const canvas = page.getByRole("img", { name: /知识图谱，包含/ });
+  const canvas = page.getByRole("img", { name: /知识图谱，当前筛选包含/ });
   await expect(canvas).toHaveAttribute("aria-label", /包含 \d+ 个节点/);
   const levelFiveCount = await readNodeCount(canvas);
 

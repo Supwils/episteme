@@ -610,7 +610,7 @@ export const READING_PATHS: ReadingPath[] = [
     title: "四十亿年生命史",
     subtitle: "从第一个细胞到智人",
     description:
-      "如果把地球的生命史压成一天，人类只在最后几秒登场。这条路线挑出十四个关键节点，串起这部四十亿年的演化史诗——从最初的细胞与大氧化事件，到寒武纪的生命大爆发、植物登陆、恐龙的兴亡，直到哺乳动物与我们自己的出现。",
+      "从地球形成读到早期智人化石。把古老岩层和现生生命的共祖估计放在一起，沿地层追查大气积氧、早期多细胞生物、动物辐射和陆地生态的变化。",
     domain: "life-science",
     domainLabel: "生命科学",
     accent: "#4a9e6f",
@@ -618,37 +618,37 @@ export const READING_PATHS: ReadingPath[] = [
       {
         title: "地球的形成",
         href: "/life-science/timeline/earth-formation",
-        blurb: "约 46 亿年前，行星诞生",
-      },
-      {
-        title: "最早的生命",
-        href: "/life-science/timeline/earliest-life",
-        blurb: "原始海洋中出现第一批生命",
+        blurb: "用陨石年龄和岩石线索约束行星形成",
       },
       {
         title: "最后共同祖先 LUCA",
         href: "/life-science/timeline/luca",
-        blurb: "今天所有生物的共同源头",
+        blurb: "共祖年代来自分子钟推断，基因组规模随重建方法改变",
+      },
+      {
+        title: "最早的生命",
+        href: "/life-science/timeline/earliest-life",
+        blurb: "对照古老微生物层理、有机质和岩层变形",
       },
       {
         title: "大氧化事件",
         href: "/life-science/timeline/great-oxidation",
-        blurb: "蓝藻把氧气灌满大气，重塑地球",
+        blurb: "同位素记录了大气开始积氧，产氧何时演化仍待追查",
       },
       {
         title: "真核细胞的出现",
         href: "/life-science/timeline/eukaryotes",
-        blurb: "内共生：复杂细胞的起点",
+        blurb: "比较外壁化石、基因复制和细胞器的亲缘关系",
       },
       {
-        title: "多细胞生命",
+        title: "早期多细胞真核生物",
         href: "/life-science/timeline/first-multicellular",
-        blurb: "细胞开始协作，走向复杂",
+        blurb: "从青山藻的隔壁辨认成列细胞",
       },
       {
         title: "寒武纪大爆发",
         href: "/life-science/timeline/cambrian-explosion",
-        blurb: "几乎所有动物门类在此涌现",
+        blurb: "小壳、掘穴和软组织分批进入化石记录",
       },
       {
         title: "植物登陆",
@@ -673,7 +673,7 @@ export const READING_PATHS: ReadingPath[] = [
       {
         title: "白垩纪大灭绝",
         href: "/life-science/timeline/kpg-extinction",
-        blurb: "小行星终结恐龙时代",
+        blurb: "地层记录小行星撞击与非鸟恐龙的消失",
       },
       {
         title: "灵长类的出现",
@@ -681,18 +681,18 @@ export const READING_PATHS: ReadingPath[] = [
         blurb: "大灭绝后哺乳动物的辐射演化",
       },
       {
-        title: "智人登场",
+        title: "杰贝尔伊罗的早期智人",
         href: "/life-science/timeline/homo-sapiens",
-        blurb: "约 30 万年前，我们这一物种出现",
+        blurb: "结合同层燧石测年和颅骨形态，辨认约 31.5 万年前的智人遗存",
       },
     ],
   },
   {
     slug: "great-extinctions",
     title: "五次生物大灭绝",
-    subtitle: "地球生命的五次浩劫与重生",
+    subtitle: "比较海洋损失、灭绝成因与群落恢复",
     description:
-      "演化不只是缓慢的积累，也包括瞬间的毁灭。地质史上有五次「大灭绝」，每一次都抹去了地球上大部分物种——却也每一次都为幸存者腾出舞台，催生新的生命格局。这条路线按时间顺序走过这五次浩劫，看灭绝如何反过来塑造了今天的生命世界。",
+      "在五组岩层里追查物种与属的损失。比较冰期、海洋缺氧、火山活动与小行星撞击留下的证据，再看幸存群落何时恢复。",
     domain: "life-science",
     domainLabel: "生命科学",
     accent: "#c0603a",
@@ -710,7 +710,7 @@ export const READING_PATHS: ReadingPath[] = [
       {
         title: "二叠纪-三叠纪大灭绝",
         href: "/life-science/extinctions/permian",
-        blurb: "「大死亡」：约 96% 海洋物种消失",
+        blurb: "同组估计与背景校正给出不同的损失比例",
       },
       {
         title: "三叠纪-侏罗纪大灭绝",
@@ -721,6 +721,85 @@ export const READING_PATHS: ReadingPath[] = [
         title: "白垩纪-古近纪大灭绝",
         href: "/life-science/extinctions/cretaceous",
         blurb: "小行星撞击，恐龙时代终结",
+      },
+    ],
+  },
+  {
+    slug: "early-life-fossil-evidence",
+    title: "早期生命怎样留下化石",
+    subtitle: "从叠层石到澄江海口鱼",
+    description:
+      "从西澳岩层的层理读到云南岩片上的眼部痕迹。每一章新增一种能用的证据，并说明为什么某种形态、化学成分或岩层年代只能回答特定的问题。",
+    domain: "life-science",
+    domainLabel: "生命科学",
+    accent: "#4a9e6f",
+    steps: [
+      {
+        title: "叠层石",
+        href: "/life-science/species/stromatolite",
+        blurb: "层理与独立的有机证据怎样互相印证",
+      },
+      {
+        title: "格里帕尼螺旋",
+        href: "/life-science/species/grypania",
+        blurb: "巨大螺旋轮廓留下了什么，细胞边界还能否辨认",
+      },
+      {
+        title: "蓝细菌",
+        href: "/life-science/species/cyanobacteria",
+        blurb: "在微化石里辨认类囊体，回看更古老的大气信号",
+      },
+      {
+        title: "拟红毛菜",
+        href: "/life-science/species/bangiomorpha",
+        blurb: "单列和多列细胞支持怎样的生长解释",
+      },
+      {
+        title: "狄更逊虫",
+        href: "/life-science/species/dickinsonia",
+        blurb: "把印痕里的甾体与周围岩石的分子分开检测",
+      },
+      {
+        title: "斯普里格蠕虫",
+        href: "/life-science/species/spriggina",
+        blurb: "把软体的弯折与岩层造成的变形分开",
+      },
+      {
+        title: "海口鱼",
+        href: "/life-science/species/haikouichthys",
+        blurb: "用显微形态和化学成分交叉辨认眼部",
+      },
+    ],
+  },
+  {
+    slug: "feathers-and-flight",
+    title: "羽毛怎样参与飞行",
+    subtitle: "四类化石里的羽毛、翼膜和骨骼",
+    description:
+      "晚侏罗世与早白垩世的化石保存了不同的羽毛安排。沿四组标本追查飞羽、色素、带羽后肢和翼膜，理解哪些证据能帮助判断飞行、展示或保温。",
+    domain: "life-science",
+    domainLabel: "生命科学",
+    accent: "#4a9e6f",
+    steps: [
+      {
+        title: "始祖鸟",
+        href: "/life-science/species/archaeopteryx",
+        blurb: "结合上臂羽区与翼骨截面研究拍翼",
+      },
+      {
+        title: "中华龙鸟",
+        href: "/life-science/species/sinosauropteryx",
+        blurb: "羽状覆盖和色素形态能约束哪些可能的功能",
+      },
+      {
+        title: "小盗龙",
+        href: "/life-science/species/microraptor",
+        blurb: "用风洞对照四翼复原中的后肢姿势",
+      },
+      {
+        title: "孔子鸟",
+        href: "/life-science/species/confuciusornis",
+        blurb: "用前肢荧光图追查翼膜边界",
       },
     ],
   },

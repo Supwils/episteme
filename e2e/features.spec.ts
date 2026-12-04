@@ -37,7 +37,10 @@ test("political-science interactive: compass slider updates quadrant", async ({ 
   await econ.focus();
   // drive to the economic-right extreme
   for (let i = 0; i < 10; i++) await page.keyboard.press("ArrowRight");
-  await expect(page.getByText(/右翼/)).toBeVisible();
+  await expect(econ).toHaveValue("10");
+  await expect(page.getByText("经济偏右 · 社会居中", { exact: true })).toBeVisible();
+  await page.getByRole("slider", { name: /社会轴/ }).press("ArrowRight");
+  await expect(page.getByText("右翼威权", { exact: true })).toBeVisible();
 });
 
 test("related resolver: cross-section link to a frontier article renders", async ({ page }) => {

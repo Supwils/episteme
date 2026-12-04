@@ -95,3 +95,10 @@ export function loadImageManifest(): ImageManifest {
   }
   return {};
 }
+
+export function loadRegisteredImage(id: string): ImageManifestEntry | undefined {
+  const entry = loadImageManifest()[id];
+  return Array.isArray(entry?.variants) && entry.variants.length && typeof entry.title === "string"
+    ? entry
+    : undefined;
+}

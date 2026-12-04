@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
+import { ARTICLE_INTERACTIVES, articleInteractiveAnchor } from "@/lib/article-interactives";
 import { createFrontier } from "@/lib/frontier";
 import { getDomainConfig, getSectionConfig, PRACTICE_SECTION } from "@/lib/new-domains";
 import { getDomainIdentity } from "@/lib/domain-identity";
@@ -87,6 +88,7 @@ export function DomainArticle({
   const knowledge = createKnowledgeSection(domain, section);
   const article = knowledge.getBySlug(slug);
   if (!article) notFound();
+  const interactive = ARTICLE_INTERACTIVES.find((entry) => entry.id === article.interactive);
 
   const all = knowledge.getAll();
   const currentIndex = all.findIndex((a) => a.slug === article.slug);
@@ -208,6 +210,15 @@ export function DomainArticle({
             audioUrl={narration.audioUrl}
             accent={accent}
           />
+        )}
+        {interactive && (
+          <a
+            href={`#${articleInteractiveAnchor(interactive.id)}`}
+            className="text-fg-secondary hover:text-fg-primary mb-4 inline-flex min-h-9 items-center gap-2 text-sm underline underline-offset-4"
+          >
+            跳到{interactive.title}
+            <span aria-hidden="true">↓</span>
+          </a>
         )}
         <MarkdownRenderer
           content={article.content}

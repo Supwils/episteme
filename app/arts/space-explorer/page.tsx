@@ -14,7 +14,7 @@ export default function SpaceExplorerPage() {
         <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">图示</p>
         <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">建筑空间探索器</h1>
         <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
-          同一座三开间厅堂，平面划出开间，剖面显示屋面轮廓与开口位置，轴测把底部轮廓与竖向线条画在一起。三种图不是三种建筑，是三种提问。
+          在同一座三开间厅堂里，先从平面选一处剖切位置，再切到剖面看墙和屋顶。轴测图把剖切面放回整座建筑，让你对照入口和三个开间的位置。
         </p>
       </header>
       <SpaceExplorer />

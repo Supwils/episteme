@@ -18,6 +18,7 @@ const EXPLORE_LINKS = [
   { href: "/knowledge-summit", label: "格致山" },
   { href: "/daily", label: "每日知识" },
   { href: "/read", label: "阅读路线" },
+  { href: "/labs", label: "互动实验" },
   { href: "/random", label: "随机一篇" },
   { href: "/curiosities", label: "奇趣知识" },
   { href: CUISINE_ROOT, label: CUISINE_TITLE },

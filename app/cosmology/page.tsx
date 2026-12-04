@@ -39,8 +39,14 @@ export default function CosmologyPage() {
     {
       href: "/cosmology/stellar-evolution",
       label: "恒星演化",
-      description: "赫罗图与恒星从诞生到死亡的一生",
+      description: "用赫罗图对照恒星的温度、光度和等效半径",
       tag: "交互图",
+    },
+    {
+      href: "/cosmology/distance-ladder",
+      label: "宇宙距离阶梯",
+      description: "比较同一红移对应的三种距离",
+      tag: "实验",
     },
     {
       href: "/cosmology/knowledge-base",

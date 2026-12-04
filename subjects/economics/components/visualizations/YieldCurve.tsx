@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useId, useState } from "react";
 
 type CurveShape = "normal" | "inverted" | "flat";
 
@@ -12,13 +12,16 @@ interface YieldPoint {
   flat: number;
 }
 
+const TWO_YEAR: YieldPoint = { label: "2Y", months: 24, normal: 4.0, inverted: 4.8, flat: 4.0 };
+const TEN_YEAR: YieldPoint = { label: "10Y", months: 120, normal: 4.4, inverted: 3.8, flat: 4.0 };
+
 const YIELD_DATA: YieldPoint[] = [
   { label: "3M", months: 3, normal: 3.5, inverted: 5.3, flat: 4.0 },
   { label: "6M", months: 6, normal: 3.6, inverted: 5.1, flat: 4.0 },
   { label: "1Y", months: 12, normal: 3.8, inverted: 4.9, flat: 4.0 },
-  { label: "2Y", months: 24, normal: 4.0, inverted: 4.8, flat: 4.0 },
+  TWO_YEAR,
   { label: "5Y", months: 60, normal: 4.2, inverted: 4.2, flat: 4.0 },
-  { label: "10Y", months: 120, normal: 4.4, inverted: 3.8, flat: 4.0 },
+  TEN_YEAR,
   { label: "30Y", months: 360, normal: 4.6, inverted: 3.9, flat: 4.0 },
 ];
 
@@ -30,23 +33,21 @@ const SHAPE_CONFIG: Record<
     color: "#6bae8a",
     label: "正常曲线",
     description:
-      "长期利率高于短期利率，反映投资者对持有更长期限债券要求更高的风险溢价。这是最常见、最健康的收益率曲线形态，表明经济处于扩张期，市场预期温和通胀。",
-    historical: "典型经济扩张期常态。2004-2005年美国经济稳步增长期间，收益率曲线呈现正常向上倾斜。",
+      "较长期限的收益率高于较短期限。投资者对未来短期利率的预期，以及持有长期债券所要求的期限溢价，都能影响这段斜率。",
+    historical: "2004 年 7 月 1 日，美国国债 10 年期收益率比 2 年期高 1.93 个百分点。",
   },
   inverted: {
     color: "#d85a5a",
     label: "倒挂曲线",
     description:
-      "短期利率高于长期利率，这是经济衰退的强烈预警信号。倒挂意味着市场预期央行将在未来降息（因经济放缓），投资者争相锁定长期收益，推高长期债券价格、压低其收益率。",
-    historical:
-      "2006年7月，美国2年期与10年期收益率曲线倒挂，随后2007-2008年全球金融危机爆发。历史上每次衰退前都出现过倒挂。",
+      "较短期限的收益率高于较长期限。市场对降息的预期和期限溢价的变化都可能造成倒挂。倒挂常用于估计衰退风险，判断还会随所选期限和模型而变。",
+    historical: "2006 年 7 月 10 日，美国国债 10 年期收益率比 2 年期低 0.04 个百分点。",
   },
   flat: {
     color: "#e8a840",
     label: "平坦曲线",
-    description:
-      "各期限利率基本相同，反映市场对经济前景不确定。通常是曲线从正常转向倒挂（或反之）的过渡阶段，也可能出现在央行大量购买长期债券（量化宽松）时期。",
-    historical: "2015-2016年，美联储加息但全球央行大规模QE压低长端利率，曲线趋于平坦。",
+    description: "不同期限的收益率比较接近。比较某一段是否平坦时，需要先说明选的是哪些期限。",
+    historical: "2019 年 8 月 26 日，美国国债 10 年期与 2 年期收益率之差为 0.00 个百分点。",
   },
 };
 
@@ -90,8 +91,7 @@ function buildPathD(shape: CurveShape): string {
   return path;
 }
 
-function buildAreaD(shape: CurveShape): string {
-  const pathD = buildPathD(shape);
+function buildAreaD(pathD: string): string {
   const lastPoint = YIELD_DATA[YIELD_DATA.length - 1]!;
   const firstPoint = YIELD_DATA[0]!;
   const lastX = toX(lastPoint.months);
@@ -110,10 +110,15 @@ function yTicks(): number[] {
 
 export function YieldCurve() {
   const [shape, setShape] = useState<CurveShape>("normal");
+  const baseId = useId();
+  const areaId = `${baseId}-area`;
+  const glowId = `${baseId}-glow`;
+  const spreadId = `${baseId}-spread`;
   const config = SHAPE_CONFIG[shape];
-  const pathD = useMemo(() => buildPathD(shape), [shape]);
-  const areaD = useMemo(() => buildAreaD(shape), [shape]);
-  const ticks = useMemo(() => yTicks(), []);
+  const pathD = buildPathD(shape);
+  const areaD = buildAreaD(pathD);
+  const spread = TEN_YEAR[shape] - TWO_YEAR[shape];
+  const spreadSign = spread < 0 ? "−" : spread > 0 ? "+" : "";
 
   return (
     <div className="chart-container">
@@ -125,7 +130,9 @@ export function YieldCurve() {
         {(["normal", "inverted", "flat"] as const).map((s) => (
           <button
             key={s}
+            type="button"
             onClick={() => setShape(s)}
+            aria-pressed={shape === s}
             className={`sim-button ${shape === s ? "!border-accent-gold/60 !bg-accent-gold/20" : ""}`}
           >
             {SHAPE_CONFIG[s].label}
@@ -140,13 +147,14 @@ export function YieldCurve() {
         style={{ maxWidth: 600 }}
         role="img"
         aria-label={`收益率曲线图：当前为${config.label}`}
+        aria-describedby={spreadId}
       >
         <defs>
-          <linearGradient id="yc-area-grad" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={areaId} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor={config.color} stopOpacity="0.18" />
             <stop offset="100%" stopColor={config.color} stopOpacity="0.01" />
           </linearGradient>
-          <filter id="yc-glow">
+          <filter id={glowId}>
             <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
@@ -155,7 +163,7 @@ export function YieldCurve() {
           </filter>
         </defs>
 
-        {ticks.map((v) => {
+        {yTicks().map((v) => {
           const y = toY(v);
           return (
             <g key={v}>
@@ -248,7 +256,7 @@ export function YieldCurve() {
           YIELD %
         </text>
 
-        <path d={areaD} fill="url(#yc-area-grad)" />
+        <path d={areaD} fill={`url(#${areaId})`} />
         <path
           d={pathD}
           fill="none"
@@ -256,10 +264,8 @@ export function YieldCurve() {
           strokeWidth={2.5}
           strokeLinecap="round"
           strokeLinejoin="round"
-          filter="url(#yc-glow)"
-        >
-          <animate attributeName="d" dur="0.5s" fill="freeze" begin="0s" />
-        </path>
+          filter={`url(#${glowId})`}
+        />
 
         {YIELD_DATA.map((d) => {
           const x = toX(d.months);
@@ -309,26 +315,44 @@ export function YieldCurve() {
             <span className="text-accent-gold font-mono text-[10px] tracking-wider uppercase">
               历史案例：
             </span>
-            {config.historical}
+            {config.historical}{" "}
+            <a
+              className="text-accent-gold underline"
+              href="https://fred.stlouisfed.org/series/T10Y2Y"
+            >
+              FRED 利差序列
+            </a>
           </p>
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-        {YIELD_DATA.slice(0, 3).map((d) => (
-          <div
-            key={`spread-${d.label}`}
-            className="bg-bg-elevated border-border-faint rounded border p-2"
-          >
-            <div className="text-fg-muted font-mono text-[9px] tracking-wider uppercase">
-              {d.label}
-            </div>
-            <div className="font-display text-lg font-semibold" style={{ color: config.color }}>
-              {d[shape].toFixed(1)}%
-            </div>
-          </div>
-        ))}
-      </div>
+      <p id={spreadId} role="status" className="text-fg-secondary mt-4 text-sm">
+        10 年期减 2 年期：{spreadSign}
+        {Math.abs(spread).toFixed(2)} 个百分点
+      </p>
+      <table className="border-border-faint mt-2 w-full border-collapse text-sm tabular-nums">
+        <caption className="text-fg-muted pb-2 text-left text-xs">各期限收益率示意值</caption>
+        <thead className="text-fg-muted">
+          <tr className="border-border-faint border-b">
+            <th scope="col" className="px-2 py-1 text-left font-normal">
+              期限
+            </th>
+            <th scope="col" className="px-2 py-1 text-right font-normal">
+              收益率
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {YIELD_DATA.map((point) => (
+            <tr key={point.label} className="border-border-faint border-b">
+              <th scope="row" className="text-fg-secondary px-2 py-1 text-left font-normal">
+                {point.months < 12 ? `${point.months} 个月` : `${point.months / 12} 年`}
+              </th>
+              <td className="text-fg-primary px-2 py-1 text-right">{point[shape].toFixed(1)}%</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

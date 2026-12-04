@@ -21,6 +21,7 @@ const MARGIN_MIN_VIEWPORT = 1280;
 const MARGIN_GAP = 24;
 const MARGIN_CARD_WIDTH = 256;
 const PREVIEW_VIEWPORT_GAP = 12;
+const POINTER_TOLERANCE = 12;
 
 type PreviewPlacement = { left: number; top: number } | { left: number; width: number };
 
@@ -47,6 +48,31 @@ function placePreview(anchor: HTMLElement, allowMargin: boolean): PreviewPlaceme
   return { left: left - own.left, width };
 }
 
+function alongPreviewPath(
+  start: MouseEvent,
+  move: MouseEvent,
+  target: DOMRect,
+  horizontal: boolean
+) {
+  const primaryStart = horizontal ? start.clientX : start.clientY;
+  const secondaryStart = horizontal ? start.clientY : start.clientX;
+  const primaryMove = horizontal ? move.clientX : move.clientY;
+  const secondaryMove = horizontal ? move.clientY : move.clientX;
+  const low = horizontal ? target.left : target.top;
+  const high = horizontal ? target.right : target.bottom;
+  const nearEdge = primaryStart < low ? low : high;
+  const distance = nearEdge - primaryStart;
+  if (distance === 0) return false;
+  const progress = (primaryMove - primaryStart) / distance;
+  if (progress < 0 || progress > 1) return false;
+
+  const min = horizontal ? target.top : target.left;
+  const max = horizontal ? target.bottom : target.right;
+  const lower = secondaryStart + progress * (min - secondaryStart);
+  const upper = secondaryStart + progress * (max - secondaryStart);
+  return secondaryMove >= lower - POINTER_TOLERANCE && secondaryMove <= upper + POINTER_TOLERANCE;
+}
+
 export { MarkdownCodeBlock } from "./MarkdownCodeBlock";
 
 export function WikiLinkPreview({ href, label }: { href: string; label: string }) {
@@ -59,7 +85,14 @@ export function WikiLinkPreview({ href, label }: { href: string; label: string }
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rootRef = useRef<HTMLSpanElement>(null);
   const triggerRef = useRef<HTMLAnchorElement>(null);
+  const previewRef = useRef<HTMLSpanElement>(null);
+  const transitCleanup = useRef<(() => void) | null>(null);
   const requestVersion = useRef(0);
+
+  const stopTransit = useCallback(() => {
+    transitCleanup.current?.();
+    transitCleanup.current = null;
+  }, []);
 
   const cancelPending = useCallback(() => {
     requestVersion.current += 1;
@@ -67,15 +100,19 @@ export function WikiLinkPreview({ href, label }: { href: string; label: string }
     timer.current = null;
   }, []);
   const hide = useCallback(() => {
+    stopTransit();
     cancelPending();
     setPending(false);
     setOpen(false);
-  }, [cancelPending]);
+  }, [cancelPending, stopTransit]);
 
   useEffect(() => {
     hide();
-    return cancelPending;
-  }, [href, hide, cancelPending]);
+    return () => {
+      cancelPending();
+      stopTransit();
+    };
+  }, [href, hide, cancelPending, stopTransit]);
 
   // Touch devices have no hover, so the tooltip was unreachable there: a tap
   // used to navigate immediately. On coarse pointers the first tap opens the
@@ -132,6 +169,8 @@ export function WikiLinkPreview({ href, label }: { href: string; label: string }
   );
 
   const show = useCallback(() => {
+    stopTransit();
+    if (open && preview) return;
     cancelPending();
     setPending(true);
     const version = requestVersion.current;
@@ -139,7 +178,7 @@ export function WikiLinkPreview({ href, label }: { href: string; label: string }
       timer.current = null;
       reveal(version);
     }, 200);
-  }, [cancelPending, reveal]);
+  }, [cancelPending, open, preview, reveal, stopTransit]);
 
   const handleClick = useCallback(
     (e: React.MouseEvent) => {
@@ -160,12 +199,72 @@ export function WikiLinkPreview({ href, label }: { href: string; label: string }
   const inMargin = placement !== null && "top" in placement;
   const hasPreview = Boolean(open && preview);
 
+  function leavePreview(event: React.MouseEvent<HTMLSpanElement>) {
+    if (document.activeElement === triggerRef.current && hasPreview) return;
+    const root = rootRef.current;
+    const panel = previewRef.current;
+    if (!root || !panel) {
+      hide();
+      return;
+    }
+    const cameFromPanel = event.target instanceof Node && panel.contains(event.target);
+    const target = (cameFromPanel ? triggerRef.current : panel)?.getBoundingClientRect();
+    const source = (cameFromPanel ? panel : triggerRef.current)?.getBoundingClientRect();
+    const nextLink =
+      event.relatedTarget instanceof Element && event.relatedTarget.closest("a[href]");
+    if (!target || !source || (nextLink && !root.contains(nextLink))) {
+      hide();
+      return;
+    }
+
+    const start = event.nativeEvent;
+    const movingAway = inMargin
+      ? target.left >= source.right
+        ? start.clientX < source.left
+        : start.clientX > source.right
+      : start.clientY < source.top;
+    if (movingAway) {
+      hide();
+      return;
+    }
+
+    const track = (move: MouseEvent) => {
+      if (move.target instanceof Node && root.contains(move.target)) {
+        stopTransit();
+        return;
+      }
+      const otherLink = move.target instanceof Element && move.target.closest("a[href]");
+      // In the text column, track the panel geometrically so links beneath it keep their hit targets.
+      const insideBelow =
+        !inMargin &&
+        move.clientX >= target.left &&
+        move.clientX <= target.right &&
+        move.clientY >= target.top &&
+        move.clientY <= target.bottom;
+      if (otherLink || (!insideBelow && !alongPreviewPath(start, move, target, inMargin))) hide();
+    };
+    // Observe the pointer in the gap without placing a transparent layer over the article.
+    stopTransit();
+    window.addEventListener("mousemove", track, { passive: true });
+    window.addEventListener("scroll", hide, { capture: true, passive: true });
+    window.addEventListener("blur", hide);
+    window.addEventListener("resize", hide);
+    document.documentElement.addEventListener("mouseleave", hide);
+    transitCleanup.current = () => {
+      window.removeEventListener("mousemove", track);
+      window.removeEventListener("scroll", hide, true);
+      window.removeEventListener("blur", hide);
+      window.removeEventListener("resize", hide);
+      document.documentElement.removeEventListener("mouseleave", hide);
+    };
+  }
+
   return (
     <span
       ref={rootRef}
       className="relative inline-block"
       onMouseEnter={isTouch ? undefined : show}
-      onMouseLeave={isTouch ? undefined : hide}
+      onMouseLeave={isTouch ? undefined : leavePreview}
     >
       <Link
         ref={triggerRef}
@@ -182,13 +281,14 @@ export function WikiLinkPreview({ href, label }: { href: string; label: string }
       </Link>
       {open && preview ? (
         <span
+          ref={previewRef}
           id={previewId}
           role={isTouch ? "group" : "tooltip"}
           aria-label={isTouch ? `${label}的阅读预览` : undefined}
           data-placement={inMargin ? "margin" : "below"}
           className={`wiki-preview border-border-subtle bg-bg-elevated/95 absolute z-50 block rounded-lg border p-3 text-left shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl ${
             inMargin ? "w-64" : "top-full mt-1.5"
-          } ${isTouch ? "pointer-events-auto" : "pointer-events-none"}`}
+          } ${inMargin || isTouch ? "pointer-events-auto" : "pointer-events-none"}`}
           style={placement ?? undefined}
         >
           <span className="text-fg-muted mb-1.5 flex items-center gap-1.5 text-[11px]">

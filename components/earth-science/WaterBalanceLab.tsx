@@ -15,8 +15,41 @@ import {
   WATER_BALANCE_UNIT,
   waterBalance,
 } from "@/lib/earth-science/water-balance";
+import { WaterYearLab } from "./WaterYearLab";
 
 export function WaterBalanceLab() {
+  const [mode, setMode] = useState<"period" | "year">("period");
+  const modes = [
+    { id: "period", label: "单期水量账" },
+    { id: "year", label: "全年土壤储水" },
+  ] as const;
+
+  return (
+    <div className="border-border-faint bg-bg-near rounded-2xl border p-4 sm:p-6">
+      <div role="group" aria-label="水量平衡模式" className="mb-4 flex flex-wrap gap-2">
+        {modes.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={mode === id}
+            className="border-border-faint text-fg-secondary aria-pressed:text-fg-primary aria-pressed:border-fg-secondary aria-pressed:bg-bg-elevated min-h-10 rounded-lg border px-3 text-sm"
+            onClick={() => setMode(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div hidden={mode !== "period"}>
+        <PeriodLedger />
+      </div>
+      <div hidden={mode !== "year"}>
+        <WaterYearLab />
+      </div>
+    </div>
+  );
+}
+
+function PeriodLedger() {
   const [precipitation, setPrecipitation] = useState(DEFAULT_PRECIPITATION);
   const [evapotranspiration, setEvapotranspiration] = useState(DEFAULT_EVAPOTRANSPIRATION);
   const [runoff, setRunoff] = useState(DEFAULT_RUNOFF);
@@ -24,7 +57,7 @@ export function WaterBalanceLab() {
   const sentence = accountSentence(account.regime);
 
   return (
-    <div className="border-border-faint bg-bg-near rounded-2xl border p-5 sm:p-6">
+    <div>
       <div className="space-y-4">
         <FluxRange
           id="water-balance-p"

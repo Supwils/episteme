@@ -3,7 +3,13 @@ import type { SearchDocument } from "./types";
 export function indexLifeScience(
   lifeScienceMod: {
     ERAS?: ReadonlyArray<{ id: string; title: string; subtitle: string; description: string }>;
-    SPECIES?: ReadonlyArray<{ id: string; name: string; era: string; description: string }>;
+    SPECIES?: ReadonlyArray<{
+      id: string;
+      name: string;
+      nameEn: string;
+      era: string;
+      description: string;
+    }>;
     SCIENTISTS?: ReadonlyArray<{ id: string; name: string; latin: string; field: string }>;
     EXTINCTIONS?: ReadonlyArray<{
       id: string;
@@ -44,6 +50,7 @@ export function indexLifeScience(
       id: `ls-species-${s.id}`,
       title: s.name,
       subtitle: s.era,
+      aliases: s.nameEn,
       content: s.description,
       section: "life-science",
       url: `/life-science/species/${s.id}`,

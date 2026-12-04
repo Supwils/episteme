@@ -1,7 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { deriveAskPrompts, deriveTakeaway } from "@/lib/article-discovery";
-import { extractH2Headings, parseHeadingLine, slugifyHeading } from "@/lib/markdown-heading";
+import matter from "gray-matter";
+import { deriveArticleDiscovery } from "@/lib/article-discovery";
+import { parseHeadingLine, slugifyHeading } from "@/lib/markdown-heading";
+import { sectionHeadings, splitSections } from "@/lib/markdown-sections";
+
+const deriveAskPrompts = (content: string) => deriveArticleDiscovery(content).askPrompts;
+const deriveTakeaway = (content: string, insight?: string) =>
+  deriveArticleDiscovery(content, insight).takeaway;
+const extractH2Headings = (content: string) => sectionHeadings(splitSections(content));
+
+function readBody(file: string): string {
+  return matter(readFileSync(file, "utf8")).content;
+}
 
 describe("markdown-heading", () => {
   it("slugifies CJK headings the same way article anchors do", () => {
@@ -12,7 +23,7 @@ describe("markdown-heading", () => {
     expect(slugifyHeading("<em>破除误解</em>")).toBe("破除误解");
   });
 
-  it("extracts only ATX h2 lines and honors explicit ids", () => {
+  it("extracts rendered section titles and honors explicit ids", () => {
     const heads = extractH2Headings(`# 标题
 ## 破除误解 {#myth}
 ### 不是 h2
@@ -46,7 +57,7 @@ describe("deriveTakeaway", () => {
   });
 
   it("never picks the scope disclaimer that closes the 破除误解 section", () => {
-    const law = readFileSync("content/law/foundations/why-law-exists.mdx", "utf8");
+    const law = readBody("content/law/foundations/why-law-exists.mdx");
     const takeaway = deriveTakeaway(law);
     expect(takeaway).toBeTruthy();
     expect(takeaway).not.toContain("不构成");
@@ -67,8 +78,33 @@ describe("deriveTakeaway", () => {
 });
 
 describe("deriveAskPrompts", () => {
+  it("uses the real opening sections of the published alienation article", () => {
+    const content = readBody("content/philosophy/concepts/alienation.mdx");
+    const prompts = deriveAskPrompts(content);
+    expect(prompts).toContainEqual({ label: "这篇在破除什么误解？", href: "#破除误解" });
+    expect(prompts).toContainEqual({ label: "往下看核心章节", href: "#概念定义" });
+    expect(deriveTakeaway(content)).toMatch(/异化|马克思|谱系/);
+  });
+
+  it("skips the published Swampman headline after its epigraph", () => {
+    const body = readBody("content/philosophy/experiments/swampman.mdx");
+    expect(deriveAskPrompts(body)).toContainEqual({
+      label: "往下看核心章节",
+      href: "#戴维森的思想实验",
+    });
+    expect(
+      sectionHeadings(splitSections(body)).some(({ id }) => id === "沼泽人-身份-意义与因果历史")
+    ).toBe(true);
+  });
+
+  it("allocates a duplicate id from the rendered section order", () => {
+    const content = "# 开篇草稿\n\n# 旧标题 {#same}\n\n## 破除误解 {#same}\n\n正文。";
+    const prompts = deriveAskPrompts(content);
+    expect(prompts).toContainEqual({ label: "这篇在破除什么误解？", href: "#same-2" });
+  });
+
   it("takes the reader to a body chapter rather than the core fact card", () => {
-    const content = readFileSync("content/philosophy/questions/what-is-truth.mdx", "utf8");
+    const content = readBody("content/philosophy/questions/what-is-truth.mdx");
     const conformingTheory = extractH2Headings(content).find(({ text }) =>
       text.startsWith("符合论")
     );
@@ -83,9 +119,8 @@ describe("deriveAskPrompts", () => {
   });
 
   it("skips keyword and fact-card apparatus in the published decoherence article", () => {
-    const content = readFileSync(
-      "content/universe-physics/knowledge-base/量子物理/quantum-decoherence.md",
-      "utf8"
+    const content = readBody(
+      "content/universe-physics/knowledge-base/量子物理/quantum-decoherence.md"
     );
     const prompts = deriveAskPrompts(content);
     const firstBody = extractH2Headings(content).find((heading) =>

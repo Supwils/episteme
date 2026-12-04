@@ -6,6 +6,7 @@ import { indexEconomics } from "./economics-index";
 import { indexPsychology } from "./psychology-index";
 import { indexCosmology } from "./cosmology-index";
 import { indexCuriosities } from "./curiosities-index";
+import { indexLabs } from "./lab-index";
 
 async function physicsDocuments() {
   const [cosmos, physics, experiments, knowledgeBase, dialogues] = await Promise.all([
@@ -30,7 +31,7 @@ async function physicsDocuments() {
       import("@/content/universe-physics/physics/P7-standard-model"),
       import("@/content/universe-physics/physics/P8-frontier"),
     ]),
-    import("@/content/universe-physics/experiments-data"),
+    import("@/subjects/physics/lib/experiments"),
     import("@/content/universe-physics/knowledge-base-data"),
     import("@/content/universe-physics/dialogues-data"),
   ]);
@@ -41,7 +42,7 @@ async function historyDocuments() {
   const inputs = await Promise.all([
     import("@/content/human-history/data/events.js"),
     import("@/content/human-history/data/figures.js"),
-    import("@/content/human-history/data/simulations-data"),
+    import("@/subjects/history/components/simulations/catalog"),
     import("@/content/human-history/data/knowledge-base-data"),
   ]);
   return indexHistory(...inputs);
@@ -105,6 +106,7 @@ export const ENTITY_COLLECTORS = {
   economics: economicsDocuments,
   psychology: psychologyDocuments,
   cosmology: cosmologyDocuments,
+  labs: async () => indexLabs(),
   curiosities: async () => indexCuriosities(await import("@/lib/curiosities")),
   "world-cuisine": async () => (await import("./world-cuisine-index")).worldCuisineDocuments(),
 };

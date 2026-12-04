@@ -229,6 +229,42 @@ export const READING_GUIDES: Readonly<Record<string, ReadingGuide | undefined>> 
       reason: "学会辨认不同岩石的形成过程，再看地层记录究竟保留了什么。",
     },
   },
+  "early-life-fossil-evidence": {
+    question: "一块岩石保留的形状、颜色和化学成分，分别能证明什么？",
+    entries: [
+      {
+        chapter: "/life-science/species/grypania",
+        question: "螺旋清楚、细胞边界模糊的化石，怎样才能确定亲缘？",
+      },
+      {
+        chapter: "/life-science/species/haikouichthys",
+        question: "眼部黑色斑点需要哪些证据才能被解释为成像结构？",
+      },
+    ],
+    continuation: {
+      route: "life-on-earth",
+      chapter: "/life-science/timeline/cambrian-explosion",
+      reason: "把海口鱼放回地层序列，比较埃迪卡拉纪末到寒武纪的动物群落。",
+    },
+  },
+  "feathers-and-flight": {
+    question: "化石上看得见羽毛，怎样判断它曾经参与飞行？",
+    entries: [
+      {
+        chapter: "/life-science/species/microraptor",
+        question: "把小盗龙的后腿摆到不同位置，风洞里的滑翔表现会怎么变？",
+      },
+      {
+        chapter: "/life-science/species/confuciusornis",
+        question: "紫色光源照出的软组织边界，怎样帮助重建孔子鸟的翼形？",
+      },
+    ],
+    continuation: {
+      route: "great-extinctions",
+      chapter: "/life-science/extinctions/cretaceous",
+      reason: "沿着鸟类谱系继续读，比较哪些恐龙在白垩纪末消失，哪些支系延续到了古近纪。",
+    },
+  },
   "how-medicine-learned-to-know": {
     question: "病人好转之后，我们怎样判断是哪一种干预起了作用？",
     entries: [

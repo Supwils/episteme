@@ -32,28 +32,44 @@ function ObjectArrow({
   tipY,
   color,
   label,
+  labelAnchor = "middle",
   virtual = false,
 }: {
   x: number;
   tipY: number;
   color: string;
   label: string;
+  labelAnchor?: "start" | "middle" | "end";
   virtual?: boolean;
 }) {
   const direction = tipY > AXIS_Y ? 1 : -1;
-  const base = tipY - direction * 9;
+  const arrowhead = Math.min(9, Math.abs(tipY - AXIS_Y) * 0.75);
+  const base = tipY - direction * arrowhead;
+  const halfWidth = (arrowhead * 5) / 9;
+  const labelX = x + (labelAnchor === "start" ? 7 : labelAnchor === "end" ? -7 : 0);
   return (
-    <g stroke={color} fill={color} opacity={virtual ? 0.7 : 1}>
-      <line
-        x1={x}
-        y1={AXIS_Y}
-        x2={x}
-        y2={tipY}
+    <g stroke={color} fill={color}>
+      <g opacity={virtual ? 0.7 : 1}>
+        <line
+          x1={x}
+          y1={AXIS_Y}
+          x2={x}
+          y2={tipY}
+          strokeWidth={3}
+          strokeDasharray={virtual ? "4 3" : undefined}
+        />
+        <polygon points={`${x},${tipY} ${x - halfWidth},${base} ${x + halfWidth},${base}`} />
+      </g>
+      <text
+        x={labelX}
+        y={AXIS_Y + 28}
+        textAnchor={labelAnchor}
+        stroke="#0a0a14"
         strokeWidth={3}
-        strokeDasharray={virtual ? "4 3" : undefined}
-      />
-      <polygon points={`${x},${tipY} ${x - 5},${base} ${x + 5},${base}`} />
-      <text x={x} y={AXIS_Y + 28} textAnchor="middle" stroke="none" fontSize={11}>
+        strokeLinejoin="round"
+        paintOrder="stroke"
+        fontSize={11}
+      >
         {label}
       </text>
     </g>
@@ -79,6 +95,8 @@ export function LensOptics({ className }: { className?: string }) {
   const objectTopY = AXIS_Y - objectHeight * scale;
   const imageX = LENS_X + (result.imageDist ?? 0) * scale;
   const imageTopY = AXIS_Y - objectHeight * (result.magnification ?? 0) * scale;
+  const labelsAreClose = result.imageDist !== null && Math.abs(imageX - objectX) < 34;
+  const objectIsLeft = objectX < imageX;
   const slopes = lensRaySlopes(objectDist, objectHeight, result.focalLength);
   const rightParallelY = objectTopY + slopes.parallel * (RIGHT_EDGE - LENS_X);
   const rightCentreY = AXIS_Y + slopes.centre * (RIGHT_EDGE - LENS_X);
@@ -151,13 +169,20 @@ export function LensOptics({ className }: { className?: string }) {
             strokeDasharray="4 4"
           />
           <LensShape type={lensType} />
-          <ObjectArrow x={objectX} tipY={objectTopY} color="#22c55e" label="物体" />
+          <ObjectArrow
+            x={objectX}
+            tipY={objectTopY}
+            color="#22c55e"
+            label="物体"
+            labelAnchor={labelsAreClose ? (objectIsLeft ? "end" : "start") : "middle"}
+          />
           {result.imageDist !== null ? (
             <ObjectArrow
               x={imageX}
               tipY={imageTopY}
               color="#ef4444"
               label={result.isVirtual ? "虚像" : "实像"}
+              labelAnchor={labelsAreClose ? (objectIsLeft ? "start" : "end") : "middle"}
               virtual={result.isVirtual}
             />
           ) : (

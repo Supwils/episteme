@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { ADOLESCENT_MENTAL_HEALTH_TOUR } from "@/subjects/knowledge-graph/data/adolescent-mental-health-tour";
 
 test("builds a constrained adolescent service package and exposes its evidence route", async ({
   page,
@@ -24,10 +25,23 @@ test("builds a constrained adolescent service package and exposes its evidence r
     "href",
     "/medicine/public-health/adolescent-mental-health-school-community-services"
   );
-  await expect(page.getByRole("link", { name: "在知识图谱定位服务步骤 →" })).toHaveAttribute(
-    "href",
-    "/knowledge-graph?layout=spatial&tourId=from-adolescent-development-to-continuous-support&step=7&focus=medicine%3Aadolescent-mental-health-school-community-services&source=adolescent-service-lab"
-  );
+  const graph = page.getByRole("link", { name: "在知识图谱定位服务步骤 →" });
+  const destination = new URL(await graph.evaluate((link: HTMLAnchorElement) => link.href));
+  const focus = "medicine:adolescent-mental-health-school-community-services";
+  expect(destination.origin).toBe(new URL(page.url()).origin);
+  expect(destination.pathname).toBe("/knowledge-graph");
+  const tour = ADOLESCENT_MENTAL_HEALTH_TOUR;
+  const nodes = tour.steps?.map(({ nodeId }) => nodeId) ?? tour.waypoints;
+  const step = nodes.indexOf(focus) + 1;
+  expect(step).toBeGreaterThan(0);
+  const expected = {
+    layout: "spatial",
+    tourId: tour.id,
+    focus,
+    source: "adolescent-service-lab",
+    step: String(step),
+  };
+  expect([...destination.searchParams].sort()).toEqual(Object.entries(expected).sort());
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(
     0
   );

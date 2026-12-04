@@ -1,4 +1,5 @@
 import type { DeepReadingProps } from "../components/DeepReading";
+import { homoSapiensReading } from "./human-origins";
 
 const DEEP_READING_DATA: Record<string, DeepReadingProps> = {
   trilobite: {
@@ -45,57 +46,7 @@ const DEEP_READING_DATA: Record<string, DeepReadingProps> = {
       },
     ],
   },
-  "homo-sapiens": {
-    introduction:
-      "智人是现存唯一的人属物种，约30万年前在非洲演化出现。凭借抽象思维、语言能力和复杂的社会组织，智人迅速扩散到全球每个角落，深刻改变了地球的生态系统。",
-    sections: [
-      {
-        title: "认知革命与行为现代性",
-        content: [
-          "约7万年前，智人经历了一场认知革命，开始使用符号思维和抽象语言。这一转变使智人能够建立超过150人的社会网络，进行大规模合作，发展出复杂的文化、宗教和技术。",
-          "行为现代性的出现标志着智人从单纯的生物物种转变为能够主动改造环境的文明建造者。洞穴艺术、骨针、复合工具等证据表明，智人已经具备了计划、创新和传承知识的能力。",
-        ],
-      },
-      {
-        title: "全球扩散与生态影响",
-        content: [
-          "智人于约6.5万年前离开非洲，沿着海岸线和内陆通道迅速扩散到亚洲、欧洲、澳大利亚和美洲。每到一处，智人都对当地生态系统产生了深远影响，与大型动物群的灭绝在时间上高度吻合。",
-          "农业革命（约1.2万年前）进一步放大了智人的生态影响。定居生活、人口增长和土地改造使智人成为地球上最具影响力的物种，其活动已经足以在地质记录中留下痕迹。",
-        ],
-      },
-      {
-        title: "遗传混合与人类多样性",
-        content: [
-          "基因组研究揭示，智人在扩散过程中与尼安德特人和丹尼索瓦人发生了多次杂交。现代非洲以外人群的基因组中约含1-4%的尼安德特人DNA，而大洋洲人群则携带更多的丹尼索瓦人基因。",
-          "这些古老的基因流入可能帮助智人适应了新的环境，例如高海拔地区的基因适应和免疫系统的增强。人类的遗传多样性是数万年演化和迁徙的见证。",
-        ],
-      },
-    ],
-    citations: [
-      {
-        id: "harari-2011",
-        authors: "Harari, Y.N.",
-        year: 2011,
-        title: "Sapiens: A Brief History of Humankind",
-        journal: "Harper",
-      },
-      {
-        id: "reich-2018",
-        authors: "Reich, D.",
-        year: 2018,
-        title: "Who We Are and How We Got Here",
-        journal: "Pantheon Books",
-      },
-      {
-        id: "hublin-2017",
-        authors: "Hublin, J.J. et al.",
-        year: 2017,
-        title: "New fossils from Jebel Irhoud and the pan-African origin of Homo sapiens",
-        journal: "Nature",
-        doi: "10.1038/nature22336",
-      },
-    ],
-  },
+  "homo-sapiens": homoSapiensReading,
   megalodon: {
     introduction:
       "巨齿鲨是地球历史上最大的掠食性鲨鱼，生活在约2300万到360万年前。它的体型可达18米，咬合力估计超过10吨，是海洋生态系统中的顶级掠食者。",
@@ -130,82 +81,6 @@ const DEEP_READING_DATA: Record<string, DeepReadingProps> = {
         year: 1996,
         title: "Size, Skeletal Anatomy, and Growth of the Giant Shark Carcharocles megalodon",
         journal: "Great White Sharks: The Biology of Carcharodon carcharias",
-      },
-    ],
-  },
-  archaeopteryx: {
-    introduction:
-      "始祖鸟是恐龙向鸟类演化的关键过渡化石，生活在约1.5亿年前的晚侏罗世。它同时拥有爬行动物的特征（牙齿、长尾骨）和鸟类的特征（羽毛、翅膀），是演化论最有力的证据之一。",
-    sections: [
-      {
-        title: "过渡特征",
-        content: [
-          "始祖鸟的化石展示了爬行动物和鸟类特征的完美结合。它的羽毛结构与现代鸟类几乎相同，但骨骼结构仍保留了大量恐龙特征，如带有牙齿的颚部、长而骨化的尾椎，以及前肢上的爪。",
-          "这些特征使始祖鸟成为研究鸟类起源的关键证据。它证明了鸟类是从兽脚类恐龙演化而来，而非独立起源的脊椎动物类群。",
-        ],
-      },
-      {
-        title: "飞行能力",
-        content: [
-          "始祖鸟是否具备主动飞行能力仍有争议。它的胸骨缺乏现代鸟类的龙骨突，表明飞行肌肉可能不够发达。但其羽毛的不对称结构暗示它至少具备滑翔能力。",
-          "最新的CT扫描研究表明，始祖鸟的内耳结构与飞行鸟类相似，暗示它可能具备一定的飞行或滑翔能力。这为理解飞行能力的演化提供了重要线索。",
-        ],
-      },
-    ],
-    citations: [
-      {
-        id: "wellnhofer-2009",
-        authors: "Wellnhofer, P.",
-        year: 2009,
-        title: "Archaeopteryx: The Icon of Evolution",
-        journal: "Verlag Dr. Friedrich Pfeil",
-      },
-      {
-        id: "xu-2014",
-        authors: "Xu, X. et al.",
-        year: 2014,
-        title: "An Integrative Approach to Understanding Bird Origins",
-        journal: "Science",
-        doi: "10.1126/science.1253293",
-      },
-    ],
-  },
-  anomalocaris: {
-    introduction:
-      "奇虾是寒武纪海洋中的顶级掠食者，生活在约5.2亿年前。它属于已灭绝的放射齿目（Radiodonta），是地球上最早的大型掠食动物之一，代表着寒武纪大爆发中复杂捕食生态的建立。",
-    sections: [
-      {
-        title: "身体构造与捕食器官",
-        content: [
-          "奇虾最显著的特征是头部前端一对分节的抓握附肢（frontal appendages），布满向内的尖刺，用于捕捉猎物；口部呈环形（oral cone），由多块板片围成。早期发现时，这对附肢、环形口与躯干曾被分别误认为虾、水母与海参三种不同生物，「奇虾」（意为「奇异的虾」）之名正源于此。",
-          "奇虾身体两侧排列着叶状的桨片（lobes），通过波动游泳，是当时少数能主动追击猎物的动物。不同种类体长从约30厘米到数十厘米不等，在以毫米至厘米级生物为主的寒武纪海洋中堪称巨兽。",
-        ],
-      },
-      {
-        title: "复眼与生态地位",
-        content: [
-          "2011年，研究者在澳大利亚发现了保存精美的奇虾复眼化石，每只眼睛由超过16,000个小眼（ommatidia）组成——这是已知最早的高分辨率视觉系统之一，表明奇虾是依赖视觉的活跃掠食者（Paterson et al., 2011）。",
-          "传统观点认为奇虾以三叶虫等带壳动物为食，但近年对其附肢力学的研究显示，它可能更适合捕食柔软或薄壳的猎物，而非压碎坚硬的三叶虫外骨骼。无论如何，奇虾的出现标志着捕食者与被捕食者「军备竞赛」的开启，深刻塑造了寒武纪动物的演化方向。",
-        ],
-      },
-    ],
-    citations: [
-      {
-        id: "whittington-briggs-1985",
-        authors: "Whittington, H.B. & Briggs, D.E.G.",
-        year: 1985,
-        title: "The largest Cambrian animal, Anomalocaris, Burgess Shale, British Columbia",
-        journal: "Philosophical Transactions of the Royal Society B",
-        doi: "10.1098/rstb.1985.0586",
-      },
-      {
-        id: "paterson-2011",
-        authors: "Paterson, J.R. et al.",
-        year: 2011,
-        title:
-          "Acute vision in the giant Cambrian predator Anomalocaris and the origin of compound eyes",
-        journal: "Nature",
-        doi: "10.1038/nature10689",
       },
     ],
   },

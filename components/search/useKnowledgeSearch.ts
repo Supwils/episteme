@@ -12,6 +12,7 @@ const BODY_LIMIT = 20;
 const BODY_REQUEST_LIMIT = BODY_LIMIT + TITLE_LIMIT;
 const BODY_DEBOUNCE_MS = 180;
 export const BODY_SEARCH_TIMEOUT_MS = 8000;
+const EMPTY_RESULTS: SearchResult[] = [];
 
 function isBodyHit(value: unknown): value is SearchResult {
   if (!value || typeof value !== "object") return false;
@@ -44,9 +45,10 @@ async function fetchBodyHits(query: string, signal: AbortSignal): Promise<Search
   return Array.isArray(hits) && hits.every(isBodyHit) ? hits : null;
 }
 
-interface SearchCompletion {
+interface SearchResponse {
   query: string;
   available: boolean;
+  hits: SearchResult[];
 }
 
 export interface KnowledgeSearch {
@@ -71,12 +73,8 @@ export interface KnowledgeSearch {
  */
 export function useKnowledgeSearch(): KnowledgeSearch {
   const [query, setQuery] = useState("");
-  const [titleResults, setTitleResults] = useState<SearchResult[]>([]);
-  const [bodyHits, setBodyHits] = useState<SearchResult[]>([]);
-  const [searchingTitles, setSearchingTitles] = useState(false);
-  const [searchingBody, setSearchingBody] = useState(false);
-  const [titleCompletion, setTitleCompletion] = useState<SearchCompletion | null>(null);
-  const [bodyCompletion, setBodyCompletion] = useState<SearchCompletion | null>(null);
+  const [titleResponse, setTitleResponse] = useState<SearchResponse | null>(null);
+  const [bodyResponse, setBodyResponse] = useState<SearchResponse | null>(null);
 
   // Created inside the effect so StrictMode's mount→cleanup→mount cycle gets a
   // live client again; disposing a render-time singleton left every dev search
@@ -94,17 +92,12 @@ export function useKnowledgeSearch(): KnowledgeSearch {
   const trimmed = normalizeSearchQuery(query);
 
   useEffect(() => {
-    setTitleResults([]);
-    setTitleCompletion(null);
+    setTitleResponse(null);
     const searchClient = client.current;
-    if (!trimmed || !searchClient) {
-      setSearchingTitles(false);
-      return;
-    }
+    if (!trimmed || !searchClient) return;
     let current = true;
     let available = true;
     const controller = new AbortController();
-    setSearchingTitles(true);
     void searchClient
       .search(trimmed, TITLE_LIMIT, {
         signal: controller.signal,
@@ -117,10 +110,7 @@ export function useKnowledgeSearch(): KnowledgeSearch {
         return [];
       })
       .then((hits) => {
-        if (!current) return;
-        setTitleResults(hits);
-        setTitleCompletion({ query: trimmed, available });
-        setSearchingTitles(false);
+        if (current) setTitleResponse({ query: trimmed, available, hits });
       });
     return () => {
       current = false;
@@ -129,19 +119,12 @@ export function useKnowledgeSearch(): KnowledgeSearch {
   }, [trimmed]);
 
   useEffect(() => {
-    setBodyHits([]);
-    setBodyCompletion(null);
-    if (!trimmed) {
-      setSearchingBody(false);
-      return;
-    }
-    setSearchingBody(true);
+    setBodyResponse(null);
+    if (!trimmed) return;
     const controller = new AbortController();
     let deadline: ReturnType<typeof setTimeout>;
     const finish = (hits: SearchResult[] | null) => {
-      setBodyHits(hits ?? []);
-      setBodyCompletion({ query: trimmed, available: hits !== null });
-      setSearchingBody(false);
+      setBodyResponse({ query: trimmed, available: hits !== null, hits: hits ?? EMPTY_RESULTS });
     };
     const timer = setTimeout(() => {
       deadline = setTimeout(() => {
@@ -163,19 +146,24 @@ export function useKnowledgeSearch(): KnowledgeSearch {
     };
   }, [trimmed]);
 
+  // A query can change before its effects run and clear the previous response.
+  const currentTitle = titleResponse?.query === trimmed ? titleResponse : null;
+  const currentBody = bodyResponse?.query === trimmed ? bodyResponse : null;
+  const titleResults = currentTitle?.hits ?? EMPTY_RESULTS;
+  const bodyHits = currentBody?.hits ?? EMPTY_RESULTS;
   const bodyResults = useMemo(() => {
-    const alreadyShown = new Set(titleResults.map((r) => r.url));
-    return bodyHits.filter((hit) => !alreadyShown.has(hit.url)).slice(0, BODY_LIMIT);
+    const titleArticleUrls = new Set(
+      titleResults.filter((hit) => hit.kind !== "curiosity").map((hit) => hit.url)
+    );
+    return bodyHits.filter((hit) => !titleArticleUrls.has(hit.url)).slice(0, BODY_LIMIT);
   }, [bodyHits, titleResults]);
-  const currentTitle = titleCompletion?.query === trimmed ? titleCompletion : null;
-  const currentBody = bodyCompletion?.query === trimmed ? bodyCompletion : null;
 
   return {
     query,
     setQuery: useCallback((value: string) => setQuery(value), []),
     titleResults,
     bodyResults,
-    searching: searchingTitles || searchingBody,
+    searching: Boolean(trimmed) && (!currentTitle || !currentBody),
     hasSettledResults: currentTitle?.available === true && currentBody?.available === true,
     titleUnavailable: currentTitle?.available === false,
     bodyUnavailable: currentBody?.available === false,

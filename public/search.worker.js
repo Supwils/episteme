@@ -10,6 +10,9 @@
     return text.normalize("NFC").replace(FULL_WIDTH_ALNUM, (ch) => String.fromCharCode(ch.charCodeAt(0) - 65248));
   }
   function tokenize(text) {
+    return tokenizeText(text, true);
+  }
+  function tokenizeText(text, lowercase) {
     const terms = [];
     let han = "";
     let word = "";
@@ -22,7 +25,7 @@
     };
     const flushWord = () => {
       if (!word) return;
-      terms.push(word.toLowerCase());
+      terms.push(lowercase ? word.toLowerCase() : word);
       word = "";
     };
     for (const ch of normalizeSearchText(text)) {
@@ -1943,7 +1946,8 @@
             section: doc.c,
             kind: doc.k,
             score: result.score,
-            graphAvailable: doc.g === 1
+            graphAvailable: doc.g === 1,
+            ...typeof doc.d === "string" && doc.d ? { preview: doc.d } : {}
           });
           if (scanned.length >= window) break;
         }

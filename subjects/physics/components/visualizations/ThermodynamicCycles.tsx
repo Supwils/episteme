@@ -17,6 +17,30 @@ const SVG_H = 400;
 const PAD = { left: 60, right: 40, top: 40, bottom: 60 };
 const PLOT_W = SVG_W - PAD.left - PAD.right;
 const PLOT_H = SVG_H - PAD.top - PAD.bottom;
+const STAGES = [
+  { id: "AB", arrow: "A→B", color: "#ef4444", label: "等温膨胀" },
+  { id: "BC", arrow: "B→C", color: "#60a5fa", label: "绝热膨胀" },
+  { id: "CD", arrow: "C→D", color: "#fb923c", label: "等温压缩" },
+  { id: "DA", arrow: "D→A", color: "#c084fc", label: "绝热压缩" },
+] as const;
+const MODES = [
+  { id: "linear", label: "线性坐标" },
+  { id: "log", label: "双对数坐标" },
+] as const;
+const coordinateFormat = new Intl.NumberFormat("zh-CN", { maximumSignificantDigits: 4 });
+type PlotScale = (typeof MODES)[number]["id"];
+type StageId = (typeof STAGES)[number]["id"];
+
+function makeAxis(min: number, max: number, scale: PlotScale) {
+  const forward = scale === "log" ? Math.log : (value: number) => value;
+  const inverse = scale === "log" ? Math.exp : (value: number) => value;
+  const start = forward(min);
+  const span = forward(max) - start;
+  return {
+    fraction: (value: number) => (forward(value) - start) / span,
+    tick: (fraction: number) => inverse(start + fraction * span),
+  };
+}
 
 interface ThermodynamicCyclesProps {
   className?: string;
@@ -26,7 +50,10 @@ export function ThermodynamicCycles({ className }: ThermodynamicCyclesProps) {
   const [T_h, setT_h] = useState(600);
   const [T_c, setT_c] = useState(300);
   const [V_max, setV_max] = useState(4);
+  const [scale, setScale] = useState<PlotScale>("linear");
+  const [selectedStage, setSelectedStage] = useState<StageId | null>(null);
   const gradientId = useId();
+  const arrowId = useId();
   const fieldId = useId();
 
   const params: CarnotParams = useMemo(
@@ -54,16 +81,18 @@ export function ThermodynamicCycles({ className }: ThermodynamicCyclesProps) {
   const cd = useMemo(() => isothermalPath(points[2]!.x, points[3]!.x, points[2]!.y, 100), [points]);
   const da = useMemo(() => adiabaticPath(points[3]!.x, points[0]!.x, points[3]!.y, 100), [points]);
 
-  const allPressures = [...ab, ...bc, ...cd, ...da].map((p) => p.p);
+  const allPressures = points.map((point) => point.y);
   const pMin = Math.min(...allPressures) * 0.8;
   const pMax = Math.max(...allPressures) * 1.2;
+  const volumeAxis = makeAxis(vMin, vMax, scale);
+  const pressureAxis = makeAxis(pMin, pMax, scale);
 
   function toSvgX(v: number): number {
-    return PAD.left + ((v - vMin) / (vMax - vMin)) * PLOT_W;
+    return PAD.left + volumeAxis.fraction(v) * PLOT_W;
   }
 
   function toSvgY(p: number): number {
-    return PAD.top + ((pMax - p) / (pMax - pMin)) * PLOT_H;
+    return PAD.top + (1 - pressureAxis.fraction(p)) * PLOT_H;
   }
 
   function buildPathD(pts: { v: number; p: number }[]): string {
@@ -75,12 +104,31 @@ export function ThermodynamicCycles({ className }: ThermodynamicCyclesProps) {
   }
 
   const cyclePathD = buildPathD([...ab, ...bc.slice(1), ...cd.slice(1), ...da.slice(1)]) + " Z";
+  const processes = STAGES.map((stage, index) => ({ ...stage, points: [ab, bc, cd, da][index]! }));
 
   const energy = carnotEnergy(params);
   const efficiency = energy.efficiency;
 
   return (
     <div className={cn("flex flex-col gap-4", className)}>
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="图表坐标">
+        {MODES.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setScale(id)}
+            aria-pressed={scale === id}
+            className={cn(
+              "focus-visible:outline-accent-cool min-h-11 rounded-lg px-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2",
+              scale === id
+                ? "bg-accent-cool/20 text-accent-cool"
+                : "bg-fg-disabled/20 text-fg-secondary hover:bg-fg-disabled/30"
+            )}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
       <ZoomableExperimentDiagram
         title="卡诺循环 PV 图"
         viewBoxWidth={SVG_W}
@@ -91,13 +139,16 @@ export function ThermodynamicCycles({ className }: ThermodynamicCyclesProps) {
           viewBox={`0 0 ${SVG_W} ${SVG_H}`}
           className="w-full"
           role="img"
-          aria-label="理想气体可逆卡诺循环压强体积图，A到B到C到D顺时针"
+          aria-label={`理想气体可逆卡诺循环压强体积图，${scale === "linear" ? "线性" : "双对数"}坐标，A到B到C到D顺时针`}
         >
           <defs>
             <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#22c55e" stopOpacity="0.1" />
               <stop offset="100%" stopColor="#22c55e" stopOpacity="0.05" />
             </linearGradient>
+            <marker id={arrowId} markerWidth={6} markerHeight={6} refX={5} refY={3} orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#f5f6fa" />
+            </marker>
           </defs>
 
           <rect width={SVG_W} height={SVG_H} fill="#0a0a14" />
@@ -122,7 +173,7 @@ export function ThermodynamicCycles({ className }: ThermodynamicCyclesProps) {
                   fontSize="9"
                   fontFamily="monospace"
                 >
-                  {(1000 * (vMin + (i / 5) * (vMax - vMin))).toFixed(1)}
+                  {coordinateFormat.format(1000 * volumeAxis.tick(i / 5))}
                 </text>
               </g>
             );
@@ -147,18 +198,33 @@ export function ThermodynamicCycles({ className }: ThermodynamicCyclesProps) {
                   fontSize="9"
                   fontFamily="monospace"
                 >
-                  {((pMax - (i / 4) * (pMax - pMin)) / 1e5).toFixed(1)}
+                  {coordinateFormat.format(pressureAxis.tick(1 - i / 4) / 1e5)}
                 </text>
               </g>
             );
           })}
 
-          <path d={cyclePathD} fill={`url(#${gradientId})`} stroke="none" />
+          {scale === "linear" && <path d={cyclePathD} fill={`url(#${gradientId})`} stroke="none" />}
 
-          <path d={buildPathD(ab)} fill="none" stroke="#ef4444" strokeWidth={2} />
-          <path d={buildPathD(bc)} fill="none" stroke="#3b82f6" strokeWidth={2} />
-          <path d={buildPathD(cd)} fill="none" stroke="#f97316" strokeWidth={2} />
-          <path d={buildPathD(da)} fill="none" stroke="#a855f7" strokeWidth={2} />
+          {processes.map((process) => (
+            <g key={process.id} opacity={selectedStage && selectedStage !== process.id ? 0.38 : 1}>
+              <path
+                d={buildPathD(process.points)}
+                fill="none"
+                stroke={process.color}
+                strokeWidth={selectedStage === process.id ? 3 : 2}
+              />
+              {selectedStage === process.id && (
+                <path
+                  d={buildPathD(process.points.slice(46, 55))}
+                  fill="none"
+                  stroke="#f5f6fa"
+                  strokeWidth={1.3}
+                  markerEnd={`url(#${arrowId})`}
+                />
+              )}
+            </g>
+          ))}
 
           {points.map((pt) => (
             <g key={pt.label}>
@@ -207,21 +273,27 @@ export function ThermodynamicCycles({ className }: ThermodynamicCyclesProps) {
           </text>
         </svg>
       </ZoomableExperimentDiagram>
+      <p className="text-fg-muted text-xs">
+        {scale === "linear"
+          ? "线性 P–V 图中，着色的封闭区域对应循环净功。"
+          : "双对数坐标展开低压、小体积区域。循环净功读取下方的 W。"}
+      </p>
 
-      <div className="flex flex-wrap items-center gap-4">
-        {[
-          { color: "#ef4444", label: "等温膨胀 (A→B)" },
-          { color: "#3b82f6", label: "绝热膨胀 (B→C)" },
-          { color: "#f97316", label: "等温压缩 (C→D)" },
-          { color: "#a855f7", label: "绝热压缩 (D→A)" },
-        ].map((item) => (
-          <div key={item.label} className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="高亮循环阶段">
+        {STAGES.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setSelectedStage(selectedStage === item.id ? null : item.id)}
+            aria-pressed={selectedStage === item.id}
+            className="text-fg-secondary hover:bg-fg-disabled/20 aria-pressed:bg-accent-cool/15 focus-visible:outline-accent-cool inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-xs focus-visible:outline-2"
+          >
             <span
               className="inline-block h-0.5 w-4 rounded"
               style={{ backgroundColor: item.color }}
             />
-            <span className="text-fg-muted text-xs">{item.label}</span>
-          </div>
+            {item.label} {item.arrow}
+          </button>
         ))}
       </div>
 
@@ -249,6 +321,7 @@ export function ThermodynamicCycles({ className }: ThermodynamicCyclesProps) {
               max={1000}
               step={10}
               value={T_h}
+              aria-valuetext={`${T_h} 开尔文`}
               onChange={(e) => {
                 const next = Number(e.target.value);
                 setT_h(next);
@@ -269,6 +342,7 @@ export function ThermodynamicCycles({ className }: ThermodynamicCyclesProps) {
               max={T_h - 50}
               step={10}
               value={T_c}
+              aria-valuetext={`${T_c} 开尔文`}
               onChange={(e) => setT_c(Number(e.target.value))}
               className="min-w-0 flex-1 accent-blue-500"
             />
@@ -285,6 +359,7 @@ export function ThermodynamicCycles({ className }: ThermodynamicCyclesProps) {
               max={8}
               step={0.5}
               value={V_max}
+              aria-valuetext={`${V_max} 倍`}
               onChange={(e) => setV_max(Number(e.target.value))}
               className="min-w-0 flex-1 accent-purple-500"
             />
@@ -294,27 +369,89 @@ export function ThermodynamicCycles({ className }: ThermodynamicCyclesProps) {
           </div>
         </div>
 
-        <div className="border-fg-disabled/30 bg-bg-panel/50 space-y-3 rounded-xl border p-4">
-          <h3 className="text-fg-secondary text-sm font-semibold">卡诺循环参数</h3>
-          <div className="space-y-2 text-sm">
-            <div className="flex justify-between">
-              <span className="text-fg-muted">热效率 η</span>
-              <span className="text-accent-cool font-mono">{(efficiency * 100).toFixed(1)}%</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-fg-muted">热源温度 T_h</span>
-              <span className="text-fg-primary font-mono">{T_h} K</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-fg-muted">冷源温度 T_c</span>
-              <span className="text-fg-primary font-mono">{T_c} K</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-fg-muted">高温等温体积比</span>
-              <span className="text-fg-primary font-mono">1 : {V_max.toFixed(1)}</span>
-            </div>
-          </div>
+        <div className="border-fg-disabled/30 bg-bg-panel/50 rounded-xl border p-4">
+          <table className="w-full text-right text-xs">
+            <caption className="text-fg-secondary mb-3 text-left text-sm font-semibold">
+              四个状态点
+            </caption>
+            <thead className="text-fg-muted">
+              <tr>
+                <th scope="col" className="pb-2 text-left">
+                  点
+                </th>
+                <th scope="col" className="pb-2">
+                  V (L)
+                </th>
+                <th scope="col" className="pb-2">
+                  P (bar)
+                </th>
+                <th scope="col" className="pb-2">
+                  T (K)
+                </th>
+              </tr>
+            </thead>
+            <tbody className="text-fg-primary font-mono tabular-nums">
+              {points.map((point) => (
+                <tr key={point.label} className="border-fg-disabled/30 border-t">
+                  <th scope="row" className="py-2 text-left">
+                    {point.label}
+                  </th>
+                  <td>{coordinateFormat.format(point.x * 1000)}</td>
+                  <td>{coordinateFormat.format(point.y / 1e5)}</td>
+                  <td>{point.temperature}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
+      </div>
+
+      <div className="border-fg-disabled/30 bg-bg-panel/50 rounded-xl border p-4">
+        <table className="w-full text-right text-xs">
+          <caption className="text-fg-secondary mb-3 text-left text-sm font-semibold">
+            每个阶段的能量变化
+          </caption>
+          <thead className="text-fg-muted">
+            <tr>
+              <th scope="col" className="pb-2 text-left">
+                阶段
+              </th>
+              <th scope="col" className="pb-2">
+                Q (J)
+              </th>
+              <th scope="col" className="pb-2">
+                W (J)
+              </th>
+              <th scope="col" className="pb-2">
+                ΔU (J)
+              </th>
+            </tr>
+          </thead>
+          <tbody className="text-fg-primary font-mono tabular-nums">
+            {energy.stages.map((stage, index) => {
+              const process = STAGES[index]!;
+              return (
+                <tr
+                  key={process.id}
+                  className={cn(
+                    "border-fg-disabled/30 border-t",
+                    selectedStage === process.id && "bg-accent-cool/15"
+                  )}
+                >
+                  <th scope="row" className="py-2 text-left">
+                    {process.arrow}
+                  </th>
+                  <td>{stage.heat.toFixed(1)}</td>
+                  <td>{stage.work.toFixed(1)}</td>
+                  <td>{stage.deltaU.toFixed(1)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p className="text-fg-muted mt-2 text-xs leading-relaxed">
+          ΔU = Q − W。Q 为正表示气体吸热，W 为正表示气体对外做功。
+        </p>
       </div>
 
       <div className="border-accent-cool/20 bg-accent-cool/5 rounded-lg border p-3">
@@ -322,7 +459,13 @@ export function ThermodynamicCycles({ className }: ThermodynamicCyclesProps) {
           <span className="text-accent-cool font-medium">卡诺循环：</span>
           源自卡诺 1824 年对热机的研究。本图采用 1 mol 理想气体、固定 γ=1.4 的可逆模型。
           由两个等温过程和两个绝热过程组成，其效率仅取决于热源和冷源的温度，
-          是工作在同一对恒温热库之间热机的效率上限。温度使用 K；PV 图的顺时针面积等于循环对外净功。
+          是工作在同一对恒温热库之间热机的效率上限。温度使用 K。
+          <a
+            href="https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle"
+            className="text-accent-cool ml-1 underline underline-offset-2"
+          >
+            OpenStax 卡诺循环
+          </a>
         </p>
       </div>
     </div>

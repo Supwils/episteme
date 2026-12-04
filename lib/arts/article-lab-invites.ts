@@ -9,7 +9,7 @@ const DETAIL: LabInviteData = {
 const PERSPECTIVE: LabInviteData = {
   href: "/arts/perspective-lab",
   label: "透视与构图实验室",
-  tease: "拖动灭点，看一点透视箱体的正交线如何会合。",
+  tease: "切换一点与两点透视，移动灭点，观察箱体的边怎样会合。",
 };
 
 const PIGMENT: LabInviteData = {

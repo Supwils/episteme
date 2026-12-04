@@ -54,22 +54,61 @@ export default function FunctionPlotter() {
   );
 
   const fnPath = useMemo(
-    () => buildPath(preset.fn, viewXMin, viewXMax, viewXMin, viewXMax, viewYMin, viewYMax),
-    [preset.fn, viewXMin, viewXMax, viewYMin, viewYMax]
+    () =>
+      buildPath(
+        preset.fn,
+        viewXMin,
+        viewXMax,
+        viewXMin,
+        viewXMax,
+        viewYMin,
+        viewYMax,
+        undefined,
+        preset.discontinuity
+      ),
+    [preset.fn, preset.discontinuity, viewXMin, viewXMax, viewYMin, viewYMax]
   );
   const derivativePath = useMemo(
     () =>
       showDerivative
-        ? buildPath(preset.derivative, viewXMin, viewXMax, viewXMin, viewXMax, viewYMin, viewYMax)
+        ? buildPath(
+            preset.derivative,
+            viewXMin,
+            viewXMax,
+            viewXMin,
+            viewXMax,
+            viewYMin,
+            viewYMax,
+            undefined,
+            preset.derivativeBreak ?? preset.discontinuity
+          )
         : "",
-    [preset.derivative, showDerivative, viewXMin, viewXMax, viewYMin, viewYMax]
+    [
+      preset.derivative,
+      preset.derivativeBreak,
+      preset.discontinuity,
+      showDerivative,
+      viewXMin,
+      viewXMax,
+      viewYMin,
+      viewYMax,
+    ]
   );
   const integralPath = useMemo(
     () =>
       showIntegral
-        ? buildIntegralPath(preset.fn, viewXMin, viewXMax, viewXMin, viewXMax, viewYMin, viewYMax)
+        ? buildIntegralPath(
+            preset.fn,
+            viewXMin,
+            viewXMax,
+            viewXMin,
+            viewXMax,
+            viewYMin,
+            viewYMax,
+            preset.discontinuity
+          )
         : "",
-    [preset.fn, showIntegral, viewXMin, viewXMax, viewYMin, viewYMax]
+    [preset.fn, preset.discontinuity, showIntegral, viewXMin, viewXMax, viewYMin, viewYMax]
   );
 
   const toPanDelta = useCallback(

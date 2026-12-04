@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { MAX_KNOWN_NODE_IDS } from "./knowledge-profile-limits";
+import { MAX_KNOWN_NODE_IDS, MAX_KNOWLEDGE_ID_LENGTH } from "./knowledge-profile-limits";
 
-export const MAX_KNOWLEDGE_ID_LENGTH = 200;
+export { MAX_KNOWLEDGE_ID_LENGTH };
 export const MAX_KNOWLEDGE_JOURNEYS = 16;
 // Fully escaped IDs at all field limits need about 2.43 MB; 3 MiB leaves
 // space for the remaining fields while bounding allocation before JSON.parse.

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { withCanonicalPath } from "@/lib/article-canonical";
+import { bibliographyToJsonLd } from "@/lib/citations";
 import { getAllSpecies, getSpeciesById } from "@/subjects/life-science/lib/species";
 import { getDeepReading } from "@/subjects/life-science/lib/deep-reading";
 import type { Species } from "@/subjects/life-science/lib/types";
@@ -15,7 +16,9 @@ import RelatedContent from "@/components/RelatedContent";
 import { CellExplorer } from "@/subjects/life-science/components/visualizations/CellExplorer";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { ArticleLayout } from "@/components/ArticleLayout";
-import { getSpeciesProse, type SpeciesProse } from "@/lib/species-prose";
+import { featuredSpeciesDate, getSpeciesProse, type SpeciesProse } from "@/lib/species-prose";
+import { LifeScienceContextLinks } from "@/subjects/life-science/components/LifeScienceContextLinks";
+import { getTimelineContextForSpecies } from "@/subjects/life-science/lib/reading-context";
 import { redirectIfMerged } from "@/lib/merged-articles";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -34,6 +37,15 @@ function getAccent(species: Species): string {
   return ERA_ACCENT[species.era] ?? "#4a9e6f";
 }
 
+function speciesDescription(species: Species, prose: SpeciesProse | null) {
+  const { era, period } = featuredSpeciesDate(species, prose);
+  return (
+    prose?.summary ??
+    (species.evidence && species.story) ??
+    `${[era, period].filter(Boolean).join(" ")}。${species.keyTraits.join("、")}`
+  );
+}
+
 export function generateStaticParams() {
   return []; // On-demand SSG: build on first request, then cache until the next deployment
 }
@@ -45,18 +57,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const prose = getSpeciesProse(slug);
   if (!species && !prose) notFound();
   const name = species ? species.name : prose!.title;
-  const nameEn = species ? species.nameEn : prose!.latinName;
-  const description =
-    prose?.summary ??
-    (species
-      ? `${species.era} ${species.period}。${species.keyTraits.join("、")}`
-      : `${prose!.category}。${prose!.tags.join("、")}`);
+  const nameEn = prose?.latinName || species?.nameEn || prose?.titleEn;
+  const title = nameEn ? `${name}（${nameEn}）` : name;
+  const description = species
+    ? speciesDescription(species, prose)
+    : (prose!.summary ?? `${prose!.category}。${prose!.tags.join("、")}`);
   const ogImage = `${SITE_URL}/api/og?title=${encodeURIComponent(name)}&section=life-science&description=${encodeURIComponent(description)}`;
   return withCanonicalPath(`/life-science/species/${slug}`, {
-    title: `${name}（${nameEn}） — 生命科学`,
+    title: `${title} — 生命科学`,
     description,
     openGraph: {
-      title: `${name}（${nameEn}） — 生命科学`,
+      title: `${title} — 生命科学`,
       description,
       images: [{ url: ogImage, width: 1200, height: 630 }],
     },
@@ -74,6 +85,8 @@ export default async function SpeciesDetailPage({ params }: Props) {
   if (!species) return <SpeciesProsePage prose={prose!} slug={slug} />;
 
   const accent = getAccent(species);
+  const { era, period } = featuredSpeciesDate(species, prose);
+  const scholarlyName = prose?.latinName || species.nameEn;
   const allSpecies = getAllSpecies();
   const related = allSpecies
     .filter(
@@ -82,14 +95,23 @@ export default async function SpeciesDetailPage({ params }: Props) {
         (s.era === species.era || s.taxonomy.phylum === species.taxonomy.phylum)
     )
     .slice(0, 6);
-  const deepReading = getDeepReading(slug);
+  const deepReading = prose ? undefined : getDeepReading(slug);
+  const evidence = prose ? undefined : species.evidence;
+  const citationLinks = deepReading?.citations.flatMap(({ doi }) =>
+    doi ? [`https://doi.org/${doi}`] : []
+  );
 
   const jsonLd = createArticleJsonLd({
-    title: `${species.name}（${species.nameEn}）`,
-    description:
-      prose?.summary ?? `${species.era} ${species.period}。${species.keyTraits.join("、")}`,
+    title: `${species.name}（${scholarlyName}）`,
+    description: speciesDescription(species, prose),
     url: `${SITE_URL}/life-science/species/${slug}`,
-    keywords: [species.name, species.nameEn, species.era, species.period, ...species.keyTraits],
+    dateModified: prose?.updated,
+    citations: prose
+      ? bibliographyToJsonLd(prose.content)
+      : [...new Set([...(evidence ? [evidence.href] : []), ...(citationLinks ?? [])])],
+    keywords: [species.name, scholarlyName, era, period ?? "", ...species.keyTraits].filter(
+      Boolean
+    ),
   });
 
   return (
@@ -98,14 +120,14 @@ export default async function SpeciesDetailPage({ params }: Props) {
       url={`/life-science/species/${slug}`}
       backLabel="← 返回物种图鉴"
       accent={accent}
-      eyebrow={species.era}
+      eyebrow={era}
       eyebrowMeta={[
         species.taxonomy.phylum ?? species.taxonomy.kingdom,
         species.extinct ? "已灭绝" : "现存",
       ]}
       title={species.name}
-      titleEn={species.nameEn}
-      lede={prose?.summary}
+      titleEn={scholarlyName}
+      lede={prose?.summary ?? (evidence && species.story)}
       content={prose?.content ?? ""}
       sidebar={
         <>
@@ -148,8 +170,8 @@ export default async function SpeciesDetailPage({ params }: Props) {
       />
 
       <div className="mb-12 grid grid-cols-2 gap-4 md:grid-cols-4">
-        <FactCard label="时代" value={species.era} accent={accent} />
-        <FactCard label="时期" value={species.period} accent={accent} />
+        <FactCard label="记录年代" value={era} accent={accent} />
+        {period ? <FactCard label="时期" value={period} accent={accent} /> : null}
         <FactCard label="界" value={species.taxonomy.kingdom} accent={accent} />
         {species.taxonomy.phylum && (
           <FactCard label="门" value={species.taxonomy.phylum} accent={accent} />
@@ -161,6 +183,27 @@ export default async function SpeciesDetailPage({ params }: Props) {
           <FactCard label="目" value={species.taxonomy.order} accent={accent} />
         )}
       </div>
+
+      {evidence && (
+        <p className="text-fg-muted -mt-8 mb-12 text-sm">
+          记录来源 ·{" "}
+          <a href={evidence.href} className="text-accent-green underline underline-offset-2">
+            {evidence.label}
+          </a>
+        </p>
+      )}
+
+      {prose && (
+        <section className="mb-12 scroll-mt-32" id="deep-reading">
+          <MarkdownRenderer domain="life-science" content={prose.content} accentColor={accent} />
+        </section>
+      )}
+
+      {deepReading && (
+        <div className="mb-12">
+          <DeepReading {...deepReading} />
+        </div>
+      )}
 
       <FadeInSection className="mb-12">
         <h2 className="font-display text-fg-primary mb-4 text-xl font-semibold" id="key-traits">
@@ -200,26 +243,26 @@ export default async function SpeciesDetailPage({ params }: Props) {
       </FadeInSection>
 
       {["动物界", "植物界", "真菌界"].includes(species.taxonomy.kingdom) && (
-        <FadeInSection className="mb-12">
+        <section className="mb-12" aria-labelledby="cell-structure">
           <h2
-            className="font-display text-fg-primary mb-4 text-xl font-semibold"
+            className="font-display text-fg-primary mb-4 scroll-mt-28 text-xl font-semibold"
             id="cell-structure"
           >
-            细胞结构
+            细胞结构示意
           </h2>
           <div className="border-border-faint bg-bg-near border p-6">
-            <CellExplorer />
+            <CellExplorer
+              initialType={species.taxonomy.kingdom === "植物界" ? "plant" : "animal"}
+            />
           </div>
-        </FadeInSection>
+        </section>
       )}
 
-      {deepReading && <DeepReading {...deepReading} />}
-
-      {prose && (
-        <FadeInSection className="mb-12">
-          <MarkdownRenderer domain="life-science" content={prose.content} accentColor={accent} />
-        </FadeInSection>
-      )}
+      <LifeScienceContextLinks
+        id="species-timeline-context"
+        title="进化时间线"
+        links={getTimelineContextForSpecies(slug)}
+      />
 
       <SafeRender>
         <RelatedContent slug={slug} domain="life-science" entityId={slug} />
@@ -252,10 +295,13 @@ function TaxonomyEntry({ label, value }: { label: string; value: string }) {
 
 function SpeciesProsePage({ prose, slug }: { prose: SpeciesProse; slug: string }) {
   const accent = "#4a9e6f";
+  const evidenceDate = [prose.era, prose.period].filter((part): part is string => Boolean(part));
   const jsonLd = createArticleJsonLd({
     title: prose.titleEn ? `${prose.title}（${prose.titleEn}）` : prose.title,
     description: prose.summary ?? `${prose.category}。${prose.tags.join("、")}`,
     url: `${SITE_URL}/life-science/species/${slug}`,
+    dateModified: prose.updated,
+    citations: bibliographyToJsonLd(prose.content),
     keywords: [prose.title, prose.titleEn, prose.latinName, prose.category, ...prose.tags].filter(
       (k): k is string => Boolean(k)
     ),
@@ -267,7 +313,7 @@ function SpeciesProsePage({ prose, slug }: { prose: SpeciesProse; slug: string }
       backLabel="← 返回物种图鉴"
       accent={accent}
       eyebrow={prose.category}
-      eyebrowMeta={prose.era ? [prose.era] : undefined}
+      eyebrowMeta={evidenceDate.length ? evidenceDate : undefined}
       title={prose.title}
       titleEn={prose.latinName || prose.titleEn || undefined}
       lede={prose.summary}
@@ -285,6 +331,12 @@ function SpeciesProsePage({ prose, slug }: { prose: SpeciesProse; slug: string }
       />
 
       <MarkdownRenderer domain="life-science" content={prose.content} accentColor={accent} />
+
+      <LifeScienceContextLinks
+        id="species-timeline-context"
+        title="进化时间线"
+        links={getTimelineContextForSpecies(slug)}
+      />
 
       <SafeRender>
         <RelatedContent slug={slug} domain="life-science" entityId={slug} />

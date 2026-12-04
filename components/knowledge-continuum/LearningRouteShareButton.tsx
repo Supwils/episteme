@@ -39,8 +39,14 @@ export function LearningRouteShareButton({ state }: { state: LearningRouteUrlSta
     const attempt = ++latestAttempt.current;
     setManualUrl(null);
     const shareUrl = new URL(buildLearningRouteUrl(window.location.href, state));
-    if (state.mode === "all-nodes" && shareUrl.pathname === "/" && !shareUrl.href.includes("#")) {
-      shareUrl.hash = "knowledge-continuum";
+    if (state.mode === "all-nodes" && shareUrl.pathname === "/") {
+      shareUrl.searchParams.delete("confluence");
+      shareUrl.searchParams.delete("confluenceMinutes");
+      if (shareUrl.searchParams.get("source") === "home-confluence")
+        shareUrl.searchParams.delete("source");
+      if (!shareUrl.href.includes("#") || shareUrl.hash === "#knowledge-confluence") {
+        shareUrl.hash = "knowledge-continuum";
+      }
     }
     const url = shareUrl.href;
     let success = true;

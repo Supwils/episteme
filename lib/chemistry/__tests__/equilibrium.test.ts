@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { chemistryLabInvite } from "../article-lab-invites";
-import { clampQuotient, direction, drivingForce } from "../equilibrium";
+import { clampQuotient, direction, drivingForce, reversibleReaction } from "../equilibrium";
 
 describe("reaction quotient against the equilibrium constant", () => {
   it("treats Q = K as equilibrium", () => {
@@ -45,12 +45,42 @@ describe("chemistry lab invite", () => {
   it("points the equilibrium and thermodynamics articles at the schematic", () => {
     expect(chemistryLabInvite("concepts", "chemical-equilibrium")).toEqual({
       href: "/chemistry/equilibrium-lab",
-      label: "平衡方向示意",
-      tease: "改反应商和平衡常数，看净变化朝哪一侧。不是测定，也不是操作步骤。",
+      label: "化学平衡与速率",
+      tease: "比较净反应方向，再看正逆反应共同加快时，组成怎样趋近同一个平衡。",
     });
     expect(chemistryLabInvite("concepts", "chemical-thermodynamics")?.href).toBe(
       "/chemistry/equilibrium-lab"
     );
     expect(chemistryLabInvite("concepts", "acids-and-bases")).toBeNull();
+  });
+});
+
+describe("closed reversible reaction", () => {
+  it("preserves total quantity and approaches the same equilibrium from either side", () => {
+    for (const q of [0.1, 10]) {
+      const baseline = reversibleReaction(q, 2, 1);
+      const faster = reversibleReaction(q, 2, 4);
+      expect(baseline.equilibriumProduct).toBeCloseTo(2 / 3, 14);
+      expect(faster.equilibriumProduct).toBe(baseline.equilibriumProduct);
+      expect(faster.forwardConstant / faster.reverseConstant).toBeCloseTo(2, 13);
+      expect(faster.timeToFivePercent).toBeCloseTo(baseline.timeToFivePercent / 4, 14);
+      for (const time of [0, 0.1, 0.5, 1, 10, 60]) {
+        const slow = baseline.at(time);
+        const fast = faster.at(time);
+        expect(fast.reactant + fast.product).toBe(1);
+        expect(Math.abs(fast.product - baseline.equilibriumProduct)).toBeLessThanOrEqual(
+          Math.abs(slow.product - baseline.equilibriumProduct)
+        );
+        expect(Math.sign(fast.forward - fast.reverse)).not.toBe(Math.sign(q - 2));
+      }
+    }
+  });
+
+  it("keeps both rates nonzero and equal in dynamic equilibrium", () => {
+    const reaction = reversibleReaction(2, 2, 3);
+    expect(reaction.timeToFivePercent).toBe(0);
+    expect(reaction.at(6).product).toBe(reaction.at(0).product);
+    expect(reaction.at(6).forward).toBeGreaterThan(0);
+    expect(reaction.at(6).forward).toBeCloseTo(reaction.at(6).reverse, 14);
   });
 });

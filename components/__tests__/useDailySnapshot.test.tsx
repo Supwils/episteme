@@ -25,6 +25,29 @@ afterEach(() => {
 });
 
 describe("daily snapshot lifetime", () => {
+  it("counts time spent reading the response body toward the server's midnight deadline", async () => {
+    let finish!: (value: typeof BEFORE) => void;
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce({
+        ok: true,
+        headers: response(BEFORE, "1000").headers,
+        json: () =>
+          new Promise((resolve) => {
+            finish = resolve;
+          }),
+      } as Response)
+      .mockResolvedValueOnce(response(AFTER));
+    vi.stubGlobal("fetch", fetcher);
+    const { result } = fixture({ ...BEFORE, date: "2026-12-30" });
+    await act(() => vi.advanceTimersByTimeAsync(800));
+    await act(async () => finish(BEFORE));
+    await act(() => vi.advanceTimersByTimeAsync(199));
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    await act(() => vi.advanceTimersByTimeAsync(1));
+    expect(result.current.snapshot).toEqual(AFTER);
+  });
+
   it("uses the SSR snapshot through hydration and replaces the whole value at Beijing midnight", async () => {
     const fetcher = vi.fn<typeof fetch>(() => Promise.resolve(response()));
     vi.stubGlobal("fetch", fetcher);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { MAX_KNOWLEDGE_ID_LENGTH } from "./knowledge-profile-limits";
 
 export const KNOWLEDGE_PROFILE_STORAGE_KEY = "uk-knowledge-profile-v1";
 export const KNOWLEDGE_PROFILE_FORMAT = "episteme-knowledge-profile";
@@ -16,7 +17,6 @@ export interface KnowledgeProfileSnapshot {
 }
 
 const EMPTY_PROFILE: KnowledgeProfileSnapshot = { version: 1, entries: [] };
-const MAX_NODE_ID_LENGTH = 200;
 const MAX_CONFIRMED_AT_LENGTH = 40;
 const listeners = new Set<() => void>();
 const pendingEntries = new Map<string, KnowledgeProfileEntry | null>();
@@ -29,7 +29,7 @@ function isProfileEntry(value: unknown): value is KnowledgeProfileEntry {
   return (
     typeof nodeId === "string" &&
     nodeId.length > 0 &&
-    nodeId.length <= MAX_NODE_ID_LENGTH &&
+    nodeId.length <= MAX_KNOWLEDGE_ID_LENGTH &&
     typeof confirmedAt === "string" &&
     confirmedAt.length > 0 &&
     confirmedAt.length <= MAX_CONFIRMED_AT_LENGTH

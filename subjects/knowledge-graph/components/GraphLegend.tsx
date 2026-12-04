@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import type { KnowledgeLevel } from "@/lib/knowledge-levels";
+import { ALL_DOMAINS, NODE_TYPE_LABELS } from "../lib/constants";
 
 export type GraphLegendProps = {
   nodeCounts: Record<string, number>;
@@ -29,14 +30,14 @@ const DOMAIN_ITEMS = [
 ] as const;
 
 const NODE_TYPE_ITEMS = [
-  { id: "thinker", label: "思想家", color: "#818cf8" },
-  { id: "event", label: "事件", color: "#fbbf24" },
-  { id: "species", label: "物种", color: "#34d399" },
-  { id: "concept", label: "概念", color: "#f472b6" },
-  { id: "experiment", label: "实验", color: "#60a5fa" },
-  { id: "economist", label: "经济学家", color: "#e8b84a" },
-  { id: "theorist", label: "心理学家", color: "#d4789c" },
-  { id: "phenomenon", label: "心理现象", color: "#e8a0bf" },
+  { id: "thinker", color: "#818cf8" },
+  { id: "event", color: "#fbbf24" },
+  { id: "species", color: "#34d399" },
+  { id: "concept", color: "#f472b6" },
+  { id: "experiment", color: "#60a5fa" },
+  { id: "economist", color: "#e8b84a" },
+  { id: "theorist", color: "#d4789c" },
+  { id: "phenomenon", color: "#e8a0bf" },
 ] as const;
 
 export function GraphLegend({
@@ -46,7 +47,7 @@ export function GraphLegend({
   targetNodeCount = 0,
 }: GraphLegendProps) {
   const reducedMotion = useReducedMotion();
-  const totalNodes = DOMAIN_ITEMS.reduce((sum, domain) => sum + (nodeCounts[domain.id] ?? 0), 0);
+  const totalNodes = ALL_DOMAINS.reduce((sum, domain) => sum + (nodeCounts[domain] ?? 0), 0);
   const totalEdges = Object.values(edgeCounts).reduce((sum, n) => sum + n, 0);
 
   return (
@@ -89,7 +90,7 @@ export function GraphLegend({
           <div
             key={nodeType.id}
             className="flex items-center gap-1.5"
-            title={`${nodeType.label}: ${nodeCounts[nodeType.id] ?? 0} 个节点`}
+            title={`${NODE_TYPE_LABELS[nodeType.id]}: ${nodeCounts[nodeType.id] ?? 0} 个节点`}
           >
             <span
               className="h-2 w-2 shrink-0 rounded-full border"
@@ -98,7 +99,7 @@ export function GraphLegend({
                 backgroundColor: "transparent",
               }}
             />
-            <span className="text-fg-muted text-[0.7rem]">{nodeType.label}</span>
+            <span className="text-fg-muted text-[0.7rem]">{NODE_TYPE_LABELS[nodeType.id]}</span>
             {(nodeCounts[nodeType.id] ?? 0) > 0 && (
               <span className="text-fg-muted text-[0.6rem] tabular-nums">
                 {nodeCounts[nodeType.id]}

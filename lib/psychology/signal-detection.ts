@@ -1,4 +1,6 @@
-/** Equal-variance yes/no illustration. Not a participant's score. */
+import { standardNormalCDF, standardNormalSurvival } from "@/lib/normal-distribution";
+
+/** Equal-variance yes/no illustration. */
 
 const NORMAL_TAIL = [
   -7.784894002430293e-3, -0.3223964580411365, -2.400758277161838, -2.549732539343734,
@@ -31,15 +33,7 @@ function horner(coefficients: readonly number[], value: number): number {
   return coefficients.reduce((total, coefficient) => total * value + coefficient, 0);
 }
 
-/** Abramowitz and Stegun 7.1.26, accurate enough for the teaching bars. */
-export function normalCdf(x: number): number {
-  const sign = x < 0 ? -1 : 1;
-  const t = 1 / (1 + (0.3275911 * Math.abs(x)) / Math.SQRT2);
-  const polynomial =
-    ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t;
-  const erf = sign * (1 - polynomial * Math.exp(-(x * x) / 2));
-  return 0.5 * (1 + erf);
-}
+export const normalCdf = standardNormalCDF;
 
 /** Acklam's inverse of the standard normal cdf. */
 export function inverseNormal(probability: number): number {
@@ -72,12 +66,17 @@ export function clampCriterion(value: number): number {
  * Noise is N(0, 1), signal is N(d', 1). Yes if evidence exceeds c + d'/2,
  * so c is the criterion relative to the midpoint. d' = z(hit) − z(false alarm).
  */
+function ratesAtThreshold(separation: number, threshold: number) {
+  return {
+    hit: standardNormalSurvival(threshold - separation),
+    falseAlarm: standardNormalSurvival(threshold),
+  };
+}
+
 export function detectionRates(separation: number, criterion: number): DetectionRates {
   const d = clampSeparation(separation);
   const c = clampCriterion(criterion);
-  const lambda = c + d / 2;
-  const hit = 1 - normalCdf(lambda - d);
-  const falseAlarm = 1 - normalCdf(lambda);
+  const { hit, falseAlarm } = ratesAtThreshold(d, c + d / 2);
   return {
     hit,
     falseAlarm,
@@ -99,6 +98,34 @@ export function recoveredCriterion(hit: number, falseAlarm: number): number {
 /** Equal base rates. Accuracy mixes ability and criterion; d' does not. */
 export function balancedAccuracy(hit: number, falseAlarm: number): number {
   return 0.5 * hit + 0.5 * (1 - falseAlarm);
+}
+
+export function detectionRoc(separation: number) {
+  const d = clampSeparation(separation);
+  const points = Array.from({ length: 91 }, (_, index) =>
+    ratesAtThreshold(d, d + 5 - (index / 90) * (d + 10))
+  );
+  return [{ hit: 0, falseAlarm: 0 }, ...points, { hit: 1, falseAlarm: 1 }];
+}
+
+export function areaUnderRoc(separation: number): number {
+  return standardNormalCDF(clampSeparation(separation) / Math.SQRT2);
+}
+
+export function expectedOutcomes(rates: DetectionRates, signalShare: number) {
+  const hit = signalShare * rates.hit;
+  const miss = signalShare * rates.miss;
+  const falseAlarm = (1 - signalShare) * rates.falseAlarm;
+  const correctRejection = (1 - signalShare) * rates.correctRejection;
+  const saidYes = hit + falseAlarm;
+  return {
+    hit,
+    miss,
+    falseAlarm,
+    correctRejection,
+    accuracy: hit + correctRejection,
+    signalGivenYes: saidYes > 0 ? hit / saidYes : null,
+  };
 }
 
 export function formatPercent(rate: number): string {

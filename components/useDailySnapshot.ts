@@ -63,10 +63,11 @@ export function useDailySnapshot<T extends { date: string }>(
         const pending = (async () => {
           const response = await fetch(url, { cache: "no-store", signal });
           if (!response.ok) throw new Error("Daily snapshot request failed");
+          const receivedAt = performance.now();
           const next: T = await response.json();
-          return { next, delay: Number(response.headers.get(DAILY_REFRESH_HEADER)) };
+          return { next, delay: Number(response.headers.get(DAILY_REFRESH_HEADER)), receivedAt };
         })();
-        const { next, delay } = await Promise.race([pending, cancelled]);
+        const { next, delay, receivedAt } = await Promise.race([pending, cancelled]);
         if (
           !isDailyDate(next?.date) ||
           !Number.isFinite(delay) ||
@@ -79,7 +80,7 @@ export function useDailySnapshot<T extends { date: string }>(
         current = next;
         setSnapshot(next);
         setIsDefault(url === endpoint);
-        schedule(delay);
+        schedule(Math.max(0, receivedAt + delay - performance.now()));
         return next;
       } catch {
         if (!disposed && version === generation) {

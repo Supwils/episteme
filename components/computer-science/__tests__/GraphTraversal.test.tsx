@@ -66,4 +66,25 @@ describe("GraphTraversal BFS order", () => {
     expect(screen.getByText(/橙色为仍在递归栈中的祖先节点/)).toBeTruthy();
     expect(screen.queryByText(/橙色为队列中待访问的节点/)).toBeNull();
   });
+
+  it("contrasts shortest and discovery paths and steps backward over actual backtracking", () => {
+    render(<GraphTraversal />);
+    expect(screen.getByText("尚未发现 I")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "最后一步" }));
+    expect(screen.getByText("A → E → I（2 条边）")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "深度优先 DFS" }));
+    fireEvent.click(screen.getByRole("button", { name: "最后一步" }));
+    expect(screen.getByText("A → B → C → E → D → G → H → I（7 条边）")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "上一步" }));
+    expect(screen.getByText("回溯：B 出栈，回到 A")).toBeTruthy();
+    expect(screen.getByRole("img", { name: /回溯：B 出栈，回到 A/ })).toBeTruthy();
+
+    fireEvent.change(screen.getByRole("combobox", { name: "目标节点" }), {
+      target: { value: "3" },
+    });
+    expect(screen.getByText("A → B → C → E → D（4 条边）")).toBeTruthy();
+    expect(screen.getByText("回溯：B 出栈，回到 A")).toBeTruthy();
+  });
 });

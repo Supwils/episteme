@@ -3,7 +3,7 @@ summary: "系统发育用共有衍征判断亲缘，现存物种没有高等顶�
 title: "生命之树与系统发育：如何读出 40 亿年的亲缘关系"
 category: "进化机制"
 tags: ["系统发育", "生命之树", "三域系统", "分子钟", "LUCA", "Woese"]
-updated: "2026-09-08"
+updated: "2026-12-03"
 ---
 
 # 生命之树与系统发育：如何读出 40 亿年的亲缘关系
@@ -46,7 +46,9 @@ updated: "2026-09-08"
 
 1990 年，沃斯、坎德勒（Otto Kandler）和惠利斯（Mark Wheelis）在《PNAS》正式提出**三域系统**：把生命分为细菌（Bacteria）、古菌（Archaea）和真核生物（Eukarya）三个域，取代旧的"五界"框架。古菌从此从细菌中独立出来，成为与细菌平起平坐的一支。这不是换个名字，而是宣告：地球生命最深的裂缝不在"有没有细胞核"，而在细菌与古菌之间。
 
-后来的故事更耐人寻味。越来越多证据表明，真核生物的核心信息处理系统（DNA 复制、转录、翻译）更像古菌，于是今天许多研究者认为真核生物并非与古菌"并列"，而是**深深嵌套在古菌内部**的一支（见[[真核细胞起源]]）。这意味着严格的三域树可能要让位于"两域+融合"的图景——这正是当前争议所在。
+后来的基因组比较把真核宿主放到了阿斯加德相关古菌的支系里。Eme 等于 2023 年把它定位在海姆达尔古菌内部，Zhang 等在 2025 年增加环境基因组取样后，把它定位在海姆达尔古菌之外、阿斯加德相关支系之内。两组分析对邻近分支的判断有差异。线粒体的 α-变形菌亲缘来自另一段共生历史，可以和宿主的基因树一起理解。见[[真核细胞起源]]。
+
+在[生命之树的真核生物分支](/life-science/tree?node=eukaryota#tree-chart)保留同一个类群，在「宿主亲缘树」和「三域分类」之间切换。详情里的上级分支会变化。再打开[现生鸟类分支](/life-science/tree?node=birds#tree-chart)，沿父节点追到主龙和蜥形类。沿着节点连接读亲缘时，图上两条线的长度只反映排版。
 
 沃斯如何用核糖体RNA把第三域从“看起来像细菌”里拆出来，写在[[woese]]；本文只取他留给系统发育的方法约束：要用所有细胞共有、又相对少被横向改写的分子，去读最深的分叉。这与人物传记里的实验史不是同一篇文章，这里要问的是：即便尺子选对了，树还能不能代表全部基因组。
 
@@ -58,7 +60,7 @@ updated: "2026-09-08"
 
 用一两个已知年代的化石"校准"这把尺子，就能给整棵树标上时间。但分子钟绝非完美：不同基因、不同谱系的演化速率并不真正一致（小鼠的分子钟就比人走得快），所以现代做法用**放松分子钟**（relaxed clock）的贝叶斯模型，允许速率在枝条间变化，并同时整合多个化石校准点。
 
-分子钟最戏剧性的应用之一，是给所有生命的共同源头标年代。2024 年 Moody 等人在《Nature Ecology & Evolution》综合系统发育、比较基因组与地质证据，把**最后共同祖先（LUCA）**定在约 42 亿年前——仅在地球形成约 4 亿年之后。他们重建出的 LUCA 不是一团简单的化学汤，而是一个已经相当复杂的厌氧原核生物，拥有基因组、遗传密码和初步的免疫系统，并且已经身处一个生态系统之中。生命起步之早、起点之复杂，都超出过去的想象。
+Moody 等于 2024 年估算了现生细胞生命最后共同祖先（LUCA）的年代。他们用古老基因复制事件和多个地质校准点得到约 42 亿年前的估计，区间为 40.9 亿至 43.3 亿年前。祖先的代谢与栖息条件来自对基因家族的重建，其证据强度和地层中可直接识别的微生物印痕不同。[LUCA 时间线](/life-science/timeline/luca)可以和太古宙的岩层证据对照阅读。
 
 年代本身依赖校准与模型，起点问题见[[生命起源研究]]。分子钟的限度首先是速率并不恒定：不同谱系、不同基因、甚至同一基因的不同位点，替换可差出一个数量级；饱和——同一位点被改写多次——还会把深层分歧的真实距离压扁。何善业等人2005年指出，用很近的校准点估出的速率，往往高于用很深化石估出的系统发育替换率。短时间尺度看到的是突变，长时间尺度留下的是已滤过的替换。
 
@@ -103,6 +105,8 @@ Jarvis 等 2014 年分析代表主要鸟类分支的 48 种鸟。原论文图 3A
 - Hennig, W. (1966). _Phylogenetic Systematics_. University of Illinois Press.
 - Doolittle, W.F. (1999). Phylogenetic classification and the universal tree. _Science_, 284(5423), 2124–2129.
 - Moody, E.R.R. et al. (2024). The nature of the last universal common ancestor and its impact on the early Earth system. _Nature Ecology & Evolution_, 8, 1654–1666.
+- Eme, L. et al. (2023). Inference and reconstruction of the heimdallarchaeial ancestry of eukaryotes. _Nature_, 618, 992–999. [DOI](https://doi.org/10.1038/s41586-023-06186-2)
+- Zhang, J. et al. (2025). Deep origin of eukaryotes outside Heimdallarchaeia within Asgardarchaeota. _Nature_, 642, 990–998. [DOI](https://doi.org/10.1038/s41586-025-08955-7)
 - Felsenstein, J. (1978). Cases in which parsimony or compatibility methods will be positively misleading. _Systematic Zoology_, 27(4), 401–410.
 - Ho, S.Y.W., Phillips, M.J., Cooper, A. & Drummond, A.J. (2005). Time dependency of molecular rate estimates and systematic overestimation of recent divergence times. _Molecular Biology and Evolution_, 22(7), 1561–1568.
 - Maddison, W.P. (1997). Gene trees in species trees. _Systematic Biology_, 46(3), 523–536.

@@ -179,7 +179,6 @@ export function mountSummitScene(
     onSelect,
     layout,
     labelAt,
-    () => selected,
     () => {
       intro = false;
     }
@@ -418,24 +417,25 @@ function bindInput(
   onSelect: (index: number) => void,
   layout: SummitLayoutFile,
   labelAt: (index: number) => string,
-  current: () => number | null,
   cancelIntro: () => void
 ): () => void {
-  let dragging = false;
+  let activePointer: number | null = null;
   let lastX = 0;
   let lastY = 0;
   let originX = 0;
   let originY = 0;
   const pointer = (event: PointerEvent) => nearest(canvas, projected, event.clientX, event.clientY);
   const onDown = (event: PointerEvent) => {
-    dragging = true;
+    if (activePointer !== null) return;
+    activePointer = event.pointerId;
     cancelIntro();
     originX = lastX = event.clientX;
     originY = lastY = event.clientY;
     canvas.setPointerCapture(event.pointerId);
   };
   const onMove = (event: PointerEvent) => {
-    if (dragging) {
+    if (activePointer !== null) {
+      if (event.pointerId !== activePointer) return;
       view.azimuth -= (event.clientX - lastX) * 0.005;
       view.tilt = Math.min(1, Math.max(0, view.tilt + (event.clientY - lastY) * 0.004));
       lastX = event.clientX;
@@ -447,12 +447,16 @@ function bindInput(
     onHover(hit === null ? "" : hoverText(layout, hit, labelAt), event.clientX, event.clientY);
   };
   const onUp = (event: PointerEvent) => {
+    if (event.pointerId !== activePointer) return;
+    activePointer = null;
     const moved = Math.hypot(event.clientX - originX, event.clientY - originY);
-    dragging = false;
     if (moved < 4) {
       const hit = pointer(event);
-      if (hit !== null && hit !== current()) onSelect(hit);
+      if (hit !== null) onSelect(hit);
     }
+  };
+  const onCancel = (event: PointerEvent) => {
+    if (event.pointerId === activePointer) activePointer = null;
   };
   const onWheel = (event: WheelEvent) => {
     event.preventDefault();
@@ -462,11 +466,15 @@ function bindInput(
   canvas.addEventListener("pointerdown", onDown);
   canvas.addEventListener("pointermove", onMove);
   canvas.addEventListener("pointerup", onUp);
+  canvas.addEventListener("pointercancel", onCancel);
+  canvas.addEventListener("lostpointercapture", onCancel);
   canvas.addEventListener("wheel", onWheel, { passive: false });
   return () => {
     canvas.removeEventListener("pointerdown", onDown);
     canvas.removeEventListener("pointermove", onMove);
     canvas.removeEventListener("pointerup", onUp);
+    canvas.removeEventListener("pointercancel", onCancel);
+    canvas.removeEventListener("lostpointercapture", onCancel);
     canvas.removeEventListener("wheel", onWheel);
   };
 }

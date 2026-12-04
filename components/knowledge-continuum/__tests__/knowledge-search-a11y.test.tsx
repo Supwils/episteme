@@ -56,6 +56,60 @@ function renderSearch(
 }
 
 describe("knowledge search comboboxes", () => {
+  it.each(["profile", "target"] as const)(
+    "links the %s combobox to its mounted list",
+    async (kind) => {
+      mockTargets([socrates]);
+      const input = renderSearch(kind);
+      expect(input.hasAttribute("aria-controls")).toBe(false);
+      fireEvent.focus(input);
+      const list = await screen.findByRole("listbox");
+      expect(input.getAttribute("aria-controls")).toBe(list.id);
+      fireEvent.keyDown(input, { key: "Escape" });
+      expect(input.hasAttribute("aria-controls")).toBe(false);
+    }
+  );
+
+  it.each(["profile", "target"] as const)(
+    "reopens the focused %s input after Escape",
+    async (kind) => {
+      mockTargets([socrates]);
+      const input = renderSearch(kind);
+      fireEvent.focus(input);
+      await screen.findByRole("option");
+      fireEvent.keyDown(input, { key: "Escape" });
+      fireEvent.keyDown(input, { key: "ArrowDown" });
+      expect(input.getAttribute("aria-expanded")).toBe("true");
+      expect((await screen.findByRole("option")).getAttribute("aria-selected")).toBe("false");
+      fireEvent.keyDown(input, { key: "Escape" });
+      fireEvent.click(input);
+      expect(input.getAttribute("aria-expanded")).toBe("true");
+    }
+  );
+
+  it.each(["profile", "target"] as const)(
+    "leaves IME candidate keys to the %s input",
+    async (kind) => {
+      mockTargets([socrates, plato]);
+      const choose = vi.fn();
+      const input = renderSearch(kind, choose);
+      fireEvent.focus(input);
+      const option = await screen.findByRole("option", { name: /苏格拉底/ });
+      fireEvent.mouseEnter(option);
+      for (const key of ["ArrowDown", "Escape", "Enter"]) {
+        const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+        Object.defineProperty(event, "isComposing", { value: true });
+        fireEvent(input, event);
+        expect(event.defaultPrevented).toBe(false);
+        expect(option.getAttribute("aria-selected")).toBe("true");
+        expect(input.getAttribute("aria-expanded")).toBe("true");
+      }
+      expect(choose).not.toHaveBeenCalled();
+      fireEvent.keyDown(input, { key: "Enter" });
+      expect(choose).toHaveBeenCalledWith(socrates.id);
+    }
+  );
+
   it("marks the highlighted profile option as selected, not the mastered one", async () => {
     mockTargets([socrates, plato]);
     render(

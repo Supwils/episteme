@@ -8,6 +8,7 @@ import { TableOfContents } from "@/components/TableOfContents";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import Breadcrumb from "@/components/Breadcrumb";
 import { SITE_URL } from "@/lib/constants";
+import { PhysicsExperimentLinks } from "../../experiments/PhysicsExperimentLinks";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -94,6 +95,7 @@ export default async function PhysicsKnowledgeArticlePage({ params }: Props) {
         }
         sidebar={<TableOfContents accentColor={ACCENT} />}
       >
+        <PhysicsExperimentLinks articleSlug={article.slug} />
         <MarkdownRenderer
           domain="universe-physics"
           content={article.content}

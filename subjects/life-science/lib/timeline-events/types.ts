@@ -26,3 +26,10 @@ export type TimelineEvent = {
     }[];
   };
 };
+
+export type TimelinePreview = Pick<
+  TimelineEvent,
+  "id" | "era" | "event" | "detail" | "category" | "keyFigures"
+> & {
+  ageMa: number | null;
+};

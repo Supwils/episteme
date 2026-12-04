@@ -1,503 +1,472 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
-import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
-import { PRODUCT_EASE } from "../../lib/constants";
-import { getAllEras } from "../../lib/eras";
-import type { TimelineEvent } from "../../lib/timeline-events/types";
+import Link from "next/link";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { CAMBRIAN_BASE_MA, getAllEras, PERMIAN_END_MA } from "../../lib/eras";
+import { assignTimelineLanes, timelinePosition } from "../../lib/timeline-events/chronology";
+import { TIMELINE_EVENT_PARAM } from "../../lib/timeline-events/links";
+import type { TimelinePreview } from "../../lib/timeline-events/types";
 
-interface EvolutionTimelineProps {
-  events: TimelineEvent[];
+const CATEGORIES = [
+  { id: "earth", label: "地球", color: "#df8f79" },
+  { id: "microorganisms", label: "微生物", color: "#70a5e6" },
+  { id: "animals", label: "动物", color: "#e7b46e" },
+  { id: "plants", label: "植物", color: "#68b498" },
+] as const;
+
+const ERAS = getAllEras();
+const ERA_COLORS = [
+  "#df8f79",
+  "#c98978",
+  "#d1af71",
+  "#78b49b",
+  "#57a590",
+  "#d39d6f",
+  "#cfaf77",
+  "#77bcb5",
+];
+const OLDEST_AGE = Math.max(...ERAS.map(({ startMYA }) => startMYA));
+const TICKS = [OLDEST_AGE, 2500, 1000, CAMBRIAN_BASE_MA, PERMIAN_END_MA, 66, 10, 1, 0.1, 0.01, 0];
+const BASE_WIDTH = 1840;
+const CHART_PADDING = 64;
+const AXIS_Y = 62;
+const LANE_HEIGHT = 38;
+const MIN_ZOOM = 50;
+const MAX_ZOOM = 500;
+
+type Category = TimelinePreview["category"];
+type Selection = { id: string; source: "marker" | "picker" | "address" };
+
+function categoryInfo(category: Category) {
+  return CATEGORIES.find(({ id }) => id === category)!;
 }
 
-const ERA_COLORS: Record<string, string> = {
-  hadean: "#ff6b6b",
-  archean: "#e07a5f",
-  proterozoic: "#f2cc8f",
-  paleozoic: "#81b29a",
-  mesozoic: "#3d8b6e",
-  cenozoic: "#f4a261",
-  quaternary: "#e9c46a",
-  holocene: "#2a9d8f",
-};
-
-const CATEGORY_COLORS: Record<string, string> = {
-  microorganisms: "#61afef",
-  animals: "#e07a5f",
-  plants: "#81b29a",
-  earth: "#d85a5a",
-};
-
-const CATEGORY_LABELS: Record<string, string> = {
-  animals: "动物",
-  plants: "植物",
-  microorganisms: "微生物",
-  earth: "地球",
-};
-
-const TOTAL_YEARS = 4600;
-const BASE_WIDTH = 2400;
-const PADDING = 80;
-
-function parseEraToMa(era: string): number {
-  const match = era.match(/([\d.]+)\s*(亿|万)/);
-  if (!match || !match[1]) return 0;
-  const value = parseFloat(match[1]);
-  if (match[2] === "亿") return value * 100;
-  if (match[2] === "万") return value * 0.01;
-  return value;
+function timelineX(ageMa: number, width: number): number {
+  return CHART_PADDING + timelinePosition(ageMa, OLDEST_AGE) * (width - CHART_PADDING * 2);
 }
 
-function getEraForYear(mya: number): string {
-  const eras = getAllEras();
-  for (const era of eras) {
-    if (mya >= era.endMYA && mya <= era.startMYA) {
-      return era.id;
-    }
-  }
-  return "holocene";
+function tickLabel(ageMa: number): string {
+  if (ageMa >= 100) return Number((ageMa / 100).toFixed(3)) + " 亿年";
+  if (ageMa > 0) return ageMa * 100 + " 万年";
+  return "至今";
 }
 
-function logScale(mya: number, width: number): number {
-  if (mya <= 0) return width - PADDING;
-  const logMax = Math.log10(TOTAL_YEARS);
-  const logVal = Math.log10(Math.max(mya, 0.001));
-  const ratio = 1 - logVal / logMax;
-  return PADDING + ratio * (width - 2 * PADDING);
-}
+export function EvolutionTimeline({ events }: { events: TimelinePreview[] }) {
+  const [zoom, setZoom] = useState(100);
+  const [category, setCategory] = useState<Category | null>(null);
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const [focusedId, setFocusedId] = useState("");
+  const viewport = useRef<HTMLDivElement>(null);
+  const eventPicker = useRef<HTMLSelectElement>(null);
+  const markerRefs = useRef(new Map<string, HTMLButtonElement>());
+  const chartHeadingId = useId();
+  const previewId = useId();
 
-function formatMYA(mya: number): string {
-  if (mya >= 1000) return `${(mya / 1000).toFixed(1)} Ga`;
-  if (mya >= 1) return `${Math.round(mya)} Ma`;
-  if (mya >= 0.001) return `${Math.round(mya * 1000)} Ka`;
-  return "现代";
-}
-
-interface ParsedEvent {
-  event: TimelineEvent;
-  dateMa: number;
-}
-
-export function EvolutionTimeline({ events }: EvolutionTimelineProps) {
-  const reduce = useReducedMotion();
-  const [zoom, setZoom] = useState(1);
-  const [selectedEvent, setSelectedEvent] = useState<TimelineEvent | null>(null);
-  const [hoveredEvent, setHoveredEvent] = useState<TimelineEvent | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const width = BASE_WIDTH * zoom;
-  const height = 420;
-  const timelineY = 260;
-
-  const eras = useMemo(() => getAllEras(), []);
-
-  const parsed: ParsedEvent[] = useMemo(
-    () => events.map((e) => ({ event: e, dateMa: parseEraToMa(e.era) })),
-    [events]
+  const visible = category ? events.filter((event) => event.category === category) : events;
+  const selectedId = selection?.id;
+  const selected = visible.find((event) => event.id === selectedId);
+  const width = (BASE_WIDTH * zoom) / 100;
+  const positions = visible.flatMap((event) =>
+    event.ageMa === null ? [] : [{ event, x: timelineX(event.ageMa, width) }]
   );
-
-  const filtered = useMemo(() => {
-    if (!activeCategory) return parsed;
-    return parsed.filter((p) => p.event.category === activeCategory);
-  }, [parsed, activeCategory]);
-
-  const sorted = useMemo(() => [...filtered].sort((a, b) => b.dateMa - a.dateMa), [filtered]);
-
-  const categories = Object.keys(CATEGORY_LABELS);
-
-  const handleZoomIn = useCallback(() => {
-    setZoom((z) => Math.min(z * 1.4, 5));
-  }, []);
-
-  const handleZoomOut = useCallback(() => {
-    setZoom((z) => Math.max(z / 1.4, 0.5));
-  }, []);
-
-  const handleEventClick = useCallback((event: TimelineEvent, e: MouseEvent) => {
-    e.stopPropagation();
-    setSelectedEvent((prev) => (prev?.id === event.id ? null : event));
-  }, []);
-
-  const handleBackgroundClick = useCallback(() => {
-    setSelectedEvent(null);
-  }, []);
+  const plotted = assignTimelineLanes(positions, LANE_HEIGHT).map(({ event, x, lane }) => ({
+    event,
+    x,
+    y: AXIS_Y + (lane + 1) * LANE_HEIGHT,
+  }));
+  const height = Math.max(AXIS_Y + LANE_HEIGHT, ...plotted.map(({ y }) => y)) + 24;
+  const keyboardId = plotted.some(({ event }) => event.id === focusedId)
+    ? focusedId
+    : plotted[0]?.event.id;
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const onScroll = () => {
-      const { scrollLeft, scrollWidth, clientWidth } = container;
-      setScrollProgress(scrollWidth > clientWidth ? scrollLeft / (scrollWidth - clientWidth) : 0);
-    };
-    container.addEventListener("scroll", onScroll, { passive: true });
-    return () => container.removeEventListener("scroll", onScroll);
-  }, []);
+    function restoreSelection() {
+      const id = new URLSearchParams(window.location.search).get(TIMELINE_EVENT_PARAM);
+      const located = events.find((event) => event.id === id);
+      setSelection(located ? { id: located.id, source: "address" } : null);
+      if (located) {
+        setFocusedId(located.id);
+        setCategory((current) => (current === located.category ? current : null));
+      }
+    }
+    restoreSelection();
+    window.addEventListener("popstate", restoreSelection);
+    return () => window.removeEventListener("popstate", restoreSelection);
+  }, [events]);
+
+  function updateSelection(next: Selection | null) {
+    setSelection(next);
+    const url = new URL(window.location.href);
+    if (next) url.searchParams.set(TIMELINE_EVENT_PARAM, next.id);
+    else url.searchParams.delete(TIMELINE_EVENT_PARAM);
+    if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+  }
+
+  function changeCategory(next: Category | null) {
+    setCategory(next);
+    if (next && selected && selected.category !== next) updateSelection(null);
+  }
+
+  function moveFocus(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const last = plotted.length - 1;
+    const nextIndex =
+      event.key === "ArrowLeft"
+        ? Math.max(0, index - 1)
+        : event.key === "ArrowRight"
+          ? Math.min(last, index + 1)
+          : event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? last
+              : null;
+    if (nextIndex === null) return;
+    event.preventDefault();
+    const target = plotted[nextIndex];
+    if (target) markerRefs.current.get(target.event.id)?.focus();
+  }
+
+  function clearSelection() {
+    const marker = selection?.source === "marker" ? markerRefs.current.get(selection.id) : null;
+    updateSelection(null);
+    (marker ?? eventPicker.current)?.focus();
+  }
+
+  const selectedAge = selected?.ageMa;
+  useEffect(() => {
+    const container = viewport.current;
+    if (!container || selectedAge == null) return;
+    container.scrollLeft = timelineX(selectedAge, width) - container.clientWidth / 2;
+  }, [selectedAge, selectedId, width]);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-3 px-4">
-        <button
-          type="button"
-          onClick={() => setActiveCategory(null)}
-          className="rounded-full border px-3 py-1 font-mono text-[10px] tracking-wider transition-all duration-300"
-          style={{
-            borderColor: activeCategory === null ? "#2a9d8f" : "rgba(255,255,255,0.1)",
-            backgroundColor: activeCategory === null ? "rgba(42,157,143,0.15)" : "transparent",
-            color: activeCategory === null ? "#2a9d8f" : "#888",
-          }}
-        >
-          全部
-        </button>
-        {categories.map((cat) => {
-          const accent = CATEGORY_COLORS[cat] ?? "#2a9d8f";
-          const isActive = activeCategory === cat;
-          return (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveCategory(isActive ? null : cat)}
-              className="rounded-full border px-3 py-1 font-mono text-[10px] tracking-wider transition-all duration-300"
-              style={{
-                borderColor: isActive ? accent : "rgba(255,255,255,0.1)",
-                backgroundColor: isActive ? `${accent}18` : "transparent",
-                color: isActive ? accent : "#888",
-              }}
-            >
-              {CATEGORY_LABELS[cat]}
-            </button>
-          );
-        })}
-
-        <div className="ml-auto flex items-center gap-2">
-          <button
-            type="button"
-            onClick={handleZoomOut}
-            className="flex h-7 w-7 items-center justify-center rounded border font-mono text-xs text-[#9ca3af] transition-colors hover:text-[#e8e8f0]"
-            style={{ borderColor: "rgba(255,255,255,0.1)" }}
-            aria-label="缩小"
+    <div className="border-border-faint bg-bg-near min-w-0 border">
+      <div className="flex flex-wrap items-end gap-x-8 gap-y-4 p-4 sm:p-5">
+        <div role="group" aria-label="事件类别" className="flex flex-wrap gap-1.5 sm:gap-2">
+          <CategoryButton active={category === null} onClick={() => changeCategory(null)}>
+            全部
+          </CategoryButton>
+          {CATEGORIES.map(({ id, label, color }) => (
+            <CategoryButton key={id} active={id === category} onClick={() => changeCategory(id)}>
+              <span
+                className="size-2 rounded-full"
+                style={{ backgroundColor: color }}
+                aria-hidden="true"
+              />
+              {label}
+            </CategoryButton>
+          ))}
+        </div>
+        <label className="text-fg-secondary flex min-w-0 flex-1 flex-col gap-1 text-xs sm:max-w-xs">
+          定位事件
+          <select
+            ref={eventPicker}
+            className="border-border-faint bg-bg-deep text-fg-primary focus-visible:outline-accent-green h-9 w-full border px-2 text-sm focus-visible:outline-2"
+            value={selected?.id ?? ""}
+            onChange={(event) => {
+              const id = event.target.value;
+              updateSelection(id ? { id, source: "picker" } : null);
+              if (id) setFocusedId(id);
+            }}
+          >
+            <option value="">选择时间线事件</option>
+            {visible.map((event) => (
+              <option key={event.id} value={event.id}>
+                {event.event + " · " + event.era}
+              </option>
+            ))}
+          </select>
+        </label>
+        <div className="flex items-center gap-2">
+          <ZoomButton
+            label="缩小"
+            disabled={zoom <= MIN_ZOOM}
+            onClick={() => setZoom(Math.max(MIN_ZOOM, Math.round(zoom / 1.4)))}
           >
             −
-          </button>
+          </ZoomButton>
           <input
             type="range"
-            min={50}
-            max={500}
-            value={Math.round(zoom * 100)}
-            onChange={(e) => setZoom(Number(e.target.value) / 100)}
-            className="h-1 w-20 accent-[#2a9d8f]"
-            aria-label="缩放"
+            min={MIN_ZOOM}
+            max={MAX_ZOOM}
+            value={zoom}
+            aria-label="时间线缩放"
+            aria-valuetext={zoom + "%"}
+            onChange={(event) => setZoom(Number(event.target.value))}
+            className="accent-accent-green focus-visible:outline-accent-green hidden w-20 focus-visible:outline-2 sm:block"
           />
-          <span className="font-mono text-[10px] text-[#666]">{Math.round(zoom * 100)}%</span>
-          <button
-            type="button"
-            onClick={handleZoomIn}
-            className="flex h-7 w-7 items-center justify-center rounded border font-mono text-xs text-[#9ca3af] transition-colors hover:text-[#e8e8f0]"
-            style={{ borderColor: "rgba(255,255,255,0.1)" }}
-            aria-label="放大"
+          <span
+            className="text-fg-secondary w-9 text-center font-mono text-xs tabular-nums"
+            aria-hidden="true"
+          >
+            {zoom}%
+          </span>
+          <ZoomButton
+            label="放大"
+            disabled={zoom >= MAX_ZOOM}
+            onClick={() => setZoom(Math.min(MAX_ZOOM, Math.round(zoom * 1.4)))}
           >
             +
-          </button>
+          </ZoomButton>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 px-4">
-        {eras.map((era) => (
-          <div key={era.id} className="flex items-center gap-1.5">
-            <div
-              className="h-2 w-2 rounded-full"
-              style={{ backgroundColor: ERA_COLORS[era.id] ?? "#666" }}
-            />
-            <span className="font-mono text-[9px] text-[#888]">{era.name}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="mx-4 h-[2px] overflow-hidden rounded-full bg-[rgba(255,255,255,0.04)]">
-        <motion.div
-          className="h-full rounded-full bg-[#2a9d8f]"
-          style={{ width: `${Math.max(5, scrollProgress * 100)}%` }}
-          transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        />
-      </div>
-
-      <div ref={containerRef} className="overflow-x-auto" style={{ scrollBehavior: "smooth" }}>
-        <svg
-          width={width}
-          height={height}
-          viewBox={`0 0 ${width} ${height}`}
-          className="select-none"
-          onClick={handleBackgroundClick}
-        >
-          <defs>
-            {eras.map((era) => {
-              const color = ERA_COLORS[era.id] ?? "#666";
+      <p
+        id={chartHeadingId}
+        className="text-fg-muted border-border-faint border-t px-4 py-2 text-xs sm:px-5"
+      >
+        年代从左到右。横向滚动浏览，越接近现在，等长时间在图中占得越宽。
+      </p>
+      <div
+        ref={viewport}
+        role="region"
+        aria-label="演化年代图"
+        aria-describedby={chartHeadingId}
+        className="border-border-faint bg-bg-deep min-w-0 overflow-x-auto overscroll-x-contain border-y"
+      >
+        <div className="relative" style={{ width, height }}>
+          <TimelineAxes width={width} height={height}>
+            {plotted.map(({ event, x, y }) => (
+              <line
+                key={event.id}
+                x1={x}
+                x2={x}
+                y1={AXIS_Y}
+                y2={y}
+                stroke={categoryInfo(event.category).color}
+                strokeDasharray="2 3"
+                strokeOpacity={selected?.id === event.id ? 0.9 : 0.38}
+              />
+            ))}
+          </TimelineAxes>
+          <div role="group" aria-label="时间线事件，可用左右方向键浏览">
+            {plotted.map(({ event, x, y }, index) => {
+              const active = selected?.id === event.id;
+              const label = event.event + "，" + event.era;
               return (
-                <linearGradient
-                  key={`grad-${era.id}`}
-                  id={`era-grad-${era.id}`}
-                  x1="0"
-                  y1="0"
-                  x2="0"
-                  y2="1"
+                <button
+                  key={event.id}
+                  ref={(element) => {
+                    if (element) markerRefs.current.set(event.id, element);
+                    else markerRefs.current.delete(event.id);
+                  }}
+                  type="button"
+                  tabIndex={event.id === keyboardId ? 0 : -1}
+                  aria-label={label}
+                  title={label}
+                  aria-pressed={active}
+                  onFocus={() => setFocusedId(event.id)}
+                  onKeyDown={(keyboardEvent) => moveFocus(keyboardEvent, index)}
+                  onClick={() =>
+                    updateSelection(active ? null : { id: event.id, source: "marker" })
+                  }
+                  className={
+                    "border-border-faint bg-bg-near focus-visible:outline-accent-green hover:border-accent-green/70 absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 " +
+                    (active ? "border-accent-green ring-accent-green/50 ring-2" : "")
+                  }
+                  style={{ left: x, top: y }}
                 >
-                  <stop offset="0%" stopColor={color} stopOpacity={0.06} />
-                  <stop offset="50%" stopColor={color} stopOpacity={0.03} />
-                  <stop offset="100%" stopColor={color} stopOpacity={0.01} />
-                </linearGradient>
+                  <span
+                    className="size-2.5 rounded-full"
+                    style={{ backgroundColor: categoryInfo(event.category).color }}
+                    aria-hidden="true"
+                  />
+                </button>
               );
             })}
-            <filter id="event-glow">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          {eras.map((era) => {
-            const x1 = logScale(era.startMYA, width);
-            const x2 = logScale(era.endMYA, width);
-            return (
-              <g key={`band-${era.id}`}>
-                <rect
-                  x={Math.min(x1, x2)}
-                  y={0}
-                  width={Math.abs(x2 - x1)}
-                  height={height}
-                  fill={`url(#era-grad-${era.id})`}
-                />
-                <rect
-                  x={Math.min(x1, x2)}
-                  y={0}
-                  width={Math.abs(x2 - x1)}
-                  height={height}
-                  fill="none"
-                  stroke={ERA_COLORS[era.id] ?? "#666"}
-                  strokeWidth={0.5}
-                  strokeOpacity={0.12}
-                />
-                <text
-                  x={(x1 + x2) / 2}
-                  y={20}
-                  textAnchor="middle"
-                  fill={ERA_COLORS[era.id] ?? "#666"}
-                  fillOpacity={0.5}
-                  fontSize={10}
-                  fontFamily="monospace"
-                  letterSpacing="0.08em"
-                >
-                  {era.nameEn}
-                </text>
-              </g>
-            );
-          })}
-
-          {[4500, 4000, 3000, 2000, 1000, 500, 200, 100, 50, 10, 1].map((tick) => {
-            const x = logScale(tick, width);
-            return (
-              <g key={`tick-${tick}`}>
-                <line
-                  x1={x}
-                  y1={timelineY - 8}
-                  x2={x}
-                  y2={timelineY + 8}
-                  stroke="rgba(255,255,255,0.08)"
-                  strokeWidth={1}
-                />
-                <text
-                  x={x}
-                  y={timelineY + 24}
-                  textAnchor="middle"
-                  fill="rgba(255,255,255,0.2)"
-                  fontSize={9}
-                  fontFamily="monospace"
-                >
-                  {formatMYA(tick)}
-                </text>
-              </g>
-            );
-          })}
-
-          <line
-            x1={PADDING}
-            y1={timelineY}
-            x2={width - PADDING}
-            y2={timelineY}
-            stroke="rgba(255,255,255,0.08)"
-            strokeWidth={2}
-          />
-
-          <polygon
-            points={`${width - PADDING},${timelineY} ${width - PADDING - 8},${timelineY - 4} ${width - PADDING - 8},${timelineY + 4}`}
-            fill="rgba(255,255,255,0.15)"
-          />
-
-          {sorted.map(({ event, dateMa }, i) => {
-            const x = logScale(dateMa, width);
-            const eraId = getEraForYear(dateMa);
-            const eraColor = ERA_COLORS[eraId] ?? "#666";
-            const catColor = CATEGORY_COLORS[event.category] ?? "#2a9d8f";
-            const isSelected = selectedEvent?.id === event.id;
-            const isHovered = hoveredEvent?.id === event.id;
-            const dotRadius = 6;
-            const isAbove = i % 2 === 0;
-            const labelY = isAbove ? timelineY - 40 - (i % 3) * 20 : timelineY + 40 + (i % 3) * 20;
-
-            return (
-              <g
-                key={event.id}
-                className="cursor-pointer"
-                onClick={(e) => handleEventClick(event, e)}
-                onMouseEnter={() => setHoveredEvent(event)}
-                onMouseLeave={() => setHoveredEvent(null)}
-              >
-                <line
-                  x1={x}
-                  y1={timelineY}
-                  x2={x}
-                  y2={labelY}
-                  stroke={catColor}
-                  strokeWidth={isSelected || isHovered ? 1.5 : 0.8}
-                  strokeOpacity={isSelected || isHovered ? 0.6 : 0.2}
-                  strokeDasharray={isSelected ? "none" : "2,2"}
-                />
-
-                {(isSelected || isHovered) && (
-                  <circle
-                    cx={x}
-                    cy={timelineY}
-                    r={dotRadius + 6}
-                    fill="none"
-                    stroke={catColor}
-                    strokeWidth={1}
-                    strokeOpacity={0.3}
-                    filter="url(#event-glow)"
-                  />
-                )}
-
-                <circle
-                  cx={x}
-                  cy={timelineY}
-                  r={isSelected ? dotRadius + 2 : dotRadius}
-                  fill={catColor}
-                  fillOpacity={isSelected ? 1 : 0.8}
-                  stroke={eraColor}
-                  strokeWidth={isSelected ? 2 : 1}
-                  strokeOpacity={0.5}
-                  style={{
-                    transition: "r 0.2s ease, fill-opacity 0.2s ease",
-                  }}
-                />
-
-                <text
-                  x={x}
-                  y={labelY + (isAbove ? -6 : 14)}
-                  textAnchor="middle"
-                  fill={isSelected ? "#e8e8f0" : "#b0b0c0"}
-                  fontSize={isSelected ? 11 : 10}
-                  fontWeight={isSelected ? 600 : 400}
-                  fontFamily="system-ui, sans-serif"
-                  style={{ transition: "fill 0.2s ease" }}
-                >
-                  {event.event}
-                </text>
-                <text
-                  x={x}
-                  y={labelY + (isAbove ? -20 : 0)}
-                  textAnchor="middle"
-                  fill={catColor}
-                  fillOpacity={0.7}
-                  fontSize={8}
-                  fontFamily="monospace"
-                  letterSpacing="0.04em"
-                >
-                  {event.era}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
+          </div>
+        </div>
       </div>
-
-      <AnimatePresence>
-        {selectedEvent && (
-          <motion.div
-            key={selectedEvent.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
-            transition={{ duration: reduce ? 0 : 0.25, ease: PRODUCT_EASE }}
-            className="mx-4 rounded-xl border p-5 backdrop-blur-sm"
-            style={{
-              background: "rgba(255,255,255,0.02)",
-              borderColor: "rgba(255,255,255,0.08)",
-            }}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex-1">
-                <div className="mb-1 flex items-center gap-2">
-                  <div
-                    className="h-2 w-2 rounded-full"
-                    style={{
-                      backgroundColor: CATEGORY_COLORS[selectedEvent.category] ?? "#2a9d8f",
-                    }}
-                  />
-                  <span
-                    className="font-mono text-[10px] tracking-wider"
-                    style={{
-                      color: CATEGORY_COLORS[selectedEvent.category] ?? "#2a9d8f",
-                    }}
-                  >
-                    {CATEGORY_LABELS[selectedEvent.category] ?? selectedEvent.category}
-                  </span>
-                  <span className="font-mono text-[10px] text-[#666]">{selectedEvent.era}</span>
-                </div>
-                <h3 className="font-display text-lg font-semibold text-[#e8e8f0]">
-                  {selectedEvent.event}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#b0b0c0]">
-                  {selectedEvent.detail}
-                </p>
-
-                {selectedEvent.keyFigures.length > 0 && (
-                  <div className="mt-3">
-                    <span className="font-mono text-[9px] tracking-wider text-[#666]">
-                      关键人物
-                    </span>
-                    <p className="mt-1 text-[12px] text-[#9ca3af]">
-                      {selectedEvent.keyFigures.join(" · ")}
-                    </p>
-                  </div>
-                )}
-
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {selectedEvent.connections.map((conn) => (
-                    <span
-                      key={conn}
-                      className="rounded-full border px-2 py-0.5 font-mono text-[9px] text-[#888]"
-                      style={{ borderColor: "rgba(255,255,255,0.08)" }}
-                    >
-                      {conn}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setSelectedEvent(null)}
-                className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-[#666] transition-colors hover:text-[#e8e8f0]"
-                aria-label="关闭"
-              >
-                ✕
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <span role="status" className="sr-only">
+        {selected ? selected.event + "，" + selected.era : ""}
+      </span>
+      {selected ? (
+        <EventPreview event={selected} headingId={previewId} onClose={clearSelection} />
+      ) : null}
     </div>
+  );
+}
+
+function TimelineAxes({
+  width,
+  height,
+  children,
+}: {
+  width: number;
+  height: number;
+  children: ReactNode;
+}) {
+  const ticks: { x: number; label: string }[] = [];
+  for (const age of TICKS) {
+    const x = timelineX(age, width);
+    if (age === 0 || x - (ticks.at(-1)?.x ?? -Infinity) > 55) {
+      ticks.push({ x, label: tickLabel(age) });
+    }
+  }
+  return (
+    <svg
+      className="pointer-events-none absolute inset-0"
+      aria-hidden="true"
+      width={width}
+      height={height}
+    >
+      {ERAS.map(({ id, name, startMYA, endMYA }, index) => {
+        const x = timelineX(startMYA, width);
+        const bandWidth = timelineX(endMYA, width) - x;
+        return (
+          <g key={id}>
+            <rect
+              x={x}
+              width={bandWidth}
+              height={height}
+              fill={ERA_COLORS[index]}
+              fillOpacity={0.09}
+            />
+            <line
+              x1={x}
+              x2={x}
+              y1={0}
+              y2={height}
+              stroke={ERA_COLORS[index]}
+              strokeOpacity={0.25}
+            />
+            {bandWidth >= 48 && (
+              <text
+                x={x + bandWidth / 2}
+                y={22}
+                fontSize={11}
+                textAnchor="middle"
+                className="fill-fg-secondary"
+              >
+                {name}
+              </text>
+            )}
+          </g>
+        );
+      })}
+      <line
+        x1={CHART_PADDING}
+        x2={width - CHART_PADDING}
+        y1={AXIS_Y}
+        y2={AXIS_Y}
+        className="stroke-fg-muted/60"
+      />
+      {ticks.map(({ x, label }) => (
+        <g key={label}>
+          <line x1={x} x2={x} y1={AXIS_Y - 4} y2={AXIS_Y + 4} className="stroke-fg-muted" />
+          <text
+            x={x}
+            y={AXIS_Y - 10}
+            textAnchor="middle"
+            fontSize={10}
+            className="fill-fg-secondary"
+          >
+            {label}
+          </text>
+        </g>
+      ))}
+      {children}
+    </svg>
+  );
+}
+
+function CategoryButton({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={
+        "focus-visible:outline-accent-green flex min-h-9 items-center gap-1.5 border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-2.5 " +
+        (active
+          ? "border-accent-green/60 bg-accent-green/10 text-fg-primary"
+          : "border-border-faint text-fg-secondary hover:text-fg-primary")
+      }
+    >
+      {children}
+    </button>
+  );
+}
+
+function ZoomButton({
+  label,
+  disabled,
+  onClick,
+  children,
+}: {
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
+  children: string;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      className="border-border-faint text-fg-secondary hover:text-fg-primary focus-visible:outline-accent-green size-9 border text-lg focus-visible:outline-2 disabled:opacity-35"
+    >
+      {children}
+    </button>
+  );
+}
+
+function EventPreview({
+  event,
+  headingId,
+  onClose,
+}: {
+  event: TimelinePreview;
+  headingId: string;
+  onClose: () => void;
+}) {
+  const { label, color } = categoryInfo(event.category);
+  return (
+    <section aria-labelledby={headingId} className="p-4 sm:p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-fg-secondary flex flex-wrap items-center gap-2 text-xs">
+            <span
+              className="size-2 rounded-full"
+              style={{ backgroundColor: color }}
+              aria-hidden="true"
+            />
+            {label} · {event.era}
+          </p>
+          <h3 id={headingId} className="font-display text-fg-primary mt-2 text-lg font-semibold">
+            {event.event}
+          </h3>
+        </div>
+        <button
+          type="button"
+          aria-label="关闭事件预览"
+          onClick={onClose}
+          className="text-fg-muted hover:text-fg-primary focus-visible:outline-accent-green flex size-9 shrink-0 items-center justify-center text-xl focus-visible:outline-2"
+        >
+          ×
+        </button>
+      </div>
+      <p className="text-fg-secondary mt-2 text-sm leading-relaxed">{event.detail}</p>
+      {event.keyFigures.length > 0 && (
+        <p className="text-fg-muted mt-2 text-xs">{event.keyFigures.join(" · ")}</p>
+      )}
+      <Link
+        href={"/life-science/timeline/" + event.id}
+        className="text-accent-green focus-visible:outline-accent-green mt-3 inline-flex min-h-9 items-center font-medium underline-offset-4 hover:underline focus-visible:outline-2"
+      >
+        阅读事件详情{" "}
+        <span aria-hidden="true" className="ml-1">
+          →
+        </span>
+      </Link>
+    </section>
   );
 }

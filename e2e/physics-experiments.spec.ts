@@ -5,7 +5,7 @@ test("double-slit events accumulate in both modes and reset with the population"
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/universe-physics/experiments");
-  await page.getByRole("button", { name: /双缝实验/ }).click();
+  await page.getByRole("link", { name: /双缝实验/ }).click();
   const count = page.getByText(/已检测 \d+ 个粒子/);
   await expect(count).toHaveText("已检测 0 个粒子");
   await page.getByRole("button", { name: "发射粒子", exact: true }).click();
@@ -21,7 +21,7 @@ test("double-slit events accumulate in both modes and reset with the population"
 test("double-slit continuous emission stops when paused", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/universe-physics/experiments");
-  await page.getByRole("button", { name: /双缝实验/ }).click();
+  await page.getByRole("link", { name: /双缝实验/ }).click();
   const count = page.getByText(/已检测 \d+ 个粒子/);
   await page.clock.install();
   await page.getByRole("button", { name: "发射粒子", exact: true }).click();
@@ -37,7 +37,7 @@ test("double-slit continuous emission stops when paused", async ({ page }) => {
 test("ramp clock advances, pauses, and preserves recorded angles", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/universe-physics/experiments");
-  await page.getByRole("button", { name: /伽利略斜面实验/ }).click();
+  await page.getByRole("link", { name: /伽利略斜面实验/ }).click();
   await page.getByRole("button", { name: "释放小球", exact: true }).waitFor();
   await page.clock.install();
   await page.getByRole("button", { name: "释放小球", exact: true }).click();
@@ -60,7 +60,7 @@ test("ramp clock advances, pauses, and preserves recorded angles", async ({ page
 test("Miller sequence completes after pause and resets to the first stage", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/universe-physics/experiments");
-  await page.getByRole("button", { name: /米勒-尤里实验/ }).click();
+  await page.getByRole("link", { name: /米勒-尤里实验/ }).click();
   await page.getByRole("button", { name: "播放", exact: true }).waitFor();
   await page.clock.install();
   await page.getByRole("button", { name: "播放", exact: true }).click();
@@ -80,11 +80,11 @@ test("Miller sequence completes after pause and resets to the first stage", asyn
 test("reduced motion supports manual ramp and chemistry steps", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/universe-physics/experiments");
-  await page.getByRole("button", { name: /伽利略斜面实验/ }).click();
+  await page.getByRole("link", { name: /伽利略斜面实验/ }).click();
   await page.getByRole("button", { name: "推进0.25秒", exact: true }).click();
   await expect(page.getByText(/^时间 [0-9]/)).toContainText("时间 0.250 s");
-  await page.getByRole("button", { name: "返回实验列表", exact: true }).click();
-  await page.getByRole("button", { name: /米勒-尤里实验/ }).click();
+  await page.getByRole("link", { name: "返回实验列表", exact: true }).click();
+  await page.getByRole("link", { name: /米勒-尤里实验/ }).click();
   for (let i = 0; i < 5; i++) {
     await page.getByRole("button", { name: "下一阶段", exact: true }).click();
   }
@@ -102,7 +102,7 @@ test("live reduced-motion changes stop running demonstrations", async ({ page })
   ]) {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/universe-physics/experiments");
-    await page.getByRole("button", { name: new RegExp(card!) }).click();
+    await page.getByRole("link", { name: new RegExp(card!) }).click();
     await page.getByRole("button", { name: start, exact: true }).click();
     await expect(page.getByRole("button", { name: "暂停", exact: true })).toBeVisible();
     await page.emulateMedia({ reducedMotion: "reduce" });

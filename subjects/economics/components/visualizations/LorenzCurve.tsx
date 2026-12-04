@@ -1,20 +1,25 @@
 "use client";
 
-import { useState, useMemo, type ReactNode } from "react";
+import { useId, useState, useMemo, type ReactNode } from "react";
+import {
+  createLorenzCurvePoints,
+  getLorenzIncomeShare,
+} from "@/subjects/economics/lib/lorenz-model";
 
 interface CountryData {
   name: string;
-  nameEn: string;
+  year: number;
   gini: number;
   color: string;
 }
 
+const DEFAULT_COUNTRY: CountryData = { name: "美国", year: 2024, gini: 0.418, color: "#c8a45a" };
 const COUNTRIES: CountryData[] = [
-  { name: "瑞典", nameEn: "Sweden", gini: 0.25, color: "#6bae8a" },
-  { name: "德国", nameEn: "Germany", gini: 0.31, color: "#5a9ad8" },
-  { name: "美国", nameEn: "US", gini: 0.39, color: "#c8a45a" },
-  { name: "巴西", nameEn: "Brazil", gini: 0.53, color: "#d47850" },
-  { name: "南非", nameEn: "South Africa", gini: 0.63, color: "#d85a5a" },
+  { name: "瑞典", year: 2023, gini: 0.293, color: "#6bae8a" },
+  { name: "德国", year: 2022, gini: 0.337, color: "#5a9ad8" },
+  DEFAULT_COUNTRY,
+  { name: "巴西", year: 2024, gini: 0.503, color: "#d47850" },
+  { name: "南非", year: 2022, gini: 0.541, color: "#d85a5a" },
 ];
 
 const SVG_SIZE = 500;
@@ -29,36 +34,13 @@ function toSvgY(v: number): number {
   return PAD + PLOT - v * PLOT;
 }
 
-function lorenzPoints(gini: number): [number, number][] {
-  const alpha = 1 / (1 - gini * 0.8);
-  const pts: [number, number][] = [];
-  for (let i = 0; i <= 100; i++) {
-    const x = i / 100;
-    pts.push([x, Math.pow(x, alpha)]);
-  }
-  return pts;
-}
-
-function buildPath(points: [number, number][]): string {
+function buildPath(points: { x: number; y: number }[]): string {
   return points
-    .map((p, i) => `${i === 0 ? "M" : "L"}${toSvgX(p[0]).toFixed(1)},${toSvgY(p[1]).toFixed(1)}`)
+    .map(
+      (point, i) =>
+        `${i === 0 ? "M" : "L"}${toSvgX(point.x).toFixed(1)},${toSvgY(point.y).toFixed(1)}`
+    )
     .join(" ");
-}
-
-function buildAreaPath(gini: number): string {
-  const pts = lorenzPoints(gini);
-  const lorenzPath = pts
-    .map((p, i) => `${i === 0 ? "M" : "L"}${toSvgX(p[0]).toFixed(1)},${toSvgY(p[1]).toFixed(1)}`)
-    .join(" ");
-  return `${lorenzPath} L${toSvgX(1).toFixed(1)},${toSvgY(1).toFixed(1)} Z`;
-}
-
-function inequalityLabel(gini: number): string {
-  if (gini < 0.2) return "绝对平等";
-  if (gini < 0.3) return "比较平等";
-  if (gini < 0.4) return "相对合理";
-  if (gini < 0.5) return "差距较大";
-  return "差距悬殊";
 }
 
 function lerpColor(gini: number): string {
@@ -70,13 +52,14 @@ function lerpColor(gini: number): string {
 }
 
 export function LorenzCurve() {
-  const [gini, setGini] = useState(0.39);
-  const [selectedCountry, setSelectedCountry] = useState<string | null>("美国");
+  const [gini, setGini] = useState(DEFAULT_COUNTRY.gini);
+  const [selectedCountry, setSelectedCountry] = useState<string | null>(DEFAULT_COUNTRY.name);
+  const baseId = useId();
+  const areaId = `${baseId}-area`;
+  const sliderId = `${baseId}-gini`;
 
   const curveColor = useMemo(() => lerpColor(gini), [gini]);
-  const points = useMemo(() => lorenzPoints(gini), [gini]);
-  const curvePath = useMemo(() => buildPath(points), [points]);
-  const areaPath = useMemo(() => buildAreaPath(gini), [gini]);
+  const curvePath = useMemo(() => buildPath(createLorenzCurvePoints(gini)), [gini]);
 
   const selectCountry = (c: CountryData) => {
     setSelectedCountry(c.name);
@@ -114,9 +97,7 @@ export function LorenzCurve() {
   const countryPoints = useMemo(
     () =>
       COUNTRIES.map((c) => {
-        const pts = lorenzPoints(c.gini);
-        const mid = pts[50] ?? [0.5, 0.5];
-        return { ...c, midX: toSvgX(mid[0]), midY: toSvgY(mid[1]) };
+        return { ...c, midX: toSvgX(0.5), midY: toSvgY(getLorenzIncomeShare(0.5, c.gini)) };
       }),
     []
   );
@@ -133,10 +114,7 @@ export function LorenzCurve() {
               className="font-display text-[2.4rem] leading-none font-bold"
               style={{ color: curveColor }}
             >
-              {gini.toFixed(2)}
-            </span>
-            <span className="text-fg-muted font-mono text-[10px] tracking-wider uppercase">
-              {inequalityLabel(gini)}
+              {gini.toFixed(3)}
             </span>
           </div>
         </div>
@@ -146,14 +124,10 @@ export function LorenzCurve() {
           className="w-full"
           style={{ maxWidth: 500 }}
           role="img"
-          aria-label={`洛伦兹曲线图，基尼系数 ${gini.toFixed(2)}，${inequalityLabel(gini)}`}
+          aria-label={`洛伦兹曲线图，基尼系数 ${gini.toFixed(3)}`}
         >
           <defs>
-            <linearGradient id="lorenz-gradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#3b82f6" />
-              <stop offset="100%" stopColor="#ef4444" />
-            </linearGradient>
-            <linearGradient id="area-fill" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={areaId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={curveColor} stopOpacity={0.15} />
               <stop offset="100%" stopColor={curveColor} stopOpacity={0.03} />
             </linearGradient>
@@ -163,15 +137,15 @@ export function LorenzCurve() {
 
           <line
             x1={PAD}
-            y1={PAD}
+            y1={PAD + PLOT}
             x2={PAD + PLOT}
-            y2={PAD + PLOT}
+            y2={PAD}
             stroke="rgba(200,164,90,0.2)"
             strokeWidth={1}
             strokeDasharray="6 4"
           />
 
-          <path d={areaPath} fill="url(#area-fill)" />
+          <path d={`${curvePath} Z`} fill={`url(#${areaId})`} />
 
           <path
             d={curvePath}
@@ -271,40 +245,23 @@ export function LorenzCurve() {
           >
             累计收入百分比
           </text>
-
-          <text
-            x={toSvgX(0.72)}
-            y={toSvgY(0.72) - 10}
-            fill="var(--color-fg-muted)"
-            fontSize={10}
-            fontFamily="var(--font-mono)"
-            transform={`rotate(-45,${toSvgX(0.72)},${toSvgY(0.72) - 10})`}
-          >
-            完全平等线
-          </text>
-          <text
-            x={toSvgX(0.55)}
-            y={toSvgY(Math.pow(0.55, 1 / (1 - gini * 0.8))) + 18}
-            fill={curveColor}
-            fontSize={10}
-            fontFamily="var(--font-mono)"
-            opacity={0.8}
-          >
-            洛伦兹曲线
-          </text>
         </svg>
 
+        <p className="text-fg-secondary text-sm">
+          基尼系数等于曲线与平等虚线之间的面积除以平等虚线下的面积。
+        </p>
         <div className="mt-4">
-          <label htmlFor="gini-slider" className="data-label block">
-            基尼系数: {gini.toFixed(2)}
+          <label htmlFor={sliderId} className="data-label block">
+            基尼系数
           </label>
           <input
-            id="gini-slider"
+            id={sliderId}
             type="range"
-            min={0.05}
-            max={0.85}
-            step={0.01}
+            min={0}
+            max={1}
+            step={0.001}
             value={gini}
+            aria-valuetext={gini.toFixed(3)}
             onChange={(e) => {
               setGini(Number(e.target.value));
               setSelectedCountry(null);
@@ -321,7 +278,9 @@ export function LorenzCurve() {
           {COUNTRIES.map((c) => (
             <button
               key={c.name}
+              type="button"
               onClick={() => selectCountry(c)}
+              aria-pressed={selectedCountry === c.name}
               className={`sim-button ${selectedCountry === c.name ? "!border-opacity-60" : ""}`}
               style={
                 selectedCountry === c.name
@@ -329,15 +288,21 @@ export function LorenzCurve() {
                   : undefined
               }
             >
-              {c.name}
-              <span className="ml-1 opacity-50">{c.gini.toFixed(2)}</span>
+              {c.name} {c.year}
+              <span className="ml-1 opacity-70">{c.gini.toFixed(3)}</span>
             </button>
           ))}
         </div>
 
         <div className="border-border-faint mt-4 border-t pt-3">
           <p className="text-fg-muted text-xs leading-relaxed">
-            A 区域（洛伦兹曲线与完全平等线之间）越大，不平等程度越高。 基尼系数 = A / (A + B)。
+            国家示例取自各年份调查。图中以相应的基尼系数绘制模型曲线。实际分布可有不同形状，调查口径也可能按收入或消费支出统计。{" "}
+            <a
+              className="text-accent-gold underline"
+              href="https://data.worldbank.org/indicator/SI.POV.GINI?locations=SE-DE-US-BR-ZA"
+            >
+              世界银行基尼指数
+            </a>
           </p>
         </div>
       </div>

@@ -54,6 +54,7 @@ export const SECTION_META: Record<Section, { label: string; color: string }> = {
 /** Curated exits when a query returns nothing — never a dead-end page. */
 export const SEARCH_NO_RESULTS_EXITS = [
   { href: "/read", label: "阅读路线" },
+  { href: "/labs", label: "互动实验" },
   { href: "/daily", label: "每日知识" },
   { href: "/curiosities", label: "奇趣知识" },
   { href: "/curiosities?filter=cross-domain", label: "跨学科巧合" },
@@ -102,12 +103,15 @@ export interface SearchResult {
   url: string;
   section: string;
   kind: string;
+  preview?: string;
   /** Prose around the match. Present only for body-phrase hits. */
   snippet?: string;
   /** Where the match starts inside `snippet`. */
   matchStart?: number;
   /** How many characters of `snippet` are the match. Absent on title hits. */
   matchLength?: number;
+  /** An optional browser fragment for the match, scoped to this same article. */
+  passageHash?: string;
 }
 
 /** The highest-ranked hit determines the first domain shown; each domain keeps

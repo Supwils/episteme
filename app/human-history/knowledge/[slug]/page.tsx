@@ -5,8 +5,11 @@ import Link from "next/link";
 import { serializeJsonLd } from "@/lib/jsonld";
 import { notFound } from "next/navigation";
 import { getAllArticles, getArticleBySlug } from "@/lib/knowledge-base";
-import { fencedCode, splitMarkdownFences } from "@/lib/markdown-fences";
-import { parseHeadingLine, takeHeadingId } from "@/lib/markdown-heading";
+import {
+  historyKnowledgeBlocks,
+  historyKnowledgeInline,
+  type HistoryKnowledgeBlock,
+} from "@/lib/history-knowledge-markdown";
 import { resolveWikiLink } from "@/lib/wiki-link-index";
 import { SITE_URL } from "@/lib/constants";
 import { Backlinks } from "@/components/Backlinks";
@@ -54,156 +57,111 @@ export async function generateMetadata({ params }: Props) {
 
 type LinkResolver = (target: string) => string | null;
 
-function renderMarkdown(content: string, resolveLink: LinkResolver): React.ReactNode {
-  const renderInline = (text: string): React.ReactNode => {
-    const parts = text.split(/(\*\*[^*]+\*\*|\[\[[^\]]+\]\]|\[[^\]]+\]\([^)]+\))/g);
-    return parts.map((part, i) => {
-      if (part.startsWith("**") && part.endsWith("**")) {
-        return <strong key={i}>{part.slice(2, -2)}</strong>;
-      }
-      // `[[name]]` / `[[name|label]]` wiki-links resolve against the cross-domain
-      // index (KB articles included). Unresolved targets render as plain text.
-      const wiki = part.match(/^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]$/);
-      if (wiki) {
-        const label = (wiki[2] ?? wiki[1])!.trim();
-        const href = resolveWikiLink(wiki[1]!.trim(), "human-history");
-        return href ? (
-          <Link
-            key={i}
-            href={href}
-            style={{ color: "#7fb2dd", textDecoration: "underline", textUnderlineOffset: "2px" }}
-          >
-            {label}
-          </Link>
-        ) : (
-          label
-        );
-      }
-      const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-      if (link) {
-        const href = resolveLink(link[2]!);
-        if (href) {
-          return (
-            <Link
-              key={i}
-              href={href}
-              style={{ color: "#7fb2dd", textDecoration: "underline", textUnderlineOffset: "2px" }}
-            >
-              {link[1]}
-            </Link>
-          );
-        }
-        return link[1];
-      }
-      return part;
-    });
-  };
+function renderHistoryInline(text: string, resolveLink: LinkResolver): React.ReactNode {
+  return historyKnowledgeInline(text).map((part, index) => {
+    if (part.kind === "strong") return <strong key={index}>{part.text}</strong>;
+    if (part.kind !== "wiki" && part.kind !== "link") return part.text;
+    const href =
+      part.kind === "wiki"
+        ? resolveWikiLink(part.target, "human-history")
+        : resolveLink(part.target);
+    return href ? (
+      <Link
+        key={index}
+        href={href}
+        style={{ color: "#7fb2dd", textDecoration: "underline", textUnderlineOffset: "2px" }}
+      >
+        {part.text}
+      </Link>
+    ) : (
+      part.text
+    );
+  });
+}
 
-  const blocks = splitMarkdownFences(content).flatMap(({ text, fenced }) =>
-    fenced ? [text] : text.split("\n\n")
+function renderHistoryTable(rows: string[][], index: number, resolveLink: LinkResolver) {
+  return (
+    <div key={index} className="kb-detail-table-wrap">
+      <table className="kb-detail-table">
+        <tbody>
+          {rows.map((row, ri) => (
+            <tr key={ri}>
+              {row.map((cell, ci) =>
+                ri === 0 ? (
+                  <th key={ci}>{renderHistoryInline(cell, resolveLink)}</th>
+                ) : (
+                  <td key={ci}>{renderHistoryInline(cell, resolveLink)}</td>
+                )
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
-  const headingIds = new Set<string>();
-  return blocks.map((block, i) => {
-    const diagram = fencedCode(block);
-    if (diagram) {
+}
+
+function renderHistoryBlock(
+  block: HistoryKnowledgeBlock,
+  index: number,
+  resolveLink: LinkResolver
+) {
+  const inline = (text: string) => renderHistoryInline(text, resolveLink);
+  switch (block.kind) {
+    case "diagram":
       return (
         <pre
-          key={i}
+          key={index}
           tabIndex={0}
           className="my-6 overflow-x-auto rounded-md p-4 font-mono text-sm"
           style={{ backgroundColor: "var(--bg-elev)", color: "var(--parchment)" }}
         >
-          <code>{diagram.code}</code>
+          <code>{block.text}</code>
         </pre>
       );
-    }
-    const text = block.trim();
-    if (!text) return null;
-
-    if (text.startsWith("# ")) {
-      return null;
-    }
-    const heading = text.match(/^(#{2,4}) ([\s\S]+)$/);
-    if (heading) {
-      const Tag = `h${heading[1]!.length}` as "h2" | "h3" | "h4";
-      const parsed = parseHeadingLine(heading[2]!);
+    case "heading": {
+      const Tag = `h${block.level}` as const;
       return (
-        <Tag
-          key={i}
-          id={takeHeadingId(parsed.id, headingIds)}
-          className={`kb-detail-${Tag} scroll-mt-24`}
-        >
-          {parsed.text}
+        <Tag key={index} id={block.id} className={`kb-detail-${Tag} scroll-mt-24`}>
+          {block.text}
         </Tag>
       );
     }
-    if (text.startsWith("> ")) {
-      const lines = text.split("\n").map((l) => l.replace(/^>\s?/, ""));
+    case "quote":
       return (
-        <blockquote key={i} className="kb-detail-quote">
-          {lines.map((line, li) => (
-            <p key={li}>{renderInline(line)}</p>
+        <blockquote key={index} className="kb-detail-quote">
+          {block.lines.map((line, li) => (
+            <p key={li}>{inline(line)}</p>
           ))}
         </blockquote>
       );
-    }
-    if (text.startsWith("---")) {
-      return <hr key={i} className="kb-detail-hr" />;
-    }
-    if (text.startsWith("- ") || text.startsWith("* ")) {
-      const items = text.split("\n");
+    case "rule":
+      return <hr key={index} className="kb-detail-hr" />;
+    case "list": {
+      const Tag = block.ordered ? "ol" : "ul";
       return (
-        <ul key={i} className="kb-detail-list">
-          {items.map((item, li) => (
-            <li key={li}>{renderInline(item.replace(/^[-*]\s*/, ""))}</li>
+        <Tag key={index} className={block.ordered ? "kb-detail-olist" : "kb-detail-list"}>
+          {block.items.map((item, li) => (
+            <li key={li}>{inline(item)}</li>
           ))}
-        </ul>
+        </Tag>
       );
     }
-    if (/^\d+\.\s/.test(text)) {
-      const items = text.split("\n");
+    case "table":
+      return renderHistoryTable(block.rows, index, resolveLink);
+    case "paragraph":
       return (
-        <ol key={i} className="kb-detail-olist">
-          {items.map((item, li) => (
-            <li key={li}>{renderInline(item.replace(/^\d+\.\s*/, ""))}</li>
-          ))}
-        </ol>
+        <p key={index} className="kb-detail-p">
+          {inline(block.text)}
+        </p>
       );
-    }
-    if (text.startsWith("| ")) {
-      const rows = text.split("\n").filter((r) => !r.match(/^\|[\s-|]+\|$/));
-      return (
-        <div key={i} className="kb-detail-table-wrap">
-          <table className="kb-detail-table">
-            <tbody>
-              {rows.map((row, ri) => {
-                const cells = row
-                  .split("|")
-                  .filter(Boolean)
-                  .map((c) => c.trim());
-                return (
-                  <tr key={ri}>
-                    {cells.map((cell, ci) =>
-                      ri === 0 ? (
-                        <th key={ci}>{renderInline(cell)}</th>
-                      ) : (
-                        <td key={ci}>{renderInline(cell)}</td>
-                      )
-                    )}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      );
-    }
-    return (
-      <p key={i} className="kb-detail-p">
-        {renderInline(text)}
-      </p>
-    );
-  });
+  }
+}
+
+function renderMarkdown(content: string, resolveLink: LinkResolver): React.ReactNode {
+  return historyKnowledgeBlocks(content).map((block, index) =>
+    renderHistoryBlock(block, index, resolveLink)
+  );
 }
 
 export default async function KnowledgeArticlePage({ params }: Props) {

@@ -15,6 +15,29 @@ afterEach(() => {
 });
 
 describe("sharing a learning route", () => {
+  it("opens the copied planner route after visiting a homepage confluence", async () => {
+    const source =
+      "/?confluence=ai-governance&confluenceMinutes=45&source=home-confluence&view=compact#knowledge-confluence";
+    window.history.replaceState(null, "", source);
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    render(
+      <LearningRouteShareButton
+        state={{ ...state, mode: "all-nodes", targetId: "lifescience:darwin" }}
+      />
+    );
+    fireEvent.click(screen.getByRole("button", { name: "复制当前路线链接" }));
+    await screen.findByRole("button", { name: "路线链接已复制" });
+    const url = new URL(writeText.mock.calls[0]![0]);
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      view: "compact",
+      learn: "all",
+      learnTarget: "lifescience:darwin",
+    });
+    expect(url.hash).toBe("#knowledge-continuum");
+    expect(window.location.href).toBe(new URL(source, url.origin).href);
+  });
+
   it("gives the homepage landing point a server-rendered target", () => {
     const markup = renderToStaticMarkup(<DeferredHomeKnowledgeContinuum />);
     const serverDocument = new DOMParser().parseFromString(markup, "text/html");

@@ -74,6 +74,56 @@ afterEach(() => {
 });
 
 describe("KnowledgeJourneyLibrary", () => {
+  it("renders an archived target with an ordinary object method name as unavailable", async () => {
+    const old = { ...plan, target: { ...plan.target, id: "constructor", label: "旧路线" } };
+    saveKnowledgeGapJourney(old);
+    vi.mocked(fetch).mockResolvedValueOnce(
+      Response.json({ plans: [], unavailableTargetIds: ["constructor"] })
+    );
+    render(
+      <KnowledgeJourneyLibrary knownIds={[]} masteredIds={new Set()} onOpenJourney={vi.fn()} />
+    );
+    fireEvent.click(screen.getByRole("button", { name: "打开档案库" }));
+    await screen.findByText("版本不可核对");
+    expect(screen.getByRole("button", { name: "导出路线档案" })).toHaveProperty("disabled", false);
+  });
+
+  it("checks healthy journeys alongside an archived ID outside the request limit", async () => {
+    const oversized = "x".repeat(201);
+    saveKnowledgeGapJourney({ ...plan, target: { ...plan.target, id: oversized } });
+    saveKnowledgeGapJourney(plan);
+    render(
+      <KnowledgeJourneyLibrary knownIds={[]} masteredIds={new Set()} onOpenJourney={vi.fn()} />
+    );
+    fireEvent.click(screen.getByRole("button", { name: "打开档案库" }));
+    await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+    const body = JSON.parse(String(vi.mocked(fetch).mock.calls[0]![1]?.body));
+    expect(body.journeys).toEqual([{ targetId: plan.target.id, minutes: plan.totalMinutes }]);
+    expect(window.localStorage.getItem(KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY)).toContain(oversized);
+  });
+
+  it("withdraws the old migration when the updated profile cannot be checked", async () => {
+    saveKnowledgeGapJourney(plan);
+    const revised = { ...plan, version: { ...plan.version, fingerprint: "revised" } };
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(Response.json({ plans: [revised], unavailableTargetIds: [] }))
+      .mockRejectedValueOnce(new Error("offline"));
+    const library = (knownIds: string[]) => (
+      <KnowledgeJourneyLibrary
+        knownIds={knownIds}
+        masteredIds={new Set(knownIds)}
+        onOpenJourney={vi.fn()}
+      />
+    );
+    const { rerender } = render(library([]));
+    fireEvent.click(screen.getByRole("button", { name: "打开档案库" }));
+    await screen.findByRole("button", { name: "迁移当前路线" });
+    rerender(library(["root"]));
+    await screen.findByRole("alert");
+    expect(screen.queryByRole("button", { name: "迁移当前路线" })).toBeNull();
+    expect(screen.getByLabelText("target路线档案")).toBeDefined();
+  });
+
   it.each(["edges", "relationReleases"])(
     "preserves healthy local journeys when another journey has malformed %s",
     (field) => {

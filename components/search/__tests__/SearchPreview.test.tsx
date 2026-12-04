@@ -57,12 +57,15 @@ describe("search result previews", () => {
   it("offers graph location only for hits with a verified target", () => {
     const view = render(
       <SearchPreview
-        result={{ ...result, graphAvailable: true, snippet: "正文" }}
+        result={{ ...result, graphAvailable: true, snippet: "正文", passageHash: "#section" }}
         onNavigate={vi.fn()}
       />
     );
     expect(screen.getByRole("link", { name: "在图谱中定位" }).getAttribute("href")).toBe(
       `/knowledge-graph?at=${encodeURIComponent(result.url)}&source=search`
+    );
+    expect(screen.getByRole("link", { name: "打开 ↵" }).getAttribute("href")).toBe(
+      `${result.url}#section`
     );
     view.rerender(
       <SearchPreview result={{ ...result, snippet: "无图谱目标" }} onNavigate={vi.fn()} />
@@ -82,6 +85,41 @@ describe("search result previews", () => {
     render(<SearchPreview result={result} onNavigate={vi.fn()} />);
     expect(await screen.findByText("退相干使干涉难以观测，却没有选出唯一结果。")).toBeTruthy();
     expect(screen.getByRole("link", { name: "打开 ↵" }).getAttribute("href")).toBe(result.url);
+  });
+
+  it("shows the interactive description directly and opens the exact anchor", () => {
+    const url = "/computer-science/algorithms/graph-traversal#article-interactive-graph-traversal";
+    const onNavigate = vi.fn();
+    render(
+      <SearchPreview
+        result={{
+          ...result,
+          title: "图遍历实验",
+          url,
+          kind: "experiment",
+          section: "computer-science",
+          preview: "对照 BFS 最短路径和 DFS 回溯。",
+        }}
+        onNavigate={onNavigate}
+      />
+    );
+    expect(screen.getByText("对照 BFS 最短路径和 DFS 回溯。")).toBeTruthy();
+    expect(loadLinkPreviews).not.toHaveBeenCalled();
+    const link = screen.getByRole("link", { name: "打开 ↵" });
+    expect(link.getAttribute("href")).toBe(url);
+    fireEvent.click(link);
+    expect(onNavigate).toHaveBeenCalledWith(url);
+  });
+
+  it("looks up an older result by its article path without dropping its navigation fragment", async () => {
+    vi.mocked(loadLinkPreviews).mockResolvedValue({
+      [result.url]: { t: result.title, e: "资料导语", d: "universe-physics" },
+    });
+    const url = `${result.url}?view=reading#experiment`;
+    render(<SearchPreview result={{ ...result, url }} onNavigate={vi.fn()} />);
+    expect(await screen.findByText("资料导语")).toBeTruthy();
+    expect(loadLinkPreviews).toHaveBeenCalledWith(result.url);
+    expect(screen.getByRole("link", { name: "打开 ↵" }).getAttribute("href")).toBe(url);
   });
 
   it("does not let a late shard replace the newly selected result", async () => {

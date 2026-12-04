@@ -9,7 +9,7 @@ export function AuctionSimulator() {
   const reduce = useReducedMotion();
   const [type, setType] = useState<AuctionType>("english");
   const [numBidders, setNumBidders] = useState(4);
-  const [currentPrice, setCurrentPrice] = useState(0);
+  const [currentPrice, setCurrentPrice] = useState<number | null>(null);
   const [bids, setBids] = useState<number[]>([]);
   const [winner, setWinner] = useState<number | null>(null);
   const [running, setRunning] = useState(false);
@@ -24,60 +24,69 @@ export function AuctionSimulator() {
     };
   }, []);
 
-  const startAuction = () => {
-    if (intervalRef.current !== null) clearInterval(intervalRef.current);
+  function stopTimer() {
+    if (intervalRef.current !== null) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+  }
 
-    trueValues.current = Array.from({ length: numBidders }, () =>
-      Math.round(50 + Math.random() * 150)
-    );
+  function clearRound() {
+    stopTimer();
     setBids([]);
     setWinner(null);
     setLog([]);
+    setCurrentPrice(null);
+    setRunning(false);
+  }
+
+  const startAuction = () => {
+    clearRound();
+    trueValues.current = Array.from({ length: numBidders }, () =>
+      Math.round(50 + Math.random() * 150)
+    );
     setRunning(true);
 
     if (type === "english") {
       let price = 10;
+      setCurrentPrice(price);
       intervalRef.current = setInterval(() => {
         const activeBidders = trueValues.current.filter((v) => v > price);
+        setCurrentPrice(price);
         if (activeBidders.length <= 1) {
-          if (intervalRef.current !== null) clearInterval(intervalRef.current);
-          intervalRef.current = null;
+          stopTimer();
           const winIdx = trueValues.current.findIndex((v) => v > price);
           const outcome =
             winIdx < 0 ? "无人接受当前报价，流拍" : `赢家: 玩家${winIdx + 1}，成交价: ¥${price}`;
           setWinner(winIdx < 0 ? null : winIdx);
-          setCurrentPrice(price);
           setLog((prev) => [...prev, outcome]);
           setRunning(false);
           return;
         }
         const round = `当前价: ¥${price}，剩余竞拍者: ${activeBidders.length}`;
         price += Math.round(5 + Math.random() * 10);
-        setCurrentPrice(price);
         setLog((prev) => [...prev.slice(-15), round]);
       }, 300);
     } else if (type === "dutch") {
       let price = 200;
+      setCurrentPrice(price);
       intervalRef.current = setInterval(() => {
-        price -= Math.round(3 + Math.random() * 8);
-        if (price <= 0) {
-          if (intervalRef.current !== null) clearInterval(intervalRef.current);
-          intervalRef.current = null;
+        price = Math.max(0, price - Math.round(3 + Math.random() * 8));
+        setCurrentPrice(price);
+        if (price === 0) {
+          stopTimer();
           setLog((prev) => [...prev, "价格降至0，流拍"]);
           setRunning(false);
           return;
         }
-        const bidder = trueValues.current.findIndex((v, i) => v >= price && Math.random() > 0.3);
+        const bidder = trueValues.current.findIndex((v) => v >= price && Math.random() > 0.3);
         if (bidder >= 0) {
-          if (intervalRef.current !== null) clearInterval(intervalRef.current);
-          intervalRef.current = null;
+          stopTimer();
           setWinner(bidder);
-          setCurrentPrice(price);
           setLog((prev) => [...prev, `玩家${bidder + 1} 在 ¥${price} 拍下！`]);
           setRunning(false);
           return;
         }
-        setCurrentPrice(price);
         setLog((prev) => [...prev.slice(-15), `荷兰式降价: ¥${price}`]);
       }, 200);
     } else {
@@ -104,7 +113,12 @@ export function AuctionSimulator() {
         {(["english", "dutch", "sealed"] as const).map((t) => (
           <button
             key={t}
-            onClick={() => setType(t)}
+            type="button"
+            onClick={() => {
+              if (t === type) return;
+              clearRound();
+              setType(t);
+            }}
             aria-pressed={type === t}
             className={`sim-button ${type === t ? "!bg-accent-gold/20 !border-accent-gold/50" : ""}`}
           >
@@ -123,12 +137,16 @@ export function AuctionSimulator() {
           min="2"
           max="8"
           value={numBidders}
-          onChange={(e) => setNumBidders(Number(e.target.value))}
+          onChange={(event) => {
+            clearRound();
+            setNumBidders(Number(event.target.value));
+          }}
           className="sim-slider"
         />
       </div>
 
       <button
+        type="button"
         onClick={startAuction}
         disabled={running}
         className="sim-button mb-4 w-full disabled:opacity-40"
@@ -136,7 +154,7 @@ export function AuctionSimulator() {
         {running ? "进行中..." : "开始拍卖"}
       </button>
 
-      {currentPrice > 0 && (
+      {currentPrice !== null && (
         <div className="data-panel mb-4">
           <span className="data-label">当前价格</span>
           <span className="data-value">¥{currentPrice}</span>
@@ -145,7 +163,7 @@ export function AuctionSimulator() {
 
       {winner !== null && winner >= 0 && (
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           className="info-card info-card-green mb-4"
           role="status"

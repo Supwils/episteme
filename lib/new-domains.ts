@@ -101,10 +101,10 @@ export const COMPUTER_SCIENCE: FullDomainConfig = {
   tools: [
     {
       href: "/computer-science/cache-locality-lab",
-      label: "缓存步长示意",
+      label: "缓存命中与替换",
       icon: "▦",
       accent: "#4f9cf0",
-      description: "改访问步长，看同一小块内存里命中怎么变。不是测速，也不是攻击",
+      description: "逐次查看缓存访问，比较步长、组相联方式和未命中原因",
     },
   ],
 };
@@ -167,7 +167,7 @@ export const POLITICAL_SCIENCE: FullDomainConfig = {
       label: "席位与否决示意",
       icon: "⚖",
       accent: "#c25b5b",
-      description: "改赞成票和否决者人数，看示意议案过不过。不是选举预测器，不跟踪选民",
+      description: "用同一场表决对照全体席位、出席人数和实投票数三种分母",
     },
   ],
 };
@@ -230,7 +230,7 @@ export const EARTH_SCIENCE: FullDomainConfig = {
       label: "水量平衡示意",
       icon: "💧",
       accent: "#4f9d76",
-      description: "改降水、蒸散发和径流，看储蓄项怎么变。不是气候预测，也不是洪水预警",
+      description: "算单期水量账，并比较相同年雨量在不同月份分配时的蒸散、溢流和储水",
     },
   ],
 };
@@ -396,10 +396,10 @@ export const CHEMISTRY: FullDomainConfig = {
   tools: [
     {
       href: "/chemistry/equilibrium-lab",
-      label: "平衡方向示意",
+      label: "化学平衡与速率",
       icon: "⇌",
       accent: "#e08a3c",
-      description: "改反应商和平衡常数，看净变化朝哪一侧。不是测定，也不是操作步骤",
+      description: "比较反应商与平衡常数，再看催化怎样影响趋近平衡的速度",
     },
   ],
 };
@@ -915,7 +915,7 @@ export const EDUCATION: FullDomainConfig = {
       label: "遗忘与间隔练习示意",
       icon: "◌",
       accent: "#4a7c9b",
-      description: "对照集中与间隔。即时更熟不是延迟还在，示意不是背词器",
+      description: "比较 26 组实验条件，分别改变复习间隔与测验延迟，读取实测比较和回忆拟合曲线",
     },
     {
       href: "/education/classroom-talk-lab",
@@ -999,14 +999,14 @@ export const ENGINEERING: FullDomainConfig = {
       label: "电网潮流模拟器",
       icon: "⚡",
       accent: "#e08a3c",
-      description: "在五节点教学电网上调节火电、风电与负荷，看功率怎样挤进走廊",
+      description: "在五节点教学电网上对照单条线路停用前后的潮流方向、功率和负载率",
     },
     {
       href: "/engineering/structure-lab",
       label: "结构受力实验室",
       icon: "🌉",
       accent: "#c08a52",
-      description: "移动简支梁上的集中力，观察反力与弯矩图",
+      description: "在简支梁上叠加集中力与均布载荷，联动读取剪力、弯矩和峰值位置",
     },
     {
       href: "/engineering/materials-profile",

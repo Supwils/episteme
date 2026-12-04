@@ -12,6 +12,7 @@ export interface SearchHit {
   kind: string;
   score: number;
   graphAvailable?: boolean;
+  preview?: string;
 }
 
 export interface SearchEngine {
@@ -51,6 +52,7 @@ export function loadEngine(artifact: SearchIndexArtifact): SearchEngine {
           kind: doc.k,
           score: result.score,
           graphAvailable: doc.g === 1,
+          ...(typeof doc.d === "string" && doc.d ? { preview: doc.d } : {}),
         });
         if (scanned.length >= window) break;
       }

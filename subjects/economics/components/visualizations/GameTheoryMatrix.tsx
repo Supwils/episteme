@@ -1,50 +1,46 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
+import {
+  solveNashEquilibria,
+  STRATEGY_INDICES,
+  type PayoffMatrix,
+  type StrategyIndex,
+} from "@/subjects/economics/lib/nash-equilibrium";
+import { PRISONERS_DILEMMA_PAYOFFS } from "@/subjects/economics/lib/prisoners-dilemma";
 
-type Strategy = "cooperate" | "defect";
 type GameType = "prisoner" | "chicken" | "stag-hunt";
 
 interface GameConfig {
-  id: GameType;
   label: string;
   labelEn: string;
   description: string;
-  payoffs: [number, number][][];
-  nashEquilibria: [number, number][];
-  dominantStrategy: { A: Strategy | null; B: Strategy | null };
+  strategies: readonly [string, string];
+  payoffs: PayoffMatrix<number>;
+  dominantStrategy: StrategyIndex | null;
   insight: string;
 }
 
 const GAMES: Record<GameType, GameConfig> = {
   prisoner: {
-    id: "prisoner",
     label: "囚徒困境",
     labelEn: "Prisoner's Dilemma",
     description:
       "两个囚犯面临合作或背叛的选择。尽管双方合作能获得更好的集体结果，但个体理性导致双方都选择背叛。",
-    payoffs: [
-      [
-        [3, 3],
-        [0, 5],
-      ],
-      [
-        [5, 0],
-        [1, 1],
-      ],
-    ],
-    nashEquilibria: [[1, 1]],
-    dominantStrategy: { A: "defect", B: "defect" },
+    strategies: ["合作", "背叛"],
+    payoffs: PRISONERS_DILEMMA_PAYOFFS,
+    dominantStrategy: 1,
     insight:
       "个体理性 ≠ 集体理性。纳什均衡（背叛, 背叛）是帕累托次优的，这揭示了市场失灵的根源之一。",
   },
   chicken: {
-    id: "chicken",
     label: "胆小鬼博弈",
     labelEn: "Game of Chicken",
     description:
       "两辆车相向而行，谁先转向谁是\u201C胆小鬼\u201D。如果都不转向则两败俱伤。这描述了核威慑、价格战等对峙场景。",
+    strategies: ["转向", "直行"],
     payoffs: [
       [
         [0, 0],
@@ -55,20 +51,16 @@ const GAMES: Record<GameType, GameConfig> = {
         [-5, -5],
       ],
     ],
-    nashEquilibria: [
-      [0, 1],
-      [1, 0],
-    ],
-    dominantStrategy: { A: null, B: null },
+    dominantStrategy: null,
     insight:
       "两个纯策略纳什均衡都存在——关键是谁先行动或做出承诺。这解释了为什么\u201C疯狂\u201D有时是理性策略。",
   },
   "stag-hunt": {
-    id: "stag-hunt",
     label: "猎鹿博弈",
     labelEn: "Stag Hunt",
     description:
       "两个猎人可以合作猎鹿（高收益但需要双方合作）或单独猎兔（低收益但有保障）。这描述了信任与协作的困境。",
+    strategies: ["猎鹿", "猎兔"],
     payoffs: [
       [
         [5, 5],
@@ -79,64 +71,23 @@ const GAMES: Record<GameType, GameConfig> = {
         [3, 3],
       ],
     ],
-    nashEquilibria: [
-      [0, 0],
-      [1, 1],
-    ],
-    dominantStrategy: { A: null, B: null },
-    insight: "存在两个纳什均衡——合作是帕累托最优，但需要信任。这说明了社会契约和制度信任的重要性。",
+    dominantStrategy: null,
+    insight:
+      "两人都猎鹿和两人都猎兔是两个纯策略均衡。共同猎鹿的收益更高，但每个人都得相信对方也会猎鹿。",
   },
 };
 
-const STRATEGY_LABELS: Record<Strategy, { cn: string; en: string; color: string }> = {
-  cooperate: { cn: "合作", en: "COOPERATE", color: "#6bae8a" },
-  defect: { cn: "背叛", en: "DEFECT", color: "#d47850" },
-};
+const STRATEGY_COLORS = ["#6bae8a", "#d47850"] as const;
 
 export function GameTheoryMatrix() {
   const [gameType, setGameType] = useState<GameType>("prisoner");
-  const [playerA, setPlayerA] = useState<Strategy | null>(null);
-  const [playerB, setPlayerB] = useState<Strategy | null>(null);
-  const [revealed, setRevealed] = useState(false);
-  const reduce = useReducedMotion();
+  const [selection, setSelection] = useState<[StrategyIndex, StrategyIndex] | null>(null);
+  const reduce = usePrefersReducedMotion();
 
   const game = GAMES[gameType];
-
-  const handleGameChange = useCallback((type: GameType) => {
-    setGameType(type);
-    setPlayerA(null);
-    setPlayerB(null);
-    setRevealed(false);
-  }, []);
-
-  const handleCellClick = useCallback((row: number, col: number) => {
-    const stratA: Strategy = row === 0 ? "cooperate" : "defect";
-    const stratB: Strategy = col === 0 ? "cooperate" : "defect";
-    setPlayerA(stratA);
-    setPlayerB(stratB);
-    setRevealed(false);
-    setTimeout(() => setRevealed(true), 100);
-  }, []);
-
-  const reset = useCallback(() => {
-    setPlayerA(null);
-    setPlayerB(null);
-    setRevealed(false);
-  }, []);
-
-  const selectedPayoff = useMemo(() => {
-    if (playerA === null || playerB === null) return null;
-    const row = playerA === "cooperate" ? 0 : 1;
-    const col = playerB === "cooperate" ? 0 : 1;
-    return game.payoffs[row]![col]!;
-  }, [playerA, playerB, game]);
-
-  const isNashEquilibrium = useCallback(
-    (row: number, col: number) => {
-      return game.nashEquilibria.some(([r, c]) => r === row && c === col);
-    },
-    [game]
-  );
+  const { pure } = solveNashEquilibria(game.payoffs);
+  const selectedPayoff = selection ? game.payoffs[selection[0]][selection[1]] : null;
+  const dominant = game.dominantStrategy === null ? "无" : game.strategies[game.dominantStrategy];
 
   return (
     <div className="w-full">
@@ -144,7 +95,12 @@ export function GameTheoryMatrix() {
         {(Object.keys(GAMES) as GameType[]).map((type) => (
           <button
             key={type}
-            onClick={() => handleGameChange(type)}
+            type="button"
+            aria-pressed={gameType === type}
+            onClick={() => {
+              setGameType(type);
+              setSelection(null);
+            }}
             className={`sim-button ${gameType === type ? "!bg-accent-gold/20 !border-accent-gold/50" : ""}`}
           >
             {GAMES[type].label}
@@ -161,7 +117,7 @@ export function GameTheoryMatrix() {
       </div>
 
       <div className="mb-6 flex justify-center">
-        <div className="relative">
+        <div className="relative w-full max-w-[340px]">
           <div className="mb-2 text-center">
             <span className="text-fg-muted font-mono text-[10px] tracking-[0.2em] uppercase">
               玩家 B（列）
@@ -178,46 +134,48 @@ export function GameTheoryMatrix() {
               </span>
             </div>
 
-            <div>
-              <div className="mb-[2px] ml-[102px] flex gap-[2px]">
-                {(["cooperate", "defect"] as const).map((s) => (
+            <div className="min-w-0 flex-1">
+              <div className="mb-[2px] grid grid-cols-3 gap-[2px]">
+                <span aria-hidden="true" />
+                {STRATEGY_INDICES.map((column) => (
                   <div
-                    key={`col-header-${s}`}
-                    className="flex h-10 w-[100px] items-center justify-center rounded-t-md font-mono text-[11px] font-semibold tracking-wider uppercase"
+                    key={column}
+                    className="flex h-10 items-center justify-center rounded-t-md font-mono text-[11px] font-semibold tracking-wider"
                     style={{
-                      backgroundColor: `${STRATEGY_LABELS[s].color}15`,
-                      color: STRATEGY_LABELS[s].color,
-                      border: `1px solid ${STRATEGY_LABELS[s].color}30`,
+                      backgroundColor: `${STRATEGY_COLORS[column]}15`,
+                      color: STRATEGY_COLORS[column],
+                      border: `1px solid ${STRATEGY_COLORS[column]}30`,
                       borderBottom: "none",
                     }}
                   >
-                    {STRATEGY_LABELS[s].cn}
+                    {game.strategies[column]}
                   </div>
                 ))}
               </div>
 
-              {(["cooperate", "defect"] as const).map((stratA, row) => (
-                <div key={`row-${row}`} className="flex gap-[2px]">
+              {STRATEGY_INDICES.map((row) => (
+                <div key={row} className="mb-[2px] grid grid-cols-3 gap-[2px]">
                   <div
-                    className="flex h-[72px] w-[100px] items-center justify-center rounded-l-md font-mono text-[11px] font-semibold tracking-wider uppercase"
+                    className="flex h-[72px] items-center justify-center rounded-l-md font-mono text-[11px] font-semibold tracking-wider"
                     style={{
-                      backgroundColor: `${STRATEGY_LABELS[stratA].color}15`,
-                      color: STRATEGY_LABELS[stratA].color,
-                      border: `1px solid ${STRATEGY_LABELS[stratA].color}30`,
+                      backgroundColor: `${STRATEGY_COLORS[row]}15`,
+                      color: STRATEGY_COLORS[row],
+                      border: `1px solid ${STRATEGY_COLORS[row]}30`,
                       borderRight: "none",
                     }}
                   >
-                    {STRATEGY_LABELS[stratA].cn}
+                    {game.strategies[row]}
                   </div>
-                  {(["cooperate", "defect"] as const).map((stratB, col) => {
-                    const payoff = game.payoffs[row]![col]!;
-                    const isNE = isNashEquilibrium(row, col);
-                    const isSelected = playerA === stratA && playerB === stratB;
+                  {STRATEGY_INDICES.map((column) => {
+                    const payoff = game.payoffs[row][column];
+                    const isNE = pure.some(([r, c]) => r === row && c === column);
+                    const isSelected = selection?.[0] === row && selection[1] === column;
                     return (
                       <button
-                        key={`cell-${row}-${col}`}
-                        onClick={() => handleCellClick(row, col)}
-                        className={`game-cell relative flex h-[72px] w-[100px] flex-col items-center justify-center rounded-md border transition-all duration-200 ${
+                        key={column}
+                        type="button"
+                        onClick={() => setSelection([row, column])}
+                        className={`game-cell relative flex h-[72px] flex-col items-center justify-center rounded-md border transition-colors duration-200 ${
                           isNE ? "nash-equilibrium" : ""
                         } ${isSelected ? "ring-1" : ""}`}
                         style={{
@@ -233,7 +191,8 @@ export function GameTheoryMatrix() {
                               : "var(--color-bg-elevated)",
                           ...(isSelected ? { boxShadow: "0 0 0 1px rgba(200,164,90,0.4)" } : {}),
                         }}
-                        aria-label={`${stratA === "cooperate" ? "合作" : "背叛"} vs ${stratB === "cooperate" ? "合作" : "背叛"}: 收益 ${payoff[0]}, ${payoff[1]}${isNE ? " (纳什均衡)" : ""}`}
+                        aria-pressed={isSelected}
+                        aria-label={`玩家 A ${game.strategies[row]}，玩家 B ${game.strategies[column]}，收益 ${payoff[0]}, ${payoff[1]}${isNE ? "（纯策略均衡）" : ""}`}
                       >
                         {isNE && (
                           <span className="text-accent-green bg-bg-elevated absolute -top-1 -right-1 rounded px-1 font-mono text-[7px] tracking-wider uppercase">
@@ -242,19 +201,16 @@ export function GameTheoryMatrix() {
                         )}
                         <span
                           className="font-mono text-sm font-semibold tabular-nums"
-                          style={{ color: STRATEGY_LABELS[stratA].color }}
+                          style={{ color: STRATEGY_COLORS[row] }}
                         >
                           {payoff[0]}
                         </span>
                         <span className="text-fg-disabled font-mono text-[9px]">,</span>
                         <span
                           className="font-mono text-sm font-semibold tabular-nums"
-                          style={{ color: STRATEGY_LABELS[stratB].color }}
+                          style={{ color: STRATEGY_COLORS[column] }}
                         >
                           {payoff[1]}
-                        </span>
-                        <span className="text-fg-disabled mt-0.5 font-mono text-[8px]">
-                          A={payoff[0]} B={payoff[1]}
                         </span>
                       </button>
                     );
@@ -266,11 +222,11 @@ export function GameTheoryMatrix() {
         </div>
       </div>
 
-      {selectedPayoff && revealed && (
+      {selection && selectedPayoff && (
         <motion.div
-          initial={{ opacity: 0, y: 8 }}
+          initial={reduce ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: reduce ? 0 : 0.25 }}
           className="data-panel mb-4"
           role="status"
           aria-live="polite"
@@ -298,19 +254,19 @@ export function GameTheoryMatrix() {
           </div>
           <p className="text-fg-muted text-xs">
             玩家 A:{" "}
-            <span style={{ color: STRATEGY_LABELS[playerA!].color }}>
-              {STRATEGY_LABELS[playerA!].cn}
+            <span style={{ color: STRATEGY_COLORS[selection[0]] }}>
+              {game.strategies[selection[0]]}
             </span>{" "}
             · 玩家 B:{" "}
-            <span style={{ color: STRATEGY_LABELS[playerB!].color }}>
-              {STRATEGY_LABELS[playerB!].cn}
+            <span style={{ color: STRATEGY_COLORS[selection[1]] }}>
+              {game.strategies[selection[1]]}
             </span>
           </p>
         </motion.div>
       )}
 
       <div className="mb-4 flex gap-2">
-        <button onClick={reset} className="sim-button opacity-70">
+        <button type="button" onClick={() => setSelection(null)} className="sim-button opacity-70">
           重置
         </button>
       </div>
@@ -328,28 +284,17 @@ export function GameTheoryMatrix() {
           </p>
           <div className="space-y-2">
             <div>
-              <span className="text-fg-muted font-mono text-[10px]">纳什均衡：</span>
+              <span className="text-fg-muted font-mono text-[10px]">纯策略纳什均衡：</span>
               <span className="text-fg-primary font-mono text-[11px]">
-                {game.nashEquilibria
-                  .map(([r, c]) => `(${r === 0 ? "合作" : "背叛"}, ${c === 0 ? "合作" : "背叛"})`)
+                {pure
+                  .map(([row, column]) => `(${game.strategies[row]}, ${game.strategies[column]})`)
                   .join(" 和 ")}
               </span>
             </div>
             <div>
               <span className="text-fg-muted font-mono text-[10px]">优势策略：</span>
               <span className="text-fg-primary font-mono text-[11px]">
-                A:{" "}
-                {game.dominantStrategy.A === null
-                  ? "无"
-                  : game.dominantStrategy.A === "cooperate"
-                    ? "合作"
-                    : "背叛"}{" "}
-                · B:{" "}
-                {game.dominantStrategy.B === null
-                  ? "无"
-                  : game.dominantStrategy.B === "cooperate"
-                    ? "合作"
-                    : "背叛"}
+                A: {dominant} · B: {dominant}
               </span>
             </div>
           </div>

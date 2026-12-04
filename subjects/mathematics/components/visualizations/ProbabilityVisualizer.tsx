@@ -7,6 +7,7 @@ import {
   draw,
   emptyRun,
   EXPERIMENTS,
+  PROBABILITY_EXPERIMENT_ID,
   type Experiment,
 } from "./probability-experiment";
 import "./probability-experiment.css";
@@ -122,7 +123,11 @@ export default function ProbabilityVisualizer() {
   const [heads, setHeads] = useState(50);
   const id = useId();
   return (
-    <section className="prob-lab" aria-label="概率抽样实验">
+    <section
+      id={PROBABILITY_EXPERIMENT_ID}
+      className="prob-lab scroll-mt-24"
+      aria-label="概率抽样实验"
+    >
       <h3>试多少次，频率才接近概率？</h3>
       <div className="prob-modes" role="group" aria-label="选择实验">
         {types.map((mode) => (

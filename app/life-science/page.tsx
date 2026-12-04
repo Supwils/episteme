@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { DomainLanding } from "@/components/landing/DomainLanding";
 import { EraStrip } from "@/components/landing/EraStrip";
 import { lifeScienceKB } from "@/lib/life-science-kb";
+import { READING_PATHS } from "@/lib/reading-paths";
 import { getAllDialogues } from "@/subjects/life-science/lib/dialogues";
 import { getAllExtinctions } from "@/subjects/life-science/lib/extinctions";
 import { ERAS } from "@/subjects/life-science/lib/home-data";
 import { getAllScientists } from "@/subjects/life-science/lib/scientists";
-import { getAllSpecies } from "@/subjects/life-science/lib/species";
+import { getSpeciesCatalog } from "@/lib/species-catalog";
 import { LifeDemosModule } from "./LifeDemosModule";
 
 export const metadata: Metadata = {
@@ -36,8 +37,8 @@ export default function LifeScienceHomePage() {
     {
       href: "/life-science/species",
       label: "物种图鉴",
-      description: "关键物种的详细档案与演化故事",
-      count: getAllSpecies().length,
+      description: "关键物种的档案与生命演化专题",
+      count: getSpeciesCatalog().length,
     },
     {
       href: "/life-science/food-web",
@@ -50,6 +51,12 @@ export default function LifeScienceHomePage() {
       label: "大灭绝",
       description: "五次大灭绝事件的原因、过程与后果",
       count: getAllExtinctions().length,
+    },
+    {
+      href: "/read?q=%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%A6#route-finder",
+      label: "阅读路线",
+      description: "沿主题逐章阅读早期生命、羽毛与飞行和大灭绝。",
+      count: READING_PATHS.filter(({ domain }) => domain === "life-science").length,
     },
     {
       href: "/life-science/scientists",
@@ -74,20 +81,14 @@ export default function LifeScienceHomePage() {
   return (
     <DomainLanding
       domain="life-science"
-      lede="40 亿年的故事，从分子到意识——从第一个自我复制的有机分子，到寒武纪的生命大爆发，从恐龙的统治到人类的崛起。"
+      lede="从早期岩层里的微生物痕迹，到古生代动物的辐射，再到近代生物多样性的变化。"
       sections={sections}
     >
       <EraStrip
         id="landing-life-eras"
         title="地质时代"
-        note="生命史按地质年代切开的几幕，点任一幕进入进化时间线。"
-        eras={ERAS.map((era) => ({
-          key: era.id,
-          range: `${era.eraLabel} · ${era.era}`,
-          title: era.title,
-          description: era.description,
-          href: era.href,
-        }))}
+        note="选择一个时代，在进化时间线上查看它的代表事件。"
+        eras={ERAS}
       />
       <LifeDemosModule />
     </DomainLanding>

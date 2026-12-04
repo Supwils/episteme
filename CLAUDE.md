@@ -45,11 +45,11 @@
   | `gen-links`              | `lib/wiki-link-index.ts`、`lib/backlinks-index.ts`、`public/link-previews/<domain>.json`                                                 |
   | `gen-cognitive-nodes`    | `generated/cognitive-nodes.json`、`generated/graph-edges.json`（完整节点与边快照，运行时按需读取）                                       |
   | `gen-article-exits`      | `generated/article-exits.json`（文章页「向上 / 向旁」出口：上一级前置 + 跨域邻居）                                                       |
+  | `gen-content-images`     | `public/images/<id>-<w>.webp` + manifest，先生成清单再提取正文图注                                                                       |
   | `gen-search-index`       | `public/search-index.json`、`generated/corpus.txt`、`generated/corpus-meta.json`、`generated/search-stats.json`（含每域篇数 `byDomain`） |
   | `gen-site-stats`         | `generated/site-stats.json`：全站**唯一**计数来源（经 `lib/site-stats.ts` 读取），页面禁止手写计数                                       |
   | `gen-summit-layout`      | `public/summit-layout.json`、`public/summit-cards.json`、`generated/summit-urls.json`（格致山布局与卡片）                                |
   | `gen-search-worker`      | `public/search.worker.js`（esbuild IIFE，避开 Turbopack worker 运行时）                                                                  |
-  | `gen-content-images`     | `public/images/<id>-<w>.webp` + manifest                                                                                                 |
 
   **改了内容就要 `pnpm gen-all`**（不是只跑 `gen-links`——corpus/搜索统计属另一层，漏跑会以"看似无关的测试失败"暴露）。CI 在干净 checkout 上跑同一条链并要求**工作区零差异**，所以受 Git 跟踪的重生索引必须一并提交；根目录 `generated/` 被忽略，由构建重生，不要强行纳入 Git。
 

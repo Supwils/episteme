@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
+import { useId, useState, useMemo } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 const SVG_W = 600;
@@ -28,7 +28,7 @@ interface HistoricalPoint {
   description: string;
 }
 
-const HISTORICAL: HistoricalPoint[] = [
+const EXAMPLES: HistoricalPoint[] = [
   {
     label: "1960s",
     year: "1960-69",
@@ -116,30 +116,25 @@ function yTicks(): number[] {
 
 export function PhillipsCurve() {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const [policy, setPolicy] = useState(0);
+  const [expectationShift, setExpectationShift] = useState(0);
   const [showLongRun, setShowLongRun] = useState(true);
   const [hoveredPoint, setHoveredPoint] = useState<HistoricalPoint | null>(null);
+  const [selectedPoint, setSelectedPoint] = useState<HistoricalPoint | null>(null);
+  const exampleId = useId();
+  const shiftId = useId();
 
-  const pathD = useMemo(() => buildShortRunPath(policy), [policy]);
+  const pathD = useMemo(() => buildShortRunPath(expectationShift), [expectationShift]);
   const nairuX = toX(NAIRU);
   const xTicksArr = useMemo(() => xTicks(), []);
   const yTicksArr = useMemo(() => yTicks(), []);
+  const currentInflation = shortRunInflation(NAIRU, expectationShift);
+  const shiftLabel = `${expectationShift < 0 ? "−" : expectationShift > 0 ? "+" : ""}${Math.abs(expectationShift).toFixed(1)} 个百分点`;
+  const example = hoveredPoint ?? selectedPoint;
 
-  const currentU = NAIRU;
-
-  const currentInflation = useMemo(() => shortRunInflation(currentU, policy), [currentU, policy]);
-
-  const policyLabel = useMemo(() => {
-    if (policy < -2) return "宽松政策";
-    if (policy < 0) return "偏宽松";
-    if (policy === 0) return "中性";
-    if (policy < 2) return "偏紧缩";
-    return "紧缩政策";
-  }, [policy]);
-
-  const handleSliderChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    setPolicy(parseFloat(e.target.value));
-  }, []);
+  function chooseExample(point: HistoricalPoint) {
+    setHoveredPoint(null);
+    setSelectedPoint((previous) => (previous === point ? null : point));
+  }
 
   return (
     <div className="chart-container">
@@ -159,28 +154,28 @@ export function PhillipsCurve() {
         </label>
       </div>
 
-      <div className="mb-4 flex items-center gap-4">
-        <span className="text-fg-muted font-mono text-[10px] tracking-wider uppercase">紧缩</span>
+      <label htmlFor={shiftId} className="data-label">
+        通胀预期偏移
+      </label>
+      <div className="mb-2 flex items-center gap-4">
+        <span className="text-fg-muted font-mono text-[10px]">降低预期</span>
         <input
+          id={shiftId}
           type="range"
           min={-5}
           max={5}
           step={0.1}
-          value={policy}
-          onChange={handleSliderChange}
-          className="slider-accent flex-1"
-          aria-label="货币政策调节"
+          value={expectationShift}
+          onChange={(event) => setExpectationShift(Number(event.target.value))}
+          className="slider-accent min-w-0 flex-1"
+          aria-valuetext={shiftLabel}
         />
-        <span className="text-fg-muted font-mono text-[10px] tracking-wider uppercase">宽松</span>
+        <span className="text-fg-muted font-mono text-[10px]">提高预期</span>
       </div>
-      <div className="mb-4 text-center">
-        <span className="text-fg-secondary font-mono text-xs">货币政策：</span>
-        <span className="text-accent-gold font-mono text-xs font-semibold">{policyLabel}</span>
-        <span className="text-fg-muted ml-2 font-mono text-[10px]">
-          (偏移 {policy > 0 ? "+" : ""}
-          {policy.toFixed(1)})
-        </span>
-      </div>
+      <p className="text-accent-gold mb-1 font-mono text-xs">{shiftLabel}</p>
+      <p className="text-fg-secondary mb-4 text-sm">
+        {`自然失业率 ${NAIRU.toFixed(1)}% 下的模型通胀率为 ${currentInflation.toFixed(1)}%。`}
+      </p>
 
       <svg
         viewBox={`0 0 ${SVG_W} ${SVG_H}`}
@@ -354,25 +349,26 @@ export function PhillipsCurve() {
           />
         )}
 
-        {HISTORICAL.map((pt) => {
+        {EXAMPLES.map((pt) => {
           const cx = toX(pt.unemployment);
           const cy = toY(pt.inflation);
-          const isHovered = hoveredPoint?.label === pt.label;
+          const isHighlighted = example === pt;
           return (
             <g
               key={pt.label}
               onMouseEnter={() => setHoveredPoint(pt)}
               onMouseLeave={() => setHoveredPoint(null)}
+              onClick={() => chooseExample(pt)}
               style={{ cursor: "pointer" }}
             >
-              <circle cx={cx} cy={cy} r={isHovered ? 10 : 7} fill={pt.color} opacity={0.15} />
-              <circle cx={cx} cy={cy} r={isHovered ? 6 : 4.5} fill={pt.color} opacity={0.9} />
+              <circle cx={cx} cy={cy} r={isHighlighted ? 10 : 7} fill={pt.color} opacity={0.15} />
+              <circle cx={cx} cy={cy} r={isHighlighted ? 6 : 4.5} fill={pt.color} opacity={0.9} />
               <text
                 x={cx}
-                y={cy - (isHovered ? 16 : 12)}
+                y={cy - (isHighlighted ? 16 : 12)}
                 textAnchor="middle"
                 fill={pt.color}
-                fontSize={isHovered ? 11 : 10}
+                fontSize={isHighlighted ? 11 : 10}
                 fontFamily="var(--font-mono)"
                 fontWeight={600}
               >
@@ -383,7 +379,7 @@ export function PhillipsCurve() {
         })}
 
         <circle
-          cx={toX(currentU)}
+          cx={nairuX}
           cy={toY(currentInflation)}
           r={8}
           fill="#3b82f6"
@@ -402,86 +398,59 @@ export function PhillipsCurve() {
             </>
           )}
         </circle>
-        <circle cx={toX(currentU)} cy={toY(currentInflation)} r={5} fill="#3b82f6">
-          <animate attributeName="cx" dur="0.3s" fill="freeze" />
-          <animate attributeName="cy" dur="0.3s" fill="freeze" />
-        </circle>
+        <circle cx={nairuX} cy={toY(currentInflation)} r={5} fill="#3b82f6" />
         <text
-          x={toX(currentU) + 12}
+          x={nairuX + 12}
           y={toY(currentInflation) - 8}
           fill="#3b82f6"
           fontSize={10}
           fontFamily="var(--font-mono)"
           fontWeight={600}
         >
-          当前 ({currentU.toFixed(1)}%, {currentInflation.toFixed(1)}%)
+          当前 ({NAIRU.toFixed(1)}%, {currentInflation.toFixed(1)}%)
         </text>
       </svg>
 
-      {hoveredPoint && (
-        <div
-          className="mt-4 rounded-lg border p-4 transition-all duration-200"
-          style={{
-            borderColor: `${hoveredPoint.color}30`,
-            background: `linear-gradient(90deg, ${hoveredPoint.color}08 0%, transparent 60%)`,
-          }}
-        >
-          <div className="mb-2 flex items-center gap-2">
-            <span
-              className="inline-block h-2.5 w-2.5 rounded-full"
-              style={{ backgroundColor: hoveredPoint.color }}
-            />
-            <span
-              className="font-mono text-xs tracking-wider uppercase"
-              style={{ color: hoveredPoint.color }}
-            >
-              {hoveredPoint.label}（{hoveredPoint.year}）
-            </span>
-          </div>
-          <div className="text-fg-secondary mb-1 flex gap-4 font-mono text-xs">
-            <span>失业率：{hoveredPoint.unemployment}%</span>
-            <span>通胀率：{hoveredPoint.inflation}%</span>
-          </div>
-          <p className="text-fg-secondary mt-2 text-sm leading-relaxed">
-            {hoveredPoint.description}
-          </p>
-        </div>
-      )}
-
-      {!hoveredPoint && (
-        <div className="border-border-faint bg-bg-panel mt-4 rounded-lg border p-4">
-          <p className="text-fg-muted text-xs leading-relaxed">
-            <span className="text-accent-gold font-mono text-[10px] tracking-wider uppercase">
-              提示：
-            </span>
-            拖动上方滑块观察货币政策如何使经济沿短期菲利普斯曲线移动。
-            鼠标悬停在历史数据点上查看详细信息。
-            长期菲利普斯曲线为垂直线，表明长期内失业率回归自然失业率（NAIRU），
-            货币政策无法永久降低失业率。
-          </p>
-        </div>
-      )}
-
+      <p className="text-fg-muted mt-4 text-xs">各时期的点位为示意，可选读对应背景。</p>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {HISTORICAL.map((pt) => (
-          <div
-            key={`stat-${pt.label}`}
-            className="border-border-faint bg-bg-elevated rounded border p-2 text-center"
-            onMouseEnter={() => setHoveredPoint(pt)}
-            onMouseLeave={() => setHoveredPoint(null)}
-            style={{ cursor: "pointer" }}
+        {EXAMPLES.map((pt) => (
+          <button
+            key={pt.label}
+            type="button"
+            aria-pressed={selectedPoint === pt}
+            aria-controls={exampleId}
+            onClick={() => chooseExample(pt)}
+            className="border-border-faint bg-bg-elevated aria-pressed:border-accent-gold focus-visible:outline-accent-gold cursor-pointer rounded border p-2 text-center focus-visible:outline-2"
           >
-            <div
+            <span
               className="font-mono text-[9px] tracking-wider uppercase"
               style={{ color: pt.color }}
             >
               {pt.label}
-            </div>
-            <div className="text-fg-secondary font-mono text-[10px]">
+            </span>
+            <span className="text-fg-secondary block font-mono text-[10px]">
               U: {pt.unemployment}% / I: {pt.inflation}%
-            </div>
-          </div>
+            </span>
+          </button>
         ))}
+      </div>
+      <div
+        id={exampleId}
+        role="status"
+        className="border-border-faint bg-bg-panel mt-4 rounded-lg border p-4"
+      >
+        {example ? (
+          <>
+            <p className="mb-2 font-mono text-xs uppercase" style={{ color: example.color }}>
+              {example.label}（{example.year}）
+            </p>
+            <p className="text-fg-secondary text-sm leading-relaxed">{example.description}</p>
+          </>
+        ) : (
+          <p className="text-fg-muted text-xs leading-relaxed">
+            通胀预期提高时，整条短期曲线上移。蓝点以自然失业率（NAIRU）为参照，显示两个时点的失业率相同时，模型通胀率如何随预期改变。
+          </p>
+        )}
       </div>
     </div>
   );

@@ -56,4 +56,12 @@ it("draws a Lorenz curve with the selected Gini coefficient", () => {
   expectGini("0.05");
   fireEvent.change(slider, { target: { value: "0.85" } });
   expectGini("0.85");
+  fireEvent.change(slider, { target: { value: "0" } });
+  expectGini("0.00");
+  expect(screen.getByRole("status").textContent).toContain("50.0%");
+  fireEvent.change(slider, { target: { value: "0.99" } });
+  expectGini("0.99");
+  fireEvent.change(slider, { target: { value: "1" } });
+  expectGini("1.00");
+  expect(screen.getByRole("status").textContent).toContain("0.0%");
 });

@@ -4,19 +4,16 @@ import { ArtsDisclaimer, ArtsLinks } from "@/components/arts/lab-ui";
 
 export const metadata: Metadata = {
   title: "透视与构图实验室 — 艺术、建筑与美学 — Episteme · 格致",
-  description: "移动灭点，观察一点透视箱体的正交线如何会合。",
+  description: "切换一点和两点透视，移动视平线与灭点，比较同一箱体的平行边怎样会合。",
 };
 
 export default function PerspectiveLabPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
       <header className="mb-8">
-        <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-          一点透视
-        </p>
         <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">透视与构图实验室</h1>
         <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
-          一点透视把平行于视线深度的棱会聚到灭点。灭点左右移动，空间的“朝向”跟着变；上下移动，等于抬高或压低视平线。这是构图工具，不是世界本身只有一个灭点。
+          切换正面和转角视图，沿箱体的边找到灭点。上下移动视平线，观察看到的是箱体的顶部还是正侧面。
         </p>
       </header>
       <PerspectiveLab />

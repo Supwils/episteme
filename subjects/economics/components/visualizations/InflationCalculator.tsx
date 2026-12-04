@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useMemo, useEffect, useRef, useCallback } from "react";
-import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
+import { useState, useMemo, useCallback, useId } from "react";
 
+// BLS annual averages (M13) for CPI-U, U.S. city average, all items (CUUR0000SA0).
 const CPI_DATA: Record<number, number> = {
   1913: 9.9,
   1914: 10.0,
@@ -98,25 +98,25 @@ const CPI_DATA: Record<number, number> = {
   2004: 188.9,
   2005: 195.3,
   2006: 201.6,
-  2007: 207.3,
-  2008: 215.3,
-  2009: 214.5,
-  2010: 218.1,
-  2011: 224.9,
-  2012: 229.6,
-  2013: 233.0,
-  2014: 236.7,
-  2015: 237.0,
-  2016: 240.0,
-  2017: 245.1,
-  2018: 251.1,
-  2019: 255.7,
-  2020: 258.8,
-  2021: 271.0,
-  2022: 292.7,
-  2023: 304.7,
-  2024: 314.2,
-  2025: 319.5,
+  2007: 207.342,
+  2008: 215.303,
+  2009: 214.537,
+  2010: 218.056,
+  2011: 224.939,
+  2012: 229.594,
+  2013: 232.957,
+  2014: 236.736,
+  2015: 237.017,
+  2016: 240.007,
+  2017: 245.12,
+  2018: 251.107,
+  2019: 255.657,
+  2020: 258.811,
+  2021: 270.97,
+  2022: 292.655,
+  2023: 304.702,
+  2024: 313.689,
+  2025: 321.943,
 };
 
 function getCPI(year: number): number {
@@ -141,59 +141,6 @@ function getCPI(year: number): number {
   return c0 + t * (c1 - c0);
 }
 
-function calcEquivalent(amount: number, fromYear: number, toYear: number): number {
-  const cpiFrom = getCPI(fromYear);
-  const cpiTo = getCPI(toYear);
-  return amount * (cpiTo / cpiFrom);
-}
-
-function calcInflationRate(fromYear: number, toYear: number): number {
-  const cpiFrom = getCPI(fromYear);
-  const cpiTo = getCPI(toYear);
-  return ((cpiTo - cpiFrom) / cpiFrom) * 100;
-}
-
-function calcAnnualizedRate(fromYear: number, toYear: number): number {
-  const years = toYear - fromYear;
-  if (years <= 0) return 0;
-  const totalRate = calcInflationRate(fromYear, toYear) / 100;
-  return (Math.pow(1 + totalRate, 1 / years) - 1) * 100;
-}
-
-function useAnimatedValue(target: number, duration = 1200) {
-  const [value, setValue] = useState(0);
-  const rafRef = useRef<number>(0);
-  const currentValueRef = useRef(0);
-
-  const reduce = usePrefersReducedMotion();
-
-  useEffect(() => {
-    const start = currentValueRef.current;
-    const diff = target - start;
-    if (reduce || Math.abs(diff) < 0.01) {
-      setValue(target);
-      currentValueRef.current = target;
-      return;
-    }
-    const startTime = performance.now();
-    const animate = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const next = start + diff * eased;
-      setValue(next);
-      currentValueRef.current = next;
-      if (progress < 1) {
-        rafRef.current = requestAnimationFrame(animate);
-      }
-    };
-    rafRef.current = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [target, duration, reduce]);
-
-  return value;
-}
-
 const SVG_W = 700;
 const SVG_H = 220;
 const PAD = { top: 20, right: 30, bottom: 35, left: 55 };
@@ -212,22 +159,36 @@ function buildInflationChart(): { year: number; rate: number }[] {
 }
 
 export function InflationCalculator() {
-  const [amount, setAmount] = useState(100);
+  const [amountInput, setAmountInput] = useState("100");
   const [fromYear, setFromYear] = useState(1970);
   const [toYear, setToYear] = useState(2025);
+  const amountId = useId();
+  const amountDescriptionId = useId();
 
-  const equivalent = useMemo(
-    () => calcEquivalent(amount, fromYear, toYear),
-    [amount, fromYear, toYear]
-  );
-  const inflationRate = useMemo(() => calcInflationRate(fromYear, toYear), [fromYear, toYear]);
-  const annualizedRate = useMemo(() => calcAnnualizedRate(fromYear, toYear), [fromYear, toYear]);
-  const purchasingPowerChange = useMemo(
-    () => (getCPI(fromYear) / getCPI(toYear) - 1) * 100,
-    [fromYear, toYear]
-  );
+  const firstYear = Math.min(fromYear, toYear);
+  const lastYear = Math.max(fromYear, toYear);
+  const durationYears = lastYear - firstYear;
+  const fromCpi = getCPI(fromYear);
+  const toCpi = getCPI(toYear);
+  const priceRatio = toCpi / fromCpi;
+  const amount = Number(amountInput);
+  const equivalent = amount * priceRatio;
+  const invalidAmount = amountInput !== "" && (amount < 0 || !Number.isFinite(equivalent));
+  const hasAmount = amountInput !== "" && !invalidAmount;
+  const inflationRate = (priceRatio - 1) * 100;
+  const annualizedRate = durationYears === 0 ? null : (priceRatio ** (1 / durationYears) - 1) * 100;
+  const purchasingPowerChange = (fromCpi / toCpi - 1) * 100;
+  const reverse = fromYear > toYear;
 
-  const animatedEquiv = useAnimatedValue(equivalent);
+  const originalDisplay = hasAmount
+    ? `$${amount.toLocaleString("en-US", { maximumFractionDigits: 2 })}`
+    : "—";
+  const equivalentDisplay = hasAmount
+    ? `$${equivalent.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })}`
+    : "—";
   const chartData = useMemo(() => buildInflationChart(), []);
 
   const years = Object.keys(CPI_DATA)
@@ -247,11 +208,6 @@ export function InflationCalculator() {
     [chartMaxRate]
   );
 
-  const handleAmountChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const v = parseFloat(e.target.value);
-    if (!isNaN(v) && v >= 0) setAmount(v);
-  }, []);
-
   const presets = [
     { label: "$100", amount: 100 },
     { label: "$1,000", amount: 1000 },
@@ -268,26 +224,33 @@ export function InflationCalculator() {
     <div className="w-full">
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div>
-          <label className="text-fg-muted mb-1.5 block font-mono text-[10px] tracking-[0.14em] uppercase">
+          <label
+            htmlFor={amountId}
+            className="text-fg-muted mb-1.5 block font-mono text-[10px] tracking-[0.14em] uppercase"
+          >
             金额（美元）
           </label>
           <div className="flex items-center gap-2">
             <input
+              id={amountId}
               type="number"
-              value={amount}
-              onChange={handleAmountChange}
+              value={amountInput}
+              onChange={(event) => setAmountInput(event.target.value)}
               min={0}
-              step={100}
+              step="any"
               className="bg-bg-elevated border-border-faint text-fg-primary focus:border-accent-gold w-full rounded-lg border px-3 py-2 font-mono text-sm transition-colors outline-none"
-              aria-label="输入金额"
+              aria-invalid={invalidAmount || undefined}
+              aria-describedby={invalidAmount ? amountDescriptionId : undefined}
             />
           </div>
           <div className="mt-2 flex gap-1.5">
             {presets.map((p) => (
               <button
                 key={p.label}
-                onClick={() => setAmount(p.amount)}
-                className={`sim-button text-[9px] ${amount === p.amount ? "!bg-accent-gold/20 !border-accent-gold/50" : ""}`}
+                type="button"
+                onClick={() => setAmountInput(String(p.amount))}
+                aria-pressed={hasAmount && amount === p.amount}
+                className={`sim-button text-[9px] ${hasAmount && amount === p.amount ? "!bg-accent-gold/20 !border-accent-gold/50" : ""}`}
               >
                 {p.label}
               </button>
@@ -301,7 +264,7 @@ export function InflationCalculator() {
           <input
             type="range"
             min={minYear}
-            max={maxYear - 1}
+            max={maxYear}
             value={fromYear}
             onChange={(e) => setFromYear(Number(e.target.value))}
             className="sim-slider w-full"
@@ -317,7 +280,7 @@ export function InflationCalculator() {
           </label>
           <input
             type="range"
-            min={minYear + 1}
+            min={minYear}
             max={maxYear}
             value={toYear}
             onChange={(e) => setToYear(Number(e.target.value))}
@@ -334,10 +297,12 @@ export function InflationCalculator() {
         {yearPresets.map((p) => (
           <button
             key={p.label}
+            type="button"
             onClick={() => {
               setFromYear(p.from);
               setToYear(p.to);
             }}
+            aria-pressed={fromYear === p.from && toYear === p.to}
             className={`sim-button text-[9px] ${fromYear === p.from && toYear === p.to ? "!bg-accent-gold/20 !border-accent-gold/50" : ""}`}
           >
             {p.label}
@@ -349,42 +314,32 @@ export function InflationCalculator() {
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
           <div>
             <span className="data-label">原始金额</span>
-            <div className="data-value">
-              $
-              {amount.toLocaleString("en-US", {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0,
-              })}
-            </div>
+            <div className="data-value">{originalDisplay}</div>
             <span className="text-fg-muted font-mono text-[10px]">{fromYear}年</span>
           </div>
           <div>
             <span className="data-label">等值金额</span>
-            <div className="data-value stat-negative">
-              $
-              {animatedEquiv.toLocaleString("en-US", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              })}
-            </div>
+            <div className="data-value stat-negative">{equivalentDisplay}</div>
             <span className="text-fg-muted font-mono text-[10px]">{toYear}年</span>
           </div>
           <div>
-            <span className="data-label">累计通胀率</span>
+            <span className="data-label">{reverse ? "累计价格变动" : "累计通胀率"}</span>
             <div className="data-value" style={{ color: "#d47850" }}>
               {inflationRate > 0 ? "+" : ""}
               {inflationRate.toFixed(1)}%
             </div>
             <span className="text-fg-muted font-mono text-[10px]">
-              {inflationRate < 0 ? "总跌幅" : "总涨幅"}
+              {inflationRate === 0 ? "无变化" : inflationRate < 0 ? "总跌幅" : "总涨幅"}
             </span>
           </div>
           <div>
-            <span className="data-label">年化通胀率</span>
+            <span className="data-label">{reverse ? "年化价格变动" : "年化通胀率"}</span>
             <div className="data-value" style={{ color: "#e8a840" }}>
-              {annualizedRate.toFixed(2)}%
+              {annualizedRate === null ? "—" : `${annualizedRate.toFixed(2)}%`}
             </div>
-            <span className="text-fg-muted font-mono text-[10px]">年均</span>
+            <span className="text-fg-muted font-mono text-[10px]">
+              {annualizedRate === null ? "无跨年区间" : reverse ? "按换算方向" : "年均"}
+            </span>
           </div>
         </div>
       </div>
@@ -396,34 +351,36 @@ export function InflationCalculator() {
           background: "linear-gradient(90deg, rgba(212,120,80,0.05) 0%, transparent 60%)",
         }}
       >
-        <p className="text-fg-secondary text-sm leading-relaxed">
-          <span className="font-display text-fg-primary font-semibold">
-            ${amount.toLocaleString()}
-          </span>
-          <span className="text-fg-muted"> 于 </span>
-          <span className="text-accent-gold font-mono">{fromYear}</span>
-          <span className="text-fg-muted"> 的购买力相当于 </span>
-          <span className="font-display text-fg-primary font-semibold">
-            $
-            {animatedEquiv.toLocaleString("en-US", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })}
-          </span>
-          <span className="text-fg-muted"> 于 </span>
-          <span className="text-accent-gold font-mono">{toYear}</span>
-          {purchasingPowerChange === 0 ? (
-            <span className="text-fg-muted">。美元购买力没有变化。</span>
-          ) : (
+        <p id={amountDescriptionId} className="text-fg-secondary text-sm leading-relaxed">
+          {hasAmount ? (
             <>
-              <span className="text-fg-muted">
-                。这意味着美元购买力{purchasingPowerChange < 0 ? "下降" : "上升"}了约{" "}
+              <span className="font-display text-fg-primary font-semibold">{originalDisplay}</span>
+              <span className="text-fg-muted"> 于 </span>
+              <span className="text-accent-gold font-mono">{fromYear}</span>
+              <span className="text-fg-muted"> 的购买力相当于 </span>
+              <span className="font-display text-fg-primary font-semibold">
+                {equivalentDisplay}
               </span>
-              <span className="font-mono" style={{ color: "#d47850" }}>
-                {Math.abs(purchasingPowerChange).toFixed(1)}%
-              </span>
-              <span className="text-fg-muted">。</span>
+              <span className="text-fg-muted"> 于 </span>
+              <span className="text-accent-gold font-mono">{toYear}</span>
+              {purchasingPowerChange === 0 ? (
+                <span className="text-fg-muted">。美元购买力没有变化。</span>
+              ) : (
+                <>
+                  <span className="text-fg-muted">
+                    。这意味着美元购买力{purchasingPowerChange < 0 ? "下降" : "上升"}了约{" "}
+                  </span>
+                  <span className="font-mono" style={{ color: "#d47850" }}>
+                    {Math.abs(purchasingPowerChange).toFixed(1)}%
+                  </span>
+                  <span className="text-fg-muted">。</span>
+                </>
+              )}
             </>
+          ) : invalidAmount ? (
+            "请输入有效的非负金额。"
+          ) : (
+            "输入金额后即可查看等值购买力。"
           )}
         </p>
       </div>
@@ -518,7 +475,7 @@ export function InflationCalculator() {
           const valY = rateToY(d.rate);
           const barY = d.rate >= 0 ? valY : zeroY;
           const barH = Math.abs(valY - zeroY);
-          const isInRange = d.year >= fromYear && d.year <= toYear;
+          const isInRange = d.year > firstYear && d.year <= lastYear;
           return (
             <rect
               key={d.year}
@@ -543,7 +500,7 @@ export function InflationCalculator() {
             strokeDasharray="4 3"
           />
         )}
-        {toYear <= maxYear && (
+        {toYear !== fromYear && (
           <line
             x1={yearToX(toYear)}
             y1={PAD.top}
@@ -555,6 +512,16 @@ export function InflationCalculator() {
           />
         )}
       </svg>
+      <p className="text-fg-muted mt-2 text-xs leading-relaxed">
+        使用
+        <a
+          className="text-accent-gold underline"
+          href="https://data.bls.gov/timeseries/CUUR0000SA0"
+        >
+          美国劳工统计局 CPI-U 全国城市平均指数（1913–2025）
+        </a>
+        的官方年均值。2025 年均值基于已发布的 11 个月，10 月缺测。
+      </p>
     </div>
   );
 }

@@ -1,335 +1,303 @@
-'use client';
+"use client";
 
-import { useState, useMemo, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { useState } from "react";
+import { MATRIX_COLORS, MatrixDiagram } from "./MatrixDiagram";
+import {
+  describeMatrix,
+  IDENTITY_MATRIX,
+  multiplyMatrices,
+  numericMatrix,
+  parseMatrix,
+  rotationDraft,
+  SHEAR_MATRIX,
+  type MatrixDraft,
+} from "./matrix-transform";
 
-type Preset = {
-  name: string;
-  nameEn: string;
-  matrix: [number, number, number, number];
-  description: string;
-};
+const PRESETS = [
+  { label: "旋转", matrix: rotationDraft(30), angle: 30 },
+  { label: "缩放", matrix: ["1.5", "0", "0", "1.5"] },
+  { label: "剪切", matrix: SHEAR_MATRIX },
+  { label: "反射", matrix: ["-1", "0", "0", "1"] },
+  { label: "投影", matrix: ["1", "0", "0", "0"] },
+  { label: "翻转", matrix: ["0", "1", "1", "0"] },
+] as const satisfies readonly { label: string; matrix: MatrixDraft; angle?: number }[];
 
-const PRESETS: Preset[] = [
-  { name: '旋转', nameEn: 'Rotation', matrix: [0.866, -0.5, 0.5, 0.866], description: '绕原点旋转 30°' },
-  { name: '缩放', nameEn: 'Scale', matrix: [1.5, 0, 0, 1.5], description: '均匀放大 1.5 倍' },
-  { name: '剪切', nameEn: 'Shear', matrix: [1, 0.5, 0, 1], description: '水平剪切' },
-  { name: '反射', nameEn: 'Reflect', matrix: [-1, 0, 0, 1], description: '关于 y 轴反射' },
-  { name: '投影', nameEn: 'Project', matrix: [1, 0, 0, 0], description: '投影到 x 轴' },
-  { name: '翻转', nameEn: 'Flip', matrix: [0, 1, 1, 0], description: '交换 x 和 y 坐标' },
-];
+const ROWS = [
+  [0, 1],
+  [2, 3],
+] as const;
 
-const SVG_SIZE = 400;
-const GRID_RANGE = 4;
-const UNIT = SVG_SIZE / (GRID_RANGE * 2);
+type Factor = "A" | "B";
+type MatrixInput = { draft: MatrixDraft; angle: number | null; preset: string | null };
+const EXAMPLE_B: MatrixDraft = ["1", "1", "0", "1"];
+const INITIAL_A: MatrixInput = { draft: IDENTITY_MATRIX, angle: 0, preset: null };
+const INITIAL_B: MatrixInput = { draft: EXAMPLE_B, angle: null, preset: null };
 
-function toSvg(x: number, y: number): [number, number] {
-  return [SVG_SIZE / 2 + x * UNIT, SVG_SIZE / 2 - y * UNIT];
+function toggleClass(active: boolean) {
+  return `min-h-10 rounded-lg border px-3 py-2 text-sm ${
+    active
+      ? "border-accent-indigo bg-accent-indigo/10 text-fg-primary"
+      : "border-border-faint bg-bg-elevated text-fg-secondary hover:border-border-subtle"
+  }`;
 }
 
-function applyMatrix(m: [number, number, number, number], x: number, y: number): [number, number] {
-  return [m[0] * x + m[1] * y, m[2] * x + m[3] * y];
+function readout(result: ReturnType<typeof describeMatrix>) {
+  if (result.rank === 0) return "所有点都压到原点";
+  if (result.rank === 1) return "整个平面压到同一条直线";
+  return result.direction > 0 ? "保持朝向" : "翻转朝向";
 }
 
 export default function MatrixTransformer() {
-  const [matrix, setMatrix] = useState<[number, number, number, number]>([1, 0, 0, 1]);
-  const [rotationAngle, setRotationAngle] = useState(0);
+  const [inputs, setInputs] = useState({ A: INITIAL_A, B: INITIAL_B });
+  const [composing, setComposing] = useState(false);
+  const [first, setFirst] = useState<Factor>("B");
+  const [selectedFactor, setSelectedFactor] = useState<Factor>("A");
   const [showOriginal, setShowOriginal] = useState(true);
-  const [activePreset, setActivePreset] = useState<string | null>(null);
+  const edited = composing ? selectedFactor : "A";
+  const input = inputs[edited];
+  const a = parseMatrix(inputs.A.draft);
+  const b = composing ? parseMatrix(inputs.B.draft) : null;
+  const intermediate = composing ? (first === "A" ? a : b) : null;
+  const exact = composing
+    ? a && b && (first === "A" ? multiplyMatrices(b, a) : multiplyMatrices(a, b))
+    : a;
+  const result = exact && describeMatrix(exact);
+  const name = composing ? (first === "A" ? "BA" : "AB") : "A";
 
-  const handlePreset = useCallback((preset: Preset) => {
-    setMatrix(preset.matrix);
-    setActivePreset(preset.name);
-    setRotationAngle(0);
-  }, []);
+  function setInput(next: MatrixInput) {
+    setInputs((previous) => ({ ...previous, [edited]: next }));
+  }
 
-  const handleRotationSlider = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const angle = Number(e.target.value);
-    setRotationAngle(angle);
-    const rad = (angle * Math.PI) / 180;
-    const cos = Math.cos(rad);
-    const sin = Math.sin(rad);
-    setMatrix([cos, -sin, sin, cos]);
-    setActivePreset(null);
-  }, []);
-
-  const handleMatrixChange = useCallback((idx: number, value: string) => {
-    const num = parseFloat(value) || 0;
-    setMatrix((prev) => {
-      const next = [...prev] as [number, number, number, number];
-      next[idx] = num;
-      return next;
-    });
-    setActivePreset(null);
-    setRotationAngle(0);
-  }, []);
-
-  const handleReset = useCallback(() => {
-    setMatrix([1, 0, 0, 1]);
-    setRotationAngle(0);
-    setActivePreset(null);
-  }, []);
-
-  const determinant = matrix[0] * matrix[3] - matrix[1] * matrix[2];
-
-  const gridLines = useMemo(() => {
-    const lines: { x1: number; y1: number; x2: number; y2: number }[] = [];
-    for (let i = -GRID_RANGE; i <= GRID_RANGE; i++) {
-      const [sx1, sy1] = toSvg(-GRID_RANGE, i);
-      const [sx2, sy2] = toSvg(GRID_RANGE, i);
-      lines.push({ x1: sx1, y1: sy1, x2: sx2, y2: sy2 });
-      const [sx3, sy3] = toSvg(i, -GRID_RANGE);
-      const [sx4, sy4] = toSvg(i, GRID_RANGE);
-      lines.push({ x1: sx3, y1: sy3, x2: sx4, y2: sy4 });
-    }
-    return lines;
-  }, []);
-
-  const unitSquarePoints = useMemo(() => {
-    const corners: [number, number][] = [
-      [0, 0],
-      [1, 0],
-      [1, 1],
-      [0, 1],
-    ];
-    return corners.map(([x, y]) => {
-      const [tx, ty] = applyMatrix(matrix, x, y);
-      return toSvg(tx, ty);
-    });
-  }, [matrix]);
-
-  const transformedGridLines = useMemo(() => {
-    const lines: { points: string }[] = [];
-    for (let i = -GRID_RANGE; i <= GRID_RANGE; i++) {
-      const pts: string[] = [];
-      for (let j = -GRID_RANGE; j <= GRID_RANGE; j += 0.25) {
-        const [tx, ty] = applyMatrix(matrix, j, i);
-        const [sx, sy] = toSvg(tx, ty);
-        pts.push(`${sx},${sy}`);
-      }
-      lines.push({ points: pts.join(' ') });
-      const pts2: string[] = [];
-      for (let j = -GRID_RANGE; j <= GRID_RANGE; j += 0.25) {
-        const [tx, ty] = applyMatrix(matrix, i, j);
-        const [sx, sy] = toSvg(tx, ty);
-        pts2.push(`${sx},${sy}`);
-      }
-      lines.push({ points: pts2.join(' ') });
-    }
-    return lines;
-  }, [matrix]);
-
-  const basisE1 = applyMatrix(matrix, 1, 0);
-  const basisE2 = applyMatrix(matrix, 0, 1);
+  function loadExample() {
+    setInputs({ A: { draft: ["2", "0", "0", "1"], angle: null, preset: null }, B: INITIAL_B });
+    setComposing(true);
+    setSelectedFactor("A");
+    setFirst("B");
+  }
 
   return (
-    <div className="mx-auto max-w-2xl">
-      <div className="border-border-faint bg-bg-panel rounded-lg border p-6">
-        <div className="flex flex-col gap-6 lg:flex-row">
-          <div className="flex-1">
-            <div className="border-border-faint bg-bg-elevated overflow-hidden rounded border">
-              <svg viewBox={`0 0 ${SVG_SIZE} ${SVG_SIZE}`} className="h-auto w-full" style={{ maxHeight: 380 }}>
-                <defs>
-                  <radialGradient id="matrix-glow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="var(--color-accent-indigo)" stopOpacity="0.03" />
-                    <stop offset="100%" stopColor="transparent" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
+    <div
+      id="matrix-composition"
+      className="border-border-faint bg-bg-panel scroll-mt-24 rounded-2xl border p-4 sm:p-6"
+    >
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="实验模式">
+          <button
+            type="button"
+            className={toggleClass(!composing)}
+            aria-pressed={!composing}
+            onClick={() => setComposing(false)}
+          >
+            单次变换
+          </button>
+          <button
+            type="button"
+            className={toggleClass(composing)}
+            aria-pressed={composing}
+            onClick={() => setComposing(true)}
+          >
+            两次变换
+          </button>
+        </div>
+        <button
+          type="button"
+          className="text-fg-primary min-h-10 px-2 text-sm underline underline-offset-4"
+          onClick={loadExample}
+        >
+          试试剪切与拉伸
+        </button>
+      </div>
 
-                <rect width={SVG_SIZE} height={SVG_SIZE} fill="url(#matrix-glow)" />
-
-                {showOriginal && gridLines.map((line, i) => (
-                  <line
-                    key={`orig-${i}`}
-                    x1={line.x1}
-                    y1={line.y1}
-                    x2={line.x2}
-                    y2={line.y2}
-                    stroke="var(--color-border-faint)"
-                    strokeWidth="0.5"
-                    opacity="0.4"
-                  />
-                ))}
-
-                {transformedGridLines.map((line, i) => (
-                  <polyline
-                    key={`trans-${i}`}
-                    points={line.points}
-                    fill="none"
-                    stroke="#6366f1"
-                    strokeWidth="0.8"
-                    strokeOpacity="0.3"
-                  />
-                ))}
-
-                <line x1={SVG_SIZE / 2} y1={0} x2={SVG_SIZE / 2} y2={SVG_SIZE} stroke="var(--color-fg-disabled)" strokeWidth="1" opacity="0.3" />
-                <line x1={0} y1={SVG_SIZE / 2} x2={SVG_SIZE} y2={SVG_SIZE / 2} stroke="var(--color-fg-disabled)" strokeWidth="1" opacity="0.3" />
-
-                {showOriginal && (
-                  <polygon
-                    points={`${toSvg(0, 0).join(',')} ${toSvg(1, 0).join(',')} ${toSvg(1, 1).join(',')} ${toSvg(0, 1).join(',')}`}
-                    fill="var(--color-fg-disabled)"
-                    fillOpacity="0.08"
-                    stroke="var(--color-fg-disabled)"
-                    strokeWidth="1"
-                    strokeDasharray="3 2"
-                  />
-                )}
-
-                <motion.polygon
-                  points={unitSquarePoints.map((p) => p.join(',')).join(' ')}
-                  fill="#6366f1"
-                  fillOpacity="0.15"
-                  stroke="#6366f1"
-                  strokeWidth="2"
-                  animate={{ points: unitSquarePoints.map((p) => p.join(',')).join(' ') }}
-                  transition={{ type: 'spring', stiffness: 200, damping: 25 }}
-                />
-
-                {(() => {
-                  const [ox, oy] = toSvg(0, 0);
-                  const [ex1x, ex1y] = toSvg(basisE1[0], basisE1[1]);
-                  const [ex2x, ex2y] = toSvg(basisE2[0], basisE2[1]);
-                  return (
-                    <>
-                      <line x1={ox} y1={oy} x2={ex1x} y2={ex1y} stroke="#e06c75" strokeWidth="2" markerEnd="url(#arrowE1)" />
-                      <line x1={ox} y1={oy} x2={ex2x} y2={ex2y} stroke="#98c379" strokeWidth="2" markerEnd="url(#arrowE2)" />
-                    </>
-                  );
-                })()}
-
-                <defs>
-                  <marker id="arrowE1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#e06c75" />
-                  </marker>
-                  <marker id="arrowE2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#98c379" />
-                  </marker>
-                </defs>
-
-                <text x={SVG_SIZE / 2} y={SVG_SIZE - 8} textAnchor="middle" fill="var(--color-fg-disabled)" fontSize="9" fontFamily="var(--font-mono)" letterSpacing="0.12em">
-                  Linear Transformation · 线性变换
-                </text>
-              </svg>
-            </div>
-          </div>
-
-          <div className="flex w-full flex-col gap-3 lg:w-64">
-            <div className="border-border-faint bg-bg-elevated rounded border p-3">
-              <p className="text-fg-disabled mb-2 font-mono text-[9px] tracking-[0.18em] uppercase">
-                矩阵 Matrix
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                {matrix.map((val, i) => (
-                  <input
-                    key={i}
-                    type="number"
-                    step="0.1"
-                    value={val}
-                    onChange={(e) => handleMatrixChange(i, e.target.value)}
-                    className="border-border-faint bg-bg-panel text-fg-primary w-full border px-2 py-1.5 font-mono text-sm focus:border-indigo-500/50 focus:outline-none"
-                  />
-                ))}
-              </div>
-              <div className="mt-2 flex items-center justify-between">
-                <span className="text-fg-disabled font-mono text-[9px]">行列式 det</span>
-                <span
-                  className="font-mono text-[11px] font-semibold"
-                  style={{ color: Math.abs(determinant) < 0.01 ? '#e06c75' : '#98c379' }}
-                >
-                  {determinant.toFixed(3)}
-                </span>
-              </div>
-              {Math.abs(determinant) < 0.01 && (
-                <p className="text-fg-disabled mt-1 font-mono text-[8px] text-red-400/70">
-                  奇异矩阵 — 变换不可逆
-                </p>
-              )}
-            </div>
-
-            <div>
-              <p className="text-fg-disabled mb-1.5 font-mono text-[9px] tracking-[0.18em] uppercase">
-                旋转角度
-              </p>
-              <input
-                type="range"
-                min={-180}
-                max={180}
-                value={rotationAngle}
-                onChange={handleRotationSlider}
-                className="accent-accent-indigo w-full"
-                aria-label="旋转角度"
+      <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(15rem,0.74fr)]">
+        <div className="min-w-0">
+          {exact && result ? (
+            <figure>
+              <MatrixDiagram
+                matrix={numericMatrix(exact)}
+                intermediate={intermediate ? numericMatrix(intermediate) : undefined}
+                showOriginal={showOriginal}
+                label={`线性变换 ${name} 的网格、单位正方形和基向量`}
               />
-              <div className="text-fg-disabled flex justify-between font-mono text-[8px]">
-                <span>-180°</span>
-                <span className="text-indigo-400">{rotationAngle}°</span>
-                <span>180°</span>
-              </div>
+              <figcaption className="text-fg-secondary mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+                {showOriginal && <span>灰色虚线 · 原单位正方形</span>}
+                {composing && <span>金色虚线 · 第一步 {first}</span>}
+                <span>紫色实线 · {name} 的结果</span>
+              </figcaption>
+            </figure>
+          ) : (
+            <div
+              className="bg-bg-elevated text-fg-secondary grid aspect-square place-items-center rounded-xl p-6 text-center text-sm"
+              role="status"
+            >
+              输入有效的矩阵系数后，图形会重新显示。
             </div>
+          )}
+          <button
+            type="button"
+            className="text-fg-secondary mt-2 min-h-10 text-sm"
+            aria-pressed={showOriginal}
+            onClick={() => setShowOriginal(!showOriginal)}
+          >
+            显示原网格
+          </button>
+        </div>
 
-            <div>
-              <p className="text-fg-disabled mb-1.5 font-mono text-[9px] tracking-[0.18em] uppercase">
-                预设变换
-              </p>
-              <div className="grid grid-cols-2 gap-1.5">
-                {PRESETS.map((preset) => (
+        <div className="min-w-0 space-y-4">
+          {composing && (
+            <div className="space-y-3">
+              <div role="group" aria-label="变换顺序" className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  className={toggleClass(first === "B")}
+                  aria-pressed={first === "B"}
+                  onClick={() => setFirst("B")}
+                >
+                  先 B，再 A
+                </button>
+                <button
+                  type="button"
+                  className={toggleClass(first === "A")}
+                  aria-pressed={first === "A"}
+                  onClick={() => setFirst("A")}
+                >
+                  先 A，再 B
+                </button>
+              </div>
+              <p className="text-fg-secondary text-xs">乘积 {name} 从右边的矩阵开始作用。</p>
+              <div role="group" aria-label="编辑哪个矩阵" className="grid grid-cols-2 gap-2">
+                {(["A", "B"] as const).map((factor) => (
                   <button
-                    key={preset.name}
+                    key={factor}
                     type="button"
-                    onClick={() => handlePreset(preset)}
-                    className={`cursor-pointer border px-2 py-1.5 font-mono text-[9px] tracking-[0.08em] transition-all ${
-                      activePreset === preset.name
-                        ? 'border-indigo-500/50 bg-indigo-500/10 text-indigo-400'
-                        : 'border-border-faint text-fg-secondary hover:border-fg-disabled/30'
-                    }`}
+                    className={toggleClass(edited === factor)}
+                    aria-pressed={edited === factor}
+                    onClick={() => setSelectedFactor(factor)}
                   >
-                    {preset.name}
+                    编辑 {factor}
                   </button>
                 ))}
               </div>
             </div>
+          )}
 
-            {activePreset && (
-              <div className="border-accent-indigo/20 bg-accent-indigo/5 rounded border p-3">
-                <p className="text-accent-indigo font-mono text-[9px] tracking-[0.12em]">
-                  {activePreset} · {PRESETS.find((p) => p.name === activePreset)?.nameEn}
-                </p>
-                <p className="text-fg-secondary mt-1 text-[11px] leading-snug">
-                  {PRESETS.find((p) => p.name === activePreset)?.description}
-                </p>
-              </div>
-            )}
-
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => setShowOriginal((v) => !v)}
-                className={`flex-1 cursor-pointer border px-2 py-1.5 font-mono text-[9px] tracking-[0.08em] transition-all ${
-                  showOriginal
-                    ? 'border-amber-500/50 bg-amber-500/10 text-amber-400'
-                    : 'border-border-faint text-fg-secondary hover:border-fg-disabled/30'
-                }`}
-              >
-                {showOriginal ? '隐藏原网格' : '显示原网格'}
-              </button>
-              <button
-                type="button"
-                onClick={handleReset}
-                className="cursor-pointer border border-border-faint px-2 py-1.5 font-mono text-[9px] tracking-[0.08em] text-fg-secondary transition-all hover:border-fg-disabled/30"
-              >
-                重置
-              </button>
+          <fieldset className="border-border-faint rounded-xl border p-3">
+            <legend className="text-fg-primary px-1 text-sm font-medium">矩阵 {edited}</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {ROWS.flatMap((row, rowIndex) =>
+                row.map((index, columnIndex) => (
+                  <input
+                    key={index}
+                    type="text"
+                    value={input.draft[index]}
+                    aria-label={`矩阵 ${edited} 第 ${rowIndex + 1} 行第 ${columnIndex + 1} 列`}
+                    autoComplete="off"
+                    spellCheck={false}
+                    onChange={(event) => {
+                      const draft = [...input.draft] as [string, string, string, string];
+                      draft[index] = event.currentTarget.value;
+                      setInput({ draft, angle: null, preset: null });
+                    }}
+                    className="border-border-faint bg-bg-elevated text-fg-primary min-h-11 min-w-0 rounded-lg border px-3 font-mono text-base"
+                  />
+                ))
+              )}
             </div>
+            <p className="text-fg-muted mt-2 text-xs">
+              支持小数和科学计数法，系数绝对值至多 1e70。
+            </p>
+          </fieldset>
 
-            <div className="border-border-faint bg-bg-elevated flex items-center gap-3 rounded border p-2">
-              <span className="text-fg-disabled font-mono text-[8px]">e₁</span>
-              <span className="font-mono text-[10px] text-red-400">({basisE1[0].toFixed(2)}, {basisE1[1].toFixed(2)})</span>
-              <span className="text-fg-disabled font-mono text-[8px]">e₂</span>
-              <span className="font-mono text-[10px] text-green-400">({basisE2[0].toFixed(2)}, {basisE2[1].toFixed(2)})</span>
-            </div>
+          <label className="text-fg-secondary block text-sm">
+            <span className="flex items-baseline justify-between gap-2">
+              旋转角度{" "}
+              <span className="text-fg-primary font-mono">
+                {input.angle === null ? "—" : `${input.angle}°`}
+              </span>
+            </span>
+            <input
+              type="range"
+              min={-180}
+              max={180}
+              value={input.angle ?? 0}
+              onChange={(event) => {
+                const angle = event.currentTarget.valueAsNumber;
+                setInput({ draft: rotationDraft(angle), angle, preset: null });
+              }}
+              aria-valuetext={input.angle === null ? "当前矩阵为其他变换" : `${input.angle} 度`}
+              className="accent-accent-indigo my-1 h-8 w-full"
+            />
+          </label>
+
+          <div role="group" aria-label="预设变换" className="grid grid-cols-3 gap-1.5">
+            {PRESETS.map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                className={toggleClass(input.preset === preset.label)}
+                aria-pressed={input.preset === preset.label}
+                onClick={() =>
+                  setInput({
+                    draft: preset.matrix,
+                    angle: "angle" in preset ? preset.angle : null,
+                    preset: preset.label,
+                  })
+                }
+              >
+                {preset.label}
+              </button>
+            ))}
           </div>
+          <button
+            type="button"
+            className="text-fg-secondary min-h-10 text-sm underline underline-offset-4"
+            onClick={() => setInput(INITIAL_A)}
+          >
+            将 {edited} 恢复为单位矩阵
+          </button>
         </div>
       </div>
+
+      {result && (
+        <div className="border-border-faint mt-4 border-t pt-4" aria-label="变换结果">
+          <p className="text-fg-primary mb-3 text-sm font-medium">
+            {name} · {readout(result)}
+          </p>
+          <dl className="text-fg-secondary grid grid-cols-2 gap-x-3 gap-y-3 text-sm sm:grid-cols-3">
+            <div>
+              <dt>行列式</dt>
+              <dd className="font-mono">{result.determinant}</dd>
+            </div>
+            <div>
+              <dt>面积倍数</dt>
+              <dd className="font-mono">{result.area}</dd>
+            </div>
+            <div>
+              <dt>秩</dt>
+              <dd className="font-mono">{result.rank}</dd>
+            </div>
+            <div>
+              <dt>
+                <span
+                  className="mr-1 inline-block h-2 w-2 rounded-full"
+                  style={{ backgroundColor: MATRIX_COLORS.firstBasis }}
+                />
+                e₁ 的像
+              </dt>
+              <dd className="font-mono">({result.basis1.join(", ")})</dd>
+            </div>
+            <div>
+              <dt>
+                <span
+                  className="mr-1 inline-block h-2 w-2 rounded-full"
+                  style={{ backgroundColor: MATRIX_COLORS.secondBasis }}
+                />
+                e₂ 的像
+              </dt>
+              <dd className="font-mono">({result.basis2.join(", ")})</dd>
+            </div>
+          </dl>
+        </div>
+      )}
     </div>
   );
 }

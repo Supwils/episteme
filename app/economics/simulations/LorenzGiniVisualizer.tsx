@@ -1,6 +1,10 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
+import {
+  createLorenzCurvePoints,
+  getLorenzIncomeShare,
+} from "@/subjects/economics/lib/lorenz-model";
 
 export function LorenzGiniVisualizer() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -55,52 +59,34 @@ export function LorenzGiniVisualizer() {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // 对 L(x) = x^alpha，基尼系数为 1 - 2 / (alpha + 1)。
-    const alpha = (1 + gini) / (1 - gini);
+    const curve = createLorenzCurvePoints(gini);
     ctx.strokeStyle = "#c8a45a";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    for (let i = 0; i <= 100; i++) {
-      const x = i / 100;
-      const y = Math.pow(x, alpha);
-      if (i === 0) ctx.moveTo(toX(x), toY(y));
-      else ctx.lineTo(toX(x), toY(y));
-    }
+    ctx.moveTo(toX(0), toY(0));
+    curve.slice(1).forEach(({ x, y }) => ctx.lineTo(toX(x), toY(y)));
     ctx.stroke();
 
     ctx.fillStyle = "rgba(200, 164, 90, 0.08)";
     ctx.beginPath();
     ctx.moveTo(toX(0), toY(0));
-    for (let i = 0; i <= 100; i++) {
-      const x = i / 100;
-      const y = Math.pow(x, alpha);
-      ctx.lineTo(toX(x), toY(y));
-    }
+    curve.slice(1).forEach(({ x, y }) => ctx.lineTo(toX(x), toY(y)));
     ctx.lineTo(toX(1), toY(1));
     ctx.closePath();
     ctx.fill();
 
     ctx.fillStyle = "rgba(200, 164, 90, 0.5)";
-    ctx.font = "10px monospace";
-    ctx.fillText("人口累计%", pad + plotW - 20, pad + plotH + 20);
     ctx.save();
-    ctx.translate(pad - 20, pad + 10);
+    ctx.font = "12px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("累计人口占比", pad + plotW / 2, pad + plotH + 20);
+    ctx.translate(pad - 20, pad + plotH / 2);
     ctx.rotate(-Math.PI / 2);
-    ctx.fillText("收入累计%", 0, 0);
+    ctx.fillText("累计收入占比", 0, 0);
     ctx.restore();
-
-    ctx.fillStyle = "rgba(200, 164, 90, 0.6)";
-    ctx.font = "11px monospace";
-    ctx.fillText("完全平等线", toX(0.7) + 5, toY(0.68) - 5);
-    ctx.fillStyle = "#c8a45a";
-    ctx.fillText("洛伦兹曲线", toX(0.6) + 5, toY(0.3));
   }, [gini]);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    canvas.width = 500;
-    canvas.height = 360;
     draw();
   }, [draw]);
 
@@ -109,27 +95,34 @@ export function LorenzGiniVisualizer() {
       <h3 className="font-display text-fg-primary mb-4 text-lg font-semibold">
         洛伦兹曲线与基尼系数
       </h3>
+      <div className="text-fg-secondary flex flex-wrap gap-4 text-xs">
+        <span className="flex items-center gap-2">
+          <span className="border-fg-muted w-4 border-t border-dashed" aria-hidden="true" />
+          完全平等线
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="bg-accent-gold h-0.5 w-4" aria-hidden="true" />
+          洛伦兹曲线
+        </span>
+      </div>
       <canvas
         ref={canvasRef}
+        width={500}
+        height={360}
         className="w-full rounded-lg"
         style={{ maxWidth: 500 }}
         role="img"
-        aria-label={`洛伦兹曲线图，基尼系数${gini.toFixed(2)}，${
-          gini < 0.3 ? "较平等" : gini < 0.5 ? "中等不平等" : "高度不平等"
-        }`}
+        aria-label={`洛伦兹曲线图，基尼系数${gini.toFixed(2)}`}
       />
       <div className="mt-4">
         <label htmlFor="lorenz-gini" className="data-label">
-          基尼系数: {gini.toFixed(2)}
-          <span className="text-fg-muted ml-2">
-            {gini < 0.3 ? "（较平等）" : gini < 0.5 ? "（中等）" : "（不平等）"}
-          </span>
+          基尼系数 {gini.toFixed(2)}
         </label>
         <input
           id="lorenz-gini"
           type="range"
-          min="0.05"
-          max="0.85"
+          min="0"
+          max="1"
           step="0.01"
           value={gini}
           onChange={(e) => setGini(Number(e.target.value))}
@@ -140,6 +133,10 @@ export function LorenzGiniVisualizer() {
           <span>1 (完全不平等)</span>
         </div>
       </div>
+      <p role="status" className="text-fg-secondary mt-3 text-sm">
+        收入最低的 50% 人口在当前模型中获得 {(100 * getLorenzIncomeShare(0.5, gini)).toFixed(1)}%
+        的总收入。
+      </p>
     </div>
   );
 }

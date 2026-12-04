@@ -1,21 +1,23 @@
 import type { ReactNode } from "react";
 import katex from "katex";
 import { resolveWikiLink } from "@/lib/wiki-link-index";
-import { MARKDOWN_LINK_TARGET, WIKI_LINK_AT_START } from "@/lib/markdown-link";
+import { matchMarkdownEmphasis } from "@/lib/markdown-emphasis";
+import {
+  MARKDOWN_LINK_AT_START,
+  matchMarkdownImage,
+  WIKI_LINK_AT_START,
+} from "@/lib/markdown-link";
+import { INLINE_CODE_AT_START } from "@/lib/markdown-literals";
+import { FOOTNOTE_REFERENCE } from "@/lib/markdown-footnotes";
 import { isInlineMath } from "@/lib/search/plain-math";
 import { isSafeHref } from "@/lib/urls";
 import { WikiLinkPreview } from "@/components/markdown/MarkdownInteractions";
-import { FOOTNOTE_ID } from "@/components/markdown/sections";
-import { MarkdownImage, matchMarkdownImage } from "./image";
+import { MarkdownImage } from "./image";
 import { KATEX_OPTIONS } from "./katex-options";
 import { registerFootnoteReference, type Footnotes } from "./footnotes";
 import { FootnoteCitation } from "./FootnoteCitation";
 
-const FOOTNOTE_REF = new RegExp(String.raw`^\[\^(${FOOTNOTE_ID})\]`);
-const LINK = new RegExp(String.raw`^\[([^\]]+)\]` + MARKDOWN_LINK_TARGET);
-// CommonMark flanking: `π* 轨道` and `A* 搜索` are not emphasis, and a `**`
-// never closes a single `*`.
-const ITALIC = /^\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?!\*)/;
+const FOOTNOTE_REF = new RegExp(`^${FOOTNOTE_REFERENCE}`);
 const PLAIN = /^(?:(?![Dd][Oo][Ii]:\s*10\.\d{4,9}\/|\{\{term:|!\[)[^*`_\[$])+/;
 
 export type InlineRender = (text: string, footnotes: Footnotes, domain: string) => ReactNode[];
@@ -73,51 +75,22 @@ function inlineMath(input: SegmentInput): Segment | null {
   };
 }
 
-function wrapped(
-  input: SegmentInput,
-  pattern: RegExp,
-  wrap: (children: ReactNode, key: number) => ReactNode
-): Segment | null {
-  const match = input.remaining.match(pattern);
-  if (!match) return null;
-  return {
-    consumed: match[0].length,
-    nodes: [wrap(input.renderInline(match[1]!, input.footnotes, input.domain), input.takeKey())],
-  };
-}
-
 function emphasis(input: SegmentInput): Segment | null {
-  const boldItalic = wrapped(input, /^\*\*\*(.+?)\*\*\*/, (children, key) => (
-    <strong key={key} className="md-strong">
-      <em>{children}</em>
-    </strong>
-  ));
-  if (boldItalic) return boldItalic;
-  const bold = wrapped(input, /^\*\*(.+?)\*\*/, (children, key) => (
-    <strong key={key} className="md-strong">
-      {children}
-    </strong>
-  ));
-  if (bold) return bold;
-
-  const italicMatch = input.remaining.match(ITALIC);
-  const underscoreMatch = input.remaining.match(/^_(.+?)_/);
-  // Identifiers such as isec_a_00383 contain underscores. Emphasis only opens
-  // when the mark is not glued to an ASCII letter or digit on either side.
-  const prevChar = input.text[input.text.length - input.remaining.length - 1];
-  const underscoreInIdentifier =
-    underscoreMatch != null &&
-    (/[A-Za-z0-9]/.test(prevChar ?? "") ||
-      /[A-Za-z0-9]/.test(input.remaining.charAt(underscoreMatch[0].length)));
-  const italic =
-    italicMatch || (underscoreMatch && !underscoreInIdentifier ? underscoreMatch : undefined);
-  if (!italic) return null;
+  const previous = input.text[input.text.length - input.remaining.length - 1];
+  const match = matchMarkdownEmphasis(input.remaining, previous);
+  if (!match) return null;
+  const children = input.renderInline(match.content, input.footnotes, input.domain);
+  const key = input.takeKey();
   return {
-    consumed: italic[0].length,
+    consumed: match.length,
     nodes: [
-      <em key={input.takeKey()}>
-        {input.renderInline(italic[1]!, input.footnotes, input.domain)}
-      </em>,
+      match.kind === "italic" ? (
+        <em key={key}>{children}</em>
+      ) : (
+        <strong key={key} className="md-strong">
+          {match.kind === "bold-italic" ? <em>{children}</em> : children}
+        </strong>
+      ),
     ],
   };
 }
@@ -140,7 +113,7 @@ function term(input: SegmentInput): Segment | null {
 }
 
 function code(input: SegmentInput): Segment | null {
-  const match = input.remaining.match(/^`([^`]+)`/);
+  const match = input.remaining.match(INLINE_CODE_AT_START);
   if (!match) return null;
   return {
     consumed: match[0].length,
@@ -182,7 +155,7 @@ function wiki(input: SegmentInput): Segment | null {
 }
 
 function link(input: SegmentInput): Segment | null {
-  const match = input.remaining.match(LINK);
+  const match = input.remaining.match(MARKDOWN_LINK_AT_START);
   if (!match) return null;
   const href = match[2]!.trim().replace(/^<([^<>]+)>$/, "$1");
   const key = input.takeKey();
@@ -234,10 +207,8 @@ function image(input: SegmentInput): Segment | null {
   const match = matchMarkdownImage(input.remaining);
   if (!match) return null;
   return {
-    consumed: match[0].length,
-    nodes: [
-      <MarkdownImage key={input.takeKey()} src={match[2]!.trim()} alt={match[1] || ""} inline />,
-    ],
+    consumed: match.source.length,
+    nodes: [<MarkdownImage key={input.takeKey()} src={match.src} alt={match.alt} inline />],
   };
 }
 

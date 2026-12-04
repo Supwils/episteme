@@ -1,5 +1,6 @@
 /**
- * Builds both tiers of the knowledge search from `content/`.
+ * Builds both tiers of knowledge search from articles. The body tier also
+ * reads the generated image manifest for visible captions.
  *
  *   public/search-index.json      tier 1 — bigram MiniSearch over titles and
  *     section headings. Loaded in a Worker, answers as the reader types. ~400KB.
@@ -20,8 +21,12 @@ import MiniSearch from "minisearch";
 import { collectArticles, type Article } from "../lib/search/articles";
 import { articleType, SECTION_BY_DOMAIN } from "../lib/search/article-meta";
 import { collectEntityDocuments } from "../lib/search-index";
-import { toSearchableText } from "../lib/search/extract";
-import { buildCorpus } from "../lib/search/corpus";
+import { extractArticleSearchBody } from "../lib/search/extract";
+import {
+  buildArticleCorpus,
+  PHRASE_CORPUS_VERSION,
+  type SearchableBody,
+} from "../lib/search/corpus";
 import { COGNITIVE_NODES } from "../lib/cognitive-nodes";
 import { resolveNodeUrl } from "../subjects/knowledge-graph/components/detail-panel/constants";
 import {
@@ -132,7 +137,7 @@ async function main(): Promise<void> {
 
   const docs: SearchDoc[] = [];
   const indexed: Indexed[] = [];
-  const bodies: string[] = [];
+  const bodies: SearchableBody[] = [];
   const corpusDocs: SearchDoc[] = [];
 
   for (const article of articles) {
@@ -146,16 +151,18 @@ async function main(): Promise<void> {
       c: entity?.section ?? SECTION_BY_DOMAIN[article.domain] ?? article.domain,
       k: entity?.type ?? articleType(article),
     };
+    const titleTerms = [doc.t, doc.s, entity?.aliases, ...(article.searchAliases ?? [])];
+    if (doc.k === "species") titleTerms.push(article.titleEn);
     indexed.push({
       id: docs.length,
       // Aliases stay out of `s`: the subtitle is what the result row prints.
-      title: [doc.t, doc.s, entity?.aliases].filter(Boolean).join(" "),
+      title: [...new Set(titleTerms.filter(Boolean))].join(" "),
       text: headings.select(article),
     });
     docs.push(doc);
 
     corpusDocs.push(doc);
-    bodies.push(toSearchableText(article.body));
+    bodies.push(extractArticleSearchBody(article));
   }
 
   // Whatever is left has no MDX prose: index its title and descriptor so the
@@ -167,6 +174,7 @@ async function main(): Promise<void> {
       u: entity.url,
       c: entity.section,
       k: entity.type,
+      ...(entity.preview ? { d: entity.preview } : {}),
     };
     indexed.push({
       id: docs.length,
@@ -214,12 +222,18 @@ async function main(): Promise<void> {
   };
   writeFileSync(OUT_INDEX, JSON.stringify(artifact));
 
-  const corpus = buildCorpus(bodies);
+  const corpus = buildArticleCorpus(bodies);
   mkdirSync(GENERATED, { recursive: true });
   writeFileSync(OUT_CORPUS, corpus.text);
   writeFileSync(
     OUT_CORPUS_META,
-    JSON.stringify({ v: SEARCH_INDEX_VERSION, offsets: corpus.offsets, docs: corpusDocs })
+    JSON.stringify({
+      v: PHRASE_CORPUS_VERSION,
+      offsets: corpus.offsets,
+      docs: corpusDocs,
+      formulas: corpus.formulas,
+      images: corpus.images,
+    })
   );
   // Tiny committed snapshot the portal stats strip reads — keeps the homepage
   // numbers in lockstep with the index instead of drifting between content rounds.

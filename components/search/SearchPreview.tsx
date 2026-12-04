@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { loadLinkPreviews } from "@/lib/link-preview-client";
 import { isSafeInternalPath } from "@/lib/urls";
 import { isPlainSearchLinkClick } from "./link-click";
+import { searchResultHref } from "./result-navigation";
 import { SectionMark } from "./SectionMark";
 import { SECTION_META, TYPE_LABELS, type SearchResult, type Section } from "./types";
 
@@ -27,17 +28,24 @@ export function SearchPreview({
   onNavigate: (url: string) => void;
 }) {
   const url = result?.url;
-  const loadable = Boolean(result && !result.snippet && !WITHOUT_ARTICLE_PREVIEW.has(result.kind));
-  const [loaded, setLoaded] = useState<{ url: string; excerpt: string } | null>(null);
+  const articlePath = url?.split(/[?#]/u, 1)[0];
+  const loadable = Boolean(
+    result &&
+    isSafeInternalPath(result.url) &&
+    !result.snippet &&
+    !result.preview &&
+    !WITHOUT_ARTICLE_PREVIEW.has(result.kind)
+  );
+  const [loaded, setLoaded] = useState<{ path: string; excerpt: string } | null>(null);
 
   useEffect(() => {
-    if (!url || !loadable || !isSafeInternalPath(url)) return;
+    if (!articlePath || !loadable || !isSafeInternalPath(articlePath)) return;
     let active = true;
     const viewport = window.matchMedia("(min-width: 960px)");
     const load = () => {
       if (!viewport.matches) return;
-      void loadLinkPreviews(url).then((previews) => {
-        if (active) setLoaded({ url, excerpt: previews[url]?.e ?? "" });
+      void loadLinkPreviews(articlePath).then((previews) => {
+        if (active) setLoaded({ path: articlePath, excerpt: previews[articlePath]?.e ?? "" });
       });
     };
     load();
@@ -46,14 +54,15 @@ export function SearchPreview({
       active = false;
       viewport.removeEventListener("change", load);
     };
-  }, [url, loadable]);
+  }, [articlePath, loadable]);
 
   if (!result || !isSafeInternalPath(result.url)) {
     return <aside className="gs-preview" aria-hidden />;
   }
   const section = SECTION_META[result.section as Section];
   const kind = TYPE_LABELS[result.kind];
-  const excerpt = loaded?.url === result.url ? loaded.excerpt : "";
+  const href = searchResultHref(result);
+  const excerpt = result.preview || (loaded && loaded.path === articlePath ? loaded.excerpt : "");
   const follow = (href: string) => (event: React.MouseEvent) => {
     if (!isPlainSearchLinkClick(event)) return;
     event.preventDefault();
@@ -71,12 +80,7 @@ export function SearchPreview({
       {result.snippet && <p className="gs-preview-snippet">…{result.snippet}…</p>}
       {!result.snippet && excerpt && <p className="gs-preview-snippet">{excerpt}</p>}
       <div className="gs-preview-actions">
-        <a
-          href={result.url}
-          className="gs-preview-action"
-          data-primary
-          onClick={follow(result.url)}
-        >
+        <a href={href} className="gs-preview-action" data-primary onClick={follow(href)}>
           打开 <kbd className="gs-kbd-sm">↵</kbd>
         </a>
         {result.graphAvailable && (

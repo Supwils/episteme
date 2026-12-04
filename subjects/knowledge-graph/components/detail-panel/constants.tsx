@@ -1,4 +1,4 @@
-import type { GraphNode, GraphEdge, GraphNodeType } from "../../data/types";
+import type { GraphNode, GraphEdge } from "../../data/types";
 
 type Domain = GraphNode["domain"];
 
@@ -164,38 +164,6 @@ export const DOMAIN_META: Record<
   },
 };
 
-export const NODE_TYPE_LABEL: Record<GraphNodeType, string> = {
-  "cosmos-tier": "宇宙层级",
-  "physics-tier": "物理层级",
-  event: "历史事件",
-  figure: "历史人物",
-  school: "哲学流派",
-  thinker: "哲学家",
-  concept: "哲学概念",
-  experiment: "实验",
-  question: "哲学问题",
-  ism: "主义",
-  era: "时代",
-  species: "物种",
-  scientist: "科学家",
-  extinction: "大灭绝",
-  economist: "经济学家",
-  theory: "经济理论",
-  theorist: "心理学家",
-  phenomenon: "心理现象",
-  pioneer: "计算机先驱",
-  algorithm: "算法",
-  institution: "制度与政体",
-  mathematician: "数学家",
-  theorem: "数学定理",
-  process: "地质过程",
-  disease: "疾病",
-  technology: "医学技术",
-  substance: "物质与材料",
-  reaction: "化学反应",
-  cosmic: "宇宙学",
-};
-
 export const DOMAIN_ACCENT_GRADIENT: Record<Domain, string> = {
   physics: "linear-gradient(90deg, #6366f1 0%, #818cf8 100%)",
   history: "linear-gradient(90deg, #ef4444 0%, #f87171 100%)",
@@ -237,10 +205,6 @@ export function resolveNodeUrl(node: GraphNode): string | null {
       return "/human-history/timeline";
     case "figure":
       return "/human-history/figures";
-    case "species":
-      return `/life-science/species`;
-    case "extinction":
-      return "/life-science/extinctions";
     case "cosmos-tier":
       return `/universe-physics/universe/${node.slug}`;
     case "physics-tier":
@@ -265,6 +229,8 @@ export function resolveNodeUrl(node: GraphNode): string | null {
     case "cosmic":
       return `/cosmology/knowledge-base/${node.slug}`;
     case "question":
+    case "species":
+    case "extinction":
     case "ism":
     case "era":
     case "pioneer":

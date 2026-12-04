@@ -5,9 +5,9 @@
     "anchorCount": 265,
     "inferredBranchCount": 3807,
     "maximumDistance": 5,
-    "ambiguousTargetCount": 2678,
+    "ambiguousTargetCount": 2691,
     "maximumCandidateCount": 52,
-    "confidenceCounts": { "curated": 265, "direct": 3051, "contextual": 701, "exploratory": 55 }
+    "confidenceCounts": { "curated": 265, "direct": 3062, "contextual": 692, "exploratory": 53 }
   },
   "terrain": {
     "diagnosticCount": 28,
@@ -52,7 +52,7 @@
       },
       "life-science": {
         "total": 234,
-        "levels": [90, 127, 7, 1, 9],
+        "levels": [91, 127, 6, 1, 9],
         "curatedCount": 14,
         "dominantLevel": 2,
         "dominantCount": 127,

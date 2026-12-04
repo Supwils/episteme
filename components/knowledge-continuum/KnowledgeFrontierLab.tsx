@@ -89,7 +89,12 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
       controller.signal
     )
       .then((next) => {
-        if (!controller.signal.aborted) setView(next);
+        if (controller.signal.aborted) return;
+        if (offset > 0 && offset >= next.resultCount) {
+          setOffset(Math.floor(Math.max(0, next.resultCount - 1) / PAGE_SIZE) * PAGE_SIZE);
+          return;
+        }
+        setView(next);
       })
       .catch(() => {
         if (!controller.signal.aborted) setFailed(true);
@@ -116,7 +121,9 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
     setPlanLoading(true);
     setPlanFailed(false);
     void fetchKnowledgeGapPlan(planTargetId, knownIds, planMinutes, controller.signal)
-      .then((next) => setGapPlan(next))
+      .then((next) => {
+        if (!controller.signal.aborted) setGapPlan(next);
+      })
       .catch(() => {
         if (!controller.signal.aborted) setPlanFailed(true);
       })
@@ -192,6 +199,12 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
         />
       </div>
 
+      <KnowledgeJourneyLibrary
+        knownIds={knownIds}
+        masteredIds={masteredIdSet}
+        canCheckVersions={Boolean(view) && !failed && !exceedsLimit}
+        onOpenJourney={(targetId, minutes) => openGapPlan(targetId, minutes, true)}
+      />
       {exceedsLimit ? (
         <p role="alert" className="text-fg-secondary px-4 py-8 text-sm sm:px-6">
           档案有 {knownIds.length} 项记录，单次计算上限是 {MAX_KNOWN_NODE_IDS}{" "}
@@ -242,12 +255,6 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
               <p className="text-fg-muted mt-1 text-[9px]">高阶无锚点，不伪装成可学</p>
             </div>
           </div>
-
-          <KnowledgeJourneyLibrary
-            knownIds={knownIds}
-            masteredIds={masteredIdSet}
-            onOpenJourney={(targetId, minutes) => openGapPlan(targetId, minutes, true)}
-          />
 
           <KnowledgeFrontierDomainStrip
             domains={view.domains}
@@ -344,7 +351,9 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
                   loading={planLoading}
                   failed={planFailed}
                   minutes={planMinutes}
-                  onMinutesChange={setPlanMinutes}
+                  onMinutesChange={(minutes) => {
+                    if (minutes !== planMinutes) openGapPlan(planTargetId, minutes);
+                  }}
                   masteredIds={masteredIdSet}
                   onConfirmMastered={(nodeId) => setKnowledgeNodeMastered(nodeId, true)}
                   onClose={() => {

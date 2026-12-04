@@ -14,6 +14,7 @@ import { DOMAIN_HOME_COVERS, domainHomeCoverId } from "@/lib/domain-home-covers"
 import { domainSpine } from "@/lib/domain-spine";
 import { domainCluster } from "@/lib/knowledge-geometry";
 import { createFrontier } from "@/lib/frontier";
+import { LAB_CATALOG_PATH, LAB_GROUPS } from "@/lib/lab-catalog";
 import { formatCollection, getDomainStats } from "@/lib/site-stats";
 import { VISUAL_READING_PATH } from "@/lib/visual-reading-path";
 import { DomainBridges } from "./DomainBridges";
@@ -88,6 +89,7 @@ export function DomainLanding({
   const headline = question ?? entry.question ?? spine?.question ?? entry.description;
   const pigment = pigmentVar(cluster);
   const startingPoint = spine?.steps[0];
+  const labCount = LAB_GROUPS.find((group) => group.id === domain)?.labs.length ?? 0;
   const clusterLabel = getCluster(cluster).label;
   const cover = DOMAIN_HOME_COVERS[domain];
   const visualReads = visualLinksForDomain(domain);
@@ -131,6 +133,15 @@ export function DomainLanding({
                 <strong>{startingPoint.label}</strong>
               </span>
               <span aria-hidden="true">→</span>
+            </Link>
+          )}
+          {labCount > 0 && (
+            <Link
+              href={`${LAB_CATALOG_PATH}?subject=${encodeURIComponent(domain)}`}
+              prefetch={false}
+              className="text-brass-ink mt-1 flex min-h-10 w-fit items-center gap-2 text-sm underline underline-offset-4"
+            >
+              查看本学科的 {labCount} 项互动实验 <span aria-hidden="true">→</span>
             </Link>
           )}
           {heroStats.length > 0 ? (

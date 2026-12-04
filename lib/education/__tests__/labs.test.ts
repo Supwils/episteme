@@ -1,18 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { spacingById, SPACING_SCHEDULES } from "../spacing-schedules";
+import { fittedRecall, RETENTION_DELAYS, SPACING_STUDY } from "../spacing-schedules";
 import { talkModeById, TALK_TURNS } from "../classroom-turns";
 import { SCORE_PARTS, scoreCaseById, scorePartValue } from "../score-parts";
 import { pathLensById, pathNodeById, PATH_NODES } from "../adaptive-paths";
 import { educationLabInvite } from "../article-lab-invites";
 
 describe("spacing schedules", () => {
-  it("keeps massed higher on immediate performance and lower on delay", () => {
-    const massed = spacingById("massed");
-    const spaced = spacingById("spaced");
-    expect(massed.immediate).toBeGreaterThan(spaced.immediate);
-    expect(spaced.delayed).toBeGreaterThan(massed.delayed);
-    expect(SPACING_SCHEDULES).toHaveLength(2);
-    expect(massed.tease).toContain("即时表现");
+  it("preserves the 26 distinct conditions and 1,354 analyzed participants in Table 1", () => {
+    const conditions = RETENTION_DELAYS.flatMap((delay) => {
+      const { conditions, bestRecallGap } = SPACING_STUDY[delay];
+      expect(new Set(conditions.map(([gap]) => gap)).size).toBe(conditions.length);
+      expect(conditions.some(([gap]) => gap === bestRecallGap)).toBe(true);
+      return conditions;
+    });
+
+    expect(conditions).toHaveLength(26);
+    expect(conditions.reduce((total, [, count]) => total + count, 0)).toBe(1354);
+  });
+
+  it("reproduces the published fit, with a peak between the shortest and longest gaps", () => {
+    expect(fittedRecall(0, 7)).toBeCloseTo(0.856, 3);
+    expect(fittedRecall(21, 350)).toBeCloseTo(0.188, 3);
+    expect(fittedRecall(21, 350)).toBeGreaterThan(fittedRecall(0, 350));
+    expect(fittedRecall(21, 350)).toBeGreaterThan(fittedRecall(105, 350));
+    expect(fittedRecall(21, 70)).toBeGreaterThan(fittedRecall(21, 350));
   });
 });
 

@@ -4,7 +4,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 const ACCENT = "var(--color-accent-gold)";
 
-import { ALGOS, N, INITIAL_HEIGHTS, randomArray } from "./sorting-model";
+import {
+  ALGOS,
+  N,
+  INITIAL_HEIGHTS,
+  INPUT_PATTERNS,
+  randomArray,
+  sortingInput,
+  type InputPattern,
+} from "./sorting-model";
 import "./sorting-visualizer.css";
 export { INITIAL_HEIGHTS, shuffledHeights } from "./sorting-model";
 
@@ -30,6 +38,7 @@ export function SortingVisualizer() {
   const reduced = usePrefersReducedMotion();
   const [algoKey, setAlgoKey] = useState<string>("quick");
   const [base, setBase] = useState<number[]>(() => [...INITIAL_HEIGHTS]);
+  const [pattern, setPattern] = useState<InputPattern>("random");
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speedIdx, setSpeedIdx] = useState(1);
@@ -37,9 +46,12 @@ export function SortingVisualizer() {
   const algo = ALGOS.find((a) => a.key === algoKey) ?? ALGOS[0]!;
   const operationLabel = algo.key === "merge" ? "写回" : "交换";
 
-  // algo + array fully determine the frame list, so it's memoised and
-  // regenerated only when either changes ("打乱" swaps in a fresh array).
-  const steps = useMemo(() => algo.run(base), [algo, base]);
+  const input = useMemo(() => sortingInput(pattern, base), [pattern, base]);
+  const comparisons = useMemo(
+    () => ALGOS.map((method) => ({ method, frames: method.run(input) })),
+    [input]
+  );
+  const steps = comparisons.find(({ method }) => method.key === algo.key)!.frames;
   const cur = steps[Math.min(frame, steps.length - 1)]!;
   const done = frame >= steps.length - 1;
 
@@ -52,7 +64,7 @@ export function SortingVisualizer() {
   useEffect(() => {
     setFrame(0);
     setPlaying(false);
-  }, [algoKey, base]);
+  }, [algoKey, input]);
 
   const timer = useRef<number | null>(null);
   useEffect(() => {
@@ -113,6 +125,24 @@ export function SortingVisualizer() {
         })}
       </div>
 
+      <div className="border-border-faint flex flex-wrap items-center gap-2 border-b px-4 py-3">
+        <label className="text-fg-secondary flex items-center gap-2 text-xs">
+          数据排列
+          <select
+            value={pattern}
+            onChange={(event) => setPattern(event.currentTarget.value as InputPattern)}
+            className="border-border-subtle bg-bg-elevated text-fg-primary min-h-9 rounded-md border px-2 text-sm"
+          >
+            {INPUT_PATTERNS.map(({ id, label }) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <p className="text-fg-secondary text-xs">切换算法时沿用同一组输入。</p>
+      </div>
+
       {/* bars */}
       <div className="px-4 pt-5 sm:px-6">
         <div
@@ -168,7 +198,13 @@ export function SortingVisualizer() {
               setFrame(0);
             }}
           />
-          <Ctrl label="打乱" onClick={() => setBase(randomArray())} />
+          <Ctrl
+            label="打乱"
+            onClick={() => {
+              setPattern("random");
+              setBase(randomArray());
+            }}
+          />
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -221,11 +257,51 @@ export function SortingVisualizer() {
         {algo.note}
         <span className="text-fg-disabled">
           {" "}
-          条形高度即数值；
+          条形高度即数值。
           <span style={{ color: "var(--sorting-active)" }}>橙色</span>为正在比较/{operationLabel}、
-          <span style={{ color: "var(--sorting-sorted)" }}>绿色</span>为已就位。
+          <span style={{ color: "var(--sorting-sorted)" }}>绿色</span>
+          {algo.key === "insertion" ? "为当前有序前缀的一部分。" : "为已就位。"}
         </span>
       </p>
+      <div className="border-border-faint border-t px-4 py-3 sm:px-6">
+        <table className="w-full table-fixed text-left text-xs">
+          <caption className="text-fg-primary mb-2 text-left text-sm font-semibold">
+            同一输入的最终操作数
+          </caption>
+          <thead className="text-fg-secondary">
+            <tr>
+              <th scope="col" className="w-[31%] pb-2">
+                算法
+              </th>
+              <th scope="col" className="pb-2">
+                比较次数
+              </th>
+              <th scope="col" className="pb-2">
+                交换次数
+              </th>
+              <th scope="col" className="pb-2">
+                写回原数组
+              </th>
+            </tr>
+          </thead>
+          <tbody className="text-fg-primary">
+            {comparisons.map(({ method, frames }) => {
+              const { comps, swaps } = frames[frames.length - 1]!;
+              const useBuffer = method.key === "merge";
+              return (
+                <tr key={method.key} className="border-border-faint border-t">
+                  <th scope="row" className="py-2 font-normal">
+                    {method.label}
+                  </th>
+                  <td className="py-2 font-mono">{comps}</td>
+                  <td className="py-2 font-mono">{useBuffer ? "—" : swaps}</td>
+                  <td className="py-2 font-mono">{useBuffer ? swaps : "—"}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

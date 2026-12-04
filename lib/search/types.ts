@@ -1,8 +1,8 @@
 import type { Options } from "minisearch";
 import { tokenize } from "./tokenize";
 
-/** Bumped whenever the artifact shape changes, so a stale cached index is
- *  ignored rather than misread. */
+/** Bumped for incompatible changes, so an older artifact is ignored rather
+ *  than misread. Optional display fields can be absent in cached indexes. */
 export const SEARCH_INDEX_VERSION = 1;
 
 export const SEARCH_INDEX_URL = "/search-index.json";
@@ -19,6 +19,8 @@ export interface SearchDoc {
   c: string;
   /** kind — the content type, e.g. "thinker" / "knowledgeBase" */
   k: string;
+  /** Standalone display description for an interactive result. */
+  d?: string;
   /** This result can be located by article URL in the graph. Absent in older indexes. */
   g?: 1;
 }

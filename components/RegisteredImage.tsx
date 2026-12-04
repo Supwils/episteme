@@ -1,8 +1,6 @@
-import { cache, Fragment } from "react";
-import { loadImageManifest } from "@/lib/image-rights";
+import { Fragment } from "react";
+import { loadRegisteredImage } from "@/lib/image-rights";
 import { isSafeHref } from "@/lib/urls";
-
-const getManifest = cache(() => loadImageManifest());
 
 function renderAttribution(attribution: string) {
   return attribution.split(/<(https?:\/\/[^<>\s]+)>/gi).map((part, index) => {
@@ -42,8 +40,8 @@ export function RegisteredImage({
   sizes?: string;
   openFullSize?: boolean;
 }) {
-  const entry = getManifest()[id];
-  if (!entry || entry.variants.length === 0) return null;
+  const entry = loadRegisteredImage(id);
+  if (!entry) return null;
 
   const srcSet = entry.variants.map((v) => `/images/${v.file} ${v.width}w`).join(", ");
   const fallback = entry.variants[entry.variants.length - 1]!;

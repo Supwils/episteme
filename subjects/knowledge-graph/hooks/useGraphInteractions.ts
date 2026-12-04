@@ -388,7 +388,10 @@ export function useGraphInteractions(
     if (focusedNodeIndex < 0) focusNodeByIndex(0);
   }, [focusedNodeIndex, focusNodeByIndex]);
 
-  const handleCanvasBlur = useCallback(() => setFocusedNodeId(null), []);
+  const handleCanvasBlur = useCallback(() => {
+    setFocusedNodeId(null);
+    if (focusedNodeId) setHoveredNodeId((nodeId) => (nodeId === focusedNodeId ? null : nodeId));
+  }, [focusedNodeId, setHoveredNodeId]);
 
   const handleCanvasKeyDown = useCallback(
     (e: React.KeyboardEvent) => {

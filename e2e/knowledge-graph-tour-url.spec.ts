@@ -334,7 +334,7 @@ test("rotates the spatial graph without losing the active learning route or arti
   );
 
   const canvasHasSpatialInk = await page
-    .getByRole("img", { name: /^知识图谱，包含/ })
+    .getByRole("img", { name: /^知识图谱，当前筛选包含/ })
     .evaluate((canvas) => {
       const graphCanvas = canvas as HTMLCanvasElement;
       const context = graphCanvas.getContext("2d");

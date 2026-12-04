@@ -74,3 +74,54 @@ export function formatStorageChange(change: number): string {
 export function fluxValueText(value: number): string {
   return `${clampFlux(value)}。示意毫米，不是预报`;
 }
+
+export const RAINFALL_PATTERNS = [
+  { id: "even", label: "降雨均匀", months: [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60] },
+  {
+    id: "concentrated",
+    label: "雨季集中",
+    months: [10, 10, 20, 35, 75, 130, 160, 130, 75, 35, 20, 20],
+  },
+] as const;
+
+export const EVAPOTRANSPIRATION_DEMAND = [20, 25, 40, 55, 75, 85, 95, 90, 70, 55, 35, 25] as const;
+
+export function soilWaterYear(
+  precipitation: readonly number[],
+  demand: readonly number[],
+  capacity: number,
+  initialStorage: number
+) {
+  let storage = initialStorage;
+  let totalPrecipitation = 0;
+  let totalEvapotranspiration = 0;
+  let totalOverflow = 0;
+  const months = precipitation.map((rain, index) => {
+    const start = storage;
+    const available = start + rain;
+    const evapotranspiration = Math.min(demand[index]!, available);
+    const remaining = available - evapotranspiration;
+    const overflow = Math.max(0, remaining - capacity);
+    storage = remaining - overflow;
+    totalPrecipitation += rain;
+    totalEvapotranspiration += evapotranspiration;
+    totalOverflow += overflow;
+    return {
+      month: index + 1,
+      precipitation: rain,
+      demand: demand[index]!,
+      evapotranspiration,
+      overflow,
+      start,
+      end: storage,
+    };
+  });
+  return {
+    months,
+    precipitation: totalPrecipitation,
+    evapotranspiration: totalEvapotranspiration,
+    overflow: totalOverflow,
+    initialStorage,
+    finalStorage: storage,
+  };
+}

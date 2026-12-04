@@ -2,7 +2,7 @@
 import React from "react";
 import { render, cleanup } from "@testing-library/react";
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { extractH2Headings } from "@/lib/markdown-heading";
+import { sectionHeadings, splitSections } from "@/lib/markdown-sections";
 import { MarkdownRenderer } from "../MarkdownRenderer";
 
 afterEach(cleanup);
@@ -64,7 +64,7 @@ describe("MarkdownRenderer document outline", () => {
     const link = h3!.querySelector('a[href="/earth-science/processes/weathering-soil"]');
     expect(link?.textContent).toBe("风化成土");
     expect(h3!.dataset.tocLabel).toBe("与 风化成土 的分工");
-    expect(h3!.querySelector("[data-heading-anchor]")?.getAttribute("aria-label")).toBe(
+    expect(h3!.nextElementSibling?.getAttribute("aria-label")).toBe(
       "链接到本节：与 风化成土 的分工"
     );
   });
@@ -79,9 +79,7 @@ describe("MarkdownRenderer document outline", () => {
     expect(h2!.textContent).not.toContain("$");
     expect(h2!.querySelector('[role="math"]')?.getAttribute("aria-label")).toBe("\\zeta");
     expect(h2!.dataset.tocLabel).toBe("ζ 函数的特殊值");
-    expect(h2!.querySelector("[data-heading-anchor]")?.getAttribute("aria-label")).toBe(
-      "链接到本节：ζ 函数的特殊值"
-    );
+    expect(h2!.nextElementSibling?.getAttribute("aria-label")).toBe("链接到本节：ζ 函数的特殊值");
   });
 
   it("gives a repeated heading its own anchor", () => {
@@ -90,13 +88,14 @@ describe("MarkdownRenderer document outline", () => {
     const { container } = render(<MarkdownRenderer content={content} />);
     const h2 = Array.from(container.querySelectorAll("h2"));
     expect(h2.map((heading) => heading.id)).toEqual(["成本治理", "成本治理-2"]);
-    expect(extractH2Headings(content).map((heading) => heading.id)).toEqual([
+    expect(sectionHeadings(splitSections(content)).map((heading) => heading.id)).toEqual([
       "成本治理",
       "成本治理-2",
     ]);
-    expect(
-      h2.map((heading) => heading.querySelector("[data-heading-anchor]")?.getAttribute("href"))
-    ).toEqual(["#成本治理", "#成本治理-2"]);
+    expect(h2.map((heading) => heading.nextElementSibling?.getAttribute("href"))).toEqual([
+      "#成本治理",
+      "#成本治理-2",
+    ]);
     const h3 = Array.from(container.querySelectorAll("h3"));
     expect(h3.map((heading) => heading.id)).toEqual(["物理原理", "物理原理-2"]);
     expect(container.textContent).toContain("后。");
@@ -342,10 +341,10 @@ describe("MarkdownRenderer heading anchors", () => {
     );
     const h2 = container.querySelector("h2")!;
     const h3 = container.querySelector("h3")!;
-    const h2Anchor = h2.querySelector(`a[href="#${h2.id}"]`);
-    const h3Anchor = h3.querySelector(`a[href="#${h3.id}"]`);
-    expect(h2Anchor).not.toBeNull();
-    expect(h3Anchor).not.toBeNull();
+    const h2Anchor = h2.nextElementSibling;
+    const h3Anchor = h3.nextElementSibling;
+    expect(h2Anchor?.matches(`a[href="#${h2.id}"]`)).toBe(true);
+    expect(h3Anchor?.matches(`a[href="#${h3.id}"]`)).toBe(true);
     expect(h2Anchor!.textContent).toBe("#");
     expect(h2Anchor!.getAttribute("aria-label")).toContain("第一节");
   });
@@ -365,7 +364,7 @@ describe("MarkdownRenderer heading anchors", () => {
     const { container } = render(<MarkdownRenderer content={"## 第一节 {#custom-id}\n\n正文。"} />);
     const h2 = container.querySelector("h2")!;
     expect(h2.id).toBe("custom-id");
-    expect(h2.querySelector('a[href="#custom-id"]')).not.toBeNull();
+    expect(h2.nextElementSibling?.matches('a[href="#custom-id"]')).toBe(true);
   });
 });
 
@@ -393,11 +392,14 @@ describe("MarkdownRenderer math", () => {
   it("renders decimal sequences and function notation without consuming adjacent prices", () => {
     const prices = "US$5.00, C$7.00. A second bid was $5, so ";
     const { container } = render(
-      <MarkdownRenderer content={`${prices}$x=2$. 取 $0.013,0.020,0.070,0.200$ 和 $N(0,1)$。`} />,
+      <MarkdownRenderer content={`${prices}$x=2$. 取 $0.013,0.020,0.070,0.200$ 和 $N(0,1)$。`} />
     );
     expect(container.textContent).toContain(prices);
-    expect(Array.from(container.querySelectorAll('[role="math"]'), (node) => node.getAttribute("aria-label")))
-      .toEqual(["x=2", "0.013,0.020,0.070,0.200", "N(0,1)"]);
+    expect(
+      Array.from(container.querySelectorAll('[role="math"]'), (node) =>
+        node.getAttribute("aria-label")
+      )
+    ).toEqual(["x=2", "0.013,0.020,0.070,0.200", "N(0,1)"]);
   });
 
   it("renders the P vs NP article's plain relations without consuming prices or code", () => {

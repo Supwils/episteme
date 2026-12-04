@@ -3,13 +3,13 @@ import type { LabInviteData } from "@/lib/lab-invite";
 const GRID: LabInviteData = {
   href: "/engineering/grid-flow",
   label: "电网潮流模拟器",
-  tease: "在五节点教学电网上调节火电、风电与负荷，看功率怎样挤进走廊。",
+  tease: "固定发电和负荷，比较教学电网中单条线路停用前后的潮流。",
 };
 
 const STRUCTURE: LabInviteData = {
   href: "/engineering/structure-lab",
   label: "结构受力实验室",
-  tease: "移动简支梁上的集中力，观察反力与弯矩图。",
+  tease: "给简支梁叠加集中力与均布载荷，联动读取反力、剪力和弯矩。",
 };
 
 const MATERIALS: LabInviteData = {

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  createAssetGzipSizer,
   analyzeJsAssetOwnership,
   analyzeRouteAssets,
   findTailwindEntrypoints,
@@ -134,6 +135,18 @@ describe("performance budgets", () => {
     expect(() => analyzeRouteAssets(root)).toThrow(
       `Route manifest references a missing asset: ${single.js[0]}`
     );
+  });
+
+  it("compresses each chunk once across the inventory, routes and ownership report", () => {
+    const root = createBuildFixture();
+    const measure = createAssetGzipSizer(root);
+    vi.mocked(gzipSync).mockClear();
+    const routeSize = measure("static/chunks/route.js");
+    const routes = analyzeRouteAssets(root, measure);
+    const ownership = analyzeJsAssetOwnership(root, routes, measure);
+    expect(ownership.routeReferenced.gzip).toBe(routeSize);
+    expect(routes[0].jsGzip).toBe(routeSize);
+    expect(gzipSync).toHaveBeenCalledTimes(4);
   });
 
   it("reports every failed Lighthouse metric instead of relying on a zero score floor", () => {

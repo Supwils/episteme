@@ -2,6 +2,7 @@ import type { SearchResult, Section } from "./types";
 import { TYPE_LABELS, SECTION_META } from "./types";
 import { isSafeInternalPath } from "@/lib/urls";
 import { isPlainSearchLinkClick } from "./link-click";
+import { searchResultHref } from "./result-navigation";
 
 /** Highlight the query where it appears verbatim. Chinese queries are typed as
  *  a contiguous run, so a plain substring match marks what the reader looked
@@ -63,11 +64,12 @@ export function SearchResultItem({
     : undefined;
 
   if (!isSafeInternalPath(result.url)) return null;
+  const href = searchResultHref(result);
 
   return (
     <a
       id={domId}
-      href={result.url}
+      href={href}
       role="option"
       data-kind={result.kind}
       aria-selected={isActive}
@@ -76,7 +78,7 @@ export function SearchResultItem({
       onClick={(event) => {
         if (!isPlainSearchLinkClick(event)) return;
         event.preventDefault();
-        onClick(result.url);
+        onClick(href);
       }}
       onMouseEnter={onMouseEnter}
     >

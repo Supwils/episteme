@@ -100,7 +100,7 @@ function P4PageWaveParticle() {
         <line x1={60} y1={-140} x2={60} y2={140} stroke="var(--hw-ink)" strokeWidth={1.2} />
         {Array.from({ length: 41 }).map((_, i) => {
           const t = (i - 20) / 20;
-          const intensity = screenDensity(t, "wave");
+          const intensity = screenDensity(t, 1);
           return (
             <line
               key={i}

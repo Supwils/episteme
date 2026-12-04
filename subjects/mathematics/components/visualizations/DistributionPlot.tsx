@@ -1,422 +1,271 @@
 "use client";
-import { useMemo, useCallback } from "react";
+
+import { useId, useMemo } from "react";
 import { DISTRIBUTIONS } from "./distribution-catalog";
 import {
-  normalPDF,
-  uniformPDF,
-  exponentialPDF,
-  binomialPMF,
-  normalCDF,
-  getDistributionRange,
+  distributionValue,
+  formatDistributionNumber,
   getDistributionPoints,
-  type DistributionType,
+  getDistributionRange,
   type DistributionParams,
+  type DistributionType,
+  type Range,
 } from "./distribution-model";
 
-const SVG_WIDTH = 800;
-const SVG_HEIGHT = 360;
-const PADDING = { top: 20, right: 30, bottom: 45, left: 55 };
-const PLOT_W = SVG_WIDTH - PADDING.left - PADDING.right;
-const PLOT_H = SVG_HEIGHT - PADDING.top - PADDING.bottom;
+export type DistributionView = "density" | "cumulative" | "comparison";
+
+const WIDTH = 470;
+const HEIGHT = 286;
+const PADDING = { left: 60, right: 23, top: 28, bottom: 41 };
+const PLOT_WIDTH = WIDTH - PADDING.left - PADDING.right;
+const PLOT_HEIGHT = HEIGHT - PADDING.top - PADDING.bottom;
+const BASE = PADDING.top + PLOT_HEIGHT;
+const AXIS_FRACTIONS = [0, 0.25, 0.5, 0.75, 1];
+const DASHES = ["4 2", "7 3", "2 3", "10 3"];
+
+function comparisonRange(params: DistributionParams): Range {
+  const ranges = DISTRIBUTIONS.map(({ type }) => getDistributionRange(type, params));
+  return {
+    min: Math.min(...ranges.map((range) => range.min)),
+    max: Math.max(...ranges.map((range) => range.max)),
+  };
+}
 
 export function DistributionPlot({
   activeType,
   params,
-  color,
-  showComparison,
-  sigmaRegion,
-  setSigmaRegion,
+  view,
+  interval,
 }: {
   activeType: DistributionType;
   params: DistributionParams;
-  color: string;
-  showComparison: boolean;
-  sigmaRegion: 1 | 2 | 3;
-  setSigmaRegion: (region: 1 | 2 | 3) => void;
+  view: DistributionView;
+  interval: Range | null;
 }) {
-  const range = useMemo(() => getDistributionRange(activeType, params), [activeType, params]);
-  const points = useMemo(
-    () => getDistributionPoints(activeType, params, range, 200),
-    [activeType, params, range]
-  );
+  const clipId = useId();
+  const activeConfig = DISTRIBUTIONS.find(({ type }) => type === activeType)!;
+  const measure = view === "density" ? "density" : "cumulative";
+  const series = useMemo(() => {
+    const range =
+      view === "comparison" ? comparisonRange(params) : getDistributionRange(activeType, params);
+    const shown =
+      view === "comparison"
+        ? DISTRIBUTIONS
+        : DISTRIBUTIONS.filter(({ type }) => type === activeType);
+    return {
+      range,
+      values: shown.map((dist) => ({
+        dist,
+        points: getDistributionPoints(dist.type, params, range, 160, measure),
+      })),
+    };
+  }, [activeType, measure, params, view]);
 
-  const maxY = useMemo(() => {
-    const peak = Math.max(...points.map((p) => p.y));
-    return peak * 1.15 || 1;
-  }, [points]);
-
-  const toSvgX = useCallback(
-    (x: number) => PADDING.left + ((x - range.min) / (range.max - range.min)) * PLOT_W,
-    [range]
-  );
-  const toSvgY = useCallback((y: number) => PADDING.top + PLOT_H - (y / maxY) * PLOT_H, [maxY]);
-
-  const pathD = useMemo(() => {
-    if (activeType === "binomial") {
-      return points
-        .map((p, i) => {
-          const cx = toSvgX(p.x);
-          const cy = toSvgY(p.y);
-          const barW = Math.max(2, (PLOT_W / (points.length + 1)) * 0.7);
-          return `M${cx - barW / 2},${toSvgY(0)} L${cx - barW / 2},${cy} L${cx + barW / 2},${cy} L${cx + barW / 2},${toSvgY(0)}Z`;
-        })
-        .join(" ");
-    }
-    return points.map((p, i) => `${i === 0 ? "M" : "L"}${toSvgX(p.x)},${toSvgY(p.y)}`).join(" ");
-  }, [points, toSvgX, toSvgY, activeType]);
-
-  const areaD = useMemo(() => {
-    if (activeType === "binomial") return "";
-    const baseY = toSvgY(0);
-    return `${pathD} L${toSvgX(range.max)},${baseY} L${toSvgX(range.min)},${baseY}Z`;
-  }, [pathD, range, toSvgX, toSvgY, activeType]);
-
-  const sigmaShading = useMemo(() => {
-    if (activeType !== "normal") return null;
-    const { mu, sigma } = params;
-    const regions: {
-      from: number;
-      to: number;
-      label: string;
-      probability: number;
-      opacity: number;
-    }[] = [];
-
-    if (sigmaRegion >= 1) {
-      const p1 = normalCDF(mu + sigma, mu, sigma) - normalCDF(mu - sigma, mu, sigma);
-      regions.push({
-        from: mu - sigma,
-        to: mu + sigma,
-        label: "1σ",
-        probability: p1,
-        opacity: 0.25,
-      });
-    }
-    if (sigmaRegion >= 2) {
-      const p2 = normalCDF(mu + 2 * sigma, mu, sigma) - normalCDF(mu - 2 * sigma, mu, sigma);
-      regions.push({
-        from: mu - 2 * sigma,
-        to: mu + 2 * sigma,
-        label: "2σ",
-        probability: p2,
-        opacity: 0.15,
-      });
-    }
-    if (sigmaRegion >= 3) {
-      const p3 = normalCDF(mu + 3 * sigma, mu, sigma) - normalCDF(mu - 3 * sigma, mu, sigma);
-      regions.push({
-        from: mu - 3 * sigma,
-        to: mu + 3 * sigma,
-        label: "3σ",
-        probability: p3,
-        opacity: 0.08,
-      });
-    }
-    return regions;
-  }, [activeType, params, sigmaRegion]);
+  const { range } = series;
+  const { points } = series.values.find(({ dist }) => dist.type === activeType)!;
+  const mass = view === "density" && activeType === "binomial";
+  const yMaximum =
+    measure === "cumulative" ? 1 : Math.max(...points.map((point) => point.y)) * 1.12;
+  const toX = (x: number) =>
+    PADDING.left + ((x - range.min) / (range.max - range.min)) * PLOT_WIDTH;
+  const toY = (y: number) => BASE - (y / yMaximum) * PLOT_HEIGHT;
+  const path = (values: typeof points) =>
+    values
+      .map(({ x, y }, i) => `${i === 0 ? "M" : "L"}${toX(x).toFixed(2)},${toY(y).toFixed(2)}`)
+      .join(" ");
+  const ticks = AXIS_FRACTIONS.map((fraction) => range.min + fraction * (range.max - range.min));
+  const xTicks =
+    activeType === "binomial" && view !== "comparison"
+      ? [...new Set(ticks.map((value) => Math.round(value)))]
+      : ticks;
+  const inRange = (x: number) => x >= range.min && x <= range.max;
+  const inInterval = (x: number) => interval !== null && x >= interval.min && x <= interval.max;
+  const areaBounds = interval && {
+    min: Math.max(range.min, interval.min),
+    max: Math.min(range.max, interval.max),
+  };
+  const selectedArea =
+    view === "density" && !mass && areaBounds && areaBounds.min < areaBounds.max
+      ? getDistributionPoints(activeType, params, areaBounds, 220, "density")
+      : [];
+  const intervalMarkers = interval
+    ? activeType === "binomial" && measure === "cumulative"
+      ? [Math.ceil(interval.min) - 1, Math.floor(interval.max)]
+      : [interval.min, interval.max]
+    : [];
+  const measureLabel =
+    measure === "cumulative" ? "累计概率 F(x)" : mass ? "概率质量 P(X = x)" : "概率密度 f(x)";
+  const figureLabel =
+    view === "comparison"
+      ? "四种分布在同一坐标上的累计概率"
+      : `${activeConfig.label}的${measureLabel}图`;
 
   return (
-    <div className="min-w-0 flex-1">
-      <svg viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`} className="w-full" style={{ maxHeight: 400 }}>
-        <defs>
-          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={color} stopOpacity="0.3" />
-            <stop offset="100%" stopColor={color} stopOpacity="0.02" />
-          </linearGradient>
-          {sigmaShading?.map((r, i) => (
-            <linearGradient key={i} id={`sigmaGrad${i}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#6366f1" stopOpacity={r.opacity} />
-              <stop offset="100%" stopColor="#6366f1" stopOpacity={r.opacity * 0.3} />
-            </linearGradient>
-          ))}
-        </defs>
-
-        {/* Grid lines */}
-        {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
-          const y = PADDING.top + PLOT_H * (1 - frac);
-          return (
-            <g key={frac}>
-              <line
-                x1={PADDING.left}
-                y1={y}
-                x2={PADDING.left + PLOT_W}
-                y2={y}
-                stroke="rgba(99,102,241,0.06)"
-                strokeWidth="1"
-              />
-              <text
-                x={PADDING.left - 8}
-                y={y + 4}
-                fill="var(--color-fg-muted)"
-                fontSize="10"
-                fontFamily="var(--font-mono)"
-                textAnchor="end"
-              >
-                {(maxY * frac).toFixed(2)}
-              </text>
-            </g>
-          );
-        })}
-
-        {/* X-axis labels */}
-        {Array.from({ length: 7 }, (_, i) => {
-          const x = range.min + (i / 6) * (range.max - range.min);
-          const svgX = toSvgX(x);
-          return (
-            <g key={i}>
-              <line
-                x1={svgX}
-                y1={PADDING.top}
-                x2={svgX}
-                y2={PADDING.top + PLOT_H}
-                stroke="rgba(99,102,241,0.04)"
-                strokeWidth="1"
-              />
-              <text
-                x={svgX}
-                y={PADDING.top + PLOT_H + 20}
-                fill="var(--color-fg-muted)"
-                fontSize="10"
-                fontFamily="var(--font-mono)"
-                textAnchor="middle"
-              >
-                {activeType === "binomial" ? Math.round(x) : x.toFixed(1)}
-              </text>
-            </g>
-          );
-        })}
-
-        {/* Axis labels */}
-        <text
-          x={PADDING.left + PLOT_W / 2}
-          y={SVG_HEIGHT - 4}
-          fill="var(--color-fg-muted)"
-          fontSize="11"
-          fontFamily="var(--font-mono)"
-          textAnchor="middle"
-          letterSpacing="0.1em"
+    <figure className="min-w-0 self-start">
+      <div className="bg-bg-elevated border-border-faint rounded-xl border">
+        <svg
+          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          className="block w-full"
+          role="img"
+          aria-label={figureLabel}
         >
-          x
-        </text>
-        <text
-          x={12}
-          y={PADDING.top + PLOT_H / 2}
-          fill="var(--color-fg-muted)"
-          fontSize="11"
-          fontFamily="var(--font-mono)"
-          textAnchor="middle"
-          letterSpacing="0.1em"
-          transform={`rotate(-90,12,${PADDING.top + PLOT_H / 2})`}
-        >
-          f(x)
-        </text>
-
-        {/* Sigma shading for normal distribution */}
-        {sigmaShading && (
-          <>
-            {[...sigmaShading].reverse().map((region, i) => {
-              const fromX = Math.max(region.from, range.min);
-              const toX = Math.min(region.to, range.max);
-              const fromSx = toSvgX(fromX);
-              const toSx = toSvgX(toX);
-              const baseY = toSvgY(0);
-
-              const sigmaPoints = points.filter((p) => p.x >= fromX && p.x <= toX);
-              if (sigmaPoints.length === 0) return null;
-
-              const fillPath =
-                sigmaPoints
-                  .map((p, j) => `${j === 0 ? "M" : "L"}${toSvgX(p.x)},${toSvgY(p.y)}`)
-                  .join(" ") + ` L${toSx},${baseY} L${fromSx},${baseY}Z`;
-
+          <defs>
+            <clipPath id={clipId}>
+              <rect
+                x={PADDING.left}
+                y={PADDING.top - 4}
+                width={PLOT_WIDTH}
+                height={PLOT_HEIGHT + 4}
+              />
+            </clipPath>
+          </defs>
+          <g fontSize="13" fill="var(--color-fg-muted)" fontFamily="var(--font-mono)">
+            <text x={PADDING.left} y="18">
+              {measureLabel}
+            </text>
+            {AXIS_FRACTIONS.map((fraction) => {
+              const y = toY(fraction * yMaximum);
+              const label =
+                measure === "cumulative"
+                  ? `${fraction * 100}%`
+                  : formatDistributionNumber(fraction * yMaximum);
               return (
-                <g key={i}>
-                  <path d={fillPath} fill={`url(#sigmaGrad${sigmaShading.length - 1 - i})`} />
+                <g key={fraction}>
                   <line
-                    x1={fromSx}
-                    y1={PADDING.top}
-                    x2={fromSx}
-                    y2={baseY}
-                    stroke="#6366f1"
-                    strokeWidth="1"
-                    strokeDasharray="3,3"
-                    opacity="0.4"
+                    x1={PADDING.left}
+                    x2={WIDTH - PADDING.right}
+                    y1={y}
+                    y2={y}
+                    stroke="var(--color-border-subtle)"
                   />
-                  <line
-                    x1={toSx}
-                    y1={PADDING.top}
-                    x2={toSx}
-                    y2={baseY}
-                    stroke="#6366f1"
-                    strokeWidth="1"
-                    strokeDasharray="3,3"
-                    opacity="0.4"
-                  />
-                  <text
-                    x={(fromSx + toSx) / 2}
-                    y={PADDING.top + 16 + i * 16}
-                    fill="#818cf8"
-                    fontSize="10"
-                    fontFamily="var(--font-mono)"
-                    textAnchor="middle"
-                    fontWeight="600"
-                  >
-                    {region.label}: {(region.probability * 100).toFixed(1)}%
+                  <text x={PADDING.left - 7} y={y + 4} textAnchor="end">
+                    {label}
                   </text>
                 </g>
               );
             })}
-          </>
-        )}
-
-        {/* Area fill */}
-        {areaD && <path d={areaD} fill="url(#areaGrad)" />}
-
-        {/* Comparison overlays */}
-        {showComparison &&
-          DISTRIBUTIONS.filter((d) => d.type !== activeType).map((dist) => {
-            const compRange = getDistributionRange(dist.type, params);
-            const compPoints = getDistributionPoints(dist.type, params, compRange, 200);
-            const compMaxY = Math.max(...compPoints.map((p) => p.y)) * 1.15 || 1;
-            const scaleX = (x: number) =>
-              PADDING.left + ((x - range.min) / (range.max - range.min)) * PLOT_W;
-            const scaleY = (y: number) => PADDING.top + PLOT_H - (y / maxY) * PLOT_H;
-
-            if (dist.type === "binomial") {
-              return compPoints.map((p, i) => {
-                const cx = scaleX(
-                  (p.x * (range.max - range.min)) / (compRange.max - compRange.min) + range.min
-                );
-                const cy = scaleY((p.y * maxY) / compMaxY);
-                const barW = Math.max(2, (PLOT_W / (compPoints.length + 1)) * 0.5);
-                return (
-                  <rect
-                    key={dist.type + i}
-                    x={cx - barW / 2}
-                    y={cy}
-                    width={barW}
-                    height={toSvgY(0) - cy}
-                    fill={dist.color}
-                    opacity="0.2"
-                  />
-                );
-              });
-            }
-
-            const dPath = compPoints
-              .map((p, i) => {
-                const sx = scaleX(
-                  (p.x * (range.max - range.min)) / (compRange.max - compRange.min) + range.min
-                );
-                const sy = scaleY((p.y * maxY) / compMaxY);
-                return `${i === 0 ? "M" : "L"}${sx},${sy}`;
-              })
-              .join(" ");
-
-            return (
-              <path
-                key={dist.type}
-                d={dPath}
-                fill="none"
-                stroke={dist.color}
-                strokeWidth="1.5"
-                strokeDasharray="6,4"
-                opacity="0.5"
-              />
-            );
-          })}
-
-        {/* Main curve */}
-        <path
-          d={pathD}
-          fill={activeType === "binomial" ? color : "none"}
-          fillOpacity={0.8}
-          stroke={activeType === "binomial" ? "none" : color}
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-        />
-
-        {/* Axes */}
-        <line
-          x1={PADDING.left}
-          y1={PADDING.top}
-          x2={PADDING.left}
-          y2={PADDING.top + PLOT_H}
-          stroke="rgba(99,102,241,0.2)"
-          strokeWidth="1"
-        />
-        <line
-          x1={PADDING.left}
-          y1={PADDING.top + PLOT_H}
-          x2={PADDING.left + PLOT_W}
-          y2={PADDING.top + PLOT_H}
-          stroke="rgba(99,102,241,0.2)"
-          strokeWidth="1"
-        />
-
-        {/* Legend for comparison */}
-        {showComparison && (
-          <g transform={`translate(${PADDING.left + PLOT_W - 160}, ${PADDING.top + 10})`}>
-            <rect
-              x="-8"
-              y="-8"
-              width="165"
-              height="85"
-              rx="4"
-              fill="var(--color-bg-floating)"
-              stroke="rgba(99,102,241,0.15)"
-            />
-            {DISTRIBUTIONS.map((d, i) => (
-              <g key={d.type} transform={`translate(4, ${i * 18 + 4})`}>
+            {xTicks.map((value) => (
+              <g key={value}>
                 <line
-                  x1="0"
-                  y1="6"
-                  x2="20"
-                  y2="6"
-                  stroke={d.color}
-                  strokeWidth={d.type === activeType ? 2.5 : 1.5}
-                  strokeDasharray={d.type === activeType ? "none" : "6,4"}
+                  x1={toX(value)}
+                  x2={toX(value)}
+                  y1={BASE}
+                  y2={BASE + 5}
+                  stroke="var(--color-fg-muted)"
                 />
-                <text
-                  x="26"
-                  y="10"
-                  fill="var(--color-fg-secondary)"
-                  fontSize="10"
-                  fontFamily="var(--font-mono)"
-                >
-                  {d.label}
+                <text x={toX(value)} y={BASE + 21} textAnchor="middle">
+                  {formatDistributionNumber(value)}
                 </text>
               </g>
             ))}
+            <text x={WIDTH - PADDING.right} y={HEIGHT - 5} textAnchor="end">
+              x
+            </text>
           </g>
+          <g clipPath={`url(#${clipId})`}>
+            {selectedArea.length > 0 && areaBounds && (
+              <path
+                d={`${path(selectedArea)} L ${toX(areaBounds.max)},${BASE} L ${toX(areaBounds.min)},${BASE} Z`}
+                fill={activeConfig.color}
+                fillOpacity="0.32"
+              />
+            )}
+            {mass &&
+              points.map(({ x, y }) => {
+                const width = (PLOT_WIDTH * 0.7) / (range.max - range.min);
+                return (
+                  <rect
+                    key={x}
+                    x={toX(x) - width / 2}
+                    y={toY(y)}
+                    width={width}
+                    height={BASE - toY(y)}
+                    fill={activeConfig.color}
+                    fillOpacity={inInterval(x) ? 0.9 : 0.28}
+                    stroke={activeConfig.color}
+                    strokeWidth="0.65"
+                  />
+                );
+              })}
+            {!mass &&
+              series.values.map(({ dist, points: distributionPoints }) => (
+                <path
+                  key={dist.type}
+                  d={path(distributionPoints)}
+                  fill="none"
+                  stroke={dist.color}
+                  data-distribution={dist.type}
+                  strokeWidth={dist.type === activeType ? 2.7 : 1.8}
+                  strokeDasharray={
+                    dist.type === activeType ? undefined : DASHES[DISTRIBUTIONS.indexOf(dist)]
+                  }
+                  strokeLinejoin="round"
+                />
+              ))}
+            {[...new Set(intervalMarkers)].filter(inRange).map((value) => {
+              const y = toY(distributionValue(activeType, params, value, measure));
+              return (
+                <g key={value} stroke={activeConfig.color}>
+                  <line
+                    x1={toX(value)}
+                    x2={toX(value)}
+                    y1={y}
+                    y2={BASE}
+                    strokeWidth="1"
+                    strokeDasharray="4 3"
+                  />
+                  {measure === "cumulative" && (
+                    <>
+                      <line
+                        x1={PADDING.left}
+                        x2={toX(value)}
+                        y1={y}
+                        y2={y}
+                        strokeWidth="1"
+                        strokeDasharray="4 3"
+                      />
+                      <circle cx={toX(value)} cy={y} r="4" fill={activeConfig.color} />
+                    </>
+                  )}
+                </g>
+              );
+            })}
+          </g>
+        </svg>
+      </div>
+      <figcaption className="text-fg-secondary mt-3 space-y-2 text-xs leading-relaxed">
+        {view === "comparison" ? (
+          <>
+            <div className="flex flex-wrap gap-x-4 gap-y-1">
+              {DISTRIBUTIONS.map((dist) => (
+                <span key={dist.type} className="flex items-center gap-1">
+                  <svg width="24" height="8" aria-hidden="true">
+                    <path
+                      d="M0 4H24"
+                      stroke={dist.color}
+                      strokeWidth="2"
+                      strokeDasharray={
+                        dist.type === activeType ? undefined : DASHES[DISTRIBUTIONS.indexOf(dist)]
+                      }
+                    />
+                  </svg>
+                  {dist.label}
+                </span>
+              ))}
+            </div>
+            <p>四条曲线共用原始 x 值与 0–100% 的累计概率轴。</p>
+          </>
+        ) : measure === "cumulative" ? (
+          <p>横坐标是阈值 x，曲线高度是 P(X ≤ x)。</p>
+        ) : mass ? (
+          <p>每根柱子的高度是该整数结果的概率，实色柱相加得到区间概率。</p>
+        ) : (
+          <p>填色部分是区间概率，对应曲线下的面积。</p>
         )}
-      </svg>
-
-      {/* Sigma rule buttons for normal distribution */}
-      {activeType === "normal" && (
-        <div className="mt-3 flex items-center gap-2">
-          <span className="text-fg-disabled font-mono text-[9px] tracking-[0.22em] uppercase">
-            68-95-99.7 法则
-          </span>
-          {([1, 2, 3] as const).map((s) => (
-            <button
-              key={s}
-              onClick={() => setSigmaRegion(s)}
-              className={`cursor-pointer border px-2.5 py-1 font-mono text-[10px] tracking-wider transition-all ${
-                sigmaRegion === s
-                  ? "border-accent-indigo/40 bg-accent-indigo/10"
-                  : "border-border-faint text-fg-muted hover:text-fg-secondary"
-              }`}
-              style={sigmaRegion === s ? { color } : undefined}
-            >
-              {s}σ
-            </button>
-          ))}
-          <span className="text-fg-muted font-mono text-[10px]">
-            {sigmaRegion === 1 ? "≈ 68.27%" : sigmaRegion === 2 ? "≈ 95.45%" : "≈ 99.73%"}
-          </span>
-        </div>
-      )}
-    </div>
+        {interval && (interval.min < range.min || interval.max > range.max) && (
+          <p>读数包含当前视窗以外的区间部分。</p>
+        )}
+      </figcaption>
+    </figure>
   );
 }

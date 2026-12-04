@@ -1,28 +1,37 @@
 "use client";
 
-import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useId, useState } from "react";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
+import { STRATEGY_INDICES, type StrategyIndex } from "@/subjects/economics/lib/nash-equilibrium";
+import { PRISONERS_DILEMMA_PAYOFFS } from "@/subjects/economics/lib/prisoners-dilemma";
 
-type Strategy = "cooperate" | "defect";
+const STRATEGIES = ["合作", "背叛"] as const;
+const HISTORY_LIMIT = 10;
+
+type Round = {
+  number: number;
+  player: StrategyIndex;
+  opponent: StrategyIndex;
+  pPayoff: number;
+  oPayoff: number;
+};
 
 export function PrisonersDilemma() {
-  const reduce = useReducedMotion();
-  const [strategy, setStrategy] = useState<Strategy | null>(null);
-  const [history, setHistory] = useState<
-    { player: Strategy; opponent: Strategy; pPayoff: number; oPayoff: number }[]
-  >([]);
+  const reduce = usePrefersReducedMotion();
+  const [strategy, setStrategy] = useState<StrategyIndex | null>(null);
+  const [history, setHistory] = useState<Round[]>([]);
   const result = history.at(-1);
-
-  const payoffs: Record<Strategy, Record<Strategy, [number, number]>> = {
-    cooperate: { cooperate: [3, 3], defect: [0, 5] },
-    defect: { cooperate: [5, 0], defect: [1, 1] },
-  };
+  const historyLabel = useId();
 
   const play = () => {
-    if (!strategy) return;
-    const opponent = Math.random() > 0.5 ? "cooperate" : "defect";
-    const [pPayoff, oPayoff] = payoffs[strategy][opponent];
-    setHistory((prev) => [...prev.slice(-9), { player: strategy, opponent, pPayoff, oPayoff }]);
+    if (strategy === null) return;
+    const opponent = Math.random() > 0.5 ? 0 : 1;
+    const [pPayoff, oPayoff] = PRISONERS_DILEMMA_PAYOFFS[strategy][opponent];
+    setHistory((previous) => [
+      ...previous.slice(1 - HISTORY_LIMIT),
+      { number: (previous.at(-1)?.number ?? 0) + 1, player: strategy, opponent, pPayoff, oPayoff },
+    ]);
   };
 
   const reset = () => {
@@ -33,65 +42,82 @@ export function PrisonersDilemma() {
   return (
     <div className="chart-container">
       <h3 className="font-display text-fg-primary mb-4 text-lg font-semibold">囚徒困境</h3>
+      <p className="text-fg-secondary mb-4 text-sm">
+        对手每轮以一半概率合作。先选策略，再执行一轮比较双方收益。
+      </p>
 
       <div className="border-border-faint mb-4 overflow-hidden rounded-lg border">
-        <table className="w-full text-sm">
+        <table className="w-full text-sm" aria-label="囚徒困境收益矩阵">
           <thead>
             <tr className="border-border-faint border-b">
-              <th className="text-fg-muted p-2 font-mono text-[10px] tracking-wider uppercase" />
-              <th className="text-accent-green p-2 font-mono text-[10px] tracking-wider uppercase">
-                对手合作
-              </th>
-              <th className="text-accent-copper p-2 font-mono text-[10px] tracking-wider uppercase">
-                对手背叛
-              </th>
+              <td />
+              {STRATEGIES.map((action) => (
+                <th
+                  key={action}
+                  scope="col"
+                  className="text-fg-secondary p-2 font-mono text-[10px]"
+                >
+                  对手{action}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
-            <tr className="border-border-faint border-b">
-              <td className="text-accent-green p-2 font-mono text-[10px] tracking-wider uppercase">
-                你合作
-              </td>
-              <td className="text-fg-primary p-2 text-center">3, 3</td>
-              <td className="text-fg-primary p-2 text-center">0, 5</td>
-            </tr>
-            <tr>
-              <td className="text-accent-copper p-2 font-mono text-[10px] tracking-wider uppercase">
-                你背叛
-              </td>
-              <td className="text-fg-primary p-2 text-center">5, 0</td>
-              <td className="text-fg-primary p-2 text-center">1, 1</td>
-            </tr>
+            {STRATEGY_INDICES.map((row) => (
+              <tr key={row} className="border-border-faint not-last:border-b">
+                <th scope="row" className="text-fg-secondary p-2 font-mono text-[10px]">
+                  你{STRATEGIES[row]}
+                </th>
+                {PRISONERS_DILEMMA_PAYOFFS[row].map(([player, opponent], column) => (
+                  <td key={column} className="text-fg-primary p-2 text-center">
+                    {player}, {opponent}
+                  </td>
+                ))}
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
 
-      <div className="mb-4 flex gap-3">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <button
-          onClick={() => setStrategy("cooperate")}
-          aria-pressed={strategy === "cooperate"}
-          className={`sim-button flex-1 ${strategy === "cooperate" ? "!bg-accent-green/20 !border-accent-green/50 !text-accent-green" : ""}`}
+          type="button"
+          onClick={() => setStrategy(0)}
+          aria-pressed={strategy === 0}
+          className={`sim-button ${strategy === 0 ? "!bg-accent-green/20 !border-accent-green/50 !text-accent-green" : ""}`}
         >
           合作
         </button>
         <button
-          onClick={() => setStrategy("defect")}
-          aria-pressed={strategy === "defect"}
-          className={`sim-button flex-1 ${strategy === "defect" ? "!bg-accent-copper/20 !border-accent-copper/50 !text-accent-copper" : ""}`}
+          type="button"
+          onClick={() => setStrategy(1)}
+          aria-pressed={strategy === 1}
+          className={`sim-button ${strategy === 1 ? "!bg-accent-copper/20 !border-accent-copper/50 !text-accent-copper" : ""}`}
         >
           背叛
         </button>
-        <button onClick={play} className="sim-button" aria-label="执行博弈">
+        <button
+          type="button"
+          onClick={play}
+          disabled={strategy === null}
+          className="sim-button disabled:opacity-50"
+          aria-label="执行博弈"
+        >
           博弈
         </button>
-        <button onClick={reset} className="sim-button opacity-60" aria-label="重置博弈">
+        <button
+          type="button"
+          onClick={reset}
+          className="sim-button opacity-60"
+          aria-label="重置博弈"
+        >
           重置
         </button>
       </div>
 
       {result && (
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={reduce ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           className="data-panel mb-4"
           role="status"
@@ -118,31 +144,35 @@ export function PrisonersDilemma() {
             </div>
           </div>
           <p className="text-fg-muted mt-2 text-xs">
-            你: {result.player === "cooperate" ? "合作" : "背叛"} · 对手:{" "}
-            {result.opponent === "cooperate" ? "合作" : "背叛"}
+            你: {STRATEGIES[result.player]} · 对手: {STRATEGIES[result.opponent]}
           </p>
         </motion.div>
       )}
 
       {history.length > 0 && (
         <div>
-          <p className="data-label mb-2" id="history-label">
+          <p className="data-label mb-2" id={historyLabel}>
             历史记录
           </p>
-          <div className="flex flex-wrap gap-1" role="list" aria-labelledby="history-label">
-            {history.map((h, i) => (
-              <span
-                key={i}
-                role="listitem"
-                aria-label={`第${i + 1}轮: 你${h.pPayoff}分, 对手${h.oPayoff}分`}
-                className="inline-block h-3 w-3 rounded-sm"
-                style={{
-                  backgroundColor:
-                    h.pPayoff >= 3 ? "rgba(107,174,138,0.5)" : "rgba(212,120,80,0.5)",
-                }}
-              />
+          <ol
+            className="text-fg-secondary grid grid-cols-1 gap-2 text-xs sm:grid-cols-2"
+            aria-labelledby={historyLabel}
+          >
+            {history.map((round) => (
+              <li
+                key={round.number}
+                className="border-border-faint flex flex-wrap gap-x-3 gap-y-1 rounded border px-2 py-1.5 tabular-nums"
+              >
+                <span className="text-fg-muted">第 {round.number} 轮</span>
+                <span>
+                  你 {round.pPayoff} 分 · 对手 {round.oPayoff} 分
+                </span>
+                <span className="text-fg-muted">
+                  {STRATEGIES[round.player]} / {STRATEGIES[round.opponent]}
+                </span>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       )}
     </div>

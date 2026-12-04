@@ -1,11 +1,11 @@
 "use client";
 
-import { useMemo } from "react";
 import { clsx } from "clsx";
 import type { KnowledgeLevel } from "@/lib/knowledge-levels";
 import type { GraphLayoutMode } from "../lib/cognitive-layout";
 import { rotationForSpatialDomain } from "../lib/spatial-layout";
 import type { GraphScene } from "../hooks/useGraphScene";
+import type { SpatialDomainSummary } from "../lib/spatial-aggregation";
 import type { useGraphState } from "../hooks/useGraphState";
 import type { useGraphInteractions } from "../hooks/useGraphInteractions";
 import { GraphMinimap } from "./GraphMinimap";
@@ -28,7 +28,6 @@ type ViewportProps = {
     | "hoveredNodeId"
     | "isLoading"
     | "minimapNodes"
-    | "nodeDomainMap"
     | "nodeMap"
     | "selectedNodeId"
     | "setShowMinimap"
@@ -53,9 +52,8 @@ type ViewportProps = {
   knowledgeLevel: KnowledgeLevel | null;
   isMobile: boolean;
   reducedMotion: boolean;
-  crossDomainOnly: boolean;
   spatialProjection: GraphScene["spatialProjection"];
-  spatialSummary: GraphScene["spatialSummary"];
+  spatialSummary: SpatialDomainSummary | null;
   spatialMinimap: {
     nodes: { x: number; y: number; domain: string }[];
     bounds: { minX: number; maxX: number; minY: number; maxY: number };
@@ -73,7 +71,6 @@ export function GraphCanvasViewport({
   knowledgeLevel,
   isMobile,
   reducedMotion,
-  crossDomainOnly,
   spatialProjection,
   spatialSummary,
   spatialMinimap,
@@ -82,21 +79,12 @@ export function GraphCanvasViewport({
   setSpatialRotation,
   handleSpatialLevelChange,
 }: ViewportProps) {
-  const { filteredNodes, filteredEdges, nodeDomainMap } = state;
-  const edgeCount = useMemo(
-    () =>
-      crossDomainOnly
-        ? filteredEdges.filter(
-            ({ source, target }) => nodeDomainMap.get(source) !== nodeDomainMap.get(target)
-          ).length
-        : filteredEdges.length,
-    [crossDomainOnly, filteredEdges, nodeDomainMap]
-  );
+  const { filteredNodes, filteredEdges } = state;
 
   return (
     <div
       ref={state.containerRef}
-      className="relative flex-1 overflow-hidden"
+      className="relative isolate flex-1 overflow-hidden"
       role="application"
       aria-label="知识图谱可视化区域"
       aria-roledescription="交互式知识图谱"
@@ -131,7 +119,7 @@ export function GraphCanvasViewport({
         style={{ touchAction: "none" }}
         tabIndex={0}
         role="img"
-        aria-label={`知识图谱，当前筛选包含 ${filteredNodes.length} 个节点和 ${edgeCount} 条边。使用方向键浏览节点，回车键查看详情，斜杠键搜索。`}
+        aria-label={`知识图谱，当前筛选包含 ${filteredNodes.length} 个节点和 ${filteredEdges.length} 条边。使用方向键浏览节点，回车键查看详情，斜杠键搜索。`}
         onKeyDown={interactions.handleCanvasKeyDown}
         onFocus={interactions.handleCanvasFocus}
         onBlur={interactions.handleCanvasBlur}
@@ -163,7 +151,14 @@ export function GraphCanvasViewport({
         connectedCount={state.hoveredNodeConnectedCount}
       />
 
-      {!state.isLoading && <GraphOnboardingHint />}
+      {!state.isLoading &&
+        (filteredNodes.length ? (
+          <GraphOnboardingHint />
+        ) : (
+          <p className="text-fg-muted pointer-events-none absolute inset-x-3 top-1/2 -translate-y-1/2 text-center text-sm">
+            当前筛选下没有节点。试试调整学科、节点类型或认知阶段。
+          </p>
+        ))}
 
       {!state.isLoading && (
         <div className={clsx("absolute z-20", "bottom-4 left-4", "md:bottom-4 md:left-4")}>

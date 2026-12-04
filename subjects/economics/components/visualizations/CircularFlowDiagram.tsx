@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useId, useState } from "react";
+import { SVG_LAB_BUTTON_CLASS, SvgFocusRect } from "@/components/domain/SvgLabFocusRing";
 
 type Sector =
   | "households"
@@ -23,7 +24,7 @@ interface SectorInfo {
 }
 
 const SVG_W = 700;
-const SVG_H = 500;
+const SVG_H = 420;
 
 const SECTORS: SectorInfo[] = [
   {
@@ -132,7 +133,7 @@ const FLOWS: FlowArrow[] = [
     offsetX: 20,
   },
   { from: "households", to: "government", label: "税收", color: "#a88adf", offsetY: 5 },
-  { from: "government", to: "firms", label: "政府采购", color: "#a88adf", offsetY: 5 },
+  { from: "government", to: "product-market", label: "政府采购", color: "#a88adf" },
   { from: "households", to: "financial", label: "储蓄", color: "#56b6c2" },
   { from: "financial", to: "firms", label: "投资", color: "#56b6c2" },
   { from: "firms", to: "government", label: "企业税", color: "#a88adf", offsetX: -20 },
@@ -151,64 +152,59 @@ const INJECTIONS = [
   { label: "出口 (X)", value: "国外 → 国内", color: "#6bae8a" },
 ];
 
-function getSectorCenter(s: SectorInfo): { cx: number; cy: number } {
-  return { cx: s.x + s.w / 2, cy: s.y + s.h / 2 };
+type Point = { x: number; y: number };
+const CURVE_BEND = 20;
+const LABEL_GAP = 12;
+const ARROW_CLEARANCE = 4;
+
+function justOutside(sector: SectorInfo, origin: Point, toward: Point): Point {
+  const dx = toward.x - origin.x;
+  const dy = toward.y - origin.y;
+  const length = Math.hypot(dx, dy);
+  const vx = dx / length;
+  const vy = dy / length;
+  const xEdge = vx < 0 ? sector.x : sector.x + sector.w;
+  const yEdge = vy < 0 ? sector.y : sector.y + sector.h;
+  const edgeDistance = Math.min(
+    vx === 0 ? Infinity : (xEdge - origin.x) / vx,
+    vy === 0 ? Infinity : (yEdge - origin.y) / vy
+  );
+  const distance = edgeDistance + ARROW_CLEARANCE;
+  return { x: origin.x + distance * vx, y: origin.y + distance * vy };
 }
 
-function getArrowPath(from: SectorInfo, to: SectorInfo, offsetX = 0, offsetY = 0): string {
-  const f = getSectorCenter(from);
-  const t = getSectorCenter(to);
-  const fx = f.cx + offsetX;
-  const fy = f.cy + offsetY;
-  const tx = t.cx + offsetX;
-  const ty = t.cy + offsetY;
-  const mx = (fx + tx) / 2;
-  const my = (fy + ty) / 2;
-  const dx = tx - fx;
-  const dy = ty - fy;
-  const len = Math.sqrt(dx * dx + dy * dy);
-  const nx = (-dy / len) * 20;
-  const ny = (dx / len) * 20;
-  return `M ${fx} ${fy} Q ${mx + nx} ${my + ny} ${tx} ${ty}`;
-}
-
-function getArrowLabelPos(
-  from: SectorInfo,
-  to: SectorInfo,
-  offsetX = 0,
-  offsetY = 0
-): { x: number; y: number } {
-  const f = getSectorCenter(from);
-  const t = getSectorCenter(to);
-  const fx = f.cx + offsetX;
-  const fy = f.cy + offsetY;
-  const tx = t.cx + offsetX;
-  const ty = t.cy + offsetY;
-  const mx = (fx + tx) / 2;
-  const my = (fy + ty) / 2;
-  const dx = tx - fx;
-  const dy = ty - fy;
-  const len = Math.sqrt(dx * dx + dy * dy);
-  const nx = (-dy / len) * 28;
-  const ny = (dx / len) * 28;
-  return { x: mx + nx, y: my + ny };
+function getFlowGeometry(from: SectorInfo, to: SectorInfo, offsetX = 0, offsetY = 0) {
+  const source = { x: from.x + from.w / 2 + offsetX, y: from.y + from.h / 2 + offsetY };
+  const target = { x: to.x + to.w / 2 + offsetX, y: to.y + to.h / 2 + offsetY };
+  const dx = target.x - source.x;
+  const dy = target.y - source.y;
+  const length = Math.hypot(dx, dy);
+  const nx = -dy / length;
+  const ny = dx / length;
+  const control = {
+    x: (source.x + target.x) / 2 + nx * CURVE_BEND,
+    y: (source.y + target.y) / 2 + ny * CURVE_BEND,
+  };
+  const start = justOutside(from, source, control);
+  const end = justOutside(to, target, control);
+  const labelX = (start.x + 2 * control.x + end.x) / 4 + nx * LABEL_GAP;
+  const labelY = (start.y + 2 * control.y + end.y) / 4 + ny * LABEL_GAP;
+  return {
+    path: `M ${start.x} ${start.y} Q ${control.x} ${control.y} ${end.x} ${end.y}`,
+    labelX,
+    labelY,
+  };
 }
 
 export function CircularFlowDiagram() {
   const [selected, setSelected] = useState<Sector | null>(null);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const diagramId = useId();
+  const detailId = `${diagramId}-detail`;
+  const glowId = `${diagramId}-glow`;
 
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefersReducedMotion(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-
-  const handleSectorClick = useCallback((id: Sector) => {
+  function handleSectorClick(id: Sector) {
     setSelected((prev) => (prev === id ? null : id));
-  }, []);
+  }
 
   const selectedSector = SECTORS.find((s) => s.id === selected);
 
@@ -221,13 +217,10 @@ export function CircularFlowDiagram() {
         aria-label="经济循环流动图"
       >
         <defs>
-          <marker id="cf-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-            <polygon points="0 0, 8 3, 0 6" fill="var(--color-fg-muted)" />
-          </marker>
           {FLOWS.map((f, i) => (
             <marker
               key={`marker-${i}`}
-              id={`cf-arrow-${i}`}
+              id={`${diagramId}-arrow-${i}`}
               markerWidth="8"
               markerHeight="6"
               refX="7"
@@ -237,7 +230,7 @@ export function CircularFlowDiagram() {
               <polygon points="0 0, 8 3, 0 6" fill={f.color} opacity={0.7} />
             </marker>
           ))}
-          <filter id="cf-glow">
+          <filter id={glowId}>
             <feGaussianBlur stdDeviation="4" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
@@ -252,33 +245,22 @@ export function CircularFlowDiagram() {
           const fromSector = SECTORS.find((s) => s.id === flow.from);
           const toSector = SECTORS.find((s) => s.id === flow.to);
           if (!fromSector || !toSector) return null;
-          const pathD = getArrowPath(fromSector, toSector, flow.offsetX, flow.offsetY);
-          const labelPos = getArrowLabelPos(fromSector, toSector, flow.offsetX, flow.offsetY);
+          const geometry = getFlowGeometry(fromSector, toSector, flow.offsetX, flow.offsetY);
+          const related = selected === null || flow.from === selected || flow.to === selected;
 
           return (
-            <g key={`flow-${i}`}>
+            <g key={`flow-${i}`} opacity={related ? 1 : 0.28}>
               <path
-                d={pathD}
+                d={geometry.path}
                 fill="none"
                 stroke={flow.color}
                 strokeWidth={1.5}
-                strokeOpacity={0.35}
-                markerEnd={`url(#cf-arrow-${i})`}
-                strokeDasharray={prefersReducedMotion ? "none" : "6 4"}
-              >
-                {!prefersReducedMotion && (
-                  <animate
-                    attributeName="stroke-dashoffset"
-                    from="0"
-                    to="-20"
-                    dur="1.5s"
-                    repeatCount="indefinite"
-                  />
-                )}
-              </path>
+                strokeOpacity={0.7}
+                markerEnd={`url(#${diagramId}-arrow-${i})`}
+              />
               <text
-                x={labelPos.x}
-                y={labelPos.y}
+                x={geometry.labelX}
+                y={geometry.labelY}
                 textAnchor="middle"
                 fill={flow.color}
                 fontSize={9}
@@ -298,10 +280,11 @@ export function CircularFlowDiagram() {
             <g
               key={sector.id}
               onClick={() => handleSectorClick(sector.id)}
-              style={{ cursor: "pointer" }}
+              className={SVG_LAB_BUTTON_CLASS}
               role="button"
               aria-label={`${sector.label}详情`}
               aria-expanded={isSelected}
+              aria-controls={detailId}
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -319,9 +302,7 @@ export function CircularFlowDiagram() {
                 fill={isSelected ? `${sector.color}25` : `${sector.color}12`}
                 stroke={isSelected ? sector.color : `${sector.color}40`}
                 strokeWidth={isSelected ? 2 : 1}
-                style={{
-                  transition: prefersReducedMotion ? "none" : "all 0.25s ease-out",
-                }}
+                className="motion-safe:transition-colors"
               />
               {isSelected && (
                 <rect
@@ -334,9 +315,15 @@ export function CircularFlowDiagram() {
                   stroke={sector.color}
                   strokeWidth={1}
                   strokeOpacity={0.3}
-                  filter="url(#cf-glow)"
+                  filter={`url(#${glowId})`}
                 />
               )}
+              <SvgFocusRect
+                x={sector.x - 3}
+                y={sector.y - 3}
+                width={sector.w + 6}
+                height={sector.h + 6}
+              />
               <text
                 x={sector.x + sector.w / 2}
                 y={sector.y + sector.h / 2 - 6}
@@ -372,81 +359,61 @@ export function CircularFlowDiagram() {
             </g>
           );
         })}
-
-        <g>
-          <rect
-            x={10}
-            y={440}
-            width={SVG_W - 20}
-            height={50}
-            rx={6}
-            fill="var(--color-bg-near)"
-            stroke="var(--color-border-faint)"
-            strokeWidth={1}
-          />
-          <text
-            x={SVG_W / 2}
-            y={458}
-            textAnchor="middle"
-            fill="var(--color-fg-muted)"
-            fontSize={9}
-            fontFamily="var(--font-mono)"
-            letterSpacing="0.1em"
-            fontWeight={500}
-          >
-            均衡条件: S + T + M = I + G + X（漏出 = 注入）
-          </text>
-          <text
-            x={SVG_W / 2}
-            y={476}
-            textAnchor="middle"
-            fill="var(--color-fg-muted)"
-            fontSize={8}
-            fontFamily="var(--font-mono)"
-            letterSpacing="0.08em"
-          >
-            点击各经济主体查看详细信息
-          </text>
-        </g>
       </svg>
 
-      {selectedSector && (
-        <div
-          className="data-panel mt-4"
-          style={{
-            borderLeftColor: selectedSector.color,
-            borderLeftWidth: 3,
-          }}
-          role="region"
-          aria-label={`${selectedSector.label}详细信息`}
-        >
-          <div className="mb-2 flex items-center gap-2">
-            <span
-              className="inline-block h-2.5 w-2.5 rounded-full"
-              style={{ backgroundColor: selectedSector.color }}
-            />
-            <span
-              className="font-mono text-xs tracking-wider uppercase"
-              style={{ color: selectedSector.color }}
-            >
-              {selectedSector.label}
-            </span>
+      <p className="text-fg-muted mt-2 text-sm">
+        选择图中的部门查看资金流向。均衡时，漏出 S + T + M 等于注入 I + G + X。
+      </p>
+
+      <div id={detailId} aria-live="polite">
+        {selectedSector && (
+          <div
+            className="data-panel mt-4"
+            style={{
+              borderLeftColor: selectedSector.color,
+              borderLeftWidth: 3,
+            }}
+            role="region"
+            aria-label={`${selectedSector.label}详细信息`}
+          >
+            <div className="mb-2 flex items-center gap-2">
+              <span
+                className="inline-block h-2.5 w-2.5 rounded-full"
+                style={{ backgroundColor: selectedSector.color }}
+              />
+              <span
+                className="font-mono text-xs tracking-wider uppercase"
+                style={{ color: selectedSector.color }}
+              >
+                {selectedSector.label}
+              </span>
+            </div>
+            <p className="text-fg-secondary mb-3 text-sm leading-relaxed">
+              {selectedSector.description}
+            </p>
+            <ul aria-label="图中的资金流向" className="text-fg-secondary mb-3 space-y-1 text-sm">
+              {FLOWS.filter((flow) => flow.from === selected || flow.to === selected).map(
+                (flow) => (
+                  <li key={flow.label}>
+                    {SECTORS.find((sector) => sector.id === flow.from)?.label} →{" "}
+                    {SECTORS.find((sector) => sector.id === flow.to)?.label} · {flow.label}
+                  </li>
+                )
+              )}
+            </ul>
+            <ul className="space-y-1">
+              {selectedSector.details.map((detail, i) => (
+                <li key={i} className="text-fg-muted flex items-start gap-2 font-mono text-[11px]">
+                  <span style={{ color: selectedSector.color }} className="mt-0.5">
+                    ›
+                  </span>
+                  {detail}
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="text-fg-secondary mb-3 text-sm leading-relaxed">
-            {selectedSector.description}
-          </p>
-          <ul className="space-y-1">
-            {selectedSector.details.map((detail, i) => (
-              <li key={i} className="text-fg-muted flex items-start gap-2 font-mono text-[11px]">
-                <span style={{ color: selectedSector.color }} className="mt-0.5">
-                  ›
-                </span>
-                {detail}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+        )}
+      </div>
 
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div

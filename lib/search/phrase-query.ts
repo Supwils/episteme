@@ -6,7 +6,7 @@ export const MIN_HAN_QUERY = 2;
 export const MIN_LATIN_QUERY = 3;
 
 export function normalizePhraseQuery(query: string): string | null {
-  const normalized = normalizeSearchText(query).trim();
+  const normalized = normalizeSearchText(query).replace(/\s+/g, " ").trim();
   if (!normalized) return null;
 
   const han = normalized.match(/\p{Script=Han}/gu)?.length ?? 0;

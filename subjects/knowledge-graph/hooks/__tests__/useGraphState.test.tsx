@@ -70,6 +70,114 @@ describe("deferred graph descriptions", () => {
   });
 });
 
+describe("active graph filters", () => {
+  const start: GraphNode = { ...nodes[0]!, id: "start", label: "Gravity well" };
+  const bridge: GraphNode = { ...start, id: "bridge", domain: "medicine", label: "Gravity" };
+  const end: GraphNode = { ...start, id: "end", label: "惯性" };
+  const graphNodes = [start, bridge, end];
+  const bridgeEdges: GraphEdge[] = [
+    { source: start.id, target: bridge.id, type: "cross-reference" },
+    { source: bridge.id, target: end.id, type: "cross-reference" },
+  ];
+
+  it("applies domain scope before ranking and limiting results and highlights", () => {
+    const hiddenMatches = Array.from({ length: 30 }, (_, i) => ({ ...bridge, id: `hidden-${i}` }));
+    const candidates = [...hiddenMatches, start];
+    const { result } = renderHook(() => useGraphState(candidates, edges, false));
+    act(() => {
+      result.current.setActiveDomains(new Set(["physics"]));
+      result.current.setSearchQuery("Gravity");
+    });
+
+    expect(
+      result.current.searchResults.flatMap((group) => group.items.map(({ node }) => node.id))
+    ).toEqual([start.id]);
+    expect(result.current.searchMatchedIds).toEqual(new Set([start.id]));
+  });
+
+  it("recomputes a manual path when a middle node is hidden and restores it when visible", () => {
+    const { result } = renderHook(() => useGraphState(graphNodes, bridgeEdges, false));
+    act(() => result.current.handlePathFind(start.id, end.id));
+    expect(result.current.pathResult).toEqual([start.id, bridge.id, end.id]);
+
+    act(() => result.current.setActiveDomains(new Set(["physics"])));
+    expect(result.current.pathResult).toBeNull();
+    expect(result.current.highlightState.pathNodes).toEqual([]);
+
+    act(() => result.current.setActiveDomains(new Set(["physics", "medicine"])));
+    expect(result.current.pathResult).toEqual([start.id, bridge.id, end.id]);
+  });
+
+  it("uses only displayed edges for manual paths while leaving curated tour links available", () => {
+    const direct: GraphEdge = { source: start.id, target: end.id, type: "hierarchy" };
+    const graphEdges = [direct, ...bridgeEdges];
+    const { result, rerender } = renderHook(
+      ({ crossDomainOnly }) =>
+        useGraphState(graphNodes, graphEdges, false, undefined, undefined, false, crossDomainOnly),
+      { initialProps: { crossDomainOnly: false } }
+    );
+    act(() => result.current.handlePathFind(start.id, end.id));
+    expect(result.current.pathResult).toEqual([start.id, end.id]);
+
+    rerender({ crossDomainOnly: true });
+    expect(result.current.filteredEdges).toEqual(bridgeEdges);
+    expect(result.current.pathResult).toEqual([start.id, bridge.id, end.id]);
+
+    act(() => result.current.handleTourSelect([start.id, end.id]));
+    expect(result.current.pathResult).toEqual([start.id, end.id]);
+    expect(result.current.pathStartId).toBeNull();
+  });
+
+  it("distinguishes a hidden endpoint from a disconnected pair and can clear the result", () => {
+    const { result } = renderHook(() => useGraphState(graphNodes, bridgeEdges, false));
+    act(() => result.current.handlePathFind(start.id, start.id));
+    expect(result.current.pathStartId).toBeNull();
+    act(() => result.current.handlePathFind(start.id, bridge.id));
+
+    act(() => result.current.setActiveDomains(new Set(["physics"])));
+    expect(result.current.pathEndpointsVisible).toBe(false);
+    expect(result.current.pathResult).toBeNull();
+    expect(result.current.pathStartId).toBe(start.id);
+
+    act(() => result.current.handlePathClear());
+    act(() => result.current.setActiveDomains(new Set(["physics", "medicine"])));
+    expect(result.current.pathStartId).toBeNull();
+    expect(result.current.pathResult).toBeNull();
+  });
+
+  it("clears the old connection when a tour cannot be joined by real edges", () => {
+    const isolated = { ...start, id: "isolated" };
+    const tourNodes = [...graphNodes, isolated];
+    const { result } = renderHook(() => useGraphState(tourNodes, bridgeEdges, false));
+    act(() => result.current.handlePathFind(start.id, end.id));
+    expect(result.current.pathResult).toEqual([start.id, bridge.id, end.id]);
+
+    act(() => result.current.handleTourSelect([start.id, bridge.id, isolated.id, end.id]));
+    expect(result.current.pathResult).toBeNull();
+    expect(result.current.highlightState.pathNodes).toEqual([]);
+
+    act(() => result.current.handlePathFind(start.id, end.id));
+    act(() => result.current.handleTourSelect([start.id, "missing"]));
+    expect(result.current.pathStartId).toBeNull();
+    expect(result.current.pathResult).toBeNull();
+  });
+
+  it("removes hidden neighbors and dismisses a selected node that leaves the graph", () => {
+    const { result } = renderHook(() => useGraphState(graphNodes, bridgeEdges, false));
+    act(() => result.current.setSelectedNodeId(start.id));
+    expect(result.current.connectedNodes).toEqual([bridge]);
+
+    act(() => result.current.setActiveDomains(new Set(["physics"])));
+    expect(result.current.connectedNodes).toEqual([]);
+    expect(result.current.connectedEdges).toEqual([]);
+
+    act(() => result.current.setActiveDomains(new Set(["medicine"])));
+    expect(result.current.selectedNode).toBeNull();
+    act(() => result.current.setActiveDomains(new Set(["physics", "medicine"])));
+    expect(result.current.selectedNode).toBeNull();
+  });
+});
+
 describe("useIsMobile", () => {
   it("uses the current media query on the first client render", () => {
     vi.spyOn(window, "matchMedia").mockImplementation(

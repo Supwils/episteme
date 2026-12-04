@@ -1,197 +1,117 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import type { Scenario } from './types';
+import {
+  ScenarioReader,
+  type HistoryScenarioDetail,
+  type ScenarioRouteProps,
+} from "./ScenarioReader";
 
-const scenario: Scenario = {
-  id: 'printing-never',
-  title: '如果没有印刷术',
-  year: '1440年',
-  description: '约翰内斯·古腾堡未能发明活字印刷机。知识的传播仍然依赖手抄本，书籍是只有贵族和教会才能负担的奢侈品。',
-  context: '1440年代，美因茨的金匠古腾堡正在试验金属活字印刷技术。在真实历史中，这项发明彻底改变了人类知识传播的方式。如果他放弃了，或者这项技术从未被发明，知识传播的速度将被大幅降低。',
-  choices: [
+const scenario: HistoryScenarioDetail = {
+  id: "printing-never",
+  question:
+    "将约束放在 15 世纪欧洲的机械印刷。东亚已有的印刷工艺、欧洲已有的手抄传播和读者需求都保留。",
+  evidence: [
     {
-      id: 'manuscript',
-      label: '手抄本文化延续',
-      description: '欧洲继续依赖修道院手抄员复制书籍，知识传播极其缓慢',
-      consequences: [
-        { year: '1460年', event: '修道院仍是知识生产的唯一中心，全欧洲识字率维持在5%以下', impact: 'negative' },
-        { year: '1490年', event: '文艺复兴局限于意大利少数精英阶层，未能向北欧传播', impact: 'negative' },
-        { year: '1520年', event: '马丁·路德的九十五条论纲只能手抄传播，宗教改革影响力大减', impact: 'negative' },
-        { year: '1540年', event: '天主教会维持对知识的绝对垄断，异端思想难以传播', impact: 'negative' },
-        { year: '1560年', event: '哥白尼的《天体运行论》仅存十余份手抄本，日心说传播极慢', impact: 'negative' },
-        { year: '1580年', event: '莎士比亚的戏剧仅在剧院口头流传，文学影响力局限于伦敦', impact: 'negative' },
-        { year: '1600年', event: '伽伽利无法发表著作，科学革命被推迟至少一个世纪', impact: 'negative' },
-        { year: '1650年', event: '欧洲知识传播速度与一千年前几乎没有差别，启蒙运动无从谈起', impact: 'negative' },
-      ],
+      time: "868 年",
+      fact: "敦煌出土的汉文《金刚经》卷轴采用木版印刷，卷末保留明确刊印日期。",
+      source: {
+        label: "英国图书馆 · 《金刚经》藏品记录",
+        url: "https://idp.bl.uk/collection/51FDAEAFB4A24E2E9981692A98130BC8/",
+      },
     },
     {
-      id: 'asian-printing',
-      label: '亚洲印刷术主导',
-      description: '中国的活字印刷和木版印刷通过丝绸之路传入欧洲，成为主流技术',
-      consequences: [
-        { year: '1460年', event: '威尼斯成为东方印刷技术在欧洲的传播中心', impact: 'neutral' },
-        { year: '1490年', event: '木版印刷在欧洲普及，但排版效率远低于金属活字，成本仍高', impact: 'neutral' },
-        { year: '1520年', event: '宗教改革仍然发生，但传播速度较慢，影响力局限于城市', impact: 'neutral' },
-        { year: '1540年', event: '欧洲书籍风格更接近东亚传统，从右到左装订，使用宣纸', impact: 'neutral' },
-        { year: '1560年', event: '东西方文化交流更早更深入，欧洲学者学习中文以阅读原著', impact: 'positive' },
-        { year: '1580年', event: '中国的火药、指南针等技术更早传入欧洲，航海事业发展更快', impact: 'positive' },
-        { year: '1600年', event: '科学革命起步较晚，但融入了更多东方思想和方法', impact: 'neutral' },
-        { year: '1650年', event: '一个更加东西融合的欧洲文明出现，但工业化进程较慢', impact: 'neutral' },
-      ],
+      time: "1377 年",
+      fact: "高丽清州兴德寺用金属活字印行《直指》。法国国家图书馆保存的下卷记录了刊印年月和地点。",
+      source: {
+        label: "联合国教科文组织 · 《直指》档案",
+        url: "https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests",
+      },
     },
     {
-      id: 'digital-delayed',
-      label: '数字革命延迟',
-      description: '信息传播技术整体滞后，人类进入信息时代的时间被推迟数百年',
-      consequences: [
-        { year: '1500年', event: '欧洲识字率长期停滞，口头传统仍是主要知识传播方式', impact: 'negative' },
-        { year: '1530年', event: '地图和科学图表无法批量生产，地理大发现受限', impact: 'negative' },
-        { year: '1560年', event: '报纸从未出现，政治信息传播极慢，民众对时事一无所知', impact: 'negative' },
-        { year: '1600年', event: '宗教战争更加残酷，因为双方无法通过出版物进行思想辩论', impact: 'negative' },
-        { year: '1700年', event: '启蒙运动未能发生，理性思想和人权观念传播受阻', impact: 'negative' },
-        { year: '1750年', event: '工业革命缺少技术文献支撑，蒸汽机等发明推迟出现', impact: 'negative' },
-        { year: '1800年', event: '拿破仑战争时期，军队仍依赖口头命令和手绘地图', impact: 'negative' },
-        { year: '1900年', event: '全球信息网络仍未建立，各国相互隔绝，国际合作极其困难', impact: 'negative' },
+      time: "约 1455 年",
+      fact: "古腾堡工场在美因茨印成拉丁文《圣经》。印制的副本有纸本和羊皮纸本，留下了同一排版批量复制的实物。",
+      source: {
+        label: "美国国会图书馆 · 古腾堡《圣经》",
+        url: "https://www.loc.gov/exhibits/bibles/interactives/gutenberg/index.html",
+      },
+    },
+  ],
+  branches: [
+    {
+      id: "manuscript",
+      title: "手抄本承担更多传播",
+      premise: "欧洲活字工场扩张放慢，书商和学校继续大量订购抄本。",
+      steps: [
+        {
+          title: "复制成本较难随数量下降",
+          reasoning:
+            "多抄一部就要为这部书再投入人工。需求上升时，培训抄工和组织校勘可能先成为瓶颈。",
+        },
+        {
+          title: "出版选择向稳定订单倾斜",
+          reasoning:
+            "有固定读者的法律、教会和学校用书更容易筹到复制费用，小众著作需要寻找新的资助途径。",
+        },
+        {
+          title: "传播渠道重新组合",
+          reasoning:
+            "朗读、讲授、书信、画版和跨城借阅仍可帮助传播。拿同一论点的不同载体比较，比假定思想运动不会发生更有用。",
+        },
       ],
+      limit:
+        "复制慢只解释传播成本的一部分。还需要查阅学校、书商与教会怎么采购，才知道哪些文本真正减少。",
+    },
+    {
+      id: "woodblock",
+      title: "雕版与活字并行发展",
+      premise: "欧洲机械印刷普及推迟，作坊先增加木版及现有制版工艺的使用。",
+      steps: [
+        {
+          title: "重印与改版的成本分开",
+          reasoning:
+            "固定版面反复印制可摊薄制版成本。频繁更换内容时，整版重刻会更费工，容易改排的活字更有优势。",
+        },
+        {
+          title: "不同需求采用不同工艺",
+          reasoning:
+            "插图、固定祈祷文本和短单张可能先扩大复制。频繁修订的长书仍可能依赖抄写或等待活字作坊。",
+        },
+        {
+          title: "比较东亚与欧洲的选择",
+          reasoning:
+            "东亚曾同时使用木版和金属活字。纸张、字模数量、发行规模和修改频率都能影响工艺取舍。",
+        },
+      ],
+      limit:
+        "看到木版工艺的优势并不能证明某项技术会通过一条特定路线传入欧洲。技术传播需要另外的接触与采纳证据。",
+    },
+    {
+      id: "other-workshop",
+      title: "欧洲其他工场先完成同类工艺",
+      premise: "古腾堡工场未能把设备和工序组合起来，别的欧洲作坊继续试验。",
+      steps: [
+        {
+          title: "组合工艺仍可被尝试",
+          reasoning:
+            "铸字、油墨、纸张和施压设备需要同时稳定。如果某处能负担试错，类似流程仍然有机会出现。",
+        },
+        {
+          title: "新中心带来另一批书目",
+          reasoning:
+            "率先稳定复制的作坊可能服务不同的城市、语言和书市。第一批大印量书籍的类型随之变化。",
+        },
+        {
+          title: "扩散取决于经营条件",
+          reasoning:
+            "只有有足够需求、融资和发行网络，作坊工艺才会扩散。跨城传播的速度要和可取得的订单一起评估。",
+        },
+      ],
+      limit:
+        "更换首个成功工场无法推出科技革命的精确延迟年数。寻找近邻城市的经营档案，才能约束这一推演。",
     },
   ],
 };
 
-const impactLabels: Record<string, string> = {
-  positive: '积极',
-  negative: '消极',
-  neutral: '中性',
-};
-
-export default function WhatIfPrintingNever() {
-  const [phase, setPhase] = useState<'intro' | 'choosing' | 'consequences' | 'complete'>('intro');
-  const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
-  const [visibleConsequences, setVisibleConsequences] = useState<number>(0);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const activeChoice = selectedChoice !== null ? scenario.choices[selectedChoice] : null;
-
-  const showNextConsequence = useCallback(() => {
-    if (!activeChoice) return;
-    setVisibleConsequences((prev) => {
-      if (prev >= activeChoice.consequences.length) return prev;
-      return prev + 1;
-    });
-  }, [activeChoice]);
-
-  useEffect(() => {
-    if (phase !== 'consequences' || !activeChoice) return;
-    if (visibleConsequences >= activeChoice.consequences.length) {
-      timerRef.current = setTimeout(() => setPhase('complete'), 1200);
-      return;
-    }
-    timerRef.current = setTimeout(showNextConsequence, 900);
-    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [phase, visibleConsequences, activeChoice, showNextConsequence]);
-
-  const handleChoice = (index: number) => {
-    setSelectedChoice(index);
-    setVisibleConsequences(0);
-    setPhase('consequences');
-  };
-
-  const handleReset = () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    setPhase('intro');
-    setSelectedChoice(null);
-    setVisibleConsequences(0);
-  };
-
-  return (
-    <div className="sim-container">
-      <AnimatePresence mode="wait">
-        {phase === 'intro' && (
-          <motion.div key="intro" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="sim-intro">
-            <div className="sim-badge">{scenario.year}</div>
-            <h2 className="sim-title">{scenario.title}</h2>
-            <p className="sim-context">{scenario.context}</p>
-            <p className="sim-description">{scenario.description}</p>
-            <button className="sim-btn-primary" onClick={() => setPhase('choosing')}>
-              探索可能性
-            </button>
-          </motion.div>
-        )}
-
-        {phase === 'choosing' && (
-          <motion.div key="choosing" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="sim-choices">
-            <h3 className="sim-subtitle">做出你的选择</h3>
-            <p className="sim-context" style={{ marginBottom: '1.5rem' }}>
-              印刷术是信息时代的起点。没有它，知识将如何传播？
-            </p>
-            <div className="sim-choice-grid">
-              {scenario.choices.map((choice, i) => (
-                <motion.button
-                  key={choice.id}
-                  className="sim-choice-card"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.15 }}
-                  whileHover={{ scale: 1.02, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => handleChoice(i)}
-                >
-                  <span className="sim-choice-label">{choice.label}</span>
-                  <span className="sim-choice-desc">{choice.description}</span>
-                </motion.button>
-              ))}
-            </div>
-            <button className="sim-btn-secondary" onClick={handleReset}>返回</button>
-          </motion.div>
-        )}
-
-        {(phase === 'consequences' || phase === 'complete') && activeChoice && (
-          <motion.div key="consequences" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="sim-consequences">
-            <div className="sim-header-row">
-              <h3 className="sim-subtitle">{activeChoice.label}</h3>
-              {phase === 'complete' && <span className="sim-complete-badge">模拟完成</span>}
-            </div>
-
-            <div className="sim-timeline">
-              <div className="sim-timeline-line" />
-              <AnimatePresence>
-                {activeChoice.consequences.slice(0, visibleConsequences).map((c, i) => (
-                  <motion.div
-                    key={i}
-                    className={`sim-timeline-item sim-impact-${c.impact}`}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.4 }}
-                  >
-                    <div className="sim-timeline-dot" />
-                    <div className="sim-timeline-content">
-                      <div className="sim-timeline-meta">
-                        <span className="sim-timeline-year">{c.year}</span>
-                        <span className={`sim-impact-tag sim-impact-tag-${c.impact}`}>
-                          {impactLabels[c.impact]}
-                        </span>
-                      </div>
-                      <p className="sim-timeline-event">{c.event}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </div>
-
-            {phase === 'complete' && (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="sim-complete">
-                <p className="sim-complete-text">
-                  印刷术不仅是一项技术发明，更是人类认知能力的延伸。没有它，宗教改革、科学革命和启蒙运动都可能无从发生。
-                </p>
-                <div className="sim-actions">
-                  <button className="sim-btn-secondary" onClick={handleReset}>重新模拟</button>
-                </div>
-              </motion.div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
+export default function WhatIfPrintingNever(props: ScenarioRouteProps) {
+  return <ScenarioReader scenario={scenario} {...props} />;
 }

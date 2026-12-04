@@ -262,6 +262,11 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                         {TYPE_LABELS[result.kind] ? ` · ${TYPE_LABELS[result.kind]}` : ""}
                       </span>
                     </Link>
+                    {result.preview && (
+                      <p className="text-fg-secondary mt-1 text-sm leading-relaxed">
+                        {result.preview}
+                      </p>
+                    )}
                   </li>
                 ))}
               </ul>

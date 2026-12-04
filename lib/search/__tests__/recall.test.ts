@@ -63,6 +63,30 @@ describe("search index artifact", () => {
     expect(sections.size).toBeGreaterThanOrEqual(15);
     expect(artifact.docs.length).toBeGreaterThan(2000);
   });
+
+  it("finds a published section label without indexing its fragment id", () => {
+    const url = "/philosophy/isms/confucianism-ism";
+    expect(engine.search("核心定义", 50).map((hit) => hit.url)).toContain(url);
+    expect(engine.search("core-definition", 50).map((hit) => hit.url)).not.toContain(url);
+  });
+
+  it.each([
+    ["物理主义者的反驳", "/philosophy/experiments/swampman"],
+    ["宗教信仰的特殊性", "/philosophy/experiments/russels-teapot"],
+  ])("reserves the heading budget for real chapter %s after an epigraph", (query, url) => {
+    expect(engine.search(query, 5).map((hit) => hit.url)).toContain(url);
+  });
+
+  it.each([
+    ["缘起与伦理学", "/philosophy/concepts/dependent-origination"],
+    ["被遗忘权与数字记忆", "/philosophy/concepts/digital-ethics"],
+    ["立场论与认识特权", "/philosophy/concepts/epistemic-justice"],
+    ['非西方传统的"知识观"：超越 JTB 框架', "/philosophy/concepts/knowledge"],
+    ["从提问里找出已经带入的背景", "/philosophy/concepts/philosophy-of-language"],
+    ["内部结构：Hohfeld 的四种权利", "/philosophy/concepts/rights"],
+  ])("keeps the chapter %s searchable after a generic definition heading", (query, url) => {
+    expect(engine.search(query, 5).map((hit) => hit.url)).toContain(url);
+  });
 });
 
 describe("Chinese recall", () => {
@@ -101,6 +125,19 @@ describe("search behaviour", () => {
     const lower = engine.search("dna", 10).map((h) => h.url);
     expect(upper.length).toBeGreaterThan(0);
     expect(lower).toEqual(upper);
+  });
+
+  it.each([
+    ["周口店直立人", "peking-man"],
+    ["HOMO ERECTUS PEKINENSIS", "peking-man"],
+    ["图迈", "sahelanthropus"],
+    ["toumaï", "sahelanthropus"],
+    ["toumai", "sahelanthropus"],
+    ["Tyrannosaurus rex", "tyrannosaurus"],
+  ])("finds the species page from %s", (query, slug) => {
+    const hit = engine.search(query, 5).find(({ url }) => url === `/life-science/species/${slug}`);
+    expect(hit?.kind).toBe("species");
+    expect(hit?.subtitle).not.toContain("周口店直立人");
   });
 });
 

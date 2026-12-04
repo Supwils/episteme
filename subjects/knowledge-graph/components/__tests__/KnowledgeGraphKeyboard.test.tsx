@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
 
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { GraphRenderer } from "@/lib/graph-engine";
 import { ALL_EDGES, ALL_NODES } from "../../data/graph-data";
+import type { GraphEdge, GraphNode } from "../../data/types";
 import { KnowledgeGraph } from "../KnowledgeGraph";
 import type { useGraphRenderer } from "../../hooks/useGraphRenderer";
 
@@ -25,11 +26,12 @@ vi.mock("../../hooks/useGraphRenderer", async () => {
   const pushRenderData = vi.fn();
   return {
     useGraphRenderer: (...[nodes, , , , , , , , , , deps]: Parameters<typeof useGraphRenderer>) => {
-      const { positionsRef, rendererRef } = deps;
+      const { positionsRef, rendererRef, setIsLoading } = deps;
       useLayoutEffect(() => {
         positionsRef.current = new Map(nodes.map(({ id }) => [id, { x: 1, y: 1 }]));
         rendererRef.current = renderer;
-      }, [nodes, positionsRef, rendererRef]);
+        setIsLoading(false);
+      }, [nodes, positionsRef, rendererRef, setIsLoading]);
       return { pushRenderData };
     },
   };
@@ -37,9 +39,9 @@ vi.mock("../../hooks/useGraphRenderer", async () => {
 
 const PHYSICS_DIAGNOSTIC = "domain=physics&source=terrain-diagnostic";
 
-function mountGraph(query = PHYSICS_DIAGNOSTIC) {
+function mountGraph(query = PHYSICS_DIAGNOSTIC, nodes = ALL_NODES, edges = ALL_EDGES) {
   params = new URLSearchParams(query);
-  const graph = () => <KnowledgeGraph nodes={ALL_NODES} edges={ALL_EDGES} />;
+  const graph = () => <KnowledgeGraph nodes={nodes} edges={edges} />;
   const { rerender } = render(graph());
   const canvas = screen.getByRole("img", { name: /使用方向键浏览节点/ });
   const navigate = (nextQuery: string) => {
@@ -129,6 +131,27 @@ it("uses slash for node search and leaves the sitewide shortcut alone", () => {
   expect(document.activeElement).toBe(screen.getByRole("combobox", { name: "搜索知识图谱节点" }));
 });
 
+it("opens a learning trace step after restoring the hidden domain it belongs to", () => {
+  mountGraph("path=mechanics-symmetry&level=5&layout=cognitive");
+  expect(detailName()).toBe("诺特定理 详情");
+  fireEvent.click(screen.getByRole("button", { name: "隐藏宇宙物理领域" }));
+  expect(screen.getByRole("button", { name: "显示宇宙物理领域", pressed: false })).toBeTruthy();
+
+  const detail = within(screen.getByRole("complementary", { name: "诺特定理 详情" }));
+  fireEvent.click(detail.getByRole("button", { name: "拉格朗日与哈密顿力学" }));
+  expect(detailName()).toBe("拉格朗日与哈密顿力学 详情");
+  expect(screen.getByRole("button", { name: "隐藏宇宙物理领域", pressed: true })).toBeTruthy();
+});
+
+it("clears the keyboard canvas tooltip on moving to an unrelated control", () => {
+  const { canvas } = mountGraph();
+  act(() => canvas.focus());
+  expect(screen.getByRole("tooltip")).toBeTruthy();
+  const filters = screen.getByRole("combobox", { name: "节点类型筛选" });
+  act(() => filters.focus());
+  expect(screen.queryByRole("tooltip")).toBeNull();
+});
+
 it("opens mobile search directly and returns focus to the originating action", () => {
   const matchMedia = window.matchMedia.bind(window);
   const mobile = vi.spyOn(window, "matchMedia").mockImplementation((query) => {
@@ -146,6 +169,71 @@ it("opens mobile search directly and returns focus to the originating action", (
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "搜索" }));
     fireEvent.keyDown(canvas, { key: "/" });
     expect(document.activeElement).toBe(screen.getByRole("combobox", { name: "搜索知识图谱节点" }));
+  } finally {
+    mobile.mockRestore();
+  }
+});
+
+it("keeps mobile endpoints while opening filters and reports when the only path disappears", () => {
+  const matchMedia = window.matchMedia.bind(window);
+  const mobile = vi.spyOn(window, "matchMedia").mockImplementation((query) => {
+    const result = matchMedia(query);
+    if (query === "(max-width: 768px)") Object.defineProperty(result, "matches", { value: true });
+    return result;
+  });
+  const start: GraphNode = {
+    id: "start",
+    slug: "start",
+    label: "惯性",
+    domain: "physics",
+    type: "concept",
+    tags: [],
+    description: "",
+    knowledgeLevel: 2,
+  };
+  const end = { ...start, id: "end", label: "质量" };
+  const middle: GraphNode = { ...start, id: "bridge", label: "骨骼负荷", domain: "medicine" };
+  const edges: GraphEdge[] = [
+    { source: start.id, target: middle.id, type: "domain-link" },
+    { source: middle.id, target: end.id, type: "domain-link" },
+  ];
+
+  try {
+    mountGraph("", [start, middle, end], edges);
+    const opener = screen.getByRole("button", { name: "连接引擎" });
+    fireEvent.click(opener);
+    const panel = within(screen.getByRole("region", { name: "连接引擎面板" }));
+    const startInput = panel.getByRole<HTMLInputElement>("combobox", { name: "起点" });
+    act(() => startInput.focus());
+    fireEvent.keyDown(startInput, { key: "ArrowDown" });
+    const active = panel.getByRole("option", { name: /惯性/, selected: true });
+    expect(startInput.getAttribute("aria-activedescendant")).toBe(active.id);
+    fireEvent.keyDown(startInput, { key: "Enter", isComposing: true });
+    expect(startInput.value).toBe("");
+    fireEvent.keyDown(startInput, { key: "Enter" });
+    expect(startInput.value).toBe("惯性");
+
+    fireEvent.click(screen.getByRole("button", { name: "筛选" }));
+    expect(panel.getByRole("combobox", { name: "起点" })).toBe(startInput);
+    expect(startInput.value).toBe("惯性");
+    const endInput = panel.getByRole<HTMLInputElement>("combobox", { name: "终点" });
+    act(() => endInput.focus());
+    expect(panel.queryByRole("option", { name: /惯性/ })).toBeNull();
+    fireEvent.change(endInput, { target: { value: "质量" } });
+    fireEvent.keyDown(endInput, { key: "Enter" });
+    fireEvent.click(panel.getByRole("button", { name: "查找路径" }));
+    expect(panel.getByText("3 个节点 · 2 段关系")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "隐藏医学与公共卫生领域" }));
+    expect(panel.queryByText("骨骼负荷")).toBeNull();
+    expect(panel.getByText(/当前筛选下找不到连接路径/)).toBeTruthy();
+    fireEvent.click(panel.getByRole("button", { name: "清除" }));
+    expect(panel.queryByText(/找不到连接路径/)).toBeNull();
+    expect(startInput.value).toBe("");
+    expect(endInput.value).toBe("");
+    fireEvent.keyDown(endInput, { key: "Escape" });
+    expect(opener.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(opener);
   } finally {
     mobile.mockRestore();
   }

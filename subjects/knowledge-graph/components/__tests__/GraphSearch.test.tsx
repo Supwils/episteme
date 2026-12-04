@@ -115,6 +115,52 @@ it("shows the graph's published domain label in a result group", () => {
   expect(screen.queryByText("law")).toBeNull();
 });
 
+it("keeps the highlighted node across reordered results and clears it when filtered out", () => {
+  const select = vi.fn();
+  const props = { searchQuery: "光", onSearchChange: vi.fn(), onSearchSelect: select };
+  const { rerender } = render(<GraphSearch {...props} searchResults={results} />);
+  const search = screen.getByRole("combobox");
+  act(() => search.focus());
+  fireEvent.keyDown(search, { key: "ArrowDown" });
+  fireEvent.keyDown(search, { key: "ArrowDown" });
+  const optics = screen.getByRole("option", { selected: true });
+  const group = results[0]!;
+
+  rerender(
+    <GraphSearch {...props} searchResults={[{ ...group, items: [...group.items].reverse() }]} />
+  );
+  expect(screen.getByRole("option", { selected: true }).id).toBe(optics.id);
+
+  rerender(<GraphSearch {...props} searchResults={[]} />);
+  expect(search.getAttribute("aria-expanded")).toBe("false");
+  expect(search.hasAttribute("aria-activedescendant")).toBe(false);
+  expect(screen.queryByRole("option")).toBeNull();
+  expect(screen.getByRole("status").textContent).toContain("当前筛选下没有匹配的节点");
+  fireEvent.keyDown(search, { key: "Enter" });
+  expect(select).not.toHaveBeenCalled();
+});
+
+it("uses Escape to dismiss search without closing a detail panel behind it", () => {
+  const onParentKey = vi.fn();
+  const change = vi.fn();
+  render(
+    <div onKeyDown={onParentKey}>
+      <GraphSearch
+        searchQuery="光"
+        searchResults={results}
+        onSearchChange={change}
+        onSearchSelect={vi.fn()}
+      />
+    </div>
+  );
+  const search = screen.getByRole("combobox");
+  act(() => search.focus());
+  fireEvent.keyDown(search, { key: "Escape" });
+  expect(change).toHaveBeenCalledWith("");
+  expect(onParentKey).not.toHaveBeenCalled();
+  expect(search.getAttribute("aria-expanded")).toBe("false");
+});
+
 it("announces the selected node's domain in Chinese", async () => {
   render(
     <GraphA11yAnnouncer

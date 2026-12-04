@@ -13,6 +13,7 @@ import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { SupplyDemandChart } from "@/subjects/economics/components/visualizations/SupplyDemandChart";
 import { GDPChartSection } from "./GDPChartSection";
 import { LorenzCurveSection } from "./LorenzCurveSection";
+import { EconomicsSimulationLinks } from "../../EconomicsSimulationLinks";
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -131,6 +132,7 @@ export default async function ConceptDetailPage({ params }: { params: Promise<{ 
           <SupplyDemandChart />
         </section>
       )}
+      <EconomicsSimulationLinks articlePath={`/economics/concepts/${slug}`} />
       <MarkdownRenderer domain="economics" content={concept.content} accentColor="#c8a45a" />
       <RelatedContent slug={slug} domain="economics" entityId={slug} />
     </ArticleLayout>

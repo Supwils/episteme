@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useCallback, useMemo, useRef, useEffect } from "react";
+import { useId, useState, useCallback, useMemo, useRef } from "react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 const SVG_W = 600;
 const SVG_H = 400;
@@ -18,14 +19,20 @@ const AXIS_COLOR = "var(--color-border-strong)";
 const TEXT_COLOR = "var(--color-fg-muted)";
 
 const Q_MAX = 100;
-const P_MAX = 100;
+const PRICE_TICKS = [-20, 0, 20, 40, 60, 80, 100, 120];
+const P_MIN = PRICE_TICKS[0]!;
+const P_MAX = PRICE_TICKS.at(-1)!;
+const formatSurplus = new Intl.NumberFormat("en-US", {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
 
 function toX(q: number): number {
   return MARGIN.left + (q / Q_MAX) * CHART_W;
 }
 
 function toY(p: number): number {
-  return MARGIN.top + CHART_H - (p / P_MAX) * CHART_H;
+  return MARGIN.top + CHART_H - ((p - P_MIN) / (P_MAX - P_MIN)) * CHART_H;
 }
 
 function supplyPrice(q: number, shift: number): number {
@@ -42,42 +49,19 @@ function findEquilibrium(
 ): { q: number; p: number } | null {
   const q = (80 + demandShift - supplyShift) / 1.4;
   const p = supplyPrice(q, supplyShift);
-  if (q < 0 || q > Q_MAX || p < 0 || p > P_MAX) return null;
+  if (q < 0 || q > Q_MAX || p < P_MIN || p > P_MAX) return null;
   return { q, p };
 }
 
 function buildCurvePath(priceFn: (q: number) => number): string {
-  const steps = 80;
-  const points: string[] = [];
-  for (let i = 0; i <= steps; i++) {
-    const q = (i / steps) * Q_MAX;
-    const p = priceFn(q);
-    const clamped = Math.max(0, Math.min(P_MAX, p));
-    const cmd = i === 0 ? "M" : "L";
-    points.push(`${cmd}${toX(q).toFixed(1)},${toY(clamped).toFixed(1)}`);
-  }
-  return points.join(" ");
+  return `M${toX(0)},${toY(priceFn(0))} L${toX(Q_MAX)},${toY(priceFn(Q_MAX))}`;
 }
 
-function buildSurplusPath(
-  priceFn: (q: number) => number,
-  equilibrium: { q: number; p: number },
-  isConsumer: boolean
-): string {
-  const steps = 60;
-  const points: [number, number][] = [];
-  for (let i = 0; i <= steps; i++) {
-    const q = (i / steps) * equilibrium.q;
-    const p = priceFn(q);
-    points.push([toX(q), toY(p)]);
-  }
+function buildSurplusPath(intercept: number, equilibrium: { q: number; p: number }): string {
+  const leftX = toX(0);
   const eqX = toX(equilibrium.q);
   const eqY = toY(equilibrium.p);
-  const axisY = isConsumer ? toY(P_MAX) : toY(0);
-  const poly = points
-    .map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`)
-    .join(" ");
-  return `${poly} L${eqX.toFixed(1)},${eqY.toFixed(1)} L${toX(0).toFixed(1)},${axisY.toFixed(1)} Z`;
+  return `M${leftX},${toY(intercept)} L${eqX},${eqY} L${leftX},${eqY} Z`;
 }
 
 interface TooltipData {
@@ -92,16 +76,12 @@ export function SupplyDemandChart() {
   const [demandShift, setDemandShift] = useState(0);
   const [supplyShift, setSupplyShift] = useState(0);
   const [tooltip, setTooltip] = useState<TooltipData | null>(null);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
   const svgRef = useRef<SVGSVGElement>(null);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefersReducedMotion(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
+  const chartId = useId();
+  const glowId = `${chartId}-equilibrium`;
+  const arrowId = `${chartId}-axis-arrow`;
+  const clipId = `${chartId}-plot-area`;
 
   const equilibrium = useMemo(
     () => findEquilibrium(demandShift, supplyShift),
@@ -115,11 +95,11 @@ export function SupplyDemandChart() {
   const demandPath = useMemo(() => buildCurvePath(demandFn), [demandFn]);
 
   const csPath = useMemo(
-    () => (equilibrium ? buildSurplusPath(demandFn, equilibrium, true) : ""),
+    () => (equilibrium ? buildSurplusPath(demandFn(0), equilibrium) : ""),
     [equilibrium, demandFn]
   );
   const psPath = useMemo(
-    () => (equilibrium ? buildSurplusPath(supplyFn, equilibrium, false) : ""),
+    () => (equilibrium ? buildSurplusPath(supplyFn(0), equilibrium) : ""),
     [equilibrium, supplyFn]
   );
 
@@ -133,7 +113,7 @@ export function SupplyDemandChart() {
       const svgY = (e.clientY - rect.top) * scaleY;
 
       const q = ((svgX - MARGIN.left) / CHART_W) * Q_MAX;
-      if (q < 0 || q > Q_MAX) {
+      if (q < 0 || q > Q_MAX || svgY < MARGIN.top || svgY > MARGIN.top + CHART_H) {
         setTooltip(null);
         return;
       }
@@ -165,14 +145,14 @@ export function SupplyDemandChart() {
       const q = (i / 5) * Q_MAX;
       lines.push({ x1: toX(q), y1: MARGIN.top, x2: toX(q), y2: MARGIN.top + CHART_H });
     }
-    for (let i = 1; i < 5; i++) {
-      const p = (i / 5) * P_MAX;
+    for (const p of PRICE_TICKS) {
       lines.push({ x1: MARGIN.left, y1: toY(p), x2: MARGIN.left + CHART_W, y2: toY(p) });
     }
     return lines;
   }, []);
 
   const transitionStyle = prefersReducedMotion ? {} : { transition: "all 0.2s ease-out" };
+  const tooltipTop = tooltip ? Math.max(4, tooltip.y - 32) : 0;
 
   return (
     <div className="w-full">
@@ -190,7 +170,10 @@ export function SupplyDemandChart() {
             max={30}
             step={1}
             value={demandShift}
-            onChange={(e) => setDemandShift(Number(e.target.value))}
+            onChange={(e) => {
+              setDemandShift(Number(e.target.value));
+              setTooltip(null);
+            }}
             className="slider-demand h-1.5 flex-1 cursor-pointer appearance-none rounded-full"
             aria-label="需求冲击滑块"
           />
@@ -215,7 +198,10 @@ export function SupplyDemandChart() {
             max={30}
             step={1}
             value={supplyShift}
-            onChange={(e) => setSupplyShift(Number(e.target.value))}
+            onChange={(e) => {
+              setSupplyShift(Number(e.target.value));
+              setTooltip(null);
+            }}
             className="slider-supply h-1.5 flex-1 cursor-pointer appearance-none rounded-full"
             aria-label="供给冲击滑块"
           />
@@ -239,19 +225,19 @@ export function SupplyDemandChart() {
         onMouseLeave={handleSvgLeave}
       >
         <defs>
-          <filter id="equi-glow">
+          <filter id={glowId}>
             <feGaussianBlur stdDeviation="3" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
-          <marker id="arrow-x" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <marker id={arrowId} markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
             <polygon points="0 0, 8 3, 0 6" fill={AXIS_COLOR} />
           </marker>
-          <marker id="arrow-y" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-            <polygon points="0 0, 8 3, 0 6" fill={AXIS_COLOR} />
-          </marker>
+          <clipPath id={clipId}>
+            <rect x={MARGIN.left} y={MARGIN.top} width={CHART_W} height={CHART_H} />
+          </clipPath>
         </defs>
 
         {gridLines.map((l, i) => (
@@ -268,21 +254,21 @@ export function SupplyDemandChart() {
 
         <line
           x1={MARGIN.left}
-          y1={MARGIN.top}
+          y1={MARGIN.top + CHART_H}
           x2={MARGIN.left}
-          y2={MARGIN.top + CHART_H}
+          y2={MARGIN.top}
           stroke={AXIS_COLOR}
           strokeWidth={1}
-          markerEnd="url(#arrow-y)"
+          markerEnd={`url(#${arrowId})`}
         />
         <line
           x1={MARGIN.left}
-          y1={MARGIN.top + CHART_H}
+          y1={toY(0)}
           x2={MARGIN.left + CHART_W}
-          y2={MARGIN.top + CHART_H}
+          y2={toY(0)}
           stroke={AXIS_COLOR}
           strokeWidth={1}
-          markerEnd="url(#arrow-x)"
+          markerEnd={`url(#${arrowId})`}
         />
 
         <text
@@ -307,29 +293,30 @@ export function SupplyDemandChart() {
           价格 (P)
         </text>
 
-        {equilibrium && (
-          <>
-            <path d={csPath} fill={CS_FILL} stroke="none" style={transitionStyle} />
-            <path d={psPath} fill={PS_FILL} stroke="none" style={transitionStyle} />
-          </>
-        )}
-
-        <path
-          d={supplyPath}
-          fill="none"
-          stroke={SUPPLY_COLOR}
-          strokeWidth={2.5}
-          strokeLinecap="round"
-          style={transitionStyle}
-        />
-        <path
-          d={demandPath}
-          fill="none"
-          stroke={DEMAND_COLOR}
-          strokeWidth={2.5}
-          strokeLinecap="round"
-          style={transitionStyle}
-        />
+        <g clipPath={`url(#${clipId})`}>
+          {equilibrium && (
+            <>
+              <path d={csPath} fill={CS_FILL} stroke="none" style={transitionStyle} />
+              <path d={psPath} fill={PS_FILL} stroke="none" style={transitionStyle} />
+            </>
+          )}
+          <path
+            d={supplyPath}
+            fill="none"
+            stroke={SUPPLY_COLOR}
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            style={transitionStyle}
+          />
+          <path
+            d={demandPath}
+            fill="none"
+            stroke={DEMAND_COLOR}
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            style={transitionStyle}
+          />
+        </g>
 
         {supplyShift === 0 && (
           <text
@@ -389,7 +376,7 @@ export function SupplyDemandChart() {
               x1={toX(equilibrium.q)}
               y1={toY(equilibrium.p)}
               x2={toX(equilibrium.q)}
-              y2={MARGIN.top + CHART_H}
+              y2={toY(0)}
               stroke={EQUI_COLOR}
               strokeWidth={1}
               strokeDasharray="4 3"
@@ -412,11 +399,12 @@ export function SupplyDemandChart() {
               cy={toY(equilibrium.p)}
               r={5}
               fill={EQUI_COLOR}
-              filter="url(#equi-glow)"
+              filter={`url(#${glowId})`}
               style={transitionStyle}
             />
             <text
-              x={toX(equilibrium.q) + 10}
+              x={toX(equilibrium.q) + (equilibrium.q > Q_MAX * 0.85 ? -10 : 10)}
+              textAnchor={equilibrium.q > Q_MAX * 0.85 ? "end" : "start"}
               y={toY(equilibrium.p) - 10}
               fill={EQUI_COLOR}
               fontSize={11}
@@ -435,7 +423,7 @@ export function SupplyDemandChart() {
               x1={tooltip.x}
               y1={tooltip.y}
               x2={tooltip.x}
-              y2={MARGIN.top + CHART_H}
+              y2={toY(0)}
               stroke={tooltip.type === "supply" ? SUPPLY_COLOR : DEMAND_COLOR}
               strokeWidth={0.5}
               strokeDasharray="2 2"
@@ -451,7 +439,7 @@ export function SupplyDemandChart() {
             />
             <rect
               x={Math.min(tooltip.x + 10, SVG_W - 120)}
-              y={tooltip.y - 32}
+              y={tooltipTop}
               width={110}
               height={28}
               rx={4}
@@ -461,7 +449,7 @@ export function SupplyDemandChart() {
             />
             <text
               x={Math.min(tooltip.x + 16, SVG_W - 114)}
-              y={tooltip.y - 14}
+              y={tooltipTop + 18}
               fill="#fff"
               fontSize={10}
               fontFamily="monospace"
@@ -487,11 +475,10 @@ export function SupplyDemandChart() {
             </text>
           );
         })}
-        {[1, 2, 3, 4].map((i) => {
-          const p = (i / 5) * P_MAX;
+        {PRICE_TICKS.map((p) => {
           return (
             <text
-              key={`py-${i}`}
+              key={`py-${p}`}
               x={MARGIN.left - 10}
               y={toY(p) + 3}
               textAnchor="end"
@@ -507,6 +494,7 @@ export function SupplyDemandChart() {
 
       {equilibrium && (
         <div
+          role="status"
           className="mt-4 flex flex-wrap items-center justify-center gap-6 font-mono text-[11px]"
           style={{ color: TEXT_COLOR }}
         >
@@ -522,14 +510,14 @@ export function SupplyDemandChart() {
               className="inline-block h-2.5 w-2.5 rounded-sm"
               style={{ backgroundColor: DEMAND_COLOR, opacity: 0.4 }}
             />
-            消费者剩余
+            消费者剩余 {formatSurplus.format(((demandFn(0) - equilibrium.p) * equilibrium.q) / 2)}
           </span>
           <span className="flex items-center gap-1.5">
             <span
               className="inline-block h-2.5 w-2.5 rounded-sm"
               style={{ backgroundColor: SUPPLY_COLOR, opacity: 0.4 }}
             />
-            生产者剩余
+            生产者剩余 {formatSurplus.format(((equilibrium.p - supplyFn(0)) * equilibrium.q) / 2)}
           </span>
         </div>
       )}

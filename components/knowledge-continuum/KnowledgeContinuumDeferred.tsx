@@ -144,20 +144,18 @@ export function KnowledgeContinuumDeferred() {
           </button>
         ))}
       </div>
-      {TABS.map(({ id, Panel }) =>
-        visited.has(id) ? (
-          <div
-            key={id}
-            role="tabpanel"
-            id={`${baseId}-panel-${id}`}
-            aria-labelledby={`${baseId}-tab-${id}`}
-            hidden={id !== active}
-            className="continuum-tabs__panel"
-          >
-            <Panel />
-          </div>
-        ) : null
-      )}
+      {TABS.map(({ id, Panel }) => (
+        <div
+          key={id}
+          role="tabpanel"
+          id={`${baseId}-panel-${id}`}
+          aria-labelledby={`${baseId}-tab-${id}`}
+          hidden={id !== active}
+          className="continuum-tabs__panel"
+        >
+          {visited.has(id) && <Panel />}
+        </div>
+      ))}
     </div>
   );
 }

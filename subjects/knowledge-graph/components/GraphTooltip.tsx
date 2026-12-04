@@ -3,7 +3,8 @@
 import { memo, useContext, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { clsx } from "clsx";
-import type { GraphNode, GraphNodeType } from "../data/types";
+import type { GraphNode } from "../data/types";
+import { NODE_TYPE_LABELS } from "../lib/constants";
 import { GraphDescriptionsContext } from "../lib/graph-descriptions-context";
 
 export type GraphTooltipProps = {
@@ -172,38 +173,6 @@ const DOMAIN_META: Record<
   },
 };
 
-const NODE_TYPE_LABEL: Record<GraphNodeType, string> = {
-  "cosmos-tier": "宇宙层级",
-  "physics-tier": "物理层级",
-  event: "历史事件",
-  figure: "历史人物",
-  school: "哲学流派",
-  thinker: "哲学家",
-  concept: "哲学概念",
-  experiment: "实验",
-  question: "哲学问题",
-  ism: "主义",
-  era: "时代",
-  species: "物种",
-  scientist: "科学家",
-  extinction: "大灭绝",
-  economist: "经济学家",
-  theory: "经济理论",
-  theorist: "心理学家",
-  phenomenon: "心理现象",
-  pioneer: "计算机先驱",
-  algorithm: "算法",
-  institution: "制度与政体",
-  mathematician: "数学家",
-  theorem: "数学定理",
-  process: "地质过程",
-  disease: "疾病",
-  technology: "医学技术",
-  substance: "物质与材料",
-  reaction: "化学反应",
-  cosmic: "宇宙学",
-};
-
 const OFFSET_X = 16;
 const OFFSET_Y = 16;
 
@@ -231,7 +200,7 @@ export const GraphTooltip = memo(function GraphTooltip({
   if (!node) return null;
 
   const meta = DOMAIN_META[node.domain];
-  const typeLabel = NODE_TYPE_LABEL[node.type] ?? node.type;
+  const typeLabel = NODE_TYPE_LABELS[node.type];
   const description = descriptions?.get(node.id) ?? node.description;
   const truncatedDesc = description.length > 80 ? description.slice(0, 80) + "…" : description;
 

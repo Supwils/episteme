@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { psychologyLabInvite } from "../article-lab-invites";
 import {
+  areaUnderRoc,
   balancedAccuracy,
+  detectionRoc,
   detectionRates,
+  expectedOutcomes,
   inverseNormal,
   normalCdf,
   recoveredCriterion,
@@ -50,6 +53,40 @@ describe("equal-variance signal detection", () => {
     );
     expect(strong.hit).toBeGreaterThan(weak.hit);
     expect(strong.falseAlarm).toBeLessThan(weak.falseAlarm);
+  });
+
+  it("keeps the current point on the ROC and matches the area from numerical integration", () => {
+    for (const distance of [0, 1, 3]) {
+      const roc = detectionRoc(distance);
+      expect(roc[0]).toEqual({ hit: 0, falseAlarm: 0 });
+      expect(roc.at(-1)).toEqual({ hit: 1, falseAlarm: 1 });
+      let integral = 0;
+      for (let i = 1; i < roc.length; i++) {
+        const left = roc[i - 1]!;
+        const right = roc[i]!;
+        expect(right.falseAlarm).toBeGreaterThanOrEqual(left.falseAlarm);
+        expect(right.hit).toBeGreaterThanOrEqual(left.hit);
+        integral += ((right.hit + left.hit) / 2) * (right.falseAlarm - left.falseAlarm);
+      }
+      expect(integral).toBeCloseTo(areaUnderRoc(distance), 3);
+      const neutral = detectionRates(distance, 0);
+      expect(roc).toContainEqual(
+        neutral.hit === neutral.falseAlarm
+          ? { hit: 0.5, falseAlarm: 0.5 }
+          : { hit: neutral.hit, falseAlarm: neutral.falseAlarm }
+      );
+    }
+  });
+
+  it("separates the conditional hit rate from the probability a positive report is correct", () => {
+    const rates = detectionRates(1, 0);
+    const balanced = expectedOutcomes(rates, 0.5);
+    const rare = expectedOutcomes(rates, 0.01);
+    expect(balanced.signalGivenYes).toBeCloseTo(0.691462, 5);
+    expect(rare.signalGivenYes).toBeCloseTo(0.02214, 4);
+    expect(rare.hit + rare.miss + rare.falseAlarm + rare.correctRejection).toBeCloseTo(1, 12);
+    expect(expectedOutcomes(rates, 0).signalGivenYes).toBe(0);
+    expect(expectedOutcomes(rates, 1).signalGivenYes).toBe(1);
   });
 });
 

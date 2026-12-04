@@ -39,9 +39,26 @@ describe("searchEverything", () => {
   });
 
   it("never lists the same article in both tiers", async () => {
-    const { titleResults, bodyResults } = await searchEverything("熵");
-    const titles = new Set(titleResults.map((r) => r.url));
-    expect(bodyResults.filter((r) => titles.has(r.url))).toEqual([]);
+    const query = "欧拉恒等式";
+    const url = "/mathematics/theorems/euler-identity";
+    const { titleResults, bodyResults } = await searchEverything(query, "mathematics");
+    expect(titleResults).toContainEqual(expect.objectContaining({ url, title: query }));
+    expect(bodyResults.some((hit) => hit.url === url)).toBe(false);
+  });
+
+  it("keeps a published article's passage alongside a curiosity pointing to the same URL", async () => {
+    const query = "五个最重要的数学常数";
+    const url = "/mathematics/theorems/euler-identity";
+    const { titleResults, bodyResults, total } = await searchEverything(query, "mathematics");
+    expect(titleResults).toContainEqual(expect.objectContaining({ url, kind: "curiosity" }));
+    expect(bodyResults).toContainEqual(
+      expect.objectContaining({
+        url,
+        title: "欧拉恒等式",
+        fragment: expect.objectContaining({ text: query }),
+      })
+    );
+    expect(total).toBe(bodyResults.length + titleResults.length);
   });
 
   it("restricts results to one domain when asked", async () => {

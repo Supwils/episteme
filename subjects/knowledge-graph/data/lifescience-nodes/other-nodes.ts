@@ -1,4 +1,4 @@
-import type { LifeScienceNode } from './index';
+import type { LifeScienceNode } from "./index";
 
 export const ERA_NODES: LifeScienceNode[] = [
   {
@@ -249,24 +249,26 @@ export const SCIENTIST_NODES: LifeScienceNode[] = [
   },
 ];
 
+export const OXYGEN_STRESS_NODE: LifeScienceNode = {
+  id: "lifescience:great-oxidation",
+  label: "大氧化与生态压力",
+  domain: "life-science",
+  type: "event",
+  slug: "great-oxidation",
+  tags: ["oxygen", "anaerobic", "GOE", "proterozoic"],
+  description:
+    "约 24 亿年前，大气氧上升改写微生物的栖息条件。地层记录主要约束环境变化，厌氧类群的实际损失规模仍难估计。",
+};
+
 export const EXTINCTION_NODES: LifeScienceNode[] = [
-  {
-    id: "lifescience:great-oxidation",
-    label: "大氧化灭绝",
-    domain: "life-science",
-    type: "extinction",
-    slug: "great-oxidation",
-    tags: ["oxygen", "anaerobic", "GOE", "proterozoic"],
-    description: "蓝细菌产氧光合作用导致大气氧含量上升，对厌氧微生物致命",
-  },
   {
     id: "lifescience:end-ordovician",
     label: "奥陶纪末大灭绝",
     domain: "life-science",
     type: "extinction",
     slug: "end-ordovician",
-    tags: ["glaciation", "sea-level", "marine", "85-percent"],
-    description: "约85%海洋物种灭绝",
+    tags: ["glaciation", "sea-level", "marine", "anoxia"],
+    description: "冰期、海平面变化和海洋缺氧影响以浅海无脊椎动物为主的群落",
   },
   {
     id: "lifescience:end-devonian",
@@ -283,8 +285,8 @@ export const EXTINCTION_NODES: LifeScienceNode[] = [
     domain: "life-science",
     type: "extinction",
     slug: "end-permian",
-    tags: ["great-dying", "siberian-traps", "96-percent", "worst-ever"],
-    description: "~96%海洋物种 + ~70%陆地脊椎动物灭绝",
+    tags: ["great-dying", "siberian-traps", "anoxia", "warming"],
+    description: "二叠纪末海陆群落大规模更替，西伯利亚火成岩活动与多种环境变化密切相关",
   },
   {
     id: "lifescience:end-triassic",

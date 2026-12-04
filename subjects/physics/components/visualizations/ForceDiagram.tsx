@@ -1,13 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/subjects/physics/lib/cn";
+import {
+  degToRad,
+  DIAGRAM_HEIGHT,
+  DIAGRAM_WIDTH,
+  fitMotionOffset,
+  FORCE_LABEL_LINE_HEIGHT,
+  getArrowGeometry,
+  getMotionLimits,
+} from "./force-diagram-geometry";
 
 type Force = {
   id: string;
   label: string;
-  x: number;
-  y: number;
   magnitude: number;
   angle: number;
   color: string;
@@ -28,7 +36,15 @@ type Scenario = {
   forces: Force[];
 };
 
-const G = 9.8;
+const INCLINE_ANGLE = 30;
+const OBJECT_SIZE = 40;
+const SPRING_ANCHOR_DISTANCE = 140;
+const SPRING_MIN_LENGTH = 14;
+const INITIAL_INCLINE_GRAVITY = 98;
+const ZERO_OFFSET = { x: 0, y: 0 };
+const ANIMATION_SCALE = 15;
+const ANIMATION_DAMPING = 0.995;
+const MAX_FRAME_SECONDS = 0.05;
 
 const SCENARIOS: Scenario[] = [
   {
@@ -38,15 +54,13 @@ const SCENARIOS: Scenario[] = [
     objectLabel: "m",
     objectShape: "rect",
     objectX: 400,
-    objectY: 280,
-    inclineAngle: 30,
+    objectY: 250,
+    inclineAngle: INCLINE_ANGLE,
     forces: [
       {
         id: "gravity",
         label: "Fg",
-        x: 400,
-        y: 280,
-        magnitude: 98,
+        magnitude: INITIAL_INCLINE_GRAVITY,
         angle: 90,
         color: "#ef4444",
         adjustable: true,
@@ -56,20 +70,16 @@ const SCENARIOS: Scenario[] = [
       {
         id: "normal",
         label: "Fn",
-        x: 400,
-        y: 280,
-        magnitude: 84.87,
-        angle: -60,
+        magnitude: INITIAL_INCLINE_GRAVITY * Math.cos(degToRad(INCLINE_ANGLE)),
+        angle: INCLINE_ANGLE - 90,
         color: "#3b82f6",
         adjustable: false,
       },
       {
         id: "friction",
         label: "Ff",
-        x: 400,
-        y: 280,
         magnitude: 24.5,
-        angle: -150,
+        angle: INCLINE_ANGLE - 180,
         color: "#f97316",
         adjustable: true,
         min: 0,
@@ -89,8 +99,6 @@ const SCENARIOS: Scenario[] = [
       {
         id: "gravity",
         label: "Fg",
-        x: 300,
-        y: 250,
         magnitude: 98,
         angle: 90,
         color: "#ef4444",
@@ -101,8 +109,6 @@ const SCENARIOS: Scenario[] = [
       {
         id: "tension",
         label: "T",
-        x: 300,
-        y: 250,
         magnitude: 68.6,
         angle: -90,
         color: "#22c55e",
@@ -124,8 +130,6 @@ const SCENARIOS: Scenario[] = [
       {
         id: "gravity",
         label: "Fg",
-        x: 400,
-        y: 250,
         magnitude: 98,
         angle: 90,
         color: "#ef4444",
@@ -142,13 +146,11 @@ const SCENARIOS: Scenario[] = [
     objectLabel: "m",
     objectShape: "rect",
     objectX: 400,
-    objectY: 300,
+    objectY: 255,
     forces: [
       {
         id: "gravity",
         label: "Fg",
-        x: 400,
-        y: 300,
         magnitude: 49,
         angle: 90,
         color: "#ef4444",
@@ -159,8 +161,6 @@ const SCENARIOS: Scenario[] = [
       {
         id: "spring",
         label: "Fs",
-        x: 400,
-        y: 300,
         magnitude: 49,
         angle: -90,
         color: "#8b5cf6",
@@ -171,27 +171,6 @@ const SCENARIOS: Scenario[] = [
     ],
   },
 ];
-
-function degToRad(deg: number): number {
-  return (deg * Math.PI) / 180;
-}
-
-function arrowEndpoints(
-  cx: number,
-  cy: number,
-  magnitude: number,
-  angleDeg: number,
-  scale: number
-): { x1: number; y1: number; x2: number; y2: number } {
-  const len = magnitude * scale;
-  const rad = degToRad(angleDeg);
-  return {
-    x1: cx,
-    y1: cy,
-    x2: cx + Math.cos(rad) * len,
-    y2: cy + Math.sin(rad) * len,
-  };
-}
 
 function computeNetForce(forces: Force[]): {
   fx: number;
@@ -218,7 +197,6 @@ function ForceArrow({
   angle,
   color,
   label,
-  scale,
 }: {
   cx: number;
   cy: number;
@@ -226,23 +204,22 @@ function ForceArrow({
   angle: number;
   color: string;
   label: string;
-  scale: number;
 }) {
-  const { x1, y1, x2, y2 } = arrowEndpoints(cx, cy, magnitude, angle, scale);
-  const headLen = 10;
-  const rad = degToRad(angle);
+  const { radians: rad, tipX, tipY, labelX, labelY } = getArrowGeometry({ magnitude, angle });
+  const x2 = cx + tipX;
+  const y2 = cy + tipY;
+  const headLen = Math.min(10, Math.hypot(tipX, tipY));
   const ha1x = x2 - headLen * Math.cos(rad - 0.4);
   const ha1y = y2 - headLen * Math.sin(rad - 0.4);
   const ha2x = x2 - headLen * Math.cos(rad + 0.4);
   const ha2y = y2 - headLen * Math.sin(rad + 0.4);
 
-  const labelOffset = 18;
-  const lx = x2 + labelOffset * Math.cos(rad);
-  const ly = y2 + labelOffset * Math.sin(rad);
+  const lx = cx + labelX;
+  const ly = cy + labelY;
 
   return (
     <g>
-      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={3} strokeLinecap="round" />
+      <line x1={cx} y1={cy} x2={x2} y2={y2} stroke={color} strokeWidth={3} strokeLinecap="round" />
       <polygon points={`${x2},${y2} ${ha1x},${ha1y} ${ha2x},${ha2y}`} fill={color} />
       <text
         x={lx}
@@ -257,7 +234,7 @@ function ForceArrow({
       </text>
       <text
         x={lx}
-        y={ly + 14}
+        y={ly + FORCE_LABEL_LINE_HEIGHT}
         textAnchor="middle"
         dominantBaseline="middle"
         fill={color}
@@ -283,7 +260,7 @@ function ObjectShape({
   label: string;
   inclineAngle?: number;
 }) {
-  const size = 40;
+  const size = OBJECT_SIZE;
   if (shape === "circle") {
     return (
       <g>
@@ -350,12 +327,14 @@ function ObjectShape({
 }
 
 function InclinePlane({ cx, cy, angle }: { cx: number; cy: number; angle: number }) {
-  const len = 320;
+  const halfWidth = 160;
   const rad = degToRad(angle);
-  const x1 = cx - len / 2;
-  const y1 = cy + (len / 2) * Math.tan(rad);
-  const x2 = cx + len / 2;
-  const y2 = cy - (len / 2) * Math.tan(rad);
+  const contactY = cy + OBJECT_SIZE / (2 * Math.cos(rad));
+  const rise = halfWidth * Math.tan(rad);
+  const x1 = cx - halfWidth;
+  const y1 = contactY - rise;
+  const x2 = cx + halfWidth;
+  const y2 = contactY + rise;
   return (
     <g>
       <line
@@ -438,107 +417,117 @@ export function ForceDiagram({ className }: { className?: string }) {
   const [forces, setForces] = useState<Force[]>(DEFAULT_SCENARIO.forces);
   const [mass, setMass] = useState(10);
   const [animating, setAnimating] = useState(false);
-  const [objectOffset, setObjectOffset] = useState({ x: 0, y: 0 });
-  const animRef = useRef<number>(0);
-  const offsetRef = useRef({ x: 0, y: 0 });
-  const velocityRef = useRef({ x: 0, y: 0 });
+  const [objectOffset, setObjectOffset] = useState(ZERO_OFFSET);
+  const offsetRef = useRef(ZERO_OFFSET);
+  const velocityRef = useRef(ZERO_OFFSET);
+  const reducedMotion = usePrefersReducedMotion();
 
   const scenario = SCENARIOS.find((s) => s.id === scenarioId) ?? DEFAULT_SCENARIO;
 
-  const selectScenario = useCallback((id: string) => {
-    const s = SCENARIOS.find((sc) => sc.id === id) ?? DEFAULT_SCENARIO;
-    setScenarioId(id);
-    setForces(s.forces);
+  function resetMotion() {
+    setObjectOffset(ZERO_OFFSET);
+    offsetRef.current = ZERO_OFFSET;
+    velocityRef.current = ZERO_OFFSET;
+  }
+
+  function selectScenario(nextScenario: Scenario) {
+    setScenarioId(nextScenario.id);
+    setForces(nextScenario.forces);
     setAnimating(false);
-    setObjectOffset({ x: 0, y: 0 });
-    offsetRef.current = { x: 0, y: 0 };
-    velocityRef.current = { x: 0, y: 0 };
-    if (animRef.current) cancelAnimationFrame(animRef.current);
-  }, []);
+    resetMotion();
+  }
 
-  const updateForceMagnitude = useCallback(
-    (forceId: string, value: number) => {
-      const normalMagnitude =
-        forceId === "gravity" && scenario.inclineAngle !== undefined
-          ? value * Math.cos(degToRad(scenario.inclineAngle))
-          : null;
-      setForces((prev) =>
-        prev.map((f) => {
-          if (f.id === forceId) return { ...f, magnitude: value };
-          if (f.id === "normal" && normalMagnitude !== null) {
-            return { ...f, magnitude: normalMagnitude };
-          }
-          return f;
-        })
-      );
-    },
-    [scenario.inclineAngle]
+  function updateForceMagnitude(forceId: string, value: number) {
+    const normalMagnitude =
+      forceId === "gravity" && scenario.inclineAngle !== undefined
+        ? value * Math.cos(degToRad(scenario.inclineAngle))
+        : null;
+    setForces((previous) =>
+      previous.map((force) => {
+        if (force.id === forceId) return { ...force, magnitude: value };
+        if (force.id === "normal" && normalMagnitude !== null) {
+          return { ...force, magnitude: normalMagnitude };
+        }
+        return force;
+      })
+    );
+  }
+
+  const netForce = useMemo(() => computeNetForce(forces), [forces]);
+  const visibleForces = useMemo(() => forces.filter(({ magnitude }) => magnitude > 0), [forces]);
+  const acceleration = netForce.magnitude / mass;
+  const accelX = (netForce.fx / mass) * ANIMATION_SCALE;
+  const accelY = (netForce.fy / mass) * ANIMATION_SCALE;
+  const showNetForce = visibleForces.length > 1 && netForce.magnitude > 0.5;
+  const minSpringOffset =
+    scenario.id === "spring"
+      ? SPRING_MIN_LENGTH + OBJECT_SIZE / 2 - SPRING_ANCHOR_DISTANCE
+      : undefined;
+  const motionLimits = useMemo(
+    () =>
+      getMotionLimits(
+        { x: scenario.objectX, y: scenario.objectY },
+        showNetForce ? [...visibleForces, netForce] : visibleForces,
+        minSpringOffset
+      ),
+    [minSpringOffset, netForce, scenario, showNetForce, visibleForces]
   );
+  const visibleOffset = fitMotionOffset(objectOffset, motionLimits);
+  const cx = scenario.objectX + visibleOffset.x;
+  const cy = scenario.objectY + visibleOffset.y;
 
-  const netForce = computeNetForce(forces);
-  const acceleration = mass > 0 ? netForce.magnitude / mass : 0;
-
-  const scale = 1.8;
-  const svgW = 800;
-  const svgH = 500;
-  const cx = scenario.objectX + objectOffset.x;
-  const cy = scenario.objectY + objectOffset.y;
-
-  const handleAnimate = useCallback(() => {
+  function handleAnimate() {
     if (animating) {
       setAnimating(false);
-      if (animRef.current) cancelAnimationFrame(animRef.current);
       return;
     }
+    resetMotion();
     setAnimating(true);
-    setObjectOffset({ x: 0, y: 0 });
-    offsetRef.current = { x: 0, y: 0 };
-    velocityRef.current = { x: 0, y: 0 };
-
-    const nf = computeNetForce(forces);
-    const ax = mass > 0 ? (nf.fx / mass) * 15 : 0;
-    const ay = mass > 0 ? (nf.fy / mass) * 15 : 0;
-    const damping = 0.995;
-
-    let lastTime = performance.now();
-    const step = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-      velocityRef.current.x += ax * dt;
-      velocityRef.current.y += ay * dt;
-      velocityRef.current.x *= damping;
-      velocityRef.current.y *= damping;
-      offsetRef.current.x += velocityRef.current.x * dt;
-      offsetRef.current.y += velocityRef.current.y * dt;
-
-      const maxDrift = 120;
-      offsetRef.current.x = Math.max(-maxDrift, Math.min(maxDrift, offsetRef.current.x));
-      offsetRef.current.y = Math.max(-maxDrift, Math.min(maxDrift, offsetRef.current.y));
-
-      setObjectOffset({ ...offsetRef.current });
-      animRef.current = requestAnimationFrame(step);
-    };
-    animRef.current = requestAnimationFrame(step);
-  }, [animating, forces, mass]);
+  }
 
   useEffect(() => {
-    return () => {
-      if (animRef.current) cancelAnimationFrame(animRef.current);
-    };
-  }, []);
+    if (!animating) return;
+    if (reducedMotion) {
+      setAnimating(false);
+      return;
+    }
 
-  const netArrow =
-    netForce.magnitude > 0.5 ? (
-      <ForceArrow
-        cx={cx}
-        cy={cy}
-        magnitude={netForce.magnitude}
-        angle={netForce.angle}
-        color="#a855f7"
-        label="Fnet"
-        scale={scale}
-      />
-    ) : null;
+    let frame: number;
+    let lastTime = performance.now();
+    const step = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, MAX_FRAME_SECONDS);
+      lastTime = now;
+      const velocity = {
+        x: (velocityRef.current.x + accelX * dt) * ANIMATION_DAMPING,
+        y: (velocityRef.current.y + accelY * dt) * ANIMATION_DAMPING,
+      };
+      const previousOffset = offsetRef.current;
+      const proposed = {
+        x: previousOffset.x + velocity.x * dt,
+        y: previousOffset.y + velocity.y * dt,
+      };
+      const next = fitMotionOffset(proposed, motionLimits);
+      if (next.x !== previousOffset.x || next.y !== previousOffset.y) {
+        offsetRef.current = next;
+        setObjectOffset(next);
+      }
+      velocityRef.current = next.x === proposed.x && next.y === proposed.y ? velocity : ZERO_OFFSET;
+      frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [accelX, accelY, animating, motionLimits, reducedMotion]);
+
+  const netArrow = showNetForce ? (
+    <ForceArrow
+      cx={cx}
+      cy={cy}
+      magnitude={netForce.magnitude}
+      angle={netForce.angle}
+      color="#a855f7"
+      label="Fnet"
+    />
+  ) : null;
 
   return (
     <div className={cn("flex flex-col gap-4", className)}>
@@ -546,7 +535,8 @@ export function ForceDiagram({ className }: { className?: string }) {
         {SCENARIOS.map((s) => (
           <button
             key={s.id}
-            onClick={() => selectScenario(s.id)}
+            onClick={() => selectScenario(s)}
+            aria-pressed={s.id === scenarioId}
             className={cn(
               "rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
               s.id === scenarioId
@@ -562,26 +552,36 @@ export function ForceDiagram({ className }: { className?: string }) {
       <p className="text-sm text-gray-400">{scenario.description}</p>
 
       <div className="overflow-hidden rounded-xl border border-gray-700 bg-gray-900/60">
-        <svg viewBox={`0 0 ${svgW} ${svgH}`} className="h-auto w-full" style={{ minHeight: 300 }}>
+        <svg
+          viewBox={`0 0 ${DIAGRAM_WIDTH} ${DIAGRAM_HEIGHT}`}
+          className="h-auto w-full"
+          style={{ minHeight: 300 }}
+        >
           <defs>
             <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
               <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1f2937" strokeWidth={0.5} />
             </pattern>
           </defs>
-          <rect width={svgW} height={svgH} fill="#111827" />
-          <rect width={svgW} height={svgH} fill="url(#grid)" />
+          <rect width={DIAGRAM_WIDTH} height={DIAGRAM_HEIGHT} fill="#111827" />
+          <rect width={DIAGRAM_WIDTH} height={DIAGRAM_HEIGHT} fill="url(#grid)" />
 
           {scenarioId === "incline" && scenario.inclineAngle !== undefined && (
             <InclinePlane
               cx={scenario.objectX}
-              cy={scenario.objectY + 30}
+              cy={scenario.objectY}
               angle={scenario.inclineAngle}
             />
           )}
 
-          {scenarioId === "spring" && <SpringCoil x={cx} y1={cy - 140} y2={cy - 20} />}
+          {scenarioId === "spring" && (
+            <SpringCoil
+              x={scenario.objectX}
+              y1={scenario.objectY - SPRING_ANCHOR_DISTANCE}
+              y2={cy - OBJECT_SIZE / 2}
+            />
+          )}
 
-          {forces.map((f) => (
+          {visibleForces.map((f) => (
             <ForceArrow
               key={f.id}
               cx={cx}
@@ -590,7 +590,6 @@ export function ForceDiagram({ className }: { className?: string }) {
               angle={f.angle}
               color={f.color}
               label={f.label}
-              scale={scale}
             />
           ))}
 
@@ -666,8 +665,10 @@ export function ForceDiagram({ className }: { className?: string }) {
 
           <button
             onClick={handleAnimate}
+            disabled={reducedMotion}
+            title={reducedMotion ? "已启用减少动态效果" : undefined}
             className={cn(
-              "mt-2 w-full rounded-lg px-4 py-2 text-sm font-medium transition-colors",
+              "mt-2 w-full rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
               animating
                 ? "bg-red-600 text-white hover:bg-red-700"
                 : "bg-purple-600 text-white hover:bg-purple-700"
@@ -690,6 +691,9 @@ export function ForceDiagram({ className }: { className?: string }) {
         </span>
         <span className="flex items-center gap-1.5">
           <span className="inline-block h-0.5 w-3 rounded bg-green-500" /> 张力
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="inline-block h-0.5 w-3 rounded bg-violet-500" /> 弹力
         </span>
         <span className="flex items-center gap-1.5">
           <span className="inline-block h-0.5 w-3 rounded bg-purple-500" /> 合力

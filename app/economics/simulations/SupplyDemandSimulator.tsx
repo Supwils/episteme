@@ -1,156 +1,135 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useId, useState } from "react";
 
-const MAX_QUANTITY = 100;
-const MAX_PRICE = 120;
+const WIDTH = 500;
+const HEIGHT = 340;
+const PLOT = { left: 44, top: 22, right: 480, bottom: 291 };
+
+// The sliders can produce an equilibrium of 300 units and demand up to 150.
+const QUANTITY_TICKS = [0, 50, 100, 150, 200, 250, 300, 350];
+const PRICE_TICKS = [0, 40, 80, 120, 160];
+const MAX_QUANTITY = QUANTITY_TICKS.at(-1)!;
+const MAX_PRICE = PRICE_TICKS.at(-1)!;
+
+const DEMAND_COLOR = "var(--color-accent-copper)";
+const SUPPLY_COLOR = "var(--color-accent-green)";
+const EQUILIBRIUM_COLOR = "var(--color-accent-gold)";
+
+function toX(quantity: number): number {
+  return PLOT.left + (quantity / MAX_QUANTITY) * (PLOT.right - PLOT.left);
+}
+
+function toY(price: number): number {
+  return PLOT.bottom - (price / MAX_PRICE) * (PLOT.bottom - PLOT.top);
+}
 
 export function SupplyDemandSimulator() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const [demandIntercept, setDemandIntercept] = useState(100);
   const [demandSlope, setDemandSlope] = useState(1);
   const [supplyIntercept, setSupplyIntercept] = useState(10);
   const [supplySlope, setSupplySlope] = useState(0.8);
-  const eqQ = (demandIntercept - supplyIntercept) / (demandSlope + supplySlope);
-  const eqP = supplyIntercept + supplySlope * eqQ;
-  const hasPositiveEquilibrium = eqQ > 0 && eqP > 0;
-  const equilibriumIsVisible = hasPositiveEquilibrium && eqQ < MAX_QUANTITY && eqP < MAX_PRICE;
-  const chartLabel = hasPositiveEquilibrium
-    ? `供需曲线图，均衡点在产量${eqQ.toFixed(1)}，价格${eqP.toFixed(1)}${equilibriumIsVisible ? "" : "，图中未标出"}`
-    : "供需曲线图，当前参数下没有正交易量的均衡点";
+  const resultId = useId();
 
-  const draw = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const w = canvas.width;
-    const h = canvas.height;
-    const pad = 40;
-    const plotW = w - pad * 2;
-    const plotH = h - pad * 2;
-
-    ctx.clearRect(0, 0, w, h);
-
-    ctx.strokeStyle = "rgba(200, 164, 90, 0.06)";
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 10; i++) {
-      const x = pad + (plotW / 10) * i;
-      const y = pad + (plotH / 10) * i;
-      ctx.beginPath();
-      ctx.moveTo(x, pad);
-      ctx.lineTo(x, pad + plotH);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(pad, y);
-      ctx.lineTo(pad + plotW, y);
-      ctx.stroke();
-    }
-
-    ctx.strokeStyle = "rgba(200, 164, 90, 0.3)";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(pad, pad);
-    ctx.lineTo(pad, pad + plotH);
-    ctx.lineTo(pad + plotW, pad + plotH);
-    ctx.stroke();
-
-    ctx.fillStyle = "rgba(200, 164, 90, 0.5)";
-    ctx.font = "10px monospace";
-    ctx.fillText("Q", pad + plotW - 10, pad + plotH + 20);
-    ctx.fillText("P", pad - 15, pad + 10);
-
-    const toX = (q: number) => pad + (q / MAX_QUANTITY) * plotW;
-    const toY = (p: number) => pad + plotH - (p / MAX_PRICE) * plotH;
-
-    ctx.strokeStyle = "#d47850";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let q = 0; q <= MAX_QUANTITY; q++) {
-      const p = demandIntercept - demandSlope * q;
-      if (p < 0) break;
-      const x = toX(q);
-      const y = toY(p);
-      if (q === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    ctx.strokeStyle = "#6bae8a";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let q = 0; q <= MAX_QUANTITY; q++) {
-      const p = supplyIntercept + supplySlope * q;
-      if (p > MAX_PRICE) break;
-      const x = toX(q);
-      const y = toY(p);
-      if (q === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    if (equilibriumIsVisible) {
-      const eqX = toX(eqQ);
-      const eqY = toY(eqP);
-
-      ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = "rgba(200, 164, 90, 0.3)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(eqX, eqY);
-      ctx.lineTo(eqX, pad + plotH);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(eqX, eqY);
-      ctx.lineTo(pad, eqY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = "#c8a45a";
-      ctx.beginPath();
-      ctx.arc(eqX, eqY, 5, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "rgba(200, 164, 90, 0.8)";
-      ctx.font = "11px monospace";
-      ctx.fillText(`E (${eqQ.toFixed(1)}, ${eqP.toFixed(1)})`, eqX + 8, eqY - 8);
-    }
-
-    ctx.fillStyle = "#d47850";
-    ctx.fillRect(pad + plotW - 100, pad + 10, 12, 3);
-    ctx.fillStyle = "rgba(200, 164, 90, 0.6)";
-    ctx.font = "10px monospace";
-    ctx.fillText("需求", pad + plotW - 84, pad + 14);
-
-    ctx.fillStyle = "#6bae8a";
-    ctx.fillRect(pad + plotW - 100, pad + 28, 12, 3);
-    ctx.fillStyle = "rgba(200, 164, 90, 0.6)";
-    ctx.fillText("供给", pad + plotW - 84, pad + 32);
-  }, [demandIntercept, demandSlope, supplyIntercept, supplySlope, eqQ, eqP, equilibriumIsVisible]);
-
-  useEffect(() => {
-    draw();
-  }, [draw]);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    canvas.width = 500;
-    canvas.height = 360;
-    draw();
-  }, [draw]);
+  const equilibriumQuantity = (demandIntercept - supplyIntercept) / (demandSlope + supplySlope);
+  const equilibriumPrice = supplyIntercept + supplySlope * equilibriumQuantity;
+  const demandEnd = Math.min(MAX_QUANTITY, demandIntercept / demandSlope);
+  const supplyEnd = Math.min(MAX_QUANTITY, (MAX_PRICE - supplyIntercept) / supplySlope);
+  const equilibriumX = toX(equilibriumQuantity);
+  const equilibriumY = toY(equilibriumPrice);
 
   return (
     <div className="chart-container">
-      <h3 className="font-display text-fg-primary mb-4 text-lg font-semibold">供需模拟器</h3>
-      <canvas
-        ref={canvasRef}
-        className="w-full rounded-lg"
-        style={{ maxWidth: 500 }}
+      <h3 className="font-display text-fg-primary mb-2 text-lg font-semibold">供需模拟器</h3>
+      <div className="text-fg-secondary mb-1 flex flex-wrap gap-4 text-xs">
+        <span className="flex items-center gap-2">
+          <span className="bg-accent-copper h-0.5 w-4" aria-hidden="true" />
+          需求
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="bg-accent-green h-0.5 w-4" aria-hidden="true" />
+          供给
+        </span>
+      </div>
+      <svg
+        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        className="h-auto w-full max-w-[500px]"
         role="img"
-        aria-label={chartLabel}
-      />
+        aria-label="供需曲线图"
+        aria-describedby={resultId}
+      >
+        <g className="fill-fg-muted stroke-border-faint font-mono text-[14px]">
+          {QUANTITY_TICKS.map((quantity) => (
+            <g key={quantity}>
+              <line x1={toX(quantity)} y1={PLOT.top} x2={toX(quantity)} y2={PLOT.bottom} />
+              <text x={toX(quantity)} y={PLOT.bottom + 19} stroke="none" textAnchor="middle">
+                {quantity}
+              </text>
+            </g>
+          ))}
+          {PRICE_TICKS.map((price) => (
+            <g key={price}>
+              <line x1={PLOT.left} y1={toY(price)} x2={PLOT.right} y2={toY(price)} />
+              <text x={PLOT.left - 7} y={toY(price) + 4} stroke="none" textAnchor="end">
+                {price}
+              </text>
+            </g>
+          ))}
+        </g>
+        <path
+          d={`M ${PLOT.left} ${PLOT.top} V ${PLOT.bottom} H ${PLOT.right}`}
+          fill="none"
+          className="stroke-border-strong"
+        />
+        <text x={PLOT.left} y={14} className="fill-fg-muted text-sm">
+          价格
+        </text>
+        <text x={PLOT.right} y={HEIGHT - 6} textAnchor="end" className="fill-fg-muted text-sm">
+          交易量
+        </text>
+        <line
+          x1={PLOT.left}
+          y1={toY(demandIntercept)}
+          x2={toX(demandEnd)}
+          y2={toY(demandIntercept - demandSlope * demandEnd)}
+          stroke={DEMAND_COLOR}
+          strokeWidth={2.5}
+        />
+        <line
+          x1={PLOT.left}
+          y1={toY(supplyIntercept)}
+          x2={toX(supplyEnd)}
+          y2={toY(supplyIntercept + supplySlope * supplyEnd)}
+          stroke={SUPPLY_COLOR}
+          strokeWidth={2.5}
+        />
+        {equilibriumQuantity > 0 && (
+          <g stroke={EQUILIBRIUM_COLOR}>
+            <line
+              x1={PLOT.left}
+              y1={equilibriumY}
+              x2={equilibriumX}
+              y2={equilibriumY}
+              strokeDasharray="4 4"
+              opacity={0.55}
+            />
+            <line
+              x1={equilibriumX}
+              y1={equilibriumY}
+              x2={equilibriumX}
+              y2={PLOT.bottom}
+              strokeDasharray="4 4"
+              opacity={0.55}
+            />
+            <circle cx={equilibriumX} cy={equilibriumY} r={5} fill={EQUILIBRIUM_COLOR} />
+          </g>
+        )}
+      </svg>
+      <p id={resultId} role="status" className="text-fg-secondary mt-2 text-sm tabular-nums">
+        {equilibriumQuantity > 0
+          ? `均衡交易量 ${equilibriumQuantity.toFixed(1)}，价格 ${equilibriumPrice.toFixed(1)}`
+          : "当前参数下没有正交易量的均衡。"}
+      </p>
       <div className="mt-4 grid grid-cols-2 gap-4">
         <div>
           <label htmlFor="sd-demand-intercept" className="data-label">

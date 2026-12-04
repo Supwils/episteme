@@ -12,41 +12,37 @@ const CacheLocalityLab = dynamic(
 );
 
 export const metadata: Metadata = {
-  title: "缓存步长示意 — 计算机科学 — Episteme · 格致",
-  description: "改访问步长，看一小块直接映射示意里命中怎样变。不是性能测量，也不是攻击演示。",
+  title: "缓存命中与替换 — 计算机科学 — Episteme · 格致",
+  description: "逐步检查缓存访问，对比直接映射、两路组相联与全相联，理解首次、冲突及容量未命中。",
 };
 
 export default function Page() {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
       <header className="mb-8">
-        <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-          教学实验室
-        </p>
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">缓存步长示意</h1>
+        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">缓存命中与替换</h1>
         <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
-          地址从 0 走到 15。四条缓存行，每行四个连续字。选步长 1、2、4 或 8，从地址 0
-          出发往前跳，看某一行第一次被装入，以及之后走回同一行时算不算命中。
+          缓存有四个槽，每次装入四个连续的字。先试不同的访问步长，再让两个块反复争用同一组。切换组相联方式，查看同一次访问会命中、装入还是替换。
         </p>
       </header>
       <CacheLocalityLab />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
-        <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
+        <h2 className="text-fg-primary text-lg font-semibold">三类未命中</h2>
         <p>
-          行号 = ⌊地址 /
-          4⌋。直接映射时每组只有一条槽，槽就是行号本身。四行正好盖住这些地址，不会发生容量冲突，这里只能出现冷未命中：某行第一次被碰到时装入，之后同行走到已装入的行算命中。
+          内存块号是 ⌊地址 /
+          4⌋。首次读块会发生首次未命中。之后若还未命中，实验会重放同一序列到同容量的全相联缓存，并用相同的最近最少使用规则。
         </p>
         <p>
-          访问序列是 address = 0, s, 2s, …。地址一旦走出这块内存就停。步长 1
-          会把每一行里剩下的字也读到，所以多数访问是命中，每行只有第一次算未命中。步长 4
-          只踩到每行的开头，于是全部未命中。步长 8
-          更疏，两次也都是未命中。具体次数显示在上面的示意里。
+          如果比较缓存仍保存该块，这次是冲突未命中。两个交替访问的块只要能同时留在同一组，首次装入后的访问就会命中。
+          如果比较缓存也已经替换该块，这次是容量未命中。全相联时循环访问五块，可以看到这个过程。
         </p>
         <p>
-          《存储层级与缓存》用空间局部性说明：刚访问的地址附近，很快也可能被访问，所以硬件按缓存行整行搬入。文中写缓存行通常是
-          64 字节，并写到 IBM System/360 Model 85 的缓存容量是 16
-          KB。那篇文章没有给出某一台机器的缓存行宽度。因此这里的行宽是教学示意，不是那台机器的参数，也不是把「通常
-          64 字节」拿去测量。
+          <a
+            href="https://courses.grainger.illinois.edu/ece511/Fa2004/papers/Hill.1989.IEEE.pdf#page=13"
+            className="underline underline-offset-4"
+          >
+            Hill 与 Smith · 缓存相联度和未命中分类
+          </a>
         </p>
         <ComputerScienceLabDisclaimer />
         <ComputerScienceLabLinks

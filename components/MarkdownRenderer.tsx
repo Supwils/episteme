@@ -4,7 +4,7 @@ import {
   renderInline,
   type Footnotes,
 } from "@/components/markdown/inline";
-import { splitSections } from "@/components/markdown/sections";
+import { splitSections } from "@/lib/markdown-sections";
 import { renderSection } from "@/components/markdown/SectionViews";
 import { Fragment } from "react";
 import {
@@ -30,8 +30,8 @@ interface MarkdownRendererProps {
  * components (components/markdown/SectionViews.tsx). Nothing is rewritten:
  * unknown sections render as ordinary narrative.
  *
- * Page shells own the document h1, so a leading `# 标题` block is dropped and
- * any later `# ` heading is demoted to h2.
+ * Page shells own the document h1. The shared section parser keeps legacy
+ * opening sections and demotes their level-one markers to h2.
  */
 export function MarkdownRenderer({
   content,

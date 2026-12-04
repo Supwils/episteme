@@ -25,3 +25,32 @@ it.each([
   expect(log.textContent).toContain(result);
   expect(log.textContent).not.toContain("玩家0");
 });
+
+it("stops the previous round when switching auction types", () => {
+  vi.useFakeTimers();
+  vi.spyOn(Math, "random").mockReturnValue(0);
+  render(<AuctionSimulator />);
+  fireEvent.click(screen.getByRole("button", { name: "开始拍卖" }));
+  act(() => vi.advanceTimersByTime(300));
+  expect(screen.getByRole("log").textContent).toContain("剩余竞拍者");
+
+  fireEvent.click(screen.getByRole("button", { name: "荷式" }));
+  act(() => vi.advanceTimersByTime(600));
+  expect(screen.queryByRole("log")).toBeNull();
+  expect(screen.queryByText("当前价格")).toBeNull();
+
+  fireEvent.click(screen.getByRole("button", { name: "开始拍卖" }));
+  act(() => vi.advanceTimersByTime(200));
+  expect(screen.getByRole("log").textContent).toContain("荷兰式降价: ¥197");
+});
+
+it("keeps the shown price aligned with the last Dutch auction event", () => {
+  vi.useFakeTimers();
+  vi.spyOn(Math, "random").mockReturnValue(0);
+  render(<AuctionSimulator />);
+  fireEvent.click(screen.getByRole("button", { name: "荷式" }));
+  fireEvent.click(screen.getByRole("button", { name: "开始拍卖" }));
+  act(() => vi.advanceTimersByTime(13_400));
+  expect(screen.getByRole("log").textContent).toContain("价格降至0，流拍");
+  expect(screen.getByText("当前价格").parentElement?.textContent).toContain("¥0");
+});

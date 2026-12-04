@@ -8,33 +8,39 @@ const EquilibriumLab = dynamic(
 );
 
 export const metadata: Metadata = {
-  title: "平衡方向示意 — 化学 — Episteme · 格致",
-  description: "改反应商和平衡常数，看净变化朝哪一侧。不是测定实验，也不给出合成或反应操作步骤。",
+  title: "化学平衡与速率 — 化学 — Episteme · 格致",
+  description: "在 A ⇌ B 模型中比较净反应方向、动态平衡及正逆反应共同加快时的组成变化。",
 };
 
 export default function Page() {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
       <header className="mb-8">
-        <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-          教学实验室
-        </p>
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">平衡方向示意</h1>
+        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">化学平衡与速率</h1>
         <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
-          模型只有 A ⇌ B。两个滑杆是示意的反应商 Q 和平衡常数
-          K，用来看净变化朝产物、朝反应物，还是已经在平衡。
+          调整 A ⇌ B
+          的初始组成与平衡常数，查看净反应朝哪边进行。再把正逆反应同时加快，比较两条曲线到达同一平衡组成所需的时间。
         </p>
       </header>
       <EquilibriumLab />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
         <p>
-          《化学平衡》写：反应商 Q 用当前组成，平衡常数 K 用平衡时的组成。Q 小于 K，净反应朝产物；Q
-          大于 K，朝反应物；二者相等，净变化为零。本页不把这条比较写成某一条真实反应的配方。
+          这个封闭模型里 A 与 B 的总量恒定，Q = B/A。Q 小于 K，净反应朝 B。Q 大于 K，净反应朝 A。 把
+          Q 调到 K，图中的组成保持稳定，表里两种反应仍以相同速率进行。 ln(K/Q) 等于
+          −ΔG/(RT)，其正负给出净反应的方向。
         </p>
         <p>
-          《化学热力学》把同一件事写成 ΔG = ΔG° + RT ln Q，并且 ΔG° = −RT ln K。因此 ln(K/Q)
-          为正时朝产物，为负时朝反应物。这里只保留这个符号，不算产率，也不把滑杆当成温度、压力或加料。
+          在这个一比一的模型里，平衡常数等于两个速率常数的比。把两个常数同时乘上相同倍数，平衡组成保持稳定，
+          变化只体现在趋近平衡需要多久。图中的模型时间以基准驰豫时间为单位。
+        </p>
+        <p>
+          <a
+            href="https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+            className="underline underline-offset-4"
+          >
+            OpenStax《化学》· 催化与平衡
+          </a>
         </p>
         <ChemistryLabDisclaimer />
         <ChemistryLabLinks

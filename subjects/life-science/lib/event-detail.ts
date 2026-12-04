@@ -1,7 +1,7 @@
 import path from "node:path";
 import { loadContentBySlug } from "@/lib/content-article";
 import { getDomainContentDir } from "@/lib/content-paths";
-import { authorSummary } from "@/lib/content-utils";
+import { articleDateOnly, authorSummary } from "@/lib/content-utils";
 import { LIFE_SCIENCE_EVENT_ARTICLES } from "@/lib/search/article-route-aliases";
 
 /**
@@ -16,6 +16,7 @@ export interface EventDetail {
   title: string;
   body: string;
   summary?: string;
+  updated?: string;
 }
 
 const eventDetailCache = new Map<string, EventDetail | null>();
@@ -31,6 +32,7 @@ export function getEventDetailForTimeline(timelineEventId: string): EventDetail 
       title: typeof data.title === "string" ? data.title : "深入详解",
       body: content.replace(/^\s*#\s+.+\n+/, "").trim(),
       summary: authorSummary(data),
+      updated: articleDateOnly(data.updated),
     })
   );
   if (!article || !article.body) return null;

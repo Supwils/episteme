@@ -1,6 +1,15 @@
-import { RAMP_LENGTH, rampAcceleration, rampDuration, type RampMeasurement } from "./galileo-model";
+import {
+  MIN_RAMP_ANGLE,
+  RAMP_LENGTH,
+  rampAcceleration,
+  rampDuration,
+  rampFitsByAngle,
+  rampTimeText,
+  type RampMeasurement,
+} from "./galileo-model";
 
 type Props = { sample: RampMeasurement; measurements: RampMeasurement[] };
+const MAX_TIME_SQUARED = Math.ceil(rampDuration(MIN_RAMP_ANGLE) ** 2 / 2) * 2;
 
 function RampView({ sample }: Pick<Props, "sample">) {
   const angle = (sample.angle * Math.PI) / 180;
@@ -40,50 +49,82 @@ function RampView({ sample }: Pick<Props, "sample">) {
         θ = {sample.angle}° · a = {rampAcceleration(sample.angle).toFixed(3)} m/s²
       </text>
       <text x="565" y="30" textAnchor="end" fontSize="16" fill="#6ad0ff">
-        t = {sample.time.toFixed(3)} s
+        t = {rampTimeText(sample.time)} s
       </text>
     </svg>
   );
 }
 
 function RampChart({ sample, measurements }: Props) {
-  const timeSquared = rampDuration(sample.angle) ** 2;
-  const x = (time: number) => 55 + (490 * time ** 2) / timeSquared;
-  const y = (distance: number) => 190 - (155 * distance) / RAMP_LENGTH;
+  const x = (timeSquared: number) => 52 + (375 * timeSquared) / MAX_TIME_SQUARED;
+  const y = (distance: number) => 174 - (145 * distance) / RAMP_LENGTH;
+  const otherFits = rampFitsByAngle(measurements).filter(({ angle }) => angle !== sample.angle);
   return (
-    <svg
-      viewBox="0 0 600 230"
-      role="img"
-      aria-label="距离对时间平方图，虚线为当前角度模型，圆点为记录数据"
-      className="w-full rounded-xl bg-[#080c18]"
-    >
-      <path d="M55 20 V190 H565" stroke="#a8adbd" fill="none" />
-      <path d="M55 190 L545 35" stroke="#ffb45a" strokeDasharray="6 5" />
-      {measurements
-        .filter((m) => m.angle === sample.angle)
-        .map((m, i) => (
-          <circle key={i} cx={x(m.time)} cy={y(m.distance)} r="5" fill="#6ad0ff" />
-        ))}
-      <text x="300" y="220" textAnchor="middle" fontSize="14" fill="#b2c9dd">
-        时间平方 t² (s²) · 0 至 {timeSquared.toFixed(2)}
-      </text>
-      <text
-        x="12"
-        y="110"
-        transform="rotate(-90 12 110)"
-        textAnchor="middle"
-        fontSize="14"
-        fill="#b2c9dd"
+    <figure>
+      <svg
+        viewBox="0 0 445 225"
+        role="img"
+        aria-label={`距离对时间平方图，当前坡度 ${sample.angle} 度，横轴所有角度共用`}
+        className="w-full rounded-xl bg-[#080c18]"
       >
-        距离 s (m)
-      </text>
-      <text x="42" y="40" textAnchor="end" fontSize="13" fill="#b2c9dd">
-        4
-      </text>
-      <text x="42" y="194" textAnchor="end" fontSize="13" fill="#b2c9dd">
-        0
-      </text>
-    </svg>
+        <g fill="#b2c9dd" fontSize="13">
+          {Array.from({ length: MAX_TIME_SQUARED / 2 + 1 }, (_, index) => index * 2).map((tick) => (
+            <g key={tick}>
+              <path d={`M${x(tick)} 29 V174`} stroke="#263548" />
+              <text x={x(tick)} y="193" textAnchor="middle">
+                {tick}
+              </text>
+            </g>
+          ))}
+          {[0, 1, 2, 3, 4].map((tick) => (
+            <g key={tick}>
+              <path d={`M52 ${y(tick)} H427`} stroke="#263548" />
+              <text x="43" y={y(tick) + 4} textAnchor="end">
+                {tick}
+              </text>
+            </g>
+          ))}
+          <text x="240" y="215" textAnchor="middle">
+            时间平方 t² (s²)
+          </text>
+          <text x="15" y="100" transform="rotate(-90 15 100)" textAnchor="middle">
+            距离 s (m)
+          </text>
+        </g>
+        <path d="M52 21 V174 H431" stroke="#a8adbd" fill="none" />
+        {otherFits.map(({ angle, slope }) => {
+          if (slope === null) return null;
+          const end = Math.min(RAMP_LENGTH / slope, MAX_TIME_SQUARED);
+          return (
+            <path
+              key={angle}
+              d={`M52 174 L${x(end)} ${y(slope * end)}`}
+              stroke="#8ca4bd"
+              strokeWidth="1.5"
+            />
+          );
+        })}
+        <path
+          d={`M52 174 L${x(rampDuration(sample.angle) ** 2)} ${y(RAMP_LENGTH)}`}
+          stroke="#ffb45a"
+          strokeWidth="2"
+          strokeDasharray="6 5"
+        />
+        {measurements.map(({ angle, time, distance }) => (
+          <circle
+            key={`${angle}-${time}`}
+            cx={x(time ** 2)}
+            cy={y(distance)}
+            r="4"
+            fill={angle === sample.angle ? "#6ad0ff" : "#080c18"}
+            stroke={angle === sample.angle ? "#6ad0ff" : "#b2c9dd"}
+          />
+        ))}
+      </svg>
+      <figcaption className="text-fg-muted mt-1 text-xs leading-relaxed">
+        虚线是当前坡度的理论值，实心点是该坡度的记录。其他坡度用空心点和拟合实线表示。
+      </figcaption>
+    </figure>
   );
 }
 
@@ -91,7 +132,7 @@ export function GalileoDiagram(props: Props) {
   return (
     <div className="grid gap-3">
       <RampView sample={props.sample} />
-      {props.measurements.length > 0 && <RampChart {...props} />}
+      <RampChart {...props} />
     </div>
   );
 }

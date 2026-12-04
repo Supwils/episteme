@@ -17,6 +17,7 @@ const PLOT_H = SVG_H - PAD.top - PAD.bottom;
 
 const X_MAX = 720;
 const Y_MAX = 100;
+const REVIEW_STABILITY_FACTOR = 2.5;
 
 const TIME_LABELS = [
   { h: 0, label: "0" },
@@ -70,7 +71,7 @@ function generateCurvePath(stability: number, reviewPoints: ReviewPoint[]): stri
       if (rp.hour > cursor) {
         segments.push({ start: cursor, end: rp.hour, stab: currentStab });
       }
-      currentStab *= 2.5;
+      currentStab *= REVIEW_STABILITY_FACTOR;
       cursor = rp.hour;
     }
     if (cursor < X_MAX) {
@@ -87,6 +88,10 @@ function generateCurvePath(stability: number, reviewPoints: ReviewPoint[]): stri
     }
   }
 
+  // At the chart boundary there is no subsequent segment to draw the review's reset.
+  if (reviewPoints.some((review) => review.hour === X_MAX)) {
+    points.push({ x: scaleX(X_MAX), y: scaleY(100) });
+  }
   if (points.length === 0) return "";
 
   let d = `M ${points[0]!.x} ${points[0]!.y}`;
@@ -116,11 +121,14 @@ export default function MemoryCurve() {
   const [reviewCount, setReviewCount] = useState(0);
   const [stability] = useState(DEFAULT_STABILITY);
 
-  const reviewPoints = useMemo((): ReviewPoint[] => {
+  const reviewPoints = useMemo(() => {
     const intervals = OPTIMAL_INTERVALS.slice(0, reviewCount);
-    return intervals.map((iv) => ({
-      hour: iv.hour,
-      retention: ebbinghausRetention(iv.hour, stability),
+    return intervals.map((iv, index) => ({
+      ...iv,
+      retention: ebbinghausRetention(
+        iv.hour - (intervals[index - 1]?.hour ?? 0),
+        stability * REVIEW_STABILITY_FACTOR ** index
+      ),
     }));
   }, [reviewCount, stability]);
 
@@ -140,7 +148,7 @@ export default function MemoryCurve() {
     let lastReviewHour = 0;
     for (const rp of sorted) {
       if (rp.hour <= 720) {
-        currentStab *= 2.5;
+        currentStab *= REVIEW_STABILITY_FACTOR;
         lastReviewHour = rp.hour;
       }
     }
@@ -285,7 +293,7 @@ export default function MemoryCurve() {
             </>
           )}
 
-          {OPTIMAL_INTERVALS.slice(0, reviewCount).map((iv, i) => (
+          {reviewPoints.map((iv, i) => (
             <motion.g
               key={iv.label}
               initial={{ opacity: 0, y: 10 }}
@@ -301,12 +309,7 @@ export default function MemoryCurve() {
                 strokeWidth={1}
                 strokeDasharray="3 3"
               />
-              <circle
-                cx={scaleX(iv.hour)}
-                cy={scaleY(reviewPoints[i]?.retention ?? ebbinghausRetention(iv.hour, stability))}
-                r={4}
-                fill={iv.color}
-              />
+              <circle cx={scaleX(iv.hour)} cy={scaleY(iv.retention)} r={4} fill={iv.color} />
               <text
                 x={scaleX(iv.hour)}
                 y={PAD.top - 8}
@@ -402,8 +405,10 @@ export default function MemoryCurve() {
               记忆稳定度提升
             </p>
             <p className="font-display text-fg-primary mt-1 text-2xl font-semibold">
-              {reviewCount === 0 ? "1×" : `${Math.pow(2.5, reviewCount).toFixed(1)}×`}
-              <span className="text-fg-muted ml-2 text-xs font-normal">每次复习 ×2.5</span>
+              {reviewCount === 0 ? "1×" : `${(REVIEW_STABILITY_FACTOR ** reviewCount).toFixed(1)}×`}
+              <span className="text-fg-muted ml-2 text-xs font-normal">
+                每次复习 ×{REVIEW_STABILITY_FACTOR}
+              </span>
             </p>
           </div>
         </div>

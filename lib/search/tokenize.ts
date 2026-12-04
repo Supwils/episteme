@@ -31,6 +31,15 @@ export function normalizeSearchText(text: string): string {
  * returns no results.
  */
 export function tokenize(text: string): string[] {
+  return tokenizeText(text, true);
+}
+
+/** Phrase lookup applies its own Unicode case rules to the original words. */
+export function tokenizeWithCase(text: string): string[] {
+  return tokenizeText(text, false);
+}
+
+function tokenizeText(text: string, lowercase: boolean): string[] {
   const terms: string[] = [];
   let han = "";
   let word = "";
@@ -44,7 +53,7 @@ export function tokenize(text: string): string[] {
   };
   const flushWord = () => {
     if (!word) return;
-    terms.push(word.toLowerCase());
+    terms.push(lowercase ? word.toLowerCase() : word);
     word = "";
   };
 

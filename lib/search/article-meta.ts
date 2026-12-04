@@ -25,6 +25,7 @@ export function articleType(article: Pick<Article, "url" | "domain">): string {
   if (article.url.includes("/frontier/")) return "frontier";
   const [, domain, section] = article.url.split("/");
   if (section === "practice") return "practice";
+  if (domain === "life-science" && section === "species") return "species";
   if (domain === "world-cuisine" && section === "guides") return "guide";
   if (ENGINE_SECTIONS.has(`${domain}/${section}`) || article.domain === "mathematics") {
     return "entry";
@@ -36,10 +37,9 @@ export function searchSectionForDomain(domain: string): string {
   return SECTION_BY_DOMAIN[domain] ?? domain;
 }
 
-/** Dev-time phrase-corpus metadata. Matches the generator's domain remap and
- *  article kind so overlay grouping and `/search?domain=` still work without
- *  `generated/`. Entity subtitle overlay stays generator-only. */
-export function toCorpusSearchDoc(article: Article): SearchDoc {
+/** Reuse the shipped metadata while keeping the current local article title. */
+export function toCorpusSearchDoc(article: Article, indexed?: SearchDoc): SearchDoc {
+  if (indexed) return { ...indexed, t: article.title };
   return {
     t: article.title,
     s: "",

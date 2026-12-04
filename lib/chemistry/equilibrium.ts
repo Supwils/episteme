@@ -41,3 +41,35 @@ export function directionLabel(way: EquilibriumDirection): string {
   if (way === "reactants") return "净变化朝反应物";
   return "已在平衡";
 }
+
+/** Closed two-state model. Time is measured in baseline relaxation units. */
+export function reversibleReaction(q: number, k: number, scale: number) {
+  const initial = boundedQuotient(q);
+  const balance = boundedQuotient(k);
+  const initialProduct = initial / (1 + initial);
+  const equilibriumProduct = balance / (1 + balance);
+  const forwardConstant = scale * equilibriumProduct;
+  const reverseConstant = scale * (1 - equilibriumProduct);
+
+  function at(time: number) {
+    const product =
+      initialProduct + (equilibriumProduct - initialProduct) * -Math.expm1(-scale * time);
+    const reactant = 1 - product;
+    return {
+      product,
+      reactant,
+      quotient: product / reactant,
+      forward: forwardConstant * reactant,
+      reverse: reverseConstant * product,
+    };
+  }
+
+  return {
+    at,
+    initialProduct,
+    equilibriumProduct,
+    forwardConstant,
+    reverseConstant,
+    timeToFivePercent: initialProduct === equilibriumProduct ? 0 : Math.log(20) / scale,
+  };
+}

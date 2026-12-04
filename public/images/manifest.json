@@ -26823,5 +26823,61 @@
       }
     ],
     "title": "AI 生成示意图"
+  },
+  "confuciusornis-wing-fluorescence": {
+    "id": "confuciusornis-wing-fluorescence",
+    "generationHash": "d3ce13a89b06aef6c970397d853b3dc3e204fb7f252eb7592876734e245f3d92",
+    "width": 2194,
+    "height": 1384,
+    "variants": [
+      {
+        "width": 640,
+        "file": "confuciusornis-wing-fluorescence-640.webp",
+        "bytes": 53930,
+        "sha256": "aac11f41539e1a4cbb0449d40340bcfdc20ac324e2ef2ce1530957b3d02c823f"
+      },
+      {
+        "width": 1280,
+        "file": "confuciusornis-wing-fluorescence-1280.webp",
+        "bytes": 183982,
+        "sha256": "fe05d3ebf25d95b6b1dcdd96ad2245c6dcb2a18c6d59344fc29869717ec2e696"
+      },
+      {
+        "width": 1920,
+        "file": "confuciusornis-wing-fluorescence-1920.webp",
+        "bytes": 349388,
+        "sha256": "292d4e4f52790222de6404f7e849f05afa098238bcadf2a3a34d205186b9704f"
+      }
+    ],
+    "title": "孔子鸟前肢的激光荧光与现代鸟翼软组织对照（Falk 等，图 3）",
+    "attribution": "Falk et al. (2016), PLOS ONE 11(12): e0167284, Figure 3, CC BY 4.0."
+  },
+  "microraptor-wind-tunnel-postures": {
+    "id": "microraptor-wind-tunnel-postures",
+    "generationHash": "57888c4c7ebdacf7a53c517d97d53caf23983594544d654f2d23df3284c50d16",
+    "width": 2063,
+    "height": 1349,
+    "variants": [
+      {
+        "width": 640,
+        "file": "microraptor-wind-tunnel-postures-640.webp",
+        "bytes": 26656,
+        "sha256": "697bee935e4926751b174884cbb95cbb21ad0c49dc022b1e810512a9d4dfb7cf"
+      },
+      {
+        "width": 1280,
+        "file": "microraptor-wind-tunnel-postures-1280.webp",
+        "bytes": 58906,
+        "sha256": "730a3a9d4cd84d23c3f44b506bb58b65f48cfa78456bde68d1b86919fe7cb79c"
+      },
+      {
+        "width": 1920,
+        "file": "microraptor-wind-tunnel-postures-1920.webp",
+        "bytes": 87768,
+        "sha256": "85f1a00d81d30637095917e00c6144dce2e402e7ec6aa7b03c9a08c05f4fb0f2"
+      }
+    ],
+    "title": "小盗龙模型不同后肢姿势的风洞测试（Evangelista 等，图 2）",
+    "attribution": "Evangelista et al. (2014), PLOS ONE 9(1): e85203, Figure 2, Creative Commons Attribution License."
   }
 }

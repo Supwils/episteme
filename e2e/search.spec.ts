@@ -20,7 +20,9 @@ type Page = import("@playwright/test").Page;
 // land on a page that is not listening yet; retry until the dialog opens.
 async function openDialog(page: Page, open: (page: Page) => Promise<void>) {
   await page.goto("/");
-  const input = page.locator('[placeholder*="搜索"]');
+  const input = page
+    .getByRole("dialog", { name: "全站搜索" })
+    .getByRole("textbox", { name: "搜索", exact: true });
   await expect(async () => {
     await open(page);
     await expect(input).toBeVisible({ timeout: 2_000 });
@@ -158,14 +160,19 @@ test("the graph action follows the selected search result's real node", async ({
   await page.setViewportSize({ width: 1280, height: 800 });
   const input = await openDialog(page, byTrigger);
   const preview = page.getByRole("complementary", { name: "结果预览" });
-  await input.fill("叠层石");
-  const missing = page.locator('a[role="option"][href="/life-science/species/stromatolite"]');
+  await input.fill("棘龙");
+  const missing = page.locator('a[role="option"][href="/life-science/species/spinosaurus"]');
   await missing.hover();
-  await expect(preview.getByRole("heading")).toHaveText("叠层石");
+  await expect(preview.getByRole("heading")).toHaveText("棘龙");
   await expect(preview.getByRole("link", { name: "在图谱中定位" })).toHaveCount(0);
-  await input.fill("博弈论");
-  await page.locator('a[role="option"][href="/mathematics/concepts/game-theory"]').first().hover();
-  await expect(preview.getByRole("link", { name: "在图谱中定位" })).toBeVisible();
+  await input.fill("叠层石");
+  await page.locator('a[role="option"][href="/life-science/species/stromatolite"]').hover();
+  const locate = preview.getByRole("link", { name: "在图谱中定位" });
+  await expect(locate).toBeVisible();
+  await expect(locate).toHaveAttribute(
+    "href",
+    `/knowledge-graph?at=${encodeURIComponent("/life-science/species/stromatolite")}&source=search`
+  );
 });
 
 test("an exact title leads the full page and the dialog's default keyboard selection", async ({
@@ -180,7 +187,7 @@ test("an exact title leads the full page and the dialog's default keyboard selec
   );
   const input = await openDialog(page, byTrigger);
   await input.fill(query);
-  const first = page.getByRole("option").first();
+  const first = page.getByRole("dialog", { name: "全站搜索" }).getByRole("option").first();
   await expect(first).toHaveAttribute("href", article);
   await expect(first).toHaveAttribute("aria-selected", "true");
   await input.press("Enter");

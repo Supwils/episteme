@@ -9,7 +9,7 @@ import { Backlinks } from "@/components/Backlinks";
 import { ReadingModeControls } from "@/components/ReadingModeControls";
 import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import { DomainHeroMotif } from "@/components/domain/DomainHeroMotif";
-import { deriveAskPrompts, deriveTakeaway } from "@/lib/article-discovery";
+import { deriveArticleDiscovery } from "@/lib/article-discovery";
 import { readingMinutes } from "@/lib/reading-time";
 import { OfflineArticle } from "@/components/article/OfflineArticle";
 import { ArticlePlateView } from "@/components/article-visuals/ArticlePlateView";
@@ -126,8 +126,7 @@ export function ArticleLayout({
   domain,
 }: ArticleLayoutProps) {
   const readMinutes = readingMinutes(content);
-  const takeaway = deriveTakeaway(content, takeawayProp);
-  const askPrompts = deriveAskPrompts(content);
+  const { takeaway, askPrompts } = deriveArticleDiscovery(content, takeawayProp);
   const plate = getArticlePlate(url);
 
   return (

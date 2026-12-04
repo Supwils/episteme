@@ -1,28 +1,6 @@
-import { splitMarkdownFences } from "@/lib/markdown-fences";
-import { FOOTNOTE_ID } from "./sections";
+import type { Footnotes } from "@/lib/markdown-footnotes";
 
-export type Footnotes = Map<string, string>;
-
-const FOOTNOTE_DEF = new RegExp(String.raw`\[\^(${FOOTNOTE_ID})\]:\s*`, "g");
-
-export function extractFootnotes(content: string): Footnotes {
-  const footnotes = new Map<string, string>();
-  const prose = splitMarkdownFences(content).filter((segment) => !segment.fenced);
-  for (const rawLine of prose.flatMap((segment) => segment.text.split("\n"))) {
-    const line = rawLine.trim();
-    const marks = [...line.matchAll(FOOTNOTE_DEF)];
-    const first = marks[0];
-    if (!first || first.index !== 0) continue;
-    for (let i = 0; i < marks.length; i++) {
-      const mark = marks[i]!;
-      const bodyStart = mark.index! + mark[0].length;
-      const bodyEnd = i + 1 < marks.length ? marks[i + 1]!.index! : line.length;
-      const body = line.slice(bodyStart, bodyEnd).trim();
-      if (body) footnotes.set(mark[1]!, body);
-    }
-  }
-  return footnotes;
-}
+export { extractFootnotes, type Footnotes } from "@/lib/markdown-footnotes";
 
 export type FootnoteReference = { anchor: string; target: string };
 type FootnoteAnchors = {

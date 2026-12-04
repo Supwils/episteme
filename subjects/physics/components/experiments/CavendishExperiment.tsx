@@ -3,10 +3,17 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useExperimentReducedMotion } from "./use-experiment-reduced-motion";
 import { cn } from "@/subjects/physics/lib/cn";
-import { TORSION, torsionResponse } from "./classic-experiment-models";
+import { TORSION, torsionResponse, type TorsionGeometry } from "./classic-experiment-models";
 import { useExperimentCanvas } from "./use-experiment-canvas";
 
 type Point = { x: number; y: number };
+
+function torsionPhase(seconds: number): string {
+  if (seconds < TORSION.approachSeconds) return "放置大球，扭杆固定";
+  if (seconds < TORSION.endSeconds) return "引力矩驱动扭转";
+  return "接近平衡";
+}
+
 function drawMass(ctx: CanvasRenderingContext2D, point: Point, radius: number, large: boolean) {
   const gradient = ctx.createRadialGradient(point.x, point.y, 0, point.x, point.y, radius);
   gradient.addColorStop(0, large ? "#ffb45a" : "#6ad0ff");
@@ -36,13 +43,19 @@ function drawForce(ctx: CanvasRenderingContext2D, from: Point, toward: Point) {
   ctx.lineTo(end.x - 5 * Math.cos(angle + 0.5), end.y - 5 * Math.sin(angle + 0.5));
   ctx.fill();
 }
-function drawBalance(ctx: CanvasRenderingContext2D, w: number, h: number, seconds: number) {
-  const { angle } = torsionResponse(seconds);
+function drawBalance(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  seconds: number,
+  geometry: TorsionGeometry
+) {
+  const { angle } = torsionResponse(seconds, geometry);
   const visualAngle = angle * TORSION.visualGain;
   const center = { x: w * 0.5, y: h * 0.48 };
   const arm = w * 0.22;
   const approach = Math.min(1, seconds / TORSION.approachSeconds);
-  const offset = h * 0.35 * (1 - approach) + arm * 0.5 * approach;
+  const offset = h * 0.35 * (1 - approach) + (arm * geometry.separationM * approach) / TORSION.armM;
   ctx.fillStyle = "#060814";
   ctx.fillRect(0, 0, w, h);
   ctx.strokeStyle = "rgba(168,173,189,.4)";
@@ -76,7 +89,7 @@ function drawBalance(ctx: CanvasRenderingContext2D, w: number, h: number, second
   ctx.font = "11px sans-serif";
   ctx.textAlign = "center";
   ctx.fillText("俯视 · 悬丝垂直于图面", center.x, h * 0.08);
-  ctx.fillText("引力矩与悬丝回复力矩平衡", center.x, h * 0.94);
+  ctx.fillText(torsionPhase(seconds), center.x, h * 0.94);
   ctx.fillStyle = "#ffb45a";
   ctx.fillText(`图示偏角 ${((visualAngle * 180) / Math.PI).toFixed(2)}°`, center.x, h * 0.8);
 }
@@ -84,13 +97,15 @@ function drawBalance(ctx: CanvasRenderingContext2D, w: number, h: number, second
 export function CavendishExperiment({ className }: { className?: string }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
+  const [geometry, setGeometry] = useState<TorsionGeometry>(TORSION);
   const clock = useRef(0);
   const uiClock = useRef(0);
   const reduceMotion = useExperimentReducedMotion();
   const pause = useCallback(() => setIsPlaying(false), []);
   const draw = useCallback(
-    (ctx: CanvasRenderingContext2D, w: number, h: number) => drawBalance(ctx, w, h, clock.current),
-    []
+    (ctx: CanvasRenderingContext2D, w: number, h: number) =>
+      drawBalance(ctx, w, h, clock.current, geometry),
+    [geometry]
   );
   const step = useCallback((seconds: number) => {
     clock.current = Math.min(TORSION.endSeconds, clock.current + seconds);
@@ -118,6 +133,10 @@ export function CavendishExperiment({ className }: { className?: string }) {
     setElapsed(0);
     render();
   };
+  const changeGeometry = (next: Partial<TorsionGeometry>) => {
+    reset();
+    setGeometry((current) => ({ ...current, ...next }));
+  };
   const start = () => {
     if (reduceMotion) {
       clock.current = TORSION.endSeconds;
@@ -131,18 +150,83 @@ export function CavendishExperiment({ className }: { className?: string }) {
     }
     setIsPlaying(true);
   };
-  const phase =
-    elapsed < TORSION.approachSeconds
-      ? "放置大球"
-      : elapsed < TORSION.endSeconds
-        ? "引力矩驱动扭转"
-        : "接近示意平衡";
-  const degrees = (torsionResponse(elapsed).angle * 180) / Math.PI;
+  const response = torsionResponse(elapsed, geometry);
+  const degrees = (response.angle * 180) / Math.PI;
+  const equilibriumDegrees = (response.equilibrium * 180) / Math.PI;
   return (
     <div className={cn("flex flex-col gap-4", className)}>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="text-fg-secondary grid gap-1 text-sm">
+          <span>
+            每个大球质量{" "}
+            <strong className="text-fg-primary font-mono">
+              {geometry.largeMassKg.toFixed(1)} kg
+            </strong>
+          </span>
+          <input
+            type="range"
+            aria-label="每个大球质量"
+            aria-valuetext={`${geometry.largeMassKg.toFixed(1)} 千克`}
+            min={0.5}
+            max={2.5}
+            step={0.1}
+            value={geometry.largeMassKg}
+            onChange={(event) => changeGeometry({ largeMassKg: event.currentTarget.valueAsNumber })}
+            className="accent-accent-cool min-h-8 w-full"
+          />
+        </label>
+        <label className="text-fg-secondary grid gap-1 text-sm">
+          <span>
+            近邻球心距{" "}
+            <strong className="text-fg-primary font-mono">
+              {(geometry.separationM * 100).toFixed(1)} cm
+            </strong>
+          </span>
+          <input
+            type="range"
+            aria-label="近邻球心距"
+            aria-valuetext={`${(geometry.separationM * 100).toFixed(1)} 厘米`}
+            min={5}
+            max={11}
+            step={0.5}
+            value={geometry.separationM * 100}
+            onChange={(event) =>
+              changeGeometry({ separationM: event.currentTarget.valueAsNumber / 100 })
+            }
+            className="accent-accent-cool min-h-8 w-full"
+          />
+        </label>
+      </div>
+      <p className="text-fg-secondary text-xs leading-relaxed">
+        保持质量不变，对比 5 cm 和 10 cm 的近邻引力，再看远端大球抵消了多少力矩。
+      </p>
+      <dl className="bg-bg-panel grid grid-cols-2 gap-3 rounded-lg p-3 text-xs sm:grid-cols-4">
+        <div>
+          <dt className="text-fg-secondary">单个近邻引力</dt>
+          <dd className="text-fg-primary mt-1 font-mono">
+            {(response.nearForce * 1e9).toFixed(3)} nN
+          </dd>
+        </div>
+        <div>
+          <dt className="text-fg-secondary">远端抵消比例</dt>
+          <dd className="text-fg-primary mt-1 font-mono">
+            {(response.opposingFraction * 100).toFixed(2)}%
+          </dd>
+        </div>
+        <div>
+          <dt className="text-fg-secondary">净引力矩</dt>
+          <dd className="text-fg-primary mt-1 font-mono">
+            {(response.torque * 1e9).toFixed(3)} nN·m
+          </dd>
+        </div>
+        <div>
+          <dt className="text-fg-secondary">预测平衡偏角</dt>
+          <dd className="text-fg-primary mt-1 font-mono">{equilibriumDegrees.toFixed(5)}°</dd>
+        </div>
+      </dl>
       <div className="grid grid-cols-2 gap-2 text-xs">
         <div className="bg-bg-panel rounded-lg p-2">
-          <p className="text-fg-secondary">{phase}</p>
+          <p className="text-fg-secondary">{torsionPhase(elapsed)}</p>
           <p className="text-fg-muted mt-1">演示时间 {elapsed.toFixed(1)}s</p>
         </div>
         <div className="bg-bg-panel rounded-lg p-2">
@@ -154,7 +238,7 @@ export function CavendishExperiment({ className }: { className?: string }) {
         <canvas
           ref={canvasRef}
           role="img"
-          aria-label="扭秤俯视示意，两侧大球产生同向引力矩；偏角放大1000倍"
+          aria-label="扭秤俯视示意，箭头表示近邻引力，偏角放大 1000 倍"
           className="h-full w-full"
         />
       </div>
@@ -186,22 +270,25 @@ export function CavendishExperiment({ className }: { className?: string }) {
           onClick={reset}
           className="bg-fg-disabled/20 text-fg-secondary hover:bg-fg-disabled/30 rounded-lg px-4 py-2 text-sm transition-colors"
         >
-          重置
+          重置扭杆
         </button>
       </div>
       <p className="text-fg-muted text-xs">
-        蓝球m、金球M；偏角在图中放大1000倍，动力过程按20倍速播放。球大小和放置过程为示意。
+        蓝球 m、金球 M。箭头表示近邻引力，球大小为示意。偏角放大 1000 倍，动力过程按 20 倍速播放。
       </p>
       <div className="border-accent-warm/20 bg-accent-warm/5 text-fg-secondary rounded-lg border p-3 text-xs">
         <p className="font-mono">Iθ¨ + cθ˙ + κθ = τ_g；平衡时 κθ = τ_g</p>
         <p className="mt-2">
-          示例取m=20g、M=1.5kg、半臂长L=0.10m、近邻球心距r=0.05m、κ=1.1×10⁻⁶N·m/rad。小角度下用近乎垂直的配对力给τ_g≈2LGMm/r²，忽略远端交叉吸引和杆的惯量；放置阶段固定扭杆，随后释放并近似取恒定引力矩；采用c=2√(Iκ)的临界阻尼响应。它用于说明测量原理，未复刻1798装置的完整修正。
+          小球 m = 20 g，半臂长 L = 0.10 m，κ = 1.1×10⁻⁶ N·m/rad。单个近邻引力为 GMm/r²。
+          在未转动的几何下，远端大球的切向力矩方向相反，抵消比例为 [r/√(4L² + r²)]³。
+          动画把净力矩当作常量并忽略杆的惯量，释放后采用临界阻尼响应。
         </p>
         <p className="mt-2">
-          G输入参考值为6.67430×10⁻¹¹N·m²/kg²（CODATA2022），并非从本动画的数据独立测得。真实实验还须校准扭转刚度、距离和质量，并控制空气流动、温度及其他系统误差。
+          模型以 CODATA 2022 的 G = 6.67430×10⁻¹¹ N·m²/kg²
+          计算偏角。真实实验反过来，先测偏角与校准装置，再估计 G。
         </p>
         <p className="mt-2">
-          Cavendish1798年报告的是地球平均密度。用现代记号，扭秤方法也能确定G；不应把今天的G参考数值写成他当年的直接报告。
+          卡文迪什在 1798 年报告了地球平均密度。这里用现代记号演示扭秤测量原理。
         </p>
         <div className="text-accent-cool mt-2 flex flex-wrap gap-3 underline">
           <a href="https://makingscience.royalsociety.org/items/l-and-p_11_68/paper-experiments-to-determine-the-density-of-the-earth-by-henry-cavendish">

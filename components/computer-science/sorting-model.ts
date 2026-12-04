@@ -1,5 +1,5 @@
-// A single rendered frame: the array state plus which indices are being
-// touched (compared/swapped) and which are confirmed in their final place.
+// A frame shows current values and touched indices; green marks final positions
+// except in insertion sort, where it marks a currently ordered prefix.
 export type Step = {
   arr: number[];
   active: [number, number] | null;
@@ -100,6 +100,7 @@ function insertion(input: number[]): Step[] {
       steps.push(snapshot(a, [j - 1, j], sorted, comps, swaps));
       if (a[j - 1]! <= a[j]!) break;
       [a[j - 1], a[j]] = [a[j]!, a[j - 1]!];
+      sorted[j - 1] = false;
       swaps++;
       steps.push(snapshot(a, [j - 1, j], sorted, comps, swaps));
       j--;
@@ -136,8 +137,10 @@ function quick(input: number[]): Step[] {
         i++;
       }
     }
-    [a[i], a[hi]] = [a[hi]!, a[i]!];
-    swaps++;
+    if (i !== hi) {
+      [a[i], a[hi]] = [a[hi]!, a[i]!];
+      swaps++;
+    }
     sorted[i] = true;
     steps.push(snapshot(a, [i, hi], sorted, comps, swaps));
     sort(lo, i - 1);
@@ -193,7 +196,7 @@ export const ALGOS: Algo[] = [
     avg: "O(n²)",
     worst: "O(n²)",
     space: "O(1)",
-    note: "相邻两两比较、逆序就交换，每一趟把最大的「冒」到末尾。直观但最慢。",
+    note: "相邻元素逆序就交换，每趟把剩下的最大值移到末尾。整趟没有交换时提前结束。",
     run: bubble,
   },
   {
@@ -203,7 +206,7 @@ export const ALGOS: Algo[] = [
     avg: "O(n²)",
     worst: "O(n²)",
     space: "O(1)",
-    note: "像理扑克：把每张新牌插入左边已排好的序列。对近乎有序的数据极快。",
+    note: "把下一个元素插入左边已经有序的前缀。序列接近有序时，只需少量相邻交换。",
     run: insertion,
   },
   {
@@ -213,7 +216,7 @@ export const ALGOS: Algo[] = [
     avg: "O(n²)",
     worst: "O(n²)",
     space: "O(1)",
-    note: "每趟从未排序区里选出最小值放到前面。交换次数少，但比较恒为 O(n²)。",
+    note: "每趟从未排序区选最小值并移到前端。每趟至多交换一次，比较次数取决于元素个数。",
     run: selection,
   },
   {
@@ -222,8 +225,8 @@ export const ALGOS: Algo[] = [
     best: "O(n log n)",
     avg: "O(n log n)",
     worst: "O(n²)",
-    space: "O(log n)",
-    note: "选一个基准把数组分成「小于」「大于」两半再递归。平均最快，最坏退化。",
+    space: "平均 O(log n)，最坏 O(n)",
+    note: "以当前区间的末元素为基准，小于基准的值放左侧，其余放右侧。顺序或大量重复的数据可能持续划出不均等的区间。",
     run: quick,
   },
   {
@@ -233,7 +236,7 @@ export const ALGOS: Algo[] = [
     avg: "O(n log n)",
     worst: "O(n log n)",
     space: "O(n)",
-    note: "不断对半拆分再有序合并。最坏也稳定 O(n log n)，代价是额外空间。",
+    note: "将区间对半拆开，再用缓冲区合并。图上只计写回原数组的次数。",
     run: merge,
   },
 ];
@@ -267,4 +270,25 @@ export const INITIAL_HEIGHTS: readonly number[] = shuffledHeights(seededRandom(2
 
 export function randomArray(): number[] {
   return shuffledHeights(Math.random);
+}
+
+export const INPUT_PATTERNS = [
+  { id: "random", label: "随机" },
+  { id: "ascending", label: "已排序" },
+  { id: "descending", label: "逆序" },
+  { id: "duplicates", label: "重复值" },
+] as const;
+export type InputPattern = (typeof INPUT_PATTERNS)[number]["id"];
+
+export function sortingInput(pattern: InputPattern, base: readonly number[]): number[] {
+  switch (pattern) {
+    case "random":
+      return [...base];
+    case "ascending":
+      return [...base].sort((a, b) => a - b);
+    case "descending":
+      return [...base].sort((a, b) => b - a);
+    case "duplicates":
+      return base.map((value) => 20 * Math.ceil(value / 20));
+  }
 }

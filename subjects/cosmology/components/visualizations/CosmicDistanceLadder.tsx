@@ -2,6 +2,8 @@
 
 import { useState, useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
+import { cosmologicalDistances, EXAMPLE_REDSHIFT, MEGAPARSEC_KM } from "./cosmological-distance";
 
 const PRODUCT_EASE: [number, number, number, number] = [0.22, 0.61, 0.36, 1];
 
@@ -100,8 +102,8 @@ const DISTANCE_RUNGS: DistanceRung[] = [
     name: "红移",
     nameEn: "Cosmological Redshift",
     method: "结合宇宙学模型，由 z 计算距离",
-    range: "宇宙学尺度（示例光度距离约 465 亿光年）",
-    rangeKm: 4.4e23,
+    range: `宇宙学尺度（示例 z = ${EXAMPLE_REDSHIFT} 的光度距离）`,
+    rangeKm: cosmologicalDistances(EXAMPLE_REDSHIFT).luminosityMpc * MEGAPARSEC_KM,
     color: "#fbbf24",
     icon: "🌈",
     description:
@@ -123,9 +125,10 @@ function formatDistance(km: number): string {
 
 interface CosmicDistanceLadderProps {
   className?: string;
+  calculatorLink?: string;
 }
 
-export function CosmicDistanceLadder({ className }: CosmicDistanceLadderProps) {
+export function CosmicDistanceLadder({ className, calculatorLink }: CosmicDistanceLadderProps) {
   const reduce = useReducedMotion();
   const [selectedRung, setSelectedRung] = useState<string | null>(null);
 
@@ -146,6 +149,14 @@ export function CosmicDistanceLadder({ className }: CosmicDistanceLadderProps) {
         各方法的有效范围随目标、仪器与精度要求变化，以下仅选示例尺度。造父变星与 TRGB
         可并行校准超新星；高红移处标注光度距离，不能把它当作光行时间乘光速。
       </p>
+      {calculatorLink && (
+        <Link
+          href={calculatorLink}
+          className="text-accent-blue mb-4 inline-block text-sm underline underline-offset-4"
+        >
+          用同一个红移比较三种距离 →
+        </Link>
+      )}
       <div className="border-border-faint bg-bg-near relative overflow-hidden border">
         <div className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
           <span className="text-fg-muted font-mono text-[10px] tracking-[0.28em] uppercase">

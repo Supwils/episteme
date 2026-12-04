@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import matter from "gray-matter";
-import { extractH2Headings } from "../lib/markdown-heading";
+import { sectionHeadings, splitSections } from "../lib/markdown-sections";
 import { contentArticleCount } from "./content-count";
 
 test("lists all psychology methods and renders an article", async ({ page }) => {
@@ -14,7 +14,7 @@ test("lists all psychology methods and renders an article", async ({ page }) => 
 
   const route = "/psychology/methods/measurement-invariance-fair-comparison";
   const article = matter(readFileSync(`content${route}.mdx`, "utf8"));
-  const sections = extractH2Headings(article.content);
+  const sections = sectionHeadings(splitSections(article.content));
   expect(sections.length).toBeGreaterThan(1);
   await page.locator(`a[href="${route}"]`).click();
   await expect(page.getByRole("heading", { level: 1, name: article.data.title })).toBeVisible();

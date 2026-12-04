@@ -18,6 +18,8 @@ export type VetoGate = {
   passes: boolean;
 };
 
+type Ballot = { seats: number; present: number; abstained: number; yes: number };
+
 function clampInt(value: number, min: number, max: number, fallback: number): number {
   if (!Number.isFinite(value)) return fallback;
   return Math.min(max, Math.max(min, Math.round(value)));
@@ -29,19 +31,49 @@ function clampSeats(value: number): number {
   return Math.min(SEAT_RANGE.max, Math.max(SEAT_RANGE.min, stepped));
 }
 
-/** Simple line is floor(N/2)+1. Two-thirds line is ceil(2N/3), an integer form of the article's bar. */
+function thresholds(denominator: number, yes: number) {
+  const simpleLine = Math.floor(denominator / 2) + 1;
+  const twoThirdsLine = Math.ceil((2 * denominator) / 3);
+  return {
+    simpleLine,
+    twoThirdsLine,
+    simplePasses: yes >= simpleLine,
+    twoThirdsPasses: yes >= twoThirdsLine,
+  };
+}
+
 export function seatThreshold(seats: number, yes: number): SeatThreshold {
   const n = clampSeats(seats);
   const y = clampInt(yes, 0, n, 0);
-  const simpleLine = Math.floor(n / 2) + 1;
-  const twoThirdsLine = Math.ceil((2 * n) / 3);
+  return { seats: n, yes: y, ...thresholds(n, y) };
+}
+
+export function compareBallot(ballot: Ballot) {
+  const seats = clampSeats(ballot.seats);
+  const present = clampInt(ballot.present, 0, seats, 0);
+  const abstained = clampInt(ballot.abstained, 0, present, 0);
+  const voted = present - abstained;
+  const yes = clampInt(ballot.yes, 0, voted, 0);
+  const quorum = thresholds(seats, present).simpleLine;
+  const bases = [
+    { id: "seats", label: "全体席位", count: seats },
+    { id: "present", label: "出席人数", count: present },
+    { id: "voted", label: "实投票数", count: voted },
+  ] as const;
+
   return {
-    seats: n,
-    yes: y,
-    simpleLine,
-    twoThirdsLine,
-    simplePasses: y >= simpleLine,
-    twoThirdsPasses: y >= twoThirdsLine,
+    seats,
+    present,
+    abstained,
+    yes,
+    quorum,
+    no: voted - yes,
+    absent: seats - present,
+    hasQuorum: present >= quorum,
+    bases: bases.map((base) => ({
+      ...base,
+      lines: base.count === 0 ? null : thresholds(base.count, yes),
+    })),
   };
 }
 

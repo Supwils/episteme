@@ -128,10 +128,7 @@ function TrialDisplay({
       const elapsed = Date.now() - startTimeRef.current;
       const isCorrect = label === trial.correctLabel;
       setFlash(isCorrect ? "correct" : "wrong");
-      setTimeout(() => {
-        setFlash(null);
-        onAnswer(label, elapsed);
-      }, 300);
+      setTimeout(() => onAnswer(label, elapsed), 300);
     },
     [flash, onAnswer, trial.correctLabel]
   );
@@ -201,11 +198,11 @@ function ResultsPanel({ results, onRestart }: { results: TrialResult[]; onRestar
 
     const avgCongruent =
       congruent.length > 0
-        ? congruent.reduce((s, r) => s + r.reactionTime, 0) / congruent.length
+        ? Math.round(congruent.reduce((s, r) => s + r.reactionTime, 0) / congruent.length)
         : 0;
     const avgIncongruent =
       incongruent.length > 0
-        ? incongruent.reduce((s, r) => s + r.reactionTime, 0) / incongruent.length
+        ? Math.round(incongruent.reduce((s, r) => s + r.reactionTime, 0) / incongruent.length)
         : 0;
     const accuracyCongruent =
       congruent.length > 0 ? congruent.filter((r) => r.correct).length / congruent.length : 0;
@@ -213,15 +210,19 @@ function ResultsPanel({ results, onRestart }: { results: TrialResult[]; onRestar
       incongruent.length > 0 ? incongruent.filter((r) => r.correct).length / incongruent.length : 0;
 
     return {
-      avgCongruent: Math.round(avgCongruent),
-      avgIncongruent: Math.round(avgIncongruent),
+      avgCongruent,
+      avgIncongruent,
       accuracyCongruent: Math.round(accuracyCongruent * 100),
       accuracyIncongruent: Math.round(accuracyIncongruent * 100),
-      difference: Math.round(avgIncongruent - avgCongruent),
+      difference: avgIncongruent - avgCongruent,
     };
   }, [results]);
 
   const maxRT = Math.max(stats.avgCongruent, stats.avgIncongruent, 1);
+  const differenceLabel =
+    stats.difference === 0
+      ? "与一致条件相同"
+      : `比一致条件${stats.difference > 0 ? "慢" : "快"}了 ${Math.abs(stats.difference)}ms`;
 
   return (
     <motion.div
@@ -282,12 +283,12 @@ function ResultsPanel({ results, onRestart }: { results: TrialResult[]; onRestar
 
       <div className="border-accent-purple/20 bg-accent-purple/5 border p-4 text-center">
         <p className="text-fg-secondary text-sm">
-          不一致条件下反应时间慢了{" "}
-          <span className="text-accent-purple font-mono font-semibold">+{stats.difference}ms</span>
+          不一致条件下反应时间
+          <span className="text-accent-purple font-mono font-semibold">{differenceLabel}</span>
         </p>
         <p className="text-fg-muted mt-2 text-xs leading-relaxed">
-          这就是 <strong className="text-fg-primary">Stroop 效应</strong>
-          ：当文字含义与墨水颜色冲突时，大脑需要额外时间来抑制自动阅读反应。
+          在典型的 <strong className="text-fg-primary">Stroop 效应</strong>
+          中，当文字含义与墨水颜色冲突时，大脑需要额外时间来抑制自动阅读反应。
           前扣带皮层（ACC）和背外侧前额叶皮层（DLPFC）参与了这一冲突解决过程。
         </p>
       </div>

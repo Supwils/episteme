@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
 import React from "react";
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import * as imageRights from "@/lib/image-rights";
 import { extractFootnotes, finalizeFootnoteAnchors, footnoteReturnAnchors } from "../footnotes";
-import { splitSections } from "../sections";
+import { splitSections } from "@/lib/markdown-sections";
 import { renderSection } from "../SectionViews";
 
 afterEach(cleanup);
@@ -57,9 +57,9 @@ describe("Markdown source boundaries", () => {
         <MarkdownRenderer content={`## ${heading}\n\n这一段仍然可读。`} />
       );
       expect(container.querySelector('[data-section="narrative"]')).not.toBeNull();
-      expect(container.querySelector("h2 [data-heading-anchor]")?.getAttribute("aria-label")).toBe(
-        `链接到本节：${heading}`
-      );
+      expect(
+        container.querySelector("h2 + [data-heading-anchor]")?.getAttribute("aria-label")
+      ).toBe(`链接到本节：${heading}`);
       expect(container.textContent).toContain("这一段仍然可读。");
     }
   );
@@ -136,11 +136,12 @@ describe("Markdown source boundaries", () => {
 
   it("leaves bare and invalid URLs in an attribution as text", () => {
     const id = "arts-houmuwu-ding";
-    const manifest = imageRights.loadImageManifest();
+    const entry = imageRights.loadRegisteredImage(id)!;
     const attribution =
       "署名，https://example.org/bare，<https://[invalid]>，<ftp://example.org/file>";
-    const mocked = vi.spyOn(imageRights, "loadImageManifest").mockReturnValue({
-      [id]: { ...manifest[id]!, attribution },
+    const mocked = vi.spyOn(imageRights, "loadRegisteredImage").mockReturnValue({
+      ...entry,
+      attribution,
     });
     try {
       const { container, queryByRole } = render(
@@ -178,6 +179,121 @@ describe("Markdown source boundaries", () => {
     expect(container.querySelectorAll("pre")).toHaveLength(1);
     expect(container.querySelector("code")?.textContent).toBe(code);
     expect(container.querySelector("h2, .md-footnotes, .md-sidenote")).toBeNull();
+  });
+
+  it("keeps the published TCP diagram and its explanation inside the first of four list items", async () => {
+    const { default: Article } = await import("@/app/computer-science/concepts/[slug]/page");
+    const { container } = render(
+      await Article({ params: Promise.resolve({ slug: "networking-protocols" }) })
+    );
+    const heading = Array.from(container.querySelectorAll("h2")).find((node) =>
+      node.textContent?.startsWith("TCP：可靠传输的代价")
+    );
+    const section = heading?.closest("section");
+    const lists = Array.from(section?.children ?? []).filter((node) => node.matches("ol"));
+    expect(lists).toHaveLength(1);
+    const items = lists?.[0]?.children;
+    expect(items).toHaveLength(4);
+    expect(items?.[0]?.querySelector("code")?.textContent).toContain("Server --> Client: SYN-ACK");
+    expect(items?.[0]?.querySelector("p")?.textContent).toContain("为什么必须是三次而不是两次");
+    expect(items?.[3]?.textContent).toContain("拥塞控制");
+  });
+
+  it("preserves nested list numbering, code whitespace, and footnote boundaries", async () => {
+    const source = [
+      "9. 外层起点",
+      "",
+      "   续段首句。",
+      "   软换行。",
+      "",
+      "   7. 子列表起点",
+      "      ```text",
+      "      始行",
+      "        内缩  ",
+      "        ",
+      "      ## 示例标题",
+      "      [^sample]: 字面定义。",
+      "      ```",
+      "   8. 子列表第二项",
+      "10. 外层第二项[^actual]。",
+      "    续行文本。",
+      "",
+      "这是外部正文。",
+      "",
+      "[^actual]: 真实来源。",
+    ].join("\n");
+    const sample = "始行\n  内缩  \n  \n## 示例标题\n[^sample]: 字面定义。";
+    const writeText = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
+    try {
+      const { container } = render(<MarkdownRenderer content={source} />);
+      const outer = container.querySelector('ol[start="9"]');
+      const firstItem = outer?.firstElementChild;
+      const inner = firstItem?.querySelector<HTMLOListElement>('ol[start="7"]');
+      expect(outer?.children).toHaveLength(2);
+      expect(inner?.children).toHaveLength(2);
+      expect(inner?.parentElement).toBe(firstItem);
+      expect(inner?.querySelector("li:first-child code")?.textContent).toBe(sample);
+      expect(firstItem?.querySelector("p")?.textContent).toContain("软换行。");
+      expect(outer?.nextElementSibling?.textContent).toBe("这是外部正文。");
+      expect(container.querySelectorAll(".md-footnotes li")).toHaveLength(1);
+      expect(container.querySelector(".md-footnotes li")?.textContent).toContain("真实来源。");
+      fireEvent.click(within(inner!).getByRole("button", { name: "复制代码" }));
+      await within(inner!).findByRole("button", { name: "已复制" });
+      expect(writeText).toHaveBeenCalledWith(sample);
+    } finally {
+      writeText.mockRestore();
+    }
+  });
+
+  it("preserves fact-card labels and a marker-shaped name inside a bibliography item", () => {
+    const source = [
+      "## 事实卡",
+      "",
+      "- **卡1**：正文甲。",
+      "",
+      "",
+      "- **卡2**：正文乙。",
+      "",
+      "## 参考文献",
+      "",
+      "- 84000. [典籍研究](https://example.org/book)",
+    ].join("\n");
+    const { container } = render(<MarkdownRenderer content={source} />);
+    expect(
+      Array.from(container.querySelectorAll(".fact-card__label"), (node) => node.textContent)
+    ).toEqual(["卡1", "卡2"]);
+    expect(container.querySelector('[data-section="references"] li')?.textContent).toBe(
+      "84000. 典籍研究"
+    );
+    expect(container.querySelector('ol[start="84000"]')).toBeNull();
+  });
+
+  it.each([
+    ["   ```text", "\t文字"],
+    ["    ```text", "文字"],
+  ])("removes fence indentation and keeps a literal code tab for %j", (open, code) => {
+    const source = ["1. 条目", open, "   \t文字", "   \t```", "", "   说明。"].join("\n");
+    const { container } = render(<MarkdownRenderer content={source} />);
+    expect(container.querySelector("li code")?.textContent).toBe(code);
+    expect(container.querySelector("li p")?.textContent).toBe("说明。");
+  });
+
+  it("keeps a tab-indented delimiter literal after removing two list containers", () => {
+    const source = [
+      "- 条目",
+      "  - 子项",
+      "    ```text",
+      "    字面",
+      "    \t```",
+      "    另行代码",
+      "    ```",
+      "独立正文。",
+    ].join("\n");
+    const { container } = render(<MarkdownRenderer content={source} />);
+    expect(Array.from(container.querySelectorAll("code"), (node) => node.textContent)).toEqual([
+      "字面\n\t```\n另行代码",
+    ]);
+    expect(container.querySelector("ol + p, ul + p")?.textContent).toBe("独立正文。");
   });
 
   it.each([

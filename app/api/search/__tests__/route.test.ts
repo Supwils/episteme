@@ -12,6 +12,7 @@ interface Body {
     snippet: string;
     matchStart: number;
     exact: boolean;
+    passageHash?: string;
   }[];
 }
 
@@ -37,6 +38,39 @@ describe("GET /api/search", () => {
     expect(hit.snippet).toContain("自然选择");
     expect(hit.snippet.slice(hit.matchStart, hit.matchStart + 4)).toBe("自然选择");
   });
+
+  it.each([
+    {
+      q: "POINCARÉ",
+      url: "/mathematics/concepts/topology",
+      hash: "#:~:text=",
+      ending: "&text=Poincaré",
+    },
+    {
+      q: "央行政策利率 → 银行间拆借利率",
+      url: "/economics/knowledge-base/central-banking-monetary-transmission",
+      hash: "#货币政策的传统工具箱",
+      ending: "#货币政策的传统工具箱",
+    },
+    {
+      q: "器身布满饕餮纹与盘龙纹",
+      url: "/arts/media/sculpture-materials",
+      hash: "#石块的来处与铜器的形状:~:text=",
+      ending: "中国国家博物馆藏",
+    },
+  ])(
+    "returns the passage destination for $q with the original article URL",
+    async ({ q, url, hash, ending }) => {
+      const { body } = await call(q, "&limit=50");
+      const hit = body.hits.find((entry) => entry.url === url);
+      expect(hit?.exact).toBe(true);
+      const hrefFragment = decodeURIComponent(hit?.passageHash ?? "");
+      expect(hrefFragment.startsWith(hash)).toBe(true);
+      expect(hrefFragment.endsWith(ending)).toBe(true);
+      expect(hit).not.toHaveProperty("fragment");
+      expect(hit).not.toHaveProperty("imageLocation");
+    }
+  );
 
   it("is cacheable — the corpus only changes when a deployment does", async () => {
     const { response } = await call("热力学");

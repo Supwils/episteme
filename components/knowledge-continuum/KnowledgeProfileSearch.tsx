@@ -73,7 +73,7 @@ export function KnowledgeProfileSearch({
         role="combobox"
         aria-label="搜索已掌握知识节点"
         aria-expanded={open}
-        aria-controls={`${id}-results`}
+        aria-controls={open ? `${id}-results` : undefined}
         aria-autocomplete="list"
         aria-activedescendant={
           open && !loading && activeIndex >= 0 ? `${id}-option-${activeIndex}` : undefined
@@ -81,13 +81,21 @@ export function KnowledgeProfileSearch({
         value={query}
         placeholder="例如：水循环、概率、因果关系、社会结构"
         onFocus={() => setOpen(true)}
+        onClick={() => setOpen(true)}
         onChange={(event) => {
           setQuery(event.target.value);
           setOpen(true);
           setActiveIndex(-1);
         }}
         onKeyDown={(event) => {
-          if (!open) return;
+          if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+          if (!open) {
+            if (event.key === "ArrowDown") {
+              event.preventDefault();
+              setOpen(true);
+            }
+            return;
+          }
           if (event.key === "Escape") {
             setOpen(false);
             setActiveIndex(-1);

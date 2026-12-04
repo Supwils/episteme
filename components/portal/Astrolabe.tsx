@@ -253,10 +253,11 @@ export function Astrolabe({ selected }: { selected: string }) {
               ))}
             </nav>
           </header>
-          <nav className="astrolabe__actions" aria-label="开始阅读">
+          <nav className="astrolabe__actions" aria-label="开始探索">
             {[
               { href: "/random", label: "随机一篇" },
               { href: "/read", label: "阅读路线" },
+              { href: "/labs", label: "互动实验" },
               { href: VISUAL_READING_PATH, label: "看图与动手" },
               { href: "/curiosities", label: "奇趣知识" },
               { href: CUISINE_ROOT, label: CUISINE_TITLE },

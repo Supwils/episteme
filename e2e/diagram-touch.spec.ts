@@ -10,7 +10,7 @@ const diagrams = [
   {
     name: "phylogenetic tree",
     route: "/life-science/tree",
-    selector: 'svg[role="tree"]',
+    selector: '[aria-label="系统发育图"]',
     tree: true,
   },
 ];
@@ -34,10 +34,21 @@ async function shapeOf(graph: Locator, tree: boolean) {
   return graph.evaluate(
     (element, tree) =>
       tree
-        ? (element as SVGElement).style.transform
+        ? `${Math.round(element.scrollLeft)}:${Math.round(element.scrollTop)}`
         : element.querySelector("g[clip-path] > path")?.getAttribute("d"),
     tree
   );
+}
+
+function resetButton(page: Page, tree: boolean) {
+  return page.getByRole("button", tree ? { name: /^重置视图/ } : { name: "重置", exact: true });
+}
+
+async function expandTreeForPan(page: Page, surface: Locator) {
+  await page.getByRole("button", { name: "展开全部", exact: true }).click();
+  await expect
+    .poll(() => surface.evaluate((element) => element.scrollHeight - element.clientHeight))
+    .toBeGreaterThan(100);
 }
 async function waitForSettledLayout(target: Locator) {
   await expect
@@ -111,6 +122,7 @@ for (const diagram of diagrams) {
     await page.goto(diagram.route);
     const graph = page.locator(diagram.selector),
       surface = await surfaceOf(page);
+    if (diagram.tree) await expandTreeForPan(page, surface);
     await placeSurface(surface);
     const initial = await shapeOf(graph, diagram.tree),
       before = await page.evaluate(() => scrollY);
@@ -152,6 +164,7 @@ for (const diagram of diagrams) {
     await page.goto(diagram.route);
     const graph = page.locator(diagram.selector),
       surface = await surfaceOf(page);
+    if (diagram.tree) await expandTreeForPan(page, surface);
     const box = await placeSurface(surface),
       before = await shapeOf(graph, diagram.tree);
     await page.mouse.move(box.x + box.width * 0.65, box.y + 100);
@@ -170,7 +183,7 @@ for (const diagram of diagrams) {
     await page.keyboard.press("Escape");
     await expectDefault(surface, page);
     await panButton(page).click();
-    await page.getByRole("button", { name: "重置", exact: true }).click();
+    await resetButton(page, diagram.tree).click();
     await expectDefault(surface, page);
     await expect.poll(() => shapeOf(graph, diagram.tree)).toBe(before);
   });
@@ -191,7 +204,7 @@ for (const diagram of diagrams) {
         await expect(button).toBeVisible();
         const box = await button.boundingBox();
         expect(box!.height).toBeGreaterThanOrEqual(44);
-        for (const control of [button, page.getByRole("button", { name: "重置", exact: true })]) {
+        for (const control of [button, resetButton(page, diagram.tree)]) {
           expect(
             await control.evaluate((element) => {
               const range = document.createRange();
@@ -226,16 +239,16 @@ for (const diagram of diagrams) {
 test("tree node taps and keyboard expansion survive a drag", async ({ page, isMobile }) => {
   await page.goto("/life-science/tree");
   const surface = await surfaceOf(page),
-    root = page.getByRole("treeitem", { name: /LUCA/ });
+    root = surface.getByRole("button", { name: /LUCA/ });
   await expect(root).toHaveAttribute("aria-expanded", "true");
-  if (isMobile) await root.locator("circle").last().tap();
-  else await root.locator("circle").last().click();
+  if (isMobile) await root.tap();
+  else await root.click();
   await expect(root).toHaveAttribute("aria-expanded", "false");
   await root.focus();
   await page.keyboard.press("Enter");
   await expect(root).toHaveAttribute("aria-expanded", "true");
   await root.scrollIntoViewIfNeeded();
-  const node = await root.locator("circle").last().boundingBox();
+  const node = await root.boundingBox();
   await page.mouse.move(node!.x + node!.width / 2, node!.y + node!.height / 2);
   await page.mouse.down();
   await page.mouse.move(node!.x + 50, node!.y + 30, { steps: 10 });

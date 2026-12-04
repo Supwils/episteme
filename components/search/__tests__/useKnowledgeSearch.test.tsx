@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
+import { useLayoutEffect } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BODY_SEARCH_TIMEOUT_MS, useKnowledgeSearch } from "../useKnowledgeSearch";
 import type { SearchHit, SearchOptions } from "@/lib/search/client";
@@ -68,7 +69,20 @@ describe("useKnowledgeSearch", () => {
     const fetchMock = mockPhraseApi([
       { title: "旧正文", url: "/old-body", section: "physics", kind: "article" },
     ]);
-    const { result } = renderHook(() => useKnowledgeSearch());
+    const replacementCommits: { searching: boolean; titles: number; bodies: number }[] = [];
+    const { result } = renderHook(() => {
+      const search = useKnowledgeSearch();
+      useLayoutEffect(() => {
+        if (search.query === "新查询") {
+          replacementCommits.push({
+            searching: search.searching,
+            titles: search.titleResults.length,
+            bodies: search.bodyResults.length,
+          });
+        }
+      }, [search]);
+      return search;
+    });
     act(() => result.current.setQuery("旧查询"));
     await waitFor(() => expect(result.current.searching).toBe(false));
     expect(result.current.titleResults).toHaveLength(1);
@@ -76,6 +90,7 @@ describe("useKnowledgeSearch", () => {
     searchMock.mockReturnValue(new Promise(() => {}));
     fetchMock.mockReturnValue(new Promise(() => {}));
     act(() => result.current.setQuery("新查询"));
+    expect(replacementCommits[0]).toEqual({ searching: true, titles: 0, bodies: 0 });
     expect(result.current.searching).toBe(true);
     expect(result.current.titleResults).toEqual([]);
     expect(result.current.bodyResults).toEqual([]);
@@ -231,6 +246,33 @@ describe("useKnowledgeSearch", () => {
     await waitFor(() => expect(result.current.searching).toBe(false));
     expect(result.current.titleResults.map((h) => h.url)).toEqual(["/a/1"]);
     expect(result.current.bodyResults).toEqual([]);
+  });
+
+  it("keeps a passage when a later curiosity hit points to the same article", async () => {
+    const query = "五个最重要的数学常数";
+    const url = "/mathematics/theorems/euler-identity";
+    const passage = {
+      ...titleHit(url, "欧拉恒等式"),
+      section: "mathematics",
+      snippet: `这个等式将${query}联系在一起：`,
+      passageHash: `#:~:text=${query}`,
+    };
+    const curiosity = {
+      ...titleHit(url, `等式里藏着${query}`),
+      section: "mathematics",
+      kind: "curiosity",
+    };
+    let deliverTitles!: (results: SearchHit[]) => void;
+    searchMock.mockReturnValue(new Promise((resolve) => (deliverTitles = resolve)));
+    mockPhraseApi([passage]);
+
+    const { result } = renderHook(() => useKnowledgeSearch());
+    act(() => result.current.setQuery(query));
+    await waitFor(() => expect(result.current.bodyResults).toEqual([passage]));
+    await act(async () => deliverTitles([curiosity]));
+
+    expect(result.current.titleResults).toEqual([curiosity]);
+    expect(result.current.bodyResults).toEqual([passage]);
   });
 
   it("fills the body result quota even when the first 20 passages repeat title hits", async () => {

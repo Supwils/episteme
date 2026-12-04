@@ -3,7 +3,7 @@ import type { LabInviteData } from "@/lib/lab-invite";
 const SPACING: LabInviteData = {
   href: "/education/spacing-lab",
   label: "遗忘与间隔练习示意",
-  tease: "对照集中与间隔。即时更熟不是延迟还在。",
+  tease: "分别改变复习间隔和测验延迟，比较原论文的实测组与拟合曲线。",
 };
 
 const TALK: LabInviteData = {

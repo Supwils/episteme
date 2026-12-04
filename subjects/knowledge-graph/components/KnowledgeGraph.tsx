@@ -14,6 +14,7 @@ import { useGraphSelection } from "../hooks/useGraphSelection";
 import { useGraphRouteNormalization, useGraphRouteFocus } from "../hooks/useGraphRouteSync";
 import { useGraphScene } from "../hooks/useGraphScene";
 import { buildSpatialMinimap } from "../lib/graph-scene-model";
+import { buildSpatialDomainSummary } from "../lib/spatial-aggregation";
 import { GraphCanvasViewport } from "./GraphCanvasViewport";
 import { useGraphRenderer } from "../hooks/useGraphRenderer";
 import { useGraphAnimations } from "../hooks/useGraphAnimations";
@@ -90,7 +91,6 @@ export function KnowledgeGraph({
     visibleNodeIds,
     visibleEdges,
     spatialProjection,
-    spatialSummary,
     deterministicPositions,
     forceLayoutConfig,
     emphasizedNodeIds,
@@ -113,7 +113,8 @@ export function KnowledgeGraph({
     isMobile,
     emphasizedNodeIds,
     activeConfluenceEdgeKeys,
-    layoutMode === "cognitive" && !activeConfluence
+    layoutMode === "cognitive" && !activeConfluence,
+    crossDomainOnly
   );
   const selectedNodeId = state.selectedNodeId;
   const setSelectedNodeId = state.setSelectedNodeId;
@@ -135,12 +136,6 @@ export function KnowledgeGraph({
     activeDomains: state.activeDomains,
     setActiveDomains,
   });
-
-  useEffect(() => {
-    if (selectedNodeId && !visibleNodeIds.has(selectedNodeId)) {
-      setSelectedNodeId(null);
-    }
-  }, [selectedNodeId, setSelectedNodeId, visibleNodeIds]);
 
   const { pushRenderData } = useGraphRenderer(
     visibleNodes,
@@ -238,7 +233,19 @@ export function KnowledgeGraph({
       fitScaleMultiplier: layoutMode === "spatial" && isMobile ? 1.7 : 1,
     }
   );
-  const focusCuratedPathTarget = interactions.handleSearchSelect;
+  const selectNode = interactions.handleSearchSelect;
+  const focusCuratedPathTarget = useCallback(
+    (nodeId: string) => {
+      const node = allNodeMap.get(nodeId);
+      if (!node || !visibleNodeIds.has(nodeId)) return;
+      // An explicit link or tour step may bring a hidden domain back into view.
+      setActiveDomains((current) =>
+        current.has(node.domain) ? current : new Set([...current, node.domain])
+      );
+      selectNode(nodeId);
+    },
+    [allNodeMap, selectNode, setActiveDomains, visibleNodeIds]
+  );
   const focusTourStep = useCallback(
     (nodeId: string) => {
       focusCuratedPathTarget(nodeId);
@@ -415,6 +422,21 @@ export function KnowledgeGraph({
     () => buildSpatialMinimap(state.filteredNodes, spatialProjection),
     [spatialProjection, state.filteredNodes]
   );
+  const spatialSummary = useMemo(() => {
+    if (!spatialProjection || !state.activeDomains.has(spatialProjection.frontDomainId))
+      return null;
+    return buildSpatialDomainSummary(
+      state.filteredNodes,
+      state.filteredEdges,
+      spatialProjection.frontDomainId,
+      spatialProjection.importanceByNode
+    );
+  }, [spatialProjection, state.activeDomains, state.filteredEdges, state.filteredNodes]);
+  const { targetNodeIds } = cognitiveSubgraph;
+  const visibleTargetCount = useMemo(() => {
+    if (!knowledgeLevel) return 0;
+    return state.filteredNodes.reduce((count, { id }) => count + Number(targetNodeIds.has(id)), 0);
+  }, [knowledgeLevel, state.filteredNodes, targetNodeIds]);
 
   const readyReportedRef = useRef(false);
   useEffect(() => {
@@ -461,9 +483,10 @@ export function KnowledgeGraph({
           activeCuratedPathId={activeCuratedPath?.id ?? null}
           onCuratedPathChange={handleCuratedPathChange}
           isMobile={isMobile}
-          nodes={visibleNodes}
+          nodes={state.filteredNodes}
           pathStartId={state.pathStartId}
           pathEndId={state.pathEndId}
+          pathEndpointsVisible={state.pathEndpointsVisible}
           pathResult={state.pathResult}
           onPathFind={state.handlePathFind}
           onPathClear={state.handlePathClear}
@@ -493,7 +516,6 @@ export function KnowledgeGraph({
           knowledgeLevel={knowledgeLevel}
           isMobile={isMobile}
           reducedMotion={reducedMotion}
-          crossDomainOnly={crossDomainOnly}
           spatialProjection={spatialProjection}
           spatialSummary={spatialSummary}
           spatialMinimap={spatialMinimap}
@@ -508,6 +530,7 @@ export function KnowledgeGraph({
           connectedNodes={state.connectedNodes}
           connectedEdges={state.connectedEdges}
           prerequisitePathNodes={activeCuratedTraceNodes ?? state.prerequisitePathNodes}
+          sceneNodeIds={visibleNodeIds}
           frontierState={selectedFrontierState}
           frontierGapNodes={selectedFrontierGapNodes}
           onSetMastered={(mastered) => {
@@ -516,6 +539,7 @@ export function KnowledgeGraph({
           curatedPath={activeCuratedPath}
           onClose={interactions.handleDetailPanelClose}
           onNodeClick={interactions.handleDetailNodeClick}
+          onTraceStepClick={focusCuratedPathTarget}
           isMobile={isMobile}
         />
       </div>
@@ -525,7 +549,7 @@ export function KnowledgeGraph({
           nodeCounts={state.nodeCounts}
           edgeCounts={state.edgeCounts}
           knowledgeLevel={knowledgeLevel}
-          targetNodeCount={cognitiveSubgraph.targetNodeIds.size}
+          targetNodeCount={visibleTargetCount}
         />
       </div>
     </div>

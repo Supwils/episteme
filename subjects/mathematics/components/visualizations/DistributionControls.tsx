@@ -1,50 +1,29 @@
-import type { DistributionType, DistributionParams } from "./distribution-model";
+import { roundTenth, type DistributionType, type DistributionParams } from "./distribution-model";
 
-function Slider({
-  label,
-  value,
-  min,
-  max,
-  step,
-  onChange,
-  color,
-  unit,
-}: {
+type Parameter = {
+  key: keyof DistributionParams;
   label: string;
-  value: number;
+  meaning: string;
   min: number;
   max: number;
   step: number;
-  onChange: (v: number) => void;
-  color: string;
-  unit?: string;
-}) {
-  return (
-    <div className="flex items-center gap-3">
-      <span className="text-fg-muted w-16 text-right font-mono text-[11px] tracking-wider">
-        {label}
-      </span>
-      <input
-        type="range"
-        aria-label={label}
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full"
-        style={{
-          background: `linear-gradient(to right, ${color} 0%, ${color} ${((value - min) / (max - min)) * 100}%, #1a1a30 ${((value - min) / (max - min)) * 100}%, #1a1a30 100%)`,
-          accentColor: color,
-        }}
-      />
-      <span className="text-fg-primary w-14 text-right font-mono text-[12px] tabular-nums">
-        {step < 1 ? value.toFixed(step < 0.1 ? 2 : 1) : value}
-        {unit}
-      </span>
-    </div>
-  );
-}
+};
+
+const CONTROLS = {
+  normal: [
+    { key: "mu", label: "μ", meaning: "均值", min: -5, max: 5, step: 0.1 },
+    { key: "sigma", label: "σ", meaning: "标准差", min: 0.1, max: 3, step: 0.1 },
+  ],
+  uniform: [
+    { key: "a", label: "a", meaning: "起点", min: -5, max: 4, step: 0.1 },
+    { key: "b", label: "b", meaning: "终点", min: -4.9, max: 5, step: 0.1 },
+  ],
+  exponential: [{ key: "lambda", label: "λ", meaning: "发生率", min: 0.1, max: 5, step: 0.1 }],
+  binomial: [
+    { key: "n", label: "n", meaning: "试验次数", min: 1, max: 50, step: 1 },
+    { key: "p", label: "p", meaning: "单次成功概率", min: 0, max: 1, step: 0.01 },
+  ],
+} as const satisfies Record<DistributionType, readonly Parameter[]>;
 
 export function DistributionControls({
   activeType,
@@ -58,89 +37,31 @@ export function DistributionControls({
   updateParam: <K extends keyof DistributionParams>(key: K, value: DistributionParams[K]) => void;
 }) {
   return (
-    <div>
-      <p className="text-fg-disabled mb-3 font-mono text-[9px] tracking-[0.22em] uppercase">
-        分布参数
-      </p>
-      <div className="space-y-3">
-        {activeType === "normal" && (
-          <>
-            <Slider
-              label="μ"
-              value={params.mu}
-              min={-5}
-              max={5}
-              step={0.1}
-              onChange={(v) => updateParam("mu", v)}
-              color={color}
-            />
-            <Slider
-              label="σ"
-              value={params.sigma}
-              min={0.1}
-              max={3}
-              step={0.1}
-              onChange={(v) => updateParam("sigma", v)}
-              color={color}
-            />
-          </>
-        )}
-        {activeType === "uniform" && (
-          <>
-            <Slider
-              label="a"
-              value={params.a}
-              min={-5}
-              max={4}
-              step={0.1}
-              onChange={(v) => updateParam("a", v)}
-              color={color}
-            />
-            <Slider
-              label="b"
-              value={params.b}
-              min={params.a + 0.1}
-              max={5}
-              step={0.1}
-              onChange={(v) => updateParam("b", v)}
-              color={color}
-            />
-          </>
-        )}
-        {activeType === "exponential" && (
-          <Slider
-            label="λ"
-            value={params.lambda}
-            min={0.1}
-            max={5}
-            step={0.1}
-            onChange={(v) => updateParam("lambda", v)}
-            color={color}
+    <fieldset className="border-border-faint space-y-2 rounded-xl border p-3">
+      <legend className="text-fg-primary px-1 text-sm font-medium">分布参数</legend>
+      {CONTROLS[activeType].map(({ key, label, meaning, min, max, step }) => (
+        <label key={key} className="text-fg-secondary grid gap-0.5 text-sm">
+          <span className="flex items-baseline justify-between gap-3">
+            <span>
+              {meaning} <span className="font-mono">{label}</span>
+            </span>
+            <span className="text-fg-primary font-mono tabular-nums">
+              {key === "p" ? params[key].toFixed(2) : params[key]}
+            </span>
+          </span>
+          <input
+            type="range"
+            aria-label={label}
+            min={key === "b" ? roundTenth(params.a + 0.1) : min}
+            max={max}
+            step={step}
+            value={params[key]}
+            onChange={(event) => updateParam(key, event.currentTarget.valueAsNumber)}
+            className="h-7 w-full"
+            style={{ accentColor: color }}
           />
-        )}
-        {activeType === "binomial" && (
-          <>
-            <Slider
-              label="n"
-              value={params.n}
-              min={1}
-              max={50}
-              step={1}
-              onChange={(v) => updateParam("n", v)}
-              color={color}
-            />
-            <Slider
-              label="p"
-              value={params.p}
-              min={0.01}
-              max={0.99}
-              step={0.01}
-              onChange={(v) => updateParam("p", v)}
-              color={color}
-            />
-          </>
-        )}
-      </div>
-    </div>
+        </label>
+      ))}
+    </fieldset>
   );
 }

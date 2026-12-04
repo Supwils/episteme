@@ -40,7 +40,7 @@ describe("life-science data access", () => {
       }
     });
 
-    it("aligns era with the year already written on four cards", () => {
+    it("uses the era of the named fossils and dated material", () => {
       const ammonite = getSpeciesById("ammonite");
       expect(ammonite?.period).toBe("6600万年前");
       expect(ammonite?.era).toBe("中生代");
@@ -54,8 +54,14 @@ describe("life-science data access", () => {
       expect(ardipithecus?.period).toBe("440万年前");
 
       const woollyRhinoceros = getSpeciesById("woolly-rhinoceros");
-      expect(woollyRhinoceros?.era).toBe("新生代");
-      expect(woollyRhinoceros?.period).toBe("350万年前");
+      expect(woollyRhinoceros?.era).toBe("第四纪");
+      expect(woollyRhinoceros?.period).toBe("更新世晚期");
+
+      expect(getSpeciesById("homo-sapiens")).toMatchObject({
+        extinct: false,
+        era: "第四纪",
+        period: "杰贝尔伊罗约 31.5 万年前",
+      });
     });
   });
 

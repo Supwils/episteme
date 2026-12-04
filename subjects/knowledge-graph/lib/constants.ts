@@ -1,4 +1,4 @@
-import type { GraphNode, GraphEdge } from "../data/types";
+import type { GraphNode, GraphEdge, GraphNodeType } from "../data/types";
 import type { LayoutNode, LayoutEdge } from "@/lib/graph-engine";
 import type { RenderNode, RenderEdge } from "@/lib/graph-engine";
 
@@ -90,14 +90,14 @@ export const ALL_DOMAINS = [
   "engineering",
 ] as const;
 
-export const NODE_TYPE_LABELS: Record<string, string> = {
+export const NODE_TYPE_LABELS: Record<GraphNodeType, string> = {
   "cosmos-tier": "宇宙层级",
   "physics-tier": "物理层级",
   event: "历史事件",
   figure: "历史人物",
   school: "哲学流派",
   thinker: "哲学家",
-  concept: "哲学概念",
+  concept: "概念",
   experiment: "实验",
   question: "哲学问题",
   ism: "主义",

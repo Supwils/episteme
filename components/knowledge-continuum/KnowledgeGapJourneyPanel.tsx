@@ -149,8 +149,9 @@ export function KnowledgeGapJourneyPanel({
                 </p>
               ) : null}
               <p className="text-fg-disabled mt-2 text-[9px]">
-                迁移会保留 {diff.preservedCheckpointCount}{" "}
-                个仍在路线中的节点证据；被移除节点的证据只保留在旧快照中。
+                迁移会保留 {diff.preservedCheckpointCount} 个仍在路线中的节点证据。
+                {diff.removedSteps.length > 0 &&
+                  "移除步骤的笔记和核验记录会从本机档案中删除。需要保留时，请先导出路线档案。"}
               </p>
               {diff.releasesChanged ? (
                 <p className="text-fg-disabled mt-1 font-mono text-[8px] leading-4">

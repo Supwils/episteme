@@ -1,101 +1,39 @@
+import {
+  standardNormalCDF,
+  standardNormalDensity,
+  standardNormalInterval,
+} from "@/lib/normal-distribution";
+
 export type DistributionType = "normal" | "uniform" | "exponential" | "binomial";
+export type DistributionMeasure = "density" | "cumulative";
+export type Range = { min: number; max: number };
+type Point = { x: number; y: number };
 
 export function normalPDF(x: number, mu: number, sigma: number): number {
-  const z = (x - mu) / sigma;
-  return (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * z * z);
+  return standardNormalDensity((x - mu) / sigma) / sigma;
 }
 
 export function uniformPDF(x: number, a: number, b: number): number {
-  if (x < a || x > b) return 0;
-  return 1 / (b - a);
+  return x < a || x > b ? 0 : 1 / (b - a);
 }
 
 export function exponentialPDF(x: number, lambda: number): number {
-  if (x < 0) return 0;
-  return lambda * Math.exp(-lambda * x);
+  return x < 0 ? 0 : lambda * Math.exp(-lambda * x);
 }
 
 export function binomialPMF(k: number, n: number, p: number): number {
-  if (k < 0 || k > n) return 0;
-  const logComb = logFactorial(n) - logFactorial(k) - logFactorial(n - k);
-  const result = Math.exp(logComb + k * Math.log(p) + (n - k) * Math.log(1 - p));
-  return isFinite(result) ? result : 0;
-}
+  if (!Number.isInteger(k) || k < 0 || k > n) return 0;
+  if (p === 0) return k === 0 ? 1 : 0;
+  if (p === 1) return k === n ? 1 : 0;
 
-export function logFactorial(n: number): number {
-  let result = 0;
-  for (let i = 2; i <= n; i++) result += Math.log(i);
-  return result;
+  const terms = Math.min(k, n - k);
+  let combinations = 1;
+  for (let i = 1; i <= terms; i++) combinations = (combinations * (n - i + 1)) / i;
+  return combinations * p ** k * (1 - p) ** (n - k);
 }
 
 export function normalCDF(x: number, mu: number, sigma: number): number {
-  const z = (x - mu) / sigma;
-  return 0.5 * (1 + erf(z / Math.SQRT2));
-}
-
-export function erf(x: number): number {
-  const a1 = 0.254829592,
-    a2 = -0.284496736,
-    a3 = 1.421413741,
-    a4 = -1.453152027,
-    a5 = 1.061405429;
-  const p = 0.3275911;
-  const sign = x < 0 ? -1 : 1;
-  const t = 1 / (1 + p * Math.abs(x));
-  const y = 1 - ((((a5 * t + a4) * t + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
-  return sign * y;
-}
-
-export type Range = { min: number; max: number };
-
-export function getDistributionRange(type: DistributionType, params: DistributionParams): Range {
-  switch (type) {
-    case "normal":
-      return { min: params.mu - 4 * params.sigma, max: params.mu + 4 * params.sigma };
-    case "uniform":
-      return { min: params.a - 0.5, max: params.b + 0.5 };
-    case "exponential":
-      return { min: 0, max: 5 / params.lambda };
-    case "binomial":
-      return { min: 0, max: params.n };
-  }
-}
-
-export function getDistributionPoints(
-  type: DistributionType,
-  params: DistributionParams,
-  range: Range,
-  count: number
-): { x: number; y: number }[] {
-  const points: { x: number; y: number }[] = [];
-  const step = (range.max - range.min) / count;
-
-  if (type === "binomial") {
-    for (let k = 0; k <= params.n; k++) {
-      points.push({ x: k, y: binomialPMF(k, params.n, params.p) });
-    }
-    return points;
-  }
-
-  for (let i = 0; i <= count; i++) {
-    const x = range.min + i * step;
-    let y: number;
-    switch (type) {
-      case "normal":
-        y = normalPDF(x, params.mu, params.sigma);
-        break;
-      case "uniform":
-        y = uniformPDF(x, params.a, params.b);
-        break;
-      case "exponential":
-        y = exponentialPDF(x, params.lambda);
-        break;
-      default:
-        y = 0;
-    }
-    points.push({ x, y });
-  }
-  return points;
+  return standardNormalCDF((x - mu) / sigma);
 }
 
 export type DistributionParams = {
@@ -118,68 +56,232 @@ export const INITIAL_PARAMS: DistributionParams = {
   p: 0.5,
 };
 
+export const roundTenth = (value: number) => Math.round(value * 10) / 10;
+
 export function updateDistributionParameter<K extends keyof DistributionParams>(
   previous: DistributionParams,
   key: K,
   value: DistributionParams[K]
 ): DistributionParams {
   const next = { ...previous, [key]: value };
-  // Both endpoints belong to one interval; changing one cannot leave an empty support.
-  if (key === "a" && next.b < next.a + 0.1) next.b = Math.round((next.a + 0.1) * 10) / 10;
-  if (key === "b" && next.a > next.b - 0.1) next.a = Math.round((next.b - 0.1) * 10) / 10;
+  if (key === "a" && next.b < roundTenth(next.a + 0.1)) next.b = roundTenth(next.a + 0.1);
+  if (key === "b" && next.a > roundTenth(next.b - 0.1)) next.a = roundTenth(next.b - 0.1);
   return next;
 }
 
-export function getDistributionSummary(activeType: DistributionType, params: DistributionParams) {
-  switch (activeType) {
-    case "normal": {
-      const { mu, sigma } = params;
-      const p1 = normalCDF(mu + sigma, mu, sigma) - normalCDF(mu - sigma, mu, sigma);
-      const p2 = normalCDF(mu + 2 * sigma, mu, sigma) - normalCDF(mu - 2 * sigma, mu, sigma);
-      const p3 = normalCDF(mu + 3 * sigma, mu, sigma) - normalCDF(mu - 3 * sigma, mu, sigma);
-      return [
-        {
-          label: `P(${(mu - sigma).toFixed(1)} < X < ${(mu + sigma).toFixed(1)})`,
-          value: (p1 * 100).toFixed(2) + "%",
-        },
-        {
-          label: `P(${(mu - 2 * sigma).toFixed(1)} < X < ${(mu + 2 * sigma).toFixed(1)})`,
-          value: (p2 * 100).toFixed(2) + "%",
-        },
-        {
-          label: `P(${(mu - 3 * sigma).toFixed(1)} < X < ${(mu + 3 * sigma).toFixed(1)})`,
-          value: (p3 * 100).toFixed(2) + "%",
-        },
-      ];
-    }
-    case "uniform": {
-      const { a, b } = params;
-      const mean = (a + b) / 2;
-      const variance = (b - a) ** 2 / 12;
-      return [
-        { label: "均值 E[X]", value: mean.toFixed(3) },
-        { label: "方差 Var(X)", value: variance.toFixed(3) },
-        { label: "P(a < X < (a+b)/2)", value: "50.00%" },
-      ];
-    }
-    case "exponential": {
-      const { lambda } = params;
-      return [
-        { label: "均值 E[X]", value: (1 / lambda).toFixed(3) },
-        { label: "方差 Var(X)", value: (1 / (lambda * lambda)).toFixed(3) },
-        {
-          label: `P(X > ${(2 / lambda).toFixed(1)})`,
-          value: (Math.exp(-2) * 100).toFixed(2) + "%",
-        },
-      ];
-    }
-    case "binomial": {
-      const { n, p } = params;
-      return [
-        { label: "均值 E[X]", value: (n * p).toFixed(2) },
-        { label: "方差 Var(X)", value: (n * p * (1 - p)).toFixed(2) },
-        { label: "标准差 σ", value: Math.sqrt(n * p * (1 - p)).toFixed(3) },
-      ];
+function clampProbability(probability: number): number {
+  return Math.min(1, Math.max(0, probability));
+}
+
+export function distributionValue(
+  type: DistributionType,
+  params: DistributionParams,
+  x: number,
+  measure: DistributionMeasure
+): number {
+  const { mu, sigma, a, b, lambda, n, p } = params;
+  if (measure === "density") {
+    switch (type) {
+      case "normal":
+        return normalPDF(x, mu, sigma);
+      case "uniform":
+        return uniformPDF(x, a, b);
+      case "exponential":
+        return exponentialPDF(x, lambda);
+      case "binomial":
+        return binomialPMF(x, n, p);
     }
   }
+  switch (type) {
+    case "normal":
+      return normalCDF(x, mu, sigma);
+    case "uniform":
+      return clampProbability((x - a) / (b - a));
+    case "exponential":
+      return x > 0 ? -Math.expm1(-lambda * x) : 0;
+    case "binomial": {
+      if (x >= n) return 1;
+      let total = 0;
+      for (let k = 0; k <= Math.floor(x); k++) total += binomialPMF(k, n, p);
+      return clampProbability(total);
+    }
+  }
+}
+
+export function intervalProbability(
+  type: DistributionType,
+  params: DistributionParams,
+  range: Range
+): number {
+  const { min, max } = range;
+  const { mu, sigma, a, b, lambda, n, p } = params;
+  if (min > max) return 0;
+
+  switch (type) {
+    case "normal":
+      return standardNormalInterval((min - mu) / sigma, (max - mu) / sigma);
+    case "uniform":
+      return Math.max(0, Math.min(max, b) - Math.max(min, a)) / (b - a);
+    case "exponential": {
+      const lower = Math.max(0, min);
+      return max <= lower ? 0 : Math.exp(-lambda * lower) * -Math.expm1(-lambda * (max - lower));
+    }
+    case "binomial": {
+      if (min <= 0 && max >= n) return 1;
+      let total = 0;
+      for (let k = Math.max(0, Math.ceil(min)); k <= Math.min(n, Math.floor(max)); k++) {
+        total += binomialPMF(k, n, p);
+      }
+      return clampProbability(total);
+    }
+  }
+}
+
+export function getDistributionRange(type: DistributionType, params: DistributionParams): Range {
+  switch (type) {
+    case "normal":
+      return { min: params.mu - 4 * params.sigma, max: params.mu + 4 * params.sigma };
+    case "uniform":
+      return { min: params.a - 0.5, max: params.b + 0.5 };
+    case "exponential":
+      return { min: 0, max: 5 / params.lambda };
+    case "binomial":
+      return { min: -1, max: params.n + 1 };
+  }
+}
+
+export function getDefaultInterval(
+  type: DistributionType,
+  params: DistributionParams,
+  sigmaWidth: 1 | 2 | 3
+): Range {
+  switch (type) {
+    case "normal":
+      return {
+        min: params.mu - sigmaWidth * params.sigma,
+        max: params.mu + sigmaWidth * params.sigma,
+      };
+    case "uniform":
+      return { min: params.a, max: (params.a + params.b) / 2 };
+    case "exponential":
+      return { min: 0, max: 1 / params.lambda };
+    case "binomial": {
+      const center = params.n * params.p;
+      const spread = Math.sqrt(center * (1 - params.p));
+      return {
+        min: Math.max(0, Math.round(center - spread)),
+        max: Math.min(params.n, Math.round(center + spread)),
+      };
+    }
+  }
+}
+
+function uniformDensityPoints(params: DistributionParams, { min, max }: Range): Point[] {
+  const { a, b } = params;
+  const points: Point[] = [{ x: min, y: min > a && min < b ? uniformPDF(min, a, b) : 0 }];
+  const height = 1 / (b - a);
+  if (a >= min && a <= max) points.push({ x: a, y: 0 }, { x: a, y: height });
+  if (b >= min && b <= max) points.push({ x: b, y: height }, { x: b, y: 0 });
+  points.push({ x: max, y: max > a && max < b ? height : 0 });
+  return points;
+}
+
+export function getDistributionPoints(
+  type: DistributionType,
+  params: DistributionParams,
+  range: Range,
+  count: number,
+  measure: DistributionMeasure = "density"
+): Point[] {
+  if (type === "binomial") {
+    if (measure === "density") {
+      return Array.from({ length: params.n + 1 }, (_, x) => ({
+        x,
+        y: binomialPMF(x, params.n, params.p),
+      }));
+    }
+
+    const first = Math.max(0, Math.ceil(range.min));
+    const last = Math.min(params.n, Math.floor(range.max));
+    let cumulative = distributionValue(type, params, first - 1, measure);
+    const points: Point[] = [{ x: range.min, y: cumulative }];
+    for (let x = first; x <= last; x++) {
+      points.push({ x, y: cumulative });
+      cumulative =
+        x === params.n ? 1 : clampProbability(cumulative + binomialPMF(x, params.n, params.p));
+      points.push({ x, y: cumulative });
+    }
+    points.push({ x: range.max, y: cumulative });
+    return points;
+  }
+
+  if (type === "uniform") {
+    if (measure === "density") return uniformDensityPoints(params, range);
+    return [range.min, params.a, params.b, range.max]
+      .filter((x) => x >= range.min && x <= range.max)
+      .map((x) => ({ x, y: distributionValue(type, params, x, measure) }));
+  }
+
+  const local = getDistributionRange(type, params);
+  if (measure === "cumulative") {
+    if (type === "normal") {
+      local.min = params.mu - 8 * params.sigma;
+      local.max = params.mu + 8 * params.sigma;
+    } else {
+      local.max = 20 / params.lambda;
+    }
+  }
+  const step = (local.max - local.min) / count;
+  const samples = Array.from({ length: count + 1 }, (_, i) => local.min + i * step);
+  const xs = [range.min, ...samples.filter((x) => x > range.min && x < range.max), range.max];
+  const points = xs.map((x) => ({ x, y: distributionValue(type, params, x, measure) }));
+  if (type === "exponential" && measure === "density" && range.min < 0 && range.max >= 0) {
+    points.splice(xs.indexOf(0), 0, { x: 0, y: 0 });
+  }
+  return points;
+}
+
+export function getDistributionMoments(
+  type: DistributionType,
+  { mu, sigma, a, b, lambda, n, p }: DistributionParams
+) {
+  switch (type) {
+    case "normal":
+      return { mean: mu, variance: sigma ** 2 };
+    case "uniform":
+      return { mean: (a + b) / 2, variance: (b - a) ** 2 / 12 };
+    case "exponential":
+      return { mean: 1 / lambda, variance: 1 / (lambda * lambda) };
+    case "binomial":
+      return { mean: n * p, variance: n * p * (1 - p) };
+  }
+}
+
+export function formatDistributionNumber(value: number): string {
+  return String(Number(value.toPrecision(5)));
+}
+
+export function formatIntervalProbability(
+  type: DistributionType,
+  params: DistributionParams,
+  { min, max }: Range
+): string {
+  const support =
+    type === "normal"
+      ? { min: -Infinity, max: Infinity }
+      : type === "exponential"
+        ? { min: 0, max: Infinity }
+        : type === "uniform"
+          ? { min: params.a, max: params.b }
+          : { min: params.p === 1 ? params.n : 0, max: params.p === 0 ? 0 : params.n };
+  const lower = Math.max(min, support.min);
+  const upper = Math.min(max, support.max);
+  const canHaveMass = type === "binomial" ? Math.ceil(lower) <= Math.floor(upper) : lower < upper;
+  const coversSupport = min <= support.min && max >= support.max;
+  const probability = intervalProbability(type, params, { min, max });
+  const percent = probability * 100;
+  if (percent === 0 && canHaveMass) return "<0.005%";
+  if (percent > 0 && percent < 0.005) return `${percent.toExponential(2)}%`;
+  if (percent >= 99.995 && !coversSupport) return ">99.99%";
+  return `${percent.toFixed(2)}%`;
 }

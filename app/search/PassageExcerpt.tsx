@@ -1,8 +1,8 @@
 import type { ServerSearchResult } from "@/lib/search/server";
-import { passageHref } from "./search-navigation";
+import { passageDestination } from "@/lib/search/passage-navigation";
 
 export function PassageExcerpt({ result }: { result: ServerSearchResult }) {
-  const { snippet, matchStart, matchLength, url } = result;
+  const { snippet, matchStart, matchLength } = result;
   if (!snippet) return null;
 
   const hasMatch =
@@ -11,6 +11,7 @@ export function PassageExcerpt({ result }: { result: ServerSearchResult }) {
     matchStart >= 0 &&
     matchLength > 0 &&
     matchStart + matchLength <= snippet.length;
+  const { label, href } = passageDestination(result);
   return (
     <p className="text-fg-secondary mt-1 text-sm leading-relaxed">
       …
@@ -28,11 +29,11 @@ export function PassageExcerpt({ result }: { result: ServerSearchResult }) {
       …
       {hasMatch && (
         <a
-          aria-label={`跳到匹配段落 · ${result.title}`}
+          aria-label={`${label} · ${result.title}`}
           className="text-accent ml-2 inline-flex min-h-8 items-center underline underline-offset-4"
-          href={passageHref(url, snippet, matchStart, matchLength)}
+          href={href}
         >
-          跳到匹配段落
+          {label}
         </a>
       )}
     </p>

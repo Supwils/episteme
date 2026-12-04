@@ -9,12 +9,25 @@ import { ArticleLayout } from "@/components/ArticleLayout";
 import Breadcrumb from "@/components/Breadcrumb";
 import { SITE_URL } from "@/lib/constants";
 import { redirectIfMerged } from "@/lib/merged-articles";
+import { LabInviteCard } from "@/components/domain/LabInviteCard";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
 const ACCENT = "#6ea8d8";
+const RELATED_LABS = {
+  "stellar-evolution": {
+    href: "/cosmology/stellar-evolution",
+    label: "恒星演化赫罗图",
+    tease: "对照两颗恒星的温度和光度，再读它们的等效半径。",
+  },
+  "宇宙学观测--宇宙距离阶梯": {
+    href: "/cosmology/distance-ladder#redshift-distances",
+    label: "宇宙距离阶梯实验",
+    tease: "改变红移，比较光度距离、角直径距离、共动距离和回溯时间。",
+  },
+} as const;
 
 export function generateStaticParams() {
   return []; // On-demand SSG: build on first request, then cache until the next deployment
@@ -50,6 +63,9 @@ export default async function CosmologyKnowledgeArticlePage({ params }: Props) {
     currentIndex >= 0 && currentIndex < articles.length - 1 ? articles[currentIndex + 1] : null;
   const url = `/cosmology/knowledge-base/${article.slug}`;
   const citations = bibliographyToJsonLd(article.content);
+  const lab = Object.hasOwn(RELATED_LABS, article.slug)
+    ? RELATED_LABS[article.slug as keyof typeof RELATED_LABS]
+    : undefined;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -94,6 +110,7 @@ export default async function CosmologyKnowledgeArticlePage({ params }: Props) {
         sidebar={<TableOfContents accentColor={ACCENT} />}
       >
         <MarkdownRenderer domain="cosmology" content={article.content} accentColor={ACCENT} />
+        {lab && <LabInviteCard {...lab} />}
       </ArticleLayout>
     </>
   );

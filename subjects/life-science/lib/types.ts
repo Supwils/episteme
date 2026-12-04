@@ -34,6 +34,7 @@ export type Species = {
    * present. Keep it factual and specific.
    */
   story?: string;
+  evidence?: { label: string; href: string };
 };
 
 export type ExtinctionEvent = {
@@ -43,9 +44,14 @@ export type ExtinctionEvent = {
   dateMYA: number;
   dateDisplay: string;
   speciesLostPercent: number;
+  generaLostPercent: number;
   severity: number;
   causes: string[];
   description: string;
+  affected: string;
+  aftermath: string;
+  accent: string;
+  evidence: { label: string; href: string };
 };
 
 export type Scientist = {
@@ -71,16 +77,6 @@ export type LifeScienceDialogue = {
   tags: string[];
   body: string;
   updated?: string;
-};
-
-export type PhylogeneticNode = {
-  id: string;
-  name: string;
-  nameEn: string;
-  children?: PhylogeneticNode[];
-  speciesCount?: number;
-  color: string;
-  divergenceMYA?: number;
 };
 
 export type EvolutionEvent = {

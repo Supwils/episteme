@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { computerScienceLabInvite } from "../article-lab-invites";
-import { lineOf, simulateCacheStride } from "../cache-locality";
+import { lineOf, simulateCacheStride, simulateCacheTrace } from "../cache-locality";
 
 describe("direct-mapped cache stride", () => {
   it("cold-misses once per line when the stride is 1", () => {
@@ -55,10 +55,42 @@ describe("computer science lab invite", () => {
   it("offers the stride lab only for the cache article", () => {
     expect(computerScienceLabInvite("concepts", "memory-hierarchy-caching")).toEqual({
       href: "/computer-science/cache-locality-lab",
-      label: "缓存步长示意",
-      tease: "改访问步长，看同一小块内存里命中怎么变。不是测速，也不是攻击。",
+      label: "缓存命中与替换",
+      tease: "逐次检查访问记录，比较步长、组相联方式与缓存容量如何影响命中。",
     });
     expect(computerScienceLabInvite("concepts", "data-structures")).toBeNull();
     expect(computerScienceLabInvite("systems", "redis-single-threaded")).toBeNull();
+  });
+});
+
+describe("set-associative cache traces", () => {
+  it("recognizes conflicts when two blocks map to the same direct slot", () => {
+    const trace = Array.from({ length: 8 }, (_, i) => (i % 2 ? 16 : 0));
+    const direct = simulateCacheTrace(trace, 1);
+    expect(direct.totals).toEqual({ hit: 0, compulsory: 2, conflict: 6, capacity: 0 });
+    expect(direct.steps[2]).toMatchObject({ line: 0, outcome: "conflict", set: 0, evicted: 4 });
+    const paired = simulateCacheTrace(trace, 2);
+    expect(paired.totals).toEqual({ hit: 6, compulsory: 2, conflict: 0, capacity: 0 });
+    expect(paired.steps[2]).toMatchObject({ line: 0, outcome: "hit", evicted: null });
+    expect(paired.steps[1]?.sets).toEqual([[0, 4], []]);
+    expect(paired.steps[2]?.sets).toEqual([[4, 0], []]);
+  });
+
+  it("distinguishes full-capacity misses from cold misses", () => {
+    const addresses = Array.from({ length: 15 }, (_, i) => (i % 5) * 4);
+    const trace = simulateCacheTrace(addresses, 4);
+    expect(trace.totals).toEqual({ hit: 0, compulsory: 5, conflict: 0, capacity: 10 });
+    expect(trace.steps[5]).toMatchObject({
+      line: 0,
+      outcome: "capacity",
+      evicted: 1,
+      sets: [[2, 3, 4, 0]],
+    });
+  });
+
+  it("updates LRU order on hits before choosing the block to evict", () => {
+    const trace = simulateCacheTrace([0, 8, 1, 16], 2);
+    expect(trace.steps[2]).toMatchObject({ outcome: "hit", sets: [[2, 0], []] });
+    expect(trace.steps[3]).toMatchObject({ outcome: "compulsory", evicted: 2, sets: [[0, 4], []] });
   });
 });

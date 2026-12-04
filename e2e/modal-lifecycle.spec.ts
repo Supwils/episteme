@@ -194,10 +194,13 @@ test("mobile contents releases scrolling on desktop resize and focuses a chosen 
   await page.setViewportSize({ width: 390, height: 844 });
   await trigger.click();
   const link = sheet.getByRole("link").nth(1);
-  const fragment = await link.getAttribute("href");
+  const fragment = (await link.getAttribute("href")) ?? "";
+  expect(fragment).toMatch(/^#.+/);
   await link.press("Enter");
   await expect(sheet).toHaveCount(0);
-  await expect.poll(() => page.evaluate(() => "#" + document.activeElement?.id)).toBe(fragment);
+  await expect
+    .poll(() => page.evaluate(() => document.activeElement?.id))
+    .toBe(decodeURIComponent(fragment.slice(1)));
   await expectUnlocked(page);
 });
 

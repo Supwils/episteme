@@ -16,15 +16,12 @@ import {
   getDialogueBySlug as getLifeDialogueBySlug,
   getDialogueSlugs as getLifeDialogueSlugs,
 } from "@/subjects/life-science/lib/dialogues";
-import { getAllSpecies } from "@/subjects/life-science/lib/species";
 import { getAllScientists } from "@/subjects/life-science/lib/scientists";
-import { getSpeciesProse } from "@/lib/species-prose";
+import { getSpeciesCatalog } from "@/lib/species-catalog";
 import { getScientistArticle } from "@/subjects/life-science/lib/scientist-article";
 import { getAllExtinctions } from "@/subjects/life-science/lib/extinctions";
 import { getAllTimelineEvents } from "@/subjects/life-science/lib/timeline-events";
 import { getAllDomains as getLifeTreeDomains } from "@/subjects/life-science/lib/tree-data";
-import { readdirSync } from "node:fs";
-import { join } from "node:path";
 import { getAllArticles } from "@/lib/knowledge-base";
 import type { KnowledgeBase } from "@/lib/generic-kb";
 import { universePhysicsKB } from "@/lib/universe-physics-kb";
@@ -113,6 +110,7 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/daily", priority: 0.8 },
   // Reading paths
   { path: "/read", priority: 0.7 },
+  { path: "/labs", priority: 0.7 },
   { path: VISUAL_READING_PATH, priority: 0.7 },
   // Curiosities
   { path: "/curiosities", priority: 0.7 },
@@ -226,6 +224,7 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/cosmology/universe/earth", priority: 0.6 },
   { path: "/cosmology/timeline", priority: 0.7 },
   { path: "/cosmology/stellar-evolution", priority: 0.7 },
+  { path: "/cosmology/distance-ladder", priority: 0.7 },
   { path: "/cosmology/knowledge-base", priority: 0.7 },
   { path: "/cosmology/dialogues", priority: 0.7 },
   // Economics
@@ -407,17 +406,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const speciesMdxSlugs = readdirSync(join(process.cwd(), "content/life-science/species"))
-    .filter((file) => file.endsWith(".mdx") || file.endsWith(".md"))
-    .map((file) => file.replace(/\.mdx?$/, ""));
-  const lifeSpeciesEntries: MetadataRoute.Sitemap = [
-    ...new Set([...getAllSpecies().map((s) => s.id), ...speciesMdxSlugs]),
-  ].map((slug) => ({
-    url: `${SITE_URL}/life-science/species/${slug}`,
-    ...articleLastModified(getSpeciesProse(slug)?.updated),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const lifeSpeciesEntries: MetadataRoute.Sitemap = getSpeciesCatalog().map(
+    ({ slug, updated }) => ({
+      url: `${SITE_URL}/life-science/species/${slug}`,
+      ...articleLastModified(updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })
+  );
 
   const lifeScientistEntries: MetadataRoute.Sitemap = getAllScientists().map((s) => ({
     url: `${SITE_URL}/life-science/scientists/${s.id}`,

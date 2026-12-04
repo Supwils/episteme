@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getAllExtinctions } from "@/subjects/life-science/lib/extinctions";
+import {
+  CURRENT_EXTINCTION_ARTICLE,
+  getAllExtinctions,
+} from "@/subjects/life-science/lib/extinctions";
 import { FadeInSection } from "@/components/FadeInSection";
-import { StaggerGrid, StaggerItem } from "@/components/StaggerGrid";
+import { ExtinctionComparison } from "@/subjects/life-science/components/ExtinctionComparison";
 
 export const metadata: Metadata = {
   title: "大灭绝事件 — Episteme · 格致",
@@ -19,55 +22,41 @@ export const metadata: Metadata = {
   },
 };
 
-const SUPPLEMENT: Record<string, { victims: string; aftermath: string; accent: string }> = {
-  ordovician: {
-    victims: "三叶虫、笔石、腕足类大量灭绝",
-    aftermath: "为鱼类的辐射演化腾出了生态位",
-    accent: "#5a9ad8",
-  },
-  devonian: {
-    victims: "盾皮鱼全军覆没，珊瑚礁几乎消失",
-    aftermath: "两栖动物开始登上陆地",
-    accent: "#5a9ad8",
-  },
-  permian: {
-    victims: "96% 海洋物种、70% 陆地脊椎动物灭绝",
-    aftermath: "生态系统恢复花了近 1000 万年，恐龙趁机崛起",
-    accent: "#d85a5a",
-  },
-  "triassic-jurassic": {
-    victims: "大部分大型两栖动物、许多爬行动物类群",
-    aftermath: "恐龙开始统治陆地",
-    accent: "#e8a840",
-  },
-  cretaceous: {
-    victims: "非鸟类恐龙、翼龙、沧龙、菊石全部灭绝",
-    aftermath: "哺乳动物迅速辐射演化，开启新生代",
-    accent: "#d85a5a",
-  },
-};
-
 const EXTINCTIONS = getAllExtinctions();
 
-const CURRENT_EXTINCTION = {
-  name: "第六次大灭绝",
-  latin: "Holocene / Anthropocene Extinction",
-  when: "进行中",
-  rate: "比自然背景灭绝速率高 100—1000 倍",
-  causes: [
-    "栖息地破坏与碎片化",
-    "过度捕捞与狩猎",
-    "气候变化",
-    "污染（塑料、化学物质）",
-    "外来物种入侵",
-  ],
-  facts: [
-    "自 1970 年以来，野生动物种群数量下降了 69%",
-    "每天约有 150—200 个物种灭绝",
-    "全球约 100 万种动植物面临灭绝威胁",
-    "珊瑚礁可能在 2050 年前全部消失",
-  ],
-};
+const IPBES_ASSESSMENT = "https://doi.org/10.5281/zenodo.3553579";
+const RECENT_TRENDS = [
+  {
+    title: "物种灭绝速率",
+    figure: "数十至数百倍",
+    detail: "IPBES 估计全球灭绝速率已达过去一千万年平均水平的至少数十至数百倍，并且仍在上升。",
+    source: "IPBES 全球评估 · 2019",
+    href: IPBES_ASSESSMENT,
+  },
+  {
+    title: "受灭绝威胁的物种",
+    figure: "约 100 万种",
+    detail: "IPBES 对全球动植物的风险估计。若威胁持续，很多物种可能在数十年内灭绝。",
+    source: "IPBES 全球评估 · 2019",
+    href: IPBES_ASSESSMENT,
+  },
+  {
+    title: "受监测的脊椎动物种群",
+    figure: "指数下降 73%",
+    detail:
+      "1970 至 2022 年，全球生命地球指数汇总了 5,790 个脊椎动物物种的 35,803 条种群趋势。百分比反映指数随时间的变化。",
+    source: "WWF 与 ZSL《地球生命力报告》· 2026",
+    href: "https://www.wwf.org.uk/press-release/living-planet-report-2026",
+  },
+] as const;
+
+const BIODIVERSITY_DRIVERS = [
+  "陆地和海洋利用变化",
+  "直接利用生物资源",
+  "气候变化",
+  "污染",
+  "外来物种入侵",
+];
 
 export default function ExtinctionsPage() {
   return (
@@ -80,119 +69,67 @@ export default function ExtinctionsPage() {
           大灭绝<em className="text-accent-green italic"> 事件</em>
         </h1>
         <p className="text-fg-secondary mt-3 max-w-xl text-sm leading-relaxed">
-          {EXTINCTIONS.length} 次大灭绝重塑了生命演化的轨迹——每一次灾难都为新的生命形式创造了机会
+          查阅化石记录中的 {EXTINCTIONS.length} 次大灭绝，以及现代生物多样性变化的独立观测。
         </p>
       </header>
 
-      <StaggerGrid className="mb-16 space-y-8">
-        {EXTINCTIONS.map((ext) => {
-          const supp = SUPPLEMENT[ext.id] ?? { victims: "", aftermath: "", accent: "#5a9ad8" };
-          return (
-            <StaggerItem key={ext.id}>
-              <Link
-                href={`/life-science/extinctions/${ext.id}`}
-                className="group border-border-faint bg-bg-near hover:bg-bg-elevated block border p-6 transition-all duration-500 hover:shadow-[0_0_40px_-12px_rgba(74,158,111,0.12)] sm:p-8"
-              >
-                <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
-                  <div className="flex flex-col items-center sm:min-w-[140px] sm:items-start">
-                    <span
-                      className="font-display text-4xl font-bold tabular-nums"
-                      style={{ color: supp.accent }}
-                    >
-                      {ext.speciesLostPercent}%
-                    </span>
-                    <span className="text-fg-muted mt-1 font-mono text-[9px] tracking-[0.22em] uppercase">
-                      物种灭绝率
-                    </span>
-                  </div>
+      <ExtinctionComparison events={EXTINCTIONS} />
 
-                  <div className="flex-1">
-                    <div className="mb-2 flex flex-wrap items-center gap-3">
-                      <h2 className="font-display text-fg-primary group-hover:text-accent-green text-xl leading-snug font-semibold transition-colors duration-300">
-                        {ext.name}
-                      </h2>
-                      <span className="text-fg-disabled font-mono text-[9px] italic">
-                        {ext.nameEn}
-                      </span>
-                    </div>
-                    <span
-                      className="mb-4 block font-mono text-[10px] tracking-[0.22em] uppercase"
-                      style={{ color: supp.accent }}
-                    >
-                      {ext.dateDisplay}
-                    </span>
-                    <p className="text-fg-secondary mb-4 text-sm leading-relaxed">
-                      {ext.description}
-                    </p>
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div className="info-card" style={{ borderLeftColor: "var(--color-danger)" }}>
-                        <div className="info-card-title" style={{ color: "var(--color-danger)" }}>
-                          受害者
-                        </div>
-                        <p className="text-fg-secondary text-sm leading-relaxed">{supp.victims}</p>
-                      </div>
-                      <div className="info-card info-card-green">
-                        <div
-                          className="info-card-title"
-                          style={{ color: "var(--color-accent-green)" }}
-                        >
-                          后果
-                        </div>
-                        <p className="text-fg-secondary text-sm leading-relaxed">
-                          {supp.aftermath}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            </StaggerItem>
-          );
-        })}
-      </StaggerGrid>
-
-      <FadeInSection className="border-border-faint border-t pt-16">
-        <div className="mb-8">
-          <h2 className="font-display text-fg-primary mb-2 text-2xl font-semibold">
-            {CURRENT_EXTINCTION.name}
+      <section
+        id="current-extinction"
+        aria-labelledby="current-extinction-heading"
+        className="scroll-mt-24"
+      >
+        <FadeInSection className="border-border-faint border-t pt-10 sm:pt-14">
+          <h2
+            id="current-extinction-heading"
+            className="font-display text-fg-primary mb-3 text-2xl font-semibold"
+          >
+            当代灭绝危机
           </h2>
-          <p className="text-fg-muted font-mono text-[10px] tracking-[0.22em] uppercase">
-            {CURRENT_EXTINCTION.latin} · {CURRENT_EXTINCTION.when}
+          <p className="text-fg-secondary mb-6 max-w-2xl text-sm leading-relaxed">
+            灭绝速率、受威胁物种数和种群数量回答不同的问题。把指标与观察区间一起看，才能区分已经发生的损失与未来风险。
           </p>
-        </div>
-
-        <div className="info-card" style={{ borderLeftColor: "var(--color-danger)" }}>
-          <div className="info-card-title" style={{ color: "var(--color-danger)" }}>
-            灭绝速率
-          </div>
-          <p className="text-fg-primary text-sm font-medium">{CURRENT_EXTINCTION.rate}</p>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
-          <div>
-            <h3 className="font-display text-fg-primary mb-4 text-lg font-semibold">主要原因</h3>
-            <ul className="space-y-3">
-              {CURRENT_EXTINCTION.causes.map((cause) => (
-                <li key={cause} className="flex items-start gap-3">
-                  <span className="bg-danger mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" />
-                  <span className="text-fg-secondary text-sm leading-relaxed">{cause}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-display text-fg-primary mb-4 text-lg font-semibold">关键数据</h3>
-            <ul className="space-y-3">
-              {CURRENT_EXTINCTION.facts.map((fact) => (
-                <li key={fact} className="flex items-start gap-3">
-                  <span className="bg-accent-green mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" />
-                  <span className="text-fg-secondary text-sm leading-relaxed">{fact}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </FadeInSection>
+          <ul role="list" className="grid gap-3 md:grid-cols-3">
+            {RECENT_TRENDS.map(({ title, figure, detail, source, href }) => (
+              <li key={title} className="border-border-faint bg-bg-near flex flex-col border p-5">
+                <h3 className="text-fg-secondary text-sm font-medium">{title}</h3>
+                <p className="font-display text-fg-primary mt-2 text-xl font-semibold tabular-nums">
+                  {figure}
+                </p>
+                <p className="text-fg-secondary mt-3 mb-4 flex-1 text-sm leading-relaxed">
+                  {detail}
+                </p>
+                <a
+                  href={href}
+                  className="text-accent-green focus-visible:outline-accent-green text-xs underline underline-offset-4 focus-visible:outline-2"
+                >
+                  {source}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <h3 className="font-display text-fg-primary mt-7 mb-3 text-lg font-semibold">
+            全球五项直接驱动
+          </h3>
+          <ul role="list" className="text-fg-secondary mb-6 flex flex-wrap gap-2 text-sm">
+            {BIODIVERSITY_DRIVERS.map((cause) => (
+              <li key={cause} className="border-border-faint bg-bg-near border px-3 py-1.5">
+                {cause}
+              </li>
+            ))}
+          </ul>
+          <Link
+            href={CURRENT_EXTINCTION_ARTICLE}
+            className="text-accent-green focus-visible:outline-accent-green inline-flex min-h-11 items-center font-medium underline-offset-4 hover:underline focus-visible:outline-2"
+          >
+            阅读《第六次大灭绝》
+            <span aria-hidden="true" className="ml-1">
+              →
+            </span>
+          </Link>
+        </FadeInSection>
+      </section>
     </div>
   );
 }

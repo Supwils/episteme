@@ -1,18 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { clsx } from "clsx";
 import type { GraphNode as FullGraphNode } from "../data/types";
-import { DOMAIN_COLORS } from "../lib/constants";
+import { DOMAIN_COLORS, NODE_TYPE_LABELS } from "../lib/constants";
 import { DOMAIN_META } from "./detail-panel/constants";
 
-export type GraphNode = {
-  id: string;
-  label: string;
-  domain: string;
-  type: string;
-};
+type GraphNode = Pick<FullGraphNode, "id" | "label" | "domain" | "type">;
 
 export type SearchMatchField =
   | "label-exact"
@@ -22,25 +17,13 @@ export type SearchMatchField =
   | "label-fuzzy";
 
 export type GroupedSearchResult = {
-  domain: string;
+  domain: FullGraphNode["domain"];
   items: {
     node: GraphNode;
     score: number;
     matchField: SearchMatchField;
   }[];
 };
-
-const NODE_TYPES = [
-  { id: "thinker", label: "思想家" },
-  { id: "event", label: "事件" },
-  { id: "species", label: "物种" },
-  { id: "concept", label: "概念" },
-  { id: "experiment", label: "实验" },
-] as const;
-
-const TYPE_LABEL_MAP: Record<string, string> = Object.fromEntries(
-  NODE_TYPES.map((t) => [t.id, t.label])
-);
 
 function highlightMatch(text: string, query: string): React.ReactNode {
   if (!query.trim()) return text;
@@ -59,26 +42,11 @@ function highlightMatch(text: string, query: string): React.ReactNode {
   );
 }
 
-function flattenResults(grouped: GroupedSearchResult[]): {
-  node: GraphNode;
-  score: number;
-  matchField: SearchMatchField;
-}[] {
-  const flat: { node: GraphNode; score: number; matchField: SearchMatchField }[] = [];
-  for (const group of grouped) {
-    for (const item of group.items) {
-      flat.push(item);
-    }
-  }
-  return flat;
-}
-
 type GraphSearchProps = {
   searchQuery: string;
   onSearchChange: (query: string) => void;
   searchResults: GroupedSearchResult[];
   onSearchSelect: (nodeId: string) => void;
-  isMobile?: boolean;
   searchInputRef?: React.RefObject<HTMLInputElement | null>;
 };
 
@@ -87,28 +55,27 @@ export function GraphSearch({
   onSearchChange,
   searchResults,
   onSearchSelect,
-  isMobile = false,
   searchInputRef,
 }: GraphSearchProps) {
   const [isSearchFocused, setIsSearchFocused] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(-1);
-  const searchRef = useRef<HTMLDivElement>(null);
+  const [activeNodeId, setActiveNodeId] = useState<string | null>(null);
   const reducedMotion = useReducedMotion();
   const inputRef = useRef<HTMLInputElement>(null);
   const listId = useId();
 
-  const flatResults = flattenResults(searchResults);
-  const showAutocomplete = isSearchFocused && searchQuery.length > 0 && flatResults.length > 0;
+  const flatResults = useMemo(() => searchResults.flatMap((group) => group.items), [searchResults]);
+  const hasQuery = searchQuery.trim().length > 0;
+  const showAutocomplete = isSearchFocused && hasQuery && flatResults.length > 0;
+  const activeIndex = activeNodeId
+    ? flatResults.findIndex(({ node }) => node.id === activeNodeId)
+    : -1;
   const activeOptionId =
-    showAutocomplete && flatResults[activeIndex] ? `${listId}-${activeIndex}` : undefined;
-  const closeSuggestions = useCallback(() => {
-    setIsSearchFocused(false);
-    setActiveIndex(-1);
-  }, []);
+    showAutocomplete && activeIndex >= 0 ? `${listId}-${activeNodeId}` : undefined;
 
-  useEffect(() => {
-    setActiveIndex(-1);
-  }, [searchQuery]);
+  function closeSuggestions() {
+    setIsSearchFocused(false);
+    setActiveNodeId(null);
+  }
 
   useEffect(() => {
     if (activeOptionId) {
@@ -116,68 +83,40 @@ export function GraphSearch({
     }
   }, [activeOptionId]);
 
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
-        closeSuggestions();
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [closeSuggestions]);
+  function handleSearchSelect(nodeId: string) {
+    onSearchSelect(nodeId);
+    closeSuggestions();
+  }
 
-  const handleSearchSelect = useCallback(
-    (nodeId: string) => {
-      onSearchSelect(nodeId);
+  function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+    if (event.key === "Escape" && isSearchFocused && searchQuery) {
+      event.preventDefault();
+      event.stopPropagation();
+      onSearchChange("");
       closeSuggestions();
-    },
-    [closeSuggestions, onSearchSelect]
-  );
+      return;
+    }
+    if (!showAutocomplete) return;
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.nativeEvent.isComposing || e.keyCode === 229) return;
-      if (!showAutocomplete) {
-        if (e.key === "Escape") {
-          onSearchChange("");
-          inputRef.current?.blur();
-        }
-        return;
-      }
-
-      switch (e.key) {
-        case "ArrowDown":
-          e.preventDefault();
-          setActiveIndex((prev) => (prev < flatResults.length - 1 ? prev + 1 : 0));
-          break;
-        case "ArrowUp":
-          e.preventDefault();
-          setActiveIndex((prev) => (prev > 0 ? prev - 1 : flatResults.length - 1));
-          break;
-        case "Enter":
-          e.preventDefault();
-          if (activeIndex >= 0 && activeIndex < flatResults.length) {
-            handleSearchSelect(flatResults[activeIndex]!.node.id);
-          } else if (flatResults.length > 0) {
-            handleSearchSelect(flatResults[0]!.node.id);
-          }
-          break;
-        case "Escape":
-          e.preventDefault();
-          onSearchChange("");
-          inputRef.current?.blur();
-          break;
-      }
-    },
-    [showAutocomplete, flatResults, activeIndex, handleSearchSelect, onSearchChange]
-  );
-
-  let flatIdx = 0;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const index =
+        event.key === "ArrowDown"
+          ? (activeIndex + 1) % flatResults.length
+          : activeIndex > 0
+            ? activeIndex - 1
+            : flatResults.length - 1;
+      setActiveNodeId(flatResults[index]!.node.id);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      handleSearchSelect(flatResults[Math.max(activeIndex, 0)]!.node.id);
+    }
+  }
 
   return (
     <div
-      className="relative max-w-[280px] min-w-[140px] flex-1"
-      ref={searchRef}
+      className={clsx("relative max-w-[280px] min-w-[140px] flex-1", isSearchFocused && "z-[55]")}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) closeSuggestions();
       }}
@@ -203,12 +142,15 @@ export function GraphSearch({
         <input
           type="text"
           ref={(el) => {
-            (inputRef as React.MutableRefObject<HTMLInputElement | null>).current = el;
-            if (searchInputRef)
-              (searchInputRef as React.MutableRefObject<HTMLInputElement | null>).current = el;
+            inputRef.current = el;
+            if (searchInputRef) searchInputRef.current = el;
           }}
           value={searchQuery}
-          onChange={(e) => onSearchChange(e.target.value)}
+          onChange={(event) => {
+            setIsSearchFocused(true);
+            setActiveNodeId(null);
+            onSearchChange(event.target.value);
+          }}
           onFocus={() => setIsSearchFocused(true)}
           onKeyDown={handleKeyDown}
           placeholder="搜索节点…… (按 / 聚焦)"
@@ -219,11 +161,16 @@ export function GraphSearch({
           aria-controls={showAutocomplete ? listId : undefined}
           aria-activedescendant={activeOptionId}
           aria-autocomplete="list"
+          autoComplete="off"
         />
         {searchQuery && (
           <button
             type="button"
-            onClick={() => onSearchChange("")}
+            onClick={() => {
+              onSearchChange("");
+              setActiveNodeId(null);
+              inputRef.current?.focus();
+            }}
             className="text-fg-muted hover:text-fg-primary shrink-0 transition-colors duration-150"
             aria-label="清除搜索"
           >
@@ -245,71 +192,73 @@ export function GraphSearch({
         )}
       </div>
 
-      <AnimatePresence>
-        {showAutocomplete && (
-          <motion.div
-            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-            animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-            transition={{ duration: reducedMotion ? 0 : 0.15 }}
-            className="border-border-faint bg-bg-floating absolute top-full right-0 left-0 z-50 mt-1 max-h-[280px] overflow-y-auto overscroll-contain rounded-lg border shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-xl"
-            id={listId}
-            role="listbox"
-            aria-label="搜索结果"
-          >
-            {searchResults.map((group) => {
-              const domainColor = DOMAIN_COLORS[group.domain] ?? "#9ca3af";
-              const domainLabel =
-                DOMAIN_META[group.domain as FullGraphNode["domain"]]?.label ?? group.domain;
-              return (
-                <div key={group.domain} role="group" aria-label={domainLabel}>
-                  <div className="flex items-center gap-1.5 px-3 pt-2 pb-1" aria-hidden="true">
-                    <span
-                      className="h-1.5 w-1.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: domainColor }}
-                    />
-                    <span className="text-fg-muted text-[0.6rem] font-medium tracking-wider uppercase">
-                      {domainLabel}
-                    </span>
-                  </div>
-                  {group.items.map((item) => {
-                    const idx = flatIdx++;
-                    const isActive = idx === activeIndex;
-                    const typeLabel = TYPE_LABEL_MAP[item.node.type] ?? item.node.type;
-                    return (
-                      <button
-                        key={item.node.id}
-                        id={`${listId}-${idx}`}
-                        type="button"
-                        role="option"
-                        tabIndex={-1}
-                        aria-selected={isActive}
-                        onClick={() => handleSearchSelect(item.node.id)}
-                        onMouseEnter={() => setActiveIndex(idx)}
-                        className={clsx(
-                          "flex w-full items-center gap-2 px-3 py-2 text-left text-xs transition-colors duration-100",
-                          isActive ? "bg-[var(--hover-bg)]" : "hover:bg-[var(--hover-bg)]"
-                        )}
-                      >
-                        <span className="text-fg-secondary flex-1 truncate">
-                          {highlightMatch(item.node.label, searchQuery)}
-                        </span>
-                        <span className="text-fg-disabled shrink-0 text-[0.65rem]">
-                          {typeLabel}
-                        </span>
-                      </button>
-                    );
-                  })}
+      <div role="status">
+        {isSearchFocused && hasQuery && !showAutocomplete ? (
+          <p className="border-border-faint bg-bg-floating text-fg-muted absolute inset-x-0 top-full z-50 mt-1 rounded-lg border px-3 py-2 text-xs">
+            当前筛选下没有匹配的节点。
+          </p>
+        ) : null}
+      </div>
+      {showAutocomplete ? (
+        <motion.div
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+          animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+          transition={{ duration: reducedMotion ? 0 : 0.15 }}
+          className="border-border-faint bg-bg-floating absolute top-full right-0 left-0 z-50 mt-1 max-h-[280px] overflow-y-auto overscroll-contain rounded-lg border shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-xl"
+          id={listId}
+          role="listbox"
+          aria-label="搜索结果"
+        >
+          {searchResults.map((group) => {
+            const domainColor = DOMAIN_COLORS[group.domain] ?? "#9ca3af";
+            const domainLabel = DOMAIN_META[group.domain].label;
+            return (
+              <div key={group.domain} role="group" aria-label={domainLabel}>
+                <div className="flex items-center gap-1.5 px-3 pt-2 pb-1" aria-hidden="true">
+                  <span
+                    className="h-1.5 w-1.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: domainColor }}
+                  />
+                  <span className="text-fg-muted text-[0.6rem] font-medium tracking-wider uppercase">
+                    {domainLabel}
+                  </span>
                 </div>
-              );
-            })}
-            <div className="border-border-faint flex items-center justify-between border-t px-3 py-1.5">
-              <span className="text-fg-disabled text-[0.6rem]">{flatResults.length} 个结果</span>
-              <span className="text-fg-disabled text-[0.6rem]">↑↓ 导航 · Enter 选择</span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                {group.items.map((item) => {
+                  const isActive = item.node.id === activeNodeId;
+                  return (
+                    <button
+                      key={item.node.id}
+                      id={`${listId}-${item.node.id}`}
+                      type="button"
+                      role="option"
+                      tabIndex={-1}
+                      aria-selected={isActive}
+                      onClick={() => handleSearchSelect(item.node.id)}
+                      onMouseDown={(event) => event.preventDefault()}
+                      onMouseEnter={() => setActiveNodeId(item.node.id)}
+                      className={clsx(
+                        "flex w-full items-center gap-2 px-3 py-2 text-left text-xs transition-colors duration-100",
+                        isActive ? "bg-[var(--hover-bg)]" : "hover:bg-[var(--hover-bg)]"
+                      )}
+                    >
+                      <span className="text-fg-secondary flex-1 truncate">
+                        {highlightMatch(item.node.label, searchQuery)}
+                      </span>
+                      <span className="text-fg-disabled shrink-0 text-[0.65rem]">
+                        {NODE_TYPE_LABELS[item.node.type]}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            );
+          })}
+          <div className="border-border-faint flex items-center justify-between border-t px-3 py-1.5">
+            <span className="text-fg-disabled text-[0.6rem]">{flatResults.length} 个结果</span>
+            <span className="text-fg-disabled text-[0.6rem]">↑↓ 导航 · Enter 选择</span>
+          </div>
+        </motion.div>
+      ) : null}
     </div>
   );
 }

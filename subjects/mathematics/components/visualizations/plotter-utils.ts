@@ -4,6 +4,8 @@ export type PresetFunction = {
   labelEn: string;
   fn: (x: number) => number;
   derivative: (x: number) => number;
+  derivativeBreak?: number;
+  discontinuity?: number;
   integral: (x: number) => number;
   domain: [number, number];
 };
@@ -41,7 +43,7 @@ export const PRESETS: PresetFunction[] = [
     label: "ln(x)",
     labelEn: "对数函数",
     fn: Math.log,
-    derivative: (x) => 1 / x,
+    derivative: (x) => (x > 0 ? 1 / x : NaN),
     integral: (x) => x * Math.log(x) - x,
     domain: [0.1, 8],
   },
@@ -50,6 +52,7 @@ export const PRESETS: PresetFunction[] = [
     label: "1/x",
     labelEn: "反比例",
     fn: (x) => 1 / x,
+    discontinuity: 0,
     derivative: (x) => -1 / (x * x),
     integral: (x) => Math.log(Math.abs(x)),
     domain: [-6, 6],
@@ -59,7 +62,8 @@ export const PRESETS: PresetFunction[] = [
     label: "|x|",
     labelEn: "绝对值",
     fn: Math.abs,
-    derivative: (x) => (x > 0 ? 1 : x < 0 ? -1 : 0),
+    derivative: (x) => (x === 0 ? NaN : Math.sign(x)),
+    derivativeBreak: 0,
     integral: (x) => (x * Math.abs(x)) / 2,
     domain: [-6, 6],
   },
@@ -124,17 +128,14 @@ function pointsToPath(
     .join(" ");
 }
 
-export function buildPath(
+function sampleSegments(
   fn: (x: number) => number,
   xMin: number,
   xMax: number,
-  viewXMin: number,
-  viewXMax: number,
-  viewYMin: number,
-  viewYMax: number,
-  steps = 400
-): string {
-  const segments: string[] = [];
+  steps: number,
+  breakAt?: number
+): Point[][] {
+  const segments: Point[][] = [];
   let currentSegment: Point[] = [];
 
   const dx = (xMax - xMin) / steps;
@@ -147,22 +148,39 @@ export function buildPath(
       y = NaN;
     }
 
-    if (!isFinite(y) || Math.abs(y) > 1e6 || isNaN(y)) {
+    const previous = currentSegment.at(-1);
+    const crossesBreak = breakAt !== undefined && previous && previous.x < breakAt && x >= breakAt;
+    const drawable = Number.isFinite(y) && Math.abs(y) <= 1e6;
+    if (!drawable || crossesBreak) {
       if (currentSegment.length > 1) {
-        segments.push(pointsToPath(currentSegment, viewXMin, viewXMax, viewYMin, viewYMax));
+        segments.push(currentSegment);
       }
       currentSegment = [];
-      continue;
     }
-
-    currentSegment.push({ x, y });
+    if (drawable) currentSegment.push({ x, y });
   }
 
   if (currentSegment.length > 1) {
-    segments.push(pointsToPath(currentSegment, viewXMin, viewXMax, viewYMin, viewYMax));
+    segments.push(currentSegment);
   }
 
-  return segments.join(" ");
+  return segments;
+}
+
+export function buildPath(
+  fn: (x: number) => number,
+  xMin: number,
+  xMax: number,
+  viewXMin: number,
+  viewXMax: number,
+  viewYMin: number,
+  viewYMax: number,
+  steps = 400,
+  breakAt?: number
+): string {
+  return sampleSegments(fn, xMin, xMax, steps, breakAt)
+    .map((points) => pointsToPath(points, viewXMin, viewXMax, viewYMin, viewYMax))
+    .join(" ");
 }
 
 export function buildIntegralPath(
@@ -172,31 +190,16 @@ export function buildIntegralPath(
   viewXMin: number,
   viewXMax: number,
   viewYMin: number,
-  viewYMax: number
+  viewYMax: number,
+  breakAt?: number
 ): string {
-  const steps = 200;
-  const dx = (b - a) / steps;
-  const zeroY = mapCoordY(0, viewYMin, viewYMax);
-
-  const topPoints: Point[] = [];
-  for (let i = 0; i <= steps; i++) {
-    const x = a + i * dx;
-    let y: number;
-    try {
-      y = fn(x);
-    } catch {
-      y = 0;
-    }
-    if (!isFinite(y) || Math.abs(y) > 1e6) y = 0;
-    topPoints.push({ x, y });
-  }
-
-  const pathTop = topPoints
-    .map(
-      (p, i) =>
-        `${i === 0 ? "M" : "L"}${mapCoordX(p.x, viewXMin, viewXMax).toFixed(2)},${mapCoordY(p.y, viewYMin, viewYMax).toFixed(2)}`
-    )
+  const zeroY = mapCoordY(0, viewYMin, viewYMax).toFixed(2);
+  return sampleSegments(fn, a, b, 200, breakAt)
+    .map((points) => {
+      const top = pointsToPath(points, viewXMin, viewXMax, viewYMin, viewYMax);
+      const firstX = mapCoordX(points[0]!.x, viewXMin, viewXMax).toFixed(2);
+      const lastX = mapCoordX(points.at(-1)!.x, viewXMin, viewXMax).toFixed(2);
+      return `${top} L${lastX},${zeroY} L${firstX},${zeroY} Z`;
+    })
     .join(" ");
-
-  return `${pathTop} L${mapCoordX(b, viewXMin, viewXMax).toFixed(2)},${zeroY.toFixed(2)} L${mapCoordX(a, viewXMin, viewXMax).toFixed(2)},${zeroY.toFixed(2)} Z`;
 }

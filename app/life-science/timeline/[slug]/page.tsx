@@ -2,13 +2,17 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { withCanonicalPath } from "@/lib/article-canonical";
+import { bibliographyToJsonLd } from "@/lib/citations";
 import {
-  getAllTimelineEvents,
+  getTimelineChronology,
   getTimelineEventById,
   timelineFigureLabel,
 } from "@/subjects/life-science/lib/timeline-events";
 import { DeepReading } from "@/subjects/life-science/components/DeepReading";
 import { getEventDetailForTimeline } from "@/subjects/life-science/lib/event-detail";
+import { timelineSelectionHref } from "@/subjects/life-science/lib/timeline-events/links";
+import { getEvidenceForTimeline } from "@/subjects/life-science/lib/reading-context";
+import { LifeScienceContextLinks } from "@/subjects/life-science/components/LifeScienceContextLinks";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { TableOfContents } from "@/components/TableOfContents";
 import { SITE_URL } from "@/lib/constants";
@@ -55,7 +59,7 @@ export default async function TimelineEventDetailPage({ params }: Props) {
   if (!event) notFound();
 
   const eventDetail = getEventDetailForTimeline(slug);
-  const allEvents = getAllTimelineEvents();
+  const allEvents = getTimelineChronology().map(({ event }) => event);
   const currentIndex = allEvents.findIndex((e) => e.id === slug);
   const prev = currentIndex > 0 ? allEvents[currentIndex - 1] : null;
   const next = currentIndex < allEvents.length - 1 ? allEvents[currentIndex + 1] : null;
@@ -68,6 +72,12 @@ export default async function TimelineEventDetailPage({ params }: Props) {
     title: `${event.event}（${event.era}）`,
     description: eventDetail?.summary ?? event.detail,
     url: `${SITE_URL}/life-science/timeline/${slug}`,
+    dateModified: eventDetail?.updated,
+    citations: eventDetail
+      ? bibliographyToJsonLd(eventDetail.body)
+      : event.deepReading.citations.map(({ authors, year, title, journal, doi }) =>
+          doi ? `https://doi.org/${doi}` : `${authors} (${year}). ${title}. ${journal}.`
+        ),
     keywords: [
       event.event,
       event.era,
@@ -78,7 +88,7 @@ export default async function TimelineEventDetailPage({ params }: Props) {
 
   return (
     <ArticleLayout
-      backHref="/life-science/timeline"
+      backHref={timelineSelectionHref(event.id)}
       url={`/life-science/timeline/${slug}`}
       backLabel="← 返回进化时间线"
       accent={event.accent}
@@ -109,7 +119,7 @@ export default async function TimelineEventDetailPage({ params }: Props) {
                       <span>
                         <span className="text-fg-secondary group-hover:text-accent-green transition-colors">
                           {r.event}
-                        </span>
+                        </span>{" "}
                         <span className="text-fg-muted ml-1.5 font-mono text-[10px]">{r.era}</span>
                       </span>
                     </Link>
@@ -127,7 +137,8 @@ export default async function TimelineEventDetailPage({ params }: Props) {
                 <li key={e.id}>
                   <Link
                     href={`/life-science/timeline/${e.id}`}
-                    className={`group flex items-start gap-3 text-sm transition-colors ${e.id === slug ? "pointer-events-none" : ""}`}
+                    aria-current={e.id === slug ? "page" : undefined}
+                    className="group flex items-start gap-3 text-sm transition-colors"
                   >
                     <span
                       className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
@@ -138,7 +149,7 @@ export default async function TimelineEventDetailPage({ params }: Props) {
                         className={`transition-colors ${e.id === slug ? "text-accent-green" : "text-fg-secondary group-hover:text-accent-green"}`}
                       >
                         {e.event}
-                      </span>
+                      </span>{" "}
                       <span className="text-fg-muted ml-1.5 font-mono text-[10px]">{e.era}</span>
                     </span>
                   </Link>
@@ -165,6 +176,12 @@ export default async function TimelineEventDetailPage({ params }: Props) {
         </h2>
         <p className="text-fg-secondary leading-relaxed">{event.significance}</p>
       </section>
+
+      <LifeScienceContextLinks
+        id="timeline-evidence"
+        title="证据与专题"
+        links={getEvidenceForTimeline(slug)}
+      />
 
       <section className="mb-12">
         <h2 className="font-display text-fg-primary mb-4 text-xl font-semibold" id="context">

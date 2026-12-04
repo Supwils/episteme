@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useMemo, useCallback, useContext } from "r
 import type { GraphNode, GraphEdge } from "../data/types";
 import type { GraphRenderer, HighlightState, RenderConfig } from "@/lib/graph-engine";
 import type { ForceLayout } from "@/lib/graph-engine";
-import { buildAdjacency, getNodesWithinHops, findShortestPath } from "@/lib/graph-engine";
+import { buildAdjacency, findShortestPath } from "@/lib/graph-engine";
 import { searchNodes } from "@/lib/graph-engine";
 import type { GroupedSearchResult } from "../components/GraphFilterBar";
 import type { GraphA11yAnnouncerProps } from "../components/GraphA11yAnnouncer";
@@ -28,8 +28,13 @@ import { GraphDescriptionsContext } from "../lib/graph-descriptions-context";
 export type EdgeLabelLookup = { get(key: string): string | undefined };
 
 const EMPTY_EMPHASIZED_IDS: ReadonlySet<string> = new Set();
+const EMPTY_PATH: string[] = [];
 // Deferred descriptions must not invalidate canvas highlights when search is idle.
 const EMPTY_SEARCH_RESULTS: Readonly<ReturnType<typeof searchNodes>> = [];
+
+type ConnectionPath =
+  | { kind: "manual"; startId: string; endId: string }
+  | { kind: "tour"; nodes: string[] };
 
 export function useIsMobile() {
   const [isMobile, setIsMobile] = useState(() =>
@@ -51,7 +56,8 @@ export function useGraphState(
   isMobile: boolean,
   emphasizedNodeIds: ReadonlySet<string> = EMPTY_EMPHASIZED_IDS,
   emphasizedEdgeKeys: ReadonlySet<string> = EMPTY_EMPHASIZED_IDS,
-  enablePrerequisitePath = false
+  enablePrerequisitePath = false,
+  crossDomainOnly = false
 ) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -64,25 +70,19 @@ export function useGraphState(
 
   const [isLoading, setIsLoading] = useState(true);
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
-  // Show all 10 domains by default (the old 4-domain default predated the
-  // economics/psychology/CS/political-science/cosmology/mathematics additions,
-  // which left 6 domains hidden until toggled). Users can filter down.
+  const [requestedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [activeDomains, setActiveDomains] = useState<Set<string>>(() => new Set(ALL_DOMAINS));
   const [searchQuery, setSearchQuery] = useState("");
   const [zoom, setZoom] = useState(1);
   const [offsetX, setOffsetX] = useState(0);
   const [offsetY, setOffsetY] = useState(0);
-  const [animatedPath, setAnimatedPath] = useState<string[]>([]);
   const [clusterMode, setClusterMode] = useState(false);
   const [announcerProps, setAnnouncerProps] = useState<Partial<GraphA11yAnnouncerProps>>({});
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [showMinimap, setShowMinimap] = useState(!isMobile);
   const [tooltipNode, setTooltipNode] = useState<GraphNode | null>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
-  const [pathStartId, setPathStartId] = useState<string | null>(null);
-  const [pathEndId, setPathEndId] = useState<string | null>(null);
-  const [pathResult, setPathResult] = useState<string[] | null>(null);
+  const [connectionPath, setConnectionPath] = useState<ConnectionPath | null>(null);
   const descriptions = useContext(GraphDescriptionsContext);
 
   const renderConfig = useMemo<RenderConfig>(
@@ -112,15 +112,47 @@ export function useGraphState(
     return map;
   }, [nodes]);
 
-  // One search pass (top 30) feeds both the grouped result list (top 12) and
-  // the highlight id set — previously the same 960-node scan ran twice.
+  const filteredNodes = useMemo(
+    () => nodes.filter((node) => activeDomains.has(node.domain)),
+    [nodes, activeDomains]
+  );
+  const filteredEdges = useMemo(
+    () =>
+      edges.filter(({ source, target }) => {
+        const sourceDomain = nodeDomainMap.get(source);
+        const targetDomain = nodeDomainMap.get(target);
+        return (
+          sourceDomain !== undefined &&
+          targetDomain !== undefined &&
+          activeDomains.has(sourceDomain) &&
+          activeDomains.has(targetDomain) &&
+          (!crossDomainOnly || sourceDomain !== targetDomain)
+        );
+      }),
+    [activeDomains, crossDomainOnly, edges, nodeDomainMap]
+  );
+  const isNodeVisible = useCallback(
+    (id: string) => {
+      const domain = nodeDomainMap.get(id);
+      return domain !== undefined && activeDomains.has(domain);
+    },
+    [activeDomains, nodeDomainMap]
+  );
+  const selectedNodeId = requestedNodeId && isNodeVisible(requestedNodeId) ? requestedNodeId : null;
+  const selectedNode = selectedNodeId ? (nodeMap.get(selectedNodeId) ?? null) : null;
+
+  useEffect(() => {
+    if (requestedNodeId && !selectedNodeId) setSelectedNodeId(null);
+  }, [requestedNodeId, selectedNodeId]);
+
+  // Scope the candidates before ranking so hidden matches cannot take visible slots.
   const searchRaw = useMemo(() => {
     if (!searchQuery.trim()) return EMPTY_SEARCH_RESULTS;
-    return searchNodes(searchQuery, nodes, { maxResults: 30, descriptions });
-  }, [nodes, searchQuery, descriptions]);
+    return searchNodes(searchQuery, filteredNodes, { maxResults: 30, descriptions });
+  }, [filteredNodes, searchQuery, descriptions]);
 
   const searchResults = useMemo<GroupedSearchResult[]>(() => {
-    const grouped = new Map<string, GroupedSearchResult>();
+    const grouped = new Map<GraphNode["domain"], GroupedSearchResult>();
     for (const result of searchRaw.slice(0, 12)) {
       const domain = result.node.domain;
       let group = grouped.get(domain);
@@ -148,9 +180,8 @@ export function useGraphState(
     return matched;
   }, [emphasizedNodeIds, searchRaw]);
 
-  // Built on first use (a selection or a path): walking 27k edges at mount was
-  // one of the larger pieces of the graph's first render on slow CPUs.
-  const getAdjacency = useMemo(() => {
+  // Tours can cross the reader's domain filters. Build that adjacency only on demand.
+  const getTourAdjacency = useMemo(() => {
     let adjacency: ReturnType<typeof buildAdjacency> | null = null;
     return () => (adjacency ??= buildAdjacency(edges));
   }, [edges]);
@@ -177,65 +208,46 @@ export function useGraphState(
     };
   }, [edges]);
 
+  const manualPath = connectionPath?.kind === "manual" ? connectionPath : null;
+  const tourPath = connectionPath?.kind === "tour" ? connectionPath.nodes : null;
+  const pathEndpointsVisible =
+    manualPath === null || (isNodeVisible(manualPath.startId) && isNodeVisible(manualPath.endId));
+  const pathResult = useMemo(() => {
+    if (!manualPath || !pathEndpointsVisible) return tourPath;
+    return findShortestPath(manualPath.startId, manualPath.endId, buildAdjacency(filteredEdges));
+  }, [filteredEdges, manualPath, pathEndpointsVisible, tourPath]);
+
   const handlePathFind = useCallback(
     (startId: string, endId: string) => {
-      setPathStartId(startId);
-      setPathEndId(endId);
-      const path = findShortestPath(startId, endId, getAdjacency());
-      setPathResult(path);
-      setAnimatedPath(path ?? []);
+      if (startId !== endId && isNodeVisible(startId) && isNodeVisible(endId)) {
+        setConnectionPath({ kind: "manual", startId, endId });
+      }
     },
-    [getAdjacency]
+    [isNodeVisible]
   );
 
-  // Stitch a curated thought tour into one real path by shortest-pathing
-  // between consecutive existing waypoints. Resilient: missing waypoints or
-  // unreachable segments are skipped rather than breaking the whole tour.
+  // The story remains available when its visible waypoints cannot form a single chain.
   const handleTourSelect = useCallback(
     (waypoints: string[]) => {
       const present = waypoints.filter((id) => nodeMap.has(id));
-      if (present.length < 2) return;
       const full: string[] = [];
       for (let i = 0; i < present.length - 1; i++) {
-        const seg = findShortestPath(present[i]!, present[i + 1]!, getAdjacency());
-        if (!seg) continue;
+        const seg = findShortestPath(present[i]!, present[i + 1]!, getTourAdjacency());
+        if (!seg) {
+          setConnectionPath(null);
+          return;
+        }
         const piece = full.length === 0 ? seg : seg.slice(1);
         full.push(...piece);
       }
-      if (full.length < 2) return;
-      setPathStartId(full[0]!);
-      setPathEndId(full[full.length - 1]!);
-      setPathResult(full);
-      setAnimatedPath(full);
+      setConnectionPath(full.length > 1 ? { kind: "tour", nodes: full } : null);
     },
-    [getAdjacency, nodeMap]
+    [getTourAdjacency, nodeMap]
   );
 
   const handlePathClear = useCallback(() => {
-    setPathStartId(null);
-    setPathEndId(null);
-    setPathResult(null);
-    setAnimatedPath([]);
+    setConnectionPath(null);
   }, []);
-
-  const filteredNodes = useMemo(
-    () => nodes.filter((n) => activeDomains.has(n.domain)),
-    [nodes, activeDomains]
-  );
-
-  const filteredEdges = useMemo(
-    () =>
-      edges.filter((e) => {
-        const sd = nodeDomainMap.get(e.source);
-        const td = nodeDomainMap.get(e.target);
-        return (
-          sd !== undefined && td !== undefined && activeDomains.has(sd) && activeDomains.has(td)
-        );
-      }),
-    [edges, nodeDomainMap, activeDomains]
-  );
-
-  const selectedNode = selectedNodeId ? (nodeMap.get(selectedNodeId) ?? null) : null;
 
   const prerequisitePathIds = useMemo(
     () =>
@@ -248,22 +260,23 @@ export function useGraphState(
     () => prerequisitePathIds.flatMap((id) => (nodeMap.has(id) ? [nodeMap.get(id)!] : [])),
     [nodeMap, prerequisitePathIds]
   );
-  const activePath = prerequisitePathIds.length > 1 ? prerequisitePathIds : animatedPath;
-
-  const connectedNodes = useMemo<GraphNode[]>(() => {
-    if (!selectedNodeId) return [];
-    const ids = new Set<string>();
-    for (const edge of edges) {
-      if (edge.source === selectedNodeId) ids.add(edge.target);
-      if (edge.target === selectedNodeId) ids.add(edge.source);
-    }
-    return nodes.filter((n) => ids.has(n.id));
-  }, [selectedNodeId, edges, nodes]);
+  const activePath = manualPath
+    ? (pathResult ?? EMPTY_PATH)
+    : prerequisitePathIds.length > 1
+      ? prerequisitePathIds
+      : (tourPath ?? EMPTY_PATH);
 
   const connectedEdges = useMemo<GraphEdge[]>(() => {
     if (!selectedNodeId) return [];
-    return edges.filter((e) => e.source === selectedNodeId || e.target === selectedNodeId);
-  }, [selectedNodeId, edges]);
+    return filteredEdges.filter((e) => e.source === selectedNodeId || e.target === selectedNodeId);
+  }, [selectedNodeId, filteredEdges]);
+
+  const connectedNodes = useMemo<GraphNode[]>(() => {
+    const ids = new Set(
+      connectedEdges.map(({ source, target }) => (source === selectedNodeId ? target : source))
+    );
+    return ids.size ? filteredNodes.filter(({ id }) => ids.has(id)) : [];
+  }, [connectedEdges, filteredNodes, selectedNodeId]);
 
   const highlightState = useMemo<HighlightState>(() => {
     const hasPath = activePath.length > 1;
@@ -276,20 +289,12 @@ export function useGraphState(
       return { nodeIds: new Set(), edgeKeys: new Set(), pathNodes: [], dimAlpha: 1 };
     }
     const highlightedNodeIds = new Set(emphasizedNodeIds);
-    if (selectedNodeId) {
-      for (const nodeId of getNodesWithinHops(selectedNodeId, 1, getAdjacency())) {
-        highlightedNodeIds.add(nodeId);
-      }
-    }
     const highlightedEdgeKeys = new Set(emphasizedEdgeKeys);
     if (selectedNodeId) {
-      for (const edge of edges) {
-        if (
-          (edge.source === selectedNodeId && highlightedNodeIds.has(edge.target)) ||
-          (edge.target === selectedNodeId && highlightedNodeIds.has(edge.source))
-        ) {
-          highlightedEdgeKeys.add(`${edge.source}->${edge.target}`);
-        }
+      highlightedNodeIds.add(selectedNodeId);
+      for (const node of connectedNodes) highlightedNodeIds.add(node.id);
+      for (const edge of connectedEdges) {
+        highlightedEdgeKeys.add(`${edge.source}->${edge.target}`);
       }
     }
     if (hasPath) {
@@ -305,11 +310,18 @@ export function useGraphState(
       pathNodes: activePath,
       dimAlpha: 0.3,
     };
-  }, [selectedNodeId, getAdjacency, edges, activePath, emphasizedNodeIds, emphasizedEdgeKeys]);
+  }, [
+    selectedNodeId,
+    connectedEdges,
+    connectedNodes,
+    activePath,
+    emphasizedNodeIds,
+    emphasizedEdgeKeys,
+  ]);
 
   const nodeCounts = useMemo(() => computeNodeCounts(nodes, activeDomains), [nodes, activeDomains]);
 
-  const edgeCounts = useMemo(() => computeEdgeCounts(edges), [edges]);
+  const edgeCounts = useMemo(() => computeEdgeCounts(filteredEdges), [filteredEdges]);
 
   // Recompute once the force layout has populated positions (isLoading flips
   // false after positionsRef is filled). With an empty-deps array this used to
@@ -365,18 +377,18 @@ export function useGraphState(
   const hoveredNodeConnectedCount = useMemo(() => {
     if (!hoveredNodeId) return 0;
     let count = 0;
-    for (const edge of edges) {
+    for (const edge of filteredEdges) {
       if (edge.source === hoveredNodeId || edge.target === hoveredNodeId) count++;
     }
     return count;
-  }, [hoveredNodeId, edges]);
+  }, [hoveredNodeId, filteredEdges]);
 
   useEffect(() => {
     if (selectedNode) {
       setAnnouncerProps((prev) => ({
         ...prev,
         selectedLabel: selectedNode.label,
-        selectedType: NODE_TYPE_LABELS[selectedNode.type] ?? selectedNode.type,
+        selectedType: NODE_TYPE_LABELS[selectedNode.type],
         selectedDomain: selectedNode.domain,
       }));
     }
@@ -419,8 +431,6 @@ export function useGraphState(
     setOffsetX,
     offsetY,
     setOffsetY,
-    animatedPath,
-    setAnimatedPath,
     clusterMode,
     setClusterMode,
     announcerProps,
@@ -450,8 +460,9 @@ export function useGraphState(
     viewport,
     minimapNodes,
     hoveredNodeConnectedCount,
-    pathStartId,
-    pathEndId,
+    pathStartId: manualPath?.startId ?? null,
+    pathEndId: manualPath?.endId ?? null,
+    pathEndpointsVisible,
     pathResult,
     handlePathFind,
     handlePathClear,

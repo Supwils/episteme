@@ -2,8 +2,6 @@
  * Shared heading-id rules for MarkdownRenderer anchors and discovery prompts.
  * Keep in sync: article "问问这篇" links must match rendered `id`s.
  */
-import { splitMarkdownFences } from "./markdown-fences";
-
 export function slugifyHeading(text: string): string {
   return text
     .toLowerCase()
@@ -31,17 +29,4 @@ export function takeHeadingId(base: string, used: Set<string>): string {
   const id = `${base}-${n}`;
   used.add(id);
   return id;
-}
-
-export function extractH2Headings(content: string): { text: string; id: string }[] {
-  const used = new Set<string>();
-  const headings: { text: string; id: string }[] = [];
-  const prose = splitMarkdownFences(content).filter((segment) => !segment.fenced);
-  for (const line of prose.flatMap((segment) => segment.text.split("\n"))) {
-    const m = line.match(/^##\s+(.+)$/);
-    if (!m) continue;
-    const parsed = parseHeadingLine(m[1]!.trim());
-    headings.push({ text: parsed.text, id: takeHeadingId(parsed.id, used) });
-  }
-  return headings;
 }

@@ -26,6 +26,8 @@ export interface Article {
    *  search subtitle for engine-driven / frontier / math articles reads this
    *  directly, which is why those domains need no separate generated mirror. */
   titleEn: string;
+  /** Additional title-index terms, kept out of result display and wiki keys. */
+  searchAliases?: string[];
   summary?: string;
   updated?: string;
   status?: string;
@@ -81,6 +83,9 @@ export function readArticleSource(source: ArticleSource): Article {
     throw new Error(`Failed to parse public article: ${source.file}`, { cause });
   }
   const data = parsed.data as Record<string, unknown>;
+  const searchAliases = [str(data.latinName), ...stringList(data.aliases)]
+    .map((alias) => alias.trim())
+    .filter(Boolean);
   return {
     domain: source.domain,
     section: source.section,
@@ -88,11 +93,12 @@ export function readArticleSource(source: ArticleSource): Article {
     url: source.url,
     title: str(data.title) || source.keys.at(-1)!,
     titleEn: englishTitle(data),
+    searchAliases: searchAliases.length ? searchAliases : undefined,
     summary: authorSummary(data),
     updated: updatedDate(data),
     status: str(data.status),
     body: parsed.content,
-    headings: extractHeadings(parsed.content),
+    headings: extractHeadings(parsed.content, source.url),
     keys: source.keys,
     tags: stringList(data.tags),
     relations: articleRelations(data),

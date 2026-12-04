@@ -50,15 +50,21 @@ function collectJsFiles(dir) {
   return files;
 }
 
-function gzipAsset(nextDir, asset) {
-  const assetPath = join(nextDir, asset);
-  if (!statSync(assetPath, { throwIfNoEntry: false })) {
-    throw new Error(`Route manifest references a missing asset: ${asset}`);
-  }
-  return gzipSync(readFileSync(assetPath)).length;
+export function createAssetGzipSizer(nextDir) {
+  const sizes = new Map();
+  return (asset) => {
+    if (sizes.has(asset)) return sizes.get(asset);
+    const assetPath = join(nextDir, asset);
+    if (!statSync(assetPath, { throwIfNoEntry: false })) {
+      throw new Error(`Route manifest references a missing asset: ${asset}`);
+    }
+    const size = gzipSync(readFileSync(assetPath)).length;
+    sizes.set(asset, size);
+    return size;
+  };
 }
 
-export function analyzeRouteAssets(nextDir) {
+export function analyzeRouteAssets(nextDir, measureGzip = createAssetGzipSizer(nextDir)) {
   const manifests = collectManifestFiles(join(nextDir, "server", "app"));
   const assetsByRoute = new Map();
 
@@ -71,12 +77,6 @@ export function analyzeRouteAssets(nextDir) {
       }
       assetsByRoute.set(route, routeAssets);
     }
-  }
-
-  const gzipByAsset = new Map();
-  function measureGzip(asset) {
-    if (!gzipByAsset.has(asset)) gzipByAsset.set(asset, gzipAsset(nextDir, asset));
-    return gzipByAsset.get(asset);
   }
 
   return [...assetsByRoute.entries()]
@@ -94,14 +94,18 @@ export function analyzeRouteAssets(nextDir) {
     .sort((a, b) => a.route.localeCompare(b.route));
 }
 
-export function analyzeJsAssetOwnership(nextDir, routeEntries) {
+export function analyzeJsAssetOwnership(
+  nextDir,
+  routeEntries,
+  measureGzip = createAssetGzipSizer(nextDir)
+) {
   const routeReferencedAssets = new Set(routeEntries.flatMap((entry) => entry.js));
   const allAssets = collectJsFiles(join(nextDir, "static", "chunks")).map((file) =>
     relative(nextDir, file)
   );
   const summarize = (assets) => ({
     assets: assets.sort(),
-    gzip: assets.reduce((total, asset) => total + gzipAsset(nextDir, asset), 0),
+    gzip: assets.reduce((total, asset) => total + measureGzip(asset), 0),
   });
 
   return {

@@ -15,8 +15,10 @@ import RelatedContent from "@/components/RelatedContent";
 import { FractalExplorer } from "@/subjects/mathematics/components/visualizations/FractalExplorer";
 import { TableOfContents } from "@/components/TableOfContents";
 import { ArticleLayout } from "@/components/ArticleLayout";
+import { LabInviteCard } from "@/components/domain/LabInviteCard";
 
 const INTERACTIVE_CONCEPTS = new Set(["derivative", "integral", "limit"]);
+const MATRIX_CONCEPTS = new Set(["linear-algebra", "linear-transformation", "matrix"]);
 
 // These two labs used to be static routes at the article's own URL, which
 // shadowed [slug] and hid the published article. They now open the article,
@@ -154,6 +156,14 @@ export default async function MathConceptDetailPage({
         <div className="border-border-faint bg-bg-panel border p-8 text-center">
           <p className="text-fg-muted text-sm">详细内容正在编写中。</p>
         </div>
+      )}
+
+      {MATRIX_CONCEPTS.has(slug) && (
+        <LabInviteCard
+          href="/mathematics/concepts/matrix-transformer#matrix-composition"
+          label="二维矩阵变换"
+          tease="先剪切再拉伸，和先拉伸再剪切有什么区别？交换两步的顺序，查看基向量的坐标。"
+        />
       )}
 
       {(slug === "probability" || slug === "statistics") && (

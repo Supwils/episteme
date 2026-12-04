@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCorpus, locate, snippet } from "../corpus";
+import { buildCorpus, locate, PASSAGE_SEPARATOR, snippet } from "../corpus";
 
 describe("buildCorpus", () => {
   it("records where each body starts", () => {
@@ -79,5 +79,22 @@ describe("snippet", () => {
 
     const back = snippet(corpus, 3, 3, 20);
     expect(back.text).not.toContain("后一篇");
+  });
+
+  it("keeps context within the matched passage", () => {
+    const passage = "命中句所在的段落。";
+    const corpus = buildCorpus([["前一段", passage, "后一段"].join(PASSAGE_SEPARATOR)]);
+    expect(snippet(corpus, corpus.text.indexOf(passage), 3, 40)).toEqual({
+      text: passage,
+      matchStart: 0,
+    });
+  });
+
+  it.each(["😀", "q\u0301", "👩🏽‍🔬"])("preserves %s at either context edge", (grapheme) => {
+    const passage = `${grapheme}命中${grapheme}`;
+    const corpus = buildCorpus([passage]);
+    const excerpt = snippet(corpus, grapheme.length, 2, 1);
+    expect(excerpt).toEqual({ text: passage, matchStart: grapheme.length });
+    expect(excerpt.text.slice(excerpt.matchStart, excerpt.matchStart + 2)).toBe("命中");
   });
 });

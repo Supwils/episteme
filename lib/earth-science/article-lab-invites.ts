@@ -3,7 +3,7 @@ import type { LabInviteData } from "@/lib/lab-invite";
 const WATER_BALANCE: LabInviteData = {
   href: "/earth-science/water-balance-lab",
   label: "水量平衡示意",
-  tease: "改降水、蒸散发和径流，看储蓄项怎么变。不是气候预测。",
+  tease: "算一笔水量账，再看相同雨量均匀分布或集中在雨季时，土壤储水怎样变化。",
 };
 
 const BY_SLUG: Record<string, LabInviteData> = {

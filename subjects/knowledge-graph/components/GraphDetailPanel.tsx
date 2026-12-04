@@ -18,12 +18,14 @@ type GraphDetailPanelProps = {
   connectedNodes: GraphNode[];
   connectedEdges: GraphEdge[];
   prerequisitePathNodes: GraphNode[];
+  sceneNodeIds: ReadonlySet<string>;
   frontierState?: KnowledgeFrontierNodeState;
   frontierGapNodes?: readonly GraphNode[];
   onSetMastered?: (mastered: boolean) => void;
   curatedPath?: CuratedLearningPath;
   onClose: () => void;
   onNodeClick: (nodeId: string) => void;
+  onTraceStepClick: (nodeId: string) => void;
   isMobile?: boolean;
 };
 
@@ -32,12 +34,14 @@ export const GraphDetailPanel = memo(function GraphDetailPanel({
   connectedNodes,
   connectedEdges,
   prerequisitePathNodes,
+  sceneNodeIds,
   frontierState,
   frontierGapNodes = [],
   onSetMastered,
   curatedPath,
   onClose,
   onNodeClick,
+  onTraceStepClick,
   isMobile = false,
 }: GraphDetailPanelProps) {
   const reducedMotion = useReducedMotion();
@@ -227,8 +231,9 @@ export const GraphDetailPanel = memo(function GraphDetailPanel({
                 <LearningPathTrace
                   selectedNodeId={node.id}
                   nodes={prerequisitePathNodes}
+                  sceneNodeIds={sceneNodeIds}
                   curatedPath={curatedPath}
-                  onNodeClick={onNodeClick}
+                  onNodeClick={onTraceStepClick}
                 />
                 <NodeActions node={node} />
                 <ConnectedNodes

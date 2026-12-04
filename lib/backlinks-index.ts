@@ -132,6 +132,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "地层与出土情境",
     },
     {
+      url: "/life-science/species/dickinsonia",
+      title: "狄更逊虫",
+    },
+    {
       url: "/anthropology/comparison-and-ethics/excavation-records",
       title: "发掘记录",
     },
@@ -142,6 +146,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/prehistory-and-archaeology/archaeological-dating",
       title: "考古测年",
+    },
+    {
+      url: "/life-science/species/lepidodendron",
+      title: "鳞木",
     },
     {
       url: "/sociology/methods/nyc-311-what-a-report-counts",
@@ -766,6 +774,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/anthropology/prehistory-and-archaeology/stratigraphy-and-context": [
     {
+      url: "/life-science/species/peking-man",
+      title: "北京猿人",
+    },
+    {
       url: "/anthropology/material-culture/chaine-operatoire-is-a-sequence",
       title: "操作链是工序",
     },
@@ -782,8 +794,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "古埃及前王朝",
     },
     {
+      url: "/life-science/species/archaeopteris",
+      title: "古蕨",
+    },
+    {
+      url: "/life-science/species/haikouichthys",
+      title: "海口鱼",
+    },
+    {
       url: "/anthropology/prehistory-and-archaeology/archaeological-dating",
       title: "考古测年",
+    },
+    {
+      url: "/life-science/species/lepidodendron",
+      title: "鳞木",
     },
     {
       url: "/anthropology/prehistory-and-archaeology/walrus-ivory-beyond-norse-greenland",
@@ -798,6 +822,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "取样与缺失",
     },
     {
+      url: "/life-science/species/sahelanthropus",
+      title: "萨赫勒人猿",
+    },
+    {
       url: "/anthropology/prehistory-and-archaeology/sweet-track-timber-path",
       title: "萨默塞特湿地里，一条木路为何横跨水面",
     },
@@ -806,8 +834,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "三期论不是世界阶梯",
     },
     {
+      url: "/life-science/species/spriggina",
+      title: "斯普里格蠕虫",
+    },
+    {
       url: "/anthropology/material-culture/pottery-and-style",
       title: "陶器与风格",
+    },
+    {
+      url: "/life-science/species/tiktaalik",
+      title: "提塔利克鱼",
     },
     {
       url: "/linguistics/writing-systems/origin-of-writing",
@@ -1668,8 +1704,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/arts/frontier/heritage-science-imaging": [
     {
+      url: "/life-science/species/pakicetus",
+      title: "巴基鲸",
+    },
+    {
       url: "/arts/methods/conservation-science",
       title: "保护科学：让作品活过时间",
+    },
+    {
+      url: "/life-science/species/peking-man",
+      title: "北京猿人",
     },
     {
       url: "/arts/methods/sunflowers-chrome-yellow-changes",
@@ -1678,6 +1722,46 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/光学--why-a-soap-film-turns-black-before-it-breaks",
       title: "肥皂膜变黑了，怎么知道它还没破？",
+    },
+    {
+      url: "/life-science/species/grypania",
+      title: "格里帕尼螺旋",
+    },
+    {
+      url: "/life-science/species/haikouichthys",
+      title: "海口鱼",
+    },
+    {
+      url: "/life-science/species/confuciusornis",
+      title: "孔子鸟",
+    },
+    {
+      url: "/life-science/species/cyanobacteria",
+      title: "蓝细菌",
+    },
+    {
+      url: "/life-science/species/bangiomorpha",
+      title: "拟红毛菜",
+    },
+    {
+      url: "/life-science/species/sahelanthropus",
+      title: "萨赫勒人猿",
+    },
+    {
+      url: "/life-science/species/archaeopteryx",
+      title: "始祖鸟",
+    },
+    {
+      url: "/life-science/species/spriggina",
+      title: "斯普里格蠕虫",
+    },
+    {
+      url: "/life-science/species/tiktaalik",
+      title: "提塔利克鱼",
+    },
+    {
+      url: "/life-science/species/sinosauropteryx",
+      title: "中华龙鸟",
     },
   ],
   "/arts/frontier/museum-restitution-digital-repatriation": [
@@ -4102,8 +4186,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/chemistry/concepts/isotope-is-the-same-element": [
     {
+      url: "/life-science/species/peking-man",
+      title: "北京猿人",
+    },
+    {
+      url: "/life-science/species/bangiomorpha",
+      title: "拟红毛菜",
+    },
+    {
       url: "/chemistry/concepts/isotope-pattern-mass-spectrum-workshop",
       title: "同位素峰簇：从峰高推回原子数",
+    },
+    {
+      url: "/life-science/species/ambulocetus",
+      title: "游走鲸",
     },
   ],
   "/chemistry/concepts/isotope-pattern-mass-spectrum-workshop": [
@@ -4140,6 +4236,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/frontier/carbon-storage-geology",
       title: "地质碳封存：怎样跟踪地下的二氧化碳",
+    },
+    {
+      url: "/life-science/species/dickinsonia",
+      title: "狄更逊虫",
     },
     {
       url: "/chemistry/concepts/electroanalytical-chemistry",
@@ -4902,6 +5002,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/lavoisier-oxygen-revolution",
       title: "拉瓦锡的氧化学革命（1789）",
+    },
+    {
+      url: "/life-science/species/cyanobacteria",
+      title: "蓝细菌",
     },
     {
       url: "/life-science/species/deinococcus",
@@ -24324,6 +24428,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "发酵",
     },
     {
+      url: "/life-science/species/archaeopteris",
+      title: "古蕨",
+    },
+    {
       url: "/life-science/knowledge-base/分子生物学--photosynthesis",
       title: "光合作用：把电子、碳和能量三本账对齐",
     },
@@ -24350,6 +24458,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/buffer-systems",
       title: "缓冲体系",
+    },
+    {
+      url: "/life-science/species/meganeuropsis",
+      title: "巨脉蜻蜓",
     },
     {
       url: "/life-science/species/mycorrhiza",
@@ -24426,6 +24538,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/media/fresco-and-wall-painting",
       title: "湿壁画与墙面传统",
+    },
+    {
+      url: "/life-science/species/hyracotherium",
+      title: "始祖马",
     },
     {
       url: "/chemistry/frontier/carbon-capture-chemistry",
@@ -25396,12 +25512,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "1976年，两根南印度洋岩芯怎样显出冰期节奏",
     },
     {
+      url: "/life-science/species/pakicetus",
+      title: "巴基鲸",
+    },
+    {
       url: "/earth-science/processes/glaciation-ice-ages",
       title: "冰川退了，冰为什么还在向下游流",
     },
     {
       url: "/earth-science/concepts/geologic-time-scale",
       title: "地质年代表",
+    },
+    {
+      url: "/life-science/species/dickinsonia",
+      title: "狄更逊虫",
     },
     {
       url: "/anthropology/comparison-and-ethics/excavation-records",
@@ -25412,8 +25536,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "飞行的进化：昆虫、翼龙、鸟与蝙蝠",
     },
     {
+      url: "/life-science/species/grypania",
+      title: "格里帕尼螺旋",
+    },
+    {
       url: "/earth-science/concepts/paleontology-and-fossils",
       title: "古生物学与化石记录",
+    },
+    {
+      url: "/life-science/species/haikouichthys",
+      title: "海口鱼",
     },
     {
       url: "/earth-science/event-analyses/hess-1962-seafloor-spreading",
@@ -25440,12 +25572,32 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "景观与居住",
     },
     {
+      url: "/life-science/species/meganeuropsis",
+      title: "巨脉蜻蜓",
+    },
+    {
       url: "/anthropology/prehistory-and-archaeology/archaeological-dating",
       title: "考古测年",
     },
     {
       url: "/cosmology/knowledge-base/太空探索--space-telescopes-as-time-machines",
       title: "空间望远镜：把宇宙变成时间机器",
+    },
+    {
+      url: "/life-science/species/cyanobacteria",
+      title: "蓝细菌",
+    },
+    {
+      url: "/life-science/species/lepidodendron",
+      title: "鳞木",
+    },
+    {
+      url: "/life-science/species/bangiomorpha",
+      title: "拟红毛菜",
+    },
+    {
+      url: "/life-science/species/anomalocaris",
+      title: "奇虾",
     },
     {
       url: "/anthropology/comparison-and-ethics/sampling-and-absence",
@@ -25460,8 +25612,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "人类起源",
     },
     {
+      url: "/life-science/species/hyracotherium",
+      title: "始祖马",
+    },
+    {
+      url: "/life-science/species/archaeopteryx",
+      title: "始祖鸟",
+    },
+    {
       url: "/chemistry/milestones/the-plastics-age",
       title: "塑料时代（1907）",
+    },
+    {
+      url: "/life-science/species/tiktaalik",
+      title: "提塔利克鱼",
     },
     {
       url: "/earth-science/event-analyses/glomar-challenger-1968-dsdp",
@@ -25476,12 +25640,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "文件系统",
     },
     {
+      url: "/life-science/timeline/great-oxidation",
+      title: "氧气大灾变",
+    },
+    {
+      url: "/life-science/species/ambulocetus",
+      title: "游走鲸",
+    },
+    {
       url: "/life-science/knowledge-base/进化专题--what-early-whale-ankles-reveal-about-kinship",
       title: "早期鲸的脚踝，为什么能说明它和鹿、牛有亲缘？",
     },
     {
       url: "/anthropology/culture-and-method/holism-and-context",
       title: "整体论与语境",
+    },
+    {
+      url: "/life-science/species/sinosauropteryx",
+      title: "中华龙鸟",
     },
   ],
   "/earth-science/concepts/planetary-geology": [
@@ -26020,6 +26196,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "氧化还原反应",
     },
     {
+      url: "/life-science/timeline/great-oxidation",
+      title: "氧气大灾变",
+    },
+    {
       url: "/cosmology/knowledge-base/宇宙学基础--宇宙再电离",
       title: "宇宙再电离",
     },
@@ -26074,10 +26254,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/reactions/photosynthesis",
       title: "光合作用",
-    },
-    {
-      url: "/life-science/timeline/cambrian-explosion",
-      title: "寒武纪大爆发详解",
     },
     {
       url: "/life-science/timeline/great-oxidation",
@@ -35938,6 +36114,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "安全系数：比值、失效模式与概率不能混在一起",
     },
     {
+      url: "/life-science/species/pakicetus",
+      title: "巴基鲸",
+    },
+    {
       url: "/cosmology/knowledge-base/恒星物理--white-dwarf-pulsations-and-a-solid-core",
       title: "白矮星里面有没有结晶，为什么能从星光的起伏找线索？",
     },
@@ -35978,6 +36158,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "飞行的进化：昆虫、翼龙、鸟与蝙蝠",
     },
     {
+      url: "/life-science/species/archaeopteris",
+      title: "古蕨",
+    },
+    {
       url: "/engineering/frontiers/hartford-civic-center-1978",
       title: "哈特福德市政中心：积雪夜里塌下来的双向钢网架",
     },
@@ -36010,8 +36194,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "旧书会发黄，也会一翻就碎，两种变化来自同一件事吗？",
     },
     {
+      url: "/life-science/species/meganeuropsis",
+      title: "巨脉蜻蜓",
+    },
+    {
       url: "/engineering/frontiers/hyatt-regency-walkway-collapse",
       title: "凯悦走廊倒塌：连接改了一笔，载荷翻了一倍",
+    },
+    {
+      url: "/life-science/species/confuciusornis",
+      title: "孔子鸟",
     },
     {
       url: "/engineering/frontiers/quebec-bridge-1907-chord",
@@ -36046,12 +36238,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "冗余：另一条路存在，还必须接得住载荷",
     },
     {
+      url: "/life-science/species/sahelanthropus",
+      title: "萨赫勒人猿",
+    },
+    {
       url: "/universe-physics/knowledge-base/经典物理--why-an-hourglass-runs-at-a-steady-rate",
       title: "沙漏上面越来越空，为什么下面还在匀速落沙",
     },
     {
       url: "/engineering/frontiers/st-francis-dam-1928",
       title: "圣弗朗西斯坝：东岸古滑坡，没有把重力坝证伪",
+    },
+    {
+      url: "/life-science/species/hyracotherium",
+      title: "始祖马",
     },
     {
       url: "/engineering/frontiers/liberty-ship-schenectady-brittle-fracture",
@@ -36064,6 +36264,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/frontiers/vaiont-1963",
       title: "瓦伊昂：左岸滑进库里，站住的拱坝没有把库岸写成安全",
+    },
+    {
+      url: "/life-science/species/microraptor",
+      title: "小盗龙",
     },
     {
       url: "/universe-physics/knowledge-base/经典物理--why-a-starch-suspension-can-harden-on-impact",
@@ -43592,10 +43796,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "珊瑚礁：海洋中的热带雨林",
     },
     {
-      url: "/life-science/timeline/great-oxidation",
-      title: "氧气大灾变",
-    },
-    {
       url: "/life-science/knowledge-base/植物生物学--植物生物学概览",
       title: "植物生物学概览：固定不动的生命如何征服陆地",
     },
@@ -45852,10 +46052,46 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "细菌致病论",
     },
   ],
+  "/life-science/species/ambulocetus": [
+    {
+      url: "/life-science/species/pakicetus",
+      title: "巴基鲸",
+    },
+  ],
+  "/life-science/species/archaeopteris": [
+    {
+      url: "/life-science/species/lepidodendron",
+      title: "鳞木",
+    },
+  ],
   "/life-science/species/axolotl": [
     {
       url: "/life-science/species/immortal-jellyfish",
       title: "灯塔水母",
+    },
+  ],
+  "/life-science/species/bangiomorpha": [
+    {
+      url: "/life-science/species/grypania",
+      title: "格里帕尼螺旋",
+    },
+    {
+      url: "/life-science/species/cyanobacteria",
+      title: "蓝细菌",
+    },
+    {
+      url: "/life-science/timeline/great-oxidation",
+      title: "氧气大灾变",
+    },
+  ],
+  "/life-science/species/confuciusornis": [
+    {
+      url: "/life-science/species/archaeopteryx",
+      title: "始祖鸟",
+    },
+    {
+      url: "/life-science/species/microraptor",
+      title: "小盗龙",
     },
   ],
   "/life-science/species/coral": [
@@ -45872,10 +46108,42 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "三大类岩石",
     },
   ],
+  "/life-science/species/cyanobacteria": [
+    {
+      url: "/life-science/timeline/great-oxidation",
+      title: "氧气大灾变",
+    },
+  ],
   "/life-science/species/deinococcus": [
     {
       url: "/life-science/species/tardigrade",
       title: "水熊虫",
+    },
+  ],
+  "/life-science/species/dickinsonia": [
+    {
+      url: "/life-science/species/spriggina",
+      title: "斯普里格蠕虫",
+    },
+  ],
+  "/life-science/species/grypania": [
+    {
+      url: "/life-science/species/bangiomorpha",
+      title: "拟红毛菜",
+    },
+  ],
+  "/life-science/species/haikouichthys": [
+    {
+      url: "/life-science/species/grypania",
+      title: "格里帕尼螺旋",
+    },
+    {
+      url: "/life-science/timeline/cambrian-explosion",
+      title: "寒武纪大爆发详解",
+    },
+    {
+      url: "/life-science/species/anomalocaris",
+      title: "奇虾",
     },
   ],
   "/life-science/species/honeybee": [
@@ -45896,6 +46164,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/frontier/aging-plasticity",
       title: "衰老的可塑性——重编程、衰老细胞清除与长寿生物学",
+    },
+  ],
+  "/life-science/species/microraptor": [
+    {
+      url: "/life-science/species/confuciusornis",
+      title: "孔子鸟",
+    },
+    {
+      url: "/life-science/species/archaeopteryx",
+      title: "始祖鸟",
+    },
+    {
+      url: "/life-science/species/sinosauropteryx",
+      title: "中华龙鸟",
     },
   ],
   "/life-science/species/mycorrhiza": [
@@ -45992,10 +46274,42 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "西方蜜蜂",
     },
   ],
+  "/life-science/species/pakicetus": [
+    {
+      url: "/life-science/species/ambulocetus",
+      title: "游走鲸",
+    },
+  ],
+  "/life-science/species/sahelanthropus": [
+    {
+      url: "/life-science/species/peking-man",
+      title: "北京猿人",
+    },
+  ],
+  "/life-science/species/sinosauropteryx": [
+    {
+      url: "/life-science/species/haikouichthys",
+      title: "海口鱼",
+    },
+    {
+      url: "/life-science/species/confuciusornis",
+      title: "孔子鸟",
+    },
+    {
+      url: "/life-science/species/microraptor",
+      title: "小盗龙",
+    },
+  ],
   "/life-science/species/slime-mould": [
     {
       url: "/life-science/species/honeybee",
       title: "西方蜜蜂",
+    },
+  ],
+  "/life-science/species/spriggina": [
+    {
+      url: "/life-science/species/dickinsonia",
+      title: "狄更逊虫",
     },
   ],
   "/life-science/species/tardigrade": [
@@ -46006,6 +46320,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/系外行星--系外行星宜居性",
       title: "系外行星宜居性",
+    },
+  ],
+  "/life-science/timeline/cambrian-explosion": [
+    {
+      url: "/life-science/knowledge-base/关键事件--寒武纪大爆发",
+      title: "寒武纪大爆发：生命多样性的突然绽放",
     },
   ],
   "/linguistics/acquisition-and-mind/children-learn-language": [
@@ -49940,8 +50260,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: '暗物质直接探测的"沉默"',
     },
     {
+      url: "/life-science/species/pakicetus",
+      title: "巴基鲸",
+    },
+    {
       url: "/philosophy/experiments/dretske-1970-zebra",
       title: "斑马",
+    },
+    {
+      url: "/life-science/species/peking-man",
+      title: "北京猿人",
     },
     {
       url: "/mathematics/knowledge-base/统计--贝叶斯统计入门",
@@ -49976,6 +50304,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "蛋白质组学：从基因组到功能的桥梁",
     },
     {
+      url: "/life-science/species/dickinsonia",
+      title: "狄更逊虫",
+    },
+    {
       url: "/cosmology/knowledge-base/系外行星--51-pegasi-b-1995",
       title: "飞马座51b：四天周期打开的热木星时代",
     },
@@ -49986,6 +50318,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/gettier-problem",
       title: "盖梯尔问题",
+    },
+    {
+      url: "/life-science/species/grypania",
+      title: "格里帕尼螺旋",
     },
     {
       url: "/medicine/frontier/fair-health-priority-setting",
@@ -50000,12 +50336,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "古登堡怎样用地震波找到核幔边界",
     },
     {
+      url: "/life-science/species/archaeopteris",
+      title: "古蕨",
+    },
+    {
       url: "/arts/methods/provenance-and-attribution",
       title: "归属与来源研究：一幅画的履历与它的作者之谜",
     },
     {
       url: "/economics/concepts/country-macro-diagnostics-forecasting",
       title: "国家宏观诊断与经济预测",
+    },
+    {
+      url: "/life-science/species/haikouichthys",
+      title: "海口鱼",
     },
     {
       url: "/cosmology/knowledge-base/星际介质--褐矮星",
@@ -50040,6 +50384,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "经验论的两个教条：一句话能单独面对经验吗？",
     },
     {
+      url: "/life-science/species/meganeuropsis",
+      title: "巨脉蜻蜓",
+    },
+    {
       url: "/earth-science/events/kelvin-and-the-age-of-the-earth",
       title: "开尔文怎样用地温估算地球年龄",
     },
@@ -50052,12 +50400,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "科学哲学：证据怎样支持一项主张？",
     },
     {
+      url: "/life-science/species/confuciusornis",
+      title: "孔子鸟",
+    },
+    {
       url: "/cosmology/knowledge-base/快速射电暴",
       title: "快速射电暴",
     },
     {
+      url: "/life-science/species/cyanobacteria",
+      title: "蓝细菌",
+    },
+    {
       url: "/economics/debates/rational-expectations",
       title: "理性预期vs适应性预期",
+    },
+    {
+      url: "/life-science/species/lepidodendron",
+      title: "鳞木",
     },
     {
       url: "/life-science/knowledge-base/luria-delbruck-fluctuation",
@@ -50092,8 +50452,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "木星的风吹多深，为什么要量飞船受到的引力？",
     },
     {
+      url: "/life-science/species/bangiomorpha",
+      title: "拟红毛菜",
+    },
+    {
       url: "/education/assessment-and-equity/assessment-as-inference",
       title: "评估即推断：答案与能力之间还有哪些步骤",
+    },
+    {
+      url: "/life-science/species/anomalocaris",
+      title: "奇虾",
     },
     {
       url: "/earth-science/climate-risks/climate-proxy-is-not-a-thermometer",
@@ -50102,6 +50470,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/machines/human-factors-engineering",
       title: "人因工程：信息、动作与接管任务怎样适合真实的人",
+    },
+    {
+      url: "/life-science/species/sahelanthropus",
+      title: "萨赫勒人猿",
     },
     {
       url: "/philosophy/questions/does-god-exist",
@@ -50114,6 +50486,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/isms/positivism",
       title: "实证主义",
+    },
+    {
+      url: "/life-science/species/hyracotherium",
+      title: "始祖马",
+    },
+    {
+      url: "/life-science/species/archaeopteryx",
+      title: "始祖鸟",
     },
     {
       url: "/economics/knowledge-base/market-microstructure",
@@ -50130,6 +50510,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/sleeping-beauty",
       title: "睡美人问题",
+    },
+    {
+      url: "/life-science/species/spriggina",
+      title: "斯普里格蠕虫",
     },
     {
       url: "/mathematics/concepts/stochastic-process",
@@ -50150,6 +50534,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/hempel-ravens",
       title: "乌鸦悖论：一只白鞋提供了什么证据？",
+    },
+    {
+      url: "/life-science/species/microraptor",
+      title: "小盗龙",
     },
     {
       url: "/psychology/knowledge-base/effect-size-and-power",
@@ -50184,6 +50572,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "医学遗传学与基因组医学",
     },
     {
+      url: "/life-science/species/ambulocetus",
+      title: "游走鲸",
+    },
+    {
       url: "/cosmology/knowledge-base/宇宙学观测--宇宙距离阶梯",
       title: "宇宙距离阶梯",
     },
@@ -50214,6 +50606,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/falsification",
       title: "证伪：反例否定的究竟是哪一项？",
+    },
+    {
+      url: "/life-science/species/sinosauropteryx",
+      title: "中华龙鸟",
     },
     {
       url: "/universe-physics/frontier/neutrino-mass-hierarchy",
@@ -50956,6 +51352,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/international-relations/mutually-assured-destruction",
       title: "相互确保毁灭",
+    },
+    {
+      url: "/life-science/species/microraptor",
+      title: "小盗龙",
     },
     {
       url: "/medicine/concepts/cardiovascular-system",
@@ -66224,6 +66624,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "复制危机之后：开放科学如何重塑心理学",
     },
     {
+      url: "/life-science/species/grypania",
+      title: "格里帕尼螺旋",
+    },
+    {
       url: "/chemistry/reactions/grignard-reaction",
       title: "格氏反应",
     },
@@ -66270,6 +66674,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/events/kelvin-and-the-age-of-the-earth",
       title: "开尔文怎样用地温估算地球年龄",
+    },
+    {
+      url: "/life-science/species/confuciusornis",
+      title: "孔子鸟",
     },
     {
       url: "/medicine/events/peptic-ulcer-bacterial-cause",
@@ -66324,6 +66732,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "偏差不是方差",
     },
     {
+      url: "/life-science/species/anomalocaris",
+      title: "奇虾",
+    },
+    {
       url: "/universe-physics/knowledge-base/原子物理--hydrogen-atom-quantum-theory",
       title: "氢原子的量子理论",
     },
@@ -66368,12 +66780,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "斯金纳vs乔姆斯基：语言是学习的吗",
     },
     {
+      url: "/life-science/species/spriggina",
+      title: "斯普里格蠕虫",
+    },
+    {
       url: "/universe-physics/frontier/topological-qubits-majorana",
       title: "拓扑量子比特与马约拉纳费米子",
     },
     {
       url: "/economics/concepts/taylor-rule",
       title: "泰勒规则",
+    },
+    {
+      url: "/life-science/species/tiktaalik",
+      title: "提塔利克鱼",
     },
     {
       url: "/earth-science/event-analyses/glomar-challenger-1968-dsdp",
@@ -66478,6 +66898,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/concepts/political-methodology-behavioralism",
       title: "政治学方法论与行为主义革命",
+    },
+    {
+      url: "/life-science/species/sinosauropteryx",
+      title: "中华龙鸟",
     },
     {
       url: "/economics/knowledge-base/capital-asset-pricing-model",
@@ -97602,10 +98026,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "地球内部结构",
     },
     {
-      url: "/life-science/timeline/cambrian-explosion",
-      title: "寒武纪大爆发详解",
-    },
-    {
       url: "/mathematics/concepts/complexity",
       title: "计算复杂性",
     },
@@ -99832,6 +100252,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "牛奶没有蒸干，为什么会变成能用勺挖起来的酸奶？",
     },
     {
+      url: "/life-science/species/anomalocaris",
+      title: "奇虾",
+    },
+    {
       url: "/chemistry/concepts/why-sparkling-drinks-bubble-in-chains",
       title: "汽水刚倒进玻璃杯，气泡为什么总从几个地方排队上升？",
     },
@@ -99844,6 +100268,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "桥梁：受力路径、风与美学",
     },
     {
+      url: "/life-science/species/archaeopteryx",
+      title: "始祖鸟",
+    },
+    {
+      url: "/life-science/species/microraptor",
+      title: "小盗龙",
+    },
+    {
       url: "/medicine/concepts/cardiovascular-system",
       title: "心血管系统：压力、流量与氧输送怎样连在一起",
     },
@@ -99854,6 +100286,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/星系形成与演化",
       title: "星系形成与演化",
+    },
+    {
+      url: "/life-science/species/ambulocetus",
+      title: "游走鲸",
     },
     {
       url: "/life-science/knowledge-base/进化专题--how-seals-follow-a-wake-with-their-whiskers",

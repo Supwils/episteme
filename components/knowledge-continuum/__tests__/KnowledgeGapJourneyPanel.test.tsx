@@ -201,6 +201,7 @@ describe("KnowledgeGapJourneyPanel", () => {
     expect(screen.getByText("检测到新的路线版本，旧快照尚未改写")).toBeDefined();
     expect(screen.getByRole("status").textContent).toContain("新增：new-step");
     expect(screen.getByRole("status").textContent).toContain("移除：old-step");
+    expect(screen.getByRole("status").textContent).toContain("请先导出路线档案");
     expect(screen.getAllByText("old-step").length).toBeGreaterThan(0);
 
     fireEvent.click(screen.getByRole("button", { name: "继续旧版路线" }));

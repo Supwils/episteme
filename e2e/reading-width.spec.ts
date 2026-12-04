@@ -1,5 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
+const WIDTH_ARTICLE = "/mathematics/theorems/pythagorean-theorem";
+
 const errors = new WeakMap<Page, string[]>();
 test.beforeEach(({ page }) => {
   const messages: string[] = [];
@@ -22,6 +24,12 @@ async function expectContained(page: Page, route: string) {
       { message: route }
     )
     .toBeLessThanOrEqual(1);
+}
+
+async function openWidthExample(page: Page) {
+  await page.goto(WIDTH_ARTICLE);
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  return page.getByRole("math", { name: /^d = \\sqrt\{\(x_2-x_1\)/ });
 }
 
 async function scrollWithKeyboard(page: Page, target: Locator) {
@@ -59,9 +67,7 @@ test("lets the keyboard scroll a long formula and adapts after a width change", 
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("/mathematics/concepts/fractal");
-  await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  const formula = page.getByRole("math", { name: /^\\mathcal\{H\}\^s/ });
+  const formula = await openWidthExample(page);
   await expect(formula).toHaveAttribute("tabindex", "0");
   await expect(formula).toHaveAttribute("data-overflow", "");
   await scrollWithKeyboard(page, formula);
@@ -83,7 +89,7 @@ test("lets the keyboard scroll a long formula and adapts after a width change", 
   await expect(formula).not.toHaveAttribute("tabindex");
   await page.setViewportSize({ width: 320, height: 800 });
   await expect(formula).toHaveAttribute("tabindex", "0");
-  const short = page.getByRole("math", { name: "J_c", exact: true }).first();
+  const short = page.getByRole("math", { name: "a", exact: true }).first();
   await expect(short).not.toHaveAttribute("tabindex");
 });
 
@@ -119,9 +125,7 @@ test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("keeps a long formula readable with native keyboard scrolling", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto("/mathematics/concepts/fractal");
-    await page.evaluate(() => document.fonts.ready.then(() => undefined));
-    const formula = page.getByRole("math", { name: /^\\mathcal\{H\}\^s/ });
+    const formula = await openWidthExample(page);
     await scrollWithKeyboard(page, formula);
     await expectContained(page, "server-rendered formula");
   });

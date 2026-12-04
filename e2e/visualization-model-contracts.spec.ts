@@ -23,7 +23,12 @@ test("bubble-sort demonstration has a linear best case on already sorted bars", 
     Math.random = () => 0.999999;
   });
   await page.goto("/computer-science/algorithms/sorting-algorithms");
-  await page.getByRole("tab", { name: "冒泡排序" }).click();
+  const bubbleSort = page.getByRole("group", { name: "排序算法" }).getByRole("button", {
+    name: "冒泡排序",
+    exact: true,
+  });
+  await bubbleSort.click();
+  await expect(bubbleSort).toHaveAttribute("aria-pressed", "true");
   const bars = page.getByRole("img", { name: /冒泡排序过程/ });
   const count = await bars.locator(":scope > div").count();
   const figure = page.locator("figure").filter({ has: bars });
@@ -63,7 +68,7 @@ async function settledCanvas(canvas: Locator): Promise<string> {
 test("cross-domain edge filtering survives a graph layout rebuild", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/knowledge-graph?level=2&layout=force");
-  const canvas = page.getByRole("img", { name: /知识图谱，包含/ });
+  const canvas = page.getByRole("img", { name: /知识图谱，当前筛选包含/ });
   await expect(canvas).toBeVisible();
   await expect(page.getByText("正在计算力导向布局…")).toBeHidden();
   const enable = page.getByRole("button", { name: "只看跨学科连接" });

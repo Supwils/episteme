@@ -20,7 +20,7 @@ afterEach(() => {
 });
 
 // Each scenario uses a different domain because successful shards are shared.
-function setup(domain: string) {
+function setup(domain: string, article = false) {
   vi.useFakeTimers();
   const href = `/${domain}/concepts/example`;
   let release!: (response: unknown) => void;
@@ -30,7 +30,19 @@ function setup(domain: string) {
     })
   );
   vi.stubGlobal("fetch", fetchMock);
-  const view = render(<WikiLinkPreview href={href} label="预览条目" />);
+  const linkPreview = <WikiLinkPreview href={href} label="预览条目" />;
+  const view = render(
+    article ? (
+      <article className="article-reading-surface">
+        <p>
+          {linkPreview}
+          <a href="/other">其他正文链接</a>
+        </p>
+      </article>
+    ) : (
+      linkPreview
+    )
+  );
   const link = screen.getByRole("link", { name: "预览条目" });
   return {
     ...view,
@@ -185,5 +197,81 @@ describe("wiki preview request lifecycle", () => {
     unmount();
     await act(async () => vi.advanceTimersByTimeAsync(200));
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("keeps a wide preview open across the gap in both directions without covering nearby links", async () => {
+    vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(1440);
+    const { link, finish } = setup("wide-preview", true);
+    const wrapper = link.parentElement!;
+    const article = link.closest("article")!;
+    vi.spyOn(wrapper, "getBoundingClientRect").mockReturnValue(new DOMRect(300, 140, 70, 20));
+    vi.spyOn(link, "getBoundingClientRect").mockReturnValue(new DOMRect(300, 140, 70, 20));
+    vi.spyOn(link.closest("p")!, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(200, 120, 700, 40)
+    );
+    vi.spyOn(article, "getBoundingClientRect").mockReturnValue(new DOMRect(200, 100, 700, 500));
+    fireEvent.mouseEnter(wrapper);
+    await act(async () => vi.advanceTimersByTimeAsync(200));
+    await finish();
+    const preview = screen.getByRole("tooltip");
+    expect(preview.getAttribute("data-placement")).toBe("margin");
+    expect(preview.className).toContain("pointer-events-auto");
+    vi.spyOn(preview, "getBoundingClientRect").mockReturnValue(new DOMRect(924, 120, 256, 110));
+
+    fireEvent.mouseLeave(wrapper, { clientX: 371, clientY: 152 });
+    fireEvent.mouseMove(document.body, { clientX: 630, clientY: 155 });
+    await act(async () => vi.advanceTimersByTimeAsync(2000));
+    expect(screen.getByRole("tooltip")).toBe(preview);
+    fireEvent.mouseMove(preview, { clientX: 940, clientY: 162 });
+    fireEvent.mouseLeave(preview, { clientX: 923, clientY: 156 });
+    fireEvent.mouseMove(document.body, { clientX: 730, clientY: 157 });
+    expect(screen.getByRole("tooltip")).toBe(preview);
+
+    const other = screen.getByRole("link", { name: "其他正文链接" });
+    fireEvent.mouseMove(other, { clientX: 625, clientY: 155 });
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    expect(other.getAttribute("href")).toBe("/other");
+  });
+
+  it("keeps a below-link preview open across its visual area while preserving underlying links", async () => {
+    vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(900);
+    const { link, finish } = setup("below-preview", true);
+    const wrapper = link.parentElement!;
+    vi.spyOn(wrapper, "getBoundingClientRect").mockReturnValue(new DOMRect(100, 120, 50, 20));
+    fireEvent.mouseEnter(wrapper);
+    await act(async () => vi.advanceTimersByTimeAsync(200));
+    await finish();
+    const preview = screen.getByRole("tooltip");
+    expect(preview.className).toContain("pointer-events-none");
+    vi.spyOn(link, "getBoundingClientRect").mockReturnValue(new DOMRect(100, 120, 50, 20));
+    vi.spyOn(preview, "getBoundingClientRect").mockReturnValue(new DOMRect(100, 146, 320, 110));
+
+    fireEvent.mouseLeave(wrapper, { clientX: 125, clientY: 141 });
+    fireEvent.mouseMove(document.body, { clientX: 180, clientY: 144 });
+    expect(screen.getByRole("tooltip")).toBe(preview);
+    fireEvent.mouseMove(document.body, { clientX: 200, clientY: 180 });
+    await act(async () => vi.advanceTimersByTimeAsync(2000));
+    expect(screen.getByRole("tooltip")).toBe(preview);
+    const other = screen.getByRole("link", { name: "其他正文链接" });
+    fireEvent.mouseMove(other, { clientX: 210, clientY: 185 });
+    expect(fireEvent.click(other)).toBe(true);
+    expect(screen.queryByRole("tooltip")).toBeNull();
+  });
+
+  it("dismisses as soon as the pointer leaves the opposite side of the trigger", async () => {
+    vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(900);
+    const { link, finish } = setup("preview-away", true);
+    const wrapper = link.parentElement!;
+    vi.spyOn(wrapper, "getBoundingClientRect").mockReturnValue(new DOMRect(100, 120, 50, 20));
+    vi.spyOn(link, "getBoundingClientRect").mockReturnValue(new DOMRect(100, 120, 50, 20));
+    fireEvent.mouseEnter(wrapper);
+    await act(async () => vi.advanceTimersByTimeAsync(200));
+    await finish();
+    vi.spyOn(screen.getByRole("tooltip"), "getBoundingClientRect").mockReturnValue(
+      new DOMRect(100, 146, 320, 110)
+    );
+
+    fireEvent.mouseLeave(wrapper, { clientX: 125, clientY: 118 });
+    expect(screen.queryByRole("tooltip")).toBeNull();
   });
 });

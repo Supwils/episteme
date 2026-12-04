@@ -4,7 +4,7 @@ import DistributionExplorer from "@/subjects/mathematics/components/visualizatio
 
 export const metadata: Metadata = {
   title: "概率分布探索器 — 数学可视化",
-  description: "交互式探索正态分布、均匀分布、指数分布与二项分布，理解 68-95-99.7 法则与概率计算",
+  description: "计算正态、均匀、指数、二项分布的区间概率，在同一坐标上比较累计分布。",
   openGraph: {
     title: "概率分布探索器 — Episteme · 格致",
     description: "交互式概率分布可视化工具",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function DistributionsPage() {
   return (
-    <div className="w-full px-6 py-12 sm:px-10 sm:py-16 lg:px-16">
+    <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
       <Link
         href="/mathematics/concepts"
         className="text-fg-muted hover:text-accent-indigo mb-6 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.22em] uppercase transition-colors"
@@ -23,15 +23,12 @@ export default function DistributionsPage() {
       </Link>
 
       <header className="mb-10">
-        <p className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.42em] uppercase">
-          mathematics / distributions
-        </p>
         <h1 className="font-display text-fg-primary text-[2.4rem] leading-tight tracking-tight md:text-[3.2rem]">
           概率分布
           <em className="text-accent-indigo italic"> 探索器</em>
         </h1>
         <p className="text-fg-secondary mt-3 max-w-2xl text-sm leading-relaxed">
-          通过交互式可视化理解四种核心概率分布：正态分布的钟形曲线、均匀分布的等概率、指数分布的衰减、二项分布的离散跳跃。拖动参数滑块，观察分布形态如何变化。
+          选择一组分布参数并输入区间端点。连续分布用填色面积表示概率，二项分布用柱子的高度表示每个整数结果的概率。切换到累计概率图，可以在同一坐标上比较四种分布。
         </p>
       </header>
 
@@ -58,6 +55,14 @@ export default function DistributionsPage() {
             </Link>
           ))}
         </div>
+        <p className="text-fg-secondary mt-4 text-sm">
+          <a
+            href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda361.htm"
+            className="underline underline-offset-4"
+          >
+            NIST 统计手册 · 概率密度、概率质量与累计分布
+          </a>
+        </p>
       </div>
     </div>
   );

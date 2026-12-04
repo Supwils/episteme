@@ -1,11 +1,25 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { ArrowUpRight } from "./icons";
+import {
+  PHYSICS_EXPERIMENTS,
+  getExperimentHref,
+  type PhysicsExperimentId,
+} from "@/subjects/physics/lib/experiments";
 import { getContentForTier } from "@/subjects/physics/lib/tier-content";
 import { getSectionConfig } from "@/subjects/physics/lib/section";
+import type { AnyTierId } from "@/subjects/physics/lib/tier";
 import { useUiStore } from "@/subjects/physics/store/useUiStore";
 import { useUniverseStore } from "@/subjects/physics/store/useUniverseStore";
+
+const EXPERIMENT_BY_TIER: Partial<Record<AnyTierId, PhysicsExperimentId>> = {
+  P0: "force-diagram",
+  P1: "thermodynamic-cycles",
+  P2: "wave-visualizer",
+  P4: "double-slit",
+};
 
 export function SubjectCard() {
   const tier = useUniverseStore((state) => state.currentTier);
@@ -14,6 +28,7 @@ export function SubjectCard() {
   const cfg = getSectionConfig(section);
   const meta = cfg.tiers[tier] ?? cfg.tiers[cfg.defaultTier]!;
   const content = getContentForTier(tier);
+  const experiment = PHYSICS_EXPERIMENTS.find(({ id }) => id === EXPERIMENT_BY_TIER[tier]);
 
   const hasAtlas = content !== null;
 
@@ -77,12 +92,23 @@ export function SubjectCard() {
           ) : null}
 
           <div className="border-fg-disabled/30 mt-2 flex items-center justify-between border-t pt-3 md:mt-4 md:pt-4">
-            <span className="text-fg-muted font-mono text-[10px] tracking-[0.28em] uppercase">
-              <span className="md:hidden">{hasAtlas ? "图册" : "待补充"}</span>
-              <span className="hidden md:inline">
-                {hasAtlas ? "atlas entry · 中文" : "atlas pending"}
+            {experiment ? (
+              <Link
+                prefetch={false}
+                href={getExperimentHref(experiment.id)}
+                className="text-accent-cool hover:text-fg-primary focus-visible:outline-accent-cool inline-flex min-h-8 items-center gap-1 text-xs focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                {experiment.title}
+                <ArrowUpRight className="h-3 w-3" />
+              </Link>
+            ) : (
+              <span className="text-fg-muted font-mono text-[10px] tracking-[0.28em] uppercase">
+                <span className="md:hidden">{hasAtlas ? "图册" : "待补充"}</span>
+                <span className="hidden md:inline">
+                  {hasAtlas ? "atlas entry · 中文" : "atlas pending"}
+                </span>
               </span>
-            </span>
+            )}
             <button
               type="button"
               data-open-atlas

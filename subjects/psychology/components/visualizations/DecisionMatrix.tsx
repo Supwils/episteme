@@ -190,7 +190,8 @@ function ResultComparison({ frame, userChoice }: { frame: Frame; userChoice: Cho
       </div>
 
       <p className="text-fg-muted mt-3 text-xs">
-        在获益框架下，{results.A}% 的人选择确定方案；在损失框架下，{results.B}% 的人选择冒险方案。
+        在获益框架下，{FRAMING_STUDY_RESULTS.gain.A}% 的人选择确定方案。在损失框架下，
+        {FRAMING_STUDY_RESULTS.loss.B}% 的人选择冒险方案。
       </p>
     </motion.div>
   );

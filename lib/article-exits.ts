@@ -5,7 +5,7 @@
  *   向旁：本篇「跨域连接」里作者列出的第一个别的学科的条目。
  */
 import ARTICLE_EXITS from "@/generated/article-exits.json";
-import { splitSections, parseNeighbors } from "@/components/markdown/sections";
+import { splitSections, parseNeighbors } from "./markdown-sections";
 import { resolveWikiLink } from "@/lib/wiki-link-index";
 
 export type Exit = { href: string; title: string; level?: number; domain?: string };

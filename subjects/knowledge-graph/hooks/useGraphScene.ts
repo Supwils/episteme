@@ -6,7 +6,6 @@ import type { LayoutConfig } from "@/lib/graph-engine";
 import { buildCognitiveSubgraph } from "../data/cognitive-metadata";
 import { buildCognitiveLayoutPositions, type GraphLayoutMode } from "../lib/cognitive-layout";
 import { buildSpatialGraphProjection } from "../lib/spatial-layout";
-import { buildSpatialDomainSummary } from "../lib/spatial-aggregation";
 import { getCuratedConfluenceBridgeEdges } from "../data/curated-confluences";
 import { buildSceneEdges } from "../lib/graph-scene-model";
 import { CLUSTER_CENTERS } from "../lib/constants";
@@ -77,18 +76,6 @@ export function useGraphScene({
     [layoutMode, spatialRotation, visibleEdges, visibleNodes]
   );
   const spatialFrontDomainId = spatialProjection?.frontDomainId ?? null;
-  const spatialSummary = useMemo(
-    () =>
-      spatialProjection && spatialFrontDomainId
-        ? buildSpatialDomainSummary(
-            visibleNodes,
-            visibleEdges,
-            spatialFrontDomainId,
-            spatialProjection.importanceByNode
-          )
-        : null,
-    [spatialFrontDomainId, spatialProjection, visibleEdges, visibleNodes]
-  );
   const deterministicPositions = spatialProjection?.positions ?? cognitivePositions;
   const forceLayoutConfig = useMemo<Partial<LayoutConfig> | undefined>(
     () =>
@@ -134,7 +121,6 @@ export function useGraphScene({
     visibleNodeIds,
     visibleEdges,
     spatialProjection,
-    spatialSummary,
     deterministicPositions,
     forceLayoutConfig,
     emphasizedNodeIds,

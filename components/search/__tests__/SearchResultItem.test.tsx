@@ -3,13 +3,14 @@ import type { AnchorHTMLAttributes } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SearchResultItem } from "../SearchResultItem";
+import type { SearchResult } from "../types";
 
 vi.mock("next/link", () => ({
   default: (props: AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props} />,
 }));
 afterEach(cleanup);
 
-function setup() {
+function setup(overrides: Partial<SearchResult> = {}) {
   const onClick = vi.fn();
   render(
     <SearchResultItem
@@ -19,6 +20,7 @@ function setup() {
         url: "/philosophy/thinkers/socrates",
         section: "philosophy",
         kind: "thinker",
+        ...overrides,
       }}
       query="苏格拉底"
       isActive={false}
@@ -45,6 +47,31 @@ describe("search result link navigation", () => {
     event.preventDefault();
     fireEvent(link, event);
     expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    "//external.example/",
+    "/another-article",
+    "#",
+    "#\n:~:text=oracle",
+    "#bad%",
+    "#%E0%A4",
+    "#\ud800",
+  ])("keeps the article when a cached body hit carries an invalid fragment %j", (passageHash) => {
+    const url = "/philosophy/concepts/delphi#history";
+    const { link, onClick } = setup({ url, snippet: "oracle", passageHash });
+    expect(link.getAttribute("href")).toBe(url);
+    fireEvent.click(link);
+    expect(onClick).toHaveBeenCalledWith(url);
+  });
+
+  it("leaves a modified click on a valid passage link to the browser", () => {
+    const { link, onClick } = setup({ snippet: "oracle", passageHash: "#:~:text=oracle" });
+    const event = new MouseEvent("click", { bubbles: true, cancelable: true, metaKey: true });
+    fireEvent(link, event);
+    expect(onClick).not.toHaveBeenCalled();
+    expect(event.defaultPrevented).toBe(false);
+    expect(link.getAttribute("href")).toBe("/philosophy/thinkers/socrates#:~:text=oracle");
   });
 
   it("labels body hits with the knowledge domain", () => {

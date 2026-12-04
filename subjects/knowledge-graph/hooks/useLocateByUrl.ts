@@ -15,6 +15,13 @@ import { resolveNodeUrl } from "../components/detail-panel/constants";
 export function findNodeIdByUrl(nodes: readonly GraphNode[], url: string): string | null {
   const findByPath = (href: string) => {
     const paths = articleHrefVariants(href);
+    const hashIndex = href.indexOf("#");
+    if (hashIndex >= 0) {
+      const fragment = href.slice(hashIndex);
+      const sectionPaths = paths.map((path) => `${path}${fragment}`);
+      const section = nodes.find((node) => sectionPaths.includes(resolveNodeUrl(node) ?? ""));
+      if (section) return section.id;
+    }
     return nodes.find((node) => paths.includes(resolveNodeUrl(node) ?? ""))?.id ?? null;
   };
   const directId = findByPath(url);

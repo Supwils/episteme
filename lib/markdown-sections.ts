@@ -3,9 +3,49 @@
  * 结构（破除误解、事实卡、关键洞察……），交给专门的组件渲染。只读标题，
  * 从不改写内容；认不出的段一律按普通叙事渲染。
  */
-import { parseHeadingLine, takeHeadingId } from "@/lib/markdown-heading";
-import { DISCLAIMER, sectionKind, type SectionKind } from "@/lib/article-discovery";
-import { fenceOpening, splitMarkdownFences } from "@/lib/markdown-fences";
+import { parseHeadingLine, takeHeadingId } from "./markdown-heading";
+import { fenceOpening } from "./markdown-fences";
+import { splitMarkdownBlocks } from "./markdown-blocks";
+
+export type SectionKind =
+  | "narrative"
+  | "misconception"
+  | "facts"
+  | "insight"
+  | "quotes"
+  | "cross-domain"
+  | "references"
+  | "keywords";
+
+export const CONCEPT_DEFINITION_HEADING = "概念定义";
+
+// Exact titles keep narrative sections that mention these words from being restyled.
+const KIND_BY_TITLE: Record<string, SectionKind> = {
+  破除误解: "misconception",
+  打破一个常见误解: "misconception",
+  常见误区: "misconception",
+  常见误解: "misconception",
+  事实卡: "facts",
+  核心事实卡: "facts",
+  关键洞察: "insight",
+  经典名言: "quotes",
+  引用: "quotes",
+  原典引文: "quotes",
+  跨域连接: "cross-domain",
+  参考文献: "references",
+  延伸阅读: "references",
+  学术文献: "references",
+  关键词: "keywords",
+};
+
+export function sectionKind(title: string): SectionKind {
+  const bare = title.replace(/^第\s*\d+\s*页\s*·\s*/, "").trim();
+  return Object.hasOwn(KIND_BY_TITLE, bare) ? KIND_BY_TITLE[bare]! : "narrative";
+}
+
+// Scope notices ("本篇……不构成法律建议") often close the 破除误解 section; they
+// are true but they are not the insight, and the body already shows them once.
+export const DISCLAIMER = /不构成[^。！？]*(建议|意见)|仅供(学习|参考)|免责声明/;
 
 export type Heading = { text: string; id: string };
 
@@ -13,64 +53,8 @@ export type Section = {
   heading: Heading | null;
   kind: SectionKind;
   blocks: string[];
+  articleTitle?: true;
 };
-
-/**
- * Footnote ids are any run without `]` or whitespace: the corpus cites
- * `[^1]`, `[^fpp]` and `[^katrin-2022]`. Definitions and references share it,
- * so a definition is never dropped while its references stay raw.
- */
-export const FOOTNOTE_ID = String.raw`[^\]\s]+`;
-const FOOTNOTE_DEFINITION_LINE = new RegExp(String.raw`^\[\^${FOOTNOTE_ID}\]:`);
-
-const HEADING_LINE = /^#{1,4} /;
-export const LIST_ITEM_LINE = /^\s*(?:[-*]|\d+\.)\s/;
-
-/** Fences are already isolated; paired display-math delimiters protect their lines. */
-function togglesVerbatim(line: string): boolean {
-  return (line.match(/\$\$/g)?.length ?? 0) % 2 === 1;
-}
-
-/**
- * Authors sometimes omit the blank line before a heading or a list. CommonMark
- * still starts a new block there, so a glued `## 参考文献` or `- 条目` must not
- * collapse into the paragraph above. Lines inside a formula or fence are verbatim.
- */
-function splitGluedBlock(block: string): string[] {
-  const groups: string[][] = [[]];
-  let verbatim = false;
-  let afterHeading = false;
-  for (const line of block.split("\n")) {
-    const current = groups.at(-1)!;
-    if (!verbatim && current.length > 0) {
-      const heading = HEADING_LINE.test(line);
-      const listStart = LIST_ITEM_LINE.test(line) && !LIST_ITEM_LINE.test(current[0]!);
-      if (heading || afterHeading || listStart) groups.push([]);
-    }
-    groups.at(-1)!.push(line);
-    afterHeading = !verbatim && HEADING_LINE.test(line);
-    if (togglesVerbatim(line)) verbatim = !verbatim;
-  }
-  return groups.map((lines) => lines.join("\n").trim()).filter(Boolean);
-}
-
-/** The corpus separates blocks with blank lines; footnote definitions live elsewhere. */
-export function splitBlocks(content: string): string[] {
-  return splitMarkdownFences(content).flatMap(({ text, fenced }) => {
-    if (fenced) return [text.trim()];
-    return text
-      .split("\n\n")
-      .map((block) =>
-        block
-          .split("\n")
-          .filter((line) => !FOOTNOTE_DEFINITION_LINE.test(line.trim()))
-          .join("\n")
-          .trim()
-      )
-      .filter(Boolean)
-      .flatMap(splitGluedBlock);
-  });
-}
 
 function headingOf(block: string, used: Set<string>): Heading | null {
   // `# ` (demoted to h2) and `## ` open a section; `###` and below stay inside it.
@@ -81,16 +65,25 @@ function headingOf(block: string, used: Set<string>): Heading | null {
 }
 
 /**
- * Splits prose into sections. A leading `# 标题` block is dropped — the page
- * shell owns the document h1. Blocks are otherwise kept verbatim and in order.
+ * The page shell owns the document h1. Legacy articles also use a leading
+ * level-one marker for standard opening sections, which render as h2.
  */
 export function splitSections(content: string, usedHeadingIds: Set<string> = new Set()): Section[] {
-  const blocks = splitBlocks(content);
-  if (blocks[0]?.startsWith("# ") && !blocks[0].includes("\n")) blocks.shift();
+  const blocks = splitMarkdownBlocks(content);
+  const firstAfterEpigraph = blocks.findIndex((block) => !block.startsWith(">"));
+  const opening = blocks[firstAfterEpigraph]?.match(/^# (.+)$/);
+  let retainedTitle = -1;
+  if (opening) {
+    const { text } = parseHeadingLine(opening[1]!.trim());
+    if (text !== CONCEPT_DEFINITION_HEADING && sectionKind(text) === "narrative") {
+      if (firstAfterEpigraph === 0) blocks.shift();
+      else retainedTitle = firstAfterEpigraph;
+    }
+  }
 
   const sections: Section[] = [{ heading: null, kind: "narrative", blocks: [] }];
   let insightSeen = false;
-  for (const block of blocks) {
+  for (const [index, block] of blocks.entries()) {
     const heading = headingOf(block, usedHeadingIds);
     if (!heading) {
       sections.at(-1)!.blocks.push(block);
@@ -102,9 +95,19 @@ export function splitSections(content: string, usedHeadingIds: Set<string> = new
       if (insightSeen) kind = "narrative";
       insightSeen = true;
     }
-    sections.push({ heading, kind, blocks: [] });
+    // A title after an epigraph retains its historical anchor in the article.
+    sections.push({
+      heading,
+      kind,
+      blocks: [],
+      ...(index === retainedTitle && { articleTitle: true }),
+    });
   }
   return sections.filter((section) => section.heading || section.blocks.length > 0);
+}
+
+export function sectionHeadings(sections: readonly Section[]): Heading[] {
+  return sections.flatMap(({ heading }) => (heading ? [heading] : []));
 }
 
 /** `more` holds the fact's further blocks when a bold claim stands alone on its line. */
@@ -203,6 +206,10 @@ export function parseFactCards(block: string): FactCard[] | null {
 }
 
 export type Quote = { text: string; source: string | null };
+
+export function splitEpigraphs(block: string): string[] {
+  return block.split(/\n>\s*\n/);
+}
 
 /** `> 「……」——《书》` → 引文与出处。 */
 export function parseQuote(block: string): Quote | null {

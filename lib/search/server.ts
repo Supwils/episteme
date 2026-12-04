@@ -1,11 +1,10 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import type { ImageLocation, TextFragment } from "./corpus";
 import { getPhraseCorpus, isEmptyPhraseCorpus } from "./corpus-store";
 import { loadEngine, type SearchEngine } from "./engine";
 import { searchPhrasePage } from "./phrase";
 import { normalizePhraseQuery } from "./phrase-query";
 import { normalizeSearchQuery } from "./query";
-import { validateSearchIndexArtifact } from "./validate-artifact";
+import { readTitleIndexArtifact } from "./read-title-index";
 
 // Page both tiers together so a broad title match cannot bury matching passages.
 export const TITLE_LIMIT = 12;
@@ -17,9 +16,13 @@ export interface ServerSearchResult {
   url: string;
   section: string;
   kind: string;
+  preview?: string;
   snippet?: string;
   matchStart?: number;
   matchLength?: number;
+  formulaSectionId?: string | null;
+  imageLocation?: ImageLocation;
+  fragment?: TextFragment;
 }
 
 export interface DomainFacet {
@@ -62,10 +65,7 @@ let engine: SearchEngine | null = null;
 function getTitleEngine(): SearchEngine | null {
   if (engine) return engine;
   try {
-    const artifact = validateSearchIndexArtifact(
-      JSON.parse(readFileSync(join(process.cwd(), "public", "search-index.json"), "utf-8"))
-    );
-    engine = loadEngine(artifact);
+    engine = loadEngine(readTitleIndexArtifact());
   } catch (error) {
     console.error("[search] title index unavailable:", error);
     // A temporary read failure must not disable title search for this process.
@@ -86,13 +86,15 @@ export async function searchEverything(
   const allTitleHits = titleEngine?.search(trimmed, ALL_TITLE_HITS) ?? [];
   const phraseCorpus = normalizePhraseQuery(trimmed) ? await getPhraseCorpus() : null;
 
-  // Body hits answer "which other articles mention it", so an article already
-  // matched by title is not listed (or counted) twice.
+  // A curiosity can link to an article without matching its title or headings.
+  // Only article hits should hide passages at the same URL.
   const body = phraseCorpus
     ? searchPhrasePage(phraseCorpus.corpus, phraseCorpus.docs, trimmed, BODY_LIMIT, {
         section: domain,
         offset: (page - 1) * BODY_LIMIT,
-        exclude: new Set(allTitleHits.map((hit) => hit.url)),
+        exclude: new Set(
+          allTitleHits.filter((hit) => hit.kind !== "curiosity").map((hit) => hit.url)
+        ),
       })
     : { hits: [], sectionCounts: new Map<string, number>() };
 

@@ -2,6 +2,11 @@ import path from "node:path";
 import { readContentBySlug } from "@/lib/content-article";
 import { getDomainContentDir } from "@/lib/content-paths";
 import { personDisplayName } from "@/lib/person-display-name";
+import {
+  EXPERIMENT_PATH,
+  getExperimentHref,
+  type PHYSICS_EXPERIMENTS,
+} from "@/subjects/physics/lib/experiments";
 import type { SearchDocument } from "./types";
 
 const TIER_ROUTES: Record<string, string> = {
@@ -54,16 +59,7 @@ interface PhysicsDialogueData {
 export function indexPhysics(
   cosmosMods: Array<{ default: TierData }>,
   physicsMods: Array<{ default: TierData }>,
-  experimentsDataMod: {
-    PHYSICS_EXPERIMENTS: ReadonlyArray<{
-      id: string;
-      title: string;
-      subtitle: string;
-      year: string;
-      field: string;
-      description: string;
-    }>;
-  } | null,
+  experimentsDataMod: { PHYSICS_EXPERIMENTS: typeof PHYSICS_EXPERIMENTS } | null,
   physicsKbDataMod: { UNIVERSE_PHYSICS_KB_DATA: ReadonlyArray<PhysicsKbData> } | null,
   physicsDialoguesDataMod: {
     UNIVERSE_PHYSICS_DIALOGUES_DATA: ReadonlyArray<PhysicsDialogueData>;
@@ -100,14 +96,24 @@ export function indexPhysics(
   }
 
   if (experimentsDataMod) {
+    docs.push({
+      id: "physics-experiment-catalog",
+      title: "交互实验与物理模型",
+      subtitle: "物理实验室",
+      content: "力学、波动、光学、电学和热力学等互动实验目录。",
+      section: "physics",
+      url: EXPERIMENT_PATH,
+      type: "page",
+    });
     for (const exp of experimentsDataMod.PHYSICS_EXPERIMENTS) {
       docs.push({
         id: `physics-exp-${exp.id}`,
         title: exp.title,
         subtitle: `${exp.year} · ${exp.field}`,
         content: exp.description,
+        preview: exp.description,
         section: "physics",
-        url: "/universe-physics/experiments",
+        url: getExperimentHref(exp.id),
         type: "experiment",
       });
     }

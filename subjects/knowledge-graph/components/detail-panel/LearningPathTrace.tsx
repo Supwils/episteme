@@ -7,6 +7,7 @@ import { Reveal } from "./Reveal";
 type LearningPathTraceProps = {
   selectedNodeId: string;
   nodes: GraphNode[];
+  sceneNodeIds: ReadonlySet<string>;
   curatedPath?: CuratedLearningPath;
   onNodeClick: (nodeId: string) => void;
 };
@@ -14,6 +15,7 @@ type LearningPathTraceProps = {
 export function LearningPathTrace({
   selectedNodeId,
   nodes,
+  sceneNodeIds,
   curatedPath: requestedCuratedPath,
   onNodeClick,
 }: LearningPathTraceProps) {
@@ -46,6 +48,7 @@ export function LearningPathTrace({
           {nodes.map((node, index) => {
             const step = stepMap.get(node.id);
             const isCurrent = node.id === selectedNodeId;
+            const unavailable = !sceneNodeIds.has(node.id);
             return (
               <li key={node.id} className="relative flex gap-3 pb-2 last:pb-0">
                 {index < nodes.length - 1 ? (
@@ -57,8 +60,9 @@ export function LearningPathTrace({
                 <button
                   type="button"
                   onClick={() => onNodeClick(node.id)}
+                  disabled={unavailable}
                   aria-current={isCurrent ? "step" : undefined}
-                  className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] transition-colors ${
+                  className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] transition-colors disabled:opacity-50 ${
                     isCurrent
                       ? "border-accent-gold/50 bg-accent-gold/10 text-accent-gold"
                       : "border-border-faint bg-bg-floating text-fg-muted hover:border-border-strong hover:text-fg-primary"
@@ -71,12 +75,16 @@ export function LearningPathTrace({
                   <button
                     type="button"
                     onClick={() => onNodeClick(node.id)}
-                    className={`text-left text-[12px] font-medium transition-colors ${
+                    disabled={unavailable}
+                    className={`text-left text-[12px] font-medium transition-colors disabled:opacity-50 ${
                       isCurrent ? "text-fg-primary" : "text-fg-secondary hover:text-fg-primary"
                     }`}
                   >
                     {node.label}
                   </button>
+                  {unavailable ? (
+                    <span className="text-fg-muted ml-2 text-[10px]">当前筛选隐藏</span>
+                  ) : null}
                   {step ? (
                     <p className="text-fg-muted mt-0.5 text-[11px] leading-relaxed">
                       {step.transition}

@@ -1,8 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { PRODUCT_EASE } from "../../lib/constants";
+import { useId, useRef, useState } from "react";
 
 type CellType = "animal" | "plant";
 
@@ -13,8 +11,6 @@ interface Organelle {
   color: string;
   function: string;
   details: string[];
-  animalOnly?: boolean;
-  plantOnly?: boolean;
 }
 
 const ORGANELLES: Organelle[] = [
@@ -27,7 +23,7 @@ const ORGANELLES: Organelle[] = [
     details: [
       "含有细胞的遗传物质 DNA",
       "通过核膜与细胞质分离",
-      "核仁负责核糖体 RNA 的合成",
+      "核仁参与核糖体 RNA 的合成和加工",
       "控制细胞的生长、代谢和繁殖",
     ],
   },
@@ -40,7 +36,7 @@ const ORGANELLES: Organelle[] = [
     details: [
       "细胞的「动力工厂」",
       "通过有氧呼吸产生 ATP",
-      "拥有自身的环状 DNA",
+      "通常含有自身的 DNA",
       "内膜折叠形成嵴，增大反应面积",
     ],
   },
@@ -105,7 +101,7 @@ const ORGANELLES: Organelle[] = [
     details: [
       "由 rRNA 和蛋白质组成",
       "读取 mRNA 密码子合成蛋白质",
-      "游离核糖体和附着核糖体功能不同",
+      "合成蛋白质时可处于游离状态或附着在内质网上",
       "原核和真核细胞中都存在",
     ],
   },
@@ -114,7 +110,7 @@ const ORGANELLES: Organelle[] = [
     name: "细胞质",
     nameEn: "Cytoplasm",
     color: "#56b6c2",
-    function: "细胞内液体基质",
+    function: "许多细胞内代谢反应的场所",
     details: [
       "由细胞质基质和细胞器组成",
       "含有水、无机盐和有机分子",
@@ -129,12 +125,11 @@ const ORGANELLES: Organelle[] = [
     color: "#81b29a",
     function: "保护与结构支撑",
     details: [
-      "由纤维素组成，提供刚性支撑",
+      "植物细胞壁含纤维素，提供机械支撑",
       "位于细胞膜外侧",
       "维持细胞形态，防止过度吸水",
-      "是植物细胞特有的结构",
+      "植物细胞壁的组成与真菌、细菌的细胞壁不同",
     ],
-    plantOnly: true,
   },
   {
     id: "chloroplast",
@@ -148,7 +143,6 @@ const ORGANELLES: Organelle[] = [
       "类囊体堆叠形成基粒",
       "拥有自身的 DNA，源于内共生",
     ],
-    plantOnly: true,
   },
   {
     id: "vacuole",
@@ -157,12 +151,11 @@ const ORGANELLES: Organelle[] = [
     color: "#a88adf",
     function: "储存与维持膨压",
     details: [
-      "植物细胞中央大液泡占 90% 体积",
+      "成熟植物细胞的中央液泡可占很大一部分体积",
       "储存水分、离子和营养物质",
       "维持细胞的膨压和形态",
-      "含有色素，可影响花和叶的颜色",
+      "溶解型液泡可分解和回收细胞成分",
     ],
-    plantOnly: true,
   },
 ];
 
@@ -201,8 +194,8 @@ function getAnimalCellShapes(): OrganelleShape[] {
     {
       id: "mitochondria",
       d: "M80,100 C95,85 130,85 140,100 C150,115 145,135 125,140 C105,145 80,135 80,100 Z",
-      labelX: 85,
-      labelY: 215,
+      labelX: 115,
+      labelY: 117,
     },
     {
       id: "er",
@@ -213,20 +206,20 @@ function getAnimalCellShapes(): OrganelleShape[] {
     {
       id: "golgi",
       d: "M100,200 C110,190 140,188 150,195 L155,202 C140,205 115,204 105,208 L108,215 C120,218 145,216 155,222 L150,228 C138,225 112,228 100,230 Z",
-      labelX: 55,
-      labelY: 248,
+      labelX: 123,
+      labelY: 243,
     },
     {
       id: "lysosome",
       d: "M310,220 C325,210 345,215 348,230 C350,245 340,255 325,255 C310,255 300,245 310,220 Z",
-      labelX: 360,
-      labelY: 248,
+      labelX: 327,
+      labelY: 239,
     },
     {
       id: "ribosome",
       d: "M170,240 C178,234 190,234 194,240 C198,246 194,254 184,254 C174,254 168,248 170,240 Z",
-      labelX: 280,
-      labelY: 290,
+      labelX: 184,
+      labelY: 268,
     },
   ];
 }
@@ -266,14 +259,14 @@ function getPlantCellShapes(): OrganelleShape[] {
     {
       id: "chloroplast",
       d: "M310,80 C330,68 355,72 360,88 C365,104 350,115 330,112 C310,110 298,98 310,80 Z",
-      labelX: 360,
-      labelY: 100,
+      labelX: 334,
+      labelY: 95,
     },
     {
       id: "mitochondria",
       d: "M120,65 C132,55 155,55 162,65 C168,75 165,88 150,92 C135,96 115,88 120,65 Z",
-      labelX: 130,
-      labelY: 58,
+      labelX: 142,
+      labelY: 78,
     },
     {
       id: "er",
@@ -284,384 +277,208 @@ function getPlantCellShapes(): OrganelleShape[] {
     {
       id: "golgi",
       d: "M80,230 C90,220 115,218 125,224 L128,230 C115,233 95,232 86,236 L89,242 C100,245 120,243 128,248 L124,254 C112,251 92,254 80,256 Z",
-      labelX: 50,
-      labelY: 240,
-    },
-    {
-      id: "lysosome",
-      d: "M340,240 C350,232 365,236 368,248 C370,260 362,268 350,268 C338,268 332,258 340,240 Z",
-      labelX: 375,
-      labelY: 255,
+      labelX: 105,
+      labelY: 270,
     },
     {
       id: "ribosome",
       d: "M180,60 C186,54 196,54 200,60 C204,66 200,73 192,73 C184,73 178,67 180,60 Z",
-      labelX: 250,
-      labelY: 298,
+      labelX: 193,
+      labelY: 49,
     },
   ];
 }
 
-export function CellExplorer() {
-  const reduce = useReducedMotion();
-  const [cellType, setCellType] = useState<CellType>("animal");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+const CELLS = {
+  animal: { name: "动物细胞", shapes: getAnimalCellShapes() },
+  plant: { name: "植物细胞", shapes: getPlantCellShapes() },
+} as const;
+const CELL_TYPES = ["animal", "plant"] as const;
+const ORGANELLE_BY_ID = new Map(ORGANELLES.map((organelle) => [organelle.id, organelle]));
+const BOUNDARY_IDS = new Set(["cytoplasm", "membrane", "cellwall"]);
+const CHOICE =
+  "border-border-faint bg-bg-near text-fg-secondary hover:text-fg-primary focus-visible:outline-accent-green min-h-11 border focus-visible:outline-2 motion-safe:transition-colors";
 
-  const shapes = useMemo(
-    () => (cellType === "animal" ? getAnimalCellShapes() : getPlantCellShapes()),
-    [cellType]
-  );
-
-  const visibleOrganelles = useMemo(
-    () =>
-      ORGANELLES.filter((o) => {
-        if (cellType === "animal") return !o.plantOnly;
-        return !o.animalOnly;
-      }),
-    [cellType]
-  );
-
-  const selected = useMemo(() => ORGANELLES.find((o) => o.id === selectedId) ?? null, [selectedId]);
-
-  const handleSelect = useCallback((id: string) => {
-    setSelectedId((prev) => (prev === id ? null : id));
-  }, []);
-
-  const handleToggle = useCallback((type: CellType) => {
-    setCellType(type);
-    setSelectedId(null);
-  }, []);
-
+export function CellExplorer({ initialType = "animal" }: { initialType?: CellType }) {
+  const [cellType, setCellType] = useState<CellType>(initialType);
+  const [selection, setSelection] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const buttons = useRef(new Map<string, HTMLButtonElement>());
+  const detailsId = useId();
+  const chartId = useId();
+  const glowId = useId();
+  const { name, shapes } = CELLS[cellType];
   const size = CELL_SIZES[cellType];
+  const selected = selection ? ORGANELLE_BY_ID.get(selection) : undefined;
+
+  function switchCell(type: CellType) {
+    setCellType(type);
+    setHovered(null);
+    setSelection((id) => (CELLS[type].shapes.some((shape) => shape.id === id) ? id : null));
+  }
+
+  function select(id: string) {
+    setSelection((previous) => (previous === id ? null : id));
+  }
 
   return (
-    <div className="w-full">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div className="min-w-0">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-display text-fg-primary text-lg font-semibold">细胞结构探索器</h3>
-          <p className="text-fg-muted mt-1 font-mono text-[11px] tracking-wide">
-            点击细胞器查看详细信息
+          <h3 className="font-display text-fg-primary font-semibold">动植物细胞对照</h3>
+          <p className="text-fg-muted mt-1 text-xs leading-relaxed">
+            选择细胞器查看结构与功能。示意图中的位置和比例会随细胞类型而变化。
           </p>
         </div>
-        <div
-          className="inline-flex rounded-full border p-0.5"
-          style={{ borderColor: "rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.02)" }}
-        >
-          <button
-            onClick={() => handleToggle("animal")}
-            className="rounded-full px-4 py-1.5 font-mono text-[11px] tracking-wide transition-all duration-300"
-            style={{
-              background: cellType === "animal" ? "rgba(224,122,95,0.15)" : "transparent",
-              color: cellType === "animal" ? "#e07a5f" : "var(--color-fg-muted)",
-              border:
-                cellType === "animal" ? "1px solid rgba(224,122,95,0.3)" : "1px solid transparent",
-            }}
-          >
-            动物细胞
-          </button>
-          <button
-            onClick={() => handleToggle("plant")}
-            className="rounded-full px-4 py-1.5 font-mono text-[11px] tracking-wide transition-all duration-300"
-            style={{
-              background: cellType === "plant" ? "rgba(129,178,154,0.15)" : "transparent",
-              color: cellType === "plant" ? "#81b29a" : "var(--color-fg-muted)",
-              border:
-                cellType === "plant" ? "1px solid rgba(129,178,154,0.3)" : "1px solid transparent",
-            }}
-          >
-            植物细胞
-          </button>
+        <div role="group" aria-label="细胞类型" className="flex flex-wrap gap-2">
+          {CELL_TYPES.map((type) => (
+            <button
+              key={type}
+              type="button"
+              aria-controls={chartId}
+              aria-pressed={cellType === type}
+              className={
+                CHOICE +
+                " aria-pressed:border-accent-green/60 aria-pressed:text-fg-primary px-3 text-sm"
+              }
+              onClick={() => switchCell(type)}
+            >
+              {CELLS[type].name}
+            </button>
+          ))}
         </div>
       </div>
 
-      <div className="flex flex-col gap-6 lg:flex-row">
-        <div className="flex-1">
-          <div
-            className="relative overflow-hidden rounded-xl border p-4"
-            style={{
-              borderColor: "rgba(255,255,255,0.06)",
-              background: "rgba(255,255,255,0.02)",
-            }}
+      <div className="grid min-w-0 gap-4">
+        <div className="border-border-faint bg-bg-deep min-w-0 border p-3">
+          <svg
+            id={chartId}
+            viewBox={`0 0 ${size.width} ${size.height}`}
+            className="mx-auto h-auto w-full max-w-md"
+            role="img"
+            aria-label={name + "结构图"}
           >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={cellType}
-                initial={reduce ? {} : { opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={reduce ? {} : { opacity: 0, scale: 0.95 }}
-                transition={{ duration: reduce ? 0 : 0.4, ease: PRODUCT_EASE }}
-              >
-                <svg
-                  viewBox={`0 0 ${size.width} ${size.height}`}
-                  className="mx-auto h-auto w-full max-w-lg"
-                  role="img"
-                  aria-label={cellType === "animal" ? "动物细胞结构图" : "植物细胞结构图"}
+            <defs>
+              <filter id={glowId}>
+                <feGaussianBlur stdDeviation="2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            {shapes.map(({ id, d }) => {
+              const organelle = ORGANELLE_BY_ID.get(id)!;
+              const highlighted = selection === id || hovered === id;
+              const boundary = BOUNDARY_IDS.has(id);
+              return (
+                <path
+                  key={id}
+                  d={d}
+                  fill={organelle.color}
+                  fillOpacity={boundary ? 0.06 : highlighted ? 0.38 : 0.17}
+                  stroke={organelle.color}
+                  strokeWidth={highlighted ? 2.5 : 1.2}
+                  strokeOpacity={highlighted ? 1 : 0.55}
+                  pointerEvents={boundary && id !== "cytoplasm" ? "stroke" : undefined}
+                  filter={highlighted ? `url(#${glowId})` : undefined}
+                  className="cursor-pointer motion-safe:transition-colors"
+                  onClick={() => select(id)}
+                  onPointerEnter={() => setHovered(id)}
+                  onPointerLeave={() => setHovered(null)}
                 >
-                  <defs>
-                    <filter id="organelle-glow">
-                      <feGaussianBlur stdDeviation="3" result="blur" />
-                      <feMerge>
-                        <feMergeNode in="blur" />
-                        <feMergeNode in="SourceGraphic" />
-                      </feMerge>
-                    </filter>
-                    <filter id="soft-shadow">
-                      <feDropShadow
-                        dx="0"
-                        dy="1"
-                        stdDeviation="2"
-                        floodColor="#000"
-                        floodOpacity="0.3"
-                      />
-                    </filter>
-                  </defs>
+                  <title>{organelle.name}</title>
+                </path>
+              );
+            })}
 
-                  {shapes.map((shape) => {
-                    const organelle = ORGANELLES.find((o) => o.id === shape.id);
-                    if (!organelle) return null;
-                    const isSelected = selectedId === shape.id;
-                    const isHovered = hoveredId === shape.id;
-                    const isHighlighted = isSelected || isHovered;
-                    const isBackground =
-                      shape.id === "cytoplasm" ||
-                      shape.id === "membrane" ||
-                      shape.id === "cellwall";
+            {shapes
+              .filter(({ id }) => !BOUNDARY_IDS.has(id))
+              .map(({ id, labelX, labelY }) => (
+                <text
+                  key={id}
+                  x={labelX}
+                  y={labelY}
+                  textAnchor="middle"
+                  className="fill-fg-primary cursor-pointer"
+                  fontSize="12"
+                  onClick={() => select(id)}
+                  onPointerEnter={() => setHovered(id)}
+                  onPointerLeave={() => setHovered(null)}
+                >
+                  {ORGANELLE_BY_ID.get(id)!.name}
+                </text>
+              ))}
+          </svg>
+          <p className="text-fg-muted mt-2 text-center font-mono text-xs">
+            常见直径约 {size.label}
+          </p>
+        </div>
 
-                    return (
-                      <g key={shape.id}>
-                        <motion.path
-                          d={shape.d}
-                          fill={organelle.color}
-                          fillOpacity={isBackground ? 0.06 : isHighlighted ? 0.35 : 0.15}
-                          stroke={organelle.color}
-                          strokeWidth={isSelected ? 2.5 : isHovered ? 2 : 1}
-                          strokeOpacity={isHighlighted ? 0.9 : 0.4}
-                          filter={isHighlighted ? "url(#organelle-glow)" : undefined}
-                          onClick={() => handleSelect(shape.id)}
-                          onMouseEnter={() => setHoveredId(shape.id)}
-                          onMouseLeave={() => setHoveredId(null)}
-                          style={{ cursor: "pointer" }}
-                          initial={reduce ? {} : { pathLength: 0, fillOpacity: 0 }}
-                          animate={{
-                            pathLength: 1,
-                            fillOpacity: isBackground ? 0.06 : isHighlighted ? 0.35 : 0.15,
-                          }}
-                          transition={{
-                            duration: reduce ? 0 : 0.6,
-                            ease: PRODUCT_EASE,
-                            delay: reduce ? 0 : 0.1,
-                          }}
-                        />
-
-                        {isBackground && (
-                          <TransportParticles
-                            color={organelle.color}
-                            path={shape.d}
-                            reduce={reduce ?? false}
-                          />
-                        )}
-                      </g>
-                    );
-                  })}
-
-                  {shapes
-                    .filter((s) => {
-                      const o = ORGANELLES.find((org) => org.id === s.id);
-                      return (
-                        o && s.id !== "cytoplasm" && s.id !== "membrane" && s.id !== "cellwall"
-                      );
-                    })
-                    .map((shape) => {
-                      const organelle = ORGANELLES.find((o) => o.id === shape.id);
-                      if (!organelle) return null;
-                      const isHovered = hoveredId === shape.id;
-                      const isSelected = selectedId === shape.id;
-                      return (
-                        <text
-                          key={`label-${shape.id}`}
-                          x={shape.labelX}
-                          y={shape.labelY}
-                          textAnchor="middle"
-                          fill={organelle.color}
-                          fontSize="9"
-                          fontFamily="monospace"
-                          opacity={isHovered || isSelected ? 1 : 0.7}
-                          style={{ pointerEvents: "none" }}
-                        >
-                          {organelle.name}
-                        </text>
-                      );
-                    })}
-                </svg>
-              </motion.div>
-            </AnimatePresence>
-
-            <div className="mt-4 flex items-center justify-center gap-2">
-              <div className="h-px flex-1" style={{ background: "rgba(255,255,255,0.1)" }} />
-              <span className="text-fg-muted font-mono text-[10px] tracking-wider">
-                比例尺: {size.label}
-              </span>
-              <div className="h-px flex-1" style={{ background: "rgba(255,255,255,0.1)" }} />
-            </div>
-          </div>
-
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {visibleOrganelles.map((o) => (
+        <div role="group" aria-label="选择细胞器" className="flex flex-wrap gap-2">
+          {shapes.map(({ id }) => {
+            const organelle = ORGANELLE_BY_ID.get(id)!;
+            return (
               <button
-                key={o.id}
-                onClick={() => handleSelect(o.id)}
-                className="flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-wide transition-all duration-200"
-                style={{
-                  borderColor: selectedId === o.id ? `${o.color}60` : "rgba(255,255,255,0.06)",
-                  color: selectedId === o.id ? o.color : "var(--color-fg-muted)",
-                  background: selectedId === o.id ? `${o.color}12` : "transparent",
+                key={id}
+                ref={(element) => {
+                  if (element) buttons.current.set(id, element);
+                  else buttons.current.delete(id);
                 }}
+                type="button"
+                aria-controls={detailsId}
+                aria-pressed={selection === id}
+                className={
+                  CHOICE +
+                  " aria-pressed:border-accent-green/60 aria-pressed:text-fg-primary inline-flex items-center gap-1.5 px-2.5 text-xs"
+                }
+                onClick={() => select(id)}
+                onFocus={() => setHovered(id)}
+                onBlur={() => setHovered(null)}
               >
                 <span
-                  className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: o.color, opacity: selectedId === o.id ? 1 : 0.5 }}
+                  aria-hidden="true"
+                  className="size-2 shrink-0 rounded-full"
+                  style={{ backgroundColor: organelle.color }}
                 />
-                {o.name}
+                {organelle.name}
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
 
-        <div className="w-full lg:w-72">
-          <AnimatePresence mode="wait">
-            {selected ? (
-              <motion.div
-                key={selected.id}
-                initial={reduce ? {} : { opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={reduce ? {} : { opacity: 0, x: -20 }}
-                transition={{ duration: reduce ? 0 : 0.3, ease: PRODUCT_EASE }}
-                className="rounded-xl border p-5"
-                style={{
-                  borderColor: `${selected.color}30`,
-                  background: `${selected.color}08`,
-                }}
-              >
-                <div className="mb-3 flex items-start justify-between">
-                  <div>
-                    <h4
-                      className="font-display text-base font-semibold"
-                      style={{ color: selected.color }}
-                    >
-                      {selected.name}
-                    </h4>
-                    <p className="text-fg-muted font-mono text-[10px] tracking-wider italic">
-                      {selected.nameEn}
-                    </p>
-                  </div>
-                  <button
-                    onClick={() => setSelectedId(null)}
-                    className="hover:bg-bg-elevated rounded-full p-1 transition-colors"
-                    aria-label="关闭详情"
-                  >
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                      <path
-                        d="M3 3l8 8M11 3l-8 8"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </button>
+        <section id={detailsId} aria-label="细胞器详情" className="border-border-faint border p-4">
+          {selected ? (
+            <>
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h4 className="font-display text-fg-primary font-semibold">{selected.name}</h4>
+                  <p className="text-fg-muted text-xs italic">{selected.nameEn}</p>
                 </div>
-
-                <p className="mb-4 text-sm leading-relaxed text-[#b0b0c0]">{selected.function}</p>
-
-                <div className="space-y-2">
-                  {selected.details.map((detail, i) => (
-                    <motion.div
-                      key={i}
-                      initial={reduce ? {} : { opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        duration: reduce ? 0 : 0.25,
-                        delay: reduce ? 0 : i * 0.06,
-                        ease: PRODUCT_EASE,
-                      }}
-                      className="flex items-start gap-2"
-                    >
-                      <span
-                        className="mt-1.5 h-1 w-1 shrink-0 rounded-full"
-                        style={{ backgroundColor: selected.color }}
-                      />
-                      <span className="text-[12px] leading-relaxed text-[#9ca3af]">{detail}</span>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="empty"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="flex h-full min-h-[200px] items-center justify-center rounded-xl border p-5"
-                style={{
-                  borderColor: "rgba(255,255,255,0.06)",
-                  background: "rgba(255,255,255,0.02)",
-                }}
-              >
-                <p className="text-fg-muted text-center font-mono text-[11px] tracking-wide">
-                  点击左侧细胞器
-                  <br />
-                  查看结构与功能详情
-                </p>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+                <button
+                  type="button"
+                  className={CHOICE + " px-3 text-xs"}
+                  onClick={() => {
+                    setSelection(null);
+                    buttons.current.get(selected.id)?.focus();
+                  }}
+                >
+                  关闭详情
+                </button>
+              </div>
+              <p className="text-fg-primary mt-3 text-sm leading-relaxed">{selected.function}</p>
+              <ul role="list" className="text-fg-secondary mt-2 list-disc space-y-1 pl-5 text-sm">
+                {selected.details.map((detail) => (
+                  <li key={detail}>{detail}</li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="text-fg-muted text-sm">从图中或上方列表选择细胞器。</p>
+          )}
+        </section>
       </div>
     </div>
-  );
-}
-
-function TransportParticles({
-  color,
-  path,
-  reduce,
-}: {
-  color: string;
-  path: string;
-  reduce: boolean;
-}) {
-  const particles = useMemo(() => {
-    return Array.from({ length: 4 }, (_, i) => ({
-      id: i,
-      delay: i * 1.5,
-      duration: 6 + i * 0.8,
-    }));
-  }, []);
-
-  if (reduce) return null;
-
-  return (
-    <>
-      {particles.map((p) => (
-        <motion.circle
-          key={p.id}
-          r="2"
-          fill={color}
-          fillOpacity={0.4}
-          filter="url(#organelle-glow)"
-          initial={{ offsetDistance: "0%" }}
-          animate={{ offsetDistance: "100%" }}
-          transition={{
-            duration: p.duration,
-            repeat: Infinity,
-            ease: "linear",
-            delay: p.delay,
-          }}
-          style={{
-            offsetPath: `path("${path}")`,
-          }}
-        />
-      ))}
-    </>
   );
 }

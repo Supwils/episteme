@@ -112,6 +112,87 @@ describe("GlobalSearch", () => {
     expect(hit.textContent).toContain("哲学思想");
   });
 
+  it.each([
+    { entry: "result link", sameArticle: false },
+    { entry: "preview", sameArticle: false },
+    { entry: "Enter", sameArticle: false },
+    { entry: "Enter", sameArticle: true },
+  ])(
+    "opens a body text fragment through $entry using browser navigation (same article: $sameArticle)",
+    async ({ entry, sameArticle }) => {
+      const url = "/philosophy/concepts/delphi";
+      const passageHash = "#:~:text=oracle";
+      const previousUrl = window.location.href;
+      const previousState = window.history.state;
+      const articleState = { __NA: true, __PRIVATE_NEXTJS_INTERNALS_TREE: ["article"] };
+      if (sameArticle) window.history.replaceState(articleState, "", url);
+      let dialogWasOpen: boolean | undefined;
+      const assign = vi.spyOn(window.location, "assign").mockImplementation((href) => {
+        dialogWasOpen = Boolean(document.querySelector("dialog[open]"));
+        // Model the null state and the browser hiding text directives from Location.
+        if (sameArticle) window.history.pushState(null, "", url);
+      });
+      const replace = vi.spyOn(window.history, "replaceState");
+      vi.useFakeTimers();
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue({
+          ok: true,
+          json: async () => ({
+            query: "oracle",
+            hits: [
+              {
+                title: "德尔斐神谕",
+                url,
+                section: "philosophy",
+                kind: "concept",
+                snippet: "the oracle at Delphi",
+                matchStart: 4,
+                matchLength: 6,
+                passageHash,
+              },
+            ],
+          }),
+        })
+      );
+      try {
+        open();
+        type("oracle");
+        await act(async () => vi.advanceTimersByTimeAsync(100));
+        await act(async () => releaseTitleSearch?.([]));
+        await act(async () => vi.advanceTimersByTimeAsync(180));
+
+        const href = url + passageHash;
+        const option = screen.getByRole("option");
+        const preview = screen.getByRole("link", { name: "打开 ↵" });
+        expect(option.getAttribute("href")).toBe(href);
+        expect(preview.getAttribute("href")).toBe(href);
+        expect(option.querySelector("mark")?.textContent).toBe("oracle");
+        if (entry === "Enter") {
+          fireEvent.keyDown(screen.getByRole("textbox", { name: "搜索" }), { key: "Enter" });
+        } else {
+          fireEvent.click(entry === "preview" ? preview : option);
+        }
+        expect(assign).toHaveBeenCalledTimes(1);
+        expect(assign).toHaveBeenCalledWith(href);
+        expect(dialogWasOpen).toBe(false);
+        expect(routerPush).not.toHaveBeenCalled();
+        expect(screen.queryByRole("dialog")).toBeNull();
+        if (sameArticle) {
+          expect(replace).toHaveBeenCalledWith(articleState, "", new URL(href, previousUrl).href);
+          expect(window.history.state).toEqual(articleState);
+          expect(window.location.hash).toBe(passageHash);
+        } else {
+          expect(replace).not.toHaveBeenCalled();
+        }
+      } finally {
+        assign.mockRestore();
+        replace.mockRestore();
+        window.history.replaceState(previousState, "", previousUrl);
+      }
+    }
+  );
+
   it.each([false, true])(
     "reports body unavailability for the current query (title hit: %s)",
     async (hasTitle) => {
@@ -229,9 +310,10 @@ describe("GlobalSearch", () => {
     expect(link.getAttribute("href")).toBe(`/search?q=${encodeURIComponent("熵")}`);
   });
 
-  it("links to the current draft before debounce and removes the link when cleared", async () => {
+  it("shows only the current draft before debounce and restores the empty state when cleared", async () => {
     vi.useFakeTimers();
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
+    const fetchMock = vi.fn().mockResolvedValue({ ok: false });
+    vi.stubGlobal("fetch", fetchMock);
     open();
     const allResults = () => screen.queryByRole("link", { name: "查看全部结果" });
     expect(allResults()).toBeNull();
@@ -239,15 +321,31 @@ describe("GlobalSearch", () => {
     await act(async () => vi.advanceTimersByTimeAsync(100));
     await act(async () => releaseTitleSearch?.([socrates]));
     const previousSearch = releaseTitleSearch;
+    const input = screen.getByRole("textbox", { name: "搜索" });
+    const option = screen.getByRole("option", { selected: true });
+    expect(screen.getByRole("complementary", { name: "结果预览" })).toBeTruthy();
+    expect(input.getAttribute("aria-activedescendant")).toBe(option.id);
+    await act(async () => vi.advanceTimersByTimeAsync(179));
 
     type("  科学  ");
     expect(allResults()?.getAttribute("href")).toBe(`/search?q=${encodeURIComponent("科学")}`);
     expect(releaseTitleSearch).toBe(previousSearch);
-    expect(screen.getByRole("option").textContent).toContain("苏格拉底");
+    expect(screen.queryByRole("option")).toBeNull();
+    expect(screen.queryByRole("complementary", { name: "结果预览" })).toBeNull();
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    expect(input.hasAttribute("aria-controls")).toBe(false);
+    expect(screen.getByText("正在检索「科学」…")).toBeTruthy();
 
     type("  ");
     expect(allResults()).toBeNull();
     expect(releaseTitleSearch).toBe(previousSearch);
+    expect(screen.getByText("输入关键词开始搜索")).toBeTruthy();
+    await act(async () => vi.advanceTimersByTimeAsync(100));
+    expect(releaseTitleSearch).toBe(previousSearch);
+    expect(fetchMock).not.toHaveBeenCalledWith(
+      expect.stringMatching(/^\/api\/search\?/),
+      expect.anything()
+    );
   });
 
   it("updates the full-results link after IME commit within the query limit", async () => {

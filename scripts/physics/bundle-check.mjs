@@ -8,10 +8,11 @@
  */
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, dirname, extname } from "node:path";
+import { join, dirname, extname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { brotliCompressSync, gzipSync } from "node:zlib";
+import { brotliCompressSync } from "node:zlib";
 import {
+  createAssetGzipSizer,
   analyzeJsAssetOwnership,
   analyzeRouteAssets,
   findTailwindEntrypoints,
@@ -26,6 +27,7 @@ import {
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..", "..");
 const NEXT_DIR = join(ROOT, process.env.NEXT_DIST_DIR || ".next");
+const measureGzip = createAssetGzipSizer(NEXT_DIR);
 const CHUNKS_DIR = join(NEXT_DIR, "static", "chunks");
 const HOMEPAGE_HTML = join(NEXT_DIR, "server", "app", "index.html");
 const HOMEPAGE_RSC = join(NEXT_DIR, "server", "app", "index.rsc");
@@ -135,8 +137,7 @@ function collectFiles(dir, predicate) {
  * @returns {number}
  */
 function gzipSize(filePath) {
-  const buf = readFileSync(filePath);
-  return gzipSync(buf).length;
+  return measureGzip(relative(NEXT_DIR, filePath));
 }
 
 /**
@@ -238,8 +239,8 @@ const cssEntries = cssFiles.map((f) => ({
 
 const totalJsGzip = jsEntries.reduce((s, e) => s + e.gzip, 0);
 const totalCssGzip = cssEntries.reduce((s, e) => s + e.gzip, 0);
-const routeEntries = analyzeRouteAssets(NEXT_DIR);
-const jsOwnership = analyzeJsAssetOwnership(NEXT_DIR, routeEntries);
+const routeEntries = analyzeRouteAssets(NEXT_DIR, measureGzip);
+const jsOwnership = analyzeJsAssetOwnership(NEXT_DIR, routeEntries, measureGzip);
 const tailwindEntrypoints = findTailwindEntrypoints(join(ROOT, "app"));
 const topRoutesByJs = [...routeEntries].sort((a, b) => b.jsGzip - a.jsGzip).slice(0, 10);
 const topRoutesByCss = [...routeEntries].sort((a, b) => b.cssGzip - a.cssGzip).slice(0, 10);

@@ -1,14 +1,16 @@
 import type { SearchDocument } from "./types";
 import { z } from "zod";
+import {
+  getHistorySimulationHref,
+  type HISTORY_SCENARIOS,
+} from "@/subjects/history/components/simulations/catalog";
 
 const EventRecords = z.array(z.object({ year: z.number(), title: z.string(), desc: z.string() }));
 
 export function indexHistory(
   eventsMod: { EVENTS: readonly unknown[] },
   figuresMod: { FIGURES: Array<Record<string, unknown>> } | null,
-  simulationsDataMod: {
-    SIMULATIONS: ReadonlyArray<{ id: string; title: string; year: string; tagline: string }>;
-  } | null,
+  simulationsDataMod: { HISTORY_SCENARIOS: typeof HISTORY_SCENARIOS } | null,
   kbDataMod: { KB_ARTICLES?: ReadonlyArray<{ slug: string; title: string; era: string }> } | null
 ): SearchDocument[] {
   const docs: SearchDocument[] = [];
@@ -44,15 +46,17 @@ export function indexHistory(
   }
 
   if (simulationsDataMod) {
-    const simulations = simulationsDataMod.SIMULATIONS;
+    const simulations = simulationsDataMod.HISTORY_SCENARIOS;
     for (const sim of simulations) {
       docs.push({
         id: `history-sim-${sim.id}`,
         title: sim.title,
         subtitle: sim.year,
+        aliases: sim.searchAliases,
         content: sim.tagline,
+        preview: sim.tagline,
         section: "history",
-        url: `/human-history/simulations?sim=${sim.id}`,
+        url: getHistorySimulationHref(sim.id),
         type: "simulation",
       });
     }

@@ -1,362 +1,320 @@
 "use client";
 
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
+  Suspense,
   useCallback,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
-  type KeyboardEvent as ReactKeyboardEvent,
+  type KeyboardEvent,
 } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { useDiagramPan } from "@/components/interaction/useDiagramPan";
 import { TouchPanButton } from "@/components/interaction/TouchPanButton";
-import { PRODUCT_EASE } from "../lib/constants";
-import type { PhylogeneticNode } from "../lib/types";
+import { useDiagramPan } from "@/components/interaction/useDiagramPan";
+import {
+  cladePath,
+  getPhylogeny,
+  type CladeId,
+  type PhylogenyModel,
+  type PhylogenyNode,
+} from "../lib/phylogeny";
+import {
+  CLADE_HEIGHT,
+  CLADE_WIDTH,
+  layoutPhylogeny,
+  type CladePosition,
+} from "../lib/phylogeny-layout";
 
-const NODE_RADIUS = 8;
-const LEAF_RADIUS = 5;
-const LEVEL_HEIGHT = 90;
-const MIN_SPAN = 40;
-const Y_EASING = 0.65;
+const MODELS = {
+  lineage: {
+    label: "宿主亲缘树",
+    description: "真核宿主与阿斯加德古菌亲缘最近。线粒体来自细菌的内共生，相关证据见真核生物分支。",
+  },
+  classification: {
+    label: "三域分类",
+    description:
+      "1990 年提出的分类将细菌、古菌与真核生物列在同一分类层级。此视图展示三个名称怎样组织代表性类群。",
+  },
+} as const;
+const MODEL_IDS = Object.keys(MODELS) as PhylogenyModel[];
+const TREES = { lineage: getPhylogeny("lineage"), classification: getPhylogeny("classification") };
+const ROOT = "luca";
+const ZOOM_MIN = 75;
+const ZOOM_MAX = 150;
 
-interface PhylogeneticTreeProps {
-  data: PhylogeneticNode;
-}
+type TreeView = {
+  model: PhylogenyModel;
+  selected: CladeId;
+  expanded: ReadonlySet<CladeId>;
+};
 
-interface LayoutNode {
-  node: PhylogeneticNode;
-  x: number;
-  y: number;
-  depth: number;
-  hasChildren: boolean;
-  isLeaf: boolean;
-}
-
-interface LayoutEdge {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  color: string;
-  depth: number;
-  divergenceMYA?: number;
-}
-
-function countDescendants(node: PhylogeneticNode): number {
-  if (!node.children || node.children.length === 0) return 1;
-  return node.children.reduce((sum, c) => sum + countDescendants(c), 0);
-}
-
-function measureSubtreeWidth(node: PhylogeneticNode, expanded: Set<string>): number {
-  if (!node.children || node.children.length === 0 || !expanded.has(node.id)) {
-    return MIN_SPAN;
+function openPath(model: PhylogenyModel, selected: CladeId, expanded: ReadonlySet<CladeId>) {
+  const next = new Set(expanded);
+  for (const node of cladePath(TREES[model], selected)) {
+    if (node.children.length) next.add(node.id);
   }
-  const childWidths = node.children.map((c) => measureSubtreeWidth(c, expanded));
-  return Math.max(MIN_SPAN, childWidths.reduce((a, b) => a + b, 0) + (childWidths.length - 1) * 12);
+  return next;
 }
 
-function layoutTree(
-  node: PhylogeneticNode,
-  expanded: Set<string>,
-  centerX: number,
-  startY: number,
-  depth: number
-): { nodes: LayoutNode[]; edges: LayoutEdge[]; maxX: number; maxY: number } {
-  const nodes: LayoutNode[] = [];
-  const edges: LayoutEdge[] = [];
-  const y = startY + depth * LEVEL_HEIGHT;
-  const hasChildren = !!node.children && node.children.length > 0 && expanded.has(node.id);
-  const isLeaf = !node.children || node.children.length === 0;
+type Selection = Pick<TreeView, "model" | "selected">;
 
-  let maxX = centerX;
-  let maxY = y;
+function readAddress(params: URLSearchParams): Selection {
+  const model = params.get("model") === "classification" ? "classification" : "lineage";
+  const wanted = params.get("node") as CladeId | null;
+  const selected = wanted && TREES[model].has(wanted) ? wanted : ROOT;
+  return { model, selected };
+}
 
-  if (hasChildren && node.children) {
-    const childWidths = node.children.map((c) => measureSubtreeWidth(c, expanded));
-    const totalWidth = childWidths.reduce((a, b) => a + b, 0) + (childWidths.length - 1) * 12;
-    let currentX = centerX - totalWidth / 2;
+function writeAddress({ model, selected }: TreeView) {
+  const url = new URL(window.location.href);
+  if (model === "lineage") url.searchParams.delete("model");
+  else url.searchParams.set("model", model);
+  if (selected === ROOT) url.searchParams.delete("node");
+  else url.searchParams.set("node", selected);
+  if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+}
 
-    for (let i = 0; i < node.children.length; i++) {
-      const child = node.children[i]!;
-      const childWidth = childWidths[i]!;
-      const childCenter = currentX + childWidth / 2;
-      const childY = y + LEVEL_HEIGHT;
+const CONTROL =
+  "border-border-faint bg-bg-near text-fg-secondary hover:text-fg-primary focus-visible:outline-accent-green min-h-11 border px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-40";
 
-      edges.push({
-        x1: centerX,
-        y1: y,
-        x2: childCenter,
-        y2: childY,
-        color: child.color,
-        depth,
-        divergenceMYA: child.divergenceMYA,
-      });
+function AddressObserver({ onAddress }: { onAddress: (selection: Selection) => void }) {
+  const search = useSearchParams().toString();
+  useEffect(() => onAddress(readAddress(new URLSearchParams(search))), [onAddress, search]);
+  return null;
+}
 
-      const sub = layoutTree(child, expanded, childCenter, startY, depth + 1);
-      nodes.push(...sub.nodes);
-      edges.push(...sub.edges);
-      maxX = Math.max(maxX, sub.maxX);
-      maxY = Math.max(maxY, sub.maxY);
+function centerClade(
+  surface: HTMLDivElement | null,
+  position: CladePosition | undefined,
+  scale: number
+) {
+  if (!surface || !position) return;
+  const x = (position.x + CLADE_WIDTH / 2) * scale;
+  const y = (position.y + CLADE_HEIGHT / 2) * scale;
+  surface.scrollLeft = x - surface.clientWidth / 2;
+  surface.scrollTop = y - surface.clientHeight / 2;
+}
 
-      currentX += childWidth + 12;
-    }
-  }
-
-  nodes.push({
-    node,
-    x: centerX,
-    y,
-    depth,
-    hasChildren: !!node.children && node.children.length > 0,
-    isLeaf,
+export function PhylogeneticTree() {
+  const [view, setView] = useState<TreeView>({
+    model: "lineage",
+    selected: ROOT,
+    expanded: new Set([ROOT]),
   });
-
-  return { nodes, edges, maxX: Math.max(maxX, centerX), maxY };
-}
-
-function CurvedBranch({
-  x1,
-  y1,
-  x2,
-  y2,
-  color,
-  depth,
-  reduce,
-}: {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  color: string;
-  depth: number;
-  reduce: boolean;
-}) {
-  const midY = y1 + (y2 - y1) * Y_EASING;
-  const d = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
-  const strokeWidth = Math.max(1.5, 4 - depth * 0.5);
-
-  return (
-    <motion.path
-      d={d}
-      fill="none"
-      stroke={color}
-      strokeWidth={strokeWidth}
-      strokeOpacity={0.5}
-      strokeLinecap="round"
-      initial={reduce ? {} : { pathLength: 0, opacity: 0 }}
-      animate={{ pathLength: 1, opacity: 1 }}
-      transition={{
-        duration: reduce ? 0 : 0.5,
-        ease: PRODUCT_EASE,
-        delay: reduce ? 0 : depth * 0.08,
-      }}
-    />
-  );
-}
-
-function DivergenceLabel({
-  x1,
-  y1,
-  x2,
-  y2,
-  mya,
-  reduce,
-}: {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  mya: number;
-  reduce: boolean;
-}) {
-  const mx = (x1 + x2) / 2 + 8;
-  const my = (y1 + y2) / 2 - 4;
-
-  const label = mya >= 1000 ? `${(mya / 1000).toFixed(1)} Bya` : `${mya} Mya`;
-
-  return (
-    <motion.text
-      x={mx}
-      y={my}
-      fill="#666"
-      fontSize="8"
-      fontFamily="monospace"
-      initial={reduce ? {} : { opacity: 0 }}
-      animate={{ opacity: 0.7 }}
-      transition={{ duration: 0.4, delay: reduce ? 0 : 0.6 }}
-    >
-      {label}
-    </motion.text>
-  );
-}
-
-function NodeTooltip({ node, x, y }: { node: PhylogeneticNode; x: number; y: number }) {
-  const descendantCount = countDescendants(node);
-  const formatCount = (n: number) => {
-    if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-    if (n >= 1_000) return `${(n / 1_000).toFixed(0)}K`;
-    return n.toString();
-  };
-
-  return (
-    <motion.g
-      initial={{ opacity: 0, y: 4 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.15 }}
-    >
-      <rect
-        x={x - 90}
-        y={y - 68}
-        width={180}
-        height={52}
-        rx={4}
-        fill="rgba(10,10,14,0.92)"
-        stroke="rgba(255,255,255,0.08)"
-        strokeWidth={1}
-      />
-      <text
-        x={x}
-        y={y - 48}
-        textAnchor="middle"
-        fill="#e8e8f0"
-        fontSize="11"
-        fontWeight="600"
-        fontFamily="system-ui"
-      >
-        {node.name} ({node.nameEn})
-      </text>
-      <text x={x} y={y - 32} textAnchor="middle" fill="#888" fontSize="9" fontFamily="monospace">
-        {node.divergenceMYA
-          ? `分歧: ${node.divergenceMYA >= 1000 ? (node.divergenceMYA / 1000).toFixed(1) + " Bya" : node.divergenceMYA + " Mya"}`
-          : ""}
-        {node.speciesCount
-          ? ` · ${formatCount(node.speciesCount)} 种`
-          : descendantCount > 1
-            ? ` · ${formatCount(descendantCount)} 类群`
-            : ""}
-      </text>
-    </motion.g>
-  );
-}
-
-export function PhylogeneticTree({ data }: PhylogeneticTreeProps) {
-  const [expanded, setExpanded] = useState<Set<string>>(new Set(["luca"]));
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [zoom, setZoom] = useState(1);
+  const [zoom, setZoom] = useState(100);
+  const [focusedId, setFocusedId] = useState<CladeId>(ROOT);
   const [pan, setPan] = useState({ x: 0, y: 0 });
-  const diagram = useDiagramPan<HTMLDivElement>({ pan, onPan: setPan });
-  const { cancel: cancelPan } = diagram;
-  const containerRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const viewport = useRef<HTMLDivElement>(null);
+  const buttons = useRef(new Map<CladeId, HTMLButtonElement>());
+  const detailHeading = useRef<HTMLHeadingElement>(null);
+  const focusDetails = useRef(false);
+  const graphHint = useId();
+  const addressSelection = useRef<Selection>({ model: "lineage", selected: ROOT });
 
-  const toggle = useCallback(
-    (id: string) => {
+  const nodes = TREES[view.model];
+  const selected = nodes.get(view.selected)!;
+  const lineage = cladePath(nodes, selected.id);
+  const layout = useMemo(() => layoutPhylogeny(nodes, view.expanded), [nodes, view.expanded]);
+  const positions = [...layout.positions.values()];
+  const visibleIds = [...layout.positions.keys()];
+  const tabStop = layout.positions.has(focusedId) ? focusedId : selected.id;
+  const scale = zoom / 100;
+  const diagram = useDiagramPan<HTMLDivElement>({
+    pan,
+    onPan: ({ x, y }) => {
+      if (!viewport.current) return;
+      viewport.current.scrollLeft = -x;
+      viewport.current.scrollTop = -y;
+    },
+  });
+  const { cancel: cancelPan } = diagram;
+
+  const restore = useCallback(
+    ({ model, selected }: Selection) => {
+      const last = addressSelection.current;
+      if (last.model === model && last.selected === selected) return;
+      addressSelection.current = { model, selected };
+      setView({ model, selected, expanded: openPath(model, selected, new Set()) });
+      setFocusedId(selected);
       cancelPan();
-      setExpanded((prev) => {
-        const next = new Set(prev);
-        if (next.has(id)) {
-          next.delete(id);
-        } else {
-          next.add(id);
-        }
-        return next;
-      });
     },
     [cancelPan]
   );
 
-  const expandAll = useCallback(() => {
-    cancelPan();
-    const ids = new Set<string>();
-    const walk = (n: PhylogeneticNode) => {
-      ids.add(n.id);
-      n.children?.forEach(walk);
-    };
-    walk(data);
-    setExpanded(ids);
-  }, [data, cancelPan]);
-
-  const collapseAll = useCallback(() => {
-    cancelPan();
-    setExpanded(new Set(["luca"]));
-  }, [cancelPan]);
-
-  const { nodes, edges, maxX, maxY } = useMemo(
-    () => layoutTree(data, expanded, 0, 30, 0),
-    [data, expanded]
-  );
-
-  const padding = 100;
-  const viewBox = `${-padding} ${-padding} ${maxX * 2 + padding * 2} ${maxY + padding * 2}`;
-
-  // React attaches wheel listeners as passive, so preventDefault there cannot stop the page scrolling.
+  const selectedPosition = layout.positions.get(selected.id);
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const handleWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      cancelPan();
-      setZoom((prev) => Math.max(0.2, Math.min(3, prev - e.deltaY * 0.001)));
-    };
-    container.addEventListener("wheel", handleWheel, { passive: false });
-    return () => container.removeEventListener("wheel", handleWheel);
-  }, [cancelPan]);
+    centerClade(viewport.current, selectedPosition, scale);
+  }, [selectedPosition, scale]);
 
-  const resetView = useCallback(() => {
+  useEffect(() => {
+    if (!focusDetails.current) return;
+    focusDetails.current = false;
+    detailHeading.current?.focus();
+  }, [selected.id]);
+
+  function update(next: TreeView) {
     cancelPan();
-    setZoom(1);
-    setPan({ x: 0, y: 0 });
-  }, [cancelPan]);
+    addressSelection.current = { model: next.model, selected: next.selected };
+    setView(next);
+    setFocusedId(next.selected);
+    writeAddress(next);
+  }
 
-  const hoveredNode = hoveredId ? nodes.find((n) => n.node.id === hoveredId) : null;
+  function choose(id: CladeId, toggle = false) {
+    const expanded = openPath(view.model, id, view.expanded);
+    if (toggle && view.selected === id && view.expanded.has(id)) expanded.delete(id);
+    update({ ...view, selected: id, expanded });
+  }
+
+  function navigateDetails(id: CladeId) {
+    focusDetails.current = true;
+    choose(id);
+  }
+
+  function handleGraphKey(event: KeyboardEvent<HTMLButtonElement>, node: PhylogenyNode) {
+    const index = visibleIds.indexOf(node.id);
+    let target: CladeId | undefined;
+    switch (event.key) {
+      case "ArrowDown":
+        target = visibleIds[index + 1];
+        break;
+      case "ArrowUp":
+        target = visibleIds[index - 1];
+        break;
+      case "Home":
+        target = ROOT;
+        break;
+      case "End":
+        target = visibleIds.at(-1);
+        break;
+      case "ArrowRight":
+        if (node.children.length && !view.expanded.has(node.id)) choose(node.id);
+        else target = node.children[0];
+        break;
+      case "ArrowLeft":
+        if (node.children.length && view.expanded.has(node.id)) {
+          const expanded = new Set(view.expanded);
+          expanded.delete(node.id);
+          update({ ...view, selected: node.id, expanded });
+        } else {
+          target = node.parent ?? undefined;
+        }
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    if (target) buttons.current.get(target)?.focus();
+  }
+
+  function changeZoom(next: number) {
+    cancelPan();
+    setZoom(next);
+  }
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          onClick={expandAll}
-          className="border-border-faint bg-bg-near hover:bg-bg-elevated text-fg-secondary border px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors"
-        >
-          展开全部
-        </button>
-        <button
-          onClick={collapseAll}
-          className="border-border-faint bg-bg-near hover:bg-bg-elevated text-fg-secondary border px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors"
-        >
-          收起全部
-        </button>
-        <div className="border-border-faint flex items-center gap-2 border-l pl-3">
+    <div className="min-w-0 space-y-4">
+      <Suspense fallback={null}>
+        <AddressObserver onAddress={restore} />
+      </Suspense>
+      <div className="border-border-faint bg-bg-near grid gap-4 border p-4 sm:p-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div role="group" aria-label="生命分类示意" className="flex flex-wrap gap-2">
+            {MODEL_IDS.map((model) => (
+              <button
+                key={model}
+                type="button"
+                aria-pressed={view.model === model}
+                onClick={() => {
+                  if (view.model === model) return;
+                  update({
+                    ...view,
+                    model,
+                    expanded: openPath(model, view.selected, view.expanded),
+                  });
+                }}
+                className={
+                  CONTROL +
+                  (view.model === model
+                    ? " border-accent-green/40 bg-accent-green/10 text-fg-primary"
+                    : "")
+                }
+              >
+                {MODELS[model].label}
+              </button>
+            ))}
+          </div>
+
+          <label className="text-fg-secondary flex w-full min-w-0 flex-col gap-1 text-xs sm:max-w-xs">
+            定位类群
+            <select
+              className="border-border-faint bg-bg-deep text-fg-primary focus-visible:outline-accent-green min-h-11 min-w-0 border px-2 text-sm focus-visible:outline-2"
+              value={selected.id}
+              onChange={(event) => {
+                const id = event.target.value as CladeId;
+                if (nodes.has(id)) choose(id);
+              }}
+            >
+              {[...nodes.values()].map((node) => (
+                <option key={node.id} value={node.id}>
+                  {node.name + " · " + node.nameEn}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <p className="text-fg-secondary max-w-3xl text-sm leading-relaxed">
+          {MODELS[view.model].description}
+        </p>
+        <div className="flex flex-wrap items-center gap-2">
           <button
-            onClick={() => {
-              cancelPan();
-              setZoom((z) => Math.min(3, z + 0.2));
-            }}
-            className="border-border-faint bg-bg-near hover:bg-bg-elevated text-fg-secondary flex h-7 w-7 items-center justify-center border font-mono text-sm transition-colors"
-            aria-label="放大"
+            type="button"
+            className={CONTROL}
+            onClick={() => update({ ...view, expanded: new Set(nodes.keys()) })}
           >
-            +
-          </button>
-          <span className="text-fg-muted w-12 text-center font-mono text-[10px]">
-            {Math.round(zoom * 100)}%
-          </span>
-          <button
-            onClick={() => {
-              cancelPan();
-              setZoom((z) => Math.max(0.2, z - 0.2));
-            }}
-            className="border-border-faint bg-bg-near hover:bg-bg-elevated text-fg-secondary flex h-7 w-7 items-center justify-center border font-mono text-sm transition-colors"
-            aria-label="缩小"
-          >
-            −
+            展开全部
           </button>
           <button
-            onClick={resetView}
-            className="border-border-faint bg-bg-near hover:bg-bg-elevated text-fg-secondary border px-2 py-1 font-mono text-[10px] tracking-[0.15em] uppercase transition-colors"
+            type="button"
+            className={CONTROL}
+            onClick={() => update({ ...view, selected: ROOT, expanded: new Set([ROOT]) })}
           >
-            重置
+            收起分支
           </button>
+          <div role="group" aria-label="图表缩放" className="flex items-center gap-1 sm:ml-auto">
+            <button
+              type="button"
+              aria-label="缩小生命之树"
+              className={CONTROL}
+              disabled={zoom <= ZOOM_MIN}
+              onClick={() => changeZoom(zoom - 25)}
+            >
+              −
+            </button>
+            <button
+              type="button"
+              aria-label={`重置视图，当前缩放 ${zoom}%`}
+              className={CONTROL + " tabular-nums"}
+              onClick={() => {
+                changeZoom(100);
+                if (zoom === 100) centerClade(viewport.current, selectedPosition, 1);
+              }}
+            >
+              {zoom}%
+            </button>
+            <button
+              type="button"
+              aria-label="放大生命之树"
+              className={CONTROL}
+              disabled={zoom >= ZOOM_MAX}
+              onClick={() => changeZoom(zoom + 25)}
+            >
+              +
+            </button>
+          </div>
           <TouchPanButton
             armed={diagram.armed}
             controls={diagram.surfaceId}
@@ -364,192 +322,191 @@ export function PhylogeneticTree({ data }: PhylogeneticTreeProps) {
             onCancel={cancelPan}
           />
         </div>
-        <div className="ml-auto flex flex-wrap items-center gap-2">
-          {[
-            { label: "细菌", color: "#61afef" },
-            { label: "古菌", color: "#c678dd" },
-            { label: "真核", color: "#e5c07b" },
-            { label: "动物", color: "#e07a5f" },
-            { label: "植物", color: "#81b29a" },
-            { label: "真菌", color: "#98c379" },
-          ].map((item) => (
-            <span
-              key={item.label}
-              className="flex items-center gap-1 font-mono text-[9px] tracking-[0.15em]"
-            >
-              <span
-                className="inline-block h-2 w-2 rounded-full"
-                style={{ backgroundColor: item.color }}
-              />
-              <span className="text-fg-muted">{item.label}</span>
-            </span>
-          ))}
-        </div>
       </div>
 
+      <p id={graphHint} className="text-fg-secondary text-xs leading-relaxed">
+        点按类群查看分支与证据。进入图后可用上下键浏览、左右键折叠与展开。图中枝长按排版设定。
+      </p>
+
       <div
-        ref={containerRef}
-        className="border-border-faint bg-bg-card relative overflow-hidden border"
+        ref={viewport}
         id={diagram.surfaceId}
+        role="region"
+        aria-label="系统发育图"
+        aria-describedby={graphHint}
+        className="border-border-faint bg-bg-deep max-h-[25rem] min-w-0 overflow-x-auto overflow-y-hidden overscroll-x-contain border sm:max-h-[34rem]"
+        onScroll={(event) =>
+          setPan({ x: -event.currentTarget.scrollLeft, y: -event.currentTarget.scrollTop })
+        }
         style={{
-          height: 600,
           cursor: diagram.isPanning ? "grabbing" : "grab",
           touchAction: diagram.touchAction,
         }}
         {...diagram.handlers}
       >
-        <svg
-          width="100%"
-          height="100%"
-          viewBox={viewBox}
-          role="tree"
-          aria-label="生命之树系统发育图 — 点击节点展开/收起分支"
-          style={{
-            transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
-            transformOrigin: "center top",
-            transition: diagram.isPanning ? "none" : "transform 0.2s ease",
-          }}
+        <div
+          className="relative mx-auto shrink-0 overflow-hidden"
+          style={{ width: layout.width * scale, height: layout.height * scale }}
         >
-          <defs>
-            <filter id="node-glow">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-            <filter id="hover-glow">
-              <feGaussianBlur stdDeviation="6" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          {edges.map((edge, i) => (
-            <g key={`edge-${i}`}>
-              <CurvedBranch
-                x1={edge.x1}
-                y1={edge.y1}
-                x2={edge.x2}
-                y2={edge.y2}
-                color={edge.color}
-                depth={edge.depth}
-                reduce={!!reduce}
-              />
-              {edge.divergenceMYA && (
-                <DivergenceLabel
-                  x1={edge.x1}
-                  y1={edge.y1}
-                  x2={edge.x2}
-                  y2={edge.y2}
-                  mya={edge.divergenceMYA}
-                  reduce={!!reduce}
-                />
-              )}
-            </g>
-          ))}
-
-          {nodes.map((layoutNode) => {
-            const { node, x, y, hasChildren, isLeaf } = layoutNode;
-            const isHovered = hoveredId === node.id;
-            const r = isLeaf ? LEAF_RADIUS : NODE_RADIUS;
-
-            return (
-              <g
-                key={node.id}
-                role="treeitem"
-                aria-expanded={hasChildren ? expanded.has(node.id) : undefined}
-                tabIndex={0}
-                onClick={() => hasChildren && toggle(node.id)}
-                onKeyDown={(e: ReactKeyboardEvent) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    if (hasChildren) toggle(node.id);
-                  }
-                }}
-                onPointerEnter={() => setHoveredId(node.id)}
-                onPointerLeave={() => setHoveredId(null)}
-                style={{ cursor: hasChildren ? "pointer" : "default" }}
-              >
-                {isHovered && (
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r={r + 8}
-                    fill={node.color}
-                    fillOpacity={0.06}
-                    filter="url(#hover-glow)"
+          <div
+            className="absolute top-0 left-0 origin-top-left"
+            style={{ width: layout.width, height: layout.height, transform: `scale(${scale})` }}
+          >
+            <svg
+              aria-hidden="true"
+              width={layout.width}
+              height={layout.height}
+              className="pointer-events-none absolute inset-0"
+            >
+              {positions.map(({ node, x, y }) => {
+                const parent = node.parent && layout.positions.get(node.parent);
+                if (!parent) return null;
+                const fromX = parent.x + CLADE_WIDTH / 2;
+                const toX = x + CLADE_WIDTH / 2;
+                const fromY = parent.y + CLADE_HEIGHT;
+                const midY = (fromY + y) / 2;
+                const onPath = lineage.some((clade) => clade.id === node.id);
+                return (
+                  <path
+                    key={node.id}
+                    d={`M ${fromX} ${fromY} C ${fromX} ${midY}, ${toX} ${midY}, ${toX} ${y}`}
+                    fill="none"
+                    className={onPath ? "stroke-fg-primary" : "stroke-fg-muted"}
+                    strokeWidth={onPath ? 2.5 : 1.5}
                   />
-                )}
-
-                <circle
-                  cx={x}
-                  cy={y}
-                  r={r}
-                  fill={isHovered ? node.color : "rgba(10,10,14,0.8)"}
-                  fillOpacity={isHovered ? 0.3 : 1}
-                  stroke={node.color}
-                  strokeWidth={isHovered ? 2.5 : 1.5}
-                  style={{ transition: "all 0.2s ease" }}
-                />
-
-                {hasChildren && (
-                  <text
-                    x={x}
-                    y={y + 1}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    fill={node.color}
-                    fontSize="10"
-                    fontWeight="700"
-                    fontFamily="monospace"
-                    style={{ pointerEvents: "none" }}
-                  >
-                    {expanded.has(node.id) ? "−" : "+"}
-                  </text>
-                )}
-
-                <text
-                  x={x}
-                  y={y - r - 6}
-                  textAnchor="middle"
-                  fill={isHovered ? "#fff" : "#c8c8d4"}
-                  fontSize={isLeaf ? 9 : 10}
-                  fontWeight="600"
-                  fontFamily="system-ui"
+                );
+              })}
+            </svg>
+            <div role="group" aria-label="图中的类群">
+              {positions.map(({ node, x, y }) => (
+                <button
+                  key={node.id}
+                  ref={(element) => {
+                    if (element) buttons.current.set(node.id, element);
+                    else buttons.current.delete(node.id);
+                  }}
+                  type="button"
+                  tabIndex={tabStop === node.id ? 0 : -1}
+                  aria-label={node.name + "，" + node.nameEn}
+                  aria-current={node.id === selected.id ? "true" : undefined}
+                  aria-expanded={node.children.length ? view.expanded.has(node.id) : undefined}
+                  onFocus={() => setFocusedId(node.id)}
+                  onKeyDown={(event) => handleGraphKey(event, node)}
+                  onClick={() => choose(node.id, true)}
+                  className={`absolute flex items-center gap-2 border px-2.5 text-left focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 ${node.id === selected.id ? "bg-bg-elevated ring-1 ring-current ring-inset" : "bg-bg-near hover:bg-bg-elevated"}`}
                   style={{
-                    pointerEvents: "none",
-                    transition: "fill 0.2s ease",
+                    left: x,
+                    top: y,
+                    width: CLADE_WIDTH,
+                    height: CLADE_HEIGHT,
+                    borderColor: node.color + "70",
+                    color: node.color,
                   }}
                 >
-                  {node.name}
-                </text>
-
-                <text
-                  x={x}
-                  y={y + r + 12}
-                  textAnchor="middle"
-                  fill={node.color}
-                  fontSize="7"
-                  fontFamily="monospace"
-                  opacity={isHovered ? 1 : 0.6}
-                  style={{ pointerEvents: "none" }}
-                >
-                  {node.nameEn}
-                </text>
-
-                {isHovered && <NodeTooltip node={node} x={x} y={y} />}
-              </g>
-            );
-          })}
-        </svg>
+                  <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-current" />
+                  <span className="min-w-0 flex-1">
+                    <span className="text-fg-primary block text-xs leading-snug font-semibold">
+                      {node.name}
+                    </span>
+                    <span
+                      className="text-fg-muted block truncate text-[10px] leading-snug"
+                      lang="en"
+                    >
+                      {node.nameEn}
+                    </span>
+                  </span>
+                  {node.children.length ? (
+                    <span aria-hidden="true" className="text-sm leading-none">
+                      {view.expanded.has(node.id) ? "−" : "+"}
+                    </span>
+                  ) : null}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
-      <p className="text-fg-muted text-center font-mono text-[9px] tracking-[0.15em] uppercase">
-        滚轮缩放 · 鼠标拖拽平移 · 点按节点展开/收起；触屏先启用「触屏平移」，拖动一次后恢复页面滚动
-      </p>
+      <section
+        aria-label="所选类群"
+        className="border-border-faint bg-bg-near grid min-w-0 gap-4 border p-4 sm:p-5"
+      >
+        <nav
+          aria-label="所选类群的上级分支"
+          className="flex flex-wrap items-center gap-x-2 gap-y-1"
+        >
+          {lineage.map((node) =>
+            node.id === selected.id ? (
+              <span key={node.id} aria-current="true" className="text-fg-primary text-xs">
+                {node.name}
+              </span>
+            ) : (
+              <span key={node.id} className="inline-flex items-center gap-2">
+                <button
+                  type="button"
+                  className="text-fg-muted hover:text-fg-primary focus-visible:outline-accent-green min-h-8 text-xs underline underline-offset-4 focus-visible:outline-2"
+                  onClick={() => navigateDetails(node.id)}
+                >
+                  {node.name}
+                </button>
+                <span aria-hidden="true" className="text-fg-muted">
+                  /
+                </span>
+              </span>
+            )
+          )}
+        </nav>
+        <div>
+          <h3
+            ref={detailHeading}
+            tabIndex={-1}
+            className="font-display text-fg-primary scroll-mt-24 text-xl font-semibold"
+          >
+            {selected.name}{" "}
+            <span className="text-fg-muted text-sm font-normal" lang="en">
+              {selected.nameEn}
+            </span>
+          </h3>
+          <p className="text-fg-secondary mt-2 max-w-3xl text-sm leading-relaxed">
+            {selected.summary}
+          </p>
+        </div>
+        <div role="status" className="sr-only">
+          {selected.name}，已选中
+        </div>
+        {selected.children.length ? (
+          <div role="group" aria-label="直接下级分支" className="flex flex-wrap gap-2">
+            {selected.children.map((id) => (
+              <button
+                key={id}
+                type="button"
+                className={CONTROL}
+                onClick={() => navigateDetails(id)}
+              >
+                {nodes.get(id)!.name}
+              </button>
+            ))}
+          </div>
+        ) : null}
+        {selected.evidence?.length ? (
+          <ul
+            aria-label="相关证据"
+            role="list"
+            className="border-border-faint flex flex-wrap gap-x-5 border-t pt-1"
+          >
+            {selected.evidence.map(({ title, href }) => (
+              <li key={href}>
+                <Link
+                  className="text-accent-green focus-visible:outline-accent-green inline-flex min-h-11 items-center text-sm underline underline-offset-4 focus-visible:outline-2"
+                  href={href}
+                >
+                  {title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
     </div>
   );
 }

@@ -4,6 +4,8 @@ export interface SearchDocument {
   subtitle: string;
   /** Person ids and other recall tokens. Indexed, never shown. */
   aliases?: string;
+  /** A short display description for interactive results. */
+  preview?: string;
   content: string;
   section: string;
   url: string;

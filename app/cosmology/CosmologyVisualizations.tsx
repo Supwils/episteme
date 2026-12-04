@@ -32,7 +32,12 @@ const DEMOS = [
     Component: dynamic(
       () =>
         import("@/subjects/cosmology/components/visualizations/CosmicDistanceLadder").then(
-          (m) => m.CosmicDistanceLadder
+          ({ CosmicDistanceLadder }) =>
+            function DistanceLadderDemo() {
+              return (
+                <CosmicDistanceLadder calculatorLink="/cosmology/distance-ladder#redshift-distances" />
+              );
+            }
         ),
       { ssr: false, loading: DemoLoading }
     ),

@@ -15,6 +15,7 @@ import {
 } from "@/lib/knowledge-gap-journey-library";
 import { useKnowledgeGapJourneys } from "@/lib/knowledge-gap-journey-store";
 import type { KnowledgeLevel } from "@/lib/knowledge-levels";
+import { MAX_KNOWLEDGE_ID_LENGTH } from "@/lib/knowledge-profile-limits";
 import type { LearningPlanMinutes } from "@/lib/knowledge-learning-plan";
 import { KnowledgeJourneyArchiveActions } from "./KnowledgeJourneyArchiveActions";
 import { KnowledgeJourneyLibraryCard } from "./KnowledgeJourneyLibraryCard";
@@ -25,15 +26,17 @@ type EvidenceFilter = KnowledgeGapJourneyEvidenceState | "all";
 export function KnowledgeJourneyLibrary({
   knownIds,
   masteredIds,
+  canCheckVersions = true,
   onOpenJourney,
 }: {
   knownIds: readonly string[];
   masteredIds: ReadonlySet<string>;
+  canCheckVersions?: boolean;
   onOpenJourney: (targetId: string, minutes: LearningPlanMinutes) => void;
 }) {
   const journeys = useKnowledgeGapJourneys();
   const [opened, setOpened] = useState(false);
-  const [plans, setPlans] = useState<Readonly<Record<string, KnowledgeGapPlan>>>({});
+  const [plans, setPlans] = useState<ReadonlyMap<string, KnowledgeGapPlan>>(() => new Map());
   const [versionState, setVersionState] = useState<"idle" | "loading" | "ready" | "failed">("idle");
   const [lifecycleFilter, setLifecycleFilter] = useState<LifecycleFilter>("all");
   const [domainFilter, setDomainFilter] = useState<CoverageDomainId | "all">("all");
@@ -41,15 +44,19 @@ export function KnowledgeJourneyLibrary({
   const [evidenceFilter, setEvidenceFilter] = useState<EvidenceFilter>("all");
 
   useEffect(() => {
-    if (!opened || journeys.length === 0) {
+    const eligible = journeys.filter(
+      (journey) => journey.target.id.length <= MAX_KNOWLEDGE_ID_LENGTH
+    );
+    if (!opened || !canCheckVersions || eligible.length === 0) {
       setVersionState("idle");
-      setPlans({});
+      setPlans(new Map());
       return;
     }
     const controller = new AbortController();
+    setPlans(new Map());
     setVersionState("loading");
     void fetchKnowledgeGapJourneyPlans(
-      journeys.map((journey) => ({
+      eligible.map((journey) => ({
         targetId: journey.target.id,
         minutes: journey.totalMinutes,
       })),
@@ -57,14 +64,15 @@ export function KnowledgeJourneyLibrary({
       controller.signal
     )
       .then((view) => {
-        setPlans(Object.fromEntries(view.plans.map((plan) => [plan.target.id, plan])));
+        if (controller.signal.aborted) return;
+        setPlans(new Map(view.plans.map((plan) => [plan.target.id, plan])));
         setVersionState("ready");
       })
       .catch(() => {
         if (!controller.signal.aborted) setVersionState("failed");
       });
     return () => controller.abort();
-  }, [journeys, knownIds, opened]);
+  }, [canCheckVersions, journeys, knownIds, opened]);
 
   const domains = useMemo(
     () =>
@@ -75,12 +83,15 @@ export function KnowledgeJourneyLibrary({
   );
   const items = useMemo(
     () =>
-      journeys.map((journey) => ({
-        journey,
-        plan: plans[journey.target.id],
-        lifecycle: getKnowledgeGapJourneyLifecycle(journey, plans[journey.target.id]),
-        evidence: summarizeKnowledgeGapJourneyEvidence(journey, masteredIds),
-      })),
+      journeys.map((journey) => {
+        const plan = plans.get(journey.target.id);
+        return {
+          journey,
+          plan,
+          lifecycle: getKnowledgeGapJourneyLifecycle(journey, plan),
+          evidence: summarizeKnowledgeGapJourneyEvidence(journey, masteredIds),
+        };
+      }),
     [journeys, masteredIds, plans]
   );
   const filteredItems = items.filter(

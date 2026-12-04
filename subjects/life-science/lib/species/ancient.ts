@@ -28,12 +28,12 @@ export const ANCIENT_SPECIES: Species[] = [
   {
     id: "dickinsonia",
     story:
-      "争论了 75 年它究竟是动物、地衣还是巨型变形虫，直到 2018 年科学家在 5.58 亿年的化石里检出胆固醇分子——这种动物专属的脂肪，把它钉成了地球已知最古老的动物之一。",
-    name: "狄更逊水母",
+      "白海一些狄更逊虫印痕中的甾体组合与周围岩石有别。结合南澳标本留下的身体结构和生长序列，可以判断它属于早期动物。",
+    name: "狄更逊虫",
     nameEn: "Dickinsonia",
-    era: "元古宙",
-    period: "5.5亿年前",
-    keyTraits: ["埃迪卡拉生物群", "可能是最早动物"],
+    era: "埃迪卡拉纪",
+    period: "约 5.58 亿年前的化石",
+    keyTraits: ["规则的身体单元", "白海甾体证据"],
     taxonomy: { kingdom: "动物界" },
     extinct: true,
   },
@@ -64,12 +64,12 @@ export const ANCIENT_SPECIES: Species[] = [
   {
     id: "anomalocaris",
     story:
-      "寒武纪海洋的顶级掠食者，体长可达半米。它的圆形口器化石曾被误认作水母、前肢被当成虾的身体，“奇虾”之名正源于这场百年误会。",
+      "早期标本中的口板和前附肢曾归入不同动物。完整化石把它们拼到了一起，之后的力学分析给加拿大奇虾捕捉软体猎物提供了依据。",
     name: "奇虾",
     nameEn: "Anomalocaris",
     era: "古生代",
-    period: "5.2亿年前",
-    keyTraits: ["寒武纪顶级掠食者", "环形口器"],
+    period: "伯吉斯页岩约 5.05 亿年前",
+    keyTraits: ["带刺前附肢", "环形口器有三块较大的板片"],
     taxonomy: { kingdom: "动物界", phylum: "节肢动物门" },
     extinct: true,
   },

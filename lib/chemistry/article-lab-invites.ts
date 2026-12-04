@@ -2,8 +2,8 @@ import type { LabInviteData } from "@/lib/lab-invite";
 
 const EQUILIBRIUM: LabInviteData = {
   href: "/chemistry/equilibrium-lab",
-  label: "平衡方向示意",
-  tease: "改反应商和平衡常数，看净变化朝哪一侧。不是测定，也不是操作步骤。",
+  label: "化学平衡与速率",
+  tease: "比较净反应方向，再看正逆反应共同加快时，组成怎样趋近同一个平衡。",
 };
 
 const BY_SLUG: Record<string, LabInviteData> = {

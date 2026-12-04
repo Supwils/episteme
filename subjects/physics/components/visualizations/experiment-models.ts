@@ -41,7 +41,21 @@ export function carnotEnergy(params: CarnotParams) {
   const entropyTransfer = params.n * GAS_CONSTANT * Math.log(params.V_b / params.V_a);
   const heatIn = params.T_h * entropyTransfer;
   const heatOut = params.T_c * entropyTransfer;
-  return { heatIn, heatOut, work: heatIn - heatOut, efficiency: 1 - params.T_c / params.T_h };
+  const internalEnergyChange =
+    (params.n * GAS_CONSTANT * (params.T_h - params.T_c)) / (HEAT_CAPACITY_RATIO - 1);
+  const stages = [
+    { heat: heatIn, work: heatIn, deltaU: 0 },
+    { heat: 0, work: internalEnergyChange, deltaU: -internalEnergyChange },
+    { heat: -heatOut, work: -heatOut, deltaU: 0 },
+    { heat: 0, work: -internalEnergyChange, deltaU: internalEnergyChange },
+  ];
+  return {
+    heatIn,
+    heatOut,
+    work: heatIn - heatOut,
+    efficiency: 1 - params.T_c / params.T_h,
+    stages,
+  };
 }
 
 export type LensType = "convex" | "concave";

@@ -2,7 +2,7 @@ import { resolveWikiLink } from "@/lib/wiki-link-index";
 import { DOMAIN_SEALS, isSealDomain } from "@/lib/design/seals";
 import { pigmentVar } from "@/lib/design/palette";
 import { domainCluster } from "@/lib/knowledge-geometry";
-import type { Neighbor } from "./sections";
+import type { Neighbor } from "@/lib/markdown-sections";
 
 const W = 480;
 const H = 250;

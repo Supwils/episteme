@@ -1,14 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useId, useRef, useState, type ComponentType, type KeyboardEvent } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
+import {
+  DEFAULT_SIMULATION,
+  ECONOMICS_SIMULATIONS,
+  SIMULATION_QUERY,
+  type EconomicsSimulationId,
+} from "@/subjects/economics/lib/simulations";
 
 const PRODUCT_EASE: [number, number, number, number] = [0.22, 0.61, 0.36, 1];
 
 const loadingPlaceholder = (
-  <div className="flex h-64 items-center justify-center">
-    <div className="h-6 w-6 animate-spin rounded-full border-2 border-fg-muted border-t-transparent" />
+  <div className="flex h-64 items-center justify-center" role="status">
+    <span className="sr-only">正在加载模拟…</span>
+    <div
+      className="border-fg-muted h-6 w-6 rounded-full border-2 border-t-transparent motion-safe:animate-spin"
+      aria-hidden="true"
+    />
   </div>
 );
 
@@ -33,46 +46,170 @@ const AuctionSimulator = dynamic(
   { loading: () => loadingPlaceholder, ssr: false }
 );
 const YieldCurve = dynamic(
-  () => import("@/subjects/economics/components/visualizations/YieldCurve").then((m) => m.YieldCurve),
+  () =>
+    import("@/subjects/economics/components/visualizations/YieldCurve").then((m) => m.YieldCurve),
   { loading: () => loadingPlaceholder, ssr: false }
 );
 const PhillipsCurve = dynamic(
-  () => import("@/subjects/economics/components/visualizations/PhillipsCurve").then((m) => m.PhillipsCurve),
+  () =>
+    import("@/subjects/economics/components/visualizations/PhillipsCurve").then(
+      (m) => m.PhillipsCurve
+    ),
   { loading: () => loadingPlaceholder, ssr: false }
 );
 const CircularFlowDiagram = dynamic(
-  () => import("@/subjects/economics/components/visualizations/CircularFlowDiagram").then((m) => m.CircularFlowDiagram),
+  () =>
+    import("@/subjects/economics/components/visualizations/CircularFlowDiagram").then(
+      (m) => m.CircularFlowDiagram
+    ),
   { loading: () => loadingPlaceholder, ssr: false }
 );
 const InflationCalculator = dynamic(
-  () => import("@/subjects/economics/components/visualizations/InflationCalculator").then((m) => m.InflationCalculator),
+  () =>
+    import("@/subjects/economics/components/visualizations/InflationCalculator").then(
+      (m) => m.InflationCalculator
+    ),
   { loading: () => loadingPlaceholder, ssr: false }
 );
 const GameTheoryMatrix = dynamic(
-  () => import("@/subjects/economics/components/visualizations/GameTheoryMatrix").then((m) => m.GameTheoryMatrix),
+  () =>
+    import("@/subjects/economics/components/visualizations/GameTheoryMatrix").then(
+      (m) => m.GameTheoryMatrix
+    ),
   { loading: () => loadingPlaceholder, ssr: false }
 );
 
-const SIMS = [
-  { id: "supply-demand", label: "供需模拟" },
-  { id: "circular-flow", label: "经济循环" },
-  { id: "inflation-calculator", label: "通胀计算器" },
-  { id: "game-theory", label: "博弈矩阵" },
-  { id: "prisoners-dilemma", label: "囚徒困境" },
-  { id: "nash-equilibrium", label: "纳什均衡" },
-  { id: "lorenz-gini", label: "洛伦兹曲线" },
-  { id: "auction", label: "拍卖模拟" },
-  { id: "yield-curve", label: "收益率曲线" },
-  { id: "phillips-curve", label: "菲利普斯曲线" },
-];
+const SIMULATORS: Record<EconomicsSimulationId, ComponentType> = {
+  "supply-demand": SupplyDemandSimulator,
+  "circular-flow": CircularFlowDiagram,
+  "inflation-calculator": InflationCalculator,
+  "game-theory": GameTheoryMatrix,
+  "prisoners-dilemma": PrisonersDilemma,
+  "nash-equilibrium": NashEquilibriumFinder,
+  "lorenz-gini": LorenzGiniVisualizer,
+  auction: AuctionSimulator,
+  "yield-curve": YieldCurve,
+  "phillips-curve": PhillipsCurve,
+};
+
+function SimulationTabs() {
+  const requested = useSearchParams()?.get(SIMULATION_QUERY);
+  const activeIndex = Math.max(
+    0,
+    ECONOMICS_SIMULATIONS.findIndex(({ id }) => id === requested)
+  );
+  const [focusIndex, setFocusIndex] = useState<number | null>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const baseId = useId();
+  const reducedMotion = usePrefersReducedMotion();
+
+  function selectSimulation(id: EconomicsSimulationId) {
+    const url = new URL(window.location.href);
+    if (id === DEFAULT_SIMULATION) url.searchParams.delete(SIMULATION_QUERY);
+    else url.searchParams.set(SIMULATION_QUERY, id);
+    if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+  }
+
+  function moveTabFocus(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const lastIndex = ECONOMICS_SIMULATIONS.length - 1;
+    let next;
+    switch (event.key) {
+      case "ArrowRight":
+        next = index === lastIndex ? 0 : index + 1;
+        break;
+      case "ArrowLeft":
+        next = index === 0 ? lastIndex : index - 1;
+        break;
+      case "Home":
+        next = 0;
+        break;
+      case "End":
+        next = lastIndex;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    // Moving focus should not download a simulation before the reader selects it.
+    tabRefs.current[next]?.focus();
+  }
+
+  return (
+    <>
+      <div
+        role="tablist"
+        aria-label="经济学模拟"
+        className="mb-8 flex flex-wrap gap-2"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setFocusIndex(null);
+        }}
+      >
+        {ECONOMICS_SIMULATIONS.map((sim, index) => (
+          <button
+            key={sim.id}
+            ref={(button) => {
+              tabRefs.current[index] = button;
+            }}
+            type="button"
+            role="tab"
+            id={`${baseId}-tab-${sim.id}`}
+            aria-controls={`${baseId}-panel-${sim.id}`}
+            aria-selected={activeIndex === index}
+            tabIndex={(focusIndex ?? activeIndex) === index ? 0 : -1}
+            onFocus={() => setFocusIndex(index)}
+            onKeyDown={(event) => moveTabFocus(event, index)}
+            onClick={() => {
+              setFocusIndex(index);
+              selectSimulation(sim.id);
+            }}
+            className={`sim-button ${activeIndex === index ? "!bg-accent-gold/20 !border-accent-gold/50" : ""}`}
+          >
+            {sim.label}
+          </button>
+        ))}
+      </div>
+
+      {ECONOMICS_SIMULATIONS.map(({ id, reading }, index) => {
+        const selected = activeIndex === index;
+        const Simulator = SIMULATORS[id];
+        return (
+          <div
+            key={id}
+            role="tabpanel"
+            id={`${baseId}-panel-${id}`}
+            aria-labelledby={`${baseId}-tab-${id}`}
+            hidden={!selected}
+            tabIndex={selected ? 0 : undefined}
+          >
+            {selected && (
+              <motion.div
+                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reducedMotion ? 0 : 0.3, ease: PRODUCT_EASE }}
+              >
+                <Simulator />
+                <div className="border-border-faint mt-6 border-t pt-3 text-sm">
+                  <Link
+                    href={reading.path}
+                    className="text-accent-gold underline underline-offset-4"
+                  >
+                    延伸阅读 · {reading.title}
+                  </Link>
+                </div>
+              </motion.div>
+            )}
+          </div>
+        );
+      })}
+    </>
+  );
+}
 
 export default function SimulationsPage() {
-  const [active, setActive] = useState("supply-demand");
-
   return (
     <div className="w-full px-6 py-16 sm:px-10 lg:px-16">
       <header className="mb-12">
-        <p className="text-fg-muted mb-3 font-mono text-[10px] uppercase tracking-[0.42em]">
+        <p className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.42em] uppercase">
           economics / simulations
         </p>
         <h1 className="font-display text-fg-primary text-[2.4rem] leading-tight tracking-tight md:text-[3.2rem]">
@@ -82,36 +219,9 @@ export default function SimulationsPage() {
           通过交互式模拟深入理解经济学与博弈论的核心概念
         </p>
       </header>
-
-      <div className="mb-8 flex flex-wrap gap-2">
-        {SIMS.map((sim) => (
-          <button
-            key={sim.id}
-            onClick={() => setActive(sim.id)}
-            className={`sim-button ${active === sim.id ? "!bg-accent-gold/20 !border-accent-gold/50" : ""}`}
-          >
-            {sim.label}
-          </button>
-        ))}
-      </div>
-
-      <motion.div
-        key={active}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, ease: PRODUCT_EASE }}
-      >
-        {active === "supply-demand" && <SupplyDemandSimulator />}
-        {active === "circular-flow" && <CircularFlowDiagram />}
-        {active === "inflation-calculator" && <InflationCalculator />}
-        {active === "game-theory" && <GameTheoryMatrix />}
-        {active === "prisoners-dilemma" && <PrisonersDilemma />}
-        {active === "nash-equilibrium" && <NashEquilibriumFinder />}
-        {active === "lorenz-gini" && <LorenzGiniVisualizer />}
-        {active === "auction" && <AuctionSimulator />}
-        {active === "yield-curve" && <YieldCurve />}
-        {active === "phillips-curve" && <PhillipsCurve />}
-      </motion.div>
+      <Suspense fallback={loadingPlaceholder}>
+        <SimulationTabs />
+      </Suspense>
     </div>
   );
 }

@@ -7,7 +7,10 @@ export function fenceOpening(line: string): { mark: string; length: number; info
   return { mark: match[1]![0]!, length: match[1]!.length, info: match[2]!.trim() };
 }
 
-function closesFence(line: string, fence: NonNullable<ReturnType<typeof fenceOpening>>): boolean {
+export function closesFence(
+  line: string,
+  fence: NonNullable<ReturnType<typeof fenceOpening>>
+): boolean {
   const match = line.match(/^ {0,3}(`{3,}|~{3,})\s*$/);
   return Boolean(match && match[1]![0] === fence.mark && match[1]!.length >= fence.length);
 }
@@ -40,8 +43,15 @@ export function splitMarkdownFences(content: string): MarkdownSegment[] {
 
 export function fencedCode(text: string): { language: string; code: string } | null {
   const lines = text.split("\n");
-  const opening = fenceOpening(lines[0] ?? "");
+  const first = lines[0] ?? "";
+  const opening = fenceOpening(first);
   if (!opening) return null;
   const closed = lines.length > 1 && closesFence(lines.at(-1)!, opening);
-  return { language: opening.info, code: lines.slice(1, closed ? -1 : undefined).join("\n") };
+  const indent = first.length - first.trimStart().length;
+  const contents = lines.slice(1, closed ? -1 : undefined);
+  const padding = new RegExp(`^ {0,${indent}}`);
+  return {
+    language: opening.info,
+    code: contents.map((line) => line.replace(padding, "")).join("\n"),
+  };
 }

@@ -1,252 +1,207 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  traversalFrames,
+  traversalPath,
+  TRAVERSAL_EDGES as EDGES,
+  TRAVERSAL_NODES as NODES,
+  type TraversalMode,
+} from "./graph-traversal-model";
 
-const ACCENT = "#4f9cf0";
-
-type Node = { id: number; label: string; x: number; y: number };
-
-const NODES: Node[] = [
-  { id: 0, label: "A", x: 15, y: 18 },
-  { id: 1, label: "B", x: 50, y: 12 },
-  { id: 2, label: "C", x: 85, y: 18 },
-  { id: 3, label: "D", x: 15, y: 50 },
-  { id: 4, label: "E", x: 50, y: 50 },
-  { id: 5, label: "F", x: 85, y: 50 },
-  { id: 6, label: "G", x: 15, y: 84 },
-  { id: 7, label: "H", x: 50, y: 90 },
-  { id: 8, label: "I", x: 85, y: 84 },
-];
-
-const EDGES: [number, number][] = [
-  [0, 1],
-  [1, 2],
-  [0, 3],
-  [1, 4],
-  [2, 5],
-  [3, 4],
-  [4, 5],
-  [3, 6],
-  [4, 7],
-  [5, 8],
-  [6, 7],
-  [7, 8],
-  [0, 4],
-  [2, 4],
-  [4, 8],
-];
-
-// Adjacency with sorted neighbours → deterministic traversal order.
-const ADJ: number[][] = NODES.map((n) => {
-  const nbrs: number[] = [];
-  for (const [a, b] of EDGES) {
-    if (a === n.id) nbrs.push(b);
-    if (b === n.id) nbrs.push(a);
-  }
-  return [...new Set(nbrs)].sort((x, y) => x - y);
-});
-
-type Frame = { current: number; visited: number[]; frontier: number[] };
-
-function bfs(start: number): Frame[] {
-  const seen = new Set<number>([start]);
-  const order: number[] = [];
-  const queue: number[] = [start];
-  const frames: Frame[] = [];
-  while (queue.length) {
-    const cur = queue.shift()!;
-    order.push(cur);
-    for (const nb of ADJ[cur]!) {
-      if (!seen.has(nb)) {
-        seen.add(nb);
-        queue.push(nb);
-      }
-    }
-    frames.push({ current: cur, visited: [...order], frontier: [...queue] });
-  }
-  frames.push({ current: -1, visited: [...order], frontier: [] });
-  return frames;
-}
-
-function dfs(start: number): Frame[] {
-  const visited = new Set<number>();
-  const stack: number[] = [];
-  const frames: Frame[] = [];
-  const walk = (node: number) => {
-    visited.add(node);
-    stack.push(node);
-    frames.push({ current: node, visited: [...visited], frontier: [...stack] });
-    for (const nb of ADJ[node]!) if (!visited.has(nb)) walk(nb);
-    stack.pop();
-  };
-  walk(start);
-  frames.push({ current: -1, visited: [...visited], frontier: [] });
-  return frames;
-}
-
-const ALGOS = [
-  { key: "bfs", label: "广度优先 BFS", run: bfs, frontierName: "队列 (FIFO)" },
-  { key: "dfs", label: "深度优先 DFS", run: dfs, frontierName: "栈 (LIFO)" },
+const ACCENT = "var(--color-accent-blue, #4f9cf0)";
+const ACTIVE = "#4f9cf0";
+const PENDING = "#e0a458";
+const VISITED = "#98c379";
+const MODES = [
+  { id: "bfs", label: "广度优先 BFS", frontier: "队列（队首 → 队尾）" },
+  { id: "dfs", label: "深度优先 DFS", frontier: "递归栈（栈底 → 栈顶）" },
 ] as const;
+const CONTROL =
+  "border-border-subtle text-fg-secondary aria-pressed:border-fg-secondary aria-pressed:bg-bg-elevated aria-pressed:text-fg-primary min-h-8 rounded-md border px-2.5 text-xs disabled:opacity-40";
 
-function usePrefersReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const on = () => setReduced(mq.matches);
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-  return reduced;
+function nodeLabel(id: number) {
+  return NODES[id]!.label;
 }
 
 export function GraphTraversal() {
-  const reduced = usePrefersReducedMotion();
-  const [algoKey, setAlgoKey] = useState<string>("bfs");
+  const [mode, setMode] = useState<TraversalMode>("bfs");
   const [start, setStart] = useState(0);
+  const [target, setTarget] = useState(8);
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
 
-  const algo = ALGOS.find((a) => a.key === algoKey) ?? ALGOS[0];
-  const frames = useMemo(() => algo.run(start), [algo, start]);
-  const cur = frames[Math.min(frame, frames.length - 1)]!;
-  const done = frame >= frames.length - 1;
+  const algorithm = MODES.find(({ id }) => id === mode)!;
+  const frames = useMemo(() => traversalFrames(mode, start), [mode, start]);
+  const current = frames[frame]!;
+  const done = frame === frames.length - 1;
+  const currentNode = current.event.kind === "finish" ? null : current.event.node;
+  const path = traversalPath(current, target);
+  const pathEdges = new Set(
+    path.slice(1).map((id, index) => [path[index]!, id].sort((a, b) => a - b).join("-"))
+  );
+  const visited = new Set(current.visited);
+  const frontier = new Set(current.frontier);
+  const event = current.event;
 
   useEffect(() => {
-    setFrame(0);
+    if (!playing || done) return;
+    const timer = window.setTimeout(() => {
+      setFrame(frame + 1);
+      if (frame + 1 === frames.length - 1) setPlaying(false);
+    }, 650);
+    return () => window.clearTimeout(timer);
+  }, [playing, frame, frames.length, done]);
+
+  function goTo(next: number) {
     setPlaying(false);
-  }, [algoKey, start]);
+    setFrame(next);
+  }
 
-  const timer = useRef<number | null>(null);
-  useEffect(() => {
-    if (!playing) return;
-    if (done) {
-      setPlaying(false);
-      return;
-    }
-    timer.current = window.setTimeout(
-      () => setFrame((f) => Math.min(f + 1, frames.length - 1)),
-      650
-    );
-    return () => {
-      if (timer.current) window.clearTimeout(timer.current);
-    };
-  }, [playing, frame, done, frames.length]);
+  function selectStart(next: number) {
+    if (next === start) return;
+    goTo(0);
+    setStart(next);
+  }
 
-  const visitedSet = new Set(cur.visited);
-  const frontierSet = new Set(cur.frontier);
-
-  const nodeColor = (id: number) => {
-    if (id === cur.current) return ACCENT;
-    if (frontierSet.has(id)) return "#e0a458";
-    if (visitedSet.has(id)) return "#98c379";
-    return "var(--color-fg-disabled)";
-  };
+  const eventText =
+    event.kind === "finish"
+      ? "遍历完成"
+      : event.kind === "backtrack"
+        ? `回溯：${nodeLabel(event.from)} 出栈，回到 ${nodeLabel(event.node)}`
+        : `当前访问节点 ${nodeLabel(event.node)}`;
 
   return (
-    <figure className="border-border-faint bg-bg-near my-8 border">
+    <figure className="border-border-faint bg-bg-near my-8 overflow-hidden rounded-xl border">
       <figcaption className="border-border-faint flex items-center justify-between gap-2 border-b px-4 py-2.5">
-        <span
-          className="font-mono text-[10px] tracking-[0.22em] uppercase"
-          style={{ color: ACCENT }}
-        >
-          图遍历 · 可视化
-        </span>
-        <span className="text-fg-muted font-mono text-[10px]">{NODES.length} 个节点</span>
+        <span className="text-fg-primary text-sm font-semibold">图遍历实验</span>
+        <span className="text-fg-muted font-mono text-xs">{NODES.length} 个节点</span>
       </figcaption>
-
-      {/* algorithm tabs */}
-      <div
-        className="border-border-faint flex flex-wrap gap-1.5 border-b px-4 py-3"
-        role="group"
-        aria-label="遍历算法"
-      >
-        {ALGOS.map((a) => {
-          const on = a.key === algoKey;
-          return (
-            <button
-              key={a.key}
-              type="button"
-              aria-pressed={on}
-              onClick={() => setAlgoKey(a.key)}
-              className="border px-2.5 py-1 font-mono text-[11px] transition-colors"
-              style={{
-                borderColor: on ? ACCENT : "var(--color-border-subtle)",
-                color: on ? ACCENT : "var(--color-fg-muted)",
-                backgroundColor: on ? `${ACCENT}14` : "transparent",
-              }}
+      <div className="space-y-3 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="遍历算法">
+            {MODES.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={mode === id}
+                className={CONTROL}
+                onClick={() => {
+                  if (mode !== id) {
+                    goTo(0);
+                    setMode(id);
+                  }
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <label className="text-fg-secondary flex items-center gap-2 text-xs">
+            目标节点
+            <select
+              value={target}
+              onChange={(event) => setTarget(Number(event.currentTarget.value))}
+              className="border-border-subtle bg-bg-elevated text-fg-primary min-h-8 rounded-md border px-2 font-mono"
             >
-              {a.label}
+              {NODES.map(({ id, label }) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="选择起点">
+          <span className="text-fg-secondary mr-1 text-xs" aria-hidden="true">
+            起点
+          </span>
+          {NODES.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={id === start}
+              className={`${CONTROL} font-mono`}
+              onClick={() => selectStart(id)}
+            >
+              {label}
             </button>
-          );
-        })}
-      </div>
+          ))}
+        </div>
 
-      {/* graph */}
-      <div className="px-4 pt-5 sm:px-6">
         <svg
           viewBox="0 0 100 100"
-          className="mx-auto h-64 w-full max-w-md"
+          className="bg-bg-elevated mx-auto block h-64 w-full rounded-lg"
           role="img"
-          aria-label={`${algo.label}遍历，当前访问节点 ${cur.current >= 0 ? NODES[cur.current]!.label : "完成"}`}
+          aria-label={`${algorithm.label}遍历，${eventText}`}
         >
-          {EDGES.map(([a, b], idx) => {
-            const na = NODES[a]!;
-            const nb = NODES[b]!;
-            const litEdge =
-              (cur.current === a && visitedSet.has(b)) || (cur.current === b && visitedSet.has(a));
+          {EDGES.map(([a, b]) => {
+            const from = NODES[a];
+            const to = NODES[b];
+            const isPath = pathEdges.has(`${a}-${b}`);
+            const inTree = current.parents[a] === b || current.parents[b] === a;
             return (
               <line
-                key={idx}
-                x1={na.x}
-                y1={na.y}
-                x2={nb.x}
-                y2={nb.y}
-                stroke={litEdge ? ACCENT : "var(--color-border-subtle)"}
-                strokeWidth={litEdge ? 0.9 : 0.5}
+                key={`${a}-${b}`}
+                x1={from.x}
+                y1={from.y}
+                x2={to.x}
+                y2={to.y}
+                stroke={isPath ? ACTIVE : inTree ? VISITED : "var(--color-border-subtle)"}
+                strokeWidth={isPath ? 2.2 : inTree ? 1.25 : 0.8}
                 vectorEffect="non-scaling-stroke"
               />
             );
           })}
-          {NODES.map((n) => {
-            const color = nodeColor(n.id);
-            const isStart = n.id === start;
+          {NODES.map(({ id, label, x, y }) => {
+            const color =
+              currentNode === id
+                ? ACTIVE
+                : frontier.has(id)
+                  ? PENDING
+                  : visited.has(id)
+                    ? VISITED
+                    : "var(--color-fg-muted)";
             return (
-              <g
-                key={n.id}
-                onClick={() => setStart(n.id)}
-                className="cursor-pointer"
-                style={reduced ? undefined : { transition: "all 0.3s" }}
-              >
+              <g key={id} onClick={() => selectStart(id)} className="cursor-pointer">
                 <circle
-                  cx={n.x}
-                  cy={n.y}
-                  r="6.5"
+                  cx={x}
+                  cy={y}
+                  r="6"
                   fill={color}
-                  fillOpacity={0.22}
+                  fillOpacity="0.23"
                   stroke={color}
                   strokeWidth="1"
                   vectorEffect="non-scaling-stroke"
                 />
                 <text
-                  x={n.x}
-                  y={n.y + 2.6}
+                  x={x}
+                  y={y + 2.4}
                   textAnchor="middle"
-                  className="fill-fg-primary text-[7px] font-medium select-none"
-                  style={{ fontFamily: "var(--font-mono)" }}
+                  className="fill-fg-primary pointer-events-none font-mono text-[6.5px] font-medium select-none"
                 >
-                  {n.label}
+                  {label}
                 </text>
-                {isStart && (
+                {id === start && (
                   <circle
-                    cx={n.x}
-                    cy={n.y}
-                    r="9"
+                    cx={x}
+                    cy={y}
+                    r="8.2"
                     fill="none"
                     stroke={ACCENT}
-                    strokeWidth="0.5"
+                    strokeWidth="1"
                     strokeDasharray="2 1.5"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                )}
+                {id === target && (
+                  <circle
+                    cx={x}
+                    cy={y}
+                    r="9.2"
+                    fill="none"
+                    stroke="var(--color-fg-secondary)"
+                    strokeWidth="0.8"
                     vectorEffect="non-scaling-stroke"
                   />
                 )}
@@ -254,92 +209,77 @@ export function GraphTraversal() {
             );
           })}
         </svg>
-      </div>
 
-      <div className="flex flex-wrap gap-1 px-4 pb-1 sm:px-6" role="group" aria-label="选择起点">
-        {NODES.map((n) => (
-          <button
-            key={n.id}
-            type="button"
-            aria-pressed={n.id === start}
-            onClick={() => setStart(n.id)}
-            className="border-border-subtle text-fg-secondary border px-1.5 py-0.5 font-mono text-[11px]"
-          >
-            {n.label}
-          </button>
-        ))}
-      </div>
-
-      {/* frontier state */}
-      <div className="px-4 py-3 font-mono text-[11px] sm:px-6">
-        <div className="flex items-center gap-2">
-          <span className="text-fg-disabled tracking-[0.18em] uppercase">{algo.frontierName}</span>
-          <div className="flex flex-wrap gap-1">
-            {cur.frontier.length === 0 ? (
-              <span className="text-fg-disabled">∅</span>
-            ) : (
-              cur.frontier.map((id, k) => (
-                <span
-                  key={k}
-                  className="border-border-subtle text-fg-secondary border px-1.5 py-0.5"
-                  style={{ color: "#e0a458", borderColor: "#e0a45855" }}
-                >
-                  {NODES[id]!.label}
-                </span>
-              ))
-            )}
+        <div className="border-border-faint space-y-2 rounded-lg border p-3 text-sm leading-relaxed">
+          <p className="text-fg-primary font-medium" aria-live={playing ? "off" : "polite"}>
+            {eventText}
+          </p>
+          <div className="text-fg-secondary">
+            {algorithm.frontier}{" "}
+            <span className="text-fg-primary font-mono">
+              {current.frontier.map(nodeLabel).join(" · ") || "∅"}
+            </span>
+          </div>
+          <div className="text-fg-secondary">
+            访问顺序{" "}
+            <span className="text-fg-primary font-mono">
+              {current.visited.map(nodeLabel).join(" → ")}
+            </span>
+          </div>
+          <div className="text-fg-secondary">
+            {mode === "bfs" ? "最少边数路径" : "DFS 发现路径"}{" "}
+            <span className="text-fg-primary font-mono">
+              {path.length
+                ? `${path.map(nodeLabel).join(" → ")}（${path.length - 1} 条边）`
+                : `尚未发现 ${nodeLabel(target)}`}
+            </span>
           </div>
         </div>
-        <div className="text-fg-muted mt-2">
-          访问顺序{" "}
-          <span className="text-fg-secondary">
-            {cur.visited.map((id) => NODES[id]!.label).join(" → ") || "—"}
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            className={CONTROL}
+            onClick={() => {
+              if (done) setFrame(0);
+              setPlaying(!playing);
+            }}
+          >
+            {playing ? "暂停" : "播放"}
+          </button>
+          <button
+            type="button"
+            className={CONTROL}
+            disabled={frame === 0}
+            onClick={() => goTo(frame - 1)}
+          >
+            上一步
+          </button>
+          <button type="button" className={CONTROL} disabled={done} onClick={() => goTo(frame + 1)}>
+            单步
+          </button>
+          <button
+            type="button"
+            className={CONTROL}
+            disabled={done}
+            onClick={() => goTo(frames.length - 1)}
+          >
+            最后一步
+          </button>
+          <button type="button" className={CONTROL} onClick={() => goTo(0)}>
+            重置
+          </button>
+          <span className="text-fg-muted ml-auto font-mono text-xs">
+            {frame + 1} / {frames.length}
           </span>
         </div>
+        <p className="text-fg-secondary text-xs leading-relaxed">
+          蓝线标出到目标节点的路径，绿线显示其他发现边。
+          {mode === "bfs"
+            ? " 橙色为队列中待访问的节点。每条边等长时，BFS 先发现的路径使用最少的边。"
+            : " 橙色为仍在递归栈中的祖先节点。DFS 走到分支末端才回溯，路径边数取决于邻居顺序。"}
+        </p>
       </div>
-
-      {/* controls */}
-      <div className="flex flex-wrap items-center gap-1.5 px-4 py-3 sm:px-6">
-        <button
-          onClick={() => (done ? (setFrame(0), setPlaying(true)) : setPlaying((p) => !p))}
-          className="border px-3 py-1 font-mono text-[11px] transition-colors"
-          style={{ borderColor: ACCENT, color: ACCENT, backgroundColor: `${ACCENT}14` }}
-        >
-          {playing ? "暂停" : "播放"}
-        </button>
-        <button
-          onClick={() => {
-            setPlaying(false);
-            setFrame((f) => Math.min(f + 1, frames.length - 1));
-          }}
-          disabled={done}
-          className="border-border-subtle text-fg-secondary border px-3 py-1 font-mono text-[11px] transition-colors disabled:opacity-35"
-        >
-          单步
-        </button>
-        <button
-          onClick={() => {
-            setPlaying(false);
-            setFrame(0);
-          }}
-          className="border-border-subtle text-fg-secondary border px-3 py-1 font-mono text-[11px] transition-colors"
-        >
-          重置
-        </button>
-        <span className="text-fg-disabled ml-auto font-mono text-[10px]">点击节点设为起点</span>
-      </div>
-
-      <p className="text-fg-muted border-border-faint border-t px-4 py-3 text-xs leading-relaxed sm:px-6">
-        <span style={{ color: ACCENT }}>BFS</span> 用<span className="text-fg-secondary">队列</span>
-        逐层向外扩展，先访问近邻；
-        <span style={{ color: ACCENT }}>DFS</span> 用<span className="text-fg-secondary">栈</span>
-        一路走到底再回溯。 切换算法、点击任意节点设为起点，观察访问顺序如何不同。
-        <span className="text-fg-disabled">
-          {" "}
-          {algo.key === "bfs" ? "橙色为队列中待访问的节点。" : "橙色为仍在递归栈中的祖先节点。"}
-          蓝色为当前节点，绿色为其他已访问节点。 蓝色连线连接当前节点与已访问的邻居。
-        </span>
-      </p>
     </figure>
   );
 }

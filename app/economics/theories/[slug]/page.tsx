@@ -8,6 +8,7 @@ import { ArticleLayout } from "@/components/ArticleLayout";
 import { TableOfContents } from "@/components/TableOfContents";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import Breadcrumb from "@/components/Breadcrumb";
+import { EconomicsSimulationLinks } from "../../EconomicsSimulationLinks";
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -139,6 +140,7 @@ export default async function TheoryDetailPage({ params }: { params: Promise<{ s
         </>
       }
     >
+      <EconomicsSimulationLinks articlePath={`/economics/theories/${slug}`} />
       <MarkdownRenderer domain="economics" content={theory.content} accentColor="#61afef" />
     </ArticleLayout>
   );

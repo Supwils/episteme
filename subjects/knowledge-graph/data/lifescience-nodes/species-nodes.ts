@@ -1,4 +1,4 @@
-import type { LifeScienceNode } from './index';
+import type { LifeScienceNode } from "./index";
 
 export const SPECIES_NODES: LifeScienceNode[] = [
   {
@@ -19,7 +19,7 @@ export const SPECIES_NODES: LifeScienceNode[] = [
     slug: "cyanobacteria",
     era: "origin-of-life",
     tags: ["oxygen", "photosynthesis", "GOE"],
-    description: "地球上第一个进行产氧光合作用的生物",
+    description: "现生唯一具产氧光合作用的细菌门，其由来可用岩石信号、细胞化石与现生亲缘分别追查",
   },
   {
     id: "lifescience:grypania",
@@ -33,23 +33,23 @@ export const SPECIES_NODES: LifeScienceNode[] = [
   },
   {
     id: "lifescience:bangiomorpha",
-    label: "红藻",
+    label: "拟红毛菜（化石红藻）",
     domain: "life-science",
     type: "species",
     slug: "bangiomorpha",
     era: "eukaryotes",
-    tags: ["sexual-reproduction", "algae", "oldest-evidence"],
-    description: "目前已知最早的具有有性生殖证据的生物",
+    tags: ["cellular-differentiation", "red-algae", "sexual-reproduction"],
+    description: "保存了单列、多列丝体与固着器的古老红藻化石，留下早期生殖分化的形态证据",
   },
   {
     id: "lifescience:dickinsonia",
-    label: "狄更逊水母",
+    label: "狄更逊虫",
     domain: "life-science",
     type: "species",
     slug: "dickinsonia",
     era: "multicellular-life",
     tags: ["ediacaran", "animal", "cholesterol"],
-    description: "埃迪卡拉纪最具代表性的生物",
+    description: "埃迪卡拉纪动物，其身体单元与白海印痕的甾体组合提供了独立证据",
   },
   {
     id: "lifescience:spriggina",
@@ -58,8 +58,8 @@ export const SPECIES_NODES: LifeScienceNode[] = [
     type: "species",
     slug: "spriggina",
     era: "multicellular-life",
-    tags: ["ediacaran", "arthropod-ancestor"],
-    description: "可能是最早的节肢动物祖先",
+    tags: ["ediacaran", "body-bending", "behavioral-handedness"],
+    description: "埃迪卡拉纪的两侧对称动物，岩层印模保留了不同个体的弯曲姿势和方向偏好",
   },
   {
     id: "lifescience:anomalocaris",
@@ -69,7 +69,7 @@ export const SPECIES_NODES: LifeScienceNode[] = [
     slug: "anomalocaris",
     era: "cambrian-explosion",
     tags: ["predator", "compound-eyes", "apex"],
-    description: "寒武纪海洋的顶级捕食者，长达1米",
+    description: "寒武纪放射齿类，加拿大奇虾的口板与前附肢支持捕捉软体猎物的解释",
   },
   {
     id: "lifescience:trilobite",
@@ -259,7 +259,7 @@ export const SPECIES_NODES: LifeScienceNode[] = [
     slug: "hyracotherium",
     era: "rise-of-mammals",
     tags: ["horse-evolution", "forest", "small"],
-    description: "马的最早祖先之一——约60厘米高",
+    description: "始新世早期马型奇蹄类。英国模式种与过去同名的部分北美化石现在分属不同支系",
   },
   {
     id: "lifescience:mammuthus",

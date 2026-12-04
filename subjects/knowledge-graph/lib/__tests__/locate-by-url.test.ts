@@ -32,6 +32,22 @@ describe("locating a graph node from an article URL", () => {
     expect(findNodeIdByUrl(ALL_NODES, "/human-history/figures%2F孔子")).toBeNull();
   });
 
+  it.each([
+    ["/life-science/species/tiktaalik", "lifescience:tiktaalik"],
+    ["/life-science/species/tyrannosaurus", "lifescience:tyrannosaurus-rex"],
+    ["/life-science/species/neanderthalensis", "lifescience:homo-neanderthalensis"],
+    ["/life-science/extinctions/permian", "lifescience:end-permian"],
+    ["/life-science/timeline/great-oxidation", "lifescience:oxygen-catastrophe"],
+    [
+      "/life-science/timeline/great-oxidation?from=graph#significance",
+      "lifescience:great-oxidation",
+    ],
+    ["/life-science/species", null],
+    ["/life-science/extinctions", null],
+  ])("locates an exact life-science article %s", (url, nodeId) => {
+    expect(findNodeIdByUrl(ALL_NODES, url)).toBe(nodeId);
+  });
+
   it.each(Object.entries(MERGED_ARTICLES))("resolves the merged bookmark %s to %s", (from, to) => {
     const expected = findNodeIdByUrl(ALL_NODES, to);
     if (to === "/life-science/species/coelacanth") {
