@@ -79,7 +79,7 @@ const ERAS: GeologicalEra[] = [
     id: "cenozoic",
     name: "新生代",
     nameEn: "Cenozoic",
-    timeRange: "6600 万–258 万年前",
+    timeRange: "古近纪至新近纪，6600 万–258 万年前",
     startMYA: 66,
     endMYA: 2.58,
     keyFact: "哺乳动物崛起，灵长类出现",

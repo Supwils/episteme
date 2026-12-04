@@ -1,4 +1,3 @@
-import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import Link from "next/link";
@@ -14,19 +13,16 @@ import RelatedContent from "@/components/RelatedContent";
 import { TableOfContents } from "@/components/TableOfContents";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { LabInviteCard } from "@/components/domain/LabInviteCard";
-import { FractalExplorer, FunctionPlotter, NumberLineConcepts } from "./ConceptInteractives";
+import {
+  FractalExplorer,
+  FunctionPlotter,
+  NumberLineConcepts,
+  ProbabilityVisualizer,
+  SlidingPuzzleControls,
+} from "./ConceptInteractives";
 
 const INTERACTIVE_CONCEPTS = new Set(["derivative", "integral", "limit"]);
 const MATRIX_CONCEPTS = new Set(["linear-algebra", "linear-transformation", "matrix"]);
-
-// Was a static route at the article's own URL, which shadowed [slug] and hid
-// the published article; it now opens the article.
-const ProbabilityVisualizer = dynamic(
-  () => import("@/subjects/mathematics/components/visualizations/ProbabilityVisualizer")
-);
-const SlidingPuzzleControls = dynamic(
-  () => import("@/components/article-visuals/SlidingPuzzleControls")
-);
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -193,7 +189,8 @@ export default async function MathConceptDetailPage({
             交互式函数绘图
           </h2>
           <p className="text-fg-secondary mb-4 text-[15px] leading-relaxed">
-            点按曲线追踪坐标，鼠标拖拽平移、滚轮缩放。触屏滑动页面；需要移动图表时，先点「触屏平移」，松手后恢复滚动。
+            点按曲线追踪坐标，鼠标拖拽平移；按住 Ctrl 或 ⌘ 滚动滚轮缩放，也可以用工具栏的 − / +
+            按钮。触屏滑动页面；需要移动图表时，先点「触屏平移」，松手后恢复滚动。
           </p>
           <FunctionPlotter />
         </section>

@@ -1,0 +1,33 @@
+/* === PAGE HEADER ===
+ * Title and lead paragraph shared by the timeline, lessons and scholarly pages.
+ * Kept out of base.css: that file ships on the home route, which is at its CSS
+ * budget and does not render this header.
+ */
+.human-history-root .section-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 700;
+  color: var(--parchment);
+  text-align: inherit;
+  margin: 0 0 14px;
+  letter-spacing: 0.04em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.human-history-root .section-title em {
+  font-family: var(--italic);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: 0;
+}
+
+.human-history-root .section-sub {
+  color: var(--parchment-dim);
+  text-align: inherit;
+  margin: 0 auto 56px;
+  max-width: 64ch;
+  font-size: 1.02rem;
+  line-height: 1.85;
+}

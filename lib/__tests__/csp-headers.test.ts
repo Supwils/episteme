@@ -23,6 +23,8 @@ describe("route-scoped Content-Security-Policy", () => {
     "/medicine-extra",
     "/chemistry2",
     "/molecules-old/viewer",
+    "/human-history",
+    "/human-history/timeline",
     "/human-historyish",
     "/MEDICINE-EXTRA",
   ])("applies the default security headers to %s", (pathname) => {
@@ -42,7 +44,7 @@ describe("route-scoped Content-Security-Policy", () => {
     expect(csp).not.toContain("iconify");
   });
 
-  it.each(["medicine", "chemistry", "molecules", "human-history"])(
+  it.each(["medicine", "chemistry", "molecules"])(
     "matches only the dedicated policy for the %s route and its descendants",
     (domain) => {
       for (const pathname of [`/${domain}`, `/${domain}/`, `/${domain}/concepts/article`]) {
@@ -60,11 +62,12 @@ describe("route-scoped Content-Security-Policy", () => {
     expect(csp).not.toContain("simpleicons");
   });
 
-  it("allows only the pinned Iconify script on human-history routes", () => {
-    const csp = cspFor("/human-history");
-    expect(csp).toContain("https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js");
-    expect(csp).toContain("https://api.iconify.design");
-    expect(csp).not.toContain("rcsb.org");
+  // A policy stays with the document across soft navigation, so a script host
+  // allowed only on /human-history was blocked for readers arriving by a link.
+  it("gives human-history the default policy, with no script host of its own", () => {
+    const csp = cspFor("/human-history/timeline");
+    expect(csp).toBe(cspFor("/"));
+    expect(csp).toMatch(/script-src 'self'(?: 'unsafe-eval')? 'unsafe-inline';/);
   });
 
   it("keeps Mol* RCSB hosts on molecule routes and Iconify off them", () => {
@@ -91,15 +94,16 @@ describe("route-scoped Content-Security-Policy", () => {
         eval: boolean;
         rcsb: boolean;
         iconify: boolean;
-        pinnedIconify: boolean;
+        scriptHost: boolean;
         blobWorker: boolean;
       }
     >;
-    for (const name of ["home", "search", "medicineExtra"]) {
+    for (const name of ["home", "search", "medicineExtra", "history"]) {
       expect(report[name]).toMatchObject({
         eval: false,
         rcsb: false,
         iconify: false,
+        scriptHost: false,
         blobWorker: true,
       });
     }
@@ -108,24 +112,16 @@ describe("route-scoped Content-Security-Policy", () => {
         eval: true,
         rcsb: true,
         iconify: false,
+        scriptHost: false,
         blobWorker: true,
       });
     }
-    expect(report.history).toMatchObject({
-      eval: false,
-      rcsb: false,
-      iconify: true,
-      pinnedIconify: true,
-      blobWorker: true,
-    });
   });
 
-  it("pins the human-history script with SRI", () => {
+  it("loads no external script from the human-history layout", () => {
     const layout = readFileSync("app/human-history/layout.tsx", "utf-8");
-    expect(layout).toContain(
-      'src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"'
-    );
-    expect(layout).toContain("integrity=");
-    expect(layout).toContain('crossOrigin="anonymous"');
+    expect(layout).not.toContain("next/script");
+    expect(layout).not.toMatch(/<script/i);
+    expect(layout).not.toContain("iconify");
   });
 });

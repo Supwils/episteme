@@ -226,6 +226,9 @@ export const REFERENCES = {
   // from this bibliography — their citations silently failed to render.
   'kuhn-copernican': { author: '托马斯·库恩', title: '《哥白尼革命》', titleEn: 'The Copernican Revolution', year: 1957, lang: 'en' },
   'shapin-scientific-revolution': { author: '史蒂文·夏平', title: '《科学革命》', titleEn: 'The Scientific Revolution', year: 1996, lang: 'en' },
+  'kant-enlightenment': { author: '伊曼努尔·康德', title: '《回答这个问题：什么是启蒙？》', titleEn: 'An Answer to the Question: What Is Enlightenment?', year: 1784, lang: 'de' },
+  'israel-radical': { author: '乔纳森·伊斯雷尔', title: '《激进启蒙》', titleEn: 'Radical Enlightenment: Philosophy and the Making of Modernity 1650–1750', year: 2001, lang: 'en' },
+  'pagden-enlightenment': { author: '安东尼·帕格登', title: '《启蒙运动：为什么依然重要》', titleEn: 'The Enlightenment: And Why It Still Matters', year: 2013, lang: 'en' },
   'kant-critique': { author: '伊曼努尔·康德', title: '《纯粹理性批判》', titleEn: 'Critique of Pure Reason', year: 1781, lang: 'de' },
   'gordon-japan': { author: '安德鲁·戈登', title: '《现代日本史》', titleEn: 'A Modern History of Japan', year: 2003, lang: 'en' },
   'ferguson-empire': { author: '尼尔·弗格森', title: '《帝国：英国如何塑造现代世界》', titleEn: 'Empire: How Britain Made the Modern World', year: 2003, lang: 'en' },

@@ -50,8 +50,9 @@ const DYNAMIC_ROUTE_HANDLERS = [
   "/api/og/route",
 ];
 
-// Search input, the current site day and the random draw are resolved per request.
-const DYNAMIC_PAGES = ["/search", "/daily", "/random"];
+// Search input, the current site day, the random draw and the lab catalog's
+// query filters are resolved per request.
+const DYNAMIC_PAGES = ["/search", "/daily", "/random", "/labs"];
 
 export function auditRenderingStrategy(nextDir, appDir = resolve(nextDir, "..", "app")) {
   const prerender = readJson(resolve(nextDir, "prerender-manifest.json"));

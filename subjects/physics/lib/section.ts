@@ -104,6 +104,28 @@ export function getSectionFromPath(pathname: string): SectionId {
   return "universe";
 }
 
+/**
+ * The tier a tier-route URL shows, or null for any other path. Matched per
+ * section prefix rather than by the last segment alone: "frontier" is P8's
+ * slug, but /universe-physics/frontier is the research index and no tier.
+ */
+export function tierFromRoutePath(pathname: string): AnyTierId | null {
+  const path = pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  for (const sectionId of SECTION_ORDER) {
+    const cfg = SECTIONS[sectionId];
+    const prefixes = cfg.hasHandwrittenSubpath
+      ? [HANDWRITTEN_PATH_PREFIX, cfg.routePrefix]
+      : [cfg.routePrefix];
+    for (const prefix of prefixes) {
+      if (!path.startsWith(`${prefix}/`)) continue;
+      const slug = path.slice(prefix.length + 1);
+      const tier = cfg.tierOrder.find((id) => cfg.tierRoutes[id] === slug);
+      if (tier) return tier;
+    }
+  }
+  return null;
+}
+
 /** Infer which section owns a given tier id by checking each registry. */
 export function inferSectionFromTier(tier: AnyTierId): SectionId {
   if (SECTIONS.physics.isOwnedTier(tier)) return "physics";

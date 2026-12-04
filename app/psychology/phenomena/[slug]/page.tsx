@@ -1,4 +1,3 @@
-import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { extractExcerpt } from "@/lib/content-utils";
@@ -17,11 +16,7 @@ import { DomainLabInvite } from "@/components/domain/DomainLabInvite";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { TableOfContents } from "@/components/TableOfContents";
-import { AttachmentStyles } from "./PhenomenonInteractives";
-
-const SequenceExperiment = dynamic(
-  () => import("@/subjects/psychology/components/visualizations/SequenceExperiment")
-);
+import { AttachmentStyles, SequenceExperiment } from "./PhenomenonInteractives";
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders

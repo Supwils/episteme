@@ -1,7 +1,7 @@
 import { replaceSearchMath } from "@/lib/search/plain-math";
 import { parseAuthorBlock } from "@/lib/markdown-author-blocks";
 import { Fragment } from "react";
-import { markdownQuoteLines, parseMarkdownList } from "@/lib/markdown-blocks";
+import { markdownQuoteParagraphs, parseMarkdownList } from "@/lib/markdown-blocks";
 import { parseHeadingLine, takeHeadingId } from "@/lib/markdown-heading";
 import { fencedCode } from "@/lib/markdown-fences";
 import { matchMarkdownImage } from "@/lib/markdown-link";
@@ -188,11 +188,12 @@ export function renderMarkdownBlock({
     if (author) return renderAuthorBlock(author, ctx);
     return <MarkdownCodeBlock code={code.code} language={language} accentColor={ctx.accentColor} />;
   }
-  if (text.startsWith("> ")) {
-    const quote = markdownQuoteLines(text).join("\n");
+  if (text.startsWith(">")) {
     return (
       <blockquote className="md-quote">
-        <p>{renderInline(quote, ctx.footnotes, ctx.domain)}</p>
+        {markdownQuoteParagraphs(text).map((paragraph, index) => (
+          <p key={index}>{renderInline(paragraph, ctx.footnotes, ctx.domain)}</p>
+        ))}
       </blockquote>
     );
   }

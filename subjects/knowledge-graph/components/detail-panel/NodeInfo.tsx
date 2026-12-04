@@ -4,7 +4,7 @@ import { clsx } from "clsx";
 import { useContext } from "react";
 import type { GraphNode } from "../../data/types";
 import { DOMAIN_META } from "./constants";
-import { NODE_TYPE_LABELS } from "../../lib/constants";
+import { nodeTypeLabel } from "../../lib/constants";
 import { Reveal } from "./Reveal";
 import { KNOWLEDGE_LEVELS } from "@/lib/knowledge-levels";
 import { GraphDescriptionsContext } from "../../lib/graph-descriptions-context";
@@ -48,7 +48,7 @@ export function NodeInfo({ node, connectedCount }: NodeInfoProps) {
             {node.label}
           </h2>
           <div className="text-fg-muted flex flex-wrap items-center gap-3 text-[12px]">
-            <span>类型：{NODE_TYPE_LABELS[node.type]}</span>
+            <span>类型：{nodeTypeLabel(node)}</span>
             {node.era ? (
               <>
                 <span aria-hidden className="text-fg-disabled">

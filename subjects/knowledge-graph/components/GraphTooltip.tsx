@@ -4,12 +4,13 @@ import { memo, useContext, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { clsx } from "clsx";
 import type { GraphNode } from "../data/types";
-import { NODE_TYPE_LABELS } from "../lib/constants";
+import { nodeTypeLabel, POINTER_X_VAR, POINTER_Y_VAR } from "../lib/constants";
 import { GraphDescriptionsContext } from "../lib/graph-descriptions-context";
 
 export type GraphTooltipProps = {
   node: GraphNode | null;
-  position: { x: number; y: number };
+  /** A fixed viewport point, or null to follow the pointer. */
+  position: { x: number; y: number } | null;
   connectedCount: number;
 };
 
@@ -200,7 +201,7 @@ export const GraphTooltip = memo(function GraphTooltip({
   if (!node) return null;
 
   const meta = DOMAIN_META[node.domain];
-  const typeLabel = NODE_TYPE_LABELS[node.type];
+  const typeLabel = nodeTypeLabel(node);
   const description = descriptions?.get(node.id) ?? node.description;
   const truncatedDesc = description.length > 80 ? description.slice(0, 80) + "…" : description;
 
@@ -227,8 +228,12 @@ export const GraphTooltip = memo(function GraphTooltip({
                   WebkitBackdropFilter: "blur(20px) saturate(1.2)",
                 }
               : {
-                  left: position.x + OFFSET_X,
-                  top: position.y + OFFSET_Y,
+                  left: position
+                    ? position.x + OFFSET_X
+                    : `calc(var(${POINTER_X_VAR}, 0px) + ${OFFSET_X}px)`,
+                  top: position
+                    ? position.y + OFFSET_Y
+                    : `calc(var(${POINTER_Y_VAR}, 0px) + ${OFFSET_Y}px)`,
                   background: "var(--color-bg-overlay)",
                   backdropFilter: "blur(20px) saturate(1.2)",
                   WebkitBackdropFilter: "blur(20px) saturate(1.2)",

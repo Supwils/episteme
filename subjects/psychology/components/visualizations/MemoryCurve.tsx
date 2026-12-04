@@ -4,20 +4,25 @@ import { useState, useMemo, useCallback } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { PRODUCT_EASE } from "@/subjects/psychology/lib/constants";
 
-interface ReviewPoint {
-  hour: number;
-  retention: number;
-}
-
 const SVG_W = 700;
 const SVG_H = 380;
 const PAD = { top: 30, right: 30, bottom: 50, left: 60 };
 const PLOT_W = SVG_W - PAD.left - PAD.right;
 const PLOT_H = SVG_H - PAD.top - PAD.bottom;
 
+// The chart ends on day 30, so the last curve segment is the state on arriving there.
 const X_MAX = 720;
 const Y_MAX = 100;
-const REVIEW_STABILITY_FACTOR = 2.5;
+
+// Ebbinghaus's own 1885 fit to his savings data: b = 100k / ((log10 t)^c + k), t in minutes.
+const SAVINGS_K = 1.84;
+const SAVINGS_C = 1.25;
+// Illustrative assumption, not a measured constant: each review multiplies k by this much.
+const REVIEW_K_FACTOR = 2.5;
+// Retention falls to about 47% within the first hour, a fraction of one step of a uniform grid
+// over 720 h, so samples are spaced geometrically from the start of each segment.
+const SAMPLE_RATIO = 1.1;
+const FIRST_SAMPLE_HOUR = 1 / 60;
 
 const TIME_LABELS = [
   { h: 0, label: "0" },
@@ -35,8 +40,13 @@ const OPTIMAL_INTERVALS = [
   { label: "第4次复习", hour: 720, color: "#f59e0b" },
 ];
 
-function ebbinghausRetention(t: number, stability: number): number {
-  return 100 * Math.exp(-t / stability);
+const kAfterReviews = (reviews: number) => SAVINGS_K * REVIEW_K_FACTOR ** reviews;
+
+export function savingsRetention(hours: number, k: number = SAVINGS_K): number {
+  const minutes = hours * 60;
+  // The fit starts at one minute, where it reads 100%; before that log10 t is zero or negative.
+  if (minutes <= 1) return 100;
+  return (100 * k) / (Math.log10(minutes) ** SAVINGS_C + k);
 }
 
 function hexToRgba(hex: string, alpha: number) {
@@ -46,114 +56,95 @@ function hexToRgba(hex: string, alpha: number) {
   return `rgba(${r},${g},${b},${alpha})`;
 }
 
+// Node and the browser differ in the last bits of log10 and fractional powers; unrounded, the
+// server-rendered path fails hydration. Four decimals keep the first minutes, which span a
+// hundredth of a pixel, from collapsing onto one x.
+const roundCoordinate = (value: number) => Math.round(value * 10000) / 10000;
+
 function scaleX(hour: number): number {
-  return PAD.left + (hour / X_MAX) * PLOT_W;
+  return roundCoordinate(PAD.left + (hour / X_MAX) * PLOT_W);
 }
 
 function scaleY(retention: number): number {
-  return PAD.top + ((Y_MAX - retention) / Y_MAX) * PLOT_H;
+  return roundCoordinate(PAD.top + ((Y_MAX - retention) / Y_MAX) * PLOT_H);
 }
 
-function generateCurvePath(stability: number, reviewPoints: ReviewPoint[]): string {
-  const points: { x: number; y: number }[] = [];
-  const steps = 200;
-
-  let segments: { start: number; end: number; stab: number }[] = [];
-
-  if (reviewPoints.length === 0) {
-    segments.push({ start: 0, end: X_MAX, stab: stability });
-  } else {
-    const sorted = [...reviewPoints].sort((a, b) => a.hour - b.hour);
-    let cursor = 0;
-    let currentStab = stability;
-
-    for (const rp of sorted) {
-      if (rp.hour > cursor) {
-        segments.push({ start: cursor, end: rp.hour, stab: currentStab });
-      }
-      currentStab *= REVIEW_STABILITY_FACTOR;
-      cursor = rp.hour;
-    }
-    if (cursor < X_MAX) {
-      segments.push({ start: cursor, end: X_MAX, stab: currentStab });
-    }
-  }
-
-  for (const seg of segments) {
-    const segSteps = Math.max(10, Math.round((steps * (seg.end - seg.start)) / X_MAX));
-    for (let i = 0; i <= segSteps; i++) {
-      const t = seg.start + ((seg.end - seg.start) * i) / segSteps;
-      const retention = ebbinghausRetention(t - seg.start, seg.stab);
-      points.push({ x: scaleX(t), y: scaleY(retention) });
-    }
-  }
-
-  // At the chart boundary there is no subsequent segment to draw the review's reset.
-  if (reviewPoints.some((review) => review.hour === X_MAX)) {
-    points.push({ x: scaleX(X_MAX), y: scaleY(100) });
-  }
-  if (points.length === 0) return "";
-
-  let d = `M ${points[0]!.x} ${points[0]!.y}`;
-  for (let i = 1; i < points.length; i++) {
-    d += ` L ${points[i]!.x} ${points[i]!.y}`;
-  }
-  return d;
+interface Segment {
+  start: number;
+  end: number;
+  reviews: number;
 }
 
-function generateNoReviewPath(): string {
-  const stability = 10;
+// Each review restarts the clock; `reviews` counts those already held when the segment begins.
+function buildSegments(reviewHours: number[]): Segment[] {
+  const segments: Segment[] = [];
+  let cursor = 0;
+  reviewHours.forEach((hour, reviews) => {
+    if (hour > cursor) segments.push({ start: cursor, end: hour, reviews });
+    cursor = hour;
+  });
+  if (cursor < X_MAX) segments.push({ start: cursor, end: X_MAX, reviews: reviewHours.length });
+  return segments;
+}
+
+function sampleOffsets(duration: number): number[] {
+  const offsets = [0];
+  if (duration > FIRST_SAMPLE_HOUR) {
+    const steps = Math.ceil(Math.log(duration / FIRST_SAMPLE_HOUR) / Math.log(SAMPLE_RATIO));
+    for (let i = 0; i < steps; i++) {
+      offsets.push(FIRST_SAMPLE_HOUR * (duration / FIRST_SAMPLE_HOUR) ** (i / steps));
+    }
+  }
+  offsets.push(duration);
+  return offsets;
+}
+
+function generateCurvePath(reviewHours: number[]): string {
   const points: string[] = [];
-  for (let i = 0; i <= 200; i++) {
-    const t = (i / 200) * X_MAX;
-    const r = ebbinghausRetention(t, stability);
-    const x = scaleX(t);
-    const y = scaleY(r);
-    points.push(`${i === 0 ? "M" : "L"} ${x} ${y}`);
+  for (const segment of buildSegments(reviewHours)) {
+    const k = kAfterReviews(segment.reviews);
+    for (const offset of sampleOffsets(segment.end - segment.start)) {
+      points.push(`${scaleX(segment.start + offset)} ${scaleY(savingsRetention(offset, k))}`);
+    }
   }
-  return points.join(" ");
+  // At the chart boundary there is no subsequent segment to draw the review's reset.
+  if (reviewHours.includes(X_MAX)) points.push(`${scaleX(X_MAX)} ${scaleY(100)}`);
+  return `M ${points.join(" L ")}`;
 }
 
-const DEFAULT_STABILITY = 10;
+// Weeks only when the interval is a whole number of them: 720 h is 30 days, not 4.2857… weeks.
+function formatInterval(hour: number): string {
+  if (hour < 24) return `${hour}小时`;
+  if (hour % 168 === 0) return `${hour / 168}周`;
+  return `${hour / 24}天`;
+}
 
 export default function MemoryCurve() {
   const reduce = useReducedMotion();
   const [reviewCount, setReviewCount] = useState(0);
-  const [stability] = useState(DEFAULT_STABILITY);
 
   const reviewPoints = useMemo(() => {
     const intervals = OPTIMAL_INTERVALS.slice(0, reviewCount);
     return intervals.map((iv, index) => ({
       ...iv,
-      retention: ebbinghausRetention(
+      retention: savingsRetention(
         iv.hour - (intervals[index - 1]?.hour ?? 0),
-        stability * REVIEW_STABILITY_FACTOR ** index
+        kAfterReviews(index)
       ),
     }));
-  }, [reviewCount, stability]);
+  }, [reviewCount]);
 
-  const curvePath = useMemo(
-    () => generateCurvePath(stability, reviewPoints),
-    [stability, reviewPoints]
+  const reviewHours = useMemo(() => reviewPoints.map((review) => review.hour), [reviewPoints]);
+  const curvePath = useMemo(() => generateCurvePath(reviewHours), [reviewHours]);
+  const noReviewPath = useMemo(() => generateCurvePath([]), []);
+
+  // A review held on day 30 is not counted in either card: both describe what is still
+  // remembered on arriving there, the value its marker plots. Counting it would always read 100%.
+  const arrival = useMemo(() => buildSegments(reviewHours).at(-1)!, [reviewHours]);
+  const retentionAt30Days = Math.round(
+    savingsRetention(arrival.end - arrival.start, kAfterReviews(arrival.reviews))
   );
-
-  const noReviewPath = useMemo(() => generateNoReviewPath(), []);
-
-  const retentionAt30Days = useMemo(() => {
-    if (reviewPoints.length === 0) {
-      return Math.round(ebbinghausRetention(720, stability));
-    }
-    const sorted = [...reviewPoints].sort((a, b) => a.hour - b.hour);
-    let currentStab = stability;
-    let lastReviewHour = 0;
-    for (const rp of sorted) {
-      if (rp.hour <= 720) {
-        currentStab *= REVIEW_STABILITY_FACTOR;
-        lastReviewHour = rp.hour;
-      }
-    }
-    return Math.round(ebbinghausRetention(720 - lastReviewHour, currentStab));
-  }, [reviewPoints, stability]);
+  const reviewedOnDay30 = reviewHours.includes(X_MAX);
 
   const handleSliderChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     setReviewCount(Number(e.target.value));
@@ -340,7 +331,7 @@ export default function MemoryCurve() {
               fontSize={10}
               fontFamily="var(--font-mono)"
             >
-              间隔重复
+              间隔重复（示意）
             </text>
           )}
         </svg>
@@ -377,12 +368,7 @@ export default function MemoryCurve() {
                   color: i < reviewCount ? iv.color : "var(--color-fg-disabled)",
                 }}
               >
-                {iv.label}：
-                {iv.hour < 24
-                  ? `${iv.hour}小时`
-                  : iv.hour < 168
-                    ? `${iv.hour / 24}天`
-                    : `${iv.hour / 168}周`}
+                {iv.label}：{formatInterval(iv.hour)}
               </span>
             ))}
           </div>
@@ -396,18 +382,20 @@ export default function MemoryCurve() {
             <p className="font-display text-fg-primary mt-1 text-2xl font-semibold">
               {retentionAt30Days}%
               <span className="text-fg-muted ml-2 text-xs font-normal">
-                {reviewCount === 0 ? "不复习" : `${reviewCount}次复习`}
+                {reviewCount === 0
+                  ? "不复习"
+                  : reviewedOnDay30
+                    ? `第${reviewCount}次复习前`
+                    : `${reviewCount}次复习`}
               </span>
             </p>
           </div>
           <div className="border-border-faint bg-bg-near border p-3">
-            <p className="text-fg-muted font-mono text-[10px] tracking-[0.18em] uppercase">
-              记忆稳定度提升
-            </p>
+            <p className="text-fg-muted font-mono text-[10px] tracking-[0.18em]">示意模型参数 k</p>
             <p className="font-display text-fg-primary mt-1 text-2xl font-semibold">
-              {reviewCount === 0 ? "1×" : `${(REVIEW_STABILITY_FACTOR ** reviewCount).toFixed(1)}×`}
+              {arrival.reviews === 0 ? "1×" : `${(REVIEW_K_FACTOR ** arrival.reviews).toFixed(1)}×`}
               <span className="text-fg-muted ml-2 text-xs font-normal">
-                每次复习 ×{REVIEW_STABILITY_FACTOR}
+                {reviewedOnDay30 ? `第${reviewCount}次复习前 · ` : ""}每次复习 ×{REVIEW_K_FACTOR}
               </span>
             </p>
           </div>
@@ -419,10 +407,14 @@ export default function MemoryCurve() {
           </h4>
           <p className="text-fg-secondary text-sm leading-relaxed">
             <strong className="text-fg-primary">艾宾浩斯遗忘曲线</strong>
-            （Ebbinghaus, 1885）揭示了记忆随时间呈指数衰减的规律。
+            ：「不复习」一线取自 Ebbinghaus, H. (1885). <em>Über das Gedächtnis</em>{" "}
+            的节省法数据与他给出的拟合公式。按重学时节省的时间计，20 分钟后约为 58%，1 天后约
+            34%，31 天后约 21%，先快后慢。
             <strong className="text-fg-primary">间隔重复</strong>
-            （Spaced Repetition）利用每次复习后遗忘曲线变缓的特性——每次成功回忆会将记忆稳定度 提升约
-            2.5 倍。这就是 Anki 等记忆软件背后的科学原理。
+            （Spaced Repetition）利用复习后遗忘变慢的特点，Anki
+            等记忆软件据此安排复习间隔。图中的复习效果是示意模型：假设每次复习把保留率拉回
+            100%，并让公式里的参数 k 变为 {REVIEW_K_FACTOR}{" "}
+            倍。这个倍数是演示用的假设，不是实测常数。
           </p>
         </div>
       </div>

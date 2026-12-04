@@ -120,4 +120,18 @@ describe("useTierTransition", () => {
     expect(timelines).toHaveLength(1);
     expect(useUniverseStore.getState().transition.to).toBe("T1");
   });
+
+  it("lands on the target tier when setting up the animation throws", async () => {
+    useUniverseStore.getState().setTier("T3");
+    vi.mocked(rig.flyTo).mockImplementation(() => {
+      throw new Error("camera lost");
+    });
+    const { result } = renderHook(() => useTierTransition());
+    result.current("T4");
+
+    await vi.waitFor(() => expect(useUniverseStore.getState().transition.active).toBe(false));
+    expect(useUniverseStore.getState().currentTier).toBe("T4");
+    expect(rig.settleForTier).toHaveBeenCalledWith("T4", 0);
+    expect(timelines).toHaveLength(0);
+  });
 });

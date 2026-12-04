@@ -205,6 +205,11 @@ const CATEGORY_NODE_H = 52;
 const V_GAP = 70;
 const H_GAP = 24;
 const ROOT_H = 56;
+const SIDE_PAD = 40;
+const LEAF_GAP = 12;
+const LEAF_TOP_GAP = 24;
+const RAIL_INSET = 10;
+const ELBOW_RADIUS = 6;
 
 function hexToRgba(hex: string, alpha: number) {
   const r = parseInt(hex.slice(1, 3), 16);
@@ -213,42 +218,34 @@ function hexToRgba(hex: string, alpha: number) {
   return `rgba(${r},${g},${b},${alpha})`;
 }
 
+// Leaves stack in a column under their category. Fanning all of them out in one row made
+// the viewBox about 3400 units wide, which scaled every label below 5px in a page column.
 function useTreeLayout() {
   return useMemo(() => {
-    const totalLeaves = BIAS_TAXONOMY.reduce((s, c) => s + c.biases.length, 0);
-    const svgWidth = Math.max(900, totalLeaves * (NODE_W + H_GAP) + 80);
-    const svgHeight = ROOT_H + V_GAP + CATEGORY_NODE_H + V_GAP + NODE_H + 80;
+    const columnWidth = CATEGORY_NODE_W + H_GAP;
+    const svgWidth = BIAS_TAXONOMY.length * columnWidth + SIDE_PAD * 2;
 
     const rootX = svgWidth / 2;
     const rootY = 30;
+    const categoryY = rootY + ROOT_H + V_GAP;
+    const firstLeafY = categoryY + CATEGORY_NODE_H + LEAF_TOP_GAP;
+    const longestColumn = Math.max(...BIAS_TAXONOMY.map((cat) => cat.biases.length));
+    const svgHeight = firstLeafY + longestColumn * (NODE_H + LEAF_GAP) - LEAF_GAP + SIDE_PAD;
 
-    const categoryPositions: { x: number; y: number }[] = [];
-    const totalBiasCount = BIAS_TAXONOMY.reduce((s, c) => s + c.biases.length, 0);
-    let currentX = 40;
-
-    for (const cat of BIAS_TAXONOMY) {
-      const sectionWidth = (cat.biases.length / totalBiasCount) * (svgWidth - 80);
-      const cx = currentX + sectionWidth / 2;
-      categoryPositions.push({ x: cx, y: rootY + ROOT_H + V_GAP });
-      currentX += sectionWidth;
-    }
+    const categoryPositions = BIAS_TAXONOMY.map((_, ci) => ({
+      x: SIDE_PAD + columnWidth * (ci + 0.5),
+      y: categoryY,
+    }));
 
     const biasPositions: Map<string, { x: number; y: number; catColor: string }> = new Map();
-    currentX = 40;
-
-    for (let ci = 0; ci < BIAS_TAXONOMY.length; ci++) {
-      const cat = BIAS_TAXONOMY[ci]!;
-      const sectionWidth = (cat.biases.length / totalBiasCount) * (svgWidth - 80);
-      const nodeSpacing = sectionWidth / (cat.biases.length + 1);
-
-      for (let bi = 0; bi < cat.biases.length; bi++) {
-        const bias = cat.biases[bi]!;
-        const x = currentX + nodeSpacing * (bi + 1);
-        const y = categoryPositions[ci]!.y + CATEGORY_NODE_H + V_GAP;
+    BIAS_TAXONOMY.forEach((cat, ci) => {
+      // Right-aligned with the category, which leaves room for the rail on the left.
+      const x = categoryPositions[ci]!.x + (CATEGORY_NODE_W - NODE_W) / 2;
+      cat.biases.forEach((bias, bi) => {
+        const y = firstLeafY + bi * (NODE_H + LEAF_GAP);
         biasPositions.set(bias.id, { x, y, catColor: cat.color });
-      }
-      currentX += sectionWidth;
-    }
+      });
+    });
 
     return { svgWidth, svgHeight, rootX, rootY, categoryPositions, biasPositions };
   }, []);
@@ -307,7 +304,9 @@ function TreeNode({
           onClick();
         }
       }}
-      style={{ cursor: "pointer", outline: "none" }}
+      // WebKit paints no outline on SVG groups, so the node's own stroke carries the focus ring.
+      className="outline-none [&:focus-visible>rect]:[stroke:var(--color-fg-primary)] [&:focus-visible>rect]:[stroke-width:3]"
+      style={{ cursor: "pointer" }}
     >
       <motion.rect
         x={x - width / 2}
@@ -350,7 +349,7 @@ function TreeNode({
           textAnchor="middle"
           dominantBaseline="central"
           fill="var(--color-fg-muted)"
-          fontSize={8}
+          fontSize={10}
           fontFamily="var(--font-mono)"
           className="pointer-events-none select-none"
           letterSpacing="0.08em"
@@ -370,6 +369,7 @@ function TreeEdge({
   color,
   isHighlighted,
   reduce,
+  elbow = false,
 }: {
   x1: number;
   y1: number;
@@ -378,9 +378,12 @@ function TreeEdge({
   color: string;
   isHighlighted: boolean;
   reduce: boolean;
+  elbow?: boolean;
 }) {
   const midY = (y1 + y2) / 2;
-  const d = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+  const d = elbow
+    ? `M ${x1} ${y1} V ${y2 - ELBOW_RADIUS} Q ${x1} ${y2}, ${x1 + ELBOW_RADIUS} ${y2} H ${x2}`
+    : `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
 
   return (
     <motion.path
@@ -422,6 +425,8 @@ function BiasTooltip({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 6 }}
       transition={{ duration: reduce ? 0 : 0.2 }}
+      // The tooltip lands on the node above; it must not steal that node's hover.
+      style={{ pointerEvents: "none" }}
     >
       <rect
         x={tx}
@@ -582,167 +587,176 @@ export default function BiasTaxonomy() {
         </div>
       </div>
 
-      <div className="border-border-faint bg-bg-near relative overflow-x-auto border">
-        <svg
-          viewBox={`0 0 ${layout.svgWidth} ${layout.svgHeight}`}
-          className="h-auto w-full min-w-[700px]"
-          role="img"
-          aria-label="认知偏误分类树"
-        >
-          <defs>
-            {BIAS_TAXONOMY.map((cat) => (
-              <linearGradient
-                key={`grad-${cat.id}`}
-                id={`edge-grad-${cat.id}`}
-                x1="0%"
-                y1="0%"
-                x2="0%"
-                y2="100%"
-              >
-                <stop offset="0%" stopColor={hexToRgba(cat.color, 0.5)} />
-                <stop offset="100%" stopColor={hexToRgba(cat.color, 0.15)} />
-              </linearGradient>
-            ))}
-          </defs>
+      <div className="border-border-faint bg-bg-near @container relative border">
+        {/* The container is the scroller's width, so the hint shows exactly when the tree overflows. */}
+        <p className="border-border-faint text-fg-muted border-b px-4 py-2 font-mono text-[10px] tracking-[0.18em] @min-[816px]:hidden">
+          ← 左右滑动查看完整分类树 →
+        </p>
+        <div className="overflow-x-auto">
+          <svg
+            viewBox={`0 0 ${layout.svgWidth} ${layout.svgHeight}`}
+            className="h-auto w-full"
+            // Never below 1:1, so the SVG font sizes are real pixels at any viewport.
+            style={{ minWidth: layout.svgWidth }}
+            role="img"
+            aria-label="认知偏误分类树"
+          >
+            <defs>
+              {BIAS_TAXONOMY.map((cat) => (
+                <linearGradient
+                  key={`grad-${cat.id}`}
+                  id={`edge-grad-${cat.id}`}
+                  x1="0%"
+                  y1="0%"
+                  x2="0%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor={hexToRgba(cat.color, 0.5)} />
+                  <stop offset="100%" stopColor={hexToRgba(cat.color, 0.15)} />
+                </linearGradient>
+              ))}
+            </defs>
 
-          <TreeNode
-            x={layout.rootX}
-            y={layout.rootY}
-            width={CATEGORY_NODE_W + 40}
-            height={ROOT_H}
-            label="认知偏误"
-            sublabel="Cognitive Biases"
-            color="#d4789c"
-            isHovered={false}
-            isActive={false}
-            onClick={() => {}}
-            onHover={() => {}}
-            onLeave={() => {}}
-            reduce={!!reduce}
-            isCategory
-          />
+            <TreeNode
+              x={layout.rootX}
+              y={layout.rootY}
+              width={CATEGORY_NODE_W + 40}
+              height={ROOT_H}
+              label="认知偏误"
+              sublabel="Cognitive Biases"
+              color="#d4789c"
+              isHovered={false}
+              isActive={false}
+              onClick={() => {}}
+              onHover={() => {}}
+              onLeave={() => {}}
+              reduce={!!reduce}
+              isCategory
+            />
 
-          {BIAS_TAXONOMY.map((cat, ci) => {
-            const catPos = layout.categoryPositions[ci]!;
-            const isExpanded = expandedCats.has(cat.id);
-            const isCatHovered = hoveredCategory === cat.id;
-            const isInFiltered = filteredTaxonomy.some((fc) => fc.id === cat.id);
+            {BIAS_TAXONOMY.map((cat, ci) => {
+              const catPos = layout.categoryPositions[ci]!;
+              const isExpanded = expandedCats.has(cat.id);
+              const isCatHovered = hoveredCategory === cat.id;
+              const isInFiltered = filteredTaxonomy.some((fc) => fc.id === cat.id);
 
-            if (search && !isInFiltered) return null;
+              if (search && !isInFiltered) return null;
 
-            return (
-              <g key={cat.id}>
-                <TreeEdge
-                  x1={layout.rootX}
-                  y1={layout.rootY + ROOT_H}
-                  x2={catPos.x}
-                  y2={catPos.y}
-                  color={cat.color}
-                  isHighlighted={isCatHovered || isExpanded}
-                  reduce={!!reduce}
-                />
-
-                <TreeNode
-                  x={catPos.x}
-                  y={catPos.y}
-                  width={CATEGORY_NODE_W}
-                  height={CATEGORY_NODE_H}
-                  label={cat.name}
-                  sublabel={cat.nameEn}
-                  color={cat.color}
-                  isHovered={isCatHovered}
-                  isActive={isExpanded}
-                  onClick={() => toggleCategory(cat.id)}
-                  onHover={() => setHoveredCategory(cat.id)}
-                  onLeave={() => setHoveredCategory(null)}
-                  reduce={!!reduce}
-                  isCategory
-                />
-
-                <AnimatePresence>
-                  {isExpanded &&
-                    cat.biases.map((bias) => {
-                      const pos = layout.biasPositions.get(bias.id);
-                      if (!pos) return null;
-
-                      const isMatched = !search || allMatchedBiasIds.has(bias.id);
-                      if (!isMatched) return null;
-
-                      const isBiasHovered = hoveredBias === bias.id;
-                      const isBiasSelected = selectedBias === bias.id;
-
-                      return (
-                        <motion.g
-                          key={bias.id}
-                          initial={{ opacity: 0, y: -10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -10 }}
-                          transition={{
-                            duration: reduce ? 0 : 0.3,
-                            ease: PRODUCT_EASE,
-                          }}
-                        >
-                          <TreeEdge
-                            x1={catPos.x}
-                            y1={catPos.y + CATEGORY_NODE_H}
-                            x2={pos.x}
-                            y2={pos.y}
-                            color={cat.color}
-                            isHighlighted={isBiasHovered || isBiasSelected}
-                            reduce={!!reduce}
-                          />
-
-                          <g style={{ cursor: "pointer" }}>
-                            <TreeNode
-                              x={pos.x}
-                              y={pos.y}
-                              width={NODE_W}
-                              height={NODE_H}
-                              label={bias.name}
-                              color={cat.color}
-                              isHovered={isBiasHovered}
-                              isActive={isBiasSelected}
-                              onClick={() =>
-                                setSelectedBias((prev) => (prev === bias.id ? null : bias.id))
-                              }
-                              onHover={() => setHoveredBias(bias.id)}
-                              onLeave={() => setHoveredBias(null)}
-                              reduce={!!reduce}
-                              isCategory={false}
-                            />
-                          </g>
-                        </motion.g>
-                      );
-                    })}
-                </AnimatePresence>
-              </g>
-            );
-          })}
-
-          <AnimatePresence>
-            {hoveredBias &&
-              (() => {
-                const pos = layout.biasPositions.get(hoveredBias);
-                if (!pos) return null;
-                let biasData: BiasNode | undefined;
-                for (const cat of BIAS_TAXONOMY) {
-                  biasData = cat.biases.find((b) => b.id === hoveredBias);
-                  if (biasData) break;
-                }
-                if (!biasData) return null;
-                return (
-                  <BiasTooltip
-                    key={`tip-${hoveredBias}`}
-                    bias={biasData}
-                    x={pos.x}
-                    y={pos.y}
-                    color={pos.catColor}
+              return (
+                <g key={cat.id}>
+                  <TreeEdge
+                    x1={layout.rootX}
+                    y1={layout.rootY + ROOT_H}
+                    x2={catPos.x}
+                    y2={catPos.y}
+                    color={cat.color}
+                    isHighlighted={isCatHovered || isExpanded}
                     reduce={!!reduce}
                   />
-                );
-              })()}
-          </AnimatePresence>
-        </svg>
+
+                  <TreeNode
+                    x={catPos.x}
+                    y={catPos.y}
+                    width={CATEGORY_NODE_W}
+                    height={CATEGORY_NODE_H}
+                    label={cat.name}
+                    sublabel={cat.nameEn}
+                    color={cat.color}
+                    isHovered={isCatHovered}
+                    isActive={isExpanded}
+                    onClick={() => toggleCategory(cat.id)}
+                    onHover={() => setHoveredCategory(cat.id)}
+                    onLeave={() => setHoveredCategory(null)}
+                    reduce={!!reduce}
+                    isCategory
+                  />
+
+                  <AnimatePresence>
+                    {isExpanded &&
+                      cat.biases.map((bias) => {
+                        const pos = layout.biasPositions.get(bias.id);
+                        if (!pos) return null;
+
+                        const isMatched = !search || allMatchedBiasIds.has(bias.id);
+                        if (!isMatched) return null;
+
+                        const isBiasHovered = hoveredBias === bias.id;
+                        const isBiasSelected = selectedBias === bias.id;
+
+                        return (
+                          <motion.g
+                            key={bias.id}
+                            initial={{ opacity: 0, y: -10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                            transition={{
+                              duration: reduce ? 0 : 0.3,
+                              ease: PRODUCT_EASE,
+                            }}
+                          >
+                            <TreeEdge
+                              x1={catPos.x - CATEGORY_NODE_W / 2 + RAIL_INSET}
+                              y1={catPos.y + CATEGORY_NODE_H}
+                              x2={pos.x - NODE_W / 2}
+                              y2={pos.y + NODE_H / 2}
+                              color={cat.color}
+                              isHighlighted={isBiasHovered || isBiasSelected}
+                              reduce={!!reduce}
+                              elbow
+                            />
+
+                            <g style={{ cursor: "pointer" }}>
+                              <TreeNode
+                                x={pos.x}
+                                y={pos.y}
+                                width={NODE_W}
+                                height={NODE_H}
+                                label={bias.name}
+                                color={cat.color}
+                                isHovered={isBiasHovered}
+                                isActive={isBiasSelected}
+                                onClick={() =>
+                                  setSelectedBias((prev) => (prev === bias.id ? null : bias.id))
+                                }
+                                onHover={() => setHoveredBias(bias.id)}
+                                onLeave={() => setHoveredBias(null)}
+                                reduce={!!reduce}
+                                isCategory={false}
+                              />
+                            </g>
+                          </motion.g>
+                        );
+                      })}
+                  </AnimatePresence>
+                </g>
+              );
+            })}
+
+            <AnimatePresence>
+              {hoveredBias &&
+                (() => {
+                  const pos = layout.biasPositions.get(hoveredBias);
+                  if (!pos) return null;
+                  let biasData: BiasNode | undefined;
+                  for (const cat of BIAS_TAXONOMY) {
+                    biasData = cat.biases.find((b) => b.id === hoveredBias);
+                    if (biasData) break;
+                  }
+                  if (!biasData) return null;
+                  return (
+                    <BiasTooltip
+                      key={`tip-${hoveredBias}`}
+                      bias={biasData}
+                      x={pos.x}
+                      y={pos.y}
+                      color={pos.catColor}
+                      reduce={!!reduce}
+                    />
+                  );
+                })()}
+            </AnimatePresence>
+          </svg>
+        </div>
 
         <div className="border-border-faint border-t px-4 py-3">
           <div className="flex flex-wrap gap-4">

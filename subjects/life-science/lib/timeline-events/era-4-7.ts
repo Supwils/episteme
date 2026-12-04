@@ -633,7 +633,7 @@ export const ERA_4_7_EVENTS: TimelineEvent[] = [
   {
     id: "first-grasses",
     era: "3500 万年前",
-    event: "禾本科植物出现",
+    event: "草原扩张",
     detail: "草地开始扩展，改变了陆地生态系统，与食草动物共同演化。",
     accent: "#98c379",
     category: "plants",

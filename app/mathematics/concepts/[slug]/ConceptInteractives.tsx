@@ -38,3 +38,15 @@ export const NumberLineConcepts = dynamic(
   () => import("@/subjects/mathematics/components/visualizations/NumberLineConcepts"),
   { loading: reserving("min-h-[24rem]") }
 );
+
+// Was a static route at the article's own URL, which shadowed [slug] and hid
+// the published article; it now opens the article.
+export const ProbabilityVisualizer = dynamic(
+  () => import("@/subjects/mathematics/components/visualizations/ProbabilityVisualizer"),
+  { loading: reserving("min-h-[48rem]") }
+);
+
+export const SlidingPuzzleControls = dynamic(
+  () => import("@/components/article-visuals/SlidingPuzzleControls"),
+  { loading: reserving("min-h-[17rem]") }
+);

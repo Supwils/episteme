@@ -4,14 +4,7 @@ import publishedNodeIds from "@/lib/summit-legacy-ac228317.json";
 import type { SummitClusterGroup } from "@/lib/summit-catalog";
 import type { SummitNodeRecord } from "@/lib/summit-model";
 import { availableScientistArticleHref } from "@/lib/scientist-article-href";
-
-type RelationLink = {
-  i: number;
-  k: string;
-  d: string;
-  l: string;
-  h: string | null;
-};
+import { packSummitRelations, type SummitOffPageLinks } from "./summit-dom";
 
 // Frozen from the graph shipped in ac228317. Its positions were public URLs.
 const publishedIndexes = new Map(publishedNodeIds.map((id, index) => [id, index]));
@@ -116,15 +109,13 @@ function BeaconList({ beacons }: { beacons: readonly { id: string; title: string
 
 function NodeLink({ node, nodes }: { node: SummitNodeRecord; nodes: readonly SummitNodeRecord[] }) {
   const href = availableScientistArticleHref(node.url);
+  // Absent keys stay out of the flight payload; an undefined one is written as "$undefined".
   const extras = {
     id: summitAnchor(node.id),
     "data-summit-index": node.index,
     "data-level": node.level,
-    "data-dek": node.dek || undefined,
-    "data-links": JSON.stringify({
-      p: relationLinks(node.prereq, nodes),
-      n: relationLinks(node.neighbors, nodes),
-    }),
+    ...(node.dek ? { "data-dek": node.dek } : null),
+    ...relationAttribute(node, nodes),
   };
   if (!href) return <span {...extras}>{node.label}</span>;
   return (
@@ -134,21 +125,46 @@ function NodeLink({ node, nodes }: { node: SummitNodeRecord; nodes: readonly Sum
   );
 }
 
-function relationLinks(
+function relationAttribute(node: SummitNodeRecord, nodes: readonly SummitNodeRecord[]) {
+  const links = packSummitRelations(
+    relationTargets(node.prereq, nodes).map((target) => target.index),
+    relationTargets(node.neighbors, nodes).map((target) => target.index)
+  );
+  return links ? { "data-links": links } : null;
+}
+
+function relationTargets(
   indexes: readonly number[],
   nodes: readonly SummitNodeRecord[]
-): RelationLink[] {
-  return indexes.flatMap((index) => {
-    const target = nodes[index];
-    if (!target) return [];
-    return [
-      {
-        i: target.index,
-        k: target.id,
-        d: target.routeDomain,
-        l: target.label,
-        h: availableScientistArticleHref(target.url),
-      },
-    ];
-  });
+): SummitNodeRecord[] {
+  return indexes.flatMap((index) => nodes[index] ?? []);
+}
+
+/**
+ * The entries a directory points at but does not list. Pass the result to
+ * SummitHashPanel: as a client prop it is sent once, where the same names
+ * inside every entry's attribute were sent per reference and again in the
+ * flight payload.
+ */
+export function summitOffPageLinks(
+  groups: readonly SummitClusterGroup[],
+  nodes: readonly SummitNodeRecord[]
+): SummitOffPageLinks {
+  const listed = groups.flatMap((cluster) =>
+    cluster.domains.flatMap((domain) => domain.levels.flatMap((level) => level.nodes))
+  );
+  const onPage = new Set(listed.map((node) => node.index));
+  const links: Record<string, SummitOffPageLinks[string]> = {};
+  for (const node of listed) {
+    for (const target of relationTargets([...node.prereq, ...node.neighbors], nodes)) {
+      if (onPage.has(target.index)) continue;
+      links[target.index] = [
+        target.id,
+        target.routeDomain,
+        target.label,
+        availableScientistArticleHref(target.url),
+      ];
+    }
+  }
+  return links;
 }

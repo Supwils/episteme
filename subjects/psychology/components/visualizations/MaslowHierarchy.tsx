@@ -79,6 +79,35 @@ const LEVELS: MaslowLevel[] = [
 
 const ATTRIBUTION = "Maslow, 1943 — A Theory of Human Motivation";
 
+const PYRAMID_WIDTH = 400;
+const PYRAMID_HEIGHT = 360;
+const APEX_WIDTH = 60;
+// The apex band is narrower than its English name, so that one label sits above the tip.
+const APEX_LABEL_HEADROOM = 22;
+
+// White ink on the two yellow bands is about 2:1; dark ink reads on them in both themes.
+const DARK_INK_LEVELS = new Set(["love", "safety"]);
+const inkFor = (level: MaslowLevel) => (DARK_INK_LEVELS.has(level.id) ? "#1c1917" : "white");
+
+// LEVELS runs apex-first, so a level's index is also its row counted from the top.
+function getLevelPoints(index: number): string {
+  const t1 = index / LEVELS.length;
+  const t2 = (index + 1) / LEVELS.length;
+
+  const w1 = APEX_WIDTH + (PYRAMID_WIDTH - APEX_WIDTH) * t1;
+  const w2 = APEX_WIDTH + (PYRAMID_WIDTH - APEX_WIDTH) * t2;
+
+  const y1 = t1 * PYRAMID_HEIGHT;
+  const y2 = t2 * PYRAMID_HEIGHT;
+
+  const cx = PYRAMID_WIDTH / 2;
+  return `${cx - w1 / 2},${y1} ${cx + w1 / 2},${y1} ${cx + w2 / 2},${y2} ${cx - w2 / 2},${y2}`;
+}
+
+function getLevelCenter(index: number): { x: number; y: number } {
+  return { x: PYRAMID_WIDTH / 2, y: ((index + 0.5) / LEVELS.length) * PYRAMID_HEIGHT };
+}
+
 export function MaslowHierarchy() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [filledLevels, setFilledLevels] = useState<Set<number>>(new Set());
@@ -124,34 +153,6 @@ export function MaslowHierarchy() {
     setActiveIndex((prev) => (prev === index ? null : index));
   };
 
-  const pyramidWidth = 400;
-  const pyramidHeight = 360;
-  const levelHeight = pyramidHeight / LEVELS.length;
-  const topWidth = 60;
-  const baseWidth = pyramidWidth;
-
-  const getLevelPoints = (index: number): string => {
-    const fromTop = LEVELS.length - 1 - index;
-    const t1 = fromTop / LEVELS.length;
-    const t2 = (fromTop + 1) / LEVELS.length;
-
-    const w1 = topWidth + (baseWidth - topWidth) * t1;
-    const w2 = topWidth + (baseWidth - topWidth) * t2;
-
-    const y1 = t1 * pyramidHeight;
-    const y2 = t2 * pyramidHeight;
-
-    const cx = pyramidWidth / 2;
-    return `${cx - w1 / 2},${y1} ${cx + w1 / 2},${y1} ${cx + w2 / 2},${y2} ${cx - w2 / 2},${y2}`;
-  };
-
-  const getLevelCenter = (index: number): { x: number; y: number } => {
-    const fromTop = LEVELS.length - 1 - index;
-    const t = (fromTop + 0.5) / LEVELS.length;
-    const y = t * pyramidHeight;
-    return { x: pyramidWidth / 2, y };
-  };
-
   return (
     <div ref={containerRef} className="w-full">
       <div className="border-border-faint bg-bg-panel relative overflow-hidden border backdrop-blur-md">
@@ -178,10 +179,10 @@ export function MaslowHierarchy() {
           <div className="flex flex-col items-center gap-8 lg:flex-row lg:items-start lg:gap-12">
             <div className="flex-shrink-0">
               <svg
-                viewBox={`0 0 ${pyramidWidth} ${pyramidHeight}`}
-                width={pyramidWidth}
-                height={pyramidHeight}
-                className="mx-auto max-w-full"
+                viewBox={`0 ${-APEX_LABEL_HEADROOM} ${PYRAMID_WIDTH} ${PYRAMID_HEIGHT + APEX_LABEL_HEADROOM}`}
+                width={PYRAMID_WIDTH}
+                height={PYRAMID_HEIGHT + APEX_LABEL_HEADROOM}
+                className="mx-auto h-auto max-w-full"
                 role="group"
                 aria-label="马斯洛需求层次金字塔"
               >
@@ -221,7 +222,7 @@ export function MaslowHierarchy() {
                   const isActive = activeIndex === i;
                   const isHovered = tooltipIndex === i;
                   const center = getLevelCenter(i);
-                  const isTop = i === LEVELS.length - 1;
+                  const isTop = i === 0;
 
                   return (
                     <g key={level.id}>
@@ -242,7 +243,8 @@ export function MaslowHierarchy() {
                             ? { duration: 0 }
                             : { duration: 0.3, ease: [0.22, 0.61, 0.36, 1] }
                         }
-                        className="cursor-pointer"
+                        // WebKit paints no outline on SVG shapes, so the band's own stroke carries the focus ring.
+                        className="cursor-pointer outline-none focus-visible:[stroke:var(--color-fg-primary)] focus-visible:[stroke-width:3] focus-visible:[stroke-opacity:1]"
                         onClick={() => toggleLevel(i)}
                         onMouseEnter={() => setTooltipIndex(i)}
                         onMouseLeave={() => setTooltipIndex(null)}
@@ -258,10 +260,10 @@ export function MaslowHierarchy() {
                       />
                       <motion.text
                         x={center.x}
-                        y={center.y}
+                        y={isTop ? center.y : center.y - 7}
                         textAnchor="middle"
                         dominantBaseline="central"
-                        fill="white"
+                        fill={inkFor(level)}
                         fontSize={isTop ? 12 : 13}
                         fontWeight={600}
                         fontFamily="var(--font-sans)"
@@ -278,24 +280,22 @@ export function MaslowHierarchy() {
 
                 {LEVELS.map((level, i) => {
                   const center = getLevelCenter(i);
-                  const isRight = i % 2 === 0;
-                  const labelX = isRight ? pyramidWidth + 10 : -10;
-                  const anchor = isRight ? "start" : "end";
+                  const isTop = i === 0;
 
                   return (
                     <motion.text
                       key={`label-${i}`}
-                      x={labelX}
-                      y={center.y + 1}
-                      textAnchor={anchor}
+                      x={center.x}
+                      y={isTop ? -APEX_LABEL_HEADROOM / 2 : center.y + 11}
+                      textAnchor="middle"
                       dominantBaseline="central"
-                      fill={level.color}
+                      fill={isTop ? level.color : inkFor(level)}
                       fontSize={10}
                       fontFamily="var(--font-mono)"
                       letterSpacing="0.04em"
                       className="pointer-events-none select-none"
                       initial={{ opacity: 0 }}
-                      animate={{ opacity: filledLevels.has(i) ? 0.7 : 0 }}
+                      animate={{ opacity: filledLevels.has(i) ? 0.85 : 0 }}
                       transition={
                         prefersReducedMotion ? { duration: 0 } : { duration: 0.5, delay: 0.3 }
                       }

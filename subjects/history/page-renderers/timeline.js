@@ -11,6 +11,7 @@ import { getSimulationId } from '../lib/simulation-links.js';
 import { loadTimelineDetail } from '../lib/timeline-detail-loader';
 import { icon, DETAIL_ICONS, CAT_ICONS } from '../lib/icons.js';
 import { escapeHtml } from '../lib/escape-html';
+import { formatYear } from '../lib/format-year';
 
 const CAT_LABELS = {
   politics: '政治',
@@ -39,13 +40,6 @@ const REGION_LABELS = {
   global: '全球',
 };
 
-function formatYear(year) {
-  if (year <= -10000) return `约${Math.abs(year).toLocaleString()}年前`;
-  if (year < 0) return `公元前${Math.abs(year)}年`;
-  if (year === 0) return '公元元年';
-  return `公元${year}年`;
-}
-
 const ALL_EVENTS = TIMELINE_EVENT_CATALOG;
 
 const REGION_TABS = [
@@ -53,7 +47,8 @@ const REGION_TABS = [
   { id: 'asia', name: '亚洲', color: '#C8A951', icon: 'mdi:terrain' },
   { id: 'europe', name: '欧洲', color: '#1E3A5F', icon: 'mdi:pillar' },
   { id: 'africa', name: '非洲', color: '#8B4513', icon: 'mdi:globe-model' },
-  { id: 'americas', name: '美洲', color: '#2D6A4F', icon: 'mdi:statue-liberty' },
+  { id: 'americas', name: '美洲', color: '#2D6A4F', icon: 'mdi:map' },
+  { id: 'oceania', name: '大洋洲', color: '#4A148C', icon: 'mdi:island' },
   { id: 'global', name: '全球', color: '#4A148C', icon: 'mdi:earth' },
 ];
 
@@ -64,6 +59,9 @@ let detailOnly = false;
 const activeRegionPerEra = {};
 let _swipeCleanup = null;
 let detailRequestId = 0;
+// The card of the current request. A card that is still animating out stays in
+// the DOM, so "the first .paginated-card" is not necessarily this one.
+let detailCard = null;
 let deepLinkTimer;
 
 // ============================================================
@@ -200,7 +198,8 @@ function animateExpandedCard(card) {
 
 function collapseCard(restoreFocus = false) {
   detailRequestId += 1;
-  const existing = document.querySelector('.paginated-card');
+  const existing = detailCard;
+  detailCard = null;
   const focusWasInCard = restoreFocus && existing?.contains(document.activeElement);
   if (existing) {
     const reduce = prefersReducedMotion();
@@ -305,6 +304,7 @@ async function expandCard(ev, eventEl, savedPage) {
   eventEl.classList.add('expanded');
   eventEl.querySelector('.tl-expand-hint')?.setAttribute('aria-expanded', 'true');
   const loadingCard = renderDetailLoadingCard(ev);
+  detailCard = loadingCard;
   eventEl.after(loadingCard);
   animateExpandedCard(loadingCard);
 
@@ -319,6 +319,7 @@ async function expandCard(ev, eventEl, savedPage) {
     const focusWasInLoadingCard = loadingCard.contains(document.activeElement);
     gsap.killTweensOf(loadingCard);
     loadingCard.replaceWith(card);
+    detailCard = card;
     card.setAttribute('tabindex', '-1');
     if (focusWasInLoadingCard) card.focus();
   } catch {
@@ -435,10 +436,18 @@ function renderEventCard(ev) {
 // ============================================================
 //  REGION TABS for one era section
 // ============================================================
+// A region picked before a search or filter narrowed the era may have no events
+// left; its tab is gone, so the era shows 'all' rather than hiding the remaining
+// hits. The stored choice is kept and applies again once the filter is lifted.
+function effectiveRegion(eraId, events) {
+  const stored = activeRegionPerEra[eraId];
+  return stored && events.some(e => e.region === stored) ? stored : 'all';
+}
+
 function buildRegionTabs(eraId, events, trackContainer) {
   const tabs = el('div', { class: 'region-tabs' });
 
-  const currentRegion = activeRegionPerEra[eraId] || 'all';
+  const currentRegion = effectiveRegion(eraId, events);
 
   for (const rt of REGION_TABS) {
     const count = rt.id === 'all' ? events.length : events.filter(e => e.region === rt.id).length;
@@ -475,13 +484,8 @@ function buildRegionTabs(eraId, events, trackContainer) {
 function rebuildEraSection(eraId, events, trackContainer) {
   collapseCard();
   trackContainer.innerHTML = '';
-  const region = activeRegionPerEra[eraId] || 'all';
+  const region = effectiveRegion(eraId, events);
   const filtered = region === 'all' ? events : events.filter(e => e.region === region);
-
-  if (filtered.length === 0) {
-    trackContainer.innerHTML = `<div class="empty-state" style="padding:24px"><p style="color:var(--parchment-dim);font-size:0.85rem">该地区在此时期暂无事件记录</p></div>`;
-    return;
-  }
 
   for (const ev of filtered) {
     trackContainer.appendChild(renderEventCard(ev));
@@ -685,6 +689,7 @@ export function renderTimeline() {
 
 export function cleanupTimeline() {
   detailRequestId += 1;
+  detailCard = null;
   window.clearTimeout(deepLinkTimer);
   deepLinkTimer = undefined;
   if (_swipeCleanup) { _swipeCleanup(); _swipeCleanup = null; }

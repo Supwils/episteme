@@ -55,7 +55,7 @@ async function main(): Promise<void> {
       eval: csp.includes("unsafe-eval"),
       rcsb: csp.includes("rcsb.org"),
       iconify: csp.includes("iconify"),
-      pinnedIconify: csp.includes("iconify-icon/2.1.0/iconify-icon.min.js"),
+      scriptHost: /script-src[^;]*https?:/.test(csp),
       blobWorker: /worker-src[^;]*blob:/.test(csp),
     };
   }

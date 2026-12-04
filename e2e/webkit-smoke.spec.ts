@@ -39,11 +39,15 @@ test.describe("WebKit / Safari smoke", () => {
     const response = await page.goto("/education/learning-foundations/what-is-learning");
     expect(response?.status()).toBe(200);
     await page
-      .getByRole("navigation", { name: "阅读路线" })
+      .getByRole("navigation", { name: "本文所在路线" })
       .getByRole("link", { name: /从学会到国际比较/ })
       .click();
     await expect(page).toHaveURL(/path=from-learning-to-comparison/);
-    await expect(page.getByRole("link", { name: "从学会到国际比较 目录" })).toBeVisible();
+    await expect(
+      page
+        .getByRole("navigation", { name: "阅读路线" })
+        .getByRole("link", { name: /^从学会到国际比较 目录，第 1 章/ })
+    ).toBeVisible();
   });
 
   test("search reaches the thinker from the portal", async ({ page }) => {

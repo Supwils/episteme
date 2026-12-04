@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Script from "next/script";
 import { DomainHeader } from "@/components/chrome/DomainHeader";
+import HistoryFonts from "./components/HistoryFonts";
 import PageTransition from "./components/PageTransition";
 import "./globals.css";
 
@@ -26,12 +26,7 @@ export default function HumanHistoryLayout({ children }: { children: ReactNode }
       {/* Theme is driven by next-themes globally (html.light); human-history's
           .light .human-history-root rules respond to it. Search is the shared
           ⌘K global search (root ClientShell), which indexes history content. */}
-      <Script
-        src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"
-        integrity="sha384-GPb5RlngihS9H0z1D137JsvzmeZ7tCpWEF4t5YDoTZyMsPP8S7h7vFDh4XhheU83"
-        crossOrigin="anonymous"
-        strategy="afterInteractive"
-      />
+      <HistoryFonts />
       <DomainHeader subject="human-history" />
       <div data-skip-target tabIndex={-1} className="focus:outline-none">
         <PageTransition>{children}</PageTransition>

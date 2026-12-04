@@ -12,6 +12,9 @@ import {
   TIME_STEP,
 } from "./gravity-model";
 
+const STEP_DAYS = 10;
+const SUBSTEPS_PER_STEP = (STEP_DAYS * 86400) / TIME_STEP;
+
 function ForceArrow({
   fromX,
   fromY,
@@ -72,11 +75,20 @@ export function GravitySimulation({ className }: GravitySimulationProps) {
   const rafRef = useRef<number>(0);
   const lastTimeRef = useRef<number>(0);
 
+  // Nothing here plays on its own, so a run the reader starts stays available under
+  // prefers-reduced-motion; the step control is the path with no animation at all.
   const handleStart = useCallback(() => {
-    if (reduce) return; // honor prefers-reduced-motion: no auto-running physics
     setIsRunning(true);
     lastTimeRef.current = performance.now();
-  }, [reduce]);
+  }, []);
+
+  const handleStep = useCallback(() => {
+    setBodies((prev) => {
+      let current = prev;
+      for (let s = 0; s < SUBSTEPS_PER_STEP; s++) current = stepSimulation(current, TIME_STEP);
+      return current;
+    });
+  }, []);
 
   const handleStop = useCallback(() => {
     setIsRunning(false);
@@ -92,7 +104,7 @@ export function GravitySimulation({ className }: GravitySimulationProps) {
   }, [earthMassMult]);
 
   useEffect(() => {
-    if (!isRunning || reduce) return;
+    if (!isRunning) return;
 
     const animate = (time: number) => {
       if (lastTimeRef.current === 0) lastTimeRef.current = time;
@@ -112,7 +124,7 @@ export function GravitySimulation({ className }: GravitySimulationProps) {
 
     rafRef.current = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [isRunning, speedMult, reduce]);
+  }, [isRunning, speedMult]);
 
   const updateEarthMass = useCallback((mult: number) => {
     setEarthMassMult(mult);
@@ -141,6 +153,12 @@ export function GravitySimulation({ className }: GravitySimulationProps) {
         太阳、地球与火星的平面牛顿模型，初始轨道取近圆近似，并非实时星历。 图中 1 单位对应 10
         亿米；天体大小经过放大，箭头表示合力方向，长度按对数缩放。
       </p>
+      {reduce && (
+        <p className="text-fg-secondary mb-3 text-xs leading-relaxed">
+          系统已开启「减少动效」，模拟不会自动播放。点「单步」每次推进 {STEP_DAYS}{" "}
+          天，画面不产生动画；点「运行」会连续播放，可随时停止。
+        </p>
+      )}
       <div className="border-border-faint bg-bg-near relative overflow-hidden border">
         <div className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
           <span className="text-fg-muted font-mono text-[10px] tracking-[0.28em] uppercase">
@@ -149,15 +167,20 @@ export function GravitySimulation({ className }: GravitySimulationProps) {
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={isRunning ? handleStop : handleStart}
-              disabled={Boolean(reduce) && !isRunning}
-              title={reduce ? "已根据系统的减少动效偏好停用" : undefined}
-              className={`border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40 ${
+              className={`border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 ${
                 isRunning
                   ? "border-red-500/40 bg-red-500/10 text-red-400"
                   : "border-accent-cool/40 bg-accent-cool/10 text-accent-cool"
               }`}
             >
               {isRunning ? "停止" : "运行"}
+            </button>
+            <button
+              onClick={handleStep}
+              disabled={isRunning}
+              className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              单步 · {STEP_DAYS} 天
             </button>
             <button
               onClick={handleReset}

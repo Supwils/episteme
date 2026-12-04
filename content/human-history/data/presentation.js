@@ -2,7 +2,7 @@
 
 /** Pure presentation constants and helpers, kept apart from `index.js` on
  *  purpose. `index.js` also re-exports FIGURES/EVENTS/ERAS, so a module that
- *  reached in for just `formatYear` used to drag all 202 figure biographies
+ *  reached in for one presentation constant used to drag all 202 figure biographies
  *  into its chunk — that is how `/human-history/lessons` and `/scholarly`
  *  grew a 325 KB gzip chunk and broke the single-chunk budget. Import from
  *  here (or from the leaf data modules) when you do not need the datasets. */
@@ -10,7 +10,7 @@ export const REGIONS = [
   { id: 'asia', name: '亚洲', color: '#C8A951', emoji: 'mdi:terrain', desc: '文明摇篮——华夏、印度、两河文明在此诞生，丝绸之路连接东西方，唐宋盛世领先世界千年', highlights: ['黄河文明', '印度河文明', '两河流域', '丝绸之路', '唐宋盛世', '中国崛起'] },
   { id: 'europe', name: '欧洲', color: '#1E3A5F', emoji: 'mdi:pillar', desc: '希腊罗马文明奠定了西方思想基础，文艺复兴点燃了科学革命，工业革命改变了整个世界', highlights: ['古希腊', '罗马帝国', '文艺复兴', '工业革命', '两次大战', '欧盟'] },
   { id: 'africa', name: '非洲', color: '#8B4513', emoji: 'mdi:globe-model', desc: '人类的摇篮——所有现代人类都起源于非洲。古埃及、马里帝国、大津巴布韦证明了非洲的灿烂文明', highlights: ['人类起源', '古埃及', '马里帝国', '大津巴布韦', '班图迁徙', '独立运动'] },
-  { id: 'americas', name: '美洲', color: '#2D6A4F', emoji: 'mdi:statue-liberty', desc: '玛雅、阿兹特克、印加文明在新大陆独立发展，哥伦布到达后文明格局剧变', highlights: ['玛雅文明', '阿兹特克', '印加帝国', '哥伦布', '美国独立', '硅谷'] },
+  { id: 'americas', name: '美洲', color: '#2D6A4F', emoji: 'mdi:map', desc: '玛雅、阿兹特克、印加文明在新大陆独立发展，哥伦布到达后文明格局剧变', highlights: ['玛雅文明', '阿兹特克', '印加帝国', '哥伦布', '美国独立', '硅谷'] },
   { id: 'oceania', name: '大洋洲', color: '#4A148C', emoji: 'mdi:island', desc: '早期人类远航抵达澳大利亚，太平洋岛民发展出高超航海传统，现代则成为全球迁徙、殖民和气候议题的重要区域', highlights: ['澳洲定居', '波利尼西亚航海', '库克航行', '殖民扩张', '太平洋战争', '气候前线'] },
   { id: 'global', name: '全球', color: '#4A148C', emoji: 'mdi:earth', desc: '世界大战、冷战、互联网、AI——这些事件超越了大洲界限，影响着地球上的每一个人', highlights: ['全球化', '世界大战', '冷战', '互联网', 'AI革命', '气候变化'] },
 ];
@@ -29,13 +29,6 @@ export const REGION_LABELS = {
   asia: '亚洲', europe: '欧洲', africa: '非洲',
   americas: '美洲', oceania: '大洋洲', global: '全球',
 };
-
-export function formatYear(year) {
-  if (year <= -10000) return `约${Math.abs(year).toLocaleString()}年前`;
-  if (year < 0) return `公元前${Math.abs(year)}年`;
-  if (year === 0) return '公元元年';
-  return `公元${year}年`;
-}
 
 export const RELATION_LABELS = {
   teacher: '师承',

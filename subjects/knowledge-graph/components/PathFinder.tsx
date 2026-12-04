@@ -31,6 +31,17 @@ type PathFinderProps = {
   isMobile?: boolean;
 };
 
+// The URL tour step already applied to the panel and the graph. Any search-param
+// write (the spatial angle after a rotation), node filter or re-layout re-runs
+// the URL effect, and must not reopen a panel the reader closed or replace
+// their selection with the tour step again.
+type AppliedUrlTour = {
+  tourId: string;
+  stepIndex: number;
+  nodeMap: Map<string, GraphNode>;
+  stepFocused: boolean;
+};
+
 function domainColor(domain: string): string {
   return DOMAIN_COLORS[domain] ?? "#9ca3af";
 }
@@ -68,7 +79,7 @@ export function PathFinder({
   const onTourSelectRef = useRef(onTourSelect);
   const onTourStepSelectRef = useRef(onTourStepSelect);
   const onPathClearRef = useRef(onPathClear);
-  const appliedUrlTourIdRef = useRef<string | null>(null);
+  const appliedUrlTourRef = useRef<AppliedUrlTour | null>(null);
 
   useEffect(() => {
     onTourSelectRef.current = onTourSelect;
@@ -127,7 +138,7 @@ export function PathFinder({
     setIsTourPlaying(false);
     setActiveTourId(null);
     setActiveStepIndex(0);
-    appliedUrlTourIdRef.current = null;
+    appliedUrlTourRef.current = null;
     if (hasTour) navigateToTourState(null);
     onPathFind(localStart, localEnd);
   }, [canFind, hasTour, localStart, localEnd, navigateToTourState, onPathFind]);
@@ -147,7 +158,7 @@ export function PathFinder({
     setIsTourPlaying(false);
     setActiveTourId(null);
     setActiveStepIndex(0);
-    appliedUrlTourIdRef.current = null;
+    appliedUrlTourRef.current = null;
     setLocalStart(null);
     setLocalEnd(null);
     if (hasTour) navigateToTourState(null);
@@ -202,8 +213,8 @@ export function PathFinder({
     const urlState = resolvedUrlState.state;
 
     if (!urlState) {
-      if (appliedUrlTourIdRef.current !== null) {
-        appliedUrlTourIdRef.current = null;
+      if (appliedUrlTourRef.current !== null) {
+        appliedUrlTourRef.current = null;
         setIsTourPlaying(false);
         setActiveTourId(null);
         setActiveStepIndex(0);
@@ -218,24 +229,34 @@ export function PathFinder({
     const tour = tours.find((candidate) => candidate.id === urlState.tourId);
     if (!tour) return;
 
-    setIsOpen(true);
-    appliedUrlTourIdRef.current = urlState.tourId;
-    setActiveTourId(urlState.tourId);
-    setActiveStepIndex(urlState.stepIndex);
-    onTourSelectRef.current(tour.waypoints);
+    const applied = appliedUrlTourRef.current;
+    const isNewUrlStep =
+      applied?.tourId !== urlState.tourId || applied.stepIndex !== urlState.stepIndex;
 
-    if (isGraphReady) {
-      const steps =
-        tour.steps ??
-        tour.waypoints.map((nodeId) => ({
-          nodeId,
-          title: nodeMap.get(nodeId)?.label ?? nodeId,
-          summary: tour.subtitle,
-          focus: nodeMap.get(nodeId)?.domain ?? "路径节点",
-        }));
-      const step = steps[urlState.stepIndex];
-      if (step) onTourStepSelectRef.current(step.nodeId);
+    if (isNewUrlStep) {
+      setIsOpen(true);
+      setActiveTourId(urlState.tourId);
+      setActiveStepIndex(urlState.stepIndex);
     }
+    // The stitched path skips waypoints the node filter has removed.
+    if (isNewUrlStep || applied.nodeMap !== nodeMap) onTourSelectRef.current(tour.waypoints);
+
+    let stepFocused = !isNewUrlStep && applied.stepFocused;
+    if (isGraphReady && !stepFocused) {
+      const stepNodeId = tour.steps
+        ? tour.steps[urlState.stepIndex]?.nodeId
+        : tour.waypoints[urlState.stepIndex];
+      if (stepNodeId) onTourStepSelectRef.current(stepNodeId);
+      // A step whose node the filters have hidden cannot be focused yet; it is
+      // focused once, when the node comes back.
+      stepFocused = !stepNodeId || nodeMap.has(stepNodeId);
+    }
+    appliedUrlTourRef.current = {
+      tourId: urlState.tourId,
+      stepIndex: urlState.stepIndex,
+      nodeMap,
+      stepFocused,
+    };
 
     if (resolvedUrlState.needsNormalization) {
       navigateToTourState(urlState.tourId, urlState.stepIndex, true);
@@ -309,6 +330,13 @@ export function PathFinder({
     return () => window.clearTimeout(timeout);
   }, [activeStepIndex, activeTour, activeTourSteps.length, handleTourStepSelect, isTourPlaying]);
 
+  // Playback is paused with the panel: its only pause control is inside, and
+  // each automatic step would reopen the panel the reader has just closed.
+  const closePanel = () => {
+    setIsOpen(false);
+    setIsTourPlaying(false);
+  };
+
   const manualControls = (
     <div className="flex flex-col gap-2.5">
       <span className="text-fg-muted text-[10px] font-medium tracking-wider uppercase">
@@ -369,14 +397,14 @@ export function PathFinder({
           return;
         event.preventDefault();
         event.stopPropagation();
-        setIsOpen(false);
+        closePanel();
         openerRef.current?.focus();
       }}
     >
       <button
         type="button"
         ref={openerRef}
-        onClick={() => setIsOpen((v) => !v)}
+        onClick={() => (isOpen ? closePanel() : setIsOpen(true))}
         className={clsx(
           "flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs",
           "border transition-all duration-200",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 const RULE_BOOK: Record<string, string> = {
   你好: "Hello",
@@ -38,7 +38,9 @@ function translate(input: string): string {
   let i = 0;
   while (i < trimmed.length) {
     let matched = false;
-    for (let len = 4; len >= 2; len--) {
+    // Longest match first, down to one character: most rules are single
+    // characters, and a two-character rule must win over its own parts.
+    for (let len = 4; len >= 1; len--) {
       const sub = trimmed.substring(i, i + len);
       if (RULE_BOOK[sub]) {
         result += (result ? " " : "") + RULE_BOOK[sub];
@@ -64,6 +66,9 @@ export default function ChineseRoom() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [showPhilosophy, setShowPhilosophy] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const pulse = reduceMotion ? 1 : [0.3, 1, 0.3];
+  const pulseTransition = reduceMotion ? { duration: 0 } : { repeat: Infinity, duration: 1.5 };
 
   const handleSubmit = useCallback(() => {
     if (!input.trim()) return;
@@ -209,8 +214,8 @@ export default function ChineseRoom() {
               stroke="var(--color-accent-gold)"
               strokeWidth="1"
               strokeDasharray="4 2"
-              animate={{ opacity: input ? [0.3, 1, 0.3] : 0.3 }}
-              transition={{ repeat: Infinity, duration: 1.5 }}
+              animate={{ opacity: input ? pulse : 0.3 }}
+              transition={pulseTransition}
             />
             <motion.line
               x1="275"
@@ -220,8 +225,8 @@ export default function ChineseRoom() {
               stroke="var(--color-accent-sage)"
               strokeWidth="1"
               strokeDasharray="4 2"
-              animate={{ opacity: output ? [0.3, 1, 0.3] : 0.3 }}
-              transition={{ repeat: Infinity, duration: 1.5 }}
+              animate={{ opacity: output ? pulse : 0.3 }}
+              transition={pulseTransition}
             />
 
             <text

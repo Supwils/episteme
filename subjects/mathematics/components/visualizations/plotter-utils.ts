@@ -101,6 +101,47 @@ export function formatNumber(n: number): string {
   return s.replace(/\.?0+$/, "");
 }
 
+// One arrow-key press moves the trace a tenth of a grid step, snapped so readings land on round x.
+export function stepTrace(
+  from: number,
+  direction: -1 | 1,
+  gridStep: number,
+  viewXMin: number,
+  viewXMax: number
+): number {
+  const increment = gridStep / 10;
+  const next = Math.round(from / increment + direction) * increment;
+  return Math.min(viewXMax, Math.max(viewXMin, next));
+}
+
+export function traceDigits(gridStep: number): number {
+  return Math.max(2, Math.ceil(-Math.log10(gridStep / 10)));
+}
+
+export function fixed(value: number, digits: number): string {
+  const text = value.toFixed(digits);
+  // toFixed keeps the sign of a value that rounds to zero.
+  return Number(text) === 0 ? text.replace("-", "") : text;
+}
+
+export function describeTrace(
+  preset: PresetFunction,
+  x: number,
+  digits: number,
+  withDerivative: boolean
+): string {
+  const y = preset.fn(x);
+  const parts = [
+    `x = ${fixed(x, digits)}`,
+    Number.isFinite(y) ? `f(x) = ${fixed(y, digits)}` : "f(x) 在这一点没有定义",
+  ];
+  if (withDerivative) {
+    const slope = preset.derivative(x);
+    parts.push(Number.isFinite(slope) ? `f′(x) = ${fixed(slope, 3)}` : "f′(x) 在这一点没有定义");
+  }
+  return parts.join("，");
+}
+
 type Point = { x: number; y: number };
 
 function mapCoordX(x: number, viewXMin: number, viewXMax: number): number {

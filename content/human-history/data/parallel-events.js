@@ -4,7 +4,7 @@ export const PARALLEL_EVENTS = [
   { year: -75000, title: '红赭石与贝壳珠', desc: '南非布隆伯斯洞穴出土最早的装饰品——人类最早的"珠宝"', era: 'prehistoric', region: 'africa', cat: 'culture' },
   { year: -40000, title: '澳大利亚原住民到达', desc: '人类跨越海洋到达澳大利亚——最早的航海行为', era: 'prehistoric', region: 'global', cat: 'culture' },
   { year: -25000, title: '陶器最早出现', desc: '中国江西仙人洞出土世界最早的陶器碎片', era: 'prehistoric', region: 'asia', cat: 'technology' },
-  { year: -12000, title: '戈贝克力石阵', desc: '土耳其建造了人类最古老的大型石建筑——比金字塔早7000年', era: 'prehistoric', region: 'asia', cat: 'culture' },
+  { year: -9500, title: '戈贝克力石阵', desc: '土耳其建造了人类最古老的大型石建筑——比金字塔早7000年', era: 'prehistoric', region: 'asia', cat: 'culture' },
   { year: -8000, title: '水稻驯化', desc: '长江下游开始驯化水稻——稻作农业的起源', era: 'prehistoric', region: 'asia', cat: 'technology' },
   { year: -6000, title: '撒哈拉还是绿洲', desc: '此时的撒哈拉是水草丰美的草原——大量岩画记录了当时的繁荣', era: 'prehistoric', region: 'africa', cat: 'culture' },
 

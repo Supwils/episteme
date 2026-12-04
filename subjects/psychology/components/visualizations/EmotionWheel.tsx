@@ -97,7 +97,8 @@ const EMOTIONS: EmotionSegment[] = [
     label: "厌恶",
     labelEn: "Disgust",
     color: "#8b5cf6",
-    intensities: ["无聊", "厌恶", "蔑视"],
+    // Plutchik: boredom, disgust, loathing. Contempt is the disgust + anger dyad below.
+    intensities: ["无聊", "厌恶", "憎恶"],
     angle: 225,
     combinations: [
       { with: "愤怒", result: "轻蔑" },

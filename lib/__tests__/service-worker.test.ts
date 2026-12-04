@@ -39,7 +39,9 @@ describe("service worker request classification", () => {
     expect(sw.classify(url("https://fonts.gstatic.com/a.woff2"), false, origin)).toBe(
       "passthrough"
     );
-    expect(sw.classify(url("https://api.iconify.design/x.svg"), false, origin)).toBe("passthrough");
+    expect(sw.classify(url("https://fonts.googleapis.com/css2"), false, origin)).toBe(
+      "passthrough"
+    );
   });
 
   it("treats page navigations as navigations", () => {

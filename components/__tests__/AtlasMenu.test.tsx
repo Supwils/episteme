@@ -6,6 +6,7 @@ import { AtlasGrid } from "../chrome/AtlasGrid";
 import { AtlasMenu } from "../chrome/AtlasMenu";
 import { ATLAS, ATLAS_LINES } from "@/lib/atlas";
 import { DOMAINS } from "@/lib/data";
+import { getDomainStats } from "@/lib/site-stats";
 
 vi.mock("next/link", () => ({
   default: ({ children, href, prefetch: _prefetch, ...props }: any) => (
@@ -66,6 +67,16 @@ describe("atlas data", () => {
         expect(domain.articles, domain.id).toBeGreaterThan(0);
         expect([...ATLAS_LINES[domain.id]].length, domain.id).toBeLessThanOrEqual(16);
       }
+    }
+  });
+});
+
+describe("atlas counts", () => {
+  // lib/atlas reads the 464-byte upstream file so the menu chunk does not carry
+  // the whole statistics file; the number printed must stay the site's own.
+  it("prints the article count the rest of the site prints for each domain", () => {
+    for (const domain of ATLAS.flatMap((cluster) => cluster.domains)) {
+      expect(domain.articles, domain.id).toBe(getDomainStats(domain.id).articles);
     }
   });
 });

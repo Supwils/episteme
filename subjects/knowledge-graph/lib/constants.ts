@@ -90,37 +90,67 @@ export const ALL_DOMAINS = [
   "engineering",
 ] as const;
 
+// Wording for one node type across every domain that uses it (legend, type
+// filter). Several types are shared: `event` covers history, life science,
+// earth science, medicine, chemistry, economics and law, so the type-only
+// label must not name a discipline.
 export const NODE_TYPE_LABELS: Record<GraphNodeType, string> = {
   "cosmos-tier": "宇宙层级",
   "physics-tier": "物理层级",
-  event: "历史事件",
-  figure: "历史人物",
-  school: "哲学流派",
-  thinker: "哲学家",
+  event: "事件",
+  figure: "人物",
+  school: "流派",
+  thinker: "思想家",
   concept: "概念",
   experiment: "实验",
-  question: "哲学问题",
+  question: "问题",
   ism: "主义",
   era: "时代",
   species: "物种",
   scientist: "科学家",
   extinction: "大灭绝",
   economist: "经济学家",
-  theory: "经济理论",
+  theory: "理论",
   theorist: "心理学家",
   phenomenon: "心理现象",
-  pioneer: "计算机先驱",
+  pioneer: "先驱",
   algorithm: "算法",
-  institution: "制度与政体",
+  institution: "制度",
   mathematician: "数学家",
   theorem: "数学定理",
   process: "地质过程",
   disease: "疾病",
-  technology: "医学技术",
+  technology: "技术",
   substance: "物质与材料",
   reaction: "化学反应",
   cosmic: "宇宙学",
 };
+
+// The discipline-specific wording a shared type keeps inside its home domain.
+const HOME_DOMAIN_TYPE_LABELS: Partial<
+  Record<GraphNodeType, Partial<Record<GraphNode["domain"], string>>>
+> = {
+  event: { history: "历史事件" },
+  figure: { history: "历史人物" },
+  school: { philosophy: "哲学流派" },
+  thinker: { philosophy: "哲学家" },
+  question: { philosophy: "哲学问题" },
+  theory: { economics: "经济理论" },
+  pioneer: { "computer-science": "计算机先驱" },
+  institution: { "political-science": "制度与政体" },
+  technology: { medicine: "医学技术" },
+};
+
+/** Label for one node: its type worded for the domain the node belongs to. */
+export function nodeTypeLabel(node: Pick<GraphNode, "type" | "domain">): string {
+  return HOME_DOMAIN_TYPE_LABELS[node.type]?.[node.domain] ?? NODE_TYPE_LABELS[node.type];
+}
+
+// Viewport position of the pointer, written to the graph container on every
+// mouse move. The hover tooltip reads it in CSS: as React state it re-rendered
+// the whole graph page (filter bar, legend, detail panel) once per move.
+export const POINTER_X_VAR = "--kg-pointer-x";
+export const POINTER_Y_VAR = "--kg-pointer-y";
 
 export const CLUSTER_RADIUS = 350;
 export const CLUSTER_CENTERS: Record<string, { x: number; y: number }> = {};

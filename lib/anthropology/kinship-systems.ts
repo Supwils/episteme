@@ -8,7 +8,8 @@ export const KINSHIP_SYSTEMS: readonly {
   {
     id: "eskimo",
     label: "爱斯基摩型",
-    tease: "父母的兄弟姊妹与堂表亲被分开。英语 brother / cousin 接近这一型。",
+    tease:
+      "父母与他们的兄弟姊妹分开，但不分父方母方：叔与舅同称，姑与姨同称，堂表亲同称。英语 uncle / aunt / cousin 接近这一型。",
   },
   {
     id: "iroquois",
@@ -19,6 +20,9 @@ export const KINSHIP_SYSTEMS: readonly {
 
 export type KinTermId = "father" | "mother" | "fb" | "mz" | "mb" | "fz" | "cross" | "parallel";
 
+// Eskimo-type (lineal) terms merge the father's and mother's side, so the two
+// uncles share one label, as do the two aunts and both kinds of cousin. Four
+// separate terms (叔伯 / 舅 / 姑 / 姨) would be the Sudanese type.
 export const KIN_PEOPLE: readonly {
   id: KinTermId;
   x: number;
@@ -29,10 +33,10 @@ export const KIN_PEOPLE: readonly {
 }[] = [
   { id: "father", x: 90, y: 28, eskimo: "父", iroquois: "父", aria: "生父" },
   { id: "mother", x: 150, y: 28, eskimo: "母", iroquois: "母", aria: "生母" },
-  { id: "fb", x: 40, y: 28, eskimo: "叔伯", iroquois: "父", aria: "父之兄弟" },
-  { id: "mz", x: 200, y: 28, eskimo: "姨", iroquois: "母", aria: "母之姊妹" },
-  { id: "mb", x: 230, y: 28, eskimo: "舅", iroquois: "舅", aria: "母之兄弟" },
-  { id: "fz", x: 10, y: 28, eskimo: "姑", iroquois: "姑", aria: "父之姊妹" },
-  { id: "parallel", x: 70, y: 88, eskimo: "堂/姨表", iroquois: "兄弟姊妹", aria: "平行表亲" },
-  { id: "cross", x: 170, y: 88, eskimo: "堂/姑表", iroquois: "交叉表亲", aria: "交叉表亲" },
+  { id: "fb", x: 40, y: 28, eskimo: "叔舅", iroquois: "父", aria: "父之兄弟" },
+  { id: "mz", x: 200, y: 28, eskimo: "姑姨", iroquois: "母", aria: "母之姊妹" },
+  { id: "mb", x: 230, y: 28, eskimo: "叔舅", iroquois: "舅", aria: "母之兄弟" },
+  { id: "fz", x: 10, y: 28, eskimo: "姑姨", iroquois: "姑", aria: "父之姊妹" },
+  { id: "parallel", x: 70, y: 88, eskimo: "堂表亲", iroquois: "兄弟姊妹", aria: "平行表亲" },
+  { id: "cross", x: 170, y: 88, eskimo: "堂表亲", iroquois: "交叉表亲", aria: "交叉表亲" },
 ];

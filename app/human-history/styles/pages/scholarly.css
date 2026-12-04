@@ -164,7 +164,8 @@
   align-items: center;
 }
 
-.human-history-root .sch-mode-toggle {
+.human-history-root .sch-mode-toggle,
+.human-history-root .sch-pager-btn {
   background: var(--bg);
   border: 1px solid var(--border);
   color: var(--parchment-dim);
@@ -174,25 +175,48 @@
   cursor: pointer;
 }
 
-.human-history-root .sch-mode-toggle:hover {
+.human-history-root .sch-mode-toggle:hover,
+.human-history-root .sch-pager-btn:hover {
   color: var(--gold);
   border-color: var(--gold);
 }
 
-.human-history-root .scholarly-modal--scroll .sch-pages {
-  max-height: none;
+.human-history-root .sch-pager-btn[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+  color: var(--parchment-dim);
+  border-color: var(--border);
 }
 
-.human-history-root .scholarly-modal--scroll {
-  max-height: 92vh;
-}
 .human-history-root .sch-pages {
   padding: 8px 32px 24px;
 }
 
-.human-history-root .sch-page {
+.human-history-root .sch-pager {
   display: flex;
-  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 32px 24px;
+}
+
+.human-history-root .sch-pager-status {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--parchment-dim);
+}
+
+/* The display rules in this file outrank the UA [hidden] rule. */
+.human-history-root .sch-pager[hidden],
+.human-history-root .sch-page[hidden] {
+  display: none;
+}
+
+/* Number in its own column; title and body stack in the second one. */
+.human-history-root .sch-page {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 14px;
   padding: 18px 0;
   border-bottom: 1px solid var(--border-soft);
 }
@@ -207,8 +231,7 @@
   font-weight: 500;
   color: var(--gold);
   opacity: 0.3;
-  flex-shrink: 0;
-  width: 36px;
+  grid-row: 1 / span 2;
   line-height: 1;
   padding-top: 4px;
 }
@@ -304,9 +327,10 @@
 
 @media (max-width: 720px) {
   .human-history-root .sch-head,
-  .sch-pages,
-  .sch-facts-section,
-  .sch-quote {
+  .human-history-root .sch-pages,
+  .human-history-root .sch-pager,
+  .human-history-root .sch-facts-section,
+  .human-history-root .sch-quote {
     padding-left: 20px;
     padding-right: 20px;
   }

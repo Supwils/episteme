@@ -7,6 +7,7 @@ import {
   getSectionRoute,
   inferSectionFromTier,
   sectionSupportsView,
+  tierFromRoutePath,
   viewModesForSection,
 } from "./section";
 
@@ -21,6 +22,26 @@ describe("getSectionFromPath", () => {
   it("returns physics for /universe-physics/physics/*", () => {
     expect(getSectionFromPath("/universe-physics/physics")).toBe("physics");
     expect(getSectionFromPath("/universe-physics/physics/classical-mechanics")).toBe("physics");
+  });
+});
+
+describe("tierFromRoutePath", () => {
+  it("resolves 3D, handwritten and physics tier routes", () => {
+    expect(tierFromRoutePath("/universe-physics/universe/observable")).toBe("T0");
+    expect(tierFromRoutePath("/universe-physics/universe/milky-way")).toBe("T4");
+    expect(tierFromRoutePath("/universe-physics/universe/handwritten/earth")).toBe("T7");
+    expect(tierFromRoutePath("/universe-physics/physics/classical-mechanics")).toBe("P0");
+    expect(tierFromRoutePath("/universe-physics/physics/frontier/")).toBe("P8");
+  });
+
+  it("returns null for paths that are not a tier route", () => {
+    expect(tierFromRoutePath("/universe-physics/physics")).toBeNull();
+    expect(tierFromRoutePath("/universe-physics/universe/handwritten")).toBeNull();
+    // Slugs only count under their own section's prefix.
+    expect(tierFromRoutePath("/universe-physics/frontier")).toBeNull();
+    expect(tierFromRoutePath("/universe-physics/universe/frontier")).toBeNull();
+    expect(tierFromRoutePath("/universe-physics/physics/earth")).toBeNull();
+    expect(tierFromRoutePath("/cosmology/universe/earth")).toBeNull();
   });
 });
 

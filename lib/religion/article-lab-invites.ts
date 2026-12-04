@@ -9,7 +9,7 @@ const RITUAL: LabInviteData = {
 const MAP: LabInviteData = {
   href: "/religion/world-map",
   label: "世界宗教示意地图",
-  tease: "点一条传统，看它被放在哪条历史带子上。椭圆不是地球。",
+  tease: "点一条传统，看它被放在哪条历史带子上。",
 };
 
 const CANON: LabInviteData = {

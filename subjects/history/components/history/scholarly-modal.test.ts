@@ -5,7 +5,7 @@ import { cleanupScholarly, renderScholarly } from "../../page-renderers/scholarl
 
 beforeEach(() => {
   vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true } as MediaQueryList);
-  document.body.innerHTML = '<div id="app"></div>';
+  document.body.innerHTML = '<div class="human-history-root"><div id="app"></div></div>';
   renderScholarly();
 });
 
@@ -13,6 +13,70 @@ afterEach(() => {
   cleanupScholarly();
   document.body.replaceChildren();
   vi.restoreAllMocks();
+});
+
+describe("history lecture dialog placement", () => {
+  it("mounts inside the history root, where its styles and theme variables are scoped", async () => {
+    screen.getByRole("button", { name: /农业革命/ }).click();
+    await screen.findByRole("button", { name: "分页阅读" });
+
+    const root = document.querySelector(".human-history-root");
+    expect(document.querySelector(".scholarly-overlay")?.parentElement === root).toBe(true);
+  });
+
+  it("falls back to the body when the history root is absent", async () => {
+    document.querySelector(".human-history-root")!.replaceWith(document.getElementById("app")!);
+    screen.getByRole("button", { name: /农业革命/ }).click();
+    await screen.findByRole("button", { name: "分页阅读" });
+
+    expect(document.querySelector(".scholarly-overlay")?.parentElement === document.body).toBe(
+      true
+    );
+  });
+});
+
+describe("history lecture reading mode", () => {
+  const visiblePageNumbers = () =>
+    [...document.querySelectorAll<HTMLElement>(".sch-page")]
+      .filter((page) => !page.hidden)
+      .map((page) => page.querySelector(".sch-page-num")?.textContent);
+
+  it("pages through the lecture one page at a time and returns to the full text in place", async () => {
+    screen.getByRole("button", { name: /农业革命/ }).click();
+    const modeToggle = await screen.findByRole("button", { name: "分页阅读" });
+    const overlay = document.querySelector(".scholarly-overlay");
+    const pager = document.querySelector<HTMLElement>(".sch-pager")!;
+
+    expect(modeToggle.textContent).toBe("分页阅读");
+    expect(visiblePageNumbers()).toHaveLength(9);
+    expect(pager.hidden).toBe(true);
+
+    modeToggle.click();
+    expect(modeToggle.textContent).toBe("连续阅读");
+    expect(pager.hidden).toBe(false);
+    expect(visiblePageNumbers()).toEqual(["01"]);
+    expect(pager.querySelector(".sch-pager-status")?.textContent).toBe("第 1 / 9 页");
+    const prev = screen.getByRole("button", { name: "上一页" });
+    const next = screen.getByRole("button", { name: "下一页" });
+    expect(prev.getAttribute("aria-disabled")).toBe("true");
+
+    prev.click();
+    expect(visiblePageNumbers()).toEqual(["01"]);
+    next.click();
+    next.click();
+    expect(visiblePageNumbers()).toEqual(["03"]);
+    expect(pager.querySelector(".sch-pager-status")?.textContent).toBe("第 3 / 9 页");
+    expect(prev.getAttribute("aria-disabled")).toBe("false");
+
+    for (let i = 0; i < 10; i++) next.click();
+    expect(visiblePageNumbers()).toEqual(["09"]);
+    expect(next.getAttribute("aria-disabled")).toBe("true");
+
+    modeToggle.click();
+    expect(visiblePageNumbers()).toHaveLength(9);
+    expect(pager.hidden).toBe(true);
+    expect(document.querySelector(".scholarly-overlay") === overlay).toBe(true);
+  });
 });
 
 describe("history lecture dialog focus", () => {
@@ -25,7 +89,7 @@ describe("history lecture dialog focus", () => {
     );
     trigger.focus();
     trigger.click();
-    const modeToggle = await screen.findByRole("button", { name: "切换阅读模式" });
+    const modeToggle = await screen.findByRole("button", { name: "分页阅读" });
     await waitFor(() =>
       expect(
         document.activeElement === document.querySelector(".scholarly-overlay .modal-close")
@@ -33,12 +97,10 @@ describe("history lecture dialog focus", () => {
     );
     expect(document.querySelector(".sch-head-title")?.textContent).toBe("农业革命");
 
+    modeToggle.focus();
     modeToggle.click();
-    await waitFor(() =>
-      expect(
-        document.activeElement === document.querySelector(".scholarly-modal--scroll .modal-close")
-      ).toBe(true)
-    );
+    expect(document.activeElement === modeToggle).toBe(true);
+    screen.getByRole("button", { name: "下一页" }).click();
 
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     expect(document.querySelector(".scholarly-overlay")).toBeNull();
@@ -51,7 +113,7 @@ describe("history lecture dialog focus", () => {
     document.body.appendChild(articleControl);
     trigger.focus();
     trigger.click();
-    await screen.findByRole("button", { name: "切换阅读模式" });
+    await screen.findByRole("button", { name: "分页阅读" });
     await waitFor(() =>
       expect(
         document.activeElement === document.querySelector(".scholarly-overlay .modal-close")
@@ -66,7 +128,7 @@ describe("history lecture dialog focus", () => {
 
   it("lets an open native search dialog handle its own Escape key", async () => {
     screen.getByRole("button", { name: /农业革命/ }).click();
-    await screen.findByRole("button", { name: "切换阅读模式" });
+    await screen.findByRole("button", { name: "分页阅读" });
     const search = document.createElement("dialog");
     search.setAttribute("open", "");
     const input = document.createElement("input");
@@ -79,5 +141,32 @@ describe("history lecture dialog focus", () => {
     search.remove();
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     expect(document.querySelector(".scholarly-overlay")).toBeNull();
+  });
+
+  it("keeps Tab inside the dialog instead of walking to the page behind it", async () => {
+    screen.getByRole("button", { name: /农业革命/ }).click();
+    await screen.findByRole("button", { name: "分页阅读" });
+    const overlay = document.querySelector<HTMLElement>(".scholarly-overlay")!;
+    const controls = [...overlay.querySelectorAll<HTMLElement>("a[href], button")].filter(
+      (node) => !node.closest("[hidden]")
+    );
+    const first = controls[0]!;
+    const last = controls[controls.length - 1]!;
+
+    last.focus();
+    const forward = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+    last.dispatchEvent(forward);
+    expect(forward.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(first);
+
+    const back = new KeyboardEvent("keydown", {
+      key: "Tab",
+      shiftKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    first.dispatchEvent(back);
+    expect(back.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(last);
   });
 });

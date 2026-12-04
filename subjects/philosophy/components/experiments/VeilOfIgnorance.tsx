@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface SocietyDesign {
   minIncome: number;
@@ -29,23 +29,44 @@ function simulateSociety(design: SocietyDesign): Person[] {
   const baseWealth = design.equality;
   return Array.from({ length: 9 }, (_, i) => {
     const variance = (100 - design.equality) * (Math.random() * 0.6 - 0.3);
-    const wealth = Math.max(0, Math.min(100, baseWealth + variance + (i - 4) * (100 - design.equality) * 0.08));
-    const health = Math.max(0, Math.min(100, design.healthcare * 0.6 + wealth * 0.2 + Math.random() * 20));
-    const edu = Math.max(0, Math.min(100, design.education * 0.5 + wealth * 0.3 + Math.random() * 15));
-    const happiness = Math.round((wealth * 0.3 + health * 0.3 + edu * 0.2 + design.equality * 0.2) / 1);
-    return { id: i, wealth: Math.round(wealth), health: Math.round(health), education: Math.round(edu), happiness: Math.round(happiness) };
+    const marketWealth = Math.max(
+      0,
+      Math.min(100, baseWealth + variance + (i - 4) * (100 - design.equality) * 0.08)
+    );
+    // The guarantee is a floor on the same 0-100 scale as wealth. It is applied
+    // before health, education and happiness so those are derived from what
+    // the person actually ends up with.
+    const wealth = Math.max(design.minIncome, marketWealth);
+    const health = Math.max(
+      0,
+      Math.min(100, design.healthcare * 0.6 + wealth * 0.2 + Math.random() * 20)
+    );
+    const edu = Math.max(
+      0,
+      Math.min(100, design.education * 0.5 + wealth * 0.3 + Math.random() * 15)
+    );
+    const happiness = Math.round(
+      (wealth * 0.3 + health * 0.3 + edu * 0.2 + design.equality * 0.2) / 1
+    );
+    return {
+      id: i,
+      wealth: Math.round(wealth),
+      health: Math.round(health),
+      education: Math.round(edu),
+      happiness: Math.round(happiness),
+    };
   });
 }
 
 function getPersonColor(person: Person, yourIndex: number, revealed: boolean): string {
-  if (!revealed) return 'var(--color-fg-muted)';
-  if (person.id === yourIndex) return 'var(--color-accent-gold)';
-  return 'var(--color-fg-disabled)';
+  if (!revealed) return "var(--color-fg-muted)";
+  if (person.id === yourIndex) return "var(--color-accent-gold)";
+  return "var(--color-fg-disabled)";
 }
 
 export default function VeilOfIgnorance() {
   const [design, setDesign] = useState<SocietyDesign>(INITIAL_DESIGN);
-  const [phase, setPhase] = useState<'design' | 'reveal'>('design');
+  const [phase, setPhase] = useState<"design" | "reveal">("design");
   const [yourIndex, setYourIndex] = useState<number | null>(null);
   const [people, setPeople] = useState<Person[]>([]);
   const [round, setRound] = useState(1);
@@ -55,11 +76,11 @@ export default function VeilOfIgnorance() {
     setPeople(newPeople);
     const idx = Math.floor(Math.random() * 9);
     setYourIndex(idx);
-    setPhase('reveal');
+    setPhase("reveal");
   };
 
   const handleNewRound = () => {
-    setPhase('design');
+    setPhase("design");
     setYourIndex(null);
     setPeople([]);
     setRound((r) => r + 1);
@@ -74,13 +95,13 @@ export default function VeilOfIgnorance() {
           <p className="font-mono text-[10px] tracking-[0.3em] text-[var(--color-fg-muted)] uppercase">
             第 {round} 轮
           </p>
-          <span className={`badge ${phase === 'design' ? '' : 'badge-sage'}`}>
-            {phase === 'design' ? '设计社会' : '揭晓位置'}
+          <span className={`badge ${phase === "design" ? "" : "badge-sage"}`}>
+            {phase === "design" ? "设计社会" : "揭晓位置"}
           </span>
         </div>
 
         <AnimatePresence mode="wait">
-          {phase === 'design' ? (
+          {phase === "design" ? (
             <motion.div
               key="design"
               initial={{ opacity: 0 }}
@@ -92,16 +113,24 @@ export default function VeilOfIgnorance() {
                 你站在「无知之幕」背后，不知道自己将出生在社会的哪个位置。设计你认为公正的社会制度。
               </p>
 
-              {([
-                { key: 'minIncome', label: '最低收入保障', color: 'var(--color-accent-gold)' },
-                { key: 'healthcare', label: '医疗保障', color: 'var(--color-accent-sage)' },
-                { key: 'education', label: '教育资源', color: 'var(--color-info)' },
-                { key: 'equality', label: '财富平等度', color: 'var(--color-accent-gold-bright)' },
-              ] as const).map(({ key, label, color }) => (
+              {(
+                [
+                  { key: "minIncome", label: "最低收入保障", color: "var(--color-accent-gold)" },
+                  { key: "healthcare", label: "医疗保障", color: "var(--color-accent-sage)" },
+                  { key: "education", label: "教育资源", color: "var(--color-info)" },
+                  {
+                    key: "equality",
+                    label: "财富平等度",
+                    color: "var(--color-accent-gold-bright)",
+                  },
+                ] as const
+              ).map(({ key, label, color }) => (
                 <label key={key} className="block">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs text-[var(--color-fg-muted)]">{label}</span>
-                    <span className="font-mono text-xs" style={{ color }}>{design[key]}%</span>
+                    <span className="font-mono text-xs" style={{ color }}>
+                      {design[key]}%
+                    </span>
                   </div>
                   <input
                     type="range"
@@ -139,7 +168,10 @@ export default function VeilOfIgnorance() {
                     className="flex flex-col items-center gap-1"
                     style={{ originY: 1 }}
                   >
-                    <span className="font-mono text-[9px]" style={{ color: getPersonColor(p, yourIndex ?? -1, true) }}>
+                    <span
+                      className="font-mono text-[9px]"
+                      style={{ color: getPersonColor(p, yourIndex ?? -1, true) }}
+                    >
                       {p.happiness}
                     </span>
                     <div
@@ -147,11 +179,13 @@ export default function VeilOfIgnorance() {
                       style={{
                         height: `${Math.max(20, p.happiness * 1.5)}px`,
                         backgroundColor: getPersonColor(p, yourIndex ?? -1, true),
-                        border: p.id === yourIndex ? '1px solid var(--color-accent-gold)' : 'none',
+                        border: p.id === yourIndex ? "1px solid var(--color-accent-gold)" : "none",
                       }}
                     />
                     {p.id === yourIndex && (
-                      <span className="font-mono text-[8px] text-[var(--color-accent-gold)]">你</span>
+                      <span className="font-mono text-[8px] text-[var(--color-accent-gold)]">
+                        你
+                      </span>
                     )}
                   </motion.div>
                 ))}
@@ -169,14 +203,18 @@ export default function VeilOfIgnorance() {
                   </p>
                   <div className="mt-2 grid grid-cols-4 gap-2 text-center">
                     {[
-                      { label: '财富', value: yourPerson.wealth },
-                      { label: '健康', value: yourPerson.health },
-                      { label: '教育', value: yourPerson.education },
-                      { label: '幸福', value: yourPerson.happiness },
+                      { label: "财富", value: yourPerson.wealth },
+                      { label: "健康", value: yourPerson.health },
+                      { label: "教育", value: yourPerson.education },
+                      { label: "幸福", value: yourPerson.happiness },
                     ].map((item) => (
                       <div key={item.label}>
-                        <p className="text-lg font-display text-[var(--color-fg-primary)]">{item.value}</p>
-                        <p className="font-mono text-[9px] text-[var(--color-fg-muted)]">{item.label}</p>
+                        <p className="font-display text-lg text-[var(--color-fg-primary)]">
+                          {item.value}
+                        </p>
+                        <p className="font-mono text-[9px] text-[var(--color-fg-muted)]">
+                          {item.label}
+                        </p>
                       </div>
                     ))}
                   </div>

@@ -2,8 +2,9 @@
 // (pure data); the lookup *logic* lives here so content/ stays free of runtime
 // code (工程原则.md §三). Each tier is its own dynamic import because the HUD is
 // shared by every tier route: a static registry shipped all 17 tiers with each.
+// Nothing here is needed for a first render: the subject card takes its text
+// from the server layout (lib/tier-card.ts) and the atlas panel starts closed.
 import { use } from "react";
-import initialTierContent from "@/content/universe-physics/cosmos/T0";
 import type { TierContent } from "./content";
 import type { AnyTierId } from "./tier";
 
@@ -29,10 +30,7 @@ const LOADERS: Record<AnyTierId, () => Promise<ContentModule>> = {
   P8: () => import("@/content/universe-physics/physics/P8-frontier"),
 };
 
-// The section store starts on T0 for every route, so the server render and the
-// hydration of the shared HUD always read T0 synchronously. Keeping only that
-// tier eager leaves the server HTML unchanged; the rest load on demand.
-const loaded = new Map<AnyTierId, TierContent>([["T0", initialTierContent]]);
+const loaded = new Map<AnyTierId, TierContent>();
 const pending = new Map<AnyTierId, Promise<TierContent>>();
 
 export function hasContentForTier(tier: AnyTierId): boolean {

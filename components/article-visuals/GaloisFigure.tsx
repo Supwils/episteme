@@ -1,7 +1,5 @@
-import dynamic from "next/dynamic";
+import { GaloisControls } from "./GaloisControlsLazy";
 import { VisualFigure } from "./VisualFigure";
-
-const GaloisControls = dynamic(() => import("./GaloisControls"));
 
 export function GaloisFigure() {
   return (

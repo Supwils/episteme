@@ -200,7 +200,7 @@ const SCIENTISTS: Scientist[] = [
     birthYear: 1964,
     deathYear: null,
     keyContribution: "CRISPR-Cas9基因编辑技术共同开发者，诺贝尔奖得主",
-    famousWork: "《破解基因密码的人》",
+    famousWork: "《创造的裂缝》（A Crack in Creation，与塞缪尔·斯滕伯格合著）",
     field: "分子生物学",
   },
   {

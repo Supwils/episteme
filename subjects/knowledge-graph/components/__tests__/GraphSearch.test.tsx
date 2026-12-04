@@ -115,6 +115,35 @@ it("shows the graph's published domain label in a result group", () => {
   expect(screen.queryByText("law")).toBeNull();
 });
 
+it("labels an event result by its own domain instead of calling every event historical", () => {
+  const event = (id: string, label: string, domain: "life-science" | "history") => ({
+    domain,
+    items: [
+      {
+        node: { id, label, type: "event" as const, domain },
+        score: 1,
+        matchField: "tag" as const,
+      },
+    ],
+  });
+  render(
+    <GraphSearch
+      searchQuery="危机"
+      searchResults={[
+        event("lifescience:great-oxidation", "大氧化与生态压力", "life-science"),
+        event("history:great-depression", "大萧条", "history"),
+      ]}
+      onSearchChange={vi.fn()}
+      onSearchSelect={vi.fn()}
+    />
+  );
+  fireEvent.focus(screen.getByRole("combobox"));
+  const oxidation = screen.getByRole("option", { name: /大氧化与生态压力/ });
+  expect(oxidation.textContent).toContain("事件");
+  expect(oxidation.textContent).not.toContain("历史");
+  expect(screen.getByRole("option", { name: /大萧条/ }).textContent).toContain("历史事件");
+});
+
 it("keeps the highlighted node across reordered results and clears it when filtered out", () => {
   const select = vi.fn();
   const props = { searchQuery: "光", onSearchChange: vi.fn(), onSearchSelect: select };

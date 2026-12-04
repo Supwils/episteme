@@ -71,10 +71,11 @@ export function useTierTransition() {
     // one while the animation module is still resolving.
     useUniverseStore.getState().startTransition(fromUniv, targetUniv, kind);
 
-    void loadGsap().then(
-      (gsapApi) => animateTransition(gsapApi, fromUniv, targetUniv, kind),
-      () => skipToTier(targetUniv)
-    );
+    // One catch for both a failed import and a throw while the animation is
+    // set up: either would otherwise leave the transition marked as running.
+    void loadGsap()
+      .then((gsapApi) => animateTransition(gsapApi, fromUniv, targetUniv, kind))
+      .catch(() => skipToTier(targetUniv));
   }, []);
 }
 

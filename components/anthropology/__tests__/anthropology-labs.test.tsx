@@ -28,6 +28,18 @@ describe("anthropology labs", () => {
     );
   });
 
+  it("merges both sides of the family under the Eskimo type", () => {
+    render(<KinshipDiagram />);
+    const termAt = (position: string) => {
+      fireEvent.click(screen.getByRole("button", { name: `${position}称谓位置` }));
+      return screen.getByText(/选中位置在此系统里叫/).textContent?.match(/「(.+?)」/)?.[1];
+    };
+    expect(termAt("父之兄弟")).toBe(termAt("母之兄弟"));
+    expect(termAt("父之姊妹")).toBe(termAt("母之姊妹"));
+    expect(termAt("平行表亲")).toBe(termAt("交叉表亲"));
+    expect(termAt("父之兄弟")).not.toBe(termAt("生父"));
+  });
+
   it("selects a schematic material region", () => {
     render(<MaterialCultureMap />);
     fireEvent.click(screen.getByRole("button", { name: "西非铜铸示意位置" }));

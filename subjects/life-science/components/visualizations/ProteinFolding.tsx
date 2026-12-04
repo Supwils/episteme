@@ -28,6 +28,9 @@ function getAminoAcidGroup(aa: string): string {
 
 const SAMPLE_SEQUENCE = "MKTIIALSYIFCLVFADYKDDDDKHMMAMAGTSENLYFQ";
 
+const TOOLTIP_WIDTH = 140;
+const TOOLTIP_EDGE_GAP = 20;
+
 type FoldStage = "primary" | "secondary" | "tertiary";
 
 const STAGE_INFO: Record<FoldStage, { label: string; labelEn: string; description: string }> = {
@@ -357,7 +360,11 @@ export function ProteinFolding({ className }: ProteinFoldingProps) {
                 negative: "负电荷",
                 special: "特殊",
               };
-              const boxX = Math.min(pt.x - 70, svgWidth - 160);
+              // Residues near either end would push the centred box outside the viewBox.
+              const boxX = Math.max(
+                TOOLTIP_EDGE_GAP,
+                Math.min(pt.x - TOOLTIP_WIDTH / 2, svgWidth - TOOLTIP_WIDTH - TOOLTIP_EDGE_GAP)
+              );
               const boxY = pt.y + 20;
 
               return (
@@ -365,7 +372,7 @@ export function ProteinFolding({ className }: ProteinFoldingProps) {
                   <rect
                     x={boxX}
                     y={boxY}
-                    width={140}
+                    width={TOOLTIP_WIDTH}
                     height={60}
                     rx={0}
                     fill="#1a1a2e"

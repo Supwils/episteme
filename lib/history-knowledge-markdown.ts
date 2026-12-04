@@ -40,7 +40,7 @@ function parseBlock(raw: string, headingIds: Set<string>): HistoryKnowledgeBlock
     const level = heading[1]!.length as 2 | 3 | 4;
     return { kind: "heading", level, id: takeHeadingId(parsed.id, headingIds), text: parsed.text };
   }
-  if (text.startsWith("> ")) {
+  if (text.startsWith(">")) {
     return { kind: "quote", lines: markdownQuoteLines(text) };
   }
   if (text.startsWith("---")) return { kind: "rule" };

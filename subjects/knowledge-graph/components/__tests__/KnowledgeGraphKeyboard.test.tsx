@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
 
+import { Profiler } from "react";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { GraphRenderer } from "@/lib/graph-engine";
 import { ALL_EDGES, ALL_NODES } from "../../data/graph-data";
 import type { GraphEdge, GraphNode } from "../../data/types";
 import { KnowledgeGraph } from "../KnowledgeGraph";
+import { POINTER_X_VAR, POINTER_Y_VAR } from "../../lib/constants";
 import type { useGraphRenderer } from "../../hooks/useGraphRenderer";
 
 let params = new URLSearchParams();
@@ -150,6 +152,28 @@ it("clears the keyboard canvas tooltip on moving to an unrelated control", () =>
   const filters = screen.getByRole("combobox", { name: "节点类型筛选" });
   act(() => filters.focus());
   expect(screen.queryByRole("tooltip")).toBeNull();
+});
+
+it("moves the hover tooltip with the pointer without re-rendering the graph page", () => {
+  params = new URLSearchParams(PHYSICS_DIAGNOSTIC);
+  const commits = vi.fn();
+  render(
+    <Profiler id="graph" onRender={commits}>
+      <KnowledgeGraph nodes={ALL_NODES} edges={ALL_EDGES} />
+    </Profiler>
+  );
+  act(() => screen.getByRole("img", { name: /使用方向键浏览节点/ }).focus());
+  expect(screen.getByRole("tooltip")).toBeTruthy();
+  const viewport = screen.getByRole("application");
+  commits.mockClear();
+
+  fireEvent.mouseMove(viewport, { clientX: 320, clientY: 180 });
+  fireEvent.mouseMove(viewport, { clientX: 340, clientY: 200 });
+
+  expect(commits).not.toHaveBeenCalled();
+  expect(viewport.style.getPropertyValue(POINTER_X_VAR)).toBe("340px");
+  expect(viewport.style.getPropertyValue(POINTER_Y_VAR)).toBe("200px");
+  expect(viewport.contains(screen.getByRole("tooltip"))).toBe(true);
 });
 
 it("opens mobile search directly and returns focus to the originating action", () => {

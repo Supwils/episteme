@@ -1,3 +1,5 @@
+import { ICON_PATHS } from './icon-paths';
+
 export const ERA_ICONS = {
   prehistoric: 'mdi:tent',
   classical: 'mdi:temple-hindu',
@@ -39,6 +41,11 @@ export const DETAIL_ICONS = {
   expand: 'mdi:chevron-down',
 };
 
-export function icon(name, size = 18) {
-  return `<iconify-icon icon="${name}" width="${size}" height="${size}" style="vertical-align:middle"></iconify-icon>`;
+// `display` is inline because Tailwind's preflight turns every <svg> into a block.
+// A name missing from ICON_PATHS renders nothing; __tests__/icons.test.ts fails
+// on any such name before it can ship.
+export function icon(name, size = 18, verticalAlign = 'middle') {
+  const d = ICON_PATHS[name];
+  if (!d) return '';
+  return `<svg class="hh-icon" viewBox="0 0 24 24" width="${size}" height="${size}" fill="currentColor" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:${verticalAlign}"><path d="${d}"/></svg>`;
 }

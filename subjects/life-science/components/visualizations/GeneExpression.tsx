@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
+import { useId, useMemo, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 const CODON_TABLE: Record<string, string> = {
@@ -78,49 +78,67 @@ const BASE_COLORS: Record<string, string> = {
   C: "#eab308",
 };
 
-const COMPLEMENT: Record<string, string> = {
-  A: "T",
-  T: "A",
-  G: "C",
-  C: "G",
-};
+// Convention used by the whole component: the reader types the coding (sense) strand 5'→3'.
+// The template is its complement, written 3'→5' so both strands line up base for base, and the
+// mRNA is built off the template, so it reads like the coding strand with U in place of T.
+const DNA_PARTNER: Record<string, string> = { A: "T", T: "A", G: "C", C: "G" };
+const RNA_PARTNER: Record<string, string> = { A: "U", T: "A", G: "C", C: "G" };
 
-function dnaToMrna(dna: string): string {
-  return dna
-    .replace(/A/g, "u")
-    .replace(/T/g, "a")
-    .replace(/G/g, "c")
-    .replace(/C/g, "g")
-    .toUpperCase();
+function pairBases(strand: string, partner: Record<string, string>): string {
+  return strand
+    .split("")
+    .map((base) => partner[base] ?? "N")
+    .join("");
 }
 
-function mrnaToCodons(mrna: string): string[] {
-  const codons: string[] = [];
-  for (let i = 0; i < mrna.length - 2; i += 3) {
-    codons.push(mrna.substring(i, i + 3));
-  }
-  return codons;
+interface Residue {
+  codon: string;
+  aminoAcid: string;
+  isStart: boolean;
+  isStop: boolean;
 }
 
-function codonsToProtein(
-  codons: string[]
-): { codon: string; aminoAcid: string; isStart: boolean; isStop: boolean }[] {
-  const result: { codon: string; aminoAcid: string; isStart: boolean; isStop: boolean }[] = [];
-  let started = false;
-  for (const codon of codons) {
-    const aa = CODON_TABLE[codon] ?? "???";
-    const isStart = codon === "AUG" && !started;
-    const isStop = aa === "Stop";
-    if (isStart) started = true;
-    if (started) {
-      result.push({ codon, aminoAcid: aa, isStart, isStop });
-    }
+interface Translation {
+  /** Index of the first AUG in the mRNA, or -1 when there is none. */
+  start: number;
+  residues: Residue[];
+}
+
+// The ribosome scans from the 5' end and starts at the first AUG, whatever frame it falls in.
+function translate(mrna: string): Translation {
+  const start = mrna.indexOf("AUG");
+  const residues: Residue[] = [];
+  if (start < 0) return { start, residues };
+  for (let i = start; i + 3 <= mrna.length; i += 3) {
+    const codon = mrna.slice(i, i + 3);
+    const aminoAcid = CODON_TABLE[codon] ?? "???";
+    const isStop = aminoAcid === "Stop";
+    residues.push({ codon, aminoAcid, isStart: i === start, isStop });
     if (isStop) break;
   }
-  return result;
+  return { start, residues };
 }
 
-const DEFAULT_DNA = "TACGCATCGATCGATCGATCGATGCATCG";
+type CodonRole = "untranslated" | "start" | "codon" | "stop";
+
+function codonRoleAt(index: number, { start, residues }: Translation): CodonRole {
+  if (start < 0 || index < start) return "untranslated";
+  const residue = residues[Math.floor((index - start) / 3)];
+  if (!residue) return "untranslated";
+  if (residue.isStart) return "start";
+  return residue.isStop ? "stop" : "codon";
+}
+
+// A gap before each translated codon (and before the 3' tail) groups the bases in threes.
+function startsCodonGroup(index: number, { start, residues }: Translation): boolean {
+  if (start < 0 || index === 0) return false;
+  const translatedEnd = start + residues.length * 3;
+  return index >= start && index <= translatedEnd && (index - start) % 3 === 0;
+}
+
+// A Kozak-style leader keeps the first AUG off position 1, so the scan for it is visible;
+// the reading frame after it ends on a stop codon.
+const DEFAULT_DNA = "GCCACCATGGCTAAAGAACTGTGGTAAGC";
 
 type ViewMode = "overview" | "transcription" | "translation";
 
@@ -142,26 +160,230 @@ const MODE_INFO: Record<ViewMode, { label: string; description: string }> = {
 
 const PRODUCT_EASE: [number, number, number, number] = [0.22, 0.61, 0.36, 1];
 
+type Strand = "coding" | "template" | "mrna";
+
+const STRAND_TINT: Record<Strand, { border: string; fill: string | null }> = {
+  coding: { border: "30", fill: null },
+  template: { border: "20", fill: null },
+  mrna: { border: "40", fill: "10" },
+};
+
+const CODON_BAR: Record<CodonRole, string | null> = {
+  untranslated: null,
+  start: "#22c55e",
+  codon: "#94a3b8",
+  stop: "#ef4444",
+};
+
+interface BaseRowProps {
+  label: string;
+  sequence: string;
+  strand: Strand;
+  translation: Translation;
+}
+
+function BaseRow({ label, sequence, strand, translation }: BaseRowProps) {
+  const tint = STRAND_TINT[strand];
+  const isMrna = strand === "mrna";
+  return (
+    <div className="flex items-center gap-2" data-strand={strand}>
+      <span
+        className={`${isMrna ? "text-accent-cool" : "text-fg-muted"} w-20 shrink-0 font-mono text-[10px]`}
+      >
+        {label}
+      </span>
+      <div className="flex flex-1 flex-wrap gap-0.5">
+        {sequence.split("").map((base, i) => {
+          const color = BASE_COLORS[base] ?? "#888";
+          const role = isMrna ? codonRoleAt(i, translation) : "untranslated";
+          const bar = CODON_BAR[role];
+          return (
+            <span
+              key={i}
+              data-codon-role={isMrna ? role : undefined}
+              className={`inline-flex h-6 w-5 items-center justify-center border font-mono text-[10px] font-bold ${
+                startsCodonGroup(i, translation) ? "ml-1.5" : ""
+              }`}
+              style={{
+                color,
+                borderColor: `${color}${tint.border}`,
+                background: tint.fill ? `${color}${tint.fill}` : undefined,
+                boxShadow: bar ? `inset 0 -2px 0 ${bar}` : undefined,
+              }}
+            >
+              {base}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+const DIAGRAM_WIDTH = 700;
+const PAIRS_PER_ROW = 30;
+const PAIR_PITCH = 22;
+const ROW_LEFT = 20;
+const BLOCK_TOP = 8;
+const BLOCK_HEIGHT = 112;
+
+interface PairCellProps {
+  base: string;
+  strand: "template" | "mrna";
+  x: number;
+  y: number;
+}
+
+function PairCell({ base, strand, x, y }: PairCellProps) {
+  const color = BASE_COLORS[base] ?? "#888";
+  const isMrna = strand === "mrna";
+  return (
+    <>
+      <rect
+        x={x}
+        y={y}
+        width={18}
+        height={24}
+        rx={2}
+        fill={`${color}${isMrna ? "20" : "15"}`}
+        stroke={`${color}${isMrna ? "40" : "30"}`}
+        strokeWidth={1}
+      />
+      <text
+        data-strand={strand}
+        x={x + 9}
+        y={y + 16}
+        textAnchor="middle"
+        fill={color}
+        fontSize="11"
+        fontFamily="monospace"
+        fontWeight="700"
+      >
+        {base}
+      </text>
+    </>
+  );
+}
+
+interface PairBlockProps {
+  template: string;
+  mrna: string;
+  top: number;
+  offset: number;
+  showRange: boolean;
+}
+
+function PairBlock({ template, mrna, top, offset, showRange }: PairBlockProps) {
+  const range = showRange ? ` · 第 ${offset + 1}–${offset + template.length} 位` : "";
+  const labelProps = { x: ROW_LEFT, fontSize: "11", fontFamily: "monospace", fontWeight: "600" };
+  return (
+    <g>
+      <text {...labelProps} y={top + 12} fill="#3b82f6">
+        DNA 模板链 (3&apos;→5&apos;){range}
+      </text>
+      {template.split("").map((base, i) => {
+        const x = ROW_LEFT + i * PAIR_PITCH;
+        return (
+          <g key={i} data-pair={offset + i}>
+            <PairCell base={base} strand="template" x={x} y={top + 20} />
+            <line
+              x1={x + 9}
+              y1={top + 44}
+              x2={x + 9}
+              y2={top + 62}
+              stroke="var(--color-fg-muted)"
+              strokeWidth={1}
+              strokeDasharray="2 2"
+            />
+            <PairCell base={mrna.charAt(i)} strand="mrna" x={x} y={top + 62} />
+          </g>
+        );
+      })}
+      <text {...labelProps} y={top + 102} fill="#22c55e">
+        mRNA (5&apos;→3&apos;){range}
+      </text>
+    </g>
+  );
+}
+
+// Every base gets a pair: long inputs wrap onto further rows instead of being cut off.
+function TranscriptionDiagram({ template, mrna }: { template: string; mrna: string }) {
+  const rowCount = Math.max(1, Math.ceil(template.length / PAIRS_PER_ROW));
+  const footerTop = BLOCK_TOP + rowCount * BLOCK_HEIGHT;
+  return (
+    <svg
+      viewBox={`0 0 ${DIAGRAM_WIDTH} ${footerTop + 48}`}
+      className="h-auto w-full"
+      role="img"
+      aria-label="转录过程示意图"
+    >
+      <defs>
+        <marker id="arrow-right" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#60a5fa" fillOpacity="0.7" />
+        </marker>
+      </defs>
+      {Array.from({ length: rowCount }, (_, row) => {
+        const offset = row * PAIRS_PER_ROW;
+        return (
+          <PairBlock
+            key={row}
+            template={template.slice(offset, offset + PAIRS_PER_ROW)}
+            mrna={mrna.slice(offset, offset + PAIRS_PER_ROW)}
+            top={BLOCK_TOP + row * BLOCK_HEIGHT}
+            offset={offset}
+            showRange={rowCount > 1}
+          />
+        );
+      })}
+      <text
+        x={DIAGRAM_WIDTH / 2}
+        y={footerTop + 10}
+        textAnchor="middle"
+        fill="#f97316"
+        fontSize="10"
+        fontFamily="monospace"
+      >
+        RNA 聚合酶 →
+      </text>
+      <line
+        x1={280}
+        y1={footerTop + 16}
+        x2={420}
+        y2={footerTop + 16}
+        stroke="#f97316"
+        strokeWidth={2}
+        markerEnd="url(#arrow-right)"
+        opacity={0.5}
+      />
+      <text
+        x={DIAGRAM_WIDTH / 2}
+        y={footerTop + 36}
+        textAnchor="middle"
+        fill="var(--color-fg-muted)"
+        fontSize="9"
+        fontFamily="monospace"
+      >
+        模板链 → mRNA 碱基配对: A→U, T→A, G→C, C→G
+      </text>
+    </svg>
+  );
+}
+
 interface GeneExpressionProps {
   className?: string;
 }
 
 export function GeneExpression({ className }: GeneExpressionProps) {
   const reduce = useReducedMotion();
+  const inputId = useId();
   const [dnaInput, setDnaInput] = useState(DEFAULT_DNA);
   const [mode, setMode] = useState<ViewMode>("overview");
 
-  const dna = useMemo(() => dnaInput.toUpperCase().replace(/[^ATGC]/g, ""), [dnaInput]);
-  const mrna = useMemo(() => dnaToMrna(dna), [dna]);
-  const codons = useMemo(() => mrnaToCodons(mrna), [mrna]);
-  const protein = useMemo(() => codonsToProtein(codons), [codons]);
-
-  const complementStrand = useMemo(() => {
-    return dna
-      .split("")
-      .map((b) => COMPLEMENT[b] ?? "N")
-      .join("");
-  }, [dna]);
+  const codingStrand = useMemo(() => dnaInput.toUpperCase().replace(/[^ATGC]/g, ""), [dnaInput]);
+  const templateStrand = useMemo(() => pairBases(codingStrand, DNA_PARTNER), [codingStrand]);
+  const mrna = useMemo(() => pairBases(templateStrand, RNA_PARTNER), [templateStrand]);
+  const translation = useMemo(() => translate(mrna), [mrna]);
+  const protein = translation.residues;
 
   return (
     <div className={className}>
@@ -174,6 +396,8 @@ export function GeneExpression({ className }: GeneExpressionProps) {
             {(["overview", "transcription", "translation"] as ViewMode[]).map((m) => (
               <button
                 key={m}
+                type="button"
+                aria-pressed={mode === m}
                 onClick={() => setMode(m)}
                 className={`border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 ${
                   mode === m
@@ -189,10 +413,14 @@ export function GeneExpression({ className }: GeneExpressionProps) {
 
         <div className="p-4">
           <div className="mb-4">
-            <label className="text-fg-muted mb-1 block font-mono text-[10px] tracking-[0.2em] uppercase">
-              输入 DNA 序列（5&apos;&rarr;3&apos;）
+            <label
+              htmlFor={inputId}
+              className="text-fg-muted mb-1 block font-mono text-[10px] tracking-[0.2em] uppercase"
+            >
+              输入 DNA 编码链（5&apos;&rarr;3&apos;）
             </label>
             <input
+              id={inputId}
               type="text"
               value={dnaInput}
               onChange={(e) => setDnaInput(e.target.value.toUpperCase())}
@@ -200,8 +428,12 @@ export function GeneExpression({ className }: GeneExpressionProps) {
               placeholder="输入 A, T, G, C 序列..."
               maxLength={60}
             />
+            <p className="text-fg-muted mt-1 text-[11px] leading-relaxed">
+              约定：输入的是编码链（有义链）。模板链是它的互补链，RNA 聚合酶照着模板链合成
+              mRNA，所以 mRNA 的序列与编码链相同，只是 T 换成 U。
+            </p>
             <p className="text-fg-disabled mt-1 font-mono text-[9px]">
-              有效碱基: {dna.length} / {dnaInput.length} · 仅接受 A, T, G, C
+              有效碱基: {codingStrand.length} / {dnaInput.length} · 仅接受 A, T, G, C
             </p>
           </div>
 
@@ -216,62 +448,28 @@ export function GeneExpression({ className }: GeneExpressionProps) {
                 className="space-y-4"
               >
                 <div className="flex flex-col gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-fg-muted w-16 font-mono text-[10px]">
-                      DNA 5&apos;→3&apos;
-                    </span>
-                    <div className="flex flex-1 flex-wrap gap-0.5">
-                      {dna.split("").map((b, i) => (
-                        <span
-                          key={`dna-${i}`}
-                          className="border-border-faint inline-flex h-6 w-5 items-center justify-center border font-mono text-[10px] font-bold"
-                          style={{
-                            color: BASE_COLORS[b] ?? "#888",
-                            borderColor: `${BASE_COLORS[b] ?? "#888"}30`,
-                          }}
-                        >
-                          {b}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-fg-muted w-16 font-mono text-[10px]">
-                      DNA 3&apos;→5&apos;
-                    </span>
-                    <div className="flex flex-1 flex-wrap gap-0.5">
-                      {complementStrand.split("").map((b, i) => (
-                        <span
-                          key={`comp-${i}`}
-                          className="border-border-faint text-fg-muted inline-flex h-6 w-5 items-center justify-center border font-mono text-[10px] font-bold"
-                          style={{
-                            color: BASE_COLORS[b] ?? "#888",
-                            borderColor: `${BASE_COLORS[b] ?? "#888"}20`,
-                          }}
-                        >
-                          {b}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-accent-cool w-16 font-mono text-[10px]">mRNA</span>
-                    <div className="flex flex-1 flex-wrap gap-0.5">
-                      {mrna.split("").map((b, i) => (
-                        <span
-                          key={`mrna-${i}`}
-                          className="inline-flex h-6 w-5 items-center justify-center border font-mono text-[10px] font-bold"
-                          style={{
-                            color: BASE_COLORS[b] ?? "#888",
-                            borderColor: `${BASE_COLORS[b] ?? "#888"}40`,
-                            background: `${BASE_COLORS[b] ?? "#888"}10`,
-                          }}
-                        >
-                          {b}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                  <BaseRow
+                    label="编码链 5'→3'"
+                    sequence={codingStrand}
+                    strand="coding"
+                    translation={translation}
+                  />
+                  <BaseRow
+                    label="模板链 3'→5'"
+                    sequence={templateStrand}
+                    strand="template"
+                    translation={translation}
+                  />
+                  <BaseRow
+                    label="mRNA 5'→3'"
+                    sequence={mrna}
+                    strand="mrna"
+                    translation={translation}
+                  />
+                  <p className="text-fg-muted font-mono text-[9px]">
+                    mRNA
+                    下方的色条标出被翻译的密码子：绿色为起始，红色为终止；没有色条的碱基不翻译。
+                  </p>
                 </div>
 
                 <div className="border-border-faint border-t pt-3">
@@ -317,148 +515,7 @@ export function GeneExpression({ className }: GeneExpressionProps) {
                 transition={{ duration: 0.3, ease: PRODUCT_EASE }}
                 className="space-y-4"
               >
-                <svg
-                  viewBox="0 0 700 200"
-                  className="h-auto w-full"
-                  role="img"
-                  aria-label="转录过程示意图"
-                >
-                  <defs>
-                    <marker
-                      id="arrow-right"
-                      markerWidth="8"
-                      markerHeight="6"
-                      refX="8"
-                      refY="3"
-                      orient="auto"
-                    >
-                      <polygon points="0 0, 8 3, 0 6" fill="#60a5fa" fillOpacity="0.7" />
-                    </marker>
-                  </defs>
-
-                  <text
-                    x={100}
-                    y={30}
-                    fill="#3b82f6"
-                    fontSize="11"
-                    fontFamily="monospace"
-                    fontWeight="600"
-                  >
-                    DNA 模板链 (3&apos;→5&apos;)
-                  </text>
-                  {complementStrand
-                    .slice(0, 24)
-                    .split("")
-                    .map((b, i) => (
-                      <g key={`trans-dna-${i}`}>
-                        <rect
-                          x={100 + i * 22}
-                          y={40}
-                          width={18}
-                          height={24}
-                          rx={2}
-                          fill={`${BASE_COLORS[b]}15`}
-                          stroke={`${BASE_COLORS[b]}30`}
-                          strokeWidth={1}
-                        />
-                        <text
-                          x={109 + i * 22}
-                          y={56}
-                          textAnchor="middle"
-                          fill={BASE_COLORS[b]}
-                          fontSize="11"
-                          fontFamily="monospace"
-                          fontWeight="700"
-                        >
-                          {b}
-                        </text>
-                      </g>
-                    ))}
-
-                  <text
-                    x={100}
-                    y={95}
-                    fill="#22c55e"
-                    fontSize="11"
-                    fontFamily="monospace"
-                    fontWeight="600"
-                  >
-                    mRNA (5&apos;→3&apos;)
-                  </text>
-                  {mrna
-                    .slice(0, 24)
-                    .split("")
-                    .map((b, i) => (
-                      <g key={`trans-mrna-${i}`}>
-                        <rect
-                          x={100 + i * 22}
-                          y={105}
-                          width={18}
-                          height={24}
-                          rx={2}
-                          fill={`${BASE_COLORS[b]}20`}
-                          stroke={`${BASE_COLORS[b]}40`}
-                          strokeWidth={1}
-                        />
-                        <text
-                          x={109 + i * 22}
-                          y={121}
-                          textAnchor="middle"
-                          fill={BASE_COLORS[b]}
-                          fontSize="11"
-                          fontFamily="monospace"
-                          fontWeight="700"
-                        >
-                          {b}
-                        </text>
-                      </g>
-                    ))}
-
-                  {Array.from({ length: Math.min(24, dna.length) }).map((_, i) => (
-                    <line
-                      key={`trans-bond-${i}`}
-                      x1={109 + i * 22}
-                      y1={64}
-                      x2={109 + i * 22}
-                      y2={105}
-                      stroke="#444"
-                      strokeWidth={1}
-                      strokeDasharray="2 2"
-                    />
-                  ))}
-
-                  <text
-                    x={350}
-                    y={165}
-                    textAnchor="middle"
-                    fill="#f97316"
-                    fontSize="10"
-                    fontFamily="monospace"
-                  >
-                    RNA 聚合酶 →
-                  </text>
-                  <line
-                    x1={280}
-                    y1={170}
-                    x2={420}
-                    y2={170}
-                    stroke="#f97316"
-                    strokeWidth={2}
-                    markerEnd="url(#arrow-right)"
-                    opacity={0.5}
-                  />
-
-                  <text
-                    x={350}
-                    y={190}
-                    textAnchor="middle"
-                    fill="#555"
-                    fontSize="9"
-                    fontFamily="monospace"
-                  >
-                    碱基配对: A→U, T→A, G→C, C→G
-                  </text>
-                </svg>
+                <TranscriptionDiagram template={templateStrand} mrna={mrna} />
 
                 <div className="border-accent-cool/20 bg-accent-cool/5 rounded-lg border p-3">
                   <p className="text-fg-secondary text-xs leading-relaxed">
@@ -480,6 +537,12 @@ export function GeneExpression({ className }: GeneExpressionProps) {
                 transition={{ duration: 0.3, ease: PRODUCT_EASE }}
                 className="space-y-4"
               >
+                {translation.start >= 0 && (
+                  <p className="text-fg-muted font-mono text-[10px]">
+                    核糖体从 5&apos; 端扫描，第一个 AUG 在 mRNA 第 {translation.start + 1}–
+                    {translation.start + 3} 位，翻译从这里开始。
+                  </p>
+                )}
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse font-mono text-[10px]">
                     <thead>
@@ -526,6 +589,11 @@ export function GeneExpression({ className }: GeneExpressionProps) {
                   {protein.length === 0 && (
                     <p className="text-fg-disabled py-4 text-center font-mono text-xs">
                       未找到起始密码子 AUG，请修改 DNA 序列
+                    </p>
+                  )}
+                  {protein.length > 0 && !protein.some((p) => p.isStop) && (
+                    <p className="text-fg-muted py-2 text-center font-mono text-xs">
+                      读到序列末尾仍未遇到终止密码子，肽链在这里只是被截断。
                     </p>
                   )}
                 </div>

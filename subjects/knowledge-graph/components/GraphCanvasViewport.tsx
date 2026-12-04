@@ -21,7 +21,6 @@ type ViewportProps = {
     | "activeDomains"
     | "canvasRef"
     | "containerRef"
-    | "cursorPos"
     | "filteredEdges"
     | "filteredNodes"
     | "hoveredNodeConnectedCount"
@@ -147,7 +146,7 @@ export function GraphCanvasViewport({
             ? (state.nodeMap.get(state.hoveredNodeId) ?? null)
             : null)
         }
-        position={state.tooltipNode ? state.tooltipPos : state.cursorPos}
+        position={state.tooltipNode ? state.tooltipPos : null}
         connectedCount={state.hoveredNodeConnectedCount}
       />
 

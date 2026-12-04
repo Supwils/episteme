@@ -36,13 +36,16 @@ function simulate(
       peakI = i;
       peakDay = step * dt;
     }
-    const newInfections = beta * s * i;
-    const newRecoveries = gamma * i;
-    s = Math.max(0, s - newInfections * dt);
-    i = Math.max(0, i + (newInfections - newRecoveries) * dt);
-    r = Math.min(1, r + newRecoveries * dt);
+    // At high R₀ one Euler step can ask for more infections than there are
+    // susceptible people; capping the amount keeps S + I + R at 1.
+    const infected = Math.min(s, beta * s * i * dt);
+    const recovered = Math.min(i + infected, gamma * i * dt);
+    s -= infected;
+    i += infected - recovered;
+    r += recovered;
   }
-  const attackRate = Math.max(0, r - vaccinated); // fraction ever infected
+  // Ever infected, including people still infectious on the last day.
+  const attackRate = Math.max(0, 1 - s - vaccinated);
   return { series, peakI, peakDay, attackRate };
 }
 
@@ -196,7 +199,7 @@ export function SIRSimulator() {
         <Metric
           label="有效传染数 Rₑ"
           value={effectiveR.toFixed(2)}
-          sub={effectiveR < 1 ? "< 1：疫情会消退" : "> 1：疫情会扩散"}
+          sub={effectiveRNote(effectiveR)}
         />
         <Metric
           label="群体免疫阈值"
@@ -206,6 +209,14 @@ export function SIRSimulator() {
       </div>
     </div>
   );
+}
+
+// The value is shown to two decimals, so the caption must not claim "> 1"
+// beside a printed "1.00".
+function effectiveRNote(effectiveR: number): string {
+  const shown = Number(effectiveR.toFixed(2));
+  if (shown === 1) return "≈ 1：临界，病例数大致持平";
+  return shown < 1 ? "< 1：疫情会消退" : "> 1：疫情会扩散";
 }
 
 function Legend({ color, label }: { color: string; label: string }) {

@@ -91,6 +91,13 @@ describe("history data access", () => {
     it("formats positive years", () => {
       expect(formatYear(2024)).toBe("公元2024年");
     });
+
+    it("prints deep prehistory as years before the present, not before year 0", () => {
+      expect(formatYear(-10000)).toBe("约12,000年前");
+      expect(formatYear(-40000)).toBe("约40,000年前");
+      expect(formatYear(-200000)).toBe("约200,000年前");
+      expect(formatYear(-9500)).toBe("公元前9500年");
+    });
   });
 
   describe("getCatLabel", () => {

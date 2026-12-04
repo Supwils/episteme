@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;600&family=Ma+Shan+Zheng&display=swap");
+/* Web fonts are attached by components/HistoryFonts.tsx after hydration. A remote
+   @import here would chain a render-blocking third-party request behind this file. */
 
 @import "./styles/base.css";
 @import "./styles/animations.css";

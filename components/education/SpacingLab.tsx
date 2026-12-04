@@ -113,7 +113,8 @@ function RecallPlot({ delay, gap }: { delay: RetentionDelay; gap: number }) {
       </svg>
       <figcaption className="text-fg-secondary mt-2 text-xs leading-relaxed">
         实线是原论文图 4 的拟合回忆正确率，虚线是同一测验延迟下 0
-        天组的拟合值。圆点对应所选的复习间隔。
+        天组的拟合值。圆点对应所选的复习间隔。拟合曲面是作者对全部条件的一个近似（论文报告 R² =
+        0.98），曲线的峰值位置和增幅与下方的实测组不会逐点相同。
       </figcaption>
     </figure>
   );

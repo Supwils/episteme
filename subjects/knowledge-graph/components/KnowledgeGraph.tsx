@@ -222,7 +222,6 @@ export function KnowledgeGraph({
       setZoom: state.setZoom,
       setOffsetX: state.setOffsetX,
       setOffsetY: state.setOffsetY,
-      setCursorPos: state.setCursorPos,
       setShowMinimap: state.setShowMinimap,
       nodeDomainMap: state.nodeDomainMap,
       filteredNodes: state.filteredNodes,
@@ -508,7 +507,9 @@ export function KnowledgeGraph({
         />
       ) : null}
 
-      <div className="relative flex min-h-0 flex-1">
+      {/* From md up the filter bar and legend can take most of a short window;
+          the page scrolls then, rather than squeezing the canvas to a strip. */}
+      <div className="relative flex min-h-0 flex-1 md:min-h-[22.5rem]">
         <GraphCanvasViewport
           state={state}
           interactions={interactions}

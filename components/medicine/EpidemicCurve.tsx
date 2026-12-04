@@ -40,15 +40,18 @@ function simulate(r0: number, period: number, vaccinated: number): Series {
       peakI = i;
       peakStep = t;
     }
-    const newInf = beta * s * i;
-    const newRec = gamma * i;
-    s += -newInf * DT;
-    i += (newInf - newRec) * DT;
-    r += newRec * DT;
-    s = Math.max(0, s);
-    i = Math.max(0, i);
+    // A coarse Euler step can ask for more infections than there are susceptible
+    // people; capping the amount keeps S + I + R at 1.
+    const infected = Math.min(s, beta * s * i * DT);
+    const recovered = Math.min(i + infected, gamma * i * DT);
+    s -= infected;
+    i += infected - recovered;
+    r += recovered;
   }
-  return { s: S, i: I, r: R, peakI, peakDay: Math.round(peakStep * DT), attack: r };
+  // Ever infected = everyone who left S by infection. R also holds the people
+  // who started immune, so it cannot stand in for this.
+  const attack = Math.max(0, 1 - s - vaccinated);
+  return { s: S, i: I, r: R, peakI, peakDay: Math.round(peakStep * DT), attack };
 }
 
 function pct(x: number): string {

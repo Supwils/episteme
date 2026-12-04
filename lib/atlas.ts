@@ -1,11 +1,16 @@
 /**
  * 图册面板（T-DESIGN-03b）的数据：六簇 × 领域，每行一方学科印、名称、篇数与一句话。
- * 篇数取 generated/site-stats.json（全站唯一计数源），领域与簇取领域身份表。
+ * 领域与簇取领域身份表。篇数取 generated/search-stats.json 的 byDomain：
+ * gen-site-stats 把同一个数抄进 site-stats.json 的 domains[id].articles。
+ * 这里不经 lib/site-stats 读，因为那份 JSON 整个 40 KB（枢纽、跨域桥、最近文章）
+ * 会跟着图册进浏览器，而图册只要二十二个数。两处相等由 AtlasMenu.test 守着。
  */
 import { DOMAIN_IDENTITIES } from "@/lib/domain-identity";
 import { getClustersWithDomains, type DomainClusterId } from "@/lib/domain-clusters";
 import type { SealDomain } from "@/lib/design/seals";
-import { getDomainStats } from "@/lib/site-stats";
+import SEARCH_STATS from "@/generated/search-stats.json";
+
+const ARTICLES_BY_DOMAIN: Record<string, number> = SEARCH_STATS.byDomain;
 
 /** 一句话说清这个领域在问什么。短到能放进图册的一行（≤ 16 字）。 */
 export const ATLAS_LINES: Record<SealDomain, string> = {
@@ -54,7 +59,7 @@ export const ATLAS: AtlasCluster[] = getClustersWithDomains(DOMAIN_IDENTITIES).m
     id: domain.id as SealDomain,
     title: domain.title,
     href: `/${domain.id}`,
-    articles: getDomainStats(domain.id).articles,
+    articles: ARTICLES_BY_DOMAIN[domain.id] ?? 0,
     line: ATLAS_LINES[domain.id as SealDomain],
   })),
 }));

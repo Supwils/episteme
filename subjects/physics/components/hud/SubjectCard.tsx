@@ -2,14 +2,13 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useDeferredValue, useMemo } from "react";
 import { ArrowUpRight } from "./icons";
+import { useTierCard } from "./TierRouteProvider";
 import {
   PHYSICS_EXPERIMENTS,
   getExperimentHref,
   type PhysicsExperimentId,
 } from "@/subjects/physics/lib/experiments";
-import { useTierContent } from "@/subjects/physics/lib/tier-content";
 import { getSectionConfig } from "@/subjects/physics/lib/section";
 import type { AnyTierId } from "@/subjects/physics/lib/tier";
 import { useUiStore } from "@/subjects/physics/store/useUiStore";
@@ -23,25 +22,19 @@ const EXPERIMENT_BY_TIER: Partial<Record<AnyTierId, PhysicsExperimentId>> = {
 };
 
 /**
- * Suspends on mount when the store already sits on a tier whose text chunk has
- * not loaded (the 3D HUD mounts late, so HudShell gives it a boundary). The
- * SVG shells render it without one on purpose: a Suspense boundary there makes
- * React stream the card as a hidden segment instead of inline server HTML.
+ * Reads its text from the cards the shell's server layout provides, not from
+ * the tier's atlas chunk: the card has to be in the server HTML, and it must
+ * neither suspend (hydration would wait for a lazy chunk) nor sit in a
+ * Suspense boundary (React streams a boundary of this size as a hidden segment
+ * instead of inline HTML).
  */
 export function SubjectCard() {
-  const currentTier = useUniverseStore((state) => state.currentTier);
-  const currentSection = useUniverseStore((state) => state.section);
-  const current = useMemo(
-    () => ({ tier: currentTier, section: currentSection }),
-    [currentTier, currentSection]
-  );
-  // The next tier's text is a separate chunk: keep showing the previous card
-  // until it arrives instead of blanking the HUD.
-  const { tier, section } = useDeferredValue(current);
+  const tier = useUniverseStore((state) => state.currentTier);
+  const section = useUniverseStore((state) => state.section);
   const openPanel = useUiStore((state) => state.openPanel);
   const cfg = getSectionConfig(section);
   const meta = cfg.tiers[tier] ?? cfg.tiers[cfg.defaultTier]!;
-  const content = useTierContent(tier);
+  const content = useTierCard(tier);
   const experiment = PHYSICS_EXPERIMENTS.find(({ id }) => id === EXPERIMENT_BY_TIER[tier]);
 
   const hasAtlas = content !== null;
@@ -92,7 +85,7 @@ export function SubjectCard() {
 
           {content ? (
             <ul className="mt-2 hidden flex-wrap gap-x-5 gap-y-2 md:flex">
-              {content.dataCards.slice(0, 3).map((card) => (
+              {content.dataCards.map((card) => (
                 <li key={card.label} className="flex flex-col">
                   <span className="text-fg-muted font-mono text-[10px] tracking-[0.2em] uppercase">
                     {card.label}

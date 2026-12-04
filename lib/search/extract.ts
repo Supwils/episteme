@@ -158,7 +158,7 @@ function blockPassages(block: string, footnotes: Footnotes, sourceColumn = 0): S
   }
   const heading = block.match(HEADING_BLOCK);
   if (heading) return searchableParts(parseHeadingLine(heading[2]!).text, footnotes);
-  if (block.startsWith("> ")) {
+  if (block.startsWith(">")) {
     return searchableParts(markdownQuoteLines(block).join("\n"), footnotes);
   }
   if (block.startsWith("---") || block === ">") return [];

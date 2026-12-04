@@ -50,7 +50,8 @@ export function indexCosmology(
       content: `${tagline} · 宇宙尺度图文详解`,
       section: "cosmology",
       url: `/cosmology/universe/${slug}`,
-      type: "era",
+      // Scale tiers, not time: "era" labelled them 地质时代 in results.
+      type: "cosmos",
     });
   }
 

@@ -13,6 +13,7 @@ interface AttachmentStyle {
   avoidance: "low" | "high";
   brief: string;
   description: string;
+  note?: string;
   characteristics: string[];
   patterns: string[];
   tips: string[];
@@ -43,7 +44,7 @@ const STYLES: AttachmentStyle[] = [
   {
     id: "anxious",
     label: "焦虑型",
-    labelEn: "Anxious",
+    labelEn: "Anxious-preoccupied",
     color: "#f59e0b",
     colorDark: "#d97706",
     anxiety: "high",
@@ -64,7 +65,7 @@ const STYLES: AttachmentStyle[] = [
   {
     id: "avoidant",
     label: "回避型",
-    labelEn: "Avoidant",
+    labelEn: "Dismissive-avoidant",
     color: "#3b82f6",
     colorDark: "#2563eb",
     anxiety: "low",
@@ -83,21 +84,23 @@ const STYLES: AttachmentStyle[] = [
     tips: ["逐步练习情感脆弱性", "觉察回避行为的触发点", "理解亲密不等于失去自我"],
   },
   {
-    id: "disorganized",
-    label: "混乱型",
-    labelEn: "Disorganized",
+    id: "fearful",
+    label: "恐惧型",
+    labelEn: "Fearful-avoidant",
     color: "#ef4444",
     colorDark: "#dc2626",
     anxiety: "high",
     avoidance: "high",
     brief: "既渴望又恐惧亲密",
     description:
-      "混乱型依恋是最复杂的依恋类型，个体同时持有对亲密的渴望和恐惧。他们面临一个无法解决的悖论：依恋系统驱使他们接近照料者以获得安慰，但照料者恰恰是恐惧的来源。这导致了矛盾、无方向或冻结的关系行为。",
+      "恐惧型依恋的个体同时持有对亲密的渴望和恐惧。在 Bartholomew 与 Horowitz 的模型里，他们对自己和对他人的看法都偏负面：想要亲近，又预期会被拒绝或伤害，于是在关系变深时退开。常见表现是接近与回避交替出现，难以稳定地信任对方。",
+    // "Disorganized" is an infant category; the adult four-category model calls this one fearful.
+    note: "通俗读物里常称\u201C混乱型\u201D。\u201C混乱型\u201D（disorganized）原是 Main & Solomon（1986/1990）描述婴儿依恋的类别，只是被粗略地对应到成人的恐惧型。",
     characteristics: [
       "关系模式不稳定",
       "同时渴望与恐惧亲密",
       "情绪调节困难",
-      "可能出现解离反应",
+      "预期被拒绝或伤害",
       "对他人意图高度警觉",
     ],
     patterns: [
@@ -106,11 +109,15 @@ const STYLES: AttachmentStyle[] = [
       "难以建立稳定的信任",
       "可能重现创伤性关系模式",
     ],
-    tips: ["寻求专业心理治疗支持", "学习识别身体的冻结反应", "在安全环境中练习信任"],
+    tips: ["寻求专业心理治疗支持", "留意自己想靠近又想退开的时刻", "在安全环境中练习信任"],
   },
 ];
 
-const ATTRIBUTION = "Bartholomew & Horowitz, 1991 — A Four-Category Model";
+// The four categories and the two axes drawn here come from different papers.
+const ATTRIBUTION = [
+  "四类成人依恋：Bartholomew & Horowitz, 1991（Secure / Preoccupied / Dismissing / Fearful，按自我模型 × 他人模型划分）",
+  "焦虑 × 回避两个维度：Brennan, Clark & Shaver, 1998",
+];
 
 const GRID_SIZE = 500;
 const PADDING = 60;
@@ -130,6 +137,10 @@ const getQuadrantCenter = (style: AttachmentStyle) => {
     y: rect.y + rect.height / 2,
   };
 };
+
+// Self-placement sliders run 0–100 along each axis; anxiety grows upwards, against SVG y.
+const toLevel = (offset: number) => Math.round((offset / INNER) * 100);
+const fromLevel = (level: number) => (level * INNER) / 100;
 
 export default function AttachmentStyles() {
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -234,7 +245,9 @@ export default function AttachmentStyles() {
             >
               依恋理论
             </span>
-            <span className="text-fg-disabled font-mono text-[10px] tracking-[0.22em]">1991</span>
+            <span className="text-fg-disabled font-mono text-[10px] tracking-[0.22em]">
+              1991 · 1998
+            </span>
           </div>
           <h3 className="font-display text-fg-primary mb-1 text-xl font-semibold tracking-tight">
             依恋类型二维模型
@@ -321,14 +334,19 @@ export default function AttachmentStyles() {
                           : { duration: 0.4, ease: [0.22, 0.61, 0.36, 1] }
                       }
                       className="cursor-pointer"
-                      onClick={() => toggleQuadrant(style.id)}
+                      onClick={() => {
+                        // While placing, the pointer-down that precedes this click has already
+                        // moved the dot; opening the description would hide the placement readout.
+                        if (!showAssessment) toggleQuadrant(style.id);
+                      }}
                       role="button"
                       aria-label={`${style.label} (${style.labelEn})`}
                       tabIndex={0}
                       onKeyDown={(e) => {
                         if (e.key === "Enter" || e.key === " ") {
                           e.preventDefault();
-                          toggleQuadrant(style.id);
+                          if (showAssessment) setUserPos(getQuadrantCenter(style));
+                          else toggleQuadrant(style.id);
                         }
                       }}
                     />
@@ -527,6 +545,8 @@ export default function AttachmentStyles() {
                     setShowAssessment((prev) => {
                       if (!prev) {
                         setUserPos({ x: PADDING + HALF / 2, y: PADDING + HALF + HALF / 2 });
+                        // An open quadrant description outranks the placement readout.
+                        setActiveId(null);
                       } else {
                         setUserPos(null);
                       }
@@ -542,6 +562,51 @@ export default function AttachmentStyles() {
                   {showAssessment ? "关闭评估" : "你在哪里？"}
                 </button>
               </div>
+
+              {/* The dot itself only follows a pointer; these give the same placement to keys. */}
+              {userPos && userStyle && (
+                <div className="mx-auto mt-4 flex max-w-xs flex-col gap-3">
+                  {(
+                    [
+                      {
+                        label: "回避程度",
+                        level: toLevel(userPos.x - PADDING),
+                        high: userStyle.avoidance === "high",
+                        place: (level: number) => ({ x: PADDING + fromLevel(level), y: userPos.y }),
+                      },
+                      {
+                        label: "焦虑程度",
+                        level: toLevel(PADDING + INNER - userPos.y),
+                        high: userStyle.anxiety === "high",
+                        place: (level: number) => ({
+                          x: userPos.x,
+                          y: PADDING + INNER - fromLevel(level),
+                        }),
+                      },
+                    ] as const
+                  ).map((axis) => (
+                    <label key={axis.label} className="flex items-center gap-3">
+                      <span className="text-fg-muted font-mono text-[10px] tracking-[0.18em] whitespace-nowrap">
+                        {axis.label}
+                      </span>
+                      <input
+                        type="range"
+                        min={0}
+                        max={100}
+                        step={1}
+                        value={axis.level}
+                        onChange={(e) => setUserPos(axis.place(Number(e.target.value)))}
+                        className="accent-accent-pink h-1.5 flex-1 cursor-pointer"
+                        aria-label={axis.label}
+                        aria-valuetext={`${axis.level}，${axis.high ? "偏高" : "偏低"}`}
+                      />
+                      <span className="text-fg-muted w-6 text-right font-mono text-[10px] tabular-nums">
+                        {axis.level}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="min-w-0 flex-1">
@@ -585,6 +650,11 @@ export default function AttachmentStyles() {
                         <p className="text-fg-secondary text-sm leading-relaxed">
                           {activeStyle.description}
                         </p>
+                        {activeStyle.note && (
+                          <p className="text-fg-muted mt-2 text-xs leading-relaxed">
+                            {activeStyle.note}
+                          </p>
+                        )}
                       </div>
 
                       <div>
@@ -678,6 +748,9 @@ export default function AttachmentStyles() {
                       <p className="text-fg-secondary text-sm leading-relaxed">
                         {userStyle.description}
                       </p>
+                      {userStyle.note && (
+                        <p className="text-fg-muted text-xs leading-relaxed">{userStyle.note}</p>
+                      )}
                       <div>
                         <h5 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
                           成长建议
@@ -697,7 +770,7 @@ export default function AttachmentStyles() {
                         </div>
                       </div>
                       <p className="text-fg-disabled text-[11px] leading-relaxed">
-                        提示：依恋类型不是固定不变的。通过自我觉察和有意识的实践，你可以逐步向安全型移动。拖动圆点探索不同位置。
+                        提示：依恋类型不是固定不变的。通过自我觉察和有意识的实践，你可以逐步向安全型移动。拖动圆点或调节矩阵下方的滑块，探索不同位置。
                       </p>
                     </div>
                   </motion.div>
@@ -734,10 +807,12 @@ export default function AttachmentStyles() {
             </div>
           </div>
 
-          <div className="border-border-faint mt-6 border-t pt-4 text-center">
-            <span className="text-fg-disabled font-mono text-[10px] tracking-[0.22em]">
-              {ATTRIBUTION}
-            </span>
+          <div className="border-border-faint mt-6 space-y-1 border-t pt-4 text-center">
+            {ATTRIBUTION.map((line) => (
+              <p key={line} className="text-fg-disabled font-mono text-[10px] tracking-[0.22em]">
+                {line}
+              </p>
+            ))}
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { GraphNode, GraphEdge } from "../data/types";
 import type { GraphRenderer } from "@/lib/graph-engine";
 import { animateFocus } from "@/lib/graph-engine";
-import { toRenderNodes, toRenderEdges } from "../lib/constants";
+import { POINTER_X_VAR, POINTER_Y_VAR, toRenderNodes, toRenderEdges } from "../lib/constants";
 import { buildPrimaryPrerequisitePath } from "../data/cognitive-metadata";
 
 export function isFiniteTransform(scale: number, offsetX: number, offsetY: number): boolean {
@@ -25,7 +25,6 @@ type InteractionDeps = {
   setZoom: (v: number) => void;
   setOffsetX: (v: number) => void;
   setOffsetY: (v: number) => void;
-  setCursorPos: (v: { x: number; y: number }) => void;
   setShowMinimap: (v: boolean | ((prev: boolean) => boolean)) => void;
   nodeDomainMap: Map<string, string>;
   filteredNodes: GraphNode[];
@@ -59,7 +58,6 @@ export function useGraphInteractions(
     setZoom,
     setOffsetX,
     setOffsetY,
-    setCursorPos,
     nodeDomainMap,
     filteredNodes,
     isMobile,
@@ -448,11 +446,12 @@ export function useGraphInteractions(
     const container = containerRef.current;
     if (!container) return;
     const onMouseMove = (e: MouseEvent) => {
-      setCursorPos({ x: e.clientX, y: e.clientY });
+      container.style.setProperty(POINTER_X_VAR, `${e.clientX}px`);
+      container.style.setProperty(POINTER_Y_VAR, `${e.clientY}px`);
     };
     container.addEventListener("mousemove", onMouseMove);
     return () => container.removeEventListener("mousemove", onMouseMove);
-  }, [containerRef, setCursorPos]);
+  }, [containerRef]);
 
   return {
     handleSearchChange,

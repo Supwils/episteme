@@ -107,7 +107,7 @@ export function WorldReligionMap() {
         </p>
       </div>
       <p className="text-fg-muted mt-4 text-[12.5px]">
-        共 {TRADITION_NODES.length} 条示意传统。椭圆不是地球，数字不是普查。
+        共 {TRADITION_NODES.length} 条示意传统。位置是示意，数字不是普查。
       </p>
     </div>
   );

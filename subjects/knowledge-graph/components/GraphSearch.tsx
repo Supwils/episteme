@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { clsx } from "clsx";
 import type { GraphNode as FullGraphNode } from "../data/types";
-import { DOMAIN_COLORS, NODE_TYPE_LABELS } from "../lib/constants";
+import { DOMAIN_COLORS, nodeTypeLabel } from "../lib/constants";
 import { DOMAIN_META } from "./detail-panel/constants";
 
 type GraphNode = Pick<FullGraphNode, "id" | "label" | "domain" | "type">;
@@ -245,7 +245,7 @@ export function GraphSearch({
                         {highlightMatch(item.node.label, searchQuery)}
                       </span>
                       <span className="text-fg-disabled shrink-0 text-[0.65rem]">
-                        {NODE_TYPE_LABELS[item.node.type]}
+                        {nodeTypeLabel(item.node)}
                       </span>
                     </button>
                   );

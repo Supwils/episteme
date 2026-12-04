@@ -2,12 +2,24 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SummitPanel } from "../SummitPanel";
-import { panelNodeFromElement, revealSummitNode, summitIndexFromHash } from "../summit-dom";
+import {
+  panelNodeFromElement,
+  revealSummitNode,
+  summitIndexFromHash,
+  type SummitOffPageLinks,
+} from "../summit-dom";
 import { summitNodeHref } from "@/lib/summit-anchor";
 import type { SummitPanelLink } from "@/lib/summit-cards";
 
 /** 学科页不载三维。哈希能打开侧栏，因为条目已经在这页的目录里。 */
-export function SummitHashPanel({ domain }: { domain: string }) {
+export function SummitHashPanel({
+  domain,
+  offPage,
+}: {
+  domain: string;
+  /** Names and paths of related entries that live on other subject pages. */
+  offPage?: SummitOffPageLinks;
+}) {
   const [selected, setSelected] = useState<number | null>(null);
   const [missing, setMissing] = useState(false);
   const panelHash = useRef("");
@@ -47,7 +59,7 @@ export function SummitHashPanel({ domain }: { domain: string }) {
 
   if (missing) return <p role="status">这条链接对应的条目已不在本学科目录中。</p>;
   if (selected === null) return null;
-  const node = panelNodeFromElement(selected);
+  const node = panelNodeFromElement(selected, offPage);
   if (!node) return null;
   return <SummitPanel node={node} onClose={close} onOpen={openLink} />;
 }

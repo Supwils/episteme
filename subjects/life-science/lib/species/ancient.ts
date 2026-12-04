@@ -152,7 +152,7 @@ export const ANCIENT_SPECIES: Species[] = [
     nameEn: "Aegirocassis",
     era: "古生代",
     period: "4.8亿年前",
-    keyTraits: ["已知最大寒武纪动物", "滤食性"],
+    keyTraits: ["早奥陶世最大的动物之一", "滤食性"],
     taxonomy: { kingdom: "动物界", phylum: "节肢动物门" },
     extinct: true,
   },

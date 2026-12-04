@@ -1,7 +1,8 @@
-'use client';
+"use client";
 
-import { useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { SVG_LAB_BUTTON_CLASS, SvgFocusCircle } from "@/components/domain/SvgLabFocusRing";
 
 type Layer = {
   id: string;
@@ -11,73 +12,82 @@ type Layer = {
   points: { value: number; label: string; detail: string }[];
 };
 
+const GOLDEN_RATIO = (1 + Math.sqrt(5)) / 2;
+const EULER_MASCHERONI = 0.5772156649015329;
+
+// A value that five decimals cannot hold exactly is shown as an approximation.
+function formatValue(value: number): string {
+  const rounded = value.toFixed(5);
+  return Number(rounded) === value ? String(value) : `≈ ${rounded}`;
+}
+
 const LAYERS: Layer[] = [
   {
-    id: 'integers',
-    label: '整数',
-    labelEn: 'Integers (ℤ)',
-    color: '#61afef',
+    id: "integers",
+    label: "整数",
+    labelEn: "Integers (ℤ)",
+    color: "#61afef",
     points: [
-      { value: -10, label: '-10', detail: '负整数' },
-      { value: -5, label: '-5', detail: '负整数' },
-      { value: -1, label: '-1', detail: '负一，乘法单位元的逆元' },
-      { value: 0, label: '0', detail: '加法单位元，既非正也非负' },
-      { value: 1, label: '1', detail: '乘法单位元，最小的正整数' },
-      { value: 2, label: '2', detail: '最小的质数，唯一的偶质数' },
-      { value: 3, label: '3', detail: '最小的奇质数' },
-      { value: 5, label: '5', detail: '费马质数 (2²+1)' },
-      { value: 7, label: '7', detail: '梅森质数 (2³-1)' },
-      { value: 10, label: '10', detail: '十进制基数' },
+      { value: -10, label: "-10", detail: "负整数" },
+      { value: -5, label: "-5", detail: "负整数" },
+      { value: -1, label: "-1", detail: "负一，1 的加法逆元" },
+      { value: 0, label: "0", detail: "加法单位元，既非正也非负" },
+      { value: 1, label: "1", detail: "乘法单位元，最小的正整数" },
+      { value: 2, label: "2", detail: "最小的质数，唯一的偶质数" },
+      { value: 3, label: "3", detail: "最小的奇质数" },
+      { value: 5, label: "5", detail: "费马质数 (2²+1)" },
+      { value: 7, label: "7", detail: "梅森质数 (2³-1)" },
+      { value: 10, label: "10", detail: "十进制基数" },
     ],
   },
   {
-    id: 'rationals',
-    label: '有理数',
-    labelEn: 'Rationals (ℚ)',
-    color: '#98c379',
+    id: "rationals",
+    label: "有理数",
+    labelEn: "Rationals (ℚ)",
+    color: "#98c379",
     points: [
-      { value: -3.5, label: '-7/2', detail: '负有理数' },
-      { value: -2.5, label: '-5/2', detail: '负有理数' },
-      { value: -0.5, label: '-1/2', detail: '负半分数' },
-      { value: 0.25, label: '1/4', detail: '四分之一' },
-      { value: 0.333, label: '1/3', detail: '无限循环小数 0.333...' },
-      { value: 0.5, label: '1/2', detail: '二分之一' },
-      { value: 0.75, label: '3/4', detail: '四分之三' },
-      { value: 1.5, label: '3/2', detail: '一个半' },
-      { value: 2.25, label: '9/4', detail: '有理数' },
-      { value: 3.14, label: '22/7', detail: 'π 的有理近似' },
+      { value: -3.5, label: "-7/2", detail: "负有理数" },
+      { value: -2.5, label: "-5/2", detail: "负有理数" },
+      { value: -0.5, label: "-1/2", detail: "负半分数" },
+      { value: 0.25, label: "1/4", detail: "四分之一" },
+      { value: 1 / 3, label: "1/3", detail: "无限循环小数 0.333..." },
+      { value: 0.5, label: "1/2", detail: "二分之一" },
+      { value: 0.75, label: "3/4", detail: "四分之三" },
+      { value: 1.5, label: "3/2", detail: "一个半" },
+      { value: 2.25, label: "9/4", detail: "有理数" },
+      { value: 22 / 7, label: "22/7", detail: "π 的有理近似，比 π 大约 0.00126" },
     ],
   },
   {
-    id: 'irrationals',
-    label: '无理数',
-    labelEn: 'Irrationals (ℝ\\ℚ)',
-    color: '#c678dd',
+    id: "irrationals",
+    label: "无理数",
+    labelEn: "Irrationals (ℝ\\ℚ)",
+    color: "#c678dd",
     points: [
-      { value: -Math.PI, label: '-π', detail: '负圆周率 ≈ -3.14159' },
-      { value: -Math.E, label: '-e', detail: '负自然常数 ≈ -2.71828' },
-      { value: -Math.SQRT2, label: '-√2', detail: '负根号2 ≈ -1.41421' },
-      { value: Math.SQRT2, label: '√2', detail: '根号2，第一个被发现的无理数' },
-      { value: Math.E, label: 'e', detail: '自然常数 ≈ 2.71828，连续复利的极限' },
-      { value: Math.PI, label: 'π', detail: '圆周率 ≈ 3.14159，圆的周长与直径之比' },
-      { value: Math.PI + 1, label: 'π+1', detail: '无理数加有理数仍为无理数' },
-      { value: Math.E * 2, label: '2e', detail: '无理数乘非零有理数仍为无理数' },
+      { value: -Math.PI, label: "-π", detail: "负圆周率 ≈ -3.14159" },
+      { value: -Math.E, label: "-e", detail: "负自然常数 ≈ -2.71828" },
+      { value: -Math.SQRT2, label: "-√2", detail: "负根号2 ≈ -1.41421" },
+      { value: Math.SQRT2, label: "√2", detail: "根号2，第一个被发现的无理数" },
+      { value: Math.E, label: "e", detail: "自然常数 ≈ 2.71828，连续复利的极限" },
+      { value: Math.PI, label: "π", detail: "圆周率 ≈ 3.14159，圆的周长与直径之比" },
+      { value: Math.PI + 1, label: "π+1", detail: "无理数加有理数仍为无理数" },
+      { value: Math.E * 2, label: "2e", detail: "无理数乘非零有理数仍为无理数" },
     ],
   },
   {
-    id: 'special',
-    label: '特殊常数',
-    labelEn: 'Constants',
-    color: '#e5c07b',
+    id: "special",
+    label: "特殊常数",
+    labelEn: "Constants",
+    color: "#e5c07b",
     points: [
-      { value: -1.618, label: '-φ', detail: '负黄金比例 ≈ -1.61803' },
-      { value: 0, label: '0', detail: '加法单位元' },
-      { value: 0.577, label: 'γ', detail: '欧拉-马歇罗尼常数 ≈ 0.57721' },
-      { value: 1, label: '1', detail: '乘法单位元' },
-      { value: 1.618, label: 'φ', detail: '黄金比例 ≈ 1.61803，满足 φ² = φ+1' },
-      { value: 2.718, label: 'e', detail: '自然常数，lim(1+1/n)^n' },
-      { value: 3.14159, label: 'π', detail: '圆周率，超越数' },
-      { value: 6.283, label: '2π (τ)', detail: '全圆弧度，也称为 tau' },
+      { value: -GOLDEN_RATIO, label: "-φ", detail: "负黄金比例 ≈ -1.61803" },
+      { value: 0, label: "0", detail: "加法单位元" },
+      { value: EULER_MASCHERONI, label: "γ", detail: "欧拉-马歇罗尼常数 ≈ 0.57721" },
+      { value: 1, label: "1", detail: "乘法单位元" },
+      { value: GOLDEN_RATIO, label: "φ", detail: "黄金比例 ≈ 1.61803，满足 φ² = φ+1" },
+      { value: Math.E, label: "e", detail: "自然常数，lim(1+1/n)^n" },
+      { value: Math.PI, label: "π", detail: "圆周率，超越数" },
+      { value: 2 * Math.PI, label: "2π (τ)", detail: "全圆弧度，也称为 tau" },
     ],
   },
 ];
@@ -101,7 +111,7 @@ type NumberDetail = {
 };
 
 export default function NumberLineConcepts() {
-  const [activeLayers, setActiveLayers] = useState<Set<string>>(new Set(['integers']));
+  const [activeLayers, setActiveLayers] = useState<Set<string>>(new Set(["integers"]));
   const [selectedNumber, setSelectedNumber] = useState<NumberDetail | null>(null);
   const [hoveredNumber, setHoveredNumber] = useState<NumberDetail | null>(null);
   const [showInequality, setShowInequality] = useState(false);
@@ -130,7 +140,19 @@ export default function NumberLineConcepts() {
   }
 
   const handlePointClick = useCallback((detail: NumberDetail) => {
-    setSelectedNumber((prev) => (prev?.value === detail.value && prev.layerId === detail.layerId ? null : detail));
+    setSelectedNumber((prev) =>
+      prev?.value === detail.value && prev.layerId === detail.layerId ? null : detail
+    );
+  }, []);
+
+  // A bound that passes the other one carries it along, so the lower bound never exceeds the upper.
+  const handleMinChange = useCallback((value: number) => {
+    setIneqMin(value);
+    setIneqMax((max) => Math.max(max, value));
+  }, []);
+  const handleMaxChange = useCallback((value: number) => {
+    setIneqMax(value);
+    setIneqMin((min) => Math.min(min, value));
   }, []);
 
   return (
@@ -144,9 +166,11 @@ export default function NumberLineConcepts() {
               onClick={() => toggleLayer(layer.id)}
               className="cursor-pointer border px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] transition-all"
               style={{
-                borderColor: activeLayers.has(layer.id) ? `${layer.color}60` : 'var(--color-border-faint)',
-                backgroundColor: activeLayers.has(layer.id) ? `${layer.color}15` : 'transparent',
-                color: activeLayers.has(layer.id) ? layer.color : 'var(--color-fg-muted)',
+                borderColor: activeLayers.has(layer.id)
+                  ? `${layer.color}60`
+                  : "var(--color-border-faint)",
+                backgroundColor: activeLayers.has(layer.id) ? `${layer.color}15` : "transparent",
+                color: activeLayers.has(layer.id) ? layer.color : "var(--color-fg-muted)",
               }}
             >
               {layer.label}
@@ -158,8 +182,8 @@ export default function NumberLineConcepts() {
             onClick={() => setShowInequality((v) => !v)}
             className={`cursor-pointer border px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] transition-all ${
               showInequality
-                ? 'border-amber-500/50 bg-amber-500/10 text-amber-400'
-                : 'border-border-faint text-fg-secondary hover:border-fg-disabled/30'
+                ? "border-amber-500/50 bg-amber-500/10 text-amber-400"
+                : "border-border-faint text-fg-secondary hover:border-fg-disabled/30"
             }`}
           >
             区间
@@ -167,7 +191,11 @@ export default function NumberLineConcepts() {
         </div>
 
         <div className="border-border-faint bg-bg-elevated overflow-x-auto rounded border">
-          <svg viewBox={`0 0 ${SVG_W} ${SVG_H}`} className="h-auto w-full" style={{ minWidth: 400 }}>
+          <svg
+            viewBox={`0 0 ${SVG_W} ${SVG_H}`}
+            className="h-auto w-full"
+            style={{ minWidth: 400 }}
+          >
             <line
               x1={PADDING}
               y1={SVG_H / 2}
@@ -223,8 +251,22 @@ export default function NumberLineConcepts() {
                   strokeDasharray="4 2"
                   rx="4"
                 />
-                <circle cx={valueToX(ineqMin)} cy={SVG_H / 2} r="4" fill="none" stroke="#e5c07b" strokeWidth="2" />
-                <circle cx={valueToX(ineqMax)} cy={SVG_H / 2} r="4" fill="#e5c07b" />
+                <circle
+                  cx={valueToX(ineqMin)}
+                  cy={SVG_H / 2}
+                  r="4"
+                  fill="none"
+                  stroke="#e5c07b"
+                  strokeWidth="2"
+                />
+                <circle
+                  cx={valueToX(ineqMax)}
+                  cy={SVG_H / 2}
+                  r="4"
+                  fill="none"
+                  stroke="#e5c07b"
+                  strokeWidth="2"
+                />
                 <text
                   x={(valueToX(ineqMin) + valueToX(ineqMax)) / 2}
                   y={SVG_H / 2 - 26}
@@ -234,35 +276,50 @@ export default function NumberLineConcepts() {
                   fontFamily="var(--font-mono)"
                   className="pointer-events-none select-none"
                 >
-                  {ineqMin} &lt; x &lt; {ineqMax}
+                  {`${ineqMin} < x < ${ineqMax}${ineqMin === ineqMax ? "：空集" : ""}`}
                 </text>
               </g>
             )}
 
             {activePoints.map((p, i) => {
               const x = valueToX(p.value);
-              const isSelected = selectedNumber?.value === p.value && selectedNumber?.layerId === p.layerId;
-              const isHovered = hoveredNumber?.value === p.value && hoveredNumber?.layerId === p.layerId;
+              const isSelected =
+                selectedNumber?.value === p.value && selectedNumber?.layerId === p.layerId;
+              const isHovered =
+                hoveredNumber?.value === p.value && hoveredNumber?.layerId === p.layerId;
               const layerIdx = LAYERS.findIndex((l) => l.id === p.layerId);
               const yOffset = 30 + layerIdx * 16;
 
               return (
                 <g
                   key={`${p.layerId}-${i}`}
-                  style={{ cursor: 'pointer' }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${LAYERS[layerIdx]!.label} ${p.label}`}
+                  aria-pressed={isSelected}
+                  className={SVG_LAB_BUTTON_CLASS}
                   onPointerEnter={() => setHoveredNumber(p)}
                   onPointerLeave={() => setHoveredNumber(null)}
+                  onFocus={() => setHoveredNumber(p)}
+                  onBlur={() => setHoveredNumber(null)}
                   onClick={() => handlePointClick(p)}
+                  onKeyDown={(event) => {
+                    if (event.key !== "Enter" && event.key !== " ") return;
+                    // Space would otherwise scroll the article.
+                    event.preventDefault();
+                    handlePointClick(p);
+                  }}
                 >
+                  <SvgFocusCircle cx={x} cy={SVG_H / 2 - yOffset} r={9} />
                   <motion.circle
                     cx={x}
                     cy={SVG_H / 2 - yOffset}
                     fill={p.color}
-                    stroke={isSelected ? '#fff' : p.color}
+                    stroke={isSelected ? "#fff" : p.color}
                     strokeWidth={isSelected ? 2 : 1}
                     initial={{ r: 0 }}
                     animate={{ r: isSelected ? 6 : isHovered ? 5 : 3.5 }}
-                    transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   />
                   <line
                     x1={x}
@@ -317,8 +374,8 @@ export default function NumberLineConcepts() {
                 max={10}
                 step={0.5}
                 value={ineqMin}
-                onChange={(e) => setIneqMin(Number(e.target.value))}
-                className="accent-amber-400 w-24"
+                onChange={(e) => handleMinChange(Number(e.target.value))}
+                className="w-24 accent-amber-400"
               />
               <span className="w-8 font-mono text-[10px] text-amber-400">{ineqMin}</span>
             </label>
@@ -330,49 +387,67 @@ export default function NumberLineConcepts() {
                 max={10}
                 step={0.5}
                 value={ineqMax}
-                onChange={(e) => setIneqMax(Number(e.target.value))}
-                className="accent-amber-400 w-24"
+                onChange={(e) => handleMaxChange(Number(e.target.value))}
+                className="w-24 accent-amber-400"
               />
               <span className="w-8 font-mono text-[10px] text-amber-400">{ineqMax}</span>
             </label>
           </div>
         )}
 
-        <AnimatePresence>
-          {selectedNumber && (
-            <motion.div
-              key={`${selectedNumber.layerId}-${selectedNumber.value}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.2 }}
-              className="border-border-faint bg-bg-elevated mt-4 rounded-lg border p-4"
-            >
-              <div className="flex items-center gap-2">
-                <div className="h-3 w-0.5 rounded-full" style={{ backgroundColor: selectedNumber.color }} />
-                <span className="font-mono text-[10px] font-semibold" style={{ color: selectedNumber.color }}>
-                  {selectedNumber.label}
-                </span>
-                <span className="text-fg-disabled font-mono text-[9px]">
-                  {LAYERS.find((l) => l.id === selectedNumber.layerId)?.labelEn}
-                </span>
-              </div>
-              <p className="text-fg-secondary mt-2 text-sm leading-relaxed">{selectedNumber.detail}</p>
-              <div className="border-border-faint mt-2 grid grid-cols-2 gap-2 border-t pt-2">
-                <div>
-                  <span className="text-fg-disabled font-mono text-[8px]">数值</span>
-                  <p className="text-fg-primary font-mono text-sm">{selectedNumber.value}</p>
+        <div aria-live="polite">
+          <AnimatePresence>
+            {selectedNumber && (
+              <motion.div
+                key={`${selectedNumber.layerId}-${selectedNumber.value}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                transition={{ duration: 0.2 }}
+                className="border-border-faint bg-bg-elevated mt-4 rounded-lg border p-4"
+              >
+                <div className="flex items-center gap-2">
+                  <div
+                    className="h-3 w-0.5 rounded-full"
+                    style={{ backgroundColor: selectedNumber.color }}
+                  />
+                  <span
+                    className="font-mono text-[10px] font-semibold"
+                    style={{ color: selectedNumber.color }}
+                  >
+                    {selectedNumber.label}
+                  </span>
+                  <span className="text-fg-disabled font-mono text-[9px]">
+                    {LAYERS.find((l) => l.id === selectedNumber.layerId)?.labelEn}
+                  </span>
                 </div>
-                <div>
-                  <span className="text-fg-disabled font-mono text-[8px]">类别</span>
-                  <p className="text-fg-primary font-mono text-sm">
-                    {selectedNumber.layerId === 'integers' ? '整数' : selectedNumber.layerId === 'rationals' ? '有理数' : selectedNumber.layerId === 'irrationals' ? '无理数' : '常数'}
-                  </p>
+                <p className="text-fg-secondary mt-2 text-sm leading-relaxed">
+                  {selectedNumber.detail}
+                </p>
+                <div className="border-border-faint mt-2 grid grid-cols-2 gap-2 border-t pt-2">
+                  <div>
+                    <span className="text-fg-disabled font-mono text-[8px]">数值</span>
+                    <p className="text-fg-primary font-mono text-sm">
+                      {formatValue(selectedNumber.value)}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-fg-disabled font-mono text-[8px]">类别</span>
+                    <p className="text-fg-primary font-mono text-sm">
+                      {selectedNumber.layerId === "integers"
+                        ? "整数"
+                        : selectedNumber.layerId === "rationals"
+                          ? "有理数"
+                          : selectedNumber.layerId === "irrationals"
+                            ? "无理数"
+                            : "常数"}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
 
         <AnimatePresence>
           {hoveredNumber && !selectedNumber && (
@@ -383,7 +458,10 @@ export default function NumberLineConcepts() {
               transition={{ duration: 0.1 }}
               className="border-border-faint bg-bg-elevated pointer-events-none mt-3 rounded border p-2"
             >
-              <span className="font-mono text-[10px] font-semibold" style={{ color: hoveredNumber.color }}>
+              <span
+                className="font-mono text-[10px] font-semibold"
+                style={{ color: hoveredNumber.color }}
+              >
                 {hoveredNumber.label}
               </span>
               <span className="text-fg-secondary ml-2 text-[11px]">{hoveredNumber.detail}</span>

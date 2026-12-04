@@ -199,17 +199,6 @@ export const TIMELINE_EVENT_CATALOG = [
     "detailPageCount": 6
   },
   {
-    "year": -12000,
-    "title": "戈贝克力石阵",
-    "desc": "土耳其建造了人类最古老的大型石建筑——比金字塔早7000年",
-    "era": "prehistoric",
-    "region": "asia",
-    "cat": "culture",
-    "source": "timeline",
-    "hasDetail": true,
-    "detailPageCount": 4
-  },
-  {
     "year": -11000,
     "title": "克洛维斯文化",
     "desc": "1929年新墨西哥克洛维斯镇出土精美双面石矛头，曾定义\"美洲第一批人\"。半个多世纪里，\"克洛维斯优先\"主导考古界。但蒙特沃德、佩斯利洞窟及越来越多遗址表明：克洛维斯（约1.3万年前）是...",
@@ -230,6 +219,17 @@ export const TIMELINE_EVENT_CATALOG = [
     "source": "timeline",
     "hasDetail": true,
     "detailPageCount": 6
+  },
+  {
+    "year": -9500,
+    "title": "戈贝克力石阵",
+    "desc": "土耳其建造了人类最古老的大型石建筑——比金字塔早7000年",
+    "era": "prehistoric",
+    "region": "asia",
+    "cat": "culture",
+    "source": "timeline",
+    "hasDetail": true,
+    "detailPageCount": 4
   },
   {
     "year": -9500,
@@ -254,17 +254,6 @@ export const TIMELINE_EVENT_CATALOG = [
     "detailPageCount": 5
   },
   {
-    "year": -9000,
-    "title": "新几内亚农业",
-    "desc": "农业史长期近东中心：小麦、绵羊与灌溉叙事遮蔽其他起源。新几内亚高地约9000年前独立发展园艺——芋头、香蕉、甘蔗、薯蓣，皆块茎与无性繁殖作物，与小麦完全异质。库克沼泽（约7000年前）...",
-    "era": "prehistoric",
-    "region": "oceania",
-    "cat": "technology",
-    "source": "map",
-    "hasDetail": true,
-    "detailPageCount": 6
-  },
-  {
     "year": -8000,
     "title": "水稻驯化",
     "desc": "长江下游开始驯化水稻——稻作农业的起源",
@@ -285,6 +274,17 @@ export const TIMELINE_EVENT_CATALOG = [
     "source": "timeline",
     "hasDetail": true,
     "detailPageCount": 5
+  },
+  {
+    "year": -7000,
+    "title": "新几内亚农业",
+    "desc": "农业史长期近东中心：小麦、绵羊与灌溉叙事遮蔽其他起源。新几内亚高地约9000年前独立发展园艺——芋头、香蕉、甘蔗、薯蓣，皆块茎与无性繁殖作物，与小麦完全异质。库克沼泽（约7000年前）...",
+    "era": "prehistoric",
+    "region": "oceania",
+    "cat": "technology",
+    "source": "map",
+    "hasDetail": true,
+    "detailPageCount": 6
   },
   {
     "year": -7000,

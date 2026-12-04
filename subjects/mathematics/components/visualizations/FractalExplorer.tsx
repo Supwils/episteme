@@ -22,8 +22,10 @@ function generateSierpinski(
   depth: number,
   maxDepth: number
 ): Triangle[] {
+  // Every level is kept, parents before children, so a depth layer can be shown on its own.
+  const self = { x1, y1, x2, y2, x3, y3, depth };
   if (depth >= maxDepth) {
-    return [{ x1, y1, x2, y2, x3, y3, depth }];
+    return [self];
   }
 
   const mx12 = (x1 + x2) / 2;
@@ -34,6 +36,7 @@ function generateSierpinski(
   const my13 = (y1 + y3) / 2;
 
   return [
+    self,
     ...generateSierpinski(x1, y1, mx12, my12, mx13, my13, depth + 1, maxDepth),
     ...generateSierpinski(mx12, my12, x2, y2, mx23, my23, depth + 1, maxDepth),
     ...generateSierpinski(mx13, my13, mx23, my23, x3, y3, depth + 1, maxDepth),
@@ -71,7 +74,7 @@ export function FractalExplorer() {
   const [showSelfSimilarity, setShowSelfSimilarity] = useState(false);
   const [highlightDepth, setHighlightDepth] = useState<number | null>(null);
 
-  const triangles = useMemo(
+  const levels = useMemo(
     () =>
       generateSierpinski(
         TRIANGLE_POINTS[0][0],
@@ -86,17 +89,21 @@ export function FractalExplorer() {
     [maxDepth]
   );
 
+  const triangles = useMemo(() => levels.filter((t) => t.depth === maxDepth), [levels, maxDepth]);
+  const layerTriangles = useMemo(
+    () =>
+      highlightDepth === null || highlightDepth >= maxDepth
+        ? []
+        : levels.filter((t) => t.depth === highlightDepth),
+    [levels, highlightDepth, maxDepth]
+  );
+
   const triangleCount = triangles.length;
   const fractalDimension = Math.log(3) / Math.log(2);
 
-  const selfSimilarTriangles = useMemo(() => {
-    if (!showSelfSimilarity || maxDepth < 2) return [];
-    const topTriangle = triangles.filter((t) => {
-      const cy = (t.y1 + t.y2 + t.y3) / 3;
-      return cy < SVG_SIZE / 2;
-    });
-    return topTriangle.slice(0, Math.min(topTriangle.length, 50));
-  }, [showSelfSimilarity, triangles, maxDepth]);
+  // The top sub-triangle is generated first, so its leaves are the first third of the list.
+  const hasSelfSimilarCopy = maxDepth >= 1;
+  const selfSimilarCount = showSelfSimilarity && hasSelfSimilarCopy ? triangleCount / 3 : 0;
 
   const handleDepthChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     setMaxDepth(Number(e.target.value));
@@ -124,7 +131,7 @@ export function FractalExplorer() {
             >
               {triangles.map((tri, i) => {
                 const isHighlighted = highlightDepth !== null && tri.depth === highlightDepth;
-                const isSelfSimilar = showSelfSimilarity && selfSimilarTriangles.includes(tri);
+                const isSelfSimilar = i < selfSimilarCount;
                 const points = `${tri.x1},${tri.y1} ${tri.x2},${tri.y2} ${tri.x3},${tri.y3}`;
                 const fillColor = getTriangleColor(tri.depth, maxDepth);
 
@@ -154,6 +161,17 @@ export function FractalExplorer() {
                   />
                 );
               })}
+              {layerTriangles.map((tri, i) => (
+                <polygon
+                  key={`layer-${i}`}
+                  points={`${tri.x1},${tri.y1} ${tri.x2},${tri.y2} ${tri.x3},${tri.y3}`}
+                  fill={getTriangleColor(tri.depth, maxDepth)}
+                  fillOpacity={0.5}
+                  stroke="var(--color-fg-primary)"
+                  strokeWidth={1.5}
+                  className="transition-all duration-200"
+                />
+              ))}
             </svg>
           </div>
         </div>
@@ -256,8 +274,9 @@ export function FractalExplorer() {
                 自相似性
               </p>
               <p className="text-fg-secondary mt-1 text-[12px] leading-relaxed">
-                高亮部分（左上角子三角形）与整体完全相似——放大 2
-                倍后与原图一致。这是分形的核心特征。
+                {hasSelfSimilarCopy
+                  ? "高亮部分（顶部的子三角形）是整幅图缩小到 1/2 的副本：把它放大 2 倍，就得到上一次迭代的整幅图；迭代无限进行下去，它与整体完全相同。这是分形的核心特征。"
+                  : "迭代深度为 0 时只有一个三角形，还没有缩小的副本。把迭代深度调到 1 以上再看。"}
               </p>
             </div>
           )}

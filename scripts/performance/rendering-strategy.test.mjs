@@ -64,6 +64,7 @@ function fixture({ omitCoverage = false } = {}) {
   appPaths["/daily/page"] = "/daily/page.js";
   appPaths["/search/page"] = "/search/page.js";
   appPaths["/random/page"] = "/random/page.js";
+  appPaths["/labs/page"] = "/labs/page.js";
   writeFileSync(join(root, "prerender-manifest.json"), JSON.stringify({ routes, dynamicRoutes }));
   writeFileSync(join(root, "server/app-paths-manifest.json"), JSON.stringify(appPaths));
   return root;
@@ -80,7 +81,7 @@ describe("rendering strategy audit", () => {
     );
   });
 
-  it.each(["/daily", "/search"])(
+  it.each(["/daily", "/search", "/labs"])(
     "fails when runtime page %s disappears from the build",
     (route) => {
       const root = fixture();
@@ -131,6 +132,28 @@ describe("rendering strategy audit", () => {
       ]);
     } finally {
       rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects a lab catalog frozen at build time, which would ignore its query filters", () => {
+    const root = fixture();
+    const split = splitTurbopackFixture();
+    try {
+      const file = join(root, "prerender-manifest.json");
+      const manifest = JSON.parse(readFileSync(file, "utf8"));
+      manifest.routes["/labs"] = { initialRevalidateSeconds: false };
+      writeFileSync(file, JSON.stringify(manifest));
+      expect(auditRenderingStrategy(root).errors).toEqual([
+        "/labs: expected per-request rendering, found in prerender manifest",
+      ]);
+
+      split.writeArtifact("/labs", "page", { withMetadata: true });
+      expect(auditRenderingStrategy(split.nextDir, split.appDir).errors).toEqual([
+        "/labs: expected per-request rendering, found a prerendered HTML artifact",
+      ]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+      rmSync(dirname(split.nextDir), { recursive: true, force: true });
     }
   });
 
@@ -410,7 +433,7 @@ function splitTurbopackFixture() {
 
   // Runtime pages have server modules and no prerendered HTML.
   {
-    for (const route of ["search", "daily", "random"]) {
+    for (const route of ["search", "daily", "random", "labs"]) {
       const serverModule = join(nextDir, "server", "app", route, "page.js");
       mkdirSync(join(serverModule, ".."), { recursive: true });
       writeFileSync(serverModule, "module");

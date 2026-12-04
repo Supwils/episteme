@@ -28,7 +28,7 @@
   --italic: "EB Garamond", "Fraunces", "Noto Serif SC", serif;
   --sans: "Noto Sans SC", "PingFang SC", "SimHei", sans-serif;
   --mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, monospace;
-  --brush: "Ma Shan Zheng", cursive;
+  --brush: "Ma Shan Zheng", "Kaiti SC", "STKaiti", "KaiTi", cursive;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-cinema: cubic-bezier(0.4, 0, 0.1, 1);
   --radius: 8px;

@@ -48,6 +48,8 @@ function generateTrial(congruent: boolean) {
 }
 
 const TRIALS_PER_BLOCK = 8;
+// Digit keys answer a trial: one keystroke for every colour, wherever focus last was.
+const ANSWER_KEYS = COLORS.map((_, index) => String(index + 1));
 
 function hexToRgba(hex: string, alpha: number) {
   const r = parseInt(hex.slice(1, 3), 16);
@@ -57,12 +59,13 @@ function hexToRgba(hex: string, alpha: number) {
 }
 
 function InstructionPanel({ onStart }: { onStart: () => void }) {
+  const reduce = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={reduce ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -16 }}
-      transition={{ duration: 0.4, ease: PRODUCT_EASE }}
+      exit={reduce ? { opacity: 0 } : { opacity: 0, y: -16 }}
+      transition={{ duration: reduce ? 0 : 0.4, ease: PRODUCT_EASE }}
       className="flex flex-col items-center gap-6 py-8"
     >
       <div className="text-center">
@@ -92,6 +95,10 @@ function InstructionPanel({ onStart }: { onStart: () => void }) {
         </div>
       </div>
 
+      <p className="text-fg-muted text-xs">
+        键盘作答：按数字键 {COLORS.map((c, i) => `${ANSWER_KEYS[i]} ${c.label}`).join("、")}
+      </p>
+
       <button
         onClick={onStart}
         className="border-accent-purple/40 text-accent-purple hover:bg-accent-purple/10 mt-2 border px-6 py-2.5 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors"
@@ -108,13 +115,16 @@ function TrialDisplay({
   trialNum,
   totalTrials,
   phaseLabel,
+  stageRef,
 }: {
   trial: { word: string; inkColor: string; correctLabel: string };
+  stageRef: React.RefObject<HTMLDivElement | null>;
   onAnswer: (label: string, time: number) => void;
   trialNum: number;
   totalTrials: number;
   phaseLabel: string;
 }) {
+  const reduce = useReducedMotion();
   const startTimeRef = useRef(Date.now());
   const [flash, setFlash] = useState<"correct" | "wrong" | null>(null);
 
@@ -127,18 +137,36 @@ function TrialDisplay({
       if (flash) return;
       const elapsed = Date.now() - startTimeRef.current;
       const isCorrect = label === trial.correctLabel;
+      // These buttons unmount with the trial. Parking focus on the stage keeps the digit keys
+      // live for the next one; refocusing a button instead would make repeating an answer cheaper.
+      stageRef.current?.focus({ preventScroll: true });
       setFlash(isCorrect ? "correct" : "wrong");
       setTimeout(() => onAnswer(label, elapsed), 300);
     },
-    [flash, onAnswer, trial.correctLabel]
+    [flash, onAnswer, stageRef, trial.correctLabel]
   );
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      // A held key would answer the next trial the instant it mounts.
+      if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+      const color = COLORS[ANSWER_KEYS.indexOf(event.key)];
+      if (!color) return;
+      event.preventDefault();
+      handleAnswer(color.label);
+    };
+    stage.addEventListener("keydown", onKeyDown);
+    return () => stage.removeEventListener("keydown", onKeyDown);
+  }, [handleAnswer, stageRef]);
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
+      initial={reduce ? false : { opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.25, ease: PRODUCT_EASE }}
+      exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
+      transition={{ duration: reduce ? 0 : 0.25, ease: PRODUCT_EASE }}
       className="flex flex-col items-center gap-6"
     >
       <div className="flex w-full items-center justify-between">
@@ -152,9 +180,9 @@ function TrialDisplay({
 
       <motion.div
         key={`${trial.word}-${trial.inkColor}-${trialNum}`}
-        initial={{ opacity: 0, scale: 0.8 }}
+        initial={reduce ? false : { opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.15 }}
+        transition={{ duration: reduce ? 0 : 0.15 }}
         className={`flex h-32 w-full items-center justify-center rounded-sm border transition-colors duration-150 ${
           flash === "correct"
             ? "border-success/50 bg-success-dim"
@@ -169,13 +197,14 @@ function TrialDisplay({
       </motion.div>
 
       <div className="grid grid-cols-4 gap-3">
-        {COLORS.map((c) => (
+        {COLORS.map((c, i) => (
           <button
             key={c.label}
             onClick={() => handleAnswer(c.label)}
             disabled={!!flash}
             className="hover:border-border-subtle hover:bg-bg-elevated group flex flex-col items-center gap-2 rounded-sm border border-transparent px-4 py-3 transition-all disabled:pointer-events-none"
             aria-label={`选择颜色 ${c.label}`}
+            aria-keyshortcuts={ANSWER_KEYS[i]}
           >
             <div
               className="h-8 w-8 rounded-full transition-transform group-hover:scale-110"
@@ -184,6 +213,9 @@ function TrialDisplay({
             <span className="text-fg-muted group-hover:text-fg-primary font-mono text-[10px]">
               {c.label}
             </span>
+            <kbd className="border-border-faint text-fg-muted border px-1.5 font-mono text-[10px]">
+              {ANSWER_KEYS[i]}
+            </kbd>
           </button>
         ))}
       </div>
@@ -191,44 +223,51 @@ function TrialDisplay({
   );
 }
 
+// Errors are left out of the mean, as is conventional: a wrong answer's time measures a slip or
+// a guess, not how long resolving the conflict took.
+function meanCorrectTime(trials: TrialResult[]): number | null {
+  const correct = trials.filter((trial) => trial.correct);
+  if (correct.length === 0) return null;
+  return Math.round(correct.reduce((sum, trial) => sum + trial.reactionTime, 0) / correct.length);
+}
+
+const accuracyPercent = (trials: TrialResult[]) =>
+  trials.length > 0
+    ? Math.round((trials.filter((trial) => trial.correct).length / trials.length) * 100)
+    : 0;
+
 function ResultsPanel({ results, onRestart }: { results: TrialResult[]; onRestart: () => void }) {
+  const reduce = useReducedMotion();
   const stats = useMemo(() => {
     const congruent = results.filter((r) => r.congruent);
     const incongruent = results.filter((r) => !r.congruent);
-
-    const avgCongruent =
-      congruent.length > 0
-        ? Math.round(congruent.reduce((s, r) => s + r.reactionTime, 0) / congruent.length)
-        : 0;
-    const avgIncongruent =
-      incongruent.length > 0
-        ? Math.round(incongruent.reduce((s, r) => s + r.reactionTime, 0) / incongruent.length)
-        : 0;
-    const accuracyCongruent =
-      congruent.length > 0 ? congruent.filter((r) => r.correct).length / congruent.length : 0;
-    const accuracyIncongruent =
-      incongruent.length > 0 ? incongruent.filter((r) => r.correct).length / incongruent.length : 0;
+    const avgCongruent = meanCorrectTime(congruent);
+    const avgIncongruent = meanCorrectTime(incongruent);
 
     return {
       avgCongruent,
       avgIncongruent,
-      accuracyCongruent: Math.round(accuracyCongruent * 100),
-      accuracyIncongruent: Math.round(accuracyIncongruent * 100),
-      difference: avgIncongruent - avgCongruent,
+      accuracyCongruent: accuracyPercent(congruent),
+      accuracyIncongruent: accuracyPercent(incongruent),
+      // A block answered wrong throughout has no mean to compare.
+      difference:
+        avgCongruent === null || avgIncongruent === null ? null : avgIncongruent - avgCongruent,
     };
   }, [results]);
 
-  const maxRT = Math.max(stats.avgCongruent, stats.avgIncongruent, 1);
+  const maxRT = Math.max(stats.avgCongruent ?? 0, stats.avgIncongruent ?? 0, 1);
   const differenceLabel =
-    stats.difference === 0
-      ? "与一致条件相同"
-      : `比一致条件${stats.difference > 0 ? "慢" : "快"}了 ${Math.abs(stats.difference)}ms`;
+    stats.difference === null
+      ? null
+      : stats.difference === 0
+        ? "与一致条件相同"
+        : `比一致条件${stats.difference > 0 ? "慢" : "快"}了 ${Math.abs(stats.difference)}ms`;
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={reduce ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: PRODUCT_EASE }}
+      transition={{ duration: reduce ? 0 : 0.5, ease: PRODUCT_EASE }}
       className="flex flex-col gap-6"
     >
       <div className="text-center">
@@ -264,17 +303,17 @@ function ResultsPanel({ results, onRestart }: { results: TrialResult[]; onRestar
               </span>
             </div>
             <p className="text-fg-primary font-mono text-2xl font-bold tabular-nums">
-              {block.rt}
-              <span className="text-fg-muted ml-1 text-xs">ms</span>
+              {block.rt ?? "—"}
+              {block.rt !== null && <span className="text-fg-muted ml-1 text-xs">ms</span>}
             </p>
             <p className="text-fg-muted text-xs">准确率 {block.acc}%</p>
             <div className="bg-bg-elevated mt-2 h-2 w-full overflow-hidden rounded-full">
               <motion.div
                 className="h-full rounded-full"
                 style={{ backgroundColor: block.color }}
-                initial={{ width: 0 }}
-                animate={{ width: `${(block.rt / maxRT) * 100}%` }}
-                transition={{ duration: 0.8, ease: PRODUCT_EASE }}
+                initial={reduce ? false : { width: 0 }}
+                animate={{ width: `${((block.rt ?? 0) / maxRT) * 100}%` }}
+                transition={{ duration: reduce ? 0 : 0.8, ease: PRODUCT_EASE }}
               />
             </div>
           </div>
@@ -283,13 +322,22 @@ function ResultsPanel({ results, onRestart }: { results: TrialResult[]; onRestar
 
       <div className="border-accent-purple/20 bg-accent-purple/5 border p-4 text-center">
         <p className="text-fg-secondary text-sm">
-          不一致条件下反应时间
-          <span className="text-accent-purple font-mono font-semibold">{differenceLabel}</span>
+          {differenceLabel === null ? (
+            "有一轮没有答对的试次，无法比较两种条件的反应时间"
+          ) : (
+            <>
+              不一致条件下反应时间
+              <span className="text-accent-purple font-mono font-semibold">{differenceLabel}</span>
+            </>
+          )}
         </p>
         <p className="text-fg-muted mt-2 text-xs leading-relaxed">
           在典型的 <strong className="text-fg-primary">Stroop 效应</strong>
           中，当文字含义与墨水颜色冲突时，大脑需要额外时间来抑制自动阅读反应。
           前扣带皮层（ACC）和背外侧前额叶皮层（DLPFC）参与了这一冲突解决过程。
+        </p>
+        <p className="text-fg-muted mt-2 text-xs leading-relaxed">
+          反应时间只统计答对的试次。两轮顺序固定（先一致、后不一致），所以这个差值里也混有练习的影响。
         </p>
       </div>
 
@@ -317,7 +365,6 @@ function ResultsPanel({ results, onRestart }: { results: TrialResult[]; onRestar
 }
 
 export default function StroopEffect() {
-  const reduce = useReducedMotion();
   const [phase, setPhase] = useState<Phase>("intro");
   const [results, setResults] = useState<TrialResult[]>([]);
   const [trialIndex, setTrialIndex] = useState(0);
@@ -327,7 +374,11 @@ export default function StroopEffect() {
     correctLabel: string;
   } | null>(null);
 
+  const stageRef = useRef<HTMLDivElement>(null);
+
   const startTest = useCallback(() => {
+    // The start button unmounts; without this the first trial begins with focus on <body>.
+    stageRef.current?.focus({ preventScroll: true });
     setResults([]);
     setTrialIndex(0);
     setPhase("congruent");
@@ -368,13 +419,20 @@ export default function StroopEffect() {
         <h2 className="font-display text-fg-primary mt-1 text-lg font-semibold">Stroop 效应实验</h2>
       </div>
 
-      <div className="border-border-faint bg-bg-panel border p-6 backdrop-blur-md">
+      <div
+        ref={stageRef}
+        tabIndex={-1}
+        role="group"
+        aria-label="Stroop 效应实验"
+        className="border-border-faint bg-bg-panel border p-6 backdrop-blur-md"
+      >
         <AnimatePresence mode="wait">
           {phase === "intro" && <InstructionPanel key="intro" onStart={startTest} />}
           {(phase === "congruent" || phase === "incongruent") && currentTrial && (
             <TrialDisplay
               key={`trial-${phase}-${trialIndex}`}
               trial={currentTrial}
+              stageRef={stageRef}
               onAnswer={handleAnswer}
               trialNum={trialIndex + 1}
               totalTrials={TRIALS_PER_BLOCK}

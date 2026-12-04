@@ -15,7 +15,6 @@ interface BrainRegion {
   path: string;
   labelX: number;
   labelY: number;
-  connections: string[];
 }
 
 const BRAIN_REGIONS: BrainRegion[] = [
@@ -30,7 +29,6 @@ const BRAIN_REGIONS: BrainRegion[] = [
     path: "M 180 120 C 180 90, 220 65, 260 60 C 290 57, 310 62, 320 70 L 320 130 C 318 150, 300 160, 280 160 C 250 160, 220 150, 200 140 C 188 133, 180 128, 180 120 Z",
     labelX: 155,
     labelY: 95,
-    connections: ["amygdala", "anterior-cingulate", "striatum"],
   },
   {
     id: "amygdala",
@@ -43,7 +41,6 @@ const BRAIN_REGIONS: BrainRegion[] = [
     path: "M 265 200 C 260 188, 270 178, 285 178 C 300 178, 310 188, 308 200 C 306 212, 296 220, 282 220 C 268 220, 262 212, 265 200 Z",
     labelX: 225,
     labelY: 210,
-    connections: ["prefrontal", "hippocampus", "insula"],
   },
   {
     id: "hippocampus",
@@ -56,7 +53,6 @@ const BRAIN_REGIONS: BrainRegion[] = [
     path: "M 290 230 C 285 222, 292 214, 305 214 C 318 214, 326 222, 324 232 C 322 242, 314 248, 302 248 C 290 248, 286 240, 290 230 Z",
     labelX: 330,
     labelY: 235,
-    connections: ["amygdala", "prefrontal", "striatum"],
   },
   {
     id: "anterior-cingulate",
@@ -69,7 +65,6 @@ const BRAIN_REGIONS: BrainRegion[] = [
     path: "M 230 130 C 228 118, 238 108, 255 108 C 272 108, 282 118, 280 130 C 278 142, 268 150, 253 150 C 238 150, 230 142, 230 130 Z",
     labelX: 195,
     labelY: 140,
-    connections: ["prefrontal", "insula", "striatum"],
   },
   {
     id: "insula",
@@ -82,7 +77,6 @@ const BRAIN_REGIONS: BrainRegion[] = [
     path: "M 240 165 C 238 155, 246 147, 260 147 C 274 147, 282 155, 280 165 C 278 175, 270 182, 258 182 C 246 182, 240 175, 240 165 Z",
     labelX: 195,
     labelY: 170,
-    connections: ["amygdala", "anterior-cingulate", "temporal"],
   },
   {
     id: "striatum",
@@ -95,7 +89,6 @@ const BRAIN_REGIONS: BrainRegion[] = [
     path: "M 275 175 C 273 167, 280 160, 292 160 C 304 160, 312 167, 310 175 C 308 183, 300 190, 290 190 C 280 190, 275 183, 275 175 Z",
     labelX: 315,
     labelY: 175,
-    connections: ["prefrontal", "hippocampus", "anterior-cingulate"],
   },
   {
     id: "temporal",
@@ -105,17 +98,18 @@ const BRAIN_REGIONS: BrainRegion[] = [
     functions: ["语言理解", "听觉处理"],
     description: `颞叶是大脑的"语言与听觉中心"，包含韦尼克区（Wernicke's area），负责理解语言。颞叶也参与面孔识别、情绪处理和长期记忆的存储。颞叶损伤可能导致失语症或面孔失认症。`,
     relatedConcepts: ["韦尼克区", "面孔识别", "语义记忆", "听觉皮层"],
-    path: "M 310 120 C 308 100, 320 85, 340 80 C 360 77, 375 88, 378 105 C 380 120, 375 140, 365 155 C 355 168, 340 175, 325 175 C 312 175, 310 160, 310 145 Z",
-    labelX: 380,
-    labelY: 110,
-    connections: ["insula", "hippocampus"],
+    path: "M 352 196 C 360 184, 388 182, 398 196 C 406 208, 398 226, 386 236 C 376 246, 362 252, 354 244 C 346 236, 346 208, 352 196 Z",
+    labelX: 428,
+    labelY: 222,
   },
 ];
 
+// The drawn lines and the panel's "连接区域" list both read from this one table.
 const CONNECTION_PAIRS: [string, string][] = [
   ["prefrontal", "amygdala"],
   ["prefrontal", "anterior-cingulate"],
   ["prefrontal", "striatum"],
+  ["prefrontal", "hippocampus"],
   ["amygdala", "hippocampus"],
   ["amygdala", "insula"],
   ["anterior-cingulate", "insula"],
@@ -124,6 +118,10 @@ const CONNECTION_PAIRS: [string, string][] = [
   ["insula", "temporal"],
   ["hippocampus", "temporal"],
 ];
+
+function getConnectedRegionIds(id: string): string[] {
+  return CONNECTION_PAIRS.flatMap(([a, b]) => (a === id ? [b] : b === id ? [a] : []));
+}
 
 function getRegionCenter(region: BrainRegion): { cx: number; cy: number } {
   const nums = region.path.match(/\d+\.?\d*/g)?.map(Number) ?? [];
@@ -147,9 +145,11 @@ function getRegionCenter(region: BrainRegion): { cx: number; cy: number } {
 function ConnectionLines({
   activeId,
   hoveredId,
+  reduce,
 }: {
   activeId: string | null;
   hoveredId: string | null;
+  reduce: boolean;
 }) {
   const regionMap = useMemo(() => new Map(BRAIN_REGIONS.map((r) => [r.id, r])), []);
 
@@ -162,11 +162,9 @@ function ConnectionLines({
 
         const a = getRegionCenter(from);
         const b = getRegionCenter(to);
-        const isHighlighted =
-          activeId === fromId || activeId === toId || hoveredId === fromId || hoveredId === toId;
-        const isActiveConnection =
-          (activeId === fromId && to.connections.includes(toId)) ||
-          (activeId === toId && from.connections.includes(fromId));
+        const isHighlighted = hoveredId === fromId || hoveredId === toId;
+        const activeColor = activeId === fromId ? from.color : activeId === toId ? to.color : null;
+        const isActiveConnection = activeColor !== null;
 
         return (
           <line
@@ -177,7 +175,7 @@ function ConnectionLines({
             y2={b.cy}
             stroke={
               isActiveConnection
-                ? from.color
+                ? activeColor
                 : isHighlighted
                   ? "color-mix(in srgb, var(--color-accent-purple) 45%, transparent)"
                   : "color-mix(in srgb, var(--color-accent-purple) 16%, transparent)"
@@ -185,8 +183,8 @@ function ConnectionLines({
             strokeWidth={isActiveConnection ? 2.5 : isHighlighted ? 1.5 : 0.8}
             strokeDasharray={isActiveConnection ? "none" : "4 4"}
             style={{
-              transition: "all 0.3s ease",
-              filter: isActiveConnection ? `drop-shadow(0 0 4px ${from.color}40)` : "none",
+              transition: reduce ? "none" : "all 0.3s ease",
+              filter: isActiveConnection ? `drop-shadow(0 0 4px ${activeColor}40)` : "none",
             }}
           />
         );
@@ -246,7 +244,9 @@ function BrainRegionPath({
           onClick();
         }
       }}
-      style={{ cursor: "pointer", outline: "none" }}
+      // WebKit paints no outline on SVG groups, so the region's own stroke carries the focus ring.
+      className="outline-none [&:focus-visible>path]:[stroke:var(--color-fg-primary)] [&:focus-visible>path]:[stroke-width:3] [&:focus-visible>path]:[stroke-opacity:1]"
+      style={{ cursor: "pointer" }}
     >
       <motion.path
         d={region.path}
@@ -357,7 +357,7 @@ function DetailPanel({ region, reduce }: { region: BrainRegion | null; reduce: b
                   连接区域
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
-                  {region.connections.map((connId) => {
+                  {getConnectedRegionIds(region.id).map((connId) => {
                     const conn = BRAIN_REGIONS.find((r) => r.id === connId);
                     if (!conn) return null;
                     return (
@@ -430,7 +430,7 @@ export default function BrainRegions() {
 
       <div className="border-border-faint bg-bg-near relative overflow-hidden border">
         <svg
-          viewBox="120 40 340 240"
+          viewBox="120 40 340 256"
           className="h-auto w-full"
           role="img"
           aria-label="人类大脑侧面示意图，显示7个关键脑区"
@@ -492,7 +492,7 @@ export default function BrainRegions() {
             strokeDasharray="4 4"
           />
 
-          <ConnectionLines activeId={activeId} hoveredId={hoveredId} />
+          <ConnectionLines activeId={activeId} hoveredId={hoveredId} reduce={!!reduce} />
 
           {BRAIN_REGIONS.map((region) => (
             <BrainRegionPath
@@ -509,14 +509,14 @@ export default function BrainRegions() {
 
           <text
             x={295}
-            y={285}
+            y={287}
             fill="var(--color-fg-muted)"
             fontSize={8}
             fontFamily="var(--font-mono)"
             textAnchor="middle"
             letterSpacing="0.15em"
           >
-            SAGITTAL VIEW · 矢状面
+            SCHEMATIC · 示意图，非解剖比例
           </text>
         </svg>
 

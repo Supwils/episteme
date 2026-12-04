@@ -240,7 +240,7 @@ export default function DecisionMatrix() {
     return {
       consistent: sameType,
       message: sameType
-        ? "你的选择在两种框架下保持一致——这在实际研究中只有少数人能做到。"
+        ? "你的选择在两种框架下保持一致——原研究中每人只看到一种表述，两组人的多数选择恰好相反。"
         : "你的选择因框架不同而改变——这正是框架效应的核心发现。",
     };
   }, [gainChoice, lossChoice, bothFramesAnswered]);

@@ -3,7 +3,7 @@
 // generated SCHOLARLY_SUMMARIES projection; the modal lazy-loads full lectures
 // per batch (see components/history/scholarly-modal.js).
 import { ERAS } from '@/content/human-history/data/eras.js';
-import { formatYear } from '@/content/human-history/data/presentation.js';
+import { formatYear } from '../lib/format-year';
 import { getHistoryEventSummary } from '../lib/history-catalog';
 import { SCHOLARLY_SUMMARIES } from '../lib/scholarly-data';
 import { el, clearApp, animateOnScroll, prefersReducedMotion } from '../lib/dom.js';

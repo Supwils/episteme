@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect, useRef, useMemo } from "react";
+import { useState, useCallback, useEffect, useId, useRef, useMemo } from "react";
 import { useDiagramPan } from "@/components/interaction/useDiagramPan";
 import { TouchPanButton } from "@/components/interaction/TouchPanButton";
 import {
@@ -12,6 +12,9 @@ import {
   niceStep,
   buildPath,
   buildIntegralPath,
+  stepTrace,
+  traceDigits,
+  describeTrace,
 } from "./plotter-utils";
 import { PlotterToolbar } from "./PlotterToolbar";
 import { PlotterStatusBar } from "./PlotterStatusBar";
@@ -24,7 +27,10 @@ export default function FunctionPlotter() {
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [traceX, setTraceX] = useState<number | null>(null);
+  // Only keyboard moves are announced; a live region that followed the pointer would never stop talking.
+  const [traceByKeyboard, setTraceByKeyboard] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
+  const hintId = useId();
 
   const preset = PRESETS[presetIndex]!;
   const viewWidth = (preset.domain[1] - preset.domain[0]) / zoom;
@@ -126,8 +132,20 @@ export default function FunctionPlotter() {
       if (!svgRef.current) return;
       const rect = svgRef.current.getBoundingClientRect();
       setTraceX(unmapX(((clientX - rect.left) / rect.width) * SVG_WIDTH));
+      setTraceByKeyboard(false);
     },
     [unmapX]
+  );
+  const handleKeyDown = useCallback(
+    (event: React.KeyboardEvent<SVGSVGElement>) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      const direction = event.key === "ArrowLeft" ? -1 : 1;
+      setTraceX(stepTrace(traceX ?? centerX, direction, step, viewXMin, viewXMax));
+      setTraceByKeyboard(true);
+    },
+    [traceX, centerX, step, viewXMin, viewXMax]
   );
   const handleSvgPointerMove = useCallback(
     (event: React.PointerEvent<SVGSVGElement>) => {
@@ -152,11 +170,13 @@ export default function FunctionPlotter() {
     setPan({ x: 0, y: 0 });
     setTraceX(null);
   }, [cancelPan]);
-  // React attaches wheel listeners as passive, so preventDefault there cannot stop the page scrolling.
+  // React attaches wheel listeners as passive, so preventDefault there cannot stop the browser's own zoom.
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg) return;
     const handleWheel = (e: WheelEvent) => {
+      // A plain wheel belongs to the page so readers can scroll past the plot; pinches arrive as ctrl+wheel.
+      if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       cancelPan();
       setZoom((z) => (e.deltaY < 0 ? Math.min(z * 1.1, 20) : Math.max(z / 1.1, 0.2)));
@@ -222,10 +242,14 @@ export default function FunctionPlotter() {
       <svg
         ref={svgRef}
         viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
-        className="w-full cursor-crosshair"
+        className="w-full cursor-crosshair focus-visible:-outline-offset-2"
         id={diagram.surfaceId}
-        role="img"
+        // Screen readers pass arrow keys through to an application, not to an image.
+        role="application"
+        tabIndex={0}
         aria-label={`函数图像：${preset.label}`}
+        aria-describedby={hintId}
+        onKeyDown={handleKeyDown}
         style={{ background: COLORS.bg, touchAction: diagram.touchAction }}
         {...diagram.handlers}
         onPointerMove={handleSvgPointerMove}
@@ -363,6 +387,15 @@ export default function FunctionPlotter() {
           strokeWidth={1}
         />
       </svg>
+
+      <p id={hintId} className="text-fg-muted px-4 py-2 text-[11px] leading-relaxed">
+        按住 Ctrl 或 ⌘ 滚动滚轮可缩放图像；聚焦图像后按 ← → 沿曲线读取函数值。
+      </p>
+      <p role="status" className="sr-only">
+        {traceByKeyboard && traceX !== null
+          ? describeTrace(preset, traceX, traceDigits(step), showDerivative)
+          : ""}
+      </p>
 
       <PlotterStatusBar
         presetLabel={preset.label}

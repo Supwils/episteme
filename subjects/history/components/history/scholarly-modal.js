@@ -11,13 +11,38 @@ export function hasScholarlyDetail(title) {
   return SCHOLARLY_TITLES.has(title);
 }
 
+// The lecture rules and the theme variables are scoped to .human-history-root, so an
+// overlay parked on <body> renders as a transparent card that cannot scroll. It
+// goes directly under the root because the page-transition wrapper further down
+// carries a transform while entering, which would capture a fixed overlay.
+function overlayHost() {
+  return document.querySelector('.human-history-root') ?? document.body;
+}
+
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+// The dialog is aria-modal, so Tab must not walk out to the page behind it.
+function keepTabInside(e, overlay) {
+  const items = [...overlay.querySelectorAll(FOCUSABLE)].filter((node) => !node.closest('[hidden]'));
+  if (items.length === 0) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  const active = document.activeElement;
+  const leaving = !overlay.contains(active) || active === (e.shiftKey ? first : last);
+  if (!leaving) return;
+  e.preventDefault();
+  (e.shiftKey ? last : first).focus();
+}
+
 function attachOverlay(overlay, onClose) {
   overlay.addEventListener('click', (e) => { if (e.target === overlay) onClose(); });
   const onKey = (e) => {
-    if (e.key === 'Escape' && !e.defaultPrevented && !isInOpenDialog(e.target)) onClose();
+    if (e.defaultPrevented || isInOpenDialog(e.target)) return;
+    if (e.key === 'Escape') onClose();
+    else if (e.key === 'Tab') keepTabInside(e, overlay);
   };
   document.addEventListener('keydown', onKey);
-  document.body.appendChild(overlay);
+  overlayHost().appendChild(overlay);
   activeCleanup = () => {
     document.removeEventListener('keydown', onKey);
     overlay.remove();
@@ -72,6 +97,60 @@ function showScholarlyLoadError(overlay, retry) {
   body.querySelector('.sch-load-retry').addEventListener('click', retry);
 }
 
+function pageUnderHead(head, pages) {
+  const headBottom = head.getBoundingClientRect().bottom;
+  const index = pages.findIndex((page) => page.getBoundingClientRect().bottom >= headBottom);
+  return index === -1 ? pages.length - 1 : index;
+}
+
+// Switches in place so the reader keeps their page and focus stays on the toggle.
+function attachReadingMode(overlay) {
+  const card = overlay.querySelector('.scholarly-modal');
+  const head = overlay.querySelector('.sch-head');
+  const toggle = overlay.querySelector('.sch-mode-toggle');
+  const pager = overlay.querySelector('.sch-pager');
+  const prev = pager.querySelector('.sch-pager-prev');
+  const next = pager.querySelector('.sch-pager-next');
+  const status = pager.querySelector('.sch-pager-status');
+  const pages = [...overlay.querySelectorAll('.sch-page')];
+  if (pages.length < 2) {
+    toggle.remove();
+    return;
+  }
+  let paged = false;
+  let current = 0;
+
+  const render = () => {
+    toggle.textContent = paged ? '连续阅读' : '分页阅读';
+    pager.hidden = !paged;
+    pages.forEach((page, i) => { page.hidden = paged && i !== current; });
+    status.textContent = `第 ${current + 1} / ${pages.length} 页`;
+    // aria-disabled, not disabled: a focused button that becomes disabled stops
+    // receiving key events in some browsers, which would swallow Escape.
+    prev.setAttribute('aria-disabled', String(current === 0));
+    next.setAttribute('aria-disabled', String(current === pages.length - 1));
+  };
+
+  const turnTo = (index) => {
+    if (index < 0 || index >= pages.length) return;
+    current = index;
+    render();
+    card.scrollTop = 0;
+  };
+
+  toggle.addEventListener('click', () => {
+    if (!paged) current = pageUnderHead(head, pages);
+    paged = !paged;
+    render();
+    card.scrollTop = paged || current === 0
+      ? 0
+      : card.scrollTop + pages[current].getBoundingClientRect().top - head.getBoundingClientRect().bottom;
+  });
+  prev.addEventListener('click', () => turnTo(current - 1));
+  next.addEventListener('click', () => turnTo(current + 1));
+  render();
+}
+
 export async function openScholarlyModal(eventTitle, options = {}) {
   const returnFocus = options.returnFocus ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
   cleanupScholarlyModal();
@@ -94,8 +173,6 @@ export async function openScholarlyModal(eventTitle, options = {}) {
   }
   cleanupScholarlyModal();
 
-  const scrollMode = options.scrollMode ?? false;
-
   const overlay = el('div', { class: 'modal-overlay scholarly-overlay' });
   const pagesHtml = data.pages.map((page, i) => `
     <div class="sch-page" id="sch-page-${i}">
@@ -109,16 +186,21 @@ export async function openScholarlyModal(eventTitle, options = {}) {
   const refsHtml = renderReferences(data.references);
 
   overlay.innerHTML = `
-    <div class="modal-card scholarly-modal${scrollMode ? ' scholarly-modal--scroll' : ''}" role="dialog" aria-modal="true" aria-label="深度阅读：${eventTitle}">
+    <div class="modal-card scholarly-modal" role="dialog" aria-modal="true" aria-label="深度阅读：${eventTitle}">
       <div class="sch-head">
         <div class="sch-head-label">深度阅读 · 课堂讲稿</div>
         <h2 class="sch-head-title">${eventTitle}</h2>
         <div class="sch-head-actions">
-          <button class="sch-mode-toggle" type="button" aria-label="切换阅读模式">${scrollMode ? '分页阅读' : '连续阅读'}</button>
+          <button class="sch-mode-toggle" type="button"></button>
           <button class="modal-close" aria-label="关闭">✕</button>
         </div>
       </div>
       <div class="sch-pages">${pagesHtml}</div>
+      <div class="sch-pager" role="group" aria-label="讲稿分页" hidden>
+        <button class="sch-pager-btn sch-pager-prev" type="button">上一页</button>
+        <span class="sch-pager-status" role="status"></span>
+        <button class="sch-pager-btn sch-pager-next" type="button">下一页</button>
+      </div>
       <div class="sch-facts-section">
         <h3 class="sch-section-title">事实卡</h3>
         <ul class="sch-facts-list">${factsHtml}</ul>
@@ -134,9 +216,7 @@ export async function openScholarlyModal(eventTitle, options = {}) {
   };
 
   overlay.querySelector('.modal-close').addEventListener('click', close);
-  overlay.querySelector('.sch-mode-toggle').addEventListener('click', () => {
-    openScholarlyModal(eventTitle, { scrollMode: !scrollMode, returnFocus });
-  });
+  attachReadingMode(overlay);
   attachOverlay(overlay, close);
 }
 

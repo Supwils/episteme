@@ -1,5 +1,27 @@
 import type { SummitPanelLink, SummitPanelNode } from "@/lib/summit-cards";
 import type { KnowledgeLevel } from "@/lib/knowledge-levels";
+import { summitAnchor } from "@/lib/summit-anchor";
+
+/**
+ * Relation targets that are not in this page's directory, keyed by scene index:
+ * [node id, route domain, label, article href]. Targets on the page are read
+ * from their own element, so each name and path is sent once per page.
+ */
+export type SummitOffPageLinks = Readonly<
+  Record<string, readonly [id: string, domain: string, label: string, href: string | null]>
+>;
+
+const ANCHOR_PREFIX = summitAnchor("");
+const DOMAIN_PREFIX = "summit-domain-";
+
+/** `data-links` on a directory entry: prerequisite indexes, a bar, neighbour indexes. */
+export function packSummitRelations(
+  prereq: readonly number[],
+  neighbors: readonly number[]
+): string | undefined {
+  if (prereq.length === 0 && neighbors.length === 0) return undefined;
+  return `${prereq.join(" ")}|${neighbors.join(" ")}`;
+}
 
 export function summitNodeElement(index: number): HTMLElement | null {
   if (!Number.isInteger(index) || index < 0) return null;
@@ -36,48 +58,64 @@ export function revealSummitNode(index: number) {
   }
 }
 
-/** 学科页上的节点。关系写在 data-links 里，邻域条目不在本页时也能标出名字。 */
-export function panelNodeFromElement(index: number): SummitPanelNode | null {
+/** 学科页上的节点。data-links 只写序号；不在本页的邻域条目从 offPage 里取名字和链接。 */
+export function panelNodeFromElement(
+  index: number,
+  offPage: SummitOffPageLinks = {}
+): SummitPanelNode | null {
   const node = summitNodeElement(index);
   if (!node) return null;
   const levelValue = Number(node.dataset.level);
-  const domainId = node.closest("[id^='summit-domain-']")?.id.replace("summit-domain-", "") ?? "";
-  const links = parseDataLinks(node.dataset.links);
+  const [prereq = "", neighbors = ""] = (node.dataset.links ?? "").split("|");
   return {
     index,
     label: node.textContent?.trim() || "未命名",
     level: asLevel(levelValue),
-    domainId,
+    domainId: domainOf(node),
     dek: node.dataset.dek || null,
     href: node.getAttribute("href"),
-    prereq: links.p,
-    neighbors: links.n,
+    prereq: relationLinks(prereq, offPage),
+    neighbors: relationLinks(neighbors, offPage),
   };
 }
 
-function parseDataLinks(value: string | undefined): { p: SummitPanelLink[]; n: SummitPanelLink[] } {
-  if (!value) return { p: [], n: [] };
-  try {
-    const parsed: unknown = JSON.parse(value);
-    if (!parsed || typeof parsed !== "object") return { p: [], n: [] };
-    const record = parsed as { p?: unknown; n?: unknown };
-    return { p: linkList(record.p), n: linkList(record.n) };
-  } catch {
-    return { p: [], n: [] };
-  }
+function relationLinks(indexes: string, offPage: SummitOffPageLinks): SummitPanelLink[] {
+  return indexes.split(" ").flatMap((part) => {
+    if (!/^\d+$/.test(part)) return [];
+    const index = Number(part);
+    const onPage = summitNodeElement(index);
+    if (onPage) return onPageLink(index, onPage);
+    return offPageLink(index, offPage[part]);
+  });
 }
 
-function linkList(value: unknown): SummitPanelLink[] {
-  if (!Array.isArray(value)) return [];
-  return value.flatMap((item) => {
-    if (!item || typeof item !== "object") return [];
-    const link = item as { i?: unknown; k?: unknown; d?: unknown; l?: unknown; h?: unknown };
-    if (typeof link.i !== "number" || !Number.isInteger(link.i) || link.i < 0) return [];
-    if (typeof link.k !== "string" || typeof link.d !== "string" || typeof link.l !== "string")
-      return [];
-    const href = typeof link.h === "string" && link.h.startsWith("/") ? link.h : null;
-    return [{ index: link.i, nodeId: link.k, domain: link.d, label: link.l, href }];
-  });
+function onPageLink(index: number, element: HTMLElement): SummitPanelLink[] {
+  if (!element.id.startsWith(ANCHOR_PREFIX)) return [];
+  return [
+    {
+      index,
+      nodeId: element.id.slice(ANCHOR_PREFIX.length),
+      domain: domainOf(element),
+      label: element.textContent?.trim() || "",
+      href: internalHref(element.getAttribute("href")),
+    },
+  ];
+}
+
+function offPageLink(index: number, entry: unknown): SummitPanelLink[] {
+  if (!Array.isArray(entry)) return [];
+  const [nodeId, domain, label, href] = entry as unknown[];
+  if (typeof nodeId !== "string" || typeof domain !== "string" || typeof label !== "string")
+    return [];
+  return [{ index, nodeId, domain, label, href: internalHref(href) }];
+}
+
+function domainOf(element: HTMLElement): string {
+  return element.closest(`[id^='${DOMAIN_PREFIX}']`)?.id.slice(DOMAIN_PREFIX.length) ?? "";
+}
+
+function internalHref(value: unknown): string | null {
+  return typeof value === "string" && value.startsWith("/") ? value : null;
 }
 
 function asLevel(value: number): KnowledgeLevel {

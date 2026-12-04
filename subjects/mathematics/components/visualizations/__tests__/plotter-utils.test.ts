@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { buildIntegralPath, buildPath, PRESETS } from "../plotter-utils";
+import {
+  buildIntegralPath,
+  buildPath,
+  describeTrace,
+  PRESETS,
+  stepTrace,
+  traceDigits,
+} from "../plotter-utils";
 
 describe("function plotter derivatives", () => {
   it.each([-6, -5.99])(
@@ -51,5 +58,29 @@ describe("function plotter derivatives", () => {
       absolute.derivativeBreak
     );
     expect(path.match(/M/g)).toHaveLength(2);
+  });
+});
+
+describe("keyboard trace readout", () => {
+  const sine = PRESETS.find((preset) => preset.id === "sin")!;
+  const absolute = PRESETS.find((preset) => preset.id === "abs")!;
+
+  it("snaps to tenths of the grid step and stays inside the view", () => {
+    expect(stepTrace(0.37, 1, 2, -6, 6)).toBeCloseTo(0.6);
+    expect(stepTrace(0.37, -1, 2, -6, 6)).toBeCloseTo(0.2);
+    expect(stepTrace(5.9, 1, 2, -6, 6)).toBe(6);
+    expect(stepTrace(-9, -1, 2, -6, 6)).toBe(-6);
+  });
+
+  it("keeps enough decimals to tell neighbouring steps apart when zoomed in", () => {
+    expect(traceDigits(2)).toBe(2);
+    expect(traceDigits(0.05)).toBe(3);
+  });
+
+  it("does not print a negative zero or a derivative that does not exist", () => {
+    expect(describeTrace(sine, -0.001, 2, false)).toBe("x = 0.00，f(x) = 0.00");
+    expect(describeTrace(absolute, 0, 2, true)).toBe(
+      "x = 0.00，f(x) = 0.00，f′(x) 在这一点没有定义"
+    );
   });
 });

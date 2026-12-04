@@ -66,7 +66,9 @@ export const SPACING_STUDY: Readonly<Record<RetentionDelay, RetentionStudy>> = {
 export const SPACING_STUDY_URL = "https://doi.org/10.1111/j.1467-9280.2008.02209.x";
 export const MAX_STUDY_GAP = 105;
 
-/** The authors’ Figure 4 fitted recall surface, using the printed rounded parameters. */
+/** The authors’ Figure 4 fitted recall surface, using the printed rounded parameters:
+ *  recall = A(bt + 1)^-R, A = p + (1 - p)e^(-ag), R = 1 + c[ln(g + 1) - d]^2. It is their
+ *  approximation of all conditions, so its peaks differ from the measured best groups above. */
 export function fittedRecall(gapDays: number, delayDays: RetentionDelay): number {
   const immediate = 0.76 + 0.24 * Math.exp(-0.017 * gapDays);
   const forgetting = 1 + 0.092 * (Math.log1p(gapDays) - 3.453) ** 2;

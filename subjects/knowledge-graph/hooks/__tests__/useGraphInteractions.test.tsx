@@ -26,7 +26,6 @@ function setup(zoom: number, offsetX: number, offsetY: number) {
       setZoom,
       setOffsetX,
       setOffsetY,
-      setCursorPos: vi.fn(),
       setShowMinimap: vi.fn(),
       nodeDomainMap: new Map(),
       filteredNodes: [],

@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
-type ScaleObject = {
+type ScaleObjectSpec = {
   id: string;
-  exponent: number;
+  /** The length quoted in `size` and `description`, in metres. */
+  meters: number;
   nameCn: string;
   nameEn: string;
   size: string;
@@ -15,10 +16,12 @@ type ScaleObject = {
   color: string;
 };
 
-const SCALE_OBJECTS: ScaleObject[] = [
+type ScaleObject = ScaleObjectSpec & { exponent: number };
+
+const SCALE_OBJECT_SPECS: ScaleObjectSpec[] = [
   {
     id: "planck",
-    exponent: -35,
+    meters: 1.616e-35,
     nameCn: "普朗克长度",
     nameEn: "Planck Length",
     size: "1.6 × 10⁻³⁵ m",
@@ -29,7 +32,7 @@ const SCALE_OBJECTS: ScaleObject[] = [
   },
   {
     id: "proton",
-    exponent: -15,
+    meters: 1.7e-15,
     nameCn: "质子",
     nameEn: "Proton",
     size: "1.7 × 10⁻¹⁵ m",
@@ -40,7 +43,7 @@ const SCALE_OBJECTS: ScaleObject[] = [
   },
   {
     id: "atom",
-    exponent: -10,
+    meters: 1e-10,
     nameCn: "原子",
     nameEn: "Atom",
     size: "1 × 10⁻¹⁰ m",
@@ -50,7 +53,7 @@ const SCALE_OBJECTS: ScaleObject[] = [
   },
   {
     id: "dna",
-    exponent: -9,
+    meters: 2e-9,
     nameCn: "DNA 分子",
     nameEn: "DNA Molecule",
     size: "2 × 10⁻⁹ m",
@@ -61,7 +64,7 @@ const SCALE_OBJECTS: ScaleObject[] = [
   },
   {
     id: "cell",
-    exponent: -5,
+    meters: 1e-5,
     nameCn: "细胞",
     nameEn: "Cell",
     size: "1 × 10⁻⁵ m",
@@ -71,7 +74,7 @@ const SCALE_OBJECTS: ScaleObject[] = [
   },
   {
     id: "sand",
-    exponent: -3,
+    meters: 1e-3,
     nameCn: "沙粒",
     nameEn: "Grain of Sand",
     size: "1 × 10⁻³ m",
@@ -81,7 +84,7 @@ const SCALE_OBJECTS: ScaleObject[] = [
   },
   {
     id: "human",
-    exponent: 0,
+    meters: 1.7,
     nameCn: "人体",
     nameEn: "Human",
     size: "1.7 m",
@@ -91,7 +94,7 @@ const SCALE_OBJECTS: ScaleObject[] = [
   },
   {
     id: "mountain",
-    exponent: 4,
+    meters: 1e4,
     nameCn: "山脉",
     nameEn: "Mountain",
     size: "1 × 10⁴ m",
@@ -101,7 +104,7 @@ const SCALE_OBJECTS: ScaleObject[] = [
   },
   {
     id: "earth",
-    exponent: 7,
+    meters: 1.2742e7,
     nameCn: "地球",
     nameEn: "Earth",
     size: "1.3 × 10⁷ m",
@@ -111,7 +114,7 @@ const SCALE_OBJECTS: ScaleObject[] = [
   },
   {
     id: "solar-system",
-    exponent: 13,
+    meters: 8.98e12,
     nameCn: "太阳系",
     nameEn: "Solar System",
     size: "9 × 10¹² m",
@@ -122,7 +125,7 @@ const SCALE_OBJECTS: ScaleObject[] = [
   },
   {
     id: "milky-way",
-    exponent: 21,
+    meters: 9.46e20,
     nameCn: "银河系",
     nameEn: "Milky Way",
     size: "1 × 10²¹ m",
@@ -133,7 +136,7 @@ const SCALE_OBJECTS: ScaleObject[] = [
   },
   {
     id: "observable-universe",
-    exponent: 26,
+    meters: 8.8e26,
     nameCn: "可观测宇宙",
     nameEn: "Observable Universe",
     size: "8.8 × 10²⁶ m",
@@ -144,8 +147,16 @@ const SCALE_OBJECTS: ScaleObject[] = [
   },
 ];
 
-const MIN_EXPONENT = -35;
-const MAX_EXPONENT = 26;
+// Exponents come from the quoted lengths: whole-number exponents put the observable
+// universe a full order of magnitude short, so its ratio to the Milky Way read
+// 10^5 while the two descriptions (93 billion against 100,000 light-years) give 10^6.
+const SCALE_OBJECTS: ScaleObject[] = SCALE_OBJECT_SPECS.map((spec) => ({
+  ...spec,
+  exponent: Math.log10(spec.meters),
+}));
+
+const MIN_EXPONENT = Math.floor(Math.min(...SCALE_OBJECTS.map((obj) => obj.exponent)));
+const MAX_EXPONENT = Math.ceil(Math.max(...SCALE_OBJECTS.map((obj) => obj.exponent)));
 const EXPONENT_RANGE = MAX_EXPONENT - MIN_EXPONENT;
 
 function formatExponent(exp: number): string {

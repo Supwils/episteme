@@ -78,7 +78,7 @@ export const TYPE_LABELS: Record<string, string> = {
   article: "知识库",
   cosmos: "宇宙层级",
   physics: "物理分支",
-  era: "地质时代",
+  era: "时代",
   timeline: "生命历程",
   page: "页面",
   economist: "经济学家",

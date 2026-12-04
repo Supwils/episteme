@@ -16,7 +16,7 @@ import {
   LABEL_FONT,
   LABEL_COLOR,
   HIGHLIGHT_COLOR,
-  NODE_TYPE_LABELS,
+  nodeTypeLabel,
   ALL_DOMAINS,
   computeNodeCounts,
   computeEdgeCounts,
@@ -78,7 +78,6 @@ export function useGraphState(
   const [offsetY, setOffsetY] = useState(0);
   const [clusterMode, setClusterMode] = useState(false);
   const [announcerProps, setAnnouncerProps] = useState<Partial<GraphA11yAnnouncerProps>>({});
-  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [showMinimap, setShowMinimap] = useState(!isMobile);
   const [tooltipNode, setTooltipNode] = useState<GraphNode | null>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
@@ -388,7 +387,7 @@ export function useGraphState(
       setAnnouncerProps((prev) => ({
         ...prev,
         selectedLabel: selectedNode.label,
-        selectedType: NODE_TYPE_LABELS[selectedNode.type],
+        selectedType: nodeTypeLabel(selectedNode),
         selectedDomain: selectedNode.domain,
       }));
     }
@@ -434,8 +433,6 @@ export function useGraphState(
     clusterMode,
     setClusterMode,
     announcerProps,
-    cursorPos,
-    setCursorPos,
     showMinimap,
     setShowMinimap,
     tooltipNode,

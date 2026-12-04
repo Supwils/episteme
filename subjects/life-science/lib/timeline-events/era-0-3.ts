@@ -375,7 +375,7 @@ export const ERA_0_3_EVENTS: TimelineEvent[] = [
           year: 1967,
           title: "On the origin of mitosing cells",
           journal: "Journal of Theoretical Biology",
-          doi: "10.1016/0022-5193(67)90072-9",
+          doi: "10.1016/0022-5193(67)90079-3",
         },
         {
           id: "spang-2015",

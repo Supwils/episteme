@@ -4,11 +4,12 @@ import { LESSONS } from '@/content/human-history/data/lessons.js';
 // generated projection without longDesc/keyEvents/controversies/references.
 import { ERAS } from '@/content/human-history/data/eras.js';
 import { EVENTS } from '@/content/human-history/data/events.js';
-import { formatYear } from '@/content/human-history/data/presentation.js';
+import { formatYear } from '../lib/format-year';
 import { FIGURE_CATALOG } from '@/content/human-history/data/generated/figure-catalog.js';
 import { el, clearApp, animateIn, animateOnScroll, prefersReducedMotion } from '../lib/dom.js';
 import { hasScholarlyDetail, openScholarlyModal, cleanupScholarlyModal } from '../components/history/scholarly-modal.js';
 import { escapeHtml } from '../lib/escape-html';
+import { icon } from '../lib/icons.js';
 
 let expandedLesson = null;
 let expandedCase = null;
@@ -154,26 +155,36 @@ function createLessonCard(lesson) {
   const card = el('div', { class: 'ls-lesson-card', 'data-lesson': lesson.id });
   card.style.setProperty('--ls-color', lesson.color);
 
-  const head = el('div', { class: 'ls-lesson-head' });
+  const bodyId = `ls-lesson-body-${lesson.id}`;
+  // A button can hold only phrasing content, so the title stays a heading by
+  // wrapping the button rather than sitting inside it.
+  const heading = el('h2', { class: 'ls-lesson-heading' });
+  const head = el('button', {
+    type: 'button',
+    class: 'ls-lesson-head',
+    'aria-expanded': 'false',
+    'aria-controls': bodyId,
+  });
   head.innerHTML = `
-    <div class="ls-lesson-icon" style="color:${lesson.color}"><iconify-icon icon="${lesson.icon}"></iconify-icon></div>
-    <div class="ls-lesson-info">
-      <h2 class="ls-lesson-title">${escapeHtml(lesson.title)}</h2>
-      <p class="ls-lesson-subtitle">${escapeHtml(lesson.subtitle)}</p>
-    </div>
+    <span class="ls-lesson-icon" style="color:${lesson.color}">${icon(lesson.icon, '1em', 'baseline')}</span>
+    <span class="ls-lesson-info">
+      <span class="ls-lesson-title">${escapeHtml(lesson.title)}</span>
+      <span class="ls-lesson-subtitle">${escapeHtml(lesson.subtitle)}</span>
+    </span>
     <span class="ls-lesson-count">${lesson.cases.length}个案例</span>
-    <span class="ls-lesson-toggle">▸</span>
+    <span class="ls-lesson-toggle" aria-hidden="true">▸</span>
   `;
-  head.addEventListener('click', () => toggleLesson(lesson.id));
-  card.appendChild(head);
+  head.addEventListener('click', () => toggleLesson(card, head));
+  heading.appendChild(head);
+  card.appendChild(heading);
 
-  const body = el('div', { class: 'ls-lesson-body' });
+  const body = el('div', { class: 'ls-lesson-body', id: bodyId });
   body.innerHTML = `<p class="ls-lesson-intro">${escapeHtml(lesson.intro)}</p>`;
 
   const casesList = el('div', { class: 'ls-cases-list' });
-  for (const c of lesson.cases) {
-    casesList.appendChild(createCaseCard(c, lesson.color));
-  }
+  lesson.cases.forEach((c, index) => {
+    casesList.appendChild(createCaseCard(c, `ls-case-body-${lesson.id}-${index}`));
+  });
   body.appendChild(casesList);
 
   const lessonBlock = el('div', { class: 'ls-lesson-conclusion' });
@@ -193,21 +204,28 @@ function createLessonCard(lesson) {
   return card;
 }
 
-function createCaseCard(caseData, color) {
+function createCaseCard(caseData, bodyId) {
   const card = el('div', { class: 'ls-case-card' });
 
-  const head = el('div', { class: 'ls-case-head' });
+  const heading = el('h3', { class: 'ls-case-heading' });
+  const head = el('button', {
+    type: 'button',
+    class: 'ls-case-head',
+    'aria-expanded': 'false',
+    'aria-controls': bodyId,
+  });
   head.innerHTML = `
-    <div class="ls-case-header-row">
-      <h3 class="ls-case-title">${escapeHtml(caseData.title)}</h3>
+    <span class="ls-case-header-row">
+      <span class="ls-case-title">${escapeHtml(caseData.title)}</span>
       <span class="ls-case-period">${escapeHtml(caseData.period)}</span>
-    </div>
-    <p class="ls-case-summary">${escapeHtml(caseData.summary)}</p>
+    </span>
+    <span class="ls-case-summary">${escapeHtml(caseData.summary)}</span>
   `;
-  head.addEventListener('click', () => toggleCase(caseData.title));
-  card.appendChild(head);
+  head.addEventListener('click', () => setExpanded(card, head, !card.classList.contains('expanded')));
+  heading.appendChild(head);
+  card.appendChild(heading);
 
-  const body = el('div', { class: 'ls-case-body' });
+  const body = el('div', { class: 'ls-case-body', id: bodyId });
 
   const detailParts = (caseData.detail || '').split('\n\n');
   let detailHtml = '';
@@ -229,20 +247,24 @@ function createCaseCard(caseData, color) {
     for (const figName of relatedFigures) {
       const fig = FIGURE_CATALOG.find(f => f.name === figName);
       if (fig) {
-        const chip = el('span', { class: 'ls-ref-chip ls-ref-figure' });
-        chip.innerHTML = `<iconify-icon icon="mdi:account"></iconify-icon>${escapeHtml(figName)}`;
-        chip.addEventListener('click', (e) => {
-          e.stopPropagation();
-          navigateToFigure(figName);
+        const chip = el('a', {
+          class: 'ls-ref-chip ls-ref-figure',
+          href: `/human-history/figures/${encodeURIComponent(figName)}`,
         });
+        chip.innerHTML = `${icon('mdi:account', '1em', 'baseline')}${escapeHtml(figName)}`;
+        chip.addEventListener('click', (e) => e.stopPropagation());
         refs.appendChild(chip);
       }
     }
     for (const evTitle of relatedEvents) {
       const ev = EVENTS.find(e => e.title === evTitle);
       if (ev) {
-        const chip = el('span', { class: 'ls-ref-chip ls-ref-event' });
-        chip.innerHTML = `<iconify-icon icon="mdi:lightning-bolt"></iconify-icon>${escapeHtml(evTitle)}`;
+        const chip = el('a', {
+          class: 'ls-ref-chip ls-ref-event',
+          href: `/human-history/events/${encodeURIComponent(evTitle)}`,
+        });
+        chip.innerHTML = `${icon('mdi:lightning-bolt', '1em', 'baseline')}${escapeHtml(evTitle)}`;
+        chip.addEventListener('click', (e) => e.stopPropagation());
         refs.appendChild(chip);
       }
       if (hasScholarlyDetail(evTitle)) {
@@ -259,33 +281,23 @@ function createCaseCard(caseData, color) {
   return card;
 }
 
-function toggleLesson(lessonId) {
-  const card = document.querySelector(`[data-lesson="${lessonId}"]`);
-  if (!card) return;
+// The class only drives the CSS; aria-expanded is what a screen reader announces.
+function setExpanded(card, head, open) {
+  card.classList.toggle('expanded', open);
+  head.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function toggleLesson(card, head) {
   const isOpen = card.classList.contains('expanded');
-  document.querySelectorAll('.ls-lesson-card.expanded').forEach(c => c.classList.remove('expanded'));
+  document.querySelectorAll('.ls-lesson-card.expanded').forEach(c => {
+    setExpanded(c, c.querySelector('.ls-lesson-head'), false);
+  });
   if (!isOpen) {
-    card.classList.add('expanded');
+    setExpanded(card, head, true);
     if (!prefersReducedMotion()) {
       animateIn(card.querySelector('.ls-lesson-body'), { y: 15, duration: 0.4 });
     }
   }
-}
-
-function toggleCase(caseTitle) {
-  const cards = document.querySelectorAll('.ls-case-card');
-  for (const card of cards) {
-    const title = card.querySelector('.ls-case-title');
-    if (title && title.textContent === caseTitle) {
-      card.classList.toggle('expanded');
-      break;
-    }
-  }
-}
-
-function navigateToFigure(name) {
-  try { sessionStorage.setItem('highlight-figure', name); } catch (e) {}
-  window.location.href = '/human-history/figures';
 }
 
 export function cleanupLessons() {

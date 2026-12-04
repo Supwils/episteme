@@ -5,7 +5,7 @@ import { withCanonicalPath } from "@/lib/article-canonical";
 import { DOMAIN_SEALS } from "@/lib/design/seals";
 import { summitCatalog, summitRouteDomains } from "@/lib/summit-catalog";
 import { buildSummitModel } from "@/lib/summit-model";
-import { SummitDirectory } from "../SummitDirectory";
+import { SummitDirectory, summitOffPageLinks } from "../SummitDirectory";
 import { SummitHashPanel } from "./SummitHashPanel";
 import "../summit.css";
 
@@ -56,7 +56,7 @@ export default async function SummitDomainPage({
         </h1>
         <p>这一科的条目按层级列在下面。点开一篇就能读。带脚本时，从山上过来的链接会打开侧栏。</p>
       </header>
-      <SummitHashPanel domain={domain} />
+      <SummitHashPanel domain={domain} offPage={summitOffPageLinks(groups, model.nodes)} />
       <SummitDirectory groups={groups} nodes={model.nodes} />
     </article>
   );

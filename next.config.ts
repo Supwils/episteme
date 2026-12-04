@@ -5,31 +5,27 @@ const isProd = process.env.NODE_ENV === "production";
 
 // Content-Security-Policy. Extra hosts are route-scoped (see headers()):
 //   • `molstar`: 'unsafe-eval' + RCSB connect, only /medicine /chemistry /molecules.
-//   • `iconify`: the human-history web-component script + api.iconify.design.
-// Everything else stays eval-free and third-party-script-free.
-function csp(options: { molstar?: boolean; iconify?: boolean }): string {
+// Everything else stays eval-free and third-party-script-free. A policy belongs
+// to the document and survives soft navigation, so a route-scoped allowance only
+// works for readers who load that route directly; prefer self-hosting.
+function csp(options: { molstar?: boolean }): string {
   const allowMolstar = options.molstar === true;
-  const allowIconify = options.iconify === true;
   // Turbopack dev needs eval everywhere; in prod only molecule routes get it.
   const evalSrc = !isProd || allowMolstar ? " 'unsafe-eval'" : "";
   const molstarConnect = allowMolstar
     ? " data: https://models.rcsb.org https://files.rcsb.org"
     : "";
-  const iconifyScript = allowIconify
-    ? " https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"
-    : "";
-  const iconifyConnect = allowIconify ? " https://api.iconify.design" : "";
   return [
     "default-src 'self'",
     "base-uri 'self'",
     "object-src 'none'",
     "frame-ancestors 'none'",
     "form-action 'self'",
-    `script-src 'self'${evalSrc} 'unsafe-inline'${iconifyScript}`,
+    `script-src 'self'${evalSrc} 'unsafe-inline'`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "img-src 'self' data: blob:",
     "font-src 'self' data: https://fonts.gstatic.com",
-    `connect-src 'self' https://vitals.vercel-insights.com${iconifyConnect}${molstarConnect}`,
+    `connect-src 'self' https://vitals.vercel-insights.com${molstarConnect}`,
     // blob: workers are required in prod too: Turbopack dev workers use blob:, and
     // the self-hosted Mol* viewer spins up its compute workers from blob: URLs.
     "worker-src 'self' blob:",
@@ -37,7 +33,7 @@ function csp(options: { molstar?: boolean; iconify?: boolean }): string {
   ].join("; ");
 }
 
-function securityHeaders(options: { molstar?: boolean; iconify?: boolean }) {
+function securityHeaders(options: { molstar?: boolean }) {
   return [
     { key: "Content-Security-Policy", value: csp(options) },
     // Own the HSTS policy at the app layer so it stays strong and consistent across
@@ -107,13 +103,11 @@ const nextConfig: NextConfig = {
       { source: "/medicine/:path*", headers: securityHeaders({ molstar: true }) },
       { source: "/chemistry/:path*", headers: securityHeaders({ molstar: true }) },
       { source: "/molecules/:path*", headers: securityHeaders({ molstar: true }) },
-      // Human history is the only surface that loads the Iconify web component.
-      { source: "/human-history/:path*", headers: securityHeaders({ iconify: true }) },
       // Exclude whole route segments: similar prefixes such as /medicine-extra
       // still need the default headers. The policies must not overlap because a
       // second, stricter CSP would re-block eval on the molecule routes.
       {
-        source: "/((?!(?:medicine|chemistry|molecules|human-history)(?:/|$)).*)",
+        source: "/((?!(?:medicine|chemistry|molecules)(?:/|$)).*)",
         headers: securityHeaders({}),
       },
     ];
