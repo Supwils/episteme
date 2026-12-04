@@ -11,7 +11,7 @@ import {
   ShaderMaterial,
   Vector3,
 } from "three";
-import { getTierContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/cosmos/T7";
 import { getPlanetTexture, preloadPlanetTextures } from "@/subjects/physics/lib/planetTextures";
 import { Planet } from "@/subjects/physics/components/three/Planet";
 import {
@@ -58,7 +58,7 @@ export function Tier7Scene({ opacity = 1, ...groupProps }: Props) {
   const auroraSouth = useRef<Mesh>(null);
   const reducedMotion = useUiStore((s) => s.reducedMotion);
 
-  const markers = useMemo(() => getTierContent("T7")?.markers ?? [], []);
+  const markers = useMemo(() => content.markers ?? [], []);
 
   useEffect(() => {
     preloadPlanetTextures(["earthDay", "earthNight", "earthClouds", "moon"]);

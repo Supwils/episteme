@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 // The wrapper is always the same <div> (swapping it for a fragment remounted the
 // whole page), and the settled state carries no transform: even translateY(0)
@@ -10,17 +10,33 @@ import { useEffect, useState } from "react";
 const ENTERING_STYLE = { opacity: 0, transform: "translateY(8px)" } as const;
 const TRANSITION = "opacity 0.4s ease, transform 0.4s ease";
 
+const subscribeToNothing = () => () => {};
+
+// React reads the server snapshot on the server and while hydrating, and the
+// client snapshot when the layout mounts during a soft navigation. Only that
+// second case may start hidden: server HTML must be readable before (or
+// without) JavaScript.
+function useRenderedFromServerMarkup() {
+  return useSyncExternalStore(
+    subscribeToNothing,
+    () => false,
+    () => true
+  );
+}
+
 export default function PageTransition({ children }: { children: React.ReactNode }) {
-  const [visible, setVisible] = useState(false);
+  const fromServerMarkup = useRenderedFromServerMarkup();
+  const [entering, setEntering] = useState(!fromServerMarkup);
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => setVisible(true));
+    if (!entering) return;
+    const frame = requestAnimationFrame(() => setEntering(false));
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [entering]);
 
   return (
     <div
-      style={visible ? { transition: TRANSITION } : { ...ENTERING_STYLE, transition: TRANSITION }}
+      style={entering ? { ...ENTERING_STYLE, transition: TRANSITION } : { transition: TRANSITION }}
     >
       {children}
     </div>

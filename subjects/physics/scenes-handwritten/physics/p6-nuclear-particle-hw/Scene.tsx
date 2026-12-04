@@ -1,6 +1,6 @@
 "use client";
 
-import { getPhysicsContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/physics/P6-nuclear-particle";
 import { Cartouche } from "@/subjects/physics/scenes-handwritten/shared/Cartouche";
 import { HandwrittenMarker } from "@/subjects/physics/scenes-handwritten/shared/HandwrittenMarker";
 import { PaperGrid } from "@/subjects/physics/scenes-handwritten/shared/PaperGrid";
@@ -14,8 +14,7 @@ import { P6PageParticle } from "./ParticlePage";
  *            collider energy ladder)
  */
 export function P6HwScene({ page = 0 }: { page?: number }) {
-  const content = getPhysicsContent("P6");
-  const markers = content?.markers ?? [];
+  const markers = content.markers ?? [];
 
   return (
     <g>

@@ -41,6 +41,7 @@ const OBJECT_SIZE = 40;
 const SPRING_ANCHOR_DISTANCE = 140;
 const SPRING_MIN_LENGTH = 14;
 const INITIAL_INCLINE_GRAVITY = 98;
+const STANDARD_GRAVITY = 9.8;
 const ZERO_OFFSET = { x: 0, y: 0 };
 const ANIMATION_SCALE = 15;
 const ANIMATION_DAMPING = 0.995;
@@ -50,7 +51,8 @@ const SCENARIOS: Scenario[] = [
   {
     id: "incline",
     name: "斜面上的木块",
-    description: "物体在倾斜平面上受重力、法向力和摩擦力作用",
+    description:
+      "物体在倾斜平面上受重力、法向力和摩擦力作用。木块从静止开始，摩擦力不超过重力沿斜面的分力",
     objectLabel: "m",
     objectShape: "rect",
     objectX: 400,
@@ -373,7 +375,6 @@ function Slider({
   min,
   max,
   color,
-  unit = "N",
   onChange,
 }: {
   label: string;
@@ -381,7 +382,6 @@ function Slider({
   min: number;
   max: number;
   color: string;
-  unit?: "N" | "kg";
   onChange: (v: number) => void;
 }) {
   return (
@@ -404,7 +404,7 @@ function Slider({
         }}
       />
       <span className="w-16 text-right text-xs text-gray-400 tabular-nums">
-        {value.toFixed(1)} {unit}
+        {value.toFixed(1)} N
       </span>
     </div>
   );
@@ -415,7 +415,6 @@ const DEFAULT_SCENARIO = SCENARIOS[0]!;
 export function ForceDiagram({ className }: { className?: string }) {
   const [scenarioId, setScenarioId] = useState<string>(DEFAULT_SCENARIO.id);
   const [forces, setForces] = useState<Force[]>(DEFAULT_SCENARIO.forces);
-  const [mass, setMass] = useState(10);
   const [animating, setAnimating] = useState(false);
   const [objectOffset, setObjectOffset] = useState(ZERO_OFFSET);
   const offsetRef = useRef(ZERO_OFFSET);
@@ -438,23 +437,33 @@ export function ForceDiagram({ className }: { className?: string }) {
   }
 
   function updateForceMagnitude(forceId: string, value: number) {
-    const normalMagnitude =
-      forceId === "gravity" && scenario.inclineAngle !== undefined
-        ? value * Math.cos(degToRad(scenario.inclineAngle))
-        : null;
-    setForces((previous) =>
-      previous.map((force) => {
-        if (force.id === forceId) return { ...force, magnitude: value };
-        if (force.id === "normal" && normalMagnitude !== null) {
-          return { ...force, magnitude: normalMagnitude };
+    const incline = scenario.inclineAngle;
+    setForces((previous) => {
+      const next = previous.map((force) =>
+        force.id === forceId ? { ...force, magnitude: value } : force
+      );
+      if (incline === undefined) return next;
+      // On the incline the normal force follows gravity, and friction on a block
+      // starting at rest cannot exceed the pull along the slope.
+      const gravity = next.find((force) => force.id === "gravity")?.magnitude ?? 0;
+      const slopePull = gravity * Math.sin(degToRad(incline));
+      return next.map((force) => {
+        if (force.id === "normal") {
+          return { ...force, magnitude: gravity * Math.cos(degToRad(incline)) };
+        }
+        if (force.id === "friction") {
+          return { ...force, magnitude: Math.min(force.magnitude, slopePull) };
         }
         return force;
-      })
-    );
+      });
+    });
   }
 
   const netForce = useMemo(() => computeNetForce(forces), [forces]);
   const visibleForces = useMemo(() => forces.filter(({ magnitude }) => magnitude > 0), [forces]);
+  // Mass follows the gravity arrow (m = Fg / g), so free fall reads 9.8 m/s² at any weight.
+  const gravityMagnitude = forces.find((force) => force.id === "gravity")?.magnitude ?? 0;
+  const mass = gravityMagnitude / STANDARD_GRAVITY;
   const acceleration = netForce.magnitude / mass;
   const accelX = (netForce.fx / mass) * ANIMATION_SCALE;
   const accelY = (netForce.fy / mass) * ANIMATION_SCALE;
@@ -621,17 +630,9 @@ export function ForceDiagram({ className }: { className?: string }) {
               />
             ) : null
           )}
-          <div className="border-t border-gray-700 pt-2">
-            <Slider
-              label="m"
-              value={mass}
-              min={1}
-              max={50}
-              color="#9ca3af"
-              unit="kg"
-              onChange={setMass}
-            />
-          </div>
+          <p className="border-t border-gray-700 pt-2 text-xs text-gray-400">
+            质量由重力换算：m = Fg ÷ 9.8 m/s²
+          </p>
         </div>
 
         <div className="space-y-3 rounded-xl border border-gray-700 bg-gray-900/60 p-4">
@@ -653,7 +654,7 @@ export function ForceDiagram({ className }: { className?: string }) {
             </div>
             <div className="flex justify-between">
               <span className="text-gray-400">质量 m</span>
-              <span className="text-gray-200 tabular-nums">{mass.toFixed(1)} kg</span>
+              <span className="text-gray-200 tabular-nums">{mass.toFixed(2)} kg</span>
             </div>
             <div className="flex justify-between border-t border-gray-700 pt-2">
               <span className="font-medium text-purple-400">加速度 a</span>

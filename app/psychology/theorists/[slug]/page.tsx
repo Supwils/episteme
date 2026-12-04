@@ -6,7 +6,7 @@ import { ERA_COLORS } from "@/subjects/psychology/lib/constants";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { TableOfContents } from "@/components/TableOfContents";
-import { MaslowHierarchy } from "@/subjects/psychology/components/visualizations/MaslowHierarchy";
+import { MaslowHierarchy } from "./TheoristInteractives";
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders

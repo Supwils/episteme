@@ -17,7 +17,7 @@ import { DomainLabInvite } from "@/components/domain/DomainLabInvite";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { TableOfContents } from "@/components/TableOfContents";
-import AttachmentStyles from "@/subjects/psychology/components/visualizations/AttachmentStyles";
+import { AttachmentStyles } from "./PhenomenonInteractives";
 
 const SequenceExperiment = dynamic(
   () => import("@/subjects/psychology/components/visualizations/SequenceExperiment")

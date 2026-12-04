@@ -90,3 +90,16 @@ it.each(["pointercancel", "lostpointercapture"])("stops a gesture on %s", async 
   fireEvent.pointerUp(canvas, center);
   expect(screen.getByRole("dialog", { name: "山顶节点" })).toBeTruthy();
 });
+
+it("ignores a secondary mouse button so hovering afterwards does not rotate the scene", async () => {
+  const canvas = await openScene();
+  const mouse = { ...center, pointerType: "mouse" };
+  fireEvent.pointerDown(canvas, { ...mouse, button: 2, buttons: 2 });
+  const frames = draw.mock.calls.length;
+  fireEvent.pointerMove(canvas, { ...mouse, clientX: 190, buttons: 0 });
+  expect(draw.mock.calls.length).toBe(frames);
+
+  fireEvent.pointerDown(canvas, { ...mouse, button: 0, buttons: 1 });
+  fireEvent.pointerUp(canvas, { ...mouse, button: 0 });
+  expect(screen.getByRole("dialog", { name: "山顶节点" })).toBeTruthy();
+});

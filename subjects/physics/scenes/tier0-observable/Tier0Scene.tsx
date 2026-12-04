@@ -3,7 +3,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type ComponentProps } from "react";
 import { BackSide, type Group, type Mesh, type MeshBasicMaterial } from "three";
-import { getTierContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/cosmos/T0";
 import { fbm3D, hash01, mixRgb, smoothstep } from "@/subjects/physics/lib/noise";
 import { StarPoints } from "@/subjects/physics/components/three/StarPoints";
 import { VolumeBillboard } from "@/subjects/physics/components/volumetric/VolumeBillboard";
@@ -29,7 +29,7 @@ export function Tier0Scene({ opacity = 1, ...groupProps }: Props) {
   const heroGalaxies = useMemo(() => buildHeroGalaxies(280, 0.92, 0.06), []);
   const reion = useMemo(() => buildReionShell(900, 0.985, 0.01), []);
   const cmb = useMemo(() => buildCmbShell(6800, 1.02, 0.006), []);
-  const markers = useMemo(() => getTierContent("T0")?.markers ?? [], []);
+  const markers = useMemo(() => content.markers ?? [], []);
 
   useFrame((_, dt) => {
     if (!reducedMotion && group.current) group.current.rotation.y += dt * 0.011;
@@ -115,15 +115,36 @@ export function Tier0Scene({ opacity = 1, ...groupProps }: Props) {
       {/* three orthogonal hairline rings */}
       <mesh ref={ring1Ref} rotation={[Math.PI / 2, 0, 0]}>
         <ringGeometry args={[0.9992, 1.0008, 360]} />
-        <meshBasicMaterial ref={ring1MatRef} color="#6ad0ff" transparent opacity={0.09} depthWrite={false} side={BackSide} />
+        <meshBasicMaterial
+          ref={ring1MatRef}
+          color="#6ad0ff"
+          transparent
+          opacity={0.09}
+          depthWrite={false}
+          side={BackSide}
+        />
       </mesh>
       <mesh ref={ring2Ref} rotation={[0, 0, 0]}>
         <ringGeometry args={[0.9994, 1.0006, 360]} />
-        <meshBasicMaterial ref={ring2MatRef} color="#6ad0ff" transparent opacity={0.06} depthWrite={false} side={BackSide} />
+        <meshBasicMaterial
+          ref={ring2MatRef}
+          color="#6ad0ff"
+          transparent
+          opacity={0.06}
+          depthWrite={false}
+          side={BackSide}
+        />
       </mesh>
       <mesh ref={ring3Ref} rotation={[0, Math.PI / 2, 0]}>
         <ringGeometry args={[0.9994, 1.0006, 360]} />
-        <meshBasicMaterial ref={ring3MatRef} color="#6ad0ff" transparent opacity={0.06} depthWrite={false} side={BackSide} />
+        <meshBasicMaterial
+          ref={ring3MatRef}
+          color="#6ad0ff"
+          transparent
+          opacity={0.06}
+          depthWrite={false}
+          side={BackSide}
+        />
       </mesh>
 
       {markers.length > 0 ? <SceneMarkers markers={markers} opacity={opacity} tierId="T0" /> : null}

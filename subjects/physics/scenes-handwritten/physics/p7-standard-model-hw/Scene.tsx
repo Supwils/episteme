@@ -1,6 +1,6 @@
 "use client";
 
-import { getPhysicsContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/physics/P7-standard-model";
 import { Cartouche } from "@/subjects/physics/scenes-handwritten/shared/Cartouche";
 import { HandwrittenMarker } from "@/subjects/physics/scenes-handwritten/shared/HandwrittenMarker";
 import { PaperGrid } from "@/subjects/physics/scenes-handwritten/shared/PaperGrid";
@@ -14,8 +14,7 @@ import { P7PageGauge } from "./GaugePage";
  *            vertices + SU(3) × SU(2) × U(1) cartouche
  */
 export function P7HwScene({ page = 0 }: { page?: number }) {
-  const content = getPhysicsContent("P7");
-  const markers = content?.markers ?? [];
+  const markers = content.markers ?? [];
 
   return (
     <g>

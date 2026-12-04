@@ -1,6 +1,6 @@
 "use client";
 
-import { getPhysicsContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/physics/P5-atomic-molecular";
 import { Cartouche } from "@/subjects/physics/scenes-handwritten/shared/Cartouche";
 import { HandwrittenMarker } from "@/subjects/physics/scenes-handwritten/shared/HandwrittenMarker";
 import { PaperGrid } from "@/subjects/physics/scenes-handwritten/shared/PaperGrid";
@@ -13,8 +13,7 @@ import { P5PageMolecule } from "./MoleculePage";
  *   page 1 — Bond + periodicity (LCAO σ_g/σ_u, sp/sp²/sp³, periodic strip)
  */
 export function P5HwScene({ page = 0 }: { page?: number }) {
-  const content = getPhysicsContent("P5");
-  const markers = content?.markers ?? [];
+  const markers = content.markers ?? [];
 
   return (
     <g>

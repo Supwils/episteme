@@ -25,8 +25,9 @@ export function CameraRig({ tier }: { tier: UniverseTierId }) {
     const getTarget = () => controlsRef.current?.target ?? new Vector3();
 
     const api: CameraRigApi = {
-      flyTo(target, distance, opts = {}) {
+      flyTo(targetTuple, distance, opts = {}) {
         const { fov, duration = 1.2 } = opts;
+        const target = new Vector3(...targetTuple);
         activeTimelineRef.current?.kill();
         const tl = gsap.timeline();
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { getTierContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/cosmos/T7";
 import { hash01 } from "@/subjects/physics/lib/handwritten-coords";
 import { Cartouche } from "../shared/Cartouche";
 import { HandwrittenLabel } from "../shared/HandwrittenLabel";
@@ -39,8 +39,7 @@ const CONTINENTS = [
 ];
 
 export function Tier7HwScene() {
-  const content = getTierContent("T7");
-  const markers = content?.markers ?? [];
+  const markers = content.markers ?? [];
 
   // Lat/long grid lines
   const latitudes: { d: string; key: string }[] = [];

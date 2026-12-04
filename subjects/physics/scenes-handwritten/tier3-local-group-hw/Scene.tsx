@@ -1,6 +1,6 @@
 "use client";
 
-import { getTierContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/cosmos/T3";
 import { hash01, projectForTier } from "@/subjects/physics/lib/handwritten-coords";
 import { Cartouche } from "../shared/Cartouche";
 import { HandwrittenLabel } from "../shared/HandwrittenLabel";
@@ -25,8 +25,7 @@ function spiralPath(g: Galaxy, armIndex: number, samples = 24): string {
 }
 
 export function Tier3HwScene() {
-  const content = getTierContent("T3");
-  const markers = content?.markers ?? [];
+  const markers = content.markers ?? [];
 
   const galaxyStyles: Record<string, Omit<Galaxy, "cx" | "cy">> = {
     "milky-way": { r: 90, armCount: 4, tilt: 0.2, tint: "var(--hw-gold)" },

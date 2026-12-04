@@ -1,6 +1,6 @@
 "use client";
 
-import { getTierContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/cosmos/T1";
 import { hash01, projectForTier } from "@/subjects/physics/lib/handwritten-coords";
 import { Cartouche } from "../shared/Cartouche";
 import { HandwrittenLabel } from "../shared/HandwrittenLabel";
@@ -70,8 +70,7 @@ const VOID_REGIONS = [
 ];
 
 export function Tier1HwScene() {
-  const content = getTierContent("T1");
-  const markers = content?.markers ?? [];
+  const markers = content.markers ?? [];
 
   const nodes = buildNodes();
   const edges = buildEdges(nodes);

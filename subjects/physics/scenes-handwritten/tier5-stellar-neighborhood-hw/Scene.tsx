@@ -1,6 +1,6 @@
 "use client";
 
-import { getTierContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/cosmos/T5";
 import { Cartouche } from "../shared/Cartouche";
 import { HandwrittenLabel } from "../shared/HandwrittenLabel";
 import { HandwrittenMarker } from "../shared/HandwrittenMarker";
@@ -23,8 +23,7 @@ const SPECTRAL_LEGEND = [
 ];
 
 export function Tier5HwScene() {
-  const content = getTierContent("T5");
-  const markers = content?.markers ?? [];
+  const markers = content.markers ?? [];
 
   // Positions are dimensionless: one unit = 50 ly. Orthographic x-z projection.
   const projectStar = (pos: readonly [number, number, number]) => ({

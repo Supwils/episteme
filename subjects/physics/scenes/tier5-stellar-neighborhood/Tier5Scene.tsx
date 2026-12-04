@@ -3,7 +3,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef, type ComponentProps } from "react";
 import type { Group } from "three";
-import { getTierContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/cosmos/T5";
 import { hash01, mixRgb } from "@/subjects/physics/lib/noise";
 import { StarPoints } from "@/subjects/physics/components/three/StarPoints";
 import { SceneMarkers } from "../SceneMarkers";
@@ -114,7 +114,7 @@ export function Tier5Scene({ opacity = 1, ...groupProps }: Props) {
   const reducedMotion = useUiStore((s) => s.reducedMotion);
 
   const built = useMemo(() => buildNeighborhood(), []);
-  const markers = useMemo(() => getTierContent("T5")?.markers ?? [], []);
+  const markers = useMemo(() => content.markers ?? [], []);
 
   useFrame((state, dt) => {
     if (!reducedMotion && group.current) group.current.rotation.y += dt * 0.01;

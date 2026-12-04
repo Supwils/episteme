@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { MobileTierStrip } from "./MobileTierStrip";
 import { SubjectCard } from "./SubjectCard";
 import { TierRail } from "./TierRail";
@@ -32,7 +33,11 @@ export function HudShell() {
         <TierRail />
         <MobileTierStrip />
         <div className="pointer-events-none absolute right-0 bottom-16 left-0 flex justify-start px-5 pb-2 md:bottom-0 md:px-10 md:pb-10">
-          <SubjectCard />
+          {/* This HUD mounts after the route tier is in the store, so the card
+              may wait for that tier's text chunk; the canvas must not. */}
+          <Suspense fallback={null}>
+            <SubjectCard />
+          </Suspense>
         </div>
       </div>
       <TunnelOverlay />

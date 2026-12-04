@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Close } from "@/subjects/physics/components/hud/icons";
 import { useMarkerPanelNavigation } from "./use-marker-panel-navigation";
@@ -13,7 +13,8 @@ import { NarrativeSection } from "./NarrativeSection";
 import { RelatedReading } from "./RelatedReading";
 import { RelatedTiers } from "./RelatedTiers";
 import { SourcesList } from "./SourcesList";
-import { getContentForTier } from "@/subjects/physics/lib/tier-content";
+import type { TierContent } from "@/subjects/physics/lib/content";
+import { useTierContent } from "@/subjects/physics/lib/tier-content";
 import { SECTIONS } from "@/subjects/physics/lib/section";
 import { isPhysicsTierId } from "@/subjects/physics/lib/physics-tier";
 import { TIER_ROUTES, isUniverseTierId, type AnyTierId } from "@/subjects/physics/lib/tier";
@@ -21,12 +22,44 @@ import { useUiStore } from "@/subjects/physics/store/useUiStore";
 
 const PRODUCT_EASE = [0.22, 0.61, 0.36, 1] as const;
 
+type PanelSnapshot = {
+  open: boolean;
+  contentId: string | null;
+  markerTier: AnyTierId | null;
+  transitionActive: boolean;
+  currentTier: AnyTierId;
+};
+
 export function KnowledgePanel() {
   const open = useUiStore((state) => state.panelOpen);
   const contentId = useUiStore((state) => state.panelContentId);
   const markerTier = useUiStore((state) => state.panelMarkerTier);
   const transitionActive = useUniverseStore((state) => state.transition.active);
   const currentTier = useUniverseStore((state) => state.currentTier);
+  const live = useMemo<PanelSnapshot>(
+    () => ({ open, contentId, markerTier, transitionActive, currentTier }),
+    [open, contentId, markerTier, transitionActive, currentTier]
+  );
+  // Atlas text is a per-tier chunk. Deferring the whole snapshot keeps the
+  // panel on its current, self-consistent state until the requested tier has
+  // loaded; mixing a stale request with the live tier would trip the
+  // marker-navigation close below.
+  const shown = useDeferredValue(live);
+
+  return (
+    <Suspense fallback={null}>
+      <KnowledgePanelBody {...shown} />
+    </Suspense>
+  );
+}
+
+function KnowledgePanelBody({
+  open,
+  contentId,
+  markerTier,
+  transitionActive,
+  currentTier,
+}: PanelSnapshot) {
   const close = useUiStore((state) => state.closePanel);
 
   const panelRef = useRef<HTMLElement | null>(null);
@@ -79,13 +112,10 @@ export function KnowledgePanel() {
 
   const selectedTier =
     contentId && (isUniverseTierId(contentId) || isPhysicsTierId(contentId)) ? contentId : null;
-  const marker = selectedTier
-    ? null
-    : markerTier
-      ? getContentForTier(markerTier)?.markers?.find((marker) => marker.id === contentId)
-      : null;
+  const markerContent = useTierContent(selectedTier ? null : markerTier);
+  const marker = markerContent?.markers?.find((marker) => marker.id === contentId) ?? null;
   const tier = selectedTier ?? (marker ? markerTier : null);
-  const content = tier ? getContentForTier(tier) : null;
+  const content = useTierContent(tier);
   const meta = tier ? sectionMetaForTier(tier) : null;
   const [scrollEl, setScrollEl] = useState<HTMLDivElement | null>(null);
 
@@ -135,7 +165,7 @@ export function KnowledgePanel() {
                   </Reveal>
                 ) : null}
                 <Reveal>
-                  <Hero tier={tier} />
+                  <Hero tier={tier} content={content} />
                 </Reveal>
 
                 <Reveal>
@@ -222,9 +252,7 @@ function PanelHeader({
   );
 }
 
-function Hero({ tier }: { tier: AnyTierId }) {
-  const content = getContentForTier(tier);
-  if (!content) return null;
+function Hero({ tier, content }: { tier: AnyTierId; content: TierContent }) {
   return (
     <div className="flex flex-col gap-3">
       <span className="text-accent-cool/80 font-mono text-[10px] tracking-[0.3em] uppercase">

@@ -4,7 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef, type ComponentProps } from "react";
 import { CatmullRomCurve3, type Group, Vector3 } from "three";
 import { StarPoints } from "@/subjects/physics/components/three/StarPoints";
-import { getTierContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/cosmos/T2";
 import { hash01, mixRgb } from "@/subjects/physics/lib/noise";
 import { SceneMarkers } from "../SceneMarkers";
 import { useUiStore } from "@/subjects/physics/store/useUiStore";
@@ -54,7 +54,7 @@ export function Tier2Scene({ opacity = 1, ...groupProps }: Props) {
     a[2] = GREAT_ATTRACTOR.z;
     return a;
   }, []);
-  const markers = useMemo(() => getTierContent("T2")?.markers ?? [], []);
+  const markers = useMemo(() => content.markers ?? [], []);
 
   useFrame((_, dt) => {
     if (!reducedMotion && group.current) group.current.rotation.y += dt * 0.018;
@@ -115,7 +115,7 @@ function buildLaniakea(): { flow: Layer; galaxies: Layer } {
     const start = new Vector3(
       r * Math.sin(phi) * Math.cos(theta),
       r * Math.sin(phi) * Math.sin(theta) * 0.72,
-      r * Math.cos(phi),
+      r * Math.cos(phi)
     );
 
     // Catmull-Rom from start to GA with a few intermediate lateral
@@ -131,7 +131,7 @@ function buildLaniakea(): { flow: Layer; galaxies: Layer } {
       const lateral = new Vector3(
         Math.cos(theta + t * 1.7) * 0.085 * (1 - t),
         Math.sin(theta * 2 + t * 1.3) * 0.085 * (1 - t),
-        Math.cos(theta * 1.5 - t * 1.9) * 0.07 * (1 - t),
+        Math.cos(theta * 1.5 - t * 1.9) * 0.07 * (1 - t)
       );
       target.add(lateral);
       control.push(target);

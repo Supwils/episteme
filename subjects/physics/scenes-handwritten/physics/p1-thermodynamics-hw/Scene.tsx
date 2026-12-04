@@ -1,6 +1,6 @@
 "use client";
 
-import { getPhysicsContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/physics/P1-thermodynamics";
 import { Cartouche } from "@/subjects/physics/scenes-handwritten/shared/Cartouche";
 import { HandwrittenLabel } from "@/subjects/physics/scenes-handwritten/shared/HandwrittenLabel";
 import { HandwrittenMarker } from "@/subjects/physics/scenes-handwritten/shared/HandwrittenMarker";
@@ -14,8 +14,7 @@ import { buildCarnotPaths, buildMBCurve } from "./curves";
  *   page 1 — 4 laws + Carnot cycle + entropy arrow
  */
 export function P1HwScene({ page = 0 }: { page?: number }) {
-  const content = getPhysicsContent("P1");
-  const markers = content?.markers ?? [];
+  const markers = content.markers ?? [];
 
   return (
     <g>

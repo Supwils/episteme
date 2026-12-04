@@ -7,27 +7,22 @@ import { mathFigureLabel } from "@/subjects/mathematics/lib/mathematician-label"
 import { MATH_FIELD_COLORS, mathBadgeColor } from "@/subjects/mathematics/lib/constants";
 import { GaloisFigure } from "@/components/article-visuals/GaloisFigure";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
-import { FunctionPlotter } from "@/subjects/mathematics/components/visualizations";
 import { SITE_URL } from "@/lib/constants";
 import { serializeJsonLd, createDefinedTermJsonLd } from "@/lib/jsonld";
 import SafeRender from "@/components/SafeRender";
 import RelatedContent from "@/components/RelatedContent";
-import { FractalExplorer } from "@/subjects/mathematics/components/visualizations/FractalExplorer";
 import { TableOfContents } from "@/components/TableOfContents";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { LabInviteCard } from "@/components/domain/LabInviteCard";
+import { FractalExplorer, FunctionPlotter, NumberLineConcepts } from "./ConceptInteractives";
 
 const INTERACTIVE_CONCEPTS = new Set(["derivative", "integral", "limit"]);
 const MATRIX_CONCEPTS = new Set(["linear-algebra", "linear-transformation", "matrix"]);
 
-// These two labs used to be static routes at the article's own URL, which
-// shadowed [slug] and hid the published article. They now open the article,
-// split into their own chunks so other concept pages don't ship them.
+// Was a static route at the article's own URL, which shadowed [slug] and hid
+// the published article; it now opens the article.
 const ProbabilityVisualizer = dynamic(
   () => import("@/subjects/mathematics/components/visualizations/ProbabilityVisualizer")
-);
-const NumberLineConcepts = dynamic(
-  () => import("@/subjects/mathematics/components/visualizations/NumberLineConcepts")
 );
 const SlidingPuzzleControls = dynamic(
   () => import("@/components/article-visuals/SlidingPuzzleControls")

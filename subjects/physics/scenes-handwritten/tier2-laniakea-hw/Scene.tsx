@@ -1,6 +1,6 @@
 "use client";
 
-import { getTierContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/cosmos/T2";
 import { hash01, projectForTier } from "@/subjects/physics/lib/handwritten-coords";
 import { Cartouche } from "../shared/Cartouche";
 import { HandwrittenLabel } from "../shared/HandwrittenLabel";
@@ -60,8 +60,7 @@ const BORDER_POINTS: Array<[number, number]> = [
 ];
 
 export function Tier2HwScene() {
-  const content = getTierContent("T2");
-  const markers = content?.markers ?? [];
+  const markers = content.markers ?? [];
 
   const flows = Array.from({ length: FLOW_COUNT }, (_, i) => flowPath(i + 1));
   const borderPath = BORDER_POINTS.map((p, i) =>

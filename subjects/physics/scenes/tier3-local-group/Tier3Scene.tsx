@@ -4,7 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef, type ComponentProps } from "react";
 import { type Group, Vector3 } from "three";
 import { StarPoints } from "@/subjects/physics/components/three/StarPoints";
-import { getTierContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/cosmos/T3";
 import { hash01, mixRgb } from "@/subjects/physics/lib/noise";
 import { SceneMarkers } from "../SceneMarkers";
 import { useUiStore } from "@/subjects/physics/store/useUiStore";
@@ -130,7 +130,7 @@ function galacticToScene(l: number, b: number, dKpc: number): Vector3 {
   return new Vector3(
     d * Math.cos(br) * Math.cos(lr),
     d * Math.sin(br),
-    d * Math.cos(br) * Math.sin(lr),
+    d * Math.cos(br) * Math.sin(lr)
   );
 }
 
@@ -139,7 +139,7 @@ export function Tier3Scene({ opacity = 1, ...groupProps }: Props) {
   const reducedMotion = useUiStore((s) => s.reducedMotion);
 
   const built = useMemo(() => buildLocalGroup(), []);
-  const markers = useMemo(() => getTierContent("T3")?.markers ?? [], []);
+  const markers = useMemo(() => content.markers ?? [], []);
 
   useFrame((_, dt) => {
     if (!reducedMotion && group.current) group.current.rotation.y += dt * 0.02;

@@ -145,6 +145,32 @@ describe("ForceDiagram", () => {
     expect(screen.getByText("合力 |F|").parentElement?.textContent).toContain("98.00 N");
   });
 
+  it("reads free-fall acceleration as g at any weight", () => {
+    render(<ForceDiagram />);
+    fireEvent.click(screen.getByRole("button", { name: "自由落体" }));
+    const acceleration = () => screen.getByText("加速度 a").parentElement?.textContent;
+    expect(acceleration()).toContain("9.80 m/s²");
+    adjust("Fg", 200);
+    expect(acceleration()).toContain("9.80 m/s²");
+    expect(screen.getByText("质量 m").parentElement?.textContent).toContain("20.41 kg");
+    expect(screen.queryByRole("slider", { name: "m" })).toBeNull();
+  });
+
+  it("never lets friction push the resting block up the incline", () => {
+    render(<ForceDiagram />);
+    const friction = screen.getByRole<HTMLInputElement>("slider", { name: "Ff" });
+    const netForce = () => screen.getByText("合力 |F|").parentElement?.textContent;
+
+    adjust("Fg", 10);
+    expect(Number(friction.value)).toBeCloseTo(5, 6);
+    expect(netForce()).toContain("0.00 N");
+
+    adjust("Fg", 100);
+    adjust("Ff", 60);
+    expect(Number(friction.value)).toBeCloseTo(50, 6);
+    expect(netForce()).toContain("0.00 N");
+  });
+
   it("keeps the force controls available without motion when requested", () => {
     const clock = mockFrames();
     reducedMotion = true;

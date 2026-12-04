@@ -10,7 +10,8 @@ afterEach(() => {
 });
 
 it.each([
-  [0, "无人接受当前报价，流拍"],
+  // All four value the lot at 50: the jump to 50 passes everyone, so it sells at the last contested price.
+  [0, "赢家: 玩家1，成交价: ¥45"],
   [0.99, "赢家: 玩家1，成交价: ¥50"],
 ])("reports the English auction outcome at the stopping price (first draw %s)", (first, result) => {
   vi.useFakeTimers();

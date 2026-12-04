@@ -27,8 +27,10 @@ export interface SubjectNavConfig {
 
 /**
  * Single source of truth for every subject's header. Each subject's layout
- * renders <SubjectHeader subject="…" /> and this config drives it — so the
- * markup/style is identical everywhere and only the items + accent differ.
+ * renders <DomainHeader subject="…" />, which looks its entry up on the server
+ * and hands it to the client SubjectHeader as props — so the markup/style is
+ * identical everywhere and only the items + accent differ. Client modules must
+ * not import this file at runtime: it pulls in all of new-domains.
  * computer-science / political-science are derived from new-domains so their
  * sections stay defined in one place.
  */

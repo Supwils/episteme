@@ -1,5 +1,5 @@
 import type gsap from "gsap";
-import type { Vector3 } from "three";
+import type { Vector3, Vector3Tuple } from "three";
 import type { TierId } from "@/subjects/physics/lib/tier";
 
 /**
@@ -12,9 +12,11 @@ export type CameraRigApi = {
   /**
    * Smoothly move the camera so it sits `distance` units away from
    * `target`, looking at it. Returns the GSAP timeline for chaining.
+   * `target` is a plain tuple so callers outside the canvas stay free of
+   * the three.js runtime.
    */
   flyTo: (
-    target: Vector3,
+    target: Vector3Tuple,
     distance: number,
     opts?: { fov?: number; duration?: number }
   ) => gsap.core.Timeline;

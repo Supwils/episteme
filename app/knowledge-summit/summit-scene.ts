@@ -427,6 +427,8 @@ function bindInput(
   const pointer = (event: PointerEvent) => nearest(canvas, projected, event.clientX, event.clientY);
   const onDown = (event: PointerEvent) => {
     if (activePointer !== null) return;
+    // A context menu can swallow the pointerup of a secondary button and leave the drag open.
+    if (event.pointerType === "mouse" && event.button !== 0) return;
     activePointer = event.pointerId;
     cancelIntro();
     originX = lastX = event.clientX;

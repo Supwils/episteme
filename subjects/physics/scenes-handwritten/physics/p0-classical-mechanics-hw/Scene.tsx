@@ -1,6 +1,6 @@
 "use client";
 
-import { getPhysicsContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/physics/P0-classical-mechanics";
 import { Cartouche } from "@/subjects/physics/scenes-handwritten/shared/Cartouche";
 import { HandwrittenLabel } from "@/subjects/physics/scenes-handwritten/shared/HandwrittenLabel";
 import { HandwrittenMarker } from "@/subjects/physics/scenes-handwritten/shared/HandwrittenMarker";
@@ -14,8 +14,7 @@ import { PaperGrid } from "@/subjects/physics/scenes-handwritten/shared/PaperGri
  *   page 2 — Kepler / Noether    (orbits + conservation laws)
  */
 export function P0HwScene({ page = 0 }: { page?: number }) {
-  const content = getPhysicsContent("P0");
-  const markers = content?.markers ?? [];
+  const markers = content.markers ?? [];
 
   return (
     <g>

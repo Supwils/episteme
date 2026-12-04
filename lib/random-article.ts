@@ -22,6 +22,8 @@ function encodeLastSegment(url: string): string {
 /** Article-depth same-origin paths only. `//host` is a protocol-relative redirect. */
 export function acceptRandomArticleUrl(raw: string): string | null {
   if (!isSafeInternalPath(raw)) return null;
+  // Lab entries point at a section or tab of a page; segment encoding would turn `#` into a 404.
+  if (/[?#]/.test(raw)) return null;
   const encoded = encodeLastSegment(raw);
   if (!isSafeInternalPath(encoded)) return null;
   if (encoded.split("/")[2] === "practice") return null;

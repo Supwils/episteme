@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { clsx } from "clsx";
 import type { GraphNode } from "../data/types";
 import { DOMAIN_META } from "./detail-panel/constants";
@@ -25,6 +25,7 @@ export function GraphPathNodePicker({
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [activeNodeId, setActiveNodeId] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const selectedNode = value ? nodes.find((node) => node.id === value) : undefined;
   const options = useMemo(() => {
     if (!open) return [];
@@ -53,6 +54,13 @@ export function GraphPathNodePicker({
     setQuery("");
     setActiveNodeId(null);
   }
+
+  // After a choice or Escape the field keeps focus and shows the chosen label.
+  // Selecting it lets the next keystroke start a new search instead of extending the label.
+  useEffect(() => {
+    const input = inputRef.current;
+    if (!open && input && document.activeElement === input) input.select();
+  }, [open, value]);
 
   function choose(node: GraphNode) {
     onSelect(node.id);
@@ -92,6 +100,7 @@ export function GraphPathNodePicker({
       </label>
       <input
         id={id}
+        ref={inputRef}
         type="text"
         role="combobox"
         aria-autocomplete="list"

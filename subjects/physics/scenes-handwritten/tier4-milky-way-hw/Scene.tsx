@@ -1,6 +1,6 @@
 "use client";
 
-import { getTierContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/cosmos/T4";
 import { hash01, projectForTier } from "@/subjects/physics/lib/handwritten-coords";
 import { Cartouche } from "../shared/Cartouche";
 import { HandwrittenLabel } from "../shared/HandwrittenLabel";
@@ -31,8 +31,7 @@ function armPath(offset: number, radius = 360): string {
 }
 
 export function Tier4HwScene() {
-  const content = getTierContent("T4");
-  const markers = content?.markers ?? [];
+  const markers = content.markers ?? [];
   const sun = markers.find((marker) => marker.id === "sun");
   const sunPoint = sun ? projectForTier("T4", sun.position) : null;
 

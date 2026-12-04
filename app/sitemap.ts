@@ -100,6 +100,7 @@ import {
   HISTORY_FIGURE_CATALOG,
 } from "@/subjects/history/lib/history-catalog";
 import { ERAS } from "@/subjects/history/lib/eras";
+import { LAB_GROUPS } from "@/lib/lab-catalog";
 
 // Index paths that only redirect (/random, /universe-physics/universe,
 // /human-history/events …) are left out: crawlers report them as "page with
@@ -131,7 +132,6 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/universe-physics/universe/stellar-neighborhood", priority: 0.6 },
   { path: "/universe-physics/universe/earth", priority: 0.6 },
   { path: "/universe-physics/universe/cosmic-web", priority: 0.6 },
-  { path: "/universe-physics/universe/handwritten", priority: 0.6 },
   { path: "/universe-physics/universe/handwritten/observable", priority: 0.5 },
   { path: "/universe-physics/universe/handwritten/laniakea", priority: 0.5 },
   { path: "/universe-physics/universe/handwritten/local-group", priority: 0.5 },
@@ -567,6 +567,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
+  // Labs with a page of their own. Entries that open a tab or a section of
+  // another page (`?sim=`, `#anchor`) are covered by that page's listing.
+  const standaloneLabEntries: MetadataRoute.Sitemap = LAB_GROUPS.flatMap((group) =>
+    group.labs
+      .filter((lab) => !/[?#]/.test(lab.href))
+      .map((lab) => ({
+        url: `${SITE_URL}${lab.href}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      }))
+  );
+
   const extensionEntries: MetadataRoute.Sitemap = [];
   for (const config of Object.values(EXTENSION_DOMAINS)) {
     for (const section of config.sections) {
@@ -670,6 +682,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...psyDialogueEntries,
     ...psyKnowledgeBaseEntries,
     ...historyDetailEntries,
+    ...standaloneLabEntries,
   ];
 
   // Preserve the first listing's position and settings, and use an editorial

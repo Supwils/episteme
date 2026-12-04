@@ -118,7 +118,7 @@ export const PHYSICS_EXPERIMENTS = [
     subtitle: "牛顿第二定律",
     year: "理想模型",
     field: "经典力学",
-    description: "选取斜面、滑轮、自由落体或弹簧，调节各力与质量，比较合力的方向、大小与加速度。",
+    description: "选取斜面、滑轮、自由落体或弹簧，调节重力与各个力，比较合力的方向、大小与加速度。",
     reading: { slug: "经典物理--牛顿三大定律", title: "牛顿三大定律" },
   },
   {

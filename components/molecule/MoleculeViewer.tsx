@@ -24,6 +24,34 @@ type MolstarViewer = {
   dispose?: () => void;
 };
 
+// The CSP that allows Mol* (eval + RCSB) is sent only on these routes
+// (next.config.ts headers()), and a policy belongs to the document it arrived
+// with. A reader who came here by an in-site link from any other route still has
+// the strict policy, under which the structure can never load.
+const MOLSTAR_POLICY_ROUTES = /^\/(?:medicine|chemistry|molecules)(?:\/|$)/;
+const RESUME_KEY = "episteme:molstar-resume";
+
+function documentPolicyAllowsMolstar(): boolean {
+  const [navigation] = performance.getEntriesByType("navigation");
+  if (!navigation) return true;
+  return MOLSTAR_POLICY_ROUTES.test(new URL(navigation.name, location.href).pathname);
+}
+
+/** True when a reload of this URL would arrive with the Mol* policy and the current document lacks it. */
+function needsDocumentReload(): boolean {
+  return MOLSTAR_POLICY_ROUTES.test(location.pathname) && !documentPolicyAllowsMolstar();
+}
+
+function takeResumeRequest(pdbId: string): boolean {
+  try {
+    if (sessionStorage.getItem(RESUME_KEY) !== pdbId) return false;
+    sessionStorage.removeItem(RESUME_KEY);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 let molstarPromise: Promise<MolstarGlobal> | null = null;
 
 function installedMolstar(): MolstarGlobal | undefined {
@@ -99,6 +127,16 @@ export function MoleculeViewer({
   const activate = useCallback(async () => {
     if (status === "loading" || status === "ready") return;
     setStatus("loading");
+    if (needsDocumentReload()) {
+      // Reload once to pick up this route's policy, then open the same structure.
+      try {
+        sessionStorage.setItem(RESUME_KEY, pdbId);
+      } catch {
+        // Storage is unavailable: the reload still fixes the policy; the reader clicks again.
+      }
+      location.reload();
+      return;
+    }
     // A failed attempt may have left a half-built viewer on the container;
     // a second Mol* instance on the same element leaks the first's WebGL context.
     disposeViewer(viewerRef.current);
@@ -143,6 +181,15 @@ export function MoleculeViewer({
       viewerRef.current = null;
     };
   }, []);
+
+  // Checked once per mount: `activate` changes identity with `status`, and a later
+  // run would consume the request this same document just stored before reloading.
+  const resumeCheckedRef = useRef(false);
+  useEffect(() => {
+    if (resumeCheckedRef.current) return;
+    resumeCheckedRef.current = true;
+    if (takeResumeRequest(pdbId)) void activate();
+  }, [activate, pdbId]);
 
   return (
     <figure className="my-6 overflow-hidden rounded-xl border border-white/10 bg-[#0b0b12]">

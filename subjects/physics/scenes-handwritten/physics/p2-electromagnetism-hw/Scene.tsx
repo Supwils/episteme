@@ -1,6 +1,6 @@
 "use client";
 
-import { getPhysicsContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/physics/P2-electromagnetism";
 import { Cartouche } from "@/subjects/physics/scenes-handwritten/shared/Cartouche";
 import { HandwrittenLabel } from "@/subjects/physics/scenes-handwritten/shared/HandwrittenLabel";
 import { HandwrittenMarker } from "@/subjects/physics/scenes-handwritten/shared/HandwrittenMarker";
@@ -14,8 +14,7 @@ import { PaperGrid } from "@/subjects/physics/scenes-handwritten/shared/PaperGri
  *   page 1 — Light as wave (same-phase transverse plane wave + c = 1/√(μ₀ε₀))
  */
 export function P2HwScene({ page = 0 }: { page?: number }) {
-  const content = getPhysicsContent("P2");
-  const markers = content?.markers ?? [];
+  const markers = content.markers ?? [];
 
   return (
     <g>

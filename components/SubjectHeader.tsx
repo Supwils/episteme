@@ -9,21 +9,29 @@ import { NavDropdown } from "./NavDropdown";
 import { currentNavLocation, type NavGroup } from "./nav-data";
 import { SearchTrigger } from "./SearchTrigger";
 import { ThemeToggle } from "./ThemeToggle";
-import { getSubjectNav } from "@/lib/subject-nav";
+// Type only: importing lib/subject-nav at runtime would ship every domain's
+// configuration (it derives from lib/new-domains) to each page with a header.
+import type { SubjectNavConfig } from "@/lib/subject-nav";
 
 type Indicator = { left: number; width: number } | null;
 
 /**
  * The one header every subject shares (rendered through the server shell
- * components/chrome/DomainHeader, which supplies the domain seal as `mark`).
+ * components/chrome/DomainHeader, which resolves this subject's `nav` and
+ * supplies the domain seal as `mark`).
  * Layout: back-to-platform · seal + subject name · tabs · 更多 · 全部领域 ·
  * search · theme. The tabs never wrap: they scroll sideways with edge fades,
  * and one indicator slides to the active tab instead of each tab painting its
  * own pill.
  */
-export function SubjectHeader({ subject, mark }: { subject: string; mark?: React.ReactNode }) {
+export function SubjectHeader({
+  nav: config,
+  mark,
+}: {
+  nav: SubjectNavConfig;
+  mark?: React.ReactNode;
+}) {
   const pathname = usePathname();
-  const config = getSubjectNav(subject);
   const stripRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef<HTMLAnchorElement>(null);
   const [indicator, setIndicator] = useState<Indicator>(null);
@@ -67,7 +75,6 @@ export function SubjectHeader({ subject, mark }: { subject: string; mark?: React
     return () => observer.disconnect();
   }, [pathname, measureFade]);
 
-  if (!config) return null;
   const { home, label, accent, items } = config;
   const onHome = pathname === home;
 

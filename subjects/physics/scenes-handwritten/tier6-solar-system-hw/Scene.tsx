@@ -1,6 +1,6 @@
 "use client";
 
-import { getTierContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/cosmos/T6";
 import { hash01 } from "@/subjects/physics/lib/handwritten-coords";
 import { Cartouche } from "../shared/Cartouche";
 import { HandwrittenLabel } from "../shared/HandwrittenLabel";
@@ -44,8 +44,7 @@ function auToRadius(au: number): number {
 }
 
 export function Tier6HwScene() {
-  const content = getTierContent("T6");
-  const markers = content?.markers ?? [];
+  const markers = content.markers ?? [];
 
   const planetPositions = PLANETS.map((p, i) => {
     const angle = hash01(i * 13.7 + 3) * Math.PI * 2;

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { importClosure, isClientModule, sourceModules } from "@/scripts/analysis/module-graph";
 import { describe, expect, it } from "vitest";
 import { KNOWLEDGE_DOMAINS } from "../new-domains";
 import { DOMAINS } from "../data";
@@ -72,5 +73,37 @@ describe("subject navigation", () => {
         ).toContain(tool.href);
       }
     }
+  });
+});
+
+/**
+ * lib/subject-nav builds every subject's tabs from lib/new-domains (taglines,
+ * section and tool descriptions for all engine domains). A runtime import from
+ * a `"use client"` module puts all of it in a shared browser chunk, although a
+ * page needs one subject's tabs; chrome/DomainHeader resolves them on the
+ * server instead. Nothing but the chunk size shows that regression.
+ */
+describe("subject navigation stays server-side", () => {
+  const cwd = process.cwd();
+  const serverOnly = ["lib/subject-nav.ts", "lib/new-domains.ts"].map((file) =>
+    path.resolve(cwd, file)
+  );
+  const clientModules = ["app", "components", "subjects", "lib"]
+    .flatMap(sourceModules)
+    .filter((file) => isClientModule(fs.readFileSync(file, "utf8"), file));
+
+  it("checks the client header (guard against a vacuous pass)", () => {
+    expect(clientModules).toContain("components/SubjectHeader.tsx");
+    expect(importClosure("components/chrome/DomainHeader.tsx")).toContain(serverOnly[1]);
+  });
+
+  it("keeps the domain configuration out of every client module", () => {
+    const offenders = clientModules.flatMap((file) => {
+      const closure = importClosure(file);
+      return serverOnly
+        .filter((module) => closure.has(module))
+        .map((module) => `${file} -> ${path.relative(cwd, module)}`);
+    });
+    expect(offenders).toEqual([]);
   });
 });

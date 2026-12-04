@@ -1,6 +1,6 @@
 "use client";
 
-import { getPhysicsContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/physics/P4-quantum-mechanics";
 import { Cartouche } from "@/subjects/physics/scenes-handwritten/shared/Cartouche";
 import { HandwrittenLabel } from "@/subjects/physics/scenes-handwritten/shared/HandwrittenLabel";
 import { HandwrittenMarker } from "@/subjects/physics/scenes-handwritten/shared/HandwrittenMarker";
@@ -15,8 +15,7 @@ import { buildGaussian, buildGroundState } from "./curves";
  *   page 1 — Schrödinger + Bloch (state vector, qubit, uncertainty)
  */
 export function P4HwScene({ page = 0 }: { page?: number }) {
-  const content = getPhysicsContent("P4");
-  const markers = content?.markers ?? [];
+  const markers = content.markers ?? [];
 
   return (
     <g>

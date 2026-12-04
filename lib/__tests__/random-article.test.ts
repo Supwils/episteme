@@ -19,6 +19,15 @@ describe("pickRandomArticleUrl", () => {
     ).toBeNull();
     expect(listRandomArticleUrls().some((url) => url.split("/")[2] === "practice")).toBe(false);
   });
+  it("keeps lab entries that target a page section out of the redirect pool", () => {
+    expect(
+      acceptRandomArticleUrl("/mathematics/concepts/probability#probability-sampling")
+    ).toBeNull();
+    expect(acceptRandomArticleUrl("/economics/simulations/list?sim=auction")).toBeNull();
+    const urls = listRandomArticleUrls();
+    expect(urls.filter((url) => /[?#]|%23|%3F/i.test(toRedirectLocation(url)))).toEqual([]);
+  });
+
   it("falls back on an unavailable index and retries the next request", async () => {
     vi.resetModules();
     const picker = await import("../random-article");

@@ -243,6 +243,7 @@ pnpm gen-all               # 重生全部派生索引（改内容后必跑）
 pnpm typecheck             # tsc --noEmit
 pnpm lint                  # eslint . --max-warnings 0
 pnpm test                  # Vitest
+pnpm exec vitest run <file> --maxWorkers=1 --minWorkers=1   # 单文件单测；两个参数必须成对，只给 maxWorkers 会报 minThreads/maxThreads 冲突
 pnpm check-content         # 内容质量校验（当前 0 error / 0 warning）
 pnpm prepush               # 上面这些 + 五项审计，一条命令跑完本地 quality
 pnpm ci:local              # 未提交工作树的生成幂等、quality 和生产构建验收

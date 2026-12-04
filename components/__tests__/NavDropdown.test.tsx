@@ -5,6 +5,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { NavDropdown } from "../NavDropdown";
 import { SubjectHeader } from "../SubjectHeader";
 import type { NavGroup } from "../nav-data";
+import { getSubjectNav } from "@/lib/subject-nav";
 
 vi.mock("next/link", () => ({
   default: ({ children, href, ...props }: any) => (
@@ -33,6 +34,9 @@ const GROUP: NavGroup = {
   ],
 };
 
+// The server shell (chrome/DomainHeader) resolves this in production.
+const ARTS_NAV = getSubjectNav("arts")!;
+
 afterEach(() => {
   cleanup();
   pathname = "/";
@@ -41,7 +45,7 @@ afterEach(() => {
 describe("NavDropdown keyboard support", () => {
   it("identifies the current arts tool in the real subject menu", () => {
     pathname = "/arts/space-explorer";
-    const view = render(<SubjectHeader subject="arts" />);
+    const view = render(<SubjectHeader nav={ARTS_NAV} />);
     const trigger = screen.getByRole("button", { name: "更多" });
     fireEvent.click(trigger);
 
@@ -53,7 +57,7 @@ describe("NavDropdown keyboard support", () => {
     ).toBeNull();
 
     pathname = "/arts/architecture/building-as-structure";
-    view.rerender(<SubjectHeader subject="arts" />);
+    view.rerender(<SubjectHeader nav={ARTS_NAV} />);
     expect(screen.queryByRole("menu")).toBeNull();
     expect(screen.getByRole("link", { name: "建筑与空间" }).getAttribute("aria-current")).toBe(
       "location"

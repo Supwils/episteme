@@ -2,13 +2,14 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useDeferredValue, useMemo } from "react";
 import { ArrowUpRight } from "./icons";
 import {
   PHYSICS_EXPERIMENTS,
   getExperimentHref,
   type PhysicsExperimentId,
 } from "@/subjects/physics/lib/experiments";
-import { getContentForTier } from "@/subjects/physics/lib/tier-content";
+import { useTierContent } from "@/subjects/physics/lib/tier-content";
 import { getSectionConfig } from "@/subjects/physics/lib/section";
 import type { AnyTierId } from "@/subjects/physics/lib/tier";
 import { useUiStore } from "@/subjects/physics/store/useUiStore";
@@ -21,13 +22,26 @@ const EXPERIMENT_BY_TIER: Partial<Record<AnyTierId, PhysicsExperimentId>> = {
   P4: "double-slit",
 };
 
+/**
+ * Suspends on mount when the store already sits on a tier whose text chunk has
+ * not loaded (the 3D HUD mounts late, so HudShell gives it a boundary). The
+ * SVG shells render it without one on purpose: a Suspense boundary there makes
+ * React stream the card as a hidden segment instead of inline server HTML.
+ */
 export function SubjectCard() {
-  const tier = useUniverseStore((state) => state.currentTier);
-  const section = useUniverseStore((state) => state.section);
+  const currentTier = useUniverseStore((state) => state.currentTier);
+  const currentSection = useUniverseStore((state) => state.section);
+  const current = useMemo(
+    () => ({ tier: currentTier, section: currentSection }),
+    [currentTier, currentSection]
+  );
+  // The next tier's text is a separate chunk: keep showing the previous card
+  // until it arrives instead of blanking the HUD.
+  const { tier, section } = useDeferredValue(current);
   const openPanel = useUiStore((state) => state.openPanel);
   const cfg = getSectionConfig(section);
   const meta = cfg.tiers[tier] ?? cfg.tiers[cfg.defaultTier]!;
-  const content = getContentForTier(tier);
+  const content = useTierContent(tier);
   const experiment = PHYSICS_EXPERIMENTS.find(({ id }) => id === EXPERIMENT_BY_TIER[tier]);
 
   const hasAtlas = content !== null;

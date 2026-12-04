@@ -3,7 +3,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef, type ComponentProps } from "react";
 import type { Group } from "three";
-import { getTierContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/cosmos/T4";
 import { hash01, mixRgb } from "@/subjects/physics/lib/noise";
 import { StarPoints } from "@/subjects/physics/components/three/StarPoints";
 import { VolumeBillboard } from "@/subjects/physics/components/volumetric/VolumeBillboard";
@@ -53,7 +53,7 @@ export function Tier4Scene({ opacity = 1, ...groupProps }: Props) {
   const reducedMotion = useUiStore((s) => s.reducedMotion);
 
   const data = useMemo(() => buildMilkyWay(), []);
-  const markers = useMemo(() => getTierContent("T4")?.markers ?? [], []);
+  const markers = useMemo(() => content.markers ?? [], []);
 
   useFrame((_, dt) => {
     if (!reducedMotion && group.current) group.current.rotation.y -= dt * 0.022;

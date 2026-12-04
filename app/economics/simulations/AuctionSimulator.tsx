@@ -49,21 +49,26 @@ export function AuctionSimulator() {
 
     if (type === "english") {
       let price = 10;
+      let lastContestedPrice = price;
       setCurrentPrice(price);
       intervalRef.current = setInterval(() => {
-        const activeBidders = trueValues.current.filter((v) => v > price);
-        setCurrentPrice(price);
+        const values = trueValues.current;
+        const activeBidders = values.filter((v) => v > price);
         if (activeBidders.length <= 1) {
           stopTimer();
-          const winIdx = trueValues.current.findIndex((v) => v > price);
-          const outcome =
-            winIdx < 0 ? "无人接受当前报价，流拍" : `赢家: 玩家${winIdx + 1}，成交价: ¥${price}`;
-          setWinner(winIdx < 0 ? null : winIdx);
-          setLog((prev) => [...prev, outcome]);
+          // A jump can pass every remaining bidder at once. They all accepted the
+          // last contested price, so the highest valuation wins there.
+          const salePrice = activeBidders.length === 1 ? price : lastContestedPrice;
+          const winIdx = values.indexOf(Math.max(...values));
+          setCurrentPrice(salePrice);
+          setWinner(winIdx);
+          setLog((prev) => [...prev, `赢家: 玩家${winIdx + 1}，成交价: ¥${salePrice}`]);
           setRunning(false);
           return;
         }
+        setCurrentPrice(price);
         const round = `当前价: ¥${price}，剩余竞拍者: ${activeBidders.length}`;
+        lastContestedPrice = price;
         price += Math.round(5 + Math.random() * 10);
         setLog((prev) => [...prev.slice(-15), round]);
       }, 300);

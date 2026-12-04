@@ -4,7 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef, type ComponentProps } from "react";
 import type { Group } from "three";
 import { StarPoints } from "@/subjects/physics/components/three/StarPoints";
-import { getTierContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/cosmos/T1";
 import { fbm3D, hash01, mixRgb } from "@/subjects/physics/lib/noise";
 import { SceneMarkers } from "../SceneMarkers";
 import { useUiStore } from "@/subjects/physics/store/useUiStore";
@@ -58,7 +58,7 @@ export function Tier1Scene({ opacity = 1, ...groupProps }: Props) {
   const reducedMotion = useUiStore((s) => s.reducedMotion);
 
   const net = useMemo(() => buildNetwork(), []);
-  const markers = useMemo(() => getTierContent("T1")?.markers ?? [], []);
+  const markers = useMemo(() => content.markers ?? [], []);
 
   useFrame((state, dt) => {
     if (group.current) {
@@ -147,7 +147,7 @@ function buildNetwork(): Network {
     list: Vec3[],
     seed: number,
     minDistFromMajors: number,
-    minDistFromOwn: number,
+    minDistFromOwn: number
   ): Vec3 | null => {
     for (let k = 0; k < 60; k++) {
       const x = (hash01(seed + k * 17 + 1) * 2 - 1) * VOLUME_X;

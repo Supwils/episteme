@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -10,6 +11,8 @@ import { createFrontier } from "@/lib/frontier";
 import { collectArticleSources } from "@/lib/search/article-sources";
 import { getSubjectNav } from "@/lib/subject-nav";
 import { DOMAIN_IDENTITIES } from "@/lib/domain-identity";
+import { LAB_GROUPS } from "@/lib/lab-catalog";
+import { getSpeciesCatalog } from "@/lib/species-catalog";
 import { getSectionConfig } from "@/lib/new-domains";
 import { getThinkerSlugs } from "@/lib/mdx";
 import { universePhysicsDialogues } from "@/lib/universe-physics-dialogues";
@@ -91,6 +94,7 @@ describe("sitemap emission", () => {
     for (const redirecting of [
       "/random",
       "/universe-physics/universe",
+      "/universe-physics/universe/handwritten",
       "/universe-physics/physics",
       "/human-history/events",
       "/human-history/eras",
@@ -98,6 +102,16 @@ describe("sitemap emission", () => {
     ]) {
       expect(urls).not.toContain(`${SITE_URL}${redirecting}`);
     }
+  });
+
+  it("lists every lab that has a page of its own", () => {
+    const urls = new Set(sitemap().map((entry) => entry.url));
+    const standalone = LAB_GROUPS.flatMap((group) => group.labs)
+      .map((lab) => lab.href)
+      .filter((href) => !/[?#]/.test(href));
+    expect(standalone.length).toBeGreaterThan(30);
+    expect(standalone.filter((href) => !urls.has(`${SITE_URL}${href}`))).toEqual([]);
+    expect([...urls].filter((url) => /[?#]/.test(url))).toEqual([]);
   });
 
   it("lists the history event, figure and era detail pages", () => {
@@ -382,8 +396,14 @@ describe("sitemap emission", () => {
         entries.find(({ url }) => url === `${SITE_URL}/life-science/${section}/${slug}`)
       ).toMatchObject({ lastModified: expected });
     }
+    // A registry-only species (no prose file) carries no editorial date. Picked
+    // from the catalog so the check survives the next species feature.
+    const registryOnly = getSpeciesCatalog().find(
+      ({ slug }) => !existsSync(join(getDomainContentDir("life-science"), "species", `${slug}.mdx`))
+    );
+    expect(registryOnly).toBeDefined();
     expect(
-      entries.find(({ url }) => url === `${SITE_URL}/life-science/species/tiktaalik`)
+      entries.find(({ url }) => url === `${SITE_URL}/life-science/species/${registryOnly!.slug}`)
     ).not.toHaveProperty("lastModified");
   });
 

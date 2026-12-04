@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { EconomicsSimulationLinks } from "../../EconomicsSimulationLinks";
-import SimulationsPage from "../page";
+import SimulationsPage from "../SimulationsClient";
 
 vi.mock("next/dynamic", () => ({
   default: () => () => <button type="button">模拟操作</button>,

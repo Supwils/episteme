@@ -7,10 +7,72 @@ import { MoleculeViewer } from "../MoleculeViewer";
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  sessionStorage.clear();
   delete (globalThis as { molstar?: unknown }).molstar;
 });
 
+/** Pretends the document was first loaded at `loadedAt` and soft-navigated to `current`. */
+function stubDocument(loadedAt: string, current: string) {
+  const reload = vi.fn();
+  vi.spyOn(performance, "getEntriesByType").mockReturnValue([
+    { name: `https://episteme.test${loadedAt}` } as PerformanceEntry,
+  ]);
+  vi.stubGlobal("location", {
+    href: `https://episteme.test${current}`,
+    pathname: current,
+    reload,
+  });
+  return reload;
+}
+
 describe("MoleculeViewer", () => {
+  it("reloads once when the document arrived under a policy that blocks Mol*", async () => {
+    const create = vi.fn();
+    (globalThis as { molstar?: unknown }).molstar = { Viewer: { create } };
+    const reload = stubDocument("/", "/molecules");
+
+    render(<MoleculeViewer pdbId="1MBN" title="肌红蛋白" />);
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: /查看 3D 结构/ })));
+
+    expect(reload).toHaveBeenCalledTimes(1);
+    expect(create).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem("episteme:molstar-resume")).toBe("1MBN");
+  });
+
+  it("opens the requested structure after that reload, and only that one", async () => {
+    const viewer = { loadPdb: vi.fn(() => Promise.resolve()), dispose: vi.fn() };
+    const create = vi.fn().mockResolvedValue(viewer);
+    (globalThis as { molstar?: unknown }).molstar = { Viewer: { create } };
+    const reload = stubDocument("/molecules", "/molecules");
+    sessionStorage.setItem("episteme:molstar-resume", "1MBN");
+
+    render(
+      <>
+        <MoleculeViewer pdbId="1ZNI" title="胰岛素" />
+        <MoleculeViewer pdbId="1MBN" title="肌红蛋白" />
+      </>
+    );
+
+    await vi.waitFor(() => expect(viewer.loadPdb).toHaveBeenCalledWith("1MBN"));
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(reload).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem("episteme:molstar-resume")).toBeNull();
+  });
+
+  it("loads in place when the document already carries the Mol* policy", async () => {
+    const viewer = { loadPdb: vi.fn(() => Promise.resolve()), dispose: vi.fn() };
+    const create = vi.fn().mockResolvedValue(viewer);
+    (globalThis as { molstar?: unknown }).molstar = { Viewer: { create } };
+    const reload = stubDocument("/chemistry/substances/proteins-chemistry", "/molecules");
+
+    render(<MoleculeViewer pdbId="1MBN" title="肌红蛋白" />);
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: /查看 3D 结构/ })));
+
+    await vi.waitFor(() => expect(viewer.loadPdb).toHaveBeenCalledWith("1MBN"));
+    expect(reload).not.toHaveBeenCalled();
+  });
+
   it("keeps the same button focused through loading and a failed load", async () => {
     const article = createKnowledgeSection("chemistry", "substances").getBySlug(
       "proteins-chemistry"

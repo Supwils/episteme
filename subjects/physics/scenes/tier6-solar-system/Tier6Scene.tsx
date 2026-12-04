@@ -3,7 +3,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type ComponentProps } from "react";
 import { AdditiveBlending, BackSide, type Group, type Mesh } from "three";
-import { getTierContent } from "@/subjects/physics/lib/tier-content";
+import content from "@/content/universe-physics/cosmos/T6";
 import { hash01 } from "@/subjects/physics/lib/noise";
 import { StarPoints } from "@/subjects/physics/components/three/StarPoints";
 import { VolumeBillboard } from "@/subjects/physics/components/volumetric/VolumeBillboard";
@@ -186,7 +186,7 @@ export function Tier6Scene({ opacity = 1, ...groupProps }: Props) {
   const reducedMotion = useUiStore((s) => s.reducedMotion);
 
   const built = useMemo(() => buildSolarSystem(), []);
-  const markers = useMemo(() => getTierContent("T6")?.markers ?? [], []);
+  const markers = useMemo(() => content.markers ?? [], []);
 
   useEffect(() => {
     preloadPlanetTextures(PLANET_TEXTURE_KEYS);
