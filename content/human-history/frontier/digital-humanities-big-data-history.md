@@ -3,7 +3,7 @@ summary: "算法扩大的是史学家能扫过的文献范围，结论仍要交�
 title: 数字人文与大数据史学——用算法丈量历史
 title_en: Digital Humanities and Big Data History — Measuring the Past with Algorithms
 status: published
-updated: 2026-06-12
+updated: 2026-12-11
 category: 数字史学
 horizon: 2020s
 order: 4
@@ -58,13 +58,13 @@ Google Books Ngram Viewer 是迄今最广为人知的数字史学工具。通过
 
 Seshat 全球史数据库（Seshat: Global History Databank）是数字史学中野心最大的系统性尝试之一。由生态学家兼历史学家 Peter Turchin 于 2011 年发起，联合人类学家、历史学家、考古学家共同构建，其目标是：**将人类有记录的 1 万年历史中，数百个政体的社会复杂度指标量化成可统计分析的数据集**。
 
-Seshat 的数据点涵盖政体的地理范围、人口、军事技术、税收制度、法律体系、宗教制度、识字率、货币使用等数十个变量，每个数据点都有文献来源和可信度评级。2020 年发布的"Equinox2020"数据集，包含 400 余个世界各地政体的系统数据，时间跨度从公元前 4000 年到 1900 年；2022 年，该数据集在 Zenodo 正式归档发布（Seshat Data 1.0）[^seshat_data]。
+Seshat 记录了各个政体在不同时期的人口、疆域、税收、宗教制度和货币使用等情况。使用这些资料时，先要确定研究者选了哪个版本。2020 年，Turchin 等人发表了 Equinox2020 的发布说明。这份时间序列只选取了数据库中的一部分政体和变量。数据库后来增补的材料未必在这份快照里[^seshat_data]。
 
-Turchin 团队用这批数据测试的一个关键假说是：**"结构-人口理论"（structural-demographic theory）**——即国家内部的社会不稳定性（内战、革命、政治暴力）周期性涌现，与精英过度生产（elite overproduction）、国家财政压力和人口压力之间存在系统性关联，与欧亚各地区的多个历史案例吻合。
+Turchin 还用**结构人口理论**（structural-demographic theory）研究社会不稳定。他特别关注有意竞争精英职位的人数和可用职位之间的差距，以及财政压力和普通人生活状况的变化。若要用历史记录检验这种解释，得先说明怎样从史料估计竞争者和职位的数量，又怎样比较不同时期的社会冲突。
 
-2023 年，Turchin 的著作《末日》（_End Times: Elites, Counter-Elites, and the Path of Political Disintegration_，Penguin Press）将这一框架应用于当代美国，引发史学界新一轮争论。诺贝尔经济学奖得主 Angus Deaton 称其"消息灵通、令人信服、令人恐惧"；但批评者也指出，该书回避了可被证伪的具体预测，在科学意义上的"预测"力度有限[^endtimes]。
+2023 年，Turchin 在 _End Times_ 一书中用这一理论讨论当代美国。出版社收录了经济学家 Angus Deaton 对这本书的推荐语[^endtimes]。读者若想检验书中的预测，可以问一个更具体的问题。用哪个年份以前的资料确定模型，留下哪一段时期的事件检验它？
 
-**Seshat 的伦理争议**。2022 年，围绕"道德化宗教的兴起是否推动了大社会的出现"这一假说，Seshat 团队在 _Religion, Brain & Behavior_ 发表了相互商榷的多篇论文，暴露了数据编码的主观性：不同研究团队对同一历史政体的"宗教制度"指标，有时给出截然不同的评分。量化的精确外表下，编码者的文化背景和理论预设不可避免地影响结果。
+**一处空白到底意味着什么？** 2019 年，Whitehouse 等人在 _Nature_ 发表论文，讨论大型复杂社会与监督道德行为的神灵信仰何者在先。2021 年，Beheim 等人指出，原分析把缺少相关记载的情况按已知不存在处理，结论受到这种编码方式的影响。原论文作者随后[撤回了这篇论文](https://www.nature.com/articles/s41586-021-03656-3)，在撤稿说明里讨论了缺失数据问题。
 
 ## 文本挖掘与历史语料库的新可能
 
@@ -82,7 +82,7 @@ Turchin 团队用这批数据测试的一个关键假说是：**"结构-人口�
 
 历史事件是有语境的单一事件（idiographic），而量化分析假设跨案例的可比性。把公元前 500 年的雅典民主与公元 1300 年的英国议会制度放入同一个"民主化程度"变量中，真的有意义吗？不同文化对"同一"制度的理解可能截然不同，编码者的判断不可避免地引入了解读偏差。
 
-Seshat 的批评者指出，该项目的编码系统依赖专家判断，而专家的背景（主要是西方学术体系训练的历史学家和人类学家）会系统性地影响哪些特征被认为"重要"、如何理解"复杂性"。这不是数字问题，而是认识论问题——量化的精确外表下，掩盖了分类框架本身的偏见。
+以 Seshat 引起的争论为例，假设某地最早留下的文字已经记载了这种信仰。这份文献能证明当时有人持有这种信仰，却不能单凭更早的记录缺失，断言那时没有人相信。如果大型政体留下的文字更丰富，文献首次提及的时间还可能受记录条件影响。
 
 这与"全球史与去殖民史学"中关于欧洲中心主义的讨论直接相连。
 
@@ -117,7 +117,7 @@ Seshat 的批评者指出，该项目的编码系统依赖专家判断，而专�
 
 - **非文字文化的数字史学**：大量人类历史在文字出现之前，或在不使用书写的文化中展开。对这些群体，语料库分析完全无效。如何将口述历史、物质文化、基因组数据整合进量化框架，是尚未解决的方法论挑战。
 - **网络分析的时间维度**：现有的历史网络分析大多是"静态快照"，难以捕捉关系随时间的动态演变。时序网络分析方法仍在发展中。
-- **可重复性危机**：心理学和经济学的"可重复性危机"（replication crisis）是否会蔓延到数字史学？当一项研究的结论依赖大量编码决策时，不同团队重新分析同一原始数据，有时会得出不同结论。Seshat 的"道德化宗教"假说之争（2022 年）已经提供了一个具体案例。
+- **缺失值与复算**。复核 Seshat 研究时，可以把“有证据表明不存在”和“目前没有记录”列为两类。先分别计数，再看合并这两类会怎样改变社会复杂化与信仰出现的先后顺序。读者可以对照 [Beheim 等人的重分析](https://doi.org/10.1038/s41586-021-03655-4)和原作者的撤稿说明。
 - **数字鸿沟与语言偏见**：当前数字史学工具主要针对英文、法文、德文、拉丁文语料库。阿拉伯文、波斯文、汉文、梵文等语料库的数字化程度和 NLP 工具支持仍然滞后，这在方法层面重现了传统史学的欧洲中心偏见。
 
 ### 同一个模型，为什么能同时报 15.9% 和 8.9%？
@@ -139,15 +139,15 @@ Seshat 的批评者指出，该项目的编码系统依赖专家判断，而专�
 ## 参考文献
 
 - Michel, J.-B. et al. "Quantitative Analysis of Culture Using Millions of Digitized Books." _Science_ 331, 176–182 (2011). DOI:10.1126/science.1199644
-- Turchin, P. et al. "Equinox2020 Seshat Data Release." _Cliodynamics_ 11(1), 41–50 (2020).
+- Turchin, P. et al. [The Equinox2020 Seshat Data Release](https://doi.org/10.21237/c7clio11148620). _Cliodynamics_ 11(1), 2020.
 - Turchin, Peter. _Ages of Discord: A Structural-Demographic Analysis of American History_. Beresta Books, 2016.
 - Turchin, Peter. _End Times: Elites, Counter-Elites, and the Path of Political Disintegration_. Penguin Press, 2023.
 - Schich, M. et al. "A network framework of cultural history." _Science_ 345, 558–562 (2014). DOI:10.1126/science.1240064
 - Graham, S., Milligan, I. & Weingart, S. _Exploring Big Historical Data: The Historian's Macroscope_. Imperial College Press, 2015.（数字史学方法论入门）
 - Hitchcock, T. & Turkel, W. J. "The Old Bailey Proceedings, 1674–1913: Text Mining for Evidence of Court Bias." _Literary and Linguistic Computing_ 31(1), 1–22 (2016).
 - Humphries et al. [“Unlocking the Archives.”](https://arxiv.org/html/2411.03340v1) arXiv:2411.03340v1（2024）。
-- Benam, M. et al. Seshat Data 1.0. Zenodo (2022). DOI: 10.5281/zenodo.7270260.（Seshat 数据集首次正式归档发布）
+- Beheim, B. et al. [Treatment of missing data determined conclusions regarding moralizing gods](https://doi.org/10.1038/s41586-021-03655-4). _Nature_ 595, E29–E34 (2021).
 
-[^seshat_data]: Benam, M. et al. Seshat Data 1.0, Zenodo (2022)：包含 400 余个政体、公元前 4000 年至 1900 年的系统数据，每条数据有文献来源与可信度评级。
+[^seshat_data]: [研究团队的发布说明](https://peterturchin.com/publications/the-equinox2020-seshat-data-release/)列出 Equinox2020 的版本名称，并说明研究者如何选定政体和变量。
 
-[^endtimes]: Turchin, P. _End Times: Elites, Counter-Elites, and the Path of Political Disintegration._ Penguin Press, 2023. Angus Deaton 评价引自出版商宣传材料；批评性评论见 _The Economist_、_New Statesman_ 等媒体（2023 年下半年）。
+[^endtimes]: Turchin, P. [_End Times: Elites, Counter-Elites, and the Path of Political Disintegration_](https://www.penguinrandomhouse.com/books/703238/end-times-by-peter-turchin/9780593490501/). Penguin Press, 2023. 推荐语见出版方书页。

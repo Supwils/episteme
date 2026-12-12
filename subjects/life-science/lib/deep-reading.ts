@@ -164,7 +164,7 @@ const DEEP_READING_DATA: Record<string, DeepReadingProps> = {
   },
   smilodon: {
     introduction:
-      "剑齿虎（Smilodon）是更新世（约250万–1万年前）美洲的标志性掠食者。它并非现代虎的近亲，而是猫科中已灭绝的剑齿虎亚科代表，以一对长达约18厘米的上犬齿闻名。",
+      "剑齿虎（Smilodon）是更新世（约250万–1万年前）美洲的标志性掠食者。它并非现代虎的近亲，而是猫科中已灭绝的剑齿虎亚科代表，以一对长而侧扁的上犬齿闻名。",
     sections: [
       {
         title: "剑齿的用法与咬杀机制",

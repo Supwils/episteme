@@ -2973,7 +2973,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2030,
     "title": "通用人工智能（AGI）预期",
-    "desc": "AI达到人类水平的通用智能，可能彻底改变所有行业",
+    "desc": "2030 年情景讨论。做成一项任务与胜任整个职业，相隔多远？",
     "era": "future",
     "region": "global",
     "cat": "science",
@@ -2995,7 +2995,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2035,
     "title": "碳中和关键节点",
-    "desc": "全球主要经济体承诺实现碳中和，能源转型加速",
+    "desc": "2035 年情景讨论。怎样判断一条减排路径走到了哪里？",
     "era": "future",
     "region": "global",
     "cat": "economy",
@@ -3017,7 +3017,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2040,
     "title": "基因编辑时代",
-    "desc": "CRISPR等技术使人类能够精准修改基因，治愈遗传疾病",
+    "desc": "2040 年情景讨论。从一项治疗获批到患者普遍受益，需要哪些证据？",
     "era": "future",
     "region": "global",
     "cat": "science",
@@ -3028,7 +3028,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2045,
     "title": "量子计算突破",
-    "desc": "量子计算机解决经典计算机无法处理的问题",
+    "desc": "2045 年情景讨论。量子纠错实验和通用计算之间还有哪些距离？",
     "era": "future",
     "region": "global",
     "cat": "science",
@@ -3039,7 +3039,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2050,
     "title": "火星殖民",
-    "desc": "乐观情景里的火星永久定居，年份高度不确定",
+    "desc": "2050 年情景讨论。火星上已经制出了氧气，离长期驻留还有多远？",
     "era": "future",
     "region": "global",
     "cat": "science",
@@ -3050,7 +3050,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2060,
     "title": "核聚变商业化",
-    "desc": "点火不等于商业电站，年份仍不确定",
+    "desc": "2060 年情景讨论。一次实验释放的能量，怎样才能变成电网收到的电？",
     "era": "future",
     "region": "global",
     "cat": "science",
@@ -3061,7 +3061,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2080,
     "title": "脑机接口普及",
-    "desc": "人类思维与计算机直接连接，增强认知能力",
+    "desc": "2080 年情景讨论。实验中恢复沟通的能力，能说明什么？",
     "era": "future",
     "region": "global",
     "cat": "science",
@@ -3072,7 +3072,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2100,
     "title": "星际文明雏形",
-    "desc": "人类文明可能成为跨行星物种",
+    "desc": "2100 年情景讨论。离开地球、越过日球层顶和抵达另一颗恒星有何区别？",
     "era": "future",
     "region": "global",
     "cat": "science",

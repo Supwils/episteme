@@ -3,7 +3,7 @@ title: Blum–Micali 1984：离散对数硬核怎样迭代成密码学伪随机�
 title_en: "How to Generate Cryptographically Strong Sequences of Pseudorandom Bits"
 summary: "1984年Blum与Micali证明离散对数有硬核比特，并把单向置换迭代成密码学上强伪随机的比特序列；本文澄清硬核不是输出里的某个坐标，并讲反向输出下一比特的构造。"
 status: published
-updated: 2026-09-18
+updated: 2026-12-11
 category: 计算理论
 order: 83
 field: 计算复杂性
@@ -35,7 +35,7 @@ related:
 
 # Blum–Micali 1984：离散对数硬核怎样迭代成密码学伪随机比特
 
-1984 年 11 月，《SIAM Journal on Computing》第 13 卷第 4 期刊出曼纽尔·布卢姆（Manuel Blum）与西尔维奥·米卡利（Silvio Micali）的《How to Generate Cryptographically Strong Sequences of Pseudorandom Bits》，页码 850 至 864。DOI 为 10.1137/0213053。会议先行本上两位作者单位都印作加州大学伯克利分校计算机科学部。本页的对象是这份**已印行的十五页期刊论文**：在离散对数困难的前提下，把单向置换上的一枚硬核比特正向迭代、再按相反次序吐出，得到对多项式时间观察者下一比特不可预测的比特串。课堂所称「布卢姆–米卡利发生器」，封面钉在这份 SIAM 文本上。它不是人物评传，也不是把密钥流焊进产品的说明书。
+1984 年 11 月，《SIAM Journal on Computing》第 13 卷第 4 期刊出曼纽尔·布卢姆（Manuel Blum）与西尔维奥·米卡利（Silvio Micali）的《How to Generate Cryptographically Strong Sequences of Pseudorandom Bits》，页码 850 至 864。DOI 为 10.1137/0213053。会议先行本上两位作者单位都印作加州大学伯克利分校计算机科学部。本页的对象是这份**已印行的十五页期刊论文**：在离散对数困难的前提下，把单向置换上的一枚硬核比特正向迭代、再按相反次序吐出，得到对多项式时间观察者下一比特不可预测的比特串。课堂所称「布卢姆–米卡利发生器」，封面钉在这份 SIAM 文本上。
 
 封面是 1984 年这份十五页，不是 1982 年 11 月 3 日至 5 日在伊利诺伊州芝加哥举行的第二十三届计算机科学基础年会（FOCS）会议录页码 112 至 117 的同名先行本。那一篇 DOI 为 10.1109/SFCS.1982.72，六页摘要已经写出离散对数上的硬核与发生器，却不是本页封面。同一本 1982 年 FOCS 里，页码 80 至 91 是姚期智的[[yao-1982-trapdoor-functions|陷门函数论文]]，DOI 为 10.1109/SFCS.1982.45。两篇同年宣读、页码不同：姚期智给出任意单向置换、异或放大与计算不可区分；本页给出离散指数上的一条具体发生器。把「1982 年 FOCS 的伪随机」收成一句，会把两份印刷焊成一次页码。
 
@@ -97,7 +97,7 @@ related:
 - Andrew C. Yao, "Theory and Application of Trapdoor Functions", *Proceedings of the 23rd Annual Symposium on Foundations of Computer Science*, 1982, pp. 80–91. DOI: 10.1109/SFCS.1982.45. —— 同一届 FOCS 的邻居：不可区分、异或放大，以及任意单向置换上的发生器。
 - Oded Goldreich & Leonid A. Levin, "A Hard-Core Predicate for all One-Way Functions", *Proceedings of the 21st Annual ACM Symposium on Theory of Computing*, 1989, pp. 25–32. DOI: 10.1145/73007.73010. —— 后年邻居：任意单向函数上的内积硬核，不必再点名离散对数。
 - Shafi Goldwasser, Silvio Micali & Charles Rackoff, "The Knowledge Complexity of Interactive Proof-Systems", *Proceedings of the 17th Annual ACM Symposium on Theory of Computing*, 1985, pp. 291–304. DOI: 10.1145/22145.22178. —— 把不可区分从发生器输出搬到证明对话；作者里有米卡利，封面不是硬核迭代。
-- Noam Nisan & Avi Wigderson, "Hardness vs Randomness", *Journal of Computer and System Sciences* 49(2), 1994, pp. 149–167. DOI: 10.1006/jcss.1994.1039. —— 后年邻居：把假设降到指数时间难近似的快速发生器。
+- Noam Nisan & Avi Wigderson, "Hardness vs Randomness", *Journal of Computer and System Sciences* 49(2), 1994, pp. 149–167. DOI: 10.1016/S0022-0000(05)80043-1. —— 后年邻居：把假设降到指数时间难近似的快速发生器。
 - Russell Impagliazzo & Avi Wigderson, "P = BPP if E Requires Exponential Circuits: Derandomizing the XOR Lemma", *Proceedings of the 29th Annual ACM Symposium on Theory of Computing*, 1997, pp. 220–229. DOI: 10.1145/258533.258590. —— 去随机异或引理，并从最坏情形指数电路走向 $P=\mathrm{BPP}$。
 - Leonard Adleman, "Two Theorems on Random Polynomial Time", *Proceedings of the 19th Annual Symposium on Foundations of Computer Science*, 1978, pp. 75–83. DOI: 10.1109/SFCS.1978.37. —— 无条件的非均匀邻居：随机多项式时间具有小电路。
 - Whitfield Diffie & Martin E. Hellman, "New Directions in Cryptography", *IEEE Transactions on Information Theory* 22(6), 1976, pp. 644–654. DOI: 10.1109/TIT.1976.1055638. —— 离散对数作为公钥硬度的先行文本，不是本页封面。

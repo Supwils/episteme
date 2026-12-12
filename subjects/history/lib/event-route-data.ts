@@ -1,7 +1,4 @@
-import {
-  getHistoryEventSummary,
-  type HistoryEraId,
-} from "./history-catalog";
+import { getHistoryEventSummary, type HistoryEraId } from "./history-catalog";
 import type { EventRelation } from "./event-relationships";
 
 export interface EventPage {
@@ -34,6 +31,7 @@ export interface EnrichedEvent {
     author: string;
     title: string;
     titleEn?: string;
+    url?: string;
     year: number;
   }[];
 }
@@ -42,43 +40,38 @@ type EventRouteModule = {
   EVENT_ROUTE_RECORDS: Record<string, EnrichedEvent>;
 };
 
-const eventRouteLoaders: Record<
-  HistoryEraId,
-  () => Promise<EventRouteModule>
-> = {
+const eventRouteLoaders: Record<HistoryEraId, () => Promise<EventRouteModule>> = {
   prehistoric: () =>
-    import(
-      "@/content/human-history/data/generated/event-route-prehistoric.js"
-    ).then((loaded) => loaded as unknown as EventRouteModule),
+    import("@/content/human-history/data/generated/event-route-prehistoric.js").then(
+      (loaded) => loaded as unknown as EventRouteModule
+    ),
   classical: () =>
     import("@/content/human-history/data/generated/event-route-classical.js").then(
-      (loaded) => loaded as unknown as EventRouteModule,
+      (loaded) => loaded as unknown as EventRouteModule
     ),
   medieval: () =>
     import("@/content/human-history/data/generated/event-route-medieval.js").then(
-      (loaded) => loaded as unknown as EventRouteModule,
+      (loaded) => loaded as unknown as EventRouteModule
     ),
   earlyModern: () =>
-    import(
-      "@/content/human-history/data/generated/event-route-earlyModern.js"
-    ).then((loaded) => loaded as unknown as EventRouteModule),
+    import("@/content/human-history/data/generated/event-route-earlyModern.js").then(
+      (loaded) => loaded as unknown as EventRouteModule
+    ),
   modern: () =>
     import("@/content/human-history/data/generated/event-route-modern.js").then(
-      (loaded) => loaded as unknown as EventRouteModule,
+      (loaded) => loaded as unknown as EventRouteModule
     ),
   contemporary: () =>
-    import(
-      "@/content/human-history/data/generated/event-route-contemporary.js"
-    ).then((loaded) => loaded as unknown as EventRouteModule),
+    import("@/content/human-history/data/generated/event-route-contemporary.js").then(
+      (loaded) => loaded as unknown as EventRouteModule
+    ),
   future: () =>
     import("@/content/human-history/data/generated/event-route-future.js").then(
-      (loaded) => loaded as unknown as EventRouteModule,
+      (loaded) => loaded as unknown as EventRouteModule
     ),
 };
 
-export async function getEventRouteRecord(
-  title: string,
-): Promise<EnrichedEvent | undefined> {
+export async function getEventRouteRecord(title: string): Promise<EnrichedEvent | undefined> {
   const summary = getHistoryEventSummary(title);
   if (!summary) return undefined;
   const routeModule = await eventRouteLoaders[summary.era]();

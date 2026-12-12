@@ -913,7 +913,7 @@ export const ERA_4_7_EVENTS: TimelineEvent[] = [
         {
           title: "农业的起源",
           content: [
-            "最早的农业实践出现在约1.2万年前的新月沃地（今伊拉克、叙利亚、土耳其一带），那里的人类开始驯化小麦、大麦、豌豆和绵羊。几乎同时，中国长江流域的人类开始驯化水稻，黄河流域开始驯化粟。约7000年前，中美洲的人类开始驯化玉米。",
+            "最早的农业实践出现在约1.2万年前的新月沃地（今伊拉克、叙利亚、土耳其一带），那里的人类开始驯化小麦、大麦、豌豆和绵羊。几乎同时，中国长江流域的人类开始驯化水稻，黄河流域开始驯化粟。墨西哥巴尔萨斯河谷的考古证据表明，约 8,700 年前当地已有玉米。这个年代告诉我们玉米当时已经出现，驯化从何时开始还需其他证据。",
             "农业革命的触发因素仍有争议。气候变化（末次冰期结束后）可能改变了植被分布；人口增长可能迫使人类寻找新的食物来源；某些植物（如小麦和水稻）的自然特征（大种子、易于栽培）也可能促进了驯化。最可能的是多种因素共同作用的结果。",
           ],
         },
@@ -932,6 +932,15 @@ export const ERA_4_7_EVENTS: TimelineEvent[] = [
           year: 1997,
           title: "Guns, Germs, and Steel: The Fates of Human Societies",
           journal: "W.W. Norton & Company",
+        },
+        {
+          id: "piperno-2009-maize",
+          authors: "Piperno, D.R. et al.",
+          year: 2009,
+          title:
+            "Starch grain and phytolith evidence for early ninth millennium B.P. maize from the Central Balsas River Valley, Mexico",
+          journal: "PNAS",
+          doi: "10.1073/pnas.0812525106",
         },
         {
           id: "fuller-2014",

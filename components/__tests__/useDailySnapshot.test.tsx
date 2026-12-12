@@ -146,6 +146,60 @@ describe("daily snapshot lifetime", () => {
     expect(fetcher).toHaveBeenCalledTimes(2);
   });
 
+  it("refreshes a shuffled issue when sleep crosses the server deadline without advancing performance.now", async () => {
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(response(BEFORE, "1000"))
+      .mockResolvedValueOnce(response(AFTER));
+    vi.stubGlobal("fetch", fetcher);
+    const { result } = fixture();
+    await act(async () => {
+      await result.current.load("/api/daily/shuffle?offset=1");
+    });
+    const beforeSleep = performance.now();
+    vi.setSystemTime(new Date("2026-12-31T16:30:00Z"));
+    expect(performance.now()).toBe(beforeSleep);
+    await act(async () => document.dispatchEvent(new Event("visibilitychange")));
+    expect(result.current.snapshot).toEqual(AFTER);
+    expect(result.current.isDefault).toBe(true);
+  });
+
+  it("does not defer a failed wake-up request until the old timer finishes", async () => {
+    vi.setSystemTime(new Date("2026-12-31T12:00:00Z"));
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockRejectedValueOnce(new TypeError("offline"))
+      .mockResolvedValueOnce(response(AFTER));
+    vi.stubGlobal("fetch", fetcher);
+    const { result } = fixture();
+    vi.setSystemTime(new Date("2026-12-31T16:30:00Z"));
+    await act(async () => document.dispatchEvent(new Event("visibilitychange")));
+    expect(fetcher).toHaveBeenCalledOnce();
+    await act(() => vi.advanceTimersByTimeAsync(30_000));
+    expect(result.current.snapshot).toEqual(AFTER);
+  });
+
+  it("revalidates once when browser navigation restores a frozen document", async () => {
+    let finish!: (response: Response) => void;
+    const fetcher = vi.fn<typeof fetch>(
+      () =>
+        new Promise((resolve) => {
+          finish = resolve;
+        })
+    );
+    vi.stubGlobal("fetch", fetcher);
+    const { result } = fixture();
+    vi.setSystemTime(new Date("2026-12-31T16:30:00Z"));
+    act(() => window.dispatchEvent(new Event("pageshow")));
+    expect(fetcher).toHaveBeenCalledOnce();
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    act(() => document.dispatchEvent(new Event("visibilitychange")));
+    act(() => window.dispatchEvent(new Event("online")));
+    expect(fetcher).toHaveBeenCalledOnce();
+    await act(async () => finish(response()));
+    expect(result.current.snapshot).toEqual(AFTER);
+  });
+
   it("does not let a delayed previous-day shuffle overwrite a newer daily snapshot", async () => {
     let finish!: (value: Response) => void;
     const delayed = new Promise<Response>((resolve) => {

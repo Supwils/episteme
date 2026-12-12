@@ -3,7 +3,7 @@ title: Toda 1991：多项式层次怎样被一次 #P 询问送进确定性多项
 title_en: "PP is as Hard as the Polynomial-Time Hierarchy"
 summary: "1991年户田诚之助证明，整个多项式层次都能用一次#P询问在确定性多项式时间内解决；本文讲多数、奇偶与隔离如何把交替量词收成一次计数，并澄清这并不意味着P等于NP。"
 status: published
-updated: 2026-09-15
+updated: 2026-12-11
 category: 计算理论
 order: 77
 field: 计算复杂性
@@ -30,7 +30,7 @@ related:
 
 # Toda 1991：多项式层次怎样被一次 #P 询问送进确定性多项式时间
 
-1991 年 10 月，《SIAM 计算杂志》（*SIAM Journal on Computing*）第 20 卷第 5 期刊出户田诚之助（Seinosuke Toda）的《PP is as Hard as the Polynomial-Time Hierarchy》，页码 865 至 877。DOI 为 10.1137/0220053。本页的对象是这份**已印行的十三页期刊论文**：迈耶–斯托克迈耶的多项式层次 $\mathrm{PH}$ 里每一个集合，都可在确定性多项式时间内图灵归约到 $\mathrm{PP}$ 中的某个集合；层次也落在有界错误概率算子作用在奇偶类之上的 $\mathrm{BP}\cdot\oplus\mathrm{P}$ 里。课堂把它写成 $\mathrm{PH}\subseteq\mathrm{P}^{\#\mathrm{P}}$：整座层次可以被一次计数询问加上多项式后处理吞掉。标题里的「一样硬」是归约方向上的硬度——$\mathrm{PP}$ 对层次困难——不是「$\mathrm{PP}$ 等于层次」，更不是「$P=NP$」。期刊文本不是人物评传。书目陷阱必须写在第一段：封面是 1991 年这份 SIAM 期刊，不是 1989 年 10 月 30 日至 11 月 1 日在北卡罗来纳研究三角园举行的第三十届 FOCS 会议录里那六页《On the Computational Power of PP and $\oplus$P》（页码 514 至 519，DOI 为 10.1109/SFCS.1989.63527）。会议录把作者单位印作东京电气通信大学。先行本与期刊是先印与展开，不是同一印刷。它也不是 1992 年户田与荻原伦太郎那篇把更多计数类钉到层次上的 SIAM 续作。
+1991 年 10 月，《SIAM 计算杂志》（*SIAM Journal on Computing*）第 20 卷第 5 期刊出户田诚之助（Seinosuke Toda）的《PP is as Hard as the Polynomial-Time Hierarchy》，页码 865 至 877。DOI 为 10.1137/0220053。本页的对象是这份**已印行的十三页期刊论文**：迈耶–斯托克迈耶的多项式层次 $\mathrm{PH}$ 里每一个集合，都可在确定性多项式时间内图灵归约到 $\mathrm{PP}$ 中的某个集合；层次也落在有界错误概率算子作用在奇偶类之上的 $\mathrm{BP}\cdot\oplus\mathrm{P}$ 里。课堂把它写成 $\mathrm{PH}\subseteq\mathrm{P}^{\#\mathrm{P}}$：整座层次可以被一次计数询问加上多项式后处理吞掉。标题里的「一样硬」是归约方向上的硬度——$\mathrm{PP}$ 对层次困难——不是「$\mathrm{PP}$ 等于层次」，更不是「$P=NP$」。户田早在 1989 年的第三十届 FOCS 上就发表了[六页的会议论文](https://doi.org/10.1109/SFCS.1989.63527)，题为《On the Computational Power of PP and $\oplus$P》，见会议录第 514 至 519 页。这里按 1991 年期刊版的次序读证明。1992 年，户田与 Mitsunori Ogiwara 又在[后续论文](https://doi.org/10.1137/0221023)中讨论了更多计数类。
 
 它不是 [[counting-complexity|计数复杂度]] 的总览。总览已经把 $\#\mathrm{P}$、户田定理、FPRAS 与 Holant 收成一张学科地图；本页只抽出地图上 1991 年这一枚钉子，钉子的形状是层次对一次计数询问的包含，不是近似抽样，也不是平面二聚体的多项式岛屿。它不是 [[valiant-1979-permanent|瓦利安特一九七九年积和式论文]]：那十三页把 0-1 积和式写成 $\#\mathrm{P}$ 完全，对象是计数函数本身的完全性，不是层次与多数表决之间的归约。它不是 [[cook-1971-np-completeness|库克一九七一年论文]]，不是 [[ladner-1975-np-intermediate|拉德纳一九七五年论文]]，不是 [[karp-lipton-1980|卡普–利普顿一九八〇年论文]]。卡普–利普顿给的是条件句：若 SAT 有多项式电路，层次坍到第二层；本页给的是无条件包含：层次已经住进 $\mathrm{P}^{\mathrm{PP}}$，坍缩会不会发生仍开放。它不是 [[baker-gill-solovay-1975|贝克–吉尔–索洛维一九七五年论文]]：相对化问黑箱模拟还灵不灵；本页问一次计数神谕能吞下多少量词。它更不是概率可验证明。本页不把隔离哈希、个数多项式或多数表决写成归约习题，也不提供如何装配询问机、如何消锁、如何去攻一个系统的步骤。
 
@@ -38,7 +38,7 @@ related:
 
 第一层误解把标题听成「因此 $P=NP$」，或听成已经证明多项式层次坍缩。原文给的是包含。$\mathrm{PH}\subseteq\mathrm{P}^{\#\mathrm{P}}$ 说的是：层次里任意一个语言，都可以交给一台确定性多项式时间机器，这台机器对某个 $\#\mathrm{P}$ 函数作询问——教学上强调一次——再在多项式时间内把读到的整数翻译成是或否。它没有把 SAT 送进均匀的 $P$，也没有把 $\Sigma_2$ 与 $\Pi_2$ 焊成同一层。若那个 $\#\mathrm{P}$ 函数本身可在确定性多项式时间内算出，层次才会跟着塌向 $P$；那是一条更强、也未被给出的句子。把「一次询问够用」听成「询问已经不必发」，会把一次神谕包含收成一次算法。本页没有、也不声称已经裁决 $P$ 对 $NP$。
 
-第二层误解把 1989 年 FOCS 与 1991 年 SIAM 焊成一次印刷，或把先行本误记成 STOC。会议六页的标题谈 $\mathrm{PP}$ 与 $\oplus\mathrm{P}$ 的计算能力；期刊十三页把装置写全，并多写出更强的一句：$\mathrm{PP}^{\mathrm{PH}}$ 里的每个集合仍可图灵归约到 $\mathrm{PP}$ 中的某个集合。文件名取 1991，是课堂标准名称钉在期刊上；1989 年是先行，不是把同一十三页再印一遍。把两份焊在一句里，会把一次展开收成一次重印。
+第二层误解是把 1991 年的期刊版当作 1989 年 FOCS 会议论文的重印。会议六页的标题谈 $\mathrm{PP}$ 与 $\oplus\mathrm{P}$ 的计算能力；期刊十三页把装置写全，并多写出更强的一句：$\mathrm{PP}^{\mathrm{PH}}$ 里的每个集合仍可图灵归约到 $\mathrm{PP}$ 中的某个集合。引用这个更强的结论时，应指向 1991 年的期刊版。
 
 第三层误解把 $\#\mathrm{P}$、$\mathrm{PP}$ 与 $\oplus\mathrm{P}$ 听成同一个类，或把「数接受路径」听成「多数可满足」的别名。$\#\mathrm{P}$ 是函数类：输出一个整数，即多项式时间非确定性机器的接受计算条数。$\mathrm{PP}$ 是语言类：接受路径是否过半，课堂例子是多数 SAT。$\oplus\mathrm{P}$ 是语言类：接受路径条数是否为奇数。三个对象可以共用同一台非确定性机器，读数的窗口不同。函数神谕一次返回整个整数，奇偶与过半都可以从中读出；语言神谕 $\mathrm{PP}$ 只回答是或否，标题的硬度钉在对这种多数语言的图灵归约上。把三个符号叠成一句话，会把一次类型区分收成一次别名。
 
@@ -92,7 +92,7 @@ Toda 1991 年的结果把多项式层次可计算的语言纳入能使用计数�
 - John Gill, "Computational Complexity of Probabilistic Turing Machines", *SIAM Journal on Computing* 6(4), 1977, pp. 675–695. DOI: 10.1137/0206049. —— $\mathrm{PP}$ 作为无界错误多数表决的期刊定义。
 - C. H. Papadimitriou & S. Zachos, "Two Remarks on the Power of Counting", in *Proceedings of the 6th GI-Conference on Theoretical Computer Science*, LNCS 145, Springer, 1983, pp. 269–276. —— $\oplus\mathrm{P}$ 作为奇偶计数类的来源之一。
 - A. R. Meyer & L. J. Stockmeyer, "The Equivalence Problem for Regular Expressions with Squaring Requires Exponential Space", *Proceedings of the 13th IEEE Symposium on Switching and Automata Theory*, 1972, pp. 125–129. DOI: 10.1109/SWAT.1972.29. —— 多项式层次的来源。
-- L. J. Stockmeyer, "The Polynomial-Time Hierarchy", *Theoretical Computer Science* 3, 1977, pp. 1–22. DOI: 10.1016/0304-3975(76)90061-X. —— 层次的期刊文本。
+- L. J. Stockmeyer, "The Polynomial-Time Hierarchy", *Theoretical Computer Science* 3(1), 1976, pp. 1–22. DOI: 10.1016/0304-3975(76)90061-X. —— 层次的期刊文本。
 - Stephen A. Cook, "The Complexity of Theorem-Proving Procedures", *Proceedings of the 3rd Annual ACM Symposium on Theory of Computing*, 1971, pp. 151–158. DOI: 10.1145/800157.805047. —— 存在性编译，隔离从这里把「有没有」改写成「零个还是一个」。
 - Richard M. Karp & Richard J. Lipton, "Some Connections between Nonuniform and Uniform Complexity Classes", *Proceedings of the 12th Annual ACM Symposium on Theory of Computing*, 1980, pp. 302–309. DOI: 10.1145/800141.804678. —— 另一条关于层次的条件句，用以标明坍缩与包含不是同一句话。
 

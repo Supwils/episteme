@@ -170,7 +170,7 @@ export const MESOZOIC_SPECIES: Species[] = [
     nameEn: "Velociraptor",
     era: "中生代",
     period: "7500万年前",
-    keyTraits: ["羽毛覆盖", "镰刀状爪", "群居猎食"],
+    keyTraits: ["羽毛覆盖", "镰刀状爪"],
     taxonomy: { kingdom: "动物界", phylum: "脊索动物门", class: "蜥臀目" },
     extinct: true,
   },

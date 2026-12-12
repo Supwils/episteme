@@ -61,23 +61,8 @@ describe("curiosity registry", () => {
     }
   });
 
-  it("requires a source on every new-domain and coincidence card", () => {
-    const newDomains = new Set([
-      "chemistry",
-      "medicine",
-      "earth-science",
-      "engineering",
-      "linguistics",
-      "sociology",
-      "law",
-      "arts",
-      "literature",
-      "religion",
-      "anthropology",
-      "education",
-    ]);
+  it("requires a source on every curiosity card", () => {
     const missing = getAllCuriosities()
-      .filter((item) => newDomains.has(item.subject) || isCrossDomainCuriosity(item))
       .filter((item) => !item.source?.trim())
       .map((item) => `${item.subject}:${item.id}`);
     expect(missing).toEqual([]);

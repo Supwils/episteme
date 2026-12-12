@@ -3,12 +3,12 @@ title: 手语人工智能的系统偏差：识别手势，不等于理解语言
 title_en: Systemic Bias in Sign-Language AI
 summary: "许多手语翻译演示只识别孤立手形，丢掉面部表情、空间指代与语序；2024 年聋人研究者主导的分析指出议程、代表性与标注上的系统偏差。"
 status: published
-updated: 2026-08-07
+updated: 2026-12-11
 category: 手语与技术
 horizon: 2024–2030
 order: 1
 tags: [手语, 人工智能, 数据偏差, 聋人主导, 多模态语料]
-researchers: [Deaf-led Sign Language AI researchers, Amanda Duarte, Danielle Bragg]
+researchers: [Aashaka Desai, Maartje De Meulder, Katherine Atwell, Danielle Bragg]
 institutions: [ACL SignLang Workshop, Rochester Institute of Technology, Microsoft Research]
 related: [language-data-sovereignty, typology-sampling-bias]
 ---
@@ -74,8 +74,8 @@ ASL Citizen 的正式数据说明把 52 名签者分进训练、验证、测试�
 
 ## 参考文献
 
-- De Meulder, M. et al. _Systemic Biases in Sign Language AI Research: A Deaf-Led Call to Reevaluate Research Agendas._ LREC-COLING SignLang Workshop 2024. DOI: 10.48550/arXiv.2403.02563.
-- Duarte, A. et al. _Studying and Mitigating Biases in Sign Language Understanding Models._ EMNLP 2024. DOI: 10.18653/v1/2024.emnlp-main.17.
+- Desai, A. et al. _Systemic Biases in Sign Language AI Research: A Deaf-Led Call to Reevaluate Research Agendas._ [LREC-COLING SignLang Workshop 2024, 54–65](https://aclanthology.org/2024.signlang-1.6/).
+- Atwell, K., Bragg, D. & Alikhani, M. _Studying and Mitigating Biases in Sign Language Understanding Models._ EMNLP 2024. DOI: 10.18653/v1/2024.emnlp-main.17.
 - Desai, A. et al. _ASL Citizen: A Community-Sourced Dataset for Advancing Isolated Sign Language Recognition._ NeurIPS 2023. DOI: 10.48550/arXiv.2304.05934.
 - Bragg, D. et al. _Sign Language Recognition, Generation, and Translation: An Interdisciplinary Perspective._ ASSETS 2019. DOI: 10.1145/3308561.3353774.
 

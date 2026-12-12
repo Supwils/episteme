@@ -3,7 +3,7 @@ title: Gilbert–Lynch 2002：异步网上原子寄存器无法既可用又抗�
 title_en: "Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services"
 summary: "2002年吉尔伯特与林奇证明了布鲁尔猜想：在异步网络中，原子寄存器无法同时保证可用并容忍分区；本文澄清CAP不是三选二的开关，其中的C也不是事务一致性。"
 status: published
-updated: 2026-09-15
+updated: 2026-12-11
 category: 计算理论
 order: 47
 field: 分布式理论 · CAP · 原子一致性
@@ -99,4 +99,4 @@ related:
 - 与 [[herlihy-wing-1990|线性化]] 对读：先看单对象历史怎样被收成顺序规格，再看这份规格在丢信执行里为什么不能与全称可用性叠在一起。
 - 与 [[flp-fischer-lynch-paterson-1985|FLP]] 对读：先分清「终将投递的延迟加一次停机」与「组件之间的邮件丢失」，再看终止与原子寄存器各从哪一条前提长出来。
 - 与 [[dynamo-eventually-consistent|Dynamo]] 对读：最终一致换的是规格，不是对定理 1 的反例；N、R、W 是工程参数，不是 2002 年的量词。
-- Daniel J. Abadi, "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story", *IEEE Computer* 45(2), 2012, pp. 37–42. DOI: 10.1109/MC.2012.19. —— PACELC 把无分区时的延迟—一致权衡单独写出，用作本页明确不覆盖的那一条轴。
+- Daniel J. Abadi, "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story", *IEEE Computer* 45(2), 2012, pp. 37–42. DOI: 10.1109/MC.2012.33. —— PACELC 把无分区时的延迟—一致权衡单独写出，用作本页明确不覆盖的那一条轴。

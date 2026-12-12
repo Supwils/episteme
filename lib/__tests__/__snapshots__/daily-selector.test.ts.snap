@@ -39,10 +39,10 @@ exports[`getDailySelected (characterization) > is stable for 2026-01-15 offset 0
     "url": "/earth-science/concepts/plate-boundaries",
   },
   "economics": {
-    "description": "IMF正式成立，监督国际货币体系。",
+    "description": "《国际货币基金协定》生效，国际货币基金组织正式成立。它在 1947 年 3 月 1 日开始运作。",
     "title": "国际货币基金组织成立",
     "url": "/economics/case-studies/bretton-woods",
-    "year": 1947,
+    "year": 1945,
   },
   "education": {
     "description": "国际测评比较的是抽样与试卷设计下的表现，不能直接写成国民素质。",
@@ -121,8 +121,8 @@ exports[`getDailySelected (characterization) > is stable for 2026-01-15 offset 0
     "url": "/political-science/frontier/democratic-backsliding",
   },
   "psychology": {
-    "description": "所罗门·阿希进行经典的从众效应实验。",
-    "title": "阿希从众实验",
+    "description": "阿希用判断线段长短的任务，研究多数人的错误答案会怎样影响个人判断。",
+    "title": "阿希报告从众研究",
     "url": "/psychology/experiments/asch-conformity",
     "year": 1951,
   },
@@ -403,10 +403,10 @@ exports[`getDailySelected (characterization) > is stable for 2026-03-14 offset 1
     "url": "/political-science/frontier/democratic-backsliding",
   },
   "psychology": {
-    "description": "米哈里·契克森米哈赖的心流理论被广泛接受。",
-    "title": "契克森米哈赖心流理论普及",
+    "description": "米哈里·契克森米哈赖在书中探讨人全神贯注于一项活动时的体验。",
+    "title": "契克森米哈赖出版《心流》",
     "url": "/psychology/theorists/mihaly-csikszentmihalyi",
-    "year": 2000,
+    "year": 1990,
   },
   "question": "人类探索太空的意义是什么？",
   "religion": {
@@ -462,7 +462,7 @@ exports[`getDailySelected (characterization) > is stable for 2026-06-16 offset 0
     "url": "/earth-science/frontier/climate-tipping-points",
   },
   "economics": {
-    "description": "美国股市暴跌，大萧条开始。",
+    "description": "美国股市再次暴跌。经济衰退在股灾之前已经开始，随后进一步加深。",
     "title": "黑色星期二",
     "url": "/economics/case-studies/great-depression",
     "year": 1929,
@@ -533,8 +533,8 @@ exports[`getDailySelected (characterization) > is stable for 2026-06-16 offset 0
     "url": "/political-science/international-relations/realism-ir",
   },
   "psychology": {
-    "description": "华生和雷纳进行经典条件反射情绪实验。",
-    "title": "小阿尔伯特实验",
+    "description": "华生和雷纳发表单个婴儿的条件性情绪反应研究。个案结果能否推广，以及实验伦理，后来都受到质疑。",
+    "title": "小阿尔伯特实验报告发表",
     "url": "/psychology/theorists/john-watson",
     "year": 1920,
   },
@@ -652,10 +652,10 @@ exports[`getDailySelected (characterization) > is stable for 2026-06-16 offset 2
     "year": 1564,
   },
   "physics": {
-    "description": "V-2火箭成为第一个到达太空边缘的人造物体。",
-    "title": "V-2火箭首次发射",
+    "description": "一台随高空飞行器升空的摄影机从约 105 公里高处拍下地球。这比人造卫星从轨道获得地球影像早了十多年。",
+    "title": "从太空拍摄地球",
     "url": "/engineering/machines/space-engineering",
-    "year": 1945,
+    "year": 1946,
   },
   "politicalScience": {
     "description": "谁拥有最终的、不可分割的决断权？从博丹到当代，主权概念一直是政治秩序的根问题。",
@@ -663,8 +663,8 @@ exports[`getDailySelected (characterization) > is stable for 2026-06-16 offset 2
     "url": "/political-science/concepts/sovereignty",
   },
   "psychology": {
-    "description": "伊万·巴甫洛夫因消化生理学研究获得诺贝尔奖。",
-    "title": "巴甫洛夫获诺贝尔奖",
+    "description": "伊万·巴甫洛夫在诺贝尔演讲中介绍消化生理学研究。",
+    "title": "巴甫洛夫发表诺贝尔演讲",
     "url": "/psychology/theorists/ivan-pavlov",
     "year": 1904,
   },
@@ -722,10 +722,10 @@ exports[`getDailySelected (characterization) > is stable for 2026-12-25 offset 0
     "url": "/earth-science/concepts/earth-interior",
   },
   "economics": {
-    "description": "IMF正式成立，监督国际货币体系。",
+    "description": "《国际货币基金协定》生效，国际货币基金组织正式成立。它在 1947 年 3 月 1 日开始运作。",
     "title": "国际货币基金组织成立",
     "url": "/economics/case-studies/bretton-woods",
-    "year": 1947,
+    "year": 1945,
   },
   "education": {
     "description": "国际测评比较的是抽样与试卷设计下的表现，不能直接写成国民素质。",
@@ -797,8 +797,8 @@ exports[`getDailySelected (characterization) > is stable for 2026-12-25 offset 0
     },
   ],
   "philosophy": {
-    "description": "经典物理学奠基人，自然哲学的革新者",
-    "title": "牛顿出生",
+    "description": "当时英格兰沿用儒略历，牛顿的生日是 1642 年 12 月 25 日，换算为公历是 1643 年 1 月 4 日。",
+    "title": "牛顿出生（儒略历）",
     "url": "/mathematics/mathematicians/newton",
     "year": 1642,
   },
@@ -814,10 +814,10 @@ exports[`getDailySelected (characterization) > is stable for 2026-12-25 offset 0
     "url": "/political-science/isms/populism",
   },
   "psychology": {
-    "description": "弗洛伊德出版《梦的解析》，开创精神分析学。",
+    "description": "弗洛伊德的《梦的解析》于 1899 年问世，扉页印的却是 1900 年。",
     "title": "《梦的解析》出版",
     "url": "/psychology/theorists/sigmund-freud",
-    "year": 1900,
+    "year": 1899,
   },
   "question": "人工智能能真正理解美吗？",
   "religion": {

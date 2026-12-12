@@ -7,12 +7,26 @@ import { relative } from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import sitemap from "../app/sitemap";
+import {
+  EventDetailPages,
+  EventFacts,
+  EventLongDesc,
+  EventQuote,
+  EventReferences,
+} from "../app/human-history/events/[slug]/EventDetailSections";
 import { KATEX_OPTIONS } from "../components/markdown/katex-options";
 import { PRODUCTION_SITE_URL } from "../lib/constants";
 import { parseMatter } from "../lib/content-article";
 import { DOMAIN_IDENTITIES } from "../lib/domain-identity";
 import { collectArticleSources } from "../lib/search/article-sources";
+import { CUISINE_SECTION, CUISINE_TITLE } from "../lib/world-cuisine-identity";
+import { getTierContent, tierFromSlug } from "../subjects/cosmology/lib/tiers";
 import { ERAS } from "../subjects/history/lib/eras";
+import { getEventRouteRecord } from "../subjects/history/lib/event-route-data";
+import { getFigureRouteRecord } from "../subjects/history/lib/figure-route-data";
+import { getTimelineEventById } from "../subjects/life-science/lib/timeline-events";
+import { tierFromRoutePath } from "../subjects/physics/lib/section";
+import { loadTierContent } from "../subjects/physics/lib/tier-content";
 
 type Article = {
   id: string;
@@ -23,11 +37,28 @@ type Article = {
 
 type Review = { note: string; hash: string; base: string; fullReview: boolean };
 
+// A shared source file may supply hundreds of pages. Hash the record the route reads.
+async function structuredSource(path: string) {
+  const slug = decodeURIComponent(path.split("/").at(-1)!);
+  if (path.startsWith("/human-history/events/")) return getEventRouteRecord(slug);
+  if (path.startsWith("/human-history/figures/")) return getFigureRouteRecord(slug);
+  if (path.startsWith("/human-history/eras/")) return ERAS.find((era) => era.id === slug);
+  if (path.startsWith("/life-science/timeline/")) return getTimelineEventById(slug);
+  if (path.startsWith("/cosmology/universe/")) {
+    const tier = tierFromSlug(slug);
+    return tier && getTierContent(tier);
+  }
+  const tier = tierFromRoutePath(path);
+  return tier && loadTierContent(tier);
+}
+
 function readReviewRows(section: string) {
-  return new Map(Array.from(
-    section.matchAll(/^\| `(A\d+)` \| (.+) \| `([a-f0-9]{64})` \|$/gm),
-    ([, id, note, hash]) => [id!, { note: note!, hash: hash! }] as const,
-  ));
+  return new Map(
+    Array.from(
+      section.matchAll(/^\| `([AP]\d+)` \| (.+) \| `([a-f0-9]{64})` \|$/gm),
+      ([, id, note, hash]) => [id!, { note: note!, hash: hash! }] as const
+    )
+  );
 }
 
 function readLedger() {
@@ -41,19 +72,29 @@ function readLedger() {
     const [current = "", full = ""] = round.split(/\n## 全文复核记录\n/);
     const base = current.match(/本轮差异对照版本为 `([a-f0-9]{40})`/)?.[1];
     assert(base, "An article review round is missing its Git baseline");
-    for (const [id, row] of readReviewRows(current)) reviews.set(id, { ...row, base, fullReview: false });
-    for (const [id, row] of readReviewRows(full)) reviews.set(id, { ...row, base, fullReview: true });
+    for (const [id, row] of readReviewRows(current))
+      reviews.set(id, { ...row, base, fullReview: false });
+    for (const [id, row] of readReviewRows(full))
+      reviews.set(id, { ...row, base, fullReview: true });
   }
 
   const files = Array.from(
     inventory.matchAll(/^- \[([ x])\] `(A\d+)` `([^`]+)` `([^`]+)` `[a-f0-9]{64}`$/gm),
-    ([, checked, id, file, path]) => ({ id: id!, path: path!, file: file!, earlier: checked === "x" }),
+    ([, checked, id, file, path]) => ({
+      id: id!,
+      path: path!,
+      file: file!,
+      earlier: checked === "x",
+    })
   );
   const structured = Array.from(
     inventory.matchAll(/^- \[([ x])\] `(P\d+)` `([^`]+)` · 结构化正文(?:已审|待审)$/gm),
-    ([, checked, id, path]) => ({ id: id!, path: path!, earlier: checked === "x" }),
+    ([, checked, id, path]) => ({ id: id!, path: path!, earlier: checked === "x" })
   );
-  assert(files.length && structured.length && reviews.size, "The article review ledger is incomplete");
+  assert(
+    files.length && structured.length && reviews.size,
+    "The article review ledger is incomplete"
+  );
   return { files, structured, reviews };
 }
 
@@ -65,12 +106,29 @@ function readChanges(base: string, files: string[]) {
   for (let offset = 0; offset < files.length; offset += batchSize) {
     const batch = files.slice(offset, offset + batchSize);
     const git = (...args: string[]) =>
-      execFileSync("git", ["--literal-pathspecs", "-c", "core.quotePath=false", "diff",
-        "--no-ext-diff", "--no-textconv", "--no-renames", "--no-color",
-        "--diff-algorithm=myers", "--indent-heuristic", ...args, base, "--", ...batch], {
-        encoding: "utf8",
-        maxBuffer: 8 * 1024 * 1024,
-      });
+      execFileSync(
+        "git",
+        [
+          "--literal-pathspecs",
+          "-c",
+          "core.quotePath=false",
+          "diff",
+          "--no-ext-diff",
+          "--no-textconv",
+          "--no-renames",
+          "--no-color",
+          "--diff-algorithm=myers",
+          "--indent-heuristic",
+          ...args,
+          base,
+          "--",
+          ...batch,
+        ],
+        {
+          encoding: "utf8",
+          maxBuffer: 8 * 1024 * 1024,
+        }
+      );
     for (const row of git("--numstat", "-z").split("\0").filter(Boolean)) {
       const [added, removed, file] = row.split("\t");
       assert(file && /^\d+$/.test(added ?? "") && /^\d+$/.test(removed ?? ""), row);
@@ -117,20 +175,53 @@ async function main() {
     paths.push(file);
     filesByBase.set(review.base, paths);
   }
-  const changes = new Map(Array.from(filesByBase, ([base, paths]) => [base, readChanges(base, paths)]));
+  const changes = new Map(
+    Array.from(filesByBase, ([base, paths]) => [base, readChanges(base, paths)])
+  );
   const MarkdownRenderer = await importArticleRenderer();
-  const sources = new Map(collectArticleSources().map(({ file, url }) => [relative(process.cwd(), file), url]));
+  const sources = new Map(
+    collectArticleSources().map(({ file, url }) => [relative(process.cwd(), file), url])
+  );
   const normalize = (path: string) => new URL(path, PRODUCTION_SITE_URL).pathname;
   const publishedPaths = new Set((await sitemap()).map(({ url }) => new URL(url).pathname));
-  const searchIndex: { docs: { u: string; t: string; s?: string; k: string }[] } =
-    JSON.parse(readFileSync("public/search-index.json", "utf8"));
-  const titles = new Map(
-    searchIndex.docs.filter(({ u, k }) => !u.includes("#") && k !== "curiosity")
-      .map(({ u, t, s }) => [normalize(u), { title: t, subtitle: s }]),
+  const searchIndex: { docs: { u: string; t: string; s?: string; k: string }[] } = JSON.parse(
+    readFileSync("public/search-index.json", "utf8")
   );
-  for (const { id, name } of ERAS) titles.set(`/human-history/eras/${id}`, { title: name, subtitle: undefined });
-  const domains = DOMAIN_IDENTITIES.map(({ id, title }) => ({ id, title }));
+  const titles = new Map(
+    searchIndex.docs
+      .filter(({ u, k }) => !u.includes("#") && k !== "curiosity")
+      .map(({ u, t, s }) => [normalize(u), { title: t, subtitle: s }])
+  );
+  for (const { id, name } of ERAS)
+    titles.set(`/human-history/eras/${id}`, { title: name, subtitle: undefined });
+  const domains = [
+    ...DOMAIN_IDENTITIES.map(({ id, title }) => ({ id, title })),
+    { id: CUISINE_SECTION, title: CUISINE_TITLE },
+  ];
   const checkedReviews = new Set<string>();
+  const structuredHashes = new Map<string, string>();
+  const eventPreviews = new Map<string, string>();
+  for (const { id, path } of structured) {
+    const record = await structuredSource(path);
+    assert(record, `No structured source for ${id} ${path}`);
+    const hash = createHash("sha256").update(JSON.stringify(record)).digest("hex");
+    structuredHashes.set(id, hash);
+    if (reviews.get(id)?.hash === hash && "relatedEvents" in record && "figureLinks" in record) {
+      eventPreviews.set(
+        id,
+        renderToStaticMarkup(
+          React.createElement(
+            React.Fragment,
+            null,
+            React.createElement("p", null, record.desc),
+            ...[EventQuote, EventDetailPages, EventLongDesc, EventFacts, EventReferences].map(
+              (section) => React.createElement(section, { event: record })
+            )
+          )
+        )
+      );
+    }
+  }
 
   const articles = ([...files, ...structured] as Article[]).map(({ id, path, file, earlier }) => {
     const canonical = normalize(path);
@@ -143,32 +234,65 @@ async function main() {
     const label = titles.get(canonical);
     assert(label?.title, `No article title for ${canonical}`);
     const domain = path.split("/")[1];
-    assert(domains.some(({ id }) => id === domain), `Unknown domain: ${canonical}`);
+    assert(
+      domains.some(({ id }) => id === domain),
+      `Unknown domain: ${canonical}`
+    );
     const review = reviews.get(id);
     const fullReview = review?.fullReview ?? false;
     const comparison = review && changes.get(review.base);
     const change = file && comparison ? comparison.counts.get(file) : undefined;
     const patch = file && comparison ? comparison.patches.get(file) : undefined;
     const raw = file && review ? readFileSync(file, "utf8") : undefined;
-    const verified = raw === undefined ? undefined : createHash("sha256").update(raw).digest("hex") === review?.hash;
-    const localBody = raw !== undefined && verified
-      ? renderToStaticMarkup(React.createElement(MarkdownRenderer, {
-          content: parseMatter(raw).content,
-          domain,
-        }))
-      : undefined;
+    const sourceHash =
+      raw === undefined ? structuredHashes.get(id) : createHash("sha256").update(raw).digest("hex");
+    const verified = review ? sourceHash === review.hash : undefined;
+    const localBody =
+      raw !== undefined && verified
+        ? renderToStaticMarkup(
+            React.createElement(MarkdownRenderer, {
+              content: parseMatter(raw).content,
+              domain,
+            })
+          )
+        : eventPreviews.get(id);
     if (review) {
-      assert(file && (fullReview || (change && patch)), `Missing Git diff for ${id}`);
+      assert(!file || fullReview || (change && patch), `Missing Git diff for ${id}`);
       checkedReviews.add(id);
     }
-    return { id, path, url: new URL(path, PRODUCTION_SITE_URL).href, domain, ...label,
-      earlier, note: review?.note, fullReview: fullReview && verified, verified, change, patch, localBody };
+    return {
+      id,
+      path,
+      url: new URL(path, PRODUCTION_SITE_URL).href,
+      domain,
+      ...label,
+      earlier,
+      note: review?.note,
+      fullReview: fullReview && verified,
+      verified,
+      structuredHash: structuredHashes.get(id),
+      change,
+      patch,
+      localBody,
+    };
   });
 
   assert.equal(sources.size, 0, "Some article sources are missing from the ledger");
-  assert.equal(checkedReviews.size, reviews.size, "Some reviews are missing from the article inventory");
-  assert.equal(new Set(articles.map(({ id }) => id)).size, articles.length, "Duplicate article IDs");
-  assert.equal(new Set(articles.map(({ url }) => url)).size, articles.length, "Duplicate article URLs");
+  assert.equal(
+    checkedReviews.size,
+    reviews.size,
+    "Some reviews are missing from the article inventory"
+  );
+  assert.equal(
+    new Set(articles.map(({ id }) => id)).size,
+    articles.length,
+    "Duplicate article IDs"
+  );
+  assert.equal(
+    new Set(articles.map(({ url }) => url)).size,
+    articles.length,
+    "Duplicate article URLs"
+  );
   const data = JSON.stringify({ articles, domains })
     .replaceAll("<", "\\u003c")
     .replaceAll("&", "\\u0026");

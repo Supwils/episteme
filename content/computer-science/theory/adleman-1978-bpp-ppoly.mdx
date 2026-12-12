@@ -3,7 +3,7 @@ title: Adleman 1978：可放大的随机性怎样被多项式忠告替换
 title_en: Two Theorems on Random Polynomial Time
 summary: "1978年阿德尔曼在FOCS上证明，可放大的随机多项式时间算法能被多项式长度的忠告替代；本文讲放大与多数票如何让一条忠告对所有等长输入都有效，并辨析它证明了什么、没有覆盖什么。"
 status: published
-updated: 2026-09-15
+updated: 2026-12-11
 category: 计算理论
 order: 76
 field: 计算复杂性
@@ -31,7 +31,7 @@ related:
 
 # Adleman 1978：可放大的随机性怎样被多项式忠告替换
 
-1978 年 10 月 16 日至 18 日，第十九届计算机科学基础年会（FOCS）在密歇根州安阿伯举行。会议录页码 75 至 83 刊出伦纳德·阿德尔曼（Leonard M. Adleman）的《Two Theorems on Random Polynomial Time》。DOI 为 10.1109/SFCS.1978.37。作者单位印作麻省理工学院。本页的对象是这份**已印行的九页会议论文**：随机多项式时间里、错误可以被独立重复压下去的那些语言，在每个输入长度上都有一张多项式规模的确定性电路。后来课堂把它写成 $\mathrm{BPP}\subseteq\mathrm{P/poly}$。印刷标题是「两条定理」；后世几乎只抽出这一条，并给它「阿德尔曼定理」的名字。会议录不是人物评传，也不是同年《ACM 通讯》上那篇 RSA。书目陷阱必须写在第一段：封面年取 1978，是因为这是定理的第一印刷；它不是 1980 年卡普与利普顿的 STOC 文本。
+1978 年 10 月 16 日至 18 日，第十九届计算机科学基础年会（FOCS）在密歇根州安阿伯举行。会议录页码 75 至 83 刊出伦纳德·阿德尔曼（Leonard M. Adleman）的《Two Theorems on Random Polynomial Time》。DOI 为 10.1109/SFCS.1978.37。作者单位印作麻省理工学院。本页的对象是这份**已印行的九页会议论文**：随机多项式时间里、错误可以被独立重复压下去的那些语言，在每个输入长度上都有一张多项式规模的确定性电路。后来课堂把它写成 $\mathrm{BPP}\subseteq\mathrm{P/poly}$。印刷标题是「两条定理」；后世几乎只抽出这一条，并给它「阿德尔曼定理」的名字。两年后，卡普和利普顿在 STOC 上讨论了非均匀电路与复杂性类之间的关系。
 
 它不是 [[karp-lipton-1980|卡普–利普顿一九八〇年论文]]。那八页刊于第十二届 ACM 计算理论年会，页码 302 至 309，DOI 为 10.1145/800141.804678。卡普–利普顿给的是条件句：若 $NP$ 掉进 $\mathrm{P/poly}$，迈耶–斯托克迈耶的多项式层次就坍到第二层。阿德尔曼给的是无条件的正向箭头：随机多项式时间已经住在这个类里。一张电路上界，与「若 SAT 也有小电路则层次出事」，方向相反，不是同一印刷。它不是 [[baker-gill-solovay-1975|贝克–吉尔–索洛维一九七五年论文]]。那十二页刊于 *SIAM Journal on Computing* 第 4 卷第 4 期，页码 431 至 442，DOI 为 10.1137/0204037，不是 *Journal of the ACM*。相对化问的是添上任意同一神谕之后黑箱模拟还灵不灵；本页问的是：不添神谕、只给每个长度一份多项式长的硬币串，随机机器的成员资格能不能被钉死。约翰·吉尔（John Gill）同时出现在 1975 年的神谕论文与 1977 年的概率图灵机论文里，两篇不是同一封面。它不是 [[computational-complexity|计算复杂性]] 地图，不是 [[circuit-complexity|电路复杂度]] 总览，也不是 [[cryptography-foundations|密码学基础]] 总览。地图已经写过「Adleman（1978）的定理已证明 BPP ⊆ P/poly」；本页就是那句话所指的对象。它更不是概率可验证明，也不把交互式证明写成对象。本页不提供如何装配电路、如何抽取生产用的硬币、如何把随机算法改写成产品代码的步骤。
 
@@ -91,7 +91,7 @@ related:
 - L. Adleman, "Two Theorems on Random Polynomial Time", *Proceedings of the 19th Annual Symposium on Foundations of Computer Science*, Ann Arbor, 16–18 October 1978, pp. 75–83. DOI: 10.1109/SFCS.1978.37. —— 本文对象：随机多项式时间具有多项式规模电路；后世课堂写成 $\mathrm{BPP}\subseteq\mathrm{P/poly}$。
 - John Gill, "Computational complexity of probabilistic Turing machines", *SIAM Journal on Computing* 6(4), 1977, pp. 675–695. DOI: 10.1137/0206049. —— 双侧有界错误类 $\mathrm{BPP}$ 的期刊定义；会议先行本为 1974 年 STOC。
 - Leonard Adleman & Kenneth Manders, "Reducibility, randomness, and intractability", *Proceedings of the 9th Annual ACM Symposium on Theory of Computing*, 1977, pp. 151–163. DOI: 10.1145/800105.803405. —— 随机多项式时间类 $R$ 的先行讨论，安阿伯文本所依。
-- J. E. Savage, "Computational Work and Time on Finite Machines", *Journal of the ACM* 19(4), 1972, pp. 660–674. DOI: 10.1145/321707.321718. —— $P$ 中集合具有小电路；忠告被钉死后的摊开所依。
+- J. E. Savage, "Computational Work and Time on Finite Machines", *Journal of the ACM* 19(4), 1972, pp. 660–674. DOI: 10.1145/321724.321731. —— $P$ 中集合具有小电路；忠告被钉死后的摊开所依。
 - Richard M. Karp & Richard J. Lipton, "Some Connections between Nonuniform and Uniform Complexity Classes", *Proceedings of the 12th Annual ACM Symposium on Theory of Computing*, Los Angeles, 28–30 April 1980, pp. 302–309. DOI: 10.1145/800141.804678. —— 反向箭头：若 $NP\subseteq\mathrm{P/poly}$ 则多项式层次坍缩；不是本页封面。
 - T. Baker, J. Gill & R. Solovay, "Relativizations of the P =? NP Question", *SIAM Journal on Computing* 4(4), 1975, pp. 431–442. DOI: 10.1137/0204037. —— 相对化邻居：神谕与忠告不是同一种额外信息；刊于 SIAM，不是 JACM。
 - C. H. Bennett & J. Gill, "Relative to a Random Oracle $P^A \neq NP^A \neq \mathrm{co}\text{-}NP^A$ with Probability 1", *SIAM Journal on Computing* 10(1), 1981, pp. 96–113. DOI: 10.1137/0210008. —— 后年把 $\mathrm{BPP}\subseteq\mathrm{P/poly}$ 写进随机神谕文本；不是 1978 年的第二印刷。

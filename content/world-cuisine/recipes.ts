@@ -677,7 +677,7 @@ export const CUISINE_RECIPES: Readonly<Record<string, CuisineRecipe>> = {
       "想喝稀一点的汤，可少量分次加凉水，调到汤能顺着勺缘流下来。盖好放冰箱冷藏至凉。",
       "分别盛入小碗，按口味加少量黄瓜丁和甜椒丁。",
     ],
-    note: "参考西班牙国家旅游机构收录的安达卢西亚做法缩量。番茄的含水量决定要加多少水，先打匀再调稠度更容易。",
+    note: "西班牙国家旅游机构收录的原方每千克番茄配 100 克面包。这里用半千克番茄，面包比原方减半后的 50 克再少放 5 克。先打匀，再按番茄的含水量加水调稠度。",
     source: {
       title: "西班牙国家旅游机构，安达卢西亚番茄冷汤",
       href: "https://www.spain.info/en/recipe/gazpacho/",

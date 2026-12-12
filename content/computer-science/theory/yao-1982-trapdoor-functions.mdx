@@ -3,7 +3,7 @@ title: Yao 1982：陷门函数怎样把单向置换的硬度放大成假硬币
 title_en: "Theory and Application of Trapdoor Functions"
 summary: "1982年姚期智在FOCS上发表《陷门函数的理论与应用》，用异或引理放大单向置换的硬度，并在其上构造伪随机发生器；本文澄清陷门函数并不等于现成的公钥方案。"
 status: published
-updated: 2026-09-18
+updated: 2026-12-11
 category: 计算理论
 order: 81
 field: 计算复杂性
@@ -35,7 +35,7 @@ related:
 
 # Yao 1982：陷门函数怎样把单向置换的硬度放大成假硬币
 
-1982 年 11 月 3 日至 5 日，第二十三届计算机科学基础年会（FOCS）在伊利诺伊州芝加哥举行。会议录页码 80 至 91 刊出姚期智（Andrew C. Yao）的《Theory and Application of Trapdoor Functions》。DOI 为 10.1109/SFCS.1982.45。作者单位印作加州大学伯克利分校计算机科学部。本页的对象是这份**已印行的十二页会议论文**：用可行计算能够接触到的信息，重写香农式信息论里那一截「看见分布就等于得到信息」；再把陷门函数写成密码学、伪随机发生器与抽象复杂性共用的装置。课堂所称「姚氏异或引理」，以及从单向置换推出的硬度—随机性权衡，封面都钉在这份 FOCS 文本上，而不是钉在后来的综述。它不是人物评传，也不是把密钥流焊进产品的说明书。
+1982 年 11 月 3 日至 5 日，第二十三届计算机科学基础年会（FOCS）在伊利诺伊州芝加哥举行。会议录页码 80 至 91 刊出姚期智（Andrew C. Yao）的《Theory and Application of Trapdoor Functions》。DOI 为 10.1109/SFCS.1982.45。作者单位印作加州大学伯克利分校计算机科学部。本页的对象是这份**已印行的十二页会议论文**：用可行计算能够接触到的信息，重写香农式信息论里那一截「看见分布就等于得到信息」；再把陷门函数写成密码学、伪随机发生器与抽象复杂性共用的装置。课堂所称「姚氏异或引理」，以及从单向置换推出的硬度—随机性权衡，封面都钉在这份 FOCS 文本上，而不是钉在后来的综述。
 
 封面是 1982 年这份十二页，不是 1979 年亚特兰大 STOC 那五页初步报告《Some Complexity Questions Related to Distributive Computing》，页码 209 至 213，DOI 为 10.1145/800135.804414。那一篇把通信写成跨缝比特，对象见 [[yao-1979-communication-complexity|姚期智一九七九年论文]]。同一届芝加哥 FOCS 还另印了姚期智的《Protocols for Secure Computations》，页码 160 至 164，那是百万富翁问题与安全两方计算的邻居，页码不是 80 至 91。封面也不是[[blum-micali-1984|布卢姆与米卡利 1984 年]]《SIAM Journal on Computing》第 13 卷第 4 期页码 850 至 864 的密码学伪随机比特发生器；那一篇期刊 DOI 为 10.1137/0213053，会议先行本就在同一本 1982 年 FOCS 里，页码 112 至 117。布卢姆–米卡利给出的是离散对数上的一条具体发生器；本页给出的是陷门、不可区分、异或放大与「任一单向置换」这一档更宽的理论。它更不是 1994 年《计算机与系统科学杂志》第 49 卷第 2 期页码 149 至 167 的[[nisan-wigderson-1994|尼桑–维格德森期刊]]，也不是 1997 年埃尔帕索 STOC 页码 220 至 229 的[[impagliazzo-wigderson-1997|因帕利亚佐–维格德森论文]]。后两篇把硬度换成随机性时，假设已经降到指数时间里的电路下界；本页的发生器仍然吃单向置换这种密码学硬度。唯一可满足性、瓦利安特与瓦齐拉尼 1986 年那条随机隔离，是邻居：置换的原像唯一，与「把 SAT 压成零个或一个解」不是同一枚钉子。本页不提供如何装配密码、如何抽取生产用的种子、如何去攻一个系统的步骤。
 
@@ -92,9 +92,9 @@ Yao 在 1982 年论文中把伪随机性与有资源上限的预测能力联系�
 
 - Andrew C. Yao, "Theory and Application of Trapdoor Functions", *Proceedings of the 23rd Annual Symposium on Foundations of Computer Science*, Chicago, 3–5 November 1982, pp. 80–91. DOI: 10.1109/SFCS.1982.45. —— 本文对象：计算不可区分、陷门函数、异或放大，以及单向置换上的发生器与亚指数模拟。
 - Andrew C. Yao, "Some Complexity Questions Related to Distributive Computing (Preliminary Report)", *Proceedings of the 11th Annual ACM Symposium on Theory of Computing*, Atlanta, 1979, pp. 209–213. DOI: 10.1145/800135.804414. —— 1979 年通信复杂度封面，用以标明与本页不是同一印刷。
-- Andrew C. Yao, "Protocols for Secure Computations", *Proceedings of the 23rd Annual Symposium on Foundations of Computer Science*, 1982, pp. 160–164. DOI: 10.1109/SFCS.1982.88. —— 同一届 FOCS 的安全两方计算邻居，页码不是 80 至 91。
+- Andrew C. Yao, "Protocols for Secure Computations", *Proceedings of the 23rd Annual Symposium on Foundations of Computer Science*, 1982, pp. 160–164. DOI: 10.1109/SFCS.1982.38. —— 同一届 FOCS 的安全两方计算邻居，页码不是 80 至 91。
 - Manuel Blum & Silvio Micali, "How to Generate Cryptographically Strong Sequences of Pseudorandom Bits", *SIAM Journal on Computing* 13(4), 1984, pp. 850–864. DOI: 10.1137/0213053. —— 离散对数上的密码学发生器；会议先行本为同一本 1982 年 FOCS 页码 112 至 117。
-- Noam Nisan & Avi Wigderson, "Hardness vs Randomness", *Journal of Computer and System Sciences* 49(2), 1994, pp. 149–167. DOI: 10.1006/jcss.1994.1039. —— 后年邻居：把假设降到指数时间难近似的快速发生器。
+- Noam Nisan & Avi Wigderson, "Hardness vs Randomness", *Journal of Computer and System Sciences* 49(2), 1994, pp. 149–167. DOI: 10.1016/S0022-0000(05)80043-1. —— 后年邻居：把假设降到指数时间难近似的快速发生器。
 - Russell Impagliazzo & Avi Wigderson, "P = BPP if E Requires Exponential Circuits: Derandomizing the XOR Lemma", *Proceedings of the 29th Annual ACM Symposium on Theory of Computing*, 1997, pp. 220–229. DOI: 10.1145/258533.258590. —— 去随机本页异或引理，并从最坏情形指数电路走向 $P=\mathrm{BPP}$。
 - Leonard Adleman, "Two Theorems on Random Polynomial Time", *Proceedings of the 19th Annual Symposium on Foundations of Computer Science*, 1978, pp. 75–83. DOI: 10.1109/SFCS.1978.37. —— 无条件的非均匀邻居：随机多项式时间具有小电路。
 - Leonid A. Levin, "One-way Functions and Pseudorandom Generators", *Combinatorica* 7(4), 1987, pp. 357–363. DOI: 10.1007/BF02579323. —— 异或引理第一份完整印刷证明，课堂仍把名字留在 1982 年 FOCS。

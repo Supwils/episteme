@@ -3,7 +3,7 @@ title: Luby–Rackoff 1988：伪随机函数怎样三轮费斯托变成询问下
 title_en: How to Construct Pseudorandom Permutations from Pseudorandom Functions
 summary: "1988年Luby与Rackoff证明，用伪随机函数做三轮费斯托网络，就能得到在询问下仍像随机的置换；本文讲左右两半与费斯托轮，以及三轮与四轮的区别，并澄清它不等于现成的分组密码。"
 status: published
-updated: 2026-09-20
+updated: 2026-12-11
 category: 计算理论
 order: 88
 field: 计算复杂性
@@ -33,7 +33,7 @@ related:
 
 # Luby–Rackoff 1988：伪随机函数怎样三轮费斯托变成询问下仍像随机的置换
 
-1988 年 4 月，《SIAM Journal on Computing》第 17 卷第 2 期刊出迈克尔·卢比（Michael Luby）与查尔斯·拉科夫（Charles Rackoff）的《How to Construct Pseudorandom Permutations from Pseudorandom Functions》，页码 373 至 386。DOI 为 10.1137/0217022。期刊把两位作者单位都印作多伦多大学。本页的对象是这份**已印行的十四页期刊论文**：从一族多项式时间可评估、对选定输入的多项式观察者仍像均匀随机函数的函数出发，用三轮独立的费斯托（Feistel）变换交出一族可逆置换；观察者即使自适应地点名输入、收回输出，仍然不能把它与均匀随机置换分开。四轮则挡住同时拿到逆映射的观察者。课堂所称「Luby–Rackoff」，封面钉在这份 SIAM 文本上。它不是人物评传，也不是分组密码说明书。
+1988 年 4 月，《SIAM Journal on Computing》第 17 卷第 2 期刊出迈克尔·卢比（Michael Luby）与查尔斯·拉科夫（Charles Rackoff）的《How to Construct Pseudorandom Permutations from Pseudorandom Functions》，页码 373 至 386。DOI 为 10.1137/0217022。期刊把两位作者单位都印作多伦多大学。本页的对象是这份**已印行的十四页期刊论文**：从一族多项式时间可评估、对选定输入的多项式观察者仍像均匀随机函数的函数出发，用三轮独立的费斯托（Feistel）变换交出一族可逆置换；观察者即使自适应地点名输入、收回输出，仍然不能把它与均匀随机置换分开。四轮则挡住同时拿到逆映射的观察者。课堂所称「Luby–Rackoff」，封面钉在这份 SIAM 文本上。
 
 封面是 1988 年这份十四页，不是 1986 年 5 月 28 日至 30 日在加州伯克利举行的第十八届 ACM 计算理论年会（STOC）会议录页码 356 至 363 的先行本。那一篇标题是《Pseudo-random Permutation Generators and Cryptographic Composition》，DOI 为 10.1145/12130.12167，ISBN 为 0-89791-193-8。八页摘要已经写出从函数发生器到可逆置换发生器的费斯托合成，并另证部分安全的置换发生器在密码学合成下会更安全；期刊却把标题收到「怎样从伪随机函数构造伪随机置换」。把「一九八六年那篇伪随机置换」收成一句，会把会议摘要与期刊定义焊成一次页码。
 

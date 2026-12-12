@@ -3,7 +3,7 @@ title: Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑�
 title_en: Non-Interactive Zero-Knowledge Proof of Knowledge and Chosen Ciphertext Attack
 summary: "1991年Rackoff与Simon在CRYPTO上把选择密文攻击的时间窗延伸到看见挑战密文之后，并借非交互零知识知识证明来抵御；本文区分午餐时间与自适应攻击，讲抽取与模拟。"
 status: published
-updated: 2026-09-20
+updated: 2026-12-11
 category: 计算理论
 order: 93
 field: 计算复杂性
@@ -29,7 +29,7 @@ related:
 
 # Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后
 
-1991 年 8 月 11 日至 15 日，第十一届国际密码学年会（CRYPTO）在加利福尼亚州圣芭芭拉举行。多伦多大学的查尔斯·拉科夫（Charles Rackoff）与丹尼尔·西蒙（Daniel R. Simon）发表《Non-Interactive Zero-Knowledge Proof of Knowledge and Chosen Ciphertext Attack》。会议录次年由斯普林格收入《Advances in Cryptology — CRYPTO '91》，计算机科学讲义（LNCS）第 576 卷，页码 433 至 444。DOI 为 10.1007/3-540-46766-1_35。主编是琼·费根鲍姆（Joan Feigenbaum）。印刷 ISBN 为 3-540-55188-3。作者单位印作多伦多大学计算机科学系。本页的对象是这份**已印行的十二页会议论文**：选择密文这一档对手，在见到挑战密文之后，仍可对解密手续拥有访问权，只是不能把那条挑战自己再送回去。后来课堂把这一档叫做 CCA2。撑住这扇窗的是非交互的知识证明，不是语言上的非交互零知识。短证书必须能被抽取，见到挑战之后的访问才能在归约里被承接。它不是人物评传，也不是询问解密手续的操作单。
+1991 年 8 月 11 日至 15 日，第十一届国际密码学年会（CRYPTO）在加利福尼亚州圣芭芭拉举行。多伦多大学的查尔斯·拉科夫（Charles Rackoff）与丹尼尔·西蒙（Daniel R. Simon）发表《Non-Interactive Zero-Knowledge Proof of Knowledge and Chosen Ciphertext Attack》。会议录次年由斯普林格收入《Advances in Cryptology — CRYPTO '91》，计算机科学讲义（LNCS）第 576 卷，页码 433 至 444。DOI 为 10.1007/3-540-46766-1_35。主编是琼·费根鲍姆（Joan Feigenbaum）。印刷 ISBN 为 3-540-55188-3。作者单位印作多伦多大学计算机科学系。本页的对象是这份**已印行的十二页会议论文**：选择密文这一档对手，在见到挑战密文之后，仍可对解密手续拥有访问权，只是不能把那条挑战自己再送回去。后来课堂把这一档叫做 CCA2。撑住这扇窗的是非交互的知识证明，不是语言上的非交互零知识。短证书必须能被抽取，见到挑战之后的访问才能在归约里被承接。
 
 封面是圣芭芭拉这份十二页，不是 1990 年 5 月马里兰巴尔的摩第二十二届 ACM 计算理论年会（STOC）页码 427 至 437 的[[naor-yung-1990|纳奥尔–扬选择密文论文]]。那一篇 DOI 为 10.1145/100216.100273，对象是午餐时间：对解密手续的访问权停在见到挑战之前。作者名单、燃料形状、共享随机串都和本页挨着，时间窗却短一截。把「一九九〇到一九九一那两篇选择密文」收成一句，会把午餐时间与自适应焊成一次页码。它也不是 1989 年西雅图第二十一届 STOC 页码 33 至 43 的纳奥尔–扬《Universal One-Way Hash Functions and their Cryptographic Applications》。那一篇 DOI 为 10.1145/73007.73011，对象是通用单向哈希与签名。作者名单里没有拉科夫，封面更不是页码 433 至 444。
 

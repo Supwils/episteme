@@ -160,8 +160,8 @@
     "d": "engineering"
   },
   "/engineering/frontier/infrastructure-digital-twins": {
-    "t": "基础设施数字孪生：什么时候模型才配替真实桥梁作决定",
-    "e": "三维模型不等于数字孪生，只有持续更新、能预测并回到决策的闭环才算；前沿问题是决策者何时、多大程度上可以相信它，NIST 2024 年为此启动研究。",
+    "t": "基础设施数字孪生能帮工程师做哪些桥梁养护决定？",
+    "e": "英国一座铁路桥上，研究者用东侧主梁的数据推算西侧的应变。预测均值更接近实测值，区间却几乎没变窄。这样的模型能帮工程师判断什么？",
     "d": "engineering"
   },
   "/engineering/frontier/low-carbon-cement-circularity": {
@@ -170,8 +170,8 @@
     "d": "engineering"
   },
   "/engineering/frontier/perovskite-silicon-tandem-scale-up": {
-    "t": "钙钛矿—硅叠层光伏：效率纪录怎样穿过二十五年质保",
-    "e": "钙钛矿—硅叠层电池的研究效率已超过单结硅，但小面积纪录不等于能撑过二十五年质保；放大到平方米、长期老化与制造一致性才是工程前沿。",
+    "t": "钙钛矿—硅叠层光伏，效率纪录和二十五年质保之间还差什么？",
+    "e": "一块叠层组件测得 25% 的效率，厂商能据此承诺它二十五年后的输出功率吗？从实验室校准、户外老化到质保条款，看看每份证据能回答什么。",
     "d": "engineering"
   },
   "/engineering/frontier/solid-state-battery-manufacturing": {

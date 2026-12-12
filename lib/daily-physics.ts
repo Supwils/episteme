@@ -1,11 +1,6 @@
-export type DailyEvent = {
-  year: number;
-  month: number;
-  day: number;
-  title: string;
-  description: string;
-  url: string;
-};
+import type { CalendarReading } from "./daily-date";
+
+export type DailyEvent = CalendarReading;
 
 export const PHYSICS_TODAY: DailyEvent[] = [
   {
@@ -13,7 +8,8 @@ export const PHYSICS_TODAY: DailyEvent[] = [
     month: 1,
     day: 4,
     title: "牛顿出生",
-    description: "艾萨克·牛顿出生于英格兰林肯郡，后来提出了万有引力定律和三大运动定律。",
+    description:
+      "牛顿生于英格兰林肯郡。按当地当时的儒略历是 1642 年 12 月 25 日，换成公历是 1643 年 1 月 4 日。",
     url: "/universe-physics/knowledge-base/经典物理--牛顿三大定律",
   },
   {
@@ -26,10 +22,11 @@ export const PHYSICS_TODAY: DailyEvent[] = [
   },
   {
     year: 1905,
-    month: 3,
-    day: 14,
-    title: "爱因斯坦发表狭义相对论",
-    description: "爱因斯坦发表了改变物理学的论文《论动体的电动力学》。",
+    month: 6,
+    day: 30,
+    title: "爱因斯坦提交狭义相对论论文",
+    description:
+      "《物理学年鉴》收到爱因斯坦的《论动体的电动力学》。文中讨论了相对运动的观察者如何测量时间与长度。",
     url: "/universe-physics/knowledge-base/相对论--狭义相对论",
   },
   {
@@ -44,16 +41,16 @@ export const PHYSICS_TODAY: DailyEvent[] = [
     year: 1990,
     month: 2,
     day: 14,
-    title: "旅行者1号拍摄地球照片",
-    description: '旅行者1号在64亿公里外拍摄了著名的"暗淡蓝点"照片。',
+    title: "旅行者 1 号拍摄「暗淡蓝点」",
+    description: "旅行者 1 号在距太阳约 60 亿公里处回望地球。地球在画面中小到不足一个像素。",
     url: "/universe-physics/universe/earth",
   },
   {
     year: 1946,
     month: 2,
     day: 14,
-    title: "ENIAC诞生",
-    description: "世界上第一台通用电子数字计算机ENIAC在宾夕法尼亚大学公布。",
+    title: "ENIAC 公开亮相",
+    description: "宾夕法尼亚大学向公众展示了早期通用电子数字计算机 ENIAC。",
     url: "/computer-science/pioneers/john-von-neumann",
   },
   {
@@ -76,8 +73,9 @@ export const PHYSICS_TODAY: DailyEvent[] = [
     year: 1953,
     month: 4,
     day: 25,
-    title: "DNA双螺旋结构发现",
-    description: "沃森和克里克在《自然》杂志上发表了DNA双螺旋结构的论文。",
+    title: "《自然》刊登 DNA 双螺旋模型",
+    description:
+      "沃森和克里克提出双螺旋结构模型。同一期还刊登了富兰克林和戈斯林、威尔金斯等人的实验研究。",
     url: "/life-science/knowledge-base/人体--DNA与遗传",
   },
   {
@@ -100,32 +98,33 @@ export const PHYSICS_TODAY: DailyEvent[] = [
     year: 1936,
     month: 5,
     day: 28,
-    title: "图灵提出图灵机",
-    description: "阿兰·图灵发表了关于可计算数的论文，奠定了计算机科学基础。",
+    title: "图灵提交可计算数论文",
+    description: "伦敦数学会收到图灵关于可计算数的论文。文中设想的抽象机器后来被称为图灵机。",
     url: "/computer-science/pioneers/alan-turing",
   },
   {
     year: 1919,
     month: 5,
     day: 29,
-    title: "爱因斯坦广义相对论验证",
-    description: "亚瑟·爱丁顿在日食观测中验证了爱因斯坦广义相对论的预测。",
+    title: "日全食期间观测恒星光线偏折",
+    description:
+      "两支观测队分别在普林西比岛和巴西索布拉尔拍摄日全食，比较太阳附近恒星的视位置与参照照片。",
     url: "/universe-physics/knowledge-base/相对论--广义相对论的实验检验",
   },
   {
     year: 1752,
-    month: 6,
-    day: 15,
     title: "富兰克林风筝实验",
-    description: "本杰明·富兰克林进行了著名的风筝实验，证明了闪电是电。",
+    description:
+      "富兰克林用风筝实验研究雷雨云中的电现象。关于这次实验的记述通常将它放在 1752 年 6 月。",
     url: "/universe-physics/knowledge-base/电磁学--coulomb-law-electrostatics",
   },
   {
     year: 2012,
     month: 7,
     day: 4,
-    title: "希格斯玻色子被发现",
-    description: "CERN宣布发现了希格斯玻色子，证实了标准模型的最后一块拼图。",
+    title: "欧洲核子研究中心宣布发现新粒子",
+    description:
+      "ATLAS 和 CMS 两个实验都观测到与希格斯玻色子预期相符的新粒子，研究人员随后继续测量它的性质。",
     url: "/universe-physics/knowledge-base/前沿物理--希格斯玻色子",
   },
   {
@@ -140,8 +139,8 @@ export const PHYSICS_TODAY: DailyEvent[] = [
     year: 1969,
     month: 7,
     day: 20,
-    title: "人类首次登月",
-    description: "阿波罗11号宇航员尼尔·阿姆斯特朗成为第一个踏上月球的人。",
+    title: "阿波罗 11 号登月舱着陆",
+    description: "鹰号登月舱降落在月球静海。按世界时计算，阿姆斯特朗踏上月面时已是 7 月 21 日。",
     url: "/engineering/machines/space-engineering",
   },
   {
@@ -170,10 +169,8 @@ export const PHYSICS_TODAY: DailyEvent[] = [
   },
   {
     year: 1609,
-    month: 8,
-    day: 21,
     title: "伽利略展示望远镜",
-    description: "伽利略向威尼斯商人展示了他的望远镜，开创了天文观测新时代。",
+    description: "伽利略在威尼斯展示改进的望远镜。此后他用这类仪器观察月面和木星的卫星。",
     url: "/universe-physics/knowledge-base/光学--geometric-optics-and-lenses",
   },
   {
@@ -186,10 +183,8 @@ export const PHYSICS_TODAY: DailyEvent[] = [
   },
   {
     year: 1928,
-    month: 9,
-    day: 15,
     title: "弗莱明发现青霉素",
-    description: "亚历山大·弗莱明发现了青霉素，开创了抗生素时代。",
+    description: "弗莱明观察到霉菌周围的细菌生长受到抑制。这一发现距离青霉素用于临床治疗还有多年。",
     url: "/life-science/knowledge-base/医学--抗生素",
   },
   {
@@ -228,24 +223,22 @@ export const PHYSICS_TODAY: DailyEvent[] = [
     year: 1903,
     month: 12,
     day: 17,
-    title: "莱特兄弟首次飞行",
-    description: "莱特兄弟在基蒂霍克实现了人类首次动力飞行。",
+    title: "莱特兄弟完成受控动力飞行",
+    description: "莱特兄弟在北卡罗来纳州完成了有人驾驶、可控制且持续的动力飞机飞行。",
     url: "/engineering/machines/aviation-engineering",
   },
   {
     year: 1895,
     month: 12,
     day: 28,
-    title: "卢米埃尔兄弟首次放映电影",
-    description: "卢米埃尔兄弟在巴黎进行了首次公开电影放映。",
+    title: "卢米埃尔兄弟在巴黎举办售票放映",
+    description: "观众购票进入巴黎大咖啡馆的印度沙龙，观看卢米埃尔兄弟用电影放映机展示的短片。",
     url: "/arts/media/photography-history",
   },
   {
-    year: 1947,
-    month: 12,
-    day: 29,
-    title: "香农发表信息论",
-    description: "克劳德·香农发表了信息论的奠基论文。",
+    year: 1948,
+    title: "香农发表《通信的数学理论》",
+    description: "克劳德·香农的论文分两部分刊于 1948 年 7 月和 10 月的《贝尔系统技术杂志》。",
     url: "/computer-science/pioneers/claude-shannon",
   },
   {
@@ -281,35 +274,36 @@ export const PHYSICS_TODAY: DailyEvent[] = [
     url: "/cosmology/knowledge-base/太阳系--planetary-moons",
   },
   {
-    year: 1961,
-    month: 10,
-    day: 27,
-    title: "苏联试爆沙皇炸弹",
-    description: "苏联试爆了人类历史上最大的核武器——沙皇炸弹。",
+    year: 1942,
+    month: 12,
+    day: 2,
+    title: "芝加哥大学记录首次受控自持核链式反应",
+    description: "费米团队在芝加哥大学完成这项实验，标志着核裂变研究取得进展。",
     url: "/universe-physics/knowledge-base/核物理--nuclear-fission",
   },
   {
     year: 1915,
     month: 11,
     day: 25,
-    title: "爱因斯坦广义相对论",
-    description: "爱因斯坦发表了广义相对论的最终形式。",
+    title: "爱因斯坦报告引力场方程",
+    description: "爱因斯坦向普鲁士科学院报告广义相对论的引力场方程。",
     url: "/universe-physics/knowledge-base/相对论--广义相对论",
   },
   {
     year: 1783,
     month: 11,
     day: 21,
-    title: "首次载人热气球飞行",
-    description: "蒙特戈尔菲耶兄弟在巴黎进行了首次载人热气球飞行。",
+    title: "人类首次乘热气球自由飞行",
+    description:
+      "罗齐耶和阿尔朗德侯爵乘坐蒙戈尔菲耶兄弟设计的热气球，在巴黎上空完成了不系留的载人飞行。",
     url: "/engineering/machines/aviation-engineering",
   },
   {
     year: 1895,
     month: 11,
     day: 27,
-    title: "诺贝尔奖设立",
-    description: "阿尔弗雷德·诺贝尔签署遗嘱，设立诺贝尔奖。",
+    title: "诺贝尔签下设奖遗嘱",
+    description: "阿尔弗雷德·诺贝尔在遗嘱中指定用大部分遗产设奖。首届诺贝尔奖于 1901 年颁发。",
     url: "/human-history/knowledge/事件--工业革命",
   },
   {
@@ -332,8 +326,8 @@ export const PHYSICS_TODAY: DailyEvent[] = [
     year: 1905,
     month: 9,
     day: 27,
-    title: "爱因斯坦发表质能方程",
-    description: "爱因斯坦发表了E=mc²质能等价关系。",
+    title: "爱因斯坦提交质能关系论文",
+    description: "《物理学年鉴》收到爱因斯坦讨论物体惯性与能量关系的论文。",
     url: "/universe-physics/knowledge-base/物理学--质能等价",
   },
   {
@@ -345,11 +339,9 @@ export const PHYSICS_TODAY: DailyEvent[] = [
     url: "/cosmology/knowledge-base/太阳系--terrestrial-planets",
   },
   {
-    year: 1954,
-    month: 9,
-    day: 20,
-    title: "第一台计算机FORTRAN",
-    description: "IBM发布了第一种高级编程语言FORTRAN。",
+    year: 1957,
+    title: "IBM 推出 Fortran 编译器",
+    description: "巴科斯团队开发的编译器把用 Fortran 写成的计算公式转换成机器指令。",
     url: "/computer-science/concepts/compilers",
   },
   {
@@ -363,17 +355,17 @@ export const PHYSICS_TODAY: DailyEvent[] = [
   {
     year: 1958,
     month: 9,
-    day: 11,
-    title: "第一款集成电路",
-    description: "杰克·基尔比发明了第一块集成电路。",
+    day: 12,
+    title: "基尔比演示集成电路原型",
+    description: "杰克·基尔比在得州仪器公司展示了一块能工作的集成电路原型。",
     url: "/universe-physics/knowledge-base/应用物理--晶体管与半导体器件",
   },
   {
     year: 1959,
     month: 9,
-    day: 14,
-    title: "月球2号撞击月球",
-    description: "苏联月球2号成为第一个到达月球表面的人造物体。",
+    day: 13,
+    title: "月球 2 号抵达月面",
+    description: "按世界时计算，苏联月球 2 号在 9 月 13 日撞击月球，成为首个抵达月面的人造物体。",
     url: "/engineering/machines/space-engineering",
   },
   {
@@ -393,19 +385,20 @@ export const PHYSICS_TODAY: DailyEvent[] = [
     url: "/cosmology/knowledge-base/太阳系--terrestrial-planets",
   },
   {
-    year: 1945,
-    month: 9,
-    day: 10,
-    title: "V-2火箭首次发射",
-    description: "V-2火箭成为第一个到达太空边缘的人造物体。",
+    year: 1946,
+    month: 10,
+    day: 24,
+    title: "从太空拍摄地球",
+    description:
+      "一台随高空飞行器升空的摄影机从约 105 公里高处拍下地球。这比人造卫星从轨道获得地球影像早了十多年。",
     url: "/engineering/machines/space-engineering",
   },
   {
     year: 1957,
     month: 11,
     day: 3,
-    title: "莱卡太空狗",
-    description: "苏联发射了第一只进入太空的动物——莱卡犬。",
+    title: "莱卡进入地球轨道",
+    description: "莱卡犬随斯普特尼克 2 号进入地球轨道，成为首只绕地球飞行的动物。",
     url: "/engineering/machines/space-engineering",
   },
   {
@@ -435,9 +428,9 @@ export const PHYSICS_TODAY: DailyEvent[] = [
   {
     year: 1959,
     month: 8,
-    day: 7,
-    title: "探索者6号拍地球照片",
-    description: "探索者6号卫星拍摄了第一张从太空看地球的照片。",
+    day: 14,
+    title: "探索者 6 号从轨道拍摄地球",
+    description: "这颗卫星于 8 月 7 日发射，一周后从地球轨道传回地球影像。",
     url: "/universe-physics/universe/earth",
   },
 ];

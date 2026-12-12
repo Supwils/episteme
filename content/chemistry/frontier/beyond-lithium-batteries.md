@@ -3,7 +3,7 @@ title: 超越锂离子：从材料承诺到可制造电池
 title_en: Beyond Lithium-Ion — From Materials Promise to Manufacturable Batteries
 summary: "高容量材料、实验室扣式电池与吉瓦时产线不是一回事；超越锂离子需要先统一比较尺度，钠离子改变的是供应组合，而不是消灭供应链。"
 status: published
-updated: 2026-07-18
+updated: 2026-12-11
 category: 能源化学
 horizon: 2020s
 order: 1
@@ -206,7 +206,7 @@ IEA 2025 年把固态电池整体描述为大型试验线阶段，并提醒早�
 - Janek, J. & Zeier, W. G. “A Solid Future for Battery Development.” _Nature Energy_ 1, 2016. DOI: 10.1038/nenergy.2016.141.
 - Kasemchainan, J. et al. “Critical Stripping Current Leads to Dendrite Formation on Plating in Lithium Anode Solid Electrolyte Cells.” _Nature Materials_ 18, 2019. DOI: 10.1038/s41563-019-0438-9.
 - Manthiram, A. et al. “Rechargeable Lithium–Sulfur Batteries.” _Chemical Reviews_ 114, 2014. DOI: 10.1021/cr500062v.
-- Liu, Y. et al. “An Experimental Checklist for Reporting Battery Performances.” _ACS Energy Letters_ 6, 2021. DOI: 10.1021/acsenergylett.1c00870.
+- Sun, Y.-K. “An Experimental Checklist for Reporting Battery Performances.” _ACS Energy Letters_ 6(6), 2021, 2187–2189. DOI: 10.1021/acsenergylett.1c00870.
 
 ## 延伸阅读
 

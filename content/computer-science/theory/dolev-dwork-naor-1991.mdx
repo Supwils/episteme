@@ -3,7 +3,7 @@ title: Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出
 title_en: Non-Malleable Cryptography
 summary: "1991年Dolev、Dwork与Naor在STOC上提出非延展性：看见密文后，仍不应能改出明文相关的另一份密文；本文讲这一要求在加密、承诺与知识证明上的同一种形状。"
 status: published
-updated: 2026-09-20
+updated: 2026-12-11
 category: 计算理论
 order: 94
 field: 计算复杂性
@@ -28,9 +28,9 @@ related:
 
 # Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条
 
-1991 年 5 月 5 日至 8 日，第二十三届 ACM 计算理论年会（STOC）在路易斯安那州新奥尔良举行。国际商业机器公司阿尔马登研究中心的丹尼·多列夫（Danny Dolev）、[[cynthia-dwork|辛西娅·德沃克（Cynthia Dwork）]]与莫尼·纳奥尔（Moni Naor）发表《Non-Malleable Cryptography》，页码 542 至 552。DOI 为 10.1145/103418.103474。会议录 ISBN 为 0-89791-397-3。阿尔马登的通信地址印作哈里路 650 号，圣何塞；多列夫同时署以色列耶路撒冷希伯来大学。会议录版权页常把印行月份写成一九九一年一月，开会地点与会期仍是五月新奥尔良。不要把印行月份听成开会月份。本页的对象是这份**已印行的十一页会议论文**：看见一条密文之后，不该还能造出另一条不同密文，使得对应明文彼此相关。语义安全挡住「读出明文」；不可延展再加上：连改写成相关明文的另一条合法密文也不该可行。同一句话也被写到字符串承诺和知识证明上。它不依赖可信中心。它不是人物评传，也不是改写密文或操纵投标的操作单。
+1991 年 5 月 5 日至 8 日，第二十三届 ACM 计算理论年会（STOC）在路易斯安那州新奥尔良举行。国际商业机器公司阿尔马登研究中心的丹尼·多列夫（Danny Dolev）、[[cynthia-dwork|辛西娅·德沃克（Cynthia Dwork）]]与莫尼·纳奥尔（Moni Naor）发表《Non-Malleable Cryptography》，页码 542 至 552。DOI 为 10.1145/103418.103474。会议录 ISBN 为 0-89791-397-3。阿尔马登的通信地址印作哈里路 650 号，圣何塞；多列夫同时署以色列耶路撒冷希伯来大学。会议录版权页常把印行月份写成一九九一年一月，开会地点与会期仍是五月新奥尔良。不要把印行月份听成开会月份。本页的对象是这份**已印行的十一页会议论文**：看见一条密文之后，不该还能造出另一条不同密文，使得对应明文彼此相关。语义安全挡住「读出明文」；不可延展再加上：连改写成相关明文的另一条合法密文也不该可行。同一句话也被写到字符串承诺和知识证明上。它不依赖可信中心。
 
-封面是新奥尔良这份十一页，DOI 以 ACM Digital Library 的论文条目 10.1145/103418.103474 为准。仓库里更早的目录行有时把同一页码印成 10.1145/103418.103501。那是目录漂移，不是第二份封面，也不是另一篇论文。本页不把 103501 写成第二条封面 DOI。它也不是 2000 年《SIAM Journal on Computing》第 30 卷第 2 期页码 391 至 437 的同名期刊长文，DOI 为 10.1137/S0097539795291562。那四十七页是同一组定理后来补全的证明文本，收稿在一九九五年，不是 1991 年五月的第二份封面。会议十一页与期刊长文不要焊成两次独立发现。
+复查证明时要分清版本。1991 年的会议论文共十一页。2000 年的[期刊长文](https://doi.org/10.1137/S0097539795291562)刊于《SIAM Journal on Computing》第 30 卷第 2 期第 391 至 437 页。引用定理时，写清版本和页码，读者就能找到相应的证明。
 
 它不是 1990 年 5 月马里兰巴尔的摩第二十二届 STOC 页码 427 至 437 的[[naor-yung-1990|纳奥尔–扬选择密文论文]]。那一篇 DOI 为 10.1145/100216.100273，对象是午餐时间：对解密手续的访问权停在见到挑战之前，问的是密文总体还能否保持不可区分。作者名单里再次出现纳奥尔，封面却不是页码 542 至 552。它也不是 1991 年 8 月圣芭芭拉[[rackoff-simon-1991|拉科夫与西蒙把选择密文的时间窗拉到见到挑战之后]]的那十二页。那一篇收进斯普林格 LNCS 第 576 卷页码 433 至 444，DOI 为 10.1007/3-540-46766-1_35。同年两篇、两种对象。五月问相关性，八月问时间窗。新奥尔良与圣芭芭拉不要焊成一次印刷。
 
@@ -91,7 +91,7 @@ related:
 
 ## 参考文献
 
-- Danny Dolev, Cynthia Dwork & Moni Naor, "Non-Malleable Cryptography", *Proceedings of the 23rd Annual ACM Symposium on Theory of Computing*, New Orleans, May 1991, pp. 542–552. DOI: 10.1145/103418.103474. ISBN: 0-89791-397-3. —— 本文对象。会议录版权页常印一九九一年一月；开会地点仍是新奥尔良。若干目录把同一页码写成 10.1145/103418.103501，那是条目漂移，不是第二份封面。
+- Danny Dolev, Cynthia Dwork & Moni Naor, "Non-Malleable Cryptography", *Proceedings of the 23rd Annual ACM Symposium on Theory of Computing*, New Orleans, May 1991, pp. 542–552. DOI: 10.1145/103418.103474. ISBN: 0-89791-397-3. —— 本文对象。会议录版权页常印一九九一年一月；开会地点仍是新奥尔良。
 - Danny Dolev, Cynthia Dwork & Moni Naor, "Nonmalleable Cryptography", *SIAM Journal on Computing* 30(2), 2000, pp. 391–437. DOI: 10.1137/S0097539795291562. —— 同一组定理后来补全的期刊长文，不是第二份封面。
 - Moni Naor & Moti Yung, "Public-key Cryptosystems Provably Secure against Chosen Ciphertext Attacks", *Proceedings of the 22nd Annual ACM Symposium on Theory of Computing*, Baltimore, May 1990, pp. 427–437. DOI: 10.1145/100216.100273. —— 前一年邻居：午餐时间 / CCA1，不是本页封面。
 - Charles Rackoff & Daniel R. Simon, "Non-Interactive Zero-Knowledge Proof of Knowledge and Chosen Ciphertext Attack", *Advances in Cryptology — CRYPTO '91*, LNCS 576, Springer, 1992, pp. 433–444. DOI: 10.1007/3-540-46766-1_35. —— 同年邻居：自适应选择密文的时间窗，不是本页封面。

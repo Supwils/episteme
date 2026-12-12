@@ -169,12 +169,13 @@ export const CENOZOIC_MODERN_SPECIES: Species[] = [
   },
   {
     id: "smilodon",
-    story: "犬齿长达 28 厘米却很脆，靠强壮的前肢按住猎物再精准切入要害——并非靠蛮力撕咬。",
+    story:
+      "剑齿虎的上犬齿长而侧扁。研究者推测，强壮的前肢能帮助它按住猎物，减少挣扎时犬齿受到的侧向力。",
     name: "剑齿虎",
     nameEn: "Smilodon",
     era: "新生代",
     period: "250万年前",
-    keyTraits: ["20厘米长的剑齿", "伏击型掠食者", "冰河时期猛兽"],
+    keyTraits: ["长而侧扁的上犬齿", "伏击型掠食者", "冰河时期猛兽"],
     taxonomy: { kingdom: "动物界", phylum: "脊索动物门", class: "哺乳纲", order: "食肉目" },
     extinct: true,
   },

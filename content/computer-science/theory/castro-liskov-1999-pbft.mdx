@@ -3,7 +3,7 @@ title: Castro–Liskov 1999：实用拜占庭容错，不是将军寓言
 title_en: "Castro–Liskov 1999: Practical Byzantine Fault Tolerance"
 summary: "1999年Castro与Liskov在OSDI上发表实用拜占庭容错PBFT，把拜占庭容错做成可用的状态机复制；本文讲成员、视图、主副本与仲裁，以及预准备、准备、提交的正常路径。"
 status: published
-updated: 2026-09-15
+updated: 2026-12-11
 category: 计算理论
 order: 45
 field: 分布式计算 · 拜占庭容错
@@ -33,7 +33,7 @@ related:
 
 # Castro–Liskov 1999：实用拜占庭容错，不是将军寓言
 
-1999 年 2 月，米格尔·卡斯特罗（Miguel Castro）与 [[barbara-liskov|芭芭拉·利斯科夫]] 在新奥尔良第三届 OSDI 上发表《Practical Byzantine Fault Tolerance》，页码 173 至 186，DOI 10.5555/296806.296824。对象是印出的状态机复制协议：成员事先已知，信道带认证，副本走过连续编号的视图，每一视图有一名主副本，人数写成 $3f+1$，仲裁写成 $2f+1$，正常路径是预准备、准备、提交，主副本看来停住则换视图。2002 年 *ACM Transactions on Computer Systems* 第 20 卷第 4 期的长文补上主动恢复；本文以 1999 年协议为主，后一篇只作支撑。
+1999 年 2 月，米格尔·卡斯特罗（Miguel Castro）与 [[barbara-liskov|芭芭拉·利斯科夫]] 在新奥尔良第三届 OSDI 上发表[《Practical Byzantine Fault Tolerance》](https://www.usenix.org/conference/osdi-99/practical-byzantine-fault-tolerance)，页码 173 至 186。对象是印出的状态机复制协议：成员事先已知，信道带认证，副本走过连续编号的视图，每一视图有一名主副本，人数写成 $3f+1$，仲裁写成 $2f+1$，正常路径是预准备、准备、提交，主副本看来停住则换视图。2002 年 *ACM Transactions on Computer Systems* 第 20 卷第 4 期的长文补上主动恢复；本文以 1999 年协议为主，后一篇只作支撑。
 
 它不是 [[byzantine-generals-lamport-1982|拜占庭将军问题]] 那篇 1982 年思想实验。将军寓言问口头或签名消息下的交互一致性，假定送达正确、缺席可察。它也不是 [[paxos-lamport-1998|Paxos]]，不是 [[viewstamped-replication-1988|Viewstamped Replication]]，不是 [[etcd-raft|etcd 与 Raft]] 的复制日志，更不是开放成员网络里的工作量证明。本文不写如何拆正在运行的副本、如何伪造认证码、如何逼一次换届。
 
@@ -108,7 +108,7 @@ Andrew 基准比较 BFS、去掉复制的 BFS-nr，以及内核 NFS V2。十次�
 
 ## 参考文献
 
-- Castro, M. & Liskov, B. *Practical Byzantine Fault Tolerance.* Proc. 3rd USENIX OSDI, New Orleans, February 1999, pp. 173–186. DOI: 10.5555/296806.296824.（本文对象：已知成员、认证信道、视图、三阶段与 BFS 测量）
+- Castro, M. & Liskov, B. *Practical Byzantine Fault Tolerance.* Proc. 3rd USENIX OSDI, New Orleans, February 1999, pp. 173–186. [USENIX 会议原文](https://www.usenix.org/conference/osdi-99/practical-byzantine-fault-tolerance)。（本文对象：已知成员、认证信道、视图、三阶段与 BFS 测量）
 - Castro, M. & Liskov, B. *Practical Byzantine Fault Tolerance and Proactive Recovery.* ACM Transactions on Computer Systems 20(4), 2002, pp. 398–461. DOI: 10.1145/571637.571640.（支撑：主动恢复与更完整陈述；不把 OSDI 实验表改写）
 - Castro, M. & Liskov, B. *A Correctness Proof for a Practical Byzantine-Fault-Tolerant Replication Algorithm.* MIT/LCS/TM-590, 1999.（I/O 自动机上的安全与活性证明）
 - Lamport, L., Shostak, R. & Pease, M. *The Byzantine Generals Problem.* ACM TOPLAS 4(3), 1982, pp. 382–401.（口头与签名消息下的交互一致性；用以限定本文不是 1982 年寓言）

@@ -3,7 +3,7 @@ title: 跨境数据治理：云端的一份数据同时服从几套主权
 title_en: Cross-Border Data Governance and Jurisdictional Conflict
 summary: "甲国收集的数据由乙国云公司在丙国处理，母公司又可能收到丁国政府的命令。欧盟《数据法》自 2025 年 9 月起适用，第 32 条要求服务商防止与欧盟法冲突的第三国政府访问非个人数据。"
 status: published
-updated: 2026-11-30
+updated: 2026-12-11
 category: 数据法
 horizon: 2023–2032
 order: 1
@@ -72,7 +72,7 @@ related: [neurotechnology-mental-privacy, synthetic-media-evidence]
 
 - European Union. _Regulation (EU) 2023/2854 on harmonised rules on fair access to and use of data._ 2023.
 - European Union. _Regulation (EU) 2022/868 on European data governance._ 2022.
-- Kuner, C. _Data and extraterritoriality._ In Research Handbook on Privacy and Data Protection Law, 2022. DOI: 10.4337/9781786438515.00016.
+- Kuner, C. [Data and extraterritoriality](https://ideas.repec.org/h/elg/eechap/20680_21.html). In A. Parrish & C. Ryngaert (eds.), _Research Handbook on Extraterritoriality in International Law_, ch. 21, pp. 356–371. Edward Elgar, 2023.
 - Daskal, J. _Borders and Bits._ Vanderbilt Law Review 71 (2018).
 
 ## 延伸阅读

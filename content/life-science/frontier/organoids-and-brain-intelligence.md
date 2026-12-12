@@ -3,7 +3,7 @@ summary: "脑类器官能重现大脑早期发育的若干细胞过程，但不�
 title: 类器官与"脑类器官智能"——在培养皿里培育大脑
 title_en: Organoids and Brain Organoid Intelligence — Growing Brains in a Dish
 status: published
-updated: 2026-06-12
+updated: 2026-12-11
 category: 神经生物学
 horizon: 2020s
 order: 1
@@ -84,9 +84,9 @@ NSF 在 2024 年设立了 EFRI BEGIN OI（工程类器官智能）资助计划�
 
 脑类器官的伦理讨论围绕几个层次展开：
 
-**层次一：感觉能力（Sentience）。** 当前的脑类器官能感受疼痛或其他主观体验吗？主流神经科学界的共识是：目前的脑类器官不具备产生有意识体验所需的复杂性和整合度——它们没有丘脑-皮层回路，没有感觉输入，电活动以局部同步为主，而非全脑协调的"意识神经相关物"。然而，随着类器官技术向更高复杂度发展，这个边界可能移动。
+**第一，怎样判断是否有感觉？** 记录到神经细胞的电活动，离确认疼痛之类的主观体验还有多远？我们可以直接比较两段记录的频率和节律。要把某种节律解释成体验的证据，得另有理由说明，为什么缺少这种体验时就不该出现相同的节律。
 
-**层次二：何时需要监管框架？** 科学家 Alysson Muotri 在 2019 年报告了脑类器官产生类似早产儿脑电图的振荡活动，随即主动停止了长期培养并发表了关于伦理框架的讨论文章——这是科学界罕见的主动自我设限案例，反映了领域内对伦理底线的意识。
+**第二，什么时候需要专门的伦理审查？** 2019 年，Cleber Trujillo、Alysson Muotri 等人报告了皮层类器官中的振荡活动。论文研究的是早期神经网络发育。单从这份报告，既推不出类器官有意识，也看不出哪项研究应当暂停。审查机构还需要判断现有证据能支持什么结论，哪些风险值得继续跟踪。
 
 **层次三：来源问题。** 脑类器官来源于人类干细胞，代表着人类神经组织在体外的某种形式存在。这种"人源性"是否赋予它们不同于其他细胞培养物的道德地位，是一个开放的哲学问题。
 
@@ -131,7 +131,7 @@ Assembloids 的优势在于，它允许研究者在接近真实大脑结构的�
 ## 跨域连接
 
 - **[[neuron|神经元]]**：类器官由干细胞自组织出皮层样分层与自发放电，但连接模式在很大程度上是随机的——真实大脑的功能恰恰写在具体连接里，而非细胞清单里。推论：若功能依赖特定回路，随机自组织的类器官在需要精确连接的任务上应存在性能天花板；语音识别准确率显著超过随机、却远不及实用水平，与此相符。
-- **[[consciousness-hard-problem|意识难问题]]**："皿中脑"有没有主观体验？主流共识是当前类器官缺乏丘脑-皮层回路、没有感觉输入，不具备意识所需的整合度——但边界会随技术移动，而我们没有可靠的意识检测器。推论：检测缺位之下，监管只能按复杂度指标设预警线；研究者发现类早产儿脑电振荡后主动停手，正是这一困境的现实注脚。
+- **[[consciousness-hard-problem|意识难问题]]**讨论了一个推理上的困难。研究者能把一段电活动的时间、强度和节律描述得很精细，却仍然需要解释，什么证据能说明存在主观体验。读伦理指南时，也要区分“目前没有足够证据要求专门审查”和“已经证明永远不会产生体验”这两个判断。
 - **[[bioethics|生命伦理]]**：人源神经组织在体外持续存在，是否获得不同于普通细胞培养物的道德地位？现有框架为胚胎研究而设，追不上功能渐强的细胞团。推论：若按"潜在感受能力"分级监管，类器官实验的伦理审查应随电活动复杂度同步升级；资助机构强制每个团队配备伦理学家，已是这条逻辑的先例。
 - **[[drug-development|药物研发]]**：患者来源的类器官保留了患者的遗传背景，可以在人类细胞层面重现动物模型难以模拟的神经发育疾病，并用于毒性筛选。推论：若类器官模型更接近人体，其药筛数据对临床结局的预测力应优于动物模型——病毒致小头症机制的快速阐明是早期证据，但系统性的前瞻验证仍然缺乏。
 - **[[reinforcement-learning-concept|强化学习]]**：给培养中的神经网络一个反馈闭环——正确行为获奖励信号——它就会重组连接、改善表现，培养神经元学会玩游戏的实验即属此类。推论：若学习由预测误差驱动，改变奖励结构应可预测地改变行为策略；这让"训练生物神经网络"第一次成为可检验的工程命题。
@@ -144,8 +144,8 @@ Assembloids 的优势在于，它允许研究者在接近真实大脑结构的�
 - Smirnova, L. et al. "Organoid intelligence (OI): the new frontier in biocomputing and intelligence-in-a-dish." _Frontiers in Science_ 1, 1017235 (2023). DOI: 10.3389/fsci.2023.1017235.（OI 研究框架定义）
 - Cai, H. et al. "Brain organoid computing for artificial intelligence." _bioRxiv_ (2023). DOI: 10.1101/2023.02.28.530502.（类器官训练识别声音的早期工作；与《自然·电子》相关报道对应）
 - Mansour, A.A. et al. "An in vivo model of functional and vascularized human brain organoids." _Nature Biotechnology_ 36, 432–441 (2018). DOI: 10.1038/nbt.4127.（脑类器官移植入小鼠的早期工作）
-- Muotri, A.R. et al. "Erratum: Spontaneous network activity in an embryonic model of the developing human cortical organoid." _Nature Neuroscience_ 22 (2019). DOI: 10.1038/s41593-019-0333-x.（类早产儿脑电振荡报告，引发伦理讨论）
-- Nayler, S. et al. "From Brain Organoids to Organoid Intelligence. Benefits and Ethical-Moral Framework." _Current Stem Cell Reports_ (2025). DOI: 10.1007/s40778-025-00251-4.（OI 伦理框架综述）
+- Trujillo, C. A. et al. “Complex Oscillatory Waves Emerging from Cortical Organoids Model Early Human Brain Network Development.” _Cell Stem Cell_ 25(4), 558–569.e7 (2019). DOI: 10.1016/j.stem.2019.08.002.
+- Caraballo-Bosch, D. et al. "From Brain Organoids to Organoid Intelligence. Benefits and Ethical-Moral Framework." _Current Stem Cell Reports_ (2025). DOI: 10.1007/s40778-025-00251-4.（OI 伦理框架综述）
 
 [^lancaster]: Lancaster et al., _Nature_ 501 (2013)：首次报告用无支架三维培养系统从 hPSC 自组织产生"大脑类器官"，显示多层皮层样结构和 Cajal-Retzius 神经元。
 

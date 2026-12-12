@@ -12,9 +12,10 @@ export const COMPUTER_SCIENCE_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "at-sign-email-1971",
-    title: "电子邮件里的「@」是 1971 年一个人随手选的",
+    title: "电子邮件地址里的「@」为什么放在用户名和主机名之间？",
     detail:
-      "Ray Tomlinson 发明跨主机邮件时，需要一个分隔「用户」与「主机」的符号。他扫了一眼键盘，挑了几乎没人用的「@」——因为它本来就有「at（在）」的意思。如今它遍布全球。",
+      "1971 年，雷·汤姆林森在 ARPANET 上实现了跨主机邮件。他选用 @ 把用户名和目标主机名分开。把它读成英语的 at，也就是在某处，就能读懂这个地址。",
+    source: "互联网名人堂 Official Biography: Raymond Tomlinson",
     tags: ["电子邮件", "符号"],
     url: "/computer-science",
   },

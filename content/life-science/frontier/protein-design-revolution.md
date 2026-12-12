@@ -3,7 +3,7 @@ summary: "这场革命是两件事：由序列预测已有蛋白的形状，以�
 title: 蛋白质结构预测与从头设计革命
 title_en: The Protein Design Revolution — AlphaFold to De Novo Design
 status: published
-updated: 2026-06-12
+updated: 2026-12-11
 category: 结构生物学
 horizon: 2020s
 order: 1
@@ -88,7 +88,7 @@ AlphaFold2 的核心是 **Evoformer** 模块：通过分析数百万蛋白质的
 
 在工具层面，Baker 实验室 2025 年发布了 **RFdiffusion2**（发表于《自然》和《自然·方法》），在包含 41 种不同催化机制的酶设计基准测试中全部成功设计出功能性支架；测试候选蛋白数量从此前的数千个压缩到不超过 96 个，极大降低了实验验证成本[^rfd2]。这是蛋白质设计从"能设计出结合蛋白"向"能可靠设计出催化功能蛋白"跨越的关键一步。
 
-EvolutionaryScale 的 ESM3 模型（2024 年 6 月正式发布，发表于《科学》）证明了一个更广的可能性：该模型被用于生成一种全新的荧光蛋白，与已知荧光蛋白序列相似度仅 58%——研究者把这描述为"模拟了 5 亿年的进化"[^esm3]。这类极度新颖的蛋白质设计，用传统实验方法几乎不可能找到。
+EvolutionaryScale 的 ESM3 模型（2024 年公布，相关研究于 2025 年发表于《科学》）证明了一个更广的可能性：该模型被用于生成一种全新的荧光蛋白，与已知荧光蛋白序列相似度仅 58%——研究者把这描述为"模拟了 5 亿年的进化"[^esm3]。这类极度新颖的蛋白质设计，用传统实验方法几乎不可能找到。
 
 ## 代价与争议
 
@@ -140,7 +140,7 @@ RCSB 里的 2DN1 和 2DN2 是同一组作者发布的两个人血红蛋白晶体
 - Jumper, J. et al. "Highly accurate protein structure prediction with AlphaFold." _Nature_ 596, 583–589 (2021). DOI: 10.1038/s41586-021-03819-2.
 - Abramson, J. et al. (Google DeepMind). "Accurate structure prediction of biomolecular interactions with AlphaFold 3." _Nature_ 630, 493–500 (2024). DOI: 10.1038/s41586-024-07487-w.
 - Watson, J.L. et al. "De novo design of protein structure and function with RFdiffusion." _Nature_ 620, 1089–1100 (2023). DOI: 10.1038/s41586-023-06415-8.
-- Hayes, T. et al. (EvolutionaryScale). "Simulating 500 million years of evolution with a language model." _Science_ 385, eado9336 (2024). DOI: 10.1126/science.ado9336.
+- Hayes, T. et al. “Simulating 500 million years of evolution with a language model.” _Science_ 387(6736), 850–858 (2025). DOI: 10.1126/science.ads0018.
 - The Nobel Prize in Chemistry 2024 — Popular Science Background. NobelPrize.org (2024). https://www.nobelprize.org/prizes/chemistry/2024/popular-information/.
 - Varadi, M. et al. "AlphaFold Protein Structure Database in 2024: providing structure coverage for over 214 million protein sequences." _Nucleic Acids Research_ 52, D368–D375 (2024). DOI: 10.1093/nar/gkad1011.
 
@@ -152,7 +152,7 @@ RCSB 里的 2DN1 和 2DN2 是同一组作者发布的两个人血红蛋白晶体
 
 [^rfd]: Watson et al., _Nature_ 620 (2023)：报告设计出 K_D 低至 pM 级别的蛋白质结合体，实验筛选成功率显著高于此前方法。
 
-[^esm3]: Hayes et al., _Science_ 385 (2024)：ESM3 通过序列-结构-功能的多轨道学习，模拟了"5 亿年进化"的蛋白质语言模型。设计的新型荧光蛋白与已知序列相似度仅 58%（正式发表：DOI: 10.1126/science.ads0018，2024 年 6 月）。
+[^esm3]: [PubMed 出版记录](https://pubmed.ncbi.nlm.nih.gov/39818825/)分别列出 2025 年 1 月 16 日在线发表和 2 月 21 日刊出。2024 年是模型公布的年份。
 
 [^isomorphic]: Isomorphic Labs 2024 年 1 月公告：与 Eli Lilly 达成约 17 亿美元合同（含里程碑付款）、与 Novartis 达成约 12 亿美元合同，用于多靶点 AI 药物发现。2025 年 3 月完成 6 亿美元 A 轮融资，Thrive Capital 领投。
 

@@ -3,7 +3,7 @@ title: Impagliazzo–Wigderson 1997：E 的指数电路硬度怎样把 BPP 收�
 title_en: "P = BPP if E Requires Exponential Circuits: Derandomizing the XOR Lemma"
 summary: "1997年Impagliazzo与Wigderson证明，若E类问题需要指数规模电路，则BPP等于P；本文讲电路下界如何通过发生器和去随机化的异或引理换成确定性，并澄清这并不是已证明P=BPP。"
 status: published
-updated: 2026-09-18
+updated: 2026-12-11
 category: 计算理论
 order: 80
 field: 计算复杂性
@@ -38,9 +38,9 @@ related:
 
 会议录页码 220 至 229 刊出罗素·因帕利亚佐（Russell Impagliazzo）与阿维·维格德森（Avi Wigderson）的《P = BPP if E Requires Exponential Circuits: Derandomizing the XOR Lemma》。DOI 为 10.1145/258533.258590。会议录 ISBN 为 0-89791-888-6。ACM 把该条目标为 1997 年 5 月 4 日印行。因帕利亚佐的单位印作加州大学圣迭戈分校计算机科学系。维格德森的单位印作耶路撒冷希伯来大学计算机科学研究所。维格德森的脚注写明：工作部分完成于普林斯顿高等研究院与普林斯顿大学访问期间。
 
-本页的对象是这份**已印行的十页 STOC 论文**：若指数时间类 $\mathrm{E}=\mathrm{DTIME}(2^{O(n)})$ 里存在最坏情形下需要规模 $2^{\Omega(n)}$ 电路的布尔函数，则有界错误随机多项式时间等于确定性多项式时间。课堂把它写成：指数电路硬度把 $P=\mathrm{BPP}$ 收成一条条件句。会议录不是人物评传。
+本页的对象是这份**已印行的十页 STOC 论文**：若指数时间类 $\mathrm{E}=\mathrm{DTIME}(2^{O(n)})$ 里存在最坏情形下需要规模 $2^{\Omega(n)}$ 电路的布尔函数，则有界错误随机多项式时间等于确定性多项式时间。课堂把它写成：指数电路硬度把 $P=\mathrm{BPP}$ 收成一条条件句。
 
-书目陷阱必须写在第一段之后：封面是 1997 年这份 STOC，不是 1994 年《计算机与系统科学杂志》第 49 卷第 2 期页码 149 至 167 的尼桑–维格德森期刊。那一篇 DOI 为 10.1006/jcss.1994.1039，给的是硬度对随机性的发生器，要把 $\mathrm{BPP}$ 全部收进 $P$，仍需要指数级的**平均情形**难近似。部分电子先行本把同一断言写成《P=BPP unless E has sub-exponential circuits》。两种标题是同一条件句的正反写法，不是另一篇论文。
+要看清 1997 年的结果放宽了什么条件，可以先读尼桑和维格德森 1994 年发表在《计算机与系统科学杂志》第 49 卷第 2 期第 149 至 167 页的论文。那一篇 DOI 为 10.1016/S0022-0000(05)80043-1，给的是硬度对随机性的发生器，要把 $\mathrm{BPP}$ 全部收进 $P$，仍需要指数级的**平均情形**难近似。部分电子先行本把同一断言写成《P=BPP unless E has sub-exponential circuits》。两种标题是同一条件句的正反写法，不是另一篇论文。
 
 它不是 [[nisan-wigderson-1994|尼桑–维格德森一九九四年论文]]。
 
@@ -171,7 +171,7 @@ $\mathrm{E}$ 是否需要指数电路，仍是假设。
 ## 参考文献
 
 - Russell Impagliazzo & Avi Wigderson, "P = BPP if E Requires Exponential Circuits: Derandomizing the XOR Lemma", *Proceedings of the 29th Annual ACM Symposium on Theory of Computing*, May 1997, pp. 220–229. DOI: 10.1145/258533.258590. ISBN: 0-89791-888-6. —— 本文对象：从 $\mathrm{E}$ 的指数电路下界推出 $P=\mathrm{BPP}$，以及异或引理的去随机。
-- Noam Nisan & Avi Wigderson, "Hardness vs Randomness", *Journal of Computer and System Sciences* 49(2), October 1994, pp. 149–167. DOI: 10.1006/jcss.1994.1039. —— 前年邻居：快速发生器与平均情形难近似的等价；本页补上最坏情形到平均情形的线性胀幅放大。
+- Noam Nisan & Avi Wigderson, "Hardness vs Randomness", *Journal of Computer and System Sciences* 49(2), October 1994, pp. 149–167. DOI: 10.1016/S0022-0000(05)80043-1. —— 前年邻居：快速发生器与平均情形难近似的等价；本页补上最坏情形到平均情形的线性胀幅放大。
 - László Babai, Lance Fortnow, Noam Nisan & Avi Wigderson, "BPP has Subexponential Time Simulations unless EXPTIME has Publishable Proofs", *Computational Complexity* 3, 1993, pp. 307–318. DOI: 10.1007/BF01275486. —— 从最坏情形挤出略微不可预测的先行手续。
 - Andrew C. Yao, "Theory and Application of Trapdoor Functions", *Proceedings of the 23rd Annual Symposium on Foundations of Computer Science*, 1982, pp. 80–91. DOI: 10.1109/SFCS.1982.45. —— 异或引理与单向置换上的硬度—随机性权衡。
 - Russell Impagliazzo, "Hard-Core Distributions for Somewhat Hard Problems", *Proceedings of the 36th Annual Symposium on Foundations of Computer Science*, 1995, pp. 538–545. DOI: 10.1109/SFCS.1995.492584. —— 两两独立样本上的部分放大，本页定理 5 的来源。

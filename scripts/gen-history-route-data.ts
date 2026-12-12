@@ -74,6 +74,7 @@ type Reference = {
   author: string;
   title: string;
   titleEn?: string;
+  url?: string;
   year: number;
 };
 

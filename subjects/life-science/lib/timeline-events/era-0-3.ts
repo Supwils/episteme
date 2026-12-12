@@ -786,8 +786,8 @@ export const ERA_0_3_EVENTS: TimelineEvent[] = [
   {
     id: "first-insects",
     era: "4 亿年前",
-    event: "昆虫出现",
-    detail: "最早的昆虫在陆地上出现，成为最成功的动物类群之一。",
+    event: "泥盆纪的化石能证明昆虫已经出现了吗？",
+    detail: "泥盆纪化石为追溯昆虫的早期演化提供了线索，部分化石的归属仍有争议。",
     accent: "#98c379",
     category: "animals",
     significance: "昆虫是地球上物种最丰富的动物类群，它们与植物的协同演化塑造了陆地生态系统。",
@@ -803,7 +803,7 @@ export const ERA_0_3_EVENTS: TimelineEvent[] = [
     ],
     deepReading: {
       introduction:
-        "昆虫是地球上最成功的动物类群，已知物种超过100万种，占所有已知动物物种的80%以上。最早的昆虫化石可以追溯到约4亿年前的泥盆纪，它们的出现彻底改变了陆地生态系统的面貌。",
+        "昆虫已有约 100 万种得到命名。它们何时出现？研究者曾把约 4 亿年前的 Rhyniognatha 化石归入昆虫。2026 年的显微研究重新检查了它的口器，认为现有特征还不足以确定它属于有颚类的哪一支。",
       sections: [
         {
           title: "昆虫的关键创新",
@@ -827,7 +827,24 @@ export const ERA_0_3_EVENTS: TimelineEvent[] = [
           year: 2004,
           title: "New light shed on the oldest insect",
           journal: "Nature",
-          doi: "10.1038/nature02803",
+          doi: "10.1038/nature02291",
+        },
+        {
+          id: "long-2026",
+          authors: "Long, E.J. et al.",
+          year: 2026,
+          title:
+            "Morphology of the Devonian mandibulate arthropod Rhyniognatha and its implications for the timing of insect evolution",
+          journal: "Scientific Reports",
+          doi: "10.1038/s41598-026-70516-3",
+        },
+        {
+          id: "stork-2018",
+          authors: "Stork, N.E.",
+          year: 2018,
+          title: "How Many Species of Insects and Other Terrestrial Arthropods Are There on Earth?",
+          journal: "Annual Review of Entomology",
+          doi: "10.1146/annurev-ento-020117-043348",
         },
       ],
     },

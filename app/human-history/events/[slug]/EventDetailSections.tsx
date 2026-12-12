@@ -1,5 +1,10 @@
 import Link from "next/link";
-import { getAllEvents, formatYear, getCatLabel, getRegionLabel } from "@/subjects/history/lib/events";
+import {
+  getAllEvents,
+  formatYear,
+  getCatLabel,
+  getRegionLabel,
+} from "@/subjects/history/lib/events";
 import type { EnrichedEvent } from "@/subjects/history/lib/event-route-data";
 
 const ROLE_LABELS: Record<string, string> = {
@@ -133,17 +138,12 @@ export function EventFigures({ event }: { event: EnrichedEvent }) {
             href={`/human-history/figures/${encodeURIComponent(link.figureId)}`}
             className="ev-figure-card"
           >
-            <div
-              className="ev-figure-avatar"
-              style={{ borderColor: event.eraColor }}
-            >
+            <div className="ev-figure-avatar" style={{ borderColor: event.eraColor }}>
               {link.figureId.charAt(0)}
             </div>
             <div className="ev-figure-info">
               <span className="ev-figure-name">{link.figureId}</span>
-              <span className="ev-figure-role">
-                {ROLE_LABELS[link.role] ?? link.role}
-              </span>
+              <span className="ev-figure-role">{ROLE_LABELS[link.role] ?? link.role}</span>
             </div>
           </Link>
         ))}
@@ -159,8 +159,7 @@ export function EventRelatedEvents({ event }: { event: EnrichedEvent }) {
       <h2 className="ev-section-title">相关事件</h2>
       <div className="ev-related-list">
         {event.relatedEvents.map((rel, i) => {
-          const otherTitle =
-            rel.source === event.title ? rel.target : rel.source;
+          const otherTitle = rel.source === event.title ? rel.target : rel.source;
           const relColor = RELATION_TYPE_COLORS[rel.type] ?? "#C8A951";
           return (
             <Link
@@ -168,10 +167,7 @@ export function EventRelatedEvents({ event }: { event: EnrichedEvent }) {
               href={`/human-history/events/${encodeURIComponent(otherTitle)}`}
               className="ev-related-item"
             >
-              <span
-                className="ev-related-type"
-                style={{ color: relColor, borderColor: relColor }}
-              >
+              <span className="ev-related-type" style={{ color: relColor, borderColor: relColor }}>
                 {RELATION_TYPE_LABELS[rel.type] ?? rel.type}
               </span>
               <span className="ev-related-title">{otherTitle}</span>
@@ -194,10 +190,14 @@ export function EventReferences({ event }: { event: EnrichedEvent }) {
           <div key={i} className="ev-ref-item">
             <span className="ev-ref-num">[{i + 1}]</span>
             <div className="ev-ref-info">
-              <span className="ev-ref-title">{ref.title}</span>
-              {ref.titleEn && (
-                <span className="ev-ref-title-en">{ref.titleEn}</span>
+              {ref.url?.startsWith("https://") ? (
+                <a className="ev-ref-title underline underline-offset-4" href={ref.url}>
+                  {ref.title}
+                </a>
+              ) : (
+                <span className="ev-ref-title">{ref.title}</span>
               )}
+              {ref.titleEn && <span className="ev-ref-title-en">{ref.titleEn}</span>}
               <span className="ev-ref-meta">
                 {ref.author} · {ref.year > 0 ? ref.year : `约${Math.abs(ref.year)}年前`}
               </span>

@@ -208,12 +208,25 @@ describe("MarkdownRenderer DOI links", () => {
     ["doi:", "10.1145/945445.945450", "（单主节点的块定位，与对等查找对照）"],
     ["DOI: ", "10.1103/PhysRev.43.279", "。群论表与对称适配的线性组合在次年二月才写全。"],
     ["DOI: ", "10.1016/0005-1098(83)90046-8", "；用于技能保持与异常接管。"],
+    ["DOI 为 ", "10.1145/362384.362685", "。论文共十一页。"],
+    ["DOI：", "10.1002/cber.189102401311", "。"],
+    ["DOI ", "10.1145/323627.323636", "，见会议录。"],
+    ["https://doi.org/", "10.1016/0047-2727(76)90014-1", "（原文）"],
+    ["https://doi.org/", "10.1061/(ASCE)0887-3828(2005)19:2(172)", ""],
+    ["DOI: ", "10.1061/(ASCE)0887-3828(2006)20:1(84)", ")."],
   ])("keeps prose outside %s%s", (prefix, identifier, prose) => {
-    const { container } = render(<MarkdownRenderer content={prefix + identifier + prose} />);
+    const content = "参考文献。" + prefix + identifier + prose;
+    const { container } = render(<MarkdownRenderer content={content} />);
     const link = container.querySelector('a[href^="https://doi.org/"]');
     expect(link?.getAttribute("href")).toBe(`https://doi.org/${identifier}`);
     expect(link?.textContent).toBe(prefix + identifier);
-    expect(container.textContent).toBe(prefix + identifier + prose);
+    expect(container.textContent).toBe(content);
+  });
+
+  it("keeps DOI examples in code and links with a different host as plain text", () => {
+    const content = "`https://doi.org/10.1038/example` 和 https://doi.org.example/10.1038/other";
+    const { container } = render(<MarkdownRenderer content={content} />);
+    expect(container.querySelector("a")).toBeNull();
   });
 });
 

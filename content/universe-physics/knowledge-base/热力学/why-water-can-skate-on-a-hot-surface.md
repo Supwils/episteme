@@ -2,7 +2,7 @@
 title: 表面明明更烫，水滴为什么能停留得更久
 summary: 从受热水滴底部的蒸气层解释莱顿弗罗斯特现象，以及为什么更热和更快蒸发有时不再同行。
 status: published
-updated: 2026-11-17
+updated: 2026-12-12
 tags: [莱顿弗罗斯特效应, 液滴, 传热, 蒸气层]
 related: [latent-heat, phase-transitions-and-critical-phenomena, interference-and-diffraction]
 ---
@@ -49,7 +49,7 @@ related: [latent-heat, phase-transitions-and-critical-phenomena, interference-an
 
 Biance、Clanet 与 Quéré 的[2003 年原始研究](https://researchportal.ip-paris.fr/en/publications/leidenfrost-drops/)比较同一类表面上随温度变化的水滴寿命。用论文的寿命曲线先圈出中间寿命短的接触沸腾区，再找进入蒸气托起区后寿命较长的点。蒸气层减少直接接触，热量要穿过它，一时更高的底板温度不一定带来更高的传热速率。
 
-若接着读图中已形成蒸气层的分段，就可能看到再升温后寿命缩短的情形。需要一起保留的是初始滴大小、表面和接触状态。读数方法是固定前两项，再问跨过了哪种状态边界，避免把一个转折温度误作所有锅面都适用的常数。[论文原文](https://doi.org/10.1063/1.1572164)
+若接着读图中已形成蒸气层的分段，就可能看到再升温后寿命缩短的情形。需要一起保留的是初始滴大小、表面和接触状态。读数方法是固定前两项，再问跨过了哪种状态边界，避免把一个转折温度误作所有锅面都适用的常数。[论文原文](https://doi.org/10.1063/1.1572161)
 
 ## 比较两个水滴的寿命，怎样排除大小差？
 

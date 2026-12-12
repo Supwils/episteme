@@ -3,7 +3,7 @@ title: 人工智能与动物交流：发现组合结构，距离“翻译”还�
 title_en: AI and the Structure of Animal Communication
 summary: "2024 年 Project CETI 分析 8719 组抹香鲸咔嗒序列，发现可组合的结构，但多数 coda 的功能仍未知；聚类出信号类型不等于知道它们“说了什么”。"
 status: published
-updated: 2026-08-07
+updated: 2026-12-11
 category: 语言演化
 horizon: 2024–2032
 order: 1
@@ -77,7 +77,7 @@ Sharma 等人的图 2D 排出一段抹香鲸声信号。从 D 左栏看，开头
 ## 参考文献
 
 - Sharma, P. et al. _Contextual and combinatorial structure in sperm whale vocalisations._ Nature Communications 15, 3617 (2024). DOI: 10.1038/s41467-024-47221-8.
-- Andreas, J. et al. _Toward understanding the communication in sperm whales._ iScience 25 (2022). DOI: 10.1016/j.isci.2022.105041.
+- Andreas, J. et al. _Toward understanding the communication in sperm whales._ iScience 25(6), 104393 (2022). DOI: 10.1016/j.isci.2022.104393.
 - Stowell, D. _Computational bioacoustics with deep learning: a review and roadmap._ PeerJ 10 (2022). DOI: 10.7717/peerj.13152.
 - Sainburg, T., Thielk, M. & Gentner, T. Q. _Finding, visualizing, and quantifying latent structure across diverse animal vocal repertoires._ PLOS Computational Biology 16 (2020). DOI: 10.1371/journal.pcbi.1008228.
 

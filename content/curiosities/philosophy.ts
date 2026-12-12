@@ -3,9 +3,10 @@ import type { Curiosity } from "@/lib/curiosities";
 export const PHILOSOPHY_CURIOSITIES: Curiosity[] = [
   {
     id: "ship-of-theseus",
-    title: "如果一艘船的木板被逐块换光，它还是原来那艘船吗？",
+    title: "一艘船的木板被逐块换光，它还是原来那艘船吗？",
     detail:
-      "忒修斯之船是一个两千多年仍未「解决」的悖论。更狠的版本：如果有人用换下的旧木板重新拼出一艘船，哪一艘才是「原来的」？它逼问的其实是「同一性」的本质。",
+      "普鲁塔克记述，雅典人逐渐用新木料替换忒修斯之船上腐坏的木料。霍布斯又追问，假如有人用旧木板重新拼出一艘船，哪艘才是原船？使用经历与原有材料给出了不同的判断依据。",
+    source: "普鲁塔克《忒修斯传》23；斯坦福哲学百科 Material Constitution",
     tags: ["同一性", "悖论"],
     url: "/philosophy/experiments/ship-of-theseus",
   },
@@ -20,9 +21,10 @@ export const PHILOSOPHY_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "wittgenstein-one-book",
-    title: "20 世纪最有影响力的哲学家之一，生前只出版了一本哲学书",
+    title: "维特根斯坦的两部哲学代表作，为什么只有一部在生前出版？",
     detail:
-      "维特根斯坦生前只出版了薄薄的《逻辑哲学论》，还在书末宣布哲学问题已被解决、转身去当了小学教师。多年后他回到剑桥，又几乎推翻了自己早年的全部结论。",
+      "《逻辑哲学论》在维特根斯坦生前出版。他后来反复修改有关语言和意义的思考，希望读者能把早晚两部作品放在一起对读。《哲学研究》到 1953 年才出版，距他去世已有两年。",
+    source: "维特根斯坦《哲学研究》序言；斯坦福哲学百科 Ludwig Wittgenstein",
     tags: ["维特根斯坦", "语言"],
     url: "/philosophy/thinkers/wittgenstein",
   },
@@ -46,9 +48,10 @@ export const PHILOSOPHY_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "socrates-never-wrote",
-    title: "苏格拉底从未写下任何东西，我们「知道」的他全靠别人转述",
+    title: "苏格拉底没有传世的哲学著作，我们怎样了解他的思想？",
     detail:
-      "西方哲学最重要的人物之一，本人一个字都没留下。我们今天读到的所有「苏格拉底思想」，都来自他学生柏拉图、色诺芬等人的记录——而这些记录彼此之间常常矛盾。",
+      "今天的读者主要通过柏拉图、色诺芬等人的作品认识苏格拉底。柏拉图的《斐多篇》还写到，苏格拉底在狱中把伊索寓言改编成诗。作品没有传下来，不能据此断定他从未动笔。",
+    source: "柏拉图《斐多篇》60d–61b、色诺芬《回忆苏格拉底》",
     tags: ["苏格拉底", "古希腊"],
     url: "/philosophy/thinkers/socrates",
   },

@@ -3,7 +3,7 @@ title: Goldreich–Levin 1989：每个单向函数都有一枚内积硬核谓词
 title_en: "A Hard-Core Predicate for all One-Way Functions"
 summary: "1989年Goldreich与Levin证明，任何单向函数经填充后，原像与随机串的内积都是硬核谓词；本文讲如何把猜测优势收拢成候选名单，并澄清硬核谓词不是原像里某个指定比特。"
 status: published
-updated: 2026-09-18
+updated: 2026-12-11
 category: 计算理论
 order: 82
 field: 计算复杂性
@@ -36,7 +36,7 @@ related:
 
 1989 年 5 月 15 日至 17 日，第二十一届 ACM 计算理论年会（STOC）在华盛顿州西雅图举行。会议录页码 25 至 32 刊出奥德·戈德赖希（Oded Goldreich）与列昂尼德·A·列文（Leonid A. Levin）的《A Hard-Core Predicate for all One-Way Functions》。DOI 为 10.1145/73007.73010。会议录 ISBN 为 0-89791-307-8。戈德赖希单位印作海法以色列理工学院计算机科学系，脚注写明部分工作完成于伯克利国际计算机科学研究所访问期间。列文单位印作波士顿大学，资助为 NSF 合同 DCR-8607492。
 
-本页的对象是这份**已印行的八页 STOC 论文**：任意单向函数只要按等长填充写成 $f(x\circ p)=f_0(x)\circ p$，其原像 $x$ 与公开向量 $p$ 的模二内积就是一枚硬核谓词，安全强度与求逆在多项式因子内相同。课堂把它写成：每个单向函数都有硬核比特，而这枚比特就是内积。会议录不是人物评传。
+本页的对象是这份**已印行的八页 STOC 论文**：任意单向函数只要按等长填充写成 $f(x\circ p)=f_0(x)\circ p$，其原像 $x$ 与公开向量 $p$ 的模二内积就是一枚硬核谓词，安全强度与求逆在多项式因子内相同。课堂把它写成：每个单向函数都有硬核比特，而这枚比特就是内积。
 
 封面是 1989 年这份 STOC，不是 1985 年 5 月 6 日至 8 日在罗德岛普罗维登斯举行的第十七届 STOC 会议录页码 291 至 304 的[[goldwasser-micali-rackoff-1985|戈德瓦塞尔–米卡利–拉科夫交互证明摘要]]。那一篇 DOI 为 10.1145/22145.22178，对象是知识复杂度与零知识，作者是戈德瓦塞尔而不是戈德赖希。本页引言里点到的[[goldwasser-micali-1984|戈德瓦塞尔–米卡利 1984 年概率加密]]，是需要硬核比特的邻居，也不是 1985 年那十四页。
 
@@ -124,9 +124,9 @@ related:
 - Manuel Blum & Silvio Micali, "How to Generate Cryptographically Strong Sequences of Pseudorandom Bits", *SIAM Journal on Computing* 13(4), 1984, pp. 850–864. DOI: 10.1137/0213053. —— 硬核谓词的来源：离散指数上的指定比特，以及用硬核迭代发生器。
 - Shafi Goldwasser, Silvio Micali & Charles Rackoff, "The Knowledge Complexity of Interactive Proof-Systems", *Proceedings of the 17th Annual ACM Symposium on Theory of Computing*, 1985, pp. 291–304. DOI: 10.1145/22145.22178. —— 封面陷阱：交互证明与零知识，不是内积硬核。
 - Russell Impagliazzo, "Hard-Core Distributions for Somewhat Hard Problems", *Proceedings of the 36th Annual Symposium on Foundations of Computer Science*, 1995, pp. 538–545. DOI: 10.1109/SFCS.1995.492584. —— 封面陷阱：硬核分布，不是硬核谓词。
-- Leonid A. Levin, "One-Way Function and Pseudorandom Generators", *Combinatorica* 7(4), 1987, pp. 357–363. DOI: 10.1007/BF02579324. —— 第 5.6.2 节猜想：标量积是填充单向函数的硬核。
+- Leonid A. Levin, "One Way Functions and Pseudorandom Generators", *Combinatorica* 7(4), 1987, pp. 357–363. DOI: 10.1007/BF02579323. —— 第 5.6.2 节猜想：标量积是填充单向函数的硬核。
 - Werner Alexi, Benny Chor, Oded Goldreich & Claus-Peter Schnorr, "RSA and Rabin Functions: Certain Parts are as Hard as the Whole", *SIAM Journal on Computing* 17(2), 1988, pp. 194–209. DOI: 10.1137/0217013. —— 代数邻居：RSA 与拉宾函数上的指定比特。
-- Noam Nisan & Avi Wigderson, "Hardness vs Randomness", *Journal of Computer and System Sciences* 49(2), 1994, pp. 149–167. DOI: 10.1006/jcss.1994.1039. —— 后年装置：把难近似接进快速发生器。
+- Noam Nisan & Avi Wigderson, "Hardness vs Randomness", *Journal of Computer and System Sciences* 49(2), 1994, pp. 149–167. DOI: 10.1016/S0022-0000(05)80043-1. —— 后年装置：把难近似接进快速发生器。
 - Russell Impagliazzo & Avi Wigderson, "P = BPP if E Requires Exponential Circuits: Derandomizing the XOR Lemma", *Proceedings of the 29th Annual ACM Symposium on Theory of Computing*, 1997, pp. 220–229. DOI: 10.1145/258533.258590. —— 把本页内积当作去随机异或的装置。
 
 ## 延伸阅读

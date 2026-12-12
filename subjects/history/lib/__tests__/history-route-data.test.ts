@@ -22,6 +22,22 @@ import { OfflineArticle } from "@/components/article/OfflineArticle";
 const ROOT = process.cwd();
 
 describe("human-history route data split", () => {
+  it("distinguishes future scenarios and shows their sources in the article", async () => {
+    const { EventReferences } =
+      await import("@/app/human-history/events/[slug]/EventDetailSections");
+    const scenarios = HISTORY_EVENT_CATALOG.filter((event) => event.era === "future");
+    expect(scenarios.length).toBeGreaterThan(0);
+    for (const item of scenarios) {
+      const event = await getEventRouteRecord(item.title);
+      if (!event) throw new Error(item.title);
+      expect(item.desc).toContain("情景");
+      expect(event.detail?.pages.length).toBeGreaterThan(0);
+      expect(event.resolvedReferences.length).toBeGreaterThan(0);
+      const html = renderToStaticMarkup(EventReferences({ event }));
+      expect(html).toContain('href="https://');
+    }
+  });
+
   it("keeps lightweight catalogs synchronized with canonical sources", () => {
     expect(HISTORY_EVENT_CATALOG).toHaveLength(EVENTS.length);
     expect(HISTORY_FIGURE_CATALOG).toHaveLength(FIGURES.length);

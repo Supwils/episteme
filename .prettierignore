@@ -15,3 +15,6 @@ public/search-index.json
 # make the next gen-all look dirty.
 public/summit-layout.json
 public/summit-cards.json
+# gen-article-review reads this ledger one record per line. Padding a table
+# to its longest note rewrites unrelated reviews whenever a longer note lands.
+docs/文章逐篇审查进度.md

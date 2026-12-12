@@ -3,7 +3,7 @@ title: Fidge–Mattern：分量时间戳怎样把并发从标量编号里认出�
 title_en: "Fidge–Mattern: Timestamps That Preserve the Partial Ordering"
 summary: "1988年Fidge与Mattern各自提出向量时钟：每个进程递增自己的分量，接收时逐项取最大，不可比即为并发；本文说明多一个计数器并不意味着更准的时刻，并辨析它表明了什么。"
 status: published
-updated: 2026-09-15
+updated: 2026-12-11
 category: 计算理论
 order: 41
 field: 分布式理论 · 向量时钟 · 事件序
@@ -85,4 +85,4 @@ related:
 - Leslie Lamport, "Time, Clocks, and the Ordering of Events in a Distributed System", *Communications of the ACM* 21(7), 1978, pp. 558–565. DOI: 10.1145/359545.359563. —— 标量逻辑时钟与先于偏序；向量钟要收回的是其逆时钟条件。
 - Colin Fidge, "Logical Time in Distributed Computing Systems", *IEEE Computer* 24(8), 1991, pp. 28–33. DOI: 10.1109/2.84874. —— 作者本人对时间戳规则的后续解说，不是 1988 年会议文的替换。
 - K. Mani Chandy & Leslie Lamport, "Distributed Snapshots: Determining Global States of Distributed Systems", *ACM Transactions on Computer Systems* 3(1), 1985, pp. 63–75. DOI: 10.1145/214451.214456. —— 用标记消息构造一致割，对象页见 [[chandy-lamport-1985-snapshots|分布式快照]]；与马特恩的判定性坐标相邻，不是同一份装置。
-- Reinhard Schwarz & Friedemann Mattern, "Detecting Causal Relationships in Distributed Computations: In Search of the Holy Grail", *Distributed Computing* 7(3), 1994, pp. 149–174. DOI: 10.1007/BF02278855. —— 因果检测后续综述，用来标明本页停在 1988/1989 的计数器本身。
+- Reinhard Schwarz & Friedemann Mattern, "Detecting Causal Relationships in Distributed Computations: In Search of the Holy Grail", *Distributed Computing* 7(3), 1994, pp. 149–174. DOI: 10.1007/BF02277859. —— 因果检测后续综述，用来标明本页停在 1988/1989 的计数器本身。

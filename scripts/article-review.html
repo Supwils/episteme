@@ -58,11 +58,11 @@
 <body>
   <header id="catalog-header">
     <h1>格致文章审查目录</h1>
-    <p>按学科和审查进度查找正文。标题打开正式站已发布的版本。核对过版本的修订稿可以直接阅读本地全文。</p>
+    <p>按学科、专题和审查进度查找正文。标题指向正式站，线上内容可能与本地不同或尚未发布。可从本地全文链接查看已核对的文件稿和历史事件。</p>
     <dl class="totals">
       <div><dt>篇正文</dt><dd id="total"></dd></div>
-      <div><dt>个学科</dt><dd id="subjects"></dd></div>
-      <div><dt>篇有本地修订</dt><dd id="revised"></dd></div>
+      <div><dt>个学科及专题</dt><dd id="subjects"></dd></div>
+      <div><dt>篇有文件差异</dt><dd id="revised"></dd></div>
       <div><dt>篇通过新一轮全文复核</dt><dd id="full-review"></dd></div>
     </dl>
     <p class="soft" id="coverage"></p>
@@ -70,11 +70,12 @@
   <main id="catalog-view">
     <div class="filters">
       <label>搜索正文<input type="search" id="query" placeholder="输入标题、编号或网址"></label>
-      <label>学科<select id="domain"><option value="">全部学科</option></select></label>
+      <label>学科或专题<select id="domain"><option value="">全部学科与专题</option></select></label>
       <label>审查进度
         <select id="status">
           <option value="">全部状态</option>
-          <option value="recent">有本地修订</option>
+          <option value="recent">有文件差异</option>
+          <option value="changed">复核后有改动</option>
           <option value="full">本轮全文已复核</option>
           <option value="earlier">有早期审查记录</option>
           <option value="pending">待全文复核</option>
@@ -98,7 +99,7 @@
   <main class="draft-view" id="draft-view" hidden>
     <nav class="draft-navigation" aria-label="本地全文导航">
       <a id="draft-back">返回目录条目</a>
-      <a id="draft-published" target="_blank" rel="noopener">打开正式站已发布稿</a>
+      <a id="draft-published" target="_blank" rel="noopener">在正式站打开</a>
     </nav>
     <article aria-labelledby="draft-title">
       <h1 id="draft-title" class="draft-title" tabindex="-1"></h1>
@@ -121,7 +122,7 @@
     const articlesById = new Map(articles.map((article) => [article.id, article]));
     const domainTitles = new Map(domains.map(({ id, title }) => [id, title]));
     const statusLabels = {
-      recent: "有本地修订",
+      recent: "有文件差异",
       full: "本轮全文已复核",
       earlier: "有早期审查记录",
       pending: "待全文复核",
@@ -130,6 +131,7 @@
     const matchesStatus = {
       "": () => true,
       recent: ({ change }) => Boolean(change),
+      changed: ({ verified }) => verified === false,
       full: ({ fullReview }) => fullReview,
       earlier: ({ earlier }) => earlier,
       pending: awaitsReview,
@@ -141,12 +143,11 @@
     }
     const number = new Intl.NumberFormat("zh-Hans");
     const reviewed = articles.filter(matchesStatus.full).length;
-    const target = Math.ceil(articles.length * 0.8);
     get("total").textContent = number.format(articles.length);
     get("subjects").textContent = number.format(domains.length);
     get("revised").textContent = number.format(articles.filter(matchesStatus.recent).length);
     get("full-review").textContent = number.format(reviewed);
-    get("coverage").textContent = `还有 ${number.format(articles.length - reviewed)} 篇待全文复核。80% 目标为 ${number.format(target)} 篇，距离目标还差 ${number.format(Math.max(0, target - reviewed))} 篇。`;
+    get("coverage").textContent = `还有 ${number.format(articles.length - reviewed)} 篇待全文复核。只计入与当前正文指纹一致的全文复核记录。`;
     const domain = get("domain");
     const status = get("status");
     const query = get("query");
@@ -182,8 +183,8 @@
       }
       const labels = [domainTitles.get(article.domain), article.id];
       if (article.change) {
-        labels.push("标题链接为已发布稿", statusLabels.recent);
-        link.setAttribute("aria-label", "打开正式站正文，将显示已发布版本：" + article.title);
+        labels.push(statusLabels.recent);
+        link.setAttribute("aria-label", "在正式站打开《" + article.title + "》");
       }
       if (article.fullReview) labels.push(statusLabels.full);
       if (article.earlier) labels.push(statusLabels.earlier);
@@ -246,7 +247,7 @@
     }
 
     function applyLocation() {
-      const [, id, section] = window.location.hash.match(/^#(A\d+)-draft(?:\/(.+))?$/) ?? [];
+      const [, id, section] = window.location.hash.match(/^#([AP]\d+)-draft(?:\/(.+))?$/) ?? [];
       const article = articlesById.get(id);
       const hasDraft = Boolean(article?.localBody);
       const body = get("draft-body");

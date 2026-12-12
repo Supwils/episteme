@@ -3,7 +3,7 @@ title: Knuth 1966：互斥的集体进展怎样仍允许一个人被永远超过
 title_en: "Additional Comments on a Problem in Concurrent Programming Control"
 summary: "1966年克努斯指出，迪科斯彻的互斥方案虽保证整体有进展，却可能让某个进程被永远超过，并给出把等待限于指数上界的方案；本文澄清饿死不是死锁，有界等待也不等于先来先服务。"
 status: published
-updated: 2026-09-15
+updated: 2026-12-11
 category: 计算理论
 order: 67
 field: 并发 · 互斥
@@ -85,7 +85,7 @@ related:
 - N. G. de Bruijn, "Additional Comments on a Problem in Concurrent Programming Control", *Communications of the ACM* 10(3), 1967, pp. 137–138. DOI: 10.1145/363162.363167. —— 把等待上界收到 \(\frac12 N(N-1)\) 的后续评论，邻居不是封面。
 - M. A. Eisenberg and M. R. McGuire, "Further Comments on Dijkstra's Concurrent Programming Control Problem", *Communications of the ACM* 15(11), 1972, p. 999. DOI: 10.1145/355606.361895. —— 再把上界收到 \(N-1\)；仍属围着共享控制变量打转的邻居。
 - Leslie Lamport, "A New Solution of Dijkstra's Concurrent Programming Problem", *Communications of the ACM* 17(8), 1974, pp. 453–455. DOI: 10.1145/361082.361093. —— 门口与号码上的先来先服务；本页对照的后文，不是补丁。
-- G. L. Peterson, "Myths About the Mutual Exclusion Problem", *Information Processing Letters* 12(3), 1981, pp. 115–116. DOI: 10.1016/0020-0190(81)90106-7. —— 两进程旗与 \(TURN\)，用以标明人数、变量与年份都不是本页。
+- G. L. Peterson, "Myths About the Mutual Exclusion Problem", *Information Processing Letters* 12(3), 1981, pp. 115–116. DOI: 10.1016/0020-0190(81)90106-X. —— 两进程旗与 \(TURN\)，用以标明人数、变量与年份都不是本页。
 - Maurice Herlihy, "Wait-Free Synchronization", *ACM Transactions on Programming Languages and Systems* 13(1), 1991, pp. 124–149. DOI: 10.1145/114005.102808. —— 等待自由与共识数，用以标明有界等待的互斥仍落在该尺的反面。
 
 ## 延伸阅读

@@ -3,7 +3,7 @@ title: 社区主导的语言复振：技术能帮忙，但谁定义“语言活�
 title_en: Community-Led Language Revitalization
 summary: "语言复振正从“为社区保存语言”转向由社区决定目标、治理资源并培养新使用者；联合国把 2022–2032 年定为国际原住民语言十年。"
 status: published
-updated: 2026-08-07
+updated: 2026-12-11
 category: 社区与复振
 horizon: 2022–2032
 order: 1
@@ -73,7 +73,7 @@ related: [language-data-sovereignty, sign-language-ai-bias]
 - UNESCO. _Global Action Plan of the International Decade of Indigenous Languages 2022–2032._ 2022.
 - Flavelle, D. & Lachler, J. _Strengthening Relationships Between Indigenous Communities, Documentary Linguists, and Computational Linguists._ C3NLP 2023. DOI: 10.18653/v1/2023.c3nlp-1.4.
 - Hinton, L., Huss, L. & Roche, G. (eds.). _The Routledge Handbook of Language Revitalization._ 2018. DOI: 10.4324/9781315561271.
-- Grenoble, L. A. & Whaley, L. J. _Saving Languages._ Cambridge University Press, 2006. DOI: 10.1017/CBO9780511615931.
+- Grenoble, L. A. & Whaley, L. J. _Saving Languages: An Introduction to Language Revitalization._ Cambridge University Press, 2005. DOI: 10.1017/CBO9780511615931.
 
 ## 延伸阅读
 

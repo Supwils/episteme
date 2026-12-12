@@ -3,7 +3,7 @@ title: 神经技术与精神隐私：大脑数据需要一种新权利吗
 title_en: Neurotechnology, Mental Privacy, and Cognitive Liberty
 summary: "脑电头戴设备与脑机接口产生的信号不是可直接读取的“思想文本”，算法却能推断注意、疲劳与运动意图，并被用于雇佣与保险。教科文组织 2023 年起推进神经技术伦理规范，争论在于是否需要新权利。"
 status: published
-updated: 2026-11-30
+updated: 2026-12-11
 category: 新型权利
 horizon: 2024–2032
 order: 1
@@ -73,7 +73,7 @@ UNESCO 自 2023 年启动全球神经技术伦理规范进程，2025 年 11 月 
 - UNESCO. [_Recommendation on the Ethics of Neurotechnology._](https://www.unesco.org/en/legal-affairs/recommendation-ethics-neurotechnology) 2025 年 11 月 11 日通过。
 - Ienca, M. & Andorno, R. _Towards new human rights in the age of neuroscience and neurotechnology._ Life Sciences, Society and Policy 13 (2017). DOI: 10.1186/s40504-017-0050-1.
 - Bublitz, J. C. & Merkel, R. _Crimes Against Minds._ Criminal Law and Philosophy 8 (2014). DOI: 10.1007/s11572-012-9172-y.
-- OECD. _Recommendation on Responsible Innovation in Neurotechnology._ 2019. DOI: 10.1787/4e4a0f5c-en.
+- OECD. [Recommendation on Responsible Innovation in Neurotechnology](https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0457/). OECD/LEGAL/0457, 11 December 2019.
 
 ## 延伸阅读
 

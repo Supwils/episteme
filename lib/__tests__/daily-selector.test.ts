@@ -197,6 +197,53 @@ describe("daily fact article links", () => {
     expect(broken).toEqual([]);
   });
 
+  it("uses the economics prize announcement dates across disciplines", () => {
+    // Nobel Prize API, economic sciences, dateAwarded (not the December ceremony).
+    for (const [name, year, day] of [
+      ["萨缪尔森", 1970, 26],
+      ["阿罗", 1972, 25],
+      ["科斯", 1991, 15],
+      ["纳什", 1994, 11],
+      ["卡尼曼", 2002, 9],
+      ["奥斯特罗姆", 2009, 12],
+      ["法玛", 2013, 14],
+      ["迪顿", 2015, 12],
+      ["克雷默", 2019, 14],
+    ] as const) {
+      const award = ECONOMICS_TODAY.find((event) => event.title.includes(name));
+      expect(award, name).toMatchObject({ year, month: 10, day });
+    }
+    const daily = getDailySelected(new Date("2026-10-09T04:00:00Z"));
+    expect(daily.economics).toMatchObject({ year: 2002, title: "卡尼曼获诺贝尔奖" });
+    expect(daily.psychology.title).not.toBe(daily.economics.title);
+  });
+
+  it("does not turn publication years into January 1 anniversaries", async () => {
+    const { getDailyKnowledge } = await import("../daily-knowledge");
+    const newYear = getDailyKnowledge(new Date("2027-01-01T04:00:00Z"));
+    expect(newYear.items.some((item) => item.title.includes("邓宁"))).toBe(false);
+    expect(PSYCHOLOGY_TODAY.find((event) => event.title.includes("邓宁"))).toMatchObject({
+      year: 1999,
+    });
+    expect(newYear.items.some((item) => item.title.includes("欧元"))).toBe(true);
+  });
+
+  it("keeps Einstein's birthday separate from the date of his relativity submission", async () => {
+    const { getDailyKnowledge } = await import("../daily-knowledge");
+    const titlesOn = (date: string) =>
+      getDailyKnowledge(new Date(date + "T04:00:00Z")).items.map((item) => item.title);
+    expect(titlesOn("2026-03-14").some((title) => title.includes("狭义相对论"))).toBe(false);
+    expect(titlesOn("2026-06-30")).toContain("爱因斯坦提交狭义相对论论文");
+    const daily = getDailySelected(new Date("2026-06-30T04:00:00Z"));
+    expect(daily.physics.title).toBe("爱因斯坦提交狭义相对论论文");
+  });
+
+  it("does not use two subject slots for the same anniversary under different titles", () => {
+    const daily = getDailySelected(new Date("2026-07-20T04:00:00Z"));
+    expect(daily.physics.year).toBe(1969);
+    expect(daily.history).not.toMatchObject({ year: daily.physics.year, url: daily.physics.url });
+  });
+
   it("physics calendar events never dump the reader on the domain home", () => {
     const valid = buildValidRoutes();
     const leftover = PHYSICS_TODAY.filter((e) => e.url === "/universe-physics").map(

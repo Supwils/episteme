@@ -3,7 +3,7 @@ title: Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短
 title_en: "Myths About the Mutual Exclusion Problem"
 summary: "1981年彼得森在两页短文《关于互斥问题的迷思》中，只用两面旗和一个turn变量就解决了两进程互斥；本文讲他如何把两种死锁拆开再合起来，并辨析它证明了什么。"
 status: published
-updated: 2026-09-15
+updated: 2026-12-11
 category: 计算理论
 order: 63
 field: 并发 · 互斥
@@ -29,7 +29,7 @@ related:
 
 # Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注
 
-1981 年 6 月 13 日，加里·L·彼得森（Gary L. Peterson）在 *Information Processing Letters* 第 12 卷第 3 期发表《Myths About the Mutual Exclusion Problem》，页码 115 至 116。DOI 为 10.1016/0020-0190(81)90106-7。作者单位印作美国纽约州罗切斯特大学计算机科学系（Department of Computer Science, University of Rochester, Rochester, NY 14627）。稿件标注收到于 1981 年 1 月 13 日，修订于同年 3 月 30 日。对象是一份**已发表的两页短注**：两个异步进程各有一段指定的临界区，要为入口与出口写出协议；协议必须保住互斥，并且不得出现死锁或锁死。互斥是两人不得同时待在临界区里。无死锁、无锁死是任何一人都不得在协议内部永远等待。共享变量只有两面布尔旗 \(Q_1\)、\(Q_2\) 与一个取值 1 或 2 的 \(TURN\)。两面旗初值为假；\(TURN\) 初值随便。忙等写成「等到某布尔为真」；作者特地写明，这个布尔公式**不被原子求值**。
+1981 年 6 月 13 日，加里·L·彼得森（Gary L. Peterson）在 *Information Processing Letters* 第 12 卷第 3 期发表《Myths About the Mutual Exclusion Problem》，页码 115 至 116。DOI 为 10.1016/0020-0190(81)90106-X。作者单位印作美国纽约州罗切斯特大学计算机科学系（Department of Computer Science, University of Rochester, Rochester, NY 14627）。稿件标注收到于 1981 年 1 月 13 日，修订于同年 3 月 30 日。对象是一份**已发表的两页短注**：两个异步进程各有一段指定的临界区，要为入口与出口写出协议；协议必须保住互斥，并且不得出现死锁或锁死。互斥是两人不得同时待在临界区里。无死锁、无锁死是任何一人都不得在协议内部永远等待。共享变量只有两面布尔旗 \(Q_1\)、\(Q_2\) 与一个取值 1 或 2 的 \(TURN\)。两面旗初值为假；\(TURN\) 初值随便。忙等写成「等到某布尔为真」；作者特地写明，这个布尔公式**不被原子求值**。
 
 它不是 [[dijkstra-1965-mutual-exclusion|Dijkstra 1965]]。那一页是 \(N\) 台计算机、布尔数组 \(b,c\) 加一个整数 \(k\)，整整一页问题—解—证明；本页人数钉在 2，变量钉在三枚，体裁是 IPL 短注。它不是 [[concurrency|并发]] 总览。那一页讲线程、锁与信号量；本页停在这两页纸上的两进程合同。它不是 [[edsger-dijkstra|艾兹格·迪科斯彻]] 的人物页，不是 1968 年「goto 有害」，不是 THE 操作系统，不是 EWD 123 的信号量，也不是银行家算法。它更不是 [[lamport-1974-bakery|兰波特 1974 年的面包店算法]]。它不是 [[knuth-1966-mutex-comment|克努斯 1966 年那半页饥饿评论]]：那篇评论钉的是 1965 年 \(N\) 机解的个体活性，不是本页的封面。它不是 [[herlihy-wing-1990|线性化]]，不是 [[herlihy-1991-wait-free|等待自由]]，不是 [[herlihy-moss-1993-tm|事务内存]]，不是线程库或锁省略，也不是布置、绕过或让互斥失效的操作单。德克尔的两进程解是本页要对照的前驱，不是本页转载的正文。同注末尾那张把两进程协议叠成 \(n-1\) 层的草图，也不是本页要停住的对象。
 
@@ -79,7 +79,7 @@ related:
 
 ## 参考文献
 
-- G. L. Peterson, "Myths About the Mutual Exclusion Problem", *Information Processing Letters* 12(3), 1981, pp. 115–116. DOI: 10.1016/0020-0190(81)90106-7. —— 本文对象：两进程、两面旗与一个 \(TURN\) 的短注，以及关于复杂解与平凡推广的神话。
+- G. L. Peterson, "Myths About the Mutual Exclusion Problem", *Information Processing Letters* 12(3), 1981, pp. 115–116. DOI: 10.1016/0020-0190(81)90106-X. —— 本文对象：两进程、两面旗与一个 \(TURN\) 的短注，以及关于复杂解与平凡推广的神话。
 - E. W. Dijkstra, "Cooperating Sequential Processes", in F. Genuys (ed.), *Programming Languages*, Academic Press, 1968, pp. 43–112. —— 详细讨论德克尔的两进程解，被本注当作原解的出处；手稿为 EWD 123。
 - E. W. Dijkstra, "Solution of a Problem in Concurrent Programming Control", *Communications of the ACM* 8(9), 1965, p. 569. DOI: 10.1145/365559.365617. —— \(N\) 计算机共享变量互斥，用以标明本页人数与变量都不是这一页。
 - R. W. Doran and L. K. Thomas, "Variants of the software solution to mutual exclusion", *Information Processing Letters* 10(4–5), 1980, pp. 206–208. DOI: 10.1016/0020-0190(80)90141-6. —— 本注开篇对照的德克尔型部分简化。

@@ -3,7 +3,7 @@ title: Hartmanis–Stearns 1965：算法复杂度怎样被写成时间可构造�
 title_en: "On the Computational Complexity of Algorithms"
 summary: "1965年Hartmanis与Stearns用多带图灵机和可构造的时间函数定义计算复杂度，并以对角化证明时间层次；本文说明这个层次不是P对NP问题，加速定理也与工程提速无关。"
 status: published
-updated: 2026-09-15
+updated: 2026-12-11
 category: 计算理论
 order: 64
 field: 计算复杂性
@@ -29,7 +29,7 @@ related:
 
 # Hartmanis–Stearns 1965：算法复杂度怎样被写成时间可构造的层次
 
-1965 年 5 月，《美国数学会汇刊》（*Transactions of the American Mathematical Society*）第 117 卷刊出尤里斯·哈特马尼斯（Juris Hartmanis）与理查德·斯特恩斯（Richard E. Stearns）的《On the Computational Complexity of Algorithms》，页码 285 至 306。JSTOR 条目 DOI 为 10.2307/1994208。编辑部于 1963 年 4 月 2 日收到稿件，同年 8 月 30 日收到修订。作者当时在纽约州斯克内克塔迪的通用电气研究实验室。前一年，两人已在普林斯顿举行的第五届开关电路理论与逻辑设计年会上以《Computational complexity of recursive sequences》宣布同一套分类。本页的对象是这份**已印行的二十二页论文**：用多带图灵机打印二进制序列所需的操作步数，把可计算序列分成复杂度类 $S_T$；再在山田（Hisao Yamada）所称的实时可数时间函数上，用对角化证明：若 $T^2/U$ 的下极限为零，则 $S_U$ 真包含 $S_T$。后来教材把「实时可数」收成时间可构造，把序列类改写成语言类 $\mathrm{DTIME}$，并把「更多时间给出严格更多语言」叫做时间层次定理。期刊文本不是人物评传，也不是一张 $P$ 对 $NP$ 的地图。
+1965 年 5 月，《美国数学会汇刊》（*Transactions of the American Mathematical Society*）第 117 卷刊出尤里斯·哈特马尼斯（Juris Hartmanis）与理查德·斯特恩斯（Richard E. Stearns）的《On the Computational Complexity of Algorithms》，页码 285 至 306。JSTOR 条目 DOI 为 10.2307/1994208。编辑部于 1963 年 4 月 2 日收到稿件，同年 8 月 30 日收到修订。作者当时在纽约州斯克内克塔迪的通用电气研究实验室。前一年，两人已在普林斯顿举行的第五届开关电路理论与逻辑设计年会上以《Computational complexity of recursive sequences》宣布同一套分类。本页的对象是这份**已印行的二十二页论文**：用多带图灵机打印二进制序列所需的操作步数，把可计算序列分成复杂度类 $S_T$；再在山田（Hisao Yamada）所称的实时可数时间函数上，用对角化证明：若 $T^2/U$ 的下极限为零，则 $S_U$ 真包含 $S_T$。后来教材把「实时可数」收成时间可构造，把序列类改写成语言类 $\mathrm{DTIME}$，并把「更多时间给出严格更多语言」叫做时间层次定理。
 
 它不是 [[computational-complexity|计算复杂性]] 的总览。总览已经把这篇论文列进参考文献，并在层次一节写了一句「给图灵机严格更多时间就能识别更多语言」。本页只抽出那枚钉子：时间函数、多带装置、实时可数时钟，以及平方空隙里的对角化。它不是 [[cook-1971-np-completeness|Cook 1971]]：那八页问的是非确定性多项式时间的完全钉子。它不是 [[karp-1972-reducibility|卡普一九七二年论文]]：那十九页把多一归约钉进二十一个组合判定问题。它不是 [[savitch-1970-theorem|Savitch 1970]]：那十六页问的是磁带，不是时钟。同年还有另一篇完全不同的会议论文：刘易斯、斯特恩斯与哈特马尼斯的 IEEE《Hierarchies of memory limited computations》，对象是存储器有界计算的层次。那一篇不并进《汇刊》第 117 卷。布卢姆 1967 年的公理化复杂度是后话。本页不打开概率可验证明。它不是图灵机实现手册，不提供如何装配一台对角化机器、如何消锁、如何去攻一个系统的步骤。
 

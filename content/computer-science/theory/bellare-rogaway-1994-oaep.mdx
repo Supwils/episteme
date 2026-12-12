@@ -3,7 +3,7 @@ title: Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选
 title_en: Optimal Asymmetric Encryption
 summary: "1994年Bellare与Rogaway在EUROCRYPT上提出OAEP，在RSA陷门置换之前对消息加两轮费斯托式掩码；本文解释“优选”是关于膨胀的算术而非广告词，并辨析它证明了什么。"
 status: published
-updated: 2026-09-20
+updated: 2026-12-11
 category: 计算理论
 order: 97
 field: 计算复杂性
@@ -30,7 +30,7 @@ related:
 
 # Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选
 
-1994 年 5 月 9 日至 12 日，欧洲密码学年会（EUROCRYPT）在意大利佩鲁贾举行。国际商业机器公司托马斯·J·沃森研究中心的米希尔·贝拉雷（Mihir Bellare）与加州大学戴维斯分校的菲利普·罗加韦（Phillip Rogaway）发表《Optimal Asymmetric Encryption》。会议录次年由斯普林格收入《Advances in Cryptology — EUROCRYPT '94》，计算机科学讲义（LNCS）第 950 卷，页码 92 至 111。DOI 为 10.1007/BFb0053428。主编是阿尔弗雷多·德桑蒂斯（Alfredo De Santis）。印刷 ISBN 为 3-540-60176-7。斯普林格条目把贝拉雷署在 IBM、罗加韦署在戴维斯；不把后年全文上的圣地亚哥通信地址焊进这一章。本页的对象是这份**已印行的佩鲁贾会议章**：在任意 $k$ 比特陷门置换前面，加两轮由随机预言机 $G$ 与 $H$ 驱动的费斯托掩码，使明文以接近 $k$ 的长度被编成一条恰好 $k$ 比特的串，再被置换一次。课堂所称最优非对称加密填充（OAEP），封面钉在佩鲁贾这一章上。它不是人物评传，也不是把模幂焊进产品的说明书。
+1994 年 5 月 9 日至 12 日，欧洲密码学年会（EUROCRYPT）在意大利佩鲁贾举行。国际商业机器公司托马斯·J·沃森研究中心的米希尔·贝拉雷（Mihir Bellare）与加州大学戴维斯分校的菲利普·罗加韦（Phillip Rogaway）发表《Optimal Asymmetric Encryption》。会议录次年由斯普林格收入《Advances in Cryptology — EUROCRYPT '94》，计算机科学讲义（LNCS）第 950 卷，页码 92 至 111。DOI 为 10.1007/BFb0053428。主编是阿尔弗雷多·德桑蒂斯（Alfredo De Santis）。印刷 ISBN 为 3-540-60176-7。斯普林格条目把贝拉雷署在 IBM、罗加韦署在戴维斯；不把后年全文上的圣地亚哥通信地址焊进这一章。本页的对象是这份**已印行的佩鲁贾会议章**：在任意 $k$ 比特陷门置换前面，加两轮由随机预言机 $G$ 与 $H$ 驱动的费斯托掩码，使明文以接近 $k$ 的长度被编成一条恰好 $k$ 比特的串，再被置换一次。课堂所称最优非对称加密填充（OAEP），封面钉在佩鲁贾这一章上。
 
 会期是一九九四年五月，讲义落到纸面上是一九九五年。同一条 DOI、同一组页码，不是两次发现。作者个人页上偶见另一组分页，斯普林格章页码仍是 92 至 111。一九九五年十一月那份带副标题《How to Encrypt with RSA》的全文，是会议章的论证扩写，通信地址已改到加州大学圣地亚哥分校，不是第二份封面，也不是期刊。
 

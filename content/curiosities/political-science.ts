@@ -12,9 +12,10 @@ export const POLITICAL_SCIENCE_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "liberia-flag",
-    title: "利比里亚的国旗几乎和美国国旗一模一样——这背后是一段返乡史",
+    title: "利比里亚国旗上有一颗星和十一道条纹",
     detail:
-      "利比里亚由 19 世纪从美国返回非洲的被解放奴隶建立，1847 年立国时仿照美国设计了星条旗（一颗星、十一道条纹）。一面旗帜，浓缩了奴隶制、殖民与「回归」的复杂遗产。",
+      "把利比里亚国旗和美国国旗放在一起，两面旗都有红白相间的横纹和蓝色旗角。仔细数一数，利比里亚国旗有十一道横纹，蓝色旗角里只有一颗白星。",
+    source: "福特总统图书馆，1976 年利比里亚国事访问资料 Liberia，Flag 栏",
     tags: ["利比里亚", "符号政治"],
     url: "/political-science",
   },
@@ -56,9 +57,10 @@ export const POLITICAL_SCIENCE_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "roman-republic-dictator-legitimate",
-    title: "古罗马的「独裁官」是完全合法的宪政职位，任期仅六个月",
+    title: "古罗马共和国为什么设有临时的独裁官？",
     detail:
-      "英文「dictator（独裁者）」源自古罗马，但在罗马共和国，独裁官（dictator）是在紧急状态下由元老院合法任命的临时职位，权力凌驾一切，但强制任期不超过六个月。辛辛纳图斯在 15 天内完成使命便主动辞职，回到农田，成为后世共和美德的典范。",
+      "共和国早期遇到紧急事务时，元老院通常先通过决议，再由一名执政官提名独裁官。这个职位有指定任务，传统任期上限为六个月，任务完成后可以提前卸任。",
+    source: "William Smith 编，A Dictionary of Greek and Roman Antiquities，Dictator 条",
     tags: ["古罗马", "共和制", "宪政史"],
     url: "/political-science/institutions/constitutionalism-separation-of-powers",
   },
@@ -118,9 +120,10 @@ export const POLITICAL_SCIENCE_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "ancient-athens-sortition",
-    title: "古雅典最重要的公职，是用抽签而非选举产生的",
+    title: "古雅典人用抽签选出许多公职人员，将军却要选举",
     detail:
-      "雅典民主的核心机制之一是「抽签制（sortition）」——陪审员、大多数行政官员都通过随机抽签从公民中产生，而非选举。雅典人认为选举会让富人和有名望者占据优势，随机才更平等。当代「公民议会」实验正在重新借鉴这一思路。",
+      "雅典的五百人议事会由各部落抽签选出的公民组成，每个部落出 50 人。军事职务通常另有办法，例如将军由公民投票选出。不同职位的选任规则，反映了参与机会和专门经验之间的取舍。",
+    source: "《雅典政制》第 43、61 章",
     tags: ["雅典民主", "抽签制", "政治哲学"],
     url: "/political-science/frontier/sortition-deliberative-democracy",
   },

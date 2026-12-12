@@ -3,7 +3,7 @@ title: Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试�
 title_en: Hardness vs Randomness
 summary: "1994年Nisan与Wigderson在《硬度与随机性》中，用E中难以近似的函数和近乎不相交的设计构造发生器，去冒充BPP算法所用的随机硬币；本文澄清这并不等于已证明P=BPP。"
 status: published
-updated: 2026-09-15
+updated: 2026-12-11
 category: 计算理论
 order: 78
 field: 计算复杂性
@@ -33,7 +33,7 @@ related:
 
 # Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试者的硬币
 
-1994 年 10 月，《计算机与系统科学杂志》（*Journal of Computer and System Sciences*）第 49 卷第 2 期刊出诺姆·尼桑（Noam Nisan）与阿维·维格德森（Avi Wigderson）的《Hardness vs Randomness》，页码 149 至 167。DOI 为 10.1006/jcss.1994.1039。作者单位印作耶路撒冷希伯来大学计算机科学研究所。尼桑的脚注写明工作完成于他在加州大学伯克利分校就读期间。维格德森的资助印作以色列国家科学院第 328071 号拨款、阿隆奖学金，以及 NSF 合同 CCR-8612563。文末标明：先行本曾于 1988 年 10 月 24 日至 26 日在第二十九届计算机科学基础年会（FOCS）宣读，会议录页码 2 至 11，DOI 为 10.1109/SFCS.1988.21916。本页的对象是这份**已印行的十九页期刊论文**：指数时间里一条对小电路足够难近似的函数，可以做成一台只须骗过多项式规模测试者的伪随机发生器；硬度因此可以换成对有界错误随机多项式时间的确定性模拟。期刊文本不是人物评传。书目陷阱必须写在第一段：封面是 1994 年的 JCSS，不是 1988 年那十页会议摘要，也不是后来在 STOC 上把最坏情形指数电路下界推到 $P=\mathrm{BPP}$ 的[[impagliazzo-wigderson-1997|加强本]]。
+1994 年 10 月，《计算机与系统科学杂志》（*Journal of Computer and System Sciences*）第 49 卷第 2 期刊出诺姆·尼桑（Noam Nisan）与阿维·维格德森（Avi Wigderson）的《Hardness vs Randomness》，页码 149 至 167。DOI 为 10.1016/S0022-0000(05)80043-1。作者单位印作耶路撒冷希伯来大学计算机科学研究所。尼桑的脚注写明工作完成于他在加州大学伯克利分校就读期间。维格德森的资助印作以色列国家科学院第 328071 号拨款、阿隆奖学金，以及 NSF 合同 CCR-8612563。文末标明：先行本曾于 1988 年 10 月 24 日至 26 日在第二十九届计算机科学基础年会（FOCS）宣读，会议录页码 2 至 11，DOI 为 10.1109/SFCS.1988.21916。本页的对象是这份**已印行的十九页期刊论文**：指数时间里一条对小电路足够难近似的函数，可以做成一台只须骗过多项式规模测试者的伪随机发生器；硬度因此可以换成对有界错误随机多项式时间的确定性模拟。比较不同版本时，可以先读 1988 年的会议摘要，再看 1994 年的期刊论证。1997 年的[[impagliazzo-wigderson-1997|后续研究]]进一步说明，怎样从最坏情形的指数电路下界推出 $P=\mathrm{BPP}$。
 
 它不是 [[adleman-1978-bpp-ppoly|阿德尔曼一九七八年论文]]。那九页刊于第十九届 FOCS，页码 75 至 83，DOI 为 10.1109/SFCS.1978.37。阿德尔曼给的是无条件的非均匀上界：可放大的随机多项式时间住进 $\mathrm{P/poly}$，每个长度「在那儿」有一条好硬币，造硬币的手续却不必均匀可算。本页要的是另一支箭头：若指数时间里已经有对小电路难近似的函数，就可以**均匀地**写出一台发生器，再靠枚举短种子把 $\mathrm{BPP}$ 收进确定性时间类。一张存在性电路，与一台可计算的发生器，不是同一印刷。它不是因帕利亚佐与维格德森 1997 年 STOC 的《P = BPP if E Requires Exponential Circuits: Derandomizing the XOR Lemma》，会议录页码 220 至 229，DOI 为 10.1145/258533.258590。那一篇把假设从「平均情形下难近似」收成「最坏情形下需要指数规模电路」，是后年的邻居，不是把 1994 年再印一遍。它不是 [[randomized-algorithms|随机算法]] 总览：总览已经点名「尼桑与维格德森 1994 年」；本页就是那句话所指的对象。它不是 [[cryptography-foundations|密码学基础]] 总览，更不是信息论封面，也不把概率可验证明写成对象。本页不提供如何装配发生器、如何抽取生产用的种子、如何把伪随机比特焊进产品代码的步骤。
 
@@ -84,7 +84,7 @@ related:
 
 ## 参考文献
 
-- Noam Nisan & Avi Wigderson, "Hardness vs Randomness", *Journal of Computer and System Sciences* 49(2), October 1994, pp. 149–167. DOI: 10.1006/jcss.1994.1039. —— 本文对象：quick 伪随机发生器与 $\mathrm{EXPTIME}$ 难近似性的等价，以及定理 2 对 $\mathrm{BPP}$ 的三档模拟。
+- Noam Nisan & Avi Wigderson, "Hardness vs Randomness", *Journal of Computer and System Sciences* 49(2), October 1994, pp. 149–167. DOI: 10.1016/S0022-0000(05)80043-1. —— 本文对象：quick 伪随机发生器与 $\mathrm{EXPTIME}$ 难近似性的等价，以及定理 2 对 $\mathrm{BPP}$ 的三档模拟。
 - Noam Nisan & Avi Wigderson, "Hardness vs. randomness", *Proceedings of the 29th Annual Symposium on Foundations of Computer Science*, 24–26 October 1988, pp. 2–11. DOI: 10.1109/SFCS.1988.21916. —— 期刊论文的会议前身，十页摘要，不是本页封面。
 - Leonard Adleman, "Two Theorems on Random Polynomial Time", *Proceedings of the 19th Annual Symposium on Foundations of Computer Science*, 1978, pp. 75–83. DOI: 10.1109/SFCS.1978.37. —— 无条件的非均匀邻居：随机多项式时间具有小电路。
 - Andrew C. Yao, "Theory and Application of Trapdoor Functions", *Proceedings of the 23rd Annual Symposium on Foundations of Computer Science*, 1982, pp. 80–91. DOI: 10.1109/SFCS.1982.45. —— 单向置换上的硬度—随机性权衡，以及后文所用的异或放大。

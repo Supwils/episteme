@@ -3,7 +3,7 @@ summary: "大模型是否理解语言，问的是有没有对意义的把握，�
 title: 大语言模型真的"理解"语言吗？
 title_en: Do Large Language Models Truly "Understand" Language?
 status: published
-updated: 2026-06-12
+updated: 2026-12-11
 category: 心灵哲学
 horizon: 2020s
 order: 1
@@ -132,6 +132,6 @@ Emily Bender、Timnit Gebru 等人 2021 年在 ACM FAccT 发表的论文将大�
 - Searle, J. "Minds, Brains, and Programs." _Behavioral and Brain Sciences_ 3(3), 417–424 (1980). 中文屋论证的原始文本。
 - Bender, E., Gebru, T., McMillan-Major, A. & Shmitchell, S. "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?" _FAccT 2021_. ACM. "随机鹦鹉"框架。
 - Chalmers, D. “Could a Large Language Model Be Conscious?” _Boston Review_, 2023. [作者文章](https://www.bostonreview.net/articles/could-a-large-language-model-be-conscious/)。
-- Titus, C. "LLMs, Turing Tests and Chinese Rooms: The Prospects for Meaning in Large Language Models." _Inquiry_ (2024). DOI: 10.1080/0020174X.2024.2446241.
+- Borg, Emma. "LLMs, Turing Tests and Chinese Rooms: The Prospects for Meaning in Large Language Models." _Inquiry_ 69 (2026), 2807–2837. DOI: 10.1080/0020174X.2024.2446241. 2025 年 1 月 7 日在线发表。
 - Arora, S. & Goyal, A. "A Theory for Emergence of Complex Skills in Language Models." arXiv:2307.15936 (2023).
 - Wittgenstein, L. _Philosophische Untersuchungen_ [《哲学研究》]. 1953.（"意义即使用"的经典来源）

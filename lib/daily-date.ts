@@ -1,3 +1,11 @@
+// A reading with a known year but no exact day belongs only in the fallback pool.
+export type CalendarReading = {
+  year: number;
+  title: string;
+  description: string;
+  url: string;
+} & ({ month: number; day: number } | { month?: never; day?: never });
+
 const CALENDAR_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"] as const;
 

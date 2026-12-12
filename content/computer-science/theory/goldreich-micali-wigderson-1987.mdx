@@ -3,7 +3,7 @@ title: Goldreich–Micali–Wigderson 1987：任意心智博弈怎样在诚实�
 title_en: How to Play any Mental Game
 summary: "1987年Goldreich、Micali与Wigderson证明，在诚实多数下，任意“心智博弈”都能被编译成不泄露额外信息的多方协议，并用零知识约束每一条消息；本文辨析它证明了什么。"
 status: published
-updated: 2026-09-20
+updated: 2026-12-11
 category: 计算理论
 order: 90
 field: 计算复杂性
@@ -35,7 +35,7 @@ related:
 
 # Goldreich–Micali–Wigderson 1987：任意心智博弈怎样在诚实多数下被编译成不泄露部分信息的协议
 
-1987 年 5 月，第十九届 ACM 计算理论年会（STOC）在纽约举行。以色列理工学院、海法的奥德·戈德赖希（Oded Goldreich），麻省理工学院计算机科学实验室、剑桥马萨诸塞的西尔维奥·米卡利（Silvio Micali），与耶路撒冷希伯来大学的阿维·维格德森（Avi Wigderson）发表《How to Play ANY Mental Game, or A Completeness Theorem for Protocols with Honest Majority》，页码 218 至 229。DOI 为 10.1145/28395.28420。会议录主编是阿尔弗雷德·艾霍（Alfred V. Aho），ISBN 为 0-89791-221-7。本页的对象是这份**已印行的十二页会议论文**：给定一局带不完备信息、玩家数目任意的博弈说明书，存在多项式时间的编译器，交出一套协议；只要诚实玩家占多数，协议就不泄露任何部分信息。课堂所称「GMW 一九八七年」，封面钉在这份 STOC 文本上。它不是人物评传，也不是安全多方计算产品说明书。
+1987 年 5 月，第十九届 ACM 计算理论年会（STOC）在纽约举行。以色列理工学院、海法的奥德·戈德赖希（Oded Goldreich），麻省理工学院计算机科学实验室、剑桥马萨诸塞的西尔维奥·米卡利（Silvio Micali），与耶路撒冷希伯来大学的阿维·维格德森（Avi Wigderson）发表《How to Play ANY Mental Game, or A Completeness Theorem for Protocols with Honest Majority》，页码 218 至 229。DOI 为 10.1145/28395.28420。会议录主编是阿尔弗雷德·艾霍（Alfred V. Aho），ISBN 为 0-89791-221-7。本页的对象是这份**已印行的十二页会议论文**：给定一局带不完备信息、玩家数目任意的博弈说明书，存在多项式时间的编译器，交出一套协议；只要诚实玩家占多数，协议就不泄露任何部分信息。课堂所称「GMW 一九八七年」，封面钉在这份 STOC 文本上。
 
 封面是 1987 年这份十二页，不是 1985 年 5 月普罗维登斯第十七届 STOC 页码 291 至 304 的[[goldwasser-micali-rackoff-1985|戈德瓦塞尔–米卡利–拉科夫交互证明摘要]]。那十四页 DOI 为 10.1145/22145.22178，问的是证明对话泄露了多少额外知识，作者名单里有米卡利却没有戈德赖希与维格德森，对象是传证，不是把博弈编译成协议。封面更不是 1986 年 10 月多伦多第二十七届计算机科学基础年会（FOCS）页码 174 至 187、DOI 为 10.1109/SFCS.1986.47 的[[goldreich-micali-wigderson-1986|戈德赖希–米卡利–维格德森《Proofs that Yield Nothing But Their Validity》]]。那一篇证明的是：在合适的密码学假设下，每个 $NP$ 语言都有计算零知识证明。1991 年 7 月《Journal of the ACM》第 38 卷第 3 期页码 691 至 729 是同一条零知识定理的期刊全文。一九八六年那篇零知识论文只在正文里点名。1987 年把已经造好的零知识当成模块，用来钉住「下一消息必须按说明书计算」，并不重证「整个 $NP$ 都有零知识」。把两份封面收成一句，会把零知识完备性与博弈编译器焊成一次页码。
 

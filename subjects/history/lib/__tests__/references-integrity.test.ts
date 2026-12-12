@@ -28,6 +28,9 @@ function deadKeys(items: readonly unknown[]): string[] {
 
 describe("human-history reference integrity", () => {
   it("resolves every reference key an event cites", () => {
+    expect(EVENTS.filter((event) => !event.references?.length).map((event) => event.title)).toEqual(
+      []
+    );
     expect(deadKeys(EVENTS)).toEqual([]);
   });
 

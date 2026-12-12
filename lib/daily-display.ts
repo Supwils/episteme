@@ -121,7 +121,7 @@ export function dailyPicks(snapshot: DailySelected): DailyPick[] {
   );
 }
 
-function articleYearKey(event: DailySelectedEvent): string | null {
+export function articleYearKey(event: DailySelectedEvent): string | null {
   if (event.year === undefined || !isSafeInternalPath(event.url)) return null;
   const path = normalizeArticleHref(event.url);
   return path.split("/").filter(Boolean).length === 3 ? `${event.year}|${path}` : null;

@@ -1,11 +1,6 @@
-export interface PhilosophyEvent {
-  month: number;
-  day: number;
-  year: number;
-  title: string;
-  description: string;
-  url: string;
-}
+import type { CalendarReading } from "./daily-date";
+
+export type PhilosophyEvent = CalendarReading;
 
 export const PHILOSOPHY_TODAY: PhilosophyEvent[] = [
   {
@@ -50,10 +45,10 @@ export const PHILOSOPHY_TODAY: PhilosophyEvent[] = [
   },
   {
     month: 5,
-    day: 7,
-    year: 1815,
+    day: 5,
+    year: 1813,
     title: "克尔凯郭尔出生",
-    description: "存在主义哲学先驱诞生",
+    description: "索伦·克尔凯郭尔生于哥本哈根。他关于选择和焦虑的思考影响了后来的存在主义。",
     url: "/philosophy/thinkers/kierkegaard",
   },
   {
@@ -73,11 +68,9 @@ export const PHILOSOPHY_TODAY: PhilosophyEvent[] = [
     url: "/human-history/knowledge/事件--宗教改革",
   },
   {
-    month: 7,
-    day: 12,
     year: 46,
-    title: "普鲁塔克出生",
-    description: "《希腊罗马名人传》作者，古典传记传统的源头",
+    title: "普鲁塔克约在公元一世纪中叶出生",
+    description: "《希腊罗马名人传》的作者普鲁塔克约生于公元 45 至 46 年，确切生日不详。",
     url: "/human-history/knowledge/人物--亚历山大大帝",
   },
   {
@@ -108,16 +101,15 @@ export const PHILOSOPHY_TODAY: PhilosophyEvent[] = [
     month: 12,
     day: 25,
     year: 1642,
-    title: "牛顿出生",
-    description: "经典物理学奠基人，自然哲学的革新者",
+    title: "牛顿出生（儒略历）",
+    description:
+      "当时英格兰沿用儒略历，牛顿的生日是 1642 年 12 月 25 日，换算为公历是 1643 年 1 月 4 日。",
     url: "/mathematics/mathematicians/newton",
   },
   {
-    month: 1,
-    day: 3,
-    year: 1898,
-    title: "胡塞尔发表《逻辑研究》",
-    description: "现象学运动的开端",
+    year: 1900,
+    title: "胡塞尔开始出版《逻辑研究》",
+    description: "《逻辑研究》分两卷于 1900 年和 1901 年问世，对现象学的发展产生了深远影响。",
     url: "/philosophy/thinkers/husserl",
   },
   {
@@ -169,11 +161,9 @@ export const PHILOSOPHY_TODAY: PhilosophyEvent[] = [
     url: "/human-history/figures/甘地",
   },
   {
-    month: 11,
-    day: 11,
     year: 1922,
-    title: "维特根斯坦出版《逻辑哲学论》",
-    description: "语言哲学的里程碑著作",
+    title: "《逻辑哲学论》英译本问世",
+    description: "维特根斯坦的这部著作先于 1921 年以德文发表，1922 年出版英德对照本。",
     url: "/philosophy/thinkers/wittgenstein",
   },
   {

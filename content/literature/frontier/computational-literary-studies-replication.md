@@ -3,7 +3,7 @@ title: 计算文学研究能被复现吗
 title_en: Can Computational Literary Studies Be Replicated
 summary: "2019 年《批判探索》刊出 Nan Z. Da 的长文，把已发表的计算文学研究重走一遍，看结论是否站得住。这场争论与其说是人文对算法，不如说是一堂迟到的复现方法课。"
 status: published
-updated: 2026-09-11
+updated: 2026-12-11
 category: 方法与远读
 horizon: 2020s
 order: 2
@@ -108,5 +108,5 @@ Ted Underwood 二〇一九年的 _Distant Horizons_ 把预测模型写成文学�
 
 ## 延伸阅读
 
-- Special Interest Group on Digital Literary Stylistics. “Response by the Special Interest Group on Digital Literary Stylistics to Nan Z. Da’s Study.” _Cultural Analytics_, 2019. DOI: 10.22148/001c.11827.
+- Herrmann, J. B., A.-S. Bories, F. Frontini, S. Rebora and J. Rybicki. “Response by the Special Interest Group on Digital Literary Stylistics to Nan Z. Da’s Study.” _Journal of Cultural Analytics_, [3 May 2019](https://culturalanalytics.org/article/1244/galley/520/download/#page=1). DOI: 10.22148/001c.11827.
 - Rockwell, Geoffrey, and Stéfan Sinclair. 关于复现门登霍尔词长曲线的公开演示与后续讨论，见二人数字人文工具研究（2015 前后）。

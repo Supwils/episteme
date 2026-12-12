@@ -3,7 +3,7 @@ title: 全固态电池制造：去掉可燃电解液之后，失效为何没有�
 title_en: Manufacturing All-Solid-State Batteries
 summary: "固体电解质减少可燃液体，却把界面变成必须长期贴合的固—固接触；体积变化、裂纹、副反应与锂丝穿透以新的力—化学耦合方式出现，硫化物与氧化物各有工厂难题。"
 status: published
-updated: 2026-09-12
+updated: 2026-12-11
 as_of: 2026-08
 category: 能源规模化
 horizon: 2024–2032
@@ -86,8 +86,8 @@ Lee 等 2020 年研究用约 0.6 安时原型软包展示固态锂电池的长�
 ## 参考文献
 
 - Albertus, P. et al. _Challenges for and Pathways toward Li-Metal-Based All-Solid-State Batteries._ ACS Energy Letters 6 (2021). DOI: 10.1021/acsenergylett.1c00445.
-- Fincher, C. D. et al. _Effect of solid-electrolyte pellet density on failure of solid-state batteries._ Nature Communications 15 (2024). DOI: 10.1038/s41467-024-45030-7.
-- Harper, G. et al. _Recycling of solid-state batteries._ Nature Energy 9, 373–385 (2024). DOI: 10.1038/s41560-024-01463-4.
+- Diallo, M. S. et al. _Effect of solid-electrolyte pellet density on failure of solid-state batteries._ Nature Communications 15, 858 (2024). DOI: 10.1038/s41467-024-45030-7.
+- Ahuis, M. et al. _Recycling of solid-state batteries._ Nature Energy 9, 373–385 (2024). DOI: 10.1038/s41560-024-01463-4.
 - Li, J. et al. _Molecular engineering of renewable cellulose biopolymers for solid-state battery electrolytes._ Nature Sustainability 7 (2024). DOI: 10.1038/s41893-024-01414-7.
 
 ## 延伸阅读

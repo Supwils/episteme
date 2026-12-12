@@ -18,7 +18,17 @@ import { registerFootnoteReference, type Footnotes } from "./footnotes";
 import { FootnoteCitation } from "./FootnoteCitation";
 
 const FOOTNOTE_REF = new RegExp(`^${FOOTNOTE_REFERENCE}`);
-const PLAIN = /^(?:(?![Dd][Oo][Ii]:\s*10\.\d{4,9}\/|\{\{term:|!\[)[^*`_\[$])+/;
+// Plain text must stop at the same DOI prefixes that the link parser accepts.
+const DOI_PREFIX = /(?:[Dd][Oo][Ii](?:[:：]\s*|\s+为\s*|\s+)|https:\/\/doi\.org\/)/.source;
+const DOI_NUMBER = /10\.\d{4,9}\//.source;
+// ASCE identifiers can end with a parenthesized page number. A closing
+// parenthesis outside such a pair belongs to the surrounding sentence.
+const DOI_AT_START = new RegExp(
+  String.raw`^(${DOI_PREFIX})(${DOI_NUMBER}(?:[^\s()。，；、：！？（）【】「」『』《》]|\([^()\s]+\))+)`
+);
+const PLAIN = new RegExp(
+  String.raw`^(?:(?!${DOI_PREFIX}${DOI_NUMBER}|\{\{term:|!\[)[^*\x60_\[$])+`
+);
 
 export type InlineRender = (text: string, footnotes: Footnotes, domain: string) => ReactNode[];
 
@@ -216,11 +226,9 @@ function doi(input: SegmentInput): Segment | null {
   // Bibliographies cite papers as plain `DOI: 10.xxxx/…` text; link the DOI
   // to doi.org. CJK punctuation can start the next phrase without a space.
   // Keep ASCII punctuation inside identifiers and trim it only at the end.
-  const match = input.remaining.match(
-    /^([Dd][Oo][Ii]:\s*)(10\.\d{4,9}\/[^\s。，；、：！？（）【】「」『』《》]+)/
-  );
+  const match = input.remaining.match(DOI_AT_START);
   if (!match) return null;
-  const doiText = match[2]!.replace(/[.,;:!?)"'”’]+$/, "");
+  const doiText = match[2]!.replace(/[.,;:!?"'”’]+$/, "");
   const trailing = match[2]!.slice(doiText.length);
   const nodes: ReactNode[] = [
     <a
@@ -239,8 +247,6 @@ function doi(input: SegmentInput): Segment | null {
 }
 
 function plain(input: SegmentInput): Segment | null {
-  // Plain text stops before `DOI: 10.…` (any capitalization) and `{{term:`
-  // so the rules above see them.
   const match = input.remaining.match(PLAIN);
   if (!match) return null;
   return { consumed: match[0].length, nodes: [match[0]] };

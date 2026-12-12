@@ -8,7 +8,7 @@ import { ECONOMICS_TODAY } from "./daily-economics";
 import { PSYCHOLOGY_TODAY } from "./daily-psychology";
 import { SOCIOLOGY_FACTS } from "./daily-sociology";
 import { ON_THIS_DAY } from "./on-this-day";
-import { dailyEventKey } from "./daily-display";
+import { articleYearKey, dailyEventKey } from "./daily-display";
 import { getSpotlightCoincidence, SPOTLIGHT_COINCIDENCE_SALT } from "./curiosities";
 import {
   DAILY_QUESTIONS,
@@ -124,7 +124,16 @@ function pickDailyEvent<T extends DailySelectedEvent>(
   // Some dated events are filed in two pools (Neptune, 1846 is both "history"
   // and "physics"); a later pool must not repeat what an earlier one picked.
   const takenKeys = new Set(taken.map(dailyEventKey));
-  const notTaken = (events: readonly T[]) => events.filter((e) => !takenKeys.has(dailyEventKey(e)));
+  // Match the edition's other duplicate rule before picking, so a second
+  // title for the same reading doesn't cost the reader a subject slot.
+  const takenArticles = new Set(taken.map(articleYearKey));
+  takenArticles.delete(null);
+  const notTaken = (events: readonly T[]) =>
+    events.filter(
+      (event) =>
+        !takenKeys.has(dailyEventKey(event)) &&
+        (!takenArticles.size || !takenArticles.has(articleYearKey(event)))
+    );
   const today = notTaken(todayMatches);
   const pool = today.length > 0 ? today : notTaken(fullList);
   const { title, description, year, url } = seededSelect(pool.length > 0 ? pool : fullList, seed);

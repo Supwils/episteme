@@ -31,15 +31,21 @@ export function useDailySnapshot<T extends { date: string }>(
     let timer: number | undefined;
     let requestTimeout: number | undefined;
     let current = baseline;
-    let deadline = performance.now();
+    // Some browsers pause their monotonic clock during sleep. Measure elapsed
+    // time on both clocks without using the device's date as the server's date.
+    const wallStart = Date.now();
+    const clockStart = performance.now();
+    const elapsed = () => Math.max(performance.now() - clockStart, Date.now() - wallStart);
+    let deadline = elapsed();
     let serverDayDeadline: number | undefined;
+    let refreshingUntil = 0;
     setSnapshot(baseline);
     setIsDefault(true);
     setLoading(false);
 
     function schedule(delay: number) {
       window.clearTimeout(timer);
-      deadline = performance.now() + delay;
+      deadline = elapsed() + delay;
       timer = window.setTimeout(() => {
         if (!document.hidden) void load(endpoint);
       }, delay);
@@ -61,11 +67,12 @@ export function useDailySnapshot<T extends { date: string }>(
       ));
       setLoading(true);
       try {
-        const requestedAt = performance.now();
+        const requestedAt = elapsed();
+        refreshingUntil = url === endpoint ? requestedAt + REQUEST_TIMEOUT_MS : 0;
         const pending = (async () => {
           const response = await fetch(url, { cache: "no-store", signal });
           if (!response.ok) throw new Error("Daily snapshot request failed");
-          const receivedAt = performance.now();
+          const receivedAt = elapsed();
           const next: T = await response.json();
           return { next, delay: Number(response.headers.get(DAILY_REFRESH_HEADER)), receivedAt };
         })();
@@ -81,7 +88,7 @@ export function useDailySnapshot<T extends { date: string }>(
         if (disposed || version !== generation) return null;
         // The server sampled its clock between request and receipt. Keep a known
         // same-day deadline within that window so a skewed device clock cannot win.
-        const now = performance.now();
+        const now = elapsed();
         const serverDeadline = receivedAt + delay;
         const nextDeadline =
           current.date === next.date && deadline > now
@@ -95,23 +102,31 @@ export function useDailySnapshot<T extends { date: string }>(
         return next;
       } catch {
         if (!disposed && version === generation) {
-          const remaining = deadline - performance.now();
+          const remaining = deadline - elapsed();
           schedule(remaining > 0 ? remaining : RETRY_MS);
         }
         return null;
       } finally {
         window.clearTimeout(timeout);
-        if (!disposed && version === generation) setLoading(false);
+        if (!disposed && version === generation) {
+          refreshingUntil = 0;
+          setLoading(false);
+        }
       }
     }
 
     function resume() {
-      if (document.hidden) return;
+      // Visibility, pageshow and connectivity events can arrive together.
+      if (document.hidden || elapsed() < refreshingUntil) return;
       const dayChanged =
         serverDayDeadline === undefined
           ? calendarDateString() !== current.date
-          : performance.now() >= serverDayDeadline;
-      if (dayChanged || performance.now() >= deadline) void load(endpoint);
+          : elapsed() >= serverDayDeadline;
+      if (dayChanged || elapsed() >= deadline) {
+        // A frozen document can also have its old midnight timer queued.
+        window.clearTimeout(timer);
+        void load(endpoint);
+      }
     }
 
     request.current = load;
@@ -120,6 +135,7 @@ export function useDailySnapshot<T extends { date: string }>(
     if (calendarDateString(now) !== baseline.date) void load(endpoint);
     else schedule(millisecondsUntilNextCalendarDay(now));
     document.addEventListener("visibilitychange", resume);
+    window.addEventListener("pageshow", resume);
     window.addEventListener("online", resume);
     return () => {
       disposed = true;
@@ -128,6 +144,7 @@ export function useDailySnapshot<T extends { date: string }>(
       window.clearTimeout(timer);
       window.clearTimeout(requestTimeout);
       document.removeEventListener("visibilitychange", resume);
+      window.removeEventListener("pageshow", resume);
       window.removeEventListener("online", resume);
       request.current = async () => null;
     };

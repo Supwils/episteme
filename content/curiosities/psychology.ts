@@ -12,9 +12,11 @@ export const PSYCHOLOGY_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "blind-spot",
-    title: "你的每只眼睛都有一个看不见的「洞」，但大脑替你补上了",
+    title: "视网膜上有一处盲点，为什么平时看不见黑洞？",
     detail:
-      "视神经穿过视网膜的地方没有感光细胞，形成生理盲点。你平时察觉不到，是因为大脑用周围信息「脑补」了缺失的部分——你看到的世界，有一部分是被编造出来的。",
+      "视神经离开眼球的地方没有感光细胞。双眼一起看时，另一只眼睛通常能补上这块视野。即使只用一只眼睛看，周围的颜色或图案也可能让我们感觉盲点里的画面是连续的。",
+    source:
+      "Illumination by short-wavelength light inside the blind spot decreases light detectability，PMCID PMC11363485",
     tags: ["知觉", "盲点"],
     url: "/psychology/phenomena/perception-physiology",
   },

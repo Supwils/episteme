@@ -3,7 +3,7 @@ title: Impagliazzo–Levin–Luby 1989：一般单向函数怎样交出多项式
 title_en: "Pseudo-random Generation from One-way Functions"
 summary: "1989年Impagliazzo、Levin与Luby在STOC上证明，一般单向函数就足以构造多项式时间伪随机发生器，而不必是置换；本文讲两类单向性与下一比特不可预测性，并说明置换为何更容易。"
 status: published
-updated: 2026-09-18
+updated: 2026-12-11
 category: 计算理论
 order: 85
 field: 计算复杂性
@@ -35,7 +35,7 @@ related:
 
 # Impagliazzo–Levin–Luby 1989：一般单向函数怎样交出多项式时间伪随机发生器
 
-1989 年 5 月 15 日至 17 日，第二十一届 ACM 计算理论年会（STOC）在华盛顿州西雅图举行。会议录页码 12 至 24 刊出罗素·因帕利亚佐（Russell Impagliazzo）、列昂尼德·A·列文（Leonid A. Levin）与迈克尔·卢比（Michael Luby）的《Pseudo-random Generation from One-way Functions》。DOI 为 10.1145/73007.73009。会议录 ISBN 为 0-89791-307-8。因帕利亚佐单位印作加州大学伯克利分校，列文单位印作波士顿大学计算机科学系，卢比单位印作伯克利国际计算机科学研究所。本页的对象是这份**已印行的十三页 STOC 扩展摘要**：不必先有离散对数，也不必先有单向置换，两类足够一般的单向函数已经足以交出自身落在多项式时间里的伪随机发生器；反过来，发生器也立刻给出单向函数。课堂把它写成「单向函数存在当且仅当伪随机发生器存在」。封面钉在这十三页上，不是人物评传，也不是把密钥流焊进产品的说明书。
+1989 年 5 月 15 日至 17 日，第二十一届 ACM 计算理论年会（STOC）在华盛顿州西雅图举行。会议录页码 12 至 24 刊出罗素·因帕利亚佐（Russell Impagliazzo）、列昂尼德·A·列文（Leonid A. Levin）与迈克尔·卢比（Michael Luby）的《Pseudo-random Generation from One-way Functions》。DOI 为 10.1145/73007.73009。会议录 ISBN 为 0-89791-307-8。因帕利亚佐单位印作加州大学伯克利分校，列文单位印作波士顿大学计算机科学系，卢比单位印作伯克利国际计算机科学研究所。本页的对象是这份**已印行的十三页 STOC 扩展摘要**：不必先有离散对数，也不必先有单向置换，两类足够一般的单向函数已经足以交出自身落在多项式时间里的伪随机发生器；反过来，发生器也立刻给出单向函数。课堂把它写成「单向函数存在当且仅当伪随机发生器存在」。
 
 同一本西雅图会议录里，页码 25 至 32 是戈德赖希与列文的[[goldreich-levin-1989|内积硬核]]，DOI 为 10.1145/73007.73010。两篇页码首尾相接，作者里都有列文，对象却不是同一枚钉子。后八页证明任意单向函数填充后都有硬核谓词；前十三页把硬核当成燃料，问的是发生器本身能不能从一般单向函数里长出来。摘要写明「我们以本质的方式使用戈德赖希–列文」——他们引用的，正是会议录里紧随其后的那一篇。把两份封面收成一句「一九八九年的硬核发生器」，会把一枚谓词与一台发生器焊成一次页码。
 
@@ -92,11 +92,11 @@ related:
 - Oded Goldreich & Leonid A. Levin, "A Hard-Core Predicate for all One-Way Functions", *Proceedings of the 21st Annual ACM Symposium on Theory of Computing*, 1989, pp. 25–32. DOI: 10.1145/73007.73010. —— 同一本会议录的下一篇：任意单向函数上的内积硬核，本页以本质方式使用。
 - Manuel Blum & Silvio Micali, "How to Generate Cryptographically Strong Sequences of Pseudorandom Bits", *SIAM Journal on Computing* 13(4), November 1984, pp. 850–864. DOI: 10.1137/0213053. —— 数论邻居：离散指数上的左右半硬核与下一比特。
 - Andrew C. Yao, "Theory and Application of Trapdoor Functions", *Proceedings of the 23rd Annual Symposium on Foundations of Computer Science*, 1982, pp. 80–91. DOI: 10.1109/SFCS.1982.45. —— 单向置换、不可区分与异或放大；本页要去掉双射。
-- Leonid A. Levin, "One-Way Function and Pseudorandom Generators", *Combinatorica* 7(4), 1987, pp. 357–363. DOI: 10.1007/BF02579324. —— 先行邻居：迭代下仍保持单向的函数。
+- Leonid A. Levin, "One Way Functions and Pseudorandom Generators", *Combinatorica* 7(4), 1987, pp. 357–363. DOI: 10.1007/BF02579323. —— 先行邻居：迭代下仍保持单向的函数。
 - Oded Goldreich, Hugo Krawczyk & Michael Luby, "On the Existence of Pseudorandom Generators", *SIAM Journal on Computing* 22(6), 1993, pp. 1163–1175. DOI: 10.1137/0222069. —— 规则单向函数上的发生器，摘要所引 1988 年结果的期刊。
 - Johan Håstad, "Pseudo-Random Generators under Uniform Assumptions", *Proceedings of the 22nd Annual ACM Symposium on Theory of Computing*, 1990, pp. 395–404. DOI: 10.1145/100216.100270. —— 均匀假设下的后年邻居，1999 年期刊与本页合并。
 - Johan Håstad, Russell Impagliazzo, Leonid A. Levin & Michael Luby, "A Pseudorandom Generator from any One-way Function", *SIAM Journal on Computing* 28(4), 1999, pp. 1364–1396. DOI: 10.1137/S0097539793244708. —— 期刊完成稿：任意单向函数上的完整构造，不是封面。
-- Noam Nisan & Avi Wigderson, "Hardness vs Randomness", *Journal of Computer and System Sciences* 49(2), 1994, pp. 149–167. DOI: 10.1006/jcss.1994.1039. —— 快速发生器：假设降到指数时间难近似。
+- Noam Nisan & Avi Wigderson, "Hardness vs Randomness", *Journal of Computer and System Sciences* 49(2), 1994, pp. 149–167. DOI: 10.1016/S0022-0000(05)80043-1. —— 快速发生器：假设降到指数时间难近似。
 - Russell Impagliazzo & Avi Wigderson, "P = BPP if E Requires Exponential Circuits: Derandomizing the XOR Lemma", *Proceedings of the 29th Annual ACM Symposium on Theory of Computing*, 1997, pp. 220–229. DOI: 10.1145/258533.258590. —— 去随机邻居：发生器可慢到种子的指数。
 - Russell Impagliazzo, "Hard-Core Distributions for Somewhat Hard Problems", *Proceedings of the 36th Annual Symposium on Foundations of Computer Science*, 1995, pp. 538–545. DOI: 10.1109/SFCS.1995.492584. —— 封面陷阱：硬核分布，不是发生器。
 

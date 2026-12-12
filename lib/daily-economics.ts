@@ -1,11 +1,6 @@
-export type DailyEvent = {
-  year: number;
-  month: number;
-  day: number;
-  title: string;
-  description: string;
-  url: string;
-};
+import type { CalendarReading } from "./daily-date";
+
+export type DailyEvent = CalendarReading;
 
 export const ECONOMICS_TODAY: DailyEvent[] = [
   {
@@ -36,8 +31,8 @@ export const ECONOMICS_TODAY: DailyEvent[] = [
     year: 1944,
     month: 7,
     day: 1,
-    title: "布雷顿森林会议",
-    description: "44国代表在美国布雷顿森林确立战后国际货币体系。",
+    title: "布雷顿森林会议开幕",
+    description: "44 个国家的代表在美国开会，讨论战后的国际货币制度。会议于 7 月 22 日闭幕。",
     url: "/economics/case-studies/bretton-woods",
   },
   {
@@ -45,39 +40,35 @@ export const ECONOMICS_TODAY: DailyEvent[] = [
     month: 10,
     day: 29,
     title: "黑色星期二",
-    description: "美国股市暴跌，大萧条开始。",
+    description: "美国股市再次暴跌。经济衰退在股灾之前已经开始，随后进一步加深。",
     url: "/economics/case-studies/great-depression",
   },
   {
     year: 2008,
     month: 9,
     day: 15,
-    title: "雷曼兄弟破产",
-    description: "美国第四大投行雷曼兄弟申请破产，全球金融危机爆发。",
+    title: "雷曼兄弟申请破产保护",
+    description: "雷曼兄弟申请破产保护，已经持续一年多的金融危机进一步加剧。",
     url: "/economics/case-studies/2008-financial-crisis",
   },
   {
     year: 1890,
-    month: 7,
-    day: 16,
     title: "马歇尔发表《经济学原理》",
-    description: "阿尔弗雷德·马歇尔发表划时代的经济学教科书。",
+    description: "阿尔弗雷德·马歇尔在《经济学原理》中用供给与需求共同解释价格。",
     url: "/economics/economists/alfred-marshall",
   },
   {
-    year: 1962,
-    month: 10,
-    day: 15,
-    title: "弗里德曼提出货币主义",
-    description: "米尔顿·弗里德曼发表《美国货币史》，挑战凯恩斯主义。",
+    year: 1963,
+    title: "弗里德曼与施瓦茨合著《美国货币史》",
+    description: "两位作者追溯 1867 至 1960 年的货币变化，分析银行危机和货币收缩怎样加深了大萧条。",
     url: "/economics/economists/milton-friedman",
   },
   {
     year: 1970,
     month: 10,
-    day: 27,
+    day: 26,
     title: "萨缪尔森获诺贝尔奖",
-    description: "保罗·萨缪尔森成为首位获得诺贝尔经济学奖的美国人。",
+    description: "保罗·萨缪尔森因发展静态和动态经济理论、提高经济分析的科学水平而获奖。",
     url: "/economics/economists/paul-samuelson",
   },
   {
@@ -89,11 +80,12 @@ export const ECONOMICS_TODAY: DailyEvent[] = [
     url: "/economics/case-studies/latin-america-debt-crisis",
   },
   {
-    year: 2001,
+    year: 2002,
     month: 10,
     day: 9,
     title: "卡尼曼获诺贝尔奖",
-    description: "丹尼尔·卡尼曼因行为经济学研究获得诺贝尔经济学奖。",
+    description:
+      "丹尼尔·卡尼曼把心理学研究引入经济学，解释人在不确定条件下如何判断和决策。同年获奖的还有弗农·史密斯。",
     url: "/economics/economists/daniel-kahneman",
   },
   {
@@ -113,51 +105,45 @@ export const ECONOMICS_TODAY: DailyEvent[] = [
     url: "/economics/economists/david-ricardo",
   },
   {
-    year: 1947,
-    month: 4,
-    day: 7,
+    year: 1945,
+    month: 12,
+    day: 27,
     title: "国际货币基金组织成立",
-    description: "IMF正式成立，监督国际货币体系。",
+    description:
+      "《国际货币基金协定》生效，国际货币基金组织正式成立。它在 1947 年 3 月 1 日开始运作。",
     url: "/economics/case-studies/bretton-woods",
   },
   {
     year: 1958,
-    month: 3,
-    day: 1,
-    title: "菲利普斯曲线发表",
-    description: "A.W.菲利普斯提出失业率与通胀率的反向关系。",
+    title: "菲利普斯发表英国工资与失业率研究",
+    description:
+      "菲利普斯比较的是英国失业率与货币工资变化率。后来经济学家才把这条曲线用于讨论物价通胀。",
     url: "/economics/theories/keynesian-economics",
   },
   {
-    year: 1767,
-    month: 3,
-    day: 5,
+    year: 1758,
     title: "魁奈发表《经济表》",
-    description: "弗朗索瓦·魁奈提出重农主义经济理论。",
+    description: "弗朗索瓦·魁奈用《经济表》描绘不同阶级之间的产品和收入流动。",
     url: "/economics/schools/classical-economics",
   },
   {
     year: 1871,
-    month: 3,
-    day: 1,
-    title: "边际革命开始",
-    description: "门格尔、杰文斯和瓦尔拉斯几乎同时提出边际效用理论。",
+    title: "门格尔与杰文斯分别出版经济学著作",
+    description: "门格尔和杰文斯各自用边际效用分析价值，瓦尔拉斯随后在 1870 年代发展了相关理论。",
     url: "/economics/theories/supply-demand",
   },
   {
-    year: 1943,
-    month: 3,
-    day: 1,
+    year: 1944,
     title: "波兰尼发表《大转型》",
-    description: "卡尔·波兰尼批判市场经济的社会后果。",
+    description: "卡尔·波兰尼讨论把土地、劳动和货币当成普通商品会给社会带来什么影响。",
     url: "/political-science/concepts/political-economy",
   },
   {
-    year: 1961,
-    month: 12,
-    day: 1,
+    year: 1972,
+    month: 10,
+    day: 25,
     title: "阿罗获诺贝尔奖",
-    description: "肯尼斯·阿罗因社会选择理论获得诺贝尔经济学奖。",
+    description: "肯尼斯·阿罗与约翰·希克斯因对一般均衡理论和福利理论的开创性贡献共同获奖。",
     url: "/economics/economists/kenneth-arrow",
   },
   {
@@ -165,15 +151,15 @@ export const ECONOMICS_TODAY: DailyEvent[] = [
     month: 10,
     day: 15,
     title: "科斯获诺贝尔奖",
-    description: "罗纳德·科斯因产权理论获得诺贝尔经济学奖。",
+    description: "罗纳德·科斯说明了交易成本和产权对经济组织及制度运行的重要性。",
     url: "/economics/economists/ronald-coase",
   },
   {
-    year: 1995,
+    year: 1994,
     month: 10,
-    day: 10,
+    day: 11,
     title: "纳什获诺贝尔奖",
-    description: "约翰·纳什因博弈论获得诺贝尔经济学奖。",
+    description: "约翰·纳什、约翰·海萨尼和莱因哈德·泽尔腾因对非合作博弈均衡的开创性分析共同获奖。",
     url: "/economics/economists/john-nash",
   },
   {
@@ -196,8 +182,9 @@ export const ECONOMICS_TODAY: DailyEvent[] = [
     year: 2019,
     month: 10,
     day: 14,
-    title: "班纳吉、迪弗洛获诺贝尔奖",
-    description: "阿比吉特·班纳吉和埃斯特·迪弗洛因减贫实验研究获奖。",
+    title: "班纳吉、迪弗洛和克雷默获诺贝尔奖",
+    description:
+      "阿比吉特·班纳吉、埃斯特·迪弗洛和迈克尔·克雷默因运用实验方法研究如何减轻全球贫困而获奖。",
     url: "/economics/economists/esther-duflo",
   },
   {
@@ -213,7 +200,7 @@ export const ECONOMICS_TODAY: DailyEvent[] = [
     month: 3,
     day: 20,
     title: "荷兰东印度公司成立",
-    description: "世界上第一家股份制公司和上市公司诞生。",
+    description: "荷兰议会向荷兰东印度公司颁发特许状，公司得以集合多个商团的资本经营远洋贸易。",
     url: "/human-history/knowledge/近代--荷兰东印度公司",
   },
   {
@@ -221,7 +208,7 @@ export const ECONOMICS_TODAY: DailyEvent[] = [
     month: 8,
     day: 15,
     title: "尼克松冲击",
-    description: "美国总统尼克松宣布美元与黄金脱钩，布雷顿森林体系崩溃。",
+    description: "美国总统尼克松宣布暂停美元对黄金的官方兑换。固定汇率安排在此后又经历了调整。",
     url: "/economics/case-studies/bretton-woods",
   },
   {
@@ -236,16 +223,17 @@ export const ECONOMICS_TODAY: DailyEvent[] = [
     year: 2002,
     month: 1,
     day: 1,
-    title: "欧元正式流通",
-    description: "欧元区12国开始使用欧元纸币和硬币。",
+    title: "欧元纸币和硬币开始流通",
+    description:
+      "欧元于 1999 年作为记账和电子支付货币引入。到 2002 年，欧元区 12 国开始使用欧元现金。",
     url: "/economics/economists/robert-mundell",
   },
   {
     year: 1923,
     month: 11,
     day: 15,
-    title: "德国恶性通胀结束",
-    description: "德国魏玛共和国恶性通胀达到顶峰后引入新货币。",
+    title: "德国发行地租马克",
+    description: "魏玛共和国发行地租马克，配合财政和货币改革，逐步稳定币值。",
     url: "/economics/case-studies/hyperinflation-cases",
   },
 ];

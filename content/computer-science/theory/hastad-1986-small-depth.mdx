@@ -3,7 +3,7 @@ title: Håstad 1986：切换引理怎样把浅电路收成近乎最优的下界
 title_en: Almost Optimal Lower Bounds for Small Depth Circuits
 summary: "1986年Håstad在STOC上用切换引理证明，浅电路计算奇偶性需要近乎最优的指数规模；本文讲随机限制下与或门如何塌缩，并辨析它证明了什么、没有覆盖什么。"
 status: published
-updated: 2026-09-15
+updated: 2026-12-11
 category: 计算理论
 order: 73
 field: 计算复杂性
@@ -28,7 +28,7 @@ related:
 
 # Håstad 1986：切换引理怎样把浅电路收成近乎最优的下界
 
-1986 年 5 月 28 日至 30 日，第十八届 ACM 计算理论年会（STOC）在加利福尼亚州伯克利举行。约翰·哈斯塔德（Johan Håstad）的《Almost Optimal Lower Bounds for Small Depth Circuits》印在会议录页码 6 至 20。DOI 为 10.1145/12130.12132。作者单位印作麻省理工学院应用数学系与计算机科学实验室。会议录由 ACM 刊行，ISBN 0-89791-193-8。本页的对象是这份**已印行的十五页会议论文**：无界扇入的浅层与或电路，经随机限制之后，以可计算的高概率塌成小深度决策树；奇偶性在同一限制下仍是奇偶，于是深度 $d$ 的规模必须走到 $\exp(\Omega(n^{1/(d-1)}))$，并与已知上界几乎咬合。书目陷阱必须写在第一段：封面是 1986 年的 STOC，不是 1987 年 MIT Press 的专著 *Computational Limitations of Small-Depth Circuits*。那本书是学位论文的邻居，页数远多于十五，不能与这十五页焊成一篇。同年的麻省理工学院数学系博士论文由沙菲·戈德瓦塞尔（Shafi Goldwasser）指导，也是邻居，不是封面。
+1986 年 5 月 28 日至 30 日，第十八届 ACM 计算理论年会（STOC）在加利福尼亚州伯克利举行。约翰·哈斯塔德（Johan Håstad）的《Almost Optimal Lower Bounds for Small Depth Circuits》印在会议录页码 6 至 20。DOI 为 10.1145/12130.12132。作者单位印作麻省理工学院应用数学系与计算机科学实验室。会议录由 ACM 刊行，ISBN 0-89791-193-8。本页的对象是这份**已印行的十五页会议论文**：无界扇入的浅层与或电路，经随机限制之后，以可计算的高概率塌成小深度决策树；奇偶性在同一限制下仍是奇偶，于是深度 $d$ 的规模必须走到 $\exp(\Omega(n^{1/(d-1)}))$，并与已知上界几乎咬合。哈斯塔德同年在麻省理工学院完成博士论文，导师是沙菲·戈德瓦塞尔（Shafi Goldwasser）。MIT Press 于 1987 年出版了他的专著 *Computational Limitations of Small-Depth Circuits*。
 
 它不是 [[furst-saxe-sipser-1984|弗斯特–萨克斯–西普塞尔一九八四年论文]]。那十五页期刊已经用随机限制证明：常数深度、多项式规模的无界扇入电路算不出奇偶，定量形状停在迭代对数的超多项式。第一次成功属于 1984 年（以及阿吉泰 1983 年的平行路线），不在本页。它不是 [[circuit-complexity|电路复杂度]] 的地图。它不是 [[razborov-rudich-1997|拉兹博罗夫–鲁迪奇一九九七年论文]]：自然证明把浅电路下界收成一类技术样本，本页只提供被分类的那一次成功。它不是 [[barriers-to-proving-p-vs-np|P 对 NP 的证明障碍]] 总览，不是 [[baker-gill-solovay-1975|贝克–吉尔–索洛维一九七五年论文]]，不是 [[cook-1971-np-completeness|库克一九七一年论文]]。它更不是 2001 年《Journal of the ACM》第 48 卷第 4 期页码 798 至 859 的《Some Optimal Inapproximability Results》：那一篇把 Max-3SAT 的不可近似性钉在 7/8，装置是概率可验证明，封面与手续都不在这十五页里。姚期智 1985 年已把界推进到指数，方法更重；本页的贡献是切换引理，以及几乎咬合的深度–规模曲线。它不是可编程逻辑阵列的布线手册，不提供如何给新函数写指数下界、如何消锁、如何去攻一个系统的步骤。
 
@@ -84,7 +84,7 @@ related:
 - Johan Håstad, "Almost Optimal Lower Bounds for Small Depth Circuits", *Proceedings of the 18th Annual ACM Symposium on Theory of Computing*, Berkeley, California, 28–30 May 1986, pp. 6–20. DOI: 10.1145/12130.12132. —— 本文对象：切换引理，以及奇偶性在无界扇入浅电路上近乎最优的深度–规模权衡。
 - M. Furst, J. B. Saxe & M. Sipser, "Parity, Circuits, and the Polynomial-Time Hierarchy", *Mathematical Systems Theory* 17, 1984, pp. 13–27. DOI: 10.1007/BF01744431. —— 随机限制的第一次成功：常数深度多项式规模电路上的奇偶下界，定量为超多项式。
 - Miklós Ajtai, "$\Sigma^1_1$-Formulae on Finite Structures", *Annals of Pure and Applied Logic* 24(1), 1983, pp. 1–48. —— 独立的有限模型路线，时间平行，不是本页署名。
-- Andrew C. Yao, "Separating the Polynomial-Time Hierarchy by Oracles", *Proceedings of the 17th Annual ACM Symposium on Theory of Computing*, 1985, pp. 1–10. DOI: 10.1145/22145.22146. —— 已得指数形状的前行本；本页把手续收成切换。
+- Andrew C. Yao, "Separating the Polynomial-Time Hierarchy by Oracles (Preliminary Version)", *26th Annual Symposium on Foundations of Computer Science*, 1985, pp. 1–10. DOI: 10.1109/SFCS.1985.49. 参看姚期智先前给出的电路下界。
 - T. Baker, J. Gill & R. Solovay, "Relativizations of the P =? NP Question", *SIAM Journal on Computing* 4(4), 1975, pp. 431–442. DOI: 10.1137/0204037. —— 相对化框架；更强的奇偶规模下界被用来补 1984 年的条件神谕。
 - A. A. Razborov & S. Rudich, "Natural Proofs", *Journal of Computer and System Sciences* 55(1), 1997, pp. 24–35. DOI: 10.1006/jcss.1997.1494. —— 后年把切换引理这一类浅电路论证标成自然证明样本。
 - Johan Håstad, *Computational Limitations of Small-Depth Circuits*, MIT Press, 1987. —— 学位论文专著邻居，不是本页封面。

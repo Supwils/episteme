@@ -280,6 +280,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "人类扩散与化石",
     },
   ],
+  "/anthropology/frontier/digital-heritage-and-3d-ethics": [
+    {
+      url: "/anthropology/frontier/climate-archaeology-and-loss",
+      title: "气候考古与正在消失的记录",
+    },
+  ],
   "/anthropology/kinship-and-exchange/descent-and-alliance": [
     {
       url: "/anthropology/kinship-and-exchange/marriage-and-household",
@@ -909,7 +915,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/world-cuisine/guides/bahia-acaraje-and-street-stalls",
-      title: "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾酱？",
+      title: "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾味浓酱？",
     },
     {
       url: "/religion/secularization/france-1905-keeping-use-of-churches",
@@ -1517,7 +1523,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/world-cuisine/guides/bahia-acaraje-and-street-stalls",
-      title: "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾酱？",
+      title: "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾味浓酱？",
     },
     {
       url: "/law/judgment-analyses/grootboom-2000-emergency-housing",
@@ -4557,7 +4563,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontier/perovskite-silicon-tandem-scale-up",
-      title: "钙钛矿—硅叠层光伏：效率纪录怎样穿过二十五年质保",
+      title: "钙钛矿—硅叠层光伏，效率纪录和二十五年质保之间还差什么？",
     },
     {
       url: "/chemistry/reactions/photosynthesis",
@@ -6217,7 +6223,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontier/perovskite-silicon-tandem-scale-up",
-      title: "钙钛矿—硅叠层光伏：效率纪录怎样穿过二十五年质保",
+      title: "钙钛矿—硅叠层光伏，效率纪录和二十五年质保之间还差什么？",
     },
     {
       url: "/chemistry/methods/process-safety",
@@ -12051,7 +12057,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/concepts/firewalls-and-network-security": [
     {
       url: "/engineering/frontier/infrastructure-digital-twins",
-      title: "基础设施数字孪生：什么时候模型才配替真实桥梁作决定",
+      title: "基础设施数字孪生能帮工程师做哪些桥梁养护决定？",
     },
     {
       url: "/computer-science/algorithms/regular-expressions",
@@ -28577,7 +28583,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontier/perovskite-silicon-tandem-scale-up",
-      title: "钙钛矿—硅叠层光伏：效率纪录怎样穿过二十五年质保",
+      title: "钙钛矿—硅叠层光伏，效率纪录和二十五年质保之间还差什么？",
     },
     {
       url: "/economics/concepts/market-failure-public-goods",
@@ -35073,7 +35079,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontier/infrastructure-digital-twins",
-      title: "基础设施数字孪生：什么时候模型才配替真实桥梁作决定",
+      title: "基础设施数字孪生能帮工程师做哪些桥梁养护决定？",
     },
     {
       url: "/earth-science/processes/monsoon-systems",
@@ -35347,7 +35353,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontier/perovskite-silicon-tandem-scale-up",
-      title: "钙钛矿—硅叠层光伏：效率纪录怎样穿过二十五年质保",
+      title: "钙钛矿—硅叠层光伏，效率纪录和二十五年质保之间还差什么？",
     },
   ],
   "/engineering/energy/thermal-power": [
@@ -38479,7 +38485,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontier/perovskite-silicon-tandem-scale-up",
-      title: "钙钛矿—硅叠层光伏：效率纪录怎样穿过二十五年质保",
+      title: "钙钛矿—硅叠层光伏，效率纪录和二十五年质保之间还差什么？",
     },
     {
       url: "/computer-science/theory/physical-limits-of-computation",
@@ -41435,7 +41441,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontier/infrastructure-digital-twins",
-      title: "基础设施数字孪生：什么时候模型才配替真实桥梁作决定",
+      title: "基础设施数字孪生能帮工程师做哪些桥梁养护决定？",
     },
     {
       url: "/law/judgment-analyses/carlill-v-carbolic-smoke-ball",
@@ -50371,7 +50377,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontier/infrastructure-digital-twins",
-      title: "基础设施数字孪生：什么时候模型才配替真实桥梁作决定",
+      title: "基础设施数字孪生能帮工程师做哪些桥梁养护决定？",
     },
     {
       url: "/chemistry/frontier/computational-materials-design",
@@ -89151,7 +89157,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/world-cuisine/guides/bahia-acaraje-and-street-stalls",
-      title: "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾酱？",
+      title: "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾味浓酱？",
     },
     {
       url: "/human-history/source-analyses/dunhuang-manuscripts-source-analysis",
@@ -89955,7 +89961,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontier/infrastructure-digital-twins",
-      title: "基础设施数字孪生：什么时候模型才配替真实桥梁作决定",
+      title: "基础设施数字孪生能帮工程师做哪些桥梁养护决定？",
     },
     {
       url: "/engineering/frontiers/hyatt-regency-walkway-collapse",
@@ -93763,7 +93769,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/world-cuisine/guides/bahia-acaraje-and-street-stalls",
-      title: "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾酱？",
+      title: "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾味浓酱？",
     },
     {
       url: "/anthropology/prehistory-and-archaeology/collapse-and-resilience",
