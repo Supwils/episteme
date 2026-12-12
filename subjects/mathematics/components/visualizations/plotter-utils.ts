@@ -124,6 +124,14 @@ export function fixed(value: number, digits: number): string {
   return Number(text) === 0 ? text.replace("-", "") : text;
 }
 
+export function traceCoordinate(value: number, digits: number, x = value): string {
+  const rounded = fixed(value, digits);
+  if (value !== 0 && Number(rounded) === 0 && (digits > 2 || Number(fixed(x, digits)) !== 0)) {
+    return String(Number(value.toPrecision(4)));
+  }
+  return rounded;
+}
+
 export function describeTrace(
   preset: PresetFunction,
   x: number,
@@ -132,8 +140,8 @@ export function describeTrace(
 ): string {
   const y = preset.fn(x);
   const parts = [
-    `x = ${fixed(x, digits)}`,
-    Number.isFinite(y) ? `f(x) = ${fixed(y, digits)}` : "f(x) 在这一点没有定义",
+    `x = ${traceCoordinate(x, digits)}`,
+    Number.isFinite(y) ? `f(x) = ${traceCoordinate(y, digits, x)}` : "f(x) 在这一点没有定义",
   ];
   if (withDerivative) {
     const slope = preset.derivative(x);

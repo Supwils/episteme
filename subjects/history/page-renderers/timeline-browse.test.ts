@@ -132,3 +132,73 @@ describe("history timeline detail card with motion enabled", () => {
     expect(second.classList.contains("expanded")).toBe(false);
   });
 });
+
+describe("timeline filter scope", () => {
+  function selectEra(label: string) {
+    [...document.querySelectorAll<HTMLButtonElement>(".timeline-filters button")]
+      .find((button) => button.textContent === label)!
+      .click();
+  }
+
+  it("reports only events shown for the selected era and region", () => {
+    renderTimeline();
+    selectEra("远古时期");
+    search("辛亥革命");
+    expect(document.querySelector(".timeline-empty")).toBeTruthy();
+    const count = () => Number(document.querySelector(".timeline-summary strong")!.textContent);
+    expect(count()).toBe(0);
+    search("");
+    regionTab(era("prehistoric"), "大洋洲")!.click();
+    expect(count()).toBe(document.querySelectorAll(".tl-event").length);
+  });
+
+  it("uses the year scale to reach another era while an era filter is active", () => {
+    renderTimeline();
+    selectEra("远古时期");
+    const modern = [...document.querySelectorAll<HTMLButtonElement>(".ys-seg")].find(
+      (button) => button.textContent === "现代"
+    )!;
+    modern.click();
+    expect(era("modern")).toBeTruthy();
+    search("农业革命");
+    expect(modern.disabled).toBe(true);
+  });
+
+  it("reports dates from the visible events, including single-year and empty searches", () => {
+    renderTimeline();
+    const span = () =>
+      document.querySelector(".timeline-summary > div:last-child strong")?.textContent;
+    expect(span()).toContain(yearLabel("控制用火"));
+    search("辛亥革命");
+    expect(span()).toBe(yearLabel("辛亥革命"));
+    search("无此事件标题");
+    expect(span()).toBe("—");
+  });
+
+  it("keeps an open event when another era changes regions", async () => {
+    renderTimeline();
+    document
+      .querySelector<HTMLElement>('.tl-event[data-title="辛亥革命"] .tl-expand-hint')!
+      .click();
+    await vi.dynamicImportSettled();
+    regionTab(era("prehistoric"), "大洋洲")!.click();
+    expect(document.querySelector(".pc-title")?.textContent).toBe("辛亥革命");
+  });
+
+  it("leaves animations outside the timeline running when it unmounts", () => {
+    renderTimeline();
+    const shell = document.body.appendChild(document.createElement("aside"));
+    const tween = gsap.to(shell, { opacity: 0, duration: 2, paused: true });
+    const item = document.querySelector(".tl-event")!;
+    const inside = gsap.to(item, { opacity: 0, duration: 2, paused: true });
+    try {
+      expect(gsap.getTweensOf(item)).toContain(inside);
+      cleanupTimeline();
+      expect(gsap.getTweensOf(item)).not.toContain(inside);
+      expect(gsap.getTweensOf(shell)).toContain(tween);
+    } finally {
+      tween.kill();
+      inside.kill();
+    }
+  });
+});

@@ -74,3 +74,23 @@ describe("adolescent school-community service portfolio teaching model", () => {
     expect(portfolio.options.map((option) => option.id)).toContain("community-youth-outreach");
   });
 });
+
+it("accepts a portfolio costing exactly the budget after a sensitivity adjustment", () => {
+  const constraints = {
+    budgetUnits: 15,
+    equityWeight: 1,
+    minimumUnderservedShare: 0.3,
+    requireCompletePathway: false,
+  };
+  const assumptions = { "whole-school-climate": { costMultiplier: 1.5, effectMultiplier: 1.5 } };
+  const portfolio = selectAdolescentServicePortfolio(constraints, assumptions);
+  expect(portfolio.realizedBenefitUnits).toBeCloseTo(1366.008);
+  expect(portfolio.remainingBudgetUnits).toBe(0);
+  expect(
+    evaluateAdolescentServicePortfolio(
+      portfolio.options.map((option) => option.id),
+      { ...constraints, budgetUnits: 14.999 },
+      assumptions
+    ).isFeasible
+  ).toBe(false);
+});

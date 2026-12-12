@@ -13,7 +13,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function installCueContext(resume: () => Promise<void>) {
+function installCueContext(resume: () => Promise<void>, stop = vi.fn(), disconnect = vi.fn()) {
   const start = vi.fn();
   const context = {
     state: "suspended",
@@ -24,8 +24,15 @@ function installCueContext(resume: () => Promise<void>) {
     createGain: () => ({
       gain: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() },
       connect: vi.fn(),
+      disconnect,
     }),
-    createOscillator: () => ({ frequency: { value: 0 }, connect: vi.fn(), start, stop: vi.fn() }),
+    createOscillator: () => ({
+      frequency: { value: 0 },
+      connect: vi.fn(),
+      start,
+      stop,
+      disconnect,
+    }),
   };
   vi.stubGlobal("AudioContext", function () {
     return context;
@@ -113,6 +120,26 @@ describe("linguistics interactives", () => {
     unmount();
     await act(async () => release());
     expect(start).not.toHaveBeenCalled();
+  });
+
+  it("stops and disconnects the active cue when the selected sound changes", async () => {
+    const stop = vi.fn();
+    const disconnect = vi.fn();
+    installCueContext(async () => {}, stop, disconnect);
+    render(<IPAExplorer />);
+    fireEvent.click(screen.getByRole("button", { name: "b，浊双唇塞音" }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "播放声带状态示意" }));
+    });
+    expect(stop).toHaveBeenCalledWith(0.58);
+
+    fireEvent.click(screen.getByRole("button", { name: "p，清双唇塞音" }));
+
+    expect(stop).toHaveBeenLastCalledWith();
+    expect(disconnect).toHaveBeenCalledTimes(2);
+    expect(
+      (screen.getByRole("button", { name: "播放声带状态示意" }) as HTMLButtonElement).disabled
+    ).toBe(false);
   });
 
   it("builds a syntax tree in stages and exposes the ambiguity contrast", () => {

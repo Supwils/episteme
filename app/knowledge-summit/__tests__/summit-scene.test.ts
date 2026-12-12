@@ -17,9 +17,12 @@ vi.mock("three", async (importOriginal) => ({
   WebGLRenderer: vi.fn(() => renderer),
 }));
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.clearAllMocks();
+  vi.unstubAllGlobals();
+});
 
-it("reuses the drawing buffer and reads the viewport once per frame", () => {
+function mountFixture() {
   vi.stubGlobal("requestAnimationFrame", () => 1);
   vi.stubGlobal("cancelAnimationFrame", () => {});
   vi.stubGlobal("devicePixelRatio", 1);
@@ -44,6 +47,11 @@ it("reuses the drawing buffer and reads the viewport once per frame", () => {
     vi.fn(),
     vi.fn()
   );
+  return { canvas, width, height, scene };
+}
+
+it("reuses the drawing buffer and reads the viewport once per frame", () => {
+  const { width, height, scene } = mountFixture();
   try {
     expect(scene).toBeTruthy();
     scene!.setLens("level");
@@ -58,4 +66,17 @@ it("reuses the drawing buffer and reads the viewport once per frame", () => {
   } finally {
     scene?.dispose();
   }
+});
+
+it("repaints a restored context and releases the listener on disposal", () => {
+  const { canvas, scene } = mountFixture();
+  expect(scene).toBeTruthy();
+  try {
+    canvas.dispatchEvent(new Event("webglcontextrestored"));
+    expect(renderer.render).toHaveBeenCalledOnce();
+  } finally {
+    scene?.dispose();
+  }
+  canvas.dispatchEvent(new Event("webglcontextrestored"));
+  expect(renderer.render).toHaveBeenCalledOnce();
 });

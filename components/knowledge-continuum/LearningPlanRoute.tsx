@@ -96,7 +96,7 @@ export function LearningPlanRoute({
                           : "text-fg-disabled text-[9px]"
                       }
                     >
-                      {inferred ? "推断旁支" : "人工前置"}
+                      {inferred ? "推断旁支" : "策展步骤"}
                     </span>
                   </div>
                   <h4 className="text-fg-primary mt-2 text-sm font-medium">{step.label}</h4>

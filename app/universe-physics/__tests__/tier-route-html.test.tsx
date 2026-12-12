@@ -45,11 +45,12 @@ describe("tier route server HTML", () => {
     expect(html).toContain('aria-current="true" aria-label="T4 Galaxy"');
   });
 
-  it("keeps the 3D route's server HTML free of any tier card", () => {
+  it("renders the 3D probe without mounting its HUD card", () => {
     route.pathname = "/universe-physics/universe/milky-way";
     const html = renderToString(<UniverseLayout>{null}</UniverseLayout>);
 
-    expect(cardHeading(html)).toBeUndefined();
+    expect(html).not.toContain("data-atlas-tier=");
+    expect(html).toContain('data-tier-reading="T4"');
     expect(html).toContain('data-webgl-status="checking"');
   });
 });

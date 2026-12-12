@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import PhilosophyQuiz from "@/subjects/philosophy/components/visualizations/PhilosophyQuiz";
 
@@ -20,6 +21,9 @@ export default function PhilosophyQuizPage() {
           10个经典思想实验，探索你对伦理、身份、知识和正义的根本立场。
           没有正确答案——每个选择都揭示一种哲学传统。
         </p>
+        <Link href="/philosophy/experiments" className="mt-3 inline-block underline">
+          阅读思想实验原文
+        </Link>
       </header>
 
       <PhilosophyQuiz />

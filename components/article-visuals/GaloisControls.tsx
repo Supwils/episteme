@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import styles from "./visual-figure.module.css";
+import styles from "./visual-demo.module.css";
 
 export default function GaloisControls() {
   const [flipTwo, setFlipTwo] = useState(false);

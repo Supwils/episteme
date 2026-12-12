@@ -23,7 +23,7 @@ export default function PlatosCave() {
   const [stage, setStage] = useState<Stage>("shadows");
   const [rotation, setRotation] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
-  const isDragging = useRef(false);
+  const dragPointer = useRef<number | null>(null);
   const startX = useRef(0);
   const reduceMotion = useReducedMotion();
 
@@ -39,14 +39,15 @@ export default function PlatosCave() {
   }, []);
 
   const handlePointerDown = useCallback((e: React.PointerEvent) => {
-    isDragging.current = true;
+    if (dragPointer.current !== null || e.button !== 0) return;
+    dragPointer.current = e.pointerId;
     startX.current = e.clientX;
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
+    e.currentTarget.setPointerCapture(e.pointerId);
   }, []);
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent) => {
-      if (!isDragging.current) return;
+      if (dragPointer.current !== e.pointerId) return;
       const delta = e.clientX - startX.current;
       startX.current = e.clientX;
       applyRotation(rotation + delta * 0.5);
@@ -54,8 +55,8 @@ export default function PlatosCave() {
     [rotation, applyRotation]
   );
 
-  const handlePointerUp = useCallback(() => {
-    isDragging.current = false;
+  const handlePointerUp = useCallback((e: React.PointerEvent) => {
+    if (dragPointer.current === e.pointerId) dragPointer.current = null;
   }, []);
 
   const stageIndex = STAGES.findIndex((s) => s.id === stage);
@@ -181,6 +182,8 @@ export default function PlatosCave() {
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              onLostPointerCapture={handlePointerUp}
               style={{ cursor: "grab" }}
             >
               <circle
@@ -248,7 +251,7 @@ export default function PlatosCave() {
           ))}
         </div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           <motion.div
             key={stage}
             initial={{ opacity: 0, y: 8 }}

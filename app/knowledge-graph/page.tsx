@@ -22,19 +22,21 @@ export default function KnowledgeGraphPage() {
           HTML → JS → fetch chain from the first draw. Matches the client's
           same-origin fetch, so the browser reuses this response. */}
       <link rel="preload" href={GRAPH_DATA_URL} as="fetch" crossOrigin="anonymous" />
-      <Suspense
-        fallback={
-          <div
-            className="bg-bg-deep text-fg-muted flex h-screen w-full items-center justify-center text-sm"
-            role="status"
-            aria-live="polite"
-          >
-            正在加载知识图谱…
-          </div>
-        }
-      >
-        <KnowledgeGraphClient />
-      </Suspense>
+      <div data-script-only>
+        <Suspense
+          fallback={
+            <div
+              className="bg-bg-deep text-fg-muted flex h-screen w-full items-center justify-center text-sm"
+              role="status"
+              aria-live="polite"
+            >
+              正在加载知识图谱…
+            </div>
+          }
+        >
+          <KnowledgeGraphClient />
+        </Suspense>
+      </div>
       <GraphIndex />
     </>
   );

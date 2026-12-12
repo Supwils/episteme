@@ -11,7 +11,7 @@ tags: ["向量分析", "线积分", "面积分", "格林"]
 related: ["stokes-theorem", "divergence-theorem", "fundamental-theorem-of-calculus"]
 difficulty: "中等"
 status: published
-updated: 2026-09-09
+updated: 2026-12-06
 ---
 
 ## 定理陈述
@@ -94,6 +94,12 @@ $$\oint_{\partial D} (-y\,dx + x\,dy) = \iint_D (1 - (-1))\,dA = 2 \cdot \pi = 2
 $$\int_0^{2\pi} (-\sin t)(-\sin t)\,dt + (\cos t)(\cos t)\,dt = \int_0^{2\pi} 1\,dt = 2\pi$$
 
 两边相等。利用面积公式 $\text{Area} = \frac{1}{2}\oint(x\,dy - y\,dx) = \pi$。
+
+## 去掉中心以后，内圈的方向也要入账
+
+在环形区域 $1\leq x^2+y^2\leq4$ 上取 $P=-y/(x^2+y^2)$，$Q=x/(x^2+y^2)$。平面旋度 $\partial_xQ-\partial_yP$ 在环带内恒为零。不过任意一圈以原点为中心的圆，若逆时针走一周，$\int P\,dx+Q\,dy$ 都是 $2\pi$。沿圆写成 $x=r\cos t$、$y=r\sin t$，被积式就简化为 $dt$。
+
+格林定理用的是完整有向边界。外圈逆时针，内圈顺时针，两个积分一正一负，正好抵消。若直接把外圈填成一个圆盘，原点会成为被积场的奇点，圆盘上就缺少定理要求的正则性。
 
 ## 常见误解与适用条件
 

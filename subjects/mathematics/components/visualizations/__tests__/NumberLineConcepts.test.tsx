@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import NumberLineConcepts from "../NumberLineConcepts";
 
@@ -77,4 +77,15 @@ describe("NumberLineConcepts points", () => {
     fireEvent.click(screen.getByRole("button", { name: "有理数 3/4" }));
     expect(screen.getByText("0.75")).toBeTruthy();
   });
+});
+
+it("releases details when their layer is hidden", async () => {
+  render(<NumberLineConcepts />);
+  const button = (name: string | RegExp) => screen.getByRole("button", { name });
+  fireEvent.click(button("整数 0"));
+  fireEvent.click(button(/^整数.*Integers/));
+  fireEvent.click(button(/^有理数.*Rational/));
+  fireEvent.focus(button("有理数 1/4"));
+  expect(document.body.textContent).toContain("四分之一");
+  await waitFor(() => expect(document.body.textContent).not.toContain("加法单位元"));
 });

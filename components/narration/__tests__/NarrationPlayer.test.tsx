@@ -227,6 +227,39 @@ describe("article narration controls", () => {
 });
 
 describe("NarrationPlayer data-narration-active flag", () => {
+  it("publishes the current player height for the reading bar and releases it on close", () => {
+    let resized = () => {};
+    const disconnect = vi.fn();
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(callback: () => void) {
+          resized = callback;
+        }
+        observe() {}
+        disconnect = disconnect;
+      }
+    );
+    render(<NarrationPlayer />);
+    act(() =>
+      useNarrationStore.getState().open({
+        id: "a",
+        title: "测试讲解",
+        script: "讲稿",
+        audioUrl: null,
+      })
+    );
+    const player = screen.getByRole("region", { name: "讲解播放器" });
+    fireEvent.click(within(player).getByRole("button", { name: "文稿" }));
+    vi.spyOn(player, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 390, 267));
+    resized();
+    const style = document.documentElement.style;
+    expect(style.getPropertyValue("--narration-height")).toBe("267px");
+    fireEvent.click(within(player).getByRole("button", { name: "关闭讲解" }));
+    expect(style.getPropertyValue("--narration-height")).toBe("");
+    expect(disconnect).toHaveBeenCalled();
+  });
+
   it("flags <html> while a narration is loaded, clears on close and on unmount", () => {
     const root = document.documentElement;
     expect(root.hasAttribute("data-narration-active")).toBe(false);
@@ -295,7 +328,10 @@ describe("NarrationPlayer data-narration-active flag", () => {
   });
 
   it("ignores audio and speech events from playback replaced by browser voice", () => {
-    const spoken: { onerror: (() => void) | null }[] = [];
+    type MockUtterance = {
+      onerror: ((event: Pick<SpeechSynthesisErrorEvent, "error">) => void) | null;
+    };
+    const spoken: MockUtterance[] = [];
     vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
     vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
     vi.stubGlobal(
@@ -311,7 +347,7 @@ describe("NarrationPlayer data-narration-active flag", () => {
     );
     vi.stubGlobal("speechSynthesis", {
       cancel: vi.fn(),
-      speak: (utterance: { onerror: (() => void) | null }) => spoken.push(utterance),
+      speak: (utterance: MockUtterance) => spoken.push(utterance),
       getVoices: () => [],
     });
 
@@ -339,8 +375,15 @@ describe("NarrationPlayer data-narration-active flag", () => {
     expect(spoken).toHaveLength(2);
     // The browser delivers the first utterance's "interrupted" error after the
     // second one has started.
-    act(() => spoken[0]!.onerror?.());
+    act(() => spoken[0]!.onerror?.({ error: "interrupted" }));
     expect(screen.getByRole("button", { name: "暂停讲解" })).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toBe("");
+
+    act(() => spoken[1]!.onerror?.({ error: "voice-unavailable" }));
+    expect(screen.getByRole("status").textContent).toContain("浏览器语音暂时无法播放");
+    fireEvent.click(screen.getByRole("button", { name: "播放讲解" }));
+    expect(spoken).toHaveLength(3);
+    expect(screen.getByRole("status").textContent).toBe("");
   });
 
   it("seeks with a slider when audio is attached", () => {

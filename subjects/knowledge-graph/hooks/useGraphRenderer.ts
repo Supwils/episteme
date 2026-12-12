@@ -10,6 +10,7 @@ import { buildLayoutNodes, buildLayoutEdges, toRenderNodes, toRenderEdges } from
 
 // Monotonic id for layout requests; a result that outlives its request is dropped.
 let layoutRequestSeq = 0;
+import { MIN_SCALE } from "@/lib/graph-engine/renderer/types";
 import { shouldAnimateGraphEntrance } from "../lib/initial-render-policy";
 
 type RendererDeps = {
@@ -22,6 +23,7 @@ type RendererDeps = {
   cancelAnimRef: React.MutableRefObject<(() => void) | null>;
   spreadOffsetsRef: React.MutableRefObject<Map<string, { x: number; y: number }>>;
   setIsLoading: (v: boolean) => void;
+  setLayoutPositions: (positions: ReadonlyMap<string, { x: number; y: number }>) => void;
   setHoveredNodeId: (v: string | null) => void;
   setSelectedNodeId: (v: string | null) => void;
   setZoom: (v: number) => void;
@@ -67,6 +69,7 @@ export function useGraphRenderer(
     cancelAnimRef,
     spreadOffsetsRef,
     setIsLoading,
+    setLayoutPositions,
     setHoveredNodeId,
     setSelectedNodeId,
     setZoom,
@@ -87,6 +90,7 @@ export function useGraphRenderer(
     fitScaleMultiplier = 1,
     initialPositions,
   } = deps;
+  const cancelFocusRef = useRef<(() => void) | null>(null);
   const initialPositionsRef = useRef(initialPositions);
   const crossDomainOnlyRef = useRef(crossDomainOnly);
   const reducedMotionRef = useRef(reducedMotion);
@@ -128,7 +132,8 @@ export function useGraphRenderer(
       activeDomains,
       nodeDomainMap,
       nodeDepth,
-      nodeImportance
+      nodeImportance,
+      spreadOffsetsRef.current
     );
     renderer.render(rNodes, rEdges);
     renderer.setHighlight(highlightState);
@@ -157,11 +162,11 @@ export function useGraphRenderer(
   }, [pushRenderData]);
 
   useEffect(() => {
-    if (!selectedNodeId) {
+    if (spreadOffsetsRef.current.size) {
       spreadOffsetsRef.current = new Map();
-      pushRenderData();
-      return;
+      pushRenderDataRef.current();
     }
+    if (!selectedNodeId) return;
 
     const selectedPos = positionsRef.current.get(selectedNodeId);
     if (!selectedPos) return;
@@ -196,10 +201,10 @@ export function useGraphRenderer(
     // keep painting over the new one (or over a cleared selection).
     const cancelSpread = animateNodePositions(startOffsets, targetOffsets, 300, (offsets) => {
       spreadOffsetsRef.current = offsets;
-      pushRenderData();
+      pushRenderDataRef.current();
     });
     return cancelSpread;
-  }, [selectedNodeId, edges, pushRenderData, spreadOffsetsRef, positionsRef]);
+  }, [selectedNodeId, edges, spreadOffsetsRef, positionsRef, positionOverride]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -214,6 +219,7 @@ export function useGraphRenderer(
       (layoutInputs ??= { nodes: buildLayoutNodes(nodes), edges: buildLayoutEdges(edges) });
 
     setIsLoading(true);
+    setTooltipNode(null);
 
     let cancelled = false;
     let resizeObserver: ResizeObserver | null = null;
@@ -224,6 +230,7 @@ export function useGraphRenderer(
       if (cancelled) return;
       const currentOverride = positionOverrideRef.current;
       const finalPositions = currentOverride ?? positions;
+      setLayoutPositions(finalPositions);
       appliedOverrideRef.current = currentOverride;
 
       const renderer = new GraphRendererClass(canvas, renderConfig);
@@ -239,6 +246,7 @@ export function useGraphRenderer(
           onNodeHoverRef.current?.(id ? (nodeMap.get(id) ?? null) : null);
         },
         onNodeSelect: (renderNode) => {
+          cancelFocusRef.current?.();
           const id = renderNode?.id ?? null;
           setSelectedNodeId(id);
           if (id && onNodeClickRef.current) {
@@ -247,10 +255,12 @@ export function useGraphRenderer(
           }
         },
         onPan: (ox, oy) => {
+          cancelFocusRef.current?.();
           setOffsetX(ox);
           setOffsetY(oy);
         },
         onZoom: (scale, ox, oy) => {
+          cancelFocusRef.current?.();
           setZoom(scale);
           setOffsetX(ox);
           setOffsetY(oy);
@@ -271,6 +281,7 @@ export function useGraphRenderer(
           }
         },
         onDoubleTap: (renderNode) => {
+          cancelFocusRef.current?.();
           const id = renderNode?.id ?? null;
           if (id) {
             const pos = positionsRef.current.get(id);
@@ -315,12 +326,15 @@ export function useGraphRenderer(
         const paddingBottom = isSmallScreen ? 150 : 80;
         const availableWidth = width - paddingLeft - paddingRight;
         const availableHeight = height - paddingTop - paddingBottom;
-        const scale = Math.min(
+        const scale = Math.max(
+          MIN_SCALE,
           Math.min(
-            availableWidth / Math.max(maxX - minX, 1),
-            availableHeight / Math.max(maxY - minY, 1)
-          ) * fitScaleMultiplier,
-          1.2
+            Math.min(
+              availableWidth / Math.max(maxX - minX, 1),
+              availableHeight / Math.max(maxY - minY, 1)
+            ) * fitScaleMultiplier,
+            1.2
+          )
         );
         const centerX = (minX + maxX) / 2;
         const centerY = (minY + maxY) / 2;
@@ -365,7 +379,7 @@ export function useGraphRenderer(
               const w = container.clientWidth;
               const h = container.clientHeight;
               const targetScale = 1.5;
-              cancelAnimRef.current = animateFocus(
+              cancelFocusRef.current = animateFocus(
                 { scale: 1, offsetX: 0, offsetY: 0 },
                 pos,
                 targetScale,
@@ -396,7 +410,8 @@ export function useGraphRenderer(
       }
 
       setIsLoading(false);
-      cancelAnimRef.current = animateEntrance(
+      let hasCompletedEntrance = false;
+      const cancelEntrance = animateEntrance(
         nodesByDomain,
         finalPositions,
         600,
@@ -428,8 +443,20 @@ export function useGraphRenderer(
           );
           renderer.render(rNodes, rEdges);
         },
-        completeInitialRender
+        () => {
+          hasCompletedEntrance = true;
+          completeInitialRender();
+        }
       );
+      if (!hasCompletedEntrance) {
+        cancelAnimRef.current = () => {
+          cancelEntrance();
+          if (cancelled || hasCompletedEntrance) return;
+          hasCompletedEntrance = true;
+          positionsRef.current = finalPositions;
+          if (!currentOverride && !initialFocus) fitGraphToView();
+        };
+      }
     };
 
     const runSync = async () => {
@@ -455,6 +482,17 @@ export function useGraphRenderer(
       nodes.every((node) => prebuilt.has(node.id));
 
     let worker: Worker | null = null;
+    let deadline: number | undefined;
+    const retireWorker = () => {
+      window.clearTimeout(deadline);
+      worker?.terminate();
+      worker = null;
+    };
+    const fallback = () => {
+      if (!worker || cancelled) return;
+      retireWorker();
+      void runSync();
+    };
     if (positionOverrideRef.current) {
       initRenderer(positionOverrideRef.current);
     } else if (prebuiltFits) {
@@ -475,7 +513,8 @@ export function useGraphRenderer(
             positions: [string, { x: number; y: number }][];
           }>
         ) => {
-          if (e.data.type === "result" && e.data.id === requestId) {
+          if (worker && !cancelled && e.data.type === "result" && e.data.id === requestId) {
+            retireWorker();
             const positions = new Map(e.data.positions);
             initRenderer(positions);
           }
@@ -484,9 +523,10 @@ export function useGraphRenderer(
           // Don't let the ErrorEvent bubble to the global handler (the dev
           // overlay renders it as `[object Event]`); fall back to sync layout.
           event.preventDefault();
-          worker?.terminate();
-          runSync();
+          fallback();
         };
+        worker.onmessageerror = fallback;
+        deadline = window.setTimeout(fallback, 30_000);
         worker.postMessage({
           type: "run",
           id: requestId,
@@ -495,7 +535,8 @@ export function useGraphRenderer(
           config: layoutConfig,
         });
       } catch {
-        runSync();
+        retireWorker();
+        void runSync();
       }
     } else {
       runSync();
@@ -506,12 +547,16 @@ export function useGraphRenderer(
       // Stops a late worker result or the async sync-layout fallback from
       // building a second renderer on a canvas this effect no longer owns.
       cancelled = true;
+      cancelFocusRef.current?.();
+      cancelFocusRef.current = null;
+
       cancelAnimationFrame(currentAnimFrame);
       cancelAnimRef.current?.();
+      cancelAnimRef.current = null;
       window.clearTimeout(tooltipTimer);
       cancelAnimationFrame(resizeFrame);
       resizeObserver?.disconnect();
-      worker?.terminate();
+      retireWorker();
       rendererRef.current?.destroy();
       rendererRef.current = null;
       layoutRef.current = null;
@@ -540,10 +585,13 @@ export function useGraphRenderer(
     }
 
     appliedOverrideRef.current = positionOverride;
+    setLayoutPositions(positionOverride);
+    cancelFocusRef.current?.();
+    const startPositions = new Map(positionsRef.current);
     cancelAnimRef.current?.();
     const applyPositions = (positions: Map<string, { x: number; y: number }>) => {
       positionsRef.current = positions;
-      pushRenderData();
+      pushRenderDataRef.current();
     };
 
     if (reducedMotion) {
@@ -551,17 +599,26 @@ export function useGraphRenderer(
       return;
     }
 
-    cancelAnimRef.current = animateNodePositions(
-      new Map(positionsRef.current),
+    const cancelRotation = animateNodePositions(
+      startPositions,
       positionOverride,
       280,
       applyPositions,
-      () => {
-        positionsRef.current = positionOverride;
-        pushRenderData();
-      }
+      () => applyPositions(positionOverride)
     );
-  }, [cancelAnimRef, positionOverride, positionsRef, pushRenderData, reducedMotion, rendererRef]);
+    cancelAnimRef.current = () => {
+      cancelRotation();
+      // The URL and minimap already show the new orientation when a filter takes over.
+      positionsRef.current = positionOverride;
+    };
+  }, [
+    cancelAnimRef,
+    positionOverride,
+    positionsRef,
+    reducedMotion,
+    rendererRef,
+    setLayoutPositions,
+  ]);
 
-  return { pushRenderData };
+  return { pushRenderData, cancelFocusRef };
 }

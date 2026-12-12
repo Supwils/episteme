@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { DOMAIN_IDENTITIES } from "../../../lib/domain-identity";
 import { collectArticleSources } from "../../../lib/search/article-sources";
 import { LIFE_SCIENCE_EVENT_ARTICLES } from "../../../lib/search/article-route-aliases";
+import { CUISINE_ROOT } from "../../../lib/world-cuisine-identity";
 import { getEventDetailForTimeline } from "../../../subjects/life-science/lib/event-detail";
 import { getTimelineEventById } from "../../../subjects/life-science/lib/timeline-events";
 import { readAuditInventory, contentPolicy } from "../inventory";
@@ -151,10 +152,12 @@ describe("public article audit coverage", () => {
     ).toBe(true);
   });
 
-  it("covers each registered domain independently of the checker policies", () => {
+  it("covers registered domains and atlas guides independently of the checker policies", () => {
     const sources = collectArticleSources();
     const domains = new Set(sources.map((source) => source.domain));
-    expect([...domains].sort()).toEqual(DOMAIN_IDENTITIES.map((domain) => domain.id).sort());
+    expect([...domains].sort()).toEqual(
+      [...DOMAIN_IDENTITIES.map((domain) => domain.id), CUISINE_ROOT.slice(1)].sort()
+    );
     const { articles, failures, total } = readAuditInventory();
     expect(failures).toEqual([]);
     expect(articles).toHaveLength(total);

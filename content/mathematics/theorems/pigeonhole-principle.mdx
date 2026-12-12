@@ -9,7 +9,7 @@ tags: ["组合", "存在性", "抽屉原理"]
 related: ["combinatorics", "probability", "calculus-of-variations", "ramsey-theorem"]
 difficulty: "入门"
 status: published
-updated: 2026-11-17
+updated: 2026-12-06
 ---
 
 ## 十三个人走进一间屋子，能断定什么
@@ -55,6 +55,12 @@ $$
 狄利克雷 1842 年的报告第 93 页提出更一般的目标。在整数系数的线性式 $x_0+\alpha_1x_1+\cdots+\alpha_mx_m$ 中，当这些常数与 1 没有非平凡整数关系时，可以找到无穷多组系数，使线性式的绝对值小于 $1/s^m$，其中 $s=\max_j|x_j|$。取 $\alpha_1=\sqrt2,\alpha_2=\sqrt3$，先做一次小规模检验。计算 $a\sqrt2+b\sqrt3$ 的小数部分，其中 $a,b$ 各取 0、1、2，共九个数。[狄利克雷报告原刊，第 93–94 页](https://upload.wikimedia.org/wikipedia/commons/c/c6/Bericht_%C3%BCber_die_zur_Bekanntmachung_geeigneten_Verhandlungen_der_K%C3%B6nigl._Preuss._Akademie_der_Wissenschaften_zu_Berlin_%28IA_BerichtUberDieZurBekanntmachung1842%29.pdf#page=97)
 
 把 $[0,1)$ 均分成八格，$\sqrt2$ 与 $2\sqrt3$ 的小数部分约为 0.4142 和 0.4641，同在 $[3/8,1/2)$。减去相应的整数部分后，差为 $2+\sqrt2-2\sqrt3$，绝对值约为 0.0499。两项非整数系数的最大绝对值是 2，所以这一次确实小于 $1/2^2$。要看一般构造，把取值范围扩为 0 到 $N$，共有 $(N+1)^2$ 个小数，分进 $N^2$ 个盒子即可得到界 $1/N^2$。不断细分时，由于任一组固定的非零整数关系都不能恰好归零，最终必须换一组系数。
+
+## 用前缀和找出一段整除的和
+
+给出任意七个整数，把从开头起的累加和写下，再加一个空前缀的和 $0$。现在有八个前缀，把它们按除以七的余数分进七只盒。必有两个前缀同盒，相减便是原序列中一段连续且非空的和，这个和被七整除。
+
+盒子在这里保留的是前缀的余数，取回的对象却是一段区间。前一个前缀截止的位置与后一个的位置共同确定这段区间。把零前缀也放进去还有一个作用，能让证明找到从第一项就开始的区间。
 
 ## 盒子里的关系还要另外看
 

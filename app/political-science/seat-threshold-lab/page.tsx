@@ -5,10 +5,8 @@ import {
   PoliticalScienceLabLinks,
 } from "@/components/political-science/lab-ui";
 
-const SeatThresholdLab = dynamic(
-  () =>
-    import("@/components/political-science/SeatThresholdLab").then((mod) => mod.SeatThresholdLab),
-  { loading: () => <p className="text-fg-muted text-sm">示意正在载入</p> }
+const SeatThresholdLab = dynamic(() =>
+  import("@/components/political-science/SeatThresholdLab").then((mod) => mod.SeatThresholdLab)
 );
 
 export const metadata: Metadata = {

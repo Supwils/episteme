@@ -16,10 +16,35 @@ async function expectContained(page: Page, route: string) {
       () =>
         page.locator(".article-reading-surface").evaluate((element) => {
           const viewport = document.documentElement;
-          return Math.max(
-            element.getBoundingClientRect().left + element.scrollWidth - viewport.clientWidth,
-            viewport.scrollWidth - viewport.clientWidth
-          );
+          const range = document.createRange();
+          let right = element.getBoundingClientRect().right;
+
+          function measure(node: Node) {
+            if (node instanceof Text) {
+              range.selectNodeContents(node);
+              for (const rect of range.getClientRects()) right = Math.max(right, rect.right);
+              return;
+            }
+            if (!(node instanceof Element)) return;
+            const boxes = node.getClientRects();
+            for (const rect of boxes) right = Math.max(right, rect.right);
+            const { display, overflowX } = getComputedStyle(node);
+            if (display === "none" || node instanceof SVGElement) return;
+            if (
+              boxes.length &&
+              display !== "inline" &&
+              display !== "contents" &&
+              ["auto", "scroll", "hidden", "clip"].includes(overflowX)
+            ) {
+              return;
+            }
+            for (const child of node.childNodes) measure(child);
+          }
+
+          // WebKit's scrollWidth includes hanging punctuation and clipped scroll contents.
+          // Only the visible text and the boxes of independently scrollable regions must fit.
+          measure(element);
+          return Math.max(right, viewport.scrollWidth) - viewport.clientWidth;
         }),
       { message: route }
     )

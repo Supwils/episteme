@@ -27,8 +27,27 @@ function panButton(page: Page) {
   return page.getByRole("button", { name: "触屏平移", exact: true });
 }
 async function surfaceOf(page: Page): Promise<Locator> {
-  const id = await panButton(page).getAttribute("aria-controls");
+  const button = panButton(page);
+  await expect(button).toBeEnabled();
+  const id = await button.getAttribute("aria-controls");
   return page.locator(`[id=${JSON.stringify(id)}]`);
+}
+
+async function expectSelectedCladeCentered(surface: Locator) {
+  await expect
+    .poll(() =>
+      surface.evaluate((element) => {
+        const selected = element.querySelector('[aria-current="true"]');
+        if (!selected) return Infinity;
+        const frame = element.getBoundingClientRect();
+        const clade = selected.getBoundingClientRect();
+        const x = element.scrollLeft + clade.left - frame.left - element.clientLeft;
+        const center = x + (clade.width - element.clientWidth) / 2;
+        const expected = Math.max(0, Math.min(center, element.scrollWidth - element.clientWidth));
+        return Math.abs(element.scrollLeft - expected);
+      })
+    )
+    .toBeLessThanOrEqual(1);
 }
 async function shapeOf(graph: Locator, tree: boolean) {
   return graph.evaluate(
@@ -164,13 +183,20 @@ for (const diagram of diagrams) {
     await page.goto(diagram.route);
     const graph = page.locator(diagram.selector),
       surface = await surfaceOf(page);
-    if (diagram.tree) await expandTreeForPan(page, surface);
-    const box = await placeSurface(surface),
-      before = await shapeOf(graph, diagram.tree);
+    if (diagram.tree) {
+      await expandTreeForPan(page, surface);
+      await resetButton(page, true).click();
+      await expectSelectedCladeCentered(surface);
+    }
+    const box = await placeSurface(surface);
+    const before = await shapeOf(graph, diagram.tree);
     await page.mouse.move(box.x + box.width * 0.65, box.y + 100);
     await page.mouse.down();
     await page.mouse.move(box.x + box.width * 0.65 - 20, box.y + 60, { steps: 5 });
+    await expect.poll(() => shapeOf(graph, diagram.tree)).not.toBe(before);
+    const inside = await shapeOf(graph, diagram.tree);
     await page.mouse.move(box.x - 10, box.y + 60, { steps: 5 });
+    await expect.poll(() => shapeOf(graph, diagram.tree)).not.toBe(inside);
     await page.mouse.up();
     await expect.poll(() => shapeOf(graph, diagram.tree)).not.toBe(before);
     await expectDefault(surface, page);
@@ -183,6 +209,7 @@ for (const diagram of diagrams) {
     await page.keyboard.press("Escape");
     await expectDefault(surface, page);
     await panButton(page).click();
+    await expect(panButton(page)).toHaveAttribute("aria-pressed", "true");
     await resetButton(page, diagram.tree).click();
     await expectDefault(surface, page);
     await expect.poll(() => shapeOf(graph, diagram.tree)).toBe(before);
@@ -209,12 +236,17 @@ for (const diagram of diagrams) {
             await control.evaluate((element) => {
               const range = document.createRange();
               range.selectNodeContents(element);
-              return range.getClientRects().length;
+              return new Set(Array.from(range.getClientRects(), (rect) => rect.top)).size;
             })
           ).toBe(1);
         }
         expect(box!.x).toBeGreaterThanOrEqual(0);
         expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+        if (diagram.tree) {
+          const select = await page.getByRole("combobox", { name: "定位类群" }).boundingBox();
+          expect(select!.x).toBeGreaterThanOrEqual(0);
+          expect(select!.x + select!.width).toBeLessThanOrEqual(width);
+        }
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
           width
         );

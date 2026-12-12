@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
-import { lazy, Suspense } from "react";
+import MemoryCurve from "@/subjects/psychology/components/visualizations/MemoryCurve";
+import DecisionMatrix from "@/subjects/psychology/components/visualizations/DecisionMatrix";
 import { getAllPhenomena } from "@/subjects/psychology/lib/mdx";
 import BrainRegions from "@/subjects/psychology/components/visualizations/BrainRegions";
 import BiasTaxonomy from "@/subjects/psychology/components/visualizations/BiasTaxonomy";
 import PhenomenaGrid from "./PhenomenaGrid";
-
-const MemoryCurve = lazy(
-  () => import("@/subjects/psychology/components/visualizations/MemoryCurve")
-);
-const DecisionMatrix = lazy(
-  () => import("@/subjects/psychology/components/visualizations/DecisionMatrix")
-);
 
 export const metadata: Metadata = {
   title: "心理现象 — Episteme · 格致",
@@ -57,27 +51,11 @@ export default function PhenomenaPage() {
       </div>
 
       <div className="mb-12">
-        <Suspense
-          fallback={
-            <div className="border-border-faint bg-bg-panel flex h-64 items-center justify-center border">
-              <span className="text-fg-muted font-mono text-xs">加载中…</span>
-            </div>
-          }
-        >
-          <MemoryCurve />
-        </Suspense>
+        <MemoryCurve />
       </div>
 
       <div className="mb-12">
-        <Suspense
-          fallback={
-            <div className="border-border-faint bg-bg-panel flex h-64 items-center justify-center border">
-              <span className="text-fg-muted font-mono text-xs">加载中…</span>
-            </div>
-          }
-        >
-          <DecisionMatrix />
-        </Suspense>
+        <DecisionMatrix />
       </div>
 
       {phenomena.length > 0 ? (

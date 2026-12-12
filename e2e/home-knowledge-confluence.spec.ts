@@ -26,6 +26,28 @@ async function revealConfluenceExplorer(page: Page) {
   return explorer;
 }
 
+test("Back restores the confluence and then the original shared learning route", async ({
+  page,
+}) => {
+  await page.goto("/?learn=all&learnTarget=lifescience%3Adarwin&learnStart=2&learnMinutes=20");
+  const plan = page.getByText(/从 L2 人工骨架出发 · 1 步.*共 20 分钟/);
+  await expect(plan).toBeVisible({ timeout: 15_000 });
+  const explorer = await revealConfluenceExplorer(page);
+  await explorer.getByRole("link", { name: /AI 治理/ }).click();
+  await expect(page).toHaveURL(/confluence=ai-governance/);
+  await openContinuumTab(page, /地形与路线/);
+  await expect(plan).toBeVisible();
+  await expect(page).not.toHaveURL(/confluence=/);
+  await page.goBack();
+  await expect(page.getByRole("tab", { name: /多学科汇流/ })).toHaveAttribute(
+    "aria-selected",
+    "true"
+  );
+  await page.goBack();
+  await expect(plan).toBeVisible();
+  await expect(page).toHaveURL(/learnTarget=lifescience%3Adarwin/);
+});
+
 test("compares curated confluence roles and builds a parallel study plan", async ({ page }) => {
   await page.goto("/?confluence=macro-fiscal-governance&confluenceMinutes=20");
   const explorer = await revealConfluenceExplorer(page);

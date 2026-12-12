@@ -10,6 +10,10 @@ export function normalizePhraseQuery(query: string): string | null {
   if (!normalized) return null;
 
   const han = normalized.match(/\p{Script=Han}/gu)?.length ?? 0;
-  if (han > 0 ? han < MIN_HAN_QUERY : [...normalized].length < MIN_LATIN_QUERY) return null;
+  if (han === 0 && [...normalized].length < MIN_LATIN_QUERY) return null;
+  if (han > 0 && han < MIN_HAN_QUERY) {
+    const lettersAndDigits = normalized.match(/[\p{Letter}\p{Number}]/gu)?.length ?? 0;
+    if (lettersAndDigits < MIN_LATIN_QUERY) return null;
+  }
   return normalized;
 }

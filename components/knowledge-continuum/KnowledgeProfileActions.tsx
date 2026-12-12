@@ -1,8 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { downloadJson, readBoundedJson } from "@/lib/local-json-file";
-import { KNOWLEDGE_PROFILE_FORMAT, type KnowledgeProfileSnapshot } from "@/lib/knowledge-profile";
+import { downloadJson, LOCAL_JSON_SIZE_MESSAGE, readBoundedJson } from "@/lib/local-json-file";
+import {
+  KNOWLEDGE_PROFILE_FORMAT,
+  retryKnowledgeProfileWrite,
+  usePendingKnowledgeProfileWrites,
+  type KnowledgeProfileSnapshot,
+} from "@/lib/knowledge-profile";
 import type { KnowledgeProfileNodeSummary } from "@/lib/knowledge-frontier-view";
 
 export function KnowledgeProfileActions({
@@ -16,10 +21,11 @@ export function KnowledgeProfileActions({
   onImport: (value: unknown) => void;
   onReset: () => void;
 }) {
+  const pendingWrite = usePendingKnowledgeProfileWrites();
   const inputRef = useRef<HTMLInputElement>(null);
   const importVersion = useRef(0);
   const [confirmReset, setConfirmReset] = useState(false);
-  const [importError, setImportError] = useState(false);
+  const [importError, setImportError] = useState<string | null>(null);
   const [importing, setImporting] = useState(false);
 
   useEffect(() => {
@@ -49,7 +55,7 @@ export function KnowledgeProfileActions({
       <button
         type="button"
         onClick={exportProfile}
-        disabled={profile.entries.length === 0}
+        disabled={!pendingWrite && profile.entries.length === 0}
         className="border-border-faint text-fg-muted hover:text-fg-primary h-9 border px-3 text-[10px] disabled:opacity-40"
       >
         导出档案
@@ -79,9 +85,14 @@ export function KnowledgeProfileActions({
             const value = await readBoundedJson(file);
             if (importVersion.current !== version) return;
             onImport(value);
-            setImportError(false);
-          } catch {
-            if (importVersion.current === version) setImportError(true);
+            setImportError(null);
+          } catch (error) {
+            if (importVersion.current === version)
+              setImportError(
+                error instanceof RangeError
+                  ? LOCAL_JSON_SIZE_MESSAGE
+                  : "导入失败。请选择格致知识档案 JSON，原有记录已保留。"
+              );
           } finally {
             if (importVersion.current === version) setImporting(false);
           }
@@ -96,7 +107,7 @@ export function KnowledgeProfileActions({
               onClick={() => {
                 importVersion.current += 1;
                 setImporting(false);
-                setImportError(false);
+                setImportError(null);
                 onReset();
                 setConfirmReset(false);
               }}
@@ -122,9 +133,17 @@ export function KnowledgeProfileActions({
           </button>
         )
       ) : null}
+      {pendingWrite && (
+        <div className="text-fg-secondary w-full text-xs" role="alert">
+          浏览器未能保存掌握记录。关闭页面前，请重试保存或导出档案。
+          <button type="button" className="ml-2 underline" onClick={retryKnowledgeProfileWrite}>
+            重试保存掌握记录
+          </button>
+        </div>
+      )}
       {importError ? (
         <span role="alert" className="text-fg-secondary text-[10px]">
-          导入失败。请选择格致知识档案 JSON，原有记录已保留。
+          {importError}
         </span>
       ) : null}
     </div>

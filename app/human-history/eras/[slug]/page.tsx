@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import Link from "next/link";
+import { ReadingPathNoScriptNav } from "@/components/article/ReadingPathNoScriptNav";
+import { readingPathChaptersFor } from "@/lib/reading-paths";
 import { getEraBySlug, getAdjacentEras } from "@/subjects/history/lib/eras";
 import {
   HISTORY_EVENT_CATALOG,
@@ -105,6 +107,7 @@ export default async function EraDetailPage({ params }: Props) {
         <EraLegacy legacy={era.legacy} />
         <EraDeepReading era={era} />
         <EraNav prev={prev} next={next} />
+        <ReadingPathNoScriptNav chapters={readingPathChaptersFor(`/human-history/eras/${slug}`)} />
       </div>
     </>
   );

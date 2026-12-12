@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it } from "vitest";
+import { act, cleanup, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   ADOLESCENT_SERVICE_LAB_STORAGE_KEY,
   MAX_ADOLESCENT_SERVICE_LAB_SNAPSHOTS,
@@ -9,6 +10,7 @@ import {
   removeAdolescentServiceLabSnapshot,
   resetAdolescentServiceLabSnapshots,
   saveAdolescentServiceLabSnapshot,
+  useAdolescentServiceLabSnapshots,
   type AdolescentServiceLabSnapshot,
 } from "@/lib/medicine/adolescent-service-lab-store";
 
@@ -32,8 +34,21 @@ beforeEach(() => {
   window.localStorage.clear();
   resetAdolescentServiceLabSnapshots();
 });
+afterEach(cleanup);
 
 describe("adolescent service lab snapshot store", () => {
+  it("removes snapshots from the open view when another tab clears local storage", () => {
+    const snapshot = saveAdolescentServiceLabSnapshot(input);
+    const { result } = renderHook(useAdolescentServiceLabSnapshots);
+    expect(result.current).toEqual([snapshot]);
+
+    act(() => {
+      window.localStorage.clear();
+      window.dispatchEvent(new StorageEvent("storage", { key: null, storageArea: localStorage }));
+    });
+
+    expect(result.current).toEqual([]);
+  });
   it("saves, persists and removes snapshots", () => {
     const saved = saveAdolescentServiceLabSnapshot(input);
     const raw = window.localStorage.getItem(ADOLESCENT_SERVICE_LAB_STORAGE_KEY) ?? "";

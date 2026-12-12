@@ -76,7 +76,7 @@ export function parseLearningRouteUrlState(searchParams: URLSearchParams): Learn
 export function hasExplicitLearningRoute(searchParams: URLSearchParams): boolean {
   if (searchParams.has("confluence") || !hasLearningRouteUrlState(searchParams)) return false;
   const { filter, targetId } = parseLearningRouteUrlState(searchParams);
-  return Boolean(filter || targetId);
+  return Boolean(filter || targetId || searchParams.get(PARAMS.mode) === "curated");
 }
 
 export function updateLearningRouteSearchParams(
@@ -106,4 +106,17 @@ export function buildLearningRouteUrl(currentUrl: string, state: LearningRouteUr
   const url = new URL(currentUrl);
   url.search = updateLearningRouteSearchParams(url.searchParams, state).toString();
   return url.toString();
+}
+
+export function buildLearningRouteShareUrl(currentUrl: string, state: LearningRouteUrlState): URL {
+  const url = new URL(buildLearningRouteUrl(currentUrl, state));
+  if (url.pathname === "/" && (state.mode === "all-nodes" || url.searchParams.has("confluence"))) {
+    url.searchParams.delete("confluence");
+    url.searchParams.delete("confluenceMinutes");
+    if (url.searchParams.get("source") === "home-confluence") url.searchParams.delete("source");
+    if (!url.href.includes("#") || url.hash === "#knowledge-confluence") {
+      url.hash = "knowledge-continuum";
+    }
+  }
+  return url;
 }

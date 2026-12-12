@@ -39,18 +39,15 @@ describe("one-article interactives", () => {
   });
 
   it.each(CLIENT_WRAPPERS)(
-    "%s loads them on demand behind a reserved-height status placeholder",
+    "%s splits them on demand without a script-revealed loading boundary",
     (file, interactives) => {
       const source = read(file);
       expect(source).toMatch(/^"use client";/);
       expect(source).toContain('from "next/dynamic"');
       expect(source).not.toContain("ssr: false");
-      expect(source).toContain('role="status"');
-      expect(source).toContain("示意正在载入");
+      expect(source).not.toMatch(/\bloading\s*:/);
       for (const specifier of interactives) {
         expect(source).toContain(`import("${specifier}")`);
-        const options = source.slice(source.indexOf(`import("${specifier}")`)).split(");")[0];
-        expect(options).toMatch(/loading:[^]*min-h-\[/);
       }
     }
   );

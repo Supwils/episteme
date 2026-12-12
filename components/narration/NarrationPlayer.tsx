@@ -21,13 +21,14 @@ export function NarrationPlayer() {
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const playAttempt = useRef(0);
+  const playerRef = useRef<HTMLDivElement>(null);
   const transcriptRef = useRef<HTMLElement | null>(null);
   // `cancel()` fires the replaced utterance's end/error events asynchronously,
   // after the new one has already set "playing"; only the current one may
   // report that speech stopped.
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const [playing, setPlaying] = useState(false);
-  const [audioError, setAudioError] = useState(false);
+  const [playbackError, setPlaybackError] = useState(false);
   const [speedIdx, setSpeedIdx] = useState(0);
   const [progress, setProgress] = useState(0); // 0..1, audio only
   const [showTranscript, setShowTranscript] = useState(false);
@@ -43,18 +44,18 @@ export function NarrationPlayer() {
   function syncAudioPlayback(audio: HTMLAudioElement) {
     if (audio !== audioRef.current) return;
     setPlaying(!audio.paused);
-    if (!audio.paused) setAudioError(false);
+    if (!audio.paused) setPlaybackError(false);
   }
 
   function reportAudioError(audio: HTMLAudioElement) {
     if (audio !== audioRef.current) return;
     setPlaying(false);
-    setAudioError(true);
+    setPlaybackError(true);
   }
 
   function playAudio(audio: HTMLAudioElement) {
     const attempt = ++playAttempt.current;
-    setAudioError(false);
+    setPlaybackError(false);
     if (audio.error) {
       audio.load();
       audio.playbackRate = speed;
@@ -69,6 +70,7 @@ export function NarrationPlayer() {
   const speakFallback = useCallback(
     (text: string, rate: number) => {
       if (!browserSpeech) return;
+      utteranceRef.current = null;
       browserSpeech.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "zh-CN";
@@ -76,36 +78,48 @@ export function NarrationPlayer() {
       const zh = browserSpeech.getVoices().find((v) => v.lang.toLowerCase().startsWith("zh"));
       if (zh) utter.voice = zh;
       const stopped = () => {
-        if (utteranceRef.current === utter) setPlaying(false);
+        if (utteranceRef.current !== utter) return false;
+        utteranceRef.current = null;
+        setPlaying(false);
+        return true;
       };
       utter.onend = stopped;
-      // Interrupted / unsupported voice: otherwise the button stays on "pause".
-      utter.onerror = stopped;
+      utter.onerror = ({ error }) => {
+        if (stopped() && error !== "canceled" && error !== "interrupted") setPlaybackError(true);
+      };
       utteranceRef.current = utter;
-      browserSpeech.speak(utter);
+      setPlaybackError(false);
       setPlaying(true);
+      browserSpeech.speak(utter);
     },
     [browserSpeech]
   );
 
-  // Flag the <html> element while the player bar is on screen so other fixed
-  // UI (the mobile TOC floating button) can dodge it via a CSS attribute
-  // selector — no cross-component state needed.
+  // The transcript and a wrapped control row both change how much room
+  // remains for fixed reading controls above the player.
   useEffect(() => {
+    const player = playerRef.current;
+    if (!player) return;
     const root = document.documentElement;
-    if (active) {
-      root.setAttribute("data-narration-active", "");
-    } else {
+    const measure = () => {
+      root.style.setProperty("--narration-height", `${player.getBoundingClientRect().height}px`);
+    };
+    root.setAttribute("data-narration-active", "");
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(player);
+    return () => {
+      observer.disconnect();
       root.removeAttribute("data-narration-active");
-    }
-    return () => root.removeAttribute("data-narration-active");
+      root.style.removeProperty("--narration-height");
+    };
   }, [active]);
 
   // Start playback whenever a new narration is loaded.
   useEffect(() => {
     if (!active) return;
     setPlaying(false);
-    setAudioError(false);
+    setPlaybackError(false);
     setProgress(0);
     setShowTranscript(false);
     const audio = audioRef.current;
@@ -157,6 +171,7 @@ export function NarrationPlayer() {
       else audio.pause();
     } else if (browserSpeech) {
       if (playing) {
+        utteranceRef.current = null;
         browserSpeech.cancel();
         setPlaying(false);
       } else {
@@ -175,6 +190,7 @@ export function NarrationPlayer() {
 
   return (
     <div
+      ref={playerRef}
       id={NARRATION_PLAYER_ID}
       role="region"
       aria-label="讲解播放器"
@@ -240,9 +256,12 @@ export function NarrationPlayer() {
             )}
             <div
               role="status"
-              className={audioError ? "text-fg-secondary mt-1 text-xs" : "sr-only"}
+              className={playbackError ? "text-fg-secondary mt-1 text-xs" : "sr-only"}
             >
-              {audioError ? "音频暂时无法播放，可重试或查看文稿。" : ""}
+              {playbackError &&
+                (usingBrowserVoice
+                  ? "浏览器语音暂时无法播放，可重试或查看文稿。"
+                  : "音频暂时无法播放，可重试或查看文稿。")}
             </div>
           </div>
 

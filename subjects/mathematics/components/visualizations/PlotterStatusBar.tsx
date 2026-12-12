@@ -1,9 +1,10 @@
-import { COLORS, fixed } from "./plotter-utils";
+import { COLORS, fixed, traceCoordinate } from "./plotter-utils";
 
 type TracePoint = { x: number; y: number; mathX: number; mathY: number };
 
 interface PlotterStatusBarProps {
   presetLabel: string;
+  digits: number;
   showDerivative: boolean;
   showIntegral: boolean;
   tracePoint: TracePoint | null;
@@ -12,6 +13,7 @@ interface PlotterStatusBarProps {
 
 export function PlotterStatusBar({
   presetLabel,
+  digits,
   showDerivative,
   showIntegral,
   tracePoint,
@@ -53,7 +55,8 @@ export function PlotterStatusBar({
             style={{ backgroundColor: COLORS.trace }}
           />
           <span className="font-mono text-[11px] text-[#f59e0b]">
-            ({fixed(tracePoint.mathX, 2)}, {fixed(tracePoint.mathY, 2)})
+            ({traceCoordinate(tracePoint.mathX, digits)},{" "}
+            {traceCoordinate(tracePoint.mathY, digits, tracePoint.mathX)})
           </span>
           {showDerivative && derivativeTraceY !== null && (
             <>
@@ -63,7 +66,7 @@ export function PlotterStatusBar({
                 style={{ backgroundColor: COLORS.derivative }}
               />
               <span className="font-mono text-[11px] text-[#ef4444]">
-                f&apos;({fixed(tracePoint.mathX, 2)}) = {fixed(derivativeTraceY, 3)}
+                f&apos;({traceCoordinate(tracePoint.mathX, digits)}) = {fixed(derivativeTraceY, 3)}
               </span>
             </>
           )}

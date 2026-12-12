@@ -12,8 +12,9 @@ import {
   setKnowledgeGapCheckpoint,
   setKnowledgeGapCheckpointNote,
   updateSavedKnowledgeGapJourneyBudget,
-  useKnowledgeGapJourney,
+  useKnowledgeGapJourneys,
 } from "@/lib/knowledge-gap-journey-store";
+import { MAX_KNOWLEDGE_GAP_JOURNEYS } from "@/lib/knowledge-gap-journey-archive";
 import type { KnowledgeGapPlan } from "@/lib/knowledge-gap-plan";
 import { KnowledgeGapCheckpointRow } from "./KnowledgeGapCheckpointRow";
 
@@ -37,7 +38,9 @@ export function KnowledgeGapJourneyPanel({
   masteredIds: ReadonlySet<string>;
   onConfirmMastered: (nodeId: string) => void;
 }) {
-  const journey = useKnowledgeGapJourney(plan.target.id);
+  const journeys = useKnowledgeGapJourneys();
+  const journey = journeys.find((item) => item.target.id === plan.target.id);
+  const oldest = journeys.length >= MAX_KNOWLEDGE_GAP_JOURNEYS ? journeys.at(-1) : undefined;
   const diff = useMemo(
     () => (journey ? compareKnowledgeGapJourney(journey, plan) : null),
     [journey, plan]
@@ -64,13 +67,19 @@ export function KnowledgeGapJourneyPanel({
             <p className="text-fg-disabled mt-1 max-w-3xl text-[9px] leading-5">
               保存后会在本机记录当前关系版本、步骤和硬依赖。阅读、练习、复述与来源核验仅作为证据，不会自动写入“已掌握”。
             </p>
+            {oldest && (
+              <p role="alert" className="text-fg-secondary mt-2 text-xs">
+                路线已满。保存将移除「{oldest.target.label}
+                」及其备注和核验记录。需要保留时，请先导出档案。
+              </p>
+            )}
           </div>
           <button
             type="button"
-            onClick={() => saveKnowledgeGapJourney(plan)}
+            onClick={() => saveKnowledgeGapJourney(plan, oldest)}
             className="bg-fg-primary text-bg-base min-h-10 px-4 text-[10px]"
           >
-            保存为学习路线
+            {oldest ? "替换并保存" : "保存为学习路线"}
           </button>
         </div>
       </section>
@@ -187,14 +196,16 @@ export function KnowledgeGapJourneyPanel({
         <ol className="border-border-faint mt-4 border-t">
           {journey.steps.map((step) => (
             <KnowledgeGapCheckpointRow
-              key={step.id}
+              key={JSON.stringify([journey.target.id, journey.capturedAt, step.id])}
               step={step}
               checkpoint={journey.checkpoints[step.id]}
               mastered={masteredIds.has(step.id)}
               onCheckpointChange={(key, checked) =>
                 setKnowledgeGapCheckpoint(journey, step.id, key, checked)
               }
-              onNoteChange={(note) => setKnowledgeGapCheckpointNote(journey, step.id, note)}
+              onNoteChange={(note, original) =>
+                setKnowledgeGapCheckpointNote(journey, step.id, note, original)
+              }
               onConfirmMastered={() => onConfirmMastered(step.id)}
             />
           ))}

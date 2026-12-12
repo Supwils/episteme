@@ -22,7 +22,7 @@ function simulate(
   const gamma = 1 / infectiousDays; // recovery rate
   const beta = r0 * gamma; // transmission rate
   const dt = 0.25;
-  const i0 = 0.001; // seed infection
+  const i0 = Math.min(0.001, 1 - vaccinated); // seed infection
   let s = Math.max(0, 1 - vaccinated - i0);
   let i = i0;
   let r = vaccinated;
@@ -36,6 +36,7 @@ function simulate(
       peakI = i;
       peakDay = step * dt;
     }
+    if (step === steps) break;
     // At high R₀ one Euler step can ask for more infections than there are
     // susceptible people; capping the amount keeps S + I + R at 1.
     const infected = Math.min(s, beta * s * i * dt);

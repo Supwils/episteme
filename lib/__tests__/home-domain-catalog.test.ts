@@ -168,15 +168,16 @@ describe("cosmology home uses theme tokens for chrome", () => {
 });
 
 describe("dual-theme loading shells use tokens", () => {
-  it("does not hardcode white pulses on philosophy tree and math timeline", () => {
+  it("uses theme tokens for the shared calibrating indicator and economics simulations", () => {
     for (const file of [
-      "app/philosophy/tree/loading.tsx",
-      "app/mathematics/timeline/loading.tsx",
-      "app/economics/simulations/loading.tsx",
+      "components/chrome/Calibrating.tsx",
+      "app/economics/simulations/SimulationsClient.tsx",
     ]) {
       const source = readFileSync(file, "utf-8");
       expect(source, file).not.toMatch(/bg-white/);
     }
+    const economics = readFileSync("app/economics/simulations/SimulationsClient.tsx", "utf-8");
+    expect(economics).toMatch(/role="status"[^]*border-fg-muted/);
   });
 });
 
@@ -286,7 +287,8 @@ describe("cosmology dual-theme pages use tokens", () => {
 
 describe("physics experiments loading uses tokens", () => {
   it("does not pulse with a near-invisible blue wash", () => {
-    const source = readFileSync("app/universe-physics/experiments/loading.tsx", "utf-8");
+    const source = readFileSync("app/universe-physics/experiments/ExperimentsClient.tsx", "utf-8");
+    expect(source).toMatch(/text-fg-muted[^]*role="status"/);
     expect(source).not.toMatch(/bg-blue-500/);
     expect(source).not.toMatch(/bg-white/);
   });

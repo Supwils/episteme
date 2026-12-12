@@ -24,9 +24,9 @@ export function useHistoryGraphRenderer(state: HistoryGraphState, reducedMotion:
     setSelectedNodeId,
     setTooltipNode,
     setTooltipPos,
-    setZoom,
-    setOffsetX,
-    setOffsetY,
+    viewport,
+    applyViewport,
+    cancelFocus,
     filterOptions,
   } = state;
 
@@ -144,6 +144,10 @@ export function useHistoryGraphRenderer(state: HistoryGraphState, reducedMotion:
 
     setIsLoading(true);
     let cancelled = false;
+    let stopEntrance: (() => void) | undefined;
+    let tooltipTimeout: number | undefined;
+    setTooltipNode(null);
+    setHoveredNodeId(null);
 
     const initRenderer = (positions: Map<string, { x: number; y: number }>) => {
       if (cancelled) return;
@@ -151,31 +155,38 @@ export function useHistoryGraphRenderer(state: HistoryGraphState, reducedMotion:
 
       const renderer = new GraphRenderer(canvas, renderConfig);
       rendererRef.current = renderer;
+      const { scale, offsetX, offsetY } = viewport.current;
+      renderer.setTransform(scale, offsetX, offsetY);
 
       renderer.setCallbacks({
         onNodeHover: (renderNode) => {
           const id = renderNode?.id ?? null;
           setHoveredNodeId(id);
-          if (id) {
-            const node = nodeMap.get(id) ?? null;
-            setTooltipNode(node);
+          window.clearTimeout(tooltipTimeout);
+          if (renderNode) {
+            const point = renderer.worldToScreen(renderNode.x, renderNode.y);
+            const rect = canvas.getBoundingClientRect();
+            setTooltipPos({ x: rect.left + point.x, y: rect.top + point.y });
+            setTooltipNode(nodeMap.get(renderNode.id) ?? null);
           } else {
             setTooltipNode(null);
           }
         },
         onNodeSelect: (renderNode) => {
+          cancelFocus();
           const id = renderNode?.id ?? null;
           setSelectedNodeId(id);
           setTooltipNode(null);
         },
         onPan: (ox, oy) => {
-          setOffsetX(ox);
-          setOffsetY(oy);
+          cancelFocus();
+          setTooltipNode(null);
+          applyViewport(viewport.current.scale, ox, oy);
         },
         onZoom: (scale, ox, oy) => {
-          setZoom(scale);
-          setOffsetX(ox);
-          setOffsetY(oy);
+          cancelFocus();
+          setTooltipNode(null);
+          applyViewport(scale, ox, oy);
         },
         onLongPress: (renderNode, screenX, screenY) => {
           const id = renderNode?.id ?? null;
@@ -183,7 +194,8 @@ export function useHistoryGraphRenderer(state: HistoryGraphState, reducedMotion:
             const node = nodeMap.get(id) ?? null;
             setTooltipNode(node);
             setTooltipPos({ x: screenX, y: screenY });
-            window.setTimeout(() => setTooltipNode(null), 3000);
+            window.clearTimeout(tooltipTimeout);
+            tooltipTimeout = window.setTimeout(() => setTooltipNode(null), 3000);
           }
         },
         onDoubleTap: (renderNode) => {
@@ -195,12 +207,8 @@ export function useHistoryGraphRenderer(state: HistoryGraphState, reducedMotion:
               const w = container.clientWidth;
               const h = container.clientHeight;
               const targetScale = 1.5;
-              renderer.setTransform(
-                targetScale,
-                w / 2 - pos.x * targetScale,
-                h / 2 - pos.y * targetScale
-              );
-              setZoom(targetScale);
+              cancelFocus();
+              applyViewport(targetScale, w / 2 - pos.x * targetScale, h / 2 - pos.y * targetScale);
             }
             setSelectedNodeId(id);
             setTooltipNode(null);
@@ -217,7 +225,7 @@ export function useHistoryGraphRenderer(state: HistoryGraphState, reducedMotion:
         nodesByType.get(type)!.push(node.id);
       }
 
-      animateEntrance(
+      stopEntrance = animateEntrance(
         nodesByType,
         positions,
         600,
@@ -308,6 +316,9 @@ export function useHistoryGraphRenderer(state: HistoryGraphState, reducedMotion:
 
     return () => {
       cancelled = true;
+      cancelFocus();
+      stopEntrance?.();
+      window.clearTimeout(tooltipTimeout);
       worker?.terminate();
       rendererRef.current?.destroy();
       rendererRef.current = null;

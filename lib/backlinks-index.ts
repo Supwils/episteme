@@ -21676,6 +21676,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "暗物质与暗能量",
     },
   ],
+  "/cosmology/knowledge-base/宇宙学观测--cobe-firas-1990": [
+    {
+      url: "/universe-physics/knowledge-base/物理学--宇宙微波背景辐射",
+      title: "宇宙微波背景辐射",
+    },
+  ],
   "/cosmology/knowledge-base/宇宙学观测--eddington-1919-eclipse": [
     {
       url: "/philosophy/thinkers/popper",

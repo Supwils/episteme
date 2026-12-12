@@ -1,7 +1,7 @@
 "use client";
 
 import type gsap from "gsap";
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/lib/a11y";
 import {
   isUniverseTierId,
@@ -54,6 +54,9 @@ const loadGsap = () => import("gsap").then((module) => module.default);
  * settle step runs on the camera (no spin / dolly).
  */
 export function useTierTransition() {
+  const cancelOwned = useRef<(() => void) | null>(null);
+  useEffect(() => () => cancelOwned.current?.(), []);
+
   return useCallback((to: AnyTierId) => {
     // This hook only orchestrates universe 3D camera moves. Cross-section
     // navigation goes through useHandwrittenTransition + section router.
@@ -69,13 +72,46 @@ export function useTierTransition() {
     const kind = transitionKind(fromUniv, targetUniv);
     // Mark the transition synchronously so a second click cannot start another
     // one while the animation module is still resolving.
-    useUniverseStore.getState().startTransition(fromUniv, targetUniv, kind);
+    cancelOwned.current?.();
+    store.startTransition(fromUniv, targetUniv, kind);
+
+    let owned = useUniverseStore.getState().transition;
+    let timeline: gsap.core.Timeline | undefined;
+    const isCurrent = () => useUniverseStore.getState().transition === owned;
+    const cancel = () => {
+      if (cancelOwned.current === cancel) cancelOwned.current = null;
+      timeline?.kill();
+      timeline = undefined;
+      if (isCurrent()) useUniverseStore.getState().cancelTransition();
+    };
+    cancelOwned.current = cancel;
+
+    const onProgress = (progress: number) => {
+      if (!isCurrent()) {
+        cancel();
+        return;
+      }
+      useUniverseStore.getState().setTransitionProgress(progress);
+      owned = useUniverseStore.getState().transition;
+    };
+    const finish = () => {
+      if (!isCurrent()) return false;
+      cancelOwned.current = null;
+      useUniverseStore.getState().finishTransition();
+      return true;
+    };
 
     // One catch for both a failed import and a throw while the animation is
     // set up: either would otherwise leave the transition marked as running.
     void loadGsap()
-      .then((gsapApi) => animateTransition(gsapApi, fromUniv, targetUniv, kind))
-      .catch(() => skipToTier(targetUniv));
+      .then((gsapApi) => {
+        if (isCurrent()) {
+          timeline = animateTransition(gsapApi, fromUniv, targetUniv, kind, onProgress, finish);
+        }
+      })
+      .catch(() => {
+        if (finish()) getCameraRig()?.settleForTier(targetUniv, 0);
+      });
   }, []);
 }
 
@@ -83,7 +119,9 @@ function animateTransition(
   gsapApi: typeof gsap,
   from: UniverseTierId,
   to: UniverseTierId,
-  kind: TransitionKind
+  kind: TransitionKind,
+  onProgress: (progress: number) => void,
+  finish: () => boolean
 ) {
   const reduced = prefersReducedMotion();
   const duration = reduced ? REDUCED_DURATION_SEC : DURATION_SEC[kind];
@@ -100,26 +138,19 @@ function animateTransition(
     }
   }
 
-  gsapApi
-    .timeline({
-      onUpdate(this: gsap.core.Timeline) {
-        useUniverseStore.getState().setTransitionProgress(this.progress());
-      },
-      onComplete: () => {
-        useUniverseStore.getState().finishTransition();
-        if (rig) {
-          // Tunnel was hidden under the overlay → snap. The others get a
-          // short blend so user-driven orbit doesn't pop.
-          const settleDuration = kind === "tunnel" ? 0 : 0.35;
-          rig.settleForTier(to, reduced ? 0 : settleDuration);
-        }
-      },
-    })
-    .to({}, { duration, ease: "linear" });
-}
-
-/** The animation module failed to load: land on the target tier without motion. */
-function skipToTier(to: UniverseTierId) {
-  useUniverseStore.getState().finishTransition();
-  getCameraRig()?.settleForTier(to, 0);
+  const timeline = gsapApi.timeline({
+    onUpdate(this: gsap.core.Timeline) {
+      onProgress(this.progress());
+    },
+    onComplete: () => {
+      if (finish() && rig && rig === getCameraRig()) {
+        // Tunnel was hidden under the overlay → snap. The others get a
+        // short blend so user-driven orbit doesn't pop.
+        const settleDuration = kind === "tunnel" ? 0 : 0.35;
+        rig.settleForTier(to, reduced ? 0 : settleDuration);
+      }
+    },
+  });
+  timeline.to({}, { duration, ease: "linear" });
+  return timeline;
 }

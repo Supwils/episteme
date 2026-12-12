@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import { ReadingPathJoinLink } from "./article/ReadingPathJoinLink";
 import {
   getReadingPath,
   readingPathChaptersFor,
@@ -52,7 +53,7 @@ function ActiveReadingPathBar({ path, step }: { path: ReadingPath; step: number 
   const stepLink = (s: ReadingStep, n: number) => `${s.href}?path=${path.slug}&step=${n}`;
 
   return (
-    <div className="reading-path-bar--active print-hidden fixed bottom-4 left-1/2 z-50 w-[min(680px,calc(100vw-1.5rem))] -translate-x-1/2 transition-[bottom] [[data-narration-active]_&]:bottom-24">
+    <div className="reading-path-bar--active print-hidden fixed bottom-4 left-1/2 z-50 w-[min(680px,calc(100vw-1.5rem))] -translate-x-1/2 transition-[bottom] [[data-narration-active]_&]:bottom-[var(--narration-offset)]">
       <nav
         aria-label="阅读路线"
         className="flex items-stretch gap-1 rounded-2xl border border-[var(--nav-border)] bg-[var(--nav-bg)] p-1.5 backdrop-blur-md"
@@ -167,7 +168,7 @@ function ReadingPathInvite({
   useEffect(() => setInPage(Boolean(document.querySelector(".article-exits"))), [pathname]);
   if (inPage !== false) return null;
   return (
-    <div className="print-hidden fixed bottom-4 left-1/2 z-50 w-[min(680px,calc(100vw-1.5rem))] -translate-x-1/2 transition-[bottom] [[data-narration-active]_&]:bottom-24">
+    <div className="print-hidden fixed bottom-4 left-1/2 z-50 w-[min(680px,calc(100vw-1.5rem))] -translate-x-1/2 transition-[bottom] [[data-narration-active]_&]:bottom-[var(--narration-offset)]">
       <nav
         aria-label="阅读路线"
         className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--nav-border)] bg-[var(--nav-bg)] px-3 py-2 backdrop-blur-md"
@@ -175,9 +176,11 @@ function ReadingPathInvite({
       >
         <p className="text-[11px] tracking-wide text-[var(--muted)]">这篇也在阅读路线里</p>
         {chapters.map((chapter) => (
-          <Link
+          <ReadingPathJoinLink
             key={chapter.path.slug}
-            href={`${pathname}?path=${chapter.path.slug}&step=${chapter.step}`}
+            pathname={pathname}
+            slug={chapter.path.slug}
+            step={chapter.step}
             className="inline-flex min-h-9 items-center gap-1.5 rounded-xl px-2.5 text-[13px] text-[var(--foreground)] transition-colors hover:bg-[var(--hover-bg)]"
           >
             {/* Route accents fail AA as text on the translucent bar; keep them as a mark. */}
@@ -190,7 +193,7 @@ function ReadingPathInvite({
             <span className="text-[var(--muted)] tabular-nums">
               {chapter.step}/{chapter.path.steps.length}
             </span>
-          </Link>
+          </ReadingPathJoinLink>
         ))}
         <Link
           href="/read"

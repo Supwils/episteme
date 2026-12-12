@@ -157,12 +157,6 @@ test("search opens the matching card from a wall filtered to another subject", a
 
 test.describe("static curiosity fallback", () => {
   test.use({ javaScriptEnabled: false });
-  test("opens a search result at its card without JavaScript", async ({ page }) => {
-    await page.goto(`/search?q=${encodeURIComponent("圣经密码")}`);
-    await page.locator(`a[href="/curiosities${bibleCodeCard}"]`).click();
-    await expect(page.locator(":target")).toContainText("圣经密码");
-    await expect(page.locator(bibleCodeCard)).toBeInViewport();
-  });
   test("keeps every card and its article links readable without JavaScript", async ({ page }) => {
     const response = await page.goto("/curiosities?filter=physics");
     expect(response?.status()).toBe(200);

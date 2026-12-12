@@ -27,26 +27,41 @@ type GraphData = {
 };
 
 export default function GraphClient() {
-  const [data, setData] = useState<GraphData | null>(null);
+  const [data, setData] = useState<GraphData | "failed" | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    import("@/subjects/history/lib/graph-data").then((mod) => {
-      if (cancelled) return;
-      setData({
-        nodes: mod.buildHistoryNodes(),
-        edges: mod.buildHistoryEdges(),
-        filterOptions: {
-          eras: mod.getUniqueEras(),
-          regions: mod.getUniqueRegions(),
-          categories: mod.getUniqueCategories(),
-        },
+    import("@/subjects/history/lib/graph-data")
+      .then((mod) => {
+        if (cancelled) return;
+        setData({
+          nodes: mod.buildHistoryNodes(),
+          edges: mod.buildHistoryEdges(),
+          filterOptions: {
+            eras: mod.getUniqueEras(),
+            regions: mod.getUniqueRegions(),
+            categories: mod.getUniqueCategories(),
+          },
+        });
+      })
+      .catch(() => {
+        if (!cancelled) setData("failed");
       });
-    });
     return () => {
       cancelled = true;
     };
   }, []);
+
+  if (data === "failed") {
+    return (
+      <p role="alert" className="px-4 py-6">
+        关系图谱数据未能载入。{" "}
+        <button type="button" onClick={() => window.location.reload()} className="underline">
+          重新载入
+        </button>
+      </p>
+    );
+  }
 
   if (!data) {
     return (

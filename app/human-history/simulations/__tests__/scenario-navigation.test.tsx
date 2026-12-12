@@ -34,8 +34,8 @@ it.each(HISTORY_SCENARIOS)(
   async ({ id, title }) => {
     navigate(getHistorySimulationHref(id));
     render(<SimulationsClient />);
-    expect(screen.getByRole("heading", { level: 1, name: title })).toBeTruthy();
-    const facts = await screen.findByRole("region", { name: "史实与来源" });
+    expect(await screen.findByRole("heading", { level: 1, name: title })).toBeTruthy();
+    const facts = screen.getByRole("region", { name: "史实与来源" });
     const sources = within(facts).getAllByRole("link");
     expect(sources).toHaveLength(3);
     expect(sources.every((source) => source.getAttribute("href")?.startsWith("https://"))).toBe(
@@ -54,7 +54,8 @@ it("keeps the address, active branch and keyboard focus synchronized", async () 
   const printing = screen.getByRole("link", { name: title });
   const scenarioAddress = printing.getAttribute("href")!;
   navigate(scenarioAddress);
-  expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1, name: title }));
+  const heading = await screen.findByRole("heading", { level: 1, name: title });
+  expect(document.activeElement).toBe(heading);
 
   const branch = await screen.findByRole("link", { name: "雕版与活字并行发展" });
   const branchAddress = branch.getAttribute("href")!;

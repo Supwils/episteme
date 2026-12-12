@@ -3,7 +3,10 @@ import { screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanupScholarly, renderScholarly } from "../../page-renderers/scholarly";
 
+import { cleanupTimeline, renderTimeline } from "../../page-renderers/timeline";
+
 beforeEach(() => {
+  localStorage.clear();
   vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true } as MediaQueryList);
   document.body.innerHTML = '<div class="human-history-root"><div id="app"></div></div>';
   renderScholarly();
@@ -40,6 +43,60 @@ describe("history lecture reading mode", () => {
     [...document.querySelectorAll<HTMLElement>(".sch-page")]
       .filter((page) => !page.hidden)
       .map((page) => page.querySelector(".sch-page-num")?.textContent);
+
+  it("resumes the last lecture page from the timeline and returns focus to Continue", async () => {
+    screen.getByRole("button", { name: /农业革命/ }).click();
+    (await screen.findByRole("button", { name: "分页阅读" })).click();
+    screen.getByRole("button", { name: "下一页" }).click();
+    screen.getByRole("button", { name: "下一页" }).click();
+    screen.getByRole("button", { name: "关闭" }).click();
+    expect(JSON.parse(localStorage.getItem("history-continue-reading")!)).toMatchObject({
+      title: "农业革命",
+      page: 2,
+      type: "scholarly",
+    });
+    cleanupScholarly();
+    renderTimeline();
+    try {
+      const resume = screen.getByRole("button", { name: "继续" });
+      resume.focus();
+      resume.click();
+      await screen.findByRole("button", { name: "连续阅读" });
+      expect(visiblePageNumbers()).toEqual(["03"]);
+      const close = screen.getByRole("button", { name: "关闭" });
+      close.focus();
+      close.click();
+      expect(document.activeElement).toBe(resume);
+    } finally {
+      cleanupTimeline();
+    }
+  });
+
+  it.each(["pagehide", "route cleanup"])("records the open lecture on %s", async (leave) => {
+    screen.getByRole("button", { name: /农业革命/ }).click();
+    (await screen.findByRole("button", { name: "分页阅读" })).click();
+    screen.getByRole("button", { name: "下一页" }).click();
+    if (leave === "pagehide") window.dispatchEvent(new Event("pagehide"));
+    else cleanupScholarly();
+    expect(JSON.parse(localStorage.getItem("history-continue-reading") ?? "null")).toMatchObject({
+      title: "农业革命",
+      page: 1,
+      type: "scholarly",
+    });
+  });
+
+  it("saves the section at the reading line when closing a continuous lecture", async () => {
+    screen.getByRole("button", { name: /农业革命/ }).click();
+    await screen.findByRole("button", { name: "分页阅读" });
+    const pages = document.querySelectorAll<HTMLElement>(".sch-page");
+    pages.forEach((page, index) =>
+      vi
+        .spyOn(page, "getBoundingClientRect")
+        .mockReturnValue(new DOMRect(0, 100 * (index - 2) - 20, 350, 100))
+    );
+    screen.getByRole("button", { name: "关闭" }).click();
+    expect(JSON.parse(localStorage.getItem("history-continue-reading")!).page).toBe(2);
+  });
 
   it("pages through the lecture one page at a time and returns to the full text in place", async () => {
     screen.getByRole("button", { name: /农业革命/ }).click();

@@ -26,6 +26,7 @@ type SimNode = {
 
 type ConceptMapProps = {
   className?: string;
+  articleLinks?: Record<string, string>;
 };
 
 const NODE_RADIUS = 28;
@@ -192,7 +193,7 @@ function buildEdges(): { si: number; ti: number; strength: number }[] {
   })).filter((e) => e.si !== e.ti);
 }
 
-export function ConceptMap({ className }: ConceptMapProps) {
+export function ConceptMap({ className, articleLinks = {} }: ConceptMapProps) {
   const router = useRouter();
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -206,6 +207,7 @@ export function ConceptMap({ className }: ConceptMapProps) {
   const suppressClickRef = useRef(false);
 
   const [tick, setTick] = useState(0);
+  const minZoom = useRef(0.2);
   const [zoom, setZoom] = useState(1);
   const [panX, setPanX] = useState(0);
   const [panY, setPanY] = useState(0);
@@ -262,6 +264,9 @@ export function ConceptMap({ className }: ConceptMapProps) {
   );
 
   const filteredNodeIds = useMemo(() => new Set(filteredNodes.map((n) => n.id)), [filteredNodes]);
+  useEffect(() => {
+    if (selectedId && !filteredNodeIds.has(selectedId)) setSelectedId(null);
+  }, [filteredNodeIds, selectedId]);
 
   const filteredRelations = useMemo(
     () =>
@@ -300,9 +305,9 @@ export function ConceptMap({ className }: ConceptMapProps) {
 
   const handleNavigate = useCallback(
     (id: string) => {
-      router.push(`/philosophy/concepts/${id}`);
+      if (articleLinks[id]) router.push(articleLinks[id]);
     },
-    [router]
+    [router, articleLinks]
   );
 
   const handleFitToScreen = useCallback(() => {
@@ -327,6 +332,8 @@ export function ConceptMap({ className }: ConceptMapProps) {
     const scale = Math.min(w / graphW, h / graphH, 2);
     const cx = (minX + maxX) / 2;
     const cy = (minY + maxY) / 2;
+    if (scale <= 0) return;
+    minZoom.current = Math.min(0.2, scale);
     setZoom(scale);
     setPanX(w / 2 - cx * scale);
     setPanY(h / 2 - cy * scale);
@@ -343,7 +350,7 @@ export function ConceptMap({ className }: ConceptMapProps) {
     const handler = (e: WheelEvent) => {
       e.preventDefault();
       const delta = e.deltaY > 0 ? 0.9 : 1.1;
-      setZoom((prev) => Math.min(5, Math.max(0.2, prev * delta)));
+      setZoom((prev) => Math.min(5, Math.max(minZoom.current, prev * delta)));
     };
     el.addEventListener("wheel", handler, { passive: false });
     return () => el.removeEventListener("wheel", handler);
@@ -381,11 +388,13 @@ export function ConceptMap({ className }: ConceptMapProps) {
 
   const handlePointerDown = useCallback(
     (e: React.PointerEvent) => {
+      suppressClickRef.current = false;
       const target = e.target as SVGElement;
       const nodeGroup = target.closest("[data-node]");
       if (nodeGroup) {
         const nodeId = nodeGroup.getAttribute("data-node-id");
         if (nodeId) {
+          nodeGroup.setPointerCapture?.(e.pointerId);
           draggedRef.current = false;
           dragOriginRef.current = { x: e.clientX, y: e.clientY };
           draggingRef.current = nodeId;
@@ -462,7 +471,7 @@ export function ConceptMap({ className }: ConceptMapProps) {
   }, [tick]);
 
   return (
-    <div className={className}>
+    <div data-script-only className={className}>
       <div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-1.5">
           {fields.map((field) => {
@@ -544,7 +553,7 @@ export function ConceptMap({ className }: ConceptMapProps) {
             </button>
             <button
               type="button"
-              onClick={() => setZoom((z) => Math.max(0.2, z * 0.8))}
+              onClick={() => setZoom((z) => Math.max(minZoom.current, z * 0.8))}
               className="border-border-faint text-fg-muted hover:text-fg-primary flex h-11 w-11 items-center justify-center rounded-lg border bg-[var(--input-bg)] transition-colors md:h-8 md:w-8"
               aria-label="缩小"
             >
@@ -575,6 +584,7 @@ export function ConceptMap({ className }: ConceptMapProps) {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
+          onLostPointerCapture={handlePointerUp}
         >
           <defs>
             {Object.entries(RELATION_COLORS).map(([type, color]) => (
@@ -660,6 +670,24 @@ export function ConceptMap({ className }: ConceptMapProps) {
                 <g
                   key={node.id}
                   data-node
+                  role="button"
+                  tabIndex={0}
+                  aria-label={node.label}
+                  aria-pressed={isSelected}
+                  onFocus={() => {
+                    const viewport = containerRef.current;
+                    if (!viewport || draggingRef.current) return;
+                    const { clientWidth: width, clientHeight: height } = viewport;
+                    const x = pos.x * zoom + panX;
+                    const y = pos.y * zoom + panY;
+                    if (x < 0 || x > width) setPanX(width / 2 - pos.x * zoom);
+                    if (y < 0 || y > height) setPanY(height / 2 - pos.y * zoom);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key !== "Enter" && event.key !== " ") return;
+                    event.preventDefault();
+                    if (!event.repeat) handleNodeClick(node.id);
+                  }}
                   data-node-id={node.id}
                   transform={`translate(${pos.x}, ${pos.y})`}
                   onPointerEnter={() => setHoveredId(node.id)}
@@ -746,13 +774,14 @@ export function ConceptMap({ className }: ConceptMapProps) {
                   </h3>
                   <p className="text-fg-muted mt-1 font-mono text-[10px]">{rels.length} 个关联</p>
                   <div className="mt-3 flex gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleNavigate(selectedId)}
-                      className="text-fg-primary rounded-lg bg-indigo-500/20 px-3 py-1.5 text-xs transition-colors hover:bg-indigo-500/30"
-                    >
-                      查看详情
-                    </button>
+                    {articleLinks[selectedId] && (
+                      <a
+                        href={articleLinks[selectedId]}
+                        className="text-fg-primary rounded-lg bg-indigo-500/20 px-3 py-1.5 text-xs transition-colors hover:bg-indigo-500/30"
+                      >
+                        查看详情
+                      </a>
+                    )}
                     <button
                       type="button"
                       onClick={() => setSelectedId(null)}

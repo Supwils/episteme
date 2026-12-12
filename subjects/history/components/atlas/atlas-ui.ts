@@ -86,7 +86,7 @@ export type ScenePanelDeps = {
 export function showScenePanel(
   scenePanelRef: React.RefObject<HTMLElement | null>,
   topic: AtlasTopic,
-  state: AtlasState,
+  state: Pick<AtlasState, "activeEra">,
   deps: ScenePanelDeps
 ) {
   deps.updateBreadcrumb();
@@ -148,12 +148,15 @@ export function showScenePanel(
   }
   panel.appendChild(cardsWrap);
 
-  cardsWrap.addEventListener("scroll", () => {
-    const scrollable = cardsWrap.scrollHeight - cardsWrap.clientHeight;
-    const pct = scrollable > 0 ? (cardsWrap.scrollTop / scrollable) * 100 : 100;
-    const fill = panel.querySelector(".scene-progress-fill") as HTMLElement;
-    if (fill) fill.style.width = `${Math.min(100, pct)}%`;
-  });
+  panel.scrollTop = 0;
+  const fill = progressBar.firstElementChild as HTMLElement;
+  const updateProgress = () => {
+    const scrollable = panel.scrollHeight - panel.clientHeight;
+    const pct = scrollable > 0 ? (panel.scrollTop / scrollable) * 100 : 100;
+    fill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+  };
+  panel.onscroll = updateProgress;
+  updateProgress();
 
   requestAnimationFrame(deps.openScenePanel);
 }

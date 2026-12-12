@@ -1,4 +1,5 @@
 import "../styles/pages/atlas.css";
+import { HistoryVisualization } from "../components/HistoryVisualization";
 import type { Metadata } from "next";
 import AtlasClient from "./AtlasClient";
 
@@ -17,7 +18,9 @@ export default function AtlasPage() {
   return (
     <>
       <h1 className="sr-only">历史图谱</h1>
-      <AtlasClient />
+      <HistoryVisualization view="atlas">
+        <AtlasClient />
+      </HistoryVisualization>
     </>
   );
 }

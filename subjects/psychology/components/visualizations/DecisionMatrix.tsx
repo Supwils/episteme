@@ -295,7 +295,7 @@ export default function DecisionMatrix() {
           })}
         </div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           <motion.div
             key={currentFrame}
             initial={{ opacity: 0, x: currentFrame === "gain" ? -20 : 20 }}

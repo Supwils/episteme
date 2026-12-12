@@ -73,13 +73,13 @@ export function DomainArticle({
   section,
   slug,
   afterOpeningSection,
-  plateExperiment,
+  renderPlate,
 }: {
   domain: string;
   section: string;
   slug: string;
   afterOpeningSection?: React.ReactNode;
-  plateExperiment?: React.ReactNode;
+  renderPlate?: (url: string) => React.ReactNode;
 }) {
   const domainLabel = getDomainConfig(domain)?.label ?? getDomainIdentity(domain)?.title;
   const sectionConfig = getSectionConfig(domain, section);
@@ -133,7 +133,7 @@ export function DomainArticle({
         domain={domain}
         backHref={`/${domain}/${section}`}
         url={url}
-        plateExperiment={plateExperiment}
+        plate={renderPlate?.(url)}
         backLabel={`← 返回${sectionConfig.label}`}
         breadcrumb={
           <Breadcrumb

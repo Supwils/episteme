@@ -619,7 +619,7 @@ export default function ThoughtExperimentTree() {
           />
         </div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           <motion.div
             key={activeScenarioId}
             initial={{ opacity: 0 }}
@@ -640,7 +640,7 @@ export default function ThoughtExperimentTree() {
             </div>
 
             <div className="relative h-56 w-full sm:h-64">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false} mode="wait">
                 <motion.div
                   key={`${activeScenarioId}-${currentNodeId}`}
                   initial={{ opacity: 0 }}
@@ -654,7 +654,7 @@ export default function ThoughtExperimentTree() {
               </AnimatePresence>
             </div>
 
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false} mode="wait">
               <motion.div
                 key={currentNodeId}
                 initial={{ opacity: 0, y: 10 }}

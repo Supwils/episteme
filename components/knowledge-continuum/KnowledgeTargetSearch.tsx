@@ -140,12 +140,14 @@ export function KnowledgeTargetSearch({
             return;
           }
           if (loading) return;
-          if (event.key === "ArrowDown" && results.length > 0) {
+          if ((event.key === "ArrowDown" || event.key === "ArrowUp") && results.length > 0) {
             event.preventDefault();
-            setActiveIndex((current) => Math.min(current + 1, results.length - 1));
-          } else if (event.key === "ArrowUp" && results.length > 0) {
-            event.preventDefault();
-            setActiveIndex((current) => Math.max(current - 1, 0));
+            const direction = event.key === "ArrowDown" ? 1 : -1;
+            const next = Math.max(0, Math.min(results.length - 1, activeIndex + direction));
+            setActiveIndex(next);
+            event.currentTarget.ownerDocument
+              .getElementById(`${listboxId}-option-${next}`)
+              ?.scrollIntoView({ block: "nearest", inline: "nearest" });
           } else if (event.key === "Enter" && activeIndex >= 0) {
             event.preventDefault();
             const result = results[activeIndex];

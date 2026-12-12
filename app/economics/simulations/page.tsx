@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   },
 };
 
+// Shared URLs need their selected simulation and reading link before hydration.
+export const dynamic = "force-dynamic";
+
 export default function SimulationsPage() {
   return <SimulationsClient />;
 }

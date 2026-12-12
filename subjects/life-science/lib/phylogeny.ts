@@ -554,8 +554,8 @@ const CLADES = {
 export type CladeId = keyof typeof CLADES;
 export type PhylogenyModel = "lineage" | "classification";
 
-export function treeSelectionHref(id: CladeId): string {
-  return `/life-science/tree?node=${encodeURIComponent(id)}#tree-chart`;
+export function treeSelectionHref(id: CladeId, model: PhylogenyModel = "lineage"): string {
+  return `/life-science/tree?node=${encodeURIComponent(id)}${model === "classification" ? "&model=classification" : ""}#tree-chart`;
 }
 
 const DESCENDANTS: Partial<Record<CladeId, readonly CladeId[]>> = {

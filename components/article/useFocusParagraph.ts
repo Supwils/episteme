@@ -15,16 +15,22 @@ export function useFocusParagraph(active: boolean) {
 
   useEffect(() => {
     if (!active) return;
-    const prose = document.querySelector<HTMLElement>("article.article-reading-surface .md-prose");
-    if (!prose) return;
-    const container = getReadingScrollContainer(prose);
-    prose.dataset.focusActive = "";
+    const article = document.querySelector<HTMLElement>("article.article-reading-surface");
+    if (!article) return;
+    const sections = article.querySelectorAll<HTMLElement>(".md-prose");
+    if (!sections.length) return;
+    const container = getReadingScrollContainer(article);
+    sections.forEach((section) => {
+      section.dataset.focusActive = "";
+    });
     let current: HTMLElement | null = null;
     const unsubscribe = subscribeToScrollFrame(() => {
       const line = container
         ? container.getBoundingClientRect().top + container.clientHeight * READING_LINE
         : window.innerHeight * READING_LINE;
-      const blocks = prose.querySelectorAll<HTMLElement>(".md-p, .md-list > li, .md-quote");
+      const blocks = article.querySelectorAll<HTMLElement>(
+        ".md-prose :is(.md-p, .md-list > li, .md-quote)"
+      );
       // The last block that has reached the reading line; a heading or card
       // under the line keeps the paragraph above lit instead of dimming all.
       let next: HTMLElement | null = blocks[0] ?? null;
@@ -40,7 +46,7 @@ export function useFocusParagraph(active: boolean) {
     return () => {
       unsubscribe();
       current?.removeAttribute("data-reading");
-      delete prose.dataset.focusActive;
+      sections.forEach((section) => section.removeAttribute("data-focus-active"));
     };
   }, [active, pathname]);
 }

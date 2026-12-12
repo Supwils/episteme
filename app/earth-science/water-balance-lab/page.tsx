@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { EarthScienceLabDisclaimer, EarthScienceLabLinks } from "@/components/earth-science/lab-ui";
 
-const WaterBalanceLab = dynamic(
-  () => import("@/components/earth-science/WaterBalanceLab").then((mod) => mod.WaterBalanceLab),
-  { loading: () => <p className="text-fg-muted text-sm">示意正在载入</p> }
+const WaterBalanceLab = dynamic(() =>
+  import("@/components/earth-science/WaterBalanceLab").then((mod) => mod.WaterBalanceLab)
 );
 
 export const metadata: Metadata = {

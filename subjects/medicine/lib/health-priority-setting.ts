@@ -10,6 +10,7 @@ export type PriorityIntervention = {
 };
 
 export type PriorityPortfolio = {
+  feasible: boolean;
   interventions: PriorityIntervention[];
   totalCostMillions: number;
   remainingBudgetMillions: number;
@@ -124,6 +125,7 @@ function portfolioFrom(
   );
 
   return {
+    feasible: true,
     interventions,
     totalCostMillions,
     remainingBudgetMillions: budgetMillions - totalCostMillions,
@@ -140,6 +142,8 @@ export function selectPriorityPortfolio(
 ): PriorityPortfolio {
   let bestPortfolio = portfolioFrom([], budgetMillions, equityWeight, assumptions);
 
+  bestPortfolio.feasible = !protectVerySevereConditions;
+
   for (let mask = 1; mask < 1 << PRIORITY_INTERVENTIONS.length; mask++) {
     const candidates = PRIORITY_INTERVENTIONS.filter((_, index) => (mask & (1 << index)) !== 0);
     const portfolio = portfolioFrom(candidates, budgetMillions, equityWeight, assumptions);
@@ -155,6 +159,7 @@ export function selectPriorityPortfolio(
     }
 
     if (
+      !bestPortfolio.feasible ||
       portfolio.equityAdjustedQalys > bestPortfolio.equityAdjustedQalys ||
       (portfolio.equityAdjustedQalys === bestPortfolio.equityAdjustedQalys &&
         portfolio.totalCostMillions < bestPortfolio.totalCostMillions)

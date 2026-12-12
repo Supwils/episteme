@@ -112,7 +112,9 @@ function releaseKey(release: KnowledgeGapPlanRelease): string {
   return `${release.releaseId}@${release.version}`;
 }
 
-function hasRecordedEvidence(checkpoint: KnowledgeGapCheckpoint | undefined): boolean {
+export function hasRecordedEvidence(journey: KnowledgeGapJourney, stepId: string): boolean {
+  if (!Object.hasOwn(journey.checkpoints, stepId)) return false;
+  const checkpoint = journey.checkpoints[stepId];
   return Boolean(
     checkpoint &&
     (checkpoint.note.trim() || KNOWLEDGE_GAP_CHECKPOINT_KEYS.some((key) => checkpoint[key]))
@@ -148,9 +150,8 @@ export function compareKnowledgeGapJourney(
       .map(([, edge]) => edge),
     statusChanged: journey.status !== plan.status,
     releasesChanged: previousReleases.join("|") !== nextReleases.join("|"),
-    preservedCheckpointCount: [...nextSteps.keys()].filter((id) =>
-      hasRecordedEvidence(journey.checkpoints[id])
-    ).length,
+    preservedCheckpointCount: [...nextSteps.keys()].filter((id) => hasRecordedEvidence(journey, id))
+      .length,
   };
 }
 

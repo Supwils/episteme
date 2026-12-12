@@ -45,3 +45,13 @@ describe("PlatosCave stage control", () => {
     expect(screen.getByText(/阶段 3\/4/)).toBeTruthy();
   });
 });
+
+it("releases the dial after a cancelled drag", () => {
+  const { container } = render(<PlatosCave />);
+  const dial = container.querySelector<SVGGElement>("g[style*='grab']")!;
+  dial.setPointerCapture = vi.fn();
+  fireEvent.pointerDown(dial, { clientX: 30, pointerId: 1 });
+  fireEvent.pointerCancel(dial, { pointerId: 1 });
+  fireEvent.pointerMove(dial, { clientX: 150, pointerId: 1 });
+  expect(slider().value).toBe("0");
+});

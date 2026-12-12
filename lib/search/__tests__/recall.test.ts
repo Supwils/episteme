@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { getPhraseCorpus } from "../corpus-store";
 import { loadEngine } from "../engine";
+import { searchPhrases } from "../phrase";
 import { SEARCH_INDEX_VERSION, type SearchIndexArtifact } from "../types";
 
 /**
@@ -54,6 +56,12 @@ function recallAt(cases: Case[], k: number): number {
 }
 
 describe("search index artifact", () => {
+  it("ranks the exact title first with full-width IME letters", () => {
+    const url = "/cosmology/knowledge-base/恒星物理--type-ia-supernovae";
+    expect(engine.search("Ia型超新星", 1)[0]?.url).toBe(url);
+    expect(engine.search("Ｉａ型超新星", 1)[0]?.url).toBe(url);
+  });
+
   it("is the version the code expects", () => {
     expect(artifact.v).toBe(SEARCH_INDEX_VERSION);
   });
@@ -78,14 +86,22 @@ describe("search index artifact", () => {
   });
 
   it.each([
-    ["缘起与伦理学", "/philosophy/concepts/dependent-origination"],
     ["被遗忘权与数字记忆", "/philosophy/concepts/digital-ethics"],
+    ["内部结构：Hohfeld 的四种权利", "/philosophy/concepts/rights"],
+  ])("finds the chapter %s instantly after a generic definition heading", (query, url) => {
+    expect(engine.search(query, 5).map((hit) => hit.url)).toContain(url);
+  });
+
+  it.each([
+    ["缘起与伦理学", "/philosophy/concepts/dependent-origination"],
     ["立场论与认识特权", "/philosophy/concepts/epistemic-justice"],
     ['非西方传统的"知识观"：超越 JTB 框架', "/philosophy/concepts/knowledge"],
     ["从提问里找出已经带入的背景", "/philosophy/concepts/philosophy-of-language"],
-    ["内部结构：Hohfeld 的四种权利", "/philosophy/concepts/rights"],
-  ])("keeps the chapter %s searchable after a generic definition heading", (query, url) => {
-    expect(engine.search(query, 5).map((hit) => hit.url)).toContain(url);
+  ])("finds the late chapter %s as an exact phrase in the full text", async (query, url) => {
+    const { corpus, docs } = await getPhraseCorpus();
+    expect(searchPhrases(corpus, docs, query, 5)).toContainEqual(
+      expect.objectContaining({ url, exact: true })
+    );
   });
 });
 

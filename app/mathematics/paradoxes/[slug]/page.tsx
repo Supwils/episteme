@@ -9,7 +9,7 @@ import { serializeJsonLd, createArticleJsonLd } from "@/lib/jsonld";
 import SafeRender from "@/components/SafeRender";
 import RelatedContent from "@/components/RelatedContent";
 import { TableOfContents } from "@/components/TableOfContents";
-import { ArticleLayout } from "@/components/ArticleLayout";
+import { ArticleLayoutWithPlate } from "@/components/article-visuals/ArticleLayoutWithPlate";
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -67,7 +67,7 @@ export default async function MathParadoxDetailPage({
   });
 
   return (
-    <ArticleLayout
+    <ArticleLayoutWithPlate
       backHref="/mathematics/paradoxes"
       url={`/mathematics/paradoxes/${slug}`}
       backLabel="← 返回悖论"
@@ -114,6 +114,6 @@ export default async function MathParadoxDetailPage({
       <SafeRender>
         <RelatedContent slug={slug} domain="mathematics" entityId={slug} />
       </SafeRender>
-    </ArticleLayout>
+    </ArticleLayoutWithPlate>
   );
 }

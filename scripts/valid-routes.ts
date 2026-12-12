@@ -30,6 +30,8 @@ import {
 import { cuisineGuides } from "@/lib/world-cuisine-guides";
 import { ERAS } from "@/content/human-history/data/eras.js";
 import { CURATED_KNOWLEDGE_CONFLUENCES } from "@/subjects/knowledge-graph/data/curated-confluences";
+import { SCHOLARLY_TITLES } from "@/content/human-history/data/scholarly-titles.js";
+import { scholarlyReadingUrl } from "@/subjects/history/lib/scholarly-reading-url";
 import { EVENT_CATALOG } from "@/content/human-history/data/generated/event-catalog.js";
 import { FIGURE_CATALOG } from "@/content/human-history/data/generated/figure-catalog.js";
 
@@ -105,6 +107,7 @@ export function buildValidRoutes(): Set<string> {
     slugs.forEach((s) => valid.add(`${prefix}/${s}`));
 
   // Human-history detail routes are registry-driven on-demand SSG.
+  for (const title of SCHOLARLY_TITLES) valid.add(scholarlyReadingUrl(title));
   add(
     "/human-history/events",
     (EVENT_CATALOG as { title: string }[]).map((event) => encodeURIComponent(event.title))
@@ -260,7 +263,11 @@ export function normalizeRoute(url: string): string {
   if (u.length > 1 && u.endsWith("/")) u = u.slice(0, -1);
   // Event/figure catalogs are registered with encodeURIComponent; search and
   // daily catalogs often store the raw CJK slug. Knowledge-base slugs stay UTF-8.
-  if (u.startsWith("/human-history/figures/") || u.startsWith("/human-history/events/")) {
+  if (
+    u.startsWith("/human-history/figures/") ||
+    u.startsWith("/human-history/events/") ||
+    u.startsWith("/human-history/reading/scholarly/")
+  ) {
     const parts = u.split("/");
     const last = parts.at(-1);
     if (last) {

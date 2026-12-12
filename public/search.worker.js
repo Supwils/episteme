@@ -70,7 +70,7 @@
     return artifact;
   }
 
-  // ../../../../Users/supwils/supwilsoft/live/universe-knowledge/node_modules/minisearch/dist/es/index.js
+  // node_modules/minisearch/dist/es/index.js
   var ENTRIES = "ENTRIES";
   var KEYS = "KEYS";
   var VALUES = "VALUES";
@@ -1932,7 +1932,7 @@
     );
     return {
       search(query, limit) {
-        const normalized = query.trim();
+        const normalized = normalizeSearchText(query.trim());
         if (!normalized) return [];
         const window = Math.max(limit * 4, 40);
         const scanned = [];
@@ -1952,7 +1952,7 @@
           if (scanned.length >= window) break;
         }
         const exact = normalized.toLowerCase();
-        const isExact = (hit) => hit.title.trim().toLowerCase() === exact;
+        const isExact = (hit) => normalizeSearchText(hit.title.trim()).toLowerCase() === exact;
         return [...scanned.filter(isExact), ...scanned.filter((hit) => !isExact(hit))].slice(
           0,
           limit

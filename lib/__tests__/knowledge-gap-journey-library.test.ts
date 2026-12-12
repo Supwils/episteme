@@ -71,3 +71,27 @@ describe("knowledge gap journey library", () => {
     );
   });
 });
+
+it.each([
+  ["我的笔记", "in-progress"],
+  ["   ", "none"],
+])("classifies a note without counting it as a checked task", (note, state) => {
+  const journey = updateKnowledgeGapCheckpoint(createKnowledgeGapJourney(firstPlan), "root", {
+    note,
+  });
+  expect(summarizeKnowledgeGapJourneyEvidence(journey, new Set())).toMatchObject({
+    state,
+    recordedCount: 0,
+  });
+});
+
+it("treats a step with no saved checkpoint as unrecorded for every valid step ID", () => {
+  const journey = createKnowledgeGapJourney(firstPlan);
+  const steps = journey.steps.map((step) => ({
+    ...step,
+    id: step.id === "root" ? "toString" : step.id,
+  }));
+  expect(
+    summarizeKnowledgeGapJourneyEvidence({ ...journey, steps, checkpoints: {} }, new Set()).state
+  ).toBe("none");
+});

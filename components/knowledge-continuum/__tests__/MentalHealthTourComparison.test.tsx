@@ -132,6 +132,7 @@ describe("MentalHealthTourComparison", () => {
     });
     fireEvent.click(screen.getByRole("checkbox"));
     write.mockRestore();
+    expect(screen.queryByRole("alert")?.textContent).toContain("尚未保存");
     saveFromAnotherTab(["rights-and-agency"]);
     act(() => window.dispatchEvent(new StorageEvent("storage", { key: STORAGE_KEY })));
     expect(screen.getByText("已核对 2/7")).toBeDefined();

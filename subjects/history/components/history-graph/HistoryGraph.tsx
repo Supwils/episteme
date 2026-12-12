@@ -293,8 +293,16 @@ export function HistoryGraph({ nodes, edges, filterOptions }: HistoryGraphProps)
               key={tooltipNode.id}
               className="border-border-faint pointer-events-none fixed z-[100] max-w-[260px] rounded-xl shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
               style={{
-                left: isMobile ? "50%" : tooltipPos.x + 16,
-                top: isMobile ? 12 : tooltipPos.y + 16,
+                left: isMobile ? "50%" : `clamp(8px, ${tooltipPos.x + 16}px, calc(100% - 268px))`,
+                top: isMobile
+                  ? 12
+                  : tooltipPos.y < window.innerHeight / 2
+                    ? tooltipPos.y + 16
+                    : undefined,
+                bottom:
+                  !isMobile && tooltipPos.y >= window.innerHeight / 2
+                    ? window.innerHeight - tooltipPos.y + 16
+                    : undefined,
                 transform: isMobile ? "translateX(-50%)" : undefined,
                 background: "var(--color-bg-overlay)",
                 backdropFilter: "blur(20px)",

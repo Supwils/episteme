@@ -3,12 +3,16 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ICON_PATHS } from "../icon-paths";
 import { icon } from "../icons";
+import { CAT_ICONS, DETAIL_ICONS } from "../icon-names";
+import { timelineIcon } from "../timeline-icons";
+import { ERA_SUMMARY } from "@/content/human-history/data/generated/era-summary";
 
 const SCANNED_DIRS = ["subjects/history", "app/human-history", "content/human-history"];
 const SCANNED_EXTENSIONS = new Set([".js", ".jsx", ".ts", ".tsx", ".mjs", ".json", ".md", ".mdx"]);
 // The map defines every name it holds, and this file names icons on purpose.
 const NOT_A_REFERENCE = new Set([
   path.normalize("subjects/history/lib/icon-paths.ts"),
+  path.normalize("subjects/history/lib/timeline-icon-paths.ts"),
   path.normalize("subjects/history/lib/__tests__/icons.test.ts"),
 ]);
 const ICON_NAME = /\bmdi:[a-z0-9]+(?:-[a-z0-9]+)*/g;
@@ -73,5 +77,31 @@ describe("human-history icons", () => {
     expect(html).toContain('fill="currentColor" aria-hidden="true"');
     expect(html).toContain("display:inline-block;vertical-align:middle");
     expect(icon("mdi:account", "1em", "baseline")).toContain('width="1em" height="1em"');
+  });
+
+  it("renders the timeline's era, category, region and detail icons with local paths", () => {
+    const timelineSource = readFileSync("subjects/history/page-renderers/timeline.js", "utf-8");
+    const cardSource = readFileSync(
+      "subjects/history/page-renderers/timeline-paginated-card.js",
+      "utf-8"
+    );
+    const sprite = readFileSync("public/icons/history-timeline.svg", "utf-8");
+    const names = [
+      ...ERA_SUMMARY.map((era) => era.icon),
+      ...Object.values(CAT_ICONS),
+      DETAIL_ICONS.facts,
+      DETAIL_ICONS.quote,
+      DETAIL_ICONS.expand,
+      ...(timelineSource.match(ICON_NAME) ?? []),
+      ...(cardSource.match(ICON_NAME) ?? []),
+    ];
+    for (const name of new Set(names)) {
+      expect(timelineIcon(name), name).toContain(
+        `<use href="/icons/history-timeline.svg#${name}"/>`
+      );
+      expect(sprite, name).toContain(
+        `<symbol id="${name}" viewBox="0 0 24 24"><path d="${ICON_PATHS[name]}"/></symbol>`
+      );
+    }
   });
 });

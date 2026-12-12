@@ -3,11 +3,15 @@ import { cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OfflineArticle } from "@/components/article/OfflineArticle";
 
+vi.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(window.location.search),
+}));
+
 const url = "/philosophy/thinkers/socrates";
 let worker: EventTarget & { controller: { postMessage: ReturnType<typeof vi.fn> } | null };
 
 beforeEach(() => {
-  vi.useFakeTimers();
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] });
   vi.stubEnv("NODE_ENV", "production");
   worker = Object.assign(new EventTarget(), { controller: { postMessage: vi.fn() } });
   Object.defineProperty(navigator, "serviceWorker", { configurable: true, value: worker });
@@ -62,6 +66,45 @@ describe("committed article offline preparation", () => {
     expect(worker.controller!.postMessage).toHaveBeenCalledOnce();
   });
 
+  it("retries a failed companion on the same connection with a bounded delay", () => {
+    const controller = worker.controller!;
+    render(<OfflineArticle url={url} />);
+    vi.advanceTimersByTime(1500);
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const event = new MessageEvent("message", {
+        data: { type: "episteme:retain-article-busy", path: url },
+      });
+      Object.defineProperty(event, "source", { value: controller });
+      worker.dispatchEvent(event);
+      vi.advanceTimersByTime(4999);
+      expect(controller.postMessage).toHaveBeenCalledTimes(attempt + 1);
+      vi.advanceTimersByTime(1);
+    }
+    expect(controller.postMessage).toHaveBeenCalledTimes(5);
+  });
+
+  it("retries a busy worker with a delay while the same article is still visible", () => {
+    const controller = worker.controller!;
+    const busy = () => {
+      const event = new MessageEvent("message", {
+        data: { type: "episteme:retain-article-busy", path: url },
+      });
+      Object.defineProperty(event, "source", { value: controller });
+      worker.dispatchEvent(event);
+    };
+    const { unmount } = render(<OfflineArticle url={url} />);
+    vi.advanceTimersByTime(1500);
+    busy();
+    vi.advanceTimersByTime(4999);
+    expect(controller.postMessage).toHaveBeenCalledOnce();
+    vi.advanceTimersByTime(1);
+    expect(controller.postMessage).toHaveBeenCalledTimes(2);
+    busy();
+    unmount();
+    vi.advanceTimersByTime(5000);
+    expect(controller.postMessage).toHaveBeenCalledTimes(2);
+  });
+
   it("retains a Chinese article using the browser's canonical encoded pathname", () => {
     const chineseArticle = "/cosmology/knowledge-base/中子星与脉冲星";
     const encoded = encodeURI(chineseArticle);
@@ -85,6 +128,26 @@ describe("committed article offline preparation", () => {
     expect(controller!.postMessage).toHaveBeenCalledOnce();
   });
 
+  it.each([true, false])(
+    "prepares the current article after a worker upgrade (hard navigation: %s)",
+    (hard) => {
+      if (hard)
+        vi.mocked(performance.getEntriesByType).mockReturnValue([
+          { name: window.location.href, workerStart: 1 } as PerformanceNavigationTiming,
+        ]);
+      render(<OfflineArticle url={url} />);
+      vi.advanceTimersByTime(1500);
+      expect(worker.controller!.postMessage).toHaveBeenCalledTimes(hard ? 0 : 1);
+      worker.controller = { postMessage: vi.fn() };
+      worker.dispatchEvent(new Event("controllerchange"));
+      vi.advanceTimersByTime(1500);
+      expect(worker.controller.postMessage).toHaveBeenCalledOnce();
+      document.dispatchEvent(new Event("visibilitychange"));
+      vi.advanceTimersByTime(1500);
+      expect(worker.controller.postMessage).toHaveBeenCalledOnce();
+    }
+  );
+
   it("does not request query variants or a different current article", () => {
     window.history.replaceState(null, "", url + "?draft=1");
     const { rerender } = render(<OfflineArticle url={url} />);
@@ -92,6 +155,35 @@ describe("committed article offline preparation", () => {
     rerender(<OfflineArticle url="/philosophy/thinkers/plato" />);
     vi.advanceTimersByTime(1500);
     expect(worker.controller!.postMessage).not.toHaveBeenCalled();
+  });
+
+  it("retains the canonical article after arriving on a query variant of the same page", () => {
+    vi.mocked(performance.getEntriesByType).mockReturnValue([
+      {
+        name: window.location.href + "?utm_source=share",
+        workerStart: 1,
+      } as PerformanceNavigationTiming,
+    ]);
+    render(<OfflineArticle url={url} />);
+    vi.advanceTimersByTime(1500);
+    expect(worker.controller!.postMessage).toHaveBeenCalledWith({
+      type: "episteme:retain-article",
+      path: url,
+    });
+  });
+
+  it("starts preparation when exiting a reading path on the current article", () => {
+    window.history.replaceState(null, "", url + "?path=western-philosophy&step=4");
+    vi.mocked(performance.getEntriesByType).mockReturnValue([
+      { name: window.location.href, workerStart: 1 } as PerformanceNavigationTiming,
+    ]);
+    const view = render(<OfflineArticle url={url} />);
+    vi.advanceTimersByTime(1500);
+    expect(worker.controller!.postMessage).not.toHaveBeenCalled();
+    window.history.pushState(null, "", url);
+    view.rerender(<OfflineArticle url={url} />);
+    vi.advanceTimersByTime(1500);
+    expect(worker.controller!.postMessage).toHaveBeenCalledOnce();
   });
 
   it("skips a hard navigation already handled by the worker", () => {

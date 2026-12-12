@@ -417,6 +417,64 @@ describe("GlobalSearch", () => {
 });
 
 describe("GlobalSearch keyboard and session behaviour", () => {
+  it("keeps native focus on the same body link when a late title result precedes it", async () => {
+    const first = { ...socrates, url: "/philosophy/body-one" };
+    const second = { ...socrates, url: "/philosophy/body-two" };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ query: socrates.title, hits: [first, second] }),
+      })
+    );
+    open();
+    type(socrates.title);
+    await screen.findByTestId("gs-body-group");
+    const link = screen.getAllByRole("option")[1]!;
+    link.focus();
+
+    await act(async () => releaseTitleSearch?.([socrates]));
+    const focused = document.activeElement;
+    expect(focused?.getAttribute("href")).toBe(second.url);
+    expect(focused).toBe(link);
+    fireEvent.click(link);
+    expect(routerPush).toHaveBeenCalledWith(second.url);
+  });
+
+  it.each(["body link", "input", "close button", "cleared input"])(
+    "preserves the focus owner when a title hit replaces the body link (%s)",
+    async (owner) => {
+      const body = { ...socrates, snippet: "苏格拉底的提问", passageHash: "#questions" };
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue({
+          ok: true,
+          json: async () => ({ query: socrates.title, hits: [body] }),
+        })
+      );
+      open();
+      type(socrates.title);
+      await screen.findByTestId("gs-body-group");
+      const oldLink = screen.getByRole("option");
+      oldLink.focus();
+      const control =
+        owner === "close button"
+          ? screen.getByRole("button", { name: "关闭搜索" })
+          : screen.getByRole("textbox", { name: "搜索" });
+      if (owner !== "body link") control.focus();
+      if (owner === "cleared input") type("");
+
+      const curiosity = { ...socrates, kind: "curiosity", title: "一则奇趣知识" };
+      await act(async () => releaseTitleSearch?.([curiosity, socrates]));
+      expect(screen.queryByTestId("gs-body-group")).toBeNull();
+      if (owner === "cleared input") expect(screen.queryByRole("option")).toBeNull();
+      else expect(screen.getAllByRole("option")).toHaveLength(2);
+      const expected =
+        owner === "body link" ? screen.getByRole("option", { name: /苏格拉底/ }) : control;
+      expect(document.activeElement).toBe(expected);
+    }
+  );
+
   it.each([false, true])(
     "keeps an explicit body choice when late title hits arrive (%s)",
     async (move) => {

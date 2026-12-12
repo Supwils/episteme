@@ -1,0 +1,133 @@
+.drawing {
+  display: block;
+  inline-size: 100%;
+  max-block-size: 13rem;
+  color: var(--color-fg-primary);
+  background: var(--color-bg-raised, var(--color-bg-panel));
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  padding-block-end: 1rem;
+}
+
+.compare strong {
+  display: block;
+  margin-block: 0.55rem 0.2rem;
+}
+
+.compare p {
+  margin-block: 0.2rem 0;
+  color: var(--color-fg-secondary);
+  font-size: 0.92rem;
+}
+
+.duration {
+  display: flex;
+  overflow: hidden;
+  block-size: 0.65rem;
+  margin-block: 0.3rem 0.7rem;
+  background: var(--color-bg-raised, var(--color-bg-panel));
+  outline: 1px solid var(--exhibit-rule);
+}
+
+.duration span {
+  flex-basis: 0;
+  min-inline-size: 0;
+  box-shadow: inset -1px 0 var(--color-bg-panel);
+  background: color-mix(in oklab, var(--color-fg-secondary) 28%, var(--color-bg-panel));
+}
+
+.duration span[data-active] {
+  background: var(--exhibit-accent);
+}
+
+.readout {
+  color: var(--color-fg-primary);
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.controls button {
+  min-block-size: 2.75rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--exhibit-rule);
+  background: var(--color-bg-panel);
+  font: inherit;
+  cursor: pointer;
+}
+
+.controls button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.controls button[aria-pressed="true"] {
+  border-color: var(--exhibit-accent);
+  background: color-mix(in oklab, var(--exhibit-accent) 13%, var(--color-bg-panel));
+}
+
+.terms {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-block: 0.85rem;
+}
+
+.terms span {
+  padding: 0.5rem 0;
+  border-block-end: 2px solid var(--exhibit-rule);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.terms span[data-fixed] {
+  border-block-end-color: var(--exhibit-accent);
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: 3rem 4rem;
+  color: var(--color-fg-secondary);
+  font-size: 0.8rem;
+}
+
+.bars {
+  margin-block: 0.25rem 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) 4rem;
+  align-items: center;
+  min-block-size: 1.85rem;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bars strong {
+  text-align: end;
+}
+
+.barTrack {
+  display: block;
+  block-size: 0.6rem;
+  background: color-mix(in oklab, var(--color-fg-secondary) 16%, var(--color-bg-panel));
+}
+
+.barTrack span {
+  display: block;
+  block-size: 100%;
+  background: var(--exhibit-accent);
+}

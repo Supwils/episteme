@@ -3,7 +3,7 @@
 import { lockDocumentScroll, lockElementScroll } from "./interaction/scroll-lock";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { TocSheetContents, type TocItem } from "./TocSheetContents";
+import type { TocItem, TocSheetDialog } from "./TocSheetContents";
 import { createPortal } from "react-dom";
 import { getReadingScrollContainer, subscribeToScrollFrame } from "@/lib/scroll-frame";
 import "./toc-rail.css";
@@ -47,7 +47,8 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
   }>({ items: [], container: null });
   const [activeId, setActiveId] = useState<string>("");
   const [headerSlot, setHeaderSlot] = useState<HTMLElement | null>(null);
-  const [sheetOpen, setSheetOpen] = useState(false);
+  const [Sheet, setSheet] = useState<typeof TocSheetDialog | null>(null);
+  const [sheetLoadFailed, setSheetLoadFailed] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLOListElement>(null);
   const headingsRef = useRef<HTMLElement[]>([]);
@@ -148,16 +149,16 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
   // auto-scroll it into view, because doing so fought the reader's own scroll.
 
   useEffect(() => {
-    if (!sheetOpen) return;
+    if (!Sheet) return;
     const sheet = sheetRef.current;
     const trigger = buttonRef.current;
     if (!sheet) return;
     const desktop = window.matchMedia("(min-width: 64rem)");
     const closeOnDesktop = () => {
-      if (desktop.matches) setSheetOpen(false);
+      if (desktop.matches) setSheet(null);
     };
-    if (desktop.matches) {
-      closeOnDesktop();
+    if (desktop.matches || document.querySelector("dialog[open]")) {
+      setSheet(null);
       return;
     }
     desktop.addEventListener("change", closeOnDesktop);
@@ -181,7 +182,7 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
       if (heading?.isConnected) jumpToHeading(heading, container);
       else if (!desktop.matches && trigger?.isConnected) trigger.focus({ preventScroll: true });
     };
-  }, [sheetOpen, container]);
+  }, [Sheet, container]);
 
   const handleClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -195,7 +196,7 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
 
       if (sheetRef.current) {
         selectedHeading.current = target;
-        setSheetOpen(false);
+        setSheet(null);
       } else {
         jumpToHeading(target, container);
       }
@@ -203,6 +204,19 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
     },
     [container]
   );
+
+  async function openSheet(event: React.MouseEvent<HTMLButtonElement>) {
+    const trigger = event.currentTarget;
+    const path = window.location.pathname;
+    try {
+      const { TocSheetDialog } = await import("./TocSheetContents");
+      if (trigger.isConnected && window.location.pathname === path) {
+        setSheet(() => TocSheetDialog);
+      }
+    } catch {
+      if (trigger.isConnected) setSheetLoadFailed(true);
+    }
+  }
 
   if (items.length === 0) return null;
 
@@ -252,46 +266,31 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
         <button
           ref={buttonRef}
           type="button"
-          aria-expanded={sheetOpen}
-          aria-controls={sheetOpen ? "mobile-toc-sheet" : undefined}
-          aria-haspopup="dialog"
-          onClick={() => setSheetOpen(true)}
-          inert={sheetOpen || undefined}
+          aria-expanded={sheetLoadFailed ? undefined : Boolean(Sheet)}
+          aria-controls={Sheet ? "mobile-toc-sheet" : undefined}
+          aria-haspopup={sheetLoadFailed ? undefined : "dialog"}
+          onClick={sheetLoadFailed ? () => window.location.reload() : openSheet}
+          inert={Sheet ? true : undefined}
           className={`print-hidden text-fg-primary cursor-pointer text-[13px] lg:hidden ${
             headerSlot
               ? "hover:bg-bg-panel flex min-h-11 min-w-11 items-center justify-center rounded-md"
-              : "border-border-subtle bg-bg-panel fixed bottom-6 left-4 z-40 rounded-full border px-4 py-2.5 shadow-lg [[data-narration-active]_&]:bottom-24"
+              : "border-border-subtle bg-bg-panel fixed bottom-6 left-4 z-40 rounded-full border px-4 py-2.5 shadow-lg [[data-narration-active]_&]:bottom-[var(--narration-offset)]"
           }`}
         >
-          目录
+          {sheetLoadFailed ? "目录加载失败，重新载入本页" : "目录"}
         </button>,
         headerSlot ?? document.body
       )}
-      {sheetOpen &&
+      {Sheet &&
         createPortal(
-          <dialog
-            ref={sheetRef}
-            id="mobile-toc-sheet"
-            aria-modal="true"
-            aria-label="目录"
-            className="print-hidden bg-scrim fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none items-end overflow-hidden border-0 p-0 text-inherit backdrop-blur-[2px] backdrop:bg-transparent open:flex"
-            onCancel={(event) => {
-              if (event.target !== event.currentTarget) return;
-              event.preventDefault();
-              setSheetOpen(false);
-            }}
-            onClick={(event) => {
-              if (event.target === event.currentTarget) setSheetOpen(false);
-            }}
-          >
-            <TocSheetContents
-              items={items}
-              activeId={activeId}
-              closeRef={closeRef}
-              onClose={() => setSheetOpen(false)}
-              onJump={handleClick}
-            />
-          </dialog>,
+          <Sheet
+            sheetRef={sheetRef}
+            closeRef={closeRef}
+            items={items}
+            activeId={activeId}
+            onClose={() => setSheet(null)}
+            onJump={handleClick}
+          />,
           container ?? document.body
         )}
     </>

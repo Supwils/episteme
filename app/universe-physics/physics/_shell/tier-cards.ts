@@ -10,5 +10,9 @@ import P6 from "@/content/universe-physics/physics/P6-nuclear-particle";
 import P7 from "@/content/universe-physics/physics/P7-standard-model";
 import P8 from "@/content/universe-physics/physics/P8-frontier";
 import { toTierCards } from "@/subjects/physics/lib/tier-card";
+import { toTierExcerpts } from "@/app/universe-physics/_components/tier-excerpts";
 
-export const PHYSICS_TIER_CARDS = toTierCards([P0, P1, P2, P3, P4, P5, P6, P7, P8]);
+const tiers = [P0, P1, P2, P3, P4, P5, P6, P7, P8];
+
+export const PHYSICS_TIER_CARDS = toTierCards(tiers);
+export const PHYSICS_TIER_EXCERPTS = toTierExcerpts(tiers);

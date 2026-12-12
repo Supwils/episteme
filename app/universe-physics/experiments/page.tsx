@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   },
 };
 
+// A shared experiment URL must select its experiment in the initial document.
+export const dynamic = "force-dynamic";
+
 export default function ExperimentsPage() {
   return <ExperimentsClient />;
 }

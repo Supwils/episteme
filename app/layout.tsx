@@ -89,6 +89,9 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <noscript>
+          <style>{`[data-script-only]{display:none!important}[data-reading-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <ThemeProvider>
           <SkipNav />
           <SectionAwareNav brandMark={<BrandSeal size={28} />} />

@@ -216,7 +216,7 @@ export function buildKnowledgeGapPlan(
     routeNodes.length > 0
       ? allocateLearningMinutes(
           totalMinutes,
-          routeNodes.map((node) => ({ level: node.knowledgeLevel! }))
+          routeNodes.slice(0, totalMinutes).map((node) => ({ level: node.knowledgeLevel! }))
         )
       : [];
   const dependents = new Map<string, string[]>();
@@ -251,7 +251,7 @@ export function buildKnowledgeGapPlan(
       evidenceLabel: COVERAGE_EVIDENCE_META[evidenceMode].label,
       layer: layerById.get(node.id)!,
       order: index + 1,
-      minutes: allocations[index]!,
+      minutes: allocations[index] ?? 0,
       activity: learningActivityFor({ evidenceMode }, totalMinutes),
       reason:
         node.id === targetId
@@ -298,7 +298,7 @@ export function buildKnowledgeGapPlan(
     status: state.status,
     available: true,
     totalMinutes,
-    gapCount: state.gapIds.length,
+    gapCount: state.status === "mastered" ? 0 : state.gapIds.length,
     knownBoundary,
     steps,
     edges,

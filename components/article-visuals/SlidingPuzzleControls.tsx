@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import styles from "./article-plate.module.css";
+import styles from "./sliding-puzzle.module.css";
 
 const side = 4;
 const orderedBoard = Array.from({ length: side * side }, (_, i) => (i + 1) % (side * side));

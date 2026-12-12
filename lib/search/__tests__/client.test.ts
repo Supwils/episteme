@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { existsSync, readFileSync } from "node:fs";
+import MiniSearch from "minisearch";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createSearchClient,
@@ -167,6 +168,69 @@ describe("createSearchClient with a Worker", () => {
     vi.stubGlobal("Worker", FakeWorker);
     return { posted, terminate, send: (message: WorkerResponse) => emit(message) };
   }
+
+  it("runs only live searches after the cold index loads", async () => {
+    const { handleWorkerRequest } = await import("../worker-runtime");
+    const scan = vi.spyOn(MiniSearch.prototype, "search");
+    let release!: (body: unknown) => void;
+    const body = new Promise((resolve) => (release = resolve));
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: () => body });
+    vi.stubGlobal("fetch", fetchMock);
+    class InProcessWorker {
+      onmessage: ((event: { data: WorkerResponse }) => void) | null = null;
+      postMessage(request: WorkerRequest) {
+        void handleWorkerRequest(request).then((data) => this.onmessage?.({ data }));
+      }
+      terminate() {}
+    }
+    vi.stubGlobal("Worker", InProcessWorker);
+
+    const client = createSearchClient();
+    const obsolete = new AbortController();
+    const active = new AbortController();
+    client.warmup();
+    const searches = [
+      client.search("热", 3, { signal: obsolete.signal }),
+      client.search("量子", 3, { signal: active.signal }),
+      client.search("热力", 3, { signal: obsolete.signal }),
+      client.search("热力学", 3, { signal: active.signal }),
+    ] as const;
+    obsolete.abort();
+    release(JSON.parse(artifactJson));
+    const [first, second, third, fourth] = await Promise.all(searches);
+
+    expect(scan.mock.calls.map(([query]) => query)).toEqual(["量子", "热力学"]);
+    expect(first).toEqual([]);
+    expect(third).toEqual([]);
+    expect(second.length).toBeGreaterThan(0);
+    expect(fourth.length).toBeGreaterThan(0);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    client.dispose();
+  });
+
+  it("falls back for a failed warmup and gives the next search one worker retry", async () => {
+    const worker = stubWorkerResponses();
+    const fetchMock = mockFetch(artifactJson);
+    const client = createSearchClient();
+    const options = { signal: new AbortController().signal };
+    const first = client.search("热力学", 3, options);
+    const second = client.search("量子", 3, options);
+    expect(worker.posted).toEqual([{ type: "warmup" }]);
+    worker.send({ type: "error", message: "index temporarily unavailable" });
+    expect((await first).length).toBeGreaterThan(0);
+    expect((await second).length).toBeGreaterThan(0);
+    expect(worker.terminate).not.toHaveBeenCalled();
+
+    const retry = client.search("潮汐", 3, options);
+    expect(worker.posted).toEqual([{ type: "warmup" }, { type: "warmup" }]);
+    worker.send({ type: "ready" });
+    expect(worker.posted.at(-1)).toEqual({ type: "search", id: 3, query: "潮汐", limit: 3 });
+    worker.send({ type: "error", id: 3, message: "search unavailable" });
+    expect((await retry).length).toBeGreaterThan(0);
+    expect(worker.terminate).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    client.dispose();
+  });
 
   it("cancels an obsolete Worker query without falling back when its deadline passes", async () => {
     vi.useFakeTimers();
@@ -469,4 +533,24 @@ describe("isSafeSearchHit", () => {
     expect(isSafeSearchHit({ title: "x", url: "" })).toBe(false);
     expect(isSafeSearchHit(null)).toBe(false);
   });
+});
+
+it("aborts an in-flight fallback index and settles a stalled body on disposal", async () => {
+  vi.stubGlobal("Worker", undefined);
+  let started!: () => void;
+  const loading = new Promise<void>((resolve) => (started = resolve));
+  const fetchMock = mockFetch(artifactJson);
+  fetchMock.mockResolvedValueOnce({
+    ok: true,
+    json: () => {
+      started();
+      return new Promise(() => {});
+    },
+  });
+  const client = createSearchClient();
+  const pending = client.search("颜色");
+  await loading;
+  client.dispose();
+  expect(fetchMock.mock.calls[0]![1].signal.aborted).toBe(true);
+  await expect(pending).resolves.toEqual([]);
 });

@@ -235,6 +235,7 @@ function BrainRegionPath({
       role="button"
       tabIndex={0}
       aria-label={`${region.name} — ${region.nameEn}`}
+      aria-pressed={isActive}
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
       onClick={onClick}
@@ -432,7 +433,7 @@ export default function BrainRegions() {
         <svg
           viewBox="120 40 340 256"
           className="h-auto w-full"
-          role="img"
+          role="group"
           aria-label="人类大脑侧面示意图，显示7个关键脑区"
         >
           <defs>
@@ -525,6 +526,7 @@ export default function BrainRegions() {
             {BRAIN_REGIONS.map((region) => (
               <button
                 key={region.id}
+                aria-pressed={activeId === region.id}
                 className="flex items-center gap-1.5 transition-opacity hover:opacity-100"
                 style={{
                   opacity: activeId === region.id || hoveredId === region.id ? 1 : 0.6,

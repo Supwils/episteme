@@ -582,3 +582,13 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+/* 专注模式：正在读的那段保持原样，其余段落退到 muted 墨色。
+   用颜色而不是不透明度，退后的文字仍满足 AA 对比度。 */
+.md-prose[data-focus-active] :is(.md-p, .md-list > li, .md-quote) {
+  transition: color var(--duration-slow) var(--ease-paper);
+}
+
+.md-prose[data-focus-active] :is(.md-p, .md-list > li, .md-quote):not([data-reading]) {
+  color: var(--color-fg-muted);
+}

@@ -341,3 +341,18 @@ describe("toSearchableText", () => {
     expect(toSearchableText("---\n\n> \n")).toBe("");
   });
 });
+
+it("indexes a glossary term as displayed prose and preserves literal code examples", () => {
+  const text = "这种配色称为{{term: 反荫蔽 | 背腹反射率抵消阴影 }}。示例：`{{term:词|释义}}`。";
+  expect(toSearchableText(text).split(PASSAGE_SEPARATOR)).toEqual([
+    "这种配色称为反荫蔽",
+    "背腹反射率抵消阴影",
+    "。示例：{{term:词|释义}}。",
+  ]);
+});
+
+it("keeps an empty quote line between separate speakers out of exact matches", () => {
+  expect(
+    toSearchableText("> 第一位说\n> 反而去得少。\n>\n> 周先生回应。").split(PASSAGE_SEPARATOR)
+  ).toEqual(["第一位说 反而去得少。", "周先生回应。"]);
+});

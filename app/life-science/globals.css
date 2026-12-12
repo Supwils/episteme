@@ -322,84 +322,6 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 @layer components {
-  /* ── Glass Morphism ───────────────────────────────────────────────── */
-
-  .life-science-root .glass {
-    background: color-mix(in oklab, var(--color-bg-panel) 60%, transparent);
-    border: 1px solid var(--color-border-faint);
-    backdrop-filter: blur(20px) saturate(140%);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
-  }
-
-  /* ── Pull Quote ───────────────────────────────────────────────────── */
-
-  .life-science-root .pull-quote {
-    position: relative;
-    padding: var(--space-xl) var(--space-2xl);
-    margin: var(--space-3xl) 0;
-    border-left: 3px solid var(--color-accent-green);
-    background: linear-gradient(135deg, rgba(74, 158, 111, 0.04) 0%, transparent 50%);
-    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-  }
-
-  .life-science-root .pull-quote::before {
-    content: "\201C";
-    position: absolute;
-    top: -0.15em;
-    left: var(--space-sm);
-    font-family: var(--font-display);
-    font-size: var(--text-display-lg);
-    color: var(--color-accent-green-dim);
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  .life-science-root .pull-quote p {
-    font-family: var(--font-display);
-    font-size: var(--text-body-lg);
-    line-height: var(--leading-relaxed);
-    color: var(--color-fg-primary);
-    font-style: italic;
-  }
-
-  .life-science-root .pull-quote cite {
-    display: block;
-    margin-top: var(--space-md);
-    font-family: var(--font-sans);
-    font-style: normal;
-    font-size: var(--text-body-sm);
-    color: var(--color-fg-muted);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-  }
-
-  /* ── Info Card ────────────────────────────────────────────────────── */
-
-  .life-science-root .info-card {
-    position: relative;
-    padding: var(--space-lg);
-    margin: var(--space-xl) 0;
-    background: var(--color-bg-elevated);
-    border: 1px solid var(--color-border-faint);
-    border-left: 3px solid var(--color-info);
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  }
-
-  .life-science-root .info-card-green {
-    border-left-color: var(--color-accent-green);
-    background: linear-gradient(90deg, rgba(74, 158, 111, 0.04) 0%, var(--color-bg-elevated) 30%);
-  }
-
-  .life-science-root .info-card-title {
-    font-family: var(--font-sans);
-    font-size: var(--text-body-sm);
-    font-weight: 600;
-    color: var(--color-fg-primary);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    margin-bottom: var(--space-xs);
-  }
-
   /* ── Badge / Tag ──────────────────────────────────────────────────── */
 
   .life-science-root .badge {
@@ -421,21 +343,6 @@
   .touch-target {
     min-width: 44px;
     min-height: 44px;
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════════════
-   DOMAIN-SPECIFIC KEYFRAME ANIMATIONS
-   (common keyframes are in shared-animations.css)
-   ═══════════════════════════════════════════════════════════════════════ */
-
-@keyframes pulse-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 15px rgba(74, 158, 111, 0.15);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(74, 158, 111, 0.3);
   }
 }
 

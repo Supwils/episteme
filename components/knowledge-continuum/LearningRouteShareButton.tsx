@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { buildLearningRouteUrl, type LearningRouteUrlState } from "@/lib/learning-route-url";
+import { buildLearningRouteShareUrl, type LearningRouteUrlState } from "@/lib/learning-route-url";
 
 function copyWithSelection(url: string) {
   const previous = document.activeElement;
@@ -38,17 +38,7 @@ export function LearningRouteShareButton({ state }: { state: LearningRouteUrlSta
   const copyRoute = async () => {
     const attempt = ++latestAttempt.current;
     setManualUrl(null);
-    const shareUrl = new URL(buildLearningRouteUrl(window.location.href, state));
-    if (state.mode === "all-nodes" && shareUrl.pathname === "/") {
-      shareUrl.searchParams.delete("confluence");
-      shareUrl.searchParams.delete("confluenceMinutes");
-      if (shareUrl.searchParams.get("source") === "home-confluence")
-        shareUrl.searchParams.delete("source");
-      if (!shareUrl.href.includes("#") || shareUrl.hash === "#knowledge-confluence") {
-        shareUrl.hash = "knowledge-continuum";
-      }
-    }
-    const url = shareUrl.href;
+    const url = buildLearningRouteShareUrl(window.location.href, state).href;
     let success = true;
     try {
       await navigator.clipboard.writeText(url);

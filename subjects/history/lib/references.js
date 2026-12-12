@@ -1,11 +1,8 @@
-import { REFERENCES } from '@/content/human-history/data/references.js';
+import { resolveHistoryReferences } from './history-references';
 
 export function renderReferences(refKeys) {
   if (!refKeys || refKeys.length === 0) return '';
-  const items = refKeys
-    .map(key => REFERENCES[key])
-    .filter(Boolean)
-    .sort((a, b) => (a.year || 0) - (b.year || 0));
+  const items = resolveHistoryReferences(refKeys);
 
   if (items.length === 0) return '';
 

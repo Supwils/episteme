@@ -126,3 +126,14 @@ it("credits the categories and the two axes to the papers they come from", () =>
   expect(axes).toContain("焦虑 × 回避");
   expect(axes).not.toContain("Bartholomew");
 });
+
+it("does not revive a closed assessment after pointer cancellation", () => {
+  render(<AttachmentStyles />);
+  startPlacement();
+  const matrix = screen.getByRole("group", { name: "依恋类型二维矩阵" });
+  fireEvent.pointerDown(matrix, { clientX: 120, clientY: 120 });
+  fireEvent.pointerCancel(matrix);
+  fireEvent.click(screen.getByRole("button", { name: "关闭评估" }));
+  fireEvent.pointerMove(matrix, { clientX: 240, clientY: 240, buttons: 0 });
+  expect(screen.queryAllByRole("slider")).toHaveLength(0);
+});

@@ -75,6 +75,7 @@ interface TooltipData {
 export function SupplyDemandChart() {
   const [demandShift, setDemandShift] = useState(0);
   const [supplyShift, setSupplyShift] = useState(0);
+  const [quantity, setQuantity] = useState(50);
   const [tooltip, setTooltip] = useState<TooltipData | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const svgRef = useRef<SVGSVGElement>(null);
@@ -152,6 +153,7 @@ export function SupplyDemandChart() {
   }, []);
 
   const transitionStyle = prefersReducedMotion ? {} : { transition: "all 0.2s ease-out" };
+  const prices = `交易量 ${quantity}，供给价格 ${supplyFn(quantity).toFixed(1)}，需求价格 ${demandFn(quantity).toFixed(1)}`;
   const tooltipTop = tooltip ? Math.max(4, tooltip.y - 32) : 0;
 
   return (
@@ -491,6 +493,20 @@ export function SupplyDemandChart() {
           );
         })}
       </svg>
+
+      <label className="text-fg-secondary flex flex-wrap items-center gap-3 text-xs tabular-nums">
+        <input
+          type="range"
+          min={0}
+          max={Q_MAX}
+          value={quantity}
+          className="min-h-9 min-w-32 flex-1"
+          aria-label="查看交易量"
+          aria-valuetext={prices}
+          onChange={(event) => setQuantity(event.currentTarget.valueAsNumber)}
+        />
+        <span>{prices}</span>
+      </label>
 
       {equilibrium && (
         <div

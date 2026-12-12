@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import "./auction-simulator.css";
 
 type AuctionType = "english" | "dutch" | "sealed";
 

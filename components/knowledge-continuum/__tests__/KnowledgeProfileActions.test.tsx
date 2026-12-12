@@ -62,3 +62,19 @@ describe("knowledge profile import", () => {
     expect(onImport).not.toHaveBeenCalled();
   });
 });
+
+it("explains the size limit before importing a large valid JSON file", async () => {
+  const onImport = vi.fn();
+  render(
+    <KnowledgeProfileActions
+      knownNodes={[]}
+      profile={profile}
+      onImport={onImport}
+      onReset={vi.fn()}
+    />
+  );
+  const largeFile = new File([" ".repeat(1_000_000) + "{}"], "profile.json");
+  fireEvent.change(screen.getByLabelText("导入知识档案 JSON"), { target: { files: [largeFile] } });
+  expect((await screen.findByRole("alert")).textContent).toContain("1 MB");
+  expect(onImport).not.toHaveBeenCalled();
+});

@@ -77,3 +77,11 @@ describe("mobile navigation modal", () => {
     expect(document.documentElement.style.overflowY).toBe("");
   });
 });
+
+it("unlocks the page after history traversal within the same pathname", () => {
+  pathname = "/search";
+  open();
+  fireEvent(window, new PopStateEvent("popstate"));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(document.documentElement.style.overflowY).toBe("");
+});

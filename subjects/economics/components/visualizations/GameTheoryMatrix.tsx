@@ -10,6 +10,7 @@ import {
   type StrategyIndex,
 } from "@/subjects/economics/lib/nash-equilibrium";
 import { PRISONERS_DILEMMA_PAYOFFS } from "@/subjects/economics/lib/prisoners-dilemma";
+import "./game-theory-matrix.css";
 
 type GameType = "prisoner" | "chicken" | "stag-hunt";
 

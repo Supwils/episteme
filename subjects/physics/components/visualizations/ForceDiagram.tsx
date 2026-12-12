@@ -268,8 +268,8 @@ function ObjectShape({
       <g>
         <circle cx={cx} cy={cy} r={size / 2} fill="#6b7280" stroke="#9ca3af" strokeWidth={2} />
         <text
-          x={cx}
-          y={cy + 1}
+          x={cx - 9}
+          y={cy}
           textAnchor="middle"
           dominantBaseline="middle"
           fill="#fff"
@@ -314,8 +314,8 @@ function ObjectShape({
         strokeWidth={2}
       />
       <text
-        x={cx}
-        y={cy + 1}
+        x={cx - 10}
+        y={cy - 10}
         textAnchor="middle"
         dominantBaseline="middle"
         fill="#fff"
@@ -394,7 +394,7 @@ function Slider({
         aria-label={label}
         min={min}
         max={max}
-        step={1}
+        step={label === "Fg" ? 1 : 0.1}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full"
@@ -408,6 +408,10 @@ function Slider({
       </span>
     </div>
   );
+}
+
+function inclinePull(gravity: number, angle: number) {
+  return Math.round(gravity * Math.sin(degToRad(angle)) * 10) / 10;
 }
 
 const DEFAULT_SCENARIO = SCENARIOS[0]!;
@@ -446,7 +450,7 @@ export function ForceDiagram({ className }: { className?: string }) {
       // On the incline the normal force follows gravity, and friction on a block
       // starting at rest cannot exceed the pull along the slope.
       const gravity = next.find((force) => force.id === "gravity")?.magnitude ?? 0;
-      const slopePull = gravity * Math.sin(degToRad(incline));
+      const slopePull = inclinePull(gravity, incline);
       return next.map((force) => {
         if (force.id === "normal") {
           return { ...force, magnitude: gravity * Math.cos(degToRad(incline)) };
@@ -590,6 +594,14 @@ export function ForceDiagram({ className }: { className?: string }) {
             />
           )}
 
+          <ObjectShape
+            cx={cx}
+            cy={cy}
+            shape={scenario.objectShape}
+            label={scenario.objectLabel}
+            inclineAngle={scenarioId === "incline" ? scenario.inclineAngle : undefined}
+          />
+
           {visibleForces.map((f) => (
             <ForceArrow
               key={f.id}
@@ -603,14 +615,6 @@ export function ForceDiagram({ className }: { className?: string }) {
           ))}
 
           {netArrow}
-
-          <ObjectShape
-            cx={cx}
-            cy={cy}
-            shape={scenario.objectShape}
-            label={scenario.objectLabel}
-            inclineAngle={scenarioId === "incline" ? scenario.inclineAngle : undefined}
-          />
         </svg>
       </div>
 
@@ -624,7 +628,11 @@ export function ForceDiagram({ className }: { className?: string }) {
                 label={f.label}
                 value={f.magnitude}
                 min={f.min ?? 0}
-                max={f.max ?? 200}
+                max={
+                  f.id === "friction"
+                    ? Math.min(f.max ?? 200, inclinePull(gravityMagnitude, INCLINE_ANGLE))
+                    : (f.max ?? 200)
+                }
                 color={f.color}
                 onChange={(v) => updateForceMagnitude(f.id, v)}
               />

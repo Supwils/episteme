@@ -76,13 +76,33 @@ export function useGraphState(
   const [zoom, setZoom] = useState(1);
   const [offsetX, setOffsetX] = useState(0);
   const [offsetY, setOffsetY] = useState(0);
+  const [viewportSize, setViewportSize] = useState({ width: 800, height: 600 });
   const [clusterMode, setClusterMode] = useState(false);
-  const [announcerProps, setAnnouncerProps] = useState<Partial<GraphA11yAnnouncerProps>>({});
   const [showMinimap, setShowMinimap] = useState(!isMobile);
   const [tooltipNode, setTooltipNode] = useState<GraphNode | null>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const [connectionPath, setConnectionPath] = useState<ConnectionPath | null>(null);
   const descriptions = useContext(GraphDescriptionsContext);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const measure = () => {
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      setViewportSize((size) =>
+        size.width === width && size.height === height ? size : { width, height }
+      );
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", measure);
+      return () => window.removeEventListener("resize", measure);
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
 
   const renderConfig = useMemo<RenderConfig>(
     () => ({
@@ -322,15 +342,16 @@ export function useGraphState(
 
   const edgeCounts = useMemo(() => computeEdgeCounts(filteredEdges), [filteredEdges]);
 
-  // Recompute once the force layout has populated positions (isLoading flips
-  // false after positionsRef is filled). With an empty-deps array this used to
-  // run only at mount on an empty Map, leaving Infinity bounds → NaN minimap.
+  // The minimap uses completed layout coordinates, independent of animation frames.
+  const [layoutPositions, setLayoutPositions] = useState<
+    ReadonlyMap<string, { x: number; y: number }>
+  >(() => new Map());
   const worldBounds = useMemo(() => {
     let minX = Infinity;
     let maxX = -Infinity;
     let minY = Infinity;
     let maxY = -Infinity;
-    for (const pos of positionsRef.current.values()) {
+    for (const pos of layoutPositions.values()) {
       if (pos.x < minX) minX = pos.x;
       if (pos.x > maxX) maxX = pos.x;
       if (pos.y < minY) minY = pos.y;
@@ -348,62 +369,50 @@ export function useGraphState(
       minY: minY - pad,
       maxY: maxY + pad,
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLoading, nodes]);
+  }, [layoutPositions]);
 
   const viewport = useMemo(() => {
     const renderer = rendererRef.current;
-    if (!renderer) return { x: 0, y: 0, width: 1, height: 1 };
+    if (!renderer || isLoading) return { x: 0, y: 0, width: 1, height: 1 };
     const tl = renderer.screenToWorld(0, 0);
-    const br = renderer.screenToWorld(
-      containerRef.current?.clientWidth ?? 800,
-      containerRef.current?.clientHeight ?? 600
-    );
+    const br = renderer.screenToWorld(viewportSize.width, viewportSize.height);
     return { x: tl.x, y: tl.y, width: br.x - tl.x, height: br.y - tl.y };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [zoom, offsetX, offsetY]);
+  }, [isLoading, viewportSize, zoom, offsetX, offsetY]);
 
   const minimapNodes = useMemo(
     () =>
-      filteredNodes.map((n) => ({
-        x: positionsRef.current.get(n.id)?.x ?? 0,
-        y: positionsRef.current.get(n.id)?.y ?? 0,
-        domain: n.domain,
-      })),
-    [filteredNodes]
+      filteredNodes.flatMap((n) => {
+        const pos = layoutPositions.get(n.id);
+        return pos ? [{ ...pos, domain: n.domain }] : [];
+      }),
+    [filteredNodes, layoutPositions]
   );
 
+  useEffect(() => {
+    if (hoveredNodeId && !isNodeVisible(hoveredNodeId)) setHoveredNodeId(null);
+    if (tooltipNode && !isNodeVisible(tooltipNode.id)) setTooltipNode(null);
+  }, [hoveredNodeId, tooltipNode, isNodeVisible]);
+
+  const tooltipId = tooltipNode?.id ?? hoveredNodeId;
   const hoveredNodeConnectedCount = useMemo(() => {
-    if (!hoveredNodeId) return 0;
+    if (!tooltipId) return 0;
     let count = 0;
     for (const edge of filteredEdges) {
-      if (edge.source === hoveredNodeId || edge.target === hoveredNodeId) count++;
+      if (edge.source === tooltipId || edge.target === tooltipId) count++;
     }
     return count;
-  }, [hoveredNodeId, filteredEdges]);
+  }, [tooltipId, filteredEdges]);
 
-  useEffect(() => {
-    if (selectedNode) {
-      setAnnouncerProps((prev) => ({
-        ...prev,
-        selectedLabel: selectedNode.label,
-        selectedType: nodeTypeLabel(selectedNode),
-        selectedDomain: selectedNode.domain,
-      }));
-    }
-  }, [selectedNode]);
-
-  useEffect(() => {
-    const count = filteredNodes.length;
-    if (!isLoading) {
-      setAnnouncerProps((prev) => ({
-        ...prev,
-        nodeCount: nodes.length,
-        edgeCount: edges.length,
-        filteredNodeCount: count !== nodes.length ? count : null,
-      }));
-    }
-  }, [filteredNodes.length, nodes.length, edges.length, isLoading]);
+  const announcerProps: GraphA11yAnnouncerProps = {
+    loading: isLoading,
+    nodeCount: isLoading ? 0 : nodes.length,
+    edgeCount: filteredEdges.length,
+    filteredNodeCount: filteredNodes.length === nodes.length ? null : filteredNodes.length,
+    selectedLabel: selectedNode?.label,
+    selectedType: selectedNode ? nodeTypeLabel(selectedNode) : null,
+    selectedDomain: selectedNode?.domain,
+  };
 
   return {
     canvasRef,
@@ -416,6 +425,7 @@ export function useGraphState(
     spreadOffsetsRef,
     isLoading,
     setIsLoading,
+    setLayoutPositions,
     hoveredNodeId,
     setHoveredNodeId,
     selectedNodeId,

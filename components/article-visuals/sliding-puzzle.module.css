@@ -1,0 +1,48 @@
+.puzzleLab {
+  display: grid;
+  gap: 0.65rem;
+  font-size: 0.87rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.puzzle {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.3rem;
+  width: min(100%, 13rem);
+}
+
+.puzzle > * {
+  display: grid;
+  min-height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--exhibit-rule);
+  border-radius: 0.25rem;
+}
+
+.puzzleSpace {
+  border-style: dashed;
+}
+
+.puzzle button:enabled {
+  color: var(--color-fg-primary);
+  background: color-mix(in oklab, var(--exhibit-accent) 18%, var(--color-bg-panel));
+  cursor: pointer;
+}
+
+.puzzle button:disabled {
+  color: var(--color-fg-secondary);
+}
+
+.puzzleReset {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding-inline: 0.6rem;
+  border: 1px solid var(--exhibit-rule);
+  cursor: pointer;
+}
+
+.puzzleLab button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

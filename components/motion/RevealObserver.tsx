@@ -5,6 +5,7 @@ import { useEffect } from "react";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const ALREADY_VISIBLE_RATIO = 0.92;
 const PENDING_SELECTOR = "[data-reveal]:not(.is-in):not([data-reveal-tracked])";
+const OBSERVED_SELECTOR = "[data-reveal-tracked]:not(.is-in)";
 
 /**
  * Site-wide scroll reveal for `[data-reveal]` nodes (the homepage keeps its
@@ -24,7 +25,7 @@ export function RevealObserver() {
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
+          if (!entry.isIntersecting || !entry.target.isConnected) continue;
           entry.target.classList.add("is-in");
           io.unobserve(entry.target);
         }
@@ -54,15 +55,25 @@ export function RevealObserver() {
     };
 
     track();
+    const untrack = (node: Element) => {
+      if (node.isConnected) return;
+      io.unobserve(node);
+      node.removeAttribute("data-reveal-tracked");
+    };
     // Only insertions that actually carry a reveal node cost a re-scan, so
     // canvas-heavy pages (knowledge graph, 3D scenes) never pay for this.
     const mutations = new MutationObserver((records) => {
       for (const record of records) {
+        for (const removed of record.removedNodes) {
+          if (!(removed instanceof Element) || removed.isConnected) continue;
+          if (removed.matches(OBSERVED_SELECTOR)) untrack(removed);
+          removed.querySelectorAll(OBSERVED_SELECTOR).forEach(untrack);
+        }
         for (const added of record.addedNodes) {
           if (!(added instanceof Element)) continue;
           if (added.matches("[data-reveal]") || added.querySelector("[data-reveal]")) {
             scheduleTrack();
-            return;
+            break;
           }
         }
       }
@@ -73,6 +84,10 @@ export function RevealObserver() {
       cancelAnimationFrame(frame);
       mutations.disconnect();
       io.disconnect();
+      document.documentElement.classList.remove("motion-ok");
+      document.querySelectorAll(OBSERVED_SELECTOR).forEach((node) => {
+        node.removeAttribute("data-reveal-tracked");
+      });
     };
   }, []);
 

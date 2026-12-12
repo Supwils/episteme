@@ -1,5 +1,5 @@
 import { VisualFigure, VisualSteps } from "./VisualFigure";
-import styles from "./visual-figure.module.css";
+import styles from "./visual-demo.module.css";
 
 const intervals = [
   { name: "晨星可见", days: 236 },

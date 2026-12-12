@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import BiasTaxonomy, { BIAS_TAXONOMY } from "../BiasTaxonomy";
 
@@ -13,9 +13,9 @@ const WIDEST_UNSCROLLED_TREE = 900;
 
 function renderTree() {
   render(<BiasTaxonomy />);
-  const svg = screen.getByRole("img", { name: "认知偏误分类树" });
+  const svg = screen.getByRole("group", { name: "认知偏误分类树" });
   const viewBoxWidth = Number(svg.getAttribute("viewBox")!.split(" ")[2]);
-  const nodes = [...svg.querySelectorAll<SVGGElement>('g[role="button"]')];
+  const nodes = [...svg.querySelectorAll<SVGGElement>("g[aria-label]")];
   return { svg, viewBoxWidth, nodes };
 }
 
@@ -74,8 +74,38 @@ it("tells narrow viewports that the tree scrolls, and only them", () => {
 it("leaves the focus ring on for keyboard users", () => {
   const { nodes } = renderTree();
 
-  for (const node of nodes) {
+  for (const node of nodes.filter((item) => item.getAttribute("role") === "button")) {
     expect(node.getAttribute("style") ?? "").not.toContain("outline");
     expect(node.getAttribute("class")).toMatch(/focus-visible>rect\]:\[stroke:/);
   }
+});
+
+it("exposes only actionable nodes and reports keyboard selections and expansion", () => {
+  const { svg } = renderTree();
+  const diagram = within(svg);
+  expect(diagram.queryByRole("button", { name: "认知偏误" })).toBeNull();
+  expect(svg.querySelector('[aria-label="认知偏误"]')?.hasAttribute("tabindex")).toBe(false);
+  const category = diagram.getByRole("button", { name: "注意偏误", expanded: true });
+  const leaf = diagram.getByRole("button", { name: "确认偏误", pressed: false });
+  fireEvent.focus(leaf);
+  expect(svg.querySelector("foreignObject")?.textContent).toContain("支持自己已有信念");
+  const nextLeaf = diagram.getByRole("button", { name: "可得性启发" });
+  fireEvent.mouseEnter(nextLeaf);
+  const previews = [...svg.querySelectorAll("foreignObject")].map((node) => node.textContent);
+  expect(previews).toContainEqual(expect.stringContaining("容易程度"));
+  fireEvent.mouseLeave(nextLeaf);
+  fireEvent.keyDown(leaf, { key: "Enter" });
+  expect(leaf.getAttribute("aria-pressed")).toBe("true");
+  expect(screen.getByRole("heading", { name: /确认偏误/ })).toBeTruthy();
+  fireEvent.keyDown(category, { key: " " });
+  expect(category.getAttribute("aria-expanded")).toBe("false");
+});
+
+it("finds a pasted bias with surrounding spaces and reports a search with no matches", () => {
+  const { svg } = renderTree();
+  const input = screen.getByRole("textbox");
+  fireEvent.change(input, { target: { value: "  Confirmation Bias  " } });
+  expect(within(svg).getByRole("button", { name: "确认偏误" })).toBeTruthy();
+  fireEvent.change(input, { target: { value: "no-such-bias" } });
+  expect(screen.getByRole("status").textContent).toContain("没有匹配");
 });

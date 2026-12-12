@@ -13,24 +13,43 @@ import {
 } from "@/subjects/knowledge-graph/lib/graph-wire";
 import { GraphDescriptionsContext } from "@/subjects/knowledge-graph/lib/graph-descriptions-context";
 
-const KnowledgeGraph = dynamic(
+type GraphData = ReturnType<typeof unpackGraphData>;
+type GraphViewportProps = { data: GraphData | null; onReady: () => void };
+
+function GraphLoading() {
+  return (
+    <div
+      className="bg-bg-deep flex h-screen w-full items-center justify-center"
+      role="status"
+      aria-live="polite"
+    >
+      <LoadingSpinner size="md" color="indigo" label="正在加载知识图谱…" />
+    </div>
+  );
+}
+
+// Load the viewport bundle alongside the graph data. The canvas itself still
+// mounts only once the full graph and its build-time layout are available.
+const GraphViewport = dynamic<GraphViewportProps>(
   () =>
-    import("@/subjects/knowledge-graph/components/KnowledgeGraph").then((m) => m.KnowledgeGraph),
-  {
-    ssr: false,
-    loading: () => (
-      <div
-        className="bg-bg-deep flex h-screen w-full items-center justify-center"
-        role="status"
-        aria-live="polite"
-      >
-        <LoadingSpinner size="md" color="indigo" label="正在加载知识图谱…" />
-      </div>
-    ),
-  }
+    import("@/subjects/knowledge-graph/components/KnowledgeGraph").then(({ KnowledgeGraph }) => {
+      return function GraphViewport({ data, onReady }: GraphViewportProps) {
+        if (!data) return <GraphLoading />;
+        return (
+          <div className="knowledge-graph-page">
+            <KnowledgeGraph
+              nodes={data.nodes}
+              edges={data.edges}
+              initialPositions={data.initialPositions}
+              onReady={onReady}
+            />
+          </div>
+        );
+      };
+    }),
+  { ssr: false, loading: GraphLoading }
 );
 
-type GraphData = ReturnType<typeof unpackGraphData>;
 const GRAPH_REQUEST_TIMEOUT_MS = 30_000;
 
 // Static fetches keep graph data out of the page's RSC payload and JS bundle.
@@ -128,28 +147,9 @@ export function KnowledgeGraphClient() {
     );
   }
 
-  if (!data) {
-    return (
-      <div
-        className="bg-bg-deep flex h-screen w-full items-center justify-center"
-        role="status"
-        aria-live="polite"
-      >
-        <LoadingSpinner size="md" color="indigo" label="正在加载知识图谱…" />
-      </div>
-    );
-  }
-
   return (
     <GraphDescriptionsContext.Provider value={descriptions}>
-      <div className="knowledge-graph-page">
-        <KnowledgeGraph
-          nodes={data.nodes}
-          edges={data.edges}
-          initialPositions={data.initialPositions}
-          onReady={handleReady}
-        />
-      </div>
+      <GraphViewport data={data} onReady={handleReady} />
     </GraphDescriptionsContext.Provider>
   );
 }

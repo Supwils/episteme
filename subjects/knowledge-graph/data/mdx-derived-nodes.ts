@@ -2,6 +2,7 @@ import { RELEASED_LINGUISTICS_ARTICLES } from "@/lib/linguistics-subject-plan";
 import { collectArticles, type Article } from "@/lib/search/articles";
 import type { GraphEdge, GraphNode } from "./types";
 import {
+  DERIVED_ARTICLE_LEVELS,
   DERIVED_DOMAINS,
   DOMAIN_DEFAULT_NODE_TYPE,
   SECTION_ANCHOR_OVERRIDES,
@@ -105,7 +106,10 @@ function anchorFor(article: DerivedArticle): string | null {
 
 function toNode(article: DerivedArticle, id: string): GraphNode {
   const curatedLevel =
-    article.domain.graphDomain === "linguistics" ? linguisticsLevels.get(article.slug) : undefined;
+    DERIVED_ARTICLE_LEVELS[id] ??
+    (article.domain.graphDomain === "linguistics"
+      ? linguisticsLevels.get(article.slug)
+      : undefined);
   return {
     id,
     label: article.title,

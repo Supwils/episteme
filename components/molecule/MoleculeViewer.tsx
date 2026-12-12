@@ -10,8 +10,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 // surface and keeps our same-origin CSP strict. The structures themselves are
 // real, experimentally-determined coordinates from the RCSB Protein Data Bank.
 const MOLSTAR_VERSION = "4.9.0"; // public/vendor/molstar/ — update both together
-const MOLSTAR_JS = "/vendor/molstar/molstar.js";
-const MOLSTAR_CSS = "/vendor/molstar/molstar.css";
+// Version the URL separately so offline cache entries cannot serve the unpatched viewer.
+const MOLSTAR_JS = `/vendor/molstar/molstar.js?v=${MOLSTAR_VERSION}-episteme.1`;
+const MOLSTAR_CSS = `/vendor/molstar/molstar.css?v=${MOLSTAR_VERSION}-episteme.1`;
 
 // `molstar` is a CDN-injected UMD global with no bundled types; `any` is the
 // honest shape of an untyped runtime global loaded outside the build.
@@ -52,25 +53,19 @@ function takeResumeRequest(pdbId: string): boolean {
   }
 }
 
-let molstarPromise: Promise<MolstarGlobal> | null = null;
+let molstarScript: Promise<MolstarGlobal> | null = null;
+let molstarStyles: { element: HTMLLinkElement; ready: Promise<void> } | undefined;
 
 function installedMolstar(): MolstarGlobal | undefined {
   const { molstar } = globalThis as { molstar?: MolstarGlobal };
   return typeof molstar?.Viewer?.create === "function" ? molstar : undefined;
 }
 
-function loadMolstar(): Promise<MolstarGlobal> {
+function loadMolstarScript(): Promise<MolstarGlobal> {
   const existing = installedMolstar();
   if (existing) return Promise.resolve(existing);
-  if (molstarPromise) return molstarPromise;
-  molstarPromise = new Promise<MolstarGlobal>((resolve, reject) => {
-    if (!document.querySelector(`link[data-molstar]`)) {
-      const css = document.createElement("link");
-      css.rel = "stylesheet";
-      css.href = MOLSTAR_CSS;
-      css.dataset.molstar = "true";
-      document.head.appendChild(css);
-    }
+  if (molstarScript) return molstarScript;
+  molstarScript = new Promise<MolstarGlobal>((resolve, reject) => {
     const script = document.createElement("script");
     script.src = MOLSTAR_JS;
     script.async = true;
@@ -85,11 +80,32 @@ function loadMolstar(): Promise<MolstarGlobal> {
     };
     script.onerror = () => fail("molstar load failed");
     document.head.appendChild(script);
-  }).catch((error) => {
-    molstarPromise = null;
-    throw error;
+  }).finally(() => {
+    molstarScript = null;
   });
-  return molstarPromise;
+  return molstarScript;
+}
+
+function loadMolstarStyles(): Promise<void> {
+  if (molstarStyles?.element.isConnected) return molstarStyles.ready;
+  const element = document.createElement("link");
+  element.rel = "stylesheet";
+  element.href = MOLSTAR_CSS;
+  element.dataset.molstar = "true";
+  const ready = new Promise<void>((resolve, reject) => {
+    element.addEventListener("load", () => resolve(), { once: true });
+    element.addEventListener(
+      "error",
+      () => {
+        element.remove();
+        reject(new Error("molstar stylesheet load failed"));
+      },
+      { once: true }
+    );
+    document.head.appendChild(element);
+  });
+  molstarStyles = { element, ready };
+  return ready;
 }
 
 export type MoleculeViewerProps = {
@@ -137,12 +153,8 @@ export function MoleculeViewer({
       location.reload();
       return;
     }
-    // A failed attempt may have left a half-built viewer on the container;
-    // a second Mol* instance on the same element leaks the first's WebGL context.
-    disposeViewer(viewerRef.current);
-    viewerRef.current = null;
     try {
-      const molstar = await loadMolstar();
+      const [molstar] = await Promise.all([loadMolstarScript(), loadMolstarStyles()]);
       if (!aliveRef.current) return;
       if (!containerRef.current) {
         setStatus("error");
@@ -157,6 +169,8 @@ export function MoleculeViewer({
         layoutShowLeftPanel: false,
         viewportShowExpand: true,
         viewportShowControls: false,
+        // The volume catalog eagerly contacts a server outside our CSP. PDB models do not use it.
+        disabledExtensions: ["volseg"],
         pdbProvider: "rcsb",
         pixelScale: 1,
       });
@@ -169,7 +183,10 @@ export function MoleculeViewer({
       if (!aliveRef.current) return;
       setStatus("ready");
     } catch {
-      if (aliveRef.current) setStatus("error");
+      if (!aliveRef.current) return;
+      disposeViewer(viewerRef.current);
+      viewerRef.current = null;
+      setStatus("error");
     }
   }, [pdbId, status]);
 
@@ -237,6 +254,7 @@ export function MoleculeViewer({
             </div>
             <button
               type="button"
+              data-script-only
               aria-disabled={status === "loading" || undefined}
               onClick={activate}
               className="rounded-full px-4 py-2 text-[13px] font-semibold text-white transition-transform hover:-translate-y-0.5 aria-disabled:cursor-wait aria-disabled:opacity-60"
@@ -248,7 +266,11 @@ export function MoleculeViewer({
         )}
       </div>
       <figcaption className="border-t border-white/10 px-4 py-2 text-[11px] text-white/55">
-        实验测定的三维结构 · 数据来自 RCSB Protein Data Bank（PDB {pdbId}）· 由 Mol* 渲染
+        实验测定的三维结构 · 数据来自{" "}
+        <a href={`https://www.rcsb.org/structure/${pdbId}`} className="underline">
+          RCSB Protein Data Bank（PDB {pdbId}）
+        </a>{" "}
+        · 由 Mol* 渲染
       </figcaption>
     </figure>
   );

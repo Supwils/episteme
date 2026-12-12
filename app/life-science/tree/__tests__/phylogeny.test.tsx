@@ -121,6 +121,7 @@ describe("life science phylogeny", () => {
     const chart = within(screen.getByRole("region", { name: "系统发育图" }));
     const root = chart.getByRole<HTMLButtonElement>("button", { name: "最后共同祖先，LUCA" });
     act(() => root.focus());
+    expect(fireEvent.keyDown(root, { key: "ArrowLeft", altKey: true })).toBe(true);
     fireEvent.keyDown(root, { key: "ArrowDown" });
     const branch = chart.getByRole<HTMLButtonElement>("button", { name: "细菌，Bacteria" });
     expect(document.activeElement).toBe(branch);

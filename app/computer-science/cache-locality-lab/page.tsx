@@ -5,10 +5,8 @@ import {
   ComputerScienceLabLinks,
 } from "@/components/computer-science/lab-ui";
 
-const CacheLocalityLab = dynamic(
-  () =>
-    import("@/components/computer-science/CacheLocalityLab").then((mod) => mod.CacheLocalityLab),
-  { loading: () => <p className="text-fg-muted text-sm">示意正在载入</p> }
+const CacheLocalityLab = dynamic(() =>
+  import("@/components/computer-science/CacheLocalityLab").then((mod) => mod.CacheLocalityLab)
 );
 
 export const metadata: Metadata = {

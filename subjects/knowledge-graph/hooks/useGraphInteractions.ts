@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { GraphNode, GraphEdge } from "../data/types";
 import type { GraphRenderer } from "@/lib/graph-engine";
-import { animateFocus } from "@/lib/graph-engine";
+import { animateFocus, MIN_SCALE, MAX_SCALE } from "@/lib/graph-engine";
 import { POINTER_X_VAR, POINTER_Y_VAR, toRenderNodes, toRenderEdges } from "../lib/constants";
 import { buildPrimaryPrerequisitePath } from "../data/cognitive-metadata";
 
@@ -18,6 +18,7 @@ type InteractionDeps = {
   containerRef: React.RefObject<HTMLDivElement | null>;
   rendererRef: React.MutableRefObject<GraphRenderer | null>;
   positionsRef: React.MutableRefObject<Map<string, { x: number; y: number }>>;
+  cancelFocusRef: React.MutableRefObject<(() => void) | null>;
   cancelAnimRef: React.MutableRefObject<(() => void) | null>;
   setHoveredNodeId: React.Dispatch<React.SetStateAction<string | null>>;
   setSelectedNodeId: (v: string | null) => void;
@@ -52,6 +53,7 @@ export function useGraphInteractions(
     rendererRef,
     positionsRef,
     cancelAnimRef,
+    cancelFocusRef,
     setHoveredNodeId,
     setSelectedNodeId,
     setSearchQuery,
@@ -109,10 +111,13 @@ export function useGraphInteractions(
         : Math.max(container.clientWidth - 440, 360);
       const availableHeight = container.clientHeight;
       const padding = isMobile ? 100 : 72;
-      const scale = Math.min(
-        (availableWidth - padding * 2) / Math.max(maxX - minX, 1),
-        (availableHeight - padding * 2) / Math.max(maxY - minY, 1),
-        1.1
+      const scale = Math.max(
+        MIN_SCALE,
+        Math.min(
+          (availableWidth - padding * 2) / Math.max(maxX - minX, 1),
+          (availableHeight - padding * 2) / Math.max(maxY - minY, 1),
+          1.1
+        )
       );
       return {
         position: { x: (minX + maxX) / 2, y: (minY + maxY) / 2 },
@@ -161,19 +166,19 @@ export function useGraphInteractions(
     [setSearchQuery]
   );
 
-  const handleSearchSelect = useCallback(
+  const focusNode = useCallback(
     (nodeId: string) => {
-      setSelectedNodeId(nodeId);
-      setSearchQuery("");
-
       const renderer = rendererRef.current;
-      const focusTarget = getFocusTarget(nodeId);
-      if (!renderer || !focusTarget) return;
-
+      if (!renderer) return false;
+      // Cancelling the entrance replaces its temporary positions with the final layout.
       cancelAnimRef.current?.();
+      cancelAnimRef.current = null;
+      const focusTarget = getFocusTarget(nodeId);
+      if (!focusTarget) return false;
       restoreStablePositions();
 
-      cancelAnimRef.current = animateFocus(
+      cancelFocusRef.current?.();
+      cancelFocusRef.current = animateFocus(
         { scale: zoom, offsetX, offsetY },
         focusTarget.position,
         focusTarget.scale,
@@ -186,6 +191,7 @@ export function useGraphInteractions(
           setOffsetY(t.offsetY);
         }
       );
+      return true;
     },
     [
       zoom,
@@ -193,8 +199,7 @@ export function useGraphInteractions(
       offsetY,
       rendererRef,
       cancelAnimRef,
-      setSelectedNodeId,
-      setSearchQuery,
+      cancelFocusRef,
       setZoom,
       setOffsetX,
       setOffsetY,
@@ -210,12 +215,13 @@ export function useGraphInteractions(
     (scale: number, nextOffsetX: number, nextOffsetY: number) => {
       const renderer = rendererRef.current;
       if (!renderer || !isFiniteTransform(scale, nextOffsetX, nextOffsetY)) return;
+      cancelFocusRef.current?.();
       renderer.setTransform(scale, nextOffsetX, nextOffsetY);
       setZoom(scale);
       setOffsetX(nextOffsetX);
       setOffsetY(nextOffsetY);
     },
-    [rendererRef, setZoom, setOffsetX, setOffsetY]
+    [rendererRef, cancelFocusRef, setZoom, setOffsetX, setOffsetY]
   );
 
   const zoomAroundViewportCenter = useCallback(
@@ -232,12 +238,12 @@ export function useGraphInteractions(
   );
 
   const handleZoomIn = useCallback(
-    () => zoomAroundViewportCenter(Math.min(5, zoom * 1.25)),
+    () => zoomAroundViewportCenter(Math.min(MAX_SCALE, zoom * 1.25)),
     [zoom, zoomAroundViewportCenter]
   );
 
   const handleZoomOut = useCallback(
-    () => zoomAroundViewportCenter(Math.max(0.05, zoom / 1.25)),
+    () => zoomAroundViewportCenter(Math.max(MIN_SCALE, zoom / 1.25)),
     [zoom, zoomAroundViewportCenter]
   );
 
@@ -265,7 +271,10 @@ export function useGraphInteractions(
     const worldH = maxY - minY + pad * 2 || 1;
     const w = container.clientWidth;
     const h = container.clientHeight;
-    const scale = Math.min(Math.min(w / worldW, h / worldH) * fitScaleMultiplier, 2);
+    const scale = Math.max(
+      MIN_SCALE,
+      Math.min(Math.min(w / worldW, h / worldH) * fitScaleMultiplier, 2)
+    );
     const centerX = (minX + maxX) / 2;
     const centerY = (minY + maxY) / 2;
     applyTransform(scale, w / 2 - centerX * scale, h / 2 - centerY * scale);
@@ -296,42 +305,18 @@ export function useGraphInteractions(
 
   const handleDetailNodeClick = useCallback(
     (nodeId: string) => {
-      const renderer = rendererRef.current;
-      const focusTarget = getFocusTarget(nodeId);
-      if (!renderer || !focusTarget) return;
-
-      cancelAnimRef.current?.();
-      restoreStablePositions();
-
-      cancelAnimRef.current = animateFocus(
-        { scale: zoom, offsetX, offsetY },
-        focusTarget.position,
-        focusTarget.scale,
-        400,
-        focusTarget.viewport,
-        (t) => {
-          renderer.setTransform(t.scale, t.offsetX, t.offsetY);
-          setZoom(t.scale);
-          setOffsetX(t.offsetX);
-          setOffsetY(t.offsetY);
-        }
-      );
-
-      setSelectedNodeId(nodeId);
+      if (focusNode(nodeId)) setSelectedNodeId(nodeId);
     },
-    [
-      zoom,
-      offsetX,
-      offsetY,
-      rendererRef,
-      cancelAnimRef,
-      setSelectedNodeId,
-      setZoom,
-      setOffsetX,
-      setOffsetY,
-      getFocusTarget,
-      restoreStablePositions,
-    ]
+    [focusNode, setSelectedNodeId]
+  );
+
+  const handleSearchSelect = useCallback(
+    (nodeId: string) => {
+      setSelectedNodeId(nodeId);
+      setSearchQuery("");
+      focusNode(nodeId);
+    },
+    [focusNode, setSelectedNodeId, setSearchQuery]
   );
 
   const focusNodeByIndex = useCallback(
@@ -393,6 +378,7 @@ export function useGraphInteractions(
 
   const handleCanvasKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === "Escape") {
         e.preventDefault();
         if (selectedNodeId) {
@@ -454,6 +440,7 @@ export function useGraphInteractions(
   }, [containerRef]);
 
   return {
+    focusedLabel: filteredNodes[focusedNodeIndex]?.label,
     handleSearchChange,
     handleSearchSelect,
     handleZoomIn,

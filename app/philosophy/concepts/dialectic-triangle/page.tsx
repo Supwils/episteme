@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import DialecticTriangle from "@/subjects/philosophy/components/visualizations/DialecticTriangle";
 
@@ -20,6 +21,9 @@ export default function DialecticTrianglePage() {
           对黑格尔辩证法的通行概括：正题（Thesis）被反题（Antithesis）否定，最终在合题（Synthesis）中达到更高层次的统一。这套三段式用语出自费希特，并非黑格尔本人的术语。
           点击每个顶点查看辩证实例。
         </p>
+        <Link href="/philosophy/thinkers/hegel" className="mt-3 inline-block underline">
+          阅读黑格尔的哲学
+        </Link>
       </header>
 
       <DialecticTriangle />

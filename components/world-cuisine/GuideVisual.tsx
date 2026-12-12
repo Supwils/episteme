@@ -1,5 +1,5 @@
 import { VisualFigure, VisualSteps } from "@/components/article-visuals/VisualFigure";
-import styles from "@/components/article-visuals/visual-figure.module.css";
+import styles from "@/components/article-visuals/visual-demo.module.css";
 import { AtlasPhoto } from "./AtlasPhoto";
 import { VISUAL_GUIDE_ANCHORS } from "@/content/world-cuisine/visual-guides";
 

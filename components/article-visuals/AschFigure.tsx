@@ -1,5 +1,5 @@
 import { VisualFigure } from "./VisualFigure";
-import styles from "./visual-figure.module.css";
+import styles from "./visual-demo.module.css";
 
 const results = [
   [1, 3.6],

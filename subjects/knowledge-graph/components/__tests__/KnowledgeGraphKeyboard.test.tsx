@@ -26,6 +26,7 @@ vi.mock("../../hooks/useGraphRenderer", async () => {
     screenToWorld: (x: number, y: number) => ({ x, y }),
   } as unknown as GraphRenderer;
   const pushRenderData = vi.fn();
+  const cancelFocusRef = { current: null };
   return {
     useGraphRenderer: (...[nodes, , , , , , , , , , deps]: Parameters<typeof useGraphRenderer>) => {
       const { positionsRef, rendererRef, setIsLoading } = deps;
@@ -34,7 +35,7 @@ vi.mock("../../hooks/useGraphRenderer", async () => {
         rendererRef.current = renderer;
         setIsLoading(false);
       }, [nodes, positionsRef, rendererRef, setIsLoading]);
-      return { pushRenderData };
+      return { pushRenderData, cancelFocusRef };
     },
   };
 });
@@ -81,6 +82,7 @@ describe("knowledge graph keyboard during URL filter changes", () => {
   it("opens the focused physics node after its position changes on return to the full graph", () => {
     const { canvas, navigate } = mountGraph();
     act(() => canvas.focus());
+    expect(fireEvent.keyDown(canvas, { key: "ArrowLeft", altKey: true })).toBe(true);
     fireEvent.keyDown(canvas, { key: "ArrowRight" });
     navigate("");
     fireEvent.keyDown(canvas, { key: "Enter" });
@@ -261,4 +263,42 @@ it("keeps mobile endpoints while opening filters and reports when the only path 
   } finally {
     mobile.mockRestore();
   }
+});
+
+it("announces keyboard navigation before readers commit to opening details", () => {
+  const { canvas } = mountGraph();
+  act(() => canvas.focus());
+  fireEvent.keyDown(canvas, { key: "ArrowRight" });
+  expect(screen.getAllByRole("status").some((el) => el.textContent?.includes("可见宇宙"))).toBe(
+    true
+  );
+});
+
+it("keeps slash inside a modal graph detail", () => {
+  const matchMedia = window.matchMedia.bind(window);
+  const mobile = vi.spyOn(window, "matchMedia").mockImplementation((query) => {
+    const result = matchMedia(query);
+    if (query === "(max-width: 768px)") Object.defineProperty(result, "matches", { value: true });
+    return result;
+  });
+  try {
+    const { canvas } = mountGraph();
+    act(() => canvas.focus());
+    fireEvent.keyDown(canvas, { key: "Enter" });
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "/" });
+    expect(screen.queryByRole("combobox", { name: "搜索知识图谱节点" })).toBeNull();
+  } finally {
+    mobile.mockRestore();
+  }
+});
+
+it("clears a conflicting type when site search locates an article on the same graph", () => {
+  const { canvas, navigate } = mountGraph("");
+  const filter = screen.getByRole("combobox", { name: "节点类型筛选" });
+  fireEvent.change(filter, { target: { value: "event" } });
+  expect(filter).toHaveProperty("value", "event");
+  act(() => canvas.focus());
+  navigate("at=%2Fphilosophy%2Fthinkers%2Fsocrates&source=search");
+  expect(router.replace).toHaveBeenCalledWith(expect.stringContaining("focus="), { scroll: false });
+  expect(filter).toHaveProperty("value", "");
 });

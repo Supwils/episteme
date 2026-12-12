@@ -46,10 +46,12 @@ export function KnowledgeLearningPlanner({
   catalog,
   terrain,
   embedded = false,
+  active = true,
 }: {
   catalog: LearningPlanCatalog;
   terrain: KnowledgeTerrainSnapshot;
   embedded?: boolean;
+  active?: boolean;
 }) {
   const defaultSelection = useMemo<LearningPlanSelection>(
     () => ({ goalId: catalog.goals[0]!.id, startLevel: 1, minutes: 45 }),
@@ -92,11 +94,18 @@ export function KnowledgeLearningPlanner({
     };
   }, []);
 
-  const cancelTargetRequest = () => {
+  const cancelTargetRequest = useCallback(() => {
     targetRequest.current?.abort();
     targetRequest.current = null;
     setTargetLoading(false);
-  };
+  }, []);
+
+  const resetTarget = useCallback(() => {
+    cancelTargetRequest();
+    setBranchTarget(null);
+    setActiveAnchorId(null);
+    setTargetError(null);
+  }, [cancelTargetRequest]);
 
   const loadBranchTarget = useCallback(
     async (targetId: string, preferredAnchorId: string | null = null): Promise<boolean | null> => {
@@ -160,6 +169,7 @@ export function KnowledgeLearningPlanner({
   );
 
   const changeSelection = useLearningPlannerPersistence({
+    active,
     catalog,
     defaultSelection,
     selection,
@@ -173,6 +183,7 @@ export function KnowledgeLearningPlanner({
     preserveTargetSelection: targetLoading || Boolean(targetError?.retry),
     setTargetError,
     loadBranchTarget,
+    resetTarget,
   });
 
   const confidence = resolvedBranchTarget
@@ -186,14 +197,16 @@ export function KnowledgeLearningPlanner({
     startLevel: selection.startLevel,
     minutes: selection.minutes,
   };
+  const canShareRoute =
+    mode === "all-nodes" &&
+    !targetLoading &&
+    !targetError &&
+    Boolean(terrainFilter || branchTarget);
 
   const selectTerrainRegion = (filter: KnowledgeTargetFilter) => {
-    cancelTargetRequest();
+    resetTarget();
     setTerrainFilter(filter);
     setMode("all-nodes");
-    setBranchTarget(null);
-    setActiveAnchorId(null);
-    setTargetError(null);
   };
 
   return (
@@ -222,17 +235,20 @@ export function KnowledgeLearningPlanner({
             </h3>
             <p className="text-fg-muted mt-2 max-w-3xl text-xs leading-5">
               {mode === "curated"
-                ? "选择知识起点、目标问题和本次时间。人工前置链保持完整，时间预算只改变学习深度。"
-                : "搜索任意图谱节点：先沿人工前置链抵达最近锚点，再进入明确标识的图谱关系旁支。"}
+                ? "选择知识起点、目标问题和本次时间。策展顺序保持完整，时间预算只改变学习深度。"
+                : "搜索任意图谱节点，先沿策展顺序抵达最近锚点，再进入图谱探索旁支。"}
             </p>
           </div>
           <div className="text-fg-disabled text-[10px] leading-5 lg:text-right">
             {terrain.summary.nodeCount} 个图谱节点
             <br />
             {terrain.summary.anchorCount} 个人工策展锚点
-            {mode === "all-nodes" && (terrainFilter || branchTarget) && (
+            {canShareRoute && (
               <div>
-                <LearningRouteShareButton state={routeUrlState} />
+                <LearningRouteShareButton
+                  key={JSON.stringify(routeUrlState)}
+                  state={routeUrlState}
+                />
               </div>
             )}
           </div>

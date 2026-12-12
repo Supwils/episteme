@@ -10,39 +10,54 @@ import {
 
 const ACCENT = "var(--color-accent-gold)";
 
-function createVoicingCue(context: AudioContext, voicing: Voicing): AudioNode[] {
+function createVoicingCue(context: AudioContext, voicing: Voicing, onEnd: () => void) {
   const gain = context.createGain();
   gain.gain.setValueAtTime(0.0001, context.currentTime);
   gain.gain.exponentialRampToValueAtTime(0.08, context.currentTime + 0.03);
   gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.55);
   gain.connect(context.destination);
 
+  let source: AudioScheduledSourceNode;
+  let filter: BiquadFilterNode | undefined;
   if (voicing === "voiced") {
     const oscillator = context.createOscillator();
     oscillator.type = "sawtooth";
     oscillator.frequency.value = 125;
     oscillator.connect(gain);
-    oscillator.start();
-    oscillator.stop(context.currentTime + 0.58);
-    return [oscillator, gain];
+    source = oscillator;
+  } else {
+    const frameCount = Math.ceil(context.sampleRate * 0.58);
+    const buffer = context.createBuffer(1, frameCount, context.sampleRate);
+    const channel = buffer.getChannelData(0);
+    for (let index = 0; index < frameCount; index += 1) {
+      channel[index] = Math.random() * 2 - 1;
+    }
+    const noise = context.createBufferSource();
+    filter = context.createBiquadFilter();
+    filter.type = "highpass";
+    filter.frequency.value = 900;
+    noise.buffer = buffer;
+    noise.connect(filter);
+    filter.connect(gain);
+    source = noise;
   }
 
-  const frameCount = Math.ceil(context.sampleRate * 0.58);
-  const buffer = context.createBuffer(1, frameCount, context.sampleRate);
-  const channel = buffer.getChannelData(0);
-  for (let index = 0; index < frameCount; index += 1) {
-    channel[index] = Math.random() * 2 - 1;
-  }
-  const noise = context.createBufferSource();
-  const filter = context.createBiquadFilter();
-  filter.type = "highpass";
-  filter.frequency.value = 900;
-  noise.buffer = buffer;
-  noise.connect(filter);
-  filter.connect(gain);
-  noise.start();
-  noise.stop(context.currentTime + 0.58);
-  return [noise, filter, gain];
+  const disconnect = () => {
+    source.onended = null;
+    source.disconnect();
+    filter?.disconnect();
+    gain.disconnect();
+  };
+  source.onended = () => {
+    disconnect();
+    onEnd();
+  };
+  source.start();
+  source.stop(context.currentTime + 0.58);
+  return () => {
+    source.stop();
+    disconnect();
+  };
 }
 
 function ArticulationMap({ sound }: { sound: IpaSound }) {
@@ -127,29 +142,32 @@ export function IPAExplorer() {
   const [playing, setPlaying] = useState(false);
   const [cueError, setCueError] = useState(false);
   const contextRef = useRef<AudioContext | null>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stopCueRef = useRef<(() => void) | null>(null);
   const cueAttemptRef = useRef(0);
   const sound = sounds.find((candidate) => candidate.symbol === symbol) ?? sounds[0]!;
 
   useEffect(() => {
     return () => {
       cueAttemptRef.current += 1;
-      if (timerRef.current) clearTimeout(timerRef.current);
+      stopCueRef.current?.();
+      stopCueRef.current = null;
       void contextRef.current?.close().catch(() => undefined);
     };
   }, []);
 
-  const changeKind = (nextKind: SoundKind) => {
-    const nextSymbol = getIpaSounds(nextKind)[0]!.symbol;
-    if (nextKind !== kind || nextSymbol !== sound.symbol) cueAttemptRef.current += 1;
+  const selectSound = (nextKind: SoundKind, nextSymbol: string) => {
+    if (nextKind === kind && nextSymbol === sound.symbol) return;
+    cueAttemptRef.current += 1;
+    stopCueRef.current?.();
+    stopCueRef.current = null;
+    setPlaying(false);
+    setCueError(false);
     setKind(nextKind);
     setSymbol(nextSymbol);
-    setPlaying(false);
   };
 
   const playCue = async () => {
     const attempt = ++cueAttemptRef.current;
-    if (timerRef.current) clearTimeout(timerRef.current);
     setCueError(false);
     try {
       if (!contextRef.current || contextRef.current.state === "closed") {
@@ -158,9 +176,11 @@ export function IPAExplorer() {
       const context = contextRef.current;
       await context.resume();
       if (cueAttemptRef.current !== attempt) return;
-      createVoicingCue(context, sound.voicing);
+      stopCueRef.current = createVoicingCue(context, sound.voicing, () => {
+        stopCueRef.current = null;
+        setPlaying(false);
+      });
       setPlaying(true);
-      timerRef.current = setTimeout(() => setPlaying(false), 620);
     } catch {
       if (cueAttemptRef.current !== attempt) return;
       setPlaying(false);
@@ -199,7 +219,7 @@ export function IPAExplorer() {
                 key={value}
                 type="button"
                 aria-pressed={selected}
-                onClick={() => changeKind(value)}
+                onClick={() => selectSound(value, getIpaSounds(value)[0]!.symbol)}
                 className="min-w-20 px-3 py-2 font-mono text-xs transition-colors motion-reduce:transition-none"
                 style={{
                   color: selected
@@ -234,10 +254,7 @@ export function IPAExplorer() {
                     type="button"
                     aria-pressed={selected}
                     aria-label={`${candidate.symbol}，${candidate.name}`}
-                    onClick={() => {
-                      if (!selected) cueAttemptRef.current += 1;
-                      setSymbol(candidate.symbol);
-                    }}
+                    onClick={() => selectSound(kind, candidate.symbol)}
                     className="border-border-subtle flex min-h-14 w-full items-center justify-center border text-2xl transition-colors motion-reduce:transition-none"
                     style={{
                       borderColor: selected ? ACCENT : undefined,

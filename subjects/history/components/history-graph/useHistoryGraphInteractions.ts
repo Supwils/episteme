@@ -1,28 +1,26 @@
-'use client';
+"use client";
 
-import { useCallback } from 'react';
-import { animateFocus } from '@/lib/graph-engine';
-import type { HistoryGraphState } from './useHistoryGraphState';
+import { useCallback } from "react";
+import { animateFocus } from "@/lib/graph-engine";
+import type { HistoryGraphState } from "./useHistoryGraphState";
 
 export function useHistoryGraphInteractions(state: HistoryGraphState) {
   const {
     rendererRef,
     containerRef,
     positionsRef,
-    zoom,
-    offsetX,
-    offsetY,
+    viewport,
+    applyViewport,
+    cancelFocus,
+    focusAnimation,
     setSelectedNodeId,
     setSearchQuery,
-    setZoom,
-    setOffsetX,
-    setOffsetY,
   } = state;
 
   const handleSearchSelect = useCallback(
     (nodeId: string) => {
       setSelectedNodeId(nodeId);
-      setSearchQuery('');
+      setSearchQuery("");
       const pos = positionsRef.current.get(nodeId);
       const renderer = rendererRef.current;
       const container = containerRef.current;
@@ -30,57 +28,47 @@ export function useHistoryGraphInteractions(state: HistoryGraphState) {
         const w = container.clientWidth;
         const h = container.clientHeight;
         const targetScale = 1.5;
-        animateFocus(
-          { scale: zoom, offsetX, offsetY },
+        cancelFocus();
+        focusAnimation.current = animateFocus(
+          viewport.current,
           pos,
           targetScale,
           400,
           { width: w, height: h },
-          (t) => {
-            renderer.setTransform(t.scale, t.offsetX, t.offsetY);
-            setZoom(t.scale);
-            setOffsetX(t.offsetX);
-            setOffsetY(t.offsetY);
-          },
+          (t) => applyViewport(t.scale, t.offsetX, t.offsetY)
         );
       }
     },
-    [zoom, offsetX, offsetY, setSelectedNodeId, setSearchQuery, positionsRef, rendererRef, containerRef, setZoom, setOffsetX, setOffsetY],
+    [
+      setSelectedNodeId,
+      setSearchQuery,
+      positionsRef,
+      rendererRef,
+      containerRef,
+      cancelFocus,
+      focusAnimation,
+      viewport,
+      applyViewport,
+    ]
   );
 
-  const handleZoomIn = useCallback(() => {
-    const renderer = rendererRef.current;
-    const container = containerRef.current;
-    if (!renderer || !container) return;
-    const w = container.clientWidth;
-    const h = container.clientHeight;
-    const newScale = Math.min(5, zoom * 1.2);
-    const cx = w / 2;
-    const cy = h / 2;
-    const newOX = cx - (cx - offsetX) * (newScale / zoom);
-    const newOY = cy - (cy - offsetY) * (newScale / zoom);
-    renderer.setTransform(newScale, newOX, newOY);
-    setZoom(newScale);
-    setOffsetX(newOX);
-    setOffsetY(newOY);
-  }, [zoom, offsetX, offsetY, rendererRef, containerRef, setZoom, setOffsetX, setOffsetY]);
-
-  const handleZoomOut = useCallback(() => {
-    const renderer = rendererRef.current;
-    const container = containerRef.current;
-    if (!renderer || !container) return;
-    const w = container.clientWidth;
-    const h = container.clientHeight;
-    const newScale = Math.max(0.05, zoom / 1.2);
-    const cx = w / 2;
-    const cy = h / 2;
-    const newOX = cx - (cx - offsetX) * (newScale / zoom);
-    const newOY = cy - (cy - offsetY) * (newScale / zoom);
-    renderer.setTransform(newScale, newOX, newOY);
-    setZoom(newScale);
-    setOffsetX(newOX);
-    setOffsetY(newOY);
-  }, [zoom, offsetX, offsetY, rendererRef, containerRef, setZoom, setOffsetX, setOffsetY]);
+  const zoomBy = useCallback(
+    (factor: number) => {
+      const container = containerRef.current;
+      if (!rendererRef.current || !container) return;
+      cancelFocus();
+      const { scale, offsetX, offsetY } = viewport.current;
+      const next = Math.max(0.05, Math.min(5, scale * factor));
+      const cx = container.clientWidth / 2;
+      const cy = container.clientHeight / 2;
+      applyViewport(
+        next,
+        cx - ((cx - offsetX) * next) / scale,
+        cy - ((cy - offsetY) * next) / scale
+      );
+    },
+    [rendererRef, containerRef, cancelFocus, viewport, applyViewport]
+  );
 
   const handleFitToScreen = useCallback(() => {
     const renderer = rendererRef.current;
@@ -89,7 +77,10 @@ export function useHistoryGraphInteractions(state: HistoryGraphState) {
     const positions = positionsRef.current;
     if (positions.size === 0) return;
 
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    let minX = Infinity,
+      maxX = -Infinity,
+      minY = Infinity,
+      maxY = -Infinity;
     for (const pos of positions.values()) {
       if (pos.x < minX) minX = pos.x;
       if (pos.x > maxX) maxX = pos.x;
@@ -106,11 +97,9 @@ export function useHistoryGraphInteractions(state: HistoryGraphState) {
     const centerY = (minY + maxY) / 2;
     const newOX = w / 2 - centerX * newScale;
     const newOY = h / 2 - centerY * newScale;
-    renderer.setTransform(newScale, newOX, newOY);
-    setZoom(newScale);
-    setOffsetX(newOX);
-    setOffsetY(newOY);
-  }, [rendererRef, containerRef, positionsRef, setZoom, setOffsetX, setOffsetY]);
+    cancelFocus();
+    applyViewport(newScale, newOX, newOY);
+  }, [rendererRef, containerRef, positionsRef, cancelFocus, applyViewport]);
 
   const handleDetailNodeClick = useCallback(
     (nodeId: string) => {
@@ -122,17 +111,17 @@ export function useHistoryGraphInteractions(state: HistoryGraphState) {
         const w = container.clientWidth;
         const h = container.clientHeight;
         const targetScale = 1.5;
-        renderer.setTransform(targetScale, w / 2 - pos.x * targetScale, h / 2 - pos.y * targetScale);
-        setZoom(targetScale);
+        cancelFocus();
+        applyViewport(targetScale, w / 2 - pos.x * targetScale, h / 2 - pos.y * targetScale);
       }
     },
-    [setSelectedNodeId, positionsRef, rendererRef, containerRef, setZoom],
+    [setSelectedNodeId, positionsRef, rendererRef, containerRef, cancelFocus, applyViewport]
   );
 
   return {
     handleSearchSelect,
-    handleZoomIn,
-    handleZoomOut,
+    handleZoomIn: () => zoomBy(1.2),
+    handleZoomOut: () => zoomBy(1 / 1.2),
     handleFitToScreen,
     handleDetailNodeClick,
   };

@@ -100,4 +100,93 @@ describe("knowledge gap plan", () => {
     ]);
     expect(plan.steps.reduce((sum, step) => sum + step.minutes, 0)).toBe(90);
   });
+
+  it("reports no remaining route gaps once the target itself is confirmed mastered", () => {
+    const target = "economics:us-macro-diagnosis-2026";
+    const plan = buildCatalogKnowledgeGapPlan(target, [target], 90);
+    expect(plan.status).toBe("mastered");
+    expect(plan.steps).toEqual([]);
+    expect(plan.gapCount).toBe(0);
+  });
+
+  it("uses complex analysis as the direct prerequisite for the Riemann hypothesis", () => {
+    const target = "mathematics:riemann-hypothesis";
+    const plan = buildCatalogKnowledgeGapPlan(target, [], 45);
+
+    expect(plan.edges.filter((edge) => edge.targetId === target)).toEqual([
+      { sourceId: "mathematics:complex-analysis", targetId: target },
+    ]);
+    expect(plan.steps.map(({ id }) => id)).not.toContain("mathematics:numerical-methods");
+    expect(buildCatalogKnowledgeGapPlan(target, ["mathematics:complex-analysis"], 45).status).toBe(
+      "ready"
+    );
+  });
+
+  it("uses mathematical concepts rather than biographies in the indirect prerequisites for complex analysis", () => {
+    const target = "mathematics:complex-analysis";
+    const prerequisites = ["complex-number", "derivative", "integral"].map(
+      (slug) => `mathematics:${slug}`
+    );
+    const plan = buildCatalogKnowledgeGapPlan("mathematics:riemann-hypothesis", [], 45);
+
+    expect(plan.steps.map(({ id }) => id).sort()).toEqual(
+      [
+        ...prerequisites,
+        "mathematics:number-line",
+        "mathematics:limit",
+        target,
+        plan.target.id,
+      ].sort()
+    );
+    expect(
+      plan.edges
+        .filter(({ targetId }) => targetId === target)
+        .map(({ sourceId }) => sourceId)
+        .sort()
+    ).toEqual([...prerequisites].sort());
+    expect(buildCatalogKnowledgeGapPlan(target, prerequisites, 45).status).toBe("ready");
+    expect(
+      buildCatalogKnowledgeGapPlan(
+        target,
+        ["mathematics:riemann", "mathematics:euler", "mathematics:abel"],
+        45
+      ).status
+    ).toBe("blocked");
+  });
+
+  it("recognizes probability as preparation for information theory", () => {
+    const target = "computer-science:information-theory";
+    const plan = buildCatalogKnowledgeGapPlan(target, ["mathematics:fourier-analysis"], 45);
+
+    expect(plan.status).toBe("blocked");
+    expect(plan.edges.filter((edge) => edge.targetId === target)).toEqual([
+      { sourceId: "mathematics:probability", targetId: target },
+    ]);
+    expect(buildCatalogKnowledgeGapPlan(target, ["mathematics:probability"], 45).status).toBe(
+      "ready"
+    );
+  });
+
+  it("keeps the complex analysis proof optional for the fundamental theorem of algebra", () => {
+    const target = "mathematics:fundamental-theorem-of-algebra";
+    const complexNumber = "mathematics:complex-number";
+    const plan = buildCatalogKnowledgeGapPlan(target, [complexNumber], 45);
+
+    expect(plan.status).toBe("ready");
+    expect(plan.contexts).toContainEqual(
+      expect.objectContaining({
+        role: "recommended-background",
+        node: expect.objectContaining({ id: "mathematics:complex-analysis" }),
+      })
+    );
+  });
+
+  it("uses a short budget on an ordered prefix of a longer prerequisite route", () => {
+    const plan = buildCatalogKnowledgeGapPlan("literature:distant-reading", [], 20);
+    expect(plan.steps.length).toBeGreaterThan(plan.totalMinutes);
+    expect(plan.steps.slice(0, 20).every((step) => step.minutes === 1)).toBe(true);
+    expect(plan.steps.slice(20).every((step) => step.minutes === 0)).toBe(true);
+    expect(plan.steps.at(-1)?.id).toBe(plan.target.id);
+    expect(plan.steps.reduce((sum, { minutes }) => sum + minutes, 0)).toBe(20);
+  });
 });

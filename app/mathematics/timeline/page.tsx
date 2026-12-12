@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllMathEras } from "@/subjects/mathematics/lib/eras";
 
@@ -26,6 +27,9 @@ export default function MathTimelinePage() {
         <p className="text-fg-secondary mt-3 max-w-xl text-sm leading-relaxed">
           从古代计数到当代范畴论，浏览数学发展的完整时间线。
         </p>
+        <Link href="/mathematics/mathematicians" className="mt-3 inline-block underline">
+          按人物阅读数学史
+        </Link>
       </header>
 
       <div className="relative">

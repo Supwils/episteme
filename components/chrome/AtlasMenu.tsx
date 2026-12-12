@@ -55,9 +55,15 @@ export function AtlasMenu({ triggers }: { triggers: "clusters" | "single" }) {
       const target = event.target as Node;
       if (!rootRef.current?.contains(target) && !panelRef.current?.contains(target)) close(false);
     };
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onBreakpoint = (event: MediaQueryListEvent) => {
+      if (!event.matches) close(false);
+    };
+    desktop.addEventListener("change", onBreakpoint);
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
     return () => {
+      desktop.removeEventListener("change", onBreakpoint);
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
     };
@@ -132,6 +138,10 @@ export function AtlasMenu({ triggers }: { triggers: "clusters" | "single" }) {
   return (
     <div
       ref={rootRef}
+      onBlur={(event) => {
+        const next = event.relatedTarget;
+        if (next && !event.currentTarget.contains(next) && !isInOpenDialog(next)) close(false);
+      }}
       className={triggers === "single" ? "hidden items-center lg:flex" : "flex items-center"}
     >
       {triggers === "clusters" ? (
@@ -162,13 +172,6 @@ export function AtlasMenu({ triggers }: { triggers: "clusters" | "single" }) {
         role="region"
         aria-label="全部领域"
         hidden={!open}
-        onBlur={(event) => {
-          if (isInOpenDialog(event.relatedTarget)) return;
-          const next = event.relatedTarget as Node | null;
-          if (next && !panelRef.current?.contains(next) && !rootRef.current?.contains(next)) {
-            close(false);
-          }
-        }}
         className="atlas-panel border-border-subtle bg-bg-panel fixed inset-x-0 top-14 z-[60] max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b shadow-[0_24px_48px_-24px_rgb(0_0_0/0.45)]"
       >
         {open && (

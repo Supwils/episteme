@@ -86,6 +86,13 @@ function auditAggregatedManifests(nextDir, prerender) {
       errors.push(`${route}: missing from prerender manifest`);
       continue;
     }
+    if (
+      route.startsWith("/api/") &&
+      entry.initialStatus !== undefined &&
+      entry.initialStatus !== 200
+    ) {
+      errors.push(`${route}: expected HTTP 200, received ${entry.initialStatus}`);
+    }
     if (entry.initialRevalidateSeconds !== expectedSeconds) {
       errors.push(
         `${route}: expected ${expectedSeconds}s ISR, received ${String(entry.initialRevalidateSeconds)}`
@@ -350,13 +357,8 @@ function hasStaticArtifact(serverAppDir, route, kind) {
 function hasRouteMetadata(serverAppDir, route) {
   try {
     const { headers, status } = readJson(resolve(serverAppDir, `${route.slice(1)}.meta`)) ?? {};
-    // Next defaults to 200 and always constructs the response with the cached body.
-    const validStatus =
-      status === undefined ||
-      (Number.isInteger(status) &&
-        status >= 200 &&
-        status <= 599 &&
-        ![204, 205, 304].includes(status));
+    // A named, published JSON resource must deliver its successful GET response.
+    const validStatus = status === undefined || status === 200;
     return (
       headers !== null && typeof headers === "object" && !Array.isArray(headers) && validStatus
     );

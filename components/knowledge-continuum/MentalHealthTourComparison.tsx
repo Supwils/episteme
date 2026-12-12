@@ -10,6 +10,7 @@ import {
 import {
   setMentalHealthComparisonCheckpoint,
   useMentalHealthComparisonCheckedIds,
+  usePendingMentalHealthComparisonWrites,
 } from "@/lib/mental-health-tour-comparison-store";
 import { MentalHealthTourComparisonDiagram } from "./MentalHealthTourComparisonDiagram";
 
@@ -18,6 +19,7 @@ type ComparisonMode = "all" | MentalHealthComparisonKind;
 export function MentalHealthTourComparison() {
   const [mode, setMode] = useState<ComparisonMode>("all");
   const [selectedId, setSelectedId] = useState(MENTAL_HEALTH_COMPARISON_CHECKPOINTS[0]!.id);
+  const pending = usePendingMentalHealthComparisonWrites();
   const checkedIds = useMentalHealthComparisonCheckedIds();
 
   const visibleCheckpoints = useMemo(
@@ -153,7 +155,11 @@ export function MentalHealthTourComparison() {
             已核对这个{selected.kind === "shared" ? "共同锚点" : "分歧检查点"}
           </label>
           <p className="text-fg-disabled mt-1 text-[9px] leading-4">
-            核对记录只保存在本机，用于跨路线复核，不会自动写入“已掌握”。
+            {pending ? (
+              <span role="alert">核对改动尚未保存到本机，刷新页面会丢失。</span>
+            ) : (
+              "核对记录只保存在本机，用于跨路线复核，不会自动写入“已掌握”。"
+            )}
           </p>
         </div>
       </div>

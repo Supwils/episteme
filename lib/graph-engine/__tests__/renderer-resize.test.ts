@@ -79,6 +79,21 @@ describe("graph renderer resize invalidation", () => {
     vi.unstubAllGlobals();
   });
 
+  it("keeps the focused world point centered after moving from desktop to phone width", () => {
+    const onPan = vi.fn();
+    renderer.setCallbacks({ onPan });
+    width = 1280;
+    height = 820;
+    notifyResize();
+    renderer.setTransform(1.5, -300, 120);
+    const focus = renderer.screenToWorld(width / 2, height / 2);
+    width = 390;
+    height = 780;
+    notifyResize();
+    expect(renderer.worldToScreen(focus.x, focus.y)).toEqual({ x: 195, y: 390 });
+    expect(onPan).toHaveBeenLastCalledWith(-745, 100);
+  });
+
   it("keeps the completed frame when the observer reports unchanged dimensions", () => {
     expect(context.fillRect).toHaveBeenCalledTimes(1);
     notifyResize();

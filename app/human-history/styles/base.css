@@ -99,15 +99,6 @@
   border-radius: 2px;
 }
 
-/* The legacy content reset must not erase the shared header's utility spacing. */
-.human-history-root [data-skip-target] *,
-.human-history-root [data-skip-target] *::before,
-.human-history-root [data-skip-target] *::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 .human-history-root {
   scroll-behavior: smooth;
   font-size: 16px;

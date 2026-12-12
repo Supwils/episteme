@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getMathConceptBySlug, getAllMathConcepts } from "@/subjects/mathematics/lib/concepts";
 import { mathFigureLabel } from "@/subjects/mathematics/lib/mathematician-label";
 import { MATH_FIELD_COLORS, mathBadgeColor } from "@/subjects/mathematics/lib/constants";
+import { PROBABILITY_EXPERIMENT_ID } from "@/subjects/mathematics/components/visualizations/probability-experiment";
 import { GaloisFigure } from "@/components/article-visuals/GaloisFigure";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { SITE_URL } from "@/lib/constants";
@@ -11,7 +12,7 @@ import { serializeJsonLd, createDefinedTermJsonLd } from "@/lib/jsonld";
 import SafeRender from "@/components/SafeRender";
 import RelatedContent from "@/components/RelatedContent";
 import { TableOfContents } from "@/components/TableOfContents";
-import { ArticleLayout } from "@/components/ArticleLayout";
+import { ArticleLayoutWithPlate } from "@/components/article-visuals/ArticleLayoutWithPlate";
 import { LabInviteCard } from "@/components/domain/LabInviteCard";
 import {
   FractalExplorer,
@@ -81,7 +82,7 @@ export default async function MathConceptDetailPage({
   });
 
   return (
-    <ArticleLayout
+    <ArticleLayoutWithPlate
       backHref="/mathematics/concepts"
       url={`/mathematics/concepts/${slug}`}
       backLabel="← 返回概念"
@@ -137,7 +138,26 @@ export default async function MathConceptDetailPage({
           domain="mathematics"
           afterOpeningSection={
             slug === "probability" ? (
-              <ProbabilityVisualizer />
+              <div id={PROBABILITY_EXPERIMENT_ID} className="scroll-mt-24" tabIndex={-1}>
+                <noscript>
+                  <style>{`#${PROBABILITY_EXPERIMENT_ID} [data-sampling-controls] { display: none; }`}</style>
+                  <section
+                    aria-label="概率抽样实验"
+                    className="border-border-faint bg-bg-panel my-6 rounded-xl border p-5"
+                  >
+                    <h3 className="font-display text-fg-primary text-lg">
+                      试多少次，频率才接近概率？
+                    </h3>
+                    <p className="text-fg-secondary mt-2 text-sm">
+                      假设抛一枚均匀硬币十次，有六次正面。正面的累计频率为 60%，理论概率仍是
+                      50%。再抛一次，若为反面，累计频率变为 6 ÷ 11，约为 55%。
+                    </p>
+                  </section>
+                </noscript>
+                <div data-sampling-controls>
+                  <ProbabilityVisualizer />
+                </div>
+              </div>
             ) : slug === "galois-theory" ? (
               <GaloisFigure />
             ) : undefined
@@ -199,6 +219,6 @@ export default async function MathConceptDetailPage({
       <SafeRender>
         <RelatedContent slug={slug} domain="mathematics" entityId={slug} />
       </SafeRender>
-    </ArticleLayout>
+    </ArticleLayoutWithPlate>
   );
 }

@@ -39,6 +39,7 @@ describe("scale of the universe comparison", () => {
     render(<ScaleOfUniverse />);
     const slider = screen.getByRole<HTMLInputElement>("slider", { name: "宇宙尺度滑块" });
 
+    expect(fireEvent.keyDown(slider, { key: "ArrowLeft", altKey: true })).toBe(true);
     expect(Number(slider.min)).toBeLessThanOrEqual(Math.log10(1.6e-35));
     expect(Number(slider.max)).toBeGreaterThanOrEqual(Math.log10(8.8e26));
     select("可观测宇宙");

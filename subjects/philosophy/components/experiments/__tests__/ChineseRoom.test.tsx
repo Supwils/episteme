@@ -31,3 +31,8 @@ describe("ChineseRoom rule book", () => {
     expect(translate("大太阳和月亮")).toBe("big sun [和] moon");
   });
 });
+
+it("preserves an English word outside the rule book", () => {
+  render(<ChineseRoom />);
+  expect(translate("constructor")).toBe("constructor");
+});

@@ -252,7 +252,7 @@ export default function BuridansAss() {
           ))}
         </div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           {chosen === null ? (
             <motion.div
               key="action"

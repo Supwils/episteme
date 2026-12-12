@@ -4,22 +4,10 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight } from "./icons";
 import { useTierCard } from "./TierRouteProvider";
-import {
-  PHYSICS_EXPERIMENTS,
-  getExperimentHref,
-  type PhysicsExperimentId,
-} from "@/subjects/physics/lib/experiments";
+import { getTierExperiment, getExperimentHref } from "@/subjects/physics/lib/experiments";
 import { getSectionConfig } from "@/subjects/physics/lib/section";
-import type { AnyTierId } from "@/subjects/physics/lib/tier";
 import { useUiStore } from "@/subjects/physics/store/useUiStore";
 import { useUniverseStore } from "@/subjects/physics/store/useUniverseStore";
-
-const EXPERIMENT_BY_TIER: Partial<Record<AnyTierId, PhysicsExperimentId>> = {
-  P0: "force-diagram",
-  P1: "thermodynamic-cycles",
-  P2: "wave-visualizer",
-  P4: "double-slit",
-};
 
 /**
  * Reads its text from the cards the shell's server layout provides, not from
@@ -35,7 +23,7 @@ export function SubjectCard() {
   const cfg = getSectionConfig(section);
   const meta = cfg.tiers[tier] ?? cfg.tiers[cfg.defaultTier]!;
   const content = useTierCard(tier);
-  const experiment = PHYSICS_EXPERIMENTS.find(({ id }) => id === EXPERIMENT_BY_TIER[tier]);
+  const experiment = getTierExperiment(tier);
 
   const hasAtlas = content !== null;
 

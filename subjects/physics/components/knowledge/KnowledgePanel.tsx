@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { isInOpenDialog } from "@/components/interaction/dialog-events";
 import { Close } from "@/subjects/physics/components/hud/icons";
 import { useMarkerPanelNavigation } from "./use-marker-panel-navigation";
 import { MarkerDetail } from "./MarkerDetail";
@@ -85,6 +86,7 @@ function KnowledgePanelBody({
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || isInOpenDialog(event.target)) return;
       if (event.key === "Escape") {
         close();
         return;

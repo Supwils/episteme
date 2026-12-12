@@ -70,11 +70,11 @@
       },
       "mathematics": {
         "total": 218,
-        "levels": [25, 140, 3, 40, 10],
+        "levels": [25, 137, 5, 41, 10],
         "curatedCount": 15,
         "dominantLevel": 2,
-        "dominantCount": 140,
-        "advancedCount": 50,
+        "dominantCount": 137,
+        "advancedCount": 51,
         "missingLevels": []
       },
       "computer-science": {

@@ -7,6 +7,7 @@ import { AtlasMenu } from "./chrome/AtlasMenu";
 import { MobileNav } from "./MobileNav";
 import { NavDropdown } from "./NavDropdown";
 import { currentNavLocation, type NavGroup } from "./nav-data";
+import { NoScriptNavigation } from "./NoScriptNavigation";
 import { SearchTrigger } from "./SearchTrigger";
 import { ThemeToggle } from "./ThemeToggle";
 // Type only: importing lib/subject-nav at runtime would ship every domain's
@@ -139,58 +140,64 @@ export function SubjectHeader({
           style={{ color: tint }}
         >
           {mark}
-          <span className="truncate">{label}</span>
+          <span className="max-sm:leading-tight sm:truncate">{label}</span>
         </Link>
 
-        <div
-          ref={stripRef}
-          onScroll={measureFade}
-          className="relative flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-1 overflow-x-auto [-ms-overflow-style:none] max-sm:order-last max-sm:w-full max-sm:flex-none [&::-webkit-scrollbar]:hidden"
-          style={{ maskImage: `linear-gradient(to right, ${fadeMask})` }}
-        >
-          {/* Vertical centering lives in the inline transform: Tailwind v4's
-              translate utilities use the separate `translate` property and
-              would stack with it. */}
-          {indicator && (
-            <span
-              aria-hidden
-              className="subject-tab-indicator pointer-events-none absolute top-1/2 h-8 rounded-full"
-              style={{
-                left: 0,
-                width: indicator.width,
-                transform: `translate(${indicator.left}px, -50%)`,
-                backgroundColor: `color-mix(in srgb, ${accent} 14%, transparent)`,
-              }}
-            />
+        <div className="contents max-sm:order-last max-sm:flex max-sm:w-full max-sm:min-w-0 max-sm:items-center">
+          <div
+            ref={stripRef}
+            onScroll={measureFade}
+            className="relative flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-1 overflow-x-auto [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            style={{ maskImage: `linear-gradient(to right, ${fadeMask})` }}
+          >
+            {/* Vertical centering lives in the inline transform: Tailwind v4's
+                translate utilities use the separate `translate` property and
+                would stack with it. */}
+            {indicator && (
+              <span
+                aria-hidden
+                className="subject-tab-indicator pointer-events-none absolute top-1/2 h-8 rounded-full"
+                style={{
+                  left: 0,
+                  width: indicator.width,
+                  transform: `translate(${indicator.left}px, -50%)`,
+                  backgroundColor: `color-mix(in srgb, ${accent} 14%, transparent)`,
+                }}
+              />
+            )}
+            {items.map((item) => {
+              const current = currentNavLocation(pathname, item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  ref={current ? activeRef : undefined}
+                  aria-current={current}
+                  className={`relative shrink-0 rounded-full px-3 py-1.5 text-[13px] whitespace-nowrap transition-colors ${
+                    current ? "font-medium" : "text-fg-secondary hover:text-fg-primary"
+                  }`}
+                  // Mix toward the theme's foreground so both themes keep the
+                  // subject hue while clearing WCAG AA.
+                  style={current ? { color: tint } : undefined}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+
+          {moreGroup && (
+            <div data-script-only className="shrink-0">
+              <NavDropdown group={moreGroup} />
+            </div>
           )}
-          {items.map((item) => {
-            const current = currentNavLocation(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                ref={current ? activeRef : undefined}
-                aria-current={current}
-                className={`relative shrink-0 rounded-full px-3 py-1.5 text-[13px] whitespace-nowrap transition-colors ${
-                  current ? "font-medium" : "text-fg-secondary hover:text-fg-primary"
-                }`}
-                // Mix toward the theme's foreground so both themes keep the
-                // subject hue while clearing WCAG AA.
-                style={current ? { color: tint } : undefined}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
         </div>
 
-        {moreGroup && (
-          <div className="shrink-0">
-            <NavDropdown group={moreGroup} />
-          </div>
-        )}
-
-        <div className="flex shrink-0 items-center gap-1 max-sm:ml-auto min-[400px]:gap-2">
+        <NoScriptNavigation more={config.more} />
+        <div
+          data-script-only
+          className="flex shrink-0 items-center gap-1 max-sm:ml-auto min-[400px]:gap-2"
+        >
           <div id="subject-mobile-toc" className="empty:hidden lg:hidden" />
           <AtlasMenu triggers="single" />
           <SearchTrigger />

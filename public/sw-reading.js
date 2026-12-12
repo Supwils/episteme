@@ -12,12 +12,14 @@ function cancelReadingCompanions(url) {
 
 function readingPath(value) {
   if (typeof value !== "string" || value.startsWith("/api/")) return;
-  const slug = /^\/[a-z0-9-]+\/[a-z0-9-]+\/([^/]+)$/.exec(value)?.[1];
+  const historyTitle = /^\/human-history\/(?:events|reading\/scholarly)\/([^/]+)$/.exec(value)?.[1];
+  const slug = historyTitle ?? /^\/[a-z0-9-]+\/[a-z0-9-]+\/([^/]+)$/.exec(value)?.[1];
   if (!slug) return;
   try {
     const decoded = decodeURIComponent(slug);
     // Keep one cache key for the article. Separators and encoded aliases are invalid here.
-    if (/^[A-Za-z0-9\p{Script=Han}·—-]+$/u.test(decoded) && encodeURIComponent(decoded) === slug) {
+    const allowed = historyTitle ? /^[A-Za-z0-9\p{Script=Han}·—《》（）-]+$/u : /^[A-Za-z0-9\p{Script=Han}·—-]+$/u;
+    if (allowed.test(decoded) && encodeURIComponent(decoded) === slug) {
       return value;
     }
   } catch {
@@ -83,12 +85,19 @@ function readingRequest(path, signal, html = false) {
   });
 }
 
+function checkTemporaryFailure(response) {
+  if (response.status >= 500 || response.status === 408 || response.status === 429) {
+    throw new DOMException("Offline copy temporarily unavailable", "NetworkError");
+  }
+}
+
 async function retainReadingAsset(path, signal, budget) {
   const request = readingRequest(path, signal);
   if (await readCached(request, STATIC_CACHE)) return;
   const response = await fetch(request);
   if (!permitsResponse(request, response) || response.redirected) {
     await response.body?.cancel();
+    checkTemporaryFailure(response);
     throw new Error("Offline asset is not public");
   }
   const body = await boundedBody(response, budget);
@@ -106,7 +115,9 @@ async function retainReadingPage(path, signal) {
   const response = await fetch(request);
   if (!permitsResponse(request, response)) {
     await storeResponse(request, response, PAGES_CACHE, PAGES_LIMIT);
-    await response.body?.cancel();
+    // Revoking a cached page aborts this request's body as well.
+    await response.body?.cancel().catch(() => {});
+    checkTemporaryFailure(response);
     return;
   }
   if (
@@ -139,12 +150,28 @@ function retainReading(event) {
   const previous = readingJobs.get(client.id);
   if (previous?.path === path && !previous.controller.signal.aborted) return previous.work;
   previous?.controller.abort();
-  if (!previous && readingJobs.size >= 2) return;
+  if (!previous && readingJobs.size >= 2) {
+    client.postMessage({ type: "episteme:retain-article-busy", path });
+    return;
+  }
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), READING_TIMEOUT);
+  const timer = setTimeout(
+    () => controller.abort(new DOMException("Offline copy timed out", "TimeoutError")),
+    READING_TIMEOUT
+  );
   const job = { path, controller };
   job.work = retainReadingPage(path, controller.signal)
-    .catch(() => {})
+    .catch((error) => {
+      const timedOut = controller.signal.reason?.name === "TimeoutError";
+      // A private/no-store error response also revokes an older cached copy.
+      // Retrying its HTTP failure still performs a fresh network request.
+      const tryAgain = timedOut || error?.name === "NetworkError" ||
+        (!controller.signal.aborted && error instanceof TypeError);
+      if (readingJobs.get(client.id) === job && tryAgain) {
+        // Already-open articles use this message to schedule a bounded retry.
+        client.postMessage({ type: "episteme:retain-article-busy", path });
+      }
+    })
     .finally(() => {
       clearTimeout(timer);
       if (readingJobs.get(client.id) === job) readingJobs.delete(client.id);

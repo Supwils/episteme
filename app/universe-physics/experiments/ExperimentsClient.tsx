@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useRef, type ComponentType } from "react";
+import { useEffect, useRef, type ComponentType } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
@@ -223,7 +223,11 @@ function ExperimentSelection() {
       </h2>
       <p className="text-fg-secondary mt-1 mb-6 text-sm">{experiment.description}</p>
 
-      <div className="border-fg-disabled/30 bg-bg-panel/30 rounded-2xl border p-4 sm:p-6">
+      <noscript>
+        <style>{`.physics-experiment-controls { display: none; }`}</style>
+        <p className="text-fg-secondary text-sm">启用 JavaScript 后即可操作实验模型。</p>
+      </noscript>
+      <div className="physics-experiment-controls border-fg-disabled/30 bg-bg-panel/30 rounded-2xl border p-4 sm:p-6">
         <ActiveComponent key={experiment.id} />
       </div>
       {experiment.reading && (
@@ -289,9 +293,7 @@ export default function ExperimentsClient() {
           </p>
         </header>
 
-        <Suspense fallback={<ExperimentList />}>
-          <ExperimentSelection />
-        </Suspense>
+        <ExperimentSelection />
       </div>
     </div>
   );

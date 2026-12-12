@@ -16,6 +16,7 @@ export function TimelinePageHeader({
   return (
     <section className="relative z-10 mx-auto max-w-[1400px] px-6 pt-24 pb-8">
       <motion.p
+        data-reading-reveal
         className="text-fg-muted font-mono text-[10px] tracking-[0.42em] uppercase"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -26,6 +27,7 @@ export function TimelinePageHeader({
 
       <div className="mt-4 flex items-end gap-6">
         <motion.h1
+          data-reading-reveal
           className="font-display text-fg-primary text-[2.4rem] leading-[1.05] tracking-tight md:text-[3.2rem]"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -35,6 +37,7 @@ export function TimelinePageHeader({
         </motion.h1>
 
         <motion.div
+          data-reading-reveal
           className="bg-accent-gold/30 mb-1 hidden h-10 w-px md:block"
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}
@@ -44,6 +47,7 @@ export function TimelinePageHeader({
       </div>
 
       <motion.p
+        data-reading-reveal
         className="text-fg-secondary mt-3 max-w-xl text-sm leading-relaxed"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -53,6 +57,7 @@ export function TimelinePageHeader({
       </motion.p>
 
       <motion.div
+        data-reading-reveal
         className="border-border-faint mt-6 flex items-center gap-6 border-t pt-4"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -86,8 +91,9 @@ export function FilterBar({
   d: (sec: number) => number;
 }) {
   return (
-    <section className="relative z-10 mx-auto max-w-[1400px] px-6 pb-6">
+    <section data-script-only className="relative z-10 mx-auto max-w-[1400px] px-6 pb-6">
       <motion.div
+        data-reading-reveal
         className="flex flex-wrap items-center gap-3"
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}

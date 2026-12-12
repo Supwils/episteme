@@ -40,13 +40,20 @@ describe("curated learning paths", () => {
         expect(node?.knowledgeLevelSource).toBe("curated");
         expect(node?.evidenceMode).toBe(step.evidenceMode);
 
-        if (index === 0) {
+        const previous = path.steps[index - 1];
+        if (!previous) {
           expect(node?.prerequisiteIds).toEqual([]);
           continue;
         }
-        const prerequisiteId = path.steps[index - 1]!.nodeId;
-        expect(node?.prerequisiteIds).toContain(prerequisiteId);
-        expect(edgePairs.has(`${prerequisiteId}|${step.nodeId}`)).toBe(true);
+        expect(edgePairs.has(`${previous.nodeId}|${step.nodeId}`)).toBe(true);
+        const requiredIds = step.prerequisiteIds ?? [previous.nodeId];
+        for (const id of requiredIds) {
+          expect(node?.prerequisiteIds).toContain(id);
+          expect(edgePairs.has(`${id}|${step.nodeId}`)).toBe(true);
+        }
+        if (!requiredIds.includes(previous.nodeId)) {
+          expect(node?.prerequisiteIds).not.toContain(previous.nodeId);
+        }
       }
     }
   });

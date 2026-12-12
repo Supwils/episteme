@@ -154,10 +154,11 @@ function portfolioFrom(
         realizedBenefitUnits * (1 + (equityWeight - 1) * option.underservedShare),
     };
   });
-  const totalCostUnits = realizedOptions.reduce(
-    (total, option) => total + option.assumedCostUnits,
-    0
-  );
+  const cost = realizedOptions.reduce((total, option) => total + option.assumedCostUnits, 0);
+  // Adding decimal costs can overshoot an exact budget by a few floating-point units.
+  const tolerance = Number.EPSILON * realizedOptions.length * Math.abs(cost);
+  const totalCostUnits =
+    Math.abs(cost - constraints.budgetUnits) <= tolerance ? constraints.budgetUnits : cost;
   const realizedBenefitUnits = realizedOptions.reduce(
     (total, option) => total + option.realizedBenefitUnits,
     0
@@ -172,7 +173,7 @@ function portfolioFrom(
   const minimumShare = clamp(constraints.minimumUnderservedShare, 0, 0.8);
   const isFeasible =
     realizedOptions.length > 0 &&
-    totalCostUnits <= constraints.budgetUnits + Number.EPSILON &&
+    totalCostUnits <= constraints.budgetUnits &&
     underservedBenefitShare >= minimumShare &&
     (!constraints.requireCompletePathway || hasCompletePathway);
 

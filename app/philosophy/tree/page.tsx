@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { PhilosophyTree } from "@/subjects/philosophy/components/visualizations";
+import {
+  PhilosophyTree,
+  PhilosophyTreeReading,
+} from "@/subjects/philosophy/components/visualizations/PhilosophyTree";
 
 export const metadata: Metadata = {
   title: "哲学传承树 — 哲学思想 — Episteme · 格致",
@@ -27,11 +30,17 @@ export default function PhilosophyTreePage() {
         </p>
       </header>
 
-      <div className="border-border-faint bg-bg-near overflow-hidden rounded-sm border">
+      <noscript>
+        <PhilosophyTreeReading />
+      </noscript>
+      <div
+        data-script-only
+        className="border-border-faint bg-bg-near overflow-hidden rounded-sm border"
+      >
         <PhilosophyTree />
       </div>
 
-      <div className="border-border-faint mt-8 border-l-2 pl-6">
+      <div data-script-only className="border-border-faint mt-8 border-l-2 pl-6">
         <p className="text-fg-muted font-mono text-[10px] tracking-[0.22em] uppercase">操作提示</p>
         <ul className="text-fg-secondary mt-2 space-y-1 text-xs leading-relaxed">
           <li>• 滚轮缩放，拖拽平移</li>

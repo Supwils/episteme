@@ -99,8 +99,13 @@ export function KnowledgeContinuumDeferred() {
   }
 
   useEffect(() => {
-    const requested = tabFromUrl();
-    if (requested) open(requested);
+    const restoreTab = () => {
+      const requested = tabFromUrl();
+      if (requested) open(requested);
+    };
+    restoreTab();
+    window.addEventListener("popstate", restoreTab);
+    return () => window.removeEventListener("popstate", restoreTab);
   }, []);
 
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
@@ -153,7 +158,7 @@ export function KnowledgeContinuumDeferred() {
           hidden={id !== active}
           className="continuum-tabs__panel"
         >
-          {visited.has(id) && <Panel />}
+          {visited.has(id) && <Panel active={id === active} />}
         </div>
       ))}
     </div>
@@ -169,7 +174,7 @@ function DeferredSpineAtlas() {
     <DeferredKnowledgePanel
       containerRef={deferred.containerRef}
       title={`${COVERAGE_DOMAIN_COUNT} 门学科的五级主干地图`}
-      description="比较每门学科从第一问、核心概念、系统解释、方法建模到研究边界的人工前置链。地图接近视口时才载入。"
+      description="比较每门学科从第一问、核心概念、系统解释、方法建模到研究边界的策展路线。地图接近视口时才载入。"
       status={deferred.status}
       onLoad={deferred.activate}
       onRetry={deferred.retry}
@@ -180,7 +185,7 @@ function DeferredSpineAtlas() {
   );
 }
 
-function DeferredLearningPlanner() {
+function DeferredLearningPlanner({ active }: { active: boolean }) {
   const deferred = useDeferredKnowledgeData<KnowledgePlannerPayload>(
     "/api/knowledge-continuum/planner",
     loadPlannerModule
@@ -202,13 +207,18 @@ function DeferredLearningPlanner() {
       triggerTestIds={["knowledge-terrain", "knowledge-terrain-diagnostics"]}
     >
       {deferred.data ? (
-        <PlannerModule catalog={deferred.data.catalog} terrain={deferred.data.terrain} embedded />
+        <PlannerModule
+          catalog={deferred.data.catalog}
+          terrain={deferred.data.terrain}
+          active={active}
+          embedded
+        />
       ) : null}
     </DeferredKnowledgePanel>
   );
 }
 
-function DeferredConfluenceExplorer() {
+function DeferredConfluenceExplorer({ active }: { active: boolean }) {
   const deferred = useDeferredKnowledgeData<KnowledgeConfluenceCatalogPayload>(
     "/api/knowledge-continuum/confluences",
     loadConfluenceModule
@@ -240,6 +250,7 @@ function DeferredConfluenceExplorer() {
           catalog={deferred.data.catalog}
           initialConfluence={null}
           initialMinutes={45}
+          active={active}
           embedded
         />
       ) : null}

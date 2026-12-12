@@ -6,7 +6,10 @@ import {
   type CoverageDomainId,
 } from "@/lib/knowledge-continuum-coverage-meta";
 import type { KnowledgeGapPlan } from "@/lib/knowledge-gap-plan";
-import { fetchKnowledgeGapJourneyPlans } from "@/lib/knowledge-gap-journey-plans-view";
+import {
+  fetchKnowledgeGapJourneyPlans,
+  type KnowledgeGapJourneyPlanInput,
+} from "@/lib/knowledge-gap-journey-plans-view";
 import {
   getKnowledgeGapJourneyLifecycle,
   summarizeKnowledgeGapJourneyEvidence,
@@ -42,12 +45,17 @@ export function KnowledgeJourneyLibrary({
   const [domainFilter, setDomainFilter] = useState<CoverageDomainId | "all">("all");
   const [levelFilter, setLevelFilter] = useState<KnowledgeLevel | "all">("all");
   const [evidenceFilter, setEvidenceFilter] = useState<EvidenceFilter>("all");
+  const requestBody = useMemo(() => {
+    if (!opened || !canCheckVersions) return null;
+    const eligible: KnowledgeGapJourneyPlanInput[] = journeys
+      .filter((journey) => journey.target.id.length <= MAX_KNOWLEDGE_ID_LENGTH)
+      .map((journey) => ({ targetId: journey.target.id, minutes: journey.totalMinutes }))
+      .sort((left, right) => left.targetId.localeCompare(right.targetId));
+    return eligible.length > 0 ? JSON.stringify({ journeys: eligible, knownIds }) : null;
+  }, [canCheckVersions, journeys, knownIds, opened]);
 
   useEffect(() => {
-    const eligible = journeys.filter(
-      (journey) => journey.target.id.length <= MAX_KNOWLEDGE_ID_LENGTH
-    );
-    if (!opened || !canCheckVersions || eligible.length === 0) {
+    if (!requestBody) {
       setVersionState("idle");
       setPlans(new Map());
       return;
@@ -55,14 +63,7 @@ export function KnowledgeJourneyLibrary({
     const controller = new AbortController();
     setPlans(new Map());
     setVersionState("loading");
-    void fetchKnowledgeGapJourneyPlans(
-      eligible.map((journey) => ({
-        targetId: journey.target.id,
-        minutes: journey.totalMinutes,
-      })),
-      knownIds,
-      controller.signal
-    )
+    void fetchKnowledgeGapJourneyPlans(requestBody, controller.signal)
       .then((view) => {
         if (controller.signal.aborted) return;
         setPlans(new Map(view.plans.map((plan) => [plan.target.id, plan])));
@@ -72,7 +73,7 @@ export function KnowledgeJourneyLibrary({
         if (!controller.signal.aborted) setVersionState("failed");
       });
     return () => controller.abort();
-  }, [canCheckVersions, journeys, knownIds, opened]);
+  }, [requestBody]);
 
   const domains = useMemo(
     () =>
@@ -81,6 +82,10 @@ export function KnowledgeJourneyLibrary({
       ),
     [journeys]
   );
+  useEffect(() => {
+    if (domainFilter !== "all" && !domains.includes(domainFilter)) setDomainFilter("all");
+  }, [domainFilter, domains]);
+
   const items = useMemo(
     () =>
       journeys.map((journey) => {
@@ -226,7 +231,11 @@ export function KnowledgeJourneyLibrary({
             <div className="grid gap-3 px-4 py-4 sm:px-6 lg:grid-cols-2">
               {filteredItems.map((item) => (
                 <KnowledgeJourneyLibraryCard
-                  key={item.journey.target.id}
+                  key={JSON.stringify([
+                    item.journey.target.id,
+                    item.journey.capturedAt,
+                    item.journey.updatedAt,
+                  ])}
                   journey={item.journey}
                   plan={item.plan}
                   masteredIds={masteredIds}

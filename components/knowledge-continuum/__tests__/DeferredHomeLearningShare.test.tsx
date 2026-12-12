@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { StrictMode, type AnchorHTMLAttributes } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as getPlanner } from "@/app/api/knowledge-continuum/planner/route";
@@ -86,6 +86,61 @@ describe("cold-opening a homepage learning route", () => {
       "/api/knowledge-continuum/confluences"
     );
     expect(scroll.mock.contexts).toContain(document.getElementById("knowledge-continuum"));
+  });
+
+  it("restores the shared planner tab and its settings on history traversal", async () => {
+    openHome(darwinShare + planSettings);
+    await screen.findByText(/从 L2 人工骨架出发 · 1 步.*共 20 分钟/);
+    fireEvent.click(screen.getByRole("tab", { name: /多学科汇流/ }));
+    expect(screen.getByRole("tab", { name: /多学科汇流/ }).getAttribute("aria-selected")).toBe(
+      "true"
+    );
+    const panel = screen.getByRole("tabpanel");
+    fireEvent.click(within(panel).getByRole("button"));
+    fireEvent.click(await within(panel).findByRole("link", { name: /AI 治理/ }));
+    expect(new URLSearchParams(location.search).get("confluence")).toBe("ai-governance");
+    act(() => {
+      window.history.replaceState({}, "", darwinShare);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
+    const planner = screen.getByRole("tab", { name: /地形与路线/ });
+    expect(planner.getAttribute("aria-selected")).toBe("true");
+    await within(screen.getByRole("tabpanel")).findByText(/从 L1 人工骨架出发 · 2 步.*共 45 分钟/);
+  });
+
+  it("keeps the displayed route in the address bar when returning from a confluence", async () => {
+    openHome(darwinShare + planSettings + "&view=compact");
+    await screen.findByText(/从 L2 人工骨架出发 · 1 步.*共 20 分钟/);
+    const confluence = screen.getByRole("tab", { name: /多学科汇流/ });
+    fireEvent.click(confluence);
+    const panel = screen.getByRole("tabpanel");
+    fireEvent.click(within(panel).getByRole("button"));
+    fireEvent.click(await within(panel).findByRole("link", { name: /AI 治理/ }));
+    await within(panel).findByRole("heading", { level: 4, name: /^怎样让 AI/ });
+    fireEvent.click(screen.getByRole("tab", { name: /地形与路线/ }));
+    const url = new URL(window.location.href);
+    expect(url.searchParams.has("confluence")).toBe(false);
+    expect(url.searchParams.get("learnTarget")).toBe("lifescience:darwin");
+    expect(url.searchParams.get("view")).toBe("compact");
+    expect(url.hash).toBe("#knowledge-continuum");
+    fireEvent.click(screen.getByRole("button", { name: "策展问题" }));
+    const curated = window.location.href;
+    fireEvent.click(confluence);
+    expect(new URL(window.location.href).searchParams.get("confluence")).toBe("ai-governance");
+    act(() => {
+      window.history.replaceState({}, "", curated);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
+    expect(screen.getByRole("tab", { name: /地形与路线/ }).getAttribute("aria-selected")).toBe(
+      "true"
+    );
+    expect(within(screen.getByRole("tabpanel")).getByLabelText("目标问题")).toBeTruthy();
+    cleanup();
+    openHome(curated);
+    await screen.findByLabelText("目标问题");
+    expect(screen.getByRole("tab", { name: /地形与路线/ }).getAttribute("aria-selected")).toBe(
+      "true"
+    );
   });
 
   it.each([

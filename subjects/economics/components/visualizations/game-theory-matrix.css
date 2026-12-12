@@ -1,0 +1,20 @@
+@layer components {
+  .economics-root .game-cell {
+    background: var(--color-bg-elevated);
+    padding: var(--space-sm) var(--space-md);
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-body-sm);
+    transition: background var(--duration-fast) var(--ease-smooth);
+    cursor: pointer;
+  }
+
+  .economics-root .game-cell:hover {
+    background: color-mix(in oklab, var(--color-accent-gold) 10%, var(--color-bg-elevated));
+  }
+
+  .economics-root .game-cell.nash-equilibrium {
+    background: color-mix(in oklab, var(--color-accent-green) 15%, var(--color-bg-elevated));
+    border: 1px solid rgba(107, 174, 138, 0.3);
+  }
+}

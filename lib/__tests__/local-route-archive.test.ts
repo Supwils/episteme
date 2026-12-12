@@ -16,6 +16,9 @@ import {
   importKnowledgeGapJourneyArchive,
   migrateSavedKnowledgeGapJourney,
   removeKnowledgeGapJourney,
+  retryKnowledgeGapJourneyWrites,
+  saveKnowledgeGapJourney,
+  usePendingKnowledgeGapJourneyWrites,
   resetKnowledgeGapJourneys,
   setKnowledgeGapCheckpoint,
   setKnowledgeGapCheckpointNote,
@@ -108,6 +111,133 @@ describe("journey storage", () => {
   function persistedJourneys(): Record<string, KnowledgeGapJourney> {
     return JSON.parse(window.localStorage.getItem(KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY)!).journeys;
   }
+
+  it("does not let a replayed checkbox mask someone else's note before deletion", () => {
+    importKnowledgeGapJourneyArchive({ journeys: [journey] }, "keep-existing");
+    const write = vi.spyOn(localStorage, "setItem").mockImplementation(() => {
+      throw new Error("quota");
+    });
+    setKnowledgeGapCheckpoint(journey, stepId, "reading", true);
+    removeKnowledgeGapJourney(journey.target.id);
+    write.mockRestore();
+    writeFromOtherTab(withRemoteNote);
+    retryKnowledgeGapJourneyWrites();
+    expect(persistedJourneys()[journey.target.id]?.checkpoints[stepId]?.note).toBe("另页笔记");
+  });
+
+  it("preserves a recreated route when a failed deletion is retried", () => {
+    importKnowledgeGapJourneyArchive({ journeys: [journey] }, "keep-existing");
+    const write = vi.spyOn(localStorage, "setItem").mockImplementationOnce(() => {
+      throw new Error("quota");
+    });
+    removeKnowledgeGapJourney(journey.target.id);
+    write.mockRestore();
+    const replacement = { ...withRemoteNote, capturedAt: withRemoteNote.updatedAt };
+    writeFromOtherTab(replacement);
+    retryKnowledgeGapJourneyWrites();
+    expect(persistedJourneys()[journey.target.id]).toEqual(replacement);
+  });
+
+  it("does not clear routes saved in another tab after a failed reset", () => {
+    importKnowledgeGapJourneyArchive({ journeys: [journey] }, "keep-existing");
+    const write = vi.spyOn(localStorage, "setItem").mockImplementationOnce(() => {
+      throw new Error("quota");
+    });
+    resetKnowledgeGapJourneys();
+    write.mockRestore();
+    writeFromOtherTab(journey, other);
+    retryKnowledgeGapJourneyWrites();
+    expect(Object.values(persistedJourneys())).toEqual([other]);
+  });
+
+  it("refreshes journeys when the first reader subscribes", () => {
+    writeFromOtherTab(journey);
+    const hook = renderHook(() => useKnowledgeGapJourney(journey.target.id));
+    expect(hook.result.current).toEqual(journey);
+    hook.unmount();
+  });
+
+  it("keeps conflicting notes available locally without overwriting the other tab", () => {
+    importKnowledgeGapJourneyArchive({ journeys: [journey] }, "keep-existing");
+    const hook = renderHook(() => ({
+      route: useKnowledgeGapJourney(journey.target.id),
+      pending: usePendingKnowledgeGapJourneyWrites(),
+    }));
+    const write = vi.spyOn(localStorage, "setItem").mockImplementation(() => {
+      throw new Error("quota");
+    });
+    act(() => setKnowledgeGapCheckpointNote(journey, stepId, "草稿"));
+    write.mockRestore();
+    writeFromOtherTab(withRemoteNote);
+    act(retryKnowledgeGapJourneyWrites);
+    expect(persistedJourneys()[journey.target.id]).toEqual(withRemoteNote);
+    expect(hook.result.current.route?.checkpoints[stepId]?.note).toBe("草稿");
+    expect(hook.result.current.pending).toBe(true);
+    hook.unmount();
+    writeFromOtherTab(journey);
+    retryKnowledgeGapJourneyWrites();
+  });
+
+  it("retains a draft when another tab fills the last slot", () => {
+    const plan = buildCatalogKnowledgeGapPlan(journey.target.id, [], 45);
+    const hook = renderHook(() => useKnowledgeGapJourney(journey.target.id));
+    const write = vi.spyOn(localStorage, "setItem").mockImplementation(() => {
+      throw new Error("quota");
+    });
+    act(() => saveKnowledgeGapJourney(plan));
+    act(() => setKnowledgeGapCheckpointNote(hook.result.current!, stepId, "新路线备注"));
+    write.mockRestore();
+    const full = Array.from({ length: MAX_KNOWLEDGE_GAP_JOURNEYS }, (_, i) => ({
+      ...other,
+      target: { ...other.target, id: String(i) },
+    }));
+    writeFromOtherTab(...full);
+    act(() => window.dispatchEvent(new StorageEvent("storage")));
+    act(retryKnowledgeGapJourneyWrites);
+    expect(hook.result.current?.checkpoints[stepId]?.note).toBe("新路线备注");
+    expect(Object.keys(persistedJourneys())).toHaveLength(full.length);
+    writeFromOtherTab(...full.slice(1));
+    act(retryKnowledgeGapJourneyWrites);
+    expect(persistedJourneys()[journey.target.id]?.checkpoints[stepId]?.note).toBe("新路线备注");
+    hook.unmount();
+  });
+
+  it("can discard a pending route at capacity and still replay an unrelated checkbox", () => {
+    const plan = buildCatalogKnowledgeGapPlan(journey.target.id, [], 45);
+    importKnowledgeGapJourneyArchive({ journeys: [other] }, "keep-existing");
+    const hook = renderHook(() => useKnowledgeGapJourney(journey.target.id));
+    const write = vi.spyOn(localStorage, "setItem").mockImplementation(() => {
+      throw new Error("quota");
+    });
+    act(() => saveKnowledgeGapJourney(plan));
+    act(() => setKnowledgeGapCheckpointNote(hook.result.current!, stepId, "临时备注"));
+    const otherStep = other.steps[0]!.id;
+    act(() => setKnowledgeGapCheckpoint(other, otherStep, "reading", true));
+    write.mockRestore();
+    const rest = Array.from({ length: MAX_KNOWLEDGE_GAP_JOURNEYS - 1 }, (_, index) => ({
+      ...other,
+      target: { ...other.target, id: String(index) },
+    }));
+    writeFromOtherTab(other, ...rest);
+    act(retryKnowledgeGapJourneyWrites);
+    act(() => removeKnowledgeGapJourney(journey.target.id));
+    expect(persistedJourneys()[other.target.id]?.checkpoints[otherStep]?.reading).toBe(true);
+    expect(Object.keys(persistedJourneys())).toHaveLength(MAX_KNOWLEDGE_GAP_JOURNEYS);
+    hook.unmount();
+  });
+
+  it("can remove a pending journey after coalescing edits in a different order", () => {
+    importKnowledgeGapJourneyArchive({ journeys: [journey] }, "keep-existing");
+    const write = vi.spyOn(localStorage, "setItem").mockImplementation(() => {
+      throw new Error("quota");
+    });
+    setKnowledgeGapCheckpoint(journey, stepId, "reading", true);
+    setKnowledgeGapCheckpoint(journey, journey.steps[1]!.id, "reading", true);
+    setKnowledgeGapCheckpoint(journey, stepId, "reading", false);
+    write.mockRestore();
+    removeKnowledgeGapJourney(journey.target.id);
+    expect(Object.keys(persistedJourneys())).toHaveLength(0);
+  });
 
   it("merges a checkbox with the latest note and routes before the storage event arrives", () => {
     importKnowledgeGapJourneyArchive({ journeys: [journey] }, "keep-existing");
@@ -211,6 +341,13 @@ describe("service snapshot storage", () => {
   function persistedSnapshots(): AdolescentServiceLabSnapshot[] {
     return JSON.parse(window.localStorage.getItem(ADOLESCENT_SERVICE_LAB_STORAGE_KEY)!).snapshots;
   }
+
+  it("loads the latest snapshots when the lab opens after storage changed", () => {
+    writeFromOtherTab([otherTab]);
+    const hook = renderHook(useAdolescentServiceLabSnapshots);
+    expect(hook.result.current).toEqual([otherTab]);
+    hook.unmount();
+  });
 
   it("keeps another tab's save and removal before its storage event arrives", () => {
     importAdolescentServiceLabSnapshots([original]);

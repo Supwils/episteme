@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { lifeScienceKB } from "@/lib/life-science-kb";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { TableOfContents } from "@/components/TableOfContents";
-import { ArticleLayout } from "@/components/ArticleLayout";
+import { ArticleLayoutWithPlate } from "@/components/article-visuals/ArticleLayoutWithPlate";
 import Breadcrumb from "@/components/Breadcrumb";
 import { SITE_URL } from "@/lib/constants";
 import { redirectIfMerged } from "@/lib/merged-articles";
@@ -69,7 +69,7 @@ export default async function LifeScienceKnowledgeArticlePage({ params }: Props)
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <ArticleLayout
+      <ArticleLayoutWithPlate
         domain="life-science"
         backHref="/life-science/knowledge-base"
         backLabel="← 返回知识库"
@@ -98,7 +98,7 @@ export default async function LifeScienceKnowledgeArticlePage({ params }: Props)
         sidebar={<TableOfContents accentColor={ACCENT} />}
       >
         <MarkdownRenderer domain="life-science" content={article.content} accentColor={ACCENT} />
-      </ArticleLayout>
+      </ArticleLayoutWithPlate>
     </>
   );
 }

@@ -1,5 +1,17 @@
 @import "../shared-animations.css";
 
+/* Independently compiled simulator sheets consume these tokens at runtime. */
+@theme static {
+  --color-info: #5a9ad8;
+  --font-sans:
+    var(--font-space-grotesk), "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
+    system-ui, sans-serif;
+  --text-body-sm: 0.875rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-xl: 2rem;
+}
+
 @theme {
   /* ── Surface hierarchy — Observatory (dark, default) ──────────────── */
   --color-bg-deep: #0a0f18;
@@ -34,7 +46,6 @@
   --color-success-dim: rgba(107, 174, 138, 0.15);
   --color-warning: #e8a840;
   --color-warning-dim: rgba(232, 168, 64, 0.15);
-  --color-info: #5a9ad8;
   --color-info-dim: rgba(90, 154, 216, 0.15);
   --color-danger: #d85a5a;
   --color-danger-dim: rgba(216, 90, 90, 0.15);
@@ -72,9 +83,6 @@
   );
 
   /* ── Typography stacks ────────────────────────────────────────────── */
-  --font-sans:
-    var(--font-space-grotesk), "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
-    system-ui, sans-serif;
   --font-display:
     var(--font-space-grotesk), "Space Grotesk", "Noto Sans SC", "PingFang SC", "Songti SC",
     sans-serif;
@@ -92,7 +100,6 @@
   --text-display-sm: 1.75rem;
   --text-body-lg: 1.25rem;
   --text-body-base: 1rem;
-  --text-body-sm: 0.875rem;
   --text-caption: 0.75rem;
   --text-mono-code: 0.9375rem;
   --text-mono-label: 0.6875rem;
@@ -116,10 +123,7 @@
   /* ── Spacing Scale ────────────────────────────────────────────────── */
   --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
-  --space-sm: 0.75rem;
-  --space-md: 1rem;
   --space-lg: 1.5rem;
-  --space-xl: 2rem;
   --space-2xl: 3rem;
   --space-3xl: 4rem;
   --space-4xl: 6rem;
@@ -326,46 +330,6 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 @layer components {
-  /* ── Glass Morphism ───────────────────────────────────────────────── */
-
-  .economics-root .glass {
-    background: color-mix(in oklab, var(--color-bg-panel) 60%, transparent);
-    border: 1px solid var(--color-border-faint);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-  }
-
-  .glow-copper {
-    box-shadow: var(--glow-copper);
-  }
-
-  /* ── Info Card ────────────────────────────────────────────────────── */
-
-  .economics-root .info-card {
-    position: relative;
-    padding: var(--space-lg);
-    margin: var(--space-xl) 0;
-    background: var(--color-bg-elevated);
-    border: 1px solid var(--color-border-faint);
-    border-left: 3px solid var(--color-info);
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  }
-
-  .economics-root .info-card-green {
-    border-left-color: var(--color-accent-green);
-    background: linear-gradient(90deg, rgba(107, 174, 138, 0.04) 0%, var(--color-bg-elevated) 30%);
-  }
-
-  .economics-root .info-card-title {
-    font-family: var(--font-sans);
-    font-size: var(--text-body-sm);
-    font-weight: 600;
-    color: var(--color-fg-primary);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    margin-bottom: var(--space-xs);
-  }
-
   /* ── Badge / Tag ──────────────────────────────────────────────────── */
 
   .economics-root .badge {
@@ -512,25 +476,6 @@
 
   .economics-root .sim-button:active {
     transform: scale(0.97);
-  }
-
-  .economics-root .game-cell {
-    background: var(--color-bg-elevated);
-    padding: var(--space-sm) var(--space-md);
-    text-align: center;
-    font-family: var(--font-mono);
-    font-size: var(--text-body-sm);
-    transition: background var(--duration-fast) var(--ease-smooth);
-    cursor: pointer;
-  }
-
-  .economics-root .game-cell:hover {
-    background: color-mix(in oklab, var(--color-accent-gold) 10%, var(--color-bg-elevated));
-  }
-
-  .economics-root .game-cell.nash-equilibrium {
-    background: color-mix(in oklab, var(--color-accent-green) 15%, var(--color-bg-elevated));
-    border: 1px solid rgba(107, 174, 138, 0.3);
   }
 }
 

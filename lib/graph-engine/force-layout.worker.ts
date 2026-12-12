@@ -1,3 +1,4 @@
+import { ForceLayout } from "./force-layout";
 import type { LayoutNode, LayoutEdge, LayoutConfig } from "./types";
 
 type WorkerRequest = {
@@ -15,10 +16,9 @@ type WorkerResponse = {
   positions: [string, { x: number; y: number }][];
 };
 
-self.onmessage = async (e: MessageEvent<WorkerRequest>) => {
+self.onmessage = (e: MessageEvent<WorkerRequest>) => {
   const { id, nodes, edges, config } = e.data;
 
-  const { ForceLayout } = await import("./force-layout");
   const layout = new ForceLayout(nodes, edges, config);
   layout.runToStability();
 
@@ -26,4 +26,5 @@ self.onmessage = async (e: MessageEvent<WorkerRequest>) => {
 
   const response: WorkerResponse = { type: "result", id, positions };
   self.postMessage(response);
+  self.close();
 };

@@ -100,7 +100,7 @@ export default function VeilOfIgnorance() {
           </span>
         </div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           {phase === "design" ? (
             <motion.div
               key="design"

@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AnchorHTMLAttributes } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { ReadingShelf } from "@/components/portal/ReadingShelf";
 import { ReadingPathBar } from "@/components/ReadingPathBar";
 import { READING_GUIDES } from "@/lib/reading-guides";
@@ -9,6 +10,7 @@ import { READING_PATHS } from "@/lib/reading-paths";
 import { RouteFinder } from "../RouteFinder";
 import { metadata as indexMetadata } from "../layout";
 import ReadingPathPage, { generateMetadata } from "../[slug]/page";
+import FilteredReadingPage from "../find/page";
 
 const nav = vi.hoisted(() => ({ pathname: "/", params: new URLSearchParams() }));
 vi.mock("next/navigation", () => ({
@@ -50,6 +52,7 @@ describe("reading journeys", () => {
   });
   it("recovers a shared search, opens the matching chapter and clears back to the directory", async () => {
     window.history.replaceState(null, "", "/read?q=教育学%20评估&view=compact");
+    nav.params = new URLSearchParams(window.location.search);
     const view = render(
       <RouteFinder>
         <nav aria-label="完整路线目录" />
@@ -69,6 +72,43 @@ describe("reading journeys", () => {
     expect(view.getByRole("navigation", { name: "完整路线目录" })).toBeTruthy();
     expect(new URL(window.location.href).search).toBe("?view=compact");
     window.history.replaceState(null, "", "/");
+  });
+
+  it("returns matching chapters in the HTML requested by the native form", async () => {
+    const html = renderToStaticMarkup(
+      await FilteredReadingPage({ searchParams: Promise.resolve({ q: " 教育学 评估 " }) })
+    );
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    expect(doc.querySelector("form")?.getAttribute("action")).toBe("/read#route-finder");
+    expect(doc.querySelector("input[name=q]")?.getAttribute("value")).toBe("教育学 评估");
+    expect(html).toContain("第 6 章");
+    const expected = READING_PATHS.find((path) => path.slug === "from-learning-to-comparison")!;
+    expect(html).toContain(`${expected.steps[5]!.href}?path=${expected.slug}&amp;step=6`);
+  });
+
+  it("clears the input and results when a same-page link removes the query", async () => {
+    nav.params = new URLSearchParams({ q: "图灵" });
+    const directory = (
+      <RouteFinder>
+        <nav aria-label="完整路线目录" />
+      </RouteFinder>
+    );
+    const view = render(directory);
+    await view.findByRole("region", { name: "路线查找结果" });
+    nav.params = new URLSearchParams();
+    view.rerender(
+      <RouteFinder>
+        <nav aria-label="完整路线目录" />
+      </RouteFinder>
+    );
+    expect((view.getByRole("searchbox") as HTMLInputElement).value).toBe("");
+    expect(view.getByRole("navigation", { name: "完整路线目录" })).toBeTruthy();
+    const input = view.getByRole("searchbox") as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "未提交的搜索" } });
+    window.history.replaceState(null, "", "/read#route-finder");
+    act(() => window.dispatchEvent(new PopStateEvent("popstate")));
+    expect(input.value).toBe("");
+    expect(view.getByRole("navigation", { name: "完整路线目录" })).toBeTruthy();
   });
 
   it("offers each route by subject and opens the preview chapters in sequence", () => {

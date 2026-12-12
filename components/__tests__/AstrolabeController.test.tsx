@@ -83,3 +83,30 @@ describe("astrolabe link activation", () => {
     expect(router.push.mock.calls).toEqual([["/philosophy"]]);
   });
 });
+
+it("releases a stalled readout request on timeout and the retry on unmount", async () => {
+  vi.useFakeTimers();
+  const signals: AbortSignal[] = [];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((_url: string, options?: RequestInit) => {
+      if (options?.signal) signals.push(options.signal);
+      return new Promise<Response>(() => {});
+    })
+  );
+  try {
+    const { philosophy } = renderDial();
+    fireEvent.pointerOver(philosophy, { pointerType: "mouse" });
+    await act(() => vi.advanceTimersByTimeAsync(15_000));
+    expect(signals[0]?.aborted).toBe(true);
+    const retry = Array.from(document.querySelectorAll("button")).find(
+      (b) => b.textContent === "重新读取"
+    )!;
+    fireEvent.click(retry);
+    expect(signals[1]?.aborted).toBe(false);
+    cleanup();
+    expect(signals[1]?.aborted).toBe(true);
+  } finally {
+    vi.useRealTimers();
+  }
+});

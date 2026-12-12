@@ -209,6 +209,37 @@ describe("KnowledgeLearningPlanner", () => {
     expect(fetchTarget).toHaveBeenCalledTimes(2);
   });
 
+  it("discards a pending selection when going back to the route already on screen", async () => {
+    const firstUrl = `/?learn=all&learnTarget=${encodeURIComponent(aiEthics.id)}`;
+    window.history.replaceState({}, "", firstUrl);
+    let finishSelection!: (value: Response) => void;
+    const pending = new Promise<Response>((resolve) => {
+      finishSelection = resolve;
+    });
+    vi.stubGlobal("fetch", async (input: string) => {
+      const id = new URL(input, window.location.href).searchParams.get("id");
+      if (id === aiEthics.id) return Response.json({ target: aiEthics });
+      if (id === bodyEvidence.id) return pending;
+      return Response.json({ results: [toKnowledgeTargetSearchResult(bodyEvidence)] });
+    });
+    render(<KnowledgeLearningPlanner catalog={catalog} terrain={terrain} />);
+    await screen.findAllByRole("heading", { name: aiEthics.label });
+    const restoredUrl = window.location.href;
+    window.history.pushState({}, "", `${restoredUrl}#knowledge-continuum`);
+    const search = screen.getByRole("combobox", { name: "搜索全部知识节点" });
+    fireEvent.focus(search);
+    fireEvent.change(search, { target: { value: bodyEvidence.label } });
+    fireEvent.click(await screen.findByRole("option", { name: new RegExp(bodyEvidence.label) }));
+    expect(screen.getByText("正在构建节点接入路线…")).toBeTruthy();
+    act(() => {
+      window.history.replaceState({}, "", restoredUrl);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
+    await act(async () => finishSelection(Response.json({ target: bodyEvidence })));
+    expect(window.location.href).toBe(restoredUrl);
+    expect(screen.getAllByRole("heading", { name: aiEthics.label }).length).toBeGreaterThan(0);
+  });
+
   it("reports a target search failure without an unhandled rejection", async () => {
     vi.stubGlobal(
       "fetch",
@@ -390,6 +421,7 @@ describe("KnowledgeLearningPlanner", () => {
       learn: "all",
       learnTarget: bodyEvidence.id,
       learnAnchor: alternative.anchorNodeId,
+      learnLevel: "2",
       view: "compact",
     });
     window.history.replaceState({}, "", `/?${params}#learning-planner`);
@@ -406,6 +438,7 @@ describe("KnowledgeLearningPlanner", () => {
     render(<KnowledgeLearningPlanner catalog={catalog} terrain={terrain} />);
 
     expect((await screen.findByRole("alert")).textContent).toContain("暂时");
+    expect(screen.queryByRole("button", { name: "复制当前路线链接" })).toBeNull();
     expect(window.location.href).toBe(originalHref);
     expect(JSON.parse(window.localStorage.getItem("uk-learning-target-selection")!)).toEqual(
       storedTarget
@@ -421,6 +454,7 @@ describe("KnowledgeLearningPlanner", () => {
       name: `选择锚点“${alternative.anchorLabel}”`,
     });
     expect(alternativeButton.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: "复制当前路线链接" })).toBeTruthy();
     expect(fetchTarget).toHaveBeenCalledTimes(2);
     expect(fetchTarget.mock.calls[0]).toEqual(fetchTarget.mock.calls[1]);
     expect(window.location.hash).toBe("#learning-planner");
@@ -432,6 +466,27 @@ describe("KnowledgeLearningPlanner", () => {
       targetId: bodyEvidence.id,
       anchorNodeId: alternative.anchorNodeId,
     });
+  });
+
+  it("retires a manual copy when the reader changes the route's time budget", async () => {
+    window.history.replaceState({}, "", "/?learnTarget=lifescience%3Adarwin&learnMinutes=20");
+    vi.stubGlobal("fetch", (path: string) =>
+      getLearningTarget(new Request(new URL(path, window.location.href)))
+    );
+    vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("unavailable"));
+    render(<KnowledgeLearningPlanner catalog={catalog} terrain={terrain} />);
+    fireEvent.click(await screen.findByRole("button", { name: "复制当前路线链接" }));
+    const manual = await screen.findByRole<HTMLInputElement>("textbox", {
+      name: "手动复制路线链接",
+    });
+    expect(new URL(manual.value).searchParams.get("learnMinutes")).toBe("20");
+    fireEvent.click(screen.getByRole("button", { name: "90 分钟" }));
+    expect(screen.queryByRole("textbox", { name: "手动复制路线链接" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "复制当前路线链接" }));
+    const updated = await screen.findByRole<HTMLInputElement>("textbox", {
+      name: "手动复制路线链接",
+    });
+    expect(new URL(updated.value).searchParams.get("learnMinutes")).toBe("90");
   });
 
   it("offers target reselection for a confirmed missing shared node", async () => {

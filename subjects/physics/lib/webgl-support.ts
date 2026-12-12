@@ -1,6 +1,6 @@
 /**
  * Client-side WebGL capability probe. The immersive universe mounts a full
- * R3F <Canvas>; on devices or browsers where WebGL is unavailable (disabled,
+ * R3F <Canvas>; on devices or browsers where WebGL 2 is unavailable (disabled,
  * blocklisted GPU, headless) that canvas paints nothing and the user faces a
  * black void. We probe first and fall back to the handwritten SVG tour instead.
  *
@@ -11,7 +11,7 @@ export function detectWebGLSupport(): boolean {
   if (typeof document === "undefined") return false;
   try {
     const canvas = document.createElement("canvas");
-    const gl = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
+    const gl = canvas.getContext("webgl2");
     if (!gl) return false;
     // A context can be handed back already lost (GPU reset, driver refusal).
     return gl.isContextLost() !== true;

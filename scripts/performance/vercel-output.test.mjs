@@ -179,6 +179,24 @@ describe("the actual Vercel deployment payload", () => {
     expect(audit().fingerprint).not.toBe(changedPage);
   });
 
+  it("requires referenced prerender bodies in ordinary page and API packages", () => {
+    for (const [route, file] of [
+      ["index", "index.prerender-fallback.html"],
+      ["api/knowledge-continuum/coverage", "coverage.prerender-fallback.body"],
+    ]) {
+      prerenderFallback(route, file);
+      expect(audit().errors.join("\n")).toContain(
+        route + ": cannot verify packaged prerender fallback"
+      );
+      write(`.vercel/output/functions/${dirname(route)}/${file}`, "prerendered response");
+    }
+    write(".vercel/output/functions/no-static-response.prerender-config.json", {
+      type: "Prerender",
+      fallback: null,
+    });
+    expect(audit().errors).toEqual([]);
+  });
+
   it("compares the referenced packaged metadata fallback with the Next body", () => {
     const body = readFileSync(join(root, ".next/server/app/sitemap.xml.body"), "utf8");
     write(".vercel/output/functions/sitemap.xml.prerender-fallback.body", "<urlset />");

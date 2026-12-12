@@ -371,10 +371,65 @@ const CONTEXT_RELATIONS: readonly ReviewedLearningRelation[] = [
   }),
 ];
 
+const ANALYSIS_RELATION_DEFINITIONS = [
+  ["number-line", "concepts/limit", "极限用数轴上的距离和去心邻域描述输入怎样逼近指定点。"],
+  ["limit", "concepts/derivative", "导数由差商取极限定义，比较两个方向的极限可以检验不可导点。"],
+  ["limit", "concepts/integral", "定积分用划分逐渐加细时的和式极限描述累积量。"],
+  ["complex-number", "concepts/complex-analysis", "复差商要求理解复数运算、复平面中的方向和模。"],
+  [
+    "derivative",
+    "concepts/complex-analysis",
+    "读者先理解差商，再比较复差商沿不同方向能否得到同一个极限。",
+  ],
+  [
+    "integral",
+    "concepts/complex-analysis",
+    "正文用闭曲线积分建立柯西积分公式，并用留数计算实积分。",
+  ],
+  [
+    "complex-number",
+    "theorems/fundamental-theorem-of-algebra",
+    "定理用复数域表达多项式根的存在性，并解释复根的重数。",
+  ],
+  [
+    "complex-analysis",
+    "theorems/fundamental-theorem-of-algebra",
+    "全纯函数和刘维尔定理支撑正文中的一种证明。",
+    "recommended-background",
+  ],
+] as const;
+
+const ANALYSIS_RELATIONS: readonly ReviewedLearningRelation[] = ANALYSIS_RELATION_DEFINITIONS.map(
+  ([source, targetPath, rationale, role]): ReviewedLearningRelation => {
+    const target = targetPath.slice(targetPath.lastIndexOf("/") + 1);
+    return {
+      id: `analysis-foundations-v1:${source}->${target}`,
+      sourceId: `mathematics:${source}`,
+      targetId: `mathematics:${target}`,
+      role: role ?? "required-prerequisite",
+      rationale,
+      reviewBasis: "content-dependency",
+      reviewStatus: "reviewed",
+      reviewedAt: "2026-12-09",
+      releaseId: "analysis-foundations-v1",
+      version: "1.0.0",
+      evidence: [
+        {
+          kind: "editorial-audit",
+          ref: `mathematics/${targetPath}`,
+          label: "逐篇核对正文中的定义与算例",
+          href: `/mathematics/${targetPath}`,
+        },
+      ],
+    };
+  }
+);
+
 export const REVIEWED_LEARNING_RELATIONS: readonly ReviewedLearningRelation[] = [
   ...REQUIRED_RELATIONS,
   ...CONTEXT_RELATIONS,
   ...CONFLUENCE_MULTIPARENT_RELATIONS,
+  ...ANALYSIS_RELATIONS,
 ];
 
 export const REVIEWED_REQUIRED_PREREQUISITES = new Map<string, readonly string[]>();

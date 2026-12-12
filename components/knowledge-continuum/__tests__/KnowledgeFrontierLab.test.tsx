@@ -4,11 +4,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildKnowledgeFrontierView } from "@/lib/knowledge-frontier-catalog";
 import { buildCatalogKnowledgeGapPlan } from "@/lib/knowledge-gap-plan-catalog";
 import {
+  KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY,
   resetKnowledgeGapJourneys,
   saveKnowledgeGapJourney,
 } from "@/lib/knowledge-gap-journey-store";
 import { resetKnowledgeProfile, setKnowledgeNodeMastered } from "@/lib/knowledge-profile";
 import { KnowledgeFrontierLab } from "../KnowledgeFrontierLab";
+import { KnowledgeGapPlanPanel } from "../KnowledgeGapPlanPanel";
 
 vi.mock("next/link", () => ({
   default: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props} />,
@@ -47,11 +49,41 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
   window.localStorage.clear();
   vi.unstubAllGlobals();
 });
 
 describe("KnowledgeFrontierLab gap routes", () => {
+  it("distinguishes steps outside the selected budget from the allocated prefix", () => {
+    const longPlan = buildCatalogKnowledgeGapPlan("literature:distant-reading", [], 20);
+    render(
+      <KnowledgeGapPlanPanel
+        plan={longPlan}
+        loading={false}
+        failed={false}
+        minutes={20}
+        onMinutesChange={() => {}}
+        masteredIds={new Set()}
+        onConfirmMastered={() => {}}
+        onClose={() => {}}
+      />
+    );
+
+    expect(screen.getByText(/本轮安排前 20 步/)).toBeTruthy();
+    expect(screen.getAllByText("本轮未排入")).toHaveLength(longPlan.steps.length - 20);
+    expect(screen.queryByText("0m")).toBeNull();
+    expect(screen.getAllByText(longPlan.target.label)).toHaveLength(2);
+  });
+  it("names the mastery change before a reader chooses a recommended node", async () => {
+    stubPlanRequest();
+    render(<KnowledgeFrontierLab />);
+    await screen.findByTestId(`frontier-result-${targetId}`);
+    const label = view.recommendations[0]!.label;
+    const matches = screen.getAllByRole("button", { name: new RegExp(label) });
+    expect(matches.some((button) => button.textContent?.includes("确认我已掌握"))).toBe(true);
+  });
+
   it("waits for the new duration before offering to save the route", async () => {
     const requestPlan = stubPlanRequest();
     render(<KnowledgeFrontierLab />);
@@ -69,6 +101,70 @@ describe("KnowledgeFrontierLab gap routes", () => {
     await act(async () => finish(Response.json({ ...plan, totalMinutes: 20 })));
     fireEvent.click(screen.getByRole("button", { name: "保存为学习路线" }));
     expect(screen.getByText(/已记录 0 项证据/).textContent).toContain("20m");
+  });
+
+  it("keeps focus in a route note while a same-target plan refreshes", async () => {
+    const requestPlan = stubPlanRequest();
+    render(<KnowledgeFrontierLab />);
+    await openFromFrontier();
+    fireEvent.click(await screen.findByRole("button", { name: "保存为学习路线" }));
+    const note = screen.getByRole("textbox", { name: /证据备注/ });
+    note.focus();
+    fireEvent.change(note, { target: { value: "正在记录" } });
+
+    await act(async () => setKnowledgeNodeMastered("philosophy:socrates", true));
+
+    expect(requestPlan).toHaveBeenCalledTimes(2);
+    expect(document.activeElement).toBe(note);
+    expect(note).toHaveProperty("value", "正在记录");
+  });
+
+  it("warns that a quota failure left edited evidence only in this page", async () => {
+    stubPlanRequest();
+    render(<KnowledgeFrontierLab />);
+    await openFromFrontier();
+    fireEvent.click(await screen.findByRole("button", { name: "保存为学习路线" }));
+    const key = KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY;
+    const saved = window.localStorage.getItem(key);
+    const write = vi.spyOn(window.localStorage, "setItem").mockImplementation(() => {
+      throw new DOMException("Storage full", "QuotaExceededError");
+    });
+
+    fireEvent.click(screen.getByRole("checkbox", { name: /阅读正文/ }));
+    expect(screen.getByText(/只保留在当前页面/).getAttribute("role")).toBe("alert");
+    expect(window.localStorage.getItem(key)).toBe(saved);
+
+    write.mockRestore();
+    fireEvent.click(screen.getByRole("checkbox", { name: /完成练习/ }));
+    expect(window.localStorage.getItem(key)).toContain('"reading":true,"practice":true');
+    expect(screen.queryByText(/只保留在当前页面/)).toBeNull();
+  });
+
+  it("saves the original note after storage recovers and restores it when the route reopens", async () => {
+    stubPlanRequest();
+    const first = render(<KnowledgeFrontierLab />);
+    await openFromFrontier();
+    fireEvent.click(await screen.findByRole("button", { name: "保存为学习路线" }));
+    const field = screen.getByRole("textbox", { name: /证据备注/ });
+    const note = "断开后仍可继续阅读的笔记";
+    const blocked = vi.spyOn(window.localStorage, "setItem").mockImplementation(() => {
+      throw new DOMException("Storage full", "QuotaExceededError");
+    });
+    fireEvent.change(field, { target: { value: note } });
+    fireEvent.blur(field);
+    const key = KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY;
+    expect(window.localStorage.getItem(key)).not.toContain(note);
+    const retry = screen.getByRole("button", { name: "重试保存路线档案" });
+    fireEvent.click(retry);
+    expect(screen.getByRole("alert").textContent).toContain("浏览器未能保存路线档案");
+    blocked.mockRestore();
+    fireEvent.click(retry);
+    expect(window.localStorage.getItem(key)).toContain(note);
+    expect(screen.queryByRole("alert")).toBeNull();
+    first.unmount();
+    render(<KnowledgeFrontierLab />);
+    await openFromFrontier();
+    expect(await screen.findByRole("textbox", { name: /证据备注/ })).toHaveProperty("value", note);
   });
 
   it("keeps the selected duration when the previous route response arrives last", async () => {
@@ -160,4 +256,110 @@ describe("KnowledgeFrontierLab gap routes", () => {
     await screen.findByRole("heading", { name: heading });
     expect(requestPlan).toHaveBeenCalledTimes(2);
   });
+});
+
+it("warns about unsaved mastery edits and clears the warning after a successful write", async () => {
+  stubPlanRequest();
+  render(<KnowledgeFrontierLab />);
+  const write = vi.spyOn(window.localStorage, "setItem").mockImplementation(() => {
+    throw new DOMException("Storage full", "QuotaExceededError");
+  });
+  await act(async () => setKnowledgeNodeMastered(targetId, true));
+  expect(screen.getByRole("alert").textContent).toContain("浏览器未能保存掌握记录");
+  expect(screen.getByRole("button", { name: "导出档案" })).toHaveProperty("disabled", false);
+  write.mockRestore();
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "重试保存掌握记录" })));
+  expect(screen.queryByText(/浏览器未能保存掌握记录/)).toBeNull();
+  expect(window.localStorage.getItem("uk-knowledge-profile-v1")).toContain(targetId);
+});
+
+it.each(["使用本机备注", "保留本页备注"])(
+  "resolves a pending note conflict via %s",
+  async (choice) => {
+    stubPlanRequest();
+    render(<KnowledgeFrontierLab />);
+    await openFromFrontier();
+    fireEvent.click(await screen.findByRole("button", { name: "保存为学习路线" }));
+    const field = screen.getByRole("textbox", { name: /证据备注/ });
+    const key = KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY;
+    const write = vi.spyOn(localStorage, "setItem").mockImplementation(() => {
+      throw new Error("quota");
+    });
+    fireEvent.click(screen.getByRole("checkbox", { name: /阅读正文/ }));
+    fireEvent.change(field, { target: { value: "本页草稿" } });
+    fireEvent.blur(field);
+    write.mockRestore();
+    const stored = JSON.parse(localStorage.getItem(key)!);
+    const step = plan.steps[0]!.id;
+    const record = stored.journeys[targetId];
+    record.checkpoints[step] = {
+      reading: false,
+      practice: true,
+      explanation: false,
+      sourceCheck: false,
+      note: "另一页笔记",
+      updatedAt: new Date().toISOString(),
+    };
+    const publish = () => {
+      localStorage.setItem(key, JSON.stringify(stored));
+      act(() => window.dispatchEvent(new StorageEvent("storage", { key })));
+    };
+    publish();
+    expect(screen.getByRole("alert").textContent).toContain("另一页笔记");
+    expect(screen.getByRole("alert").textContent).toContain("本页草稿");
+    record.checkpoints[step].note = "又一次更新";
+    localStorage.setItem(key, JSON.stringify(stored));
+    fireEvent.click(screen.getByRole("button", { name: choice }));
+    expect(screen.getByRole("alert").textContent).toContain("又一次更新");
+    fireEvent.click(screen.getByRole("button", { name: choice }));
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(
+      JSON.parse(localStorage.getItem(key)!).journeys[targetId].checkpoints[step]
+    ).toMatchObject({
+      reading: true,
+      practice: true,
+      note: choice === "使用本机备注" ? "又一次更新" : "本页草稿",
+    });
+  }
+);
+
+it("allows discarding a stranded note after another tab deletes its route", async () => {
+  stubPlanRequest();
+  render(<KnowledgeFrontierLab />);
+  await openFromFrontier();
+  fireEvent.click(await screen.findByRole("button", { name: "保存为学习路线" }));
+  const field = screen.getByRole("textbox", { name: /证据备注/ });
+  const write = vi.spyOn(localStorage, "setItem").mockImplementation(() => {
+    throw new Error("quota");
+  });
+  fireEvent.change(field, { target: { value: "失去路线的备注" } });
+  fireEvent.blur(field);
+  write.mockRestore();
+  localStorage.removeItem(KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY);
+  act(() =>
+    window.dispatchEvent(new StorageEvent("storage", { key: KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY }))
+  );
+  expect(screen.getByRole("alert").textContent).toContain("失去路线的备注");
+  fireEvent.click(screen.getByRole("button", { name: "放弃此备注" }));
+  expect(screen.queryByRole("alert")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "保存为学习路线" }));
+  expect(localStorage.getItem(KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY)).toContain(targetId);
+});
+
+it("keeps an unblurred draft copyable when its route is deleted remotely", async () => {
+  stubPlanRequest();
+  render(<KnowledgeFrontierLab />);
+  await openFromFrontier();
+  fireEvent.click(await screen.findByRole("button", { name: "保存为学习路线" }));
+  const field = screen.getByRole("textbox", { name: /证据备注/ });
+  field.focus();
+  fireEvent.change(field, { target: { value: "还没有移开焦点" } });
+  const key = KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY;
+  localStorage.removeItem(key);
+  act(() => window.dispatchEvent(new StorageEvent("storage", { key })));
+  expect(field.isConnected).toBe(false);
+  expect(screen.queryByRole("alert")?.textContent ?? "").toContain("还没有移开焦点");
+  fireEvent.click(screen.getByRole("button", { name: "放弃此备注" }));
+  expect(screen.queryByRole("alert")).toBeNull();
+  expect(localStorage.getItem(key)).toBeNull();
 });

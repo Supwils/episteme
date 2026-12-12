@@ -210,12 +210,12 @@ export default function AttachmentStyles() {
 
   const handleSvgPointerMove = useCallback(
     (e: React.PointerEvent) => {
-      if (!isDragging) return;
+      if (!showAssessment || !isDragging) return;
       const pt = svgPoint(e.clientX, e.clientY);
       if (!pt) return;
       setUserPos(clampToGrid(pt.x, pt.y));
     },
-    [isDragging, svgPoint, clampToGrid]
+    [isDragging, showAssessment, svgPoint, clampToGrid]
   );
 
   const handleSvgPointerUp = useCallback(() => {
@@ -269,6 +269,8 @@ export default function AttachmentStyles() {
                 onPointerDown={handleSvgPointerDown}
                 onPointerMove={handleSvgPointerMove}
                 onPointerUp={handleSvgPointerUp}
+                onPointerCancel={handleSvgPointerUp}
+                onLostPointerCapture={handleSvgPointerUp}
                 style={{ touchAction: "none" }}
               >
                 <defs>
@@ -379,6 +381,7 @@ export default function AttachmentStyles() {
                   const isActive = activeId === style.id;
                   return (
                     <motion.g
+                      data-reading-reveal
                       key={`label-${style.id}`}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: hasAnimated ? 1 : 0 }}
@@ -542,6 +545,7 @@ export default function AttachmentStyles() {
               <div className="mt-4 flex justify-center">
                 <button
                   onClick={() => {
+                    setIsDragging(false);
                     setShowAssessment((prev) => {
                       if (!prev) {
                         setUserPos({ x: PADDING + HALF / 2, y: PADDING + HALF + HALF / 2 });

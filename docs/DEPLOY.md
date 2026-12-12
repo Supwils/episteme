@@ -26,6 +26,8 @@
 
 Quality 与 Build 并行，Deploy 依赖二者通过。夜间工作流在生产构建上运行 Chromium 桌面和移动视口的功能用例。浏览器发布冒烟由 Build 覆盖，WebKit 和物理运行时分别用 `pnpm test:e2e:webkit`、`pnpm test:e2e:physics` 验证。
 
+缺少锁定版本的 WebKit 时，运行 `pnpm exec playwright install webkit`。使用独立浏览器缓存时，安装和验收共用 `PLAYWRIGHT_BROWSERS_PATH`。
+
 ## 配置要点
 
 - **Vercel 项目**：Framework Next.js，Root Directory 为仓库根目录，Build `pnpm build`，Install `pnpm install`（写在 `vercel.json`）。

@@ -52,3 +52,10 @@ describe("health priority setting teaching model", () => {
     );
   });
 });
+
+it("distinguishes an unaffordable mandatory intervention from an empty feasible portfolio", () => {
+  const assumptions = { "tuberculosis-care": { costMultiplier: 1.25 } };
+  expect(selectPriorityPortfolio(9, 1, true, assumptions)).toMatchObject({ feasible: false });
+  expect(selectPriorityPortfolio(0, 1, false)).toMatchObject({ feasible: true });
+  expect(selectPriorityPortfolio(11, 1, true, assumptions)).toMatchObject({ feasible: true });
+});

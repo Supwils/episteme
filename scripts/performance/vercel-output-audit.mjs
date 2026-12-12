@@ -142,7 +142,8 @@ export function auditVercelOutput(
   // .func payloads. Include every output byte, not only public assets/chunks.
   // Function payloads and upload-time mappings were hashed above; do not walk
   // their many deduplicated aliases again.
-  for (const [name, source] of filesUnder(outputDir, errors, { skipFunctions: true })) {
+  const outputFiles = filesUnder(outputDir, errors, { skipFunctions: true });
+  for (const [name, source] of outputFiles) {
     try {
       fingerprint.update(`output:${name}:${asset(source).hash}\n`);
     } catch {
@@ -181,19 +182,30 @@ export function auditVercelOutput(
     return canonical;
   }
 
-  for (const [route, kind] of [
+  const requiredFallbacks = new Map([
     ["robots.txt", "metadata"],
     ["sitemap.xml", "metadata"],
     ["sprites/seals.svg", "sprite"],
     ["sprites/plates.svg", "sprite"],
-  ]) {
-    if (!functions.has(`${route}.func`)) {
+  ]);
+  const routesWithFallbackConfig = new Set(requiredFallbacks.keys());
+  const suffix = ".prerender-config.json";
+  for (const name of outputFiles.keys()) {
+    if (name.startsWith("functions/") && name.endsWith(suffix)) {
+      routesWithFallbackConfig.add(name.slice("functions/".length, -suffix.length));
+    }
+  }
+  for (const route of routesWithFallbackConfig) {
+    const kind = requiredFallbacks.get(route);
+    if (kind && !functions.has(`${route}.func`)) {
       errors.push(`${route}: missing packaged ${kind} function`);
       continue;
     }
     try {
       const configPath = resolve(functionsDirectory, `${route}.prerender-config.json`);
       const config = JSON.parse(readFileSync(packagedOutputPath(configPath), "utf8"));
+      // On-demand routes legitimately ship without a prebuilt response.
+      if (!kind && config.fallback == null) continue;
       const path = config.fallback?.fsPath;
       if (
         config.type !== "Prerender" ||
@@ -205,12 +217,16 @@ export function auditVercelOutput(
         throw new Error("expected a relative file reference");
       }
       const deployed = packagedOutputPath(resolve(dirname(configPath), path));
+      if (!statSync(deployed).isFile()) throw new Error("fallback is not a file");
+      if (!kind) continue;
       const source = resolve(nextDir, "server/app", `${route}.body`);
       if (asset(deployed).hash !== asset(source).hash) {
         errors.push(`${route}: packaged ${kind} fallback differs from Next`);
       }
     } catch (error) {
-      errors.push(`${route}: cannot verify packaged ${kind} fallback: ${error.message}`);
+      errors.push(
+        `${route}: cannot verify packaged ${kind ?? "prerender"} fallback: ${error.message}`
+      );
     }
   }
 

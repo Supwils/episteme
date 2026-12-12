@@ -31,11 +31,14 @@ afterEach(cleanup);
 
 const worldBounds = { minX: -500, maxX: 1000, minY: 200, maxY: 1200 };
 
-function renderMinimap(onNavigate: (x: number, y: number) => void) {
+function renderMinimap(
+  onNavigate: (x: number, y: number) => void,
+  viewport = { x: 0, y: 0, width: 100, height: 100 }
+) {
   render(
     <GraphMinimap
       nodes={[]}
-      viewport={{ x: 0, y: 0, width: 100, height: 100 }}
+      viewport={viewport}
       worldBounds={worldBounds}
       onNavigate={onNavigate}
     />
@@ -61,5 +64,16 @@ describe("GraphMinimap keyboard activation", () => {
     const onNavigate = vi.fn();
     fireEvent.keyDown(renderMinimap(onNavigate), { key: "a" });
     expect(onNavigate).not.toHaveBeenCalled();
+  });
+
+  it("draws only the part of the viewport inside world bounds", () => {
+    const minimap = renderMinimap(vi.fn(), { x: -600, y: 100, width: 150, height: 150 });
+    expect((minimap.children[1] as HTMLElement).style.width).toBe("5px");
+    expect((minimap.children[1] as HTMLElement).style.height).toBe("5px");
+  });
+
+  it("has no viewport rectangle when the view is entirely outside the world", () => {
+    const minimap = renderMinimap(vi.fn(), { x: -700, y: 240, width: 100, height: 100 });
+    expect(minimap.children).toHaveLength(2);
   });
 });

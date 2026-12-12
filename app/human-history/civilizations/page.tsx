@@ -1,5 +1,6 @@
 import "../styles/pages/civilizations.css";
 import type { Metadata } from "next";
+import { HistoryVisualization } from "../components/HistoryVisualization";
 import CivilizationsClient from "./CivilizationsClient";
 
 export const metadata: Metadata = {
@@ -18,7 +19,9 @@ export default function CivilizationsPage() {
   return (
     <>
       <h1 className="sr-only">文明对比</h1>
-      <CivilizationsClient />
+      <HistoryVisualization view="civilizations">
+        <CivilizationsClient />
+      </HistoryVisualization>
     </>
   );
 }

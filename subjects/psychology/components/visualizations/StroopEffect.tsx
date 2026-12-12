@@ -125,23 +125,38 @@ function TrialDisplay({
   phaseLabel: string;
 }) {
   const reduce = useReducedMotion();
-  const startTimeRef = useRef(Date.now());
+  const startTimeRef = useRef(0);
+  const feedbackTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [flash, setFlash] = useState<"correct" | "wrong" | null>(null);
 
   useEffect(() => {
-    startTimeRef.current = Date.now();
+    startTimeRef.current = performance.now();
+    let hiddenAt = document.hidden ? startTimeRef.current : null;
+    const onVisibilityChange = () => {
+      const now = performance.now();
+      if (document.hidden) hiddenAt ??= now;
+      else if (hiddenAt !== null) {
+        startTimeRef.current += now - hiddenAt;
+        hiddenAt = null;
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      clearTimeout(feedbackTimer.current);
+    };
   }, [trial]);
 
   const handleAnswer = useCallback(
     (label: string) => {
-      if (flash) return;
-      const elapsed = Date.now() - startTimeRef.current;
+      if (flash || document.hidden) return;
+      const elapsed = performance.now() - startTimeRef.current;
       const isCorrect = label === trial.correctLabel;
       // These buttons unmount with the trial. Parking focus on the stage keeps the digit keys
       // live for the next one; refocusing a button instead would make repeating an answer cheaper.
       stageRef.current?.focus({ preventScroll: true });
       setFlash(isCorrect ? "correct" : "wrong");
-      setTimeout(() => onAnswer(label, elapsed), 300);
+      feedbackTimer.current = setTimeout(() => onAnswer(label, elapsed), 300);
     },
     [flash, onAnswer, stageRef, trial.correctLabel]
   );
@@ -426,7 +441,7 @@ export default function StroopEffect() {
         aria-label="Stroop 效应实验"
         className="border-border-faint bg-bg-panel border p-6 backdrop-blur-md"
       >
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           {phase === "intro" && <InstructionPanel key="intro" onStart={startTest} />}
           {(phase === "congruent" || phase === "incongruent") && currentTrial && (
             <TrialDisplay

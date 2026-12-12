@@ -1,11 +1,41 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
 import { MoleculeViewer } from "../MoleculeViewer";
 
+let scripts: HTMLScriptElement[];
+let stylesheets: HTMLLinkElement[];
+let holdStylesheet: boolean;
+
+beforeEach(() => {
+  scripts = [];
+  stylesheets = [];
+  holdStylesheet = false;
+  const append = document.head.appendChild.bind(document.head);
+  vi.spyOn(document.head, "appendChild").mockImplementation((node) => {
+    if (
+      node instanceof HTMLScriptElement &&
+      node.getAttribute("src")?.startsWith("/vendor/molstar/molstar.js")
+    ) {
+      node.removeAttribute("src");
+      scripts.push(node);
+    }
+    if (
+      node instanceof HTMLLinkElement &&
+      node.getAttribute("href")?.startsWith("/vendor/molstar/molstar.css")
+    ) {
+      node.removeAttribute("href");
+      stylesheets.push(node);
+      if (!holdStylesheet) queueMicrotask(() => node.dispatchEvent(new Event("load")));
+    }
+    return append(node);
+  });
+});
+
 afterEach(() => {
   cleanup();
+  for (const asset of [...scripts, ...stylesheets]) asset.remove();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   sessionStorage.clear();
@@ -47,12 +77,14 @@ describe("MoleculeViewer", () => {
     const reload = stubDocument("/molecules", "/molecules");
     sessionStorage.setItem("episteme:molstar-resume", "1MBN");
 
-    render(
-      <>
-        <MoleculeViewer pdbId="1ZNI" title="胰岛素" />
-        <MoleculeViewer pdbId="1MBN" title="肌红蛋白" />
-      </>
-    );
+    await act(async () => {
+      render(
+        <>
+          <MoleculeViewer pdbId="1ZNI" title="胰岛素" />
+          <MoleculeViewer pdbId="1MBN" title="肌红蛋白" />
+        </>
+      );
+    });
 
     await vi.waitFor(() => expect(viewer.loadPdb).toHaveBeenCalledWith("1MBN"));
     expect(create).toHaveBeenCalledTimes(1);
@@ -124,6 +156,7 @@ describe("MoleculeViewer", () => {
     render(<MoleculeViewer pdbId="1ZNI" title="胰岛素" />);
     fireEvent.click(screen.getByRole("button", { name: /查看 3D 结构/ }));
     const retry = await screen.findByRole("button", { name: "重试" });
+    expect(first.dispose).toHaveBeenCalledTimes(1);
     await act(async () => fireEvent.click(retry));
 
     await vi.waitFor(() => expect(create).toHaveBeenCalledTimes(2));
@@ -148,18 +181,6 @@ describe("MoleculeViewer", () => {
   });
 
   it("retries when the script loads without an installed viewer", async () => {
-    const scripts: HTMLScriptElement[] = [];
-    const append = document.head.appendChild.bind(document.head);
-    vi.spyOn(document.head, "appendChild").mockImplementation((node) => {
-      // Insert the elements for real, but drive load events without a server.
-      if (node instanceof HTMLScriptElement) {
-        expect(node.getAttribute("src")).toBe("/vendor/molstar/molstar.js");
-        node.removeAttribute("src");
-        scripts.push(node);
-      }
-      if (node instanceof HTMLLinkElement) node.removeAttribute("href");
-      return append(node);
-    });
     render(<MoleculeViewer pdbId="1ZNI" title="胰岛素" />);
     fireEvent.click(screen.getByRole("button", { name: /查看 3D 结构/ }));
     const broken = scripts[0]!;
@@ -177,5 +198,33 @@ describe("MoleculeViewer", () => {
     expect(loadPdb).toHaveBeenCalledWith("1ZNI");
     expect(screen.queryByRole("button", { name: "重试" })).toBeNull();
     expect(screen.queryByText(/正在从 RCSB/)).toBeNull();
+  });
+
+  it("waits for styles, then retries a failed stylesheet without reloading the script", async () => {
+    holdStylesheet = true;
+    const loadPdb = vi.fn().mockResolvedValue(undefined);
+    const create = vi.fn().mockResolvedValue({ loadPdb });
+    render(<MoleculeViewer pdbId="1ZNI" title="胰岛素" />);
+    fireEvent.click(screen.getByRole("button", { name: /查看 3D 结构/ }));
+
+    (globalThis as { molstar?: unknown }).molstar = { Viewer: { create } };
+    await act(async () => scripts[0]!.dispatchEvent(new Event("load")));
+    expect(create).not.toHaveBeenCalled();
+
+    const failedStyles = stylesheets[0]!;
+    await act(async () => failedStyles.dispatchEvent(new Event("error")));
+    expect(failedStyles.isConnected).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "重试" }));
+    expect(scripts).toHaveLength(1);
+    expect(stylesheets).toHaveLength(2);
+
+    await act(async () => stylesheets[1]!.dispatchEvent(new Event("load")));
+    expect(create).toHaveBeenCalledOnce();
+    expect(create).toHaveBeenCalledWith(
+      expect.any(HTMLElement),
+      expect.objectContaining({ disabledExtensions: ["volseg"] })
+    );
+    expect(loadPdb).toHaveBeenCalledWith("1ZNI");
+    expect(screen.queryByRole("button", { name: "重试" })).toBeNull();
   });
 });

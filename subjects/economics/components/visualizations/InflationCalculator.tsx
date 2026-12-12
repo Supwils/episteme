@@ -181,13 +181,15 @@ export function InflationCalculator() {
   const reverse = fromYear > toYear;
 
   const originalDisplay = hasAmount
-    ? `$${amount.toLocaleString("en-US", { maximumFractionDigits: 2 })}`
+    ? `$${amount.toLocaleString("en-US", { maximumSignificantDigits: 16 })}`
     : "—";
   const equivalentDisplay = hasAmount
-    ? `$${equivalent.toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      })}`
+    ? equivalent > 0 && equivalent < 0.005
+      ? "不足 $0.01"
+      : `$${equivalent.toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        })}`
     : "—";
   const chartData = useMemo(() => buildInflationChart(), []);
 

@@ -21,7 +21,12 @@ const STARTS: { id: CladeId; title: string }[] = [
   { id: "birds", title: "鸟类在爬行动物中处于哪里？" },
 ];
 
-export default function TreePage() {
+export default async function TreePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ model?: string | string[]; node?: string | string[] }>;
+}) {
+  const { model, node } = await searchParams;
   return (
     <div className="mx-auto w-full max-w-[90rem] min-w-0 px-5 py-10 sm:px-10 sm:py-16 lg:px-16">
       <header className="border-border-faint mb-8 border-b pb-8 sm:mb-12">
@@ -58,7 +63,10 @@ export default function TreePage() {
         >
           浏览亲缘关系
         </h2>
-        <PhylogeneticTree />
+        <PhylogeneticTree
+          initialModel={Array.isArray(model) ? model[0] : model}
+          initialNode={Array.isArray(node) ? node[0] : node}
+        />
         <p className="text-fg-muted mt-3 max-w-3xl text-xs leading-relaxed">
           同一分叉下可列出若干代表类群。部分类群的内部顺序尚有争议，图中省略了部分中间分支。
         </p>

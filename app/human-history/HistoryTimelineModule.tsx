@@ -30,12 +30,19 @@ export function HistoryTimelineModule() {
           <button
             type="button"
             aria-expanded="false"
+            id="history-reveal-timeline"
             aria-controls="history-interactive-timeline"
             className="landing-action"
             onClick={() => setOpen(true)}
           >
             展开交互时间线
           </button>
+          <noscript>
+            <style>{"#history-reveal-timeline { display: none }"}</style>
+          </noscript>
+          <a href="/human-history/reading/timeline" className="landing-action" data-quiet>
+            阅读精选事件文字版
+          </a>
           <Link href="/human-history/timeline" className="landing-action" data-quiet>
             进入完整时间线
           </Link>

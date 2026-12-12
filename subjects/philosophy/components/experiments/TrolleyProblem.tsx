@@ -256,7 +256,7 @@ export default function TrolleyProblem() {
           </svg>
         </div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           {choice === null ? (
             <motion.div
               key="choices"

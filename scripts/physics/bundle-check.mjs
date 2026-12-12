@@ -250,8 +250,8 @@ const genericArticleRoutes = routeEntries.filter((entry) => isGenericArticleRout
 const largestGenericArticle =
   [...genericArticleRoutes].sort((a, b) => b.jsGzip - a.jsGzip)[0] ?? null;
 const historyTimelineShellChunks = findJsEntriesContaining([
-  "从三十万年前智人诞生到公元2100年",
-  "正在载入",
+  "timeline-page",
+  "timeline-detail-loading",
 ]);
 const historyTimelineCatalogChunks = findJsEntriesContaining([
   "控制用火",
@@ -260,7 +260,8 @@ const historyTimelineCatalogChunks = findJsEntriesContaining([
 ]);
 const historyTimelineShell = historyTimelineShellChunks[0] ?? null;
 const historyTimelineCatalog = historyTimelineCatalogChunks[0] ?? null;
-const historyLongProseMarker = "摩洛哥Jebel Irhoud遗址";
+// Match the export registration; the async loader also reads this identifier.
+const historyTimelineDetailChunks = findJsEntriesContaining(['["TIMELINE_DETAIL_RECORDS",']);
 
 /**
  * Sum the gzip size of the chunks listed under `rootMainFiles` +
@@ -476,9 +477,12 @@ if (
   violations.push("History timeline shell and catalog must remain separate chunks");
 }
 
-for (const entry of [historyTimelineShell, historyTimelineCatalog].filter(Boolean)) {
-  const content = readFileSync(join(ROOT, entry.path), "utf8");
-  if (content.includes(historyLongProseMarker)) {
+if (historyTimelineDetailChunks.length === 0) {
+  violations.push("No human-history timeline detail chunks found; deferred prose cannot be verified");
+}
+
+for (const entry of historyTimelineDetailChunks) {
+  if (entry === historyTimelineShell || entry === historyTimelineCatalog) {
     violations.push(`History long-form prose leaked into initial chunk ${entry.path}`);
   }
 }

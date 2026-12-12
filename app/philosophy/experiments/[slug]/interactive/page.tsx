@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getExperimentBySlug } from "@/lib/experiments";
 import InteractiveExperimentClient from "./InteractiveExperimentClient";
 import { isInteractiveExperimentSlug } from "./experiment-slugs";
 
@@ -26,5 +27,10 @@ export default async function InteractiveExperimentPage({
 }) {
   const { slug } = await params;
   if (!isInteractiveExperimentSlug(slug)) notFound();
-  return <InteractiveExperimentClient slug={slug} />;
+  const articleSlug = slug === "buridans-ass" ? "buridans-donkey" : slug;
+  const article = getExperimentBySlug(articleSlug);
+  if (!article) notFound();
+  return (
+    <InteractiveExperimentClient slug={slug} articleSlug={articleSlug} summary={article.summary} />
+  );
 }

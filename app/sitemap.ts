@@ -100,6 +100,8 @@ import {
   HISTORY_FIGURE_CATALOG,
 } from "@/subjects/history/lib/history-catalog";
 import { ERAS } from "@/subjects/history/lib/eras";
+import { SCHOLARLY_TITLES } from "@/content/human-history/data/scholarly-titles.js";
+import { scholarlyReadingUrl } from "@/subjects/history/lib/scholarly-reading-url";
 import { LAB_GROUPS } from "@/lib/lab-catalog";
 
 // Index paths that only redirect (/random, /universe-physics/universe,
@@ -156,10 +158,18 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/human-history", priority: 0.8 },
   { path: "/human-history/timeline", priority: 0.7 },
   { path: "/human-history/atlas", priority: 0.7 },
+  { path: "/human-history/reading/atlas", priority: 0.6 },
+  ...["civilizations", "lessons", "scholarly", "timeline"].map((section) => ({
+    path: `/human-history/reading/${section}`,
+    priority: 0.6,
+  })),
+  ...Array.from(SCHOLARLY_TITLES, (title) => ({ path: scholarlyReadingUrl(title), priority: 0.6 })),
   { path: "/human-history/graph", priority: 0.7 },
+  { path: "/human-history/reading/graph", priority: 0.6 },
   { path: "/human-history/figures", priority: 0.7 },
   { path: "/human-history/civilizations", priority: 0.7 },
   { path: "/human-history/map", priority: 0.7 },
+  { path: "/human-history/reading/map", priority: 0.6 },
   { path: "/human-history/scholarly", priority: 0.7 },
   { path: "/human-history/lessons", priority: 0.7 },
   { path: "/human-history/simulations", priority: 0.7 },

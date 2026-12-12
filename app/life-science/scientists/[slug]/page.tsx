@@ -16,7 +16,7 @@ import { serializeJsonLd, createPersonJsonLd } from "@/lib/jsonld";
 import SafeRender from "@/components/SafeRender";
 import RelatedContent from "@/components/RelatedContent";
 import { TableOfContents } from "@/components/TableOfContents";
-import { ArticleLayout } from "@/components/ArticleLayout";
+import { ArticleLayoutWithPlate } from "@/components/article-visuals/ArticleLayoutWithPlate";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -132,7 +132,7 @@ export default async function ScientistDetailPage({ params }: Props) {
   });
 
   return (
-    <ArticleLayout
+    <ArticleLayoutWithPlate
       backHref="/life-science/scientists"
       url={`/life-science/scientists/${slug}`}
       backLabel="← 返回科学家"
@@ -232,6 +232,6 @@ export default async function ScientistDetailPage({ params }: Props) {
       <SafeRender>
         <RelatedContent slug={slug} domain="life-science" entityId={slug} />
       </SafeRender>
-    </ArticleLayout>
+    </ArticleLayoutWithPlate>
   );
 }

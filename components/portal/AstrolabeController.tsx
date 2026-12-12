@@ -64,23 +64,36 @@ export function AstrolabeController({
   );
   const selectedRef = useRef(selected);
   const fetched = useRef(false);
+  const pending = useRef<AbortController | null>(null);
   const [readoutStatus, setReadoutStatus] = useState<"loading" | "ready" | "error">("loading");
 
   const loadReadouts = useCallback(() => {
-    if (fetched.current) return;
-    fetched.current = true;
+    if (fetched.current || pending.current) return;
+    const request = new AbortController();
+    pending.current = request;
+    const timeout = window.setTimeout(() => {
+      pending.current = null;
+      request.abort();
+      setReadoutStatus("error");
+    }, 15_000);
+    request.signal.addEventListener("abort", () => window.clearTimeout(timeout), { once: true });
     setReadoutStatus("loading");
-    fetch(READOUTS_URL)
+    fetch(READOUTS_URL, { signal: request.signal })
       .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
       .then((list: AstrolabeReadout[]) => {
+        if (request.signal.aborted) return;
         setReadouts(
           (previous) => new Map([...previous, ...list.map((r) => [r.domain, r] as const)])
         );
+        fetched.current = true;
         setReadoutStatus("ready");
       })
       .catch(() => {
-        fetched.current = false;
-        setReadoutStatus("error");
+        if (!request.signal.aborted) setReadoutStatus("error");
+      })
+      .finally(() => {
+        window.clearTimeout(timeout);
+        if (pending.current === request) pending.current = null;
       });
   }, []);
 
@@ -100,7 +113,11 @@ export function AstrolabeController({
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
     const cancel = window.cancelIdleCallback ?? window.clearTimeout;
     const handle = idle(loadReadouts);
-    return () => cancel(handle);
+    return () => {
+      cancel(handle);
+      pending.current?.abort();
+      pending.current = null;
+    };
   }, [loadReadouts]);
 
   // Mirror the selection onto the server-rendered SVG: highlight + roving tabindex.

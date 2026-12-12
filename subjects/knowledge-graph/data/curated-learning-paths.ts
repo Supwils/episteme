@@ -13,6 +13,7 @@ export type CuratedLearningStep = {
   level: KnowledgeLevel;
   evidenceMode: EvidenceMode;
   transition: string;
+  prerequisiteIds?: readonly string[];
 };
 
 export type CuratedLearningPath = {
@@ -713,13 +714,12 @@ export const CURATED_COGNITIVE_OVERRIDES = new Map<string, CuratedCognitiveOverr
 for (const path of CURATED_LEARNING_PATHS) {
   path.steps.forEach((step, index) => {
     const existing = CURATED_COGNITIVE_OVERRIDES.get(step.nodeId);
-    const prerequisiteId = index > 0 ? path.steps[index - 1]!.nodeId : null;
+    const previous = path.steps[index - 1];
+    const prerequisiteIds = step.prerequisiteIds ?? (previous ? [previous.nodeId] : []);
     CURATED_COGNITIVE_OVERRIDES.set(step.nodeId, {
       knowledgeLevel: step.level,
       evidenceMode: step.evidenceMode,
-      prerequisiteIds: prerequisiteId
-        ? [...new Set([...(existing?.prerequisiteIds ?? []), prerequisiteId])]
-        : (existing?.prerequisiteIds ?? []),
+      prerequisiteIds: [...new Set([...(existing?.prerequisiteIds ?? []), ...prerequisiteIds])],
       pathIds: [...new Set([...(existing?.pathIds ?? []), path.id])],
     });
   });
@@ -727,12 +727,19 @@ for (const path of CURATED_LEARNING_PATHS) {
 
 export const CURATED_PREREQUISITE_EDGES: readonly GraphEdge[] = CURATED_LEARNING_PATHS.flatMap(
   (path) =>
-    path.steps.slice(1).map((step, index) => ({
-      source: path.steps[index]!.nodeId,
-      target: step.nodeId,
-      type: "domain-link" as const,
-      label: `前置：${step.transition}`,
-    }))
+    path.steps.slice(1).flatMap((step, index) => {
+      const previousId = path.steps[index]!.nodeId;
+      const requiredIds = step.prerequisiteIds ?? [previousId];
+      return [...new Set([previousId, ...requiredIds])].map((source) => ({
+        source,
+        target: step.nodeId,
+        type: "domain-link" as const,
+        label:
+          source !== previousId
+            ? "必要前置"
+            : `${requiredIds.includes(source) ? "前置" : "阅读顺序"}：${step.transition}`,
+      }));
+    })
 );
 
 export function getCuratedPathForNode(nodeId: string): CuratedLearningPath | undefined {

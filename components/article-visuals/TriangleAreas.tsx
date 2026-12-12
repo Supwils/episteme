@@ -1,11 +1,13 @@
-import styles from "./article-plate.module.css";
-
 export function TriangleAreas({ squareOnHypotenuse }: { squareOnHypotenuse: boolean }) {
   const hypotenuseShape = squareOnHypotenuse
     ? "90,60 150,-20 230,40 170,120"
     : "90,60 120,20 200,80 170,120";
   return (
-    <svg className={styles.triangle} viewBox="47 -26 194 198" aria-hidden="true">
+    <svg
+      className="block max-h-52 w-full bg-[var(--color-bg-raised,var(--color-bg-panel))]"
+      viewBox="47 -26 194 198"
+      aria-hidden="true"
+    >
       <g fill="var(--exhibit-accent)" fillOpacity=".22" stroke="currentColor" strokeWidth="1.3">
         <polygon points="60,60 90,60 90,120 60,120" />
         <polygon points="90,120 170,120 170,160 90,160" />

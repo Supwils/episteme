@@ -1,4 +1,5 @@
 import "../styles/pages/map.css";
+import { HistoryVisualization } from "../components/HistoryVisualization";
 import type { Metadata } from "next";
 import MapClient from "./MapClient";
 
@@ -17,7 +18,9 @@ export default function MapPage() {
   return (
     <>
       <h1 className="sr-only">历史地图</h1>
-      <MapClient />
+      <HistoryVisualization view="map">
+        <MapClient />
+      </HistoryVisualization>
     </>
   );
 }

@@ -29,6 +29,8 @@ export const PLANET_TEXTURE_PATHS = {
 export type PlanetTextureKey = keyof typeof PLANET_TEXTURE_PATHS;
 
 const cache = new Map<PlanetTextureKey, Texture>();
+const pending = new Set<PlanetTextureKey>();
+const failed = new Set<PlanetTextureKey>();
 let sharedLoader: TextureLoader | null = null;
 
 /**
@@ -44,26 +46,48 @@ export function getPlanetTexture(key: PlanetTextureKey): Texture {
   const hit = cache.get(key);
   if (hit) return hit;
 
-  if (!sharedLoader) sharedLoader = new TextureLoader();
-  const placeholder = makePlaceholder();
-  cache.set(key, placeholder);
+  return loadTexture(key, makePlaceholder());
+}
 
-  sharedLoader.load(PLANET_TEXTURE_PATHS[key], (tex) => {
-    tex.colorSpace = SRGBColorSpace;
-    tex.anisotropy = 4;
-    tex.wrapS = RepeatWrapping;
-    tex.wrapT = ClampToEdgeWrapping;
-    tex.needsUpdate = true;
-    cache.set(key, tex);
-    placeholder.dispose();
-  });
+function loadTexture(key: PlanetTextureKey, placeholder: Texture) {
+  if (!sharedLoader) sharedLoader = new TextureLoader();
+  cache.set(key, placeholder);
+  pending.add(key);
+
+  sharedLoader.load(
+    PLANET_TEXTURE_PATHS[key],
+    (tex) => {
+      tex.colorSpace = SRGBColorSpace;
+      tex.anisotropy = 4;
+      tex.wrapS = RepeatWrapping;
+      tex.wrapT = ClampToEdgeWrapping;
+      tex.needsUpdate = true;
+      cache.set(key, tex);
+      pending.delete(key);
+      placeholder.dispose();
+    },
+    undefined,
+    () => {
+      pending.delete(key);
+      failed.add(key);
+    }
+  );
 
   return cache.get(key) ?? placeholder;
 }
 
+export function isPlanetTextureLoading(key: PlanetTextureKey): boolean {
+  return pending.has(key);
+}
+
 /** Eagerly warm the cache for the planet textures used by a tier. */
 export function preloadPlanetTextures(keys: readonly PlanetTextureKey[]) {
-  for (const k of keys) getPlanetTexture(k);
+  for (const key of keys) {
+    // Retry only on scene entry. Render frames may read the placeholder repeatedly.
+    const placeholder = cache.get(key);
+    if (placeholder && failed.delete(key)) loadTexture(key, placeholder);
+    else getPlanetTexture(key);
+  }
 }
 
 function makePlaceholder(): Texture {

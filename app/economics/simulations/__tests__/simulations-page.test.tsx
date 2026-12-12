@@ -54,6 +54,7 @@ it("moves focus without loading the simulation until its tab is selected", () =>
   const first = screen.getByRole("tab", { name: "供需模拟" });
   const last = screen.getByRole("tab", { name: "菲利普斯曲线" });
   act(() => first.focus());
+  expect(fireEvent.keyDown(first, { key: "ArrowLeft", altKey: true })).toBe(true);
   fireEvent.keyDown(first, { key: "ArrowLeft" });
   expect(document.activeElement).toBe(last);
   expect(last.tabIndex).toBe(0);

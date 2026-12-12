@@ -16,6 +16,7 @@ import { TouchPanButton } from "@/components/interaction/TouchPanButton";
 import { useDiagramPan } from "@/components/interaction/useDiagramPan";
 import {
   cladePath,
+  treeSelectionHref,
   getPhylogeny,
   type CladeId,
   type PhylogenyModel,
@@ -61,9 +62,9 @@ function openPath(model: PhylogenyModel, selected: CladeId, expanded: ReadonlySe
 
 type Selection = Pick<TreeView, "model" | "selected">;
 
-function readAddress(params: URLSearchParams): Selection {
-  const model = params.get("model") === "classification" ? "classification" : "lineage";
-  const wanted = params.get("node") as CladeId | null;
+function selectionFromParams(modelParam?: string | null, nodeParam?: string | null): Selection {
+  const model = modelParam === "classification" ? "classification" : "lineage";
+  const wanted = nodeParam as CladeId | null;
   const selected = wanted && TREES[model].has(wanted) ? wanted : ROOT;
   return { model, selected };
 }
@@ -82,7 +83,10 @@ const CONTROL =
 
 function AddressObserver({ onAddress }: { onAddress: (selection: Selection) => void }) {
   const search = useSearchParams().toString();
-  useEffect(() => onAddress(readAddress(new URLSearchParams(search))), [onAddress, search]);
+  useEffect(() => {
+    const params = new URLSearchParams(search);
+    onAddress(selectionFromParams(params.get("model"), params.get("node")));
+  }, [onAddress, search]);
   return null;
 }
 
@@ -98,21 +102,23 @@ function centerClade(
   surface.scrollTop = y - surface.clientHeight / 2;
 }
 
-export function PhylogeneticTree() {
-  const [view, setView] = useState<TreeView>({
-    model: "lineage",
-    selected: ROOT,
-    expanded: new Set([ROOT]),
+export function PhylogeneticTree({
+  initialModel,
+  initialNode,
+}: { initialModel?: string; initialNode?: string } = {}) {
+  const [view, setView] = useState<TreeView>(() => {
+    const selection = selectionFromParams(initialModel, initialNode);
+    return { ...selection, expanded: openPath(selection.model, selection.selected, new Set()) };
   });
   const [zoom, setZoom] = useState(100);
-  const [focusedId, setFocusedId] = useState<CladeId>(ROOT);
+  const [focusedId, setFocusedId] = useState<CladeId>(view.selected);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const viewport = useRef<HTMLDivElement>(null);
   const buttons = useRef(new Map<CladeId, HTMLButtonElement>());
   const detailHeading = useRef<HTMLHeadingElement>(null);
   const focusDetails = useRef(false);
   const graphHint = useId();
-  const addressSelection = useRef<Selection>({ model: "lineage", selected: ROOT });
+  const addressSelection = useRef<Selection>({ model: view.model, selected: view.selected });
 
   const nodes = TREES[view.model];
   const selected = nodes.get(view.selected)!;
@@ -175,6 +181,7 @@ export function PhylogeneticTree() {
   }
 
   function handleGraphKey(event: KeyboardEvent<HTMLButtonElement>, node: PhylogenyNode) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const index = visibleIds.indexOf(node.id);
     let target: CladeId | undefined;
     switch (event.key) {
@@ -220,7 +227,7 @@ export function PhylogeneticTree() {
       <Suspense fallback={null}>
         <AddressObserver onAddress={restore} />
       </Suspense>
-      <div className="border-border-faint bg-bg-near grid gap-4 border p-4 sm:p-5">
+      <div className="border-border-faint bg-bg-near grid grid-cols-1 gap-4 border p-4 sm:p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div role="group" aria-label="生命分类示意" className="flex flex-wrap gap-2">
             {MODEL_IDS.map((model) => (
@@ -427,6 +434,25 @@ export function PhylogeneticTree() {
         </div>
       </div>
 
+      <noscript>
+        <nav aria-label="浏览相邻类群" className="flex flex-wrap gap-4">
+          {MODEL_IDS.filter((model) => model !== view.model).map((model) => (
+            <a key={model} className="underline" href={treeSelectionHref(selected.id, model)}>
+              {MODELS[model].label}
+            </a>
+          ))}
+          {selected.parent && (
+            <a className="underline" href={treeSelectionHref(selected.parent, view.model)}>
+              上一级 · {nodes.get(selected.parent)!.name}
+            </a>
+          )}
+          {selected.children.map((id) => (
+            <a key={id} className="underline" href={treeSelectionHref(id, view.model)}>
+              {nodes.get(id)!.name}
+            </a>
+          ))}
+        </nav>
+      </noscript>
       <section
         aria-label="所选类群"
         className="border-border-faint bg-bg-near grid min-w-0 gap-4 border p-4 sm:p-5"

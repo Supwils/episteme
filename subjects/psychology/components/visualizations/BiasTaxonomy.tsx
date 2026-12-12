@@ -264,6 +264,8 @@ function TreeNode({
   onClick,
   onHover,
   onLeave,
+  onFocus,
+  onBlur,
   reduce,
   isCategory,
 }: {
@@ -276,9 +278,11 @@ function TreeNode({
   color: string;
   isHovered: boolean;
   isActive: boolean;
-  onClick: () => void;
-  onHover: () => void;
-  onLeave: () => void;
+  onClick?: () => void;
+  onHover?: () => void;
+  onLeave?: () => void;
+  onFocus?: () => void;
+  onBlur?: () => void;
   reduce: boolean;
   isCategory: boolean;
 }) {
@@ -292,21 +296,25 @@ function TreeNode({
 
   return (
     <g
-      role="button"
-      tabIndex={0}
+      role={onClick ? "button" : "group"}
+      tabIndex={onClick ? 0 : undefined}
       aria-label={label}
+      aria-expanded={onClick && isCategory ? isActive : undefined}
+      aria-pressed={onClick && !isCategory ? isActive : undefined}
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
+      onFocus={onFocus}
+      onBlur={onBlur}
       onClick={onClick}
       onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
+        if (onClick && (e.key === "Enter" || e.key === " ")) {
           e.preventDefault();
           onClick();
         }
       }}
       // WebKit paints no outline on SVG groups, so the node's own stroke carries the focus ring.
       className="outline-none [&:focus-visible>rect]:[stroke:var(--color-fg-primary)] [&:focus-visible>rect]:[stroke-width:3]"
-      style={{ cursor: "pointer" }}
+      style={onClick ? { cursor: "pointer" } : undefined}
     >
       <motion.rect
         x={x - width / 2}
@@ -487,6 +495,7 @@ function SearchInput({ value, onChange }: { value: string; onChange: (v: string)
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="搜索认知偏误..."
+        aria-label="搜索认知偏误"
         className="border-border-faint bg-bg-panel text-fg-primary placeholder:text-fg-disabled focus:border-accent-purple/50 w-full border py-2 pr-4 pl-9 font-mono text-xs tracking-wider transition-colors outline-none sm:w-64"
       />
     </div>
@@ -496,6 +505,8 @@ function SearchInput({ value, onChange }: { value: string; onChange: (v: string)
 export default function BiasTaxonomy() {
   const reduce = useReducedMotion();
   const [hoveredBias, setHoveredBias] = useState<string | null>(null);
+  const [focusedBias, setFocusedBias] = useState<string | null>(null);
+  const previewBias = hoveredBias ?? focusedBias;
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
   const [expandedCats, setExpandedCats] = useState<Set<string>>(
     () => new Set(BIAS_TAXONOMY.map((c) => c.id))
@@ -508,7 +519,7 @@ export default function BiasTaxonomy() {
 
   const filteredTaxonomy = useMemo(() => {
     if (!search.trim()) return BIAS_TAXONOMY;
-    const q = search.toLowerCase();
+    const q = search.trim().toLowerCase();
     return BIAS_TAXONOMY.map((cat) => ({
       ...cat,
       biases: cat.biases.filter(
@@ -588,6 +599,7 @@ export default function BiasTaxonomy() {
       </div>
 
       <div className="border-border-faint bg-bg-near @container relative border">
+        {filteredTaxonomy.length === 0 && <p role="status">没有匹配的认知偏误。</p>}
         {/* The container is the scroller's width, so the hint shows exactly when the tree overflows. */}
         <p className="border-border-faint text-fg-muted border-b px-4 py-2 font-mono text-[10px] tracking-[0.18em] @min-[816px]:hidden">
           ← 左右滑动查看完整分类树 →
@@ -598,8 +610,14 @@ export default function BiasTaxonomy() {
             className="h-auto w-full"
             // Never below 1:1, so the SVG font sizes are real pixels at any viewport.
             style={{ minWidth: layout.svgWidth }}
-            role="img"
+            role="group"
             aria-label="认知偏误分类树"
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                setHoveredBias(null);
+                setFocusedBias(null);
+              }
+            }}
           >
             <defs>
               {BIAS_TAXONOMY.map((cat) => (
@@ -627,9 +645,6 @@ export default function BiasTaxonomy() {
               color="#d4789c"
               isHovered={false}
               isActive={false}
-              onClick={() => {}}
-              onHover={() => {}}
-              onLeave={() => {}}
               reduce={!!reduce}
               isCategory
             />
@@ -680,7 +695,7 @@ export default function BiasTaxonomy() {
                         const isMatched = !search || allMatchedBiasIds.has(bias.id);
                         if (!isMatched) return null;
 
-                        const isBiasHovered = hoveredBias === bias.id;
+                        const isBiasHovered = previewBias === bias.id;
                         const isBiasSelected = selectedBias === bias.id;
 
                         return (
@@ -720,6 +735,11 @@ export default function BiasTaxonomy() {
                                 }
                                 onHover={() => setHoveredBias(bias.id)}
                                 onLeave={() => setHoveredBias(null)}
+                                onFocus={() => {
+                                  setHoveredBias(null);
+                                  setFocusedBias(bias.id);
+                                }}
+                                onBlur={() => setFocusedBias(null)}
                                 reduce={!!reduce}
                                 isCategory={false}
                               />
@@ -733,19 +753,21 @@ export default function BiasTaxonomy() {
             })}
 
             <AnimatePresence>
-              {hoveredBias &&
+              {previewBias &&
+                allMatchedBiasIds.has(previewBias) &&
                 (() => {
-                  const pos = layout.biasPositions.get(hoveredBias);
+                  const pos = layout.biasPositions.get(previewBias);
                   if (!pos) return null;
                   let biasData: BiasNode | undefined;
                   for (const cat of BIAS_TAXONOMY) {
-                    biasData = cat.biases.find((b) => b.id === hoveredBias);
+                    if (!expandedCats.has(cat.id)) continue;
+                    biasData = cat.biases.find((b) => b.id === previewBias);
                     if (biasData) break;
                   }
                   if (!biasData) return null;
                   return (
                     <BiasTooltip
-                      key={`tip-${hoveredBias}`}
+                      key={`tip-${previewBias}`}
                       bias={biasData}
                       x={pos.x}
                       y={pos.y}

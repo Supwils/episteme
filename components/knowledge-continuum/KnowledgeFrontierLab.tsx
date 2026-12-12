@@ -24,6 +24,12 @@ import type { KnowledgeGapPlan } from "@/lib/knowledge-gap-plan";
 import type { LearningPlanMinutes } from "@/lib/knowledge-learning-plan";
 import { KnowledgeRelationReviewWorkbench } from "./KnowledgeRelationReviewWorkbench";
 import { KnowledgeJourneyLibrary } from "./KnowledgeJourneyLibrary";
+import {
+  retryKnowledgeGapJourneyWrites,
+  resolveJourneyNoteConflict,
+  useJourneyNoteConflict,
+  usePendingKnowledgeGapJourneyWrites,
+} from "@/lib/knowledge-gap-journey-store";
 
 const PAGE_SIZE = 12;
 
@@ -40,6 +46,8 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
   const scrollToPlanRef = useRef(false);
   const [enabled, setEnabled] = useState(false);
   const profile = useKnowledgeProfile();
+  const conflict = useJourneyNoteConflict();
+  const hasPendingArchiveWrites = usePendingKnowledgeGapJourneyWrites();
   const knownIds = useMemo(() => profile.entries.map((entry) => entry.nodeId), [profile.entries]);
   const exceedsLimit = knownIds.length > MAX_KNOWN_NODE_IDS;
   const masteredIdSet = useMemo(() => new Set(knownIds), [knownIds]);
@@ -199,6 +207,55 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
         />
       </div>
 
+      {conflict ? (
+        <div role="alert" className="text-fg-secondary space-y-2 px-4 py-3 text-sm sm:px-6">
+          {conflict.saved === null ? (
+            <p>
+              「{conflict.title}
+              」已删除或更换版本。请先复制需要保留的备注，再放弃此备注以继续保存其他改动。
+            </p>
+          ) : (
+            <>
+              <p>「{conflict.title}」的备注也在其他页面改过。请选择要保留的版本。</p>
+              <p className="break-words whitespace-pre-wrap">
+                本机已存：{conflict.saved || "（空）"}
+              </p>
+            </>
+          )}
+          <p className="break-words whitespace-pre-wrap">本页草稿：{conflict.draft || "（空）"}</p>
+          <div className="flex flex-wrap gap-4">
+            <button
+              type="button"
+              className="min-h-10 underline"
+              onClick={() => resolveJourneyNoteConflict(conflict, false)}
+            >
+              {conflict.saved === null ? "放弃此备注" : "使用本机备注"}
+            </button>
+            {conflict.saved !== null && (
+              <button
+                type="button"
+                className="min-h-10 underline"
+                onClick={() => resolveJourneyNoteConflict(conflict, true)}
+              >
+                保留本页备注
+              </button>
+            )}
+          </div>
+        </div>
+      ) : (
+        hasPendingArchiveWrites && (
+          <p role="alert" className="text-fg-secondary px-4 py-3 text-xs sm:px-6">
+            浏览器未能保存路线档案。新改动只保留在当前页面。若其他标签页也修改了档案，重试可能无法保存。关闭前请从档案库导出备份。
+            <button
+              type="button"
+              onClick={retryKnowledgeGapJourneyWrites}
+              className="ml-2 min-h-9 underline"
+            >
+              重试保存路线档案
+            </button>
+          </p>
+        )
+      )}
       <KnowledgeJourneyLibrary
         knownIds={knownIds}
         masteredIds={masteredIdSet}
@@ -288,6 +345,7 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
                   <span className="text-fg-muted mt-1 block text-[9px]">
                     {result.domainLabel} · L{result.level}
                   </span>
+                  <span className="text-fg-secondary mt-2 block text-[10px]">确认我已掌握</span>
                 </button>
               ))}
             </div>
@@ -347,6 +405,7 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
             {planTargetId ? (
               <div ref={planPanelRef}>
                 <KnowledgeGapPlanPanel
+                  key={planTargetId}
                   plan={gapPlan}
                   loading={planLoading}
                   failed={planFailed}

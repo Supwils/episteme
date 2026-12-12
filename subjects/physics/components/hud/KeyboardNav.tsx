@@ -10,6 +10,7 @@ import {
   getSectionRoute,
 } from "@/subjects/physics/lib/section";
 import { isUniverseTierId, type AnyTierId } from "@/subjects/physics/lib/tier";
+import { isInOpenDialog } from "@/components/interaction/dialog-events";
 import { useTierTransition } from "@/subjects/physics/camera/useTierTransition";
 import { useHandwrittenTransition } from "@/subjects/physics/scenes-handwritten/useHandwrittenTransition";
 import { useUiStore } from "@/subjects/physics/store/useUiStore";
@@ -47,7 +48,8 @@ export function KeyboardNav() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target && isEditableTarget(target)) return;
+      if (e.defaultPrevented || isInOpenDialog(target) || (target && isEditableTarget(target)))
+        return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       const section = getSectionFromPath(pathname);
@@ -67,14 +69,16 @@ export function KeyboardNav() {
         return;
       }
 
+      if (panelOpen) return;
       if (e.key === "?") {
         e.preventDefault();
         setShortcutsOpen((v) => !v);
         return;
       }
 
+      if (shortcutsOpen) return;
       if (e.key === "o" || e.key === "O") {
-        if (!panelOpen && !transitionActive && hasContentForTier(tier)) {
+        if (!transitionActive && hasContentForTier(tier)) {
           e.preventDefault();
           openPanel(tier);
         }

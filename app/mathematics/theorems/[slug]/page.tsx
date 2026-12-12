@@ -13,7 +13,7 @@ import { serializeJsonLd, createDefinedTermJsonLd } from "@/lib/jsonld";
 import SafeRender from "@/components/SafeRender";
 import RelatedContent from "@/components/RelatedContent";
 import { TableOfContents } from "@/components/TableOfContents";
-import { ArticleLayout } from "@/components/ArticleLayout";
+import { ArticleLayoutWithPlate } from "@/components/article-visuals/ArticleLayoutWithPlate";
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -80,7 +80,7 @@ export default async function TheoremDetailPage({ params }: { params: Promise<{ 
   });
 
   return (
-    <ArticleLayout
+    <ArticleLayoutWithPlate
       backHref="/mathematics/theorems"
       url={`/mathematics/theorems/${slug}`}
       backLabel="← 返回定理"
@@ -176,6 +176,6 @@ export default async function TheoremDetailPage({ params }: { params: Promise<{ 
       <SafeRender>
         <RelatedContent slug={slug} domain="mathematics" entityId={slug} />
       </SafeRender>
-    </ArticleLayout>
+    </ArticleLayoutWithPlate>
   );
 }

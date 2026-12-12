@@ -1,8 +1,22 @@
 const STORAGE_KEY = 'history-continue-reading';
+const PROGRESS_CHANGED = 'history-reading-progress-changed';
+
+export function subscribeReadingProgress(update) {
+  const onStorage = (event) => {
+    if (event.key === STORAGE_KEY || event.key === null) update();
+  };
+  window.addEventListener(PROGRESS_CHANGED, update);
+  window.addEventListener('storage', onStorage);
+  return () => {
+    window.removeEventListener(PROGRESS_CHANGED, update);
+    window.removeEventListener('storage', onStorage);
+  };
+}
 
 export function saveReadingProgress({ title, page = 0, type = 'timeline' }) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ title, page, type, ts: Date.now() }));
+    window.dispatchEvent(new Event(PROGRESS_CHANGED));
   } catch (e) {}
 }
 

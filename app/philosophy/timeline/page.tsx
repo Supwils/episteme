@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import PhilosophyTimelineClient from "./PhilosophyTimelineClient";
 
@@ -12,5 +13,14 @@ export const metadata: Metadata = {
 };
 
 export default function TimelinePage() {
-  return <PhilosophyTimelineClient />;
+  return (
+    <>
+      <PhilosophyTimelineClient />
+      <p className="px-6 pb-12">
+        <Link href="/philosophy/thinkers" className="underline">
+          按哲学家阅读思想史
+        </Link>
+      </p>
+    </>
+  );
 }

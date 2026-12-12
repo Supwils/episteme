@@ -11,7 +11,13 @@ import { STAGGER_CONTAINER, STAGGER_ITEM } from "@/lib/animations";
 
 export function StaggerGrid({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <motion.div variants={STAGGER_CONTAINER} initial="hidden" animate="show" className={className}>
+    <motion.div
+      data-reading-reveal
+      variants={STAGGER_CONTAINER}
+      initial="hidden"
+      animate="show"
+      className={className}
+    >
       {children}
     </motion.div>
   );
@@ -19,7 +25,7 @@ export function StaggerGrid({ children, className }: { children: ReactNode; clas
 
 export function StaggerItem({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <motion.div variants={STAGGER_ITEM} className={className}>
+    <motion.div data-reading-reveal variants={STAGGER_ITEM} className={className}>
       {children}
     </motion.div>
   );

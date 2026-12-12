@@ -11,24 +11,27 @@ import {
 import { KnowledgeGraphClient } from "../KnowledgeGraphClient";
 
 let reportGraphReady = false;
+const viewportRender = vi.fn();
 
 vi.mock("next/dynamic", () => ({
   default: () =>
     function MockGraph({
-      nodes,
+      data,
       onReady,
     }: {
-      nodes: { id: string; label: string }[];
+      data: { nodes: { id: string; label: string }[] } | null;
       onReady: () => void;
     }) {
+      viewportRender();
       const descriptions = useContext(GraphDescriptionsContext);
       useEffect(() => {
-        if (reportGraphReady) onReady();
-      }, [onReady]);
+        if (data && reportGraphReady) onReady();
+      }, [data, onReady]);
+      const node = data?.nodes[0];
       return (
         <>
-          <p>{nodes[0]?.label}</p>
-          {nodes[0] && <p>{descriptions?.get(nodes[0].id)}</p>}
+          <p>{node?.label}</p>
+          {node && <p>{descriptions?.get(node.id)}</p>}
         </>
       );
     },
@@ -59,12 +62,24 @@ function graphResponse() {
 afterEach(() => {
   cleanup();
   reportGraphReady = false;
+  viewportRender.mockClear();
   window.history.replaceState(null, "", initialUrl);
   vi.unstubAllGlobals();
   vi.useRealTimers();
 });
 
 describe("graph data recovery", () => {
+  it("starts loading the graph viewport while its data response is pending", () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise(() => {}))
+    );
+
+    render(<KnowledgeGraphClient />);
+
+    expect(viewportRender).toHaveBeenCalled();
+  });
+
   it("revalidates an older description revision once and keeps matching reads single", async () => {
     reportGraphReady = true;
     function descriptionResponse(revision: string, descriptions: string[]) {

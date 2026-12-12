@@ -1,10 +1,12 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState, useMemo } from 'react';
-import type { HistoryGraphNode, HistoryGraphEdge, HistoryNodeType } from '../../lib/graph-data';
-import { ForceLayout, GraphRenderer, searchNodes } from '@/lib/graph-engine';
-import type { RenderConfig, GraphNode } from '@/lib/graph-engine';
-import { NODE_RADIUS, BG_COLOR, LABEL_FONT, LABEL_COLOR, HIGHLIGHT_COLOR } from './constants';
+import { useCallback, useEffect, useRef, useState, useMemo } from "react";
+import type { HistoryGraphNode, HistoryGraphEdge, HistoryNodeType } from "../../lib/graph-data";
+import { ForceLayout, GraphRenderer, searchNodes } from "@/lib/graph-engine";
+import type { RenderConfig, GraphNode } from "@/lib/graph-engine";
+import { NODE_RADIUS, BG_COLOR, LABEL_FONT, LABEL_COLOR, HIGHLIGHT_COLOR } from "./constants";
+
+export { resolveNodeUrl } from "../../lib/history-node-url";
 
 export type HistoryGraphProps = {
   nodes: HistoryGraphNode[];
@@ -20,7 +22,7 @@ function toGraphNode(node: HistoryGraphNode): GraphNode {
   return {
     id: node.id,
     label: node.label,
-    domain: 'history',
+    domain: "history",
     type: node.type,
     slug: node.slug,
     era: node.era,
@@ -28,17 +30,6 @@ function toGraphNode(node: HistoryGraphNode): GraphNode {
     tags: node.tags,
     description: node.description,
   };
-}
-
-export function resolveNodeUrl(node: HistoryGraphNode): string | null {
-  switch (node.type) {
-    case 'figure':
-      return `/human-history/figures/${encodeURIComponent(node.label)}`;
-    case 'event':
-      return `/human-history/events/${encodeURIComponent(node.label)}`;
-    case 'era':
-      return `/human-history/eras/${node.slug === 'early-modern' ? 'earlyModern' : node.slug}`;
-  }
 }
 
 export function useHistoryGraphState({ nodes, edges, filterOptions }: HistoryGraphProps) {
@@ -52,25 +43,34 @@ export function useHistoryGraphState({ nodes, edges, filterOptions }: HistoryGra
   const [isLoading, setIsLoading] = useState(true);
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [zoom, setZoom] = useState(1);
-  const [offsetX, setOffsetX] = useState(0);
-  const [offsetY, setOffsetY] = useState(0);
+  const viewport = useRef({ scale: 1, offsetX: 0, offsetY: 0 });
+  const focusAnimation = useRef<(() => void) | null>(null);
+  const cancelFocus = useCallback(() => {
+    focusAnimation.current?.();
+    focusAnimation.current = null;
+  }, []);
+  const applyViewport = useCallback((scale: number, offsetX: number, offsetY: number) => {
+    viewport.current = { scale, offsetX, offsetY };
+    rendererRef.current?.setTransform(scale, offsetX, offsetY);
+    setZoom(scale);
+  }, []);
   const [isMobile, setIsMobile] = useState(false);
-  const [activeTypeFilter, setActiveTypeFilter] = useState<HistoryNodeType | 'all'>('all');
-  const [selectedEra, setSelectedEra] = useState<string>('all');
-  const [selectedRegion, setSelectedRegion] = useState<string>('all');
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [activeTypeFilter, setActiveTypeFilter] = useState<HistoryNodeType | "all">("all");
+  const [selectedEra, setSelectedEra] = useState<string>("all");
+  const [selectedRegion, setSelectedRegion] = useState<string>("all");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [showFilters, setShowFilters] = useState(false);
   const [tooltipNode, setTooltipNode] = useState<HistoryGraphNode | null>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 768px)');
+    const mq = window.matchMedia("(max-width: 768px)");
     setIsMobile(mq.matches);
     const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
   }, []);
 
   const nodeMap = useMemo(() => {
@@ -81,10 +81,10 @@ export function useHistoryGraphState({ nodes, edges, filterOptions }: HistoryGra
 
   const filteredNodes = useMemo(() => {
     return nodes.filter((n) => {
-      if (activeTypeFilter !== 'all' && n.type !== activeTypeFilter) return false;
-      if (selectedEra !== 'all' && n.era !== selectedEra) return false;
-      if (selectedRegion !== 'all' && n.region !== selectedRegion) return false;
-      if (selectedCategory !== 'all' && !n.tags.includes(selectedCategory)) return false;
+      if (activeTypeFilter !== "all" && n.type !== activeTypeFilter) return false;
+      if (selectedEra !== "all" && n.era !== selectedEra) return false;
+      if (selectedRegion !== "all" && n.region !== selectedRegion) return false;
+      if (selectedCategory !== "all" && !n.tags.includes(selectedCategory)) return false;
       return true;
     });
   }, [nodes, activeTypeFilter, selectedEra, selectedRegion, selectedCategory]);
@@ -99,10 +99,10 @@ export function useHistoryGraphState({ nodes, edges, filterOptions }: HistoryGra
 
   const searchResults = useMemo(() => {
     if (!searchQuery.trim()) return [];
-    return searchNodes(searchQuery, graphNodes, { maxResults: 8, domains: ['history'] });
+    return searchNodes(searchQuery, graphNodes, { maxResults: 8, domains: ["history"] });
   }, [graphNodes, searchQuery]);
 
-  const selectedNode = selectedNodeId ? nodeMap.get(selectedNodeId) ?? null : null;
+  const selectedNode = selectedNodeId ? (nodeMap.get(selectedNodeId) ?? null) : null;
 
   const connectedNodes = useMemo<HistoryGraphNode[]>(() => {
     if (!selectedNodeId) return [];
@@ -119,23 +119,26 @@ export function useHistoryGraphState({ nodes, edges, filterOptions }: HistoryGra
     return edges.filter((e) => e.source === selectedNodeId || e.target === selectedNodeId);
   }, [selectedNodeId, edges]);
 
-  const renderConfig = useMemo<RenderConfig>(() => ({
-    nodeRadius: Object.fromEntries(
-      Object.entries(NODE_RADIUS).map(([k, v]) => [k, isMobile ? v * 1.5 : v]),
-    ),
-    domainColors: { history: '#f59e0b' },
-    edgeColor: 'rgba(255, 255, 255, 0.08)',
-    backgroundColor: BG_COLOR,
-    labelFont: LABEL_FONT,
-    labelColor: LABEL_COLOR,
-    highlightColor: HIGHLIGHT_COLOR,
-  }), [isMobile]);
+  const renderConfig = useMemo<RenderConfig>(
+    () => ({
+      nodeRadius: Object.fromEntries(
+        Object.entries(NODE_RADIUS).map(([k, v]) => [k, isMobile ? v * 1.5 : v])
+      ),
+      domainColors: { history: "#f59e0b" },
+      edgeColor: "rgba(255, 255, 255, 0.08)",
+      backgroundColor: BG_COLOR,
+      labelFont: LABEL_FONT,
+      labelColor: LABEL_COLOR,
+      highlightColor: HIGHLIGHT_COLOR,
+    }),
+    [isMobile]
+  );
 
   const activeFilterCount = [
-    activeTypeFilter !== 'all',
-    selectedEra !== 'all',
-    selectedRegion !== 'all',
-    selectedCategory !== 'all',
+    activeTypeFilter !== "all",
+    selectedEra !== "all",
+    selectedRegion !== "all",
+    selectedCategory !== "all",
   ].filter(Boolean).length;
 
   return {
@@ -155,11 +158,10 @@ export function useHistoryGraphState({ nodes, edges, filterOptions }: HistoryGra
     setSearchQuery,
     searchResults,
     zoom,
-    setZoom,
-    offsetX,
-    setOffsetX,
-    offsetY,
-    setOffsetY,
+    viewport,
+    applyViewport,
+    focusAnimation,
+    cancelFocus,
     isMobile,
     activeTypeFilter,
     setActiveTypeFilter,

@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useId, useRef, useState, type ComponentType, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type ComponentType, type KeyboardEvent } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -9,6 +9,7 @@ import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import {
   DEFAULT_SIMULATION,
   ECONOMICS_SIMULATIONS,
+  getSimulationHref,
   SIMULATION_QUERY,
   type EconomicsSimulationId,
 } from "@/subjects/economics/lib/simulations";
@@ -93,7 +94,9 @@ const SIMULATORS: Record<EconomicsSimulationId, ComponentType> = {
 };
 
 function SimulationTabs() {
-  const requested = useSearchParams()?.get(SIMULATION_QUERY);
+  const params = useSearchParams();
+  const requested = params?.get(SIMULATION_QUERY);
+  const search = params?.toString();
   const activeIndex = Math.max(
     0,
     ECONOMICS_SIMULATIONS.findIndex(({ id }) => id === requested)
@@ -111,6 +114,7 @@ function SimulationTabs() {
   }
 
   function moveTabFocus(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const lastIndex = ECONOMICS_SIMULATIONS.length - 1;
     let next;
     switch (event.key) {
@@ -136,10 +140,25 @@ function SimulationTabs() {
 
   return (
     <>
+      <noscript>
+        <style>{`.economics-simulation-controls { display: none; }`}</style>
+        <nav aria-label="经济学模拟" className="mb-8 flex flex-wrap gap-2">
+          {ECONOMICS_SIMULATIONS.map(({ id, label }, index) => (
+            <a
+              key={id}
+              href={getSimulationHref(id, search)}
+              aria-current={index === activeIndex ? "page" : undefined}
+              className="sim-button aria-[current=page]:border-accent-gold/50 aria-[current=page]:bg-accent-gold/20"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </noscript>
       <div
         role="tablist"
         aria-label="经济学模拟"
-        className="mb-8 flex flex-wrap gap-2"
+        className="economics-simulation-controls mb-8 flex flex-wrap gap-2"
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setFocusIndex(null);
         }}
@@ -169,7 +188,7 @@ function SimulationTabs() {
         ))}
       </div>
 
-      {ECONOMICS_SIMULATIONS.map(({ id, reading }, index) => {
+      {ECONOMICS_SIMULATIONS.map(({ id, label, summary, reading }, index) => {
         const selected = activeIndex === index;
         const Simulator = SIMULATORS[id];
         return (
@@ -182,12 +201,19 @@ function SimulationTabs() {
             tabIndex={selected ? 0 : undefined}
           >
             {selected && (
-              <motion.div
-                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reducedMotion ? 0 : 0.3, ease: PRODUCT_EASE }}
-              >
-                <Simulator />
+              <>
+                <noscript>
+                  <h2 className="font-display text-fg-primary text-2xl">{label}</h2>
+                  <p className="text-fg-secondary mt-2 text-sm">{summary}</p>
+                </noscript>
+                <motion.div
+                  className="economics-simulation-controls"
+                  initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: reducedMotion ? 0 : 0.3, ease: PRODUCT_EASE }}
+                >
+                  <Simulator />
+                </motion.div>
                 <div className="border-border-faint mt-6 border-t pt-3 text-sm">
                   <Link
                     href={reading.path}
@@ -196,7 +222,7 @@ function SimulationTabs() {
                     延伸阅读 · {reading.title}
                   </Link>
                 </div>
-              </motion.div>
+              </>
             )}
           </div>
         );
@@ -219,9 +245,7 @@ export default function SimulationsClient() {
           通过交互式模拟深入理解经济学与博弈论的核心概念
         </p>
       </header>
-      <Suspense fallback={loadingPlaceholder}>
-        <SimulationTabs />
-      </Suspense>
+      <SimulationTabs />
     </div>
   );
 }

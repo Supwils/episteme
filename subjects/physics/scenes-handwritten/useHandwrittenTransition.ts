@@ -1,5 +1,6 @@
 "use client";
 
+import { prefersReducedMotion } from "@/lib/a11y";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
 import { getSectionRoute, inferSectionFromTier } from "@/subjects/physics/lib/section";
@@ -21,49 +22,53 @@ const TRANSITION_DURATION_MS = 1500;
  */
 export function useHandwrittenTransition() {
   const router = useRouter();
-  const currentTier = useUniverseStore((s) => s.currentTier);
-  const transitionActive = useUniverseStore((s) => s.transition.active);
-  const rafRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (rafRef.current !== null) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
-      }
-    };
-  }, []);
+  const cancelOwned = useRef<(() => void) | null>(null);
+  useEffect(() => () => cancelOwned.current?.(), []);
 
   return useCallback(
     (target: AnyTierId) => {
-      if (transitionActive) return;
-      if (target === currentTier) return;
+      const store = useUniverseStore.getState();
+      const { currentTier } = store;
+      if (store.transition.active || target === currentTier) return;
 
-      if (rafRef.current !== null) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
+      cancelOwned.current?.();
+      const targetSection = inferSectionFromTier(target);
+      const href = getSectionRoute(targetSection, target, "handwritten");
+      if (prefersReducedMotion()) {
+        router.push(href);
+        return;
       }
 
-      const store = useUniverseStore.getState();
-      const targetSection = inferSectionFromTier(target);
       const kind = SECTIONS[targetSection].transitionKind(currentTier, target);
-
       store.startTransition(currentTier, target, kind);
-      router.push(getSectionRoute(targetSection, target, "handwritten"));
+      router.push(href);
 
       const start = performance.now();
+      let owned = useUniverseStore.getState().transition;
       const tick = (now: number) => {
-        const p = Math.min(1, (now - start) / TRANSITION_DURATION_MS);
-        useUniverseStore.getState().setTransitionProgress(p);
-        if (p < 1) {
-          rafRef.current = requestAnimationFrame(tick);
+        const state = useUniverseStore.getState();
+        if (state.transition !== owned) {
+          cancelOwned.current = null;
+          return;
+        }
+        const progress = Math.min(1, (now - start) / TRANSITION_DURATION_MS);
+        if (progress < 1) {
+          state.setTransitionProgress(progress);
+          owned = useUniverseStore.getState().transition;
+          frame = requestAnimationFrame(tick);
         } else {
-          useUniverseStore.getState().finishTransition();
-          rafRef.current = null;
+          cancelOwned.current = null;
+          state.finishTransition();
         }
       };
-      rafRef.current = requestAnimationFrame(tick);
+      let frame = requestAnimationFrame(tick);
+      cancelOwned.current = () => {
+        cancelAnimationFrame(frame);
+        cancelOwned.current = null;
+        const state = useUniverseStore.getState();
+        if (state.transition === owned) state.cancelTransition();
+      };
     },
-    [router, currentTier, transitionActive],
+    [router]
   );
 }

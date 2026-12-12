@@ -17,8 +17,8 @@ export function FilterSelect({
   options: { value: string; label: string }[];
 }) {
   return (
-    <div className="flex items-center gap-2">
-      <label className="text-fg-muted text-[10px]">{label}</label>
+    <label className="flex items-center gap-2">
+      <span className="text-fg-muted text-[10px]">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -31,7 +31,7 @@ export function FilterSelect({
           </option>
         ))}
       </select>
-    </div>
+    </label>
   );
 }
 

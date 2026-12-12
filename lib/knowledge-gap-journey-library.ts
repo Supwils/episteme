@@ -1,5 +1,6 @@
 import {
   compareKnowledgeGapJourney,
+  hasRecordedEvidence,
   KNOWLEDGE_GAP_CHECKPOINT_KEYS,
   type KnowledgeGapCheckpointKey,
   type KnowledgeGapJourney,
@@ -41,6 +42,7 @@ export function summarizeKnowledgeGapJourneyEvidence(
     const checkpoint = journey.checkpoints[step.id];
     return count + KNOWLEDGE_GAP_CHECKPOINT_KEYS.filter((key) => checkpoint?.[key] === true).length;
   }, 0);
+  const hasEvidence = journey.steps.some((step) => hasRecordedEvidence(journey, step.id));
   const activeStep = journey.steps.find((step) => !masteredIds.has(step.id));
   let nextTodo = "没有待补步骤";
   if (activeStep) {
@@ -54,9 +56,9 @@ export function summarizeKnowledgeGapJourneyEvidence(
     state:
       possibleCount === 0 || recordedCount === possibleCount
         ? "complete"
-        : recordedCount === 0
-          ? "none"
-          : "in-progress",
+        : hasEvidence
+          ? "in-progress"
+          : "none",
     recordedCount,
     possibleCount,
     nextTodo,

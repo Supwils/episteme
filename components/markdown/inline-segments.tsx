@@ -7,7 +7,7 @@ import {
   matchMarkdownImage,
   WIKI_LINK_AT_START,
 } from "@/lib/markdown-link";
-import { INLINE_CODE_AT_START } from "@/lib/markdown-literals";
+import { GLOSSARY_TERM_AT_START, INLINE_CODE_AT_START } from "@/lib/markdown-literals";
 import { FOOTNOTE_REFERENCE } from "@/lib/markdown-footnotes";
 import { isInlineMath } from "@/lib/search/plain-math";
 import { isSafeHref } from "@/lib/urls";
@@ -99,7 +99,7 @@ function term(input: SegmentInput): Segment | null {
   // `{{term:术语|释义}}` — an author-kit gloss (docs/作者组件指南.md). The gloss
   // stays in the DOM so screen readers read it inline; CSS lifts it into a
   // card on hover/focus.
-  const match = input.remaining.match(/^\{\{term:([^|}]+)\|([^}]+)\}\}/);
+  const match = input.remaining.match(GLOSSARY_TERM_AT_START);
   if (!match) return null;
   return {
     consumed: match[0].length,

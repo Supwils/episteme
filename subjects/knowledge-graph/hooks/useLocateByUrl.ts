@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type Dispatch, type SetStateAction } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { articleHrefVariants, normalizeArticleHref } from "@/lib/article-path";
 import { mergedArticleTarget } from "@/lib/merged-article-paths";
@@ -30,7 +30,10 @@ export function findNodeIdByUrl(nodes: readonly GraphNode[], url: string): strin
   return mergedPath ? findByPath(mergedPath) : null;
 }
 
-export function useLocateByUrl(nodes: readonly GraphNode[]) {
+export function useLocateByUrl(
+  nodes: readonly GraphNode[],
+  setType: Dispatch<SetStateAction<GraphNode["type"] | null>>
+) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -41,8 +44,12 @@ export function useLocateByUrl(nodes: readonly GraphNode[]) {
     const next = new URLSearchParams(searchParams.toString());
     next.delete("at");
     const nodeId = findNodeIdByUrl(nodes, at);
-    if (nodeId) next.set("focus", nodeId);
+    if (nodeId) {
+      const type = nodes.find((node) => node.id === nodeId)?.type;
+      setType((current) => (current === type ? current : null));
+      next.set("focus", nodeId);
+    }
     const query = next.toString();
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-  }, [at, nodes, pathname, router, searchParams]);
+  }, [at, nodes, pathname, router, searchParams, setType]);
 }

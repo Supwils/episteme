@@ -99,14 +99,20 @@ export function HealthPrioritySensitivity({
 
       <p className="text-fg-secondary mt-5 min-h-6 text-sm" aria-live="polite">
         <span className="text-fg-primary font-medium">相对基准组合：</span>{" "}
-        {added.length === 0 && removed.length === 0
-          ? "组合未改变。"
-          : [
-              added.length > 0 ? `新增 ${added.map((item) => item.shortTitle).join("、")}` : "",
-              removed.length > 0 ? `移出 ${removed.map((item) => item.shortTitle).join("、")}` : "",
-            ]
-              .filter(Boolean)
-              .join("；") + "。"}
+        {!currentPortfolio.feasible
+          ? "当前假设下无可行组合。"
+          : !baselinePortfolio.feasible
+            ? "基准假设下无可行组合。"
+            : added.length === 0 && removed.length === 0
+              ? "组合未改变。"
+              : [
+                  added.length > 0 ? `新增 ${added.map((item) => item.shortTitle).join("、")}` : "",
+                  removed.length > 0
+                    ? `移出 ${removed.map((item) => item.shortTitle).join("、")}`
+                    : "",
+                ]
+                  .filter(Boolean)
+                  .join("；") + "。"}
       </p>
 
       <div className="mt-5 overflow-x-auto">
@@ -145,6 +151,12 @@ export function HealthPrioritySensitivity({
                       },
                     }
                   );
+                  if (!portfolio.feasible)
+                    return (
+                      <td key={costLevel.label} className="px-3 py-4 text-xs">
+                        无可行组合
+                      </td>
+                    );
                   const included = portfolio.interventions.some(
                     (item) => item.id === interventionId
                   );

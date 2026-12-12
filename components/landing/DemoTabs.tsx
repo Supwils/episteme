@@ -1,8 +1,17 @@
 "use client";
 
-import { useState, type ComponentType, type KeyboardEvent } from "react";
+import { useState, useSyncExternalStore, type ComponentType, type KeyboardEvent } from "react";
 
-export type Demo = { id: string; label: string; Component: ComponentType };
+export type Demo = {
+  id: string;
+  label: string;
+  reading: { href: string; description: string };
+  Component: ComponentType;
+};
+
+const subscribeToHydration = () => () => undefined;
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
 
 export function DemoLoading() {
   return <p className="text-fg-muted py-24 text-center text-sm">演示加载中…</p>;
@@ -23,6 +32,7 @@ export function DemoTabs({
   note: string;
   demos: readonly Demo[];
 }) {
+  const hydrated = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
   const [active, setActive] = useState(demos[0]!.id);
   const demo = demos.find((item) => item.id === active)!;
 
@@ -42,31 +52,48 @@ export function DemoTabs({
         {title}
       </h2>
       <p className="landing-block__note">{note}</p>
-      <div role="tablist" aria-label={title} className="demo-tabs" onKeyDown={onKeyDown}>
-        {demos.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            id={`${id}-tab-${item.id}`}
-            aria-selected={item.id === active}
-            aria-controls={`${id}-panel`}
-            tabIndex={item.id === active ? 0 : -1}
-            className="demo-tabs__tab"
-            onClick={() => setActive(item.id)}
-          >
-            {item.label}
-          </button>
+      <ul className="text-fg-secondary mb-6 grid gap-3 text-sm leading-relaxed sm:grid-cols-2">
+        {demos.map(({ id, label, reading }) => (
+          <li key={id}>
+            <a
+              href={reading.href}
+              className="text-fg-primary font-medium underline underline-offset-4"
+            >
+              {label}
+            </a>
+            <p>{reading.description}</p>
+          </li>
         ))}
-      </div>
-      <div
-        id={`${id}-panel`}
-        role="tabpanel"
-        aria-labelledby={`${id}-tab-${active}`}
-        className="demo-tabs__panel"
-      >
-        <demo.Component />
-      </div>
+      </ul>
+      {hydrated && (
+        <>
+          <div role="tablist" aria-label={title} className="demo-tabs" onKeyDown={onKeyDown}>
+            {demos.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                id={`${id}-tab-${item.id}`}
+                aria-selected={item.id === active}
+                aria-controls={`${id}-panel`}
+                tabIndex={item.id === active ? 0 : -1}
+                className="demo-tabs__tab"
+                onClick={() => setActive(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <div
+            id={`${id}-panel`}
+            role="tabpanel"
+            aria-labelledby={`${id}-tab-${active}`}
+            className="demo-tabs__panel"
+          >
+            <demo.Component />
+          </div>
+        </>
+      )}
     </section>
   );
 }

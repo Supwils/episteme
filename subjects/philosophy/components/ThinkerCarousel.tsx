@@ -71,6 +71,7 @@ export function ThinkerCarousel({ thinkers }: ThinkerCarouselProps) {
         {thinkers.map((thinker, i) => (
           <motion.div
             key={thinker.latin}
+            data-reading-reveal
             className="min-w-[240px] shrink-0 snap-start"
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}

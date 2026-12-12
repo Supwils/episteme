@@ -38,6 +38,11 @@ describe("searchEverything", () => {
     expect(bodyResults.every((r) => typeof r.snippet === "string")).toBe(true);
   });
 
+  it("returns an exact passage for a mixed-script term in the published corpus", async () => {
+    const { bodyResults } = await searchEverything("RNA 链");
+    expect(bodyResults.some((hit) => hit.snippet?.includes("RNA 链"))).toBe(true);
+  });
+
   it("never lists the same article in both tiers", async () => {
     const query = "欧拉恒等式";
     const url = "/mathematics/theorems/euler-identity";

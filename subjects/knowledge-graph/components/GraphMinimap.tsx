@@ -57,10 +57,10 @@ export function GraphMinimap({ nodes, viewport, worldBounds, onNavigate }: Graph
     }
   }, [nodes, toMinimapX, toMinimapY]);
 
-  const vpLeft = toMinimapX(viewport.x);
-  const vpTop = toMinimapY(viewport.y);
-  const vpWidth = viewport.width * scaleX;
-  const vpHeight = viewport.height * scaleY;
+  const vpLeft = Math.max(0, toMinimapX(viewport.x));
+  const vpTop = Math.max(0, toMinimapY(viewport.y));
+  const vpRight = Math.min(MINIMAP_WIDTH, toMinimapX(viewport.x + viewport.width));
+  const vpBottom = Math.min(MINIMAP_HEIGHT, toMinimapY(viewport.y + viewport.height));
 
   const navigateToMinimapPoint = useCallback(
     (minimapX: number, minimapY: number) => {
@@ -114,15 +114,12 @@ export function GraphMinimap({ nodes, viewport, worldBounds, onNavigate }: Graph
       />
 
       {/* Viewport rectangle */}
-      <div
-        className="border-border-strong pointer-events-none absolute border bg-[var(--input-bg)]"
-        style={{
-          left: Math.max(0, vpLeft),
-          top: Math.max(0, vpTop),
-          width: Math.min(vpWidth, MINIMAP_WIDTH),
-          height: Math.min(vpHeight, MINIMAP_HEIGHT),
-        }}
-      />
+      {vpRight > vpLeft && vpBottom > vpTop && (
+        <div
+          className="border-border-strong pointer-events-none absolute border bg-[var(--input-bg)]"
+          style={{ left: vpLeft, top: vpTop, width: vpRight - vpLeft, height: vpBottom - vpTop }}
+        />
+      )}
 
       {/* Border glow */}
       <div className="border-border-faint pointer-events-none absolute inset-0 rounded-lg border" />

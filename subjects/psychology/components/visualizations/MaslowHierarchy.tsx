@@ -227,6 +227,7 @@ export function MaslowHierarchy() {
                   return (
                     <g key={level.id}>
                       <motion.polygon
+                        data-reading-reveal
                         points={getLevelPoints(i)}
                         fill={`url(#maslow-grad-${i})`}
                         stroke={level.color}
@@ -259,6 +260,7 @@ export function MaslowHierarchy() {
                         }}
                       />
                       <motion.text
+                        data-reading-reveal
                         x={center.x}
                         y={isTop ? center.y : center.y - 7}
                         textAnchor="middle"
@@ -284,6 +286,7 @@ export function MaslowHierarchy() {
 
                   return (
                     <motion.text
+                      data-reading-reveal
                       key={`label-${i}`}
                       x={center.x}
                       y={isTop ? -APEX_LABEL_HEADROOM / 2 : center.y + 11}

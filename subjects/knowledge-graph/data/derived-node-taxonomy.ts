@@ -332,6 +332,13 @@ const DOMAIN_COLLECTIONS: readonly DerivedDomain[] = [
 
 export const DERIVED_DOMAINS: readonly DerivedDomain[] = DOMAIN_COLLECTIONS;
 
+// These articles build on earlier concepts in the reviewed analysis sequence.
+export const DERIVED_ARTICLE_LEVELS: Readonly<Partial<Record<string, KnowledgeLevel>>> = {
+  "mathematics:derivative": 3,
+  "mathematics:integral": 3,
+  "mathematics:complex-analysis": 4,
+};
+
 /**
  * Section → knowledge level, the single ladder for derived nodes.
  *

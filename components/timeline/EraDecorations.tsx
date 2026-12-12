@@ -17,7 +17,8 @@ export function EraHeader({
 }) {
   return (
     <motion.div
-      className="sticky top-14 z-20 mb-10 mt-4 first:mt-0"
+      data-reading-reveal
+      className="sticky top-14 z-20 mt-4 mb-10 first:mt-0"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: reduce ? 0 : 0.5, delay }}
@@ -39,13 +40,14 @@ export function EraHeader({
 export function EraDivider({ delay }: { delay: number }) {
   return (
     <motion.div
+      data-reading-reveal
       className="my-12 flex items-center justify-center gap-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6, delay }}
     >
       <div className="bg-accent-gold/10 h-px w-16" />
-      <div className="h-1.5 w-1.5 rotate-45 bg-accent-gold/25" />
+      <div className="bg-accent-gold/25 h-1.5 w-1.5 rotate-45" />
       <div className="bg-accent-gold/10 h-px w-16" />
     </motion.div>
   );

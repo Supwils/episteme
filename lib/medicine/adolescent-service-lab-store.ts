@@ -95,7 +95,6 @@ function readStore(): AdolescentServiceLabStore | null {
 const listeners = new Set<() => void>();
 const pendingSnapshots = new Map<string, AdolescentServiceLabSnapshot | null>();
 let pendingReset = false;
-let storageListenerAttached = false;
 let storeSnapshot: AdolescentServiceLabStore =
   typeof window === "undefined" ? EMPTY_STORE : (readStore() ?? EMPTY_STORE);
 
@@ -152,18 +151,21 @@ function updateSnapshots(
 }
 
 function handleStorage(event: StorageEvent): void {
-  if (event.key !== ADOLESCENT_SERVICE_LAB_STORAGE_KEY) return;
+  if (event.key !== null && event.key !== ADOLESCENT_SERVICE_LAB_STORAGE_KEY) return;
   storeSnapshot = { version: 1, snapshots: latestSnapshots(readStore()) };
   notify();
 }
 
 function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  if (!storageListenerAttached) {
+  if (listeners.size === 0) {
     window.addEventListener("storage", handleStorage);
-    storageListenerAttached = true;
+    storeSnapshot = { version: 1, snapshots: latestSnapshots(readStore()) };
   }
-  return () => listeners.delete(listener);
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size === 0) window.removeEventListener("storage", handleStorage);
+  };
 }
 
 export function useAdolescentServiceLabSnapshots(): readonly AdolescentServiceLabSnapshot[] {
@@ -173,6 +175,18 @@ export function useAdolescentServiceLabSnapshots(): readonly AdolescentServiceLa
     () => EMPTY_STORE
   );
   return useMemo(() => snapshot.snapshots, [snapshot]);
+}
+
+export function usePendingAdolescentServiceLabWrites(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => pendingReset || pendingSnapshots.size > 0,
+    () => false
+  );
+}
+
+export function retryAdolescentServiceLabWrites(): void {
+  if (pendingReset || pendingSnapshots.size) updateSnapshots((current) => current);
 }
 
 export function saveAdolescentServiceLabSnapshot(

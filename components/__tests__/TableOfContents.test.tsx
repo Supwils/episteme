@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TableOfContents } from "../TableOfContents";
+import { lockDocumentScroll } from "../interaction/scroll-lock";
 
 afterEach(() => {
   cleanup();
@@ -119,11 +120,67 @@ beforeEach(() => {
 });
 
 describe("mobile table of contents sheet", () => {
-  it("opens a native modal and restores focus on cancel", async () => {
+  it("offers to reload the current page after a chunk failure", async () => {
+    vi.doMock("../TocSheetContents", () => {
+      throw new Error("Chunk failed to load");
+    });
+    try {
+      const reload = vi.spyOn(window.location, "reload").mockImplementation(() => {});
+      render(<TableOfContents />);
+      const trigger = await screen.findByRole("button", { name: "目录" });
+      trigger.focus();
+      fireEvent.click(trigger);
+      const recovery = await screen.findByRole("button", { name: /重新载入本页/ });
+      expect(document.activeElement).toBe(recovery);
+      expect(document.body.style.overflowY).toBe("");
+      expect(reload).not.toHaveBeenCalled();
+      fireEvent.click(recovery);
+      expect(reload).toHaveBeenCalledOnce();
+    } finally {
+      vi.doUnmock("../TocSheetContents");
+    }
+  });
+
+  it("leaves focus and the scroll lock with a modal opened while the sheet was loading", async () => {
+    render(<TableOfContents />);
+    const trigger = await screen.findByRole("button", { name: "目录" });
+    const other = document.createElement("dialog");
+    const field = document.createElement("input");
+    other.append(field);
+    document.body.append(other);
+    document.body.style.overflowY = "scroll";
+    fireEvent.click(trigger);
+    other.showModal();
+    const unlock = lockDocumentScroll(document);
+    field.focus();
+    try {
+      await act(async () => vi.dynamicImportSettled());
+      expect(document.getElementById("mobile-toc-sheet")).toBeNull();
+      expect(trigger.hasAttribute("inert")).toBe(false);
+      expect(document.activeElement).toBe(field);
+      expect(document.body.style.overflowY).toBe("hidden");
+    } finally {
+      other.close();
+      other.remove();
+      unlock();
+    }
+    expect(document.body.style.overflowY).toBe("scroll");
+    fireEvent.click(trigger);
+    const sheet = await screen.findByRole("dialog", { name: "目录" });
+    fireEvent.click(within(sheet).getByRole("button", { name: "关闭" }));
+    expect(document.activeElement).toBe(trigger);
+    expect(document.body.style.overflowY).toBe("scroll");
+  });
+
+  it("keeps the trigger usable until the native modal is ready and restores focus on cancel", async () => {
     render(<TableOfContents />);
     const trigger = await screen.findByRole("button", { name: "目录" });
     trigger.focus();
     fireEvent.click(trigger);
+    expect(trigger.hasAttribute("inert")).toBe(false);
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(trigger);
+    expect(document.body.style.overflowY).toBe("");
 
     const dialog = await screen.findByRole("dialog", { name: "目录" });
     expect(dialog).toBeInstanceOf(HTMLDialogElement);
@@ -150,7 +207,7 @@ describe("mobile table of contents sheet", () => {
     </main>`;
     render(<TableOfContents />);
     fireEvent.click(await screen.findByRole("button", { name: "目录" }));
-    const sheet = within(screen.getByRole("dialog"));
+    const sheet = within(await screen.findByRole("dialog"));
     expect(sheet.queryByRole("link", { name: "相关文章" })).toBeNull();
     const field = sheet.getByRole("searchbox", { name: "查找章节标题" });
     fireEvent.change(field, { target: { value: "没有此标题" } });

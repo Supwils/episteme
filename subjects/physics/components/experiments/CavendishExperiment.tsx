@@ -101,7 +101,11 @@ export function CavendishExperiment({ className }: { className?: string }) {
   const clock = useRef(0);
   const uiClock = useRef(0);
   const reduceMotion = useExperimentReducedMotion();
-  const pause = useCallback(() => setIsPlaying(false), []);
+  const pause = useCallback(() => {
+    setElapsed(clock.current);
+    uiClock.current = 0;
+    setIsPlaying(false);
+  }, []);
   const draw = useCallback(
     (ctx: CanvasRenderingContext2D, w: number, h: number) =>
       drawBalance(ctx, w, h, clock.current, geometry),
@@ -122,12 +126,11 @@ export function CavendishExperiment({ className }: { className?: string }) {
     if (reduceMotion) {
       stop();
       pause();
-      setElapsed(clock.current);
     }
   }, [reduceMotion, pause, stop]);
   const reset = () => {
     stop();
-    pause();
+    setIsPlaying(false);
     clock.current = 0;
     uiClock.current = 0;
     setElapsed(0);
@@ -249,7 +252,6 @@ export function CavendishExperiment({ className }: { className?: string }) {
               ? () => {
                   stop();
                   pause();
-                  setElapsed(clock.current);
                 }
               : start
           }

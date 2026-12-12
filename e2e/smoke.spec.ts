@@ -185,8 +185,10 @@ test.describe("production smoke", () => {
     await expect(page.getByRole("heading", { name: "什么是学习" })).toBeVisible();
     await page.getByRole("link", { name: /打开实验室/ }).click();
     await expect(page).toHaveURL(/\/education\/spacing-lab$/);
-    await page.getByRole("button", { name: "间隔练习", exact: true }).click();
-    await expect(page.getByText(/示意对照时间表，不是背词器/)).toBeVisible();
+    const interval = page.getByRole("button", { name: "间隔 1 天", exact: true });
+    await interval.click();
+    await expect(interval).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("status")).toContainText("第 1 天复习，第 8 天测验");
   });
 
   test("education reading-path invite enters the sequence", async ({ page }) => {

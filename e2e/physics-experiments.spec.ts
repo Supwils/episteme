@@ -50,7 +50,8 @@ test("ramp clock advances, pauses, and preserves recorded angles", async ({ page
   await expect(readout).toHaveText(paused);
   await page.getByRole("button", { name: "记录数据", exact: true }).click();
   await page.getByRole("slider", { name: "斜面角度" }).fill("15");
-  await expect(page.locator("tbody").getByText("10°", { exact: true })).toBeVisible();
+  const recorded = page.getByRole("table", { name: /模型数据/ });
+  await expect(recorded.getByRole("cell", { name: "10°", exact: true })).toBeVisible();
   await expect(readout).toHaveText("时间 0.000 s · 距离 0.000 m");
   await page.getByRole("button", { name: "释放小球", exact: true }).click();
   await page.clock.runFor(4000);

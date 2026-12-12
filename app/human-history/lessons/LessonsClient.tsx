@@ -13,8 +13,8 @@ export default function LessonsClient() {
     <PageWrapper
       load={loadLessons}
       title="历史启示"
-      fallbackHref="/human-history/knowledge"
-      fallbackLabel="浏览历史知识库"
+      fallbackHref="/human-history/reading/lessons"
+      fallbackLabel="按主题阅读全部历史案例"
     />
   );
 }

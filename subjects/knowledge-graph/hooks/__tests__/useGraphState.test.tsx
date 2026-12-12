@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
-import { act, cleanup, renderHook } from "@testing-library/react";
-import type { ReactNode } from "react";
+import { act, cleanup, render, renderHook, screen } from "@testing-library/react";
+import { useLayoutEffect, type ReactNode } from "react";
+import type { GraphRenderer } from "@/lib/graph-engine";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { GraphEdge, GraphNode } from "../../data/types";
 import { GraphDescriptionsContext } from "../../lib/graph-descriptions-context";
@@ -9,6 +10,7 @@ import { useGraphState, useIsMobile } from "../useGraphState";
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 const nodes: GraphNode[] = [
@@ -41,6 +43,51 @@ function openGraph() {
     },
   };
 }
+
+it("uses the computed layout for minimap points without requiring a filter change", () => {
+  const { result } = openGraph();
+  const positions = new Map([[nodes[0]!.id, { x: 42, y: 19 }]]);
+  act(() => {
+    result.current.setLayoutPositions(positions);
+    result.current.setIsLoading(false);
+  });
+  expect(result.current.minimapNodes).toEqual([{ x: 42, y: 19, domain: "physics" }]);
+});
+
+it("updates minimap viewport bounds after a canvas resize without a pan or zoom", () => {
+  let resize: () => void = () => {};
+  let height = 500;
+  vi.stubGlobal("ResizeObserver", function (callback: () => void) {
+    resize = callback;
+    return { observe: vi.fn(), disconnect: vi.fn() };
+  });
+  function Viewport() {
+    const state = useGraphState(nodes, edges, false);
+    const { containerRef, rendererRef, setIsLoading } = state;
+    useLayoutEffect(() => {
+      Object.defineProperties(containerRef.current!, {
+        clientWidth: { get: () => 600 },
+        clientHeight: { get: () => height },
+      });
+      rendererRef.current = {
+        screenToWorld: (x: number, y: number) => ({ x, y }),
+      } as GraphRenderer;
+      setIsLoading(false);
+    }, [containerRef, rendererRef, setIsLoading]);
+    return (
+      <div ref={state.containerRef}>
+        <output>{state.viewport.height}</output>
+      </div>
+    );
+  }
+  render(<Viewport />);
+  act(() => resize());
+  expect(screen.getByRole("status").textContent).toBe("500");
+
+  height = 740;
+  act(() => resize());
+  expect(screen.getByRole("status").textContent).toBe("740");
+});
 
 describe("deferred graph descriptions", () => {
   it.each(["", "  "])("does not invalidate canvas search highlights for idle query %j", (query) => {
@@ -198,4 +245,33 @@ describe("useIsMobile", () => {
 
     expect(result.current).toBe(true);
   });
+});
+
+it("uses the long-pressed node for the tooltip connection count", () => {
+  const other = { ...nodes[0]!, id: "other" };
+  const graph = [...nodes, other];
+  const links: GraphEdge[] = [{ source: nodes[0]!.id, target: other.id, type: "cross-reference" }];
+  const { result } = renderHook(() => useGraphState(graph, links, true));
+  act(() => result.current.setTooltipNode(other));
+  expect(result.current.hoveredNodeConnectedCount).toBe(1);
+});
+
+it("dismisses hidden tooltips even when the domain is restored", () => {
+  const { result } = openGraph();
+  act(() => {
+    result.current.setTooltipNode(nodes[0]!);
+    result.current.setHoveredNodeId(nodes[0]!.id);
+  });
+  act(() => result.current.setActiveDomains(new Set(["history"])));
+  act(() => result.current.setActiveDomains(new Set(["physics"])));
+  expect(result.current.tooltipNode).toBeNull();
+  expect(result.current.hoveredNodeId).toBeNull();
+});
+
+it("clears the announced selection so the same node can be announced again", () => {
+  const { result } = openGraph();
+  act(() => result.current.setSelectedNodeId(nodes[0]!.id));
+  expect(result.current.announcerProps.selectedLabel).toBe("引力");
+  act(() => result.current.setSelectedNodeId(null));
+  expect(result.current.announcerProps.selectedLabel).toBeFalsy();
 });

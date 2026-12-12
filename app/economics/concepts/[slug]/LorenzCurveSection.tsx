@@ -2,19 +2,10 @@
 
 import dynamic from "next/dynamic";
 
-const LorenzCurve = dynamic(
-  () =>
-    import("@/subjects/economics/components/visualizations/LorenzCurve").then(
-      (m) => m.LorenzCurve
-    ),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="chart-container flex h-72 items-center justify-center">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-fg-muted border-t-transparent" />
-      </div>
-    ),
-  }
+const LorenzCurve = dynamic(() =>
+  import("@/subjects/economics/components/visualizations/LorenzCurve").then(
+    (module) => module.LorenzCurve
+  )
 );
 
 export function LorenzCurveSection() {

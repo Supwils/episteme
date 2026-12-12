@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
-import { lazy, Suspense } from "react";
+import StroopEffect from "@/subjects/psychology/components/visualizations/StroopEffect";
 import { getAllExperiments } from "@/subjects/psychology/lib/mdx";
 import ExperimentsGrid from "./ExperimentsGrid";
-
-const StroopEffect = lazy(
-  () => import("@/subjects/psychology/components/visualizations/StroopEffect")
-);
 
 export const metadata: Metadata = {
   title: "经典实验 — Episteme · 格致",
@@ -49,15 +45,7 @@ export default function ExperimentsPage() {
       </header>
 
       <div className="mb-12">
-        <Suspense
-          fallback={
-            <div className="border-border-faint bg-bg-panel flex h-64 items-center justify-center border">
-              <span className="text-fg-muted font-mono text-xs">加载中…</span>
-            </div>
-          }
-        >
-          <StroopEffect />
-        </Suspense>
+        <StroopEffect />
       </div>
 
       {experiments.length > 0 ? (

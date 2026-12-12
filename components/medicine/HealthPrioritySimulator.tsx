@@ -115,17 +115,23 @@ export function HealthPrioritySimulator() {
           </button>
         </div>
 
-        <dl className="border-border-faint grid grid-cols-2 content-start border">
-          <Metric label="入选项目" value={`${portfolio.interventions.length} 项`} />
-          <Metric label="已分配预算" value={formatMillions(portfolio.totalCostMillions)} />
-          <Metric label="未分配预算" value={formatMillions(portfolio.remainingBudgetMillions)} />
-          <Metric label="原始健康收益" value={`${Math.round(portfolio.totalQalys)} QALY`} />
-          <Metric
-            label="公平调整后收益"
-            value={`${Math.round(portfolio.equityAdjustedQalys)} 单位`}
-            wide
-          />
-        </dl>
+        {portfolio.feasible ? (
+          <dl className="border-border-faint grid grid-cols-2 content-start border">
+            <Metric label="入选项目" value={`${portfolio.interventions.length} 项`} />
+            <Metric label="已分配预算" value={formatMillions(portfolio.totalCostMillions)} />
+            <Metric label="未分配预算" value={formatMillions(portfolio.remainingBudgetMillions)} />
+            <Metric label="原始健康收益" value={`${Math.round(portfolio.totalQalys)} QALY`} />
+            <Metric
+              label="公平调整后收益"
+              value={`${Math.round(portfolio.equityAdjustedQalys)} 单位`}
+              wide
+            />
+          </dl>
+        ) : (
+          <p role="status">
+            当前预算无法保障任何一项极高严重度干预。提高预算或调整成本假设后可重新比较。
+          </p>
+        )}
       </div>
 
       <HealthPrioritySensitivity
@@ -216,7 +222,7 @@ export function HealthPrioritySimulator() {
                           : "border-border-faint text-fg-muted"
                       }`}
                     >
-                      {selected ? "纳入组合" : "未纳入"}
+                      {!portfolio.feasible ? "无可行组合" : selected ? "纳入组合" : "未纳入"}
                     </span>
                   </td>
                 </tr>

@@ -130,6 +130,8 @@ export function expectedOutcomes(rates: DetectionRates, signalShare: number) {
 
 export function formatPercent(rate: number): string {
   const percent = Math.round(rate * 1000) / 10;
+  if (rate > 0 && percent === 0) return "<0.1%";
+  if (rate < 1 && percent === 100) return ">99.9%";
   return Number.isInteger(percent) ? `${percent}%` : `${percent.toFixed(1)}%`;
 }
 

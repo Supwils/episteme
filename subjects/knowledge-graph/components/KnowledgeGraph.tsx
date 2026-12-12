@@ -55,7 +55,6 @@ export function KnowledgeGraph({
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
-  useLocateByUrl(nodes);
   const selection = useGraphSelection(nodes, searchParams);
   const {
     requestedFocusNodeId,
@@ -73,6 +72,7 @@ export function KnowledgeGraph({
   } = selection;
   const defaultLayoutMode: GraphLayoutMode = knowledgeLevel ? "cognitive" : "force";
   const [selectedType, setSelectedType] = useState<GraphNode["type"] | null>(null);
+  useLocateByUrl(nodes, setSelectedType);
   const [crossDomainOnly, setCrossDomainOnly] = useState(false);
   const view = useGraphViewState(defaultLayoutMode);
   const {
@@ -137,7 +137,7 @@ export function KnowledgeGraph({
     setActiveDomains,
   });
 
-  const { pushRenderData } = useGraphRenderer(
+  const { pushRenderData, cancelFocusRef } = useGraphRenderer(
     visibleNodes,
     visibleEdges,
     initialFocus,
@@ -158,6 +158,7 @@ export function KnowledgeGraph({
       cancelAnimRef: state.cancelAnimRef,
       spreadOffsetsRef: state.spreadOffsetsRef,
       setIsLoading: state.setIsLoading,
+      setLayoutPositions: state.setLayoutPositions,
       setHoveredNodeId: state.setHoveredNodeId,
       setSelectedNodeId: state.setSelectedNodeId,
       setZoom: state.setZoom,
@@ -186,6 +187,8 @@ export function KnowledgeGraph({
     state.hoveredNodeId,
     state.selectedNodeId,
     {
+      activeDomains: state.activeDomains,
+      spreadOffsetsRef: state.spreadOffsetsRef,
       rendererRef: state.rendererRef,
       layoutRef: state.layoutRef,
       positionsRef: state.positionsRef,
@@ -216,6 +219,7 @@ export function KnowledgeGraph({
       rendererRef: state.rendererRef,
       positionsRef: state.positionsRef,
       cancelAnimRef: state.cancelAnimRef,
+      cancelFocusRef,
       setHoveredNodeId: state.setHoveredNodeId,
       setSelectedNodeId: state.setSelectedNodeId,
       setSearchQuery: state.setSearchQuery,
@@ -257,9 +261,15 @@ export function KnowledgeGraph({
 
   useEffect(() => {
     if (layoutMode !== "cognitive" && layoutMode !== "spatial") return;
-    const timeout = window.setTimeout(() => fitToScreenRef.current(), reducedMotion ? 0 : 320);
+    const previousFocus = cancelFocusRef.current;
+    const timeout = window.setTimeout(
+      () => {
+        if (cancelFocusRef.current === previousFocus) fitToScreenRef.current();
+      },
+      reducedMotion ? 0 : 320
+    );
     return () => window.clearTimeout(timeout);
-  }, [isMobile, layoutMode, reducedMotion]);
+  }, [cancelFocusRef, isMobile, layoutMode, reducedMotion]);
 
   useGraphRouteFocus({
     nodes,
@@ -446,14 +456,7 @@ export function KnowledgeGraph({
 
   return (
     <div className="bg-bg-deep text-fg-primary flex min-h-0 w-full flex-1 flex-col">
-      <GraphA11yAnnouncer
-        nodeCount={state.announcerProps.nodeCount ?? 0}
-        edgeCount={state.announcerProps.edgeCount ?? 0}
-        selectedLabel={state.announcerProps.selectedLabel}
-        selectedType={state.announcerProps.selectedType}
-        selectedDomain={state.announcerProps.selectedDomain}
-        filteredNodeCount={state.announcerProps.filteredNodeCount}
-      />
+      <GraphA11yAnnouncer {...state.announcerProps} focusedLabel={interactions.focusedLabel} />
 
       <div className="relative z-[60] shrink-0 px-3 py-2 sm:px-4 sm:py-2.5">
         <GraphFilterBar

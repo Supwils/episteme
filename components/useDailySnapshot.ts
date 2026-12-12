@@ -32,6 +32,7 @@ export function useDailySnapshot<T extends { date: string }>(
     let requestTimeout: number | undefined;
     let current = baseline;
     let deadline = performance.now();
+    let serverDayDeadline: number | undefined;
     setSnapshot(baseline);
     setIsDefault(true);
     setLoading(false);
@@ -60,6 +61,7 @@ export function useDailySnapshot<T extends { date: string }>(
       ));
       setLoading(true);
       try {
+        const requestedAt = performance.now();
         const pending = (async () => {
           const response = await fetch(url, { cache: "no-store", signal });
           if (!response.ok) throw new Error("Daily snapshot request failed");
@@ -77,10 +79,19 @@ export function useDailySnapshot<T extends { date: string }>(
         )
           throw new Error("Invalid daily snapshot response");
         if (disposed || version !== generation) return null;
+        // The server sampled its clock between request and receipt. Keep a known
+        // same-day deadline within that window so a skewed device clock cannot win.
+        const now = performance.now();
+        const serverDeadline = receivedAt + delay;
+        const nextDeadline =
+          current.date === next.date && deadline > now
+            ? Math.max(requestedAt + delay, Math.min(deadline, serverDeadline))
+            : serverDeadline;
         current = next;
+        serverDayDeadline = nextDeadline;
         setSnapshot(next);
         setIsDefault(url === endpoint);
-        schedule(Math.max(0, receivedAt + delay - performance.now()));
+        schedule(Math.max(0, nextDeadline - now));
         return next;
       } catch {
         if (!disposed && version === generation) {
@@ -96,8 +107,11 @@ export function useDailySnapshot<T extends { date: string }>(
 
     function resume() {
       if (document.hidden) return;
-      if (performance.now() >= deadline || calendarDateString() !== current.date)
-        void load(endpoint);
+      const dayChanged =
+        serverDayDeadline === undefined
+          ? calendarDateString() !== current.date
+          : performance.now() >= serverDayDeadline;
+      if (dayChanged || performance.now() >= deadline) void load(endpoint);
     }
 
     request.current = load;

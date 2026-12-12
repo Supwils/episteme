@@ -255,15 +255,12 @@ export default function MemoryCurve() {
             d={`${noReviewPath} L ${scaleX(X_MAX)} ${scaleY(0)} L ${scaleX(0)} ${scaleY(0)} Z`}
             fill="url(#mc-area-no-review)"
           />
-          <motion.path
+          <path
             d={noReviewPath}
             fill="none"
             stroke="rgba(239,68,68,0.5)"
             strokeWidth={1.5}
             strokeDasharray="4 4"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: reduce ? 0 : 1.5, ease: PRODUCT_EASE }}
           />
 
           {reviewCount > 0 && (

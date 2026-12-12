@@ -44,3 +44,15 @@ it("moves the ROC point with criterion and changes report reliability with the s
   expect(chart.getAttribute("aria-label")).toContain("曲线下面积 76%");
   expect(screen.getByRole("status").textContent).not.toContain("2.2%");
 });
+
+it("distinguishes very likely positive reports from certain ones", () => {
+  render(<SignalDetectionLab />);
+  const change = (name: string, value: string) =>
+    fireEvent.change(screen.getByRole("slider", { name }), { target: { value } });
+  change("分布距离 d′", "3");
+  change("判断标准 c", "1.5");
+  change("信号占比", "90");
+  expect(screen.getByRole("status").querySelector("strong")?.textContent).toBe(">99.9%");
+  change("信号占比", "100");
+  expect(screen.getByRole("status").querySelector("strong")?.textContent).toBe("100%");
+});

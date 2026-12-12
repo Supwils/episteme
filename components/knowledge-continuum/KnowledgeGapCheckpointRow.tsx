@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type {
   KnowledgeGapCheckpoint,
   KnowledgeGapCheckpointKey,
@@ -29,12 +29,37 @@ export function KnowledgeGapCheckpointRow({
   checkpoint?: KnowledgeGapCheckpoint;
   mastered: boolean;
   onCheckpointChange: (key: KnowledgeGapCheckpointKey, checked: boolean) => void;
-  onNoteChange: (note: string) => void;
+  onNoteChange: (note: string, original: string) => void;
   onConfirmMastered: () => void;
 }) {
   const noteId = useId();
-  const [draft, setDraft] = useState<string | null>(null);
+  const [draft, setDraft] = useState<{ text: string; original: string } | null>(null);
   const savedNote = checkpoint?.note ?? "";
+  const pendingSave = useRef<(() => void) | null>(null);
+  useLayoutEffect(() => {
+    pendingSave.current =
+      draft && draft.text !== draft.original && draft.text !== savedNote
+        ? () => onNoteChange(draft.text, draft.original)
+        : null;
+  }, [draft, savedNote, onNoteChange]);
+
+  useEffect(() => {
+    const flush = () => {
+      const save = pendingSave.current;
+      pendingSave.current = null;
+      save?.();
+    };
+    const onPageHide = () => {
+      flush();
+      // A cached page may resume after another tab has edited this note.
+      setDraft(null);
+    };
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      window.removeEventListener("pagehide", onPageHide);
+      flush();
+    };
+  }, []);
   const completedCount = CHECKPOINT_LABELS.filter(({ key }) => checkpoint?.[key]).length;
 
   return (
@@ -91,13 +116,16 @@ export function KnowledgeGapCheckpointRow({
         </label>
         <textarea
           id={noteId}
-          value={draft ?? savedNote}
+          value={draft?.text ?? savedNote}
           maxLength={500}
           rows={2}
           placeholder="记录练习结果、复述要点或来源疑问"
-          onChange={(event) => setDraft(event.target.value)}
+          onChange={(event) =>
+            setDraft({ text: event.target.value, original: draft?.original ?? savedNote })
+          }
           onBlur={() => {
-            if (draft !== null && draft !== savedNote) onNoteChange(draft);
+            pendingSave.current?.();
+            pendingSave.current = null;
             setDraft(null);
           }}
           className="border-border-faint bg-bg-base text-fg-secondary placeholder:text-fg-disabled mt-1 w-full resize-y border px-3 py-2 text-[10px] leading-5 outline-none focus:border-[var(--color-fg-muted)]"

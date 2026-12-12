@@ -138,6 +138,7 @@ interface ProteinFoldingProps {
 export function ProteinFolding({ className }: ProteinFoldingProps) {
   const reduce = useReducedMotion();
   const [stage, setStage] = useState<FoldStage>("primary");
+  const [fromStage, setFromStage] = useState<FoldStage>("primary");
   const [animProgress, setAnimProgress] = useState(1);
   const [isAnimating, setIsAnimating] = useState(false);
   const [selectedAa, setSelectedAa] = useState<number | null>(null);
@@ -151,16 +152,12 @@ export function ProteinFolding({ className }: ProteinFoldingProps) {
   const secondaryPoints = useMemo(() => buildSecondaryPath(seqLen, svgWidth, svgHeight), [seqLen]);
   const tertiaryPoints = useMemo(() => buildTertiaryPath(seqLen, svgWidth, svgHeight), [seqLen]);
 
-  const getCurrentPoints = useCallback((): { x: number; y: number }[] => {
-    if (stage === "primary") return primaryPoints;
-    if (stage === "secondary") return secondaryPoints.map((p) => ({ x: p.x, y: p.y }));
-    return tertiaryPoints;
-  }, [stage, primaryPoints, secondaryPoints, tertiaryPoints]);
-
+  const stages = { primary: primaryPoints, secondary: secondaryPoints, tertiary: tertiaryPoints };
+  const from = stages[fromStage];
+  const to = stages[stage];
   const interpolatedPoints = useMemo(() => {
-    if (animProgress >= 1) return getCurrentPoints();
-    const from = primaryPoints;
-    const to = getCurrentPoints();
+    if (animProgress >= 1) return to;
+    if (animProgress === 0) return from;
     return from.map((fp, i) => {
       const tp = to[i]!;
       return {
@@ -168,13 +165,14 @@ export function ProteinFolding({ className }: ProteinFoldingProps) {
         y: fp.y + (tp.y - fp.y) * animProgress,
       };
     });
-  }, [animProgress, getCurrentPoints, primaryPoints]);
+  }, [animProgress, from, to]);
 
   const backbonePath = useMemo(() => buildPathString(interpolatedPoints), [interpolatedPoints]);
 
   const animateToFoldStage = useCallback(
     (targetStage: FoldStage) => {
-      if (isAnimating) return;
+      if (isAnimating || stage === targetStage) return;
+      setFromStage(stage);
       setStage(targetStage);
       if (reduce) {
         setAnimProgress(1);
@@ -195,7 +193,7 @@ export function ProteinFolding({ className }: ProteinFoldingProps) {
       };
       rafRef.current = requestAnimationFrame(step);
     },
-    [isAnimating, reduce]
+    [isAnimating, reduce, stage]
   );
 
   useEffect(() => {

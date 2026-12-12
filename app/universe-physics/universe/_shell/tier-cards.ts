@@ -9,5 +9,9 @@ import T5 from "@/content/universe-physics/cosmos/T5";
 import T6 from "@/content/universe-physics/cosmos/T6";
 import T7 from "@/content/universe-physics/cosmos/T7";
 import { toTierCards } from "@/subjects/physics/lib/tier-card";
+import { toTierExcerpts } from "@/app/universe-physics/_components/tier-excerpts";
 
-export const UNIVERSE_TIER_CARDS = toTierCards([T0, T1, T2, T3, T4, T5, T6, T7]);
+const tiers = [T0, T1, T2, T3, T4, T5, T6, T7];
+
+export const UNIVERSE_TIER_CARDS = toTierCards(tiers);
+export const UNIVERSE_TIER_EXCERPTS = toTierExcerpts(tiers);

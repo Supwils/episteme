@@ -21,11 +21,13 @@ import {
 import {
   resetKnowledgeGapJourneys,
   saveKnowledgeGapJourney,
+  setKnowledgeGapCheckpointNote,
   KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY,
 } from "@/lib/knowledge-gap-journey-store";
 import {
   createKnowledgeGapJourney,
   updateKnowledgeGapCheckpoint,
+  type KnowledgeGapJourney,
 } from "@/lib/knowledge-gap-journey";
 import { KnowledgeJourneyArchiveActions } from "../KnowledgeJourneyArchiveActions";
 import { KnowledgeJourneyLibrary } from "../KnowledgeJourneyLibrary";
@@ -69,11 +71,74 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
   resetKnowledgeGapJourneys();
   vi.unstubAllGlobals();
 });
 
 describe("KnowledgeJourneyLibrary", () => {
+  it("shows the remaining routes when the selected domain disappears", () => {
+    saveKnowledgeGapJourney(plan);
+    saveKnowledgeGapJourney(
+      buildCatalogKnowledgeGapPlan("economics:us-macro-diagnosis-2026", [], 45)
+    );
+    render(
+      <KnowledgeJourneyLibrary
+        knownIds={[]}
+        canCheckVersions={false}
+        masteredIds={new Set()}
+        onOpenJourney={vi.fn()}
+      />
+    );
+    fireEvent.click(screen.getByRole("button", { name: "打开档案库" }));
+    const filter = screen.getByLabelText("路线学科筛选");
+    fireEvent.change(filter, { target: { value: plan.target.domainId } });
+    fireEvent.click(screen.getByRole("button", { name: "删除" }));
+    fireEvent.click(screen.getByRole("button", { name: "确认删除" }));
+    expect(screen.queryByText(/显示 1\/1 条/)).not.toBeNull();
+    expect(filter).toHaveProperty("value", "all");
+  });
+
+  it("requires a new confirmation if another tab replaces the route", () => {
+    saveKnowledgeGapJourney(plan);
+    render(
+      <KnowledgeJourneyLibrary
+        knownIds={[]}
+        canCheckVersions={false}
+        masteredIds={new Set()}
+        onOpenJourney={vi.fn()}
+      />
+    );
+    fireEvent.click(screen.getByRole("button", { name: "打开档案库" }));
+    fireEvent.click(screen.getByRole("button", { name: "删除" }));
+    const key = KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY;
+    const replacement = createKnowledgeGapJourney(plan, "2026-01-01T00:00:00.000Z");
+    localStorage.setItem(key, JSON.stringify({ version: 1, journeys: { target: replacement } }));
+    act(() => window.dispatchEvent(new StorageEvent("storage", { key })));
+    expect(screen.queryByRole("button", { name: "确认删除" })).toBeNull();
+  });
+
+  it("keeps verified plans available after a local evidence edit", async () => {
+    saveKnowledgeGapJourney(plan);
+    render(
+      <KnowledgeJourneyLibrary knownIds={[]} masteredIds={new Set()} onOpenJourney={vi.fn()} />
+    );
+    fireEvent.click(screen.getByRole("button", { name: "打开档案库" }));
+    const open = screen.getByRole("button", { name: "打开路线详情" });
+    await waitFor(() => expect(open).toHaveProperty("disabled", false));
+
+    const key = KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY;
+    const { journeys } = JSON.parse(localStorage.getItem(key)!) as {
+      journeys: Record<string, KnowledgeGapJourney>;
+    };
+    act(() =>
+      setKnowledgeGapCheckpointNote(journeys[plan.target.id]!, plan.steps[0]!.id, "新的证据")
+    );
+
+    expect(localStorage.getItem(key)).toContain('"note":"新的证据"');
+    expect(fetch).toHaveBeenCalledOnce();
+    expect(open).toHaveProperty("disabled", false);
+  });
   it("renders an archived target with an ordinary object method name as unavailable", async () => {
     const old = { ...plan, target: { ...plan.target, id: "constructor", label: "旧路线" } };
     saveKnowledgeGapJourney(old);
@@ -234,74 +299,96 @@ describe("KnowledgeJourneyLibrary", () => {
     );
   });
 
-  it("imports a unified archive without touching the mastered profile", async () => {
-    resetMentalHealthComparisonRecord();
-    resetAdolescentServiceLabSnapshots();
-    saveKnowledgeGapJourney(plan);
-    render(
-      <KnowledgeJourneyLibrary knownIds={[]} masteredIds={new Set()} onOpenJourney={vi.fn()} />
-    );
-    fireEvent.click(screen.getByRole("button", { name: "打开档案库" }));
-    await screen.findByText("当前版本");
+  it.each([null, MENTAL_HEALTH_COMPARISON_STORAGE_KEY, ADOLESCENT_SERVICE_LAB_STORAGE_KEY])(
+    "reports partial archive persistence for %j without touching the mastered profile",
+    async (failedKey) => {
+      resetMentalHealthComparisonRecord();
+      resetAdolescentServiceLabSnapshots();
+      saveKnowledgeGapJourney(plan);
+      render(
+        <KnowledgeJourneyLibrary knownIds={[]} masteredIds={new Set()} onOpenJourney={vi.fn()} />
+      );
+      fireEvent.click(screen.getByRole("button", { name: "打开档案库" }));
+      await screen.findByText("当前版本");
 
-    const incoming = createLocalRouteArchive({
-      journeys: [
-        updateKnowledgeGapCheckpoint(
-          createKnowledgeGapJourney(plan, "2026-07-20T02:00:00.000Z"),
-          "root",
-          { reading: true },
-          "2026-07-20T02:10:00.000Z"
-        ),
-      ],
-      comparison: {
-        schemaVersion: 1,
-        checkedIds: ["rights-and-agency"],
-        updatedAt: "2026-07-20T03:00:00.000Z",
-      },
-      serviceLabSnapshots: [
-        {
-          id: "lab-unified-1",
-          savedAt: "2026-07-20T04:00:00.000Z",
-          constraints: {
-            budgetUnits: 24,
-            equityWeight: 2,
-            minimumUnderservedShare: 0.4,
-            requireCompletePathway: true,
-          },
-          sensitivityOptionId: "community-youth-outreach",
-          costMultiplier: 1,
-          effectMultiplier: 1.25,
+      const incoming = createLocalRouteArchive({
+        journeys: [
+          updateKnowledgeGapCheckpoint(
+            createKnowledgeGapJourney(plan, "2026-07-20T02:00:00.000Z"),
+            "root",
+            { reading: true },
+            "2026-07-20T02:10:00.000Z"
+          ),
+        ],
+        comparison: {
+          schemaVersion: 1,
+          checkedIds: ["rights-and-agency"],
+          updatedAt: "2026-07-20T03:00:00.000Z",
         },
-      ],
-    });
-    const file = new File([JSON.stringify(incoming)], "routes.json", {
-      type: "application/json",
-    });
-    fireEvent.change(screen.getByLabelText("导入路线档案 JSON"), {
-      target: { files: [file] },
-    });
+        serviceLabSnapshots: [
+          {
+            id: "lab-unified-1",
+            savedAt: "2026-07-20T04:00:00.000Z",
+            constraints: {
+              budgetUnits: 24,
+              equityWeight: 2,
+              minimumUnderservedShare: 0.4,
+              requireCompletePathway: true,
+            },
+            sensitivityOptionId: "community-youth-outreach",
+            costMultiplier: 1,
+            effectMultiplier: 1.25,
+          },
+        ],
+      });
+      const file = new File([JSON.stringify(incoming)], "routes.json", {
+        type: "application/json",
+      });
+      fireEvent.change(screen.getByLabelText("导入路线档案 JSON"), {
+        target: { files: [file] },
+      });
 
-    await screen.findByText("导入前预览");
-    expect(screen.getByText(/档案含双路线核对记录 1 项/)).toBeDefined();
-    expect(screen.getByText(/档案含服务实验快照 1 份，其中新增 1 份/)).toBeDefined();
-    expect(screen.getByText(/不会改动「已掌握」档案/)).toBeDefined();
+      await screen.findByText("导入前预览");
+      expect(screen.getByText(/档案含双路线核对记录 1 项/)).toBeDefined();
+      expect(screen.getByText(/档案含服务实验快照 1 份，其中新增 1 份/)).toBeDefined();
+      expect(screen.getByText(/不会改动「已掌握」档案/)).toBeDefined();
 
-    fireEvent.click(screen.getByRole("button", { name: "采用导入版本" }));
-    fireEvent.click(screen.getByRole("button", { name: "确认导入" }));
+      fireEvent.click(screen.getByRole("button", { name: "采用导入版本" }));
+      if (failedKey) {
+        const write = window.localStorage.setItem.bind(window.localStorage);
+        vi.spyOn(window.localStorage, "setItem").mockImplementation((key, value) => {
+          if (key === failedKey) throw new DOMException("Storage full", "QuotaExceededError");
+          write(key, value);
+        });
+      }
+      fireEvent.click(screen.getByRole("button", { name: "确认导入" }));
 
-    await waitFor(() =>
-      expect(window.localStorage.getItem(KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY)).toContain(
-        '"reading":true'
-      )
-    );
-    expect(window.localStorage.getItem(MENTAL_HEALTH_COMPARISON_STORAGE_KEY)).toContain(
-      "rights-and-agency"
-    );
-    expect(window.localStorage.getItem(ADOLESCENT_SERVICE_LAB_STORAGE_KEY)).toContain(
-      "lab-unified-1"
-    );
-    expect(window.localStorage.getItem("uk-knowledge-profile-v1")).toBeNull();
-  });
+      await waitFor(() =>
+        expect(window.localStorage.getItem(KNOWLEDGE_GAP_JOURNEY_STORAGE_KEY)).toContain(
+          '"reading":true'
+        )
+      );
+      if (failedKey) {
+        const warning = screen.getByText(/只保留在当前页面/);
+        expect(warning.getAttribute("role")).toBe("alert");
+        expect(warning.textContent).toContain(
+          failedKey === MENTAL_HEALTH_COMPARISON_STORAGE_KEY ? "双路线核对记录" : "服务实验快照"
+        );
+        expect(screen.getByRole("button", { name: "导出路线档案" })).toHaveProperty(
+          "disabled",
+          false
+        );
+      }
+      const comparison = window.localStorage.getItem(MENTAL_HEALTH_COMPARISON_STORAGE_KEY);
+      const snapshots = window.localStorage.getItem(ADOLESCENT_SERVICE_LAB_STORAGE_KEY);
+      if (failedKey === MENTAL_HEALTH_COMPARISON_STORAGE_KEY) expect(comparison).toBeNull();
+      else expect(comparison).toContain("rights-and-agency");
+      if (failedKey === ADOLESCENT_SERVICE_LAB_STORAGE_KEY)
+        expect(snapshots).not.toContain("lab-unified-1");
+      else expect(snapshots).toContain("lab-unified-1");
+      expect(window.localStorage.getItem("uk-knowledge-profile-v1")).toBeNull();
+    }
+  );
 
   it("previews only the latest file when an older archive finishes reading later", async () => {
     resetMentalHealthComparisonRecord();
@@ -400,4 +487,11 @@ describe("KnowledgeJourneyLibrary", () => {
     );
     expect(stored.snapshots).toEqual(expect.arrayContaining(expected));
   });
+});
+
+it("distinguishes an oversized route archive from invalid JSON", async () => {
+  render(<KnowledgeJourneyArchiveActions journeys={[]} />);
+  const file = new File([" ".repeat(1_000_000) + "{}"], "routes.json");
+  fireEvent.change(screen.getByLabelText("导入路线档案 JSON"), { target: { files: [file] } });
+  expect((await screen.findByRole("alert")).textContent).toContain("1 MB");
 });

@@ -225,3 +225,19 @@ it("lets readers toggle the latest domains in the graph filter", () => {
   expect(toggle).toHaveBeenCalledTimes(1);
   expect(law.disabled).toBe(false);
 });
+
+it("announces the full graph again when the last filter is cleared", async () => {
+  const view = (count: number | null) => (
+    <GraphA11yAnnouncer nodeCount={5} edgeCount={3} filteredNodeCount={count} />
+  );
+  const { rerender } = render(view(2));
+  const status = screen.getByRole("status");
+  await waitFor(() => expect(status.textContent).toContain("2 个"));
+  rerender(view(null));
+  await waitFor(() => expect(status.textContent).toContain("5 个"));
+});
+
+it("announces an empty graph after filtering all nodes away", () => {
+  render(<GraphA11yAnnouncer nodeCount={0} edgeCount={0} />);
+  expect(screen.getByRole("status").textContent).toContain("没有节点");
+});

@@ -47,13 +47,14 @@ export function TimelineCard({
       }`}
     >
       <span
-        className={`absolute left-4 top-2 z-10 h-[11px] w-[11px] -translate-x-1/2 rounded-full border-2 border-bg-deep ${sigStyles.dot} ${sigStyles.glow} md:left-1/2`}
+        className={`border-bg-deep absolute top-2 left-4 z-10 h-[11px] w-[11px] -translate-x-1/2 rounded-full border-2 ${sigStyles.dot} ${sigStyles.glow} md:left-1/2`}
         aria-hidden
       />
 
       <motion.div
+        data-reading-reveal
         className={`w-full md:w-[calc(50%-2rem)] ${
-          isLeft ? "md:pr-0 md:mr-auto" : "md:pl-0 md:ml-auto"
+          isLeft ? "md:mr-auto md:pr-0" : "md:ml-auto md:pl-0"
         }`}
         initial={{ opacity: 0, x: isLeft ? -24 : 24, y: 8 }}
         animate={isInView ? { opacity: 1, x: 0, y: 0 } : {}}
@@ -67,7 +68,7 @@ export function TimelineCard({
           <div className="mb-2 flex items-center gap-3">
             <span
               data-num
-              className="text-accent-gold font-mono text-xl font-semibold leading-none tracking-tight"
+              className="text-accent-gold font-mono text-xl leading-none font-semibold tracking-tight"
             >
               {formatYear(event.year)}
             </span>
@@ -90,7 +91,7 @@ export function TimelineCard({
             )}
           </div>
 
-          <h3 className="font-display text-fg-primary mb-2 text-base font-semibold leading-snug">
+          <h3 className="font-display text-fg-primary mb-2 text-base leading-snug font-semibold">
             {event.title}
           </h3>
 
@@ -98,10 +99,12 @@ export function TimelineCard({
 
           {event.figures.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
+              <noscript>{event.figures.join("、")}</noscript>
               {event.figures.map((name) => {
                 const isActive = activeFigure === name;
                 return (
                   <button
+                    data-script-only
                     key={name}
                     onClick={() => onFigureClick(name)}
                     className={`border px-2 py-0.5 font-mono text-[9px] tracking-[0.18em] transition-all duration-200 ${
@@ -120,7 +123,7 @@ export function TimelineCard({
       </motion.div>
 
       <div
-        className={`absolute top-[14px] hidden h-px w-8 bg-accent-gold/15 md:block ${
+        className={`bg-accent-gold/15 absolute top-[14px] hidden h-px w-8 md:block ${
           isLeft ? "right-1/2 mr-[6px]" : "left-1/2 ml-[6px]"
         }`}
         aria-hidden

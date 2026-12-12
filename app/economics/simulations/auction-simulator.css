@@ -1,0 +1,26 @@
+@layer components {
+  .economics-root .info-card {
+    position: relative;
+    padding: var(--space-lg);
+    margin: var(--space-xl) 0;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-faint);
+    border-left: 3px solid var(--color-info);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+
+  .economics-root .info-card-green {
+    border-left-color: var(--color-accent-green);
+    background: linear-gradient(90deg, rgba(107, 174, 138, 0.04) 0%, var(--color-bg-elevated) 30%);
+  }
+
+  .economics-root .info-card-title {
+    font-family: var(--font-sans);
+    font-size: var(--text-body-sm);
+    font-weight: 600;
+    color: var(--color-fg-primary);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    margin-bottom: var(--space-xs);
+  }
+}

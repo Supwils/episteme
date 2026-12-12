@@ -118,6 +118,14 @@ export function useMentalHealthComparisonRecord(): MentalHealthComparisonRecord 
   );
 }
 
+export function usePendingMentalHealthComparisonWrites(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => pendingReplacement || pendingChecks.size > 0,
+    () => false
+  );
+}
+
 export function useMentalHealthComparisonCheckedIds(): ReadonlySet<string> {
   const record = useSyncExternalStore(
     subscribe,

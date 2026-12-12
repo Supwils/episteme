@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { OfflineArticle } from "@/components/article/OfflineArticle";
 import { AtlasPhoto } from "@/components/world-cuisine/AtlasPhoto";
 import { AtlasBreadcrumb, AtlasLinks } from "@/components/world-cuisine/AtlasNavigation";
 import { RecipeSection } from "@/components/world-cuisine/RecipeSection";
@@ -55,6 +56,7 @@ export default async function DishPage({ params }: PageProps) {
   const sources = CUISINE_SOURCES[cuisine.slug] ?? [FOOD_REFERENCE];
   return (
     <article className={styles.shell}>
+      <OfflineArticle url={dishHref(slug)} />
       <AtlasBreadcrumb
         items={[
           { href: cuisineHref(cuisine.slug), label: cuisine.name },

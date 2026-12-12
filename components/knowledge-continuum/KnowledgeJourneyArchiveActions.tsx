@@ -10,7 +10,7 @@ import {
   resetKnowledgeGapJourneys,
 } from "@/lib/knowledge-gap-journey-store";
 import type { KnowledgeGapJourney } from "@/lib/knowledge-gap-journey";
-import { downloadJson, readBoundedJson } from "@/lib/local-json-file";
+import { downloadJson, LOCAL_JSON_SIZE_MESSAGE, readBoundedJson } from "@/lib/local-json-file";
 import {
   createLocalRouteArchive,
   parseLocalRouteArchive,
@@ -20,14 +20,17 @@ import {
 import {
   replaceMentalHealthComparisonRecord,
   useMentalHealthComparisonRecord,
+  usePendingMentalHealthComparisonWrites,
 } from "@/lib/mental-health-tour-comparison-store";
 import {
   importAdolescentServiceLabSnapshots,
   mergeAdolescentServiceLabSnapshots,
   useAdolescentServiceLabSnapshots,
+  usePendingAdolescentServiceLabWrites,
 } from "@/lib/medicine/adolescent-service-lab-store";
 
-const ERROR_LABELS: Record<LocalRouteArchiveError | "invalid-json", string> = {
+const ERROR_LABELS: Record<LocalRouteArchiveError | "invalid-json" | "too-large", string> = {
+  "too-large": LOCAL_JSON_SIZE_MESSAGE,
   "invalid-json": "文件不是有效的 JSON。",
   "invalid-format": "这不是路线档案文件。",
   "unsupported-version": "档案版本暂不受支持。",
@@ -50,6 +53,12 @@ export function KnowledgeJourneyArchiveActions({
   const readVersionRef = useRef(0);
   const comparison = useMentalHealthComparisonRecord();
   const serviceLabSnapshots = useAdolescentServiceLabSnapshots();
+  const comparisonHasPendingWrites = usePendingMentalHealthComparisonWrites();
+  const labHasPendingWrites = usePendingAdolescentServiceLabWrites();
+  const unsavedSections = [
+    comparisonHasPendingWrites ? "双路线核对记录" : null,
+    labHasPendingWrites ? "服务实验快照" : null,
+  ].filter(Boolean);
   const [incoming, setIncoming] = useState<LocalRouteArchive | null>(null);
   const [importError, setImportError] = useState<keyof typeof ERROR_LABELS | null>(null);
   const [resolution, setResolution] =
@@ -95,6 +104,11 @@ export function KnowledgeJourneyArchiveActions({
 
   return (
     <div className="border-border-faint border-t px-4 py-4 sm:px-6">
+      {unsavedSections.length > 0 && (
+        <p role="alert" className="text-fg-secondary mb-3 text-xs">
+          浏览器未能保存{unsavedSections.join("和")}。新改动只保留在当前页面，关闭前可导出备份。
+        </p>
+      )}
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -133,8 +147,9 @@ export function KnowledgeJourneyArchiveActions({
               } else {
                 setIncoming(parsed.archive);
               }
-            } catch {
-              if (readVersionRef.current === version) setImportError("invalid-json");
+            } catch (error) {
+              if (readVersionRef.current === version)
+                setImportError(error instanceof RangeError ? "too-large" : "invalid-json");
             }
           }}
         />
@@ -145,7 +160,7 @@ export function KnowledgeJourneyArchiveActions({
               <button
                 type="button"
                 onClick={() => {
-                  resetKnowledgeGapJourneys();
+                  resetKnowledgeGapJourneys(journeys);
                   setConfirmReset(false);
                   closePreview();
                 }}

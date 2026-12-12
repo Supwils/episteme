@@ -17,6 +17,7 @@ import {
 } from "@/lib/learning-plan-progress";
 import {
   buildLearningRouteUrl,
+  buildLearningRouteShareUrl,
   hasLearningRouteUrlState,
   parseLearningRouteUrlState,
   type LearningRouteUrlState,
@@ -27,6 +28,7 @@ type StateSetter<T> = Dispatch<SetStateAction<T>>;
 export type LearningTargetFailure = { message: string; retry?: () => void };
 
 export function useLearningPlannerPersistence({
+  active: panelActive,
   catalog,
   defaultSelection,
   selection,
@@ -40,7 +42,9 @@ export function useLearningPlannerPersistence({
   preserveTargetSelection,
   setTargetError,
   loadBranchTarget,
+  resetTarget,
 }: {
+  active: boolean;
   catalog: LearningPlanCatalog;
   defaultSelection: LearningPlanSelection;
   selection: LearningPlanSelection;
@@ -53,6 +57,7 @@ export function useLearningPlannerPersistence({
   setTerrainFilter: StateSetter<KnowledgeTargetFilter | null>;
   preserveTargetSelection: boolean;
   setTargetError: StateSetter<LearningTargetFailure | null>;
+  resetTarget: () => void;
   loadBranchTarget: (
     targetId: string,
     preferredAnchorId?: string | null
@@ -60,6 +65,25 @@ export function useLearningPlannerPersistence({
 }): (update: Partial<LearningPlanSelection>) => void {
   const [restored, setRestored] = useState(false);
   const preferences = useRef(defaultSelection);
+  const [historyRevision, setHistoryRevision] = useState(0);
+  const lastRoute = useRef("");
+
+  useEffect(() => {
+    const onTraversal = () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("confluence") || !hasLearningRouteUrlState(params)) {
+        lastRoute.current = "";
+        return;
+      }
+      const route = JSON.stringify(parseLearningRouteUrlState(params));
+      if (route === lastRoute.current && !preserveTargetSelection) return;
+      setRestored(false);
+      resetTarget();
+      setHistoryRevision((revision) => revision + 1);
+    };
+    window.addEventListener("popstate", onTraversal);
+    return () => window.removeEventListener("popstate", onTraversal);
+  }, [preserveTargetSelection, resetTarget]);
 
   useEffect(() => {
     let active = true;
@@ -101,6 +125,7 @@ export function useLearningPlannerPersistence({
       const searchParams = new URLSearchParams(window.location.search);
       const hasUrlState = hasLearningRouteUrlState(searchParams);
       const urlState = parseLearningRouteUrlState(searchParams);
+      lastRoute.current = JSON.stringify(urlState);
       const localSelection =
         savedPlan && validGoal && validLevel && validMinutes ? savedPlan : defaultSelection;
       preferences.current = localSelection;
@@ -114,7 +139,7 @@ export function useLearningPlannerPersistence({
       const restoredTargetId = hasUrlState ? urlState.targetId : savedTarget?.targetId;
       const restoredAnchorId = hasUrlState ? urlState.anchorNodeId : savedTarget?.anchorNodeId;
       if (hasUrlState) setTerrainFilter(urlState.filter);
-      if (restoredMode === "all-nodes" && active) setMode("all-nodes");
+      setMode(restoredMode);
 
       if (restoredMode === "all-nodes" && restoredTargetId) {
         // Let a replayed mount effect clean up before starting the request.
@@ -129,6 +154,7 @@ export function useLearningPlannerPersistence({
     };
   }, [
     catalog.goals,
+    historyRevision,
     defaultSelection,
     loadBranchTarget,
     setMode,
@@ -138,7 +164,7 @@ export function useLearningPlannerPersistence({
   ]);
 
   useEffect(() => {
-    if (!restored) return;
+    if (!restored || !panelActive) return;
     // Keep the unresolved target in the copied URL and local selection until it can load.
     if (mode === "all-nodes" && preserveTargetSelection) return;
     saveLearningTargetSelection({
@@ -156,13 +182,20 @@ export function useLearningPlannerPersistence({
       startLevel: sharedSelection.startLevel ? selection.startLevel : undefined,
       minutes: sharedSelection.minutes ? selection.minutes : undefined,
     };
-    const nextUrl = new URL(buildLearningRouteUrl(url.href, routeState));
-    window.history.replaceState(
+    const leavingConfluence = url.pathname === "/" && url.searchParams.has("confluence");
+    const nextUrl = leavingConfluence
+      ? buildLearningRouteShareUrl(url.href, routeState)
+      : new URL(buildLearningRouteUrl(url.href, routeState));
+    // A curated route has no target parameters. Keep its tab identifiable on Back and reload.
+    if (url.pathname === "/" && mode === "curated") nextUrl.searchParams.set("learn", "curated");
+    lastRoute.current = JSON.stringify(parseLearningRouteUrlState(nextUrl.searchParams));
+    window.history[leavingConfluence ? "pushState" : "replaceState"](
       window.history.state,
       "",
       `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`
     );
   }, [
+    panelActive,
     activeAnchorId,
     branchTarget?.id,
     mode,

@@ -1,5 +1,6 @@
 import MiniSearch from "minisearch";
 import { isSafeInternalPath } from "@/lib/urls";
+import { normalizeSearchText } from "./tokenize";
 import { SEARCH_INDEX_OPTIONS, type SearchIndexArtifact } from "./types";
 
 /** A result in readable form. The artifact's single-letter keys are a wire
@@ -32,7 +33,7 @@ export function loadEngine(artifact: SearchIndexArtifact): SearchEngine {
 
   return {
     search(query, limit) {
-      const normalized = query.trim();
+      const normalized = normalizeSearchText(query.trim());
       if (!normalized) return [];
       // Scan wider than `limit` so an exact title match can be promoted past
       // tf-idf. A dialogue titled "柏拉图与孔子" that discusses 理想国 outscores
@@ -57,7 +58,8 @@ export function loadEngine(artifact: SearchIndexArtifact): SearchEngine {
         if (scanned.length >= window) break;
       }
       const exact = normalized.toLowerCase();
-      const isExact = (hit: SearchHit) => hit.title.trim().toLowerCase() === exact;
+      const isExact = (hit: SearchHit) =>
+        normalizeSearchText(hit.title.trim()).toLowerCase() === exact;
       // Stable partition: exact title matches keep their relative tf-idf order,
       // everything else follows unchanged.
       return [...scanned.filter(isExact), ...scanned.filter((hit) => !isExact(hit))].slice(

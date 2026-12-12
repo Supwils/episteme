@@ -267,18 +267,6 @@ const baseEdges: GraphEdge[] = [
   ...REVIEWED_LEARNING_RELATION_EDGES,
 ];
 
-const baseEdgePairs = new Set(baseEdges.map((edge) => pairKey(edge.source, edge.target)));
-for (const edge of CURATED_PREREQUISITE_EDGES) {
-  const key = pairKey(edge.source, edge.target);
-  if (!nodeIdSet.has(edge.source) || !nodeIdSet.has(edge.target) || baseEdgePairs.has(key)) {
-    continue;
-  }
-  baseEdges.push(edge);
-  baseEdgePairs.add(key);
-}
-
-const existingPairs = new Set(baseEdges.map((e) => pairKey(e.source, e.target)));
-
 // Frontmatter-derived nodes fill the articles that never got a hand-written one.
 // Curated entries win on every field, so a derived node is dropped when a
 // curated node already claims its id or — since several domains prefix ids
@@ -301,6 +289,16 @@ for (const node of MDX_DERIVED_NODES) {
 }
 
 const allNodeIds = new Set([...curatedIds, ...derivedNodes.map((node) => node.id)]);
+const existingPairs = new Set(baseEdges.map((edge) => pairKey(edge.source, edge.target)));
+for (const edge of CURATED_PREREQUISITE_EDGES) {
+  const key = pairKey(edge.source, edge.target);
+  if (!allNodeIds.has(edge.source) || !allNodeIds.has(edge.target) || existingPairs.has(key)) {
+    continue;
+  }
+  baseEdges.push(edge);
+  existingPairs.add(key);
+}
+
 // Relations are declared in frontmatter, which may name a slug that is not a
 // node (a wiki alias, or an article in another domain). Dropping those here is
 // what keeps the graph free of dangling edges. Edges that pointed at a derived

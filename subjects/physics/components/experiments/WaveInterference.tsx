@@ -35,7 +35,11 @@ export function WaveInterference({ className }: { className?: string }) {
   const tmpCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const reducedMotion = useExperimentReducedMotion();
   const inputId = useId();
-  const pause = useCallback(() => setIsPlaying(false), []);
+  const pause = useCallback(() => {
+    setElapsed(timeRef.current);
+    uiClock.current = 0;
+    setIsPlaying(false);
+  }, []);
   const parameters = useMemo(
     () => ({ wavelength, separation: sourceDist, phaseOffset: (phaseDegrees * Math.PI) / 180 }),
     [wavelength, sourceDist, phaseDegrees]
@@ -154,7 +158,6 @@ export function WaveInterference({ className }: { className?: string }) {
     if (nextView === "intensity") {
       stop();
       pause();
-      setElapsed(timeRef.current);
     }
     setView(nextView);
   };
@@ -163,18 +166,16 @@ export function WaveInterference({ className }: { className?: string }) {
     if (isPlaying) {
       stop();
       pause();
-      setElapsed(timeRef.current);
       return;
     }
     if (reducedMotion) {
       step(0.1);
-      setElapsed(timeRef.current);
       render();
     } else setIsPlaying(true);
   };
   const reset = () => {
     stop();
-    pause();
+    setIsPlaying(false);
     timeRef.current = 0;
     uiClock.current = 0;
     setElapsed(0);

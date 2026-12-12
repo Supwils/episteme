@@ -48,6 +48,38 @@ describe("daily snapshot lifetime", () => {
     expect(result.current.snapshot).toEqual(AFTER);
   });
 
+  it("keeps the known midnight deadline when shuffle headers arrive late", async () => {
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockImplementationOnce(
+        () => new Promise((resolve) => setTimeout(() => resolve(response(BEFORE, "1000")), 800))
+      )
+      .mockResolvedValueOnce(response(AFTER));
+    vi.stubGlobal("fetch", fetcher);
+    const { result } = fixture();
+    act(() => {
+      void result.current.load("/api/daily/shuffle?offset=1");
+    });
+    await act(() => vi.advanceTimersByTimeAsync(800));
+    expect(result.current.isDefault).toBe(false);
+    await act(() => vi.advanceTimersByTimeAsync(200));
+    expect(result.current.snapshot).toEqual(AFTER);
+  });
+
+  it("keeps a shuffle when the local clock predicts midnight five minutes early", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(response(BEFORE, "301000"));
+    vi.stubGlobal("fetch", fetcher);
+    const { result } = fixture();
+    await act(async () => {
+      await result.current.load("/api/daily/shuffle?offset=1");
+    });
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    await act(async () => document.dispatchEvent(new Event("visibilitychange")));
+    await act(async () => window.dispatchEvent(new Event("online")));
+    expect(result.current.isDefault).toBe(false);
+    expect(fetcher).toHaveBeenCalledOnce();
+  });
+
   it("uses the SSR snapshot through hydration and replaces the whole value at Beijing midnight", async () => {
     const fetcher = vi.fn<typeof fetch>(() => Promise.resolve(response()));
     vi.stubGlobal("fetch", fetcher);

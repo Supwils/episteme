@@ -272,6 +272,15 @@ describe("searchPhrases", () => {
   });
 
   describe("query guards", () => {
+    it("finds a mixed-script technical term containing a single Han character", () => {
+      const mixed = buildCorpus(["转录得到 RNA 链。"]);
+      expect(searchPhrases(mixed, docs, "RNA 链", 5)[0]).toMatchObject({
+        exact: true,
+        url: "/a/0",
+      });
+      expect(searchPhrases(mixed, docs, "链。", 5)).toEqual([]);
+    });
+
     it("counts supplementary Han characters once and keeps UTF-16 snippet offsets", () => {
       const supplementary = buildCorpus(["前言𠀀𠀁后文"]);
       const supplementaryDocs = [docs[0]!];

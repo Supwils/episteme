@@ -1,9 +1,7 @@
 import { el } from '../../lib/dom.js';
 import { SCHOLARLY_TITLES } from '@/content/human-history/data/scholarly-titles.js';
 import { isInOpenDialog } from '@/components/interaction/dialog-events';
-import { loadScholarlyDetail } from '../../lib/scholarly-data';
 import { saveReadingProgress } from '../../lib/reading-progress.js';
-import { renderReferences } from '../../lib/references.js';
 
 let activeCleanup = null;
 
@@ -34,7 +32,7 @@ function keepTabInside(e, overlay) {
   (e.shiftKey ? last : first).focus();
 }
 
-function attachOverlay(overlay, onClose) {
+function attachOverlay(overlay, onClose, savePage) {
   overlay.addEventListener('click', (e) => { if (e.target === overlay) onClose(); });
   const onKey = (e) => {
     if (e.defaultPrevented || isInOpenDialog(e.target)) return;
@@ -43,7 +41,12 @@ function attachOverlay(overlay, onClose) {
   };
   document.addEventListener('keydown', onKey);
   overlayHost().appendChild(overlay);
+  if (savePage) window.addEventListener('pagehide', savePage);
   activeCleanup = () => {
+    if (savePage) {
+      window.removeEventListener('pagehide', savePage);
+      savePage();
+    }
     document.removeEventListener('keydown', onKey);
     overlay.remove();
     activeCleanup = null;
@@ -97,68 +100,18 @@ function showScholarlyLoadError(overlay, retry) {
   body.querySelector('.sch-load-retry').addEventListener('click', retry);
 }
 
-function pageUnderHead(head, pages) {
-  const headBottom = head.getBoundingClientRect().bottom;
-  const index = pages.findIndex((page) => page.getBoundingClientRect().bottom >= headBottom);
-  return index === -1 ? pages.length - 1 : index;
-}
-
-// Switches in place so the reader keeps their page and focus stays on the toggle.
-function attachReadingMode(overlay) {
-  const card = overlay.querySelector('.scholarly-modal');
-  const head = overlay.querySelector('.sch-head');
-  const toggle = overlay.querySelector('.sch-mode-toggle');
-  const pager = overlay.querySelector('.sch-pager');
-  const prev = pager.querySelector('.sch-pager-prev');
-  const next = pager.querySelector('.sch-pager-next');
-  const status = pager.querySelector('.sch-pager-status');
-  const pages = [...overlay.querySelectorAll('.sch-page')];
-  if (pages.length < 2) {
-    toggle.remove();
-    return;
-  }
-  let paged = false;
-  let current = 0;
-
-  const render = () => {
-    toggle.textContent = paged ? '连续阅读' : '分页阅读';
-    pager.hidden = !paged;
-    pages.forEach((page, i) => { page.hidden = paged && i !== current; });
-    status.textContent = `第 ${current + 1} / ${pages.length} 页`;
-    // aria-disabled, not disabled: a focused button that becomes disabled stops
-    // receiving key events in some browsers, which would swallow Escape.
-    prev.setAttribute('aria-disabled', String(current === 0));
-    next.setAttribute('aria-disabled', String(current === pages.length - 1));
-  };
-
-  const turnTo = (index) => {
-    if (index < 0 || index >= pages.length) return;
-    current = index;
-    render();
-    card.scrollTop = 0;
-  };
-
-  toggle.addEventListener('click', () => {
-    if (!paged) current = pageUnderHead(head, pages);
-    paged = !paged;
-    render();
-    card.scrollTop = paged || current === 0
-      ? 0
-      : card.scrollTop + pages[current].getBoundingClientRect().top - head.getBoundingClientRect().bottom;
-  });
-  prev.addEventListener('click', () => turnTo(current - 1));
-  next.addEventListener('click', () => turnTo(current + 1));
-  render();
-}
-
 export async function openScholarlyModal(eventTitle, options = {}) {
   const returnFocus = options.returnFocus ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
   cleanupScholarlyModal();
   const loadingOverlay = showScholarlyLoading(eventTitle, returnFocus);
 
   let data;
+  let renderScholarlyContent;
   try {
-    data = await loadScholarlyDetail(eventTitle);
+    [data, { renderScholarlyContent }] = await Promise.all([
+      import('../../lib/scholarly-data').then(({ loadScholarlyDetail }) => loadScholarlyDetail(eventTitle)),
+      import('./scholarly-content.js'),
+    ]);
   } catch {
     if (loadingOverlay.isConnected) {
       showScholarlyLoadError(loadingOverlay, () => openScholarlyModal(eventTitle, { ...options, returnFocus }));
@@ -173,51 +126,13 @@ export async function openScholarlyModal(eventTitle, options = {}) {
   }
   cleanupScholarlyModal();
 
-  const overlay = el('div', { class: 'modal-overlay scholarly-overlay' });
-  const pagesHtml = data.pages.map((page, i) => `
-    <div class="sch-page" id="sch-page-${i}">
-      <div class="sch-page-num">${String(i + 1).padStart(2, '0')}</div>
-      <h3 class="sch-page-title">${page.title}</h3>
-      <p class="sch-page-body">${page.body}</p>
-    </div>
-  `).join('');
+  const { overlay, currentPage } = renderScholarlyContent(eventTitle, data, options.page);
 
-  const factsHtml = data.facts.map(f => `<li class="sch-fact">${f}</li>`).join('');
-  const refsHtml = renderReferences(data.references);
-
-  overlay.innerHTML = `
-    <div class="modal-card scholarly-modal" role="dialog" aria-modal="true" aria-label="深度阅读：${eventTitle}">
-      <div class="sch-head">
-        <div class="sch-head-label">深度阅读 · 课堂讲稿</div>
-        <h2 class="sch-head-title">${eventTitle}</h2>
-        <div class="sch-head-actions">
-          <button class="sch-mode-toggle" type="button"></button>
-          <button class="modal-close" aria-label="关闭">✕</button>
-        </div>
-      </div>
-      <div class="sch-pages">${pagesHtml}</div>
-      <div class="sch-pager" role="group" aria-label="讲稿分页" hidden>
-        <button class="sch-pager-btn sch-pager-prev" type="button">上一页</button>
-        <span class="sch-pager-status" role="status"></span>
-        <button class="sch-pager-btn sch-pager-next" type="button">下一页</button>
-      </div>
-      <div class="sch-facts-section">
-        <h3 class="sch-section-title">事实卡</h3>
-        <ul class="sch-facts-list">${factsHtml}</ul>
-      </div>
-      ${data.quote ? `<blockquote class="sch-quote">"${data.quote.text}"<cite>——${data.quote.author}</cite></blockquote>` : ''}
-      ${refsHtml}
-    </div>
-  `;
-
-  const close = () => {
-    saveReadingProgress({ title: eventTitle, page: 0, type: 'scholarly' });
-    closeAndRestoreFocus(overlay, returnFocus);
-  };
+  const savePage = () => saveReadingProgress({ title: eventTitle, page: currentPage(), type: 'scholarly' });
+  const close = () => closeAndRestoreFocus(overlay, returnFocus);
 
   overlay.querySelector('.modal-close').addEventListener('click', close);
-  attachReadingMode(overlay);
-  attachOverlay(overlay, close);
+  attachOverlay(overlay, close, savePage);
 }
 
 export function cleanupScholarlyModal() {

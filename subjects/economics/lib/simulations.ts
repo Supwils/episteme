@@ -61,7 +61,7 @@ export const ECONOMICS_SIMULATIONS = [
   {
     id: "yield-curve",
     label: "收益率曲线",
-    summary: "比较美国不同期限国债的历史收益率和期限利差。",
+    summary: "比较三种示意收益率曲线，并对照美国国债 10 年期与 2 年期利差的历史案例。",
     reading: { title: "债券市场", path: "/economics/concepts/bond-market" },
   },
   {
@@ -75,8 +75,10 @@ export const ECONOMICS_SIMULATIONS = [
 export type EconomicsSimulationId = (typeof ECONOMICS_SIMULATIONS)[number]["id"];
 export const DEFAULT_SIMULATION = ECONOMICS_SIMULATIONS[0].id;
 
-export function getSimulationHref(id: EconomicsSimulationId) {
-  return id === DEFAULT_SIMULATION
-    ? SIMULATION_PATH
-    : `${SIMULATION_PATH}?${SIMULATION_QUERY}=${id}`;
+export function getSimulationHref(id: EconomicsSimulationId, search = "") {
+  const params = new URLSearchParams(search);
+  if (id === DEFAULT_SIMULATION) params.delete(SIMULATION_QUERY);
+  else params.set(SIMULATION_QUERY, id);
+  const query = params.toString();
+  return query ? `${SIMULATION_PATH}?${query}` : SIMULATION_PATH;
 }

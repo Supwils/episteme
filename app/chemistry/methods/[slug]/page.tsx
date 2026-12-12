@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DomainArticle } from "@/components/domain/DomainArticle";
+import { DomainArticleWithPlate } from "@/components/domain/DomainArticleWithPlate";
 import { engineArticleMetadata } from "@/lib/article-canonical";
 
 const DOMAIN = "chemistry";
@@ -23,5 +23,5 @@ export default async function ChemistryMethodArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  return <DomainArticle domain={DOMAIN} section={SECTION} slug={slug} />;
+  return <DomainArticleWithPlate domain={DOMAIN} section={SECTION} slug={slug} />;
 }

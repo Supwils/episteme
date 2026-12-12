@@ -44,11 +44,16 @@ export function NavDropdown({ group }: { group: NavGroup }) {
   const closeSoon = () => {
     if (openTimer.current) clearTimeout(openTimer.current);
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setOpen(false), 120);
+    closeTimer.current = setTimeout(() => {
+      if (!ref.current?.querySelector('[role="menu"]')?.contains(document.activeElement)) {
+        setOpen(false);
+      }
+    }, 120);
   };
 
   const onTriggerClick = () => {
     if (openTimer.current) clearTimeout(openTimer.current);
+    if (closeTimer.current) clearTimeout(closeTimer.current);
     if (open && openedByHover.current) {
       openedByHover.current = false;
       return;
@@ -117,8 +122,9 @@ export function NavDropdown({ group }: { group: NavGroup }) {
     const onKey = (e: KeyboardEvent) => {
       if (isInOpenDialog(e.target)) return;
       if (e.key === "Escape") {
+        const focusWasInside = ref.current?.contains(document.activeElement);
         setOpen(false);
-        triggerRef.current?.focus();
+        if (focusWasInside) triggerRef.current?.focus();
       }
     };
     const onClick = (e: MouseEvent) => {
@@ -133,13 +139,18 @@ export function NavDropdown({ group }: { group: NavGroup }) {
   }, [open]);
 
   return (
-    <div ref={ref} className="relative" onMouseEnter={openSoon} onMouseLeave={closeSoon}>
+    <div
+      ref={ref}
+      className="relative max-sm:static"
+      onMouseEnter={openSoon}
+      onMouseLeave={closeSoon}
+    >
       <button
         ref={triggerRef}
         type="button"
         aria-expanded={open}
         aria-haspopup="menu"
-        aria-controls={panelId}
+        aria-controls={open ? panelId : undefined}
         onClick={onTriggerClick}
         onKeyDown={onTriggerKeyDown}
         className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm transition-colors ${
@@ -180,7 +191,7 @@ export function NavDropdown({ group }: { group: NavGroup }) {
         <div
           id={panelId}
           onKeyDown={onPanelKeyDown}
-          className={`absolute top-full left-1/2 z-50 -translate-x-1/2 pt-2.5 ${
+          className={`absolute top-full left-1/2 z-50 -translate-x-1/2 pt-2.5 max-sm:inset-x-2 max-sm:w-auto max-sm:translate-x-0 max-sm:pt-1 ${
             multiSection ? "w-[32rem]" : "w-64"
           }`}
         >
@@ -191,9 +202,13 @@ export function NavDropdown({ group }: { group: NavGroup }) {
           >
             <div
               aria-hidden
-              className="border-border-subtle bg-bg-floating absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-t border-l"
+              className="border-border-subtle bg-bg-floating absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-t border-l max-sm:hidden"
             />
-            <div className={multiSection ? "grid grid-cols-2 gap-x-2" : undefined}>
+            <div
+              className={`max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain ${
+                multiSection ? "grid grid-cols-2 gap-x-2" : ""
+              }`}
+            >
               {group.sections.map((section) => (
                 <div
                   key={section.label}

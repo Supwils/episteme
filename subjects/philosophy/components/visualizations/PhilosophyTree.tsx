@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback, useEffect, useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 type Tradition = "western" | "eastern" | "african" | "islamic";
 type Era = "ancient" | "medieval" | "modern" | "contemporary";
@@ -67,6 +68,7 @@ const PHILOSOPHERS: PhilosopherNode[] = [
   },
   {
     id: "laozi",
+    slug: "laozi",
     name: "老子",
     nameEn: "Laozi",
     years: "约前6世纪",
@@ -77,6 +79,7 @@ const PHILOSOPHERS: PhilosopherNode[] = [
   },
   {
     id: "buddha",
+    slug: "buddha",
     name: "释迦牟尼",
     nameEn: "Buddha",
     years: "前563–前483",
@@ -131,6 +134,7 @@ const PHILOSOPHERS: PhilosopherNode[] = [
   },
   {
     id: "zhuangzi",
+    slug: "zhuangzi",
     name: "庄子",
     nameEn: "Zhuangzi",
     years: "前369–前286",
@@ -141,6 +145,7 @@ const PHILOSOPHERS: PhilosopherNode[] = [
   },
   {
     id: "nagarjuna",
+    slug: "nagarjuna",
     name: "龙树",
     nameEn: "Nagarjuna",
     years: "约150–250",
@@ -162,6 +167,7 @@ const PHILOSOPHERS: PhilosopherNode[] = [
   },
   {
     id: "avicenna",
+    slug: "avicenna",
     name: "阿维森纳",
     nameEn: "Avicenna",
     years: "980–1037",
@@ -179,10 +185,11 @@ const PHILOSOPHERS: PhilosopherNode[] = [
     tradition: "western",
     era: "medieval",
     summary: "经院哲学集大成者，五路论证",
-    slug: "thomas-aquinas",
+    slug: "aquinas",
   },
   {
     id: "averroes",
+    slug: "averroes",
     name: "阿威罗伊",
     nameEn: "Averroes",
     years: "1126–1198",
@@ -292,6 +299,7 @@ const PHILOSOPHERS: PhilosopherNode[] = [
   },
   {
     id: "kierkegaard",
+    slug: "kierkegaard",
     name: "克尔凯郭尔",
     nameEn: "Kierkegaard",
     years: "1813–1855",
@@ -313,6 +321,7 @@ const PHILOSOPHERS: PhilosopherNode[] = [
   },
   {
     id: "husserl",
+    slug: "husserl",
     name: "胡塞尔",
     nameEn: "Husserl",
     years: "1859–1938",
@@ -323,6 +332,7 @@ const PHILOSOPHERS: PhilosopherNode[] = [
   },
   {
     id: "russell",
+    slug: "russell",
     name: "罗素",
     nameEn: "Russell",
     years: "1872–1970",
@@ -344,6 +354,7 @@ const PHILOSOPHERS: PhilosopherNode[] = [
   },
   {
     id: "heidegger",
+    slug: "heidegger",
     name: "海德格尔",
     nameEn: "Heidegger",
     years: "1889–1976",
@@ -376,6 +387,7 @@ const PHILOSOPHERS: PhilosopherNode[] = [
   },
   {
     id: "fanon",
+    slug: "fanon",
     name: "法农",
     nameEn: "Fanon",
     years: "1925–1961",
@@ -386,6 +398,7 @@ const PHILOSOPHERS: PhilosopherNode[] = [
   },
   {
     id: "wang-yangming",
+    slug: "wang-yangming",
     name: "王阳明",
     nameEn: "Wang Yangming",
     years: "1472–1529",
@@ -467,8 +480,10 @@ function buildEdgePath(fromX: number, fromY: number, toX: number, toY: number): 
 }
 
 export function PhilosophyTree() {
+  const router = useRouter();
   const reduce = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
+  const minZoom = useRef(0.3);
   const [zoom, setZoom] = useState(1);
   const [panX, setPanX] = useState(0);
   const [panY, setPanY] = useState(0);
@@ -500,6 +515,9 @@ export function PhilosophyTree() {
   );
 
   const filteredNodeIds = useMemo(() => new Set(filteredNodes.map((n) => n.id)), [filteredNodes]);
+  useEffect(() => {
+    if (selectedId && !filteredNodeIds.has(selectedId)) setSelectedId(null);
+  }, [filteredNodeIds, selectedId]);
 
   const filteredEdges = useMemo(
     () => INFLUENCES.filter((e) => filteredNodeIds.has(e.from) && filteredNodeIds.has(e.to)),
@@ -529,7 +547,7 @@ export function PhilosophyTree() {
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
       const delta = e.deltaY > 0 ? 0.92 : 1.08;
-      setZoom((prev) => Math.min(4, Math.max(0.3, prev * delta)));
+      setZoom((prev) => Math.min(4, Math.max(minZoom.current, prev * delta)));
     };
     container.addEventListener("wheel", handleWheel, { passive: false });
     return () => container.removeEventListener("wheel", handleWheel);
@@ -566,6 +584,8 @@ export function PhilosophyTree() {
     const w = container.clientWidth;
     const h = container.clientHeight;
     const scale = Math.min(w / (TIMELINE_WIDTH + 200), h / (CANVAS_HEIGHT + 100), 1.5);
+    if (scale <= 0) return;
+    minZoom.current = Math.min(0.3, scale);
     setZoom(scale);
     setPanX(w / 2 - (TIMELINE_WIDTH / 2) * scale);
     setPanY(h / 2 - (CANVAS_HEIGHT / 2) * scale);
@@ -707,7 +727,7 @@ export function PhilosophyTree() {
             </button>
             <button
               type="button"
-              onClick={() => setZoom((z) => Math.max(0.3, z * 0.8))}
+              onClick={() => setZoom((z) => Math.max(minZoom.current, z * 0.8))}
               className="border-border-faint bg-bg-elevated text-fg-muted hover:bg-bg-near hover:text-fg-primary flex h-11 w-11 items-center justify-center rounded-lg border transition-colors md:h-8 md:w-8"
               aria-label="缩小"
             >
@@ -903,12 +923,33 @@ export function PhilosophyTree() {
                 <g
                   key={node.id}
                   data-node
+                  role="button"
+                  tabIndex={0}
+                  aria-label={node.name}
+                  aria-pressed={isSelected}
+                  onFocus={() => {
+                    const viewport = containerRef.current;
+                    if (!viewport) return;
+                    const { clientWidth: width, clientHeight: height } = viewport;
+                    const x = pos.x * zoom + panX;
+                    const y = pos.y * zoom + panY;
+                    if (x < 0 || x > width) setPanX(width / 2 - pos.x * zoom);
+                    if (y < 0 || y > height) setPanY(height / 2 - pos.y * zoom);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key !== "Enter" && event.key !== " ") return;
+                    event.preventDefault();
+                    if (!event.repeat) setSelectedId((prev) => (prev === node.id ? null : node.id));
+                  }}
                   transform={`translate(${pos.x}, ${pos.y})`}
                   onPointerEnter={() => setHoveredId(node.id)}
                   onPointerLeave={() => setHoveredId(null)}
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedId((prev) => (prev === node.id ? null : node.id));
+                  }}
+                  onDoubleClick={() => {
+                    if (node.slug) router.push(`/philosophy/thinkers/${node.slug}`);
                   }}
                   style={{ cursor: "pointer" }}
                 >
@@ -1033,5 +1074,30 @@ export function PhilosophyTree() {
         </div>
       </div>
     </div>
+  );
+}
+
+export function PhilosophyTreeReading() {
+  return (
+    <ul className="mx-auto max-w-3xl space-y-3 p-5">
+      {PHILOSOPHERS.map((person) => (
+        <li key={person.id}>
+          {person.slug ? (
+            <a className="underline" href={`/philosophy/thinkers/${person.slug}`}>
+              {person.name}
+            </a>
+          ) : (
+            <strong>{person.name}</strong>
+          )}
+          {" · "}
+          {person.years}。{person.summary}
+          {INFLUENCES.filter((edge) => edge.from === person.id).map((edge) => (
+            <span key={edge.to} className="block">
+              {edge.label ?? "影响"} · {PHILOSOPHERS.find((target) => target.id === edge.to)?.name}
+            </span>
+          ))}
+        </li>
+      ))}
+    </ul>
   );
 }

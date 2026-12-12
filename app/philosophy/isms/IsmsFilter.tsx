@@ -45,7 +45,7 @@ export default function IsmsFilter({
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative max-w-xs flex-1">
           <svg
-            className="text-fg-disabled absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
+            className="text-fg-disabled absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -62,14 +62,14 @@ export default function IsmsFilter({
             placeholder="搜索主义、哲学家…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="border-border-faint bg-bg-near text-fg-primary placeholder:text-fg-disabled focus:border-accent-gold/40 w-full border py-2.5 pl-10 pr-4 font-mono text-[12px] tracking-wide outline-none transition-colors"
+            className="border-border-faint bg-bg-near text-fg-primary placeholder:text-fg-disabled focus:border-accent-gold/40 w-full border py-2.5 pr-4 pl-10 font-mono text-[12px] tracking-wide transition-colors outline-none"
           />
         </div>
 
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setActiveCategory(null)}
-            className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] transition-all duration-300 ${
+            className={`border px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition-all duration-300 ${
               !activeCategory
                 ? "border-accent-gold/50 bg-accent-gold/10 text-accent-gold"
                 : "border-border-faint text-fg-muted hover:text-fg-secondary hover:border-fg-disabled/40"
@@ -84,7 +84,7 @@ export default function IsmsFilter({
               <button
                 key={cat}
                 onClick={() => setActiveCategory(isActive ? null : cat)}
-                className="border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] transition-all duration-300"
+                className="border px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition-all duration-300"
                 style={{
                   borderColor: isActive ? `${accent}66` : "var(--color-border-faint)",
                   backgroundColor: isActive ? `${accent}15` : "transparent",
@@ -98,11 +98,12 @@ export default function IsmsFilter({
         </div>
       </div>
 
-      <p className="text-fg-disabled mb-6 font-mono text-[10px] uppercase tracking-[0.32em]">
+      <p className="text-fg-disabled mb-6 font-mono text-[10px] tracking-[0.32em] uppercase">
         {filtered.length} 个主义 · {activeCategory || "全部类别"}
       </p>
 
       <motion.div
+        data-reading-reveal
         variants={STAGGER_CONTAINER}
         initial="hidden"
         animate="show"
@@ -111,7 +112,7 @@ export default function IsmsFilter({
         {filtered.map((ism) => {
           const accent = CATEGORY_ACCENTS[ism.category] || "#c8a45a";
           return (
-            <motion.div key={ism.slug} variants={STAGGER_ITEM}>
+            <motion.div key={ism.slug} data-reading-reveal variants={STAGGER_ITEM}>
               <Link
                 href={`/philosophy/isms/${ism.slug}`}
                 className={`border-border-faint bg-bg-panel hover:border-fg-disabled/30 group relative flex flex-col gap-3 overflow-hidden border p-5 backdrop-blur-md transition-all duration-500 hover:shadow-[0_8px_32px_rgba(200,164,90,0.06)] ${
@@ -119,21 +120,21 @@ export default function IsmsFilter({
                 }`}
               >
                 <div
-                  className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-30"
+                  className="pointer-events-none absolute -top-8 -right-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-30"
                   style={{ backgroundColor: accent }}
                 />
 
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex flex-col gap-1">
-                    <h3 className="font-display text-fg-primary group-hover:text-accent-gold text-lg font-semibold leading-tight transition-colors duration-300">
+                    <h3 className="font-display text-fg-primary group-hover:text-accent-gold text-lg leading-tight font-semibold transition-colors duration-300">
                       {ism.title}
                     </h3>
-                    <span className="text-fg-muted font-mono text-[10px] italic tracking-wider">
+                    <span className="text-fg-muted font-mono text-[10px] tracking-wider italic">
                       {ism.title_en}
                     </span>
                   </div>
                   <span
-                    className="shrink-0 border px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em]"
+                    className="shrink-0 border px-2 py-0.5 font-mono text-[9px] tracking-[0.18em] uppercase"
                     style={{
                       borderColor: `${accent}40`,
                       color: accent,
@@ -178,7 +179,7 @@ export default function IsmsFilter({
 
       {filtered.length === 0 && (
         <div className="py-20 text-center">
-          <p className="text-fg-muted font-mono text-[11px] uppercase tracking-[0.22em]">
+          <p className="text-fg-muted font-mono text-[11px] tracking-[0.22em] uppercase">
             未找到匹配的主义
           </p>
         </div>

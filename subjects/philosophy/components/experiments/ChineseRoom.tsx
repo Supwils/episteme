@@ -32,7 +32,8 @@ const RULE_BOOK: Record<string, string> = {
 
 function translate(input: string): string {
   const trimmed = input.trim();
-  if (RULE_BOOK[trimmed]) return RULE_BOOK[trimmed];
+  const direct = Object.hasOwn(RULE_BOOK, trimmed) ? RULE_BOOK[trimmed] : undefined;
+  if (direct !== undefined) return direct;
 
   let result = "";
   let i = 0;
@@ -42,7 +43,7 @@ function translate(input: string): string {
     // characters, and a two-character rule must win over its own parts.
     for (let len = 4; len >= 1; len--) {
       const sub = trimmed.substring(i, i + len);
-      if (RULE_BOOK[sub]) {
+      if (Object.hasOwn(RULE_BOOK, sub)) {
         result += (result ? " " : "") + RULE_BOOK[sub];
         i += len;
         matched = true;

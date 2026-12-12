@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { DesktopNav } from "./DesktopNav";
 import { MobileNav } from "./MobileNav";
+import { NoScriptNavigation } from "./NoScriptNavigation";
 import { SearchTrigger } from "./SearchTrigger";
 import { ThemeToggle } from "./ThemeToggle";
 import { SECTION_SHELL_PREFIXES } from "../lib/urls";
@@ -66,7 +67,8 @@ export function SectionAwareNav({ brandMark }: { brandMark: React.ReactNode }) {
           </span>
         </Link>
         <DesktopNav />
-        <div className="flex items-center gap-2 sm:gap-3">
+        <NoScriptNavigation />
+        <div data-script-only className="flex items-center gap-2 sm:gap-3">
           <SearchTrigger />
           <ThemeToggle />
           <MobileNav />

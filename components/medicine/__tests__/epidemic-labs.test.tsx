@@ -53,3 +53,22 @@ it("calls an effective reproduction number of 1.00 the threshold, not growth", (
   expect(document.body.textContent).toContain("≈ 1");
   expect(document.body.textContent).not.toContain("> 1：疫情会扩散");
 });
+
+it("shows a zero peak when the entire population starts immune", () => {
+  render(<SIRSimulator />);
+  setSlider("疫苗接种率", 1);
+  expect(percentAfter("感染高峰")).toBe(0);
+});
+
+it.each([
+  [SIRSimulator, 1.6, 18, 37],
+  [EpidemicCurve, 1.5, 19, 20],
+] as const)(
+  "reports the cumulative fraction at the plotted endpoint",
+  (Lab, r0, days, expectedPercent) => {
+    render(<Lab />);
+    setSlider("基本传染数", r0);
+    setSlider("传染期", days);
+    expect(percentAfter("累计感染")).toBe(expectedPercent);
+  }
+);

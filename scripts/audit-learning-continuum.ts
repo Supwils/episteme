@@ -57,11 +57,20 @@ for (const path of CURATED_LEARNING_PATHS) {
     issues.push(`Incomplete level sequence: ${path.id}`);
   }
   path.steps.forEach((step, index) => {
-    if (!nodeMap.has(step.nodeId)) issues.push(`Missing path node: ${path.id}/${step.nodeId}`);
+    const node = nodeMap.get(step.nodeId);
+    if (!node) issues.push(`Missing path node: ${path.id}/${step.nodeId}`);
     if (index > 0) {
       const previousId = path.steps[index - 1]!.nodeId;
       if (!edgePairs.has(`${previousId}|${step.nodeId}`)) {
-        issues.push(`Missing prerequisite edge: ${previousId} -> ${step.nodeId}`);
+        issues.push(`Missing reading path edge: ${previousId} -> ${step.nodeId}`);
+      }
+    }
+    for (const prerequisiteId of step.prerequisiteIds ?? []) {
+      if (
+        !node?.prerequisiteIds?.includes(prerequisiteId) ||
+        !edgePairs.has(`${prerequisiteId}|${step.nodeId}`)
+      ) {
+        issues.push(`Missing required prerequisite: ${prerequisiteId} -> ${step.nodeId}`);
       }
     }
   });

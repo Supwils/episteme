@@ -5,7 +5,7 @@ import {
 } from "../history-knowledge-markdown";
 import { loadRegisteredImage } from "../image-rights";
 import { parseAuthorBlock } from "../markdown-author-blocks";
-import { markdownQuoteLines, parseMarkdownList } from "../markdown-blocks";
+import { markdownQuoteParagraphs, parseMarkdownList } from "../markdown-blocks";
 import { fenceOpening, fencedCode } from "../markdown-fences";
 import { extractFootnotes, FOOTNOTE_REFERENCE, type Footnotes } from "../markdown-footnotes";
 import { parseHeadingLine } from "../markdown-heading";
@@ -130,10 +130,18 @@ function searchableParts(
         kind: "formula",
         text: stripInline(plainMath(tex)).replaceAll("&lt;", "<").replaceAll("&gt;", ">"),
       }),
-    ({ label, imageSrc }) =>
-      imageSrc === undefined
-        ? save({ kind: "text", text: label.replace(/\s+/g, " ") })
-        : ["", ...imageTokens(label, imageSrc, inlineImages).map(save), ""].join(PASSAGE_SEPARATOR)
+    ({ label, imageSrc, gloss }) => {
+      if (imageSrc !== undefined) {
+        return ["", ...imageTokens(label, imageSrc, inlineImages).map(save), ""].join(
+          PASSAGE_SEPARATOR
+        );
+      }
+      const display = save({ kind: "text", text: label.replace(/\s+/g, " ") });
+      if (gloss === undefined) return display;
+      return [display, save({ kind: "text", text: gloss.replace(/\s+/g, " ") }), ""].join(
+        PASSAGE_SEPARATOR
+      );
+    }
   ).replace(HTML_MARKUP, " ");
   const marker = tokens.length ? new RegExp(`${prefix}(\\d+)\uE001`, "g") : undefined;
   return text
@@ -159,7 +167,9 @@ function blockPassages(block: string, footnotes: Footnotes, sourceColumn = 0): S
   const heading = block.match(HEADING_BLOCK);
   if (heading) return searchableParts(parseHeadingLine(heading[2]!).text, footnotes);
   if (block.startsWith(">")) {
-    return searchableParts(markdownQuoteLines(block).join("\n"), footnotes);
+    return markdownQuoteParagraphs(block).flatMap((paragraph) =>
+      searchableParts(paragraph, footnotes)
+    );
   }
   if (block.startsWith("---") || block === ">") return [];
   const list = parseMarkdownList(block, sourceColumn);

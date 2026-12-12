@@ -47,6 +47,26 @@ describe("history timeline reading progress", () => {
     expect(document.querySelector(".pc-page-title")?.textContent).toBe("革命多重目标与内在张力");
   });
 
+  it("continues from the latest page without remounting the timeline", async () => {
+    renderTimeline();
+    click(`.tl-event[data-title="${title}"]`);
+    await vi.dynamicImportSettled();
+    click(".pc-next");
+    click(".pc-close");
+    const resume = document.querySelector<HTMLButtonElement>(".timeline-continue-btn")!;
+    expect(resume).toBeTruthy();
+    click(".timeline-continue-btn");
+    await vi.advanceTimersByTimeAsync(320);
+    await vi.dynamicImportSettled();
+    expect(document.querySelector(".pc-page-title")?.textContent).toBe("革命多重目标与内在张力");
+    click(".pc-next");
+    expect(document.querySelector(".timeline-continue-btn")).toBe(resume);
+    click(".pc-close");
+    click(".timeline-continue-btn");
+    await vi.advanceTimersByTimeAsync(320);
+    expect(document.querySelector(".pc-page-title")?.textContent).toBe("社会文化变迁");
+  });
+
   it("starts at the first page when an old bookmark has an invalid page", async () => {
     localStorage.setItem(progressKey, JSON.stringify({ title, page: "broken", type: "timeline" }));
     renderTimeline();
@@ -90,6 +110,46 @@ describe("history timeline reading progress", () => {
     await vi.advanceTimersByTimeAsync(500);
     await vi.dynamicImportSettled();
     expect(document.querySelector(".pc-title")?.textContent).toBe(title);
+  });
+
+  it.each([40, 180])("keeps the event chosen %d ms after following a link", async (delay) => {
+    window.history.replaceState(null, "", "/human-history/timeline?event=控制用火");
+    renderTimeline();
+    await vi.advanceTimersByTimeAsync(delay);
+    click(`.tl-event[data-title="${title}"] .tl-expand-hint`);
+    await vi.advanceTimersByTimeAsync(500);
+    await vi.dynamicImportSettled();
+    expect(document.querySelector(".pc-title")?.textContent).toBe(title);
+  });
+
+  it("cancels fragment scrolling when the reader leaves the timeline", async () => {
+    window.history.replaceState(null, "", "/human-history/timeline#era-modern");
+    renderTimeline();
+    cleanupTimeline();
+    document.body.innerHTML = '<section id="era-modern"></section>';
+    const scroll = vi.spyOn(document.querySelector("section")!, "scrollIntoView");
+    await vi.advanceTimersByTimeAsync(100);
+    expect(scroll).not.toHaveBeenCalled();
+  });
+
+  it("lets the reader focus search while the shared event is still waiting", async () => {
+    window.history.replaceState(null, "", "/human-history/timeline?event=控制用火");
+    renderTimeline();
+    await vi.advanceTimersByTimeAsync(150);
+    const search = document.querySelector<HTMLInputElement>("input[type=search]")!;
+    search.focus();
+    await vi.advanceTimersByTimeAsync(500);
+    await vi.dynamicImportSettled();
+    expect(document.activeElement === search).toBe(true);
+    expect(document.querySelector(".paginated-card")).toBeNull();
+  });
+
+  it("respects reduced motion when opening a shared era", async () => {
+    window.history.replaceState(null, "", "/human-history/timeline#modern");
+    renderTimeline();
+    const scroll = vi.spyOn(document.querySelector("#era-modern")!, "scrollIntoView");
+    await vi.advanceTimersByTimeAsync(100);
+    expect(scroll).toHaveBeenCalledWith({ behavior: "auto", block: "start" });
   });
 
   it("names the event's page buttons and tracks the current page for keyboard readers", async () => {

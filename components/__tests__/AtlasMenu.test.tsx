@@ -137,6 +137,34 @@ describe("atlas panel keyboard", () => {
     await waitFor(() => expect(document.activeElement).toBe(history));
   });
 
+  it("dismisses a trigger-opened atlas when keyboard focus leaves the header", () => {
+    render(
+      <>
+        <AtlasMenu triggers="clusters" />
+        <button>正文</button>
+      </>
+    );
+    const trigger = screen.getByRole("button", { name: "宇宙与自然" });
+    trigger.focus();
+    fireEvent.click(trigger, { detail: 1 });
+    const outside = screen.getByRole("button", { name: "正文" });
+    act(() => outside.focus());
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(outside);
+  });
+
+  it("closes the desktop panel when the mobile navigation takes over", () => {
+    const media = new EventTarget();
+    vi.stubGlobal("matchMedia", () => media);
+    render(<AtlasMenu triggers="clusters" />);
+    const trigger = screen.getByRole("button", { name: "宇宙与自然" });
+    fireEvent.click(trigger, { detail: 1 });
+    act(() => {
+      media.dispatchEvent(Object.assign(new Event("change"), { matches: false }));
+    });
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+  });
+
   it.each(["focus change", "Escape", "routing", "pointer switch"])(
     "does not apply an old keyboard focus request after %s",
     async (reason) => {
@@ -156,7 +184,7 @@ describe("atlas panel keyboard", () => {
       let expectedFocus = history;
       if (reason === "focus change") {
         expectedFocus = screen.getByRole("button", { name: "面板之外" });
-        expectedFocus.focus();
+        act(() => expectedFocus.focus());
       } else if (reason === "pointer switch") {
         fireEvent.pointerEnter(society);
         expect(society.getAttribute("aria-expanded")).toBe("true");
@@ -171,7 +199,11 @@ describe("atlas panel keyboard", () => {
       }
 
       await grid.release();
-      await screen.findByRole("link", { name: /人类历史/ });
+      if (reason === "focus change") {
+        expect(history.getAttribute("aria-expanded")).toBe("false");
+      } else {
+        await screen.findByRole("link", { name: /人类历史/ });
+      }
       grid.frames(1);
       expect(document.activeElement).toBe(expectedFocus);
     }

@@ -28,7 +28,13 @@ const INPUT_DEBOUNCE_MS = 100;
  * The ⌘K dialog. Mounted lazily by SearchLauncher; `openOnMount` opens it for
  * the request that caused the load, after which it handles ⌘K itself.
  */
-export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean }) {
+export function GlobalSearch({
+  openOnMount = false,
+  onReady,
+}: {
+  openOnMount?: boolean;
+  onReady?: () => void;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -114,12 +120,13 @@ export function GlobalSearch({ openOnMount = false }: { openOnMount?: boolean })
     if (openOnMount && !openedOnMountRef.current) {
       openedOnMountRef.current = true;
       openSearch();
+      onReady?.();
     }
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("open-global-search", openSearch);
     };
-  }, [loadHistory, open, setQuery, warmup, cancelPendingQuery, closeSearch, openOnMount]);
+  }, [loadHistory, open, setQuery, warmup, cancelPendingQuery, closeSearch, openOnMount, onReady]);
 
   useModalDialog(open, dialogRef, { initialFocusRef: inputRef });
 

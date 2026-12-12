@@ -12,16 +12,19 @@ import "@/components/chrome/states.css";
 export function DomainError({
   homeHref,
   homeLabel,
+  reloadOnRetry = false,
   reset,
 }: {
   homeHref: string;
   homeLabel: string;
+  reloadOnRetry?: boolean;
   reset: () => void;
 }) {
   const router = useRouter();
   // reset() alone re-renders the cached server payload, so a server component
   // error would just throw again; refresh fetches a fresh one first.
   const retry = () => {
+    if (reloadOnRetry) return window.location.reload();
     startTransition(() => {
       router.refresh();
       reset();

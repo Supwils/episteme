@@ -40,6 +40,7 @@ function simulate(r0: number, period: number, vaccinated: number): Series {
       peakI = i;
       peakStep = t;
     }
+    if (t === steps) break;
     // A coarse Euler step can ask for more infections than there are susceptible
     // people; capping the amount keeps S + I + R at 1.
     const infected = Math.min(s, beta * s * i * DT);

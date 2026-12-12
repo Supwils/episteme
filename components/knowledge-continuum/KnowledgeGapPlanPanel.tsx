@@ -26,6 +26,10 @@ export function KnowledgeGapPlanPanel({
   onClose: () => void;
 }) {
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const hasFocusedTitle = useRef(false);
+  const canFocusTitle = Boolean(plan) || failed;
+  const scheduledCount = plan?.steps.filter((step) => step.minutes > 0).length ?? 0;
+  const deferredCount = (plan?.steps.length ?? 0) - scheduledCount;
   const layers = useMemo(() => {
     const grouped = new Map<number, KnowledgeGapPlan["steps"]>();
     for (const step of plan?.steps ?? []) {
@@ -35,8 +39,10 @@ export function KnowledgeGapPlanPanel({
   }, [plan]);
 
   useEffect(() => {
-    if (plan || failed) titleRef.current?.focus();
-  }, [failed, plan]);
+    if (!canFocusTitle || hasFocusedTitle.current) return;
+    titleRef.current?.focus();
+    hasFocusedTitle.current = true;
+  }, [canFocusTitle]);
 
   return (
     <section
@@ -58,7 +64,7 @@ export function KnowledgeGapPlanPanel({
             {plan ? `通往“${plan.target.label}”的精确补缺路线` : "正在生成补缺路线"}
           </h4>
           <p className="text-fg-muted mt-1 text-[10px] leading-5">
-            只计算经过复核的必要前置；推荐背景和相关语境不会阻塞你。
+            路线沿图谱记录的前置关系生成，包含人工策展和图谱推断。推荐背景和相关语境不计入缺口。
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -175,7 +181,8 @@ export function KnowledgeGapPlanPanel({
                               </span>
                             </div>
                             <p className="text-fg-disabled mt-2 text-[9px]">
-                              {step.domainLabel} · L{step.level} · {step.minutes}m
+                              {step.domainLabel} · L{step.level}
+                              {step.minutes > 0 ? ` · ${step.minutes}m` : null}
                             </p>
                             <p className="text-fg-muted mt-2 text-[9px] leading-4">{step.reason}</p>
                           </div>
@@ -195,6 +202,11 @@ export function KnowledgeGapPlanPanel({
           {plan.steps.length > 0 ? (
             <div className="border-border-faint border-b px-4 py-5 sm:px-6">
               <p className="text-fg-muted mb-3 text-[10px]">拓扑学习顺序</p>
+              {deferredCount > 0 ? (
+                <p className="text-fg-secondary mb-3 text-xs">
+                  本轮安排前 {scheduledCount} 步，余下 {deferredCount} 步仍属于完整路线。
+                </p>
+              ) : null}
               <ol className="divide-border-faint border-border-faint divide-y border-t border-b">
                 {plan.steps.map((step) => (
                   <li
@@ -212,7 +224,9 @@ export function KnowledgeGapPlanPanel({
                       <p className="text-fg-muted mt-1 text-[10px] leading-5">{step.activity}</p>
                     </div>
                     <div className="flex items-center gap-3 text-[9px]">
-                      <span className="text-fg-secondary font-mono">{step.minutes}m</span>
+                      <span className="text-fg-secondary font-mono">
+                        {step.minutes > 0 ? `${step.minutes}m` : "本轮未排入"}
+                      </span>
                       {step.articleHref ? (
                         <Link
                           href={step.articleHref}

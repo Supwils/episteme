@@ -13,7 +13,7 @@ afterEach(cleanup);
 
 const REGION_NAMES = ["前额叶皮层", "杏仁核", "海马体", "前扣带回", "岛叶", "纹状体", "颞叶"];
 
-const diagram = () => screen.getByRole("img", { name: /人类大脑侧面示意图/ });
+const diagram = () => screen.getByRole("group", { name: /人类大脑侧面示意图/ });
 const select = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
 const solidLines = () =>
   [...diagram().querySelectorAll("line")].filter(
@@ -41,6 +41,17 @@ function pathBox(regionName: string) {
 it("draws no solid connection until a region is selected", () => {
   render(<BrainRegions />);
   expect(solidLines()).toHaveLength(0);
+});
+
+it("keeps the selection in sync between the keyboard drawing and the legend", () => {
+  render(<BrainRegions />);
+  const region = within(diagram()).getByRole("button", { name: /^海马体 —/, pressed: false });
+  const legend = screen.getByRole("button", { name: "海马体", pressed: false });
+  fireEvent.keyDown(region, { key: " " });
+  expect(region.getAttribute("aria-pressed")).toBe("true");
+  expect(legend.getAttribute("aria-pressed")).toBe("true");
+  fireEvent.click(legend);
+  expect(region.getAttribute("aria-pressed")).toBe("false");
 });
 
 it.each(REGION_NAMES)("draws one solid line per region the %s panel lists", (name) => {

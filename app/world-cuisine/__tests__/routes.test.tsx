@@ -1,15 +1,29 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import Home from "../page";
-import Region from "../regions/[slug]/page";
-import Cuisine from "../cuisines/[slug]/page";
-import Dish from "../dishes/[slug]/page";
+import Region, { generateMetadata as regionMetadata } from "../regions/[slug]/page";
+import Cuisine, { generateMetadata as cuisineMetadata } from "../cuisines/[slug]/page";
+import Dish, { generateMetadata as dishMetadata } from "../dishes/[slug]/page";
 import Guides from "../guides/page";
-import Guide from "../guides/[slug]/page";
+import Guide, { generateMetadata as guideMetadata } from "../guides/[slug]/page";
 
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
 
+vi.mock("@/components/article/OfflineArticle", () => ({
+  OfflineArticle: ({ url }: { url: string }) => <span data-offline-article={url} />,
+}));
+
 describe("world cuisine App Router pages", () => {
+  it.each([
+    ["regions", "east-asia", regionMetadata],
+    ["cuisines", "china", cuisineMetadata],
+    ["dishes", "mapo-tofu", dishMetadata],
+    ["guides", "michelin-guide-and-beyond", guideMetadata],
+  ])("publishes the canonical path for /%s/%s", async (section, slug, generateMetadata) => {
+    const metadata = await generateMetadata(params(slug));
+    expect(metadata.alternates?.canonical).toBe(`/world-cuisine/${section}/${slug}`);
+  });
+
   it("renders a reader path from the atlas through a region and local group to a recipe", async () => {
     const root = renderToStaticMarkup(<Home />);
     const region = renderToStaticMarkup(await Region(params("east-asia")));
@@ -23,6 +37,7 @@ describe("world cuisine App Router pages", () => {
     expect(cuisine).toContain('id="sichuan"');
     expect(cuisine).toContain('href="/world-cuisine/dishes/mapo-tofu"');
     expect(dish).toContain('id="recipe-heading"');
+    expect(dish).toContain('data-offline-article="/world-cuisine/dishes/mapo-tofu"');
     expect(dish).toContain('href="/world-cuisine/cuisines/china#sichuan"');
     expect(dish).toContain("/images/cuisine-mapo-tofu-320.webp 320w");
     expect(dish).toContain("/images/cuisine-mapo-tofu-640.webp 640w");

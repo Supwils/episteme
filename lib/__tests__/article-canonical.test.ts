@@ -75,7 +75,12 @@ describe("article canonical helpers", () => {
       return (
         !text.includes("engineArticleMetadata") &&
         !text.includes("frontierArticleMetadata") &&
-        !text.includes("withCanonicalPath")
+        !text.includes("withCanonicalPath") &&
+        !text.includes("buildArticleMetadata") &&
+        !(
+          file.startsWith("app/world-cuisine/") &&
+          /alternates:\s*\{\s*canonical:\s*(?:cuisineHref|dishHref|regionHref)\(slug\)/.test(text)
+        )
       );
     });
     expect(missing).toEqual([]);

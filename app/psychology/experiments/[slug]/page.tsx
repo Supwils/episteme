@@ -6,7 +6,7 @@ import { getExperimentBySlug, getAllExperiments } from "@/subjects/psychology/li
 import { FIELD_COLORS } from "@/subjects/psychology/lib/constants";
 import { AschFigure } from "@/components/article-visuals/AschFigure";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
-import { ArticleLayout } from "@/components/ArticleLayout";
+import { ArticleLayoutWithPlate } from "@/components/article-visuals/ArticleLayoutWithPlate";
 import { TableOfContents } from "@/components/TableOfContents";
 import { getNarration } from "@/lib/narration";
 import { NarrationButton } from "@/components/narration/NarrationButton";
@@ -52,7 +52,7 @@ export default async function ExperimentDetailPage({
     .slice(0, 4);
 
   return (
-    <ArticleLayout
+    <ArticleLayoutWithPlate
       backHref="/psychology/experiments"
       url={`/psychology/experiments/${slug}`}
       backLabel="← 返回经典实验"
@@ -138,6 +138,6 @@ export default async function ExperimentDetailPage({
         accentColor={fieldColor}
         afterOpeningSection={slug === "asch-conformity" ? <AschFigure /> : undefined}
       />
-    </ArticleLayout>
+    </ArticleLayoutWithPlate>
   );
 }

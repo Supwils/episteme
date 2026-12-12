@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import VirtueRadar from "@/subjects/philosophy/components/visualizations/VirtueRadar";
 
@@ -20,6 +21,9 @@ export default function VirtueRadarPage() {
           亚里士多德认为每种美德都是两个极端之间的&ldquo;中庸&rdquo;——勇敢是鲁莽与怯懦之间的中道，慷慨是挥霍与吝啬之间的中道。
           拖动滑块调整你在每对美德上的位置，与黄金中道对比。
         </p>
+        <Link href="/philosophy/concepts/virtue" className="mt-3 inline-block underline">
+          阅读美德与中道
+        </Link>
       </header>
 
       <VirtueRadar />

@@ -10,15 +10,20 @@ type TimelineVars = {
   onComplete: () => void;
 };
 
-const timelines: Array<{ vars: TimelineVars; duration: number | null }> = [];
+const timelines: Array<{
+  vars: TimelineVars;
+  duration: number | null;
+  kill: ReturnType<typeof vi.fn>;
+}> = [];
 const reducedMotion = vi.hoisted(() => ({ value: false }));
 
 vi.mock("gsap", () => ({
   default: {
     timeline: (vars: TimelineVars) => {
-      const entry: (typeof timelines)[number] = { vars, duration: null };
+      const entry: (typeof timelines)[number] = { vars, duration: null, kill: vi.fn() };
       timelines.push(entry);
       return {
+        kill: entry.kill,
         to: (_target: object, tween: { duration: number }) => {
           entry.duration = tween.duration;
         },
@@ -133,5 +138,32 @@ describe("useTierTransition", () => {
     expect(useUniverseStore.getState().currentTier).toBe("T4");
     expect(rig.settleForTier).toHaveBeenCalledWith("T4", 0);
     expect(timelines).toHaveLength(0);
+  });
+
+  it("cancels an owned transition on unmount before the lazy module loads", async () => {
+    const { result, unmount } = renderHook(() => useTierTransition());
+    result.current("T7");
+    unmount();
+    await vi.dynamicImportSettled();
+
+    expect(useUniverseStore.getState().transition.active).toBe(false);
+    expect(timelines).toHaveLength(0);
+  });
+
+  it("kills an active timeline on unmount and ignores its late callbacks", async () => {
+    const { result, unmount } = renderHook(() => useTierTransition());
+    result.current("T7");
+    await vi.waitFor(() => expect(timelines).toHaveLength(1));
+    const timeline = timelines[0]!;
+    unmount();
+
+    expect(timeline.kill).toHaveBeenCalledOnce();
+    expect(useUniverseStore.getState().transition.active).toBe(false);
+    useUniverseStore.getState().startTransition("T0", "T1", "zoom");
+    const next = useUniverseStore.getState().transition;
+    timeline.vars.onUpdate.call({ progress: () => 0.5 });
+    timeline.vars.onComplete();
+    expect(useUniverseStore.getState().transition).toBe(next);
+    expect(rig.settleForTier).not.toHaveBeenCalled();
   });
 });

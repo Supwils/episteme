@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readServiceWorkerSource } from "./service-worker-source";
+import { HISTORY_EVENT_CATALOG } from "@/subjects/history/lib/history-catalog";
+import { SCHOLARLY_SUMMARY } from "@/content/human-history/data/generated/scholarly-summary.js";
+import { scholarlyReadingUrl } from "@/subjects/history/lib/scholarly-reading-url";
 
 const origin = "https://episteme.example";
 const path = "/philosophy/thinkers/socrates";
@@ -61,7 +64,7 @@ function harness() {
 
 function message(articlePath = path, id = "reader") {
   return {
-    source: { type: "window", url: origin + "/philosophy/thinkers", id },
+    source: { type: "window", url: origin + "/philosophy/thinkers", id, postMessage: vi.fn() },
     data: { type: "episteme:retain-article", path: articlePath },
     waitUntil: vi.fn(),
   };
@@ -70,6 +73,38 @@ function message(articlePath = path, id = "reader") {
 afterEach(() => vi.useRealTimers());
 
 describe("soft-navigation offline companions", () => {
+  it.each(["document", "script", "service"])(
+    "recovers a temporarily unavailable %s before reopening offline",
+    async (failure) => {
+      const { sw, fetch, retained } = harness();
+      const normal = fetch.getMockImplementation()!;
+      let first = true;
+      fetch.mockImplementation(async (request) => {
+        const shouldFail =
+          failure === "script" ? request.url.endsWith(".js") : request.headers.has("accept");
+        if (first && shouldFail) {
+          first = false;
+          if (failure === "document") throw new TypeError("Failed to fetch");
+          return new Response(null, { status: 503, headers: { "Cache-Control": "no-store" } });
+        }
+        return normal(request);
+      });
+      const event = message();
+      await sw.retainReading(event);
+      expect(retained()).toBeUndefined();
+      expect(event.source.postMessage).toHaveBeenCalledWith({
+        type: "episteme:retain-article-busy",
+        path,
+      });
+
+      await sw.retainReading(event);
+      fetch.mockRejectedValue(new TypeError("Offline"));
+      const reopened = await sw.networkFirst(new Request(origin + path), sw.PAGES_CACHE);
+      expect(reopened.status).toBe(200);
+      expect(await reopened.text()).toContain("苏格拉底");
+    }
+  );
+
   it("keeps HTML only after missing bootstrap resources, without cookies or RSC headers", async () => {
     const { sw, fetch, retained, entries } = harness();
     await sw.retainReadingPage(path, new AbortController().signal);
@@ -207,6 +242,18 @@ describe("soft-navigation offline companions", () => {
     }
   );
 
+  it("accepts the canonical paths published by the history lecture and event catalogs", () => {
+    const { sw } = harness();
+    const lectures = Object.keys(SCHOLARLY_SUMMARY).map(scholarlyReadingUrl);
+    const events = HISTORY_EVENT_CATALOG.map(
+      ({ title }) => `/human-history/events/${encodeURIComponent(title)}`
+    );
+    expect(lectures.length).toBeGreaterThan(0);
+    expect(events.length).toBeGreaterThan(0);
+    expect(lectures.filter((url) => sw.readingPath(url) !== url)).toEqual([]);
+    expect(events.filter((url) => sw.readingPath(url) !== url)).toEqual([]);
+  });
+
   it.each([
     "/api/search/private",
     "/_next/static/a.js",
@@ -329,7 +376,12 @@ describe("bounded reading work", () => {
     const first = sw.retainReading(message());
     const previous = sw.readingJobs.get("reader")!;
     const second = sw.retainReading(message(path, "second"));
-    expect(sw.retainReading(message(path, "third"))).toBeUndefined();
+    const third = message(path, "third");
+    expect(sw.retainReading(third)).toBeUndefined();
+    expect(third.source.postMessage).toHaveBeenCalledWith({
+      type: "episteme:retain-article-busy",
+      path,
+    });
     const replacement = sw.retainReading(message("/philosophy/thinkers/plato"));
     expect(previous.controller.signal.aborted).toBe(true);
     for (const job of sw.readingJobs.values()) job.controller.abort();
@@ -348,10 +400,15 @@ describe("bounded reading work", () => {
           });
         })
     );
-    const work = sw.retainReading(message());
+    const event = message();
+    const work = sw.retainReading(event);
     await vi.advanceTimersByTimeAsync(20_000);
     await work;
     expect(sw.readingJobs.size).toBe(0);
+    expect(event.source.postMessage).toHaveBeenCalledWith({
+      type: "episteme:retain-article-busy",
+      path,
+    });
   });
 
   it("keeps the deadline after headers while the document body is still streaming", async () => {

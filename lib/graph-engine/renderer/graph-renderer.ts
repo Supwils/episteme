@@ -57,12 +57,12 @@ export class GraphRenderer {
   private callbacks: InteractionCallbacks = {};
 
   private isDragging = false;
+  private canSelectOnRelease = false;
   private dragStartX = 0;
   private dragStartY = 0;
   private dragStartOffsetX = 0;
   private dragStartOffsetY = 0;
 
-  private touches: Map<number, { x: number; y: number }> = new Map();
   private lastPinchDist: number | null = null;
   private lastPinchCenter: { x: number; y: number } | null = null;
   private longPressTimer: ReturnType<typeof setTimeout> | null = null;
@@ -333,6 +333,9 @@ export class GraphRenderer {
     const sy = e.clientY - rect.top;
 
     if (this.isDragging) {
+      if (Math.abs(sx - this.dragStartX) + Math.abs(sy - this.dragStartY) >= CLICK_THRESHOLD) {
+        this.canSelectOnRelease = false;
+      }
       this.transform.offsetX = this.dragStartOffsetX + (sx - this.dragStartX);
       this.transform.offsetY = this.dragStartOffsetY + (sy - this.dragStartY);
       this.markDirty();
@@ -351,7 +354,18 @@ export class GraphRenderer {
     }
   }
 
+  private toggleSelection(hit: RenderNode | null): void {
+    const next = hit?.selected ? null : hit;
+    if (this.selectedNode) this.selectedNode.selected = false;
+    if (hit) hit.selected = next !== null;
+    this.selectedNode = next;
+    this.markDirty();
+    this.callbacks.onNodeSelect?.(next);
+  }
+
   private onMouseDown(e: MouseEvent): void {
+    if (e.button !== 0) return;
+    this.canSelectOnRelease = true;
     const rect = this.canvas.getBoundingClientRect();
     this.dragStartX = e.clientX - rect.left;
     this.dragStartY = e.clientY - rect.top;
@@ -361,29 +375,29 @@ export class GraphRenderer {
   }
 
   private onMouseUp(e: MouseEvent): void {
+    if (e.type === "mouseup" && e.button !== 0) return;
+    if (e.type === "mouseleave" && this.hoveredNode) {
+      this.hoveredNode.hovered = false;
+      this.hoveredNode = null;
+      this.canvas.style.cursor = "default";
+      this.callbacks.onNodeHover?.(null);
+      this.markDirty();
+    }
     if (this.isDragging) {
       const rect = this.canvas.getBoundingClientRect();
       const sx = e.clientX - rect.left;
       const sy = e.clientY - rect.top;
       const moved = Math.abs(sx - this.dragStartX) + Math.abs(sy - this.dragStartY);
 
-      if (moved < CLICK_THRESHOLD) {
-        const node = this.getNodeAtPosition(sx, sy, this.nodesRef);
-        if (this.selectedNode) this.selectedNode.selected = false;
-        if (node) {
-          node.selected = node !== this.selectedNode;
-          this.selectedNode = node.selected ? node : null;
-        } else {
-          this.selectedNode = null;
-        }
-        this.markDirty();
-        this.callbacks.onNodeSelect?.(this.selectedNode);
+      if (e.type === "mouseup" && this.canSelectOnRelease && moved < CLICK_THRESHOLD) {
+        this.toggleSelection(this.getNodeAtPosition(sx, sy, this.nodesRef));
       }
     }
     this.isDragging = false;
   }
 
   private onWheel(e: WheelEvent): void {
+    if (e.deltaY === 0) return;
     e.preventDefault();
     const rect = this.canvas.getBoundingClientRect();
     const sx = e.clientX - rect.left;
@@ -402,26 +416,30 @@ export class GraphRenderer {
 
   // --- Touch interactions ---
 
+  private beginTouchPan(touch: Touch): void {
+    const rect = this.canvas.getBoundingClientRect();
+    this.dragStartX = touch.clientX - rect.left;
+    this.dragStartY = touch.clientY - rect.top;
+    this.dragStartOffsetX = this.transform.offsetX;
+    this.dragStartOffsetY = this.transform.offsetY;
+    this.isDragging = true;
+  }
+
   private onTouchStart(e: TouchEvent): void {
     e.preventDefault();
-    for (let i = 0; i < e.changedTouches.length; i++) {
-      const t = e.changedTouches[i]!;
-      this.touches.set(t.identifier, { x: t.clientX, y: t.clientY });
-    }
+    this.canSelectOnRelease = e.touches.length === 1;
     if (e.touches.length === 1) {
       const t = e.touches[0]!;
-      const rect = this.canvas.getBoundingClientRect();
-      this.dragStartX = t.clientX - rect.left;
-      this.dragStartY = t.clientY - rect.top;
-      this.dragStartOffsetX = this.transform.offsetX;
-      this.dragStartOffsetY = this.transform.offsetY;
-      this.isDragging = true;
+      this.beginTouchPan(t);
 
       const sx = this.dragStartX;
       const sy = this.dragStartY;
       this.longPressTimer = setTimeout(() => {
         const node = this.getNodeAtPosition(sx, sy, this.nodesRef, TOUCH_HIT_EXTRA);
-        this.callbacks.onLongPress?.(node, t.clientX, t.clientY);
+        if (node && this.callbacks.onLongPress) {
+          this.canSelectOnRelease = false;
+          this.callbacks.onLongPress(node, t.clientX, t.clientY);
+        }
         this.longPressTimer = null;
       }, LONG_PRESS_MS);
     }
@@ -435,10 +453,6 @@ export class GraphRenderer {
 
   private onTouchMove(e: TouchEvent): void {
     e.preventDefault();
-    for (let i = 0; i < e.changedTouches.length; i++) {
-      const t = e.changedTouches[i]!;
-      this.touches.set(t.identifier, { x: t.clientX, y: t.clientY });
-    }
 
     if (e.touches.length === 1 && this.isDragging) {
       const t = e.touches[0]!;
@@ -446,7 +460,8 @@ export class GraphRenderer {
       const sx = t.clientX - rect.left;
       const sy = t.clientY - rect.top;
       const moved = Math.abs(sx - this.dragStartX) + Math.abs(sy - this.dragStartY);
-      if (moved > CLICK_THRESHOLD) {
+      if (moved >= CLICK_THRESHOLD) {
+        this.canSelectOnRelease = false;
         this.clearLongPressTimer();
       }
       this.transform.offsetX = this.dragStartOffsetX + (sx - this.dragStartX);
@@ -458,20 +473,25 @@ export class GraphRenderer {
     if (e.touches.length === 2) {
       const dist = this.pinchDist(e);
       const center = this.pinchCenter(e);
-      if (this.lastPinchDist !== null && this.lastPinchCenter !== null) {
+      if (
+        dist > 0 &&
+        this.lastPinchDist !== null &&
+        this.lastPinchDist > 0 &&
+        this.lastPinchCenter
+      ) {
         const rect = this.canvas.getBoundingClientRect();
         const cx = center.x - rect.left;
         const cy = center.y - rect.top;
         const factor = dist / this.lastPinchDist;
         const newScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, this.transform.scale * factor));
 
-        const worldBefore = this.screenToWorld(cx, cy);
+        const worldBefore = this.screenToWorld(
+          this.lastPinchCenter.x - rect.left,
+          this.lastPinchCenter.y - rect.top
+        );
         this.transform.scale = newScale;
         this.transform.offsetX = cx - worldBefore.x * newScale;
         this.transform.offsetY = cy - worldBefore.y * newScale;
-
-        this.transform.offsetX += center.x - this.lastPinchCenter.x;
-        this.transform.offsetY += center.y - this.lastPinchCenter.y;
 
         this.markDirty();
         this.callbacks.onZoom?.(newScale, this.transform.offsetX, this.transform.offsetY);
@@ -482,18 +502,23 @@ export class GraphRenderer {
   }
 
   private onTouchEnd(e: TouchEvent): void {
-    const hadSingleFinger = e.touches.length === 0 && e.changedTouches.length === 1;
+    const isTap =
+      this.canSelectOnRelease &&
+      e.type !== "touchcancel" &&
+      e.touches.length === 0 &&
+      e.changedTouches.length === 1;
+    this.canSelectOnRelease = false;
 
-    for (let i = 0; i < e.changedTouches.length; i++) {
-      const t = e.changedTouches[i]!;
-      this.touches.delete(t.identifier);
-    }
-    if (e.touches.length < 2) {
+    if (e.touches.length === 2) {
+      this.lastPinchDist = this.pinchDist(e);
+      this.lastPinchCenter = this.pinchCenter(e);
+    } else if (e.touches.length < 2) {
       this.lastPinchDist = null;
       this.lastPinchCenter = null;
+      if (e.touches.length === 1) this.beginTouchPan(e.touches[0]!);
     }
 
-    if (hadSingleFinger) {
+    if (isTap) {
       const t = e.changedTouches[0]!;
       const rect = this.canvas.getBoundingClientRect();
       const sx = t.clientX - rect.left;
@@ -517,15 +542,7 @@ export class GraphRenderer {
           this.lastTapTime = now;
           this.lastTapNode = node;
 
-          if (this.selectedNode) this.selectedNode.selected = false;
-          if (node) {
-            node.selected = node !== this.selectedNode;
-            this.selectedNode = node.selected ? node : null;
-          } else {
-            this.selectedNode = null;
-          }
-          this.markDirty();
-          this.callbacks.onNodeSelect?.(this.selectedNode);
+          this.toggleSelection(node);
         }
       }
     }
@@ -558,6 +575,18 @@ export class GraphRenderer {
       this.canvas.height === backingHeight
     ) {
       return;
+    }
+    if (
+      this.width &&
+      this.height &&
+      rect.width &&
+      rect.height &&
+      (this.width !== rect.width || this.height !== rect.height)
+    ) {
+      // Preserve the world point at the center as the controls or viewport resize.
+      this.transform.offsetX += (rect.width - this.width) / 2;
+      this.transform.offsetY += (rect.height - this.height) / 2;
+      this.callbacks.onPan?.(this.transform.offsetX, this.transform.offsetY);
     }
     this.dpr = dpr;
     this.width = rect.width;

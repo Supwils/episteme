@@ -82,7 +82,12 @@ function ContinuumFallback({ onLoad }: { onLoad?: () => void }) {
         </div>
         <div className="home-continuum__actions">
           {onLoad ? (
-            <button type="button" onClick={onLoad} className="home-continuum__button">
+            <button
+              data-script-only
+              type="button"
+              onClick={onLoad}
+              className="home-continuum__button"
+            >
               展开交互图谱
             </button>
           ) : null}
@@ -98,6 +103,7 @@ function ContinuumFallback({ onLoad }: { onLoad?: () => void }) {
       <ContinuumSkeleton />
       <noscript>
         <nav
+          id="knowledge-confluence"
           className="home-continuum__confluence"
           aria-label="多学科知识汇流正文入口"
           data-testid="knowledge-confluence-explorer"
@@ -121,7 +127,7 @@ const TAB_LABELS = ["主干地图", "地形与路线", "可达前沿", "多学�
  */
 function ContinuumSkeleton() {
   return (
-    <div className="continuum-skeleton" aria-hidden="true">
+    <div data-script-only className="continuum-skeleton" aria-hidden="true">
       <div className="continuum-tabs__list">
         {TAB_LABELS.map((label, i) => (
           <span key={label} className="continuum-tabs__tab" data-selected={i === 0 || undefined}>

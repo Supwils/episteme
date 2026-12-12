@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   },
 };
 
+// Render the requested scenario and branch together with the initial document.
+export const dynamic = "force-dynamic";
+
 export default function SimulationsPage() {
   return <SimulationsClient />;
 }

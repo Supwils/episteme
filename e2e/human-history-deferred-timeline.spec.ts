@@ -41,6 +41,10 @@ test("loads timeline prose on demand and exposes the exact event article", async
   await expect(detailCard).toBeVisible();
   await expect(detailCard.locator(".pc-title")).toHaveText("农业革命");
   await expect(detailCard.locator(".pc-page-body")).not.toBeEmpty();
+  const icon = detailCard.locator("svg use").first();
+  await expect
+    .poll(() => icon.evaluate((use) => (use as SVGUseElement).getBBox().width))
+    .toBeGreaterThan(0);
 
   const articleLink = page
     .locator('.tl-event[data-title="农业革命"]')
@@ -55,4 +59,19 @@ test("loads timeline prose on demand and exposes the exact event article", async
     new RegExp(`/human-history/events/${encodeURIComponent("农业革命")}$`)
   );
   await expect(page.getByRole("heading", { level: 1 })).toContainText("农业革命");
+});
+
+test("opens a readable lecture from the timeline and restores focus on close", async ({ page }) => {
+  await page.goto("/human-history/timeline");
+  const event = page.locator('.tl-event[data-title="农业革命"]');
+  const trigger = event.getByRole("button", { name: "深度阅读讲稿" });
+  await trigger.press("Enter");
+
+  const lecture = page.getByRole("dialog", { name: "深度阅读：农业革命" });
+  await lecture.getByRole("button", { name: "分页阅读" }).click();
+  await lecture.getByRole("button", { name: "下一页" }).click();
+  await expect(lecture.getByRole("status")).toContainText("第 2 /");
+  await page.keyboard.press("Escape");
+  await expect(lecture).toBeHidden();
+  await expect(trigger).toBeFocused();
 });

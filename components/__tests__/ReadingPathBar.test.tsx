@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -30,7 +31,9 @@ vi.mock("next/link", () => ({
 }));
 
 import { ReadingPathBar } from "../ReadingPathBar";
+import { ArticleExits } from "../article/ArticleExits";
 import ReadingPathPage from "@/app/read/[slug]/page";
+import EraDetailPage from "@/app/human-history/eras/[slug]/page";
 
 afterEach(() => {
   cleanup();
@@ -46,6 +49,37 @@ describe("ReadingPathBar", () => {
     const enter = screen.getByRole("link", { name: /从学会到国际比较/ });
     expect(enter.getAttribute("href")).toContain("path=from-learning-to-comparison");
     expect(enter.getAttribute("href")).toContain("step=1");
+  });
+
+  it.each(["footer", "floating"])("joins from the %s at the latest article section", (entry) => {
+    nav.pathname = "/education/learning-foundations/what-is-learning";
+    nav.params = new URLSearchParams("tag=a&tag=b&path=obsolete&step=9");
+    window.history.replaceState(null, "", `${nav.pathname}?${nav.params}#first`);
+    render(
+      entry === "footer" ? <ArticleExits url={nav.pathname} content="" /> : <ReadingPathBar />
+    );
+    const invite = screen.getByRole<HTMLAnchorElement>("link", { name: /^从学会到国际比较/ });
+    window.history.replaceState(null, "", "#second");
+
+    // Observe the framework handler before the browser opens the modified click.
+    const observeClick = vi.fn((event: Event) => {
+      const intercepted = event.defaultPrevented;
+      event.preventDefault();
+      return intercepted;
+    });
+    document.addEventListener("click", observeClick, { once: true });
+    fireEvent.click(invite, { metaKey: true });
+    expect(observeClick).toHaveReturnedWith(false);
+    const destination = new URL(nav.pathname, window.location.origin);
+    destination.search = "tag=a&tag=b&path=from-learning-to-comparison&step=1";
+    destination.hash = "#second";
+    expect(invite.href).toBe(destination.href);
+    expect(window.location.search).toContain("path=obsolete");
+
+    window.history.replaceState(null, "", "#third");
+    expect(fireEvent.click(invite)).toBe(false);
+    destination.hash = "#third";
+    expect(window.location.href).toBe(destination.href);
   });
 
   it("shows prev and next once the path query is active", () => {
@@ -102,6 +136,34 @@ describe("ReadingPathBar", () => {
     const { container } = render(<ReadingPathBar />);
     expect(container.innerHTML).toBe("");
   });
+});
+
+it("renders directory and onward links without JavaScript on articles and history eras", async () => {
+  function noScriptLinks(page: React.ReactElement) {
+    const html = renderToStaticMarkup(page);
+    const fallback = document.createElement("div");
+    fallback.innerHTML = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] ?? "";
+    return Array.from(fallback.querySelectorAll("a"), (link) => link.getAttribute("href"));
+  }
+
+  const article = (
+    <ArticleExits url="/education/learning-foundations/what-is-learning" content="" />
+  );
+  expect(noScriptLinks(article)).toEqual(
+    expect.arrayContaining([
+      "/read/from-learning-to-comparison#chapter-1",
+      "/education/learning-foundations/teaching-is-not-pouring?path=from-learning-to-comparison&step=2",
+    ])
+  );
+  const eraPage = (slug: string) => EraDetailPage({ params: Promise.resolve({ slug }) });
+  expect(noScriptLinks(await eraPage("classical"))).toEqual([
+    "/read/human-civilization#chapter-2",
+    "/human-history/eras/medieval?path=human-civilization&step=3",
+  ]);
+  expect(noScriptLinks(await eraPage("future"))).toEqual([
+    "/read/human-civilization#chapter-7",
+    "/read/human-civilization#continue-reading",
+  ]);
 });
 
 it("renders the directory as chapter list items with one spoken chapter number", async () => {

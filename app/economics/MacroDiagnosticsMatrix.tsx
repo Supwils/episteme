@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { useModalDialog } from "@/components/interaction/useModalDialog";
 import {
   ALL_MACRO_DIMENSIONS,
   MACRO_CASES,
@@ -67,16 +68,13 @@ export function MacroDiagnosticsMatrix() {
     [selectedDimensions]
   );
 
-  useEffect(() => {
-    if (!activeCase) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setSelectedCaseName(null);
-      }
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [activeCase]);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  useModalDialog(!!activeCase, dialogRef, {
+    initialFocusRef: closeRef,
+    returnFocusRef: triggerRef,
+  });
 
   return (
     <section className="landing-block relative w-full" aria-labelledby="macro-matrix-title">
@@ -260,7 +258,11 @@ export function MacroDiagnosticsMatrix() {
                     <td className="px-4 py-4 align-top">
                       <button
                         type="button"
-                        onClick={() => setSelectedCaseName(item.name)}
+                        aria-haspopup="dialog"
+                        onClick={(event) => {
+                          triggerRef.current = event.currentTarget;
+                          setSelectedCaseName(item.name);
+                        }}
                         className="border-border-faint text-fg-secondary hover:border-accent-gold/35 hover:text-accent-gold h-8 border px-3 text-sm transition-colors"
                       >
                         查看
@@ -288,21 +290,18 @@ export function MacroDiagnosticsMatrix() {
       </div>
 
       {activeCase ? (
-        <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 px-4 py-6 backdrop-blur-sm sm:items-center"
-          role="presentation"
+        <dialog
+          ref={dialogRef}
+          aria-labelledby="macro-detail-title"
+          className="fixed inset-0 m-0 flex h-dvh max-h-none w-full max-w-none items-end justify-center bg-transparent px-4 py-6 text-inherit backdrop:bg-black/65 backdrop:backdrop-blur-sm sm:items-center"
+          onCancel={() => setSelectedCaseName(null)}
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               setSelectedCaseName(null);
             }
           }}
         >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="macro-detail-title"
-            className="border-border-faint bg-bg-near max-h-[86dvh] w-full max-w-2xl overflow-y-auto border p-5 shadow-2xl sm:p-6"
-          >
+          <div className="border-border-faint bg-bg-near max-h-[86dvh] w-full max-w-2xl overflow-y-auto border p-5 shadow-2xl sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-accent-gold mb-2 font-mono text-[10px] tracking-[0.24em] uppercase">
@@ -319,6 +318,7 @@ export function MacroDiagnosticsMatrix() {
                 type="button"
                 onClick={() => setSelectedCaseName(null)}
                 className="border-border-faint text-fg-muted hover:border-accent-gold/35 hover:text-accent-gold h-9 w-9 border text-lg leading-none transition-colors"
+                ref={closeRef}
                 aria-label="关闭详情"
               >
                 ×
@@ -370,7 +370,7 @@ export function MacroDiagnosticsMatrix() {
               </button>
             </div>
           </div>
-        </div>
+        </dialog>
       ) : null}
     </section>
   );

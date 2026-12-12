@@ -110,6 +110,22 @@ describe("rendering strategy audit", () => {
     ]);
   });
 
+  it("rejects a fixed ISR API cached as a 404 in the aggregate manifest", () => {
+    const root = fixture();
+    try {
+      const file = join(root, "prerender-manifest.json");
+      const manifest = JSON.parse(readFileSync(file, "utf8"));
+      const route = "/api/knowledge-confluences/ai-governance";
+      manifest.routes[route].initialStatus = 404;
+      writeFileSync(file, JSON.stringify(manifest));
+      expect(auditRenderingStrategy(root).errors).toContain(
+        `${route}: expected HTTP 200, received 404`
+      );
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("accepts Next Turbopack split manifests and build artifacts", () => {
     const { nextDir, appDir } = splitTurbopackFixture();
     expect(auditRenderingStrategy(nextDir, appDir).errors).toEqual([]);
@@ -237,11 +253,11 @@ describe("rendering strategy audit", () => {
           expect(auditRenderingStrategy(nextDir, appDir).errors).toEqual(expected);
         }
         const headers = { "X-Fixture": "available" };
-        for (const status of [204, 205, 304]) {
+        for (const status of [201, 204, 205, 304, 404, 599]) {
           writeFileSync(file, JSON.stringify({ headers, status }));
           expect(auditRenderingStrategy(nextDir, appDir).errors).toEqual(expected);
         }
-        for (const status of [undefined, 201, 404, 599]) {
+        for (const status of [undefined, 200]) {
           writeFileSync(file, JSON.stringify({ headers, status }));
           expect(auditRenderingStrategy(nextDir, appDir).errors).toEqual([]);
         }

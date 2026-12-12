@@ -81,7 +81,11 @@ export function RutherfordScattering({ className }: { className?: string }) {
   const aspect = useRef(16 / 9);
   const spawnClock = useRef(0);
   const uiClock = useRef(0);
-  const pause = useCallback(() => setIsPlaying(false), []);
+  const pause = useCallback(() => {
+    setStats({ ...counts.current });
+    uiClock.current = 0;
+    setIsPlaying(false);
+  }, []);
   const draw = useCallback(
     (ctx: CanvasRenderingContext2D, w: number, h: number) => {
       aspect.current = w / h;
@@ -132,13 +136,12 @@ export function RutherfordScattering({ className }: { className?: string }) {
     if (reduceMotion) {
       stop();
       pause();
-      setStats({ ...counts.current });
     }
   }, [reduceMotion, pause, stop]);
 
   const reset = () => {
     stop();
-    pause();
+    setIsPlaying(false);
     particles.current = [];
     counts.current = emptyCounts();
     spawnClock.current = 0;
@@ -269,7 +272,6 @@ export function RutherfordScattering({ className }: { className?: string }) {
                 ? () => {
                     stop();
                     pause();
-                    setStats({ ...counts.current });
                   }
                 : start
             }

@@ -12,7 +12,11 @@ import {
   Vector3,
 } from "three";
 import content from "@/content/universe-physics/cosmos/T7";
-import { getPlanetTexture, preloadPlanetTextures } from "@/subjects/physics/lib/planetTextures";
+import {
+  getPlanetTexture,
+  isPlanetTextureLoading,
+  preloadPlanetTextures,
+} from "@/subjects/physics/lib/planetTextures";
 import { Planet } from "@/subjects/physics/components/three/Planet";
 import {
   atmosphereFrag,
@@ -142,7 +146,7 @@ export function Tier7Scene({ opacity = 1, ...groupProps }: Props) {
   );
 
   const lastOpacity = useRef(opacity);
-  const texturesLoaded = useRef(false);
+  const texturesSettled = useRef(false);
 
   useFrame((state, dt) => {
     if (!reducedMotion && group.current) group.current.rotation.y += dt * 0.04;
@@ -172,28 +176,26 @@ export function Tier7Scene({ opacity = 1, ...groupProps }: Props) {
       if (auroraSouth.current) auroraSouth.current.rotation.z -= dt * 0.04;
     }
 
-    // Texture swap: check until all real textures are loaded, then stop.
-    if (!texturesLoaded.current) {
+    if (!texturesSettled.current) {
       const dayTex = getPlanetTexture("earthDay");
       const nightTex = getPlanetTexture("earthNight");
       const cloudTex = getPlanetTexture("earthClouds");
-      let allLoaded = true;
       if (earthMat.uniforms.uDayMap && earthMat.uniforms.uDayMap.value !== dayTex) {
         earthMat.uniforms.uDayMap.value = dayTex;
         earthMat.uniformsNeedUpdate = true;
-        allLoaded = false;
       }
       if (earthMat.uniforms.uNightMap && earthMat.uniforms.uNightMap.value !== nightTex) {
         earthMat.uniforms.uNightMap.value = nightTex;
         earthMat.uniformsNeedUpdate = true;
-        allLoaded = false;
       }
       if (cloudsMat.uniforms.uCloudsMap && cloudsMat.uniforms.uCloudsMap.value !== cloudTex) {
         cloudsMat.uniforms.uCloudsMap.value = cloudTex;
         cloudsMat.uniformsNeedUpdate = true;
-        allLoaded = false;
       }
-      if (allLoaded) texturesLoaded.current = true;
+      texturesSettled.current =
+        !isPlanetTextureLoading("earthDay") &&
+        !isPlanetTextureLoading("earthNight") &&
+        !isPlanetTextureLoading("earthClouds");
     }
 
     // Only update opacity uniforms when opacity changes

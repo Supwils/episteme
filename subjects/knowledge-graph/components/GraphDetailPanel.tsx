@@ -2,6 +2,7 @@
 
 import { memo, useEffect, useRef, useCallback, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { isInOpenDialog } from "@/components/interaction/dialog-events";
 import { clsx } from "clsx";
 import type { GraphNode, GraphEdge } from "../data/types";
 import type { CuratedLearningPath } from "../data/curated-learning-paths";
@@ -64,6 +65,7 @@ export const GraphDetailPanel = memo(function GraphDetailPanel({
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
+      if (event.defaultPrevented || isInOpenDialog(event.target)) return;
       if (event.key === "Escape") {
         onClose();
         return;
@@ -93,14 +95,15 @@ export const GraphDetailPanel = memo(function GraphDetailPanel({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [node, handleKeyDown]);
 
-  const handleTouchStart = useCallback(
-    (e: React.TouchEvent) => {
-      if (!isMobile) return;
-      dragStartYRef.current = e.touches[0]!.clientY;
-      isDraggingRef.current = true;
-    },
-    [isMobile]
-  );
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    if (e.touches.length !== 1) {
+      isDraggingRef.current = false;
+      setDragY(0);
+      return;
+    }
+    dragStartYRef.current = e.touches[0]!.clientY;
+    isDraggingRef.current = true;
+  }, []);
 
   const handleTouchMove = useCallback(
     (e: React.TouchEvent) => {
@@ -112,13 +115,13 @@ export const GraphDetailPanel = memo(function GraphDetailPanel({
   );
 
   const handleTouchEnd = useCallback(() => {
-    if (!isMobile) return;
+    if (!isDraggingRef.current) return;
     isDraggingRef.current = false;
     if (dragY > 120) {
       onClose();
     }
     setDragY(0);
-  }, [isMobile, dragY, onClose]);
+  }, [dragY, onClose]);
 
   useEffect(() => {
     if (!node) setDragY(0);
@@ -131,16 +134,18 @@ export const GraphDetailPanel = memo(function GraphDetailPanel({
     <AnimatePresence>
       {node && meta && accentGradient ? (
         <>
-          <motion.div
-            key="panel-backdrop"
-            aria-hidden
-            className="bg-scrim fixed inset-0 z-[65] backdrop-blur-sm md:z-40 md:bg-transparent md:backdrop-blur-none"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={onClose}
-          />
+          {isMobile && (
+            <motion.div
+              key="panel-backdrop"
+              aria-hidden
+              className="bg-scrim fixed inset-0 z-[65] backdrop-blur-sm"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={onClose}
+            />
+          )}
           <motion.aside
             key="detail-panel"
             ref={panelRef}
@@ -148,36 +153,35 @@ export const GraphDetailPanel = memo(function GraphDetailPanel({
             aria-modal={isMobile ? true : undefined}
             aria-label={`${node.label} 详情`}
             className={clsx(
-              "fixed z-[70] flex flex-col overflow-hidden md:z-50",
+              "z-[70] flex flex-col overflow-hidden md:z-50",
               isMobile
-                ? "inset-x-0 top-12 bottom-0 rounded-t-2xl"
-                : "inset-0 md:inset-auto md:top-[110px] md:right-0 md:h-[calc(100%-110px)] md:w-[420px] md:border-l",
+                ? "fixed inset-x-0 top-12 bottom-0 rounded-t-2xl"
+                : "absolute inset-y-0 right-0 w-[420px] max-w-full border-l",
               "border-border-faint shadow-[0_0_60px_rgba(0,0,0,0.45)]"
             )}
             style={{
               background: "var(--color-bg-overlay)",
               backdropFilter: "blur(24px) saturate(1.2)",
               WebkitBackdropFilter: "blur(24px) saturate(1.2)",
-              ...(isMobile
-                ? {}
-                : {
-                    top: 110,
-                    right: 0,
-                    width: 420,
-                    height: "calc(100% - 110px)",
-                  }),
               transform: isMobile && dragY > 0 ? `translateY(${dragY}px)` : undefined,
             }}
             initial={reducedMotion ? { opacity: 0 } : isMobile ? { y: "100%" } : { x: "102%" }}
             animate={reducedMotion ? { opacity: 1 } : isMobile ? { y: 0 } : { x: 0 }}
             exit={reducedMotion ? { opacity: 0 } : isMobile ? { y: "100%" } : { x: "102%" }}
             transition={{ duration: 0.36, ease: PRODUCT_EASE }}
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
           >
             {isMobile && (
-              <div className="flex shrink-0 justify-center py-2" aria-hidden>
+              <div
+                className="flex shrink-0 touch-none justify-center py-2"
+                aria-hidden
+                onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleTouchEnd}
+                onTouchCancel={() => {
+                  isDraggingRef.current = false;
+                  setDragY(0);
+                }}
+              >
                 <div className="bg-border-strong h-1 w-10 rounded-full" />
               </div>
             )}

@@ -120,7 +120,10 @@ export default function FunctionPlotter() {
   const toPanDelta = useCallback(
     (dx: number, dy: number, element: SVGSVGElement) => {
       const rect = element.getBoundingClientRect();
-      return { x: -(dx / rect.width) * viewWidth, y: (dy / rect.height) * viewHeight };
+      return {
+        x: (-(dx / rect.width) * SVG_WIDTH * viewWidth) / (SVG_WIDTH - 2 * PADDING),
+        y: ((dy / rect.height) * SVG_HEIGHT * viewHeight) / (SVG_HEIGHT - 2 * PADDING),
+      };
     },
     [viewWidth, viewHeight]
   );
@@ -398,6 +401,7 @@ export default function FunctionPlotter() {
       </p>
 
       <PlotterStatusBar
+        digits={traceByKeyboard ? traceDigits(step) : 4}
         presetLabel={preset.label}
         showDerivative={showDerivative}
         showIntegral={showIntegral}

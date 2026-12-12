@@ -1,5 +1,5 @@
 import { VisualFigure, VisualSteps } from "./VisualFigure";
-import styles from "./visual-figure.module.css";
+import styles from "./visual-demo.module.css";
 
 function RiverBed({ scoured = false }: { scoured?: boolean }) {
   return (

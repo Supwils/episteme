@@ -13,8 +13,8 @@ export default function ScholarlyClient() {
     <PageWrapper
       load={loadScholarly}
       title="深度讲稿"
-      fallbackHref="/human-history/knowledge"
-      fallbackLabel="浏览历史知识库"
+      fallbackHref="/human-history/reading/scholarly"
+      fallbackLabel="按篇阅读全部深度讲稿"
     />
   );
 }

@@ -1,3 +1,5 @@
+import type { AnyTierId } from "./tier";
+
 export const EXPERIMENT_PATH = "/universe-physics/experiments";
 export const EXPERIMENT_QUERY = "experiment";
 
@@ -145,4 +147,15 @@ export function getExperimentHref(id?: PhysicsExperimentId, search = "") {
 
 export function getPhysicsReadingHref(slug: string) {
   return `/universe-physics/knowledge-base/${encodeURIComponent(slug)}`;
+}
+
+const EXPERIMENT_BY_TIER: Partial<Record<AnyTierId, PhysicsExperimentId>> = {
+  P0: "force-diagram",
+  P1: "thermodynamic-cycles",
+  P2: "wave-visualizer",
+  P4: "double-slit",
+};
+
+export function getTierExperiment(tier: AnyTierId) {
+  return PHYSICS_EXPERIMENTS.find(({ id }) => id === EXPERIMENT_BY_TIER[tier]);
 }

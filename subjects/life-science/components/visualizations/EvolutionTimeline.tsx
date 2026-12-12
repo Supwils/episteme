@@ -108,6 +108,7 @@ export function EvolutionTimeline({ events }: { events: TimelinePreview[] }) {
   }
 
   function moveFocus(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const last = plotted.length - 1;
     const nextIndex =
       event.key === "ArrowLeft"

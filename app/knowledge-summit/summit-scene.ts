@@ -118,7 +118,7 @@ export function mountSummitScene(
   const view: SummitView = { tilt: reducedMotion ? 1 : 0, azimuth: 0.4, distance: 1 };
   let lens: SummitLens = "domain";
   let selected: number | null = null;
-  let frame = 0;
+  let frame: number | null = null;
   let intro = !reducedMotion;
   const started = performance.now();
   const samples: number[] = [];
@@ -149,7 +149,7 @@ export function mountSummitScene(
       view.tilt = 1 - (1 - t) ** 3;
       if (t >= 1) intro = false;
     }
-    if (!resize(renderer, camera, canvas, viewport)) return;
+    if (!resize(renderer, camera, canvas, viewport)) return false;
     const eye = summitEye(view);
     camera.position.set(eye.x, eye.y, eye.z);
     camera.up.set(SUMMIT_CAMERA_UP.x, SUMMIT_CAMERA_UP.y, SUMMIT_CAMERA_UP.z);
@@ -157,16 +157,22 @@ export function mountSummitScene(
     renderer.render(scene, camera);
     projectPoints(camera, viewport, positions, projected, scratch);
     placeLabels(camera, viewport, labels, scratch);
-    if (view.tilt >= 1 && samples.length < 24) {
+    if (stamp !== undefined && !intro && samples.length < 24) {
       samples.push(now - lastStamp);
       lastStamp = now;
       if (samples.length === 24) publishFrame(canvas, samples);
     }
+    return true;
   };
   const kick = (stamp: number) => {
-    if (document.hidden) return;
-    render(stamp);
-    if (intro || samples.length < 24) frame = requestAnimationFrame(kick);
+    frame = null;
+    if (document.hidden || !render(stamp)) return;
+    schedule();
+  };
+  const schedule = () => {
+    if (!document.hidden && frame === null && (intro || samples.length < 24)) {
+      frame = requestAnimationFrame(kick);
+    }
   };
 
   paint();
@@ -189,12 +195,23 @@ export function mountSummitScene(
   });
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   const onVisibility = () => {
-    if (!document.hidden) frame = requestAnimationFrame(kick);
+    if (document.hidden && frame !== null) {
+      cancelAnimationFrame(frame);
+      frame = null;
+    } else schedule();
   };
   document.addEventListener("visibilitychange", onVisibility);
-  const resizeObserver = new ResizeObserver(() => render());
+  const onContextRestored = () => {
+    paint();
+    render();
+    schedule();
+  };
+  canvas.addEventListener("webglcontextrestored", onContextRestored);
+  const resizeObserver = new ResizeObserver(() => {
+    if (render()) schedule();
+  });
   resizeObserver.observe(canvas);
-  frame = requestAnimationFrame(kick);
+  schedule();
 
   return {
     setLens(next) {
@@ -212,11 +229,12 @@ export function mountSummitScene(
       render();
     },
     dispose() {
-      cancelAnimationFrame(frame);
+      if (frame !== null) cancelAnimationFrame(frame);
       stopInput();
       observer.disconnect();
       resizeObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
+      canvas.removeEventListener("webglcontextrestored", onContextRestored);
       labelRoot.replaceChildren();
       geometry.dispose();
       material.dispose();
@@ -424,6 +442,8 @@ function bindInput(
   let lastY = 0;
   let originX = 0;
   let originY = 0;
+  let dragged = false;
+  const clearHover = () => onHover("", 0, 0);
   const pointer = (event: PointerEvent) => nearest(canvas, projected, event.clientX, event.clientY);
   const onDown = (event: PointerEvent) => {
     if (activePointer !== null) return;
@@ -431,6 +451,8 @@ function bindInput(
     if (event.pointerType === "mouse" && event.button !== 0) return;
     activePointer = event.pointerId;
     cancelIntro();
+    clearHover();
+    dragged = false;
     originX = lastX = event.clientX;
     originY = lastY = event.clientY;
     canvas.setPointerCapture(event.pointerId);
@@ -438,6 +460,7 @@ function bindInput(
   const onMove = (event: PointerEvent) => {
     if (activePointer !== null) {
       if (event.pointerId !== activePointer) return;
+      if (Math.hypot(event.clientX - originX, event.clientY - originY) >= 4) dragged = true;
       view.azimuth -= (event.clientX - lastX) * 0.005;
       view.tilt = Math.min(1, Math.max(0, view.tilt + (event.clientY - lastY) * 0.004));
       lastX = event.clientX;
@@ -452,7 +475,7 @@ function bindInput(
     if (event.pointerId !== activePointer) return;
     activePointer = null;
     const moved = Math.hypot(event.clientX - originX, event.clientY - originY);
-    if (moved < 4) {
+    if (!dragged && moved < 4) {
       const hit = pointer(event);
       if (hit !== null) onSelect(hit);
     }
@@ -468,13 +491,16 @@ function bindInput(
   canvas.addEventListener("pointerdown", onDown);
   canvas.addEventListener("pointermove", onMove);
   canvas.addEventListener("pointerup", onUp);
+  canvas.addEventListener("pointerleave", clearHover);
   canvas.addEventListener("pointercancel", onCancel);
   canvas.addEventListener("lostpointercapture", onCancel);
   canvas.addEventListener("wheel", onWheel, { passive: false });
   return () => {
     canvas.removeEventListener("pointerdown", onDown);
     canvas.removeEventListener("pointermove", onMove);
+    clearHover();
     canvas.removeEventListener("pointerup", onUp);
+    canvas.removeEventListener("pointerleave", clearHover);
     canvas.removeEventListener("pointercancel", onCancel);
     canvas.removeEventListener("lostpointercapture", onCancel);
     canvas.removeEventListener("wheel", onWheel);

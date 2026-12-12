@@ -1,13 +1,16 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import type { GraphNode, GraphEdge } from "../data/types";
 import type { GraphRenderer } from "@/lib/graph-engine";
 import type { ForceLayout } from "@/lib/graph-engine";
+import { MAX_ANIMATED_GRAPH_ELEMENTS } from "../lib/initial-render-policy";
 import { animateAlpha, animateNodePositions } from "@/lib/graph-engine";
 import { toRenderNodes, toRenderEdges, CLUSTER_CENTERS } from "../lib/constants";
 
 type AnimationDeps = {
+  activeDomains: Set<string>;
+  spreadOffsetsRef: React.RefObject<Map<string, { x: number; y: number }>>;
   rendererRef: React.MutableRefObject<GraphRenderer | null>;
   layoutRef: React.MutableRefObject<ForceLayout | null>;
   positionsRef: React.MutableRefObject<Map<string, { x: number; y: number }>>;
@@ -39,111 +42,66 @@ export function useGraphAnimations(
     nodeDomainMap,
     pushRenderData,
     reducedMotion,
-    searchMatchedIds,
     nodeDepth,
     nodeImportance,
   } = deps;
+
+  const latest = useRef({ hoveredNodeId, selectedNodeId, deps });
+  latest.current = { hoveredNodeId, selectedNodeId, deps };
 
   const handleDomainToggle = useCallback(
     (domain: string, activeDomains: Set<string>, nextDomains: Set<string>) => {
       const renderer = rendererRef.current;
       if (!renderer) return;
+      cancelAnimRef.current?.();
+      cancelAnimRef.current = null;
+      // Hidden nodes have already left the render list. Dense graphs use one complete frame.
+      if (
+        !nextDomains.has(domain) ||
+        activeDomains.has(domain) ||
+        reducedMotion ||
+        nodes.length + edges.length > MAX_ANIMATED_GRAPH_ELEMENTS
+      )
+        return;
 
-      const isRemoving = activeDomains.has(domain) && !nextDomains.has(domain);
       const affectedIds = nodes.filter((n) => n.domain === domain).map((n) => n.id);
-
-      if (isRemoving) {
-        cancelAnimRef.current?.();
-        cancelAnimRef.current = animateAlpha(affectedIds, 1, 0, 250, 8, (alphas) => {
-          const rNodes = toRenderNodes(
-            nodes,
-            positionsRef.current,
-            hoveredNodeId,
-            selectedNodeId,
-            nextDomains,
-            undefined,
-            searchMatchedIds,
-            nodeDepth,
-            nodeImportance
-          );
-          for (const rNode of rNodes) {
-            const a = alphas.get(rNode.id);
-            if (a !== undefined) rNode.alpha = a;
-          }
-          const rEdges = toRenderEdges(
-            edges,
-            positionsRef.current,
-            nextDomains,
-            nodeDomainMap,
-            nodeDepth,
-            nodeImportance
-          );
-          renderer.render(rNodes, rEdges);
-        });
-      } else {
-        cancelAnimRef.current?.();
-        const rNodes = toRenderNodes(
+      if (!affectedIds.length) return;
+      cancelAnimRef.current = animateAlpha(affectedIds, 0, 1, 300, 12, (alphas) => {
+        const current = latest.current;
+        const rendered = toRenderNodes(
           nodes,
           positionsRef.current,
-          hoveredNodeId,
-          selectedNodeId,
-          nextDomains,
-          undefined,
-          searchMatchedIds,
+          current.hoveredNodeId,
+          current.selectedNodeId,
+          current.deps.activeDomains,
+          current.deps.spreadOffsetsRef.current,
+          current.deps.searchMatchedIds,
           nodeDepth,
           nodeImportance
         );
-        for (const rNode of rNodes) {
-          if (rNode.domain === domain) rNode.alpha = 0;
-        }
-        const rEdges = toRenderEdges(
-          edges,
-          positionsRef.current,
-          nextDomains,
-          nodeDomainMap,
-          nodeDepth,
-          nodeImportance
-        );
-        renderer.render(rNodes, rEdges);
-
-        cancelAnimRef.current = animateAlpha(affectedIds, 0, 1, 300, 12, (alphas) => {
-          const rNodes2 = toRenderNodes(
-            nodes,
-            positionsRef.current,
-            hoveredNodeId,
-            selectedNodeId,
-            nextDomains,
-            undefined,
-            searchMatchedIds,
-            nodeDepth,
-            nodeImportance
-          );
-          for (const rNode of rNodes2) {
-            const a = alphas.get(rNode.id);
-            if (a !== undefined) rNode.alpha = a;
-          }
-          const rEdges2 = toRenderEdges(
+        for (const node of rendered) node.alpha *= alphas.get(node.id) ?? 1;
+        renderer.render(
+          rendered,
+          toRenderEdges(
             edges,
             positionsRef.current,
-            nextDomains,
+            current.deps.activeDomains,
             nodeDomainMap,
             nodeDepth,
-            nodeImportance
-          );
-          renderer.render(rNodes2, rEdges2);
-        });
-      }
+            nodeImportance,
+            current.deps.spreadOffsetsRef.current
+          )
+        );
+      });
     },
     [
       nodes,
       edges,
-      hoveredNodeId,
-      selectedNodeId,
       nodeDomainMap,
       rendererRef,
       positionsRef,
       cancelAnimRef,
-      searchMatchedIds,
+      reducedMotion,
       nodeDepth,
       nodeImportance,
     ]

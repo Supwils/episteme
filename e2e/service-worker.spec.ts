@@ -112,6 +112,32 @@ test("soft navigation retains a complete article for an offline reload", async (
   await page.screenshot({ path: testInfo.outputPath("offline-soft-article.png") });
 });
 
+test("a recipe opened from its guide stays readable on an offline reload", async ({
+  page,
+  context,
+}) => {
+  const path = "/world-cuisine/dishes/mapo-tofu";
+  await page.goto("/world-cuisine/guides");
+  await control(page);
+  const documentRequests: string[] = [];
+  page.on("request", (request) => {
+    if (request.isNavigationRequest()) documentRequests.push(request.url());
+  });
+  await page.locator(`a[href="${path}#recipe-heading"]`).first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("麻婆豆腐");
+  expect(documentRequests).toEqual([]);
+  await expect
+    .poll(() => page.evaluate(async (url) => Boolean(await caches.match(url)), path), {
+      timeout: 20_000,
+    })
+    .toBe(true);
+  await context.setOffline(true);
+  const response = await page.reload();
+  expect(response?.status()).toBe(200);
+  expect(response?.fromServiceWorker()).toBe(true);
+  await expect(page.locator("#recipe-heading")).toHaveText("家庭做法");
+});
+
 for (const theme of ["dark", "light"] as const) {
   test(`offline fallback remains readable and usable in ${theme} theme`, async ({
     page,

@@ -59,6 +59,12 @@ const RENDERER_EXCEPTIONS: Record<string, string> = {
   "app/philosophy/dialogues/[slug]/interactive/page.tsx": "interactive tool, no article markdown",
   "app/philosophy/experiments/[slug]/interactive/page.tsx": "interactive tool, no article markdown",
   "app/read/[slug]/page.tsx": "reading-path directory page, no article markdown",
+  "app/world-cuisine/cuisines/[slug]/page.tsx":
+    "atlas page assembled from cuisine and dish records",
+  "app/world-cuisine/dishes/[slug]/page.tsx":
+    "recipe rendered from structured ingredients and steps",
+  "app/world-cuisine/regions/[slug]/page.tsx":
+    "atlas page assembled from region and cuisine records",
 };
 
 describe("render integrity", () => {
@@ -84,9 +90,13 @@ describe("render integrity", () => {
     ).toEqual([]);
   });
 
-  it("every literal/template href targets a real route root", () => {
+  it("every literal/template href targets a real route or static asset root", () => {
     const validRoutes = buildValidRoutes();
-    const validRoots = new Set<string>();
+    const validRoots = new Set(
+      readdirSync(join(ROOT, "public"), { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => entry.name)
+    );
     for (const route of validRoutes) {
       const seg = route.split("/")[1];
       if (seg) validRoots.add(seg);
@@ -115,7 +125,7 @@ describe("render integrity", () => {
     }
     expect(
       violations,
-      `href targets with no matching route root (missing domain prefix?):\n${violations.join("\n")}`
+      `href targets with no matching route or static asset root:\n${violations.join("\n")}`
     ).toEqual([]);
   });
 });

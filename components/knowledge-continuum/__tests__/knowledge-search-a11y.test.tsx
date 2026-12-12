@@ -23,6 +23,7 @@ const plato = result("philosophy:plato", "柏拉图");
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
@@ -56,6 +57,26 @@ function renderSearch(
 }
 
 describe("knowledge search comboboxes", () => {
+  it.each(["profile", "target"] as const)(
+    "scrolls the keyboard-highlighted %s option into view",
+    async (kind) => {
+      const scroll = vi.spyOn(HTMLElement.prototype, "scrollIntoView");
+      mockTargets(
+        Array.from({ length: 8 }, (_, index) => result(`node:${index}`, `第 ${index + 1} 条`))
+      );
+      const input = renderSearch(kind);
+      act(() => input.focus());
+      const last = await screen.findByRole("option", { name: /第 8 条/ });
+      fireEvent.mouseEnter(last);
+      expect(scroll).not.toHaveBeenCalled();
+      for (let index = 0; index < 7; index += 1) fireEvent.keyDown(input, { key: "ArrowUp" });
+      for (let index = 0; index < 7; index += 1) fireEvent.keyDown(input, { key: "ArrowDown" });
+
+      expect(input.getAttribute("aria-activedescendant")).toBe(last.id);
+      expect(scroll.mock.contexts.at(-1)).toBe(last);
+      expect(scroll).toHaveBeenLastCalledWith({ block: "nearest", inline: "nearest" });
+    }
+  );
   it.each(["profile", "target"] as const)(
     "links the %s combobox to its mounted list",
     async (kind) => {

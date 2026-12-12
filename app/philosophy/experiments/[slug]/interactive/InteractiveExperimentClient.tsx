@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
 import type { InteractiveExperimentSlug } from "./experiment-slugs";
 
 const TrolleyProblem = dynamic(
@@ -46,14 +45,22 @@ const EXPERIMENT_MAP: Record<
   "buridans-ass": { component: BuridansAss, title: "布里丹之驴", titleEn: "Buridan's Ass" },
 };
 
-export default function InteractiveExperimentClient({ slug }: { slug: InteractiveExperimentSlug }) {
+export default function InteractiveExperimentClient({
+  slug,
+  articleSlug,
+  summary,
+}: {
+  slug: InteractiveExperimentSlug;
+  articleSlug: string;
+  summary?: string;
+}) {
   const entry = EXPERIMENT_MAP[slug];
   const ExperimentComponent = entry.component;
 
   return (
     <div className="mx-auto w-full max-w-[1800px] px-6 py-12 sm:px-10 sm:py-16 lg:px-16">
       <Link
-        href={`/philosophy/experiments/${slug}`}
+        href={`/philosophy/experiments/${articleSlug}`}
         className="text-fg-muted hover:text-accent-gold mb-6 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.22em] uppercase transition-colors"
       >
         ← 返回实验详情
@@ -67,15 +74,10 @@ export default function InteractiveExperimentClient({ slug }: { slug: Interactiv
           {entry.title}
         </h1>
         <p className="text-fg-muted font-display text-lg tracking-wide italic">{entry.titleEn}</p>
+        {summary && <p className="text-fg-secondary mt-3 max-w-prose leading-relaxed">{summary}</p>}
       </header>
 
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 0.61, 0.36, 1] }}
-      >
-        <ExperimentComponent />
-      </motion.div>
+      <ExperimentComponent />
     </div>
   );
 }

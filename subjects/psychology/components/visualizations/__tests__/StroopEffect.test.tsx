@@ -32,7 +32,7 @@ function answerChoices() {
 }
 
 function finishTrials(durations: number[], wrongTrials: number[] = []) {
-  vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+  vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout", "performance"] });
   render(<StroopEffect />);
   fireEvent.click(screen.getByRole("button", { name: "开始测试" }));
   durations.forEach((duration, trial) => {
@@ -96,7 +96,7 @@ it("skips every entrance animation when the reader prefers reduced motion", () =
     const { opacity, transform, width } = (element as HTMLElement).style;
     return opacity !== "0" && ["", "none"].includes(transform) && width !== "0px";
   };
-  vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+  vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout", "performance"] });
   render(<StroopEffect />);
   expect(atRest(lab().firstElementChild)).toBe(true);
   fireEvent.click(screen.getByRole("button", { name: "开始测试" }));
@@ -114,7 +114,7 @@ it("skips every entrance animation when the reader prefers reduced motion", () =
 });
 
 function startWithFakeTimers() {
-  vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+  vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout", "performance"] });
   render(<StroopEffect />);
   fireEvent.click(screen.getByRole("button", { name: "开始测试" }));
 }
@@ -164,4 +164,26 @@ it("ignores held-down and modified digit keys", () => {
   fireEvent.keyDown(lab(), { key: "5" });
   act(() => vi.advanceTimersByTime(300));
   expect(screen.getByText("1/8")).toBeTruthy();
+});
+
+it("excludes time spent in another tab from the response", () => {
+  vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout", "performance"] });
+  const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(false);
+  try {
+    render(<StroopEffect />);
+    fireEvent.click(screen.getByRole("button", { name: "开始测试" }));
+    hidden.mockReturnValue(true);
+    fireEvent(document, new Event("visibilitychange"));
+    act(() => vi.advanceTimersByTime(8000));
+    hidden.mockReturnValue(false);
+    fireEvent(document, new Event("visibilitychange"));
+    for (let i = 0; i < 16; i++) {
+      act(() => vi.advanceTimersByTime(600));
+      fireEvent.click(answerChoices().find(({ correct }) => correct)!.button);
+      act(() => vi.advanceTimersByTime(300));
+    }
+    expect(screen.getByText(/不一致条件下反应时间/).textContent).toContain("相同");
+  } finally {
+    hidden.mockRestore();
+  }
 });

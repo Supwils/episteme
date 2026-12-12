@@ -135,7 +135,9 @@ export function GraphFilterBar({
       const target = e.target;
       if (
         target instanceof HTMLElement &&
-        (target.matches("input, textarea, select") || target.isContentEditable)
+        (target.matches("input, textarea, select") ||
+          target.isContentEditable ||
+          target.closest('[aria-modal="true"]'))
       )
         return;
       e.preventDefault();

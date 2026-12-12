@@ -59,6 +59,17 @@ const nextConfig: NextConfig = {
   // `.next` and corrupt each other): `NEXT_DIST_DIR=.next-prod pnpm build`.
   // Unset in CI/Vercel, so the deployed layout is unchanged.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // Keep the unfiltered directory static. A native GET or a shared search
+  // needs HTML for its query before the client-side chapter matcher loads.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/read", has: [{ type: "query", key: "q" }], destination: "/read/find" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   poweredByHeader: false,
   // HarfBuzz resolves its WASM relative to the installed Satori dependency.
   // Native Node resolution preserves that path through production bundling.

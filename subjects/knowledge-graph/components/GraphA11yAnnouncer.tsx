@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import type { GraphNode } from "../data/types";
 import { DOMAIN_META } from "./detail-panel/constants";
 
 export type GraphA11yAnnouncerProps = {
+  loading?: boolean;
   nodeCount: number;
   edgeCount: number;
+  focusedLabel?: string;
   selectedLabel?: string | null;
   selectedType?: string | null;
   selectedDomain?: string | null;
@@ -14,48 +15,29 @@ export type GraphA11yAnnouncerProps = {
 };
 
 export function GraphA11yAnnouncer({
+  loading,
   nodeCount,
   edgeCount,
+  focusedLabel,
   selectedLabel,
   selectedType,
   selectedDomain,
   filteredNodeCount,
 }: GraphA11yAnnouncerProps) {
-  const regionRef = useRef<HTMLDivElement>(null);
-  const hasAnnouncedLoad = useRef(false);
-
-  useEffect(() => {
-    if (nodeCount > 0 && !hasAnnouncedLoad.current) {
-      hasAnnouncedLoad.current = true;
-      announce(`已加载 ${nodeCount} 个节点和 ${edgeCount} 条边`);
-    }
-  }, [nodeCount, edgeCount]);
-
-  useEffect(() => {
+  let message = loading ? "" : "当前筛选下没有节点。";
+  if (nodeCount > 0) {
+    const count = filteredNodeCount ?? nodeCount;
+    message = `显示 ${count} 个节点和 ${edgeCount} 条边`;
     if (selectedLabel && selectedType && selectedDomain) {
-      const domainLabel =
-        DOMAIN_META[selectedDomain as GraphNode["domain"]]?.label ?? selectedDomain;
-      announce(`已选择：${selectedLabel}，类型：${selectedType}，属于：${domainLabel}`);
+      const domain = DOMAIN_META[selectedDomain as GraphNode["domain"]]?.label ?? selectedDomain;
+      message += `。已选择：${selectedLabel}，类型：${selectedType}，属于：${domain}`;
+    } else if (focusedLabel) {
+      message += `。当前节点：${focusedLabel}`;
     }
-  }, [selectedLabel, selectedType, selectedDomain]);
-
-  useEffect(() => {
-    if (filteredNodeCount !== null && filteredNodeCount !== undefined) {
-      announce(`显示 ${filteredNodeCount} 个关联节点`);
-    }
-  }, [filteredNodeCount]);
-
-  function announce(message: string) {
-    if (!regionRef.current) return;
-    regionRef.current.textContent = "";
-    requestAnimationFrame(() => {
-      if (regionRef.current) {
-        regionRef.current.textContent = message;
-      }
-    });
   }
-
   return (
-    <div ref={regionRef} role="status" aria-live="polite" aria-atomic="true" className="sr-only" />
+    <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+      {message}
+    </div>
   );
 }

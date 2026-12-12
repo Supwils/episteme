@@ -1,0 +1,33 @@
+/* History's unlayered legacy reset otherwise removes the reader's spacing. */
+.human-history-root [data-skip-target] .history-reading {
+  position: relative;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+}
+
+.history-reading {
+  max-width: 48rem;
+}
+
+.human-history-root .history-reading h1 {
+  margin: 1rem 0 1.5rem;
+}
+
+.human-history-root .history-reading section {
+  margin-block: 2rem;
+}
+
+.human-history-root .history-reading h2,
+.human-history-root .history-reading h3 {
+  margin-bottom: 0.4rem;
+}
+
+.human-history-root .history-reading details,
+.human-history-root .history-reading li {
+  padding-block: 0.35rem;
+}
+
+.human-history-root .history-reading details > div,
+.human-history-root .history-reading details > ul {
+  margin-top: 1rem;
+}

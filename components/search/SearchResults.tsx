@@ -1,3 +1,4 @@
+import { Component } from "react";
 import type { SearchResult, Section } from "./types";
 import { SECTION_META } from "./types";
 import { SearchResultItem, searchResultDomId } from "./SearchResultItem";
@@ -13,9 +14,40 @@ interface SearchResultsProps {
   onSelect: (url: string) => void;
 }
 
+export class SearchResults extends Component<SearchResultsProps, unknown, string | null> {
+  // Read native focus before React removes a body row that became a title hit.
+  override getSnapshotBeforeUpdate(previous: SearchResultsProps): string | null {
+    if (previous.query !== this.props.query || previous.bodyResults === this.props.bodyResults) {
+      return null;
+    }
+    const focusedId = document.activeElement?.id;
+    const bodyStart = previous.flatResults.length - previous.bodyResults.length;
+    const focused = previous.bodyResults.find(
+      (_, index) => searchResultDomId(bodyStart + index) === focusedId
+    );
+    if (!focused || this.props.bodyResults.includes(focused)) return null;
+    const replacement = this.props.flatResults.findIndex(
+      (hit) => hit.url === focused.url && hit.kind !== "curiosity"
+    );
+    return replacement < 0 ? null : searchResultDomId(replacement);
+  }
+
+  override componentDidUpdate(
+    _previous: SearchResultsProps,
+    _state: unknown,
+    replacement?: string | null
+  ) {
+    if (replacement) document.getElementById(replacement)?.focus();
+  }
+
+  override render() {
+    return renderResultGroups(this.props);
+  }
+}
+
 /** Group title hits by knowledge domain; body hits stay in one group because
  *  "the phrase appears in this article" is a different kind of answer. */
-export function SearchResults({
+function renderResultGroups({
   query,
   titleGroups,
   bodyResults,
@@ -28,21 +60,27 @@ export function SearchResults({
   // place in the keyboard walk.
   const indexOf = new Map(flatResults.map((result, index) => [result, index]));
 
-  const renderItem = (result: SearchResult, showSectionLabel = false) => {
-    const index = indexOf.get(result) ?? -1;
-    const id = searchResultDomId(index);
-    return (
-      <SearchResultItem
-        key={id}
-        domId={id}
-        result={result}
-        query={query}
-        isActive={index === activeIndex}
-        onClick={onSelect}
-        onMouseEnter={() => onActivate(index)}
-        showSectionLabel={showSectionLabel}
-      />
-    );
+  const renderGroup = (results: SearchResult[], showSectionLabel = false) => {
+    // Rows keep their native focus when other groups arrive. Curiosity rows
+    // can share a URL, so count occurrences within this group.
+    const occurrences = new Map<string, number>();
+    return results.map((result) => {
+      const index = indexOf.get(result) ?? -1;
+      const occurrence = occurrences.get(result.url) ?? 0;
+      occurrences.set(result.url, occurrence + 1);
+      return (
+        <SearchResultItem
+          key={`${result.url}:${occurrence}`}
+          domId={searchResultDomId(index)}
+          result={result}
+          query={query}
+          isActive={index === activeIndex}
+          onClick={onSelect}
+          onMouseEnter={() => onActivate(index)}
+          showSectionLabel={showSectionLabel}
+        />
+      );
+    });
   };
 
   return (
@@ -59,7 +97,7 @@ export function SearchResults({
               <SectionMark section={section} />
               {SECTION_META[section].label}
             </div>
-            {results.map((result) => renderItem(result))}
+            {renderGroup(results)}
           </div>
         );
       })}
@@ -78,7 +116,7 @@ export function SearchResults({
           >
             正文中提到
           </div>
-          {bodyResults.map((result) => renderItem(result, true))}
+          {renderGroup(bodyResults, true)}
         </div>
       )}
     </>

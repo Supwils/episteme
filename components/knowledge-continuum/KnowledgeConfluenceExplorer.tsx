@@ -26,11 +26,13 @@ export function KnowledgeConfluenceExplorer({
   initialConfluence,
   initialMinutes,
   embedded = false,
+  active = true,
 }: {
   catalog: KnowledgeConfluenceSummaryCatalog;
   initialConfluence: KnowledgeConfluence | null;
   initialMinutes: LearningPlanMinutes;
   embedded?: boolean;
+  active?: boolean;
 }) {
   const initialId = initialConfluence?.id ?? null;
   const [selectedId, setSelectedId] = useState<string | null>(initialId);
@@ -39,6 +41,15 @@ export function KnowledgeConfluenceExplorer({
   const [loadError, setLoadError] = useState<string | null>(null);
   const [minutes, setMinutes] = useState<LearningPlanMinutes>(initialMinutes);
   const activeRequest = useRef<AbortController | null>(null);
+  const previouslyActive = useRef(active);
+
+  useEffect(() => {
+    const reopening = active && !previouslyActive.current;
+    previouslyActive.current = active;
+    if (reopening && selectedId && !new URLSearchParams(window.location.search).has("confluence")) {
+      updateKnowledgeConfluenceUrl(selectedId, minutes, "push");
+    }
+  }, [active, minutes, selectedId]);
 
   useEffect(() => {
     if (initialConfluence) cacheKnowledgeConfluence(initialConfluence);

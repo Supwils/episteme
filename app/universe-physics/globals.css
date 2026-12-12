@@ -237,17 +237,12 @@
 @media screen {
   :where(body:has(.reading-path-bar--active, #narration-player))
     .physics-root[data-reading-scroll-container]:has(.article-reading-surface) {
-    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--narration-offset, 6rem) + env(safe-area-inset-bottom, 0px));
   }
 
   :where(body:has(.reading-path-bar--active):has(#narration-player))
     .physics-root[data-reading-scroll-container]:has(.article-reading-surface) {
-    padding-bottom: calc(11rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  :where(body:has(#narration-transcript))
-    .physics-root[data-reading-scroll-container]:has(.article-reading-surface) {
-    padding-bottom: calc(18rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--narration-offset) + 5rem + env(safe-area-inset-bottom, 0px));
   }
 }
 

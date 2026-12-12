@@ -72,8 +72,15 @@ describe("article corpus through MarkdownRenderer", () => {
         const html = renderToStaticMarkup(
           <MarkdownRenderer content={content} domain={file.split("/")[1]} />
         );
-        const text = html.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, "");
-        if (cjk(text) < cjk(visibleSource(content)) * 0.98) failures.push(`${file}: text lost`);
+        const articleHtml = html.replace(/<svg[\s\S]*?<\/svg>/g, "");
+        const altText = Array.from(
+          articleHtml.matchAll(/<img\b[^>]*\s+alt="([^"]*)"[^>]*>/g),
+          (match) => decodeAttribute(match[1]!)
+        ).join(" ");
+        const text = articleHtml.replace(/<[^>]+>/g, "");
+        if (cjk(text + altText) < cjk(visibleSource(content)) * 0.98) {
+          failures.push(`${file}: text lost`);
+        }
         for (const issue of checkGeneratedAnchors(html)) failures.push(`${file}: ${issue}`);
       } catch (error) {
         failures.push(`${file}: ${(error as Error).message}`);

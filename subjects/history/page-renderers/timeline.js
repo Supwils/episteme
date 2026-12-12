@@ -6,10 +6,11 @@ import { el, clearApp, animateIn, prefersReducedMotion } from '../lib/dom.js';
 import { openScholarlyModal, hasScholarlyDetail, cleanupScholarlyModal } from '../components/history/scholarly-modal.js';
 import { addSwipeGesture } from '../lib/gesture.js';
 import { getQuery } from '../lib/router.js';
-import { getReadingProgress, clearReadingProgress, estimateReadMinutes, saveReadingProgress } from '../lib/reading-progress.js';
+import { getReadingProgress, clearReadingProgress, estimateReadMinutes, subscribeReadingProgress } from '../lib/reading-progress.js';
 import { getSimulationId } from '../lib/simulation-links.js';
 import { loadTimelineDetail } from '../lib/timeline-detail-loader';
-import { icon, DETAIL_ICONS, CAT_ICONS } from '../lib/icons.js';
+import { DETAIL_ICONS, CAT_ICONS } from '../lib/icon-names';
+import { timelineIcon as icon } from '../lib/timeline-icons';
 import { escapeHtml } from '../lib/escape-html';
 import { formatYear } from '../lib/format-year';
 
@@ -58,117 +59,15 @@ let searchQuery = '';
 let detailOnly = false;
 const activeRegionPerEra = {};
 let _swipeCleanup = null;
+let stopProgressUpdates;
 let detailRequestId = 0;
 // The card of the current request. A card that is still animating out stays in
 // the DOM, so "the first .paginated-card" is not necessarily this one.
 let detailCard = null;
 let deepLinkTimer;
-
-// ============================================================
-//  PAGINATED DETAIL CARD
-// ============================================================
-function renderPaginatedCard(ev, record, savedPage) {
-  const detail = record?.detail;
-  const catColor = CAT_COLORS[ev.cat] || '#c8a951';
-  const era = ERAS.find(r => r.id === ev.era);
-
-  const pages = detail?.pages || [{ title: ev.title, body: record?.longDesc || ev.desc }];
-  const hasFacts = detail?.facts && detail.facts.length > 0;
-  const hasQuote = !!detail?.quote;
-  const totalPages = pages.length + (hasFacts ? 1 : 0) + (hasQuote ? 1 : 0);
-  const lastPage = Math.max(0, totalPages - 1);
-  let currentPage = Number.isInteger(savedPage) ? Math.max(0, Math.min(savedPage, lastPage)) : 0;
-
-  function buildPage(idx) {
-    if (idx < pages.length) {
-      const p = pages[idx];
-      return `<h3 class="pc-page-title">${escapeHtml(p.title)}</h3><div class="pc-page-body">${escapeHtml(p.body)}</div>`;
-    }
-    if (hasFacts && idx === pages.length) {
-      return `<h3 class="pc-page-title">${icon(DETAIL_ICONS.facts, 16)} 鲜为人知的历史细节</h3>
-        <div class="pc-facts-list">${detail.facts.map(f => `<div class="pc-fact">▸ ${escapeHtml(f)}</div>`).join('')}</div>`;
-    }
-    if (hasQuote && idx === totalPages - 1) {
-      return `<h3 class="pc-page-title">${icon(DETAIL_ICONS.quote, 16)} 历史之声</h3>
-        <blockquote class="pc-quote">"${escapeHtml(detail.quote.text)}"<cite>—— ${escapeHtml(detail.quote.author)}</cite></blockquote>`;
-    }
-    return '';
-  }
-
-  const card = el('div', { class: 'paginated-card' });
-  card.innerHTML = `
-    <div class="pc-header">
-      <div class="pc-meta">
-        <span class="tl-year">${formatYear(ev.year)}</span>
-        <span class="tl-cat" style="color:${catColor};background:${catColor}15">${icon(CAT_ICONS[ev.cat] || 'mdi:tag', 12)} ${CAT_LABELS[ev.cat] || ev.cat}</span>
-        <span class="tl-region">${REGION_LABELS[ev.region] || ev.region}</span>
-        ${era ? `<span class="tag" style="color:${era.color};border-color:${era.color}30;background:${era.color}10;font-size:0.65rem">${escapeHtml(era.name)}</span>` : ''}
-      </div>
-      <div class="pc-title-row">
-        <h2 class="pc-title">${escapeHtml(ev.title)}</h2>
-        <button class="pc-close" aria-label="收起">${icon('mdi:close', 16)}</button>
-      </div>
-    </div>
-    <div class="pc-body"><div class="pc-content">${buildPage(currentPage)}</div></div>
-    <div class="pc-footer">
-      <button class="pc-nav pc-prev" ${currentPage === 0 ? 'disabled' : ''}>${icon('mdi:chevron-left', 18)} 上一页</button>
-      <div class="pc-dots"></div>
-      <button class="pc-nav pc-next" ${currentPage === lastPage ? 'disabled' : ''}>${currentPage < lastPage ? '下一页 ' + icon('mdi:chevron-right', 18) : ''}</button>
-    </div>`;
-
-  const dots = card.querySelector('.pc-dots');
-  for (let i = 0; i < totalPages; i++) {
-    const dot = el('button', {
-      type: 'button',
-      class: `pc-dot${i === currentPage ? ' active' : ''}`,
-      'aria-label': `第 ${i + 1} 页`,
-    });
-    if (i === currentPage) dot.setAttribute('aria-current', 'page');
-    dot.addEventListener('click', () => goTo(i));
-    dots.appendChild(dot);
-  }
-
-  const content = card.querySelector('.pc-content');
-  const prev = card.querySelector('.pc-prev');
-  const next = card.querySelector('.pc-next');
-
-  function goTo(idx) {
-    if (idx < 0 || idx >= totalPages || idx === currentPage) return;
-    const old = currentPage;
-    currentPage = idx;
-    saveReadingProgress({ title: ev.title, page: idx, type: 'timeline' });
-    const reduce = prefersReducedMotion();
-    if (!reduce) {
-      gsap.to(content, {
-        opacity: 0, x: idx > old ? -20 : 20, duration: 0.15,
-        onComplete: () => {
-          content.innerHTML = buildPage(idx);
-          gsap.fromTo(content, { opacity: 0, x: idx > old ? 20 : -20 }, { opacity: 1, x: 0, duration: 0.2 });
-        },
-      });
-    } else {
-      content.innerHTML = buildPage(idx);
-    }
-    prev.disabled = idx === 0;
-    next.innerHTML = idx === totalPages - 1 ? '' : '下一页 ' + icon('mdi:chevron-right', 18);
-    next.disabled = idx === totalPages - 1;
-    dots.querySelectorAll('.pc-dot').forEach((d, i) => {
-      d.classList.toggle('active', i === idx);
-      if (i === idx) d.setAttribute('aria-current', 'page');
-      else d.removeAttribute('aria-current');
-    });
-  }
-
-  prev.addEventListener('click', () => goTo(currentPage - 1));
-  next.addEventListener('click', () => goTo(currentPage + 1));
-  card.querySelector('.pc-close').addEventListener('click', (e) => { e.stopPropagation(); collapseCard(true); });
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') goTo(currentPage - 1);
-    if (e.key === 'ArrowRight') goTo(currentPage + 1);
-    if (e.key === 'Escape') collapseCard(true);
-  });
-  return card;
-}
+let hashScrollTimer;
+let cardScrollTimer;
+let timelinePage;
 
 function renderDetailLoadingCard(ev) {
   const card = el('div', { class: 'paginated-card timeline-detail-loading' });
@@ -193,10 +92,15 @@ function animateExpandedCard(card) {
     height: '55vh', opacity: 1, duration: 0.45, ease: 'power2.out',
     onComplete: () => { card.style.willChange = 'auto'; },
   });
-  setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+  cardScrollTimer = window.setTimeout(() => {
+    if (detailCard?.contains(document.activeElement)) {
+      detailCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, 100);
 }
 
 function collapseCard(restoreFocus = false) {
+  window.clearTimeout(cardScrollTimer);
   detailRequestId += 1;
   const existing = detailCard;
   detailCard = null;
@@ -236,11 +140,15 @@ function eventMatchesGlobalFilters(ev) {
   return haystack.includes(searchQuery.toLowerCase());
 }
 
+function scrollToEra(target) {
+  target?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+}
+
 function scrollToHashTarget() {
   const raw = window.location.hash.replace('#', '');
   if (!raw) return;
   const target = document.getElementById(`era-${raw}`) || document.getElementById(raw);
-  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (timelinePage?.contains(target)) scrollToEra(target);
 }
 
 function timelineEventElement(title) {
@@ -255,12 +163,17 @@ function scheduleDeepLink(callback, delay) {
   }, delay);
 }
 
+function cancelPendingNavigation() {
+  window.clearTimeout(deepLinkTimer);
+  window.clearTimeout(hashScrollTimer);
+}
+
 function openDeepLinkEvent(title, options = {}) {
   if (!title) return;
   const ev = ALL_EVENTS.find(e => e.title === title);
   if (!ev) return;
   const section = document.getElementById(`era-${ev.era}`);
-  if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  scrollToEra(section);
   scheduleDeepLink(() => {
     const eventEl = timelineEventElement(title);
     if (!eventEl) return;
@@ -273,24 +186,23 @@ function openDeepLinkEvent(title, options = {}) {
 }
 
 function buildContinueBanner(resumeEvent) {
-  const progress = getReadingProgress();
-  if (!progress?.title) return null;
   const banner = el('div', { class: 'timeline-continue' });
-  const label = progress.type === 'scholarly' ? '深度讲稿' : '时间线';
   banner.innerHTML = `
-    <span>${icon('mdi:bookmark-outline', 16)} 继续阅读 · ${label}「${escapeHtml(progress.title)}」</span>
+    <span>${icon('mdi:bookmark-outline', 16)} <span class="timeline-continue-label"></span></span>
     <button type="button" class="timeline-continue-btn">继续</button>
     <button type="button" class="timeline-continue-dismiss" aria-label="清除">✕</button>
   `;
   banner.querySelector('.timeline-continue-btn').addEventListener('click', () => {
+    const progress = getReadingProgress();
+    if (!progress?.title) return;
     if (progress.type === 'scholarly' && hasScholarlyDetail(progress.title)) {
-      openScholarlyModal(progress.title);
+      openScholarlyModal(progress.title, { page: progress.page });
       return;
     }
     resumeEvent(progress.title, progress.page ?? 0);
   });
   banner.querySelector('.timeline-continue-dismiss').addEventListener('click', () => {
-    clearReadingProgress(progress.title);
+    clearReadingProgress();
     banner.remove();
   });
   return banner;
@@ -309,13 +221,23 @@ async function expandCard(ev, eventEl, savedPage) {
   animateExpandedCard(loadingCard);
 
   try {
-    const record = await loadTimelineDetail(ev.era, ev.title);
+    const [record, { renderPaginatedCard }] = await Promise.all([
+      loadTimelineDetail(ev.era, ev.title),
+      import('./timeline-paginated-card.js'),
+    ]);
     if (
       requestId !== detailRequestId ||
       expandedTitle !== ev.title ||
       !loadingCard.isConnected
     ) return;
-    const card = renderPaginatedCard(ev, record, savedPage);
+    const card = renderPaginatedCard(ev, record, {
+      savedPage,
+      era: ERAS.find(era => era.id === ev.era),
+      catColor: CAT_COLORS[ev.cat] || '#c8a951',
+      catLabel: CAT_LABELS[ev.cat] || ev.cat,
+      regionLabel: REGION_LABELS[ev.region] || ev.region,
+      onClose: () => collapseCard(true),
+    });
     const focusWasInLoadingCard = loadingCard.contains(document.activeElement);
     gsap.killTweensOf(loadingCard);
     loadingCard.replaceWith(card);
@@ -346,7 +268,7 @@ async function expandCard(ev, eventEl, savedPage) {
 // ============================================================
 //  YEAR SCRUBBER
 // ============================================================
-function buildScrubber() {
+function buildScrubber(goToEra) {
   const bar = el('div', { class: 'year-scrubber' });
   const track = el('div', { class: 'ys-track' });
 
@@ -357,14 +279,12 @@ function buildScrubber() {
     const ratio = span / totalSpan;
     const seg = el('button', {
       class: 'ys-seg',
+      'data-era': era.id,
       style: `flex:${ratio};background:${era.color}30;border-color:${era.color}60`,
       title: `${era.name} (${formatYear(era.startYear)} - ${formatYear(era.endYear)})`,
     });
     seg.innerHTML = `<span class="ys-seg-label">${escapeHtml(era.name)}</span>`;
-    seg.addEventListener('click', () => {
-      const s = document.getElementById(`era-${era.id}`);
-      if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    seg.addEventListener('click', () => goToEra(era.id));
     seg.addEventListener('mouseenter', () => seg.style.background = `${era.color}50`);
     seg.addEventListener('mouseleave', () => seg.style.background = `${era.color}30`);
     track.appendChild(seg);
@@ -444,7 +364,7 @@ function effectiveRegion(eraId, events) {
   return stored && events.some(e => e.region === stored) ? stored : 'all';
 }
 
-function buildRegionTabs(eraId, events, trackContainer) {
+function buildRegionTabs(eraId, events, trackContainer, updateSummary) {
   const tabs = el('div', { class: 'region-tabs' });
 
   const currentRegion = effectiveRegion(eraId, events);
@@ -465,6 +385,7 @@ function buildRegionTabs(eraId, events, trackContainer) {
     btn.addEventListener('click', () => {
       activeRegionPerEra[eraId] = rt.id;
       rebuildEraSection(eraId, events, trackContainer);
+      updateSummary();
       tabs.querySelectorAll('.region-tab').forEach(b => {
         b.classList.remove('active');
         b.style.color = '';
@@ -481,8 +402,19 @@ function buildRegionTabs(eraId, events, trackContainer) {
   return tabs;
 }
 
+function releaseTimelineChildren(container) {
+  if (detailCard && container.contains(detailCard)) {
+    window.clearTimeout(cardScrollTimer);
+    detailRequestId += 1;
+    detailCard = null;
+    expandedTitle = null;
+  }
+  const targets = Array.from(container.querySelectorAll('.tl-event, .paginated-card, .pc-content'));
+  gsap.getTweensOf(targets).forEach(tween => tween.kill());
+}
+
 function rebuildEraSection(eraId, events, trackContainer) {
-  collapseCard();
+  releaseTimelineChildren(trackContainer);
   trackContainer.innerHTML = '';
   const region = effectiveRegion(eraId, events);
   const filtered = region === 'all' ? events : events.filter(e => e.region === region);
@@ -500,7 +432,7 @@ function rebuildEraSection(eraId, events, trackContainer) {
 //  MAIN RENDER
 // ============================================================
 export function renderTimeline() {
-  window.clearTimeout(deepLinkTimer);
+  cancelPendingNavigation();
   const app = clearApp();
   expandedTitle = null;
   activeEraFilter = null;
@@ -509,20 +441,45 @@ export function renderTimeline() {
   for (const key of Object.keys(activeRegionPerEra)) delete activeRegionPerEra[key];
 
   const page = el('div', { class: 'timeline-page' });
+  timelinePage = page;
+  page.addEventListener('click', (event) => {
+    if (event.target.closest('button, a, .tl-event')) cancelPendingNavigation();
+  }, true);
+  page.addEventListener('focusin', cancelPendingNavigation);
 
   // Header
   const header = el('div', { style: { textAlign: 'center', marginBottom: '16px' } });
-  header.innerHTML = `<h1 class="section-title">历史时间线</h1><p class="section-sub">从三十万年前智人诞生到公元2100年——选择地区探索并行的历史</p>`;
+  header.innerHTML = `<h1 class="section-title">历史时间线</h1><p class="section-sub">选择时期和地区，或按关键词查找历史事件。</p>`;
   page.appendChild(header);
 
   const continueBanner = buildContinueBanner(resumeEvent);
-  if (continueBanner) page.appendChild(continueBanner);
+  const bannerLabel = continueBanner.querySelector('.timeline-continue-label');
+  const updateContinueBanner = () => {
+    const progress = getReadingProgress();
+    if (!progress?.title) {
+      continueBanner.remove();
+      return;
+    }
+    const label = progress.type === 'scholarly' ? '深度讲稿' : '时间线';
+    bannerLabel.textContent = `继续阅读 · ${label}「${progress.title}」`;
+    if (!continueBanner.parentNode) header.after(continueBanner);
+  };
+  stopProgressUpdates?.();
+  stopProgressUpdates = subscribeReadingProgress(updateContinueBanner);
+  updateContinueBanner();
 
   const summary = el('div', { class: 'timeline-summary' });
   page.appendChild(summary);
 
   // Year scrubber
-  page.appendChild(buildScrubber());
+  const scrubber = buildScrubber((eraId) => {
+    if (activeEraFilter && activeEraFilter !== eraId) {
+      activeEraFilter = eraId;
+      renderAll();
+    }
+    scrollToEra(document.getElementById(`era-${eraId}`));
+  });
+  page.appendChild(scrubber);
 
   // Era filter bar
   const filters = el('div', { class: 'timeline-filters' });
@@ -602,20 +559,16 @@ export function renderTimeline() {
   }
 
   function renderAll() {
+    cancelPendingNavigation();
+    releaseTimelineChildren(container);
     container.innerHTML = '';
     expandedTitle = null;
 
-    const visibleEvents = ALL_EVENTS.filter(eventMatchesGlobalFilters);
-    const visibleDetailed = visibleEvents.filter(
-      ev => ev.hasDetail || hasScholarlyDetail(ev.title),
-    ).length;
-    const visibleRegions = new Set(visibleEvents.map(ev => ev.region)).size;
-    summary.innerHTML = `
-      <div><span>事件总量</span><strong>${visibleEvents.length}</strong></div>
-      <div><span>有详解的事件</span><strong>${visibleDetailed}</strong></div>
-      <div><span>覆盖地区</span><strong>${visibleRegions}</strong></div>
-      <div><span>时间跨度</span><strong>${formatYear(ERAS[0].startYear)} - ${formatYear(ERAS[ERAS.length - 1].endYear)}</strong></div>
-    `;
+    const matching = ALL_EVENTS.filter(eventMatchesGlobalFilters);
+    const matchingEras = new Set(matching.map(event => event.era));
+    for (const segment of scrubber.querySelectorAll('.ys-seg')) {
+      segment.disabled = !matchingEras.has(segment.dataset.era);
+    }
 
     // Update filter active states
     filters.querySelectorAll('.filter-btn').forEach(btn => {
@@ -628,11 +581,32 @@ export function renderTimeline() {
     const grouped = ERAS.map(era => ({
       era,
       totalEvents: ALL_EVENTS.filter(e => e.era === era.id),
-      events: visibleEvents.filter(e => e.era === era.id),
+      events: matching.filter(e => e.era === era.id),
     })).filter(g => {
       if (activeEraFilter && g.era.id !== activeEraFilter) return false;
       return g.events.length > 0;
     });
+
+    const updateSummary = () => {
+      const visibleEvents = grouped.flatMap(({ era, events }) => {
+        const region = effectiveRegion(era.id, events);
+        return region === 'all' ? events : events.filter(event => event.region === region);
+      });
+      const visibleDetailed = visibleEvents.filter(
+        ev => ev.hasDetail || hasScholarlyDetail(ev.title),
+      ).length;
+      const visibleRegions = new Set(visibleEvents.map(ev => ev.region)).size;
+      const years = visibleEvents.map(event => event.year);
+      const firstYear = years.length ? formatYear(Math.min(...years)) : '—';
+      const lastYear = years.length ? formatYear(Math.max(...years)) : '—';
+      summary.innerHTML = `
+        <div><span>事件总量</span><strong>${visibleEvents.length}</strong></div>
+        <div><span>有详解的事件</span><strong>${visibleDetailed}</strong></div>
+        <div><span>覆盖地区</span><strong>${visibleRegions}</strong></div>
+        <div><span>时间跨度</span><strong>${firstYear === lastYear ? firstYear : `${firstYear} - ${lastYear}`}</strong></div>
+      `;
+    };
+    updateSummary();
 
     if (grouped.length === 0) {
       container.innerHTML = `<div class="empty-state timeline-empty"><h3>没有匹配的时间线事件</h3><p>尝试清空搜索词，或关闭“只看有详解的事件”。</p></div>`;
@@ -658,7 +632,7 @@ export function renderTimeline() {
 
       // Region tabs
       const trackContainer = el('div', { class: 'timeline-track' });
-      const tabs = buildRegionTabs(era.id, events, trackContainer);
+      const tabs = buildRegionTabs(era.id, events, trackContainer, updateSummary);
       section.appendChild(tabs);
       section.appendChild(trackContainer);
 
@@ -670,7 +644,7 @@ export function renderTimeline() {
   }
 
   renderAll();
-  setTimeout(scrollToHashTarget, 60);
+  if (window.location.hash) hashScrollTimer = window.setTimeout(scrollToHashTarget, 60);
 
   const q = getQuery();
   if (q.event) scheduleDeepLink(() => openDeepLinkEvent(q.event, { scholarly: q.mode === 'scholarly' }), 120);
@@ -688,14 +662,16 @@ export function renderTimeline() {
 }
 
 export function cleanupTimeline() {
+  stopProgressUpdates?.();
+  stopProgressUpdates = undefined;
   detailRequestId += 1;
   detailCard = null;
-  window.clearTimeout(deepLinkTimer);
-  deepLinkTimer = undefined;
+  window.clearTimeout(cardScrollTimer);
+  cancelPendingNavigation();
   if (_swipeCleanup) { _swipeCleanup(); _swipeCleanup = null; }
   cleanupScholarlyModal();
-  // Kill all GSAP tweens to prevent height/opacity animations from leaking
-  gsap.killTweensOf('*');
+  if (timelinePage) releaseTimelineChildren(timelinePage);
+  timelinePage = undefined;
   expandedTitle = null;
   activeEraFilter = null;
   searchQuery = '';

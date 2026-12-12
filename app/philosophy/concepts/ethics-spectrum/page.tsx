@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import EthicsSpectrum from "@/subjects/philosophy/components/visualizations/EthicsSpectrum";
 
@@ -21,6 +22,12 @@ export default function EthicsSpectrumPage() {
           六大伦理学理论在「后果主义 vs 义务论」与「个人 vs 集体」两个维度上的定位。
           点击每个理论查看关键思想家、优势与局限，以及它们对电车难题的不同回答。
         </p>
+        <Link
+          href="/philosophy/experiments/trolley-problem"
+          className="mt-3 inline-block underline"
+        >
+          阅读电车难题
+        </Link>
       </header>
 
       <EthicsSpectrum />

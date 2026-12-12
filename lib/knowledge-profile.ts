@@ -125,6 +125,23 @@ export function useKnowledgeProfile(): KnowledgeProfileSnapshot {
   );
 }
 
+export function usePendingKnowledgeProfileWrites(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => pendingReplacement || pendingEntries.size > 0,
+    () => false
+  );
+}
+
+export function retryKnowledgeProfileWrite(): void {
+  if (!pendingReplacement && !pendingEntries.size) return;
+  const stored = pendingReplacement ? null : readProfile();
+  persist(
+    { version: 1, entries: [...latestEntries(stored).values()] },
+    pendingReplacement || stored !== null
+  );
+}
+
 export function setKnowledgeNodeMastered(nodeId: string, mastered: boolean): void {
   const stored = pendingReplacement ? null : readProfile();
   const entries = latestEntries(stored);

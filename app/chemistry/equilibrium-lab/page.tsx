@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { ChemistryLabDisclaimer, ChemistryLabLinks } from "@/components/chemistry/lab-ui";
 
-const EquilibriumLab = dynamic(
-  () => import("@/components/chemistry/EquilibriumLab").then((mod) => mod.EquilibriumLab),
-  { loading: () => <p className="text-fg-muted text-sm">示意正在载入</p> }
+const EquilibriumLab = dynamic(() =>
+  import("@/components/chemistry/EquilibriumLab").then((mod) => mod.EquilibriumLab)
 );
 
 export const metadata: Metadata = {

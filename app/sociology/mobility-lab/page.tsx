@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { SociologyLabDisclaimer, SociologyLabLinks } from "@/components/sociology/lab-ui";
 
-const MobilityLab = dynamic(
-  () => import("@/components/sociology/MobilityLab").then((mod) => mod.MobilityLab),
-  { loading: () => <p className="text-fg-muted text-sm">示意正在载入</p> }
+const MobilityLab = dynamic(() =>
+  import("@/components/sociology/MobilityLab").then((mod) => mod.MobilityLab)
 );
 
 export const metadata: Metadata = {

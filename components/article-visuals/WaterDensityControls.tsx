@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import styles from "./article-plate.module.css";
 
 const referenceTemperature = 4;
 const scaleMax = 0.3;
@@ -28,8 +27,12 @@ export default function WaterDensityControls() {
   const difference = volume(temperature) - referenceVolume;
 
   return (
-    <div className={styles.waterLab}>
-      <svg viewBox="0 0 246 110" aria-hidden="true">
+    <div className="grid gap-[0.35rem] text-[0.86rem] tabular-nums">
+      <svg
+        className="block max-h-52 w-full bg-[var(--color-bg-raised,var(--color-bg-panel))]"
+        viewBox="0 0 246 110"
+        aria-hidden="true"
+      >
         <path d="M22 16V88H222" stroke="currentColor" fill="none" opacity=".55" />
         <polyline points={curve} stroke="var(--exhibit-accent)" strokeWidth="2.4" fill="none" />
         <line
@@ -67,6 +70,7 @@ export default function WaterDensityControls() {
       <input
         id={controlId}
         type="range"
+        className="min-h-11 w-full accent-[var(--exhibit-accent)]"
         min="0"
         max="10"
         step="0.1"
@@ -74,7 +78,9 @@ export default function WaterDensityControls() {
         aria-valuetext={`${temperature.toFixed(1)} 摄氏度`}
         onChange={(event) => setTemperature(Number(event.currentTarget.value))}
       />
-      <output htmlFor={controlId}>相对 4℃，每千克的体积增加 {difference.toFixed(3)} mL</output>
+      <output htmlFor={controlId} className="font-[650]">
+        相对 4℃，每千克的体积增加 {difference.toFixed(3)} mL
+      </output>
     </div>
   );
 }

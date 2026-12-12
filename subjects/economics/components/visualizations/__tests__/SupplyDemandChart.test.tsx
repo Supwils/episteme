@@ -36,3 +36,14 @@ it("shades each surplus triangle from the same equilibrium price", () => {
   expect(screen.getByText("消费者剩余 3,500.0")).toBeTruthy();
   expect(screen.getByText("生产者剩余 3,500.0")).toBeTruthy();
 });
+
+it("lets touch and keyboard users inspect both prices at an arbitrary quantity", () => {
+  render(<SupplyDemandChart />);
+  const quantity = screen.getByRole("slider", { name: "查看交易量" });
+  fireEvent.change(quantity, { target: { value: "20" } });
+  expect(quantity.getAttribute("aria-valuetext")).toBe("交易量 20，供给价格 24.0，需求价格 76.0");
+  fireEvent.change(screen.getByRole("slider", { name: "需求冲击滑块" }), {
+    target: { value: "10" },
+  });
+  expect(screen.getByText("交易量 20，供给价格 24.0，需求价格 86.0")).toBeTruthy();
+});

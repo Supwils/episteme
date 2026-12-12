@@ -12,14 +12,13 @@ export interface KnowledgeGapJourneyPlansView {
 }
 
 export async function fetchKnowledgeGapJourneyPlans(
-  journeys: readonly KnowledgeGapJourneyPlanInput[],
-  knownIds: readonly string[],
+  body: string,
   signal?: AbortSignal
 ): Promise<KnowledgeGapJourneyPlansView> {
   const response = await fetch("/api/knowledge-frontier/journeys", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ journeys, knownIds }),
+    body,
     cache: "no-store",
     signal,
   });

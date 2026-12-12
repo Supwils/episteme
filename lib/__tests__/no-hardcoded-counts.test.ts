@@ -9,7 +9,7 @@ const COUNT_PATTERN = /\d{2,}\+?\s*(?:位|个|篇|项|次|名|种)/;
 // Numbers that are facts about the world or fixed parts of an interactive, not
 // inventory counts of this site.
 const ALLOWED: Record<string, string> = {
-  "app/life-science/extinctions/page.tsx": "每天约有 150—200 个物种灭绝",
+  "app/life-science/extinctions/page.tsx": "5,790 个脊椎动物物种的 35,803 条种群趋势",
   "app/philosophy/concepts/quiz/page.tsx": "10个经典思想实验",
 };
 

@@ -15,7 +15,7 @@ import SafeRender from "@/components/SafeRender";
 import RelatedContent from "@/components/RelatedContent";
 import { CellExplorer } from "@/subjects/life-science/components/visualizations/CellExplorer";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
-import { ArticleLayout } from "@/components/ArticleLayout";
+import { ArticleLayoutWithPlate } from "@/components/article-visuals/ArticleLayoutWithPlate";
 import { featuredSpeciesDate, getSpeciesProse, type SpeciesProse } from "@/lib/species-prose";
 import { LifeScienceContextLinks } from "@/subjects/life-science/components/LifeScienceContextLinks";
 import { getTimelineContextForSpecies } from "@/subjects/life-science/lib/reading-context";
@@ -115,7 +115,7 @@ export default async function SpeciesDetailPage({ params }: Props) {
   });
 
   return (
-    <ArticleLayout
+    <ArticleLayoutWithPlate
       backHref="/life-science/species"
       url={`/life-science/species/${slug}`}
       backLabel="← 返回物种图鉴"
@@ -216,7 +216,7 @@ export default async function SpeciesDetailPage({ params }: Props) {
               className="rounded-full border px-3 py-1.5 font-mono text-[11px] tracking-[0.08em]"
               style={{
                 borderColor: `${accent}25`,
-                color: `${accent}cc`,
+                color: `color-mix(in oklab, ${accent} 42%, var(--color-fg-primary))`,
                 backgroundColor: `${accent}08`,
               }}
             >
@@ -267,7 +267,7 @@ export default async function SpeciesDetailPage({ params }: Props) {
       <SafeRender>
         <RelatedContent slug={slug} domain="life-science" entityId={slug} />
       </SafeRender>
-    </ArticleLayout>
+    </ArticleLayoutWithPlate>
   );
 }
 
@@ -307,7 +307,7 @@ function SpeciesProsePage({ prose, slug }: { prose: SpeciesProse; slug: string }
     ),
   });
   return (
-    <ArticleLayout
+    <ArticleLayoutWithPlate
       backHref="/life-science/species"
       url={`/life-science/species/${slug}`}
       backLabel="← 返回物种图鉴"
@@ -341,6 +341,6 @@ function SpeciesProsePage({ prose, slug }: { prose: SpeciesProse; slug: string }
       <SafeRender>
         <RelatedContent slug={slug} domain="life-science" entityId={slug} />
       </SafeRender>
-    </ArticleLayout>
+    </ArticleLayoutWithPlate>
   );
 }

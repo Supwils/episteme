@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { animateFocus } from "@/lib/graph-engine";
+import { animateEntrance, animateFocus, animateNodePositions } from "@/lib/graph-engine";
 import type { HighlightState, InteractionCallbacks, RenderNode } from "@/lib/graph-engine";
 import type { GraphNode } from "../../data/types";
 import { useGraphRenderer } from "../useGraphRenderer";
@@ -34,6 +34,15 @@ const probes = vi.hoisted(() => ({
   workers: [] as WorkerProbe[],
 }));
 vi.mock("@/lib/graph-engine", () => ({
+  ForceLayout: class {
+    runToStability() {}
+    getPositions() {
+      return new Map([
+        ["a", { x: 0, y: 0 }],
+        ["b", { x: 100, y: 100 }],
+      ]);
+    }
+  },
   GraphRenderer: class {
     crossDomainOnly = false;
     reducedMotion = false;
@@ -62,9 +71,9 @@ vi.mock("@/lib/graph-engine", () => ({
       this.destroyed = true;
     }
   },
-  animateEntrance: vi.fn(),
+  animateEntrance: vi.fn(() => () => {}),
   animateFocus: vi.fn(() => () => {}),
-  animateNodePositions: () => () => {},
+  animateNodePositions: vi.fn(() => () => {}),
 }));
 vi.mock("../../lib/constants", () => ({
   buildLayoutNodes: (nodes: unknown) => nodes,
@@ -102,6 +111,7 @@ function fixture() {
     cancelAnimRef: ref(null),
     spreadOffsetsRef: ref(new Map()),
     setIsLoading: vi.fn(),
+    setLayoutPositions: vi.fn(),
     setHoveredNodeId: vi.fn(),
     setSelectedNodeId: vi.fn(),
     setZoom: vi.fn(),
@@ -126,6 +136,7 @@ function fixture() {
 
 type HookOptions = {
   cognitive?: boolean;
+  positionOverride?: ReturnType<typeof fixture>["positions"];
   initialFocus?: string;
   onNodeClick?: (node: GraphNode) => void;
   onNodeHover?: (node: GraphNode | null) => void;
@@ -135,7 +146,7 @@ function useFixtureGraph(f: ReturnType<typeof fixture>, deps = f.deps, options: 
     f.nodes,
     f.edges,
     options.initialFocus,
-    options.cognitive ? f.positions : undefined,
+    options.positionOverride ?? (options.cognitive ? f.positions : undefined),
     undefined,
     undefined,
     undefined,
@@ -164,6 +175,7 @@ describe("graph renderer view and lifecycle ownership", () => {
         useFixtureGraph(f, { ...f.deps, crossDomainOnly, reducedMotion }, { cognitive }),
       { initialProps: { cognitive: false, crossDomainOnly: true, reducedMotion: true } }
     );
+    expect(f.deps.setLayoutPositions).toHaveBeenCalledWith(f.positions);
     expect(probes.instances[0]!.crossDomainOnly).toBe(true);
     expect(probes.instances[0]!.reducedMotion).toBe(true);
     rerender({ cognitive: true, crossDomainOnly: true, reducedMotion: true });
@@ -290,4 +302,184 @@ describe("graph renderer view and lifecycle ownership", () => {
     act(() => vi.advanceTimersByTime(3000));
     expect(f.deps.setTooltipNode).toHaveBeenLastCalledWith(f.nodes[0]);
   });
+
+  it("clears a long-press tooltip when switching to a different renderer", () => {
+    vi.useFakeTimers();
+    const f = fixture();
+    const { rerender } = renderHook(
+      (cognitive: boolean) => useFixtureGraph(f, f.deps, { cognitive }),
+      { initialProps: false }
+    );
+    act(() => probes.instances[0]!.callbacks.onLongPress?.({ id: "a" } as RenderNode, 10, 20));
+    expect(f.deps.setTooltipNode).toHaveBeenLastCalledWith(f.nodes[0]);
+
+    rerender(true);
+
+    expect(f.deps.setTooltipNode).toHaveBeenLastCalledWith(null);
+  });
+
+  it("paints the latest filters during and after a position transition", () => {
+    const f = fixture();
+    const nextPositions = new Map(f.positions);
+    const latestDomains = new Set(["history"]);
+    const { rerender } = renderHook(
+      ({ activeDomains, positionOverride }) =>
+        useFixtureGraph(
+          f,
+          { ...f.deps, activeDomains, reducedMotion: false },
+          { positionOverride }
+        ),
+      { initialProps: { activeDomains: f.deps.activeDomains, positionOverride: f.positions } }
+    );
+    rerender({ activeDomains: f.deps.activeDomains, positionOverride: nextPositions });
+    const animation = vi.mocked(animateNodePositions).mock.calls.at(-1)!;
+    rerender({ activeDomains: latestDomains, positionOverride: nextPositions });
+
+    act(() => animation[3](nextPositions));
+    expect(probes.renderInputs.at(-1)?.activeDomains).toBe(latestDomains);
+    act(() => animation[4]?.());
+    expect(probes.renderInputs.at(-1)?.activeDomains).toBe(latestDomains);
+  });
+
+  it("settles to the announced layout if a filter cancels the rotation", () => {
+    const f = fixture();
+    const target = new Map([
+      ["a", { x: 60, y: 30 }],
+      ["b", { x: 200, y: 140 }],
+    ]);
+    const partial = new Map([
+      ["a", { x: 30, y: 15 }],
+      ["b", { x: 150, y: 120 }],
+    ]);
+    const { rerender } = renderHook(
+      (positions: typeof target) =>
+        useFixtureGraph(f, { ...f.deps, reducedMotion: false }, { positionOverride: positions }),
+      { initialProps: f.positions }
+    );
+    rerender(target);
+    const animation = vi.mocked(animateNodePositions).mock.calls.at(-1)!;
+    act(() => animation[3](partial));
+    expect(f.deps.positionsRef.current).toBe(partial);
+
+    act(() => f.deps.cancelAnimRef.current?.());
+
+    expect(f.deps.positionsRef.current).toBe(target);
+  });
+
+  it("settles to the completed layout if a filter cancels the staged entrance", () => {
+    const f = fixture();
+    renderHook(() => useFixtureGraph(f, { ...f.deps, reducedMotion: false }));
+    const animation = vi.mocked(animateEntrance).mock.calls.at(-1)!;
+    const partial = new Map([
+      ["a", { x: 0, y: 0 }],
+      ["b", { x: 20, y: 20 }],
+    ]);
+    act(() =>
+      animation[4](
+        partial,
+        new Map([
+          ["a", 0],
+          ["b", 0.2],
+        ])
+      )
+    );
+    expect(f.deps.positionsRef.current).toBe(partial);
+
+    act(() => f.deps.cancelAnimRef.current?.());
+
+    expect(f.deps.positionsRef.current).toEqual(f.positions);
+  });
+});
+
+it("keeps React zoom consistent with the canvas on a short mobile viewport", () => {
+  const f = fixture();
+  Object.defineProperties(f.deps.containerRef.current!, {
+    clientWidth: { value: 390 },
+    clientHeight: { value: 180 },
+  });
+  renderHook(() => useFixtureGraph(f));
+  expect(f.deps.setZoom).toHaveBeenLastCalledWith(0.05);
+});
+
+it("lets a real pan interrupt the initial camera animation", () => {
+  const f = fixture();
+  const cancel = vi.fn();
+  vi.mocked(animateFocus).mockReturnValueOnce(cancel);
+  renderHook(() => useFixtureGraph(f, f.deps, { initialFocus: "a" }));
+  act(() => probes.instances[0]!.callbacks.onPan?.(10, 20));
+  expect(cancel).toHaveBeenCalledOnce();
+});
+
+it("clears the previous spread when selecting an isolated node", () => {
+  const f = fixture();
+  f.deps.spreadOffsetsRef.current.set("b", { x: 30, y: 20 });
+  renderHook(() => useFixtureGraph(f, { ...f.deps, selectedNodeId: "a" }));
+  expect(f.deps.spreadOffsetsRef.current.size).toBe(0);
+});
+
+it("does not replay the neighbor animation when only the pointer moves", () => {
+  const f = fixture();
+  f.edges.push({ source: "a", target: "b", type: "cross-reference" });
+  const { rerender } = renderHook(
+    ({ selectedNodeId, hoveredNodeId }: Pick<Deps, "selectedNodeId" | "hoveredNodeId">) =>
+      useFixtureGraph(f, { ...f.deps, selectedNodeId, hoveredNodeId }),
+    {
+      initialProps: { selectedNodeId: null, hoveredNodeId: null } as Pick<
+        Deps,
+        "selectedNodeId" | "hoveredNodeId"
+      >,
+    }
+  );
+  rerender({ selectedNodeId: "a", hoveredNodeId: "b" });
+  const before = vi.mocked(animateNodePositions).mock.calls.length;
+  expect(before).toBe(1);
+  rerender({ selectedNodeId: "a", hoveredNodeId: null });
+  expect(vi.mocked(animateNodePositions).mock.calls.length).toBe(before);
+});
+
+it("cannot restore a retired spatial layout when a later filter cancels animations", () => {
+  const f = fixture();
+  const rotated = new Map([
+    ["a", { x: 60, y: 30 }],
+    ["b", { x: 200, y: 140 }],
+  ]);
+  const { rerender } = renderHook(
+    (options: HookOptions) =>
+      useFixtureGraph(f, { ...f.deps, reducedMotion: !options.positionOverride }, options),
+    { initialProps: { positionOverride: f.positions } as HookOptions }
+  );
+  rerender({ positionOverride: rotated });
+  rerender({});
+  act(() => f.deps.cancelAnimRef.current?.());
+  expect(f.deps.positionsRef.current).toEqual(f.positions);
+});
+
+it("retires a silent worker, finishes the layout once and ignores late messages", async () => {
+  vi.useFakeTimers();
+  const terminate = vi.fn();
+  let late!: () => void;
+  const f = fixture();
+  f.deps.initialPositions = undefined;
+  vi.stubGlobal(
+    "Worker",
+    class {
+      terminate = terminate;
+      onmessage!: WorkerProbe["onmessage"];
+      postMessage({ id }: { id: number }) {
+        const handle = this.onmessage;
+        late = () =>
+          handle?.(
+            new MessageEvent<LayoutResult>("message", {
+              data: { type: "result", id, positions: [...f.positions] },
+            })
+          );
+      }
+    }
+  );
+  renderHook(() => useFixtureGraph(f));
+  await act(async () => vi.advanceTimersByTimeAsync(30_000));
+  expect(terminate).toHaveBeenCalledOnce();
+  expect(f.deps.setIsLoading).toHaveBeenLastCalledWith(false);
+  act(late);
+  expect(probes.instances).toHaveLength(1);
 });

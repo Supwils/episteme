@@ -561,6 +561,8 @@
 }
 .msp-plugin .msp-layout-expanded {
   position: fixed;
+  /* Cover the host header and adjacent molecule controls when expanded. */
+  z-index: 1000;
 }
 @media (orientation: landscape) {
   .msp-plugin .msp-layout-expanded .msp-layout-main {

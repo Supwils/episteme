@@ -59,6 +59,12 @@ export function MobileNav() {
     setOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    if (!open) return;
+    window.addEventListener("popstate", closeMenu);
+    return () => window.removeEventListener("popstate", closeMenu);
+  }, [open, closeMenu]);
+
   // The drawer is `lg:hidden`. Crossing to desktop hides it with CSS but would
   // otherwise leave `open` true and keep `body` overflow locked with no close control.
   useEffect(() => {

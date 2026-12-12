@@ -9,6 +9,8 @@ import {
   removeAdolescentServiceLabSnapshot,
   saveAdolescentServiceLabSnapshot,
   useAdolescentServiceLabSnapshots,
+  usePendingAdolescentServiceLabWrites,
+  retryAdolescentServiceLabWrites,
   type AdolescentServiceLabSnapshot,
 } from "@/lib/medicine/adolescent-service-lab-store";
 
@@ -42,6 +44,7 @@ export function AdolescentServiceLabSnapshots({
   onLoad: (snapshot: AdolescentServiceLabSnapshot) => void;
 }) {
   const snapshots = useAdolescentServiceLabSnapshots();
+  const pending = usePendingAdolescentServiceLabWrites();
 
   return (
     <section
@@ -80,6 +83,19 @@ export function AdolescentServiceLabSnapshots({
           保存当前实验快照（{snapshots.length}/{MAX_ADOLESCENT_SERVICE_LAB_SNAPSHOTS}）
         </button>
       </div>
+
+      {pending && (
+        <p role="alert" className="text-fg-secondary mt-3 text-xs">
+          快照改动尚未保存到本机，刷新页面会丢失。
+          <button
+            type="button"
+            onClick={retryAdolescentServiceLabWrites}
+            className="ml-2 underline"
+          >
+            重试保存快照
+          </button>
+        </p>
+      )}
 
       {snapshots.length > 0 ? (
         <ul className="divide-border-faint border-border-faint mt-5 divide-y border-y">

@@ -87,7 +87,7 @@ describe("文章的知识图谱入口", () => {
   });
 
   it("offers general graph browsing when the article has no graph node", () => {
-    const url = "/life-science/species/stromatolite";
+    const url = "/world-cuisine/dishes/mapo-tofu";
     const html = renderToStaticMarkup(createElement(ArticleExits, { url, content: "" }));
     expect(html).toContain('href="/knowledge-graph"');
     expect(html).toContain("浏览知识图谱");

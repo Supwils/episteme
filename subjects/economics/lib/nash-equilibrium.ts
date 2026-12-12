@@ -18,13 +18,22 @@ function payoffDifferences(first: Pair<number>, second: Pair<number>): Pair<numb
   const atSecond = first[1] - second[1];
   if (Number.isFinite(atFirst) && Number.isFinite(atSecond)) return [atFirst, atSecond];
 
-  const scale = Math.max(...[...first, ...second].map(Math.abs));
-  return [first[0] / scale - second[0] / scale, first[1] / scale - second[1] / scale];
+  // Halve both differences on overflow. A strict preference must keep its sign
+  // even when the smaller difference is already the smallest possible number.
+  const halfDifference = (difference: number, index: StrategyIndex) =>
+    Number.isFinite(difference)
+      ? difference / 2 || Math.sign(difference) * Number.MIN_VALUE
+      : first[index] / 2 - second[index] / 2;
+  return [halfDifference(atFirst, 0), halfDifference(atSecond, 1)];
 }
 
 function indifferenceProbability(atFirst: number, atSecond: number): number {
   const scale = Math.max(Math.abs(atFirst), Math.abs(atSecond));
-  return Math.abs(atSecond / scale) / (Math.abs(atFirst / scale) + Math.abs(atSecond / scale));
+  const a = Math.abs(atFirst / scale);
+  const b = Math.abs(atSecond / scale);
+  // Opposite strict preferences imply an interior probability even when the
+  // closest floating-point representation is a pure strategy.
+  return Math.min(1 - Number.EPSILON / 2, Math.max(Number.MIN_VALUE, b / (a + b)));
 }
 
 function indifferentInBetween([atFirst, atSecond]: Pair<number>): ProbabilityRange | null {

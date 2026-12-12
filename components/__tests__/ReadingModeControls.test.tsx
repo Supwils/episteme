@@ -32,6 +32,8 @@ describe("focus reading mode scroll surfaces", () => {
               <ReadingModeControls />
               <div className="md-prose" data-testid="article-prose">
                 <p className="md-p">第一段</p>
+              </div>
+              <div className="md-prose" data-testid="second-section">
                 <p className="md-p">第二段</p>
               </div>
             </article>
@@ -61,11 +63,14 @@ describe("focus reading mode scroll surfaces", () => {
       fireEvent.scroll(target);
       await waitFor(() => expect(second.hasAttribute("data-reading")).toBe(true));
       expect(first.hasAttribute("data-reading")).toBe(false);
+      const secondSection = screen.getByTestId("second-section");
+      expect(secondSection.hasAttribute("data-focus-active")).toBe(true);
 
       fireEvent.click(screen.getByRole("button", { name: "标准阅读模式" }));
       expect(removeListener).toHaveBeenCalledWith("scroll", expect.any(Function));
       expect(prose.hasAttribute("data-focus-active")).toBe(false);
-      expect(prose.querySelector("[data-reading]")).toBeNull();
+      expect(secondSection.hasAttribute("data-focus-active")).toBe(false);
+      expect(second.hasAttribute("data-reading")).toBe(false);
     }
   );
 });

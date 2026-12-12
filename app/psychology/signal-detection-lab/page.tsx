@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
+import { SignalDetectionLab } from "@/components/psychology/SignalDetectionLab";
 import { PsychologyLabDisclaimer, PsychologyLabLinks } from "@/components/psychology/lab-ui";
-
-const SignalDetectionLab = dynamic(
-  () => import("@/components/psychology/SignalDetectionLab").then((mod) => mod.SignalDetectionLab),
-  { loading: () => <p className="text-fg-muted text-sm">示意正在载入</p> }
-);
 
 export const metadata: Metadata = {
   title: "信号检测示意 — 心理学 — Episteme · 格致",

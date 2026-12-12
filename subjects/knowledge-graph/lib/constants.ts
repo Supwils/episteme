@@ -250,7 +250,8 @@ export function toRenderEdges(
   activeDomains: Set<string>,
   nodeDomainMap: Map<string, string>,
   nodeDepth?: ReadonlyMap<string, number>,
-  nodeImportance?: ReadonlyMap<string, number>
+  nodeImportance?: ReadonlyMap<string, number>,
+  spreadOffsets?: ReadonlyMap<string, { x: number; y: number }>
 ): RenderEdge[] {
   return edges
     .filter((e) => {
@@ -261,6 +262,8 @@ export function toRenderEdges(
     .map((edge) => {
       const s = positions.get(edge.source);
       const t = positions.get(edge.target);
+      const startOffset = spreadOffsets?.get(edge.source);
+      const endOffset = spreadOffsets?.get(edge.target);
       const sd = nodeDomainMap.get(edge.source);
       const td = nodeDomainMap.get(edge.target);
       const crossDomain = sd !== undefined && td !== undefined && sd !== td;
@@ -278,10 +281,10 @@ export function toRenderEdges(
             ? "rgba(255, 255, 255, 0.12)"
             : "rgba(255, 255, 255, 0.06)";
       return {
-        x1: s?.x ?? 0,
-        y1: s?.y ?? 0,
-        x2: t?.x ?? 0,
-        y2: t?.y ?? 0,
+        x1: (s?.x ?? 0) + (startOffset?.x ?? 0),
+        y1: (s?.y ?? 0) + (startOffset?.y ?? 0),
+        x2: (t?.x ?? 0) + (endOffset?.x ?? 0),
+        y2: (t?.y ?? 0) + (endOffset?.y ?? 0),
         color,
         width:
           crossDomain || edge.type === "cross-reference" || edge.type === "domain-link" ? 1.5 : 0.8,

@@ -141,6 +141,49 @@ describe("NavDropdown keyboard support", () => {
     expect(document.activeElement).toBe(trigger);
   });
 
+  it("keeps keyboard focus in the menu when the pointer leaves", async () => {
+    render(<NavDropdown group={GROUP} />);
+    const trigger = screen.getByRole("button", { name: GROUP.label });
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    await act(async () => {});
+    const first = screen.getByRole("menuitem", { name: /物理学/ });
+    expect(document.activeElement).toBe(first);
+    vi.useFakeTimers();
+    try {
+      fireEvent.mouseLeave(trigger.parentElement!);
+      act(() => vi.advanceTimersByTime(150));
+      expect(document.activeElement).toBe(first);
+      expect(screen.queryByRole("menu")).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("dismisses a hovered menu on Escape without taking focus from the page", () => {
+    vi.useFakeTimers();
+    try {
+      render(
+        <>
+          <NavDropdown group={GROUP} />
+          <input aria-label="文章搜索" />
+        </>
+      );
+      const input = screen.getByRole("textbox", { name: "文章搜索" });
+      const trigger = screen.getByRole("button", { name: /自然与数理/ });
+      input.focus();
+      fireEvent.mouseEnter(trigger.parentElement!);
+      act(() => vi.advanceTimersByTime(100));
+      expect(screen.getByRole("menu")).toBeTruthy();
+
+      fireEvent.keyDown(input, { key: "Escape" });
+
+      expect(screen.queryByRole("menu")).toBeNull();
+      expect(document.activeElement).toBe(input);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("keeps a hover-opened panel open when the trigger is then clicked", () => {
     vi.useFakeTimers();
     try {
@@ -155,6 +198,25 @@ describe("NavDropdown keyboard support", () => {
       expect(trigger.getAttribute("aria-expanded")).toBe("true");
       fireEvent.click(trigger);
       expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("cancels an old pointer-leave timeout when the keyboard reopens the menu", () => {
+    vi.useFakeTimers();
+    try {
+      render(<NavDropdown group={GROUP} />);
+      const trigger = screen.getByRole("button", { name: /自然与数理/ });
+      trigger.focus();
+      fireEvent.click(trigger);
+      fireEvent.mouseLeave(trigger.parentElement!);
+      fireEvent.keyDown(trigger, { key: "Escape" });
+      fireEvent.click(trigger, { detail: 0 });
+
+      act(() => vi.advanceTimersByTime(120));
+
+      expect(screen.getByRole("menu")).toBeTruthy();
     } finally {
       vi.useRealTimers();
     }

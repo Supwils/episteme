@@ -1,16 +1,22 @@
 import { MARKDOWN_LINK_AT_START, matchMarkdownImage, WIKI_LINK_AT_START } from "./markdown-link";
 
+export const GLOSSARY_TERM_AT_START = /^\{\{term:([^|}]+)\|([^}]+)\}\}/;
 export const INLINE_CODE_AT_START = /^`([^`]+)`/;
 
 export interface MarkdownLiteral {
   source: string;
   label: string;
   imageSrc?: string;
+  gloss?: string;
 }
 
 /** The prose renderer does not parse Markdown inside link labels, code or alt text. */
 export function markdownLiteralAt(text: string, start: number): MarkdownLiteral | undefined {
   const char = text[start];
+  if (char === "{" && text.startsWith("{{term:", start)) {
+    const term = text.slice(start).match(GLOSSARY_TERM_AT_START);
+    if (term) return { source: term[0], label: term[1]!.trim(), gloss: term[2]!.trim() };
+  }
   if (char !== "[" && char !== "`" && !text.startsWith("![", start)) return undefined;
   const remaining = text.slice(start);
   if (char === "!") {

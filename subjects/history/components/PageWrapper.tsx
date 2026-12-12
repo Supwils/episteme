@@ -59,7 +59,7 @@ export default function PageWrapper({
               </button>
             </p>
           )}
-          <Link href={fallbackHref} className="underline">
+          <Link href={fallbackHref} prefetch={false} className="underline">
             {fallbackLabel}
           </Link>
         </section>

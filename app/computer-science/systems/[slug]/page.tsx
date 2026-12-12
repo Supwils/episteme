@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DomainArticle } from "@/components/domain/DomainArticle";
+import { DomainArticleWithPlate } from "@/components/domain/DomainArticleWithPlate";
 import { engineArticleMetadata } from "@/lib/article-canonical";
 
 const DOMAIN = "computer-science";
@@ -21,5 +21,5 @@ export async function generateMetadata({
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  return <DomainArticle domain={DOMAIN} section={SECTION} slug={slug} />;
+  return <DomainArticleWithPlate domain={DOMAIN} section={SECTION} slug={slug} />;
 }

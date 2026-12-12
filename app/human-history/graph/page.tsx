@@ -1,4 +1,5 @@
 import "../styles/pages/graph.css";
+import { HistoryVisualization } from "../components/HistoryVisualization";
 import type { Metadata } from "next";
 import GraphWrapper from "./GraphWrapper";
 
@@ -13,5 +14,14 @@ export const metadata: Metadata = {
 };
 
 export default function GraphPage() {
-  return <GraphWrapper />;
+  return (
+    <>
+      <noscript>
+        <h1 className="sr-only">关系图谱</h1>
+      </noscript>
+      <HistoryVisualization view="graph">
+        <GraphWrapper />
+      </HistoryVisualization>
+    </>
+  );
 }

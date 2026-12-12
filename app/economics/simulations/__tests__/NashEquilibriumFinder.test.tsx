@@ -39,9 +39,9 @@ it("finds the mixed equilibrium in a matching pennies game with no pure equilibr
   ).toBeTruthy();
 });
 
-it("keeps probabilities close to pure strategies visibly mixed", () => {
+it.each([100_000, 1e20])("keeps a mixture visible with a payoff of %d", (large) => {
   render(<NashEquilibriumFinder />);
-  setPayoffs([100_000, -1, -1, 0, 0, 100_000, 0, 0]);
+  setPayoffs([large, -1, -1, 0, 0, large, 0, 0]);
   expect(screen.getByText("没有纯策略均衡。")).toBeTruthy();
   const mixed = screen.getByRole("list", { name: "含混合策略的均衡" });
   expect(
@@ -115,4 +115,20 @@ it("matches direct best-response checks for every game with payoffs of -1, 0 or 
       }
     }
   }
+});
+
+it("preserves a strict best response when the other payoff difference overflows", () => {
+  const solution = solveNashEquilibria([
+    [
+      [Number.MAX_VALUE, -1],
+      [-Number.MIN_VALUE, 1],
+    ],
+    [
+      [-Number.MAX_VALUE, 1],
+      [0, -1],
+    ],
+  ]);
+  expect(solution.pure).toEqual([]);
+  expect(solution.mixed).toHaveLength(1);
+  expect(solution.mixed[0]?.left.min).toBeGreaterThan(0);
 });

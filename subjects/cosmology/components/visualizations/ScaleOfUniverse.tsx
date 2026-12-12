@@ -224,6 +224,7 @@ function SliderTrack({ value, onChange }: SliderTrackProps) {
         style={{ accentColor: closest.color }}
         onChange={(event) => onChange(event.currentTarget.valueAsNumber)}
         onKeyDown={(event) => {
+          if (event.altKey || event.ctrlKey || event.metaKey) return;
           const step = event.shiftKey ? 5 : 1;
           if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
             event.preventDefault();

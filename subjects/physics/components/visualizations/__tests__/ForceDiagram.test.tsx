@@ -183,3 +183,37 @@ describe("ForceDiagram", () => {
     expect(screen.getByText("150.0 N", { selector: "text" })).toBeTruthy();
   });
 });
+
+it("allows the initial friction and tension values to be selected again", () => {
+  render(<ForceDiagram />);
+  for (const [scenario, label] of [
+    ["斜面上的木块", "Ff"],
+    ["滑轮系统", "T"],
+  ] as const) {
+    fireEvent.click(screen.getByRole("button", { name: scenario }));
+    const input = screen.getByRole<HTMLInputElement>("slider", { name: label });
+    expect(Number(input.value) / Number(input.step)).toBeCloseTo(
+      Math.round(Number(input.value) / Number(input.step))
+    );
+  }
+});
+
+it("exposes the actual friction limit to keyboard and touch controls", () => {
+  render(<ForceDiagram />);
+  adjust("Fg", 99);
+  const friction = screen.getByRole<HTMLInputElement>("slider", { name: "Ff" });
+  expect(friction.max).toBe("49.5");
+  adjust("Ff", Number(friction.max));
+  expect(screen.getByText("合力 |F|").parentElement?.textContent).toContain("0.00 N");
+});
+
+it("draws the short friction and resultant arrows over the opaque block", () => {
+  const { container } = render(<ForceDiagram />);
+  const block = container.querySelector('g[transform^="rotate"] rect')!;
+  for (const label of ["Ff", "Fnet"]) {
+    const tip = screen
+      .getByText(label, { selector: "text" })
+      .parentElement!.querySelector("polygon")!;
+    expect(block.compareDocumentPosition(tip) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  }
+});

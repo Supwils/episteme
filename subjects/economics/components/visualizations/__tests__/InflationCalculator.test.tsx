@@ -92,3 +92,11 @@ describe("InflationCalculator", () => {
     expect(screen.getByText(/10 月缺测/)).toBeTruthy();
   });
 });
+
+it("keeps fractional cents distinct from a zero principal", () => {
+  render(<InflationCalculator />);
+  fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "0.004" } });
+  expect(document.body.textContent).toContain("$0.004");
+  selectYears(2025, 1913);
+  expect(document.body.textContent).not.toContain("$0.00 于");
+});

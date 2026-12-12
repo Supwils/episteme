@@ -80,7 +80,7 @@ function PostFxReadySignal({ onReady }: { onReady: () => void }) {
 export function UniverseWebGL({ initialTier, onContextLost }: Props) {
   const qualityTier = useUiStore((state) => state.qualityTier);
   const preloadedTier = useRef<UniverseTierId | null>(null);
-  const [rendererReady, setRendererReady] = useState(false);
+  const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null);
   const [sceneReady, setSceneReady] = useState(false);
   const [postFxRequested, setPostFxRequested] = useState(false);
   const [postFxReady, setPostFxReady] = useState(false);
@@ -97,24 +97,24 @@ export function UniverseWebGL({ initialTier, onContextLost }: Props) {
     });
   }, [initialTier, qualityTier, sceneReady]);
 
-  const handleCreated = useCallback(
-    ({ gl }: { gl: WebGLRenderer }) => {
-      gl.toneMapping = ACESFilmicToneMapping;
-      gl.toneMappingExposure = 1;
-      gl.outputColorSpace = SRGBColorSpace;
-      gl.domElement.addEventListener(
-        "webglcontextlost",
-        (event) => {
-          event.preventDefault();
-          onContextLost();
-        },
-        { once: true }
-      );
-      performance.mark("universe:renderer-ready");
-      setRendererReady(true);
-    },
-    [onContextLost]
-  );
+  useEffect(() => {
+    if (!canvas) return;
+    const handleLoss = (event: Event) => {
+      event.preventDefault();
+      onContextLost();
+    };
+    canvas.addEventListener("webglcontextlost", handleLoss, { once: true });
+    // R3F deliberately releases old contexts after the view has unmounted.
+    return () => canvas.removeEventListener("webglcontextlost", handleLoss);
+  }, [canvas, onContextLost]);
+
+  const handleCreated = useCallback(({ gl }: { gl: WebGLRenderer }) => {
+    gl.toneMapping = ACESFilmicToneMapping;
+    gl.toneMappingExposure = 1;
+    gl.outputColorSpace = SRGBColorSpace;
+    performance.mark("universe:renderer-ready");
+    setCanvas(gl.domElement);
+  }, []);
 
   const handleSceneReady = useCallback(() => {
     performance.mark("universe:scene-ready");
@@ -135,7 +135,7 @@ export function UniverseWebGL({ initialTier, onContextLost }: Props) {
       data-universe-webgl
       data-route-tier={initialTier}
       data-quality-tier={qualityTier}
-      data-renderer-ready={rendererReady}
+      data-renderer-ready={!!canvas}
       data-scene-ready={sceneReady}
       data-postfx-ready={postFxReady}
       data-renderer-fps={sample?.fps}

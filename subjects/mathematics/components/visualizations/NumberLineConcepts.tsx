@@ -119,6 +119,8 @@ export default function NumberLineConcepts() {
   const [ineqMax, setIneqMax] = useState(5);
 
   const toggleLayer = useCallback((id: string) => {
+    setSelectedNumber((point) => (point?.layerId === id ? null : point));
+    setHoveredNumber((point) => (point?.layerId === id ? null : point));
     setActiveLayers((prev) => {
       const next = new Set(prev);
       if (next.has(id)) {

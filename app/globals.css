@@ -395,22 +395,29 @@ html[data-reading-mode="spacious"] .article-reading-surface .md-heading--h2 {
 /* An active reading route pins its bar to the bottom; keep the last lines of
    the page readable above it. */
 body:has(.reading-path-bar--active) #main-content {
-  padding-bottom: 6rem;
+  padding-bottom: calc(6rem + var(--narration-height, 0px));
+}
+
+:root[data-narration-active] {
+  --narration-offset: max(6rem, calc(var(--narration-height, 0px) + 0.5rem));
 }
 
 .scroll-to-top {
   bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
 }
 
-:root[data-narration-active] .scroll-to-top,
 body:has(.reading-path-bar--active) .scroll-to-top {
   bottom: 6rem;
+}
+
+:root[data-narration-active] .scroll-to-top {
+  bottom: var(--narration-offset);
 }
 
 /* The centered 680px route bar can reach the right-side button on narrow screens. */
 @media (max-width: 52rem) {
   :root[data-narration-active] body:has(.reading-path-bar--active) .scroll-to-top {
-    bottom: 11rem;
+    bottom: calc(var(--narration-offset) + 5rem);
   }
 }
 

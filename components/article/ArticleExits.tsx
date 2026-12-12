@@ -9,9 +9,11 @@ import { sidewaysExit, upwardExit, type Exit } from "@/lib/article-exits";
 import { readingPathChaptersFor } from "@/lib/reading-paths";
 import { summitLocateForUrl } from "@/lib/summit-url";
 import { summitNodeHref } from "@/lib/summit-anchor";
-import "./article-exits.css";
+import { ReadingPathJoinLink } from "./ReadingPathJoinLink";
+import { ReadingPathNoScriptNav } from "./ReadingPathNoScriptNav";
 
 type Direction = { key: string; word: string; note: string; exit: Exit };
+const minorLink = "text-fg-secondary hover:text-fg-primary focus-visible:text-fg-primary";
 
 function DomainMark({ domain }: { domain?: string }) {
   const cluster = domain ? domainCluster(domain) : null;
@@ -80,58 +82,75 @@ export function ArticleExits({
   ].filter((item): item is Direction => Boolean(item));
 
   return (
-    <nav aria-label="读完之后" className="article-exits print-hidden">
+    <nav
+      aria-label="读完之后"
+      className="article-exits print-hidden border-border-faint mt-16 border-t pt-8"
+    >
       {directions.length > 0 && (
-        <ul className="article-exits__grid">
+        <ul className="m-0 grid list-none gap-3 p-0 md:auto-cols-fr md:grid-flow-col">
           {directions.map((direction) => (
             <li key={direction.key}>
               <Link
                 href={direction.exit.href}
-                className="article-exit"
+                className="border-border-subtle flex h-full flex-col gap-[0.35rem] rounded-sm border px-5 pt-4 pb-[1.1rem] transition-colors duration-(--duration-fast) ease-(--ease-paper) hover:border-[var(--brass)] focus-visible:border-[var(--brass)]"
                 data-direction={direction.key}
               >
-                <span className="article-exit__word">{direction.word}</span>
-                <span className="article-exit__note">
+                <span className="font-display text-sm font-semibold text-[var(--brass-ink)]">
+                  {direction.word}
+                </span>
+                <span className="text-fg-muted flex items-center gap-[0.4rem] text-xs">
                   <DomainMark domain={direction.exit.domain} />
                   {direction.note}
                 </span>
-                <span className="article-exit__title">{direction.exit.title}</span>
+                <span className="font-display text-fg-primary text-[1.0625rem] leading-[1.45]">
+                  {direction.exit.title}
+                </span>
               </Link>
             </li>
           ))}
         </ul>
       )}
       {chapters.length > 0 && (
-        <nav aria-label="本文所在路线" className="article-exits__routes">
+        <nav
+          aria-label="本文所在路线"
+          data-script-only
+          className="text-fg-muted mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-[0.8125rem]"
+        >
           <span>这篇也在阅读路线里</span>
           {chapters.map((chapter) => (
-            <Link
+            <ReadingPathJoinLink
               key={chapter.path.slug}
-              href={`${url}?path=${chapter.path.slug}&step=${chapter.step}`}
-              className="article-exits__minor"
+              pathname={url}
+              slug={chapter.path.slug}
+              step={chapter.step}
+              className={minorLink}
             >
               {chapter.path.title} {chapter.step}/{chapter.path.steps.length}
-            </Link>
+            </ReadingPathJoinLink>
           ))}
         </nav>
       )}
-      <div className="article-exits__row">
+      <ReadingPathNoScriptNav chapters={chapters} />
+      <div className="mt-4 flex flex-wrap justify-between gap-x-6 gap-y-3 text-[0.8125rem]">
         {prev && (
-          <Link href={prev.href} className="article-exits__minor">
+          <Link href={prev.href} className={minorLink}>
             {prevLabel}：{prev.title}
           </Link>
         )}
-        <span className="article-exits__locate">
+        <span className="ml-auto inline-flex flex-wrap gap-x-5 gap-y-3">
           {summitPlace && (
             <Link
               href={summitNodeHref(summitPlace.domain, summitPlace.nodeId)}
-              className="article-exits__minor article-exits__graph"
+              className={`${minorLink} inline-flex items-center gap-[0.4rem]`}
             >
               <Glyph name="graph" size={16} />
               在格致山中查看
             </Link>
           )}
-          <Link href={graphExit.href} className="article-exits__minor article-exits__graph">
+          <Link
+            href={graphExit.href}
+            className={`${minorLink} inline-flex items-center gap-[0.4rem]`}
+          >
             <Glyph name="graph" size={16} />
             {graphExit.label}
           </Link>

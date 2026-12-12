@@ -41,6 +41,7 @@ export interface SearchClient {
  */
 function createMainThreadClient(): SearchClient {
   let enginePromise: Promise<SearchEngine | null> | null = null;
+  let cancelLoad: (() => void) | null = null;
   let idleHandle: number | null = null;
 
   const engine = () => {
@@ -49,10 +50,12 @@ function createMainThreadClient(): SearchClient {
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout> | undefined;
     const deadline = new Promise<null>((resolve) => {
-      timer = setTimeout(() => {
+      cancelLoad = () => {
+        clearTimeout(timer);
         controller.abort();
         resolve(null);
-      }, SEARCH_WORKER_COLD_TIMEOUT_MS);
+      };
+      timer = setTimeout(cancelLoad, SEARCH_WORKER_COLD_TIMEOUT_MS);
     });
     const load = Promise.all([
       import("./artifact"),
@@ -68,7 +71,10 @@ function createMainThreadClient(): SearchClient {
       .catch(() => null)
       .then((result) => {
         clearTimeout(timer);
-        if (!result && enginePromise === attempt) enginePromise = null;
+        if (enginePromise === attempt) {
+          cancelLoad = null;
+          if (!result) enginePromise = null;
+        }
         return result;
       });
     enginePromise = attempt;
@@ -87,8 +93,9 @@ function createMainThreadClient(): SearchClient {
         cancelIdleCallback(idleHandle);
         idleHandle = null;
       }
-      const loaded = await engine();
-      if (signal?.aborted) return [];
+      const attempt = engine();
+      const loaded = await attempt;
+      if (signal?.aborted || (loaded && enginePromise !== attempt)) return [];
       if (loaded) return loaded.search(query, limit);
       onUnavailable?.();
       return [];
@@ -106,6 +113,8 @@ function createMainThreadClient(): SearchClient {
         cancelIdleCallback(idleHandle);
       }
       idleHandle = null;
+      cancelLoad?.();
+      cancelLoad = null;
       enginePromise = null;
     },
   };
@@ -147,8 +156,10 @@ function createWorkerClient(): SearchClient | null {
   let nextId = 1;
   let failed = false;
   let ready = false;
+  let warming = false;
   let retryFromId: number | null = null;
   const pending = new Map<number, PendingSearch>();
+  const waitingForIndex = new Map<number, WorkerRequest>();
 
   const takePending = (id: number): PendingSearch | undefined => {
     const item = pending.get(id);
@@ -178,6 +189,35 @@ function createWorkerClient(): SearchClient | null {
     await Promise.all(waiting.map(resolveOnMain));
   };
 
+  const post = (message: WorkerRequest) => {
+    try {
+      worker.postMessage(message);
+    } catch {
+      void failToMain();
+    }
+  };
+
+  const warmup = () => {
+    if (failed) return main.warmup();
+    if (ready || warming) return;
+    warming = true;
+    post({ type: "warmup" });
+  };
+
+  const handleRequestError = (id: number) => {
+    const item = pending.get(id);
+    if (!item) return;
+    if (retryFromId !== null && id >= retryFromId) {
+      void failToMain();
+      return;
+    }
+    // All requests already waiting may share the same failed index load.
+    retryFromId ??= nextId;
+    ready = false;
+    takePending(id);
+    void resolveOnMain(item);
+  };
+
   worker.onerror = () => {
     void failToMain();
   };
@@ -186,23 +226,21 @@ function createWorkerClient(): SearchClient | null {
     const data = event.data;
     if (failed || !data) return;
     if (data.type === "error") {
-      if (data.id === undefined) return; // Warmup has no waiting search.
-      const item = pending.get(data.id);
-      if (!item) return;
-      if (retryFromId !== null && data.id >= retryFromId) {
-        void failToMain();
-        return;
+      if (data.id === undefined) {
+        warming = false;
+        for (const id of waitingForIndex.keys()) handleRequestError(id);
+      } else {
+        handleRequestError(data.id);
       }
-      // All requests already sent may share the same failed index load.
-      retryFromId ??= nextId;
-      ready = false;
-      takePending(data.id);
-      void resolveOnMain(item);
       return;
     }
     if (data.type === "ready") {
+      warming = false;
       ready = true;
-      retryFromId = null;
+      // A queued retry still has to complete the search itself.
+      if (waitingForIndex.size === 0) retryFromId = null;
+      for (const message of waitingForIndex.values()) post(message);
+      waitingForIndex.clear();
       return;
     }
     if (data.type === "result") {
@@ -237,30 +275,22 @@ function createWorkerClient(): SearchClient | null {
           resolve,
           cleanup: () => {
             clearTimeout(timer);
+            waitingForIndex.delete(id);
             signal?.removeEventListener("abort", abort);
           },
         });
         signal?.addEventListener("abort", abort, { once: true });
         const message: WorkerRequest = { type: "search", id, query, limit };
-        try {
-          worker.postMessage(message);
-        } catch {
-          void failToMain();
+        // A worker parsing the index cannot process cancellation messages.
+        if (signal && !ready) {
+          waitingForIndex.set(id, message);
+          warmup();
+        } else {
+          post(message);
         }
       });
     },
-    warmup() {
-      if (failed) {
-        main.warmup();
-        return;
-      }
-      const message: WorkerRequest = { type: "warmup" };
-      try {
-        worker.postMessage(message);
-      } catch {
-        void failToMain();
-      }
-    },
+    warmup,
     dispose() {
       failed = true;
       for (const item of pending.values()) {

@@ -67,6 +67,7 @@ describe("chronological timeline", () => {
     render(<EvolutionTimeline events={getTimelinePreviews()} />);
     const oldest = screen.getByRole("button", { name: /地球形成，45 亿年前/ });
     act(() => oldest.focus());
+    expect(fireEvent.keyDown(oldest, { key: "ArrowLeft", altKey: true })).toBe(true);
     fireEvent.keyDown(oldest, { key: "End" });
     const recent = screen.getByRole("button", { name: "文明起源，5000 年前" });
     expect(document.activeElement).toBe(recent);

@@ -2,14 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import {
-  lazy,
-  Suspense,
-  useEffect,
-  useRef,
-  type ComponentType,
-  type LazyExoticComponent,
-} from "react";
+import { lazy, useEffect, useRef, type ComponentType, type LazyExoticComponent } from "react";
 import {
   getHistorySimulationHref,
   HISTORY_SCENARIOS,
@@ -108,15 +101,7 @@ function ScenarioSelection() {
         </h1>
         <p className="sim-gallery-desc">{scenario.tagline}</p>
       </header>
-      <Suspense
-        fallback={
-          <p className="sim-loading" role="status">
-            正在加载史料与推演…
-          </p>
-        }
-      >
-        <Scenario key={scenario.id} branch={params?.get("branch") ?? null} search={search} />
-      </Suspense>
+      <Scenario key={scenario.id} branch={params?.get("branch") ?? null} search={search} />
     </article>
   );
 }
@@ -124,9 +109,7 @@ function ScenarioSelection() {
 export default function SimulationsClient() {
   return (
     <div className="sim-gallery">
-      <Suspense fallback={<ScenarioCatalog />}>
-        <ScenarioSelection />
-      </Suspense>
+      <ScenarioSelection />
     </div>
   );
 }
