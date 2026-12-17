@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import "./range-input.css";
 
 const STAGES = [
   { id: "shadows", label: "影子", description: "囚徒只能看到墙上的影子，以为那就是真实。" },

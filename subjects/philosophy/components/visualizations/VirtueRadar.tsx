@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
+import "../experiments/range-input.css";
 import {
   CX,
   CY,

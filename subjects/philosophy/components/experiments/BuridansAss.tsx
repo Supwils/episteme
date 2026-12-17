@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useMemo } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import "./range-input.css";
 
 interface Parameters {
   distanceDiff: number;
