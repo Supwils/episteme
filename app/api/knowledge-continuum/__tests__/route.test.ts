@@ -6,10 +6,10 @@ import { GET as getSpine } from "@/app/api/knowledge-continuum/spine/route";
 import { KNOWLEDGE_CONTINUUM_CACHE_CONTROL } from "@/lib/knowledge-continuum-payload";
 
 const routes = [
-  { name: "spine", get: getSpine, maximumBytes: 250_000 },
-  { name: "planner", get: getPlanner, maximumBytes: 185_000 },
+  { name: "spine", get: getSpine, maximumBytes: 325_000 },
+  { name: "planner", get: getPlanner, maximumBytes: 220_000 },
   { name: "confluences", get: getConfluences, maximumBytes: 10_000 },
-  { name: "coverage", get: getCoverage, maximumBytes: 190_000 },
+  { name: "coverage", get: getCoverage, maximumBytes: 245_000 },
 ] as const;
 
 describe("deferred knowledge continuum APIs", () => {

@@ -74,12 +74,6 @@ export const LINGUISTICS_SECTIONS: readonly LinguisticsSectionPlan[] = [
         bridgeDomains: ["universe-physics", "psychology"],
       },
       {
-        slug: "speech-perception",
-        title: "言语感知：从连续声波到离散单位",
-        level: 4,
-        bridgeDomains: ["psychology", "computer-science"],
-      },
-      {
         slug: "voice-onset-time",
         title: "嗓音起始时间：除阻与发声怎样形成对立",
         level: 4,
@@ -188,12 +182,6 @@ export const LINGUISTICS_SECTIONS: readonly LinguisticsSectionPlan[] = [
         bridgeDomains: ["philosophy", "computer-science", "law", "human-history"],
       },
       {
-        slug: "mini-language-analysis-workshop",
-        title: "六张材料卡，分析一套虚构语言",
-        level: 2,
-        bridgeDomains: ["philosophy", "mathematics"],
-      },
-      {
         slug: "when-an-answer-starts-before-the-question-ends",
         title: "一句话还没说完，另一人为什么已经准备好接话",
         level: 4,
@@ -240,6 +228,12 @@ export const LINGUISTICS_SECTIONS: readonly LinguisticsSectionPlan[] = [
         title: "语言理解与产生",
         level: 4,
         bridgeDomains: ["psychology", "medicine"],
+      },
+      {
+        slug: "speech-perception",
+        title: "言语感知：从连续声波到离散单位",
+        level: 4,
+        bridgeDomains: ["psychology", "computer-science"],
       },
       {
         slug: "language-and-brain",
@@ -444,6 +438,12 @@ export const LINGUISTICS_SECTIONS: readonly LinguisticsSectionPlan[] = [
         title: "语言田野调查与社区协作",
         level: 3,
         bridgeDomains: ["sociology", "human-history"],
+      },
+      {
+        slug: "mini-language-analysis-workshop",
+        title: "六张材料卡，分析一套虚构语言",
+        level: 2,
+        bridgeDomains: ["philosophy", "mathematics"],
       },
       {
         slug: "corpus-linguistics",

@@ -7,9 +7,9 @@ const snapshot = buildKnowledgeCoverageSnapshot();
 describe("knowledge bridge flows", () => {
   it("groups every directed cross-domain transition without losing counts", () => {
     const flows = buildKnowledgeBridgeFlows(snapshot.bridgeTransitions);
-    expect(snapshot.bridgeTransitions).toHaveLength(73);
-    expect(flows).toHaveLength(50);
-    expect(flows.reduce((sum, flow) => sum + flow.count, 0)).toBe(73);
+    expect(snapshot.bridgeTransitions).toHaveLength(91);
+    expect(flows).toHaveLength(61);
+    expect(flows.reduce((sum, flow) => sum + flow.count, 0)).toBe(91);
     expect(new Set(flows.map((flow) => flow.id)).size).toBe(flows.length);
 
     for (const flow of flows) {
@@ -30,7 +30,7 @@ describe("knowledge bridge flows", () => {
     const pathIds = new Set(
       snapshot.domains.flatMap((row) => row.references.map((ref) => ref.pathId))
     );
-    expect(new Set(snapshot.bridgeTransitions.map((transition) => transition.id)).size).toBe(73);
+    expect(new Set(snapshot.bridgeTransitions.map((transition) => transition.id)).size).toBe(91);
 
     for (const transition of snapshot.bridgeTransitions) {
       expect(transition.level).toBe(transition.fromLevel + 1);
@@ -45,16 +45,16 @@ describe("knowledge bridge flows", () => {
       level: 5,
       evidenceMode: null,
     });
-    expect(levelFive).toHaveLength(12);
+    expect(levelFive).toHaveLength(15);
     expect(
       buildKnowledgeBridgeFlows(snapshot.bridgeTransitions, { level: 5, evidenceMode: null })
-    ).toHaveLength(10);
+    ).toHaveLength(13);
 
     const comparative = filterBridgeTransitions(snapshot.bridgeTransitions, {
       level: null,
       evidenceMode: "comparative",
     });
-    expect(comparative).toHaveLength(21);
+    expect(comparative).toHaveLength(28);
     expect(comparative.every((transition) => transition.evidenceMode === "comparative")).toBe(true);
   });
 });

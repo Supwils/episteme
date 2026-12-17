@@ -174,7 +174,7 @@ describe("sitemap emission", () => {
     const historyDir = join(getDomainContentDir("human-history"), "knowledge-base");
     const published = readParsedFile(join(historyDir, "近代/美洲/海地革命.md"))?.data;
     const unmarked = readParsedFile(join(historyDir, "近代/概述.md"))?.data;
-    const undated = readParsedFile(join(historyDir, "远古时期/大洋洲/波利尼西亚航海.md"))?.data;
+    const undated = readParsedFile(join(historyDir, "古典时期/欧洲/古希腊.md"))?.data;
     const historyEntry = (slug: string) =>
       entries.find(
         ({ url }) => url === `${SITE_URL}/human-history/knowledge/${encodeURIComponent(slug)}`
@@ -195,8 +195,8 @@ describe("sitemap emission", () => {
     expect(historyEntry("近代--概述")).not.toHaveProperty("lastModified");
     expect(undated).toBeDefined();
     expect(undated?.updated).toBeUndefined();
-    expect(historyEntry("远古时期--大洋洲--波利尼西亚航海")).toBeDefined();
-    expect(historyEntry("远古时期--大洋洲--波利尼西亚航海")).not.toHaveProperty("lastModified");
+    expect(historyEntry("古典时期--欧洲--古希腊")).toBeDefined();
+    expect(historyEntry("古典时期--欧洲--古希腊")).not.toHaveProperty("lastModified");
   });
 
   it("uses published physics dialogue dates in slug order", () => {

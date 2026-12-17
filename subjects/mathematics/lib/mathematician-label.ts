@@ -22,6 +22,7 @@ const LABEL_WITHOUT_PAGE: Record<string, string> = {
   laplace: "拉普拉斯",
   matiyasevich: "Matiyasevich",
   perelman: "佩雷尔曼",
+  "philip-hall": "菲利普·霍尔",
   pythagoras: "毕达哥拉斯",
   stokes: "斯托克斯",
   taylor: "泰勒",

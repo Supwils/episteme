@@ -22,7 +22,7 @@ describe("all-subject knowledge spine atlas", () => {
       domainCount: EXPECTED_DOMAIN_COUNT,
       stageCount: 5,
       nodeCount: EXPECTED_NODE_COUNT,
-      crossDomainTransitionCount: 73,
+      crossDomainTransitionCount: 91,
     });
     expect(atlas.rows.map((row) => row.domainId)).toEqual(
       coverage.domains.map((domain) => domain.id)

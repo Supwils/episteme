@@ -78,6 +78,14 @@ describe("KnowledgeCoveragePanel", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "跨学科桥" }));
     expect(screen.getByText(bridgeSummaryText({}))).toBeDefined();
+    const economicsPolitics = buildKnowledgeBridgeFlows(snapshot.bridgeTransitions).find(
+      (flow) => flow.fromDomain === "economics" && flow.toDomain === "political-science"
+    )!;
+    fireEvent.click(
+      screen.getAllByRole("button", {
+        name: `经济学到政治学，${economicsPolitics.count}次转接`,
+      })[0]!
+    );
     expect(screen.getAllByText("经济 → 政治").length).toBeGreaterThan(0);
     const pathLink = screen.getByRole("link", { name: /从共同生活到平台制度/ });
     expect(pathLink.getAttribute("href")).toContain("source=bridge-flow");

@@ -231,7 +231,7 @@ test("compares every subject spine from first questions to frontiers", async ({ 
   }
 
   await expect(atlas.getByRole("heading", { name: "黎曼猜想" })).toBeVisible();
-  await expect(atlas.getByText(/计算验证不能替代一般证明/)).toBeVisible();
+  await expect(atlas.getByText(/零点位置怎样限制素数计数的误差/)).toBeVisible();
   await expect(atlas.getByRole("link", { name: "查看完整前置链 →" })).toHaveAttribute(
     "href",
     "/knowledge-graph?path=mathematics-prime-frontier-spine&focus=mathematics%3Ariemann-hypothesis&source=spine-atlas"

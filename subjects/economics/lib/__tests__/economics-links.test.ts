@@ -6,6 +6,7 @@ import {
   getEconomistSlugs,
   getTheorySlugs,
   getConceptSlugs,
+  getKnowledgeBaseSlugs,
 } from "../mdx";
 
 describe("economics data integrity", () => {
@@ -16,6 +17,7 @@ describe("economics data integrity", () => {
     ...allEconomistSlugs,
     ...allTheorySlugs,
     ...allConceptSlugs,
+    ...getKnowledgeBaseSlugs(),
   ]);
 
   describe("economist related links", () => {

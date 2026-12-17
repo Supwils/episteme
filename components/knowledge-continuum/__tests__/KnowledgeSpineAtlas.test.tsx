@@ -40,7 +40,7 @@ describe("KnowledgeSpineAtlas", () => {
 
     fireEvent.click(screen.getByTestId("orbit-node-mathematics-5"));
     expect(screen.getByRole("heading", { name: "黎曼猜想" })).toBeDefined();
-    expect(screen.getByText(/计算验证不能替代一般证明/)).toBeDefined();
+    expect(screen.getByText(/零点位置怎样限制素数计数的误差/)).toBeDefined();
     expect(screen.getByRole("link", { name: "进入正文 →" }).getAttribute("href")).toContain(
       "/mathematics/"
     );
@@ -52,7 +52,7 @@ describe("KnowledgeSpineAtlas", () => {
 
     fireEvent.click(screen.getByTestId("spine-step-mathematics-5"));
     expect(screen.getByRole("heading", { name: "黎曼猜想" })).toBeDefined();
-    expect(screen.getByText(/计算验证不能替代一般证明/)).toBeDefined();
+    expect(screen.getByText(/零点位置怎样限制素数计数的误差/)).toBeDefined();
     const graphLink = screen.getByRole("link", { name: "查看完整前置链 →" });
     expect(graphLink.getAttribute("href")).toContain("path=mathematics-prime-frontier-spine");
     expect(graphLink.getAttribute("href")).toContain("source=spine-atlas");
@@ -77,7 +77,7 @@ describe("KnowledgeSpineAtlas", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "矩阵对照" }));
     expect(screen.getByRole("heading", { name: "物理学的跨域桥" })).toBeDefined();
-    expect(screen.getByTestId("spine-bridge-explorer").textContent).toContain("14 条有向转接");
+    expect(screen.getByTestId("spine-bridge-explorer").textContent).toContain("19 条有向转接");
 
     fireEvent.click(
       screen.getByRole("button", {
