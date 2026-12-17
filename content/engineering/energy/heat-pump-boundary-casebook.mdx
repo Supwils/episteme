@@ -3,7 +3,7 @@ title: "热泵性能复核：三张铭牌与一笔完整供热账"
 title_en: "Heat Pump Performance Casebook: Ratings, Boundaries and Delivered Heat"
 summary: "用虚构铭牌、逐时热量与电表记录，复算单机COP、寒冷时段补热、辅助用电、水箱储能和全年性能，再用温差测量、成本与排放阈值检查结论的适用边界。"
 status: published
-updated: 2026-11-04
+updated: 2026-12-12
 category: 能源与动力
 order: 8
 field: 能源工程 · 热泵与性能计量
@@ -12,7 +12,7 @@ evidence_modes:
   - formal-analysis
   - comparative
   - observation
-as_of: 2026-11
+as_of: 2026-12
 tags:
   - 热泵
   - 性能系数
@@ -30,7 +30,7 @@ related:
 
 一份宣传页写COP为4，一份冬季账单却显示每用1千瓦时电，只向房间交付2.4千瓦时热。是设备没有达到性能，还是两张表算的根本不是同一件事？
 
-本篇用一组完全虚构的设备、气候时段与测量数据，练习怎样核对热泵主张。它们不代表任何品牌、住宅或实测项目。真实研究只用于支持热量搬运、监测边界、辅助能耗和测量方法；不要把下面的数字当成来源中的结果。
+下文三张设备资料、房屋负荷和分时电表都是教学算例。另有一组来自美国国家可再生能源实验室（NREL）的现场记录，专门用来比较两处住宅为什么启动了补热。实测数据旁标出了站点编号和原始表格。
 
 ## 样本一：三张表的分子、分母与条件
 
@@ -73,6 +73,20 @@ $$Q_h=Q_c+W,\qquad COP_h=Q_h/W.$$
 ### 两台机器补热都比主机用电多，原因怎样分开查
 
 NREL 的寒冷气候实测表 11 列出两个站点。站点 2 的补热和压缩机制热分别为 3,446 与 3,343 千瓦时，主机制热 COP 2.7，加入系统边界后为 1.9。站点 8 分别为 4,524 与 4,326 千瓦时，COP 从 3.5 到 2.4。图 38 显示，站点 2 在设定禁止补热的约 25 ℉ 阈值以上也会启动，报告讨论了控制或传感器线索。站点 8 多出现在约 40 ℉ 以下，与设备能力和建筑负荷的估计交点相近。该表没有把除霜用电并入所列辅助热项，部分系统热量也用实测数据推算，比较前需对齐边界。[NREL 现场验证，表 11](https://heatpumpdata.energy.gov/system/files/files/cchp-2024-09/Winkler%20Ramaraj%20-%202023%20-%20Field%20Validation%20of%20Air-Source%20Heat%20Pumps%20for%20Cold%20Climates.pdf#page=56) · [图 38](https://heatpumpdata.energy.gov/system/files/files/cchp-2024-09/Winkler%20Ramaraj%20-%202023%20-%20Field%20Validation%20of%20Air-Source%20Heat%20Pumps%20for%20Cold%20Climates.pdf#page=67)
+
+### 同一台热泵换一栋房子，几度开始需要补热
+
+横轴画室外温度，纵轴画热功率。往同一张图上画两条线。一条是建筑为维持室温每小时需要补进多少热，另一条是热泵在这种天气里最多能提供多少热。两条线相交时，主机恰好能独自负担整栋楼的供暖，这个室外温度叫作热平衡点。[6]
+
+另设一台教学用热泵，不沿用上表 A、B 的参数。只看室外温度 $t$ 在零下 8 ℃ 到零上 5 ℃ 之间的一小段。假设主机最大制热功率为 $8+0.1t$ 千瓦，室内维持 20 ℃，先忽略阳光和人员、设备散热。
+
+甲屋室内外每相差一度要补 0.40 千瓦，乙屋只要 0.30 千瓦。这两个数反映墙、窗、楼板接缝和通风等共同带走的热。拿到施工图时，除了大块的墙面，还要注意[[building-thermal-bridges|阳台连接处沿整条楼板边缘传出去的热]]。
+
+甲屋的平衡条件为 $0.40(20-t)=8+0.1t$，解得 0 ℃。乙屋的式子把 0.40 换成 0.30，解得 −5 ℃。同一台机器，放进乙屋后，室外还可以再冷五度才到满负荷。
+
+拿室外 −4 ℃ 的一个小时检查结果。主机最多提供 7.6 千瓦，甲屋需要 9.6 千瓦，得另补 2 千瓦。乙屋只需 7.2 千瓦，主机尚有余量。若两台主机在各自工作点的 COP 恰好都是 2.5，甲屋另用电阻补热，按这一小时的恒定功率算，甲屋用电 $7.6/2.5+2=5.04$ 千瓦时，乙屋用电 $7.2/2.5=2.88$ 千瓦时。
+
+两屋实际用电量相差 2.16 千瓦时。若把乙屋少需的 2.4 千瓦时热量全按主机性能折算，只能解释其中的 0.96 千瓦时。余下的 1.2 千瓦时出在补热上。那 2 千瓦时热量若能由 COP 为 2.5 的热泵供应，只需 0.8 千瓦时电，甲屋用电阻却要花掉整整 2 千瓦时电。
 
 ## 样本三：主机COP为4，为什么房间账只有2.4
 
@@ -152,7 +166,7 @@ DOE收录的冷气候现场研究入口，说明了对制热、辅助加热、�
 
 三张表中没有一个数字可以独立回答所有问题。A解释一个运行点，B提示寒冷时容量与补热，C提供规定评价体系下的季节信息；现场电表还需要热量、状态与建筑任务配合，才能产生可解释的结论。
 
-读者可以把这种复核方法迁移到制冷、储能、联产和电机系统：先固定服务与边界，再累积兼容的输入输出，最后讨论损失、条件和不确定性。工程性能的可信度，来自账本可以闭合、假设可以被检查，而非某个比值足够漂亮。
+> **工程安全提示** 本文算例用于复核供热和用电数据。热泵涉及电气及承压制冷系统，设备选型、安装、调试和维修须由具备相应资质的专业人员依当地法规执行。
 
 ## 跨域连接
 
@@ -169,6 +183,8 @@ DOE收录的冷气候现场研究入口，说明了对制热、辅助加热、�
 3. Taylor, B. N. & Kuyatt, C. E. (1994). [NIST Technical Note 1297, Appendix A: Law of Propagation of Uncertainty](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty)，用于一阶不确定度传播与协方差。
 4. Consortium for Energy Efficiency (2024). [You Installed an ASHP—Now What?](https://bsesc.energy.gov/sites/default/files/2024-09/CEE_You_Installed_an_ASHP_Now_What_TRC_01.16.24_1.pdf)，DOE Building Science Education收录，用于空气源热泵搬热、化霜和辅助加热的基本说明。
 5. U.S. DOE Heat Pump Database. [NREL Field Validation of Air-Source Heat Pumps for Cold Climates, 2021–2023](https://heatpumpdata.energy.gov/data/studies/nrel-field-validation-air-source-heat-pumps-cold-climates-2021-2023)，研究入口与数据方法说明；关联Winkler、Ramaraj (2023), NREL/TP-5500-84745，本文未据此声称通读完整技术报告或复现原始数据。
+
+6. NREL. [Decarbonizing Building Thermal Systems: A How-to Guide for Heat Pump Systems and Beyond](https://betterbuildingssolutioncenter.energy.gov/sites/default/files/attachments/87812.pdf)，2024 年，见图 6 与热平衡点定义。
 
 ## 延伸阅读
 

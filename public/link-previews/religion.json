@@ -109,6 +109,11 @@
     "e": "“宗教导致暴力”把十字军、宗教裁判所和近代宗教战争排成一条因果链。可核对的历史指向另一组条件：动员、财政、合法权威与对手的制度身份。",
     "d": "religion"
   },
+  "/religion/religion-foundations/esther-scroll-two-dates": {
+    "t": "普珥节为什么从两天的故事读出五个日期",
+    "e": "《以斯帖记》讲了两批人相差一天的庆祝。《密西拿》列出五个可读卷的日子。再看 2025 年耶路撒冷怎样把读卷、祈祷和宴饮排到三天。",
+    "d": "religion"
+  },
   "/religion/religion-foundations/ifa-tray-verses-and-memory": {
     "t": "约鲁巴伊法占盘为什么没有把故事刻在盘心",
     "e": "从大都会艺术博物馆所藏约鲁巴伊法占盘出发，分辨盘上的标记、口传经歌和解释者分别承担什么。",
@@ -179,6 +184,11 @@
     "e": "梵二会议 1962–1965 年开了四期；同一世纪，五旬节派与灵恩派到 2010 年前后合计约 5.84 亿人。二十世纪宗教史要同时写下罗马的会议记录与南方的人口账。",
     "d": "religion"
   },
+  "/religion/religious-history/shawwal-crescent-singapore": {
+    "t": "同一晚观月，新加坡和马来西亚为什么差一天开斋",
+    "e": "2022 年 5 月 1 日晚，两地都在等一弯细月。查阅新加坡的观月说明、马来西亚纳闽的报告和霹雳州的角度计算，看一次日落怎样通向两张日历。",
+    "d": "religion"
+  },
   "/religion/secularization/atheism-and-nonreligion": {
     "t": "无神论与非宗教",
     "e": "皮尤 2023–24 年调查中，约 29% 的美国成年人无宗教归属，按全体成年人作分母，无神论者约 5%、不可知论者约 6%。无归属、无神论与“精神但不宗教”在问卷和法律里是不同的位置。",
@@ -224,9 +234,19 @@
     "e": "以第十二号大石诏为中心，对读面向佛教僧团的两类铭文，逐步辨认发言者、词义、论证与执行安排，理解尊重他派的要求和帝国权威怎样同时出现。",
     "d": "religion"
   },
+  "/religion/texts-and-canons/cairo-geniza-two-sides": {
+    "t": "翻过开罗藏经库的一卷安息日讲稿，为什么会读到水渠",
+    "e": "一张纸先后写过法蒂玛王朝的政令和犹太会堂的讲稿。跟着研究者拼回七片残纸，再把它们翻面，看两种文字怎样帮助彼此找回失去的上下文。",
+    "d": "religion"
+  },
   "/religion/texts-and-canons/commentary-and-interpretation": {
     "t": "注疏与解释",
     "e": "正典越被宣布完备，注家越要发明技术处理重复、矛盾和缺席的人名。训诂、传述世系、寓意、废止与判教，是让经典在法庭、课堂与礼拜里继续被引用的零件。",
+    "d": "religion"
+  },
+  "/religion/texts-and-canons/dunhuang-diamond-sutra-dedications": {
+    "t": "敦煌三卷《金刚经》读到最后，谁想回家",
+    "e": "隋代信女盼着回京，一位官员记下未能按月写经的缘故，唐代王玠要为父母普施。读题记里的人名和动词，再看诵读的声音怎样留在印本上。",
     "d": "religion"
   },
   "/religion/texts-and-canons/goryeo-canon-as-woodblocks": {
@@ -252,6 +272,11 @@
   "/religion/texts-and-canons/translation-of-sacred-texts": {
     "t": "圣典翻译",
     "e": "对照道安与僧叡的译场记录、哲罗姆序言和《和合本》两种版本，从底本、译词、校订与读经选段查明差异从哪里来。",
+    "d": "religion"
+  },
+  "/religion/texts-and-canons/two-words-above-one-in-lindisfarne": {
+    "t": "《林迪斯法恩福音书》里，同一个女孩怎么译了两遍？",
+    "e": "拉丁文只写一个词，行间却填着女儿和女孩。沿着《马可福音》的两处小字走到卷末，看一位后来的读者怎样把自己的名字也留在书里。",
     "d": "religion"
   }
 }

@@ -139,6 +139,11 @@
     "e": "从帕劳石场到 1961 年的雅浦石币纠纷，看一块有孔石盘的来历、归属和所在如何分开。",
     "d": "anthropology"
   },
+  "/anthropology/material-culture/a-childs-sock-in-twelve-stripes": {
+    "t": "埃及出土的一只童袜，多少种颜色要用多少种染料？",
+    "e": "大脚趾有个单独的小口袋，两道绿色却有不同的来历。沿一只出自城市垃圾堆的左脚袜，数线圈、比条纹，再找显微镜下没能确认的那一点黄。",
+    "d": "anthropology"
+  },
   "/anthropology/material-culture/chaine-operatoire-is-a-sequence": {
     "t": "操作链是工序",
     "e": "操作链描述取料、成形、修整、使用和废弃的手势顺序。它用来追问技能如何被学习、哪一步留下痕迹。它不是民族性格测验。同一种原料上可以走出不同的链。考古推断必须标成推断。",
@@ -202,6 +207,16 @@
   "/anthropology/prehistory-and-archaeology/budj-bim-eels-in-lava-channels": {
     "t": "冈迪杰马拉人怎样让鳗鱼经过熔岩地景",
     "e": "从澳大利亚布吉比姆的熔岩渠、石墙和池塘出发，看冈迪杰马拉人的水产管理与考古证据怎样相接。",
+    "d": "anthropology"
+  },
+  "/anthropology/prehistory-and-archaeology/casarabe-maize-canals-and-ponds": {
+    "t": "亚马孙草原上，种玉米的人为什么又排水又留水",
+    "e": "玻利维亚莫霍斯平原的水渠一路通向湖泊，田边却留着一串浅塘。沿着一条主渠和一处池底剖面，追查卡萨拉韦人的耕地与季节。",
+    "d": "anthropology"
+  },
+  "/anthropology/prehistory-and-archaeology/cheese-in-a-perforated-pot": {
+    "t": "一只满是小孔的陶碗，怎么认出它滤过奶酪",
+    "e": "波兰出土的陶筛能滤去乳清，也能滤去肉汤。把孔眼、陶壁里的脂肪和内壁上的蛋白质分开看，才知道哪一步有证据，哪一步还留在厨房里。",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/cities-and-early-states": {

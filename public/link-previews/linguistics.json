@@ -209,6 +209,11 @@
     "e": "从麦克风采样、时间窗到基频与共振峰，用可复算的例子说明哪些语音差别能测到，以及元音图和听辨实验的结果如何对照。",
     "d": "linguistics"
   },
+  "/linguistics/sounds-and-signs/bai-ma-third-tone-sandhi": {
+    "t": "单听一声「白马」，能听出说的是「百马」吗",
+    "e": "「百」在「马」前面读得像二声。用十对普通话词的录音、二选一听辨和眼动实验，追问这道连读规则抹去了多少差别。",
+    "d": "linguistics"
+  },
   "/linguistics/sounds-and-signs/how-a-whistle-carries-a-sentence-across-a-valley": {
     "t": "隔着山谷听见一串口哨，为什么有人能听懂一句话",
     "e": "从戈梅拉岛口哨语看，一句西班牙语怎样改用音高轮廓传播，熟练听者又怎样补回线索。",
@@ -282,6 +287,11 @@
   "/linguistics/words-sentences-meaning/grammar-theories": {
     "t": "语法理论的证据与争论",
     "e": "语法理论争论的不是有没有结构，而是结构由什么构成、如何习得；本篇从 1959 年乔姆斯基评斯金纳讲到生成、构式、用法与功能类型学进路。",
+    "d": "linguistics"
+  },
+  "/linguistics/words-sentences-meaning/how-we-ask-again": {
+    "t": "没听清时，为什么有时问「啊」，有时问「谁」",
+    "e": "从一句约人接站的话出发，比较三种追问怎样分配重说的工作。十二种语言的会话记录还告诉我们，什么时候连差在哪个字都说不出来。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/lexicography": {

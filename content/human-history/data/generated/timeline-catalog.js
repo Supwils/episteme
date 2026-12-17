@@ -1708,13 +1708,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1600,
     "title": "东印度公司",
-    "desc": "人类第一家跨国公司诞生，公司殖民主义开启",
+    "desc": "伊丽莎白一世授予伦敦商人贸易特许状，公司的征税权要到后来才取得",
     "era": "earlyModern",
     "region": "asia",
     "cat": "economy",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1600,
@@ -2566,13 +2566,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1957,
     "title": "人造卫星",
-    "desc": "苏联发射第一颗人造卫星，太空竞赛开始",
+    "desc": "斯普特尼克1号进入地球轨道，无线电信号持续约三周",
     "era": "contemporary",
     "region": "europe",
     "cat": "science",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 4
   },
   {
     "year": 1957,
@@ -2632,7 +2632,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1969,
     "title": "人类登月",
-    "desc": "阿波罗11号登月成功，人类迈出地球",
+    "desc": "阿波罗11号在月面着陆，阿姆斯特朗与奥尔德林先后踏上月球",
     "era": "contemporary",
     "region": "americas",
     "cat": "science",

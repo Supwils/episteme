@@ -204,6 +204,11 @@
     "e": "用一座虚构小城的桥梁筹资、维护招标、污染收费与议程选择，逐项核对真实资源、支付转移、诚实激励、分配和证据边界，追踪一项漂亮结论怎样成为可审查的决定。",
     "d": "economics"
   },
+  "/economics/concepts/annualized-growth-and-revised-quarterly-gdp": {
+    "t": "美国一个季度真的少生产了近三分之一吗？",
+    "e": "还原美国 2020 年第二季度实际 GDP 初报里的负 32.9%，再用同一版公报里相邻两年的季度数据复算第四季度同比和全年变化。",
+    "d": "economics"
+  },
   "/economics/concepts/auction-theory": {
     "t": "拍卖理论：出价规则为何会改变信息与结果",
     "e": "拍卖规则改变报价与信息利用。用第一、第二价格、保留价、共同价值信号和广告位反例，解释弱占优诚实、预期收入等价的边界，以及收入、效率与防操纵之间的区别。",
@@ -341,12 +346,22 @@
   },
   "/economics/concepts/gini-coefficient": {
     "t": "基尼系数",
-    "e": "基尼系数用洛伦兹曲线偏离完全平等线的面积比例，概括分配离开平等的程度。它只是静态截面，不反映流动、收入来源和绝对生活水平，细微差异也可能只是抽样误差。",
+    "e": "五户人家共挣二十万元，怎么从十笔差额算出基尼系数 0.38？把同一份账画成洛伦兹曲线，还能看出为什么分组后差距会变小，为什么两地基尼一样，最穷的一户却差了一倍。",
     "d": "economics"
   },
   "/economics/concepts/growth-diagnostics": {
     "t": "增长诊断",
     "e": "增长诊断主张先找出卡住私人投资的那一个最紧约束，再对症解除，而不是一次补齐全部条件。约束会移动，价格信号会被管制扭曲，事前能否因此做出更好政策证据并不充分。",
+    "d": "economics"
+  },
+  "/economics/concepts/households-on-the-same-income-scale": {
+    "t": "一个人年入两万，四口之家要有多少才相当",
+    "e": "同住的人能共用一间厨房，却各要一双鞋。用五家人的账本算一遍等值可支配收入，再看相对贫困线为什么会跟着中间那个人移动。",
+    "d": "economics"
+  },
+  "/economics/concepts/india-time-diary-and-participation": {
+    "t": "同一天的家务，怎么既是 305 分钟又是 283 分钟？",
+    "e": "对读印度时间利用调查的三张表。把当天没做家务的人请回分母，既能核对两种平均时间，也能看出谁更常接手。",
     "d": "economics"
   },
   "/economics/concepts/industrial-organization": {
@@ -361,7 +376,7 @@
   },
   "/economics/concepts/inflation": {
     "t": "通货膨胀",
-    "e": "通货膨胀指一般物价水平持续上涨、从而购买力下降，而不是某一种商品的一次调价。把它写成货币量的等比例结果，需要流通速度与交易量保持不变，这两项在现实中并不固定。",
+    "e": "七月物价没比六月高，为什么同比还涨了 8.5%？从同一张发布表里的两个读数，追到每户的账单、工厂的订单、存款利息和央行的通胀目标。",
     "d": "economics"
   },
   "/economics/concepts/interest-rates": {
@@ -407,6 +422,11 @@
   "/economics/concepts/market-makers": {
     "t": "做市商",
     "e": "做市商持续挂出买卖两边的报价，用价差换取市场随时能成交的流动性。压力一来他们会一起撤单，平时看起来充足的深度，会在最需要时蒸发。",
+    "d": "economics"
+  },
+  "/economics/concepts/measuring-rent-for-owner-occupied-homes": {
+    "t": "房子住了十年没交过房租，物价表为什么还要替它算租金？",
+    "e": "美国消费价格指数里，两列住房租金涨幅分别是 4.3% 和 4.8%。沿着一套自住房，看看谁回答问卷、谁提供价格，又怎样用相隔半年的两次租金记录算出一个月的涨幅。",
     "d": "economics"
   },
   "/economics/concepts/mechanism-design": {
@@ -462,6 +482,11 @@
   "/economics/concepts/order-book": {
     "t": "订单簿",
     "e": "订单簿按价格记下尚未成交的买卖，价差与深度决定一笔交易要付多少成本。公开簿只是意图经隐藏与场外匹配后的投影，看见的流动性并不完整。",
+    "d": "economics"
+  },
+  "/economics/concepts/output-per-hour-and-the-workweek": {
+    "t": "同一季英国的劳动生产率，按人算涨了，按小时算怎么跌了？",
+    "e": "从英国统计局两次发布的数字还原一次复工。把增加值、就业人数、总工时分别写出来，再看行业之间的工时挪动怎样改变平均数。",
     "d": "economics"
   },
   "/economics/concepts/phillips-curve": {
@@ -539,9 +564,34 @@
     "e": "泰勒规则给出利率如何回应通胀与产出缺口的一条基准，不是美联储有义务照着执行的法律。式中的 0.5 和 2 来自一九九三年那篇例证的设定，并不是自然常数。",
     "d": "economics"
   },
+  "/economics/concepts/tourism-spending-and-domestic-value-added": {
+    "t": "旅客花掉的一元钱，有多少算在旅游业头上？",
+    "e": "跟着新西兰一张旅店收据走进洗衣房和供货商的账本，把游客花的 419 亿新西兰元拆成直接增加值、上游增加值、进口和税。",
+    "d": "economics"
+  },
   "/economics/concepts/tragedy-of-commons": {
     "t": "公地悲剧",
     "e": "人人可用却无人负责时，各自理性的多用会汇成共同资源的耗竭。这并不等于只能私有化或政府管制，边界与规则清楚时社区往往也能长期自治。",
+    "d": "economics"
+  },
+  "/economics/concepts/two-poverty-measures-and-one-population": {
+    "t": "换一条贫困线，名单上换了多少人？",
+    "e": "美国 2024 年两项贫困率相差 2.3 个百分点，儿童那一栏却朝相反方向走。拿两家人的账本读出门槛、资源和统计人口的区别。",
+    "d": "economics"
+  },
+  "/economics/concepts/when-packages-get-smaller": {
+    "t": "一袋饼干还是十块钱，怎么就涨价了",
+    "e": "从两张一样的小票出发，算算少装一成到底涨了多少。跟着采价员辨认同一款饼干，再看英国和美国的统计人员怎样从货架走到物价指数。",
+    "d": "economics"
+  },
+  "/economics/concepts/who-counts-as-unemployed": {
+    "t": "上个月还算失业，这个月怎么从表里消失了",
+    "e": "一份简历寄出五周，还没等到回信。顺着调查员的几道问题，看看一个人怎样走出失业率的分子和分母，再从同一张就业表里读出四种数字。",
+    "d": "economics"
+  },
+  "/economics/concepts/who-pays-for-actual-individual-consumption": {
+    "t": "学费由谁交，会改变一国的人均消费吗？",
+    "e": "卢森堡两项人均指标分别是欧盟平均的 245% 和 146%。从一笔换了付款人的学费出发，读懂两张表各自在量什么。",
     "d": "economics"
   },
   "/economics/debates/basic-income-vs-job-guarantee": {

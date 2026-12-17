@@ -664,6 +664,16 @@
     "e": "多数环境与职业暴露由能源、交通、住房与劳动制度塑造；危害、暴露与风险必须区分，预防应优先在源头消除，而不是让个人独自防护。",
     "d": "medicine"
   },
+  "/medicine/public-health/fifty-minutes-between-two-body-mass-indexes": {
+    "t": "同一批人，访谈开头和结尾的肥胖率为什么差了七个百分点",
+    "e": "加拿大的一次调查先问身高体重，临走时再量。从最常用的尾数、几厘米的身高差，一路算到有多少人跨过统计分界线。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/forty-hot-days-and-two-mortality-estimates": {
+    "t": "同一个夏天的四十天，为什么多出两笔死亡数",
+    "e": "在二〇二二年英国一份联合报告里，同样五段炎热天气，读得到 3,271 和 2,803 两个超额死亡数。用一张日历找出两次减法各拿哪些天作比较。",
+    "d": "medicine"
+  },
   "/medicine/public-health/global-health-inequality-coloniality": {
     "t": "全球健康不平等、权力与殖民性",
     "e": "健康不平等不等于所有健康差异，由收入、种族化、殖民遗产等可改变制度造成的差异才是健康不公平；全球健康也不只是富国帮助穷国。",
@@ -677,6 +687,11 @@
   "/medicine/public-health/health-systems-universal-health-coverage": {
     "t": "卫生系统与全民健康覆盖",
     "e": "全民健康覆盖不等于全部免费或人人有卡，它有人口、服务与费用三条轴；初级卫生保健不是低级医疗，卫生系统是一组协同功能。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/healthy-years-without-an-expiry-date": {
+    "t": "健康预期寿命 63.6 岁，六十四岁生日以后呢",
+    "e": "从沙利文一九七一年论文的最后两行算起，再看英国调查里「身体好」与「活动不受限」为何会给出不同年数。六十五岁的人仍有健康余年，出生时那一列无法告诉他还剩多少。",
     "d": "medicine"
   },
   "/medicine/public-health/how-a-checkbox-changed-maternal-mortality-records": {
@@ -714,6 +729,26 @@
     "e": "妇幼健康不只是分娩当天的一次服务；生命周期方法把青春期营养、孕前健康、产前与产后照护连成一体，并用三延误模型分析孕产妇死亡。",
     "d": "medicine"
   },
+  "/medicine/public-health/one-death-certificate-two-coding-rules": {
+    "t": "一张死亡证明，怎么会有两种根本死因",
+    "e": "美国在一九九九年更换死因分类。沿着一份初步报告里相互矛盾的两个数，追查二万多条肺炎记录在统计表里去了哪里。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/scotland-children-after-the-smoking-ban": {
+    "t": "餐馆禁烟，孩子回家以后会多吸到烟吗",
+    "e": "苏格兰两届小学生分别答了一张关于昨天的问卷。一项能回看好几天的唾液指标，帮他们回答了问卷之外的事。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/the-missing-claim-in-the-rand-experiment": {
+    "t": "兰德医保实验里，没寄回来的那张账单",
+    "e": "一家人要自付九成五，手里一张小额门诊账单还值不值得寄走？从一九七〇年代的医保实验追到三十年后的重算，看保单怎样同时改变就医行为和研究者能见到的记录。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/three-minutes-for-a-loneliness-survey": {
+    "t": "一小时的电话快结束了，怎样用三分钟问起孤独",
+    "e": "两次调查同问三件事，均分一边 3.89，一边 6.1。读休斯等人二〇〇四年的原表，从电话里记不住的选项，找到短量表能测到和没能测到的东西。",
+    "d": "medicine"
+  },
   "/medicine/public-health/triage-is-a-sorting-rule": {
     "t": "分诊是一条排序规则",
     "e": "分诊按当前干预的紧急程度安排先后，需要复评与后续照护衔接。用一张自拟列联表区分漏分、过分和评价口径，再说明常规急诊与大规模伤亡情境为何不能混用目标。",
@@ -742,6 +777,21 @@
   "/medicine/public-health/what-the-oregon-medicaid-lottery-revealed": {
     "t": "俄勒冈州的医疗保险抽签，揭示了保险首先改变什么？",
     "e": "对照俄勒冈州扩保抽签的一年与两年研究，解释申请机会、实际参保、医疗使用、财务负担和短期健康指标为何各有变化。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/when-age-weights-change-cancer-death-rates": {
+    "t": "同一批死亡记录，为什么能算出癌症死亡率一降一升",
+    "e": "美国两次计算一九七九年与一九九五年的癌症死亡率，分别得到下降约 0.7% 和上升约 3.8%。沿着原报告的三张表，把一百万人重新排一次队。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/when-good-hearing-has-a-notch": {
+    "t": "说自己听得清楚，听力图上为什么会有个缺口",
+    "e": "二千九百五十三人说自己听力不错。把这批人的回答和两只耳朵的测量放在一起，看一项美国调查怎样认出高频缺口，又为何很难追溯到某一天的噪声。",
+    "d": "medicine"
+  },
+  "/medicine/public-health/who-fell-below-the-framingham-risk-line": {
+    "t": "十年里发生冠心病事件的 677 人，为什么有 571 人落在线下",
+    "e": "把英国二十四座城镇的十年随访还原成一张四格表。高风险组中发生冠心病事件的比例更高，大多数病例却来自人数多得多的另一组。给分数重新校准以后，这个落差还会变大。",
     "d": "medicine"
   },
   "/medicine/public-health/why-an-nhs-waiting-list-counts-pathways": {

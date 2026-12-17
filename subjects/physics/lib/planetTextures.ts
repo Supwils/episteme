@@ -59,7 +59,8 @@ function loadTexture(key: PlanetTextureKey, placeholder: Texture) {
     (tex) => {
       tex.colorSpace = SRGBColorSpace;
       tex.anisotropy = 4;
-      tex.wrapS = RepeatWrapping;
+      // Longitude wraps on a sphere, but a ring strip runs from inner to outer edge.
+      tex.wrapS = key === "saturnRing" ? ClampToEdgeWrapping : RepeatWrapping;
       tex.wrapT = ClampToEdgeWrapping;
       tex.needsUpdate = true;
       cache.set(key, tex);

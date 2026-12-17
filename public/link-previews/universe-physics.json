@@ -134,6 +134,11 @@
     "e": "干涉与衍射来自复振幅的叠加。条纹可见度取决于相干、偏振和强度平衡；有限孔径限制常规成像，但定位、探测与分辨不是同一个指标，超分辨也依赖额外的信息和实验条件。",
     "d": "universe-physics"
   },
+  "/universe-physics/knowledge-base/光学--lunar-ranging-and-a-tilted-reflector": {
+    "t": "月球上的反光板歪了一点，地上的钟怎么看得出来？",
+    "e": "阿波罗十一号留下的面板只有四十六厘米宽。把它斜过来几度，返回地球的光子就有了先后。读一张往返计时图，看看几厘米宽的回波怎样给出毫米级距离。",
+    "d": "universe-physics"
+  },
   "/universe-physics/knowledge-base/光学--optical-fiber-and-total-internal-reflection": {
     "t": "光纤与全内反射",
     "e": "普通实心光纤以折射率结构约束导模，几何光线中的全内反射是其直观近似。倏逝场仍能沿界面传能并与邻近物体耦合；长途通信还需管理损耗、色散、噪声与非线性。",
@@ -142,6 +147,16 @@
   "/universe-physics/knowledge-base/光学--polarization": {
     "t": "偏振",
     "e": "偏振描述光场横向分量的振幅、相对相位与统计相关性。偏振片、反射和波片用不同机制改变它；旋光方向不等于分子D/L构型，天空B模和量子密钥也都需要带条件地解释。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/knowledge-base/光学--quartz-between-crossed-polarizers": {
+    "t": "转动一片岩石，石英为什么一圈暗四回？",
+    "e": "两片互相垂直的偏振片本来挡住了光，夹进一片岩石反而亮了。跟着一颗石英转过九十度，再看相邻的两颗为何一白一灰。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/knowledge-base/光学--why-a-moon-halo-has-a-dark-interior": {
+    "t": "月亮周围的光环，为什么内侧暗了一圈？",
+    "e": "一粒六角冰晶可以把月光送往许多方向。算三条穿过冰晶的光路，找出为什么偏偏在距月亮约二十二度的地方，亮起了一圈边。",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/光学--why-a-soap-film-turns-black-before-it-breaks": {
@@ -297,6 +312,11 @@
   "/universe-physics/knowledge-base/原子物理--bohr-atom-model": {
     "t": "玻尔原子模型",
     "e": "玻尔模型用定态与跃迁解释了氢光谱的主结构，圆轨道却不是现代原子图像。1s态的轨道角动量为零，多电子关联与谱线强度也超出模型能力；它留下的是可检验的量子化规则与适用边界。",
+    "d": "universe-physics"
+  },
+  "/universe-physics/knowledge-base/原子物理--cesium-fountain-clock": {
+    "t": "铯喷泉钟为什么要把原子往上抛",
+    "e": "一团铯原子上去、下来，两次穿过同一只微波腔。用半秒钟的飞行算一遍，看看钟里那台振荡器快了半赫兹，怎么会在一束荧光里露出痕迹。",
     "d": "universe-physics"
   },
   "/universe-physics/knowledge-base/原子物理--compton-scattering-experiment": {

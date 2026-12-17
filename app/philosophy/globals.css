@@ -188,6 +188,12 @@
   --color-success: #5cb87a;
   --color-success-dim: rgba(92, 184, 122, 0.15);
   --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
+  /* Binary diagrams. Sage and gold are both green here, so a second pair keeps
+     a luminance gap: each fill clears 3:1 on the panel and on the deep surface,
+     and the two fills clear 3:1 against each other. Ink sits on the warm fill. */
+  --pair-cool: #4e8a70;
+  --pair-warm: #fff0d4;
+  --pair-ink: #1a1208;
 }
 
 /* Notebook (light) — warm paper. next-themes adds `.light` to <html>. */
@@ -210,6 +216,9 @@
   --color-accent-gold-bright: #4a9e74;
   --color-accent-sage: #3d7a5c;
   --color-accent-sage-bright: #3d7a5c;
+  --pair-cool: #06281c;
+  --pair-warm: #a35a18;
+  --pair-ink: #fff8ef;
   --color-syntax-function: #6b3d7a;
   --color-border-faint: #eee6d9;
   --color-border-subtle: #e8dfd0;

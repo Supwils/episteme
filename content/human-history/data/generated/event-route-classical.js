@@ -144,12 +144,7 @@ export const EVENT_ROUTE_RECORDS = {
         "description": "埃及统一与拜占庭帝国发生于同一时代但不同地区"
       }
     ],
-    "figureLinks": [
-      {
-        "figureId": "哈特谢普苏特",
-        "role": "participated"
-      }
-    ],
+    "figureLinks": [],
     "resolvedReferences": [
       {
         "id": "wilkinson-egypt",
@@ -443,10 +438,6 @@ export const EVENT_ROUTE_RECORDS = {
       {
         "figureId": "老子",
         "role": "influenced"
-      },
-      {
-        "figureId": "孟子",
-        "role": "influenced"
       }
     ],
     "resolvedReferences": [
@@ -527,16 +518,7 @@ export const EVENT_ROUTE_RECORDS = {
         "description": "释迦牟尼诞生与罗马帝国发生于同一时代但不同地区"
       }
     ],
-    "figureLinks": [
-      {
-        "figureId": "释迦牟尼",
-        "role": "participated"
-      },
-      {
-        "figureId": "阿育王",
-        "role": "participated"
-      }
-    ],
+    "figureLinks": [],
     "resolvedReferences": [
       {
         "id": "gombrich-theravada",
@@ -709,14 +691,6 @@ export const EVENT_ROUTE_RECORDS = {
       {
         "figureId": "凯撒",
         "role": "participated"
-      },
-      {
-        "figureId": "柏拉图",
-        "role": "influenced"
-      },
-      {
-        "figureId": "汉尼拔",
-        "role": "participated"
       }
     ],
     "resolvedReferences": [
@@ -803,15 +777,11 @@ export const EVENT_ROUTE_RECORDS = {
     "figureLinks": [
       {
         "figureId": "亚历山大大帝",
-        "role": "participated"
+        "role": "initiated"
       },
       {
         "figureId": "亚里士多德",
         "role": "influenced"
-      },
-      {
-        "figureId": "埃拉托色尼",
-        "role": "participated"
       }
     ],
     "resolvedReferences": [
@@ -1055,7 +1025,7 @@ export const EVENT_ROUTE_RECORDS = {
     "figureLinks": [
       {
         "figureId": "汉武帝",
-        "role": "participated"
+        "role": "initiated"
       }
     ],
     "resolvedReferences": [
@@ -1217,7 +1187,7 @@ export const EVENT_ROUTE_RECORDS = {
     "figureLinks": [
       {
         "figureId": "奥古斯都",
-        "role": "participated"
+        "role": "initiated"
       }
     ],
     "resolvedReferences": [

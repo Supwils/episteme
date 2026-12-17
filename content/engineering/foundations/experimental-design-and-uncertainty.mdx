@@ -3,7 +3,7 @@ title: "实验设计与不确定度：多测几次，究竟多了哪种证据"
 title_en: "Experimental Design and Measurement Uncertainty: What a Test Can Actually Support"
 summary: "从实验单位、配对区组与四点析因表出发，分清处理重复、技术重复、交互与饱和拟合。再计算相关输入和共享校准项怎样进入不确定度，解释独立核对的作用。"
 status: published
-updated: 2026-11-04
+updated: 2026-12-12
 category: 工程基础
 order: 7
 field: 实验设计 · 计量学
@@ -12,7 +12,7 @@ evidence_modes:
   - formal
   - historical-reconstruction
   - observation
-as_of: 2026-11
+as_of: 2026-12
 tags:
   - 实验设计
   - 不确定度
@@ -45,6 +45,16 @@ related:
 若真正关心处理在不同批次中的平均效果，需要在适当设计中有多个独立批次，并使处理比较不会与批次完全混在一起。技术重复、同一实验单位内的子样本和独立处理重复都可以有用，只是各自支持不同的方差和推广范围。
 
 随机化使分配机制可进入推断，并在平均意义上打散未控制差异；它不保证每一次小样本都恰好平衡。区组则利用已知的批次或位置差异安排比较，两者可以同时使用。若某处理在区组内没有对照，再复杂的分析也未必能从数据中分离处理与区组。
+
+### 二十一辆车都在记录速度，算几次试验
+
+斯特恩等人在封闭环路上研究[[traffic-waves|交通拥堵波]]时，把一辆可以自动调节速度的试验车放进车流。实验 A 里共有二十一辆车，研究团队记录了所有车的速度。遇到这样的数据表，先看哪一列发生了研究者主动安排的改变。[6]
+
+论文表 1 有两行都写着试验车的目标速度是每秒 7.50 米。第一段从第 292 秒开始，持续 55 秒，全体车辆在这段时间里的速度标准差是每秒 0.64 米。中间把目标速度改成每秒 8.00 米。第 415 秒恢复原来的设定，又观察了 48 秒，速度标准差是每秒 1.14 米。
+
+看见第二个数比第一个大，就说控制器第二次失灵了，证据还不够。两段开头的车距和速度分布可能不同，观察时长也不同。所有车还在同一个圈里，前车的一次减速会传给后车。即使每辆车每秒各记一笔，第一段就有 1,155 笔记录，也仍然只有一次把这支车队从上一个设定切换到当前设定的过程。
+
+若关心的是这一段车流究竟有多平稳，把全体车辆的速度都用上，恰好能看见波动沿车队传递的过程。若关心在不同车队上采用同一办法平均能改变多少，就要另行安排多轮试验。可以事先约定各轮采用相同长度的观察窗，记录开始时车流已经有多大波动，再把不同设定的先后次序分散到各轮。这样才能把某个设定的效果和“总是排在上一种设定之后”这件事分开。
 
 ## 一个配对区组算例
 
@@ -134,6 +144,7 @@ NASA 的质量保证补充报告第 2.2 节记下两组调查测量。一组测�
 
 1. Fisher, R.A. (1926). [The Arrangement of Field Experiments](https://digital.library.adelaide.edu.au/items/218bf1e2-9ed8-418e-a2b8-f8c41aadda46/full). _Journal of the Ministry of Agriculture of Great Britain_, 33, 503–513；以及1935年 _The Design of Experiments_。
 2. NIST/SEMATECH. [DOE Terminology](https://www.itl.nist.gov/div898/handbook/pri/section7/pri7.htm) 与 [Blocking of Full Factorial Designs](https://www.itl.nist.gov/div898/handbook/pri/section3/pri3333.htm)。区组、编码与混杂。
-3. JCGM. (2008). [Guide to the Expression of Uncertainty in Measurement](https://doi.org/10.59161/JCGM100-2008E). JCGM100:2008，另见[2026年非线性修订](https://doi.org/10.59161/PPDI3267)；[Propagation of Distributions Using a Monte Carlo Method](https://doi.org/10.59161/JCGM101-2008)。本文所有数据与数值预算为自拟。
+3. JCGM. (2008). [Guide to the Expression of Uncertainty in Measurement](https://doi.org/10.59161/JCGM100-2008E). JCGM100:2008，另见[2026 年非线性修订](https://doi.org/10.59161/PPDI3267)和[Propagation of Distributions Using a Monte Carlo Method](https://doi.org/10.59161/JCGM101-2008)。文中的配对区组数据与不确定度预算为教学算例。
 4. Allen, L. et al. (1990). [The Hubble Space Telescope Optical Systems Failure Report](https://ntrs.nasa.gov/citations/19910003124). NASA-TM-103443。
 5. Box, G.E.P., Hunter, J.S. & Hunter, W.G. (2005). _Statistics for Experimenters_, 2nd ed. Wiley。工业实验与效应分析的框架。
+6. Stern, R. E. 等。[Dissipation of stop-and-go waves via control of autonomous vehicles: Field experiments](https://doi.org/10.1016/j.trc.2018.02.005)，*Transportation Research Part C* 89，205–221，2018 年，见第 4 节、表 1 和图 3。每秒一笔为示意采样频率。

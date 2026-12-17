@@ -89,6 +89,7 @@ const nextConfig: NextConfig = {
     ],
     "/world-cuisine/**": ["./content/world-cuisine/guides/*.mdx", "./public/images/manifest.json"],
     "/api/search": ["./generated/corpus.txt", "./generated/corpus-meta.json"],
+    "/new/book": ["./generated/corpus.txt", "./generated/corpus-meta.json"],
     "/search": [
       "./generated/corpus.txt",
       "./generated/corpus-meta.json",
@@ -103,6 +104,7 @@ const nextConfig: NextConfig = {
     // files. Reference source never participates in the deployed application.
     "/**": ["./content-assets/images/*.src.*", "./public/images/*.webp", "./reference/**/*"],
     "/api/search": ["./content/**/*", "./content-assets/**/*", "./public/**/*", "./reference/**/*"],
+    "/new/book": ["./content/**/*", "./content-assets/**/*", "./public/**/*", "./reference/**/*"],
     "/search": ["./content/**/*", "./content-assets/**/*", "./reference/**/*"],
   },
   experimental: {

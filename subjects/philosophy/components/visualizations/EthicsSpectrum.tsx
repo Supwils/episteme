@@ -1,7 +1,10 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { isInOpenDialog } from "@/components/interaction/dialog-events";
+import { lockDocumentScroll } from "@/components/interaction/scroll-lock";
 
 type EthicalTheory = {
   id: string;
@@ -455,27 +458,69 @@ type TrolleyOverlayProps = {
   onClose: () => void;
 };
 
+function useHeldDialog(onClose: () => void) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    const release = lockDocumentScroll(document);
+    const previous = document.activeElement;
+    panel.querySelector<HTMLElement>("[data-dialog-close]")?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (isInOpenDialog(event.target)) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = [...panel.querySelectorAll<HTMLElement>("button, a, input, select, textarea")];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      release();
+      if (previous instanceof HTMLElement) previous.focus();
+    };
+  }, [onClose]);
+  return panelRef;
+}
+
 function TrolleyOverlay({ onClose }: TrolleyOverlayProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="bg-bg-overlay absolute inset-0 z-20 flex items-center justify-center rounded-lg backdrop-blur-sm"
+  const panelRef = useHeldDialog(onClose);
+  return createPortal(
+    <div
+      className="bg-bg-overlay fixed inset-0 z-[400] flex items-end justify-center p-3 sm:items-center sm:p-6"
       onClick={onClose}
     >
-      <motion.div
-        initial={{ scale: 0.92, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.92, opacity: 0 }}
-        transition={{ type: "spring", stiffness: 300, damping: 25 }}
-        className="border-border-faint bg-bg-elevated mx-4 max-h-[80%] w-full max-w-lg overflow-y-auto rounded-lg border p-6"
-        onClick={(e) => e.stopPropagation()}
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ethics-trolley-title"
+        className="border-border-faint bg-bg-elevated max-h-[min(40rem,calc(100dvh-2rem))] w-full max-w-lg overflow-y-auto rounded-lg border p-6"
+        onClick={(event) => event.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="font-display text-fg-primary text-lg font-semibold">电车难题</h3>
+          <h3
+            id="ethics-trolley-title"
+            className="font-display text-fg-primary text-lg font-semibold"
+          >
+            电车难题
+          </h3>
           <button
             type="button"
+            data-dialog-close
             onClick={onClose}
             className="text-fg-disabled hover:text-fg-secondary touch-target cursor-pointer transition-colors"
             aria-label="关闭"
@@ -512,8 +557,9 @@ function TrolleyOverlay({ onClose }: TrolleyOverlayProps) {
             </div>
           ))}
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>,
+    document.body
   );
 }
 
@@ -534,6 +580,7 @@ export default function EthicsSpectrum() {
     setSelectedId(null);
     setShowTrolleyDetail(false);
   }, []);
+  const closeTrolley = useCallback(() => setShowTrolleyOverlay(false), []);
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -611,9 +658,7 @@ export default function EthicsSpectrum() {
           )}
         </AnimatePresence>
 
-        <AnimatePresence>
-          {showTrolleyOverlay && <TrolleyOverlay onClose={() => setShowTrolleyOverlay(false)} />}
-        </AnimatePresence>
+        {showTrolleyOverlay ? <TrolleyOverlay onClose={closeTrolley} /> : null}
       </div>
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

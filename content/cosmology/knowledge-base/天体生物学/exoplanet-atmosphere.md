@@ -4,7 +4,7 @@ title: 系外行星大气探测
 titleEn: Exoplanet Atmosphere Detection
 category: 天体生物学
 tags: [系外行星大气, JWST, 透射光谱, 凌星, 热木星, TRAPPIST-1, 大气逃逸, 大气成分]
-updated: 2026-10-30
+updated: 2026-12-12
 status: published
 ---
 
@@ -57,6 +57,14 @@ TRAPPIST-1的七颗近地球大小行星提供了比较大气保留的机会，�
 热再分配、温室效应与某一波段的吸收要分别计算：大气可以把能量带往夜侧，也会改变发射层温度，不能将CO2的作用简单写成必然让某个滤光片中的日侧亮度变低。
 
 这些结果把问题从"有没有水"推进到"大气如何在红矮星环境中被重建"。若早期逃逸剥光了原生包层，后续大气只能依赖火山与晚期撞击补给；补给速率若低于持续的恒星风与非热逃逸损失，行星会长期处于近真空表面状态。反之，若内部释气足以维持薄 $CO_2$ 或 $N_2$ 大气，热发射与透射约束会落在完全不同的参数空间。TRAPPIST-1 的价值，正在于它把同一恒星下多颗相近质量行星放进受控比较：轨道距离、潮汐锁定状态与辐射剂量呈梯度变化，大气有无与厚薄若出现系统性差异，就能把逃逸理论钉在观测上，而不是停留在单颗行星的个案故事。
+
+### 同在一张图里的四次观测和四套算法
+
+把 TRAPPIST-1 c 的两组“四”分开，比较容易看清一次观测能走多远。[齐巴等人图一](https://www.nature.com/articles/s41586-023-06232-z)叠了四次二次食，每次盯着恒星约 3.2 小时。图上二十八个黑点是按轨道位置分组的平均值。论文还说做了四套独立的数据处理。后一个“四”用来查同一批照片经过不同人处理会差多少，望远镜合计仍只看见四场食。
+
+这颗行星日侧在十五微米附近的光相当于恒星的 421 ± 94 ppm。比起[[what-trappist-1b-loses-behind-its-star|内侧邻居 b 的热辐射]]，它暗得多。较远的轨道本来就少收星光。就算入射能量已经算清，反射走得多和往夜面送得多，都会让白天看起来凉一些。
+
+[后来的相位曲线](https://www.nature.com/articles/s41550-026-02806-9)给出 c 的日侧亮温 369 ± 23 开尔文，夜面也很暗。若要用大气输送大量热量来解释白天的凉意，就得交代那些热量在夜里去了哪里。反光较多的裸露岩面和一层稀薄的富氧大气仍各有余地。单凭这次测光，连有没有那层气体都还难分，更谈不上检出了氧。
 
 ## 大气逃逸：行星宜居性的威胁
 
@@ -163,7 +171,7 @@ Snellen等2010用高分辨率凌星光谱在热木星 HD 209458b 大气中探测
 - Tsai et al. 2023. [Photochemically-produced SO2 in the atmosphere of WASP-39b](https://arxiv.org/abs/2211.10490). 2022预印本，2023刊印。
 - Greene et al. 2023. [Thermal emission from the Earth-sized exoplanet TRAPPIST-1b using JWST](https://doi.org/10.1038/s41586-023-05951-7).
 - Zieba et al. 2023. [No thick carbon dioxide atmosphere on the rocky exoplanet TRAPPIST-1 c](https://doi.org/10.1038/s41586-023-06232-z).
-- Gillon et al. 2025/2026. [First JWST thermal phase curves of temperate terrestrial exoplanets reveal no thick atmosphere around TRAPPIST-1 b and c](https://arxiv.org/abs/2509.02128).
+- Gillon et al. 2026. [No thick atmosphere around TRAPPIST-1 b and c from JWST thermal phase curves](https://www.nature.com/articles/s41550-026-02806-9). Nature Astronomy.
 - Gronoff et al. 2020. [Atmospheric Escape Processes and Planetary Atmospheric Evolution](https://arxiv.org/abs/2003.03231).
 - Gunell et al. 2018. [Why an intrinsic magnetic field does not protect a planet against atmospheric escape](https://doi.org/10.1051/0004-6361/201832934).
 - Owen & Wu 2017. [The evaporation valley in the Kepler planets](https://arxiv.org/abs/1705.10810).

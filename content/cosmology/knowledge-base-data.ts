@@ -997,4 +997,46 @@ export const COSMOLOGY_KB_DATA = [
     titleEn: "Why the Spectrum of S2 Turns Extra Red near the Galactic Black Hole",
     category: "致密天体",
   },
+  {
+    slug: "太阳系--chariklo-rings-in-two-dips",
+    title: "星光暗了两次，为什么不能一边分给一道环？",
+    titleEn: "Two Dips in the Starlight Behind Chariklo",
+    category: "太阳系",
+  },
+  {
+    slug: "宇宙学观测--refsdal-supernova-and-two-discovery-dates",
+    title: "两张超新星照片相隔 396 天，光为什么只晚到 376 天？",
+    titleEn: "Why the Refsdal Delay Differs from the Dates of Discovery",
+    category: "宇宙学观测",
+  },
+  {
+    slug: "恒星物理--rs-puppis-light-echoes-and-a-missing-cycle",
+    title: "尘埃里的光回声，怎么知道漏数了几个周期？",
+    titleEn: "Counting the Missing Cycles in the Light Echoes of RS Puppis",
+    category: "恒星物理",
+  },
+  {
+    slug: "恒星物理--twenty-splittings-inside-a-red-giant",
+    title: "红巨星深处转一圈，表面才转了六分之一圈？",
+    titleEn: "Twenty Frequency Splittings Inside a Red Giant",
+    category: "恒星物理",
+  },
+  {
+    slug: "星际介质--why-the-crab-nebula-points-to-a-later-year",
+    title: "宋人记下的客星，为什么从照片倒推晚了五十多年？",
+    titleEn: "Why the Crab Nebula Points to a Later Year",
+    category: "星际介质",
+  },
+  {
+    slug: "系外行星--what-trappist-1b-loses-behind-its-star",
+    title: "行星躲到恒星背后，望远镜少收了多少光？",
+    titleEn: "The Light Lost When TRAPPIST-1 b Disappears Behind Its Star",
+    category: "系外行星",
+  },
+  {
+    slug: "致密天体--weighing-the-unseen-companion-of-gaia-bh1",
+    title: "同一颗暗伴星，为什么能称出四个太阳和九个太阳？",
+    titleEn: "Weighing the Unseen Companion of Gaia BH1",
+    category: "致密天体",
+  },
 ];

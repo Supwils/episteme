@@ -1,4 +1,4 @@
-import { Texture, TextureLoader } from "three";
+import { ClampToEdgeWrapping, Texture, TextureLoader } from "three";
 import { expect, it, vi } from "vitest";
 import { getPlanetTexture, isPlanetTextureLoading, preloadPlanetTextures } from "./planetTextures";
 
@@ -28,6 +28,20 @@ it("retries a transient texture failure on reentry, never on each frame", () => 
     finish();
     expect(getPlanetTexture("earthDay")).toBe(loaded);
     expect(release).toHaveBeenCalledOnce();
+  } finally {
+    load.mockRestore();
+  }
+});
+
+it("samples the two edges of the ring independently", () => {
+  const strip = new Texture();
+  const load = vi.spyOn(TextureLoader.prototype, "load").mockImplementationOnce((_, resolve) => {
+    resolve?.(strip);
+    return strip;
+  });
+  try {
+    expect(getPlanetTexture("saturnRing")).toBe(strip);
+    expect(strip.wrapS).toBe(ClampToEdgeWrapping);
   } finally {
     load.mockRestore();
   }

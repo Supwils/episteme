@@ -144,6 +144,11 @@
     "e": "0-1背包问题要在承重限制下选出总价值最大的物品组合，每件只能全拿或不拿；本文说明贪心为何失效，并用动态规划手算一张完整的DP表。",
     "d": "computer-science"
   },
+  "/computer-science/algorithms/line-breaking-with-paragraph-costs": {
+    "t": "最后一个词换短了，为什么第一行也跟着变？",
+    "e": "四个英文单词，一行最多六格。两种断法行数相同，长短却差得很远。把每个换行位置连成一张图，就能从最后一行倒着找出整段的排法，再看真实排版怎样照顾字距和断词。",
+    "d": "computer-science"
+  },
   "/computer-science/algorithms/linear-programming": {
     "t": "线性规划",
     "e": "1939年康托罗维奇研究苏联生产调度时提出线性规划，后来Dantzig给出单纯形法；本文讲标准形式、可行域作为多面体的几何，以及单纯形法如何沿边游走。",
@@ -194,6 +199,11 @@
     "e": "并行算法不等于GPU编程，也不是线程越多越快；1974年布伦特的不等式把耗时限制在W/p+S，本文用工作—跨度模型分析，并以前缀和为例说明如何做到工作有效的对数跨度。",
     "d": "computer-science"
   },
+  "/computer-science/algorithms/pinyin-typing-and-candidate-paths": {
+    "t": "多敲一个 bei，输入法为什么把前面两个字也换了？",
+    "e": "把 shi jie bei 的几条候选放在纸上比赛。前两步都领先的“是戒”，为什么会在最后一步输给“世界杯”？",
+    "d": "computer-science"
+  },
   "/computer-science/algorithms/principal-component-analysis": {
     "t": "主成分分析",
     "e": "主成分分析可追溯到1901年皮尔逊，现代形式出自霍特林：寻找数据方差最大的正交方向来降维；本文澄清PCA不是特征选择，并用奇异值分解给出计算流程。",
@@ -227,6 +237,11 @@
   "/computer-science/algorithms/regular-expressions": {
     "t": "正则表达式：匹配哪种文本，承担哪种计算代价",
     "e": "区分搜索与全匹配、状态集合与历史回溯，手算失败输入的组合数量，澄清反向引用、环视、Unicode字符单位，以及格式验证与语法解析的边界。",
+    "d": "computer-science"
+  },
+  "/computer-science/algorithms/reservoir-sampling-live-entries": {
+    "t": "报名还没结束，怎么只留两张签？",
+    "e": "一边接收报名一边抽两个名额。跟着四张签走完十二种可能，看看每个人机会相同为什么还不够。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/sat-solving": {
@@ -287,6 +302,11 @@
   "/computer-science/algorithms/union-find": {
     "t": "并查集：只记住哪些元素已经属于同一组",
     "e": "从集合划分与根到根合并解释按大小、秩和路径压缩，给出完整迭代实现，并用两张图说明删边、路线证据、回滚和持久化的能力边界。",
+    "d": "computer-science"
+  },
+  "/computer-science/algorithms/why-a-map-can-drop-points": {
+    "t": "地图缩小时，哪几个拐点可以省掉？",
+    "e": "沿河散步留下五个坐标。把允许的偏差从一米放宽到一点二米，恰好落在起终点连线上的那个点才被删掉。",
     "d": "computer-science"
   },
   "/computer-science/concepts/abstraction": {
@@ -704,9 +724,19 @@
     "e": "1986年互联网发生拥塞崩溃，吞吐骤降至峰值的0.1%，Van Jacobson随后设计了拥塞控制；本文说明“可靠”不等于不丢包，讲三次握手、序号、确认与重传。",
     "d": "computer-science"
   },
+  "/computer-science/concepts/text-order-in-two-directions": {
+    "t": "从右往左写的名字，旁边的 12 为什么没有倒过来？",
+    "e": "用九张纸片排一行混合文字，跟着 Unicode 的规则挪动空格和数字，再看看编辑器里的光标究竟指向哪里。",
+    "d": "computer-science"
+  },
   "/computer-science/concepts/the-web-and-http": {
     "t": "万维网与 HTTP",
     "e": "1991年8月，伯纳斯-李在CERN托管的第一个公开网页是一份教人使用万维网的说明书；本文澄清万维网不等于互联网，讲URL、HTML、HTTP三个核心构件和HTTP的工作原理。",
+    "d": "computer-science"
+  },
+  "/computer-science/concepts/transparent-pixels-and-color-fringes": {
+    "t": "透明的像素里藏着什么颜色？",
+    "e": "红色贴纸缩小后多出了一圈绿边。只取边缘相邻的两个像素，算清那点绿色从哪里来，又该在哪一步消失。",
     "d": "computer-science"
   },
   "/computer-science/concepts/two-phase-locking": {
@@ -1234,6 +1264,11 @@
     "e": "两千万篇文档里两百毫秒返回排好序的结果，靠的不是更快的服务器，而是倒排索引把扫描变成查表；本文讲Lucene倒排索引的形状，以及词项字典为何用FST而不用哈希表。",
     "d": "computer-science"
   },
+  "/computer-science/systems/matching-song-landmarks-in-noise": {
+    "t": "店里人声嘈杂，手机怎么凭几秒钟认出歌？",
+    "e": "两首候选录音里，一首撞上了六个相同记号，另一首只有四个。把每个记号出现的时间也写下来，四个就能取胜。",
+    "d": "computer-science"
+  },
   "/computer-science/systems/neo4j-property-graph": {
     "t": "Neo4j 属性图：当邻居指针取代 JOIN",
     "e": "用关联表和JOIN存图，每走一跳都要做一次索引查找；属性图数据库让节点直接持有邻居指针。本文澄清图数据库不是会递归的SQL，讲它的磁盘结构和相比JOIN省下的工作。",
@@ -1252,6 +1287,11 @@
   "/computer-science/systems/pastry-2001": {
     "t": "Pastry：前缀表、叶集与邻近集，不是环上的手指",
     "e": "2001年Rowstron与Druschel在Middleware会议上提出Pastry，为每个节点分配128位标识，用前缀表、叶集和邻近集路由；本文说明它不是环上的手指表，并辨析论文测量的范围。",
+    "d": "computer-science"
+  },
+  "/computer-science/systems/postgresql-merge-join-with-duplicate-keys": {
+    "t": "两张清单一合，三笔预约怎么变成了六行？",
+    "e": "沿着图书馆的预约单和馆藏单各走一遍，看看归并连接为什么会退回上一页，执行计划里的行数又在数什么。",
     "d": "computer-science"
   },
   "/computer-science/systems/postgresql-mvcc": {
@@ -1327,6 +1367,11 @@
   "/computer-science/systems/tls-certificate-ecosystem": {
     "t": "TLS 与证书生态：陌生人之间如何建立信任",
     "e": "浏览器几十毫秒内就和陌生服务器共享了一串秘密字节，这背后其实是两个不同的问题：密钥交换与身份认证；本文讲一次握手要协商的三件事，以及TLS 1.3为何能把往返减半。",
+    "d": "computer-science"
+  },
+  "/computer-science/systems/transit-journeys-after-midnight": {
+    "t": "过了午夜，末班车该查哪一天？",
+    "e": "周五的 24 时 12 分和周六的零时 09 分能出现在同一张换乘表上。把两天的班次放回同一条时间轴，再算哪趟赶得上。",
     "d": "computer-science"
   },
   "/computer-science/systems/v8-jit": {

@@ -5,7 +5,7 @@ title: 原子光谱
 period: 1802年 — 至今
 era: modern
 tags: [原子物理, 光谱学, 发射光谱, 吸收光谱, 里德堡公式, 精细结构, 塞曼效应]
-updated: 2026-10-30
+updated: 2026-12-12
 ---
 
 # 原子光谱
@@ -97,6 +97,12 @@ $$
 连接节点：原子光谱 → [[bohr-atom-model|玻尔原子模型]]（光谱的理论解释）；原子光谱 → [[hydrogen-atom-quantum-theory|氢原子的量子理论]]（精确量子计算）；原子光谱 → [[quantum-spin|量子自旋]]（精细结构和反常塞曼效应的来源）
 
 ---
+
+### 只看一条峰，怎样知道发生了频移？
+
+把微波调到一条对称共振峰顶附近。若只看峰顶的信号，它比上次弱了，可能是峰向左挪，也可能是向右挪。换到峰顶两侧各取一点，设两处原来恰好都是峰高的一半。若整条峰向右平移一小段，右边的取样点离新峰顶近了，读数上升，左边则会下降。两边的差给出了移动的方向。
+
+[[cesium-fountain-clock|铯喷泉钟]]可以利用这样的读数来调振荡器。若取样时进入探测区的原子数也会改变，还要把转到目标状态的原子数除以这次探测到的总数。只有把峰高和原子数这两个变化分开，左右比较才有意义。[NIST，铯喷泉的双路探测](https://www.nist.gov/pml/time-and-frequency-division/time-realization/cesium-fountain-atomic-clocks)与[中央条纹两侧取样](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=105262#page=5)
 
 ## 事实卡
 

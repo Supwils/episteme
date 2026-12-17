@@ -35,6 +35,7 @@ export const SECTION_SHELL_PREFIXES: readonly string[] = [
   ...Object.values(APP_URLS),
   "/read",
   "/curiosities",
+  "/new",
 ];
 
 const INTERNAL_PATH_ORIGIN = "https://episteme.invalid";

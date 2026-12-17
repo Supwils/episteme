@@ -303,7 +303,7 @@ chettinad-pepper-chicken|切蒂纳德胡椒鸡|Chettinad pepper chicken|禽肉�
       slug: "west",
       name: "西部 · 古吉拉特、拉贾斯坦、马哈拉施特拉与果阿",
       rows: `
-dhokla|古吉拉特蒸糕|Dhokla|发酵的米豆糊蒸成方糕，淋芥子等调味。常见的黄豌豆粉糕 khaman 属近邻做法。
+dhokla|古吉拉特蒸糕|Dhokla|发酵的米豆糊蒸成方糕，淋芥子等调味。近似的 khaman 常用鹰嘴豆粉，也有把分瓣鹰嘴豆和米一起磨浆的做法。
 thepla|香叶薄饼|Thepla|全麦面团混胡芦巴叶和香料后擀薄烙熟，常配腌菜或酸奶。
 undhiyu|古吉拉特综合蔬菜煲|Undhiyu|小茄子、块根、豆荚等与香辛料合煮，部分版本加炸过的植蔬丸。
 dal-baati-churma|拉贾斯坦豆汤烤饼组合|Dal baati churma|烤硬小麦团配豆汤，另有揉碎烤饼、酥油和糖制成的甜干粉。

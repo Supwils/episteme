@@ -3,7 +3,7 @@ title: "系统工程：把需求、接口与使用证据接成同一个系统"
 title_en: "Systems Engineering: Requirements, Constraints, Verification and Change"
 summary: "以温控箱案例连接任务、功能、时延与功率预算，解释接口、逐层验证确认和版本证据；补硬约束与评分敏感性，纠正系统工程只管组织、确认只在末端的误解。"
 status: published
-updated: 2026-11-04
+updated: 2026-12-12
 category: 信息与机器
 order: 10
 field: 系统工程 · 工程管理
@@ -12,7 +12,7 @@ evidence_modes:
   - historical-reconstruction
   - formal-analysis
   - comparative
-as_of: 2026-09
+as_of: 2026-12
 tags:
   - 系统工程
   - 需求工程
@@ -81,7 +81,15 @@ NASA 公布的 Starliner 调查报告第 3.1 节引用 2019 年无人试飞记�
 
 设温控箱的传感器单独测过，精度够，显示器也能正确呈现新读数。两者接起时，若显示器在通信暂断后仍把旧值标成刚取得的状态，操作员会按错误信息判断里面的物品是否升温。两个分项均可通过，接起来却新增一个必须由两边约定的责任。
 
-[NASA 系统工程手册](https://science.nasa.gov/wp-content/uploads/2023/04/nasa_systems_engineering_handbook_0.pdf#page=105)把端到端试验用来验证接口兼容和系统功能。上例可用一次完整的断连和复接观察代理做法，检查信号是否标为陈旧、恢复后是否真的换成新读数。它覆盖的是这类接口状态，不能借一次成功仪器回连证明全部异常都得到处理。
+[NASA 系统工程手册](https://science.nasa.gov/wp-content/uploads/2023/04/nasa_systems_engineering_handbook_0.pdf#page=105)把端到端试验用来验证接口兼容和系统功能。上例可以让温控箱内的温度在通信中断期间发生变化。先看显示器是否提示读数已过期，再看通信恢复后显示的温度是否真的更新。一次成功的重连只覆盖了这一种异常情况。
+
+### 两次试验都看见了人造星，各能证明什么
+
+发射前，工程师在约翰逊航天中心的低温试验舱里为韦布望远镜准备了「人造星」。[NASA 公布了两条试验光路](https://www.nasa.gov/universe/self-portrait-of-nasas-james-webb-space-telescope-marks-critical-test/)。一种让红外光直接进入主镜中央的后端光学系统，经过第三反射镜和精细转向镜，到达科学仪器。这趟路很短，恰好能检查一件要紧的事。第三反射镜装好以后不能移动，它和仪器对得准吗？
+
+另一种让光先朝副镜走，反射到主镜，再由主镜送向舱顶。舱顶的镜子把光送回来，模拟天上的星光，依次经过主镜、副镜和刚才那段后端光路，才抵达仪器。两次若都拍到清晰的星点，第二次就多给出了主镜、副镜与后端一起工作的证据。若只有第二次模糊，查找原因时还得把试验舱顶的镜子列在新增光路里。
+
+试验光源在发射前会拆掉，主镜两翼又要收起、展开。地面记录证明这套光学系统有能力对准。展开以后到底对到了什么程度，得靠[[webb-mirror-alignment|在太空拍摄真实恒星]]来回答。
 
 ## 证据究竟属于哪一版产品
 

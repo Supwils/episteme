@@ -109,6 +109,12 @@ export const LINGUISTICS_SECTIONS: readonly LinguisticsSectionPlan[] = [
         level: 3,
         bridgeDomains: ["universe-physics", "engineering", "psychology", "anthropology"],
       },
+      {
+        slug: "bai-ma-third-tone-sandhi",
+        title: "单听一声「白马」，能听出说的是「百马」吗",
+        level: 4,
+        bridgeDomains: ["mathematics", "psychology", "education"],
+      },
     ],
   },
   {
@@ -198,6 +204,12 @@ export const LINGUISTICS_SECTIONS: readonly LinguisticsSectionPlan[] = [
         title: "“写了一封信”以后，为什么还能说“没写完”",
         level: 3,
         bridgeDomains: ["literature", "philosophy", "engineering", "economics"],
+      },
+      {
+        slug: "how-we-ask-again",
+        title: "没听清时，为什么有时问「啊」，有时问「谁」",
+        level: 4,
+        bridgeDomains: ["philosophy", "education"],
       },
     ],
   },
@@ -597,6 +609,8 @@ export const LINGUISTICS_RELEASE_WAVES: readonly LinguisticsReleaseWave[] = [
       "how-yinz-became-a-city-word",
       "how-readers-find-words-in-unspaced-chinese",
       "why-du-fu-spring-view-stops-rhyming-in-mandarin",
+      "bai-ma-third-tone-sandhi",
+      "how-we-ask-again",
     ],
   },
 ] as const;

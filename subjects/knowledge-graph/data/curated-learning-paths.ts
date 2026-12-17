@@ -5,6 +5,7 @@ import { LIFE_HISTORY_LEARNING_PATHS } from "./curated-learning-paths-life-histo
 import { DOMAIN_SPINE_LEARNING_PATHS } from "./curated-learning-paths-domain-spines";
 import { COMPLETION_DOMAIN_SPINE_PATHS } from "./curated-learning-paths-domain-spines-completion";
 import { FORMAL_SCIENCE_DOMAIN_SPINE_PATHS } from "./curated-learning-paths-domain-spines-formal";
+import { EVIDENCE_LEARNING_PATHS } from "./curated-learning-paths-evidence";
 
 type EvidenceMode = NonNullable<GraphNode["evidenceMode"]>;
 
@@ -700,6 +701,7 @@ export const CURATED_LEARNING_PATHS: readonly CuratedLearningPath[] = [
   ...DOMAIN_SPINE_LEARNING_PATHS,
   ...COMPLETION_DOMAIN_SPINE_PATHS,
   ...FORMAL_SCIENCE_DOMAIN_SPINE_PATHS,
+  ...EVIDENCE_LEARNING_PATHS,
 ];
 
 export type CuratedCognitiveOverride = {

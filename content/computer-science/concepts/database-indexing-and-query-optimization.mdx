@@ -3,7 +3,7 @@ title: 数据库索引与查询优化
 title_en: Database Indexing and Query Optimization
 summary: "用 B 树页数和执行计划拆解索引的作用，理解覆盖索引、回表、复合索引与基数估计如何影响查询成本。"
 status: published
-updated: 2026-09-07
+updated: 2026-12-12
 category: 系统与架构
 order: 45
 field: 计算机科学 · 数据库
@@ -160,6 +160,14 @@ EXPLAIN SELECT * FROM users WHERE email = 'alice@example.com';
 输出列出访问路径、预计输出行数和节点的估计代价。使用 `EXPLAIN ANALYZE` 会真的执行语句，写入类语句也会产生实际作用。对运行多次的节点，PostgreSQL 将单次平均实际行数列为 `rows`，执行次数列为 `loops`。
 
 官方示例中，嵌套循环内侧的索引扫描平均每次返回 1 行，运行 10 次，共送出 10 行；单次平均耗时 0.003 毫秒，合计约 0.030 毫秒。计划的估计行数也以单次为口径，因此应先用 1 对比估计的 1，再用乘积理解整段工作量。节点耗时也不能逐个相加，父节点时间包含对子计划的调用。[PostgreSQL 18 的执行计划示例](https://www.postgresql.org/docs/18/using-explain.html#USING-EXPLAIN-ANALYZE)
+
+## 已经排好序，能省下多少事
+
+假如两份清单都已按编号排好，各有一万行。第一种情形，每份清单从一到一万各有一笔。第二种情形，两张纸上每一笔都填了同一个编号。两种情况下，按编号做归并连接都省去了额外排序。可要列出所有同号配对，前者只需交出一万行，后者却有一亿行。
+
+[PostgreSQL 的执行计划说明](https://www.postgresql.org/docs/current/using-explain.html)提到另一个容易误读的数字。当外侧同一个编号重复出现，内侧可能退回去，再次交出刚才匹配的那几行。计划里记录的内侧实际行数把再次交出的部分也算进去。看到它超过了表里原有的记录数，先别急着归咎于统计资料过时。
+
+对照[[postgresql-merge-join-with-duplicate-keys|馆藏与预约的归并过程]]，可以分别查三处。排序节点有没有消失，连接节点最后交出多少对，内侧有没有因为同一组重复匹配而多交记录。第一处说的是避免了哪种准备工作，后两处才看得出这次配对究竟有多忙。
 
 ## 慢查询的常见原因
 

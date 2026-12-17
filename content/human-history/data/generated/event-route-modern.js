@@ -86,7 +86,7 @@ export const EVENT_ROUTE_RECORDS = {
     "figureLinks": [
       {
         "figureId": "图森·卢维杜尔",
-        "role": "participated"
+        "role": "influenced"
       }
     ],
     "resolvedReferences": [
@@ -401,7 +401,12 @@ export const EVENT_ROUTE_RECORDS = {
         "description": "进化论问世与墨西哥革命发生于同一时代但不同地区"
       }
     ],
-    "figureLinks": [],
+    "figureLinks": [
+      {
+        "figureId": "达尔文",
+        "role": "initiated"
+      }
+    ],
     "resolvedReferences": [
       {
         "id": "darwin-origin",
@@ -510,12 +515,7 @@ export const EVENT_ROUTE_RECORDS = {
         "description": "明治维新与墨西哥革命发生于同一时代但不同地区"
       }
     ],
-    "figureLinks": [
-      {
-        "figureId": "丰臣秀吉",
-        "role": "participated"
-      }
-    ],
+    "figureLinks": [],
     "resolvedReferences": [
       {
         "id": "gerschenkron-perspective",
@@ -779,7 +779,7 @@ export const EVENT_ROUTE_RECORDS = {
     "figureLinks": [
       {
         "figureId": "孙中山",
-        "role": "initiated"
+        "role": "participated"
       }
     ],
     "resolvedReferences": [
@@ -885,24 +885,7 @@ export const EVENT_ROUTE_RECORDS = {
         "description": "一战爆发与墨西哥革命发生于同一时代但不同地区"
       }
     ],
-    "figureLinks": [
-      {
-        "figureId": "甘地",
-        "role": "opposed"
-      },
-      {
-        "figureId": "爱因斯坦",
-        "role": "initiated"
-      },
-      {
-        "figureId": "居里夫人",
-        "role": "participated"
-      },
-      {
-        "figureId": "南丁格尔",
-        "role": "participated"
-      }
-    ],
+    "figureLinks": [],
     "resolvedReferences": [
       {
         "id": "clark-sleepwalkers",
@@ -1013,12 +996,7 @@ export const EVENT_ROUTE_RECORDS = {
         "description": "十月革命与墨西哥革命发生于同一时代但不同地区"
       }
     ],
-    "figureLinks": [
-      {
-        "figureId": "罗莎·卢森堡",
-        "role": "participated"
-      }
-    ],
+    "figureLinks": [],
     "resolvedReferences": [
       {
         "id": "figes-tragedy",
@@ -1244,16 +1222,7 @@ export const EVENT_ROUTE_RECORDS = {
         "description": "二战爆发与墨西哥革命发生于同一时代但不同地区"
       }
     ],
-    "figureLinks": [
-      {
-        "figureId": "弗莱明",
-        "role": "influenced"
-      },
-      {
-        "figureId": "图灵",
-        "role": "participated"
-      }
-    ],
+    "figureLinks": [],
     "resolvedReferences": [
       {
         "id": "evans-coming",

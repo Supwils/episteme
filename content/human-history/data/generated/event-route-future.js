@@ -282,12 +282,7 @@ export const EVENT_ROUTE_RECORDS = {
     "eraName": "未来展望",
     "eraColor": "#00897B",
     "relatedEvents": [],
-    "figureLinks": [
-      {
-        "figureId": "马斯克",
-        "role": "participated"
-      }
-    ],
+    "figureLinks": [],
     "resolvedReferences": [
       {
         "id": "nasa-moxie",

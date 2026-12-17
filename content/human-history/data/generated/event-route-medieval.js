@@ -188,22 +188,6 @@ export const EVENT_ROUTE_RECORDS = {
       {
         "figureId": "唐太宗",
         "role": "participated"
-      },
-      {
-        "figureId": "武则天",
-        "role": "participated"
-      },
-      {
-        "figureId": "李白",
-        "role": "participated"
-      },
-      {
-        "figureId": "杜甫",
-        "role": "participated"
-      },
-      {
-        "figureId": "鉴真",
-        "role": "participated"
       }
     ],
     "resolvedReferences": [
@@ -371,20 +355,7 @@ export const EVENT_ROUTE_RECORDS = {
         "description": "阿拔斯王朝与阿兹特克帝国发生于同一时代但不同地区"
       }
     ],
-    "figureLinks": [
-      {
-        "figureId": "穆罕默德",
-        "role": "initiated"
-      },
-      {
-        "figureId": "伊本·西那",
-        "role": "participated"
-      },
-      {
-        "figureId": "伊本·鲁世德",
-        "role": "participated"
-      }
-    ],
+    "figureLinks": [],
     "resolvedReferences": [
       {
         "id": "bloom-thought",
@@ -665,12 +636,7 @@ export const EVENT_ROUTE_RECORDS = {
         "description": "宋朝建立与阿兹特克帝国发生于同一时代但不同地区"
       }
     ],
-    "figureLinks": [
-      {
-        "figureId": "朱熹",
-        "role": "participated"
-      }
-    ],
+    "figureLinks": [],
     "resolvedReferences": [
       {
         "id": "kuhn-confucian",
@@ -797,10 +763,6 @@ export const EVENT_ROUTE_RECORDS = {
     "figureLinks": [
       {
         "figureId": "萨拉丁",
-        "role": "participated"
-      },
-      {
-        "figureId": "圣女贞德",
         "role": "participated"
       }
     ],
@@ -992,10 +954,6 @@ export const EVENT_ROUTE_RECORDS = {
         "role": "initiated"
       },
       {
-        "figureId": "郑和",
-        "role": "participated"
-      },
-      {
         "figureId": "忽必烈",
         "role": "participated"
       }
@@ -1132,12 +1090,7 @@ export const EVENT_ROUTE_RECORDS = {
         "description": "黑死病与阿兹特克帝国发生于同一时代但不同地区"
       }
     ],
-    "figureLinks": [
-      {
-        "figureId": "曼萨·穆萨",
-        "role": "participated"
-      }
-    ],
+    "figureLinks": [],
     "resolvedReferences": [
       {
         "id": "mcneil-plagues",
@@ -1341,7 +1294,12 @@ export const EVENT_ROUTE_RECORDS = {
         "description": "马里帝国与阿兹特克帝国发生于同一时代但不同地区"
       }
     ],
-    "figureLinks": [],
+    "figureLinks": [
+      {
+        "figureId": "曼萨·穆萨",
+        "role": "participated"
+      }
+    ],
     "resolvedReferences": [
       {
         "id": "niane-sundiata",

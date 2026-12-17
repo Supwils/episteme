@@ -1,9 +1,9 @@
 ---
 title: "储能：功率、能量与往返效率怎样一起算"
 title_en: "Energy Storage: Batteries, Pumped Hydro and Hydrogen"
-summary: "用完整充放账本和状态方程分清内部容量、可用输出、功率与时长，再检查多日缺口、辅助能耗、补燃边界、周转成本和退化，避免用一个牌铭数字替代系统服务。"
+summary: "地铁旁的电池为什么一天能充进七倍于额定容量的电？从华盛顿地铁的充放电记录和一段假想的五天供电缺口，分清容量、输出功率、时长和往返效率。"
 status: published
-updated: 2026-11-04
+updated: 2026-12-12
 category: 能源与动力
 order: 6
 field: 能源工程 · 储能技术
@@ -12,7 +12,7 @@ evidence_modes:
   - formal-analysis
   - comparative
   - observation
-as_of: 2026-11
+as_of: 2026-12
 tags:
   - 储能
   - 抽水蓄能
@@ -68,9 +68,19 @@ $$
 
 待机自放电、冷却、控制与变流器耗电可继续进入预算，但要说明从哪一个端口扣除。若效率测量已经包含某项辅助耗电，再单列一次就会重复扣减。某时段放电比充电多，也可能只是消耗了期初储能；比较往返效率必须控制初末状态或修正储能变化。
 
-## 五天缺口，不会因为响应很快就变成五小时
+## 为什么一天能充进七倍于电池容量的电
 
-假设系统需要连续补足80MW，持续五天，即120小时，输出端总能量为9600MWh。即使一套储能的功率足够，若其可用输出电量只有400MWh，最多支撑五小时。响应以毫秒还是秒计，不会改变这个能量数量级。
+华盛顿地铁做过一项轨旁储能示范。项目报告第 2 节把四个电池单元的标称能量合起来，约为 378 千瓦时。翻到附录 A，2013 年 10 月 28 日那一行却写着，当天充入 2,685 千瓦时，放出 2,555 千瓦时。只看充入的一列，就有标称容量的 7.1 倍。[6]
+
+白天列车一趟趟进站，[[rail-regenerative-braking|制动时送回线路的电]]可以进电池。接下来有列车用电，电池又能腾出一部分空间。若用一只十升的桶打比方，每次装进五升，再倒出五升，一天来回十四次便能接过七十升水。桶从没装满过。电池的数值多了一层损耗，但道理相通。当天有多少电经过，和某一刻里面有多少电，要从记录上读不同的数。
+
+那天的放电量除以充电量，得到约 95.2%。能把它当作一次充满再放空的往返效率吗？附录这行没有给出当天开始和结束时电池里各有多少电。充入和放出相差 130 千瓦时，其中一部分可能留给了次日。若两次抄表时内部储能刚好相同，还得查清冷却设备的用电计在哪一侧，才能把它和另一处设备的测试结果比较。
+
+把这行数据按小时平均，充电功率只有约 112 千瓦。项目装的却是 2 兆瓦系统。这里的平均值把没有列车进站的时间也分摊进去了，无法说明列车进站那几十秒里，电池最多需要接住多大的功率。要估算这项需求，还得回到每一趟车的充电曲线。
+
+## 五天的缺口，五小时的储能能填多少
+
+另看一个假想系统。连续五天都缺 80 兆瓦，中间没有机会补电，120 小时合计需要补足 9,600 兆瓦时。即使一套储能的功率足够，若可用输出电量只有 400 兆瓦时，最多支撑五小时。地铁旁的电池有机会在两趟车之间交替充放，这里却要靠最初存下来的电一直撑到缺口结束。
 
 反过来，能量足够也未必能处理瞬时峰值。若某时刻缺口120MW，而设备输出上限100MW，不能以“库里还有很多电”为理由宣称满足全部负荷。还可能有并网点、变压器和线路容量限制，必须一起检查。
 
@@ -129,18 +139,21 @@ EIA 按 2019 年申报电量统计，美国公用事业规模电池和抽水蓄�
 
 DOE/EPRI的储能手册与PNNL成本性能评估提供技术和指标框架，使用其数据时必须保留年份、规模与情景。旧报告中的预测值不能被重新包装成当年的实测市场最低价。一个清楚的储能结论应同时回答：何时能输出多少、多久以后用尽、如何补回、损失多少，以及为此付出的完整成本与约束是什么。
 
+> **工程安全提示** 本文仅解释储能系统的计量和评价。电气、储能及水工作业须由具备相应资质的专业人员依当地法规执行。
+
 ## 跨域连接
 
 - **[[power-grid|电网]]**：电网在每个时刻平衡功率，储能又通过状态方程连接不同时间。全年能量富余不能自动补足每一次短缺；功率上限、可充电时段与网络位置都需进入逐时评价，才能把额定容量接到真实供电服务。
 - **[[electrochemistry|电化学]]**：电极反应影响电压、可用容量与退化，系统输出还受变流器和辅助设备限制。电芯实验室指标不能直接替代交流并网端表现；比较化学体系时，应保留温度、倍率、运行窗口和寿命状态，避免把不同边界的峰值混在一起。
 - **[[laws-of-thermodynamics|热力学定律]]**：损耗限制可回收的有用能，但不会给每类技术指定固定效率。电、燃料与外部热输入必须一起入账，初末储能也应可比；这样才能区分真正的往返损耗与漏记能量来源造成的表面高效率。
-- **[[reliability-engineering|可靠性工程]]**：可调度容量取决于设备状态、初始储能与补给机会，不只取决于牌铭MWh。系统在紧缺期能否持续工作，需要考虑故障与共享依赖；日常高可用度或快速响应，也不能独自证明能够覆盖长时间缺口。
+- **[[reliability-engineering|可靠性工程]]**。设备可用时，储能还要有电可放。若两处储能站原本都靠同一条线路在夜间补电，线路中断以后，两座站的设备可以同时完好，第二天却都拿不出计划中的电量。核对备用能力时也要查它们共同依赖的补电条件。
 - **[[externalities|外部性]]**：储能可能改善局部电网与供电服务，但收益能否被项目获得，取决于市场与合同如何定义服务。多项价值可以互补，也可能互相占用资源；评价政策或项目时，应识别谁受益、谁付费，以及相同能力有没有被重复计算。
 
 ## 参考文献
 
 1. Akhil, A.A. et al. (2015). [DOE/EPRI Electricity Storage Handbook in Collaboration with NRECA](https://sandia.gov/ess-ssl/publications/SAND2015-1002.pdf). SAND2015-1002，替代SAND2013-5131。储能技术与系统服务框架。
 2. Viswanathan, V. et al. (2022). [2022 Grid Energy Storage Technology Cost and Performance Assessment](https://www.energy.gov/sites/default/files/2022-09/2022%20Grid%20Energy%20Storage%20Technology%20Cost%20and%20Performance%20Assessment.pdf). PNNL-33283，DOE。历史情景评估，本文未将其成本作为当前报价。
-3. PNNL. [Levelized Cost of Storage Estimates: Methodology and Assumptions](https://www.pnnl.gov/projects/esgc-cost-performance/lcos-estimates)。成本边界、退化与更新假设。本文容量、效率、缺口与成本算例全部为自拟。
+3. PNNL. [Levelized Cost of Storage Estimates: Methodology and Assumptions](https://www.pnnl.gov/projects/esgc-cost-performance/lcos-estimates)。成本边界、退化与更新假设。除华盛顿地铁报告的现场数据外，文中的容量、效率、缺口与成本算例均为自拟。
 4. University of Washington, Clean Energy Institute. [Supercapacitor](https://www.cei.washington.edu/education/science-of-solar/supercapacitor/)。电双层与电场储能机制。
 5. National Renewable Energy Laboratory. [Probabilistic Resource Adequacy Suite v0.6 Model Documentation](https://docs.nlr.gov/docs/fy21osti/79698.pdf)，§3.3。模拟能量有限的储能时，按时间顺序更新充放状态。
+6. Ouattara, M. 与 Yu, J. G. [WMATA Energy Storage Demonstration Project, Final Report](https://www.transit.dot.gov/sites/fta.dot.gov/files/docs/FTA_Report_No._0086_0.pdf)，美国联邦公共交通管理局，2015 年，见第 2 节及附录 A 表 A-1 中 2013 年 10 月 28 日的记录。

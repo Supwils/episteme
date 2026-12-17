@@ -199,6 +199,11 @@
     "e": "小行星带是未能聚成行星的岩质遗留，绝大部分空间空旷，轨道被木星共振抽空。空隙是长期停留被压低，不是从未形成；表面有机分子本身也不足以证明生命。",
     "d": "cosmology"
   },
+  "/cosmology/knowledge-base/太阳系--chariklo-rings-in-two-dips": {
+    "t": "星光暗了两次，为什么不能一边分给一道环？",
+    "e": "韦伯望远镜记录到小天体 Chariklo 两侧的暗影。把曲线上两个凹口放回九年前的地面观测，看看双环的宽度、半径和空隙分别从哪里读出来。",
+    "d": "cosmology"
+  },
   "/cosmology/knowledge-base/太阳系--comets": {
     "t": "彗星",
     "e": "彗星以升华活动显现冰岩小天体的化学与动力学历史；彗核、彗发和两类彗尾需要分开解释。水的同位素会受采样与彗发过程影响，有机原料也不等于生命。",
@@ -449,6 +454,11 @@
     "e": "大麦哲伦云的两颗恒星轮流挡住彼此，光变、谱线与恒星表面亮度怎样合起来给出约五万秒差距？",
     "d": "cosmology"
   },
+  "/cosmology/knowledge-base/宇宙学观测--refsdal-supernova-and-two-discovery-dates": {
+    "t": "两张超新星照片相隔 396 天，光为什么只晚到 376 天？",
+    "e": "大质量星系团将一次爆炸的光分成几路。跟着哈勃的三次回访，试算改用十一月的照片能否量准时间差，再把两条完整的光变曲线叠起来。",
+    "d": "cosmology"
+  },
   "/cosmology/knowledge-base/宇宙学观测--shapley-curtis-1920": {
     "t": "1920 沙普利–柯蒂斯辩论：大银河与岛宇宙怎样在史密森被写成两套账",
     "e": "那一晚把银河尺度和旋涡身份绑成同一道题，两边各有部分真证据和错误假设，并立不是宣判。事后公报是加厚文本，不是当晚逐字稿；当时河外造父变星还没把两套账拆开。",
@@ -664,6 +674,11 @@
     "e": "区分RGB核心氦闪、核心稳定氦燃烧和AGB薄壳热脉冲，再用一次第三浚深与星风预算说明核心增长、表面丰度和元素返还为何不是同一份质量。",
     "d": "cosmology"
   },
+  "/cosmology/knowledge-base/恒星物理--rs-puppis-light-echoes-and-a-missing-cycle": {
+    "t": "尘埃里的光回声，怎么知道漏数了几个周期？",
+    "e": "船尾座 RS 每隔约四十一天半亮一次，周围的尘埃跟着明暗起伏。用一张偏振图把光走的弯路找回来，再看距离拟合为什么在两个地方都像是找到了答案。",
+    "d": "cosmology"
+  },
   "/cosmology/knowledge-base/恒星物理--star-formation": {
     "t": "恒星形成",
     "e": "以自由落体效率和维里参数的具体预算，分开束缚、平衡、形成率与最终转化比例。金斯尺度、吸积、角动量外运及年轻恒星谱类各有几何、时间和观测条件。",
@@ -682,6 +697,11 @@
   "/cosmology/knowledge-base/恒星物理--stellar-structure-hydrostatic-equilibrium": {
     "t": "恒星结构与流体静力平衡",
     "e": "用均匀球的完整压强积分，串起质量连续与静力平衡，再说明状态方程、供能、输运和边界为何仍不可少。支撑条件并不自动保证热平衡、稳定性或唯一的恒星模型。",
+    "d": "cosmology"
+  },
+  "/cosmology/knowledge-base/恒星物理--twenty-splittings-inside-a-red-giant": {
+    "t": "红巨星深处转一圈，表面才转了六分之一圈？",
+    "e": "开普勒只看见一颗星的总亮度，怎样替深藏的氦核量自转？拆读 KIC 4448777 的三座小峰，再给一颗假想恒星装上转速台阶，看测量能否把它找回来。",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/恒星物理--type-ia-supernovae": {
@@ -779,6 +799,11 @@
     "e": "星系形成要解释重子如何在暗物质晕上冷却、成星再停炉，同一初始条件可以长出盘或静默系统。两万亿主要是外推，早期大质量候选还可能被测光红移和活动核污染抬高。",
     "d": "cosmology"
   },
+  "/cosmology/knowledge-base/星际介质--why-the-crab-nebula-points-to-a-later-year": {
+    "t": "宋人记下的客星，为什么从照片倒推晚了五十多年？",
+    "e": "一〇五四年出现的客星，沿着蟹状星云的细丝倒着走，怎么走到了一一〇五年？对读三个时期的地面照片和两种倒推办法，算清一支箭头里的五十年。",
+    "d": "cosmology"
+  },
   "/cosmology/knowledge-base/星际介质--星际介质与分子云": {
     "t": "星际介质与分子云",
     "e": "星际介质冷热多相共存，冷分子云承载许多恒星形成活动，平均密度却不能说明各相的质量和体积。金斯尺度有理想化条件，CO和尘埃示踪也需要化学与辐射模型。",
@@ -847,6 +872,11 @@
   "/cosmology/knowledge-base/系外行星--trappist-1-transit-timing-planet-masses": {
     "t": "行星经过恒星时经常迟到，天文学家为什么用它称重？",
     "e": "TRAPPIST-1 的行星有时提早、有时推迟经过母星。这个微小的时差怎样揭示行星的质量和彼此作用？",
+    "d": "cosmology"
+  },
+  "/cosmology/knowledge-base/系外行星--what-trappist-1b-loses-behind-its-star": {
+    "t": "行星躲到恒星背后，望远镜少收了多少光？",
+    "e": "韦伯拍不到单独的 TRAPPIST-1 b，却在它消失时量出白昼的热辐射。从五次食的误差算起，看看一片裸岩与一层浓雾怎样都能解释两种颜色，为什么还要追看夜面。",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/系外行星--凌星法": {
@@ -937,6 +967,11 @@
   "/cosmology/knowledge-base/致密天体--tidal-disruption-events": {
     "t": "潮汐瓦解事件",
     "e": "TDE由潮汐破坏恒星并使部分碎片回落发光。瓦解与直接俘获的分界依恒星和黑洞自旋；回落幂律有条件，圆化、吸积、外流及再处理使光变不能直接等同于回落率。",
+    "d": "cosmology"
+  },
+  "/cosmology/knowledge-base/致密天体--weighing-the-unseen-companion-of-gaia-bh1": {
+    "t": "同一颗暗伴星，为什么能称出四个太阳和九个太阳？",
+    "e": "盖亚发现一颗像太阳的星每半年绕个弯。按发现论文的表一复算，四个太阳是怎样得来的？再看光谱里最暗的几条线，查一颗普通恒星能不能藏得住。",
     "d": "cosmology"
   },
   "/cosmology/knowledge-base/致密天体--x-ray-binaries": {

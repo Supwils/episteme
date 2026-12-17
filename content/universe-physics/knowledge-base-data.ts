@@ -1261,4 +1261,28 @@ export const UNIVERSE_PHYSICS_KB_DATA = [
     category: "经典物理",
     excerpt: "声学、主动降噪、干涉、波长",
   },
+  {
+    slug: "原子物理--cesium-fountain-clock",
+    title: "铯喷泉钟为什么要把原子往上抛",
+    category: "原子物理",
+    excerpt: "铯喷泉钟、拉姆齐干涉、激光冷却、频率标准、秒",
+  },
+  {
+    slug: "光学--lunar-ranging-and-a-tilted-reflector",
+    title: "月球上的反光板歪了一点，地上的钟怎么看得出来？",
+    category: "光学",
+    excerpt: "月球激光测距、角反射器、天平动、光子计数、测量误差",
+  },
+  {
+    slug: "光学--quartz-between-crossed-polarizers",
+    title: "转动一片岩石，石英为什么一圈暗四回？",
+    category: "光学",
+    excerpt: "偏光显微镜、石英、干涉色、消光、岩石薄片",
+  },
+  {
+    slug: "光学--why-a-moon-halo-has-a-dark-interior",
+    title: "月亮周围的光环，为什么内侧暗了一圈？",
+    category: "光学",
+    excerpt: "月晕、日晕、冰晶、最小偏向角、幻日",
+  },
 ];

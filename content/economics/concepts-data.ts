@@ -9,6 +9,12 @@ export const ECONOMICS_CONCEPTS_DATA = [
     field: "福利与制度推演",
   },
   {
+    slug: "annualized-growth-and-revised-quarterly-gdp",
+    title: "美国一个季度真的少生产了近三分之一吗？",
+    subtitle: "Reading Annualized Quarterly GDP and Its Revisions",
+    field: "实证经济学方法",
+  },
+  {
     slug: "auction-theory",
     title: "拍卖理论",
     subtitle: "Auction Theory",
@@ -133,6 +139,18 @@ export const ECONOMICS_CONCEPTS_DATA = [
     field: "发展经济学",
   },
   {
+    slug: "households-on-the-same-income-scale",
+    title: "一个人年入两万，四口之家要有多少才相当",
+    subtitle: "Putting Households on the Same Income Scale",
+    field: "收入与分配",
+  },
+  {
+    slug: "india-time-diary-and-participation",
+    title: "同一天的家务，怎么既是 305 分钟又是 283 分钟？",
+    subtitle: "Participation and Time Spent in India’s 2024 Time Use Survey",
+    field: "劳动经济学",
+  },
+  {
     slug: "industrial-organization",
     title: "产业组织理论",
     subtitle: "Industrial Organization",
@@ -185,6 +203,12 @@ export const ECONOMICS_CONCEPTS_DATA = [
   },
   { slug: "market-makers", title: "做市商", subtitle: "Market Makers", field: "市场微观结构" },
   {
+    slug: "measuring-rent-for-owner-occupied-homes",
+    title: "房子住了十年没交过房租，物价表为什么还要替它算租金？",
+    subtitle: "Measuring the Rental Value of an Owner-Occupied Home",
+    field: "宏观经济学",
+  },
+  {
     slug: "mechanism-design",
     title: "机制设计",
     subtitle: "Mechanism Design",
@@ -220,6 +244,12 @@ export const ECONOMICS_CONCEPTS_DATA = [
     field: "微观经济学",
   },
   { slug: "order-book", title: "订单簿", subtitle: "The Order Book", field: "市场微观结构" },
+  {
+    slug: "output-per-hour-and-the-workweek",
+    title: "同一季英国的劳动生产率，按人算涨了，按小时算怎么跌了？",
+    subtitle: "Output per Worker and per Hour in the UK’s Fourth Quarter of 2020",
+    field: "劳动经济学与宏观",
+  },
   {
     slug: "phillips-curve",
     title: "菲利普斯曲线",
@@ -276,9 +306,39 @@ export const ECONOMICS_CONCEPTS_DATA = [
   { slug: "stock-valuation", title: "股票估值", subtitle: "Stock Valuation", field: "金融经济学" },
   { slug: "taylor-rule", title: "泰勒规则", subtitle: "The Taylor Rule", field: "宏观经济学" },
   {
+    slug: "tourism-spending-and-domestic-value-added",
+    title: "旅客花掉的一元钱，有多少算在旅游业头上？",
+    subtitle: "Tourism Spending and Domestic Value Added in New Zealand",
+    field: "应用经济学",
+  },
+  {
     slug: "tragedy-of-commons",
     title: "公地悲剧",
     subtitle: "Tragedy of the Commons",
     field: "环境经济学",
+  },
+  {
+    slug: "two-poverty-measures-and-one-population",
+    title: "换一条贫困线，名单上换了多少人？",
+    subtitle: "Two U.S. Poverty Measures and the People Behind the Rates",
+    field: "收入与分配",
+  },
+  {
+    slug: "when-packages-get-smaller",
+    title: "一袋饼干还是十块钱，怎么就涨价了",
+    subtitle: "When Packages Get Smaller",
+    field: "宏观经济学入门",
+  },
+  {
+    slug: "who-counts-as-unemployed",
+    title: "上个月还算失业，这个月怎么从表里消失了",
+    subtitle: "Who Counts as Unemployed?",
+    field: "宏观经济学入门",
+  },
+  {
+    slug: "who-pays-for-actual-individual-consumption",
+    title: "学费由谁交，会改变一国的人均消费吗？",
+    subtitle: "Who Pays for Actual Individual Consumption?",
+    field: "宏观经济学入门",
   },
 ];

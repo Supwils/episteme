@@ -34,6 +34,11 @@
     "e": "街上的阴影、屋里夜间的热和城市死亡统计，各自量到什么？从麦迪逊和纽约的测量看降温措施如何落到居民身上。",
     "d": "earth-science"
   },
+  "/earth-science/climate-risks/what-a-hundred-year-flood-means": {
+    "t": "百年一遇的洪水，明年还能来吗",
+    "e": "追踪爱荷华州锡达河两座水文站的同一场洪水，算出三十年里至少遇到一次的机会，辨清年最大流量、超越概率和实际受淹的区别。",
+    "d": "earth-science"
+  },
   "/earth-science/concepts/atmosphere-structure": {
     "t": "大气层的结构",
     "e": "从探空气球到卫星，沿着实际测量认识大气温度的几次折返，理解气压、成分和太空边界为何要分别描述。",
@@ -207,6 +212,16 @@
   "/earth-science/concepts/water-cycle": {
     "t": "水循环",
     "e": "海洋蒸发来的水怎样到了陆地？循着空气、河流和土壤中的水，读懂流域水量收支，以及降雨正常时地下水为何仍会减少。",
+    "d": "earth-science"
+  },
+  "/earth-science/concepts/when-the-clock-read-235960": {
+    "t": "那一夜，钟面真的走到了二十三点五十九分六十秒",
+    "e": "把二〇一六年跨年的三行报时抄在纸上。国际原子时比协调世界时多出一秒，地球自转的广播改正数却从负变正，两张表怎样对得起来？",
+    "d": "earth-science"
+  },
+  "/earth-science/concepts/why-earliest-sunset-precedes-the-solstice": {
+    "t": "冬至还没到，太阳怎么已经落得晚了",
+    "e": "北纬四十度附近，最早日落、最短白昼和最晚日出隔开了近一个月。用两条纸带拆开白昼的长度和正午在钟面上的位置，再从一根竖杆看见均时差。",
     "d": "earth-science"
   },
   "/earth-science/event-analyses/alaska-1964-good-friday": {
@@ -642,6 +657,11 @@
   "/earth-science/processes/why-a-gap-in-the-surf-can-hide-a-rip-current": {
     "t": "海滩上浪花之间的缺口，为什么会藏着一股离岸流？",
     "e": "从加州海滩的漂流器轨迹看懂碎浪怎样在沙坝缺口中形成离岸流，以及流带如何随地形和来浪变化。",
+    "d": "earth-science"
+  },
+  "/earth-science/processes/why-climate-normals-change": {
+    "t": "同一年怎么既偏暖一点一度，又偏暖一点三度",
+    "e": "香港天文台给 2021 年气温写了两个距平。沿着年报里的括号，找出气候平均值换掉的十年，再算一遍十月大雨怎样和全年少雨同时发生。",
     "d": "earth-science"
   },
   "/earth-science/processes/why-mexico-city-keeps-sinking-after-water-levels-stabilize": {

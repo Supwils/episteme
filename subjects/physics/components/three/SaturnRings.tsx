@@ -60,8 +60,9 @@ export function SaturnRings({
   }, [geometry]);
 
   return (
-    <mesh position={position} rotation={[tilt, 0, 0]} geometry={geometry}>
+    <mesh position={position} rotation={[Math.PI / 2 + tilt, 0, 0]} geometry={geometry}>
       <meshBasicMaterial
+        forceSinglePass
         ref={matRef}
         map={texture}
         side={DoubleSide}

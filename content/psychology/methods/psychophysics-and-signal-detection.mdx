@@ -3,7 +3,7 @@ summary: "从心理测量曲线、击中率和虚报率出发，算出判断标�
 title: 心理物理学与信号检测论
 title_en: Psychophysics and Signal Detection Theory
 status: published
-updated: 2026-11-29
+updated: 2026-12-12
 category: 测量与实验方法
 order: 8
 field: 心理学方法
@@ -80,6 +80,14 @@ d′与c可作为不同模型参数改变，不表示现实人的能力与标准
 
 若误报都需要复核，第二班虽然误报更少，对漏报损失的承担却更大。评估阈值要把命中与虚报条件率换算成目标场所的实际数量，再按后果比较。把实验里各半的试次当成现场频率，会直接改变判断。
 
+### 真正要检出的信号是第二次闪光
+
+在[[one-flash-two-beeps|闪光次数的实验]]里，每轮至少亮一次。若把“屏幕上出现过光”定义为信号，试次里就没有无信号的情形，虚报率也无从计算。罗森塔尔等人把问题改成有没有第二下。真亮两次时答多次算击中，只亮一次时答多次算虚报。现在每个声音条件里都能凑齐四种结果。
+
+第三项实验让六人按正确率领取报酬。无反馈时，安静条件下平均 $d'=2.16$，伴随两声短音时为 0.78，两者相差 1.38。给出反馈时，同样两项变成 2.20 和 1.52，差距缩为 0.68。再把两行相减，声音带来的分辨力损失少了约 0.70。这个差的单位沿用 $d'$，不能读成多答对了七成。[罗森塔尔等人，实验三和图三](https://pmc.ncbi.nlm.nih.gov/articles/PMC2707861/)
+
+论文另有一列容易看反。作者把击中率和虚报率各自对应的正态分位数相加再除以二，记为 β。本文开头的 $c$ 在这个和的前面还带一个负号。作者有时又取绝对值报告偏离程度。绝对值相同的两个人，可能一个偏爱报多次，一个偏爱报一次。要恢复方向，还得看原来的两种回答比例。
+
 ## ROC与AUC：汇总有价值，边界也要保留
 
 固定证据分布、移动阈值，会得到击中率相对虚报率的ROC。等方差正态模型中，同一d′对应一条曲线。AUC可解释为随机抽取一个信号试次与一个无信号试次时，前者证据分数更高的概率，并按约定处理并列；在本模型中为$\Phi(d'/\sqrt2)$，d′为二时约0.9214。
@@ -122,4 +130,5 @@ d′与c可作为不同模型参数改变，不表示现实人的能力与标准
 - Stanislaw, H., and Todorov, N. (1999). Calculation of Signal Detection Theory Measures. *Behavior Research Methods, Instruments, & Computers*, 31, 137–149. [DOI](https://doi.org/10.3758/BF03207704)。
 - Wichmann, F. A., and Hill, N. J. (2001). The Psychometric Function: I. Fitting, Sampling, and Goodness of Fit. *Perception & Psychophysics*, 63, 1293–1313. [DOI](https://doi.org/10.3758/BF03194544)。
 - Hautus, M. J. (1995). Corrections for Extreme Proportions and Their Biasing Effects on Estimated Values of d′. *Behavior Research Methods, Instruments, & Computers*, 27, 46–51. [DOI](https://doi.org/10.3758/BF03203619)。
-- Green, D. M., and Swets, J. A. (1966). *Signal Detection Theory and Psychophysics*. Wiley。本文全部表格、模型数值及损失条件为自拟教学设置。
+- Green, D. M., and Swets, J. A. (1966). *Signal Detection Theory and Psychophysics*. Wiley。本文的班次、损失条件与表格为自拟教学设置。
+- Rosenthal, O., Shimojo, S., & Shams, L. (2009). [Sound-Induced Flash Illusion is Resistant to Feedback Training](https://doi.org/10.1007/s10548-009-0090-9). *Brain Topography*, 21, 185–192.

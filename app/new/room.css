@@ -1,0 +1,263 @@
+.lib-room {
+  --gilt: #f5d398;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", SimSun, serif;
+  --volume: min(19.6vw, 31.4svh, 365px);
+  --room: url(/library/reading-room.webp);
+  position: relative;
+  height: max(100svh, 620px);
+  isolation: isolate;
+  overflow: clip;
+  background:
+    linear-gradient(#0405087a, #08090f16 39%, #09060b15 64%, #10070638 75%, #0d0706d4),
+    var(--room) center top / 100% 107% no-repeat #100c10;
+  color: #ffefd2;
+  font-family: var(--serif);
+  color-scheme: dark;
+}
+
+.lib-room button,
+.lib-room select {
+  cursor: pointer;
+}
+.lib-room :focus-visible {
+  outline: 2px solid #f7ce7d;
+  outline-offset: 5px;
+}
+.lib-room button:disabled {
+  cursor: default;
+  opacity: 0.38;
+}
+.lib-room svg {
+  flex: none;
+}
+
+.lib-dust,
+.lib-dust::before {
+  position: absolute;
+  content: "";
+  inset: 0 0 24%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 25%, #ffe6ab 0, transparent 1.8px) 0 0/317px 210px,
+    radial-gradient(circle at 67% 71%, #ffd890 0, transparent 2px) 0 0/275px 278px,
+    radial-gradient(circle at 37% 64%, #ffe29c 0, transparent 1.3px) 0 0/159px 185px;
+  mask-image: linear-gradient(transparent, #000a 44%, #000 86%, transparent);
+  animation: lib-float 19s ease-in-out infinite alternate;
+}
+.lib-dust::before {
+  inset: 15% 9% 0;
+  animation-duration: 13s;
+  animation-direction: alternate-reverse;
+}
+@keyframes lib-float {
+  to {
+    transform: translate(2vw, -6%);
+    opacity: 0.62;
+  }
+}
+
+.lib-tools {
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 3;
+  margin: 0 auto;
+  width: 93%;
+  padding-top: clamp(12px, 2.4svh, 36px);
+  font: 14px/1.2 var(--font-body);
+  pointer-events: none;
+}
+.lib-tools a,
+.lib-tools button,
+.lib-reader-bar > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  gap: 9px;
+  pointer-events: auto;
+  text-shadow: 0 1px 6px #000;
+  transition: color 0.25s;
+}
+.lib-tools a {
+  margin-right: auto;
+}
+.lib-tools button + button {
+  margin-left: 22px;
+}
+.lib-tools button + button::before {
+  content: "";
+  width: 1px;
+  height: 17px;
+  background: #ffdd9966;
+  margin-right: 13px;
+}
+.lib-tools :is(button, a):hover,
+.lib-reader-bar :is(button, a):hover {
+  color: var(--gilt);
+}
+
+.lib-header {
+  position: absolute;
+  inset: 9.5% 0 auto;
+  text-align: center;
+  z-index: 1;
+}
+.lib-header h1 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.42em;
+  font-size: clamp(38px, min(4.3vw, 6.9svh), 82px);
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  line-height: 1.24;
+  color: #ffe3ab;
+  text-shadow:
+    0 2px 5px #160c05,
+    0 0 32px #ffbd513b;
+}
+.lib-ornament {
+  width: 2.3em;
+  color: #dfb675;
+  mask-image: linear-gradient(90deg, transparent, black 55%);
+}
+.lib-ornament:last-child {
+  transform: rotate(180deg);
+  margin-left: -0.19em;
+}
+.lib-shelves {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(22px, 2.65vw, 55px);
+  margin-top: clamp(10px, 2.1svh, 28px);
+  font-size: clamp(15px, 1.2vw, 21px);
+  letter-spacing: 0.065em;
+  text-shadow:
+    0 2px 5px #000,
+    0 0 14px #000;
+}
+.lib-shelves button {
+  position: relative;
+  padding: 10px 0;
+  color: #f4e8d6;
+  transition: color 0.22s;
+}
+.lib-shelves button:hover,
+.lib-shelves [aria-pressed="true"] {
+  color: #ffd485;
+}
+.lib-shelves [aria-pressed="true"]::before,
+.lib-shelves [aria-pressed="true"]::after {
+  position: absolute;
+  content: "";
+  background: linear-gradient(90deg, transparent, #f5cc85 34% 66%, transparent);
+  inset: auto -10px 0;
+  height: 1px;
+}
+.lib-shelves [aria-pressed="true"]::after {
+  inset: auto calc(50% - 3px) -2.5px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: #ffe09c;
+  box-shadow: 0 0 7px #f3ca7b;
+}
+.lib-shelves label {
+  display: none;
+}
+
+@media (max-width: 930px) {
+  .lib-room {
+    --volume: min(31vw, 30svh);
+  }
+  .lib-room .lib-volume[data-slot="-2"],
+  .lib-room .lib-volume[data-slot="2"] {
+    display: none;
+  }
+  .lib-shelves {
+    gap: 1.9vw;
+    font-size: 14px;
+  }
+}
+@media (max-width: 740px) {
+  .lib-room {
+    --volume: min(55vw, 31svh);
+  }
+  .lib-tools {
+    width: 90%;
+    font-size: 13px;
+  }
+  .lib-header {
+    top: 12%;
+  }
+  .lib-header h1 {
+    font-size: clamp(28px, 8.3vw, 42px);
+    letter-spacing: 0.13em;
+  }
+  .lib-ornament {
+    width: 1.45em;
+  }
+  .lib-shelves button {
+    display: none;
+  }
+  .lib-shelves label {
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    color: var(--gilt);
+  }
+  .lib-shelves label svg {
+    position: absolute;
+    right: 8px;
+    pointer-events: none;
+  }
+  .lib-shelves select {
+    appearance: none;
+    padding: 8px 29px 8px 13px;
+    text-align: center;
+    font-size: 16px;
+    background: #120f13b8;
+    border: 1px solid #e7c79166;
+    border-radius: 4px;
+  }
+  .lib-arrow:first-child {
+    left: 4%;
+  }
+  .lib-arrow:not(:first-child) {
+    right: 4%;
+  }
+  .lib-arrow {
+    background: #0b0606db;
+  }
+}
+@media (orientation: portrait) {
+  .lib-room {
+    --room: url(/library/reading-room-portrait.webp);
+    background-size:
+      auto,
+      100% 104%;
+  }
+}
+@media (max-height: 615px) and (orientation: landscape) {
+  .lib-room {
+    height: max(100svh, 410px);
+    --volume: min(19vw, max(30svh, 116px));
+  }
+  .lib-header {
+    top: 4%;
+  }
+  .lib-header h1 {
+    font-size: 28px;
+  }
+  .lib-shelves {
+    margin-top: 4px;
+  }
+  .lib-shelves select {
+    font-size: 14px;
+    padding-block: 4px;
+  }
+  .lib-actions {
+    flex-direction: row;
+  }
+}

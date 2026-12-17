@@ -2,7 +2,7 @@
 
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type ComponentProps } from "react";
-import { AdditiveBlending, BackSide, type Group, type Mesh } from "three";
+import { AdditiveBlending, DoubleSide, type Group, type Mesh } from "three";
 import content from "@/content/universe-physics/cosmos/T6";
 import { hash01 } from "@/subjects/physics/lib/noise";
 import { StarPoints } from "@/subjects/physics/components/three/StarPoints";
@@ -174,10 +174,13 @@ function rScene(rAU: number): number {
   return 0.1 + 0.85 * (Math.log(1 + rAU) / Math.log(1 + SCENE_AU));
 }
 
-function orbitPos(rAU: number, phase: number, incl: number): [number, number, number] {
-  const r = rScene(rAU);
-  const inclR = (incl * Math.PI) / 180;
-  return [r * Math.cos(phase), r * Math.sin(inclR) * Math.sin(phase) * 0.4, r * Math.sin(phase)];
+// Keep the exhibit's compressed vertical scale. The same transform puts
+// both the orbit line and its body at y = slope * z.
+function orbitFrame(r: number, phase: number, incl: number) {
+  const slope = Math.sin((incl * Math.PI) / 180) * 0.4;
+  const z = r * Math.sin(phase);
+  const pos: [number, number, number] = [r * Math.cos(phase), slope * z, z];
+  return { pos, angle: Math.PI / 2 - Math.atan(slope), stretch: Math.hypot(1, slope) };
 }
 
 export function Tier6Scene({ opacity = 1, ...groupProps }: Props) {
@@ -255,17 +258,18 @@ export function Tier6Scene({ opacity = 1, ...groupProps }: Props) {
       {/* planetary orbits (thin rings) + planet spheres */}
       {PLANETS.map((p) => {
         const r = rScene(p.a);
-        const pos = orbitPos(p.a, p.phase, p.incl);
+        const { pos, angle, stretch } = orbitFrame(r, p.phase, p.incl);
         return (
           <group key={p.id}>
-            <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <mesh rotation-x={angle} scale-y={stretch}>
               <ringGeometry args={[r - 0.0008, r + 0.0008, 96]} />
               <meshBasicMaterial
                 color="#6ad0ff"
                 transparent
                 opacity={0.18 * opacity}
                 depthWrite={false}
-                side={BackSide}
+                side={DoubleSide}
+                forceSinglePass
               />
             </mesh>
             <Planet
@@ -282,7 +286,7 @@ export function Tier6Scene({ opacity = 1, ...groupProps }: Props) {
                 inner={p.rings.inner}
                 outer={p.rings.outer}
                 position={pos}
-                tilt={(p.tilt * Math.PI) / 180 + Math.PI / 2.1}
+                tilt={(p.tilt * Math.PI) / 180}
                 opacity={opacity}
               />
             ) : null}
@@ -292,18 +296,19 @@ export function Tier6Scene({ opacity = 1, ...groupProps }: Props) {
 
       {/* dwarfs — kept as procedural points for now (no textures shipped). */}
       {DWARFS.map((d) => {
-        const pos = orbitPos(d.a, d.phase, d.incl);
         const r = rScene(d.a);
+        const { pos, angle, stretch } = orbitFrame(r, d.phase, d.incl);
         return (
           <group key={d.id}>
-            <mesh rotation={[(Math.PI / 2) * (1 - d.incl / 90), 0, 0]}>
+            <mesh rotation-x={angle} scale-y={stretch}>
               <ringGeometry args={[r - 0.0006, r + 0.0006, 96]} />
               <meshBasicMaterial
                 color="#6ad0ff"
                 transparent
                 opacity={0.08 * opacity}
                 depthWrite={false}
-                side={BackSide}
+                side={DoubleSide}
+                forceSinglePass
               />
             </mesh>
             <mesh position={pos}>
@@ -360,4 +365,8 @@ function buildSolarSystem() {
   return { belt, kuiper };
 }
 
-export { PLANETS as SOLAR_PLANETS, orbitPos as solarOrbitPos };
+export function solarOrbitPos(rAU: number, phase: number, incl: number): [number, number, number] {
+  return orbitFrame(rScene(rAU), phase, incl).pos;
+}
+
+export { PLANETS as SOLAR_PLANETS };

@@ -10,6 +10,10 @@ export interface Backlink {
 export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/anthropology/comparison-and-ethics/collaborative-indigenous-archaeology": [
     {
+      url: "/law/judgment-analyses/awas-tingni-2001-communal-title",
+      title: "伐木许可早已失效，为什么还得给社区划界？",
+    },
+    {
       url: "/anthropology/comparison-and-ethics/informed-consent-in-ethnography",
       title: "民族志中的知情同意",
     },
@@ -24,8 +28,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/anthropology/comparison-and-ethics/excavation-records": [
     {
+      url: "/anthropology/material-culture/a-childs-sock-in-twelve-stripes",
+      title: "埃及出土的一只童袜，多少种颜色要用多少种染料？",
+    },
+    {
+      url: "/human-history/source-analyses/turin-strike-papyrus-upside-down",
+      title: "罢工的记录，为什么有一段写倒了",
+    },
+    {
       url: "/anthropology/prehistory-and-archaeology/stratigraphy-and-context",
       title: "地层与出土情境",
+    },
+    {
+      url: "/human-history/source-analyses/two-ways-to-reckon-fifteen-at-inkawasi",
+      title: "辣椒筐里的一笔减法，为什么到了走廊就倒过来",
     },
     {
       url: "/anthropology/comparison-and-ethics/fieldnotes-and-representation",
@@ -44,6 +60,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/comparison-and-ethics/salvage-ethnography-and-its-limit",
       title: "抢救民族志的限度",
+    },
+    {
+      url: "/world-cuisine/guides/central-asian-pilaf",
+      title: "撒马尔罕的抓饭，为什么锅底的肉到了盘顶",
     },
     {
       url: "/religion/comparative-religion/three-teachings-are-not-one",
@@ -110,6 +130,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "瓦努阿图沙画被擦掉以后，什么还在被传讲",
     },
     {
+      url: "/law/judgment-analyses/delgamuukw-1997-oral-histories",
+      title: "一首歌进了法庭，为什么还要重审土地案？",
+    },
+    {
       url: "/literature/world-traditions/peach-blossom-spring-lost-marks",
       title: "渔人沿路做了标记，为什么还是找不到桃花源？",
     },
@@ -119,6 +143,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/anthropology/comparison-and-ethics/sampling-and-absence": [
+    {
+      url: "/mathematics/paradoxes/bertrands-box",
+      title: "贝特朗盒子悖论",
+    },
     {
       url: "/arts/methods/exhibition-decision-workshop",
       title: "策展推演：两幅画、一段声音与三版展签",
@@ -148,12 +176,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "考古测年",
     },
     {
+      url: "/sociology/methods/counting-who-the-census-missed",
+      title: "两份名单都没有的人，怎么知道漏了几个",
+    },
+    {
       url: "/life-science/species/lepidodendron",
       title: "鳞木",
     },
     {
       url: "/sociology/methods/nyc-311-what-a-report-counts",
       title: "纽约的311响了多少次，究竟说明了什么",
+    },
+    {
+      url: "/sociology/concepts/the-show-someone-wanted-to-see",
+      title: "票都免费送了，为什么想看戏的人还是没来？",
     },
     {
       url: "/anthropology/frontier/climate-archaeology-and-loss",
@@ -164,6 +200,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "陶器与风格",
     },
     {
+      url: "/human-history/source-analyses/a-million-pagodas-and-one-missing-scroll",
+      title: "一百万座小塔，有多少卷印好的经文",
+    },
+    {
+      url: "/human-history/source-analyses/two-entries-for-emily-davison",
+      title: "一九一一年普查之夜，为什么有两个艾米莉",
+    },
+    {
       url: "/world-cuisine/guides/african-staples-and-stews",
       title: "因杰拉、乔洛夫饭与粗麦粒，怎样接住一勺炖汁",
     },
@@ -172,6 +216,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/kinship-and-exchange/kinship-terminology",
       title: "亲属称谓",
+    },
+    {
+      url: "/religion/religious-history/shawwal-crescent-singapore",
+      title: "同一晚观月，新加坡和马来西亚为什么差一天开斋",
     },
     {
       url: "/anthropology/culture-and-method/cultural-relativism-is-a-method",
@@ -223,6 +271,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/anthropology/culture-and-method/ethnography-as-description": [
+    {
+      url: "/philosophy/questions/why-the-bird-at-the-banquet-refused-to-eat",
+      title: "《庄子》里，谁请那只鸟吃了第二次宴席？",
+    },
     {
       url: "/world-cuisine/guides/hunan-chopped-chili-fish-head-and-steam",
       title: "湖南剁椒鱼头，盘底的汁从哪里来？",
@@ -282,6 +334,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/anthropology/frontier/digital-heritage-and-3d-ethics": [
     {
+      url: "/arts/methods/touching-the-museum",
+      title: "把胜利女神缩小到三分之一，手能读出什么",
+    },
+    {
       url: "/anthropology/frontier/climate-archaeology-and-loss",
       title: "气候考古与正在消失的记录",
     },
@@ -312,8 +368,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/anthropology/kinship-and-exchange/gift-and-reciprocity": [
     {
+      url: "/literature/world-traditions/luxun-hometown-invitation",
+      title: "《故乡》里，水生什么时候约了宏儿去玩？",
+    },
+    {
       url: "/anthropology/kinship-and-exchange/property-and-persons",
       title: "财产与人",
+    },
+    {
+      url: "/religion/texts-and-canons/dunhuang-diamond-sutra-dedications",
+      title: "敦煌三卷《金刚经》读到最后，谁想回家",
     },
     {
       url: "/anthropology/kinship-and-exchange/marriage-and-household",
@@ -324,12 +388,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "贾汉吉尔把书递给了谁",
     },
     {
+      url: "/human-history/source-analyses/did-mansa-musa-sit-down-in-cairo",
+      title: "曼萨·穆萨在开罗，究竟有没有坐下来",
+    },
+    {
       url: "/anthropology/kinship-and-exchange/bridewealth-is-not-a-sale",
       title: "聘礼不是买人",
     },
     {
+      url: "/religion/religion-foundations/esther-scroll-two-dates",
+      title: "普珥节为什么从两天的故事读出五个日期",
+    },
+    {
       url: "/religion/religion-and-society/langar-the-common-floor",
       title: "锡克谒师所为什么把饭摆在同一排",
+    },
+    {
+      url: "/arts/traditions/hawaiian-feather-cloak-journey",
+      title: "夏威夷羽毛披风归来时，哪一件披在了人台上",
     },
     {
       url: "/anthropology/material-culture/pot-biography-evidence-casebook",
@@ -350,12 +426,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/anthropology/kinship-and-exchange/kinship-terminology": [
     {
+      url: "/literature/world-traditions/luxun-hometown-invitation",
+      title: "《故乡》里，水生什么时候约了宏儿去玩？",
+    },
+    {
+      url: "/religion/texts-and-canons/two-words-above-one-in-lindisfarne",
+      title: "《林迪斯法恩福音书》里，同一个女孩怎么译了两遍？",
+    },
+    {
       url: "/psychology/phenomena/remembering-names-and-occupations",
       title: "刚认识一个人，为什么记得他的工作却想不起名字",
     },
     {
       url: "/anthropology/kinship-and-exchange/descent-and-alliance",
       title: "继嗣与联姻",
+    },
+    {
+      url: "/human-history/source-analyses/miwnay-and-shayn-in-the-margin",
+      title: "母亲已经落款，女儿在页边又写了什么",
     },
     {
       url: "/anthropology/kinship-and-exchange/bridewealth-is-not-a-sale",
@@ -384,12 +472,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《玩偶之家》里的第二封信解除了什么危机？",
     },
     {
+      url: "/sociology/methods/where-a-migrant-worker-crosses-the-line",
+      title: "每晚都回家吃饭，怎么也算外出务工？",
+    },
+    {
       url: "/anthropology/kinship-and-exchange/bridewealth-is-not-a-sale",
       title: "聘礼不是买人",
     },
     {
       url: "/anthropology/kinship-and-exchange/kinship-terminology",
       title: "亲属称谓",
+    },
+    {
+      url: "/sociology/institutions/who-owns-the-household-phone",
+      title: "全家轮着用一部手机，调查员把它记在谁名下？",
     },
     {
       url: "/law/judgment-analyses/japan-2008-nationality-and-parentage",
@@ -410,7 +506,21 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Mabo v Queensland (No 2) 判决剖析",
     },
   ],
+  "/anthropology/material-culture/a-childs-sock-in-twelve-stripes": [
+    {
+      url: "/anthropology/material-culture/chaine-operatoire-is-a-sequence",
+      title: "操作链是工序",
+    },
+    {
+      url: "/anthropology/material-culture/cloth-and-value",
+      title: "织物与价值",
+    },
+  ],
   "/anthropology/material-culture/chaine-operatoire-is-a-sequence": [
+    {
+      url: "/anthropology/material-culture/a-childs-sock-in-twelve-stripes",
+      title: "埃及出土的一只童袜，多少种颜色要用多少种染料？",
+    },
     {
       url: "/world-cuisine/guides/mongolian-aaruul-and-milk-tea",
       title: "蒙古干乳酪的棱和纹，怎样在干燥以前做出来？",
@@ -418,6 +528,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/world-cuisine/guides/nice-socca-and-copper-pans",
       title: "尼斯的鹰嘴豆薄饼，为什么要烤到起斑？",
+    },
+    {
+      url: "/arts/traditions/hawaiian-feather-cloak-journey",
+      title: "夏威夷羽毛披风归来时，哪一件披在了人台上",
     },
   ],
   "/anthropology/material-culture/cloth-and-value": [
@@ -430,12 +544,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《源氏物语》里，空蝉为什么写了诗却不回信？",
     },
     {
+      url: "/anthropology/material-culture/a-childs-sock-in-twelve-stripes",
+      title: "埃及出土的一只童袜，多少种颜色要用多少种染料？",
+    },
+    {
       url: "/anthropology/kinship-and-exchange/gift-and-reciprocity",
       title: "礼物与互惠",
     },
     {
       url: "/linguistics/history-typology-society/how-yinz-became-a-city-word",
       title: "匹兹堡人怎样把一句“你们”穿在身上",
+    },
+    {
+      url: "/arts/traditions/hawaiian-feather-cloak-journey",
+      title: "夏威夷羽毛披风归来时，哪一件披在了人台上",
+    },
+    {
+      url: "/arts/traditions/inca-all-tocapu-tunic",
+      title: "一件印加短衣上，为什么还织了一件衣服",
     },
   ],
   "/anthropology/material-culture/landscape-and-dwelling": [
@@ -448,6 +574,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "出岛商馆的日簿，记录了怎样一道对外边界？",
     },
     {
+      url: "/law/judgment-analyses/awas-tingni-2001-communal-title",
+      title: "伐木许可早已失效，为什么还得给社区划界？",
+    },
+    {
       url: "/law/judgment-analyses/claude-reyes-2006-state-held-records",
       title: "克洛德·雷耶斯案里，为什么只答复部分资料仍可能侵犯权利？",
     },
@@ -458,6 +588,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/urban-and-heritage/whanganui-river-two-voices",
       title: "旺加努伊河由谁开口说话",
+    },
+    {
+      url: "/law/judgment-analyses/delgamuukw-1997-oral-histories",
+      title: "一首歌进了法庭，为什么还要重审土地案？",
     },
     {
       url: "/political-science/methods/india-village-council-women-water",
@@ -542,6 +676,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "取样与缺失",
     },
     {
+      url: "/philosophy/concepts/one-lump-of-clay-and-every-pot",
+      title: "认得一团泥，就认得天下所有的罐子吗？",
+    },
+    {
       url: "/anthropology/prehistory-and-archaeology/three-age-system-is-not-a-ladder",
       title: "三期论不是世界阶梯",
     },
@@ -554,6 +692,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/material-culture/chaine-operatoire-is-a-sequence",
       title: "操作链是工序",
+    },
+    {
+      url: "/arts/traditions/joseon-moon-jar-joined-halves",
+      title: "朝鲜王朝的月亮罐为什么不太圆",
     },
     {
       url: "/world-cuisine/guides/osaka-kitsune-udon-and-dashi",
@@ -572,6 +714,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "康沃尔肉馅饼的褶边，为什么在侧面？",
     },
     {
+      url: "/arts/architecture/astor-court-transplanted-garden",
+      title: "纽约明轩里的第三座石峰，要走到哪里才看得见",
+    },
+    {
       url: "/world-cuisine/guides/sri-lankan-rice-and-coconut",
       title: "斯里兰卡的一餐里，米怎么变成脆饼、细丝和椰浆饭？",
     },
@@ -582,6 +728,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/material-culture/pottery-and-style",
       title: "陶器与风格",
+    },
+    {
+      url: "/arts/media/trisha-brown-roof-piece",
+      title: "特丽莎·布朗的《屋顶舞》如何把动作传过一条街",
     },
     {
       url: "/world-cuisine/guides/tianjin-jianbing-and-breakfast-stalls",
@@ -610,6 +760,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/world-cuisine/guides/yangzhou-tofu-and-knife-work",
       title: "扬州文思豆腐和大煮干丝，同样切细为何要两口锅？",
+    },
+    {
+      url: "/arts/traditions/inca-all-tocapu-tunic",
+      title: "一件印加短衣上，为什么还织了一件衣服",
     },
     {
       url: "/world-cuisine/guides/flatbreads-of-anatolia-and-caucasus",
@@ -650,6 +804,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "操作链是工序",
     },
     {
+      url: "/arts/traditions/joseon-moon-jar-joined-halves",
+      title: "朝鲜王朝的月亮罐为什么不太圆",
+    },
+    {
       url: "/anthropology/prehistory-and-archaeology/stratigraphy-and-context",
       title: "地层与出土情境",
     },
@@ -679,6 +837,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/anthropology/prehistory-and-archaeology/archaeological-dating": [
+    {
+      url: "/anthropology/material-culture/a-childs-sock-in-twelve-stripes",
+      title: "埃及出土的一只童袜，多少种颜色要用多少种染料？",
+    },
     {
       url: "/universe-physics/knowledge-base/物理学--half-life",
       title: "半衰期：单核的概率尺度与群体的指数衰减",
@@ -728,6 +890,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "三期论不是世界阶梯",
     },
     {
+      url: "/life-science/knowledge-base/植物生物学--when-a-tree-ring-goes-missing",
+      title: "同一块木头，上面三圈，下面怎么有四圈",
+    },
+    {
+      url: "/arts/traditions/inca-all-tocapu-tunic",
+      title: "一件印加短衣上，为什么还织了一件衣服",
+    },
+    {
       url: "/anthropology/material-culture/pot-biography-evidence-casebook",
       title: "一只陶罐的五段履历：器物传记案卷",
     },
@@ -736,6 +906,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/prehistory-and-archaeology/foragers-and-farmers",
       title: "采集者与农人",
+    },
+  ],
+  "/anthropology/prehistory-and-archaeology/casarabe-maize-canals-and-ponds": [
+    {
+      url: "/anthropology/prehistory-and-archaeology/foragers-and-farmers",
+      title: "采集者与农人",
+    },
+    {
+      url: "/anthropology/material-culture/landscape-and-dwelling",
+      title: "景观与居住",
+    },
+  ],
+  "/anthropology/prehistory-and-archaeology/cheese-in-a-perforated-pot": [
+    {
+      url: "/anthropology/material-culture/pottery-and-style",
+      title: "陶器与风格",
+    },
+    {
+      url: "/anthropology/material-culture/pot-biography-evidence-casebook",
+      title: "一只陶罐的五段履历：器物传记案卷",
     },
   ],
   "/anthropology/prehistory-and-archaeology/cities-and-early-states": [
@@ -918,6 +1108,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾味浓酱？",
     },
     {
+      url: "/world-cuisine/guides/french-table-and-service",
+      title: "法国宴席上的一道菜，怎么能同时有好几盘？",
+    },
+    {
       url: "/religion/secularization/france-1905-keeping-use-of-churches",
       title: "法国政教分离以后，旧教堂仍能怎样使用",
     },
@@ -1022,6 +1216,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/anthropology/urban-and-heritage/urban-anthropology": [
     {
+      url: "/law/judgment-analyses/olga-tellis-1985-livelihood-and-eviction",
+      title: "承认生计属于生命权，孟买人行道上的住户为何还要搬？",
+    },
+    {
       url: "/world-cuisine/guides/osaka-kitsune-udon-and-dashi",
       title: "大阪狐狸乌冬的油豆腐，为什么要另锅煮？",
     },
@@ -1036,6 +1234,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/world-cuisine/guides/trinidad-doubles-and-breakfast-stalls",
       title: "为什么特立尼达的早餐摊要用两张软饼托一勺豆？",
+    },
+    {
+      url: "/arts/aesthetics/gates-central-park-walk",
+      title: "走过中央公园的《门》，为什么要抬两次头",
     },
   ],
   "/anthropology/urban-and-heritage/who-owns-the-past": [
@@ -1061,6 +1263,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/arts/aesthetics/aesthetics-taste-judgment": [
+    {
+      url: "/arts/traditions/joseon-moon-jar-joined-halves",
+      title: "朝鲜王朝的月亮罐为什么不太圆",
+    },
     {
       url: "/arts/architecture/urban-public-space",
       title: "城市公共空间：谁能停留、谁被请出去",
@@ -1132,6 +1338,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "浮世绘与江户视觉文化：木版上的浮生",
     },
     {
+      url: "/philosophy/concepts/when-the-listener-becomes-the-instrument",
+      title: "冈仓天心讲伯牙弹琴，为什么让听众做那张琴？",
+    },
+    {
       url: "/arts/aesthetics/kitsch-is-a-judgment",
       title: "媚俗是一个判断",
     },
@@ -1192,6 +1402,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/questions/whether-a-good-life-leaves-room-for-an-unhelpful-hobby",
       title: "一个人事事都选最有益的做法，还能给爱好留多少地方",
+    },
+  ],
+  "/arts/aesthetics/gates-central-park-walk": [
+    {
+      url: "/arts/architecture/urban-public-space",
+      title: "城市公共空间：谁能停留、谁被请出去",
+    },
+    {
+      url: "/arts/aesthetics/public-art-and-monuments",
+      title: "公共艺术与纪念碑：谁被记住，由谁决定",
     },
   ],
   "/arts/aesthetics/iconoclasm-and-censorship": [
@@ -1262,6 +1482,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "欧洲正典及其批评",
     },
     {
+      url: "/sociology/concepts/the-show-someone-wanted-to-see",
+      title: "票都免费送了，为什么想看戏的人还是没来？",
+    },
+    {
       url: "/arts/aesthetics/iconoclasm-and-censorship",
       title: "破坏圣像与审查：图像为何危险",
     },
@@ -1316,6 +1540,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/aesthetics/art-market-and-value",
       title: "艺术市场与价值：杰作的价格是如何被制造出来的",
+    },
+    {
+      url: "/literature/reading-and-reception/pemberley-two-portraits",
+      title: "在彭伯里，伊丽莎白为什么要看两幅达西的画像？",
     },
   ],
   "/arts/aesthetics/patronage-before-the-gallery": [
@@ -1376,6 +1604,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/foundations/readymade-and-the-institution",
       title: "现成品是一件制度事件",
+    },
+  ],
+  "/arts/architecture/astor-court-transplanted-garden": [
+    {
+      url: "/arts/architecture/east-asian-timber-frame",
+      title: "东亚木构：斗拱与院落",
+    },
+    {
+      url: "/arts/architecture/landscape-and-gardens",
+      title: "园林与景观：被设计的自然",
     },
   ],
   "/arts/architecture/building-as-structure": [
@@ -1452,6 +1690,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "柱式、拱与穹顶",
     },
   ],
+  "/arts/architecture/crystal-palace-1851": [
+    {
+      url: "/arts/architecture/sydney-opera-house-spherical-roof",
+      title: "悉尼歌剧院怎样从一个球面取出许多片屋顶",
+    },
+  ],
   "/arts/architecture/east-asian-timber-frame": [
     {
       url: "/religion/religion-and-society/ise-two-sites-one-sanctuary",
@@ -1462,6 +1706,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/architecture/urban-public-space",
       title: "城市公共空间：谁能停留、谁被请出去",
+    },
+    {
+      url: "/mathematics/concepts/area-from-a-walk-around-the-boundary",
+      title: "沿院墙走一圈，怎样从六个坐标算出面积",
+    },
+    {
+      url: "/literature/reading-and-reception/pemberley-two-portraits",
+      title: "在彭伯里，伊丽莎白为什么要看两幅达西的画像？",
     },
   ],
   "/arts/architecture/modernism-and-international-style": [
@@ -1508,6 +1760,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "委托在画廊之前",
     },
   ],
+  "/arts/architecture/sydney-opera-house-spherical-roof": [
+    {
+      url: "/arts/architecture/building-as-structure",
+      title: "建筑作为结构：墙、梁与穹顶",
+    },
+    {
+      url: "/arts/architecture/modernism-and-international-style",
+      title: "现代主义与国际式",
+    },
+  ],
   "/arts/architecture/urban-public-space": [
     {
       url: "/literature/narrative-basics/mrs-dalloway-shared-clocktime",
@@ -1526,8 +1788,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾味浓酱？",
     },
     {
+      url: "/law/judgment-analyses/olga-tellis-1985-livelihood-and-eviction",
+      title: "承认生计属于生命权，孟买人行道上的住户为何还要搬？",
+    },
+    {
       url: "/law/judgment-analyses/grootboom-2000-emergency-housing",
       title: "格鲁特布姆案为什么要求住房计划照顾眼下无处可去的人？",
+    },
+    {
+      url: "/computer-science/systems/transit-journeys-after-midnight",
+      title: "过了午夜，末班车该查哪一天？",
+    },
+    {
+      url: "/sociology/methods/three-answers-that-add-up-to-six",
+      title: "两个人的孤独都得了六分，究竟哪道题答得一样？",
     },
     {
       url: "/engineering/civil/benthemplein-a-square-that-stores-rain",
@@ -1536,6 +1810,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/judgment-analyses/jandheur-1930-custody-of-things",
       title: "让德尔案里，受害者为什么不必先证明司机开得有错？",
+    },
+    {
+      url: "/sociology/institutions/which-empty-homes-are-for-rent",
+      title: "日本统计出九百万套空房，找住处的人能租到多少？",
+    },
+    {
+      url: "/engineering/civil/bus-headways-and-waiting-time",
+      title: "同样一小时六班车，为什么有的站平均要等八分钟？",
+    },
+    {
+      url: "/mathematics/concepts/where-to-put-the-parcel-locker",
+      title: "沿街放一台取件柜，为什么离街心远一点反而省路？",
     },
     {
       url: "/law/judgment-analyses/brown-v-board-equal-protection",
@@ -1586,12 +1872,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "缺失的蓝色：休谟承认的复制原则例外",
     },
     {
+      url: "/computer-science/concepts/transparent-pixels-and-color-fringes",
+      title: "透明的像素里藏着什么颜色？",
+    },
+    {
       url: "/computer-science/concepts/why-screenshots-and-photos-compress-differently",
       title: "为什么截图里的小字适合存成 PNG，而风景照片常用 JPEG？",
     },
     {
       url: "/engineering/energy/austin-light-roof-two-way-metering",
       title: "屋顶换成浅色以后，为什么要读两次电表",
+    },
+    {
+      url: "/chemistry/methods/egyptian-blue-on-the-parthenon",
+      title: "一件白石披风上的蓝，为什么在照片里亮成了白色？",
     },
   ],
   "/arts/foundations/composition-balance": [
@@ -1606,6 +1900,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/traditions/japanese-ukiyoe",
       title: "浮世绘与江户视觉文化：木版上的浮生",
+    },
+    {
+      url: "/computer-science/algorithms/line-breaking-with-paragraph-costs",
+      title: "最后一个词换短了，为什么第一行也跟着变？",
     },
   ],
   "/arts/foundations/line-shape-form": [
@@ -1636,6 +1934,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《拉奥孔》弯回去的右臂",
     },
     {
+      url: "/arts/architecture/astor-court-transplanted-garden",
+      title: "纽约明轩里的第三座石峰，要走到哪里才看得见",
+    },
+    {
+      url: "/philosophy/questions/did-anyone-go-round-the-squirrel",
+      title: "一直看不见松鼠，算绕了它一圈吗？",
+    },
+    {
       url: "/arts/traditions/chinese-painting",
       title: "中国书画：笔墨与意境",
     },
@@ -1657,6 +1963,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/arts/foundations/seeing-and-perception": [
+    {
+      url: "/literature/narrative-basics/saki-open-window-two-stories",
+      title: "《敞开的窗户》里，客人为什么先看讲故事的人？",
+    },
     {
       url: "/arts/methods/las-meninas-close-reading",
       title: "《宫娥》细读：谁在画外观看",
@@ -1689,6 +1999,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/psychology/phenomena/summary-perception-crowd-faces",
       title: "为什么一眼觉得全场在笑，却说不出是谁",
     },
+    {
+      url: "/education/cognition-and-memory/learning-to-tell-painters-apart",
+      title: "怎样认出从未见过的一幅画是谁画的",
+    },
   ],
   "/arts/frontier/climate-risk-cultural-heritage": [
     {
@@ -1698,10 +2012,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/world-cuisine/guides/michelin-guide-and-beyond",
       title: "从米其林星到非遗名录，读懂餐饮信号的四个问题",
-    },
-    {
-      url: "/world-cuisine/guides/french-table-and-service",
-      title: "法国人的美食餐如何分道，家里的炖菜又怎样上桌",
     },
     {
       url: "/world-cuisine/guides/mexican-maize-and-nixtamal",
@@ -1792,6 +2102,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "罗塞塔石碑史料剖析",
     },
     {
+      url: "/arts/traditions/hawaiian-feather-cloak-journey",
+      title: "夏威夷羽毛披风归来时，哪一件披在了人台上",
+    },
+    {
       url: "/arts/aesthetics/art-market-and-value",
       title: "艺术市场与价值：杰作的价格是如何被制造出来的",
     },
@@ -1814,6 +2128,32 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生成艺术与 AI：作者性的新边界",
     },
   ],
+  "/arts/media/atkins-algae-cyanotypes": [
+    {
+      url: "/arts/media/photography-history",
+      title: "摄影史：从达盖尔银版到艺术殿堂",
+    },
+    {
+      url: "/arts/media/photography-medium",
+      title: "摄影作为媒介",
+    },
+  ],
+  "/arts/media/cardiff-forty-part-motet": [
+    {
+      url: "/arts/methods/exhibition-decision-workshop",
+      title: "策展推演：两幅画、一段声音与三版展签",
+    },
+    {
+      url: "/arts/architecture/sacred-spaces",
+      title: "神圣空间：神庙、教堂与清真寺",
+    },
+  ],
+  "/arts/media/ceramics-and-glaze": [
+    {
+      url: "/philosophy/concepts/one-lump-of-clay-and-every-pot",
+      title: "认得一团泥，就认得天下所有的罐子吗？",
+    },
+  ],
   "/arts/media/drawing-and-sketching": [
     {
       url: "/arts/media/textiles-and-fiber-arts",
@@ -1830,6 +2170,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/arts/media/film-and-moving-image": [
     {
+      url: "/mathematics/concepts/when-a-wheel-seems-to-turn-backward",
+      title: "车轮一秒正转两圈多，电影里为什么四秒才倒转一圈？",
+    },
+    {
       url: "/education/education-technology/when-the-university-entered-the-living-room",
       title: "大学搬到客厅以后，谁把一门课撑起来",
     },
@@ -1842,12 +2186,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "看懂了字幕，为什么耳朵还跟不上",
     },
     {
+      url: "/law/judgment-analyses/luth-1958-cinema-boycott",
+      title: "可以批评导演，却不能劝观众别买票吗？",
+    },
+    {
       url: "/linguistics/sounds-and-signs/how-mandarin-puts-a-word-in-focus",
       title: "声调已经在分辨字音，普通话怎样再把一个词说重",
     },
     {
       url: "/linguistics/sounds-and-signs/sign-language-structure",
       title: "手语的空间语法",
+    },
+    {
+      url: "/arts/media/trisha-brown-roof-piece",
+      title: "特丽莎·布朗的《屋顶舞》如何把动作传过一条街",
     },
     {
       url: "/literature/poetics-and-form/drama-and-performance-text",
@@ -1886,6 +2238,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生成艺术与 AI：作者性的新边界",
     },
   ],
+  "/arts/media/joplin-maple-leaf-rag": [
+    {
+      url: "/arts/media/performance-and-body-art",
+      title: "表演与身体艺术：作品是一段时间，不是一件东西",
+    },
+    {
+      url: "/arts/media/sound-and-listening",
+      title: "声音艺术与听觉：没有耳睑的那种感官",
+    },
+  ],
   "/arts/media/painting-media": [
     {
       url: "/arts/media/collage-is-a-construction",
@@ -1897,6 +2259,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/arts/media/performance-and-body-art": [
+    {
+      url: "/arts/media/joplin-maple-leaf-rag",
+      title: "《枫叶拉格》里，右手为什么总像在抢拍",
+    },
     {
       url: "/literature/poetics-and-form/drama-and-performance-text",
       title: "戏剧文本与演出",
@@ -1944,6 +2310,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《神奈川冲浪里》细读：浪比山高之后还看见什么",
     },
     {
+      url: "/religion/texts-and-canons/dunhuang-diamond-sutra-dedications",
+      title: "敦煌三卷《金刚经》读到最后，谁想回家",
+    },
+    {
       url: "/arts/traditions/japanese-ukiyoe",
       title: "浮世绘与江户视觉文化：木版上的浮生",
     },
@@ -1959,11 +2329,35 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/arts/media/collage-is-a-construction",
       title: "拼贴是一种构造",
     },
+    {
+      url: "/mathematics/theorems/burnside-counting-lemma",
+      title: "三红三蓝穿成一圈，翻个面会少掉哪一种花样？",
+    },
+    {
+      url: "/mathematics/concepts/the-half-sheet-that-keeps-its-shape",
+      title: "A4 纸对折以后，为什么还能套进原来的版式？",
+    },
   ],
   "/arts/media/sculpture-materials": [
     {
+      url: "/arts/methods/touching-the-museum",
+      title: "把胜利女神缩小到三分之一，手能读出什么",
+    },
+    {
       url: "/anthropology/material-culture/cochiti-storyteller-children-around-one-voice",
       title: "科契蒂陶塑上的孩子为什么围住讲故事的人",
+    },
+    {
+      url: "/philosophy/concepts/one-lump-of-clay-and-every-pot",
+      title: "认得一团泥，就认得天下所有的罐子吗？",
+    },
+    {
+      url: "/chemistry/methods/egyptian-blue-on-the-parthenon",
+      title: "一件白石披风上的蓝，为什么在照片里亮成了白色？",
+    },
+    {
+      url: "/mathematics/concepts/how-much-to-cut-from-the-corners",
+      title: "纸盒想多装一点，四个角各要剪掉多少？",
     },
   ],
   "/arts/media/sound-and-listening": [
@@ -1972,8 +2366,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《变形记》里，格里高尔的门怎么变成由别人来开？",
     },
     {
+      url: "/literature/narrative-basics/saki-open-window-two-stories",
+      title: "《敞开的窗户》里，客人为什么先看讲故事的人？",
+    },
+    {
       url: "/literature/narrative-basics/mrs-dalloway-shared-clocktime",
       title: "《达洛维夫人》里，同一声钟怎样响进两段人生？",
+    },
+    {
+      url: "/literature/poetics-and-form/bai-juyi-three-pauses-on-the-river",
+      title: "《琵琶行》里，弦停了三回，谁在等谁？",
     },
     {
       url: "/literature/poetics-and-form/du-fu-stone-moat-night-voices",
@@ -1986,6 +2388,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/judgment-analyses/lebach-broadcast-timing-1973",
       title: "莱巴赫案里，一部据实拍摄的节目为什么要暂缓播出？",
+    },
+    {
+      url: "/engineering/civil/room-acoustics",
+      title: "老师停下来了，教室里的声音还会留多久？",
+    },
+    {
+      url: "/psychology/phenomena/when-looking-costs-a-sound",
+      title: "忙着看图的时候，怎么会漏听一声",
     },
     {
       url: "/psychology/phenomena/shared-rhythm-and-cooperation",
@@ -2004,6 +2414,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
       title: "珀金一八五六年的苯胺紫：复活节失败的奎宁凑法与第一种商业合成染料",
+    },
+    {
+      url: "/mathematics/theorems/burnside-counting-lemma",
+      title: "三红三蓝穿成一圈，翻个面会少掉哪一种花样？",
+    },
+  ],
+  "/arts/media/trisha-brown-roof-piece": [
+    {
+      url: "/arts/media/film-and-moving-image",
+      title: "电影与运动影像：静止的画格如何变成运动",
+    },
+    {
+      url: "/arts/media/drawing-and-sketching",
+      title: "素描：一切造型艺术的基础",
     },
   ],
   "/arts/methods/conservation-science": [
@@ -2064,6 +2488,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "赝品考验鉴定",
     },
     {
+      url: "/chemistry/methods/egyptian-blue-on-the-parthenon",
+      title: "一件白石披风上的蓝，为什么在照片里亮成了白色？",
+    },
+    {
       url: "/philosophy/concepts/whether-a-restored-wetland-replaces-what-was-lost",
       title: "一片湿地恢复了原样，先前失去的价值也回来了吗",
     },
@@ -2094,6 +2522,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "策展推演：两幅画、一段声音与三版展签",
     },
     {
+      url: "/philosophy/concepts/when-the-listener-becomes-the-instrument",
+      title: "冈仓天心讲伯牙弹琴，为什么让听众做那张琴？",
+    },
+    {
       url: "/linguistics/history-typology-society/how-yinz-became-a-city-word",
       title: "匹兹堡人怎样把一句“你们”穿在身上",
     },
@@ -2112,6 +2544,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/arts/methods/digital-humanities-art": [
     {
+      url: "/arts/media/atkins-algae-cyanotypes",
+      title: "安娜·阿特金斯怎样把一片海藻折进蓝晒书",
+    },
+    {
       url: "/arts/methods/provenance-and-attribution",
       title: "归属与来源研究：一幅画的履历与它的作者之谜",
     },
@@ -2128,6 +2564,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/methods/conservation-science",
       title: "保护科学：让作品活过时间",
+    },
+    {
+      url: "/arts/media/cardiff-forty-part-motet",
+      title: "卡迪夫的《四十声部经文歌》里，谁在你身边换气",
     },
   ],
   "/arts/methods/formal-analysis": [
@@ -2206,6 +2646,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "视觉文化：从广告到表情包",
     },
     {
+      url: "/arts/traditions/inca-all-tocapu-tunic",
+      title: "一件印加短衣上，为什么还织了一件衣服",
+    },
+    {
       url: "/arts/traditions/chinese-painting",
       title: "中国书画：笔墨与意境",
     },
@@ -2222,8 +2666,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/arts/methods/provenance-and-attribution": [
     {
+      url: "/arts/traditions/han-xizai-night-revels",
+      title: "《韩熙载夜宴图》里，主人为什么出现五次",
+    },
+    {
       url: "/anthropology/frontier/museum-restitution-after-2020s",
       title: "2020年代之后的博物馆归还",
+    },
+    {
+      url: "/arts/media/atkins-algae-cyanotypes",
+      title: "安娜·阿特金斯怎样把一片海藻折进蓝晒书",
     },
     {
       url: "/arts/frontier/museum-restitution-digital-repatriation",
@@ -2240,6 +2692,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/methods/curatorial-practice",
       title: "策展作为论证：展览如何生产艺术史",
+    },
+    {
+      url: "/religion/texts-and-canons/cairo-geniza-two-sides",
+      title: "翻过开罗藏经库的一卷安息日讲稿，为什么会读到水渠",
+    },
+    {
+      url: "/human-history/source-analyses/haitian-declaration-filed-as-a-map",
+      title: "海地的独立宣言，怎么进了地图档案",
     },
     {
       url: "/arts/frontier/heritage-science-imaging",
@@ -2282,12 +2742,30 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "赝品考验鉴定",
     },
     {
+      url: "/human-history/source-analyses/a-million-pagodas-and-one-missing-scroll",
+      title: "一百万座小塔，有多少卷印好的经文",
+    },
+    {
       url: "/anthropology/urban-and-heritage/heritage-and-unesco",
       title: "遗产与联合国教科文组织",
     },
     {
       url: "/arts/aesthetics/art-market-and-value",
       title: "艺术市场与价值：杰作的价格是如何被制造出来的",
+    },
+    {
+      url: "/education/cognition-and-memory/learning-to-tell-painters-apart",
+      title: "怎样认出从未见过的一幅画是谁画的",
+    },
+  ],
+  "/arts/methods/touching-the-museum": [
+    {
+      url: "/arts/aesthetics/museums-and-display",
+      title: "博物馆与展示的政治：谁的故事挂在墙上",
+    },
+    {
+      url: "/arts/methods/curatorial-practice",
+      title: "策展作为论证：展览如何生产艺术史",
     },
   ],
   "/arts/traditions/african-art-modernity": [
@@ -2312,8 +2790,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/arts/traditions/chinese-painting": [
     {
+      url: "/literature/poetics-and-form/bai-juyi-three-pauses-on-the-river",
+      title: "《琵琶行》里，弦停了三回，谁在等谁？",
+    },
+    {
       url: "/arts/foundations/composition-balance",
       title: "构图与平衡",
+    },
+    {
+      url: "/arts/architecture/astor-court-transplanted-garden",
+      title: "纽约明轩里的第三座石峰，要走到哪里才看得见",
     },
     {
       url: "/arts/foundations/perspective-and-space",
@@ -2322,6 +2808,36 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/architecture/landscape-and-gardens",
       title: "园林与景观：被设计的自然",
+    },
+  ],
+  "/arts/traditions/han-xizai-night-revels": [
+    {
+      url: "/arts/methods/formal-analysis",
+      title: "形式分析：如何读一张画",
+    },
+    {
+      url: "/arts/traditions/chinese-painting",
+      title: "中国书画：笔墨与意境",
+    },
+  ],
+  "/arts/traditions/hawaiian-feather-cloak-journey": [
+    {
+      url: "/arts/traditions/indigenous-oceanic-art",
+      title: "大洋洲与原住民艺术：从「原始艺术」标签到当代现场",
+    },
+    {
+      url: "/arts/aesthetics/art-and-skill",
+      title: "技艺之争：艺术何时成为艺术",
+    },
+  ],
+  "/arts/traditions/inca-all-tocapu-tunic": [
+    {
+      url: "/arts/media/textiles-and-fiber-arts",
+      title: "纺织与纤维艺术：图案怎样进入织物",
+    },
+    {
+      url: "/arts/traditions/latin-american-art",
+      title: "拉美艺术：从殖民巴洛克到身份的画布",
     },
   ],
   "/arts/traditions/islamic-visual-culture": [
@@ -2340,6 +2856,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/methods/great-wave-kanagawa-close-reading",
       title: "《神奈川冲浪里》细读：浪比山高之后还看见什么",
+    },
+  ],
+  "/arts/traditions/joseon-moon-jar-joined-halves": [
+    {
+      url: "/arts/aesthetics/what-is-beauty",
+      title: "美是什么：客观之美与趣味判断的千年争论",
+    },
+    {
+      url: "/arts/media/ceramics-and-glaze",
+      title: "陶瓷与釉：火与土的化学",
     },
   ],
   "/arts/traditions/south-asian-sacred-art": [
@@ -2472,6 +2998,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/acids-and-bases",
       title: "酸与碱",
+    },
+    {
+      url: "/chemistry/methods/what-a-refractometer-calls-ten-brix",
+      title: "糖度计显示十度，一公斤果汁里有一百克糖吗？",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--天文光谱学方法",
@@ -3528,6 +4058,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "配位化学",
     },
     {
+      url: "/mathematics/theorems/burnside-counting-lemma",
+      title: "三红三蓝穿成一圈，翻个面会少掉哪一种花样？",
+    },
+    {
       url: "/medicine/concepts/pain-and-analgesia",
       title: "疼痛、镇痛与阿片决策",
     },
@@ -3602,6 +4136,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "21cm 宇宙学与再电离",
     },
     {
+      url: "/anthropology/material-culture/a-childs-sock-in-twelve-stripes",
+      title: "埃及出土的一只童袜，多少种颜色要用多少种染料？",
+    },
+    {
       url: "/cosmology/knowledge-base/宇宙学前沿--dark-matter-direct-detection",
       title: "暗物质直接探测实验",
     },
@@ -3644,6 +4182,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/calvin-benson-14c-path",
       title: "碳路径：棒棒糖里的黑点，怎样变成一条反应路线",
+    },
+    {
+      url: "/chemistry/methods/what-a-refractometer-calls-ten-brix",
+      title: "糖度计显示十度，一公斤果汁里有一百克糖吗？",
     },
     {
       url: "/chemistry/concepts/isotope-pattern-mass-spectrum-workshop",
@@ -3696,6 +4238,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/gas-laws",
       title: "气体定律与理想气体",
+    },
+  ],
+  "/chemistry/concepts/conductivity-and-dissolved-solids": [
+    {
+      url: "/chemistry/concepts/electroanalytical-chemistry",
+      title: "电分析化学",
+    },
+    {
+      url: "/chemistry/concepts/solutions-and-solubility",
+      title: "溶液与溶解度",
+    },
+    {
+      url: "/chemistry/concepts/why-clear-tap-water-leaves-kettle-scale",
+      title: "水龙头里流出的是清水，烧水壶底为什么越积越白？",
     },
   ],
   "/chemistry/concepts/coordination-chemistry": [
@@ -4204,6 +4760,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "同位素峰簇：从峰高推回原子数",
     },
     {
+      url: "/anthropology/prehistory-and-archaeology/cheese-in-a-perforated-pot",
+      title: "一只满是小孔的陶碗，怎么认出它滤过奶酪",
+    },
+    {
       url: "/life-science/species/ambulocetus",
       title: "游走鲸",
     },
@@ -4314,6 +4874,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/frontier/pfas-destruction",
       title: '销毁"永久化学品"：PFAS 处理的技术竞赛与监管摇摆',
+    },
+    {
+      url: "/anthropology/prehistory-and-archaeology/cheese-in-a-perforated-pot",
+      title: "一只满是小孔的陶碗，怎么认出它滤过奶酪",
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
@@ -4550,6 +5114,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "艾林 1935：活化络合物怎样把反应速率写成越过鞍点的统计频率",
     },
     {
+      url: "/arts/media/atkins-algae-cyanotypes",
+      title: "安娜·阿特金斯怎样把一片海藻折进蓝晒书",
+    },
+    {
       url: "/arts/media/printmaking",
       title: "版画与复制技术",
     },
@@ -4592,6 +5160,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/进化专题--眼睛的进化",
       title: "眼睛的进化：从光敏细胞到相机眼",
+    },
+    {
+      url: "/life-science/knowledge-base/植物生物学--chrysanthemums-count-from-dusk",
+      title: "夜里给菊花开一会儿灯，它怎么反倒晚开花",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--宇宙再电离",
@@ -4962,6 +5534,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/chemistry/concepts/redox-reactions": [
     {
+      url: "/arts/media/atkins-algae-cyanotypes",
+      title: "安娜·阿特金斯怎样把一片海藻折进蓝晒书",
+    },
+    {
       url: "/chemistry/figures/lavoisier",
       title: "安托万·拉瓦锡",
     },
@@ -5322,8 +5898,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "星系形成与演化",
     },
     {
+      url: "/cosmology/knowledge-base/系外行星--what-trappist-1b-loses-behind-its-star",
+      title: "行星躲到恒星背后，望远镜少收了多少光？",
+    },
+    {
       url: "/cosmology/knowledge-base/系外行星--planet-transits-and-stellar-spin-direction",
       title: "行星遮住恒星的一角，光谱怎么知道它往哪边走？",
+    },
+    {
+      url: "/chemistry/methods/egyptian-blue-on-the-parthenon",
+      title: "一件白石披风上的蓝，为什么在照片里亮成了白色？",
     },
     {
       url: "/cosmology/knowledge-base/致密天体--s2-extra-redshift-near-the-galactic-black-hole",
@@ -5448,6 +6032,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "一盆淀粉水能慢慢流动，为什么突然受力会变硬",
     },
     {
+      url: "/anthropology/prehistory-and-archaeology/cheese-in-a-perforated-pot",
+      title: "一只满是小孔的陶碗，怎么认出它滤过奶酪",
+    },
+    {
       url: "/life-science/knowledge-base/植物生物学--why-raindrops-roll-dirt-off-lotus-leaves",
       title: "雨点在荷叶上滚成圆珠，为什么还能顺手带走灰尘？",
     },
@@ -5550,6 +6138,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/substances/carbon-allotropes",
       title: "碳的同素异形体",
+    },
+  ],
+  "/chemistry/concepts/why-clear-tap-water-leaves-kettle-scale": [
+    {
+      url: "/chemistry/concepts/conductivity-and-dissolved-solids",
+      title: "同一条河的两份记录，怎么每升差了一百二十一毫克",
     },
   ],
   "/chemistry/figures/berzelius": [
@@ -6012,6 +6606,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "逆合成与反应优化：把目标分子变成可执行路线",
     },
   ],
+  "/chemistry/methods/egyptian-blue-on-the-parthenon": [
+    {
+      url: "/chemistry/concepts/spectroscopy",
+      title: "光谱学",
+    },
+    {
+      url: "/arts/media/sculpture-materials",
+      title: "石雕、青铜与木雕：雕塑材料的逻辑",
+    },
+  ],
   "/chemistry/methods/electron-microscopy-and-surface-analysis": [
     {
       url: "/universe-physics/knowledge-base/量子物理--波粒二象性",
@@ -6276,6 +6880,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/热力学--latent-heat",
       title: "潜热不是热容台阶",
+    },
+  ],
+  "/chemistry/methods/what-a-refractometer-calls-ten-brix": [
+    {
+      url: "/universe-physics/knowledge-base/光学--optical-fiber-and-total-internal-reflection",
+      title: "光纤与全内反射",
+    },
+    {
+      url: "/chemistry/substances/carbohydrates-and-lipids",
+      title: "糖类与脂质",
     },
   ],
   "/chemistry/methods/x-ray-crystallography": [
@@ -8328,10 +8942,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "农业与食品工程：从一粒种子到一顿饭",
     },
     {
-      url: "/world-cuisine/guides/fermented-staples",
-      title: "同样发酵过，因杰拉能夹菜，米豆蒸糕却能立住",
-    },
-    {
       url: "/world-cuisine/guides/indian-regional-kitchens",
       title: "同一勺香料，下在热油里和撒在饭上有什么差别？",
     },
@@ -8342,6 +8952,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/world-cuisine/guides/african-staples-and-stews",
       title: "因杰拉、乔洛夫饭与粗麦粒，怎样接住一勺炖汁",
+    },
+    {
+      url: "/world-cuisine/guides/fermented-staples",
+      title: "因杰拉饼上的小眼睛，能告诉你它卷不卷得起来吗？",
     },
     {
       url: "/chemistry/reactions/organic-synthesis",
@@ -8558,6 +9172,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "输血",
     },
     {
+      url: "/chemistry/methods/what-a-refractometer-calls-ten-brix",
+      title: "糖度计显示十度，一公斤果汁里有一百克糖吗？",
+    },
+    {
       url: "/medicine/diseases/cardiovascular-disease",
       title: "心血管疾病",
     },
@@ -8614,6 +9232,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/foundations/materials-strength",
       title: "材料强度：承载、变形与裂纹要分开判断",
+    },
+    {
+      url: "/arts/traditions/joseon-moon-jar-joined-halves",
+      title: "朝鲜王朝的月亮罐为什么不太圆",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--光学望远镜",
@@ -9024,6 +9646,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/computer-science/algorithms/algorithm-counterexample-casebook": [
     {
+      url: "/philosophy/questions/what-was-outside-anansis-pot",
+      title: "阿南西打破罐子以前，谁已经有了智慧？",
+    },
+    {
       url: "/computer-science/algorithms/minimum-spanning-tree",
       title: "最小生成树：为什么有些贪心选择可以交换证明",
     },
@@ -9035,10 +9661,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/computer-science/algorithms/attention-and-transformers": [
-    {
-      url: "/psychology/phenomena/change-blindness",
-      title: "变化盲视",
-    },
     {
       url: "/philosophy/thinkers/derrida",
       title: "德里达",
@@ -9228,6 +9850,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Tapestry：邻接表、代理路由与就近副本，不是把对象搬到键上",
     },
   ],
+  "/computer-science/algorithms/convex-hull": [
+    {
+      url: "/computer-science/algorithms/why-a-map-can-drop-points",
+      title: "地图缩小时，哪几个拐点可以省掉？",
+    },
+  ],
   "/computer-science/algorithms/convolutional-neural-networks": [
     {
       url: "/cosmology/knowledge-base/宇宙学观测--大型巡天SDSS与DESI",
@@ -9272,10 +9900,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "潮汐瓦解事件",
     },
     {
-      url: "/economics/concepts/gini-coefficient",
-      title: "基尼系数",
-    },
-    {
       url: "/computer-science/algorithms/random-forests",
       title: "随机森林",
     },
@@ -9296,6 +9920,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--大尺度结构形成",
       title: "大尺度结构形成",
+    },
+    {
+      url: "/computer-science/algorithms/why-a-map-can-drop-points",
+      title: "地图缩小时，哪几个拐点可以省掉？",
     },
     {
       url: "/computer-science/algorithms/fast-fourier-transform",
@@ -9324,6 +9952,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "定位点明明落在楼里，地图怎样判断车辆正在走哪条路？",
     },
     {
+      url: "/computer-science/algorithms/pinyin-typing-and-candidate-paths",
+      title: "多敲一个 bei，输入法为什么把前面两个字也换了？",
+    },
+    {
       url: "/mathematics/theorems/binomial-theorem",
       title: "二项式定理",
     },
@@ -9338,6 +9970,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/reinforcement-learning-concept",
       title: "强化学习",
+    },
+    {
+      url: "/mathematics/concepts/the-last-order-you-cannot-pack",
+      title: "四件装和七件装，为什么最后一张接不了的订单是十七件？",
     },
     {
       url: "/computer-science/algorithms/topological-sort",
@@ -9362,6 +9998,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/combinatorics",
       title: "组合数学",
+    },
+    {
+      url: "/computer-science/algorithms/line-breaking-with-paragraph-costs",
+      title: "最后一个词换短了，为什么第一行也跟着变？",
     },
     {
       url: "/computer-science/algorithms/bellman-ford",
@@ -9578,6 +10218,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "霍夫曼编码",
     },
     {
+      url: "/mathematics/concepts/the-last-order-you-cannot-pack",
+      title: "四件装和七件装，为什么最后一张接不了的订单是十七件？",
+    },
+    {
       url: "/computer-science/algorithms/shortest-path-dijkstra",
       title: "最短路径与 Dijkstra 算法",
     },
@@ -9604,6 +10248,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "近似最近邻搜索",
     },
     {
+      url: "/mathematics/concepts/waiting-for-the-last-sticker",
+      title: "六种贴纸，最后一张为什么平均要等六次？",
+    },
+    {
       url: "/philosophy/experiments/ship-of-theseus",
       title: "忒修斯之船",
     },
@@ -9628,6 +10276,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/concepts/order-book",
       title: "订单簿",
+    },
+    {
+      url: "/computer-science/algorithms/pinyin-typing-and-candidate-paths",
+      title: "多敲一个 bei，输入法为什么把前面两个字也换了？",
     },
     {
       url: "/computer-science/algorithms/huffman-coding",
@@ -9712,6 +10364,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "近似算法理论",
     },
   ],
+  "/computer-science/algorithms/line-breaking-with-paragraph-costs": [
+    {
+      url: "/computer-science/algorithms/dynamic-programming",
+      title: "动态规划",
+    },
+    {
+      url: "/computer-science/algorithms/greedy-algorithms",
+      title: "贪心算法",
+    },
+  ],
   "/computer-science/algorithms/linear-programming": [
     {
       url: "/computer-science/algorithms/knapsack-problem",
@@ -9782,6 +10444,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "GFS：单主节点、大块与可忍受的不一致",
     },
   ],
+  "/computer-science/algorithms/matching-algorithms": [
+    {
+      url: "/mathematics/theorems/hall-marriage-theorem",
+      title: "五组人约五个时段，为什么每组都有空却排不下？",
+    },
+  ],
   "/computer-science/algorithms/minimum-spanning-tree": [
     {
       url: "/computer-science/algorithms/union-find",
@@ -9804,6 +10472,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学基础--暗能量与状态方程",
       title: "暗能量与状态方程",
+    },
+    {
+      url: "/computer-science/algorithms/reservoir-sampling-live-entries",
+      title: "报名还没结束，怎么只留两张签？",
     },
     {
       url: "/mathematics/concepts/ergodic-theory",
@@ -9844,6 +10516,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/pioneers/geoffrey-hinton",
       title: "杰弗里·辛顿",
+    },
+    {
+      url: "/mathematics/concepts/waiting-for-the-last-sticker",
+      title: "六种贴纸，最后一张为什么平均要等六次？",
     },
     {
       url: "/chemistry/figures/robert-woodward",
@@ -9932,6 +10608,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "人体生理系统概览：稳态如何把你维持在'活着'的窄缝里",
     },
     {
+      url: "/mathematics/concepts/network-science",
+      title: "网络科学",
+    },
+    {
       url: "/medicine/figures/william-harvey",
       title: "威廉·哈维",
     },
@@ -9996,6 +10676,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/experiments/sternberg-1966",
       title: "斯特恩伯格 1966：刚记住的数字，查一个还要多久？",
+    },
+  ],
+  "/computer-science/algorithms/pinyin-typing-and-candidate-paths": [
+    {
+      url: "/computer-science/algorithms/heaps-and-priority-queues",
+      title: "堆与优先队列",
+    },
+    {
+      url: "/computer-science/concepts/natural-language-processing",
+      title: "自然语言处理",
     },
   ],
   "/computer-science/algorithms/principal-component-analysis": [
@@ -10244,6 +10934,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "自动机与形式语言",
     },
   ],
+  "/computer-science/algorithms/reservoir-sampling-live-entries": [
+    {
+      url: "/computer-science/algorithms/streaming-algorithms",
+      title: "流算法与草图",
+    },
+    {
+      url: "/computer-science/algorithms/monte-carlo-methods",
+      title: "蒙特卡洛方法",
+    },
+  ],
   "/computer-science/algorithms/sat-solving": [
     {
       url: "/computer-science/theory/parameterized-complexity",
@@ -10286,6 +10986,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "群",
     },
     {
+      url: "/mathematics/theorems/burnside-counting-lemma",
+      title: "三红三蓝穿成一圈，翻个面会少掉哪一种花样？",
+    },
+    {
       url: "/computer-science/pioneers/stephen-cook",
       title: "斯蒂芬·库克",
     },
@@ -10304,6 +11008,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "多头绒泡菌",
     },
     {
+      url: "/computer-science/systems/transit-journeys-after-midnight",
+      title: "过了午夜，末班车该查哪一天？",
+    },
+    {
       url: "/computer-science/concepts/routing-and-switching",
       title: "路由与交换",
     },
@@ -10314,6 +11022,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/paradoxes/why-a-new-road-can-make-every-trip-longer",
       title: "新路明明可以不走，为什么通车后大家还是更慢",
+    },
+    {
+      url: "/computer-science/algorithms/line-breaking-with-paragraph-costs",
+      title: "最后一个词换短了，为什么第一行也跟着变？",
     },
     {
       url: "/computer-science/algorithms/minimum-spanning-tree",
@@ -10348,8 +11060,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "二分查找：先确定边界的含义，再把区间减半",
     },
     {
+      url: "/medicine/public-health/who-fell-below-the-framingham-risk-line",
+      title: "十年里发生冠心病事件的 677 人，为什么有 571 人落在线下",
+    },
+    {
+      url: "/law/judgment-analyses/feist-1991-telephone-directory",
+      title: "四个虚构用户都抄走了，电话簿公司为什么还会败诉？",
+    },
+    {
       url: "/computer-science/algorithms/convex-hull",
       title: "凸包算法",
+    },
+    {
+      url: "/mathematics/concepts/where-to-put-the-parcel-locker",
+      title: "沿街放一台取件柜，为什么离街心远一点反而省路？",
+    },
+  ],
+  "/computer-science/algorithms/streaming-algorithms": [
+    {
+      url: "/computer-science/algorithms/reservoir-sampling-live-entries",
+      title: "报名还没结束，怎么只留两张签？",
     },
   ],
   "/computer-science/algorithms/string-matching": [
@@ -10422,6 +11152,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "最小生成树：为什么有些贪心选择可以交换证明",
     },
   ],
+  "/computer-science/algorithms/why-a-map-can-drop-points": [
+    {
+      url: "/computer-science/algorithms/divide-and-conquer",
+      title: "分治算法",
+    },
+    {
+      url: "/computer-science/algorithms/convex-hull",
+      title: "凸包算法",
+    },
+  ],
   "/computer-science/concepts/abstraction": [
     {
       url: "/computer-science/theory/saltzer-reed-clark-1984",
@@ -10470,6 +11210,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/networking-protocols",
       title: "网络协议栈 TCP/IP",
+    },
+    {
+      url: "/philosophy/questions/why-an-abridgment-can-be-harder-to-read",
+      title: "伊本·赫勒敦嫌书太多，怎么又嫌简本太短？",
     },
     {
       url: "/human-history/knowledge/文明--伊斯兰文明",
@@ -10692,6 +11436,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "埃德加·科德",
     },
     {
+      url: "/human-history/source-analyses/two-ways-to-reckon-fifteen-at-inkawasi",
+      title: "辣椒筐里的一笔减法，为什么到了走廊就倒过来",
+    },
+    {
+      url: "/computer-science/systems/postgresql-merge-join-with-duplicate-keys",
+      title: "两张清单一合，三笔预约怎么变成了六行？",
+    },
+    {
       url: "/computer-science/concepts/databases-transactions",
       title: "数据库与事务",
     },
@@ -10818,6 +11570,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/computer-science/concepts/computer-graphics": [
     {
+      url: "/mathematics/concepts/when-a-wheel-seems-to-turn-backward",
+      title: "车轮一秒正转两圈多，电影里为什么四秒才倒转一圈？",
+    },
+    {
       url: "/mathematics/mathematicians/chern",
       title: "陈省身",
     },
@@ -10870,6 +11626,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "斯托克斯定理",
     },
     {
+      url: "/computer-science/concepts/transparent-pixels-and-color-fringes",
+      title: "透明的像素里藏着什么颜色？",
+    },
+    {
       url: "/mathematics/concepts/differential-geometry",
       title: "微分几何",
     },
@@ -10888,6 +11648,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/signal-processing",
       title: "信号处理",
+    },
+    {
+      url: "/mathematics/concepts/the-half-sheet-that-keeps-its-shape",
+      title: "A4 纸对折以后，为什么还能套进原来的版式？",
     },
     {
       url: "/computer-science/concepts/gpu-and-parallel-computing",
@@ -11074,6 +11838,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "数字人文与艺术史：当计算机开始读画",
     },
     {
+      url: "/life-science/knowledge-base/进化专题--bee-dances-over-water",
+      title: "同样飞过一百米，蜜蜂为什么把湖面那一段跳短了",
+    },
+    {
       url: "/computer-science/algorithms/network-flow",
       title: "网络流",
     },
@@ -11092,6 +11860,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/art",
       title: "艺术",
+    },
+    {
+      url: "/world-cuisine/guides/fermented-staples",
+      title: "因杰拉饼上的小眼睛，能告诉你它卷不卷得起来吗？",
     },
     {
       url: "/philosophy/concepts/perception",
@@ -11388,6 +12160,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/computer-science/concepts/data-structures": [
     {
+      url: "/mathematics/paradoxes/bertrands-box",
+      title: "贝特朗盒子悖论",
+    },
+    {
       url: "/computer-science/algorithms/union-find",
       title: "并查集：只记住哪些元素已经属于同一组",
     },
@@ -11436,6 +12212,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/big-data-systems",
       title: "大数据系统",
+    },
+    {
+      url: "/sociology/methods/counting-who-the-census-missed",
+      title: "两份名单都没有的人，怎么知道漏了几个",
+    },
+    {
+      url: "/computer-science/systems/postgresql-merge-join-with-duplicate-keys",
+      title: "两张清单一合，三笔预约怎么变成了六行？",
     },
     {
       url: "/computer-science/pioneers/michael-stonebraker",
@@ -11522,6 +12306,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/deadlock-conditions",
       title: "死锁不是饥饿，也不是活锁",
+    },
+    {
+      url: "/law/judgment-analyses/digilandmall-2005-online-price-error",
+      title: "网站把打印机标到六十六元，买家什么时候看出了错？",
     },
     {
       url: "/computer-science/concepts/microservices-architecture",
@@ -12078,6 +12866,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "火星气候轨道器：地面文件里的磅力秒",
     },
     {
+      url: "/political-science/institutions/the-last-house-seat-2020",
+      title: "纽约州离美国众议院的最后一席，为什么差了八十九人",
+    },
+    {
+      url: "/mathematics/concepts/area-from-a-walk-around-the-boundary",
+      title: "沿院墙走一圈，怎样从六个坐标算出面积",
+    },
+    {
       url: "/computer-science/algorithms/bellman-ford",
       title: "Bellman–Ford：标签修正、负环证据与有限距离",
     },
@@ -12394,8 +13190,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "艾伦·凯",
     },
     {
+      url: "/arts/methods/touching-the-museum",
+      title: "把胜利女神缩小到三分之一，手能读出什么",
+    },
+    {
       url: "/philosophy/isms/transhumanism",
       title: "超人类主义",
+    },
+    {
+      url: "/computer-science/concepts/text-order-in-two-directions",
+      title: "从右往左写的名字，旁边的 12 为什么没有倒过来？",
     },
     {
       url: "/philosophy/schools/continental-philosophy",
@@ -12408,6 +13212,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/economists/douglass-north",
       title: "道格拉斯·诺思",
+    },
+    {
+      url: "/education/education-technology/lecture-playback-speed",
+      title: "二倍速听一节课，省下的时间算在哪里",
     },
     {
       url: "/universe-physics/knowledge-base/应用物理--why-electronic-paper-keeps-the-last-page",
@@ -12428,6 +13236,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/machines/interlocking-brick-contact-geometry",
       title: "积木底下的空管怎样抓住另一块积木",
+    },
+    {
+      url: "/psychology/phenomena/when-looking-costs-a-sound",
+      title: "忙着看图的时候，怎么会漏听一声",
     },
     {
       url: "/philosophy/thinkers/merleau-ponty",
@@ -12495,6 +13307,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/computer-science/concepts/information-retrieval-and-search": [
+    {
+      url: "/computer-science/systems/matching-song-landmarks-in-noise",
+      title: "店里人声嘈杂，手机怎么凭几秒钟认出歌？",
+    },
     {
       url: "/philosophy/experiments/gettier-problem",
       title: "盖梯尔问题",
@@ -12570,6 +13386,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/sharding-versus-replication",
       title: "分片不是复制",
+    },
+    {
+      url: "/engineering/machines/four-coats-and-littles-law",
+      title: "寄存处一小时收了四件外套，平均挂着几件？",
     },
     {
       url: "/economics/case-studies/euro-area-fiscal-rules-energy-transition-2026",
@@ -12828,6 +13648,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生成艺术与 AI：作者性的新边界",
     },
     {
+      url: "/medicine/public-health/who-fell-below-the-framingham-risk-line",
+      title: "十年里发生冠心病事件的 677 人，为什么有 571 人落在线下",
+    },
+    {
       url: "/philosophy/concepts/practical-wisdom",
       title: "实践智慧",
     },
@@ -12926,6 +13750,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/contemporary-edges/distant-reading",
       title: "远读与数字人文",
+    },
+    {
+      url: "/education/cognition-and-memory/learning-to-tell-painters-apart",
+      title: "怎样认出从未见过的一幅画是谁画的",
     },
     {
       url: "/philosophy/concepts/justice",
@@ -13550,10 +14378,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "教育技术记录了什么",
     },
     {
-      url: "/education/education-technology/open-resources-are-not-neutral",
-      title: "开放资源不是中立",
-    },
-    {
       url: "/law/frontier/cross-border-data-governance",
       title: "跨境数据治理：云端的一份数据同时服从几套主权",
     },
@@ -13612,6 +14436,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/education-technology/learning-analytics-are-inferences",
       title: "学习分析：从一次点击到一项决定，中间有什么模型",
+    },
+    {
+      url: "/education/education-technology/open-resources-are-not-neutral",
+      title: "一本开放教材，谁能把它改成本班用得上的书",
     },
     {
       url: "/medicine/concepts/medical-genetics-and-genomics",
@@ -13908,6 +14736,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/computer-science/concepts/recursion": [
     {
+      url: "/mathematics/paradoxes/infinity-hotel",
+      title: "希尔伯特旅馆",
+    },
+    {
       url: "/computer-science/pioneers/john-mccarthy",
       title: "约翰·麦卡锡",
     },
@@ -14054,6 +14886,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "心流状态",
     },
     {
+      url: "/mathematics/paradoxes/two-envelope",
+      title: "信封悖论",
+    },
+    {
       url: "/psychology/schools/behaviorism",
       title: "行为主义",
     },
@@ -14094,6 +14930,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/schools/embodied-cognition",
       title: "具身认知",
+    },
+    {
+      url: "/philosophy/questions/did-anyone-go-round-the-squirrel",
+      title: "一直看不见松鼠，算绕了它一圈吗？",
     },
   ],
   "/computer-science/concepts/routing-and-switching": [
@@ -14294,6 +15134,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "文顿·瑟夫",
     },
   ],
+  "/computer-science/concepts/text-order-in-two-directions": [
+    {
+      url: "/computer-science/concepts/human-computer-interaction",
+      title: "人机交互",
+    },
+    {
+      url: "/computer-science/concepts/unicode-and-text-encoding",
+      title: "Unicode 与文本编码",
+    },
+  ],
   "/computer-science/concepts/the-web-and-http": [
     {
       url: "/computer-science/systems/how-a-download-resumes-at-the-right-byte",
@@ -14334,6 +15184,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/tcp-and-reliable-transport",
       title: "TCP 与可靠传输",
+    },
+  ],
+  "/computer-science/concepts/transparent-pixels-and-color-fringes": [
+    {
+      url: "/computer-science/concepts/computer-graphics",
+      title: "计算机图形学",
+    },
+    {
+      url: "/computer-science/concepts/why-screenshots-and-photos-compress-differently",
+      title: "为什么截图里的小字适合存成 PNG，而风景照片常用 JPEG？",
     },
   ],
   "/computer-science/concepts/two-phase-locking": [
@@ -14390,6 +15250,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "阿拉伯文字与非洲文字实践",
     },
     {
+      url: "/computer-science/concepts/text-order-in-two-directions",
+      title: "从右往左写的名字，旁边的 12 为什么没有倒过来？",
+    },
+    {
       url: "/linguistics/writing-systems/chinese-writing",
       title: "汉字：形、音、义与历史层次",
     },
@@ -14408,6 +15272,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/writing-systems/south-asian-scripts",
       title: "南亚婆罗米系文字",
+    },
+    {
+      url: "/mathematics/paradoxes/infinity-hotel",
+      title: "希尔伯特旅馆",
     },
     {
       url: "/linguistics/writing-systems/language-and-writing",
@@ -14468,6 +15336,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/authentication-authorization",
       title: "身份验证与授权",
+    },
+  ],
+  "/computer-science/concepts/why-screenshots-and-photos-compress-differently": [
+    {
+      url: "/computer-science/concepts/transparent-pixels-and-color-fringes",
+      title: "透明的像素里藏着什么颜色？",
+    },
+  ],
+  "/computer-science/concepts/why-weekly-meetings-shift-across-time-zones": [
+    {
+      url: "/earth-science/concepts/why-earliest-sunset-precedes-the-solstice",
+      title: "冬至还没到，太阳怎么已经落得晚了",
+    },
+    {
+      url: "/computer-science/systems/transit-journeys-after-midnight",
+      title: "过了午夜，末班车该查哪一天？",
+    },
+    {
+      url: "/mathematics/theorems/hall-marriage-theorem",
+      title: "五组人约五个时段，为什么每组都有空却排不下？",
     },
   ],
   "/computer-science/concepts/write-ahead-log": [
@@ -15726,7 +16614,25 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Neo4j 属性图：当邻居指针取代 JOIN",
     },
   ],
+  "/computer-science/systems/matching-song-landmarks-in-noise": [
+    {
+      url: "/computer-science/algorithms/fast-fourier-transform",
+      title: "快速傅里叶变换",
+    },
+    {
+      url: "/computer-science/concepts/information-retrieval-and-search",
+      title: "信息检索与搜索",
+    },
+  ],
   "/computer-science/systems/neo4j-property-graph": [
+    {
+      url: "/mathematics/paradoxes/whose-friends-have-more-friends",
+      title: "朋友的朋友总比我多，究竟是谁在算平均",
+    },
+    {
+      url: "/mathematics/concepts/network-science",
+      title: "网络科学",
+    },
     {
       url: "/computer-science/concepts/codd-1970-relational",
       title: "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
@@ -15772,6 +16678,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/systems/tapestry-2001",
       title: "Tapestry：邻接表、代理路由与就近副本，不是把对象搬到键上",
+    },
+  ],
+  "/computer-science/systems/postgresql-merge-join-with-duplicate-keys": [
+    {
+      url: "/computer-science/concepts/database-indexing-and-query-optimization",
+      title: "数据库索引与查询优化",
+    },
+    {
+      url: "/computer-science/concepts/codd-1970-relational",
+      title: "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
     },
   ],
   "/computer-science/systems/postgresql-mvcc": [
@@ -15936,6 +16852,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/theory/shoup-2001-oaep-reconsidered",
       title: "Shoup 2001：OAEP 的安全证明里有一道补不上的缝",
+    },
+  ],
+  "/computer-science/systems/transit-journeys-after-midnight": [
+    {
+      url: "/computer-science/concepts/why-weekly-meetings-shift-across-time-zones",
+      title: "每周同一时间的会议，为什么在另一座城市突然提前一小时？",
+    },
+    {
+      url: "/computer-science/algorithms/shortest-path-dijkstra",
+      title: "最短路径与 Dijkstra 算法",
     },
   ],
   "/computer-science/systems/viewstamped-replication-1988": [
@@ -17037,8 +17963,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "欧氏几何",
     },
     {
+      url: "/arts/architecture/sydney-opera-house-spherical-roof",
+      title: "悉尼歌剧院怎样从一个球面取出许多片屋顶",
+    },
+    {
       url: "/computer-science/algorithms/segment-trees",
       title: "线段树",
+    },
+    {
+      url: "/mathematics/concepts/how-much-to-cut-from-the-corners",
+      title: "纸盒想多装一点，四个角各要剪掉多少？",
     },
   ],
   "/computer-science/theory/cook-1971-np-completeness": [
@@ -17663,6 +18597,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/pioneers/claude-shannon",
       title: "克劳德·香农",
+    },
+    {
+      url: "/human-history/source-analyses/two-ways-to-reckon-fifteen-at-inkawasi",
+      title: "辣椒筐里的一笔减法，为什么到了走廊就倒过来",
     },
     {
       url: "/universe-physics/frontier/quantum-error-correction",
@@ -18773,6 +19711,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/experiments/sternberg-1966",
       title: "斯特恩伯格 1966：刚记住的数字，查一个还要多久？",
+    },
+    {
+      url: "/law/judgment-analyses/feist-1991-telephone-directory",
+      title: "四个虚构用户都抄走了，电话簿公司为什么还会败诉？",
     },
     {
       url: "/computer-science/theory/communication-complexity",
@@ -20062,6 +21004,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/mathematics/theorems/hilberts-tenth-problem",
       title: "希尔伯特第十问题：丢番图方程没有通用判据",
     },
+    {
+      url: "/mathematics/paradoxes/infinity-hotel",
+      title: "希尔伯特旅馆",
+    },
   ],
   "/computer-science/theory/valiant-1979-permanent": [
     {
@@ -20490,6 +21436,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "双中子星并合与千新星",
     },
     {
+      url: "/cosmology/knowledge-base/星际介质--why-the-crab-nebula-points-to-a-later-year",
+      title: "宋人记下的客星，为什么从照片倒推晚了五十多年？",
+    },
+    {
       url: "/cosmology/knowledge-base/多信使天文学--gravitational-wave-detectors-ligo-lisa",
       title: "引力波探测器LIGO与LISA",
     },
@@ -20811,6 +21761,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/universe-physics/knowledge-base/光学--瑞利散射与天空的颜色",
       title: "瑞利散射与天空的颜色",
     },
+    {
+      url: "/cosmology/knowledge-base/系外行星--what-trappist-1b-loses-behind-its-star",
+      title: "行星躲到恒星背后，望远镜少收了多少光？",
+    },
   ],
   "/cosmology/knowledge-base/天体生物学--fermi-paradox": [
     {
@@ -20894,6 +21848,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/经典物理--chaos-three-body-problem",
       title: "混沌与三体问题",
+    },
+  ],
+  "/cosmology/knowledge-base/太阳系--chariklo-rings-in-two-dips": [
+    {
+      url: "/cosmology/knowledge-base/太阳系--gas-giants",
+      title: "气态巨行星",
+    },
+    {
+      url: "/cosmology/knowledge-base/宇宙学观测--詹姆斯韦伯空间望远镜",
+      title: "詹姆斯·韦伯空间望远镜",
     },
   ],
   "/cosmology/knowledge-base/太阳系--gas-giants": [
@@ -21399,10 +22363,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/mathematics/concepts/series",
       title: "级数",
     },
-    {
-      url: "/mathematics/paradoxes/infinity-hotel",
-      title: "希尔伯特旅馆",
-    },
   ],
   "/cosmology/knowledge-base/宇宙学基础--宇宙再电离": [
     {
@@ -21690,6 +22650,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/宇宙学观测--eddington-1919-eclipse": [
     {
+      url: "/philosophy/concepts/good-coins-in-a-counterfeiters-purse",
+      title: "安萨里为什么要从造假者的钱袋里找真金？",
+    },
+    {
       url: "/philosophy/thinkers/popper",
       title: "波普尔",
     },
@@ -21772,6 +22736,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学基础--cosmology-history",
       title: "宇宙学简史：从地心说到大爆炸",
+    },
+  ],
+  "/cosmology/knowledge-base/宇宙学观测--refsdal-supernova-and-two-discovery-dates": [
+    {
+      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
+      title: "时域天文学",
+    },
+    {
+      url: "/cosmology/knowledge-base/引力透镜",
+      title: "引力透镜",
     },
   ],
   "/cosmology/knowledge-base/宇宙学观测--shapley-curtis-1920": [
@@ -22004,6 +22978,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/系外行星--视向速度法",
       title: "视向速度法",
+    },
+    {
+      url: "/cosmology/knowledge-base/致密天体--weighing-the-unseen-companion-of-gaia-bh1",
+      title: "同一颗暗伴星，为什么能称出四个太阳和九个太阳？",
     },
     {
       url: "/cosmology/knowledge-base/星系天文学--星系合并与相互作用",
@@ -22328,6 +23306,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/快速射电暴",
       title: "快速射电暴",
+    },
+    {
+      url: "/earth-science/concepts/when-the-clock-read-235960",
+      title: "那一夜，钟面真的走到了二十三点五十九分六十秒",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--射电望远镜",
@@ -22832,6 +23814,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "X射线双星",
     },
   ],
+  "/cosmology/knowledge-base/恒星物理--binary-star-systems": [
+    {
+      url: "/cosmology/knowledge-base/致密天体--weighing-the-unseen-companion-of-gaia-bh1",
+      title: "同一颗暗伴星，为什么能称出四个太阳和九个太阳？",
+    },
+  ],
   "/cosmology/knowledge-base/恒星物理--cepheids-variable-stars": [
     {
       url: "/cosmology/knowledge-base/宇宙学观测--leavitt-1912-period-luminosity",
@@ -22840,6 +23828,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--标准烛光与Ia超新星测距",
       title: "标准烛光与Ia型超新星测距",
+    },
+    {
+      url: "/mathematics/concepts/when-a-wheel-seems-to-turn-backward",
+      title: "车轮一秒正转两圈多，电影里为什么四秒才倒转一圈？",
+    },
+    {
+      url: "/cosmology/knowledge-base/恒星物理--rs-puppis-light-echoes-and-a-missing-cycle",
+      title: "尘埃里的光回声，怎么知道漏数了几个周期？",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--哈勃空间望远镜",
@@ -22890,6 +23886,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
       title: "时域天文学",
+    },
+    {
+      url: "/cosmology/knowledge-base/星际介质--why-the-crab-nebula-points-to-a-later-year",
+      title: "宋人记下的客星，为什么从照片倒推晚了五十多年？",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--中微子探测器",
@@ -23024,6 +24024,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "赫罗图",
     },
     {
+      url: "/cosmology/knowledge-base/恒星物理--twenty-splittings-inside-a-red-giant",
+      title: "红巨星深处转一圈，表面才转了六分之一圈？",
+    },
+    {
       url: "/chemistry/substances/carbon-allotropes",
       title: "碳的同素异形体",
     },
@@ -23034,6 +24038,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/恒星物理--main-sequence-stars",
       title: "主序星",
+    },
+  ],
+  "/cosmology/knowledge-base/恒星物理--rs-puppis-light-echoes-and-a-missing-cycle": [
+    {
+      url: "/mathematics/concepts/when-a-wheel-seems-to-turn-backward",
+      title: "车轮一秒正转两圈多，电影里为什么四秒才倒转一圈？",
+    },
+    {
+      url: "/cosmology/knowledge-base/宇宙学观测--哈勃空间望远镜",
+      title: "哈勃空间望远镜",
+    },
+    {
+      url: "/cosmology/knowledge-base/恒星物理--cepheids-variable-stars",
+      title: "造父变星与变星",
     },
   ],
   "/cosmology/knowledge-base/恒星物理--star-formation": [
@@ -23118,6 +24136,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/恒星物理--main-sequence-stars",
       title: "主序星",
+    },
+  ],
+  "/cosmology/knowledge-base/恒星物理--twenty-splittings-inside-a-red-giant": [
+    {
+      url: "/cosmology/knowledge-base/恒星物理--hertzsprung-russell-diagram",
+      title: "赫罗图",
+    },
+    {
+      url: "/cosmology/knowledge-base/恒星物理--red-giants-agb",
+      title: "红巨星与渐近巨星支",
     },
   ],
   "/cosmology/knowledge-base/恒星物理--type-ia-supernovae": [
@@ -23440,6 +24468,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "超大质量黑洞",
     },
   ],
+  "/cosmology/knowledge-base/星际介质--why-the-crab-nebula-points-to-a-later-year": [
+    {
+      url: "/cosmology/knowledge-base/星际介质--超新星遗迹",
+      title: "超新星遗迹",
+    },
+    {
+      url: "/cosmology/knowledge-base/恒星物理--core-collapse-supernovae",
+      title: "核心坍缩超新星",
+    },
+  ],
   "/cosmology/knowledge-base/星际介质--星际介质与分子云": [
     {
       url: "/cosmology/knowledge-base/宇宙学基础--第一代恒星PopulationIII",
@@ -23526,6 +24564,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/恒星物理--red-blue-supergiants",
       title: "红超巨星与蓝超巨星",
+    },
+    {
+      url: "/cosmology/knowledge-base/星际介质--why-the-crab-nebula-points-to-a-later-year",
+      title: "宋人记下的客星，为什么从照片倒推晚了五十多年？",
     },
     {
       url: "/cosmology/knowledge-base/星系天文学--星系光度函数",
@@ -23660,6 +24702,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "凌星法",
     },
   ],
+  "/cosmology/knowledge-base/系外行星--what-trappist-1b-loses-behind-its-star": [
+    {
+      url: "/cosmology/knowledge-base/系外行星--凌星法",
+      title: "凌星法",
+    },
+    {
+      url: "/cosmology/knowledge-base/天体生物学--exoplanet-atmosphere",
+      title: "系外行星大气探测",
+    },
+  ],
   "/cosmology/knowledge-base/系外行星--凌星法": [
     {
       url: "/cosmology/knowledge-base/系外行星--51-pegasi-b-1995",
@@ -23668,6 +24720,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/系外行星--transit-impostor-diagnosis",
       title: "假行星排查：一条光变曲线的三种解释",
+    },
+    {
+      url: "/cosmology/knowledge-base/系外行星--what-trappist-1b-loses-behind-its-star",
+      title: "行星躲到恒星背后，望远镜少收了多少光？",
     },
     {
       url: "/cosmology/knowledge-base/天体生物学--habitable-worlds-observatory",
@@ -23880,6 +24936,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/致密天体--stellar-mass-black-holes": [
     {
+      url: "/cosmology/knowledge-base/致密天体--weighing-the-unseen-companion-of-gaia-bh1",
+      title: "同一颗暗伴星，为什么能称出四个太阳和九个太阳？",
+    },
+    {
       url: "/cosmology/knowledge-base/多信使天文学--gravitational-wave-detectors-ligo-lisa",
       title: "引力波探测器LIGO与LISA",
     },
@@ -23914,6 +24974,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
       title: "时域天文学",
+    },
+  ],
+  "/cosmology/knowledge-base/致密天体--weighing-the-unseen-companion-of-gaia-bh1": [
+    {
+      url: "/cosmology/knowledge-base/致密天体--stellar-mass-black-holes",
+      title: "恒星级黑洞",
+    },
+    {
+      url: "/cosmology/knowledge-base/宇宙学观测--天体测量与盖亚卫星",
+      title: "天体测量与盖亚卫星",
     },
   ],
   "/cosmology/knowledge-base/致密天体--x-ray-binaries": [
@@ -24072,6 +25142,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "时间折扣：现在与未来的选择为什么会变",
     },
     {
+      url: "/mathematics/concepts/when-the-waterworks-buys-electricity",
+      title: "水厂买电，电厂又买水，这张订单到底要算到哪一层？",
+    },
+    {
       url: "/economics/debates/carbon-tax-vs-cap-and-trade",
       title: "碳税还是总量交易：给污染定价的两条路",
     },
@@ -24116,6 +25190,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/pioneers/milutin-milankovitch",
       title: "米卢廷·米兰科维奇",
+    },
+    {
+      url: "/life-science/knowledge-base/植物生物学--when-a-tree-ring-goes-missing",
+      title: "同一块木头，上面三圈，下面怎么有四圈",
     },
     {
       url: "/earth-science/concepts/karst-and-caves",
@@ -24196,6 +25274,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/knowledge-base/interest-rate-guide",
       title: "利率如何影响你的生活",
+    },
+    {
+      url: "/medicine/public-health/who-fell-below-the-framingham-risk-line",
+      title: "十年里发生冠心病事件的 677 人，为什么有 571 人落在线下",
     },
     {
       url: "/computer-science/concepts/database-indexing-and-query-optimization",
@@ -24296,8 +25378,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "城市生态：混凝土丛林中的生命",
     },
     {
+      url: "/medicine/public-health/forty-hot-days-and-two-mortality-estimates",
+      title: "同一个夏天的四十天，为什么多出两笔死亡数",
+    },
+    {
       url: "/engineering/energy/austin-light-roof-two-way-metering",
       title: "屋顶换成浅色以后，为什么要读两次电表",
+    },
+  ],
+  "/earth-science/climate-risks/what-a-hundred-year-flood-means": [
+    {
+      url: "/earth-science/climate-risks/compound-climate-risks",
+      title: "复合气候风险：当多个危险同时或连续发生",
+    },
+    {
+      url: "/earth-science/processes/watershed-hydrology",
+      title: "同一场雨，为什么在不同地方形成不同洪峰",
     },
   ],
   "/earth-science/concepts/atmosphere-structure": [
@@ -24372,6 +25468,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/figures/dalton",
       title: "约翰·道尔顿",
+    },
+    {
+      url: "/universe-physics/knowledge-base/光学--why-a-moon-halo-has-a-dark-interior",
+      title: "月亮周围的光环，为什么内侧暗了一圈？",
     },
     {
       url: "/chemistry/milestones/rowland-molina-ozone-cfcs",
@@ -24550,6 +25650,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/media/fresco-and-wall-painting",
       title: "湿壁画与墙面传统",
+    },
+    {
+      url: "/law/judgment-analyses/costa-rica-2018-wetland-compensation",
+      title: "湿地又长出了草木，损失要算到哪一天？",
     },
     {
       url: "/life-science/species/hyracotherium",
@@ -24896,6 +26000,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "欧氏几何",
     },
     {
+      url: "/universe-physics/knowledge-base/原子物理--cesium-fountain-clock",
+      title: "铯喷泉钟为什么要把原子往上抛",
+    },
+    {
       url: "/earth-science/processes/isostasy-is-a-float",
       title: "山脉的重量由什么支撑",
     },
@@ -24918,6 +26026,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/differential-geometry",
       title: "微分几何",
+    },
+    {
+      url: "/universe-physics/knowledge-base/光学--lunar-ranging-and-a-tilted-reflector",
+      title: "月球上的反光板歪了一点，地上的钟怎么看得出来？",
     },
   ],
   "/earth-science/concepts/geologic-time-scale": [
@@ -25206,6 +26318,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "埃拉托色尼测地球周长",
     },
     {
+      url: "/life-science/knowledge-base/生态学--white-storks-cross-gibraltar",
+      title: "白鹳已经到了海边，为什么还要转几圈",
+    },
+    {
       url: "/anthropology/prehistory-and-archaeology/cities-and-early-states",
       title: "城市与早期国家",
     },
@@ -25220,6 +26336,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/why-a-short-route-bends-on-a-world-map",
       title: "地图上绕了一个弯，为什么在地球上反而更近",
+    },
+    {
+      url: "/computer-science/algorithms/why-a-map-can-drop-points",
+      title: "地图缩小时，哪几个拐点可以省掉？",
     },
     {
       url: "/mathematics/concepts/fractal",
@@ -25258,8 +26378,28 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "微分几何",
     },
     {
+      url: "/arts/architecture/sydney-opera-house-spherical-roof",
+      title: "悉尼歌剧院怎样从一个球面取出许多片屋顶",
+    },
+    {
       url: "/mathematics/knowledge-base/代数--线性代数的几何意义",
       title: "线性代数的几何意义",
+    },
+    {
+      url: "/cosmology/knowledge-base/太阳系--chariklo-rings-in-two-dips",
+      title: "星光暗了两次，为什么不能一边分给一道环？",
+    },
+    {
+      url: "/mathematics/concepts/where-to-put-the-parcel-locker",
+      title: "沿街放一台取件柜，为什么离街心远一点反而省路？",
+    },
+    {
+      url: "/mathematics/concepts/area-from-a-walk-around-the-boundary",
+      title: "沿院墙走一圈，怎样从六个坐标算出面积",
+    },
+    {
+      url: "/human-history/source-analyses/marshallese-stick-chart-in-two-lessons",
+      title: "一张没有贝壳的马绍尔海图，岛屿在哪里",
     },
     {
       url: "/literature/world-traditions/peach-blossom-spring-lost-marks",
@@ -25268,6 +26408,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/科技史--指南针",
       title: "指南针",
+    },
+    {
+      url: "/mathematics/concepts/the-half-sheet-that-keeps-its-shape",
+      title: "A4 纸对折以后，为什么还能套进原来的版式？",
     },
   ],
   "/earth-science/concepts/milankovitch-is-not-a-season": [
@@ -25420,6 +26564,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/periodic-table",
       title: "元素周期表",
+    },
+    {
+      url: "/universe-physics/knowledge-base/光学--quartz-between-crossed-polarizers",
+      title: "转动一片岩石，石英为什么一圈暗四回？",
     },
     {
       url: "/chemistry/methods/x-ray-crystallography",
@@ -25790,6 +26938,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "景观与居住",
     },
     {
+      url: "/sociology/methods/where-a-migrant-worker-crosses-the-line",
+      title: "每晚都回家吃饭，怎么也算外出务工？",
+    },
+    {
       url: "/earth-science/processes/water-budget-forensics",
       title: "美国大盐湖退缩，少掉的水去了哪里",
     },
@@ -25800,6 +26952,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/international-relations/intelligence-and-espionage",
       title: "情报与间谍",
+    },
+    {
+      url: "/sociology/institutions/which-empty-homes-are-for-rent",
+      title: "日本统计出九百万套空房，找住处的人能租到多少？",
     },
     {
       url: "/universe-physics/knowledge-base/光学--瑞利散射与天空的颜色",
@@ -25832,6 +26988,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/concepts/planetary-geology",
       title: "行星地质学",
+    },
+    {
+      url: "/anthropology/prehistory-and-archaeology/casarabe-maize-canals-and-ponds",
+      title: "亚马孙草原上，种玉米的人为什么又排水又留水",
+    },
+    {
+      url: "/mathematics/concepts/area-from-a-walk-around-the-boundary",
+      title: "沿院墙走一圈，怎样从六个坐标算出面积",
     },
     {
       url: "/anthropology/urban-and-heritage/heritage-and-unesco",
@@ -25922,6 +27086,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "酸碱中和",
     },
     {
+      url: "/anthropology/prehistory-and-archaeology/casarabe-maize-canals-and-ponds",
+      title: "亚马孙草原上，种玉米的人为什么又排水又留水",
+    },
+    {
       url: "/chemistry/concepts/medicinal-chemistry",
       title: "药物化学",
     },
@@ -25964,6 +27132,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "沃利·布罗克",
     },
   ],
+  "/earth-science/concepts/tidal-locking": [
+    {
+      url: "/cosmology/knowledge-base/系外行星--what-trappist-1b-loses-behind-its-star",
+      title: "行星躲到恒星背后，望远镜少收了多少光？",
+    },
+    {
+      url: "/philosophy/questions/did-anyone-go-round-the-squirrel",
+      title: "一直看不见松鼠，算绕了它一圈吗？",
+    },
+    {
+      url: "/universe-physics/knowledge-base/光学--lunar-ranging-and-a-tilted-reflector",
+      title: "月球上的反光板歪了一点，地上的钟怎么看得出来？",
+    },
+  ],
   "/earth-science/concepts/tides": [
     {
       url: "/cosmology/knowledge-base/致密天体--tidal-disruption-events",
@@ -25980,6 +27162,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/climate-risks/compound-climate-risks",
       title: "复合气候风险：当多个危险同时或连续发生",
+    },
+    {
+      url: "/mathematics/paradoxes/coastline",
+      title: "海岸线悖论",
     },
     {
       url: "/earth-science/processes/sea-level-change",
@@ -26052,12 +27238,46 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "水",
     },
     {
+      url: "/engineering/civil/water-loss-audit",
+      title: "水厂送出的水，为什么有四成多没上账单？",
+    },
+    {
       url: "/engineering/energy/hydro-power",
       title: "水电与大坝：驯服河流的工程学",
     },
     {
       url: "/earth-science/concepts/thermohaline-circulation",
       title: "温盐环流中的深水怎样回到海面",
+    },
+  ],
+  "/earth-science/concepts/when-the-clock-read-235960": [
+    {
+      url: "/cosmology/knowledge-base/宇宙学观测--甚长基线干涉",
+      title: "甚长基线干涉测量",
+    },
+    {
+      url: "/earth-science/concepts/tidal-locking",
+      title: "月球为什么总把大致同一面朝向地球",
+    },
+  ],
+  "/earth-science/concepts/why-earliest-sunset-precedes-the-solstice": [
+    {
+      url: "/mathematics/concepts/eratosthenes-earth-circumference",
+      title: "埃拉托色尼测地球周长",
+    },
+    {
+      url: "/earth-science/concepts/milankovitch-is-not-a-season",
+      title: "米兰科维奇周期不是季节",
+    },
+    {
+      url: "/life-science/knowledge-base/植物生物学--chrysanthemums-count-from-dusk",
+      title: "夜里给菊花开一会儿灯，它怎么反倒晚开花",
+    },
+  ],
+  "/earth-science/event-analyses/cascadia-1700-orphan-tsunami": [
+    {
+      url: "/life-science/knowledge-base/植物生物学--when-a-tree-ring-goes-missing",
+      title: "同一块木头，上面三圈，下面怎么有四圈",
     },
   ],
   "/earth-science/event-analyses/gutenberg-1914-core-mantle-boundary": [
@@ -27163,6 +28383,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/earth-science/processes/sea-level-change",
       title: "海平面变化",
     },
+    {
+      url: "/chemistry/concepts/conductivity-and-dissolved-solids",
+      title: "同一条河的两份记录，怎么每升差了一百二十一毫克",
+    },
   ],
   "/earth-science/processes/volcanism": [
     {
@@ -27196,6 +28420,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/events/chicxulub-impact",
       title: "希克苏鲁伯撞击怎样和白垩纪末大灭绝对上时间",
+    },
+  ],
+  "/earth-science/processes/water-budget-forensics": [
+    {
+      url: "/anthropology/prehistory-and-archaeology/casarabe-maize-canals-and-ponds",
+      title: "亚马孙草原上，种玉米的人为什么又排水又留水",
     },
   ],
   "/earth-science/processes/watershed-hydrology": [
@@ -27252,6 +28482,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "萨默塞特湿地里，一条木路为何横跨水面",
     },
     {
+      url: "/engineering/civil/stormwater-peak-timing",
+      title: "上游把雨水多留了一会儿，下游的洪峰怎么反而高了？",
+    },
+    {
       url: "/universe-physics/knowledge-base/经典物理--why-a-flat-stone-bounces-off-water",
       title: "石头比水密，为什么还能在湖面跳几次",
     },
@@ -27262,6 +28496,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/energy/hydro-power",
       title: "水电与大坝：驯服河流的工程学",
+    },
+    {
+      url: "/chemistry/concepts/conductivity-and-dissolved-solids",
+      title: "同一条河的两份记录，怎么每升差了一百二十一毫克",
     },
     {
       url: "/anthropology/urban-and-heritage/whanganui-river-two-voices",
@@ -27366,6 +28604,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "印度农田受旱时，为什么降雨指数保险可能不给赔付？",
     },
   ],
+  "/earth-science/processes/why-climate-normals-change": [
+    {
+      url: "/earth-science/climate-risks/urban-heat-risk-adaptation",
+      title: "城市热风险与适应：从热岛到热健康行动",
+    },
+    {
+      url: "/earth-science/processes/monsoon-systems",
+      title: "季风何时到来，雨又从哪里来",
+    },
+    {
+      url: "/medicine/public-health/forty-hot-days-and-two-mortality-estimates",
+      title: "同一个夏天的四十天，为什么多出两笔死亡数",
+    },
+  ],
   "/earth-science/processes/why-mexico-city-keeps-sinking-after-water-levels-stabilize": [
     {
       url: "/earth-science/processes/groundwater-aquifers",
@@ -27436,6 +28688,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/case-studies/commodity-exporters-fiscal-rules-sovereign-wealth-funds-2026",
       title: "资源出口国财政规则与主权财富基金（2026）",
+    },
+  ],
+  "/economics/case-studies/denmark-pension-saving-total-assets": [
+    {
+      url: "/sociology/methods/reading-a-period-life-table",
+      title: "过了六十五岁生日，预期寿命怎么反倒长了",
     },
   ],
   "/economics/case-studies/east-asian-miracle": [
@@ -27524,6 +28782,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/case-studies/india-growth-employment-constraints-2026",
       title: "印度增长与就业约束（2026）",
+    },
+  ],
+  "/economics/case-studies/ireland-2015-gdp-gnistar": [
+    {
+      url: "/economics/concepts/who-pays-for-actual-individual-consumption",
+      title: "学费由谁交，会改变一国的人均消费吗？",
     },
   ],
   "/economics/case-studies/japan-lost-decades": [
@@ -27641,6 +28905,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/economics/concepts/market-failure-public-goods",
       title: "公共品与市场失灵：共同受益，为何不容易共同付钱",
     },
+    {
+      url: "/mathematics/theorems/hall-marriage-theorem",
+      title: "五组人约五个时段，为什么每组都有空却排不下？",
+    },
+  ],
+  "/economics/concepts/annualized-growth-and-revised-quarterly-gdp": [
+    {
+      url: "/economics/concepts/fiscal-multiplier",
+      title: "财政乘数",
+    },
+    {
+      url: "/economics/concepts/econometrics-foundations",
+      title: "计量经济学基础",
+    },
   ],
   "/economics/concepts/auction-theory": [
     {
@@ -27670,10 +28948,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/public-health/health-systems-universal-health-coverage",
       title: "卫生系统与全民健康覆盖",
-    },
-    {
-      url: "/mathematics/paradoxes/two-envelope",
-      title: "信封悖论",
     },
     {
       url: "/arts/aesthetics/art-market-and-value",
@@ -27856,6 +29130,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《大宪章》史料剖析",
     },
     {
+      url: "/philosophy/questions/what-was-outside-anansis-pot",
+      title: "阿南西打破罐子以前，谁已经有了智慧？",
+    },
+    {
       url: "/computer-science/pioneers/bjarne-stroustrup",
       title: "比雅尼·斯特劳斯特鲁普",
     },
@@ -27886,6 +29164,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/当代议题--第六次大灭绝",
       title: "第六次大灭绝：人类世的生物危机",
+    },
+    {
+      url: "/law/judgment-analyses/awas-tingni-2001-communal-title",
+      title: "伐木许可早已失效，为什么还得给社区划界？",
     },
     {
       url: "/sociology/institutions/african-urbanization",
@@ -28078,6 +29360,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/knowledge-base/macro-diagnostics-matrix-guide",
       title: "宏观诊断矩阵读图手册",
+    },
+    {
+      url: "/economics/concepts/tourism-spending-and-domestic-value-added",
+      title: "旅客花掉的一元钱，有多少算在旅游业头上？",
     },
     {
       url: "/economics/case-studies/us-macro-diagnosis-2026",
@@ -28306,6 +29592,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "罗伯特·索洛",
     },
     {
+      url: "/economics/concepts/annualized-growth-and-revised-quarterly-gdp",
+      title: "美国一个季度真的少生产了近三分之一吗？",
+    },
+    {
       url: "/human-history/frontier/historiography-methods-debate",
       title: "史学方法之争——大历史的雄心与年鉴学派的遗产",
     },
@@ -28358,6 +29648,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "边际分析",
     },
     {
+      url: "/philosophy/questions/must-the-grain-seller-mention-the-other-ships",
+      title: "第一船粮食靠岸，商人该说出后面的船吗？",
+    },
+    {
       url: "/mathematics/concepts/multivariable-calculus",
       title: "多元微积分",
     },
@@ -28394,6 +29688,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "拉美结构主义与依附理论",
     },
     {
+      url: "/medicine/public-health/the-missing-claim-in-the-rand-experiment",
+      title: "兰德医保实验里，没寄回来的那张账单",
+    },
+    {
       url: "/political-science/concepts/taxes-and-public-budget",
       title: "税收与公共预算：共同的钱怎样变成共同选择",
     },
@@ -28404,8 +29702,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/economics/concepts/engels-law": [
     {
+      url: "/economics/concepts/gini-coefficient",
+      title: "基尼系数",
+    },
+    {
       url: "/economics/knowledge-base/inflation-guide",
       title: "通胀对你的钱包意味着什么",
+    },
+    {
+      url: "/economics/concepts/when-packages-get-smaller",
+      title: "一袋饼干还是十块钱，怎么就涨价了",
     },
   ],
   "/economics/concepts/environmental-economics": [
@@ -28438,6 +29744,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "环境伦理学",
     },
     {
+      url: "/engineering/materials/aluminum-can-recycling",
+      title: "回收的铝罐几乎都做成了新罐，为什么还要添新铝？",
+    },
+    {
       url: "/engineering/energy/thermal-power",
       title: "火电：从四个焓值到一张完整的净供电账",
     },
@@ -28456,6 +29766,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/当代议题--生物多样性",
       title: "生物多样性：保护地球的生命网络",
+    },
+    {
+      url: "/law/judgment-analyses/costa-rica-2018-wetland-compensation",
+      title: "湿地又长出了草木，损失要算到哪一天？",
     },
     {
       url: "/chemistry/frontier/chemical-recycling-plastics",
@@ -28614,6 +29928,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "联邦制与单一制",
     },
     {
+      url: "/economics/concepts/tourism-spending-and-domestic-value-added",
+      title: "旅客花掉的一元钱，有多少算在旅游业头上？",
+    },
+    {
       url: "/medicine/public-health/what-london-low-speed-zones-changed",
       title: "伦敦把部分街道速度降下来，伤害会不会移到隔壁？",
     },
@@ -28720,6 +30038,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "流动性陷阱",
     },
     {
+      url: "/economics/concepts/tourism-spending-and-domestic-value-added",
+      title: "旅客花掉的一元钱，有多少算在旅游业头上？",
+    },
+    {
+      url: "/economics/concepts/annualized-growth-and-revised-quarterly-gdp",
+      title: "美国一个季度真的少生产了近三分之一吗？",
+    },
+    {
       url: "/economics/concepts/gdp",
       title: "GDP（国内生产总值）",
     },
@@ -28732,6 +30058,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/concepts/balance-sheet-money-workshop",
       title: "双账本推演：贷款创造了什么",
+    },
+    {
+      url: "/economics/concepts/inflation",
+      title: "通货膨胀",
     },
   ],
   "/economics/concepts/foreign-exchange": [
@@ -28750,6 +30080,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/case-studies/yen-carry-trade",
       title: "日元套利交易",
+    },
+    {
+      url: "/economics/concepts/who-pays-for-actual-individual-consumption",
+      title: "学费由谁交，会改变一国的人均消费吗？",
     },
     {
       url: "/political-science/institutions/central-bank-independence-political-economy",
@@ -28810,10 +30144,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "共产主义",
     },
     {
-      url: "/mathematics/paradoxes/coastline",
-      title: "海岸线悖论",
-    },
-    {
       url: "/psychology/schools/positive-psychology",
       title: "积极心理学",
     },
@@ -28826,8 +30156,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "经济指标解读手册",
     },
     {
+      url: "/economics/concepts/tourism-spending-and-domestic-value-added",
+      title: "旅客花掉的一元钱，有多少算在旅游业头上？",
+    },
+    {
       url: "/psychology/theorists/martin-seligman",
       title: "马丁·塞利格曼",
+    },
+    {
+      url: "/economics/concepts/annualized-growth-and-revised-quarterly-gdp",
+      title: "美国一个季度真的少生产了近三分之一吗？",
     },
     {
       url: "/psychology/theorists/mihaly-csikszentmihalyi",
@@ -28854,6 +30192,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "双账本推演：贷款创造了什么",
     },
     {
+      url: "/mathematics/concepts/when-the-waterworks-buys-electricity",
+      title: "水厂买电，电厂又买水，这张订单到底要算到哪一层？",
+    },
+    {
+      url: "/economics/concepts/output-per-hour-and-the-workweek",
+      title: "同一季英国的劳动生产率，按人算涨了，按小时算怎么跌了？",
+    },
+    {
       url: "/philosophy/thinkers/simone-de-beauvoir",
       title: "西蒙娜·德·波伏瓦",
     },
@@ -28862,8 +30208,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "心流状态",
     },
     {
+      url: "/economics/concepts/who-pays-for-actual-individual-consumption",
+      title: "学费由谁交，会改变一国的人均消费吗？",
+    },
+    {
       url: "/psychology/theorists/abraham-maslow",
       title: "亚伯拉罕·马斯洛",
+    },
+    {
+      url: "/sociology/methods/when-childcare-overlaps-with-dinner",
+      title: "一边做晚饭一边看孩子，这半小时归谁",
     },
     {
       url: "/philosophy/concepts/alienation",
@@ -28998,6 +30352,42 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "印度增长与就业约束（2026）",
     },
   ],
+  "/economics/concepts/households-on-the-same-income-scale": [
+    {
+      url: "/economics/concepts/engels-law",
+      title: "恩格尔定律",
+    },
+    {
+      url: "/economics/concepts/two-poverty-measures-and-one-population",
+      title: "换一条贫困线，名单上换了多少人？",
+    },
+    {
+      url: "/economics/concepts/gini-coefficient",
+      title: "基尼系数",
+    },
+    {
+      url: "/sociology/methods/where-a-migrant-worker-crosses-the-line",
+      title: "每晚都回家吃饭，怎么也算外出务工？",
+    },
+    {
+      url: "/philosophy/questions/what-the-new-schoolhouse-cannot-measure",
+      title: "学校换了新房子，乔西的日子进步了吗？",
+    },
+  ],
+  "/economics/concepts/india-time-diary-and-participation": [
+    {
+      url: "/economics/concepts/opportunity-cost",
+      title: "机会成本",
+    },
+    {
+      url: "/economics/economists/gary-becker",
+      title: "加里·贝克尔",
+    },
+    {
+      url: "/sociology/methods/where-a-migrant-worker-crosses-the-line",
+      title: "每晚都回家吃饭，怎么也算外出务工？",
+    },
+  ],
   "/economics/concepts/industrial-organization": [
     {
       url: "/computer-science/concepts/version-control",
@@ -29078,6 +30468,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "恩格尔定律",
     },
     {
+      url: "/economics/concepts/measuring-rent-for-owner-occupied-homes",
+      title: "房子住了十年没交过房租，物价表为什么还要替它算租金？",
+    },
+    {
       url: "/economics/concepts/fisher-equation",
       title: "费雪方程",
     },
@@ -29098,12 +30492,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "马里帝国",
     },
     {
+      url: "/human-history/source-analyses/did-mansa-musa-sit-down-in-cairo",
+      title: "曼萨·穆萨在开罗，究竟有没有坐下来",
+    },
+    {
       url: "/economics/concepts/taylor-rule",
       title: "泰勒规则",
     },
     {
       url: "/psychology/knowledge-base/inflation-psychology",
       title: "通胀心理",
+    },
+    {
+      url: "/earth-science/processes/why-climate-normals-change",
+      title: "同一年怎么既偏暖一点一度，又偏暖一点三度",
     },
     {
       url: "/economics/policy-analyses/volcker-disinflation-policy",
@@ -29118,6 +30520,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "央行独立性",
     },
     {
+      url: "/human-history/source-analyses/rye-loans-in-weimar-germany",
+      title: "债券上写着黑麦，到了付息日领什么？",
+    },
+    {
       url: "/political-science/institutions/central-bank-independence-political-economy",
       title: "中央银行独立的政治经济学",
     },
@@ -29127,6 +30533,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/economics/concepts/inflation-mechanism": [
+    {
+      url: "/economics/concepts/measuring-rent-for-owner-occupied-homes",
+      title: "房子住了十年没交过房租，物价表为什么还要替它算租金？",
+    },
     {
       url: "/economics/case-studies/hyperinflation-zimbabwe",
       title: "津巴布韦恶性通胀",
@@ -29208,6 +30618,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "补习是一种市场",
     },
     {
+      url: "/law/judgment-analyses/olga-tellis-1985-livelihood-and-eviction",
+      title: "承认生计属于生命权，孟买人行道上的住户为何还要搬？",
+    },
+    {
       url: "/economics/frontier/ai-labor-market",
       title: "大语言模型与劳动力市场：证据、争议与未解之问",
     },
@@ -29284,6 +30698,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "迈克尔·斯宾塞",
     },
     {
+      url: "/sociology/methods/where-a-migrant-worker-crosses-the-line",
+      title: "每晚都回家吃饭，怎么也算外出务工？",
+    },
+    {
       url: "/human-history/knowledge/现代--美国内战",
       title: "美国内战",
     },
@@ -29322,6 +30740,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/learning-foundations/early-childhood-is-an-institution",
       title: "学前是一种制度",
+    },
+    {
+      url: "/sociology/methods/when-childcare-overlaps-with-dinner",
+      title: "一边做晚饭一边看孩子，这半小时归谁",
+    },
+    {
+      url: "/education/comparison-and-policy/ohio-asap-college-completion",
+      title: "一项为期三年的大学助学计划，为什么要跟踪八年",
     },
     {
       url: "/political-science/international-relations/migration-and-refugee-politics",
@@ -29372,10 +30798,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/case-studies/eurozone-crisis",
       title: "欧债危机",
-    },
-    {
-      url: "/mathematics/concepts/network-science",
-      title: "网络科学",
     },
     {
       url: "/economics/knowledge-base/central-banking-monetary-transmission",
@@ -29434,12 +30856,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "剑桥资本争论：赢了论证，输了教科书",
     },
     {
+      url: "/medicine/public-health/the-missing-claim-in-the-rand-experiment",
+      title: "兰德医保实验里，没寄回来的那张账单",
+    },
+    {
+      url: "/education/comparison-and-policy/the-cost-of-training-an-apprentice",
+      title: "企业培养一名学徒，一年要花多少钱",
+    },
+    {
       url: "/computer-science/concepts/deep-learning-architectures",
       title: "深度学习架构",
     },
     {
       url: "/cosmology/knowledge-base/系外行星探测",
       title: "系外行星探测",
+    },
+    {
+      url: "/mathematics/concepts/how-much-to-cut-from-the-corners",
+      title: "纸盒想多装一点，四个角各要剪掉多少？",
     },
   ],
   "/economics/concepts/market-efficiency": [
@@ -29686,6 +31120,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "小行星带",
     },
     {
+      url: "/economics/concepts/who-pays-for-actual-individual-consumption",
+      title: "学费由谁交，会改变一国的人均消费吗？",
+    },
+    {
       url: "/chemistry/concepts/medicinal-chemistry",
       title: "药物化学",
     },
@@ -29716,6 +31154,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/concepts/nudge-libertarian-paternalism",
       title: "助推与自由家长主义",
+    },
+    {
+      url: "/law/judgment-analyses/unison-2017-tribunal-fees",
+      title: "追讨五百英镑工资，先付三百九十英镑，谁还会去？",
     },
     {
       url: "/economics/debates/free-market-vs-intervention",
@@ -29754,6 +31196,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/knowledge-base/forex-basics",
       title: "外汇市场入门",
+    },
+  ],
+  "/economics/concepts/measuring-rent-for-owner-occupied-homes": [
+    {
+      url: "/economics/concepts/real-estate-economics",
+      title: "房地产经济学",
+    },
+    {
+      url: "/economics/concepts/inflation-mechanism",
+      title: "通胀机制",
     },
   ],
   "/economics/concepts/mechanism-design": [
@@ -30030,6 +31482,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "考底利耶",
     },
     {
+      url: "/medicine/public-health/the-missing-claim-in-the-rand-experiment",
+      title: "兰德医保实验里，没寄回来的那张账单",
+    },
+    {
       url: "/political-science/international-relations/peacekeeping",
       title: "联合国维和行动",
     },
@@ -30254,6 +31710,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "什么是复杂系统？",
     },
     {
+      url: "/education/education-technology/niger-phones-and-adult-literacy",
+      title: "识字班停课以后，尼日尔的学员还能用手机练什么",
+    },
+    {
       url: "/human-history/knowledge/科技史--信息时代",
       title: "信息时代",
     },
@@ -30405,6 +31865,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/economics/concepts/economic-vitals-growth-prices-jobs",
       title: "经济的三个体征：增长、物价与工作",
     },
+    {
+      url: "/economics/concepts/annualized-growth-and-revised-quarterly-gdp",
+      title: "美国一个季度真的少生产了近三分之一吗？",
+    },
+    {
+      url: "/economics/concepts/output-per-hour-and-the-workweek",
+      title: "同一季英国的劳动生产率，按人算涨了，按小时算怎么跌了？",
+    },
   ],
   "/economics/concepts/opportunity-cost": [
     {
@@ -30436,12 +31904,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "大学搬到客厅以后，谁把一门课撑起来",
     },
     {
+      url: "/philosophy/concepts/who-pays-for-the-music",
+      title: "大钟铸好了，谁有空来听？",
+    },
+    {
       url: "/economics/concepts/elasticity",
       title: "弹性",
     },
     {
+      url: "/education/education-technology/lecture-playback-speed",
+      title: "二倍速听一节课，省下的时间算在哪里",
+    },
+    {
       url: "/economics/knowledge-base/real-estate-guide",
       title: "房地产经济学实用指南",
+    },
+    {
+      url: "/economics/concepts/measuring-rent-for-owner-occupied-homes",
+      title: "房子住了十年没交过房租，物价表为什么还要替它算租金？",
     },
     {
       url: "/economics/concepts/fisher-equation",
@@ -30512,6 +31992,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "农业生态：从野生植物到现代粮食系统",
     },
     {
+      url: "/sociology/concepts/the-show-someone-wanted-to-see",
+      title: "票都免费送了，为什么想看戏的人还是没来？",
+    },
+    {
+      url: "/education/comparison-and-policy/the-cost-of-training-an-apprentice",
+      title: "企业培养一名学徒，一年要花多少钱",
+    },
+    {
       url: "/life-science/frontier/de-extinction",
       title: "去灭绝——复活恐狼、猛犸与袋狼的工程与幻象",
     },
@@ -30530,6 +32018,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/education-technology/why-the-same-course-changes-online",
       title: "同一门课搬到网上，学生经历了哪些变化",
+    },
+    {
+      url: "/economics/concepts/india-time-diary-and-participation",
+      title: "同一天的家务，怎么既是 305 分钟又是 283 分钟？",
     },
     {
       url: "/mathematics/concepts/why-the-round-trip-average-favors-the-slower-leg",
@@ -30560,6 +32052,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "一个显示十 GiB 的文件，为什么实际可能只占几千字节？",
     },
     {
+      url: "/education/comparison-and-policy/ohio-asap-college-completion",
+      title: "一项为期三年的大学助学计划，为什么要跟踪八年",
+    },
+    {
       url: "/education/assessment-and-equity/how-paperwork-filters-student-aid",
       title: "一张助学金申请表，为什么会左右谁能去上大学",
     },
@@ -30584,6 +32080,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "资源获取即初始化不是垃圾回收",
     },
     {
+      url: "/arts/aesthetics/gates-central-park-walk",
+      title: "走过中央公园的《门》，为什么要抬两次头",
+    },
+    {
       url: "/medicine/frontier/glp1-incretin-obesity",
       title: 'GLP-1 与肠促胰素：肥胖治疗从"减肥针"回到激素回路',
     },
@@ -30602,6 +32102,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "消息队列与流处理",
     },
   ],
+  "/economics/concepts/output-per-hour-and-the-workweek": [
+    {
+      url: "/economics/concepts/okuns-law",
+      title: "奥肯定律",
+    },
+    {
+      url: "/economics/theories/economic-growth",
+      title: "经济增长理论",
+    },
+  ],
   "/economics/concepts/phillips-curve": [
     {
       url: "/economics/case-studies/stagflation-1970s",
@@ -30618,6 +32128,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/debates/rational-expectations",
       title: "理性预期vs适应性预期",
+    },
+    {
+      url: "/economics/concepts/inflation",
+      title: "通货膨胀",
     },
     {
       url: "/economics/policy-analyses/volcker-disinflation-policy",
@@ -30658,8 +32172,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "数字平台社会",
     },
     {
+      url: "/law/judgment-analyses/feist-1991-telephone-directory",
+      title: "四个虚构用户都抄走了，电话簿公司为什么还会败诉？",
+    },
+    {
       url: "/computer-science/concepts/recommender-systems",
       title: "推荐系统",
+    },
+    {
+      url: "/law/judgment-analyses/amazon-2016-consumer-choice-of-law",
+      title: "网店写着适用卢森堡法律，奥地利顾客还剩哪些保护？",
     },
     {
       url: "/economics/concepts/network-effects",
@@ -30702,6 +32224,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/concepts/engels-law",
       title: "恩格尔定律",
+    },
+    {
+      url: "/economics/concepts/two-poverty-measures-and-one-population",
+      title: "换一条贫困线，名单上换了多少人？",
     },
     {
       url: "/psychology/phenomena/fundamental-attribution-error",
@@ -30806,6 +32332,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/当代--苏联解体",
       title: "苏联解体",
+    },
+    {
+      url: "/law/judgment-analyses/shanghai-2011-brokerage-listings",
+      title: "同一套房看了三次，最后换一家中介买，算不算跳单？",
+    },
+    {
+      url: "/law/judgment-analyses/digilandmall-2005-online-price-error",
+      title: "网站把打印机标到六十六元，买家什么时候看出了错？",
     },
     {
       url: "/arts/aesthetics/art-market-and-value",
@@ -30940,12 +32474,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "地方与市政政府",
     },
     {
+      url: "/economics/concepts/measuring-rent-for-owner-occupied-homes",
+      title: "房子住了十年没交过房租，物价表为什么还要替它算租金？",
+    },
+    {
       url: "/economics/concepts/leverage-and-systemic-risk",
       title: "杠杆与系统性风险",
     },
     {
       url: "/economics/knowledge-base/interest-rate-guide",
       title: "利率如何影响你的生活",
+    },
+    {
+      url: "/sociology/institutions/one-birthday-and-a-bedroom-short",
+      title: "没有搬家，只过了一个生日，怎么就少了一间卧室？",
+    },
+    {
+      url: "/sociology/institutions/which-empty-homes-are-for-rent",
+      title: "日本统计出九百万套空房，找住处的人能租到多少？",
     },
     {
       url: "/economics/case-studies/china-property-local-finance-financial-system-2026",
@@ -31102,10 +32648,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "未来展望",
     },
     {
-      url: "/mathematics/paradoxes/infinity-hotel",
-      title: "希尔伯特旅馆",
-    },
-    {
       url: "/computer-science/algorithms/segment-trees",
       title: "线段树",
     },
@@ -31116,6 +32658,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/isms/neoconservatism",
       title: "新保守主义",
+    },
+    {
+      url: "/mathematics/paradoxes/two-envelope",
+      title: "信封悖论",
     },
     {
       url: "/computer-science/concepts/formal-methods-and-verification",
@@ -31230,6 +32776,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "比雅尼·斯特劳斯特鲁普",
     },
     {
+      url: "/philosophy/concepts/who-pays-for-the-music",
+      title: "大钟铸好了，谁有空来听？",
+    },
+    {
       url: "/philosophy/experiments/trolley-problem",
       title: "电车难题",
     },
@@ -31306,6 +32856,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "墨家",
     },
     {
+      url: "/political-science/institutions/the-last-house-seat-2020",
+      title: "纽约州离美国众议院的最后一席，为什么差了八十九人",
+    },
+    {
       url: "/computer-science/algorithms/sorting-algorithms",
       title: "排序算法",
     },
@@ -31348,6 +32902,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/institutions/electoral-systems",
       title: "选举制度：多数制与比例制",
+    },
+    {
+      url: "/mathematics/concepts/where-to-put-the-parcel-locker",
+      title: "沿街放一台取件柜，为什么离街心远一点反而省路？",
     },
     {
       url: "/philosophy/experiments/original-position",
@@ -31428,6 +32986,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "利率机制",
     },
   ],
+  "/economics/concepts/tourism-spending-and-domestic-value-added": [
+    {
+      url: "/economics/theories/trade-theory",
+      title: "国际贸易理论",
+    },
+    {
+      url: "/economics/concepts/country-macro-diagnostics-forecasting",
+      title: "国家宏观诊断与经济预测",
+    },
+  ],
   "/economics/concepts/tragedy-of-commons": [
     {
       url: "/engineering/frontiers/dilution-is-the-solution",
@@ -31496,6 +33064,54 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/tcp-and-reliable-transport",
       title: "TCP 与可靠传输",
+    },
+  ],
+  "/economics/concepts/two-poverty-measures-and-one-population": [
+    {
+      url: "/economics/knowledge-base/inequality-economics",
+      title: "不平等经济学：数据、原因与后果",
+    },
+    {
+      url: "/economics/concepts/poverty-trap",
+      title: "贫困陷阱",
+    },
+  ],
+  "/economics/concepts/when-packages-get-smaller": [
+    {
+      url: "/economics/concepts/economic-vitals-growth-prices-jobs",
+      title: "经济的三个体征：增长、物价与工作",
+    },
+    {
+      url: "/mathematics/concepts/the-last-order-you-cannot-pack",
+      title: "四件装和七件装，为什么最后一张接不了的订单是十七件？",
+    },
+    {
+      url: "/economics/concepts/inflation",
+      title: "通货膨胀",
+    },
+  ],
+  "/economics/concepts/who-counts-as-unemployed": [
+    {
+      url: "/economics/concepts/economic-vitals-growth-prices-jobs",
+      title: "经济的三个体征：增长、物价与工作",
+    },
+    {
+      url: "/economics/concepts/labor-economics",
+      title: "劳动经济学",
+    },
+    {
+      url: "/economics/concepts/output-per-hour-and-the-workweek",
+      title: "同一季英国的劳动生产率，按人算涨了，按小时算怎么跌了？",
+    },
+  ],
+  "/economics/concepts/who-pays-for-actual-individual-consumption": [
+    {
+      url: "/economics/concepts/foreign-exchange",
+      title: "外汇市场",
+    },
+    {
+      url: "/economics/concepts/gdp",
+      title: "GDP（国内生产总值）",
     },
   ],
   "/economics/debates/basic-income-vs-job-guarantee": [
@@ -31634,6 +33250,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/institutions/urbanization",
       title: "城市化",
+    },
+    {
+      url: "/economics/concepts/measuring-rent-for-owner-occupied-homes",
+      title: "房子住了十年没交过房租，物价表为什么还要替它算租金？",
     },
     {
       url: "/political-science/methods/synthetic-control-method",
@@ -31896,6 +33516,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生殖系统",
     },
     {
+      url: "/economics/concepts/india-time-diary-and-participation",
+      title: "同一天的家务，怎么既是 305 分钟又是 283 分钟？",
+    },
+    {
       url: "/sociology/thinkers/james-coleman",
       title: "詹姆斯·S. 科尔曼",
     },
@@ -32072,10 +33696,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "不平等测量与全球财富税之争",
     },
     {
-      url: "/economics/concepts/gini-coefficient",
-      title: "基尼系数",
-    },
-    {
       url: "/economics/economists/karl-marx",
       title: "卡尔·马克思",
     },
@@ -32134,6 +33754,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "比较历史分析",
     },
     {
+      url: "/medicine/public-health/scotland-children-after-the-smoking-ban",
+      title: "餐馆禁烟，孩子回家以后会多吸到烟吗",
+    },
+    {
       url: "/medicine/public-health/what-dublin-coal-ban-mortality-studies-agreed-on",
       title: "都柏林禁售烟煤以后，为什么两次研究对死亡变化的判断不同？",
     },
@@ -32174,6 +33798,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "控烟运动（1964 起）",
     },
     {
+      url: "/medicine/public-health/the-missing-claim-in-the-rand-experiment",
+      title: "兰德医保实验里，没寄回来的那张账单",
+    },
+    {
       url: "/medicine/concepts/clinical-trials",
       title: "临床试验",
     },
@@ -32184,6 +33812,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/no-free-lunch",
       title: "没有免费午餐不是算法都一样",
+    },
+    {
+      url: "/sociology/concepts/the-show-someone-wanted-to-see",
+      title: "票都免费送了，为什么想看戏的人还是没来？",
     },
     {
       url: "/psychology/phenomena/confirmation-bias",
@@ -32404,10 +34036,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "珊瑚礁：海洋中的热带雨林",
     },
     {
-      url: "/mathematics/paradoxes/st-petersburg-paradox",
-      title: "圣彼得堡悖论",
-    },
-    {
       url: "/universe-physics/frontier/fusion-ignition-era",
       title: '受控核聚变的"点火"时代',
     },
@@ -32572,8 +34200,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "格鲁特布姆案为什么要求住房计划照顾眼下无处可去的人？",
     },
     {
-      url: "/economics/concepts/gini-coefficient",
-      title: "基尼系数",
+      url: "/economics/concepts/two-poverty-measures-and-one-population",
+      title: "换一条贫困线，名单上换了多少人？",
     },
     {
       url: "/life-science/knowledge-base/当代议题--基因编辑",
@@ -32638,6 +34266,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/frontier/behavioral-genetics-polygenic-scores",
       title: "行为遗传学的基因组时代：多基因评分、人格与智力",
+    },
+    {
+      url: "/economics/concepts/who-pays-for-actual-individual-consumption",
+      title: "学费由谁交，会改变一国的人均消费吗？",
     },
     {
       url: "/sociology/concepts/islamic-social-thought",
@@ -32878,6 +34510,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生态政治与绿色政治理论",
     },
     {
+      url: "/law/judgment-analyses/costa-rica-2018-wetland-compensation",
+      title: "湿地又长出了草木，损失要算到哪一天？",
+    },
+    {
       url: "/psychology/theorists/walter-mischel",
       title: "沃尔特·米歇尔",
     },
@@ -32946,6 +34582,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/institutions/welfare-state",
       title: "福利国家",
+    },
+  ],
+  "/economics/policy-analyses/india-rainfall-insurance-basis-risk": [
+    {
+      url: "/earth-science/climate-risks/what-a-hundred-year-flood-means",
+      title: "百年一遇的洪水，明年还能来吗",
     },
   ],
   "/economics/policy-analyses/london-congestion-charge": [
@@ -33074,6 +34716,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/comparison-and-policy/schooling-expansion-in-sub-saharan-africa",
       title: "撒哈拉以南的学校扩张",
+    },
+    {
+      url: "/education/education-technology/niger-phones-and-adult-literacy",
+      title: "识字班停课以后，尼日尔的学员还能用手机练什么",
     },
     {
       url: "/economics/case-studies/commodity-exporters-macro-diagnosis-2026",
@@ -33258,6 +34904,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "万隆会议",
     },
     {
+      url: "/education/cognition-and-memory/market-arithmetic-and-school-maths",
+      title: "在菜摊会找零，换成算式还会算吗",
+    },
+    {
       url: "/economics/concepts/growth-diagnostics",
       title: "增长诊断",
     },
@@ -33338,6 +34988,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/eigenvalue",
       title: "特征值与特征向量",
+    },
+    {
+      url: "/economics/concepts/output-per-hour-and-the-workweek",
+      title: "同一季英国的劳动生产率，按人算涨了，按小时算怎么跌了？",
     },
     {
       url: "/economics/economists/thomas-piketty",
@@ -33480,6 +35134,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "出院三十天内又回了医院，为什么不一定出现在再入院率里？",
     },
     {
+      url: "/philosophy/questions/must-the-grain-seller-mention-the-other-ships",
+      title: "第一船粮食靠岸，商人该说出后面的船吗？",
+    },
+    {
       url: "/medicine/public-health/what-the-oregon-medicaid-lottery-revealed",
       title: "俄勒冈州的医疗保险抽签，揭示了保险首先改变什么？",
     },
@@ -33608,8 +35266,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "同一门课搬到网上，学生经历了哪些变化",
     },
     {
+      url: "/law/judgment-analyses/shanghai-2011-brokerage-listings",
+      title: "同一套房看了三次，最后换一家中介买，算不算跳单？",
+    },
+    {
       url: "/computer-science/concepts/speculative-execution-and-side-channels",
       title: "投机执行与侧信道",
+    },
+    {
+      url: "/law/judgment-analyses/amazon-2016-consumer-choice-of-law",
+      title: "网店写着适用卢森堡法律，奥地利顾客还剩哪些保护？",
     },
     {
       url: "/political-science/isms/authoritarianism",
@@ -33790,6 +35456,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "从米其林星到非遗名录，读懂餐饮信号的四个问题",
     },
     {
+      url: "/law/judgment-analyses/awas-tingni-2001-communal-title",
+      title: "伐木许可早已失效，为什么还得给社区划界？",
+    },
+    {
       url: "/philosophy/concepts/dharma",
       title: "法",
     },
@@ -33904,6 +35574,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/dialogues/piketty-milanovic-inequality",
       title: "皮凯蒂vs米拉诺维奇：全球不平等的未来",
+    },
+    {
+      url: "/education/comparison-and-policy/the-cost-of-training-an-apprentice",
+      title: "企业培养一名学徒，一年要花多少钱",
     },
     {
       url: "/human-history/knowledge/古典时期--亚洲--秦汉帝国",
@@ -34200,10 +35874,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "损失厌恶与锚定",
     },
     {
-      url: "/mathematics/paradoxes/two-envelope",
-      title: "信封悖论",
-    },
-    {
       url: "/economics/schools/behavioral-economics-school",
       title: "行为经济学派",
     },
@@ -34340,6 +36010,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "拉美结构主义与依附理论",
     },
     {
+      url: "/economics/concepts/tourism-spending-and-domestic-value-added",
+      title: "旅客花掉的一元钱，有多少算在旅游业头上？",
+    },
+    {
       url: "/human-history/knowledge/事件--美国革命",
       title: "美国革命",
     },
@@ -34403,10 +36077,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/human-history/knowledge/中世纪--概述",
       title: "中世纪",
     },
-    {
-      url: "/world-cuisine/guides/central-asian-pilaf",
-      title: "抓饭锅中，为什么要让米最后才遇见肉汤",
-    },
   ],
   "/education/assessment-and-equity/assessment-as-inference": [
     {
@@ -34466,6 +36136,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "塞拉诺诉普里斯特：学区房产没有被写成儿童的智力",
     },
     {
+      url: "/education/learning-foundations/what-is-learning",
+      title: "什么是学习",
+    },
+    {
       url: "/education/frontier/generative-assessment-after-2022",
       title: "生成式模型之后评估还在测什么",
     },
@@ -34498,6 +36172,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "一堂课的证据案卷：答对之后还要看什么",
     },
     {
+      url: "/philosophy/questions/why-an-abridgment-can-be-harder-to-read",
+      title: "伊本·赫勒敦嫌书太多，怎么又嫌简本太短？",
+    },
+    {
       url: "/philosophy/concepts/falsification",
       title: "证伪：反例否定的究竟是哪一项？",
     },
@@ -34508,8 +36186,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/education/assessment-and-equity/formative-assessment-in-use": [
     {
+      url: "/philosophy/questions/why-the-bird-at-the-banquet-refused-to-eat",
+      title: "《庄子》里，谁请那只鸟吃了第二次宴席？",
+    },
+    {
       url: "/education/curriculum-and-teaching/wait-time-is-a-pause",
       title: "等待时间是停顿",
+    },
+    {
+      url: "/linguistics/words-sentences-meaning/how-we-ask-again",
+      title: "没听清时，为什么有时问「啊」，有时问「谁」",
     },
     {
       url: "/education/cognition-and-memory/classroom-evidence-casebook",
@@ -34550,11 +36236,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/education/assessment-and-equity/how-paperwork-filters-student-aid": [
     {
+      url: "/law/judgment-analyses/anudo-2018-contested-nationality",
+      title: "国家收回自己发的护照，接下来该谁拿出证据？",
+    },
+    {
       url: "/education/comparison-and-policy/conditional-cash-and-enrollment",
       title: "条件现金与就学",
     },
   ],
   "/education/assessment-and-equity/inclusive-education-and-disability": [
+    {
+      url: "/arts/methods/touching-the-museum",
+      title: "把胜利女神缩小到三分之一，手能读出什么",
+    },
     {
       url: "/philosophy/questions/when-a-step-limits-a-life-and-when-it-limits-a-room",
       title: "门口只有台阶，为什么不能据此判断一个人的生活",
@@ -34614,10 +36308,44 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "序列位置效应",
     },
   ],
+  "/education/assessment-and-equity/when-two-scores-differ": [
+    {
+      url: "/education/assessment-and-equity/grading-on-a-curve-is-a-ranking",
+      title: "按曲线评分是排名",
+    },
+    {
+      url: "/education/assessment-and-equity/validity-is-an-argument",
+      title: "效度是一种论证：一份分数究竟支持哪一种用途",
+    },
+  ],
   "/education/cognition-and-memory/classroom-evidence-casebook": [
     {
       url: "/education/cognition-and-memory/worked-examples-and-self-explanation",
       title: "样例与自我解释",
+    },
+  ],
+  "/education/cognition-and-memory/learning-to-tell-painters-apart": [
+    {
+      url: "/education/cognition-and-memory/desirable-difficulty-is-a-condition",
+      title: "必要难度：费力何时会帮助学习",
+    },
+    {
+      url: "/education/cognition-and-memory/memory-spacing-and-transfer",
+      title: "记忆、间隔与迁移",
+    },
+  ],
+  "/education/cognition-and-memory/market-arithmetic-and-school-maths": [
+    {
+      url: "/education/assessment-and-equity/assessment-as-inference",
+      title: "评估即推断：答案与能力之间还有哪些步骤",
+    },
+    {
+      url: "/law/judgment-analyses/shanghai-2011-brokerage-listings",
+      title: "同一套房看了三次，最后换一家中介买，算不算跳单？",
+    },
+    {
+      url: "/education/cognition-and-memory/classroom-evidence-casebook",
+      title: "一堂课的证据案卷：答对之后还要看什么",
     },
   ],
   "/education/cognition-and-memory/memory-spacing-and-transfer": [
@@ -34638,6 +36366,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "一堂课的证据案卷：答对之后还要看什么",
     },
     {
+      url: "/philosophy/questions/why-an-abridgment-can-be-harder-to-read",
+      title: "伊本·赫勒敦嫌书太多，怎么又嫌简本太短？",
+    },
+    {
       url: "/education/learning-foundations/play-is-a-practice",
       title: "游戏是一种实践",
     },
@@ -34648,8 +36380,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/education/cognition-and-memory/metacognition-is-a-judgment": [
     {
+      url: "/psychology/phenomena/a-word-on-the-tip-of-the-tongue",
+      title: "话到嘴边偏偏想不起那个词，还能说对什么",
+    },
+    {
       url: "/education/cognition-and-memory/memory-spacing-and-transfer",
       title: "记忆、间隔与迁移",
+    },
+    {
+      url: "/philosophy/concepts/what-a-student-can-say-before-knowing",
+      title: "说「我信」的时候，已经知道了什么？",
     },
   ],
   "/education/cognition-and-memory/project-star-class-size": [
@@ -34661,8 +36401,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/education/learning-foundations/perry-preschool-study",
       title: "佩里学前：123 名儿童怎样分组，长大后发生了什么",
     },
+    {
+      url: "/mathematics/theorems/hall-marriage-theorem",
+      title: "五组人约五个时段，为什么每组都有空却排不下？",
+    },
   ],
   "/education/cognition-and-memory/randomized-trials-in-education": [
+    {
+      url: "/sociology/methods/a-voice-on-the-phone-and-a-box-on-the-screen",
+      title: "电话里说「非常满意」，换成自己填表会选哪一格？",
+    },
     {
       url: "/education/learning-foundations/perry-preschool-study",
       title: "佩里学前：123 名儿童怎样分组，长大后发生了什么",
@@ -34702,11 +36450,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "两种证明都对，为什么有一种更容易看出平方从哪儿来",
     },
     {
+      url: "/mathematics/concepts/the-last-order-you-cannot-pack",
+      title: "四件装和七件装，为什么最后一张接不了的订单是十七件？",
+    },
+    {
       url: "/education/cognition-and-memory/classroom-evidence-casebook",
       title: "一堂课的证据案卷：答对之后还要看什么",
     },
   ],
   "/education/cognition-and-memory/working-memory-and-load": [
+    {
+      url: "/arts/media/joplin-maple-leaf-rag",
+      title: "《枫叶拉格》里，右手为什么总像在抢拍",
+    },
     {
       url: "/education/frontier/science-of-reading-statutes",
       title: "「阅读科学」立法改的是什么",
@@ -34714,6 +36470,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/case-studies/denmark-pension-saving-total-assets",
       title: "丹麦退休账户里多了钱，为什么家庭总储蓄未必一同增加？",
+    },
+    {
+      url: "/linguistics/sounds-and-signs/bai-ma-third-tone-sandhi",
+      title: "单听一声「白马」，能听出说的是「百马」吗",
     },
     {
       url: "/education/curriculum-and-teaching/wait-time-is-a-pause",
@@ -34730,6 +36490,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/writing-systems/how-readers-find-words-in-unspaced-chinese",
       title: "汉字之间没有空格，读者怎样找到一个个词",
+    },
+    {
+      url: "/linguistics/words-sentences-meaning/how-we-ask-again",
+      title: "没听清时，为什么有时问「啊」，有时问「谁」",
     },
     {
       url: "/computer-science/concepts/what-a-screen-reader-gets-from-a-web-page",
@@ -34755,8 +36519,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/linguistics/sounds-and-signs/when-fingerspelling-becomes-a-sign",
       title: "在美国手语里，用手拼出的字母怎样变成一个词",
     },
+    {
+      url: "/psychology/phenomena/what-we-forget-at-a-doorway",
+      title: "走进厨房就忘了来干什么，真跟那扇门有关吗",
+    },
   ],
   "/education/comparison-and-policy/colonial-curriculum-and-language": [
+    {
+      url: "/philosophy/concepts/what-marti-would-reward-in-a-public-contest",
+      title: "何塞·马蒂想把颂诗的奖颁给谁？",
+    },
     {
       url: "/education/curriculum-and-teaching/lau-v-nichols-1974",
       title: "劳诉尼科尔斯：同样的英语课不等于可懂的课",
@@ -34764,8 +36536,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/education/comparison-and-policy/conditional-cash-and-enrollment": [
     {
+      url: "/sociology/institutions/one-birthday-and-a-bedroom-short",
+      title: "没有搬家，只过了一个生日，怎么就少了一间卧室？",
+    },
+    {
       url: "/economics/policy-analyses/mexico-progresa-cash-transfer",
       title: "墨西哥 PROGRESA 政策剖析",
+    },
+  ],
+  "/education/comparison-and-policy/ohio-asap-college-completion": [
+    {
+      url: "/education/comparison-and-policy/why-transfer-credits-do-not-always-count",
+      title: "同样上过一门课，为什么转学后学分不一定算数",
+    },
+    {
+      url: "/education/assessment-and-equity/how-paperwork-filters-student-aid",
+      title: "一张助学金申请表，为什么会左右谁能去上大学",
     },
   ],
   "/education/comparison-and-policy/pisa-is-not-civilization": [
@@ -34788,6 +36574,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/frontier/covid-learning-loss-is-not-one-curve",
       title: "疫情学习损失不是一条曲线",
+    },
+  ],
+  "/education/comparison-and-policy/the-cost-of-training-an-apprentice": [
+    {
+      url: "/education/curriculum-and-teaching/curriculum-as-selection",
+      title: "课程即选择：在有限时间里，为知识、顺序和机会提出理由",
+    },
+    {
+      url: "/education/curriculum-and-teaching/vocational-schooling-is-a-track",
+      title: "职业教育是一种轨道",
+    },
+  ],
+  "/education/comparison-and-policy/why-transfer-credits-do-not-always-count": [
+    {
+      url: "/education/comparison-and-policy/ohio-asap-college-completion",
+      title: "一项为期三年的大学助学计划，为什么要跟踪八年",
     },
   ],
   "/education/curriculum-and-teaching/bilingual-education-is-a-design": [
@@ -34815,6 +36617,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/education/curriculum-and-teaching/lau-v-nichols-1974",
       title: "劳诉尼科尔斯：同样的英语课不等于可懂的课",
     },
+    {
+      url: "/philosophy/questions/why-an-abridgment-can-be-harder-to-read",
+      title: "伊本·赫勒敦嫌书太多，怎么又嫌简本太短？",
+    },
   ],
   "/education/curriculum-and-teaching/fraction-revision-workshop": [
     {
@@ -34828,6 +36634,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "双语教育：把语言目标、学科任务和课程路径一起设计",
     },
   ],
+  "/education/curriculum-and-teaching/learning-to-write-by-reviewing": [
+    {
+      url: "/education/curriculum-and-teaching/why-classmates-change-the-explanation",
+      title: "为什么同桌也没答对，两个人聊过却都懂了",
+    },
+    {
+      url: "/education/assessment-and-equity/formative-assessment-in-use",
+      title: "形成性评价：证据怎样进入下一步决定",
+    },
+  ],
   "/education/curriculum-and-teaching/tracking-and-grouping": [
     {
       url: "/education/assessment-and-equity/grading-on-a-curve-is-a-ranking",
@@ -34836,6 +36652,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/learning-foundations/teacher-expectation-is-not-a-measure",
       title: "教师期望不是测量",
+    },
+  ],
+  "/education/curriculum-and-teaching/trying-the-problem-before-the-lecture": [
+    {
+      url: "/education/learning-foundations/teaching-is-not-pouring",
+      title: "教学不是灌输",
+    },
+    {
+      url: "/education/cognition-and-memory/randomized-trials-in-education",
+      title: "教育里的随机对照",
+    },
+  ],
+  "/education/curriculum-and-teaching/vocational-schooling-is-a-track": [
+    {
+      url: "/education/comparison-and-policy/the-cost-of-training-an-apprentice",
+      title: "企业培养一名学徒，一年要花多少钱",
     },
   ],
   "/education/curriculum-and-teaching/wait-time-is-a-pause": [
@@ -34849,6 +36681,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/education/curriculum-and-teaching/why-classmates-change-the-explanation": [
+    {
+      url: "/philosophy/questions/what-was-outside-anansis-pot",
+      title: "阿南西打破罐子以前，谁已经有了智慧？",
+    },
     {
       url: "/sociology/concepts/latin-american-dependency-liberation-sociology",
       title: "拉美依附理论与解放社会学",
@@ -34868,8 +36704,46 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/education/education-technology/learning-analytics-are-inferences": [
     {
+      url: "/education/education-technology/what-edtech-records",
+      title: "教育技术记录了什么",
+    },
+    {
       url: "/education/frontier/ai-act-and-education-inference",
       title: "欧盟 AI 法案把哪些教育推断写成高风险",
+    },
+  ],
+  "/education/education-technology/lecture-playback-speed": [
+    {
+      url: "/education/cognition-and-memory/why-more-notes-may-tell-less",
+      title: "笔记抄得更完整，为什么回头还看不懂",
+    },
+    {
+      url: "/education/cognition-and-memory/working-memory-and-load",
+      title: "工作记忆与认知负荷",
+    },
+  ],
+  "/education/education-technology/niger-phones-and-adult-literacy": [
+    {
+      url: "/education/education-technology/what-edtech-records",
+      title: "教育技术记录了什么",
+    },
+    {
+      url: "/education/curriculum-and-teaching/bilingual-education-is-a-design",
+      title: "双语教育：把语言目标、学科任务和课程路径一起设计",
+    },
+  ],
+  "/education/education-technology/reading-a-story-on-paper-and-kindle": [
+    {
+      url: "/computer-science/concepts/text-order-in-two-directions",
+      title: "从右往左写的名字，旁边的 12 为什么没有倒过来？",
+    },
+    {
+      url: "/education/education-technology/open-resources-are-not-neutral",
+      title: "一本开放教材，谁能把它改成本班用得上的书",
+    },
+    {
+      url: "/education/cognition-and-memory/metacognition-is-a-judgment",
+      title: "元认知：判断自己会什么，还要决定下一步做什么",
     },
   ],
   "/education/education-technology/what-edtech-records": [
@@ -34880,6 +36754,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/frontier/generative-assessment-after-2022",
       title: "生成式模型之后评估还在测什么",
+    },
+  ],
+  "/education/learning-foundations/adults-learning-beyond-school": [
+    {
+      url: "/education/learning-foundations/what-is-learning",
+      title: "什么是学习",
+    },
+    {
+      url: "/education/comparison-and-policy/when-retraining-shows-up-in-pay",
+      title: "职业培训何时反映在收入上",
     },
   ],
   "/education/learning-foundations/early-childhood-is-an-institution": [
@@ -34894,8 +36778,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/education/learning-foundations/homework-allocates-family-time": [
     {
+      url: "/sociology/institutions/one-birthday-and-a-bedroom-short",
+      title: "没有搬家，只过了一个生日，怎么就少了一间卧室？",
+    },
+    {
+      url: "/sociology/institutions/who-owns-the-household-phone",
+      title: "全家轮着用一部手机，调查员把它记在谁名下？",
+    },
+    {
       url: "/sociology/institutions/sweden-daddy-month-what-fathers-took",
       title: "瑞典留给父亲的一个月，改变了哪些照护时间",
+    },
+    {
+      url: "/literature/reading-and-reception/douglass-writes-between-the-lines",
+      title: "同一本习字簿，道格拉斯为什么只能写在行间？",
     },
     {
       url: "/education/comparison-and-policy/summer-setback-is-not-one-number",
@@ -34982,6 +36878,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Freedom Summer 复核：谁去了密西西比，谁把机会写成组织",
     },
   ],
+  "/education/learning-foundations/what-maths-teachers-need-to-notice": [
+    {
+      url: "/education/learning-foundations/teacher-education-is-preparation",
+      title: "教师教育是专业准备",
+    },
+    {
+      url: "/education/curriculum-and-teaching/lesson-study-is-professional-knowledge",
+      title: "课例研究是专业知识",
+    },
+  ],
+  "/engineering/civil/benthemplein-a-square-that-stores-rain": [
+    {
+      url: "/engineering/civil/stormwater-peak-timing",
+      title: "上游把雨水多留了一会儿，下游的洪峰怎么反而高了？",
+    },
+  ],
   "/engineering/civil/bridges": [
     {
       url: "/engineering/frontiers/hyatt-regency-walkway-collapse",
@@ -34999,6 +36911,44 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/engineering/frontiers/tacoma-narrows-and-the-textbook-error",
       title: "塔科马海峡大桥：一个错了半个世纪的教科书解释",
     },
+    {
+      url: "/engineering/civil/railway-bridge-resonance",
+      title: "同一列火车过桥，最后一节车厢为什么会更颠？",
+    },
+  ],
+  "/engineering/civil/building-thermal-bridges": [
+    {
+      url: "/engineering/materials/concrete-engineering",
+      title: "混凝土工程：从万神殿穹顶到高性能混凝土",
+    },
+    {
+      url: "/engineering/energy/heat-pump-boundary-casebook",
+      title: "热泵性能复核：三张铭牌与一笔完整供热账",
+    },
+  ],
+  "/engineering/civil/bus-headways-and-waiting-time": [
+    {
+      url: "/engineering/civil/traffic-waves",
+      title: "车都在往前开，堵车的队尾为什么往后退？",
+    },
+    {
+      url: "/engineering/foundations/control-and-feedback",
+      title: "控制与反馈：从误差到稳定，再到性能取舍",
+    },
+    {
+      url: "/engineering/civil/tunnels-and-metro",
+      title: "隧道与地铁：向地下要空间",
+    },
+  ],
+  "/engineering/civil/falkirk-wheel-balanced-lift": [
+    {
+      url: "/engineering/foundations/materials-strength",
+      title: "材料强度：承载、变形与裂纹要分开判断",
+    },
+    {
+      url: "/engineering/foundations/simple-machines",
+      title: "简单机械：省力以后，行程、支承和损耗去了哪里",
+    },
   ],
   "/engineering/civil/high-speed-rail": [
     {
@@ -35008,6 +36958,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/institutions/mumbai-dabbawala-lunch-by-rail",
       title: "孟买午餐盒怎样赶在午饭前到桌上",
+    },
+    {
+      url: "/engineering/civil/railway-bridge-resonance",
+      title: "同一列火车过桥，最后一节车厢为什么会更颠？",
+    },
+  ],
+  "/engineering/civil/railway-bridge-resonance": [
+    {
+      url: "/engineering/civil/high-speed-rail",
+      title: "高速铁路工程：轨道、受流与系统集成",
+    },
+    {
+      url: "/engineering/civil/bridges",
+      title: "桥梁：受力路径、风与美学",
     },
   ],
   "/engineering/civil/redundancy-is-an-alternate-path": [
@@ -35042,8 +37006,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "2022年洪阿汤加喷发如何扰动大气、海面和电离层",
     },
     {
+      url: "/earth-science/climate-risks/what-a-hundred-year-flood-means",
+      title: "百年一遇的洪水，明年还能来吗",
+    },
+    {
       url: "/earth-science/concepts/plate-boundaries",
       title: "板块边界",
+    },
+    {
+      url: "/engineering/civil/traffic-waves",
+      title: "车都在往前开，堵车的队尾为什么往后退？",
     },
     {
       url: "/arts/architecture/urban-public-space",
@@ -35118,6 +37090,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "珊瑚礁：海洋中的热带雨林",
     },
     {
+      url: "/engineering/civil/stormwater-peak-timing",
+      title: "上游把雨水多留了一会儿，下游的洪峰怎么反而高了？",
+    },
+    {
       url: "/engineering/civil/tallwood-building-returns-after-sway",
       title: "十层木楼晃过以后，为什么还要量它有没有回到原处",
     },
@@ -35142,10 +37118,56 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "一场风暴过后，海滩上的沙去了哪里",
     },
   ],
+  "/engineering/civil/room-acoustics": [
+    {
+      url: "/engineering/foundations/measurement-and-tolerance",
+      title: "测量与公差：读数在带内，为什么仍不能直接放行",
+    },
+    {
+      url: "/computer-science/systems/matching-song-landmarks-in-noise",
+      title: "店里人声嘈杂，手机怎么凭几秒钟认出歌？",
+    },
+    {
+      url: "/philosophy/concepts/when-the-listener-becomes-the-instrument",
+      title: "冈仓天心讲伯牙弹琴，为什么让听众做那张琴？",
+    },
+    {
+      url: "/engineering/machines/human-factors-engineering",
+      title: "人因工程：信息、动作与接管任务怎样适合真实的人",
+    },
+    {
+      url: "/medicine/public-health/when-good-hearing-has-a-notch",
+      title: "说自己听得清楚，听力图上为什么会有个缺口",
+    },
+  ],
   "/engineering/civil/skyscrapers": [
     {
       url: "/engineering/frontiers/citicorp-center-lemessurier",
       title: "花旗中心：已经换过的螺栓，没有被写成倒塌",
+    },
+    {
+      url: "/engineering/energy/daylight-responsive-lighting",
+      title: "太阳照进办公室，靠窗那排灯该暗多少？",
+    },
+  ],
+  "/engineering/civil/stormwater-peak-timing": [
+    {
+      url: "/engineering/civil/benthemplein-a-square-that-stores-rain",
+      title: "鹿特丹的下沉球场怎样替街区暂存雨水？",
+    },
+    {
+      url: "/engineering/energy/hydro-power",
+      title: "水电与大坝：驯服河流的工程学",
+    },
+  ],
+  "/engineering/civil/traffic-waves": [
+    {
+      url: "/engineering/civil/resilient-infrastructure",
+      title: "韧性基础设施：为最坏情况设计",
+    },
+    {
+      url: "/engineering/foundations/experimental-design-and-uncertainty",
+      title: "实验设计与不确定度：多测几次，究竟多了哪种证据",
     },
   ],
   "/engineering/civil/tunnels-and-metro": [
@@ -35153,8 +37175,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/engineering/civil/skyscrapers",
       title: "摩天楼：风、地震与垂直交通的工程解法",
     },
+    {
+      url: "/engineering/civil/bus-headways-and-waiting-time",
+      title: "同样一小时六班车，为什么有的站平均要等八分钟？",
+    },
+  ],
+  "/engineering/civil/water-loss-audit": [
+    {
+      url: "/engineering/foundations/pump-acceptance-forensics",
+      title: "泵的验收台：少用电15%，为什么还不能宣布更高效",
+    },
+    {
+      url: "/engineering/civil/water-systems",
+      title: "供水与排水：城市的隐形系统",
+    },
   ],
   "/engineering/civil/water-systems": [
+    {
+      url: "/engineering/energy/deep-lake-cooling",
+      title: "安大略湖底的凉意，怎样送进多伦多的写字楼？",
+    },
     {
       url: "/anthropology/prehistory-and-archaeology/budj-bim-eels-in-lava-channels",
       title: "冈迪杰马拉人怎样让鳗鱼经过熔岩地景",
@@ -35172,6 +37212,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "韧性基础设施：为最坏情况设计",
     },
     {
+      url: "/mathematics/concepts/when-the-waterworks-buys-electricity",
+      title: "水厂买电，电厂又买水，这张订单到底要算到哪一层？",
+    },
+    {
+      url: "/engineering/civil/water-loss-audit",
+      title: "水厂送出的水，为什么有四成多没上账单？",
+    },
+    {
       url: "/chemistry/concepts/why-clear-tap-water-leaves-kettle-scale",
       title: "水龙头里流出的是清水，烧水壶底为什么越积越白？",
     },
@@ -35182,6 +37230,48 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/events/miasma-theory",
       title: "瘴气说：一个错误的理论如何救了很多人",
+    },
+  ],
+  "/engineering/energy/austin-light-roof-two-way-metering": [
+    {
+      url: "/engineering/energy/duck-curve",
+      title: "太阳下山前的三小时，电网为什么这么忙？",
+    },
+  ],
+  "/engineering/energy/daylight-responsive-lighting": [
+    {
+      url: "/engineering/civil/skyscrapers",
+      title: "摩天楼：风、地震与垂直交通的工程解法",
+    },
+    {
+      url: "/engineering/machines/automation-and-industry",
+      title: "自动化与工业 4.0：从 PLC 到灯塔工厂",
+    },
+  ],
+  "/engineering/energy/deep-lake-cooling": [
+    {
+      url: "/engineering/energy/thermal-power",
+      title: "火电：从四个焓值到一张完整的净供电账",
+    },
+    {
+      url: "/engineering/energy/drake-landing-summer-heat-for-winter",
+      title: "加拿大一处社区怎样把夏天的热留到冬天",
+    },
+  ],
+  "/engineering/energy/drake-landing-summer-heat-for-winter": [
+    {
+      url: "/engineering/energy/deep-lake-cooling",
+      title: "安大略湖底的凉意，怎样送进多伦多的写字楼？",
+    },
+  ],
+  "/engineering/energy/duck-curve": [
+    {
+      url: "/engineering/energy/power-grid",
+      title: "电网：功率缺口怎样变成频率、潮流与供电风险",
+    },
+    {
+      url: "/engineering/energy/solar-and-wind",
+      title: "光伏与风电：效率上限、发电曲线与保供能力",
     },
   ],
   "/engineering/energy/energy-storage": [
@@ -35206,6 +37296,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "加拿大一处社区怎样把夏天的热留到冬天",
     },
     {
+      url: "/engineering/energy/rail-regenerative-braking",
+      title: "列车进站时发的电，谁能接得住？",
+    },
+    {
       url: "/engineering/frontier/solid-state-battery-manufacturing",
       title: "全固态电池制造：去掉可燃电解液之后，失效为何没有消失",
     },
@@ -35217,11 +37311,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/engineering/energy/hydro-power",
       title: "水电与大坝：驯服河流的工程学",
     },
+    {
+      url: "/engineering/energy/duck-curve",
+      title: "太阳下山前的三小时，电网为什么这么忙？",
+    },
   ],
   "/engineering/energy/heat-pump-boundary-casebook": [
     {
+      url: "/engineering/energy/deep-lake-cooling",
+      title: "安大略湖底的凉意，怎样送进多伦多的写字楼？",
+    },
+    {
       url: "/engineering/energy/drake-landing-summer-heat-for-winter",
       title: "加拿大一处社区怎样把夏天的热留到冬天",
+    },
+    {
+      url: "/engineering/civil/building-thermal-bridges",
+      title: "同一间屋，为什么靠阳台的那条地板总是冷的？",
     },
     {
       url: "/engineering/foundations/steam-and-engines",
@@ -35248,6 +37354,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/frontiers/malpasset-1959",
       title: "马尔帕塞：左岸片麻岩退出工作，薄拱没有站住",
+    },
+    {
+      url: "/engineering/civil/stormwater-peak-timing",
+      title: "上游把雨水多留了一会儿，下游的洪峰怎么反而高了？",
     },
     {
       url: "/engineering/frontiers/st-francis-dam-1928",
@@ -35306,6 +37416,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "计算的物理极限",
     },
     {
+      url: "/engineering/energy/rail-regenerative-braking",
+      title: "列车进站时发的电，谁能接得住？",
+    },
+    {
       url: "/engineering/frontiers/energy-transition-engineering",
       title: "能源转型的工程现实",
     },
@@ -35320,6 +37434,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/civil/resilient-infrastructure",
       title: "韧性基础设施：为最坏情况设计",
+    },
+    {
+      url: "/mathematics/concepts/when-the-waterworks-buys-electricity",
+      title: "水厂买电，电厂又买水，这张订单到底要算到哪一层？",
+    },
+    {
+      url: "/engineering/energy/duck-curve",
+      title: "太阳下山前的三小时，电网为什么这么忙？",
     },
     {
       url: "/engineering/energy/austin-light-roof-two-way-metering",
@@ -35346,6 +37468,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "V8 的分层 JIT：动态语言如何跑得快",
     },
   ],
+  "/engineering/energy/rail-regenerative-braking": [
+    {
+      url: "/engineering/energy/energy-storage",
+      title: "储能：功率、能量与往返效率怎样一起算",
+    },
+    {
+      url: "/engineering/foundations/electricity-and-motors",
+      title: "电与电动机：电功率怎样变成转矩与转速",
+    },
+  ],
   "/engineering/energy/solar-and-wind": [
     {
       url: "/engineering/energy/power-grid",
@@ -35355,11 +37487,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/engineering/frontier/perovskite-silicon-tandem-scale-up",
       title: "钙钛矿—硅叠层光伏，效率纪录和二十五年质保之间还差什么？",
     },
+    {
+      url: "/engineering/energy/duck-curve",
+      title: "太阳下山前的三小时，电网为什么这么忙？",
+    },
   ],
   "/engineering/energy/thermal-power": [
     {
       url: "/engineering/frontiers/dilution-is-the-solution",
       title: "「稀释是解决污染的办法」：高烟囱政策如何制造了酸雨",
+    },
+    {
+      url: "/engineering/energy/deep-lake-cooling",
+      title: "安大略湖底的凉意，怎样送进多伦多的写字楼？",
     },
     {
       url: "/engineering/energy/geothermal-and-tidal",
@@ -35378,11 +37518,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "热泵性能复核：三张铭牌与一笔完整供热账",
     },
     {
+      url: "/engineering/energy/duck-curve",
+      title: "太阳下山前的三小时，电网为什么这么忙？",
+    },
+    {
       url: "/engineering/foundations/steam-and-engines",
       title: "蒸汽机与热机：压力怎样做功，冷凝器为什么重要",
     },
   ],
   "/engineering/foundations/control-and-feedback": [
+    {
+      url: "/philosophy/questions/why-the-bird-at-the-banquet-refused-to-eat",
+      title: "《庄子》里，谁请那只鸟吃了第二次宴席？",
+    },
     {
       url: "/engineering/frontiers/af447-2009-pitot",
       title: "2009 年法航 447：空速不一致之后的自动化退出",
@@ -35456,6 +37604,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "塔科马海峡大桥：一个错了半个世纪的教科书解释",
     },
     {
+      url: "/engineering/energy/daylight-responsive-lighting",
+      title: "太阳照进办公室，靠窗那排灯该暗多少？",
+    },
+    {
+      url: "/engineering/civil/bus-headways-and-waiting-time",
+      title: "同样一小时六班车，为什么有的站平均要等八分钟？",
+    },
+    {
       url: "/universe-physics/knowledge-base/经典物理--why-noise-cancelling-headphones-hush-the-hum",
       title: "为什么降噪耳机容易压住轰鸣，却常让人听见说话声",
     },
@@ -35484,6 +37640,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/foundations/simple-machines",
       title: "简单机械：省力以后，行程、支承和损耗去了哪里",
+    },
+    {
+      url: "/engineering/energy/rail-regenerative-braking",
+      title: "列车进站时发的电，谁能接得住？",
     },
     {
       url: "/engineering/machines/engines-and-turbines",
@@ -35602,6 +37762,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/foundations/measurement-and-tolerance",
       title: "测量与公差：读数在带内，为什么仍不能直接放行",
+    },
+    {
+      url: "/engineering/civil/traffic-waves",
+      title: "车都在往前开，堵车的队尾为什么往后退？",
     },
     {
       url: "/psychology/experiments/cherry-1953",
@@ -35756,6 +37920,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "克雷克与图尔文 1975：结构、语音与语义定向怎样把加工深度钉进情节记忆",
     },
     {
+      url: "/engineering/civil/room-acoustics",
+      title: "老师停下来了，教室里的声音还会留多久？",
+    },
+    {
+      url: "/engineering/energy/rail-regenerative-braking",
+      title: "列车进站时发的电，谁能接得住？",
+    },
+    {
+      url: "/mathematics/concepts/waiting-for-the-last-sticker",
+      title: "六种贴纸，最后一张为什么平均要等六次？",
+    },
+    {
       url: "/life-science/knowledge-base/luria-delbruck-fluctuation",
       title: "卢里亚—德尔布吕克：为什么波动能够保留突变的历史",
     },
@@ -35790,6 +37966,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/frontier/nanohertz-gravitational-waves",
       title: "脉冲星的计时偏差怎样显出纳赫兹引力波",
+    },
+    {
+      url: "/psychology/phenomena/when-looking-costs-a-sound",
+      title: "忙着看图的时候，怎么会漏听一声",
     },
     {
       url: "/earth-science/events/dust-bowl-1930s",
@@ -35880,12 +38060,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "十层木楼晃过以后，为什么还要量它有没有回到原处",
     },
     {
+      url: "/engineering/civil/water-loss-audit",
+      title: "水厂送出的水，为什么有四成多没上账单？",
+    },
+    {
       url: "/psychology/experiments/sternberg-1966",
       title: "斯特恩伯格 1966：刚记住的数字，查一个还要多久？",
     },
     {
       url: "/computer-science/algorithms/algorithm-counterexample-casebook",
       title: "算法反例审稿工坊：五份看似正确的设计",
+    },
+    {
+      url: "/engineering/energy/daylight-responsive-lighting",
+      title: "太阳照进办公室，靠窗那排灯该暗多少？",
     },
     {
       url: "/life-science/knowledge-base/calvin-benson-14c-path",
@@ -35902,6 +38090,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/event-analyses/glomar-challenger-1968-dsdp",
       title: "挑战者号怎样查出南大西洋海底的年龄",
+    },
+    {
+      url: "/engineering/civil/building-thermal-bridges",
+      title: "同一间屋，为什么靠阳台的那条地板总是冷的？",
+    },
+    {
+      url: "/education/education-technology/reading-a-story-on-paper-and-kindle",
+      title: "同一篇小说，读纸书和电子书会记住不同的事吗",
     },
     {
       url: "/chemistry/concepts/why-bigleaf-hydrangeas-turn-blue",
@@ -35940,6 +38136,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "细胞周期与有丝分裂：复制、许可、分配怎样协调",
     },
     {
+      url: "/arts/traditions/hawaiian-feather-cloak-journey",
+      title: "夏威夷羽毛披风归来时，哪一件披在了人台上",
+    },
+    {
       url: "/mathematics/concepts/small-residual-large-error",
       title: "小残差为何仍可能大误差",
     },
@@ -35958,6 +38158,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/belief-revision-workshop",
       title: "信念修订工作坊：新证据来了，应该放弃哪一句？",
+    },
+    {
+      url: "/cosmology/knowledge-base/太阳系--chariklo-rings-in-two-dips",
+      title: "星光暗了两次，为什么不能一边分给一道环？",
+    },
+    {
+      url: "/cosmology/knowledge-base/系外行星--what-trappist-1b-loses-behind-its-star",
+      title: "行星躲到恒星背后，望远镜少收了多少光？",
     },
     {
       url: "/life-science/knowledge-base/进化专题--how-bumblebees-detect-floral-electric-fields",
@@ -35982,6 +38190,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/oxygen-delivery-ledger-casebook",
       title: "氧输送核算案卷：同样的血氧，四份不同的账",
+    },
+    {
+      url: "/life-science/knowledge-base/植物生物学--chrysanthemums-count-from-dusk",
+      title: "夜里给菊花开一会儿灯，它怎么反倒晚开花",
     },
     {
       url: "/chemistry/substances/why-silver-tarnish-changes-color",
@@ -36080,8 +38292,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "泰坦尼克号船体：1912年调查写了什么，夏比试验又是后来的事",
     },
     {
+      url: "/engineering/civil/railway-bridge-resonance",
+      title: "同一列火车过桥，最后一节车厢为什么会更颠？",
+    },
+    {
       url: "/engineering/materials/toughened-glass-compressed-surface",
       title: "一片玻璃为什么要让最外层先承受压缩",
+    },
+    {
+      url: "/engineering/civil/falkirk-wheel-balanced-lift",
+      title: "一艘船驶进水槽，升船机这一头怎么没变重？",
     },
     {
       url: "/engineering/frontiers/silver-bridge-1967",
@@ -36234,6 +38454,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "牛奶没有蒸干，为什么会变成能用勺挖起来的酸奶？",
     },
     {
+      url: "/arts/architecture/astor-court-transplanted-garden",
+      title: "纽约明轩里的第三座石峰，要走到哪里才看得见",
+    },
+    {
       url: "/engineering/materials/fatigue-is-repeated-stress",
       title: "疲劳：低于静强度，为什么还要数循环",
     },
@@ -36306,6 +38530,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "早期鲸的脚踝，为什么能说明它和鹿、牛有亲缘？",
     },
     {
+      url: "/mathematics/concepts/how-much-to-cut-from-the-corners",
+      title: "纸盒想多装一点，四个角各要剪掉多少？",
+    },
+    {
       url: "/engineering/materials/corrugated-cardboard-load-moves-through-edge",
       title: "纸箱靠哪些边把上面一箱托起来",
     },
@@ -36326,6 +38554,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/experiments/ebbinghaus-1885",
       title: "艾宾浩斯 1885：无意义音节与节省法怎样把遗忘写成可再学的差额",
+    },
+    {
+      url: "/life-science/knowledge-base/生态学--white-storks-cross-gibraltar",
+      title: "白鹳已经到了海边，为什么还要转几圈",
     },
     {
       url: "/engineering/foundations/pump-acceptance-forensics",
@@ -36358,6 +38590,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/foundations/materials-strength",
       title: "材料强度：承载、变形与裂纹要分开判断",
+    },
+    {
+      url: "/medicine/public-health/scotland-children-after-the-smoking-ban",
+      title: "餐馆禁烟，孩子回家以后会多吸到烟吗",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--daya-bay-2012-theta13",
@@ -36418,6 +38654,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/dialogues/hubble-lemaitre",
       title: "哈勃 vs 勒梅特：宇宙膨胀的发现",
+    },
+    {
+      url: "/mathematics/paradoxes/coastline",
+      title: "海岸线悖论",
     },
     {
       url: "/linguistics/writing-systems/how-readers-find-words-in-unspaced-chinese",
@@ -36488,8 +38728,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "兰波特面包店算法如何让共享内存中的请求排队",
     },
     {
+      url: "/engineering/civil/room-acoustics",
+      title: "老师停下来了，教室里的声音还会留多久？",
+    },
+    {
       url: "/mathematics/concepts/why-twelve-perfect-fifths-do-not-close",
       title: "连走十二次纯五度，为什么回不到整整七个八度",
+    },
+    {
+      url: "/education/assessment-and-equity/when-two-scores-differ",
+      title: "两份成绩单相差十分，差距有多可靠",
     },
     {
       url: "/linguistics/sounds-and-signs/why-a-listener-hears-a-vowel-that-was-not-spoken",
@@ -36524,6 +38772,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "摩天楼：风、地震与垂直交通的工程解法",
     },
     {
+      url: "/earth-science/concepts/when-the-clock-read-235960",
+      title: "那一夜，钟面真的走到了二十三点五十九分六十秒",
+    },
+    {
       url: "/chemistry/substances/why-milk-sets-into-yogurt",
       title: "牛奶没有蒸干，为什么会变成能用勺挖起来的酸奶？",
     },
@@ -36552,12 +38804,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "瑞利与拉姆齐一八九四年的氩：两份氮的密度差怎样逼出一种不进化合的气体",
     },
     {
+      url: "/universe-physics/knowledge-base/原子物理--cesium-fountain-clock",
+      title: "铯喷泉钟为什么要把原子往上抛",
+    },
+    {
       url: "/universe-physics/knowledge-base/经典物理--why-an-hourglass-runs-at-a-steady-rate",
       title: "沙漏上面越来越空，为什么下面还在匀速落沙",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--stern-gerlach-experiment",
       title: "施特恩–格拉赫：银原子束怎样在不均匀磁场里裂成两条斑",
+    },
+    {
+      url: "/law/judgment-analyses/costa-rica-2018-wetland-compensation",
+      title: "湿地又长出了草木，损失要算到哪一天？",
     },
     {
       url: "/universe-physics/knowledge-base/经典物理--why-a-flat-stone-bounces-off-water",
@@ -36574,6 +38834,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--lmc-distance-from-eclipsing-binaries",
       title: "双星互相遮挡，天文学家怎么知道大麦哲伦云有多远？",
+    },
+    {
+      url: "/engineering/civil/water-loss-audit",
+      title: "水厂送出的水，为什么有四成多没上账单？",
     },
     {
       url: "/chemistry/concepts/why-clear-tap-water-leaves-kettle-scale",
@@ -36596,12 +38860,40 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "泰勒定理",
     },
     {
+      url: "/arts/media/trisha-brown-roof-piece",
+      title: "特丽莎·布朗的《屋顶舞》如何把动作传过一条街",
+    },
+    {
       url: "/earth-science/processes/why-weather-radar-can-show-rain-on-a-dry-street",
       title: "天气雷达已经显示下雨，街上为什么还是干的？",
     },
     {
+      url: "/engineering/civil/building-thermal-bridges",
+      title: "同一间屋，为什么靠阳台的那条地板总是冷的？",
+    },
+    {
+      url: "/engineering/civil/railway-bridge-resonance",
+      title: "同一列火车过桥，最后一节车厢为什么会更颠？",
+    },
+    {
+      url: "/earth-science/processes/why-climate-normals-change",
+      title: "同一年怎么既偏暖一点一度，又偏暖一点三度",
+    },
+    {
+      url: "/medicine/public-health/fifty-minutes-between-two-body-mass-indexes",
+      title: "同一批人，访谈开头和结尾的肥胖率为什么差了七个百分点",
+    },
+    {
+      url: "/chemistry/concepts/conductivity-and-dissolved-solids",
+      title: "同一条河的两份记录，怎么每升差了一百二十一毫克",
+    },
+    {
       url: "/mathematics/concepts/why-the-round-trip-average-favors-the-slower-leg",
       title: "同一条路快去慢回，为什么平均速度偏向较慢的一趟",
+    },
+    {
+      url: "/religion/religious-history/shawwal-crescent-singapore",
+      title: "同一晚观月，新加坡和马来西亚为什么差一天开斋",
     },
     {
       url: "/universe-physics/knowledge-base/电磁学--why-a-magnet-falls-slowly-through-copper",
@@ -36656,6 +38948,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "一片铝怎样成为罐壁和罐底",
     },
     {
+      url: "/engineering/civil/falkirk-wheel-balanced-lift",
+      title: "一艘船驶进水槽，升船机这一头怎么没变重？",
+    },
+    {
       url: "/universe-physics/knowledge-base/经典物理--以太的兴衰",
       title: "以太的兴衰",
     },
@@ -36680,14 +38976,30 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "蒸汽机与热机：压力怎样做功，冷凝器为什么重要",
     },
     {
+      url: "/mathematics/concepts/how-much-to-cut-from-the-corners",
+      title: "纸盒想多装一点，四个角各要剪掉多少？",
+    },
+    {
       url: "/mathematics/theorems/central-limit-theorem",
       title: "中心极限定理",
+    },
+    {
+      url: "/arts/aesthetics/gates-central-park-walk",
+      title: "走过中央公园的《门》，为什么要抬两次头",
+    },
+    {
+      url: "/mathematics/concepts/the-half-sheet-that-keeps-its-shape",
+      title: "A4 纸对折以后，为什么还能套进原来的版式？",
     },
   ],
   "/engineering/foundations/pump-acceptance-forensics": [
     {
       url: "/engineering/foundations/measurement-and-tolerance",
       title: "测量与公差：读数在带内，为什么仍不能直接放行",
+    },
+    {
+      url: "/engineering/civil/water-loss-audit",
+      title: "水厂送出的水，为什么有四成多没上账单？",
     },
   ],
   "/engineering/foundations/simple-machines": [
@@ -36925,10 +39237,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/engineering/frontiers/columbia-sts-107": [
-    {
-      url: "/mathematics/paradoxes/bertrands-box",
-      title: "贝特朗盒子悖论",
-    },
     {
       url: "/engineering/frontiers/engineering-ethics",
       title: "工程伦理：挑战者号与专业责任",
@@ -37728,6 +40036,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "提顿坝：右岸流纹岩里的管涌，没有把土石坝证伪",
     },
   ],
+  "/engineering/machines/accepting-a-lot-after-fifty-two-checks": [
+    {
+      url: "/engineering/materials/supply-chains",
+      title: "供应链：全球制造的隐形骨架",
+    },
+    {
+      url: "/engineering/machines/shewhart-control-chart",
+      title: "休哈特控制图：一张把“该不该动手”写成界限的纸",
+    },
+  ],
   "/engineering/machines/automation-and-industry": [
     {
       url: "/engineering/frontiers/af447-2009-pitot",
@@ -37740,6 +40058,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/machines/robotics-systems",
       title: "机器人系统：感知、规划与执行的分层艺术",
+    },
+    {
+      url: "/engineering/energy/daylight-responsive-lighting",
+      title: "太阳照进办公室，靠窗那排灯该暗多少？",
     },
   ],
   "/engineering/machines/aviation-engineering": [
@@ -37803,6 +40125,28 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/engineering/foundations/control-and-feedback",
       title: "控制与反馈：从误差到稳定，再到性能取舍",
     },
+    {
+      url: "/universe-physics/knowledge-base/原子物理--cesium-fountain-clock",
+      title: "铯喷泉钟为什么要把原子往上抛",
+    },
+  ],
+  "/engineering/machines/four-coats-and-littles-law": [
+    {
+      url: "/world-cuisine/guides/french-table-and-service",
+      title: "法国宴席上的一道菜，怎么能同时有好几盘？",
+    },
+    {
+      url: "/engineering/machines/industrial-engineering-and-quality",
+      title: "工业工程与质量：稳定、合格与改进怎样分开",
+    },
+    {
+      url: "/engineering/machines/telecommunications-networks",
+      title: "通信与网络工程：让消息跑赢距离",
+    },
+    {
+      url: "/world-cuisine/guides/indian-regional-kitchens",
+      title: "同一勺香料，下在热油里和撒在饭上有什么差别？",
+    },
   ],
   "/engineering/machines/human-factors-engineering": [
     {
@@ -37826,6 +40170,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "控制与反馈：从误差到稳定，再到性能取舍",
     },
     {
+      url: "/engineering/civil/room-acoustics",
+      title: "老师停下来了，教室里的声音还会留多久？",
+    },
+    {
       url: "/engineering/frontiers/millennium-bridge-2000",
       title: "伦敦千年桥：桥面怎样和人群一起晃动",
     },
@@ -37838,8 +40186,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "三里岛：卡住的泄压阀与只显示指令的指示灯",
     },
     {
+      url: "/engineering/energy/daylight-responsive-lighting",
+      title: "太阳照进办公室，靠窗那排灯该暗多少？",
+    },
+    {
       url: "/engineering/frontiers/challenger-o-ring-organizational-failure",
       title: "挑战者号事故：密封失效如何穿过组织防线",
+    },
+    {
+      url: "/engineering/civil/bus-headways-and-waiting-time",
+      title: "同样一小时六班车，为什么有的站平均要等八分钟？",
     },
     {
       url: "/psychology/phenomena/reminders-and-delayed-intentions",
@@ -37884,6 +40240,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "积木底下的空管怎样抓住另一块积木",
     },
     {
+      url: "/engineering/machines/four-coats-and-littles-law",
+      title: "寄存处一小时收了四件外套，平均挂着几件？",
+    },
+    {
       url: "/chemistry/methods/flow-chemistry",
       title: "流动化学：把反应从烧瓶搬进管道",
     },
@@ -37918,6 +40278,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/materials/aluminum-can-body-one-piece",
       title: "一片铝怎样成为罐壁和罐底",
+    },
+    {
+      url: "/engineering/machines/accepting-a-lot-after-fifty-two-checks",
+      title: "一万本笔记本只抽五十二本，能决定收货吗？",
     },
     {
       url: "/computer-science/systems/kafka-log-abstraction",
@@ -38086,6 +40450,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/engineering/machines/robotics-systems": [
     {
+      url: "/life-science/knowledge-base/进化专题--desert-ant-distance-on-stilts",
+      title: "给沙漠蚁穿上高跷，它会到哪里找家",
+    },
+    {
       url: "/engineering/frontier/embodied-ai-robot-reliability",
       title: "具身人工智能的可靠性：机器人会说会看，为何仍不会收拾陌生厨房",
     },
@@ -38102,6 +40470,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/machines/industrial-engineering-and-quality",
       title: "工业工程与质量：稳定、合格与改进怎样分开",
+    },
+    {
+      url: "/engineering/machines/accepting-a-lot-after-fifty-two-checks",
+      title: "一万本笔记本只抽五十二本，能决定收货吗？",
     },
   ],
   "/engineering/machines/space-engineering": [
@@ -38160,6 +40532,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "拓扑排序：合法顺序、环的证据与实际调度",
     },
     {
+      url: "/engineering/machines/webb-mirror-alignment",
+      title: "韦布望远镜把十八个星点叠成一个，为什么还没对准？",
+    },
+    {
       url: "/engineering/machines/project-and-configuration-control",
       title: "项目与构型控制：进度、成本和现场版本怎样对得上",
     },
@@ -38194,6 +40570,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "隔着山谷听见一串口哨，为什么有人能听懂一句话",
     },
     {
+      url: "/engineering/machines/four-coats-and-littles-law",
+      title: "寄存处一小时收了四件外套，平均挂着几件？",
+    },
+    {
       url: "/computer-science/systems/how-video-changes-quality-without-restarting",
       title: "视频播着播着变模糊，播放器为什么还能接着上一帧往下播？",
     },
@@ -38226,10 +40606,48 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "SQLite：世界上部署最广的数据库",
     },
   ],
+  "/engineering/machines/webb-mirror-alignment": [
+    {
+      url: "/engineering/machines/space-engineering",
+      title: "航天工程：入轨、对接与回收",
+    },
+    {
+      url: "/engineering/machines/systems-engineering",
+      title: "系统工程：把需求、接口与使用证据接成同一个系统",
+    },
+  ],
   "/engineering/materials/additive-manufacturing": [
+    {
+      url: "/arts/methods/touching-the-museum",
+      title: "把胜利女神缩小到三分之一，手能读出什么",
+    },
     {
       url: "/arts/aesthetics/design-and-everyday-objects",
       title: "设计与日常物：为什么有的门会被推错",
+    },
+  ],
+  "/engineering/materials/aluminum-can-body-one-piece": [
+    {
+      url: "/engineering/materials/aluminum-can-recycling",
+      title: "回收的铝罐几乎都做成了新罐，为什么还要添新铝？",
+    },
+  ],
+  "/engineering/materials/aluminum-can-recycling": [
+    {
+      url: "/engineering/materials/mining-and-extraction",
+      title: "采矿与资源提取：现代生活的物质起点",
+    },
+    {
+      url: "/philosophy/concepts/one-lump-of-clay-and-every-pot",
+      title: "认得一团泥，就认得天下所有的罐子吗？",
+    },
+    {
+      url: "/economics/concepts/when-packages-get-smaller",
+      title: "一袋饼干还是十块钱，怎么就涨价了",
+    },
+    {
+      url: "/engineering/materials/aluminum-can-body-one-piece",
+      title: "一片铝怎样成为罐壁和罐底",
     },
   ],
   "/engineering/materials/chemical-engineering": [
@@ -38298,6 +40716,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/frontiers/st-francis-dam-1928",
       title: "圣弗朗西斯坝：东岸古滑坡，没有把重力坝证伪",
+    },
+    {
+      url: "/engineering/civil/building-thermal-bridges",
+      title: "同一间屋，为什么靠阳台的那条地板总是冷的？",
+    },
+    {
+      url: "/arts/architecture/sydney-opera-house-spherical-roof",
+      title: "悉尼歌剧院怎样从一个球面取出许多片屋顶",
     },
     {
       url: "/arts/architecture/modernism-and-international-style",
@@ -38396,6 +40822,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "巧克力表面的白霜，是可可脂还是糖跑了出来？",
     },
     {
+      url: "/world-cuisine/guides/central-asian-pilaf",
+      title: "撒马尔罕的抓饭，为什么锅底的肉到了盘顶",
+    },
+    {
       url: "/world-cuisine/guides/minnan-and-taiwan-oyster-fritters",
       title: "厦门海蛎煎与台湾蚵仔煎，什么时候放粉和蛋？",
     },
@@ -38414,10 +40844,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/world-cuisine/guides/tianjin-jianbing-and-breakfast-stalls",
       title: "天津煎饼馃子，圆铛上的薄饼怎样包住两种脆？",
-    },
-    {
-      url: "/world-cuisine/guides/fermented-staples",
-      title: "同样发酵过，因杰拉能夹菜，米豆蒸糕却能立住",
     },
     {
       url: "/philosophy/questions/what-do-we-owe-animals",
@@ -38452,6 +40878,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "因杰拉、乔洛夫饭与粗麦粒，怎样接住一勺炖汁",
     },
     {
+      url: "/world-cuisine/guides/fermented-staples",
+      title: "因杰拉饼上的小眼睛，能告诉你它卷不卷得起来吗？",
+    },
+    {
       url: "/world-cuisine/guides/cantonese-dim-sum-and-teahouses",
       title: "粤式茶楼同桌的虾饺、肠粉与萝卜糕，为什么口感各不相同？",
     },
@@ -38459,15 +40889,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/world-cuisine/guides/baguette-and-croissant",
       title: "长棍的孔和可颂的层，为什么在同一座炉里长得不一样？",
     },
-    {
-      url: "/world-cuisine/guides/central-asian-pilaf",
-      title: "抓饭锅中，为什么要让米最后才遇见肉汤",
-    },
   ],
   "/engineering/materials/mining-and-extraction": [
     {
       url: "/engineering/frontiers/brumadinho-2019-tailings",
       title: "布鲁马迪纽：上游式尾矿坝里的流态液化",
+    },
+    {
+      url: "/engineering/materials/aluminum-can-recycling",
+      title: "回收的铝罐几乎都做成了新罐，为什么还要添新铝？",
     },
   ],
   "/engineering/materials/semiconductor-manufacturing": [
@@ -38514,6 +40944,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "1889 年的铁塔：计算、外观与特许",
     },
     {
+      url: "/engineering/materials/aluminum-can-recycling",
+      title: "回收的铝罐几乎都做成了新罐，为什么还要添新铝？",
+    },
+    {
       url: "/chemistry/substances/metals-and-alloys",
       title: "金属与合金",
     },
@@ -38536,8 +40970,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "产业政策回潮：补贴竞赛与新政治经济学",
     },
     {
+      url: "/philosophy/questions/must-the-grain-seller-mention-the-other-ships",
+      title: "第一船粮食靠岸，商人该说出后面的船吗？",
+    },
+    {
       url: "/world-cuisine/guides/french-table-and-service",
-      title: "法国人的美食餐如何分道，家里的炖菜又怎样上桌",
+      title: "法国宴席上的一道菜，怎么能同时有好几盘？",
     },
     {
       url: "/computer-science/systems/build-systems-bazel",
@@ -38550,6 +40988,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/world-cuisine/guides/hunan-chopped-chili-fish-head-and-steam",
       title: "湖南剁椒鱼头，盘底的汁从哪里来？",
+    },
+    {
+      url: "/engineering/materials/aluminum-can-recycling",
+      title: "回收的铝罐几乎都做成了新罐，为什么还要添新铝？",
+    },
+    {
+      url: "/engineering/machines/four-coats-and-littles-law",
+      title: "寄存处一小时收了四件外套，平均挂着几件？",
     },
     {
       url: "/world-cuisine/guides/cornish-pasty-crimping-and-pgi",
@@ -38584,6 +41030,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "设计与日常物：为什么有的门会被推错",
     },
     {
+      url: "/mathematics/concepts/when-the-waterworks-buys-electricity",
+      title: "水厂买电，电厂又买水，这张订单到底要算到哪一层？",
+    },
+    {
       url: "/world-cuisine/guides/pacific-coconut-fish",
       title: "太平洋三碗椰乳拌鱼，柑汁、椰乳和脆菜各管什么？",
     },
@@ -38596,12 +41046,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "同一勺香料，下在热油里和撒在饭上有什么差别？",
     },
     {
+      url: "/mathematics/concepts/network-science",
+      title: "网络科学",
+    },
+    {
       url: "/world-cuisine/guides/wuhan-hot-dry-noodles-and-sesame-paste",
       title: "武汉热干面，出碗之前有哪两次沾水？",
     },
     {
+      url: "/economics/concepts/when-packages-get-smaller",
+      title: "一袋饼干还是十块钱，怎么就涨价了",
+    },
+    {
       url: "/world-cuisine/guides/southeast-asian-street-food",
       title: "一碗东南亚街食，为什么总有一些配料最后才加",
+    },
+    {
+      url: "/engineering/machines/accepting-a-lot-after-fifty-two-checks",
+      title: "一万本笔记本只抽五十二本，能决定收货吗？",
     },
     {
       url: "/economics/case-studies/india-macro-diagnosis-2026",
@@ -38842,6 +41304,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "藏医",
     },
     {
+      url: "/law/judgment-analyses/olga-tellis-1985-livelihood-and-eviction",
+      title: "承认生计属于生命权，孟买人行道上的住户为何还要搬？",
+    },
+    {
       url: "/psychology/knowledge-base/trauma-and-ptsd",
       title: "创伤与 PTSD：当记忆无法过去",
     },
@@ -38986,6 +41452,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "体液学说",
     },
     {
+      url: "/literature/reading-and-reception/douglass-writes-between-the-lines",
+      title: "同一本习字簿，道格拉斯为什么只能写在行间？",
+    },
+    {
       url: "/literature/reading-and-reception/libraries-and-the-book-trade",
       title: "图书馆与书籍市场",
     },
@@ -39016,6 +41486,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/world-cuisine/guides/yangzhou-tofu-and-knife-work",
       title: "扬州文思豆腐和大煮干丝，同样切细为何要两口锅？",
+    },
+    {
+      url: "/law/judgment-analyses/delgamuukw-1997-oral-histories",
+      title: "一首歌进了法庭，为什么还要重审土地案？",
     },
     {
       url: "/world-cuisine/guides/southeast-asian-street-food",
@@ -39932,6 +42406,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/human-history/knowledge/古代文明--古埃及": [
     {
+      url: "/human-history/source-analyses/turin-strike-papyrus-upside-down",
+      title: "罢工的记录，为什么有一段写倒了",
+    },
+    {
       url: "/human-history/knowledge/文明--非洲文明",
       title: "非洲文明",
     },
@@ -40434,6 +42912,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/文化交流--佛教东传",
       title: "佛教东传",
+    },
+  ],
+  "/human-history/knowledge/文明--伊斯兰文明": [
+    {
+      url: "/human-history/source-analyses/did-mansa-musa-sit-down-in-cairo",
+      title: "曼萨·穆萨在开罗，究竟有没有坐下来",
     },
   ],
   "/human-history/knowledge/文明--印度文明": [
@@ -40956,6 +43440,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "法国大革命",
     },
     {
+      url: "/human-history/source-analyses/haitian-declaration-filed-as-a-map",
+      title: "海地的独立宣言，怎么进了地图档案",
+    },
+    {
       url: "/human-history/knowledge/近代--概述",
       title: "近代",
     },
@@ -41068,6 +43556,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "斯瓦希里海岸",
     },
   ],
+  "/human-history/source-analyses/a-million-pagodas-and-one-missing-scroll": [
+    {
+      url: "/human-history/knowledge/文化交流--佛教东传",
+      title: "佛教东传",
+    },
+    {
+      url: "/human-history/knowledge/科技史--印刷术",
+      title: "印刷术",
+    },
+  ],
+  "/human-history/source-analyses/did-mansa-musa-sit-down-in-cairo": [
+    {
+      url: "/human-history/knowledge/文明--非洲文明",
+      title: "非洲文明",
+    },
+    {
+      url: "/human-history/knowledge/中世纪--非洲--马里帝国",
+      title: "马里帝国",
+    },
+  ],
   "/human-history/source-analyses/domesday-book-source-analysis": [
     {
       url: "/human-history/source-analyses/magna-carta-source-analysis",
@@ -41084,12 +43592,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "崩溃与韧性",
     },
     {
+      url: "/religion/texts-and-canons/dunhuang-diamond-sutra-dedications",
+      title: "敦煌三卷《金刚经》读到最后，谁想回家",
+    },
+    {
       url: "/anthropology/comparison-and-ethics/excavation-records",
       title: "发掘记录",
     },
     {
       url: "/arts/media/fresco-and-wall-painting",
       title: "湿壁画与墙面传统",
+    },
+    {
+      url: "/philosophy/concepts/what-a-student-can-say-before-knowing",
+      title: "说「我信」的时候，已经知道了什么？",
     },
     {
       url: "/literature/theory-and-method/textual-criticism",
@@ -41106,6 +43622,42 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/comparison-and-ethics/collaborative-indigenous-archaeology",
       title: "协作与原住民考古",
+    },
+  ],
+  "/human-history/source-analyses/haitian-declaration-filed-as-a-map": [
+    {
+      url: "/human-history/knowledge/近代--大西洋奴隶贸易",
+      title: "大西洋奴隶贸易",
+    },
+    {
+      url: "/human-history/knowledge/近代--美洲--海地革命",
+      title: "海地革命",
+    },
+  ],
+  "/human-history/source-analyses/marshallese-stick-chart-in-two-lessons": [
+    {
+      url: "/human-history/knowledge/远古时期--大洋洲--波利尼西亚航海",
+      title: "波利尼西亚航海",
+    },
+    {
+      url: "/human-history/knowledge/文明--大洋洲",
+      title: "大洋洲",
+    },
+  ],
+  "/human-history/source-analyses/miwnay-and-shayn-in-the-margin": [
+    {
+      url: "/human-history/knowledge/事件--丝绸之路",
+      title: "丝绸之路",
+    },
+    {
+      url: "/human-history/knowledge/文明--中亚",
+      title: "中亚",
+    },
+  ],
+  "/human-history/source-analyses/nansen-identity-certificate-stamps": [
+    {
+      url: "/law/judgment-analyses/anudo-2018-contested-nationality",
+      title: "国家收回自己发的护照，接下来该谁拿出证据？",
     },
   ],
   "/human-history/source-analyses/oracle-bones-source-analysis": [
@@ -41140,7 +43692,51 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "城市与早期国家",
     },
   ],
+  "/human-history/source-analyses/rye-loans-in-weimar-germany": [
+    {
+      url: "/economics/knowledge-base/money-and-central-banking-history",
+      title: "货币与中央银行史：从贝壳到数字央行",
+    },
+    {
+      url: "/economics/concepts/inflation",
+      title: "通货膨胀",
+    },
+  ],
+  "/human-history/source-analyses/turin-strike-papyrus-upside-down": [
+    {
+      url: "/human-history/knowledge/古代文明--古埃及",
+      title: "古埃及",
+    },
+    {
+      url: "/human-history/knowledge/思想史--水利社会论",
+      title: "水利社会论",
+    },
+  ],
+  "/human-history/source-analyses/two-entries-for-emily-davison": [
+    {
+      url: "/human-history/knowledge/制度--民主制度",
+      title: "民主制度",
+    },
+    {
+      url: "/human-history/knowledge/思想史--女性主义",
+      title: "女性主义",
+    },
+  ],
+  "/human-history/source-analyses/two-ways-to-reckon-fifteen-at-inkawasi": [
+    {
+      url: "/human-history/knowledge/文明--美洲文明",
+      title: "美洲文明",
+    },
+    {
+      url: "/human-history/knowledge/美洲--印加帝国",
+      title: "印加帝国",
+    },
+  ],
   "/human-history/source-analyses/village-archive-evidence-workshop": [
+    {
+      url: "/computer-science/systems/postgresql-merge-join-with-duplicate-keys",
+      title: "两张清单一合，三笔预约怎么变成了六行？",
+    },
     {
       url: "/literature/theory-and-method/fictional-page-reading-workshop",
       title: "一页小说的三次重读：从场景到版本",
@@ -41238,12 +43834,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "2020年瑞士这项倡议获得多数票，为什么还是没有通过？",
     },
     {
+      url: "/philosophy/concepts/good-coins-in-a-counterfeiters-purse",
+      title: "安萨里为什么要从造假者的钱袋里找真金？",
+    },
+    {
+      url: "/human-history/source-analyses/turin-strike-papyrus-upside-down",
+      title: "罢工的记录，为什么有一段写倒了",
+    },
+    {
       url: "/philosophy/experiments/dretske-1970-zebra",
       title: "斑马",
     },
     {
       url: "/law/legal-traditions/civil-vs-common-law",
       title: "大陆法与普通法：两种法律心智",
+    },
+    {
+      url: "/law/judgment-analyses/anudo-2018-contested-nationality",
+      title: "国家收回自己发的护照，接下来该谁拿出证据？",
     },
     {
       url: "/law/frontier/synthetic-media-evidence",
@@ -41332,6 +43940,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/criminal-and-procedure/criminal-justice-reform",
       title: "刑事司法改革的争议现场：认罪协商、陪审团与监狱的未来",
+    },
+    {
+      url: "/law/judgment-analyses/delgamuukw-1997-oral-histories",
+      title: "一首歌进了法庭，为什么还要重审土地案？",
     },
     {
       url: "/medicine/ethics/informed-consent-and-shared-decision-making",
@@ -41576,10 +44188,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/theorists/otto-kernberg",
       title: "奥托·科恩伯格",
-    },
-    {
-      url: "/psychology/phenomena/change-blindness",
-      title: "变化盲视",
     },
     {
       url: "/law/criminal-and-procedure/procedural-justice",
@@ -42000,6 +44608,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "跨境数据治理：云端的一份数据同时服从几套主权",
     },
     {
+      url: "/sociology/institutions/who-owns-the-household-phone",
+      title: "全家轮着用一部手机，调查员把它记在谁名下？",
+    },
+    {
       url: "/law/frontier/neurotechnology-mental-privacy",
       title: "神经技术与精神隐私：大脑数据需要一种新权利吗",
     },
@@ -42144,6 +44756,46 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "AI 与算法治理：法律的追赶",
     },
   ],
+  "/law/judgment-analyses/amazon-2016-consumer-choice-of-law": [
+    {
+      url: "/law/private-law/conflict-of-laws",
+      title: "冲突法：跨境民事关系适用哪一套规则",
+    },
+    {
+      url: "/law/private-law/consumer-protection",
+      title: "消费者救济：格式合同对面那个人怎样被当成法律上的弱者",
+    },
+  ],
+  "/law/judgment-analyses/anudo-2018-contested-nationality": [
+    {
+      url: "/law/judgment-analyses/japan-2008-nationality-and-parentage",
+      title: "日本2008年国籍案里，父亲认领以后为什么还要讨论父母结婚？",
+    },
+    {
+      url: "/law/foundations/burden-of-proof-is-a-risk",
+      title: "证明责任是一种风险分配",
+    },
+  ],
+  "/law/judgment-analyses/awas-tingni-2001-communal-title": [
+    {
+      url: "/law/global-and-digital/human-rights-law",
+      title: '国际人权法：把"人"写进国际法',
+    },
+    {
+      url: "/law/private-law/property-and-ownership",
+      title: "物与所有权：一捆权利的故事",
+    },
+  ],
+  "/law/judgment-analyses/bhe-2004-inheritance-and-daughters": [
+    {
+      url: "/law/private-law/family-and-inheritance-law",
+      title: "婚姻、家庭与继承：从身份共同体到个人选择",
+    },
+    {
+      url: "/law/legal-traditions/mixed-legal-systems",
+      title: "混合法系：当传统相遇",
+    },
+  ],
   "/law/judgment-analyses/bostock-v-clayton-county-2020": [
     {
       url: "/law/foundations/statutory-interpretation",
@@ -42172,11 +44824,45 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "是松诉美国：排除令怎样成为刑事定罪的依据？",
     },
     {
+      url: "/philosophy/questions/what-the-new-schoolhouse-cannot-measure",
+      title: "学校换了新房子，乔西的日子进步了吗？",
+    },
+    {
       url: "/sociology/methods/freedom-summer-political-process-analysis",
       title: "Freedom Summer 复核：谁去了密西西比，谁把机会写成组织",
     },
   ],
   "/law/judgment-analyses/carlill-v-carbolic-smoke-ball": [
+    {
+      url: "/law/private-law/contract-lifecycle",
+      title: "合同的生命周期：从要约到救济",
+    },
+  ],
+  "/law/judgment-analyses/costa-rica-2018-wetland-compensation": [
+    {
+      url: "/law/public-law/environmental-law",
+      title: "环境法：把看不见的成本写回账本",
+    },
+    {
+      url: "/law/private-law/tort-and-liability",
+      title: "侵权与责任：谁为损害买单",
+    },
+  ],
+  "/law/judgment-analyses/delgamuukw-1997-oral-histories": [
+    {
+      url: "/law/legal-traditions/customary-law-pluralism",
+      title: "习惯法与法律多元主义：国家法之外，秩序如何生成",
+    },
+    {
+      url: "/law/criminal-and-procedure/evidence-and-proof",
+      title: "证据与证明：法庭如何逼近真相",
+    },
+  ],
+  "/law/judgment-analyses/digilandmall-2005-online-price-error": [
+    {
+      url: "/law/legal-traditions/civil-vs-common-law",
+      title: "大陆法与普通法：两种法律心智",
+    },
     {
       url: "/law/private-law/contract-lifecycle",
       title: "合同的生命周期：从要约到救济",
@@ -42194,6 +44880,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/foundations/legal-persons-acts-liability",
       title: '主体、行为与责任：谁在法律上"算数"',
+    },
+  ],
+  "/law/judgment-analyses/feist-1991-telephone-directory": [
+    {
+      url: "/law/private-law/intellectual-property",
+      title: "知识产权：给无形之物划边界",
+    },
+    {
+      url: "/law/judgment-analyses/infopaq-2009-eleven-word-extracts",
+      title: "Infopaq案里，十一词的摘录为什么没有被一概排除在著作权之外？",
     },
   ],
   "/law/judgment-analyses/green-v-county-school-board-1968": [
@@ -42228,6 +44924,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "破产与重整：债务的秩序化清理",
     },
   ],
+  "/law/judgment-analyses/luth-1958-cinema-boycott": [
+    {
+      url: "/law/public-law/fundamental-rights",
+      title: "基本权利体系：三代权利、平等审查与限制的限度",
+    },
+    {
+      url: "/law/public-law/constitutional-review",
+      title: '违宪审查：谁来审查"立法者"自己',
+    },
+  ],
   "/law/judgment-analyses/mapp-v-ohio-1961": [
     {
       url: "/law/criminal-and-procedure/procedural-justice",
@@ -42260,6 +44966,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "程序正义：看得见的正义如何可能",
     },
   ],
+  "/law/judgment-analyses/olga-tellis-1985-livelihood-and-eviction": [
+    {
+      url: "/law/criminal-and-procedure/procedural-justice",
+      title: "程序正义：看得见的正义如何可能",
+    },
+    {
+      url: "/law/public-law/administrative-law",
+      title: "行政法：给行政权力装上刹车与方向盘",
+    },
+  ],
   "/law/judgment-analyses/rucho-v-common-cause-2019": [
     {
       url: "/law/public-law/constitutional-review",
@@ -42268,6 +44984,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/concepts/gerrymandering",
       title: "选区重划操纵",
+    },
+  ],
+  "/law/judgment-analyses/shanghai-2011-brokerage-listings": [
+    {
+      url: "/law/foundations/judgment-reading-casebook",
+      title: "同一卷宗，三种裁判问题",
+    },
+    {
+      url: "/law/legal-traditions/chinese-legal-tradition",
+      title: "中华法传统与现代转型：从唐律到民法典",
+    },
+  ],
+  "/law/judgment-analyses/unison-2017-tribunal-fees": [
+    {
+      url: "/law/foundations/rule-of-law",
+      title: "法治与人治：规则之治的条件与争论",
+    },
+    {
+      url: "/law/private-law/labor-and-employment-law",
+      title: "劳动与雇佣法：当合同的一方是活人",
     },
   ],
   "/law/judgment-analyses/urgenda-v-netherlands-2019": [
@@ -42352,6 +45088,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/legal-traditions/mixed-legal-systems",
       title: "混合法系：当传统相遇",
+    },
+    {
+      url: "/religion/religion-foundations/esther-scroll-two-dates",
+      title: "普珥节为什么从两天的故事读出五个日期",
     },
     {
       url: "/anthropology/urban-and-heritage/nagpra-and-repatriation",
@@ -42456,6 +45196,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "卡里尔诉石炭酸烟丸：广告怎样变成一项可强制执行的允诺",
     },
     {
+      url: "/mathematics/concepts/waiting-for-the-last-sticker",
+      title: "六种贴纸，最后一张为什么平均要等六次？",
+    },
+    {
+      url: "/law/judgment-analyses/amazon-2016-consumer-choice-of-law",
+      title: "网店写着适用卢森堡法律，奥地利顾客还剩哪些保护？",
+    },
+    {
       url: "/law/private-law/fiduciary-duty-and-corporate-control",
       title: "信义义务与控制权：董事到底对谁负责",
     },
@@ -42468,6 +45216,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/private-law/conflict-of-laws",
       title: "冲突法：跨境民事关系适用哪一套规则",
+    },
+    {
+      url: "/philosophy/questions/must-the-grain-seller-mention-the-other-ships",
+      title: "第一船粮食靠岸，商人该说出后面的船吗？",
     },
     {
       url: "/law/private-law/law-and-economics",
@@ -42502,6 +45254,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "劳动与雇佣法：当合同的一方是活人",
     },
     {
+      url: "/earth-science/concepts/when-the-clock-read-235960",
+      title: "那一夜，钟面真的走到了二十三点五十九分六十秒",
+    },
+    {
       url: "/law/private-law/tort-and-liability",
       title: "侵权与责任：谁为损害买单",
     },
@@ -42510,8 +45266,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "权利与义务：霍菲尔德的解剖刀",
     },
     {
+      url: "/law/judgment-analyses/digilandmall-2005-online-price-error",
+      title: "网站把打印机标到六十六元，买家什么时候看出了错？",
+    },
+    {
       url: "/law/private-law/consumer-protection",
       title: "消费者救济：格式合同对面那个人怎样被当成法律上的弱者",
+    },
+    {
+      url: "/human-history/source-analyses/rye-loans-in-weimar-germany",
+      title: "债券上写着黑麦，到了付息日领什么？",
     },
     {
       url: "/law/foundations/legal-persons-acts-liability",
@@ -42640,12 +45404,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "教育与文凭社会",
     },
     {
-      url: "/education/education-technology/open-resources-are-not-neutral",
-      title: "开放资源不是中立",
-    },
-    {
       url: "/education/curriculum-and-teaching/lesson-study-is-professional-knowledge",
       title: "课例研究是专业知识",
+    },
+    {
+      url: "/education/comparison-and-policy/the-cost-of-training-an-apprentice",
+      title: "企业培养一名学徒，一年要花多少钱",
     },
     {
       url: "/law/foundations/rights-and-duties",
@@ -42658,6 +45422,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/private-law/fiduciary-duty-and-corporate-control",
       title: "信义义务与控制权：董事到底对谁负责",
+    },
+    {
+      url: "/education/education-technology/open-resources-are-not-neutral",
+      title: "一本开放教材，谁能把它改成本班用得上的书",
     },
     {
       url: "/sociology/concepts/deviance-and-social-control",
@@ -42726,6 +45494,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/foundations/rights-and-duties",
       title: "权利与义务：霍菲尔德的解剖刀",
+    },
+    {
+      url: "/sociology/institutions/which-empty-homes-are-for-rent",
+      title: "日本统计出九百万套空房，找住处的人能租到多少？",
     },
     {
       url: "/anthropology/urban-and-heritage/who-owns-the-past",
@@ -42848,6 +45620,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/law/public-law/constitution-what-it-does": [
     {
+      url: "/philosophy/concepts/what-marti-would-reward-in-a-public-contest",
+      title: "何塞·马蒂想把颂诗的奖颁给谁？",
+    },
+    {
       url: "/law/judgment-analyses/mapp-v-ohio-1961",
       title: "马普诉俄亥俄州：排除规则进入州法院",
     },
@@ -42942,6 +45718,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "「分离但平等」：一条被推翻的宪法学说",
     },
     {
+      url: "/law/judgment-analyses/olga-tellis-1985-livelihood-and-eviction",
+      title: "承认生计属于生命权，孟买人行道上的住户为何还要搬？",
+    },
+    {
       url: "/law/judgment-analyses/green-v-county-school-board-1968",
       title: "格林案：自由选择为何没能拆除双轨学制？",
     },
@@ -43031,6 +45811,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/law/public-law/tax-and-fiscal-law": [
+    {
+      url: "/human-history/source-analyses/two-ways-to-reckon-fifteen-at-inkawasi",
+      title: "辣椒筐里的一笔减法，为什么到了走廊就倒过来",
+    },
     {
       url: "/philosophy/experiments/wilt-chamberlain",
       title: "威尔特·张伯伦",
@@ -44430,6 +47214,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生物地理：岛屿生物地理学与隔离进化",
     },
     {
+      url: "/law/judgment-analyses/costa-rica-2018-wetland-compensation",
+      title: "湿地又长出了草木，损失要算到哪一天？",
+    },
+    {
       url: "/life-science/knowledge-base/生态学--食物网",
       title: "食物网：谁吃谁之外，还要问流量与反馈",
     },
@@ -44510,6 +47298,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生物多样性：保护地球的生命网络",
     },
   ],
+  "/life-science/knowledge-base/植物生物学--chrysanthemums-count-from-dusk": [
+    {
+      url: "/chemistry/concepts/photochemistry",
+      title: "光化学",
+    },
+    {
+      url: "/life-science/knowledge-base/生理学--生物钟与昼夜节律",
+      title: "生物钟与昼夜节律：身体里那台跑了三十亿年的时钟",
+    },
+  ],
+  "/life-science/knowledge-base/植物生物学--when-a-tree-ring-goes-missing": [
+    {
+      url: "/anthropology/prehistory-and-archaeology/archaeological-dating",
+      title: "考古测年",
+    },
+    {
+      url: "/life-science/knowledge-base/植物生物学--植物生物学概览",
+      title: "植物生物学概览：固定不动的生命如何征服陆地",
+    },
+  ],
   "/life-science/knowledge-base/植物生物学--植物生物学概览": [
     {
       url: "/universe-physics/knowledge-base/经典物理--表面张力与毛细现象",
@@ -44518,6 +47326,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/分子生物学--photosynthesis",
       title: "光合作用：把电子、碳和能量三本账对齐",
+    },
+  ],
+  "/life-science/knowledge-base/生态学--white-storks-cross-gibraltar": [
+    {
+      url: "/life-science/knowledge-base/进化专题--飞行的进化",
+      title: "飞行的进化：昆虫、翼龙、鸟与蝙蝠",
+    },
+    {
+      url: "/life-science/knowledge-base/生态学--迁徙",
+      title: "迁徙：鸟类、鲸鱼与帝王蝶的史诗旅程",
     },
   ],
   "/life-science/knowledge-base/生态学--共生": [
@@ -44703,6 +47521,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/life-science/knowledge-base/生态学--迁徙": [
+    {
+      url: "/life-science/knowledge-base/生态学--white-storks-cross-gibraltar",
+      title: "白鹳已经到了海边，为什么还要转几圈",
+    },
     {
       url: "/life-science/species/horseshoe-crab",
       title: "鲎",
@@ -44957,6 +47779,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/life-science/knowledge-base/生理学--睡眠的生物学",
       title: "睡眠的生物学：大脑为什么必须关机",
     },
+    {
+      url: "/life-science/knowledge-base/植物生物学--chrysanthemums-count-from-dusk",
+      title: "夜里给菊花开一会儿灯，它怎么反倒晚开花",
+    },
   ],
   "/life-science/knowledge-base/生理学--睡眠的生物学": [
     {
@@ -45110,6 +47936,30 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/spontaneous-generation",
       title: "自然发生说：两千年、三轮实验、一场被操纵的评奖",
+    },
+  ],
+  "/life-science/knowledge-base/进化专题--bee-dances-over-water": [
+    {
+      url: "/computer-science/concepts/computer-vision",
+      title: "计算机视觉",
+    },
+    {
+      url: "/life-science/species/honeybee",
+      title: "西方蜜蜂",
+    },
+  ],
+  "/life-science/knowledge-base/进化专题--desert-ant-distance-on-stilts": [
+    {
+      url: "/life-science/knowledge-base/进化专题--动物行为与本能",
+      title: "动物行为与本能：雏鸟为何啄，蜜蜂如何学跳舞",
+    },
+    {
+      url: "/life-science/knowledge-base/进化专题--bee-dances-over-water",
+      title: "同样飞过一百米，蜜蜂为什么把湖面那一段跳短了",
+    },
+    {
+      url: "/mathematics/concepts/vector-space",
+      title: "向量空间",
     },
   ],
   "/life-science/knowledge-base/进化专题--动物行为与本能": [
@@ -46171,6 +49021,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/computer-science/pioneers/marvin-minsky",
       title: "马文·明斯基",
     },
+    {
+      url: "/life-science/knowledge-base/进化专题--bee-dances-over-water",
+      title: "同样飞过一百米，蜜蜂为什么把湖面那一段跳短了",
+    },
   ],
   "/life-science/species/immortal-jellyfish": [
     {
@@ -46258,10 +49112,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/vanishing-gradient",
       title: "梯度消失不是学习率太小",
-    },
-    {
-      url: "/mathematics/concepts/network-science",
-      title: "网络科学",
     },
     {
       url: "/life-science/species/octopus",
@@ -46678,6 +49528,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "语言哲学",
     },
     {
+      url: "/computer-science/algorithms/line-breaking-with-paragraph-costs",
+      title: "最后一个词换短了，为什么第一行也跟着变？",
+    },
+    {
       url: "/computer-science/concepts/cpu-pipelining",
       title: "CPU 流水线",
     },
@@ -46752,6 +49606,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "婴儿范畴知觉：高振幅吮吸怎样把时间差写成月龄证据",
     },
   ],
+  "/linguistics/frontier/community-led-language-revitalization": [
+    {
+      url: "/philosophy/concepts/what-marti-would-reward-in-a-public-contest",
+      title: "何塞·马蒂想把颂诗的奖颁给谁？",
+    },
+    {
+      url: "/human-history/source-analyses/marshallese-stick-chart-in-two-lessons",
+      title: "一张没有贝壳的马绍尔海图，岛屿在哪里",
+    },
+  ],
   "/linguistics/frontier/language-data-sovereignty": [
     {
       url: "/arts/frontier/museum-restitution-digital-repatriation",
@@ -46766,6 +49630,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/frontier/sortition-deliberative-democracy",
       title: "公民大会：抽签、协商与制度回应",
+    },
+    {
+      url: "/mathematics/theorems/burnside-counting-lemma",
+      title: "三红三蓝穿成一圈，翻个面会少掉哪一种花样？",
     },
     {
       url: "/linguistics/history-typology-society/linguistic-typology",
@@ -47372,6 +50240,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/linguistics/history-typology-society/sociolinguistic-variation": [
     {
+      url: "/literature/poetics-and-form/bai-juyi-three-pauses-on-the-river",
+      title: "《琵琶行》里，弦停了三回，谁在等谁？",
+    },
+    {
       url: "/computer-science/pioneers/guido-van-rossum",
       title: "吉多·范罗苏姆",
     },
@@ -47516,6 +50388,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/words-sentences-meaning/lexicography",
       title: "词典学：词典是怎样编出来的",
+    },
+    {
+      url: "/computer-science/algorithms/pinyin-typing-and-candidate-paths",
+      title: "多敲一个 bei，输入法为什么把前面两个字也换了？",
     },
     {
       url: "/linguistics/methods-and-frontiers/multilingual-ai",
@@ -47678,12 +50554,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/linguistics/methods-and-frontiers/experimental-pragmatics": [
     {
+      url: "/philosophy/questions/must-the-grain-seller-mention-the-other-ships",
+      title: "第一船粮食靠岸，商人该说出后面的船吗？",
+    },
+    {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
       title: "说话人、语句与语词意义",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
       title: "说话人意义与意图",
+    },
+    {
+      url: "/philosophy/questions/did-anyone-go-round-the-squirrel",
+      title: "一直看不见松鼠，算绕了它一圈吗？",
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
@@ -47695,6 +50579,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/linguistics/methods-and-frontiers/forensic-linguistics": [
+    {
+      url: "/philosophy/concepts/good-coins-in-a-counterfeiters-purse",
+      title: "安萨里为什么要从造假者的钱袋里找真金？",
+    },
     {
       url: "/linguistics/methods-and-frontiers/language-documentation-ethics",
       title: "语言记录伦理：谁有权决定一段声音以后还能被怎样使用",
@@ -47930,6 +50818,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "快速傅里叶变换",
     },
     {
+      url: "/engineering/civil/room-acoustics",
+      title: "老师停下来了，教室里的声音还会留多久？",
+    },
+    {
       url: "/linguistics/frontier/animal-communication-ai",
       title: "人工智能与动物交流：发现组合结构，距离“翻译”还有多远",
     },
@@ -47980,6 +50872,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/poetics-and-form/meter-and-the-line",
       title: "韵律与诗行",
+    },
+  ],
+  "/linguistics/sounds-and-signs/bai-ma-third-tone-sandhi": [
+    {
+      url: "/linguistics/sounds-and-signs/tone-and-prosody",
+      title: "声调与韵律",
+    },
+    {
+      url: "/linguistics/sounds-and-signs/phonemes-and-sound-systems",
+      title: "音位与音系系统",
     },
   ],
   "/linguistics/sounds-and-signs/how-mandarin-puts-a-word-in-focus": [
@@ -48044,6 +50946,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/acquisition-and-mind/first-language-acquisition",
       title: "第一语言习得",
+    },
+    {
+      url: "/psychology/phenomena/a-word-on-the-tip-of-the-tongue",
+      title: "话到嘴边偏偏想不起那个词，还能说对什么",
     },
     {
       url: "/philosophy/isms/structuralism-ism",
@@ -48204,6 +51110,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "多伊奇与多伊奇 1963：晚期选择怎样把重要性加权写到完整分析之后",
     },
     {
+      url: "/education/education-technology/lecture-playback-speed",
+      title: "二倍速听一节课，省下的时间算在哪里",
+    },
+    {
       url: "/education/education-technology/subtitles-follow-story-or-hear-speech",
       title: "看懂了字幕，为什么耳朵还跟不上",
     },
@@ -48214,6 +51124,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/experiments/craik-lockhart-1972",
       title: "克雷克与洛克哈特 1972：加工水平怎样把记忆从仓库改写成编码深度的研究纲领",
+    },
+    {
+      url: "/psychology/phenomena/when-looking-costs-a-sound",
+      title: "忙着看图的时候，怎么会漏听一声",
     },
     {
       url: "/psychology/experiments/moray-1959",
@@ -48306,6 +51220,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "米歇尔·福柯的社会学",
     },
     {
+      url: "/law/judgment-analyses/shanghai-2011-brokerage-listings",
+      title: "同一套房看了三次，最后换一家中介买，算不算跳单？",
+    },
+    {
       url: "/linguistics/words-sentences-meaning/stylistics",
       title: "文体学：风格作为选择的科学",
     },
@@ -48356,7 +51274,25 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Evo-Devo：演化改写的不是零件，而是说明书",
     },
   ],
+  "/linguistics/words-sentences-meaning/how-we-ask-again": [
+    {
+      url: "/literature/world-traditions/three-mornings-of-shahrazad",
+      title: "《一千零一夜》的第三晚，谁偏要听昨天的故事？",
+    },
+    {
+      url: "/linguistics/words-sentences-meaning/discourse-analysis",
+      title: "话语与篇章分析：句子以上的语言组织",
+    },
+    {
+      url: "/linguistics/words-sentences-meaning/pragmatics",
+      title: "语用学：语境、意图与会话",
+    },
+  ],
   "/linguistics/words-sentences-meaning/lexicography": [
+    {
+      url: "/psychology/phenomena/a-word-on-the-tip-of-the-tongue",
+      title: "话到嘴边偏偏想不起那个词，还能说对什么",
+    },
     {
       url: "/philosophy/experiments/grice-strawson-1956",
       title: "为一条教条辩护",
@@ -48458,6 +51394,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《奥德赛》重逢时，佩涅洛佩为什么让人搬床？",
     },
     {
+      url: "/literature/narrative-basics/saki-open-window-two-stories",
+      title: "《敞开的窗户》里，客人为什么先看讲故事的人？",
+    },
+    {
       url: "/religion/texts-and-canons/haggadah-four-children",
       title: "《哈加达》为什么在逾越节家宴讲四个孩子",
     },
@@ -48474,6 +51414,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《源氏物语》里，空蝉为什么写了诗却不回信？",
     },
     {
+      url: "/literature/theory-and-method/snow-behind-shonagons-blind",
+      title: "《枕草子》里，清少纳言为什么没有念出那句诗？",
+    },
+    {
+      url: "/literature/narrative-basics/alice-unsigned-letter",
+      title: "爱丽丝听完那首诗，国王怎么就认出了馅饼？",
+    },
+    {
       url: "/education/cognition-and-memory/why-more-notes-may-tell-less",
       title: "笔记抄得更完整，为什么回头还看不懂",
     },
@@ -48484,6 +51432,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/international-relations/elysee-1963-ratification-preamble",
       title: "德法已签下《爱丽舍条约》，西德议会为什么还要加一段序言？",
+    },
+    {
+      url: "/sociology/methods/a-voice-on-the-phone-and-a-box-on-the-screen",
+      title: "电话里说「非常满意」，换成自己填表会选哪一格？",
     },
     {
       url: "/political-science/methods/survey-public-opinion-measurement",
@@ -48574,6 +51526,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "锚定效应",
     },
     {
+      url: "/human-history/source-analyses/miwnay-and-shayn-in-the-margin",
+      title: "母亲已经落款，女儿在页边又写了什么",
+    },
+    {
       url: "/political-science/institutions/new-york-times-v-sullivan-1964",
       title: "纽约时报诉沙利文：何时须证明实际恶意？",
     },
@@ -48624,6 +51580,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/sorites-paradox",
       title: "秃头悖论",
+    },
+    {
+      url: "/law/judgment-analyses/amazon-2016-consumer-choice-of-law",
+      title: "网店写着适用卢森堡法律，奥地利顾客还剩哪些保护？",
     },
     {
       url: "/philosophy/thinkers/wittgenstein",
@@ -48804,6 +51764,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "函数式编程",
     },
     {
+      url: "/education/learning-foundations/what-maths-teachers-need-to-notice",
+      title: "会算这道题，能看出别人会卡在哪里吗",
+    },
+    {
       url: "/mathematics/concepts/set-theory",
       title: "集合论",
     },
@@ -48874,6 +51838,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/modal-logic",
       title: "模态逻辑：把“必然”放在哪些可能情景上？",
+    },
+    {
+      url: "/philosophy/concepts/one-lump-of-clay-and-every-pot",
+      title: "认得一团泥，就认得天下所有的罐子吗？",
     },
     {
       url: "/philosophy/thinkers/shankara",
@@ -49118,8 +52086,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "蒯因的 Gavagai：刺激意义下的翻译不确定性",
     },
     {
+      url: "/arts/architecture/astor-court-transplanted-garden",
+      title: "纽约明轩里的第三座石峰，要走到哪里才看得见",
+    },
+    {
       url: "/computer-science/concepts/what-a-screen-reader-gets-from-a-web-page",
       title: "屏幕阅读器为什么能读出一个没有文字的按钮？",
+    },
+    {
+      url: "/law/judgment-analyses/amazon-2016-consumer-choice-of-law",
+      title: "网店写着适用卢森堡法律，奥地利顾客还剩哪些保护？",
+    },
+    {
+      url: "/philosophy/questions/why-an-abridgment-can-be-harder-to-read",
+      title: "伊本·赫勒敦嫌书太多，怎么又嫌简本太短？",
     },
     {
       url: "/literature/contemporary-edges/canon-wars",
@@ -49172,6 +52152,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "汉语方言与变体",
     },
     {
+      url: "/psychology/phenomena/a-word-on-the-tip-of-the-tongue",
+      title: "话到嘴边偏偏想不起那个词，还能说对什么",
+    },
+    {
       url: "/human-history/knowledge/远古时期--亚洲--黄河文明萌芽",
       title: "黄河文明萌芽",
     },
@@ -49208,6 +52192,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "唐朝",
     },
     {
+      url: "/human-history/source-analyses/a-million-pagodas-and-one-missing-scroll",
+      title: "一百万座小塔，有多少卷印好的经文",
+    },
+    {
       url: "/human-history/knowledge/科技史--印刷术",
       title: "印刷术",
     },
@@ -49236,10 +52224,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Unicode 与文本编码",
     },
   ],
+  "/linguistics/writing-systems/how-readers-find-words-in-unspaced-chinese": [
+    {
+      url: "/computer-science/algorithms/pinyin-typing-and-candidate-paths",
+      title: "多敲一个 bei，输入法为什么把前面两个字也换了？",
+    },
+  ],
   "/linguistics/writing-systems/input-methods": [
     {
       url: "/linguistics/writing-systems/chinese-writing",
       title: "汉字：形、音、义与历史层次",
+    },
+    {
+      url: "/education/education-technology/niger-phones-and-adult-literacy",
+      title: "识字班停课以后，尼日尔的学员还能用手机练什么",
     },
     {
       url: "/linguistics/methods-and-frontiers/linguistic-fieldwork",
@@ -49251,6 +52249,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/linguistics/writing-systems/language-and-writing": [
+    {
+      url: "/religion/texts-and-canons/two-words-above-one-in-lindisfarne",
+      title: "《林迪斯法恩福音书》里，同一个女孩怎么译了两遍？",
+    },
     {
       url: "/human-history/knowledge/文化交流--阿拉伯数字",
       title: "阿拉伯数字",
@@ -49278,6 +52280,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/制度--法律制度",
       title: "法律制度",
+    },
+    {
+      url: "/religion/texts-and-canons/cairo-geniza-two-sides",
+      title: "翻过开罗藏经库的一卷安息日讲稿，为什么会读到水渠",
     },
     {
       url: "/human-history/knowledge/古代文明--古埃及",
@@ -49403,6 +52409,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/linguistics/writing-systems/origin-of-writing",
       title: "文字的起源：从记账到书写语言",
     },
+    {
+      url: "/arts/traditions/inca-all-tocapu-tunic",
+      title: "一件印加短衣上，为什么还织了一件衣服",
+    },
   ],
   "/linguistics/writing-systems/south-asian-scripts": [
     {
@@ -49434,6 +52444,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/history-typology-society/endangered-language-revitalization",
       title: "濒危语言与语言复振",
+    },
+    {
+      url: "/computer-science/concepts/text-order-in-two-directions",
+      title: "从右往左写的名字，旁边的 12 为什么没有倒过来？",
     },
     {
       url: "/computer-science/algorithms/hashing",
@@ -49476,6 +52490,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/experiments/baddeley-1966",
       title: "巴德利 1966：音近、义近和形近怎样影响即时词序回忆",
+    },
+    {
+      url: "/human-history/source-analyses/turin-strike-papyrus-upside-down",
+      title: "罢工的记录，为什么有一段写倒了",
+    },
+    {
+      url: "/computer-science/concepts/text-order-in-two-directions",
+      title: "从右往左写的名字，旁边的 12 为什么没有倒过来？",
     },
     {
       url: "/human-history/source-analyses/dunhuang-manuscripts-source-analysis",
@@ -49550,6 +52572,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "字符串匹配",
     },
     {
+      url: "/computer-science/algorithms/line-breaking-with-paragraph-costs",
+      title: "最后一个词换短了，为什么第一行也跟着变？",
+    },
+    {
       url: "/computer-science/concepts/unicode-and-text-encoding",
       title: "Unicode 与文本编码",
     },
@@ -49614,6 +52640,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/literature/contemporary-edges/copyright-and-the-public-domain": [
     {
+      url: "/arts/media/joplin-maple-leaf-rag",
+      title: "《枫叶拉格》里，右手为什么总像在抢拍",
+    },
+    {
       url: "/literature/theory-and-method/intertextuality-is-not-plagiarism",
       title: "互文不是抄袭",
     },
@@ -49636,6 +52666,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/frontier/digital-heritage-and-3d-ethics",
       title: "数字遗产与三维伦理",
+    },
+    {
+      url: "/law/judgment-analyses/feist-1991-telephone-directory",
+      title: "四个虚构用户都抄走了，电话簿公司为什么还会败诉？",
     },
     {
       url: "/literature/frontier/llm-training-corpus-litigation",
@@ -49678,6 +52712,32 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "训练语料诉讼还不是判决",
     },
   ],
+  "/literature/narrative-basics/alice-unsigned-letter": [
+    {
+      url: "/literature/theory-and-method/close-reading",
+      title: "细读",
+    },
+    {
+      url: "/literature/narrative-basics/fiction-and-make-believe",
+      title: "虚构与假装相信",
+    },
+  ],
+  "/literature/narrative-basics/fiction-and-make-believe": [
+    {
+      url: "/literature/narrative-basics/alice-unsigned-letter",
+      title: "爱丽丝听完那首诗，国王怎么就认出了馅饼？",
+    },
+    {
+      url: "/literature/theory-and-method/hamlet-closet-ghost",
+      title: "哈姆雷特先问母亲看见什么，还是先问听见什么？",
+    },
+  ],
+  "/literature/narrative-basics/kafka-metamorphosis-apartment-doors": [
+    {
+      url: "/psychology/phenomena/what-we-forget-at-a-doorway",
+      title: "走进厨房就忘了来干什么，真跟那扇门有关吗",
+    },
+  ],
   "/literature/narrative-basics/narrative-point-of-view": [
     {
       url: "/philosophy/concepts/does-tomorrows-arrival-already-have-a-truth-value",
@@ -49690,6 +52750,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/phenomena/liking-gap-after-first-conversation",
       title: "第一次聊完天，为什么容易低估对方的好感",
+    },
+    {
+      url: "/literature/theory-and-method/hamlet-closet-ghost",
+      title: "哈姆雷特先问母亲看见什么，还是先问听见什么？",
     },
     {
       url: "/philosophy/concepts/why-the-king-spared-the-ox-he-could-see",
@@ -49720,11 +52784,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "一句话还没说完，另一人为什么已经准备好接话",
     },
     {
+      url: "/literature/reading-and-reception/pemberley-two-portraits",
+      title: "在彭伯里，伊丽莎白为什么要看两幅达西的画像？",
+    },
+    {
       url: "/literature/poetics-and-form/free-indirect-style",
       title: "自由间接文体不是作者插嘴",
     },
   ],
   "/literature/narrative-basics/oral-storytelling": [
+    {
+      url: "/literature/world-traditions/three-mornings-of-shahrazad",
+      title: "《一千零一夜》的第三晚，谁偏要听昨天的故事？",
+    },
+    {
+      url: "/philosophy/questions/what-was-outside-anansis-pot",
+      title: "阿南西打破罐子以前，谁已经有了智慧？",
+    },
     {
       url: "/psychology/experiments/bartlett-1932",
       title: "巴特莱特 1932：同一个故事怎样在回忆中变形",
@@ -49756,7 +52832,21 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "叙事学",
     },
   ],
+  "/literature/narrative-basics/saki-open-window-two-stories": [
+    {
+      url: "/literature/reading-and-reception/how-readers-make-meaning",
+      title: "读者如何生产意义",
+    },
+    {
+      url: "/literature/narrative-basics/plot-character-conflict",
+      title: "情节、人物与冲突",
+    },
+  ],
   "/literature/narrative-basics/time-and-narrative-order": [
+    {
+      url: "/literature/world-traditions/luxun-hometown-invitation",
+      title: "《故乡》里，水生什么时候约了宏儿去玩？",
+    },
     {
       url: "/literature/world-traditions/latin-american-and-caribbean",
       title: "拉美与加勒比文学",
@@ -49766,6 +52856,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "劳伦斯把大迁徙画成六十幅小画",
     },
     {
+      url: "/religion/religion-foundations/esther-scroll-two-dates",
+      title: "普珥节为什么从两天的故事读出五个日期",
+    },
+    {
+      url: "/education/education-technology/reading-a-story-on-paper-and-kindle",
+      title: "同一篇小说，读纸书和电子书会记住不同的事吗",
+    },
+    {
+      url: "/law/judgment-analyses/shanghai-2011-brokerage-listings",
+      title: "同一套房看了三次，最后换一家中介买，算不算跳单？",
+    },
+    {
       url: "/literature/theory-and-method/narratology",
       title: "叙事学",
     },
@@ -49773,8 +52875,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/psychology/phenomena/smell-and-autobiographical-return",
       title: "一种气味为什么能让人像回到了从前",
     },
+    {
+      url: "/psychology/phenomena/what-we-forget-at-a-doorway",
+      title: "走进厨房就忘了来干什么，真跟那扇门有关吗",
+    },
   ],
   "/literature/narrative-basics/what-is-a-story": [
+    {
+      url: "/arts/traditions/han-xizai-night-revels",
+      title: "《韩熙载夜宴图》里，主人为什么出现五次",
+    },
     {
       url: "/literature/world-traditions/arabic-persian-narrative",
       title: "阿拉伯—波斯叙事",
@@ -49800,10 +52910,36 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "叙事学",
     },
   ],
+  "/literature/poetics-and-form/bai-juyi-three-pauses-on-the-river": [
+    {
+      url: "/literature/poetics-and-form/genre-as-contract",
+      title: "文类是一种约定",
+    },
+    {
+      url: "/literature/poetics-and-form/meter-and-the-line",
+      title: "韵律与诗行",
+    },
+  ],
   "/literature/poetics-and-form/drama-and-performance-text": [
+    {
+      url: "/arts/traditions/han-xizai-night-revels",
+      title: "《韩熙载夜宴图》里，主人为什么出现五次",
+    },
+    {
+      url: "/literature/theory-and-method/snow-behind-shonagons-blind",
+      title: "《枕草子》里，清少纳言为什么没有念出那句诗？",
+    },
     {
       url: "/literature/poetics-and-form/tragedy-is-not-a-sad-story",
       title: "悲剧不是一个悲伤的结局",
+    },
+    {
+      url: "/philosophy/concepts/who-pays-for-the-music",
+      title: "大钟铸好了，谁有空来听？",
+    },
+    {
+      url: "/literature/theory-and-method/hamlet-closet-ghost",
+      title: "哈姆雷特先问母亲看见什么，还是先问听见什么？",
     },
   ],
   "/literature/poetics-and-form/free-indirect-style": [
@@ -49811,8 +52947,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/literature/narrative-basics/narrative-point-of-view",
       title: "叙述视角",
     },
+    {
+      url: "/literature/reading-and-reception/pemberley-two-portraits",
+      title: "在彭伯里，伊丽莎白为什么要看两幅达西的画像？",
+    },
   ],
   "/literature/poetics-and-form/genre-as-contract": [
+    {
+      url: "/literature/narrative-basics/alice-unsigned-letter",
+      title: "爱丽丝听完那首诗，国王怎么就认出了馅饼？",
+    },
     {
       url: "/literature/poetics-and-form/tragedy-is-not-a-sad-story",
       title: "悲剧不是一个悲伤的结局",
@@ -49830,13 +52974,37 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "小说作为一种形式",
     },
   ],
+  "/literature/poetics-and-form/jianjia-shifting-banks": [
+    {
+      url: "/literature/poetics-and-form/lyric-is-not-confession",
+      title: "抒情不是自白",
+    },
+    {
+      url: "/literature/poetics-and-form/metaphor-and-image",
+      title: "隐喻与意象",
+    },
+  ],
+  "/literature/poetics-and-form/lyric-is-not-confession": [
+    {
+      url: "/literature/poetics-and-form/jianjia-shifting-banks",
+      title: "《蒹葭》里，那个人到底站在哪儿？",
+    },
+  ],
   "/literature/poetics-and-form/metaphor-and-image": [
+    {
+      url: "/literature/poetics-and-form/jianjia-shifting-banks",
+      title: "《蒹葭》里，那个人到底站在哪儿？",
+    },
     {
       url: "/law/judgment-analyses/infopaq-2009-eleven-word-extracts",
       title: "Infopaq案里，十一词的摘录为什么没有被一概排除在著作权之外？",
     },
   ],
   "/literature/poetics-and-form/meter-and-the-line": [
+    {
+      url: "/literature/poetics-and-form/jianjia-shifting-banks",
+      title: "《蒹葭》里，那个人到底站在哪儿？",
+    },
     {
       url: "/linguistics/writing-systems/why-du-fu-spring-view-stops-rhyming-in-mandarin",
       title: "杜甫《春望》的“深、心、金、簪”，为什么今天听着不押韵",
@@ -49854,6 +53022,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "抒情不是自白",
     },
     {
+      url: "/mathematics/concepts/the-last-order-you-cannot-pack",
+      title: "四件装和七件装，为什么最后一张接不了的订单是十七件？",
+    },
+    {
       url: "/literature/poetics-and-form/genre-as-contract",
       title: "文类是一种约定",
     },
@@ -49861,17 +53033,43 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/literature/poetics-and-form/drama-and-performance-text",
       title: "戏剧文本与演出",
     },
+    {
+      url: "/computer-science/algorithms/line-breaking-with-paragraph-costs",
+      title: "最后一个词换短了，为什么第一行也跟着变？",
+    },
   ],
   "/literature/poetics-and-form/narrator-and-voice": [
     {
+      url: "/literature/world-traditions/luxun-hometown-invitation",
+      title: "《故乡》里，水生什么时候约了宏儿去玩？",
+    },
+    {
+      url: "/philosophy/questions/why-the-bird-at-the-banquet-refused-to-eat",
+      title: "《庄子》里，谁请那只鸟吃了第二次宴席？",
+    },
+    {
       url: "/anthropology/material-culture/cochiti-storyteller-children-around-one-voice",
       title: "科契蒂陶塑上的孩子为什么围住讲故事的人",
+    },
+    {
+      url: "/literature/reading-and-reception/douglass-writes-between-the-lines",
+      title: "同一本习字簿，道格拉斯为什么只能写在行间？",
     },
   ],
   "/literature/poetics-and-form/novel-as-a-form": [
     {
       url: "/literature/world-traditions/chinese-narrative-tradition",
       title: "汉语叙事传统",
+    },
+  ],
+  "/literature/reading-and-reception/douglass-writes-between-the-lines": [
+    {
+      url: "/literature/reading-and-reception/libraries-and-the-book-trade",
+      title: "图书馆与书籍市场",
+    },
+    {
+      url: "/education/learning-foundations/homework-allocates-family-time",
+      title: "作业分配的是家庭时间",
     },
   ],
   "/literature/reading-and-reception/fandom-and-secondary-creation": [
@@ -49884,6 +53082,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/texts-and-canons/haggadah-four-children",
       title: "《哈加达》为什么在逾越节家宴讲四个孩子",
+    },
+    {
+      url: "/arts/traditions/han-xizai-night-revels",
+      title: "《韩熙载夜宴图》里，主人为什么出现五次",
     },
     {
       url: "/psychology/experiments/bartlett-1932",
@@ -49906,6 +53108,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "蒯因的 Gavagai：刺激意义下的翻译不确定性",
     },
     {
+      url: "/religion/religion-foundations/esther-scroll-two-dates",
+      title: "普珥节为什么从两天的故事读出五个日期",
+    },
+    {
       url: "/literature/contemporary-edges/climate-and-the-literary-present",
       title: "气候与当代写作",
     },
@@ -49924,15 +53130,51 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/literature/reading-and-reception/libraries-and-the-book-trade": [
     {
+      url: "/religion/texts-and-canons/cairo-geniza-two-sides",
+      title: "翻过开罗藏经库的一卷安息日讲稿，为什么会读到水渠",
+    },
+    {
+      url: "/literature/reading-and-reception/douglass-writes-between-the-lines",
+      title: "同一本习字簿，道格拉斯为什么只能写在行间？",
+    },
+    {
+      url: "/education/education-technology/reading-a-story-on-paper-and-kindle",
+      title: "同一篇小说，读纸书和电子书会记住不同的事吗",
+    },
+    {
       url: "/mathematics/concepts/why-an-isbn-can-detect-a-typing-error",
       title: "一本书的编号写错一位，最后一位为什么常能发现",
+    },
+    {
+      url: "/mathematics/concepts/the-half-sheet-that-keeps-its-shape",
+      title: "A4 纸对折以后，为什么还能套进原来的版式？",
     },
     {
       url: "/law/judgment-analyses/infopaq-2009-eleven-word-extracts",
       title: "Infopaq案里，十一词的摘录为什么没有被一概排除在著作权之外？",
     },
   ],
+  "/literature/reading-and-reception/pemberley-two-portraits": [
+    {
+      url: "/literature/narrative-basics/narrative-point-of-view",
+      title: "叙述视角",
+    },
+    {
+      url: "/literature/poetics-and-form/free-indirect-style",
+      title: "自由间接文体不是作者插嘴",
+    },
+  ],
+  "/literature/reading-and-reception/sor-juana-letter-audiences": [
+    {
+      url: "/human-history/source-analyses/miwnay-and-shayn-in-the-margin",
+      title: "母亲已经落款，女儿在页边又写了什么",
+    },
+  ],
   "/literature/reading-and-reception/translation-as-rewriting": [
+    {
+      url: "/literature/poetics-and-form/jianjia-shifting-banks",
+      title: "《蒹葭》里，那个人到底站在哪儿？",
+    },
     {
       url: "/literature/contemporary-edges/copyright-and-the-public-domain",
       title: "版权与公有领域",
@@ -49944,6 +53186,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/world-traditions/east-and-southeast-asian-modern",
       title: "东亚与东南亚现代文学",
+    },
+    {
+      url: "/human-history/source-analyses/haitian-declaration-filed-as-a-map",
+      title: "海地的独立宣言，怎么进了地图档案",
     },
     {
       url: "/literature/theory-and-method/intertextuality-is-not-plagiarism",
@@ -49976,8 +53222,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/literature/theory-and-method/close-reading": [
     {
+      url: "/literature/theory-and-method/snow-behind-shonagons-blind",
+      title: "《枕草子》里，清少纳言为什么没有念出那句诗？",
+    },
+    {
       url: "/literature/world-traditions/arabic-persian-narrative",
       title: "阿拉伯—波斯叙事",
+    },
+    {
+      url: "/literature/narrative-basics/alice-unsigned-letter",
+      title: "爱丽丝听完那首诗，国王怎么就认出了馅饼？",
     },
     {
       url: "/literature/poetics-and-form/tragedy-is-not-a-sad-story",
@@ -49986,6 +53240,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/theory-and-method/comparative-literature-method",
       title: "比较文学的方法",
+    },
+    {
+      url: "/literature/theory-and-method/hamlet-closet-ghost",
+      title: "哈姆雷特先问母亲看见什么，还是先问听见什么？",
     },
     {
       url: "/literature/world-traditions/chinese-narrative-tradition",
@@ -50040,8 +53298,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "韵律与诗行",
     },
     {
+      url: "/literature/reading-and-reception/pemberley-two-portraits",
+      title: "在彭伯里，伊丽莎白为什么要看两幅达西的画像？",
+    },
+    {
       url: "/literature/poetics-and-form/free-indirect-style",
       title: "自由间接文体不是作者插嘴",
+    },
+  ],
+  "/literature/theory-and-method/comparative-literature-method": [
+    {
+      url: "/literature/theory-and-method/snow-behind-shonagons-blind",
+      title: "《枕草子》里，清少纳言为什么没有念出那句诗？",
     },
   ],
   "/literature/theory-and-method/fictional-page-reading-workshop": [
@@ -50050,7 +53318,31 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "细读",
     },
   ],
+  "/literature/theory-and-method/hamlet-closet-ghost": [
+    {
+      url: "/literature/theory-and-method/textual-criticism",
+      title: "文本考据",
+    },
+    {
+      url: "/literature/poetics-and-form/drama-and-performance-text",
+      title: "戏剧文本与演出",
+    },
+  ],
+  "/literature/theory-and-method/intertextuality-is-not-plagiarism": [
+    {
+      url: "/literature/theory-and-method/snow-behind-shonagons-blind",
+      title: "《枕草子》里，清少纳言为什么没有念出那句诗？",
+    },
+    {
+      url: "/law/judgment-analyses/feist-1991-telephone-directory",
+      title: "四个虚构用户都抄走了，电话簿公司为什么还会败诉？",
+    },
+  ],
   "/literature/theory-and-method/narratology": [
+    {
+      url: "/literature/world-traditions/three-mornings-of-shahrazad",
+      title: "《一千零一夜》的第三晚，谁偏要听昨天的故事？",
+    },
     {
       url: "/literature/frontier/computational-literary-studies-replication",
       title: "计算文学研究能被复现吗",
@@ -50064,14 +53356,54 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "时间与叙述次序",
     },
   ],
+  "/literature/theory-and-method/reception-aesthetics": [
+    {
+      url: "/literature/poetics-and-form/jianjia-shifting-banks",
+      title: "《蒹葭》里，那个人到底站在哪儿？",
+    },
+    {
+      url: "/philosophy/concepts/when-the-listener-becomes-the-instrument",
+      title: "冈仓天心讲伯牙弹琴，为什么让听众做那张琴？",
+    },
+  ],
+  "/literature/theory-and-method/snow-behind-shonagons-blind": [
+    {
+      url: "/literature/theory-and-method/comparative-literature-method",
+      title: "比较文学的方法",
+    },
+    {
+      url: "/literature/theory-and-method/intertextuality-is-not-plagiarism",
+      title: "互文不是抄袭",
+    },
+  ],
   "/literature/theory-and-method/textual-criticism": [
+    {
+      url: "/religion/texts-and-canons/two-words-above-one-in-lindisfarne",
+      title: "《林迪斯法恩福音书》里，同一个女孩怎么译了两遍？",
+    },
+    {
+      url: "/literature/world-traditions/three-mornings-of-shahrazad",
+      title: "《一千零一夜》的第三晚，谁偏要听昨天的故事？",
+    },
+    {
+      url: "/arts/media/atkins-algae-cyanotypes",
+      title: "安娜·阿特金斯怎样把一片海藻折进蓝晒书",
+    },
     {
       url: "/linguistics/writing-systems/why-du-fu-spring-view-stops-rhyming-in-mandarin",
       title: "杜甫《春望》的“深、心、金、簪”，为什么今天听着不押韵",
     },
     {
+      url: "/religion/texts-and-canons/dunhuang-diamond-sutra-dedications",
+      title: "敦煌三卷《金刚经》读到最后，谁想回家",
+    },
+    {
       url: "/human-history/source-analyses/dunhuang-manuscripts-source-analysis",
       title: "敦煌文书：一座洞窟怎样变成可研究的世界",
+    },
+    {
+      url: "/religion/texts-and-canons/cairo-geniza-two-sides",
+      title: "翻过开罗藏经库的一卷安息日讲稿，为什么会读到水渠",
     },
     {
       url: "/literature/reading-and-reception/translation-as-rewriting",
@@ -50084,6 +53416,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/texts-and-canons/goryeo-canon-as-woodblocks",
       title: "高丽大藏经为什么刻在八万多块木板上",
+    },
+    {
+      url: "/education/curriculum-and-teaching/learning-to-write-by-reviewing",
+      title: "给同学改稿，自己的文章也会写得更好吗",
+    },
+    {
+      url: "/literature/theory-and-method/hamlet-closet-ghost",
+      title: "哈姆雷特先问母亲看见什么，还是先问听见什么？",
     },
     {
       url: "/literature/theory-and-method/intertextuality-is-not-plagiarism",
@@ -50126,6 +53466,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "一页小说的三次重读：从场景到版本",
     },
     {
+      url: "/medicine/public-health/one-death-certificate-two-coding-rules",
+      title: "一张死亡证明，怎么会有两种根本死因",
+    },
+    {
       url: "/literature/contemporary-edges/distant-reading",
       title: "远读与数字人文",
     },
@@ -50144,6 +53488,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/poetics-and-form/novel-as-a-form",
       title: "小说作为一种形式",
+    },
+  ],
+  "/literature/world-traditions/east-and-southeast-asian-modern": [
+    {
+      url: "/literature/world-traditions/luxun-hometown-invitation",
+      title: "《故乡》里，水生什么时候约了宏儿去玩？",
     },
   ],
   "/literature/world-traditions/epic-as-public-memory": [
@@ -50180,10 +53530,36 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "抒情不是自白",
     },
   ],
+  "/literature/world-traditions/latin-american-and-caribbean": [
+    {
+      url: "/philosophy/concepts/what-marti-would-reward-in-a-public-contest",
+      title: "何塞·马蒂想把颂诗的奖颁给谁？",
+    },
+  ],
+  "/literature/world-traditions/luxun-hometown-invitation": [
+    {
+      url: "/literature/narrative-basics/time-and-narrative-order",
+      title: "时间与叙述次序",
+    },
+    {
+      url: "/literature/poetics-and-form/narrator-and-voice",
+      title: "叙述者与声音",
+    },
+  ],
   "/literature/world-traditions/shakuntala-ring-and-recognition": [
     {
       url: "/literature/world-traditions/south-asian-epic-and-poetics",
       title: "南亚史诗与诗学",
+    },
+  ],
+  "/literature/world-traditions/three-mornings-of-shahrazad": [
+    {
+      url: "/literature/world-traditions/arabic-persian-narrative",
+      title: "阿拉伯—波斯叙事",
+    },
+    {
+      url: "/literature/narrative-basics/what-is-a-story",
+      title: "故事是什么",
     },
   ],
   "/mathematics/concepts/algebraic-geometry": [
@@ -50198,6 +53574,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/mathematicians/grothendieck",
       title: "格罗滕迪克",
+    },
+  ],
+  "/mathematics/concepts/area-from-a-walk-around-the-boundary": [
+    {
+      url: "/earth-science/concepts/map-projections",
+      title: "地图投影",
+    },
+    {
+      url: "/computer-science/concepts/floating-point-and-ieee754",
+      title: "浮点数与 IEEE 754：每一步准确舍入，仍可能算出坏答案",
+    },
+    {
+      url: "/mathematics/theorems/green-theorem",
+      title: "格林定理",
+    },
+    {
+      url: "/mathematics/paradoxes/coastline",
+      title: "海岸线悖论",
     },
   ],
   "/mathematics/concepts/axiom": [
@@ -50318,6 +53712,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/species/dickinsonia",
       title: "狄更逊虫",
+    },
+    {
+      url: "/computer-science/algorithms/pinyin-typing-and-candidate-paths",
+      title: "多敲一个 bei，输入法为什么把前面两个字也换了？",
     },
     {
       url: "/cosmology/knowledge-base/系外行星--51-pegasi-b-1995",
@@ -50524,6 +53922,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "睡美人问题",
     },
     {
+      url: "/philosophy/concepts/what-a-student-can-say-before-knowing",
+      title: "说「我信」的时候，已经知道了什么？",
+    },
+    {
       url: "/life-science/species/spriggina",
       title: "斯普里格蠕虫",
     },
@@ -50634,6 +54036,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/frontier/self-driving-labs",
       title: "自驱动实验室：当 AI 提议、机器人动手，化学发现开始闭环",
+    },
+    {
+      url: "/psychology/phenomena/what-we-forget-at-a-doorway",
+      title: "走进厨房就忘了来干什么，真跟那扇门有关吗",
     },
     {
       url: "/philosophy/thinkers/ayer",
@@ -50912,6 +54318,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/mathematics/concepts/combinatorics": [
     {
+      url: "/earth-science/climate-risks/what-a-hundred-year-flood-means",
+      title: "百年一遇的洪水，明年还能来吗",
+    },
+    {
+      url: "/computer-science/algorithms/reservoir-sampling-live-entries",
+      title: "报名还没结束，怎么只留两张签？",
+    },
+    {
       url: "/computer-science/algorithms/parallel-algorithms",
       title: "并行算法",
     },
@@ -50966,6 +54380,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/institutions/coalition-government",
       title: "联合政府",
+    },
+    {
+      url: "/computer-science/systems/postgresql-merge-join-with-duplicate-keys",
+      title: "两张清单一合，三笔预约怎么变成了六行？",
     },
     {
       url: "/computer-science/algorithms/streaming-algorithms",
@@ -51138,10 +54556,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/当代议题--生命起源研究",
       title: "生命起源研究：从化学到生物学的跨越",
-    },
-    {
-      url: "/mathematics/concepts/network-science",
-      title: "网络科学",
     },
     {
       url: "/computer-science/systems/ratnasamy-2001-can",
@@ -51462,8 +54876,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "日本收益率正常化与财政老龄化（2026）",
     },
     {
+      url: "/cosmology/knowledge-base/星际介质--why-the-crab-nebula-points-to-a-later-year",
+      title: "宋人记下的客星，为什么从照片倒推晚了五十多年？",
+    },
+    {
       url: "/mathematics/knowledge-base/分析--微积分的故事",
       title: "微积分的故事",
+    },
+    {
+      url: "/mathematics/concepts/how-much-to-cut-from-the-corners",
+      title: "纸盒想多装一点，四个角各要剪掉多少？",
     },
   ],
   "/mathematics/concepts/differential-equation": [
@@ -51730,6 +55152,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/game-theory",
       title: "博弈论",
+    },
+    {
+      url: "/engineering/civil/traffic-waves",
+      title: "车都在往前开，堵车的队尾为什么往后退？",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--大尺度结构形成",
@@ -52036,6 +55462,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/mathematics/concepts/eratosthenes-earth-circumference": [
     {
+      url: "/earth-science/concepts/why-earliest-sunset-precedes-the-solstice",
+      title: "冬至还没到，太阳怎么已经落得晚了",
+    },
+    {
       url: "/human-history/knowledge/古典时期--欧洲--古希腊",
       title: "古希腊",
     },
@@ -52062,10 +55492,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "米尔扎哈尼",
     },
     {
-      url: "/mathematics/paradoxes/st-petersburg-paradox",
-      title: "圣彼得堡悖论",
-    },
-    {
       url: "/economics/knowledge-base/retirement-planning",
       title: "退休理财的科学",
     },
@@ -52078,6 +55504,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/foundations/proportion-and-harmony",
       title: "比例与和谐：美的数学",
+    },
+    {
+      url: "/arts/traditions/joseon-moon-jar-joined-halves",
+      title: "朝鲜王朝的月亮罐为什么不太圆",
     },
     {
       url: "/earth-science/concepts/geodesy-and-geoid",
@@ -52106,6 +55536,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/galois-theory",
       title: "伽罗瓦理论",
+    },
+    {
+      url: "/religion/religious-history/shawwal-crescent-singapore",
+      title: "同一晚观月，新加坡和马来西亚为什么差一天开斋",
     },
     {
       url: "/arts/foundations/perspective-and-space",
@@ -52200,8 +55634,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "测度论",
     },
     {
+      url: "/cosmology/knowledge-base/恒星物理--rs-puppis-light-echoes-and-a-missing-cycle",
+      title: "尘埃里的光回声，怎么知道漏数了几个周期？",
+    },
+    {
       url: "/chemistry/concepts/electrochemistry",
       title: "电化学",
+    },
+    {
+      url: "/computer-science/systems/matching-song-landmarks-in-noise",
+      title: "店里人声嘈杂，手机怎么凭几秒钟认出歌？",
     },
     {
       url: "/universe-physics/knowledge-base/光学--非线性光学",
@@ -52238,6 +55680,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/恒星物理--star-formation",
       title: "恒星形成",
+    },
+    {
+      url: "/cosmology/knowledge-base/恒星物理--twenty-splittings-inside-a-red-giant",
+      title: "红巨星深处转一圈，表面才转了六分之一圈？",
     },
     {
       url: "/computer-science/concepts/computer-graphics",
@@ -52322,6 +55768,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/星系天文学--星暴星系",
       title: "星暴星系",
+    },
+    {
+      url: "/cosmology/knowledge-base/太阳系--chariklo-rings-in-two-dips",
+      title: "星光暗了两次，为什么不能一边分给一道环？",
     },
     {
       url: "/cosmology/knowledge-base/星系天文学--spiral-galaxies",
@@ -52682,6 +56132,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "电网：功率缺口怎样变成频率、潮流与供电风险",
     },
     {
+      url: "/religion/texts-and-canons/cairo-geniza-two-sides",
+      title: "翻过开罗藏经库的一卷安息日讲稿，为什么会读到水渠",
+    },
+    {
       url: "/political-science/international-relations/african-regional-organizations",
       title: "非洲区域组织",
     },
@@ -52794,6 +56248,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "拓扑学入门",
     },
     {
+      url: "/arts/media/trisha-brown-roof-piece",
+      title: "特丽莎·布朗的《屋顶舞》如何把动作传过一条街",
+    },
+    {
       url: "/chemistry/concepts/isomerism",
       title: "同分异构",
     },
@@ -52816,6 +56274,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/algorithms/network-flow",
       title: "网络流",
+    },
+    {
+      url: "/engineering/machines/webb-mirror-alignment",
+      title: "韦布望远镜把十八个星点叠成一个，为什么还没对准？",
     },
     {
       url: "/literature/theory-and-method/textual-criticism",
@@ -52860,6 +56322,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/pioneers/judea-pearl",
       title: "朱迪亚·珀尔",
+    },
+    {
+      url: "/arts/aesthetics/gates-central-park-walk",
+      title: "走过中央公园的《门》，为什么要抬两次头",
     },
     {
       url: "/computer-science/algorithms/a-star-search",
@@ -53076,10 +56542,28 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "同胚不是同伦等价",
     },
   ],
+  "/mathematics/concepts/how-much-to-cut-from-the-corners": [
+    {
+      url: "/mathematics/concepts/derivative",
+      title: "导数",
+    },
+    {
+      url: "/mathematics/concepts/optimization",
+      title: "最优化",
+    },
+  ],
   "/mathematics/concepts/independent-versus-uncorrelated": [
+    {
+      url: "/computer-science/algorithms/reservoir-sampling-live-entries",
+      title: "报名还没结束，怎么只留两张签？",
+    },
     {
       url: "/mathematics/concepts/lln-versus-clt",
       title: "大数定律不是中心极限定理",
+    },
+    {
+      url: "/sociology/methods/counting-who-the-census-missed",
+      title: "两份名单都没有的人，怎么知道漏了几个",
     },
   ],
   "/mathematics/concepts/information-geometry": [
@@ -53148,8 +56632,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "多元微积分",
     },
     {
+      url: "/sociology/methods/reading-a-period-life-table",
+      title: "过了六十五岁生日，预期寿命怎么反倒长了",
+    },
+    {
       url: "/mathematics/knowledge-base/分析--微积分的故事",
       title: "微积分的故事",
+    },
+    {
+      url: "/engineering/civil/falkirk-wheel-balanced-lift",
+      title: "一艘船驶进水槽，升船机这一头怎么没变重？",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--宇宙的年龄测定",
@@ -53224,6 +56716,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "电路复杂度",
     },
     {
+      url: "/education/curriculum-and-teaching/trying-the-problem-before-the-lecture",
+      title: "定义还没讲，为什么先发一张习题纸",
+    },
+    {
       url: "/chemistry/concepts/aromaticity",
       title: "芳香性",
     },
@@ -53246,6 +56742,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/theories/heckscher-ohlin-model",
       title: "赫克歇尔-俄林模型",
+    },
+    {
+      url: "/cosmology/knowledge-base/恒星物理--twenty-splittings-inside-a-red-giant",
+      title: "红巨星深处转一圈，表面才转了六分之一圈？",
     },
     {
       url: "/computer-science/theory/counting-complexity",
@@ -53302,6 +56802,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/vanishing-gradient",
       title: "梯度消失不是学习率太小",
+    },
+    {
+      url: "/computer-science/concepts/transparent-pixels-and-color-fringes",
+      title: "透明的像素里藏着什么颜色？",
+    },
+    {
+      url: "/engineering/machines/webb-mirror-alignment",
+      title: "韦布望远镜把十八个星点叠成一个，为什么还没对准？",
     },
     {
       url: "/computer-science/algorithms/linear-programming",
@@ -53403,6 +56911,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/mathematics/concepts/independent-versus-uncorrelated",
       title: "独立不是不相关",
     },
+    {
+      url: "/universe-physics/knowledge-base/光学--lunar-ranging-and-a-tilted-reflector",
+      title: "月球上的反光板歪了一点，地上的钟怎么看得出来？",
+    },
   ],
   "/mathematics/concepts/manifold": [
     {
@@ -53450,6 +56962,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/theorems/spectral-theorem",
       title: "谱定理",
+    },
+    {
+      url: "/mathematics/concepts/when-the-waterworks-buys-electricity",
+      title: "水厂买电，电厂又买水，这张订单到底要算到哪一层？",
     },
     {
       url: "/computer-science/concepts/recommender-systems",
@@ -53606,6 +57122,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/systems/build-systems-bazel",
       title: "构建系统：从 Make 到可复现构建",
+    },
+    {
+      url: "/computer-science/systems/transit-journeys-after-midnight",
+      title: "过了午夜，末班车该查哪一天？",
     },
     {
       url: "/philosophy/thinkers/heraclitus",
@@ -53792,8 +57312,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "恶性通胀编年史",
     },
     {
+      url: "/education/learning-foundations/what-maths-teachers-need-to-notice",
+      title: "会算这道题，能看出别人会卡在哪里吗",
+    },
+    {
       url: "/mathematics/concepts/limit",
       title: "极限",
+    },
+    {
+      url: "/education/cognition-and-memory/market-arithmetic-and-school-maths",
+      title: "在菜摊会找零，换成算式还会算吗",
     },
   ],
   "/mathematics/concepts/number-theory": [
@@ -53874,6 +57402,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "欧拉定理",
     },
     {
+      url: "/religion/religion-foundations/esther-scroll-two-dates",
+      title: "普珥节为什么从两天的故事读出五个日期",
+    },
+    {
       url: "/mathematics/frontier/sphere-packing-and-codes",
       title: "球堆积与编码：Viazovska 之后",
     },
@@ -53942,6 +57474,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--天体测量与盖亚卫星",
       title: "天体测量与盖亚卫星",
+    },
+    {
+      url: "/computer-science/concepts/transparent-pixels-and-color-fringes",
+      title: "透明的像素里藏着什么颜色？",
     },
     {
       url: "/mathematics/knowledge-base/代数--线性代数的几何意义",
@@ -54198,6 +57734,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "光伏与风电：效率上限、发电曲线与保供能力",
     },
     {
+      url: "/computer-science/systems/transit-journeys-after-midnight",
+      title: "过了午夜，末班车该查哪一天？",
+    },
+    {
       url: "/mathematics/mathematicians/hua-luogeng",
       title: "华罗庚",
     },
@@ -54228,6 +57768,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/frontier/quantum-algorithms",
       title: "量子算法：Shor 与 Grover 之后的软件边界",
+    },
+    {
+      url: "/engineering/energy/rail-regenerative-braking",
+      title: "列车进站时发的电，谁能接得住？",
     },
     {
       url: "/political-science/thinkers/mao-zedong-political-thought",
@@ -54444,8 +57988,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "暗物质间接探测",
     },
     {
-      url: "/mathematics/paradoxes/bertrands-box",
-      title: "贝特朗盒子悖论",
+      url: "/earth-science/climate-risks/what-a-hundred-year-flood-means",
+      title: "百年一遇的洪水，明年还能来吗",
     },
     {
       url: "/psychology/methods/bayesian-modeling-psychology",
@@ -54502,6 +58046,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/case-studies/low-income-debt-countries-macro-diagnosis-2026",
       title: "低收入债务国宏观经济诊断（2026）",
+    },
+    {
+      url: "/computer-science/systems/matching-song-landmarks-in-noise",
+      title: "店里人声嘈杂，手机怎么凭几秒钟认出歌？",
     },
     {
       url: "/life-science/knowledge-base/founder-effect",
@@ -54566,6 +58114,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/电磁学--光的本质",
       title: "光的本质",
+    },
+    {
+      url: "/sociology/methods/reading-a-period-life-table",
+      title: "过了六十五岁生日，预期寿命怎么反倒长了",
     },
     {
       url: "/computer-science/algorithms/hashing",
@@ -54668,6 +58220,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "棉花糖实验",
     },
     {
+      url: "/psychology/phenomena/one-flash-two-beeps",
+      title: "明明只闪了一下，为什么听见两声就像看见两下",
+    },
+    {
       url: "/chemistry/concepts/the-mole",
       title: "摩尔与物质的量",
     },
@@ -54690,6 +58246,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/foundations/fatigue-and-fracture",
       title: "疲劳与断裂：裂纹怎样在远低于静强度时把结构写完",
+    },
+    {
+      url: "/sociology/concepts/the-show-someone-wanted-to-see",
+      title: "票都免费送了，为什么想看戏的人还是没来？",
     },
     {
       url: "/computer-science/theory/average-case-complexity",
@@ -54724,6 +58284,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "瑞利与拉姆齐一八九四年的氩：两份氮的密度差怎样逼出一种不进化合的气体",
     },
     {
+      url: "/universe-physics/knowledge-base/原子物理--cesium-fountain-clock",
+      title: "铯喷泉钟为什么要把原子往上抛",
+    },
+    {
       url: "/computer-science/pioneers/shafi-goldwasser",
       title: "沙菲·戈德瓦塞尔",
     },
@@ -54732,8 +58296,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "上升的等位基因，是选择还是漂变？",
     },
     {
+      url: "/engineering/civil/stormwater-peak-timing",
+      title: "上游把雨水多留了一会儿，下游的洪峰怎么反而高了？",
+    },
+    {
       url: "/medicine/concepts/reproductive-system",
       title: "生殖系统",
+    },
+    {
+      url: "/medicine/public-health/who-fell-below-the-framingham-risk-line",
+      title: "十年里发生冠心病事件的 677 人，为什么有 571 人落在线下",
     },
     {
       url: "/engineering/foundations/experimental-design-and-uncertainty",
@@ -54790,6 +58362,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/isotope-pattern-mass-spectrum-workshop",
       title: "同位素峰簇：从峰高推回原子数",
+    },
+    {
+      url: "/engineering/civil/bus-headways-and-waiting-time",
+      title: "同样一小时六班车，为什么有的站平均要等八分钟？",
     },
     {
       url: "/computer-science/concepts/speculative-execution-and-side-channels",
@@ -54862,6 +58438,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/pioneers/andrew-yao",
       title: "姚期智",
+    },
+    {
+      url: "/engineering/machines/accepting-a-lot-after-fifty-two-checks",
+      title: "一万本笔记本只抽五十二本，能决定收货吗？",
     },
     {
       url: "/computer-science/algorithms/consistent-hashing",
@@ -55118,6 +58698,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "艾兹格·迪科斯彻",
     },
     {
+      url: "/philosophy/concepts/good-coins-in-a-counterfeiters-purse",
+      title: "安萨里为什么要从造假者的钱袋里找真金？",
+    },
+    {
       url: "/computer-science/pioneers/butler-lampson",
       title: "巴特勒·兰普森",
     },
@@ -55156,6 +58740,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/theorems/godel-incompleteness",
       title: "哥德尔不完备定理",
+    },
+    {
+      url: "/education/learning-foundations/what-maths-teachers-need-to-notice",
+      title: "会算这道题，能看出别人会卡在哪里吗",
     },
     {
       url: "/mathematics/concepts/set-theory",
@@ -55512,14 +59100,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "三角函数",
     },
     {
-      url: "/mathematics/paradoxes/st-petersburg-paradox",
-      title: "圣彼得堡悖论",
-    },
-    {
-      url: "/mathematics/paradoxes/two-envelope",
-      title: "信封悖论",
-    },
-    {
       url: "/cosmology/knowledge-base/宇宙学基础--宇宙学常数问题",
       title: "宇宙学常数问题",
     },
@@ -55558,6 +59138,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "函数",
     },
     {
+      url: "/economics/concepts/two-poverty-measures-and-one-population",
+      title: "换一条贫困线，名单上换了多少人？",
+    },
+    {
       url: "/computer-science/theory/paxos-lamport-1998",
       title: "兼职议会与 Paxos",
     },
@@ -55568,6 +59152,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/kripke-quus",
       title: "克里普克的 quus：过去用法怎样钉不住加法",
+    },
+    {
+      url: "/computer-science/systems/postgresql-merge-join-with-duplicate-keys",
+      title: "两张清单一合，三笔预约怎么变成了六行？",
     },
     {
       url: "/philosophy/experiments/russell-1905-on-denoting",
@@ -55622,6 +59210,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "无穷的故事",
     },
     {
+      url: "/sociology/methods/when-childcare-overlaps-with-dinner",
+      title: "一边做晚饭一边看孩子，这半小时归谁",
+    },
+    {
       url: "/computer-science/theory/ben-or-1983",
       title: "Ben-Or 1983：抛硬币怎样把异步共识的终止改成几乎必然",
     },
@@ -55672,6 +59264,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/mathematics/concepts/signal-processing": [
     {
+      url: "/arts/media/joplin-maple-leaf-rag",
+      title: "《枫叶拉格》里，右手为什么总像在抢拍",
+    },
+    {
       url: "/earth-science/event-analyses/turkey-syria-earthquake-forensics-2023",
       title: "2023年土耳其与叙利亚地震为何留下两条长破裂带",
     },
@@ -55692,6 +59288,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "暗物质候选粒子：WIMP 与轴子",
     },
     {
+      url: "/life-science/knowledge-base/生态学--white-storks-cross-gibraltar",
+      title: "白鹳已经到了海边，为什么还要转几圈",
+    },
+    {
       url: "/mathematics/concepts/ergodic-theory",
       title: "遍历理论",
     },
@@ -55702,6 +59302,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/经典物理--波动与振动",
       title: "波动与振动",
+    },
+    {
+      url: "/linguistics/sounds-and-signs/bai-ma-third-tone-sandhi",
+      title: "单听一声「白马」，能听出说的是「百马」吗",
     },
     {
       url: "/universe-physics/knowledge-base/电磁学--capacitance-and-inductance",
@@ -55772,6 +59376,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "喀拉喀托火山爆发（1883）",
     },
     {
+      url: "/arts/media/cardiff-forty-part-motet",
+      title: "卡迪夫的《四十声部经文歌》里，谁在你身边换气",
+    },
+    {
       url: "/mathematics/concepts/control-theory",
       title: "控制论",
     },
@@ -55798,6 +59406,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/case-studies/fcc-2017-two-sided-spectrum-auction",
       title: "美国频谱拍卖为什么先向电视台买，再向通信公司卖？",
+    },
+    {
+      url: "/psychology/phenomena/one-flash-two-beeps",
+      title: "明明只闪了一下，为什么听见两声就像看见两下",
+    },
+    {
+      url: "/earth-science/concepts/when-the-clock-read-235960",
+      title: "那一夜，钟面真的走到了二十三点五十九分六十秒",
     },
     {
       url: "/life-science/frontier/brain-computer-interfaces",
@@ -55832,6 +59448,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "视频播着播着变模糊，播放器为什么还能接着上一帧往下播？",
     },
     {
+      url: "/medicine/public-health/when-good-hearing-has-a-notch",
+      title: "说自己听得清楚，听力图上为什么会有个缺口",
+    },
+    {
       url: "/mathematics/concepts/stochastic-process",
       title: "随机过程",
     },
@@ -55842,6 +59462,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/machines/telecommunications-networks",
       title: "通信与网络工程：让消息跑赢距离",
+    },
+    {
+      url: "/life-science/knowledge-base/植物生物学--when-a-tree-ring-goes-missing",
+      title: "同一块木头，上面三圈，下面怎么有四圈",
+    },
+    {
+      url: "/earth-science/processes/why-climate-normals-change",
+      title: "同一年怎么既偏暖一点一度，又偏暖一点三度",
     },
     {
       url: "/cosmology/frontier/cmb-inflation-tests",
@@ -55982,12 +59610,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "同位素峰簇：从峰高推回原子数",
     },
   ],
-  "/mathematics/concepts/spectral-graph-theory": [
-    {
-      url: "/mathematics/concepts/network-science",
-      title: "网络科学",
-    },
-  ],
   "/mathematics/concepts/statistics": [
     {
       url: "/human-history/source-analyses/domesday-book-source-analysis",
@@ -56062,6 +59684,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "巴西削减关税以后，为什么有些地方的就业差距反而越拉越大？",
     },
     {
+      url: "/life-science/knowledge-base/生态学--white-storks-cross-gibraltar",
+      title: "白鹳已经到了海边，为什么还要转几圈",
+    },
+    {
       url: "/psychology/methods/bayesian-modeling-psychology",
       title: "贝叶斯建模：后验说了什么，还依赖哪些条件",
     },
@@ -56130,6 +59756,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "超级神冈 1998：为什么穿过地球的 μ 型事例偏少",
     },
     {
+      url: "/engineering/civil/traffic-waves",
+      title: "车都在往前开，堵车的队尾为什么往后退？",
+    },
+    {
       url: "/psychology/experiments/cherry-1953",
       title: "彻里 1953：同时有两段话，听者怎样跟住其中一段",
     },
@@ -56174,6 +59804,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "丹麦退休账户里多了钱，为什么家庭总储蓄未必一同增加？",
     },
     {
+      url: "/linguistics/sounds-and-signs/bai-ma-third-tone-sandhi",
+      title: "单听一声「白马」，能听出说的是「百马」吗",
+    },
+    {
       url: "/life-science/frontier/single-cell-human-cell-atlas",
       title: "单细胞与空间组学——用细胞语言重画生命的地图",
     },
@@ -56212,6 +59846,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/acquisition-and-mind/first-language-acquisition",
       title: "第一语言习得",
+    },
+    {
+      url: "/sociology/methods/a-voice-on-the-phone-and-a-box-on-the-screen",
+      title: "电话里说「非常满意」，换成自己填表会选哪一格？",
     },
     {
       url: "/sociology/methods/survey-research",
@@ -56282,6 +59920,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "格雷戈尔·孟德尔",
     },
     {
+      url: "/life-science/knowledge-base/进化专题--desert-ant-distance-on-stilts",
+      title: "给沙漠蚁穿上高跷，它会到哪里找家",
+    },
+    {
       url: "/human-history/knowledge/经济史--工业革命的经济根源",
       title: "工业革命的经济根源：为什么是英国？",
     },
@@ -56314,6 +59956,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "国家能力",
     },
     {
+      url: "/sociology/methods/reading-a-period-life-table",
+      title: "过了六十五岁生日，预期寿命怎么反倒长了",
+    },
+    {
       url: "/cosmology/knowledge-base/星系天文学--哈勃星系形态序列",
       title: "哈勃星系形态序列",
     },
@@ -56324,10 +59970,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/frontier/hubble-tension",
       title: "哈勃张力中的膨胀率从哪里来",
-    },
-    {
-      url: "/mathematics/paradoxes/coastline",
-      title: "海岸线悖论",
     },
     {
       url: "/earth-science/processes/why-a-gap-in-the-surf-can-hide-a-rip-current",
@@ -56368,10 +60010,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/methods/machine-learning-psychology",
       title: "机器学习与心理预测：先定义新情境，再相信评估分数",
-    },
-    {
-      url: "/economics/concepts/gini-coefficient",
-      title: "基尼系数",
     },
     {
       url: "/life-science/knowledge-base/生物技术--基因测序",
@@ -56518,8 +60156,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "锚定效应",
     },
     {
+      url: "/sociology/institutions/one-birthday-and-a-bedroom-short",
+      title: "没有搬家，只过了一个生日，怎么就少了一间卧室？",
+    },
+    {
       url: "/computer-science/concepts/no-free-lunch",
       title: "没有免费午餐不是算法都一样",
+    },
+    {
+      url: "/sociology/methods/where-a-migrant-worker-crosses-the-line",
+      title: "每晚都回家吃饭，怎么也算外出务工？",
     },
     {
       url: "/political-science/thinkers/michel-foucault",
@@ -56604,6 +60250,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/phenomena/cognitive-biases-evolutionary",
       title: "认知偏误的进化解释",
+    },
+    {
+      url: "/sociology/institutions/which-empty-homes-are-for-rent",
+      title: "日本统计出九百万套空房，找住处的人能租到多少？",
     },
     {
       url: "/political-science/institutions/japan-1996-dual-candidacy",
@@ -56728,6 +60378,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/algorithms/gradient-descent-backprop",
       title: "梯度下降与反向传播",
+    },
+    {
+      url: "/life-science/knowledge-base/进化专题--bee-dances-over-water",
+      title: "同样飞过一百米，蜜蜂为什么把湖面那一段跳短了",
+    },
+    {
+      url: "/medicine/public-health/forty-hot-days-and-two-mortality-estimates",
+      title: "同一个夏天的四十天，为什么多出两笔死亡数",
+    },
+    {
+      url: "/earth-science/processes/why-climate-normals-change",
+      title: "同一年怎么既偏暖一点一度，又偏暖一点三度",
+    },
+    {
+      url: "/medicine/public-health/fifty-minutes-between-two-body-mass-indexes",
+      title: "同一批人，访谈开头和结尾的肥胖率为什么差了七个百分点",
+    },
+    {
+      url: "/chemistry/concepts/conductivity-and-dissolved-solids",
+      title: "同一条河的两份记录，怎么每升差了一百二十一毫克",
     },
     {
       url: "/earth-science/concepts/soil-science-and-pedology",
@@ -56878,12 +60548,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "岩溶与洞穴",
     },
     {
+      url: "/mathematics/concepts/where-to-put-the-parcel-locker",
+      title: "沿街放一台取件柜，为什么离街心远一点反而省路？",
+    },
+    {
       url: "/education/cognition-and-memory/worked-examples-and-self-explanation",
       title: "样例与自我解释",
     },
     {
       url: "/earth-science/concepts/remote-sensing-and-gis",
       title: "遥感与地理信息系统",
+    },
+    {
+      url: "/economics/concepts/households-on-the-same-income-scale",
+      title: "一个人年入两万，四口之家要有多少才相当",
     },
     {
       url: "/life-science/knowledge-base/进化机制--遗传漂变",
@@ -56966,6 +60644,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "怎样看出整块板块在动，又在哪里增减面积",
     },
     {
+      url: "/human-history/source-analyses/rye-loans-in-weimar-germany",
+      title: "债券上写着黑麦，到了付息日领什么？",
+    },
+    {
       url: "/economics/knowledge-base/bond-market-explained",
       title: "债券市场入门",
     },
@@ -56996,6 +60678,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/恒星物理--main-sequence-stars",
       title: "主序星",
+    },
+    {
+      url: "/law/judgment-analyses/unison-2017-tribunal-fees",
+      title: "追讨五百英镑工资，先付三百九十英镑，谁还会去？",
     },
     {
       url: "/psychology/phenomena/ego-depletion",
@@ -57184,6 +60870,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Q 学习与强化学习",
     },
   ],
+  "/mathematics/concepts/the-half-sheet-that-keeps-its-shape": [
+    {
+      url: "/mathematics/concepts/euclidean-geometry",
+      title: "欧氏几何",
+    },
+    {
+      url: "/mathematics/concepts/number-line",
+      title: "数轴",
+    },
+  ],
+  "/mathematics/concepts/the-last-order-you-cannot-pack": [
+    {
+      url: "/mathematics/concepts/number-theory",
+      title: "数论",
+    },
+    {
+      url: "/mathematics/theorems/chinese-remainder-theorem",
+      title: "中国剩余定理",
+    },
+  ],
   "/mathematics/concepts/topological-data-analysis": [
     {
       url: "/computer-science/theory/computational-geometry",
@@ -57210,6 +60916,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/algebraic-geometry",
       title: "代数几何",
+    },
+    {
+      url: "/computer-science/algorithms/why-a-map-can-drop-points",
+      title: "地图缩小时，哪几个拐点可以省掉？",
     },
     {
       url: "/mathematics/concepts/category-theory",
@@ -57294,14 +61004,34 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "埃拉托色尼测地球周长",
     },
     {
+      url: "/cosmology/knowledge-base/恒星物理--rs-puppis-light-echoes-and-a-missing-cycle",
+      title: "尘埃里的光回声，怎么知道漏数了几个周期？",
+    },
+    {
+      url: "/earth-science/concepts/why-earliest-sunset-precedes-the-solstice",
+      title: "冬至还没到，太阳怎么已经落得晚了",
+    },
+    {
+      url: "/engineering/civil/falkirk-wheel-balanced-lift",
+      title: "一艘船驶进水槽，升船机这一头怎么没变重？",
+    },
+    {
       url: "/cosmology/knowledge-base/星系天文学--milky-way-structure",
       title: "银河系结构",
     },
   ],
   "/mathematics/concepts/vector-space": [
     {
+      url: "/education/curriculum-and-teaching/trying-the-problem-before-the-lecture",
+      title: "定义还没讲，为什么先发一张习题纸",
+    },
+    {
       url: "/universe-physics/knowledge-base/经典物理--momentum-conservation-collisions",
       title: "动量守恒与碰撞",
+    },
+    {
+      url: "/life-science/knowledge-base/进化专题--desert-ant-distance-on-stilts",
+      title: "给沙漠蚁穿上高跷，它会到哪里找家",
     },
     {
       url: "/mathematics/theorems/spectral-theorem",
@@ -57322,6 +61052,52 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/knowledge-base/capital-asset-pricing-model",
       title: "资本资产定价模型：风险与收益的数学语言",
+    },
+  ],
+  "/mathematics/concepts/waiting-for-the-last-sticker": [
+    {
+      url: "/mathematics/concepts/probability",
+      title: "概率论",
+    },
+    {
+      url: "/mathematics/concepts/stochastic-process",
+      title: "随机过程",
+    },
+  ],
+  "/mathematics/concepts/when-a-wheel-seems-to-turn-backward": [
+    {
+      url: "/mathematics/concepts/fourier-analysis",
+      title: "傅里叶分析",
+    },
+    {
+      url: "/mathematics/concepts/signal-processing",
+      title: "信号处理",
+    },
+  ],
+  "/mathematics/concepts/when-the-waterworks-buys-electricity": [
+    {
+      url: "/mathematics/concepts/matrix",
+      title: "矩阵与行列式",
+    },
+    {
+      url: "/mathematics/concepts/linear-algebra",
+      title: "线性代数",
+    },
+  ],
+  "/mathematics/concepts/where-to-put-the-parcel-locker": [
+    {
+      url: "/mathematics/concepts/function",
+      title: "函数",
+    },
+    {
+      url: "/mathematics/concepts/statistics",
+      title: "统计学",
+    },
+  ],
+  "/mathematics/concepts/why-the-round-trip-average-favors-the-slower-leg": [
+    {
+      url: "/economics/concepts/annualized-growth-and-revised-quarterly-gdp",
+      title: "美国一个季度真的少生产了近三分之一吗？",
     },
   ],
   "/mathematics/dialogues/fibonacci-al-khwarizmi": [
@@ -57394,6 +61170,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/theorems/ramsey-theorem",
       title: "拉姆塞定理",
+    },
+  ],
+  "/mathematics/knowledge-base/代数--群论与对称": [
+    {
+      url: "/mathematics/theorems/burnside-counting-lemma",
+      title: "三红三蓝穿成一圈，翻个面会少掉哪一种花样？",
     },
   ],
   "/mathematics/knowledge-base/几何--拓扑学入门": [
@@ -57680,6 +61462,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "中国剩余定理",
     },
   ],
+  "/mathematics/paradoxes/monty-hall": [
+    {
+      url: "/mathematics/paradoxes/bertrands-box",
+      title: "贝特朗盒子悖论",
+    },
+  ],
   "/mathematics/paradoxes/russels-paradox": [
     {
       url: "/philosophy/experiments/unexpected-hanging",
@@ -57716,6 +61504,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "流行病学",
     },
     {
+      url: "/economics/concepts/output-per-hour-and-the-workweek",
+      title: "同一季英国的劳动生产率，按人算涨了，按小时算怎么跌了？",
+    },
+    {
+      url: "/medicine/public-health/when-age-weights-change-cancer-death-rates",
+      title: "同一批死亡记录，为什么能算出癌症死亡率一降一升",
+    },
+    {
       url: "/medicine/concepts/hill-criteria",
       title: "希尔准则",
     },
@@ -57726,6 +61522,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/concepts/justice",
       title: "正义",
+    },
+  ],
+  "/mathematics/paradoxes/whose-friends-have-more-friends": [
+    {
+      url: "/sociology/concepts/social-network-analysis",
+      title: "社会网络分析",
+    },
+    {
+      url: "/mathematics/concepts/network-science",
+      title: "网络科学",
     },
   ],
   "/mathematics/paradoxes/zeno-paradoxes": [
@@ -57784,6 +61590,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/observability-and-monitoring",
       title: "可观测性与监控",
+    },
+    {
+      url: "/cosmology/knowledge-base/宇宙学观测--refsdal-supernova-and-two-discovery-dates",
+      title: "两张超新星照片相隔 396 天，光为什么只晚到 376 天？",
     },
     {
       url: "/medicine/concepts/clinical-diagnosis",
@@ -57876,6 +61686,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/homeomorphism-versus-homotopy",
       title: "同胚不是同伦等价",
+    },
+  ],
+  "/mathematics/theorems/burnside-counting-lemma": [
+    {
+      url: "/mathematics/concepts/group",
+      title: "群",
+    },
+    {
+      url: "/mathematics/concepts/combinatorics",
+      title: "组合数学",
     },
   ],
   "/mathematics/theorems/cantors-theorem": [
@@ -58132,10 +61952,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "素数之谜",
     },
     {
-      url: "/mathematics/paradoxes/infinity-hotel",
-      title: "希尔伯特旅馆",
-    },
-    {
       url: "/mathematics/theorems/chinese-remainder-theorem",
       title: "中国剩余定理",
     },
@@ -58296,6 +62112,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "散度定理",
     },
   ],
+  "/mathematics/theorems/hall-marriage-theorem": [
+    {
+      url: "/mathematics/concepts/graph-theory",
+      title: "图论",
+    },
+    {
+      url: "/mathematics/concepts/graph-theory-applications",
+      title: "图论应用",
+    },
+  ],
   "/mathematics/theorems/hilberts-tenth-problem": [
     {
       url: "/computer-science/theory/turing-1936-halting",
@@ -58303,6 +62129,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/mathematics/theorems/inclusion-exclusion": [
+    {
+      url: "/mathematics/concepts/waiting-for-the-last-sticker",
+      title: "六种贴纸，最后一张为什么平均要等六次？",
+    },
+    {
+      url: "/sociology/institutions/who-owns-the-household-phone",
+      title: "全家轮着用一部手机，调查员把它记在谁名下？",
+    },
     {
       url: "/mathematics/concepts/combinatorics",
       title: "组合数学",
@@ -58352,10 +62186,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/algorithms/monte-carlo-methods",
       title: "蒙特卡洛方法",
-    },
-    {
-      url: "/mathematics/paradoxes/st-petersburg-paradox",
-      title: "圣彼得堡悖论",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1973-availability",
@@ -58498,6 +62328,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "拉姆塞定理",
     },
     {
+      url: "/mathematics/theorems/hall-marriage-theorem",
+      title: "五组人约五个时段，为什么每组都有空却排不下？",
+    },
+    {
+      url: "/mathematics/paradoxes/infinity-hotel",
+      title: "希尔伯特旅馆",
+    },
+    {
       url: "/mathematics/concepts/combinatorics",
       title: "组合数学",
     },
@@ -58528,12 +62366,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/mathematics/theorems/pythagorean-theorem": [
     {
+      url: "/cosmology/knowledge-base/恒星物理--rs-puppis-light-echoes-and-a-missing-cycle",
+      title: "尘埃里的光回声，怎么知道漏数了几个周期？",
+    },
+    {
+      url: "/life-science/knowledge-base/进化专题--desert-ant-distance-on-stilts",
+      title: "给沙漠蚁穿上高跷，它会到哪里找家",
+    },
+    {
       url: "/mathematics/concepts/trigonometry",
       title: "三角函数",
     },
     {
       url: "/philosophy/thinkers/thales",
       title: "泰勒斯",
+    },
+    {
+      url: "/mathematics/concepts/the-half-sheet-that-keeps-its-shape",
+      title: "A4 纸对折以后，为什么还能套进原来的版式？",
     },
   ],
   "/mathematics/theorems/quadratic-reciprocity": [
@@ -58862,10 +62712,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "过程追踪与因果机制",
     },
     {
-      url: "/mathematics/paradoxes/coastline",
-      title: "海岸线悖论",
-    },
-    {
       url: "/medicine/traditions/kampo-medicine",
       title: "汉方医学：传统方剂如何进入日本现代医疗",
     },
@@ -59182,6 +63028,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "筛查证据工作坊：活得更久，还是计时更早",
     },
     {
+      url: "/medicine/public-health/when-age-weights-change-cancer-death-rates",
+      title: "同一批死亡记录，为什么能算出癌症死亡率一降一升",
+    },
+    {
       url: "/sociology/concepts/deviance-and-social-control",
       title: "越轨与社会控制",
     },
@@ -59308,10 +63158,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/figures/svante-arrhenius",
       title: "斯万特·阿伦尼乌斯",
-    },
-    {
-      url: "/mathematics/paradoxes/two-envelope",
-      title: "信封悖论",
     },
     {
       url: "/medicine/concepts/pharmacology",
@@ -59616,10 +63462,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "统计学",
     },
     {
-      url: "/mathematics/concepts/network-science",
-      title: "网络科学",
-    },
-    {
       url: "/medicine/concepts/hygiene-hypothesis-overreach",
       title: "卫生假说：一个被自己的名字带偏的假说",
     },
@@ -59840,10 +63682,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/diseases/chronic-kidney-disease",
       title: "慢性肾病",
-    },
-    {
-      url: "/mathematics/paradoxes/monty-hall",
-      title: "蒙提霍尔问题",
     },
     {
       url: "/medicine/concepts/sensitivity-and-specificity",
@@ -61600,6 +65438,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生物标志物",
     },
     {
+      url: "/medicine/public-health/when-good-hearing-has-a-notch",
+      title: "说自己听得清楚，听力图上为什么会有个缺口",
+    },
+    {
       url: "/computer-science/pioneers/yann-lecun",
       title: "杨·勒坤",
     },
@@ -61658,6 +65500,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/likelihood-ratio",
       title: "似然比",
+    },
+    {
+      url: "/medicine/public-health/fifty-minutes-between-two-body-mass-indexes",
+      title: "同一批人，访谈开头和结尾的肥胖率为什么差了七个百分点",
     },
     {
       url: "/psychology/methods/psychophysics-and-signal-detection",
@@ -61922,6 +65768,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "衰老：端粒、氧化应激与衰老理论",
     },
     {
+      url: "/medicine/public-health/when-age-weights-change-cancer-death-rates",
+      title: "同一批死亡记录，为什么能算出癌症死亡率一降一升",
+    },
+    {
       url: "/life-science/knowledge-base/分子生物学--细胞凋亡",
       title: "细胞凋亡：身体里有计划的死亡",
     },
@@ -62121,6 +65971,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/human-history/knowledge/事件--西班牙流感",
       title: "西班牙流感",
     },
+    {
+      url: "/medicine/public-health/one-death-certificate-two-coding-rules",
+      title: "一张死亡证明，怎么会有两种根本死因",
+    },
   ],
   "/medicine/diseases/liver-disease": [
     {
@@ -62166,6 +66020,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/disorders/eating-disorders",
       title: "进食障碍",
+    },
+    {
+      url: "/medicine/public-health/fifty-minutes-between-two-body-mass-indexes",
+      title: "同一批人，访谈开头和结尾的肥胖率为什么差了七个百分点",
     },
     {
       url: "/medicine/concepts/nutrition-science",
@@ -62858,6 +66716,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/technologies/einthoven-1903-string-galvanometer",
       title: "1903 年爱因托芬弦线电流计：体表电位的时间曲线，不是血管的影像",
+    },
+    {
+      url: "/medicine/public-health/who-fell-below-the-framingham-risk-line",
+      title: "十年里发生冠心病事件的 677 人，为什么有 571 人落在线下",
     },
     {
       url: "/medicine/diseases/cardiovascular-disease",
@@ -63726,10 +67588,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "环境与职业健康：从暴露到预防",
     },
     {
-      url: "/economics/concepts/gini-coefficient",
-      title: "基尼系数",
-    },
-    {
       url: "/economics/knowledge-base/money-and-happiness",
       title: "金钱与幸福：科学怎么说",
     },
@@ -63912,6 +67770,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/case-studies/china-economic-rise",
       title: "中国经济崛起",
+    },
+  ],
+  "/medicine/public-health/fifty-minutes-between-two-body-mass-indexes": [
+    {
+      url: "/medicine/diseases/obesity",
+      title: "肥胖",
+    },
+    {
+      url: "/medicine/concepts/sensitivity-and-specificity",
+      title: "敏感性与特异性",
+    },
+  ],
+  "/medicine/public-health/forty-hot-days-and-two-mortality-estimates": [
+    {
+      url: "/medicine/public-health/why-chicago-heat-deaths-clustered-indoors",
+      title: "1995 年芝加哥热浪，为什么独居和难以出门的人更危险？",
+    },
+    {
+      url: "/medicine/public-health/what-dublin-coal-ban-mortality-studies-agreed-on",
+      title: "都柏林禁售烟煤以后，为什么两次研究对死亡变化的判断不同？",
     },
   ],
   "/medicine/public-health/global-health-inequality-coloniality": [
@@ -64232,6 +68110,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "CRISPR 进入临床：当基因编辑第一次真正治好了一种病",
     },
   ],
+  "/medicine/public-health/healthy-years-without-an-expiry-date": [
+    {
+      url: "/medicine/public-health/burden-of-disease-daly-qaly",
+      title: "疾病负担、DALY 与 QALY",
+    },
+    {
+      url: "/medicine/public-health/global-health-inequality-coloniality",
+      title: "全球健康不平等、权力与殖民性",
+    },
+  ],
+  "/medicine/public-health/how-a-checkbox-changed-maternal-mortality-records": [
+    {
+      url: "/medicine/public-health/one-death-certificate-two-coding-rules",
+      title: "一张死亡证明，怎么会有两种根本死因",
+    },
+  ],
   "/medicine/public-health/implementation-science-health-policy": [
     {
       url: "/medicine/public-health/what-a-hospital-readmission-rate-can-see",
@@ -64462,6 +68356,50 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "朱迪斯·贾维斯·汤姆森",
     },
   ],
+  "/medicine/public-health/one-death-certificate-two-coding-rules": [
+    {
+      url: "/medicine/diseases/alzheimers-disease",
+      title: "阿尔茨海默病",
+    },
+    {
+      url: "/medicine/diseases/influenza",
+      title: "流感",
+    },
+  ],
+  "/medicine/public-health/scotland-children-after-the-smoking-ban": [
+    {
+      url: "/medicine/concepts/public-health",
+      title: "公共卫生",
+    },
+    {
+      url: "/medicine/events/tobacco-control-movement",
+      title: "控烟运动（1964 起）",
+    },
+  ],
+  "/medicine/public-health/the-missing-claim-in-the-rand-experiment": [
+    {
+      url: "/medicine/public-health/what-the-oregon-medicaid-lottery-revealed",
+      title: "俄勒冈州的医疗保险抽签，揭示了保险首先改变什么？",
+    },
+    {
+      url: "/medicine/public-health/health-systems-universal-health-coverage",
+      title: "卫生系统与全民健康覆盖",
+    },
+  ],
+  "/medicine/public-health/three-minutes-for-a-loneliness-survey": [
+    {
+      url: "/sociology/methods/three-answers-that-add-up-to-six",
+      title: "两个人的孤独都得了六分，究竟哪道题答得一样？",
+    },
+    {
+      url: "/medicine/public-health/adolescent-mental-health-school-community-services",
+      title: "青少年心理健康：学校、社区与连续服务",
+    },
+    {
+      url: "/medicine/diseases/depression",
+      title: "抑郁症",
+    },
+  ],
   "/medicine/public-health/triage-is-a-sorting-rule": [
     {
       url: "/medicine/public-health/why-an-nhs-waiting-list-counts-pathways",
@@ -64512,6 +68450,52 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/trial-analyses/bnt162b2-pivotal",
       title: "BNT162b2 mRNA 疫苗关键试验",
+    },
+  ],
+  "/medicine/public-health/what-dublin-coal-ban-mortality-studies-agreed-on": [
+    {
+      url: "/medicine/public-health/forty-hot-days-and-two-mortality-estimates",
+      title: "同一个夏天的四十天，为什么多出两笔死亡数",
+    },
+  ],
+  "/medicine/public-health/when-age-weights-change-cancer-death-rates": [
+    {
+      url: "/medicine/diseases/cancer",
+      title: "癌症",
+    },
+    {
+      url: "/medicine/concepts/epidemiology",
+      title: "流行病学",
+    },
+  ],
+  "/medicine/public-health/when-good-hearing-has-a-notch": [
+    {
+      url: "/medicine/public-health/environmental-occupational-health",
+      title: "环境与职业健康：从暴露到预防",
+    },
+    {
+      url: "/medicine/concepts/screening-and-early-detection",
+      title: "筛查与早期发现",
+    },
+  ],
+  "/medicine/public-health/who-fell-below-the-framingham-risk-line": [
+    {
+      url: "/medicine/events/framingham-heart-study",
+      title: "弗雷明汉心脏研究：危险因素怎样从小镇队列里走出来",
+    },
+    {
+      url: "/medicine/public-health/when-good-hearing-has-a-notch",
+      title: "说自己听得清楚，听力图上为什么会有个缺口",
+    },
+    {
+      url: "/medicine/diseases/cardiovascular-disease",
+      title: "心血管疾病",
+    },
+  ],
+  "/medicine/public-health/why-chicago-heat-deaths-clustered-indoors": [
+    {
+      url: "/medicine/public-health/forty-hot-days-and-two-mortality-estimates",
+      title: "同一个夏天的四十天，为什么多出两笔死亡数",
     },
   ],
   "/medicine/technologies/anesthesia": [
@@ -65334,6 +69318,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/philosophy/concepts/argument-revision-casebook": [
     {
+      url: "/education/curriculum-and-teaching/trying-the-problem-before-the-lecture",
+      title: "定义还没讲，为什么先发一张习题纸",
+    },
+    {
+      url: "/education/curriculum-and-teaching/learning-to-write-by-reviewing",
+      title: "给同学改稿，自己的文章也会写得更好吗",
+    },
+    {
       url: "/philosophy/concepts/argument",
       title: "论证",
     },
@@ -65834,10 +69826,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "非洲哲学",
     },
     {
-      url: "/education/education-technology/open-resources-are-not-neutral",
-      title: "开放资源不是中立",
-    },
-    {
       url: "/philosophy/thinkers/kwasi-wiredu",
       title: "夸西·维雷杜",
     },
@@ -65888,6 +69876,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/methods/research-ethics-and-positionality",
       title: "研究伦理与位置性：谁在被研究，谁在研究",
+    },
+    {
+      url: "/education/education-technology/open-resources-are-not-neutral",
+      title: "一本开放教材，谁能把它改成本班用得上的书",
+    },
+    {
+      url: "/law/judgment-analyses/delgamuukw-1997-oral-histories",
+      title: "一首歌进了法庭，为什么还要重审土地案？",
     },
     {
       url: "/philosophy/schools/islamic-philosophy",
@@ -66072,6 +70068,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/frontier/zero-knowledge-proofs",
       title: "零知识证明与隐私计算",
+    },
+    {
+      url: "/sociology/institutions/who-owns-the-household-phone",
+      title: "全家轮着用一部手机，调查员把它记在谁名下？",
     },
     {
       url: "/computer-science/concepts/authentication-authorization",
@@ -66732,6 +70732,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "密码学基础",
     },
     {
+      url: "/psychology/phenomena/one-flash-two-beeps",
+      title: "明明只闪了一下，为什么听见两声就像看见两下",
+    },
+    {
       url: "/cosmology/dialogues/penrose-hawking",
       title: "彭罗斯 vs 霍金：奇点定理",
     },
@@ -66990,6 +70994,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
     },
   ],
+  "/philosophy/concepts/good-coins-in-a-counterfeiters-purse": [
+    {
+      url: "/philosophy/thinkers/al-ghazali",
+      title: "安萨里",
+    },
+    {
+      url: "/philosophy/schools/islamic-philosophy",
+      title: "伊斯兰哲学",
+    },
+  ],
   "/philosophy/concepts/happiness": [
     {
       url: "/economics/economists/daniel-kahneman",
@@ -66998,6 +71012,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/schools/positive-psychology",
       title: "积极心理学",
+    },
+    {
+      url: "/sociology/methods/three-answers-that-add-up-to-six",
+      title: "两个人的孤独都得了六分，究竟哪道题答得一样？",
     },
     {
       url: "/economics/case-studies/japan-lost-decades",
@@ -67384,6 +71402,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "“写了一封信”以后，为什么还能说“没写完”",
     },
     {
+      url: "/literature/narrative-basics/alice-unsigned-letter",
+      title: "爱丽丝听完那首诗，国王怎么就认出了馅饼？",
+    },
+    {
       url: "/philosophy/thinkers/william-of-ockham",
       title: "奥卡姆的威廉",
     },
@@ -67446,6 +71468,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/theorems/hilberts-tenth-problem",
       title: "希尔伯特第十问题：丢番图方程没有通用判据",
+    },
+    {
+      url: "/mathematics/paradoxes/infinity-hotel",
+      title: "希尔伯特旅馆",
     },
     {
       url: "/philosophy/concepts/psychologism",
@@ -67560,6 +71586,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/isms/libertarianism-free-will",
       title: "自由意志论",
+    },
+  ],
+  "/philosophy/concepts/one-lump-of-clay-and-every-pot": [
+    {
+      url: "/philosophy/thinkers/ramanuja",
+      title: "罗摩努阇",
+    },
+    {
+      url: "/philosophy/thinkers/shankara",
+      title: "商羯罗",
     },
   ],
   "/philosophy/concepts/other": [
@@ -67706,10 +71742,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/philosophy/concepts/perception": [
     {
-      url: "/psychology/phenomena/change-blindness",
-      title: "变化盲视",
-    },
-    {
       url: "/philosophy/isms/transcendentalism",
       title: "超验主义",
     },
@@ -67744,6 +71776,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/aesthetics/what-is-beauty",
       title: "美是什么：客观之美与趣味判断的千年争论",
+    },
+    {
+      url: "/psychology/phenomena/one-flash-two-beeps",
+      title: "明明只闪了一下，为什么听见两声就像看见两下",
     },
     {
       url: "/arts/foundations/color-and-light",
@@ -68422,6 +72458,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "双生子佯谬",
     },
     {
+      url: "/religion/religious-history/shawwal-crescent-singapore",
+      title: "同一晚观月，新加坡和马来西亚为什么差一天开斋",
+    },
+    {
       url: "/religion/religious-history/gregorian-calendar-two-octobers",
       title: "为了定复活节，十月少了十天",
     },
@@ -68788,6 +72828,52 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/knowledge",
       title: "知识",
+    },
+  ],
+  "/philosophy/concepts/what-a-student-can-say-before-knowing": [
+    {
+      url: "/philosophy/schools/buddhism-philosophy",
+      title: "佛教哲学",
+    },
+    {
+      url: "/philosophy/thinkers/buddha",
+      title: "释迦牟尼",
+    },
+  ],
+  "/philosophy/concepts/what-marti-would-reward-in-a-public-contest": [
+    {
+      url: "/philosophy/concepts/state",
+      title: "国家",
+    },
+    {
+      url: "/philosophy/concepts/decolonial-epistemology",
+      title: "解殖民知识论",
+    },
+  ],
+  "/philosophy/concepts/when-the-listener-becomes-the-instrument": [
+    {
+      url: "/philosophy/questions/what-is-beauty",
+      title: "什么是美？",
+    },
+    {
+      url: "/philosophy/concepts/art",
+      title: "艺术",
+    },
+  ],
+  "/philosophy/concepts/whether-a-restored-wetland-replaces-what-was-lost": [
+    {
+      url: "/law/judgment-analyses/costa-rica-2018-wetland-compensation",
+      title: "湿地又长出了草木，损失要算到哪一天？",
+    },
+  ],
+  "/philosophy/concepts/who-pays-for-the-music": [
+    {
+      url: "/philosophy/schools/mohism",
+      title: "墨家",
+    },
+    {
+      url: "/philosophy/thinkers/xunzi",
+      title: "荀子",
     },
   ],
   "/philosophy/concepts/wu-wei": [
@@ -69302,6 +73388,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/philosophy/experiments/grice-1975-logic-and-conversation": [
     {
+      url: "/education/curriculum-and-teaching/learning-to-write-by-reviewing",
+      title: "给同学改稿，自己的文章也会写得更好吗",
+    },
+    {
       url: "/philosophy/experiments/grice-1978-further-notes",
       title: "会话含义的续论",
     },
@@ -69324,6 +73414,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
       title: "说话人意义与意图",
+    },
+    {
+      url: "/law/judgment-analyses/digilandmall-2005-online-price-error",
+      title: "网站把打印机标到六十六元，买家什么时候看出了错？",
     },
     {
       url: "/philosophy/experiments/grice-strawson-1956",
@@ -69761,10 +73855,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/philosophy/experiments/sleeping-beauty",
       title: "睡美人问题",
     },
-    {
-      url: "/mathematics/paradoxes/two-envelope",
-      title: "信封悖论",
-    },
   ],
   "/philosophy/experiments/philosophical-zombies": [
     {
@@ -69918,6 +74008,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/philosophy/experiments/searle-1969-speech-acts": [
     {
+      url: "/religion/texts-and-canons/dunhuang-diamond-sutra-dedications",
+      title: "敦煌三卷《金刚经》读到最后，谁想回家",
+    },
+    {
       url: "/philosophy/experiments/grice-1978-further-notes",
       title: "会话含义的续论",
     },
@@ -69926,8 +74020,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "间接言语行为",
     },
     {
+      url: "/law/judgment-analyses/luth-1958-cinema-boycott",
+      title: "可以批评导演，却不能劝观众别买票吗？",
+    },
+    {
       url: "/philosophy/experiments/grice-1975-logic-and-conversation",
       title: "逻辑与会话",
+    },
+    {
+      url: "/human-history/source-analyses/did-mansa-musa-sit-down-in-cairo",
+      title: "曼萨·穆萨在开罗，究竟有没有坐下来",
     },
     {
       url: "/philosophy/experiments/austin-1962-how-to-do-things",
@@ -69970,6 +74072,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/grice-1975-logic-and-conversation",
       title: "逻辑与会话",
+    },
+    {
+      url: "/linguistics/words-sentences-meaning/how-we-ask-again",
+      title: "没听清时，为什么有时问「啊」，有时问「谁」",
     },
     {
       url: "/linguistics/methods-and-frontiers/experimental-pragmatics",
@@ -70802,6 +74908,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "章鱼",
     },
   ],
+  "/philosophy/questions/did-anyone-go-round-the-squirrel": [
+    {
+      url: "/philosophy/schools/pragmatism",
+      title: "实用主义",
+    },
+    {
+      url: "/philosophy/thinkers/william-james",
+      title: "威廉·詹姆斯",
+    },
+  ],
   "/philosophy/questions/do-we-have-free-will": [
     {
       url: "/philosophy/experiments/frankfurt-cases",
@@ -70894,6 +75010,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/questions/what-is-meaning",
       title: "意义是什么？",
+    },
+  ],
+  "/philosophy/questions/must-the-grain-seller-mention-the-other-ships": [
+    {
+      url: "/philosophy/thinkers/aquinas",
+      title: "托马斯·阿奎那",
+    },
+    {
+      url: "/philosophy/concepts/justice",
+      title: "正义",
     },
   ],
   "/philosophy/questions/other-minds-problem": [
@@ -70996,6 +75122,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "垃圾回收",
     },
     {
+      url: "/linguistics/words-sentences-meaning/how-we-ask-again",
+      title: "没听清时，为什么有时问「啊」，有时问「谁」",
+    },
+    {
       url: "/arts/methods/iconography-iconology",
       title: "图像志与图像学：如何破译一幅画的密码",
     },
@@ -71060,6 +75190,52 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/systems/zfs-copy-on-write",
       title: "ZFS：不覆盖写，与端到端校验",
+    },
+  ],
+  "/philosophy/questions/what-the-new-schoolhouse-cannot-measure": [
+    {
+      url: "/philosophy/thinkers/amartya-sen",
+      title: "阿马蒂亚·森",
+    },
+    {
+      url: "/philosophy/concepts/recognition",
+      title: "承认",
+    },
+  ],
+  "/philosophy/questions/what-was-outside-anansis-pot": [
+    {
+      url: "/philosophy/schools/african-philosophy",
+      title: "非洲哲学",
+    },
+    {
+      url: "/philosophy/thinkers/kwasi-wiredu",
+      title: "夸西·维雷杜",
+    },
+  ],
+  "/philosophy/questions/when-a-step-limits-a-life-and-when-it-limits-a-room": [
+    {
+      url: "/medicine/public-health/healthy-years-without-an-expiry-date",
+      title: "健康预期寿命 63.6 岁，六十四岁生日以后呢",
+    },
+  ],
+  "/philosophy/questions/why-an-abridgment-can-be-harder-to-read": [
+    {
+      url: "/philosophy/thinkers/ibn-khaldun",
+      title: "伊本·赫勒敦",
+    },
+    {
+      url: "/philosophy/concepts/knowledge",
+      title: "知识",
+    },
+  ],
+  "/philosophy/questions/why-the-bird-at-the-banquet-refused-to-eat": [
+    {
+      url: "/philosophy/questions/what-do-we-owe-animals",
+      title: "我们对动物负有什么义务？",
+    },
+    {
+      url: "/philosophy/thinkers/zhuangzi",
+      title: "庄子",
     },
   ],
   "/philosophy/schools/african-philosophy": [
@@ -71334,6 +75510,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/philosophy/schools/epistemology": [
     {
+      url: "/literature/narrative-basics/saki-open-window-two-stories",
+      title: "《敞开的窗户》里，客人为什么先看讲故事的人？",
+    },
+    {
       url: "/medicine/events/lind-1747-scurvy",
       title: "1747 年林德：六组里迅速好转的那两人，以及还没有名字的因子",
     },
@@ -71476,6 +75656,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/theorists/melanie-klein",
       title: "梅兰妮·克莱因",
+    },
+    {
+      url: "/mathematics/paradoxes/monty-hall",
+      title: "蒙提霍尔问题",
     },
     {
       url: "/political-science/concepts/democracy",
@@ -72110,6 +76294,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "威廉·詹姆斯",
     },
     {
+      url: "/philosophy/questions/did-anyone-go-round-the-squirrel",
+      title: "一直看不见松鼠，算绕了它一圈吗？",
+    },
+    {
       url: "/economics/case-studies/china-reform-opening",
       title: "中国改革开放：人类史上最快的大规模减贫",
     },
@@ -72266,6 +76454,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/thinkers/avicenna",
       title: "阿维森纳",
+    },
+    {
+      url: "/philosophy/concepts/good-coins-in-a-counterfeiters-purse",
+      title: "安萨里为什么要从造假者的钱袋里找真金？",
     },
     {
       url: "/philosophy/thinkers/al-farabi",
@@ -72610,6 +76802,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "释迦牟尼",
     },
     {
+      url: "/philosophy/concepts/what-a-student-can-say-before-knowing",
+      title: "说「我信」的时候，已经知道了什么？",
+    },
+    {
       url: "/human-history/knowledge/文明--印度文明",
       title: "印度文明",
     },
@@ -72635,6 +76831,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/philosophy/thinkers/confucius": [
+    {
+      url: "/philosophy/questions/why-the-bird-at-the-banquet-refused-to-eat",
+      title: "《庄子》里，谁请那只鸟吃了第二次宴席？",
+    },
     {
       url: "/human-history/knowledge/古典时期--亚洲--春秋战国",
       title: "春秋战国",
@@ -74174,6 +78374,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/philosophy/thinkers/ramanuja": [
     {
+      url: "/philosophy/concepts/one-lump-of-clay-and-every-pot",
+      title: "认得一团泥，就认得天下所有的罐子吗？",
+    },
+    {
       url: "/philosophy/schools/hindu-philosophy",
       title: "印度哲学六派",
     },
@@ -74373,6 +78577,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/philosophy/thinkers/shankara": [
+    {
+      url: "/philosophy/concepts/one-lump-of-clay-and-every-pot",
+      title: "认得一团泥，就认得天下所有的罐子吗？",
+    },
     {
       url: "/philosophy/schools/hindu-philosophy",
       title: "印度哲学六派",
@@ -74692,6 +78900,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/philosophy/thinkers/xunzi": [
     {
+      url: "/philosophy/concepts/who-pays-for-the-music",
+      title: "大钟铸好了，谁有空来听？",
+    },
+    {
       url: "/philosophy/thinkers/dong-zhongshu",
       title: "董仲舒",
     },
@@ -74786,10 +78998,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "经费公式与谁被当成可教",
     },
     {
-      url: "/education/education-technology/open-resources-are-not-neutral",
-      title: "开放资源不是中立",
-    },
-    {
       url: "/law/judgment-analyses/claude-reyes-2006-state-held-records",
       title: "克洛德·雷耶斯案里，为什么只答复部分资料仍可能侵犯权利？",
     },
@@ -74874,6 +79082,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "央行沟通与公众理解",
     },
     {
+      url: "/education/education-technology/open-resources-are-not-neutral",
+      title: "一本开放教材，谁能把它改成本班用得上的书",
+    },
+    {
       url: "/economics/case-studies/india-macro-diagnosis-2026",
       title: "印度宏观经济诊断（2026）",
     },
@@ -74915,6 +79127,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/political-science/concepts/authority": [
+    {
+      url: "/philosophy/concepts/good-coins-in-a-counterfeiters-purse",
+      title: "安萨里为什么要从造假者的钱袋里找真金？",
+    },
     {
       url: "/psychology/phenomena/obedience-authority",
       title: "服从权威",
@@ -75074,6 +79290,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "福利国家",
     },
     {
+      url: "/law/judgment-analyses/anudo-2018-contested-nationality",
+      title: "国家收回自己发的护照，接下来该谁拿出证据？",
+    },
+    {
       url: "/human-history/knowledge/人物--凯撒",
       title: "凯撒",
     },
@@ -75140,6 +79360,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "街坊送来一整年的好节目，你就欠他们一天工作吗",
     },
     {
+      url: "/law/judgment-analyses/luth-1958-cinema-boycott",
+      title: "可以批评导演，却不能劝观众别买票吗？",
+    },
+    {
       url: "/political-science/isms/feminism",
       title: "女性主义政治理论",
     },
@@ -75162,6 +79386,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/isms/authoritarianism",
       title: "威权主义",
+    },
+    {
+      url: "/human-history/source-analyses/two-entries-for-emily-davison",
+      title: "一九一一年普查之夜，为什么有两个艾米莉",
     },
     {
       url: "/sociology/thinkers/james-coleman",
@@ -75388,6 +79616,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "约翰·纳什",
     },
     {
+      url: "/law/judgment-analyses/bhe-2004-inheritance-and-daughters",
+      title: "祖父打算卖地抵丧葬费，两个孙女能继承什么？",
+    },
+    {
       url: "/mathematics/concepts/optimization",
       title: "最优化",
     },
@@ -75530,6 +79762,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "印加帝国",
     },
     {
+      url: "/human-history/source-analyses/rye-loans-in-weimar-germany",
+      title: "债券上写着黑麦，到了付息日领什么？",
+    },
+    {
       url: "/economics/knowledge-base/bond-market-explained",
       title: "债券市场入门",
     },
@@ -75558,6 +79794,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/concepts/public-opinion-and-propaganda",
       title: "公众舆论与宣传",
+    },
+    {
+      url: "/law/judgment-analyses/luth-1958-cinema-boycott",
+      title: "可以批评导演，却不能劝观众别买票吗？",
     },
     {
       url: "/law/judgment-analyses/claude-reyes-2006-state-held-records",
@@ -75654,10 +79894,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/international-relations/soft-power",
       title: "软实力",
-    },
-    {
-      url: "/economics/concepts/inflation",
-      title: "通货膨胀",
     },
     {
       url: "/literature/contemporary-edges/canon-wars",
@@ -75990,6 +80226,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "调查研究与公共舆论测量",
     },
     {
+      url: "/human-history/source-analyses/haitian-declaration-filed-as-a-map",
+      title: "海地的独立宣言，怎么进了地图档案",
+    },
+    {
       url: "/political-science/institutions/legislatures",
       title: "立法机构",
     },
@@ -76020,6 +80260,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/institutions/electoral-systems",
       title: "选举制度：多数制与比例制",
+    },
+    {
+      url: "/human-history/source-analyses/two-entries-for-emily-davison",
+      title: "一九一一年普查之夜，为什么有两个艾米莉",
+    },
+    {
+      url: "/political-science/institutions/new-zealand-2011-two-referendum-questions",
+      title: "赞成保留，为什么还要选个替代方案？",
     },
     {
       url: "/political-science/concepts/accountability",
@@ -76326,10 +80574,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "经费公式与谁被当成可教",
     },
     {
-      url: "/education/education-technology/open-resources-are-not-neutral",
-      title: "开放资源不是中立",
-    },
-    {
       url: "/education/curriculum-and-teaching/curriculum-as-selection",
       title: "课程即选择：在有限时间里，为知识、顺序和机会提出理由",
     },
@@ -76448,6 +80692,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/drug-development",
       title: "药物研发与临床试验",
+    },
+    {
+      url: "/education/education-technology/open-resources-are-not-neutral",
+      title: "一本开放教材，谁能把它改成本班用得上的书",
     },
     {
       url: "/economics/concepts/growth-diagnostics",
@@ -76682,6 +80930,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/international-relations/realism-ir",
       title: "国际关系：现实主义",
+    },
+    {
+      url: "/human-history/source-analyses/haitian-declaration-filed-as-a-map",
+      title: "海地的独立宣言，怎么进了地图档案",
     },
     {
       url: "/political-science/international-relations/nuclear-proliferation",
@@ -76920,6 +81172,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/concepts/legitimacy",
       title: "合法性与正当性",
+    },
+    {
+      url: "/philosophy/concepts/what-marti-would-reward-in-a-public-contest",
+      title: "何塞·马蒂想把颂诗的奖颁给谁？",
     },
     {
       url: "/political-science/international-relations/nuclear-proliferation",
@@ -77250,6 +81506,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/schools/political-philosophy",
       title: "政治哲学",
+    },
+    {
+      url: "/law/judgment-analyses/unison-2017-tribunal-fees",
+      title: "追讨五百英镑工资，先付三百九十英镑，谁还会去？",
     },
     {
       url: "/political-science/isms/libertarianism",
@@ -77787,6 +82047,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/medicine/events/jenner-smallpox-vaccination",
       title: "詹纳与牛痘接种（1796）",
     },
+    {
+      url: "/law/judgment-analyses/bhe-2004-inheritance-and-daughters",
+      title: "祖父打算卖地抵丧葬费，两个孙女能继承什么？",
+    },
   ],
   "/political-science/institutions/constitutionalism-separation-of-powers": [
     {
@@ -77964,6 +82228,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/institutions/parliamentary-presidential",
       title: "议会制与总统制",
+    },
+    {
+      url: "/political-science/institutions/new-zealand-2011-two-referendum-questions",
+      title: "赞成保留，为什么还要选个替代方案？",
     },
     {
       url: "/political-science/institutions/political-parties",
@@ -78298,6 +82566,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "言论自由",
     },
   ],
+  "/political-science/institutions/new-zealand-2011-two-referendum-questions": [
+    {
+      url: "/political-science/methods/survey-public-opinion-measurement",
+      title: "调查研究与公共舆论测量",
+    },
+    {
+      url: "/political-science/institutions/referendums-and-direct-democracy",
+      title: "公民投票与直接民主",
+    },
+  ],
   "/political-science/institutions/one-party-states": [
     {
       url: "/political-science/isms/authoritarianism",
@@ -78373,6 +82651,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/political-science/concepts/deliberative-democracy",
       title: "协商民主",
     },
+    {
+      url: "/political-science/institutions/new-zealand-2011-two-referendum-questions",
+      title: "赞成保留，为什么还要选个替代方案？",
+    },
   ],
   "/political-science/institutions/rule-of-law": [
     {
@@ -78406,6 +82688,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/concepts/justice",
       title: "正义",
+    },
+  ],
+  "/political-science/institutions/the-last-house-seat-2020": [
+    {
+      url: "/political-science/institutions/the-electoral-college",
+      title: "美国选举人团制度",
+    },
+    {
+      url: "/political-science/institutions/ballot-to-seat-workshop",
+      title: "同一百张选票的制度工作坊",
     },
   ],
   "/political-science/institutions/theocracy": [
@@ -79050,6 +83342,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "低收入债务国宏观经济诊断（2026）",
     },
     {
+      url: "/law/judgment-analyses/anudo-2018-contested-nationality",
+      title: "国家收回自己发的护照，接下来该谁拿出证据？",
+    },
+    {
       url: "/political-science/thinkers/michael-walzer",
       title: "迈克尔·沃尔泽",
     },
@@ -79246,6 +83542,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/legal-traditions/customary-law-pluralism",
       title: "习惯法与法律多元主义：国家法之外，秩序如何生成",
+    },
+    {
+      url: "/law/judgment-analyses/bhe-2004-inheritance-and-daughters",
+      title: "祖父打算卖地抵丧葬费，两个孙女能继承什么？",
     },
   ],
   "/political-science/international-relations/realism-ir": [
@@ -80148,12 +84448,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "阿莫斯·特沃斯基",
     },
     {
-      url: "/mathematics/paradoxes/bertrands-box",
-      title: "贝特朗盒子悖论",
-    },
-    {
       url: "/mathematics/theorems/law-of-large-numbers",
       title: "大数定律",
+    },
+    {
+      url: "/sociology/methods/a-voice-on-the-phone-and-a-box-on-the-screen",
+      title: "电话里说「非常满意」，换成自己填表会选哪一格？",
     },
     {
       url: "/sociology/methods/survey-research",
@@ -80178,6 +84478,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/phenomena/framing-effect",
       title: "框架效应",
+    },
+    {
+      url: "/sociology/methods/three-answers-that-add-up-to-six",
+      title: "两个人的孤独都得了六分，究竟哪道题答得一样？",
     },
     {
       url: "/philosophy/questions/when-a-step-limits-a-life-and-when-it-limits-a-room",
@@ -80214,6 +84518,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/acquisition-and-mind/why-some-made-up-words-sound-round",
       title: "一个词明明是现编的，为什么有人听出了圆角",
+    },
+    {
+      url: "/political-science/institutions/new-zealand-2011-two-referendum-questions",
+      title: "赞成保留，为什么还要选个替代方案？",
     },
     {
       url: "/political-science/concepts/legitimacy-is-not-legality",
@@ -80281,6 +84589,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/political-science/thinkers/cicero": [
+    {
+      url: "/philosophy/questions/must-the-grain-seller-mention-the-other-ships",
+      title: "第一船粮食靠岸，商人该说出后面的船吗？",
+    },
     {
       url: "/political-science/isms/republicanism",
       title: "共和主义",
@@ -80662,6 +84974,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/knowledge-base/trauma-and-ptsd",
       title: "创伤与 PTSD：当记忆无法过去",
+    },
+    {
+      url: "/sociology/institutions/one-birthday-and-a-bedroom-short",
+      title: "没有搬家，只过了一个生日，怎么就少了一间卧室？",
     },
     {
       url: "/psychology/debates/emotion-universality-debate",
@@ -81314,10 +85630,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "认知心理学",
     },
     {
-      url: "/psychology/experiments/tulving-thomson-1973",
-      title: "图尔文与汤姆森 1973：编码特定性怎样把提取线索写成与痕迹重叠",
-    },
-    {
       url: "/psychology/experiments/wickens-1970",
       title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
     },
@@ -81502,10 +85814,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/schools/cognitive",
       title: "认知心理学",
-    },
-    {
-      url: "/psychology/experiments/tulving-thomson-1973",
-      title: "图尔文与汤姆森 1973：编码特定性怎样把提取线索写成与痕迹重叠",
     },
     {
       url: "/psychology/experiments/scoville-milner-1957",
@@ -81908,10 +86216,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "斯特恩伯格 1966：刚记住的数字，查一个还要多久？",
     },
     {
-      url: "/psychology/experiments/tulving-thomson-1973",
-      title: "图尔文与汤姆森 1973：编码特定性怎样把提取线索写成与痕迹重叠",
-    },
-    {
       url: "/psychology/experiments/wickens-1970",
       title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
     },
@@ -81960,6 +86264,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/experiments/libet-free-will",
       title: "利贝特自由意志实验",
+    },
+    {
+      url: "/psychology/phenomena/which-jam-did-you-choose",
+      title: "明明选了另一瓶，为什么还在解释这口果酱好在哪儿？",
     },
     {
       url: "/psychology/schools/cognitive",
@@ -82282,6 +86590,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "所罗门·阿施",
     },
   ],
+  "/psychology/experiments/simons-levin-1998": [
+    {
+      url: "/psychology/phenomena/change-blindness",
+      title: "变化盲视",
+    },
+  ],
   "/psychology/experiments/sperling-1960": [
     {
       url: "/psychology/experiments/atkinson-shiffrin-1968",
@@ -82432,6 +86746,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/experiments/tversky-1972-elimination-by-aspects",
       title: "特沃斯基 1972：选择怎样被写成按方面的隐蔽逐次剔除",
+    },
+    {
+      url: "/education/cognition-and-memory/learning-to-tell-painters-apart",
+      title: "怎样认出从未见过的一幅画是谁画的",
     },
   ],
   "/psychology/experiments/tversky-kahneman-1973-availability": [
@@ -83249,6 +87567,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/psychology/knowledge-base/cooperation-science": [
+    {
+      url: "/philosophy/questions/what-was-outside-anansis-pot",
+      title: "阿南西打破罐子以前，谁已经有了智慧？",
+    },
     {
       url: "/mathematics/concepts/game-theory",
       title: "博弈论",
@@ -84108,6 +88430,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "王阳明",
     },
     {
+      url: "/law/judgment-analyses/digilandmall-2005-online-price-error",
+      title: "网站把打印机标到六十六元，买家什么时候看出了错？",
+    },
+    {
       url: "/philosophy/thinkers/william-james",
       title: "威廉·詹姆斯",
     },
@@ -84170,6 +88496,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "回归均值",
     },
     {
+      url: "/education/learning-foundations/what-maths-teachers-need-to-notice",
+      title: "会算这道题，能看出别人会卡在哪里吗",
+    },
+    {
       url: "/medicine/public-health/burden-of-disease-daly-qaly",
       title: "疾病负担、DALY 与 QALY",
     },
@@ -84184,6 +88514,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/thinkers/quine",
       title: "蒯因",
+    },
+    {
+      url: "/education/assessment-and-equity/when-two-scores-differ",
+      title: "两份成绩单相差十分，差距有多可靠",
+    },
+    {
+      url: "/sociology/methods/three-answers-that-add-up-to-six",
+      title: "两个人的孤独都得了六分，究竟哪道题答得一样？",
     },
     {
       url: "/psychology/experiments/rorschach-test",
@@ -84244,6 +88582,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/happiness",
       title: "幸福",
+    },
+    {
+      url: "/medicine/public-health/three-minutes-for-a-loneliness-survey",
+      title: "一小时的电话快结束了，怎样用三分钟问起孤独",
     },
     {
       url: "/linguistics/acquisition-and-mind/psycholinguistic-processing",
@@ -84612,6 +88954,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "财政乘数",
     },
     {
+      url: "/medicine/public-health/scotland-children-after-the-smoking-ban",
+      title: "餐馆禁烟，孩子回家以后会多吸到烟吗",
+    },
+    {
       url: "/psychology/methods/measurement-invariance-fair-comparison",
       title: "测量等值：群体差异之前，先检查尺子的单位与零点",
     },
@@ -84642,6 +88988,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/concepts/wikipedia-teahouse-first-reply",
       title: "第一次编辑之后，维基百科怎样留住新人",
+    },
+    {
+      url: "/education/curriculum-and-teaching/trying-the-problem-before-the-lecture",
+      title: "定义还没讲，为什么先发一张习题纸",
     },
     {
       url: "/medicine/events/enders-1949-polio-culture",
@@ -84740,6 +89090,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "课例研究是专业知识",
     },
     {
+      url: "/medicine/public-health/the-missing-claim-in-the-rand-experiment",
+      title: "兰德医保实验里，没寄回来的那张账单",
+    },
+    {
       url: "/human-history/knowledge/中世纪--亚洲--蒙古帝国",
       title: "蒙古帝国",
     },
@@ -84782,6 +89136,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/knowledge-base/time-discounting",
       title: "时间折扣：现在与未来的选择为什么会变",
+    },
+    {
+      url: "/education/education-technology/niger-phones-and-adult-literacy",
+      title: "识字班停课以后，尼日尔的学员还能用手机练什么",
     },
     {
       url: "/sociology/methods/experiments-and-quasi-experiments",
@@ -84888,6 +89246,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "一条分数线的四次改稿：从答案走到解释",
     },
     {
+      url: "/education/comparison-and-policy/ohio-asap-college-completion",
+      title: "一项为期三年的大学助学计划，为什么要跟踪八年",
+    },
+    {
       url: "/sociology/institutions/family-options-housing-subsidy-stability",
       title: "一张长期住房补贴怎样改变全家的日程",
     },
@@ -84962,6 +89324,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/phenomena/state-dependent-memory",
       title: "状态依赖记忆与场景依赖记忆",
+    },
+    {
+      url: "/law/judgment-analyses/unison-2017-tribunal-fees",
+      title: "追讨五百英镑工资，先付三百九十英镑，谁还会去？",
     },
     {
       url: "/education/comparison-and-policy/comprehensive-school-is-a-design",
@@ -85076,8 +89442,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "精神病理的网络理论：症状之间，而非症状背后",
     },
     {
+      url: "/sociology/methods/three-answers-that-add-up-to-six",
+      title: "两个人的孤独都得了六分，究竟哪道题答得一样？",
+    },
+    {
       url: "/psychology/debates/person-situation-debate",
       title: "人格还是情境：行为由什么决定",
+    },
+    {
+      url: "/sociology/methods/when-childcare-overlaps-with-dinner",
+      title: "一边做晚饭一边看孩子，这半小时归谁",
     },
     {
       url: "/psychology/methods/longitudinal-multilevel-models",
@@ -85182,6 +89556,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "大语言模型：认知科学的预测模型、研究工具与研究对象",
     },
     {
+      url: "/linguistics/sounds-and-signs/bai-ma-third-tone-sandhi",
+      title: "单听一声「白马」，能听出说的是「百马」吗",
+    },
+    {
+      url: "/sociology/methods/a-voice-on-the-phone-and-a-box-on-the-screen",
+      title: "电话里说「非常满意」，换成自己填表会选哪一格？",
+    },
+    {
       url: "/sociology/methods/survey-research",
       title: "调查研究",
     },
@@ -85252,6 +89634,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/questions/how-does-science-progress",
       title: "科学如何进步？先说清“进步”在哪一项",
+    },
+    {
+      url: "/sociology/methods/counting-who-the-census-missed",
+      title: "两份名单都没有的人，怎么知道漏了几个",
     },
     {
       url: "/philosophy/experiments/goodman-grue",
@@ -85358,6 +89744,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "心理测量学：信度、效度与如何相信一个测验",
     },
     {
+      url: "/philosophy/questions/what-the-new-schoolhouse-cannot-measure",
+      title: "学校换了新房子，乔西的日子进步了吗？",
+    },
+    {
       url: "/psychology/phenomena/attachment-styles",
       title: "依恋类型",
     },
@@ -85368,6 +89758,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/thinkers/mill",
       title: "约翰·斯图尔特·密尔",
+    },
+    {
+      url: "/education/cognition-and-memory/market-arithmetic-and-school-maths",
+      title: "在菜摊会找零，换成算式还会算吗",
     },
     {
       url: "/cosmology/knowledge-base/恒星物理--cepheids-variable-stars",
@@ -85446,6 +89840,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/frontier/ai-labor-market",
       title: "大语言模型与劳动力市场：证据、争议与未解之问",
+    },
+    {
+      url: "/education/education-technology/lecture-playback-speed",
+      title: "二倍速听一节课，省下的时间算在哪里",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--哈勃张力",
@@ -85650,6 +90048,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "大军舰鸟飞过海上时，脑电怎么显示它真的睡过？",
     },
     {
+      url: "/computer-science/systems/matching-song-landmarks-in-noise",
+      title: "店里人声嘈杂，手机怎么凭几秒钟认出歌？",
+    },
+    {
       url: "/psychology/methods/reaction-time-evidence-workshop",
       title: "反应时证据工作坊：快了五十毫秒，究竟变了什么",
     },
@@ -85678,6 +90080,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "米勒 1956：绝对判断、即时记忆与组块怎样把容量从比特改写成结构",
     },
     {
+      url: "/psychology/phenomena/which-jam-did-you-choose",
+      title: "明明选了另一瓶，为什么还在解释这口果酱好在哪儿？",
+    },
+    {
+      url: "/psychology/phenomena/one-flash-two-beeps",
+      title: "明明只闪了一下，为什么听见两声就像看见两下",
+    },
+    {
       url: "/psychology/experiments/moray-1959",
       title: "莫雷 1959：专心听一边时，还能听见别人叫自己吗？",
     },
@@ -85696,6 +90106,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/processes/why-weather-radar-can-show-rain-on-a-dry-street",
       title: "天气雷达已经显示下雨，街上为什么还是干的？",
+    },
+    {
+      url: "/religion/religious-history/shawwal-crescent-singapore",
+      title: "同一晚观月，新加坡和马来西亚为什么差一天开斋",
     },
     {
       url: "/cosmology/knowledge-base/多信使天文学--sn1987a-neutrinos-before-visible-light",
@@ -85778,6 +90192,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/methods/demand-characteristics",
       title: "要求特征",
+    },
+  ],
+  "/psychology/phenomena/a-word-on-the-tip-of-the-tongue": [
+    {
+      url: "/psychology/phenomena/remembering-names-and-occupations",
+      title: "刚认识一个人，为什么记得他的工作却想不起名字",
+    },
+    {
+      url: "/psychology/experiments/tulving-thomson-1973",
+      title: "图尔文与汤姆森 1973：编码特定性怎样把提取线索写成与痕迹重叠",
     },
   ],
   "/psychology/phenomena/anchoring-bias": [
@@ -85940,6 +90364,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "民主衰退：指标、争论与路径",
     },
     {
+      url: "/psychology/phenomena/which-jam-did-you-choose",
+      title: "明明选了另一瓶，为什么还在解释这口果酱好在哪儿？",
+    },
+    {
       url: "/philosophy/concepts/why-the-king-spared-the-ox-he-could-see",
       title: "齐宣王见牛不忍，孟子为什么还要追问那只没见到的羊",
     },
@@ -86032,10 +90460,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/aesthetics/what-is-beauty",
       title: "美是什么：客观之美与趣味判断的千年争论",
-    },
-    {
-      url: "/mathematics/paradoxes/monty-hall",
-      title: "蒙提霍尔问题",
     },
     {
       url: "/psychology/phenomena/cognitive-biases-evolutionary",
@@ -86180,10 +90604,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "斯蒂芬·杰·古尔德",
     },
     {
-      url: "/mathematics/paradoxes/infinity-hotel",
-      title: "希尔伯特旅馆",
-    },
-    {
       url: "/economics/theories/behavioral-economics-theory",
       title: "行为经济学理论",
     },
@@ -86244,6 +90664,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "格氏反应",
     },
     {
+      url: "/education/curriculum-and-teaching/learning-to-write-by-reviewing",
+      title: "给同学改稿，自己的文章也会写得更好吗",
+    },
+    {
       url: "/economics/concepts/country-macro-diagnostics-forecasting",
       title: "国家宏观诊断与经济预测",
     },
@@ -86270,6 +90694,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/polywater-and-pathological-science",
       title: "聚合水与病态科学（1962—1973）",
+    },
+    {
+      url: "/cosmology/knowledge-base/宇宙学观测--refsdal-supernova-and-two-discovery-dates",
+      title: "两张超新星照片相隔 396 天，光为什么只晚到 376 天？",
     },
     {
       url: "/law/judgment-analyses/mapp-v-ohio-1961",
@@ -86660,6 +91088,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "深度访谈",
     },
     {
+      url: "/philosophy/concepts/what-a-student-can-say-before-knowing",
+      title: "说「我信」的时候，已经知道了什么？",
+    },
+    {
       url: "/linguistics/methods-and-frontiers/forensic-linguistics",
       title: "司法语言学：把语言当作证据",
     },
@@ -86772,10 +91204,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/psychology/phenomena/framing-effect": [
     {
-      url: "/mathematics/paradoxes/bertrands-box",
-      title: "贝特朗盒子悖论",
-    },
-    {
       url: "/economics/economists/daniel-kahneman",
       title: "丹尼尔·卡尼曼",
     },
@@ -86812,12 +91240,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "欧文·戈夫曼",
     },
     {
+      url: "/mathematics/paradoxes/st-petersburg-paradox",
+      title: "圣彼得堡悖论",
+    },
+    {
       url: "/political-science/concepts/taxes-and-public-budget",
       title: "税收与公共预算：共同的钱怎样变成共同选择",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1981-framing",
       title: "特沃斯基与卡尼曼 1981：决策怎样被写成对框架的选择",
+    },
+    {
+      url: "/mathematics/paradoxes/two-envelope",
+      title: "信封悖论",
     },
     {
       url: "/economics/knowledge-base/behavioral-economics-daily",
@@ -86837,6 +91273,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/psychology/phenomena/fundamental-attribution-error": [
+    {
+      url: "/philosophy/questions/why-the-bird-at-the-banquet-refused-to-eat",
+      title: "《庄子》里，谁请那只鸟吃了第二次宴席？",
+    },
     {
       url: "/literature/narrative-basics/what-is-a-story",
       title: "故事是什么",
@@ -86954,6 +91394,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《达洛维夫人》里，同一声钟怎样响进两段人生？",
     },
     {
+      url: "/arts/traditions/han-xizai-night-revels",
+      title: "《韩熙载夜宴图》里，主人为什么出现五次",
+    },
+    {
       url: "/literature/world-traditions/shakuntala-ring-and-recognition",
       title: "《沙恭达罗》的戒指让国王想起了什么？",
     },
@@ -86972,6 +91416,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/cognition-and-memory/desirable-difficulty-is-a-condition",
       title: "必要难度：费力何时会帮助学习",
+    },
+    {
+      url: "/psychology/phenomena/change-blindness",
+      title: "变化盲视",
     },
     {
       url: "/computer-science/concepts/programming-language-design",
@@ -87038,6 +91486,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "解离障碍",
     },
     {
+      url: "/arts/media/cardiff-forty-part-motet",
+      title: "卡迪夫的《四十声部经文歌》里，谁在你身边换气",
+    },
+    {
       url: "/education/education-technology/subtitles-follow-story-or-hear-speech",
       title: "看懂了字幕，为什么耳朵还跟不上",
     },
@@ -87068,6 +91520,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/experiments/dream-analysis-technique",
       title: "梦的分析技术",
+    },
+    {
+      url: "/psychology/phenomena/which-jam-did-you-choose",
+      title: "明明选了另一瓶，为什么还在解释这口果酱好在哪儿？",
     },
     {
       url: "/psychology/experiments/murdock-1962",
@@ -87112,6 +91568,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/theorems/four-color-theorem",
       title: "四色定理",
+    },
+    {
+      url: "/education/education-technology/reading-a-story-on-paper-and-kindle",
+      title: "同一篇小说，读纸书和电子书会记住不同的事吗",
     },
     {
       url: "/psychology/experiments/tulving-thomson-1973",
@@ -87168,6 +91628,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/religion-foundations/ifa-tray-verses-and-memory",
       title: "约鲁巴伊法占盘为什么没有把故事刻在盘心",
+    },
+    {
+      url: "/education/cognition-and-memory/market-arithmetic-and-school-maths",
+      title: "在菜摊会找零，换成算式还会算吗",
     },
     {
       url: "/philosophy/experiments/swampman",
@@ -87362,6 +91826,28 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "自尊运动的兴衰：一个被政策采纳的假设",
     },
   ],
+  "/psychology/phenomena/navigation-directions-and-mental-map": [
+    {
+      url: "/computer-science/algorithms/why-a-map-can-drop-points",
+      title: "地图缩小时，哪几个拐点可以省掉？",
+    },
+    {
+      url: "/life-science/knowledge-base/进化专题--desert-ant-distance-on-stilts",
+      title: "给沙漠蚁穿上高跷，它会到哪里找家",
+    },
+    {
+      url: "/life-science/knowledge-base/进化专题--bee-dances-over-water",
+      title: "同样飞过一百米，蜜蜂为什么把湖面那一段跳短了",
+    },
+    {
+      url: "/human-history/source-analyses/marshallese-stick-chart-in-two-lessons",
+      title: "一张没有贝壳的马绍尔海图，岛屿在哪里",
+    },
+    {
+      url: "/philosophy/questions/did-anyone-go-round-the-squirrel",
+      title: "一直看不见松鼠，算绕了它一圈吗？",
+    },
+  ],
   "/psychology/phenomena/neuroplasticity": [
     {
       url: "/linguistics/acquisition-and-mind/second-language-acquisition",
@@ -87458,6 +91944,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "客体恒常性",
     },
   ],
+  "/psychology/phenomena/one-flash-two-beeps": [
+    {
+      url: "/psychology/phenomena/cup-color-and-beverage-taste",
+      title: "换一个杯子，为什么同一口饮料可能尝着不同",
+    },
+    {
+      url: "/psychology/methods/psychophysics-and-signal-detection",
+      title: "心理物理学与信号检测论",
+    },
+  ],
   "/psychology/phenomena/peak-end-rule": [
     {
       url: "/philosophy/thinkers/augustine",
@@ -87502,6 +91998,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "毕达哥拉斯",
     },
     {
+      url: "/mathematics/concepts/when-a-wheel-seems-to-turn-backward",
+      title: "车轮一秒正转两圈多，电影里为什么四秒才倒转一圈？",
+    },
+    {
       url: "/world-cuisine/guides/osaka-and-hiroshima-okonomiyaki",
       title: "大阪御好烧把菜拌进糊，广岛御好烧为什么一层层叠？",
     },
@@ -87523,7 +92023,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/world-cuisine/guides/french-table-and-service",
-      title: "法国人的美食餐如何分道，家里的炖菜又怎样上桌",
+      title: "法国宴席上的一道菜，怎么能同时有好几盘？",
     },
     {
       url: "/philosophy/thinkers/jackson",
@@ -87726,6 +92226,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "知觉",
     },
   ],
+  "/psychology/phenomena/photographing-and-remembering-the-artwork": [
+    {
+      url: "/philosophy/concepts/when-the-listener-becomes-the-instrument",
+      title: "冈仓天心讲伯牙弹琴，为什么让听众做那张琴？",
+    },
+  ],
   "/psychology/phenomena/piaget-stages": [
     {
       url: "/psychology/phenomena/object-constancy",
@@ -87810,8 +92316,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/psychology/phenomena/regression-to-the-mean": [
     {
+      url: "/education/assessment-and-equity/when-two-scores-differ",
+      title: "两份成绩单相差十分，差距有多可靠",
+    },
+    {
       url: "/psychology/knowledge-base/psychometrics-reliability-validity",
       title: "心理测量学：信度、效度与如何相信一个测验",
+    },
+  ],
+  "/psychology/phenomena/reminders-and-delayed-intentions": [
+    {
+      url: "/psychology/phenomena/what-we-forget-at-a-doorway",
+      title: "走进厨房就忘了来干什么，真跟那扇门有关吗",
     },
   ],
   "/psychology/phenomena/repetition-compulsion": [
@@ -87888,6 +92404,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/algorithms/lru-cache-eviction",
       title: "LRU 缓存淘汰算法",
+    },
+  ],
+  "/psychology/phenomena/shared-rhythm-and-cooperation": [
+    {
+      url: "/arts/media/joplin-maple-leaf-rag",
+      title: "《枫叶拉格》里，右手为什么总像在抢拍",
+    },
+    {
+      url: "/arts/media/trisha-brown-roof-piece",
+      title: "特丽莎·布朗的《屋顶舞》如何把动作传过一条街",
     },
   ],
   "/psychology/phenomena/social-identity": [
@@ -88076,6 +92602,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "机会成本",
     },
     {
+      url: "/mathematics/concepts/waiting-for-the-last-sticker",
+      title: "六种贴纸，最后一张为什么平均要等六次？",
+    },
+    {
       url: "/psychology/phenomena/cognitive-dissonance",
       title: "认知失调",
     },
@@ -88152,6 +92682,36 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/clark-chalmers-1998-extended-mind",
       title: "延展心灵：笔记本不是测量，也不是训练",
+    },
+  ],
+  "/psychology/phenomena/what-we-forget-at-a-doorway": [
+    {
+      url: "/psychology/experiments/godden-baddeley-1975",
+      title: "戈登与巴德利 1975：陆地与水下怎样把环境写成提取线索",
+    },
+    {
+      url: "/psychology/phenomena/state-dependent-memory",
+      title: "状态依赖记忆与场景依赖记忆",
+    },
+  ],
+  "/psychology/phenomena/when-looking-costs-a-sound": [
+    {
+      url: "/psychology/experiments/cherry-1953",
+      title: "彻里 1953：同时有两段话，听者怎样跟住其中一段",
+    },
+    {
+      url: "/psychology/experiments/gorilla-invisibility",
+      title: "看不见的大猩猩",
+    },
+  ],
+  "/psychology/phenomena/which-jam-did-you-choose": [
+    {
+      url: "/psychology/phenomena/change-blindness",
+      title: "变化盲视",
+    },
+    {
+      url: "/psychology/experiments/nisbett-wilson-1977",
+      title: "尼斯贝特与威尔逊 1977：我们怎么知道自己为什么这样选？",
     },
   ],
   "/psychology/schools/behaviorism": [
@@ -88428,6 +92988,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/clark-chalmers-1998-extended-mind",
       title: "延展心灵：笔记本不是测量，也不是训练",
+    },
+    {
+      url: "/human-history/source-analyses/marshallese-stick-chart-in-two-lessons",
+      title: "一张没有贝壳的马绍尔海图，岛屿在哪里",
     },
     {
       url: "/literature/poetics-and-form/metaphor-and-image",
@@ -89144,7 +93708,21 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "宗教与政治",
     },
   ],
+  "/religion/religion-foundations/esther-scroll-two-dates": [
+    {
+      url: "/religion/religion-foundations/ritual-and-practice",
+      title: "仪式与实践",
+    },
+    {
+      url: "/religion/texts-and-canons/commentary-and-interpretation",
+      title: "注疏与解释",
+    },
+  ],
   "/religion/religion-foundations/religious-experience": [
+    {
+      url: "/arts/media/cardiff-forty-part-motet",
+      title: "卡迪夫的《四十声部经文歌》里，谁在你身边换气",
+    },
     {
       url: "/religion/frontier/cognitive-science-religion-replication",
       title: "宗教认知科学还剩多少可重复的结论",
@@ -89158,6 +93736,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/world-cuisine/guides/bahia-acaraje-and-street-stalls",
       title: "巴伊亚炸豆包的摊位上，为什么还有蒸豆糕和虾味浓酱？",
+    },
+    {
+      url: "/philosophy/concepts/who-pays-for-the-music",
+      title: "大钟铸好了，谁有空来听？",
     },
     {
       url: "/human-history/source-analyses/dunhuang-manuscripts-source-analysis",
@@ -89222,6 +93804,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/religion-and-society/monastic-rules-are-institutions",
       title: "修道院是制度",
+    },
+    {
+      url: "/human-history/source-analyses/a-million-pagodas-and-one-missing-scroll",
+      title: "一百万座小塔，有多少卷印好的经文",
     },
     {
       url: "/psychology/phenomena/shared-rhythm-and-cooperation",
@@ -89340,10 +93926,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "轴心时代",
     },
   ],
+  "/religion/religious-history/gregorian-calendar-two-octobers": [
+    {
+      url: "/earth-science/concepts/why-earliest-sunset-precedes-the-solstice",
+      title: "冬至还没到，太阳怎么已经落得晚了",
+    },
+  ],
   "/religion/religious-history/religion-in-the-twentieth-century": [
     {
       url: "/religion/religious-history/nostra-aetate-four-and-rome-synagogue",
       title: "梵二会议怎样改变天主教谈论犹太人的措辞",
+    },
+  ],
+  "/religion/religious-history/shawwal-crescent-singapore": [
+    {
+      url: "/religion/religious-history/gregorian-calendar-two-octobers",
+      title: "为了定复活节，十月少了十天",
+    },
+    {
+      url: "/religion/comparative-religion/religious-law-and-ethics",
+      title: "宗教法与伦理",
     },
   ],
   "/religion/secularization/atheism-and-nonreligion": [
@@ -89392,6 +93994,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "多神与一神",
     },
   ],
+  "/religion/texts-and-canons/cairo-geniza-two-sides": [
+    {
+      url: "/religion/religion-and-society/diaspora-and-conversion",
+      title: "离散与改宗",
+    },
+    {
+      url: "/religion/religion-foundations/sacred-and-profane",
+      title: "神圣与凡俗",
+    },
+  ],
   "/religion/texts-and-canons/commentary-and-interpretation": [
     {
       url: "/religion/texts-and-canons/scripture-and-canon",
@@ -89406,6 +94018,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "伪经与正典之争",
     },
   ],
+  "/religion/texts-and-canons/dunhuang-diamond-sutra-dedications": [
+    {
+      url: "/religion/texts-and-canons/goryeo-canon-as-woodblocks",
+      title: "高丽大藏经为什么刻在八万多块木板上",
+    },
+    {
+      url: "/religion/texts-and-canons/oral-and-written-transmission",
+      title: "口传与书写",
+    },
+  ],
   "/religion/texts-and-canons/oral-and-written-transmission": [
     {
       url: "/religion/texts-and-canons/ashoka-edict-reading-workshop",
@@ -89418,6 +94040,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/texts-and-canons/translation-of-sacred-texts",
       title: "圣典翻译",
+    },
+    {
+      url: "/philosophy/concepts/what-a-student-can-say-before-knowing",
+      title: "说「我信」的时候，已经知道了什么？",
     },
     {
       url: "/religion/religion-foundations/ifa-tray-verses-and-memory",
@@ -89464,12 +94090,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/religion/texts-and-canons/translation-of-sacred-texts": [
     {
+      url: "/religion/texts-and-canons/two-words-above-one-in-lindisfarne",
+      title: "《林迪斯法恩福音书》里，同一个女孩怎么译了两遍？",
+    },
+    {
       url: "/religion/texts-and-canons/ashoka-edict-reading-workshop",
       title: "读阿育王石诏：尊重别派怎样成为治理语言",
     },
     {
       url: "/religion/texts-and-canons/scripture-and-canon",
       title: "经典与正典",
+    },
+  ],
+  "/religion/texts-and-canons/two-words-above-one-in-lindisfarne": [
+    {
+      url: "/religion/texts-and-canons/translation-of-sacred-texts",
+      title: "圣典翻译",
+    },
+    {
+      url: "/linguistics/writing-systems/language-and-writing",
+      title: "语言与文字不是一回事",
     },
   ],
   "/sociology/concepts/chinese-social-thought": [
@@ -89772,6 +94412,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "玛丽·居里",
     },
     {
+      url: "/education/learning-foundations/adults-learning-beyond-school",
+      title: "没上过培训班的这一年，算不算继续学习",
+    },
+    {
       url: "/mathematics/mathematicians/mirzakhani",
       title: "米尔扎哈尼",
     },
@@ -89802,6 +94446,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/reproductive-system",
       title: "生殖系统",
+    },
+    {
+      url: "/economics/concepts/india-time-diary-and-participation",
+      title: "同一天的家务，怎么既是 305 分钟又是 283 分钟？",
     },
     {
       url: "/human-history/knowledge/中世纪--维京人",
@@ -89842,6 +94490,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/diseases/autoimmune-diseases",
       title: "自身免疫病",
+    },
+    {
+      url: "/law/judgment-analyses/bhe-2004-inheritance-and-daughters",
+      title: "祖父打算卖地抵丧葬费，两个孙女能继承什么？",
     },
   ],
   "/sociology/concepts/indian-social-thought": [
@@ -90296,8 +94948,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "马克·格兰诺维特的社会学",
     },
     {
+      url: "/education/learning-foundations/adults-learning-beyond-school",
+      title: "没上过培训班的这一年，算不算继续学习",
+    },
+    {
+      url: "/human-history/source-analyses/miwnay-and-shayn-in-the-margin",
+      title: "母亲已经落款，女儿在页边又写了什么",
+    },
+    {
       url: "/human-history/knowledge/人物--牛顿",
       title: "牛顿",
+    },
+    {
+      url: "/mathematics/paradoxes/whose-friends-have-more-friends",
+      title: "朋友的朋友总比我多，究竟是谁在算平均",
     },
     {
       url: "/sociology/thinkers/pierre-bourdieu",
@@ -90310,6 +94974,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/economists/george-akerlof",
       title: "乔治·阿克洛夫",
+    },
+    {
+      url: "/world-cuisine/guides/central-asian-pilaf",
+      title: "撒马尔罕的抓饭，为什么锅底的肉到了盘顶",
     },
     {
       url: "/sociology/concepts/social-stratification",
@@ -90378,10 +95046,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/concepts/chinese-social-thought",
       title: "中国社会思想",
-    },
-    {
-      url: "/world-cuisine/guides/central-asian-pilaf",
-      title: "抓饭锅中，为什么要让米最后才遇见肉汤",
     },
     {
       url: "/sociology/institutions/religion-and-secularization",
@@ -90538,6 +95202,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "欧拉",
     },
     {
+      url: "/mathematics/paradoxes/whose-friends-have-more-friends",
+      title: "朋友的朋友总比我多，究竟是谁在算平均",
+    },
+    {
       url: "/sociology/institutions/migration-and-diaspora",
       title: "迁移与离散",
     },
@@ -90556,6 +95224,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/schools/confucianism-extended",
       title: "儒学扩展：从先秦到现代新儒家",
+    },
+    {
+      url: "/economics/concepts/who-counts-as-unemployed",
+      title: "上个月还算失业，这个月怎么从表里消失了",
     },
     {
       url: "/sociology/concepts/social-structure",
@@ -90630,6 +95302,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "网络科学",
     },
     {
+      url: "/law/judgment-analyses/digilandmall-2005-online-price-error",
+      title: "网站把打印机标到六十六元，买家什么时候看出了错？",
+    },
+    {
       url: "/computer-science/concepts/microservices-architecture",
       title: "微服务架构",
     },
@@ -90644,6 +95320,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/methods/community-renewal-records-casebook",
       title: "一项社区改造的三份记录",
+    },
+    {
+      url: "/medicine/public-health/three-minutes-for-a-loneliness-survey",
+      title: "一小时的电话快结束了，怎样用三分钟问起孤独",
     },
     {
       url: "/philosophy/thinkers/ibn-khaldun",
@@ -90868,6 +95548,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "马克斯·韦伯的社会学",
     },
     {
+      url: "/human-history/source-analyses/did-mansa-musa-sit-down-in-cairo",
+      title: "曼萨·穆萨在开罗，究竟有没有坐下来",
+    },
+    {
       url: "/human-history/knowledge/人物--毛泽东",
       title: "毛泽东",
     },
@@ -90976,8 +95660,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "业",
     },
     {
+      url: "/economics/concepts/households-on-the-same-income-scale",
+      title: "一个人年入两万，四口之家要有多少才相当",
+    },
+    {
       url: "/philosophy/questions/whether-a-good-life-leaves-room-for-an-unhelpful-hobby",
       title: "一个人事事都选最有益的做法，还能给爱好留多少地方",
+    },
+    {
+      url: "/education/comparison-and-policy/ohio-asap-college-completion",
+      title: "一项为期三年的大学助学计划，为什么要跟踪八年",
     },
     {
       url: "/education/assessment-and-equity/how-paperwork-filters-student-aid",
@@ -91026,6 +95718,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/comparison-and-policy/comprehensive-school-is-a-design",
       title: "综合学校如何推迟分流",
+    },
+    {
+      url: "/law/judgment-analyses/bhe-2004-inheritance-and-daughters",
+      title: "祖父打算卖地抵丧葬费，两个孙女能继承什么？",
     },
     {
       url: "/education/learning-foundations/homework-allocates-family-time",
@@ -91188,6 +95884,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "虚无主义",
     },
     {
+      url: "/medicine/public-health/three-minutes-for-a-loneliness-survey",
+      title: "一小时的电话快结束了，怎样用三分钟问起孤独",
+    },
+    {
       url: "/philosophy/concepts/alienation",
       title: "异化",
     },
@@ -91304,6 +96004,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/methods/pager-criminal-record-audit",
       title: "Pager 前科印记审计：案底怎样在入门岗位上被看见",
+    },
+  ],
+  "/sociology/concepts/the-show-someone-wanted-to-see": [
+    {
+      url: "/sociology/thinkers/pierre-bourdieu",
+      title: "皮埃尔·布迪厄",
+    },
+    {
+      url: "/sociology/concepts/sociology-of-culture",
+      title: "文化社会学：意义如何被生产与分配",
     },
   ],
   "/sociology/frontier/ageing-societies": [
@@ -91702,12 +96412,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "调查不是总体",
     },
     {
+      url: "/medicine/public-health/healthy-years-without-an-expiry-date",
+      title: "健康预期寿命 63.6 岁，六十四岁生日以后呢",
+    },
+    {
       url: "/political-science/thinkers/michel-foucault",
       title: "米歇尔·福柯",
     },
     {
       url: "/economics/policy-analyses/mexico-progresa-cash-transfer",
       title: "墨西哥 PROGRESA 政策剖析",
+    },
+    {
+      url: "/political-science/institutions/the-last-house-seat-2020",
+      title: "纽约州离美国众议院的最后一席，为什么差了八十九人",
     },
     {
       url: "/religion/frontier/global-religious-demography-switching",
@@ -91720,6 +96438,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/public-health/how-a-checkbox-changed-maternal-mortality-records",
       title: "死亡证明上多了一个勾选框，为什么孕产妇死亡统计会变？",
+    },
+    {
+      url: "/medicine/public-health/when-age-weights-change-cancer-death-rates",
+      title: "同一批死亡记录，为什么能算出癌症死亡率一降一升",
     },
     {
       url: "/economics/case-studies/india-macro-diagnosis-2026",
@@ -92344,6 +97066,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "亚历山大大帝",
     },
     {
+      url: "/economics/concepts/households-on-the-same-income-scale",
+      title: "一个人年入两万，四口之家要有多少才相当",
+    },
+    {
       url: "/psychology/phenomena/attachment-styles",
       title: "依恋类型",
     },
@@ -92362,6 +97088,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/concepts/chinese-social-thought",
       title: "中国社会思想",
+    },
+    {
+      url: "/law/judgment-analyses/bhe-2004-inheritance-and-daughters",
+      title: "祖父打算卖地抵丧葬费，两个孙女能继承什么？",
     },
   ],
   "/sociology/institutions/media-and-public-sphere": [
@@ -92462,6 +97192,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "可得性启发",
     },
     {
+      url: "/law/judgment-analyses/luth-1958-cinema-boycott",
+      title: "可以批评导演，却不能劝观众别买票吗？",
+    },
+    {
       url: "/political-science/international-relations/terrorism-and-counterterrorism",
       title: "恐怖主义与反恐",
     },
@@ -92512,6 +97246,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/knowledge-base/inflation-expectations-and-trust",
       title: "通胀预期与信任",
+    },
+    {
+      url: "/law/judgment-analyses/amazon-2016-consumer-choice-of-law",
+      title: "网店写着适用卢森堡法律，奥地利顾客还剩哪些保护？",
     },
     {
       url: "/medicine/concepts/microbiome-and-health",
@@ -92600,6 +97338,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "贝蒂尔·俄林",
     },
     {
+      url: "/law/judgment-analyses/olga-tellis-1985-livelihood-and-eviction",
+      title: "承认生计属于生命权，孟买人行道上的住户为何还要搬？",
+    },
+    {
       url: "/human-history/knowledge/文化交流--大航海时代的物种交换",
       title: "大航海时代的物种交换",
     },
@@ -92670,6 +97412,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/isms/nationalism",
       title: "民族主义",
+    },
+    {
+      url: "/human-history/source-analyses/miwnay-and-shayn-in-the-margin",
+      title: "母亲已经落款，女儿在页边又写了什么",
     },
     {
       url: "/human-history/source-analyses/nansen-identity-certificate-stamps",
@@ -92754,6 +97500,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/concepts/race-and-ethnicity",
       title: "种族与族群",
+    },
+  ],
+  "/sociology/institutions/one-birthday-and-a-bedroom-short": [
+    {
+      url: "/sociology/concepts/social-stratification",
+      title: "社会分层与流动",
+    },
+    {
+      url: "/sociology/concepts/social-structure",
+      title: "社会结构",
     },
   ],
   "/sociology/institutions/religion-and-secularization": [
@@ -92924,6 +97680,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/religion-and-society/religion-and-politics",
       title: "宗教与政治",
+    },
+  ],
+  "/sociology/institutions/seattle-schedule-notice-and-time": [
+    {
+      url: "/mathematics/theorems/hall-marriage-theorem",
+      title: "五组人约五个时段，为什么每组都有空却排不下？",
     },
   ],
   "/sociology/institutions/urbanization": [
@@ -93126,6 +97888,30 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "伊斯兰社会思想",
     },
   ],
+  "/sociology/institutions/which-empty-homes-are-for-rent": [
+    {
+      url: "/sociology/institutions/urbanization",
+      title: "城市化",
+    },
+    {
+      url: "/sociology/institutions/one-birthday-and-a-bedroom-short",
+      title: "没有搬家，只过了一个生日，怎么就少了一间卧室？",
+    },
+    {
+      url: "/sociology/methods/community-renewal-records-casebook",
+      title: "一项社区改造的三份记录",
+    },
+  ],
+  "/sociology/institutions/who-owns-the-household-phone": [
+    {
+      url: "/sociology/institutions/media-and-public-sphere",
+      title: "媒介与公共领域",
+    },
+    {
+      url: "/sociology/institutions/digital-platform-society",
+      title: "数字平台社会",
+    },
+  ],
   "/sociology/institutions/work-and-labor-organizations": [
     {
       url: "/economics/policy-analyses/germany-2009-short-time-work",
@@ -93156,6 +97942,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "巴西削减关税以后，为什么有些地方的就业差距反而越拉越大？",
     },
     {
+      url: "/human-history/source-analyses/turin-strike-papyrus-upside-down",
+      title: "罢工的记录，为什么有一段写倒了",
+    },
+    {
       url: "/economics/economists/bertil-ohlin",
       title: "贝蒂尔·俄林",
     },
@@ -93170,6 +97960,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/phenomena/big-five-personality",
       title: "大五人格模型",
+    },
+    {
+      url: "/philosophy/concepts/who-pays-for-the-music",
+      title: "大钟铸好了，谁有空来听？",
     },
     {
       url: "/economics/case-studies/denmark-pension-saving-total-assets",
@@ -93230,6 +98024,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/isms/republicanism",
       title: "共和主义",
+    },
+    {
+      url: "/law/judgment-analyses/anudo-2018-contested-nationality",
+      title: "国家收回自己发的护照，接下来该谁拿出证据？",
     },
     {
       url: "/medicine/public-health/environmental-occupational-health",
@@ -93294,6 +98092,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/international-relations/trade-politics-and-wto",
       title: "贸易政治与世界贸易组织",
+    },
+    {
+      url: "/education/learning-foundations/adults-learning-beyond-school",
+      title: "没上过培训班的这一年，算不算继续学习",
     },
     {
       url: "/sociology/institutions/mumbai-dabbawala-lunch-by-rail",
@@ -93424,6 +98226,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "专业职业与社会封闭",
     },
     {
+      url: "/law/judgment-analyses/unison-2017-tribunal-fees",
+      title: "追讨五百英镑工资，先付三百九十英镑，谁还会去？",
+    },
+    {
       url: "/psychology/disorders/autism-spectrum",
       title: "自闭症谱系障碍",
     },
@@ -93446,6 +98252,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/systems/envoy-service-mesh",
       title: "Envoy 与服务网格：把网络逻辑从应用里搬出来",
+    },
+  ],
+  "/sociology/methods/a-voice-on-the-phone-and-a-box-on-the-screen": [
+    {
+      url: "/sociology/methods/experiments-and-quasi-experiments",
+      title: "实验与准实验",
+    },
+    {
+      url: "/sociology/methods/research-ethics-and-positionality",
+      title: "研究伦理与位置性：谁在被研究，谁在研究",
     },
   ],
   "/sociology/methods/coleman-report-educational-opportunity-analysis": [
@@ -93594,6 +98410,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/concepts/gerrymandering",
       title: "选区重划操纵",
+    },
+    {
+      url: "/medicine/public-health/one-death-certificate-two-coding-rules",
+      title: "一张死亡证明，怎么会有两种根本死因",
     },
     {
       url: "/computer-science/algorithms/mapreduce",
@@ -93758,6 +98578,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "J.L. 奥斯汀",
     },
   ],
+  "/sociology/methods/counting-who-the-census-missed": [
+    {
+      url: "/sociology/methods/survey-is-not-the-population",
+      title: "调查不是总体",
+    },
+    {
+      url: "/sociology/methods/computational-social-science",
+      title: "计算社会科学",
+    },
+    {
+      url: "/political-science/institutions/the-last-house-seat-2020",
+      title: "纽约州离美国众议院的最后一席，为什么差了八十九人",
+    },
+    {
+      url: "/law/judgment-analyses/feist-1991-telephone-directory",
+      title: "四个虚构用户都抄走了，电话簿公司为什么还会败诉？",
+    },
+  ],
   "/sociology/methods/ethnography": [
     {
       url: "/world-cuisine/guides/egyptian-koshari-and-the-counter",
@@ -93806,6 +98644,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/urban-and-heritage/urban-anthropology",
       title: "都市人类学",
+    },
+    {
+      url: "/law/judgment-analyses/awas-tingni-2001-communal-title",
+      title: "伐木许可早已失效，为什么还得给社区划界？",
     },
     {
       url: "/sociology/methods/marienthal-when-the-work-clock-stopped",
@@ -93858,6 +98700,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/comparison-and-ethics/sampling-and-absence",
       title: "取样与缺失",
+    },
+    {
+      url: "/world-cuisine/guides/central-asian-pilaf",
+      title: "撒马尔罕的抓饭，为什么锅底的肉到了盘顶",
     },
     {
       url: "/sociology/methods/in-depth-interviews",
@@ -93914,6 +98760,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/sociology/methods/research-ethics-and-positionality",
       title: "研究伦理与位置性：谁在被研究，谁在研究",
+    },
+    {
+      url: "/law/judgment-analyses/delgamuukw-1997-oral-histories",
+      title: "一首歌进了法庭，为什么还要重审土地案？",
     },
     {
       url: "/sociology/methods/community-renewal-records-casebook",
@@ -94088,6 +98938,32 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "每周同一时间的会议，为什么在另一座城市突然提前一小时？",
     },
   ],
+  "/sociology/methods/reading-a-period-life-table": [
+    {
+      url: "/medicine/public-health/healthy-years-without-an-expiry-date",
+      title: "健康预期寿命 63.6 岁，六十四岁生日以后呢",
+    },
+    {
+      url: "/sociology/frontier/ageing-societies",
+      title: "人口老龄化的社会基础设施",
+    },
+    {
+      url: "/sociology/institutions/demography-and-aging",
+      title: "人口学与老龄化",
+    },
+    {
+      url: "/economics/concepts/who-counts-as-unemployed",
+      title: "上个月还算失业，这个月怎么从表里消失了",
+    },
+    {
+      url: "/medicine/public-health/when-age-weights-change-cancer-death-rates",
+      title: "同一批死亡记录，为什么能算出癌症死亡率一降一升",
+    },
+    {
+      url: "/medicine/public-health/one-death-certificate-two-coding-rules",
+      title: "一张死亡证明，怎么会有两种根本死因",
+    },
+  ],
   "/sociology/methods/research-ethics-and-positionality": [
     {
       url: "/anthropology/urban-and-heritage/anthropology-of-the-contemporary",
@@ -94226,12 +99102,48 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/sociology/methods/survey-is-not-the-population": [
     {
+      url: "/computer-science/algorithms/reservoir-sampling-live-entries",
+      title: "报名还没结束，怎么只留两张签？",
+    },
+    {
+      url: "/mathematics/paradoxes/monty-hall",
+      title: "蒙提霍尔问题",
+    },
+    {
+      url: "/mathematics/paradoxes/whose-friends-have-more-friends",
+      title: "朋友的朋友总比我多，究竟是谁在算平均",
+    },
+    {
+      url: "/economics/concepts/who-counts-as-unemployed",
+      title: "上个月还算失业，这个月怎么从表里消失了",
+    },
+    {
+      url: "/mathematics/paradoxes/two-envelope",
+      title: "信封悖论",
+    },
+    {
+      url: "/mathematics/concepts/where-to-put-the-parcel-locker",
+      title: "沿街放一台取件柜，为什么离街心远一点反而省路？",
+    },
+    {
       url: "/philosophy/concepts/argument-revision-casebook",
       title: "一封请愿书的论证修订",
     },
     {
+      url: "/human-history/source-analyses/two-entries-for-emily-davison",
+      title: "一九一一年普查之夜，为什么有两个艾米莉",
+    },
+    {
       url: "/sociology/methods/community-renewal-records-casebook",
       title: "一项社区改造的三份记录",
+    },
+    {
+      url: "/medicine/public-health/three-minutes-for-a-loneliness-survey",
+      title: "一小时的电话快结束了，怎样用三分钟问起孤独",
+    },
+    {
+      url: "/arts/aesthetics/gates-central-park-walk",
+      title: "走过中央公园的《门》，为什么要抬两次头",
     },
   ],
   "/sociology/methods/survey-research": [
@@ -94240,8 +99152,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《末日审判书》：从一条庄园记录读出什么",
     },
     {
+      url: "/computer-science/algorithms/reservoir-sampling-live-entries",
+      title: "报名还没结束，怎么只留两张签？",
+    },
+    {
+      url: "/mathematics/paradoxes/bertrands-box",
+      title: "贝特朗盒子悖论",
+    },
+    {
       url: "/cosmology/knowledge-base/宇宙学前沿--标准汽笛与引力波宇宙学",
       title: "标准汽笛与引力波宇宙学",
+    },
+    {
+      url: "/medicine/public-health/scotland-children-after-the-smoking-ban",
+      title: "餐馆禁烟，孩子回家以后会多吸到烟吗",
     },
     {
       url: "/computer-science/systems/how-parquet-reads-only-the-needed-columns",
@@ -94256,8 +99180,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "大型巡天：SDSS与DESI",
     },
     {
+      url: "/sociology/methods/a-voice-on-the-phone-and-a-box-on-the-screen",
+      title: "电话里说「非常满意」，换成自己填表会选哪一格？",
+    },
+    {
       url: "/political-science/methods/survey-public-opinion-measurement",
       title: "调查研究与公共舆论测量",
+    },
+    {
+      url: "/economics/concepts/measuring-rent-for-owner-occupied-homes",
+      title: "房子住了十年没交过房租，物价表为什么还要替它算租金？",
     },
     {
       url: "/political-science/methods/finland-basic-income-outcomes",
@@ -94280,8 +99212,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "合法性与正当性",
     },
     {
+      url: "/economics/concepts/two-poverty-measures-and-one-population",
+      title: "换一条贫困线，名单上换了多少人？",
+    },
+    {
+      url: "/economics/concepts/gini-coefficient",
+      title: "基尼系数",
+    },
+    {
       url: "/sociology/methods/computational-social-science",
       title: "计算社会科学",
+    },
+    {
+      url: "/medicine/public-health/healthy-years-without-an-expiry-date",
+      title: "健康预期寿命 63.6 岁，六十四岁生日以后呢",
     },
     {
       url: "/economics/knowledge-base/economic-indicators-guide",
@@ -94292,8 +99236,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "决策心理学：如何做出更好的选择",
     },
     {
+      url: "/education/assessment-and-equity/when-two-scores-differ",
+      title: "两份成绩单相差十分，差距有多可靠",
+    },
+    {
       url: "/medicine/concepts/epidemiology",
       title: "流行病学",
+    },
+    {
+      url: "/education/learning-foundations/adults-learning-beyond-school",
+      title: "没上过培训班的这一年，算不算继续学习",
     },
     {
       url: "/religion/frontier/nones-plateau-after-rls",
@@ -94324,6 +99276,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "全球宗教人口：生育率还是改宗",
     },
     {
+      url: "/sociology/institutions/which-empty-homes-are-for-rent",
+      title: "日本统计出九百万套空房，找住处的人能租到多少？",
+    },
+    {
       url: "/sociology/methods/in-depth-interviews",
       title: "深度访谈",
     },
@@ -94340,8 +99296,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "世俗化之争",
     },
     {
+      url: "/medicine/public-health/when-good-hearing-has-a-notch",
+      title: "说自己听得清楚，听力图上为什么会有个缺口",
+    },
+    {
       url: "/medicine/public-health/how-a-checkbox-changed-maternal-mortality-records",
       title: "死亡证明上多了一个勾选框，为什么孕产妇死亡统计会变？",
+    },
+    {
+      url: "/medicine/public-health/fifty-minutes-between-two-body-mass-indexes",
+      title: "同一批人，访谈开头和结尾的肥胖率为什么差了七个百分点",
+    },
+    {
+      url: "/economics/concepts/india-time-diary-and-participation",
+      title: "同一天的家务，怎么既是 305 分钟又是 283 分钟？",
     },
     {
       url: "/economics/economists/thomas-piketty",
@@ -94362,6 +99330,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/phenomena/serial-position-effect",
       title: "序列位置效应",
+    },
+    {
+      url: "/economics/concepts/when-packages-get-smaller",
+      title: "一袋饼干还是十块钱，怎么就涨价了",
     },
     {
       url: "/computer-science/concepts/privacy-engineering",
@@ -94406,6 +99378,60 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/source-analyses/wpa-slave-narratives-source-analysis",
       title: "WPA前奴隶口述：听见声音，也读出访谈场景",
+    },
+  ],
+  "/sociology/methods/three-answers-that-add-up-to-six": [
+    {
+      url: "/sociology/thinkers/georg-simmel",
+      title: "格奥尔格·齐美尔",
+    },
+    {
+      url: "/sociology/concepts/social-capital",
+      title: "社会资本",
+    },
+    {
+      url: "/medicine/public-health/three-minutes-for-a-loneliness-survey",
+      title: "一小时的电话快结束了，怎样用三分钟问起孤独",
+    },
+  ],
+  "/sociology/methods/when-childcare-overlaps-with-dinner": [
+    {
+      url: "/medicine/public-health/scotland-children-after-the-smoking-ban",
+      title: "餐馆禁烟，孩子回家以后会多吸到烟吗",
+    },
+    {
+      url: "/sociology/methods/survey-research",
+      title: "调查研究",
+    },
+    {
+      url: "/sociology/institutions/family-and-kinship",
+      title: "家庭与亲属关系",
+    },
+    {
+      url: "/economics/concepts/who-counts-as-unemployed",
+      title: "上个月还算失业，这个月怎么从表里消失了",
+    },
+    {
+      url: "/economics/concepts/india-time-diary-and-participation",
+      title: "同一天的家务，怎么既是 305 分钟又是 283 分钟？",
+    },
+    {
+      url: "/philosophy/questions/what-the-new-schoolhouse-cannot-measure",
+      title: "学校换了新房子，乔西的日子进步了吗？",
+    },
+    {
+      url: "/economics/concepts/households-on-the-same-income-scale",
+      title: "一个人年入两万，四口之家要有多少才相当",
+    },
+  ],
+  "/sociology/methods/where-a-migrant-worker-crosses-the-line": [
+    {
+      url: "/sociology/institutions/work-and-labor-organizations",
+      title: "工作、劳动与组织生活",
+    },
+    {
+      url: "/sociology/institutions/migration-and-diaspora",
+      title: "迁移与离散",
     },
   ],
   "/sociology/thinkers/anthony-giddens": [
@@ -94992,6 +100018,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "文化不是种族",
     },
     {
+      url: "/philosophy/questions/what-the-new-schoolhouse-cannot-measure",
+      title: "学校换了新房子，乔西的日子进步了吗？",
+    },
+    {
       url: "/sociology/concepts/race-and-ethnicity",
       title: "种族与族群",
     },
@@ -95202,6 +100232,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "解剖学革命",
     },
     {
+      url: "/cosmology/knowledge-base/宇宙学观测--refsdal-supernova-and-two-discovery-dates",
+      title: "两张超新星照片相隔 396 天，光为什么只晚到 376 天？",
+    },
+    {
       url: "/philosophy/experiments/molyneux-problem",
       title: "莫利纽克斯问题：初次看见能否分出立方与球",
     },
@@ -95238,6 +100272,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "透视与空间：一场视觉革命",
     },
     {
+      url: "/engineering/machines/webb-mirror-alignment",
+      title: "韦布望远镜把十八个星点叠成一个，为什么还没对准？",
+    },
+    {
       url: "/cosmology/knowledge-base/多信使天文学--sn1987a-neutrinos-before-visible-light",
       title: "为什么超新星 SN 1987A 先传来中微子，几小时后才让星空变亮？",
     },
@@ -95260,6 +100298,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/文明--伊斯兰文明",
       title: "伊斯兰文明",
+    },
+    {
+      url: "/universe-physics/knowledge-base/光学--why-a-moon-halo-has-a-dark-interior",
+      title: "月亮周围的光环，为什么内侧暗了一圈？",
+    },
+    {
+      url: "/universe-physics/knowledge-base/光学--quartz-between-crossed-polarizers",
+      title: "转动一片岩石，石英为什么一圈暗四回？",
     },
   ],
   "/universe-physics/knowledge-base/光学--interference-and-diffraction": [
@@ -95304,6 +100350,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "汤姆孙–里德：多晶薄箔怎样把快电子折成底片上随电压收缩的德拜环",
     },
     {
+      url: "/engineering/machines/webb-mirror-alignment",
+      title: "韦布望远镜把十八个星点叠成一个，为什么还没对准？",
+    },
+    {
+      url: "/cosmology/knowledge-base/太阳系--chariklo-rings-in-two-dips",
+      title: "星光暗了两次，为什么不能一边分给一道环？",
+    },
+    {
       url: "/cosmology/knowledge-base/天体生物学--habitable-worlds-observatory",
       title: "宜居世界天文台：把生命问题变成光谱问题",
     },
@@ -95326,6 +100380,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/进化专题--how-fossil-feathers-preserve-color-clues",
       title: "中华龙鸟的化石是一块灰石头，科学家怎么知道它尾巴有深色条带？",
+    },
+    {
+      url: "/universe-physics/knowledge-base/光学--quartz-between-crossed-polarizers",
+      title: "转动一片岩石，石英为什么一圈暗四回？",
+    },
+  ],
+  "/universe-physics/knowledge-base/光学--lunar-ranging-and-a-tilted-reflector": [
+    {
+      url: "/earth-science/concepts/geodesy-and-geoid",
+      title: "大地测量与大地水准面",
+    },
+    {
+      url: "/universe-physics/knowledge-base/光学--激光原理与应用",
+      title: "激光原理与应用",
     },
   ],
   "/universe-physics/knowledge-base/光学--optical-fiber-and-total-internal-reflection": [
@@ -95354,6 +100422,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "黎曼",
     },
     {
+      url: "/chemistry/methods/what-a-refractometer-calls-ten-brix",
+      title: "糖度计显示十度，一公斤果汁里有一百克糖吗？",
+    },
+    {
       url: "/engineering/machines/telecommunications-networks",
       title: "通信与网络工程：让消息跑赢距离",
     },
@@ -95366,6 +100438,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/pathology",
       title: "病理学",
+    },
+    {
+      url: "/cosmology/knowledge-base/恒星物理--rs-puppis-light-echoes-and-a-missing-cycle",
+      title: "尘埃里的光回声，怎么知道漏数了几个周期？",
     },
     {
       url: "/cosmology/knowledge-base/致密天体--magnetars",
@@ -95395,6 +100471,30 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/cosmology/knowledge-base/宇宙学基础--原初引力波与B模式",
       title: "原初引力波与 B 模式偏振",
     },
+    {
+      url: "/universe-physics/knowledge-base/光学--quartz-between-crossed-polarizers",
+      title: "转动一片岩石，石英为什么一圈暗四回？",
+    },
+  ],
+  "/universe-physics/knowledge-base/光学--quartz-between-crossed-polarizers": [
+    {
+      url: "/earth-science/concepts/minerals",
+      title: "矿物",
+    },
+    {
+      url: "/universe-physics/knowledge-base/光学--polarization",
+      title: "偏振",
+    },
+  ],
+  "/universe-physics/knowledge-base/光学--why-a-moon-halo-has-a-dark-interior": [
+    {
+      url: "/universe-physics/knowledge-base/光学--光的色散与彩虹",
+      title: "光的色散与彩虹",
+    },
+    {
+      url: "/universe-physics/knowledge-base/光学--瑞利散射与天空的颜色",
+      title: "瑞利散射与天空的颜色",
+    },
   ],
   "/universe-physics/knowledge-base/光学--光的色散与彩虹": [
     {
@@ -95416,6 +100516,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/光学--瑞利散射与天空的颜色",
       title: "瑞利散射与天空的颜色",
+    },
+    {
+      url: "/universe-physics/knowledge-base/光学--why-a-moon-halo-has-a-dark-interior",
+      title: "月亮周围的光环，为什么内侧暗了一圈？",
     },
   ],
   "/universe-physics/knowledge-base/光学--全息术": [
@@ -95444,6 +100548,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "快速射电暴FRB",
     },
     {
+      url: "/universe-physics/knowledge-base/光学--lunar-ranging-and-a-tilted-reflector",
+      title: "月球上的反光板歪了一点，地上的钟怎么看得出来？",
+    },
+    {
       url: "/cosmology/knowledge-base/宇宙学观测--自适应光学",
       title: "自适应光学",
     },
@@ -95456,6 +100564,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/天体生物学--habitable-worlds-observatory",
       title: "宜居世界天文台：把生命问题变成光谱问题",
+    },
+    {
+      url: "/universe-physics/knowledge-base/光学--why-a-moon-halo-has-a-dark-interior",
+      title: "月亮周围的光环，为什么内侧暗了一圈？",
     },
   ],
   "/universe-physics/knowledge-base/光学--非线性光学": [
@@ -95952,10 +101064,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "强相互作用与量子色动力学",
     },
     {
-      url: "/mathematics/paradoxes/infinity-hotel",
-      title: "希尔伯特旅馆",
-    },
-    {
       url: "/universe-physics/knowledge-base/粒子物理--higgs-mechanism",
       title: "希格斯机制与希格斯玻色子",
     },
@@ -96114,6 +101222,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/科学史--原子论演变",
       title: "原子论演变",
+    },
+  ],
+  "/universe-physics/knowledge-base/原子物理--cesium-fountain-clock": [
+    {
+      url: "/universe-physics/knowledge-base/光学--激光冷却与原子阱",
+      title: "激光冷却与原子阱",
+    },
+    {
+      url: "/earth-science/concepts/when-the-clock-read-235960",
+      title: "那一夜，钟面真的走到了二十三点五十九分六十秒",
+    },
+    {
+      url: "/universe-physics/knowledge-base/原子物理--atomic-spectra",
+      title: "原子光谱",
     },
   ],
   "/universe-physics/knowledge-base/原子物理--compton-scattering-experiment": [
@@ -97053,6 +102175,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/universe-physics/knowledge-base/热力学--laws-of-thermodynamics",
       title: "热力学三大定律",
     },
+    {
+      url: "/engineering/civil/falkirk-wheel-balanced-lift",
+      title: "一艘船驶进水槽，升船机这一头怎么没变重？",
+    },
   ],
   "/universe-physics/knowledge-base/热力学--kinetic-theory-of-gases": [
     {
@@ -97178,16 +102304,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "天气雷达已经显示下雨，街上为什么还是干的？",
     },
     {
-      url: "/world-cuisine/guides/fermented-staples",
-      title: "同样发酵过，因杰拉能夹菜，米豆蒸糕却能立住",
-    },
-    {
       url: "/universe-physics/knowledge-base/热力学--phase-transitions-and-critical-phenomena",
       title: "相变与临界现象",
     },
     {
       url: "/world-cuisine/guides/iranian-tahdig-and-steamed-rice",
       title: "伊朗锅巴和松散的蒸米，怎样从同一锅里出来？",
+    },
+    {
+      url: "/world-cuisine/guides/fermented-staples",
+      title: "因杰拉饼上的小眼睛，能告诉你它卷不卷得起来吗？",
     },
     {
       url: "/earth-science/processes/when-rain-on-snow-turns-into-a-flood",
@@ -97202,6 +102328,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/event-analyses/pinatubo-eruption-observation-1991",
       title: "1991年皮纳图博喷发前后，仪器测到了什么",
+    },
+    {
+      url: "/engineering/energy/deep-lake-cooling",
+      title: "安大略湖底的凉意，怎样送进多伦多的写字楼？",
     },
     {
       url: "/philosophy/concepts/sublime",
@@ -97374,6 +102504,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/frontier/carbon-capture-chemistry",
       title: '碳捕集与转化：从空气里把二氧化碳"抓"回来，再让它有用',
+    },
+    {
+      url: "/engineering/civil/building-thermal-bridges",
+      title: "同一间屋，为什么靠阳台的那条地板总是冷的？",
     },
     {
       url: "/computer-science/concepts/speculative-execution-and-side-channels",
@@ -98187,6 +103321,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/earth-science/concepts/thermohaline-circulation",
       title: "温盐环流中的深水怎样回到海面",
     },
+    {
+      url: "/engineering/civil/falkirk-wheel-balanced-lift",
+      title: "一艘船驶进水槽，升船机这一头怎么没变重？",
+    },
   ],
   "/universe-physics/knowledge-base/物理学--diffraction-versus-interference": [
     {
@@ -98286,6 +103424,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--slipher-1912-nebular-redshifts",
       title: "斯莱弗 1912：洛威尔 24 英寸镜上的星云视向速度",
+    },
+    {
+      url: "/cosmology/knowledge-base/致密天体--weighing-the-unseen-companion-of-gaia-bh1",
+      title: "同一颗暗伴星，为什么能称出四个太阳和九个太阳？",
     },
     {
       url: "/cosmology/knowledge-base/恒星物理--wolf-rayet-stars",
@@ -99338,6 +104480,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "康德",
     },
     {
+      url: "/cosmology/knowledge-base/宇宙学观测--refsdal-supernova-and-two-discovery-dates",
+      title: "两张超新星照片相隔 396 天，光为什么只晚到 376 天？",
+    },
+    {
       url: "/cosmology/knowledge-base/宇宙学基础--临界密度与宇宙几何",
       title: "临界密度与宇宙几何",
     },
@@ -99500,6 +104646,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/前沿物理--暗物质",
       title: "暗物质",
+    },
+    {
+      url: "/cosmology/knowledge-base/宇宙学观测--refsdal-supernova-and-two-discovery-dates",
+      title: "两张超新星照片相隔 396 天，光为什么只晚到 376 天？",
     },
     {
       url: "/universe-physics/knowledge-base/相对论--史瓦西黑洞",
@@ -100415,8 +105565,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/universe-physics/knowledge-base/经典物理--simple-harmonic-motion",
       title: "简谐振动与共振",
     },
+    {
+      url: "/engineering/civil/railway-bridge-resonance",
+      title: "同一列火车过桥，最后一节车厢为什么会更颠？",
+    },
   ],
   "/universe-physics/knowledge-base/经典物理--rigid-body-rotation": [
+    {
+      url: "/mathematics/concepts/when-a-wheel-seems-to-turn-backward",
+      title: "车轮一秒正转两圈多，电影里为什么四秒才倒转一圈？",
+    },
+    {
+      url: "/cosmology/knowledge-base/恒星物理--twenty-splittings-inside-a-red-giant",
+      title: "红巨星深处转一圈，表面才转了六分之一圈？",
+    },
     {
       url: "/cosmology/knowledge-base/太阳系--juno-gravity-and-jupiter-deep-winds",
       title: "木星的风吹多深，为什么要量飞船受到的引力？",
@@ -100498,6 +105660,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/universe-physics/knowledge-base/经典物理--waves-and-acoustics": [
     {
+      url: "/literature/poetics-and-form/bai-juyi-three-pauses-on-the-river",
+      title: "《琵琶行》里，弦停了三回，谁在等谁？",
+    },
+    {
       url: "/earth-science/event-analyses/cascadia-1700-orphan-tsunami",
       title: "1700年卡斯卡迪亚：海啸、树轮与沉积层如何对时",
     },
@@ -100566,6 +105732,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "喀拉喀托火山爆发（1883）",
     },
     {
+      url: "/arts/media/cardiff-forty-part-motet",
+      title: "卡迪夫的《四十声部经文歌》里，谁在你身边换气",
+    },
+    {
       url: "/world-cuisine/guides/quebec-poutine-and-cheese-curds",
       title: "魁北克肉汁奶酪薯条里的凝块为什么有时会响？",
     },
@@ -100612,6 +105782,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/why-the-round-trip-average-favors-the-slower-leg",
       title: "同一条路快去慢回，为什么平均速度偏向较慢的一趟",
+    },
+    {
+      url: "/arts/architecture/sydney-opera-house-spherical-roof",
+      title: "悉尼歌剧院怎样从一个球面取出许多片屋顶",
     },
     {
       url: "/cosmology/knowledge-base/星系天文学--spiral-galaxies",
@@ -101024,6 +106198,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "恒星形成",
     },
     {
+      url: "/cosmology/knowledge-base/恒星物理--twenty-splittings-inside-a-red-giant",
+      title: "红巨星深处转一圈，表面才转了六分之一圈？",
+    },
+    {
       url: "/cosmology/knowledge-base/多信使天文学--gamma-ray-bursts",
       title: "伽马射线暴",
     },
@@ -101161,10 +106339,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/universe-physics/knowledge-base/量子物理--identical-particles-statistics": [
-    {
-      url: "/mathematics/paradoxes/bertrands-box",
-      title: "贝特朗盒子悖论",
-    },
     {
       url: "/universe-physics/knowledge-base/原子物理--electron-orbitals-quantum-numbers",
       title: "电子轨道与量子数",
@@ -101791,7 +106965,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/world-cuisine/guides/baguette-and-croissant": [
     {
       url: "/world-cuisine/guides/french-table-and-service",
-      title: "法国人的美食餐如何分道，家里的炖菜又怎样上桌",
+      title: "法国宴席上的一道菜，怎么能同时有好几盘？",
     },
   ],
   "/world-cuisine/guides/bahia-acaraje-and-street-stalls": [
@@ -101851,7 +107025,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/world-cuisine/guides/korean-table-and-kimjang": [
     {
       url: "/world-cuisine/guides/fermented-staples",
-      title: "同样发酵过，因杰拉能夹菜，米豆蒸糕却能立住",
+      title: "因杰拉饼上的小眼睛，能告诉你它卷不卷得起来吗？",
     },
   ],
   "/world-cuisine/guides/lanzhou-beef-noodles-and-the-counter": [
@@ -101862,14 +107036,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/world-cuisine/guides/mexican-maize-and-nixtamal": [
     {
+      url: "/anthropology/prehistory-and-archaeology/casarabe-maize-canals-and-ponds",
+      title: "亚马孙草原上，种玉米的人为什么又排水又留水",
+    },
+    {
       url: "/world-cuisine/guides/fermented-staples",
-      title: "同样发酵过，因杰拉能夹菜，米豆蒸糕却能立住",
+      title: "因杰拉饼上的小眼睛，能告诉你它卷不卷得起来吗？",
     },
   ],
   "/world-cuisine/guides/michelin-guide-and-beyond": [
     {
       url: "/world-cuisine/guides/french-table-and-service",
-      title: "法国人的美食餐如何分道，家里的炖菜又怎样上桌",
+      title: "法国宴席上的一道菜，怎么能同时有好几盘？",
     },
     {
       url: "/world-cuisine/guides/cornish-pasty-crimping-and-pgi",
@@ -101923,7 +107101,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/world-cuisine/guides/pacific-earth-ovens": [
     {
       url: "/world-cuisine/guides/fermented-staples",
-      title: "同样发酵过，因杰拉能夹菜，米豆蒸糕却能立住",
+      title: "因杰拉饼上的小眼睛，能告诉你它卷不卷得起来吗？",
     },
   ],
   "/world-cuisine/guides/philippine-adobo-and-vinegar": [
@@ -101936,6 +107114,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/经典物理--waves-and-acoustics",
       title: "波动与声学",
+    },
+    {
+      url: "/anthropology/prehistory-and-archaeology/cheese-in-a-perforated-pot",
+      title: "一只满是小孔的陶碗，怎么认出它滤过奶酪",
     },
   ],
   "/world-cuisine/guides/roman-cacio-e-pepe-and-pasta-water": [

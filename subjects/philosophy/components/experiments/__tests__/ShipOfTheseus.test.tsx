@@ -1,4 +1,7 @@
 // @vitest-environment happy-dom
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -44,5 +47,61 @@ describe("ShipOfTheseus plank keyboard access", () => {
     const first = plankButtons()[0]!;
     fireEvent.keyDown(first, { key: "Enter" });
     expect(first.getAttribute("tabindex")).toBe("0");
+  });
+
+  it("marks a replaced plank in both the fill and the board itself", () => {
+    render(<ShipOfTheseus />);
+    const rects = document.querySelectorAll("rect");
+    expect(rects).toHaveLength(20);
+    expect(rects[0]!.getAttribute("fill")).toBe("var(--pair-cool)");
+
+    fireEvent.click(plankButtons()[0]!);
+    expect(rects[0]!.getAttribute("fill")).toBe("var(--pair-warm)");
+    expect(screen.getByText("新")).toBeDefined();
+    expect(screen.queryByText(/绿色/)).toBeNull();
+  });
+});
+
+function channel(hex: string, index: number) {
+  const value = parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16) / 255;
+  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+}
+
+function contrast(a: string, b: string) {
+  const luminance = (hex: string) =>
+    0.2126 * channel(hex, 0) + 0.7152 * channel(hex, 1) + 0.0722 * channel(hex, 2);
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi! + 0.05) / (lo! + 0.05);
+}
+
+function declared(block: string, name: string) {
+  const match = block.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`));
+  if (!match?.[1]) throw new Error(`missing ${name}`);
+  return match[1];
+}
+
+describe("philosophy binary pair", () => {
+  const css = readFileSync(
+    resolve(dirname(fileURLToPath(import.meta.url)), "../../../../../app/philosophy/globals.css"),
+    "utf8"
+  );
+  const [observatory, notebook] = css.split("/* Notebook (light)");
+  if (!observatory || !notebook) throw new Error("theme split missing");
+
+  it.each([
+    ["observatory", observatory],
+    ["notebook", notebook],
+  ])("keeps the two fills apart on %s surfaces", (_theme, block) => {
+    const cool = declared(block, "--pair-cool");
+    const warm = declared(block, "--pair-warm");
+    const ink = declared(block, "--pair-ink");
+    const panel = declared(block, "--color-bg-panel");
+    const deep = declared(block, "--color-bg-deep");
+    expect(contrast(cool, warm)).toBeGreaterThanOrEqual(3);
+    expect(contrast(cool, panel)).toBeGreaterThanOrEqual(3);
+    expect(contrast(warm, panel)).toBeGreaterThanOrEqual(3);
+    expect(contrast(cool, deep)).toBeGreaterThanOrEqual(3);
+    expect(contrast(warm, deep)).toBeGreaterThanOrEqual(3);
+    expect(contrast(ink, warm)).toBeGreaterThanOrEqual(4.5);
   });
 });

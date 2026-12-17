@@ -84,6 +84,11 @@
     "e": "碰撞理论用分子相遇的次数去解释气相双分子反应有多快，但不是每一次碰撞都会改键。它解释的是经验速率式前面的系数，不是一八八九年那条指数本身。",
     "d": "chemistry"
   },
+  "/chemistry/concepts/conductivity-and-dissolved-solids": {
+    "t": "同一条河的两份记录，怎么每升差了一百二十一毫克",
+    "e": "顺着堪萨斯河一张有三十四行的记录，分清离子带电移动、滤液蒸干称重和用一条直线估计浓度三件事。差得最远的一瓶水，调查员为什么决定留下？",
+    "d": "chemistry"
+  },
   "/chemistry/concepts/coordination-chemistry": {
     "t": "配位化学",
     "e": "区分配体数、配位数与氧化态，用d⁶高低自旋账本、吸收条件和受质子化影响的条件形成常数，连接结构、磁性、平衡与配体交换。",
@@ -374,6 +379,11 @@
     "e": "计算化学不是按回车出真理，每次输出都取决于理论方法、基函数、力场与模拟时长的选择；本篇讲近似的层级、DFT 的“雅各布天梯”与时间尺度之墙。",
     "d": "chemistry"
   },
+  "/chemistry/methods/egyptian-blue-on-the-parthenon": {
+    "t": "一件白石披风上的蓝，为什么在照片里亮成了白色？",
+    "e": "把帕特农雕像的两张照片并在一起，跟着一道断续的亮边，从九百一十纳米的发光读到石头背面的一小片颜色层。",
+    "d": "chemistry"
+  },
   "/chemistry/methods/electron-microscopy-and-surface-analysis": {
     "t": "电子显微与表面表征：看见形貌，也要验证化学状态",
     "e": "一张漂亮的电镜图只说明某块区域在某种条件下的形貌；SEM、TEM、EDS 与表面分析要组合成互相审计的证据，元素地图也不是定量配方。",
@@ -407,6 +417,11 @@
   "/chemistry/methods/thermal-analysis": {
     "t": "热分析：称量温度，读取物质的相变与分解",
     "e": "热分析测量的不是温度，而是物质在升温中吸放多少热、失去或增加多少质量；一条 DSC 曲线上的拐折可能意味着玻璃化转变、晶型更替或分解开始。",
+    "d": "chemistry"
+  },
+  "/chemistry/methods/what-a-refractometer-calls-ten-brix": {
+    "t": "糖度计显示十度，一公斤果汁里有一百克糖吗？",
+    "e": "同一行表格写着 10.0、82.2 和 79.1。顺着果汁折射仪里的明暗交界，一列列读懂蔗糖刻度、葡萄汁的糖含量和入口的甜。",
     "d": "chemistry"
   },
   "/chemistry/methods/x-ray-crystallography": {

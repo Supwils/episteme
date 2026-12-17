@@ -349,6 +349,11 @@
     "e": "一份民权运动募款广告引发了 50 万美元的赔偿判决。1964 年美国最高法院撤销该判决，规定公职人员就有关其履职的诽谤性虚假陈述索赔时，须证明陈述者明知其虚假，或罔顾其真假。",
     "d": "political-science"
   },
+  "/political-science/institutions/new-zealand-2011-two-referendum-questions": {
+    "t": "赞成保留，为什么还要选个替代方案？",
+    "e": "新西兰一张公投票上有两道题。先用全国总数算出至少有多少保留派选了备选制度，再把遮住的交叉表打开。",
+    "d": "political-science"
+  },
   "/political-science/institutions/ombudsman-institutions": {
     "t": "监察专员制度",
     "e": "1809 年瑞典议会设立司法监察专员，独立调查公民对官员滥权的投诉，这是第一个向议会负责的专职监督机构；此后监察专员制度在全球以多种形态扩散。",
@@ -392,6 +397,11 @@
   "/political-science/institutions/the-electoral-college": {
     "t": "美国选举人团制度",
     "e": "2000 年戈尔普选票多出约 54 万却输掉大选，2016 年希拉里也是如此；本篇讲选举人团的制宪起源、运作机制，以及它是扭曲民主还是保障联邦制的争论。",
+    "d": "political-science"
+  },
+  "/political-science/institutions/the-last-house-seat-2020": {
+    "t": "纽约州离美国众议院的最后一席，为什么差了八十九人",
+    "e": "2020 年人口普查后，明尼苏达州拿到第 435 席，纽约州的下一席排在第 436 位。从两张人口表算到小数点后，看看这八十九人的差距究竟指什么。",
     "d": "political-science"
   },
   "/political-science/institutions/theocracy": {

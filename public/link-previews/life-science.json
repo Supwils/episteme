@@ -291,7 +291,7 @@
   },
   "/life-science/species/honeybee": {
     "t": "西方蜜蜂",
-    "e": "摇摆舞用身体指代不在眼前的方向和距离，但没有语法，不是语言。雷达支持招募蜂读到了矢量，蜂群崩溃却没有被证明的单一病因，而是互相放大的多重压力。",
+    "e": "一只采集蜂回巢跳舞，同伴怎样知道往哪里飞？比较摇摆跑、真实航迹和新巢址的集体选择，看看一支舞能把消息送多远。",
     "d": "life-science"
   },
   "/life-science/species/horseshoe-crab": {
@@ -684,6 +684,11 @@
     "e": "当代生物多样性危机有三类观察：已经发生的灭绝、未来受威胁的物种、现存种群的数量变化。把它们与各自的取样范围和时间窗口一起看，才能和地质历史上的五次大灭绝比较。",
     "d": "life-science"
   },
+  "/life-science/knowledge-base/植物生物学--chrysanthemums-count-from-dusk": {
+    "t": "夜里给菊花开一会儿灯，它怎么反倒晚开花",
+    "e": "把两条一样长的夜晚画在纸上，分别在午夜和临近天亮时添一道红光。菊花的叶子在等哪一个时刻，枝梢又是怎么得到消息的？",
+    "d": "life-science"
+  },
   "/life-science/knowledge-base/植物生物学--how-redwoods-supply-their-highest-leaves": {
     "t": "红杉的叶子离地面一百米，树顶从哪里得到水？",
     "e": "从加州红杉树冠实测出发，看蒸腾如何牵动树内水柱，以及树高和海雾怎样改变最上层叶片的供水。",
@@ -692,6 +697,11 @@
   "/life-science/knowledge-base/植物生物学--what-trees-recover-before-autumn-leaves-fall": {
     "t": "秋叶变黄快要掉下来时，树已经从叶子里收回了什么？",
     "e": "叶绿素减少的同时，一些氮和磷正在被运回枝干。在美国和日本的落叶植物研究中，颜色怎样提供线索，又为什么不能代替营养测量？",
+    "d": "life-science"
+  },
+  "/life-science/knowledge-base/植物生物学--when-a-tree-ring-goes-missing": {
+    "t": "同一块木头，上面三圈，下面怎么有四圈",
+    "e": "顺着一条逐渐变细的年轮往前找，看看它在哪里消失。再把两棵树的宽窄次序排在一起，给一段屋梁上的木纹找回日历。",
     "d": "life-science"
   },
   "/life-science/knowledge-base/植物生物学--why-raindrops-roll-dirt-off-lotus-leaves": {
@@ -707,6 +717,11 @@
   "/life-science/knowledge-base/生态学--how-sea-otters-slowed-salt-marsh-erosion": {
     "t": "海獭回来吃螃蟹，为什么盐沼的泥岸也退得慢了？",
     "e": "加州埃尔克霍恩河口的长期观测与野外对照，把海獭吃蟹、蟹洞、植物根和溪岸侵蚀连接成一条因果链。",
+    "d": "life-science"
+  },
+  "/life-science/knowledge-base/生态学--white-storks-cross-gibraltar": {
+    "t": "白鹳已经到了海边，为什么还要转几圈",
+    "e": "一群白鹳离开欧洲海岸时平均在海面上七百多米，飞抵非洲时只剩三百多米。把迁徙地图竖起来，才看得见过海以前在陆地上绕的弯有什么用。",
     "d": "life-science"
   },
   "/life-science/knowledge-base/生态学--共生": {
@@ -852,6 +867,16 @@
   "/life-science/knowledge-base/肠道微生物组": {
     "t": "肠道微生物组",
     "e": "肠道微生物参与消化、免疫训练和肠脑通讯，无菌小鼠的异常行为可被特定细菌部分逆转。情绪障碍里的菌群差异多半仍是相关；粪菌移植的明确成功集中在艰难梭菌，不能当成万能疗法。",
+    "d": "life-science"
+  },
+  "/life-science/knowledge-base/进化专题--bee-dances-over-water": {
+    "t": "同样飞过一百米，蜜蜂为什么把湖面那一段跳短了",
+    "e": "一只小船把喂食盘从岸边往岛上送去。跟着盘子走的蜜蜂回到巢脾上，摇摆跑的时长忽然加得慢了。绕到湖边再飞一次同样长的路，结果会怎样？",
+    "d": "life-science"
+  },
+  "/life-science/knowledge-base/进化专题--desert-ant-distance-on-stilts": {
+    "t": "给沙漠蚁穿上高跷，它会到哪里找家",
+    "e": "食物离巢十米。只在回程踩高跷的那组沙漠蚁，搜索中心的中位数落在十五米开外。下一趟来回都踩着高跷，这个数又回到了十米附近。把两次出门和两次回程并排看，才知道这双长腿改变了什么。",
     "d": "life-science"
   },
   "/life-science/knowledge-base/进化专题--how-bumblebees-detect-floral-electric-fields": {

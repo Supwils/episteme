@@ -39,6 +39,11 @@
     "e": "2023 年 12 月 27 日，纽约时报在纽约南区起诉微软与 OpenAI，此后同类诉讼并入多地区诉讼 25-md-3143。双方已提交即决判决动议，本案尚无终局版权判决。",
     "d": "literature"
   },
+  "/literature/narrative-basics/alice-unsigned-letter": {
+    "t": "爱丽丝听完那首诗，国王怎么就认出了馅饼？",
+    "e": "白兔从一张纸上读出二十四行诗。诗里有你、有我、有他们，还有一个、两个、三个，却没有一个馅饼。沿着国王的手指，看看一张桌子怎样帮他把故事讲圆。",
+    "d": "literature"
+  },
   "/literature/narrative-basics/don-quixote-inn-as-castle": {
     "t": "堂吉诃德把客栈当城堡，店主为什么陪他演下去？",
     "e": "堂吉诃德把猪倌的号声听成城堡的迎客信号。店主起先为了取乐答应给他授封，后来为免再出乱子提前行礼。次一章，骑士带着新身份出门，一句誓言就让他放心离开。",
@@ -74,6 +79,11 @@
     "e": "《韩非子》的楚人为什么答不出来？从两次夸口、一次反问和一句收尾出发，看事件怎样相接、人物怎样显露、阻力又怎样改变下一步。",
     "d": "literature"
   },
+  "/literature/narrative-basics/saki-open-window-two-stories": {
+    "t": "《敞开的窗户》里，客人为什么先看讲故事的人？",
+    "e": "窗外走来三个人和一条狗。客人隔着窗看见了什么，屋里人又怎样解释他拔腿就跑？对照萨基笔下两次讲故事的时机，看看一件白雨衣从胳膊挪到肩头，谁有机会察觉。",
+    "d": "literature"
+  },
   "/literature/narrative-basics/time-and-narrative-order": {
     "t": "时间与叙述次序",
     "e": "从一把钥匙的事件表区分次序、时长与频率，再对照《奥德赛》的席间讲述和《三国演义》第七回，练习定位插入的旧事与中断点。",
@@ -82,6 +92,11 @@
   "/literature/narrative-basics/what-is-a-story": {
     "t": "故事是什么",
     "e": "“有个人想回家，海神不让他靠岸”会让人问后来呢，“昨天下了三小时雨”不会。海德与西梅尔 1944 年的动画实验显示，连几何图形一旦显得在追逐阻拦，也会被讲成故事。",
+    "d": "literature"
+  },
+  "/literature/poetics-and-form/bai-juyi-three-pauses-on-the-river": {
+    "t": "《琵琶行》里，弦停了三回，谁在等谁？",
+    "e": "江上有人问话，船中乐声忽停。随后一曲弹到半途，又静了片刻。等到真的曲终，白居易却写起别的船。沿着八十八句诗，看三处安静怎样把话从一个人手里递给另一个。",
     "d": "literature"
   },
   "/literature/poetics-and-form/dolls-house-two-letters": {
@@ -107,6 +122,11 @@
   "/literature/poetics-and-form/genre-as-contract": {
     "t": "文类是一种约定",
     "e": "书被放进“言情”或“恐怖”的格子，读者还没翻开就知道该怎样读。文类不像“哺乳动物”那样的自然种类，更像写读双方默许的合同：违约能被认出来，正说明合同先在。",
+    "d": "literature"
+  },
+  "/literature/poetics-and-form/jianjia-shifting-banks": {
+    "t": "《蒹葭》里，那个人到底站在哪儿？",
+    "e": "一首诗说了六回那个人在哪儿，却很难照着画一张找人的地图。按三章八句逐行对读，再看郑玄和朱熹怎样在同一片水里读出相反的结果。",
     "d": "literature"
   },
   "/literature/poetics-and-form/lyric-is-not-confession": {
@@ -139,6 +159,11 @@
     "e": "从两份梗概比较行动关系，回到《诗学》辨析突转、发现、过失与观众效果，再用《安提戈涅》检验伦理冲突模型，分清历史文类、文本与具体演出。",
     "d": "literature"
   },
+  "/literature/reading-and-reception/douglass-writes-between-the-lines": {
+    "t": "同一本习字簿，道格拉斯为什么只能写在行间？",
+    "e": "一个孩子写完功课，习字簿拿给邻居看。另一个孩子这才等到动笔的机会。对读道格拉斯相隔十年的两本自传，看看后来多出来的木桶和椅子。",
+    "d": "literature"
+  },
   "/literature/reading-and-reception/fandom-and-secondary-creation": {
     "t": "粉丝与二次创作",
     "e": "1967 年的《斯波克年鉴》第一期九十页，詹金斯 1992 年的民族志反驳了粉丝即沉迷者的刻板印象。读者在做什么可以观察，权利人是否许可要看合同、平台条款与制定法。",
@@ -152,6 +177,11 @@
   "/literature/reading-and-reception/libraries-and-the-book-trade": {
     "t": "图书馆与书籍市场",
     "e": "《傲慢与偏见》初版分三卷，扉页没有印奥斯汀的姓名。沿着书的扉页、编目规则、借阅广告和购书条款，可以追出一本书如何被识别、找到和读到。",
+    "d": "literature"
+  },
+  "/literature/reading-and-reception/pemberley-two-portraits": {
+    "t": "在彭伯里，伊丽莎白为什么要看两幅达西的画像？",
+    "e": "壁炉上方的小像引出一场盘问，楼上的大画却让伊丽莎白想起达西曾怎样看她。沿《傲慢与偏见》第四十三章的参观路线，重读一幅画、一个笑容和一份出人意料的钓鱼邀请。",
     "d": "literature"
   },
   "/literature/reading-and-reception/school-canon-and-exams": {
@@ -184,6 +214,11 @@
     "e": "用一份明确自拟的码头短篇、三个编辑改动与一段待修评论，依次练习事件排序、声音辨认、版本比较和证据论证，最后写出可以被讨论的短评。",
     "d": "literature"
   },
+  "/literature/theory-and-method/hamlet-closet-ghost": {
+    "t": "哈姆雷特先问母亲看见什么，还是先问听见什么？",
+    "e": "1603 年和 1623 年的两份印本，把哈姆雷特问母亲的两个问题排成了相反的顺序。对着台词排一次戏，看看一件长袍、一扇门和一句简短的回答怎样改变观众的处境。",
+    "d": "literature"
+  },
   "/literature/theory-and-method/intertextuality-is-not-plagiarism": {
     "t": "互文不是抄袭",
     "e": "互文描述用典、戏仿和续写，抄袭涉及冒充他人成果，版权则涉及另一套法律判断。克里斯蒂娃在1960年代借巴赫金的对话提出这个词。热奈特为跨文本关系再作分类。一次戏仿可以同时是互文，并在版权期内越界。",
@@ -197,6 +232,11 @@
   "/literature/theory-and-method/reception-aesthetics": {
     "t": "接受美学",
     "e": "姚斯 1967 年在康斯坦茨的就职演讲要改的是文学史写法：在生产与再现之外补上接受与效果这一维。“读者接管作品”是后来的升级，不是这份研究纲领本身。",
+    "d": "literature"
+  },
+  "/literature/theory-and-method/snow-behind-shonagons-blind": {
+    "t": "《枕草子》里，清少纳言为什么没有念出那句诗？",
+    "e": "问的是香炉峰上的雪，回答却要动屋里两样东西。从白居易枕边的钟声，读到《枕草子》里也知道这句诗的旁人。",
     "d": "literature"
   },
   "/literature/theory-and-method/textual-criticism": {
@@ -244,6 +284,11 @@
     "e": "1967 年南美出版社在布宜诺斯艾利斯推出《百年孤独》，初版八千册，拉巴萨英译本 1970 年出版。“爆炸”首先是一场可核对的出版与翻译事件，而不是大陆终获承认。",
     "d": "literature"
   },
+  "/literature/world-traditions/luxun-hometown-invitation": {
+    "t": "《故乡》里，水生什么时候约了宏儿去玩？",
+    "e": "闰土小时候请“我”夏天到海边去，许多年后，水生也约了宏儿。头一回，读者听见孩子亲口说出一整天的打算。第二回，船已经开了，我们才知道这件事。",
+    "d": "literature"
+  },
   "/literature/world-traditions/odyssey-olive-tree-bed": {
     "t": "《奥德赛》重逢时，佩涅洛佩为什么让人搬床？",
     "e": "佩涅洛佩让人把婚床挪出房间，奥德修斯却讲起橄榄树就在床柱底下扎根。对照第二十三卷的说话、相拥与海难比喻，追问辨认身份和重获亲近分别发生在什么时候。",
@@ -262,6 +307,11 @@
   "/literature/world-traditions/south-asian-epic-and-poetics": {
     "t": "南亚史诗与诗学",
     "e": "加德满都一份梵语贝叶本的题记写纪元一〇七六年，换算因纪年而异。从这片贝叶、蚁垤的四个八音节诗节和泰米尔短诗的红土，理解史诗、舞台和诗歌如何留下可查的证据。",
+    "d": "literature"
+  },
+  "/literature/world-traditions/three-mornings-of-shahrazad": {
+    "t": "《一千零一夜》的第三晚，谁偏要听昨天的故事？",
+    "e": "妹妹开口求一个故事，国王却点了篇名。循着加朗法译本连读三个天亮，看看谁先想听下去，谁到白天还不知道女儿能不能活。",
     "d": "literature"
   }
 }

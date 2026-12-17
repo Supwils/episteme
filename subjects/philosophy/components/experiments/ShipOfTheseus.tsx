@@ -113,27 +113,21 @@ export default function ShipOfTheseus() {
                   width={plank.width}
                   height={plank.height}
                   rx={2}
-                  animate={{
-                    fill: plank.original ? "var(--color-accent-sage)" : "var(--color-accent-gold)",
-                    opacity: plank.original ? 0.8 : 0.6,
-                  }}
-                  transition={{ duration: 0.3 }}
-                  stroke={plank.original ? "var(--color-accent-sage)" : "var(--color-accent-gold)"}
-                  strokeWidth={0.5}
+                  fill={plank.original ? "var(--pair-cool)" : "var(--pair-warm)"}
+                  stroke={plank.original ? "var(--pair-cool)" : "var(--pair-ink)"}
+                  strokeWidth={1}
                 />
                 {!plank.original && (
-                  <motion.text
+                  <text
                     x={plank.x + plank.width / 2}
-                    y={plank.y + plank.height / 2 + 3}
+                    y={plank.y + plank.height / 2 + 4}
                     textAnchor="middle"
-                    fill="var(--color-bg-deep)"
-                    fontSize="8"
+                    fill="var(--pair-ink)"
+                    fontSize="11"
                     fontFamily="var(--font-mono)"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
                   >
                     新
-                  </motion.text>
+                  </text>
                 )}
               </motion.g>
             ))}
@@ -154,11 +148,11 @@ export default function ShipOfTheseus() {
 
         <div className="mt-4 grid grid-cols-3 gap-3">
           <div className="rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] p-3 text-center">
-            <p className="font-display text-xl text-[var(--color-accent-sage)]">{originalCount}</p>
+            <p className="font-display text-xl text-[var(--pair-cool)]">{originalCount}</p>
             <p className="font-mono text-[9px] text-[var(--color-fg-muted)]">原始木板</p>
           </div>
           <div className="rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] p-3 text-center">
-            <p className="font-display text-xl text-[var(--color-accent-gold)]">{replacedCount}</p>
+            <p className="font-display text-xl text-[var(--pair-warm)]">{replacedCount}</p>
             <p className="font-mono text-[9px] text-[var(--color-fg-muted)]">已替换</p>
           </div>
           <div className="rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] p-3 text-center">
@@ -176,14 +170,12 @@ export default function ShipOfTheseus() {
                 <motion.div
                   className="h-full rounded-full"
                   animate={{ width: `${(replacedCount / totalPlanks) * 100}%` }}
-                  style={{ backgroundColor: "var(--color-accent-gold)" }}
+                  style={{ backgroundColor: "var(--pair-warm)" }}
                   transition={{ duration: 0.3 }}
                 />
               </div>
               <p className="mt-2 text-xs text-[var(--color-fg-muted)]">
-                {replacedCount === totalPlanks
-                  ? "所有木板都已替换。这还是原来的船吗？"
-                  : `点击绿色木板逐一替换。已替换 ${replacedCount}/${totalPlanks}。`}
+                {`已替换 ${replacedCount}/${totalPlanks}。继续点尚未替换的木板。`}
               </p>
             </motion.div>
           )}
@@ -201,6 +193,12 @@ export default function ShipOfTheseus() {
               如果不是，它从哪一块木板开始变成了新船？
             </p>
           </motion.div>
+        )}
+
+        {replacedCount === 0 && (
+          <p className="mt-4 text-xs text-[var(--color-fg-muted)]">
+            点一块木板，换成新的。换过的木板上会标出「新」。
+          </p>
         )}
 
         <div className="mt-4 flex gap-3">

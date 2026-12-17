@@ -29,6 +29,11 @@
     "e": "激光雷达只能剥掉植被、看见地表起伏，不能穿透土壤，雨林下的密度重估仍要地面验证。高程异常可能是地质过程，人口估算带着数量级的不确定，吴哥衰落也是旱涝与水利失修叠合。",
     "d": "human-history"
   },
+  "/human-history/source-analyses/a-million-pagodas-and-one-missing-scroll": {
+    "t": "一百万座小塔，有多少卷印好的经文",
+    "e": "奈良国立博物馆两座八世纪木塔，一件附经卷，另一件没有。从塔底墨书、官修史书的数字和印迹里的重影，重读百万塔陀罗尼的制作与流传。",
+    "d": "human-history"
+  },
   "/human-history/source-analyses/belitung-shipwreck-dated-bowl": {
     "t": "沉船上的一只碗，能告诉我们船是哪年开的吗？",
     "e": "印尼勿里洞沉船出水了一只刻着宝历二年纪年的长沙窑碗。一起看碗上的字、船木测年和成摞货物，可以分辨它们各自能说明多少年代和航线信息。",
@@ -42,6 +47,11 @@
   "/human-history/source-analyses/dejima-factory-day-registers": {
     "t": "出岛商馆的日簿，记录了怎样一道对外边界？",
     "e": "荷兰商馆迁到长崎出岛后，管桥的人、传话的通事和办理交接的馆长都进入日簿。连船遇风返港，也让同一份记录多出一个版本。",
+    "d": "human-history"
+  },
+  "/human-history/source-analyses/did-mansa-musa-sit-down-in-cairo": {
+    "t": "曼萨·穆萨在开罗，究竟有没有坐下来",
+    "e": "接待官说，埃及苏丹起了半个身，邀马里君主坐在身旁。另一位史家却让客人站到告辞。跟着一场觐见里的口译、耳语和座次，听清乌马里的记述中有几个人在说话。",
     "d": "human-history"
   },
   "/human-history/source-analyses/domesday-book-source-analysis": {
@@ -59,9 +69,24 @@
     "e": "对读敦煌祈愿与历书合卷、道真愿文和《金刚经》印本，分清一件写本怎样制作、改用、入洞和编目。",
     "d": "human-history"
   },
+  "/human-history/source-analyses/haitian-declaration-filed-as-a-map": {
+    "t": "海地的独立宣言，怎么进了地图档案",
+    "e": "一封在牙买加留存的信提到刚下印机的纸，旁边却只找到手抄件。从这处落差追到两种政府印本，再读三次落款、两个地名和一处两版共有的错字。",
+    "d": "human-history"
+  },
   "/human-history/source-analyses/magna-carta-source-analysis": {
     "t": "《大宪章》史料剖析",
     "e": "对读 1215 年宪章、执行令与 1297 年成文法，追踪自由人、寡妇、男爵与森林条款怎样划定保障范围，以及后世如何重新解释司法承诺。",
+    "d": "human-history"
+  },
+  "/human-history/source-analyses/marshallese-stick-chart-in-two-lessons": {
+    "t": "一张没有贝壳的马绍尔海图，岛屿在哪里",
+    "e": "七根竖条、四根横条和三道弧线，哪一处是岛？把博物馆里的棒图放回师徒授课的场面，再跟随一趟有航迹可查的往返航行，辨认模型、海浪与领航者的判断。",
+    "d": "human-history"
+  },
+  "/human-history/source-analyses/miwnay-and-shayn-in-the-margin": {
+    "t": "母亲已经落款，女儿在页边又写了什么",
+    "e": "一封粟特文家书，背面写着女儿寄给父亲，正面开口却是妻子写给丈夫。把页边几行和另一封给外祖母的信放在一起，才听清敦煌这户人家为回程找过哪些人。",
     "d": "human-history"
   },
   "/human-history/source-analyses/nansen-identity-certificate-stamps": {
@@ -84,9 +109,29 @@
     "e": "从孟斐斯祭司法令、碑上三段残文和十九世纪的摹本出发，读懂罗塞塔石碑能为埃及文字破译提供什么、哪些读法还要到别处检验。",
     "d": "human-history"
   },
+  "/human-history/source-analyses/rye-loans-in-weimar-germany": {
+    "t": "债券上写着黑麦，到了付息日领什么？",
+    "e": "一张券写着十磅黑麦，另一份文件说一年利息值五磅黑麦。顺着一九二二年公布的付息办法，找出谁报价、何时停算，最后柜台上递过来的究竟是什么。",
+    "d": "human-history"
+  },
   "/human-history/source-analyses/songo-mnara-glass-beads": {
     "t": "斯瓦希里港城的玻璃珠，在哪里变成珠子？",
     "e": "松戈姆纳拉出土的折叠玻璃珠，可能用远道而来的玻璃在东非沿岸制成。探方里的瑕疵珠、玻璃管和彩线成分，怎样支持这个推断？",
+    "d": "human-history"
+  },
+  "/human-history/source-analyses/turin-strike-papyrus-upside-down": {
+    "t": "罢工的记录，为什么有一段写倒了",
+    "e": "埃及王墓工匠走过岗哨，追讨迟迟未到的口粮。沿着都灵纸草的正反两面找他们的去向，会先后读到一名书吏的死讯、一份财物清单和几行倒过来的字。",
+    "d": "human-history"
+  },
+  "/human-history/source-analyses/two-entries-for-emily-davison": {
+    "t": "一九一一年普查之夜，为什么有两个艾米莉",
+    "e": "一位妇女参政运动者在议会过夜，普查表上的地址变成一句发现她经过的说明。再读两户人家的删线、签名和下院的追问，看一项力求人人只数一次的制度怎样记录反对它的人。",
+    "d": "human-history"
+  },
+  "/human-history/source-analyses/two-ways-to-reckon-fifteen-at-inkawasi": {
+    "t": "辣椒筐里的一笔减法，为什么到了走廊就倒过来",
+    "e": "秘鲁一处印加仓储遗址里，两副结在一起的绳账，数目却和门外另两副更相近。沿垂绳读出反复出现的十五，再看两笔差一的账，试问能从算术推到哪一项实物。",
     "d": "human-history"
   },
   "/human-history/source-analyses/ur-copper-complaint": {
@@ -416,7 +461,7 @@
   },
   "/human-history/knowledge/古代文明--古埃及": {
     "t": "古埃及",
-    "e": "古埃及不是停滞在金字塔与木乃伊里的文明，而是制度与宗教都在变动的漫长历史。金字塔只属于古王国，建造者主要是领取报酬的自由劳动者，而非奴隶。",
+    "e": "从古王国的吉萨金字塔到新王国的王墓工地，埃及人留下了面包模具、缺勤名单和追讨口粮的记录。对读这些物证与文书，可以看出王权怎样调动资源，也能追到工人家中一天的变故。",
     "d": "human-history"
   },
   "/human-history/knowledge/古代文明--腓尼基": {

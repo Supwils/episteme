@@ -114,6 +114,11 @@
     "e": "污名是属性、刻板期待与权力相连的社会关系。通过照护空档的招聘案例，区分信息处境、互动贬损、制度排除和预期歧视，并说明不同证据各能支持什么判断。",
     "d": "sociology"
   },
+  "/sociology/concepts/the-show-someone-wanted-to-see": {
+    "t": "票都免费送了，为什么想看戏的人还是没来？",
+    "e": "一张演出票被留在信封里。美国综合社会调查追问没看成的那一场，发现「没人陪我去」有两个不同的百分数。沿着问卷走一遍，就知道这两句话各能帮剧场做什么决定。",
+    "d": "sociology"
+  },
   "/sociology/concepts/wikipedia-teahouse-first-reply": {
     "t": "第一次编辑之后，维基百科怎样留住新人",
     "e": "把英语维基百科的撤回日志与茶馆邀请研究放在一起，理解开放社区怎样在维护条目的同时接纳新人。",
@@ -166,7 +171,7 @@
   },
   "/sociology/institutions/demography-and-aging": {
     "t": "人口学与老龄化",
-    "e": "2023 年韩国总和生育率降到 0.72，2022 年中国人口首次负增长；人口学重心已从“如何刹车”转向收缩与老化，生育下降更多指向结构约束。",
+    "e": "把出生人数、总和生育率和年龄结构放在一起读，解释为什么生育率下降后人口仍可能增长，以及老年抚养比能告诉我们多少养老金压力。",
     "d": "sociology"
   },
   "/sociology/institutions/digital-platform-society": {
@@ -201,12 +206,17 @@
   },
   "/sociology/institutions/migration-and-diaspora": {
     "t": "迁移与离散",
-    "e": "2020 年全球国际移民约 2.81 亿，仅占世界人口 3.6%，而中国农民工 2023 年达 2.98 亿；迁移嵌在战争、土地、劳动与政策结构之中，常是跨国多地的。",
+    "e": "迁移可能改变工作地、日常住处和家庭分工。国际移民、外出务工者与进城居住者各按什么条件统计，同一个人为何可以在几地维持生活？",
     "d": "sociology"
   },
   "/sociology/institutions/mumbai-dabbawala-lunch-by-rail": {
     "t": "孟买午餐盒怎样赶在午饭前到桌上",
     "e": "从孟买送餐员的田野记录出发，看家庭厨房、通勤铁路和互相交班怎样支撑一顿到点的午饭。",
+    "d": "sociology"
+  },
+  "/sociology/institutions/one-birthday-and-a-bedroom-short": {
+    "t": "没有搬家，只过了一个生日，怎么就少了一间卧室？",
+    "e": "同样两间卧室，同样一家四口，孩子到了十岁，住房表上的数字可能从零变成负一。顺着英格兰与威尔士人口普查的规则，看谁被数进居住拥挤的家庭。",
     "d": "sociology"
   },
   "/sociology/institutions/profession-is-a-closure": {
@@ -249,9 +259,24 @@
     "e": "福利国家的核心是组织风险而非施舍：第一套社会保险出自镇压社会民主党的俾斯麦；本篇还讨论贝弗里奇、埃斯平-安德森的三个世界与筹资逻辑。",
     "d": "sociology"
   },
+  "/sociology/institutions/which-empty-homes-are-for-rent": {
+    "t": "日本统计出九百万套空房，找住处的人能租到多少？",
+    "e": "一套公寓亮着三扇窗，隔壁还有一户无人入住。顺着日本住宅调查的分类，查清空房、招租的房、整栋空楼，以及一套房已空多久各要怎样数。",
+    "d": "sociology"
+  },
+  "/sociology/institutions/who-owns-the-household-phone": {
+    "t": "全家轮着用一部手机，调查员把它记在谁名下？",
+    "e": "一户人家两张电话卡、一部手机，两个人都打过电话。印度电信调查会记下几个人有手机？顺着一条招工消息的到达时间，看清设备、使用和机会之间差在哪里。",
+    "d": "sociology"
+  },
   "/sociology/institutions/work-and-labor-organizations": {
     "t": "工作、劳动与组织生活",
     "e": "社会学追问工作如何组织时间、身体、身份与尊严：从工厂纪律、马克思的异化与布雷弗曼的劳动过程，到无偿照护、不稳定就业与算法监控。",
+    "d": "sociology"
+  },
+  "/sociology/methods/a-voice-on-the-phone-and-a-box-on-the-screen": {
+    "t": "电话里说「非常满意」，换成自己填表会选哪一格？",
+    "e": "皮尤研究中心把平时上网答题的人随机分到电话和网页两边。问起家庭生活，最高一档的差距有十八个百分点。把前两档合在一起，差距又小了许多。",
     "d": "sociology"
   },
   "/sociology/methods/coleman-report-educational-opportunity-analysis": {
@@ -277,6 +302,11 @@
   "/sociology/methods/content-analysis": {
     "t": "内容分析",
     "e": "从选取新闻、划定编码单位到评估一致性，用两种分母和一张列联表说明内容分析怎样支持对报道框架的判断。",
+    "d": "sociology"
+  },
+  "/sociology/methods/counting-who-the-census-missed": {
+    "t": "两份名单都没有的人，怎么知道漏了几个",
+    "e": "从一块街区两次点名的重合人数，追到美国人口普查的遗漏、重复和插补，再看英格兰和威尔士怎样处理两次都难以接触的住户。",
     "d": "sociology"
   },
   "/sociology/methods/ethnography": {
@@ -314,6 +344,11 @@
     "e": "重读350家雇主的现场审计：区分履历信号与真实监禁、组内轮换与种族组间比较，复算绝对和相对差，保留交互及17%对14%差异的不确定性，限定初始回应与外推。",
     "d": "sociology"
   },
+  "/sociology/methods/reading-a-period-life-table": {
+    "t": "过了六十五岁生日，预期寿命怎么反倒长了",
+    "e": "同一张表上，出生时预期寿命为 74.74 年，活到 65 岁却平均还有 17.48 年。沿着一列逐年减少的人数，算一算两次平均到底在算谁。",
+    "d": "sociology"
+  },
   "/sociology/methods/research-ethics-and-positionality": {
     "t": "研究伦理与位置性：谁在被研究，谁在研究",
     "e": "研究伦理问两件事：研究者能对研究对象做什么，凭什么位置描述他们；从塔斯基吉、贝尔蒙报告与 IRB，到米尔格兰姆、津巴多与原住民数据主权。",
@@ -332,6 +367,21 @@
   "/sociology/methods/survey-research": {
     "t": "调查研究",
     "e": "调查研究靠可检验的抽样、测量与统计推断把个体回答转为群体知识；有偏的十万人样本可能比严格抽样的一千人更误导，措辞与访谈情境也会制造答案。",
+    "d": "sociology"
+  },
+  "/sociology/methods/three-answers-that-add-up-to-six": {
+    "t": "两个人的孤独都得了六分，究竟哪道题答得一样？",
+    "e": "有人常常缺个伴，却从不觉得受冷落。有人三道题都选有时候。拆开英格兰社区生活调查的六分，再看为什么调查员把「孤独」两个字留到最后才问。",
+    "d": "sociology"
+  },
+  "/sociology/methods/when-childcare-overlaps-with-dinner": {
+    "t": "一边做晚饭一边看孩子，这半小时归谁",
+    "e": "从晚饭前的一小时读美国时间利用调查。看访员如何问出一份日记里的第二项责任，为什么休闲栏也记录着照护，以及哪些时间不能重复相加。",
+    "d": "sociology"
+  },
+  "/sociology/methods/where-a-migrant-worker-crosses-the-line": {
+    "t": "每晚都回家吃饭，怎么也算外出务工？",
+    "e": "中国2025年外出农民工比上年多135万人，跨省流动的却少了75万人。从乡镇边界、工作地点和年末住址三处，读出一份调查里的不同去向。",
     "d": "sociology"
   },
   "/sociology/thinkers/anthony-giddens": {

@@ -11,7 +11,7 @@ tags: ["向量分析", "线积分", "面积分", "格林"]
 related: ["stokes-theorem", "divergence-theorem", "fundamental-theorem-of-calculus"]
 difficulty: "中等"
 status: published
-updated: 2026-12-06
+updated: 2026-12-12
 ---
 
 ## 定理陈述
@@ -153,6 +153,18 @@ $$\oint_{\partial D} \mathbf{v} \cdot d\mathbf{r} = \iint_D (\nabla \times \math
 
 阿姆斯勒机构还提醒我们：面积公式对边界光滑性要求很低——分段光滑甚至折线多边形就够用，这与离散鞋带公式一脉相承。仪器误差主要来自描迹偏离与轮轴滑动，而不是对内部做了何种剖分；这与定理把内部贡献全部压到边界上的数学结构完全一致。
 
+### 只给几个转角，沿边积分能不能直接算完
+
+把正向边界取成一串线段。沿着从 $(a,b)$ 到 $(c,d)$ 的一条边，写成 $x=a+t(c-a)$、$y=b+t(d-b)$，其中 $t$ 从零走到一。选面积公式的对称写法，代入以后含 $t$ 的两项正好抵消。
+
+$$
+\frac12\int_{\rm edge}(x\,dy-y\,dx)
+=\frac12\int_0^1[a(d-b)-b(c-a)]\,dt
+=\frac{ad-bc}{2}.
+$$
+
+从第一条边走到最后一条，右边就是[[area-from-a-walk-around-the-boundary|鞋带公式]]那两列交叉乘积之差的一半。取一条从 $(7,3)$ 走到 $(4,3)$ 的水平边，这个式子给 $9/2$，换成上文的 $\int x\,dy$ 却是零。为什么不矛盾？两种写法的差是全微分 $d(xy)/2$ 的积分。只走一段，终点和起点的值差未必消失。绕完一圈，每个点作过一次起点，也作过一次终点，差额才全部抵消。[OpenStax《微积分》第三卷，格林定理的面积形式](https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem)
+
 ## 格林第一与第二恒等式
 
 格林定理可以推导出两个重要的恒等式。设 $u$ 和 $v$ 是区域 $D$ 上的二阶连续可微函数：
@@ -177,11 +189,14 @@ $$\iint_D (u\nabla^2 v - v\nabla^2 u)\,dA = \oint_{\partial D}\left(u\frac{\part
 
 ## 格林定理的离散化
 
-在计算数学中，格林定理的离散化形式是**有限体积法**的核心。将区域划分为控制体积 $V_i$，对每个体积应用散度定理的二维形式：
+把平面区域分成许多多边形小格，记一格为 $V_i$，每条边 $e$ 的单位外法向为 $\mathbf n_i$。对足够光滑的场，二维散度公式给出精确关系
 
-$$\iint_{V_i} \nabla \cdot \mathbf{F}\,dA = \sum_{\text{edges}} \mathbf{F} \cdot \mathbf{n}\,\Delta s$$
+$$
+\iint_{V_i}\nabla\cdot\mathbf F\,dA
+=\sum_{e\subset\partial V_i}\int_e\mathbf F\cdot\mathbf n_i\,ds.
+$$
 
-这种方法在计算流体力学（CFD）中被广泛使用，因为它天然地保持了物理守恒律——离散化后的方程仍然精确满足质量、动量和能量守恒。
+若只在直边中点取一次值，再乘边长，就是一项数值近似。比如单位长边上法向分量沿弧长为 $s^2$，实际积分是三分之一，中点只给四分之一。有限体积法里还要做另一件事。相邻两格共享一条边，外法向相反，所以同一份数值通量要以相反符号记进两边。把两格相加，这笔内部交换便严格相消。这个离散收支能对上，和每条边的积分估得多准，是两项分别可以检查的性质。[CFD Direct，守恒与有界性](https://doc.cfd.direct/notes/cfd-general-principles/conservation-and-boundedness)
 
 在向量分析课程中，格林、斯托克斯与散度定理常被看作同一外微分陈述 $\mathrm{d}\omega$ 在不同维数下的面孔：平面 1-形式对应格林，曲面 1-形式对应斯托克斯，3 维 2-形式对应散度。记住这一点，有助于把符号记忆升级为维度记忆——换维数时，换的是形式次数与边界维数，而不是另一套无关公式。
 

@@ -17,6 +17,9 @@ import {
 import { escapeHtml } from "@/subjects/history/lib/escape-html";
 import { getAllArticles, getArticleBySlug, orderedEraKeys } from "@/lib/knowledge-base";
 import { domainCollectionCount } from "@/lib/site-stats";
+import { buildHistoryEdges } from "@/subjects/history/lib/graph-data";
+import { FIGURE_EVENT_LINKS } from "@/content/human-history/data/figure-event-links";
+import { HISTORY_EDGES } from "@/subjects/knowledge-graph/data/history-nodes";
 
 describe("history data access", () => {
   describe("getAllEvents", () => {
@@ -221,6 +224,44 @@ describe("event-relationships", () => {
   });
 
   describe("getFigureEventLinks", () => {
+    it("distinguishes policy, charters and direct participation", () => {
+      expect(getFigureLinksByEvent("人类登月")).toEqual([
+        { figureId: "肯尼迪", eventId: "人类登月", role: "influenced" },
+      ]);
+      expect(getFigureLinksByEvent("东印度公司")).toEqual([
+        { figureId: "伊丽莎白一世", eventId: "东印度公司", role: "initiated" },
+      ]);
+      expect(getFigureLinksByFigure("达尔文").map((link) => link.eventId)).toContain("进化论问世");
+      expect(getFigureLinksByEvent("一战爆发").map((link) => link.figureId)).not.toContain(
+        "爱因斯坦"
+      );
+    });
+
+    it("uses the same figure and event pairs on the graph and the article pages", () => {
+      const graph = buildHistoryEdges()
+        .filter((edge) => edge.type === "figure-event")
+        .map((edge) => edge.label);
+      const pairs = FIGURE_EVENT_LINKS.map(({ figure, eventTitle }) => `${figure} → ${eventTitle}`);
+      expect(new Set(pairs).size).toBe(pairs.length);
+      expect(getFigureEventLinks()).toEqual(
+        FIGURE_EVENT_LINKS.map(({ figure, eventTitle, role }) => ({
+          figureId: figure,
+          eventId: eventTitle,
+          role,
+        }))
+      );
+      expect(graph.sort()).toEqual(pairs.sort());
+      const shared = HISTORY_EDGES.filter(
+        (edge) =>
+          edge.source.startsWith("history:figure-") &&
+          edge.target.startsWith("history:event-") &&
+          edge.type === "hierarchy"
+      ).map((edge) => edge.relationship);
+      expect(shared.sort()).toEqual(
+        FIGURE_EVENT_LINKS.map(({ figure, eventTitle }) => `${figure} ↔ ${eventTitle}`).sort()
+      );
+    });
+
     it("returns a non-empty array", () => {
       const links = getFigureEventLinks();
       expect(links.length).toBeGreaterThan(0);

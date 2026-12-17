@@ -19,7 +19,7 @@ related:
   - risk-and-uncertainty
   - elasticity
 status: published
-updated: 2026-08-18
+updated: 2026-12-12
 ---
 
 
@@ -104,6 +104,14 @@ $$y_{it} = \beta x_{it} + \alpha_i + \varepsilon_{it}$$
 Clive Granger 和 Robert Engle 给出的出路是**协整**（cointegration）。两条各自非平稳的序列，如果它们的某个线性组合是平稳的，就说它们协整——意味着它们之间存在长期均衡关系，短期可以偏离，但会被拉回。消费与收入、现货与期货价格往往如此。Engle 与 Granger 因在时间序列分析（协整与 ARCH 波动率模型）上的贡献共享 2003 年诺贝尔经济学奖。
 
 Granger 还提出了**格兰杰因果**：若 $x$ 的历史值能改善对 $y$ 未来值的预测，就说 $x$ 格兰杰导致 $y$。需要警惕的是，这是一种**预测意义上的"因果"**，并不等同于结构因果——它告诉你时间上的领先关系，而非机制上的因果。
+
+## 把预测当天能看到的数据留下来
+
+要复原二〇二〇年八月初对美国第三季度经济的预测，先拿出当时已经发布的第二季度资料。[七月三十日的初报](https://www.bea.gov/news/2020/gross-domestic-product-2nd-quarter-2020-advance-estimate-and-annual-update)写的是实际 GDP 环比年率下降百分之三十二点九。[九月三十日的第三次估计](https://www.bea.gov/news/2020/gross-domestic-product-third-estimate-corporate-profits-revised-and-gdp-industry-annual)则写下降百分之三十一点四。一张只以季度为行名的旧表，常常看不出哪天才能读到后一项。
+
+设一个极简的预测规则，让下一季增速等于上一季增速的负一半。代入初报，得到正百分之十六点四五。代入九月版，变成正百分之十五点七。公式没变，预测时引用的信息却变了。后一个结果无法由八月初那位研究者照此规则做出来。
+
+给每条记录留两个日期，一个是经济活动所属期间，一个是公布日。按预测日筛掉尚未公布的版本，再选当时最新的可用数。[[annualized-growth-and-revised-quarterly-gdp|同一季度的三次发布]]还说明，事后评分时也得说清拿被预测季度的初报还是修订数当答案。
 
 ## 自然实验：把政策断点变成对照
 

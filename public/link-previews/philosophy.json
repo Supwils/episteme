@@ -144,6 +144,11 @@
     "e": "自由同时追问意志能否自主选择，以及社会可以把个人干涉到哪一步。一种说法认为真正的自由不是随心所欲，而是服从自己制定的法则；另一种则警告积极自由可被挪作极权的借口。",
     "d": "philosophy"
   },
+  "/philosophy/concepts/good-coins-in-a-counterfeiters-purse": {
+    "t": "安萨里为什么要从造假者的钱袋里找真金？",
+    "e": "一名熟练的兑换商把手伸进造假者的钱袋，挑出真金。等穷人来讨，他要不要交出去？同一个比喻在安萨里的书里出现两次，第二次多了一个等着回答的人。",
+    "d": "philosophy"
+  },
   "/philosophy/concepts/happiness": {
     "t": "幸福",
     "e": "幸福追问最高善究竟是感官的快乐、欲望的满足，还是潜能得以实现的活动。它在德性活动的意义上不是可以拥有的状态，而是要活出来的活动。",
@@ -207,6 +212,11 @@
   "/philosophy/concepts/moral-luck": {
     "t": "道德运气",
     "e": "道德运气指出：评价一个人，常取决于他控制不了的后果与处境，却又要求只为可控之事负责。即便自由意志之争被彻底解决，结果运气与情境运气也仍然存在。",
+    "d": "philosophy"
+  },
+  "/philosophy/concepts/one-lump-of-clay-and-every-pot": {
+    "t": "认得一团泥，就认得天下所有的罐子吗？",
+    "e": "《歌者奥义书》里一位父亲考问学成回家的儿子。几句讲泥团的话，后来让两位印度哲学家争起了一个动词。语言给罐子起了名字，还是先吩咐人去打水？",
     "d": "philosophy"
   },
   "/philosophy/concepts/other": {
@@ -344,9 +354,24 @@
     "e": "德性论先问什么样的人算好人，而不是哪一次行为符合规则、哪一种后果更好。中道不是可以逐项勾选的对照表：同一举动换一场，就可能从勇敢变成鲁莽。",
     "d": "philosophy"
   },
+  "/philosophy/concepts/what-a-student-can-say-before-knowing": {
+    "t": "说「我信」的时候，已经知道了什么？",
+    "e": "一个十六岁的学生请佛陀评断代代相传的古颂。谈话结束时，他换了一种方式表达赞同。细读巴利《中部》第九十五经，看信任在求知中能走多远。",
+    "d": "philosophy"
+  },
   "/philosophy/concepts/what-an-old-pamphlet-was-doing-with-common-sense": {
     "t": "潘恩用“常识”给小册子命名，他是在说人人都同意吗",
     "e": "细读 1776 年小册子的标题、受众和论证，说明理解历史文本为何要看它正在对谁做什么。",
+    "d": "philosophy"
+  },
+  "/philosophy/concepts/what-marti-would-reward-in-a-public-contest": {
+    "t": "何塞·马蒂想把颂诗的奖颁给谁？",
+    "e": "一位写诗的古巴人主张把竞赛的奖从颂诗转给研究本国情形的人。细读《我们的美洲》，看看他怎样一面批评照搬书本，一面请人把整个世界嫁接过来。",
+    "d": "philosophy"
+  },
+  "/philosophy/concepts/when-the-listener-becomes-the-instrument": {
+    "t": "冈仓天心讲伯牙弹琴，为什么让听众做那张琴？",
+    "e": "在《茶之书》里，伯牙让琴自己选题，牵牛花开满一座花园，客人却只看见一朵。听者与看客要为作品添上什么，才算懂得欣赏？",
     "d": "philosophy"
   },
   "/philosophy/concepts/whether-a-restored-wetland-replaces-what-was-lost": {
@@ -357,6 +382,11 @@
   "/philosophy/concepts/who-apologizes-when-an-institution-says-we": {
     "t": "机构说“我们道歉”时，谁承诺下一次会做得不同",
     "e": "从一封虚构的图书馆道歉信，理解组织怎样作出行动，也怎样与成员分别承担责任。",
+    "d": "philosophy"
+  },
+  "/philosophy/concepts/who-pays-for-the-music": {
+    "t": "大钟铸好了，谁有空来听？",
+    "e": "墨子给乐器留了一个条件，只要它像车船那样对百姓有益。荀子请读者去看一场乡饮酒礼。席间最后一个喝到酒的人，能不能帮他答复墨子？",
     "d": "philosophy"
   },
   "/philosophy/concepts/why-the-king-spared-the-ox-he-could-see": {
@@ -1159,6 +1189,11 @@
     "e": "图灵把机器能否思考换成可操作的模仿游戏：对话中能否让人分辨不出它是机器。判据一旦被当成定义就会被针对性优化，通过测试只说明判据可被优化，不是原问题已被回答。",
     "d": "philosophy"
   },
+  "/philosophy/questions/did-anyone-go-round-the-squirrel": {
+    "t": "一直看不见松鼠，算绕了它一圈吗？",
+    "e": "威廉·詹姆斯在营地遇到一场平票的争论。用两张纸片和桌上的一只杯子走一遍，就能看见两拨人各自想追踪的东西。",
+    "d": "philosophy"
+  },
   "/philosophy/questions/do-mathematical-objects-exist": {
     "t": "数学对象存在吗？",
     "e": "数学对象存在吗：语句像在断言不在时空中的东西，我们却又发现了不由人约定的事实。本文停在语义统一与可行知识论互相拆台之处，各条路线都是妥协，并没有哪一家已被证明胜出。",
@@ -1197,6 +1232,11 @@
   "/philosophy/questions/moral-realism-debate": {
     "t": "道德是客观的吗？",
     "e": "道德是客观的吗，问的不是哪个行为对，而是说某事是错的时候，究竟在陈述事实还是表达态度。本文没有裁定实在论与反实在论谁赢：否认客观价值，也不等于主张怎么都行。",
+    "d": "philosophy"
+  },
+  "/philosophy/questions/must-the-grain-seller-mention-the-other-ships": {
+    "t": "第一船粮食靠岸，商人该说出后面的船吗？",
+    "e": "罗得岛缺粮，先到的商人知道更多粮船正在途中。西塞罗让两位斯多葛派师徒替他辩论。到了阿奎那笔下，几乎同一个例子，义务却划在另一处。",
     "d": "philosophy"
   },
   "/philosophy/questions/other-minds-problem": {
@@ -1264,6 +1304,16 @@
     "e": "用同一组句子比较真与证成、实用主义的核验，以及塔尔斯基如何逐层定义给定语言的真条件。",
     "d": "philosophy"
   },
+  "/philosophy/questions/what-the-new-schoolhouse-cannot-measure": {
+    "t": "学校换了新房子，乔西的日子进步了吗？",
+    "e": "杜波依斯重访自己教过书的山村。黑板长了约两英尺，长凳依然没有靠背。把这两笔记录和一名学生的一生放在一起，进步该怎么量？",
+    "d": "philosophy"
+  },
+  "/philosophy/questions/what-was-outside-anansis-pot": {
+    "t": "阿南西打破罐子以前，谁已经有了智慧？",
+    "e": "蜘蛛想把全世界的智慧锁进一只罐子，却带着罐子爬不上树。听完两个版本，试在罐子摔碎前叫停故事，看看父亲和儿子各自知道什么。",
+    "d": "philosophy"
+  },
   "/philosophy/questions/when-a-step-limits-a-life-and-when-it-limits-a-room": {
     "t": "门口只有台阶，为什么不能据此判断一个人的生活",
     "e": "从一间会议室的入口出发，比较障碍所处的位置、特定的坏处与一个人整体生活的价值。",
@@ -1274,9 +1324,19 @@
     "e": "从苏珊·沃尔夫的道德圣人设想，区分值得赞扬的善行、必须承担的义务和个人生活的其他价值。",
     "d": "philosophy"
   },
+  "/philosophy/questions/why-an-abridgment-can-be-harder-to-read": {
+    "t": "伊本·赫勒敦嫌书太多，怎么又嫌简本太短？",
+    "e": "《历史绪论》接连抱怨两件事。学生要读的书太多，替他们节省时间的简本又太短。看看一位北非学者怎样安排第二遍课，就能找出他舍不得删掉的东西。",
+    "d": "philosophy"
+  },
   "/philosophy/questions/why-is-there-something": {
     "t": "为什么会有万物存在，而不是一无所有？",
     "e": "为什么会有万物而不是一无所有，问的不是宇宙在时间里如何演化，而是为何存在任何东西与定律。本文停在求答、视问题为非法与概率失灵几条进路并存之处，并不宣布已有终点。",
+    "d": "philosophy"
+  },
+  "/philosophy/questions/why-the-bird-at-the-banquet-refused-to-eat": {
+    "t": "《庄子》里，谁请那只鸟吃了第二次宴席？",
+    "e": "《至乐》说海鸟三日而死。《达生》讲到鸟不敢吃喝便收住了。沿着两位讲故事的人各自的担心，看看一句说对了的话还能怎样伤人。",
     "d": "philosophy"
   },
   "/philosophy/schools/african-philosophy": {

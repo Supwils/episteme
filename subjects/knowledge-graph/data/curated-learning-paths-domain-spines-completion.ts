@@ -496,6 +496,44 @@ export const COMPLETION_DOMAIN_SPINE_PATHS: readonly CuratedLearningPath[] = [
     ],
   },
   {
+    id: "arts-museum-evidence-spine",
+    scope: "domain-spine",
+    title: "从瓷罐的接缝到展厅里的说明牌",
+    question: "一件作品上，哪些痕迹来自制作，哪些是后来留下的，博物馆怎样把区别讲给观众听？",
+    steps: [
+      {
+        nodeId: "arts:joseon-moon-jar-joined-halves",
+        level: 1,
+        evidenceMode: "observation",
+        transition: "先沿月亮罐的腰部看一圈，找出上下两半瓷坯相接的地方。",
+      },
+      {
+        nodeId: "arts:laocoon-bent-arm-restoration",
+        level: 2,
+        evidenceMode: "comparative",
+        transition: "再看《拉奥孔》的肩膀，对照石膏模和版画，分辨制作时的接缝与修复时的接缝。",
+      },
+      {
+        nodeId: "arts:sunflowers-chrome-yellow-changes",
+        level: 3,
+        evidenceMode: "experimental",
+        transition: "梵高的两种铬黄会怎样变化？把颜料微样的检测结果和整幅画的成像位置对起来。",
+      },
+      {
+        nodeId: "arts:touching-the-museum",
+        level: 4,
+        evidenceMode: "comparative",
+        transition: "比较两种尺寸的胜利女神复制品，想想用手能摸到哪些差别，哪一处补配还需要说明。",
+      },
+      {
+        nodeId: "arts:exhibition-decision-workshop",
+        level: 5,
+        evidenceMode: "synthesis",
+        transition: "亲手安排一场小展，按光照预算和试展记录修改陈列，再给每句展签找到依据。",
+      },
+    ],
+  },
+  {
     id: "engineering-building-spine",
     scope: "domain-spine",
     title: "从一根杠杆到一座超级工程",

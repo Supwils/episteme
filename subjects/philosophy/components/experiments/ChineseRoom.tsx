@@ -108,14 +108,14 @@ export default function ChineseRoom() {
               height="30"
               rx="2"
               fill="var(--color-bg-elevated)"
-              stroke="var(--color-accent-gold)"
-              strokeWidth="1"
+              stroke="var(--pair-warm)"
+              strokeWidth="1.5"
             />
             <text
               x="165"
               y="80"
               textAnchor="middle"
-              fill="var(--color-accent-gold)"
+              fill="var(--color-fg-primary)"
               fontSize="9"
               fontFamily="var(--font-mono)"
             >
@@ -129,14 +129,14 @@ export default function ChineseRoom() {
               height="30"
               rx="2"
               fill="var(--color-bg-elevated)"
-              stroke="var(--color-accent-sage)"
-              strokeWidth="1"
+              stroke="var(--pair-cool)"
+              strokeWidth="1.5"
             />
             <text
               x="335"
               y="80"
               textAnchor="middle"
-              fill="var(--color-accent-sage)"
+              fill="var(--color-fg-primary)"
               fontSize="9"
               fontFamily="var(--font-mono)"
             >
@@ -212,7 +212,7 @@ export default function ChineseRoom() {
               y1="75"
               x2="225"
               y2="95"
-              stroke="var(--color-accent-gold)"
+              stroke="var(--pair-warm)"
               strokeWidth="1"
               strokeDasharray="4 2"
               animate={{ opacity: input ? pulse : 0.3 }}
@@ -223,7 +223,7 @@ export default function ChineseRoom() {
               y1="95"
               x2="310"
               y2="75"
-              stroke="var(--color-accent-sage)"
+              stroke="var(--pair-cool)"
               strokeWidth="1"
               strokeDasharray="4 2"
               animate={{ opacity: output ? pulse : 0.3 }}

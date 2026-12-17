@@ -3,7 +3,7 @@ title: "高速铁路工程：轨道、受流与系统集成"
 title_en: "High-Speed Rail: Track, Current Collection and Systems Integration"
 summary: "高速运行依赖轨道、列车、接触网与列控的配合。在无风且阻力系数近似不变时，克服空气阻力的功率约随速度三次方增长。"
 status: published
-updated: 2026-09-10
+updated: 2026-12-12
 category: 土木与建造
 order: 4
 field: 轨道交通工程 · 系统工程
@@ -12,7 +12,7 @@ evidence_modes:
   - formal-analysis
   - comparative
   - historical-reconstruction
-as_of: 2026-08
+as_of: 2026-12
 tags:
   - 高速铁路
   - 无砟轨道
@@ -43,7 +43,7 @@ related:
 
 中国在 2008 年开通京津城际，2011 年开通北京至上海约 1318 公里的京沪高铁。京沪高铁是与既有京沪线并行的客运通道。到 2025 年底，中国高铁营业里程已超过五万公里，这里用的是国内运营统计。试验速度和线路实际开行的速度仍要分别记。例如 CR450 公开资料把每小时 450 公里的试验目标与每小时 400 公里的运营目标分列。[京沪高铁首次发行招股说明书](https://www.csrc.gov.cn/csrc/c101803/c1005307/content.shtml) [国铁集团公布的年末里程](https://www.stats.gov.cn/zs/tjwh/tjkw/tjqk/zgxxb/202601/P020260105311097343534.pdf) [国家铁路局 CR450 资料](https://www.nra.gov.cn/xwzx/xwxx/xwlb/202501/t20250124_348076.shtml)
 
-## 核心机制：三个界面决定速度
+## 高速行驶时，轮轨、弓网、空气与列控怎样配合
 
 **轮轨。** 对依靠车轮驱动的列车，轮轨黏着限制能传给钢轨的牵引力，也限制车轮能传递的制动力。雨雪、落叶和钢轨表面条件都会改变这项约束。动力分散可让更多动轴分担牵引。法国 Avelia Horizon 则用两辆动力车，设计最高时速为 320 公里。轨道可以有砟或无砟。板式无砟道床免去道砟捣固，不过扣件、钢轨与路基变形仍需监测。连续焊接钢轨减少接缝冲击，也要考虑温度变化造成的应力。[阿尔斯通车型资料](https://www.alstom.com/fr/solutions/materiel-roulant/grande-vitesse/avelia-horizon-la-nouvelle-generation-de-train-grande-vitesse-deux-niveaux) [美国联邦铁路管理局无缝钢轨试验](https://railroads.fra.dot.gov/elibrary/dynamic-buckling-test-analyses-high-degree-cwr-track) [道砟捣固试验](https://railroads.fra.dot.gov/elibrary/rail-safety-improvement-through-enhanced-understanding-ballast-and-subgrade-interactions)
 
@@ -56,6 +56,16 @@ related:
 **列车控制。** 以 ETCS 为例，车载系统依据线路限速、停车或降速目标、坡度和列车制动能力监督速度。不同阈值用于提示司机、告警和介入制动。信号能缩短安全追踪间隔，实际每小时能开多少列仍需看停站、道岔冲突、折返和不同速度列车能否一起排班。某站只有一个可用站台且每列车至少占用 4 分钟时，理想上限是每小时 15 列。即使区间信号允许每 3 分钟来一列，站台占用仍限制整条走廊。这个虚构算例略去了进路和恢复余量。[欧洲铁路局 ETCS 制动曲线说明](https://www.era.europa.eu/system/files/2022-11/Introduction%20to%20ETCS%20braking%20curves.pdf)
 
 本篇解释一般原理。具体线路的速度、供电、信号与安全限值以适用规范和项目核准为准。
+
+### 轨道明明有起伏，一根直尺怎么会量出零
+
+假想一段钢轨有很缓的波浪，每 20 米重复一次。列车以每小时 216 公里行驶，每秒走 60 米，车轮在一秒里经过三轮起伏。加速到每小时 288 公里，一秒里就要经过四轮。轨道的形状一毫米也没变，送到车辆悬挂上的振动节奏已经换了。[[railway-bridge-resonance|列车过桥]]时，车上记录的起伏还会叠加桥面本身的运动。
+
+怎样量出钢轨的这道波浪？一种办法是取前后两点连成直线，看正中间的钢轨离这条弦多远。设波形是理想正弦，波峰高出平均位置 2 毫米，波谷低 2 毫米。取长 20 米的弦，两端恰好放在相邻波谷上，中点就在波峰。仪器会量出 4 毫米，是波形振幅的两倍。
+
+改用 40 米的弦。两端和中点各相隔整整一轮起伏，三个点总在同一高度。沿着钢轨移动这根弦，读数一直为零。长尺跨过更多钢轨，恰好漏掉了这道波浪。[美国联邦铁路管理局轨道几何测量报告](https://railroads.fra.dot.gov/sites/fra.dot.gov/files/2023-08/Track%20Geometry%20Report%20Lit%20Survey.pdf)
+
+这就是为什么两份轨检报告都写着“毫米”，对照前还得找出采用的弦长、测点位置与滤波方式。要用轨检记录解释乘客在车里的感觉，则还要找回列车当时的速度。
 
 ### 一件转向架最薄的地方，是否就是最早裂开的地方
 

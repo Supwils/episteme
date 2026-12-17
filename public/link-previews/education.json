@@ -49,6 +49,11 @@
     "e": "效度是对具体分数解释和用途的论证。用评分相关为一却相差十分、构念遗漏与无关负担等反例，说明精度、群体比较、后果和新用途各需什么证据，避免把一项技术结果扩成万能资格。",
     "d": "education"
   },
+  "/education/assessment-and-equity/when-two-scores-differ": {
+    "t": "两份成绩单相差十分，差距有多可靠",
+    "e": "同一门测验中，两对考生都相差十分。一对的差距超过指南给出的误差范围，另一对却没有。沿着四张公开表格，看看成绩单把哪些不确定性留在了纸外。",
+    "d": "education"
+  },
   "/education/cognition-and-memory/classroom-evidence-casebook": {
     "t": "一堂课的证据案卷：答对之后还要看什么",
     "e": "跟随一堂虚构的平均速率课，从初始答案、样例与提示，到独立作答、一周后保持和新情境应用，逐步判断证据支持什么，并据错误选择下一项教学比较。",
@@ -57,6 +62,16 @@
   "/education/cognition-and-memory/desirable-difficulty-is-a-condition": {
     "t": "必要难度：费力何时会帮助学习",
     "e": "交错体积题在练习时拖低正确率，却在一周后的同类新题上提高成绩。用两项原始实验辨认练习顺序、反馈时点和测验条件怎样改变学习结果。",
+    "d": "education"
+  },
+  "/education/cognition-and-memory/learning-to-tell-painters-apart": {
+    "t": "怎样认出从未见过的一幅画是谁画的",
+    "e": "十二位画家各拿出十幅画，六幅用来熟悉风格，四幅留作测验。换一换展出的顺序，能看出等待和比较各自给学习带来了什么。",
+    "d": "education"
+  },
+  "/education/cognition-and-memory/market-arithmetic-and-school-maths": {
+    "t": "在菜摊会找零，换成算式还会算吗",
+    "e": "八百克土豆、一千四百克洋葱，付两百卢比要找回多少？加尔各答和德里的研究把现场交易、口述题和笔算放在一起，追问一种算法怎样走到另一种场合。",
     "d": "education"
   },
   "/education/cognition-and-memory/memory-spacing-and-transfer": {
@@ -119,6 +134,11 @@
     "e": "墨西哥普罗格雷萨计划将部分现金补助与上学和预防保健挂钩。村级分期评估发现，纳入计划后初中入学率上升，幅度大于小学。出勤率、完成年级和学习成绩各有自己的测量与分母。",
     "d": "education"
   },
+  "/education/comparison-and-policy/ohio-asap-college-completion": {
+    "t": "一项为期三年的大学助学计划，为什么要跟踪八年",
+    "e": "俄亥俄州三所社区学院把学费减免、教材补助和学业顾问放在一起。追踪十六个学期，看看学生是提前毕业，还是原本可能中途退出的人也读到了终点。",
+    "d": "education"
+  },
   "/education/comparison-and-policy/pisa-is-not-civilization": {
     "t": "PISA 的分数代表谁",
     "e": "用 PISA 2022 数学公开题、覆盖率和名次区间，读懂一张国际测评表代表的是哪些学生、怎样的表现，以及分数能为政策提供什么。",
@@ -137,6 +157,11 @@
   "/education/comparison-and-policy/summer-setback-is-not-one-number": {
     "t": "夏季下滑不是一个数字",
     "e": "巴尔的摩追踪曾发现暑期扩大成绩差距，后来的量尺重析解释了季节比较为何会变。把这个结果与跨州测验和暑期寄书试验对读，就能分清成绩下降、差距变化与干预效果。",
+    "d": "education"
+  },
+  "/education/comparison-and-policy/the-cost-of-training-an-apprentice": {
+    "t": "企业培养一名学徒，一年要花多少钱",
+    "e": "从德国三千多家培训企业的调查出发，把带教师傅的工时、学徒完成的订单和毕业后的去向放在一起，看看培养新人这笔账怎么算。",
     "d": "education"
   },
   "/education/comparison-and-policy/when-retraining-shows-up-in-pay": {
@@ -174,6 +199,11 @@
     "e": "阅读 1974 年劳诉尼科尔斯原判，核对旧金山无法有效参与课程的学生人数、联邦资助条款和实施规则，区分多数意见、同意意见及发回救济。",
     "d": "education"
   },
+  "/education/curriculum-and-teaching/learning-to-write-by-reviewing": {
+    "t": "给同学改稿，自己的文章也会写得更好吗",
+    "e": "把写评语和收评语的学生分开，再让一组人只读同样的稿子。比较初稿、改稿和换题后的文章，看看哪一步留下了能带到下次写作的经验。",
+    "d": "education"
+  },
   "/education/curriculum-and-teaching/lesson-study-is-professional-knowledge": {
     "t": "课例研究是专业知识",
     "e": "从五年级的摆实验和分数课出发，看教师如何用预期与作答的差别修改下一课，再比较课堂录像和美国教研组随机研究各能说明什么。",
@@ -182,6 +212,11 @@
   "/education/curriculum-and-teaching/tracking-and-grouping": {
     "t": "分班与分组：怎样区分已有差异与被改变的机会",
     "e": "分班效果取决于课程、同伴、教师与移动规则。用起点和结局、相同平均不同差距的算例，对读肯尼亚随机实验与美国高中调查，区分已有选择、整体处理、机制解释和长期学习机会。",
+    "d": "education"
+  },
+  "/education/curriculum-and-teaching/trying-the-problem-before-the-lecture": {
+    "t": "定义还没讲，为什么先发一张习题纸",
+    "e": "从三条看似都有用的方程，走进苏黎世联邦理工学院的线性代数课。看教师怎样利用学生没做完的尝试，也核对四届期末成绩能说明什么。",
     "d": "education"
   },
   "/education/curriculum-and-teaching/vocational-schooling-is-a-track": {
@@ -214,9 +249,24 @@
     "e": "学习分析用模型连接记录、状态、预测和行动。通过知识追踪的概率更新与千人预警表，分清掌握、答对、准确率和校准，再说明支持效果、反馈循环、数据用途与纠错为何需要单独评价。",
     "d": "education"
   },
+  "/education/education-technology/lecture-playback-speed": {
+    "t": "二倍速听一节课，省下的时间算在哪里",
+    "e": "原速看一次、二倍速看两次、隔一周再看，计时器可能显示同样的分钟数。对读大学录像实验和二十四项研究的汇总，看不同速度改变了哪些学习条件。",
+    "d": "education"
+  },
+  "/education/education-technology/niger-phones-and-adult-literacy": {
+    "t": "识字班停课以后，尼日尔的学员还能用手机练什么",
+    "e": "五名学员共用一部按键手机，课表上没有多出一小时。沿着尼日尔一百一十三个村的成人识字课，比较结课听写、农忙后的算术和两年后读出一个词的机会。",
+    "d": "education"
+  },
   "/education/education-technology/open-resources-are-not-neutral": {
-    "t": "开放资源不是中立",
-    "e": "教科文组织 2012 年巴黎宣言之后，开放教育资源被定义为可复制、改编、再分享的材料，威利用 5R 描述这种自由。许可是法律技术，材料仍有作者、语言、平台与维护劳动。",
+    "t": "一本开放教材，谁能把它改成本班用得上的书",
+    "e": "从加拿大十二所院校的教材调查、一本生物课本的图注和电子书页码，追踪开放许可怎样影响教材改编、课堂使用和后续维护。",
+    "d": "education"
+  },
+  "/education/education-technology/reading-a-story-on-paper-and-kindle": {
+    "t": "同一篇小说，读纸书和电子书会记住不同的事吗",
+    "e": "五十名成人读完同一篇悬疑故事。看他们怎样辨认句子、回想细节、给十四张情节卡排序，就能看出阅读理解这个总分可能藏着哪些差别。",
     "d": "education"
   },
   "/education/education-technology/subtitles-follow-story-or-hear-speech": {
@@ -231,7 +281,7 @@
   },
   "/education/education-technology/what-edtech-records": {
     "t": "教育技术记录了什么",
-    "e": "学习管理系统把到场、提交、点击与停留变成可检索的日志。谁能看、看多久、能否导出给学生本人，写在合同、隐私政策和法规里，美国 1974 年的 FERPA 与欧盟 GDPR 是两套文本。",
+    "e": "一份作业周五写完，周一才传回平台。沿着这条记录对照学习数据规范、尼日尔的成人班调查、美国的查阅规则和欧盟的数据保护原则，看哪些结论能从日志里读出来。",
     "d": "education"
   },
   "/education/education-technology/when-the-university-entered-the-living-room": {
@@ -262,6 +312,11 @@
   "/education/frontier/science-of-reading-statutes": {
     "t": "「阅读科学」立法改的是什么",
     "e": "美国国家教师质量委员会 2024 年报告，2013 年至 2023 年 7 月有 32 个州通过了阅读科学相关法律或政策，但几乎都还没有把教师准备、许可考试与课程选用连成可核对的实施链。",
+    "d": "education"
+  },
+  "/education/learning-foundations/adults-learning-beyond-school": {
+    "t": "没上过培训班的这一年，算不算继续学习",
+    "e": "从芬兰、韩国到智利，成人调查怎样记录学位课程、短期培训和同事之间的学习？一张参加率表，遇上中途停学、轮班和照顾家人的时间，会漏掉什么？",
     "d": "education"
   },
   "/education/learning-foundations/early-childhood-is-an-institution": {
@@ -301,12 +356,17 @@
   },
   "/education/learning-foundations/teaching-is-not-pouring": {
     "t": "教学不是灌输",
-    "e": "弗莱雷 1970 年在《被压迫者教育学》里描述“银行储蓄式教育”：教师存款，学生账户。2008 年帕什勒等人的综述也没有找到支持视觉型、听觉型等学习风格匹配教学的可靠证据。",
+    "e": "一张等高线图可以用讲解、模型或讨论来教。对照成人阅读偏好实验、数学作业和大学课前习题，看看教学怎样改变学习者需要自己作出的判断。",
     "d": "education"
   },
   "/education/learning-foundations/what-is-learning": {
     "t": "什么是学习",
-    "e": "1898 年桑代克把饿猫放进迷笼，记录逃脱时间如何随重复缩短，并提出效果律。学习若只等于“听懂了”，就无法对质；本条追问凭什么说学会了，是作业变对、能迁移，还是别的证据。",
+    "e": "一只猫二十四次出箱的时间、一组物理题怎样归类、一名学徒什么时候能接手工作。对照这三种记录，看经验怎样改变后来能做的事。",
+    "d": "education"
+  },
+  "/education/learning-foundations/what-maths-teachers-need-to-notice": {
+    "t": "会算这道题，能看出别人会卡在哪里吗",
+    "e": "同一只量杯往壶里倒五次水，乘法怎么会把数变小？对照一项国际师资调查的公开试题和评分说明，看准教师如何预判难处、解释意外答案、画出一个单位。",
     "d": "education"
   }
 }

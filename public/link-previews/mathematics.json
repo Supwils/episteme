@@ -9,6 +9,11 @@
     "e": "用抛物线相切和同一方程在不同素数下的纤维，区分解集、相交重数与概形。零点定理、结构层和射影闭包分别保留不同的几何数据。",
     "d": "mathematics"
   },
+  "/mathematics/concepts/area-from-a-walk-around-the-boundary": {
+    "t": "沿院墙走一圈，怎样从六个坐标算出面积",
+    "e": "一块缺了一个角的院子，只量边界也能算面积。沿着坐标表交叉相乘，再用梯形解释为什么顺时针会变号、小水池要倒着走、交错的边界会算出零。",
+    "d": "mathematics"
+  },
   "/mathematics/concepts/axiom": {
     "t": "公理",
     "e": "用整数和置换群、两种几何模型和算术真理集，区分公理、一致性、独立性和完备性，并写清选择公理、连续统假设与哥德尔定理各自的前提。",
@@ -204,6 +209,11 @@
     "e": "同调把各维的洞记成闭链模掉边缘所得的群，上同调用对偶的赋值，并多出一个乘法。同调不同则必不同胚，相同却不保证同胚；洞的个数也装不下挠率。",
     "d": "mathematics"
   },
+  "/mathematics/concepts/how-much-to-cut-from-the-corners": {
+    "t": "纸盒想多装一点，四个角各要剪掉多少？",
+    "e": "一张长三十二厘米、宽二十厘米的硬纸板，剪角越多，盒壁越高，盒底却越小。算出最合适的那一刀，还能知道多剪和少剪两毫米各损失多少。",
+    "d": "mathematics"
+  },
   "/mathematics/concepts/how-pascal-divided-an-unfinished-game": {
     "t": "比赛只打了一半，领先方为什么能分到四分之三",
     "e": "重算帕斯卡与费马通信中的 48 比 16，解释中断时的比分怎样转换成剩余机会。",
@@ -286,7 +296,7 @@
   },
   "/mathematics/concepts/network-science": {
     "t": "网络科学",
-    "e": "网络科学不问某一张图的形状，而问大规模时度如何分布、圈子多紧、两点平均隔多远。互联网到引文这些网络不是均匀随机的，而是少数枢纽连着多数节点；优先连接也不是幂律的唯一来源。",
+    "e": "同样六个人，平均每人认识两人，为什么一张网能把信传遍，另一张连隔壁都到不了？从转信实验、随机图和电影演员合作网辨认路径、聚类、枢纽与连通性。",
     "d": "mathematics"
   },
   "/mathematics/concepts/non-euclidean-geometry": {
@@ -389,6 +399,16 @@
     "e": "从同直方图的两段历史出发，算两状态链的趋稳速度、泊松计数给定总数后的分配，以及布朗平方增量和的均值与方差。",
     "d": "mathematics"
   },
+  "/mathematics/concepts/the-half-sheet-that-keeps-its-shape": {
+    "t": "A4 纸对折以后，为什么还能套进原来的版式？",
+    "e": "对折、转向、放大，长方形要怎样才能回到原来的形状？从一张纸算到根号二，再查一查十六张 A4 为何铺不满一平方米。",
+    "d": "mathematics"
+  },
+  "/mathematics/concepts/the-last-order-you-cannot-pack": {
+    "t": "四件装和七件装，为什么最后一张接不了的订单是十七件？",
+    "e": "十七件凑不齐，往后再大的整数却都能凑。把订单按除以四的余数分到四条队伍里，能找到最后一个空位，也能数清八十一件有几种装法。",
+    "d": "mathematics"
+  },
   "/mathematics/concepts/topological-data-analysis": {
     "t": "拓扑数据分析",
     "e": "拓扑数据分析抛开坐标细节，问整团数据有几个连通块、环或空腔；持续同调只是记下生灭的一条主线。它不是聚类或降维的别名，长条等于真信号也不是定理。",
@@ -409,9 +429,29 @@
     "e": "向量空间不要求成员是箭头，只要求能相加、能按比例缩放，并满足加法和数乘的八条规则。有限维数不随所选基改变；换基会改写坐标，却不改写空间里的几何关系。",
     "d": "mathematics"
   },
+  "/mathematics/concepts/waiting-for-the-last-sticker": {
+    "t": "六种贴纸，最后一张为什么平均要等六次？",
+    "e": "每次随机印出六种鸟中的一种。集齐平均需十四点七次，可印到第十五次仍有三分之一以上的人没集齐。用两张不同的表核对这笔账。",
+    "d": "mathematics"
+  },
   "/mathematics/concepts/weak-versus-norm-convergence": {
     "t": "弱收敛不是范数收敛",
     "e": "弱收敛要求每个固定的连续线性观测收敛，范数收敛要求整体距离趋零。标准基展示二者的差别；希尔伯特空间中弱收敛加范数趋向极限范数，可以升级为强收敛。",
+    "d": "mathematics"
+  },
+  "/mathematics/concepts/when-a-wheel-seems-to-turn-backward": {
+    "t": "车轮一秒正转两圈多，电影里为什么四秒才倒转一圈？",
+    "e": "八根一样的辐条，每隔四十五度画面就会重样。把同一只车轮用两种帧率拍下来，能从两段看似不同的倒转中找出真正的转速吗？",
+    "d": "mathematics"
+  },
+  "/mathematics/concepts/when-the-waterworks-buys-electricity": {
+    "t": "水厂买电，电厂又买水，这张订单到底要算到哪一层？",
+    "e": "一张七十万元的供水订单，让水厂多生产八十万元的水，电厂多生产四十万元的电。顺着两张相互开出的采购单，算一遍列昂惕夫逆矩阵的每一列。",
+    "d": "mathematics"
+  },
+  "/mathematics/concepts/where-to-put-the-parcel-locker": {
+    "t": "沿街放一台取件柜，为什么离街心远一点反而省路？",
+    "e": "十趟取件，从一条路的四处出发。把取件柜向东挪一米，只数哪几趟变长、哪几趟变短，就能找到总路程最短的地点。",
     "d": "mathematics"
   },
   "/mathematics/concepts/why-a-short-route-bends-on-a-world-map": {
@@ -711,12 +751,12 @@
   },
   "/mathematics/paradoxes/bertrands-box": {
     "t": "贝特朗盒子悖论",
-    "e": "三只盒子分别是双金、双银和一金一银，摸到金币后另一枚也是金的概率是三分之二。错在把两种来源当成等可能，忽略双金有两种摸出金币的方式。",
+    "e": "盒子里露出一枚金章，另一格也是金的机会是多少？把贝特朗原题的三个盒子展开成六个抽屉，再让管理员换一种展示办法，答案就会变。",
     "d": "mathematics"
   },
   "/mathematics/paradoxes/coastline": {
     "t": "海岸线悖论",
-    "e": "海岸线长度随尺子变短而变长；分形维数大于一时，步长趋于零则长度趋于无穷。暴露的是欧氏几何里那条假设：长度与测量尺度无关。",
+    "e": "把尺子缩短，海岸会多出多少？从河口画到哪里、折线怎样加点、科赫雪花如何增长三个问题，分清地图读数、曲线长度与自然岸线的变化。",
     "d": "mathematics"
   },
   "/mathematics/paradoxes/fifth-postulate-proofs": {
@@ -736,12 +776,12 @@
   },
   "/mathematics/paradoxes/infinity-hotel": {
     "t": "希尔伯特旅馆",
-    "e": "客满的可数旅馆仍能再住客人，因为无穷集可以和自己的真子集一一对应。暴露的是有限世界里整体严格大于部分；实数那么多的客人则住不下。",
+    "e": "从只搬十的倍数房，到替无穷列客车上的每位乘客发钥匙，再到一份怎样也排不完的灯号表。希尔伯特旅馆能住下谁，取决于能不能给每个人编出互不冲突的房号。",
     "d": "mathematics"
   },
   "/mathematics/paradoxes/monty-hall": {
     "t": "蒙提霍尔问题",
-    "e": "主持人知道车在哪扇门后，并且总打开山羊门，所以换门的赢面是三分之二。暴露的是把剩下两扇门当成等可能；若他随机开门碰巧是羊，换门只是二分之一。",
+    "e": "同样是选一号门、看着三号门后露出羊，换到二号门的胜率可以是三分之二，也可以是一半。把主持人的开门记录逐行写出来，看差别从哪一步进来。",
     "d": "mathematics"
   },
   "/mathematics/paradoxes/russels-paradox": {
@@ -756,12 +796,17 @@
   },
   "/mathematics/paradoxes/st-petersburg-paradox": {
     "t": "圣彼得堡悖论",
-    "e": "公平硬币掷到首次正面，奖金逐次加倍，期望的每一项都是一，总和无穷，人却只愿付有限的钱。暴露的是把公平价格等同于货币的算术期望，一次对局付不出无穷奖金。",
+    "e": "一场几乎必定在有限次投掷后结束的游戏，为什么有无穷大的平均奖金？从最后一行只差一句话的两份合同，分清数学期望、一次参与的价值和多局累积的尺度。",
     "d": "mathematics"
   },
   "/mathematics/paradoxes/two-envelope": {
     "t": "信封悖论",
-    "e": "看到金额后把另一封是两倍或一半各派一半，换似乎总更优。这个对半只对一种不能归一的先验才对所有金额成立；没有合法先验，按期望决策就没有定义。",
+    "e": "信封里是二十元，另一封可能有十元或四十元。把装钱的规则写出来，再看看见金额才换、从头到尾都换、抽个门槛再换，分别能多得多少。",
+    "d": "mathematics"
+  },
+  "/mathematics/paradoxes/whose-friends-have-more-friends": {
+    "t": "朋友的朋友总比我多，究竟是谁在算平均",
+    "e": "六个人中，有四个人的朋友比自己的朋友平均还多。可一合并通讯录，朋友们的平均数又更高了。用同一张图拆开三种「平均」。",
     "d": "mathematics"
   },
   "/mathematics/paradoxes/why-a-new-road-can-make-every-trip-longer": {
@@ -792,6 +837,11 @@
   "/mathematics/theorems/brouwer-fixed-point": {
     "t": "布劳威尔不动点定理",
     "e": "闭球到自身的连续映射必有不动点。一维区间上的不动点来自中间值定理，不是这条定理。存在性证明不给出找点的算法。",
+    "d": "mathematics"
+  },
+  "/mathematics/theorems/burnside-counting-lemma": {
+    "t": "三红三蓝穿成一圈，翻个面会少掉哪一种花样？",
+    "e": "六个位置放三颗红珠，纸上有二十种排法。转一转剩四种，允许翻面又剩三种。伯恩赛德引理告诉我们，为什么总数不能干脆除以六。",
     "d": "mathematics"
   },
   "/mathematics/theorems/cantors-theorem": {
@@ -877,6 +927,11 @@
   "/mathematics/theorems/green-theorem": {
     "t": "格林定理",
     "e": "格林定理把连续可微平面向量场沿区域正向边界的环量，换成内部旋度的二重积分。相邻小块的公共边相互抵消，这也给出了由边界计算面积的办法。",
+    "d": "mathematics"
+  },
+  "/mathematics/theorems/hall-marriage-theorem": {
+    "t": "五组人约五个时段，为什么每组都有空却排不下？",
+    "e": "每组都有两天可选，每个时段也都有人要。要查出录音室为什么还空着，不妨从没排上的一组出发，沿别人已经约好的时段走一趟。",
     "d": "mathematics"
   },
   "/mathematics/theorems/hilberts-tenth-problem": {

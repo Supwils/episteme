@@ -16,6 +16,13 @@ export const QUESTIONS = [
     tags: ["人工智能", "意识"],
   },
   {
+    slug: "did-anyone-go-round-the-squirrel",
+    title: "一直看不见松鼠，算绕了它一圈吗？",
+    field: "实用主义与语言哲学",
+    key_figures: ["william-james", "peirce"],
+    tags: ["威廉·詹姆斯", "皮尔士", "实用主义", "意义", "参照系"],
+  },
+  {
     slug: "do-mathematical-objects-exist",
     title: "数学对象存在吗？",
     field: "数学哲学 · 形而上学",
@@ -70,6 +77,13 @@ export const QUESTIONS = [
     field: "伦理学 · 元伦理学",
     key_figures: ["hume", "moore", "ayer", "stevenson", "mackie", "blackburn"],
     tags: ["道德实在论", "错误理论", "开放问题论证", "情感主义", "元伦理学", "客观性"],
+  },
+  {
+    slug: "must-the-grain-seller-mention-the-other-ships",
+    title: "第一船粮食靠岸，商人该说出后面的船吗？",
+    field: "伦理学与经济哲学",
+    key_figures: ["西塞罗", "aquinas"],
+    tags: ["西塞罗", "阿奎那", "斯多葛", "隐瞒", "交易"],
   },
   {
     slug: "other-minds-problem",
@@ -163,6 +177,20 @@ export const QUESTIONS = [
     tags: ["真理", "符合论"],
   },
   {
+    slug: "what-the-new-schoolhouse-cannot-measure",
+    title: "学校换了新房子，乔西的日子进步了吗？",
+    field: "社会哲学与价值论",
+    key_figures: ["W. E. B. Du Bois"],
+    tags: ["杜波依斯", "黑人的灵魂", "社会进步", "种族隔离", "教育"],
+  },
+  {
+    slug: "what-was-outside-anansis-pot",
+    title: "阿南西打破罐子以前，谁已经有了智慧？",
+    field: "非洲哲学与知识论",
+    key_figures: ["阿南西"],
+    tags: ["阿南西", "加纳", "口述传统", "智慧", "知识共享"],
+  },
+  {
     slug: "when-a-step-limits-a-life-and-when-it-limits-a-room",
     title: "门口只有台阶，为什么不能据此判断一个人的生活",
     field: "残障哲学与伦理学",
@@ -177,10 +205,24 @@ export const QUESTIONS = [
     tags: ["道德圣人", "道德要求", "爱好", "人生价值"],
   },
   {
+    slug: "why-an-abridgment-can-be-harder-to-read",
+    title: "伊本·赫勒敦嫌书太多，怎么又嫌简本太短？",
+    field: "知识论与教育哲学",
+    key_figures: ["ibn-khaldun"],
+    tags: ["伊本·赫勒敦", "历史绪论", "简本", "习惯", "游学"],
+  },
+  {
     slug: "why-is-there-something",
     title: "为什么会有万物存在，而不是一无所有？",
     field: "形而上学",
     key_figures: ["leibniz", "heidegger", "wittgenstein", "parfit", "范因瓦根", "格伦鲍姆"],
     tags: ["存在", "虚无", "充足理由律", "宇宙论论证", "形而上学虚无主义", "终极解释"],
+  },
+  {
+    slug: "why-the-bird-at-the-banquet-refused-to-eat",
+    title: "《庄子》里，谁请那只鸟吃了第二次宴席？",
+    field: "中国哲学与伦理学",
+    key_figures: ["zhuangzi"],
+    tags: ["庄子", "至乐", "达生", "劝说", "类比"],
   },
 ];

@@ -210,6 +210,13 @@ export const CONCEPTS = [
     key_figures: ["kant", "sartre", "mill", "berlin"],
   },
   {
+    slug: "good-coins-in-a-counterfeiters-purse",
+    title: "安萨里为什么要从造假者的钱袋里找真金？",
+    title_en: "Good Coins in a Counterfeiter's Purse",
+    field: "伊斯兰哲学与知识论",
+    key_figures: ["al-ghazali"],
+  },
+  {
     slug: "happiness",
     title: "幸福",
     title_en: "Happiness",
@@ -299,6 +306,13 @@ export const CONCEPTS = [
     title_en: "Moral Luck",
     field: "伦理学 / 行动哲学",
     key_figures: ["kant", "Bernard Williams", "Thomas Nagel", "Michael Zimmerman", "Susan Wolf"],
+  },
+  {
+    slug: "one-lump-of-clay-and-every-pot",
+    title: "认得一团泥，就认得天下所有的罐子吗？",
+    title_en: "One Lump of Clay and Every Pot",
+    field: "印度哲学与形而上学",
+    key_figures: ["shankara", "ramanuja"],
   },
   {
     slug: "other",
@@ -490,11 +504,32 @@ export const CONCEPTS = [
     key_figures: ["aristotle", "confucius", "aquinas", "macintyre"],
   },
   {
+    slug: "what-a-student-can-say-before-knowing",
+    title: "说「我信」的时候，已经知道了什么？",
+    title_en: "What a Student Can Say Before Knowing",
+    field: "印度佛教与知识论",
+    key_figures: ["buddha"],
+  },
+  {
     slug: "what-an-old-pamphlet-was-doing-with-common-sense",
     title: "潘恩用“常识”给小册子命名，他是在说人人都同意吗",
     title_en: "What Paine Was Doing by Calling a Pamphlet Common Sense",
     field: "解释学与思想史",
     key_figures: ["Quentin Skinner", "Thomas Paine"],
+  },
+  {
+    slug: "what-marti-would-reward-in-a-public-contest",
+    title: "何塞·马蒂想把颂诗的奖颁给谁？",
+    title_en: "What José Martí Would Reward in a Public Contest",
+    field: "拉丁美洲政治哲学",
+    key_figures: ["何塞·马蒂"],
+  },
+  {
+    slug: "when-the-listener-becomes-the-instrument",
+    title: "冈仓天心讲伯牙弹琴，为什么让听众做那张琴？",
+    title_en: "When the Listener Becomes the Instrument",
+    field: "日本美学与艺术哲学",
+    key_figures: ["冈仓天心"],
   },
   {
     slug: "whether-a-restored-wetland-replaces-what-was-lost",
@@ -509,6 +544,13 @@ export const CONCEPTS = [
     title_en: "Who Is Promising Change When an Institution Says We Apologize",
     field: "社会哲学与行动哲学",
     key_figures: ["Christian List", "Philip Pettit", "Peter French"],
+  },
+  {
+    slug: "who-pays-for-the-music",
+    title: "大钟铸好了，谁有空来听？",
+    title_en: "Who Can Spare the Time to Hear the Bells",
+    field: "中国哲学与美学",
+    key_figures: ["mozi", "xunzi"],
   },
   {
     slug: "why-the-king-spared-the-ox-he-could-see",
