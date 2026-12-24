@@ -100,13 +100,10 @@ export function ComplexityChart() {
   return (
     <figure className="border-border-faint bg-bg-near my-8 border">
       <figcaption className="border-border-faint flex items-center justify-between gap-2 border-b px-4 py-2.5">
-        <span
-          className="font-mono text-[10px] tracking-[0.22em] uppercase"
-          style={{ color: ACCENT }}
-        >
+        <span className="text-xs" style={{ color: ACCENT }}>
           复杂度增长 · 可视化
         </span>
-        <span className="text-fg-muted font-mono text-[10px]">对数刻度</span>
+        <span className="text-fg-muted text-xs">对数刻度</span>
       </figcaption>
 
       {/* class toggles */}
@@ -118,7 +115,7 @@ export function ComplexityChart() {
               key={c.key}
               aria-pressed={active}
               onClick={() => setOn((s) => ({ ...s, [c.key]: !s[c.key] }))}
-              className="flex items-center gap-1.5 border px-2.5 py-1 font-mono text-[11px] transition-colors"
+              className="flex items-center gap-1.5 border px-2.5 py-1 text-xs transition-colors"
               style={{
                 borderColor: active ? c.color : "var(--color-border-subtle)",
                 color: active ? c.color : "var(--color-fg-disabled)",
@@ -192,7 +189,7 @@ export function ComplexityChart() {
             />
           ))}
         </svg>
-        <div className="text-fg-disabled mt-1 flex justify-between font-mono text-[9px]">
+        <div className="text-fg-disabled mt-1 flex justify-between text-xs">
           <span>n = 1</span>
           <span>输入规模 n →</span>
           <span>n = {N_MAX}</span>
@@ -201,8 +198,8 @@ export function ComplexityChart() {
 
       {/* marker slider */}
       <div className="px-4 py-4 sm:px-6">
-        <label className="text-fg-muted flex items-center gap-3 font-mono text-[11px]">
-          <span className="text-fg-disabled tracking-[0.18em] uppercase">规模 n</span>
+        <label className="text-fg-muted flex items-center gap-3 text-xs">
+          <span className="text-fg-disabled uppercase">规模 n</span>
           <input
             type="range"
             min={1}
@@ -217,7 +214,7 @@ export function ComplexityChart() {
       </div>
 
       {/* readout */}
-      <div className="border-border-faint grid grid-cols-2 gap-x-4 gap-y-1.5 border-t px-4 py-3 font-mono text-[11px] sm:grid-cols-3 sm:px-6">
+      <div className="border-border-faint grid grid-cols-2 gap-x-4 gap-y-1.5 border-t px-4 py-3 text-xs sm:grid-cols-3 sm:px-6">
         <p role="status" className={hasCurves ? "sr-only" : "text-fg-muted col-span-full"}>
           {hasCurves ? null : "请选择至少一条复杂度曲线。"}
         </p>

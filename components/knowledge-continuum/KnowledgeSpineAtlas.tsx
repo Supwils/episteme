@@ -87,9 +87,7 @@ export function KnowledgeSpineAtlas({
     >
       <header className="border-border-faint grid gap-4 border-b px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.22em] uppercase">
-            all-subject spine atlas
-          </p>
+          <p className="text-fg-disabled text-xs">all-subject spine atlas</p>
           <h3
             id="spine-atlas-title"
             className="font-display text-fg-primary mt-1 text-xl font-semibold"
@@ -100,7 +98,7 @@ export function KnowledgeSpineAtlas({
             五层空间视图展示学科主干如何向研究边界收束；矩阵视图用于逐行核对同一学科的五级前置关系。
           </p>
         </div>
-        <div className="text-fg-disabled text-[10px] leading-5 lg:text-right">
+        <div className="text-fg-disabled text-xs leading-5 lg:text-right">
           {atlas.summary.domainCount} 门学科 · {atlas.summary.nodeCount} 个主干节点
           <br />
           {atlas.summary.crossDomainTransitionCount} 次跨学科转接
@@ -109,9 +107,7 @@ export function KnowledgeSpineAtlas({
 
       <div className="border-border-faint border-b px-4 py-3 sm:px-6">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-            atlas view
-          </p>
+          <p className="text-fg-disabled text-xs">atlas view</p>
           <div
             className="border-border-faint flex min-h-9 border"
             role="group"
@@ -130,7 +126,7 @@ export function KnowledgeSpineAtlas({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setViewMode(mode)}
-                  className={`border-border-faint min-w-20 border-r px-3 text-[10px] transition-colors last:border-r-0 motion-reduce:transition-none ${
+                  className={`border-border-faint min-w-20 border-r px-3 text-xs transition-colors last:border-r-0 motion-reduce:transition-none ${
                     active
                       ? "bg-fg-primary"
                       : "text-fg-muted hover:bg-bg-panel hover:text-fg-primary"
@@ -161,10 +157,8 @@ export function KnowledgeSpineAtlas({
                 }`}
                 style={active ? { color: "var(--color-bg-base)" } : undefined}
               >
-                <span className="block font-mono text-[9px]">L{stage.id}</span>
-                <span className="mt-0.5 block text-[10px] font-medium sm:text-xs">
-                  {stage.label}
-                </span>
+                <span className="block font-mono text-xs">L{stage.id}</span>
+                <span className="mt-0.5 block text-xs font-medium sm:text-xs">{stage.label}</span>
               </button>
             );
           })}
@@ -210,7 +204,7 @@ export function KnowledgeSpineAtlas({
 
       <div className="border-border-faint border-t px-4 py-5 sm:px-6">
         <div aria-live="polite">
-          <div className="flex flex-wrap items-center gap-2 text-[10px]">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             <span
               className="h-2.5 w-2.5"
               style={{ backgroundColor: selectedRow.domainColor }}
@@ -230,7 +224,7 @@ export function KnowledgeSpineAtlas({
               {selectedStep.evidenceLabel}
             </span>
           </div>
-          <p className="text-fg-disabled mt-3 text-[10px]">{selectedRow.title}</p>
+          <p className="text-fg-disabled mt-3 text-xs">{selectedRow.title}</p>
           <h4 className="text-fg-primary mt-1 text-lg font-medium">{selectedStep.label}</h4>
           <p className="text-fg-muted mt-2 max-w-3xl text-xs leading-5">
             {selectedStep.transition}

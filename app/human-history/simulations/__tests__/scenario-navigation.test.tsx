@@ -33,7 +33,7 @@ it.each(HISTORY_SCENARIOS)(
   "loads sourced facts and three branches for $id",
   async ({ id, title }) => {
     navigate(getHistorySimulationHref(id));
-    render(<SimulationsClient />);
+    render(<SimulationsClient catalogHeader={<h1>历史模拟</h1>} />);
     expect(await screen.findByRole("heading", { level: 1, name: title })).toBeTruthy();
     const facts = screen.getByRole("region", { name: "史实与来源" });
     const sources = within(facts).getAllByRole("link");
@@ -50,7 +50,7 @@ it("keeps the address, active branch and keyboard focus synchronized", async () 
   const gallery = "/human-history/simulations?from=search";
   const title = "如果欧洲的机械印刷晚一步普及";
   navigate(gallery);
-  render(<SimulationsClient />);
+  render(<SimulationsClient catalogHeader={<h1>历史模拟</h1>} />);
   const printing = screen.getByRole("link", { name: title });
   const scenarioAddress = printing.getAttribute("href")!;
   navigate(scenarioAddress);
@@ -77,7 +77,7 @@ it("keeps the address, active branch and keyboard focus synchronized", async () 
 
 it("opens a saved branch from a fresh visit and handles unknown addresses", async () => {
   navigate(getHistorySimulationHref("no-columbus", "delay"));
-  render(<SimulationsClient />);
+  render(<SimulationsClient catalogHeader={<h1>历史模拟</h1>} />);
   expect(await screen.findByText("假设推演 · 同一计划推迟")).toBeTruthy();
   expect(screen.getByText(/1021 年/)).toBeTruthy();
   navigate("/human-history/simulations?sim=unknown&branch=delay");

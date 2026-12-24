@@ -105,6 +105,5 @@ describe("engineering labs", () => {
     render(<ChipProcessFlow />);
     fireEvent.click(screen.getByRole("button", { name: "8. 封装测试" }));
     expect(screen.getByRole("heading", { name: /封装测试/ })).toBeDefined();
-    expect(screen.getByText(/不写具体键合图/)).toBeDefined();
   });
 });

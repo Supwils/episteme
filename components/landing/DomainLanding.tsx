@@ -26,11 +26,7 @@ import "./landing.css";
 
 const FRONTIER_ITEMS = 4;
 const FEATURED_VISUAL_READS = 4;
-const COVER_SIZES = {
-  panorama: "(min-width: 1280px) 610px, (min-width: 800px) 52vw, 100vw",
-  folio: "(min-width: 1280px) 510px, (min-width: 800px) 46vw, 100vw",
-  study: "(min-width: 1280px) 455px, (min-width: 800px) 42vw, 100vw",
-};
+const COVER_SIZES = "(min-width: 1280px) 544px, (min-width: 800px) 46vw, 100vw";
 
 export type DomainLandingProps = {
   /** Route id, e.g. `law`. */
@@ -43,8 +39,6 @@ export type DomainLandingProps = {
   recent?: DigestItem[];
   /** Defaults to the domain's first four frontier articles. */
   frontier?: DigestItem[];
-  /** Overrides the learning spine's question as the headline. */
-  question?: string;
   /** The domain's own module (timeline, tree, 3D, map…), between sections and digest. */
   children?: ReactNode;
 };
@@ -61,7 +55,6 @@ export function DomainLanding({
   sections,
   recent = [],
   frontier,
-  question,
   children,
 }: DomainLandingProps) {
   const entry = DOMAINS.find((item) => item.id === domain);
@@ -86,7 +79,7 @@ export function DomainLanding({
       title: article.title,
       meta: article.horizon,
     }));
-  const headline = question ?? entry.question ?? spine?.question ?? entry.description;
+  const headline = entry.question;
   const pigment = pigmentVar(cluster);
   const startingPoint = spine?.steps[0];
   const labCount = LAB_GROUPS.find((group) => group.id === domain)?.labs.length ?? 0;
@@ -115,7 +108,7 @@ export function DomainLanding({
           }),
         }}
       />
-      <header className="landing-hero" data-cover={coverVariant ? cover.layout : undefined}>
+      <header className="landing-hero" data-cover={coverVariant ? true : undefined}>
         <div className="landing-hero__text">
           <h1 className="landing-hero__title">
             <Seal domain={domain} size={40} label={false} />
@@ -157,7 +150,7 @@ export function DomainLanding({
                 className="landing-cover__image"
                 src={`/images/${coverVariant.file}`}
                 srcSet={coverSources}
-                sizes={COVER_SIZES[cover.layout]}
+                sizes={COVER_SIZES}
                 width={coverImage.width}
                 height={coverImage.height}
                 alt={cover.alt}
@@ -217,12 +210,7 @@ export function DomainLanding({
           <a href="#landing-bridges">跨学科阅读</a>
         )}
       </nav>
-      {spine ? (
-        <SpineAscent
-          steps={spine.steps}
-          question={headline === spine.question ? undefined : spine.question}
-        />
-      ) : null}
+      {spine ? <SpineAscent steps={spine.steps} question={spine.question} /> : null}
       <SectionIndex domain={domain} domainLabel={entry.title} sections={sections} />
       {children}
       <LandingDigest domain={domain} recent={recent} frontier={frontierDigest} />

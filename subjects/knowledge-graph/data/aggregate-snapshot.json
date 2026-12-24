@@ -1,13 +1,13 @@
 {
   "workflow": "After any content or graph change, run `pnpm update-graph-snapshot` and commit this file's diff. Unit tests read expected aggregate values from this snapshot instead of hardcoded literals, so regenerating it is the entire maintenance step.",
   "branch": {
-    "nodeCount": 4245,
+    "nodeCount": 4249,
     "anchorCount": 300,
-    "inferredBranchCount": 3945,
+    "inferredBranchCount": 3949,
     "maximumDistance": 3,
-    "ambiguousTargetCount": 2746,
+    "ambiguousTargetCount": 2747,
     "maximumCandidateCount": 55,
-    "confidenceCounts": { "curated": 300, "direct": 3175, "contextual": 720, "exploratory": 50 }
+    "confidenceCounts": { "curated": 300, "direct": 3179, "contextual": 720, "exploratory": 50 }
   },
   "terrain": {
     "diagnosticCount": 27,
@@ -87,11 +87,11 @@
         "missingLevels": []
       },
       "psychology": {
-        "total": 312,
-        "levels": [47, 141, 18, 98, 8],
+        "total": 314,
+        "levels": [47, 143, 18, 98, 8],
         "curatedCount": 17,
         "dominantLevel": 2,
-        "dominantCount": 141,
+        "dominantCount": 143,
         "advancedCount": 106,
         "missingLevels": []
       },
@@ -141,12 +141,12 @@
         "missingLevels": []
       },
       "linguistics": {
-        "total": 82,
-        "levels": [6, 12, 27, 25, 12],
+        "total": 83,
+        "levels": [6, 12, 27, 26, 12],
         "curatedCount": 6,
         "dominantLevel": 3,
         "dominantCount": 27,
-        "advancedCount": 37,
+        "advancedCount": 38,
         "missingLevels": []
       },
       "law": {
@@ -168,8 +168,8 @@
         "missingLevels": []
       },
       "literature": {
-        "total": 63,
-        "levels": [11, 14, 14, 16, 8],
+        "total": 64,
+        "levels": [12, 14, 14, 16, 8],
         "curatedCount": 6,
         "dominantLevel": 4,
         "dominantCount": 16,

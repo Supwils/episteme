@@ -3,25 +3,25 @@ import type { LabInviteData } from "@/lib/lab-invite";
 const NARRATIVE: LabInviteData = {
   href: "/literature/narrative-graph",
   label: "叙事结构图谱",
-  tease: "用守株待兔四件情节事件，对照故事次序与讲述次序。",
+  tease: "同一个守株待兔的故事，换个顺序来讲会怎样？",
 };
 
 const METER: LabInviteData = {
   href: "/literature/meter-lab",
   label: "格律与音步实验室",
-  tease: "数五言、七言与英语抑扬五音步的停顿，不是给诗打分。",
+  tease: "数一数五言、七言和英语诗，看停顿落在哪里。",
 };
 
 const MAP: LabInviteData = {
   href: "/literature/world-map",
   label: "世界文学时空地图",
-  tease: "在教学分期里点选几条叙事传统。椭圆不是地球。",
+  tease: "选一个时期，看世界各地在讲什么故事。",
 };
 
 const TRANSLATION: LabInviteData = {
   href: "/literature/translation-comparator",
   label: "译本比较器",
-  tease: "并置两段公有领域译文，看节奏和关键词怎样被改写。",
+  tease: "并排读同一段原文的两种英译，比较节奏与用词。",
 };
 
 const BY_SLUG: Record<string, LabInviteData> = {

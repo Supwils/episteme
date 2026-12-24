@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { PRODUCT_EASE } from "@/subjects/psychology/lib/constants";
 
 const SVG_W = 700;
@@ -120,7 +121,7 @@ function formatInterval(hour: number): string {
 }
 
 export default function MemoryCurve() {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [reviewCount, setReviewCount] = useState(0);
 
   const reviewPoints = useMemo(() => {
@@ -153,9 +154,7 @@ export default function MemoryCurve() {
   return (
     <div className="w-full">
       <div className="mb-4">
-        <p className="text-fg-muted font-mono text-[10px] tracking-[0.42em] uppercase">
-          艾宾浩斯遗忘曲线
-        </p>
+        <p className="text-fg-muted text-xs">艾宾浩斯遗忘曲线</p>
         <h2 className="font-display text-fg-primary mt-1 text-lg font-semibold">
           记忆曲线与间隔重复
         </h2>
@@ -335,9 +334,7 @@ export default function MemoryCurve() {
 
         <div className="border-border-faint mt-4 border-t pt-4">
           <div className="flex items-center gap-4">
-            <span className="text-fg-muted font-mono text-[10px] tracking-[0.22em] whitespace-nowrap uppercase">
-              复习次数
-            </span>
+            <span className="text-fg-muted text-xs whitespace-nowrap">复习次数</span>
             <input
               type="range"
               min={0}
@@ -357,7 +354,7 @@ export default function MemoryCurve() {
             {OPTIMAL_INTERVALS.map((iv, i) => (
               <span
                 key={iv.label}
-                className={`rounded-sm px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] transition-colors ${
+                className={`rounded-sm px-2.5 py-1 text-xs transition-colors ${
                   i < reviewCount ? "bg-bg-elevated border" : "border border-transparent opacity-30"
                 }`}
                 style={{
@@ -373,9 +370,7 @@ export default function MemoryCurve() {
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="border-border-faint bg-bg-near border p-3">
-            <p className="text-fg-muted font-mono text-[10px] tracking-[0.18em] uppercase">
-              30天后记忆保留率
-            </p>
+            <p className="text-fg-muted text-xs">30天后记忆保留率</p>
             <p className="font-display text-fg-primary mt-1 text-2xl font-semibold">
               {retentionAt30Days}%
               <span className="text-fg-muted ml-2 text-xs font-normal">
@@ -388,7 +383,7 @@ export default function MemoryCurve() {
             </p>
           </div>
           <div className="border-border-faint bg-bg-near border p-3">
-            <p className="text-fg-muted font-mono text-[10px] tracking-[0.18em]">示意模型参数 k</p>
+            <p className="text-fg-muted text-xs">示意模型参数 k</p>
             <p className="font-display text-fg-primary mt-1 text-2xl font-semibold">
               {arrival.reviews === 0 ? "1×" : `${(REVIEW_K_FACTOR ** arrival.reviews).toFixed(1)}×`}
               <span className="text-fg-muted ml-2 text-xs font-normal">
@@ -399,9 +394,7 @@ export default function MemoryCurve() {
         </div>
 
         <div className="border-border-faint mt-4 border-t pt-4">
-          <h4 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-            科学背景
-          </h4>
+          <h4 className="text-fg-muted mb-2 text-xs">科学背景</h4>
           <p className="text-fg-secondary text-sm leading-relaxed">
             <strong className="text-fg-primary">艾宾浩斯遗忘曲线</strong>
             ：「不复习」一线取自 Ebbinghaus, H. (1885). <em>Über das Gedächtnis</em>{" "}

@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
-import { AtlasBreadcrumb, AtlasLinks } from "@/components/world-cuisine/AtlasNavigation";
+import {
+  AtlasBreadcrumb,
+  AtlasHeading,
+  AtlasLinks,
+} from "@/components/world-cuisine/AtlasNavigation";
 import { GuideList } from "@/components/world-cuisine/AtlasDirectory";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
 import styles from "@/components/world-cuisine/atlas.module.css";
 import { CUISINE_RECIPES } from "@/content/world-cuisine/recipes";
 import { CUISINE_ROOT, CUISINE_TITLE, DISHES, dishHref } from "@/lib/world-cuisine";
@@ -19,12 +24,9 @@ export default function CuisineGuidesPage() {
   const institutions = guides.filter((guide) => guide.category === "饮食制度");
   const features = guides.filter((guide) => guide.category !== "饮食制度");
   return (
-    <div className={styles.shell}>
+    <div className={`${PAGE_FRAME_CLASS} ${styles.shell}`}>
       <AtlasBreadcrumb items={[{ label: "专题文章与食谱" }]} />
-      <header className={styles.pageHeading}>
-        <h1>专题文章与食谱</h1>
-        <p className={styles.lede}>{metadata.description}</p>
-      </header>
+      <AtlasHeading title="专题文章与食谱" description={metadata.description} />
       <section className={styles.section} aria-labelledby="read-cuisine">
         <h2 id="read-cuisine">风味、技法与来历</h2>
         <GuideList guides={features} illustrated />

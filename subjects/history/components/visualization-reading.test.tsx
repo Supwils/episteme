@@ -65,11 +65,11 @@ it("lists every dated map record and every graph edge with both detail URLs", ()
 });
 
 it("shows the first CE year at the central tick and hides a city outside its date range", () => {
-  const { container } = render(<HistoricalMap />);
+  render(<HistoricalMap />);
   const slider = screen.getByRole("slider");
-  expect(slider.getAttribute("aria-valuetext")).toBe("1 CE");
+  expect(slider.getAttribute("aria-valuetext")).toBe("公元1年");
   const athens = CITIES.find((c) => c.id === "athens")!;
-  fireEvent.click(container.querySelector(`circle[cx="${athens.x}"][cy="${athens.y}"]`)!);
+  fireEvent.click(screen.getByRole("button", { name: athens.name }));
   expect(screen.getByRole("heading", { name: athens.name })).toBeTruthy();
   fireEvent.change(slider, { target: { value: "2000" } });
   expect(screen.queryByRole("heading", { name: athens.name })).toBeNull();
@@ -77,14 +77,12 @@ it("shows the first CE year at the central tick and hides a city outside its dat
 
 it("keeps the active map layers and dragged canvas styled", () => {
   const { container } = render(<HistoricalMap />);
-  const layer = screen.getByRole("button", { name: "文明" });
-  expect(layer.classList.contains("hm-layer-btn")).toBe(true);
+  const layer = screen.getByRole("button", { name: "文明与城市" });
   expect(layer.getAttribute("aria-pressed")).toBe("true");
   fireEvent.click(layer);
   expect(layer.getAttribute("aria-pressed")).toBe("false");
   const svg = container.querySelector("svg")!;
   fireEvent.pointerDown(svg, { button: 0, pointerId: 1 });
-  expect(svg.classList.contains("hm-map-svg")).toBe(true);
   expect(svg.classList.contains("panning")).toBe(true);
 });
 it("pans and zooms a letterboxed map in its displayed coordinate system", () => {
@@ -94,11 +92,17 @@ it("pans and zooms a letterboxed map in its displayed coordinate system", () => 
   fireEvent.pointerDown(svg, { button: 0, pointerId: 1, clientX: 240, clientY: 0 });
   fireEvent.pointerMove(svg, { buttons: 1, pointerId: 1, clientX: 250, clientY: 0 });
   fireEvent.pointerUp(svg, { pointerId: 1 });
-  expect(svg.getAttribute("viewBox")).toBe("-20 0 960 600");
+  // 275 units over 300 px of height is the tighter axis: 10 px is 9.17 units.
+  const box = () => svg.getAttribute("viewBox")!.split(" ").map(Number);
+  expect(box()[0]).toBeCloseTo(410 - (10 * 275) / 300);
+  expect(box().slice(1)).toEqual([60, 440, 275]);
+  const pointerX = () => box()[0]! + box()[2]! / 2 - (240 * box()[3]!) / 300;
+  const before = pointerX();
   const wheel = new WheelEvent("wheel", { bubbles: true, deltaY: -100 });
   Object.defineProperties(wheel, { clientX: { value: 240 }, clientY: { value: 0 } });
   fireEvent(svg, wheel);
-  expect(svg.getAttribute("viewBox")).toBe("-20 0 864 540");
+  expect(box()[2]).toBeCloseTo(396);
+  expect(pointerX()).toBeCloseTo(before);
 });
 
 it("includes the era itself when filtering nodes by its era", () => {

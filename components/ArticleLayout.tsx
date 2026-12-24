@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cn } from "@/components/ui/utils/cn";
 import { ArticleExits } from "@/components/article/ArticleExits";
 import { ArticleSidebar } from "@/components/ArticleSidebar";
+import Breadcrumb from "@/components/Breadcrumb";
 import { AskThisArticle } from "@/components/AskThisArticle";
 import { ArticleTakeaway } from "@/components/ArticleTakeaway";
 import { Backlinks } from "@/components/Backlinks";
@@ -11,6 +12,7 @@ import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import { DomainHeroMotif } from "@/components/domain/DomainHeroMotif";
 import { deriveArticleDiscovery } from "@/lib/article-discovery";
 import { readingMinutes } from "@/lib/reading-time";
+import { sectionLabel, subjectTrail, type TrailItem } from "@/lib/subject-trail";
 import { OfflineArticle } from "@/components/article/OfflineArticle";
 
 /** Article + sticky sidebar. Wide screens center the pair so every subject
@@ -46,8 +48,11 @@ interface ArticleLayoutProps {
    * it fails to compile rather than silently losing its backlinks.
    */
   url: string;
-  /** A <Breadcrumb> element — passed as a slot so each domain keeps its API. */
-  breadcrumb?: ReactNode;
+  /**
+   * Position trail. Derived from `url` (学科 › 板块 › 本篇) with the header's own
+   * section name; only pages outside the 22 subjects pass their own.
+   */
+  trail?: readonly TrailItem[];
   /** Accent hex used for the header glow, eyebrow border and tag pills. */
   accent: string;
   /** Small uppercase label shown before the reading time (category/field). */
@@ -90,6 +95,12 @@ interface ArticleLayoutProps {
   domain?: string;
 }
 
+function articleTrail(url: string, title: string, backHref: string, backLabel: string) {
+  const [, domain = "", section = ""] = url.split("/");
+  const label = sectionLabel(domain, section) ?? backLabel.replace(/^←\s*返回/, "");
+  return subjectTrail(domain, { label, href: backHref }, title);
+}
+
 /**
  * The shared shell for every knowledge detail page: back link, breadcrumb,
  * header card, the two-column article + sticky sidebar row, and prev/next nav.
@@ -101,7 +112,7 @@ export function ArticleLayout({
   backLabel,
   backHref,
   url,
-  breadcrumb,
+  trail,
   accent,
   eyebrow,
   eyebrowMeta,
@@ -127,20 +138,23 @@ export function ArticleLayout({
   const { takeaway, askPrompts } = deriveArticleDiscovery(content, takeawayProp);
 
   return (
-    <div className="mx-auto w-full max-w-[1800px] px-4 py-6 sm:px-10 sm:py-12 lg:px-16">
+    <div className="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 sm:py-10">
       <ReadingProgressBar />
       <OfflineArticle url={url} />
-      <Link
-        href={backHref}
-        className="text-fg-secondary hover:text-accent-gold mb-2 inline-flex min-h-11 items-center gap-2 text-sm transition-colors"
-      >
-        {backLabel}
-      </Link>
-
-      {breadcrumb}
 
       <div className={ARTICLE_BODY_ROW_CLASS}>
         <article className={cn(ARTICLE_SURFACE_BASE_CLASS, articleClassName)}>
+          {/* One way back per width: the full trail wraps badly on a phone. */}
+          <Link
+            href={backHref}
+            className="text-fg-secondary hover:text-accent-gold print-hidden mb-2 inline-flex min-h-11 items-center gap-2 text-sm transition-colors sm:hidden"
+          >
+            {backLabel}
+          </Link>
+          <Breadcrumb
+            className="max-sm:hidden"
+            items={trail ?? articleTrail(url, title, backHref, backLabel)}
+          />
           <header className={cn(ARTICLE_HEADER_CLASS, "article-header")}>
             {domain ? (
               <DomainHeroMotif domain={domain} accent={accent} variant="watermark" draw />
@@ -187,7 +201,7 @@ export function ArticleLayout({
                   {tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border px-3 py-1 font-mono text-[10px] tracking-[0.12em]"
+                      className="rounded-full border px-3 py-1 text-xs"
                       style={{
                         borderColor: `${accent}20`,
                         color: `color-mix(in oklab, ${accent} 42%, var(--color-fg-primary))`,

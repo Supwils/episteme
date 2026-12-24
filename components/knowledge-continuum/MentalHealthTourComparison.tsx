@@ -49,9 +49,7 @@ export function MentalHealthTourComparison() {
     >
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-            route comparison
-          </p>
+          <p className="text-fg-disabled text-xs">route comparison</p>
           <h4
             id="mental-health-comparison-title"
             className="text-fg-primary mt-1 text-base font-semibold"
@@ -79,7 +77,7 @@ export function MentalHealthTourComparison() {
               type="button"
               aria-pressed={mode === value}
               onClick={() => selectMode(value)}
-              className={`border-border-faint border-r px-3 text-[10px] last:border-r-0 ${
+              className={`border-border-faint border-r px-3 text-xs last:border-r-0 ${
                 mode === value
                   ? "bg-fg-primary text-bg-base"
                   : "text-fg-muted hover:text-fg-primary"
@@ -100,11 +98,11 @@ export function MentalHealthTourComparison() {
         />
         <div className="border-border-faint border-l pl-4 sm:pl-5" aria-live="polite">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-fg-disabled font-mono text-[9px]">
+            <span className="text-fg-disabled font-mono text-xs">
               {selected.kind === "shared" ? "SHARED NODE" : "CONTRAST"}
             </span>
             <span className="text-fg-disabled">·</span>
-            <span className="text-fg-muted text-[10px]">
+            <span className="text-fg-muted text-xs">
               已核对 {checkedIds.size}/{MENTAL_HEALTH_COMPARISON_CHECKPOINTS.length}
             </span>
           </div>
@@ -119,21 +117,21 @@ export function MentalHealthTourComparison() {
                   key={`${selected.id}:${route.id}`}
                   className="border-border-faint border-b py-4 sm:border-r sm:pr-4 sm:odd:mr-4 sm:even:border-r-0 sm:even:pr-0"
                 >
-                  <p className="text-[9px]" style={{ color: route.color }}>
+                  <p className="text-xs" style={{ color: route.color }}>
                     {route.shortLabel} · 第 {side.step}/{route.stepCount} 步
                   </p>
                   <h6 className="text-fg-primary mt-1 text-sm font-medium">{side.label}</h6>
-                  <p className="text-fg-muted mt-2 text-[11px] leading-5">{side.perspective}</p>
+                  <p className="text-fg-muted mt-2 text-xs leading-5">{side.perspective}</p>
                   <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
                     <Link
                       href={side.articleHref}
-                      className="text-fg-primary inline-flex min-h-9 items-center border-b border-current text-[10px]"
+                      className="text-fg-primary inline-flex min-h-9 items-center border-b border-current text-xs"
                     >
                       阅读正文 →
                     </Link>
                     <Link
                       href={side.tourHref}
-                      className="text-fg-secondary inline-flex min-h-9 items-center border-b border-current text-[10px]"
+                      className="text-fg-secondary inline-flex min-h-9 items-center border-b border-current text-xs"
                     >
                       定位路线步骤 →
                     </Link>
@@ -143,7 +141,7 @@ export function MentalHealthTourComparison() {
             })}
           </div>
 
-          <label className="text-fg-muted mt-4 flex min-h-10 cursor-pointer items-center gap-3 text-[10px]">
+          <label className="text-fg-muted mt-4 flex min-h-10 cursor-pointer items-center gap-3 text-xs">
             <input
               type="checkbox"
               checked={checkedIds.has(selected.id)}
@@ -154,7 +152,7 @@ export function MentalHealthTourComparison() {
             />
             已核对这个{selected.kind === "shared" ? "共同锚点" : "分歧检查点"}
           </label>
-          <p className="text-fg-disabled mt-1 text-[9px] leading-4">
+          <p className="text-fg-disabled mt-1 text-xs leading-5">
             {pending ? (
               <span role="alert">核对改动尚未保存到本机，刷新页面会丢失。</span>
             ) : (

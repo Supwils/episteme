@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 const CODON_TABLE: Record<string, string> = {
   UUU: "Phe",
@@ -187,9 +188,7 @@ function BaseRow({ label, sequence, strand, translation }: BaseRowProps) {
   const isMrna = strand === "mrna";
   return (
     <div className="flex items-center gap-2" data-strand={strand}>
-      <span
-        className={`${isMrna ? "text-accent-cool" : "text-fg-muted"} w-20 shrink-0 font-mono text-[10px]`}
-      >
+      <span className={`${isMrna ? "text-accent-cool" : "text-fg-muted"} w-24 shrink-0 text-xs`}>
         {label}
       </span>
       <div className="flex flex-1 flex-wrap gap-0.5">
@@ -201,7 +200,7 @@ function BaseRow({ label, sequence, strand, translation }: BaseRowProps) {
             <span
               key={i}
               data-codon-role={isMrna ? role : undefined}
-              className={`inline-flex h-6 w-5 items-center justify-center border font-mono text-[10px] font-bold ${
+              className={`inline-flex h-6 w-5 items-center justify-center border font-mono text-xs font-bold ${
                 startsCodonGroup(i, translation) ? "ml-1.5" : ""
               }`}
               style={{
@@ -374,7 +373,7 @@ interface GeneExpressionProps {
 }
 
 export function GeneExpression({ className }: GeneExpressionProps) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const inputId = useId();
   const [dnaInput, setDnaInput] = useState(DEFAULT_DNA);
   const [mode, setMode] = useState<ViewMode>("overview");
@@ -388,18 +387,16 @@ export function GeneExpression({ className }: GeneExpressionProps) {
   return (
     <div className={className}>
       <div className="border-border-faint bg-bg-near relative overflow-hidden border">
-        <div className="border-border-faint flex items-center justify-between border-b px-4 py-2">
-          <span className="text-fg-muted font-mono text-[10px] tracking-[0.28em] uppercase">
-            基因表达 · gene expression
-          </span>
-          <div className="flex items-center gap-2">
+        <div className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
+          <span className="text-fg-secondary text-sm">基因表达</span>
+          <div className="flex flex-wrap items-center gap-2">
             {(["overview", "transcription", "translation"] as ViewMode[]).map((m) => (
               <button
                 key={m}
                 type="button"
                 aria-pressed={mode === m}
                 onClick={() => setMode(m)}
-                className={`border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 ${
+                className={`min-h-11 border px-3 py-1 text-xs transition-colors duration-200 ${
                   mode === m
                     ? "border-accent-cool/40 bg-accent-cool/10 text-accent-cool"
                     : "border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary"
@@ -413,10 +410,7 @@ export function GeneExpression({ className }: GeneExpressionProps) {
 
         <div className="p-4">
           <div className="mb-4">
-            <label
-              htmlFor={inputId}
-              className="text-fg-muted mb-1 block font-mono text-[10px] tracking-[0.2em] uppercase"
-            >
+            <label htmlFor={inputId} className="text-fg-muted mb-1 block text-xs">
               输入 DNA 编码链（5&apos;&rarr;3&apos;）
             </label>
             <input
@@ -428,11 +422,11 @@ export function GeneExpression({ className }: GeneExpressionProps) {
               placeholder="输入 A, T, G, C 序列..."
               maxLength={60}
             />
-            <p className="text-fg-muted mt-1 text-[11px] leading-relaxed">
+            <p className="text-fg-muted mt-1 text-xs leading-relaxed">
               约定：输入的是编码链（有义链）。模板链是它的互补链，RNA 聚合酶照着模板链合成
               mRNA，所以 mRNA 的序列与编码链相同，只是 T 换成 U。
             </p>
-            <p className="text-fg-disabled mt-1 font-mono text-[9px]">
+            <p className="text-fg-disabled mt-1 text-xs">
               有效碱基: {codingStrand.length} / {dnaInput.length} · 仅接受 A, T, G, C
             </p>
           </div>
@@ -466,16 +460,14 @@ export function GeneExpression({ className }: GeneExpressionProps) {
                     strand="mrna"
                     translation={translation}
                   />
-                  <p className="text-fg-muted font-mono text-[9px]">
+                  <p className="text-fg-muted text-xs">
                     mRNA
                     下方的色条标出被翻译的密码子：绿色为起始，红色为终止；没有色条的碱基不翻译。
                   </p>
                 </div>
 
                 <div className="border-border-faint border-t pt-3">
-                  <p className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.2em] uppercase">
-                    蛋白质产物
-                  </p>
+                  <p className="text-fg-muted mb-2 text-xs">蛋白质产物</p>
                   <div className="flex flex-wrap gap-1">
                     {protein.length === 0 ? (
                       <span className="text-fg-disabled font-mono text-xs">
@@ -488,7 +480,7 @@ export function GeneExpression({ className }: GeneExpressionProps) {
                           initial={reduce ? {} : { opacity: 0, scale: 0.8 }}
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ duration: 0.2, delay: reduce ? 0 : i * 0.05 }}
-                          className={`inline-flex items-center gap-1 border px-2 py-1 font-mono text-[10px] ${
+                          className={`inline-flex items-center gap-1 border px-2 py-1 font-mono text-xs ${
                             p.isStart
                               ? "border-green-500/40 bg-green-500/10 text-green-400"
                               : p.isStop
@@ -496,7 +488,7 @@ export function GeneExpression({ className }: GeneExpressionProps) {
                                 : "border-border-subtle bg-bg-deep text-fg-secondary"
                           }`}
                         >
-                          <span className="text-fg-muted text-[8px]">{p.codon}</span>
+                          <span className="text-fg-muted text-xs">{p.codon}</span>
                           <span className="font-bold">{p.aminoAcid}</span>
                         </motion.span>
                       ))
@@ -538,13 +530,13 @@ export function GeneExpression({ className }: GeneExpressionProps) {
                 className="space-y-4"
               >
                 {translation.start >= 0 && (
-                  <p className="text-fg-muted font-mono text-[10px]">
+                  <p className="text-fg-muted text-xs">
                     核糖体从 5&apos; 端扫描，第一个 AUG 在 mRNA 第 {translation.start + 1}–
                     {translation.start + 3} 位，翻译从这里开始。
                   </p>
                 )}
                 <div className="overflow-x-auto">
-                  <table className="w-full border-collapse font-mono text-[10px]">
+                  <table className="w-full border-collapse font-mono text-xs">
                     <thead>
                       <tr className="border-border-faint border-b">
                         <th className="text-fg-muted px-2 py-1.5 text-left">密码子</th>
@@ -605,7 +597,7 @@ export function GeneExpression({ className }: GeneExpressionProps) {
                       initial={reduce ? {} : { opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.2, delay: reduce ? 0 : i * 0.05 }}
-                      className={`inline-flex items-center border px-2 py-1 font-mono text-[10px] font-bold ${
+                      className={`inline-flex items-center border px-2 py-1 font-mono text-xs font-bold ${
                         p.isStart
                           ? "border-green-500/40 bg-green-500/10 text-green-400"
                           : p.isStop
@@ -639,13 +631,11 @@ export function GeneExpression({ className }: GeneExpressionProps) {
                   className="inline-block h-2.5 w-2.5 rounded-none"
                   style={{ backgroundColor: color }}
                 />
-                <span className="text-fg-muted font-mono text-[9px]">{base}</span>
+                <span className="text-fg-muted text-xs">{base}</span>
               </div>
             ))}
           </div>
-          <span className="text-fg-disabled font-mono text-[9px]">
-            中心法则: DNA → RNA → 蛋白质
-          </span>
+          <span className="text-fg-disabled text-xs">中心法则: DNA → RNA → 蛋白质</span>
         </div>
       </div>
     </div>

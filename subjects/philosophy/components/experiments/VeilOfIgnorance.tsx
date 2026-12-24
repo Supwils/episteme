@@ -93,9 +93,7 @@ export default function VeilOfIgnorance() {
     <div className="mx-auto max-w-2xl">
       <div className="relative overflow-hidden rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-panel)] p-6">
         <div className="mb-4 flex items-center justify-between">
-          <p className="font-mono text-[10px] tracking-[0.3em] text-[var(--color-fg-muted)] uppercase">
-            第 {round} 轮
-          </p>
+          <p className="text-xs text-[var(--color-fg-muted)]">第 {round} 轮</p>
           <span className={`badge ${phase === "design" ? "" : "badge-sage"}`}>
             {phase === "design" ? "设计社会" : "揭晓位置"}
           </span>
@@ -146,7 +144,7 @@ export default function VeilOfIgnorance() {
 
               <button
                 onClick={handleLiftVeil}
-                className="touch-target mt-2 w-full cursor-pointer border border-[var(--color-accent-gold)] bg-[var(--color-accent-gold)]/10 px-5 py-3 font-mono text-sm tracking-wide text-[var(--color-accent-gold)] transition-colors hover:bg-[var(--color-accent-gold)]/20"
+                className="touch-target mt-2 w-full cursor-pointer border border-[var(--color-accent-gold)] bg-[var(--color-accent-gold)]/10 px-5 py-3 text-sm text-[var(--color-accent-gold)] transition-colors hover:bg-[var(--color-accent-gold)]/20"
               >
                 揭开无知之幕
               </button>
@@ -170,7 +168,7 @@ export default function VeilOfIgnorance() {
                     style={{ originY: 1 }}
                   >
                     <span
-                      className="font-mono text-[9px]"
+                      className="text-xs"
                       style={{ color: getPersonColor(p, yourIndex ?? -1, true) }}
                     >
                       {p.happiness}
@@ -184,9 +182,7 @@ export default function VeilOfIgnorance() {
                       }}
                     />
                     {p.id === yourIndex && (
-                      <span className="font-mono text-[8px] text-[var(--color-accent-gold)]">
-                        你
-                      </span>
+                      <span className="text-xs text-[var(--color-accent-gold)]">你</span>
                     )}
                   </motion.div>
                 ))}
@@ -199,9 +195,7 @@ export default function VeilOfIgnorance() {
                   transition={{ delay: 0.8 }}
                   className="rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] p-4"
                 >
-                  <p className="font-mono text-[10px] tracking-[0.3em] text-[var(--color-accent-gold)] uppercase">
-                    你的位置
-                  </p>
+                  <p className="text-xs text-[var(--color-accent-gold)]">你的位置</p>
                   <div className="mt-2 grid grid-cols-4 gap-2 text-center">
                     {[
                       { label: "财富", value: yourPerson.wealth },
@@ -213,9 +207,7 @@ export default function VeilOfIgnorance() {
                         <p className="font-display text-lg text-[var(--color-fg-primary)]">
                           {item.value}
                         </p>
-                        <p className="font-mono text-[9px] text-[var(--color-fg-muted)]">
-                          {item.label}
-                        </p>
+                        <p className="text-xs text-[var(--color-fg-muted)]">{item.label}</p>
                       </div>
                     ))}
                   </div>
@@ -225,7 +217,7 @@ export default function VeilOfIgnorance() {
               <div className="flex gap-3">
                 <button
                   onClick={handleNewRound}
-                  className="touch-target flex-1 cursor-pointer border border-[var(--color-accent-gold)] bg-[var(--color-accent-gold)]/10 px-5 py-3 font-mono text-sm tracking-wide text-[var(--color-accent-gold)] transition-colors hover:bg-[var(--color-accent-gold)]/20"
+                  className="touch-target flex-1 cursor-pointer border border-[var(--color-accent-gold)] bg-[var(--color-accent-gold)]/10 px-5 py-3 text-sm text-[var(--color-accent-gold)] transition-colors hover:bg-[var(--color-accent-gold)]/20"
                 >
                   再来一轮
                 </button>

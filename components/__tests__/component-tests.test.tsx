@@ -37,7 +37,6 @@ vi.mock("framer-motion", () => ({
       return () => {};
     },
   }),
-  useReducedMotion: () => true,
   animate: (_val: any, _target: number, _opts?: any) => ({ stop: () => {} }),
   motion: {
     span: ({ children, ref, ...props }: any) => (
@@ -51,13 +50,11 @@ vi.mock("framer-motion", () => ({
 import { DomainCard } from "../DomainCard";
 import { domainCollectionCount, getDomainStats } from "@/lib/site-stats";
 import { BookShelf } from "../portal/BookShelf";
-import { PageTransition } from "../PageTransition";
 import { ScrollToTop } from "../ScrollToTop";
 import { SectionAwareFooter } from "../SectionAwareFooter";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { ReadingModeControls } from "@/components/ReadingModeControls";
 import { DeepReading } from "@/subjects/life-science/components/DeepReading";
-import { LifeStats } from "@/subjects/life-science/components/LifeStats";
 
 afterEach(() => {
   cleanup();
@@ -160,20 +157,6 @@ describe("SectionAwareFooter", () => {
     );
     expect(screen.getByRole("link", { name: "随机一篇" }).getAttribute("href")).toBe("/random");
     expect(screen.getByRole("link", { name: "全站搜索" }).getAttribute("href")).toBe("/search");
-  });
-});
-
-describe("PageTransition", () => {
-  it("keeps initial page content visible without a hydration-gated wrapper", () => {
-    render(
-      <PageTransition>
-        <h1>Initial article title</h1>
-      </PageTransition>
-    );
-
-    const heading = screen.getByRole("heading", { name: "Initial article title" });
-    expect(heading.parentElement?.style.opacity).toBe("");
-    expect(heading.parentElement?.style.transform).toBe("");
   });
 });
 
@@ -429,45 +412,5 @@ describe("DeepReading", () => {
     );
     const citationHeading = container.querySelector("#citations");
     expect(citationHeading).toBeNull();
-  });
-});
-
-describe("LifeStats", () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-    vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: false }));
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  it("renders all stat items", () => {
-    render(<LifeStats />);
-    expect(screen.getByText("地质时代")).toBeDefined();
-    expect(screen.getByText("物种记录")).toBeDefined();
-    expect(screen.getByText("大灭绝事件")).toBeDefined();
-    expect(screen.getByText("科学家")).toBeDefined();
-    expect(screen.getByText("生命演化跨度")).toBeDefined();
-  });
-
-  it("renders stat icons", () => {
-    const { container } = render(<LifeStats />);
-    const icons = container.querySelectorAll(".text-xl");
-    expect(icons.length).toBe(5);
-    expect(icons[0]!.textContent).toBe("🌍");
-    expect(icons[1]!.textContent).toBe("🦕");
-    expect(icons[2]!.textContent).toBe("💥");
-    expect(icons[3]!.textContent).toBe("🔬");
-    expect(icons[4]!.textContent).toBe("⏳");
-  });
-
-  it("renders stat aria-labels with suffixes", () => {
-    render(<LifeStats />);
-    expect(screen.getByLabelText("8个")).toBeDefined();
-    expect(screen.getByLabelText("50+")).toBeDefined();
-    expect(screen.getByLabelText("5次")).toBeDefined();
-    expect(screen.getByLabelText("20+")).toBeDefined();
-    expect(screen.getByLabelText("40亿年")).toBeDefined();
   });
 });

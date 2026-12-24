@@ -34,9 +34,7 @@ export function SectionHeader({
         <h2 className="font-display text-fg-primary text-[1.1rem] font-semibold tracking-tight">
           {title}
         </h2>
-        {count !== undefined && (
-          <span className="text-fg-disabled font-mono text-[10px] tracking-[0.22em]">{count}</span>
-        )}
+        {count !== undefined && <span className="text-fg-disabled text-xs">{count}</span>}
         <span
           aria-hidden
           className="h-px flex-1"
@@ -47,7 +45,7 @@ export function SectionHeader({
         {action && (
           <a
             href={action.href}
-            className="font-mono text-[11px] tracking-[0.16em] no-underline transition-opacity hover:opacity-80"
+            className="text-xs no-underline transition-opacity hover:opacity-80"
             style={{ color }}
           >
             {action.label} →

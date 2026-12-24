@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { bibliographyToJsonLd } from "@/lib/citations";
@@ -14,6 +13,7 @@ import { timelineSelectionHref } from "@/subjects/life-science/lib/timeline-even
 import { getEvidenceForTimeline } from "@/subjects/life-science/lib/reading-context";
 import { LifeScienceContextLinks } from "@/subjects/life-science/components/LifeScienceContextLinks";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
+import { SidebarCard, SidebarLinks } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
 import { SITE_URL } from "@/lib/constants";
 import { serializeJsonLd, createArticleJsonLd } from "@/lib/jsonld";
@@ -29,6 +29,10 @@ const CATEGORY_LABEL: Record<string, string> = {
   plants: "植物",
   earth: "地球",
 };
+
+function eventLink({ id, event, era }: { id: string; event: string; era: string }) {
+  return { href: `/life-science/timeline/${id}`, title: event, note: era };
+}
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -101,65 +105,15 @@ export default async function TimelineEventDetailPage({ params }: Props) {
         <>
           <TableOfContents accentColor="#4a9e6f" />
           {related.length > 0 && (
-            <div className="border-border-faint bg-bg-near border p-5">
-              <h3 className="font-display text-fg-primary mb-4 text-sm font-semibold tracking-wide">
-                关联事件
-              </h3>
-              <ul className="space-y-3" role="list">
-                {related.map((r) => (
-                  <li key={r.id}>
-                    <Link
-                      href={`/life-science/timeline/${r.id}`}
-                      className="group flex items-start gap-3 text-sm transition-colors"
-                    >
-                      <span
-                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                        style={{ backgroundColor: r.accent }}
-                      />
-                      <span>
-                        <span className="text-fg-secondary group-hover:text-accent-green transition-colors">
-                          {r.event}
-                        </span>{" "}
-                        <span className="text-fg-muted ml-1.5 font-mono text-[10px]">{r.era}</span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <SidebarCard title="关联事件">
+              <SidebarLinks links={related.map(eventLink)} />
+            </SidebarCard>
           )}
-          <div className="border-border-faint bg-bg-near border p-5">
-            <h3 className="font-display text-fg-primary mb-4 text-sm font-semibold tracking-wide">
-              全部事件
-            </h3>
-            <ul className="space-y-3" role="list">
-              {allEvents.map((e) => (
-                <li key={e.id}>
-                  <Link
-                    href={`/life-science/timeline/${e.id}`}
-                    aria-current={e.id === slug ? "page" : undefined}
-                    className="group flex items-start gap-3 text-sm transition-colors"
-                  >
-                    <span
-                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: e.accent }}
-                    />
-                    <span>
-                      <span
-                        className={`transition-colors ${e.id === slug ? "text-accent-green" : "text-fg-secondary group-hover:text-accent-green"}`}
-                      >
-                        {e.event}
-                      </span>{" "}
-                      <span className="text-fg-muted ml-1.5 font-mono text-[10px]">{e.era}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <SidebarCard title="其他事件">
+            <SidebarLinks links={allEvents.filter(({ id }) => id !== slug).map(eventLink)} />
+          </SidebarCard>
         </>
       }
-      sidebarClassName="space-y-6"
       prev={prev && { href: `/life-science/timeline/${prev.id}`, title: prev.event }}
       next={next && { href: `/life-science/timeline/${next.id}`, title: next.event }}
       prevLabel="上一个节点"
@@ -192,21 +146,14 @@ export default async function TimelineEventDetailPage({ params }: Props) {
             className="border-border-faint bg-bg-near border p-6"
             style={{ borderLeftColor: "var(--color-fg-muted)", borderLeftWidth: "3px" }}
           >
-            <h3
-              className="font-display mb-3 text-sm font-semibold"
-              style={{ color: "var(--color-fg-muted)" }}
-            >
-              之前
-            </h3>
+            <h3 className="font-display text-fg-primary mb-3 text-sm font-semibold">之前</h3>
             <p className="text-fg-secondary text-sm leading-relaxed">{event.context.before}</p>
           </div>
           <div
             className="border-border-faint bg-bg-near border p-6"
             style={{ borderLeftColor: event.accent, borderLeftWidth: "3px" }}
           >
-            <h3 className="font-display mb-3 text-sm font-semibold" style={{ color: event.accent }}>
-              之后
-            </h3>
+            <h3 className="font-display text-fg-primary mb-3 text-sm font-semibold">之后</h3>
             <p className="text-fg-secondary text-sm leading-relaxed">{event.context.after}</p>
           </div>
         </div>
@@ -221,12 +168,7 @@ export default async function TimelineEventDetailPage({ params }: Props) {
             {event.keyFigures.map((figure) => (
               <span
                 key={figure}
-                className="rounded-full border px-3 py-1.5 font-mono text-[11px] tracking-[0.08em]"
-                style={{
-                  borderColor: `${event.accent}25`,
-                  color: `${event.accent}cc`,
-                  backgroundColor: `${event.accent}08`,
-                }}
+                className="border-border-subtle text-fg-secondary border px-3 py-1.5 text-sm"
               >
                 {timelineFigureLabel(event, figure)}
               </span>
@@ -275,35 +217,6 @@ export default async function TimelineEventDetailPage({ params }: Props) {
       <SafeRender>
         <RelatedContent slug={slug} domain="life-science" entityId={slug} />
       </SafeRender>
-
-      <div className="border-border-faint mt-16 flex items-center justify-between gap-4 border-t pt-8">
-        {prev ? (
-          <Link
-            href={`/life-science/timeline/${prev.id}`}
-            className="group flex items-center gap-2 text-sm transition-colors"
-          >
-            <span className="text-fg-muted group-hover:text-fg-secondary">←</span>
-            <span className="text-fg-secondary group-hover:text-accent-green transition-colors">
-              {prev.event}
-            </span>
-          </Link>
-        ) : (
-          <span />
-        )}
-        {next ? (
-          <Link
-            href={`/life-science/timeline/${next.id}`}
-            className="group flex items-center gap-2 text-sm transition-colors"
-          >
-            <span className="text-fg-secondary group-hover:text-accent-green transition-colors">
-              {next.event}
-            </span>
-            <span className="text-fg-muted group-hover:text-fg-secondary">→</span>
-          </Link>
-        ) : (
-          <span />
-        )}
-      </div>
     </ArticleLayout>
   );
 }

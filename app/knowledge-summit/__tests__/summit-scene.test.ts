@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, expect, it, vi } from "vitest";
-import { SUMMIT_GRID, SUMMIT_SPAN } from "@/lib/summit-layout";
+import { SUMMIT_LAYOUT_VERSION } from "@/lib/summit-layout";
 import { mountSummitScene } from "../summit-scene";
 
 const renderer = vi.hoisted(() => ({
@@ -34,11 +34,8 @@ function mountFixture() {
     canvas,
     document.createElement("div"),
     {
-      v: 1,
-      grid: SUMMIT_GRID,
-      span: SUMMIT_SPAN,
+      v: SUMMIT_LAYOUT_VERSION,
       scale: 1,
-      height: Array<number>(SUMMIT_GRID ** 2).fill(0),
       nodes: [0, 0, 0, 1, 0, 0],
       beacons: [],
     },

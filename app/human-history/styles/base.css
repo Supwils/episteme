@@ -100,6 +100,9 @@
 }
 
 .human-history-root {
+  /* Keeps the grain and vignette layers (z-index -1) above this background and
+     below every page's text. */
+  isolation: isolate;
   scroll-behavior: smooth;
   font-size: 16px;
   width: 100%;
@@ -119,7 +122,7 @@
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   background:
     radial-gradient(circle at 18% 12%, rgba(200, 169, 81, 0.08), transparent 55%),
@@ -131,7 +134,7 @@
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   opacity: 0.45;
   mix-blend-mode: overlay;
@@ -151,17 +154,6 @@
   color: var(--bg);
 }
 
-.human-history-root ::-webkit-scrollbar {
-  width: 6px;
-}
-.human-history-root ::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-.human-history-root ::-webkit-scrollbar-thumb {
-  background: var(--gold);
-  border-radius: 3px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .human-history-root *,
   .human-history-root *::before,
@@ -170,6 +162,13 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@media (min-width: 1440px) {
+  .human-history-root {
+    font-size: 17px;
+  }
+}
+
 /* === shared.css === */
 /* === MODAL === */
 .modal-overlay {
@@ -207,13 +206,6 @@
   transform: translateY(0) scale(1);
 }
 
-.modal-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
 .modal-close {
   margin-left: auto;
   background: none;
@@ -228,28 +220,6 @@
   color: var(--gold);
 }
 
-.modal-title {
-  font-family: var(--serif);
-  font-size: 1.5rem;
-  color: var(--parchment);
-  margin-bottom: 12px;
-}
-
-.modal-body {
-  color: var(--parchment-dim);
-  line-height: 1.8;
-  margin-bottom: 16px;
-}
-
-.modal-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  color: var(--parchment-dim);
-  opacity: 0.6;
-}
-
 /* === EMPTY STATE === */
 .empty-state {
   text-align: center;
@@ -262,4 +232,10 @@
   font-size: 1.3rem;
   color: var(--parchment);
   margin-bottom: 8px;
+}
+
+/* Map, atlas and relation canvases fill the screen below the header. */
+.human-history-root:has(.history-visual-interactive:not([data-view="civilizations"]))
+  > [data-domain-footer] {
+  display: none;
 }

@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
-import { getAllSchools } from "@/lib/schools";
+import { CatalogPage } from "@/components/chrome/CatalogPage";
+import { extractExcerpt } from "@/lib/content-utils";
 import { thinkerDisplayName } from "@/lib/mdx";
-import { SchoolsList } from "@/components/SchoolsList";
+import { getAllSchools } from "@/lib/schools";
+import { getSubjectNav } from "@/lib/subject-nav";
+
+// A few schools span eras and store a free-form range instead of one of these.
+const ERAS = new Set<string>(["古代", "中世纪", "近代", "现代", "当代"]);
 
 export const metadata: Metadata = {
   title: "哲学流派 — Episteme · 格致",
@@ -19,36 +24,34 @@ export const metadata: Metadata = {
 };
 
 export default function SchoolsPage() {
-  const schools = getAllSchools();
+  const entries = getAllSchools().map((school) => {
+    const founder = school.founder ?? school.philosopher;
+    return {
+      slug: school.slug,
+      title: school.title,
+      excerpt: school.summary ?? extractExcerpt(school.content),
+      tags: school.tags,
+      category: ERAS.has(school.era) ? school.era : "跨时代",
+      info0: school.period ?? (ERAS.has(school.era) ? undefined : school.era),
+      keywords: school.key_figures,
+      people: [
+        founder && founder !== "综合" ? `创始人：${founder}` : "",
+        (school.key_figures ?? []).map(thinkerDisplayName).join("、"),
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    };
+  });
 
   return (
-    <div className="w-full px-6 py-16 sm:px-10 lg:px-16">
-      <header className="mb-12">
-        <p className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.42em] uppercase">
-          philosophy / schools
-        </p>
-        <h1 className="font-display text-fg-primary text-[2.4rem] leading-tight tracking-tight md:text-[3.2rem]">
-          哲学<em className="text-accent-gold italic"> 流派</em>
-        </h1>
-        <p className="text-fg-secondary mt-3 max-w-xl text-sm leading-relaxed">
-          {schools.length}{" "}
-          个跨越东西方的哲学流派，从古希腊的柏拉图学院到当代的分析哲学与后现代思潮。
-        </p>
-      </header>
-
-      <SchoolsList
-        schools={schools.map((s) => ({
-          title: s.title,
-          era: s.era,
-          period: s.period,
-          founder: s.founder,
-          philosopher: s.philosopher,
-          key_figures: s.key_figures?.map(thinkerDisplayName),
-          key_figure_slugs: s.key_figures,
-          tags: s.tags,
-          slug: s.slug,
-        }))}
-      />
-    </div>
+    <CatalogPage
+      domain="philosophy"
+      section="schools"
+      title="流派"
+      description={`${entries.length} 个东西方哲学流派，按时代排列。每篇讲这一派共同的主张、代表人物和内部分歧。`}
+      accent={getSubjectNav("philosophy")!.accent}
+      unit="个"
+      entries={entries}
+    />
   );
 }

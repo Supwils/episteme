@@ -3,20 +3,17 @@ import { readFileSync } from "node:fs";
 import Link from "next/link";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { SUMMIT_GRID, SUMMIT_SPAN } from "@/lib/summit-layout";
+import { SUMMIT_LAYOUT_VERSION } from "@/lib/summit-layout";
 import { SummitStage } from "../SummitStage";
 import { mountSummitScene } from "../summit-scene";
 
 vi.mock("../summit-scene", () => ({ mountSummitScene: vi.fn() }));
 
 const layout = {
-  v: 1,
+  v: SUMMIT_LAYOUT_VERSION,
   revision: "test",
   scale: 1,
-  grid: SUMMIT_GRID,
-  span: SUMMIT_SPAN,
   nodes: [193, 45, -870, 1, 0, 0],
-  height: Array<number>(SUMMIT_GRID ** 2).fill(0),
   beacons: [],
 };
 const cards = { v: 1, revision: "test", l: ["节点"], u: ["/article"], n: [""], p: [""], d: {} };

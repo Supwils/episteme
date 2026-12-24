@@ -60,7 +60,7 @@ describe("TrolleyProblem figures", () => {
     render(<TrolleyProblem />);
     fireEvent.click(dontPullButton());
 
-    expect(screen.getByText(/示意数据 · Illustrative/)).toBeTruthy();
+    expect(screen.getByText("示意数据")).toBeTruthy();
     expect(screen.getByText(/并非真实调查结果。思想实验出自 Foot \(1967\)/)).toBeTruthy();
     expect(screen.queryByText(/调查数据|Survey Results|基于哲学课堂调查|Hauser/)).toBeNull();
   });

@@ -483,44 +483,6 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   CUSTOM SCROLLBAR
-   ═══════════════════════════════════════════════════════════════════════ */
-
-@layer base {
-  .philosophy-root ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  .philosophy-root ::-webkit-scrollbar-track {
-    background: var(--color-bg-deep);
-  }
-
-  .philosophy-root ::-webkit-scrollbar-thumb {
-    background: var(--color-accent-gold);
-    border-radius: 8px;
-    border: 2px solid var(--color-bg-deep);
-  }
-
-  .philosophy-root ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-accent-gold-bright);
-  }
-
-  .philosophy-root ::-webkit-scrollbar-corner {
-    background: var(--color-bg-deep);
-  }
-
-  .philosophy-root {
-    scrollbar-color: var(--color-accent-gold) transparent;
-  }
-
-  .philosophy-root * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-accent-gold) var(--color-bg-deep);
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════════════
    UTILITY ANIMATIONS
    ═══════════════════════════════════════════════════════════════════════ */
 

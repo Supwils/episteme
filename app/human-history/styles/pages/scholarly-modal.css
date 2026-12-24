@@ -1,3 +1,9 @@
+/* base.css isolates the root, so an open lecture has to raise the whole root above
+   the page-level buttons that sit next to it in <body>. */
+.human-history-root:has(> .scholarly-overlay) {
+  z-index: 200;
+}
+
 .human-history-root .scholarly-overlay .modal-card {
   max-width: 780px;
   max-height: 88vh;
@@ -19,11 +25,9 @@
 }
 
 .human-history-root .sch-head-label {
-  font-family: var(--mono);
-  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
   color: var(--gold);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   margin-bottom: 8px;
 }
 
@@ -54,7 +58,7 @@
   background: var(--bg);
   border: 1px solid var(--border);
   color: var(--parchment-dim);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   padding: 6px 10px;
   border-radius: 6px;
   cursor: pointer;
@@ -86,18 +90,20 @@
 }
 
 .human-history-root .sch-pager-status {
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
   color: var(--parchment-dim);
 }
 
 /* The display rules in this file outrank the UA [hidden] rule. */
+
 .human-history-root .sch-pager[hidden],
 .human-history-root .sch-page[hidden] {
   display: none;
 }
 
 /* Number in its own column; title and body stack in the second one. */
+
 .human-history-root .sch-page {
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr);
@@ -160,7 +166,7 @@
 }
 
 .human-history-root .sch-fact {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   color: var(--parchment-dim);
   line-height: 1.7;
   padding: 8px 12px;
@@ -186,14 +192,14 @@
   font-size: 0.78rem;
   color: var(--parchment-dim);
   margin-top: 8px;
-  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .human-history-root .scholarly-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--gold);
   background: none;
   border: 1px solid color-mix(in oklab, var(--gold) 30%, transparent);
@@ -219,6 +225,7 @@
     padding-left: 20px;
     padding-right: 20px;
   }
+
   .human-history-root .sch-head-title {
     font-size: 1.15rem;
   }

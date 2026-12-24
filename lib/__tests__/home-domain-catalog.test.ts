@@ -181,15 +181,6 @@ describe("dual-theme loading shells use tokens", () => {
   });
 });
 
-describe("cosmology tier cards use theme tokens", () => {
-  it("does not hardcode white hover or #9ca3af copy", () => {
-    const source = readFileSync("subjects/cosmology/components/TierCard.tsx", "utf-8");
-    expect(source).not.toMatch(/hover:bg-white/);
-    expect(source).not.toMatch(/#9ca3af/);
-    expect(source).not.toMatch(/group-hover:text-white/);
-  });
-});
-
 describe("exploration shells have token error fallbacks", () => {
   it("wires DomainError on random, curiosities, molecules, and search", () => {
     for (const file of [

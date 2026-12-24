@@ -160,10 +160,7 @@ export function SupplyDemandChart() {
     <div className="w-full">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
         <label className="flex flex-1 items-center gap-3">
-          <span
-            className="font-mono text-[11px] tracking-[0.14em] uppercase"
-            style={{ color: DEMAND_COLOR }}
-          >
+          <span className="text-xs" style={{ color: DEMAND_COLOR }}>
             需求冲击
           </span>
           <input
@@ -180,7 +177,7 @@ export function SupplyDemandChart() {
             aria-label="需求冲击滑块"
           />
           <span
-            className="w-10 text-right font-mono text-[11px] tabular-nums"
+            className="w-10 text-right font-mono text-xs tabular-nums"
             style={{ color: TEXT_COLOR }}
           >
             {demandShift > 0 ? "+" : ""}
@@ -188,10 +185,7 @@ export function SupplyDemandChart() {
           </span>
         </label>
         <label className="flex flex-1 items-center gap-3">
-          <span
-            className="font-mono text-[11px] tracking-[0.14em] uppercase"
-            style={{ color: SUPPLY_COLOR }}
-          >
+          <span className="text-xs" style={{ color: SUPPLY_COLOR }}>
             供给冲击
           </span>
           <input
@@ -208,7 +202,7 @@ export function SupplyDemandChart() {
             aria-label="供给冲击滑块"
           />
           <span
-            className="w-10 text-right font-mono text-[11px] tabular-nums"
+            className="w-10 text-right font-mono text-xs tabular-nums"
             style={{ color: TEXT_COLOR }}
           >
             {supplyShift > 0 ? "+" : ""}
@@ -511,7 +505,7 @@ export function SupplyDemandChart() {
       {equilibrium && (
         <div
           role="status"
-          className="mt-4 flex flex-wrap items-center justify-center gap-6 font-mono text-[11px]"
+          className="mt-4 flex flex-wrap items-center justify-center gap-6 text-xs"
           style={{ color: TEXT_COLOR }}
         >
           <span className="flex items-center gap-1.5">

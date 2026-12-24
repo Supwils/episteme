@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 const AMINO_ACID_COLORS: Record<string, string> = {
   nonpolar: "#f97316",
@@ -136,7 +137,7 @@ interface ProteinFoldingProps {
 }
 
 export function ProteinFolding({ className }: ProteinFoldingProps) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [stage, setStage] = useState<FoldStage>("primary");
   const [fromStage, setFromStage] = useState<FoldStage>("primary");
   const [animProgress, setAnimProgress] = useState(1);
@@ -205,17 +206,15 @@ export function ProteinFolding({ className }: ProteinFoldingProps) {
   return (
     <div className={className}>
       <div className="border-border-faint bg-bg-near relative overflow-hidden border">
-        <div className="border-border-faint flex items-center justify-between border-b px-4 py-2">
-          <span className="text-fg-muted font-mono text-[10px] tracking-[0.28em] uppercase">
-            蛋白质折叠 · protein folding
-          </span>
-          <div className="flex items-center gap-2">
+        <div className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
+          <span className="text-fg-secondary text-sm">蛋白质折叠</span>
+          <div className="flex flex-wrap items-center gap-2">
             {(["primary", "secondary", "tertiary"] as FoldStage[]).map((s) => (
               <button
                 key={s}
                 onClick={() => animateToFoldStage(s)}
                 disabled={isAnimating}
-                className={`border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 ${
+                className={`min-h-11 border px-3 py-1 text-xs transition-colors duration-200 ${
                   stage === s
                     ? "border-accent-cool/40 bg-accent-cool/10 text-accent-cool"
                     : "border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary"
@@ -415,14 +414,12 @@ export function ProteinFolding({ className }: ProteinFoldingProps) {
                     className="inline-block h-2.5 w-2.5 rounded-none"
                     style={{ backgroundColor: color }}
                   />
-                  <span className="text-fg-muted font-mono text-[9px]">
-                    {labels[group] ?? group}
-                  </span>
+                  <span className="text-fg-muted text-xs">{labels[group] ?? group}</span>
                 </div>
               );
             })}
           </div>
-          <span className="text-fg-disabled font-mono text-[9px]">序列长度: {seqLen} aa</span>
+          <span className="text-fg-disabled text-xs">序列长度: {seqLen} aa</span>
         </div>
       </div>
 
@@ -442,7 +439,7 @@ export function ProteinFolding({ className }: ProteinFoldingProps) {
           <div>
             <h4 className="font-display text-fg-primary text-sm font-semibold">
               {stageInfo.label}
-              <span className="text-fg-muted ml-2 font-mono text-[10px]">{stageInfo.labelEn}</span>
+              <span className="text-fg-muted ml-2 text-xs">{stageInfo.labelEn}</span>
             </h4>
             <p className="text-fg-secondary mt-1 text-sm leading-relaxed">
               {stageInfo.description}

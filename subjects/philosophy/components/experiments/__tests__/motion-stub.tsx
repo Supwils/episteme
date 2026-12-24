@@ -1,5 +1,4 @@
 import { createElement, forwardRef, type ReactNode } from "react";
-import { vi } from "vitest";
 
 /**
  * Stand-in for framer-motion in the experiment tests. Real animations never
@@ -8,8 +7,6 @@ import { vi } from "vitest";
  * An element asked to repeat forever is marked with `data-motion-loop`.
  */
 const MOTION_ONLY_PROPS = ["animate", "initial", "exit", "transition", "whileHover", "whileTap"];
-
-export const useReducedMotion = vi.fn<() => boolean | null>(() => false);
 
 type StubProps = Record<string, unknown> & { children?: ReactNode };
 

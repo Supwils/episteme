@@ -3,16 +3,19 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("framer-motion", () => import("./motion-stub"));
+vi.mock("@/lib/use-prefers-reduced-motion", () => ({
+  usePrefersReducedMotion: vi.fn(() => false),
+}));
 
 import BuridansAss from "../BuridansAss";
 import ChineseRoom from "../ChineseRoom";
 import PlatosCave from "../PlatosCave";
-import { useReducedMotion } from "./motion-stub";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
-  vi.mocked(useReducedMotion).mockReturnValue(false);
+  vi.mocked(usePrefersReducedMotion).mockReturnValue(false);
 });
 
 const loops = (container: HTMLElement) => container.querySelectorAll("[data-motion-loop]").length;
@@ -44,7 +47,7 @@ describe.each([
   });
 
   it("are switched off when the user prefers reduced motion", () => {
-    vi.mocked(useReducedMotion).mockReturnValue(true);
+    vi.mocked(usePrefersReducedMotion).mockReturnValue(true);
     expect(loops(renderActive().container)).toBe(0);
   });
 });

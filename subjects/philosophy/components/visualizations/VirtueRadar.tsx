@@ -162,8 +162,7 @@ export default function VirtueRadar() {
                 return (
                   <motion.circle
                     key={`user-${i}`}
-                    cx={ux}
-                    cy={uy}
+                    initial={{ cx: ux, cy: uy }}
                     r={hoveredIdx === i ? 5 : 3.5}
                     fill="#6366f1"
                     stroke="#fff"
@@ -207,28 +206,22 @@ export default function VirtueRadar() {
           <div className="flex w-full flex-col gap-3 lg:w-72">
             <div className="border-border-faint bg-bg-elevated space-y-2 p-4">
               <div className="flex items-center justify-between">
-                <span className="text-fg-primary font-mono text-[10px] tracking-[0.18em]">
-                  中道契合度
-                </span>
-                <span className="font-mono text-[11px] font-semibold text-indigo-400">
+                <span className="text-fg-primary text-xs">中道契合度</span>
+                <span className="text-xs font-semibold text-indigo-400">
                   {Math.round(summary.closeness * 100)}%
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-fg-primary font-mono text-[10px] tracking-[0.18em]">
-                  近中道
-                </span>
-                <span className="font-mono text-[11px] font-semibold text-amber-400">
+                <span className="text-fg-primary text-xs">近中道</span>
+                <span className="text-xs font-semibold text-amber-400">
                   {summary.atMean} / {n} 项
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-fg-primary font-mono text-[10px] tracking-[0.18em]">
-                  偏差
-                </span>
-                <span className="text-fg-secondary font-mono text-[11px]">{summary.verdict}</span>
+                <span className="text-fg-primary text-xs">偏差</span>
+                <span className="text-fg-secondary text-xs">{summary.verdict}</span>
               </div>
-              <p className="text-fg-disabled text-[10px] leading-relaxed">
+              <p className="text-fg-disabled text-xs leading-relaxed">
                 美德在中道，不在两端：滑块离金色中道线越近，契合度越高；过度与不足同样扣分。
               </p>
             </div>
@@ -242,17 +235,17 @@ export default function VirtueRadar() {
                   onPointerLeave={() => setHoveredIdx(null)}
                 >
                   <div className="mb-1 flex items-center justify-between">
-                    <span className="text-fg-primary font-mono text-[10px] tracking-[0.08em]">
+                    <span className="text-fg-primary text-xs">
                       {virtue.name}
                       <span className="text-fg-disabled ml-1">{virtue.nameEn}</span>
                     </span>
-                    <span className="font-mono text-[10px] text-indigo-400">
+                    <span className="text-xs text-indigo-400">
                       {LEANING_LABEL[leaningOf(userValues[i]!, virtue.mean)]} ·{" "}
                       {(userValues[i]! * 100).toFixed(0)}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-fg-disabled w-8 text-right font-mono text-[8px]">
+                    <span className="text-fg-disabled w-12 shrink-0 text-right text-xs">
                       {virtue.deficiency}
                     </span>
                     <input
@@ -265,9 +258,7 @@ export default function VirtueRadar() {
                       className="accent-accent-indigo flex-1"
                       aria-label={`${virtue.name}滑块`}
                     />
-                    <span className="text-fg-disabled w-8 font-mono text-[8px]">
-                      {virtue.excess}
-                    </span>
+                    <span className="text-fg-disabled w-12 shrink-0 text-xs">{virtue.excess}</span>
                   </div>
                 </div>
               ))}
@@ -276,7 +267,7 @@ export default function VirtueRadar() {
             <button
               type="button"
               onClick={() => setShowExcess((v) => !v)}
-              className={`cursor-pointer border px-3 py-2 font-mono text-[10px] tracking-[0.12em] transition-all ${
+              className={`cursor-pointer border px-3 py-2 text-xs transition-all ${
                 showExcess
                   ? "border-amber-500/50 bg-amber-500/10 text-amber-400"
                   : "border-border-faint text-fg-secondary hover:border-fg-disabled/30"

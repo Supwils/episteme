@@ -1,32 +1,25 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import { RitualLab } from "@/components/religion/RitualLab";
 import { ReligionDisclaimer, ReligionLinks } from "@/components/religion/lab-ui";
 
 export const metadata: Metadata = {
   title: "仪式结构实验室 — 宗教学 — Episteme · 格致",
-  description: "用分离—阈限—聚合三步看通过仪礼，不是操作手册。",
+  description: "用分离、阈限、聚合三步，看成年礼和婚礼一类仪式有什么共同结构。",
 };
 
 export default function Page() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-          教学实验室
-        </p>
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">仪式结构实验室</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
-          范热内普把通过仪礼写成三步：离开旧位置、待在中间、进入新位置。特纳后来强调中间那段暂时的共同体。实验室只让你切换分析镜头，不提供任何可照做的流程。
-        </p>
-      </header>
+    <ToolPage
+      domain="religion"
+      title="仪式结构实验室"
+      description="毕业典礼、婚礼和朝圣看起来毫不相干，却常有相同的三步：离开原来的身份，进入一段中间状态，再以新身份回来。人类学家范热内普最早指出这一点。"
+    >
       <RitualLab />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
         <p>
-          毕业典礼、朝圣与婚礼都是公开事件，所以适合当练习材料。换案例时问自己：谁被要求离开旧座位？中间那段有没有暂时的平等？结束时哪一项权利或称谓真的变了？
-        </p>
-        <p>
-          若某传统把仪式细节视为不可公开传授的知识，这里不会补上。分析范畴可以共用，操作步骤不能共用。
+          选一个例子，看看谁离开了原来的位置，中间那段时间有什么不同，结束后又有什么真的改变了。特纳后来特别关注中间那一段：平时地位不同的人，这时常常平等相待。
         </p>
         <ReligionDisclaimer />
         <ReligionLinks
@@ -40,6 +33,6 @@ export default function Page() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

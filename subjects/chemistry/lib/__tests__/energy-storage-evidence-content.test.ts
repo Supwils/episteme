@@ -54,7 +54,7 @@ describe("energy storage evidence chain", () => {
     expect(reviewedPages.beyondLithium).toContain("技术路线不是一场只有一个冠军的竞赛");
     expect(reviewedPages.beyondLithium).toContain("比较前先统一尺度");
     expect(reviewedPages.beyondLithium).toContain("制造良率是被忽视的科学变量");
-    expect(reviewedPages.beyondLithium).toContain("企业量产年份是计划");
+    expect(reviewedPages.beyondLithium).toContain("企业公布的量产年份只是计划");
     expect(reviewedPages.beyondLithium).not.toContain("已量产（储能/入门车）");
   });
 
@@ -62,9 +62,9 @@ describe("energy storage evidence chain", () => {
     const paragraphs = reviewedPages.criticalMinerals.split(/\r?\n\s*\r?\n/);
     const substitution = paragraphs.find((paragraph) => paragraph.includes("磷酸铁锂"));
     expect(substitution).toMatch(/不需要镍或钴.*仍需要锂和磷酸盐/);
-    expect(substitution).toContain("其他加工环节的产能要求");
+    expect(substitution).toContain("也会增加对另一些原料和加工能力的需求");
     const recycling = paragraphs.find((paragraph) => paragraph.includes("制造废料和退役设备"));
-    expect(recycling).toMatch(/空余能力.*等原料实际回流.*分选/);
+    expect(recycling).toMatch(/空余能力.*等旧电池回来.*分选/);
     expect(graphNodeIds.has("earth-science:mineral-resources-and-critical-metals")).toBe(true);
     expect(
       edgeKeys.has(

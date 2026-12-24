@@ -33,7 +33,7 @@ export function astrolabeReadout(domain: string): AstrolabeReadout {
     domain,
     title: meta.title,
     href: `/${domain}`,
-    question: spine?.question ?? meta.description,
+    question: meta.question,
     steps: (spine?.steps ?? []).map(({ level, label, url }) => ({ level, label, url })),
   };
 }

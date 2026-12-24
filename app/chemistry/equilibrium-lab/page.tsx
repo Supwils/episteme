@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import dynamic from "next/dynamic";
 import { ChemistryLabDisclaimer, ChemistryLabLinks } from "@/components/chemistry/lab-ui";
 
@@ -13,14 +14,16 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">化学平衡与速率</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
+    <ToolPage
+      domain="chemistry"
+      title="化学平衡与速率"
+      description={
+        <>
           调整 A ⇌ B
           的初始组成与平衡常数，查看净反应朝哪边进行。再把正逆反应同时加快，比较两条曲线到达同一平衡组成所需的时间。
-        </p>
-      </header>
+        </>
+      }
+    >
       <EquilibriumLab />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
@@ -49,6 +52,6 @@ export default function Page() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

@@ -54,7 +54,7 @@ export const RITUAL_CASES: readonly {
   {
     id: "wedding",
     label: "婚礼作为位置转移",
-    why: "民法、亲属称谓和宴席座位都能看见位置变化。这里不写任何宗教婚礼的操作。",
+    why: "民法、亲属称谓和宴席座位都能看见位置变化。",
     stages: {
       separation:
         "双方从「未婚」的法律与亲属位置退出：请柬、户籍预约、告别单身的宴会都是公开信号。",

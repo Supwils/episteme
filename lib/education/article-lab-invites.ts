@@ -9,19 +9,19 @@ const SPACING: LabInviteData = {
 const TALK: LabInviteData = {
   href: "/education/classroom-talk-lab",
   label: "课堂互动结构图",
-  tease: "IRE 与长等待。点一个话轮，不是课堂管理话术。",
+  tease: "点选课堂对话中的一句，看等待几秒会带来什么不同。",
 };
 
 const SCORE: LabInviteData = {
   href: "/education/score-decomposer",
   label: "测验分数分解器",
-  tease: "把示意分数拆成机会、介质与构念。不是真实测量工具。",
+  tease: "把一个考试分数拆开，看哪些部分来自真正的能力。",
 };
 
 const PATH: LabInviteData = {
   href: "/education/adaptive-path-lab",
   label: "自适应路径示意",
-  tease: "像家教，还是系统记录了什么。绿灯是推断。",
+  tease: "看学习软件依据什么决定下一题。",
 };
 
 const BY_SLUG: Record<string, LabInviteData> = {

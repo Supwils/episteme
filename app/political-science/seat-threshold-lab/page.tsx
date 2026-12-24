@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import dynamic from "next/dynamic";
 import {
   PoliticalScienceLabDisclaimer,
@@ -16,13 +17,15 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">席位与否决示意</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
+    <ToolPage
+      domain="political-science"
+      title="席位与否决示意"
+      description={
+        <>
           哪些人计入「过半」的分母？用同一组赞成、反对、弃权和缺席记录，对照三种规则，再试试出席不足或需要全体同意时的情形。
-        </p>
-      </header>
+        </>
+      }
+    >
       <SeatThresholdLab />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">先看分母，再看门槛</h2>
@@ -54,6 +57,6 @@ export default function Page() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

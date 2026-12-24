@@ -31,7 +31,7 @@ test("opens the native confluence directory from a shared fragment", async ({ pa
 test("reads timelines and opens a visible philosophy directory card", async ({ page }) => {
   for (const path of ["/mathematics/timeline", "/philosophy/timeline"]) {
     await page.goto(path);
-    const heading = page.locator("main h3").first();
+    const heading = page.locator("main h2, main h3").first();
     await expect(heading).toBeVisible();
     expect(await heading.evaluate((el) => el.checkVisibility({ opacityProperty: true }))).toBe(
       true

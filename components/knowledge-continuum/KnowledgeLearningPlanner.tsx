@@ -224,9 +224,7 @@ export function KnowledgeLearningPlanner({
       >
         <div className="border-border-faint grid gap-4 border-b px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div>
-            <p className="text-fg-disabled font-mono text-[9px] tracking-[0.22em] uppercase">
-              personal learning route
-            </p>
+            <p className="text-fg-disabled text-xs">personal learning route</p>
             <h3
               id="learning-planner-title"
               className="font-display text-fg-primary mt-1 text-xl font-semibold"
@@ -239,7 +237,7 @@ export function KnowledgeLearningPlanner({
                 : "搜索任意图谱节点，先沿策展顺序抵达最近锚点，再进入图谱探索旁支。"}
             </p>
           </div>
-          <div className="text-fg-disabled text-[10px] leading-5 lg:text-right">
+          <div className="text-fg-disabled text-xs leading-5 lg:text-right">
             {terrain.summary.nodeCount} 个图谱节点
             <br />
             {terrain.summary.anchorCount} 个人工策展锚点
@@ -312,15 +310,15 @@ export function KnowledgeLearningPlanner({
                   <h4 className="text-fg-primary text-sm font-medium">
                     {resolvedBranchTarget.label}
                   </h4>
-                  <span className="border-border-faint text-fg-muted border px-2 py-0.5 text-[9px]">
+                  <span className="border-border-faint text-fg-muted border px-2 py-0.5 text-xs">
                     {confidence.label}
                   </span>
                 </div>
-                <p className="text-fg-muted mt-2 max-w-3xl text-[11px] leading-5">
+                <p className="text-fg-muted mt-2 max-w-3xl text-xs leading-5">
                   {confidence.description}
                 </p>
               </div>
-              <div className="text-fg-disabled text-[10px] leading-5 lg:text-right">
+              <div className="text-fg-disabled text-xs leading-5 lg:text-right">
                 当前锚点：{resolvedBranchTarget.anchorLabel}
                 <br />
                 {resolvedBranchTarget.distance} 跳关系 · 目标L{resolvedBranchTarget.level}

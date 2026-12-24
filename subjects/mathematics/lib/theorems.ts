@@ -43,14 +43,3 @@ export function getAllTheorems(): Theorem[] {
   cachedTheorems = loadAllContent(THEOREMS_DIR, theoremBySlugCache, toTheorem);
   return cachedTheorems;
 }
-
-export function getTheoremsByField(): Record<string, Theorem[]> {
-  const all = getAllTheorems();
-  const grouped: Record<string, Theorem[]> = {};
-  for (const theorem of all) {
-    const field = theorem.field || "其他";
-    if (!grouped[field]) grouped[field] = [];
-    grouped[field].push(theorem);
-  }
-  return grouped;
-}

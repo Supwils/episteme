@@ -35,7 +35,7 @@ describe("intergenerational mobility shares", () => {
     expect(formatSharePercent(40)).toBe("13.3%");
     expect(formatSharePercent(100)).toBe("33.3%");
     expect(mobilityReadout(0, 40)).toBe(
-      "出身下层，开放度 40。下层 220 人，中层 40 人，上层 40 人。示意队列，不是调查。"
+      "出身下层，开放度 40。下层 220 人，中层 40 人，上层 40 人。"
     );
   });
 

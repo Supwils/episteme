@@ -20,15 +20,13 @@ vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
 
 const GROUP: NavGroup = {
   label: "自然与数理",
-  en: "Nature & Math",
   sections: [
     {
       label: "自然与数理",
-      en: "Nature & Math",
       items: [
-        { href: "/universe-physics", label: "物理学", en: "Physics", color: "#6a6fd0" },
-        { href: "/cosmology", label: "宇宙学", en: "Cosmology", color: "#4f7fd0" },
-        { href: "/mathematics", label: "数学与逻辑", en: "Mathematics", color: "#c9a23e" },
+        { href: "/universe-physics", label: "物理学", color: "#6a6fd0" },
+        { href: "/cosmology", label: "宇宙学", color: "#4f7fd0" },
+        { href: "/mathematics", label: "数学与逻辑", color: "#c9a23e" },
       ],
     },
   ],

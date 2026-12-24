@@ -7,13 +7,6 @@ import { relative } from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import sitemap from "../app/sitemap";
-import {
-  EventDetailPages,
-  EventFacts,
-  EventLongDesc,
-  EventQuote,
-  EventReferences,
-} from "../app/human-history/events/[slug]/EventDetailSections";
 import { KATEX_OPTIONS } from "../components/markdown/katex-options";
 import { PRODUCTION_SITE_URL } from "../lib/constants";
 import { parseMatter } from "../lib/content-article";
@@ -144,7 +137,7 @@ function readChanges(base: string, files: string[]) {
   return { counts, patches };
 }
 
-async function importArticleRenderer() {
+async function importArticleRenderers() {
   const markdownDirectory = new URL("../components/markdown/", import.meta.url).href;
   // This CLI supplies preview styles in the standalone HTML template.
   const cssHook = registerHooks({
@@ -159,7 +152,9 @@ async function importArticleRenderer() {
     Object.assign(globalThis, { React });
     // Native MathML is sufficient for an offline preview without KaTeX fonts.
     Object.assign(KATEX_OPTIONS, { output: "mathml" });
-    return (await import("../components/MarkdownRenderer")).MarkdownRenderer;
+    const { MarkdownRenderer } = await import("../components/MarkdownRenderer");
+    const { EventRecord } = await import("../app/human-history/components/EventRecord");
+    return { MarkdownRenderer, EventRecord };
   } finally {
     cssHook.deregister();
   }
@@ -178,7 +173,7 @@ async function main() {
   const changes = new Map(
     Array.from(filesByBase, ([base, paths]) => [base, readChanges(base, paths)])
   );
-  const MarkdownRenderer = await importArticleRenderer();
+  const { MarkdownRenderer, EventRecord } = await importArticleRenderers();
   const sources = new Map(
     collectArticleSources().map(({ file, url }) => [relative(process.cwd(), file), url])
   );
@@ -214,9 +209,7 @@ async function main() {
             React.Fragment,
             null,
             React.createElement("p", null, record.desc),
-            ...[EventQuote, EventDetailPages, EventLongDesc, EventFacts, EventReferences].map(
-              (section) => React.createElement(section, { event: record })
-            )
+            React.createElement(EventRecord, { event: record })
           )
         )
       );

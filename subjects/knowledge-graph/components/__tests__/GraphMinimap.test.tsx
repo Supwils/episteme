@@ -6,7 +6,6 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 // The entrance animation is irrelevant to navigation; a plain div keeps the
 // ref and event props intact.
 vi.mock("framer-motion", () => ({
-  useReducedMotion: () => true,
   motion: {
     div: React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(function MotionDiv(
       { children, ...props },

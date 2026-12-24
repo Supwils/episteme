@@ -57,10 +57,7 @@ export function HealthPrioritySimulator() {
   return (
     <section className="border-border-faint bg-bg-near border" aria-labelledby="priority-lab-title">
       <header className="border-border-faint border-b px-5 py-6 sm:px-7">
-        <p
-          className="mb-3 font-mono text-[10px] tracking-[0.3em] uppercase"
-          style={{ color: ACCENT }}
-        >
+        <p className="mb-3 text-xs" style={{ color: ACCENT }}>
           priority setting lab · fictional teaching case
         </p>
         <h2
@@ -166,10 +163,7 @@ export function HealthPrioritySimulator() {
                 "实施约束",
                 "状态",
               ].map((label) => (
-                <th
-                  key={label}
-                  className="text-fg-muted px-4 py-3 font-mono text-[10px] tracking-[0.18em] uppercase"
-                >
+                <th key={label} className="text-fg-muted px-4 py-3 text-xs">
                   {label}
                 </th>
               ))}
@@ -216,7 +210,7 @@ export function HealthPrioritySimulator() {
                   </td>
                   <td className="px-4 py-4">
                     <span
-                      className={`inline-flex border px-2 py-1 font-mono text-[10px] tracking-[0.14em] ${
+                      className={`inline-flex border px-2 py-1 text-xs ${
                         selected
                           ? "text-fg-primary border-[#4f9d76]/55"
                           : "border-border-faint text-fg-muted"
@@ -296,7 +290,7 @@ function RangeControl({
 function Metric({ label, value, wide = false }: { label: string; value: string; wide?: boolean }) {
   return (
     <div className={`border-border-faint px-4 py-4 ${wide ? "col-span-2 border-t" : ""}`}>
-      <dt className="text-fg-muted font-mono text-[10px] tracking-[0.16em] uppercase">{label}</dt>
+      <dt className="text-fg-muted text-xs">{label}</dt>
       <dd className="text-fg-primary mt-1 text-lg font-semibold">{value}</dd>
     </div>
   );

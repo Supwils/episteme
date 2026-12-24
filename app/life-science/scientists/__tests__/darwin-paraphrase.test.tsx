@@ -10,7 +10,10 @@ describe("Darwin's explanation of natural selection", () => {
 
     for (const markup of pages) {
       expect(markup).not.toContain("最能适应变化的。");
-      expect(markup).toMatch(/<p[^>]*>达尔文在《物种起源》第四章指出，[^<]+更可能保留下来。<\/p>/);
+      // The listing sets it after his main contribution, never inside quote marks.
+      expect(markup).toMatch(
+        /<p[^>]*>(?:[^<「」]+。)?达尔文在《物种起源》第四章指出，[^<]+更可能保留下来。<\/p>/
+      );
     }
   });
 });

@@ -1,6 +1,11 @@
 import { notFound } from "next/navigation";
-import { AtlasBreadcrumb, AtlasLinks } from "@/components/world-cuisine/AtlasNavigation";
+import {
+  AtlasBreadcrumb,
+  AtlasHeading,
+  AtlasLinks,
+} from "@/components/world-cuisine/AtlasNavigation";
 import { DishGroups, GuideList } from "@/components/world-cuisine/AtlasDirectory";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
 import styles from "@/components/world-cuisine/atlas.module.css";
 import { CUISINE_SOURCES, FOOD_REFERENCE } from "@/content/world-cuisine/sources";
 import { cuisineGuides } from "@/lib/world-cuisine-guides";
@@ -42,20 +47,18 @@ export default async function CuisinePage({ params }: PageProps) {
   const guides = cuisineGuides.getAll().filter((guide) => cuisine.guides?.includes(guide.slug));
   const sources = CUISINE_SOURCES[slug] ?? [FOOD_REFERENCE];
   return (
-    <div className={styles.shell}>
+    <div className={`${PAGE_FRAME_CLASS} ${styles.shell}`}>
       <AtlasBreadcrumb
         items={[
           { href: regionHref(cuisine.region), label: region?.name ?? "地域" },
           { label: cuisine.name },
         ]}
       />
-      <header className={styles.pageHeading}>
-        <h1>{cuisine.name}</h1>
-        <p className={styles.lede}>{cuisine.description}</p>
+      <AtlasHeading title={cuisine.name} description={cuisine.description}>
         <p className={styles.meta}>
           {dishCount(slug)} 道菜，按 {groups.length} 组浏览
         </p>
-      </header>
+      </AtlasHeading>
       {groups.length > 1 ? (
         <nav aria-label="菜品分组">
           <AtlasLinks

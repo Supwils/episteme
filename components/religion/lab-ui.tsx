@@ -2,9 +2,7 @@ import Link from "next/link";
 
 export function ReligionDisclaimer() {
   return (
-    <p className="text-fg-muted text-[13px]">
-      示意图用于分开分类、仪式阶段、文本开篇与测量口径，不是信仰强度排行，也不能代替原典。
-    </p>
+    <p className="text-fg-muted text-[13px]">图形经过简化，用来帮助理解概念，不评判任何信仰。</p>
   );
 }
 

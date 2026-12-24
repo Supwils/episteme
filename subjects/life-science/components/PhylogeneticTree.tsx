@@ -415,10 +415,7 @@ export function PhylogeneticTree({
                     <span className="text-fg-primary block text-xs leading-snug font-semibold">
                       {node.name}
                     </span>
-                    <span
-                      className="text-fg-muted block truncate text-[10px] leading-snug"
-                      lang="en"
-                    >
+                    <span className="text-fg-muted block truncate text-xs leading-snug" lang="en">
                       {node.nameEn}
                     </span>
                   </span>

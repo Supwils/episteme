@@ -292,11 +292,11 @@ it("takes a partial match to the published explanation that brings the query ter
   expect(paragraph?.textContent).toContain("稳态分布");
 });
 
-it("uses visible text for a literal dollar expression in a published citation label", async () => {
+it("finds a published citation label that carries a subscript symbol", async () => {
   const realSearch =
     await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
   vi.mocked(searchEverything).mockImplementationOnce(realSearch.searchEverything);
-  const q = "库克原文，磁头位置约束 $B_t$";
+  const q = "库克原文，磁头位置约束 Bₜ";
   render(await SearchPage({ searchParams: Promise.resolve({ q, domain: "computer-science" }) }));
 
   const body = within(screen.getByTestId("body-results"));
@@ -379,7 +379,7 @@ it("links to the literal equation rendered by the history knowledge-base page", 
   expect(passageTarget(passage)).toEqual([`/human-history/knowledge/${slug}`, q]);
 
   const page = render(await HistoryArticle({ params: Promise.resolve({ slug }) }));
-  const articleBody = page.container.querySelector(".kb-detail-body");
+  const articleBody = page.container.querySelector(".md-prose");
   expect(articleBody?.textContent).toContain(q);
   expect(articleBody?.querySelector('[role="math"]')).toBeNull();
 });

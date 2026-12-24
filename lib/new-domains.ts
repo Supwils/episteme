@@ -59,7 +59,7 @@ export const COMPUTER_SCIENCE: FullDomainConfig = {
   label: "计算机科学",
   labelEn: "Computer Science",
   tagline:
-    "从图灵机到大语言模型——计算如何成为理解世界、改造世界的新语言。算法、抽象、复杂性，以及它们正在抵达的边界。",
+    "从图灵机到大语言模型，看几条简单的规则怎样组合出排序、搜索、加密和人工智能，也看有哪些问题是计算机永远解决不了的。",
   accent: "#4f9cf0",
   sections: [
     {
@@ -115,7 +115,7 @@ export const POLITICAL_SCIENCE: FullDomainConfig = {
   label: "政治学",
   labelEn: "Political Science",
   tagline:
-    "权力如何被获得、约束与正当化？从主权与正义的古老追问，到自由主义、社会主义、现实主义的交锋，再到全球治理与地缘格局的当代重组。",
+    "有人治理，就有人要问：凭什么？从主权与正义的古老追问，到选举、宪法和政党，再到国家之间的竞争与合作。",
   accent: "#c25b5b",
   sections: [
     {
@@ -178,7 +178,7 @@ export const EARTH_SCIENCE: FullDomainConfig = {
   label: "地球科学",
   labelEn: "Earth Science",
   tagline:
-    "从地核到大气，从板块漂移到气候临界点——地球如何运转，又如何成为已知宇宙中唯一的家园。这是宇宙物理下钻到地球之后、生命登场之前的那一章。",
+    "从地核到大气，从板块漂移到气候变化，看地球内部的热量和太阳的能量怎样一起塑造山脉、海洋与天气。",
   accent: "#4f9d76",
   sections: [
     {
@@ -241,7 +241,7 @@ export const MEDICINE: FullDomainConfig = {
   label: "医学与公共卫生",
   labelEn: "Medicine & Public Health",
   tagline:
-    "人类如何认识并修复自己的身体——从体液学说到分子医学，从放血疗法到 mRNA 疫苗。这是唯一一门直接关乎每个人生死的知识，也是科学自我纠错最动人的舞台。",
+    "从体液学说到分子医学，从放血疗法到 mRNA 疫苗。医学史也是一部纠错史：许多曾经的常识，后来被证据推翻。",
   accent: "#d9544d",
   sections: [
     {
@@ -347,7 +347,7 @@ export const CHEMISTRY: FullDomainConfig = {
   label: "化学",
   labelEn: "Chemistry",
   tagline:
-    "万物由什么构成、又如何相互转化——从原子与化学键，到燃烧、合成与催化。化学是连接物理与生命的「中心科学」，也是人类改造物质世界的语言。",
+    "从原子与化学键，到燃烧、合成与催化。化学连接物理与生命，也教会人们造出自然界没有的材料。",
   accent: "#e08a3c",
   sections: [
     {
@@ -410,7 +410,7 @@ export const SOCIOLOGY: FullDomainConfig = {
   label: "社会学",
   labelEn: "Sociology",
   tagline:
-    "社会如何塑造个人，个人又如何改变社会——从家庭、阶层、组织、城市到文化、网络与现代性。社会学把宏大结构与日常生活接在一起，是理解现代世界的中观透镜。",
+    "家庭、学校、公司、城市和网络，都在悄悄影响我们的选择。社会学研究这些影响从哪里来，个人又有多大的余地去改变它们。",
   accent: "#7a8f5a",
   sections: [
     {
@@ -448,7 +448,7 @@ export const SOCIOLOGY: FullDomainConfig = {
       label: "代际流动示意",
       icon: "↕",
       accent: "#7a8f5a",
-      description: "改开放度，看示意队列里子女去向的份额。不是调查表，也不跟踪人",
+      description: "调节社会开放程度，看子女的阶层分布怎样变化（教学示意）",
     },
   ],
 };
@@ -459,7 +459,7 @@ export const LAW: FullDomainConfig = {
   label: "法学",
   labelEn: "Comparative Law & Legal Systems",
   tagline:
-    "规则如何界定权利、义务与公共权力——从宪法到合同，从法庭到习惯法。比较不同法律传统如何回答同一批人类社会的老问题：什么是公平的规则，以及谁来执行它。",
+    "从宪法到合同，从法庭到习惯法，看规则怎样划定权利与义务，也看不同的法律传统怎样回答同一个问题：什么算公平，由谁来执行。",
   accent: "#a8843c",
   sections: [
     {
@@ -509,7 +509,7 @@ export const LAW: FullDomainConfig = {
       label: "判决剖析",
       accent: "#c29b53",
       icon: "📜",
-      description: "逐层拆解事实、争点、规则、论证与后续影响，理解判决如何生成而非只记结论",
+      description: "从事实、争议到理由和影响，逐层看懂一份判决是怎样得出的",
     },
   ],
 };
@@ -519,8 +519,7 @@ export const ARTS: FullDomainConfig = {
   domain: "arts",
   label: "艺术、建筑与美学",
   labelEn: "Arts, Architecture & Aesthetics",
-  tagline:
-    "从观看、材料与制作进入全球视觉文化——颜色如何作用于眼睛，风格如何在历史中形成，博物馆与市场又如何决定我们看见什么。",
+  tagline: "颜色怎样作用于眼睛，风格怎样在历史中形成，博物馆与市场又怎样影响我们看见什么。",
   accent: "#b0785a",
   sections: [
     {
@@ -593,7 +592,7 @@ export const ARTS: FullDomainConfig = {
       label: "全球艺术交流地图",
       icon: "🌍",
       accent: "#7a8f5a",
-      description: "示意几条物质与形式的长距离移动，不是精确底图",
+      description: "看颜料、器物与样式怎样跨越大陆流传（示意路线）",
     },
     {
       href: "/arts/space-explorer",
@@ -611,7 +610,7 @@ export const LITERATURE: FullDomainConfig = {
   label: "文学与叙事",
   labelEn: "Literature & Narrative",
   tagline:
-    "从“故事为什么有效”进入文学——叙事结构、诗学形式、世界文学与阅读方法。事实层（版本、年代、文本事件）与解释层（读法、评价）必须分开写。",
+    "故事怎样抓住人，诗为什么要分行，译本之间差在哪里。从叙事技巧读到世界各地的文学传统，也看一本书怎样成为经典。",
   accent: "#8b5e4a",
   sections: [
     {
@@ -670,14 +669,14 @@ export const LITERATURE: FullDomainConfig = {
       label: "格律与音步实验室",
       icon: "✎",
       accent: "#a07858",
-      description: "数五言、七言与英语抑扬五音步的停顿，不是给诗打分",
+      description: "数一数五言、七言和英语抑扬五音步，看停顿落在哪里",
     },
     {
       href: "/literature/world-map",
       label: "世界文学时空地图",
       icon: "🌍",
       accent: "#7a6b4a",
-      description: "在教学分期里点选几条叙事传统。椭圆不是地球",
+      description: "按时期浏览世界各地的叙事传统（示意位置）",
     },
     {
       href: "/literature/translation-comparator",
@@ -695,7 +694,7 @@ export const RELIGION: FullDomainConfig = {
   label: "宗教学",
   labelEn: "Religion Studies",
   tagline:
-    "从制度、文本与比较进入宗教——神圣与凡俗、经典与正典、宗教与社会、世俗化之争。描述人类如何组织神圣，不替任何传统认信。",
+    "仪式、神话、经典和教团是怎样形成的，不同传统之间有哪些相同与不同，现代社会里宗教又发生了什么变化。这里只作描述与比较，不评判任何信仰。",
   accent: "#6b5c8a",
   sections: [
     {
@@ -747,28 +746,28 @@ export const RELIGION: FullDomainConfig = {
       label: "仪式结构实验室",
       icon: "◎",
       accent: "#6b5c8a",
-      description: "用分离—阈限—聚合三步看通过仪礼，不是操作手册",
+      description: "用分离、阈限、聚合三步，看成年礼和婚礼一类仪式有什么共同结构",
     },
     {
       href: "/religion/world-map",
       label: "世界宗教示意地图",
       icon: "🌍",
       accent: "#7a6a4a",
-      description: "示意几条传统的历史分布，不是精确人口底图",
+      description: "看几条主要传统在历史上怎样传播（示意图，不表示精确人口）",
     },
     {
       href: "/religion/canon-comparator",
       label: "经典开篇比较器",
       icon: "↔",
       accent: "#5a6b8a",
-      description: "并置公有领域开篇，看宇宙论怎样被写成句子",
+      description: "并排读几部经典的开头，比较它们怎样讲述世界的起源",
     },
     {
       href: "/religion/secularization-chart",
       label: "世俗化指标示意",
       icon: "⌁",
       accent: "#4a5a7a",
-      description: "切换参与、认同与制度席位，看“宗教消退”其实测的是哪一项",
+      description: "分别看参加活动、自称信教和制度地位三项指标，比较“宗教在消退”说的是哪一项",
     },
   ],
 };
@@ -779,7 +778,7 @@ export const ANTHROPOLOGY: FullDomainConfig = {
   label: "人类学与考古",
   labelEn: "Anthropology & Archaeology",
   tagline:
-    "从亲属、物质文化与考古记录进入人类差异——民族志方法、史前年代、交换与遗产。描述群体如何组织生活与遗存，不写田野采集手册，也不把在世人群做成标本。",
+    "从家庭称呼、日常器物到地下遗址，看不同的人群怎样组织生活，考古学家又怎样从残片里读出几千年前的事。",
   accent: "#8b5a3c",
   sections: [
     {
@@ -831,28 +830,28 @@ export const ANTHROPOLOGY: FullDomainConfig = {
       label: "亲属称谓示意图",
       icon: "⚭",
       accent: "#8b5a3c",
-      description: "切换爱斯基摩型与易洛魁型称谓，看同一套亲属词切出不同的人",
+      description: "比较爱斯基摩型与易洛魁型称谓，看同一位亲戚在两种语言习惯里怎样称呼",
     },
     {
       href: "/anthropology/material-map",
       label: "物质文化分布示意",
       icon: "🌍",
       accent: "#a07850",
-      description: "点选文化区看馆藏与风格传统。椭圆不是遗址坐标",
+      description: "点选文化区，查看代表器物与风格传统（示意范围，不是遗址坐标）",
     },
     {
       href: "/anthropology/chronology-scale",
       label: "史前年代标尺",
       icon: "⌛",
       accent: "#6a5a48",
-      description: "切换相对地层与绝对测年，看两种钟在同一条带子上如何错位",
+      description: "对照地层先后与测年结果，看两种定年方法怎样互相校正",
     },
     {
       href: "/anthropology/reciprocity-lab",
       label: "交换与互惠实验室",
       icon: "⇄",
       accent: "#7a6a4a",
-      description: "用概括、均衡与消极互惠看公开交换，不是交易教程",
+      description: "用送礼、交易和占便宜三种情形，理解人类学说的三类互惠",
     },
   ],
 };
@@ -863,7 +862,7 @@ export const EDUCATION: FullDomainConfig = {
   label: "教育学与学习科学",
   labelEn: "Education & Learning Sciences",
   tagline:
-    "从可观察的学会、记忆与评估进入教育——教学、课程、测验与公平。描述学校和学习如何被组织，不写应试刷题手册，也不把学习风格写成已证实的神经事实。",
+    "记忆怎样保持，考试分数说明了什么，学校为什么这样安排。用研究证据回答和学习有关的常见问题。",
   accent: "#3d6b8a",
   sections: [
     {
@@ -871,42 +870,42 @@ export const EDUCATION: FullDomainConfig = {
       label: "学习基础",
       accent: "#3d6b8a",
       icon: "◎",
-      description: "把“学会了”写成可观察的改变：学习、教学、课程与评估，而不是灌输隐喻",
+      description: "什么是学习，怎样教，教什么，又怎样知道学会了",
     },
     {
       key: "cognition-and-memory",
       label: "认知与记忆",
       accent: "#4a7c9b",
       icon: "◌",
-      description: "遗忘曲线、间隔练习、工作记忆与迁移能证明什么，不能证明什么",
+      description: "遗忘曲线、间隔练习、工作记忆与迁移，以及这些研究的适用范围",
     },
     {
       key: "curriculum-and-teaching",
       label: "课程与教学",
       accent: "#2c5270",
       icon: "▤",
-      description: "课程是选择与排序，课堂是被组织的时间，不是中立的知识管道",
+      description: "教什么、按什么顺序教，课堂时间又该怎样安排",
     },
     {
       key: "assessment-and-equity",
       label: "评估与公平",
       accent: "#5a8aaa",
       icon: "⊞",
-      description: "测验分数是推断，分班与经费分配谁被当成可教",
+      description: "考试分数能说明什么，分班和经费又怎样影响机会",
     },
     {
       key: "education-technology",
       label: "教育技术",
       accent: "#6a9bb5",
       icon: "⌘",
-      description: "系统记录了哪些行为、谁有权看数据；不写如何监视学生",
+      description: "学习软件记录了什么，谁能看到这些数据，效果又如何",
     },
     {
       key: "comparison-and-policy",
       label: "比较与政策",
       accent: "#3a5a72",
       icon: "⇄",
-      description: "国际测评与学制比较是测量选择，不是文明本质",
+      description: "怎样看懂 PISA 等国际测评，各国学制又有什么不同",
     },
   ],
   tools: [
@@ -922,21 +921,21 @@ export const EDUCATION: FullDomainConfig = {
       label: "课堂互动结构图",
       icon: "◎",
       accent: "#2c5270",
-      description: "IRE 与长等待。点一个话轮，不是课堂管理话术",
+      description: "点选课堂对话中的一句，看提问、回答和等待怎样影响学生参与",
     },
     {
       href: "/education/score-decomposer",
       label: "测验分数分解器",
       icon: "⊞",
       accent: "#5a8aaa",
-      description: "把示意分数拆成机会、介质与构念。不是真实测量工具",
+      description: "把一个考试分数拆开，看学习机会、考试形式和真实能力各占多少（教学示意）",
     },
     {
       href: "/education/adaptive-path-lab",
       label: "自适应路径示意",
       icon: "⌘",
       accent: "#6a9bb5",
-      description: "像家教，还是系统记录了什么。绿灯是模型推断",
+      description: "看自适应系统依据什么决定下一题，它说“掌握了”又是什么意思",
     },
   ],
 };
@@ -946,8 +945,7 @@ export const ENGINEERING: FullDomainConfig = {
   domain: "engineering",
   label: "工程与技术",
   labelEn: "Engineering & Technology",
-  tagline:
-    "人造物如何被可靠地造出来——从杠杆到电网，从钢材到芯片。工程是把科学变成能运转、能维护、能承受最坏情况的系统的手艺。",
+  tagline: "从杠杆到电网，从钢材到芯片，看工程师怎样把科学变成能用、能修、经得起意外的东西。",
   accent: "#8a919e",
   sections: [
     {
@@ -1020,7 +1018,7 @@ export const ENGINEERING: FullDomainConfig = {
       label: "芯片制造流程图",
       icon: "◇",
       accent: "#4f9cf0",
-      description: "按公开教科书顺序走一遍平面工艺，不含可操作配方",
+      description: "按顺序看一块芯片怎样从硅片变成成品",
     },
   ],
 };
@@ -1030,8 +1028,7 @@ export const PSYCHOLOGY_METHODS: DomainExtensionConfig = {
   domain: "psychology",
   label: "心理学",
   labelEn: "Psychology",
-  tagline:
-    "如何把不可直接观察的心智变成可信证据——从测量、追踪与层级结构，到贝叶斯推断、证据综合和开放科学。",
+  tagline: "心里的想法看不见，怎样才能可靠地研究它？从测量、长期追踪，到综合许多研究的结果。",
   accent: "#9b7dc4",
   sections: [
     {
@@ -1050,7 +1047,7 @@ export const LINGUISTICS: FullDomainConfig = {
   label: "语言学",
   labelEn: "Linguistics",
   tagline:
-    "人类如何用声音、手势与文字组织意义——从发音和词句的基本结构，到语言习得、历史变化与全球文字系统。语言既是心智能力，也是社会关系和数字基础设施。",
+    "孩子怎样学会说话，语言为什么会变，文字又是怎样发明的。从发音和词句，到世界各地的语言与文字。",
   accent: "#3f8f8a",
   sections: [
     {
@@ -1093,7 +1090,7 @@ export const LINGUISTICS: FullDomainConfig = {
       label: "方法与前沿",
       accent: "var(--linguistics-methods-accent)",
       icon: "※",
-      description: "从社区协作、录音和转写建立可复核语料，理解语言证据如何被产生与保存",
+      description: "语言学家怎样录音、转写、建语料库，计算机又怎样处理语言",
     },
   ],
 };

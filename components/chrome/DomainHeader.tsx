@@ -1,3 +1,4 @@
+import { BrandSeal } from "@/components/design/BrandSeal";
 import { Seal } from "@/components/design/Seal";
 import { SubjectHeader } from "@/components/SubjectHeader";
 import { DOMAINS } from "@/lib/data";
@@ -19,5 +20,5 @@ export function DomainHeader({ subject }: { subject: string }) {
     isSealDomain(subject) && cluster ? (
       <Seal domain={subject} size={22} color={pigmentVar(cluster)} label={false} />
     ) : null;
-  return <SubjectHeader nav={nav} mark={mark} />;
+  return <SubjectHeader nav={nav} brandMark={<BrandSeal size={26} />} mark={mark} />;
 }

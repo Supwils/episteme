@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { DOMAIN_COLORS } from "../lib/constants";
 
 export type GraphMinimapProps = {
@@ -17,7 +18,7 @@ const MINIMAP_HEIGHT = 100;
 export function GraphMinimap({ nodes, viewport, worldBounds, onNavigate }: GraphMinimapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = usePrefersReducedMotion();
 
   const worldWidth = worldBounds.maxX - worldBounds.minX || 1;
   const worldHeight = worldBounds.maxY - worldBounds.minY || 1;

@@ -1906,12 +1906,7 @@
     education: "/education",
     "knowledge-graph": "/knowledge-graph"
   };
-  var SECTION_SHELL_PREFIXES = [
-    ...Object.values(APP_URLS),
-    "/read",
-    "/curiosities",
-    "/new"
-  ];
+  var SECTION_SHELL_PREFIXES = [...Object.values(APP_URLS), "/new"];
   var INTERNAL_PATH_ORIGIN = "https://episteme.invalid";
   var CONTROL_CHARS = /[\u0000-\u001F\u007F]/;
   function isSafeInternalPath(url) {

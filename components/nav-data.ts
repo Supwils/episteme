@@ -1,26 +1,27 @@
 import type { GlyphName } from "@/components/design/Glyph";
+import { LAB_CATALOG_PATH } from "@/lib/lab-catalog-path";
+import { VISUAL_READING_PATH } from "@/lib/visual-reading-path";
 import { CUISINE_ROOT, CUISINE_TITLE } from "@/lib/world-cuisine-identity";
 
 export interface NavItem {
   href: string;
   label: string;
-  en: string;
+  /** One short line on what the reader finds there. */
+  note?: string;
   /** Accent for the item's rule (subject tabs); ignored when a glyph is given. */
-  color: string;
+  color?: string;
   /** Engraved function icon (components/design/Glyph). */
   glyph?: GlyphName;
 }
 
-/** A cluster subsection inside a dropdown panel. */
+/** A labelled group of items inside a dropdown panel. */
 export interface NavSection {
   label: string;
-  en: string;
   items: NavItem[];
 }
 
 export interface NavGroup {
   label: string;
-  en: string;
   sections: NavSection[];
 }
 
@@ -33,52 +34,49 @@ export function currentNavLocation(
 }
 
 /**
- * Cross-domain entry points. The 22 domains themselves are not listed here:
- * the header's six cluster buttons and 全部领域 open the atlas panel, which is
- * derived from the domain identities (lib/atlas.ts).
+ * Cross-domain entry points: the one list behind the header menu, the phone
+ * drawer, the no-script menu and both footers. The 22 domains are not listed
+ * here: the cluster buttons and 全部领域 open the atlas panel, which is derived
+ * from the domain identities (lib/atlas.ts).
  */
 export const EXPLORE_GROUP: NavGroup = {
   label: "探索",
-  en: "Explore",
   sections: [
     {
-      label: "探索",
-      en: "Explore",
+      label: "接着读",
       items: [
-        { href: "/read", label: "阅读路线", en: "Reading Paths", color: "", glyph: "route" },
-        { href: "/random", label: "随机一篇", en: "Random Article", color: "", glyph: "random" },
+        { href: "/read", label: "阅读路线", note: "顺着章节读完一个主题", glyph: "route" },
+        { href: "/daily", label: "每日知识", note: "今天的文章和历史上的今天", glyph: "daily" },
+        { href: "/curiosities", label: "奇趣知识", note: "少有人知的真实事实", glyph: "curiosity" },
+        { href: CUISINE_ROOT, label: CUISINE_TITLE, note: "菜系、菜肴与食谱", glyph: "cuisine" },
+        { href: "/random", label: "随机一篇", note: "换一个没想到的题目", glyph: "random" },
+        { href: "/search", label: "全站搜索", note: "按标题和正文查找", glyph: "search" },
+      ],
+    },
+    {
+      label: "图与实验",
+      items: [
+        { href: "/knowledge-graph", label: "知识图谱", note: "查看概念之间的联系", glyph: "graph" },
+        { href: "/knowledge-summit", label: "格致山", note: "按难度俯瞰全部文章", glyph: "summit" },
+        { href: LAB_CATALOG_PATH, label: "互动实验", note: "改变参数，观察结果", glyph: "lab" },
         {
-          href: "/knowledge-graph",
-          label: "知识图谱",
-          en: "Knowledge Graph",
-          color: "",
-          glyph: "graph",
+          href: VISUAL_READING_PATH,
+          label: "看图与动手",
+          note: "从一张图开始判断",
+          glyph: "plate",
         },
+        { href: "/molecules", label: "分子图鉴", note: "旋转分子的立体结构", glyph: "molecules" },
         {
-          href: "/knowledge-summit",
-          label: "格致山",
-          en: "Knowledge Summit",
-          color: "",
-          glyph: "graph",
+          href: "/human-history/timeline",
+          label: "历史时间线",
+          note: "从远古浏览到当代",
+          glyph: "timeline",
         },
-        { href: "/daily", label: "每日知识", en: "Daily Knowledge", color: "", glyph: "daily" },
-        {
-          href: "/curiosities",
-          label: "奇趣知识",
-          en: "Curiosities",
-          color: "",
-          glyph: "curiosity",
-        },
-        {
-          href: CUISINE_ROOT,
-          label: CUISINE_TITLE,
-          en: "World Cuisine",
-          color: "",
-          glyph: "route",
-        },
-        { href: "/search", label: "全站搜索", en: "Search", color: "", glyph: "search" },
-        { href: "/molecules", label: "分子图鉴", en: "Molecules", color: "", glyph: "molecules" },
       ],
     },
   ],
 };
+
+export const EXPLORE_ITEMS: readonly NavItem[] = EXPLORE_GROUP.sections.flatMap(
+  (section) => section.items
+);

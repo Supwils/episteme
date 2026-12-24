@@ -11,10 +11,7 @@ export function ReactionEnergyProfile() {
   return (
     <figure className="border-border-faint bg-bg-near my-8 border">
       <figcaption className="border-border-faint border-b px-4 py-2.5">
-        <span
-          className="font-mono text-[10px] tracking-[0.22em] uppercase"
-          style={{ color: ACCENT }}
-        >
+        <span className="text-xs" style={{ color: ACCENT }}>
           反应能量曲线 · 示意图
         </span>
       </figcaption>

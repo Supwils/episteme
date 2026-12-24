@@ -1,5 +1,4 @@
 import type { DeepReadingProps } from "../components/DeepReading";
-import { PHYLOGENETIC_COLORS } from "./constants";
 
 export type DomainPhylum = {
   name: string;
@@ -13,7 +12,6 @@ export type DomainData = {
   name: string;
   nameEn: string;
   description: string;
-  accent: string;
   characteristics: string[];
   keyPhyla: DomainPhylum[];
   representativeSpeciesIds: string[];
@@ -28,7 +26,6 @@ const DOMAINS: DomainData[] = [
     nameEn: "Bacteria",
     description:
       "细菌广布在土壤、水体和其他生物体内。不同支系能通过光能、无机反应或有机物获取能量。",
-    accent: PHYLOGENETIC_COLORS.bacteria,
     characteristics: [
       "遗传物质位于细胞内的拟核区域。细胞的结构和组分随类群而异。",
       "许多支系的细胞壁含肽聚糖，可为细胞提供机械支撑。",
@@ -101,7 +98,6 @@ const DOMAINS: DomainData[] = [
     nameEn: "Archaea",
     description:
       "古菌生活在海洋、土壤、沉积物和其他生物体内。一部分支系能适应热泉、高盐等特殊环境。",
-    accent: PHYLOGENETIC_COLORS.archaea,
     characteristics: [
       "典型古菌细胞膜以醚键连接脂质的疏水部分与甘油骨架。",
       "部分转录与翻译机制和真核生物的相应机制有可辨认的同源关系。",
@@ -177,7 +173,6 @@ const DOMAINS: DomainData[] = [
     nameEn: "Eukarya",
     description:
       "真核细胞具有细胞核和多种膜性结构。真核生物既包括单细胞支系，也包括动物、植物、真菌等多细胞支系。",
-    accent: PHYLOGENETIC_COLORS.eukaryota,
     characteristics: [
       "细胞核将基因组与细胞质分隔开来。",
       "细胞器和细胞骨架参与运输、分裂、摄食等过程。",

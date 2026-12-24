@@ -51,17 +51,17 @@ export const PSYCHOLOGY_CURIOSITIES: Curiosity[] = [
     id: "mere-exposure-effect",
     title: "只要见过，就会更喜欢：单纯接触就能改变好感度",
     detail:
-      "Zajonc 1968 年的研究发现，将陌生汉字、无意义单词或照片重复展示给参与者，他们对这些刺激的好感度会随接触次数增加——即便完全不记得曾经看过。这一「单纯曝光效应」已被超过 200 项研究重复，效果量稳定（r ≈ 0.26），是心理学中最可靠的发现之一。",
-    source: "Zajonc (1968); Bornstein meta-analysis (1989)",
+      "1968 年，扎荣茨把像汉字的陌生符号、生造的单词或陌生人的照片反复展示给大学生，出现次数越多，得到的评价平均越好。1989 年的一项汇总收入 208 项实验，平均相关约为 0.26，属于中等偏小；次数太多时，效应会减弱。1980 年，孔斯特-威尔逊与扎荣茨又把图形每次只闪现 1 毫秒，参与者认不出哪个见过，却仍有 60% 的时候更喜欢旧图形。认不出时是否依然有效，后来的研究还有争议。",
+    source: "Zajonc (1968); Kunst-Wilson & Zajonc (1980); Bornstein meta-analysis (1989)",
     tags: ["态度", "偏好", "接触"],
     url: "/psychology/phenomena/mere-exposure-effect",
   },
   {
     id: "false-memory-implant",
-    title: "研究者可以让 25–35% 的人「记起」从未发生过的童年经历",
+    title: "在「商场迷路」实验里，25–35% 的人被判定「记起」了编造的童年经历",
     detail:
-      "Elizabeth Loftus 的「商场迷路」实验通过虚假家庭叙述成功在参与者记忆中植入了一段从未发生的儿时经历，约 25% 的人不仅接受了这段记忆，还补充了细节。近期重复实验将比例提高到 35%。记忆不是录像而是重构，每次提取都可能被修改。",
-    source: "Loftus & Pickrell (1995); Murphy et al. replication (2023)",
+      "Loftus 与 Pickrell 1995 年让 24 人读几则据说由家人提供的童年故事，其中一则是编造的，后来的访谈中有 6 人（25%）说自己全部或部分记得它。2023 年的重复实验有 123 人，由研究者判定的比例是 35%。这些数字怎样理解仍有争议：2024 年的重新分析发现，被判定的人大多只说出很少的细节，约一半讲的可能是另一次真实经历。较稳妥的说法是，暗示能改变一部分人的记忆，但完整的假记忆没有那么容易制造。",
+    source: "Loftus & Pickrell (1995); Murphy et al. (2023); Andrews & Brewin (2024)",
     tags: ["错误记忆", "记忆可塑性", "目击证词"],
     url: "/psychology/phenomena/false-memory",
   },

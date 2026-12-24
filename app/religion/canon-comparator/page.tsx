@@ -1,34 +1,27 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import { CanonComparator } from "@/components/religion/CanonComparator";
 import { ReligionDisclaimer, ReligionLinks } from "@/components/religion/lab-ui";
 
 export const metadata: Metadata = {
   title: "经典开篇比较器 — 宗教学 — Episteme · 格致",
-  description: "并置公有领域开篇，看宇宙论怎样被写成句子。",
+  description: "并排读几部经典的开头，比较它们怎样讲述世界的起源。",
 };
 
 export default function Page() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-          教学实验室
-        </p>
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">经典开篇比较器</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
-          三段都是公有领域文本。先读句子，再切换「谁在说话 / 它声称什么 /
-          体裁」。比较的是开篇如何工作，不是哪一部更真。
-        </p>
-      </header>
+    <ToolPage
+      domain="religion"
+      title="经典开篇比较器"
+      description="《创世记》《道德经》和《心经》的第一句，走的是三条完全不同的路。先读句子，再切换问题，比较它们怎样开始。"
+    >
       <CanonComparator />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
         <p>
-          《创世记》用「起初」把世界放进叙事；《老子》先限制命名；《心经》把洞察连在一位菩萨的观照上。三种宇宙论，三种句法。
+          《创世记》用“起初”开始讲故事；《道德经》先说，能讲出来的道，就不是永恒的道；《心经》从一位菩萨的观察讲起。
         </p>
-        <p>
-          汉译本身已经是解释。和合本、通行本老子、玄奘译经各自带着译者的选择。若要看翻译如何改写，可以转到经文翻译那一篇。
-        </p>
+        <p>这里的两段译文也带有译者的理解，换一个译本，感觉可能就不同。</p>
         <ReligionDisclaimer />
         <ReligionLinks
           items={[
@@ -41,6 +34,6 @@ export default function Page() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

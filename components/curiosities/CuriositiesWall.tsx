@@ -1,5 +1,6 @@
 "use client";
 
+import { PAGE_LEDE_CLASS, PAGE_TITLE_CLASS } from "@/components/chrome/page-frame";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { SpritePlate } from "@/components/design/SpriteSeal";
@@ -19,6 +20,9 @@ import {
   type WallView,
 } from "./CuriosityFilterSync";
 import "./curiosities-wall.css";
+
+/** Cards unfolded at a time: the whole wall is over 160,000 px tall on a phone. */
+const PAGE_SIZE = 40;
 
 function arranged(items: CuriosityWithSubject[], seed: number | null) {
   if (seed === null) return items;
@@ -41,9 +45,12 @@ function belongs(item: CuriosityWithSubject, filter: WallFilter) {
 function CuriosityCard({
   item,
   illustrated,
+  later = false,
 }: {
   item: CuriosityWithSubject;
   illustrated: boolean;
+  /** Past the current batch: folded away by the stylesheet, but only where scripts run. */
+  later?: boolean;
 }) {
   const meta = CURIOSITY_SUBJECTS[item.subject];
   const domain = meta.href.slice(1);
@@ -79,7 +86,7 @@ function CuriosityCard({
   );
   const props = {
     id,
-    className: `curiosity-card${illustrated ? " curiosity-card--illustrated" : ""}`,
+    className: `curiosity-card${illustrated ? " curiosity-card--illustrated" : ""}${later ? " curiosity-card--later" : ""}`,
     style: { "--curiosity-accent": meta.accent } as React.CSSProperties,
     "aria-labelledby": titleId,
   };
@@ -229,6 +236,7 @@ export function CuriositiesWall({
     visible.findIndex((item) => curiosityCardId(item) === view.reader)
   );
   const current = visible[index];
+  const [limit, setLimit] = useState(PAGE_SIZE);
   const readerHead = useRef<HTMLDivElement>(null);
 
   const lastRead = useRef<string | null>(null);
@@ -246,13 +254,19 @@ export function CuriositiesWall({
       return;
     }
     const id = lastRead.current ?? window.location.hash.slice(1);
+    const place = visible.findIndex((item) => curiosityCardId(item) === id);
+    if (place >= limit) {
+      // The effect runs again once the linked card is on the page.
+      setLimit(Math.ceil((place + 1) / PAGE_SIZE) * PAGE_SIZE);
+      return;
+    }
     lastRead.current = null;
     openedFromList.current = null;
     if (!id.startsWith("curiosity-")) return;
     const target = document.getElementById(id) ?? readerHead.current;
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [current, reading, view, restore]);
+  }, [current, limit, reading, restore, view, visible]);
 
   useEffect(() => {
     if (reading) {
@@ -281,7 +295,17 @@ export function CuriositiesWall({
       update({ ...view, reader: null }, curiosityCardId(current));
     }
   }
+  function showMore() {
+    const url = new URL(window.location.href);
+    if (url.hash.startsWith("#curiosity-")) {
+      // Otherwise the linked card would pull the reader back up.
+      url.hash = "";
+      window.history.replaceState(null, "", url);
+    }
+    setLimit((value) => value + PAGE_SIZE);
+  }
   function selectFilter(filter: WallFilter) {
+    setLimit(PAGE_SIZE);
     const first = ordered.find((item) => belongs(item, filter));
     update({ ...view, filter, reader: reading && first ? curiosityCardId(first) : null });
   }
@@ -299,10 +323,11 @@ export function CuriositiesWall({
       <Suspense fallback={null}>
         <CuriosityFilterSync initialFilter={initialFilter} onChange={restore} />
       </Suspense>
-      <header className="curiosity-masthead">
-        <h1>原来如此</h1>
-        <p>
-          奇趣知识 · {domainCountText}个学科 · {items.length} 条
+      <header className="mb-7">
+        <h1 className={PAGE_TITLE_CLASS}>奇趣知识</h1>
+        <p className={PAGE_LEDE_CLASS}>
+          让人说一声「原来如此」的冷知识和跨学科巧合，来自{domainCountText}个学科，共 {items.length}{" "}
+          条。
         </p>
       </header>
       <div className="curiosity-layout">
@@ -345,11 +370,24 @@ export function CuriositiesWall({
               <CuriosityCard item={current} illustrated />
             </div>
           ) : (
-            <div className="curiosity-grid">
-              {visible.map((item, i) => (
-                <CuriosityCard item={item} key={curiosityCardId(item)} illustrated={i === 0} />
-              ))}
-            </div>
+            <>
+              <div className="curiosity-grid">
+                {visible.map((item, i) => (
+                  <CuriosityCard
+                    item={item}
+                    key={curiosityCardId(item)}
+                    illustrated={i === 0}
+                    later={i >= limit}
+                  />
+                ))}
+              </div>
+              {visible.length > limit && (
+                <button type="button" className="curiosity-more" onClick={showMore}>
+                  再看 {Math.min(PAGE_SIZE, visible.length - limit)} 条
+                  <span>还有 {visible.length - limit} 条</span>
+                </button>
+              )}
+            </>
           )}
           {!visible.length && (
             <p>

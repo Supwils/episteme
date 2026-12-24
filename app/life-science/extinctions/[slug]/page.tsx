@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import {
@@ -15,6 +14,7 @@ import SafeRender from "@/components/SafeRender";
 import RelatedContent from "@/components/RelatedContent";
 import { LifeScienceContextLinks } from "@/subjects/life-science/components/LifeScienceContextLinks";
 import { getTimelineContextForExtinction } from "@/subjects/life-science/lib/reading-context";
+import { SidebarCard, SidebarLinks } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
 import { ArticleLayout } from "@/components/ArticleLayout";
 
@@ -75,39 +75,19 @@ export default async function ExtinctionDetailPage({ params }: Props) {
       sidebar={
         <>
           <TableOfContents accentColor="#4a9e6f" />
-          <div className="border-border-faint bg-bg-near border p-5">
-            <h3 className="font-display text-fg-primary mb-4 text-sm font-semibold tracking-wide">
-              全部大灭绝事件
-            </h3>
-            <ul className="space-y-3" role="list">
-              {allExtinctions.map((e) => {
-                return (
-                  <li key={e.id}>
-                    <Link
-                      href={`/life-science/extinctions/${e.id}`}
-                      aria-current={e.id === slug ? "page" : undefined}
-                      className="group flex items-start gap-3 text-sm transition-colors"
-                    >
-                      <span
-                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                        style={{ backgroundColor: e.accent }}
-                      />
-                      <span>
-                        <span
-                          className={`transition-colors ${e.id === slug ? "text-accent-green" : "text-fg-secondary group-hover:text-accent-green"}`}
-                        >
-                          {e.name}
-                        </span>
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+          <SidebarCard title="其他大灭绝">
+            <SidebarLinks
+              links={allExtinctions
+                .filter((other) => other.id !== slug)
+                .map((other) => ({
+                  href: `/life-science/extinctions/${other.id}`,
+                  title: other.name,
+                  note: other.dateDisplay,
+                }))}
+            />
+          </SidebarCard>
         </>
       }
-      sidebarClassName="space-y-6"
       prev={prev && { href: `/life-science/extinctions/${prev.id}`, title: prev.name }}
       next={next && { href: `/life-science/extinctions/${next.id}`, title: next.name }}
       prevLabel="上一次"
@@ -188,11 +168,7 @@ export default async function ExtinctionDetailPage({ params }: Props) {
           className="border-border-faint bg-bg-near border p-6"
           style={{ borderLeftColor: "var(--color-danger)", borderLeftWidth: "3px" }}
         >
-          <h3
-            id="victims"
-            className="font-display mb-3 text-sm font-semibold"
-            style={{ color: "var(--color-danger)" }}
-          >
+          <h3 id="victims" className="font-display text-fg-primary mb-3 text-sm font-semibold">
             受影响的类群
           </h3>
           <p className="text-fg-secondary text-sm leading-relaxed">{extinction.affected}</p>
@@ -201,11 +177,7 @@ export default async function ExtinctionDetailPage({ params }: Props) {
           className="border-border-faint bg-bg-near border p-6"
           style={{ borderLeftColor: "var(--color-accent-green)", borderLeftWidth: "3px" }}
         >
-          <h3
-            id="aftermath"
-            className="font-display mb-3 text-sm font-semibold"
-            style={{ color: "var(--color-accent-green)" }}
-          >
+          <h3 id="aftermath" className="font-display text-fg-primary mb-3 text-sm font-semibold">
             后续影响
           </h3>
           <p className="text-fg-secondary text-sm leading-relaxed">{extinction.aftermath}</p>

@@ -8,17 +8,18 @@ test("lists all public-health articles and renders an article", async ({ page })
   await expect(
     page.getByTestId("domain-section-list").locator('a[href^="/medicine/public-health/"]')
   ).toHaveCount(contentArticleCount("medicine/public-health"));
-  await expect(page.getByRole("link", { name: "进入卫生预算优先排序实验室" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "卫生预算优先排序实验室" })).toHaveAttribute(
     "href",
     "/medicine/priority-setting"
   );
-  await expect(page.getByRole("link", { name: "进入心理健康服务可及性实验室" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "心理健康服务可及性实验室" })).toHaveAttribute(
     "href",
     "/medicine/mental-health-access"
   );
-  await expect(
-    page.getByRole("link", { name: "进入青少年学校与社区服务方案实验室" })
-  ).toHaveAttribute("href", "/medicine/adolescent-service-lab");
+  await expect(page.getByRole("link", { name: "青少年学校与社区服务方案实验室" })).toHaveAttribute(
+    "href",
+    "/medicine/adolescent-service-lab"
+  );
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(
     0
   );

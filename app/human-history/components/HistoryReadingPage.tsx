@@ -17,7 +17,9 @@ export function HistoryReadingPage({
       <a href={href} className="text-fg-secondary underline">
         {backLabel}
       </a>
-      <h1 className="font-display text-3xl font-semibold">{title}</h1>
+      <h1 className="font-display text-[2.2rem] leading-tight font-semibold tracking-tight md:text-[2.8rem]">
+        {title}
+      </h1>
       {children}
     </article>
   );

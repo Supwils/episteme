@@ -132,10 +132,8 @@ function ExperimentList({ search = "" }: { search?: string }) {
             )}
           >
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <span className="bg-accent-cool/10 text-accent-cool rounded-full px-2.5 py-0.5 text-xs">
-                {experiment.field}
-              </span>
-              <span className="text-fg-muted font-mono text-xs">{experiment.year}</span>
+              <span className="text-fg-secondary text-xs">{experiment.field}</span>
+              <span className="text-fg-muted text-xs">{experiment.year}</span>
             </div>
             <h2
               id={`experiment-title-${experiment.id}`}
@@ -172,7 +170,7 @@ function ExperimentList({ search = "" }: { search?: string }) {
   );
 }
 
-function ExperimentSelection() {
+export default function ExperimentsClient() {
   const params = useSearchParams();
   const search = params?.toString() ?? "";
   const requested = params?.get(EXPERIMENT_QUERY);
@@ -239,62 +237,5 @@ function ExperimentSelection() {
         </Link>
       )}
     </section>
-  );
-}
-
-export default function ExperimentsClient() {
-  return (
-    <div className="bg-bg-deep min-h-screen px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-5xl">
-        {/* Sub-nav */}
-        <nav className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <Link
-            href="/universe-physics/universe/observable"
-            className="text-fg-muted hover:text-fg-secondary flex items-center gap-2 text-xs transition-colors"
-          >
-            <svg
-              className="h-3 w-3"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-            宇宙地图
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link
-              href="/universe-physics/universe/observable"
-              className="text-fg-muted hover:text-fg-secondary font-mono text-[10px] tracking-[0.2em] uppercase transition-colors"
-            >
-              UNIVERSE
-            </Link>
-            <span className="text-fg-disabled">·</span>
-            <Link
-              href="/universe-physics/physics/classical-mechanics"
-              className="text-fg-muted hover:text-fg-secondary font-mono text-[10px] tracking-[0.2em] uppercase transition-colors"
-            >
-              PHYSICS
-            </Link>
-            <span className="text-fg-disabled">·</span>
-            <span className="text-accent-cool font-mono text-[10px] tracking-[0.2em] uppercase">
-              EXPERIMENTS
-            </span>
-          </div>
-        </nav>
-
-        <header className="mb-10 text-center">
-          <h1 className="font-display text-fg-primary text-3xl font-semibold sm:text-4xl">
-            交互实验与物理模型
-          </h1>
-          <p className="text-fg-secondary mt-3 text-sm sm:text-base">
-            通过交互演示，探索科学实验与理想模型的联系
-          </p>
-        </header>
-
-        <ExperimentSelection />
-      </div>
-    </div>
   );
 }

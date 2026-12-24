@@ -11,6 +11,8 @@ export interface HistoryFigure {
   region: string;
   domain: string;
   quote: string;
+  /** Work and chapter, or the record that reports the words. */
+  quoteSource?: string;
   impact: string[];
   achievements: string[];
   controversies: string[];

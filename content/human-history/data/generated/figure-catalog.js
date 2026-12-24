@@ -9,7 +9,7 @@ export const FIGURE_CATALOG = [
     "era": "prehistoric",
     "region": "africa",
     "domain": "science",
-    "quote": "露西向我们证明：直立行走是人类故事的第一章，而不是脚注。",
+    "quote": "那个膝关节的结构清楚无疑地告诉我们，这是一种直立行走的生物。",
     "impact": [
       "人类起源研究",
       "两足行走证据",
@@ -25,7 +25,7 @@ export const FIGURE_CATALOG = [
     "era": "prehistoric",
     "region": "africa",
     "domain": "science",
-    "quote": "我们越往回追溯，就越发现人类的故事开始于非洲。",
+    "quote": "",
     "impact": [
       "确立非洲起源说",
       "奥杜瓦伊峡谷发掘范式",
@@ -41,7 +41,7 @@ export const FIGURE_CATALOG = [
     "era": "prehistoric",
     "region": "africa",
     "domain": "science",
-    "quote": "足迹是行为的快照——它告诉我们的，是骨头无法言说的。",
+    "quote": "我们都有点不敢相信，因为这些脚印的样子完全像人。谁也没有料到，那么古老的脚印会和我们自己的如此相像。",
     "impact": [
       "莱托利足迹",
       "奥杜瓦伊石器分类",
@@ -57,7 +57,7 @@ export const FIGURE_CATALOG = [
     "era": "prehistoric",
     "region": "asia",
     "domain": "science",
-    "quote": "我并非偶然找到它——我是依照理论的指引，到它应当在的地方去寻找。",
+    "quote": "",
     "impact": [
       "首次在非洲外发现古人类",
       "直立人爪哇标本",
@@ -73,7 +73,7 @@ export const FIGURE_CATALOG = [
     "era": "prehistoric",
     "region": "europe",
     "domain": "science",
-    "quote": "尼安德特人并没有完全消失——他们的一部分，仍然活在今天大多数人的基因组里。",
+    "quote": "尼安德特人并没有完全灭绝。在我们一些人身上，他们还活着一点点。",
     "impact": [
       "创立古基因组学",
       "尼安德特人基因组",
@@ -89,7 +89,7 @@ export const FIGURE_CATALOG = [
     "era": "prehistoric",
     "region": "europe",
     "domain": "science",
-    "quote": "人类创造了自身——通过劳动改造自然，人也在改造着自己。",
+    "quote": "",
     "impact": [
       "提出新石器革命概念",
       "提出城市革命概念",
@@ -105,7 +105,7 @@ export const FIGURE_CATALOG = [
     "era": "prehistoric",
     "region": "asia",
     "domain": "science",
-    "quote": "杰里科证明，人类不需要宏大的理由就能聚居建城——只需要水、食物和对安全的渴望。",
+    "quote": "",
     "impact": [
       "确立杰里科的新石器年代",
       "推广地层学发掘法",
@@ -153,7 +153,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "science",
-    "quote": "吾爱吾师，吾更爱真理。",
+    "quote": "朋友与真理都是我们珍爱的，但我们理应把真理放在前面。",
     "impact": [
       "形式逻辑",
       "经验主义方法",
@@ -169,7 +169,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "asia",
     "domain": "philosophy",
-    "quote": "诸行无常，诸法无我。",
+    "quote": "一切行无常……一切法无我。",
     "impact": [
       "佛教传播",
       "禅修传统",
@@ -185,7 +185,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "asia",
     "domain": "politics",
-    "quote": "据《摩崖法敕》第十三号：羯陵伽既被征服，天爱（阿育王）深感悔恨——因征服一处未曾归附之地，必有杀戮、死亡与掳掠。",
+    "quote": "未曾被征服的地方一旦被征服，便有杀戮、死亡和流徙，天爱王为此深感痛苦。",
     "impact": [
       "佛教跨区域传播",
       "以\"达摩\"治国的理念",
@@ -233,7 +233,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "politics",
-    "quote": "当世界如此辽阔，而我却连一个世界都尚未征服，这难道不令人落泪吗？（据普鲁塔克记载）",
+    "quote": "世界有无数个，而我连一个都还没有征服，这难道不值得流泪吗？",
     "impact": [
       "希腊化世界",
       "东西方文化融合",
@@ -249,7 +249,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "asia",
     "domain": "politics",
-    "quote": "以眼还眼，以牙还牙。",
+    "quote": "若有人毁掉他人的眼睛，就毁掉他的眼睛。",
     "impact": [
       "成文法传统",
       "两河国家治理",
@@ -265,7 +265,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "africa",
     "domain": "politics",
-    "quote": "据古代史家记载，她拒绝被活着带去罗马、在屋大维的凯旋式上示众——李维记下她那句\"我绝不被牵入凯旋行列\"，这成为她对胜利者仅存的最后反抗。",
+    "quote": "我绝不会让人牵进凯旋式。",
     "impact": [
       "地中海外交",
       "埃及并入罗马",
@@ -281,7 +281,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "asia",
     "domain": "technology",
-    "quote": "造纸之功，利在千秋。",
+    "quote": "",
     "impact": [
       "知识传播",
       "行政文书",
@@ -329,7 +329,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "philosophy",
-    "quote": "不知道自己的无知，乃是双倍的无知。",
+    "quote": "双重的无知还伴着自以为有智慧的错觉：人对自己一无所知的事，却以为样样都懂。",
     "impact": [
       "理念论",
       "雅典学院",
@@ -345,7 +345,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "culture",
-    "quote": "月亮已经落下，昴星团也落下了，夜已过半，时光流逝，而我独卧。",
+    "quote": "月亮已经落下，昴星团也落下了，夜已过半，时光流逝，而我独自躺卧。",
     "impact": [
       "西方抒情诗歌",
       "萨福体格律",
@@ -393,7 +393,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "culture",
-    "quote": "我写作，是为了让人类伟大的业绩不因时光流逝而湮灭。",
+    "quote": "这里发表的是哈利卡纳苏斯人希罗多德的探究成果，为的是人们的作为不因年代久远而被遗忘。",
     "impact": [
       "西方史学创立",
       "波斯战争叙述",
@@ -409,7 +409,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "asia",
     "domain": "politics",
-    "quote": "知己知彼，百战不殆。",
+    "quote": "知彼知己，百战不殆。",
     "impact": [
       "军事战略学",
       "东亚兵学传统",
@@ -441,7 +441,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "culture",
-    "quote": "强者为所能为，弱者受所必受。（《米洛斯对话》）",
+    "quote": "强者为所能为，弱者受所必受。",
     "impact": [
       "科学史学方法",
       "政治现实主义",
@@ -457,7 +457,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "science",
-    "quote": "人生短暂，技艺长存；时机稍纵即逝，经验充满风险，判断尤为困难。（《格言》开篇）",
+    "quote": "人生短暂，技艺长存；时机稍纵即逝，经验充满风险，判断尤为困难。",
     "impact": [
       "理性医学传统",
       "临床观察方法",
@@ -473,7 +473,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "philosophy",
-    "quote": "万物皆数。（古代归于毕达哥拉斯学派的核心信条）",
+    "quote": "",
     "impact": [
       "\"万物皆数\"的世界观",
       "数学与音乐和谐理论",
@@ -489,7 +489,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "philosophy",
-    "quote": "万物皆由原子与虚空构成；其余不过是意见。",
+    "quote": "冷是约定的冷，热是约定的热；真实存在的只有原子和虚空。",
     "impact": [
       "古代原子论",
       "机械唯物论传统",
@@ -505,7 +505,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "africa",
     "domain": "science",
-    "quote": "几何学中没有专为国王铺设的大道。（普罗克洛斯所记轶事）",
+    "quote": "几何学中没有专为国王铺设的大道。",
     "impact": [
       "公理化演绎方法",
       "西方数学教育标准",
@@ -521,7 +521,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "science",
-    "quote": "给我一个支点，我就能撬动地球。（据古代记载）",
+    "quote": "给我一个立足之处，我就能撬动地球。",
     "impact": [
       "流体静力学",
       "杠杆与静力学原理",
@@ -537,7 +537,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "africa",
     "domain": "science",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "地心宇宙模型的经典化",
       "古代天文预测体系",
@@ -553,7 +553,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "science",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "古代医学的体系化",
       "实验解剖学方法",
@@ -569,7 +569,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "politics",
-    "quote": "喀提林，你还要滥用我们的耐心到几时？（《反喀提林演说》）",
+    "quote": "喀提林，你还要滥用我们的耐心到几时？",
     "impact": [
       "罗马共和理念",
       "拉丁散文典范",
@@ -585,7 +585,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "philosophy",
-    "quote": "我们并非拥有的太少，而是浪费的太多。（《道德书简》）",
+    "quote": "我们拥有的时间并不短，而是浪费了许多。",
     "impact": [
       "罗马斯多葛伦理学",
       "书简体实践哲学",
@@ -601,7 +601,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "culture",
-    "quote": "坚持下去，为更美好的日子保全自己。（《埃涅阿斯纪》）",
+    "quote": "坚持下去，为更美好的日子保全自己。",
     "impact": [
       "罗马民族史诗",
       "拉丁文学典范",
@@ -617,7 +617,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "culture",
-    "quote": "一桩微小的举动、一句话或一个玩笑，往往比血流成河的会战更能揭示一个人的品格。（《亚历山大传》）",
+    "quote": "一件小事、一句话或一个玩笑，往往比死伤惨重的战役、浩大的军阵和围城更能显出一个人的品格。",
     "impact": [
       "西方传记体奠基",
       "以品格为中心的历史写作",
@@ -633,7 +633,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "philosophy",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "古典雅典女性智识的象征",
       "修辞与演说的传授者",
@@ -649,7 +649,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "politics",
-    "quote": "以史为镜，可以知兴替。",
+    "quote": "以古为镜，可以知兴替。",
     "impact": [
       "贞观之治",
       "谏议制度",
@@ -665,7 +665,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "politics",
-    "quote": "我是长生天的惩罚。",
+    "quote": "我是上天的惩罚。你们若不曾犯下大罪，上天就不会降下我这样的惩罚。",
     "impact": [
       "蒙古帝国",
       "欧亚交流通道",
@@ -697,7 +697,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "politics",
-    "quote": "身不修则德不立，德不立而能化成于家者鲜矣。",
+    "quote": "夫人臣之于君也，犹四肢之载元首，耳目之为心使也。",
     "impact": [
       "科举扩张",
       "女性皇权",
@@ -713,7 +713,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "science",
-    "quote": "医学是这样一门学问：借助它，我们得以认识人体在健康与疾病中的状态。",
+    "quote": "医学是这样一门学问：借助它，我们认识人体在健康与不健康时的种种状态，也认识健康怎样失去、失去后怎样恢复。",
     "impact": [
       "医学教育",
       "知识翻译运动",
@@ -744,7 +744,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "technology",
-    "quote": "观夫海洋，洪涛接天，巨浪如山，而我之云帆高张，昼夜星驰。",
+    "quote": "观夫海洋，洪涛接天，巨浪如山，视诸夷域，迥隔于烟霞缥缈之间。而我之云帆高张，昼夜星驰，涉彼狂澜，若履通衢。",
     "impact": [
       "印度洋交流",
       "明代海权",
@@ -791,7 +791,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "europe",
     "domain": "economy",
-    "quote": "我没有写出所见的半数，以免被人称为谎言家。",
+    "quote": "我所讲的，还不到我亲眼所见的一半。",
     "impact": [
       "欧洲对东方的认知",
       "大航海时代动机",
@@ -807,7 +807,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "politics",
-    "quote": "耶路撒冷对我们而言是神圣之物，即便我们只剩最后一人也不会放弃它。",
+    "quote": "耶路撒冷是你们的，也同样是我们的。……不要以为我们会放弃它。",
     "impact": [
       "收复耶路撒冷",
       "阿尤布王朝",
@@ -823,7 +823,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "europe",
     "domain": "philosophy",
-    "quote": "我所写的一切，在我看来都像是稻草。",
+    "quote": "我所写的一切，同我所见到的、向我启示的相比，在我看来都像稻草。",
     "impact": [
       "经院哲学体系",
       "信仰与理性的调和",
@@ -855,7 +855,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "science",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "代数学的奠基",
       "\"算法\"概念的词源",
@@ -871,7 +871,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "science",
-    "quote": "求真者，应当成为自己所读一切的敌人。",
+    "quote": "探究前人著作的人，若以求得真理为目标，就应当把自己变成所读一切的敌人。",
     "impact": [
       "光的内射视觉理论",
       "实验科学方法",
@@ -887,7 +887,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "science",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "临床医学方法",
       "传染病鉴别诊断",
@@ -903,7 +903,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "africa",
     "domain": "philosophy",
-    "quote": "不公正的赋税会毁掉文明。",
+    "quote": "不公正会带来文明的毁灭。",
     "impact": [
       "社会学雏形",
       "文明兴衰周期理论",
@@ -951,7 +951,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "science",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "《梦溪笔谈》",
       "地磁偏角最早记载",
@@ -967,7 +967,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "technology",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "活字印刷术",
       "信息单元标准化思想",
@@ -983,7 +983,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "europe",
     "domain": "politics",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "《国法大全》与大陆法系",
       "圣索菲亚大教堂",
@@ -999,7 +999,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "europe",
     "domain": "politics",
-    "quote": "帝位是最华美的寿衣。",
+    "quote": "我赞同一句古话：王权是一块很好的裹尸布。",
     "impact": [
       "女性皇权的高峰",
       "尼卡暴动的转折",
@@ -1015,7 +1015,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "europe",
     "domain": "culture",
-    "quote": "走自己的路，让别人去说吧。",
+    "quote": "跟我来，让人们去说吧：要像坚塔一样挺立，任凭风吹，塔顶也绝不摇动。",
     "impact": [
       "意大利语的奠基",
       "《神曲》与西方文学",
@@ -1031,7 +1031,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "europe",
     "domain": "politics",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "英格兰统一的基础",
       "古英语书面文化",
@@ -1047,7 +1047,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "culture",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "《源氏物语》",
       "\"物哀\"美学",
@@ -1063,7 +1063,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "politics",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "帖木儿帝国",
       "撒马尔罕的文化繁荣",
@@ -1079,7 +1079,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "africa",
     "domain": "politics",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "马里帝国的建立",
       "西非黄金贸易帝国",
@@ -1095,7 +1095,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "culture",
-    "quote": "简单是终极的复杂。",
+    "quote": "被称为心灵之窗的眼睛，是知觉最完整、最丰富地欣赏大自然无穷造物的主要途径。",
     "impact": [
       "艺术与科学融合",
       "解剖学研究",
@@ -1127,7 +1127,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "technology",
-    "quote": "海洋是连接世界的桥梁，不是隔绝世界的屏障。",
+    "quote": "他们应当是伶俐的好仆人，因为我发现，别人对他们说的话，他们很快就学会了。",
     "impact": [
       "大西洋体系",
       "哥伦布大交换",
@@ -1159,7 +1159,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "philosophy",
-    "quote": "偏见是愚者的理性。",
+    "quote": "偏见是愚人的理由。",
     "impact": [
       "启蒙运动",
       "宗教宽容",
@@ -1175,7 +1175,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "americas",
     "domain": "politics",
-    "quote": "他们只推倒了树干，但根深扎在地下。",
+    "quote": "你们打倒我，在圣多明各只是砍断了黑人自由之树的树干；它会从根部重新长出来，因为它的根又深又多。",
     "impact": [
       "废奴运动",
       "海地独立",
@@ -1207,7 +1207,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "science",
-    "quote": "人的天职在勇于探索真理。",
+    "quote": "而太阳静居于万物的中心。",
     "impact": [
       "日心说",
       "天文学革命",
@@ -1223,7 +1223,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "philosophy",
-    "quote": "权力不能私有，财产不能公有。",
+    "quote": "法律的目的不是废除或限制自由，而是保护和扩大自由。",
     "impact": [
       "天赋人权",
       "社会契约",
@@ -1255,7 +1255,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "asia",
     "domain": "politics",
-    "quote": "台湾者，中国之土地也。",
+    "quote": "然台湾者，中国之土地也，久为贵国所踞。",
     "impact": [
       "收复台湾",
       "抗清斗争",
@@ -1271,7 +1271,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "philosophy",
-    "quote": "我并不要求女性有凌驾于男性之上的权力，我只要求她们有凌驾于自身之上的权力。",
+    "quote": "我不希望女性拥有支配男性的权力，而是希望她们拥有支配自己的权力。",
     "impact": [
       "女权主义理论",
       "女性教育权",
@@ -1287,7 +1287,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "americas",
     "domain": "politics",
-    "quote": "我只有一个目标：解放我的人民。",
+    "quote": "这里没有别的同谋，只有你和我：你是压迫者，我是解放者，我们都该死。",
     "impact": [
       "反殖民主义",
       "印第安人权利",
@@ -1303,7 +1303,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "americas",
     "domain": "politics",
-    "quote": "我在大海里耕了田。",
+    "quote": "为革命效力的人，是在大海上耕耘。",
     "impact": [
       "南美独立",
       "泛美统一理想",
@@ -1319,7 +1319,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "americas",
     "domain": "politics",
-    "quote": "我们并非在梦中吗？难道这不是命运的安排？",
+    "quote": "我不是在做梦，不是在梦游，也不是在睡梦中看见你；我真的看到了你，看到了你的面容。",
     "impact": [
       "阿兹特克帝国终结",
       "西班牙征服墨西哥",
@@ -1335,7 +1335,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "culture",
-    "quote": "历史是公共的镜子，行为是蜘蛛的网，善行是丰饶的田，恶行是吞噬的深渊。",
+    "quote": "真理之母是历史，它是时间的对手，往事的仓库，过去的见证，现在的榜样和借鉴，未来的警示。",
     "impact": [
       "现代小说起源",
       "西班牙文学巅峰",
@@ -1351,7 +1351,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "africa",
     "domain": "politics",
-    "quote": "没有鲜血，就没有帝国；没有纪律，就没有胜利。",
+    "quote": "",
     "impact": [
       "祖鲁王国",
       "南部非洲政治重组",
@@ -1399,7 +1399,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "culture",
-    "quote": "一切音乐的目的与终极理由，无非是荣耀上帝与抚慰心灵。",
+    "quote": "通奏低音的终极目的，和一切音乐一样，只应是荣耀上帝、愉悦心灵。",
     "impact": [
       "巴洛克音乐巅峰",
       "复调对位法集大成",
@@ -1463,7 +1463,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "science",
-    "quote": "在自然界的一切活动中，没有任何东西被创造，也没有任何东西被消灭。",
+    "quote": "无论在人工操作还是在自然过程中，都没有任何东西被创造出来；可以把这一点当作原则：在每一次操作的前后，物质的量相等。",
     "impact": [
       "近代定量化学",
       "质量守恒定律",
@@ -1479,7 +1479,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "americas",
     "domain": "science",
-    "quote": "今日能做之事，勿待明日。",
+    "quote": "明天有事要做，就今天做。",
     "impact": [
       "美国建国",
       "电学研究",
@@ -1495,7 +1495,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "culture",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "维也纳古典主义巅峰",
       "歌剧艺术革新",
@@ -1511,7 +1511,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "politics",
-    "quote": "不想当将军的士兵不是好士兵。",
+    "quote": "我希望我的骨灰安放在塞纳河畔，安放在我深爱过的法国人民中间。",
     "impact": [
       "拿破仑法典",
       "民族主义传播",
@@ -1543,7 +1543,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "technology",
-    "quote": "机器能思考吗？",
+    "quote": "我提议考虑这样一个问题：\"机器能思考吗？\"",
     "impact": [
       "图灵机模型",
       "Enigma破解",
@@ -1559,7 +1559,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "science",
-    "quote": "物竞天择，适者生存。",
+    "quote": "保存有利的变异，淘汰有害的变异，我把这叫作自然选择。",
     "impact": [
       "自然选择理论",
       "现代生物学",
@@ -1575,7 +1575,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "science",
-    "quote": "生活中没有什么可怕的东西，只有需要理解的东西。",
+    "quote": "我们不能忘记，镭被发现的时候，没有人知道它会在医院里派上用场。那是一项纯粹的科学工作。",
     "impact": [
       "放射性研究",
       "钋和镭发现",
@@ -1591,7 +1591,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "asia",
     "domain": "politics",
-    "quote": "你必须成为你希望在世界上看到的改变。",
+    "quote": "如果我们能改变自己，世界的趋势也会随之改变。",
     "impact": [
       "印度独立",
       "非暴力抵抗",
@@ -1623,7 +1623,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "asia",
     "domain": "politics",
-    "quote": "革命尚未成功，同志仍须努力。",
+    "quote": "现在革命尚未成功，凡我同志，务须依照余所著《建国方略》《建国大纲》《三民主义》及《第一次全国代表大会宣言》，继续努力，以求贯彻。",
     "impact": [
       "辛亥革命",
       "三民主义",
@@ -1639,7 +1639,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "culture",
-    "quote": "音乐是比一切智慧、一切哲学更高的启示。",
+    "quote": "是艺术，只有艺术留住了我。",
     "impact": [
       "古典音乐巅峰",
       "浪漫主义音乐",
@@ -1655,7 +1655,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "science",
-    "quote": "我的理想是为人类过上更好的生活而做出尽可能大的贡献。",
+    "quote": "利息每年以奖金的形式，发给在前一年里为人类带来最大益处的人。",
     "impact": [
       "炸药发明",
       "诺贝尔奖",
@@ -1671,7 +1671,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "science",
-    "quote": "人有时会发现自己并不是在寻找的东西。",
+    "quote": "青霉素始于一次偶然的观察。我唯一的功劳，是没有忽视这个观察。",
     "impact": [
       "抗生素",
       "现代医学",
@@ -1687,7 +1687,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "philosophy",
-    "quote": "存在即合理。",
+    "quote": "凡是合乎理性的东西都是现实的，凡是现实的东西都是合乎理性的。",
     "impact": [
       "辩证法",
       "历史哲学",
@@ -1719,7 +1719,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "politics",
-    "quote": "我们将在海滩上战斗，我们将在登陆点战斗，我们绝不投降。",
+    "quote": "我们将在海滩上战斗，我们将在登陆场战斗，我们将在田野和街巷中战斗，我们将在山丘中战斗；我们绝不投降。",
     "impact": [
       "二战英国抵抗",
       "冷战初期政策",
@@ -1735,7 +1735,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "technology",
-    "quote": "分析机可以编织代数图案，就像 Jacquard 织机编织花朵和叶子。",
+    "quote": "分析机编织代数图案，正如雅卡尔织机编织花朵和叶子。",
     "impact": [
       "计算机编程起源",
       "女性STEM先驱",
@@ -1767,7 +1767,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "technology",
-    "quote": "交流电将让能源像水一样流动——从尼亚加拉到世界的每一盏灯。",
+    "quote": "人类终将把自己的机器接到大自然的飞轮上，这只是时间问题。",
     "impact": [
       "交流电系统",
       "现代电网",
@@ -1783,7 +1783,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "americas",
     "domain": "politics",
-    "quote": "没有斗争，就没有进步；权力不会自愿放弃特权。",
+    "quote": "没有斗争，就没有进步。",
     "impact": [
       "废奴运动",
       "非裔美国人权利",
@@ -1799,7 +1799,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "africa",
     "domain": "politics",
-    "quote": "我们在国际社会面前，是为了捍卫正义而发言——否则国际联盟将沦为笑柄。",
+    "quote": "上帝和历史将记住你们的裁决。",
     "impact": [
       "埃塞俄比亚抗意",
       "非洲统一组织",
@@ -1831,7 +1831,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "science",
-    "quote": "没有什么比错误的事实更危险，因为错误的理论尚可被纠正。",
+    "quote": "没有什么奇妙得不可能是真的，只要它符合自然规律；而在这类事情上，实验是检验是否相符的最好办法。",
     "impact": [
       "电磁感应",
       "\"场\"的概念",
@@ -1847,7 +1847,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "science",
-    "quote": "我们几乎无法回避这样的结论：光就是电磁波。",
+    "quote": "我们几乎无法回避这样的推断：光就是引起电磁现象的那种介质的横向波动。",
     "impact": [
       "电磁理论统一",
       "预言电磁波",
@@ -1879,7 +1879,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "science",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "元素周期表",
       "元素周期律",
@@ -1895,7 +1895,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "science",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "遗传定律",
       "现代遗传学奠基",
@@ -1911,7 +1911,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "philosophy",
-    "quote": "梦是通往潜意识的康庄大道。",
+    "quote": "释梦是通往认识心灵中无意识活动的康庄大道。",
     "impact": [
       "精神分析",
       "潜意识理论",
@@ -1927,7 +1927,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "culture",
-    "quote": "课程讲稿",
+    "quote": "",
     "impact": [
       "后印象主义",
       "现代表现主义先声",
@@ -1943,7 +1943,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "americas",
     "domain": "politics",
-    "quote": "我当了八年地下铁路的\"列车长\"，我从未让我的列车出轨，也从未丢失过一位乘客。",
+    "quote": "我当了八年地下铁路的列车长，我能说大多数列车长说不出的话——我从未让我的列车出轨，也从未丢失过一位乘客。",
     "impact": [
       "废奴运动",
       "地下铁路营救",
@@ -1975,7 +1975,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "americas",
     "domain": "technology",
-    "quote": "活着就是为了改变世界。",
+    "quote": "你的时间有限，不要浪费时间去过别人的生活。",
     "impact": [
       "个人电脑革命",
       "智能手机时代",
@@ -1991,7 +1991,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "africa",
     "domain": "politics",
-    "quote": "教育是你可以用来改变世界的最强大武器。",
+    "quote": "我珍视一个民主、自由的社会理想，人人在其中和睦共处、机会均等。这是我希望为之而活并去实现的理想；但如果需要，我也愿意为它献出生命。",
     "impact": [
       "反种族隔离",
       "民主转型",
@@ -2039,7 +2039,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "asia",
     "domain": "science",
-    "quote": "青蒿素是传统中医药给世界的一份礼物。",
+    "quote": "青蒿素：中医药给世界的一份礼物。",
     "impact": [
       "疟疾治疗",
       "药物发现",
@@ -2055,7 +2055,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "europe",
     "domain": "technology",
-    "quote": "万维网的力量在于它的普遍性。",
+    "quote": "万维网的力量在于它的普遍性。让每个人不论有无残障都能使用，是其中不可缺少的一面。",
     "impact": [
       "万维网",
       "开放协议",
@@ -2087,7 +2087,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "americas",
     "domain": "politics",
-    "quote": "我并非因为累了才拒绝让座，而是厌倦了屈服。",
+    "quote": "我唯一感到的疲倦，是厌倦了屈服。",
     "impact": [
       "蒙哥马利公交抵制",
       "美国民权运动",
@@ -2103,7 +2103,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "africa",
     "domain": "science",
-    "quote": "当我们种植树木，我们也在种植和平与希望的种子。",
+    "quote": "在历史的进程中，总有一个时刻，人类被召唤转向新的意识层次，登上更高的道德境界。",
     "impact": [
       "绿色带运动",
       "非洲女性领导力",
@@ -2119,7 +2119,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "asia",
     "domain": "science",
-    "quote": "我有两个梦：禾下乘凉梦，杂交水稻覆盖全球梦。",
+    "quote": "我有两个梦，一个是“禾下乘凉梦”，另一个是杂交水稻覆盖全球梦。",
     "impact": [
       "杂交水稻",
       "全球粮食安全",
@@ -2135,7 +2135,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "americas",
     "domain": "science",
-    "quote": "在一个饥肠辘辘、苦难深重的世界里，是无法建立和平的。",
+    "quote": "如果你渴望和平，就去培育正义，但同时也要耕种田地，生产更多的粮食；否则就不会有和平。",
     "impact": [
       "绿色革命",
       "全球粮食安全",
@@ -2167,7 +2167,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "asia",
     "domain": "politics",
-    "quote": "一个孩子、一位老师、一支笔和一本书，就可以改变世界。",
+    "quote": "一个孩子、一位老师、一本书和一支笔，就可以改变世界。",
     "impact": [
       "女童受教育权",
       "全球教育倡导",
@@ -2199,7 +2199,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "europe",
     "domain": "politics",
-    "quote": "法国如果不伟大，就不成其为法国。",
+    "quote": "没有伟大，法国就不成其为法国。",
     "impact": [
       "自由法国抵抗运动",
       "第五共和国体制",
@@ -2215,7 +2215,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "europe",
     "domain": "politics",
-    "quote": "生活会惩罚那些迟到的人。",
+    "quote": "我认为，危险只等待那些不对生活作出反应的人。",
     "impact": [
       "改革与公开化",
       "冷战和平终结",
@@ -2263,7 +2263,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "africa",
     "domain": "politics",
-    "quote": "我们绝不让任何人染指我们的尊严与独立。",
+    "quote": "我们将捍卫我们的自由和独立，直到流尽最后一滴血。",
     "impact": [
       "苏伊士运河国有化",
       "泛阿拉伯主义",
@@ -2295,7 +2295,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "europe",
     "domain": "science",
-    "quote": "记得仰望星空，而不要只盯着脚下；要对你所见之物保持好奇。",
+    "quote": "记住要仰望星空，不要低头看脚下。试着理解你所看到的，追问宇宙为何存在。保持好奇。",
     "impact": [
       "黑洞辐射理论",
       "宇宙起源奇点定理",
@@ -2311,7 +2311,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "europe",
     "domain": "science",
-    "quote": "如果有人不相信数学是简单的，那只是因为他们没有意识到人生有多复杂。",
+    "quote": "现代数学的一些最佳灵感，我相信是最好的那些，显然来自自然科学。",
     "impact": [
       "冯·诺依曼体系结构",
       "博弈论",
@@ -2327,7 +2327,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "americas",
     "domain": "science",
-    "quote": "人类对自然的战争，不可避免地是一场对自身的战争。",
+    "quote": "人是自然的一部分，人对自然的战争，不可避免地是一场对自身的战争。",
     "impact": [
       "现代环境运动",
       "农药监管",
@@ -2343,7 +2343,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "europe",
     "domain": "science",
-    "quote": "唯有理解，才会关心；唯有关心，才会行动；唯有行动，生命才有希望。",
+    "quote": "",
     "impact": [
       "灵长类行为学",
       "黑猩猩工具使用的发现",
@@ -2375,7 +2375,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "europe",
     "domain": "philosophy",
-    "quote": "人被判处自由——一旦被抛入这世界，他就要为自己所做的一切负责。",
+    "quote": "人注定是自由的。注定，因为他并没有创造自己；然而又是自由的，因为一旦被抛进这个世界，他就要对自己所做的一切负责。",
     "impact": [
       "存在主义哲学",
       "\"存在先于本质\"",
@@ -2391,7 +2391,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "oceania",
     "domain": "technology",
-    "quote": "在波利尼西亚航海传统中，海洋不是边界，而是连接岛屿的道路。",
+    "quote": "",
     "impact": [
       "波利尼西亚导航传统",
       "库克航行中的文化中介",
@@ -2407,7 +2407,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "oceania",
     "domain": "politics",
-    "quote": "他四度砍倒英国旗杆，以行动表明毛利人对土地与主权的坚持。",
+    "quote": "",
     "impact": [
       "新西兰殖民抵抗",
       "毛利军事战术",
@@ -2423,7 +2423,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "oceania",
     "domain": "technology",
-    "quote": "星辰是指路者，独木舟是连接祖先与后代的桥梁。",
+    "quote": "",
     "impact": [
       "新西兰毛利定居传统",
       "波利尼西亚导航知识",
@@ -2439,7 +2439,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "oceania",
     "domain": "politics",
-    "quote": "1992年高等法院判决推翻\"无主之地\"原则，承认原住民土地权从未在殖民时完全消灭。",
+    "quote": "",
     "impact": [
       "推翻无主之地原则",
       "原住民土地权确立",
@@ -2455,7 +2455,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "oceania",
     "domain": "politics",
-    "quote": "\"裂桨法\"训示：让老者、孩童与妇人可以安心躺卧路旁而无惧——这是保护弱者的法律。",
+    "quote": "让每一位老人、妇女和孩子都能平安地躺在路旁。",
     "impact": [
       "夏威夷群岛统一",
       "夏威夷王国建立",
@@ -2471,7 +2471,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "oceania",
     "domain": "politics",
-    "quote": "《卡马特》哈卡开篇：\"Ka mate, ka mate! Ka ora, ka ora!（我死，我死！我生，我生！）\"——庆祝绝处逢生。",
+    "quote": "Ka mate, ka mate! Ka ora, ka ora!（是死，是死！是生，是生！）",
     "impact": [
       "毛利火枪战争",
       "恩加蒂托阿南迁扩张",
@@ -2487,7 +2487,7 @@ export const FIGURE_CATALOG = [
     "era": "future",
     "region": "americas",
     "domain": "technology",
-    "quote": "我认为人类成为多行星物种，是值得为之努力的事。",
+    "quote": "另一条路是成为航行太空的文明和多行星物种，我希望你们会同意这是正确的方向。",
     "impact": [
       "可复用火箭",
       "电动车与储能产业",
@@ -2503,7 +2503,7 @@ export const FIGURE_CATALOG = [
     "era": "future",
     "region": "asia",
     "domain": "technology",
-    "quote": "我们公司离倒闭永远只有三十天——这句话我已经说了三十多年。",
+    "quote": "离倒闭只有30天，这句话我已经用了33年。但那种感觉没有变。",
     "impact": [
       "GPU通用计算",
       "AI算力基础设施",
@@ -2535,7 +2535,7 @@ export const FIGURE_CATALOG = [
     "era": "future",
     "region": "asia",
     "domain": "technology",
-    "quote": "人工智能的\"北极星\"，应当是增进人类的福祉。",
+    "quote": "人工智能并没有什么人工之处。它受人启发，由人创造，最重要的是，它影响着人。",
     "impact": [
       "ImageNet数据集",
       "计算机视觉革命",
@@ -2551,7 +2551,7 @@ export const FIGURE_CATALOG = [
     "era": "future",
     "region": "europe",
     "domain": "science",
-    "quote": "我们的使命是先解决智能，再用智能去解决其他一切问题。",
+    "quote": "第一步，解决智能；第二步，用它解决其他一切。",
     "impact": [
       "AlphaGo与深度强化学习",
       "AlphaFold与蛋白质结构预测",
@@ -2567,7 +2567,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "africa",
     "domain": "politics",
-    "quote": "要么找到一条路，要么开辟一条路。",
+    "quote": "让我们解除罗马人民长久以来的忧虑吧。",
     "impact": [
       "第二次布匿战争",
       "军事战略经典",
@@ -2579,13 +2579,13 @@ export const FIGURE_CATALOG = [
     "birth": -156,
     "death": -87,
     "title": "雄才大略",
-    "desc": "罢黜百家独尊儒术，开疆拓土，使汉朝成为东亚最强帝国",
+    "desc": "尊崇儒学，开疆拓土，使汉朝成为东亚最强帝国",
     "era": "classical",
     "region": "asia",
     "domain": "politics",
     "quote": "盖有非常之功，必待非常之人。",
     "impact": [
-      "独尊儒术",
+      "尊崇儒学",
       "丝绸之路",
       "汉民族认同"
     ]
@@ -2599,7 +2599,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "politics",
-    "quote": "我找到了一座砖墙砌成的罗马，我离开时留下一座大理石的罗马。",
+    "quote": "我接手的是一座砖砌的罗马，留下的是一座大理石的罗马。",
     "impact": [
       "罗马和平",
       "元首制",
@@ -2615,7 +2615,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "asia",
     "domain": "politics",
-    "quote": "和平的征服者，被各城神祇祝福的国王。",
+    "quote": "我是居鲁士，世界之王，伟大的王，强大的王，巴比伦之王，苏美尔与阿卡德之王，四方之王。",
     "impact": [
       "阿契美尼德帝国",
       "宗教宽容传统",
@@ -2631,7 +2631,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "philosophy",
-    "quote": "格物致知，诚意正心。",
+    "quote": "所谓致知在格物者，言欲致吾之知，在即物而穷其理也。",
     "impact": [
       "程朱理学",
       "四书标准",
@@ -2647,7 +2647,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "africa",
     "domain": "philosophy",
-    "quote": "哲学与宗教指向同一真理，只是路径不同。",
+    "quote": "真理不会与真理相冲突，而是与之相符，并为它作证。",
     "impact": [
       "经院哲学",
       "亚里士多德复兴",
@@ -2663,7 +2663,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "europe",
     "domain": "politics",
-    "quote": "十七岁的农家少女率军解围奥尔良，促成查理七世在兰斯加冕。",
+    "quote": "如果我不在恩典之中，愿上帝让我得到它；如果我在，愿上帝让我留在其中。",
     "impact": [
       "百年战争转折",
       "法国民族认同",
@@ -2679,7 +2679,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "politics",
-    "quote": "大哉乾元，万物资始。",
+    "quote": "可建国号曰大元，盖取《易经》\"乾元\"之义。",
     "impact": [
       "元朝建立",
       "中国重新统一",
@@ -2695,7 +2695,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "politics",
-    "quote": "我知道我有一具弱女子的身体，但我有一颗国王的心。",
+    "quote": "我知道我有一具柔弱女子的身体，但我有一颗国王的心和胆魄，而且是英格兰国王的。",
     "impact": [
       "英国国教",
       "击败无敌舰队",
@@ -2711,7 +2711,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "science",
-    "quote": "护理是一门艺术，需要最精细的奉献。",
+    "quote": "护理是一门艺术；若要使它成为艺术，就需要像画家或雕塑家的工作那样专一的投入和艰苦的准备。",
     "impact": [
       "现代护理学",
       "战地医疗改革",
@@ -2743,7 +2743,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "culture",
-    "quote": "他六次东渡、双目失明而志不改，终将律宗与盛唐文化传入日本。",
+    "quote": "为是法事也，何惜身命？诸人不去，我即去耳。",
     "impact": [
       "日本律宗建立",
       "中日文化交流",
@@ -2775,7 +2775,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "americas",
     "domain": "politics",
-    "quote": "克丘亚语\"帕查库蒂\"意为\"撼动大地、重塑世界者\"——这是他即位后为自己选取的名号。",
+    "quote": "",
     "impact": [
       "印加帝国奠基",
       "库斯科与马丘比丘营建",
@@ -2791,7 +2791,7 @@ export const FIGURE_CATALOG = [
     "era": "medieval",
     "region": "asia",
     "domain": "politics",
-    "quote": "《诸王书》载其\"帕拉帕誓言\"：未统一努山塔拉群岛之前，绝不享受安逸。",
+    "quote": "若努山塔拉已被征服，我才享用\"帕拉帕\"。",
     "impact": [
       "满者伯夷鼎盛",
       "海洋东南亚贸易网络",
@@ -2807,7 +2807,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "asia",
     "domain": "politics",
-    "quote": "贝希斯敦铭文：凭阿胡拉·马兹达之恩，我重建了被谎言摧毁的秩序。",
+    "quote": "凭阿胡拉·马兹达之恩，我成为国王；阿胡拉·马兹达把王国赐给了我。",
     "impact": [
       "阿契美尼德行省制",
       "波斯御道与驿传",
@@ -2823,7 +2823,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "africa",
     "domain": "politics",
-    "quote": "斯特拉波记载，库什人将奥古斯都铜像头颅埋于神庙台阶之下，令进者皆踏其上。",
+    "quote": "",
     "impact": [
       "库什—罗马战争",
       "麦罗埃头像",
@@ -2839,7 +2839,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "asia",
     "domain": "politics",
-    "quote": "希腊使节麦加斯梯尼笔下，华氏城是当时已知世界最宏大的都城之一。",
+    "quote": "",
     "impact": [
       "孔雀王朝建立",
       "印度首个近泛印度帝国",
@@ -2855,7 +2855,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "asia",
     "domain": "politics",
-    "quote": "据后世史料渲染，她自称为克娄巴特拉的后裔，立志重建东方的辉煌——此说真伪存疑。",
+    "quote": "",
     "impact": [
       "帕尔米拉帝国",
       "罗马三世纪危机",
@@ -2871,7 +2871,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "africa",
     "domain": "politics",
-    "quote": "在廷巴克图的学者笔下，阿斯基亚治下\"学问比黄金更受尊崇\"。",
+    "quote": "",
     "impact": [
       "桑海帝国极盛",
       "廷巴克图学术复兴",
@@ -2887,7 +2887,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "europe",
     "domain": "politics",
-    "quote": "据普罗柯比记载，尼卡暴动中她劝皇帝勿逃：\"紫袍是最华美的裹尸布。\"",
+    "quote": "有句古话我很赞成：王位是一件很好的寿衣。",
     "impact": [
       "尼卡暴动转折",
       "拜占庭女性立法",
@@ -2903,7 +2903,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "americas",
     "domain": "politics",
-    "quote": "出售土地必须得到所有印第安人的同意——土地属于所有人，不属于任何部落单独所有。",
+    "quote": "你们不想让印第安人照我们的愿望去做：联合起来，把土地看作全体的共同财产。",
     "impact": [
       "原住民抵抗运动",
       "1812战争",
@@ -2919,7 +2919,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "americas",
     "domain": "culture",
-    "quote": "我画自画像，因为我常常独处，我就是最了解的对象。",
+    "quote": "",
     "impact": [
       "墨西哥现代艺术",
       "女性主义视觉文化",
@@ -2951,7 +2951,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "americas",
     "domain": "culture",
-    "quote": "世界上最美丽的事物，看不见也摸不着——必须用心感受。",
+    "quote": "世上最好、最美的东西看不见，也摸不着，只能用心去感受。",
     "impact": [
       "残障权利运动",
       "特殊教育发展",
@@ -2967,7 +2967,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "culture",
-    "quote": "其船队的环球壮举，以航行实践证明了地球可以被绕行一周。",
+    "quote": "",
     "impact": [
       "首次环球航行",
       "太平洋航线开辟",
@@ -2983,7 +2983,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "culture",
-    "quote": "他以\"合儒超儒\"为策，力图证明天主教义与先秦儒学可以会通。",
+    "quote": "吾友非他，即我之半，乃第二我也。",
     "impact": [
       "西学东渐",
       "中西哲学对话",
@@ -2999,7 +2999,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "asia",
     "domain": "politics",
-    "quote": "人に一夜の城を建てよと言われても、一夜で城は建たぬ——然れども、一夜で建てたと言わせよ。（即使人说一夜建城，城不可一夜建成——但要让人说一夜建成了。）",
+    "quote": "露と落ち露と消えにし我が身かな　難波のことも夢のまた夢（我身如露，随露而落，随露而消；难波往事，亦是梦中之梦。）",
     "impact": [
       "日本战国统一",
       "太阁检地与刀狩",
@@ -3015,7 +3015,7 @@ export const FIGURE_CATALOG = [
     "era": "contemporary",
     "region": "asia",
     "domain": "politics",
-    "quote": "我从不相信民主必然带来发展——我相信好政府带来发展。",
+    "quote": "一个国家必须先有经济发展，民主才可能随之而来。",
     "impact": [
       "新加坡现代化",
       "亚洲发展模式",
@@ -3031,7 +3031,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "africa",
     "domain": "science",
-    "quote": "他仅凭一根标杆的影长与两城间距，便推算出整个地球的周长。",
+    "quote": "",
     "impact": [
       "首次测量地球周长",
       "地理学学科命名",
@@ -3047,7 +3047,7 @@ export const FIGURE_CATALOG = [
     "era": "classical",
     "region": "africa",
     "domain": "politics",
-    "quote": "德尔埃尔-巴哈里神庙铭文记述：她奉阿蒙之命重开庞特商路，使埃及重归繁荣。",
+    "quote": "我把这两座方尖碑献给父亲阿蒙，愿我的名字永远留存在这座神庙之中。",
     "impact": [
       "女性法老先例",
       "庞特贸易远征",
@@ -3063,7 +3063,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "culture",
-    "quote": "绕过好望角直抵印度的航线，将欧洲与亚洲首次以海路相连。",
+    "quote": "",
     "impact": [
       "欧洲-亚洲直接海上贸易",
       "葡萄牙殖民帝国",
@@ -3079,7 +3079,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "science",
-    "quote": "他在《世界的和谐》中坚信，行星运行的规律体现着宇宙的数学秩序。",
+    "quote": "我掷下骰子，写下这本书；是给今人读还是给后人读，都无所谓。它不妨等上一百年才等到读者，既然上帝自己也等了六千年才等到一个观察者。",
     "impact": [
       "行星运动三定律",
       "日心说数学化",
@@ -3095,7 +3095,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "science",
-    "quote": "薛定谔方程以波函数描述微观世界的演化，成为量子力学的基石之一。",
+    "quote": "有机体赖以生存的，是负熵。",
     "impact": [
       "薛定谔方程",
       "量子力学波动力学",
@@ -3111,7 +3111,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "europe",
     "domain": "politics",
-    "quote": "自由永远是异见者的自由——如果社会主义不是民主的，它就不是社会主义。",
+    "quote": "自由始终只是持不同思想者的自由。",
     "impact": [
       "德国共产党创建",
       "反战社会主义",
@@ -3143,7 +3143,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "africa",
     "domain": "politics",
-    "quote": "据后世转述，她在罗安达谈判时命随从俯身为椅，以示与葡萄牙总督平起平坐。",
+    "quote": "",
     "impact": [
       "中部非洲反殖民抵抗",
       "安哥拉民族象征",
@@ -3159,7 +3159,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "asia",
     "domain": "politics",
-    "quote": "阿布·法兹尔《阿克巴本纪》载其训诫：不应因信仰不同而强迫任何人。",
+    "quote": "从前我强迫别人改从我的信仰，以为这就是伊斯兰。随着见识增长，我羞愧难当。",
     "impact": [
       "莫卧儿帝国巩固",
       "宗教宽容治理",
@@ -3175,7 +3175,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "asia",
     "domain": "politics",
-    "quote": "东方称他为\"卡努尼\"（立法者），西方称他为\"壮丽者\"——两个称号道出文治与武功的双重遗产。",
+    "quote": "世人眼中没有什么比权势更可贵，可世上没有哪种权势，比得上一口健康的呼吸。",
     "impact": [
       "奥斯曼帝国极盛",
       "卡努名法典体系",
@@ -3191,7 +3191,7 @@ export const FIGURE_CATALOG = [
     "era": "earlyModern",
     "region": "europe",
     "domain": "politics",
-    "quote": "据其通信，她自称\"哲学家王座上的人\"——以启蒙之名，行专制之实。",
+    "quote": "君主制的真正目的是什么？不是剥夺人们天赋的自由，而是纠正他们的行为，以求达到至善。",
     "impact": [
       "俄国疆域扩张",
       "开明专制实践",
@@ -3207,7 +3207,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "americas",
     "domain": "politics",
-    "quote": "据流传记载，他曾说：\"让我们把土地放在一起，看它能否养活我们所有人。\"（真伪存疑，多为后世转述）",
+    "quote": "我是为孩子们的将来着想，我说要你们替我照看好我的土地，就是这个意思。",
     "impact": [
       "苏族抵抗运动",
       "小巨角河战役",
@@ -3223,7 +3223,7 @@ export const FIGURE_CATALOG = [
     "era": "modern",
     "region": "africa",
     "domain": "politics",
-    "quote": "面对意大利的\"保护国\"主张，他坚称：埃塞俄比亚需要上帝的庇护，而不需要任何人的保护。",
+    "quote": "靠上帝的帮助，我不会把我的国家交给他们。",
     "impact": [
       "阿杜瓦战役胜利",
       "埃塞俄比亚独立",

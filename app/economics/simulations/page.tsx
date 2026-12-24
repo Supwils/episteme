@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/chrome/PageHeader";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
+import { ECONOMICS_SIMULATIONS } from "@/subjects/economics/lib/simulations";
 import SimulationsClient from "./SimulationsClient";
 
 const DESCRIPTION =
@@ -18,5 +21,14 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default function SimulationsPage() {
-  return <SimulationsClient />;
+  return (
+    <div className={PAGE_FRAME_CLASS}>
+      <PageHeader
+        domain="economics"
+        title="模拟器"
+        description={`${ECONOMICS_SIMULATIONS.length} 个可以动手的经济学模型。改变参数或策略，观察结果怎样变化，再读对应的文章。`}
+      />
+      <SimulationsClient />
+    </div>
+  );
 }

@@ -2,16 +2,9 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { SVG_LAB_BUTTON_CLASS, SvgFocusCircle } from "@/components/domain/SvgLabFocusRing";
-import {
-  EPOCH_LABELS,
-  TRADITION_NODES,
-  traditionsInEpoch,
-  type EpochId,
-} from "@/lib/religion/world-map-data";
+import { WorldPointMap } from "@/components/domain/WorldPointMap";
+import { EPOCH_LABELS, traditionsInEpoch, type EpochId } from "@/lib/religion/world-map-data";
 import { LabChip } from "./LabChip";
-
-const ACCENT = "var(--color-accent-gold)";
 
 export function WorldReligionMap() {
   const [epoch, setEpoch] = useState<EpochId>("ancient");
@@ -40,48 +33,12 @@ export function WorldReligionMap() {
           </LabChip>
         ))}
       </div>
-      <svg viewBox="0 0 360 152" className="mb-4 h-auto w-full" role="group" aria-label="示意位置">
-        {visible.map((node) => {
-          const on = node.id === selected.id;
-          return (
-            <g
-              key={node.id}
-              role="button"
-              tabIndex={0}
-              aria-pressed={on}
-              aria-label={`${node.label}示意位置`}
-              className={SVG_LAB_BUTTON_CLASS}
-              onClick={() => setSelectedId(node.id)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  setSelectedId(node.id);
-                }
-              }}
-            >
-              <circle
-                cx={node.x}
-                cy={node.y}
-                r={on ? 11 : 8}
-                fill={on ? ACCENT : "var(--color-bg-elevated)"}
-                stroke={ACCENT}
-                strokeWidth={on ? 2 : 1}
-                opacity={on ? 0.95 : 0.45}
-              />
-              <SvgFocusCircle cx={node.x} cy={node.y} r={on ? 14 : 11} />
-              <text
-                x={node.x}
-                y={node.y + 22}
-                textAnchor="middle"
-                fontSize="10"
-                fill="var(--color-fg-muted)"
-              >
-                {node.region}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
+      <WorldPointMap
+        name="世界宗教传统"
+        points={visible}
+        activeId={selected.id}
+        onSelect={setSelectedId}
+      />
       <ul className="grid gap-2 sm:grid-cols-2">
         {visible.map((node) => (
           <li key={node.id}>
@@ -106,9 +63,6 @@ export function WorldReligionMap() {
           </Link>
         </p>
       </div>
-      <p className="text-fg-muted mt-4 text-[12.5px]">
-        共 {TRADITION_NODES.length} 条示意传统。位置是示意，数字不是普查。
-      </p>
     </div>
   );
 }

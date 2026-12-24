@@ -162,7 +162,7 @@ export function BlackHoleAccretion({ className }: { className?: string }) {
       <div className="border-fg-disabled/30 bg-bg-deep w-full overflow-hidden rounded-xl border">
         <div className="border-fg-disabled/30 flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2">
           <p className="text-accent-warm font-mono text-xs">黑洞吸积盘</p>
-          <p className="text-fg-muted text-[10px]">{diskParticles.length} 粒子形态示意</p>
+          <p className="text-fg-muted text-xs">{diskParticles.length} 粒子形态示意</p>
         </div>
         <div className="aspect-[16/9] w-full">
           <canvas

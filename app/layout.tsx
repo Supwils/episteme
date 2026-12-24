@@ -98,7 +98,7 @@ export default function RootLayout({
           <main id="main-content" tabIndex={-1} className="focus:outline-none">
             <MotionProvider>{children}</MotionProvider>
           </main>
-          <SectionAwareFooter />
+          <SectionAwareFooter brandMark={<BrandSeal size={28} />} />
           <ClientShell />
         </ThemeProvider>
         <Script

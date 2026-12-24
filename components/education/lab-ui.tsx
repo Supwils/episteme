@@ -3,7 +3,7 @@ import Link from "next/link";
 export function EducationDisclaimer() {
   return (
     <p className="text-fg-muted text-[13px]">
-      示意图用于分开时间表、话轮、分数零件与路径记录，不是背词器、课堂管理手册、真实心理测量工具或监视设计器。
+      图形和示例经过简化，用来帮助理解概念，不代表任何真实的学生或班级。
     </p>
   );
 }

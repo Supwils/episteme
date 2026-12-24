@@ -76,6 +76,7 @@ export type DialogueFrontmatter = {
   summary?: string;
   title: string;
   title_en: string;
+  question?: string;
   participants: string[];
   era: Era;
   field: string;

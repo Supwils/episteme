@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { spaceGrotesk, plexMono } from "./fonts";
-import { DomainHeader } from "@/components/chrome/DomainHeader";
-import { PageTransition } from "../../components/PageTransition";
+import { DomainShell } from "@/components/chrome/DomainShell";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
@@ -28,14 +27,12 @@ export const viewport: Viewport = {
 
 export default function PhysicsLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div
+    <DomainShell
+      subject="universe-physics"
       data-reading-scroll-container
-      className={`${spaceGrotesk.variable} ${plexMono.variable} physics-root`}
+      className={`physics-root ${spaceGrotesk.variable} ${plexMono.variable}`}
     >
-      <DomainHeader subject="universe-physics" />
-      <div data-skip-target tabIndex={-1} className="focus:outline-none">
-        <PageTransition>{children}</PageTransition>
-      </div>
-    </div>
+      {children}
+    </DomainShell>
   );
 }

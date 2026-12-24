@@ -39,8 +39,8 @@ describe("searchEverything", () => {
   });
 
   it("returns an exact passage for a mixed-script term in the published corpus", async () => {
-    const { bodyResults } = await searchEverything("RNA 链");
-    expect(bodyResults.some((hit) => hit.snippet?.includes("RNA 链"))).toBe(true);
+    const { bodyResults } = await searchEverything("DNA 序列");
+    expect(bodyResults.some((hit) => hit.snippet?.includes("DNA 序列"))).toBe(true);
   });
 
   it("never lists the same article in both tiers", async () => {

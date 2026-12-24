@@ -1,7 +1,8 @@
 "use client";
 
 import { memo, useContext, useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { clsx } from "clsx";
 import type { GraphNode } from "../data/types";
 import { nodeTypeLabel, POINTER_X_VAR, POINTER_Y_VAR } from "../lib/constants";
@@ -194,7 +195,7 @@ export const GraphTooltip = memo(function GraphTooltip({
   position,
   connectedCount,
 }: GraphTooltipProps) {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = usePrefersReducedMotion();
   const isMobile = useIsMobile();
   const descriptions = useContext(GraphDescriptionsContext);
 

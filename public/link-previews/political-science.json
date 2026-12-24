@@ -11,7 +11,7 @@
   },
   "/political-science/concepts/budget-governance": {
     "t": "预算治理",
-    "e": "预算不是收支表，而是国家优先级的公开表达；好的预算治理不只是压低赤字，而是让公共资金流向高价值目标，本篇讲预算周期与财政规则。",
+    "e": "预算公开表达了一个国家先做什么、后做什么。本篇讲一份预算怎样编制、审议、执行和审计，财政规则能约束什么，以及哪些风险常常没有写进预算。",
     "d": "political-science"
   },
   "/political-science/concepts/checks-and-balances": {
@@ -41,7 +41,7 @@
   },
   "/political-science/concepts/democracy": {
     "t": "民主",
-    "e": "伯里克利称雅典由多数人治理，却把女性、奴隶和外邦人排除在外；民主不是单一政体，熊彼特的最小化民主与达尔的多头政治是两种重要定义。",
+    "e": "许多国家都自称民主，但“民主”可以指很不一样的东西。本篇从雅典讲起，介绍民主的几种类型、熊彼特和达尔的定义、审议民主的主张，以及怎样判断一个国家的民主在变好还是变坏。",
     "d": "political-science"
   },
   "/political-science/concepts/distributive-justice": {
@@ -56,7 +56,7 @@
   },
   "/political-science/concepts/fiscal-rules-democratic-legitimacy": {
     "t": "财政规则与民主合法性",
-    "e": "财政规则不只是给政府花钱上锁，更深的作用是把短期政治冲动放进长期公共承诺；本篇讲民主为何需要财政规则及其不同类型。",
+    "e": "财政规则限制政府的赤字、债务或支出，也让今天的政治决定必须交代明天的成本。本篇讲民主为何需要财政规则、规则有哪些类型，以及怎样才算有民主合法性。",
     "d": "political-science"
   },
   "/political-science/concepts/fiscal-state": {
@@ -126,7 +126,7 @@
   },
   "/political-science/concepts/political-methodology-behavioralism": {
     "t": "政治学方法论与行为主义革命",
-    "e": "20 世纪上半叶的政治学多为描述性的；行为主义革命让它转向经验研究，密歇根学派与《美国选民》是代表。方法论之争也不是用不用数学的问题。",
+    "e": "20 世纪上半叶的政治学多为描述性的；行为主义革命让它转向经验研究，密歇根学派与《美国选民》是代表。本篇讲这场转变怎样发生，以及学者为什么至今仍在争论政治能否像科学那样研究。",
     "d": "political-science"
   },
   "/political-science/concepts/political-representation": {
@@ -156,7 +156,7 @@
   },
   "/political-science/concepts/public-policy": {
     "t": "公共政策",
-    "e": "政策不是政府说了什么，而是公共权力围绕某个问题持续做出的选择：做什么、用什么工具、谁承担成本、如何执行与评估；本篇讲政策过程与三种经典视角。",
+    "e": "公共政策是公共权力围绕某个问题持续做出的选择：做什么、用什么工具、谁承担成本、如何执行与评估。本篇讲政策怎样形成和落实，以及三种经典的解释。",
     "d": "political-science"
   },
   "/political-science/concepts/revolution": {
@@ -211,7 +211,7 @@
   },
   "/political-science/frontier/democratic-backsliding": {
     "t": "民主衰退：指标、争论与路径",
-    "e": "2021 年自由之家称全球民主已连续 15 年净退步，V-Dem 认为专制化回到 1990 年代初的水平；民主衰退通常不是坦克上街，指标与路径都有争论。",
+    "e": "今天的民主衰退很少靠政变，更多是民选的执政者用形式上合法的办法逐步削弱制衡。本篇讲这种变化怎样发生、V-Dem 和自由之家怎样测量，以及学者在案例、指标和成因上的分歧。",
     "d": "political-science"
   },
   "/political-science/frontier/global-governance-crisis": {
@@ -266,7 +266,7 @@
   },
   "/political-science/institutions/coalition-government": {
     "t": "联合政府",
-    "e": "2017 年德国大选后组阁谈判长达 171 天，以色列一年内三次大选仍无稳定政府；本篇讲联合政府为何出现、有哪些类型，以及谈判如何进行。",
+    "e": "2017 年德国大选后组阁谈判长达 171 天，以色列一年内三次大选仍无稳定政府；本篇讲联合政府为何出现、有哪些类型，以及谈判怎样谈成。",
     "d": "political-science"
   },
   "/political-science/institutions/constitutional-courts": {
@@ -276,7 +276,7 @@
   },
   "/political-science/institutions/constitutionalism-separation-of-powers": {
     "t": "宪政与分权",
-    "e": "1800 年亚当斯政府在交接前突击任命“午夜法官”，引出了司法审查；宪政有两重含义，分权思想从混合政体经孟德斯鸠在美国落地。",
+    "e": "1800 年大选失利后，亚当斯政府在交接前突击任命“午夜法官”，由此引出了司法审查。本篇讲宪政怎样限制权力、分权思想从哪里来，以及由法官推翻议会立法为什么一直有争议。",
     "d": "political-science"
   },
   "/political-science/institutions/democracy-authoritarianism": {
@@ -286,7 +286,7 @@
   },
   "/political-science/institutions/electoral-systems": {
     "t": "选举制度：多数制与比例制",
-    "e": "以固定选票复算相对多数、名单分配与补偿/并联混合，补比例性指数和策略协调条件；区分规则计算、真实改制效果与规范目标，纠正把稳定性、温和化和数学限制写成制度必然后果的误读。",
+    "e": "同样的选票，在不同规则下会变成不同的席位。本篇用固定选票演算相对多数制、名单比例制和两种混合制，再说明怎样衡量票席差距，以及为什么不能认定某种制度必然带来稳定、温和或两党制。",
     "d": "political-science"
   },
   "/political-science/institutions/executive-power": {
@@ -296,7 +296,7 @@
   },
   "/political-science/institutions/federalism": {
     "t": "联邦制与单一制",
-    "e": "《邦联条例》下的中央政府连征税权都没有，谢司起义暴露了其松散；联邦制的思想谱系比美国更古老，也有多种面孔。",
+    "e": "联邦制用宪法把权力分给中央和地方，中央不能随意收回；单一制下，地方的权力来自中央。本篇从 1787 年美国制宪讲起，介绍联邦制的来源、类型、好处和代价。",
     "d": "political-science"
   },
   "/political-science/institutions/germany-1982-constructive-no-confidence": {
@@ -416,7 +416,7 @@
   },
   "/political-science/international-relations/african-regional-organizations": {
     "t": "非洲区域组织",
-    "e": "非洲区域组织不是欧盟的低配版，它们要处理殖民边界、跨境冲突、政变治理与大陆市场建设等更宽的任务；本篇讲制度地图以及从非统到非盟的演变。",
+    "e": "非洲区域组织要处理殖民边界、跨境冲突、政变治理与大陆市场建设等任务，不能只用欧盟的标准来衡量。本篇讲有哪些组织、从非统到非盟的演变，以及条文和执行之间为何常有差距。",
     "d": "political-science"
   },
   "/political-science/international-relations/alliance-is-a-treaty": {
@@ -436,7 +436,7 @@
   },
   "/political-science/international-relations/constructivism-ir": {
     "t": "国际关系：建构主义",
-    "e": "冷战的突然结束让现实主义与自由制度主义都措手不及；建构主义不是“观念决定一切”，本篇讲它的三大主张与内部分歧。",
+    "e": "国家怎样看待自己和别国，会影响它把什么当成利益和威胁，这是建构主义的基本看法。本篇从冷战的突然结束讲起，介绍它的三大主张、内部分歧和受到的批评。",
     "d": "political-science"
   },
   "/political-science/international-relations/containment": {
@@ -536,12 +536,12 @@
   },
   "/political-science/international-relations/postcolonial-state-building": {
     "t": "后殖民国家建设",
-    "e": "独立日不是国家建设完成之时，税收、军队、法院与边界都要重建；后殖民国家能力弱也不是“文化落后”，许多问题来自殖民时期只覆盖港口和矿区的制度遗产。",
+    "e": "宣布独立之后，新国家还要重建税收、军队、法院和地方行政。许多后殖民国家能力薄弱，不能归因于“文化落后”；许多问题来自殖民时期只覆盖港口和矿区的制度遗产。",
     "d": "political-science"
   },
   "/political-science/international-relations/realism-ir": {
     "t": "国际关系：现实主义",
-    "e": "1939 年卡尔出版《二十年危机》，批判战间期自由国际主义的“乌托邦主义”；现实主义不是弱肉强食，本篇讲其思想谱系与三大支柱。",
+    "e": "国际上没有世界政府，国家只能靠自己保证安全，现实主义由此解释各国为何看重权力。本篇讲它的思想来源、三大支柱和几个流派，也讲它没能解释的事情，例如冷战的终结。",
     "d": "political-science"
   },
   "/political-science/international-relations/regional-organizations": {
@@ -571,7 +571,7 @@
   },
   "/political-science/international-relations/trade-politics-and-wto": {
     "t": "贸易政治与世界贸易组织",
-    "e": "1994 年《马拉喀什协定》建立 WTO。按 WTO 官方概况，166 个成员约占全球贸易的 98%；多哈回合未完成，多边贸易制度仍在演变。",
+    "e": "自由贸易能增加总体收益，却会让一部分人受损，所以贸易规则总是伴随政治争论。本篇讲 WTO 怎样建立、怎样裁决争端，为什么陷入困境，以及国内政治和地缘竞争怎样改变贸易政策。",
     "d": "political-science"
   },
   "/political-science/isms/anarchism": {
@@ -616,7 +616,7 @@
   },
   "/political-science/isms/feminism": {
     "t": "女性主义政治理论",
-    "e": "1792 年沃斯通克拉夫特在《女权辩护》中论证，女性看似理性低下，是因为被剥夺了教育；女性主义不是统一的意识形态，第一波争法律平等，第二波走进日常生活。",
+    "e": "1792 年，沃斯通克拉夫特在《女权辩护》中提出，女性看起来不如男性理性，是因为没有受到同等的教育。此后的女性主义先争取法律平等，再追问家庭和日常生活中的不平等，内部也一直有争论。",
     "d": "political-science"
   },
   "/political-science/isms/green-political-theory": {
@@ -646,7 +646,7 @@
   },
   "/political-science/isms/multiculturalism": {
     "t": "多元文化主义",
-    "e": "1971 年加拿大总理特鲁多宣布在双语框架内实行多元文化主义政策，加拿大成为首个以此为官方政策的国家；多元文化主义是规范性主张，核心是承认政治与群体权利。",
+    "e": "1971 年，加拿大率先把多元文化主义定为国家政策。它主张国家承认并支持少数群体的文化。支持者认为这是平等的要求，批评者则担心它会削弱共同认同，或让群体压过个人。",
     "d": "political-science"
   },
   "/political-science/isms/nationalism": {
@@ -671,7 +671,7 @@
   },
   "/political-science/isms/postcolonialism": {
     "t": "后殖民主义",
-    "e": "1978 年萨义德出版《东方主义》，论证西方对东方的研究与描述与权力相互缠绕；后殖民主义不是“殖民结束之后”，核心概念包括东方主义、混杂性与属下。",
+    "e": "1978 年，萨义德在《东方主义》中提出，西方关于“东方”的知识与殖民权力互相支撑。后殖民主义研究的不只是殖民结束以后的时代，它追问殖民统治留下的观念和制度为什么仍在起作用。",
     "d": "political-science"
   },
   "/political-science/isms/progressivism": {
@@ -731,7 +731,7 @@
   },
   "/political-science/methods/formal-models-game-theory": {
     "t": "形式模型与政治博弈论",
-    "e": "形式模型不是把常识写成方程，而是迫使研究者明确行动者、信息、偏好与制度规则如何连接；它有意舍弃细节，问题在于简化能否隔离出一种政治逻辑。",
+    "e": "形式模型用数学写明一场政治互动里有谁、各自想要什么、知道什么、要遵守什么规则，再推导会出现什么结果。本篇讲它的基本元素、几种常用模型，以及怎样判断一个模型有没有说明现实。",
     "d": "political-science"
   },
   "/political-science/methods/gerber-green-new-haven-gotv": {
@@ -825,8 +825,8 @@
     "d": "political-science"
   },
   "/political-science/thinkers/frantz-fanon": {
-    "t": "弗朗兹·法农",
-    "e": "1961 年法农在白血病折磨中完成《大地上的受苦者》，萨特为之作序；他不只是暴力辩护者，《黑皮肤，白面具》剖析了殖民主义的心理结构。",
+    "t": "弗朗茨·法农",
+    "e": "法农是精神科医生，也是反殖民运动的参与者。他分析殖民统治怎样伤害人的心理，解释被殖民者为什么会使用暴力，也警告独立后的本国精英可能取代殖民者，继续原来的压迫。",
     "d": "political-science"
   },
   "/political-science/thinkers/han-feizi-legalism": {
@@ -921,12 +921,12 @@
   },
   "/political-science/thinkers/michael-walzer": {
     "t": "迈克尔·沃尔泽",
-    "e": "1977 年沃尔泽出版《正义与非正义战争》，直接针对二战、越战等具体历史事件讨论战争伦理；他既非和平主义者也非战争辩护士，还讨论了至高紧急状态。",
+    "e": "沃尔泽在 1977 年出版的《正义与非正义战争》中，用真实战例讨论什么时候可以开战、打仗时必须遵守什么。他还提出，金钱、权力等优势不应从一个领域扩张到另一个领域。",
     "d": "political-science"
   },
   "/political-science/thinkers/michel-foucault": {
     "t": "米歇尔·福柯",
-    "e": "《规训与惩罚》以 1757 年达米安受酷刑与八十年后少年改造所的日程表对比开场；福柯不是阴谋论者，他分析知识与权力的共生以及规训社会。",
+    "e": "福柯用《规训与惩罚》说明，惩罚从公开酷刑变成监狱，权力并没有消失，只是换了方式。他认为知识与权力互相支撑，学校、医院和监狱都在塑造人的行为，但背后没有统一的操纵者。",
     "d": "political-science"
   },
   "/political-science/thinkers/montesquieu": {

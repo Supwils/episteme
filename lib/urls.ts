@@ -31,12 +31,7 @@ export const APP_URLS = {
  * leaving those domains with duplicated navigation and a portal header that
  * inherited dark-theme foreground tokens on a light background.
  */
-export const SECTION_SHELL_PREFIXES: readonly string[] = [
-  ...Object.values(APP_URLS),
-  "/read",
-  "/curiosities",
-  "/new",
-];
+export const SECTION_SHELL_PREFIXES: readonly string[] = [...Object.values(APP_URLS), "/new"];
 
 const INTERNAL_PATH_ORIGIN = "https://episteme.invalid";
 

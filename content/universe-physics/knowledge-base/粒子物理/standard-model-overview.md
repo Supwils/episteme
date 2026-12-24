@@ -77,7 +77,7 @@ related: [muon-g2-self-correction, higgs-englert, dark-matter-direct-detection]
 - W$^\pm$ 和 Z$^0$ 玻色子：弱相互作用媒介，有质量（$m_W \approx 80.4\ \text{GeV}$，$m_Z \approx 91.2\ \text{GeV}$），其中W由带电SU(2)分量组成，Z由中性W³与超荷场B混合而成
 - 胶子（g）：强相互作用媒介，8种（SU(3)的伴随表示），无质量，但因色禁闭而无法自由观测
 
-**希格斯玻色子**（自旋0）：标量粒子，$m_H \approx 125.25\ \text{GeV}$，是标准模型中唯一的基本标量粒子
+**希格斯玻色子**（自旋0）：标量粒子，$m_H \approx 125.13\ \text{GeV}$，是标准模型中唯一的基本标量粒子
 
 **规范对称性**：标准模型的内部对称群是 $\text{SU}(3)_C \times \text{SU}(2)_L \times \text{U}(1)_Y$：
 

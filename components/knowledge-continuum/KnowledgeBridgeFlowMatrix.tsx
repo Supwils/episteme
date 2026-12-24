@@ -19,7 +19,7 @@ export function KnowledgeBridgeFlowMatrix(props: BridgeFlowSelectionProps) {
 
   return (
     <div className="hidden min-w-0 md:block" data-testid="bridge-flow-matrix">
-      <p className="text-fg-disabled mb-2 text-[10px] leading-4">
+      <p className="text-fg-disabled mb-2 text-xs leading-5">
         行是前置学科，列是下一学科。数字表示筛选条件下的转接次数。
       </p>
       <div className="max-w-full overflow-x-auto pb-2">
@@ -29,11 +29,11 @@ export function KnowledgeBridgeFlowMatrix(props: BridgeFlowSelectionProps) {
             gridTemplateColumns: `minmax(78px, 96px) repeat(${domains.length}, minmax(34px, 1fr))`,
           }}
         >
-          <div className="text-fg-disabled self-end pb-1 text-[9px]">前置 ↓ / 下一 →</div>
+          <div className="text-fg-disabled self-end pb-1 text-xs">前置 ↓ / 下一 →</div>
           {domains.map((domain) => (
             <div
               key={domain.id}
-              className="text-fg-disabled flex h-16 items-end justify-center pb-1 font-mono text-[8px]"
+              className="text-fg-disabled flex h-16 items-end justify-center pb-1 font-mono text-xs"
             >
               <span style={{ writingMode: "vertical-rl" }}>{domain.shortLabel}</span>
             </div>
@@ -42,7 +42,7 @@ export function KnowledgeBridgeFlowMatrix(props: BridgeFlowSelectionProps) {
           {domains.flatMap((source) => [
             <div
               key={`${source.id}-label`}
-              className="text-fg-muted flex min-h-8 items-center gap-2 pr-1 text-[10px]"
+              className="text-fg-muted flex min-h-8 items-center gap-2 pr-1 text-xs"
             >
               <span className="h-2 w-2 shrink-0" style={{ backgroundColor: source.color }} />
               <span className="truncate">{source.shortLabel}</span>
@@ -67,7 +67,7 @@ export function KnowledgeBridgeFlowMatrix(props: BridgeFlowSelectionProps) {
                   onClick={() => onSelect(flow.id)}
                   aria-pressed={selected}
                   aria-label={`${source.label}到${target.label}，${flow.count}次转接`}
-                  className="min-h-8 border font-mono text-[10px] transition-colors motion-reduce:transition-none"
+                  className="min-h-8 border font-mono text-xs transition-colors motion-reduce:transition-none"
                   style={{
                     borderColor: selected ? source.color : "var(--color-border-faint)",
                     backgroundColor: `color-mix(in srgb, ${domainMap.get(flow.toDomain)!.color} ${intensity}%, transparent)`,
@@ -123,7 +123,7 @@ export function KnowledgeBridgeFlowList(props: BridgeFlowSelectionProps) {
         <button
           type="button"
           onClick={() => setShowAll((current) => !current)}
-          className="border-border-faint text-fg-muted hover:text-fg-primary mt-3 min-h-9 border px-3 text-[10px]"
+          className="border-border-faint text-fg-muted hover:text-fg-primary mt-3 min-h-9 border px-3 text-xs"
         >
           {showAll ? "收起流向" : `查看全部 ${flows.length} 个流向`}
         </button>

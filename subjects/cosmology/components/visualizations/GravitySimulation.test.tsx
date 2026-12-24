@@ -1,14 +1,11 @@
 // @vitest-environment happy-dom
 import React from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { useReducedMotion } from "framer-motion";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { GravitySimulation } from "./GravitySimulation";
 
-vi.mock("framer-motion", async (original) => ({
-  ...(await original<typeof import("framer-motion")>()),
-  useReducedMotion: vi.fn(),
-}));
+vi.mock("@/lib/use-prefers-reduced-motion", () => ({ usePrefersReducedMotion: vi.fn() }));
 
 afterEach(() => {
   cleanup();
@@ -24,7 +21,7 @@ function earthPosition() {
 
 describe("gravity lab under prefers-reduced-motion", () => {
   it("explains the preference in visible text and advances by explicit steps without animating", () => {
-    vi.mocked(useReducedMotion).mockReturnValue(true);
+    vi.mocked(usePrefersReducedMotion).mockReturnValue(true);
     const frame = vi.spyOn(window, "requestAnimationFrame");
     render(<GravitySimulation />);
 
@@ -40,7 +37,7 @@ describe("gravity lab under prefers-reduced-motion", () => {
   });
 
   it("still lets the reader start and stop a run themselves", () => {
-    vi.mocked(useReducedMotion).mockReturnValue(true);
+    vi.mocked(usePrefersReducedMotion).mockReturnValue(true);
     const frame = vi.spyOn(window, "requestAnimationFrame").mockReturnValue(1);
     render(<GravitySimulation />);
 
@@ -55,7 +52,7 @@ describe("gravity lab under prefers-reduced-motion", () => {
   });
 
   it("shows no reduced-motion note to other readers", () => {
-    vi.mocked(useReducedMotion).mockReturnValue(false);
+    vi.mocked(usePrefersReducedMotion).mockReturnValue(false);
     render(<GravitySimulation />);
 
     expect(screen.queryByText(/减少动效/)).toBeNull();

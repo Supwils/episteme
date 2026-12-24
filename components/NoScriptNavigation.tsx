@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EXPLORE_GROUP } from "./nav-data";
+import { EXPLORE_ITEMS } from "./nav-data";
 
 export function NoScriptNavigation({
   more = [],
@@ -14,7 +14,7 @@ export function NoScriptNavigation({
           <Link className="px-3 py-2" href="/#atlas-title">
             学科目录
           </Link>
-          {[...more, ...EXPLORE_GROUP.sections.flatMap((section) => section.items)].map((item) => (
+          {[...more, ...EXPLORE_ITEMS].map((item) => (
             <a key={item.href} className="px-3 py-2" href={item.href}>
               {item.label}
             </a>

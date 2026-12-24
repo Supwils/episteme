@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import Link from "next/link";
 import { cosmologicalDistances, EXAMPLE_REDSHIFT, MEGAPARSEC_KM } from "./cosmological-distance";
 
@@ -15,7 +16,6 @@ interface DistanceRung {
   range: string;
   rangeKm: number;
   color: string;
-  icon: string;
   description: string;
   example: string;
 }
@@ -29,7 +29,6 @@ const DISTANCE_RUNGS: DistanceRung[] = [
     range: "太阳系内（示例约 10 AU）",
     rangeKm: 1.5e9,
     color: "#22c55e",
-    icon: "📡",
     description: "向行星或小行星发射雷达脉冲，测量信号往返时间。已知光速 c，距离 d = ct/2。",
     example: "金星最近距离: ~0.28 AU",
   },
@@ -41,7 +40,6 @@ const DISTANCE_RUNGS: DistanceRung[] = [
     range: "银河系内（示例 1 万光年）",
     rangeKm: 9.46e16,
     color: "#3b82f6",
-    icon: "🔭",
     description:
       "比较地球轨道两端、相隔约 2 AU 的观测。年周视差 p 是总摆动的一半，对应 1 AU；距离 d（pc）= 1/p（角秒），1 pc 约合 3.26 光年。",
     example: '比邻星: 1.3 pc (视差 0.77")',
@@ -54,7 +52,6 @@ const DISTANCE_RUNGS: DistanceRung[] = [
     range: "近邻星系（示例 1 亿光年）",
     rangeKm: 9.46e20,
     color: "#f97316",
-    icon: "💫",
     description:
       "造父变星具有可校准的周光关系。测量周期，并处理金属丰度、尘埃和拥挤效应后，可由本征与表观亮度估计距离。",
     example: "仙女座星系中的造父变星",
@@ -67,7 +64,6 @@ const DISTANCE_RUNGS: DistanceRung[] = [
     range: "近邻星系（示例 1 亿光年）",
     rangeKm: 9.46e20,
     color: "#a855f7",
-    icon: "🔴",
     description:
       "选定波段和恒星族群后，红巨星支顶端的光度函数截断边缘可作标准烛光；仍需校准零点、颜色与金属丰度，不能假设所有星系完全相同。",
     example: "用于校准哈勃常数",
@@ -80,7 +76,6 @@ const DISTANCE_RUNGS: DistanceRung[] = [
     range: "星系团等（示例 3 亿光年）",
     rangeKm: 2.84e21,
     color: "#ec4899",
-    icon: "🌀",
     description: "螺旋星系的旋转速度与其本征光度存在相关性。测量旋转速度可推算距离。",
     example: "适用于螺旋星系",
   },
@@ -92,7 +87,6 @@ const DISTANCE_RUNGS: DistanceRung[] = [
     range: "远方星系（示例光度距离 100 亿光年）",
     rangeKm: 9.46e22,
     color: "#ef4444",
-    icon: "💥",
     description:
       "Ia 型超新星来自白矮星的热核爆炸，前身通道不唯一，也非全部达到同一质量。峰值亮度经过光变形状、颜色等标准化后，才适合统计测距。",
     example: "1998年发现宇宙加速膨胀",
@@ -105,7 +99,6 @@ const DISTANCE_RUNGS: DistanceRung[] = [
     range: `宇宙学尺度（示例 z = ${EXAMPLE_REDSHIFT} 的光度距离）`,
     rangeKm: cosmologicalDistances(EXAMPLE_REDSHIFT).luminosityMpc * MEGAPARSEC_KM,
     color: "#fbbf24",
-    icon: "🌈",
     description:
       "低红移下可近似用 cz ≈ H₀d，但要考虑本动速度。高红移距离需要宇宙膨胀史 H(z) 及距离定义，不能直接套用 d = cz/H₀。",
     example: "同一 z 的光度距离与共动距离不同",
@@ -129,7 +122,7 @@ interface CosmicDistanceLadderProps {
 }
 
 export function CosmicDistanceLadder({ className, calculatorLink }: CosmicDistanceLadderProps) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [selectedRung, setSelectedRung] = useState<string | null>(null);
 
   const selected = useMemo(
@@ -159,10 +152,8 @@ export function CosmicDistanceLadder({ className, calculatorLink }: CosmicDistan
       )}
       <div className="border-border-faint bg-bg-near relative overflow-hidden border">
         <div className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
-          <span className="text-fg-muted font-mono text-[10px] tracking-[0.28em] uppercase">
-            宇宙距离阶梯 · cosmic distance ladder
-          </span>
-          <span className="text-fg-disabled font-mono text-[9px]">点击各层级查看方法详情</span>
+          <span className="text-fg-secondary text-sm">宇宙距离阶梯</span>
+          <span className="text-fg-disabled text-xs">点击各层级查看方法详情</span>
         </div>
 
         <div
@@ -256,7 +247,7 @@ export function CosmicDistanceLadder({ className, calculatorLink }: CosmicDistan
                     fontFamily="sans-serif"
                     fontWeight={isSelected ? 600 : 400}
                   >
-                    {rung.icon} {rung.name}
+                    {rung.name}
                   </text>
 
                   <text
@@ -294,7 +285,7 @@ export function CosmicDistanceLadder({ className, calculatorLink }: CosmicDistan
                   className="inline-block h-2 w-2 rounded-full"
                   style={{ backgroundColor: rung.color }}
                 />
-                <span className="text-fg-muted font-mono text-[8px]">{rung.nameEn}</span>
+                <span className="text-fg-muted text-xs">{rung.name}</span>
               </div>
             ))}
           </div>
@@ -313,30 +304,20 @@ export function CosmicDistanceLadder({ className, calculatorLink }: CosmicDistan
             background: `${selected.color}08`,
           }}
         >
-          <div className="flex items-start gap-4">
-            <div
-              className="flex h-12 w-12 shrink-0 items-center justify-center text-2xl"
-              style={{ backgroundColor: `${selected.color}20`, color: selected.color }}
-            >
-              {selected.icon}
-            </div>
-            <div className="min-w-0 flex-1">
-              <h4 className="font-display text-fg-primary text-base font-semibold">
-                {selected.name}
-                <span className="text-fg-muted ml-2 font-mono text-[10px]">{selected.nameEn}</span>
-              </h4>
-              <p className="text-fg-secondary mt-1 text-sm leading-relaxed">
-                {selected.description}
-              </p>
-              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="border-border-faint border p-2">
-                  <p className="text-fg-muted font-mono text-[9px]">方法</p>
-                  <p className="text-fg-primary font-mono text-xs">{selected.method}</p>
-                </div>
-                <div className="border-border-faint border p-2">
-                  <p className="text-fg-muted font-mono text-[9px]">示例</p>
-                  <p className="text-fg-primary font-mono text-xs">{selected.example}</p>
-                </div>
+          <div>
+            <h4 className="font-display text-fg-primary text-base font-semibold">
+              {selected.name}
+              <span className="text-fg-muted ml-2 text-xs">{selected.nameEn}</span>
+            </h4>
+            <p className="text-fg-secondary mt-1 text-sm leading-relaxed">{selected.description}</p>
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="border-border-faint border p-2">
+                <p className="text-fg-muted text-xs">方法</p>
+                <p className="text-fg-primary text-sm">{selected.method}</p>
+              </div>
+              <div className="border-border-faint border p-2">
+                <p className="text-fg-muted text-xs">示例</p>
+                <p className="text-fg-primary text-sm">{selected.example}</p>
               </div>
             </div>
           </div>
@@ -348,7 +329,7 @@ export function CosmicDistanceLadder({ className, calculatorLink }: CosmicDistan
           animate={{ opacity: 1 }}
           className="border-border-faint bg-bg-near mt-3 border p-5 text-center"
         >
-          <p className="text-fg-disabled font-mono text-xs">
+          <p className="text-fg-secondary text-sm">
             点击上方阶梯的各层级，查看该距离测量方法的详细说明
           </p>
         </motion.div>
@@ -386,19 +367,19 @@ export function CosmicDistanceLadder({ className, calculatorLink }: CosmicDistan
       </p>
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="border-border-faint bg-bg-near border p-3">
-          <p className="text-fg-muted font-mono text-[9px]">近距</p>
-          <p className="text-fg-primary font-mono text-sm">视差法</p>
-          <p className="text-fg-disabled mt-1 text-[10px]">几何锚点之一</p>
+          <p className="text-fg-muted text-xs">近距</p>
+          <p className="text-fg-primary text-sm">视差法</p>
+          <p className="text-fg-disabled mt-1 text-xs">几何锚点之一</p>
         </div>
         <div className="border-border-faint bg-bg-near border p-3">
-          <p className="text-fg-muted font-mono text-[9px]">中距</p>
-          <p className="text-fg-primary font-mono text-sm">标准烛光</p>
-          <p className="text-fg-disabled mt-1 text-[10px]">造父变星、Ia 超新星</p>
+          <p className="text-fg-muted text-xs">中距</p>
+          <p className="text-fg-primary text-sm">标准烛光</p>
+          <p className="text-fg-disabled mt-1 text-xs">造父变星、Ia 超新星</p>
         </div>
         <div className="border-border-faint bg-bg-near border p-3">
-          <p className="text-fg-muted font-mono text-[9px]">远距</p>
-          <p className="text-fg-primary font-mono text-sm">红移</p>
-          <p className="text-fg-disabled mt-1 text-[10px]">红移与膨胀模型</p>
+          <p className="text-fg-muted text-xs">远距</p>
+          <p className="text-fg-primary text-sm">红移</p>
+          <p className="text-fg-disabled mt-1 text-xs">红移与膨胀模型</p>
         </div>
       </div>
     </div>

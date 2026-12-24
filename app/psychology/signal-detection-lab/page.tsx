@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import { SignalDetectionLab } from "@/components/psychology/SignalDetectionLab";
 import { PsychologyLabDisclaimer, PsychologyLabLinks } from "@/components/psychology/lab-ui";
 
@@ -10,19 +11,13 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-          教学实验室
-        </p>
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">信号检测示意</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
-          拖动报「有」的门槛，观察击中和虚报怎样一起变化。再把信号比例调到
-          1%，比较击中率与报「有」后真有信号的概率。
-        </p>
-      </header>
+    <ToolPage
+      domain="psychology"
+      title="信号检测示意"
+      description="拖动报「有」的门槛，观察击中和虚报怎样一起变化。再把信号比例调到 1%，比较击中率与报「有」后真有信号的概率。"
+    >
       <SignalDetectionLab />
-      <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
+      <section className="text-fg-secondary mt-10 space-y-4 text-base leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
         <p>
           这个模型把噪声和信号加噪声画成等宽的正态曲线。敏感度 d′ = z(击中率) − z(虚报率)，判断标准
@@ -48,6 +43,6 @@ export default function Page() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import { SpacingLab } from "@/components/education/SpacingLab";
 import { EducationLinks } from "@/components/education/lab-ui";
 import { SPACING_STUDY_URL } from "@/lib/education/spacing-schedules";
@@ -10,17 +11,16 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-          教学实验室
-        </p>
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">遗忘与间隔练习示意</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
+    <ToolPage
+      domain="education"
+      title="遗忘与间隔练习示意"
+      description={
+        <>
           初学后隔多久复习，复习后又隔多久测验？切换这两段时间，比较 Cepeda 等人对事实记忆的 26
           组实验条件。
-        </p>
-      </header>
+        </>
+      }
+    >
       <SpacingLab />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
@@ -48,6 +48,6 @@ export default function Page() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

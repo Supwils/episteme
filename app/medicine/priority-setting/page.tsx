@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import Link from "next/link";
 import { HealthPrioritySimulator } from "@/components/medicine/HealthPrioritySimulator";
 
@@ -10,19 +11,16 @@ export const metadata: Metadata = {
 
 export default function HealthPrioritySettingPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 lg:px-10">
-      <header className="mb-9 max-w-3xl">
-        <p className="text-accent-gold mb-3 font-mono text-[10px] tracking-[0.32em] uppercase">
-          medicine / priority setting
-        </p>
-        <h1 className="font-display text-fg-primary text-3xl leading-tight font-semibold sm:text-4xl">
-          卫生预算优先排序实验室
-        </h1>
-        <p className="text-fg-secondary mt-4 text-[15px] leading-relaxed">
+    <ToolPage
+      wide
+      domain="medicine"
+      title="卫生预算优先排序实验室"
+      description={
+        <>
           当资源有限时，决策不是把项目按一个比值从高到低排队。疾病负担、成本效果、预算影响、公平、严重度和实施能力必须被同时说明。这个教学案例把这些变量放进一张可调整的决策桌。
-        </p>
-      </header>
-
+        </>
+      }
+    >
       <HealthPrioritySimulator />
 
       <section className="border-border-faint text-fg-secondary mt-10 grid gap-6 border-t pt-8 text-sm leading-relaxed md:grid-cols-3">
@@ -66,6 +64,6 @@ export default function HealthPrioritySettingPage() {
           卫生系统与全民健康覆盖 →
         </Link>
       </nav>
-    </div>
+    </ToolPage>
   );
 }

@@ -186,7 +186,7 @@ export function RutherfordScattering({ className }: { className?: string }) {
               reset();
               setSingle(targeted);
             }}
-            className="border-border-subtle text-fg-secondary aria-pressed:text-fg-primary aria-pressed:bg-bg-panel min-h-9 rounded-full border px-3 text-sm"
+            className="border-border-subtle text-fg-secondary aria-pressed:text-fg-primary aria-pressed:bg-bg-panel min-h-11 rounded-full border px-3 text-sm"
           >
             {targeted ? "单粒子" : "粒子束"}
           </button>

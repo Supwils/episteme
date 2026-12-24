@@ -66,24 +66,24 @@ export function KnowledgeGapCheckpointRow({
     <li className="border-border-faint grid gap-4 border-b py-4 last:border-b-0 lg:grid-cols-[minmax(180px,0.7fr)_minmax(0,1.3fr)]">
       <div>
         <div className="flex items-start gap-3">
-          <span className="text-fg-disabled mt-0.5 font-mono text-[9px]">
+          <span className="text-fg-disabled mt-0.5 font-mono text-xs">
             {String(step.order).padStart(2, "0")}
           </span>
           <div>
-            <p className="text-fg-primary text-[11px] leading-5">{step.label}</p>
-            <p className="text-fg-muted mt-1 text-[9px]">
+            <p className="text-fg-primary text-xs leading-5">{step.label}</p>
+            <p className="text-fg-muted mt-1 text-xs">
               {step.domainLabel} · L{step.level} · {step.evidenceLabel}
             </p>
           </div>
         </div>
         <div className="mt-3 flex items-center gap-3 pl-7">
-          <span className="text-fg-disabled font-mono text-[9px]">证据 {completedCount}/4</span>
+          <span className="text-fg-disabled font-mono text-xs">证据 {completedCount}/4</span>
           <button
             type="button"
             disabled={mastered}
             onClick={onConfirmMastered}
             aria-label={`${step.label}：${mastered ? "已明确确认掌握" : "确认已掌握"}`}
-            className="border-border-faint text-fg-secondary hover:text-fg-primary min-h-9 border px-3 text-[9px] disabled:cursor-default disabled:opacity-55"
+            className="border-border-faint text-fg-secondary hover:text-fg-primary min-h-9 border px-3 text-xs disabled:cursor-default disabled:opacity-55"
           >
             {mastered ? "已明确确认掌握" : "确认已掌握"}
           </button>
@@ -97,7 +97,7 @@ export function KnowledgeGapCheckpointRow({
             {CHECKPOINT_LABELS.map(({ key, label }) => (
               <label
                 key={key}
-                className="bg-bg-base text-fg-muted hover:text-fg-primary flex min-h-10 cursor-pointer items-center gap-2 px-3 text-[9px]"
+                className="bg-bg-base text-fg-muted hover:text-fg-primary flex min-h-10 cursor-pointer items-center gap-2 px-3 text-xs"
               >
                 <input
                   type="checkbox"
@@ -111,7 +111,7 @@ export function KnowledgeGapCheckpointRow({
             ))}
           </div>
         </fieldset>
-        <label htmlFor={noteId} className="text-fg-disabled mt-3 block text-[9px]">
+        <label htmlFor={noteId} className="text-fg-disabled mt-3 block text-xs">
           证据备注（可选，最多 500 字）
         </label>
         <textarea
@@ -128,7 +128,7 @@ export function KnowledgeGapCheckpointRow({
             pendingSave.current = null;
             setDraft(null);
           }}
-          className="border-border-faint bg-bg-base text-fg-secondary placeholder:text-fg-disabled mt-1 w-full resize-y border px-3 py-2 text-[10px] leading-5 outline-none focus:border-[var(--color-fg-muted)]"
+          className="border-border-faint bg-bg-base text-fg-secondary placeholder:text-fg-disabled mt-1 w-full resize-y border px-3 py-2 text-xs leading-5 outline-none focus:border-[var(--color-fg-muted)]"
         />
       </div>
     </li>

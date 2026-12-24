@@ -291,7 +291,7 @@ export function WikiLinkPreview({ href, label }: { href: string; label: string }
           } ${inMargin || isTouch ? "pointer-events-auto" : "pointer-events-none"}`}
           style={placement ?? undefined}
         >
-          <span className="text-fg-muted mb-1.5 flex items-center gap-1.5 text-[11px]">
+          <span className="text-fg-muted mb-1.5 flex items-center gap-1.5 text-xs">
             <LazySeal domain={sectionDomain(preview.d)} size={16} />
             {domainName(preview.d)}
           </span>
@@ -356,7 +356,7 @@ export function MarkdownZoomableImage({
             className="w-full transition-transform duration-300 group-hover/img:scale-[1.02]"
           />
           <span
-            className="bg-bg-panel/80 absolute right-2 bottom-2 rounded-md px-2 py-1 font-mono text-[10px] tracking-wider uppercase opacity-0 backdrop-blur-sm transition-opacity group-hover/img:opacity-100"
+            className="bg-bg-panel/80 absolute right-2 bottom-2 rounded-md px-2 py-1 text-xs opacity-0 backdrop-blur-sm transition-opacity group-hover/img:opacity-100"
             style={{ color: accentColor }}
           >
             点击放大

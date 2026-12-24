@@ -34,7 +34,7 @@ describe("clinical net-benefit content", () => {
     expect(reviewedPages.cancer).toContain("客观缓解率 ORR");
     expect(reviewedPages.cancer).toContain("无进展生存 PFS");
     expect(reviewedPages.cancer).toContain("总生存 OS");
-    expect(reviewedPages.cancer).toContain("FDA 加速批准");
+    expect(reviewedPages.cancer).toContain("（FDA）的加速批准");
     expect(reviewedPages.cancer).toContain("绝对风险降低");
     expect(reviewedPages.cancer).toContain("意向治疗分析");
     expect(reviewedPages.cancer).not.toContain("主流指南强调早筛早诊");
@@ -56,7 +56,7 @@ describe("clinical net-benefit content", () => {
     expect(reviewedPages.depression).toContain("功能");
     expect(reviewedPages.depression).toContain("失访与缺失数据");
     expect(reviewedPages.depression).toContain("停药反应和复发");
-    expect(reviewedPages.depression).toContain("并不推出“抗抑郁药无效”");
+    expect(reviewedPages.depression).toContain("不能推出“抗抑郁药无效”");
     expect(reviewedPages.depression).toContain("共同决策");
     expect(reviewedPages.depression).not.toContain("在很大程度上被推翻");
   });

@@ -139,23 +139,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* The shared domain nav bar (Tailwind-styled, no per-domain CSS needed). */
-.domain-nav-bar {
-  position: sticky;
-  top: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 1.25rem;
-  height: 3.5rem;
-  padding: 0 1.5rem;
-  border-bottom: 1px solid var(--color-border-faint);
-  background: var(--color-bg-overlay);
-  backdrop-filter: blur(16px);
-  overflow-x: auto;
-}
-
 /* Domain @theme re-emits Observatory --color-fg-* on :root after the portal
    Notebook remap. Restate ink on html.light so body/nav outside .domain-root
    stay readable. Immersive roots (physics / cosmology / life-science) set

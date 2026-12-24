@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 interface MaslowLevel {
   id: string;
@@ -112,7 +113,7 @@ export function MaslowHierarchy() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [filledLevels, setFilledLevels] = useState<Set<number>>(new Set());
   const [hasAnimated, setHasAnimated] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const [tooltipIndex, setTooltipIndex] = useState<number | null>(null);
 
@@ -156,20 +157,15 @@ export function MaslowHierarchy() {
   return (
     <div ref={containerRef} className="w-full">
       <div className="border-border-faint bg-bg-panel relative overflow-hidden border backdrop-blur-md">
-        <div
-          className="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full opacity-8 blur-[80px]"
-          style={{ background: "#8b5cf6" }}
-        />
-
         <div className="relative p-6 sm:p-8">
           <div className="mb-2 flex items-center gap-3">
             <span
-              className="border px-2.5 py-1 font-mono text-[10px] tracking-[0.32em] uppercase"
+              className="border px-2.5 py-1 text-xs"
               style={{ borderColor: "rgba(139,92,246,0.3)", color: "#8b5cf6" }}
             >
               需求层次理论
             </span>
-            <span className="text-fg-disabled font-mono text-[10px] tracking-[0.22em]">1943</span>
+            <span className="text-fg-disabled text-xs">1943</span>
           </div>
           <h3 className="font-display text-fg-primary mb-1 text-xl font-semibold tracking-tight">
             马斯洛需求层次金字塔
@@ -337,7 +333,7 @@ export function MaslowHierarchy() {
                         <h4 className="font-display text-fg-primary text-base font-semibold">
                           {LEVELS[activeIndex]!.label}
                         </h4>
-                        <span className="text-fg-disabled font-mono text-[10px] tracking-wider">
+                        <span className="text-fg-disabled text-xs">
                           {LEVELS[activeIndex]!.labelEn}
                         </span>
                       </div>
@@ -345,23 +341,19 @@ export function MaslowHierarchy() {
 
                     <div className="space-y-4 p-5">
                       <div>
-                        <h5 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-                          描述
-                        </h5>
+                        <h5 className="text-fg-muted mb-2 text-xs">描述</h5>
                         <p className="text-fg-secondary text-sm leading-relaxed">
                           {LEVELS[activeIndex]!.description}
                         </p>
                       </div>
 
                       <div>
-                        <h5 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-                          核心要素
-                        </h5>
+                        <h5 className="text-fg-muted mb-2 text-xs">核心要素</h5>
                         <div className="flex flex-wrap gap-2">
                           {LEVELS[activeIndex]!.examples.map((ex) => (
                             <span
                               key={ex}
-                              className="border px-2.5 py-1 font-mono text-[10px] tracking-[0.18em]"
+                              className="border px-2.5 py-1 text-xs"
                               style={{
                                 borderColor: `${LEVELS[activeIndex]!.color}30`,
                                 color: LEVELS[activeIndex]!.color,
@@ -374,9 +366,7 @@ export function MaslowHierarchy() {
                       </div>
 
                       <div>
-                        <h5 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-                          现代批评
-                        </h5>
+                        <h5 className="text-fg-muted mb-2 text-xs">现代批评</h5>
                         <div
                           className="border-l-2 py-2 pl-3 text-sm leading-relaxed"
                           style={{
@@ -410,7 +400,7 @@ export function MaslowHierarchy() {
                             className="h-2 w-full rounded-full opacity-60 transition-opacity group-hover:opacity-100"
                             style={{ backgroundColor: level.color }}
                           />
-                          <span className="text-fg-disabled group-hover:text-fg-secondary text-center font-mono text-[8px] leading-tight tracking-wider transition-colors">
+                          <span className="text-fg-disabled group-hover:text-fg-secondary text-center text-xs leading-tight transition-colors">
                             {level.label}
                           </span>
                         </button>
@@ -423,9 +413,7 @@ export function MaslowHierarchy() {
           </div>
 
           <div className="border-border-faint mt-6 border-t pt-4 text-center">
-            <span className="text-fg-disabled font-mono text-[10px] tracking-[0.22em]">
-              {ATTRIBUTION}
-            </span>
+            <span className="text-fg-disabled text-xs">{ATTRIBUTION}</span>
           </div>
         </div>
       </div>

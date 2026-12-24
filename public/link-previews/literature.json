@@ -1,7 +1,7 @@
 {
   "/literature/contemporary-edges/canon-wars": {
     "t": "正典之争",
-    "e": "1984 年贝内特发表《收回一份遗产》，1987 年艾伦·布鲁姆出版《美国心灵的封闭》，斯坦福“西方文化”书单随之成为战场。正典是课表与选本里会改、也会被保卫的清单。",
+    "e": "1984 年贝内特发表《收回一份遗产》，1987 年艾伦·布鲁姆出版《美国心灵的封闭》，斯坦福“西方文化”课的必读书单随之成为争论焦点。所谓正典，就是课表与选本里的那份必读清单：它会改，也有人反对改。",
     "d": "literature"
   },
   "/literature/contemporary-edges/climate-and-the-literary-present": {
@@ -47,6 +47,11 @@
   "/literature/narrative-basics/don-quixote-inn-as-castle": {
     "t": "堂吉诃德把客栈当城堡，店主为什么陪他演下去？",
     "e": "堂吉诃德把猪倌的号声听成城堡的迎客信号。店主起先为了取乐答应给他授封，后来为免再出乱子提前行礼。次一章，骑士带着新身份出门，一句誓言就让他放心离开。",
+    "d": "literature"
+  },
+  "/literature/narrative-basics/ensemble-effect": {
+    "t": "小说怎样写活一群人？",
+    "e": "刘姥姥逗笑了满屋人，为什么偏要事先交代薛姨妈吃过饭？从《红楼梦》的一口茶，读到鲁迅笔下围观的人和《儒林外史》里一份被读了三遍的考卷。人物怎样彼此照应，让我们认出一整个社会？",
     "d": "literature"
   },
   "/literature/narrative-basics/fiction-and-make-believe": {
@@ -161,7 +166,7 @@
   },
   "/literature/reading-and-reception/douglass-writes-between-the-lines": {
     "t": "同一本习字簿，道格拉斯为什么只能写在行间？",
-    "e": "一个孩子写完功课，习字簿拿给邻居看。另一个孩子这才等到动笔的机会。对读道格拉斯相隔十年的两本自传，看看后来多出来的木桶和椅子。",
+    "e": "道格拉斯幼年受奴役，没有人正式教他写字，他便趁家中无人，在小主人写过的习字簿行间临摹。对读他相隔十年的两本自传，看看同一段往事前后讲法有什么不同。",
     "d": "literature"
   },
   "/literature/reading-and-reception/fandom-and-secondary-creation": {
@@ -206,7 +211,7 @@
   },
   "/literature/theory-and-method/comparative-literature-method": {
     "t": "比较文学的方法",
-    "e": "歌德 1827 年 1 月 31 日谈 Weltliteratur，说的是期刊、翻译与各国互相看见的书信市场，不是一份名额均等的必读书单。比较文学被写成手续的，是影响的文献链与类比的条件。",
+    "e": "比较文学不只是把两本外国书摆在一起。怎样证明一位作家受过另一位的影响？没有接触过的作品能不能比较？译本算不算证据？从歌德 1827 年的一次午餐谈话讲起，看这门学科怎样形成自己的方法。",
     "d": "literature"
   },
   "/literature/theory-and-method/fictional-page-reading-workshop": {
@@ -231,7 +236,7 @@
   },
   "/literature/theory-and-method/reception-aesthetics": {
     "t": "接受美学",
-    "e": "姚斯 1967 年在康斯坦茨的就职演讲要改的是文学史写法：在生产与再现之外补上接受与效果这一维。“读者接管作品”是后来的升级，不是这份研究纲领本身。",
+    "e": "同一本小说，刚发表时被送上法庭，后来却成了经典。书没有变，变的是读者。1967 年，德国学者姚斯主张把读者写进文学史，伊瑟尔则研究文本怎样引导读者填补空白。这套理论叫接受美学。",
     "d": "literature"
   },
   "/literature/theory-and-method/snow-behind-shonagons-blind": {
@@ -251,7 +256,7 @@
   },
   "/literature/world-traditions/arabic-persian-narrative": {
     "t": "阿拉伯—波斯叙事",
-    "e": "欧洲读者第一次大规模读到山鲁佐德的故事，靠的是加朗 1704 年起发售的法译本，而不是一部钉死的阿拉伯原书。本条追夜谈集的框形结构、《列王纪》与玛卡梅的定型。",
+    "e": "我们熟悉的阿拉丁和阿里巴巴，并不在加朗用来翻译的那部《一千零一夜》古抄本里。这篇文章讲这部夜谈集怎样越变越长，菲尔多西怎样把波斯诸王的往事改编为长诗，以及玛卡梅里那个靠口才骗钱的流浪汉。",
     "d": "literature"
   },
   "/literature/world-traditions/chinese-narrative-tradition": {
@@ -266,7 +271,7 @@
   },
   "/literature/world-traditions/epic-as-public-memory": {
     "t": "史诗作为公共记忆",
-    "e": "1872 年乔治·史密斯在伦敦宣读尼尼微泥板 K.3375 上的洪水段落，《吉尔伽美什》由此进入欧洲课堂。把任何一部史诗说成“文学的开端”，是后来的课程表在说话。",
+    "e": "1872 年乔治·史密斯在伦敦宣读尼尼微泥板 K.3375 上的洪水段落，《吉尔伽美什》由此进入欧洲课堂。哪一部史诗算“文学的开端”，其实是后来的学校课程排出来的。",
     "d": "literature"
   },
   "/literature/world-traditions/european-canon-and-its-critics": {
@@ -281,7 +286,7 @@
   },
   "/literature/world-traditions/latin-american-and-caribbean": {
     "t": "拉美与加勒比文学",
-    "e": "1967 年南美出版社在布宜诺斯艾利斯推出《百年孤独》，初版八千册，拉巴萨英译本 1970 年出版。“爆炸”首先是一场可核对的出版与翻译事件，而不是大陆终获承认。",
+    "e": "1967 年《百年孤独》在布宜诺斯艾利斯首印八千册，此后拉丁美洲小说风行世界。这股热潮怎样形成，“魔幻现实主义”是不是它的共同风格？除了西班牙语小说，这片大陆和加勒比群岛还有哪些声音？",
     "d": "literature"
   },
   "/literature/world-traditions/luxun-hometown-invitation": {

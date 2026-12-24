@@ -17,14 +17,13 @@ import { getFigureRouteRecord } from "@/subjects/history/lib/figure-route-data";
 import { loadTimelineDetail } from "@/subjects/history/lib/timeline-detail-loader";
 import { resolveNodeUrl } from "@/subjects/history/components/history-graph/useHistoryGraphState";
 import type { HistoryGraphNode } from "@/subjects/history/lib/graph-data";
-import { OfflineArticle } from "@/components/article/OfflineArticle";
+import { ArticleLayout } from "@/components/ArticleLayout";
 
 const ROOT = process.cwd();
 
 describe("human-history route data split", () => {
   it("distinguishes future scenarios and shows their sources in the article", async () => {
-    const { EventReferences } =
-      await import("@/app/human-history/events/[slug]/EventDetailSections");
+    const { RecordReferences } = await import("@/app/human-history/components/HistoryRecord");
     const scenarios = HISTORY_EVENT_CATALOG.filter((event) => event.era === "future");
     expect(scenarios.length).toBeGreaterThan(0);
     for (const item of scenarios) {
@@ -33,7 +32,7 @@ describe("human-history route data split", () => {
       expect(item.desc).toContain("情景");
       expect(event.detail?.pages.length).toBeGreaterThan(0);
       expect(event.resolvedReferences.length).toBeGreaterThan(0);
-      const html = renderToStaticMarkup(EventReferences({ event }));
+      const html = renderToStaticMarkup(RecordReferences({ references: event.resolvedReferences }));
       expect(html).toContain('href="https://');
     }
   });
@@ -94,10 +93,11 @@ describe("human-history route data split", () => {
   ] as const)("prepares %s details for offline reading", async (section, slug, load) => {
     const Page = (await load()).default;
     const article = await Page({ params: Promise.resolve({ slug }) });
-    const companion = Children.toArray(article.props.children).find(
-      (child) => isValidElement(child) && child.type === OfflineArticle
+    // ArticleLayout registers its own url for offline reading.
+    const layout = [article, ...Children.toArray(article.props.children)].find(
+      (child) => isValidElement(child) && child.type === ArticleLayout
     );
-    expect(isValidElement<{ url: string }>(companion) && companion.props.url).toBe(
+    expect(isValidElement<{ url: string }>(layout) && layout.props.url).toBe(
       `/human-history/${section}/${slug}`
     );
   });

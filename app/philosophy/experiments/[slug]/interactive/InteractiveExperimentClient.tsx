@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import type { ComponentType } from "react";
 import dynamic from "next/dynamic";
 import type { InteractiveExperimentSlug } from "./experiment-slugs";
 
@@ -24,60 +24,17 @@ const BuridansAss = dynamic(
   () => import("@/subjects/philosophy/components/experiments/BuridansAss")
 );
 
-const EXPERIMENT_MAP: Record<
-  InteractiveExperimentSlug,
-  { component: React.ComponentType; title: string; titleEn: string }
-> = {
-  "trolley-problem": { component: TrolleyProblem, title: "电车难题", titleEn: "Trolley Problem" },
-  "platos-cave": { component: PlatosCave, title: "洞穴比喻", titleEn: "Plato's Cave" },
-  "chinese-room": { component: ChineseRoom, title: "中文房间", titleEn: "Chinese Room" },
-  "experience-machine": {
-    component: ExperienceMachine,
-    title: "体验机器",
-    titleEn: "Experience Machine",
-  },
-  "veil-of-ignorance": {
-    component: VeilOfIgnorance,
-    title: "无知之幕",
-    titleEn: "Veil of Ignorance",
-  },
-  "ship-of-theseus": { component: ShipOfTheseus, title: "忒修斯之船", titleEn: "Ship of Theseus" },
-  "buridans-ass": { component: BuridansAss, title: "布里丹之驴", titleEn: "Buridan's Ass" },
+const EXPERIMENTS: Record<InteractiveExperimentSlug, ComponentType> = {
+  "trolley-problem": TrolleyProblem,
+  "platos-cave": PlatosCave,
+  "chinese-room": ChineseRoom,
+  "experience-machine": ExperienceMachine,
+  "veil-of-ignorance": VeilOfIgnorance,
+  "ship-of-theseus": ShipOfTheseus,
+  "buridans-ass": BuridansAss,
 };
 
-export default function InteractiveExperimentClient({
-  slug,
-  articleSlug,
-  summary,
-}: {
-  slug: InteractiveExperimentSlug;
-  articleSlug: string;
-  summary?: string;
-}) {
-  const entry = EXPERIMENT_MAP[slug];
-  const ExperimentComponent = entry.component;
-
-  return (
-    <div className="mx-auto w-full max-w-[1800px] px-6 py-12 sm:px-10 sm:py-16 lg:px-16">
-      <Link
-        href={`/philosophy/experiments/${articleSlug}`}
-        className="text-fg-muted hover:text-accent-gold mb-6 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.22em] uppercase transition-colors"
-      >
-        ← 返回实验详情
-      </Link>
-
-      <header className="mb-8">
-        <p className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.42em] uppercase">
-          interactive experiment
-        </p>
-        <h1 className="font-display text-fg-primary mb-1 text-[2rem] font-semibold tracking-tight md:text-[2.4rem]">
-          {entry.title}
-        </h1>
-        <p className="text-fg-muted font-display text-lg tracking-wide italic">{entry.titleEn}</p>
-        {summary && <p className="text-fg-secondary mt-3 max-w-prose leading-relaxed">{summary}</p>}
-      </header>
-
-      <ExperimentComponent />
-    </div>
-  );
+export default function InteractiveExperimentClient({ slug }: { slug: InteractiveExperimentSlug }) {
+  const Experiment = EXPERIMENTS[slug];
+  return <Experiment />;
 }

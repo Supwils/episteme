@@ -1,15 +1,17 @@
 import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { extractExcerpt } from "@/lib/content-utils";
-import Link from "next/link";
 import { getExperimentBySlug, getAllExperiments } from "@/subjects/psychology/lib/mdx";
-import { FIELD_COLORS } from "@/subjects/psychology/lib/constants";
 import { AschFigure } from "@/components/article-visuals/AschFigure";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { ArticleLayoutWithPlate } from "@/components/article-visuals/ArticleLayoutWithPlate";
+import { SidebarCard, SidebarFacts, SidebarLinks } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
 import { getNarration } from "@/lib/narration";
 import { NarrationButton } from "@/components/narration/NarrationButton";
+import { getSubjectNav } from "@/lib/subject-nav";
+
+const ACCENT = getSubjectNav("psychology")!.accent;
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -41,7 +43,6 @@ export default async function ExperimentDetailPage({
   const experiment = getExperimentBySlug(slug);
   if (!experiment) notFound();
 
-  const fieldColor = FIELD_COLORS[experiment.field] || "#6b8fd6";
   const narration = getNarration("psychology", "experiments", slug);
   const allExperiments = getAllExperiments();
   const related = allExperiments
@@ -56,7 +57,7 @@ export default async function ExperimentDetailPage({
       backHref="/psychology/experiments"
       url={`/psychology/experiments/${slug}`}
       backLabel="← 返回经典实验"
-      accent={fieldColor}
+      accent={ACCENT}
       eyebrow={experiment.field}
       eyebrowMeta={[formatYear(experiment.year)]}
       title={experiment.title}
@@ -67,58 +68,25 @@ export default async function ExperimentDetailPage({
       tags={experiment.tags}
       sidebar={
         <>
-          <TableOfContents accentColor="#d4789c" />
-          <div className="border-border-faint border p-4">
-            <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-              实验信息
-            </h3>
-            <dl className="space-y-3 text-sm">
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  领域
-                </dt>
-                <dd className="text-fg-primary mt-0.5">{experiment.field}</dd>
-              </div>
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  研究者
-                </dt>
-                <dd className="text-fg-primary mt-0.5">{experiment.researcher}</dd>
-              </div>
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  年份
-                </dt>
-                <dd className="text-fg-primary mt-0.5">{formatYear(experiment.year)}</dd>
-              </div>
-            </dl>
-          </div>
+          <TableOfContents accentColor={ACCENT} />
+          <SidebarCard title="实验信息">
+            <SidebarFacts
+              rows={[
+                { label: "领域", value: experiment.field },
+                { label: "研究者", value: experiment.researcher },
+                { label: "年份", value: formatYear(experiment.year) },
+              ]}
+            />
+          </SidebarCard>
           {related.length > 0 && (
-            <div className="border-border-faint mt-4 border p-4">
-              <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                相关实验
-              </h3>
-              <div className="space-y-2">
-                {related.map((e) => {
-                  const color = FIELD_COLORS[e.field] || "#6b8fd6";
-                  return (
-                    <Link
-                      key={e.slug}
-                      href={`/psychology/experiments/${e.slug}`}
-                      className="group flex items-center gap-2 transition-colors"
-                    >
-                      <div
-                        className="h-4 w-0.5 rounded-full opacity-40 transition-opacity group-hover:opacity-70"
-                        style={{ backgroundColor: color }}
-                      />
-                      <span className="text-fg-secondary group-hover:text-accent-purple text-sm transition-colors">
-                        {e.title}
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
+            <SidebarCard title="相关实验">
+              <SidebarLinks
+                links={related.map((e) => ({
+                  href: `/psychology/experiments/${e.slug}`,
+                  title: e.title,
+                }))}
+              />
+            </SidebarCard>
           )}
         </>
       }
@@ -129,13 +97,13 @@ export default async function ExperimentDetailPage({
           title={narration.title}
           script={narration.script}
           audioUrl={narration.audioUrl}
-          accent={fieldColor}
+          accent={ACCENT}
         />
       )}
       <MarkdownRenderer
         domain="psychology"
         content={experiment.content}
-        accentColor={fieldColor}
+        accentColor={ACCENT}
         afterOpeningSection={slug === "asch-conformity" ? <AschFigure /> : undefined}
       />
     </ArticleLayoutWithPlate>

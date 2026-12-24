@@ -1,18 +1,20 @@
 import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { extractExcerpt } from "@/lib/content-utils";
-import Link from "next/link";
 import { getConceptBySlug, getAllConcepts } from "@/lib/concepts";
 import { thinkerDisplayName } from "@/lib/mdx";
-import Breadcrumb from "@/components/Breadcrumb";
 import RelatedContent from "@/components/RelatedContent";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
-import { FIELD_ACCENTS, SITE_URL } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import { ArticleLayout } from "@/components/ArticleLayout";
+import { SidebarCard, SidebarFacts, SidebarLinks } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
 import { serializeJsonLd, createDefinedTermJsonLd } from "@/lib/jsonld";
 import { getNarration } from "@/lib/narration";
 import { NarrationButton } from "@/components/narration/NarrationButton";
+import { getSubjectNav } from "@/lib/subject-nav";
+
+const ACCENT = getSubjectNav("philosophy")!.accent;
 
 export function generateStaticParams() {
   return []; // On-demand SSG: build on first request, then cache until the next deployment
@@ -33,7 +35,6 @@ export default async function ConceptDetailPage({ params }: { params: Promise<{ 
   const concept = getConceptBySlug(slug);
   if (!concept) notFound();
 
-  const fieldColor = FIELD_ACCENTS[concept.field] ?? "#c8a45a";
   const narration = getNarration("philosophy", "concepts", slug);
 
   const allConcepts = getAllConcepts();
@@ -70,8 +71,7 @@ export default async function ConceptDetailPage({ params }: { params: Promise<{ 
         backHref="/philosophy/concepts"
         url={`/philosophy/concepts/${slug}`}
         backLabel="← 返回概念列表"
-        breadcrumb={<Breadcrumb category="concepts" currentTitle={concept.title} />}
-        accent={fieldColor}
+        accent={ACCENT}
         eyebrow={concept.field}
         title={concept.title}
         titleEn={concept.title_en}
@@ -85,56 +85,31 @@ export default async function ConceptDetailPage({ params }: { params: Promise<{ 
         tags={concept.tags}
         sidebar={
           <>
-            <TableOfContents accentColor="#a88adf" />
-            <div className="border-border-faint border p-4">
-              <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                概念信息
-              </h3>
-              <dl className="space-y-3 text-sm">
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    领域
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{concept.field}</dd>
-                </div>
-                {concept.key_figures.length > 0 && (
-                  <div>
-                    <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                      关键人物
-                    </dt>
-                    <dd className="text-fg-primary mt-0.5">
-                      {concept.key_figures.map(thinkerDisplayName).join("、")}
-                    </dd>
-                  </div>
-                )}
-              </dl>
-            </div>
+            <TableOfContents accentColor={ACCENT} />
+            <SidebarCard title="概念信息">
+              <SidebarFacts
+                rows={[
+                  { label: "领域", value: concept.field },
+                  ...(concept.key_figures.length > 0
+                    ? [
+                        {
+                          label: "关键人物",
+                          value: concept.key_figures.map(thinkerDisplayName).join("、"),
+                        },
+                      ]
+                    : []),
+                ]}
+              />
+            </SidebarCard>
             {relatedConcepts.length > 0 && (
-              <div className="border-border-faint mt-4 border p-4">
-                <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                  相关概念
-                </h3>
-                <div className="space-y-2">
-                  {relatedConcepts.map((other) => {
-                    const otherColor = FIELD_ACCENTS[other.field] ?? "#c8a45a";
-                    return (
-                      <Link
-                        key={other.slug}
-                        href={`/philosophy/concepts/${other.slug}`}
-                        className="group flex items-center gap-2 transition-colors"
-                      >
-                        <div
-                          className="h-4 w-0.5 rounded-full opacity-40 transition-opacity group-hover:opacity-70"
-                          style={{ backgroundColor: otherColor }}
-                        />
-                        <span className="text-fg-secondary group-hover:text-accent-gold text-sm transition-colors">
-                          {other.title}
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
+              <SidebarCard title="相关概念">
+                <SidebarLinks
+                  links={relatedConcepts.map((other) => ({
+                    href: `/philosophy/concepts/${other.slug}`,
+                    title: other.title,
+                  }))}
+                />
+              </SidebarCard>
             )}
           </>
         }
@@ -145,10 +120,10 @@ export default async function ConceptDetailPage({ params }: { params: Promise<{ 
             title={narration.title}
             script={narration.script}
             audioUrl={narration.audioUrl}
-            accent={fieldColor}
+            accent={ACCENT}
           />
         )}
-        <MarkdownRenderer domain="philosophy" content={concept.content} accentColor={fieldColor} />
+        <MarkdownRenderer domain="philosophy" content={concept.content} accentColor={ACCENT} />
         <RelatedContent slug={slug} domain="philosophy" entityId={slug} />
       </ArticleLayout>
     </>

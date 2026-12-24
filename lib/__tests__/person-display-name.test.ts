@@ -31,12 +31,12 @@ describe("personDisplayName", () => {
     expect(
       personDisplayName("bohr", articleBody("universe-physics", "dialogues", "bohr-nagarjuna"))
     ).toBe("尼尔斯·玻尔");
+    expect(
+      personDisplayName("wilkins", articleBody("life-science", "dialogues", "franklin-wilkins"))
+    ).toBe("莫里斯·威尔金斯");
   });
 
   it("keeps the slug when no page and no beside-name exist", () => {
-    expect(
-      personDisplayName("wilkins", articleBody("life-science", "dialogues", "franklin-wilkins"))
-    ).toBe("wilkins");
     expect(
       personDisplayName("morgan", articleBody("life-science", "dialogues", "mendel-morgan"))
     ).toBe("morgan");

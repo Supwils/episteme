@@ -1,5 +1,6 @@
 const BOLD_ITALIC = /^\*\*\*(.+?)\*\*\*/;
-const BOLD = /^\*\*(.+?)\*\*/;
+// Bold may wrap onto the next line of the same paragraph, never past a blank one.
+const BOLD = /^\*\*((?:.|\n(?!\s*\n))+?)\*\*/;
 const ASTERISK_ITALIC = /^\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?!\*)/;
 const UNDERSCORE_ITALIC = /^_(.+?)_/;
 const ALPHANUMERIC = /[A-Za-z0-9]/;

@@ -17,7 +17,6 @@ vi.mock("next/navigation", () => ({
   usePathname: () => nav.pathname,
   useSearchParams: () => nav.params,
 }));
-vi.mock("@/lib/fonts", () => ({ spaceGrotesk: { variable: "" }, plexMono: { variable: "" } }));
 vi.mock("next/link", () => ({
   default: ({
     prefetch: _prefetch,

@@ -101,7 +101,7 @@ export function MillersUrey({ className }: { className?: string }) {
   return (
     <div className={cn("flex flex-col gap-4", className)}>
       <MillerDiagram step={stage.index} progress={stage.progress} />
-      <ol className="text-fg-muted grid grid-cols-5 gap-1 text-center text-[10px]">
+      <ol className="text-fg-muted grid grid-cols-5 gap-1 text-center text-xs">
         {STEPS.map((step, i) => (
           <li key={step.label} aria-current={i === stage.index ? "step" : undefined}>
             <div

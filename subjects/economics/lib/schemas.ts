@@ -6,6 +6,19 @@ const updatedField = z
   .transform((v) => (typeof v === "string" ? v : (v.toISOString().split("T")[0] ?? "")))
   .default("");
 
+/**
+ * Four school files store their period ("1871-至今") in `era`. Place those by
+ * starting year, otherwise they match no era and drop out of era-grouped views.
+ */
+function schoolEra(value: string): string {
+  const start = Number.parseInt(value, 10);
+  if (Number.isNaN(start)) return value;
+  if (start < 1870) return "古典";
+  if (start < 1930) return "新古典";
+  if (start < 1970) return "现代";
+  return "当代";
+}
+
 export const EconomistSchema = z.object({
   summary: z.string().optional(),
   dek: z.string().optional(),
@@ -75,7 +88,7 @@ export const SchoolSchema = z.object({
   dek: z.string().optional(),
   title: z.string().default(""),
   title_en: z.string().default(""),
-  era: z.string().default("当代"),
+  era: z.string().default("当代").transform(schoolEra),
   period: z.string().default(""),
   founder: z.string().optional(),
   key_figures: z.array(z.string()).default([]),
@@ -91,10 +104,8 @@ export const DebateSchema = z.object({
   dek: z.string().optional(),
   title: z.string().default(""),
   title_en: z.string().optional().default(""),
-  topic: z.string().optional().default(""),
-  sides: z.array(z.string()).default([]),
   key_figures: z.array(z.string()).default([]),
-  era: z.string().default("当代"),
+  period: z.string().default(""),
   tags: z.array(z.string()).default([]),
   related: z.array(z.string()).default([]),
   relatedTheorists: z.array(z.string()).optional(),
@@ -107,9 +118,7 @@ export const DialogueSchema = z.object({
   dek: z.string().optional(),
   title: z.string().default(""),
   title_en: z.string().optional().default(""),
-  participants: z.array(z.string()).default([]),
-  question: z.string().default(""),
-  era: z.string().default("当代"),
+  key_figures: z.array(z.string()).default([]),
   tags: z.array(z.string()).default([]),
   related: z.array(z.string()).default([]),
   relatedTheorists: z.array(z.string()).optional(),

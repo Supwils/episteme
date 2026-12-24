@@ -196,9 +196,7 @@ export function IPAExplorer() {
     >
       <header className="border-border-faint flex flex-col gap-4 border-b px-4 py-5 sm:flex-row sm:items-end sm:justify-between sm:px-6">
         <div>
-          <p className="text-fg-disabled font-mono text-[10px] tracking-[0.2em] uppercase">
-            Articulation Lab · 1/2
-          </p>
+          <p className="text-fg-disabled text-xs">Articulation Lab · 1/2</p>
           <h2 id="ipa-explorer-title" className="text-fg-primary mt-1 text-xl font-medium">
             发音与 IPA 探索器
           </h2>
@@ -239,9 +237,7 @@ export function IPAExplorer() {
 
       <div className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div className="border-border-faint border-b p-4 sm:p-6 lg:border-r lg:border-b-0">
-          <p className="text-fg-disabled mb-3 font-mono text-[10px] tracking-[0.18em] uppercase">
-            选择音标
-          </p>
+          <p className="text-fg-disabled mb-3 text-xs">选择音标</p>
           <ul
             className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-4"
             aria-label={`${kind === "consonant" ? "辅音" : "元音"}音标`}
@@ -288,7 +284,7 @@ export function IPAExplorer() {
               </div>
               <h3 className="text-fg-primary mt-2 text-lg font-medium">{sound.name}</h3>
             </div>
-            <div className="text-right font-mono text-[10px] leading-5 tracking-[0.12em] uppercase">
+            <div className="text-right text-xs leading-5">
               <div className="text-fg-disabled">
                 {sound.place} · {sound.manner}
               </div>
@@ -304,27 +300,19 @@ export function IPAExplorer() {
 
           <dl className="mt-6 grid gap-5 sm:grid-cols-2">
             <div>
-              <dt className="text-fg-disabled font-mono text-[10px] tracking-[0.16em] uppercase">
-                发音动作
-              </dt>
+              <dt className="text-fg-disabled text-xs">发音动作</dt>
               <dd className="text-fg-secondary mt-1 text-sm leading-6">{sound.articulation}</dd>
             </div>
             <div>
-              <dt className="text-fg-disabled font-mono text-[10px] tracking-[0.16em] uppercase">
-                跨语言实例
-              </dt>
+              <dt className="text-fg-disabled text-xs">跨语言实例</dt>
               <dd className="text-fg-secondary mt-1 text-sm leading-6">{sound.example}</dd>
             </div>
             <div>
-              <dt className="text-fg-disabled font-mono text-[10px] tracking-[0.16em] uppercase">
-                比较线索
-              </dt>
+              <dt className="text-fg-disabled text-xs">比较线索</dt>
               <dd className="text-fg-secondary mt-1 text-sm leading-6">{sound.contrast}</dd>
             </div>
             <div>
-              <dt className="text-fg-disabled font-mono text-[10px] tracking-[0.16em] uppercase">
-                身体练习
-              </dt>
+              <dt className="text-fg-disabled text-xs">身体练习</dt>
               <dd className="text-fg-secondary mt-1 text-sm leading-6">{sound.cue}</dd>
             </div>
           </dl>
@@ -334,7 +322,7 @@ export function IPAExplorer() {
               type="button"
               onClick={() => void playCue()}
               disabled={playing}
-              className="border px-4 py-2.5 font-mono text-xs transition-colors disabled:opacity-60 motion-reduce:transition-none"
+              className="border px-4 py-2.5 text-xs transition-colors disabled:opacity-60 motion-reduce:transition-none"
               style={{
                 borderColor: ACCENT,
                 color: `color-mix(in oklab, ${ACCENT} 42%, var(--color-fg-primary))`,

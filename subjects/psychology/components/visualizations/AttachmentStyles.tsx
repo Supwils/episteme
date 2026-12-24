@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useCallback, useRef, useEffect } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 interface AttachmentStyle {
   id: string;
@@ -148,7 +149,7 @@ export default function AttachmentStyles() {
   const [isDragging, setIsDragging] = useState(false);
   const [showAssessment, setShowAssessment] = useState(false);
   const [hasAnimated, setHasAnimated] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -232,22 +233,15 @@ export default function AttachmentStyles() {
   return (
     <div ref={containerRef} className="w-full">
       <div className="border-border-faint bg-bg-panel relative overflow-hidden border backdrop-blur-md">
-        <div
-          className="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full opacity-8 blur-[80px]"
-          style={{ background: "#d4789c" }}
-        />
-
         <div className="relative p-6 sm:p-8">
           <div className="mb-2 flex items-center gap-3">
             <span
-              className="border px-2.5 py-1 font-mono text-[10px] tracking-[0.32em] uppercase"
+              className="border px-2.5 py-1 text-xs"
               style={{ borderColor: "rgba(212,120,156,0.3)", color: "#d4789c" }}
             >
               依恋理论
             </span>
-            <span className="text-fg-disabled font-mono text-[10px] tracking-[0.22em]">
-              1991 · 1998
-            </span>
+            <span className="text-fg-disabled text-xs">1991 · 1998</span>
           </div>
           <h3 className="font-display text-fg-primary mb-1 text-xl font-semibold tracking-tight">
             依恋类型二维模型
@@ -557,7 +551,7 @@ export default function AttachmentStyles() {
                       return !prev;
                     });
                   }}
-                  className={`border px-4 py-2 font-mono text-[11px] tracking-[0.18em] transition-all ${
+                  className={`border px-4 py-2 text-xs transition-all ${
                     showAssessment
                       ? "border-accent-pink/50 text-accent-pink bg-accent-pink/10"
                       : "border-border-faint text-fg-muted hover:border-fg-disabled/40 hover:text-fg-secondary"
@@ -590,9 +584,7 @@ export default function AttachmentStyles() {
                     ] as const
                   ).map((axis) => (
                     <label key={axis.label} className="flex items-center gap-3">
-                      <span className="text-fg-muted font-mono text-[10px] tracking-[0.18em] whitespace-nowrap">
-                        {axis.label}
-                      </span>
+                      <span className="text-fg-muted text-xs whitespace-nowrap">{axis.label}</span>
                       <input
                         type="range"
                         min={0}
@@ -604,7 +596,7 @@ export default function AttachmentStyles() {
                         aria-label={axis.label}
                         aria-valuetext={`${axis.level}，${axis.high ? "偏高" : "偏低"}`}
                       />
-                      <span className="text-fg-muted w-6 text-right font-mono text-[10px] tabular-nums">
+                      <span className="text-fg-muted w-6 text-right text-xs tabular-nums">
                         {axis.level}
                       </span>
                     </label>
@@ -640,17 +632,13 @@ export default function AttachmentStyles() {
                         <h4 className="font-display text-fg-primary text-base font-semibold">
                           {activeStyle.label}
                         </h4>
-                        <span className="text-fg-disabled font-mono text-[10px] tracking-wider">
-                          {activeStyle.labelEn}
-                        </span>
+                        <span className="text-fg-disabled text-xs">{activeStyle.labelEn}</span>
                       </div>
                     </div>
 
                     <div className="space-y-4 p-5">
                       <div>
-                        <h5 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-                          描述
-                        </h5>
+                        <h5 className="text-fg-muted mb-2 text-xs">描述</h5>
                         <p className="text-fg-secondary text-sm leading-relaxed">
                           {activeStyle.description}
                         </p>
@@ -662,14 +650,12 @@ export default function AttachmentStyles() {
                       </div>
 
                       <div>
-                        <h5 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-                          核心特征
-                        </h5>
+                        <h5 className="text-fg-muted mb-2 text-xs">核心特征</h5>
                         <div className="flex flex-wrap gap-2">
                           {activeStyle.characteristics.map((c) => (
                             <span
                               key={c}
-                              className="border px-2.5 py-1 font-mono text-[10px] tracking-[0.18em]"
+                              className="border px-2.5 py-1 text-xs"
                               style={{
                                 borderColor: `${activeStyle.color}30`,
                                 color: activeStyle.color,
@@ -682,9 +668,7 @@ export default function AttachmentStyles() {
                       </div>
 
                       <div>
-                        <h5 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-                          关系模式
-                        </h5>
+                        <h5 className="text-fg-muted mb-2 text-xs">关系模式</h5>
                         <ul className="space-y-1.5">
                           {activeStyle.patterns.map((p) => (
                             <li
@@ -702,9 +686,7 @@ export default function AttachmentStyles() {
                       </div>
 
                       <div>
-                        <h5 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-                          成长建议
-                        </h5>
+                        <h5 className="text-fg-muted mb-2 text-xs">成长建议</h5>
                         <div
                           className="border-l-2 py-2 pl-3 text-sm leading-relaxed"
                           style={{
@@ -756,9 +738,7 @@ export default function AttachmentStyles() {
                         <p className="text-fg-muted text-xs leading-relaxed">{userStyle.note}</p>
                       )}
                       <div>
-                        <h5 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-                          成长建议
-                        </h5>
+                        <h5 className="text-fg-muted mb-2 text-xs">成长建议</h5>
                         <div
                           className="border-l-2 py-2 pl-3 text-sm leading-relaxed"
                           style={{
@@ -773,7 +753,7 @@ export default function AttachmentStyles() {
                           </ul>
                         </div>
                       </div>
-                      <p className="text-fg-disabled text-[11px] leading-relaxed">
+                      <p className="text-fg-disabled text-xs leading-relaxed">
                         提示：依恋类型不是固定不变的。通过自我觉察和有意识的实践，你可以逐步向安全型移动。拖动圆点或调节矩阵下方的滑块，探索不同位置。
                       </p>
                     </div>
@@ -799,7 +779,7 @@ export default function AttachmentStyles() {
                             className="h-2 w-full rounded-full opacity-60 transition-opacity group-hover:opacity-100"
                             style={{ backgroundColor: style.color }}
                           />
-                          <span className="text-fg-disabled group-hover:text-fg-secondary text-center font-mono text-[8px] leading-tight tracking-wider transition-colors">
+                          <span className="text-fg-disabled group-hover:text-fg-secondary text-center text-xs leading-tight transition-colors">
                             {style.label}
                           </span>
                         </button>
@@ -813,7 +793,7 @@ export default function AttachmentStyles() {
 
           <div className="border-border-faint mt-6 space-y-1 border-t pt-4 text-center">
             {ATTRIBUTION.map((line) => (
-              <p key={line} className="text-fg-disabled font-mono text-[10px] tracking-[0.22em]">
+              <p key={line} className="text-fg-disabled text-xs">
                 {line}
               </p>
             ))}

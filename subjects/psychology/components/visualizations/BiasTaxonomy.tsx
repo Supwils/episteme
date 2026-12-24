@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useCallback, useMemo } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { useRouter } from "next/navigation";
 import { PRODUCT_EASE } from "@/subjects/psychology/lib/constants";
 
@@ -496,14 +497,14 @@ function SearchInput({ value, onChange }: { value: string; onChange: (v: string)
         onChange={(e) => onChange(e.target.value)}
         placeholder="搜索认知偏误..."
         aria-label="搜索认知偏误"
-        className="border-border-faint bg-bg-panel text-fg-primary placeholder:text-fg-disabled focus:border-accent-purple/50 w-full border py-2 pr-4 pl-9 font-mono text-xs tracking-wider transition-colors outline-none sm:w-64"
+        className="border-border-faint bg-bg-panel text-fg-primary placeholder:text-fg-disabled focus:border-accent-purple/50 w-full border py-2 pr-4 pl-9 text-xs transition-colors outline-none sm:w-64"
       />
     </div>
   );
 }
 
 export default function BiasTaxonomy() {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [hoveredBias, setHoveredBias] = useState<string | null>(null);
   const [focusedBias, setFocusedBias] = useState<string | null>(null);
   const previewBias = hoveredBias ?? focusedBias;
@@ -574,9 +575,7 @@ export default function BiasTaxonomy() {
     <div className="w-full">
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-fg-muted font-mono text-[10px] tracking-[0.42em] uppercase">
-            认知偏差分类树
-          </p>
+          <p className="text-fg-muted text-xs">认知偏差分类树</p>
           <h2 className="font-display text-fg-primary mt-1 text-lg font-semibold">
             认知偏误分类树
           </h2>
@@ -585,13 +584,13 @@ export default function BiasTaxonomy() {
           <SearchInput value={search} onChange={setSearch} />
           <button
             onClick={expandAll}
-            className="border-border-faint text-fg-muted hover:text-fg-primary hover:border-fg-disabled/50 border px-3 py-2 font-mono text-[10px] tracking-[0.18em] uppercase transition-colors"
+            className="border-border-faint text-fg-muted hover:text-fg-primary hover:border-fg-disabled/50 border px-3 py-2 text-xs transition-colors"
           >
             展开全部
           </button>
           <button
             onClick={collapseAll}
-            className="border-border-faint text-fg-muted hover:text-fg-primary hover:border-fg-disabled/50 border px-3 py-2 font-mono text-[10px] tracking-[0.18em] uppercase transition-colors"
+            className="border-border-faint text-fg-muted hover:text-fg-primary hover:border-fg-disabled/50 border px-3 py-2 text-xs transition-colors"
           >
             收起全部
           </button>
@@ -601,7 +600,7 @@ export default function BiasTaxonomy() {
       <div className="border-border-faint bg-bg-near @container relative border">
         {filteredTaxonomy.length === 0 && <p role="status">没有匹配的认知偏误。</p>}
         {/* The container is the scroller's width, so the hint shows exactly when the tree overflows. */}
-        <p className="border-border-faint text-fg-muted border-b px-4 py-2 font-mono text-[10px] tracking-[0.18em] @min-[816px]:hidden">
+        <p className="border-border-faint text-fg-muted border-b px-4 py-2 text-xs @min-[816px]:hidden">
           ← 左右滑动查看完整分类树 →
         </p>
         <div className="overflow-x-auto">
@@ -785,10 +784,8 @@ export default function BiasTaxonomy() {
             {BIAS_TAXONOMY.map((cat) => (
               <div key={cat.id} className="flex items-center gap-2">
                 <div className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: cat.color }} />
-                <span className="text-fg-secondary font-mono text-[10px] tracking-[0.18em]">
-                  {cat.name}
-                </span>
-                <span className="text-fg-disabled font-mono text-[9px]">{cat.biases.length}</span>
+                <span className="text-fg-secondary text-xs">{cat.name}</span>
+                <span className="text-fg-disabled text-xs">{cat.biases.length}</span>
               </div>
             ))}
           </div>
@@ -815,16 +812,13 @@ export default function BiasTaxonomy() {
                         backgroundColor: selectedBiasData.category.color,
                       }}
                     />
-                    <span
-                      className="font-mono text-[10px] tracking-[0.32em] uppercase"
-                      style={{ color: selectedBiasData.category.color }}
-                    >
+                    <span className="text-xs" style={{ color: selectedBiasData.category.color }}>
                       {selectedBiasData.category.nameEn}
                     </span>
                   </div>
                   <h3 className="font-display text-fg-primary text-xl font-semibold">
                     {selectedBiasData.bias.name}
-                    <span className="text-fg-muted ml-2 font-mono text-xs tracking-wider">
+                    <span className="text-fg-muted ml-2 text-xs">
                       {selectedBiasData.bias.nameEn}
                     </span>
                   </h3>
@@ -845,7 +839,7 @@ export default function BiasTaxonomy() {
               {selectedBiasData.bias.slug && (
                 <button
                   onClick={() => router.push(`/psychology/phenomena/${selectedBiasData.bias.slug}`)}
-                  className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] transition-colors"
+                  className="inline-flex items-center gap-2 text-xs transition-colors"
                   style={{ color: selectedBiasData.category.color }}
                 >
                   查看详情

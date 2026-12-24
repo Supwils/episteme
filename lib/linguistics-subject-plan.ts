@@ -500,6 +500,12 @@ export const LINGUISTICS_SECTIONS: readonly LinguisticsSectionPlan[] = [
         bridgeDomains: ["computer-science", "mathematics", "psychology"],
       },
       {
+        slug: "conversation-transcription-casebook",
+        title: "同一段接站电话，两份转写各自承诺了什么",
+        level: 4,
+        bridgeDomains: ["law", "sociology", "psychology"],
+      },
+      {
         slug: "experimental-pragmatics",
         title: "实验语用学：含义如何被测量",
         level: 4,
@@ -573,6 +579,7 @@ export const LINGUISTICS_RELEASE_WAVES: readonly LinguisticsReleaseWave[] = [
       "reading-and-dyslexia",
       "wug-test-morphology-analysis",
       "corpus-annotation-and-agreement",
+      "conversation-transcription-casebook",
       "experimental-pragmatics",
       "input-methods",
       "speech-perception",

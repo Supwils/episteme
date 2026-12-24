@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useCallback, useRef, useEffect, useMemo } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { PRODUCT_EASE } from "@/subjects/psychology/lib/constants";
 
 interface ColorWord {
@@ -59,7 +60,7 @@ function hexToRgba(hex: string, alpha: number) {
 }
 
 function InstructionPanel({ onStart }: { onStart: () => void }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   return (
     <motion.div
       initial={reduce ? false : { opacity: 0, y: 16 }}
@@ -77,7 +78,7 @@ function InstructionPanel({ onStart }: { onStart: () => void }) {
       </div>
 
       <div className="border-border-faint bg-bg-near flex flex-col gap-3 border p-4">
-        <p className="text-fg-muted font-mono text-[10px] tracking-[0.22em] uppercase">示例</p>
+        <p className="text-fg-muted text-xs">示例</p>
         <div className="flex items-center gap-4">
           <div className="text-center">
             <span className="text-3xl font-bold" style={{ color: "#ef4444" }}>
@@ -101,7 +102,7 @@ function InstructionPanel({ onStart }: { onStart: () => void }) {
 
       <button
         onClick={onStart}
-        className="border-accent-purple/40 text-accent-purple hover:bg-accent-purple/10 mt-2 border px-6 py-2.5 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors"
+        className="border-accent-purple/40 text-accent-purple hover:bg-accent-purple/10 mt-2 border px-6 py-2.5 text-xs transition-colors"
       >
         开始测试
       </button>
@@ -124,7 +125,7 @@ function TrialDisplay({
   totalTrials: number;
   phaseLabel: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const startTimeRef = useRef(0);
   const feedbackTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [flash, setFlash] = useState<"correct" | "wrong" | null>(null);
@@ -185,10 +186,8 @@ function TrialDisplay({
       className="flex flex-col items-center gap-6"
     >
       <div className="flex w-full items-center justify-between">
-        <span className="text-fg-muted font-mono text-[10px] tracking-[0.22em] uppercase">
-          {phaseLabel}
-        </span>
-        <span className="text-fg-disabled font-mono text-[10px]">
+        <span className="text-fg-muted text-xs">{phaseLabel}</span>
+        <span className="text-fg-disabled text-xs">
           {trialNum}/{totalTrials}
         </span>
       </div>
@@ -225,10 +224,8 @@ function TrialDisplay({
               className="h-8 w-8 rounded-full transition-transform group-hover:scale-110"
               style={{ backgroundColor: c.hex }}
             />
-            <span className="text-fg-muted group-hover:text-fg-primary font-mono text-[10px]">
-              {c.label}
-            </span>
-            <kbd className="border-border-faint text-fg-muted border px-1.5 font-mono text-[10px]">
+            <span className="text-fg-muted group-hover:text-fg-primary text-xs">{c.label}</span>
+            <kbd className="border-border-faint text-fg-muted border px-1.5 text-xs">
               {ANSWER_KEYS[i]}
             </kbd>
           </button>
@@ -252,7 +249,7 @@ const accuracyPercent = (trials: TrialResult[]) =>
     : 0;
 
 function ResultsPanel({ results, onRestart }: { results: TrialResult[]; onRestart: () => void }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const stats = useMemo(() => {
     const congruent = results.filter((r) => r.congruent);
     const incongruent = results.filter((r) => !r.congruent);
@@ -310,10 +307,7 @@ function ResultsPanel({ results, onRestart }: { results: TrialResult[]; onRestar
           <div key={block.labelEn} className="border-border-faint bg-bg-near border p-4">
             <div className="mb-3 flex items-center gap-2">
               <div className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: block.color }} />
-              <span
-                className="font-mono text-[10px] tracking-[0.22em] uppercase"
-                style={{ color: block.color }}
-              >
+              <span className="text-xs" style={{ color: block.color }}>
                 {block.labelEn}
               </span>
             </div>
@@ -357,9 +351,7 @@ function ResultsPanel({ results, onRestart }: { results: TrialResult[]; onRestar
       </div>
 
       <div className="border-border-faint bg-bg-elevated border p-4">
-        <h4 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-          心理学解释
-        </h4>
+        <h4 className="text-fg-muted mb-2 text-xs">心理学解释</h4>
         <p className="text-fg-secondary text-sm leading-relaxed">
           Stroop 效应（1935）揭示了<strong className="text-fg-primary">自动化加工</strong>与
           <strong className="text-fg-primary">控制加工</strong>
@@ -371,7 +363,7 @@ function ResultsPanel({ results, onRestart }: { results: TrialResult[]; onRestar
 
       <button
         onClick={onRestart}
-        className="border-border-faint text-fg-muted hover:text-fg-primary hover:border-fg-disabled/50 self-center border px-6 py-2.5 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors"
+        className="border-border-faint text-fg-muted hover:text-fg-primary hover:border-fg-disabled/50 self-center border px-6 py-2.5 text-xs transition-colors"
       >
         重新测试
       </button>
@@ -428,9 +420,7 @@ export default function StroopEffect() {
   return (
     <div className="w-full">
       <div className="mb-4">
-        <p className="text-fg-muted font-mono text-[10px] tracking-[0.42em] uppercase">
-          斯特鲁普实验
-        </p>
+        <p className="text-fg-muted text-xs">斯特鲁普实验</p>
         <h2 className="font-display text-fg-primary mt-1 text-lg font-semibold">Stroop 效应实验</h2>
       </div>
 

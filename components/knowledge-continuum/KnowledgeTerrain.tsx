@@ -74,9 +74,7 @@ export function KnowledgeTerrain({
     >
       <div className="border-border-faint grid gap-4 border-b px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.22em] uppercase">
-            full graph terrain
-          </p>
+          <p className="text-fg-disabled text-xs">full graph terrain</p>
           <h3
             id="knowledge-terrain-title"
             className="font-display text-fg-primary mt-1 text-xl font-semibold"
@@ -87,7 +85,7 @@ export function KnowledgeTerrain({
             每格汇总一个学科与认知阶段。颜色越深，节点越密；切换接入层可区分人工骨架与不同距离的相关旁支。
           </p>
         </div>
-        <div className="text-fg-disabled text-[10px] leading-5 lg:text-right">
+        <div className="text-fg-disabled text-xs leading-5 lg:text-right">
           {snapshot.summary.nodeCount} 个节点 · {snapshot.summary.anchorCount} 个骨架
           <br />
           {snapshot.summary.ambiguousTargetCount} 个节点存在多条等距来路
@@ -109,7 +107,7 @@ export function KnowledgeTerrain({
                 aria-pressed={active}
                 onClick={() => setConfidenceView(view.id)}
                 style={active ? { color: "var(--color-bg-base)" } : undefined}
-                className={`h-9 min-w-15 px-3 text-[10px] transition-colors motion-reduce:transition-none ${
+                className={`h-9 min-w-15 px-3 text-xs transition-colors motion-reduce:transition-none ${
                   active ? "bg-fg-primary" : "text-fg-muted hover:text-fg-primary"
                 }`}
               >
@@ -128,7 +126,7 @@ export function KnowledgeTerrain({
                 aria-pressed={active}
                 onClick={() => setScaleMode(scale)}
                 style={active ? { color: "var(--color-bg-base)" } : undefined}
-                className={`h-9 min-w-24 px-3 text-[10px] transition-colors motion-reduce:transition-none ${
+                className={`h-9 min-w-24 px-3 text-xs transition-colors motion-reduce:transition-none ${
                   active ? "bg-fg-primary" : "text-fg-muted hover:text-fg-primary"
                 }`}
               >
@@ -140,7 +138,7 @@ export function KnowledgeTerrain({
       </div>
 
       <div className="border-border-faint border-b px-4 py-2.5 sm:px-6">
-        <p className="text-fg-disabled text-[10px] leading-4">
+        <p className="text-fg-disabled text-xs leading-5">
           {scaleMode === "absolute"
             ? "颜色按全图统一刻度，数字是节点数；适合比较库存规模，不代表学科重要性。"
             : "每个学科独立归一化，数字是当前接入层在该学科各阶段的占比；不能跨学科比较总量。"}
@@ -156,11 +154,11 @@ export function KnowledgeTerrain({
             className="grid gap-1"
             style={{ gridTemplateColumns: "minmax(76px,1.25fr) repeat(5,minmax(48px,1fr))" }}
           >
-            <span className="text-fg-disabled px-1 pb-1 font-mono text-[9px]">学科</span>
+            <span className="text-fg-disabled px-1 pb-1 font-mono text-xs">学科</span>
             {KNOWLEDGE_LEVELS.map((level) => (
               <span
                 key={level.id}
-                className="text-fg-muted px-1 pb-1 text-center text-[9px]"
+                className="text-fg-muted px-1 pb-1 text-center text-xs"
                 title={level.label}
               >
                 L{level.id}
@@ -177,10 +175,10 @@ export function KnowledgeTerrain({
                     style={{ backgroundColor: domain.color }}
                     aria-hidden="true"
                   />
-                  <span className="text-fg-secondary truncate text-[10px] sm:hidden">
+                  <span className="text-fg-secondary truncate text-xs sm:hidden">
                     {domain.shortLabel}
                   </span>
-                  <span className="text-fg-secondary hidden truncate text-[10px] sm:inline">
+                  <span className="text-fg-secondary hidden truncate text-xs sm:inline">
                     {domain.label}
                   </span>
                 </div>,
@@ -223,7 +221,7 @@ export function KnowledgeTerrain({
                         ),
                         outlineColor: active ? domain.color : undefined,
                       }}
-                      className={`text-fg-primary min-h-9 border text-center font-mono text-[10px] transition-colors motion-reduce:transition-none ${
+                      className={`text-fg-primary min-h-9 border text-center font-mono text-xs transition-colors motion-reduce:transition-none ${
                         active
                           ? "border-transparent outline-2 outline-offset-1"
                           : "border-border-faint hover:border-fg-muted"
@@ -245,7 +243,7 @@ export function KnowledgeTerrain({
             <p className="text-fg-primary text-xs font-medium">
               {selectedDomain.label} · L{selectedCell.level} · {selectedCell.total} 个节点
             </p>
-            <p className="text-fg-muted mt-1 text-[10px] leading-4">
+            <p className="text-fg-muted mt-1 text-xs leading-5">
               人工 {selectedCell.confidenceCounts.curated} · 一跳{" "}
               {selectedCell.confidenceCounts.direct}
               {" · "}两跳 {selectedCell.confidenceCounts.contextual} · 探索{" "}
@@ -255,7 +253,7 @@ export function KnowledgeTerrain({
           <button
             type="button"
             onClick={onClear}
-            className="text-fg-muted hover:text-fg-primary min-h-9 border-b border-current text-[10px] transition-colors"
+            className="text-fg-muted hover:text-fg-primary min-h-9 border-b border-current text-xs transition-colors"
           >
             清除区域筛选
           </button>

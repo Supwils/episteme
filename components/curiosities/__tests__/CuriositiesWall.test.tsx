@@ -175,3 +175,37 @@ describe("CuriositiesWall subject filter", () => {
     expect(titles()).toEqual(items.map((item) => item.title));
   });
 });
+
+describe("CuriositiesWall batches", () => {
+  const many: CuriosityWithSubject[] = Array.from({ length: 95 }, (_, index) => ({
+    id: `item-${index}`,
+    title: `第 ${index} 条`,
+    detail: "细节",
+    subject: "physics",
+    url: "/universe-physics/physics/thermodynamics",
+  }));
+  const shown = () =>
+    document.querySelectorAll(".curiosity-card:not(.curiosity-card--later)").length;
+
+  it("unfolds cards in batches while the markup always holds every card", () => {
+    render(<CuriositiesWall items={many} domainCountText="一个" />);
+    expect(shown()).toBe(40);
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(95);
+    fireEvent.click(screen.getByRole("button", { name: /再看 40 条/ }));
+    expect(shown()).toBe(80);
+    fireEvent.click(screen.getByRole("button", { name: /再看 15 条/ }));
+    expect(shown()).toBe(95);
+    expect(screen.queryByRole("button", { name: /再看/ })).toBeNull();
+  });
+
+  it("loads far enough to show a linked card, and drops the link when asked for more", () => {
+    window.history.replaceState(null, "", "/curiosities#curiosity-physics-item-60");
+    render(<CuriositiesWall items={many} domainCountText="一个" />);
+    const linked = document.getElementById("curiosity-physics-item-60")!;
+    expect(linked.classList.contains("curiosity-card--later")).toBe(false);
+    expect(shown()).toBe(80);
+    fireEvent.click(screen.getByRole("button", { name: /再看 15 条/ }));
+    expect(window.location.hash).toBe("");
+    expect(shown()).toBe(95);
+  });
+});

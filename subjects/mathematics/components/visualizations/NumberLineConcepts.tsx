@@ -166,7 +166,7 @@ export default function NumberLineConcepts() {
               key={layer.id}
               type="button"
               onClick={() => toggleLayer(layer.id)}
-              className="cursor-pointer border px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] transition-all"
+              className="cursor-pointer border px-3 py-1.5 text-xs transition-all"
               style={{
                 borderColor: activeLayers.has(layer.id)
                   ? `${layer.color}60`
@@ -176,13 +176,13 @@ export default function NumberLineConcepts() {
               }}
             >
               {layer.label}
-              <span className="text-fg-disabled ml-1 text-[8px]">{layer.labelEn}</span>
+              <span className="text-fg-disabled ml-1 text-xs">{layer.labelEn}</span>
             </button>
           ))}
           <button
             type="button"
             onClick={() => setShowInequality((v) => !v)}
-            className={`cursor-pointer border px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] transition-all ${
+            className={`min-h-11 cursor-pointer border px-3 py-1.5 text-sm transition-colors ${
               showInequality
                 ? "border-amber-500/50 bg-amber-500/10 text-amber-400"
                 : "border-border-faint text-fg-secondary hover:border-fg-disabled/30"
@@ -369,7 +369,7 @@ export default function NumberLineConcepts() {
         {showInequality && (
           <div className="mt-3 flex flex-wrap items-center gap-4">
             <label className="flex items-center gap-2">
-              <span className="text-fg-disabled font-mono text-[9px]">下界</span>
+              <span className="text-fg-disabled text-xs">下界</span>
               <input
                 type="range"
                 min={-10}
@@ -379,10 +379,10 @@ export default function NumberLineConcepts() {
                 onChange={(e) => handleMinChange(Number(e.target.value))}
                 className="w-24 accent-amber-400"
               />
-              <span className="w-8 font-mono text-[10px] text-amber-400">{ineqMin}</span>
+              <span className="w-8 text-xs text-amber-400">{ineqMin}</span>
             </label>
             <label className="flex items-center gap-2">
-              <span className="text-fg-disabled font-mono text-[9px]">上界</span>
+              <span className="text-fg-disabled text-xs">上界</span>
               <input
                 type="range"
                 min={-10}
@@ -392,7 +392,7 @@ export default function NumberLineConcepts() {
                 onChange={(e) => handleMaxChange(Number(e.target.value))}
                 className="w-24 accent-amber-400"
               />
-              <span className="w-8 font-mono text-[10px] text-amber-400">{ineqMax}</span>
+              <span className="w-8 text-xs text-amber-400">{ineqMax}</span>
             </label>
           </div>
         )}
@@ -413,13 +413,10 @@ export default function NumberLineConcepts() {
                     className="h-3 w-0.5 rounded-full"
                     style={{ backgroundColor: selectedNumber.color }}
                   />
-                  <span
-                    className="font-mono text-[10px] font-semibold"
-                    style={{ color: selectedNumber.color }}
-                  >
+                  <span className="text-xs font-semibold" style={{ color: selectedNumber.color }}>
                     {selectedNumber.label}
                   </span>
-                  <span className="text-fg-disabled font-mono text-[9px]">
+                  <span className="text-fg-disabled text-xs">
                     {LAYERS.find((l) => l.id === selectedNumber.layerId)?.labelEn}
                   </span>
                 </div>
@@ -428,13 +425,13 @@ export default function NumberLineConcepts() {
                 </p>
                 <div className="border-border-faint mt-2 grid grid-cols-2 gap-2 border-t pt-2">
                   <div>
-                    <span className="text-fg-disabled font-mono text-[8px]">数值</span>
+                    <span className="text-fg-disabled text-xs">数值</span>
                     <p className="text-fg-primary font-mono text-sm">
                       {formatValue(selectedNumber.value)}
                     </p>
                   </div>
                   <div>
-                    <span className="text-fg-disabled font-mono text-[8px]">类别</span>
+                    <span className="text-fg-disabled text-xs">类别</span>
                     <p className="text-fg-primary font-mono text-sm">
                       {selectedNumber.layerId === "integers"
                         ? "整数"
@@ -460,13 +457,10 @@ export default function NumberLineConcepts() {
               transition={{ duration: 0.1 }}
               className="border-border-faint bg-bg-elevated pointer-events-none mt-3 rounded border p-2"
             >
-              <span
-                className="font-mono text-[10px] font-semibold"
-                style={{ color: hoveredNumber.color }}
-              >
+              <span className="text-xs font-semibold" style={{ color: hoveredNumber.color }}>
                 {hoveredNumber.label}
               </span>
-              <span className="text-fg-secondary ml-2 text-[11px]">{hoveredNumber.detail}</span>
+              <span className="text-fg-secondary ml-2 text-xs">{hoveredNumber.detail}</span>
             </motion.div>
           )}
         </AnimatePresence>

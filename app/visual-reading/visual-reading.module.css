@@ -1,34 +1,7 @@
-.shell {
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: clamp(1.25rem, 5vw, 4.25rem) clamp(1rem, 5.5vw, 4.25rem) 5rem;
-  color: var(--color-fg-primary);
-}
-
-.intro {
-  display: grid;
-  gap: 1.15rem;
-  max-width: 48rem;
-  padding-block-end: clamp(1.5rem, 4vw, 3.25rem);
-}
-
-.intro h1,
 .cluster h2,
 .domain h3 {
   font-family: var(--font-display);
   font-weight: 630;
-}
-
-.intro h1 {
-  font-size: clamp(2.4rem, 7vw, 5rem);
-  line-height: 1.1;
-}
-
-.intro p {
-  max-width: 38ch;
-  color: var(--color-fg-secondary);
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  line-height: 1.8;
 }
 
 .jump {

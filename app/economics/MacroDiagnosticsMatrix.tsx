@@ -94,13 +94,13 @@ export function MacroDiagnosticsMatrix() {
           <div className="flex flex-wrap gap-2">
             <Link
               href="/economics/knowledge-base/macro-diagnostics-matrix-guide"
-              className="border-accent-gold/35 text-accent-gold hover:bg-accent-gold/10 inline-flex h-10 items-center justify-center border px-4 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors"
+              className="border-accent-gold/35 text-accent-gold hover:bg-accent-gold/10 inline-flex min-h-11 items-center justify-center border px-4 text-sm transition-colors"
             >
               读图手册
             </Link>
             <Link
               href="/economics/concepts/country-macro-diagnostics-forecasting"
-              className="border-border-faint text-fg-secondary hover:border-accent-gold/35 hover:text-accent-gold inline-flex h-10 items-center justify-center border px-4 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors"
+              className="border-border-faint text-fg-secondary hover:border-accent-gold/35 hover:text-accent-gold inline-flex min-h-11 items-center justify-center border px-4 text-sm transition-colors"
             >
               诊断框架
             </Link>
@@ -110,9 +110,7 @@ export function MacroDiagnosticsMatrix() {
         <div className="border-border-faint grid gap-5 border-b p-5 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)] lg:p-7">
           <div className="space-y-5">
             <fieldset>
-              <legend className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.24em] uppercase">
-                维度筛选
-              </legend>
+              <legend className="text-fg-muted mb-3 text-sm">维度筛选</legend>
               <div className="flex flex-wrap gap-2">
                 {MACRO_DIMENSIONS.map((dimension) => {
                   const active = selectedDimensions.includes(dimension.key);
@@ -124,7 +122,7 @@ export function MacroDiagnosticsMatrix() {
                       onClick={() =>
                         setSelectedDimensions((current) => toggleDimension(current, dimension.key))
                       }
-                      className={`h-9 border px-3 text-sm transition-colors ${
+                      className={`min-h-11 border px-3 text-sm transition-colors ${
                         active
                           ? "border-accent-gold/55 bg-accent-gold/15 text-accent-gold"
                           : "border-border-faint text-fg-secondary hover:border-accent-gold/30 hover:text-accent-gold"
@@ -138,9 +136,7 @@ export function MacroDiagnosticsMatrix() {
             </fieldset>
 
             <fieldset>
-              <legend className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.24em] uppercase">
-                风险等级
-              </legend>
+              <legend className="text-fg-muted mb-3 text-sm">风险等级</legend>
               <div className="flex flex-wrap gap-2">
                 {(["all", "medium", "high", "acute"] as const).map((risk) => {
                   const active = riskFilter === risk;
@@ -151,7 +147,7 @@ export function MacroDiagnosticsMatrix() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setRiskFilter(risk)}
-                      className={`h-9 border px-3 text-sm transition-colors ${
+                      className={`min-h-11 border px-3 text-sm transition-colors ${
                         active
                           ? "border-accent-gold/55 bg-accent-gold/15 text-accent-gold"
                           : "border-border-faint text-fg-secondary hover:border-accent-gold/30 hover:text-accent-gold"
@@ -166,9 +162,7 @@ export function MacroDiagnosticsMatrix() {
           </div>
 
           <div>
-            <p className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.24em] uppercase">
-              情景高亮
-            </p>
+            <p className="text-fg-muted mb-3 text-sm">情景高亮</p>
             <div className="grid grid-cols-3 gap-2">
               {(Object.keys(MACRO_SCENARIOS) as ScenarioKey[]).map((key) => (
                 <button
@@ -176,7 +170,7 @@ export function MacroDiagnosticsMatrix() {
                   type="button"
                   aria-pressed={scenario === key}
                   onClick={() => setScenario(key)}
-                  className={`min-h-10 border px-2 text-sm transition-colors ${
+                  className={`min-h-11 border px-2 text-sm transition-colors ${
                     scenario === key
                       ? "border-accent-gold/55 bg-accent-gold/15 text-accent-gold"
                       : "border-border-faint text-fg-secondary hover:border-accent-gold/30 hover:text-accent-gold"
@@ -203,23 +197,14 @@ export function MacroDiagnosticsMatrix() {
             </caption>
             <thead>
               <tr className="border-border-faint border-b">
-                <th className="text-fg-muted w-36 px-4 py-3 font-mono text-[10px] tracking-[0.2em] uppercase">
-                  经济体
-                </th>
+                <th className="text-fg-muted w-36 px-4 py-3 text-sm">经济体</th>
                 {visibleDimensions.map((dimension) => (
-                  <th
-                    key={dimension.key}
-                    className="text-fg-muted px-4 py-3 font-mono text-[10px] tracking-[0.2em] uppercase"
-                  >
+                  <th key={dimension.key} className="text-fg-muted px-4 py-3 text-sm">
                     {dimension.label}
                   </th>
                 ))}
-                <th className="text-fg-muted w-24 px-4 py-3 font-mono text-[10px] tracking-[0.2em] uppercase">
-                  风险
-                </th>
-                <th className="text-fg-muted w-28 px-4 py-3 font-mono text-[10px] tracking-[0.2em] uppercase">
-                  详情
-                </th>
+                <th className="text-fg-muted w-24 px-4 py-3 text-sm">风险</th>
+                <th className="text-fg-muted w-28 px-4 py-3 text-sm">详情</th>
               </tr>
             </thead>
             <tbody>
@@ -250,7 +235,7 @@ export function MacroDiagnosticsMatrix() {
                     ))}
                     <td className="px-4 py-4 align-top">
                       <span
-                        className={`inline-flex min-w-10 items-center justify-center border px-2 py-1 font-mono text-[11px] ${risk.className}`}
+                        className={`inline-flex min-w-10 items-center justify-center border px-2 py-1 text-sm ${risk.className}`}
                       >
                         {risk.label}
                       </span>
@@ -263,7 +248,7 @@ export function MacroDiagnosticsMatrix() {
                           triggerRef.current = event.currentTarget;
                           setSelectedCaseName(item.name);
                         }}
-                        className="border-border-faint text-fg-secondary hover:border-accent-gold/35 hover:text-accent-gold h-8 border px-3 text-sm transition-colors"
+                        className="border-border-faint text-fg-secondary hover:border-accent-gold/35 hover:text-accent-gold min-h-11 border px-3 text-sm transition-colors"
                       >
                         查看
                       </button>
@@ -304,9 +289,7 @@ export function MacroDiagnosticsMatrix() {
           <div className="border-border-faint bg-bg-near max-h-[86dvh] w-full max-w-2xl overflow-y-auto border p-5 shadow-2xl sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-accent-gold mb-2 font-mono text-[10px] tracking-[0.24em] uppercase">
-                  country detail
-                </p>
+                <p className="text-accent-gold mb-2 text-sm">country detail</p>
                 <h3
                   id="macro-detail-title"
                   className="font-display text-fg-primary text-2xl font-semibold"
@@ -317,7 +300,7 @@ export function MacroDiagnosticsMatrix() {
               <button
                 type="button"
                 onClick={() => setSelectedCaseName(null)}
-                className="border-border-faint text-fg-muted hover:border-accent-gold/35 hover:text-accent-gold h-9 w-9 border text-lg leading-none transition-colors"
+                className="border-border-faint text-fg-muted hover:border-accent-gold/35 hover:text-accent-gold h-11 w-11 border text-lg leading-none transition-colors"
                 ref={closeRef}
                 aria-label="关闭详情"
               >
@@ -349,14 +332,14 @@ export function MacroDiagnosticsMatrix() {
             <div className="mt-6 flex flex-wrap gap-2">
               <Link
                 href={activeCase.path}
-                className="border-accent-gold/35 text-accent-gold hover:bg-accent-gold/10 inline-flex h-10 items-center justify-center border px-4 text-sm transition-colors"
+                className="border-accent-gold/35 text-accent-gold hover:bg-accent-gold/10 inline-flex min-h-11 items-center justify-center border px-4 text-sm transition-colors"
               >
                 阅读完整案例
               </Link>
               {activeCase.deepDivePath ? (
                 <Link
                   href={activeCase.deepDivePath}
-                  className="border-accent-gold/35 text-accent-gold hover:bg-accent-gold/10 inline-flex h-10 items-center justify-center border px-4 text-sm transition-colors"
+                  className="border-accent-gold/35 text-accent-gold hover:bg-accent-gold/10 inline-flex min-h-11 items-center justify-center border px-4 text-sm transition-colors"
                 >
                   深挖专题
                 </Link>
@@ -364,7 +347,7 @@ export function MacroDiagnosticsMatrix() {
               <button
                 type="button"
                 onClick={() => setSelectedCaseName(null)}
-                className="border-border-faint text-fg-secondary hover:border-accent-gold/35 hover:text-accent-gold h-10 border px-4 text-sm transition-colors"
+                className="border-border-faint text-fg-secondary hover:border-accent-gold/35 hover:text-accent-gold min-h-11 border px-4 text-sm transition-colors"
               >
                 返回矩阵
               </button>

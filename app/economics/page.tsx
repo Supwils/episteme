@@ -85,7 +85,7 @@ export default function EconomicsPage() {
   return (
     <DomainLanding
       domain="economics"
-      lede="从亚当·斯密的看不见的手到纳什均衡的博弈智慧，从凯恩斯的宏观调控到行为经济学的心理洞察——一座探索市场机制与经济思想的知识殿堂。"
+      lede="物价为什么上涨，失业从哪里来，贸易让谁得利？从亚当·斯密到行为经济学，看经济学家怎样回答这些日常问题，又在哪里争论不休。"
       sections={sections}
     >
       <MacroDiagnosticsMatrix />

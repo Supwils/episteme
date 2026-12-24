@@ -27,6 +27,10 @@ export const metadata: Metadata = {
 };
 
 const GLYPH_LABELS: Record<(typeof GLYPH_NAMES)[number], string> = {
+  summit: "格致山",
+  lab: "互动实验",
+  plate: "看图与动手",
+  cuisine: "世界饮食",
   route: "阅读路线",
   graph: "知识图谱",
   daily: "每日知识",

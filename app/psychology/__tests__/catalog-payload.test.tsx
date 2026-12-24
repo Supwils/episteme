@@ -1,49 +1,47 @@
-import { Children, isValidElement, type ElementType, type ReactNode } from "react";
+import type { ReactElement } from "react";
 import { describe, expect, it } from "vitest";
+import type { SectionListEntry } from "@/components/domain/DomainSectionListBrowser";
+import DebatesPage from "../debates/page";
+import DialoguesPage from "../dialogues/page";
+import DisordersPage from "../disorders/page";
 import ExperimentsPage from "../experiments/page";
-import ExperimentsGrid from "../experiments/ExperimentsGrid";
+import PsychologyKnowledgeBasePage from "../knowledge-base/page";
 import PhenomenaPage from "../phenomena/page";
-import PhenomenaGrid from "../phenomena/PhenomenaGrid";
+import SchoolsPage from "../schools/page";
 import TheoristsPage from "../theorists/page";
-import TheoristsGrid from "../theorists/TheoristsGrid";
 
-// Inspect the server element tree: rendering the grid to HTML would hide
-// unused props, even though React sends them in the route's client payload.
-function findGrid(node: ReactNode, grid: ElementType): Record<string, unknown> | undefined {
-  if (!isValidElement<{ children?: ReactNode }>(node)) return;
-  if (node.type === grid) return node.props;
-  for (const child of Children.toArray(node.props.children)) {
-    const props = findGrid(child, grid);
-    if (props) return props;
-  }
-}
+const ENTRY_FIELDS = [
+  "slug",
+  "title",
+  "titleEn",
+  "excerpt",
+  "tags",
+  "category",
+  "info0",
+  "people",
+] satisfies (keyof SectionListEntry)[];
 
+// Entries cross into a client component, so an article body or an unused field
+// here would be sent with every visit even though nothing on screen shows it.
 describe("psychology catalog client payloads", () => {
   it.each([
-    {
-      name: "experiments",
-      page: ExperimentsPage,
-      grid: ExperimentsGrid,
-      fields: ["field", "researcher", "slug", "tags", "title", "title_en", "year"],
-    },
-    {
-      name: "phenomena",
-      page: PhenomenaPage,
-      grid: PhenomenaGrid,
-      fields: ["category", "slug", "tags", "title", "title_en"],
-    },
-    {
-      name: "theorists",
-      page: TheoristsPage,
-      grid: TheoristsGrid,
-      fields: ["era", "name_en", "school", "slug", "tags", "title", "years"],
-    },
-  ])("sends only visible card fields for $name", ({ name, page, grid, fields }) => {
-    const rows = findGrid(page(), grid)?.[name] as { tags: string[] }[] | undefined;
-    expect(rows?.length).toBeGreaterThan(0);
-    for (const row of rows!) {
-      expect(Object.keys(row).sort()).toEqual(fields);
-      expect(row.tags.length).toBeLessThanOrEqual(3);
+    ["debates", DebatesPage],
+    ["dialogues", DialoguesPage],
+    ["disorders", DisordersPage],
+    ["experiments", ExperimentsPage],
+    ["knowledge-base", PsychologyKnowledgeBasePage],
+    ["phenomena", PhenomenaPage],
+    ["schools", SchoolsPage],
+    ["theorists", TheoristsPage],
+  ])("sends only card fields for %s", (section, page) => {
+    const { props } = page() as ReactElement<{ section: string; entries: SectionListEntry[] }>;
+    expect(props.section).toBe(section);
+    expect(props.entries.length).toBeGreaterThan(0);
+    for (const entry of props.entries) {
+      expect(ENTRY_FIELDS).toEqual(expect.arrayContaining(Object.keys(entry)));
+      expect(entry.excerpt).not.toBe("");
+      expect(entry.excerpt.length).toBeLessThan(400);
+      expect(entry.category).not.toBe("");
     }
   });
 });

@@ -34,17 +34,15 @@ export function KnowledgeSpineBridgeExplorer({
     >
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-            focused cross-domain bridges
-          </p>
+          <p className="text-fg-disabled text-xs">focused cross-domain bridges</p>
           <h4 id="spine-bridge-title" className="text-fg-primary mt-1 text-base font-medium">
             {row.domainLabel}的跨域桥
           </h4>
-          <p className="text-fg-muted mt-1 max-w-2xl text-[11px] leading-5">
+          <p className="text-fg-muted mt-1 max-w-2xl text-xs leading-5">
             只显示与当前学科直接相邻的人工策展步骤；列表按所选阶段的距离排序。
           </p>
         </div>
-        <p className="text-fg-disabled font-mono text-[10px]">
+        <p className="text-fg-disabled font-mono text-xs">
           {bridges.length} 条有向转接 · 当前 L{selectedLevel}
         </p>
       </header>
@@ -76,7 +74,7 @@ export function KnowledgeSpineBridgeExplorer({
                     : undefined
                 }
               >
-                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px]">
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                   <span className="text-fg-muted font-mono">
                     L{bridge.fromLevel} → L{bridge.toLevel}
                   </span>
@@ -87,7 +85,7 @@ export function KnowledgeSpineBridgeExplorer({
                     </span>
                   ) : null}
                 </span>
-                <span className="text-fg-primary mt-1.5 flex min-w-0 items-center gap-2 text-[11px]">
+                <span className="text-fg-primary mt-1.5 flex min-w-0 items-center gap-2 text-xs">
                   <span
                     className="h-2 w-2 shrink-0"
                     style={{ backgroundColor: bridge.fromDomainColor }}
@@ -104,10 +102,10 @@ export function KnowledgeSpineBridgeExplorer({
                   />
                   <span className="truncate">{bridge.toDomainShortLabel}</span>
                 </span>
-                <span className="text-fg-muted mt-1 line-clamp-1 block text-[10px]">
+                <span className="text-fg-muted mt-1 line-clamp-1 block text-xs">
                   {bridge.fromNodeLabel} → {bridge.toNodeLabel}
                 </span>
-                <span className="text-fg-disabled mt-1 line-clamp-1 block text-[9px]">
+                <span className="text-fg-disabled mt-1 line-clamp-1 block text-xs">
                   {bridge.pathTitle}
                 </span>
               </button>
@@ -120,7 +118,7 @@ export function KnowledgeSpineBridgeExplorer({
             className="border-border-faint border-t pt-5 lg:border-t-0 lg:border-l lg:pt-1 lg:pl-6"
             aria-live="polite"
           >
-            <div className="flex flex-wrap items-center gap-2 text-[10px]">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="text-fg-muted font-mono">
                 L{activeBridge.fromLevel} → L{activeBridge.toLevel}
               </span>
@@ -134,7 +132,7 @@ export function KnowledgeSpineBridgeExplorer({
                 {activeBridge.evidenceLabel}
               </span>
             </div>
-            <p className="text-fg-disabled mt-3 text-[10px]">{activeBridge.pathTitle}</p>
+            <p className="text-fg-disabled mt-3 text-xs">{activeBridge.pathTitle}</p>
             <h5 className="text-fg-primary mt-1 text-base font-medium">
               {activeBridge.fromNodeLabel} → {activeBridge.toNodeLabel}
             </h5>
@@ -195,8 +193,8 @@ function BridgeEndpoint({
 }) {
   const content = (
     <>
-      <span className="text-fg-disabled block text-[9px]">{eyebrow}</span>
-      <span className="text-fg-secondary mt-1 flex items-center gap-2 text-[11px]">
+      <span className="text-fg-disabled block text-xs">{eyebrow}</span>
+      <span className="text-fg-secondary mt-1 flex items-center gap-2 text-xs">
         <span className="h-2 w-2 shrink-0" style={{ backgroundColor: color }} aria-hidden="true" />
         <span>{label}</span>
       </span>

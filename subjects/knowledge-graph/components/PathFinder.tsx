@@ -4,7 +4,8 @@ import type { EdgeLabelLookup } from "../hooks/useGraphState";
 import Link from "next/link";
 import { useState, useRef, useEffect, useCallback, useMemo, useId } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { clsx } from "clsx";
 import { availableScientistArticleHref } from "@/lib/scientist-article-href";
 import type { GraphNode } from "../data/types";
@@ -75,7 +76,7 @@ export function PathFinder({
   const [activeTourId, setActiveTourId] = useState<string | null>(null);
   const [activeStepIndex, setActiveStepIndex] = useState(0);
   const [isTourPlaying, setIsTourPlaying] = useState(false);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = usePrefersReducedMotion();
   const onTourSelectRef = useRef(onTourSelect);
   const onTourStepSelectRef = useRef(onTourStepSelect);
   const onPathClearRef = useRef(onPathClear);

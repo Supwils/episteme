@@ -5,17 +5,11 @@ import { useEffect, useRef, useState } from "react";
 
 interface PageWrapperProps {
   load: () => Promise<{ render: () => void; cleanup: () => void }>;
-  title: string;
   fallbackHref: string;
   fallbackLabel: string;
 }
 
-export default function PageWrapper({
-  load,
-  title,
-  fallbackHref,
-  fallbackLabel,
-}: PageWrapperProps) {
+export default function PageWrapper({ load, fallbackHref, fallbackLabel }: PageWrapperProps) {
   const host = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
 
@@ -49,8 +43,7 @@ export default function PageWrapper({
   return (
     <div style={{ minHeight: "100%" }}>
       {status !== "ready" && (
-        <section className="px-4 py-6">
-          <h1 className="section-title">{title}</h1>
+        <section className="pb-6">
           {status === "failed" && (
             <p role="alert">
               交互内容未能载入。

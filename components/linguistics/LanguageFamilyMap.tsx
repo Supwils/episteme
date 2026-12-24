@@ -156,9 +156,7 @@ export function LanguageFamilyMap() {
       data-testid="language-family-map"
     >
       <header className="border-border-faint border-b px-4 py-5 sm:px-6">
-        <p className="text-fg-disabled font-mono text-[10px] tracking-[0.2em] uppercase">
-          Comparison Lab · 3/5
-        </p>
+        <p className="text-fg-disabled text-xs">Comparison Lab · 3/5</p>
         <h2 id="language-map-title" className="text-fg-primary mt-1 text-xl font-medium">
           语言谱系与类型地图
         </h2>
@@ -169,9 +167,7 @@ export function LanguageFamilyMap() {
 
       <div className="border-border-faint grid gap-4 border-b p-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-end sm:p-6">
         <div>
-          <p className="text-fg-disabled mb-2 font-mono text-[10px] tracking-[0.18em] uppercase">
-            观察模式
-          </p>
+          <p className="text-fg-disabled mb-2 text-xs">观察模式</p>
           <div className="flex w-fit border" style={{ borderColor: `${ACCENT}66` }}>
             {(["genealogy", "typology"] as const).map((value) => (
               <button
@@ -283,10 +279,7 @@ export function LanguageFamilyMap() {
         </div>
 
         <aside className="p-4 sm:p-6" aria-live="polite">
-          <p
-            className="font-mono text-[10px] tracking-[0.18em] uppercase"
-            style={{ color: "var(--color-fg-primary)" }}
-          >
+          <p className="text-xs" style={{ color: "var(--color-fg-primary)" }}>
             {selected.macroarea} · {selected.modality === "signed" ? "手语" : "口语"}
           </p>
           <h3 className="text-fg-primary mt-2 text-xl font-medium">{selected.name}</h3>
@@ -325,10 +318,7 @@ export function LanguageFamilyMap() {
           {GENEALOGY_TYPE_COMPARISONS.map((comparison) => (
             <div key={comparison.title} className="border-border-faint border-t pt-3">
               <p className="text-fg-primary text-sm font-medium">{comparison.title}</p>
-              <p
-                className="mt-1 font-mono text-[10px] tracking-[0.12em] uppercase"
-                style={{ color: "var(--color-fg-primary)" }}
-              >
+              <p className="mt-1 text-xs" style={{ color: "var(--color-fg-primary)" }}>
                 {comparison.languageIds
                   .map((id) => LANGUAGE_PROFILES.find((language) => language.id === id)?.name)
                   .join(" ↔ ")}

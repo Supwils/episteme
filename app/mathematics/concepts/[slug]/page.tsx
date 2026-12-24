@@ -1,9 +1,8 @@
 import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
-import Link from "next/link";
 import { getMathConceptBySlug, getAllMathConcepts } from "@/subjects/mathematics/lib/concepts";
 import { mathFigureLabel } from "@/subjects/mathematics/lib/mathematician-label";
-import { MATH_FIELD_COLORS, mathBadgeColor } from "@/subjects/mathematics/lib/constants";
+import { MATHEMATICS_ACCENT } from "@/subjects/mathematics/lib/constants";
 import { PROBABILITY_EXPERIMENT_ID } from "@/subjects/mathematics/components/visualizations/probability-experiment";
 import { GaloisFigure } from "@/components/article-visuals/GaloisFigure";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
@@ -64,7 +63,6 @@ export default async function MathConceptDetailPage({
   const nextConcept =
     (currentIndex < allConcepts.length - 1 ? allConcepts[currentIndex + 1] : null) ?? null;
 
-  const fieldColor = MATH_FIELD_COLORS[concept.field] || "#6366f1";
   const figureLabels = concept.key_figures.map((id) => mathFigureLabel(id, concept.content));
 
   const jsonLd = createDefinedTermJsonLd({
@@ -86,7 +84,7 @@ export default async function MathConceptDetailPage({
       backHref="/mathematics/concepts"
       url={`/mathematics/concepts/${slug}`}
       backLabel="← 返回概念"
-      accent={fieldColor}
+      accent={MATHEMATICS_ACCENT}
       eyebrow={concept.field}
       title={concept.title}
       titleEn={concept.title_en}
@@ -99,7 +97,7 @@ export default async function MathConceptDetailPage({
       }
       meta={concept.key_figures.length > 0 ? <>关键人物：{figureLabels.join("、")}</> : undefined}
       tags={concept.tags}
-      sidebar={<TableOfContents accentColor={fieldColor} />}
+      sidebar={<TableOfContents accentColor={MATHEMATICS_ACCENT} />}
       prev={
         prevConcept && {
           href: `/mathematics/concepts/${prevConcept.slug}`,
@@ -134,7 +132,7 @@ export default async function MathConceptDetailPage({
       {concept.content ? (
         <MarkdownRenderer
           content={concept.content}
-          accentColor={fieldColor}
+          accentColor={MATHEMATICS_ACCENT}
           domain="mathematics"
           afterOpeningSection={
             slug === "probability" ? (
@@ -178,37 +176,19 @@ export default async function MathConceptDetailPage({
       )}
 
       {(slug === "probability" || slug === "statistics") && (
-        <div className="border-border-faint bg-bg-panel mt-8 border p-6">
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <p className="text-fg-disabled mb-1 font-mono text-[9px] tracking-[0.22em] uppercase">
-                交互式可视化
-              </p>
-              <p className="text-fg-primary font-display text-base font-semibold">概率分布探索器</p>
-              <p className="text-fg-muted mt-1 text-sm">
-                交互式探索正态、均匀、指数和二项分布，拖动参数观察形态变化
-              </p>
-            </div>
-            <Link
-              href="/mathematics/distributions"
-              className="shrink-0 border px-4 py-2 font-mono text-[11px] tracking-wider uppercase transition-all hover:-translate-y-0.5"
-              style={{ borderColor: `${fieldColor}50`, color: mathBadgeColor(fieldColor) }}
-            >
-              打开探索器 →
-            </Link>
-          </div>
-        </div>
+        <LabInviteCard
+          href="/mathematics/distributions"
+          label="概率分布"
+          tease="拖动参数，看正态、均匀、指数和二项分布的形状怎样变化。"
+        />
       )}
 
       {INTERACTIVE_CONCEPTS.has(slug) && (
         <section className="my-10">
-          <h2
-            className="font-display mb-4 text-[1.25rem] leading-snug font-semibold"
-            style={{ color: mathBadgeColor(fieldColor) }}
-          >
+          <h2 className="font-display text-fg-primary mb-4 text-[1.25rem] leading-snug font-semibold">
             交互式函数绘图
           </h2>
-          <p className="text-fg-secondary mb-4 text-[15px] leading-relaxed">
+          <p className="text-fg-secondary mb-4 text-base leading-relaxed">
             点按曲线追踪坐标，鼠标拖拽平移；按住 Ctrl 或 ⌘ 滚动滚轮缩放，也可以用工具栏的 − / +
             按钮。触屏滑动页面；需要移动图表时，先点「触屏平移」，松手后恢复滚动。
           </p>

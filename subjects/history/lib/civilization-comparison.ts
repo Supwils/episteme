@@ -1,7 +1,6 @@
 interface Dimension {
   key: string;
   label: string;
-  icon: string;
 }
 
 interface Civilization {
@@ -17,12 +16,12 @@ interface Civilization {
 }
 
 export const DIMENSIONS: Dimension[] = [
-  { key: "military", label: "军事力量", icon: "⚔️" },
-  { key: "economy", label: "经济产出", icon: "💰" },
-  { key: "culture", label: "文化影响", icon: "🏛️" },
-  { key: "technology", label: "技术创新", icon: "⚙️" },
-  { key: "territory", label: "疆域面积", icon: "🗺️" },
-  { key: "longevity", label: "存续时长", icon: "⏳" },
+  { key: "military", label: "军事力量" },
+  { key: "economy", label: "经济产出" },
+  { key: "culture", label: "文化影响" },
+  { key: "technology", label: "技术创新" },
+  { key: "territory", label: "疆域面积" },
+  { key: "longevity", label: "存续时长" },
 ];
 
 export const CIVILIZATIONS: Civilization[] = [

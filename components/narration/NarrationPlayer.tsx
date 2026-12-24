@@ -224,12 +224,10 @@ export function NarrationPlayer() {
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <span className="text-fg-muted font-mono text-[10px] tracking-[0.2em] uppercase">
-                讲解
-              </span>
+              <span className="text-fg-muted text-xs">讲解</span>
               <span className="text-fg-primary truncate text-sm font-medium">{active.title}</span>
               {usingBrowserVoice && canPlay && (
-                <span className="border-border-faint text-fg-muted rounded border px-1.5 py-0.5 text-[10px]">
+                <span className="border-border-faint text-fg-muted rounded border px-1.5 py-0.5 text-xs">
                   预览音色
                 </span>
               )}
@@ -248,7 +246,7 @@ export function NarrationPlayer() {
                 style={{ "--seek": `${Math.round(progress * 100)}%` } as CSSProperties}
               />
             ) : (
-              <div className="text-fg-disabled mt-1 text-[11px]">
+              <div className="text-fg-disabled mt-1 text-xs">
                 {canPlay
                   ? "浏览器语音朗读（配置 TTS 后自动替换为高质量音频）"
                   : "当前浏览器不支持语音朗读，可查看文稿。"}

@@ -87,13 +87,10 @@ export function SortingVisualizer() {
   return (
     <figure className="sorting-visualizer border-border-faint bg-bg-near my-8 border">
       <figcaption className="border-border-faint flex items-center justify-between gap-2 border-b px-4 py-2.5">
-        <span
-          className="font-mono text-[10px] tracking-[0.22em] uppercase"
-          style={{ color: ACCENT }}
-        >
+        <span className="text-xs" style={{ color: ACCENT }}>
           排序算法 · 可视化
         </span>
-        <span className="text-fg-muted font-mono text-[10px]">{N} 个元素</span>
+        <span className="text-fg-muted font-mono text-xs">{N} 个元素</span>
       </figcaption>
 
       {/* algorithm choices */}
@@ -110,7 +107,7 @@ export function SortingVisualizer() {
               type="button"
               aria-pressed={on}
               onClick={() => setAlgoKey(a.key)}
-              className="border px-2.5 py-1 font-mono text-[11px] transition-colors"
+              className="border px-2.5 py-1 font-mono text-xs transition-colors"
               style={{
                 borderColor: on ? ACCENT : "var(--color-border-subtle)",
                 color: on ? ACCENT : "var(--color-fg-muted)",
@@ -208,15 +205,13 @@ export function SortingVisualizer() {
         </div>
 
         <div className="flex items-center gap-1.5">
-          <span className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-            速度
-          </span>
+          <span className="text-fg-disabled text-xs">速度</span>
           {SPEEDS.map((s, i) => (
             <button
               key={s.label}
               onClick={() => setSpeedIdx(i)}
               aria-pressed={i === speedIdx}
-              className="border px-2 py-0.5 font-mono text-[11px] transition-colors"
+              className="border px-2 py-0.5 text-xs transition-colors"
               style={{
                 borderColor: i === speedIdx ? ACCENT : "var(--color-border-subtle)",
                 color: i === speedIdx ? ACCENT : "var(--color-fg-muted)",
@@ -227,7 +222,7 @@ export function SortingVisualizer() {
           ))}
         </div>
 
-        <div className="text-fg-muted ml-auto flex gap-4 font-mono text-[11px]">
+        <div className="text-fg-muted ml-auto flex gap-4 text-xs">
           <span>
             比较 <span className="text-fg-secondary">{cur.comps}</span>
           </span>
@@ -238,7 +233,7 @@ export function SortingVisualizer() {
       </div>
 
       {/* complexity row */}
-      <div className="border-border-faint text-fg-muted grid grid-cols-2 gap-x-4 gap-y-1 border-t px-4 py-3 font-mono text-[11px] sm:grid-cols-4 sm:px-6">
+      <div className="border-border-faint text-fg-muted grid grid-cols-2 gap-x-4 gap-y-1 border-t px-4 py-3 text-xs sm:grid-cols-4 sm:px-6">
         <span>
           最好 <span className="text-fg-secondary">{algo.best}</span>
         </span>
@@ -321,7 +316,7 @@ function Ctrl({
     <button
       onClick={onClick}
       disabled={disabled}
-      className="border px-3 py-1 font-mono text-[11px] transition-colors disabled:opacity-35"
+      className="border px-3 py-1 text-xs transition-colors disabled:opacity-35"
       style={{
         borderColor: primary ? ACCENT : "var(--color-border-subtle)",
         color: primary ? ACCENT : "var(--color-fg-secondary)",

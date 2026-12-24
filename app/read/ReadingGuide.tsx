@@ -16,7 +16,7 @@ export function ChapterQuestions({ path }: { path: ReadingPath }) {
               <Link
                 key={chapter}
                 href={entry.href}
-                className="border-border-subtle hover:border-brass bg-bg-elevated flex flex-col justify-between gap-3 rounded-lg border p-4"
+                className="border-border-subtle hover:border-brass bg-bg-elevated flex flex-col justify-between gap-3 border p-4 transition-colors"
               >
                 <span className="text-fg-primary leading-relaxed">{question}</span>
                 <span className="text-brass-ink text-sm">

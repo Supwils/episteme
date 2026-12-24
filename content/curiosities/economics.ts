@@ -132,10 +132,11 @@ export const ECONOMICS_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "nudge-opt-out-organ-donation",
-    title: "把「默认选项」从「不捐献」改为「捐献」，器官捐献率可以从不足 20% 跳到 90% 以上",
+    title: "默认同意还是默认不同意，让各国登记为器官捐献者的比例从一两成变成九成以上",
     detail:
-      "行为经济学家塞勒和桑斯坦发现，人们有强烈的「维持现状偏误」，倾向于接受默认选项。在「器官捐献」这件事上，需要主动选择捐献的国家（如美国）捐献率极低；而把默认改为「自动捐献、可选择退出」的国家（如奥地利），捐献率高达 90% 以上。一个默认值的改变，胜过无数道德劝说。",
-    source: "Thaler & Sunstein, Nudge (2008); Johnson & Goldstein, Science (2003)",
+      "约翰逊和戈德斯坦 2003 年比较了欧洲各国。在需要主动登记才算同意的国家，同意率大多很低，例如德国约 12%；在默认同意、不愿意可以退出的国家，同意率大多超过九成，例如奥地利约 99.98%。不过，登记同意不等于真的捐献：实际捐献多少，还要看医院怎样协调、家属是否同意。",
+    source:
+      "Johnson & Goldstein, 'Do Defaults Save Lives?', Science (2003); Thaler & Sunstein, Nudge (2008)",
     tags: ["行为经济学", "助推理论"],
     url: "/economics/concepts/nudge-libertarian-paternalism",
   },

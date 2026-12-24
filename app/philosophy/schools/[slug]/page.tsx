@@ -1,18 +1,19 @@
 import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { extractExcerpt } from "@/lib/content-utils";
-import Link from "next/link";
 import { getSchoolBySlug, getAllSchools } from "@/lib/schools";
 import { thinkerDisplayName } from "@/lib/mdx";
-import Breadcrumb from "@/components/Breadcrumb";
 import RelatedContent from "@/components/RelatedContent";
-import { OrnamentalDivider } from "@/components/school-detail/Decorations";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { KeyFiguresSection, RelatedSchoolsSection } from "@/components/school-detail/Sections";
-import { ERA_ACCENT, SITE_URL } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import { TableOfContents } from "@/components/TableOfContents";
 import { ArticleLayout } from "@/components/ArticleLayout";
+import { SidebarCard, SidebarFacts, SidebarLinks } from "@/components/article/SidebarCard";
 import { serializeJsonLd, createArticleJsonLd } from "@/lib/jsonld";
+import { getSubjectNav } from "@/lib/subject-nav";
+
+const ACCENT = getSubjectNav("philosophy")!.accent;
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -39,7 +40,6 @@ export default async function SchoolDetailPage({ params }: { params: Promise<{ s
   const period = school.period ?? "";
   const keyFigures = school.key_figures ?? [];
   const keyFigureLabels = keyFigures.map(thinkerDisplayName);
-  const accent = ERA_ACCENT[school.era] ?? "#c8a45a";
 
   const allSchools = getAllSchools();
   const relatedSchools = allSchools
@@ -62,7 +62,7 @@ export default async function SchoolDetailPage({ params }: { params: Promise<{ s
       backHref="/philosophy/schools"
       url={`/philosophy/schools/${slug}`}
       backLabel="← 返回流派列表"
-      accent={accent}
+      accent={ACCENT}
       eyebrow={school.era}
       eyebrowMeta={period ? [period] : undefined}
       title={school.title}
@@ -80,67 +80,29 @@ export default async function SchoolDetailPage({ params }: { params: Promise<{ s
       tags={school.tags}
       sidebar={
         <>
-          <TableOfContents accentColor="#a88adf" />
-          <div className="border-border-faint border p-4">
-            <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-              流派信息
-            </h3>
-            <dl className="space-y-3 text-sm">
-              {founder && (
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    创始人
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{founder}</dd>
-                </div>
-              )}
-              {period && (
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    时期
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{period}</dd>
-                </div>
-              )}
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  时代
-                </dt>
-                <dd className="text-fg-primary mt-0.5">{school.era}</dd>
-              </div>
-            </dl>
-          </div>
+          <TableOfContents accentColor={ACCENT} />
+          <SidebarCard title="流派信息">
+            <SidebarFacts
+              rows={[
+                ...(founder ? [{ label: "创始人", value: founder }] : []),
+                ...(period ? [{ label: "时期", value: period }] : []),
+                { label: "时代", value: school.era },
+              ]}
+            />
+          </SidebarCard>
 
           {relatedSchools.length > 0 && (
-            <div className="border-border-faint mt-4 border p-4">
-              <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                相关流派
-              </h3>
-              <div className="space-y-2">
-                {relatedSchools.map((other) => {
-                  const otherAccent = ERA_ACCENT[other.era] ?? "#c8a45a";
-                  return (
-                    <Link
-                      key={other.slug}
-                      href={`/philosophy/schools/${other.slug}`}
-                      className="group flex items-center gap-2 transition-colors"
-                    >
-                      <div
-                        className="h-4 w-0.5 rounded-full opacity-40 transition-opacity group-hover:opacity-70"
-                        style={{ backgroundColor: otherAccent }}
-                      />
-                      <span className="text-fg-secondary group-hover:text-accent-gold text-sm transition-colors">
-                        {other.title}
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
+            <SidebarCard title="相关流派">
+              <SidebarLinks
+                links={relatedSchools.map((other) => ({
+                  href: `/philosophy/schools/${other.slug}`,
+                  title: other.title,
+                }))}
+              />
+            </SidebarCard>
           )}
         </>
       }
-      breadcrumb={<Breadcrumb category="schools" currentTitle={school.title} />}
     >
       <script
         type="application/ld+json"
@@ -148,14 +110,7 @@ export default async function SchoolDetailPage({ params }: { params: Promise<{ s
       />
       <MarkdownRenderer domain="philosophy" content={school.content} />
 
-      {keyFigures.length > 0 && (
-        <>
-          <OrnamentalDivider color={accent} />
-          <KeyFiguresSection figures={keyFigureLabels} accent={accent} />
-        </>
-      )}
-
-      <OrnamentalDivider color={accent} />
+      {keyFigures.length > 0 && <KeyFiguresSection figures={keyFigureLabels} />}
 
       <RelatedSchoolsSection currentSlug={slug} era={school.era} />
 

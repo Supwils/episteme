@@ -73,7 +73,7 @@ HBase 后来把稀疏表、region 和 HFile 的外形带进了开源世界，教
 
 实现分成三块：链进每个客户端的库、一台 master、许多 tablet server。tablet server 可随时加减。master 负责把 Tablet 派给 server、发现 server 的增减、做负载均衡、回收 GFS 上的垃圾文件，并处理建表和建列族。数据面不经过 master。客户端直接找 tablet server 读写，定位信息也不靠 master，所以多数客户端从不和 master 说话。每台 tablet server 通常管十到一千个 Tablet。表最初是一个 Tablet，长大后自动分裂，默认大约 100 到 200 MB。
 
-定位是三层、形状像 B+ 树。第一层是 Chubby 里的一个文件，记下 root tablet 在哪。root tablet 是 METADATA 表的第一个 Tablet，里面是所有 METADATA Tablet 的位置；它被规定永不分裂，好让层次不超过三层。METADATA 的行键编码了表标识和该 Tablet 的结束行，每行大约 1 KB 驻内存。把 METADATA Tablet 限制在约 128 MB，三层方案足以寻址 \(2^{34}\) 个 Tablet，按 128 MB 的用户 Tablet 计大约是 \(2^{61}\) 字节。客户端缓存位置。缓存空时定位要三次网络往返，包括一次读 Chubby；缓存过期时最多六次，因为过期项要等未命中才被发现。客户端库读 METADATA 时会多拿几个 Tablet 的位置。
+定位是三层、形状像 B+ 树。第一层是 Chubby 里的一个文件，记下 root tablet 在哪。root tablet 是 METADATA 表的第一个 Tablet，里面是所有 METADATA Tablet 的位置；它被规定永不分裂，好让层次不超过三层。METADATA 的行键编码了表标识和该 Tablet 的结束行，每行大约 1 KB 驻内存。把 METADATA Tablet 限制在约 128 MB，三层方案足以寻址 $2^{34}$ 个 Tablet，按 128 MB 的用户 Tablet 计大约是 $2^{61}$ 字节。客户端缓存位置。缓存空时定位要三次网络往返，包括一次读 Chubby；缓存过期时最多六次，因为过期项要等未命中才被发现。客户端库读 METADATA 时会多拿几个 Tablet 的位置。
 
 每个 Tablet 同一时刻只派给一台 tablet server。server 启动时在 Chubby 的指定目录里创建唯一文件并抢排他锁；master 监视这个目录。失去锁就停止服务。master 若能抢走那把锁，就删掉该文件，把 Tablet 放回未分配集合。master 自己的 Chubby 会话过期则自杀，以免自己和 Chubby 之间的网络问题把集群置于危险；master 挂了并不会改写已经派出去的 Tablet。启动时 master 先抢唯一的 master 锁，再扫目录、询问活着的 server、扫描 METADATA。root tablet 若还没人认领，就先把它放进未分配集合，扫描才能开始。
 

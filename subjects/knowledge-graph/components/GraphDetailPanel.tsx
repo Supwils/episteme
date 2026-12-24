@@ -1,7 +1,8 @@
 "use client";
 
 import { memo, useEffect, useRef, useCallback, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { isInOpenDialog } from "@/components/interaction/dialog-events";
 import { clsx } from "clsx";
 import type { GraphNode, GraphEdge } from "../data/types";
@@ -45,7 +46,7 @@ export const GraphDetailPanel = memo(function GraphDetailPanel({
   onTraceStepClick,
   isMobile = false,
 }: GraphDetailPanelProps) {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = usePrefersReducedMotion();
   const panelRef = useRef<HTMLElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);

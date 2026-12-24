@@ -131,7 +131,7 @@ export const QUESTIONS = [
     slug: "what-is-consciousness",
     title: "什么是意识？",
     field: "心灵哲学",
-    key_figures: ["笛卡尔", "内格尔", "查尔默斯"],
+    key_figures: ["笛卡尔", "内格尔", "查默斯"],
     tags: ["感质", "心灵"],
   },
   {

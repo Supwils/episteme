@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import Link from "next/link";
 import { SIRSimulator } from "@/components/medicine/SIRSimulator";
 
@@ -10,21 +11,19 @@ export const metadata: Metadata = {
 
 export default function SimulatorPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-          SIR 模型
-        </p>
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">流行病模拟器</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
+    <ToolPage
+      domain="medicine"
+      title="流行病模拟器"
+      description={
+        <>
           2020 年，全世界第一次集体学会了「R₀」「压平曲线」「群体免疫」这些词。它们背后是一套
           一百年前就写下的数学——
           <span className="text-fg-primary">SIR 模型</span>
           。下面这个模拟器把人群分成三类：易感（S）、感染（I）、康复或免疫（R），让你亲手调参数，
           实时看一场疫情如何起落。
-        </p>
-      </header>
-
+        </>
+      }
+    >
       <SIRSimulator />
 
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
@@ -70,6 +69,6 @@ export default function SimulatorPage() {
           </Link>
         </div>
       </section>
-    </div>
+    </ToolPage>
   );
 }

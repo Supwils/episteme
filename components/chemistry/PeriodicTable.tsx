@@ -189,13 +189,10 @@ export function PeriodicTable() {
   return (
     <figure className="border-border-faint bg-bg-near my-8 border">
       <figcaption className="border-border-faint flex items-center justify-between gap-2 border-b px-4 py-2.5">
-        <span
-          className="font-mono text-[10px] tracking-[0.22em] uppercase"
-          style={{ color: ACCENT }}
-        >
+        <span className="text-xs" style={{ color: ACCENT }}>
           元素周期表 · 交互
         </span>
-        <span className="text-fg-muted font-mono text-[10px]">118 种元素</span>
+        <span className="text-fg-muted text-xs">118 种元素</span>
       </figcaption>
 
       {/* selected element detail */}
@@ -208,12 +205,12 @@ export function PeriodicTable() {
           className="flex h-20 w-20 shrink-0 flex-col items-center justify-center border"
           style={{ borderColor: CATS[sel[3]].color, backgroundColor: `${CATS[sel[3]].color}1f` }}
         >
-          <span className="text-fg-muted self-start pl-1.5 font-mono text-[10px]">{sel[0]}</span>
+          <span className="text-fg-muted self-start pl-1.5 font-mono text-xs">{sel[0]}</span>
           <span className="text-fg-primary -mt-1 text-2xl font-light">{sel[1]}</span>
         </div>
         <div className="flex flex-col justify-center gap-1">
           <div className="text-fg-primary text-lg">{sel[2]}</div>
-          <div className="flex flex-wrap gap-x-4 gap-y-0.5 font-mono text-[11px]">
+          <div className="flex flex-wrap gap-x-4 gap-y-0.5 font-mono text-xs">
             <span className="text-fg-muted">
               类别 <span style={{ color: CATS[sel[3]].color }}>{CATS[sel[3]].label}</span>
             </span>
@@ -262,7 +259,7 @@ export function PeriodicTable() {
               >
                 <span className="flex h-full w-full flex-col items-center justify-center leading-none">
                   <span className="text-fg-disabled text-[6px]">{z}</span>
-                  <span className="text-fg-primary text-[10px] sm:text-xs">{sym}</span>
+                  <span className="text-fg-primary text-xs sm:text-xs">{sym}</span>
                 </span>
               </button>
             );
@@ -279,7 +276,7 @@ export function PeriodicTable() {
               key={c}
               aria-pressed={on}
               onClick={() => setActiveCat((cur) => (cur === c ? null : c))}
-              className="flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[10px] transition-colors"
+              className="flex items-center gap-1.5 border px-2 py-0.5 font-mono text-xs transition-colors"
               style={{
                 borderColor: on ? CATS[c].color : "var(--color-border-subtle)",
                 color: on ? CATS[c].color : "var(--color-fg-muted)",

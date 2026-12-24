@@ -1,5 +1,7 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import { CatalogAction } from "@/components/chrome/CatalogAction";
+import { PageHeader } from "@/components/chrome/PageHeader";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
 import PhilosophyQuiz from "@/subjects/philosophy/components/visualizations/PhilosophyQuiz";
 
 export const metadata: Metadata = {
@@ -9,22 +11,13 @@ export const metadata: Metadata = {
 
 export default function PhilosophyQuizPage() {
   return (
-    <div className="w-full px-6 py-12 sm:px-10 lg:px-16">
-      <header className="mb-8">
-        <p className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.42em] uppercase">
-          philosophy / concepts / quiz
-        </p>
-        <h1 className="font-display text-fg-primary text-[2rem] font-semibold tracking-tight md:text-[2.4rem]">
-          哲学<em className="text-accent-gold italic"> 测试</em>
-        </h1>
-        <p className="text-fg-secondary mt-3 max-w-2xl text-sm leading-relaxed">
-          10个经典思想实验，探索你对伦理、身份、知识和正义的根本立场。
-          没有正确答案——每个选择都揭示一种哲学传统。
-        </p>
-        <Link href="/philosophy/experiments" className="mt-3 inline-block underline">
-          阅读思想实验原文
-        </Link>
-      </header>
+    <div className={PAGE_FRAME_CLASS}>
+      <PageHeader
+        domain="philosophy"
+        title="哲学测试"
+        description="10个经典思想实验，探索你对伦理、身份、知识和正义的根本立场。没有正确答案——每个选择都揭示一种哲学传统。"
+        actions={<CatalogAction href="/philosophy/experiments">阅读思想实验原文</CatalogAction>}
+      />
 
       <PhilosophyQuiz />
 

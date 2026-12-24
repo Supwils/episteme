@@ -54,40 +54,40 @@ export function KnowledgeJourneyLibraryCard({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-fg-disabled text-[8px]">
+          <p className="text-fg-disabled text-xs">
             {journey.target.domainLabel} · L{journey.target.level} · {journey.totalMinutes}m
           </p>
-          <h4 className="text-fg-primary mt-1 text-[11px] leading-5">{journey.target.label}</h4>
+          <h4 className="text-fg-primary mt-1 text-xs leading-5">{journey.target.label}</h4>
         </div>
-        <span className="border-border-faint text-fg-muted shrink-0 border px-2 py-1 text-[8px]">
+        <span className="border-border-faint text-fg-muted shrink-0 border px-2 py-1 text-xs">
           {LIFECYCLE_LABELS[lifecycle]}
         </span>
       </div>
 
       <dl className="border-border-faint mt-3 grid grid-cols-2 border-t border-l">
         <div className="border-border-faint border-r border-b p-3">
-          <dt className="text-fg-disabled text-[8px]">核验清单</dt>
-          <dd className="text-fg-secondary mt-1 text-[9px]">
+          <dt className="text-fg-disabled text-xs">核验清单</dt>
+          <dd className="text-fg-secondary mt-1 text-xs">
             {EVIDENCE_LABELS[evidence.state]} · {evidence.recordedCount}/{evidence.possibleCount}
           </dd>
         </div>
         <div className="border-border-faint border-r border-b p-3">
-          <dt className="text-fg-disabled text-[8px]">最近更新</dt>
-          <dd className="text-fg-secondary mt-1 text-[9px]">{journey.updatedAt.slice(0, 10)}</dd>
+          <dt className="text-fg-disabled text-xs">最近更新</dt>
+          <dd className="text-fg-secondary mt-1 text-xs">{journey.updatedAt.slice(0, 10)}</dd>
         </div>
       </dl>
-      <p className="text-fg-muted mt-3 text-[9px] leading-5">
+      <p className="text-fg-muted mt-3 text-xs leading-5">
         <span className="text-fg-disabled">下一待办：</span>
         {evidence.nextTodo}
       </p>
 
       {diff && plan && !diff.current ? (
         <div className="border-border-faint mt-3 border-l pl-3">
-          <p className="text-fg-secondary text-[9px]">
+          <p className="text-fg-secondary text-xs">
             版本差异：+{diff.addedSteps.length} / -{diff.removedSteps.length} 步，硬依赖 +
             {diff.addedEdges.length} / -{diff.removedEdges.length}
           </p>
-          <p className="text-fg-disabled mt-1 text-[8px] leading-4">
+          <p className="text-fg-disabled mt-1 text-xs leading-4">
             迁移可保留 {diff.preservedCheckpointCount} 个仍在当前路线中的节点记录。
             {diff.removedSteps.length > 0 &&
               "移除步骤的笔记和核验记录会从本机档案中删除。需要保留时，请先导出路线档案。"}
@@ -96,7 +96,7 @@ export function KnowledgeJourneyLibraryCard({
             <button
               type="button"
               onClick={() => migrateSavedKnowledgeGapJourney(journey, plan)}
-              className="bg-fg-primary text-bg-base min-h-9 px-3 text-[9px]"
+              className="bg-fg-primary text-bg-base min-h-9 px-3 text-xs"
             >
               迁移当前路线
             </button>
@@ -104,7 +104,7 @@ export function KnowledgeJourneyLibraryCard({
               <button
                 type="button"
                 onClick={() => keepSavedKnowledgeGapJourney(journey, plan.version.fingerprint)}
-                className="border-border-faint text-fg-muted min-h-9 border px-3 text-[9px]"
+                className="border-border-faint text-fg-muted min-h-9 border px-3 text-xs"
               >
                 继续旧版
               </button>
@@ -118,30 +118,30 @@ export function KnowledgeJourneyLibraryCard({
           type="button"
           disabled={!plan}
           onClick={() => onOpen(journey.target.id, journey.totalMinutes)}
-          className="text-fg-primary hover:text-fg-secondary min-h-9 text-[9px] disabled:opacity-40"
+          className="text-fg-primary hover:text-fg-secondary min-h-9 text-xs disabled:opacity-40"
         >
           打开路线详情
         </button>
         <Link
           href={`/knowledge-graph?focus=${encodeURIComponent(journey.target.id)}&source=journey-library`}
-          className="text-fg-muted hover:text-fg-primary py-2 text-[9px]"
+          className="text-fg-muted hover:text-fg-primary py-2 text-xs"
         >
           在图谱中核对
         </Link>
         {confirmDelete ? (
           <span className="flex items-center gap-2 sm:ml-auto">
-            <span className="text-fg-muted text-[9px]">删除这条路线？</span>
+            <span className="text-fg-muted text-xs">删除这条路线？</span>
             <button
               type="button"
               onClick={() => removeKnowledgeGapJourney(journey.target.id)}
-              className="text-fg-secondary min-h-9 border-b border-current text-[9px]"
+              className="text-fg-secondary min-h-9 border-b border-current text-xs"
             >
               确认删除
             </button>
             <button
               type="button"
               onClick={() => setConfirmDelete(false)}
-              className="text-fg-muted min-h-9 text-[9px]"
+              className="text-fg-muted min-h-9 text-xs"
             >
               取消
             </button>
@@ -150,7 +150,7 @@ export function KnowledgeJourneyLibraryCard({
           <button
             type="button"
             onClick={() => setConfirmDelete(true)}
-            className="text-fg-disabled hover:text-fg-secondary min-h-9 text-[9px] sm:ml-auto"
+            className="text-fg-disabled hover:text-fg-secondary min-h-9 text-xs sm:ml-auto"
           >
             删除
           </button>

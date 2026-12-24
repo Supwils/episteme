@@ -33,13 +33,13 @@ export function KnowledgeBridgeFlowView({ snapshot }: { snapshot: KnowledgeCover
           <p className="text-fg-muted text-xs leading-5">
             {filteredTransitions.length} 次转接 · {flows.length} 个有向学科对
           </p>
-          <p className="text-fg-disabled mt-1 text-[10px] leading-4">
+          <p className="text-fg-disabled mt-1 text-xs leading-5">
             方向表示规范路径从前置节点走向下一阶段，不代表学科地位或单向因果。
           </p>
         </div>
         <div className="flex flex-wrap items-end gap-3">
           <div>
-            <span className="text-fg-disabled mb-1 block text-[9px]">发生阶段</span>
+            <span className="text-fg-disabled mb-1 block text-xs">发生阶段</span>
             <div className="border-border-faint flex border" role="group" aria-label="桥发生阶段">
               <BridgeLevelButton
                 label="全部"
@@ -56,7 +56,7 @@ export function KnowledgeBridgeFlowView({ snapshot }: { snapshot: KnowledgeCover
               ))}
             </div>
           </div>
-          <label className="text-fg-disabled text-[9px]">
+          <label className="text-fg-disabled text-xs">
             <span className="mb-1 block">证据方式</span>
             <select
               aria-label="桥证据方式"
@@ -64,7 +64,7 @@ export function KnowledgeBridgeFlowView({ snapshot }: { snapshot: KnowledgeCover
               onChange={(event) =>
                 setEvidenceMode((event.target.value || null) as CoverageEvidenceMode | null)
               }
-              className="border-border-faint bg-bg-base text-fg-secondary h-9 border px-2 text-[10px]"
+              className="border-border-faint bg-bg-base text-fg-secondary h-9 border px-2 text-xs"
             >
               <option value="">全部证据</option>
               {snapshot.evidenceModes.map((mode) => (
@@ -117,7 +117,7 @@ function BridgeLevelButton({
       aria-pressed={selected}
       onClick={onClick}
       style={selected ? { color: "var(--color-bg-base)" } : undefined}
-      className={`h-9 min-w-10 px-2 font-mono text-[10px] transition-colors motion-reduce:transition-none ${
+      className={`h-9 min-w-10 px-2 font-mono text-xs transition-colors motion-reduce:transition-none ${
         selected ? "bg-fg-primary" : "text-fg-muted hover:text-fg-primary"
       }`}
     >

@@ -1,130 +1,65 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
 import type { TimelineEvent } from "@/subjects/philosophy/lib/timeline-data";
-import { CATEGORY_ICONS, formatYear } from "@/subjects/philosophy/lib/timeline-data";
-import { PRODUCT_EASE } from "@/subjects/philosophy/lib/constants";
+import { formatYear } from "@/subjects/philosophy/lib/timeline-data";
 
-const SIGNIFICANCE_STYLES: Record<1 | 2 | 3, { dot: string; glow: string }> = {
-  1: { dot: "bg-accent-gold", glow: "shadow-[0_0_8px_rgba(200,164,90,0.5)]" },
-  2: { dot: "bg-accent-sage", glow: "shadow-[0_0_6px_rgba(122,170,138,0.35)]" },
-  3: { dot: "bg-fg-disabled", glow: "shadow-none" },
-};
-
-const SIGNIFICANCE_LABELS: Record<1 | 2 | 3, string> = {
-  1: "里程碑",
-  2: "重要",
-  3: "相关",
+const SIGNIFICANCE_DOT: Record<TimelineEvent["significance"], string> = {
+  1: "bg-brass",
+  2: "bg-verdigris",
+  3: "bg-fg-disabled",
 };
 
 export function TimelineCard({
   event,
-  index,
-  delay,
-  reduce,
+  side,
   onFigureClick,
   activeFigure,
 }: {
   event: TimelineEvent;
-  index: number;
-  delay: number;
-  reduce: boolean;
+  /** Which side of the centre line the card sits on from md up. */
+  side: "left" | "right";
   onFigureClick: (name: string) => void;
   activeFigure: string | null;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
-  const isLeft = index % 2 === 0;
-
-  const sigStyles = SIGNIFICANCE_STYLES[event.significance];
-
   return (
-    <div
-      ref={ref}
-      className={`relative mb-8 flex items-start pl-10 md:mb-10 md:pl-0 ${
-        isLeft ? "md:flex-row" : "md:flex-row-reverse"
-      }`}
-    >
+    <li className="relative mb-6 pl-10 md:mb-8 md:pl-0">
       <span
-        className={`absolute left-4 top-2 z-10 h-[11px] w-[11px] -translate-x-1/2 rounded-full border-2 border-bg-deep ${sigStyles.dot} ${sigStyles.glow} md:left-1/2`}
-        aria-hidden
+        aria-hidden="true"
+        className={`border-bg-deep absolute top-6 left-4 h-3 w-3 -translate-x-1/2 rounded-full border-2 md:left-1/2 ${SIGNIFICANCE_DOT[event.significance]}`}
       />
-
-      <motion.div
-        className={`w-full md:w-[calc(50%-2rem)] ${
-          isLeft ? "md:pr-0 md:mr-auto" : "md:pl-0 md:ml-auto"
+      <article
+        className={`border-border-faint bg-bg-panel border p-5 md:w-[calc(50%-2rem)] ${
+          side === "right" ? "md:ml-auto" : ""
         }`}
-        initial={{ opacity: 0, x: isLeft ? -24 : 24, y: 8 }}
-        animate={isInView ? { opacity: 1, x: 0, y: 0 } : {}}
-        transition={{
-          duration: reduce ? 0 : 0.55,
-          delay: reduce ? 0 : 0.05,
-          ease: PRODUCT_EASE,
-        }}
       >
-        <div className="border-border-faint bg-bg-near hover:bg-bg-elevated group border p-5 transition-colors duration-300">
-          <div className="mb-2 flex items-center gap-3">
-            <span
-              data-num
-              className="text-accent-gold font-mono text-xl font-semibold leading-none tracking-tight"
-            >
-              {formatYear(event.year)}
-            </span>
-
-            <span className="bg-bg-elevated text-fg-muted flex items-center gap-1 px-2 py-0.5 font-mono text-[9px] tracking-[0.2em]">
-              <span className="text-xs">{CATEGORY_ICONS[event.category]}</span>
-              {event.category}
-            </span>
-
-            {event.significance === 1 && (
-              <span className="text-accent-gold/60 font-mono text-[8px] tracking-[0.2em] uppercase">
-                ★ landmark
-              </span>
-            )}
-
-            {event.significance === 3 && (
-              <span className="text-fg-disabled font-mono text-[8px] tracking-[0.2em] uppercase">
-                {SIGNIFICANCE_LABELS[3]}
-              </span>
-            )}
+        <p className="text-fg-secondary flex flex-wrap items-baseline gap-x-3 text-sm">
+          <span className="text-brass-ink font-semibold tabular-nums">
+            {formatYear(event.year)}
+          </span>
+          <span>{event.category}</span>
+          {event.significance === 1 && <span>里程碑</span>}
+          {event.significance === 3 && <span>相关背景</span>}
+        </p>
+        <h3 className="font-display text-fg-primary mt-2 text-lg leading-snug font-semibold">
+          {event.title}
+        </h3>
+        <p className="text-fg-secondary mt-2 text-sm leading-relaxed">{event.description}</p>
+        {event.figures.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-2 text-sm">
+            <noscript>{event.figures.join("、")}</noscript>
+            {event.figures.map((name) => (
+              <button
+                key={name}
+                data-script-only
+                type="button"
+                aria-pressed={activeFigure === name}
+                onClick={() => onFigureClick(name)}
+                className="border-border-subtle text-fg-secondary hover:border-brass aria-pressed:border-brass aria-pressed:text-fg-primary min-h-11 border px-3 transition-colors"
+              >
+                {name}
+              </button>
+            ))}
           </div>
-
-          <h3 className="font-display text-fg-primary mb-2 text-base font-semibold leading-snug">
-            {event.title}
-          </h3>
-
-          <p className="text-fg-secondary mb-3 text-sm leading-relaxed">{event.description}</p>
-
-          {event.figures.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">
-              {event.figures.map((name) => {
-                const isActive = activeFigure === name;
-                return (
-                  <button
-                    key={name}
-                    onClick={() => onFigureClick(name)}
-                    className={`border px-2 py-0.5 font-mono text-[9px] tracking-[0.18em] transition-all duration-200 ${
-                      isActive
-                        ? "border-accent-sage/50 bg-accent-sage/10 text-accent-sage"
-                        : "border-fg-disabled/20 text-fg-muted hover:border-fg-disabled/40 hover:text-fg-secondary"
-                    }`}
-                  >
-                    {name}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </motion.div>
-
-      <div
-        className={`absolute top-[14px] hidden h-px w-8 bg-accent-gold/15 md:block ${
-          isLeft ? "right-1/2 mr-[6px]" : "left-1/2 ml-[6px]"
-        }`}
-        aria-hidden
-      />
-    </div>
+        )}
+      </article>
+    </li>
   );
 }

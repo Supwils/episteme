@@ -5,6 +5,8 @@ import {
   getTimelineChronology,
   getTimelinePreviews,
 } from "@/subjects/life-science/lib/timeline-events";
+import { PageHeader } from "@/components/chrome/PageHeader";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
 import { EvolutionTimeline } from "@/subjects/life-science/components/visualizations/EvolutionTimeline";
 import { TIMELINE_URL } from "@/subjects/life-science/lib/timeline-events/links";
 
@@ -23,15 +25,12 @@ export const metadata: Metadata = withCanonicalPath(TIMELINE_URL, {
 export default function TimelinePage() {
   const events = getTimelineChronology();
   return (
-    <div className="mx-auto w-full max-w-[90rem] min-w-0 px-5 py-10 sm:px-10 sm:py-16 lg:px-16">
-      <header className="border-border-faint mb-9 border-b pb-8 sm:mb-12">
-        <h1 className="font-display text-fg-primary text-[2.4rem] leading-tight tracking-tight md:text-[3.2rem]">
-          进化<em className="text-accent-green italic"> 时间线</em>
-        </h1>
-        <p className="text-fg-secondary mt-3 max-w-xl text-sm leading-relaxed">
-          从地球诞生到早期文明，按时间阅读 {events.length} 个生命演化事件。
-        </p>
-      </header>
+    <div className={PAGE_FRAME_CLASS}>
+      <PageHeader
+        domain="life-science"
+        title="进化时间线"
+        description={`从地球诞生到早期文明，按时间先后排列 ${events.length} 个生命演化事件。先在图上定位，再到下面的列表里读细节。`}
+      />
 
       <section className="mb-12" aria-labelledby="timeline-chart">
         <h2 id="timeline-chart" className="text-fg-primary mb-4 scroll-mt-24 text-lg font-semibold">
@@ -56,9 +55,7 @@ export default function TimelinePage() {
                 href={`/life-science/timeline/${event.id}`}
                 className="group border-border-faint bg-bg-near hover:bg-bg-elevated focus-visible:outline-accent-green grid gap-1 border p-4 focus-visible:outline-2 focus-visible:outline-offset-2 sm:grid-cols-[9rem_1fr] sm:gap-4"
               >
-                <span className="text-fg-secondary mt-1 font-mono text-xs tabular-nums">
-                  {event.era}
-                </span>
+                <span className="text-fg-secondary mt-1 text-sm tabular-nums">{event.era}</span>
                 <div>
                   <h3 className="font-display text-fg-primary group-hover:text-accent-green mb-1 text-lg leading-snug font-semibold motion-safe:transition-colors">
                     {event.event}

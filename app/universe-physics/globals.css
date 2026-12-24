@@ -224,6 +224,10 @@
   --color-fg-disabled: #858b9c;
   --color-border-faint: rgba(255, 255, 255, 0.08);
   --color-border-subtle: rgba(255, 255, 255, 0.14);
+  --color-border-strong: rgba(255, 255, 255, 0.2);
+  --brass-ink: #c39a45;
+  --color-bg-floating: #1e2a3d;
+  --color-accent-gold: #c39a45;
   position: fixed;
   inset: 0;
   z-index: 30;
@@ -264,6 +268,10 @@
     --color-fg-disabled: inherit;
     --color-border-faint: inherit;
     --color-border-subtle: inherit;
+    --color-border-strong: inherit;
+    --brass-ink: inherit;
+    --color-bg-floating: inherit;
+    --color-accent-gold: inherit;
   }
 }
 
@@ -300,6 +308,11 @@
 .physics-root:has([data-section="universe"], [data-section="physics"]) > [data-skip-target] {
   flex: 1;
   min-height: 0;
+}
+
+/* A 3D tier fills the screen; its navigation stays in the header. */
+.physics-root:has([data-section="universe"], [data-section="physics"]) > [data-domain-footer] {
+  display: none;
 }
 
 .physics-root [data-section="universe"],

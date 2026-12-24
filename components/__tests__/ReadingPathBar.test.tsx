@@ -170,9 +170,9 @@ it("renders the directory as chapter list items with one spoken chapter number",
   render(
     await ReadingPathPage({ params: Promise.resolve({ slug: "from-learning-to-comparison" }) })
   );
-  const list = screen.getByRole("list");
+  const list = screen.getByRole("list", { name: "章节目录" });
   expect(Array.from(list.children)).toEqual(within(list).getAllByRole("listitem"));
-  const firstChapter = within(list).getByRole("link", { name: /^第 1 章 什么是学习/ });
+  const firstChapter = within(list).getByRole("link", { name: /^第 1 章：\s*什么是学习/ });
   expect(firstChapter.getAttribute("href")).toBe(
     "/education/learning-foundations/what-is-learning?path=from-learning-to-comparison&step=1"
   );

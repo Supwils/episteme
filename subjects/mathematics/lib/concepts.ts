@@ -36,14 +36,3 @@ export function getAllMathConcepts(): MathConcept[] {
   cachedConcepts = loadAllContent(CONCEPTS_DIR, conceptBySlugCache, toConcept);
   return cachedConcepts;
 }
-
-export function getMathConceptsByField(): Record<string, MathConcept[]> {
-  const all = getAllMathConcepts();
-  const grouped: Record<string, MathConcept[]> = {};
-  for (const concept of all) {
-    const field = concept.field || "其他";
-    if (!grouped[field]) grouped[field] = [];
-    grouped[field].push(concept);
-  }
-  return grouped;
-}

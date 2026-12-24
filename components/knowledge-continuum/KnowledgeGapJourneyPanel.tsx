@@ -61,10 +61,10 @@ export function KnowledgeGapJourneyPanel({
       >
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <div>
-            <p className="text-fg-muted text-[10px]" id="journey-title">
+            <p className="text-fg-muted text-xs" id="journey-title">
               路线档案与学习证据
             </p>
-            <p className="text-fg-disabled mt-1 max-w-3xl text-[9px] leading-5">
+            <p className="text-fg-disabled mt-1 max-w-3xl text-xs leading-5">
               保存后会在本机记录当前关系版本、步骤和硬依赖。阅读、练习、复述与来源核验仅作为证据，不会自动写入“已掌握”。
             </p>
             {oldest && (
@@ -77,7 +77,7 @@ export function KnowledgeGapJourneyPanel({
           <button
             type="button"
             onClick={() => saveKnowledgeGapJourney(plan, oldest)}
-            className="bg-fg-primary text-bg-base min-h-10 px-4 text-[10px]"
+            className="bg-fg-primary text-bg-base min-h-10 px-4 text-xs"
           >
             {oldest ? "替换并保存" : "保存为学习路线"}
           </button>
@@ -95,21 +95,21 @@ export function KnowledgeGapJourneyPanel({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-fg-muted text-[10px]" id="journey-title">
+            <p className="text-fg-muted text-xs" id="journey-title">
               路线档案与学习证据
             </p>
-            <span className="border-border-faint text-fg-disabled border px-2 py-1 font-mono text-[8px]">
+            <span className="border-border-faint text-fg-disabled border px-2 py-1 font-mono text-xs">
               {diff?.current ? "当前版本" : "历史快照"}
             </span>
           </div>
-          <p className="text-fg-disabled mt-1 text-[9px] leading-5">
+          <p className="text-fg-disabled mt-1 text-xs leading-5">
             保存于 {journey.capturedAt.slice(0, 10)} · {journey.steps.length} 步 ·{" "}
             {journey.totalMinutes}m · 已记录 {recordedEvidenceCount} 项证据
           </p>
         </div>
         <div className="max-w-xl text-right">
           <p
-            className="text-fg-disabled font-mono text-[8px] leading-4"
+            className="text-fg-disabled font-mono text-xs leading-4"
             title={releaseLabel(journey.relationReleases)}
           >
             {releaseLabel(journey.relationReleases)}
@@ -120,7 +120,7 @@ export function KnowledgeGapJourneyPanel({
             <button
               type="button"
               onClick={() => updateSavedKnowledgeGapJourneyBudget(journey, plan)}
-              className="border-border-faint text-fg-muted hover:text-fg-primary mt-2 min-h-9 border px-3 text-[9px]"
+              className="border-border-faint text-fg-muted hover:text-fg-primary mt-2 min-h-9 border px-3 text-xs"
             >
               同步为 {plan.totalMinutes} 分钟
             </button>
@@ -132,12 +132,12 @@ export function KnowledgeGapJourneyPanel({
         <div className="border-border-faint bg-bg-base mt-4 border p-4" role="status">
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
             <div>
-              <p className="text-fg-primary text-[10px]">
+              <p className="text-fg-primary text-xs">
                 {diff.decision === "keep-previous"
                   ? "你已选择继续旧版路线"
                   : "检测到新的路线版本，旧快照尚未改写"}
               </p>
-              <p className="text-fg-muted mt-1 text-[9px] leading-5">
+              <p className="text-fg-muted mt-1 text-xs leading-5">
                 新增 {diff.addedSteps.length} 步，移除 {diff.removedSteps.length} 步；硬依赖新增{" "}
                 {diff.addedEdges.length} 条、移除 {diff.removedEdges.length} 条。
                 {diff.statusChanged
@@ -146,24 +146,24 @@ export function KnowledgeGapJourneyPanel({
                 {diff.releasesChanged ? " 关系发布版本也已变化。" : ""}
               </p>
               {diff.addedSteps.length > 0 ? (
-                <p className="text-fg-muted mt-2 text-[9px] leading-5">
+                <p className="text-fg-muted mt-2 text-xs leading-5">
                   <span className="text-fg-secondary">新增：</span>
                   {diff.addedSteps.map((step) => step.label).join("、")}
                 </p>
               ) : null}
               {diff.removedSteps.length > 0 ? (
-                <p className="text-fg-muted mt-1 text-[9px] leading-5">
+                <p className="text-fg-muted mt-1 text-xs leading-5">
                   <span className="text-fg-secondary">移除：</span>
                   {diff.removedSteps.map((step) => step.label).join("、")}
                 </p>
               ) : null}
-              <p className="text-fg-disabled mt-2 text-[9px]">
+              <p className="text-fg-disabled mt-2 text-xs">
                 迁移会保留 {diff.preservedCheckpointCount} 个仍在路线中的节点证据。
                 {diff.removedSteps.length > 0 &&
                   "移除步骤的笔记和核验记录会从本机档案中删除。需要保留时，请先导出路线档案。"}
               </p>
               {diff.releasesChanged ? (
-                <p className="text-fg-disabled mt-1 font-mono text-[8px] leading-4">
+                <p className="text-fg-disabled mt-1 font-mono text-xs leading-5">
                   快照 {releaseLabel(journey.relationReleases)}
                   <br />
                   当前 {releaseLabel(plan.version.relationReleases)}
@@ -174,7 +174,7 @@ export function KnowledgeGapJourneyPanel({
               <button
                 type="button"
                 onClick={() => migrateSavedKnowledgeGapJourney(journey, plan)}
-                className="bg-fg-primary text-bg-base min-h-10 px-3 text-[9px]"
+                className="bg-fg-primary text-bg-base min-h-10 px-3 text-xs"
               >
                 迁移到当前路线
               </button>
@@ -182,7 +182,7 @@ export function KnowledgeGapJourneyPanel({
                 <button
                   type="button"
                   onClick={() => keepSavedKnowledgeGapJourney(journey, plan.version.fingerprint)}
-                  className="border-border-faint text-fg-muted hover:text-fg-primary min-h-10 border px-3 text-[9px]"
+                  className="border-border-faint text-fg-muted hover:text-fg-primary min-h-10 border px-3 text-xs"
                 >
                   继续旧版路线
                 </button>
@@ -211,7 +211,7 @@ export function KnowledgeGapJourneyPanel({
           ))}
         </ol>
       ) : (
-        <p className="text-fg-muted mt-4 text-[10px]">这个快照没有待补步骤。</p>
+        <p className="text-fg-muted mt-4 text-xs">这个快照没有待补步骤。</p>
       )}
     </section>
   );

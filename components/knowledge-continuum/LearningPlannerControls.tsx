@@ -53,7 +53,7 @@ export function LearningPlannerControls({
                 aria-pressed={active}
                 onClick={() => onModeChange(item)}
                 style={active ? { color: "var(--color-bg-base)" } : undefined}
-                className={`h-10 min-w-28 px-3 text-[11px] transition-colors motion-reduce:transition-none ${
+                className={`h-10 min-w-28 px-3 text-xs transition-colors motion-reduce:transition-none ${
                   active ? "bg-fg-primary" : "text-fg-muted hover:text-fg-primary"
                 }`}
               >
@@ -65,7 +65,7 @@ export function LearningPlannerControls({
       </div>
 
       <div className="border-border-faint grid gap-4 border-b px-4 py-5 sm:px-6 lg:grid-cols-[minmax(180px,0.7fr)_minmax(260px,1.3fr)_auto] lg:items-end">
-        <label className="text-fg-muted text-[10px]">
+        <label className="text-fg-muted text-xs">
           <span className="mb-1.5 block">从哪里开始</span>
           <select
             aria-label="学习起点"
@@ -84,7 +84,7 @@ export function LearningPlannerControls({
         </label>
 
         {mode === "curated" ? (
-          <label className="text-fg-muted text-[10px]">
+          <label className="text-fg-muted text-xs">
             <span className="mb-1.5 block">想回答什么问题</span>
             <select
               aria-label="目标问题"
@@ -115,7 +115,7 @@ export function LearningPlannerControls({
         )}
 
         <div>
-          <span className="text-fg-muted mb-1.5 block text-[10px]">本次可用时间</span>
+          <span className="text-fg-muted mb-1.5 block text-xs">本次可用时间</span>
           <div className="border-border-faint flex border" role="group" aria-label="学习时间">
             {LEARNING_PLAN_DURATIONS.map((duration) => {
               const active = duration.minutes === selection.minutes;
@@ -129,7 +129,7 @@ export function LearningPlannerControls({
                     onSelectionChange({ minutes: duration.minutes as LearningPlanMinutes })
                   }
                   style={active ? { color: "var(--color-bg-base)" } : undefined}
-                  className={`h-11 min-w-20 px-3 font-mono text-[10px] transition-colors motion-reduce:transition-none ${
+                  className={`h-11 min-w-20 px-3 font-mono text-xs transition-colors motion-reduce:transition-none ${
                     active ? "bg-fg-primary" : "text-fg-muted hover:text-fg-primary"
                   }`}
                 >

@@ -7,7 +7,6 @@ const MAX_TRAIL = 150;
 export interface Body {
   id: string;
   name: string;
-  nameEn: string;
   color: string;
   radius: number;
   mass: number;
@@ -25,7 +24,6 @@ export function createDefaultBodies(): Body[] {
     {
       id: "sun",
       name: "太阳",
-      nameEn: "Sun",
       color: "#fbbf24",
       radius: 14,
       mass: sunMass,
@@ -38,7 +36,6 @@ export function createDefaultBodies(): Body[] {
     {
       id: "earth",
       name: "地球",
-      nameEn: "Earth",
       color: "#3b82f6",
       radius: 6,
       mass: 5.9722e24,
@@ -51,7 +48,6 @@ export function createDefaultBodies(): Body[] {
     {
       id: "mars",
       name: "火星",
-      nameEn: "Mars",
       color: "#f87171",
       radius: 4,
       mass: 6.4169e23,

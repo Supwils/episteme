@@ -1,8 +1,13 @@
 import { notFound } from "next/navigation";
 import { OfflineArticle } from "@/components/article/OfflineArticle";
 import { AtlasPhoto } from "@/components/world-cuisine/AtlasPhoto";
-import { AtlasBreadcrumb, AtlasLinks } from "@/components/world-cuisine/AtlasNavigation";
+import {
+  AtlasBreadcrumb,
+  AtlasHeading,
+  AtlasLinks,
+} from "@/components/world-cuisine/AtlasNavigation";
 import { RecipeSection } from "@/components/world-cuisine/RecipeSection";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
 import styles from "@/components/world-cuisine/atlas.module.css";
 import { CUISINE_RECIPES } from "@/content/world-cuisine/recipes";
 import { CUISINE_SOURCES, FOOD_REFERENCE } from "@/content/world-cuisine/sources";
@@ -55,7 +60,7 @@ export default async function DishPage({ params }: PageProps) {
   const nearby = group.dishes.filter((item) => item.slug !== slug).slice(0, 5);
   const sources = CUISINE_SOURCES[cuisine.slug] ?? [FOOD_REFERENCE];
   return (
-    <article className={styles.shell}>
+    <article className={`${PAGE_FRAME_CLASS} ${styles.shell}`}>
       <OfflineArticle url={dishHref(slug)} />
       <AtlasBreadcrumb
         items={[
@@ -64,14 +69,13 @@ export default async function DishPage({ params }: PageProps) {
           { label: dish.name },
         ]}
       />
-      <header className={styles.pageHeading}>
-        <h1>{dish.name}</h1>
+      <AtlasHeading title={dish.name}>
         {dish.nativeName ? (
           <p className={styles.nativeName} dir="auto">
             {dish.nativeName}
           </p>
         ) : null}
-      </header>
+      </AtlasHeading>
       <div className={styles.detail}>
         <div className={styles.prose}>
           <h2>菜品辨识</h2>

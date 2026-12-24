@@ -307,8 +307,7 @@ export const MODERN_AND_CONTEMPORARY_EVENTS: TimelineEvent[] = [
   {
     year: 1976,
     title: "诺齐克发表《无政府、国家与乌托邦》",
-    description:
-      "诺齐克以「权利至上论」回应罗尔斯，主张最小国家，开启了自由主义内部的左右之争。",
+    description: "诺齐克以「权利至上论」回应罗尔斯，主张最小国家，开启了自由主义内部的左右之争。",
     era: "当代",
     category: "著作",
     figures: ["诺齐克 Nozick"],
@@ -366,12 +365,11 @@ export const MODERN_AND_CONTEMPORARY_EVENTS: TimelineEvent[] = [
   },
   {
     year: 1995,
-    title: "丹内特发表《意识的解释》",
-    description:
-      "丹内特以多重草稿模型挑战笛卡尔剧场，从自然主义立场消解意识的「困难问题」。",
+    title: "丹尼特发表《意识的解释》",
+    description: "丹尼特以多重草稿模型挑战笛卡尔剧场，从自然主义立场消解意识的「困难问题」。",
     era: "当代",
     category: "著作",
-    figures: ["丹内特 Dennett"],
+    figures: ["丹尼特 Dennett"],
     significance: 2,
   },
   {

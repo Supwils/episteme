@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PageHeader } from "@/components/chrome/PageHeader";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
 import { COSMOLOGY_ERAS } from "@/subjects/cosmology/lib/eras";
 import { CosmicTimeline } from "@/subjects/cosmology/components/visualizations/CosmicTimeline";
 
@@ -15,25 +16,12 @@ export const metadata: Metadata = {
 
 export default function CosmologyTimelinePage() {
   return (
-    <div className="min-h-screen px-6 py-12 sm:px-10 lg:px-16">
-      <nav className="mb-8">
-        <Link href="/cosmology" className="text-accent-blue text-sm hover:underline">
-          ← 返回宇宙学
-        </Link>
-      </nav>
-
-      <header className="mb-12">
-        <p className="text-accent-blue mb-4 text-xs tracking-[0.32em] uppercase">时间线</p>
-        <h1
-          className="text-fg-primary mb-4 text-4xl font-bold md:text-5xl"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          宇宙时间线
-        </h1>
-        <p className="text-fg-secondary max-w-2xl text-lg">
-          从早期宇宙到今天，约138亿年演化史的线索。年龄依基准宇宙学模型推断；各阶段可以重叠，节点间距不代表时长。
-        </p>
-      </header>
+    <div className={PAGE_FRAME_CLASS}>
+      <PageHeader
+        domain="cosmology"
+        title="时间线"
+        description="从大爆炸到今天约 138 亿年。年龄按基准宇宙学模型推算，各阶段可以重叠，节点之间的距离不代表时间长短。"
+      />
 
       <section className="mb-16">
         <CosmicTimeline />
@@ -45,8 +33,8 @@ export default function CosmologyTimelinePage() {
           {COSMOLOGY_ERAS.map((era) => (
             <div key={era.id} className="relative pl-12">
               <div className="border-bg-deep bg-accent-blue absolute top-2 left-2.5 h-3 w-3 rounded-full border-2" />
-              <div className="border-border-faint bg-bg-near rounded-xl border p-6">
-                <p className="text-accent-blue mb-1 text-xs">{era.timeRange}</p>
+              <div className="border-border-faint bg-bg-near border p-6">
+                <p className="text-fg-secondary mb-1 text-sm">{era.timeRange}</p>
                 <h2 className="text-fg-primary mb-2 text-xl font-bold">
                   {era.name.primary}
                   <span className="text-fg-muted ml-2 text-sm">{era.name.english}</span>
@@ -56,7 +44,7 @@ export default function CosmologyTimelinePage() {
                   {era.keyEvents.map((event, i) => (
                     <span
                       key={i}
-                      className="bg-fg-disabled/15 text-fg-muted rounded-full px-2 py-1 text-xs"
+                      className="border-border-subtle text-fg-secondary border px-2 py-1 text-xs"
                     >
                       {event}
                     </span>

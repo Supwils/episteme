@@ -40,9 +40,7 @@ export function WritingSystemTimeline() {
       data-testid="writing-system-timeline"
     >
       <header className="border-border-faint border-b px-4 py-5 sm:px-6">
-        <p className="text-fg-disabled font-mono text-[10px] tracking-[0.2em] uppercase">
-          Infrastructure Lab · 4/5
-        </p>
+        <p className="text-fg-disabled text-xs">Infrastructure Lab · 4/5</p>
         <h2 id="writing-timeline-title" className="text-fg-primary mt-1 text-xl font-medium">
           全球文字系统时间轴
         </h2>
@@ -53,9 +51,7 @@ export function WritingSystemTimeline() {
 
       <div className="border-border-faint grid gap-4 border-b p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_240px] lg:items-end">
         <div>
-          <p className="text-fg-disabled mb-2 font-mono text-[10px] tracking-[0.18em] uppercase">
-            关系类型
-          </p>
+          <p className="text-fg-disabled mb-2 text-xs">关系类型</p>
           <div className="flex flex-wrap gap-px" role="group" aria-label="文字系统关系筛选">
             {(["all", ...Object.keys(WRITING_RELATION_LABELS)] as RelationFilter[]).map((value) => {
               const active = relation === value;
@@ -114,9 +110,7 @@ export function WritingSystemTimeline() {
               aria-labelledby={`writing-era-${era.id}`}
             >
               <div className="min-h-28">
-                <p className="text-fg-disabled font-mono text-[10px] tracking-[0.16em] uppercase">
-                  {era.span}
-                </p>
+                <p className="text-fg-disabled text-xs">{era.span}</p>
                 <h3
                   id={`writing-era-${era.id}`}
                   className="text-fg-primary mt-1 text-base font-medium"
@@ -143,13 +137,13 @@ export function WritingSystemTimeline() {
                           boxShadow: active ? `inset 3px 0 0 ${color}` : undefined,
                         }}
                       >
-                        <span className="font-mono text-[10px]" style={{ color }}>
+                        <span className="font-mono text-xs" style={{ color }}>
                           {event.dateLabel}
                         </span>
                         <span className="text-fg-primary mt-1 block text-sm leading-5 font-medium">
                           {event.title}
                         </span>
-                        <span className="text-fg-disabled mt-1 block text-[11px]">
+                        <span className="text-fg-disabled mt-1 block text-xs">
                           {event.region} · {WRITING_RELATION_LABELS[event.relation]}
                         </span>
                       </button>
@@ -170,10 +164,7 @@ export function WritingSystemTimeline() {
         <article className="border-border-faint border-t p-4 sm:p-6" aria-live="polite">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)]">
             <div>
-              <p
-                className="font-mono text-[10px] tracking-[0.16em] uppercase"
-                style={{ color: RELATION_COLORS[selected.relation] }}
-              >
+              <p className="text-xs" style={{ color: RELATION_COLORS[selected.relation] }}>
                 {selected.dateLabel} · {selected.region}
               </p>
               <h3 className="text-fg-primary mt-1 text-lg font-medium">

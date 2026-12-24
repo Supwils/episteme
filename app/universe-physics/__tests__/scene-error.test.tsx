@@ -5,6 +5,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import PhysicsSceneError from "@/app/universe-physics/universe/earth/error";
 import CosmologyTierError from "@/app/cosmology/universe/[tier]/error";
 
+const router = vi.hoisted(() => ({ refresh: vi.fn() }));
+vi.mock("next/navigation", () => ({ useRouter: () => router }));
+
 afterEach(() => {
   cleanup();
 });
@@ -20,14 +23,16 @@ describe("3D scene error boundaries", () => {
     expect(reset).toHaveBeenCalledTimes(1);
   });
 
-  it("keeps the cosmology tier failure on a dark card without the raw message", () => {
+  it("shows the shared failure page for a cosmology tier without the raw message", () => {
     const reset = vi.fn();
     render(<CosmologyTierError error={new Error("ENOENT /secret/path")} reset={reset} />);
     expect(screen.queryByText(/ENOENT|secret/)).toBeNull();
-    expect(screen.getByRole("heading", { name: "尺度页面加载失败" }).className).toContain(
-      "text-white"
+    expect(screen.getByRole("heading", { name: "出了点问题" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "返回宇宙学" }).getAttribute("href")).toBe(
+      "/cosmology"
     );
     fireEvent.click(screen.getByRole("button", { name: "重试" }));
+    expect(router.refresh).toHaveBeenCalledTimes(1);
     expect(reset).toHaveBeenCalledTimes(1);
   });
 });

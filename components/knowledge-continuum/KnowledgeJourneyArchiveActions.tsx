@@ -114,14 +114,14 @@ export function KnowledgeJourneyArchiveActions({
           type="button"
           disabled={!hasArchiveData}
           onClick={exportArchive}
-          className="border-border-faint text-fg-muted hover:text-fg-primary h-9 border px-3 text-[10px] disabled:opacity-40"
+          className="border-border-faint text-fg-muted hover:text-fg-primary h-9 border px-3 text-xs disabled:opacity-40"
         >
           导出路线档案
         </button>
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="border-border-faint text-fg-muted hover:text-fg-primary h-9 border px-3 text-[10px]"
+          className="border-border-faint text-fg-muted hover:text-fg-primary h-9 border px-3 text-xs"
         >
           导入路线档案
         </button>
@@ -156,7 +156,7 @@ export function KnowledgeJourneyArchiveActions({
         {journeys.length > 0 ? (
           confirmReset ? (
             <span className="flex flex-wrap items-center gap-2">
-              <span className="text-fg-muted text-[10px]">清空全部 {journeys.length} 条路线？</span>
+              <span className="text-fg-muted text-xs">清空全部 {journeys.length} 条路线？</span>
               <button
                 type="button"
                 onClick={() => {
@@ -164,14 +164,14 @@ export function KnowledgeJourneyArchiveActions({
                   setConfirmReset(false);
                   closePreview();
                 }}
-                className="text-fg-secondary hover:text-fg-primary h-9 border-b border-current text-[10px]"
+                className="text-fg-secondary hover:text-fg-primary h-9 border-b border-current text-xs"
               >
                 确认清空
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmReset(false)}
-                className="text-fg-muted hover:text-fg-primary h-9 text-[10px]"
+                className="text-fg-muted hover:text-fg-primary h-9 text-xs"
               >
                 取消
               </button>
@@ -180,14 +180,14 @@ export function KnowledgeJourneyArchiveActions({
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="text-fg-muted hover:text-fg-primary h-9 px-2 text-[10px]"
+              className="text-fg-muted hover:text-fg-primary h-9 px-2 text-xs"
             >
               清空全部路线
             </button>
           )
         ) : null}
         {importError ? (
-          <span role="alert" className="text-fg-secondary text-[10px]">
+          <span role="alert" className="text-fg-secondary text-xs">
             {ERROR_LABELS[importError]}
           </span>
         ) : null}
@@ -195,8 +195,8 @@ export function KnowledgeJourneyArchiveActions({
 
       {incoming && preview ? (
         <div className="border-border-faint bg-bg-base mt-4 border p-4" role="status">
-          <p className="text-fg-primary text-[10px]">导入前预览</p>
-          <p className="text-fg-muted mt-1 text-[9px] leading-5">
+          <p className="text-fg-primary text-xs">导入前预览</p>
+          <p className="text-fg-muted mt-1 text-xs leading-5">
             文件含 {preview.incomingCount} 条路线：新增 {preview.newCount} 条，冲突{" "}
             {preview.conflicts.length} 条；确认后本机共有 {preview.projectedCount} 条。
             {preview.droppedCount > 0
@@ -204,13 +204,13 @@ export function KnowledgeJourneyArchiveActions({
               : ""}
           </p>
           {incoming.comparison ? (
-            <p className="text-fg-muted mt-1 text-[9px] leading-5">
+            <p className="text-fg-muted mt-1 text-xs leading-5">
               档案含双路线核对记录 {incoming.comparison.checkedIds.length}{" "}
               项，导入后覆盖本机核对记录。
             </p>
           ) : null}
           {snapshotPreview ? (
-            <p className="text-fg-muted mt-1 text-[9px] leading-5">
+            <p className="text-fg-muted mt-1 text-xs leading-5">
               档案含服务实验快照 {incoming.serviceLabSnapshots.length} 份，其中新增{" "}
               {snapshotPreview.addedCount} 份；重复时优先使用本机版本。
               {snapshotPreview.discardedIncomingCount > 0
@@ -221,12 +221,12 @@ export function KnowledgeJourneyArchiveActions({
                 : ""}
             </p>
           ) : null}
-          <p className="text-fg-disabled mt-1 text-[9px] leading-5">
+          <p className="text-fg-disabled mt-1 text-xs leading-5">
             导入只更新路线、核对记录与实验快照，不会改动「已掌握」档案。
           </p>
           {preview.conflicts.length > 0 ? (
             <>
-              <p className="text-fg-disabled mt-2 text-[9px] leading-5">
+              <p className="text-fg-disabled mt-2 text-xs leading-5">
                 冲突目标：{preview.conflicts.map((journey) => journey.target.label).join("、")}
               </p>
               <div className="mt-3 flex flex-wrap gap-2" aria-label="路线冲突处理方式">
@@ -234,7 +234,7 @@ export function KnowledgeJourneyArchiveActions({
                   type="button"
                   aria-pressed={resolution === "keep-existing"}
                   onClick={() => setResolution("keep-existing")}
-                  className={`min-h-9 border px-3 text-[9px] ${
+                  className={`min-h-9 border px-3 text-xs ${
                     resolution === "keep-existing"
                       ? "border-fg-secondary text-fg-primary"
                       : "border-border-faint text-fg-muted"
@@ -246,7 +246,7 @@ export function KnowledgeJourneyArchiveActions({
                   type="button"
                   aria-pressed={resolution === "replace-existing"}
                   onClick={() => setResolution("replace-existing")}
-                  className={`min-h-9 border px-3 text-[9px] ${
+                  className={`min-h-9 border px-3 text-xs ${
                     resolution === "replace-existing"
                       ? "border-fg-secondary text-fg-primary"
                       : "border-border-faint text-fg-muted"
@@ -270,14 +270,14 @@ export function KnowledgeJourneyArchiveActions({
                 }
                 closePreview();
               }}
-              className="bg-fg-primary text-bg-base min-h-9 px-3 text-[9px]"
+              className="bg-fg-primary text-bg-base min-h-9 px-3 text-xs"
             >
               确认导入
             </button>
             <button
               type="button"
               onClick={closePreview}
-              className="border-border-faint text-fg-muted min-h-9 border px-3 text-[9px]"
+              className="border-border-faint text-fg-muted min-h-9 border px-3 text-xs"
             >
               取消
             </button>

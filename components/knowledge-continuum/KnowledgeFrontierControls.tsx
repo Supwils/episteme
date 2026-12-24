@@ -47,7 +47,7 @@ export function KnowledgeFrontierControls({
               aria-pressed={active}
               onClick={() => onStatusChange(item)}
               style={active ? { color: "var(--color-bg-base)" } : undefined}
-              className={`h-10 px-3 text-[10px] ${
+              className={`h-10 px-3 text-xs ${
                 active ? "bg-fg-primary" : "text-fg-muted hover:text-fg-primary"
               }`}
             >
@@ -56,7 +56,7 @@ export function KnowledgeFrontierControls({
           );
         })}
       </div>
-      <label className="text-fg-muted text-[10px]">
+      <label className="text-fg-muted text-xs">
         <span className="mb-1 block">学科</span>
         <select
           aria-label="知识前沿学科筛选"
@@ -64,7 +64,7 @@ export function KnowledgeFrontierControls({
           onChange={(event) =>
             onDomainChange((event.target.value || undefined) as CoverageDomainId | undefined)
           }
-          className="border-border-faint bg-bg-base text-fg-primary h-10 border px-2 text-[10px]"
+          className="border-border-faint bg-bg-base text-fg-primary h-10 border px-2 text-xs"
         >
           <option value="">全部学科</option>
           {(Object.keys(COVERAGE_DOMAIN_META) as CoverageDomainId[]).map((id) => (
@@ -74,7 +74,7 @@ export function KnowledgeFrontierControls({
           ))}
         </select>
       </label>
-      <label className="text-fg-muted text-[10px]">
+      <label className="text-fg-muted text-xs">
         <span className="mb-1 block">阶段</span>
         <select
           aria-label="知识前沿阶段筛选"
@@ -84,7 +84,7 @@ export function KnowledgeFrontierControls({
               event.target.value ? (Number(event.target.value) as KnowledgeLevel) : undefined
             )
           }
-          className="border-border-faint bg-bg-base text-fg-primary h-10 border px-2 text-[10px]"
+          className="border-border-faint bg-bg-base text-fg-primary h-10 border px-2 text-xs"
         >
           <option value="">L1–L5</option>
           {KNOWLEDGE_LEVELS.map((item) => (
@@ -94,14 +94,14 @@ export function KnowledgeFrontierControls({
           ))}
         </select>
       </label>
-      <label className="text-fg-muted min-w-52 flex-1 text-[10px]">
+      <label className="text-fg-muted min-w-52 flex-1 text-xs">
         <span className="mb-1 block">在当前状态中查找</span>
         <input
           type="search"
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
           placeholder="概念、人物、方法或关键词"
-          className="border-border-faint bg-bg-base text-fg-primary placeholder:text-fg-disabled h-10 w-full border px-3 text-[10px]"
+          className="border-border-faint bg-bg-base text-fg-primary placeholder:text-fg-disabled h-10 w-full border px-3 text-xs"
         />
       </label>
     </div>

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 type ScaleObjectSpec = {
   id: string;
@@ -258,7 +259,7 @@ type DetailCardProps = {
 };
 
 function DetailCard({ obj, onClose }: DetailCardProps) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   return (
     <motion.div
       initial={reduce ? false : { opacity: 0, y: 16 }}
@@ -269,7 +270,7 @@ function DetailCard({ obj, onClose }: DetailCardProps) {
     >
       <button
         onClick={onClose}
-        className="hover:text-fg-primary text-fg-muted absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full bg-[var(--input-bg)] text-sm transition-colors hover:bg-[var(--hover-bg)]"
+        className="hover:text-fg-primary text-fg-muted absolute top-1 right-1 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--input-bg)] text-sm transition-colors hover:bg-[var(--hover-bg)]"
         aria-label="关闭"
       >
         ✕
@@ -295,7 +296,7 @@ function DetailCard({ obj, onClose }: DetailCardProps) {
 }
 
 export function ScaleOfUniverse() {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const [exponent, setExponent] = useState(0);
   const [detailsOpen, setDetailsOpen] = useState(false);
 
@@ -375,11 +376,11 @@ export function ScaleOfUniverse() {
               setDetailsOpen(true);
               setExponent(obj.exponent);
             }}
-            className="rounded-full border px-3 py-1.5 text-xs font-medium transition-all"
+            className="min-h-11 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
             style={{
-              borderColor: obj.id === closest.id ? `${obj.color}60` : "rgba(255,255,255,0.06)",
-              backgroundColor: obj.id === closest.id ? `${obj.color}15` : "rgba(255,255,255,0.02)",
-              color: obj.id === closest.id ? obj.color : "#868da0",
+              borderColor: obj.id === closest.id ? `${obj.color}60` : "var(--color-border-faint)",
+              backgroundColor: obj.id === closest.id ? `${obj.color}15` : "var(--color-bg-near)",
+              color: obj.id === closest.id ? obj.color : "var(--color-fg-muted)",
             }}
           >
             {obj.icon} {obj.nameCn}
@@ -389,15 +390,15 @@ export function ScaleOfUniverse() {
 
       {/* Size comparison */}
       {comparisonObjects.length > 0 && (
-        <div className="mx-auto mb-8 max-w-lg rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-          <p className="text-fg-muted mb-3 text-xs tracking-wider uppercase">数量级对比</p>
+        <div className="border-border-faint bg-bg-near mx-auto mb-8 max-w-lg rounded-xl border p-4">
+          <p className="text-fg-muted mb-3 text-xs">数量级对比</p>
           <div className="space-y-2">
             {comparisonObjects.map((obj) => {
               const ratio = exponent - obj.exponent;
               return (
                 <div key={obj.id} className="flex items-center gap-3 text-sm">
                   <span className="text-fg-muted w-20 shrink-0 text-right">{obj.nameCn}</span>
-                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/[0.04]">
+                  <div className="bg-bg-elevated h-2 flex-1 overflow-hidden rounded-full">
                     <motion.div
                       className="h-full rounded-full"
                       style={{ backgroundColor: obj.color }}
@@ -449,13 +450,13 @@ export function ScaleOfUniverse() {
               setExponent(obj.exponent);
               setDetailsOpen(true);
             }}
-            className="rounded-lg border border-white/[0.04] bg-white/[0.01] p-2 text-left transition-all hover:border-white/[0.08] hover:bg-white/[0.04]"
+            className="border-border-faint bg-bg-near hover:border-border-strong rounded-lg border p-2 text-left transition-colors"
           >
             <div className="flex items-center gap-2">
               <span style={{ color: obj.color }}>{obj.icon}</span>
               <span className="text-fg-secondary truncate text-xs">{obj.nameCn}</span>
             </div>
-            <p className="text-fg-muted mt-1 font-mono text-[10px]">{obj.size}</p>
+            <p className="text-fg-muted mt-1 text-xs">{obj.size}</p>
           </button>
         ))}
       </div>

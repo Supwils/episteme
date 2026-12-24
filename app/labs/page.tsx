@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  PAGE_FRAME_CLASS,
+  PAGE_LEDE_CLASS,
+  PAGE_TITLE_CLASS,
+} from "@/components/chrome/page-frame";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import {
   findLabs,
@@ -25,12 +30,10 @@ export default async function LabsPage({ searchParams }: { searchParams: Promise
   const filtered = Boolean(activeSubject || query);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-      <header className="mb-7 max-w-3xl">
-        <h1 className="font-display text-fg-primary text-4xl font-semibold tracking-tight sm:text-5xl">
-          {LAB_CATALOG_TITLE}
-        </h1>
-        <p className="text-fg-secondary mt-3 text-[15px] leading-relaxed">
+    <div className={PAGE_FRAME_CLASS}>
+      <header className="mb-7">
+        <h1 className={PAGE_TITLE_CLASS}>{LAB_CATALOG_TITLE}</h1>
+        <p className={PAGE_LEDE_CLASS}>
           交换两个矩阵的顺序，改变降雨在一年里的分布，或调一调简支梁的荷载。按学科和关键词找一个实验，打开就能动手。
         </p>
       </header>
@@ -39,7 +42,7 @@ export default async function LabsPage({ searchParams }: { searchParams: Promise
         action={LAB_CATALOG_PATH}
         role="search"
         aria-label="查找互动实验"
-        className="border-border-subtle bg-bg-panel grid gap-3 rounded-xl border p-4 sm:grid-cols-[minmax(0,1.5fr)_minmax(9rem,1fr)_auto] sm:items-end"
+        className="border-border-subtle bg-bg-panel grid gap-3 border p-4 sm:grid-cols-[minmax(0,1.5fr)_minmax(9rem,1fr)_auto] sm:items-end"
       >
         <label className="text-fg-secondary grid gap-1.5 text-sm">
           实验关键词
@@ -49,7 +52,7 @@ export default async function LabsPage({ searchParams }: { searchParams: Promise
             defaultValue={query}
             maxLength={100}
             placeholder="例如 驻波、区间、缓存"
-            className="border-border-subtle bg-bg-base text-fg-primary min-h-11 min-w-0 rounded-lg border px-3 text-base"
+            className="border-border-subtle bg-bg-base text-fg-primary min-h-11 min-w-0 rounded border px-3 text-base"
           />
         </label>
         <label className="text-fg-secondary grid gap-1.5 text-sm">
@@ -57,7 +60,7 @@ export default async function LabsPage({ searchParams }: { searchParams: Promise
           <select
             name="subject"
             defaultValue={activeSubject}
-            className="border-border-subtle bg-bg-base text-fg-primary min-h-11 min-w-0 rounded-lg border px-3 text-base"
+            className="border-border-subtle bg-bg-base text-fg-primary min-h-11 min-w-0 rounded border px-3 text-base"
           >
             <option value="">所有学科</option>
             {LAB_GROUPS.map(({ id, label }) => (
@@ -69,7 +72,7 @@ export default async function LabsPage({ searchParams }: { searchParams: Promise
         </label>
         <button
           type="submit"
-          className="bg-accent-gold text-fg-inverse min-h-11 rounded-lg px-5 text-sm font-semibold"
+          className="bg-fg-primary text-bg-base min-h-11 rounded px-5 text-sm font-semibold"
         >
           查找实验
         </button>
@@ -79,13 +82,16 @@ export default async function LabsPage({ searchParams }: { searchParams: Promise
           {count} 个实验{groups.length > 1 ? `，来自 ${groups.length} 个学科` : ""}
         </p>
         {filtered && (
-          <Link href={LAB_CATALOG_PATH} className="text-fg-primary underline underline-offset-4">
+          <Link
+            href={LAB_CATALOG_PATH}
+            className="text-fg-primary inline-flex min-h-11 items-center underline underline-offset-4"
+          >
             清除筛选
           </Link>
         )}
       </div>
       {groups.length === 0 && (
-        <p className="border-border-faint text-fg-secondary rounded-lg border p-5">
+        <p className="border-border-faint text-fg-secondary border p-5">
           暂无符合条件的实验。可以试试实验名、相关概念或其他学科。
         </p>
       )}
@@ -102,7 +108,7 @@ export default async function LabsPage({ searchParams }: { searchParams: Promise
               <Link
                 href={`/${group.id}`}
                 prefetch={false}
-                className="text-fg-secondary text-sm underline-offset-4 hover:underline"
+                className="text-fg-secondary inline-flex min-h-11 items-center text-sm underline-offset-4 hover:underline"
               >
                 学科首页
               </Link>
@@ -111,7 +117,7 @@ export default async function LabsPage({ searchParams }: { searchParams: Promise
               {group.labs.map((lab) => (
                 <li
                   key={lab.href}
-                  className="border-border-faint bg-bg-panel flex flex-col justify-between rounded-lg border p-4"
+                  className="border-border-faint bg-bg-panel flex flex-col justify-between border p-4"
                 >
                   <div>
                     <h3 className="text-fg-primary font-semibold">
@@ -134,7 +140,7 @@ export default async function LabsPage({ searchParams }: { searchParams: Promise
                     <Link
                       href={lab.reading.href}
                       prefetch={false}
-                      className="text-fg-muted mt-3 self-start text-xs underline-offset-4 hover:underline"
+                      className="text-fg-muted mt-2 inline-flex min-h-11 items-center self-start text-sm underline-offset-4 hover:underline"
                     >
                       相关概念 · {lab.reading.title}
                     </Link>

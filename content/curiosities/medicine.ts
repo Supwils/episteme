@@ -141,7 +141,7 @@ export const MEDICINE_CURIOSITIES: Curiosity[] = [
     id: "nightingale-coxcomb-not-just-lamp",
     title: "提灯女神更硬核的那只手，握的是死亡率图，不是油灯",
     detail:
-      "克里米亚战场上，杀死英军的主要不是子弹，是肮脏的医院。南丁格尔用玫瑰图把「死于疾病远多于战伤」摊到当局眼前，1858 年成为英国皇家统计学会第一位女性会员。提灯画面是真的，也只是一半；把卫生写成可计算的制度，救的人要多得多。",
+      "克里米亚战场上，杀死英军的主要不是子弹，是肮脏的医院。南丁格尔用玫瑰图把「死于疾病远多于战伤」摊到当局眼前，1858 年成为伦敦统计学会（今皇家统计学会的前身）第一位女性会员。提灯画面是真的，也只是一半；把卫生写成可计算的制度，救的人要多得多。",
     source:
       "Nightingale, Notes on Matters Affecting the Health, Efficiency, and Hospital Administration of the British Army (1858)",
     tags: ["南丁格尔", "统计", "护理"],

@@ -53,7 +53,7 @@ function CategoryGroup({
   return (
     <div className="mb-5">
       <p
-        className="mb-2.5 font-mono text-[9px] tracking-[0.28em] uppercase"
+        className="mb-2.5 text-xs"
         style={{ color: `color-mix(in oklab, ${accent} 42%, var(--color-fg-primary))` }}
       >
         {label}
@@ -63,14 +63,14 @@ function CategoryGroup({
           <Link
             key={item.slug}
             href={getItemUrl(item)}
-            className="group/mini border-fg-disabled/20 bg-bg-panel hover:border-border-subtle hover:bg-bg-elevated relative flex items-center gap-2 border px-3 py-2 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5"
+            className="group/mini border-fg-disabled/20 bg-bg-panel hover:border-border-subtle hover:bg-bg-elevated relative flex items-center gap-2 border px-3 py-2 transition-colors"
           >
-            <span className="text-fg-secondary group-hover/mini:text-fg-primary font-mono text-[11px] tracking-[0.12em] transition-colors">
+            <span className="text-fg-secondary group-hover/mini:text-fg-primary text-sm transition-colors">
               {item.title}
             </span>
             <span
               aria-hidden
-              className="text-fg-disabled font-mono text-[10px] opacity-0 transition-opacity duration-200 group-hover/mini:opacity-100 group-focus-visible/mini:opacity-100"
+              className="text-fg-disabled text-xs opacity-0 transition-opacity duration-200 group-hover/mini:opacity-100 group-focus-visible/mini:opacity-100"
             >
               →
             </span>
@@ -99,7 +99,7 @@ function CrossDomainGroup({
       <div className="mb-2.5 flex items-center gap-2">
         <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
         <p
-          className="font-mono text-[9px] tracking-[0.28em] uppercase"
+          className="text-xs"
           style={{ color: `color-mix(in oklab, ${color} 42%, var(--color-fg-primary))` }}
         >
           {label}
@@ -112,23 +112,23 @@ function CrossDomainGroup({
             <Link
               key={`${resolved.direction}-${resolved.targetDomain}-${resolved.targetId}`}
               href={resolved.targetRoute}
-              className="group/mini border-fg-disabled/20 bg-bg-panel hover:border-border-subtle hover:bg-bg-elevated flex items-start gap-3 border px-3 py-2.5 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5"
+              className="group/mini border-fg-disabled/20 bg-bg-panel hover:border-border-subtle hover:bg-bg-elevated flex items-start gap-3 border px-3 py-2.5 transition-colors"
             >
               <span
                 className="mt-0.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full"
                 style={{ backgroundColor: color }}
               />
               <div className="min-w-0 flex-1">
-                <span className="text-fg-secondary group-hover/mini:text-fg-primary block font-mono text-[11px] tracking-[0.12em] transition-colors">
+                <span className="text-fg-secondary group-hover/mini:text-fg-primary block text-sm transition-colors">
                   {resolved.targetTitle}
                 </span>
-                <span className="text-fg-muted mt-0.5 block text-[10px] leading-relaxed">
+                <span className="text-fg-muted mt-0.5 block text-xs leading-relaxed">
                   {resolved.relation}
                 </span>
               </div>
               <span
                 aria-hidden
-                className="text-fg-disabled mt-0.5 shrink-0 font-mono text-[10px] opacity-0 transition-opacity duration-200 group-hover/mini:opacity-100 group-focus-visible/mini:opacity-100"
+                className="text-fg-disabled mt-0.5 shrink-0 font-mono text-xs opacity-0 transition-opacity duration-200 group-hover/mini:opacity-100 group-focus-visible/mini:opacity-100"
               >
                 →
               </span>
@@ -203,9 +203,7 @@ export default function RelatedContent({ slug, domain, entityId }: RelatedConten
         <>
           {related.length > 0 && (
             <div className="mb-8">
-              <h3 className="text-fg-primary mb-5 font-mono text-[11px] tracking-[0.32em] uppercase">
-                相关内容 · related
-              </h3>
+              <h3 className="font-display text-fg-primary mb-4 text-lg font-semibold">相关内容</h3>
               {CATEGORY_ORDER.map((cat) => (
                 <CategoryGroup
                   key={cat}
@@ -219,8 +217,8 @@ export default function RelatedContent({ slug, domain, entityId }: RelatedConten
 
           {backRefs.length > 0 && (
             <div className="mb-8">
-              <h3 className="text-fg-primary mb-5 font-mono text-[11px] tracking-[0.32em] uppercase">
-                被引用 · referenced by
+              <h3 className="font-display text-fg-primary mb-4 text-lg font-semibold">
+                引用本文的内容
               </h3>
               {CATEGORY_ORDER.map((cat) => (
                 <CategoryGroup
@@ -237,9 +235,7 @@ export default function RelatedContent({ slug, domain, entityId }: RelatedConten
 
       {hasCrossDomainContent && domain && (
         <div>
-          <h3 className="text-fg-primary mb-5 font-mono text-[11px] tracking-[0.32em] uppercase">
-            跨领域关联 · cross-domain
-          </h3>
+          <h3 className="font-display text-fg-primary mb-4 text-lg font-semibold">跨领域关联</h3>
           {domainOrder.map((d) => {
             const refs = refsByDomain.get(d);
             if (!refs || refs.length === 0) return null;

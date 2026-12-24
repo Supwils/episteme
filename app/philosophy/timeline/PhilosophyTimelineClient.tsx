@@ -1,137 +1,100 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
-
-
-import { useReducedMotion } from "framer-motion";
-import { TIMELINE, ERA_ORDER, ERA_LABELS, ERA_RANGES } from "@/lib/timeline-data";
-import type { TimelineEvent } from "@/lib/timeline-data";
+import { useState } from "react";
+import { TimelineCard } from "@/subjects/philosophy/components/timeline/TimelineCard";
 import {
-  TimelinePageHeader,
-  FilterBar,
-  EraHeader,
-  EraDivider,
-  TimelineCard,
-} from "@/components/timeline/TimelineComponents";
+  ERA_LABELS,
+  ERA_ORDER,
+  ERA_RANGES,
+  TIMELINE,
+  type TimelineEra,
+} from "@/subjects/philosophy/lib/timeline-data";
 
-function getStats() {
-  const figures = new Set<string>();
-  TIMELINE.forEach((e) => e.figures.forEach((f) => figures.add(f)));
-  return { total: TIMELINE.length, eras: ERA_ORDER.length, figures: figures.size };
-}
+const FILTER_CLASS =
+  "border-border-subtle text-fg-secondary hover:border-brass aria-pressed:border-brass aria-pressed:text-fg-primary min-h-11 border px-4 text-sm transition-colors";
 
 export default function PhilosophyTimelineClient() {
-  const reduce = useReducedMotion();
-  const d = (sec: number) => (reduce ? 0 : sec);
-
-  const [activeEra, setActiveEra] = useState<string | null>(null);
+  const [activeEra, setActiveEra] = useState<TimelineEra | null>(null);
   const [activeFigure, setActiveFigure] = useState<string | null>(null);
-  const stats = useMemo(getStats, []);
 
-  const handleFigureClick = useCallback(
-    (name: string) => setActiveFigure((prev) => (prev === name ? null : name)),
-    [],
-  );
-  const handleEraClick = useCallback(
-    (era: string) => setActiveEra((prev) => (prev === era ? null : era)),
-    [],
-  );
-  const handleClearFilters = useCallback(() => {
+  const groups = ERA_ORDER.filter((era) => !activeEra || era === activeEra)
+    .map((era) => ({
+      era,
+      events: TIMELINE.filter(
+        (event) => event.era === era && (!activeFigure || event.figures.includes(activeFigure))
+      ),
+    }))
+    .filter((group) => group.events.length > 0);
+
+  function toggleFigure(name: string) {
+    setActiveFigure((current) => (current === name ? null : name));
+  }
+
+  function clearFilters() {
     setActiveEra(null);
     setActiveFigure(null);
-  }, []);
-
-  const filteredTimeline = useMemo(
-    () =>
-      TIMELINE.filter((e) => {
-        if (activeEra && e.era !== activeEra) return false;
-        if (activeFigure && !e.figures.includes(activeFigure)) return false;
-        return true;
-      }),
-    [activeEra, activeFigure],
-  );
-
-  const grouped = useMemo(() => {
-    const eras = activeEra ? [activeEra] : [...ERA_ORDER];
-    return eras
-      .map((era) => ({
-        era,
-        label: ERA_LABELS[era] ?? era,
-        range: ERA_RANGES[era] ?? "",
-        events: filteredTimeline
-          .filter((e) => e.era === era)
-          .sort((a, b) => a.year - b.year),
-      }))
-      .filter((g) => g.events.length > 0);
-  }, [activeEra, filteredTimeline]);
+  }
 
   return (
-    <div className="relative min-h-dvh overflow-hidden">
+    <>
       <div
-        className="pointer-events-none fixed inset-0 z-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 40% at 50% 0%, rgba(200,164,90,0.04) 0%, transparent 70%)",
-        }}
-      />
-
-      <div className="border-fg-disabled/30 pointer-events-none absolute top-16 left-6 h-3 w-3 border-t border-l" />
-      <div className="border-fg-disabled/30 pointer-events-none absolute top-16 right-6 h-3 w-3 border-t border-r" />
-      <div className="border-fg-disabled/30 pointer-events-none absolute bottom-6 left-6 h-3 w-3 border-b border-l" />
-      <div className="border-fg-disabled/30 pointer-events-none absolute right-6 bottom-6 h-3 w-3 border-r border-b" />
-
-      <TimelinePageHeader stats={stats} d={d} />
-
-      <FilterBar
-        activeEra={activeEra}
-        activeFigure={activeFigure}
-        eraOrder={ERA_ORDER}
-        onEraClick={handleEraClick}
-        onClearFilters={handleClearFilters}
-        d={d}
-      />
-
-      <section className="relative z-10 w-full px-6 sm:px-10 lg:px-16 pb-32">
-        {grouped.length === 0 && (
-          <p className="text-fg-muted py-20 text-center font-mono text-sm">
-            没有匹配的事件
-          </p>
-        )}
-
-        {grouped.map(({ era, label, range, events }, groupIdx) => (
-          <div key={era} className="relative">
-            <EraHeader
-              label={label}
-              range={range}
-              count={events.length}
-              delay={d(0.8 + groupIdx * 0.15)}
-              reduce={!!reduce}
-            />
-
-            {groupIdx > 0 && <EraDivider delay={d(0.8 + groupIdx * 0.15)} />}
-
-            <div className="relative mx-auto max-w-4xl">
-              <div className="absolute top-0 bottom-0 left-4 w-[2px] bg-gradient-to-b from-accent-gold/60 via-accent-gold/30 to-transparent md:left-1/2 md:-translate-x-1/2">
-                <div className="absolute inset-0 blur-[3px] bg-accent-gold/15" />
-              </div>
-
-              <div className="relative">
-                {events.map((event, eventIdx) => (
-                  <TimelineCard
-                    key={`${event.year}-${event.title}`}
-                    event={event}
-                    index={eventIdx}
-                    delay={d(0.85 + groupIdx * 0.15 + eventIdx * 0.04)}
-                    reduce={!!reduce}
-                    onFigureClick={handleFigureClick}
-                    activeFigure={activeFigure}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
+        data-script-only
+        role="group"
+        aria-label="按时代筛选"
+        className="mb-8 flex flex-wrap items-center gap-2"
+      >
+        {ERA_ORDER.map((era) => (
+          <button
+            key={era}
+            type="button"
+            aria-pressed={activeEra === era}
+            onClick={() => setActiveEra((current) => (current === era ? null : era))}
+            className={FILTER_CLASS}
+          >
+            {era}
+          </button>
         ))}
-      </section>
-    </div>
+        {activeFigure && (
+          <span className="text-fg-secondary px-2 text-sm">只看：{activeFigure}</span>
+        )}
+        {(activeEra || activeFigure) && (
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="text-brass-ink min-h-11 px-2 text-sm underline underline-offset-4"
+          >
+            清除筛选
+          </button>
+        )}
+      </div>
+
+      {groups.length === 0 && (
+        <p className="text-fg-secondary py-12 text-base">这个时代没有匹配的事件。</p>
+      )}
+
+      {groups.map(({ era, events }) => (
+        <section key={era} className="mb-12">
+          <div className="border-border-subtle mb-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b pb-3">
+            <h2 className="font-display text-fg-primary text-xl font-semibold">
+              {ERA_LABELS[era]}
+            </h2>
+            <span className="text-fg-secondary text-sm">
+              {ERA_RANGES[era]} · {events.length} 件
+            </span>
+          </div>
+          <ol className="before:bg-border-strong relative mx-auto max-w-4xl list-none p-0 before:absolute before:inset-y-0 before:left-4 before:w-px md:before:left-1/2">
+            {events.map((event, index) => (
+              <TimelineCard
+                key={`${event.year}-${event.title}`}
+                event={event}
+                side={index % 2 === 0 ? "left" : "right"}
+                onFigureClick={toggleFigure}
+                activeFigure={activeFigure}
+              />
+            ))}
+          </ol>
+        </section>
+      ))}
+    </>
   );
 }

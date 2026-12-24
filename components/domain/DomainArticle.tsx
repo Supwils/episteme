@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
 import { ARTICLE_INTERACTIVES, articleInteractiveAnchor } from "@/lib/article-interactives";
 import { createFrontier } from "@/lib/frontier";
@@ -8,10 +7,10 @@ import { getDomainIdentity } from "@/lib/domain-identity";
 import { COGNITIVE_NODES } from "@/lib/cognitive-nodes";
 import { resolveWikiLink } from "@/lib/wiki-link-index";
 import { ArticleLayout } from "@/components/ArticleLayout";
+import { SidebarCard, SidebarFacts, SidebarLinks } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { DomainArticleExtras } from "@/components/domain/DomainArticleExtras";
-import Breadcrumb from "@/components/Breadcrumb";
 import RelatedContent from "@/components/RelatedContent";
 import { DomainLabInvite } from "@/components/domain/DomainLabInvite";
 import type { Domain } from "@/lib/cross-domain-refs";
@@ -135,15 +134,6 @@ export function DomainArticle({
         url={url}
         plate={renderPlate?.(url)}
         backLabel={`← 返回${sectionConfig.label}`}
-        breadcrumb={
-          <Breadcrumb
-            items={[
-              { label: domainLabel, href: `/${domain}` },
-              { label: sectionConfig.label, href: `/${domain}/${section}` },
-              { label: article.title },
-            ]}
-          />
-        }
         accent={accent}
         eyebrow={article.category || sectionConfig.label}
         eyebrowMeta={article.info[0] ? [article.info[0].value] : undefined}
@@ -159,45 +149,14 @@ export function DomainArticle({
           <>
             <TableOfContents accentColor={accent} />
             {article.info.length > 0 && (
-              <div className="border-border-faint border p-4">
-                <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                  条目信息
-                </h3>
-                <dl className="space-y-3 text-sm">
-                  {article.info.map((row) => (
-                    <div key={row.label}>
-                      <dt className="text-fg-muted font-mono text-[9px] tracking-[0.18em] uppercase">
-                        {row.label}
-                      </dt>
-                      <dd className="text-fg-primary mt-0.5">{row.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
+              <SidebarCard title="条目信息">
+                <SidebarFacts rows={article.info} />
+              </SidebarCard>
             )}
             {related.length > 0 && (
-              <div className="border-border-faint mt-4 border p-4">
-                <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                  相关条目
-                </h3>
-                <div className="space-y-2">
-                  {related.map((r) => (
-                    <Link
-                      key={r.slug}
-                      href={r.href}
-                      className="group flex items-center gap-2 transition-colors"
-                    >
-                      <div
-                        className="h-4 w-0.5 rounded-full opacity-40 transition-opacity group-hover:opacity-70"
-                        style={{ backgroundColor: accent }}
-                      />
-                      <span className="text-fg-secondary group-hover:text-accent-gold text-sm transition-colors">
-                        {r.title}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
+              <SidebarCard title="相关条目">
+                <SidebarLinks links={related} />
+              </SidebarCard>
             )}
           </>
         }

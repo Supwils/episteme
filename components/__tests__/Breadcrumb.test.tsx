@@ -27,13 +27,4 @@ describe("Breadcrumb", () => {
       "page"
     );
   });
-
-  it("keeps the legacy category path and identifies the current page", () => {
-    render(<Breadcrumb category="thinkers" currentTitle="苏格拉底" />);
-    const nav = screen.getByRole("navigation", { name: "当前位置" });
-    expect(within(nav).getByRole("link", { name: "哲学家" }).getAttribute("href")).toBe(
-      "/philosophy/thinkers"
-    );
-    expect(within(nav).getByText("苏格拉底").getAttribute("aria-current")).toBe("page");
-  });
 });

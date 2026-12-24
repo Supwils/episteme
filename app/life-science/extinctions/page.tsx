@@ -4,6 +4,8 @@ import {
   CURRENT_EXTINCTION_ARTICLE,
   getAllExtinctions,
 } from "@/subjects/life-science/lib/extinctions";
+import { PageHeader } from "@/components/chrome/PageHeader";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
 import { FadeInSection } from "@/components/FadeInSection";
 import { ExtinctionComparison } from "@/subjects/life-science/components/ExtinctionComparison";
 
@@ -60,18 +62,12 @@ const BIODIVERSITY_DRIVERS = [
 
 export default function ExtinctionsPage() {
   return (
-    <div className="w-full px-6 py-12 sm:px-10 sm:py-16 lg:px-16">
-      <header className="mb-16">
-        <p className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.42em] uppercase">
-          life science / mass extinctions
-        </p>
-        <h1 className="font-display text-fg-primary text-[2.4rem] leading-tight tracking-tight md:text-[3.2rem]">
-          大灭绝<em className="text-accent-green italic"> 事件</em>
-        </h1>
-        <p className="text-fg-secondary mt-3 max-w-xl text-sm leading-relaxed">
-          查阅化石记录中的 {EXTINCTIONS.length} 次大灭绝，以及现代生物多样性变化的独立观测。
-        </p>
-      </header>
+    <div className={PAGE_FRAME_CLASS}>
+      <PageHeader
+        domain="life-science"
+        title="大灭绝"
+        description={`化石记录中的 ${EXTINCTIONS.length} 次大灭绝：各损失了多少物种，原因是什么。后半页是今天生物多样性变化的观测数据。`}
+      />
 
       <ExtinctionComparison events={EXTINCTIONS} />
 

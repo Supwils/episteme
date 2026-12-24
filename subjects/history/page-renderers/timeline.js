@@ -447,11 +447,6 @@ export function renderTimeline() {
   }, true);
   page.addEventListener('focusin', cancelPendingNavigation);
 
-  // Header
-  const header = el('div', { style: { textAlign: 'center', marginBottom: '16px' } });
-  header.innerHTML = `<h1 class="section-title">历史时间线</h1><p class="section-sub">选择时期和地区，或按关键词查找历史事件。</p>`;
-  page.appendChild(header);
-
   const continueBanner = buildContinueBanner(resumeEvent);
   const bannerLabel = continueBanner.querySelector('.timeline-continue-label');
   const updateContinueBanner = () => {
@@ -462,7 +457,7 @@ export function renderTimeline() {
     }
     const label = progress.type === 'scholarly' ? '深度讲稿' : '时间线';
     bannerLabel.textContent = `继续阅读 · ${label}「${progress.title}」`;
-    if (!continueBanner.parentNode) header.after(continueBanner);
+    if (!continueBanner.parentNode) page.prepend(continueBanner);
   };
   stopProgressUpdates?.();
   stopProgressUpdates = subscribeReadingProgress(updateContinueBanner);

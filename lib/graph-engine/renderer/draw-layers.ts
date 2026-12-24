@@ -193,7 +193,8 @@ export function drawNodes(dc: DrawContext, bounds: ViewBounds): void {
       ctx.lineWidth = 3 / scale;
     } else {
       ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 2 / scale;
+      // Zoomed out, a fixed 2 px ring would be wider than the dot and bleach out its subject colour.
+      ctx.lineWidth = Math.min(2 / scale, node.radius * 0.25);
     }
     ctx.stroke();
   }

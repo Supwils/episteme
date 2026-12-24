@@ -6,7 +6,6 @@ import { cosmologyKB } from "@/lib/cosmology-kb";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { TableOfContents } from "@/components/TableOfContents";
 import { ArticleLayoutWithPlate } from "@/components/article-visuals/ArticleLayoutWithPlate";
-import Breadcrumb from "@/components/Breadcrumb";
 import { SITE_URL } from "@/lib/constants";
 import { redirectIfMerged } from "@/lib/merged-articles";
 import { LabInviteCard } from "@/components/domain/LabInviteCard";
@@ -90,15 +89,6 @@ export default async function CosmologyKnowledgeArticlePage({ params }: Props) {
         backHref="/cosmology/knowledge-base"
         backLabel="← 返回知识库"
         url={url}
-        breadcrumb={
-          <Breadcrumb
-            items={[
-              { label: "宇宙学", href: "/cosmology" },
-              { label: "知识库", href: "/cosmology/knowledge-base" },
-              { label: article.title },
-            ]}
-          />
-        }
         accent={ACCENT}
         eyebrow={article.category}
         title={article.title}

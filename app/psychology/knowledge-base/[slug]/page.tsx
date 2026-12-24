@@ -4,13 +4,14 @@ import { withCanonicalPath } from "@/lib/article-canonical";
 import { extractExcerpt } from "@/lib/content-utils";
 import { getKnowledgeBaseBySlug, getAllKnowledgeBase } from "@/subjects/psychology/lib/mdx";
 import { ArticleLayout } from "@/components/ArticleLayout";
-import Breadcrumb from "@/components/Breadcrumb";
+import { SidebarCard, SidebarFacts } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { SITE_URL } from "@/lib/constants";
 import { serializeJsonLd, createArticleJsonLd } from "@/lib/jsonld";
+import { getSubjectNav } from "@/lib/subject-nav";
 
-const ACCENT = "#9b7dc4";
+const ACCENT = getSubjectNav("psychology")!.accent;
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -63,15 +64,6 @@ export default async function PsychologyKnowledgeBaseDetailPage({
         backHref="/psychology/knowledge-base"
         url={`/psychology/knowledge-base/${slug}`}
         backLabel="← 返回知识库"
-        breadcrumb={
-          <Breadcrumb
-            items={[
-              { label: "心理学", href: "/psychology" },
-              { label: "知识库", href: "/psychology/knowledge-base" },
-              { label: article.title },
-            ]}
-          />
-        }
         accent={ACCENT}
         eyebrow={article.category}
         title={article.title}
@@ -84,27 +76,14 @@ export default async function PsychologyKnowledgeBaseDetailPage({
         sidebar={
           <>
             <TableOfContents accentColor={ACCENT} />
-            <div className="border-border-faint border p-4">
-              <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                文章信息
-              </h3>
-              <dl className="space-y-3 text-sm">
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    分类
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{article.category}</dd>
-                </div>
-                {article.updated && (
-                  <div>
-                    <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                      更新日期
-                    </dt>
-                    <dd className="text-fg-primary mt-0.5">{article.updated}</dd>
-                  </div>
-                )}
-              </dl>
-            </div>
+            <SidebarCard title="文章信息">
+              <SidebarFacts
+                rows={[
+                  { label: "分类", value: article.category },
+                  ...(article.updated ? [{ label: "更新日期", value: article.updated }] : []),
+                ]}
+              />
+            </SidebarCard>
           </>
         }
       >

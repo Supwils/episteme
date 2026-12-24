@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import type { HistoryGraphNode, HistoryGraphEdge, HistoryNodeType } from "../../lib/graph-data";
 import { NODE_COLORS, NODE_TYPE_LABELS } from "./constants";
 import { resolveNodeUrl } from "./useHistoryGraphState";
@@ -50,7 +51,7 @@ export function DetailPanel({
   onNodeClick: (nodeId: string) => void;
   isMobile: boolean;
 }) {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = usePrefersReducedMotion();
 
   if (!node) return null;
 

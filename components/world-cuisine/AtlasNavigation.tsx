@@ -1,10 +1,33 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import Breadcrumb from "@/components/Breadcrumb";
 import { CUISINE_ROOT, CUISINE_TITLE } from "@/lib/world-cuisine";
 import styles from "./atlas.module.css";
 
 export function AtlasBreadcrumb({ items }: { items: { href?: string; label: string }[] }) {
   return <Breadcrumb items={[{ href: CUISINE_ROOT, label: CUISINE_TITLE }, ...items]} />;
+}
+
+export function AtlasHeading({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description?: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <header>
+      <h1 className="font-display text-fg-primary text-[2.2rem] leading-tight font-semibold tracking-tight [overflow-wrap:anywhere] md:text-[2.8rem]">
+        {title}
+      </h1>
+      {description && (
+        <p className="text-fg-secondary mt-3 max-w-3xl text-base leading-relaxed">{description}</p>
+      )}
+      {children}
+    </header>
+  );
 }
 
 export function AtlasSearch() {

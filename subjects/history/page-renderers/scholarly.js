@@ -15,13 +15,6 @@ export function renderScholarly() {
 
   const page = el('div', { class: 'scholarly-page' });
 
-  const header = el('div', { class: 'scholarly-header' });
-  header.innerHTML = `
-    <h1 class="section-title">深度<em>讲稿</em></h1>
-    <p class="section-sub">历史讲稿按主题分节，附事实卡、引言和参考资料。</p>
-  `;
-  page.appendChild(header);
-
   const stats = el('div', { class: 'scholarly-stats' });
   const titles = Object.keys(SCHOLARLY_SUMMARIES);
   const totalPages = titles.reduce((sum, title) => sum + SCHOLARLY_SUMMARIES[title].pageCount, 0);
@@ -45,7 +38,7 @@ export function renderScholarly() {
         ${era ? `<span class="sch-card-era" style="color:${era.color};border-color:${era.color}40;background:${era.color}10">${escapeHtml(era.name)}</span>` : ''}
         ${ev ? `<span class="sch-card-year">${formatYear(ev.year)}</span>` : ''}
       </div>
-      <h3 class="sch-card-title">${escapeHtml(title)}</h3>
+      <h2 class="sch-card-title">${escapeHtml(title)}</h2>
       ${data.quote ? `<p class="sch-card-quote">"${escapeHtml(data.quote)}"</p>` : ''}
       ${data.facts.length ? `<div class="sch-card-facts">${data.facts.map(f => `<span class="sch-card-fact">${escapeHtml(f)}</span>`).join('')}</div>` : ''}
     `;

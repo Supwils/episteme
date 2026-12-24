@@ -2,7 +2,8 @@
 
 import { clsx } from "clsx";
 import { useState, useMemo, useCallback, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 import { CIVILIZATIONS, DIMENSIONS } from "../../lib/civilization-comparison";
 
@@ -73,7 +74,7 @@ interface HoverInfo {
 export default function CivilizationCompare() {
   const [selected, setSelected] = useState<string[]>(["roman", "han"]);
   const [hoverInfo, setHoverInfo] = useState<HoverInfo | null>(null);
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = usePrefersReducedMotion();
   const svgRef = useRef<SVGSVGElement>(null);
 
   const axisData = useMemo(() => getAxisEndpoints(), []);
@@ -110,13 +111,6 @@ export default function CivilizationCompare() {
 
   return (
     <section className="civ-compare">
-      <header className="civ-compare__header">
-        <h2 className="civ-compare__title">文明比较矩阵</h2>
-        <p className="civ-compare__subtitle">
-          选择最多 {MAX_SELECTION} 个文明，通过六维雷达图对比它们的综合实力
-        </p>
-      </header>
-
       <div className="civ-compare__body">
         <aside className="civ-compare__selector" role="group" aria-label="选择文明">
           {CIVILIZATIONS.map((civ) => {
@@ -206,7 +200,7 @@ export default function CivilizationCompare() {
                 dominantBaseline="central"
                 className="civ-compare__axis-label"
               >
-                {DIMENSIONS[i]?.icon} {DIMENSIONS[i]?.label}
+                {DIMENSIONS[i]?.label}
               </text>
             ))}
 
@@ -273,9 +267,7 @@ export default function CivilizationCompare() {
               }}
             >
               <span style={{ color: hoverCiv.color, fontWeight: 600 }}>{hoverCiv.name}</span>
-              <span>
-                {hoverDim.icon} {hoverDim.label}
-              </span>
+              <span>{hoverDim.label}</span>
               <span className="civ-compare__tooltip-value">{hoverValue}/10</span>
             </div>
           )}
@@ -295,13 +287,13 @@ export default function CivilizationCompare() {
             >
               <div className="civ-fact-card__header">
                 <span className="civ-fact-card__swatch" style={{ backgroundColor: civ.color }} />
-                <h3 className="civ-fact-card__name">{civ.name}</h3>
+                <h2 className="civ-fact-card__name">{civ.name}</h2>
               </div>
               <div className="civ-fact-card__meta">
-                <span>🏛 首都: {civ.capital}</span>
-                <span>📅 建立: {civ.founded}</span>
-                <span>📅 终结: {civ.ended}</span>
-                <span>⭐ 鼎盛: {civ.peak}</span>
+                <span>首都：{civ.capital}</span>
+                <span>建立：{civ.founded}</span>
+                <span>终结：{civ.ended}</span>
+                <span>鼎盛：{civ.peak}</span>
               </div>
               <p className="civ-fact-card__desc">{civ.fact}</p>
               <div className="civ-fact-card__scores">
@@ -309,9 +301,7 @@ export default function CivilizationCompare() {
                   const val = civ.scores[dim.key] ?? 0;
                   return (
                     <div key={dim.key} className="civ-fact-score">
-                      <span className="civ-fact-score__label">
-                        {dim.icon} {dim.label}
-                      </span>
+                      <span className="civ-fact-score__label">{dim.label}</span>
                       <div className="civ-fact-score__bar-track">
                         <motion.div
                           className="civ-fact-score__bar-fill"
@@ -333,7 +323,7 @@ export default function CivilizationCompare() {
 
       {selectedCivs.length === 0 && (
         <div className="civ-compare__empty">
-          <p>请从上方选择文明以开始对比</p>
+          <p>请先选择文明</p>
         </div>
       )}
     </section>

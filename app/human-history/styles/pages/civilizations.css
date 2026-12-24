@@ -1,40 +1,13 @@
-.civilizations-page {
-  min-height: calc(100vh - var(--nav-h, 64px));
-  padding: calc(var(--nav-h, 64px) + 24px) 24px 48px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
 /* ── Section shell ── */
+
 .civ-compare {
   display: flex;
   flex-direction: column;
   gap: 32px;
 }
 
-.civ-compare__header {
-  text-align: center;
-  margin-bottom: 8px;
-}
-
-.civ-compare__title {
-  font-family: var(--serif);
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--parchment);
-  margin: 0 0 8px;
-  letter-spacing: 0.04em;
-}
-
-.civ-compare__subtitle {
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  color: var(--parchment-dim);
-  margin: 0;
-  line-height: 1.6;
-}
-
 /* ── Body: selector + chart ── */
+
 .civ-compare__body {
   display: flex;
   gap: 32px;
@@ -49,6 +22,7 @@
 }
 
 /* ── Selector panel ── */
+
 .civ-compare__selector {
   display: flex;
   flex-direction: column;
@@ -64,7 +38,9 @@
   padding: 8px 12px;
   border-radius: var(--radius, 8px);
   cursor: pointer;
-  transition: background 0.2s, opacity 0.2s;
+  transition:
+    background 0.2s,
+    opacity 0.2s;
   border: 1px solid transparent;
   user-select: none;
 }
@@ -113,6 +89,7 @@
 }
 
 /* ── Chart area ── */
+
 .civ-compare__chart-wrap {
   position: relative;
   flex: 1;
@@ -151,6 +128,7 @@
 }
 
 /* ── Tooltip ── */
+
 .civ-compare__tooltip {
   position: absolute;
   transform: translateX(-50%);
@@ -178,6 +156,7 @@
 }
 
 /* ── Key facts ── */
+
 .civ-compare__facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -234,6 +213,7 @@
 }
 
 /* ── Score bars ── */
+
 .civ-fact-card__scores {
   display: flex;
   flex-direction: column;
@@ -268,13 +248,14 @@
 }
 
 .civ-fact-score__value {
-  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
   color: var(--parchment-dim);
   text-align: right;
 }
 
 /* ── Empty state ── */
+
 .civ-compare__empty {
   text-align: center;
   padding: 60px 20px;
@@ -284,15 +265,8 @@
 }
 
 /* ── Responsive ── */
+
 @media (max-width: 640px) {
-  .civilizations-page {
-    padding: calc(var(--nav-h, 64px) + 16px) 14px 36px;
-  }
-
-  .civ-compare__title {
-    font-size: 1.5rem;
-  }
-
   .civ-compare__selector {
     flex-direction: row;
     flex-wrap: wrap;

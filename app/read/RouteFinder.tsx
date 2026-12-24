@@ -91,7 +91,7 @@ export function RouteFinder({
         action="/read#route-finder"
         role="search"
         aria-label="查找阅读路线"
-        className="mb-6 scroll-mt-20"
+        className="mb-6 max-w-3xl scroll-mt-20"
         onSubmit={(event) => {
           event.preventDefault();
           const value = normalizeSearchQuery(input.current?.value ?? query);

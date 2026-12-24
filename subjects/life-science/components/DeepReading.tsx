@@ -20,8 +20,8 @@ export type DeepReadingProps = {
 
 export function DeepReading({ introduction, sections, citations }: DeepReadingProps) {
   return (
-    <section className="mt-16">
-      <h2 className="text-fg-primary mb-8 text-3xl font-bold" id="deep-reading">
+    <section className="mt-12">
+      <h2 className="font-display text-fg-primary mb-4 text-xl font-semibold" id="deep-reading">
         深度阅读
       </h2>
 
@@ -29,7 +29,10 @@ export function DeepReading({ introduction, sections, citations }: DeepReadingPr
 
       {sections.map((section, i) => (
         <div key={i} className="mb-8">
-          <h3 className="text-fg-primary mb-4 text-xl font-semibold" id={`deep-section-${i}`}>
+          <h3
+            className="font-display text-fg-primary mb-3 text-lg font-semibold"
+            id={`deep-section-${i}`}
+          >
             {section.title}
           </h3>
           {section.content.map((p, j) => (
@@ -42,7 +45,7 @@ export function DeepReading({ introduction, sections, citations }: DeepReadingPr
 
       {citations.length > 0 && (
         <div className="border-border-faint mt-12 border-t pt-8">
-          <h3 className="text-fg-primary mb-4 text-lg font-semibold" id="citations">
+          <h3 className="font-display text-fg-primary mb-3 text-lg font-semibold" id="citations">
             参考文献
           </h3>
           <ol className="space-y-2">

@@ -34,12 +34,14 @@ export function drawLevel1(ctx, ATLAS_ERAS, hoveredEra, sr) {
     ctx.beginPath(); drawWobblePath(ctx, cx, cy, r + 8 * sr, r * 0.7 + 6 * sr, era.id.length + 3);
     ctx.fillStyle = hsl(era.hue, 0.06); ctx.fill(); ctx.restore();
     ctx.textAlign = 'center';
-    ctx.font = `bold ${16 * sr}px "Noto Serif SC", serif`; ctx.fillStyle = isHov ? hsl('#f4e8c1', 1) : hsl('#f4e8c1', 0.85); ctx.fillText(era.name, cx, cy + 2 * sr);
+    ctx.font = `bold ${Math.max(12, 16 * sr)}px "Noto Serif SC", serif`; ctx.fillStyle = isHov ? hsl('#f4e8c1', 1) : hsl('#f4e8c1', 0.85); ctx.fillText(era.name, cx, cy + 2 * sr);
+    // Below half size the second and third lines would be unreadable; the list under the canvas has them.
+    if (sr < 0.5) continue;
     ctx.font = `${10 * sr}px "Noto Sans SC", sans-serif`; ctx.fillStyle = hsl('#a0916e', 0.7); ctx.fillText(era.sub, cx, cy + 18 * sr);
     ctx.font = `${9 * sr}px "Noto Sans SC", sans-serif`; ctx.fillStyle = hsl('#a0916e', 0.5); ctx.fillText(`${era.topics.length} 个主题`, cx, cy + 32 * sr);
     if (isHov) { ctx.font = `${8 * sr}px "Noto Sans SC", sans-serif`; ctx.fillStyle = hsl('#c8a951', 0.6); ctx.fillText('点击探索 →', cx, cy + 46 * sr); }
   }
-  drawAtlasTitle({ ctx, title: '人类历史知识图谱', subtitle: '点击时代深入探索 · 滚轮缩放 · 拖拽平移', scaleRatio: sr });
+  if (sr >= 0.5) drawAtlasTitle({ ctx, title: '人类历史知识图谱', subtitle: '点击时代深入探索 · 滚轮缩放 · 拖拽平移', scaleRatio: sr });
 }
 
 export function drawLevel2(ctx, activeEra, hoveredTopic, sr) {
@@ -55,11 +57,12 @@ export function drawLevel2(ctx, activeEra, hoveredTopic, sr) {
     ctx.fillStyle = hsl(activeEra.hue, isHov ? 0.35 : 0.18); ctx.fill();
     ctx.strokeStyle = hsl(activeEra.hue, isHov ? 0.8 : 0.4); ctx.lineWidth = isHov ? 2 : 1; ctx.stroke(); ctx.restore();
     ctx.textAlign = 'center';
-    ctx.font = `bold ${14 * sr}px "Noto Serif SC", serif`; ctx.fillStyle = isHov ? hsl('#f4e8c1', 1) : hsl('#f4e8c1', 0.85); ctx.fillText(t.name, cx, cy + 2 * sr);
+    ctx.font = `bold ${Math.max(12, 14 * sr)}px "Noto Serif SC", serif`; ctx.fillStyle = isHov ? hsl('#f4e8c1', 1) : hsl('#f4e8c1', 0.85); ctx.fillText(t.name, cx, cy + 2 * sr);
+    if (sr < 0.5) continue;
     ctx.font = `${9 * sr}px "Noto Sans SC", sans-serif`; ctx.fillStyle = hsl('#a0916e', 0.6); ctx.fillText(`${t.scenes.length} 个场景`, cx, cy + 16 * sr);
     if (isHov && t.scenes.length > 0) { ctx.font = `${8 * sr}px "Noto Sans SC", sans-serif`; ctx.fillStyle = hsl('#c8a951', 0.6); ctx.fillText('点击查看场景 →', cx, cy + 28 * sr); }
   }
-  drawAtlasTitle({ ctx, title: activeEra.name, subtitle: '点击主题查看场景 · 点空白处返回 · Esc 返回', scaleRatio: sr });
+  if (sr >= 0.5) drawAtlasTitle({ ctx, title: activeEra.name, subtitle: '点击主题查看场景 · 点空白处返回 · Esc 返回', scaleRatio: sr });
 }
 
 export function drawMinimap(ctx, W, H, zoom, pan, level, ATLAS_ERAS, activeEra, sr) {

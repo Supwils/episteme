@@ -24,13 +24,13 @@ export function AnchorCandidateComparison({
           <h4 id="anchor-candidates-title" className="text-fg-primary text-xs font-medium">
             同距锚点比较
           </h4>
-          <p className="text-fg-muted mt-1 text-[10px] leading-4">
+          <p className="text-fg-muted mt-1 text-xs leading-5">
             共有 {target.candidateCount}{" "}
             条同样短的接入来路；展示按同学科、层级接近度与方向排序最高的
             {target.anchorCandidates.length} 条。
           </p>
         </div>
-        <span className="text-fg-disabled font-mono text-[9px]">{target.distance} 跳等距</span>
+        <span className="text-fg-disabled font-mono text-xs">{target.distance} 跳等距</span>
       </div>
 
       <div
@@ -52,17 +52,17 @@ export function AnchorCandidateComparison({
               }`}
             >
               <span className="flex items-center justify-between gap-2">
-                <span className="text-fg-disabled font-mono text-[9px]">候选 {index + 1}</span>
-                {active && <span className="text-fg-primary text-[9px]">当前路线</span>}
+                <span className="text-fg-disabled font-mono text-xs">候选 {index + 1}</span>
+                {active && <span className="text-fg-primary text-xs">当前路线</span>}
               </span>
               <span className="text-fg-primary mt-2 block text-xs font-medium">
                 {candidate.anchorLabel}
               </span>
-              <span className="text-fg-muted mt-1 block text-[10px]">
+              <span className="text-fg-muted mt-1 block text-xs">
                 {candidate.anchorDomainLabel} · L{candidate.anchorLevel} ·{" "}
                 {candidate.anchorPathTitle}
               </span>
-              <span className="text-fg-disabled mt-2 block text-[9px] leading-4">
+              <span className="text-fg-disabled mt-2 block text-xs leading-5">
                 {candidate.selectionReason}
               </span>
             </button>

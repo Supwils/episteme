@@ -81,7 +81,7 @@ export default function LifeScienceHomePage() {
   return (
     <DomainLanding
       domain="life-science"
-      lede="从早期岩层里的微生物痕迹，到古生代动物的辐射，再到近代生物多样性的变化。"
+      lede="从最早的微生物痕迹，到恐龙灭绝，再到今天的基因编辑。可以沿地质年代读，也可以从一个物种读起。"
       sections={sections}
     >
       <EraStrip

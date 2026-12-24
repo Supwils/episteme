@@ -25,7 +25,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -300000,
     "title": "智人诞生",
-    "desc": "常见误解是把\"智人诞生\"想象成某个清晨，一群古人类突然拥有了现代人的全部能力。实际上，约30万年前在东非大裂谷一带出现的，只是解剖学意义上的智人——较高前额、较平面部、约1400毫升的...",
+    "desc": "约30万年前，非洲已经生活着早期智人。目前已知最早的化石来自摩洛哥的杰贝尔依罗（Jebel Irhoud）遗址，2017年公布的测年约为30万年，误差有几万年。在此之前，教科书常说智人...",
     "era": "prehistoric",
     "region": "africa",
     "cat": "science",
@@ -36,24 +36,24 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -200000,
     "title": "非洲最早的埋葬",
-    "desc": "非洲出现最早的象征性行为——肯尼亚等地发现约30万年前加工的赭石颜料，与智人起源同步",
+    "desc": "肯尼亚奥洛戈赛利叶等地的人在约30万年前已经加工赭石颜料，这是较早的象征性行为线索",
     "era": "prehistoric",
     "region": "africa",
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": -75000,
     "title": "红赭石与贝壳珠",
-    "desc": "南非布隆伯斯洞穴出土最早的装饰品——人类最早的\"珠宝\"",
+    "desc": "南非布隆伯斯洞穴出土约7.5万年前的穿孔贝壳珠，属于很早的装饰品",
     "era": "prehistoric",
     "region": "africa",
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 2
   },
   {
     "year": -70000,
@@ -80,13 +80,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -50000,
     "title": "撒胡尔早期定居",
-    "desc": "教科书常把5万年前人类抵达澳大利亚简化为一次\"发现新大陆\"。但撒胡尔（Sahul）——冰期低海平面时连为一体的澳大利亚、新几内亚与塔斯马尼亚——所代表的，是人类历史上最早有意识的远洋殖...",
+    "desc": "冰期时海平面较低，今天的澳大利亚、新几内亚和塔斯马尼亚连成一块大陆，学者称它为撒胡尔（Sahul）。至少在约5万年前，已有人从东南亚来到这里。即使在海平面最低的时候，途中也隔着多段海峡...",
     "era": "prehistoric",
     "region": "oceania",
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -45000,
@@ -108,29 +108,29 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -40000,
     "title": "澳大利亚原住民到达",
-    "desc": "人类跨越海洋到达澳大利亚——最早的航海行为",
+    "desc": "人类渡海到达澳大利亚。这里按较晚的估计标注，不少考古证据指向五六万年前",
     "era": "prehistoric",
     "region": "global",
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": -40000,
     "title": "到达澳大利亚",
-    "desc": "一种浅见认为，早期人类\"偶然\"被洋流冲到澳大利亚。考古与海洋地理学不支持这一浪漫化叙事：约6.5万年前从帝汶海一带出发，至少需横渡90公里开阔海域；即便末次冰盛期海平面最低，仍须多次有...",
+    "desc": "早期人类会不会是偶然被海流冲到澳大利亚的？多数研究者认为可能性不大。从东南亚出发，途中至少有一段约100公里宽的海面，而且即使在冰期海平面最低时，也要渡海多次。这需要筏或船，需要准备食...",
     "era": "prehistoric",
     "region": "global",
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -25000,
@@ -141,29 +141,29 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "technology",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
-  },
-  {
-    "year": -25000,
-    "title": "最早陶器",
-    "desc": "长期流行观念认为：陶器随农业与定居村落而生。江西仙人洞与吊桶洞遗址推翻这一顺序——约2万年前的陶片经热释光测年确认，比日本绳文与近东陶器早5000–10000年，且出现在旧石器时代晚期...",
-    "era": "prehistoric",
-    "region": "asia",
-    "cat": "technology",
-    "source": "map",
-    "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 4
   },
   {
     "year": -20000,
     "title": "末次冰盛期",
-    "desc": "大众想象\"冰河期\"等于全球一齐封冻。末次冰盛期（LGM，约2万年前）更准确的说法是气候系统极端重组：全球均温比今天低约6–8°C，但区域差异巨大。北美与北欧冰盖厚达2–3公里，锁定大量...",
+    "desc": "末次冰盛期指最近一次冰期中冰盖最大的阶段，约在2万年前。“冰河期”容易让人以为整个地球都被冰封住，实际上各地差别很大。2020年的一项研究估计，当时全球平均气温比工业化前低约6°C，另...",
     "era": "prehistoric",
     "region": "global",
     "cat": "science",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
+  },
+  {
+    "year": -18000,
+    "title": "最早陶器",
+    "desc": "人们常以为，先有农业和村庄，后来才有陶器。江西仙人洞的发现改变了这个看法。2012年，一个国际团队报告，洞里最早的陶片约有2万年，比农业早约1万年，当时的居民靠狩猎和采集生活。这个年代...",
+    "era": "prehistoric",
+    "region": "asia",
+    "cat": "technology",
+    "source": "map",
+    "hasDetail": true,
+    "detailPageCount": 5
   },
   {
     "year": -15000,
@@ -179,35 +179,35 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -15000,
     "title": "到达美洲",
-    "desc": "旧教科书单线叙事：1.3万年前克洛维斯人经白令陆桥首次入美。如今\"前克洛维斯\"遗址（蒙特沃德智利约1.45万年、佩斯利洞窟约1.4万年）已推翻\"克洛维斯=最早\"神话。主流模型改为：约1...",
+    "desc": "旧教科书说，约1.3万年前，克洛维斯人经白令陆桥首次进入美洲。后来，考古学家找到了更早的遗址，例如美国的佩斯利洞窟（约1.4万年前）和智利的蒙特沃德（长期定为约1.45万年前）。现在许...",
     "era": "prehistoric",
     "region": "americas",
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -14000,
     "title": "绳文陶器",
-    "desc": "常见偏见：复杂陶器=农业社会。日本绳文（约1.6万年起，持续约1.4万年）证明相反。绳文人以狩猎、渔捞、采集橡子与栗子为生，却制造世界上最古老陶器之一——表面绳压纹饰得名\"绳文\"。草创...",
+    "desc": "日本的绳文时代约从1.6万年前开始，持续了约1.4万年。绳文人靠狩猎、捕鱼和采集橡子、栗子生活，没有大规模农业，却制作了世界上较早的陶器。许多陶器的表面用绳子压出花纹，“绳文”的名字就...",
     "era": "prehistoric",
     "region": "asia",
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -11000,
     "title": "克洛维斯文化",
-    "desc": "1929年新墨西哥克洛维斯镇出土精美双面石矛头，曾定义\"美洲第一批人\"。半个多世纪里，\"克洛维斯优先\"主导考古界。但蒙特沃德、佩斯利洞窟及越来越多遗址表明：克洛维斯（约1.3万年前）是...",
+    "desc": "1929年，有人在美国新墨西哥州克洛维斯镇附近发现了精美的石制矛头。后来的发掘表明，它们与猛犸的骨头埋在同一地层。此后半个多世纪，考古学家普遍认为，约1.3万年前的克洛维斯人是美洲最早...",
     "era": "prehistoric",
     "region": "americas",
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -10000,
@@ -223,7 +223,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -9500,
     "title": "戈贝克力石阵",
-    "desc": "土耳其建造了人类最古老的大型石建筑——比金字塔早7000年",
+    "desc": "人们在今天土耳其东南部竖起巨大的石柱，比埃及金字塔早约7000年",
     "era": "prehistoric",
     "region": "asia",
     "cat": "culture",
@@ -234,13 +234,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -9500,
     "title": "纳图夫定居传统",
-    "desc": "常见叙事：农业诞生→定居。纳图夫文化（黎凡特，约1.5–1.15万年前）显示反向顺序：在驯化小麦与大麦之前，人群已在石砌半地下圆形房屋中半定居，系统采集、加工并储存野生谷物。艾因马利哈...",
+    "desc": "通常的说法是，人类学会种地以后才定居下来。纳图夫文化的顺序正好相反。约1.5万至1.15万年前，地中海东岸的黎凡特地区生活着纳图夫人。他们还没有驯化小麦和大麦，却已经用石头砌墙，建造半...",
     "era": "prehistoric",
     "region": "asia",
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -9000,
@@ -251,18 +251,18 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": -8000,
     "title": "水稻驯化",
-    "desc": "长江下游开始驯化水稻——稻作农业的起源",
+    "desc": "长江下游的居民开始种植并逐步驯化水稻",
     "era": "prehistoric",
     "region": "asia",
     "cat": "technology",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": -7500,
@@ -273,40 +273,40 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": -7000,
     "title": "新几内亚农业",
-    "desc": "农业史长期近东中心：小麦、绵羊与灌溉叙事遮蔽其他起源。新几内亚高地约9000年前独立发展园艺——芋头、香蕉、甘蔗、薯蓣，皆块茎与无性繁殖作物，与小麦完全异质。库克沼泽（约7000年前）...",
+    "desc": "讲到农业起源，人们常想到西亚的小麦和绵羊。新几内亚高地也独立发展出了农业，种的是另一类作物：芋头、香蕉、薯蓣和甘蔗。这些植物主要靠块茎、根芽或茎段繁殖，不靠种子。最重要的证据来自库克沼...",
     "era": "prehistoric",
     "region": "oceania",
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -7000,
     "title": "安第斯早期农业",
-    "desc": "谈到农业，人们想到黄河与两河平原。安第斯约8000–7000年前在海拔3000–4000米驯化马铃薯、藜麦、骆马与羊驼——在\"不适合农耕\"的环境创造食物系统。这破除\"农业=河谷\"误解。...",
+    "desc": "讲到早期农业，人们多想到黄河和两河流域的平原。安第斯山区的居民却在海拔3000至4000米的高原上种植作物、放养牲畜。约8000至7000年前，他们开始驯化马铃薯。藜麦也是在安第斯驯化...",
     "era": "prehistoric",
     "region": "americas",
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -6000,
     "title": "撒哈拉还是绿洲",
-    "desc": "此时的撒哈拉是水草丰美的草原——大量岩画记录了当时的繁荣",
+    "desc": "这时的撒哈拉有草原和湖泊，人们在岩石上画下牛群和猎人",
     "era": "prehistoric",
     "region": "africa",
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": -5000,
@@ -317,7 +317,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": -4000,
@@ -328,7 +328,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "technology",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -3500,
@@ -377,57 +377,57 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -3000,
     "title": "印度河流域城市",
-    "desc": "摩亨佐-达罗和哈拉帕建成——世界最早的城市规划",
+    "desc": "摩亨佐-达罗和哈拉帕等城市建成，街道成格状分布，并有排水系统",
     "era": "classical",
     "region": "asia",
     "cat": "politics",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": -3000,
     "title": "印度河流域",
-    "desc": "印度河流域文明（约前3300–前1300年）常被视为埃及、苏美尔的\"同期背景\"。实际上其规划面积常超两者之和——摩亨佐-达罗、哈拉帕各约4–8万人口，直角网格街道、标准化砖（1:2:4...",
+    "desc": "印度河流域文明约从公元前3300年延续到前1300年，城市最繁荣的阶段约在公元前2600至前1900年。它与古埃及和苏美尔大致同时，分布范围比两者都大。最大的两座城市是摩亨佐-达罗和哈...",
     "era": "classical",
     "region": "asia",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -2600,
     "title": "大金字塔建造",
-    "desc": "胡夫金字塔建造——约230万块巨石，四边长度误差仅数厘米",
+    "desc": "胡夫金字塔建成，用了约230万块石料，四条底边每条约230米，长度相差只有约20厘米",
     "era": "classical",
     "region": "africa",
     "cat": "technology",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": -2600,
     "title": "大金字塔",
-    "desc": "流行印象把金字塔想象成奴隶在鞭打下堆砌的纪念碑。现代考古改变了这一叙事：吉萨工人墓地、面包坊与医疗痕迹表明，建造者主要是轮换服役的自由农民与熟练工匠，享有医疗与体面安葬。2013年在红...",
+    "desc": "许多人以为金字塔是奴隶在鞭打下建成的。考古发现并不支持这种印象。在吉萨，人们找到了工人的墓地、面包房和接受过治疗的遗骸，说明建造者有食物供应和医疗，死后也能安葬在金字塔附近。他们主要是...",
     "era": "classical",
     "region": "africa",
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -2500,
     "title": "克里特宫殿文明",
-    "desc": "米诺斯文明（约前2700–前1450年，以克里特为中心）常被称为\"欧洲第一个高级文明\"——比雅典古典城邦早近两千年。克诺索斯宫面积约2万平方米，千室迷宫、采光井、供水排水与壁画，与希腊...",
+    "desc": "米诺斯文明约在公元前2700至前1450年兴盛于地中海的克里特岛，常被称为欧洲最早的高级文明。它的宫殿比雅典的古典时代早一千多年。最大的克诺索斯宫占地约2万平方米，据估计有上千个房间，...",
     "era": "classical",
     "region": "europe",
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -2070,
@@ -443,13 +443,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -1900,
     "title": "青铜时代安纳托利亚",
-    "desc": "安纳托利亚是青铜时代文明交汇带：赫梯帝国（约前1600–前1180）、亚述贸易殖民地、特洛伊考古层位——连接美索不达米亚、埃及与爱琴海。赫梯首都哈图沙（今博阿兹卡莱）石墙、神庙与约3万...",
+    "desc": "安纳托利亚大致相当于今天土耳其的亚洲部分，位于美索不达米亚、埃及和爱琴海之间。青铜时代较早的时候，亚述商人在这里设立了贸易点。约公元前1600年，赫梯人建立国家，后来成为与埃及抗衡的强...",
     "era": "classical",
     "region": "asia",
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -1750,
@@ -464,41 +464,41 @@ export const TIMELINE_EVENT_CATALOG = [
   },
   {
     "year": -1500,
-    "title": "甲骨文出现",
-    "desc": "中国最早的成熟文字——刻在龟甲和兽骨上",
-    "era": "classical",
-    "region": "asia",
-    "cat": "culture",
-    "source": "timeline",
-    "hasDetail": true,
-    "detailPageCount": 4
-  },
-  {
-    "year": -1500,
     "title": "拉皮塔航海传统",
-    "desc": "太平洋岛屿常被误为\"孤立原始\"。拉皮塔文化（约3500–2500年前）证明：系统航海、殖民与交换曾覆盖比欧亚更大的海域。拉皮塔人来自新几内亚/俾斯麦群岛，携带特色压纹陶器、猪鸡狗与多种...",
+    "desc": "太平洋岛屿相隔很远，但岛上的居民并不是偶然漂来的。约3500年前，拉皮塔文化出现在新几内亚东北的俾斯麦群岛。拉皮塔人造船出海，带着有压印花纹的陶器、家畜和作物，一路向东。在几百年里，他...",
     "era": "prehistoric",
     "region": "oceania",
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
-    "year": -1500,
+    "year": -1250,
+    "title": "甲骨文出现",
+    "desc": "商代人把占卜的内容刻在龟甲和兽骨上，留下中国现存最早的成熟文字",
+    "era": "classical",
+    "region": "asia",
+    "cat": "culture",
+    "source": "timeline",
+    "hasDetail": true,
+    "detailPageCount": 3
+  },
+  {
+    "year": -1250,
     "title": "甲骨文",
-    "desc": "甲骨文（商代晚期，约前1500–前1046年）常被视为\"中国文字突然成熟\"的证据。实际上它承续更早符号（陶文、玉器刻划），并在殷墟达到系统占卜档案规模。迄今出土约15万片甲骨，识别约4...",
+    "desc": "甲骨文是刻在龟甲和兽骨上的文字，主要属于商代晚期，约公元前1300年至前1046年。它已经是一套成熟的文字，能写完整的句子，所以在它之前应当有更早的发展阶段。陶器和玉器上的刻画符号可能...",
     "era": "classical",
     "region": "asia",
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -1200,
     "title": "特洛伊战争",
-    "desc": "传说中的特洛伊战争——荷马史诗的灵感来源",
+    "desc": "传说中希腊联军围攻特洛伊，后来成为荷马史诗的题材。历史上有没有这场战争仍有争论",
     "era": "classical",
     "region": "europe",
     "cat": "military",
@@ -526,23 +526,23 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": -1000,
     "title": "腓尼基海贸网络",
-    "desc": "腓尼基（约前1500–前300年，今黎巴嫩海岸）常被压缩为\"发明字母\"的单线故事。同样重要的是：他们编织了从青铜时代到铁器时代的地中海贸易网——推罗、西顿、比布鲁斯输出雪松木、紫色染料...",
+    "desc": "腓尼基人住在今天黎巴嫩一带的海岸，约公元前1500至前300年间十分活跃。他们最有名的贡献是字母，但在当时，他们首先是商人和航海者。推罗、西顿和比布鲁斯等城市各自独立，向外出售雪松木、...",
     "era": "classical",
     "region": "asia",
     "cat": "economy",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -800,
     "title": "荷马史诗",
-    "desc": "荷马创作《伊利亚特》和《奥德赛》——西方文学的起点",
+    "desc": "《伊利亚特》和《奥德赛》大约在这一时期成形，相传作者是荷马",
     "era": "classical",
     "region": "europe",
     "cat": "culture",
@@ -564,18 +564,18 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -700,
     "title": "奥尔梅克中心",
-    "desc": "奥尔梅克（约前1500–前400年，墨西哥湾沿岸）被称为\"中美洲文明之母\"——但\"母\"并非简单复制：玛雅、萨波特克、特奥蒂瓦坎、阿兹特克分别发展，共享羽蛇、美洲豹、球赛等主题，政治却各...",
+    "desc": "奥尔梅克文明约在公元前1500至前400年兴盛于墨西哥湾沿岸的低地。它常被称为“中美洲文明之母”，因为后来的玛雅、萨波特克和阿兹特克等社会，也有羽蛇、美洲豹和球赛等题材。不过，这个称呼...",
     "era": "classical",
     "region": "americas",
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -600,
     "title": "耆那教创立",
-    "desc": "大雄（约前599年生）确立了耆那教的现代形态——印度重要的非暴力宗教传统之一",
+    "desc": "大雄（传统说法生于前599年）确立了耆那教后来的面貌，这一宗教特别重视不伤害生命",
     "era": "classical",
     "region": "asia",
     "cat": "culture",
@@ -619,7 +619,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -550,
     "title": "波斯帝国",
-    "desc": "居鲁士大帝约前550年建立阿契美尼德波斯帝国——人类历史上第一个横跨亚非的超级帝国",
+    "desc": "居鲁士二世约前550年建立阿契美尼德波斯帝国，后来的君主把疆域扩展到亚、非、欧三洲",
     "era": "classical",
     "region": "asia",
     "cat": "politics",
@@ -641,7 +641,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -480,
     "title": "温泉关战役",
-    "desc": "斯巴达300勇士在温泉关抵抗波斯大军——西方最著名的军事传奇",
+    "desc": "斯巴达王列奥尼达率希腊联军在温泉关阻击波斯大军，最后战死",
     "era": "classical",
     "region": "europe",
     "cat": "military",
@@ -652,7 +652,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -431,
     "title": "伯罗奔尼撒战争",
-    "desc": "伯罗奔尼撒战争（前431–前404年）常被简化为雅典对阵斯巴达的\"单挑\"。实为提洛同盟与伯罗奔尼撒同盟两大体系的地中海级冲突，持续27年，卷入西西里、波斯资助与希腊世界大部分城邦。修昔...",
+    "desc": "伯罗奔尼撒战争从公元前431年打到前404年，前后27年，中间有过一段不稳定的和平。雅典领导提洛同盟，靠海军和盟邦的贡金称雄。斯巴达领导伯罗奔尼撒同盟，以陆军见长。希腊世界的大部分城邦...",
     "era": "classical",
     "region": "europe",
     "cat": "military",
@@ -663,7 +663,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -430,
     "title": "雅典瘟疫",
-    "desc": "雅典瘟疫导致三分之一人口死亡——修昔底德记录了这一灾难",
+    "desc": "瘟疫在雅典流行，许多人死去，学者估计约占人口的四分之一到三分之一。修昔底德记下了这场灾难",
     "era": "classical",
     "region": "europe",
     "cat": "culture",
@@ -685,7 +685,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -321,
     "title": "孔雀王朝兴起",
-    "desc": "孔雀王朝（约前322–前185年）是印度次大陆首个接近统一的帝国，常因阿育王而著名，但其建立者旃陀罗笈多（约20岁推翻难陀王朝）与战略家考底利耶《政事论》同样关键。击败塞琉古继业者、控...",
+    "desc": "孔雀王朝约从公元前322年延续到前185年，是第一个控制印度次大陆大部分地区的王朝。创建者旃陀罗笈多推翻了难陀王朝，又与亚历山大的部将塞琉古交战，取得西北方的土地。相传他的谋臣是考底利...",
     "era": "classical",
     "region": "asia",
     "cat": "politics",
@@ -696,7 +696,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -300,
     "title": "阿育王与佛教",
-    "desc": "印度孔雀王朝阿育王将佛教定为国教——佛教开始向亚洲传播",
+    "desc": "孔雀王朝的阿育王大力扶持佛教，并派人到各地传播",
     "era": "classical",
     "region": "asia",
     "cat": "culture",
@@ -707,13 +707,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": -300,
     "title": "凯尔特人扩张",
-    "desc": "拉坦诺凯尔特人扩张遍及欧洲——前390年劫掠罗马、前279年攻入希腊",
+    "desc": "说凯尔特语的族群向欧洲各地扩张，约前390年攻入罗马，前279年进入希腊",
     "era": "classical",
     "region": "europe",
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 2
   },
   {
     "year": -268,
@@ -746,29 +746,29 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": -200,
     "title": "玛雅萌芽",
-    "desc": "大众媒体常将\"玛雅\"当作单一帝国。萌芽期（约前200–公元250年，前古典期）实际是尤卡坦与危地马拉低地多城邦竞争——类似同期希腊。纳克贝、埃尔米拉多尔等早期城市已有金字塔、广场与石碑...",
+    "desc": "人们常把古代玛雅想象成一个统一的帝国。实际上，它由许多互相竞争的城市组成，这一点有些像古希腊。约公元前200年到公元250年，玛雅城市迅速成长，学者把这一时期归入“前古典期”晚期。在今...",
     "era": "classical",
     "region": "americas",
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -200,
     "title": "纳巴泰商路",
-    "desc": "纳巴泰人（约前4世纪–公元106年）常因佩特拉红砂岩建筑出现在旅游照片而被浪漫化。实质是阿拉伯谷—内盖夫—汉志商路体系的控制者：乳香、没药、香料、丝绸自阿拉伯半岛北上地中海，纳巴泰抽税...",
+    "desc": "今天的游客多因约旦的佩特拉古城认识纳巴泰人。他们约从公元前4世纪起活跃在阿拉伯半岛北部和内盖夫沙漠，王国延续到公元106年。纳巴泰人靠商路致富：乳香、没药和香料从阿拉伯半岛运来，经过他...",
     "era": "classical",
     "region": "asia",
     "cat": "economy",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": -138,
@@ -795,7 +795,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1,
     "title": "耶稣诞生",
-    "desc": "基督教的创始人诞生在伯利恒——改变了整个西方文明",
+    "desc": "耶稣诞生，福音书说他生于伯利恒。史学家多认为实际年份在前6至前4年之间",
     "era": "classical",
     "region": "asia",
     "cat": "culture",
@@ -806,7 +806,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 68,
     "title": "罗马内战之年",
-    "desc": "四帝之年——罗马帝国经历了最混乱的一年",
+    "desc": "尼禄死后，罗马一年里先后出现四位皇帝，最后韦斯帕芗胜出",
     "era": "classical",
     "region": "europe",
     "cat": "politics",
@@ -839,24 +839,24 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 105,
     "title": "蔡伦造纸",
-    "desc": "公元105年蔡伦向汉和帝献改良纸——传统归功于\"发明\"。考古有更早纸张：如甘肃放马滩纸约前2世纪、灞桥纸等——说明造纸经历渐进演化。蔡伦的贡献是系统化：树皮、麻头、破布、渔网——廉价纤...",
+    "desc": "公元105年，宦官蔡伦向汉和帝献上用新方法制造的纸，后人因此把造纸术归功于他。不过，考古学家在甘肃放马滩等地发现过更早的纸，年代约为公元前2世纪，灞桥出土的材料是否算纸则有争议。可见造...",
     "era": "classical",
     "region": "asia",
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": 200,
     "title": "班图人大迁徙",
-    "desc": "班图人开始从西非向南部非洲大迁徙——改变了非洲的语言地图",
+    "desc": "说班图语的农民继续向非洲东部和南部扩散，改变了非洲的语言分布",
     "era": "classical",
     "region": "africa",
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": 220,
@@ -883,35 +883,35 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 250,
     "title": "阿克苏姆王国",
-    "desc": "阿克苏姆（约100–940年，今埃塞俄比亚北部与厄立特里亚）常被西方史学边缘化。同时代观察者却可能将其与罗马、波斯、中国并称——控制红海南北商路，出口象牙、黄金、乳香，进口丝绸与金属。...",
+    "desc": "阿克苏姆王国约从公元100年延续到940年，中心在今天的埃塞俄比亚北部和厄立特里亚。3世纪的先知摩尼曾把它与罗马、波斯和中国并列为世界四大强国。它控制红海南部的贸易，出口象牙、黄金和乳...",
     "era": "classical",
     "region": "africa",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": 300,
     "title": "玛雅古典期",
-    "desc": "玛雅文明进入古典期——发明了完整的文字系统和精确的历法",
+    "desc": "玛雅各城邦进入古典期，广泛使用文字和精密的历法",
     "era": "classical",
     "region": "americas",
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 320,
     "title": "笈多王朝",
-    "desc": "印度笈多王朝建立——印度的\"黄金时代\"",
+    "desc": "笈多王朝建立，此后印度的文学、数学和天文学有很大发展",
     "era": "classical",
     "region": "asia",
     "cat": "politics",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 330,
@@ -927,7 +927,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 380,
     "title": "基督教成为罗马国教",
-    "desc": "狄奥多西一世将基督教定为罗马国教——从此改变了西方文明",
+    "desc": "狄奥多西一世下令，以尼西亚信经为准的基督教成为罗马帝国的正统信仰",
     "era": "classical",
     "region": "europe",
     "cat": "culture",
@@ -938,35 +938,35 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 380,
     "title": "基督教成国教",
-    "desc": "380年狄奥多西一世将基督教定为国教，常被讲成\"罗马突然全体改宗\"。实际上，从313年《米兰敕令》合法化到380年国教化，再到391年关闭异教神庙，至少经历了两代人的制度调整。教授要提...",
+    "desc": "罗马帝国接受基督教用了几代人的时间。313年，君士坦丁等人宣布基督教合法，后人称为《米兰敕令》。380年，狄奥多西一世颁布《帖撒罗尼迦敕令》，要求臣民信奉尼西亚派基督教，通常被看作国教...",
     "era": "classical",
     "region": "europe",
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": 400,
     "title": "特奥蒂瓦坎鼎盛",
-    "desc": "特奥蒂瓦坎常被误当作\"墨西哥古代首都\"的简单标签。实际上，这个名字是后起的——阿兹特克语意为\"众神诞生之地\"，原住民自称与语言至今未知。鼎盛期约在公元400年前后，人口约12.5万至2...",
+    "desc": "特奥蒂瓦坎位于今天的墨西哥城附近，在公元400年前后十分繁荣。“特奥蒂瓦坎”是后来的阿兹特克人起的名字，常译作“众神诞生之地”。城里居民怎样称呼自己、说什么语言，至今不清楚。人口估计约...",
     "era": "classical",
     "region": "americas",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": 400,
     "title": "扶南海贸网络",
-    "desc": "扶南（约1—6世纪）有时被写成\"东南亚第一个帝国\"。更准确地说，它是早期海洋贸易网络中的枢纽国家，位于今柬埔寨—越南南部。中国《梁书》有记载，但本土文字稀缺。教授要强调：扶南的\"帝国\"...",
+    "desc": "扶南约存在于公元1至6世纪，位于今天的柬埔寨和越南南部，是东南亚最早见于记载的国家之一。“扶南”是中国史书的叫法，《梁书》等书记载了它的国王和风俗，当地自己留下的文字很少。它的财富主要...",
     "era": "classical",
     "region": "asia",
     "cat": "economy",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": 476,
@@ -982,7 +982,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 500,
     "title": "查士丁尼法典",
-    "desc": "拜占庭皇帝查士丁尼编纂罗马法——西方法律传统的基石",
+    "desc": "查士丁尼下令编纂罗马法，后来成为欧洲许多国家法律的重要来源",
     "era": "medieval",
     "region": "europe",
     "cat": "politics",
@@ -993,7 +993,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 570,
     "title": "穆罕默德诞生",
-    "desc": "伊斯兰教创始人诞生在麦加——此后改变了整个中东和北非",
+    "desc": "穆罕默德约在这一年诞生于麦加，后来创立伊斯兰教",
     "era": "medieval",
     "region": "asia",
     "cat": "culture",
@@ -1026,29 +1026,29 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 645,
     "title": "大化改新",
-    "desc": "645年大化改新常被简化为\"日本照搬唐朝\"。实际上，改革是在中大兄皇子（后来的天智天皇）和中臣镰足推动下，以倒苏我入鹿为背景的政变式变革。\"大化\"年号意为伟大变革——日本第一个年号。教...",
+    "desc": "645年，中大兄皇子和中臣镰足在宫中杀死了掌握大权的苏我入鹿。苏我氏倒台后，新朝廷宣布改革，并使用“大化”作年号，意思是“伟大的变革”，这是日本的第一个年号。改革的目标是加强天皇朝廷的...",
     "era": "medieval",
     "region": "asia",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": 700,
     "title": "西非诺克文化",
-    "desc": "西非诺克文化创造了精美的赤陶雕塑——撒哈拉以南非洲最早的艺术传统之一",
+    "desc": "尼日利亚的诺克文化制作赤陶人像，是撒哈拉以南非洲现知较早的雕塑传统",
     "era": "medieval",
     "region": "africa",
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 711,
     "title": "伊斯兰征服伊比利亚",
-    "desc": "穆斯林军队渡过直布罗陀海峡征服西班牙——开始了近800年的伊斯兰统治",
+    "desc": "穆斯林军队渡过直布罗陀海峡，攻占伊比利亚半岛大部，伊斯兰政权在半岛上延续到1492年",
     "era": "medieval",
     "region": "europe",
     "cat": "military",
@@ -1070,7 +1070,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 750,
     "title": "加纳帝国",
-    "desc": "西非加纳帝国控制了跨撒哈拉黄金贸易——非洲最富有的帝国之一",
+    "desc": "加纳帝国控制西非的黄金贸易，用黄金换取撒哈拉的盐",
     "era": "medieval",
     "region": "africa",
     "cat": "politics",
@@ -1087,12 +1087,12 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "military",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": 800,
     "title": "查理曼加冕",
-    "desc": "查理曼被教皇加冕为\"罗马人的皇帝\"——欧洲封建制度的起点",
+    "desc": "查理曼在罗马由教皇加冕为皇帝",
     "era": "medieval",
     "region": "europe",
     "cat": "politics",
@@ -1103,13 +1103,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 850,
     "title": "斯里维加亚海权",
-    "desc": "斯里维加亚（约7—13世纪）常被称作\"东南亚的海上霸权\"。它并非像蒙古那样征服广大内陆，而是通过控制马六甲与巽他海峡向过路船只征税。671年中国高僧义净记载巨港约有1000名僧侣——说...",
+    "desc": "斯里维加亚约存在于7至13世纪，常被称为\"东南亚的海上霸权\"。它没有征服广大内陆，主要靠控制马六甲海峡和巽他海峡，向过往商船收税。671年，中国僧人义净来到巨港，他记载当地约有1000...",
     "era": "medieval",
     "region": "asia",
     "cat": "economy",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": 868,
@@ -1125,7 +1125,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 868,
     "title": "最早的印刷书籍",
-    "desc": "中国唐朝印刷的《金刚经》——世界最早的有明确日期的印刷品",
+    "desc": "唐代雕版印刷的《金刚经》，是现存有明确日期的最早印刷书籍之一",
     "era": "medieval",
     "region": "asia",
     "cat": "technology",
@@ -1142,7 +1142,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 960,
@@ -1164,12 +1164,12 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1000,
     "title": "维京人到达北美",
-    "desc": "莱夫·埃里克森到达纽芬兰——比哥伦布早500年",
+    "desc": "莱夫·埃里克森到达北美，时间比哥伦布早约500年",
     "era": "medieval",
     "region": "americas",
     "cat": "culture",
@@ -1186,29 +1186,29 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1054,
     "title": "基督教大分裂",
-    "desc": "基督教会分裂为天主教和东正教——至今未复合",
+    "desc": "罗马教皇的使节与君士坦丁堡牧首互相宣布绝罚，东西教会逐渐分裂",
     "era": "medieval",
     "region": "europe",
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1088,
     "title": "世界第一所大学",
-    "desc": "博洛尼亚大学成立——欧洲大学制度的起源",
+    "desc": "博洛尼亚大学的传统创立年份。它是欧洲现存最古老的大学",
     "era": "medieval",
     "region": "europe",
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1096,
@@ -1230,18 +1230,18 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": 1100,
     "title": "吴哥窟建造",
-    "desc": "高棉帝国建造吴哥窟——世界上最大的宗教建筑",
+    "desc": "高棉国王苏利耶跋摩二世下令建造吴哥窟",
     "era": "medieval",
     "region": "asia",
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1100,
@@ -1252,7 +1252,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1113,
@@ -1274,7 +1274,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1200,
@@ -1285,7 +1285,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1206,
@@ -1301,7 +1301,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1215,
     "title": "大宪章",
-    "desc": "英国贵族迫使约翰王签署大宪章——限制王权的里程碑",
+    "desc": "英格兰贵族迫使约翰王接受大宪章，承认国王也要受法律约束",
     "era": "medieval",
     "region": "europe",
     "cat": "politics",
@@ -1323,13 +1323,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1258,
     "title": "巴格达陷落",
-    "desc": "蒙古人攻陷巴格达——伊斯兰黄金时代终结",
+    "desc": "蒙古军队攻陷巴格达，阿拔斯王朝在当地的统治结束",
     "era": "medieval",
     "region": "asia",
     "cat": "military",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 2
   },
   {
     "year": 1271,
@@ -1340,12 +1340,12 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1279,
     "title": "崖山海战",
-    "desc": "崖山海战南宋覆灭，蒙古完成统一——后世留下\"崖山之后无中国\"的悲叹（一种有争议的说法）",
+    "desc": "南宋军队在崖山战败，元朝统一中国",
     "era": "medieval",
     "region": "asia",
     "cat": "military",
@@ -1356,13 +1356,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1300,
     "title": "马里帝国鼎盛",
-    "desc": "曼萨·穆萨的朝觐之旅——他的财富使埃及金价暴跌",
+    "desc": "马里国王曼萨·穆萨前往麦加朝觐，途经开罗时大量施舍黄金，据记载使当地金价下跌",
     "era": "medieval",
     "region": "africa",
     "cat": "economy",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1300,
@@ -1373,29 +1373,29 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "economy",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1325,
     "title": "阿兹特克建城",
-    "desc": "阿兹特克人在特斯科科湖中建造特诺奇提特兰——今天墨西哥城的前身",
+    "desc": "阿兹特克人在特斯科科湖的岛上建立特诺奇蒂特兰，今天的墨西哥城就建在这里",
     "era": "medieval",
     "region": "americas",
     "cat": "politics",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1340,
     "title": "黑死病前夕的欧洲",
-    "desc": "欧洲人口达到中世纪峰值——随后被黑死病摧毁",
+    "desc": "欧洲人口接近中世纪的最高点，不久后黑死病造成大量死亡",
     "era": "medieval",
     "region": "europe",
     "cat": "culture",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1347,
@@ -1411,13 +1411,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1400,
     "title": "印加帝国扩张",
-    "desc": "印加帝国从库斯科开始扩张——建立了南美洲最大的帝国",
+    "desc": "印加人从库斯科向外扩张，后来建立起南美洲最大的帝国",
     "era": "medieval",
     "region": "americas",
     "cat": "politics",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1405,
@@ -1428,18 +1428,18 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "military",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": 1415,
     "title": "郑和到达非洲",
-    "desc": "郑和的船队到达东非海岸——比欧洲人大航海早了近100年",
+    "desc": "郑和船队的分队到达东非海岸，时间早于达·伽马约80年",
     "era": "medieval",
     "region": "asia",
     "cat": "economy",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1415,
@@ -1472,7 +1472,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1440,
@@ -1494,7 +1494,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "military",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": 1492,
@@ -1510,13 +1510,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1494,
     "title": "托尔德西里亚斯条约",
-    "desc": "1494年6月7日，西班牙和葡萄牙在托尔德西里亚斯签署了《托尔德西里亚斯条约》——在大西洋上画了一条线（约西经46°），线以东的新发现归葡萄牙、线以西归西班牙。教皇亚历山大六世批准了这...",
+    "desc": "1494年6月7日，西班牙和葡萄牙在托尔德西里亚斯签署了《托尔德西里亚斯条约》——在大西洋上画了一条线（约西经46°），线以东的新发现归葡萄牙、线以西归西班牙。1506年，教皇尤利乌斯...",
     "era": "earlyModern",
     "region": "global",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1500,
@@ -1532,7 +1532,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1500,
     "title": "达芬奇创作《蒙娜丽莎》",
-    "desc": "文艺复兴最著名的画作——至今成谜的微笑",
+    "desc": "达·芬奇开始画《蒙娜丽莎》，这幅画现藏卢浮宫",
     "era": "earlyModern",
     "region": "europe",
     "cat": "culture",
@@ -1565,7 +1565,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1519,
     "title": "麦哲伦环球航行",
-    "desc": "麦哲伦船队 1519-1522 年完成首次环球航行——以航海实践确证地球可以绕行",
+    "desc": "麦哲伦船队1519年出发，1522年由埃尔卡诺率领返回，完成首次环球航行",
     "era": "earlyModern",
     "region": "global",
     "cat": "technology",
@@ -1582,7 +1582,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "military",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1519,
@@ -1593,18 +1593,18 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "military",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1526,
     "title": "莫卧儿帝国建立",
-    "desc": "巴布尔建立莫卧儿帝国——统治印度300年",
+    "desc": "巴布尔在帕尼帕特获胜，建立莫卧儿帝国",
     "era": "earlyModern",
     "region": "asia",
     "cat": "politics",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1526,
@@ -1615,18 +1615,18 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1533,
     "title": "印加帝国灭亡",
-    "desc": "皮萨罗俘虏印加皇帝阿塔瓦尔帕——南美洲最大的帝国崩溃",
+    "desc": "皮萨罗1532年俘虏印加皇帝阿塔瓦尔帕，1533年将他处死，随后占领库斯科",
     "era": "earlyModern",
     "region": "americas",
     "cat": "military",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1543,
@@ -1664,7 +1664,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1550,
     "title": "大西洋奴隶贸易开始",
-    "desc": "约1250万装船、约1070万抵达——人类历史上最大的强制迁徙之一",
+    "desc": "约1250万非洲人被押上贩奴船，约1070万人活着到达美洲",
     "era": "earlyModern",
     "region": "africa",
     "cat": "economy",
@@ -1697,13 +1697,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1582,
     "title": "格里高利历",
-    "desc": "教皇格里高利十三世颁布新历法——我们今天使用的公历",
+    "desc": "教皇格里高利十三世颁布新历法，它就是今天通用的公历",
     "era": "earlyModern",
     "region": "europe",
     "cat": "science",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1600,
@@ -1725,7 +1725,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1602,
@@ -1736,7 +1736,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "economy",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1607,
@@ -1747,12 +1747,12 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1610,
     "title": "伽利略的望远镜",
-    "desc": "伽利略用望远镜观测天空，发现木星卫星和月面环形山——为日心说提供有力证据",
+    "desc": "伽利略用望远镜看到木星的卫星和月面的环形山，这些发现支持了日心说",
     "era": "earlyModern",
     "region": "europe",
     "cat": "science",
@@ -1763,7 +1763,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1610,
     "title": "莎士比亚创作《暴风雨》",
-    "desc": "莎士比亚的最后一部作品——\"我们都是梦的材料做成的\"",
+    "desc": "莎士比亚写成《暴风雨》，一般认为是他独自完成的最后一部剧作",
     "era": "earlyModern",
     "region": "europe",
     "cat": "culture",
@@ -1774,7 +1774,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1620,
     "title": "五月花号",
-    "desc": "清教徒乘五月花号到达北美——美国历史的开端",
+    "desc": "一批英国清教徒等移民乘五月花号到达北美，建立普利茅斯殖民地",
     "era": "earlyModern",
     "region": "americas",
     "cat": "politics",
@@ -1785,18 +1785,18 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1637,
     "title": "日本锁国",
-    "desc": "德川幕府实行锁国政策——日本与世界隔绝200年",
+    "desc": "德川幕府限制对外往来，只保留长崎等少数口岸，这种政策延续了200多年",
     "era": "earlyModern",
     "region": "asia",
     "cat": "politics",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1644,
     "title": "明朝灭亡",
-    "desc": "李自成攻入北京，崇祯帝自缢——满清入关",
+    "desc": "李自成攻入北京，崇祯帝自缢，清军随后入关",
     "era": "earlyModern",
     "region": "asia",
     "cat": "politics",
@@ -1813,7 +1813,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1683,
@@ -1824,7 +1824,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "military",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1685,
@@ -1851,7 +1851,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1687,
     "title": "牛顿发表《原理》",
-    "desc": "万有引力定律和三大运动定律——科学革命的巅峰",
+    "desc": "牛顿出版《自然哲学的数学原理》，提出三条运动定律和万有引力定律",
     "era": "earlyModern",
     "region": "europe",
     "cat": "science",
@@ -1862,24 +1862,24 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1700,
     "title": "阿散蒂帝国",
-    "desc": "西非阿散蒂帝国崛起——黄金海岸最强大的国家",
+    "desc": "阿散蒂王国在今天的加纳兴起，成为当地最强大的国家",
     "era": "earlyModern",
     "region": "africa",
     "cat": "politics",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1756,
     "title": "乾隆盛世",
-    "desc": "清朝在乾隆帝统治下达到疆域最大——人口突破3亿",
+    "desc": "乾隆年间清朝疆域达到最大，人口后来超过3亿",
     "era": "earlyModern",
     "region": "asia",
     "cat": "politics",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1756,
@@ -1890,7 +1890,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "military",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1760,
@@ -1956,12 +1956,12 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "politics",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 6
+    "detailPageCount": 5
   },
   {
     "year": 1804,
     "title": "拿破仑称帝",
-    "desc": "拿破仑加冕为法兰西皇帝——亲手从教皇手中夺过皇冠",
+    "desc": "拿破仑在巴黎圣母院加冕为皇帝，教皇在场，但皇冠是他自己戴上的",
     "era": "modern",
     "region": "europe",
     "cat": "politics",
@@ -1994,7 +1994,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1820,
     "title": "拉美独立浪潮",
-    "desc": "玻利瓦尔和圣马丁领导拉丁美洲各国独立——殖民帝国瓦解",
+    "desc": "玻利瓦尔和圣马丁率军作战，南美洲多国先后脱离西班牙独立",
     "era": "modern",
     "region": "americas",
     "cat": "politics",
@@ -2005,7 +2005,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1821,
     "title": "墨西哥独立",
-    "desc": "墨西哥结束约三百年西班牙殖民统治宣告独立——拉美独立浪潮的重要一环",
+    "desc": "墨西哥结束约300年的西班牙殖民统治，宣告独立",
     "era": "modern",
     "region": "americas",
     "cat": "politics",
@@ -2022,12 +2022,12 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1839,
     "title": "虎门销烟",
-    "desc": "林则徐在虎门销毁2万箱鸦片——鸦片战争的导火索",
+    "desc": "林则徐在虎门销毁约2万箱鸦片，次年英国出兵中国",
     "era": "modern",
     "region": "asia",
     "cat": "military",
@@ -2055,7 +2055,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1848,
@@ -2071,7 +2071,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1848,
     "title": "欧洲革命浪潮",
-    "desc": "革命席卷整个欧洲——\"人民之春\"",
+    "desc": "法国、德意志各邦、奥地利等地相继爆发革命，多数在一两年内失败",
     "era": "modern",
     "region": "europe",
     "cat": "politics",
@@ -2082,13 +2082,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1853,
     "title": "佩里黑船来航",
-    "desc": "美国军舰驶入江户湾——日本被迫开国",
+    "desc": "佩里率领四艘美国军舰驶入江户湾，要求日本开国",
     "era": "modern",
     "region": "asia",
     "cat": "military",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1853,
@@ -2099,18 +2099,18 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "military",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1857,
     "title": "印度民族大起义",
-    "desc": "印度士兵起义反抗英国东印度公司——印度独立运动的起点",
+    "desc": "英国东印度公司的印度士兵起义，失败后英国政府直接统治印度",
     "era": "modern",
     "region": "asia",
     "cat": "military",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1857,
@@ -2121,7 +2121,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "military",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1859,
@@ -2159,7 +2159,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1861,
     "title": "美国内战",
-    "desc": "南北战争爆发——最终废除了奴隶制",
+    "desc": "美国南北战争爆发，战后废除了奴隶制",
     "era": "modern",
     "region": "americas",
     "cat": "military",
@@ -2181,13 +2181,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1867,
     "title": "南非发现钻石",
-    "desc": "南非奥兰治河畔发现\"尤里卡\"钻石，1871年金伯利矿开采——引发南非淘钻热",
+    "desc": "南非奥兰治河附近发现“尤里卡”钻石，1871年金伯利开始大规模开采，引来大批淘钻者",
     "era": "modern",
     "region": "africa",
     "cat": "economy",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 2
   },
   {
     "year": 1868,
@@ -2203,13 +2203,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1869,
     "title": "苏伊士运河",
-    "desc": "苏伊士运河开通——连接地中海和红海",
+    "desc": "苏伊士运河通航，船只可以由地中海直接进入红海",
     "era": "modern",
     "region": "africa",
     "cat": "technology",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1870,
@@ -2220,7 +2220,7 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1871,
@@ -2236,7 +2236,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1876,
     "title": "电话发明",
-    "desc": "贝尔发明电话——远程通信的革命",
+    "desc": "贝尔取得电话专利，并成功传送了人声",
     "era": "modern",
     "region": "americas",
     "cat": "technology",
@@ -2253,34 +2253,34 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "politics",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1894,
     "title": "甲午战争",
-    "desc": "清朝败于日本——亚洲权力格局剧变",
+    "desc": "清朝在甲午战争中败给日本，次年割让台湾并赔款",
     "era": "modern",
     "region": "asia",
     "cat": "military",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1899,
     "title": "布尔战争",
-    "desc": "英国与南非布尔人的战争——帝国主义的转折点",
+    "desc": "英国与南非的两个布尔人共和国开战，1902年获胜",
     "era": "modern",
     "region": "africa",
     "cat": "military",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1905,
     "title": "爱因斯坦奇迹年",
-    "desc": "26岁的爱因斯坦发表四篇划时代论文——包括狭义相对论",
+    "desc": "26岁的爱因斯坦发表四篇重要论文，其中包括狭义相对论",
     "era": "modern",
     "region": "europe",
     "cat": "science",
@@ -2313,7 +2313,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1912,
     "title": "泰坦尼克号沉没",
-    "desc": "泰坦尼克号首航沉没——1500多人遇难",
+    "desc": "泰坦尼克号首航时撞上冰山沉没，约1500人遇难",
     "era": "modern",
     "region": "europe",
     "cat": "culture",
@@ -2341,12 +2341,12 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1915,
     "title": "亚美尼亚大屠杀",
-    "desc": "奥斯曼帝国屠杀约150万亚美尼亚人——20世纪第一次种族灭绝",
+    "desc": "奥斯曼政府驱逐并杀害亚美尼亚人，死亡人数多估计在60万至150万之间",
     "era": "modern",
     "region": "asia",
     "cat": "military",
@@ -2368,7 +2368,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1919,
     "title": "五四运动",
-    "desc": "中国学生抗议巴黎和会——中国新文化运动的高潮",
+    "desc": "北京学生抗议巴黎和会把德国在山东的权利转给日本，运动扩展到全国",
     "era": "modern",
     "region": "asia",
     "cat": "politics",
@@ -2379,7 +2379,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1925,
     "title": "量子力学诞生",
-    "desc": "海森堡、薛定谔、玻恩等人创立量子力学——20世纪物理学最深刻的革命之一",
+    "desc": "海森堡、薛定谔、玻恩等人建立量子力学，用来解释原子尺度的现象",
     "era": "modern",
     "region": "europe",
     "cat": "science",
@@ -2401,7 +2401,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1929,
     "title": "华尔街崩盘",
-    "desc": "股市暴跌引发大萧条——全球经济崩溃",
+    "desc": "纽约股市暴跌，随后美国和许多国家陷入大萧条",
     "era": "modern",
     "region": "americas",
     "cat": "economy",
@@ -2412,13 +2412,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1933,
     "title": "希特勒上台",
-    "desc": "希特勒成为德国总理——人类历史上最黑暗的篇章开始",
+    "desc": "希特勒出任德国总理，几个月内建立独裁统治",
     "era": "modern",
     "region": "europe",
     "cat": "politics",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 2
   },
   {
     "year": 1935,
@@ -2434,7 +2434,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1937,
     "title": "南京大屠杀",
-    "desc": "日军在南京屠杀约30万中国平民——二战中最惨烈的暴行之一",
+    "desc": "日军攻占南京后杀害大量战俘和平民。南京审判战犯军事法庭认定遇难者超过30万，远东国际军事法庭认定在20万以上",
     "era": "modern",
     "region": "asia",
     "cat": "military",
@@ -2500,7 +2500,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1947,
     "title": "印度独立",
-    "desc": "印度从英国独立——甘地的非暴力运动胜利",
+    "desc": "印度脱离英国独立，同时分为印度和巴基斯坦，大批人被迫迁徙",
     "era": "contemporary",
     "region": "asia",
     "cat": "politics",
@@ -2511,7 +2511,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1948,
     "title": "以色列建国",
-    "desc": "以色列宣布建国——中东冲突的根源",
+    "desc": "以色列宣布建国，次日阿拉伯国家出兵，第一次中东战争爆发",
     "era": "contemporary",
     "region": "asia",
     "cat": "politics",
@@ -2533,13 +2533,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1950,
     "title": "朝鲜战争",
-    "desc": "朝鲜战争爆发——冷战的第一场热战",
+    "desc": "朝鲜战争爆发，美国率领的联合国军和中国军队先后参战",
     "era": "contemporary",
     "region": "asia",
     "cat": "military",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 2
   },
   {
     "year": 1953,
@@ -2555,7 +2555,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1955,
     "title": "万隆会议",
-    "desc": "亚非国家在万隆召开会议——不结盟运动的起点",
+    "desc": "29个亚非国家在万隆开会，讨论反对殖民主义与和平共处",
     "era": "contemporary",
     "region": "asia",
     "cat": "politics",
@@ -2588,7 +2588,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1960,
     "title": "非洲年",
-    "desc": "17个非洲国家独立——殖民体系在非洲瓦解",
+    "desc": "这一年有17个非洲国家独立",
     "era": "contemporary",
     "region": "africa",
     "cat": "politics",
@@ -2599,7 +2599,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1962,
     "title": "古巴导弹危机",
-    "desc": "美苏核对峙13天——人类最接近核战争的时刻",
+    "desc": "苏联在古巴部署导弹，美苏对峙13天，最后双方达成妥协",
     "era": "contemporary",
     "region": "americas",
     "cat": "military",
@@ -2610,7 +2610,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1963,
     "title": "马丁·路德·金",
-    "desc": "\"我有一个梦想\"——美国民权运动的里程碑",
+    "desc": "马丁·路德·金在华盛顿发表演说《我有一个梦想》，约25万人参加集会",
     "era": "contemporary",
     "region": "americas",
     "cat": "politics",
@@ -2621,13 +2621,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1966,
     "title": "文化大革命",
-    "desc": "中国开始文化大革命——十年浩劫",
+    "desc": "中国开始“文化大革命”，这场政治运动持续了十年",
     "era": "contemporary",
     "region": "asia",
     "cat": "politics",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 2
   },
   {
     "year": 1969,
@@ -2649,18 +2649,18 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1975,
     "title": "越南战争结束",
-    "desc": "西贡陷落——美国最长的战争结束",
+    "desc": "北越军队攻占西贡，越南战争结束，次年南北越统一",
     "era": "contemporary",
     "region": "asia",
     "cat": "military",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 2
   },
   {
     "year": 1978,
@@ -2682,12 +2682,12 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1980,
     "title": "南非反种族隔离",
-    "desc": "曼德拉在狱中——反种族隔离运动全球声援",
+    "desc": "曼德拉仍在狱中，世界各地声援反种族隔离运动",
     "era": "contemporary",
     "region": "africa",
     "cat": "politics",
@@ -2698,13 +2698,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1986,
     "title": "切尔诺贝利",
-    "desc": "切尔诺贝利核电站事故——史上最严重的核灾难",
+    "desc": "切尔诺贝利核电站反应堆爆炸，放射性物质飘散到欧洲许多地区",
     "era": "contemporary",
     "region": "europe",
     "cat": "technology",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 1989,
@@ -2731,7 +2731,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1990,
     "title": "万维网发明",
-    "desc": "蒂姆·伯纳斯-李发明万维网——互联网向公众开放",
+    "desc": "蒂姆·伯纳斯-李提出万维网的设想，后来向公众免费开放",
     "era": "contemporary",
     "region": "europe",
     "cat": "technology",
@@ -2770,12 +2770,12 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1994,
     "title": "卢旺达大屠杀",
-    "desc": "100天内约80万图西族人被杀——人类的又一次集体失败",
+    "desc": "卢旺达约100天里有数十万人遇害，多数是图西人。学者多估计为50万至80万",
     "era": "contemporary",
     "region": "africa",
     "cat": "military",
@@ -2786,18 +2786,18 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1995,
     "title": "WTO成立",
-    "desc": "1995年1月1日，世界贸易组织（WTO）正式成立——从关税及贸易总协定（GATT）升级而来。WTO的核心原则包括：最惠国待遇、国民待遇、透明度和争端解决机制。到2024年，WTO有1...",
+    "desc": "1995年1月1日，世界贸易组织（WTO）正式成立——从关税及贸易总协定（GATT）升级而来。WTO的核心原则包括：最惠国待遇、国民待遇、透明度和争端解决机制。WTO现有166个成员，...",
     "era": "contemporary",
     "region": "global",
     "cat": "economy",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 1997,
     "title": "香港回归",
-    "desc": "香港主权移交中国——\"一国两制\"开始实施",
+    "desc": "英国把香港交还中国，香港开始实行“一国两制”",
     "era": "contemporary",
     "region": "asia",
     "cat": "politics",
@@ -2808,13 +2808,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1999,
     "title": "欧元诞生",
-    "desc": "欧元作为记账货币诞生——欧洲一体化的里程碑",
+    "desc": "欧元作为记账货币启用，2002年起发行纸币和硬币",
     "era": "contemporary",
     "region": "europe",
     "cat": "economy",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 2
   },
   {
     "year": 2001,
@@ -2836,18 +2836,18 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "economy",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 2003,
     "title": "人类基因组完成",
-    "desc": "人类基因组计划完成——解读了人类生命的\"天书\"",
+    "desc": "国际科学家团队宣布人类基因组计划完成，测定了基因组的绝大部分序列",
     "era": "contemporary",
     "region": "global",
     "cat": "science",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 5
+    "detailPageCount": 4
   },
   {
     "year": 2008,
@@ -2874,7 +2874,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2010,
     "title": "阿拉伯之春",
-    "desc": "突尼斯革命引发中东多国起义——社交媒体驱动的革命",
+    "desc": "突尼斯在年底爆发抗议，总统次年1月下台，随后多个阿拉伯国家也出现大规模抗议",
     "era": "contemporary",
     "region": "africa",
     "cat": "politics",
@@ -2885,18 +2885,18 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2011,
     "title": "福岛核事故",
-    "desc": "日本福岛核电站泄漏——切尔诺贝利之后最严重的核事故",
+    "desc": "地震引发的海啸破坏福岛第一核电站的冷却系统，造成放射性物质泄漏",
     "era": "contemporary",
     "region": "asia",
     "cat": "technology",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 2
   },
   {
     "year": 2015,
     "title": "巴黎气候协定",
-    "desc": "195个国家签署巴黎气候协定——全球应对气候变化的里程碑",
+    "desc": "195个缔约方通过《巴黎协定》，约定把升温控制在2℃以内，并争取1.5℃",
     "era": "contemporary",
     "region": "global",
     "cat": "politics",
@@ -2907,13 +2907,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2016,
     "title": "AlphaGo击败李世石",
-    "desc": "AI首次在围棋中击败世界冠军——人工智能的里程碑时刻",
+    "desc": "围棋程序AlphaGo以4比1战胜李世石",
     "era": "contemporary",
     "region": "asia",
     "cat": "science",
     "source": "timeline",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 2016,
@@ -2924,12 +2924,12 @@ export const TIMELINE_EVENT_CATALOG = [
     "cat": "science",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 3
   },
   {
     "year": 2019,
     "title": "新冠疫情",
-    "desc": "新冠病毒从武汉蔓延全球——改变了数十亿人的生活方式",
+    "desc": "新冠疫情在全球流行，各国采取封锁、隔离等措施",
     "era": "contemporary",
     "region": "global",
     "cat": "culture",
@@ -2940,7 +2940,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2022,
     "title": "俄乌战争",
-    "desc": "俄罗斯入侵乌克兰——冷战后欧洲最大的军事冲突",
+    "desc": "俄罗斯全面入侵乌克兰，造成大量伤亡，数百万人逃往国外",
     "era": "contemporary",
     "region": "europe",
     "cat": "military",
@@ -2984,7 +2984,7 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2030,
     "title": "AGI预期",
-    "desc": "多数AI研究者预测，通用人工智能（AGI）——即在所有认知任务上达到或超越人类水平的AI——可能在2030-2040年间实现。2023-2024年的大语言模型（GPT-4、Claude...",
+    "desc": "通用人工智能（AGI）指在所有认知任务上达到或超过人类水平的AI。它何时出现，研究者看法差别很大：一项对2778名研究者的调查，综合给出的估计是到2047年有一半可能。2023-202...",
     "era": "future",
     "region": "global",
     "cat": "science",

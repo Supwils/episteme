@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { getAllIsms, getOrderedCategories, type Ism } from "@/lib/isms";
-import IsmsFilter from "./IsmsFilter";
-import { CATEGORY_ACCENTS } from "@/lib/constants";
+import { CatalogPage } from "@/components/chrome/CatalogPage";
+import { extractExcerpt } from "@/lib/content-utils";
+import { getIsmsByCategory, getOrderedCategories } from "@/lib/isms";
+import { getSubjectNav } from "@/lib/subject-nav";
 
 export const metadata: Metadata = {
   title: "哲学主义 — Episteme · 格致",
@@ -10,33 +10,29 @@ export const metadata: Metadata = {
 };
 
 export default function IsmsPage() {
-  const allIsms = getAllIsms();
-  const categories = getOrderedCategories();
-
-  const serialized = allIsms.map((ism) => ({
-    slug: ism.slug,
-    title: ism.title,
-    title_en: ism.title_en,
-    category: ism.category,
-    era: ism.era,
-    key_figures: ism.key_figures,
-  }));
+  const grouped = getIsmsByCategory();
+  const entries = getOrderedCategories().flatMap((category) =>
+    (grouped[category] ?? []).map((ism) => ({
+      slug: ism.slug,
+      title: ism.title,
+      titleEn: ism.title_en,
+      excerpt: ism.summary ?? extractExcerpt(ism.content),
+      tags: ism.tags,
+      category,
+      info0: ism.era,
+      people: ism.key_figures.join("、"),
+    }))
+  );
 
   return (
-    <div className="w-full px-6 py-16 sm:px-10 lg:px-16">
-      <header className="mb-10">
-        <p className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.42em] uppercase">
-          philosophical · isms
-        </p>
-        <h1 className="font-display text-fg-primary text-[2.4rem] leading-tight tracking-tight md:text-[3.2rem]">
-          哲学<em className="text-accent-gold italic"> 主义</em>
-        </h1>
-        <p className="text-fg-secondary mt-3 max-w-xl text-sm leading-relaxed">
-          从唯物主义到存在主义，从理性主义到后现代主义——哲学中最核心的立场、争论与思想图谱。
-        </p>
-      </header>
-
-      <IsmsFilter isms={serialized} categories={categories} categoryAccents={CATEGORY_ACCENTS} />
-    </div>
+    <CatalogPage
+      domain="philosophy"
+      section="isms"
+      title="主义"
+      description={`${entries.length} 种哲学立场，从唯物主义到存在主义。每篇讲它主张什么、反对什么，争论卡在哪里。`}
+      accent={getSubjectNav("philosophy")!.accent}
+      unit="个"
+      entries={entries}
+    />
   );
 }

@@ -38,11 +38,9 @@ export function KnowledgeConfluencePlan({
     <div className="border-border-faint border-t" data-testid="knowledge-confluence-plan">
       <div className="border-border-faint grid gap-4 border-b px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.2em] uppercase">
-            parallel study plan
-          </p>
+          <p className="text-fg-disabled text-xs">parallel study plan</p>
           <h4 className="text-fg-primary mt-1 text-sm font-medium">多线时间预算</h4>
-          <p className="text-fg-muted mt-1 text-[11px] leading-5">
+          <p className="text-fg-muted mt-1 text-xs leading-5">
             {describeConfluencePlan(minutes)} · {plan.checkpointCount} 个检查点 · 共 {minutes} 分钟
           </p>
         </div>
@@ -59,7 +57,7 @@ export function KnowledgeConfluencePlan({
                 type="button"
                 aria-pressed={active}
                 onClick={() => onMinutesChange(duration.minutes)}
-                className={`h-10 min-w-24 px-3 text-[10px] transition-colors motion-reduce:transition-none ${
+                className={`h-10 min-w-24 px-3 text-xs transition-colors motion-reduce:transition-none ${
                   active ? "bg-fg-primary text-bg-base" : "text-fg-muted hover:text-fg-primary"
                 }`}
               >
@@ -85,7 +83,7 @@ export function KnowledgeConfluencePlan({
                 <h5 id={`${plan.id}-${strand.id}`} className="text-fg-primary text-xs font-medium">
                   {strand.title}
                 </h5>
-                <span className="text-[9px]" style={{ color: role.color }}>
+                <span className="text-xs" style={{ color: role.color }}>
                   {role.shortLabel} · {strand.minutes} 分钟
                 </span>
               </div>
@@ -111,21 +109,19 @@ export function KnowledgeConfluencePlan({
                         className="accent-accent-gold mt-0.5 h-3.5 w-3.5"
                       />
                       <div className={checked ? "opacity-55" : undefined}>
-                        <p className="text-fg-secondary text-[11px] leading-4">
+                        <p className="text-fg-secondary text-xs leading-4">
                           <span className="text-fg-disabled mr-1 font-mono">L{step.level}</span>
                           {step.label}
                         </p>
-                        <p className="text-fg-disabled mt-1 text-[9px] leading-4">
-                          {step.activity}
-                        </p>
+                        <p className="text-fg-disabled mt-1 text-xs leading-4">{step.activity}</p>
                       </div>
                       <div className="text-right">
-                        <span className="text-fg-muted block font-mono text-[9px]">
+                        <span className="text-fg-muted block font-mono text-xs">
                           {step.minutes}m
                         </span>
                         <Link
                           href={buildKnowledgeConfluenceGraphHref(confluence.id, step.nodeId)}
-                          className="text-fg-disabled hover:text-fg-primary mt-1 block text-[9px]"
+                          className="text-fg-disabled hover:text-fg-primary mt-1 block text-xs"
                         >
                           图谱
                         </Link>
@@ -154,14 +150,14 @@ export function KnowledgeConfluencePlan({
           className="accent-accent-gold mt-0.5 h-3.5 w-3.5"
         />
         <div>
-          <p className="text-accent-gold text-[9px]">L5 汇流综合</p>
+          <p className="text-accent-gold text-xs">L5 汇流综合</p>
           <h5 className="text-fg-primary mt-1 text-xs font-medium">{plan.synthesis.label}</h5>
-          <p className="text-fg-secondary mt-2 text-[11px] leading-5">{plan.synthesis.activity}</p>
+          <p className="text-fg-secondary mt-2 text-xs leading-5">{plan.synthesis.activity}</p>
         </div>
-        <span className="text-fg-primary font-mono text-[10px]">{plan.synthesis.minutes} 分钟</span>
+        <span className="text-fg-primary font-mono text-xs">{plan.synthesis.minutes} 分钟</span>
       </div>
 
-      <div className="border-border-faint text-fg-disabled flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3 text-[10px] sm:px-6">
+      <div className="border-border-faint text-fg-disabled flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3 text-xs sm:px-6">
         <span aria-live="polite">
           已完成 {completedCount}/{allSteps.length}，进度仅保存在当前浏览器。
         </span>

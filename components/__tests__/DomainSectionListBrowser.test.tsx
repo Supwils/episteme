@@ -59,7 +59,7 @@ describe("DomainSectionListBrowser", () => {
 
   it("filters by free-text query across title, excerpt and tags", () => {
     renderBrowser();
-    fireEvent.change(screen.getByLabelText("搜索本板块文章"), {
+    fireEvent.change(screen.getByLabelText("搜索本板块"), {
       target: { value: "信任" },
     });
     expect(screen.queryByText("社会资本")).toBeTruthy();
@@ -78,19 +78,57 @@ describe("DomainSectionListBrowser", () => {
 
   it("shows an empty state with a reset action when nothing matches", () => {
     renderBrowser();
-    fireEvent.change(screen.getByLabelText("搜索本板块文章"), {
+    fireEvent.change(screen.getByLabelText("搜索本板块"), {
       target: { value: "不存在的条目" },
     });
     expect(screen.getByText("没有匹配的条目")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "清除筛选" }));
     expect(screen.queryByText("社会资本")).toBeTruthy();
+    expect(document.activeElement).toBe(screen.getByLabelText("搜索本板块"));
+  });
+
+  it("finds an entry by a hidden keyword without printing it", () => {
+    render(
+      <DomainSectionListBrowser
+        domain="economics"
+        section="concepts"
+        accent="#7a8f5a"
+        entries={[{ ...entries[0]!, keywords: ["Ronald Coase"] }, entries[2]!]}
+        badges={{}}
+      />
+    );
+    expect(screen.queryByText(/Coase/)).toBeNull();
+    fireEvent.change(screen.getByLabelText("搜索本板块"), { target: { value: "coase" } });
+    expect(screen.getByRole("link", { name: "社会资本" })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "失范" })).toBeNull();
+  });
+
+  it("names the category on the card when categories are too many to head groups", () => {
+    render(
+      <DomainSectionListBrowser
+        domain="economics"
+        section="concepts"
+        accent="#7a8f5a"
+        entries={Array.from({ length: 9 }, (_, i) => ({
+          ...entries[2]!,
+          slug: `entry-${i}`,
+          title: `条目 ${i}`,
+          category: `分类 ${i}`,
+        }))}
+        badges={{}}
+      />
+    );
+    expect(screen.queryByRole("heading", { level: 2 })).toBeNull();
+    expect(screen.getByText("分类 3")).toBeTruthy();
+    fireEvent.change(screen.getByLabelText(/按分类筛选/), { target: { value: "分类 3" } });
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
   });
 
   it("restores a shared search and can widen its category without losing the query", () => {
     const params = new URLSearchParams({ q: "信任", category: "思想家", from: "read" });
     window.history.replaceState(null, "", `/sociology/concepts?${params}`);
     renderBrowser();
-    const input = screen.getByRole<HTMLInputElement>("searchbox", { name: "搜索本板块文章" });
+    const input = screen.getByRole<HTMLInputElement>("searchbox", { name: "搜索本板块" });
     expect(input.value).toBe("信任");
     fireEvent.click(screen.getByRole("button", { name: "查看所有分类的结果" }));
     expect(screen.getByRole("link", { name: "社会资本" })).toBeTruthy();

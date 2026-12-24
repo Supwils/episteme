@@ -3,43 +3,43 @@ export type MaterialRegionId = "andes" | "west-africa" | "oceania" | "east-asia"
 export const MATERIAL_REGIONS: readonly {
   id: MaterialRegionId;
   label: string;
-  cx: number;
-  cy: number;
+  lon: number;
+  lat: number;
   note: string;
 }[] = [
   {
     id: "andes",
     label: "安第斯纺织",
-    cx: 70,
-    cy: 118,
-    note: "示意的是博物馆与民族志里反复出现的高地织物传统，不是某座遗址的坐标。",
+    lon: -72,
+    lat: -13.5,
+    note: "高地居民用羊驼毛和棉花织布，纹样能表明一个人来自哪里、身份如何。印加人常把细布看得比黄金还贵重。",
   },
   {
     id: "west-africa",
     label: "西非铜铸",
-    cx: 118,
-    cy: 86,
-    note: "贝宁铜饰板进入欧洲馆藏，是掠夺与展览史，不是风格的自然分布。",
+    lon: 5.6,
+    lat: 6.3,
+    note: "贝宁王宫曾用近千块贝宁铜饰板装饰，记录国王与战士。1897 年英军攻入，饰板被运往欧洲，如今部分已经归还。",
   },
   {
     id: "oceania",
     label: "大洋洲航海",
-    cx: 196,
-    cy: 108,
-    note: "舟、绳索与导航知识常被写成“原始航海”。能核对的是航海技术与殖民收藏。",
+    lon: 160,
+    lat: -9,
+    note: "岛民乘双体独木舟，靠星星、海浪和飞鸟辨认方向，在茫茫太平洋上往来定居。",
   },
   {
     id: "east-asia",
     label: "东亚釉陶",
-    cx: 178,
-    cy: 58,
-    note: "窑址与贸易陶瓷出现在港口和沉船清单里。类型学标签不是族群本质。",
+    lon: 117.2,
+    lat: 29.3,
+    note: "中国的瓷器经海路远销各地，沉船里常能一次打捞出几万件。朝鲜半岛和日本也发展出自己的釉陶。",
   },
   {
     id: "near-east",
     label: "近东楔形",
-    cx: 142,
-    cy: 62,
-    note: "泥板与印章进入博物馆，是发掘许可、分享协议与战争流失共同造成的。",
+    lon: 45,
+    lat: 32.5,
+    note: "五千多年前，两河流域的人开始在湿泥板上压出楔形文字，记下账目、法律和故事。泥板晒干或烧硬后，一直保存到今天。",
   },
 ];

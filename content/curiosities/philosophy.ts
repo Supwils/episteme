@@ -84,9 +84,9 @@ export const PHILOSOPHY_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "jeremy-bentham-auto-icon",
-    title: "功利主义哲学创始人死后 190 年仍「出席」大学会议",
+    title: "功利主义创始人边沁把自己的遗体留给大学，做成「自体像」展出至今",
     detail:
-      "杰里米·边沁生前在遗嘱里要求将自己的骨骼保存并展示。他的「自体图标」——真实骨骼撑着原装衣物、头部换用蜡像——至今仍在伦敦大学学院展柜中展出，偶尔还被推进会议室「出席」理事会。",
+      "杰里米·边沁生前在遗嘱里要求将自己的骨骼保存并展示。他的「自体像」用真实的骨骼撑起生前的衣服，头部换成蜡像，至今仍在伦敦大学学院展出。传说它每次都「出席」校董会议，被记为「出席但未投票」；学校澄清说没有这个惯例，只在 2013 年特意安排过一次。",
     source: "UCL Museums & Collections, Auto-icon documentation",
     tags: ["边沁", "功利主义"],
     url: "/philosophy/thinkers/bentham",
@@ -113,9 +113,9 @@ export const PHILOSOPHY_CURIOSITIES: Curiosity[] = [
     id: "simone-de-beauvoir-becomes-woman",
     title: "「女人不是天生的，而是被塑造的」——这句话在 1949 年出版时引发轩然大波",
     detail:
-      "西蒙娜·德·波伏娃在《第二性》里提出，「女人」是一种社会建构而非自然事实，这个观点来自萨特的存在主义——存在先于本质，人没有固定本性。该书在法国出版后立刻被列为禁书，梵蒂冈将其放入禁书目录。",
+      "西蒙娜·德·波伏瓦在《第二性》里提出，「女人」是一种社会建构而非自然事实，这个观点来自萨特的存在主义——存在先于本质，人没有固定本性。该书在法国出版后立刻被列为禁书，梵蒂冈将其放入禁书目录。",
     source: "de Beauvoir, Le Deuxième Sexe (1949)",
-    tags: ["波伏娃", "女性主义"],
+    tags: ["波伏瓦", "女性主义"],
     url: "/philosophy/thinkers/simone-de-beauvoir",
   },
   {
@@ -149,7 +149,7 @@ export const PHILOSOPHY_CURIOSITIES: Curiosity[] = [
     id: "hannah-arendt-banality-of-evil",
     title: "「平庸之恶」——大屠杀不是因为怪物，而是因为一个不动脑子的普通官僚",
     detail:
-      "1961 年，汉娜·阿伦特作为《纽约客》记者旁听了纳粹战犯艾希曼的审判。她震惊地发现，这个负责将数百万人送进毒气室的人，既不疯狂也不残忍，只是一个拒绝独立思考、只会执行命令的平庸小官员。她把这种现象称为「恶的平庸性」。",
+      "1961 年，汉娜·阿伦特作为《纽约客》记者旁听了纳粹战犯艾希曼的审判。她震惊地发现，这个负责将数百万人送进毒气室的人，不像狂热的魔鬼，倒像一个满口套话、从不去想自己在做什么的平庸官员。她把这种现象称为「恶的平庸性」，但没有说他只是服从命令，也不认为罪责因此变轻。",
     source: "Arendt, Eichmann in Jerusalem: A Report on the Banality of Evil (1963)",
     tags: ["阿伦特", "政治哲学"],
     url: "/philosophy/thinkers/hannah-arendt",

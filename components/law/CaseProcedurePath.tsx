@@ -128,7 +128,7 @@ export function CaseProcedurePath() {
     <figure className="border-border-faint bg-bg-near my-8 border">
       <figcaption className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5">
         <span
-          className="font-mono text-[10px] tracking-[0.22em] uppercase"
+          className="text-xs"
           style={{ color: `color-mix(in oklab, ${ACCENT} 42%, var(--color-fg-primary))` }}
         >
           案件程序路径 · 交互
@@ -142,7 +142,7 @@ export function CaseProcedurePath() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => switchTrack(id)}
-                className="rounded-full border px-3 py-1 font-mono text-[11px] tracking-[0.08em] transition-colors"
+                className="rounded-full border px-3 py-1 text-xs transition-colors"
                 style={{
                   borderColor: active ? ACCENT : "var(--color-border-subtle)",
                   // 金色填充上用深色文字以保证对比度
@@ -177,15 +177,13 @@ export function CaseProcedurePath() {
                   }}
                 >
                   <span
-                    className="font-mono text-[9px] tracking-[0.18em] uppercase"
+                    className="text-xs"
                     style={{ color: active ? ACCENT : "var(--color-fg-disabled)" }}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="text-fg-primary block text-sm font-medium">{s.label}</span>
-                  <span className="text-fg-muted mt-0.5 block text-[11px] leading-snug">
-                    {s.short}
-                  </span>
+                  <span className="text-fg-muted mt-0.5 block text-xs leading-snug">{s.short}</span>
                 </button>
                 {i < steps.length - 1 ? (
                   <span
@@ -206,7 +204,7 @@ export function CaseProcedurePath() {
           style={{ borderLeftColor: ACCENT }}
           aria-live="polite"
         >
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
+          <p className="text-fg-disabled text-xs">
             {TRACKS[track].label} · 第 {selected + 1} 步
           </p>
           <p className="text-fg-primary mt-1 text-sm font-semibold">{step?.label}</p>
@@ -217,9 +215,7 @@ export function CaseProcedurePath() {
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           {JURISDICTION_NOTES.map((j) => (
             <dl key={j.name} className="border-border-faint border-l-2 pl-3">
-              <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                {j.name}
-              </dt>
+              <dt className="text-fg-disabled text-xs">{j.name}</dt>
               <dd className="text-fg-secondary mt-1 text-xs leading-relaxed">{j.text}</dd>
             </dl>
           ))}

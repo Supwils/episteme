@@ -2,11 +2,13 @@ import {
   BufferAttribute,
   BufferGeometry,
   Color,
+  DirectionalLight,
   DoubleSide,
+  HemisphereLight,
   LineBasicMaterial,
   LineSegments,
   Mesh,
-  MeshBasicMaterial,
+  MeshLambertMaterial,
   PerspectiveCamera,
   Points,
   Scene,
@@ -64,6 +66,7 @@ void main() {
   vec2 point = gl_PointCoord - vec2(0.5);
   if (dot(point, point) > 0.25) discard;
   gl_FragColor = vec4(vColor, 1.0);
+  #include <colorspace_fragment>
 }
 `;
 
@@ -100,12 +103,16 @@ export function mountSummitScene(
     transparent: false,
   });
   scene.add(new Points(geometry, material));
-  const terrainData = summitTerrainMesh(layout.height, layout.scale);
+  const terrainData = summitTerrainMesh();
   const terrainGeo = new BufferGeometry();
   terrainGeo.setAttribute("position", new BufferAttribute(terrainData.positions, 3));
   terrainGeo.setIndex(new BufferAttribute(terrainData.indices, 1));
-  const terrainMat = new MeshBasicMaterial({ side: DoubleSide });
+  // Flat-shaded and lit from one side, so the terraces read as steps.
+  const terrainMat = new MeshLambertMaterial({ side: DoubleSide, flatShading: true });
   scene.add(new Mesh(terrainGeo, terrainMat));
+  const sun = new DirectionalLight("#ffffff", 1.7);
+  sun.position.set(-1.6, 1.4, 0.6);
+  scene.add(sun, new HemisphereLight("#ffffff", "#8f8a7e", 1.75));
   const linePositions = new Float32Array(24);
   const lineGeo = new BufferGeometry();
   lineGeo.setAttribute("position", new BufferAttribute(linePositions, 3));
@@ -270,7 +277,7 @@ function paintScene(
   colors: BufferAttribute,
   sizes: BufferAttribute,
   baseSize: Float32Array,
-  terrain: MeshBasicMaterial,
+  terrain: MeshLambertMaterial,
   lines: LineBasicMaterial,
   beacons: ShaderMaterial,
   lens: SummitLens,
@@ -323,7 +330,9 @@ function beaconPoints(layout: SummitLayoutFile): {
   const material = new ShaderMaterial({
     uniforms: { uColor: { value: new Color("#c39a45") } },
     vertexShader: `void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); gl_PointSize = 16.0 * (4.0 / max(0.5,-mv.z)); gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `uniform vec3 uColor; void main(){ vec2 p = gl_PointCoord-vec2(0.5); if(dot(p,p)>0.25) discard; gl_FragColor = vec4(uColor,1.0); }`,
+    fragmentShader: `uniform vec3 uColor; void main(){ vec2 p = gl_PointCoord-vec2(0.5); if(dot(p,p)>0.25) discard; gl_FragColor = vec4(uColor,1.0);
+#include <colorspace_fragment>
+}`,
   });
   return { points: new Points(geometry, material), geometry, material };
 }

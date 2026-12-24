@@ -4,7 +4,6 @@ import { ArticleLayout } from "@/components/ArticleLayout";
 import { GuideVisual } from "@/components/world-cuisine/GuideVisual";
 import { TableOfContents } from "@/components/TableOfContents";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
-import { AtlasBreadcrumb } from "@/components/world-cuisine/AtlasNavigation";
 import { bibliographyToJsonLd } from "@/lib/citations";
 import { articleDateOnly } from "@/lib/content-utils";
 import { SITE_URL } from "@/lib/constants";
@@ -55,11 +54,11 @@ export default async function CuisineGuidePage({ params }: PageProps) {
       <ArticleLayout
         backHref={guideIndex}
         backLabel="← 返回专题文章与食谱"
-        breadcrumb={
-          <AtlasBreadcrumb
-            items={[{ href: guideIndex, label: "专题文章与食谱" }, { label: item.title }]}
-          />
-        }
+        trail={[
+          { href: CUISINE_ROOT, label: CUISINE_TITLE },
+          { href: guideIndex, label: "专题文章与食谱" },
+          { label: item.title },
+        ]}
         url={url}
         accent={CUISINE_ACCENT}
         eyebrow={item.category}

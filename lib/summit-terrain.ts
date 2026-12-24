@@ -1,67 +1,44 @@
-import { ridgeHeight } from "@/lib/summit-place";
-import { SUMMIT_GRID, SUMMIT_SPAN } from "@/lib/summit-layout";
+import { CORE_RADIUS, levelBand, levelHeight } from "@/lib/knowledge-geometry";
+import { KNOWLEDGE_LEVELS } from "@/lib/knowledge-levels";
 
-export { SUMMIT_GRID, SUMMIT_SPAN } from "@/lib/summit-layout";
+const SEGMENTS = 128;
+const PLATEAU_HEIGHT = 1.02;
 
-export function summitHeightField(): number[] {
-  const height: number[] = [];
-  for (let iz = 0; iz < SUMMIT_GRID; iz++) {
-    const z = summitGridCoord(iz);
-    for (let ix = 0; ix < SUMMIT_GRID; ix++) {
-      const x = summitGridCoord(ix);
-      height.push(ridgeHeight(Math.hypot(x, z)));
-    }
+/** 山的侧影：从圆心走到山脚，每个台阶先平后直降。 */
+function summitProfile(): [radius: number, height: number][] {
+  const profile: [number, number][] = [
+    [0, PLATEAU_HEIGHT],
+    [CORE_RADIUS, PLATEAU_HEIGHT],
+  ];
+  for (const { id } of [...KNOWLEDGE_LEVELS].sort((a, b) => b.id - a.id)) {
+    const band = levelBand(id);
+    profile.push(
+      [id === 5 ? CORE_RADIUS : band.inner, levelHeight(id)],
+      [band.outer, levelHeight(id)]
+    );
   }
-  return height;
+  return profile;
 }
 
-export function summitGridCoord(index: number): number {
-  return -SUMMIT_SPAN + (2 * SUMMIT_SPAN * index) / (SUMMIT_GRID - 1);
-}
-
-/**
- * 由高度场做出山体网格。三角形绕序不保证朝上，渲染侧用双面，
- * 避免绕序和法线各写一套然后对不上。
- */
-export function summitTerrainMesh(
-  height: readonly number[],
-  scale: number
-): { positions: Float32Array; indices: Uint32Array } {
-  const count = SUMMIT_GRID * SUMMIT_GRID;
-  const positions = new Float32Array(count * 3);
-  for (let iz = 0; iz < SUMMIT_GRID; iz++) {
-    for (let ix = 0; ix < SUMMIT_GRID; ix++) {
-      const sample = height[iz * SUMMIT_GRID + ix] ?? 0;
-      const offset = (iz * SUMMIT_GRID + ix) * 3;
-      positions[offset] = summitGridCoord(ix);
-      positions[offset + 1] = sample / scale;
-      positions[offset + 2] = summitGridCoord(iz);
+/** 高度只随半径变化，所以把侧影绕中轴转一圈就是山体。渲染侧用双面，不依赖绕序。 */
+export function summitTerrainMesh(): { positions: Float32Array; indices: Uint32Array } {
+  const profile = summitProfile();
+  const positions = new Float32Array(profile.length * SEGMENTS * 3);
+  const indices: number[] = [];
+  profile.forEach(([radius, height], ring) => {
+    for (let step = 0; step < SEGMENTS; step++) {
+      const angle = (step / SEGMENTS) * Math.PI * 2;
+      const offset = (ring * SEGMENTS + step) * 3;
+      positions[offset] = Math.sin(angle) * radius;
+      positions[offset + 1] = height;
+      positions[offset + 2] = -Math.cos(angle) * radius;
+      if (ring === 0) continue;
+      const next = (step + 1) % SEGMENTS;
+      const inner = (ring - 1) * SEGMENTS;
+      const outer = ring * SEGMENTS;
+      indices.push(inner + step, outer + step, inner + next);
+      indices.push(inner + next, outer + step, outer + next);
     }
-  }
-  const triangles: number[] = [];
-  for (let iz = 0; iz < SUMMIT_GRID - 1; iz++) {
-    for (let ix = 0; ix < SUMMIT_GRID - 1; ix++) {
-      const a = iz * SUMMIT_GRID + ix;
-      const b = a + 1;
-      const c = a + SUMMIT_GRID;
-      const d = c + 1;
-      if (summitCellOutside(positions, a, b, c, d)) continue;
-      triangles.push(a, c, b, b, c, d);
-    }
-  }
-  return { positions, indices: Uint32Array.from(triangles) };
-}
-
-function summitCellOutside(
-  positions: Float32Array,
-  a: number,
-  b: number,
-  c: number,
-  d: number
-): boolean {
-  return [a, b, c, d].every((index) => {
-    const x = positions[index * 3] ?? 0;
-    const z = positions[index * 3 + 2] ?? 0;
-    return Math.hypot(x, z) > 1.04;
   });
+  return { positions, indices: Uint32Array.from(indices) };
 }

@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { lazy, useEffect, useRef, type ComponentType, type LazyExoticComponent } from "react";
+import {
+  lazy,
+  useEffect,
+  useRef,
+  type ComponentType,
+  type LazyExoticComponent,
+  type ReactNode,
+} from "react";
 import {
   getHistorySimulationHref,
   HISTORY_SCENARIOS,
@@ -25,16 +32,10 @@ const scenarioReaders: Record<
   ),
 };
 
-function ScenarioCatalog({ search = "" }: { search?: string }) {
+function ScenarioCatalog({ header, search }: { header: ReactNode; search: string }) {
   return (
     <>
-      <header className="sim-gallery-header">
-        <h1 className="sim-gallery-title">历史模拟</h1>
-        <p className="sim-gallery-desc">
-          先看史实，再改变一个条件。沿假设推演追问，哪些后果有据可依，哪些取决于后续选择？
-        </p>
-      </header>
-
+      {header}
       <ul className="sim-gallery-grid" aria-label="历史模拟场景">
         {HISTORY_SCENARIOS.map(({ id, title, year, tagline }) => (
           <li key={id}>
@@ -65,7 +66,7 @@ function ScenarioCatalog({ search = "" }: { search?: string }) {
   );
 }
 
-function ScenarioSelection() {
+function ScenarioSelection({ catalogHeader }: { catalogHeader: ReactNode }) {
   const params = useSearchParams();
   const search = params?.toString() ?? "";
   const scenario = HISTORY_SCENARIOS.find(({ id }) => id === params?.get("sim"));
@@ -81,7 +82,7 @@ function ScenarioSelection() {
     else document.getElementById(`history-scenario-${previous}`)?.focus();
   }, [id]);
 
-  if (!scenario) return <ScenarioCatalog search={search} />;
+  if (!scenario) return <ScenarioCatalog header={catalogHeader} search={search} />;
 
   const Scenario = scenarioReaders[scenario.id];
   return (
@@ -106,10 +107,11 @@ function ScenarioSelection() {
   );
 }
 
-export default function SimulationsClient() {
+/** The subject trail in the header is server-only, so the page renders it and passes it in. */
+export default function SimulationsClient({ catalogHeader }: { catalogHeader: ReactNode }) {
   return (
     <div className="sim-gallery">
-      <ScenarioSelection />
+      <ScenarioSelection catalogHeader={catalogHeader} />
     </div>
   );
 }

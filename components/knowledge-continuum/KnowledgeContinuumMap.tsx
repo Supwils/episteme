@@ -22,7 +22,7 @@ export function KnowledgeContinuumMap({
           {KNOWLEDGE_STAGES.map((item) => (
             <div
               key={item.id}
-              className={`pb-3 text-center font-mono text-[9px] tracking-[0.12em] uppercase ${
+              className={`pb-3 text-center text-xs ${
                 item.id === activeStage ? "text-fg-primary" : "text-fg-disabled"
               }`}
             >
@@ -61,7 +61,7 @@ export function KnowledgeContinuumMap({
                 aria-hidden="true"
               />
               <span>
-                <span className="text-fg-muted block text-[10px]">{thread.label}</span>
+                <span className="text-fg-muted block text-xs">{thread.label}</span>
                 <span className="mt-1 block text-sm font-medium">{node.title}</span>
               </span>
             </button>
@@ -87,7 +87,7 @@ function KnowledgeThreadRow({
     <>
       <div className="border-border-faint flex min-h-24 flex-col justify-center border-t pr-4">
         <span className="text-fg-primary text-xs font-medium">{thread.label}</span>
-        <span className="text-fg-muted mt-1 text-[10px]">{thread.subtitle}</span>
+        <span className="text-fg-muted mt-1 text-xs">{thread.subtitle}</span>
       </div>
       {thread.nodes.map((node, index) => {
         const selected = node.id === selectedNodeId;
@@ -116,7 +116,7 @@ function KnowledgeThreadRow({
               aria-pressed={selected}
               onClick={() => onSelect(node.id)}
               style={selected ? { color: "var(--color-bg-base)" } : undefined}
-              className={`border-border-faint relative z-1 mx-auto min-h-14 w-full max-w-36 border px-2 py-2 text-center text-[11px] leading-snug transition-colors ${
+              className={`border-border-faint relative z-1 mx-auto min-h-14 w-full max-w-36 border px-2 py-2 text-center text-xs leading-snug transition-colors ${
                 selected
                   ? "bg-fg-primary"
                   : inActiveStage

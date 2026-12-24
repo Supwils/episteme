@@ -21,7 +21,7 @@ const MATERIALS: LabInviteData = {
 const CHIP: LabInviteData = {
   href: "/engineering/chip-process",
   label: "芯片制造流程图",
-  tease: "按公开教科书顺序走一遍平面工艺，不含可操作配方。",
+  tease: "看一块芯片怎样从硅片一步步变成成品。",
 };
 
 const BY_SLUG: Record<string, LabInviteData> = {

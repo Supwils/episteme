@@ -491,9 +491,7 @@ function EthicalAnalysisPanel({
       transition={{ duration: 0.5, ease: [0.22, 0.61, 0.36, 1] }}
       className="mt-5 space-y-3"
     >
-      <p className="font-mono text-[10px] tracking-[0.3em] text-[var(--color-accent-gold)] uppercase">
-        伦理分析 · Ethical Analysis
-      </p>
+      <p className="text-xs text-[var(--color-accent-gold)]">伦理分析</p>
       {frameworks.map((fw) => {
         const a = analysis[fw];
         return (
@@ -508,11 +506,11 @@ function EthicalAnalysisPanel({
             className="rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] p-4"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs tracking-wider" style={{ color: a.color }}>
+              <span className="text-xs" style={{ color: a.color }}>
                 {a.framework}
               </span>
               <span
-                className="rounded-full px-2 py-0.5 font-mono text-[10px] tracking-wider"
+                className="rounded-full px-2 py-0.5 text-xs"
                 style={{
                   color: a.color,
                   background: `color-mix(in oklab, ${a.color} 15%, transparent)`,
@@ -521,9 +519,7 @@ function EthicalAnalysisPanel({
                 {a.verdict}
               </span>
             </div>
-            <p className="mt-0.5 font-mono text-[10px] tracking-wider text-[var(--color-fg-disabled)]">
-              {a.frameworkEn}
-            </p>
+            <p className="mt-0.5 text-xs text-[var(--color-fg-disabled)]">{a.frameworkEn}</p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--color-fg-secondary)]">
               {a.reasoning}
             </p>
@@ -549,7 +545,7 @@ function ScenarioSelector({
         <button
           key={s.id}
           onClick={() => onSelect(s.id)}
-          className={`touch-target cursor-pointer border px-3 py-2 font-mono text-xs tracking-wide transition-colors ${
+          className={`touch-target cursor-pointer border px-3 py-2 text-xs transition-colors ${
             activeId === s.id
               ? "border-[var(--color-accent-gold)] bg-[var(--color-accent-gold)]/10 text-[var(--color-accent-gold)]"
               : "border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] text-[var(--color-fg-muted)] hover:border-[var(--color-fg-disabled)] hover:text-[var(--color-fg-secondary)]"
@@ -609,9 +605,7 @@ export default function ThoughtExperimentTree() {
     <div className="mx-auto max-w-3xl">
       <div className="relative overflow-hidden rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-panel)] p-6">
         <div className="mb-5">
-          <p className="mb-3 font-mono text-[10px] tracking-[0.4em] text-[var(--color-accent-gold)] uppercase">
-            思想实验决策树 · Thought Experiment Decision Tree
-          </p>
+          <p className="mb-3 text-xs text-[var(--color-accent-gold)]">思想实验决策树</p>
           <ScenarioSelector
             scenarios={SCENARIOS}
             activeId={activeScenarioId}
@@ -631,9 +625,7 @@ export default function ThoughtExperimentTree() {
               <h3 className="font-display text-lg text-[var(--color-fg-primary)]">
                 {activeScenario.title}
               </h3>
-              <p className="font-mono text-[10px] tracking-wider text-[var(--color-fg-disabled)]">
-                {activeScenario.titleEn}
-              </p>
+              <p className="text-xs text-[var(--color-fg-disabled)]">{activeScenario.titleEn}</p>
               <p className="mt-2 text-sm text-[var(--color-fg-secondary)]">
                 {activeScenario.description}
               </p>
@@ -677,10 +669,10 @@ export default function ThoughtExperimentTree() {
                       <button
                         key={c.nextId}
                         onClick={() => handleChoice(c.nextId!)}
-                        className="touch-target flex-1 cursor-pointer border border-[var(--color-accent-gold)] bg-[var(--color-accent-gold)]/10 px-5 py-3 font-mono text-sm tracking-wide text-[var(--color-accent-gold)] transition-colors hover:bg-[var(--color-accent-gold)]/20"
+                        className="touch-target flex-1 cursor-pointer border border-[var(--color-accent-gold)] bg-[var(--color-accent-gold)]/10 px-5 py-3 text-sm text-[var(--color-accent-gold)] transition-colors hover:bg-[var(--color-accent-gold)]/20"
                       >
                         <span>{c.label}</span>
-                        <span className="ml-2 text-[10px] text-[var(--color-fg-disabled)]">
+                        <span className="ml-2 text-xs text-[var(--color-fg-disabled)]">
                           {c.labelEn}
                         </span>
                       </button>
@@ -692,9 +684,7 @@ export default function ThoughtExperimentTree() {
 
                 {isResolved && (
                   <div className="mt-5 rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] p-4">
-                    <p className="mb-3 font-mono text-[10px] tracking-[0.3em] text-[var(--color-accent-gold)] uppercase">
-                      调查数据 · Survey Results
-                    </p>
+                    <p className="mb-3 text-xs text-[var(--color-accent-gold)]">示意数据</p>
                     <div className="space-y-2">
                       {activeScenario.tree["root"]?.choices.map((c) => (
                         <div key={c.nextId} className="flex items-center gap-3">
@@ -734,7 +724,7 @@ export default function ThoughtExperimentTree() {
               {history.length > 1 && (
                 <button
                   onClick={handleBack}
-                  className="touch-target cursor-pointer border border-[var(--color-border-faint)] bg-[var(--color-bg-panel)] px-4 py-2 font-mono text-xs tracking-wider text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-fg-disabled)] hover:text-[var(--color-fg-secondary)]"
+                  className="touch-target cursor-pointer border border-[var(--color-border-faint)] bg-[var(--color-bg-panel)] px-4 py-2 text-xs text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-fg-disabled)] hover:text-[var(--color-fg-secondary)]"
                 >
                   ← 上一步
                 </button>
@@ -742,7 +732,7 @@ export default function ThoughtExperimentTree() {
               {currentNodeId !== "root" && (
                 <button
                   onClick={handleReset}
-                  className="touch-target cursor-pointer border border-[var(--color-border-faint)] bg-[var(--color-bg-panel)] px-4 py-2 font-mono text-xs tracking-wider text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-fg-disabled)] hover:text-[var(--color-fg-secondary)]"
+                  className="touch-target cursor-pointer border border-[var(--color-border-faint)] bg-[var(--color-bg-panel)] px-4 py-2 text-xs text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-fg-disabled)] hover:text-[var(--color-fg-secondary)]"
                 >
                   重新选择
                 </button>

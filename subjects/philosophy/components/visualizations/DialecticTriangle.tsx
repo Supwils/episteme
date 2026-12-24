@@ -275,10 +275,7 @@ export default function DialecticTriangle() {
                   className="h-3 w-0.5 rounded-full"
                   style={{ backgroundColor: selectedStage.color }}
                 />
-                <span
-                  className="font-mono text-[9px] tracking-[0.22em] uppercase"
-                  style={{ color: selectedStage.color }}
-                >
+                <span className="text-xs" style={{ color: selectedStage.color }}>
                   {selectedStage.labelEn}
                 </span>
               </div>
@@ -291,9 +288,7 @@ export default function DialecticTriangle() {
               </p>
 
               <div className="mt-3">
-                <p className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  辩证实例
-                </p>
+                <p className="text-fg-disabled text-xs">辩证实例</p>
                 <div className="mt-2 space-y-2">
                   {selectedStage.examples.map((ex, i) => (
                     <button
@@ -311,15 +306,10 @@ export default function DialecticTriangle() {
                           : undefined
                       }
                     >
-                      <span
-                        className="font-mono text-[9px] tracking-[0.12em] uppercase"
-                        style={{ color: selectedStage.color }}
-                      >
+                      <span className="text-xs" style={{ color: selectedStage.color }}>
                         {ex.domain}
                       </span>
-                      <p className="text-fg-secondary mt-0.5 text-[11px] leading-snug">
-                        {ex.content}
-                      </p>
+                      <p className="text-fg-secondary mt-0.5 text-xs leading-snug">{ex.content}</p>
                     </button>
                   ))}
                 </div>
@@ -360,15 +350,10 @@ export default function DialecticTriangle() {
                 if (!s) return null;
                 return (
                   <>
-                    <p
-                      className="font-mono text-[10px] font-semibold tracking-wide"
-                      style={{ color: s.color }}
-                    >
+                    <p className="text-xs font-semibold" style={{ color: s.color }}>
                       {s.label} · {s.labelEn}
                     </p>
-                    <p className="text-fg-secondary mt-0.5 text-[11px] leading-snug">
-                      {s.description}
-                    </p>
+                    <p className="text-fg-secondary mt-0.5 text-xs leading-snug">{s.description}</p>
                   </>
                 );
               })()}
@@ -383,7 +368,7 @@ export default function DialecticTriangle() {
             key={s.id}
             type="button"
             onClick={() => handleVertexClick(s.id)}
-            className="cursor-pointer border px-3 py-1.5 font-mono text-[10px] tracking-wider transition-all"
+            className="cursor-pointer border px-3 py-1.5 text-xs transition-all"
             style={{
               borderColor: selectedId === s.id ? s.color : "var(--color-border-faint)",
               backgroundColor: selectedId === s.id ? `${s.color}15` : "transparent",
@@ -395,7 +380,7 @@ export default function DialecticTriangle() {
         ))}
       </div>
 
-      <p className="text-fg-muted mt-3 text-[11px] leading-relaxed">
+      <p className="text-fg-muted mt-3 text-xs leading-relaxed">
         “正题—反题—合题”是费希特的用语，经沙吕博伊斯（H. M.
         Chalybäus）的转述才成了黑格尔辩证法的通行概括。
         黑格尔本人说的是三个环节：抽象的（知性）、辩证的（否定的理性）、思辨的（肯定的理性）。

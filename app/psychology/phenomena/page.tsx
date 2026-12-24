@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
-import MemoryCurve from "@/subjects/psychology/components/visualizations/MemoryCurve";
-import DecisionMatrix from "@/subjects/psychology/components/visualizations/DecisionMatrix";
-import { getAllPhenomena } from "@/subjects/psychology/lib/mdx";
-import BrainRegions from "@/subjects/psychology/components/visualizations/BrainRegions";
+import { CatalogAction } from "@/components/chrome/CatalogAction";
+import { CatalogPage } from "@/components/chrome/CatalogPage";
+import { extractExcerpt } from "@/lib/content-utils";
+import { getSubjectNav } from "@/lib/subject-nav";
 import BiasTaxonomy from "@/subjects/psychology/components/visualizations/BiasTaxonomy";
-import PhenomenaGrid from "./PhenomenaGrid";
+import BrainRegions from "@/subjects/psychology/components/visualizations/BrainRegions";
+import DecisionMatrix from "@/subjects/psychology/components/visualizations/DecisionMatrix";
+import MemoryCurve from "@/subjects/psychology/components/visualizations/MemoryCurve";
+import { getAllPhenomena } from "@/subjects/psychology/lib/mdx";
+
+const CATEGORY_ORDER = ["认知", "社会", "发展", "情绪", "感知", "记忆", "决策"];
 
 export const metadata: Metadata = {
   title: "心理现象 — Episteme · 格致",
@@ -12,69 +17,55 @@ export const metadata: Metadata = {
 };
 
 export default function PhenomenaPage() {
-  const phenomena = getAllPhenomena().map(({ slug, title, title_en, category, tags }) => ({
-    slug,
-    title,
-    title_en,
-    category,
-    tags: tags.slice(0, 3),
-  }));
+  const phenomena = getAllPhenomena();
+  const present = [...new Set(phenomena.map((phenomenon) => phenomenon.category))];
+  const categories = [
+    ...CATEGORY_ORDER.filter((category) => present.includes(category)),
+    ...present.filter((category) => !CATEGORY_ORDER.includes(category)),
+  ];
+  const entries = categories.flatMap((category) =>
+    phenomena
+      .filter((phenomenon) => phenomenon.category === category)
+      .map((phenomenon) => ({
+        slug: phenomenon.slug,
+        title: phenomenon.title,
+        titleEn: phenomenon.title_en,
+        excerpt: phenomenon.summary ?? extractExcerpt(phenomenon.content),
+        tags: phenomenon.tags,
+        category,
+      }))
+  );
 
   return (
-    <div className="w-full px-6 py-16 sm:px-10 lg:px-16">
-      <header className="mb-12">
-        <p className="text-fg-muted mb-4 font-mono text-[10px] tracking-[0.42em] uppercase">
-          psychology / phenomena
-        </p>
-        <h1 className="font-display text-fg-primary mb-3 text-[2.4rem] leading-[1.05] tracking-tight md:text-[3.2rem]">
-          心理<em className="text-accent-pink italic"> 现象</em>
-        </h1>
-        <p className="text-fg-secondary max-w-xl text-sm leading-relaxed md:text-base">
-          {phenomena.length} 个认知偏差、社会效应与令人惊奇的心理规律，揭示人类心智的隐秘运作。
-        </p>
-        {phenomena.length > 0 && (
-          <a
-            href="#phenomenon-catalog"
-            className="text-brass-ink mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
-          >
-            跳至现象目录
-          </a>
-        )}
-      </header>
-
-      <div className="mb-12">
-        <BrainRegions />
-      </div>
-
-      <div className="mb-12">
+    <CatalogPage
+      domain="psychology"
+      section="phenomena"
+      title="心理现象"
+      description={`${entries.length} 种心理现象，包括认知偏差、社会影响和记忆规律。每篇讲它怎样被发现、什么时候会出现。`}
+      actions={
+        <>
+          <CatalogAction href="#phenomenon-catalog">跳至现象目录</CatalogAction>
+        </>
+      }
+      accent={getSubjectNav("psychology")!.accent}
+      unit="种"
+      entries={entries}
+    >
+      <div className="mb-12 space-y-12">
+        <div className="max-w-4xl">
+          <BrainRegions />
+        </div>
         <BiasTaxonomy />
-      </div>
-
-      <div className="mb-12">
         <MemoryCurve />
-      </div>
-
-      <div className="mb-12">
         <DecisionMatrix />
       </div>
-
-      {phenomena.length > 0 ? (
-        <section
-          id="phenomenon-catalog"
-          aria-label="现象目录"
-          tabIndex={-1}
-          className="scroll-mt-24"
-        >
-          <PhenomenaGrid phenomena={phenomena} />
-        </section>
-      ) : (
-        <div className="border-border-faint bg-bg-panel mt-12 border p-12 text-center">
-          <p className="text-fg-muted font-mono text-[11px] tracking-[0.22em] uppercase">
-            暂无心理现象内容
-          </p>
-          <p className="text-fg-secondary mt-2 text-sm">内容正在撰写中，敬请期待。</p>
-        </div>
-      )}
-    </div>
+      <h2
+        id="phenomenon-catalog"
+        tabIndex={-1}
+        className="font-display text-fg-primary mb-4 scroll-mt-24 text-2xl font-semibold"
+      >
+        现象目录
+      </h2>
+    </CatalogPage>
   );
 }

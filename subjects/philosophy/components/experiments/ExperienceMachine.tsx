@@ -35,9 +35,7 @@ export default function ExperienceMachine() {
       <div className="relative overflow-hidden rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-panel)] p-6">
         <div className="grid grid-cols-2 gap-4">
           <div className="rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] p-4 text-center">
-            <p className="font-mono text-[10px] tracking-[0.3em] text-[var(--color-fg-muted)] uppercase">
-              现实
-            </p>
+            <p className="text-xs text-[var(--color-fg-muted)]">现实</p>
             <motion.div
               className="font-display mt-2 text-3xl"
               animate={{ opacity: machinePercent < 50 ? 1 : 0.4 }}
@@ -48,9 +46,7 @@ export default function ExperienceMachine() {
             <p className="mt-1 text-xs text-[var(--color-fg-muted)]">真实但不完美</p>
           </div>
           <div className="rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] p-4 text-center">
-            <p className="font-mono text-[10px] tracking-[0.3em] text-[var(--color-fg-muted)] uppercase">
-              机器
-            </p>
+            <p className="text-xs text-[var(--color-fg-muted)]">机器</p>
             <motion.div
               className="font-display mt-2 text-3xl"
               animate={{ opacity: machinePercent > 50 ? 1 : 0.4 }}
@@ -64,9 +60,7 @@ export default function ExperienceMachine() {
 
         <div className="mt-6">
           <label className="block">
-            <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--color-fg-muted)] uppercase">
-              在体验机器中的时间
-            </span>
+            <span className="text-xs text-[var(--color-fg-muted)]">在体验机器中的时间</span>
             <div className="relative mt-3">
               <input
                 type="range"
@@ -78,7 +72,7 @@ export default function ExperienceMachine() {
               />
             </div>
           </label>
-          <div className="mt-2 flex justify-between font-mono text-[10px] text-[var(--color-fg-disabled)]">
+          <div className="mt-2 flex justify-between text-xs text-[var(--color-fg-disabled)]">
             <span>完全真实</span>
             <span>完全虚拟</span>
           </div>
@@ -119,7 +113,7 @@ export default function ExperienceMachine() {
                     </div>
                   </div>
                 </div>
-                <p className="mt-1 ml-24 text-[11px] text-[var(--color-fg-disabled)]">
+                <p className="mt-1 ml-24 text-xs text-[var(--color-fg-disabled)]">
                   {item.description}
                 </p>
               </div>
@@ -150,24 +144,20 @@ export default function ExperienceMachine() {
 
         <div className="mt-4 grid grid-cols-2 gap-4">
           <div className="rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] p-3 text-center">
-            <p className="font-mono text-[10px] tracking-[0.3em] text-[var(--color-accent-sage)] uppercase">
-              幸福指数
-            </p>
+            <p className="text-xs text-[var(--color-accent-sage)]">幸福指数</p>
             <p className="font-display mt-1 text-2xl text-[var(--color-fg-primary)]">
               {getHappinessScore()}
             </p>
           </div>
           <div className="rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] p-3 text-center">
-            <p className="font-mono text-[10px] tracking-[0.3em] text-[var(--color-accent-gold)] uppercase">
-              真实指数
-            </p>
+            <p className="text-xs text-[var(--color-accent-gold)]">真实指数</p>
             <p className="font-display mt-1 text-2xl text-[var(--color-fg-primary)]">
               {getAuthenticityScore()}
             </p>
           </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-center gap-4 font-mono text-[10px] text-[var(--color-fg-muted)]">
+        <div className="mt-4 flex items-center justify-center gap-4 text-xs text-[var(--color-fg-muted)]">
           <span className="flex items-center gap-1.5">
             <span
               className="inline-block h-2 w-3 rounded-sm"

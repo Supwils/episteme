@@ -181,14 +181,12 @@ export default function GeometryExplorer() {
   return (
     <div className="border-border-faint bg-bg-panel w-full overflow-hidden border">
       <div className="border-border-faint flex flex-wrap items-center gap-2 border-b px-4 py-3">
-        <span className="text-fg-muted mr-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-          预设构造
-        </span>
+        <span className="text-fg-muted mr-2 text-xs">预设构造</span>
         {(Object.entries(PRESETS) as [Preset, (typeof PRESETS)[Preset]][]).map(([key, val]) => (
           <button
             key={key}
             onClick={() => selectPreset(key)}
-            className={`flex items-center gap-1.5 border px-2.5 py-1 font-mono text-[11px] tracking-[0.12em] transition-all ${
+            className={`flex min-h-11 items-center gap-1.5 border px-3 py-1 text-sm transition-colors ${
               activePreset === key
                 ? "border-accent-indigo text-accent-indigo bg-accent-indigo/10"
                 : "border-border-faint text-fg-secondary hover:border-fg-disabled/40 hover:text-fg-primary"
@@ -362,9 +360,7 @@ export default function GeometryExplorer() {
                 <h3 className="text-fg-primary font-display mb-1 text-sm font-semibold">
                   {PRESETS[activePreset].label}
                 </h3>
-                <p className="text-fg-muted font-mono text-[10px] tracking-[0.18em] uppercase">
-                  {PRESETS[activePreset].labelEn}
-                </p>
+                <p className="text-fg-muted text-xs">{PRESETS[activePreset].labelEn}</p>
               </div>
 
               <div className="flex items-center gap-2">
@@ -390,12 +386,12 @@ export default function GeometryExplorer() {
                 </button>
               </div>
 
-              <div className="text-fg-disabled font-mono text-[10px] tracking-[0.18em]">
+              <div className="text-fg-disabled text-xs">
                 步骤 {step + 1} / {animSteps.length}
               </div>
 
               <div className="bg-bg-elevated border-border-faint border p-3">
-                <p className="text-fg-secondary text-[13px] leading-relaxed">
+                <p className="text-fg-secondary text-sm leading-relaxed">
                   {currentStep?.description ?? ""}
                 </p>
               </div>
@@ -407,7 +403,7 @@ export default function GeometryExplorer() {
                   setStep(0);
                   setPlaying(false);
                 }}
-                className="border-border-faint text-fg-muted hover:text-fg-primary w-full border py-1.5 font-mono text-[11px] tracking-[0.12em] transition-colors"
+                className="border-border-faint text-fg-muted hover:text-fg-primary w-full border py-1.5 text-xs transition-colors"
               >
                 自由绘制模式
               </button>
@@ -418,9 +414,7 @@ export default function GeometryExplorer() {
                 <h3 className="text-fg-primary font-display mb-1 text-sm font-semibold">
                   几何作图工具
                 </h3>
-                <p className="text-fg-muted font-mono text-[10px] tracking-[0.18em] uppercase">
-                  Compass & Straightedge
-                </p>
+                <p className="text-fg-muted text-xs">Compass & Straightedge</p>
               </div>
 
               <div className="flex flex-wrap gap-1.5">
@@ -439,7 +433,7 @@ export default function GeometryExplorer() {
                         setLineStart(null);
                         setCircleCenter(null);
                       }}
-                      className={`border px-2.5 py-1 font-mono text-[11px] tracking-[0.12em] transition-all ${
+                      className={`min-h-11 border px-3 py-1 text-sm transition-colors ${
                         tool === t
                           ? "border-accent-indigo text-accent-indigo bg-accent-indigo/10"
                           : "border-border-faint text-fg-secondary hover:border-fg-disabled/40"
@@ -458,21 +452,17 @@ export default function GeometryExplorer() {
                   onChange={(e) => setSnap(e.target.checked)}
                   className="accent-accent-indigo"
                 />
-                <span className="text-fg-secondary font-mono text-[11px] tracking-[0.12em]">
-                  网格吸附
-                </span>
+                <span className="text-fg-secondary text-xs">网格吸附</span>
               </label>
 
               {tool === "line" && lineStart && (
-                <p className="text-accent-cyan font-mono text-[11px]">
-                  已选起点，点击第二个点画线段
-                </p>
+                <p className="text-accent-cyan text-xs">已选起点，点击第二个点画线段</p>
               )}
               {tool === "circle" && circleCenter && (
-                <p className="text-accent-cyan font-mono text-[11px]">已选圆心，点击一点确定半径</p>
+                <p className="text-accent-cyan text-xs">已选圆心，点击一点确定半径</p>
               )}
 
-              <div className="text-fg-disabled font-mono text-[10px] leading-relaxed tracking-[0.1em]">
+              <div className="text-fg-disabled text-xs leading-relaxed">
                 <p>点：{userPoints.length} 个</p>
                 <p>线段：{userLines.length} 条</p>
                 <p>圆：{userCircles.length} 个</p>
@@ -480,7 +470,7 @@ export default function GeometryExplorer() {
 
               <button
                 onClick={clearCanvas}
-                className="border-border-faint text-fg-muted hover:text-fg-primary w-full border py-1.5 font-mono text-[11px] tracking-[0.12em] transition-colors"
+                className="border-border-faint text-fg-muted hover:text-fg-primary w-full border py-1.5 text-xs transition-colors"
               >
                 清空画布
               </button>

@@ -62,6 +62,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "抢救民族志的限度",
     },
     {
+      url: "/psychology/phenomena/private-doubts-public-agreement",
+      title: "群像效应（一）为什么大家都有顾虑，却没人先反对？",
+    },
+    {
       url: "/world-cuisine/guides/central-asian-pilaf",
       title: "撒马尔罕的抓饭，为什么锅底的肉到了盘顶",
     },
@@ -72,6 +76,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/source-analyses/village-archive-evidence-workshop",
       title: "消失村庄的六份档案：历史解释工作坊",
+    },
+    {
+      url: "/literature/narrative-basics/ensemble-effect",
+      title: "小说怎样写活一群人？",
     },
     {
       url: "/religion/religion-foundations/ritual-and-practice",
@@ -296,6 +304,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "厦门海蛎煎与台湾蚵仔煎，什么时候放粉和蛋？",
     },
     {
+      url: "/linguistics/methods-and-frontiers/conversation-transcription-casebook",
+      title: "同一段接站电话，两份转写各自承诺了什么",
+    },
+    {
       url: "/world-cuisine/guides/ukrainian-borscht-at-the-table",
       title: "乌克兰红菜汤，甜菜怎样进锅？",
     },
@@ -513,7 +525,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/material-culture/cloth-and-value",
-      title: "织物与价值",
+      title: "织物与价值：为什么有些布能卖，有些布不能",
     },
   ],
   "/anthropology/material-culture/chaine-operatoire-is-a-sequence": [
@@ -915,7 +927,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/material-culture/landscape-and-dwelling",
-      title: "景观与居住",
+      title: "景观与居住：一片土地怎样变成人们生活的地方",
     },
   ],
   "/anthropology/prehistory-and-archaeology/cheese-in-a-perforated-pot": [
@@ -945,7 +957,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/anthropology/prehistory-and-archaeology/collapse-and-resilience": [
     {
       url: "/anthropology/prehistory-and-archaeology/cities-and-early-states",
-      title: "城市与早期国家",
+      title: "城市与早期国家：四座古城，四种不同的道路",
     },
   ],
   "/anthropology/prehistory-and-archaeology/foragers-and-farmers": [
@@ -955,7 +967,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/prehistory-and-archaeology/cities-and-early-states",
-      title: "城市与早期国家",
+      title: "城市与早期国家：四座古城，四种不同的道路",
     },
     {
       url: "/anthropology/prehistory-and-archaeology/budj-bim-eels-in-lava-channels",
@@ -1186,12 +1198,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "崩溃与韧性",
     },
     {
+      url: "/anthropology/material-culture/museums-and-collections",
+      title: "博物馆与收藏：展柜里的东西是怎样来的",
+    },
+    {
       url: "/anthropology/kinship-and-exchange/property-and-persons",
       title: "财产与人",
     },
     {
       url: "/anthropology/prehistory-and-archaeology/cities-and-early-states",
-      title: "城市与早期国家",
+      title: "城市与早期国家：四座古城，四种不同的道路",
     },
     {
       url: "/anthropology/frontier/ancient-dna-and-identity-claims",
@@ -1247,7 +1263,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/prehistory-and-archaeology/cities-and-early-states",
-      title: "城市与早期国家",
+      title: "城市与早期国家：四座古城，四种不同的道路",
     },
     {
       url: "/anthropology/frontier/digital-heritage-and-3d-ethics",
@@ -1451,7 +1467,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/material-culture/museums-and-collections",
-      title: "博物馆与收藏",
+      title: "博物馆与收藏：展柜里的东西是怎样来的",
     },
     {
       url: "/arts/methods/curatorial-practice",
@@ -1555,7 +1571,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/arts/aesthetics/public-art-and-monuments": [
     {
       url: "/anthropology/material-culture/museums-and-collections",
-      title: "博物馆与收藏",
+      title: "博物馆与收藏：展柜里的东西是怎样来的",
     },
     {
       url: "/arts/architecture/urban-public-space",
@@ -1841,7 +1857,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/inverted-spectrum",
-      title: "倒置光谱：行为与功能同一下的颜色经验对调",
+      title: "倒置光谱：你看见的红，会不会是我看见的绿",
     },
     {
       url: "/arts/methods/sunflowers-chrome-yellow-changes",
@@ -1865,11 +1881,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
-      title: "珀金一八五六年的苯胺紫：复活节失败的奎宁凑法与第一种商业合成染料",
+      title: "珀金 1856：想做抗疟药，却做出了一种紫色染料",
     },
     {
       url: "/philosophy/experiments/hume-missing-shade",
-      title: "缺失的蓝色：休谟承认的复制原则例外",
+      title: "缺失的蓝色：休谟为自己的原则举出的反例",
     },
     {
       url: "/computer-science/concepts/transparent-pixels-and-color-fringes",
@@ -1900,6 +1916,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/traditions/japanese-ukiyoe",
       title: "浮世绘与江户视觉文化：木版上的浮生",
+    },
+    {
+      url: "/psychology/phenomena/judging-a-person-by-the-group",
+      title: "群像效应（二）看见一群人，就能看准其中一个吗？",
+    },
+    {
+      url: "/literature/narrative-basics/ensemble-effect",
+      title: "小说怎样写活一群人？",
     },
     {
       url: "/computer-science/algorithms/line-breaking-with-paragraph-costs",
@@ -2277,7 +2301,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/arts/media/photography-medium": [
     {
       url: "/universe-physics/knowledge-base/核物理--blackett-1925-nitrogen",
-      title: "布莱克特 1925：威尔逊云室怎样把氮上的质子分叉拍成径迹",
+      title: "布莱克特 1925：四十万条径迹里的八个分叉",
     },
     {
       url: "/psychology/phenomena/photographing-and-remembering-the-artwork",
@@ -2297,7 +2321,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--wilson-1911-cloud-chamber",
-      title: "威尔逊 1911：膨胀怎样把离子变成可见的凝结径迹",
+      title: "威尔逊 1911：云室怎样让看不见的粒子留下一条雾迹",
     },
     {
       url: "/arts/media/sherman-film-still-without-a-film",
@@ -2405,7 +2429,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/arts/media/textiles-and-fiber-arts": [
     {
       url: "/chemistry/milestones/graebe-liebermann-1868-alizarin",
-      title: "格雷贝与利贝曼一八六八年的茜素：蒽而非萘，以及第一种对打天然物的合成媒染染料",
+      title: "格雷贝与利贝曼 1868：从煤焦油里造出茜草的红色",
     },
     {
       url: "/chemistry/substances/why-old-paper-yellows-and-becomes-brittle",
@@ -2413,7 +2437,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
-      title: "珀金一八五六年的苯胺紫：复活节失败的奎宁凑法与第一种商业合成染料",
+      title: "珀金 1856：想做抗疟药，却做出了一种紫色染料",
     },
     {
       url: "/mathematics/theorems/burnside-counting-lemma",
@@ -2457,7 +2481,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/graebe-liebermann-1868-alizarin",
-      title: "格雷贝与利贝曼一八六八年的茜素：蒽而非萘，以及第一种对打天然物的合成媒染染料",
+      title: "格雷贝与利贝曼 1868：从煤焦油里造出茜草的红色",
     },
     {
       url: "/arts/frontier/heritage-science-imaging",
@@ -2683,7 +2707,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/material-culture/museums-and-collections",
-      title: "博物馆与收藏",
+      title: "博物馆与收藏：展柜里的东西是怎样来的",
     },
     {
       url: "/arts/aesthetics/museums-and-display",
@@ -2891,7 +2915,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/bronsted-lowry-1923",
-      title: "布朗斯特–劳里 1923：酸给出质子、碱接住质子怎样被写成定义",
+      title: "布朗斯特–劳里 1923：酸给出质子，碱接受质子",
     },
     {
       url: "/chemistry/concepts/electronegativity",
@@ -2899,7 +2923,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/friedel-crafts-1877",
-      title: "弗里德尔与克拉夫茨一八七七年的烷基苯：公报上的通式",
+      title: "弗里德尔与克拉夫茨 1877：给苯环接上碳链的通用方法",
     },
     {
       url: "/chemistry/concepts/functional-groups",
@@ -3015,19 +3039,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/chargaff-1950-base-ratios",
-      title: "查加夫一九五〇年的碱基比：Experientia 短文里的物种表",
+      title: "查加夫 1950：不同生物的 DNA，碱基比例并不相同",
     },
     {
       url: "/chemistry/milestones/friedel-crafts-1877",
-      title: "弗里德尔与克拉夫茨一八七七年的烷基苯：公报上的通式",
+      title: "弗里德尔与克拉夫茨 1877：给苯环接上碳链的通用方法",
     },
     {
       url: "/chemistry/milestones/fukui-1952-frontier-orbitals",
-      title: "福井 1952：前线电子密度怎样把芳香烃的反应位置写成轨道指标",
+      title: "福井 1952：分子里最活跃的一对电子，决定反应从哪里开始",
     },
     {
       url: "/chemistry/milestones/graebe-liebermann-1868-alizarin",
-      title: "格雷贝与利贝曼一八六八年的茜素：蒽而非萘，以及第一种对打天然物的合成媒染染料",
+      title: "格雷贝与利贝曼 1868：从煤焦油里造出茜草的红色",
     },
     {
       url: "/chemistry/milestones/synthetic-dyes-industry",
@@ -3051,11 +3075,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/kekule-1865-benzene",
-      title: "凯库勒一八六五年的苯环：公报上的六元连通式",
+      title: "凯库勒 1865：六个碳原子首尾相连，苯环的想法怎样提出",
     },
     {
       url: "/chemistry/milestones/kroto-1985-buckminsterfullerene",
-      title: "克罗托一九八五年的碳六十：质谱峰与截角二十面体",
+      title: "克罗托 1985：从一个质谱峰，猜出足球形状的碳分子",
     },
     {
       url: "/chemistry/figures/linus-pauling",
@@ -3063,77 +3087,77 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/roothaan-1951-lcao-scf",
-      title: "罗特汉 1951：LCAO-SCF 怎样把哈特里–福克写成矩阵本征值问题",
+      title: "罗特汉 1951：把分子里的电子变成计算机能解的方程",
     },
     {
       url: "/chemistry/milestones/mulliken-1932-molecular-orbitals",
-      title: "马利肯 1932：分子轨道怎样把多原子分子的价写成遍布全分子的单电子函数",
+      title: "马利肯 1932：电子可以属于整个分子，而不只属于一根键",
     },
     {
       url: "/chemistry/milestones/geim-novoselov-2004-graphene",
-      title: "诺沃肖洛夫与盖姆二〇〇四年的石墨烯：单层与双极电场效应",
+      title: "诺沃肖洛夫与盖姆 2004：揭下只有一个原子厚的碳膜",
     },
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
-      title: "珀金一八五六年的苯胺紫：复活节失败的奎宁凑法与第一种商业合成染料",
+      title: "珀金 1856：想做抗疟药，却做出了一种紫色染料",
     },
     {
       url: "/mathematics/theorems/stokes-theorem",
       title: "斯托克斯定理",
     },
     {
+      url: "/chemistry/milestones/taft-1952-lfer",
+      title: "塔夫特 1952：把“太挤”和“电子效应”分开计算",
+    },
+    {
       url: "/chemistry/substances/carbon-allotropes",
       title: "碳的同素异形体",
     },
     {
+      url: "/chemistry/milestones/woodward-hoffmann-1965",
+      title: "伍德沃德与霍夫曼 1965：加热和光照为什么会造出不同的分子",
+    },
+    {
       url: "/chemistry/milestones/huckel-1931-benzene-mo",
-      title: "休克尔 1931：苯问题的量子贡献怎样把六只 π 电子写成分子轨道",
+      title: "休克尔 1931：苯为什么特别稳定，六个电子怎样分布在整个环上",
     },
     {
       url: "/chemistry/milestones/diels-alder-1928",
-      title: "Diels–Alder 1928：双烯加成怎样把六元环写成一步同时长出两键",
+      title: "Diels–Alder 1928：一步接上两根键，造出六元环",
     },
     {
       url: "/chemistry/milestones/hammett-1935",
-      title: "Hammett 1935：取代基怎样把反应速率与平衡常数写成一条直线",
+      title: "Hammett 1935：换一个基团，反应会快多少？用酸的强弱来预测",
     },
     {
       url: "/chemistry/milestones/hammett-1937",
-      title: "Hammett 1937：苯衍生物的取代基常数怎样被收成一张可迁移的表",
+      title: "Hammett 1937：给每个基团一个数值，就能估计反应快慢",
     },
     {
       url: "/chemistry/milestones/hammond-1955-postulate",
-      title: "Hammond 1955：邻近物种的能量接近怎样被用来猜过渡态的几何",
-    },
-    {
-      url: "/chemistry/milestones/taft-1952-lfer",
-      title: "Taft 1952：脂肪族与邻位酯的酯化水解速率怎样把极性与空间切开",
-    },
-    {
-      url: "/chemistry/milestones/woodward-hoffmann-1965",
-      title: "Woodward–Hoffmann 1965：电环化的立体化学怎样被写成 HOMO 的对称性",
+      title: "Hammond 1955：怎样推测看不见的过渡态长什么样",
     },
   ],
   "/chemistry/concepts/atomic-structure": [
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/chemistry/milestones/bunsen-kirchhoff-1860-cesium",
-      title: "本生与基尔霍夫一八六〇年的铯：棱镜分光镜怎样用天蓝色谱线认出第一种新元素",
+      title: "本生与基尔霍夫 1860：两条蓝线，揭示一种新元素",
     },
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
-      title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
+      title: "玻恩–奥本海默 1927：原子核很慢，电子很快，可以分开来算",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--blackett-1925-nitrogen",
-      title: "布莱克特 1925：威尔逊云室怎样把氮上的质子分叉拍成径迹",
+      title: "布莱克特 1925：四十万条径迹里的八个分叉",
     },
     {
       url: "/chemistry/milestones/faraday-electrolysis-laws",
-      title: "法拉第电解定律：电荷怎样在电极上被称成质量",
+      title: "法拉第电解定律：用天平称出通过了多少电",
     },
     {
       url: "/chemistry/milestones/discovery-of-radioactivity",
@@ -3161,11 +3185,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/curie-1898-polonium-radium",
-      title: "居里 1898：沥青铀矿里比铀更活的部分怎样被写成钋与镭",
+      title: "居里 1898：矿石比铀还“活跃”，由此找到钋和镭",
     },
     {
       url: "/chemistry/milestones/raman-1928-scattering",
-      title: "拉曼一九二八年的散射：汞弧怎样把分子振动写成移位谱线",
+      title: "拉曼 1928：散射光变了颜色，泄露了分子的振动",
     },
     {
       url: "/chemistry/figures/linus-pauling",
@@ -3173,15 +3197,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/langmuir-1919-octet",
-      title: "朗缪尔 1919：电子怎样被排进立方原子与八隅体",
+      title: "朗缪尔 1919：八电子规则和“共价”这个词是怎样流行起来的",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--rutherford-1911-gold-foil",
-      title: "卢瑟福 1911：金箔上的大角 α 怎样把正电荷挤进核",
+      title: "卢瑟福 1911：少数弹回来的粒子，揭示了原子核",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--rutherford-1919-nitrogen",
-      title: "卢瑟福 1919：天然 α 打氮怎样放出氢核，并把核组成第一次改写成实验室对象",
+      title: "卢瑟福 1919：第一次在实验室里改变原子核",
     },
     {
       url: "/chemistry/milestones/mendeleev-periodic-law",
@@ -3193,7 +3217,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/moseley-1913-xray-atomic-number",
-      title: "莫塞莱一九一三年的高频率谱：特征 X 射线怎样把原子序数写成直线",
+      title: "莫塞莱 1913：用 X 射线给元素排定座次",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--hydrogen-atom-quantum-theory",
@@ -3201,7 +3225,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/ramsay-rayleigh-1894-argon",
-      title: "瑞利与拉姆齐一八九四年的氩：两份氮的密度差怎样逼出一种不进化合的气体",
+      title: "瑞利与拉姆齐 1894：称出来的新元素氩",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--stern-gerlach-experiment",
@@ -3209,11 +3233,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/soddy-1913-isotope",
-      title: "索迪 1913：放射链上化学无法分开的物种怎样被写成同位素",
+      title: "索迪 1913：同一种元素，原子可以有不同的重量",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--thomson-1897-cathode-ray",
-      title: "汤姆孙 1897：卡文迪许阴极射线怎样把 e/m 读成远大于电解离子",
+      title: "汤姆孙 1897：阴极射线是一束带负电的微粒",
     },
     {
       url: "/chemistry/concepts/isotope-is-the-same-element",
@@ -3229,7 +3253,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
     {
       url: "/chemistry/concepts/periodic-table",
@@ -3317,7 +3341,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/mitchell-1961-chemiosmotic",
-      title: "米切尔1961：化学渗透是假说，不是已经量到的电位",
+      title: "米切尔 1961：细胞靠质子的落差制造能量",
     },
     {
       url: "/life-science/knowledge-base/关键事件--内共生起源",
@@ -3367,15 +3391,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/concepts/bonding-theory": [
     {
       url: "/chemistry/milestones/eyring-1935-absolute-rate",
-      title: "艾林 1935：活化络合物怎样把反应速率写成越过鞍点的统计频率",
+      title: "艾林 1935：怎样算出一个化学反应有多快",
     },
     {
       url: "/chemistry/milestones/pauling-1931-chemical-bond",
-      title: "鲍林 1931：杂化、共振与顺磁判据怎样把化学键写成化学家的语言",
+      title: "鲍林 1931：碳的四根键为什么指向四面体的四个角",
     },
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
-      title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
+      title: "玻恩–奥本海默 1927：原子核很慢，电子很快，可以分开来算",
     },
     {
       url: "/chemistry/concepts/electronegativity",
@@ -3383,15 +3407,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/vant-hoff-1874-tetrahedron",
-      title: "范霍夫一八七四年的四面体碳：荷兰小册、空间结构式与不对称碳",
+      title: "范霍夫 1874：碳的四根键指向四面体的四个角",
     },
     {
       url: "/chemistry/milestones/fukui-1952-frontier-orbitals",
-      title: "福井 1952：前线电子密度怎样把芳香烃的反应位置写成轨道指标",
+      title: "福井 1952：分子里最活跃的一对电子，决定反应从哪里开始",
     },
     {
       url: "/chemistry/milestones/heitler-london-1927",
-      title: "海特勒–伦敦 1927：交换怎样把氢分子写成同极键",
+      title: "海特勒–伦敦 1927：两个氢原子为什么会结合成分子",
     },
     {
       url: "/chemistry/concepts/chemical-bond",
@@ -3407,7 +3431,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/raman-1928-scattering",
-      title: "拉曼一九二八年的散射：汞弧怎样把分子振动写成移位谱线",
+      title: "拉曼 1928：散射光变了颜色，泄露了分子的振动",
     },
     {
       url: "/chemistry/figures/linus-pauling",
@@ -3415,19 +3439,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/langmuir-1919-octet",
-      title: "朗缪尔 1919：电子怎样被排进立方原子与八隅体",
+      title: "朗缪尔 1919：八电子规则和“共价”这个词是怎样流行起来的",
     },
     {
       url: "/chemistry/milestones/lewis-1916-shared-pair",
-      title: "路易斯 1916：共享电子对怎样被写成化学键",
+      title: "路易斯 1916：化学键是两个原子共用的一对电子",
     },
     {
       url: "/chemistry/milestones/roothaan-1951-lcao-scf",
-      title: "罗特汉 1951：LCAO-SCF 怎样把哈特里–福克写成矩阵本征值问题",
+      title: "罗特汉 1951：把分子里的电子变成计算机能解的方程",
     },
     {
       url: "/chemistry/milestones/mulliken-1932-molecular-orbitals",
-      title: "马利肯 1932：分子轨道怎样把多原子分子的价写成遍布全分子的单电子函数",
+      title: "马利肯 1932：电子可以属于整个分子，而不只属于一根键",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--pauli-exclusion-principle",
@@ -3438,12 +3462,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "配位化学",
     },
     {
+      url: "/chemistry/milestones/prelog-helmchen-1982",
+      title: "普雷洛格与黑尔姆兴 1982：让计算机也能分清左手分子和右手分子",
+    },
+    {
       url: "/chemistry/substances/carbon-allotropes",
       title: "碳的同素异形体",
     },
     {
       url: "/chemistry/milestones/werner-1893-coordination",
-      title: "维尔纳 1893：主价、副价与可电离氯怎样把钴氨合物写成八面体",
+      title: "维尔纳 1893：六个位置围住一个金属原子",
+    },
+    {
+      url: "/chemistry/milestones/woodward-hoffmann-1965",
+      title: "伍德沃德与霍夫曼 1965：加热和光照为什么会造出不同的分子",
     },
     {
       url: "/chemistry/substances/noble-gases",
@@ -3451,7 +3483,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/huckel-1931-benzene-mo",
-      title: "休克尔 1931：苯问题的量子贡献怎样把六只 π 电子写成分子轨道",
+      title: "休克尔 1931：苯为什么特别稳定，六个电子怎样分布在整个环上",
     },
     {
       url: "/chemistry/concepts/organometallic-chemistry",
@@ -3463,63 +3495,55 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/barton-1950-steroid-conformation",
-      title: "Barton 1950：甾核椅式怎样把非环价分成赤道与极向",
+      title: "Barton 1950：分子的立体姿态怎样影响它的反应",
     },
     {
       url: "/chemistry/milestones/bijvoet-1951-absolute-configuration",
-      title: "Bijvoet 1951：反常散射怎样把酒石酸盐的绝对构型钉进晶体学",
+      title: "Bijvoet 1951：第一次测出分子究竟是左手还是右手",
     },
     {
       url: "/chemistry/milestones/blackwood-1968-ez",
-      title: "Blackwood 1968：双键几何怎样被改印成 E 与 Z",
+      title: "Blackwood 1968：用 E 和 Z 说清双键两侧的排列",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-1951",
-      title: "Cahn–Ingold 1951：序列规则怎样把四配位不对称原子的构型写成 d 与 l",
+      title: "Cahn–Ingold 1951：怎样用一个字母说明分子是左手还是右手",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1956",
-      title: "Cahn–Ingold–Prelog 1956：有机构型怎样被改印成 R 与 S",
+      title: "Cahn–Ingold–Prelog 1956：分子的左右手有了 R 和 S 两个字母",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1966",
-      title: "Cahn–Ingold–Prelog 1966：序列规则怎样让印刷的名字记下三维排布",
+      title: "Cahn–Ingold–Prelog 1966：让分子的名称准确说出立体结构",
     },
     {
       url: "/chemistry/milestones/diels-alder-1928",
-      title: "Diels–Alder 1928：双烯加成怎样把六元环写成一步同时长出两键",
+      title: "Diels–Alder 1928：一步接上两根键，造出六元环",
     },
     {
       url: "/chemistry/milestones/evans-polanyi-1935",
-      title: "Evans–Polanyi 1935：过渡态方法怎样被用来写溶液里的反应速率",
+      title: "Evans–Polanyi 1935：溶液里的反应有多快，要看半路上的过渡态",
     },
     {
       url: "/chemistry/milestones/hammett-1935",
-      title: "Hammett 1935：取代基怎样把反应速率与平衡常数写成一条直线",
+      title: "Hammett 1935：换一个基团，反应会快多少？用酸的强弱来预测",
     },
     {
       url: "/chemistry/milestones/hammett-1937",
-      title: "Hammett 1937：苯衍生物的取代基常数怎样被收成一张可迁移的表",
+      title: "Hammett 1937：给每个基团一个数值，就能估计反应快慢",
     },
     {
       url: "/chemistry/milestones/hush-1961-electron-transfer",
-      title: "Hush 1961：外层电子转移的绝热理论怎样把溶液里的速率写成核坐标",
+      title: "Hush 1961：电子转移时，两种状态怎样平滑地变成一种",
     },
     {
       url: "/chemistry/milestones/marcus-1956-electron-transfer",
-      title: "Marcus 1956：外层电子转移怎样把溶剂极化与内层坐标的重组写成越过",
+      title: "Marcus 1956：电子只是换个主人，为什么周围的溶剂要先动",
     },
     {
       url: "/chemistry/milestones/miller-closs-1984-inverted-region",
-      title: "Miller–Closs 1984：分子内电子转移怎样把马库斯反转区写成溶液里的速率",
-    },
-    {
-      url: "/chemistry/milestones/prelog-helmchen-1982",
-      title: "Prelog–Helmchen 1982：CIP 税制怎样被改写得更严、也更能交给机器",
-    },
-    {
-      url: "/chemistry/milestones/woodward-hoffmann-1965",
-      title: "Woodward–Hoffmann 1965：电环化的立体化学怎样被写成 HOMO 的对称性",
+      title: "Miller–Closs 1984：放热更多，反应反而更慢，一个预言等来的证据",
     },
   ],
   "/chemistry/concepts/buffer-systems": [
@@ -3569,7 +3593,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/concepts/chemical-bond": [
     {
       url: "/chemistry/milestones/eyring-1935-absolute-rate",
-      title: "艾林 1935：活化络合物怎样把反应速率写成越过鞍点的统计频率",
+      title: "艾林 1935：怎样算出一个化学反应有多快",
     },
     {
       url: "/universe-physics/knowledge-base/电磁学--安培定律与磁场",
@@ -3577,7 +3601,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/pauling-1931-chemical-bond",
-      title: "鲍林 1931：杂化、共振与顺磁判据怎样把化学键写成化学家的语言",
+      title: "鲍林 1931：碳的四根键为什么指向四面体的四个角",
     },
     {
       url: "/earth-science/concepts/bowens-reaction-series",
@@ -3585,7 +3609,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
-      title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
+      title: "玻恩–奥本海默 1927：原子核很慢，电子很快，可以分开来算",
     },
     {
       url: "/chemistry/concepts/aromaticity",
@@ -3597,7 +3621,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/heitler-london-1927",
-      title: "海特勒–伦敦 1927：交换怎样把氢分子写成同极键",
+      title: "海特勒–伦敦 1927：两个氢原子为什么会结合成分子",
     },
     {
       url: "/earth-science/processes/volcanism",
@@ -3633,15 +3657,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/langmuir-1919-octet",
-      title: "朗缪尔 1919：电子怎样被排进立方原子与八隅体",
+      title: "朗缪尔 1919：八电子规则和“共价”这个词是怎样流行起来的",
     },
     {
       url: "/chemistry/milestones/lewis-1916-shared-pair",
-      title: "路易斯 1916：共享电子对怎样被写成化学键",
+      title: "路易斯 1916：化学键是两个原子共用的一对电子",
     },
     {
       url: "/chemistry/milestones/mulliken-1932-molecular-orbitals",
-      title: "马利肯 1932：分子轨道怎样把多原子分子的价写成遍布全分子的单电子函数",
+      title: "马利肯 1932：电子可以属于整个分子，而不只属于一根键",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--pauli-exclusion-principle",
@@ -3669,7 +3693,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/werner-1893-coordination",
-      title: "维尔纳 1893：主价、副价与可电离氯怎样把钴氨合物写成八面体",
+      title: "维尔纳 1893：六个位置围住一个金属原子",
     },
     {
       url: "/chemistry/substances/noble-gases",
@@ -3677,7 +3701,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/huckel-1931-benzene-mo",
-      title: "休克尔 1931：苯问题的量子贡献怎样把六只 π 电子写成分子轨道",
+      title: "休克尔 1931：苯为什么特别稳定，六个电子怎样分布在整个环上",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--schrodinger-equation",
@@ -3703,7 +3727,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/concepts/chemical-equilibrium": [
     {
       url: "/chemistry/milestones/arrhenius-1887-electrolytic-dissociation",
-      title: "阿伦尼乌斯一八八七年的电解离解：离子在通电之前已经待在溶液里",
+      title: "阿伦尼乌斯 1887：盐溶进水里，不通电也已经分成离子",
     },
     {
       url: "/chemistry/substances/ammonia",
@@ -3981,25 +4005,25 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/barton-1950-steroid-conformation",
-      title: "Barton 1950：甾核椅式怎样把非环价分成赤道与极向",
+      title: "Barton 1950：分子的立体姿态怎样影响它的反应",
     },
     {
       url: "/chemistry/milestones/evans-polanyi-1935",
-      title: "Evans–Polanyi 1935：过渡态方法怎样被用来写溶液里的反应速率",
+      title: "Evans–Polanyi 1935：溶液里的反应有多快，要看半路上的过渡态",
     },
     {
       url: "/chemistry/milestones/hammett-1935",
-      title: "Hammett 1935：取代基怎样把反应速率与平衡常数写成一条直线",
+      title: "Hammett 1935：换一个基团，反应会快多少？用酸的强弱来预测",
     },
     {
       url: "/chemistry/milestones/hammett-1937",
-      title: "Hammett 1937：苯衍生物的取代基常数怎样被收成一张可迁移的表",
+      title: "Hammett 1937：给每个基团一个数值，就能估计反应快慢",
     },
   ],
   "/chemistry/concepts/chirality": [
     {
       url: "/chemistry/milestones/pasteur-1848-tartaric",
-      title: "巴斯德一八四八年的酒石酸钠铵盐：半面晶面、镊子和相反的旋光",
+      title: "巴斯德 1848：用镊子分开的左右两种晶体",
     },
     {
       url: "/chemistry/substances/proteins-chemistry",
@@ -4011,11 +4035,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/vant-hoff-1874-tetrahedron",
-      title: "范霍夫一八七四年的四面体碳：荷兰小册、空间结构式与不对称碳",
+      title: "范霍夫 1874：碳的四根键指向四面体的四个角",
     },
     {
       url: "/chemistry/milestones/fischer-1894-lock-and-key",
-      title: "费歇尔 1894：锁与钥匙说的是糖苷，不是药片",
+      title: "费歇尔 1894：酶认得分子的形状，就像锁认得钥匙",
     },
     {
       url: "/chemistry/concepts/functional-groups",
@@ -4058,6 +4082,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "配位化学",
     },
     {
+      url: "/chemistry/milestones/prelog-helmchen-1982",
+      title: "普雷洛格与黑尔姆兴 1982：让计算机也能分清左手分子和右手分子",
+    },
+    {
       url: "/mathematics/theorems/burnside-counting-lemma",
       title: "三红三蓝穿成一圈，翻个面会少掉哪一种花样？",
     },
@@ -4071,7 +4099,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--wu-1956-parity",
-      title: "吴健雄 1956：极化钴-60 怎样把β半球不对称写成宇称不守恒",
+      title: "吴健雄 1956：自然界能够分辨左和右",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--物质反物质不对称与重子生成",
@@ -4095,31 +4123,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/barton-1950-steroid-conformation",
-      title: "Barton 1950：甾核椅式怎样把非环价分成赤道与极向",
+      title: "Barton 1950：分子的立体姿态怎样影响它的反应",
     },
     {
       url: "/chemistry/milestones/bijvoet-1951-absolute-configuration",
-      title: "Bijvoet 1951：反常散射怎样把酒石酸盐的绝对构型钉进晶体学",
+      title: "Bijvoet 1951：第一次测出分子究竟是左手还是右手",
     },
     {
       url: "/chemistry/milestones/blackwood-1968-ez",
-      title: "Blackwood 1968：双键几何怎样被改印成 E 与 Z",
+      title: "Blackwood 1968：用 E 和 Z 说清双键两侧的排列",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-1951",
-      title: "Cahn–Ingold 1951：序列规则怎样把四配位不对称原子的构型写成 d 与 l",
+      title: "Cahn–Ingold 1951：怎样用一个字母说明分子是左手还是右手",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1956",
-      title: "Cahn–Ingold–Prelog 1956：有机构型怎样被改印成 R 与 S",
+      title: "Cahn–Ingold–Prelog 1956：分子的左右手有了 R 和 S 两个字母",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1966",
-      title: "Cahn–Ingold–Prelog 1966：序列规则怎样让印刷的名字记下三维排布",
-    },
-    {
-      url: "/chemistry/milestones/prelog-helmchen-1982",
-      title: "Prelog–Helmchen 1982：CIP 税制怎样被改写得更严、也更能交给机器",
+      title: "Cahn–Ingold–Prelog 1966：让分子的名称准确说出立体结构",
     },
     {
       url: "/chemistry/reactions/sn1-sn2-nucleophilic-substitution",
@@ -4149,7 +4173,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/chargaff-1950-base-ratios",
-      title: "查加夫一九五〇年的碱基比：Experientia 短文里的物种表",
+      title: "查加夫 1950：不同生物的 DNA，碱基比例并不相同",
     },
     {
       url: "/life-science/knowledge-base/metabolic-isotope-flux-casebook",
@@ -4206,12 +4230,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/chemistry/concepts/cofactors-and-coenzymes": [
     {
-      url: "/medicine/events/goldberger-pellagra-1914",
-      title: "1914 年戈德伯格：机构里的豁免，以及他还不肯点名的那种因子",
-    },
-    {
       url: "/chemistry/figures/dorothy-hodgkin",
       title: "多萝西·霍奇金",
+    },
+    {
+      url: "/medicine/events/goldberger-pellagra-1914",
+      title: "戈德伯格 1914：护士为什么不得糙皮病",
     },
     {
       url: "/chemistry/reactions/enzymatic-catalysis",
@@ -4269,7 +4293,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/friedel-crafts-1877",
-      title: "弗里德尔与克拉夫茨一八七七年的烷基苯：公报上的通式",
+      title: "弗里德尔与克拉夫茨 1877：给苯环接上碳链的通用方法",
     },
     {
       url: "/chemistry/concepts/cofactors-and-coenzymes",
@@ -4309,7 +4333,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/werner-1893-coordination",
-      title: "维尔纳 1893：主价、副价与可电离氯怎样把钴氨合物写成八面体",
+      title: "维尔纳 1893：六个位置围住一个金属原子",
     },
     {
       url: "/chemistry/concepts/organometallic-chemistry",
@@ -4319,11 +4343,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/concepts/electroanalytical-chemistry": [
     {
       url: "/chemistry/milestones/arrhenius-1887-electrolytic-dissociation",
-      title: "阿伦尼乌斯一八八七年的电解离解：离子在通电之前已经待在溶液里",
+      title: "阿伦尼乌斯 1887：盐溶进水里，不通电也已经分成离子",
     },
     {
       url: "/chemistry/milestones/faraday-electrolysis-laws",
-      title: "法拉第电解定律：电荷怎样在电极上被称成质量",
+      title: "法拉第电解定律：用天平称出通过了多少电",
     },
     {
       url: "/chemistry/figures/fritz-haber",
@@ -4409,7 +4433,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/silver-bridge-1967",
-      title: "银桥：销孔里那条看不见的裂纹，把北链写断",
+      title: "银桥 1967：一条三毫米深的裂纹，让整座桥一分钟内坠河",
     },
     {
       url: "/chemistry/figures/berzelius",
@@ -4417,7 +4441,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/hush-1961-electron-transfer",
-      title: "Hush 1961：外层电子转移的绝热理论怎样把溶液里的速率写成核坐标",
+      title: "Hush 1961：电子转移时，两种状态怎样平滑地变成一种",
     },
   ],
   "/chemistry/concepts/electronegativity": [
@@ -4429,7 +4453,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/concepts/functional-groups": [
     {
       url: "/chemistry/milestones/pasteur-1848-tartaric",
-      title: "巴斯德一八四八年的酒石酸钠铵盐：半面晶面、镊子和相反的旋光",
+      title: "巴斯德 1848：用镊子分开的左右两种晶体",
     },
     {
       url: "/chemistry/substances/proteins-chemistry",
@@ -4437,7 +4461,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/friedel-crafts-1877",
-      title: "弗里德尔与克拉夫茨一八七七年的烷基苯：公报上的通式",
+      title: "弗里德尔与克拉夫茨 1877：给苯环接上碳链的通用方法",
     },
     {
       url: "/chemistry/concepts/spectroscopy",
@@ -4445,11 +4469,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/kroto-1985-buckminsterfullerene",
-      title: "克罗托一九八五年的碳六十：质谱峰与截角二十面体",
+      title: "克罗托 1985：从一个质谱峰，猜出足球形状的碳分子",
     },
     {
       url: "/chemistry/milestones/lewis-1916-shared-pair",
-      title: "路易斯 1916：共享电子对怎样被写成化学键",
+      title: "路易斯 1916：化学键是两个原子共用的一对电子",
     },
     {
       url: "/chemistry/figures/robert-woodward",
@@ -4461,19 +4485,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/geim-novoselov-2004-graphene",
-      title: "诺沃肖洛夫与盖姆二〇〇四年的石墨烯：单层与双极电场效应",
+      title: "诺沃肖洛夫与盖姆 2004：揭下只有一个原子厚的碳膜",
     },
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
-      title: "珀金一八五六年的苯胺紫：复活节失败的奎宁凑法与第一种商业合成染料",
+      title: "珀金 1856：想做抗疟药，却做出了一种紫色染料",
     },
     {
       url: "/chemistry/milestones/seveso-1976-icmesa",
-      title: "塞维索一九七六年：梅达Icmesa反应器的泄压",
+      title: "塞维索 1976：一团白云怎样改变了欧洲的化工安全法规",
     },
     {
       url: "/chemistry/milestones/staudinger-1920-macromolecules",
-      title: "施陶丁格 1920：高分子怎样被写成共价长链",
+      title: "施陶丁格 1920：塑料和橡胶原来是巨大的分子",
     },
     {
       url: "/chemistry/substances/carbohydrates-and-lipids",
@@ -4503,7 +4527,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/karlsruhe-cannizzaro-atomic-weights",
-      title: "卡尔斯鲁厄 1860：坎尼扎罗小册子怎样把原子量变成公共算法",
+      title: "卡尔斯鲁厄 1860：一次没有谈拢的会议，怎样让化学家用上同一套原子量",
     },
     {
       url: "/chemistry/concepts/raoults-law",
@@ -4581,7 +4605,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/chargaff-1950-base-ratios",
-      title: "查加夫一九五〇年的碱基比：Experientia 短文里的物种表",
+      title: "查加夫 1950：不同生物的 DNA，碱基比例并不相同",
     },
     {
       url: "/chemistry/substances/proteins-chemistry",
@@ -4589,7 +4613,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/debye-huckel-1923",
-      title: "德拜–休克尔 1923：离子氛怎样把强电解质的电导亏损改记成远程静电",
+      title: "德拜–休克尔 1923：盐完全电离了，为什么溶液还是“不够数”",
     },
     {
       url: "/chemistry/reactions/diels-alder-reaction",
@@ -4667,7 +4691,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/concepts/isomerism": [
     {
       url: "/chemistry/milestones/pasteur-1848-tartaric",
-      title: "巴斯德一八四八年的酒石酸钠铵盐：半面晶面、镊子和相反的旋光",
+      title: "巴斯德 1848：用镊子分开的左右两种晶体",
     },
     {
       url: "/medicine/events/thalidomide-tragedy",
@@ -4675,11 +4699,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/vant-hoff-1874-tetrahedron",
-      title: "范霍夫一八七四年的四面体碳：荷兰小册、空间结构式与不对称碳",
+      title: "范霍夫 1874：碳的四根键指向四面体的四个角",
     },
     {
       url: "/chemistry/milestones/fischer-1894-lock-and-key",
-      title: "费歇尔 1894：锁与钥匙说的是糖苷，不是药片",
+      title: "费歇尔 1894：酶认得分子的形状，就像锁认得钥匙",
     },
     {
       url: "/chemistry/concepts/photochemistry",
@@ -4687,11 +4711,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/kekule-1865-benzene",
-      title: "凯库勒一八六五年的苯环：公报上的六元连通式",
+      title: "凯库勒 1865：六个碳原子首尾相连，苯环的想法怎样提出",
     },
     {
       url: "/chemistry/methods/retrosynthesis-and-reaction-optimization",
       title: "逆合成与反应优化：把目标分子变成可执行路线",
+    },
+    {
+      url: "/chemistry/milestones/prelog-helmchen-1982",
+      title: "普雷洛格与黑尔姆兴 1982：让计算机也能分清左手分子和右手分子",
     },
     {
       url: "/chemistry/concepts/chirality",
@@ -4699,11 +4727,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/werner-1893-coordination",
-      title: "维尔纳 1893：主价、副价与可电离氯怎样把钴氨合物写成八面体",
+      title: "维尔纳 1893：六个位置围住一个金属原子",
     },
     {
       url: "/chemistry/milestones/wohler-urea-synthesis",
-      title: "维勒的尿素合成：氰酸铵怎样重排成可鉴定的晶体",
+      title: "维勒 1828：不用肾脏也能造出尿素",
+    },
+    {
+      url: "/chemistry/milestones/woodward-hoffmann-1965",
+      title: "伍德沃德与霍夫曼 1965：加热和光照为什么会造出不同的分子",
     },
     {
       url: "/chemistry/concepts/mass-spectrometry",
@@ -4711,39 +4743,31 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/barton-1950-steroid-conformation",
-      title: "Barton 1950：甾核椅式怎样把非环价分成赤道与极向",
+      title: "Barton 1950：分子的立体姿态怎样影响它的反应",
     },
     {
       url: "/chemistry/milestones/bijvoet-1951-absolute-configuration",
-      title: "Bijvoet 1951：反常散射怎样把酒石酸盐的绝对构型钉进晶体学",
+      title: "Bijvoet 1951：第一次测出分子究竟是左手还是右手",
     },
     {
       url: "/chemistry/milestones/blackwood-1968-ez",
-      title: "Blackwood 1968：双键几何怎样被改印成 E 与 Z",
+      title: "Blackwood 1968：用 E 和 Z 说清双键两侧的排列",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-1951",
-      title: "Cahn–Ingold 1951：序列规则怎样把四配位不对称原子的构型写成 d 与 l",
+      title: "Cahn–Ingold 1951：怎样用一个字母说明分子是左手还是右手",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1956",
-      title: "Cahn–Ingold–Prelog 1956：有机构型怎样被改印成 R 与 S",
+      title: "Cahn–Ingold–Prelog 1956：分子的左右手有了 R 和 S 两个字母",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1966",
-      title: "Cahn–Ingold–Prelog 1966：序列规则怎样让印刷的名字记下三维排布",
-    },
-    {
-      url: "/chemistry/milestones/prelog-helmchen-1982",
-      title: "Prelog–Helmchen 1982：CIP 税制怎样被改写得更严、也更能交给机器",
+      title: "Cahn–Ingold–Prelog 1966：让分子的名称准确说出立体结构",
     },
     {
       url: "/chemistry/reactions/sn1-sn2-nucleophilic-substitution",
       title: "SN1 与 SN2 亲核取代",
-    },
-    {
-      url: "/chemistry/milestones/woodward-hoffmann-1965",
-      title: "Woodward–Hoffmann 1965：电环化的立体化学怎样被写成 HOMO 的对称性",
     },
   ],
   "/chemistry/concepts/isotope-is-the-same-element": [
@@ -4781,7 +4805,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/concepts/mass-spectrometry": [
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/cosmology/knowledge-base/恒星物理--white-dwarfs",
@@ -4837,7 +4861,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/kroto-1985-buckminsterfullerene",
-      title: "克罗托一九八五年的碳六十：质谱峰与截角二十面体",
+      title: "克罗托 1985：从一个质谱峰，猜出足球形状的碳分子",
     },
     {
       url: "/earth-science/events/messinian-salinity-crisis",
@@ -4881,7 +4905,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
     {
       url: "/chemistry/methods/nmr-spectroscopy-structure-elucidation",
@@ -4899,7 +4923,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/fischer-1894-lock-and-key",
-      title: "费歇尔 1894：锁与钥匙说的是糖苷，不是药片",
+      title: "费歇尔 1894：酶认得分子的形状，就像锁认得钥匙",
     },
     {
       url: "/medicine/traditions/kampo-medicine",
@@ -4923,7 +4947,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
-      title: "珀金一八五六年的苯胺紫：复活节失败的奎宁凑法与第一种商业合成染料",
+      title: "珀金 1856：想做抗疟药，却做出了一种紫色染料",
     },
     {
       url: "/medicine/concepts/pharmacology",
@@ -5111,7 +5135,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/eyring-1935-absolute-rate",
-      title: "艾林 1935：活化络合物怎样把反应速率写成越过鞍点的统计频率",
+      title: "艾林 1935：怎样算出一个化学反应有多快",
     },
     {
       url: "/arts/media/atkins-algae-cyanotypes",
@@ -5127,7 +5151,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
-      title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
+      title: "玻恩–奥本海默 1927：原子核很慢，电子很快，可以分开来算",
     },
     {
       url: "/engineering/frontier/perovskite-silicon-tandem-scale-up",
@@ -5139,7 +5163,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/raman-1928-scattering",
-      title: "拉曼一九二八年的散射：汞弧怎样把分子振动写成移位谱线",
+      title: "拉曼 1928：散射光变了颜色，泄露了分子的振动",
     },
     {
       url: "/chemistry/figures/robert-woodward",
@@ -5158,6 +5182,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生命登陆详解",
     },
     {
+      url: "/chemistry/milestones/woodward-hoffmann-1965",
+      title: "伍德沃德与霍夫曼 1965：加热和光照为什么会造出不同的分子",
+    },
+    {
       url: "/life-science/knowledge-base/进化专题--眼睛的进化",
       title: "眼睛的进化：从光敏细胞到相机眼",
     },
@@ -5171,35 +5199,31 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/evans-polanyi-1935",
-      title: "Evans–Polanyi 1935：过渡态方法怎样被用来写溶液里的反应速率",
+      title: "Evans–Polanyi 1935：溶液里的反应有多快，要看半路上的过渡态",
     },
     {
       url: "/chemistry/milestones/hammett-1935",
-      title: "Hammett 1935：取代基怎样把反应速率与平衡常数写成一条直线",
+      title: "Hammett 1935：换一个基团，反应会快多少？用酸的强弱来预测",
     },
     {
       url: "/chemistry/milestones/hammett-1937",
-      title: "Hammett 1937：苯衍生物的取代基常数怎样被收成一张可迁移的表",
+      title: "Hammett 1937：给每个基团一个数值，就能估计反应快慢",
     },
     {
       url: "/chemistry/milestones/hush-1961-electron-transfer",
-      title: "Hush 1961：外层电子转移的绝热理论怎样把溶液里的速率写成核坐标",
+      title: "Hush 1961：电子转移时，两种状态怎样平滑地变成一种",
     },
     {
       url: "/chemistry/milestones/marcus-1956-electron-transfer",
-      title: "Marcus 1956：外层电子转移怎样把溶剂极化与内层坐标的重组写成越过",
+      title: "Marcus 1956：电子只是换个主人，为什么周围的溶剂要先动",
     },
     {
       url: "/chemistry/milestones/miller-closs-1984-inverted-region",
-      title: "Miller–Closs 1984：分子内电子转移怎样把马库斯反转区写成溶液里的速率",
+      title: "Miller–Closs 1984：放热更多，反应反而更慢，一个预言等来的证据",
     },
     {
       url: "/chemistry/milestones/rowland-molina-ozone-cfcs",
       title: "Rowland 与 Molina：平流层里的氯循环（1974）",
-    },
-    {
-      url: "/chemistry/milestones/woodward-hoffmann-1965",
-      title: "Woodward–Hoffmann 1965：电环化的立体化学怎样被写成 HOMO 的对称性",
     },
   ],
   "/chemistry/concepts/polymer-chemistry": [
@@ -5406,6 +5430,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "搜寻与匹配理论",
     },
     {
+      url: "/chemistry/milestones/taft-1952-lfer",
+      title: "塔夫特 1952：把“太挤”和“电子效应”分开计算",
+    },
+    {
       url: "/chemistry/frontier/carbon-capture-chemistry",
       title: '碳捕集与转化：从空气里把二氧化碳"抓"回来，再让它有用',
     },
@@ -5451,39 +5479,35 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/evans-polanyi-1935",
-      title: "Evans–Polanyi 1935：过渡态方法怎样被用来写溶液里的反应速率",
+      title: "Evans–Polanyi 1935：溶液里的反应有多快，要看半路上的过渡态",
     },
     {
       url: "/chemistry/milestones/hammett-1935",
-      title: "Hammett 1935：取代基怎样把反应速率与平衡常数写成一条直线",
+      title: "Hammett 1935：换一个基团，反应会快多少？用酸的强弱来预测",
     },
     {
       url: "/chemistry/milestones/hammett-1937",
-      title: "Hammett 1937：苯衍生物的取代基常数怎样被收成一张可迁移的表",
+      title: "Hammett 1937：给每个基团一个数值，就能估计反应快慢",
     },
     {
       url: "/chemistry/milestones/hammond-1955-postulate",
-      title: "Hammond 1955：邻近物种的能量接近怎样被用来猜过渡态的几何",
+      title: "Hammond 1955：怎样推测看不见的过渡态长什么样",
     },
     {
       url: "/chemistry/milestones/hush-1961-electron-transfer",
-      title: "Hush 1961：外层电子转移的绝热理论怎样把溶液里的速率写成核坐标",
+      title: "Hush 1961：电子转移时，两种状态怎样平滑地变成一种",
     },
     {
       url: "/chemistry/milestones/marcus-1956-electron-transfer",
-      title: "Marcus 1956：外层电子转移怎样把溶剂极化与内层坐标的重组写成越过",
+      title: "Marcus 1956：电子只是换个主人，为什么周围的溶剂要先动",
     },
     {
       url: "/chemistry/milestones/miller-closs-1984-inverted-region",
-      title: "Miller–Closs 1984：分子内电子转移怎样把马库斯反转区写成溶液里的速率",
+      title: "Miller–Closs 1984：放热更多，反应反而更慢，一个预言等来的证据",
     },
     {
       url: "/chemistry/reactions/sn1-sn2-nucleophilic-substitution",
       title: "SN1 与 SN2 亲核取代",
-    },
-    {
-      url: "/chemistry/milestones/taft-1952-lfer",
-      title: "Taft 1952：脂肪族与邻位酯的酯化水解速率怎样把极性与空间切开",
     },
   ],
   "/chemistry/concepts/reaction-mechanisms": [
@@ -5521,11 +5545,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/barton-1950-steroid-conformation",
-      title: "Barton 1950：甾核椅式怎样把非环价分成赤道与极向",
+      title: "Barton 1950：分子的立体姿态怎样影响它的反应",
     },
     {
       url: "/chemistry/milestones/hammond-1955-postulate",
-      title: "Hammond 1955：邻近物种的能量接近怎样被用来猜过渡态的几何",
+      title: "Hammond 1955：怎样推测看不见的过渡态长什么样",
     },
     {
       url: "/chemistry/reactions/sn1-sn2-nucleophilic-substitution",
@@ -5559,7 +5583,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/faraday-electrolysis-laws",
-      title: "法拉第电解定律：电荷怎样在电极上被称成质量",
+      title: "法拉第电解定律：用天平称出通过了多少电",
     },
     {
       url: "/arts/methods/sunflowers-chrome-yellow-changes",
@@ -5695,7 +5719,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/bunsen-kirchhoff-1860-cesium",
-      title: "本生与基尔霍夫一八六〇年的铯：棱镜分光镜怎样用天蓝色谱线认出第一种新元素",
+      title: "本生与基尔霍夫 1860：两条蓝线，揭示一种新元素",
     },
     {
       url: "/mathematics/concepts/representation-theory",
@@ -5707,7 +5731,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/chargaff-1950-base-ratios",
-      title: "查加夫一九五〇年的碱基比：Experientia 短文里的物种表",
+      title: "查加夫 1950：不同生物的 DNA，碱基比例并不相同",
     },
     {
       url: "/universe-physics/knowledge-base/天体物理--超新星与重元素起源",
@@ -5807,11 +5831,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/kroto-1985-buckminsterfullerene",
-      title: "克罗托一九八五年的碳六十：质谱峰与截角二十面体",
+      title: "克罗托 1985：从一个质谱峰，猜出足球形状的碳分子",
     },
     {
       url: "/chemistry/milestones/raman-1928-scattering",
-      title: "拉曼一九二八年的散射：汞弧怎样把分子振动写成移位谱线",
+      title: "拉曼 1928：散射光变了颜色，泄露了分子的振动",
     },
     {
       url: "/mathematics/theorems/riemann-hypothesis",
@@ -5831,7 +5855,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/geim-novoselov-2004-graphene",
-      title: "诺沃肖洛夫与盖姆二〇〇四年的石墨烯：单层与双极电场效应",
+      title: "诺沃肖洛夫与盖姆 2004：揭下只有一个原子厚的碳膜",
     },
     {
       url: "/chemistry/concepts/hydrogen-bond",
@@ -5915,7 +5939,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
     {
       url: "/earth-science/pioneers/eunice-foote",
@@ -5997,7 +6021,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/staudinger-1920-macromolecules",
-      title: "施陶丁格 1920：高分子怎样被写成共价长链",
+      title: "施陶丁格 1920：塑料和橡胶原来是巨大的分子",
     },
     {
       url: "/chemistry/concepts/hydrophobic-effect",
@@ -6055,11 +6079,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/arrhenius-1887-electrolytic-dissociation",
-      title: "阿伦尼乌斯一八八七年的电解离解：离子在通电之前已经待在溶液里",
+      title: "阿伦尼乌斯 1887：盐溶进水里，不通电也已经分成离子",
     },
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/chemistry/milestones/daltons-atomic-theory",
@@ -6067,11 +6091,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/faraday-electrolysis-laws",
-      title: "法拉第电解定律：电荷怎样在电极上被称成质量",
+      title: "法拉第电解定律：用天平称出通过了多少电",
     },
     {
       url: "/chemistry/milestones/karlsruhe-cannizzaro-atomic-weights",
-      title: "卡尔斯鲁厄 1860：坎尼扎罗小册子怎样把原子量变成公共算法",
+      title: "卡尔斯鲁厄 1860：一次没有谈拢的会议，怎样让化学家用上同一套原子量",
     },
     {
       url: "/chemistry/figures/michael-faraday",
@@ -6095,7 +6119,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--宇宙距离阶梯",
@@ -6157,7 +6181,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/wohler-urea-synthesis",
-      title: "维勒的尿素合成：氰酸铵怎样重排成可鉴定的晶体",
+      title: "维勒 1828：不用肾脏也能造出尿素",
     },
     {
       url: "/chemistry/figures/dalton",
@@ -6185,7 +6209,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/figures/dorothy-hodgkin": [
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
     },
     {
       url: "/chemistry/figures/frederick-sanger",
@@ -6205,7 +6229,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/barton-1950-steroid-conformation",
-      title: "Barton 1950：甾核椅式怎样把非环价分成赤道与极向",
+      title: "Barton 1950：分子的立体姿态怎样影响它的反应",
     },
     {
       url: "/chemistry/methods/x-ray-crystallography",
@@ -6239,31 +6263,31 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/figures/gilbert-lewis": [
     {
       url: "/chemistry/milestones/bronsted-lowry-1923",
-      title: "布朗斯特–劳里 1923：酸给出质子、碱接住质子怎样被写成定义",
+      title: "布朗斯特–劳里 1923：酸给出质子，碱接受质子",
     },
     {
       url: "/chemistry/milestones/debye-huckel-1923",
-      title: "德拜–休克尔 1923：离子氛怎样把强电解质的电导亏损改记成远程静电",
+      title: "德拜–休克尔 1923：盐完全电离了，为什么溶液还是“不够数”",
     },
     {
       url: "/chemistry/milestones/friedel-crafts-1877",
-      title: "弗里德尔与克拉夫茨一八七七年的烷基苯：公报上的通式",
+      title: "弗里德尔与克拉夫茨 1877：给苯环接上碳链的通用方法",
     },
     {
       url: "/chemistry/milestones/heitler-london-1927",
-      title: "海特勒–伦敦 1927：交换怎样把氢分子写成同极键",
+      title: "海特勒–伦敦 1927：两个氢原子为什么会结合成分子",
     },
     {
       url: "/chemistry/milestones/langmuir-1919-octet",
-      title: "朗缪尔 1919：电子怎样被排进立方原子与八隅体",
+      title: "朗缪尔 1919：八电子规则和“共价”这个词是怎样流行起来的",
     },
     {
       url: "/chemistry/milestones/lewis-1916-shared-pair",
-      title: "路易斯 1916：共享电子对怎样被写成化学键",
+      title: "路易斯 1916：化学键是两个原子共用的一对电子",
     },
     {
       url: "/chemistry/milestones/staudinger-1920-macromolecules",
-      title: "施陶丁格 1920：高分子怎样被写成共价长链",
+      title: "施陶丁格 1920：塑料和橡胶原来是巨大的分子",
     },
     {
       url: "/chemistry/concepts/acids-and-bases",
@@ -6271,25 +6295,25 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
   ],
   "/chemistry/figures/kekule": [
     {
       url: "/chemistry/milestones/pauling-1931-chemical-bond",
-      title: "鲍林 1931：杂化、共振与顺磁判据怎样把化学键写成化学家的语言",
+      title: "鲍林 1931：碳的四根键为什么指向四面体的四个角",
     },
     {
       url: "/chemistry/milestones/vant-hoff-1874-tetrahedron",
-      title: "范霍夫一八七四年的四面体碳：荷兰小册、空间结构式与不对称碳",
+      title: "范霍夫 1874：碳的四根键指向四面体的四个角",
     },
     {
       url: "/chemistry/milestones/graebe-liebermann-1868-alizarin",
-      title: "格雷贝与利贝曼一八六八年的茜素：蒽而非萘，以及第一种对打天然物的合成媒染染料",
+      title: "格雷贝与利贝曼 1868：从煤焦油里造出茜草的红色",
     },
     {
       url: "/chemistry/milestones/heitler-london-1927",
-      title: "海特勒–伦敦 1927：交换怎样把氢分子写成同极键",
+      title: "海特勒–伦敦 1927：两个氢原子为什么会结合成分子",
     },
     {
       url: "/chemistry/milestones/synthetic-dyes-industry",
@@ -6297,7 +6321,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/kekule-1865-benzene",
-      title: "凯库勒一八六五年的苯环：公报上的六元连通式",
+      title: "凯库勒 1865：六个碳原子首尾相连，苯环的想法怎样提出",
     },
     {
       url: "/chemistry/figures/linus-pauling",
@@ -6305,19 +6329,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/langmuir-1919-octet",
-      title: "朗缪尔 1919：电子怎样被排进立方原子与八隅体",
+      title: "朗缪尔 1919：八电子规则和“共价”这个词是怎样流行起来的",
     },
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
-      title: "珀金一八五六年的苯胺紫：复活节失败的奎宁凑法与第一种商业合成染料",
+      title: "珀金 1856：想做抗疟药，却做出了一种紫色染料",
     },
     {
       url: "/chemistry/milestones/staudinger-1920-macromolecules",
-      title: "施陶丁格 1920：高分子怎样被写成共价长链",
+      title: "施陶丁格 1920：塑料和橡胶原来是巨大的分子",
     },
     {
       url: "/chemistry/milestones/huckel-1931-benzene-mo",
-      title: "休克尔 1931：苯问题的量子贡献怎样把六只 π 电子写成分子轨道",
+      title: "休克尔 1931：苯为什么特别稳定，六个电子怎样分布在整个环上",
     },
     {
       url: "/chemistry/figures/berzelius",
@@ -6345,11 +6369,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/pauling-1931-chemical-bond",
-      title: "鲍林 1931：杂化、共振与顺磁判据怎样把化学键写成化学家的语言",
+      title: "鲍林 1931：碳的四根键为什么指向四面体的四个角",
     },
     {
       url: "/chemistry/milestones/heitler-london-1927",
-      title: "海特勒–伦敦 1927：交换怎样把氢分子写成同极键",
+      title: "海特勒–伦敦 1927：两个氢原子为什么会结合成分子",
     },
     {
       url: "/chemistry/figures/gilbert-lewis",
@@ -6357,7 +6381,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/langmuir-1919-octet",
-      title: "朗缪尔 1919：电子怎样被排进立方原子与八隅体",
+      title: "朗缪尔 1919：八电子规则和“共价”这个词是怎样流行起来的",
     },
     {
       url: "/chemistry/substances/carbon-allotropes",
@@ -6365,7 +6389,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/werner-1893-coordination",
-      title: "维尔纳 1893：主价、副价与可电离氯怎样把钴氨合物写成八面体",
+      title: "维尔纳 1893：六个位置围住一个金属原子",
     },
   ],
   "/chemistry/figures/marie-curie": [
@@ -6383,7 +6407,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/curie-1898-polonium-radium",
-      title: "居里 1898：沥青铀矿里比铀更活的部分怎样被写成钋与镭",
+      title: "居里 1898：矿石比铀还“活跃”，由此找到钋和镭",
     },
     {
       url: "/chemistry/figures/linus-pauling",
@@ -6395,7 +6419,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
     {
       url: "/medicine/technologies/x-ray-imaging",
@@ -6405,7 +6429,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/figures/mendeleev": [
     {
       url: "/chemistry/milestones/bunsen-kirchhoff-1860-cesium",
-      title: "本生与基尔霍夫一八六〇年的铯：棱镜分光镜怎样用天蓝色谱线认出第一种新元素",
+      title: "本生与基尔霍夫 1860：两条蓝线，揭示一种新元素",
     },
     {
       url: "/chemistry/figures/marie-curie",
@@ -6417,7 +6441,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/ramsay-rayleigh-1894-argon",
-      title: "瑞利与拉姆齐一八九四年的氩：两份氮的密度差怎样逼出一种不进化合的气体",
+      title: "瑞利与拉姆齐 1894：称出来的新元素氩",
     },
     {
       url: "/chemistry/figures/berzelius",
@@ -6427,7 +6451,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/figures/michael-faraday": [
     {
       url: "/chemistry/milestones/faraday-electrolysis-laws",
-      title: "法拉第电解定律：电荷怎样在电极上被称成质量",
+      title: "法拉第电解定律：用天平称出通过了多少电",
     },
   ],
   "/chemistry/figures/robert-boyle": [
@@ -6442,30 +6466,30 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "逆合成与反应优化：把目标分子变成可执行路线",
     },
     {
-      url: "/chemistry/reactions/organic-synthesis",
-      title: "有机合成",
+      url: "/chemistry/milestones/woodward-hoffmann-1965",
+      title: "伍德沃德与霍夫曼 1965：加热和光照为什么会造出不同的分子",
     },
     {
-      url: "/chemistry/milestones/woodward-hoffmann-1965",
-      title: "Woodward–Hoffmann 1965：电环化的立体化学怎样被写成 HOMO 的对称性",
+      url: "/chemistry/reactions/organic-synthesis",
+      title: "有机合成",
     },
   ],
   "/chemistry/figures/svante-arrhenius": [
     {
       url: "/chemistry/milestones/arrhenius-1887-electrolytic-dissociation",
-      title: "阿伦尼乌斯一八八七年的电解离解：离子在通电之前已经待在溶液里",
+      title: "阿伦尼乌斯 1887：盐溶进水里，不通电也已经分成离子",
     },
     {
       url: "/chemistry/milestones/eyring-1935-absolute-rate",
-      title: "艾林 1935：活化络合物怎样把反应速率写成越过鞍点的统计频率",
+      title: "艾林 1935：怎样算出一个化学反应有多快",
     },
     {
       url: "/chemistry/milestones/bronsted-lowry-1923",
-      title: "布朗斯特–劳里 1923：酸给出质子、碱接住质子怎样被写成定义",
+      title: "布朗斯特–劳里 1923：酸给出质子，碱接受质子",
     },
     {
       url: "/chemistry/milestones/debye-huckel-1923",
-      title: "德拜–休克尔 1923：离子氛怎样把强电解质的电导亏损改记成远程静电",
+      title: "德拜–休克尔 1923：盐完全电离了，为什么溶液还是“不够数”",
     },
     {
       url: "/chemistry/figures/gilbert-lewis",
@@ -6489,13 +6513,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/evans-polanyi-1935",
-      title: "Evans–Polanyi 1935：过渡态方法怎样被用来写溶液里的反应速率",
+      title: "Evans–Polanyi 1935：溶液里的反应有多快，要看半路上的过渡态",
     },
   ],
   "/chemistry/frontier/beyond-lithium-batteries": [
     {
       url: "/chemistry/methods/thermal-analysis",
-      title: "热分析：称量温度，读取物质的相变与分解",
+      title: "热分析：一边加热，一边测量物质的变化",
     },
   ],
   "/chemistry/frontier/carbon-capture-chemistry": [
@@ -6716,16 +6740,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "「稀释是解决污染的办法」：高烟囱政策如何制造了酸雨",
     },
     {
+      url: "/engineering/frontiers/bhopal-1984-mic",
+      title: "1984 年博帕尔毒气泄漏：几道安全屏障为什么同时失灵？",
+    },
+    {
       url: "/earth-science/event-analyses/eyjafjallajokull-ash-crisis-2010",
       title: "2010年艾雅法拉火山灰如何影响欧洲航班",
     },
     {
       url: "/engineering/frontiers/safety-engineering",
       title: "安全工程：为注定会出错的世界而设计",
-    },
-    {
-      url: "/engineering/frontiers/bhopal-1984-mic",
-      title: "博帕尔：储罐泄漏不是一次把厂区炸平的爆炸",
     },
     {
       url: "/engineering/materials/mining-and-extraction",
@@ -6741,7 +6765,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/flixborough-1974-bypass",
-      title: "弗利克斯伯勒：临时旁路没有把化工厂证伪",
+      title: "弗利克斯伯勒 1974：一段没有图纸的临时管道，炸毁了整座工厂",
     },
     {
       url: "/engineering/materials/steel-and-alloys",
@@ -6781,11 +6805,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/seveso-1976-icmesa",
-      title: "塞维索一九七六年：梅达Icmesa反应器的泄压",
+      title: "塞维索 1976：一团白云怎样改变了欧洲的化工安全法规",
     },
     {
       url: "/engineering/frontiers/three-mile-island-porv-indicator",
-      title: "三里岛：卡住的泄压阀与只显示指令的指示灯",
+      title: "三里岛 1979：阀门没有关上，指示灯却让人以为关上了",
     },
     {
       url: "/computer-science/concepts/real-time-systems",
@@ -6919,7 +6943,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
     },
     {
       url: "/universe-physics/knowledge-base/物理学--diffraction-versus-interference",
@@ -6935,7 +6959,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/kroto-1985-buckminsterfullerene",
-      title: "克罗托一九八五年的碳六十：质谱峰与截角二十面体",
+      title: "克罗托 1985：从一个质谱峰，猜出足球形状的碳分子",
     },
     {
       url: "/computer-science/algorithms/fast-fourier-transform",
@@ -6963,11 +6987,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/moseley-1913-xray-atomic-number",
-      title: "莫塞莱一九一三年的高频率谱：特征 X 射线怎样把原子序数写成直线",
+      title: "莫塞莱 1913：用 X 射线给元素排定座次",
     },
     {
       url: "/chemistry/milestones/geim-novoselov-2004-graphene",
-      title: "诺沃肖洛夫与盖姆二〇〇四年的石墨烯：单层与双极电场效应",
+      title: "诺沃肖洛夫与盖姆 2004：揭下只有一个原子厚的碳膜",
+    },
+    {
+      url: "/chemistry/milestones/prelog-helmchen-1982",
+      title: "普雷洛格与黑尔姆兴 1982：让计算机也能分清左手分子和右手分子",
     },
     {
       url: "/universe-physics/knowledge-base/应用物理--生物物理导论",
@@ -6979,7 +7007,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--gp-thomson-electron-diffraction",
-      title: "汤姆孙–里德：多晶薄箔怎样把快电子折成底片上随电压收缩的德拜环",
+      title: "汤姆孙的电子衍射实验：电子穿过薄箔，在底片上留下圆环",
     },
     {
       url: "/cosmology/knowledge-base/星系天文学--蝎虎座BL天体",
@@ -6991,27 +7019,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/barton-1950-steroid-conformation",
-      title: "Barton 1950：甾核椅式怎样把非环价分成赤道与极向",
+      title: "Barton 1950：分子的立体姿态怎样影响它的反应",
     },
     {
       url: "/chemistry/milestones/bijvoet-1951-absolute-configuration",
-      title: "Bijvoet 1951：反常散射怎样把酒石酸盐的绝对构型钉进晶体学",
+      title: "Bijvoet 1951：第一次测出分子究竟是左手还是右手",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-1951",
-      title: "Cahn–Ingold 1951：序列规则怎样把四配位不对称原子的构型写成 d 与 l",
+      title: "Cahn–Ingold 1951：怎样用一个字母说明分子是左手还是右手",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1956",
-      title: "Cahn–Ingold–Prelog 1956：有机构型怎样被改印成 R 与 S",
+      title: "Cahn–Ingold–Prelog 1956：分子的左右手有了 R 和 S 两个字母",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1966",
-      title: "Cahn–Ingold–Prelog 1966：序列规则怎样让印刷的名字记下三维排布",
-    },
-    {
-      url: "/chemistry/milestones/prelog-helmchen-1982",
-      title: "Prelog–Helmchen 1982：CIP 税制怎样被改写得更严、也更能交给机器",
+      title: "Cahn–Ingold–Prelog 1966：让分子的名称准确说出立体结构",
     },
     {
       url: "/medicine/technologies/x-ray-imaging",
@@ -7025,15 +7049,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/milestones/arrhenius-1887-electrolytic-dissociation": [
     {
       url: "/chemistry/milestones/eyring-1935-absolute-rate",
-      title: "艾林 1935：活化络合物怎样把反应速率写成越过鞍点的统计频率",
+      title: "艾林 1935：怎样算出一个化学反应有多快",
     },
     {
       url: "/chemistry/milestones/bronsted-lowry-1923",
-      title: "布朗斯特–劳里 1923：酸给出质子、碱接住质子怎样被写成定义",
+      title: "布朗斯特–劳里 1923：酸给出质子，碱接受质子",
     },
     {
       url: "/chemistry/milestones/debye-huckel-1923",
-      title: "德拜–休克尔 1923：离子氛怎样把强电解质的电导亏损改记成远程静电",
+      title: "德拜–休克尔 1923：盐完全电离了，为什么溶液还是“不够数”",
     },
     {
       url: "/chemistry/concepts/electroanalytical-chemistry",
@@ -7041,11 +7065,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/faraday-electrolysis-laws",
-      title: "法拉第电解定律：电荷怎样在电极上被称成质量",
+      title: "法拉第电解定律：用天平称出通过了多少电",
     },
     {
       url: "/chemistry/milestones/vant-hoff-1874-tetrahedron",
-      title: "范霍夫一八七四年的四面体碳：荷兰小册、空间结构式与不对称碳",
+      title: "范霍夫 1874：碳的四根键指向四面体的四个角",
     },
     {
       url: "/chemistry/concepts/collision-theory",
@@ -7057,17 +7081,17 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/werner-1893-coordination",
-      title: "维尔纳 1893：主价、副价与可电离氯怎样把钴氨合物写成八面体",
+      title: "维尔纳 1893：六个位置围住一个金属原子",
     },
     {
       url: "/chemistry/milestones/evans-polanyi-1935",
-      title: "Evans–Polanyi 1935：过渡态方法怎样被用来写溶液里的反应速率",
+      title: "Evans–Polanyi 1935：溶液里的反应有多快，要看半路上的过渡态",
     },
   ],
   "/chemistry/milestones/aston-1919-mass-spectrograph": [
     {
       url: "/chemistry/milestones/soddy-1913-isotope",
-      title: "索迪 1913：放射链上化学无法分开的物种怎样被写成同位素",
+      title: "索迪 1913：同一种元素，原子可以有不同的重量",
     },
     {
       url: "/chemistry/concepts/mass-spectrometry",
@@ -7090,50 +7114,50 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/chemistry/milestones/barton-1950-steroid-conformation": [
     {
+      url: "/chemistry/milestones/prelog-helmchen-1982",
+      title: "普雷洛格与黑尔姆兴 1982：让计算机也能分清左手分子和右手分子",
+    },
+    {
       url: "/chemistry/milestones/blackwood-1968-ez",
-      title: "Blackwood 1968：双键几何怎样被改印成 E 与 Z",
+      title: "Blackwood 1968：用 E 和 Z 说清双键两侧的排列",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-1951",
-      title: "Cahn–Ingold 1951：序列规则怎样把四配位不对称原子的构型写成 d 与 l",
+      title: "Cahn–Ingold 1951：怎样用一个字母说明分子是左手还是右手",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1956",
-      title: "Cahn–Ingold–Prelog 1956：有机构型怎样被改印成 R 与 S",
+      title: "Cahn–Ingold–Prelog 1956：分子的左右手有了 R 和 S 两个字母",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1966",
-      title: "Cahn–Ingold–Prelog 1966：序列规则怎样让印刷的名字记下三维排布",
-    },
-    {
-      url: "/chemistry/milestones/prelog-helmchen-1982",
-      title: "Prelog–Helmchen 1982：CIP 税制怎样被改写得更严、也更能交给机器",
+      title: "Cahn–Ingold–Prelog 1966：让分子的名称准确说出立体结构",
     },
   ],
   "/chemistry/milestones/bijvoet-1951-absolute-configuration": [
+    {
+      url: "/chemistry/milestones/prelog-helmchen-1982",
+      title: "普雷洛格与黑尔姆兴 1982：让计算机也能分清左手分子和右手分子",
+    },
     {
       url: "/chemistry/concepts/chirality",
       title: "手性与对映异构",
     },
     {
       url: "/chemistry/milestones/blackwood-1968-ez",
-      title: "Blackwood 1968：双键几何怎样被改印成 E 与 Z",
+      title: "Blackwood 1968：用 E 和 Z 说清双键两侧的排列",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-1951",
-      title: "Cahn–Ingold 1951：序列规则怎样把四配位不对称原子的构型写成 d 与 l",
+      title: "Cahn–Ingold 1951：怎样用一个字母说明分子是左手还是右手",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1956",
-      title: "Cahn–Ingold–Prelog 1956：有机构型怎样被改印成 R 与 S",
+      title: "Cahn–Ingold–Prelog 1956：分子的左右手有了 R 和 S 两个字母",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1966",
-      title: "Cahn–Ingold–Prelog 1966：序列规则怎样让印刷的名字记下三维排布",
-    },
-    {
-      url: "/chemistry/milestones/prelog-helmchen-1982",
-      title: "Prelog–Helmchen 1982：CIP 税制怎样被改写得更严、也更能交给机器",
+      title: "Cahn–Ingold–Prelog 1966：让分子的名称准确说出立体结构",
     },
     {
       url: "/chemistry/methods/x-ray-crystallography",
@@ -7142,28 +7166,36 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/chemistry/milestones/blackwood-1968-ez": [
     {
+      url: "/chemistry/milestones/cahn-ingold-1951",
+      title: "Cahn–Ingold 1951：怎样用一个字母说明分子是左手还是右手",
+    },
+    {
+      url: "/chemistry/milestones/cahn-ingold-prelog-1956",
+      title: "Cahn–Ingold–Prelog 1956：分子的左右手有了 R 和 S 两个字母",
+    },
+    {
       url: "/chemistry/milestones/cahn-ingold-prelog-1966",
-      title: "Cahn–Ingold–Prelog 1966：序列规则怎样让印刷的名字记下三维排布",
+      title: "Cahn–Ingold–Prelog 1966：让分子的名称准确说出立体结构",
     },
   ],
   "/chemistry/milestones/born-oppenheimer-1927": [
     {
       url: "/chemistry/milestones/heitler-london-1927",
-      title: "海特勒–伦敦 1927：交换怎样把氢分子写成同极键",
+      title: "海特勒–伦敦 1927：两个氢原子为什么会结合成分子",
     },
     {
       url: "/chemistry/milestones/hush-1961-electron-transfer",
-      title: "Hush 1961：外层电子转移的绝热理论怎样把溶液里的速率写成核坐标",
+      title: "Hush 1961：电子转移时，两种状态怎样平滑地变成一种",
     },
   ],
   "/chemistry/milestones/bronsted-lowry-1923": [
     {
       url: "/chemistry/milestones/arrhenius-1887-electrolytic-dissociation",
-      title: "阿伦尼乌斯一八八七年的电解离解：离子在通电之前已经待在溶液里",
+      title: "阿伦尼乌斯 1887：盐溶进水里，不通电也已经分成离子",
     },
     {
       url: "/chemistry/milestones/debye-huckel-1923",
-      title: "德拜–休克尔 1923：离子氛怎样把强电解质的电导亏损改记成远程静电",
+      title: "德拜–休克尔 1923：盐完全电离了，为什么溶液还是“不够数”",
     },
     {
       url: "/chemistry/figures/gilbert-lewis",
@@ -7171,7 +7203,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/lewis-1916-shared-pair",
-      title: "路易斯 1916：共享电子对怎样被写成化学键",
+      title: "路易斯 1916：化学键是两个原子共用的一对电子",
     },
     {
       url: "/chemistry/reactions/acid-base-neutralization",
@@ -7183,11 +7215,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/hammett-1935",
-      title: "Hammett 1935：取代基怎样把反应速率与平衡常数写成一条直线",
+      title: "Hammett 1935：换一个基团，反应会快多少？用酸的强弱来预测",
     },
     {
       url: "/chemistry/milestones/hammett-1937",
-      title: "Hammett 1937：苯衍生物的取代基常数怎样被收成一张可迁移的表",
+      title: "Hammett 1937：给每个基团一个数值，就能估计反应快慢",
     },
   ],
   "/chemistry/milestones/bunsen-kirchhoff-1860-cesium": [
@@ -7205,7 +7237,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/moseley-1913-xray-atomic-number",
-      title: "莫塞莱一九一三年的高频率谱：特征 X 射线怎样把原子序数写成直线",
+      title: "莫塞莱 1913：用 X 射线给元素排定座次",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--atomic-spectra",
@@ -7214,52 +7246,56 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/chemistry/milestones/cahn-ingold-1951": [
     {
+      url: "/chemistry/milestones/prelog-helmchen-1982",
+      title: "普雷洛格与黑尔姆兴 1982：让计算机也能分清左手分子和右手分子",
+    },
+    {
       url: "/chemistry/milestones/bijvoet-1951-absolute-configuration",
-      title: "Bijvoet 1951：反常散射怎样把酒石酸盐的绝对构型钉进晶体学",
+      title: "Bijvoet 1951：第一次测出分子究竟是左手还是右手",
     },
     {
       url: "/chemistry/milestones/blackwood-1968-ez",
-      title: "Blackwood 1968：双键几何怎样被改印成 E 与 Z",
+      title: "Blackwood 1968：用 E 和 Z 说清双键两侧的排列",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1956",
-      title: "Cahn–Ingold–Prelog 1956：有机构型怎样被改印成 R 与 S",
+      title: "Cahn–Ingold–Prelog 1956：分子的左右手有了 R 和 S 两个字母",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1966",
-      title: "Cahn–Ingold–Prelog 1966：序列规则怎样让印刷的名字记下三维排布",
-    },
-    {
-      url: "/chemistry/milestones/prelog-helmchen-1982",
-      title: "Prelog–Helmchen 1982：CIP 税制怎样被改写得更严、也更能交给机器",
+      title: "Cahn–Ingold–Prelog 1966：让分子的名称准确说出立体结构",
     },
   ],
   "/chemistry/milestones/cahn-ingold-prelog-1956": [
     {
+      url: "/chemistry/milestones/prelog-helmchen-1982",
+      title: "普雷洛格与黑尔姆兴 1982：让计算机也能分清左手分子和右手分子",
+    },
+    {
       url: "/chemistry/milestones/blackwood-1968-ez",
-      title: "Blackwood 1968：双键几何怎样被改印成 E 与 Z",
+      title: "Blackwood 1968：用 E 和 Z 说清双键两侧的排列",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-1951",
-      title: "Cahn–Ingold 1951：序列规则怎样把四配位不对称原子的构型写成 d 与 l",
+      title: "Cahn–Ingold 1951：怎样用一个字母说明分子是左手还是右手",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1966",
-      title: "Cahn–Ingold–Prelog 1966：序列规则怎样让印刷的名字记下三维排布",
-    },
-    {
-      url: "/chemistry/milestones/prelog-helmchen-1982",
-      title: "Prelog–Helmchen 1982：CIP 税制怎样被改写得更严、也更能交给机器",
+      title: "Cahn–Ingold–Prelog 1966：让分子的名称准确说出立体结构",
     },
   ],
   "/chemistry/milestones/cahn-ingold-prelog-1966": [
     {
       url: "/chemistry/milestones/pasteur-1848-tartaric",
-      title: "巴斯德一八四八年的酒石酸钠铵盐：半面晶面、镊子和相反的旋光",
+      title: "巴斯德 1848：用镊子分开的左右两种晶体",
     },
     {
       url: "/chemistry/milestones/vant-hoff-1874-tetrahedron",
-      title: "范霍夫一八七四年的四面体碳：荷兰小册、空间结构式与不对称碳",
+      title: "范霍夫 1874：碳的四根键指向四面体的四个角",
+    },
+    {
+      url: "/chemistry/milestones/prelog-helmchen-1982",
+      title: "普雷洛格与黑尔姆兴 1982：让计算机也能分清左手分子和右手分子",
     },
     {
       url: "/chemistry/reactions/organic-synthesis",
@@ -7267,27 +7303,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/barton-1950-steroid-conformation",
-      title: "Barton 1950：甾核椅式怎样把非环价分成赤道与极向",
+      title: "Barton 1950：分子的立体姿态怎样影响它的反应",
     },
     {
       url: "/chemistry/milestones/bijvoet-1951-absolute-configuration",
-      title: "Bijvoet 1951：反常散射怎样把酒石酸盐的绝对构型钉进晶体学",
+      title: "Bijvoet 1951：第一次测出分子究竟是左手还是右手",
     },
     {
       url: "/chemistry/milestones/blackwood-1968-ez",
-      title: "Blackwood 1968：双键几何怎样被改印成 E 与 Z",
+      title: "Blackwood 1968：用 E 和 Z 说清双键两侧的排列",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-1951",
-      title: "Cahn–Ingold 1951：序列规则怎样把四配位不对称原子的构型写成 d 与 l",
+      title: "Cahn–Ingold 1951：怎样用一个字母说明分子是左手还是右手",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1956",
-      title: "Cahn–Ingold–Prelog 1956：有机构型怎样被改印成 R 与 S",
-    },
-    {
-      url: "/chemistry/milestones/prelog-helmchen-1982",
-      title: "Prelog–Helmchen 1982：CIP 税制怎样被改写得更严、也更能交给机器",
+      title: "Cahn–Ingold–Prelog 1956：分子的左右手有了 R 和 S 两个字母",
     },
   ],
   "/chemistry/milestones/chargaff-1950-base-ratios": [
@@ -7315,7 +7347,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/soddy-1913-isotope",
-      title: "索迪 1913：放射链上化学无法分开的物种怎样被写成同位素",
+      title: "索迪 1913：同一种元素，原子可以有不同的重量",
     },
   ],
   "/chemistry/milestones/daltons-atomic-theory": [
@@ -7325,7 +7357,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/chemistry/milestones/discovery-of-radioactivity",
@@ -7333,7 +7365,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/karlsruhe-cannizzaro-atomic-weights",
-      title: "卡尔斯鲁厄 1860：坎尼扎罗小册子怎样把原子量变成公共算法",
+      title: "卡尔斯鲁厄 1860：一次没有谈拢的会议，怎样让化学家用上同一套原子量",
     },
     {
       url: "/chemistry/milestones/lavoisier-oxygen-revolution",
@@ -7345,7 +7377,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/soddy-1913-isotope",
-      title: "索迪 1913：放射链上化学无法分开的物种怎样被写成同位素",
+      title: "索迪 1913：同一种元素，原子可以有不同的重量",
     },
     {
       url: "/human-history/knowledge/科学史--原子论演变",
@@ -7359,27 +7391,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/milestones/debye-huckel-1923": [
     {
       url: "/chemistry/milestones/arrhenius-1887-electrolytic-dissociation",
-      title: "阿伦尼乌斯一八八七年的电解离解：离子在通电之前已经待在溶液里",
+      title: "阿伦尼乌斯 1887：盐溶进水里，不通电也已经分成离子",
     },
     {
       url: "/chemistry/milestones/bronsted-lowry-1923",
-      title: "布朗斯特–劳里 1923：酸给出质子、碱接住质子怎样被写成定义",
+      title: "布朗斯特–劳里 1923：酸给出质子，碱接受质子",
     },
     {
       url: "/chemistry/milestones/faraday-electrolysis-laws",
-      title: "法拉第电解定律：电荷怎样在电极上被称成质量",
+      title: "法拉第电解定律：用天平称出通过了多少电",
     },
     {
       url: "/chemistry/milestones/werner-1893-coordination",
-      title: "维尔纳 1893：主价、副价与可电离氯怎样把钴氨合物写成八面体",
+      title: "维尔纳 1893：六个位置围住一个金属原子",
     },
     {
       url: "/chemistry/milestones/huckel-1931-benzene-mo",
-      title: "休克尔 1931：苯问题的量子贡献怎样把六只 π 电子写成分子轨道",
+      title: "休克尔 1931：苯为什么特别稳定，六个电子怎样分布在整个环上",
     },
     {
       url: "/chemistry/milestones/evans-polanyi-1935",
-      title: "Evans–Polanyi 1935：过渡态方法怎样被用来写溶液里的反应速率",
+      title: "Evans–Polanyi 1935：溶液里的反应有多快，要看半路上的过渡态",
     },
   ],
   "/chemistry/milestones/diels-alder-1928": [
@@ -7389,13 +7421,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/barton-1950-steroid-conformation",
-      title: "Barton 1950：甾核椅式怎样把非环价分成赤道与极向",
+      title: "Barton 1950：分子的立体姿态怎样影响它的反应",
     },
   ],
   "/chemistry/milestones/discovery-of-radioactivity": [
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/chemistry/milestones/daltons-atomic-theory",
@@ -7407,15 +7439,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/curie-1898-polonium-radium",
-      title: "居里 1898：沥青铀矿里比铀更活的部分怎样被写成钋与镭",
+      title: "居里 1898：矿石比铀还“活跃”，由此找到钋和镭",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--cockcroft-walton-1932",
-      title: "考克饶夫与瓦尔顿：加速质子打锂怎样放出氦核，并把动能与质量亏损对上账",
+      title: "考克饶夫与瓦尔顿 1932：用加速的质子打开锂原子核",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--rutherford-1919-nitrogen",
-      title: "卢瑟福 1919：天然 α 打氮怎样放出氢核，并把核组成第一次改写成实验室对象",
+      title: "卢瑟福 1919：第一次在实验室里改变原子核",
     },
     {
       url: "/medicine/events/roentgen-1895-x-ray",
@@ -7427,11 +7459,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/核物理--meitner-frisch-1938-fission",
-      title: "迈特纳与弗里施：怎样把哈恩的钡读成重核液滴分裂，而不是超铀元素",
+      title: "迈特纳与弗里施 1938：铀原子核原来会分成两半",
     },
     {
       url: "/chemistry/milestones/soddy-1913-isotope",
-      title: "索迪 1913：放射链上化学无法分开的物种怎样被写成同位素",
+      title: "索迪 1913：同一种元素，原子可以有不同的重量",
     },
     {
       url: "/chemistry/substances/noble-gases",
@@ -7439,13 +7471,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
   ],
   "/chemistry/milestones/evans-polanyi-1935": [
     {
       url: "/chemistry/milestones/eyring-1935-absolute-rate",
-      title: "艾林 1935：活化络合物怎样把反应速率写成越过鞍点的统计频率",
+      title: "艾林 1935：怎样算出一个化学反应有多快",
     },
     {
       url: "/chemistry/concepts/reaction-kinetics",
@@ -7456,46 +7488,46 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "碰撞理论",
     },
     {
+      url: "/chemistry/milestones/taft-1952-lfer",
+      title: "塔夫特 1952：把“太挤”和“电子效应”分开计算",
+    },
+    {
       url: "/chemistry/milestones/diels-alder-1928",
-      title: "Diels–Alder 1928：双烯加成怎样把六元环写成一步同时长出两键",
+      title: "Diels–Alder 1928：一步接上两根键，造出六元环",
     },
     {
       url: "/chemistry/milestones/hammett-1935",
-      title: "Hammett 1935：取代基怎样把反应速率与平衡常数写成一条直线",
+      title: "Hammett 1935：换一个基团，反应会快多少？用酸的强弱来预测",
     },
     {
       url: "/chemistry/milestones/hammett-1937",
-      title: "Hammett 1937：苯衍生物的取代基常数怎样被收成一张可迁移的表",
+      title: "Hammett 1937：给每个基团一个数值，就能估计反应快慢",
     },
     {
       url: "/chemistry/milestones/hammond-1955-postulate",
-      title: "Hammond 1955：邻近物种的能量接近怎样被用来猜过渡态的几何",
+      title: "Hammond 1955：怎样推测看不见的过渡态长什么样",
     },
     {
       url: "/chemistry/milestones/hush-1961-electron-transfer",
-      title: "Hush 1961：外层电子转移的绝热理论怎样把溶液里的速率写成核坐标",
+      title: "Hush 1961：电子转移时，两种状态怎样平滑地变成一种",
     },
     {
       url: "/chemistry/milestones/marcus-1956-electron-transfer",
-      title: "Marcus 1956：外层电子转移怎样把溶剂极化与内层坐标的重组写成越过",
+      title: "Marcus 1956：电子只是换个主人，为什么周围的溶剂要先动",
     },
     {
       url: "/chemistry/milestones/miller-closs-1984-inverted-region",
-      title: "Miller–Closs 1984：分子内电子转移怎样把马库斯反转区写成溶液里的速率",
-    },
-    {
-      url: "/chemistry/milestones/taft-1952-lfer",
-      title: "Taft 1952：脂肪族与邻位酯的酯化水解速率怎样把极性与空间切开",
+      title: "Miller–Closs 1984：放热更多，反应反而更慢，一个预言等来的证据",
     },
   ],
   "/chemistry/milestones/eyring-1935-absolute-rate": [
     {
       url: "/chemistry/milestones/arrhenius-1887-electrolytic-dissociation",
-      title: "阿伦尼乌斯一八八七年的电解离解：离子在通电之前已经待在溶液里",
+      title: "阿伦尼乌斯 1887：盐溶进水里，不通电也已经分成离子",
     },
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
-      title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
+      title: "玻恩–奥本海默 1927：原子核很慢，电子很快，可以分开来算",
     },
     {
       url: "/chemistry/concepts/reaction-kinetics",
@@ -7510,40 +7542,40 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "斯万特·阿伦尼乌斯",
     },
     {
+      url: "/chemistry/milestones/taft-1952-lfer",
+      title: "塔夫特 1952：把“太挤”和“电子效应”分开计算",
+    },
+    {
       url: "/chemistry/milestones/diels-alder-1928",
-      title: "Diels–Alder 1928：双烯加成怎样把六元环写成一步同时长出两键",
+      title: "Diels–Alder 1928：一步接上两根键，造出六元环",
     },
     {
       url: "/chemistry/milestones/evans-polanyi-1935",
-      title: "Evans–Polanyi 1935：过渡态方法怎样被用来写溶液里的反应速率",
+      title: "Evans–Polanyi 1935：溶液里的反应有多快，要看半路上的过渡态",
     },
     {
       url: "/chemistry/milestones/hammett-1935",
-      title: "Hammett 1935：取代基怎样把反应速率与平衡常数写成一条直线",
+      title: "Hammett 1935：换一个基团，反应会快多少？用酸的强弱来预测",
     },
     {
       url: "/chemistry/milestones/hammett-1937",
-      title: "Hammett 1937：苯衍生物的取代基常数怎样被收成一张可迁移的表",
+      title: "Hammett 1937：给每个基团一个数值，就能估计反应快慢",
     },
     {
       url: "/chemistry/milestones/hammond-1955-postulate",
-      title: "Hammond 1955：邻近物种的能量接近怎样被用来猜过渡态的几何",
+      title: "Hammond 1955：怎样推测看不见的过渡态长什么样",
     },
     {
       url: "/chemistry/milestones/hush-1961-electron-transfer",
-      title: "Hush 1961：外层电子转移的绝热理论怎样把溶液里的速率写成核坐标",
+      title: "Hush 1961：电子转移时，两种状态怎样平滑地变成一种",
     },
     {
       url: "/chemistry/milestones/marcus-1956-electron-transfer",
-      title: "Marcus 1956：外层电子转移怎样把溶剂极化与内层坐标的重组写成越过",
+      title: "Marcus 1956：电子只是换个主人，为什么周围的溶剂要先动",
     },
     {
       url: "/chemistry/milestones/miller-closs-1984-inverted-region",
-      title: "Miller–Closs 1984：分子内电子转移怎样把马库斯反转区写成溶液里的速率",
-    },
-    {
-      url: "/chemistry/milestones/taft-1952-lfer",
-      title: "Taft 1952：脂肪族与邻位酯的酯化水解速率怎样把极性与空间切开",
+      title: "Miller–Closs 1984：放热更多，反应反而更慢，一个预言等来的证据",
     },
   ],
   "/chemistry/milestones/faraday-electrolysis-laws": [
@@ -7553,11 +7585,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/arrhenius-1887-electrolytic-dissociation",
-      title: "阿伦尼乌斯一八八七年的电解离解：离子在通电之前已经待在溶液里",
+      title: "阿伦尼乌斯 1887：盐溶进水里，不通电也已经分成离子",
     },
     {
       url: "/chemistry/milestones/debye-huckel-1923",
-      title: "德拜–休克尔 1923：离子氛怎样把强电解质的电导亏损改记成远程静电",
+      title: "德拜–休克尔 1923：盐完全电离了，为什么溶液还是“不够数”",
     },
     {
       url: "/chemistry/figures/michael-faraday",
@@ -7573,7 +7605,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--thomson-1897-cathode-ray",
-      title: "汤姆孙 1897：卡文迪许阴极射线怎样把 e/m 读成远大于电解离子",
+      title: "汤姆孙 1897：阴极射线是一束带负电的微粒",
     },
   ],
   "/chemistry/milestones/fischer-1894-lock-and-key": [
@@ -7591,19 +7623,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/milestones/fukui-1952-frontier-orbitals": [
     {
       url: "/chemistry/milestones/eyring-1935-absolute-rate",
-      title: "艾林 1935：活化络合物怎样把反应速率写成越过鞍点的统计频率",
-    },
-    {
-      url: "/chemistry/milestones/diels-alder-1928",
-      title: "Diels–Alder 1928：双烯加成怎样把六元环写成一步同时长出两键",
+      title: "艾林 1935：怎样算出一个化学反应有多快",
     },
     {
       url: "/chemistry/milestones/taft-1952-lfer",
-      title: "Taft 1952：脂肪族与邻位酯的酯化水解速率怎样把极性与空间切开",
+      title: "塔夫特 1952：把“太挤”和“电子效应”分开计算",
     },
     {
       url: "/chemistry/milestones/woodward-hoffmann-1965",
-      title: "Woodward–Hoffmann 1965：电环化的立体化学怎样被写成 HOMO 的对称性",
+      title: "伍德沃德与霍夫曼 1965：加热和光照为什么会造出不同的分子",
+    },
+    {
+      url: "/chemistry/milestones/diels-alder-1928",
+      title: "Diels–Alder 1928：一步接上两根键，造出六元环",
     },
   ],
   "/chemistry/milestones/geim-novoselov-2004-graphene": [
@@ -7623,11 +7655,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/kekule-1865-benzene",
-      title: "凯库勒一八六五年的苯环：公报上的六元连通式",
+      title: "凯库勒 1865：六个碳原子首尾相连，苯环的想法怎样提出",
     },
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
-      title: "珀金一八五六年的苯胺紫：复活节失败的奎宁凑法与第一种商业合成染料",
+      title: "珀金 1856：想做抗疟药，却做出了一种紫色染料",
     },
   ],
   "/chemistry/milestones/green-chemistry": [
@@ -7708,24 +7740,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "反应速率",
     },
     {
+      url: "/chemistry/milestones/taft-1952-lfer",
+      title: "塔夫特 1952：把“太挤”和“电子效应”分开计算",
+    },
+    {
       url: "/chemistry/milestones/evans-polanyi-1935",
-      title: "Evans–Polanyi 1935：过渡态方法怎样被用来写溶液里的反应速率",
+      title: "Evans–Polanyi 1935：溶液里的反应有多快，要看半路上的过渡态",
     },
     {
       url: "/chemistry/milestones/hammett-1937",
-      title: "Hammett 1937：苯衍生物的取代基常数怎样被收成一张可迁移的表",
+      title: "Hammett 1937：给每个基团一个数值，就能估计反应快慢",
     },
     {
       url: "/chemistry/milestones/hammond-1955-postulate",
-      title: "Hammond 1955：邻近物种的能量接近怎样被用来猜过渡态的几何",
+      title: "Hammond 1955：怎样推测看不见的过渡态长什么样",
     },
     {
       url: "/chemistry/milestones/marcus-1956-electron-transfer",
-      title: "Marcus 1956：外层电子转移怎样把溶剂极化与内层坐标的重组写成越过",
-    },
-    {
-      url: "/chemistry/milestones/taft-1952-lfer",
-      title: "Taft 1952：脂肪族与邻位酯的酯化水解速率怎样把极性与空间切开",
+      title: "Marcus 1956：电子只是换个主人，为什么周围的溶剂要先动",
     },
   ],
   "/chemistry/milestones/hammett-1937": [
@@ -7734,20 +7766,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "反应速率",
     },
     {
+      url: "/chemistry/milestones/taft-1952-lfer",
+      title: "塔夫特 1952：把“太挤”和“电子效应”分开计算",
+    },
+    {
       url: "/chemistry/milestones/hammett-1935",
-      title: "Hammett 1935：取代基怎样把反应速率与平衡常数写成一条直线",
+      title: "Hammett 1935：换一个基团，反应会快多少？用酸的强弱来预测",
     },
     {
       url: "/chemistry/milestones/hammond-1955-postulate",
-      title: "Hammond 1955：邻近物种的能量接近怎样被用来猜过渡态的几何",
+      title: "Hammond 1955：怎样推测看不见的过渡态长什么样",
     },
     {
       url: "/chemistry/milestones/marcus-1956-electron-transfer",
-      title: "Marcus 1956：外层电子转移怎样把溶剂极化与内层坐标的重组写成越过",
-    },
-    {
-      url: "/chemistry/milestones/taft-1952-lfer",
-      title: "Taft 1952：脂肪族与邻位酯的酯化水解速率怎样把极性与空间切开",
+      title: "Marcus 1956：电子只是换个主人，为什么周围的溶剂要先动",
     },
   ],
   "/chemistry/milestones/hammond-1955-postulate": [
@@ -7756,46 +7788,46 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "反应速率",
     },
     {
+      url: "/chemistry/milestones/taft-1952-lfer",
+      title: "塔夫特 1952：把“太挤”和“电子效应”分开计算",
+    },
+    {
       url: "/chemistry/concepts/reaction-mechanisms",
       title: "有机反应机理",
     },
     {
       url: "/chemistry/milestones/barton-1950-steroid-conformation",
-      title: "Barton 1950：甾核椅式怎样把非环价分成赤道与极向",
+      title: "Barton 1950：分子的立体姿态怎样影响它的反应",
     },
     {
       url: "/chemistry/milestones/diels-alder-1928",
-      title: "Diels–Alder 1928：双烯加成怎样把六元环写成一步同时长出两键",
+      title: "Diels–Alder 1928：一步接上两根键，造出六元环",
     },
     {
       url: "/chemistry/milestones/hush-1961-electron-transfer",
-      title: "Hush 1961：外层电子转移的绝热理论怎样把溶液里的速率写成核坐标",
+      title: "Hush 1961：电子转移时，两种状态怎样平滑地变成一种",
     },
     {
       url: "/chemistry/milestones/marcus-1956-electron-transfer",
-      title: "Marcus 1956：外层电子转移怎样把溶剂极化与内层坐标的重组写成越过",
+      title: "Marcus 1956：电子只是换个主人，为什么周围的溶剂要先动",
     },
     {
       url: "/chemistry/milestones/miller-closs-1984-inverted-region",
-      title: "Miller–Closs 1984：分子内电子转移怎样把马库斯反转区写成溶液里的速率",
-    },
-    {
-      url: "/chemistry/milestones/taft-1952-lfer",
-      title: "Taft 1952：脂肪族与邻位酯的酯化水解速率怎样把极性与空间切开",
+      title: "Miller–Closs 1984：放热更多，反应反而更慢，一个预言等来的证据",
     },
   ],
   "/chemistry/milestones/heitler-london-1927": [
     {
       url: "/chemistry/milestones/eyring-1935-absolute-rate",
-      title: "艾林 1935：活化络合物怎样把反应速率写成越过鞍点的统计频率",
+      title: "艾林 1935：怎样算出一个化学反应有多快",
     },
     {
       url: "/chemistry/milestones/pauling-1931-chemical-bond",
-      title: "鲍林 1931：杂化、共振与顺磁判据怎样把化学键写成化学家的语言",
+      title: "鲍林 1931：碳的四根键为什么指向四面体的四个角",
     },
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
-      title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
+      title: "玻恩–奥本海默 1927：原子核很慢，电子很快，可以分开来算",
     },
     {
       url: "/chemistry/concepts/bonding-theory",
@@ -7803,37 +7835,41 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/langmuir-1919-octet",
-      title: "朗缪尔 1919：电子怎样被排进立方原子与八隅体",
+      title: "朗缪尔 1919：八电子规则和“共价”这个词是怎样流行起来的",
     },
     {
       url: "/chemistry/milestones/lewis-1916-shared-pair",
-      title: "路易斯 1916：共享电子对怎样被写成化学键",
+      title: "路易斯 1916：化学键是两个原子共用的一对电子",
     },
     {
       url: "/chemistry/milestones/roothaan-1951-lcao-scf",
-      title: "罗特汉 1951：LCAO-SCF 怎样把哈特里–福克写成矩阵本征值问题",
+      title: "罗特汉 1951：把分子里的电子变成计算机能解的方程",
     },
     {
       url: "/chemistry/milestones/mulliken-1932-molecular-orbitals",
-      title: "马利肯 1932：分子轨道怎样把多原子分子的价写成遍布全分子的单电子函数",
-    },
-    {
-      url: "/chemistry/milestones/huckel-1931-benzene-mo",
-      title: "休克尔 1931：苯问题的量子贡献怎样把六只 π 电子写成分子轨道",
-    },
-    {
-      url: "/chemistry/milestones/evans-polanyi-1935",
-      title: "Evans–Polanyi 1935：过渡态方法怎样被用来写溶液里的反应速率",
+      title: "马利肯 1932：电子可以属于整个分子，而不只属于一根键",
     },
     {
       url: "/chemistry/milestones/woodward-hoffmann-1965",
-      title: "Woodward–Hoffmann 1965：电环化的立体化学怎样被写成 HOMO 的对称性",
+      title: "伍德沃德与霍夫曼 1965：加热和光照为什么会造出不同的分子",
+    },
+    {
+      url: "/chemistry/milestones/huckel-1931-benzene-mo",
+      title: "休克尔 1931：苯为什么特别稳定，六个电子怎样分布在整个环上",
+    },
+    {
+      url: "/chemistry/milestones/evans-polanyi-1935",
+      title: "Evans–Polanyi 1935：溶液里的反应有多快，要看半路上的过渡态",
     },
   ],
   "/chemistry/milestones/huckel-1931-benzene-mo": [
     {
       url: "/chemistry/milestones/pauling-1931-chemical-bond",
-      title: "鲍林 1931：杂化、共振与顺磁判据怎样把化学键写成化学家的语言",
+      title: "鲍林 1931：碳的四根键为什么指向四面体的四个角",
+    },
+    {
+      url: "/chemistry/milestones/debye-huckel-1923",
+      title: "德拜–休克尔 1923：盐完全电离了，为什么溶液还是“不够数”",
     },
     {
       url: "/chemistry/concepts/aromaticity",
@@ -7841,31 +7877,45 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/fukui-1952-frontier-orbitals",
-      title: "福井 1952：前线电子密度怎样把芳香烃的反应位置写成轨道指标",
+      title: "福井 1952：分子里最活跃的一对电子，决定反应从哪里开始",
+    },
+    {
+      url: "/chemistry/milestones/kekule-1865-benzene",
+      title: "凯库勒 1865：六个碳原子首尾相连，苯环的想法怎样提出",
     },
     {
       url: "/chemistry/milestones/roothaan-1951-lcao-scf",
-      title: "罗特汉 1951：LCAO-SCF 怎样把哈特里–福克写成矩阵本征值问题",
+      title: "罗特汉 1951：把分子里的电子变成计算机能解的方程",
     },
     {
       url: "/chemistry/milestones/mulliken-1932-molecular-orbitals",
-      title: "马利肯 1932：分子轨道怎样把多原子分子的价写成遍布全分子的单电子函数",
+      title: "马利肯 1932：电子可以属于整个分子，而不只属于一根键",
     },
     {
       url: "/chemistry/milestones/werner-1893-coordination",
-      title: "维尔纳 1893：主价、副价与可电离氯怎样把钴氨合物写成八面体",
-    },
-    {
-      url: "/chemistry/milestones/hammett-1935",
-      title: "Hammett 1935：取代基怎样把反应速率与平衡常数写成一条直线",
-    },
-    {
-      url: "/chemistry/milestones/hammett-1937",
-      title: "Hammett 1937：苯衍生物的取代基常数怎样被收成一张可迁移的表",
+      title: "维尔纳 1893：六个位置围住一个金属原子",
     },
     {
       url: "/chemistry/milestones/woodward-hoffmann-1965",
-      title: "Woodward–Hoffmann 1965：电环化的立体化学怎样被写成 HOMO 的对称性",
+      title: "伍德沃德与霍夫曼 1965：加热和光照为什么会造出不同的分子",
+    },
+    {
+      url: "/chemistry/milestones/hammett-1935",
+      title: "Hammett 1935：换一个基团，反应会快多少？用酸的强弱来预测",
+    },
+    {
+      url: "/chemistry/milestones/hammett-1937",
+      title: "Hammett 1937：给每个基团一个数值，就能估计反应快慢",
+    },
+  ],
+  "/chemistry/milestones/hush-1961-electron-transfer": [
+    {
+      url: "/chemistry/milestones/marcus-1956-electron-transfer",
+      title: "Marcus 1956：电子只是换个主人，为什么周围的溶剂要先动",
+    },
+    {
+      url: "/chemistry/milestones/miller-closs-1984-inverted-region",
+      title: "Miller–Closs 1984：放热更多，反应反而更慢，一个预言等来的证据",
     },
   ],
   "/chemistry/milestones/karlsruhe-cannizzaro-atomic-weights": [
@@ -7875,23 +7925,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/chemistry/milestones/faraday-electrolysis-laws",
-      title: "法拉第电解定律：电荷怎样在电极上被称成质量",
+      title: "法拉第电解定律：用天平称出通过了多少电",
     },
     {
       url: "/chemistry/milestones/moseley-1913-xray-atomic-number",
-      title: "莫塞莱一九一三年的高频率谱：特征 X 射线怎样把原子序数写成直线",
+      title: "莫塞莱 1913：用 X 射线给元素排定座次",
     },
     {
       url: "/chemistry/milestones/soddy-1913-isotope",
-      title: "索迪 1913：放射链上化学无法分开的物种怎样被写成同位素",
+      title: "索迪 1913：同一种元素，原子可以有不同的重量",
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
     {
       url: "/human-history/knowledge/科学史--原子论演变",
@@ -7905,7 +7955,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/chargaff-1950-base-ratios",
-      title: "查加夫一九五〇年的碱基比：Experientia 短文里的物种表",
+      title: "查加夫 1950：不同生物的 DNA，碱基比例并不相同",
     },
     {
       url: "/chemistry/concepts/aromaticity",
@@ -7913,35 +7963,35 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/friedel-crafts-1877",
-      title: "弗里德尔与克拉夫茨一八七七年的烷基苯：公报上的通式",
+      title: "弗里德尔与克拉夫茨 1877：给苯环接上碳链的通用方法",
     },
     {
       url: "/chemistry/milestones/graebe-liebermann-1868-alizarin",
-      title: "格雷贝与利贝曼一八六八年的茜素：蒽而非萘，以及第一种对打天然物的合成媒染染料",
+      title: "格雷贝与利贝曼 1868：从煤焦油里造出茜草的红色",
     },
     {
       url: "/chemistry/milestones/lewis-1916-shared-pair",
-      title: "路易斯 1916：共享电子对怎样被写成化学键",
+      title: "路易斯 1916：化学键是两个原子共用的一对电子",
     },
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
-      title: "珀金一八五六年的苯胺紫：复活节失败的奎宁凑法与第一种商业合成染料",
+      title: "珀金 1856：想做抗疟药，却做出了一种紫色染料",
     },
     {
       url: "/chemistry/milestones/staudinger-1920-macromolecules",
-      title: "施陶丁格 1920：高分子怎样被写成共价长链",
+      title: "施陶丁格 1920：塑料和橡胶原来是巨大的分子",
     },
     {
       url: "/chemistry/milestones/huckel-1931-benzene-mo",
-      title: "休克尔 1931：苯问题的量子贡献怎样把六只 π 电子写成分子轨道",
+      title: "休克尔 1931：苯为什么特别稳定，六个电子怎样分布在整个环上",
     },
     {
       url: "/chemistry/milestones/hammett-1935",
-      title: "Hammett 1935：取代基怎样把反应速率与平衡常数写成一条直线",
+      title: "Hammett 1935：换一个基团，反应会快多少？用酸的强弱来预测",
     },
     {
       url: "/chemistry/milestones/hammett-1937",
-      title: "Hammett 1937：苯衍生物的取代基常数怎样被收成一张可迁移的表",
+      title: "Hammett 1937：给每个基团一个数值，就能估计反应快慢",
     },
   ],
   "/chemistry/milestones/kroto-1985-buckminsterfullerene": [
@@ -7953,11 +8003,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/milestones/langmuir-1919-octet": [
     {
       url: "/chemistry/milestones/pauling-1931-chemical-bond",
-      title: "鲍林 1931：杂化、共振与顺磁判据怎样把化学键写成化学家的语言",
+      title: "鲍林 1931：碳的四根键为什么指向四面体的四个角",
     },
     {
       url: "/chemistry/milestones/heitler-london-1927",
-      title: "海特勒–伦敦 1927：交换怎样把氢分子写成同极键",
+      title: "海特勒–伦敦 1927：两个氢原子为什么会结合成分子",
     },
     {
       url: "/chemistry/figures/gilbert-lewis",
@@ -7965,7 +8015,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/lewis-1916-shared-pair",
-      title: "路易斯 1916：共享电子对怎样被写成化学键",
+      title: "路易斯 1916：化学键是两个原子共用的一对电子",
     },
   ],
   "/chemistry/milestones/lavoisier-oxygen-revolution": [
@@ -7987,7 +8037,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/wohler-urea-synthesis",
-      title: "维勒的尿素合成：氰酸铵怎样重排成可鉴定的晶体",
+      title: "维勒 1828：不用肾脏也能造出尿素",
     },
   ],
   "/chemistry/milestones/lewis-1916-shared-pair": [
@@ -7997,11 +8047,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/pauling-1931-chemical-bond",
-      title: "鲍林 1931：杂化、共振与顺磁判据怎样把化学键写成化学家的语言",
+      title: "鲍林 1931：碳的四根键为什么指向四面体的四个角",
+    },
+    {
+      url: "/chemistry/milestones/bronsted-lowry-1923",
+      title: "布朗斯特–劳里 1923：酸给出质子，碱接受质子",
     },
     {
       url: "/chemistry/milestones/vant-hoff-1874-tetrahedron",
-      title: "范霍夫一八七四年的四面体碳：荷兰小册、空间结构式与不对称碳",
+      title: "范霍夫 1874：碳的四根键指向四面体的四个角",
     },
     {
       url: "/chemistry/concepts/functional-groups",
@@ -8009,7 +8063,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/heitler-london-1927",
-      title: "海特勒–伦敦 1927：交换怎样把氢分子写成同极键",
+      title: "海特勒–伦敦 1927：两个氢原子为什么会结合成分子",
     },
     {
       url: "/chemistry/figures/gilbert-lewis",
@@ -8017,15 +8071,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/langmuir-1919-octet",
-      title: "朗缪尔 1919：电子怎样被排进立方原子与八隅体",
+      title: "朗缪尔 1919：八电子规则和“共价”这个词是怎样流行起来的",
     },
     {
       url: "/chemistry/milestones/mulliken-1932-molecular-orbitals",
-      title: "马利肯 1932：分子轨道怎样把多原子分子的价写成遍布全分子的单电子函数",
+      title: "马利肯 1932：电子可以属于整个分子，而不只属于一根键",
     },
     {
       url: "/chemistry/milestones/werner-1893-coordination",
-      title: "维尔纳 1893：主价、副价与可电离氯怎样把钴氨合物写成八面体",
+      title: "维尔纳 1893：六个位置围住一个金属原子",
     },
   ],
   "/chemistry/milestones/marcus-1956-electron-transfer": [
@@ -8043,25 +8097,25 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/hammond-1955-postulate",
-      title: "Hammond 1955：邻近物种的能量接近怎样被用来猜过渡态的几何",
+      title: "Hammond 1955：怎样推测看不见的过渡态长什么样",
     },
     {
       url: "/chemistry/milestones/hush-1961-electron-transfer",
-      title: "Hush 1961：外层电子转移的绝热理论怎样把溶液里的速率写成核坐标",
+      title: "Hush 1961：电子转移时，两种状态怎样平滑地变成一种",
     },
     {
       url: "/chemistry/milestones/miller-closs-1984-inverted-region",
-      title: "Miller–Closs 1984：分子内电子转移怎样把马库斯反转区写成溶液里的速率",
+      title: "Miller–Closs 1984：放热更多，反应反而更慢，一个预言等来的证据",
     },
   ],
   "/chemistry/milestones/mendeleev-periodic-law": [
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/chemistry/milestones/bunsen-kirchhoff-1860-cesium",
-      title: "本生与基尔霍夫一八六〇年的铯：棱镜分光镜怎样用天蓝色谱线认出第一种新元素",
+      title: "本生与基尔霍夫 1860：两条蓝线，揭示一种新元素",
     },
     {
       url: "/chemistry/milestones/daltons-atomic-theory",
@@ -8073,11 +8127,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/curie-1898-polonium-radium",
-      title: "居里 1898：沥青铀矿里比铀更活的部分怎样被写成钋与镭",
+      title: "居里 1898：矿石比铀还“活跃”，由此找到钋和镭",
     },
     {
       url: "/chemistry/milestones/karlsruhe-cannizzaro-atomic-weights",
-      title: "卡尔斯鲁厄 1860：坎尼扎罗小册子怎样把原子量变成公共算法",
+      title: "卡尔斯鲁厄 1860：一次没有谈拢的会议，怎样让化学家用上同一套原子量",
     },
     {
       url: "/chemistry/milestones/lavoisier-oxygen-revolution",
@@ -8085,35 +8139,35 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/langmuir-1919-octet",
-      title: "朗缪尔 1919：电子怎样被排进立方原子与八隅体",
+      title: "朗缪尔 1919：八电子规则和“共价”这个词是怎样流行起来的",
     },
     {
       url: "/chemistry/milestones/moseley-1913-xray-atomic-number",
-      title: "莫塞莱一九一三年的高频率谱：特征 X 射线怎样把原子序数写成直线",
+      title: "莫塞莱 1913：用 X 射线给元素排定座次",
     },
     {
       url: "/chemistry/milestones/ramsay-rayleigh-1894-argon",
-      title: "瑞利与拉姆齐一八九四年的氩：两份氮的密度差怎样逼出一种不进化合的气体",
+      title: "瑞利与拉姆齐 1894：称出来的新元素氩",
     },
     {
       url: "/chemistry/milestones/soddy-1913-isotope",
-      title: "索迪 1913：放射链上化学无法分开的物种怎样被写成同位素",
+      title: "索迪 1913：同一种元素，原子可以有不同的重量",
     },
   ],
   "/chemistry/milestones/miller-closs-1984-inverted-region": [
     {
       url: "/chemistry/milestones/hush-1961-electron-transfer",
-      title: "Hush 1961：外层电子转移的绝热理论怎样把溶液里的速率写成核坐标",
+      title: "Hush 1961：电子转移时，两种状态怎样平滑地变成一种",
     },
     {
       url: "/chemistry/milestones/marcus-1956-electron-transfer",
-      title: "Marcus 1956：外层电子转移怎样把溶剂极化与内层坐标的重组写成越过",
+      title: "Marcus 1956：电子只是换个主人，为什么周围的溶剂要先动",
     },
   ],
   "/chemistry/milestones/miller-urey-experiment": [
     {
       url: "/life-science/knowledge-base/pasteur-swan-neck-flask",
-      title: "巴斯德鹅颈瓶：空气通过、尘埃留下",
+      title: "巴斯德的鹅颈瓶：空气可以进去，灰尘留在弯管里",
     },
     {
       url: "/life-science/knowledge-base/当代议题--生命起源研究",
@@ -8121,41 +8175,41 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/wohler-urea-synthesis",
-      title: "维勒的尿素合成：氰酸铵怎样重排成可鉴定的晶体",
+      title: "维勒 1828：不用肾脏也能造出尿素",
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
     {
       url: "/chemistry/milestones/miller-closs-1984-inverted-region",
-      title: "Miller–Closs 1984：分子内电子转移怎样把马库斯反转区写成溶液里的速率",
+      title: "Miller–Closs 1984：放热更多，反应反而更慢，一个预言等来的证据",
     },
   ],
   "/chemistry/milestones/moseley-1913-xray-atomic-number": [
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/chemistry/milestones/bunsen-kirchhoff-1860-cesium",
-      title: "本生与基尔霍夫一八六〇年的铯：棱镜分光镜怎样用天蓝色谱线认出第一种新元素",
+      title: "本生与基尔霍夫 1860：两条蓝线，揭示一种新元素",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--chadwick-1932-neutron",
-      title: "查德威克：石蜡反冲怎样把铍辐射判成质子质量的中性粒子，而不是硬γ",
+      title: "查德威克 1932：一种不带电的粒子怎样被找到",
     },
     {
       url: "/chemistry/milestones/curie-1898-polonium-radium",
-      title: "居里 1898：沥青铀矿里比铀更活的部分怎样被写成钋与镭",
+      title: "居里 1898：矿石比铀还“活跃”，由此找到钋和镭",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--rutherford-1919-nitrogen",
-      title: "卢瑟福 1919：天然 α 打氮怎样放出氢核，并把核组成第一次改写成实验室对象",
+      title: "卢瑟福 1919：第一次在实验室里改变原子核",
     },
     {
       url: "/chemistry/milestones/lewis-1916-shared-pair",
-      title: "路易斯 1916：共享电子对怎样被写成化学键",
+      title: "路易斯 1916：化学键是两个原子共用的一对电子",
     },
     {
       url: "/chemistry/milestones/mendeleev-periodic-law",
@@ -8163,25 +8217,25 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/ramsay-rayleigh-1894-argon",
-      title: "瑞利与拉姆齐一八九四年的氩：两份氮的密度差怎样逼出一种不进化合的气体",
+      title: "瑞利与拉姆齐 1894：称出来的新元素氩",
     },
     {
       url: "/chemistry/milestones/soddy-1913-isotope",
-      title: "索迪 1913：放射链上化学无法分开的物种怎样被写成同位素",
+      title: "索迪 1913：同一种元素，原子可以有不同的重量",
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
   ],
   "/chemistry/milestones/mulliken-1932-molecular-orbitals": [
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
-      title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
+      title: "玻恩–奥本海默 1927：原子核很慢，电子很快，可以分开来算",
     },
     {
       url: "/chemistry/milestones/fukui-1952-frontier-orbitals",
-      title: "福井 1952：前线电子密度怎样把芳香烃的反应位置写成轨道指标",
+      title: "福井 1952：分子里最活跃的一对电子，决定反应从哪里开始",
     },
     {
       url: "/chemistry/concepts/bonding-theory",
@@ -8189,13 +8243,17 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/roothaan-1951-lcao-scf",
-      title: "罗特汉 1951：LCAO-SCF 怎样把哈特里–福克写成矩阵本征值问题",
+      title: "罗特汉 1951：把分子里的电子变成计算机能解的方程",
     },
   ],
   "/chemistry/milestones/pasteur-1848-tartaric": [
     {
       url: "/chemistry/milestones/vant-hoff-1874-tetrahedron",
-      title: "范霍夫一八七四年的四面体碳：荷兰小册、空间结构式与不对称碳",
+      title: "范霍夫 1874：碳的四根键指向四面体的四个角",
+    },
+    {
+      url: "/chemistry/milestones/prelog-helmchen-1982",
+      title: "普雷洛格与黑尔姆兴 1982：让计算机也能分清左手分子和右手分子",
     },
     {
       url: "/chemistry/concepts/chirality",
@@ -8203,45 +8261,41 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/werner-1893-coordination",
-      title: "维尔纳 1893：主价、副价与可电离氯怎样把钴氨合物写成八面体",
+      title: "维尔纳 1893：六个位置围住一个金属原子",
     },
     {
       url: "/chemistry/milestones/bijvoet-1951-absolute-configuration",
-      title: "Bijvoet 1951：反常散射怎样把酒石酸盐的绝对构型钉进晶体学",
+      title: "Bijvoet 1951：第一次测出分子究竟是左手还是右手",
     },
     {
       url: "/chemistry/milestones/blackwood-1968-ez",
-      title: "Blackwood 1968：双键几何怎样被改印成 E 与 Z",
+      title: "Blackwood 1968：用 E 和 Z 说清双键两侧的排列",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-1951",
-      title: "Cahn–Ingold 1951：序列规则怎样把四配位不对称原子的构型写成 d 与 l",
+      title: "Cahn–Ingold 1951：怎样用一个字母说明分子是左手还是右手",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1956",
-      title: "Cahn–Ingold–Prelog 1956：有机构型怎样被改印成 R 与 S",
+      title: "Cahn–Ingold–Prelog 1956：分子的左右手有了 R 和 S 两个字母",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1966",
-      title: "Cahn–Ingold–Prelog 1966：序列规则怎样让印刷的名字记下三维排布",
-    },
-    {
-      url: "/chemistry/milestones/prelog-helmchen-1982",
-      title: "Prelog–Helmchen 1982：CIP 税制怎样被改写得更严、也更能交给机器",
+      title: "Cahn–Ingold–Prelog 1966：让分子的名称准确说出立体结构",
     },
   ],
   "/chemistry/milestones/pauling-1931-chemical-bond": [
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
-      title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
+      title: "玻恩–奥本海默 1927：原子核很慢，电子很快，可以分开来算",
     },
     {
       url: "/chemistry/milestones/fukui-1952-frontier-orbitals",
-      title: "福井 1952：前线电子密度怎样把芳香烃的反应位置写成轨道指标",
+      title: "福井 1952：分子里最活跃的一对电子，决定反应从哪里开始",
     },
     {
       url: "/chemistry/milestones/heitler-london-1927",
-      title: "海特勒–伦敦 1927：交换怎样把氢分子写成同极键",
+      title: "海特勒–伦敦 1927：两个氢原子为什么会结合成分子",
     },
     {
       url: "/chemistry/figures/linus-pauling",
@@ -8249,23 +8303,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/roothaan-1951-lcao-scf",
-      title: "罗特汉 1951：LCAO-SCF 怎样把哈特里–福克写成矩阵本征值问题",
+      title: "罗特汉 1951：把分子里的电子变成计算机能解的方程",
     },
     {
       url: "/chemistry/milestones/mulliken-1932-molecular-orbitals",
-      title: "马利肯 1932：分子轨道怎样把多原子分子的价写成遍布全分子的单电子函数",
+      title: "马利肯 1932：电子可以属于整个分子，而不只属于一根键",
     },
     {
       url: "/chemistry/milestones/werner-1893-coordination",
-      title: "维尔纳 1893：主价、副价与可电离氯怎样把钴氨合物写成八面体",
+      title: "维尔纳 1893：六个位置围住一个金属原子",
     },
     {
       url: "/chemistry/milestones/huckel-1931-benzene-mo",
-      title: "休克尔 1931：苯问题的量子贡献怎样把六只 π 电子写成分子轨道",
+      title: "休克尔 1931：苯为什么特别稳定，六个电子怎样分布在整个环上",
     },
     {
       url: "/chemistry/milestones/barton-1950-steroid-conformation",
-      title: "Barton 1950：甾核椅式怎样把非环价分成赤道与极向",
+      title: "Barton 1950：分子的立体姿态怎样影响它的反应",
     },
   ],
   "/chemistry/milestones/perkin-1856-mauveine": [
@@ -8275,7 +8329,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/graebe-liebermann-1868-alizarin",
-      title: "格雷贝与利贝曼一八六八年的茜素：蒽而非萘，以及第一种对打天然物的合成媒染染料",
+      title: "格雷贝与利贝曼 1868：从煤焦油里造出茜草的红色",
     },
     {
       url: "/chemistry/concepts/functional-groups",
@@ -8287,7 +8341,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/kekule-1865-benzene",
-      title: "凯库勒一八六五年的苯环：公报上的六元连通式",
+      title: "凯库勒 1865：六个碳原子首尾相连，苯环的想法怎样提出",
     },
   ],
   "/chemistry/milestones/perrin-1909-brownian": [
@@ -8317,19 +8371,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/milestones/prelog-helmchen-1982": [
     {
       url: "/chemistry/milestones/blackwood-1968-ez",
-      title: "Blackwood 1968：双键几何怎样被改印成 E 与 Z",
+      title: "Blackwood 1968：用 E 和 Z 说清双键两侧的排列",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-1951",
-      title: "Cahn–Ingold 1951：序列规则怎样把四配位不对称原子的构型写成 d 与 l",
+      title: "Cahn–Ingold 1951：怎样用一个字母说明分子是左手还是右手",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1956",
-      title: "Cahn–Ingold–Prelog 1956：有机构型怎样被改印成 R 与 S",
+      title: "Cahn–Ingold–Prelog 1956：分子的左右手有了 R 和 S 两个字母",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1966",
-      title: "Cahn–Ingold–Prelog 1966：序列规则怎样让印刷的名字记下三维排布",
+      title: "Cahn–Ingold–Prelog 1966：让分子的名称准确说出立体结构",
     },
   ],
   "/chemistry/milestones/raman-1928-scattering": [
@@ -8341,7 +8395,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/milestones/ramsay-rayleigh-1894-argon": [
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/chemistry/figures/mendeleev",
@@ -8349,7 +8403,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/curie-1898-polonium-radium",
-      title: "居里 1898：沥青铀矿里比铀更活的部分怎样被写成钋与镭",
+      title: "居里 1898：矿石比铀还“活跃”，由此找到钋和镭",
     },
     {
       url: "/chemistry/milestones/mendeleev-periodic-law",
@@ -8357,11 +8411,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/moseley-1913-xray-atomic-number",
-      title: "莫塞莱一九一三年的高频率谱：特征 X 射线怎样把原子序数写成直线",
+      title: "莫塞莱 1913：用 X 射线给元素排定座次",
     },
     {
       url: "/chemistry/milestones/soddy-1913-isotope",
-      title: "索迪 1913：放射链上化学无法分开的物种怎样被写成同位素",
+      title: "索迪 1913：同一种元素，原子可以有不同的重量",
     },
     {
       url: "/chemistry/substances/noble-gases",
@@ -8371,19 +8425,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/milestones/roothaan-1951-lcao-scf": [
     {
       url: "/chemistry/milestones/eyring-1935-absolute-rate",
-      title: "艾林 1935：活化络合物怎样把反应速率写成越过鞍点的统计频率",
+      title: "艾林 1935：怎样算出一个化学反应有多快",
     },
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
-      title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
+      title: "玻恩–奥本海默 1927：原子核很慢，电子很快，可以分开来算",
     },
     {
       url: "/chemistry/milestones/fukui-1952-frontier-orbitals",
-      title: "福井 1952：前线电子密度怎样把芳香烃的反应位置写成轨道指标",
+      title: "福井 1952：分子里最活跃的一对电子，决定反应从哪里开始",
     },
     {
       url: "/chemistry/milestones/mulliken-1932-molecular-orbitals",
-      title: "马利肯 1932：分子轨道怎样把多原子分子的价写成遍布全分子的单电子函数",
+      title: "马利肯 1932：电子可以属于整个分子，而不只属于一根键",
     },
   ],
   "/chemistry/milestones/rowland-molina-ozone-cfcs": [
@@ -8401,7 +8455,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/milestones/soddy-1913-isotope": [
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/chemistry/milestones/discovery-of-radioactivity",
@@ -8409,15 +8463,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/curie-1898-polonium-radium",
-      title: "居里 1898：沥青铀矿里比铀更活的部分怎样被写成钋与镭",
+      title: "居里 1898：矿石比铀还“活跃”，由此找到钋和镭",
     },
     {
       url: "/chemistry/milestones/moseley-1913-xray-atomic-number",
-      title: "莫塞莱一九一三年的高频率谱：特征 X 射线怎样把原子序数写成直线",
+      title: "莫塞莱 1913：用 X 射线给元素排定座次",
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
   ],
   "/chemistry/milestones/staudinger-1920-macromolecules": [
@@ -8449,7 +8503,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/graebe-liebermann-1868-alizarin",
-      title: "格雷贝与利贝曼一八六八年的茜素：蒽而非萘，以及第一种对打天然物的合成媒染染料",
+      title: "格雷贝与利贝曼 1868：从煤焦油里造出茜草的红色",
     },
     {
       url: "/chemistry/milestones/haber-bosch-process",
@@ -8457,7 +8511,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
-      title: "珀金一八五六年的苯胺紫：复活节失败的奎宁凑法与第一种商业合成染料",
+      title: "珀金 1856：想做抗疟药，却做出了一种紫色染料",
     },
     {
       url: "/arts/media/fresco-and-wall-painting",
@@ -8479,11 +8533,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/hammett-1937",
-      title: "Hammett 1937：苯衍生物的取代基常数怎样被收成一张可迁移的表",
+      title: "Hammett 1937：给每个基团一个数值，就能估计反应快慢",
     },
     {
       url: "/chemistry/milestones/marcus-1956-electron-transfer",
-      title: "Marcus 1956：外层电子转移怎样把溶剂极化与内层坐标的重组写成越过",
+      title: "Marcus 1956：电子只是换个主人，为什么周围的溶剂要先动",
     },
   ],
   "/chemistry/milestones/the-plastics-age": [
@@ -8493,13 +8547,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/staudinger-1920-macromolecules",
-      title: "施陶丁格 1920：高分子怎样被写成共价长链",
+      title: "施陶丁格 1920：塑料和橡胶原来是巨大的分子",
     },
   ],
   "/chemistry/milestones/urey-1931-deuterium": [
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/chemistry/figures/gilbert-lewis",
@@ -8513,19 +8567,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/milestones/vant-hoff-1874-tetrahedron": [
     {
       url: "/chemistry/milestones/pasteur-1848-tartaric",
-      title: "巴斯德一八四八年的酒石酸钠铵盐：半面晶面、镊子和相反的旋光",
+      title: "巴斯德 1848：用镊子分开的左右两种晶体",
     },
     {
       url: "/chemistry/milestones/pauling-1931-chemical-bond",
-      title: "鲍林 1931：杂化、共振与顺磁判据怎样把化学键写成化学家的语言",
+      title: "鲍林 1931：碳的四根键为什么指向四面体的四个角",
     },
     {
       url: "/chemistry/milestones/kekule-1865-benzene",
-      title: "凯库勒一八六五年的苯环：公报上的六元连通式",
+      title: "凯库勒 1865：六个碳原子首尾相连，苯环的想法怎样提出",
     },
     {
       url: "/chemistry/milestones/lewis-1916-shared-pair",
-      title: "路易斯 1916：共享电子对怎样被写成化学键",
+      title: "路易斯 1916：化学键是两个原子共用的一对电子",
+    },
+    {
+      url: "/chemistry/milestones/prelog-helmchen-1982",
+      title: "普雷洛格与黑尔姆兴 1982：让计算机也能分清左手分子和右手分子",
     },
     {
       url: "/chemistry/concepts/isomerism",
@@ -8533,41 +8591,37 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/werner-1893-coordination",
-      title: "维尔纳 1893：主价、副价与可电离氯怎样把钴氨合物写成八面体",
+      title: "维尔纳 1893：六个位置围住一个金属原子",
     },
     {
       url: "/chemistry/milestones/barton-1950-steroid-conformation",
-      title: "Barton 1950：甾核椅式怎样把非环价分成赤道与极向",
+      title: "Barton 1950：分子的立体姿态怎样影响它的反应",
     },
     {
       url: "/chemistry/milestones/bijvoet-1951-absolute-configuration",
-      title: "Bijvoet 1951：反常散射怎样把酒石酸盐的绝对构型钉进晶体学",
+      title: "Bijvoet 1951：第一次测出分子究竟是左手还是右手",
     },
     {
       url: "/chemistry/milestones/blackwood-1968-ez",
-      title: "Blackwood 1968：双键几何怎样被改印成 E 与 Z",
+      title: "Blackwood 1968：用 E 和 Z 说清双键两侧的排列",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-1951",
-      title: "Cahn–Ingold 1951：序列规则怎样把四配位不对称原子的构型写成 d 与 l",
+      title: "Cahn–Ingold 1951：怎样用一个字母说明分子是左手还是右手",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1956",
-      title: "Cahn–Ingold–Prelog 1956：有机构型怎样被改印成 R 与 S",
+      title: "Cahn–Ingold–Prelog 1956：分子的左右手有了 R 和 S 两个字母",
     },
     {
       url: "/chemistry/milestones/cahn-ingold-prelog-1966",
-      title: "Cahn–Ingold–Prelog 1966：序列规则怎样让印刷的名字记下三维排布",
-    },
-    {
-      url: "/chemistry/milestones/prelog-helmchen-1982",
-      title: "Prelog–Helmchen 1982：CIP 税制怎样被改写得更严、也更能交给机器",
+      title: "Cahn–Ingold–Prelog 1966：让分子的名称准确说出立体结构",
     },
   ],
   "/chemistry/milestones/vitalism-and-its-long-death": [
     {
       url: "/chemistry/milestones/fischer-1894-lock-and-key",
-      title: "费歇尔 1894：锁与钥匙说的是糖苷，不是药片",
+      title: "费歇尔 1894：酶认得分子的形状，就像锁认得钥匙",
     },
     {
       url: "/chemistry/milestones/synthetic-dyes-industry",
@@ -8583,7 +8637,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
-      title: "珀金一八五六年的苯胺紫：复活节失败的奎宁凑法与第一种商业合成染料",
+      title: "珀金 1856：想做抗疟药，却做出了一种紫色染料",
     },
     {
       url: "/universe-physics/knowledge-base/热力学--热质说的兴衰",
@@ -8591,11 +8645,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/wohler-urea-synthesis",
-      title: "维勒的尿素合成：氰酸铵怎样重排成可鉴定的晶体",
+      title: "维勒 1828：不用肾脏也能造出尿素",
     },
     {
       url: "/life-science/knowledge-base/spontaneous-generation",
-      title: "自然发生说：两千年、三轮实验、一场被操纵的评奖",
+      title: "自然发生说：两千年、三轮实验、一场有争议的评奖",
     },
   ],
   "/chemistry/milestones/werner-1893-coordination": [
@@ -8605,7 +8659,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/marcus-1956-electron-transfer",
-      title: "Marcus 1956：外层电子转移怎样把溶剂极化与内层坐标的重组写成越过",
+      title: "Marcus 1956：电子只是换个主人，为什么周围的溶剂要先动",
     },
   ],
   "/chemistry/milestones/wohler-urea-synthesis": [
@@ -8619,7 +8673,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
-      title: "珀金一八五六年的苯胺紫：复活节失败的奎宁凑法与第一种商业合成染料",
+      title: "珀金 1856：想做抗疟药，却做出了一种紫色染料",
     },
     {
       url: "/chemistry/reactions/organic-synthesis",
@@ -8629,7 +8683,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/chemistry/milestones/woodward-hoffmann-1965": [
     {
       url: "/chemistry/milestones/fukui-1952-frontier-orbitals",
-      title: "福井 1952：前线电子密度怎样把芳香烃的反应位置写成轨道指标",
+      title: "福井 1952：分子里最活跃的一对电子，决定反应从哪里开始",
     },
     {
       url: "/chemistry/figures/robert-woodward",
@@ -8637,21 +8691,21 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/barton-1950-steroid-conformation",
-      title: "Barton 1950：甾核椅式怎样把非环价分成赤道与极向",
+      title: "Barton 1950：分子的立体姿态怎样影响它的反应",
     },
     {
       url: "/chemistry/milestones/diels-alder-1928",
-      title: "Diels–Alder 1928：双烯加成怎样把六元环写成一步同时长出两键",
+      title: "Diels–Alder 1928：一步接上两根键，造出六元环",
     },
     {
       url: "/chemistry/milestones/hammond-1955-postulate",
-      title: "Hammond 1955：邻近物种的能量接近怎样被用来猜过渡态的几何",
+      title: "Hammond 1955：怎样推测看不见的过渡态长什么样",
     },
   ],
   "/chemistry/reactions/acid-base-neutralization": [
     {
       url: "/chemistry/milestones/bronsted-lowry-1923",
-      title: "布朗斯特–劳里 1923：酸给出质子、碱接住质子怎样被写成定义",
+      title: "布朗斯特–劳里 1923：酸给出质子，碱接受质子",
     },
     {
       url: "/chemistry/reactions/precipitation-reactions",
@@ -8685,7 +8739,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/friedel-crafts-1877",
-      title: "弗里德尔与克拉夫茨一八七七年的烷基苯：公报上的通式",
+      title: "弗里德尔与克拉夫茨 1877：给苯环接上碳链的通用方法",
     },
     {
       url: "/chemistry/milestones/haber-bosch-process",
@@ -8802,6 +8856,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/chemistry/reactions/diels-alder-reaction": [
     {
+      url: "/chemistry/milestones/fukui-1952-frontier-orbitals",
+      title: "福井 1952：分子里最活跃的一对电子，决定反应从哪里开始",
+    },
+    {
       url: "/chemistry/figures/robert-woodward",
       title: "罗伯特·伍德沃德",
     },
@@ -8815,7 +8873,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/diels-alder-1928",
-      title: "Diels–Alder 1928：双烯加成怎样把六元环写成一步同时长出两键",
+      title: "Diels–Alder 1928：一步接上两根键，造出六元环",
     },
   ],
   "/chemistry/reactions/electrolysis": [
@@ -8851,7 +8909,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/fischer-1894-lock-and-key",
-      title: "费歇尔 1894：锁与钥匙说的是糖苷，不是药片",
+      title: "费歇尔 1894：酶认得分子的形状，就像锁认得钥匙",
     },
     {
       url: "/chemistry/concepts/cofactors-and-coenzymes",
@@ -8895,7 +8953,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/frontier/crispr-clinical-therapy",
-      title: "CRISPR 进入临床：当基因编辑第一次真正治好了一种病",
+      title: "CRISPR 进入临床：基因编辑第一次成为获批的疗法",
     },
   ],
   "/chemistry/reactions/equilibrium-constant-is-not-a-rate": [
@@ -8919,7 +8977,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
     },
     {
       url: "/medicine/technologies/antibiotics",
@@ -9006,68 +9064,68 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "逆合成与反应优化：把目标分子变成可执行路线",
     },
     {
-      url: "/chemistry/milestones/wohler-urea-synthesis",
-      title: "维勒的尿素合成：氰酸铵怎样重排成可鉴定的晶体",
-    },
-    {
-      url: "/chemistry/milestones/barton-1950-steroid-conformation",
-      title: "Barton 1950：甾核椅式怎样把非环价分成赤道与极向",
-    },
-    {
-      url: "/chemistry/milestones/blackwood-1968-ez",
-      title: "Blackwood 1968：双键几何怎样被改印成 E 与 Z",
-    },
-    {
-      url: "/chemistry/milestones/cahn-ingold-1951",
-      title: "Cahn–Ingold 1951：序列规则怎样把四配位不对称原子的构型写成 d 与 l",
-    },
-    {
-      url: "/chemistry/milestones/cahn-ingold-prelog-1956",
-      title: "Cahn–Ingold–Prelog 1956：有机构型怎样被改印成 R 与 S",
-    },
-    {
-      url: "/chemistry/milestones/cahn-ingold-prelog-1966",
-      title: "Cahn–Ingold–Prelog 1966：序列规则怎样让印刷的名字记下三维排布",
-    },
-    {
-      url: "/chemistry/milestones/diels-alder-1928",
-      title: "Diels–Alder 1928：双烯加成怎样把六元环写成一步同时长出两键",
-    },
-    {
-      url: "/chemistry/milestones/hammett-1935",
-      title: "Hammett 1935：取代基怎样把反应速率与平衡常数写成一条直线",
-    },
-    {
-      url: "/chemistry/milestones/hammett-1937",
-      title: "Hammett 1937：苯衍生物的取代基常数怎样被收成一张可迁移的表",
-    },
-    {
-      url: "/chemistry/milestones/hammond-1955-postulate",
-      title: "Hammond 1955：邻近物种的能量接近怎样被用来猜过渡态的几何",
-    },
-    {
-      url: "/chemistry/milestones/hush-1961-electron-transfer",
-      title: "Hush 1961：外层电子转移的绝热理论怎样把溶液里的速率写成核坐标",
-    },
-    {
-      url: "/chemistry/milestones/marcus-1956-electron-transfer",
-      title: "Marcus 1956：外层电子转移怎样把溶剂极化与内层坐标的重组写成越过",
-    },
-    {
-      url: "/chemistry/milestones/miller-closs-1984-inverted-region",
-      title: "Miller–Closs 1984：分子内电子转移怎样把马库斯反转区写成溶液里的速率",
-    },
-    {
       url: "/chemistry/milestones/prelog-helmchen-1982",
-      title: "Prelog–Helmchen 1982：CIP 税制怎样被改写得更严、也更能交给机器",
+      title: "普雷洛格与黑尔姆兴 1982：让计算机也能分清左手分子和右手分子",
     },
     {
       url: "/chemistry/milestones/taft-1952-lfer",
-      title: "Taft 1952：脂肪族与邻位酯的酯化水解速率怎样把极性与空间切开",
+      title: "塔夫特 1952：把“太挤”和“电子效应”分开计算",
+    },
+    {
+      url: "/chemistry/milestones/wohler-urea-synthesis",
+      title: "维勒 1828：不用肾脏也能造出尿素",
     },
     {
       url: "/chemistry/milestones/woodward-hoffmann-1965",
-      title: "Woodward–Hoffmann 1965：电环化的立体化学怎样被写成 HOMO 的对称性",
+      title: "伍德沃德与霍夫曼 1965：加热和光照为什么会造出不同的分子",
+    },
+    {
+      url: "/chemistry/milestones/barton-1950-steroid-conformation",
+      title: "Barton 1950：分子的立体姿态怎样影响它的反应",
+    },
+    {
+      url: "/chemistry/milestones/blackwood-1968-ez",
+      title: "Blackwood 1968：用 E 和 Z 说清双键两侧的排列",
+    },
+    {
+      url: "/chemistry/milestones/cahn-ingold-1951",
+      title: "Cahn–Ingold 1951：怎样用一个字母说明分子是左手还是右手",
+    },
+    {
+      url: "/chemistry/milestones/cahn-ingold-prelog-1956",
+      title: "Cahn–Ingold–Prelog 1956：分子的左右手有了 R 和 S 两个字母",
+    },
+    {
+      url: "/chemistry/milestones/cahn-ingold-prelog-1966",
+      title: "Cahn–Ingold–Prelog 1966：让分子的名称准确说出立体结构",
+    },
+    {
+      url: "/chemistry/milestones/diels-alder-1928",
+      title: "Diels–Alder 1928：一步接上两根键，造出六元环",
+    },
+    {
+      url: "/chemistry/milestones/hammett-1935",
+      title: "Hammett 1935：换一个基团，反应会快多少？用酸的强弱来预测",
+    },
+    {
+      url: "/chemistry/milestones/hammett-1937",
+      title: "Hammett 1937：给每个基团一个数值，就能估计反应快慢",
+    },
+    {
+      url: "/chemistry/milestones/hammond-1955-postulate",
+      title: "Hammond 1955：怎样推测看不见的过渡态长什么样",
+    },
+    {
+      url: "/chemistry/milestones/hush-1961-electron-transfer",
+      title: "Hush 1961：电子转移时，两种状态怎样平滑地变成一种",
+    },
+    {
+      url: "/chemistry/milestones/marcus-1956-electron-transfer",
+      title: "Marcus 1956：电子只是换个主人，为什么周围的溶剂要先动",
+    },
+    {
+      url: "/chemistry/milestones/miller-closs-1984-inverted-region",
+      title: "Miller–Closs 1984：放热更多，反应反而更慢，一个预言等来的证据",
     },
   ],
   "/chemistry/reactions/photosynthesis": [
@@ -9115,7 +9173,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/staudinger-1920-macromolecules",
-      title: "施陶丁格 1920：高分子怎样被写成共价长链",
+      title: "施陶丁格 1920：塑料和橡胶原来是巨大的分子",
     },
     {
       url: "/chemistry/milestones/the-plastics-age",
@@ -9161,7 +9219,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/landsteiner-1901-abo",
-      title: "兰德施泰纳 1901 正常人血凝集：血清使他人血球成团，以及后来称为 A、B、C 的分组",
+      title: "兰德施泰纳 1901：为什么有的人的血不能混在一起",
     },
     {
       url: "/medicine/figures/robert-koch",
@@ -9187,11 +9245,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/kroto-1985-buckminsterfullerene",
-      title: "克罗托一九八五年的碳六十：质谱峰与截角二十面体",
+      title: "克罗托 1985：从一个质谱峰，猜出足球形状的碳分子",
     },
     {
       url: "/chemistry/milestones/geim-novoselov-2004-graphene",
-      title: "诺沃肖洛夫与盖姆二〇〇四年的石墨烯：单层与双极电场效应",
+      title: "诺沃肖洛夫与盖姆 2004：揭下只有一个原子厚的碳膜",
     },
     {
       url: "/mathematics/mathematicians/euler",
@@ -9347,11 +9405,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/tay-bridge-1879",
-      title: "泰桥：风压没写进设计的铸铁斜撑",
+      title: "泰桥 1879：一座没有认真计算风力的大桥",
     },
     {
       url: "/engineering/frontiers/titanic-1912-hull",
-      title: "泰坦尼克号船体：1912年调查写了什么，夏比试验又是后来的事",
+      title: "泰坦尼克号的船体：是冰山撞沉了它，还是钢板太脆？",
     },
     {
       url: "/chemistry/substances/noble-gases",
@@ -9363,7 +9421,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/silver-bridge-1967",
-      title: "银桥：销孔里那条看不见的裂纹，把北链写断",
+      title: "银桥 1967：一条三毫米深的裂纹，让整座桥一分钟内坠河",
     },
     {
       url: "/engineering/materials/additive-manufacturing",
@@ -9375,13 +9433,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
-      title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
+      title: "I-35W 大桥 2007：一块太薄的钢板，怎样让整座桥坠入河中",
     },
   ],
   "/chemistry/substances/noble-gases": [
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--暗物质候选粒子WIMP与轴子",
@@ -9397,7 +9455,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/ramsay-rayleigh-1894-argon",
-      title: "瑞利与拉姆齐一八九四年的氩：两份氮的密度差怎样逼出一种不进化合的气体",
+      title: "瑞利与拉姆齐 1894：称出来的新元素氩",
     },
   ],
   "/chemistry/substances/nucleic-acids-chemistry": [
@@ -9407,7 +9465,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/chargaff-1950-base-ratios",
-      title: "查加夫一九五〇年的碱基比：Experientia 短文里的物种表",
+      title: "查加夫 1950：不同生物的 DNA，碱基比例并不相同",
     },
     {
       url: "/life-science/knowledge-base/okazaki-1968-fragments",
@@ -9537,7 +9595,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/geim-novoselov-2004-graphene",
-      title: "诺沃肖洛夫与盖姆二〇〇四年的石墨烯：单层与双极电场效应",
+      title: "诺沃肖洛夫与盖姆 2004：揭下只有一个原子厚的碳膜",
     },
     {
       url: "/chemistry/substances/carbon-allotropes",
@@ -9567,7 +9625,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/bronsted-lowry-1923",
-      title: "布朗斯特–劳里 1923：酸给出质子、碱接住质子怎样被写成定义",
+      title: "布朗斯特–劳里 1923：酸给出质子，碱接受质子",
     },
     {
       url: "/cosmology/knowledge-base/系外行星--超级地球与迷你海王星",
@@ -9575,7 +9633,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/debye-huckel-1923",
-      title: "德拜–休克尔 1923：离子氛怎样把强电解质的电导亏损改记成远程静电",
+      title: "德拜–休克尔 1923：盐完全电离了，为什么溶液还是“不够数”",
     },
     {
       url: "/universe-physics/knowledge-base/电磁学--dielectrics-and-polarization",
@@ -9591,7 +9649,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kripke-1980-naming",
-      title: "命名与必然性",
+      title: "命名与必然性：名字怎样抓住一个人",
     },
     {
       url: "/chemistry/concepts/solutions-and-solubility",
@@ -9839,7 +9897,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/kademlia-2002",
-      title: "Kademlia：XOR 距离上的 k-bucket，不是环上的手指",
+      title: "Kademlia：没有总目录，怎样在百万台电脑里找到一份数据",
     },
     {
       url: "/computer-science/systems/pastry-2001",
@@ -10269,7 +10327,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/fiat-shamir-1986",
-      title: "Fiat–Shamir 1986：把验证者的硬币换成哈希",
+      title: "Fiat–Shamir 1986：不说出秘密，也能证明你知道它",
     },
   ],
   "/computer-science/algorithms/heaps-and-priority-queues": [
@@ -10301,7 +10359,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/algorithms/huffman-coding": [
     {
       url: "/life-science/knowledge-base/nirenberg-matthaei-1961-poly-u",
-      title: "尼伦伯格–马太：poly-U 怎样被数成苯丙氨酸",
+      title: "尼伦伯格与马太 1961：一条全是 U 的 RNA 怎样露出遗传密码的第一个线索",
     },
     {
       url: "/computer-science/concepts/why-screenshots-and-photos-compress-differently",
@@ -10423,7 +10481,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/waugh-norman-1965",
-      title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
+      title: "沃与诺曼 1965：刚听到的数字为什么转眼就忘",
     },
   ],
   "/computer-science/algorithms/mapreduce": [
@@ -10789,11 +10847,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1994-oaep",
-      title: "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
+      title: "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1996-pss",
@@ -10801,11 +10859,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/elgamal-1985",
@@ -10813,7 +10871,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/fiat-shamir-1986",
-      title: "Fiat–Shamir 1986：把验证者的硬币换成哈希",
+      title: "Fiat–Shamir 1986：不说出秘密，也能证明你知道它",
     },
     {
       url: "/computer-science/theory/fujisaki-okamoto-pointcheval-stern-2001",
@@ -10821,15 +10879,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/merkle-1978",
-      title: "Merkle 1978：N 枚谜题怎样把公开分发的窃听代价抬成平方",
+      title: "Merkle 1978：当着窃听者的面，也能约定一把密钥",
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
     {
       url: "/computer-science/theory/shoup-2001-oaep-reconsidered",
@@ -10839,7 +10897,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/algorithms/q-learning": [
     {
       url: "/philosophy/thinkers/dennett",
-      title: "丹尼尔·丹内特",
+      title: "丹尼尔·丹尼特",
     },
     {
       url: "/philosophy/isms/determinism",
@@ -11101,7 +11159,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/frontier/crispr-clinical-therapy",
-      title: "CRISPR 进入临床：当基因编辑第一次真正治好了一种病",
+      title: "CRISPR 进入临床：基因编辑第一次成为获批的疗法",
     },
   ],
   "/computer-science/algorithms/suffix-trees-and-arrays": [
@@ -11165,7 +11223,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/concepts/abstraction": [
     {
       url: "/computer-science/theory/saltzer-reed-clark-1984",
-      title: "1984年的端到端论证：萨尔策、里德与克拉克",
+      title: "1984 年的端到端论证：一项功能该放在网络里，还是放在两端",
     },
     {
       url: "/computer-science/pioneers/ada-lovelace",
@@ -11661,7 +11719,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/concepts/computer-security-principles": [
     {
       url: "/computer-science/theory/saltzer-reed-clark-1984",
-      title: "1984年的端到端论证：萨尔策、里德与克拉克",
+      title: "1984 年的端到端论证：一项功能该放在网络里，还是放在两端",
     },
     {
       url: "/political-science/international-relations/security-dilemma-war-peace",
@@ -11735,7 +11793,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/inverted-spectrum",
-      title: "倒置光谱：行为与功能同一下的颜色经验对调",
+      title: "倒置光谱：你看见的红，会不会是我看见的绿",
     },
     {
       url: "/chemistry/methods/electron-microscopy-and-surface-analysis",
@@ -11941,23 +11999,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/concepts/codd-1970-relational",
-      title: "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
+      title: "Codd 1970：查数据的人，不必知道数据放在哪里",
     },
     {
       url: "/computer-science/theory/dijkstra-1965-mutual-exclusion",
-      title: "Dijkstra 1965：互斥怎样在没有仲裁者的共享变量上写成可推理的问题",
+      title: "Dijkstra 1965：没有裁判，多台计算机怎样轮流进门",
     },
     {
       url: "/computer-science/theory/knuth-1966-mutex-comment",
-      title: "Knuth 1966：互斥的集体进展怎样仍允许一个人被永远超过",
+      title: "Knuth 1966：队伍一直在动，为什么有人永远轮不到",
     },
     {
       url: "/computer-science/theory/peterson-1981-mutual-exclusion",
-      title: "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
+      title: "Peterson 1981：两面旗加一块“谁最后来”的牌子，就能让两个程序轮流进门",
     },
     {
       url: "/computer-science/systems/therac-25",
-      title: "Therac-25：安全从硬件联锁挪进软件之后",
+      title: "Therac-25：把安全全部交给软件之后",
     },
   ],
   "/computer-science/concepts/consensus-algorithms": [
@@ -12043,11 +12101,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/chandra-toueg-1996",
-      title: "Chandra–Toueg 1996：会犯错的怀疑预言怎样成为共识的最弱检测器",
+      title: "Chandra–Toueg 1996：会误报的故障检测器，也能让机器达成一致",
     },
     {
       url: "/computer-science/theory/dwork-lynch-stockmeyer-1988",
-      title: "Dwork–Lynch–Stockmeyer 1988：终将有界的延迟怎样让确定性共识可能",
+      title: "Dwork–Lynch–Stockmeyer 1988：网络只要迟早稳定，机器就能达成一致",
     },
     {
       url: "/computer-science/theory/fidge-mattern-vector-clocks",
@@ -12059,15 +12117,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/garcia-molina-1982-bully",
-      title: "Garcia-Molina 1982：编号更高的进程怎样在超时假设下抢走协调者",
+      title: "Garcia-Molina 1982：协调者宕机之后，由编号最大的机器接班",
     },
     {
       url: "/computer-science/theory/gilbert-lynch-2002-cap",
-      title: "Gilbert–Lynch 2002：异步网上原子寄存器无法既可用又抗分区",
+      title: "Gilbert–Lynch 2002：网络断开时，数据服务为什么不能既准确又有问必答",
     },
     {
       url: "/computer-science/theory/gray-1978-two-phase-commit",
-      title: "Gray 1978：两阶段提交怎样把多处改动收成提交或中止",
+      title: "Gray 1978 与两阶段提交：几台机器怎样做到要么都改，要么都不改",
     },
     {
       url: "/computer-science/theory/herlihy-1991-wait-free",
@@ -12075,7 +12133,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/herlihy-moss-1993-tm",
-      title: "Herlihy–Moss 1993：事务内存怎样用体系结构支持无锁数据结构",
+      title: "Herlihy–Moss 1993：不用锁，让几处内存像一次改完那样更新",
     },
     {
       url: "/computer-science/theory/herlihy-wing-1990",
@@ -12091,11 +12149,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/shapiro-2011-crdts",
-      title: "Shapiro 2011：副本收敛是半格或可交换操作，不是共识协议",
+      title: "Shapiro 2011：各改各的，最后为什么还能一致",
     },
     {
       url: "/computer-science/theory/shavit-touitou-1995-stm",
-      title: "Shavit–Touitou 1995：软件事务内存怎样把无锁写成运行时而不是每只对象的手工艺",
+      title: "Shavit–Touitou 1995：把几步操作打包成一步，不必再逐个加锁",
     },
     {
       url: "/computer-science/systems/viewstamped-replication-1988",
@@ -12147,15 +12205,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/concepts/crdts": [
     {
       url: "/computer-science/systems/demers-1987-epidemic",
-      title: "Demers 1987：谣言与反熵怎样维护副本，不是 Dynamo",
+      title: "Demers 1987：让更新像流言一样传遍几百台服务器",
     },
     {
       url: "/computer-science/theory/shapiro-2011-crdts",
-      title: "Shapiro 2011：副本收敛是半格或可交换操作，不是共识协议",
+      title: "Shapiro 2011：各改各的，最后为什么还能一致",
     },
     {
       url: "/computer-science/systems/terry-1994-session-guarantees",
-      title: "Terry 1994：会话保证怎样把弱一致副本写成客户视角",
+      title: "Terry 1994：换一台服务器，刚改的密码怎么就不对了",
     },
   ],
   "/computer-science/concepts/data-structures": [
@@ -12197,7 +12255,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/concepts/codd-1970-relational",
-      title: "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
+      title: "Codd 1970：查数据的人，不必知道数据放在哪里",
     },
   ],
   "/computer-science/concepts/database-indexing-and-query-optimization": [
@@ -12333,19 +12391,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/concepts/codd-1970-relational",
-      title: "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
+      title: "Codd 1970：查数据的人，不必知道数据放在哪里",
     },
     {
       url: "/computer-science/systems/demers-1987-epidemic",
-      title: "Demers 1987：谣言与反熵怎样维护副本，不是 Dynamo",
+      title: "Demers 1987：让更新像流言一样传遍几百台服务器",
     },
     {
       url: "/computer-science/theory/gilbert-lynch-2002-cap",
-      title: "Gilbert–Lynch 2002：异步网上原子寄存器无法既可用又抗分区",
+      title: "Gilbert–Lynch 2002：网络断开时，数据服务为什么不能既准确又有问必答",
     },
     {
       url: "/computer-science/theory/gray-1978-two-phase-commit",
-      title: "Gray 1978：两阶段提交怎样把多处改动收成提交或中止",
+      title: "Gray 1978 与两阶段提交：几台机器怎样做到要么都改，要么都不改",
     },
     {
       url: "/computer-science/theory/herlihy-1991-wait-free",
@@ -12353,7 +12411,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/herlihy-moss-1993-tm",
-      title: "Herlihy–Moss 1993：事务内存怎样用体系结构支持无锁数据结构",
+      title: "Herlihy–Moss 1993：不用锁，让几处内存像一次改完那样更新",
     },
     {
       url: "/computer-science/theory/herlihy-wing-1990",
@@ -12369,11 +12427,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/shapiro-2011-crdts",
-      title: "Shapiro 2011：副本收敛是半格或可交换操作，不是共识协议",
+      title: "Shapiro 2011：各改各的，最后为什么还能一致",
     },
     {
       url: "/computer-science/theory/shavit-touitou-1995-stm",
-      title: "Shavit–Touitou 1995：软件事务内存怎样把无锁写成运行时而不是每只对象的手工艺",
+      title: "Shavit–Touitou 1995：把几步操作打包成一步，不必再逐个加锁",
     },
     {
       url: "/computer-science/systems/viewstamped-replication-1988",
@@ -12629,7 +12687,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/demers-1987-epidemic",
-      title: "Demers 1987：谣言与反熵怎样维护副本，不是 Dynamo",
+      title: "Demers 1987：让更新像流言一样传遍几百台服务器",
     },
     {
       url: "/computer-science/theory/fidge-mattern-vector-clocks",
@@ -12637,7 +12695,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/garcia-molina-1982-bully",
-      title: "Garcia-Molina 1982：编号更高的进程怎样在超时假设下抢走协调者",
+      title: "Garcia-Molina 1982：协调者宕机之后，由编号最大的机器接班",
     },
     {
       url: "/computer-science/systems/gfs-2003",
@@ -12645,11 +12703,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/gilbert-lynch-2002-cap",
-      title: "Gilbert–Lynch 2002：异步网上原子寄存器无法既可用又抗分区",
+      title: "Gilbert–Lynch 2002：网络断开时，数据服务为什么不能既准确又有问必答",
     },
     {
       url: "/computer-science/theory/gray-1978-two-phase-commit",
-      title: "Gray 1978：两阶段提交怎样把多处改动收成提交或中止",
+      title: "Gray 1978 与两阶段提交：几台机器怎样做到要么都改，要么都不改",
     },
     {
       url: "/computer-science/systems/birman-1985-virtual-synchrony",
@@ -12657,7 +12715,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/kademlia-2002",
-      title: "Kademlia：XOR 距离上的 k-bucket，不是环上的手指",
+      title: "Kademlia：没有总目录，怎样在百万台电脑里找到一份数据",
     },
     {
       url: "/computer-science/theory/lamport-1979-sequential-consistency",
@@ -12673,7 +12731,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/shapiro-2011-crdts",
-      title: "Shapiro 2011：副本收敛是半格或可交换操作，不是共识协议",
+      title: "Shapiro 2011：各改各的，最后为什么还能一致",
     },
     {
       url: "/computer-science/systems/tapestry-2001",
@@ -12681,7 +12739,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/terry-1994-session-guarantees",
-      title: "Terry 1994：会话保证怎样把弱一致副本写成客户视角",
+      title: "Terry 1994：换一台服务器，刚改的密码怎么就不对了",
     },
     {
       url: "/computer-science/systems/viewstamped-replication-1988",
@@ -12725,7 +12783,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/therac-25",
-      title: "Therac-25：安全从硬件联锁挪进软件之后",
+      title: "Therac-25：把安全全部交给软件之后",
     },
   ],
   "/computer-science/concepts/encryption-basics": [
@@ -12747,23 +12805,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1994-oaep",
-      title: "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
+      title: "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/diffie-hellman-1976",
-      title: "Diffie–Hellman 1976：公钥怎样把陷门、指数与签名写成公开程序",
+      title: "Diffie–Hellman 1976：两个陌生人怎样当众约定一个秘密",
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/elgamal-1985",
@@ -12771,19 +12829,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/luby-rackoff-1988",
-      title: "Luby–Rackoff 1988：伪随机函数怎样三轮费斯托变成询问下仍像随机的置换",
+      title: "Luby–Rackoff 1988：把数据分成两半，搅拌三轮，就像随机打乱过一样",
     },
     {
       url: "/computer-science/theory/merkle-1978",
-      title: "Merkle 1978：N 枚谜题怎样把公开分发的窃听代价抬成平方",
+      title: "Merkle 1978：当着窃听者的面，也能约定一把密钥",
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
   ],
   "/computer-science/concepts/expert-systems-and-the-second-ai-winter": [
@@ -13095,7 +13153,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/therac-25",
-      title: "Therac-25：安全从硬件联锁挪进软件之后",
+      title: "Therac-25：把安全全部交给软件之后",
     },
   ],
   "/computer-science/concepts/functional-programming": [
@@ -13139,7 +13197,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/concepts/raii-versus-collection",
-      title: "资源获取即初始化不是垃圾回收",
+      title: "RAII 与垃圾回收：用完的东西，谁来归还",
     },
   ],
   "/computer-science/concepts/gpu-and-parallel-computing": [
@@ -13827,7 +13885,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/dijkstra-1965-mutual-exclusion",
-      title: "Dijkstra 1965：互斥怎样在没有仲裁者的共享变量上写成可推理的问题",
+      title: "Dijkstra 1965：没有裁判，多台计算机怎样轮流进门",
     },
     {
       url: "/computer-science/theory/herlihy-1991-wait-free",
@@ -13835,7 +13893,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/herlihy-moss-1993-tm",
-      title: "Herlihy–Moss 1993：事务内存怎样用体系结构支持无锁数据结构",
+      title: "Herlihy–Moss 1993：不用锁，让几处内存像一次改完那样更新",
     },
     {
       url: "/computer-science/theory/herlihy-wing-1990",
@@ -13847,11 +13905,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/peterson-1981-mutual-exclusion",
-      title: "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
+      title: "Peterson 1981：两面旗加一块“谁最后来”的牌子，就能让两个程序轮流进门",
     },
     {
       url: "/computer-science/theory/shavit-touitou-1995-stm",
-      title: "Shavit–Touitou 1995：软件事务内存怎样把无锁写成运行时而不是每只对象的手工艺",
+      title: "Shavit–Touitou 1995：把几步操作打包成一步，不必再逐个加锁",
     },
   ],
   "/computer-science/concepts/memory-hierarchy-caching": [
@@ -14049,7 +14107,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/concepts/networking-protocols": [
     {
       url: "/computer-science/theory/saltzer-reed-clark-1984",
-      title: "1984年的端到端论证：萨尔策、里德与克拉克",
+      title: "1984 年的端到端论证：一项功能该放在网络里，还是放在两端",
     },
     {
       url: "/computer-science/concepts/abstraction",
@@ -14121,7 +14179,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/kademlia-2002",
-      title: "Kademlia：XOR 距离上的 k-bucket，不是环上的手指",
+      title: "Kademlia：没有总目录，怎样在百万台电脑里找到一份数据",
     },
     {
       url: "/computer-science/systems/pastry-2001",
@@ -14875,7 +14933,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tolman-1948-cognitive-maps",
-      title: "托尔曼1948：没有外在强化，学习仍可表现",
+      title: "托尔曼 1948：老鼠脑中的地图",
     },
     {
       url: "/psychology/phenomena/vygotsky-zone",
@@ -15012,10 +15070,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/computer-science/concepts/software-testing": [
     {
-      url: "/engineering/frontiers/boeing-737-max-mcas",
-      title: "737 MAX的机动特性增强系统：单侧迎角与事后才重估的权限",
-    },
-    {
       url: "/psychology/experiments/arkes-blumer-1985",
       title: "阿克斯沉没成本实验",
     },
@@ -15030,6 +15084,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/thinkers/popper",
       title: "波普尔",
+    },
+    {
+      url: "/engineering/frontiers/boeing-737-max-mcas",
+      title: "波音 737 MAX 两次空难：一个传感器怎样反复把机头压低",
     },
     {
       url: "/psychology/phenomena/sunk-cost-fallacy",
@@ -15117,7 +15175,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/therac-25",
-      title: "Therac-25：安全从硬件联锁挪进软件之后",
+      title: "Therac-25：把安全全部交给软件之后",
     },
   ],
   "/computer-science/concepts/tcp-and-reliable-transport": [
@@ -15385,7 +15443,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/thinkers/dennett",
-      title: "丹尼尔·丹内特",
+      title: "丹尼尔·丹尼特",
     },
     {
       url: "/philosophy/experiments/frankfurt-cases",
@@ -15959,7 +16017,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/fiat-shamir-1986",
-      title: "Fiat–Shamir 1986：把验证者的硬币换成哈希",
+      title: "Fiat–Shamir 1986：不说出秘密，也能证明你知道它",
     },
     {
       url: "/computer-science/theory/goldwasser-kalai-2003",
@@ -16011,12 +16069,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/pioneers/andrew-yao": [
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1986",
-      title: "Goldreich–Micali–Wigderson 1986：NP 里每个语言怎样都有计算零知识证明",
+      title: "Goldreich–Micali–Wigderson 1986：凡是有简短答案的难题，都能证明“我会”而不透露答案",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1987",
-      title:
-        "Goldreich–Micali–Wigderson 1987：任意心智博弈怎样在诚实多数下被编译成不泄露部分信息的协议",
+      title: "Goldreich–Micali–Wigderson 1987：没有裁判，也能一起算出结果而不公开各自的秘密",
     },
     {
       url: "/computer-science/theory/yao-1979-communication-complexity",
@@ -16036,7 +16093,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/pioneers/butler-lampson": [
     {
       url: "/computer-science/theory/saltzer-reed-clark-1984",
-      title: "1984年的端到端论证：萨尔策、里德与克拉克",
+      title: "1984 年的端到端论证：一项功能该放在网络里，还是放在两端",
     },
   ],
   "/computer-science/pioneers/claude-shannon": [
@@ -16066,7 +16123,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kripke-quus",
-      title: "克里普克的 quus：过去用法怎样钉不住加法",
+      title: "克里普克的 quus：你凭什么说自己一直在做加法",
     },
     {
       url: "/computer-science/concepts/human-computer-interaction",
@@ -16082,25 +16139,25 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/diffie-hellman-1976",
-      title: "Diffie–Hellman 1976：公钥怎样把陷门、指数与签名写成公开程序",
+      title: "Diffie–Hellman 1976：两个陌生人怎样当众约定一个秘密",
     },
     {
       url: "/computer-science/theory/impagliazzo-levin-luby-1989",
-      title: "Impagliazzo–Levin–Luby 1989：一般单向函数怎样交出多项式时间伪随机发生器",
+      title: "Impagliazzo–Levin–Luby 1989：只要有难以倒推的函数，就能造出以假乱真的随机数",
     },
     {
       url: "/computer-science/theory/merkle-1978",
-      title: "Merkle 1978：N 枚谜题怎样把公开分发的窃听代价抬成平方",
+      title: "Merkle 1978：当着窃听者的面，也能约定一把密钥",
     },
   ],
   "/computer-science/pioneers/cynthia-dwork": [
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/dwork-lynch-stockmeyer-1988",
-      title: "Dwork–Lynch–Stockmeyer 1988：终将有界的延迟怎样让确定性共识可能",
+      title: "Dwork–Lynch–Stockmeyer 1988：网络只要迟早稳定，机器就能达成一致",
     },
     {
       url: "/computer-science/theory/flp-fischer-lynch-paterson-1985",
@@ -16120,7 +16177,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/knuth-1966-mutex-comment",
-      title: "Knuth 1966：互斥的集体进展怎样仍允许一个人被永远超过",
+      title: "Knuth 1966：队伍一直在动，为什么有人永远轮不到",
     },
   ],
   "/computer-science/pioneers/edgar-codd": [
@@ -16130,21 +16187,21 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/concepts/codd-1970-relational",
-      title: "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
+      title: "Codd 1970：查数据的人，不必知道数据放在哪里",
     },
   ],
   "/computer-science/pioneers/edsger-dijkstra": [
     {
       url: "/computer-science/theory/dijkstra-1965-mutual-exclusion",
-      title: "Dijkstra 1965：互斥怎样在没有仲裁者的共享变量上写成可推理的问题",
+      title: "Dijkstra 1965：没有裁判，多台计算机怎样轮流进门",
     },
     {
       url: "/computer-science/theory/knuth-1966-mutex-comment",
-      title: "Knuth 1966：互斥的集体进展怎样仍允许一个人被永远超过",
+      title: "Knuth 1966：队伍一直在动，为什么有人永远轮不到",
     },
     {
       url: "/computer-science/theory/peterson-1981-mutual-exclusion",
-      title: "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
+      title: "Peterson 1981：两面旗加一块“谁最后来”的牌子，就能让两个程序轮流进门",
     },
   ],
   "/computer-science/pioneers/geoffrey-hinton": [
@@ -16232,7 +16289,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/pioneers/shafi-goldwasser": [
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1996-pss",
@@ -16240,28 +16297,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/fiat-shamir-1986",
-      title: "Fiat–Shamir 1986：把验证者的硬币换成哈希",
+      title: "Fiat–Shamir 1986：不说出秘密，也能证明你知道它",
     },
     {
       url: "/computer-science/theory/goldreich-goldwasser-micali-1986",
-      title: "Goldreich–Goldwasser–Micali 1986：长度翻倍发生器怎样铺成询问下仍像随机的函数",
+      title: "Goldreich–Goldwasser–Micali 1986：用一个短密钥代替一张写不完的随机表",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1986",
-      title: "Goldreich–Micali–Wigderson 1986：NP 里每个语言怎样都有计算零知识证明",
+      title: "Goldreich–Micali–Wigderson 1986：凡是有简短答案的难题，都能证明“我会”而不透露答案",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1987",
-      title:
-        "Goldreich–Micali–Wigderson 1987：任意心智博弈怎样在诚实多数下被编译成不泄露部分信息的协议",
+      title: "Goldreich–Micali–Wigderson 1987：没有裁判，也能一起算出结果而不公开各自的秘密",
     },
     {
       url: "/computer-science/theory/goldwasser-kalai-2003",
@@ -16269,19 +16325,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/goldwasser-micali-1984",
-      title: "Goldwasser–Micali 1984：语义安全怎样把密文写成多项式不可区分",
+      title: "Goldwasser–Micali 1984：同一句话每次加密都不同，才算真正保密",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-rackoff-1985",
-      title: "Goldwasser–Micali–Rackoff 1985：交互证明系统的知识复杂度怎样把零知识写成定义",
+      title: "Goldwasser–Micali–Rackoff 1985：让人相信一件事为真，却不多透露一个字",
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
   ],
   "/computer-science/pioneers/stephen-cook": [
@@ -16303,7 +16359,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/pioneers/vint-cerf": [
     {
       url: "/computer-science/theory/saltzer-reed-clark-1984",
-      title: "1984年的端到端论证：萨尔策、里德与克拉克",
+      title: "1984 年的端到端论证：一项功能该放在网络里，还是放在两端",
     },
     {
       url: "/computer-science/pioneers/radia-perlman",
@@ -16371,7 +16427,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/demers-1987-epidemic",
-      title: "Demers 1987：谣言与反熵怎样维护副本，不是 Dynamo",
+      title: "Demers 1987：让更新像流言一样传遍几百台服务器",
     },
     {
       url: "/computer-science/systems/gfs-2003",
@@ -16379,7 +16435,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/kademlia-2002",
-      title: "Kademlia：XOR 距离上的 k-bucket，不是环上的手指",
+      title: "Kademlia：没有总目录，怎样在百万台电脑里找到一份数据",
     },
     {
       url: "/computer-science/systems/pastry-2001",
@@ -16425,7 +16481,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/terry-1994-session-guarantees",
-      title: "Terry 1994：会话保证怎样把弱一致副本写成客户视角",
+      title: "Terry 1994：换一台服务器，刚改的密码怎么就不对了",
     },
   ],
   "/computer-science/systems/dynamo-eventually-consistent": [
@@ -16435,7 +16491,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/demers-1987-epidemic",
-      title: "Demers 1987：谣言与反熵怎样维护副本，不是 Dynamo",
+      title: "Demers 1987：让更新像流言一样传遍几百台服务器",
     },
     {
       url: "/computer-science/systems/gfs-2003",
@@ -16443,15 +16499,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/gilbert-lynch-2002-cap",
-      title: "Gilbert–Lynch 2002：异步网上原子寄存器无法既可用又抗分区",
+      title: "Gilbert–Lynch 2002：网络断开时，数据服务为什么不能既准确又有问必答",
     },
     {
       url: "/computer-science/theory/shapiro-2011-crdts",
-      title: "Shapiro 2011：副本收敛是半格或可交换操作，不是共识协议",
+      title: "Shapiro 2011：各改各的，最后为什么还能一致",
     },
     {
       url: "/computer-science/systems/terry-1994-session-guarantees",
-      title: "Terry 1994：会话保证怎样把弱一致副本写成客户视角",
+      title: "Terry 1994：换一台服务器，刚改的密码怎么就不对了",
     },
   ],
   "/computer-science/systems/envoy-service-mesh": [
@@ -16479,7 +16535,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/garcia-molina-1982-bully",
-      title: "Garcia-Molina 1982：编号更高的进程怎样在超时假设下抢走协调者",
+      title: "Garcia-Molina 1982：协调者宕机之后，由编号最大的机器接班",
     },
     {
       url: "/computer-science/theory/herlihy-1991-wait-free",
@@ -16529,7 +16585,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/demers-1987-epidemic",
-      title: "Demers 1987：谣言与反熵怎样维护副本，不是 Dynamo",
+      title: "Demers 1987：让更新像流言一样传遍几百台服务器",
     },
     {
       url: "/computer-science/systems/dynamo-eventually-consistent",
@@ -16537,7 +16593,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/kademlia-2002",
-      title: "Kademlia：XOR 距离上的 k-bucket，不是环上的手指",
+      title: "Kademlia：没有总目录，怎样在百万台电脑里找到一份数据",
     },
     {
       url: "/computer-science/algorithms/mapreduce",
@@ -16545,7 +16601,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/terry-1994-session-guarantees",
-      title: "Terry 1994：会话保证怎样把弱一致副本写成客户视角",
+      title: "Terry 1994：换一台服务器，刚改的密码怎么就不对了",
     },
   ],
   "/computer-science/systems/hnsw-ann-index": [
@@ -16573,7 +16629,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/demers-1987-epidemic",
-      title: "Demers 1987：谣言与反熵怎样维护副本，不是 Dynamo",
+      title: "Demers 1987：让更新像流言一样传遍几百台服务器",
     },
     {
       url: "/computer-science/systems/gfs-2003",
@@ -16635,7 +16691,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/concepts/codd-1970-relational",
-      title: "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
+      title: "Codd 1970：查数据的人，不必知道数据放在哪里",
     },
     {
       url: "/computer-science/systems/hnsw-ann-index",
@@ -16673,7 +16729,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/kademlia-2002",
-      title: "Kademlia：XOR 距离上的 k-bucket，不是环上的手指",
+      title: "Kademlia：没有总目录，怎样在百万台电脑里找到一份数据",
     },
     {
       url: "/computer-science/systems/tapestry-2001",
@@ -16687,7 +16743,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/concepts/codd-1970-relational",
-      title: "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
+      title: "Codd 1970：查数据的人，不必知道数据放在哪里",
     },
   ],
   "/computer-science/systems/postgresql-mvcc": [
@@ -16701,11 +16757,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/concepts/codd-1970-relational",
-      title: "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
+      title: "Codd 1970：查数据的人，不必知道数据放在哪里",
     },
     {
       url: "/computer-science/theory/gray-1978-two-phase-commit",
-      title: "Gray 1978：两阶段提交怎样把多处改动收成提交或中止",
+      title: "Gray 1978 与两阶段提交：几台机器怎样做到要么都改，要么都不改",
     },
     {
       url: "/computer-science/systems/neo4j-property-graph",
@@ -16713,7 +16769,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/terry-1994-session-guarantees",
-      title: "Terry 1994：会话保证怎样把弱一致副本写成客户视角",
+      title: "Terry 1994：换一台服务器，刚改的密码怎么就不对了",
     },
   ],
   "/computer-science/systems/quic-http3": [
@@ -16753,7 +16809,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/systems/rust-borrow-checker": [
     {
       url: "/computer-science/concepts/raii-versus-collection",
-      title: "资源获取即初始化不是垃圾回收",
+      title: "RAII 与垃圾回收：用完的东西，谁来归还",
     },
   ],
   "/computer-science/systems/schneider-1990-smr": [
@@ -16801,7 +16857,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/kademlia-2002",
-      title: "Kademlia：XOR 距离上的 k-bucket，不是环上的手指",
+      title: "Kademlia：没有总目录，怎样在百万台电脑里找到一份数据",
     },
     {
       url: "/computer-science/systems/pastry-2001",
@@ -16815,7 +16871,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/demers-1987-epidemic",
-      title: "Demers 1987：谣言与反熵怎样维护副本，不是 Dynamo",
+      title: "Demers 1987：让更新像流言一样传遍几百台服务器",
     },
     {
       url: "/computer-science/systems/dynamo-eventually-consistent",
@@ -16823,7 +16879,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/shapiro-2011-crdts",
-      title: "Shapiro 2011：副本收敛是半格或可交换操作，不是共识协议",
+      title: "Shapiro 2011：各改各的，最后为什么还能一致",
     },
   ],
   "/computer-science/systems/therac-25": [
@@ -16843,7 +16899,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/fiat-shamir-1986",
-      title: "Fiat–Shamir 1986：把验证者的硬币换成哈希",
+      title: "Fiat–Shamir 1986：不说出秘密，也能证明你知道它",
     },
     {
       url: "/computer-science/theory/fujisaki-okamoto-pointcheval-stern-2001",
@@ -16879,7 +16935,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/garcia-molina-1982-bully",
-      title: "Garcia-Molina 1982：编号更高的进程怎样在超时假设下抢走协调者",
+      title: "Garcia-Molina 1982：协调者宕机之后，由编号最大的机器接班",
     },
     {
       url: "/computer-science/systems/birman-1985-virtual-synchrony",
@@ -16917,7 +16973,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/garcia-molina-1982-bully",
-      title: "Garcia-Molina 1982：编号更高的进程怎样在超时假设下抢走协调者",
+      title: "Garcia-Molina 1982：协调者宕机之后，由编号最大的机器接班",
     },
     {
       url: "/computer-science/theory/herlihy-wing-1990",
@@ -16947,15 +17003,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/impagliazzo-wigderson-1997",
-      title: "Impagliazzo–Wigderson 1997：E 的指数电路硬度怎样把 BPP 收成 P",
+      title: "Impagliazzo–Wigderson 1997：如果有一类问题足够难，算法就用不着抛硬币",
+    },
+    {
+      url: "/computer-science/theory/karp-lipton-1980",
+      title: "Karp–Lipton 1980：如果难题有小电路，“你一步我一步”的多层博弈就会缩成两步",
     },
     {
       url: "/computer-science/theory/nisan-wigderson-1994",
-      title: "Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试者的硬币",
+      title: "Nisan–Wigderson 1994：算不出来的函数，可以拿来冒充硬币",
     },
     {
       url: "/computer-science/theory/yao-1982-trapdoor-functions",
-      title: "Yao 1982：陷门函数怎样把单向置换的硬度放大成假硬币",
+      title: "Yao 1982：什么样的随机数，聪明的对手也分辨不出",
     },
   ],
   "/computer-science/theory/algorithmic-game-theory": [
@@ -17033,7 +17093,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/dwork-lynch-stockmeyer-1988",
-      title: "Dwork–Lynch–Stockmeyer 1988：终将有界的延迟怎样让确定性共识可能",
+      title: "Dwork–Lynch–Stockmeyer 1988：网络只要迟早稳定，机器就能达成一致",
     },
     {
       url: "/computer-science/theory/herlihy-1991-wait-free",
@@ -17041,7 +17101,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/herlihy-moss-1993-tm",
-      title: "Herlihy–Moss 1993：事务内存怎样用体系结构支持无锁数据结构",
+      title: "Herlihy–Moss 1993：不用锁，让几处内存像一次改完那样更新",
     },
     {
       url: "/computer-science/theory/herlihy-wing-1990",
@@ -17079,11 +17139,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/hartmanis-stearns-1965",
-      title: "Hartmanis–Stearns 1965：算法复杂度怎样被写成时间可构造的层次",
+      title: "Hartmanis–Stearns 1965：给计算机更多时间，它真的能多解决一些问题吗",
     },
     {
       url: "/computer-science/theory/immerman-szelepcsenyi-1988",
-      title: "Immerman–Szelepcsényi 1988：非确定性空间怎样对补运算封闭",
+      title: "Immerman–Szelepcsényi 1988：只要会数数，就能证明“走不到”",
     },
     {
       url: "/computer-science/theory/savitch-1970-theorem",
@@ -17101,39 +17161,43 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/blum-micali-1984",
-      title: "Blum–Micali 1984：离散对数硬核怎样迭代成密码学伪随机比特",
+      title: "Blum–Micali 1984：怎样造出别人猜不中的假硬币",
     },
     {
       url: "/computer-science/theory/diffie-hellman-1976",
-      title: "Diffie–Hellman 1976：公钥怎样把陷门、指数与签名写成公开程序",
+      title: "Diffie–Hellman 1976：两个陌生人怎样当众约定一个秘密",
     },
     {
       url: "/computer-science/theory/goldreich-levin-1989",
-      title: "Goldreich–Levin 1989：每个单向函数都有一枚内积硬核谓词",
+      title: "Goldreich–Levin 1989：从任何单向函数里都能找出一个猜不中的比特",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-1984",
-      title: "Goldwasser–Micali 1984：语义安全怎样把密文写成多项式不可区分",
+      title: "Goldwasser–Micali 1984：同一句话每次加密都不同，才算真正保密",
     },
     {
       url: "/computer-science/theory/impagliazzo-1995-hard-core",
-      title: "Impagliazzo 1995：略微难的问题怎样收成一块几乎乱猜的硬核分布",
+      title: "Impagliazzo 1995：一套有点难的题里，必定藏着一块几乎只能乱猜的硬核",
     },
     {
       url: "/computer-science/theory/impagliazzo-levin-luby-1989",
-      title: "Impagliazzo–Levin–Luby 1989：一般单向函数怎样交出多项式时间伪随机发生器",
+      title: "Impagliazzo–Levin–Luby 1989：只要有难以倒推的函数，就能造出以假乱真的随机数",
     },
     {
       url: "/computer-science/theory/impagliazzo-wigderson-1997",
-      title: "Impagliazzo–Wigderson 1997：E 的指数电路硬度怎样把 BPP 收成 P",
+      title: "Impagliazzo–Wigderson 1997：如果有一类问题足够难，算法就用不着抛硬币",
+    },
+    {
+      url: "/computer-science/theory/merkle-1978",
+      title: "Merkle 1978：当着窃听者的面，也能约定一把密钥",
     },
     {
       url: "/computer-science/theory/nisan-wigderson-1994",
-      title: "Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试者的硬币",
+      title: "Nisan–Wigderson 1994：算不出来的函数，可以拿来冒充硬币",
     },
     {
       url: "/computer-science/theory/yao-1982-trapdoor-functions",
-      title: "Yao 1982：陷门函数怎样把单向置换的硬度放大成假硬币",
+      title: "Yao 1982：什么样的随机数，聪明的对手也分辨不出",
     },
   ],
   "/computer-science/theory/baker-gill-solovay-1975": [
@@ -17151,19 +17215,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/adleman-1978-bpp-ppoly",
-      title: "Adleman 1978：可放大的随机性怎样被多项式忠告替换",
+      title: "Adleman 1978：一串好硬币，可以代替所有的抛硬币",
     },
     {
       url: "/computer-science/theory/furst-saxe-sipser-1984",
-      title: "Furst–Saxe–Sipser 1984：常数深度电路怎样算不出奇偶性",
+      title: "Furst–Saxe–Sipser 1984：层数不多的电路，为什么数不出奇偶",
     },
     {
       url: "/computer-science/theory/hastad-1986-small-depth",
-      title: "Håstad 1986：切换引理怎样把浅电路收成近乎最优的下界",
+      title: "Håstad 1986：层数太少的电路，连奇偶都要付出天价才能算",
     },
     {
       url: "/computer-science/theory/karp-lipton-1980",
-      title: "Karp–Lipton 1980：SAT 若有多项式电路，多项式层次怎样坍到第二层",
+      title: "Karp–Lipton 1980：如果难题有小电路，“你一步我一步”的多层博弈就会缩成两步",
     },
     {
       url: "/computer-science/theory/ladner-1975-np-intermediate",
@@ -17171,11 +17235,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/razborov-rudich-1997",
-      title: "Razborov–Rudich 1997：自然证明怎样把电路下界挡在伪随机函数门外",
+      title: "Razborov–Rudich 1997：为什么最顺手的证明方法，解决不了 P 与 NP",
     },
     {
       url: "/computer-science/theory/toda-1991",
-      title: "Toda 1991：多项式层次怎样被一次",
+      title: "Toda 1991：会数数，就能回答层层嵌套的“存在”与“任意”",
     },
   ],
   "/computer-science/theory/barriers-to-proving-p-vs-np": [
@@ -17193,7 +17257,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/baker-gill-solovay-1975",
-      title: "Baker–Gill–Solovay 1975：相对化怎样把对角化挡在 P 对 NP 门外",
+      title: "Baker–Gill–Solovay 1975：为什么老办法解决不了 P 对 NP",
     },
     {
       url: "/computer-science/theory/cook-1971-np-completeness",
@@ -17201,19 +17265,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/furst-saxe-sipser-1984",
-      title: "Furst–Saxe–Sipser 1984：常数深度电路怎样算不出奇偶性",
+      title: "Furst–Saxe–Sipser 1984：层数不多的电路，为什么数不出奇偶",
     },
     {
       url: "/computer-science/theory/hastad-1986-small-depth",
-      title: "Håstad 1986：切换引理怎样把浅电路收成近乎最优的下界",
+      title: "Håstad 1986：层数太少的电路，连奇偶都要付出天价才能算",
     },
     {
       url: "/computer-science/theory/immerman-szelepcsenyi-1988",
-      title: "Immerman–Szelepcsényi 1988：非确定性空间怎样对补运算封闭",
+      title: "Immerman–Szelepcsényi 1988：只要会数数，就能证明“走不到”",
     },
     {
       url: "/computer-science/theory/karp-lipton-1980",
-      title: "Karp–Lipton 1980：SAT 若有多项式电路，多项式层次怎样坍到第二层",
+      title: "Karp–Lipton 1980：如果难题有小电路，“你一步我一步”的多层博弈就会缩成两步",
     },
     {
       url: "/computer-science/theory/ladner-1975-np-intermediate",
@@ -17221,11 +17285,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/razborov-1985-monotone",
-      title: "Razborov 1985：单调电路怎样看不见团",
+      title: "Razborov 1985：不许说“不”的电路，要多大才能找出一个小圈子",
     },
     {
       url: "/computer-science/theory/razborov-rudich-1997",
-      title: "Razborov–Rudich 1997：自然证明怎样把电路下界挡在伪随机函数门外",
+      title: "Razborov–Rudich 1997：为什么最顺手的证明方法，解决不了 P 与 NP",
     },
   ],
   "/computer-science/theory/bellare-rogaway-1993": [
@@ -17235,7 +17299,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1994-oaep",
-      title: "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
+      title: "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1996-pss",
@@ -17247,11 +17311,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/fiat-shamir-1986",
-      title: "Fiat–Shamir 1986：把验证者的硬币换成哈希",
+      title: "Fiat–Shamir 1986：不说出秘密，也能证明你知道它",
     },
     {
       url: "/computer-science/theory/fujisaki-okamoto-pointcheval-stern-2001",
@@ -17285,7 +17349,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1996-pss",
@@ -17297,7 +17361,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/fujisaki-okamoto-pointcheval-stern-2001",
@@ -17314,8 +17378,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/computer-science/theory/bellare-rogaway-1996-pss": [
     {
+      url: "/computer-science/theory/bellare-rogaway-1993",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
+    },
+    {
       url: "/computer-science/theory/bellare-rogaway-1994-oaep",
-      title: "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
+      title: "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
     },
     {
       url: "/computer-science/theory/canetti-goldreich-halevi-1998",
@@ -17337,11 +17405,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/chandra-toueg-1996",
-      title: "Chandra–Toueg 1996：会犯错的怀疑预言怎样成为共识的最弱检测器",
+      title: "Chandra–Toueg 1996：会误报的故障检测器，也能让机器达成一致",
     },
     {
       url: "/computer-science/theory/dwork-lynch-stockmeyer-1988",
-      title: "Dwork–Lynch–Stockmeyer 1988：终将有界的延迟怎样让确定性共识可能",
+      title: "Dwork–Lynch–Stockmeyer 1988：网络只要迟早稳定，机器就能达成一致",
     },
     {
       url: "/computer-science/theory/flp-fischer-lynch-paterson-1985",
@@ -17351,35 +17419,35 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/theory/blum-micali-1984": [
     {
       url: "/computer-science/theory/goldreich-goldwasser-micali-1986",
-      title: "Goldreich–Goldwasser–Micali 1986：长度翻倍发生器怎样铺成询问下仍像随机的函数",
+      title: "Goldreich–Goldwasser–Micali 1986：用一个短密钥代替一张写不完的随机表",
     },
     {
       url: "/computer-science/theory/goldreich-levin-1989",
-      title: "Goldreich–Levin 1989：每个单向函数都有一枚内积硬核谓词",
+      title: "Goldreich–Levin 1989：从任何单向函数里都能找出一个猜不中的比特",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-1984",
-      title: "Goldwasser–Micali 1984：语义安全怎样把密文写成多项式不可区分",
+      title: "Goldwasser–Micali 1984：同一句话每次加密都不同，才算真正保密",
     },
     {
       url: "/computer-science/theory/impagliazzo-levin-luby-1989",
-      title: "Impagliazzo–Levin–Luby 1989：一般单向函数怎样交出多项式时间伪随机发生器",
+      title: "Impagliazzo–Levin–Luby 1989：只要有难以倒推的函数，就能造出以假乱真的随机数",
     },
     {
       url: "/computer-science/theory/impagliazzo-wigderson-1997",
-      title: "Impagliazzo–Wigderson 1997：E 的指数电路硬度怎样把 BPP 收成 P",
+      title: "Impagliazzo–Wigderson 1997：如果有一类问题足够难，算法就用不着抛硬币",
     },
     {
       url: "/computer-science/theory/luby-rackoff-1988",
-      title: "Luby–Rackoff 1988：伪随机函数怎样三轮费斯托变成询问下仍像随机的置换",
+      title: "Luby–Rackoff 1988：把数据分成两半，搅拌三轮，就像随机打乱过一样",
     },
     {
       url: "/computer-science/theory/nisan-wigderson-1994",
-      title: "Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试者的硬币",
+      title: "Nisan–Wigderson 1994：算不出来的函数，可以拿来冒充硬币",
     },
     {
       url: "/computer-science/theory/yao-1982-trapdoor-functions",
-      title: "Yao 1982：陷门函数怎样把单向置换的硬度放大成假硬币",
+      title: "Yao 1982：什么样的随机数，聪明的对手也分辨不出",
     },
   ],
   "/computer-science/theory/byzantine-generals-lamport-1982": [
@@ -17409,7 +17477,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/chandra-toueg-1996",
-      title: "Chandra–Toueg 1996：会犯错的怀疑预言怎样成为共识的最弱检测器",
+      title: "Chandra–Toueg 1996：会误报的故障检测器，也能让机器达成一致",
     },
     {
       url: "/computer-science/systems/etcd-raft",
@@ -17431,11 +17499,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/theory/canetti-goldreich-halevi-1998": [
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/fiat-shamir-1986",
-      title: "Fiat–Shamir 1986：把验证者的硬币换成哈希",
+      title: "Fiat–Shamir 1986：不说出秘密，也能证明你知道它",
     },
     {
       url: "/computer-science/theory/goldwasser-kalai-2003",
@@ -17487,7 +17555,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/dwork-lynch-stockmeyer-1988",
-      title: "Dwork–Lynch–Stockmeyer 1988：终将有界的延迟怎样让确定性共识可能",
+      title: "Dwork–Lynch–Stockmeyer 1988：网络只要迟早稳定，机器就能达成一致",
     },
     {
       url: "/computer-science/theory/fidge-mattern-vector-clocks",
@@ -17499,7 +17567,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/garcia-molina-1982-bully",
-      title: "Garcia-Molina 1982：编号更高的进程怎样在超时假设下抢走协调者",
+      title: "Garcia-Molina 1982：协调者宕机之后，由编号最大的机器接班",
     },
   ],
   "/computer-science/theory/chandy-lamport-1985-snapshots": [
@@ -17511,47 +17579,47 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/theory/circuit-complexity": [
     {
       url: "/computer-science/theory/adleman-1978-bpp-ppoly",
-      title: "Adleman 1978：可放大的随机性怎样被多项式忠告替换",
+      title: "Adleman 1978：一串好硬币，可以代替所有的抛硬币",
     },
     {
       url: "/computer-science/theory/furst-saxe-sipser-1984",
-      title: "Furst–Saxe–Sipser 1984：常数深度电路怎样算不出奇偶性",
+      title: "Furst–Saxe–Sipser 1984：层数不多的电路，为什么数不出奇偶",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-rackoff-1985",
-      title: "Goldwasser–Micali–Rackoff 1985：交互证明系统的知识复杂度怎样把零知识写成定义",
+      title: "Goldwasser–Micali–Rackoff 1985：让人相信一件事为真，却不多透露一个字",
     },
     {
       url: "/computer-science/theory/hastad-1986-small-depth",
-      title: "Håstad 1986：切换引理怎样把浅电路收成近乎最优的下界",
+      title: "Håstad 1986：层数太少的电路，连奇偶都要付出天价才能算",
     },
     {
       url: "/computer-science/theory/impagliazzo-1995-hard-core",
-      title: "Impagliazzo 1995：略微难的问题怎样收成一块几乎乱猜的硬核分布",
+      title: "Impagliazzo 1995：一套有点难的题里，必定藏着一块几乎只能乱猜的硬核",
     },
     {
       url: "/computer-science/theory/impagliazzo-wigderson-1997",
-      title: "Impagliazzo–Wigderson 1997：E 的指数电路硬度怎样把 BPP 收成 P",
+      title: "Impagliazzo–Wigderson 1997：如果有一类问题足够难，算法就用不着抛硬币",
     },
     {
       url: "/computer-science/theory/karp-lipton-1980",
-      title: "Karp–Lipton 1980：SAT 若有多项式电路，多项式层次怎样坍到第二层",
+      title: "Karp–Lipton 1980：如果难题有小电路，“你一步我一步”的多层博弈就会缩成两步",
     },
     {
       url: "/computer-science/theory/nisan-wigderson-1994",
-      title: "Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试者的硬币",
+      title: "Nisan–Wigderson 1994：算不出来的函数，可以拿来冒充硬币",
     },
     {
       url: "/computer-science/theory/razborov-1985-monotone",
-      title: "Razborov 1985：单调电路怎样看不见团",
+      title: "Razborov 1985：不许说“不”的电路，要多大才能找出一个小圈子",
     },
     {
       url: "/computer-science/theory/razborov-rudich-1997",
-      title: "Razborov–Rudich 1997：自然证明怎样把电路下界挡在伪随机函数门外",
+      title: "Razborov–Rudich 1997：为什么最顺手的证明方法，解决不了 P 与 NP",
     },
     {
       url: "/computer-science/theory/valiant-1979-permanent",
-      title: "Valiant 1979：积和式怎样把计数写成比判定更硬的类",
+      title: "Valiant 1979：有没有很好回答，有多少却难倒了计算机",
     },
   ],
   "/computer-science/theory/communication-complexity": [
@@ -17631,11 +17699,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/baker-gill-solovay-1975",
-      title: "Baker–Gill–Solovay 1975：相对化怎样把对角化挡在 P 对 NP 门外",
+      title: "Baker–Gill–Solovay 1975：为什么老办法解决不了 P 对 NP",
     },
     {
       url: "/computer-science/concepts/codd-1970-relational",
-      title: "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
+      title: "Codd 1970：查数据的人，不必知道数据放在哪里",
     },
     {
       url: "/computer-science/theory/cook-1971-np-completeness",
@@ -17647,11 +17715,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/goldwasser-micali-rackoff-1985",
-      title: "Goldwasser–Micali–Rackoff 1985：交互证明系统的知识复杂度怎样把零知识写成定义",
+      title: "Goldwasser–Micali–Rackoff 1985：让人相信一件事为真，却不多透露一个字",
     },
     {
       url: "/computer-science/theory/hartmanis-stearns-1965",
-      title: "Hartmanis–Stearns 1965：算法复杂度怎样被写成时间可构造的层次",
+      title: "Hartmanis–Stearns 1965：给计算机更多时间，它真的能多解决一些问题吗",
     },
     {
       url: "/computer-science/theory/hoare-1969-axiomatic",
@@ -17659,7 +17727,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/immerman-szelepcsenyi-1988",
-      title: "Immerman–Szelepcsényi 1988：非确定性空间怎样对补运算封闭",
+      title: "Immerman–Szelepcsényi 1988：只要会数数，就能证明“走不到”",
     },
     {
       url: "/computer-science/theory/ladner-1975-np-intermediate",
@@ -17667,7 +17735,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/valiant-1979-permanent",
-      title: "Valiant 1979：积和式怎样把计数写成比判定更硬的类",
+      title: "Valiant 1979：有没有很好回答，有多少却难倒了计算机",
     },
   ],
   "/computer-science/theory/computational-complexity": [
@@ -17797,23 +17865,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/adleman-1978-bpp-ppoly",
-      title: "Adleman 1978：可放大的随机性怎样被多项式忠告替换",
+      title: "Adleman 1978：一串好硬币，可以代替所有的抛硬币",
     },
     {
       url: "/computer-science/theory/baker-gill-solovay-1975",
-      title: "Baker–Gill–Solovay 1975：相对化怎样把对角化挡在 P 对 NP 门外",
+      title: "Baker–Gill–Solovay 1975：为什么老办法解决不了 P 对 NP",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1994-oaep",
-      title: "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
+      title: "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
     },
     {
       url: "/computer-science/theory/blum-micali-1984",
-      title: "Blum–Micali 1984：离散对数硬核怎样迭代成密码学伪随机比特",
+      title: "Blum–Micali 1984：怎样造出别人猜不中的假硬币",
     },
     {
       url: "/computer-science/theory/canetti-goldreich-halevi-1998",
@@ -17821,15 +17889,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/diffie-hellman-1976",
-      title: "Diffie–Hellman 1976：公钥怎样把陷门、指数与签名写成公开程序",
+      title: "Diffie–Hellman 1976：两个陌生人怎样当众约定一个秘密",
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/life-science/knowledge-base/进化机制--evo-devo",
@@ -17837,20 +17905,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/goldreich-goldwasser-micali-1986",
-      title: "Goldreich–Goldwasser–Micali 1986：长度翻倍发生器怎样铺成询问下仍像随机的函数",
+      title: "Goldreich–Goldwasser–Micali 1986：用一个短密钥代替一张写不完的随机表",
     },
     {
       url: "/computer-science/theory/goldreich-levin-1989",
-      title: "Goldreich–Levin 1989：每个单向函数都有一枚内积硬核谓词",
+      title: "Goldreich–Levin 1989：从任何单向函数里都能找出一个猜不中的比特",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1986",
-      title: "Goldreich–Micali–Wigderson 1986：NP 里每个语言怎样都有计算零知识证明",
+      title: "Goldreich–Micali–Wigderson 1986：凡是有简短答案的难题，都能证明“我会”而不透露答案",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1987",
-      title:
-        "Goldreich–Micali–Wigderson 1987：任意心智博弈怎样在诚实多数下被编译成不泄露部分信息的协议",
+      title: "Goldreich–Micali–Wigderson 1987：没有裁判，也能一起算出结果而不公开各自的秘密",
     },
     {
       url: "/computer-science/theory/goldwasser-kalai-2003",
@@ -17858,39 +17925,39 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/goldwasser-micali-1984",
-      title: "Goldwasser–Micali 1984：语义安全怎样把密文写成多项式不可区分",
+      title: "Goldwasser–Micali 1984：同一句话每次加密都不同，才算真正保密",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-rackoff-1985",
-      title: "Goldwasser–Micali–Rackoff 1985：交互证明系统的知识复杂度怎样把零知识写成定义",
+      title: "Goldwasser–Micali–Rackoff 1985：让人相信一件事为真，却不多透露一个字",
     },
     {
       url: "/computer-science/theory/hartmanis-stearns-1965",
-      title: "Hartmanis–Stearns 1965：算法复杂度怎样被写成时间可构造的层次",
+      title: "Hartmanis–Stearns 1965：给计算机更多时间，它真的能多解决一些问题吗",
     },
     {
       url: "/computer-science/theory/hastad-1986-small-depth",
-      title: "Håstad 1986：切换引理怎样把浅电路收成近乎最优的下界",
+      title: "Håstad 1986：层数太少的电路，连奇偶都要付出天价才能算",
     },
     {
       url: "/computer-science/theory/immerman-szelepcsenyi-1988",
-      title: "Immerman–Szelepcsényi 1988：非确定性空间怎样对补运算封闭",
+      title: "Immerman–Szelepcsényi 1988：只要会数数，就能证明“走不到”",
     },
     {
       url: "/computer-science/theory/impagliazzo-1995-hard-core",
-      title: "Impagliazzo 1995：略微难的问题怎样收成一块几乎乱猜的硬核分布",
+      title: "Impagliazzo 1995：一套有点难的题里，必定藏着一块几乎只能乱猜的硬核",
     },
     {
       url: "/computer-science/theory/impagliazzo-levin-luby-1989",
-      title: "Impagliazzo–Levin–Luby 1989：一般单向函数怎样交出多项式时间伪随机发生器",
+      title: "Impagliazzo–Levin–Luby 1989：只要有难以倒推的函数，就能造出以假乱真的随机数",
     },
     {
       url: "/computer-science/theory/impagliazzo-wigderson-1997",
-      title: "Impagliazzo–Wigderson 1997：E 的指数电路硬度怎样把 BPP 收成 P",
+      title: "Impagliazzo–Wigderson 1997：如果有一类问题足够难，算法就用不着抛硬币",
     },
     {
       url: "/computer-science/theory/karp-lipton-1980",
-      title: "Karp–Lipton 1980：SAT 若有多项式电路，多项式层次怎样坍到第二层",
+      title: "Karp–Lipton 1980：如果难题有小电路，“你一步我一步”的多层博弈就会缩成两步",
     },
     {
       url: "/computer-science/theory/ladner-1975-np-intermediate",
@@ -17898,27 +17965,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/luby-rackoff-1988",
-      title: "Luby–Rackoff 1988：伪随机函数怎样三轮费斯托变成询问下仍像随机的置换",
+      title: "Luby–Rackoff 1988：把数据分成两半，搅拌三轮，就像随机打乱过一样",
     },
     {
       url: "/computer-science/theory/merkle-1978",
-      title: "Merkle 1978：N 枚谜题怎样把公开分发的窃听代价抬成平方",
+      title: "Merkle 1978：当着窃听者的面，也能约定一把密钥",
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
     {
       url: "/computer-science/theory/nisan-wigderson-1994",
-      title: "Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试者的硬币",
+      title: "Nisan–Wigderson 1994：算不出来的函数，可以拿来冒充硬币",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
     {
       url: "/computer-science/theory/razborov-1985-monotone",
-      title: "Razborov 1985：单调电路怎样看不见团",
+      title: "Razborov 1985：不许说“不”的电路，要多大才能找出一个小圈子",
     },
     {
       url: "/computer-science/algorithms/sat-solving",
@@ -17930,15 +17997,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/toda-1991",
-      title: "Toda 1991：多项式层次怎样被一次",
+      title: "Toda 1991：会数数，就能回答层层嵌套的“存在”与“任意”",
     },
     {
       url: "/computer-science/theory/valiant-1979-permanent",
-      title: "Valiant 1979：积和式怎样把计数写成比判定更硬的类",
+      title: "Valiant 1979：有没有很好回答，有多少却难倒了计算机",
     },
     {
       url: "/computer-science/theory/valiant-vazirani-1986",
-      title: "Valiant–Vazirani 1986：唯一可满足性怎样被随机归约钉成和 SAT 一样硬",
+      title: "Valiant–Vazirani 1986：保证只有一个答案，题目会变容易吗",
     },
     {
       url: "/computer-science/theory/yao-1979-communication-complexity",
@@ -17946,7 +18013,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/yao-1982-trapdoor-functions",
-      title: "Yao 1982：陷门函数怎样把单向置换的硬度放大成假硬币",
+      title: "Yao 1982：什么样的随机数，聪明的对手也分辨不出",
     },
   ],
   "/computer-science/theory/computational-geometry": [
@@ -17994,48 +18061,47 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/adleman-1978-bpp-ppoly",
-      title: "Adleman 1978：可放大的随机性怎样被多项式忠告替换",
+      title: "Adleman 1978：一串好硬币，可以代替所有的抛硬币",
     },
     {
       url: "/computer-science/theory/baker-gill-solovay-1975",
-      title: "Baker–Gill–Solovay 1975：相对化怎样把对角化挡在 P 对 NP 门外",
+      title: "Baker–Gill–Solovay 1975：为什么老办法解决不了 P 对 NP",
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/furst-saxe-sipser-1984",
-      title: "Furst–Saxe–Sipser 1984：常数深度电路怎样算不出奇偶性",
+      title: "Furst–Saxe–Sipser 1984：层数不多的电路，为什么数不出奇偶",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1986",
-      title: "Goldreich–Micali–Wigderson 1986：NP 里每个语言怎样都有计算零知识证明",
+      title: "Goldreich–Micali–Wigderson 1986：凡是有简短答案的难题，都能证明“我会”而不透露答案",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1987",
-      title:
-        "Goldreich–Micali–Wigderson 1987：任意心智博弈怎样在诚实多数下被编译成不泄露部分信息的协议",
+      title: "Goldreich–Micali–Wigderson 1987：没有裁判，也能一起算出结果而不公开各自的秘密",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-rackoff-1985",
-      title: "Goldwasser–Micali–Rackoff 1985：交互证明系统的知识复杂度怎样把零知识写成定义",
+      title: "Goldwasser–Micali–Rackoff 1985：让人相信一件事为真，却不多透露一个字",
     },
     {
       url: "/computer-science/theory/hartmanis-stearns-1965",
-      title: "Hartmanis–Stearns 1965：算法复杂度怎样被写成时间可构造的层次",
+      title: "Hartmanis–Stearns 1965：给计算机更多时间，它真的能多解决一些问题吗",
     },
     {
       url: "/computer-science/theory/hastad-1986-small-depth",
-      title: "Håstad 1986：切换引理怎样把浅电路收成近乎最优的下界",
+      title: "Håstad 1986：层数太少的电路，连奇偶都要付出天价才能算",
     },
     {
       url: "/computer-science/theory/immerman-szelepcsenyi-1988",
-      title: "Immerman–Szelepcsényi 1988：非确定性空间怎样对补运算封闭",
+      title: "Immerman–Szelepcsényi 1988：只要会数数，就能证明“走不到”",
     },
     {
       url: "/computer-science/theory/karp-lipton-1980",
-      title: "Karp–Lipton 1980：SAT 若有多项式电路，多项式层次怎样坍到第二层",
+      title: "Karp–Lipton 1980：如果难题有小电路，“你一步我一步”的多层博弈就会缩成两步",
     },
     {
       url: "/computer-science/theory/ladner-1975-np-intermediate",
@@ -18043,15 +18109,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
     {
       url: "/computer-science/theory/razborov-1985-monotone",
-      title: "Razborov 1985：单调电路怎样看不见团",
+      title: "Razborov 1985：不许说“不”的电路，要多大才能找出一个小圈子",
     },
     {
       url: "/computer-science/theory/razborov-rudich-1997",
-      title: "Razborov–Rudich 1997：自然证明怎样把电路下界挡在伪随机函数门外",
+      title: "Razborov–Rudich 1997：为什么最顺手的证明方法，解决不了 P 与 NP",
     },
     {
       url: "/computer-science/algorithms/sat-solving",
@@ -18063,39 +18129,39 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/toda-1991",
-      title: "Toda 1991：多项式层次怎样被一次",
+      title: "Toda 1991：会数数，就能回答层层嵌套的“存在”与“任意”",
     },
     {
       url: "/computer-science/theory/valiant-1979-permanent",
-      title: "Valiant 1979：积和式怎样把计数写成比判定更硬的类",
+      title: "Valiant 1979：有没有很好回答，有多少却难倒了计算机",
     },
     {
       url: "/computer-science/theory/valiant-vazirani-1986",
-      title: "Valiant–Vazirani 1986：唯一可满足性怎样被随机归约钉成和 SAT 一样硬",
+      title: "Valiant–Vazirani 1986：保证只有一个答案，题目会变容易吗",
     },
   ],
   "/computer-science/theory/counting-complexity": [
     {
       url: "/computer-science/theory/toda-1991",
-      title: "Toda 1991：多项式层次怎样被一次",
+      title: "Toda 1991：会数数，就能回答层层嵌套的“存在”与“任意”",
     },
     {
       url: "/computer-science/theory/valiant-1979-permanent",
-      title: "Valiant 1979：积和式怎样把计数写成比判定更硬的类",
+      title: "Valiant 1979：有没有很好回答，有多少却难倒了计算机",
     },
     {
       url: "/computer-science/theory/valiant-vazirani-1986",
-      title: "Valiant–Vazirani 1986：唯一可满足性怎样被随机归约钉成和 SAT 一样硬",
+      title: "Valiant–Vazirani 1986：保证只有一个答案，题目会变容易吗",
     },
   ],
   "/computer-science/theory/cramer-shoup-1998": [
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1994-oaep",
-      title: "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
+      title: "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
     },
     {
       url: "/computer-science/theory/canetti-goldreich-halevi-1998",
@@ -18103,7 +18169,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/elgamal-1985",
@@ -18115,11 +18181,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
     {
       url: "/computer-science/theory/shoup-2001-oaep-reconsidered",
@@ -18265,15 +18331,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/adleman-1978-bpp-ppoly",
-      title: "Adleman 1978：可放大的随机性怎样被多项式忠告替换",
+      title: "Adleman 1978：一串好硬币，可以代替所有的抛硬币",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1994-oaep",
-      title: "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
+      title: "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1996-pss",
@@ -18281,7 +18347,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/blum-micali-1984",
-      title: "Blum–Micali 1984：离散对数硬核怎样迭代成密码学伪随机比特",
+      title: "Blum–Micali 1984：怎样造出别人猜不中的假硬币",
     },
     {
       url: "/computer-science/theory/castro-liskov-1999-pbft",
@@ -18289,19 +18355,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/diffie-hellman-1976",
-      title: "Diffie–Hellman 1976：公钥怎样把陷门、指数与签名写成公开程序",
+      title: "Diffie–Hellman 1976：两个陌生人怎样当众约定一个秘密",
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/fiat-shamir-1986",
-      title: "Fiat–Shamir 1986：把验证者的硬币换成哈希",
+      title: "Fiat–Shamir 1986：不说出秘密，也能证明你知道它",
     },
     {
       url: "/computer-science/theory/fujisaki-okamoto-pointcheval-stern-2001",
@@ -18309,76 +18375,75 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/goldreich-goldwasser-micali-1986",
-      title: "Goldreich–Goldwasser–Micali 1986：长度翻倍发生器怎样铺成询问下仍像随机的函数",
+      title: "Goldreich–Goldwasser–Micali 1986：用一个短密钥代替一张写不完的随机表",
     },
     {
       url: "/computer-science/theory/goldreich-levin-1989",
-      title: "Goldreich–Levin 1989：每个单向函数都有一枚内积硬核谓词",
+      title: "Goldreich–Levin 1989：从任何单向函数里都能找出一个猜不中的比特",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1986",
-      title: "Goldreich–Micali–Wigderson 1986：NP 里每个语言怎样都有计算零知识证明",
+      title: "Goldreich–Micali–Wigderson 1986：凡是有简短答案的难题，都能证明“我会”而不透露答案",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1987",
-      title:
-        "Goldreich–Micali–Wigderson 1987：任意心智博弈怎样在诚实多数下被编译成不泄露部分信息的协议",
+      title: "Goldreich–Micali–Wigderson 1987：没有裁判，也能一起算出结果而不公开各自的秘密",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-1984",
-      title: "Goldwasser–Micali 1984：语义安全怎样把密文写成多项式不可区分",
+      title: "Goldwasser–Micali 1984：同一句话每次加密都不同，才算真正保密",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-rackoff-1985",
-      title: "Goldwasser–Micali–Rackoff 1985：交互证明系统的知识复杂度怎样把零知识写成定义",
+      title: "Goldwasser–Micali–Rackoff 1985：让人相信一件事为真，却不多透露一个字",
     },
     {
       url: "/computer-science/theory/impagliazzo-1995-hard-core",
-      title: "Impagliazzo 1995：略微难的问题怎样收成一块几乎乱猜的硬核分布",
+      title: "Impagliazzo 1995：一套有点难的题里，必定藏着一块几乎只能乱猜的硬核",
     },
     {
       url: "/computer-science/theory/impagliazzo-levin-luby-1989",
-      title: "Impagliazzo–Levin–Luby 1989：一般单向函数怎样交出多项式时间伪随机发生器",
+      title: "Impagliazzo–Levin–Luby 1989：只要有难以倒推的函数，就能造出以假乱真的随机数",
     },
     {
       url: "/computer-science/theory/impagliazzo-wigderson-1997",
-      title: "Impagliazzo–Wigderson 1997：E 的指数电路硬度怎样把 BPP 收成 P",
+      title: "Impagliazzo–Wigderson 1997：如果有一类问题足够难，算法就用不着抛硬币",
     },
     {
       url: "/computer-science/theory/karp-lipton-1980",
-      title: "Karp–Lipton 1980：SAT 若有多项式电路，多项式层次怎样坍到第二层",
+      title: "Karp–Lipton 1980：如果难题有小电路，“你一步我一步”的多层博弈就会缩成两步",
     },
     {
       url: "/computer-science/theory/luby-rackoff-1988",
-      title: "Luby–Rackoff 1988：伪随机函数怎样三轮费斯托变成询问下仍像随机的置换",
+      title: "Luby–Rackoff 1988：把数据分成两半，搅拌三轮，就像随机打乱过一样",
     },
     {
       url: "/computer-science/theory/merkle-1978",
-      title: "Merkle 1978：N 枚谜题怎样把公开分发的窃听代价抬成平方",
+      title: "Merkle 1978：当着窃听者的面，也能约定一把密钥",
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
     {
       url: "/computer-science/theory/nisan-wigderson-1994",
-      title: "Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试者的硬币",
+      title: "Nisan–Wigderson 1994：算不出来的函数，可以拿来冒充硬币",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
     {
       url: "/computer-science/theory/razborov-rudich-1997",
-      title: "Razborov–Rudich 1997：自然证明怎样把电路下界挡在伪随机函数门外",
+      title: "Razborov–Rudich 1997：为什么最顺手的证明方法，解决不了 P 与 NP",
     },
     {
       url: "/computer-science/theory/valiant-vazirani-1986",
-      title: "Valiant–Vazirani 1986：唯一可满足性怎样被随机归约钉成和 SAT 一样硬",
+      title: "Valiant–Vazirani 1986：保证只有一个答案，题目会变容易吗",
     },
     {
       url: "/computer-science/theory/yao-1982-trapdoor-functions",
-      title: "Yao 1982：陷门函数怎样把单向置换的硬度放大成假硬币",
+      title: "Yao 1982：什么样的随机数，聪明的对手也分辨不出",
     },
   ],
   "/computer-science/theory/diffie-hellman-1976": [
@@ -18396,11 +18461,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/elgamal-1985",
@@ -18408,19 +18473,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/goldwasser-micali-1984",
-      title: "Goldwasser–Micali 1984：语义安全怎样把密文写成多项式不可区分",
+      title: "Goldwasser–Micali 1984：同一句话每次加密都不同，才算真正保密",
     },
     {
       url: "/computer-science/theory/merkle-1978",
-      title: "Merkle 1978：N 枚谜题怎样把公开分发的窃听代价抬成平方",
+      title: "Merkle 1978：当着窃听者的面，也能约定一把密钥",
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
     {
       url: "/computer-science/algorithms/public-key-rsa",
@@ -18442,11 +18507,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/knuth-1966-mutex-comment",
-      title: "Knuth 1966：互斥的集体进展怎样仍允许一个人被永远超过",
+      title: "Knuth 1966：队伍一直在动，为什么有人永远轮不到",
     },
     {
       url: "/computer-science/theory/peterson-1981-mutual-exclusion",
-      title: "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
+      title: "Peterson 1981：两面旗加一块“谁最后来”的牌子，就能让两个程序轮流进门",
     },
   ],
   "/computer-science/theory/distributed-computing-theory": [
@@ -18488,11 +18553,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/chandra-toueg-1996",
-      title: "Chandra–Toueg 1996：会犯错的怀疑预言怎样成为共识的最弱检测器",
+      title: "Chandra–Toueg 1996：会误报的故障检测器，也能让机器达成一致",
     },
     {
       url: "/computer-science/theory/dwork-lynch-stockmeyer-1988",
-      title: "Dwork–Lynch–Stockmeyer 1988：终将有界的延迟怎样让确定性共识可能",
+      title: "Dwork–Lynch–Stockmeyer 1988：网络只要迟早稳定，机器就能达成一致",
     },
     {
       url: "/computer-science/theory/flp-fischer-lynch-paterson-1985",
@@ -18500,7 +18565,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/gilbert-lynch-2002-cap",
-      title: "Gilbert–Lynch 2002：异步网上原子寄存器无法既可用又抗分区",
+      title: "Gilbert–Lynch 2002：网络断开时，数据服务为什么不能既准确又有问必答",
     },
   ],
   "/computer-science/theory/dolev-dwork-naor-1991": [
@@ -18510,19 +18575,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1994-oaep",
-      title: "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
+      title: "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
     {
       url: "/computer-science/theory/shoup-2001-oaep-reconsidered",
@@ -18540,7 +18605,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/chandra-toueg-1996",
-      title: "Chandra–Toueg 1996：会犯错的怀疑预言怎样成为共识的最弱检测器",
+      title: "Chandra–Toueg 1996：会误报的故障检测器，也能让机器达成一致",
     },
     {
       url: "/computer-science/theory/flp-fischer-lynch-paterson-1985",
@@ -18554,13 +18619,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
   ],
   "/computer-science/theory/error-correcting-codes": [
     {
       url: "/computer-science/theory/saltzer-reed-clark-1984",
-      title: "1984年的端到端论证：萨尔策、里德与克拉克",
+      title: "1984 年的端到端论证：一项功能该放在网络里，还是放在两端",
     },
     {
       url: "/engineering/foundations/measurement-and-tolerance",
@@ -18662,7 +18727,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1996-pss",
@@ -18712,11 +18777,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/dijkstra-1965-mutual-exclusion",
-      title: "Dijkstra 1965：互斥怎样在没有仲裁者的共享变量上写成可推理的问题",
+      title: "Dijkstra 1965：没有裁判，多台计算机怎样轮流进门",
     },
     {
       url: "/computer-science/theory/hartmanis-stearns-1965",
-      title: "Hartmanis–Stearns 1965：算法复杂度怎样被写成时间可构造的层次",
+      title: "Hartmanis–Stearns 1965：给计算机更多时间，它真的能多解决一些问题吗",
     },
     {
       url: "/computer-science/theory/hoare-1969-axiomatic",
@@ -18724,7 +18789,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/peterson-1981-mutual-exclusion",
-      title: "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
+      title: "Peterson 1981：两面旗加一块“谁最后来”的牌子，就能让两个程序轮流进门",
     },
   ],
   "/computer-science/theory/flp-fischer-lynch-paterson-1985": [
@@ -18766,11 +18831,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/chandra-toueg-1996",
-      title: "Chandra–Toueg 1996：会犯错的怀疑预言怎样成为共识的最弱检测器",
+      title: "Chandra–Toueg 1996：会误报的故障检测器，也能让机器达成一致",
     },
     {
       url: "/computer-science/theory/dwork-lynch-stockmeyer-1988",
-      title: "Dwork–Lynch–Stockmeyer 1988：终将有界的延迟怎样让确定性共识可能",
+      title: "Dwork–Lynch–Stockmeyer 1988：网络只要迟早稳定，机器就能达成一致",
     },
     {
       url: "/computer-science/theory/fidge-mattern-vector-clocks",
@@ -18778,15 +18843,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/garcia-molina-1982-bully",
-      title: "Garcia-Molina 1982：编号更高的进程怎样在超时假设下抢走协调者",
+      title: "Garcia-Molina 1982：协调者宕机之后，由编号最大的机器接班",
     },
     {
       url: "/computer-science/theory/gilbert-lynch-2002-cap",
-      title: "Gilbert–Lynch 2002：异步网上原子寄存器无法既可用又抗分区",
+      title: "Gilbert–Lynch 2002：网络断开时，数据服务为什么不能既准确又有问必答",
     },
     {
       url: "/computer-science/theory/gray-1978-two-phase-commit",
-      title: "Gray 1978：两阶段提交怎样把多处改动收成提交或中止",
+      title: "Gray 1978 与两阶段提交：几台机器怎样做到要么都改，要么都不改",
     },
     {
       url: "/computer-science/theory/herlihy-1991-wait-free",
@@ -18850,7 +18915,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/theory/fujisaki-okamoto-pointcheval-stern-2001": [
     {
       url: "/computer-science/theory/bellare-rogaway-1994-oaep",
-      title: "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
+      title: "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
     },
     {
       url: "/computer-science/theory/shoup-2001-oaep-reconsidered",
@@ -18872,15 +18937,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/hastad-1986-small-depth",
-      title: "Håstad 1986：切换引理怎样把浅电路收成近乎最优的下界",
+      title: "Håstad 1986：层数太少的电路，连奇偶都要付出天价才能算",
     },
     {
       url: "/computer-science/theory/razborov-1985-monotone",
-      title: "Razborov 1985：单调电路怎样看不见团",
+      title: "Razborov 1985：不许说“不”的电路，要多大才能找出一个小圈子",
     },
     {
       url: "/computer-science/theory/razborov-rudich-1997",
-      title: "Razborov–Rudich 1997：自然证明怎样把电路下界挡在伪随机函数门外",
+      title: "Razborov–Rudich 1997：为什么最顺手的证明方法，解决不了 P 与 NP",
     },
   ],
   "/computer-science/theory/garcia-molina-1982-bully": [
@@ -18920,7 +18985,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/dwork-lynch-stockmeyer-1988",
-      title: "Dwork–Lynch–Stockmeyer 1988：终将有界的延迟怎样让确定性共识可能",
+      title: "Dwork–Lynch–Stockmeyer 1988：网络只要迟早稳定，机器就能达成一致",
     },
     {
       url: "/computer-science/systems/dynamo-eventually-consistent",
@@ -18936,7 +19001,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/shapiro-2011-crdts",
-      title: "Shapiro 2011：副本收敛是半格或可交换操作，不是共识协议",
+      title: "Shapiro 2011：各改各的，最后为什么还能一致",
     },
   ],
   "/computer-science/theory/goldreich-goldwasser-micali-1986": [
@@ -18949,25 +19014,36 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Canetti–Goldreich–Halevi 1998：有些方案只在随机预言机里安全",
     },
     {
+      url: "/computer-science/theory/goldreich-levin-1989",
+      title: "Goldreich–Levin 1989：从任何单向函数里都能找出一个猜不中的比特",
+    },
+    {
       url: "/computer-science/theory/goldreich-micali-wigderson-1986",
-      title: "Goldreich–Micali–Wigderson 1986：NP 里每个语言怎样都有计算零知识证明",
+      title: "Goldreich–Micali–Wigderson 1986：凡是有简短答案的难题，都能证明“我会”而不透露答案",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1987",
-      title:
-        "Goldreich–Micali–Wigderson 1987：任意心智博弈怎样在诚实多数下被编译成不泄露部分信息的协议",
+      title: "Goldreich–Micali–Wigderson 1987：没有裁判，也能一起算出结果而不公开各自的秘密",
+    },
+    {
+      url: "/computer-science/theory/goldwasser-micali-1984",
+      title: "Goldwasser–Micali 1984：同一句话每次加密都不同，才算真正保密",
+    },
+    {
+      url: "/computer-science/theory/impagliazzo-levin-luby-1989",
+      title: "Impagliazzo–Levin–Luby 1989：只要有难以倒推的函数，就能造出以假乱真的随机数",
     },
     {
       url: "/computer-science/theory/luby-rackoff-1988",
-      title: "Luby–Rackoff 1988：伪随机函数怎样三轮费斯托变成询问下仍像随机的置换",
+      title: "Luby–Rackoff 1988：把数据分成两半，搅拌三轮，就像随机打乱过一样",
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
     {
       url: "/computer-science/theory/razborov-rudich-1997",
-      title: "Razborov–Rudich 1997：自然证明怎样把电路下界挡在伪随机函数门外",
+      title: "Razborov–Rudich 1997：为什么最顺手的证明方法，解决不了 P 与 NP",
     },
   ],
   "/computer-science/theory/goldreich-levin-1989": [
@@ -18977,23 +19053,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/blum-micali-1984",
-      title: "Blum–Micali 1984：离散对数硬核怎样迭代成密码学伪随机比特",
+      title: "Blum–Micali 1984：怎样造出别人猜不中的假硬币",
     },
     {
       url: "/computer-science/theory/goldreich-goldwasser-micali-1986",
-      title: "Goldreich–Goldwasser–Micali 1986：长度翻倍发生器怎样铺成询问下仍像随机的函数",
+      title: "Goldreich–Goldwasser–Micali 1986：用一个短密钥代替一张写不完的随机表",
     },
     {
       url: "/computer-science/theory/impagliazzo-1995-hard-core",
-      title: "Impagliazzo 1995：略微难的问题怎样收成一块几乎乱猜的硬核分布",
+      title: "Impagliazzo 1995：一套有点难的题里，必定藏着一块几乎只能乱猜的硬核",
     },
     {
       url: "/computer-science/theory/impagliazzo-levin-luby-1989",
-      title: "Impagliazzo–Levin–Luby 1989：一般单向函数怎样交出多项式时间伪随机发生器",
+      title: "Impagliazzo–Levin–Luby 1989：只要有难以倒推的函数，就能造出以假乱真的随机数",
     },
     {
       url: "/computer-science/theory/impagliazzo-wigderson-1997",
-      title: "Impagliazzo–Wigderson 1997：E 的指数电路硬度怎样把 BPP 收成 P",
+      title: "Impagliazzo–Wigderson 1997：如果有一类问题足够难，算法就用不着抛硬币",
+    },
+    {
+      url: "/computer-science/theory/luby-rackoff-1988",
+      title: "Luby–Rackoff 1988：把数据分成两半，搅拌三轮，就像随机打乱过一样",
     },
   ],
   "/computer-science/theory/goldreich-micali-wigderson-1986": [
@@ -19011,20 +19091,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1987",
-      title:
-        "Goldreich–Micali–Wigderson 1987：任意心智博弈怎样在诚实多数下被编译成不泄露部分信息的协议",
+      title: "Goldreich–Micali–Wigderson 1987：没有裁判，也能一起算出结果而不公开各自的秘密",
+    },
+    {
+      url: "/computer-science/theory/goldwasser-micali-rackoff-1985",
+      title: "Goldwasser–Micali–Rackoff 1985：让人相信一件事为真，却不多透露一个字",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
   ],
   "/computer-science/theory/goldreich-micali-wigderson-1987": [
@@ -19034,11 +19117,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1986",
-      title: "Goldreich–Micali–Wigderson 1986：NP 里每个语言怎样都有计算零知识证明",
+      title: "Goldreich–Micali–Wigderson 1986：凡是有简短答案的难题，都能证明“我会”而不透露答案",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
   ],
   "/computer-science/theory/goldwasser-kalai-2003": [
@@ -19052,7 +19135,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/fiat-shamir-1986",
-      title: "Fiat–Shamir 1986：把验证者的硬币换成哈希",
+      title: "Fiat–Shamir 1986：不说出秘密，也能证明你知道它",
     },
   ],
   "/computer-science/theory/goldwasser-micali-1984": [
@@ -19062,27 +19145,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1994-oaep",
-      title: "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
+      title: "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
     },
     {
       url: "/computer-science/theory/blum-micali-1984",
-      title: "Blum–Micali 1984：离散对数硬核怎样迭代成密码学伪随机比特",
+      title: "Blum–Micali 1984：怎样造出别人猜不中的假硬币",
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/diffie-hellman-1976",
-      title: "Diffie–Hellman 1976：公钥怎样把陷门、指数与签名写成公开程序",
+      title: "Diffie–Hellman 1976：两个陌生人怎样当众约定一个秘密",
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/elgamal-1985",
@@ -19090,36 +19173,35 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/goldreich-goldwasser-micali-1986",
-      title: "Goldreich–Goldwasser–Micali 1986：长度翻倍发生器怎样铺成询问下仍像随机的函数",
+      title: "Goldreich–Goldwasser–Micali 1986：用一个短密钥代替一张写不完的随机表",
     },
     {
       url: "/computer-science/theory/goldreich-levin-1989",
-      title: "Goldreich–Levin 1989：每个单向函数都有一枚内积硬核谓词",
+      title: "Goldreich–Levin 1989：从任何单向函数里都能找出一个猜不中的比特",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1986",
-      title: "Goldreich–Micali–Wigderson 1986：NP 里每个语言怎样都有计算零知识证明",
+      title: "Goldreich–Micali–Wigderson 1986：凡是有简短答案的难题，都能证明“我会”而不透露答案",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1987",
-      title:
-        "Goldreich–Micali–Wigderson 1987：任意心智博弈怎样在诚实多数下被编译成不泄露部分信息的协议",
+      title: "Goldreich–Micali–Wigderson 1987：没有裁判，也能一起算出结果而不公开各自的秘密",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-rackoff-1985",
-      title: "Goldwasser–Micali–Rackoff 1985：交互证明系统的知识复杂度怎样把零知识写成定义",
+      title: "Goldwasser–Micali–Rackoff 1985：让人相信一件事为真，却不多透露一个字",
     },
     {
       url: "/computer-science/theory/luby-rackoff-1988",
-      title: "Luby–Rackoff 1988：伪随机函数怎样三轮费斯托变成询问下仍像随机的置换",
+      title: "Luby–Rackoff 1988：把数据分成两半，搅拌三轮，就像随机打乱过一样",
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
   ],
   "/computer-science/theory/goldwasser-micali-rackoff-1985": [
@@ -19133,36 +19215,35 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/blum-micali-1984",
-      title: "Blum–Micali 1984：离散对数硬核怎样迭代成密码学伪随机比特",
+      title: "Blum–Micali 1984：怎样造出别人猜不中的假硬币",
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/fiat-shamir-1986",
-      title: "Fiat–Shamir 1986：把验证者的硬币换成哈希",
+      title: "Fiat–Shamir 1986：不说出秘密，也能证明你知道它",
     },
     {
       url: "/computer-science/theory/goldreich-goldwasser-micali-1986",
-      title: "Goldreich–Goldwasser–Micali 1986：长度翻倍发生器怎样铺成询问下仍像随机的函数",
+      title: "Goldreich–Goldwasser–Micali 1986：用一个短密钥代替一张写不完的随机表",
     },
     {
       url: "/computer-science/theory/goldreich-levin-1989",
-      title: "Goldreich–Levin 1989：每个单向函数都有一枚内积硬核谓词",
+      title: "Goldreich–Levin 1989：从任何单向函数里都能找出一个猜不中的比特",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1986",
-      title: "Goldreich–Micali–Wigderson 1986：NP 里每个语言怎样都有计算零知识证明",
+      title: "Goldreich–Micali–Wigderson 1986：凡是有简短答案的难题，都能证明“我会”而不透露答案",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1987",
-      title:
-        "Goldreich–Micali–Wigderson 1987：任意心智博弈怎样在诚实多数下被编译成不泄露部分信息的协议",
+      title: "Goldreich–Micali–Wigderson 1987：没有裁判，也能一起算出结果而不公开各自的秘密",
     },
     {
       url: "/computer-science/theory/goldwasser-kalai-2003",
@@ -19170,23 +19251,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/goldwasser-micali-1984",
-      title: "Goldwasser–Micali 1984：语义安全怎样把密文写成多项式不可区分",
+      title: "Goldwasser–Micali 1984：同一句话每次加密都不同，才算真正保密",
     },
     {
       url: "/computer-science/theory/luby-rackoff-1988",
-      title: "Luby–Rackoff 1988：伪随机函数怎样三轮费斯托变成询问下仍像随机的置换",
+      title: "Luby–Rackoff 1988：把数据分成两半，搅拌三轮，就像随机打乱过一样",
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
     {
       url: "/computer-science/theory/yao-1982-trapdoor-functions",
-      title: "Yao 1982：陷门函数怎样把单向置换的硬度放大成假硬币",
+      title: "Yao 1982：什么样的随机数，聪明的对手也分辨不出",
     },
   ],
   "/computer-science/theory/gray-1978-two-phase-commit": [
@@ -19208,7 +19289,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/concepts/codd-1970-relational",
-      title: "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
+      title: "Codd 1970：查数据的人，不必知道数据放在哪里",
     },
     {
       url: "/computer-science/theory/flp-fischer-lynch-paterson-1985",
@@ -19220,7 +19301,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/shapiro-2011-crdts",
-      title: "Shapiro 2011：副本收敛是半格或可交换操作，不是共识协议",
+      title: "Shapiro 2011：各改各的，最后为什么还能一致",
     },
   ],
   "/computer-science/theory/hartmanis-stearns-1965": [
@@ -19230,15 +19311,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/baker-gill-solovay-1975",
-      title: "Baker–Gill–Solovay 1975：相对化怎样把对角化挡在 P 对 NP 门外",
+      title: "Baker–Gill–Solovay 1975：为什么老办法解决不了 P 对 NP",
     },
     {
       url: "/computer-science/theory/furst-saxe-sipser-1984",
-      title: "Furst–Saxe–Sipser 1984：常数深度电路怎样算不出奇偶性",
+      title: "Furst–Saxe–Sipser 1984：层数不多的电路，为什么数不出奇偶",
     },
     {
       url: "/computer-science/theory/immerman-szelepcsenyi-1988",
-      title: "Immerman–Szelepcsényi 1988：非确定性空间怎样对补运算封闭",
+      title: "Immerman–Szelepcsényi 1988：只要会数数，就能证明“走不到”",
     },
     {
       url: "/computer-science/theory/ladner-1975-np-intermediate",
@@ -19251,12 +19332,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "电路复杂度",
     },
     {
+      url: "/computer-science/theory/barriers-to-proving-p-vs-np",
+      title: "为什么 P vs NP 这么难证：三道障碍",
+    },
+    {
       url: "/computer-science/theory/furst-saxe-sipser-1984",
-      title: "Furst–Saxe–Sipser 1984：常数深度电路怎样算不出奇偶性",
+      title: "Furst–Saxe–Sipser 1984：层数不多的电路，为什么数不出奇偶",
     },
     {
       url: "/computer-science/theory/razborov-1985-monotone",
-      title: "Razborov 1985：单调电路怎样看不见团",
+      title: "Razborov 1985：不许说“不”的电路，要多大才能找出一个小圈子",
+    },
+    {
+      url: "/computer-science/theory/razborov-rudich-1997",
+      title: "Razborov–Rudich 1997：为什么最顺手的证明方法，解决不了 P 与 NP",
     },
   ],
   "/computer-science/theory/herlihy-1991-wait-free": [
@@ -19266,11 +19355,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/dijkstra-1965-mutual-exclusion",
-      title: "Dijkstra 1965：互斥怎样在没有仲裁者的共享变量上写成可推理的问题",
+      title: "Dijkstra 1965：没有裁判，多台计算机怎样轮流进门",
     },
     {
       url: "/computer-science/theory/herlihy-moss-1993-tm",
-      title: "Herlihy–Moss 1993：事务内存怎样用体系结构支持无锁数据结构",
+      title: "Herlihy–Moss 1993：不用锁，让几处内存像一次改完那样更新",
     },
     {
       url: "/computer-science/theory/herlihy-wing-1990",
@@ -19278,7 +19367,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/knuth-1966-mutex-comment",
-      title: "Knuth 1966：互斥的集体进展怎样仍允许一个人被永远超过",
+      title: "Knuth 1966：队伍一直在动，为什么有人永远轮不到",
     },
     {
       url: "/computer-science/theory/lamport-1979-sequential-consistency",
@@ -19286,11 +19375,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/peterson-1981-mutual-exclusion",
-      title: "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
+      title: "Peterson 1981：两面旗加一块“谁最后来”的牌子，就能让两个程序轮流进门",
     },
     {
       url: "/computer-science/theory/shavit-touitou-1995-stm",
-      title: "Shavit–Touitou 1995：软件事务内存怎样把无锁写成运行时而不是每只对象的手工艺",
+      title: "Shavit–Touitou 1995：把几步操作打包成一步，不必再逐个加锁",
     },
   ],
   "/computer-science/theory/herlihy-moss-1993-tm": [
@@ -19300,7 +19389,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/dijkstra-1965-mutual-exclusion",
-      title: "Dijkstra 1965：互斥怎样在没有仲裁者的共享变量上写成可推理的问题",
+      title: "Dijkstra 1965：没有裁判，多台计算机怎样轮流进门",
     },
     {
       url: "/computer-science/theory/herlihy-1991-wait-free",
@@ -19308,11 +19397,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/peterson-1981-mutual-exclusion",
-      title: "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
+      title: "Peterson 1981：两面旗加一块“谁最后来”的牌子，就能让两个程序轮流进门",
     },
     {
       url: "/computer-science/theory/shavit-touitou-1995-stm",
-      title: "Shavit–Touitou 1995：软件事务内存怎样把无锁写成运行时而不是每只对象的手工艺",
+      title: "Shavit–Touitou 1995：把几步操作打包成一步，不必再逐个加锁",
     },
   ],
   "/computer-science/theory/herlihy-wing-1990": [
@@ -19346,11 +19435,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/concepts/codd-1970-relational",
-      title: "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
+      title: "Codd 1970：查数据的人，不必知道数据放在哪里",
     },
     {
       url: "/computer-science/theory/dijkstra-1965-mutual-exclusion",
-      title: "Dijkstra 1965：互斥怎样在没有仲裁者的共享变量上写成可推理的问题",
+      title: "Dijkstra 1965：没有裁判，多台计算机怎样轮流进门",
     },
     {
       url: "/computer-science/systems/etcd-raft",
@@ -19358,11 +19447,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/gilbert-lynch-2002-cap",
-      title: "Gilbert–Lynch 2002：异步网上原子寄存器无法既可用又抗分区",
+      title: "Gilbert–Lynch 2002：网络断开时，数据服务为什么不能既准确又有问必答",
     },
     {
       url: "/computer-science/theory/gray-1978-two-phase-commit",
-      title: "Gray 1978：两阶段提交怎样把多处改动收成提交或中止",
+      title: "Gray 1978 与两阶段提交：几台机器怎样做到要么都改，要么都不改",
     },
     {
       url: "/computer-science/theory/herlihy-1991-wait-free",
@@ -19370,7 +19459,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/herlihy-moss-1993-tm",
-      title: "Herlihy–Moss 1993：事务内存怎样用体系结构支持无锁数据结构",
+      title: "Herlihy–Moss 1993：不用锁，让几处内存像一次改完那样更新",
     },
     {
       url: "/computer-science/theory/lamport-1979-sequential-consistency",
@@ -19378,11 +19467,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/peterson-1981-mutual-exclusion",
-      title: "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
+      title: "Peterson 1981：两面旗加一块“谁最后来”的牌子，就能让两个程序轮流进门",
     },
     {
       url: "/computer-science/theory/shavit-touitou-1995-stm",
-      title: "Shavit–Touitou 1995：软件事务内存怎样把无锁写成运行时而不是每只对象的手工艺",
+      title: "Shavit–Touitou 1995：把几步操作打包成一步，不必再逐个加锁",
     },
     {
       url: "/computer-science/systems/zookeeper-2010",
@@ -19421,6 +19510,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "形式文法与乔姆斯基谱系",
     },
     {
+      url: "/computer-science/theory/hartmanis-stearns-1965",
+      title: "Hartmanis–Stearns 1965：给计算机更多时间，它真的能多解决一些问题吗",
+    },
+    {
       url: "/computer-science/theory/savitch-1970-theorem",
       title: "Savitch 1970：把路径折半来省空间",
     },
@@ -19428,37 +19521,45 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/theory/impagliazzo-1995-hard-core": [
     {
       url: "/computer-science/theory/goldreich-levin-1989",
-      title: "Goldreich–Levin 1989：每个单向函数都有一枚内积硬核谓词",
+      title: "Goldreich–Levin 1989：从任何单向函数里都能找出一个猜不中的比特",
     },
     {
       url: "/computer-science/theory/impagliazzo-levin-luby-1989",
-      title: "Impagliazzo–Levin–Luby 1989：一般单向函数怎样交出多项式时间伪随机发生器",
+      title: "Impagliazzo–Levin–Luby 1989：只要有难以倒推的函数，就能造出以假乱真的随机数",
     },
     {
       url: "/computer-science/theory/impagliazzo-wigderson-1997",
-      title: "Impagliazzo–Wigderson 1997：E 的指数电路硬度怎样把 BPP 收成 P",
+      title: "Impagliazzo–Wigderson 1997：如果有一类问题足够难，算法就用不着抛硬币",
     },
     {
       url: "/computer-science/theory/yao-1982-trapdoor-functions",
-      title: "Yao 1982：陷门函数怎样把单向置换的硬度放大成假硬币",
+      title: "Yao 1982：什么样的随机数，聪明的对手也分辨不出",
     },
   ],
   "/computer-science/theory/impagliazzo-levin-luby-1989": [
     {
+      url: "/computer-science/theory/average-case-complexity",
+      title: "平均情况复杂性与密码学的五个世界",
+    },
+    {
       url: "/computer-science/theory/goldreich-goldwasser-micali-1986",
-      title: "Goldreich–Goldwasser–Micali 1986：长度翻倍发生器怎样铺成询问下仍像随机的函数",
+      title: "Goldreich–Goldwasser–Micali 1986：用一个短密钥代替一张写不完的随机表",
+    },
+    {
+      url: "/computer-science/theory/goldreich-levin-1989",
+      title: "Goldreich–Levin 1989：从任何单向函数里都能找出一个猜不中的比特",
     },
     {
       url: "/computer-science/theory/impagliazzo-wigderson-1997",
-      title: "Impagliazzo–Wigderson 1997：E 的指数电路硬度怎样把 BPP 收成 P",
+      title: "Impagliazzo–Wigderson 1997：如果有一类问题足够难，算法就用不着抛硬币",
     },
     {
       url: "/computer-science/theory/luby-rackoff-1988",
-      title: "Luby–Rackoff 1988：伪随机函数怎样三轮费斯托变成询问下仍像随机的置换",
+      title: "Luby–Rackoff 1988：把数据分成两半，搅拌三轮，就像随机打乱过一样",
     },
     {
       url: "/computer-science/theory/nisan-wigderson-1994",
-      title: "Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试者的硬币",
+      title: "Nisan–Wigderson 1994：算不出来的函数，可以拿来冒充硬币",
     },
   ],
   "/computer-science/theory/impagliazzo-wigderson-1997": [
@@ -19480,31 +19581,31 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/adleman-1978-bpp-ppoly",
-      title: "Adleman 1978：可放大的随机性怎样被多项式忠告替换",
+      title: "Adleman 1978：一串好硬币，可以代替所有的抛硬币",
     },
     {
       url: "/computer-science/theory/blum-micali-1984",
-      title: "Blum–Micali 1984：离散对数硬核怎样迭代成密码学伪随机比特",
+      title: "Blum–Micali 1984：怎样造出别人猜不中的假硬币",
     },
     {
       url: "/computer-science/theory/goldreich-levin-1989",
-      title: "Goldreich–Levin 1989：每个单向函数都有一枚内积硬核谓词",
+      title: "Goldreich–Levin 1989：从任何单向函数里都能找出一个猜不中的比特",
     },
     {
       url: "/computer-science/theory/impagliazzo-1995-hard-core",
-      title: "Impagliazzo 1995：略微难的问题怎样收成一块几乎乱猜的硬核分布",
+      title: "Impagliazzo 1995：一套有点难的题里，必定藏着一块几乎只能乱猜的硬核",
     },
     {
       url: "/computer-science/theory/impagliazzo-levin-luby-1989",
-      title: "Impagliazzo–Levin–Luby 1989：一般单向函数怎样交出多项式时间伪随机发生器",
+      title: "Impagliazzo–Levin–Luby 1989：只要有难以倒推的函数，就能造出以假乱真的随机数",
     },
     {
       url: "/computer-science/theory/nisan-wigderson-1994",
-      title: "Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试者的硬币",
+      title: "Nisan–Wigderson 1994：算不出来的函数，可以拿来冒充硬币",
     },
     {
       url: "/computer-science/theory/yao-1982-trapdoor-functions",
-      title: "Yao 1982：陷门函数怎样把单向置换的硬度放大成假硬币",
+      title: "Yao 1982：什么样的随机数，聪明的对手也分辨不出",
     },
   ],
   "/computer-science/theory/information-theory": [
@@ -19844,7 +19945,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/fitch-1963-knowability",
-      title: "菲奇可知性悖论",
+      title: "菲奇可知性悖论：凡真皆可知，就等于凡真皆已知吗？",
     },
     {
       url: "/computer-science/theory/computational-complexity",
@@ -19860,24 +19961,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/fiat-shamir-1986",
-      title: "Fiat–Shamir 1986：把验证者的硬币换成哈希",
+      title: "Fiat–Shamir 1986：不说出秘密，也能证明你知道它",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1986",
-      title: "Goldreich–Micali–Wigderson 1986：NP 里每个语言怎样都有计算零知识证明",
+      title: "Goldreich–Micali–Wigderson 1986：凡是有简短答案的难题，都能证明“我会”而不透露答案",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1987",
-      title:
-        "Goldreich–Micali–Wigderson 1987：任意心智博弈怎样在诚实多数下被编译成不泄露部分信息的协议",
+      title: "Goldreich–Micali–Wigderson 1987：没有裁判，也能一起算出结果而不公开各自的秘密",
     },
     {
       url: "/computer-science/theory/goldwasser-kalai-2003",
@@ -19885,19 +19985,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/goldwasser-micali-1984",
-      title: "Goldwasser–Micali 1984：语义安全怎样把密文写成多项式不可区分",
+      title: "Goldwasser–Micali 1984：同一句话每次加密都不同，才算真正保密",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-rackoff-1985",
-      title: "Goldwasser–Micali–Rackoff 1985：交互证明系统的知识复杂度怎样把零知识写成定义",
+      title: "Goldwasser–Micali–Rackoff 1985：让人相信一件事为真，却不多透露一个字",
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
   ],
   "/computer-science/theory/karp-1972-reducibility": [
@@ -19915,7 +20015,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/baker-gill-solovay-1975",
-      title: "Baker–Gill–Solovay 1975：相对化怎样把对角化挡在 P 对 NP 门外",
+      title: "Baker–Gill–Solovay 1975：为什么老办法解决不了 P 对 NP",
     },
     {
       url: "/computer-science/theory/cook-1971-np-completeness",
@@ -19923,7 +20023,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/hartmanis-stearns-1965",
-      title: "Hartmanis–Stearns 1965：算法复杂度怎样被写成时间可构造的层次",
+      title: "Hartmanis–Stearns 1965：给计算机更多时间，它真的能多解决一些问题吗",
     },
     {
       url: "/computer-science/theory/ladner-1975-np-intermediate",
@@ -19935,7 +20035,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/valiant-1979-permanent",
-      title: "Valiant 1979：积和式怎样把计数写成比判定更硬的类",
+      title: "Valiant 1979：有没有很好回答，有多少却难倒了计算机",
     },
   ],
   "/computer-science/theory/karp-lipton-1980": [
@@ -19953,15 +20053,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/adleman-1978-bpp-ppoly",
-      title: "Adleman 1978：可放大的随机性怎样被多项式忠告替换",
+      title: "Adleman 1978：一串好硬币，可以代替所有的抛硬币",
     },
     {
       url: "/computer-science/theory/nisan-wigderson-1994",
-      title: "Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试者的硬币",
+      title: "Nisan–Wigderson 1994：算不出来的函数，可以拿来冒充硬币",
     },
     {
       url: "/computer-science/theory/toda-1991",
-      title: "Toda 1991：多项式层次怎样被一次",
+      title: "Toda 1991：会数数，就能回答层层嵌套的“存在”与“任意”",
     },
   ],
   "/computer-science/theory/knuth-1966-mutex-comment": [
@@ -19979,11 +20079,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/dijkstra-1965-mutual-exclusion",
-      title: "Dijkstra 1965：互斥怎样在没有仲裁者的共享变量上写成可推理的问题",
+      title: "Dijkstra 1965：没有裁判，多台计算机怎样轮流进门",
     },
     {
       url: "/computer-science/theory/peterson-1981-mutual-exclusion",
-      title: "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
+      title: "Peterson 1981：两面旗加一块“谁最后来”的牌子，就能让两个程序轮流进门",
     },
   ],
   "/computer-science/theory/kolmogorov-complexity": [
@@ -20051,11 +20151,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/karp-lipton-1980",
-      title: "Karp–Lipton 1980：SAT 若有多项式电路，多项式层次怎样坍到第二层",
+      title: "Karp–Lipton 1980：如果难题有小电路，“你一步我一步”的多层博弈就会缩成两步",
     },
     {
       url: "/computer-science/theory/toda-1991",
-      title: "Toda 1991：多项式层次怎样被一次",
+      title: "Toda 1991：会数数，就能回答层层嵌套的“存在”与“任意”",
     },
   ],
   "/computer-science/theory/lambda-calculus-type-theory": [
@@ -20139,15 +20239,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/dijkstra-1965-mutual-exclusion",
-      title: "Dijkstra 1965：互斥怎样在没有仲裁者的共享变量上写成可推理的问题",
+      title: "Dijkstra 1965：没有裁判，多台计算机怎样轮流进门",
     },
     {
       url: "/computer-science/theory/knuth-1966-mutex-comment",
-      title: "Knuth 1966：互斥的集体进展怎样仍允许一个人被永远超过",
+      title: "Knuth 1966：队伍一直在动，为什么有人永远轮不到",
     },
     {
       url: "/computer-science/theory/peterson-1981-mutual-exclusion",
-      title: "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
+      title: "Peterson 1981：两面旗加一块“谁最后来”的牌子，就能让两个程序轮流进门",
     },
   ],
   "/computer-science/theory/lamport-1978-clocks": [
@@ -20195,11 +20295,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/dijkstra-1965-mutual-exclusion",
-      title: "Dijkstra 1965：互斥怎样在没有仲裁者的共享变量上写成可推理的问题",
+      title: "Dijkstra 1965：没有裁判，多台计算机怎样轮流进门",
     },
     {
       url: "/computer-science/theory/peterson-1981-mutual-exclusion",
-      title: "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
+      title: "Peterson 1981：两面旗加一块“谁最后来”的牌子，就能让两个程序轮流进门",
     },
   ],
   "/computer-science/theory/levin-1973-universal-search": [
@@ -20257,15 +20357,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/theory/luby-rackoff-1988": [
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1994-oaep",
-      title: "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
+      title: "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
     },
     {
       url: "/computer-science/theory/goldreich-goldwasser-micali-1986",
-      title: "Goldreich–Goldwasser–Micali 1986：长度翻倍发生器怎样铺成询问下仍像随机的函数",
+      title: "Goldreich–Goldwasser–Micali 1986：用一个短密钥代替一张写不完的随机表",
     },
   ],
   "/computer-science/theory/merkle-1978": [
@@ -20275,37 +20375,37 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/diffie-hellman-1976",
-      title: "Diffie–Hellman 1976：公钥怎样把陷门、指数与签名写成公开程序",
+      title: "Diffie–Hellman 1976：两个陌生人怎样当众约定一个秘密",
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
   ],
   "/computer-science/theory/naor-yung-1990": [
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1994-oaep",
-      title: "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
+      title: "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-1984",
-      title: "Goldwasser–Micali 1984：语义安全怎样把密文写成多项式不可区分",
+      title: "Goldwasser–Micali 1984：同一句话每次加密都不同，才算真正保密",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
   ],
   "/computer-science/theory/nisan-wigderson-1994": [
@@ -20331,35 +20431,35 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/adleman-1978-bpp-ppoly",
-      title: "Adleman 1978：可放大的随机性怎样被多项式忠告替换",
+      title: "Adleman 1978：一串好硬币，可以代替所有的抛硬币",
     },
     {
       url: "/computer-science/theory/blum-micali-1984",
-      title: "Blum–Micali 1984：离散对数硬核怎样迭代成密码学伪随机比特",
+      title: "Blum–Micali 1984：怎样造出别人猜不中的假硬币",
     },
     {
       url: "/computer-science/theory/goldreich-levin-1989",
-      title: "Goldreich–Levin 1989：每个单向函数都有一枚内积硬核谓词",
+      title: "Goldreich–Levin 1989：从任何单向函数里都能找出一个猜不中的比特",
     },
     {
       url: "/computer-science/theory/impagliazzo-1995-hard-core",
-      title: "Impagliazzo 1995：略微难的问题怎样收成一块几乎乱猜的硬核分布",
+      title: "Impagliazzo 1995：一套有点难的题里，必定藏着一块几乎只能乱猜的硬核",
     },
     {
       url: "/computer-science/theory/impagliazzo-levin-luby-1989",
-      title: "Impagliazzo–Levin–Luby 1989：一般单向函数怎样交出多项式时间伪随机发生器",
+      title: "Impagliazzo–Levin–Luby 1989：只要有难以倒推的函数，就能造出以假乱真的随机数",
     },
     {
       url: "/computer-science/theory/impagliazzo-wigderson-1997",
-      title: "Impagliazzo–Wigderson 1997：E 的指数电路硬度怎样把 BPP 收成 P",
+      title: "Impagliazzo–Wigderson 1997：如果有一类问题足够难，算法就用不着抛硬币",
     },
     {
       url: "/computer-science/theory/karp-lipton-1980",
-      title: "Karp–Lipton 1980：SAT 若有多项式电路，多项式层次怎样坍到第二层",
+      title: "Karp–Lipton 1980：如果难题有小电路，“你一步我一步”的多层博弈就会缩成两步",
     },
     {
       url: "/computer-science/theory/yao-1982-trapdoor-functions",
-      title: "Yao 1982：陷门函数怎样把单向置换的硬度放大成假硬币",
+      title: "Yao 1982：什么样的随机数，聪明的对手也分辨不出",
     },
   ],
   "/computer-science/theory/parameterized-complexity": [
@@ -20399,7 +20499,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/chandra-toueg-1996",
-      title: "Chandra–Toueg 1996：会犯错的怀疑预言怎样成为共识的最弱检测器",
+      title: "Chandra–Toueg 1996：会误报的故障检测器，也能让机器达成一致",
     },
     {
       url: "/computer-science/systems/chubby-2006",
@@ -20407,7 +20507,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/dwork-lynch-stockmeyer-1988",
-      title: "Dwork–Lynch–Stockmeyer 1988：终将有界的延迟怎样让确定性共识可能",
+      title: "Dwork–Lynch–Stockmeyer 1988：网络只要迟早稳定，机器就能达成一致",
     },
     {
       url: "/computer-science/systems/etcd-raft",
@@ -20419,7 +20519,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/gray-1978-two-phase-commit",
-      title: "Gray 1978：两阶段提交怎样把多处改动收成提交或中止",
+      title: "Gray 1978 与两阶段提交：几台机器怎样做到要么都改，要么都不改",
     },
     {
       url: "/computer-science/systems/birman-1985-virtual-synchrony",
@@ -20431,7 +20531,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/shapiro-2011-crdts",
-      title: "Shapiro 2011：副本收敛是半格或可交换操作，不是共识协议",
+      title: "Shapiro 2011：各改各的，最后为什么还能一致",
     },
     {
       url: "/computer-science/systems/viewstamped-replication-1988",
@@ -20449,11 +20549,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/dijkstra-1965-mutual-exclusion",
-      title: "Dijkstra 1965：互斥怎样在没有仲裁者的共享变量上写成可推理的问题",
+      title: "Dijkstra 1965：没有裁判，多台计算机怎样轮流进门",
     },
     {
       url: "/computer-science/theory/knuth-1966-mutex-comment",
-      title: "Knuth 1966：互斥的集体进展怎样仍允许一个人被永远超过",
+      title: "Knuth 1966：队伍一直在动，为什么有人永远轮不到",
     },
   ],
   "/computer-science/theory/physical-limits-of-computation": [
@@ -20619,23 +20719,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/computer-science/theory/rackoff-simon-1991": [
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1994-oaep",
-      title: "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
+      title: "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
     {
       url: "/computer-science/theory/shoup-2001-oaep-reconsidered",
@@ -20709,11 +20809,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/adleman-1978-bpp-ppoly",
-      title: "Adleman 1978：可放大的随机性怎样被多项式忠告替换",
+      title: "Adleman 1978：一串好硬币，可以代替所有的抛硬币",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/ben-or-1983",
@@ -20721,23 +20821,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/blum-micali-1984",
-      title: "Blum–Micali 1984：离散对数硬核怎样迭代成密码学伪随机比特",
+      title: "Blum–Micali 1984：怎样造出别人猜不中的假硬币",
     },
     {
       url: "/computer-science/theory/chandra-toueg-1996",
-      title: "Chandra–Toueg 1996：会犯错的怀疑预言怎样成为共识的最弱检测器",
+      title: "Chandra–Toueg 1996：会误报的故障检测器，也能让机器达成一致",
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/diffie-hellman-1976",
-      title: "Diffie–Hellman 1976：公钥怎样把陷门、指数与签名写成公开程序",
+      title: "Diffie–Hellman 1976：两个陌生人怎样当众约定一个秘密",
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/flp-fischer-lynch-paterson-1985",
@@ -20745,52 +20845,51 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/goldreich-goldwasser-micali-1986",
-      title: "Goldreich–Goldwasser–Micali 1986：长度翻倍发生器怎样铺成询问下仍像随机的函数",
+      title: "Goldreich–Goldwasser–Micali 1986：用一个短密钥代替一张写不完的随机表",
     },
     {
       url: "/computer-science/theory/goldreich-levin-1989",
-      title: "Goldreich–Levin 1989：每个单向函数都有一枚内积硬核谓词",
+      title: "Goldreich–Levin 1989：从任何单向函数里都能找出一个猜不中的比特",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1986",
-      title: "Goldreich–Micali–Wigderson 1986：NP 里每个语言怎样都有计算零知识证明",
+      title: "Goldreich–Micali–Wigderson 1986：凡是有简短答案的难题，都能证明“我会”而不透露答案",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1987",
-      title:
-        "Goldreich–Micali–Wigderson 1987：任意心智博弈怎样在诚实多数下被编译成不泄露部分信息的协议",
+      title: "Goldreich–Micali–Wigderson 1987：没有裁判，也能一起算出结果而不公开各自的秘密",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-1984",
-      title: "Goldwasser–Micali 1984：语义安全怎样把密文写成多项式不可区分",
+      title: "Goldwasser–Micali 1984：同一句话每次加密都不同，才算真正保密",
     },
     {
       url: "/computer-science/theory/impagliazzo-1995-hard-core",
-      title: "Impagliazzo 1995：略微难的问题怎样收成一块几乎乱猜的硬核分布",
+      title: "Impagliazzo 1995：一套有点难的题里，必定藏着一块几乎只能乱猜的硬核",
     },
     {
       url: "/computer-science/theory/impagliazzo-levin-luby-1989",
-      title: "Impagliazzo–Levin–Luby 1989：一般单向函数怎样交出多项式时间伪随机发生器",
+      title: "Impagliazzo–Levin–Luby 1989：只要有难以倒推的函数，就能造出以假乱真的随机数",
     },
     {
       url: "/computer-science/theory/impagliazzo-wigderson-1997",
-      title: "Impagliazzo–Wigderson 1997：E 的指数电路硬度怎样把 BPP 收成 P",
+      title: "Impagliazzo–Wigderson 1997：如果有一类问题足够难，算法就用不着抛硬币",
     },
     {
       url: "/computer-science/theory/luby-rackoff-1988",
-      title: "Luby–Rackoff 1988：伪随机函数怎样三轮费斯托变成询问下仍像随机的置换",
+      title: "Luby–Rackoff 1988：把数据分成两半，搅拌三轮，就像随机打乱过一样",
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
     {
       url: "/computer-science/theory/nisan-wigderson-1994",
-      title: "Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试者的硬币",
+      title: "Nisan–Wigderson 1994：算不出来的函数，可以拿来冒充硬币",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
     {
       url: "/computer-science/algorithms/public-key-rsa",
@@ -20798,7 +20897,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/valiant-vazirani-1986",
-      title: "Valiant–Vazirani 1986：唯一可满足性怎样被随机归约钉成和 SAT 一样硬",
+      title: "Valiant–Vazirani 1986：保证只有一个答案，题目会变容易吗",
     },
     {
       url: "/computer-science/theory/yao-1979-communication-complexity",
@@ -20806,7 +20905,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/yao-1982-trapdoor-functions",
-      title: "Yao 1982：陷门函数怎样把单向置换的硬度放大成假硬币",
+      title: "Yao 1982：什么样的随机数，聪明的对手也分辨不出",
     },
   ],
   "/computer-science/theory/razborov-1985-monotone": [
@@ -20816,7 +20915,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/furst-saxe-sipser-1984",
-      title: "Furst–Saxe–Sipser 1984：常数深度电路怎样算不出奇偶性",
+      title: "Furst–Saxe–Sipser 1984：层数不多的电路，为什么数不出奇偶",
+    },
+    {
+      url: "/computer-science/theory/hastad-1986-small-depth",
+      title: "Håstad 1986：层数太少的电路，连奇偶都要付出天价才能算",
+    },
+    {
+      url: "/computer-science/theory/razborov-rudich-1997",
+      title: "Razborov–Rudich 1997：为什么最顺手的证明方法，解决不了 P 与 NP",
     },
   ],
   "/computer-science/theory/razborov-rudich-1997": [
@@ -20838,23 +20945,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/furst-saxe-sipser-1984",
-      title: "Furst–Saxe–Sipser 1984：常数深度电路怎样算不出奇偶性",
+      title: "Furst–Saxe–Sipser 1984：层数不多的电路，为什么数不出奇偶",
     },
     {
       url: "/computer-science/theory/goldreich-goldwasser-micali-1986",
-      title: "Goldreich–Goldwasser–Micali 1986：长度翻倍发生器怎样铺成询问下仍像随机的函数",
+      title: "Goldreich–Goldwasser–Micali 1986：用一个短密钥代替一张写不完的随机表",
     },
     {
       url: "/computer-science/theory/hastad-1986-small-depth",
-      title: "Håstad 1986：切换引理怎样把浅电路收成近乎最优的下界",
+      title: "Håstad 1986：层数太少的电路，连奇偶都要付出天价才能算",
     },
     {
       url: "/computer-science/theory/karp-lipton-1980",
-      title: "Karp–Lipton 1980：SAT 若有多项式电路，多项式层次怎样坍到第二层",
+      title: "Karp–Lipton 1980：如果难题有小电路，“你一步我一步”的多层博弈就会缩成两步",
     },
     {
       url: "/computer-science/theory/razborov-1985-monotone",
-      title: "Razborov 1985：单调电路怎样看不见团",
+      title: "Razborov 1985：不许说“不”的电路，要多大才能找出一个小圈子",
     },
   ],
   "/computer-science/theory/saltzer-reed-clark-1984": [
@@ -20870,15 +20977,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/baker-gill-solovay-1975",
-      title: "Baker–Gill–Solovay 1975：相对化怎样把对角化挡在 P 对 NP 门外",
+      title: "Baker–Gill–Solovay 1975：为什么老办法解决不了 P 对 NP",
     },
     {
       url: "/computer-science/theory/hartmanis-stearns-1965",
-      title: "Hartmanis–Stearns 1965：算法复杂度怎样被写成时间可构造的层次",
+      title: "Hartmanis–Stearns 1965：给计算机更多时间，它真的能多解决一些问题吗",
     },
     {
       url: "/computer-science/theory/immerman-szelepcsenyi-1988",
-      title: "Immerman–Szelepcsényi 1988：非确定性空间怎样对补运算封闭",
+      title: "Immerman–Szelepcsényi 1988：只要会数数，就能证明“走不到”",
     },
   ],
   "/computer-science/theory/shapiro-2011-crdts": [
@@ -20892,7 +20999,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/terry-1994-session-guarantees",
-      title: "Terry 1994：会话保证怎样把弱一致副本写成客户视角",
+      title: "Terry 1994：换一台服务器，刚改的密码怎么就不对了",
     },
   ],
   "/computer-science/theory/shavit-touitou-1995-stm": [
@@ -20906,13 +21013,17 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/herlihy-moss-1993-tm",
-      title: "Herlihy–Moss 1993：事务内存怎样用体系结构支持无锁数据结构",
+      title: "Herlihy–Moss 1993：不用锁，让几处内存像一次改完那样更新",
     },
   ],
   "/computer-science/theory/shoup-2001-oaep-reconsidered": [
     {
       url: "/computer-science/theory/bellare-rogaway-1994-oaep",
-      title: "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
+      title: "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
+    },
+    {
+      url: "/computer-science/theory/cramer-shoup-1998",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/fujisaki-okamoto-pointcheval-stern-2001",
@@ -20942,7 +21053,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/valiant-1979-permanent",
-      title: "Valiant 1979：积和式怎样把计数写成比判定更硬的类",
+      title: "Valiant 1979：有没有很好回答，有多少却难倒了计算机",
     },
     {
       url: "/psychology/methods/weird-samples-and-generalizability",
@@ -20960,11 +21071,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/baker-gill-solovay-1975",
-      title: "Baker–Gill–Solovay 1975：相对化怎样把对角化挡在 P 对 NP 门外",
+      title: "Baker–Gill–Solovay 1975：为什么老办法解决不了 P 对 NP",
     },
     {
       url: "/computer-science/theory/karp-lipton-1980",
-      title: "Karp–Lipton 1980：SAT 若有多项式电路，多项式层次怎样坍到第二层",
+      title: "Karp–Lipton 1980：如果难题有小电路，“你一步我一步”的多层博弈就会缩成两步",
     },
     {
       url: "/computer-science/theory/ladner-1975-np-intermediate",
@@ -20972,11 +21083,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/valiant-1979-permanent",
-      title: "Valiant 1979：积和式怎样把计数写成比判定更硬的类",
+      title: "Valiant 1979：有没有很好回答，有多少却难倒了计算机",
     },
     {
       url: "/computer-science/theory/valiant-vazirani-1986",
-      title: "Valiant–Vazirani 1986：唯一可满足性怎样被随机归约钉成和 SAT 一样硬",
+      title: "Valiant–Vazirani 1986：保证只有一个答案，题目会变容易吗",
     },
   ],
   "/computer-science/theory/turing-1936-halting": [
@@ -21016,11 +21127,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/toda-1991",
-      title: "Toda 1991：多项式层次怎样被一次",
+      title: "Toda 1991：会数数，就能回答层层嵌套的“存在”与“任意”",
     },
     {
       url: "/computer-science/theory/valiant-vazirani-1986",
-      title: "Valiant–Vazirani 1986：唯一可满足性怎样被随机归约钉成和 SAT 一样硬",
+      title: "Valiant–Vazirani 1986：保证只有一个答案，题目会变容易吗",
     },
   ],
   "/computer-science/theory/valiant-vazirani-1986": [
@@ -21030,7 +21141,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/toda-1991",
-      title: "Toda 1991：多项式层次怎样被一次",
+      title: "Toda 1991：会数数，就能回答层层嵌套的“存在”与“任意”",
+    },
+    {
+      url: "/computer-science/theory/valiant-1979-permanent",
+      title: "Valiant 1979：有没有很好回答，有多少却难倒了计算机",
     },
   ],
   "/computer-science/theory/yao-1979-communication-complexity": [
@@ -21044,11 +21159,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/goldreich-levin-1989",
-      title: "Goldreich–Levin 1989：每个单向函数都有一枚内积硬核谓词",
+      title: "Goldreich–Levin 1989：从任何单向函数里都能找出一个猜不中的比特",
     },
     {
       url: "/computer-science/theory/yao-1982-trapdoor-functions",
-      title: "Yao 1982：陷门函数怎样把单向置换的硬度放大成假硬币",
+      title: "Yao 1982：什么样的随机数，聪明的对手也分辨不出",
     },
   ],
   "/computer-science/theory/yao-1982-trapdoor-functions": [
@@ -21058,27 +21173,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1993",
-      title: "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
+      title: "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
     },
     {
       url: "/computer-science/theory/bellare-rogaway-1994-oaep",
-      title: "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
+      title: "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
     },
     {
       url: "/computer-science/theory/blum-micali-1984",
-      title: "Blum–Micali 1984：离散对数硬核怎样迭代成密码学伪随机比特",
+      title: "Blum–Micali 1984：怎样造出别人猜不中的假硬币",
     },
     {
       url: "/computer-science/theory/cramer-shoup-1998",
-      title: "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
+      title: "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
     },
     {
       url: "/computer-science/theory/diffie-hellman-1976",
-      title: "Diffie–Hellman 1976：公钥怎样把陷门、指数与签名写成公开程序",
+      title: "Diffie–Hellman 1976：两个陌生人怎样当众约定一个秘密",
     },
     {
       url: "/computer-science/theory/dolev-dwork-naor-1991",
-      title: "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
+      title: "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
     },
     {
       url: "/computer-science/theory/fujisaki-okamoto-pointcheval-stern-2001",
@@ -21086,52 +21201,51 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/goldreich-goldwasser-micali-1986",
-      title: "Goldreich–Goldwasser–Micali 1986：长度翻倍发生器怎样铺成询问下仍像随机的函数",
+      title: "Goldreich–Goldwasser–Micali 1986：用一个短密钥代替一张写不完的随机表",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1986",
-      title: "Goldreich–Micali–Wigderson 1986：NP 里每个语言怎样都有计算零知识证明",
+      title: "Goldreich–Micali–Wigderson 1986：凡是有简短答案的难题，都能证明“我会”而不透露答案",
     },
     {
       url: "/computer-science/theory/goldreich-micali-wigderson-1987",
-      title:
-        "Goldreich–Micali–Wigderson 1987：任意心智博弈怎样在诚实多数下被编译成不泄露部分信息的协议",
+      title: "Goldreich–Micali–Wigderson 1987：没有裁判，也能一起算出结果而不公开各自的秘密",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-1984",
-      title: "Goldwasser–Micali 1984：语义安全怎样把密文写成多项式不可区分",
+      title: "Goldwasser–Micali 1984：同一句话每次加密都不同，才算真正保密",
     },
     {
       url: "/computer-science/theory/impagliazzo-1995-hard-core",
-      title: "Impagliazzo 1995：略微难的问题怎样收成一块几乎乱猜的硬核分布",
+      title: "Impagliazzo 1995：一套有点难的题里，必定藏着一块几乎只能乱猜的硬核",
     },
     {
       url: "/computer-science/theory/impagliazzo-levin-luby-1989",
-      title: "Impagliazzo–Levin–Luby 1989：一般单向函数怎样交出多项式时间伪随机发生器",
+      title: "Impagliazzo–Levin–Luby 1989：只要有难以倒推的函数，就能造出以假乱真的随机数",
     },
     {
       url: "/computer-science/theory/impagliazzo-wigderson-1997",
-      title: "Impagliazzo–Wigderson 1997：E 的指数电路硬度怎样把 BPP 收成 P",
+      title: "Impagliazzo–Wigderson 1997：如果有一类问题足够难，算法就用不着抛硬币",
     },
     {
       url: "/computer-science/theory/luby-rackoff-1988",
-      title: "Luby–Rackoff 1988：伪随机函数怎样三轮费斯托变成询问下仍像随机的置换",
+      title: "Luby–Rackoff 1988：把数据分成两半，搅拌三轮，就像随机打乱过一样",
     },
     {
       url: "/computer-science/theory/merkle-1978",
-      title: "Merkle 1978：N 枚谜题怎样把公开分发的窃听代价抬成平方",
+      title: "Merkle 1978：当着窃听者的面，也能约定一把密钥",
     },
     {
       url: "/computer-science/theory/naor-yung-1990",
-      title: "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
+      title: "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
     },
     {
       url: "/computer-science/theory/nisan-wigderson-1994",
-      title: "Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试者的硬币",
+      title: "Nisan–Wigderson 1994：算不出来的函数，可以拿来冒充硬币",
     },
     {
       url: "/computer-science/theory/rackoff-simon-1991",
-      title: "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
+      title: "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
     },
     {
       url: "/computer-science/theory/shoup-2001-oaep-reconsidered",
@@ -21157,7 +21271,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/cosmology/dialogues/hubble-lemaitre": [
     {
       url: "/cosmology/knowledge-base/宇宙学观测--supernova-acceleration-1998",
-      title: "1998–1999：两支 Ia 型超新星样本怎样把加速写进哈勃图",
+      title: "1998–1999 年：两组超新星怎样说明宇宙在加速膨胀",
     },
     {
       url: "/cosmology/knowledge-base/暗物质与暗能量",
@@ -21165,7 +21279,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--slipher-1912-nebular-redshifts",
-      title: "斯莱弗 1912：洛威尔 24 英寸镜上的星云视向速度",
+      title: "斯莱弗 1912：第一次量出旋涡星云跑得有多快",
     },
     {
       url: "/universe-physics/knowledge-base/物理学--宇宙学红移与膨胀",
@@ -21203,7 +21317,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/cosmology/frontier/desi-dark-energy": [
     {
       url: "/cosmology/knowledge-base/宇宙学观测--supernova-acceleration-1998",
-      title: "1998–1999：两支 Ia 型超新星样本怎样把加速写进哈勃图",
+      title: "1998–1999 年：两组超新星怎样说明宇宙在加速膨胀",
     },
     {
       url: "/universe-physics/knowledge-base/前沿物理--暗物质",
@@ -21691,7 +21805,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--霍尔姆德尔喇叭天线",
-      title: "霍尔姆德尔喇叭：消不掉的 3.5 K 怎样被写成天线温度",
+      title: "霍尔姆德尔的喇叭天线：两位射电天文学家怎样测到宇宙的余温",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--临界密度与宇宙几何",
@@ -21913,7 +22027,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kripke-1980-naming",
-      title: "命名与必然性",
+      title: "命名与必然性：名字怎样抓住一个人",
     },
     {
       url: "/cosmology/knowledge-base/系外行星探测",
@@ -22045,7 +22159,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--bullet-cluster-2006",
-      title: "子弹星系团 1E 0657-558：2006 年质量峰与气体峰的错位",
+      title: "子弹星系团：两团星系相撞，质量和气体为什么不在一处",
     },
   ],
   "/cosmology/knowledge-base/宇宙学前沿--primordial-black-holes": [
@@ -22109,11 +22223,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/cosmology/knowledge-base/宇宙学基础--cosmology-history": [
     {
       url: "/cosmology/knowledge-base/宇宙学观测--shapley-curtis-1920",
-      title: "1920 沙普利–柯蒂斯辩论：大银河与岛宇宙怎样在史密森被写成两套账",
+      title: "1920 年大辩论：银河有多大，旋涡星云是不是别的星系",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--slipher-1912-nebular-redshifts",
-      title: "斯莱弗 1912：洛威尔 24 英寸镜上的星云视向速度",
+      title: "斯莱弗 1912：第一次量出旋涡星云跑得有多快",
     },
   ],
   "/cosmology/knowledge-base/宇宙学基础--丢失的重子问题": [
@@ -22199,7 +22313,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/cosmology/knowledge-base/宇宙学基础--哈勃张力": [
     {
       url: "/cosmology/knowledge-base/宇宙学观测--supernova-acceleration-1998",
-      title: "1998–1999：两支 Ia 型超新星样本怎样把加速写进哈勃图",
+      title: "1998–1999 年：两组超新星怎样说明宇宙在加速膨胀",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--暗能量与状态方程",
@@ -22331,7 +22445,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--cosmic-thermal-history",
@@ -22509,7 +22623,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--bullet-cluster-2006",
-      title: "子弹星系团 1E 0657-558：2006 年质量峰与气体峰的错位",
+      title: "子弹星系团：两团星系相撞，质量和气体为什么不在一处",
     },
   ],
   "/cosmology/knowledge-base/宇宙学基础--暗能量与状态方程": [
@@ -22601,7 +22715,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--霍尔姆德尔喇叭天线",
-      title: "霍尔姆德尔喇叭：消不掉的 3.5 K 怎样被写成天线温度",
+      title: "霍尔姆德尔的喇叭天线：两位射电天文学家怎样测到宇宙的余温",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--宇宙的年龄测定",
@@ -22629,7 +22743,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--bullet-cluster-2006",
-      title: "子弹星系团 1E 0657-558：2006 年质量峰与气体峰的错位",
+      title: "子弹星系团：两团星系相撞，质量和气体为什么不在一处",
     },
     {
       url: "/cosmology/knowledge-base/致密天体--x-ray-binaries",
@@ -22675,15 +22789,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--shapley-curtis-1920",
-      title: "1920 沙普利–柯蒂斯辩论：大银河与岛宇宙怎样在史密森被写成两套账",
+      title: "1920 年大辩论：银河有多大，旋涡星云是不是别的星系",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--supernova-acceleration-1998",
-      title: "1998–1999：两支 Ia 型超新星样本怎样把加速写进哈勃图",
+      title: "1998–1999 年：两组超新星怎样说明宇宙在加速膨胀",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--slipher-1912-nebular-redshifts",
-      title: "斯莱弗 1912：洛威尔 24 英寸镜上的星云视向速度",
+      title: "斯莱弗 1912：第一次量出旋涡星云跑得有多快",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--宇宙距离阶梯",
@@ -22719,7 +22833,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/cosmology/knowledge-base/宇宙学观测--leavitt-1912-period-luminosity": [
     {
       url: "/cosmology/knowledge-base/宇宙学观测--shapley-curtis-1920",
-      title: "1920 沙普利–柯蒂斯辩论：大银河与岛宇宙怎样在史密森被写成两套账",
+      title: "1920 年大辩论：银河有多大，旋涡星云是不是别的星系",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--hubble-1929-velocity-distance",
@@ -22727,7 +22841,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--slipher-1912-nebular-redshifts",
-      title: "斯莱弗 1912：洛威尔 24 英寸镜上的星云视向速度",
+      title: "斯莱弗 1912：第一次量出旋涡星云跑得有多快",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--宇宙距离阶梯",
@@ -22751,7 +22865,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/cosmology/knowledge-base/宇宙学观测--shapley-curtis-1920": [
     {
       url: "/cosmology/knowledge-base/宇宙学观测--slipher-1912-nebular-redshifts",
-      title: "斯莱弗 1912：洛威尔 24 英寸镜上的星云视向速度",
+      title: "斯莱弗 1912：第一次量出旋涡星云跑得有多快",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--宇宙距离阶梯",
@@ -22883,7 +22997,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--霍尔姆德尔喇叭天线",
-      title: "霍尔姆德尔喇叭：消不掉的 3.5 K 怎样被写成天线温度",
+      title: "霍尔姆德尔的喇叭天线：两位射电天文学家怎样测到宇宙的余温",
     },
   ],
   "/cosmology/knowledge-base/宇宙学观测--大型巡天SDSS与DESI": [
@@ -23007,7 +23121,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/cosmology/knowledge-base/宇宙学观测--天文光谱学方法": [
     {
       url: "/chemistry/milestones/bunsen-kirchhoff-1860-cesium",
-      title: "本生与基尔霍夫一八六〇年的铯：棱镜分光镜怎样用天蓝色谱线认出第一种新元素",
+      title: "本生与基尔霍夫 1860：两条蓝线，揭示一种新元素",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--光学望远镜",
@@ -23023,7 +23137,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--slipher-1912-nebular-redshifts",
-      title: "斯莱弗 1912：洛威尔 24 英寸镜上的星云视向速度",
+      title: "斯莱弗 1912：第一次量出旋涡星云跑得有多快",
     },
     {
       url: "/cosmology/knowledge-base/天体生物学--habitable-worlds-observatory",
@@ -23041,7 +23155,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--shapley-curtis-1920",
-      title: "1920 沙普利–柯蒂斯辩论：大银河与岛宇宙怎样在史密森被写成两套账",
+      title: "1920 年大辩论：银河有多大，旋涡星云是不是别的星系",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--hubble-1929-velocity-distance",
@@ -23131,7 +23245,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--霍尔姆德尔喇叭天线",
-      title: "霍尔姆德尔喇叭：消不掉的 3.5 K 怎样被写成天线温度",
+      title: "霍尔姆德尔的喇叭天线：两位射电天文学家怎样测到宇宙的余温",
     },
     {
       url: "/cosmology/knowledge-base/致密天体--pulsar-timing-array",
@@ -23189,7 +23303,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--bullet-cluster-2006",
-      title: "子弹星系团 1E 0657-558：2006 年质量峰与气体峰的错位",
+      title: "子弹星系团：两团星系相撞，质量和气体为什么不在一处",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学前沿--S8结构增长张力",
@@ -23547,7 +23661,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--霍尔姆德尔喇叭天线",
-      title: "霍尔姆德尔喇叭：消不掉的 3.5 K 怎样被写成天线温度",
+      title: "霍尔姆德尔的喇叭天线：两位射电天文学家怎样测到宇宙的余温",
     },
     {
       url: "/universe-physics/knowledge-base/经典物理--simple-harmonic-motion",
@@ -24333,7 +24447,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--bullet-cluster-2006",
-      title: "子弹星系团 1E 0657-558：2006 年质量峰与气体峰的错位",
+      title: "子弹星系团：两团星系相撞，质量和气体为什么不在一处",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--X射线天文学",
@@ -24343,7 +24457,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/cosmology/knowledge-base/星系天文学--milky-way-structure": [
     {
       url: "/cosmology/knowledge-base/宇宙学观测--shapley-curtis-1920",
-      title: "1920 沙普利–柯蒂斯辩论：大银河与岛宇宙怎样在史密森被写成两套账",
+      title: "1920 年大辩论：银河有多大，旋涡星云是不是别的星系",
     },
     {
       url: "/cosmology/knowledge-base/天体生物学--fermi-paradox",
@@ -24373,7 +24487,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/cosmology/knowledge-base/星系天文学--spiral-galaxies": [
     {
       url: "/cosmology/knowledge-base/宇宙学观测--shapley-curtis-1920",
-      title: "1920 沙普利–柯蒂斯辩论：大银河与岛宇宙怎样在史密森被写成两套账",
+      title: "1920 年大辩论：银河有多大，旋涡星云是不是别的星系",
     },
     {
       url: "/cosmology/knowledge-base/星系天文学--哈勃星系形态序列",
@@ -24581,7 +24695,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/cosmology/knowledge-base/暗物质与暗能量": [
     {
       url: "/cosmology/knowledge-base/宇宙学观测--supernova-acceleration-1998",
-      title: "1998–1999：两支 Ia 型超新星样本怎样把加速写进哈勃图",
+      title: "1998–1999 年：两组超新星怎样说明宇宙在加速膨胀",
     },
     {
       url: "/cosmology/knowledge-base/星系天文学--dark-matter-halo",
@@ -24593,7 +24707,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--bullet-cluster-2006",
-      title: "子弹星系团 1E 0657-558：2006 年质量峰与气体峰的错位",
+      title: "子弹星系团：两团星系相撞，质量和气体为什么不在一处",
     },
   ],
   "/cosmology/knowledge-base/活动星系核与类星体": [
@@ -25203,7 +25317,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/earth-science/climate-risks/compound-climate-risks": [
     {
       url: "/engineering/frontiers/banqiao-1975-cascade",
-      title: "板桥：不是坝肩岩体，也不是第一次蓄水的管涌",
+      title: "1975 年板桥溃坝：一场暴雨怎样冲垮一整串水库",
     },
     {
       url: "/economics/concepts/marginal-analysis",
@@ -25415,7 +25529,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/columbia-sts-107",
-      title: "哥伦比亚号：左翼前缘，不是低温O形圈",
+      title: "哥伦比亚号 2003：一块泡沫怎样毁掉一架航天飞机",
     },
     {
       url: "/chemistry/concepts/functional-groups",
@@ -25443,7 +25557,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/ramsay-rayleigh-1894-argon",
-      title: "瑞利与拉姆齐一八九四年的氩：两份氮的密度差怎样逼出一种不进化合的气体",
+      title: "瑞利与拉姆齐 1894：称出来的新元素氩",
     },
     {
       url: "/cosmology/knowledge-base/星系天文学--elliptical-galaxies",
@@ -25585,7 +25699,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/kekule-1865-benzene",
-      title: "凯库勒一八六五年的苯环：公报上的六元连通式",
+      title: "凯库勒 1865：六个碳原子首尾相连，苯环的想法怎样提出",
     },
     {
       url: "/anthropology/prehistory-and-archaeology/archaeological-dating",
@@ -25597,7 +25711,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/kroto-1985-buckminsterfullerene",
-      title: "克罗托一九八五年的碳六十：质谱峰与截角二十面体",
+      title: "克罗托 1985：从一个质谱峰，猜出足球形状的碳分子",
     },
     {
       url: "/life-science/scientists/margulis",
@@ -26063,7 +26177,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/material-culture/landscape-and-dwelling",
-      title: "景观与居住",
+      title: "景观与居住：一片土地怎样变成人们生活的地方",
     },
     {
       url: "/anthropology/prehistory-and-archaeology/archaeological-dating",
@@ -26087,7 +26201,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/soddy-1913-isotope",
-      title: "索迪 1913：放射链上化学无法分开的物种怎样被写成同位素",
+      title: "索迪 1913：同一种元素，原子可以有不同的重量",
     },
     {
       url: "/chemistry/substances/noble-gases",
@@ -26125,7 +26239,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
-      title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
+      title: "玻恩–奥本海默 1927：原子核很慢，电子很快，可以分开来算",
     },
     {
       url: "/economics/policy-analyses/british-columbia-carbon-tax",
@@ -26323,7 +26437,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/prehistory-and-archaeology/cities-and-early-states",
-      title: "城市与早期国家",
+      title: "城市与早期国家：四座古城，四种不同的道路",
     },
     {
       url: "/earth-science/concepts/geodesy-and-geoid",
@@ -26363,7 +26477,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/material-culture/landscape-and-dwelling",
-      title: "景观与居住",
+      title: "景观与居住：一片土地怎样变成人们生活的地方",
     },
     {
       url: "/anthropology/material-culture/marshallese-stick-charts-before-sea",
@@ -26535,7 +26649,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/earth-science/concepts/minerals": [
     {
       url: "/chemistry/milestones/bunsen-kirchhoff-1860-cesium",
-      title: "本生与基尔霍夫一八六〇年的铯：棱镜分光镜怎样用天蓝色谱线认出第一种新元素",
+      title: "本生与基尔霍夫 1860：两条蓝线，揭示一种新元素",
     },
     {
       url: "/earth-science/concepts/mineral-is-not-a-rock",
@@ -26543,11 +26657,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/curie-1898-polonium-radium",
-      title: "居里 1898：沥青铀矿里比铀更活的部分怎样被写成钋与镭",
+      title: "居里 1898：矿石比铀还“活跃”，由此找到钋和镭",
     },
     {
       url: "/chemistry/methods/thermal-analysis",
-      title: "热分析：称量温度，读取物质的相变与分解",
+      title: "热分析：一边加热，一边测量物质的变化",
     },
     {
       url: "/cosmology/knowledge-base/恒星物理--stellar-populations",
@@ -26577,11 +26691,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/earth-science/concepts/ocean-acidification": [
     {
       url: "/chemistry/milestones/bronsted-lowry-1923",
-      title: "布朗斯特–劳里 1923：酸给出质子、碱接住质子怎样被写成定义",
+      title: "布朗斯特–劳里 1923：酸给出质子，碱接受质子",
     },
     {
       url: "/chemistry/milestones/debye-huckel-1923",
-      title: "德拜–休克尔 1923：离子氛怎样把强电解质的电导亏损改记成远程静电",
+      title: "德拜–休克尔 1923：盐完全电离了，为什么溶液还是“不够数”",
     },
     {
       url: "/life-science/timeline/permian-extinction",
@@ -26729,7 +26843,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/material-culture/landscape-and-dwelling",
-      title: "景观与居住",
+      title: "景观与居住：一片土地怎样变成人们生活的地方",
     },
     {
       url: "/life-science/species/meganeuropsis",
@@ -26849,7 +26963,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/material-culture/landscape-and-dwelling",
-      title: "景观与居住",
+      title: "景观与居住：一片土地怎样变成人们生活的地方",
     },
     {
       url: "/anthropology/prehistory-and-archaeology/human-dispersals-and-fossils",
@@ -26935,7 +27049,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/material-culture/landscape-and-dwelling",
-      title: "景观与居住",
+      title: "景观与居住：一片土地怎样变成人们生活的地方",
     },
     {
       url: "/sociology/methods/where-a-migrant-worker-crosses-the-line",
@@ -27453,7 +27567,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/earth-science/events/kelvin-and-the-age-of-the-earth": [
     {
       url: "/chemistry/milestones/soddy-1913-isotope",
-      title: "索迪 1913：放射链上化学无法分开的物种怎样被写成同位素",
+      title: "索迪 1913：同一种元素，原子可以有不同的重量",
     },
   ],
   "/earth-science/events/lisbon-1755": [
@@ -27501,7 +27615,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/earth-science/events/tohoku-2011": [
     {
       url: "/engineering/frontiers/chernobyl-1986-test",
-      title: "切尔诺贝利四号：惰转试验中的功率骤增",
+      title: "1986 年切尔诺贝利：一次安全试验怎样变成核电史上最严重的事故",
     },
     {
       url: "/engineering/civil/resilient-infrastructure",
@@ -28033,7 +28147,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/bunsen-kirchhoff-1860-cesium",
-      title: "本生与基尔霍夫一八六〇年的铯：棱镜分光镜怎样用天蓝色谱线认出第一种新元素",
+      title: "本生与基尔霍夫 1860：两条蓝线，揭示一种新元素",
     },
     {
       url: "/human-history/knowledge/文明--波斯",
@@ -28153,21 +28267,21 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/st-francis-dam-1928",
-      title: "圣弗朗西斯坝：东岸古滑坡，没有把重力坝证伪",
+      title: "圣弗朗西斯坝 1928：混凝土合格，山体却靠不住",
     },
     {
       url: "/engineering/frontiers/vaiont-1963",
-      title: "瓦伊昂：左岸滑进库里，站住的拱坝没有把库岸写成安全",
+      title: "瓦伊昂 1963：大坝没有倒，山却滑进了水库",
     },
   ],
   "/earth-science/processes/monsoon-systems": [
     {
-      url: "/human-history/knowledge/古典时期--非洲--阿克苏姆王国",
-      title: "阿克苏姆王国",
+      url: "/engineering/frontiers/banqiao-1975-cascade",
+      title: "1975 年板桥溃坝：一场暴雨怎样冲垮一整串水库",
     },
     {
-      url: "/engineering/frontiers/banqiao-1975-cascade",
-      title: "板桥：不是坝肩岩体，也不是第一次蓄水的管涌",
+      url: "/human-history/knowledge/古典时期--非洲--阿克苏姆王国",
+      title: "阿克苏姆王国",
     },
     {
       url: "/human-history/knowledge/远古时期--大洋洲--波利尼西亚航海",
@@ -28431,7 +28545,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/earth-science/processes/watershed-hydrology": [
     {
       url: "/engineering/frontiers/banqiao-1975-cascade",
-      title: "板桥：不是坝肩岩体，也不是第一次蓄水的管涌",
+      title: "1975 年板桥溃坝：一场暴雨怎样冲垮一整串水库",
     },
     {
       url: "/chemistry/substances/semiconductors-materials",
@@ -28525,7 +28639,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/earth-science/processes/weather-systems": [
     {
       url: "/engineering/frontiers/banqiao-1975-cascade",
-      title: "板桥：不是坝肩岩体，也不是第一次蓄水的管涌",
+      title: "1975 年板桥溃坝：一场暴雨怎样冲垮一整串水库",
     },
     {
       url: "/universe-physics/knowledge-base/物理学--多普勒效应与相对论多普勒",
@@ -28557,7 +28671,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/tay-bridge-1879",
-      title: "泰桥：风压没写进设计的铸铁斜撑",
+      title: "泰桥 1879：一座没有认真计算风力的大桥",
     },
     {
       url: "/earth-science/pioneers/vilhelm-bjerknes",
@@ -29262,10 +29376,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "资源出口国财政规则与主权财富基金（2026）",
     },
     {
-      url: "/computer-science/concepts/raii-versus-collection",
-      title: "资源获取即初始化不是垃圾回收",
-    },
-    {
       url: "/political-science/isms/libertarianism",
       title: "自由意志主义",
     },
@@ -29304,6 +29414,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/systems/postgresql-mvcc",
       title: "PostgreSQL 的 MVCC：读不阻塞写的代价",
+    },
+    {
+      url: "/computer-science/concepts/raii-versus-collection",
+      title: "RAII 与垃圾回收：用完的东西，谁来归还",
     },
     {
       url: "/computer-science/systems/redis-single-threaded",
@@ -30331,7 +30445,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wilt-chamberlain",
-      title: "威尔特·张伯伦",
+      title: "威尔特·张伯伦：自愿付钱看球，会不会打乱公正的分配？",
     },
     {
       url: "/philosophy/experiments/utility-monster",
@@ -30905,7 +31019,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/economics/concepts/market-failure-public-goods": [
     {
       url: "/medicine/events/salk-1954-polio-trial",
-      title: "1954 年美国脊髓灰质炎疫苗现场试验：观察现场与安慰剂对照并存的读出",
+      title: "1954 年脊髓灰质炎疫苗试验：两种对照方法为何同时使用",
     },
     {
       url: "/economics/policy-analyses/alaska-permanent-fund-dividend",
@@ -31569,7 +31683,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/unexpected-hanging",
-      title: "出乎意料的绞刑",
+      title: "出乎意料的绞刑：囚犯的推理错在哪里",
     },
     {
       url: "/computer-science/concepts/load-balancing",
@@ -32001,7 +32115,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/frontier/de-extinction",
-      title: "去灭绝——复活恐狼、猛犸与袋狼的工程与幻象",
+      title: "去灭绝：复活恐狼、猛犸与袋狼的工程与幻象",
     },
     {
       url: "/computer-science/algorithms/greedy-algorithms",
@@ -32076,16 +32190,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "智力可塑性之争：智商到底能不能被改变",
     },
     {
-      url: "/computer-science/concepts/raii-versus-collection",
-      title: "资源获取即初始化不是垃圾回收",
-    },
-    {
       url: "/arts/aesthetics/gates-central-park-walk",
       title: "走过中央公园的《门》，为什么要抬两次头",
     },
     {
       url: "/medicine/frontier/glp1-incretin-obesity",
       title: 'GLP-1 与肠促胰素：肥胖治疗从"减肥针"回到激素回路',
+    },
+    {
+      url: "/computer-science/concepts/raii-versus-collection",
+      title: "RAII 与垃圾回收：用完的东西，谁来归还",
     },
     {
       url: "/medicine/trial-analyses/select-semaglutide",
@@ -32873,7 +32987,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-1972-elimination-by-aspects",
-      title: "特沃斯基 1972：选择怎样被写成按方面的隐蔽逐次剔除",
+      title: "特沃斯基 1972：人怎样一步步删掉选项，直到只剩一个",
     },
     {
       url: "/political-science/institutions/ballot-to-seat-workshop",
@@ -32925,7 +33039,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/gray-1978-two-phase-commit",
-      title: "Gray 1978：两阶段提交怎样把多处改动收成提交或中止",
+      title: "Gray 1978 与两阶段提交：几台机器怎样做到要么都改，要么都不改",
     },
   ],
   "/economics/concepts/sovereign-debt": [
@@ -33719,7 +33833,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/karlsruhe-cannizzaro-atomic-weights",
-      title: "卡尔斯鲁厄 1860：坎尼扎罗小册子怎样把原子量变成公共算法",
+      title: "卡尔斯鲁厄 1860：一次没有谈拢的会议，怎样让化学家用上同一套原子量",
     },
     {
       url: "/economics/concepts/nash-equilibrium",
@@ -33855,7 +33969,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wason-1960-2-4-6",
-      title: "沃森1960：规则是任意递增的三个数",
+      title: "沃森 1960：为什么很少有人猜中 2、4、6 的规则",
     },
     {
       url: "/psychology/debates/nature-vs-nurture",
@@ -34535,7 +34649,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/frontier/crispr-clinical-therapy",
-      title: "CRISPR 进入临床：当基因编辑第一次真正治好了一种病",
+      title: "CRISPR 进入临床：基因编辑第一次成为获批的疗法",
     },
   ],
   "/economics/knowledge-base/understanding-bubbles": [
@@ -35147,7 +35261,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/fitch-1963-knowability",
-      title: "菲奇可知性悖论",
+      title: "菲奇可知性悖论：凡真皆可知，就等于凡真皆已知吗？",
     },
     {
       url: "/political-science/concepts/civil-society",
@@ -35387,7 +35501,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/gilbert-lynch-2002-cap",
-      title: "Gilbert–Lynch 2002：异步网上原子寄存器无法既可用又抗分区",
+      title: "Gilbert–Lynch 2002：网络断开时，数据服务为什么不能既准确又有问必答",
     },
     {
       url: "/computer-science/systems/birman-1985-virtual-synchrony",
@@ -35395,7 +35509,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/kademlia-2002",
-      title: "Kademlia：XOR 距离上的 k-bucket，不是环上的手指",
+      title: "Kademlia：没有总目录，怎样在百万台电脑里找到一份数据",
     },
     {
       url: "/computer-science/systems/pastry-2001",
@@ -35403,7 +35517,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/shapiro-2011-crdts",
-      title: "Shapiro 2011：副本收敛是半格或可交换操作，不是共识协议",
+      title: "Shapiro 2011：各改各的，最后为什么还能一致",
     },
     {
       url: "/computer-science/systems/tapestry-2001",
@@ -35421,7 +35535,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/economics/theories/institutional-economics": [
     {
       url: "/computer-science/theory/saltzer-reed-clark-1984",
-      title: "1984年的端到端论证：萨尔策、里德与克拉克",
+      title: "1984 年的端到端论证：一项功能该放在网络里，还是放在两端",
     },
     {
       url: "/economics/policy-analyses/alaska-permanent-fund-dividend",
@@ -36125,7 +36239,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/education/assessment-and-equity/san-antonio-v-rodriguez-1973",
-      title: "罗德里格斯案：联邦宪法没有把教育写成基本权利",
+      title: "罗德里格斯案：教育是不是联邦宪法保护的基本权利",
     },
     {
       url: "/education/learning-foundations/perry-preschool-study",
@@ -36133,7 +36247,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/education/assessment-and-equity/serrano-v-priest-1971",
-      title: "塞拉诺诉普里斯特：学区房产没有被写成儿童的智力",
+      title: "塞拉诺诉普里斯特：孩子的教育该不该取决于街坊的房产",
     },
     {
       url: "/education/learning-foundations/what-is-learning",
@@ -36205,11 +36319,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/education/assessment-and-equity/funding-formulas-and-teachability": [
     {
       url: "/education/assessment-and-equity/san-antonio-v-rodriguez-1973",
-      title: "罗德里格斯案：联邦宪法没有把教育写成基本权利",
+      title: "罗德里格斯案：教育是不是联邦宪法保护的基本权利",
     },
     {
       url: "/education/assessment-and-equity/serrano-v-priest-1971",
-      title: "塞拉诺诉普里斯特：学区房产没有被写成儿童的智力",
+      title: "塞拉诺诉普里斯特：孩子的教育该不该取决于街坊的房产",
     },
     {
       url: "/education/comparison-and-policy/conditional-cash-and-enrollment",
@@ -36227,11 +36341,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/education/assessment-and-equity/san-antonio-v-rodriguez-1973",
-      title: "罗德里格斯案：联邦宪法没有把教育写成基本权利",
+      title: "罗德里格斯案：教育是不是联邦宪法保护的基本权利",
     },
     {
       url: "/education/assessment-and-equity/serrano-v-priest-1971",
-      title: "塞拉诺诉普里斯特：学区房产没有被写成儿童的智力",
+      title: "塞拉诺诉普里斯特：孩子的教育该不该取决于街坊的房产",
     },
   ],
   "/education/assessment-and-equity/how-paperwork-filters-student-aid": [
@@ -36261,7 +36375,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/education/assessment-and-equity/serrano-v-priest-1971",
-      title: "塞拉诺诉普里斯特：学区房产没有被写成儿童的智力",
+      title: "塞拉诺诉普里斯特：孩子的教育该不该取决于街坊的房产",
     },
   ],
   "/education/assessment-and-equity/serrano-v-priest-1971": [
@@ -36271,7 +36385,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/education/assessment-and-equity/san-antonio-v-rodriguez-1973",
-      title: "罗德里格斯案：联邦宪法没有把教育写成基本权利",
+      title: "罗德里格斯案：教育是不是联邦宪法保护的基本权利",
     },
   ],
   "/education/assessment-and-equity/validity-is-an-argument": [
@@ -36297,7 +36411,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/education/assessment-and-equity/serrano-v-priest-1971",
-      title: "塞拉诺诉普里斯特：学区房产没有被写成儿童的智力",
+      title: "塞拉诺诉普里斯特：孩子的教育该不该取决于街坊的房产",
     },
     {
       url: "/psychology/experiments/stroop-1935",
@@ -36502,6 +36616,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/sounds-and-signs/how-mandarin-puts-a-word-in-focus",
       title: "声调已经在分辨字音，普通话怎样再把一个词说重",
+    },
+    {
+      url: "/linguistics/methods-and-frontiers/conversation-transcription-casebook",
+      title: "同一段接站电话，两份转写各自承诺了什么",
     },
     {
       url: "/psychology/phenomena/reminders-and-delayed-intentions",
@@ -36819,11 +36937,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/education/assessment-and-equity/san-antonio-v-rodriguez-1973",
-      title: "罗德里格斯案：联邦宪法没有把教育写成基本权利",
+      title: "罗德里格斯案：教育是不是联邦宪法保护的基本权利",
     },
     {
       url: "/education/assessment-and-equity/serrano-v-priest-1971",
-      title: "塞拉诺诉普里斯特：学区房产没有被写成儿童的智力",
+      title: "塞拉诺诉普里斯特：孩子的教育该不该取决于街坊的房产",
     },
     {
       url: "/literature/reading-and-reception/sor-juana-letter-audiences",
@@ -36875,7 +36993,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/sociology/methods/freedom-summer-political-process-analysis",
-      title: "Freedom Summer 复核：谁去了密西西比，谁把机会写成组织",
+      title: "自由之夏复核：谁去了密西西比，为什么是他们",
     },
   ],
   "/education/learning-foundations/what-maths-teachers-need-to-notice": [
@@ -36901,7 +37019,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/quebec-bridge-1907-chord",
-      title: "魁北克桥：已经弯了的下弦杆，没有被当成数据",
+      title: "魁北克桥 1907：钢材弯了三周，停工的电报没有送到工地",
     },
     {
       url: "/engineering/frontiers/millennium-bridge-2000",
@@ -36910,6 +37028,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/frontiers/tacoma-narrows-and-the-textbook-error",
       title: "塔科马海峡大桥：一个错了半个世纪的教科书解释",
+    },
+    {
+      url: "/engineering/frontiers/tay-bridge-1879",
+      title: "泰桥 1879：一座没有认真计算风力的大桥",
     },
     {
       url: "/engineering/civil/railway-bridge-resonance",
@@ -37143,7 +37265,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/civil/skyscrapers": [
     {
       url: "/engineering/frontiers/citicorp-center-lemessurier",
-      title: "花旗中心：已经换过的螺栓，没有被写成倒塌",
+      title: "花旗中心 1978：一座住满人的摩天楼，怎样在夜里悄悄加固",
     },
     {
       url: "/engineering/energy/daylight-responsive-lighting",
@@ -37337,7 +37459,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/energy/hydro-power": [
     {
       url: "/engineering/frontiers/banqiao-1975-cascade",
-      title: "板桥：不是坝肩岩体，也不是第一次蓄水的管涌",
+      title: "1975 年板桥溃坝：一场暴雨怎样冲垮一整串水库",
     },
     {
       url: "/engineering/frontiers/brumadinho-2019-tailings",
@@ -37353,7 +37475,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/malpasset-1959",
-      title: "马尔帕塞：左岸片麻岩退出工作，薄拱没有站住",
+      title: "马尔帕塞 1959：混凝土没有错，托住大坝的岩石滑走了",
     },
     {
       url: "/engineering/civil/stormwater-peak-timing",
@@ -37361,25 +37483,25 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/st-francis-dam-1928",
-      title: "圣弗朗西斯坝：东岸古滑坡，没有把重力坝证伪",
+      title: "圣弗朗西斯坝 1928：混凝土合格，山体却靠不住",
     },
     {
       url: "/engineering/frontiers/teton-dam-1976",
-      title: "提顿坝：右岸流纹岩里的管涌，没有把土石坝证伪",
+      title: "提顿坝 1976：第一次蓄水，水从岩石裂缝里掏空了大坝",
     },
     {
       url: "/engineering/frontiers/vaiont-1963",
-      title: "瓦伊昂：左岸滑进库里，站住的拱坝没有把库岸写成安全",
+      title: "瓦伊昂 1963：大坝没有倒，山却滑进了水库",
     },
   ],
   "/engineering/energy/nuclear-power": [
     {
-      url: "/chemistry/concepts/nuclear-chemistry",
-      title: "核化学与放射化学",
+      url: "/engineering/frontiers/chernobyl-1986-test",
+      title: "1986 年切尔诺贝利：一次安全试验怎样变成核电史上最严重的事故",
     },
     {
-      url: "/engineering/frontiers/chernobyl-1986-test",
-      title: "切尔诺贝利四号：惰转试验中的功率骤增",
+      url: "/chemistry/concepts/nuclear-chemistry",
+      title: "核化学与放射化学",
     },
     {
       url: "/engineering/civil/resilient-infrastructure",
@@ -37387,7 +37509,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/three-mile-island-porv-indicator",
-      title: "三里岛：卡住的泄压阀与只显示指令的指示灯",
+      title: "三里岛 1979：阀门没有关上，指示灯却让人以为关上了",
     },
   ],
   "/engineering/energy/power-grid": [
@@ -37533,7 +37655,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/af447-2009-pitot",
-      title: "2009 年法航 447：空速不一致之后的自动化退出",
+      title: "2009 年法航 447：测速失灵一分钟，飞机为什么会坠入大西洋？",
     },
     {
       url: "/engineering/foundations/pump-acceptance-forensics",
@@ -38085,7 +38207,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1974",
-      title: "特沃斯基与卡尼曼 1974：不确定判断里的启发式怎样被写成可核对的偏差",
+      title: "特沃斯基与卡尼曼 1974：三种省力的判断办法，以及它们怎样让人出错",
     },
     {
       url: "/earth-science/event-analyses/glomar-challenger-1968-dsdp",
@@ -38105,7 +38227,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wickens-1970",
-      title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
+      title: "威肯斯 1970：换一类词，记忆为什么又变好了",
     },
     {
       url: "/earth-science/pioneers/vilhelm-bjerknes",
@@ -38113,7 +38235,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/waugh-norman-1965",
-      title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
+      title: "沃与诺曼 1965：刚听到的数字为什么转眼就忘",
     },
     {
       url: "/philosophy/experiments/hempel-ravens",
@@ -38285,11 +38407,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/tay-bridge-1879",
-      title: "泰桥：风压没写进设计的铸铁斜撑",
+      title: "泰桥 1879：一座没有认真计算风力的大桥",
     },
     {
       url: "/engineering/frontiers/titanic-1912-hull",
-      title: "泰坦尼克号船体：1912年调查写了什么，夏比试验又是后来的事",
+      title: "泰坦尼克号的船体：是冰山撞沉了它，还是钢板太脆？",
     },
     {
       url: "/engineering/civil/railway-bridge-resonance",
@@ -38305,11 +38427,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/silver-bridge-1967",
-      title: "银桥：销孔里那条看不见的裂纹，把北链写断",
+      title: "银桥 1967：一条三毫米深的裂纹，让整座桥一分钟内坠河",
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
-      title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
+      title: "I-35W 大桥 2007：一块太薄的钢板，怎样让整座桥坠入河中",
     },
   ],
   "/engineering/foundations/materials-strength": [
@@ -38395,7 +38517,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/hartford-civic-center-1978",
-      title: "哈特福德市政中心：积雪夜里塌下来的双向钢网架",
+      title: "哈特福德体育馆 1978：积雪没有超标，屋顶为什么还是塌了？",
     },
     {
       url: "/life-science/knowledge-base/生态学--how-sea-otters-slowed-salt-marsh-erosion",
@@ -38439,7 +38561,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/quebec-bridge-1907-chord",
-      title: "魁北克桥：已经弯了的下弦杆，没有被当成数据",
+      title: "魁北克桥 1907：钢材弯了三周，停工的电报没有送到工地",
     },
     {
       url: "/engineering/civil/skyscrapers",
@@ -38483,7 +38605,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/st-francis-dam-1928",
-      title: "圣弗朗西斯坝：东岸古滑坡，没有把重力坝证伪",
+      title: "圣弗朗西斯坝 1928：混凝土合格，山体却靠不住",
     },
     {
       url: "/life-science/species/hyracotherium",
@@ -38494,12 +38616,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "斯克内克塔迪号：码头上的断口怎样改变船用钢试验",
     },
     {
+      url: "/engineering/frontiers/titanic-1912-hull",
+      title: "泰坦尼克号的船体：是冰山撞沉了它，还是钢板太脆？",
+    },
+    {
       url: "/engineering/frontiers/challenger-o-ring-organizational-failure",
       title: "挑战者号事故：密封失效如何穿过组织防线",
     },
     {
       url: "/engineering/frontiers/vaiont-1963",
-      title: "瓦伊昂：左岸滑进库里，站住的拱坝没有把库岸写成安全",
+      title: "瓦伊昂 1963：大坝没有倒，山却滑进了水库",
     },
     {
       url: "/life-science/species/microraptor",
@@ -38519,7 +38645,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/silver-bridge-1967",
-      title: "银桥：销孔里那条看不见的裂纹，把北链写断",
+      title: "银桥 1967：一条三毫米深的裂纹，让整座桥一分钟内坠河",
     },
     {
       url: "/life-science/knowledge-base/植物生物学--why-raindrops-roll-dirt-off-lotus-leaves",
@@ -38539,7 +38665,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
-      title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
+      title: "I-35W 大桥 2007：一块太薄的钢板，怎样让整座桥坠入河中",
     },
   ],
   "/engineering/foundations/measurement-and-tolerance": [
@@ -38801,7 +38927,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/ramsay-rayleigh-1894-argon",
-      title: "瑞利与拉姆齐一八九四年的氩：两份氮的密度差怎样逼出一种不进化合的气体",
+      title: "瑞利与拉姆齐 1894：称出来的新元素氩",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--cesium-fountain-clock",
@@ -39085,17 +39211,17 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/therac-25",
-      title: "Therac-25：安全从硬件联锁挪进软件之后",
+      title: "Therac-25：把安全全部交给软件之后",
     },
   ],
   "/engineering/frontiers/banqiao-1975-cascade": [
     {
       url: "/engineering/frontiers/malpasset-1959",
-      title: "马尔帕塞：左岸片麻岩退出工作，薄拱没有站住",
+      title: "马尔帕塞 1959：混凝土没有错，托住大坝的岩石滑走了",
     },
     {
       url: "/engineering/frontiers/st-francis-dam-1928",
-      title: "圣弗朗西斯坝：东岸古滑坡，没有把重力坝证伪",
+      title: "圣弗朗西斯坝 1928：混凝土合格，山体却靠不住",
     },
     {
       url: "/engineering/energy/hydro-power",
@@ -39103,11 +39229,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/teton-dam-1976",
-      title: "提顿坝：右岸流纹岩里的管涌，没有把土石坝证伪",
+      title: "提顿坝 1976：第一次蓄水，水从岩石裂缝里掏空了大坝",
     },
     {
       url: "/engineering/frontiers/vaiont-1963",
-      title: "瓦伊昂：左岸滑进库里，站住的拱坝没有把库岸写成安全",
+      title: "瓦伊昂 1963：大坝没有倒，山却滑进了水库",
     },
   ],
   "/engineering/frontiers/bhopal-1984-mic": [
@@ -39117,7 +39243,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/flixborough-1974-bypass",
-      title: "弗利克斯伯勒：临时旁路没有把化工厂证伪",
+      title: "弗利克斯伯勒 1974：一段没有图纸的临时管道，炸毁了整座工厂",
     },
     {
       url: "/chemistry/methods/process-safety",
@@ -39149,11 +39275,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/frontiers/challenger-o-ring-organizational-failure": [
     {
       url: "/engineering/frontiers/flixborough-1974-bypass",
-      title: "弗利克斯伯勒：临时旁路没有把化工厂证伪",
+      title: "弗利克斯伯勒 1974：一段没有图纸的临时管道，炸毁了整座工厂",
     },
     {
       url: "/engineering/frontiers/columbia-sts-107",
-      title: "哥伦比亚号：左翼前缘，不是低温O形圈",
+      title: "哥伦比亚号 2003：一块泡沫怎样毁掉一架航天飞机",
     },
     {
       url: "/engineering/frontiers/engineering-ethics",
@@ -39161,7 +39287,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/citicorp-center-lemessurier",
-      title: "花旗中心：已经换过的螺栓，没有被写成倒塌",
+      title: "花旗中心 1978：一座住满人的摩天楼，怎样在夜里悄悄加固",
     },
     {
       url: "/engineering/frontiers/comet-water-tank-fatigue",
@@ -39169,11 +39295,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/quebec-bridge-1907-chord",
-      title: "魁北克桥：已经弯了的下弦杆，没有被当成数据",
+      title: "魁北克桥 1907：钢材弯了三周，停工的电报没有送到工地",
     },
     {
       url: "/engineering/frontiers/three-mile-island-porv-indicator",
-      title: "三里岛：卡住的泄压阀与只显示指令的指示灯",
+      title: "三里岛 1979：阀门没有关上，指示灯却让人以为关上了",
     },
     {
       url: "/engineering/frontiers/failure-analysis",
@@ -39197,15 +39323,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/hartford-civic-center-1978",
-      title: "哈特福德市政中心：积雪夜里塌下来的双向钢网架",
+      title: "哈特福德体育馆 1978：积雪没有超标，屋顶为什么还是塌了？",
     },
     {
       url: "/engineering/frontiers/ronan-point-1968",
-      title: "罗南角：被掀掉的承重翼墙，没有把高层证伪",
+      title: "罗南角 1968：一次煤气爆炸，为什么塌了二十二层楼的一角",
     },
     {
       url: "/engineering/frontiers/malpasset-1959",
-      title: "马尔帕塞：左岸片麻岩退出工作，薄拱没有站住",
+      title: "马尔帕塞 1959：混凝土没有错，托住大坝的岩石滑走了",
     },
     {
       url: "/engineering/civil/skyscrapers",
@@ -39213,27 +39339,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/st-francis-dam-1928",
-      title: "圣弗朗西斯坝：东岸古滑坡，没有把重力坝证伪",
+      title: "圣弗朗西斯坝 1928：混凝土合格，山体却靠不住",
     },
     {
       url: "/engineering/frontiers/tay-bridge-1879",
-      title: "泰桥：风压没写进设计的铸铁斜撑",
+      title: "泰桥 1879：一座没有认真计算风力的大桥",
     },
     {
       url: "/engineering/frontiers/teton-dam-1976",
-      title: "提顿坝：右岸流纹岩里的管涌，没有把土石坝证伪",
+      title: "提顿坝 1976：第一次蓄水，水从岩石裂缝里掏空了大坝",
     },
     {
       url: "/engineering/frontiers/vaiont-1963",
-      title: "瓦伊昂：左岸滑进库里，站住的拱坝没有把库岸写成安全",
+      title: "瓦伊昂 1963：大坝没有倒，山却滑进了水库",
     },
     {
       url: "/engineering/frontiers/silver-bridge-1967",
-      title: "银桥：销孔里那条看不见的裂纹，把北链写断",
+      title: "银桥 1967：一条三毫米深的裂纹，让整座桥一分钟内坠河",
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
-      title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
+      title: "I-35W 大桥 2007：一块太薄的钢板，怎样让整座桥坠入河中",
     },
   ],
   "/engineering/frontiers/columbia-sts-107": [
@@ -39269,7 +39395,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/silver-bridge-1967",
-      title: "银桥：销孔里那条看不见的裂纹，把北链写断",
+      title: "银桥 1967：一条三毫米深的裂纹，让整座桥一分钟内坠河",
     },
   ],
   "/engineering/frontiers/common-mode-failure": [
@@ -39320,24 +39446,28 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "1980年圣海伦斯火山的北坡为何先滑下",
     },
     {
+      url: "/engineering/frontiers/chernobyl-1986-test",
+      title: "1986 年切尔诺贝利：一次安全试验怎样变成核电史上最严重的事故",
+    },
+    {
       url: "/philosophy/concepts/moral-luck",
       title: "道德运气",
     },
     {
       url: "/engineering/frontiers/flixborough-1974-bypass",
-      title: "弗利克斯伯勒：临时旁路没有把化工厂证伪",
+      title: "弗利克斯伯勒 1974：一段没有图纸的临时管道，炸毁了整座工厂",
     },
     {
       url: "/engineering/frontiers/columbia-sts-107",
-      title: "哥伦比亚号：左翼前缘，不是低温O形圈",
+      title: "哥伦比亚号 2003：一块泡沫怎样毁掉一架航天飞机",
     },
     {
       url: "/engineering/frontiers/hartford-civic-center-1978",
-      title: "哈特福德市政中心：积雪夜里塌下来的双向钢网架",
+      title: "哈特福德体育馆 1978：积雪没有超标，屋顶为什么还是塌了？",
     },
     {
       url: "/engineering/frontiers/citicorp-center-lemessurier",
-      title: "花旗中心：已经换过的螺栓，没有被写成倒塌",
+      title: "花旗中心 1978：一座住满人的摩天楼，怎样在夜里悄悄加固",
     },
     {
       url: "/engineering/frontiers/hyatt-regency-walkway-collapse",
@@ -39345,19 +39475,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/quebec-bridge-1907-chord",
-      title: "魁北克桥：已经弯了的下弦杆，没有被当成数据",
+      title: "魁北克桥 1907：钢材弯了三周，停工的电报没有送到工地",
     },
     {
       url: "/engineering/frontiers/ronan-point-1968",
-      title: "罗南角：被掀掉的承重翼墙，没有把高层证伪",
+      title: "罗南角 1968：一次煤气爆炸，为什么塌了二十二层楼的一角",
     },
     {
       url: "/engineering/frontiers/malpasset-1959",
-      title: "马尔帕塞：左岸片麻岩退出工作，薄拱没有站住",
-    },
-    {
-      url: "/engineering/frontiers/chernobyl-1986-test",
-      title: "切尔诺贝利四号：惰转试验中的功率骤增",
+      title: "马尔帕塞 1959：混凝土没有错，托住大坝的岩石滑走了",
     },
     {
       url: "/engineering/machines/biomedical-engineering",
@@ -39365,19 +39491,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/st-francis-dam-1928",
-      title: "圣弗朗西斯坝：东岸古滑坡，没有把重力坝证伪",
+      title: "圣弗朗西斯坝 1928：混凝土合格，山体却靠不住",
     },
     {
       url: "/engineering/frontiers/tay-bridge-1879",
-      title: "泰桥：风压没写进设计的铸铁斜撑",
+      title: "泰桥 1879：一座没有认真计算风力的大桥",
     },
     {
       url: "/engineering/frontiers/titanic-1912-hull",
-      title: "泰坦尼克号船体：1912年调查写了什么，夏比试验又是后来的事",
+      title: "泰坦尼克号的船体：是冰山撞沉了它，还是钢板太脆？",
     },
     {
       url: "/engineering/frontiers/teton-dam-1976",
-      title: "提顿坝：右岸流纹岩里的管涌，没有把土石坝证伪",
+      title: "提顿坝 1976：第一次蓄水，水从岩石裂缝里掏空了大坝",
     },
     {
       url: "/engineering/frontiers/challenger-o-ring-organizational-failure",
@@ -39385,15 +39511,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/vaiont-1963",
-      title: "瓦伊昂：左岸滑进库里，站住的拱坝没有把库岸写成安全",
+      title: "瓦伊昂 1963：大坝没有倒，山却滑进了水库",
     },
     {
       url: "/engineering/frontiers/silver-bridge-1967",
-      title: "银桥：销孔里那条看不见的裂纹，把北链写断",
+      title: "银桥 1967：一条三毫米深的裂纹，让整座桥一分钟内坠河",
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
-      title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
+      title: "I-35W 大桥 2007：一块太薄的钢板，怎样让整座桥坠入河中",
     },
   ],
   "/engineering/frontiers/failure-analysis": [
@@ -39406,12 +39532,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "1990 年哈勃主镜：精确地做成了错误的形状",
     },
     {
-      url: "/engineering/frontiers/boeing-737-max-mcas",
-      title: "737 MAX的机动特性增强系统：单侧迎角与事后才重估的权限",
-    },
-    {
       url: "/engineering/foundations/factor-of-safety-is-a-margin",
       title: "安全系数：比值、失效模式与概率不能混在一起",
+    },
+    {
+      url: "/engineering/frontiers/boeing-737-max-mcas",
+      title: "波音 737 MAX 两次空难：一个传感器怎样反复把机头压低",
     },
     {
       url: "/engineering/frontiers/megaprojects",
@@ -39427,7 +39553,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/flixborough-1974-bypass",
-      title: "弗利克斯伯勒：临时旁路没有把化工厂证伪",
+      title: "弗利克斯伯勒 1974：一段没有图纸的临时管道，炸毁了整座工厂",
+    },
+    {
+      url: "/engineering/frontiers/columbia-sts-107",
+      title: "哥伦比亚号 2003：一块泡沫怎样毁掉一架航天飞机",
     },
     {
       url: "/engineering/frontiers/common-mode-failure",
@@ -39435,7 +39565,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/hartford-civic-center-1978",
-      title: "哈特福德市政中心：积雪夜里塌下来的双向钢网架",
+      title: "哈特福德体育馆 1978：积雪没有超标，屋顶为什么还是塌了？",
     },
     {
       url: "/engineering/machines/aviation-engineering",
@@ -39443,7 +39573,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/citicorp-center-lemessurier",
-      title: "花旗中心：已经换过的螺栓，没有被写成倒塌",
+      title: "花旗中心 1978：一座住满人的摩天楼，怎样在夜里悄悄加固",
     },
     {
       url: "/engineering/frontiers/comet-water-tank-fatigue",
@@ -39463,7 +39593,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/quebec-bridge-1907-chord",
-      title: "魁北克桥：已经弯了的下弦杆，没有被当成数据",
+      title: "魁北克桥 1907：钢材弯了三周，停工的电报没有送到工地",
     },
     {
       url: "/computer-science/concepts/flow-versus-congestion-control",
@@ -39471,11 +39601,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/ronan-point-1968",
-      title: "罗南角：被掀掉的承重翼墙，没有把高层证伪",
+      title: "罗南角 1968：一次煤气爆炸，为什么塌了二十二层楼的一角",
     },
     {
       url: "/engineering/frontiers/malpasset-1959",
-      title: "马尔帕塞：左岸片麻岩退出工作，薄拱没有站住",
+      title: "马尔帕塞 1959：混凝土没有错，托住大坝的岩石滑走了",
     },
     {
       url: "/engineering/materials/fatigue-is-repeated-stress",
@@ -39487,7 +39617,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/st-francis-dam-1928",
-      title: "圣弗朗西斯坝：东岸古滑坡，没有把重力坝证伪",
+      title: "圣弗朗西斯坝 1928：混凝土合格，山体却靠不住",
     },
     {
       url: "/engineering/frontiers/liberty-ship-schenectady-brittle-fracture",
@@ -39499,15 +39629,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/tay-bridge-1879",
-      title: "泰桥：风压没写进设计的铸铁斜撑",
+      title: "泰桥 1879：一座没有认真计算风力的大桥",
     },
     {
       url: "/engineering/frontiers/titanic-1912-hull",
-      title: "泰坦尼克号船体：1912年调查写了什么，夏比试验又是后来的事",
+      title: "泰坦尼克号的船体：是冰山撞沉了它，还是钢板太脆？",
     },
     {
       url: "/engineering/frontiers/teton-dam-1976",
-      title: "提顿坝：右岸流纹岩里的管涌，没有把土石坝证伪",
+      title: "提顿坝 1976：第一次蓄水，水从岩石裂缝里掏空了大坝",
     },
     {
       url: "/engineering/frontiers/challenger-o-ring-organizational-failure",
@@ -39515,15 +39645,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/vaiont-1963",
-      title: "瓦伊昂：左岸滑进库里，站住的拱坝没有把库岸写成安全",
+      title: "瓦伊昂 1963：大坝没有倒，山却滑进了水库",
     },
     {
       url: "/engineering/frontiers/silver-bridge-1967",
-      title: "银桥：销孔里那条看不见的裂纹，把北链写断",
+      title: "银桥 1967：一条三毫米深的裂纹，让整座桥一分钟内坠河",
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
-      title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
+      title: "I-35W 大桥 2007：一块太薄的钢板，怎样让整座桥坠入河中",
     },
     {
       url: "/computer-science/systems/kubernetes-controller-pattern",
@@ -39561,7 +39691,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/frontiers/flixborough-1974-bypass": [
     {
       url: "/engineering/frontiers/bhopal-1984-mic",
-      title: "博帕尔：储罐泄漏不是一次把厂区炸平的爆炸",
+      title: "1984 年博帕尔毒气泄漏：几道安全屏障为什么同时失灵？",
     },
     {
       url: "/engineering/frontiers/engineering-ethics",
@@ -39573,7 +39703,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/seveso-1976-icmesa",
-      title: "塞维索一九七六年：梅达Icmesa反应器的泄压",
+      title: "塞维索 1976：一团白云怎样改变了欧洲的化工安全法规",
     },
   ],
   "/engineering/frontiers/hartford-civic-center-1978": [
@@ -39583,7 +39713,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/citicorp-center-lemessurier",
-      title: "花旗中心：已经换过的螺栓，没有被写成倒塌",
+      title: "花旗中心 1978：一座住满人的摩天楼，怎样在夜里悄悄加固",
     },
     {
       url: "/engineering/frontiers/hyatt-regency-walkway-collapse",
@@ -39603,27 +39733,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/frontiers/hyatt-regency-walkway-collapse": [
     {
       url: "/engineering/frontiers/hartford-civic-center-1978",
-      title: "哈特福德市政中心：积雪夜里塌下来的双向钢网架",
+      title: "哈特福德体育馆 1978：积雪没有超标，屋顶为什么还是塌了？",
     },
     {
       url: "/engineering/frontiers/citicorp-center-lemessurier",
-      title: "花旗中心：已经换过的螺栓，没有被写成倒塌",
+      title: "花旗中心 1978：一座住满人的摩天楼，怎样在夜里悄悄加固",
     },
     {
       url: "/engineering/frontiers/quebec-bridge-1907-chord",
-      title: "魁北克桥：已经弯了的下弦杆，没有被当成数据",
+      title: "魁北克桥 1907：钢材弯了三周，停工的电报没有送到工地",
     },
     {
       url: "/engineering/frontiers/ronan-point-1968",
-      title: "罗南角：被掀掉的承重翼墙，没有把高层证伪",
+      title: "罗南角 1968：一次煤气爆炸，为什么塌了二十二层楼的一角",
     },
     {
       url: "/engineering/frontiers/st-francis-dam-1928",
-      title: "圣弗朗西斯坝：东岸古滑坡，没有把重力坝证伪",
+      title: "圣弗朗西斯坝 1928：混凝土合格，山体却靠不住",
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
-      title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
+      title: "I-35W 大桥 2007：一块太薄的钢板，怎样让整座桥坠入河中",
     },
   ],
   "/engineering/frontiers/i35w-minneapolis-2007": [
@@ -39641,7 +39771,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/tay-bridge-1879",
-      title: "泰桥：风压没写进设计的铸铁斜撑",
+      title: "泰桥 1879：一座没有认真计算风力的大桥",
     },
   ],
   "/engineering/frontiers/kessler-cour-palais-1978": [
@@ -39661,17 +39791,17 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/titanic-1912-hull",
-      title: "泰坦尼克号船体：1912年调查写了什么，夏比试验又是后来的事",
+      title: "泰坦尼克号的船体：是冰山撞沉了它，还是钢板太脆？",
     },
     {
       url: "/engineering/frontiers/silver-bridge-1967",
-      title: "银桥：销孔里那条看不见的裂纹，把北链写断",
+      title: "银桥 1967：一条三毫米深的裂纹，让整座桥一分钟内坠河",
     },
   ],
   "/engineering/frontiers/malpasset-1959": [
     {
       url: "/engineering/frontiers/banqiao-1975-cascade",
-      title: "板桥：不是坝肩岩体，也不是第一次蓄水的管涌",
+      title: "1975 年板桥溃坝：一场暴雨怎样冲垮一整串水库",
     },
     {
       url: "/engineering/frontiers/engineering-ethics",
@@ -39684,6 +39814,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/energy/hydro-power",
       title: "水电与大坝：驯服河流的工程学",
+    },
+    {
+      url: "/engineering/frontiers/vaiont-1963",
+      title: "瓦伊昂 1963：大坝没有倒，山却滑进了水库",
     },
   ],
   "/engineering/frontiers/mars-climate-orbiter-1999": [
@@ -39711,7 +39845,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/tay-bridge-1879",
-      title: "泰桥：风压没写进设计的铸铁斜撑",
+      title: "泰桥 1879：一座没有认真计算风力的大桥",
     },
   ],
   "/engineering/frontiers/quebec-bridge-1907-chord": [
@@ -39721,19 +39855,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/hartford-civic-center-1978",
-      title: "哈特福德市政中心：积雪夜里塌下来的双向钢网架",
+      title: "哈特福德体育馆 1978：积雪没有超标，屋顶为什么还是塌了？",
     },
     {
       url: "/engineering/frontiers/citicorp-center-lemessurier",
-      title: "花旗中心：已经换过的螺栓，没有被写成倒塌",
+      title: "花旗中心 1978：一座住满人的摩天楼，怎样在夜里悄悄加固",
     },
     {
       url: "/engineering/frontiers/ronan-point-1968",
-      title: "罗南角：被掀掉的承重翼墙，没有把高层证伪",
+      title: "罗南角 1968：一次煤气爆炸，为什么塌了二十二层楼的一角",
     },
     {
       url: "/engineering/frontiers/malpasset-1959",
-      title: "马尔帕塞：左岸片麻岩退出工作，薄拱没有站住",
+      title: "马尔帕塞 1959：混凝土没有错，托住大坝的岩石滑走了",
     },
     {
       url: "/engineering/civil/bridges",
@@ -39741,23 +39875,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/tay-bridge-1879",
-      title: "泰桥：风压没写进设计的铸铁斜撑",
+      title: "泰桥 1879：一座没有认真计算风力的大桥",
     },
     {
       url: "/engineering/frontiers/teton-dam-1976",
-      title: "提顿坝：右岸流纹岩里的管涌，没有把土石坝证伪",
+      title: "提顿坝 1976：第一次蓄水，水从岩石裂缝里掏空了大坝",
     },
     {
       url: "/engineering/frontiers/vaiont-1963",
-      title: "瓦伊昂：左岸滑进库里，站住的拱坝没有把库岸写成安全",
+      title: "瓦伊昂 1963：大坝没有倒，山却滑进了水库",
     },
     {
       url: "/engineering/frontiers/silver-bridge-1967",
-      title: "银桥：销孔里那条看不见的裂纹，把北链写断",
+      title: "银桥 1967：一条三毫米深的裂纹，让整座桥一分钟内坠河",
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
-      title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
+      title: "I-35W 大桥 2007：一块太薄的钢板，怎样让整座桥坠入河中",
     },
   ],
   "/engineering/frontiers/ronan-point-1968": [
@@ -39775,7 +39909,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/st-francis-dam-1928",
-      title: "圣弗朗西斯坝：东岸古滑坡，没有把重力坝证伪",
+      title: "圣弗朗西斯坝 1928：混凝土合格，山体却靠不住",
     },
     {
       url: "/engineering/frontiers/failure-analysis",
@@ -39783,17 +39917,17 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/silver-bridge-1967",
-      title: "银桥：销孔里那条看不见的裂纹，把北链写断",
+      title: "银桥 1967：一条三毫米深的裂纹，让整座桥一分钟内坠河",
     },
   ],
   "/engineering/frontiers/safety-engineering": [
     {
-      url: "/engineering/frontiers/boeing-737-max-mcas",
-      title: "737 MAX的机动特性增强系统：单侧迎角与事后才重估的权限",
+      url: "/engineering/frontiers/bhopal-1984-mic",
+      title: "1984 年博帕尔毒气泄漏：几道安全屏障为什么同时失灵？",
     },
     {
-      url: "/engineering/frontiers/bhopal-1984-mic",
-      title: "博帕尔：储罐泄漏不是一次把厂区炸平的爆炸",
+      url: "/engineering/frontiers/boeing-737-max-mcas",
+      title: "波音 737 MAX 两次空难：一个传感器怎样反复把机头压低",
     },
     {
       url: "/engineering/frontiers/brumadinho-2019-tailings",
@@ -39801,7 +39935,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/flixborough-1974-bypass",
-      title: "弗利克斯伯勒：临时旁路没有把化工厂证伪",
+      title: "弗利克斯伯勒 1974：一段没有图纸的临时管道，炸毁了整座工厂",
     },
     {
       url: "/engineering/frontiers/common-mode-failure",
@@ -39809,7 +39943,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/citicorp-center-lemessurier",
-      title: "花旗中心：已经换过的螺栓，没有被写成倒塌",
+      title: "花旗中心 1978：一座住满人的摩天楼，怎样在夜里悄悄加固",
     },
     {
       url: "/engineering/frontiers/hyatt-regency-walkway-collapse",
@@ -39817,11 +39951,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/ronan-point-1968",
-      title: "罗南角：被掀掉的承重翼墙，没有把高层证伪",
+      title: "罗南角 1968：一次煤气爆炸，为什么塌了二十二层楼的一角",
     },
     {
       url: "/engineering/frontiers/three-mile-island-porv-indicator",
-      title: "三里岛：卡住的泄压阀与只显示指令的指示灯",
+      title: "三里岛 1979：阀门没有关上，指示灯却让人以为关上了",
     },
     {
       url: "/engineering/civil/tunnels-and-metro",
@@ -39865,7 +39999,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/therac-25",
-      title: "Therac-25：安全从硬件联锁挪进软件之后",
+      title: "Therac-25：把安全全部交给软件之后",
     },
   ],
   "/engineering/frontiers/silver-bridge-1967": [
@@ -39883,17 +40017,17 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/tay-bridge-1879",
-      title: "泰桥：风压没写进设计的铸铁斜撑",
+      title: "泰桥 1879：一座没有认真计算风力的大桥",
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
-      title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
+      title: "I-35W 大桥 2007：一块太薄的钢板，怎样让整座桥坠入河中",
     },
   ],
   "/engineering/frontiers/st-francis-dam-1928": [
     {
       url: "/engineering/frontiers/banqiao-1975-cascade",
-      title: "板桥：不是坝肩岩体，也不是第一次蓄水的管涌",
+      title: "1975 年板桥溃坝：一场暴雨怎样冲垮一整串水库",
     },
     {
       url: "/engineering/frontiers/engineering-ethics",
@@ -39905,7 +40039,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/malpasset-1959",
-      title: "马尔帕塞：左岸片麻岩退出工作，薄拱没有站住",
+      title: "马尔帕塞 1959：混凝土没有错，托住大坝的岩石滑走了",
     },
     {
       url: "/engineering/frontiers/failure-analysis",
@@ -39913,11 +40047,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/teton-dam-1976",
-      title: "提顿坝：右岸流纹岩里的管涌，没有把土石坝证伪",
+      title: "提顿坝 1976：第一次蓄水，水从岩石裂缝里掏空了大坝",
     },
     {
       url: "/engineering/frontiers/vaiont-1963",
-      title: "瓦伊昂：左岸滑进库里，站住的拱坝没有把库岸写成安全",
+      title: "瓦伊昂 1963：大坝没有倒，山却滑进了水库",
     },
   ],
   "/engineering/frontiers/tacoma-narrows-and-the-textbook-error": [
@@ -39931,15 +40065,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/tay-bridge-1879",
-      title: "泰桥：风压没写进设计的铸铁斜撑",
+      title: "泰桥 1879：一座没有认真计算风力的大桥",
     },
     {
       url: "/engineering/frontiers/silver-bridge-1967",
-      title: "银桥：销孔里那条看不见的裂纹，把北链写断",
+      title: "银桥 1967：一条三毫米深的裂纹，让整座桥一分钟内坠河",
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
-      title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
+      title: "I-35W 大桥 2007：一块太薄的钢板，怎样让整座桥坠入河中",
     },
   ],
   "/engineering/frontiers/tay-bridge-1879": [
@@ -39949,7 +40083,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/quebec-bridge-1907-chord",
-      title: "魁北克桥：已经弯了的下弦杆，没有被当成数据",
+      title: "魁北克桥 1907：钢材弯了三周，停工的电报没有送到工地",
     },
     {
       url: "/engineering/civil/bridges",
@@ -39961,13 +40095,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
-      title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
+      title: "I-35W 大桥 2007：一块太薄的钢板，怎样让整座桥坠入河中",
     },
   ],
   "/engineering/frontiers/teton-dam-1976": [
     {
       url: "/engineering/frontiers/banqiao-1975-cascade",
-      title: "板桥：不是坝肩岩体，也不是第一次蓄水的管涌",
+      title: "1975 年板桥溃坝：一场暴雨怎样冲垮一整串水库",
     },
     {
       url: "/engineering/frontiers/engineering-ethics",
@@ -39975,7 +40109,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/malpasset-1959",
-      title: "马尔帕塞：左岸片麻岩退出工作，薄拱没有站住",
+      title: "马尔帕塞 1959：混凝土没有错，托住大坝的岩石滑走了",
     },
     {
       url: "/engineering/frontiers/failure-analysis",
@@ -39988,16 +40122,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/engineering/frontiers/three-mile-island-porv-indicator": [
     {
+      url: "/engineering/frontiers/chernobyl-1986-test",
+      title: "1986 年切尔诺贝利：一次安全试验怎样变成核电史上最严重的事故",
+    },
+    {
       url: "/engineering/frontiers/af447-2009-pitot",
-      title: "2009 年法航 447：空速不一致之后的自动化退出",
+      title: "2009 年法航 447：测速失灵一分钟，飞机为什么会坠入大西洋？",
     },
     {
       url: "/engineering/energy/nuclear-power",
       title: "核电：临界、纵深防御与事故遗产",
-    },
-    {
-      url: "/engineering/frontiers/chernobyl-1986-test",
-      title: "切尔诺贝利四号：惰转试验中的功率骤增",
     },
     {
       url: "/engineering/machines/human-factors-engineering",
@@ -40013,7 +40147,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/frontiers/vaiont-1963": [
     {
       url: "/engineering/frontiers/banqiao-1975-cascade",
-      title: "板桥：不是坝肩岩体，也不是第一次蓄水的管涌",
+      title: "1975 年板桥溃坝：一场暴雨怎样冲垮一整串水库",
     },
     {
       url: "/engineering/frontiers/engineering-ethics",
@@ -40021,7 +40155,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/malpasset-1959",
-      title: "马尔帕塞：左岸片麻岩退出工作，薄拱没有站住",
+      title: "马尔帕塞 1959：混凝土没有错，托住大坝的岩石滑走了",
+    },
+    {
+      url: "/engineering/frontiers/st-francis-dam-1928",
+      title: "圣弗朗西斯坝 1928：混凝土合格，山体却靠不住",
     },
     {
       url: "/engineering/frontiers/failure-analysis",
@@ -40033,7 +40171,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/teton-dam-1976",
-      title: "提顿坝：右岸流纹岩里的管涌，没有把土石坝证伪",
+      title: "提顿坝 1976：第一次蓄水，水从岩石裂缝里掏空了大坝",
     },
   ],
   "/engineering/machines/accepting-a-lot-after-fifty-two-checks": [
@@ -40049,7 +40187,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/machines/automation-and-industry": [
     {
       url: "/engineering/frontiers/af447-2009-pitot",
-      title: "2009 年法航 447：空速不一致之后的自动化退出",
+      title: "2009 年法航 447：测速失灵一分钟，飞机为什么会坠入大西洋？",
     },
     {
       url: "/sociology/institutions/work-and-labor-organizations",
@@ -40067,7 +40205,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/machines/aviation-engineering": [
     {
       url: "/engineering/frontiers/af447-2009-pitot",
-      title: "2009 年法航 447：空速不一致之后的自动化退出",
+      title: "2009 年法航 447：测速失灵一分钟，飞机为什么会坠入大西洋？",
     },
     {
       url: "/earth-science/event-analyses/eyjafjallajokull-ash-crisis-2010",
@@ -40075,7 +40213,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/boeing-737-max-mcas",
-      title: "737 MAX的机动特性增强系统：单侧迎角与事后才重估的权限",
+      title: "波音 737 MAX 两次空难：一个传感器怎样反复把机头压低",
     },
     {
       url: "/mathematics/concepts/why-a-short-route-bends-on-a-world-map",
@@ -40101,7 +40239,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/machines/biomedical-engineering": [
     {
       url: "/medicine/technologies/hounsfield-1971-emi-ct",
-      title: "1971 年亨斯菲尔德：EMI 的第一次临床扫描，以及 1973 年的系统描述",
+      title: "亨斯菲尔德 1971：CT 第一次看清活人的大脑",
     },
   ],
   "/engineering/machines/computing-hardware": [
@@ -40151,7 +40289,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/machines/human-factors-engineering": [
     {
       url: "/engineering/frontiers/af447-2009-pitot",
-      title: "2009 年法航 447：空速不一致之后的自动化退出",
+      title: "2009 年法航 447：测速失灵一分钟，飞机为什么会坠入大西洋？",
     },
     {
       url: "/sociology/institutions/work-and-labor-organizations",
@@ -40183,7 +40321,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/three-mile-island-porv-indicator",
-      title: "三里岛：卡住的泄压阀与只显示指令的指示灯",
+      title: "三里岛 1979：阀门没有关上，指示灯却让人以为关上了",
     },
     {
       url: "/engineering/energy/daylight-responsive-lighting",
@@ -40385,7 +40523,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/three-mile-island-porv-indicator",
-      title: "三里岛：卡住的泄压阀与只显示指令的指示灯",
+      title: "三里岛 1979：阀门没有关上，指示灯却让人以为关上了",
     },
     {
       url: "/engineering/frontiers/liberty-ship-schenectady-brittle-fracture",
@@ -40483,7 +40621,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/columbia-sts-107",
-      title: "哥伦比亚号：左翼前缘，不是低温O形圈",
+      title: "哥伦比亚号 2003：一块泡沫怎样毁掉一架航天飞机",
     },
     {
       url: "/engineering/frontiers/kessler-cour-palais-1978",
@@ -40501,7 +40639,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/machines/systems-engineering": [
     {
       url: "/engineering/frontiers/af447-2009-pitot",
-      title: "2009 年法航 447：空速不一致之后的自动化退出",
+      title: "2009 年法航 447：测速失灵一分钟，飞机为什么会坠入大西洋？",
     },
     {
       url: "/engineering/energy/power-grid",
@@ -40563,7 +40701,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/machines/telecommunications-networks": [
     {
       url: "/computer-science/theory/saltzer-reed-clark-1984",
-      title: "1984年的端到端论证：萨尔策、里德与克拉克",
+      title: "1984 年的端到端论证：一项功能该放在网络里，还是放在两端",
     },
     {
       url: "/linguistics/sounds-and-signs/how-a-whistle-carries-a-sentence-across-a-valley",
@@ -40653,15 +40791,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/engineering/materials/chemical-engineering": [
     {
       url: "/engineering/frontiers/bhopal-1984-mic",
-      title: "博帕尔：储罐泄漏不是一次把厂区炸平的爆炸",
+      title: "1984 年博帕尔毒气泄漏：几道安全屏障为什么同时失灵？",
     },
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
     },
     {
       url: "/engineering/frontiers/flixborough-1974-bypass",
-      title: "弗利克斯伯勒：临时旁路没有把化工厂证伪",
+      title: "弗利克斯伯勒 1974：一段没有图纸的临时管道，炸毁了整座工厂",
     },
     {
       url: "/chemistry/milestones/haber-bosch-process",
@@ -40677,7 +40815,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/seveso-1976-icmesa",
-      title: "塞维索一九七六年：梅达Icmesa反应器的泄压",
+      title: "塞维索 1976：一团白云怎样改变了欧洲的化工安全法规",
     },
     {
       url: "/chemistry/frontier/chemical-recycling-plastics",
@@ -40703,7 +40841,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/ronan-point-1968",
-      title: "罗南角：被掀掉的承重翼墙，没有把高层证伪",
+      title: "罗南角 1968：一次煤气爆炸，为什么塌了二十二层楼的一角",
     },
     {
       url: "/engineering/civil/skyscrapers",
@@ -40715,7 +40853,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/st-francis-dam-1928",
-      title: "圣弗朗西斯坝：东岸古滑坡，没有把重力坝证伪",
+      title: "圣弗朗西斯坝 1928：混凝土合格，山体却靠不住",
     },
     {
       url: "/engineering/civil/building-thermal-bridges",
@@ -40959,6 +41097,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/engineering/frontier/hydrogen-direct-reduced-iron",
       title: "氢基直接还原铁：绿色钢铁卡在反应炉外的系统工程",
     },
+    {
+      url: "/engineering/frontiers/titanic-1912-hull",
+      title: "泰坦尼克号的船体：是冰山撞沉了它，还是钢板太脆？",
+    },
   ],
   "/engineering/materials/supply-chains": [
     {
@@ -41137,7 +41279,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/frontier/de-extinction",
-      title: "去灭绝——复活恐狼、猛犸与袋狼的工程与幻象",
+      title: "去灭绝：复活恐狼、猛犸与袋狼的工程与幻象",
     },
     {
       url: "/life-science/scientists/svante-paabo",
@@ -42313,7 +42455,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/human-history/knowledge/人物--达尔文": [
     {
       url: "/life-science/frontier/de-extinction",
-      title: "去灭绝——复活恐狼、猛犸与袋狼的工程与幻象",
+      title: "去灭绝：复活恐狼、猛犸与袋狼的工程与幻象",
     },
   ],
   "/human-history/knowledge/人物--释迦牟尼": [
@@ -42637,7 +42779,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/human-history/knowledge/人物--甘地",
@@ -43007,7 +43149,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
   ],
   "/human-history/knowledge/科学史--古代天文学": [
@@ -43253,7 +43395,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/graebe-liebermann-1868-alizarin",
-      title: "格雷贝与利贝曼一八六八年的茜素：蒽而非萘，以及第一种对打天然物的合成媒染染料",
+      title: "格雷贝与利贝曼 1868：从煤焦油里造出茜草的红色",
     },
     {
       url: "/economics/schools/classical-economics",
@@ -43667,7 +43809,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/prehistory-and-archaeology/cities-and-early-states",
-      title: "城市与早期国家",
+      title: "城市与早期国家：四座古城，四种不同的道路",
     },
     {
       url: "/anthropology/comparison-and-ethics/excavation-records",
@@ -43689,7 +43831,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/prehistory-and-archaeology/cities-and-early-states",
-      title: "城市与早期国家",
+      title: "城市与早期国家：四座古城，四种不同的道路",
     },
   ],
   "/human-history/source-analyses/rye-loans-in-weimar-germany": [
@@ -43931,7 +44073,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/titanic-1912-hull",
-      title: "泰坦尼克号船体：1912年调查写了什么，夏比试验又是后来的事",
+      title: "泰坦尼克号的船体：是冰山撞沉了它，还是钢板太脆？",
+    },
+    {
+      url: "/linguistics/methods-and-frontiers/conversation-transcription-casebook",
+      title: "同一段接站电话，两份转写各自承诺了什么",
     },
     {
       url: "/human-history/source-analyses/ur-copper-complaint",
@@ -43951,7 +44097,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/donnellan-1966-referring",
-      title: "指称与限定摹状词",
+      title: "指称与限定摹状词：同一句“史密斯的凶手”的两种用法",
     },
     {
       url: "/religion/secularization/religion-and-science",
@@ -44089,7 +44235,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/strawson-1964-intention-convention",
-      title: "言语行为中的意图与惯例",
+      title: "言语行为中的意图与惯例：一句“冰很薄”怎样成为警告",
     },
     {
       url: "/law/foundations/burden-of-proof-is-a-risk",
@@ -44475,7 +44621,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/seveso-1976-icmesa",
-      title: "塞维索一九七六年：梅达Icmesa反应器的泄压",
+      title: "塞维索 1976：一团白云怎样改变了欧洲的化工安全法规",
     },
     {
       url: "/economics/policy-analyses/india-rainfall-insurance-basis-risk",
@@ -44829,7 +44975,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/sociology/methods/freedom-summer-political-process-analysis",
-      title: "Freedom Summer 复核：谁去了密西西比，谁把机会写成组织",
+      title: "自由之夏复核：谁去了密西西比，为什么是他们",
     },
   ],
   "/law/judgment-analyses/carlill-v-carbolic-smoke-ball": [
@@ -45287,7 +45433,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/gray-1978-two-phase-commit",
-      title: "Gray 1978：两阶段提交怎样把多处改动收成提交或中止",
+      title: "Gray 1978 与两阶段提交：几台机器怎样做到要么都改，要么都不改",
     },
   ],
   "/law/private-law/fiduciary-duty-and-corporate-control": [
@@ -45319,7 +45465,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/graebe-liebermann-1868-alizarin",
-      title: "格雷贝与利贝曼一八六八年的茜素：蒽而非萘，以及第一种对打天然物的合成媒染染料",
+      title: "格雷贝与利贝曼 1868：从煤焦油里造出茜草的红色",
     },
     {
       url: "/life-science/knowledge-base/当代议题--合成生物学",
@@ -45335,7 +45481,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
-      title: "珀金一八五六年的苯胺紫：复活节失败的奎宁凑法与第一种商业合成染料",
+      title: "珀金 1856：想做抗疟药，却做出了一种紫色染料",
     },
     {
       url: "/arts/frontier/generative-art-authorship-provenance",
@@ -45505,13 +45651,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wilt-chamberlain",
-      title: "威尔特·张伯伦",
+      title: "威尔特·张伯伦：自愿付钱看球，会不会打乱公正的分配？",
     },
   ],
   "/law/private-law/tort-and-liability": [
     {
       url: "/engineering/frontiers/boeing-737-max-mcas",
-      title: "737 MAX的机动特性增强系统：单侧迎角与事后才重估的权限",
+      title: "波音 737 MAX 两次空难：一个传感器怎样反复把机头压低",
     },
     {
       url: "/law/private-law/law-and-economics",
@@ -45545,7 +45691,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/law/public-law/administrative-law": [
     {
       url: "/engineering/frontiers/bhopal-1984-mic",
-      title: "博帕尔：储罐泄漏不是一次把厂区炸平的爆炸",
+      title: "1984 年博帕尔毒气泄漏：几道安全屏障为什么同时失灵？",
     },
     {
       url: "/law/foundations/sources-of-law",
@@ -45557,7 +45703,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/columbia-sts-107",
-      title: "哥伦比亚号：左翼前缘，不是低温O形圈",
+      title: "哥伦比亚号 2003：一块泡沫怎样毁掉一架航天飞机",
     },
     {
       url: "/sociology/institutions/bureaucracy",
@@ -45565,7 +45711,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/hartford-civic-center-1978",
-      title: "哈特福德市政中心：积雪夜里塌下来的双向钢网架",
+      title: "哈特福德体育馆 1978：积雪没有超标，屋顶为什么还是塌了？",
     },
     {
       url: "/law/public-law/environmental-law",
@@ -45589,7 +45735,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/seveso-1976-icmesa",
-      title: "塞维索一九七六年：梅达Icmesa反应器的泄压",
+      title: "塞维索 1976：一团白云怎样改变了欧洲的化工安全法规",
     },
     {
       url: "/law/public-law/delegation-keeps-a-principle",
@@ -45597,11 +45743,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/tay-bridge-1879",
-      title: "泰桥：风压没写进设计的铸铁斜撑",
+      title: "泰桥 1879：一座没有认真计算风力的大桥",
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
-      title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
+      title: "I-35W 大桥 2007：一块太薄的钢板，怎样让整座桥坠入河中",
     },
   ],
   "/law/public-law/china-constitutional-development": [
@@ -45817,7 +45963,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wilt-chamberlain",
-      title: "威尔特·张伯伦",
+      title: "威尔特·张伯伦：自愿付钱看球，会不会打乱公正的分配？",
     },
   ],
   "/life-science/dialogues/darwin-wallace": [
@@ -45945,11 +46091,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/chargaff-1950-base-ratios",
-      title: "查加夫一九五〇年的碱基比：Experientia 短文里的物种表",
+      title: "查加夫 1950：不同生物的 DNA，碱基比例并不相同",
     },
     {
       url: "/life-science/knowledge-base/griffith-1928-transformation",
-      title: "格里菲斯 1928：转化的生物学读出",
+      title: "格里菲斯 1928：死细菌怎样改变了活细菌",
     },
     {
       url: "/life-science/knowledge-base/hershey-chase-1952",
@@ -45957,11 +46103,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/lederberg-tatum-1946-conjugation",
-      title: "莱德伯格–塔特姆 1946：选择平板上的原养型证明细菌会重组",
+      title: "莱德伯格–塔特姆 1946：细菌之间也会交换基因",
     },
     {
       url: "/life-science/knowledge-base/nirenberg-matthaei-1961-poly-u",
-      title: "尼伦伯格–马太：poly-U 怎样被数成苯丙氨酸",
+      title: "尼伦伯格与马太 1961：一条全是 U 的 RNA 怎样露出遗传密码的第一个线索",
     },
     {
       url: "/life-science/knowledge-base/进化机制--水平基因转移",
@@ -45983,7 +46129,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/lederberg-tatum-1946-conjugation",
-      title: "莱德伯格–塔特姆 1946：选择平板上的原养型证明细菌会重组",
+      title: "莱德伯格–塔特姆 1946：细菌之间也会交换基因",
     },
     {
       url: "/life-science/knowledge-base/morgan-1910-white-eye",
@@ -45991,7 +46137,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/nirenberg-matthaei-1961-poly-u",
-      title: "尼伦伯格–马太：poly-U 怎样被数成苯丙氨酸",
+      title: "尼伦伯格与马太 1961：一条全是 U 的 RNA 怎样露出遗传密码的第一个线索",
     },
     {
       url: "/life-science/knowledge-base/进化机制--水平基因转移",
@@ -46033,7 +46179,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/life-science/knowledge-base/griffith-1928-transformation": [
     {
       url: "/life-science/knowledge-base/lederberg-tatum-1946-conjugation",
-      title: "莱德伯格–塔特姆 1946：选择平板上的原养型证明细菌会重组",
+      title: "莱德伯格–塔特姆 1946：细菌之间也会交换基因",
     },
     {
       url: "/life-science/knowledge-base/avery-macleod-mccarty-transformation",
@@ -46081,7 +46227,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/mitchell-1961-chemiosmotic",
-      title: "米切尔1961：化学渗透是假说，不是已经量到的电位",
+      title: "米切尔 1961：细胞靠质子的落差制造能量",
     },
     {
       url: "/chemistry/concepts/bioenergetics-and-metabolism",
@@ -46095,7 +46241,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/life-science/knowledge-base/lederberg-tatum-1946-conjugation": [
     {
       url: "/life-science/knowledge-base/griffith-1928-transformation",
-      title: "格里菲斯 1928：转化的生物学读出",
+      title: "格里菲斯 1928：死细菌怎样改变了活细菌",
     },
     {
       url: "/life-science/scientists/pasteur",
@@ -46113,11 +46259,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/life-science/knowledge-base/luria-delbruck-fluctuation": [
     {
       url: "/life-science/knowledge-base/pasteur-swan-neck-flask",
-      title: "巴斯德鹅颈瓶：空气通过、尘埃留下",
+      title: "巴斯德的鹅颈瓶：空气可以进去，灰尘留在弯管里",
     },
     {
       url: "/life-science/knowledge-base/griffith-1928-transformation",
-      title: "格里菲斯 1928：转化的生物学读出",
+      title: "格里菲斯 1928：死细菌怎样改变了活细菌",
     },
     {
       url: "/life-science/knowledge-base/hershey-chase-1952",
@@ -46125,7 +46271,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/lederberg-tatum-1946-conjugation",
-      title: "莱德伯格–塔特姆 1946：选择平板上的原养型证明细菌会重组",
+      title: "莱德伯格–塔特姆 1946：细菌之间也会交换基因",
     },
     {
       url: "/life-science/knowledge-base/morgan-1910-white-eye",
@@ -46135,7 +46281,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/life-science/knowledge-base/meselson-stahl-replication": [
     {
       url: "/chemistry/milestones/chargaff-1950-base-ratios",
-      title: "查加夫一九五〇年的碱基比：Experientia 短文里的物种表",
+      title: "查加夫 1950：不同生物的 DNA，碱基比例并不相同",
     },
     {
       url: "/life-science/knowledge-base/okazaki-1968-fragments",
@@ -46151,7 +46297,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/nirenberg-matthaei-1961-poly-u",
-      title: "尼伦伯格–马太：poly-U 怎样被数成苯丙氨酸",
+      title: "尼伦伯格与马太 1961：一条全是 U 的 RNA 怎样露出遗传密码的第一个线索",
     },
     {
       url: "/life-science/knowledge-base/分子生物学--细胞周期与有丝分裂",
@@ -46187,7 +46333,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/life-science/knowledge-base/nirenberg-matthaei-1961-poly-u": [
     {
       url: "/life-science/knowledge-base/temin-baltimore-1970",
-      title: "特明与巴尔的摩1970：颗粒里的依赖RNA的DNA聚合酶",
+      title: "特明与巴尔的摩 1970：病毒怎样把 RNA 抄回 DNA",
     },
     {
       url: "/life-science/knowledge-base/分子生物学--中心法则与基因表达",
@@ -46207,7 +46353,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/life-science/knowledge-base/pasteur-swan-neck-flask": [
     {
       url: "/chemistry/milestones/pasteur-1848-tartaric",
-      title: "巴斯德一八四八年的酒石酸钠铵盐：半面晶面、镊子和相反的旋光",
+      title: "巴斯德 1848：用镊子分开的左右两种晶体",
     },
     {
       url: "/medicine/events/enders-1949-polio-culture",
@@ -46215,15 +46361,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/griffith-1928-transformation",
-      title: "格里菲斯 1928：转化的生物学读出",
+      title: "格里菲斯 1928：死细菌怎样改变了活细菌",
     },
     {
       url: "/medicine/events/landsteiner-1901-abo",
-      title: "兰德施泰纳 1901 正常人血凝集：血清使他人血球成团，以及后来称为 A、B、C 的分组",
+      title: "兰德施泰纳 1901：为什么有的人的血不能混在一起",
     },
     {
       url: "/medicine/events/lister-carbolic-1867",
-      title: "李斯特石炭酸：1867 年《柳叶刀》里的开放性骨折系列",
+      title: "李斯特 1867：用石炭酸保住开放性骨折病人的腿",
     },
     {
       url: "/life-science/scientists/pasteur",
@@ -46235,7 +46381,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/spontaneous-generation",
-      title: "自然发生说：两千年、三轮实验、一场被操纵的评奖",
+      title: "自然发生说：两千年、三轮实验、一场有争议的评奖",
     },
   ],
   "/life-science/knowledge-base/selection-drift-trajectory-diagnosis": [
@@ -46247,7 +46393,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/life-science/knowledge-base/spontaneous-generation": [
     {
       url: "/life-science/knowledge-base/pasteur-swan-neck-flask",
-      title: "巴斯德鹅颈瓶：空气通过、尘埃留下",
+      title: "巴斯德的鹅颈瓶：空气可以进去，灰尘留在弯管里",
     },
     {
       url: "/chemistry/milestones/miller-urey-experiment",
@@ -46255,7 +46401,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/wohler-urea-synthesis",
-      title: "维勒的尿素合成：氰酸铵怎样重排成可鉴定的晶体",
+      title: "维勒 1828：不用肾脏也能造出尿素",
     },
   ],
   "/life-science/knowledge-base/temin-baltimore-1970": [
@@ -46279,7 +46425,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/griffith-1928-transformation",
-      title: "格里菲斯 1928：转化的生物学读出",
+      title: "格里菲斯 1928：死细菌怎样改变了活细菌",
     },
     {
       url: "/universe-physics/knowledge-base/凝聚态物理--crystal-structure-bragg-diffraction",
@@ -46287,7 +46433,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/nirenberg-matthaei-1961-poly-u",
-      title: "尼伦伯格–马太：poly-U 怎样被数成苯丙氨酸",
+      title: "尼伦伯格与马太 1961：一条全是 U 的 RNA 怎样露出遗传密码的第一个线索",
     },
     {
       url: "/mathematics/concepts/knot-theory",
@@ -46307,7 +46453,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/staudinger-1920-macromolecules",
-      title: "施陶丁格 1920：高分子怎样被写成共价长链",
+      title: "施陶丁格 1920：塑料和橡胶原来是巨大的分子",
     },
     {
       url: "/life-science/scientists/svante-paabo",
@@ -46481,7 +46627,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/mitchell-1961-chemiosmotic",
-      title: "米切尔1961：化学渗透是假说，不是已经量到的电位",
+      title: "米切尔 1961：细胞靠质子的落差制造能量",
     },
     {
       url: "/chemistry/concepts/bioenergetics-and-metabolism",
@@ -46557,7 +46703,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/temin-baltimore-1970",
-      title: "特明与巴尔的摩1970：颗粒里的依赖RNA的DNA聚合酶",
+      title: "特明与巴尔的摩 1970：病毒怎样把 RNA 抄回 DNA",
     },
   ],
   "/life-science/knowledge-base/分子生物学--jacob-monod-1961": [
@@ -46571,7 +46717,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/temin-baltimore-1970",
-      title: "特明与巴尔的摩1970：颗粒里的依赖RNA的DNA聚合酶",
+      title: "特明与巴尔的摩 1970：病毒怎样把 RNA 抄回 DNA",
     },
     {
       url: "/life-science/knowledge-base/分子生物学--中心法则与基因表达",
@@ -46639,7 +46785,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/nirenberg-matthaei-1961-poly-u",
-      title: "尼伦伯格–马太：poly-U 怎样被数成苯丙氨酸",
+      title: "尼伦伯格与马太 1961：一条全是 U 的 RNA 怎样露出遗传密码的第一个线索",
     },
     {
       url: "/life-science/knowledge-base/生理学--生物钟与昼夜节律",
@@ -46647,7 +46793,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/temin-baltimore-1970",
-      title: "特明与巴尔的摩1970：颗粒里的依赖RNA的DNA聚合酶",
+      title: "特明与巴尔的摩 1970：病毒怎样把 RNA 抄回 DNA",
     },
     {
       url: "/computer-science/theory/information-theory",
@@ -46805,7 +46951,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/核物理--meitner-frisch-1938-fission",
-      title: "迈特纳与弗里施：怎样把哈恩的钡读成重核液滴分裂，而不是超铀元素",
+      title: "迈特纳与弗里施 1938：铀原子核原来会分成两半",
     },
     {
       url: "/philosophy/experiments/parfit-teletransport",
@@ -46818,16 +46964,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/life-science/knowledge-base/分子生物学--细胞膜与跨膜运输": [
     {
-      url: "/life-science/knowledge-base/hodgkin-huxley-1952",
-      title: "1952：霍奇金与赫胥黎怎样把膜电流写成钠、钾和漏电",
-    },
-    {
       url: "/life-science/knowledge-base/beadle-tatum-1941",
       title: "比德尔—塔特姆1941：把遗传差异对准代谢反应",
     },
     {
       url: "/medicine/diseases/cholera",
       title: "霍乱",
+    },
+    {
+      url: "/life-science/knowledge-base/hodgkin-huxley-1952",
+      title: "霍奇金与赫胥黎 1952：神经信号怎样由钠和钾产生",
     },
     {
       url: "/medicine/diseases/anxiety-disorders",
@@ -46843,7 +46989,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/mitchell-1961-chemiosmotic",
-      title: "米切尔1961：化学渗透是假说，不是已经量到的电位",
+      title: "米切尔 1961：细胞靠质子的落差制造能量",
     },
     {
       url: "/life-science/knowledge-base/生理学--内分泌系统与激素调节",
@@ -47023,7 +47169,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/fischer-1894-lock-and-key",
-      title: "费歇尔 1894：锁与钥匙说的是糖苷，不是药片",
+      title: "费歇尔 1894：酶认得分子的形状，就像锁认得钥匙",
     },
     {
       url: "/life-science/knowledge-base/分子生物学--photosynthesis",
@@ -47257,7 +47403,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/temin-baltimore-1970",
-      title: "特明与巴尔的摩1970：颗粒里的依赖RNA的DNA聚合酶",
+      title: "特明与巴尔的摩 1970：病毒怎样把 RNA 抄回 DNA",
     },
     {
       url: "/economics/case-studies/tulip-mania",
@@ -47847,7 +47993,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/mitchell-1961-chemiosmotic",
-      title: "米切尔1961：化学渗透是假说，不是已经量到的电位",
+      title: "米切尔 1961：细胞靠质子的落差制造能量",
     },
     {
       url: "/life-science/knowledge-base/生理学--内分泌系统与激素调节",
@@ -47935,7 +48081,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/spontaneous-generation",
-      title: "自然发生说：两千年、三轮实验、一场被操纵的评奖",
+      title: "自然发生说：两千年、三轮实验、一场有争议的评奖",
     },
   ],
   "/life-science/knowledge-base/进化专题--bee-dances-over-water": [
@@ -47965,7 +48111,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/life-science/knowledge-base/进化专题--动物行为与本能": [
     {
       url: "/philosophy/experiments/nagel-bat",
-      title: "内格尔的蝙蝠：成为某物是什么样子",
+      title: "内格尔的蝙蝠：做一只蝙蝠是什么感觉",
     },
     {
       url: "/universe-physics/knowledge-base/经典物理--声学与多普勒效应",
@@ -48021,13 +48167,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/life-science/knowledge-base/进化专题--飞行的进化": [
     {
       url: "/philosophy/experiments/nagel-bat",
-      title: "内格尔的蝙蝠：成为某物是什么样子",
+      title: "内格尔的蝙蝠：做一只蝙蝠是什么感觉",
     },
   ],
   "/life-science/knowledge-base/进化专题--驯化": [
     {
       url: "/chemistry/milestones/graebe-liebermann-1868-alizarin",
-      title: "格雷贝与利贝曼一八六八年的茜素：蒽而非萘，以及第一种对打天然物的合成媒染染料",
+      title: "格雷贝与利贝曼 1868：从煤焦油里造出茜草的红色",
     },
     {
       url: "/human-history/knowledge/远古时期--亚洲--黄河文明萌芽",
@@ -48295,7 +48441,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/griffith-1928-transformation",
-      title: "格里菲斯 1928：转化的生物学读出",
+      title: "格里菲斯 1928：死细菌怎样改变了活细菌",
     },
     {
       url: "/life-science/scientists/woese",
@@ -48307,7 +48453,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/lederberg-tatum-1946-conjugation",
-      title: "莱德伯格–塔特姆 1946：选择平板上的原养型证明细菌会重组",
+      title: "莱德伯格–塔特姆 1946：细菌之间也会交换基因",
     },
     {
       url: "/life-science/knowledge-base/进化机制--tree-of-life-phylogenetics",
@@ -48315,7 +48461,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/temin-baltimore-1970",
-      title: "特明与巴尔的摩1970：颗粒里的依赖RNA的DNA聚合酶",
+      title: "特明与巴尔的摩 1970：病毒怎样把 RNA 抄回 DNA",
     },
     {
       url: "/life-science/knowledge-base/生物技术--转基因",
@@ -48395,7 +48541,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/thinkers/dennett",
-      title: "丹尼尔·丹内特",
+      title: "丹尼尔·丹尼特",
     },
     {
       url: "/philosophy/thinkers/descartes",
@@ -48607,7 +48753,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/life-science/scientists/crick": [
     {
       url: "/chemistry/milestones/chargaff-1950-base-ratios",
-      title: "查加夫一九五〇年的碱基比：Experientia 短文里的物种表",
+      title: "查加夫 1950：不同生物的 DNA，碱基比例并不相同",
     },
     {
       url: "/computer-science/pioneers/dennis-ritchie",
@@ -48631,7 +48777,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/nirenberg-matthaei-1961-poly-u",
-      title: "尼伦伯格–马太：poly-U 怎样被数成苯丙氨酸",
+      title: "尼伦伯格与马太 1961：一条全是 U 的 RNA 怎样露出遗传密码的第一个线索",
     },
     {
       url: "/life-science/scientists/watson",
@@ -48809,11 +48955,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/lederberg-tatum-1946-conjugation",
-      title: "莱德伯格–塔特姆 1946：选择平板上的原养型证明细菌会重组",
+      title: "莱德伯格–塔特姆 1946：细菌之间也会交换基因",
     },
     {
       url: "/medicine/events/landsteiner-1901-abo",
-      title: "兰德施泰纳 1901 正常人血凝集：血清使他人血球成团，以及后来称为 A、B、C 的分组",
+      title: "兰德施泰纳 1901：为什么有的人的血不能混在一起",
     },
     {
       url: "/life-science/knowledge-base/morgan-1910-white-eye",
@@ -48821,13 +48967,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/nirenberg-matthaei-1961-poly-u",
-      title: "尼伦伯格–马太：poly-U 怎样被数成苯丙氨酸",
+      title: "尼伦伯格与马太 1961：一条全是 U 的 RNA 怎样露出遗传密码的第一个线索",
     },
   ],
   "/life-science/scientists/pasteur": [
     {
       url: "/life-science/knowledge-base/pasteur-swan-neck-flask",
-      title: "巴斯德鹅颈瓶：空气通过、尘埃留下",
+      title: "巴斯德的鹅颈瓶：空气可以进去，灰尘留在弯管里",
     },
     {
       url: "/chemistry/milestones/vitalism-and-its-long-death",
@@ -48835,15 +48981,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/lederberg-tatum-1946-conjugation",
-      title: "莱德伯格–塔特姆 1946：选择平板上的原养型证明细菌会重组",
+      title: "莱德伯格–塔特姆 1946：细菌之间也会交换基因",
     },
     {
       url: "/life-science/knowledge-base/nirenberg-matthaei-1961-poly-u",
-      title: "尼伦伯格–马太：poly-U 怎样被数成苯丙氨酸",
+      title: "尼伦伯格与马太 1961：一条全是 U 的 RNA 怎样露出遗传密码的第一个线索",
     },
     {
       url: "/life-science/knowledge-base/spontaneous-generation",
-      title: "自然发生说：两千年、三轮实验、一场被操纵的评奖",
+      title: "自然发生说：两千年、三轮实验、一场有争议的评奖",
     },
   ],
   "/life-science/scientists/svante-paabo": [
@@ -48863,7 +49009,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/life-science/scientists/watson": [
     {
       url: "/chemistry/milestones/chargaff-1950-base-ratios",
-      title: "查加夫一九五〇年的碱基比：Experientia 短文里的物种表",
+      title: "查加夫 1950：不同生物的 DNA，碱基比例并不相同",
     },
     {
       url: "/life-science/scientists/crick",
@@ -48875,11 +49021,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/lederberg-tatum-1946-conjugation",
-      title: "莱德伯格–塔特姆 1946：选择平板上的原养型证明细菌会重组",
+      title: "莱德伯格–塔特姆 1946：细菌之间也会交换基因",
     },
     {
       url: "/life-science/knowledge-base/nirenberg-matthaei-1961-poly-u",
-      title: "尼伦伯格–马太：poly-U 怎样被数成苯丙氨酸",
+      title: "尼伦伯格与马太 1961：一条全是 U 的 RNA 怎样露出遗传密码的第一个线索",
     },
     {
       url: "/life-science/scientists/jennifer-doudna",
@@ -48900,6 +49046,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/scientists/crick",
       title: "弗朗西斯·克里克",
+    },
+    {
+      url: "/life-science/scientists/margulis",
+      title: "林恩·马古利斯",
     },
     {
       url: "/life-science/knowledge-base/进化机制--tree-of-life-phylogenetics",
@@ -49070,16 +49220,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/life-science/species/neuron": [
     {
-      url: "/life-science/knowledge-base/hodgkin-huxley-1952",
-      title: "1952：霍奇金与赫胥黎怎样把膜电流写成钠、钾和漏电",
-    },
-    {
       url: "/universe-physics/knowledge-base/电磁学--capacitance-and-inductance",
       title: "电容与电感",
     },
     {
       url: "/arts/foundations/seeing-and-perception",
       title: "观看的机制：眼睛如何建构世界",
+    },
+    {
+      url: "/life-science/knowledge-base/hodgkin-huxley-1952",
+      title: "霍奇金与赫胥黎 1952：神经信号怎样由钠和钾产生",
     },
     {
       url: "/computer-science/frontier/ai-interpretability",
@@ -49263,7 +49413,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wittgenstein-beetle",
-      title: "甲虫盒子：私人对象在语言游戏中约去",
+      title: "甲虫盒子：谁也看不见别人的感觉，“痛”这个词怎么会有意义？",
     },
     {
       url: "/linguistics/methods-and-frontiers/experimental-pragmatics",
@@ -49505,7 +49655,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wickens-1970",
-      title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
+      title: "威肯斯 1970：换一类词，记忆为什么又变好了",
     },
     {
       url: "/linguistics/words-sentences-meaning/morphological-productivity",
@@ -49769,7 +49919,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/human-history/knowledge/文化交流--佛教东传",
@@ -50131,7 +50281,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-strawson-1956",
-      title: "为一条教条辩护",
+      title: "为一条教条辩护：说不清定义的区分，就是幻觉吗",
     },
     {
       url: "/life-science/knowledge-base/进化机制--物种形成",
@@ -50364,8 +50514,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "手语的空间语法",
     },
     {
+      url: "/linguistics/methods-and-frontiers/conversation-transcription-casebook",
+      title: "同一段接站电话，两份转写各自承诺了什么",
+    },
+    {
       url: "/philosophy/experiments/grice-strawson-1956",
-      title: "为一条教条辩护",
+      title: "为一条教条辩护：说不清定义的区分，就是幻觉吗",
     },
     {
       url: "/linguistics/words-sentences-meaning/when-an-answer-starts-before-the-question-ends",
@@ -50559,11 +50713,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
-      title: "说话人、语句与语词意义",
+      title: "说话人意义、语句意义与语词意义：一句话的意思从哪里来",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
-      title: "说话人意义与意图",
+      title: "说话人意义与意图：怎样才算“用一句话表示了某个意思”",
     },
     {
       url: "/philosophy/questions/did-anyone-go-round-the-squirrel",
@@ -50571,7 +50725,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
-      title: "意义",
+      title: "意义：斑点“意味着”麻疹，铃声“意味着”客满，差别在哪里",
     },
     {
       url: "/linguistics/words-sentences-meaning/pragmatics",
@@ -50582,6 +50736,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/good-coins-in-a-counterfeiters-purse",
       title: "安萨里为什么要从造假者的钱袋里找真金？",
+    },
+    {
+      url: "/linguistics/methods-and-frontiers/conversation-transcription-casebook",
+      title: "同一段接站电话，两份转写各自承诺了什么",
     },
     {
       url: "/linguistics/methods-and-frontiers/language-documentation-ethics",
@@ -50692,6 +50850,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/methods-and-frontiers/experimental-linguistics",
       title: "实验语言学与因果推断",
+    },
+    {
+      url: "/linguistics/methods-and-frontiers/conversation-transcription-casebook",
+      title: "同一段接站电话，两份转写各自承诺了什么",
     },
     {
       url: "/anthropology/comparison-and-ethics/collaborative-indigenous-archaeology",
@@ -51284,6 +51446,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "话语与篇章分析：句子以上的语言组织",
     },
     {
+      url: "/linguistics/methods-and-frontiers/conversation-transcription-casebook",
+      title: "同一段接站电话，两份转写各自承诺了什么",
+    },
+    {
       url: "/linguistics/words-sentences-meaning/pragmatics",
       title: "语用学：语境、意图与会话",
     },
@@ -51295,7 +51461,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-strawson-1956",
-      title: "为一条教条辩护",
+      title: "为一条教条辩护：说不清定义的区分，就是幻觉吗",
     },
     {
       url: "/linguistics/words-sentences-meaning/morphological-productivity",
@@ -51479,7 +51645,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1978-further-notes",
-      title: "会话含义的续论",
+      title: "会话含义续论：怎样检验一层意思是词义，还是听者推出来的",
     },
     {
       url: "/philosophy/concepts/who-apologizes-when-an-institution-says-we",
@@ -51491,11 +51657,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wittgenstein-beetle",
-      title: "甲虫盒子：私人对象在语言游戏中约去",
+      title: "甲虫盒子：谁也看不见别人的感觉，“痛”这个词怎么会有意义？",
     },
     {
       url: "/philosophy/experiments/searle-1975-indirect-speech-acts",
-      title: "间接言语行为",
+      title: "间接言语行为：为什么“你能递盐吗”是请求",
     },
     {
       url: "/earth-science/processes/what-a-forty-percent-rain-forecast-means",
@@ -51511,7 +51677,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/strawson-1950-on-referring",
-      title: "论指称",
+      title: "论指称：“法国国王很贤明”是真是假",
     },
     {
       url: "/human-history/source-analyses/vindolanda-birthday-two-hands",
@@ -51519,7 +51685,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1975-logic-and-conversation",
-      title: "逻辑与会话",
+      title: "逻辑与会话：没有说出口的意思，听者是怎样听出来的",
     },
     {
       url: "/psychology/phenomena/anchoring-bias",
@@ -51559,11 +51725,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
-      title: "说话人、语句与语词意义",
+      title: "说话人意义、语句意义与语词意义：一句话的意思从哪里来",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
-      title: "说话人意义与意图",
+      title: "说话人意义与意图：怎样才算“用一句话表示了某个意思”",
     },
     {
       url: "/literature/reading-and-reception/sor-juana-letter-audiences",
@@ -51618,6 +51784,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "宪政与分权",
     },
     {
+      url: "/literature/narrative-basics/ensemble-effect",
+      title: "小说怎样写活一群人？",
+    },
+    {
       url: "/literature/narrative-basics/narrative-point-of-view",
       title: "叙述视角",
     },
@@ -51631,7 +51801,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/strawson-1964-intention-convention",
-      title: "言语行为中的意图与惯例",
+      title: "言语行为中的意图与惯例：一句“冰很薄”怎样成为警告",
     },
     {
       url: "/literature/theory-and-method/fictional-page-reading-workshop",
@@ -51639,7 +51809,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
-      title: "意义",
+      title: "意义：斑点“意味着”麻疹，铃声“意味着”客满，差别在哪里",
     },
     {
       url: "/philosophy/questions/what-is-meaning",
@@ -51675,7 +51845,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/donnellan-1966-referring",
-      title: "指称与限定摹状词",
+      title: "指称与限定摹状词：同一句“史密斯的凶手”的两种用法",
     },
     {
       url: "/literature/poetics-and-form/free-indirect-style",
@@ -51781,7 +51951,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wittgenstein-beetle",
-      title: "甲虫盒子：私人对象在语言游戏中约去",
+      title: "甲虫盒子：谁也看不见别人的感觉，“痛”这个词怎么会有意义？",
     },
     {
       url: "/philosophy/experiments/quine-1951-two-dogmas",
@@ -51809,7 +51979,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/strawson-1950-on-referring",
-      title: "论指称",
+      title: "论指称：“法国国王很贤明”是真是假",
     },
     {
       url: "/philosophy/experiments/russell-1905-on-denoting",
@@ -51829,7 +51999,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1975-logic-and-conversation",
-      title: "逻辑与会话",
+      title: "逻辑与会话：没有说出口的意思，听者是怎样听出来的",
     },
     {
       url: "/political-science/thinkers/michael-walzer",
@@ -51881,11 +52051,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wickens-1970",
-      title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
+      title: "威肯斯 1970：换一类词，记忆为什么又变好了",
     },
     {
       url: "/philosophy/experiments/grice-strawson-1956",
-      title: "为一条教条辩护",
+      title: "为一条教条辩护：说不清定义的区分，就是幻觉吗",
     },
     {
       url: "/philosophy/experiments/hempel-ravens",
@@ -52722,6 +52892,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "虚构与假装相信",
     },
   ],
+  "/literature/narrative-basics/ensemble-effect": [
+    {
+      url: "/literature/narrative-basics/plot-character-conflict",
+      title: "情节、人物与冲突",
+    },
+    {
+      url: "/psychology/phenomena/judging-a-person-by-the-group",
+      title: "群像效应（二）看见一群人，就能看准其中一个吗？",
+    },
+    {
+      url: "/literature/narrative-basics/narrative-point-of-view",
+      title: "叙述视角",
+    },
+  ],
   "/literature/narrative-basics/fiction-and-make-believe": [
     {
       url: "/literature/narrative-basics/alice-unsigned-letter",
@@ -52774,6 +52958,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/cognition-and-memory/why-a-smooth-lecture-can-feel-like-learning",
       title: "下课时觉得全听懂了，为什么自己讲起来会卡住",
+    },
+    {
+      url: "/literature/narrative-basics/ensemble-effect",
+      title: "小说怎样写活一群人？",
     },
     {
       url: "/literature/theory-and-method/narratology",
@@ -53055,6 +53243,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/literature/reading-and-reception/douglass-writes-between-the-lines",
       title: "同一本习字簿，道格拉斯为什么只能写在行间？",
     },
+    {
+      url: "/literature/narrative-basics/ensemble-effect",
+      title: "小说怎样写活一群人？",
+    },
   ],
   "/literature/poetics-and-form/novel-as-a-form": [
     {
@@ -53290,6 +53482,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "戏剧文本与演出",
     },
     {
+      url: "/literature/narrative-basics/ensemble-effect",
+      title: "小说怎样写活一群人？",
+    },
+    {
       url: "/literature/theory-and-method/narratology",
       title: "叙事学",
     },
@@ -53484,6 +53680,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/world-traditions/east-and-southeast-asian-modern",
       title: "东亚与东南亚现代文学",
+    },
+    {
+      url: "/literature/narrative-basics/ensemble-effect",
+      title: "小说怎样写活一群人？",
     },
     {
       url: "/literature/poetics-and-form/novel-as-a-form",
@@ -54375,7 +54575,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/mathematics/theorems/ramsey-theorem",
-      title: "拉姆塞定理",
+      title: "拉姆齐定理",
     },
     {
       url: "/political-science/institutions/coalition-government",
@@ -54567,7 +54767,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/kademlia-2002",
-      title: "Kademlia：XOR 距离上的 k-bucket，不是环上的手指",
+      title: "Kademlia：没有总目录，怎样在百万台电脑里找到一份数据",
     },
     {
       url: "/computer-science/systems/pastry-2001",
@@ -54890,10 +55090,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/mathematics/concepts/differential-equation": [
     {
-      url: "/life-science/knowledge-base/hodgkin-huxley-1952",
-      title: "1952：霍奇金与赫胥黎怎样把膜电流写成钠、钾和漏电",
-    },
-    {
       url: "/philosophy/thinkers/parmenides",
       title: "巴门尼德",
     },
@@ -54940,6 +55136,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/恒星物理--stellar-structure-hydrostatic-equilibrium",
       title: "恒星结构与流体静力平衡",
+    },
+    {
+      url: "/life-science/knowledge-base/hodgkin-huxley-1952",
+      title: "霍奇金与赫胥黎 1952：神经信号怎样由钠和钾产生",
     },
     {
       url: "/engineering/machines/ball-screws-rolling-warm-positioning",
@@ -55401,7 +55601,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/hartford-civic-center-1978",
-      title: "哈特福德市政中心：积雪夜里塌下来的双向钢网架",
+      title: "哈特福德体育馆 1978：积雪没有超标，屋顶为什么还是塌了？",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--卡西米尔效应与真空能",
@@ -55594,10 +55794,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/mathematics/concepts/fourier-analysis": [
     {
-      url: "/medicine/technologies/hounsfield-1971-emi-ct",
-      title: "1971 年亨斯菲尔德：EMI 的第一次临床扫描，以及 1973 年的系统描述",
-    },
-    {
       url: "/earth-science/event-analyses/hays-imbrie-shackleton-1976",
       title: "1976年，两根南印度洋岩芯怎样显出冰期节奏",
     },
@@ -55676,6 +55872,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/应用物理--核磁共振成像MRI原理",
       title: "核磁共振成像MRI原理",
+    },
+    {
+      url: "/medicine/technologies/hounsfield-1971-emi-ct",
+      title: "亨斯菲尔德 1971：CT 第一次看清活人的大脑",
     },
     {
       url: "/cosmology/knowledge-base/恒星物理--star-formation",
@@ -55919,7 +56119,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/unexpected-hanging",
-      title: "出乎意料的绞刑",
+      title: "出乎意料的绞刑：囚犯的推理错在哪里",
     },
     {
       url: "/philosophy/thinkers/david-lewis",
@@ -56176,12 +56376,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "拉迪亚·珀尔曼",
     },
     {
-      url: "/mathematics/frontier/ramsey-and-combinatorics-progress",
-      title: "拉姆齐数与组合学的新工具",
+      url: "/mathematics/theorems/ramsey-theorem",
+      title: "拉姆齐定理",
     },
     {
-      url: "/mathematics/theorems/ramsey-theorem",
-      title: "拉姆塞定理",
+      url: "/mathematics/frontier/ramsey-and-combinatorics-progress",
+      title: "拉姆齐数与组合学的新工具",
     },
     {
       url: "/computer-science/theory/levin-1973-universal-search",
@@ -56357,7 +56557,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/kademlia-2002",
-      title: "Kademlia：XOR 距离上的 k-bucket，不是环上的手指",
+      title: "Kademlia：没有总目录，怎样在百万台电脑里找到一份数据",
     },
     {
       url: "/computer-science/systems/neo4j-property-graph",
@@ -56369,7 +56569,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/razborov-1985-monotone",
-      title: "Razborov 1985：单调电路怎样看不见团",
+      title: "Razborov 1985：不许说“不”的电路，要多大才能找出一个小圈子",
     },
     {
       url: "/computer-science/algorithms/sat-solving",
@@ -56733,7 +56933,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/dialogues/heisenberg-schrodinger",
-      title: "海森堡 vs 薛定谔：量子力学的两种诠释",
+      title: "海森堡 vs 薛定谔：电子究竟是什么？",
     },
     {
       url: "/universe-physics/knowledge-base/物理学--radiation-box-energy-momentum-ledger",
@@ -57443,7 +57643,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/fiat-shamir-1986",
-      title: "Fiat–Shamir 1986：把验证者的硬币换成哈希",
+      title: "Fiat–Shamir 1986：不说出秘密，也能证明你知道它",
     },
     {
       url: "/computer-science/algorithms/public-key-rsa",
@@ -57457,7 +57657,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/hartford-civic-center-1978",
-      title: "哈特福德市政中心：积雪夜里塌下来的双向钢网架",
+      title: "哈特福德体育馆 1978：积雪没有超标，屋顶为什么还是塌了？",
     },
     {
       url: "/cosmology/knowledge-base/恒星物理--hertzsprung-russell-diagram",
@@ -57655,7 +57855,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
-      title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
+      title: "I-35W 大桥 2007：一块太薄的钢板，怎样让整座桥坠入河中",
     },
   ],
   "/mathematics/concepts/ode": [
@@ -57693,10 +57893,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/mathematics/concepts/optimization": [
-    {
-      url: "/medicine/technologies/hounsfield-1971-emi-ct",
-      title: "1971 年亨斯菲尔德：EMI 的第一次临床扫描，以及 1973 年的系统描述",
-    },
     {
       url: "/economics/concepts/marginal-analysis",
       title: "边际分析",
@@ -57736,6 +57932,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/systems/transit-journeys-after-midnight",
       title: "过了午夜，末班车该查哪一天？",
+    },
+    {
+      url: "/medicine/technologies/hounsfield-1971-emi-ct",
+      title: "亨斯菲尔德 1971：CT 第一次看清活人的大脑",
     },
     {
       url: "/mathematics/mathematicians/hua-luogeng",
@@ -58281,7 +58481,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/ramsay-rayleigh-1894-argon",
-      title: "瑞利与拉姆齐一八九四年的氩：两份氮的密度差怎样逼出一种不进化合的气体",
+      title: "瑞利与拉姆齐 1894：称出来的新元素氩",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--cesium-fountain-clock",
@@ -58349,7 +58549,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-1972-elimination-by-aspects",
-      title: "特沃斯基 1972：选择怎样被写成按方面的隐蔽逐次剔除",
+      title: "特沃斯基 1972：人怎样一步步删掉选项，直到只剩一个",
     },
     {
       url: "/computer-science/algorithms/skip-lists",
@@ -58509,7 +58709,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/adleman-1978-bpp-ppoly",
-      title: "Adleman 1978：可放大的随机性怎样被多项式忠告替换",
+      title: "Adleman 1978：一串好硬币，可以代替所有的抛硬币",
     },
     {
       url: "/earth-science/frontier/ai-weather-climate-models",
@@ -58545,7 +58745,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/demers-1987-epidemic",
-      title: "Demers 1987：谣言与反熵怎样维护副本，不是 Dynamo",
+      title: "Demers 1987：让更新像流言一样传遍几百台服务器",
     },
     {
       url: "/life-science/knowledge-base/人体--DNA与遗传",
@@ -58553,7 +58753,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/dwork-lynch-stockmeyer-1988",
-      title: "Dwork–Lynch–Stockmeyer 1988：终将有界的延迟怎样让确定性共识可能",
+      title: "Dwork–Lynch–Stockmeyer 1988：网络只要迟早稳定，机器就能达成一致",
     },
     {
       url: "/computer-science/systems/dynamo-eventually-consistent",
@@ -58569,7 +58769,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/furst-saxe-sipser-1984",
-      title: "Furst–Saxe–Sipser 1984：常数深度电路怎样算不出奇偶性",
+      title: "Furst–Saxe–Sipser 1984：层数不多的电路，为什么数不出奇偶",
     },
     {
       url: "/computer-science/systems/gfs-2003",
@@ -58581,11 +58781,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/hastad-1986-small-depth",
-      title: "Håstad 1986：切换引理怎样把浅电路收成近乎最优的下界",
+      title: "Håstad 1986：层数太少的电路，连奇偶都要付出天价才能算",
     },
     {
       url: "/computer-science/theory/herlihy-moss-1993-tm",
-      title: "Herlihy–Moss 1993：事务内存怎样用体系结构支持无锁数据结构",
+      title: "Herlihy–Moss 1993：不用锁，让几处内存像一次改完那样更新",
     },
     {
       url: "/computer-science/systems/birman-1985-virtual-synchrony",
@@ -58597,7 +58797,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/kademlia-2002",
-      title: "Kademlia：XOR 距离上的 k-bucket，不是环上的手指",
+      title: "Kademlia：没有总目录，怎样在百万台电脑里找到一份数据",
     },
     {
       url: "/computer-science/systems/linux-scheduler-cfs-eevdf",
@@ -58613,7 +58813,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/nisan-wigderson-1994",
-      title: "Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试者的硬币",
+      title: "Nisan–Wigderson 1994：算不出来的函数，可以拿来冒充硬币",
     },
     {
       url: "/computer-science/systems/pastry-2001",
@@ -58649,11 +58849,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/terry-1994-session-guarantees",
-      title: "Terry 1994：会话保证怎样把弱一致副本写成客户视角",
+      title: "Terry 1994：换一台服务器，刚改的密码怎么就不对了",
     },
     {
       url: "/computer-science/theory/toda-1991",
-      title: "Toda 1991：多项式层次怎样被一次",
+      title: "Toda 1991：会数数，就能回答层层嵌套的“存在”与“任意”",
     },
     {
       url: "/computer-science/systems/v8-jit",
@@ -58661,7 +58861,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/valiant-vazirani-1986",
-      title: "Valiant–Vazirani 1986：唯一可满足性怎样被随机归约钉成和 SAT 一样硬",
+      title: "Valiant–Vazirani 1986：保证只有一个答案，题目会变容易吗",
     },
     {
       url: "/computer-science/systems/viewstamped-replication-1988",
@@ -58687,7 +58887,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/mathematics/concepts/proof": [
     {
       url: "/computer-science/theory/saltzer-reed-clark-1984",
-      title: "1984年的端到端论证：萨尔策、里德与克拉克",
+      title: "1984 年的端到端论证：一项功能该放在网络里，还是放在两端",
     },
     {
       url: "/mathematics/concepts/eratosthenes-earth-circumference",
@@ -58787,7 +58987,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/frege-1892-sense-reference",
-      title: "论涵义与指称",
+      title: "论涵义与指称：“晨星是暮星”为什么能告诉人新东西",
     },
     {
       url: "/computer-science/theory/logic-and-computation",
@@ -58815,7 +59015,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/austin-1962-how-to-do-things",
-      title: "如何以言行事",
+      title: "如何以言行事：有些话说出口，事情就办成了",
     },
     {
       url: "/computer-science/pioneers/shafi-goldwasser",
@@ -58839,7 +59039,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-1977-features-of-similarity",
-      title: "特沃斯基 1977：相似性怎样被写成对共同与差异特征的匹配",
+      title: "特沃斯基 1977：甲像乙，为什么乙不一定同样像甲",
     },
     {
       url: "/computer-science/theory/turing-1936-halting",
@@ -58859,23 +59059,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/searle-1969-speech-acts",
-      title: "言语行为",
+      title: "言语行为：一句“我保证”怎样变成义务",
     },
     {
       url: "/computer-science/pioneers/judea-pearl",
       title: "朱迪亚·珀尔",
     },
     {
-      url: "/computer-science/concepts/raii-versus-collection",
-      title: "资源获取即初始化不是垃圾回收",
-    },
-    {
       url: "/computer-science/theory/adleman-1978-bpp-ppoly",
-      title: "Adleman 1978：可放大的随机性怎样被多项式忠告替换",
+      title: "Adleman 1978：一串好硬币，可以代替所有的抛硬币",
     },
     {
       url: "/computer-science/theory/baker-gill-solovay-1975",
-      title: "Baker–Gill–Solovay 1975：相对化怎样把对角化挡在 P 对 NP 门外",
+      title: "Baker–Gill–Solovay 1975：为什么老办法解决不了 P 对 NP",
     },
     {
       url: "/computer-science/theory/cook-1971-np-completeness",
@@ -58887,11 +59083,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/diels-alder-1928",
-      title: "Diels–Alder 1928：双烯加成怎样把六元环写成一步同时长出两键",
+      title: "Diels–Alder 1928：一步接上两根键，造出六元环",
     },
     {
       url: "/computer-science/theory/dijkstra-1965-mutual-exclusion",
-      title: "Dijkstra 1965：互斥怎样在没有仲裁者的共享变量上写成可推理的问题",
+      title: "Dijkstra 1965：没有裁判，多台计算机怎样轮流进门",
     },
     {
       url: "/computer-science/frontier/ebpf-verifier",
@@ -58907,19 +59103,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/furst-saxe-sipser-1984",
-      title: "Furst–Saxe–Sipser 1984：常数深度电路怎样算不出奇偶性",
+      title: "Furst–Saxe–Sipser 1984：层数不多的电路，为什么数不出奇偶",
     },
     {
       url: "/computer-science/theory/goldreich-levin-1989",
-      title: "Goldreich–Levin 1989：每个单向函数都有一枚内积硬核谓词",
+      title: "Goldreich–Levin 1989：从任何单向函数里都能找出一个猜不中的比特",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-rackoff-1985",
-      title: "Goldwasser–Micali–Rackoff 1985：交互证明系统的知识复杂度怎样把零知识写成定义",
+      title: "Goldwasser–Micali–Rackoff 1985：让人相信一件事为真，却不多透露一个字",
     },
     {
       url: "/computer-science/theory/hastad-1986-small-depth",
-      title: "Håstad 1986：切换引理怎样把浅电路收成近乎最优的下界",
+      title: "Håstad 1986：层数太少的电路，连奇偶都要付出天价才能算",
     },
     {
       url: "/computer-science/theory/hoare-1969-axiomatic",
@@ -58927,11 +59123,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/impagliazzo-1995-hard-core",
-      title: "Impagliazzo 1995：略微难的问题怎样收成一块几乎乱猜的硬核分布",
+      title: "Impagliazzo 1995：一套有点难的题里，必定藏着一块几乎只能乱猜的硬核",
     },
     {
       url: "/computer-science/theory/impagliazzo-wigderson-1997",
-      title: "Impagliazzo–Wigderson 1997：E 的指数电路硬度怎样把 BPP 收成 P",
+      title: "Impagliazzo–Wigderson 1997：如果有一类问题足够难，算法就用不着抛硬币",
     },
     {
       url: "/computer-science/systems/hotspot-jvm",
@@ -58939,11 +59135,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/karp-lipton-1980",
-      title: "Karp–Lipton 1980：SAT 若有多项式电路，多项式层次怎样坍到第二层",
+      title: "Karp–Lipton 1980：如果难题有小电路，“你一步我一步”的多层博弈就会缩成两步",
     },
     {
       url: "/computer-science/theory/knuth-1966-mutex-comment",
-      title: "Knuth 1966：互斥的集体进展怎样仍允许一个人被永远超过",
+      title: "Knuth 1966：队伍一直在动，为什么有人永远轮不到",
     },
     {
       url: "/computer-science/theory/lamport-1979-sequential-consistency",
@@ -58951,7 +59147,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/nisan-wigderson-1994",
-      title: "Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试者的硬币",
+      title: "Nisan–Wigderson 1994：算不出来的函数，可以拿来冒充硬币",
     },
     {
       url: "/mathematics/theorems/p-vs-np",
@@ -58959,19 +59155,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/peterson-1981-mutual-exclusion",
-      title: "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
+      title: "Peterson 1981：两面旗加一块“谁最后来”的牌子，就能让两个程序轮流进门",
     },
     {
       url: "/computer-science/systems/pytorch-autograd",
       title: "PyTorch：动态图与自动微分",
     },
     {
+      url: "/computer-science/concepts/raii-versus-collection",
+      title: "RAII 与垃圾回收：用完的东西，谁来归还",
+    },
+    {
       url: "/computer-science/theory/razborov-1985-monotone",
-      title: "Razborov 1985：单调电路怎样看不见团",
+      title: "Razborov 1985：不许说“不”的电路，要多大才能找出一个小圈子",
     },
     {
       url: "/computer-science/theory/razborov-rudich-1997",
-      title: "Razborov–Rudich 1997：自然证明怎样把电路下界挡在伪随机函数门外",
+      title: "Razborov–Rudich 1997：为什么最顺手的证明方法，解决不了 P 与 NP",
     },
     {
       url: "/computer-science/theory/savitch-1970-theorem",
@@ -58987,15 +59187,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/toda-1991",
-      title: "Toda 1991：多项式层次怎样被一次",
+      title: "Toda 1991：会数数，就能回答层层嵌套的“存在”与“任意”",
     },
     {
       url: "/computer-science/theory/valiant-1979-permanent",
-      title: "Valiant 1979：积和式怎样把计数写成比判定更硬的类",
+      title: "Valiant 1979：有没有很好回答，有多少却难倒了计算机",
     },
     {
       url: "/computer-science/theory/valiant-vazirani-1986",
-      title: "Valiant–Vazirani 1986：唯一可满足性怎样被随机归约钉成和 SAT 一样硬",
+      title: "Valiant–Vazirani 1986：保证只有一个答案，题目会变容易吗",
     },
     {
       url: "/computer-science/concepts/webassembly",
@@ -59007,7 +59207,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/yao-1982-trapdoor-functions",
-      title: "Yao 1982：陷门函数怎样把单向置换的硬度放大成假硬币",
+      title: "Yao 1982：什么样的随机数，聪明的对手也分辨不出",
     },
     {
       url: "/computer-science/theory/lambda-calculus-type-theory",
@@ -59151,7 +59351,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kripke-quus",
-      title: "克里普克的 quus：过去用法怎样钉不住加法",
+      title: "克里普克的 quus：你凭什么说自己一直在做加法",
     },
     {
       url: "/computer-science/systems/postgresql-merge-join-with-duplicate-keys",
@@ -59199,11 +59399,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-1972-elimination-by-aspects",
-      title: "特沃斯基 1972：选择怎样被写成按方面的隐蔽逐次剔除",
+      title: "特沃斯基 1972：人怎样一步步删掉选项，直到只剩一个",
     },
     {
       url: "/psychology/experiments/tversky-1977-features-of-similarity",
-      title: "特沃斯基 1977：相似性怎样被写成对共同与差异特征的匹配",
+      title: "特沃斯基 1977：甲像乙，为什么乙不一定同样像甲",
     },
     {
       url: "/mathematics/knowledge-base/分析--无穷的故事",
@@ -59227,7 +59427,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/chandra-toueg-1996",
-      title: "Chandra–Toueg 1996：会犯错的怀疑预言怎样成为共识的最弱检测器",
+      title: "Chandra–Toueg 1996：会误报的故障检测器，也能让机器达成一致",
     },
     {
       url: "/computer-science/systems/chromium-site-isolation",
@@ -59235,7 +59435,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/concepts/codd-1970-relational",
-      title: "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
+      title: "Codd 1970：查数据的人，不必知道数据放在哪里",
     },
     {
       url: "/computer-science/theory/fidge-mattern-vector-clocks",
@@ -59247,7 +59447,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/garcia-molina-1982-bully",
-      title: "Garcia-Molina 1982：编号更高的进程怎样在超时假设下抢走协调者",
+      title: "Garcia-Molina 1982：协调者宕机之后，由编号最大的机器接班",
     },
     {
       url: "/computer-science/theory/ladner-1975-np-intermediate",
@@ -59614,14 +59814,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/source-analyses/domesday-book-source-analysis",
       title: "《末日审判书》：从一条庄园记录读出什么",
-    },
-    {
-      url: "/medicine/events/lind-1747-scurvy",
-      title: "1747 年林德：六组里迅速好转的那两人，以及还没有名字的因子",
-    },
-    {
-      url: "/medicine/events/cobb-1959-mammary-ligation",
-      title: "1959 年科布：胸廓内动脉结扎的双盲对照，不是一百八十人的膝关节试验",
     },
     {
       url: "/economics/case-studies/wti-2020-negative-may-settlement",
@@ -60088,6 +60280,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "抗淀粉样免疫疗法：斑块能清掉，痴呆却倒不回去",
     },
     {
+      url: "/medicine/events/cobb-1959-mammary-ligation",
+      title: "科布 1959：一种流行的心绞痛手术，败给了“只切开皮肤”",
+    },
+    {
       url: "/cosmology/dialogues/degrasse-tyson-sagan",
       title: "科学传播的对话：泰森与萨根",
     },
@@ -60114,6 +60310,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/frontier/quantum-sensing",
       title: "量子传感：跨过标准量子极限",
+    },
+    {
+      url: "/medicine/events/lind-1747-scurvy",
+      title: "林德 1747：十二名水手与治好坏血病的橘子和柠檬",
     },
     {
       url: "/medicine/concepts/clinical-trials",
@@ -61152,6 +61352,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "挂谷猜想：三维的攻克",
     },
   ],
+  "/mathematics/frontier/geometric-langlands": [
+    {
+      url: "/mathematics/frontier/analytic-number-theory",
+      title: "解析数论的新进展",
+    },
+    {
+      url: "/mathematics/concepts/lie-group-lie-algebra",
+      title: "李群与李代数",
+    },
+  ],
   "/mathematics/frontier/ml-guided-mathematics": [
     {
       url: "/philosophy/schools/platonism",
@@ -61169,7 +61379,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/mathematics/theorems/ramsey-theorem",
-      title: "拉姆塞定理",
+      title: "拉姆齐定理",
     },
   ],
   "/mathematics/knowledge-base/代数--群论与对称": [
@@ -61471,7 +61681,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/mathematics/paradoxes/russels-paradox": [
     {
       url: "/philosophy/experiments/unexpected-hanging",
-      title: "出乎意料的绞刑",
+      title: "出乎意料的绞刑：囚犯的推理错在哪里",
     },
     {
       url: "/philosophy/thinkers/frege",
@@ -61581,11 +61791,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1972",
-      title: "卡尼曼与特沃斯基 1972：主观概率怎样被写成对代表性的判断",
+      title: "卡尼曼与特沃斯基 1972：看起来像，就觉得更可能",
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1973-prediction",
-      title: "卡尼曼与特沃斯基 1973：预测怎样被写成对代表性的判断，而基础比率被丢掉",
+      title: "卡尼曼与特沃斯基 1973：一段性格描写，怎样让人忘了基本的比例",
     },
     {
       url: "/computer-science/concepts/observability-and-monitoring",
@@ -61629,7 +61839,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1974",
-      title: "特沃斯基与卡尼曼 1974：不确定判断里的启发式怎样被写成可核对的偏差",
+      title: "特沃斯基与卡尼曼 1974：三种省力的判断办法，以及它们怎样让人出错",
     },
     {
       url: "/political-science/international-relations/mutually-assured-destruction",
@@ -61874,6 +62084,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "费马",
     },
     {
+      url: "/mathematics/theorems/lagrange-group-theorem",
+      title: "拉格朗日定理",
+    },
+    {
       url: "/mathematics/mathematicians/euler",
       title: "欧拉",
     },
@@ -61995,7 +62209,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/unexpected-hanging",
-      title: "出乎意料的绞刑",
+      title: "出乎意料的绞刑：囚犯的推理错在哪里",
     },
     {
       url: "/computer-science/concepts/recursion",
@@ -62003,7 +62217,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/fitch-1963-knowability",
-      title: "菲奇可知性悖论",
+      title: "菲奇可知性悖论：凡真皆可知，就等于凡真皆已知吗？",
     },
     {
       url: "/mathematics/paradoxes/godel-incompleteness-paradox",
@@ -62035,7 +62249,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kripke-1980-naming",
-      title: "命名与必然性",
+      title: "命名与必然性：名字怎样抓住一个人",
     },
     {
       url: "/computer-science/theory/average-case-complexity",
@@ -62095,7 +62309,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/razborov-rudich-1997",
-      title: "Razborov–Rudich 1997：自然证明怎样把电路下界挡在伪随机函数门外",
+      title: "Razborov–Rudich 1997：为什么最顺手的证明方法，解决不了 P 与 NP",
     },
     {
       url: "/computer-science/systems/rust-borrow-checker",
@@ -62181,7 +62395,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1972",
-      title: "卡尼曼与特沃斯基 1972：主观概率怎样被写成对代表性的判断",
+      title: "卡尼曼与特沃斯基 1972：看起来像，就觉得更可能",
     },
     {
       url: "/computer-science/algorithms/monte-carlo-methods",
@@ -62189,11 +62403,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1973-availability",
-      title: "特沃斯基与卡尼曼 1973：频率与概率怎样被写成对可得性的判断",
+      title: "特沃斯基与卡尼曼 1973：越容易想起来，就觉得越常见",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1974",
-      title: "特沃斯基与卡尼曼 1974：不确定判断里的启发式怎样被写成可核对的偏差",
+      title: "特沃斯基与卡尼曼 1974：三种省力的判断办法，以及它们怎样让人出错",
     },
     {
       url: "/cosmology/knowledge-base/系外行星--微引力透镜法",
@@ -62325,7 +62539,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/mathematics/theorems/ramsey-theorem",
-      title: "拉姆塞定理",
+      title: "拉姆齐定理",
     },
     {
       url: "/mathematics/theorems/hall-marriage-theorem",
@@ -62527,7 +62741,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
     },
     {
       url: "/economics/concepts/tragedy-of-commons",
@@ -62838,16 +63052,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/concepts/clinical-trials": [
     {
-      url: "/medicine/events/lind-1747-scurvy",
-      title: "1747 年林德：六组里迅速好转的那两人，以及还没有名字的因子",
-    },
-    {
       url: "/medicine/events/salk-1954-polio-trial",
-      title: "1954 年美国脊髓灰质炎疫苗现场试验：观察现场与安慰剂对照并存的读出",
-    },
-    {
-      url: "/medicine/events/cobb-1959-mammary-ligation",
-      title: "1959 年科布：胸廓内动脉结扎的双盲对照，不是一百八十人的膝关节试验",
+      title: "1954 年脊髓灰质炎疫苗试验：两种对照方法为何同时使用",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--标准烛光与Ia超新星测距",
@@ -62871,7 +63077,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/bloodletting-and-the-numerical-method",
-      title: "放血疗法与第一次临床统计（1828）",
+      title: "放血疗法与早期临床统计（1828）",
     },
     {
       url: "/economics/concepts/risk-and-uncertainty",
@@ -62879,7 +63085,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
     },
     {
       url: "/life-science/knowledge-base/分子生物学--干细胞",
@@ -62912,6 +63118,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/frontier/alzheimer-amyloid-immunotherapy",
       title: "抗淀粉样免疫疗法：斑块能清掉，痴呆却倒不回去",
+    },
+    {
+      url: "/medicine/events/cobb-1959-mammary-ligation",
+      title: "科布 1959：一种流行的心绞痛手术，败给了“只切开皮肤”",
+    },
+    {
+      url: "/medicine/events/lind-1747-scurvy",
+      title: "林德 1747：十二名水手与治好坏血病的橘子和柠檬",
     },
     {
       url: "/philosophy/experiments/russels-teapot",
@@ -63007,7 +63221,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/mrc-streptomycin-trial-1948",
-      title: "MRC 链霉素试验：随机数字怎样走进肺结核病房",
+      title: "MRC 链霉素试验 1948：用随机数字决定谁先得到新药",
     },
     {
       url: "/medicine/trial-analyses/orbita-sham-controlled-pci-trial",
@@ -63048,12 +63262,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/concepts/drug-development": [
     {
-      url: "/medicine/events/lind-1747-scurvy",
-      title: "1747 年林德：六组里迅速好转的那两人，以及还没有名字的因子",
-    },
-    {
       url: "/medicine/events/elixir-sulfanilamide-1937",
-      title: "1937 年磺胺酏剂：二甘醇、并排的死亡数字与上市前的安全",
+      title: "1937 年磺胺酏剂：一种没有测过毒性的溶剂，怎样改写美国药品法",
     },
     {
       url: "/medicine/figures/vesalius",
@@ -63077,7 +63287,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
     },
     {
       url: "/medicine/traditions/kampo-medicine",
@@ -63124,6 +63334,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: '类器官与"脑类器官智能"——在培养皿里培育大脑',
     },
     {
+      url: "/medicine/events/lind-1747-scurvy",
+      title: "林德 1747：十二名水手与治好坏血病的橘子和柠檬",
+    },
+    {
       url: "/chemistry/methods/flow-chemistry",
       title: "流动化学：把反应从烧瓶搬进管道",
     },
@@ -63141,7 +63355,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/methods/thermal-analysis",
-      title: "热分析：称量温度，读取物质的相变与分解",
+      title: "热分析：一边加热，一边测量物质的变化",
     },
     {
       url: "/life-science/species/coral",
@@ -63182,12 +63396,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/concepts/eijkman-1890-polyneuritis": [
     {
-      url: "/medicine/events/lind-1747-scurvy",
-      title: "1747 年林德：六组里迅速好转的那两人，以及还没有名字的因子",
+      url: "/medicine/events/goldberger-pellagra-1914",
+      title: "戈德伯格 1914：护士为什么不得糙皮病",
     },
     {
-      url: "/medicine/events/goldberger-pellagra-1914",
-      title: "1914 年戈德伯格：机构里的豁免，以及他还不肯点名的那种因子",
+      url: "/medicine/events/lind-1747-scurvy",
+      title: "林德 1747：十二名水手与治好坏血病的橘子和柠檬",
     },
     {
       url: "/medicine/concepts/nutrition-science",
@@ -63222,12 +63436,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/concepts/epidemiology": [
     {
-      url: "/medicine/events/goldberger-pellagra-1914",
-      title: "1914 年戈德伯格：机构里的豁免，以及他还不肯点名的那种因子",
-    },
-    {
       url: "/earth-science/event-analyses/love-canal-1978",
       title: "1978年拉夫运河污染如何推动美国超级基金立法",
+    },
+    {
+      url: "/engineering/frontiers/bhopal-1984-mic",
+      title: "1984 年博帕尔毒气泄漏：几道安全屏障为什么同时失灵？",
     },
     {
       url: "/philosophy/thinkers/camus",
@@ -63243,7 +63457,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/concepts/eijkman-1890-polyneuritis",
-      title: "艾克曼 1890–1897：精米、银皮与鸡的多发性神经炎",
+      title: "艾克曼 1890–1897：吃白米饭的鸡为什么会瘫痪",
     },
     {
       url: "/computer-science/pioneers/bjarne-stroustrup",
@@ -63252,10 +63466,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/分子生物学--表观遗传",
       title: "表观遗传：细胞记忆与跨代遗传如何分辨",
-    },
-    {
-      url: "/engineering/frontiers/bhopal-1984-mic",
-      title: "博帕尔：储罐泄漏不是一次把厂区炸平的爆炸",
     },
     {
       url: "/sociology/institutions/urbanization",
@@ -63283,7 +63493,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/bloodletting-and-the-numerical-method",
-      title: "放血疗法与第一次临床统计（1828）",
+      title: "放血疗法与早期临床统计（1828）",
     },
     {
       url: "/medicine/events/framingham-heart-study",
@@ -63300,6 +63510,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/substances/polymers",
       title: "高分子与聚合物",
+    },
+    {
+      url: "/medicine/events/goldberger-pellagra-1914",
+      title: "戈德伯格 1914：护士为什么不得糙皮病",
     },
     {
       url: "/medicine/concepts/public-health",
@@ -63419,7 +63633,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/seveso-1976-icmesa",
-      title: "塞维索一九七六年：梅达Icmesa反应器的泄压",
+      title: "塞维索 1976：一团白云怎样改变了欧洲的化工安全法规",
     },
     {
       url: "/medicine/concepts/screening-and-early-detection",
@@ -63546,10 +63760,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "资源出口国宏观经济诊断（2026）",
     },
     {
-      url: "/computer-science/concepts/raii-versus-collection",
-      title: "资源获取即初始化不是垃圾回收",
-    },
-    {
       url: "/medicine/trial-analyses/actt-1-remdesivir-trial",
       title: "ACTT-1 瑞德西韦试验",
     },
@@ -63559,7 +63769,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/demers-1987-epidemic",
-      title: "Demers 1987：谣言与反熵怎样维护副本，不是 Dynamo",
+      title: "Demers 1987：让更新像流言一样传遍几百台服务器",
+    },
+    {
+      url: "/medicine/events/mrc-streptomycin-trial-1948",
+      title: "MRC 链霉素试验 1948：用随机数字决定谁先得到新药",
     },
     {
       url: "/medicine/trial-analyses/orbita-sham-controlled-pci-trial",
@@ -63568,6 +63782,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/生物技术--PCR技术",
       title: "PCR技术：聚合酶链反应与DNA扩增",
+    },
+    {
+      url: "/computer-science/concepts/raii-versus-collection",
+      title: "RAII 与垃圾回收：用完的东西，谁来归还",
     },
     {
       url: "/medicine/trial-analyses/sprint-blood-pressure-target-trial",
@@ -63580,10 +63798,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/concepts/evidence-based-medicine": [
     {
-      url: "/medicine/events/lind-1747-scurvy",
-      title: "1747 年林德：六组里迅速好转的那两人，以及还没有名字的因子",
-    },
-    {
       url: "/medicine/diseases/alzheimers-disease",
       title: "阿尔茨海默病",
     },
@@ -63593,7 +63807,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/concepts/eijkman-1890-polyneuritis",
-      title: "艾克曼 1890–1897：精米、银皮与鸡的多发性神经炎",
+      title: "艾克曼 1890–1897：吃白米饭的鸡为什么会瘫痪",
     },
     {
       url: "/medicine/ethics/placebo-deception-and-trust",
@@ -63613,7 +63827,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/bloodletting-and-the-numerical-method",
-      title: "放血疗法与第一次临床统计（1828）",
+      title: "放血疗法与早期临床统计（1828）",
     },
     {
       url: "/mathematics/knowledge-base/数论--费马大定理",
@@ -63666,6 +63880,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/figures/linus-pauling",
       title: "莱纳斯·鲍林",
+    },
+    {
+      url: "/medicine/events/lind-1747-scurvy",
+      title: "林德 1747：十二名水手与治好坏血病的橘子和柠檬",
     },
     {
       url: "/medicine/concepts/epidemiology",
@@ -63805,7 +64023,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/mrc-streptomycin-trial-1948",
-      title: "MRC 链霉素试验：随机数字怎样走进肺结核病房",
+      title: "MRC 链霉素试验 1948：用随机数字决定谁先得到新药",
     },
     {
       url: "/medicine/trial-analyses/orbita-sham-controlled-pci-trial",
@@ -63827,7 +64045,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/medicine/concepts/germ-theory": [
     {
       url: "/life-science/knowledge-base/pasteur-swan-neck-flask",
-      title: "巴斯德鹅颈瓶：空气通过、尘埃留下",
+      title: "巴斯德的鹅颈瓶：空气可以进去，灰尘留在弯管里",
     },
     {
       url: "/medicine/concepts/pathology",
@@ -63839,11 +64057,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/bloodletting-and-the-numerical-method",
-      title: "放血疗法与第一次临床统计（1828）",
+      title: "放血疗法与早期临床统计（1828）",
     },
     {
       url: "/life-science/knowledge-base/griffith-1928-transformation",
-      title: "格里菲斯 1928：转化的生物学读出",
+      title: "格里菲斯 1928：死细菌怎样改变了活细菌",
     },
     {
       url: "/human-history/knowledge/事件--黑死病",
@@ -63855,7 +64073,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/lister-carbolic-1867",
-      title: "李斯特石炭酸：1867 年《柳叶刀》里的开放性骨折系列",
+      title: "李斯特 1867：用石炭酸保住开放性骨折病人的腿",
     },
     {
       url: "/medicine/concepts/epidemiology",
@@ -63867,7 +64085,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/semmelweis-1847-chlorine",
-      title: "塞麦尔维斯 1847：维也纳第一产科的含氯洗手与月度死亡表",
+      title: "塞麦尔维斯 1847：医生洗手，产妇死亡率骤降",
     },
     {
       url: "/medicine/events/snow-cholera-broad-street",
@@ -63913,7 +64131,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/landsteiner-1901-abo",
-      title: "兰德施泰纳 1901 正常人血凝集：血清使他人血球成团，以及后来称为 A、B、C 的分组",
+      title: "兰德施泰纳 1901：为什么有的人的血不能混在一起",
     },
     {
       url: "/chemistry/reactions/combustion",
@@ -63967,7 +64185,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/bronsted-lowry-1923",
-      title: "布朗斯特–劳里 1923：酸给出质子、碱接住质子怎样被写成定义",
+      title: "布朗斯特–劳里 1923：酸给出质子，碱接受质子",
     },
     {
       url: "/mathematics/concepts/ode",
@@ -64065,7 +64283,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/bloodletting-and-the-numerical-method",
-      title: "放血疗法与第一次临床统计（1828）",
+      title: "放血疗法与早期临床统计（1828）",
     },
     {
       url: "/medicine/figures/hippocrates",
@@ -64143,7 +64361,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/landsteiner-1901-abo",
-      title: "兰德施泰纳 1901 正常人血凝集：血清使他人血球成团，以及后来称为 A、B、C 的分组",
+      title: "兰德施泰纳 1901：为什么有的人的血不能混在一起",
     },
     {
       url: "/medicine/figures/jonas-salk",
@@ -64303,11 +64521,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/medicine/concepts/informed-consent": [
     {
       url: "/medicine/events/salk-1954-polio-trial",
-      title: "1954 年美国脊髓灰质炎疫苗现场试验：观察现场与安慰剂对照并存的读出",
-    },
-    {
-      url: "/medicine/events/cobb-1959-mammary-ligation",
-      title: "1959 年科布：胸廓内动脉结扎的双盲对照，不是一百八十人的膝关节试验",
+      title: "1954 年脊髓灰质炎疫苗试验：两种对照方法为何同时使用",
     },
     {
       url: "/psychology/experiments/bobo-doll",
@@ -64315,7 +64529,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/material-culture/museums-and-collections",
-      title: "博物馆与收藏",
+      title: "博物馆与收藏：展柜里的东西是怎样来的",
     },
     {
       url: "/anthropology/kinship-and-exchange/property-and-persons",
@@ -64387,11 +64601,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1972",
-      title: "卡尼曼与特沃斯基 1972：主观概率怎样被写成对代表性的判断",
+      title: "卡尼曼与特沃斯基 1972：看起来像，就觉得更可能",
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1973-prediction",
-      title: "卡尼曼与特沃斯基 1973：预测怎样被写成对代表性的判断，而基础比率被丢掉",
+      title: "卡尼曼与特沃斯基 1973：一段性格描写，怎样让人忘了基本的比例",
+    },
+    {
+      url: "/medicine/events/cobb-1959-mammary-ligation",
+      title: "科布 1959：一种流行的心绞痛手术，败给了“只切开皮肤”",
     },
     {
       url: "/medicine/concepts/clinical-trials",
@@ -64434,24 +64652,28 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生物工程的边界：义肢、器官与合成生物",
     },
     {
+      url: "/psychology/experiments/scoville-milner-1957",
+      title: "斯科维尔与米尔纳 1957：切除海马之后，新的事情再也留不住",
+    },
+    {
       url: "/psychology/experiments/tversky-1972-elimination-by-aspects",
-      title: "特沃斯基 1972：选择怎样被写成按方面的隐蔽逐次剔除",
+      title: "特沃斯基 1972：人怎样一步步删掉选项，直到只剩一个",
     },
     {
       url: "/psychology/experiments/tversky-1977-features-of-similarity",
-      title: "特沃斯基 1977：相似性怎样被写成对共同与差异特征的匹配",
+      title: "特沃斯基 1977：甲像乙，为什么乙不一定同样像甲",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1973-availability",
-      title: "特沃斯基与卡尼曼 1973：频率与概率怎样被写成对可得性的判断",
+      title: "特沃斯基与卡尼曼 1973：越容易想起来，就觉得越常见",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1974",
-      title: "特沃斯基与卡尼曼 1974：不确定判断里的启发式怎样被写成可核对的偏差",
+      title: "特沃斯基与卡尼曼 1974：三种省力的判断办法，以及它们怎样让人出错",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1981-framing",
-      title: "特沃斯基与卡尼曼 1981：决策怎样被写成对框架的选择",
+      title: "特沃斯基与卡尼曼 1981：同一件事换个说法，选择就反过来",
     },
     {
       url: "/human-history/knowledge/人物--图灵",
@@ -64463,11 +64685,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wickens-1970",
-      title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
+      title: "威肯斯 1970：换一类词，记忆为什么又变好了",
     },
     {
       url: "/psychology/experiments/waugh-norman-1965",
-      title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
+      title: "沃与诺曼 1965：刚听到的数字为什么转眼就忘",
     },
     {
       url: "/law/private-law/consumer-protection",
@@ -64540,10 +64762,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/trial-analyses/recovery-dexamethasone-platform-trial",
       title: "RECOVERY 地塞米松试验",
-    },
-    {
-      url: "/psychology/experiments/scoville-milner-1957",
-      title: "Scoville 与米尔纳 1957：近期记忆缺损随双侧海马是否受损而出现",
     },
     {
       url: "/medicine/trial-analyses/womens-health-initiative-hormone-trial",
@@ -64716,12 +64934,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/concepts/nervous-system": [
     {
-      url: "/life-science/knowledge-base/hodgkin-huxley-1952",
-      title: "1952：霍奇金与赫胥黎怎样把膜电流写成钠、钾和漏电",
-    },
-    {
       url: "/medicine/concepts/eijkman-1890-polyneuritis",
-      title: "艾克曼 1890–1897：精米、银皮与鸡的多发性神经炎",
+      title: "艾克曼 1890–1897：吃白米饭的鸡为什么会瘫痪",
     },
     {
       url: "/chemistry/concepts/electrochemistry",
@@ -64738,6 +64952,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/photochemistry",
       title: "光化学",
+    },
+    {
+      url: "/life-science/knowledge-base/hodgkin-huxley-1952",
+      title: "霍奇金与赫胥黎 1952：神经信号怎样由钠和钾产生",
     },
     {
       url: "/medicine/concepts/musculoskeletal-system",
@@ -64762,14 +64980,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/concepts/nutrition-science": [
     {
-      url: "/medicine/events/lind-1747-scurvy",
-      title: "1747 年林德：六组里迅速好转的那两人，以及还没有名字的因子",
-    },
-    {
-      url: "/medicine/events/goldberger-pellagra-1914",
-      title: "1914 年戈德伯格：机构里的豁免，以及他还不肯点名的那种因子",
-    },
-    {
       url: "/political-science/thinkers/amartya-sen",
       title: "阿马蒂亚·森",
     },
@@ -64779,7 +64989,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/concepts/eijkman-1890-polyneuritis",
-      title: "艾克曼 1890–1897：精米、银皮与鸡的多发性神经炎",
+      title: "艾克曼 1890–1897：吃白米饭的鸡为什么会瘫痪",
     },
     {
       url: "/economics/concepts/engels-law",
@@ -64794,6 +65004,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "妇幼健康与生命周期方法",
     },
     {
+      url: "/medicine/events/goldberger-pellagra-1914",
+      title: "戈德伯格 1914：护士为什么不得糙皮病",
+    },
+    {
       url: "/economics/concepts/giffen-goods",
       title: "吉芬商品",
     },
@@ -64804,6 +65018,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/disorders/eating-disorders",
       title: "进食障碍",
+    },
+    {
+      url: "/medicine/events/lind-1747-scurvy",
+      title: "林德 1747：十二名水手与治好坏血病的橘子和柠檬",
     },
     {
       url: "/medicine/public-health/how-flour-fortification-showed-up-in-birth-records",
@@ -64867,7 +65085,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wittgenstein-beetle",
-      title: "甲虫盒子：私人对象在语言游戏中约去",
+      title: "甲虫盒子：谁也看不见别人的感觉，“痛”这个词怎么会有意义？",
     },
     {
       url: "/philosophy/thinkers/levinas",
@@ -64927,7 +65145,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/medicine/concepts/pharmacology": [
     {
       url: "/medicine/events/elixir-sulfanilamide-1937",
-      title: "1937 年磺胺酏剂：二甘醇、并排的死亡数字与上市前的安全",
+      title: "1937 年磺胺酏剂：一种没有测过毒性的溶剂，怎样改写美国药品法",
     },
     {
       url: "/medicine/traditions/ayurveda",
@@ -65013,7 +65231,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/concepts/eijkman-1890-polyneuritis",
-      title: "艾克曼 1890–1897：精米、银皮与鸡的多发性神经炎",
+      title: "艾克曼 1890–1897：吃白米饭的鸡为什么会瘫痪",
     },
     {
       url: "/economics/concepts/okuns-law",
@@ -65263,7 +65481,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/bronsted-lowry-1923",
-      title: "布朗斯特–劳里 1923：酸给出质子、碱接住质子怎样被写成定义",
+      title: "布朗斯特–劳里 1923：酸给出质子，碱接受质子",
     },
     {
       url: "/chemistry/reactions/precipitation-reactions",
@@ -65512,20 +65730,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/concepts/surgery": [
     {
-      url: "/medicine/events/cobb-1959-mammary-ligation",
-      title: "1959 年科布：胸廓内动脉结扎的双盲对照，不是一百八十人的膝关节试验",
-    },
-    {
       url: "/medicine/figures/vesalius",
       title: "安德烈亚斯·维萨里",
     },
     {
+      url: "/medicine/events/cobb-1959-mammary-ligation",
+      title: "科布 1959：一种流行的心绞痛手术，败给了“只切开皮肤”",
+    },
+    {
       url: "/medicine/events/landsteiner-1901-abo",
-      title: "兰德施泰纳 1901 正常人血凝集：血清使他人血球成团，以及后来称为 A、B、C 的分组",
+      title: "兰德施泰纳 1901：为什么有的人的血不能混在一起",
     },
     {
       url: "/medicine/events/lister-carbolic-1867",
-      title: "李斯特石炭酸：1867 年《柳叶刀》里的开放性骨折系列",
+      title: "李斯特 1867：用石炭酸保住开放性骨折病人的腿",
     },
     {
       url: "/medicine/technologies/anesthesia",
@@ -65533,7 +65751,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/semmelweis-1847-chlorine",
-      title: "塞麦尔维斯 1847：维也纳第一产科的含氯洗手与月度死亡表",
+      title: "塞麦尔维斯 1847：医生洗手，产妇死亡率骤降",
     },
   ],
   "/medicine/concepts/vaccination": [
@@ -66001,7 +66219,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
-      title: "珀金一八五六年的苯胺紫：复活节失败的奎宁凑法与第一种商业合成染料",
+      title: "珀金 1856：想做抗疟药，却做出了一种紫色染料",
     },
     {
       url: "/medicine/figures/tu-youyou",
@@ -66215,11 +66433,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/medicine/ethics/clinical-trial-ethics": [
     {
       url: "/medicine/events/elixir-sulfanilamide-1937",
-      title: "1937 年磺胺酏剂：二甘醇、并排的死亡数字与上市前的安全",
+      title: "1937 年磺胺酏剂：一种没有测过毒性的溶剂，怎样改写美国药品法",
     },
     {
       url: "/medicine/events/salk-1954-polio-trial",
-      title: "1954 年美国脊髓灰质炎疫苗现场试验：观察现场与安慰剂对照并存的读出",
+      title: "1954 年脊髓灰质炎疫苗试验：两种对照方法为何同时使用",
     },
     {
       url: "/economics/economists/esther-duflo",
@@ -66583,11 +66801,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/medicine/events/antibiotic-era": [
     {
       url: "/medicine/events/elixir-sulfanilamide-1937",
-      title: "1937 年磺胺酏剂：二甘醇、并排的死亡数字与上市前的安全",
+      title: "1937 年磺胺酏剂：一种没有测过毒性的溶剂，怎样改写美国药品法",
     },
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
     },
     {
       url: "/medicine/events/peptic-ulcer-bacterial-cause",
@@ -66599,7 +66817,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/mrc-streptomycin-trial-1948",
-      title: "MRC 链霉素试验：随机数字怎样走进肺结核病房",
+      title: "MRC 链霉素试验 1948：用随机数字决定谁先得到新药",
     },
   ],
   "/medicine/events/bloodletting-and-the-numerical-method": [
@@ -66619,7 +66837,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/mrc-streptomycin-trial-1948",
-      title: "MRC 链霉素试验：随机数字怎样走进肺结核病房",
+      title: "MRC 链霉素试验 1948：用随机数字决定谁先得到新药",
     },
   ],
   "/medicine/events/cobb-1959-mammary-ligation": [
@@ -66659,7 +66877,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/medicine/events/enders-1949-polio-culture": [
     {
       url: "/medicine/events/salk-1954-polio-trial",
-      title: "1954 年美国脊髓灰质炎疫苗现场试验：观察现场与安慰剂对照并存的读出",
+      title: "1954 年脊髓灰质炎疫苗试验：两种对照方法为何同时使用",
     },
     {
       url: "/medicine/figures/edward-jenner",
@@ -66667,7 +66885,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
     },
     {
       url: "/medicine/concepts/clinical-trials",
@@ -66697,7 +66915,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/lister-carbolic-1867",
-      title: "李斯特石炭酸：1867 年《柳叶刀》里的开放性骨折系列",
+      title: "李斯特 1867：用石炭酸保住开放性骨折病人的腿",
     },
     {
       url: "/medicine/events/germ-theory-revolution",
@@ -66709,7 +66927,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/mrc-streptomycin-trial-1948",
-      title: "MRC 链霉素试验：随机数字怎样走进肺结核病房",
+      title: "MRC 链霉素试验 1948：用随机数字决定谁先得到新药",
     },
   ],
   "/medicine/events/framingham-heart-study": [
@@ -66732,12 +66950,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/events/germ-theory-revolution": [
     {
-      url: "/medicine/events/goldberger-pellagra-1914",
-      title: "1914 年戈德伯格：机构里的豁免，以及他还不肯点名的那种因子",
-    },
-    {
       url: "/medicine/events/salk-1954-polio-trial",
-      title: "1954 年美国脊髓灰质炎疫苗现场试验：观察现场与安慰剂对照并存的读出",
+      title: "1954 年脊髓灰质炎疫苗试验：两种对照方法为何同时使用",
     },
     {
       url: "/medicine/events/enders-1949-polio-culture",
@@ -66745,7 +66959,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
+    },
+    {
+      url: "/medicine/events/goldberger-pellagra-1914",
+      title: "戈德伯格 1914：护士为什么不得糙皮病",
     },
     {
       url: "/medicine/events/peptic-ulcer-bacterial-cause",
@@ -66753,11 +66971,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/landsteiner-1901-abo",
-      title: "兰德施泰纳 1901 正常人血凝集：血清使他人血球成团，以及后来称为 A、B、C 的分组",
+      title: "兰德施泰纳 1901：为什么有的人的血不能混在一起",
     },
     {
       url: "/medicine/events/lister-carbolic-1867",
-      title: "李斯特石炭酸：1867 年《柳叶刀》里的开放性骨折系列",
+      title: "李斯特 1867：用石炭酸保住开放性骨折病人的腿",
     },
     {
       url: "/philosophy/thinkers/thomas-kuhn",
@@ -66777,13 +66995,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/spontaneous-generation",
-      title: "自然发生说：两千年、三轮实验、一场被操纵的评奖",
+      title: "自然发生说：两千年、三轮实验、一场有争议的评奖",
     },
   ],
   "/medicine/events/goldberger-pellagra-1914": [
     {
       url: "/medicine/events/lind-1747-scurvy",
-      title: "1747 年林德：六组里迅速好转的那两人，以及还没有名字的因子",
+      title: "林德 1747：十二名水手与治好坏血病的橘子和柠檬",
     },
     {
       url: "/medicine/concepts/nutrition-science",
@@ -66847,17 +67065,17 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/mrc-streptomycin-trial-1948",
-      title: "MRC 链霉素试验：随机数字怎样走进肺结核病房",
+      title: "MRC 链霉素试验 1948：用随机数字决定谁先得到新药",
     },
   ],
   "/medicine/events/lister-carbolic-1867": [
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
     },
     {
       url: "/medicine/events/semmelweis-1847-chlorine",
-      title: "塞麦尔维斯 1847：维也纳第一产科的含氯洗手与月度死亡表",
+      title: "塞麦尔维斯 1847：医生洗手，产妇死亡率骤降",
     },
     {
       url: "/medicine/concepts/surgery",
@@ -66879,7 +67097,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/medicine/events/miasma-theory": [
     {
       url: "/medicine/events/bloodletting-and-the-numerical-method",
-      title: "放血疗法与第一次临床统计（1828）",
+      title: "放血疗法与早期临床统计（1828）",
     },
     {
       url: "/medicine/events/snow-cholera-broad-street",
@@ -66892,20 +67110,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/events/mrc-streptomycin-trial-1948": [
     {
-      url: "/medicine/events/lind-1747-scurvy",
-      title: "1747 年林德：六组里迅速好转的那两人，以及还没有名字的因子",
-    },
-    {
       url: "/medicine/events/salk-1954-polio-trial",
-      title: "1954 年美国脊髓灰质炎疫苗现场试验：观察现场与安慰剂对照并存的读出",
+      title: "1954 年脊髓灰质炎疫苗试验：两种对照方法为何同时使用",
     },
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
     },
     {
       url: "/medicine/events/antibiotic-era",
       title: "抗生素时代的开启（1942）",
+    },
+    {
+      url: "/medicine/events/lind-1747-scurvy",
+      title: "林德 1747：十二名水手与治好坏血病的橘子和柠檬",
     },
     {
       url: "/medicine/concepts/clinical-trials",
@@ -66928,12 +67146,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "1903 年爱因托芬弦线电流计：体表电位的时间曲线，不是血管的影像",
     },
     {
-      url: "/medicine/technologies/hounsfield-1971-emi-ct",
-      title: "1971 年亨斯菲尔德：EMI 的第一次临床扫描，以及 1973 年的系统描述",
-    },
-    {
       url: "/chemistry/milestones/discovery-of-radioactivity",
       title: "放射性的发现（1896）",
+    },
+    {
+      url: "/medicine/technologies/hounsfield-1971-emi-ct",
+      title: "亨斯菲尔德 1971：CT 第一次看清活人的大脑",
     },
     {
       url: "/medicine/technologies/x-ray-imaging",
@@ -66957,15 +67175,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/medicine/events/smallpox-eradication",
       title: "天花根除（1980）",
     },
+    {
+      url: "/medicine/events/mrc-streptomycin-trial-1948",
+      title: "MRC 链霉素试验 1948：用随机数字决定谁先得到新药",
+    },
   ],
   "/medicine/events/semmelweis-1847-chlorine": [
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
     },
     {
       url: "/medicine/events/lister-carbolic-1867",
-      title: "李斯特石炭酸：1867 年《柳叶刀》里的开放性骨折系列",
+      title: "李斯特 1867：用石炭酸保住开放性骨折病人的腿",
     },
     {
       url: "/medicine/concepts/germ-theory",
@@ -66979,7 +67201,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/medicine/events/smallpox-eradication": [
     {
       url: "/medicine/events/salk-1954-polio-trial",
-      title: "1954 年美国脊髓灰质炎疫苗现场试验：观察现场与安慰剂对照并存的读出",
+      title: "1954 年脊髓灰质炎疫苗试验：两种对照方法为何同时使用",
     },
     {
       url: "/life-science/knowledge-base/人体--免疫系统",
@@ -67017,7 +67239,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/semmelweis-1847-chlorine",
-      title: "塞麦尔维斯 1847：维也纳第一产科的含氯洗手与月度死亡表",
+      title: "塞麦尔维斯 1847：医生洗手，产妇死亡率骤降",
     },
     {
       url: "/medicine/concepts/hygiene-hypothesis-overreach",
@@ -67043,7 +67265,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/medicine/events/thalidomide-tragedy": [
     {
       url: "/medicine/events/elixir-sulfanilamide-1937",
-      title: "1937 年磺胺酏剂：二甘醇、并排的死亡数字与上市前的安全",
+      title: "1937 年磺胺酏剂：一种没有测过毒性的溶剂，怎样改写美国药品法",
     },
     {
       url: "/economics/case-studies/2008-financial-crisis",
@@ -67137,7 +67359,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
     },
     {
       url: "/medicine/figures/tu-youyou",
@@ -67161,7 +67383,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/medicine/figures/edward-jenner": [
     {
       url: "/medicine/events/salk-1954-polio-trial",
-      title: "1954 年美国脊髓灰质炎疫苗现场试验：观察现场与安慰剂对照并存的读出",
+      title: "1954 年脊髓灰质炎疫苗试验：两种对照方法为何同时使用",
     },
     {
       url: "/medicine/events/enders-1949-polio-culture",
@@ -67193,7 +67415,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/medicine/figures/hippocrates": [
     {
       url: "/medicine/events/bloodletting-and-the-numerical-method",
-      title: "放血疗法与第一次临床统计（1828）",
+      title: "放血疗法与早期临床统计（1828）",
     },
     {
       url: "/medicine/figures/florence-nightingale",
@@ -67215,7 +67437,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
     },
     {
       url: "/medicine/figures/florence-nightingale",
@@ -67223,7 +67445,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/lister-carbolic-1867",
-      title: "李斯特石炭酸：1867 年《柳叶刀》里的开放性骨折系列",
+      title: "李斯特 1867：用石炭酸保住开放性骨折病人的腿",
     },
     {
       url: "/medicine/figures/louis-pasteur",
@@ -67231,7 +67453,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/semmelweis-1847-chlorine",
-      title: "塞麦尔维斯 1847：维也纳第一产科的含氯洗手与月度死亡表",
+      title: "塞麦尔维斯 1847：医生洗手，产妇死亡率骤降",
     },
     {
       url: "/philosophy/thinkers/thomas-kuhn",
@@ -67249,7 +67471,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/medicine/figures/jonas-salk": [
     {
       url: "/medicine/events/salk-1954-polio-trial",
-      title: "1954 年美国脊髓灰质炎疫苗现场试验：观察现场与安慰剂对照并存的读出",
+      title: "1954 年脊髓灰质炎疫苗试验：两种对照方法为何同时使用",
     },
     {
       url: "/medicine/events/enders-1949-polio-culture",
@@ -67267,7 +67489,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/pasteur-1848-tartaric",
-      title: "巴斯德一八四八年的酒石酸钠铵盐：半面晶面、镊子和相反的旋光",
+      title: "巴斯德 1848：用镊子分开的左右两种晶体",
     },
     {
       url: "/medicine/figures/florence-nightingale",
@@ -67323,7 +67545,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/fleming-1928-penicillin-plate",
-      title: "弗莱明青霉素皿：1928 年圣玛丽医院的污染培养皿与 1929 年报告",
+      title: "弗莱明 1928：一只发霉的培养皿，离青霉素这种药还有多远",
     },
     {
       url: "/chemistry/milestones/synthetic-dyes-industry",
@@ -67541,7 +67763,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/frontier/crispr-clinical-therapy",
-      title: "CRISPR 进入临床：当基因编辑第一次真正治好了一种病",
+      title: "CRISPR 进入临床：基因编辑第一次成为获批的疗法",
     },
     {
       url: "/medicine/technologies/mrna-vaccine",
@@ -67684,12 +67906,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/public-health/environmental-occupational-health": [
     {
-      url: "/medicine/public-health/why-chicago-heat-deaths-clustered-indoors",
-      title: "1995 年芝加哥热浪，为什么独居和难以出门的人更危险？",
+      url: "/engineering/frontiers/bhopal-1984-mic",
+      title: "1984 年博帕尔毒气泄漏：几道安全屏障为什么同时失灵？",
     },
     {
-      url: "/engineering/frontiers/bhopal-1984-mic",
-      title: "博帕尔：储罐泄漏不是一次把厂区炸平的爆炸",
+      url: "/medicine/public-health/why-chicago-heat-deaths-clustered-indoors",
+      title: "1995 年芝加哥热浪，为什么独居和难以出门的人更危险？",
     },
     {
       url: "/earth-science/climate-risks/urban-heat-risk-adaptation",
@@ -68107,7 +68329,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/frontier/crispr-clinical-therapy",
-      title: "CRISPR 进入临床：当基因编辑第一次真正治好了一种病",
+      title: "CRISPR 进入临床：基因编辑第一次成为获批的疗法",
     },
   ],
   "/medicine/public-health/healthy-years-without-an-expiry-date": [
@@ -68295,7 +68517,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/demers-1987-epidemic",
-      title: "Demers 1987：谣言与反熵怎样维护副本，不是 Dynamo",
+      title: "Demers 1987：让更新像流言一样传遍几百台服务器",
     },
   ],
   "/medicine/public-health/maternal-child-health-life-course": [
@@ -68593,7 +68815,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/lister-carbolic-1867",
-      title: "李斯特石炭酸：1867 年《柳叶刀》里的开放性骨折系列",
+      title: "李斯特 1867：用石炭酸保住开放性骨折病人的腿",
     },
     {
       url: "/medicine/technologies/anesthesia",
@@ -68601,7 +68823,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/semmelweis-1847-chlorine",
-      title: "塞麦尔维斯 1847：维也纳第一产科的含氯洗手与月度死亡表",
+      title: "塞麦尔维斯 1847：医生洗手，产妇死亡率骤降",
     },
     {
       url: "/medicine/technologies/stethoscope",
@@ -68623,7 +68845,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/medicine/technologies/blood-transfusion": [
     {
       url: "/medicine/events/landsteiner-1901-abo",
-      title: "兰德施泰纳 1901 正常人血凝集：血清使他人血球成团，以及后来称为 A、B、C 的分组",
+      title: "兰德施泰纳 1901：为什么有的人的血不能混在一起",
     },
     {
       url: "/chemistry/milestones/the-plastics-age",
@@ -68669,7 +68891,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/frontier/de-extinction",
-      title: "去灭绝——复活恐狼、猛犸与袋狼的工程与幻象",
+      title: "去灭绝：复活恐狼、猛犸与袋狼的工程与幻象",
     },
     {
       url: "/sociology/concepts/social-darwinism-and-eugenics",
@@ -68693,7 +68915,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/frontier/crispr-clinical-therapy",
-      title: "CRISPR 进入临床：当基因编辑第一次真正治好了一种病",
+      title: "CRISPR 进入临床：基因编辑第一次成为获批的疗法",
     },
     {
       url: "/life-science/frontier/crispr-clinical-revolution",
@@ -68701,10 +68923,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/medicine/technologies/ct-mri": [
-    {
-      url: "/medicine/technologies/hounsfield-1971-emi-ct",
-      title: "1971 年亨斯菲尔德：EMI 的第一次临床扫描，以及 1973 年的系统描述",
-    },
     {
       url: "/universe-physics/knowledge-base/量子物理--不确定性原理",
       title: "不确定性原理",
@@ -68744,6 +68962,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/应用物理--核磁共振成像MRI原理",
       title: "核磁共振成像MRI原理",
+    },
+    {
+      url: "/medicine/technologies/hounsfield-1971-emi-ct",
+      title: "亨斯菲尔德 1971：CT 第一次看清活人的大脑",
     },
     {
       url: "/cosmology/knowledge-base/活动星系核与类星体",
@@ -68955,7 +69177,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/nagel-bat",
-      title: "内格尔的蝙蝠：成为某物是什么样子",
+      title: "内格尔的蝙蝠：做一只蝙蝠是什么感觉",
     },
     {
       url: "/universe-physics/knowledge-base/经典物理--声学与多普勒效应",
@@ -68980,10 +69202,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/technologies/x-ray-imaging": [
     {
-      url: "/medicine/technologies/hounsfield-1971-emi-ct",
-      title: "1971 年亨斯菲尔德：EMI 的第一次临床扫描，以及 1973 年的系统描述",
-    },
-    {
       url: "/medicine/technologies/ultrasound",
       title: "超声成像",
     },
@@ -68994,6 +69212,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/科技史--电力革命",
       title: "电力革命",
+    },
+    {
+      url: "/medicine/technologies/hounsfield-1971-emi-ct",
+      title: "亨斯菲尔德 1971：CT 第一次看清活人的大脑",
     },
     {
       url: "/medicine/technologies/antibiotics",
@@ -69044,12 +69266,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/traditions/homeopathy-evidence": [
     {
-      url: "/medicine/events/lind-1747-scurvy",
-      title: "1747 年林德：六组里迅速好转的那两人，以及还没有名字的因子",
+      url: "/medicine/events/cobb-1959-mammary-ligation",
+      title: "科布 1959：一种流行的心绞痛手术，败给了“只切开皮肤”",
     },
     {
-      url: "/medicine/events/cobb-1959-mammary-ligation",
-      title: "1959 年科布：胸廓内动脉结扎的双盲对照，不是一百八十人的膝关节试验",
+      url: "/medicine/events/lind-1747-scurvy",
+      title: "林德 1747：十二名水手与治好坏血病的橘子和柠檬",
     },
     {
       url: "/philosophy/experiments/russels-teapot",
@@ -69263,7 +69485,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/concepts/alienation": [
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/political-science/institutions/bureaucracy",
@@ -69632,16 +69854,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/philosophy/concepts/causation": [
     {
-      url: "/universe-physics/knowledge-base/量子物理--aspect-1982-bell",
-      title: "1982 年奥尔赛：双通道偏振器与声光开关上的贝尔实验",
-    },
-    {
       url: "/earth-science/event-analyses/pinatubo-eruption-observation-1991",
       title: "1991年皮纳图博喷发前后，仪器测到了什么",
     },
     {
       url: "/economics/economists/alfred-marshall",
       title: "阿尔弗雷德·马歇尔",
+    },
+    {
+      url: "/universe-physics/knowledge-base/量子物理--aspect-1982-bell",
+      title: "阿斯佩 1982：两个相距很远的光子怎样保持一致",
     },
     {
       url: "/chemistry/substances/catalysts",
@@ -69673,7 +69895,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kavka-toxin",
-      title: "卡夫卡毒素谜题",
+      title: "卡夫卡毒素谜题：为了一百万，你能真心打算喝毒药吗",
     },
     {
       url: "/computer-science/theory/lamport-1978-clocks",
@@ -69765,7 +69987,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/herlihy-moss-1993-tm",
-      title: "Herlihy–Moss 1993：事务内存怎样用体系结构支持无锁数据结构",
+      title: "Herlihy–Moss 1993：不用锁，让几处内存像一次改完那样更新",
     },
     {
       url: "/computer-science/theory/herlihy-wing-1990",
@@ -69781,7 +70003,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/terry-1994-session-guarantees",
-      title: "Terry 1994：会话保证怎样把弱一致副本写成客户视角",
+      title: "Terry 1994：换一台服务器，刚改的密码怎么就不对了",
     },
   ],
   "/philosophy/concepts/complexity-philosophy": [
@@ -70279,7 +70501,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/frontier/de-extinction",
-      title: "去灭绝——复活恐狼、猛犸与袋狼的工程与幻象",
+      title: "去灭绝：复活恐狼、猛犸与袋狼的工程与幻象",
     },
     {
       url: "/political-science/isms/green-political-theory",
@@ -70613,7 +70835,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/bloodletting-and-the-numerical-method",
-      title: "放血疗法与第一次临床统计（1828）",
+      title: "放血疗法与早期临床统计（1828）",
     },
     {
       url: "/mathematics/theorems/fermat-last-theorem",
@@ -70701,7 +70923,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/landsteiner-1901-abo",
-      title: "兰德施泰纳 1901 正常人血凝集：血清使他人血球成团，以及后来称为 A、B、C 的分组",
+      title: "兰德施泰纳 1901：为什么有的人的血不能混在一起",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--lamb-retherford-1947",
@@ -70825,7 +71047,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tolman-1948-cognitive-maps",
-      title: "托尔曼1948：没有外在强化，学习仍可表现",
+      title: "托尔曼 1948：老鼠脑中的地图",
     },
     {
       url: "/earth-science/events/pompeii-vesuvius-79",
@@ -70837,7 +71059,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wason-1960-2-4-6",
-      title: "沃森1960：规则是任意递增的三个数",
+      title: "沃森 1960：为什么很少有人猜中 2、4、6 的规则",
     },
     {
       url: "/psychology/experiments/wason-selection-task",
@@ -70925,7 +71147,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/spontaneous-generation",
-      title: "自然发生说：两千年、三轮实验、一场被操纵的评奖",
+      title: "自然发生说：两千年、三轮实验、一场有争议的评奖",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学前沿--S8结构增长张力",
@@ -70979,7 +71201,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/dijkstra-1965-mutual-exclusion",
-      title: "Dijkstra 1965：互斥怎样在没有仲裁者的共享变量上写成可推理的问题",
+      title: "Dijkstra 1965：没有裁判，多台计算机怎样轮流进门",
     },
     {
       url: "/computer-science/theory/herlihy-1991-wait-free",
@@ -70987,11 +71209,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/knuth-1966-mutex-comment",
-      title: "Knuth 1966：互斥的集体进展怎样仍允许一个人被永远超过",
+      title: "Knuth 1966：队伍一直在动，为什么有人永远轮不到",
     },
     {
       url: "/computer-science/theory/peterson-1981-mutual-exclusion",
-      title: "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
+      title: "Peterson 1981：两面旗加一块“谁最后来”的牌子，就能让两个程序轮流进门",
     },
   ],
   "/philosophy/concepts/good-coins-in-a-counterfeiters-purse": [
@@ -71053,7 +71275,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/life-science/species/mycorrhiza",
@@ -71061,7 +71283,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/landsteiner-1901-abo",
-      title: "兰德施泰纳 1901 正常人血凝集：血清使他人血球成团，以及后来称为 A、B、C 的分组",
+      title: "兰德施泰纳 1901：为什么有的人的血不能混在一起",
     },
     {
       url: "/life-science/knowledge-base/医学--器官移植",
@@ -71080,6 +71302,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "水熊虫",
     },
     {
+      url: "/psychology/experiments/scoville-milner-1957",
+      title: "斯科维尔与米尔纳 1957：切除海马之后，新的事情再也留不住",
+    },
+    {
       url: "/chemistry/concepts/isomerism",
       title: "同分异构",
     },
@@ -71092,12 +71318,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "一瓶“单一R体”的身份复核：四份报告为什么对不上",
     },
     {
-      url: "/computer-science/concepts/raii-versus-collection",
-      title: "资源获取即初始化不是垃圾回收",
-    },
-    {
       url: "/computer-science/theory/gilbert-lynch-2002-cap",
-      title: "Gilbert–Lynch 2002：异步网上原子寄存器无法既可用又抗分区",
+      title: "Gilbert–Lynch 2002：网络断开时，数据服务为什么不能既准确又有问必答",
     },
     {
       url: "/computer-science/theory/herlihy-1991-wait-free",
@@ -71108,12 +71330,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Herlihy–Wing 1990：线性化怎样把并发对象收成合法的顺序历史",
     },
     {
-      url: "/psychology/experiments/scoville-milner-1957",
-      title: "Scoville 与米尔纳 1957：近期记忆缺损随双侧海马是否受损而出现",
+      url: "/computer-science/concepts/raii-versus-collection",
+      title: "RAII 与垃圾回收：用完的东西，谁来归还",
     },
     {
       url: "/computer-science/theory/shapiro-2011-crdts",
-      title: "Shapiro 2011：副本收敛是半格或可交换操作，不是共识协议",
+      title: "Shapiro 2011：各改各的，最后为什么还能一致",
     },
   ],
   "/philosophy/concepts/indian-buddhist-epistemology": [
@@ -71239,7 +71461,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/knuth-1966-mutex-comment",
-      title: "Knuth 1966：互斥的集体进展怎样仍允许一个人被永远超过",
+      title: "Knuth 1966：队伍一直在动，为什么有人永远轮不到",
     },
   ],
   "/philosophy/concepts/karma": [
@@ -71270,12 +71492,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "超验主义",
     },
     {
+      url: "/philosophy/experiments/unexpected-hanging",
+      title: "出乎意料的绞刑：囚犯的推理错在哪里",
+    },
+    {
       url: "/computer-science/pioneers/tim-berners-lee",
       title: "蒂姆·伯纳斯-李",
     },
     {
       url: "/philosophy/experiments/fitch-1963-knowability",
-      title: "菲奇可知性悖论",
+      title: "菲奇可知性悖论：凡真皆可知，就等于凡真皆已知吗？",
     },
     {
       url: "/mathematics/knowledge-base/数论--费马大定理",
@@ -71283,11 +71509,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kavka-toxin",
-      title: "卡夫卡毒素谜题",
+      title: "卡夫卡毒素谜题：为了一百万，你能真心打算喝毒药吗",
     },
     {
       url: "/philosophy/experiments/quine-gavagai",
       title: "蒯因的 Gavagai：刺激意义下的翻译不确定性",
+    },
+    {
+      url: "/philosophy/experiments/nozick-1981-tracking",
+      title: "诺齐克的追踪理论：信念要跟着事实走",
     },
     {
       url: "/psychology/experiments/sperling-1960",
@@ -71299,7 +71529,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/waugh-norman-1965",
-      title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
+      title: "沃与诺曼 1965：刚听到的数字为什么转眼就忘",
     },
     {
       url: "/philosophy/experiments/preface-paradox",
@@ -71307,15 +71537,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/goldman-1967-causal",
-      title: "因果知识",
+      title: "因果知识：碰巧猜对为什么不算知道",
     },
     {
       url: "/philosophy/concepts/indian-buddhist-epistemology",
       title: "印度佛教知识论",
-    },
-    {
-      url: "/philosophy/experiments/nozick-1981-tracking",
-      title: "追踪",
     },
     {
       url: "/computer-science/theory/attiya-bar-noy-dolev-1995",
@@ -71323,11 +71549,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/chandra-toueg-1996",
-      title: "Chandra–Toueg 1996：会犯错的怀疑预言怎样成为共识的最弱检测器",
+      title: "Chandra–Toueg 1996：会误报的故障检测器，也能让机器达成一致",
     },
     {
       url: "/computer-science/theory/dwork-lynch-stockmeyer-1988",
-      title: "Dwork–Lynch–Stockmeyer 1988：终将有界的延迟怎样让确定性共识可能",
+      title: "Dwork–Lynch–Stockmeyer 1988：网络只要迟早稳定，机器就能达成一致",
     },
     {
       url: "/computer-science/theory/flp-fischer-lynch-paterson-1985",
@@ -71335,19 +71561,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/garcia-molina-1982-bully",
-      title: "Garcia-Molina 1982：编号更高的进程怎样在超时假设下抢走协调者",
+      title: "Garcia-Molina 1982：协调者宕机之后，由编号最大的机器接班",
     },
     {
       url: "/computer-science/theory/gilbert-lynch-2002-cap",
-      title: "Gilbert–Lynch 2002：异步网上原子寄存器无法既可用又抗分区",
+      title: "Gilbert–Lynch 2002：网络断开时，数据服务为什么不能既准确又有问必答",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-rackoff-1985",
-      title: "Goldwasser–Micali–Rackoff 1985：交互证明系统的知识复杂度怎样把零知识写成定义",
+      title: "Goldwasser–Micali–Rackoff 1985：让人相信一件事为真，却不多透露一个字",
     },
     {
       url: "/computer-science/theory/gray-1978-two-phase-commit",
-      title: "Gray 1978：两阶段提交怎样把多处改动收成提交或中止",
+      title: "Gray 1978 与两阶段提交：几台机器怎样做到要么都改，要么都不改",
     },
     {
       url: "/computer-science/theory/herlihy-1991-wait-free",
@@ -71355,7 +71581,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/herlihy-moss-1993-tm",
-      title: "Herlihy–Moss 1993：事务内存怎样用体系结构支持无锁数据结构",
+      title: "Herlihy–Moss 1993：不用锁，让几处内存像一次改完那样更新",
     },
     {
       url: "/computer-science/theory/herlihy-wing-1990",
@@ -71367,11 +71593,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/shapiro-2011-crdts",
-      title: "Shapiro 2011：副本收敛是半格或可交换操作，不是共识协议",
+      title: "Shapiro 2011：各改各的，最后为什么还能一致",
     },
     {
       url: "/computer-science/systems/terry-1994-session-guarantees",
-      title: "Terry 1994：会话保证怎样把弱一致副本写成客户视角",
+      title: "Terry 1994：换一台服务器，刚改的密码怎么就不对了",
     },
   ],
   "/philosophy/concepts/li": [
@@ -71541,11 +71767,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/chandra-toueg-1996",
-      title: "Chandra–Toueg 1996：会犯错的怀疑预言怎样成为共识的最弱检测器",
+      title: "Chandra–Toueg 1996：会误报的故障检测器，也能让机器达成一致",
     },
     {
       url: "/computer-science/theory/dwork-lynch-stockmeyer-1988",
-      title: "Dwork–Lynch–Stockmeyer 1988：终将有界的延迟怎样让确定性共识可能",
+      title: "Dwork–Lynch–Stockmeyer 1988：网络只要迟早稳定，机器就能达成一致",
     },
     {
       url: "/computer-science/systems/schneider-1990-smr",
@@ -71607,7 +71833,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/concepts/paradigm": [
     {
       url: "/cosmology/knowledge-base/宇宙学观测--shapley-curtis-1920",
-      title: "1920 沙普利–柯蒂斯辩论：大银河与岛宇宙怎样在史密森被写成两套账",
+      title: "1920 年大辩论：银河有多大，旋涡星云是不是别的星系",
     },
     {
       url: "/economics/case-studies/stagflation-1970s",
@@ -71619,7 +71845,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/pasteur-swan-neck-flask",
-      title: "巴斯德鹅颈瓶：空气通过、尘埃留下",
+      title: "巴斯德的鹅颈瓶：空气可以进去，灰尘留在弯管里",
     },
     {
       url: "/life-science/scientists/mcclintock",
@@ -71631,7 +71857,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--davisson-germer-experiment",
-      title: "戴维森–革末：镍单晶怎样把慢电子折成随电压走动的角向峰",
+      title: "戴维森–革末实验：电子打在镍晶体上，显出了波的样子",
     },
     {
       url: "/political-science/international-relations/containment",
@@ -71667,11 +71893,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--霍尔姆德尔喇叭天线",
-      title: "霍尔姆德尔喇叭：消不掉的 3.5 K 怎样被写成天线温度",
+      title: "霍尔姆德尔的喇叭天线：两位射电天文学家怎样测到宇宙的余温",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--compton-scattering-experiment",
-      title: "康普顿：石墨怎样把钼 K-α 的波长随散射角推开",
+      title: "康普顿散射 1923：X 射线撞上电子，波长变长了",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--密立根油滴实验",
@@ -71703,7 +71929,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/wohler-urea-synthesis",
-      title: "维勒的尿素合成：氰酸铵怎样重排成可鉴定的晶体",
+      title: "维勒 1828：不用肾脏也能造出尿素",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--稳恒态宇宙",
@@ -71835,11 +72061,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1978-further-notes",
-      title: "会话含义的续论",
+      title: "会话含义续论：怎样检验一层意思是词义，还是听者推出来的",
     },
     {
       url: "/philosophy/experiments/searle-1975-indirect-speech-acts",
-      title: "间接言语行为",
+      title: "间接言语行为：为什么“你能递盐吗”是请求",
     },
     {
       url: "/literature/theory-and-method/reception-aesthetics",
@@ -71847,7 +72073,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kripke-quus",
-      title: "克里普克的 quus：过去用法怎样钉不住加法",
+      title: "克里普克的 quus：你凭什么说自己一直在做加法",
     },
     {
       url: "/mathematics/mathematicians/leibniz",
@@ -71855,15 +72081,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/frege-1892-sense-reference",
-      title: "论涵义与指称",
+      title: "论涵义与指称：“晨星是暮星”为什么能告诉人新东西",
     },
     {
       url: "/philosophy/experiments/strawson-1950-on-referring",
-      title: "论指称",
+      title: "论指称：“法国国王很贤明”是真是假",
     },
     {
       url: "/philosophy/experiments/grice-1975-logic-and-conversation",
-      title: "逻辑与会话",
+      title: "逻辑与会话：没有说出口的意思，听者是怎样听出来的",
     },
     {
       url: "/linguistics/frontier/animal-communication-ai",
@@ -71871,7 +72097,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/austin-1962-how-to-do-things",
-      title: "如何以言行事",
+      title: "如何以言行事：有些话说出口，事情就办成了",
     },
     {
       url: "/literature/contemporary-edges/generated-text-and-authorship",
@@ -71879,11 +72105,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
-      title: "说话人、语句与语词意义",
+      title: "说话人意义、语句意义与语词意义：一句话的意思从哪里来",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
-      title: "说话人意义与意图",
+      title: "说话人意义与意图：怎样才算“用一句话表示了某个意思”",
     },
     {
       url: "/philosophy/thinkers/donald-davidson",
@@ -71899,11 +72125,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/searle-1969-speech-acts",
-      title: "言语行为",
+      title: "言语行为：一句“我保证”怎样变成义务",
     },
     {
       url: "/philosophy/experiments/strawson-1964-intention-convention",
-      title: "言语行为中的意图与惯例",
+      title: "言语行为中的意图与惯例：一句“冰很薄”怎样成为警告",
     },
     {
       url: "/philosophy/thinkers/anscombe",
@@ -71911,7 +72137,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
-      title: "意义",
+      title: "意义：斑点“意味着”麻疹，铃声“意味着”客满，差别在哪里",
     },
     {
       url: "/literature/poetics-and-form/metaphor-and-image",
@@ -71935,17 +72161,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/donnellan-1966-referring",
-      title: "指称与限定摹状词",
+      title: "指称与限定摹状词：同一句“史密斯的凶手”的两种用法",
     },
   ],
   "/philosophy/concepts/philosophy-of-science": [
     {
-      url: "/medicine/events/lind-1747-scurvy",
-      title: "1747 年林德：六组里迅速好转的那两人，以及还没有名字的因子",
-    },
-    {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/psychology/experiments/atkinson-shiffrin-1968",
@@ -71957,7 +72179,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/eyring-1935-absolute-rate",
-      title: "艾林 1935：活化络合物怎样把反应速率写成越过鞍点的统计频率",
+      title: "艾林 1935：怎样算出一个化学反应有多快",
     },
     {
       url: "/human-history/knowledge/人物--爱因斯坦",
@@ -71973,7 +72195,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/pauling-1931-chemical-bond",
-      title: "鲍林 1931：杂化、共振与顺磁判据怎样把化学键写成化学家的语言",
+      title: "鲍林 1931：碳的四根键为什么指向四面体的四个角",
     },
     {
       url: "/psychology/experiments/peterson-peterson-1959",
@@ -71985,11 +72207,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
-      title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
+      title: "玻恩–奥本海默 1927：原子核很慢，电子很快，可以分开来算",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--blackett-1925-nitrogen",
-      title: "布莱克特 1925：威尔逊云室怎样把氮上的质子分叉拍成径迹",
+      title: "布莱克特 1925：四十万条径迹里的八个分叉",
     },
     {
       url: "/psychology/experiments/brown-1958",
@@ -71997,7 +72219,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/bronsted-lowry-1923",
-      title: "布朗斯特–劳里 1923：酸给出质子、碱接住质子怎样被写成定义",
+      title: "布朗斯特–劳里 1923：酸给出质子，碱接受质子",
     },
     {
       url: "/earth-science/pioneers/charles-lyell",
@@ -72017,7 +72239,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/debye-huckel-1923",
-      title: "德拜–休克尔 1923：离子氛怎样把强电解质的电导亏损改记成远程静电",
+      title: "德拜–休克尔 1923：盐完全电离了，为什么溶液还是“不够数”",
     },
     {
       url: "/earth-science/concepts/geologic-time-scale",
@@ -72045,7 +72267,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/fukui-1952-frontier-orbitals",
-      title: "福井 1952：前线电子密度怎样把芳香烃的反应位置写成轨道指标",
+      title: "福井 1952：分子里最活跃的一对电子，决定反应从哪里开始",
     },
     {
       url: "/psychology/experiments/godden-baddeley-1975",
@@ -72073,11 +72295,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/dialogues/heisenberg-schrodinger",
-      title: "海森堡 vs 薛定谔：量子力学的两种诠释",
+      title: "海森堡 vs 薛定谔：电子究竟是什么？",
     },
     {
       url: "/chemistry/milestones/heitler-london-1927",
-      title: "海特勒–伦敦 1927：交换怎样把氢分子写成同极键",
+      title: "海特勒–伦敦 1927：两个氢原子为什么会结合成分子",
     },
     {
       url: "/earth-science/event-analyses/hess-1962-seafloor-spreading",
@@ -72105,7 +72327,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/curie-1898-polonium-radium",
-      title: "居里 1898：沥青铀矿里比铀更活的部分怎样被写成钋与镭",
+      title: "居里 1898：矿石比铀还“活跃”，由此找到钋和镭",
     },
     {
       url: "/psychology/experiments/keppel-underwood-1962",
@@ -72133,15 +72355,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/langmuir-1919-octet",
-      title: "朗缪尔 1919：电子怎样被排进立方原子与八隅体",
+      title: "朗缪尔 1919：八电子规则和“共价”这个词是怎样流行起来的",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--量子纠缠",
       title: "量子纠缠",
     },
     {
+      url: "/medicine/events/lind-1747-scurvy",
+      title: "林德 1747：十二名水手与治好坏血病的橘子和柠檬",
+    },
+    {
       url: "/universe-physics/knowledge-base/核物理--rutherford-1919-nitrogen",
-      title: "卢瑟福 1919：天然 α 打氮怎样放出氢核，并把核组成第一次改写成实验室对象",
+      title: "卢瑟福 1919：第一次在实验室里改变原子核",
     },
     {
       url: "/medicine/figures/louis-pasteur",
@@ -72149,11 +72375,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/lewis-1916-shared-pair",
-      title: "路易斯 1916：共享电子对怎样被写成化学键",
+      title: "路易斯 1916：化学键是两个原子共用的一对电子",
     },
     {
       url: "/chemistry/milestones/roothaan-1951-lcao-scf",
-      title: "罗特汉 1951：LCAO-SCF 怎样把哈特里–福克写成矩阵本征值问题",
+      title: "罗特汉 1951：把分子里的电子变成计算机能解的方程",
     },
     {
       url: "/political-science/thinkers/max-weber",
@@ -72161,7 +72387,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/mulliken-1932-molecular-orbitals",
-      title: "马利肯 1932：分子轨道怎样把多原子分子的价写成遍布全分子的单电子函数",
+      title: "马利肯 1932：电子可以属于整个分子，而不只属于一根键",
     },
     {
       url: "/universe-physics/dialogues/maxwell-faraday",
@@ -72197,7 +72423,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/ramsay-rayleigh-1894-argon",
-      title: "瑞利与拉姆齐一八九四年的氩：两份氮的密度差怎样逼出一种不进化合的气体",
+      title: "瑞利与拉姆齐 1894：称出来的新元素氩",
     },
     {
       url: "/cosmology/knowledge-base/星系天文学--赛弗特星系",
@@ -72205,7 +72431,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/staudinger-1920-macromolecules",
-      title: "施陶丁格 1920：高分子怎样被写成共价长链",
+      title: "施陶丁格 1920：塑料和橡胶原来是巨大的分子",
     },
     {
       url: "/universe-physics/knowledge-base/相对论--时空弯曲与测地线",
@@ -72225,7 +72451,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/soddy-1913-isotope",
-      title: "索迪 1913：放射链上化学无法分开的物种怎样被写成同位素",
+      title: "索迪 1913：同一种元素，原子可以有不同的重量",
+    },
+    {
+      url: "/chemistry/milestones/taft-1952-lfer",
+      title: "塔夫特 1952：把“太挤”和“电子效应”分开计算",
     },
     {
       url: "/philosophy/thinkers/thales",
@@ -72237,15 +72467,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1974",
-      title: "特沃斯基与卡尼曼 1974：不确定判断里的启发式怎样被写成可核对的偏差",
+      title: "特沃斯基与卡尼曼 1974：三种省力的判断办法，以及它们怎样让人出错",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--wilson-1911-cloud-chamber",
-      title: "威尔逊 1911：膨胀怎样把离子变成可见的凝结径迹",
+      title: "威尔逊 1911：云室怎样让看不见的粒子留下一条雾迹",
     },
     {
       url: "/psychology/experiments/wickens-1970",
-      title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
+      title: "威肯斯 1970：换一类词，记忆为什么又变好了",
     },
     {
       url: "/cosmology/knowledge-base/系外行星--微引力透镜法",
@@ -72253,11 +72483,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/werner-1893-coordination",
-      title: "维尔纳 1893：主价、副价与可电离氯怎样把钴氨合物写成八面体",
+      title: "维尔纳 1893：六个位置围住一个金属原子",
     },
     {
       url: "/psychology/experiments/waugh-norman-1965",
-      title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
+      title: "沃与诺曼 1965：刚听到的数字为什么转眼就忘",
+    },
+    {
+      url: "/chemistry/milestones/woodward-hoffmann-1965",
+      title: "伍德沃德与霍夫曼 1965：加热和光照为什么会造出不同的分子",
     },
     {
       url: "/medicine/figures/hippocrates",
@@ -72293,7 +72527,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/huckel-1931-benzene-mo",
-      title: "休克尔 1931：苯问题的量子贡献怎样把六只 π 电子写成分子轨道",
+      title: "休克尔 1931：苯为什么特别稳定，六个电子怎样分布在整个环上",
     },
     {
       url: "/universe-physics/dialogues/schrodinger-darwin",
@@ -72337,11 +72571,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/concepts/codd-1970-relational",
-      title: "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
+      title: "Codd 1970：查数据的人，不必知道数据放在哪里",
     },
     {
       url: "/chemistry/milestones/evans-polanyi-1935",
-      title: "Evans–Polanyi 1935：过渡态方法怎样被用来写溶液里的反应速率",
+      title: "Evans–Polanyi 1935：溶液里的反应有多快，要看半路上的过渡态",
     },
     {
       url: "/computer-science/theory/floyd-1967-assigning-meanings",
@@ -72349,19 +72583,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/goldwasser-micali-rackoff-1985",
-      title: "Goldwasser–Micali–Rackoff 1985：交互证明系统的知识复杂度怎样把零知识写成定义",
+      title: "Goldwasser–Micali–Rackoff 1985：让人相信一件事为真，却不多透露一个字",
     },
     {
       url: "/chemistry/milestones/hammett-1935",
-      title: "Hammett 1935：取代基怎样把反应速率与平衡常数写成一条直线",
+      title: "Hammett 1935：换一个基团，反应会快多少？用酸的强弱来预测",
     },
     {
       url: "/chemistry/milestones/hammett-1937",
-      title: "Hammett 1937：苯衍生物的取代基常数怎样被收成一张可迁移的表",
+      title: "Hammett 1937：给每个基团一个数值，就能估计反应快慢",
     },
     {
       url: "/chemistry/milestones/hammond-1955-postulate",
-      title: "Hammond 1955：邻近物种的能量接近怎样被用来猜过渡态的几何",
+      title: "Hammond 1955：怎样推测看不见的过渡态长什么样",
     },
     {
       url: "/computer-science/theory/hoare-1969-axiomatic",
@@ -72369,7 +72603,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/karp-lipton-1980",
-      title: "Karp–Lipton 1980：SAT 若有多项式电路，多项式层次怎样坍到第二层",
+      title: "Karp–Lipton 1980：如果难题有小电路，“你一步我一步”的多层博弈就会缩成两步",
     },
     {
       url: "/computer-science/theory/ladner-1975-np-intermediate",
@@ -72377,27 +72611,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/marcus-1956-electron-transfer",
-      title: "Marcus 1956：外层电子转移怎样把溶剂极化与内层坐标的重组写成越过",
+      title: "Marcus 1956：电子只是换个主人，为什么周围的溶剂要先动",
     },
     {
       url: "/computer-science/theory/shapiro-2011-crdts",
-      title: "Shapiro 2011：副本收敛是半格或可交换操作，不是共识协议",
+      title: "Shapiro 2011：各改各的，最后为什么还能一致",
     },
     {
       url: "/computer-science/theory/shavit-touitou-1995-stm",
-      title: "Shavit–Touitou 1995：软件事务内存怎样把无锁写成运行时而不是每只对象的手工艺",
+      title: "Shavit–Touitou 1995：把几步操作打包成一步，不必再逐个加锁",
     },
     {
       url: "/chemistry/reactions/sn1-sn2-nucleophilic-substitution",
       title: "SN1 与 SN2 亲核取代",
-    },
-    {
-      url: "/chemistry/milestones/taft-1952-lfer",
-      title: "Taft 1952：脂肪族与邻位酯的酯化水解速率怎样把极性与空间切开",
-    },
-    {
-      url: "/chemistry/milestones/woodward-hoffmann-1965",
-      title: "Woodward–Hoffmann 1965：电环化的立体化学怎样被写成 HOMO 的对称性",
     },
   ],
   "/philosophy/concepts/philosophy-of-time": [
@@ -72491,11 +72717,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/chandra-toueg-1996",
-      title: "Chandra–Toueg 1996：会犯错的怀疑预言怎样成为共识的最弱检测器",
+      title: "Chandra–Toueg 1996：会误报的故障检测器，也能让机器达成一致",
     },
     {
       url: "/computer-science/theory/dwork-lynch-stockmeyer-1988",
-      title: "Dwork–Lynch–Stockmeyer 1988：终将有界的延迟怎样让确定性共识可能",
+      title: "Dwork–Lynch–Stockmeyer 1988：网络只要迟早稳定，机器就能达成一致",
     },
     {
       url: "/computer-science/theory/fidge-mattern-vector-clocks",
@@ -72507,19 +72733,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/garcia-molina-1982-bully",
-      title: "Garcia-Molina 1982：编号更高的进程怎样在超时假设下抢走协调者",
+      title: "Garcia-Molina 1982：协调者宕机之后，由编号最大的机器接班",
     },
     {
       url: "/computer-science/theory/gilbert-lynch-2002-cap",
-      title: "Gilbert–Lynch 2002：异步网上原子寄存器无法既可用又抗分区",
+      title: "Gilbert–Lynch 2002：网络断开时，数据服务为什么不能既准确又有问必答",
     },
     {
       url: "/computer-science/theory/gray-1978-two-phase-commit",
-      title: "Gray 1978：两阶段提交怎样把多处改动收成提交或中止",
+      title: "Gray 1978 与两阶段提交：几台机器怎样做到要么都改，要么都不改",
     },
     {
       url: "/computer-science/theory/herlihy-moss-1993-tm",
-      title: "Herlihy–Moss 1993：事务内存怎样用体系结构支持无锁数据结构",
+      title: "Herlihy–Moss 1993：不用锁，让几处内存像一次改完那样更新",
     },
     {
       url: "/computer-science/theory/herlihy-wing-1990",
@@ -72531,7 +72757,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/terry-1994-session-guarantees",
-      title: "Terry 1994：会话保证怎样把弱一致副本写成客户视角",
+      title: "Terry 1994：换一台服务器，刚改的密码怎么就不对了",
     },
   ],
   "/philosophy/concepts/power": [
@@ -72589,7 +72815,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/human-history/knowledge/近代--美洲--海地革命",
@@ -72929,35 +73155,35 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/austin-1962-how-to-do-things": [
     {
       url: "/philosophy/experiments/grice-1978-further-notes",
-      title: "会话含义的续论",
+      title: "会话含义续论：怎样检验一层意思是词义，还是听者推出来的",
     },
     {
       url: "/philosophy/experiments/searle-1975-indirect-speech-acts",
-      title: "间接言语行为",
+      title: "间接言语行为：为什么“你能递盐吗”是请求",
     },
     {
       url: "/philosophy/experiments/grice-1975-logic-and-conversation",
-      title: "逻辑与会话",
+      title: "逻辑与会话：没有说出口的意思，听者是怎样听出来的",
     },
     {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
-      title: "说话人、语句与语词意义",
+      title: "说话人意义、语句意义与语词意义：一句话的意思从哪里来",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
-      title: "说话人意义与意图",
+      title: "说话人意义与意图：怎样才算“用一句话表示了某个意思”",
     },
     {
       url: "/philosophy/experiments/searle-1969-speech-acts",
-      title: "言语行为",
+      title: "言语行为：一句“我保证”怎样变成义务",
     },
     {
       url: "/philosophy/experiments/strawson-1964-intention-convention",
-      title: "言语行为中的意图与惯例",
+      title: "言语行为中的意图与惯例：一句“冰很薄”怎样成为警告",
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
-      title: "意义",
+      title: "意义：斑点“意味着”麻疹，铃声“意味着”客满，差别在哪里",
     },
     {
       url: "/philosophy/concepts/philosophy-of-language",
@@ -72991,7 +73217,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/nozick-1981-tracking",
-      title: "追踪",
+      title: "诺齐克的追踪理论：信念要跟着事实走",
     },
   ],
   "/philosophy/experiments/chinese-room": [
@@ -73013,11 +73239,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wittgenstein-beetle",
-      title: "甲虫盒子：私人对象在语言游戏中约去",
+      title: "甲虫盒子：谁也看不见别人的感觉，“痛”这个词怎么会有意义？",
     },
     {
       url: "/philosophy/experiments/searle-1975-indirect-speech-acts",
-      title: "间接言语行为",
+      title: "间接言语行为：为什么“你能递盐吗”是请求",
     },
     {
       url: "/philosophy/thinkers/quine",
@@ -73029,7 +73255,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1975-logic-and-conversation",
-      title: "逻辑与会话",
+      title: "逻辑与会话：没有说出口的意思，听者是怎样听出来的",
     },
     {
       url: "/computer-science/pioneers/marvin-minsky",
@@ -73049,7 +73275,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/nagel-bat",
-      title: "内格尔的蝙蝠：成为某物是什么样子",
+      title: "内格尔的蝙蝠：做一只蝙蝠是什么感觉",
     },
     {
       url: "/philosophy/experiments/parfit-teletransport",
@@ -73061,11 +73287,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
-      title: "说话人、语句与语词意义",
+      title: "说话人意义、语句意义与语词意义：一句话的意思从哪里来",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
-      title: "说话人意义与意图",
+      title: "说话人意义与意图：怎样才算“用一句话表示了某个意思”",
     },
     {
       url: "/philosophy/experiments/wigner-1961-friend",
@@ -73089,15 +73315,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/clark-chalmers-1998-extended-mind",
-      title: "延展心灵：笔记本不是测量，也不是训练",
+      title: "延展心灵：奥托的笔记本算不算他的记忆",
     },
     {
       url: "/philosophy/experiments/searle-1969-speech-acts",
-      title: "言语行为",
+      title: "言语行为：一句“我保证”怎样变成义务",
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
-      title: "意义",
+      title: "意义：斑点“意味着”麻疹，铃声“意味着”客满，差别在哪里",
     },
     {
       url: "/philosophy/concepts/philosophy-of-language",
@@ -73105,7 +73331,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/block-1978-china-brain",
-      title: "中国脑",
+      title: "中国脑：十亿人用无线电组成一个大脑，它会感到疼吗",
     },
     {
       url: "/computer-science/concepts/natural-language-processing",
@@ -73125,11 +73351,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/donnellan-1966-referring": [
     {
       url: "/philosophy/experiments/frege-1892-sense-reference",
-      title: "论涵义与指称",
+      title: "论涵义与指称：“晨星是暮星”为什么能告诉人新东西",
     },
     {
       url: "/philosophy/experiments/strawson-1950-on-referring",
-      title: "论指称",
+      title: "论指称：“法国国王很贤明”是真是假",
     },
     {
       url: "/philosophy/thinkers/russell",
@@ -73137,7 +73363,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kripke-1980-naming",
-      title: "命名与必然性",
+      title: "命名与必然性：名字怎样抓住一个人",
     },
     {
       url: "/philosophy/concepts/philosophy-of-language",
@@ -73150,20 +73376,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/philosophy/experiments/dretske-1970-zebra": [
     {
+      url: "/philosophy/experiments/nozick-1981-tracking",
+      title: "诺齐克的追踪理论：信念要跟着事实走",
+    },
+    {
       url: "/philosophy/schools/epistemology",
       title: "认识论",
     },
     {
       url: "/philosophy/experiments/lehrer-paxson-1969",
-      title: "未被击败的证成真信念",
+      title: "未被击败的证成真信念：哪些你不知道的事会毁掉知识",
     },
     {
       url: "/philosophy/experiments/goldman-1967-causal",
-      title: "因果知识",
-    },
-    {
-      url: "/philosophy/experiments/nozick-1981-tracking",
-      title: "追踪",
+      title: "因果知识：碰巧猜对为什么不算知道",
     },
   ],
   "/philosophy/experiments/epr-1935-completeness": [
@@ -73175,25 +73401,25 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/experience-machine": [
     {
       url: "/philosophy/experiments/kavka-toxin",
-      title: "卡夫卡毒素谜题",
+      title: "卡夫卡毒素谜题：为了一百万，你能真心打算喝毒药吗",
     },
     {
       url: "/political-science/thinkers/robert-nozick",
       title: "罗伯特·诺齐克",
     },
     {
-      url: "/philosophy/experiments/wilt-chamberlain",
-      title: "威尔特·张伯伦",
+      url: "/philosophy/experiments/nozick-1981-tracking",
+      title: "诺齐克的追踪理论：信念要跟着事实走",
     },
     {
-      url: "/philosophy/experiments/nozick-1981-tracking",
-      title: "追踪",
+      url: "/philosophy/experiments/wilt-chamberlain",
+      title: "威尔特·张伯伦：自愿付钱看球，会不会打乱公正的分配？",
     },
   ],
   "/philosophy/experiments/fitch-1963-knowability": [
     {
       url: "/philosophy/experiments/unexpected-hanging",
-      title: "出乎意料的绞刑",
+      title: "出乎意料的绞刑：囚犯的推理错在哪里",
     },
     {
       url: "/philosophy/experiments/sleeping-beauty",
@@ -73203,7 +73429,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/frankfurt-cases": [
     {
       url: "/philosophy/experiments/kavka-toxin",
-      title: "卡夫卡毒素谜题",
+      title: "卡夫卡毒素谜题：为了一百万，你能真心打算喝毒药吗",
     },
     {
       url: "/philosophy/experiments/parfit-teletransport",
@@ -73217,15 +73443,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/frege-1892-sense-reference": [
     {
       url: "/philosophy/experiments/kripke-1980-naming",
-      title: "命名与必然性",
+      title: "命名与必然性：名字怎样抓住一个人",
     },
     {
       url: "/philosophy/experiments/austin-1962-how-to-do-things",
-      title: "如何以言行事",
+      title: "如何以言行事：有些话说出口，事情就办成了",
     },
     {
       url: "/philosophy/experiments/searle-1969-speech-acts",
-      title: "言语行为",
+      title: "言语行为：一句“我保证”怎样变成义务",
     },
     {
       url: "/philosophy/concepts/philosophy-of-language",
@@ -73239,7 +73465,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/fitch-1963-knowability",
-      title: "菲奇可知性悖论",
+      title: "菲奇可知性悖论：凡真皆可知，就等于凡真皆已知吗？",
     },
     {
       url: "/philosophy/experiments/goldman-1976-fake-barns",
@@ -73250,30 +73476,30 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "摩尔的两只手",
     },
     {
+      url: "/philosophy/experiments/nozick-1981-tracking",
+      title: "诺齐克的追踪理论：信念要跟着事实走",
+    },
+    {
       url: "/philosophy/experiments/lehrer-paxson-1969",
-      title: "未被击败的证成真信念",
+      title: "未被击败的证成真信念：哪些你不知道的事会毁掉知识",
     },
     {
       url: "/philosophy/experiments/goldman-1967-causal",
-      title: "因果知识",
-    },
-    {
-      url: "/philosophy/experiments/nozick-1981-tracking",
-      title: "追踪",
+      title: "因果知识：碰巧猜对为什么不算知道",
     },
   ],
   "/philosophy/experiments/goldman-1967-causal": [
+    {
+      url: "/philosophy/experiments/nozick-1981-tracking",
+      title: "诺齐克的追踪理论：信念要跟着事实走",
+    },
     {
       url: "/philosophy/schools/epistemology",
       title: "认识论",
     },
     {
       url: "/philosophy/experiments/lehrer-paxson-1969",
-      title: "未被击败的证成真信念",
-    },
-    {
-      url: "/philosophy/experiments/nozick-1981-tracking",
-      title: "追踪",
+      title: "未被击败的证成真信念：哪些你不知道的事会毁掉知识",
     },
   ],
   "/philosophy/experiments/goldman-1976-fake-barns": [
@@ -73286,16 +73512,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "盖梯尔问题",
     },
     {
+      url: "/philosophy/experiments/nozick-1981-tracking",
+      title: "诺齐克的追踪理论：信念要跟着事实走",
+    },
+    {
       url: "/philosophy/experiments/lehrer-paxson-1969",
-      title: "未被击败的证成真信念",
+      title: "未被击败的证成真信念：哪些你不知道的事会毁掉知识",
     },
     {
       url: "/philosophy/experiments/goldman-1967-causal",
-      title: "因果知识",
-    },
-    {
-      url: "/philosophy/experiments/nozick-1981-tracking",
-      title: "追踪",
+      title: "因果知识：碰巧猜对为什么不算知道",
     },
   ],
   "/philosophy/experiments/goodman-grue": [
@@ -73313,7 +73539,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kripke-quus",
-      title: "克里普克的 quus：过去用法怎样钉不住加法",
+      title: "克里普克的 quus：你凭什么说自己一直在做加法",
     },
     {
       url: "/philosophy/thinkers/quine",
@@ -73335,23 +73561,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/grice-1957-meaning": [
     {
       url: "/philosophy/experiments/grice-1978-further-notes",
-      title: "会话含义的续论",
+      title: "会话含义续论：怎样检验一层意思是词义，还是听者推出来的",
     },
     {
       url: "/philosophy/experiments/grice-1975-logic-and-conversation",
-      title: "逻辑与会话",
+      title: "逻辑与会话：没有说出口的意思，听者是怎样听出来的",
     },
     {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
-      title: "说话人、语句与语词意义",
+      title: "说话人意义、语句意义与语词意义：一句话的意思从哪里来",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
-      title: "说话人意义与意图",
+      title: "说话人意义与意图：怎样才算“用一句话表示了某个意思”",
     },
     {
       url: "/philosophy/experiments/strawson-1964-intention-convention",
-      title: "言语行为中的意图与惯例",
+      title: "言语行为中的意图与惯例：一句“冰很薄”怎样成为警告",
     },
     {
       url: "/philosophy/thinkers/strawson",
@@ -73361,29 +73587,29 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/grice-1968-utterers-sentence-word": [
     {
       url: "/philosophy/experiments/grice-1978-further-notes",
-      title: "会话含义的续论",
+      title: "会话含义续论：怎样检验一层意思是词义，还是听者推出来的",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
-      title: "说话人意义与意图",
+      title: "说话人意义与意图：怎样才算“用一句话表示了某个意思”",
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
-      title: "意义",
+      title: "意义：斑点“意味着”麻疹，铃声“意味着”客满，差别在哪里",
     },
   ],
   "/philosophy/experiments/grice-1969-utterers-meaning": [
     {
       url: "/philosophy/experiments/grice-1978-further-notes",
-      title: "会话含义的续论",
+      title: "会话含义续论：怎样检验一层意思是词义，还是听者推出来的",
     },
     {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
-      title: "说话人、语句与语词意义",
+      title: "说话人意义、语句意义与语词意义：一句话的意思从哪里来",
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
-      title: "意义",
+      title: "意义：斑点“意味着”麻疹，铃声“意味着”客满，差别在哪里",
     },
   ],
   "/philosophy/experiments/grice-1975-logic-and-conversation": [
@@ -73393,15 +73619,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1978-further-notes",
-      title: "会话含义的续论",
+      title: "会话含义续论：怎样检验一层意思是词义，还是听者推出来的",
     },
     {
       url: "/philosophy/experiments/searle-1975-indirect-speech-acts",
-      title: "间接言语行为",
+      title: "间接言语行为：为什么“你能递盐吗”是请求",
     },
     {
       url: "/philosophy/experiments/austin-1962-how-to-do-things",
-      title: "如何以言行事",
+      title: "如何以言行事：有些话说出口，事情就办成了",
     },
     {
       url: "/linguistics/methods-and-frontiers/experimental-pragmatics",
@@ -73409,11 +73635,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
-      title: "说话人、语句与语词意义",
+      title: "说话人意义、语句意义与语词意义：一句话的意思从哪里来",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
-      title: "说话人意义与意图",
+      title: "说话人意义与意图：怎样才算“用一句话表示了某个意思”",
     },
     {
       url: "/law/judgment-analyses/digilandmall-2005-online-price-error",
@@ -73421,19 +73647,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-strawson-1956",
-      title: "为一条教条辩护",
+      title: "为一条教条辩护：说不清定义的区分，就是幻觉吗",
     },
     {
       url: "/philosophy/experiments/searle-1969-speech-acts",
-      title: "言语行为",
+      title: "言语行为：一句“我保证”怎样变成义务",
     },
     {
       url: "/philosophy/experiments/strawson-1964-intention-convention",
-      title: "言语行为中的意图与惯例",
+      title: "言语行为中的意图与惯例：一句“冰很薄”怎样成为警告",
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
-      title: "意义",
+      title: "意义：斑点“意味着”麻疹，铃声“意味着”客满，差别在哪里",
     },
     {
       url: "/philosophy/concepts/philosophy-of-language",
@@ -73447,7 +73673,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/grice-1978-further-notes": [
     {
       url: "/philosophy/experiments/grice-1975-logic-and-conversation",
-      title: "逻辑与会话",
+      title: "逻辑与会话：没有说出口的意思，听者是怎样听出来的",
     },
     {
       url: "/philosophy/concepts/philosophy-of-language",
@@ -73461,39 +73687,39 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/strawson-1950-on-referring",
-      title: "论指称",
+      title: "论指称：“法国国王很贤明”是真是假",
     },
     {
       url: "/philosophy/experiments/grice-1975-logic-and-conversation",
-      title: "逻辑与会话",
+      title: "逻辑与会话：没有说出口的意思，听者是怎样听出来的",
     },
     {
       url: "/philosophy/experiments/austin-1962-how-to-do-things",
-      title: "如何以言行事",
+      title: "如何以言行事：有些话说出口，事情就办成了",
     },
     {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
-      title: "说话人、语句与语词意义",
+      title: "说话人意义、语句意义与语词意义：一句话的意思从哪里来",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
-      title: "说话人意义与意图",
+      title: "说话人意义与意图：怎样才算“用一句话表示了某个意思”",
     },
     {
       url: "/philosophy/experiments/searle-1969-speech-acts",
-      title: "言语行为",
+      title: "言语行为：一句“我保证”怎样变成义务",
     },
     {
       url: "/philosophy/experiments/strawson-1964-intention-convention",
-      title: "言语行为中的意图与惯例",
+      title: "言语行为中的意图与惯例：一句“冰很薄”怎样成为警告",
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
-      title: "意义",
+      title: "意义：斑点“意味着”麻疹，铃声“意味着”客满，差别在哪里",
     },
     {
       url: "/philosophy/experiments/donnellan-1966-referring",
-      title: "指称与限定摹状词",
+      title: "指称与限定摹状词：同一句“史密斯的凶手”的两种用法",
     },
     {
       url: "/philosophy/thinkers/strawson",
@@ -73521,7 +73747,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/hume-missing-shade": [
     {
       url: "/philosophy/experiments/wittgenstein-beetle",
-      title: "甲虫盒子：私人对象在语言游戏中约去",
+      title: "甲虫盒子：谁也看不见别人的感觉，“痛”这个词怎么会有意义？",
     },
     {
       url: "/philosophy/thinkers/locke",
@@ -73535,7 +73761,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/inverted-spectrum": [
     {
       url: "/philosophy/experiments/wittgenstein-beetle",
-      title: "甲虫盒子：私人对象在语言游戏中约去",
+      title: "甲虫盒子：谁也看不见别人的感觉，“痛”这个词怎么会有意义？",
     },
     {
       url: "/philosophy/thinkers/locke",
@@ -73547,21 +73773,21 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/nagel-bat",
-      title: "内格尔的蝙蝠：成为某物是什么样子",
+      title: "内格尔的蝙蝠：做一只蝙蝠是什么感觉",
     },
     {
       url: "/philosophy/experiments/hume-missing-shade",
-      title: "缺失的蓝色：休谟承认的复制原则例外",
+      title: "缺失的蓝色：休谟为自己的原则举出的反例",
     },
     {
       url: "/philosophy/experiments/block-1978-china-brain",
-      title: "中国脑",
+      title: "中国脑：十亿人用无线电组成一个大脑，它会感到疼吗",
     },
   ],
   "/philosophy/experiments/kavka-toxin": [
     {
       url: "/philosophy/experiments/unexpected-hanging",
-      title: "出乎意料的绞刑",
+      title: "出乎意料的绞刑：囚犯的推理错在哪里",
     },
     {
       url: "/philosophy/experiments/frankfurt-cases",
@@ -73571,19 +73797,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/kripke-1980-naming": [
     {
       url: "/philosophy/experiments/kripke-quus",
-      title: "克里普克的 quus：过去用法怎样钉不住加法",
+      title: "克里普克的 quus：你凭什么说自己一直在做加法",
     },
     {
       url: "/philosophy/experiments/frege-1892-sense-reference",
-      title: "论涵义与指称",
+      title: "论涵义与指称：“晨星是暮星”为什么能告诉人新东西",
     },
     {
       url: "/philosophy/experiments/strawson-1950-on-referring",
-      title: "论指称",
+      title: "论指称：“法国国王很贤明”是真是假",
     },
     {
       url: "/philosophy/experiments/austin-1962-how-to-do-things",
-      title: "如何以言行事",
+      title: "如何以言行事：有些话说出口，事情就办成了",
     },
     {
       url: "/philosophy/experiments/twin-earth",
@@ -73595,13 +73821,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/donnellan-1966-referring",
-      title: "指称与限定摹状词",
+      title: "指称与限定摹状词：同一句“史密斯的凶手”的两种用法",
     },
   ],
   "/philosophy/experiments/kripke-quus": [
     {
       url: "/philosophy/experiments/unexpected-hanging",
-      title: "出乎意料的绞刑",
+      title: "出乎意料的绞刑：囚犯的推理错在哪里",
     },
     {
       url: "/philosophy/experiments/quine-gavagai",
@@ -73609,7 +73835,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kripke-1980-naming",
-      title: "命名与必然性",
+      title: "命名与必然性：名字怎样抓住一个人",
     },
     {
       url: "/philosophy/experiments/parfit-teletransport",
@@ -73625,7 +73851,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/donnellan-1966-referring",
-      title: "指称与限定摹状词",
+      title: "指称与限定摹状词：同一句“史密斯的凶手”的两种用法",
     },
   ],
   "/philosophy/experiments/lehrer-paxson-1969": [
@@ -73665,11 +73891,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/marys-room": [
     {
       url: "/philosophy/experiments/inverted-spectrum",
-      title: "倒置光谱：行为与功能同一下的颜色经验对调",
+      title: "倒置光谱：你看见的红，会不会是我看见的绿",
     },
     {
       url: "/philosophy/experiments/wittgenstein-beetle",
-      title: "甲虫盒子：私人对象在语言游戏中约去",
+      title: "甲虫盒子：谁也看不见别人的感觉，“痛”这个词怎么会有意义？",
     },
     {
       url: "/philosophy/experiments/leibniz-1714-mill",
@@ -73681,21 +73907,21 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/nagel-bat",
-      title: "内格尔的蝙蝠：成为某物是什么样子",
+      title: "内格尔的蝙蝠：做一只蝙蝠是什么感觉",
     },
     {
       url: "/philosophy/experiments/hume-missing-shade",
-      title: "缺失的蓝色：休谟承认的复制原则例外",
+      title: "缺失的蓝色：休谟为自己的原则举出的反例",
     },
     {
       url: "/philosophy/experiments/block-1978-china-brain",
-      title: "中国脑",
+      title: "中国脑：十亿人用无线电组成一个大脑，它会感到疼吗",
     },
   ],
   "/philosophy/experiments/molyneux-problem": [
     {
       url: "/philosophy/experiments/inverted-spectrum",
-      title: "倒置光谱：行为与功能同一下的颜色经验对调",
+      title: "倒置光谱：你看见的红，会不会是我看见的绿",
     },
     {
       url: "/philosophy/thinkers/locke",
@@ -73707,11 +73933,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/nagel-bat",
-      title: "内格尔的蝙蝠：成为某物是什么样子",
+      title: "内格尔的蝙蝠：做一只蝙蝠是什么感觉",
     },
     {
       url: "/philosophy/experiments/hume-missing-shade",
-      title: "缺失的蓝色：休谟承认的复制原则例外",
+      title: "缺失的蓝色：休谟为自己的原则举出的反例",
     },
   ],
   "/philosophy/experiments/moore-1939-hands": [
@@ -73727,7 +73953,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/nagel-bat": [
     {
       url: "/philosophy/experiments/inverted-spectrum",
-      title: "倒置光谱：行为与功能同一下的颜色经验对调",
+      title: "倒置光谱：你看见的红，会不会是我看见的绿",
     },
     {
       url: "/philosophy/thinkers/jackson",
@@ -73735,7 +73961,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wittgenstein-beetle",
-      title: "甲虫盒子：私人对象在语言游戏中约去",
+      title: "甲虫盒子：谁也看不见别人的感觉，“痛”这个词怎么会有意义？",
     },
     {
       url: "/philosophy/experiments/marys-room",
@@ -73751,7 +73977,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/hume-missing-shade",
-      title: "缺失的蓝色：休谟承认的复制原则例外",
+      title: "缺失的蓝色：休谟为自己的原则举出的反例",
     },
     {
       url: "/philosophy/thinkers/nagel",
@@ -73763,17 +73989,17 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/block-1978-china-brain",
-      title: "中国脑",
+      title: "中国脑：十亿人用无线电组成一个大脑，它会感到疼吗",
     },
   ],
   "/philosophy/experiments/newcomb-problem": [
     {
       url: "/philosophy/experiments/unexpected-hanging",
-      title: "出乎意料的绞刑",
+      title: "出乎意料的绞刑：囚犯的推理错在哪里",
     },
     {
       url: "/philosophy/experiments/kavka-toxin",
-      title: "卡夫卡毒素谜题",
+      title: "卡夫卡毒素谜题：为了一百万，你能真心打算喝毒药吗",
     },
     {
       url: "/philosophy/experiments/sleeping-beauty",
@@ -73781,7 +74007,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wilt-chamberlain",
-      title: "威尔特·张伯伦",
+      title: "威尔特·张伯伦：自愿付钱看球，会不会打乱公正的分配？",
     },
   ],
   "/philosophy/experiments/nozick-1981-tracking": [
@@ -73799,15 +74025,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wilt-chamberlain",
-      title: "威尔特·张伯伦",
+      title: "威尔特·张伯伦：自愿付钱看球，会不会打乱公正的分配？",
     },
     {
       url: "/philosophy/experiments/lehrer-paxson-1969",
-      title: "未被击败的证成真信念",
+      title: "未被击败的证成真信念：哪些你不知道的事会毁掉知识",
     },
     {
       url: "/philosophy/experiments/goldman-1967-causal",
-      title: "因果知识",
+      title: "因果知识：碰巧猜对为什么不算知道",
     },
   ],
   "/philosophy/experiments/original-position": [
@@ -73825,7 +74051,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wilt-chamberlain",
-      title: "威尔特·张伯伦",
+      title: "威尔特·张伯伦：自愿付钱看球，会不会打乱公正的分配？",
     },
     {
       url: "/philosophy/experiments/veil-of-ignorance",
@@ -73849,7 +74075,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/pascals-wager": [
     {
       url: "/philosophy/experiments/kavka-toxin",
-      title: "卡夫卡毒素谜题",
+      title: "卡夫卡毒素谜题：为了一百万，你能真心打算喝毒药吗",
     },
     {
       url: "/philosophy/experiments/sleeping-beauty",
@@ -73859,7 +74085,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/philosophical-zombies": [
     {
       url: "/philosophy/experiments/inverted-spectrum",
-      title: "倒置光谱：行为与功能同一下的颜色经验对调",
+      title: "倒置光谱：你看见的红，会不会是我看见的绿",
     },
     {
       url: "/philosophy/experiments/leibniz-1714-mill",
@@ -73867,7 +74093,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/nagel-bat",
-      title: "内格尔的蝙蝠：成为某物是什么样子",
+      title: "内格尔的蝙蝠：做一只蝙蝠是什么感觉",
     },
     {
       url: "/philosophy/frontier/digital-personhood-and-mind-uploading",
@@ -73887,7 +74113,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/block-1978-china-brain",
-      title: "中国脑",
+      title: "中国脑：十亿人用无线电组成一个大脑，它会感到疼吗",
     },
   ],
   "/philosophy/experiments/platos-cave": [
@@ -73915,7 +74141,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/fitch-1963-knowability",
-      title: "菲奇可知性悖论",
+      title: "菲奇可知性悖论：凡真皆可知，就等于凡真皆已知吗？",
     },
   ],
   "/philosophy/experiments/quine-1951-two-dogmas": [
@@ -73945,17 +74171,17 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-strawson-1956",
-      title: "为一条教条辩护",
+      title: "为一条教条辩护：说不清定义的区分，就是幻觉吗",
     },
   ],
   "/philosophy/experiments/quine-gavagai": [
     {
       url: "/philosophy/experiments/unexpected-hanging",
-      title: "出乎意料的绞刑",
+      title: "出乎意料的绞刑：囚犯的推理错在哪里",
     },
     {
       url: "/philosophy/experiments/kripke-quus",
-      title: "克里普克的 quus：过去用法怎样钉不住加法",
+      title: "克里普克的 quus：你凭什么说自己一直在做加法",
     },
     {
       url: "/philosophy/thinkers/quine",
@@ -73979,11 +74205,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/russell-1905-on-denoting": [
     {
       url: "/philosophy/experiments/frege-1892-sense-reference",
-      title: "论涵义与指称",
+      title: "论涵义与指称：“晨星是暮星”为什么能告诉人新东西",
     },
     {
       url: "/philosophy/experiments/strawson-1950-on-referring",
-      title: "论指称",
+      title: "论指称：“法国国王很贤明”是真是假",
     },
     {
       url: "/philosophy/thinkers/russell",
@@ -73991,7 +74217,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kripke-1980-naming",
-      title: "命名与必然性",
+      title: "命名与必然性：名字怎样抓住一个人",
     },
     {
       url: "/philosophy/concepts/philosophy-of-language",
@@ -73999,7 +74225,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/donnellan-1966-referring",
-      title: "指称与限定摹状词",
+      title: "指称与限定摹状词：同一句“史密斯的凶手”的两种用法",
     },
     {
       url: "/philosophy/thinkers/strawson",
@@ -74013,11 +74239,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1978-further-notes",
-      title: "会话含义的续论",
+      title: "会话含义续论：怎样检验一层意思是词义，还是听者推出来的",
     },
     {
       url: "/philosophy/experiments/searle-1975-indirect-speech-acts",
-      title: "间接言语行为",
+      title: "间接言语行为：为什么“你能递盐吗”是请求",
     },
     {
       url: "/law/judgment-analyses/luth-1958-cinema-boycott",
@@ -74025,7 +74251,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1975-logic-and-conversation",
-      title: "逻辑与会话",
+      title: "逻辑与会话：没有说出口的意思，听者是怎样听出来的",
     },
     {
       url: "/human-history/source-analyses/did-mansa-musa-sit-down-in-cairo",
@@ -74033,23 +74259,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/austin-1962-how-to-do-things",
-      title: "如何以言行事",
+      title: "如何以言行事：有些话说出口，事情就办成了",
     },
     {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
-      title: "说话人、语句与语词意义",
+      title: "说话人意义、语句意义与语词意义：一句话的意思从哪里来",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
-      title: "说话人意义与意图",
+      title: "说话人意义与意图：怎样才算“用一句话表示了某个意思”",
     },
     {
       url: "/philosophy/experiments/strawson-1964-intention-convention",
-      title: "言语行为中的意图与惯例",
+      title: "言语行为中的意图与惯例：一句“冰很薄”怎样成为警告",
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
-      title: "意义",
+      title: "意义：斑点“意味着”麻疹，铃声“意味着”客满，差别在哪里",
     },
     {
       url: "/philosophy/concepts/philosophy-of-language",
@@ -74067,11 +74293,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/searle-1975-indirect-speech-acts": [
     {
       url: "/philosophy/experiments/grice-1978-further-notes",
-      title: "会话含义的续论",
+      title: "会话含义续论：怎样检验一层意思是词义，还是听者推出来的",
     },
     {
       url: "/philosophy/experiments/grice-1975-logic-and-conversation",
-      title: "逻辑与会话",
+      title: "逻辑与会话：没有说出口的意思，听者是怎样听出来的",
     },
     {
       url: "/linguistics/words-sentences-meaning/how-we-ask-again",
@@ -74083,19 +74309,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
-      title: "说话人、语句与语词意义",
+      title: "说话人意义、语句意义与语词意义：一句话的意思从哪里来",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
-      title: "说话人意义与意图",
+      title: "说话人意义与意图：怎样才算“用一句话表示了某个意思”",
     },
     {
       url: "/philosophy/experiments/strawson-1964-intention-convention",
-      title: "言语行为中的意图与惯例",
+      title: "言语行为中的意图与惯例：一句“冰很薄”怎样成为警告",
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
-      title: "意义",
+      title: "意义：斑点“意味着”麻疹，铃声“意味着”客满，差别在哪里",
     },
     {
       url: "/philosophy/concepts/philosophy-of-language",
@@ -74149,7 +74375,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/sleeping-beauty": [
     {
       url: "/philosophy/experiments/unexpected-hanging",
-      title: "出乎意料的绞刑",
+      title: "出乎意料的绞刑：囚犯的推理错在哪里",
     },
     {
       url: "/philosophy/thinkers/david-lewis",
@@ -74157,7 +74383,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/fitch-1963-knowability",
-      title: "菲奇可知性悖论",
+      title: "菲奇可知性悖论：凡真皆可知，就等于凡真皆已知吗？",
     },
     {
       url: "/philosophy/experiments/parfit-teletransport",
@@ -74173,15 +74399,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/strawson-1950-on-referring": [
     {
       url: "/philosophy/experiments/frege-1892-sense-reference",
-      title: "论涵义与指称",
+      title: "论涵义与指称：“晨星是暮星”为什么能告诉人新东西",
     },
     {
       url: "/philosophy/experiments/grice-strawson-1956",
-      title: "为一条教条辩护",
+      title: "为一条教条辩护：说不清定义的区分，就是幻觉吗",
     },
     {
       url: "/philosophy/experiments/strawson-1964-intention-convention",
-      title: "言语行为中的意图与惯例",
+      title: "言语行为中的意图与惯例：一句“冰很薄”怎样成为警告",
     },
     {
       url: "/philosophy/concepts/philosophy-of-language",
@@ -74189,7 +74415,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/donnellan-1966-referring",
-      title: "指称与限定摹状词",
+      title: "指称与限定摹状词：同一句“史密斯的凶手”的两种用法",
     },
     {
       url: "/philosophy/thinkers/strawson",
@@ -74199,27 +74425,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/strawson-1964-intention-convention": [
     {
       url: "/philosophy/experiments/grice-1978-further-notes",
-      title: "会话含义的续论",
+      title: "会话含义续论：怎样检验一层意思是词义，还是听者推出来的",
     },
     {
       url: "/philosophy/experiments/austin-1962-how-to-do-things",
-      title: "如何以言行事",
+      title: "如何以言行事：有些话说出口，事情就办成了",
     },
     {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
-      title: "说话人、语句与语词意义",
+      title: "说话人意义、语句意义与语词意义：一句话的意思从哪里来",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
-      title: "说话人意义与意图",
+      title: "说话人意义与意图：怎样才算“用一句话表示了某个意思”",
     },
     {
       url: "/philosophy/experiments/searle-1969-speech-acts",
-      title: "言语行为",
+      title: "言语行为：一句“我保证”怎样变成义务",
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
-      title: "意义",
+      title: "意义：斑点“意味着”麻疹，铃声“意味着”客满，差别在哪里",
     },
     {
       url: "/philosophy/concepts/philosophy-of-language",
@@ -74291,21 +74517,21 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/experiments/twin-earth": [
     {
       url: "/philosophy/experiments/kripke-1980-naming",
-      title: "命名与必然性",
+      title: "命名与必然性：名字怎样抓住一个人",
     },
     {
       url: "/philosophy/experiments/nagel-bat",
-      title: "内格尔的蝙蝠：成为某物是什么样子",
+      title: "内格尔的蝙蝠：做一只蝙蝠是什么感觉",
     },
   ],
   "/philosophy/experiments/unexpected-hanging": [
     {
       url: "/philosophy/experiments/fitch-1963-knowability",
-      title: "菲奇可知性悖论",
+      title: "菲奇可知性悖论：凡真皆可知，就等于凡真皆已知吗？",
     },
     {
       url: "/philosophy/experiments/kavka-toxin",
-      title: "卡夫卡毒素谜题",
+      title: "卡夫卡毒素谜题：为了一百万，你能真心打算喝毒药吗",
     },
     {
       url: "/philosophy/thinkers/quine",
@@ -74331,7 +74557,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wilt-chamberlain",
-      title: "威尔特·张伯伦",
+      title: "威尔特·张伯伦：自愿付钱看球，会不会打乱公正的分配？",
     },
   ],
   "/philosophy/experiments/veil-of-ignorance": [
@@ -74357,7 +74583,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wilt-chamberlain",
-      title: "威尔特·张伯伦",
+      title: "威尔特·张伯伦：自愿付钱看球，会不会打乱公正的分配？",
     },
     {
       url: "/political-science/thinkers/john-rawls",
@@ -74405,11 +74631,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/hume-missing-shade",
-      title: "缺失的蓝色：休谟承认的复制原则例外",
+      title: "缺失的蓝色：休谟为自己的原则举出的反例",
     },
     {
       url: "/philosophy/experiments/block-1978-china-brain",
-      title: "中国脑",
+      title: "中国脑：十亿人用无线电组成一个大脑，它会感到疼吗",
     },
     {
       url: "/philosophy/experiments/chinese-room",
@@ -74933,7 +75159,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kavka-toxin",
-      title: "卡夫卡毒素谜题",
+      title: "卡夫卡毒素谜题：为了一百万，你能真心打算喝毒药吗",
     },
     {
       url: "/psychology/experiments/libet-free-will",
@@ -75473,7 +75699,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/pasteur-swan-neck-flask",
-      title: "巴斯德鹅颈瓶：空气通过、尘埃留下",
+      title: "巴斯德的鹅颈瓶：空气可以进去，灰尘留在弯管里",
     },
     {
       url: "/philosophy/isms/transcendentalism",
@@ -75514,16 +75740,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《敞开的窗户》里，客人为什么先看讲故事的人？",
     },
     {
-      url: "/medicine/events/lind-1747-scurvy",
-      title: "1747 年林德：六组里迅速好转的那两人，以及还没有名字的因子",
-    },
-    {
-      url: "/medicine/events/cobb-1959-mammary-ligation",
-      title: "1959 年科布：胸廓内动脉结扎的双盲对照，不是一百八十人的膝关节试验",
-    },
-    {
       url: "/engineering/frontiers/af447-2009-pitot",
-      title: "2009 年法航 447：空速不一致之后的自动化退出",
+      title: "2009 年法航 447：测速失灵一分钟，飞机为什么会坠入大西洋？",
     },
     {
       url: "/philosophy/thinkers/william-of-ockham",
@@ -75575,7 +75793,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/fitch-1963-knowability",
-      title: "菲奇可知性悖论",
+      title: "菲奇可知性悖论：凡真皆可知，就等于凡真皆已知吗？",
     },
     {
       url: "/computer-science/concepts/consensus-algorithms",
@@ -75622,12 +75840,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "柯伊伯带与奥尔特云",
     },
     {
+      url: "/medicine/events/cobb-1959-mammary-ligation",
+      title: "科布 1959：一种流行的心绞痛手术，败给了“只切开皮肤”",
+    },
+    {
       url: "/psychology/dialogues/klein-winnicott-play",
       title: "克莱因与温尼科特论游戏",
     },
     {
       url: "/philosophy/experiments/kripke-quus",
-      title: "克里普克的 quus：过去用法怎样钉不住加法",
+      title: "克里普克的 quus：你凭什么说自己一直在做加法",
     },
     {
       url: "/education/curriculum-and-teaching/curriculum-as-selection",
@@ -75644,6 +75866,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/theorists/leon-festinger",
       title: "利昂·费斯廷格",
+    },
+    {
+      url: "/medicine/events/lind-1747-scurvy",
+      title: "林德 1747：十二名水手与治好坏血病的橘子和柠檬",
     },
     {
       url: "/mathematics/mathematicians/liu-hui",
@@ -75664,6 +75890,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/concepts/democracy",
       title: "民主",
+    },
+    {
+      url: "/philosophy/experiments/nozick-1981-tracking",
+      title: "诺齐克的追踪理论：信念要跟着事实走",
     },
     {
       url: "/psychology/phenomena/piaget-stages",
@@ -75723,7 +75953,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/lehrer-paxson-1969",
-      title: "未被击败的证成真信念",
+      title: "未被击败的证成真信念：哪些你不知道的事会毁掉知识",
     },
     {
       url: "/linguistics/writing-systems/script-decipherment",
@@ -75763,7 +75993,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/goldman-1967-causal",
-      title: "因果知识",
+      title: "因果知识：碰巧猜对为什么不算知道",
     },
     {
       url: "/human-history/knowledge/科技史--印刷术",
@@ -75806,10 +76036,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "中央银行独立的政治经济学",
     },
     {
-      url: "/philosophy/experiments/nozick-1981-tracking",
-      title: "追踪",
-    },
-    {
       url: "/psychology/knowledge-base/self-analysis-guide",
       title: "自我分析入门指南",
     },
@@ -75839,7 +76065,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/chandra-toueg-1996",
-      title: "Chandra–Toueg 1996：会犯错的怀疑预言怎样成为共识的最弱检测器",
+      title: "Chandra–Toueg 1996：会误报的故障检测器，也能让机器达成一致",
     },
     {
       url: "/computer-science/systems/chord-2001",
@@ -75851,19 +76077,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/concepts/codd-1970-relational",
-      title: "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
+      title: "Codd 1970：查数据的人，不必知道数据放在哪里",
     },
     {
       url: "/computer-science/systems/demers-1987-epidemic",
-      title: "Demers 1987：谣言与反熵怎样维护副本，不是 Dynamo",
+      title: "Demers 1987：让更新像流言一样传遍几百台服务器",
     },
     {
       url: "/computer-science/theory/dijkstra-1965-mutual-exclusion",
-      title: "Dijkstra 1965：互斥怎样在没有仲裁者的共享变量上写成可推理的问题",
+      title: "Dijkstra 1965：没有裁判，多台计算机怎样轮流进门",
     },
     {
       url: "/computer-science/theory/dwork-lynch-stockmeyer-1988",
-      title: "Dwork–Lynch–Stockmeyer 1988：终将有界的延迟怎样让确定性共识可能",
+      title: "Dwork–Lynch–Stockmeyer 1988：网络只要迟早稳定，机器就能达成一致",
     },
     {
       url: "/computer-science/theory/fidge-mattern-vector-clocks",
@@ -75879,19 +76105,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/garcia-molina-1982-bully",
-      title: "Garcia-Molina 1982：编号更高的进程怎样在超时假设下抢走协调者",
+      title: "Garcia-Molina 1982：协调者宕机之后，由编号最大的机器接班",
     },
     {
       url: "/computer-science/theory/gilbert-lynch-2002-cap",
-      title: "Gilbert–Lynch 2002：异步网上原子寄存器无法既可用又抗分区",
+      title: "Gilbert–Lynch 2002：网络断开时，数据服务为什么不能既准确又有问必答",
     },
     {
       url: "/computer-science/theory/goldwasser-micali-rackoff-1985",
-      title: "Goldwasser–Micali–Rackoff 1985：交互证明系统的知识复杂度怎样把零知识写成定义",
+      title: "Goldwasser–Micali–Rackoff 1985：让人相信一件事为真，却不多透露一个字",
     },
     {
       url: "/computer-science/theory/gray-1978-two-phase-commit",
-      title: "Gray 1978：两阶段提交怎样把多处改动收成提交或中止",
+      title: "Gray 1978 与两阶段提交：几台机器怎样做到要么都改，要么都不改",
     },
     {
       url: "/computer-science/theory/herlihy-1991-wait-free",
@@ -75899,7 +76125,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/herlihy-moss-1993-tm",
-      title: "Herlihy–Moss 1993：事务内存怎样用体系结构支持无锁数据结构",
+      title: "Herlihy–Moss 1993：不用锁，让几处内存像一次改完那样更新",
     },
     {
       url: "/computer-science/theory/herlihy-wing-1990",
@@ -75915,11 +76141,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/kademlia-2002",
-      title: "Kademlia：XOR 距离上的 k-bucket，不是环上的手指",
+      title: "Kademlia：没有总目录，怎样在百万台电脑里找到一份数据",
     },
     {
       url: "/computer-science/theory/knuth-1966-mutex-comment",
-      title: "Knuth 1966：互斥的集体进展怎样仍允许一个人被永远超过",
+      title: "Knuth 1966：队伍一直在动，为什么有人永远轮不到",
     },
     {
       url: "/computer-science/systems/pastry-2001",
@@ -75927,7 +76153,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/peterson-1981-mutual-exclusion",
-      title: "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
+      title: "Peterson 1981：两面旗加一块“谁最后来”的牌子，就能让两个程序轮流进门",
     },
     {
       url: "/computer-science/systems/schneider-1990-smr",
@@ -75935,7 +76161,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/shapiro-2011-crdts",
-      title: "Shapiro 2011：副本收敛是半格或可交换操作，不是共识协议",
+      title: "Shapiro 2011：各改各的，最后为什么还能一致",
     },
     {
       url: "/computer-science/systems/tapestry-2001",
@@ -75943,11 +76169,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/systems/terry-1994-session-guarantees",
-      title: "Terry 1994：会话保证怎样把弱一致副本写成客户视角",
+      title: "Terry 1994：换一台服务器，刚改的密码怎么就不对了",
     },
     {
       url: "/computer-science/systems/therac-25",
-      title: "Therac-25：安全从硬件联锁挪进软件之后",
+      title: "Therac-25：把安全全部交给软件之后",
     },
     {
       url: "/computer-science/systems/viewstamped-replication-1988",
@@ -76083,7 +76309,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-strawson-1956",
-      title: "为一条教条辩护",
+      title: "为一条教条辩护：说不清定义的区分，就是幻觉吗",
     },
   ],
   "/philosophy/schools/marxism-philosophy": [
@@ -76133,7 +76359,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/philosophy/thinkers/husserl",
@@ -76149,7 +76375,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/clark-chalmers-1998-extended-mind",
-      title: "延展心灵：笔记本不是测量，也不是训练",
+      title: "延展心灵：奥托的笔记本算不算他的记忆",
     },
     {
       url: "/psychology/methods/qualitative-methods-psychology",
@@ -76225,7 +76451,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/clark-chalmers-1998-extended-mind",
-      title: "延展心灵：笔记本不是测量，也不是训练",
+      title: "延展心灵：奥托的笔记本算不算他的记忆",
     },
     {
       url: "/psychology/debates/consciousness-hard-problem",
@@ -76237,7 +76463,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/block-1978-china-brain",
-      title: "中国脑",
+      title: "中国脑：十亿人用无线电组成一个大脑，它会感到疼吗",
     },
   ],
   "/philosophy/schools/platonism": [
@@ -76373,7 +76599,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/schools/utilitarianism": [
     {
       url: "/medicine/events/salk-1954-polio-trial",
-      title: "1954 年美国脊髓灰质炎疫苗现场试验：观察现场与安慰剂对照并存的读出",
+      title: "1954 年脊髓灰质炎疫苗试验：两种对照方法为何同时使用",
     },
     {
       url: "/philosophy/thinkers/amartya-sen",
@@ -76639,15 +76865,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1978-further-notes",
-      title: "会话含义的续论",
+      title: "会话含义续论：怎样检验一层意思是词义，还是听者推出来的",
     },
     {
       url: "/philosophy/experiments/searle-1975-indirect-speech-acts",
-      title: "间接言语行为",
+      title: "间接言语行为：为什么“你能递盐吗”是请求",
     },
     {
       url: "/philosophy/experiments/grice-1975-logic-and-conversation",
-      title: "逻辑与会话",
+      title: "逻辑与会话：没有说出口的意思，听者是怎样听出来的",
     },
     {
       url: "/philosophy/schools/feminist-philosophy",
@@ -76655,27 +76881,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/austin-1962-how-to-do-things",
-      title: "如何以言行事",
+      title: "如何以言行事：有些话说出口，事情就办成了",
     },
     {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
-      title: "说话人、语句与语词意义",
+      title: "说话人意义、语句意义与语词意义：一句话的意思从哪里来",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
-      title: "说话人意义与意图",
+      title: "说话人意义与意图：怎样才算“用一句话表示了某个意思”",
     },
     {
       url: "/philosophy/experiments/searle-1969-speech-acts",
-      title: "言语行为",
+      title: "言语行为：一句“我保证”怎样变成义务",
     },
     {
       url: "/philosophy/experiments/strawson-1964-intention-convention",
-      title: "言语行为中的意图与惯例",
+      title: "言语行为中的意图与惯例：一句“冰很薄”怎样成为警告",
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
-      title: "意义",
+      title: "意义：斑点“意味着”麻疹，铃声“意味着”客满，差别在哪里",
     },
   ],
   "/philosophy/thinkers/averroes": [
@@ -76819,11 +77045,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/thinkers/chalmers": [
     {
       url: "/philosophy/experiments/nagel-bat",
-      title: "内格尔的蝙蝠：成为某物是什么样子",
+      title: "内格尔的蝙蝠：做一只蝙蝠是什么感觉",
     },
     {
       url: "/philosophy/experiments/clark-chalmers-1998-extended-mind",
-      title: "延展心灵：笔记本不是测量，也不是训练",
+      title: "延展心灵：奥托的笔记本算不算他的记忆",
     },
     {
       url: "/psychology/debates/consciousness-hard-problem",
@@ -77219,7 +77445,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/frege-1892-sense-reference",
-      title: "论涵义与指称",
+      title: "论涵义与指称：“晨星是暮星”为什么能告诉人新东西",
     },
     {
       url: "/computer-science/pioneers/george-boole",
@@ -77393,7 +77619,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/philosophy/thinkers/heraclitus",
@@ -77541,7 +77767,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kripke-quus",
-      title: "克里普克的 quus：过去用法怎样钉不住加法",
+      title: "克里普克的 quus：你凭什么说自己一直在做加法",
     },
     {
       url: "/philosophy/thinkers/rousseau",
@@ -77553,7 +77779,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/hume-missing-shade",
-      title: "缺失的蓝色：休谟承认的复制原则例外",
+      title: "缺失的蓝色：休谟为自己的原则举出的反例",
     },
     {
       url: "/arts/aesthetics/aesthetics-taste-judgment",
@@ -77607,11 +77833,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/thinkers/jackson": [
     {
       url: "/philosophy/experiments/inverted-spectrum",
-      title: "倒置光谱：行为与功能同一下的颜色经验对调",
+      title: "倒置光谱：你看见的红，会不会是我看见的绿",
     },
     {
       url: "/philosophy/experiments/nagel-bat",
-      title: "内格尔的蝙蝠：成为某物是什么样子",
+      title: "内格尔的蝙蝠：做一只蝙蝠是什么感觉",
     },
   ],
   "/philosophy/thinkers/kant": [
@@ -77741,11 +77967,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kripke-quus",
-      title: "克里普克的 quus：过去用法怎样钉不住加法",
+      title: "克里普克的 quus：你凭什么说自己一直在做加法",
     },
     {
       url: "/philosophy/experiments/kripke-1980-naming",
-      title: "命名与必然性",
+      title: "命名与必然性：名字怎样抓住一个人",
     },
     {
       url: "/philosophy/thinkers/donald-davidson",
@@ -77753,7 +77979,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/donnellan-1966-referring",
-      title: "指称与限定摹状词",
+      title: "指称与限定摹状词：同一句“史密斯的凶手”的两种用法",
     },
     {
       url: "/computer-science/concepts/dns",
@@ -77803,7 +78029,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/inverted-spectrum",
-      title: "倒置光谱：行为与功能同一下的颜色经验对调",
+      title: "倒置光谱：你看见的红，会不会是我看见的绿",
     },
     {
       url: "/philosophy/thinkers/voltaire",
@@ -77815,7 +78041,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wittgenstein-beetle",
-      title: "甲虫盒子：私人对象在语言游戏中约去",
+      title: "甲虫盒子：谁也看不见别人的感觉，“痛”这个词怎么会有意义？",
     },
     {
       url: "/philosophy/thinkers/montesquieu",
@@ -77831,7 +78057,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/hume-missing-shade",
-      title: "缺失的蓝色：休谟承认的复制原则例外",
+      title: "缺失的蓝色：休谟为自己的原则举出的反例",
     },
     {
       url: "/philosophy/thinkers/aquinas",
@@ -77995,7 +78221,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/inverted-spectrum",
-      title: "倒置光谱：行为与功能同一下的颜色经验对调",
+      title: "倒置光谱：你看见的红，会不会是我看见的绿",
     },
     {
       url: "/philosophy/thinkers/richard-rorty",
@@ -78003,7 +78229,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/nagel-bat",
-      title: "内格尔的蝙蝠：成为某物是什么样子",
+      title: "内格尔的蝙蝠：做一只蝙蝠是什么感觉",
     },
     {
       url: "/psychology/debates/consciousness-hard-problem",
@@ -78074,12 +78300,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "不平等测量与全球财富税之争",
     },
     {
-      url: "/philosophy/experiments/wilt-chamberlain",
-      title: "威尔特·张伯伦",
+      url: "/philosophy/experiments/nozick-1981-tracking",
+      title: "诺齐克的追踪理论：信念要跟着事实走",
     },
     {
-      url: "/philosophy/experiments/nozick-1981-tracking",
-      title: "追踪",
+      url: "/philosophy/experiments/wilt-chamberlain",
+      title: "威尔特·张伯伦：自愿付钱看球，会不会打乱公正的分配？",
     },
   ],
   "/philosophy/thinkers/parfit": [
@@ -78293,7 +78519,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/philosophy/thinkers/putnam": [
     {
       url: "/philosophy/experiments/kripke-1980-naming",
-      title: "命名与必然性",
+      title: "命名与必然性：名字怎样抓住一个人",
     },
     {
       url: "/mathematics/knowledge-base/数学基础--数学与现实",
@@ -78325,7 +78551,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/unexpected-hanging",
-      title: "出乎意料的绞刑",
+      title: "出乎意料的绞刑：囚犯的推理错在哪里",
     },
     {
       url: "/philosophy/thinkers/david-lewis",
@@ -78365,7 +78591,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-strawson-1956",
-      title: "为一条教条辩护",
+      title: "为一条教条辩护：说不清定义的区分，就是幻觉吗",
     },
     {
       url: "/philosophy/concepts/knowledge",
@@ -78467,19 +78693,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/frege-1892-sense-reference",
-      title: "论涵义与指称",
+      title: "论涵义与指称：“晨星是暮星”为什么能告诉人新东西",
     },
     {
       url: "/philosophy/experiments/strawson-1950-on-referring",
-      title: "论指称",
+      title: "论指称：“法国国王很贤明”是真是假",
     },
     {
       url: "/philosophy/experiments/kripke-1980-naming",
-      title: "命名与必然性",
+      title: "命名与必然性：名字怎样抓住一个人",
     },
     {
       url: "/philosophy/experiments/donnellan-1966-referring",
-      title: "指称与限定摹状词",
+      title: "指称与限定摹状词：同一句“史密斯的凶手”的两种用法",
     },
   ],
   "/philosophy/thinkers/ryle": [
@@ -78537,11 +78763,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1978-further-notes",
-      title: "会话含义的续论",
+      title: "会话含义续论：怎样检验一层意思是词义，还是听者推出来的",
     },
     {
       url: "/philosophy/experiments/searle-1975-indirect-speech-acts",
-      title: "间接言语行为",
+      title: "间接言语行为：为什么“你能递盐吗”是请求",
     },
     {
       url: "/philosophy/thinkers/richard-rorty",
@@ -78549,31 +78775,31 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1975-logic-and-conversation",
-      title: "逻辑与会话",
+      title: "逻辑与会话：没有说出口的意思，听者是怎样听出来的",
     },
     {
       url: "/philosophy/experiments/austin-1962-how-to-do-things",
-      title: "如何以言行事",
+      title: "如何以言行事：有些话说出口，事情就办成了",
     },
     {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
-      title: "说话人、语句与语词意义",
+      title: "说话人意义、语句意义与语词意义：一句话的意思从哪里来",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
-      title: "说话人意义与意图",
+      title: "说话人意义与意图：怎样才算“用一句话表示了某个意思”",
     },
     {
       url: "/philosophy/experiments/searle-1969-speech-acts",
-      title: "言语行为",
+      title: "言语行为：一句“我保证”怎样变成义务",
     },
     {
       url: "/philosophy/experiments/strawson-1964-intention-convention",
-      title: "言语行为中的意图与惯例",
+      title: "言语行为中的意图与惯例：一句“冰很薄”怎样成为警告",
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
-      title: "意义",
+      title: "意义：斑点“意味着”麻疹，铃声“意味着”客满，差别在哪里",
     },
   ],
   "/philosophy/thinkers/shankara": [
@@ -78669,7 +78895,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/grice-1978-further-notes",
-      title: "会话含义的续论",
+      title: "会话含义续论：怎样检验一层意思是词义，还是听者推出来的",
     },
     {
       url: "/philosophy/thinkers/kwasi-wiredu",
@@ -78677,43 +78903,43 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/frege-1892-sense-reference",
-      title: "论涵义与指称",
+      title: "论涵义与指称：“晨星是暮星”为什么能告诉人新东西",
     },
     {
       url: "/philosophy/experiments/strawson-1950-on-referring",
-      title: "论指称",
+      title: "论指称：“法国国王很贤明”是真是假",
     },
     {
       url: "/philosophy/experiments/austin-1962-how-to-do-things",
-      title: "如何以言行事",
+      title: "如何以言行事：有些话说出口，事情就办成了",
     },
     {
       url: "/philosophy/experiments/grice-1968-utterers-sentence-word",
-      title: "说话人、语句与语词意义",
+      title: "说话人意义、语句意义与语词意义：一句话的意思从哪里来",
     },
     {
       url: "/philosophy/experiments/grice-1969-utterers-meaning",
-      title: "说话人意义与意图",
+      title: "说话人意义与意图：怎样才算“用一句话表示了某个意思”",
     },
     {
       url: "/philosophy/experiments/grice-strawson-1956",
-      title: "为一条教条辩护",
+      title: "为一条教条辩护：说不清定义的区分，就是幻觉吗",
     },
     {
       url: "/philosophy/experiments/searle-1969-speech-acts",
-      title: "言语行为",
+      title: "言语行为：一句“我保证”怎样变成义务",
     },
     {
       url: "/philosophy/experiments/strawson-1964-intention-convention",
-      title: "言语行为中的意图与惯例",
+      title: "言语行为中的意图与惯例：一句“冰很薄”怎样成为警告",
     },
     {
       url: "/philosophy/experiments/grice-1957-meaning",
-      title: "意义",
+      title: "意义：斑点“意味着”麻疹，铃声“意味着”客满，差别在哪里",
     },
     {
       url: "/philosophy/experiments/donnellan-1966-referring",
-      title: "指称与限定摹状词",
+      title: "指称与限定摹状词：同一句“史密斯的凶手”的两种用法",
     },
   ],
   "/philosophy/thinkers/thomas-kuhn": [
@@ -78827,7 +79053,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/inverted-spectrum",
-      title: "倒置光谱：行为与功能同一下的颜色经验对调",
+      title: "倒置光谱：你看见的红，会不会是我看见的绿",
     },
     {
       url: "/law/foundations/statutory-interpretation",
@@ -78851,11 +79077,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wittgenstein-beetle",
-      title: "甲虫盒子：私人对象在语言游戏中约去",
+      title: "甲虫盒子：谁也看不见别人的感觉，“痛”这个词怎么会有意义？",
     },
     {
       url: "/philosophy/experiments/kripke-quus",
-      title: "克里普克的 quus：过去用法怎样钉不住加法",
+      title: "克里普克的 quus：你凭什么说自己一直在做加法",
     },
     {
       url: "/philosophy/thinkers/quine",
@@ -78879,7 +79105,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/austin-1962-how-to-do-things",
-      title: "如何以言行事",
+      title: "如何以言行事：有些话说出口，事情就办成了",
     },
     {
       url: "/philosophy/isms/positivism",
@@ -78895,7 +79121,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/searle-1969-speech-acts",
-      title: "言语行为",
+      title: "言语行为：一句“我保证”怎样变成义务",
     },
   ],
   "/philosophy/thinkers/xunzi": [
@@ -79397,7 +79623,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/sociology/methods/freedom-summer-political-process-analysis",
-      title: "Freedom Summer 复核：谁去了密西西比，谁把机会写成组织",
+      title: "自由之夏复核：谁去了密西西比，为什么是他们",
     },
   ],
   "/political-science/concepts/constitution": [
@@ -79593,7 +79819,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wilt-chamberlain",
-      title: "威尔特·张伯伦",
+      title: "威尔特·张伯伦：自愿付钱看球，会不会打乱公正的分配？",
     },
     {
       url: "/economics/concepts/consumer-surplus",
@@ -80005,7 +80231,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/garcia-molina-1982-bully",
-      title: "Garcia-Molina 1982：编号更高的进程怎样在超时假设下抢走协调者",
+      title: "Garcia-Molina 1982：协调者宕机之后，由编号最大的机器接班",
     },
     {
       url: "/computer-science/algorithms/public-key-rsa",
@@ -80285,7 +80511,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/political-science/concepts/revolution",
@@ -80495,7 +80721,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/saltzer-reed-clark-1984",
-      title: "1984年的端到端论证：萨尔策、里德与克拉克",
+      title: "1984 年的端到端论证：一项功能该放在网络里，还是放在两端",
+    },
+    {
+      url: "/engineering/frontiers/chernobyl-1986-test",
+      title: "1986 年切尔诺贝利：一次安全试验怎样变成核电史上最严重的事故",
     },
     {
       url: "/economics/case-studies/2008-financial-crisis",
@@ -80618,10 +80848,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "嵌入式系统",
     },
     {
-      url: "/engineering/frontiers/chernobyl-1986-test",
-      title: "切尔诺贝利四号：惰转试验中的功率骤增",
-    },
-    {
       url: "/education/assessment-and-equity/inclusive-education-and-disability",
       title: "融合教育：共同学习需要改变哪些条件",
     },
@@ -80631,7 +80857,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/seveso-1976-icmesa",
-      title: "塞维索一九七六年：梅达Icmesa反应器的泄压",
+      title: "塞维索 1976：一团白云怎样改变了欧洲的化工安全法规",
     },
     {
       url: "/computer-science/concepts/real-time-systems",
@@ -80651,7 +80877,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/titanic-1912-hull",
-      title: "泰坦尼克号船体：1912年调查写了什么，夏比试验又是后来的事",
+      title: "泰坦尼克号的船体：是冰山撞沉了它，还是钢板太脆？",
     },
     {
       url: "/world-cuisine/guides/tianjin-jianbing-and-breakfast-stalls",
@@ -80745,7 +80971,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/political-science/methods/process-tracing",
@@ -80905,7 +81131,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/political-science/concepts/sovereignty": [
     {
       url: "/computer-science/theory/saltzer-reed-clark-1984",
-      title: "1984年的端到端论证：萨尔策、里德与克拉克",
+      title: "1984 年的端到端论证：一项功能该放在网络里，还是放在两端",
     },
     {
       url: "/law/private-law/conflict-of-laws",
@@ -81418,6 +81644,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "助推与自由家长主义",
     },
     {
+      url: "/sociology/methods/freedom-summer-political-process-analysis",
+      title: "自由之夏复核：谁去了密西西比，为什么是他们",
+    },
+    {
       url: "/political-science/isms/liberalism",
       title: "自由主义",
     },
@@ -81432,10 +81662,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/systems/firecracker-microvm",
       title: "Firecracker：微型虚拟机",
-    },
-    {
-      url: "/sociology/methods/freedom-summer-political-process-analysis",
-      title: "Freedom Summer 复核：谁去了密西西比，谁把机会写成组织",
     },
     {
       url: "/law/judgment-analyses/marbury-v-madison-judicial-review",
@@ -82271,7 +82497,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/political-science/institutions/federalism": [
     {
       url: "/medicine/events/salk-1954-polio-trial",
-      title: "1954 年美国脊髓灰质炎疫苗现场试验：观察现场与安慰剂对照并存的读出",
+      title: "1954 年脊髓灰质炎疫苗试验：两种对照方法为何同时使用",
     },
     {
       url: "/human-history/knowledge/近代--奥斯曼帝国",
@@ -83521,7 +83747,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/economics/theories/latin-american-structuralism-dependency",
@@ -83903,7 +84129,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/chemistry/milestones/haber-bosch-process",
@@ -83919,7 +84145,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/perkin-1856-mauveine",
-      title: "珀金一八五六年的苯胺紫：复活节失败的奎宁凑法与第一种商业合成染料",
+      title: "珀金 1856：想做抗疟药，却做出了一种紫色染料",
     },
     {
       url: "/political-science/thinkers/sun-yat-sen",
@@ -84041,7 +84267,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/human-history/knowledge/古典时期--亚洲--笈多王朝",
@@ -84179,7 +84405,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/political-science/international-relations/postcolonial-state-building",
@@ -84647,7 +84873,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/political-science/thinkers/hannah-arendt": [
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/political-science/concepts/citizenship-rights",
@@ -85022,6 +85248,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "神经元",
     },
     {
+      url: "/psychology/experiments/scoville-milner-1957",
+      title: "斯科维尔与米尔纳 1957：切除海马之后，新的事情再也留不住",
+    },
+    {
       url: "/psychology/theorists/william-james",
       title: "威廉·詹姆斯",
     },
@@ -85040,10 +85270,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/philosophical-zombies",
       title: "哲学僵尸",
-    },
-    {
-      url: "/psychology/experiments/scoville-milner-1957",
-      title: "Scoville 与米尔纳 1957：近期记忆缺损随双侧海马是否受损而出现",
     },
   ],
   "/psychology/debates/dodo-bird-verdict": [
@@ -85089,7 +85315,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/thinkers/dennett",
-      title: "丹尼尔·丹内特",
+      title: "丹尼尔·丹尼特",
     },
     {
       url: "/law/criminal-and-procedure/elements-of-crime",
@@ -85193,7 +85419,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/scoville-milner-1957",
-      title: "Scoville 与米尔纳 1957：近期记忆缺损随双侧海马是否受损而出现",
+      title: "斯科维尔与米尔纳 1957：切除海马之后，新的事情再也留不住",
     },
   ],
   "/psychology/debates/psychoanalysis-efficacy": [
@@ -85548,6 +85774,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "群体思维",
     },
     {
+      url: "/psychology/phenomena/private-doubts-public-agreement",
+      title: "群像效应（一）为什么大家都有顾虑，却没人先反对？",
+    },
+    {
       url: "/economics/concepts/network-effects",
       title: "网络效应",
     },
@@ -85579,11 +85809,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wickens-1970",
-      title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
+      title: "威肯斯 1970：换一类词，记忆为什么又变好了",
     },
     {
       url: "/psychology/experiments/waugh-norman-1965",
-      title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
+      title: "沃与诺曼 1965：刚听到的数字为什么转眼就忘",
     },
   ],
   "/psychology/experiments/baddeley-1966": [
@@ -85597,11 +85827,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wickens-1970",
-      title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
+      title: "威肯斯 1970：换一类词，记忆为什么又变好了",
     },
     {
       url: "/psychology/experiments/waugh-norman-1965",
-      title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
+      title: "沃与诺曼 1965：刚听到的数字为什么转眼就忘",
     },
   ],
   "/psychology/experiments/baddeley-hitch-1974": [
@@ -85631,11 +85861,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wickens-1970",
-      title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
+      title: "威肯斯 1970：换一类词，记忆为什么又变好了",
     },
     {
       url: "/psychology/experiments/waugh-norman-1965",
-      title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
+      title: "沃与诺曼 1965：刚听到的数字为什么转眼就忘",
     },
   ],
   "/psychology/experiments/bartlett-1932": [
@@ -85747,11 +85977,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wickens-1970",
-      title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
+      title: "威肯斯 1970：换一类词，记忆为什么又变好了",
     },
     {
       url: "/psychology/experiments/waugh-norman-1965",
-      title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
+      title: "沃与诺曼 1965：刚听到的数字为什么转眼就忘",
     },
   ],
   "/psychology/experiments/craik-lockhart-1972": [
@@ -85769,7 +85999,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/waugh-norman-1965",
-      title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
+      title: "沃与诺曼 1965：刚听到的数字为什么转眼就忘",
     },
   ],
   "/psychology/experiments/craik-tulving-1975": [
@@ -85795,6 +86025,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/psychology/experiments/nisbett-wilson-1977",
       title: "尼斯贝特与威尔逊 1977：我们怎么知道自己为什么这样选？",
     },
+    {
+      url: "/psychology/phenomena/bystander-effect",
+      title: "旁观者效应",
+    },
   ],
   "/psychology/experiments/deutsch-deutsch-1963": [
     {
@@ -85817,7 +86051,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/scoville-milner-1957",
-      title: "Scoville 与米尔纳 1957：近期记忆缺损随双侧海马是否受损而出现",
+      title: "斯科维尔与米尔纳 1957：切除海马之后，新的事情再也留不住",
     },
   ],
   "/psychology/experiments/ekman-friesen-1971-constants": [
@@ -85859,7 +86093,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/waugh-norman-1965",
-      title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
+      title: "沃与诺曼 1965：刚听到的数字为什么转眼就忘",
     },
   ],
   "/psychology/experiments/godden-baddeley-1975": [
@@ -85959,7 +86193,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1973-prediction",
-      title: "卡尼曼与特沃斯基 1973：预测怎样被写成对代表性的判断，而基础比率被丢掉",
+      title: "卡尼曼与特沃斯基 1973：一段性格描写，怎样让人忘了基本的比例",
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1979",
@@ -85967,37 +86201,37 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-1972-elimination-by-aspects",
-      title: "特沃斯基 1972：选择怎样被写成按方面的隐蔽逐次剔除",
+      title: "特沃斯基 1972：人怎样一步步删掉选项，直到只剩一个",
     },
     {
       url: "/psychology/experiments/tversky-1977-features-of-similarity",
-      title: "特沃斯基 1977：相似性怎样被写成对共同与差异特征的匹配",
+      title: "特沃斯基 1977：甲像乙，为什么乙不一定同样像甲",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1973-availability",
-      title: "特沃斯基与卡尼曼 1973：频率与概率怎样被写成对可得性的判断",
+      title: "特沃斯基与卡尼曼 1973：越容易想起来，就觉得越常见",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1974",
-      title: "特沃斯基与卡尼曼 1974：不确定判断里的启发式怎样被写成可核对的偏差",
+      title: "特沃斯基与卡尼曼 1974：三种省力的判断办法，以及它们怎样让人出错",
     },
   ],
   "/psychology/experiments/kahneman-tversky-1973-prediction": [
     {
       url: "/psychology/experiments/kahneman-tversky-1972",
-      title: "卡尼曼与特沃斯基 1972：主观概率怎样被写成对代表性的判断",
+      title: "卡尼曼与特沃斯基 1972：看起来像，就觉得更可能",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1973-availability",
-      title: "特沃斯基与卡尼曼 1973：频率与概率怎样被写成对可得性的判断",
+      title: "特沃斯基与卡尼曼 1973：越容易想起来，就觉得越常见",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1974",
-      title: "特沃斯基与卡尼曼 1974：不确定判断里的启发式怎样被写成可核对的偏差",
+      title: "特沃斯基与卡尼曼 1974：三种省力的判断办法，以及它们怎样让人出错",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1981-framing",
-      title: "特沃斯基与卡尼曼 1981：决策怎样被写成对框架的选择",
+      title: "特沃斯基与卡尼曼 1981：同一件事换个说法，选择就反过来",
     },
   ],
   "/psychology/experiments/kahneman-tversky-1979": [
@@ -86019,11 +86253,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1972",
-      title: "卡尼曼与特沃斯基 1972：主观概率怎样被写成对代表性的判断",
+      title: "卡尼曼与特沃斯基 1972：看起来像，就觉得更可能",
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1973-prediction",
-      title: "卡尼曼与特沃斯基 1973：预测怎样被写成对代表性的判断，而基础比率被丢掉",
+      title: "卡尼曼与特沃斯基 1973：一段性格描写，怎样让人忘了基本的比例",
     },
     {
       url: "/psychology/schools/cognitive",
@@ -86035,23 +86269,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-1972-elimination-by-aspects",
-      title: "特沃斯基 1972：选择怎样被写成按方面的隐蔽逐次剔除",
+      title: "特沃斯基 1972：人怎样一步步删掉选项，直到只剩一个",
     },
     {
       url: "/psychology/experiments/tversky-1977-features-of-similarity",
-      title: "特沃斯基 1977：相似性怎样被写成对共同与差异特征的匹配",
+      title: "特沃斯基 1977：甲像乙，为什么乙不一定同样像甲",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1973-availability",
-      title: "特沃斯基与卡尼曼 1973：频率与概率怎样被写成对可得性的判断",
+      title: "特沃斯基与卡尼曼 1973：越容易想起来，就觉得越常见",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1974",
-      title: "特沃斯基与卡尼曼 1974：不确定判断里的启发式怎样被写成可核对的偏差",
+      title: "特沃斯基与卡尼曼 1974：三种省力的判断办法，以及它们怎样让人出错",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1981-framing",
-      title: "特沃斯基与卡尼曼 1981：决策怎样被写成对框架的选择",
+      title: "特沃斯基与卡尼曼 1981：同一件事换个说法，选择就反过来",
     },
   ],
   "/psychology/experiments/keppel-underwood-1962": [
@@ -86069,13 +86303,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wickens-1970",
-      title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
+      title: "威肯斯 1970：换一类词，记忆为什么又变好了",
     },
   ],
   "/psychology/experiments/learned-helplessness": [
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/political-science/concepts/revolution",
@@ -86095,7 +86329,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/watson-rayner-1920-little-albert",
-      title: "小阿尔伯特：1920 年那七次联合刺激",
+      title: "小阿尔伯特：一名婴儿怎样学会害怕白鼠",
     },
     {
       url: "/political-science/concepts/liberty",
@@ -86205,7 +86439,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/kripke-quus",
-      title: "克里普克的 quus：过去用法怎样钉不住加法",
+      title: "克里普克的 quus：你凭什么说自己一直在做加法",
     },
     {
       url: "/psychology/schools/cognitive",
@@ -86217,11 +86451,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wickens-1970",
-      title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
+      title: "威肯斯 1970：换一类词，记忆为什么又变好了",
     },
     {
       url: "/psychology/experiments/waugh-norman-1965",
-      title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
+      title: "沃与诺曼 1965：刚听到的数字为什么转眼就忘",
     },
   ],
   "/psychology/experiments/moray-1959": [
@@ -86253,7 +86487,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/waugh-norman-1965",
-      title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
+      title: "沃与诺曼 1965：刚听到的数字为什么转眼就忘",
     },
     {
       url: "/psychology/phenomena/serial-position-effect",
@@ -86305,7 +86539,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/watson-rayner-1920-little-albert",
-      title: "小阿尔伯特：1920 年那七次联合刺激",
+      title: "小阿尔伯特：一名婴儿怎样学会害怕白鼠",
     },
     {
       url: "/psychology/schools/behaviorism",
@@ -86331,11 +86565,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wickens-1970",
-      title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
+      title: "威肯斯 1970：换一类词，记忆为什么又变好了",
     },
     {
       url: "/psychology/experiments/waugh-norman-1965",
-      title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
+      title: "沃与诺曼 1965：刚听到的数字为什么转眼就忘",
     },
   ],
   "/psychology/experiments/posner-1980": [
@@ -86521,7 +86755,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/psychology/experiments/rosch-1975-semantic-categories": [
     {
       url: "/psychology/experiments/kahneman-tversky-1972",
-      title: "卡尼曼与特沃斯基 1972：主观概率怎样被写成对代表性的判断",
+      title: "卡尼曼与特沃斯基 1972：看起来像，就觉得更可能",
     },
     {
       url: "/psychology/experiments/rosch-1973-natural-categories",
@@ -86543,7 +86777,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-1977-features-of-similarity",
-      title: "特沃斯基 1977：相似性怎样被写成对共同与差异特征的匹配",
+      title: "特沃斯基 1977：甲像乙，为什么乙不一定同样像甲",
     },
   ],
   "/psychology/experiments/rosenhan-1973": [
@@ -86561,7 +86795,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/psychology/experiments/schachter-singer-1962": [
     {
       url: "/psychology/experiments/ekman-friesen-1971-constants",
-      title: "埃克曼与弗里森 1971：三张面孔里的选择",
+      title: "埃克曼与弗里森 1971：很少接触外界的人，能认出外国人的表情吗",
     },
     {
       url: "/psychology/phenomena/emotion-theories",
@@ -86583,7 +86817,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/psychology/experiments/sherif-1935-autokinetic": [
     {
       url: "/psychology/experiments/ekman-friesen-1971-constants",
-      title: "埃克曼与弗里森 1971：三张面孔里的选择",
+      title: "埃克曼与弗里森 1971：很少接触外界的人，能认出外国人的表情吗",
     },
     {
       url: "/psychology/theorists/solomon-asch",
@@ -86667,7 +86901,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/psychology/experiments/tajfel-1971-minimal-group": [
     {
       url: "/psychology/experiments/ekman-friesen-1971-constants",
-      title: "埃克曼与弗里森 1971：三张面孔里的选择",
+      title: "埃克曼与弗里森 1971：很少接触外界的人，能认出外国人的表情吗",
     },
     {
       url: "/psychology/phenomena/social-identity",
@@ -86745,7 +86979,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-1972-elimination-by-aspects",
-      title: "特沃斯基 1972：选择怎样被写成按方面的隐蔽逐次剔除",
+      title: "特沃斯基 1972：人怎样一步步删掉选项，直到只剩一个",
     },
     {
       url: "/education/cognition-and-memory/learning-to-tell-painters-apart",
@@ -86755,11 +86989,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/psychology/experiments/tversky-kahneman-1973-availability": [
     {
       url: "/psychology/experiments/kahneman-tversky-1972",
-      title: "卡尼曼与特沃斯基 1972：主观概率怎样被写成对代表性的判断",
+      title: "卡尼曼与特沃斯基 1972：看起来像，就觉得更可能",
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1973-prediction",
-      title: "卡尼曼与特沃斯基 1973：预测怎样被写成对代表性的判断，而基础比率被丢掉",
+      title: "卡尼曼与特沃斯基 1973：一段性格描写，怎样让人忘了基本的比例",
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1979",
@@ -86771,15 +87005,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-1977-features-of-similarity",
-      title: "特沃斯基 1977：相似性怎样被写成对共同与差异特征的匹配",
+      title: "特沃斯基 1977：甲像乙，为什么乙不一定同样像甲",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1974",
-      title: "特沃斯基与卡尼曼 1974：不确定判断里的启发式怎样被写成可核对的偏差",
+      title: "特沃斯基与卡尼曼 1974：三种省力的判断办法，以及它们怎样让人出错",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1981-framing",
-      title: "特沃斯基与卡尼曼 1981：决策怎样被写成对框架的选择",
+      title: "特沃斯基与卡尼曼 1981：同一件事换个说法，选择就反过来",
     },
   ],
   "/psychology/experiments/tversky-kahneman-1974": [
@@ -86801,11 +87035,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1972",
-      title: "卡尼曼与特沃斯基 1972：主观概率怎样被写成对代表性的判断",
+      title: "卡尼曼与特沃斯基 1972：看起来像，就觉得更可能",
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1973-prediction",
-      title: "卡尼曼与特沃斯基 1973：预测怎样被写成对代表性的判断，而基础比率被丢掉",
+      title: "卡尼曼与特沃斯基 1973：一段性格描写，怎样让人忘了基本的比例",
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1979",
@@ -86821,19 +87055,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-1972-elimination-by-aspects",
-      title: "特沃斯基 1972：选择怎样被写成按方面的隐蔽逐次剔除",
+      title: "特沃斯基 1972：人怎样一步步删掉选项，直到只剩一个",
     },
     {
       url: "/psychology/experiments/tversky-1977-features-of-similarity",
-      title: "特沃斯基 1977：相似性怎样被写成对共同与差异特征的匹配",
+      title: "特沃斯基 1977：甲像乙，为什么乙不一定同样像甲",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1973-availability",
-      title: "特沃斯基与卡尼曼 1973：频率与概率怎样被写成对可得性的判断",
+      title: "特沃斯基与卡尼曼 1973：越容易想起来，就觉得越常见",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1981-framing",
-      title: "特沃斯基与卡尼曼 1981：决策怎样被写成对框架的选择",
+      title: "特沃斯基与卡尼曼 1981：同一件事换个说法，选择就反过来",
     },
   ],
   "/psychology/experiments/tversky-kahneman-1981-framing": [
@@ -86855,11 +87089,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-1972-elimination-by-aspects",
-      title: "特沃斯基 1972：选择怎样被写成按方面的隐蔽逐次剔除",
+      title: "特沃斯基 1972：人怎样一步步删掉选项，直到只剩一个",
     },
     {
       url: "/psychology/experiments/tversky-1977-features-of-similarity",
-      title: "特沃斯基 1977：相似性怎样被写成对共同与差异特征的匹配",
+      title: "特沃斯基 1977：甲像乙，为什么乙不一定同样像甲",
     },
   ],
   "/psychology/experiments/wason-1960-2-4-6": [
@@ -86907,7 +87141,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wason-1960-2-4-6",
-      title: "沃森1960：规则是任意递增的三个数",
+      title: "沃森 1960：为什么很少有人猜中 2、4、6 的规则",
     },
     {
       url: "/philosophy/thinkers/xunzi",
@@ -86943,7 +87177,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wickens-1970",
-      title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
+      title: "威肯斯 1970：换一类词，记忆为什么又变好了",
     },
   ],
   "/psychology/experiments/wickens-1970": [
@@ -86954,6 +87188,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/experiments/keppel-underwood-1962",
       title: "凯佩尔与安德伍德 1962：单项目短时保持里的前摄抑制怎样随试次变陡",
+    },
+  ],
+  "/psychology/experiments/zajonc-chinese-characters": [
+    {
+      url: "/psychology/phenomena/mere-exposure-effect",
+      title: "曝光效应",
     },
   ],
   "/psychology/frontier/behavioral-genetics-polygenic-scores": [
@@ -87651,7 +87891,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/ekman-friesen-1971-constants",
-      title: "埃克曼与弗里森 1971：三张面孔里的选择",
+      title: "埃克曼与弗里森 1971：很少接触外界的人，能认出外国人的表情吗",
     },
     {
       url: "/political-science/concepts/hegemony",
@@ -88270,6 +88510,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "释迦牟尼",
     },
     {
+      url: "/psychology/experiments/scoville-milner-1957",
+      title: "斯科维尔与米尔纳 1957：切除海马之后，新的事情再也留不住",
+    },
+    {
       url: "/philosophy/isms/materialism",
       title: "唯物主义",
     },
@@ -88280,10 +88524,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/dependent-origination",
       title: "缘起",
-    },
-    {
-      url: "/psychology/experiments/scoville-milner-1957",
-      title: "Scoville 与米尔纳 1957：近期记忆缺损随双侧海马是否受损而出现",
     },
   ],
   "/psychology/knowledge-base/political-polarization-psychology": [
@@ -88631,11 +88871,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/philosophy/schools/stoicism",
       title: "斯多葛主义",
     },
+    {
+      url: "/psychology/knowledge-base/stress-and-brain",
+      title: "压力如何改变你的大脑",
+    },
   ],
   "/psychology/knowledge-base/risk-perception-and-macro-decisions": [
     {
+      url: "/engineering/frontiers/chernobyl-1986-test",
+      title: "1986 年切尔诺贝利：一次安全试验怎样变成核电史上最严重的事故",
+    },
+    {
       url: "/engineering/frontiers/boeing-737-max-mcas",
-      title: "737 MAX的机动特性增强系统：单侧迎角与事后才重估的权限",
+      title: "波音 737 MAX 两次空难：一个传感器怎样反复把机头压低",
     },
     {
       url: "/psychology/knowledge-base/political-psychology-of-fiscal-austerity",
@@ -88676,10 +88924,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/civil/bridges",
       title: "桥梁：受力路径、风与美学",
-    },
-    {
-      url: "/engineering/frontiers/chernobyl-1986-test",
-      title: "切尔诺贝利四号：惰转试验中的功率骤增",
     },
     {
       url: "/medicine/concepts/screening-and-early-detection",
@@ -88919,7 +89163,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/psychology/methods/causal-inference-experiments-observational-studies": [
     {
       url: "/medicine/events/salk-1954-polio-trial",
-      title: "1954 年美国脊髓灰质炎疫苗现场试验：观察现场与安慰剂对照并存的读出",
+      title: "1954 年脊髓灰质炎疫苗试验：两种对照方法为何同时使用",
     },
     {
       url: "/economics/policy-analyses/germany-2009-short-time-work",
@@ -89367,7 +89611,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/mrc-streptomycin-trial-1948",
-      title: "MRC 链霉素试验：随机数字怎样走进肺结核病房",
+      title: "MRC 链霉素试验 1948：用随机数字决定谁先得到新药",
     },
     {
       url: "/education/comparison-and-policy/pisa-is-not-civilization",
@@ -90235,7 +90479,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1974",
-      title: "特沃斯基与卡尼曼 1974：不确定判断里的启发式怎样被写成可核对的偏差",
+      title: "特沃斯基与卡尼曼 1974：三种省力的判断办法，以及它们怎样让人出错",
     },
     {
       url: "/economics/case-studies/china-property-local-finance-financial-system-2026",
@@ -90259,7 +90503,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1973-prediction",
-      title: "卡尼曼与特沃斯基 1973：预测怎样被写成对代表性的判断，而基础比率被丢掉",
+      title: "卡尼曼与特沃斯基 1973：一段性格描写，怎样让人忘了基本的比例",
     },
     {
       url: "/political-science/institutions/interest-groups-and-lobbying",
@@ -90278,6 +90522,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "美国宏观经济诊断（2026）",
     },
     {
+      url: "/psychology/phenomena/mere-exposure-effect",
+      title: "曝光效应",
+    },
+    {
       url: "/psychology/schools/cognitive",
       title: "认知心理学",
     },
@@ -90287,11 +90535,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1973-availability",
-      title: "特沃斯基与卡尼曼 1973：频率与概率怎样被写成对可得性的判断",
+      title: "特沃斯基与卡尼曼 1973：越容易想起来，就觉得越常见",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1974",
-      title: "特沃斯基与卡尼曼 1974：不确定判断里的启发式怎样被写成可核对的偏差",
+      title: "特沃斯基与卡尼曼 1974：三种省力的判断办法，以及它们怎样让人出错",
     },
     {
       url: "/political-science/institutions/executive-power",
@@ -90415,7 +90663,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/bloodletting-and-the-numerical-method",
-      title: "放血疗法与第一次临床统计（1828）",
+      title: "放血疗法与早期临床统计（1828）",
     },
     {
       url: "/engineering/machines/industrial-engineering-and-quality",
@@ -90503,7 +90751,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1974",
-      title: "特沃斯基与卡尼曼 1974：不确定判断里的启发式怎样被写成可核对的偏差",
+      title: "特沃斯基与卡尼曼 1974：三种省力的判断办法，以及它们怎样让人出错",
     },
     {
       url: "/psychology/methods/psychophysics-and-signal-detection",
@@ -90634,6 +90882,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "伊格纳茨·塞麦尔维斯",
     },
   ],
+  "/psychology/phenomena/cognitive-dissonance-detail": [
+    {
+      url: "/psychology/phenomena/confirmation-bias",
+      title: "确认偏误",
+    },
+  ],
   "/psychology/phenomena/confirmation-bias": [
     {
       url: "/political-science/international-relations/security-dilemma-war-peace",
@@ -90657,7 +90911,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/bloodletting-and-the-numerical-method",
-      title: "放血疗法与第一次临床统计（1828）",
+      title: "放血疗法与早期临床统计（1828）",
     },
     {
       url: "/chemistry/reactions/grignard-reaction",
@@ -90673,7 +90927,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/hartford-civic-center-1978",
-      title: "哈特福德市政中心：积雪夜里塌下来的双向钢网架",
+      title: "哈特福德体育馆 1978：积雪没有超标，屋顶为什么还是塌了？",
     },
     {
       url: "/education/learning-foundations/teaching-is-not-pouring",
@@ -90724,6 +90978,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "情报与间谍",
     },
     {
+      url: "/psychology/phenomena/cognitive-biases-evolutionary",
+      title: "认知偏误的进化解释",
+    },
+    {
+      url: "/psychology/phenomena/cognitive-dissonance-detail",
+      title: "认知失调详解",
+    },
+    {
       url: "/law/judgment-analyses/korematsu-v-united-states-1944",
       title: "是松诉美国：排除令怎样成为刑事定罪的依据？",
     },
@@ -90733,7 +90995,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wason-1960-2-4-6",
-      title: "沃森1960：规则是任意递增的三个数",
+      title: "沃森 1960：为什么很少有人猜中 2、4、6 的规则",
     },
     {
       url: "/psychology/experiments/wason-selection-task",
@@ -90909,7 +91171,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/psychology/phenomena/emotion-theories": [
     {
       url: "/psychology/experiments/ekman-friesen-1971-constants",
-      title: "埃克曼与弗里森 1971：三张面孔里的选择",
+      title: "埃克曼与弗里森 1971：很少接触外界的人，能认出外国人的表情吗",
     },
     {
       url: "/philosophy/thinkers/epictetus",
@@ -91132,6 +91394,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "WPA前奴隶口述：听见声音，也读出访谈场景",
     },
   ],
+  "/psychology/phenomena/false-self": [
+    {
+      url: "/psychology/phenomena/object-relations",
+      title: "客体关系",
+    },
+  ],
   "/psychology/phenomena/flow-state": [
     {
       url: "/philosophy/thinkers/camus",
@@ -91249,7 +91517,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1981-framing",
-      title: "特沃斯基与卡尼曼 1981：决策怎样被写成对框架的选择",
+      title: "特沃斯基与卡尼曼 1981：同一件事换个说法，选择就反过来",
     },
     {
       url: "/mathematics/paradoxes/two-envelope",
@@ -91376,6 +91644,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/phenomena/oedipus-complex",
       title: "俄狄浦斯情结",
+    },
+  ],
+  "/psychology/phenomena/judging-a-person-by-the-group": [
+    {
+      url: "/psychology/phenomena/private-doubts-public-agreement",
+      title: "群像效应（一）为什么大家都有顾虑，却没人先反对？",
+    },
+    {
+      url: "/psychology/phenomena/social-identity",
+      title: "社会认同理论",
     },
   ],
   "/psychology/phenomena/learned-helplessness-phenomenon": [
@@ -91535,7 +91813,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/hume-missing-shade",
-      title: "缺失的蓝色：休谟承认的复制原则例外",
+      title: "缺失的蓝色：休谟为自己的原则举出的反例",
     },
     {
       url: "/computer-science/concepts/human-computer-interaction",
@@ -91566,8 +91844,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "睡眠与心智",
     },
     {
+      url: "/psychology/experiments/scoville-milner-1957",
+      title: "斯科维尔与米尔纳 1957：切除海马之后，新的事情再也留不住",
+    },
+    {
       url: "/mathematics/theorems/four-color-theorem",
       title: "四色定理",
+    },
+    {
+      url: "/linguistics/methods-and-frontiers/conversation-transcription-casebook",
+      title: "同一段接站电话，两份转写各自承诺了什么",
     },
     {
       url: "/education/education-technology/reading-a-story-on-paper-and-kindle",
@@ -91583,7 +91869,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/wickens-1970",
-      title: "威肯斯 1970：换编码范畴怎样把前摄抑制释放写成意义的尺子",
+      title: "威肯斯 1970：换一类词，记忆为什么又变好了",
     },
     {
       url: "/psychology/phenomena/reminders-and-delayed-intentions",
@@ -91599,7 +91885,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/waugh-norman-1965",
-      title: "沃与诺曼 1965：初级记忆怎样把遗忘写成插入项目而非单纯流逝",
+      title: "沃与诺曼 1965：刚听到的数字为什么转眼就忘",
     },
     {
       url: "/psychology/phenomena/habituation-is-not-fatigue",
@@ -91656,10 +91942,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/systems/lucene-inverted-index",
       title: "Lucene：搜索引擎内部的倒排索引",
-    },
-    {
-      url: "/psychology/experiments/scoville-milner-1957",
-      title: "Scoville 与米尔纳 1957：近期记忆缺损随双侧海马是否受损而出现",
     },
     {
       url: "/computer-science/systems/zfs-copy-on-write",
@@ -92007,7 +92289,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/inverted-spectrum",
-      title: "倒置光谱：行为与功能同一下的颜色经验对调",
+      title: "倒置光谱：你看见的红，会不会是我看见的绿",
     },
     {
       url: "/computer-science/pioneers/douglas-engelbart",
@@ -92087,7 +92369,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/nagel-bat",
-      title: "内格尔的蝙蝠：成为某物是什么样子",
+      title: "内格尔的蝙蝠：做一只蝙蝠是什么感觉",
     },
     {
       url: "/philosophy/thinkers/plotinus",
@@ -92099,7 +92381,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/hume-missing-shade",
-      title: "缺失的蓝色：休谟承认的复制原则例外",
+      title: "缺失的蓝色：休谟为自己的原则举出的反例",
     },
     {
       url: "/philosophy/thinkers/shankara",
@@ -92248,10 +92530,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/psychology/phenomena/placebo-effect": [
     {
-      url: "/medicine/events/cobb-1959-mammary-ligation",
-      title: "1959 年科布：胸廓内动脉结扎的双盲对照，不是一百八十人的膝关节试验",
-    },
-    {
       url: "/medicine/ethics/placebo-deception-and-trust",
       title: "安慰剂、欺骗与信任：没有活性成分的治疗能否合乎伦理",
     },
@@ -92262,6 +92540,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/debates/dodo-bird-verdict",
       title: "渡渡鸟裁决：各种心理治疗真的等效吗",
+    },
+    {
+      url: "/medicine/events/cobb-1959-mammary-ligation",
+      title: "科布 1959：一种流行的心绞痛手术，败给了“只切开皮肤”",
     },
     {
       url: "/psychology/experiments/dream-analysis-technique",
@@ -92290,6 +92572,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/trial-analyses/orbita-sham-controlled-pci-trial",
       title: "ORBITA 假手术对照试验",
+    },
+  ],
+  "/psychology/phenomena/private-doubts-public-agreement": [
+    {
+      url: "/psychology/phenomena/bystander-effect",
+      title: "旁观者效应",
+    },
+    {
+      url: "/psychology/phenomena/judging-a-person-by-the-group",
+      title: "群像效应（二）看见一群人，就能看准其中一个吗？",
     },
   ],
   "/psychology/phenomena/projection": [
@@ -92510,6 +92802,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "全球化与本土化",
     },
     {
+      url: "/psychology/phenomena/judging-a-person-by-the-group",
+      title: "群像效应（二）看见一群人，就能看准其中一个吗？",
+    },
+    {
       url: "/political-science/isms/communitarianism",
       title: "社群主义",
     },
@@ -92555,7 +92851,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/sociology/methods/freedom-summer-political-process-analysis",
-      title: "Freedom Summer 复核：谁去了密西西比，谁把机会写成组织",
+      title: "自由之夏复核：谁去了密西西比，为什么是他们",
     },
     {
       url: "/sociology/thinkers/w-e-b-du-bois",
@@ -92681,7 +92977,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/clark-chalmers-1998-extended-mind",
-      title: "延展心灵：笔记本不是测量，也不是训练",
+      title: "延展心灵：奥托的笔记本算不算他的记忆",
     },
   ],
   "/psychology/phenomena/what-we-forget-at-a-doorway": [
@@ -92725,7 +93021,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/inverted-spectrum",
-      title: "倒置光谱：行为与功能同一下的颜色经验对调",
+      title: "倒置光谱：你看见的红，会不会是我看见的绿",
     },
     {
       url: "/psychology/experiments/harlow-1958-contact-comfort",
@@ -92733,7 +93029,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/wittgenstein-beetle",
-      title: "甲虫盒子：私人对象在语言游戏中约去",
+      title: "甲虫盒子：谁也看不见别人的感觉，“痛”这个词怎么会有意义？",
     },
     {
       url: "/psychology/schools/cognitive",
@@ -92753,11 +93049,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tolman-1948-cognitive-maps",
-      title: "托尔曼1948：没有外在强化，学习仍可表现",
+      title: "托尔曼 1948：老鼠脑中的地图",
     },
     {
       url: "/psychology/experiments/watson-rayner-1920-little-albert",
-      title: "小阿尔伯特：1920 年那七次联合刺激",
+      title: "小阿尔伯特：一名婴儿怎样学会害怕白鼠",
     },
     {
       url: "/linguistics/words-sentences-meaning/grammar-theories",
@@ -92815,7 +93111,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1972",
-      title: "卡尼曼与特沃斯基 1972：主观概率怎样被写成对代表性的判断",
+      title: "卡尼曼与特沃斯基 1972：看起来像，就觉得更可能",
     },
     {
       url: "/psychology/theorists/steven-pinker",
@@ -92827,11 +93123,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1973-availability",
-      title: "特沃斯基与卡尼曼 1973：频率与概率怎样被写成对可得性的判断",
+      title: "特沃斯基与卡尼曼 1973：越容易想起来，就觉得越常见",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1974",
-      title: "特沃斯基与卡尼曼 1974：不确定判断里的启发式怎样被写成可核对的偏差",
+      title: "特沃斯基与卡尼曼 1974：三种省力的判断办法，以及它们怎样让人出错",
     },
     {
       url: "/psychology/experiments/tulving-thomson-1973",
@@ -92839,11 +93135,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tolman-1948-cognitive-maps",
-      title: "托尔曼1948：没有外在强化，学习仍可表现",
+      title: "托尔曼 1948：老鼠脑中的地图",
     },
     {
       url: "/psychology/experiments/wason-1960-2-4-6",
-      title: "沃森1960：规则是任意递增的三个数",
+      title: "沃森 1960：为什么很少有人猜中 2、4、6 的规则",
     },
     {
       url: "/psychology/phenomena/unconscious",
@@ -92987,7 +93283,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/clark-chalmers-1998-extended-mind",
-      title: "延展心灵：笔记本不是测量，也不是训练",
+      title: "延展心灵：奥托的笔记本算不算他的记忆",
     },
     {
       url: "/human-history/source-analyses/marshallese-stick-chart-in-two-lessons",
@@ -93215,27 +93511,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/psychology/theorists/amos-tversky": [
     {
       url: "/psychology/experiments/kahneman-tversky-1972",
-      title: "卡尼曼与特沃斯基 1972：主观概率怎样被写成对代表性的判断",
+      title: "卡尼曼与特沃斯基 1972：看起来像，就觉得更可能",
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1973-prediction",
-      title: "卡尼曼与特沃斯基 1973：预测怎样被写成对代表性的判断，而基础比率被丢掉",
+      title: "卡尼曼与特沃斯基 1973：一段性格描写，怎样让人忘了基本的比例",
     },
     {
       url: "/psychology/experiments/tversky-1972-elimination-by-aspects",
-      title: "特沃斯基 1972：选择怎样被写成按方面的隐蔽逐次剔除",
+      title: "特沃斯基 1972：人怎样一步步删掉选项，直到只剩一个",
     },
     {
       url: "/psychology/experiments/tversky-1977-features-of-similarity",
-      title: "特沃斯基 1977：相似性怎样被写成对共同与差异特征的匹配",
+      title: "特沃斯基 1977：甲像乙，为什么乙不一定同样像甲",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1973-availability",
-      title: "特沃斯基与卡尼曼 1973：频率与概率怎样被写成对可得性的判断",
+      title: "特沃斯基与卡尼曼 1973：越容易想起来，就觉得越常见",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1981-framing",
-      title: "特沃斯基与卡尼曼 1981：决策怎样被写成对框架的选择",
+      title: "特沃斯基与卡尼曼 1981：同一件事换个说法，选择就反过来",
     },
   ],
   "/psychology/theorists/anna-freud": [
@@ -93273,7 +93569,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/tolman-1948-cognitive-maps",
-      title: "托尔曼1948：没有外在强化，学习仍可表现",
+      title: "托尔曼 1948：老鼠脑中的地图",
     },
   ],
   "/psychology/theorists/carl-jung": [
@@ -93317,19 +93613,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/psychology/theorists/daniel-kahneman": [
     {
       url: "/psychology/experiments/kahneman-tversky-1972",
-      title: "卡尼曼与特沃斯基 1972：主观概率怎样被写成对代表性的判断",
+      title: "卡尼曼与特沃斯基 1972：看起来像，就觉得更可能",
     },
     {
       url: "/psychology/experiments/kahneman-tversky-1973-prediction",
-      title: "卡尼曼与特沃斯基 1973：预测怎样被写成对代表性的判断，而基础比率被丢掉",
+      title: "卡尼曼与特沃斯基 1973：一段性格描写，怎样让人忘了基本的比例",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1973-availability",
-      title: "特沃斯基与卡尼曼 1973：频率与概率怎样被写成对可得性的判断",
+      title: "特沃斯基与卡尼曼 1973：越容易想起来，就觉得越常见",
     },
     {
       url: "/psychology/experiments/tversky-kahneman-1981-framing",
-      title: "特沃斯基与卡尼曼 1981：决策怎样被写成对框架的选择",
+      title: "特沃斯基与卡尼曼 1981：同一件事换个说法，选择就反过来",
     },
   ],
   "/psychology/theorists/donald-winnicott": [
@@ -93341,7 +93637,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/psychology/theorists/edward-thorndike": [
     {
       url: "/psychology/experiments/tolman-1948-cognitive-maps",
-      title: "托尔曼1948：没有外在强化，学习仍可表现",
+      title: "托尔曼 1948：老鼠脑中的地图",
     },
   ],
   "/psychology/theorists/elizabeth-loftus": [
@@ -93443,7 +93739,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/psychology/theorists/john-watson": [
     {
       url: "/psychology/experiments/watson-rayner-1920-little-albert",
-      title: "小阿尔伯特：1920 年那七次联合刺激",
+      title: "小阿尔伯特：一名婴儿怎样学会害怕白鼠",
     },
   ],
   "/psychology/theorists/lawrence-kohlberg": [
@@ -93827,7 +94123,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/material-culture/cloth-and-value",
-      title: "织物与价值",
+      title: "织物与价值：为什么有些布能卖，有些布不能",
     },
     {
       url: "/religion/religion-foundations/religious-experience",
@@ -93867,7 +94163,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/prehistory-and-archaeology/cities-and-early-states",
-      title: "城市与早期国家",
+      title: "城市与早期国家：四座古城，四种不同的道路",
     },
     {
       url: "/anthropology/culture-and-method/anthropological-comparison",
@@ -93903,7 +94199,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/material-culture/cloth-and-value",
-      title: "织物与价值",
+      title: "织物与价值：为什么有些布能卖，有些布不能",
     },
     {
       url: "/religion/religious-history/axial-age-religions",
@@ -94124,6 +94420,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/sociology/concepts/deviance-and-social-control": [
     {
+      url: "/engineering/frontiers/chernobyl-1986-test",
+      title: "1986 年切尔诺贝利：一次安全试验怎样变成核电史上最严重的事故",
+    },
+    {
       url: "/psychology/theorists/albert-bandura",
       title: "阿尔伯特·班杜拉",
     },
@@ -94244,12 +94544,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "强迫性重复",
     },
     {
-      url: "/engineering/frontiers/chernobyl-1986-test",
-      title: "切尔诺贝利四号：惰转试验中的功率骤增",
-    },
-    {
       url: "/philosophy/schools/cynicism",
       title: "犬儒主义",
+    },
+    {
+      url: "/psychology/phenomena/private-doubts-public-agreement",
+      title: "群像效应（一）为什么大家都有顾虑，却没人先反对？",
     },
     {
       url: "/political-science/thinkers/jean-bodin",
@@ -94580,16 +94880,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/sociology/concepts/organizational-sociology": [
     {
+      url: "/engineering/frontiers/bhopal-1984-mic",
+      title: "1984 年博帕尔毒气泄漏：几道安全屏障为什么同时失灵？",
+    },
+    {
+      url: "/engineering/frontiers/chernobyl-1986-test",
+      title: "1986 年切尔诺贝利：一次安全试验怎样变成核电史上最严重的事故",
+    },
+    {
       url: "/engineering/frontiers/hubble-primary-mirror-1990",
       title: "1990 年哈勃主镜：精确地做成了错误的形状",
     },
     {
       url: "/engineering/frontiers/boeing-737-max-mcas",
-      title: "737 MAX的机动特性增强系统：单侧迎角与事后才重估的权限",
-    },
-    {
-      url: "/engineering/frontiers/bhopal-1984-mic",
-      title: "博帕尔：储罐泄漏不是一次把厂区炸平的爆炸",
+      title: "波音 737 MAX 两次空难：一个传感器怎样反复把机头压低",
     },
     {
       url: "/sociology/concepts/wikipedia-teahouse-first-reply",
@@ -94597,7 +94901,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/columbia-sts-107",
-      title: "哥伦比亚号：左翼前缘，不是低温O形圈",
+      title: "哥伦比亚号 2003：一块泡沫怎样毁掉一架航天飞机",
     },
     {
       url: "/economics/dialogues/hardin-ostrom-commons",
@@ -94605,7 +94909,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/hartford-civic-center-1978",
-      title: "哈特福德市政中心：积雪夜里塌下来的双向钢网架",
+      title: "哈特福德体育馆 1978：积雪没有超标，屋顶为什么还是塌了？",
     },
     {
       url: "/engineering/frontiers/mars-climate-orbiter-1999",
@@ -94624,20 +94928,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "伦敦千年桥：桥面怎样和人群一起晃动",
     },
     {
-      url: "/engineering/frontiers/chernobyl-1986-test",
-      title: "切尔诺贝利四号：惰转试验中的功率骤增",
-    },
-    {
       url: "/chemistry/milestones/seveso-1976-icmesa",
-      title: "塞维索一九七六年：梅达Icmesa反应器的泄压",
+      title: "塞维索 1976：一团白云怎样改变了欧洲的化工安全法规",
     },
     {
       url: "/engineering/frontiers/tay-bridge-1879",
-      title: "泰桥：风压没写进设计的铸铁斜撑",
+      title: "泰桥 1879：一座没有认真计算风力的大桥",
     },
     {
       url: "/engineering/frontiers/titanic-1912-hull",
-      title: "泰坦尼克号船体：1912年调查写了什么，夏比试验又是后来的事",
+      title: "泰坦尼克号的船体：是冰山撞沉了它，还是钢板太脆？",
     },
     {
       url: "/sociology/institutions/seattle-schedule-notice-and-time",
@@ -94657,7 +94957,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
-      title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
+      title: "I-35W 大桥 2007：一块太薄的钢板，怎样让整座桥坠入河中",
     },
   ],
   "/sociology/concepts/race-and-ethnicity": [
@@ -94691,7 +94991,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/anthropology/material-culture/gullah-sweetgrass-basket-materials",
@@ -94731,7 +95031,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/medicine/events/landsteiner-1901-abo",
-      title: "兰德施泰纳 1901 正常人血凝集：血清使他人血球成团，以及后来称为 A、B、C 的分组",
+      title: "兰德施泰纳 1901：为什么有的人的血不能混在一起",
     },
     {
       url: "/arts/media/lawrence-migration-painted-in-sequence",
@@ -94821,7 +95121,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/sociology/concepts/science-and-technology-studies": [
     {
       url: "/engineering/frontiers/boeing-737-max-mcas",
-      title: "737 MAX的机动特性增强系统：单侧迎角与事后才重估的权限",
+      title: "波音 737 MAX 两次空难：一个传感器怎样反复把机头压低",
     },
     {
       url: "/sociology/concepts/social-darwinism-and-eugenics",
@@ -94881,7 +95181,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/sociology/concepts/social-capital": [
     {
       url: "/medicine/events/salk-1954-polio-trial",
-      title: "1954 年美国脊髓灰质炎疫苗现场试验：观察现场与安慰剂对照并存的读出",
+      title: "1954 年脊髓灰质炎疫苗试验：两种对照方法为何同时使用",
     },
     {
       url: "/medicine/public-health/why-chicago-heat-deaths-clustered-indoors",
@@ -95089,7 +95389,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/sociology/methods/freedom-summer-political-process-analysis",
-      title: "Freedom Summer 复核：谁去了密西西比，谁把机会写成组织",
+      title: "自由之夏复核：谁去了密西西比，为什么是他们",
     },
   ],
   "/sociology/concepts/social-network-analysis": [
@@ -95218,6 +95518,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "权力",
     },
     {
+      url: "/psychology/phenomena/private-doubts-public-agreement",
+      title: "群像效应（一）为什么大家都有顾虑，却没人先反对？",
+    },
+    {
       url: "/philosophy/schools/epistemology",
       title: "认识论",
     },
@@ -95312,6 +95616,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/case-studies/microfinance-experiment",
       title: "小额贷款实验",
+    },
+    {
+      url: "/literature/narrative-basics/ensemble-effect",
+      title: "小说怎样写活一群人？",
     },
     {
       url: "/cosmology/knowledge-base/星系天文学--galaxy-clusters",
@@ -95906,6 +96214,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "道德恐慌是一个社会过程",
     },
     {
+      url: "/psychology/phenomena/private-doubts-public-agreement",
+      title: "群像效应（一）为什么大家都有顾虑，却没人先反对？",
+    },
+    {
       url: "/psychology/schools/social-cognitive-theory",
       title: "社会认知理论",
     },
@@ -95989,7 +96301,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/material-culture/cloth-and-value",
-      title: "织物与价值",
+      title: "织物与价值：为什么有些布能卖，有些布不能",
     },
     {
       url: "/literature/contemporary-edges/world-literature-as-a-market",
@@ -95997,6 +96309,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/sociology/concepts/stigma-is-a-relation": [
+    {
+      url: "/psychology/phenomena/judging-a-person-by-the-group",
+      title: "群像效应（二）看见一群人，就能看准其中一个吗？",
+    },
     {
       url: "/sociology/institutions/free-school-meals-without-individual-application",
       title: "一所学校人人都能领午餐，会改变哪道门槛",
@@ -97228,6 +97544,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "全球化与本土化",
     },
     {
+      url: "/psychology/phenomena/judging-a-person-by-the-group",
+      title: "群像效应（二）看见一群人，就能看准其中一个吗？",
+    },
+    {
       url: "/political-science/thinkers/chantal-mouffe",
       title: "尚塔尔·墨菲",
     },
@@ -98279,11 +98599,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/education/assessment-and-equity/san-antonio-v-rodriguez-1973",
-      title: "罗德里格斯案：联邦宪法没有把教育写成基本权利",
+      title: "罗德里格斯案：教育是不是联邦宪法保护的基本权利",
     },
     {
       url: "/education/assessment-and-equity/serrano-v-priest-1971",
-      title: "塞拉诺诉普里斯特：学区房产没有被写成儿童的智力",
+      title: "塞拉诺诉普里斯特：孩子的教育该不该取决于街坊的房产",
     },
     {
       url: "/sociology/methods/research-ethics-and-positionality",
@@ -98623,7 +98943,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/prehistory-and-archaeology/cities-and-early-states",
-      title: "城市与早期国家",
+      title: "城市与早期国家：四座古城，四种不同的道路",
     },
     {
       url: "/philosophy/schools/continental-philosophy",
@@ -98730,6 +99050,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "同是菲律宾醋炖鸡，酱油、盐和椰乳怎样改变锅汁？",
     },
     {
+      url: "/linguistics/methods-and-frontiers/conversation-transcription-casebook",
+      title: "同一段接站电话，两份转写各自承诺了什么",
+    },
+    {
       url: "/philosophy/thinkers/wittgenstein",
       title: "维特根斯坦",
     },
@@ -98791,7 +99115,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/anthropology/material-culture/cloth-and-value",
-      title: "织物与价值",
+      title: "织物与价值：为什么有些布能卖，有些布不能",
     },
     {
       url: "/psychology/methods/qualitative-methods-psychology",
@@ -98807,14 +99131,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/sociology/methods/experiments-and-quasi-experiments": [
-    {
-      url: "/medicine/events/lind-1747-scurvy",
-      title: "1747 年林德：六组里迅速好转的那两人，以及还没有名字的因子",
-    },
-    {
-      url: "/medicine/events/cobb-1959-mammary-ligation",
-      title: "1959 年科布：胸廓内动脉结扎的双盲对照，不是一百八十人的膝关节试验",
-    },
     {
       url: "/economics/policy-analyses/alaska-permanent-fund-dividend",
       title: "阿拉斯加永久基金分红剖析",
@@ -98840,8 +99156,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "计算社会科学",
     },
     {
+      url: "/medicine/events/cobb-1959-mammary-ligation",
+      title: "科布 1959：一种流行的心绞痛手术，败给了“只切开皮肤”",
+    },
+    {
       url: "/political-science/international-relations/peacekeeping",
       title: "联合国维和行动",
+    },
+    {
+      url: "/medicine/events/lind-1747-scurvy",
+      title: "林德 1747：十二名水手与治好坏血病的橘子和柠檬",
     },
     {
       url: "/medicine/concepts/clinical-trials",
@@ -98991,7 +99315,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/psychology/experiments/watson-rayner-1920-little-albert",
-      title: "小阿尔伯特：1920 年那七次联合刺激",
+      title: "小阿尔伯特：一名婴儿怎样学会害怕白鼠",
     },
     {
       url: "/anthropology/comparison-and-ethics/collaborative-indigenous-archaeology",
@@ -99112,6 +99436,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/paradoxes/whose-friends-have-more-friends",
       title: "朋友的朋友总比我多，究竟是谁在算平均",
+    },
+    {
+      url: "/psychology/phenomena/judging-a-person-by-the-group",
+      title: "群像效应（二）看见一群人，就能看准其中一个吗？",
     },
     {
       url: "/economics/concepts/who-counts-as-unemployed",
@@ -99274,6 +99602,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/frontier/global-religious-demography-switching",
       title: "全球宗教人口：生育率还是改宗",
+    },
+    {
+      url: "/psychology/phenomena/private-doubts-public-agreement",
+      title: "群像效应（一）为什么大家都有顾虑，却没人先反对？",
     },
     {
       url: "/sociology/institutions/which-empty-homes-are-for-rent",
@@ -100011,7 +100343,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/sociology/thinkers/w-e-b-du-bois": [
     {
       url: "/political-science/thinkers/frantz-fanon",
-      title: "弗朗兹·法农",
+      title: "弗朗茨·法农",
     },
     {
       url: "/anthropology/culture-and-method/culture-is-not-race",
@@ -100035,7 +100367,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/dialogues/dirac-feynman": [
     {
       url: "/universe-physics/knowledge-base/粒子物理--anderson-1932-positron",
-      title: "安德森 1932：云室里那条反弯的轻径迹",
+      title: "安德森 1932：一条弯错方向的径迹与正电子",
     },
   ],
   "/universe-physics/dialogues/hawking-penrose": [
@@ -100311,7 +100643,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/光学--interference-and-diffraction": [
     {
       url: "/universe-physics/knowledge-base/量子物理--davisson-germer-experiment",
-      title: "戴维森–革末：镍单晶怎样把慢电子折成随电压走动的角向峰",
+      title: "戴维森–革末实验：电子打在镍晶体上，显出了波的样子",
     },
     {
       url: "/chemistry/methods/electron-microscopy-and-surface-analysis",
@@ -100347,7 +100679,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--gp-thomson-electron-diffraction",
-      title: "汤姆孙–里德：多晶薄箔怎样把快电子折成底片上随电压收缩的德拜环",
+      title: "汤姆孙的电子衍射实验：电子穿过薄箔，在底片上留下圆环",
     },
     {
       url: "/engineering/machines/webb-mirror-alignment",
@@ -100511,7 +100843,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/hume-missing-shade",
-      title: "缺失的蓝色：休谟承认的复制原则例外",
+      title: "缺失的蓝色：休谟为自己的原则举出的反例",
     },
     {
       url: "/universe-physics/knowledge-base/光学--瑞利散射与天空的颜色",
@@ -100623,7 +100955,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/moseley-1913-xray-atomic-number",
-      title: "莫塞莱一九一三年的高频率谱：特征 X 射线怎样把原子序数写成直线",
+      title: "莫塞莱 1913：用 X 射线给元素排定座次",
     },
     {
       url: "/engineering/foundations/fatigue-and-fracture",
@@ -100635,7 +100967,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--gp-thomson-electron-diffraction",
-      title: "汤姆孙–里德：多晶薄箔怎样把快电子折成底片上随电压收缩的德拜环",
+      title: "汤姆孙的电子衍射实验：电子穿过薄箔，在底片上留下圆环",
     },
     {
       url: "/universe-physics/knowledge-base/凝聚态物理--quasicrystals",
@@ -100723,11 +101055,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/kroto-1985-buckminsterfullerene",
-      title: "克罗托一九八五年的碳六十：质谱峰与截角二十面体",
+      title: "克罗托 1985：从一个质谱峰，猜出足球形状的碳分子",
     },
     {
       url: "/chemistry/milestones/geim-novoselov-2004-graphene",
-      title: "诺沃肖洛夫与盖姆二〇〇四年的石墨烯：单层与双极电场效应",
+      title: "诺沃肖洛夫与盖姆 2004：揭下只有一个原子厚的碳膜",
     },
     {
       url: "/universe-physics/knowledge-base/凝聚态物理--topological-insulators",
@@ -101131,7 +101463,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/原子物理--atomic-spectra": [
     {
       url: "/chemistry/milestones/bunsen-kirchhoff-1860-cesium",
-      title: "本生与基尔霍夫一八六〇年的铯：棱镜分光镜怎样用天蓝色谱线认出第一种新元素",
+      title: "本生与基尔霍夫 1860：两条蓝线，揭示一种新元素",
     },
     {
       url: "/mathematics/concepts/representation-theory",
@@ -101151,7 +101483,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--rutherford-1911-gold-foil",
-      title: "卢瑟福 1911：金箔上的大角 α 怎样把正电荷挤进核",
+      title: "卢瑟福 1911：少数弹回来的粒子，揭示了原子核",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--hydrogen-atom-quantum-theory",
@@ -101159,7 +101491,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--zeeman-1896",
-      title: "塞曼 1896：莱顿磁铁里钠 D 线怎样先展宽后劈裂",
+      title: "塞曼 1896：磁铁怎样改变了钠光的颜色",
     },
     {
       url: "/cosmology/knowledge-base/星际介质--行星状星云",
@@ -101167,7 +101499,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
     {
       url: "/chemistry/concepts/atomic-structure",
@@ -101197,11 +101529,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--rutherford-1911-gold-foil",
-      title: "卢瑟福 1911：金箔上的大角 α 怎样把正电荷挤进核",
+      title: "卢瑟福 1911：少数弹回来的粒子，揭示了原子核",
     },
     {
       url: "/chemistry/milestones/lewis-1916-shared-pair",
-      title: "路易斯 1916：共享电子对怎样被写成化学键",
+      title: "路易斯 1916：化学键是两个原子共用的一对电子",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--hydrogen-atom-quantum-theory",
@@ -101209,11 +101541,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--zeeman-1896",
-      title: "塞曼 1896：莱顿磁铁里钠 D 线怎样先展宽后劈裂",
+      title: "塞曼 1896：磁铁怎样改变了钠光的颜色",
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--atomic-spectra",
@@ -101245,7 +101577,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/核物理--chadwick-1932-neutron",
-      title: "查德威克：石蜡反冲怎样把铍辐射判成质子质量的中性粒子，而不是硬γ",
+      title: "查德威克 1932：一种不带电的粒子怎样被找到",
     },
     {
       url: "/universe-physics/knowledge-base/电磁学--光的本质",
@@ -101289,19 +101621,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--davisson-germer-experiment",
-      title: "戴维森–革末：镍单晶怎样把慢电子折成随电压走动的角向峰",
+      title: "戴维森–革末实验：电子打在镍晶体上，显出了波的样子",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--rutherford-1911-gold-foil",
-      title: "卢瑟福 1911：金箔上的大角 α 怎样把正电荷挤进核",
+      title: "卢瑟福 1911：少数弹回来的粒子，揭示了原子核",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--zeeman-1896",
-      title: "塞曼 1896：莱顿磁铁里钠 D 线怎样先展宽后劈裂",
+      title: "塞曼 1896：磁铁怎样改变了钠光的颜色",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--thomson-1897-cathode-ray",
-      title: "汤姆孙 1897：卡文迪许阴极射线怎样把 e/m 读成远大于电解离子",
+      title: "汤姆孙 1897：阴极射线是一束带负电的微粒",
     },
   ],
   "/universe-physics/knowledge-base/原子物理--hydrogen-atom-quantum-theory": [
@@ -101311,7 +101643,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
-      title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
+      title: "玻恩–奥本海默 1927：原子核很慢，电子很快，可以分开来算",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--bohr-atom-model",
@@ -101323,7 +101655,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/heitler-london-1927",
-      title: "海特勒–伦敦 1927：交换怎样把氢分子写成同极键",
+      title: "海特勒–伦敦 1927：两个氢原子为什么会结合成分子",
     },
     {
       url: "/chemistry/figures/linus-pauling",
@@ -101343,7 +101675,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--atomic-spectra",
@@ -101367,27 +101699,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/核物理--blackett-1925-nitrogen",
-      title: "布莱克特 1925：威尔逊云室怎样把氮上的质子分叉拍成径迹",
+      title: "布莱克特 1925：四十万条径迹里的八个分叉",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--cockcroft-walton-1932",
-      title: "考克饶夫与瓦尔顿：加速质子打锂怎样放出氦核，并把动能与质量亏损对上账",
+      title: "考克饶夫与瓦尔顿 1932：用加速的质子打开锂原子核",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--rutherford-1919-nitrogen",
-      title: "卢瑟福 1919：天然 α 打氮怎样放出氢核，并把核组成第一次改写成实验室对象",
+      title: "卢瑟福 1919：第一次在实验室里改变原子核",
     },
     {
       url: "/chemistry/milestones/soddy-1913-isotope",
-      title: "索迪 1913：放射链上化学无法分开的物种怎样被写成同位素",
+      title: "索迪 1913：同一种元素，原子可以有不同的重量",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--thomson-1897-cathode-ray",
-      title: "汤姆孙 1897：卡文迪许阴极射线怎样把 e/m 读成远大于电解离子",
+      title: "汤姆孙 1897：阴极射线是一束带负电的微粒",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--wilson-1911-cloud-chamber",
-      title: "威尔逊 1911：膨胀怎样把离子变成可见的凝结径迹",
+      title: "威尔逊 1911：云室怎样让看不见的粒子留下一条雾迹",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--atomic-spectra",
@@ -101397,7 +101729,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/原子物理--thomson-1897-cathode-ray": [
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--franck-hertz-experiment",
@@ -101405,11 +101737,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/curie-1898-polonium-radium",
-      title: "居里 1898：沥青铀矿里比铀更活的部分怎样被写成钋与镭",
+      title: "居里 1898：矿石比铀还“活跃”，由此找到钋和镭",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--rutherford-1911-gold-foil",
-      title: "卢瑟福 1911：金箔上的大角 α 怎样把正电荷挤进核",
+      title: "卢瑟福 1911：少数弹回来的粒子，揭示了原子核",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--密立根油滴实验",
@@ -101417,29 +101749,29 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--zeeman-1896",
-      title: "塞曼 1896：莱顿磁铁里钠 D 线怎样先展宽后劈裂",
+      title: "塞曼 1896：磁铁怎样改变了钠光的颜色",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--wilson-1911-cloud-chamber",
-      title: "威尔逊 1911：膨胀怎样把离子变成可见的凝结径迹",
+      title: "威尔逊 1911：云室怎样让看不见的粒子留下一条雾迹",
     },
   ],
   "/universe-physics/knowledge-base/原子物理--wilson-1911-cloud-chamber": [
     {
       url: "/universe-physics/knowledge-base/核物理--blackett-1925-nitrogen",
-      title: "布莱克特 1925：威尔逊云室怎样把氮上的质子分叉拍成径迹",
+      title: "布莱克特 1925：四十万条径迹里的八个分叉",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--rutherford-1911-gold-foil",
-      title: "卢瑟福 1911：金箔上的大角 α 怎样把正电荷挤进核",
+      title: "卢瑟福 1911：少数弹回来的粒子，揭示了原子核",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--rutherford-1919-nitrogen",
-      title: "卢瑟福 1919：天然 α 打氮怎样放出氢核，并把核组成第一次改写成实验室对象",
+      title: "卢瑟福 1919：第一次在实验室里改变原子核",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--thomson-1897-cathode-ray",
-      title: "汤姆孙 1897：卡文迪许阴极射线怎样把 e/m 读成远大于电解离子",
+      title: "汤姆孙 1897：阴极射线是一束带负电的微粒",
     },
   ],
   "/universe-physics/knowledge-base/原子物理--zeeman-1896": [
@@ -101453,11 +101785,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--thomson-1897-cathode-ray",
-      title: "汤姆孙 1897：卡文迪许阴极射线怎样把 e/m 读成远大于电解离子",
+      title: "汤姆孙 1897：阴极射线是一束带负电的微粒",
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--atomic-spectra",
@@ -101475,11 +101807,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--compton-scattering-experiment",
-      title: "康普顿：石墨怎样把钼 K-α 的波长随散射角推开",
+      title: "康普顿散射 1923：X 射线撞上电子，波长变长了",
     },
     {
       url: "/chemistry/milestones/raman-1928-scattering",
-      title: "拉曼一九二八年的散射：汞弧怎样把分子振动写成移位谱线",
+      title: "拉曼 1928：散射光变了颜色，泄露了分子的振动",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--密立根油滴实验",
@@ -101501,11 +101833,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/原子物理--密立根油滴实验": [
     {
       url: "/universe-physics/knowledge-base/粒子物理--anderson-1932-positron",
-      title: "安德森 1932：云室里那条反弯的轻径迹",
+      title: "安德森 1932：一条弯错方向的径迹与正电子",
     },
     {
       url: "/chemistry/milestones/faraday-electrolysis-laws",
-      title: "法拉第电解定律：电荷怎样在电极上被称成质量",
+      title: "法拉第电解定律：用天平称出通过了多少电",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--franck-hertz-experiment",
@@ -101517,15 +101849,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--compton-scattering-experiment",
-      title: "康普顿：石墨怎样把钼 K-α 的波长随散射角推开",
+      title: "康普顿散射 1923：X 射线撞上电子，波长变长了",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--rutherford-1911-gold-foil",
-      title: "卢瑟福 1911：金箔上的大角 α 怎样把正电荷挤进核",
+      title: "卢瑟福 1911：少数弹回来的粒子，揭示了原子核",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--thomson-1897-cathode-ray",
-      title: "汤姆孙 1897：卡文迪许阴极射线怎样把 e/m 读成远大于电解离子",
+      title: "汤姆孙 1897：阴极射线是一束带负电的微粒",
     },
     {
       url: "/human-history/knowledge/科学史--原子论演变",
@@ -101653,13 +101985,13 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/应用物理--生物物理导论": [
     {
       url: "/chemistry/milestones/staudinger-1920-macromolecules",
-      title: "施陶丁格 1920：高分子怎样被写成共价长链",
+      title: "施陶丁格 1920：塑料和橡胶原来是巨大的分子",
     },
   ],
   "/universe-physics/knowledge-base/核物理--binding-energy-mass-defect": [
     {
       url: "/universe-physics/knowledge-base/核物理--chadwick-1932-neutron",
-      title: "查德威克：石蜡反冲怎样把铍辐射判成质子质量的中性粒子，而不是硬γ",
+      title: "查德威克 1932：一种不带电的粒子怎样被找到",
     },
     {
       url: "/universe-physics/knowledge-base/天体物理--超新星与重元素起源",
@@ -101699,7 +102031,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/核物理--cockcroft-walton-1932",
-      title: "考克饶夫与瓦尔顿：加速质子打锂怎样放出氦核，并把动能与质量亏损对上账",
+      title: "考克饶夫与瓦尔顿 1932：用加速的质子打开锂原子核",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--quarks-and-leptons",
@@ -101707,11 +102039,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/核物理--rutherford-1919-nitrogen",
-      title: "卢瑟福 1919：天然 α 打氮怎样放出氢核，并把核组成第一次改写成实验室对象",
+      title: "卢瑟福 1919：第一次在实验室里改变原子核",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--meitner-frisch-1938-fission",
-      title: "迈特纳与弗里施：怎样把哈恩的钡读成重核液滴分裂，而不是超铀元素",
+      title: "迈特纳与弗里施 1938：铀原子核原来会分成两半",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--quantum-chromodynamics",
@@ -101731,7 +102063,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
     {
       url: "/universe-physics/knowledge-base/物理学--质能等价",
@@ -101749,21 +102081,21 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/核物理--blackett-1925-nitrogen": [
     {
       url: "/universe-physics/knowledge-base/核物理--rutherford-1919-nitrogen",
-      title: "卢瑟福 1919：天然 α 打氮怎样放出氢核，并把核组成第一次改写成实验室对象",
+      title: "卢瑟福 1919：第一次在实验室里改变原子核",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--wilson-1911-cloud-chamber",
-      title: "威尔逊 1911：膨胀怎样把离子变成可见的凝结径迹",
+      title: "威尔逊 1911：云室怎样让看不见的粒子留下一条雾迹",
     },
   ],
   "/universe-physics/knowledge-base/核物理--chadwick-1932-neutron": [
     {
       url: "/universe-physics/knowledge-base/粒子物理--anderson-1932-positron",
-      title: "安德森 1932：云室里那条反弯的轻径迹",
+      title: "安德森 1932：一条弯错方向的径迹与正电子",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--blackett-1925-nitrogen",
-      title: "布莱克特 1925：威尔逊云室怎样把氮上的质子分叉拍成径迹",
+      title: "布莱克特 1925：四十万条径迹里的八个分叉",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--binding-energy-mass-defect",
@@ -101771,23 +102103,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/核物理--cockcroft-walton-1932",
-      title: "考克饶夫与瓦尔顿：加速质子打锂怎样放出氦核，并把动能与质量亏损对上账",
+      title: "考克饶夫与瓦尔顿 1932：用加速的质子打开锂原子核",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--cowan-reines-1956",
-      title: "科温–莱因斯 1956：反应堆反中微子的延迟符合",
+      title: "科温与莱因斯 1956：在核反应堆旁捕捉中微子",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--rutherford-1919-nitrogen",
-      title: "卢瑟福 1919：天然 α 打氮怎样放出氢核，并把核组成第一次改写成实验室对象",
+      title: "卢瑟福 1919：第一次在实验室里改变原子核",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--meitner-frisch-1938-fission",
-      title: "迈特纳与弗里施：怎样把哈恩的钡读成重核液滴分裂，而不是超铀元素",
+      title: "迈特纳与弗里施 1938：铀原子核原来会分成两半",
     },
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
-      title: "尤里一九三一年的氘：液氢残渣原子光谱里的质量二同位素",
+      title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--neutrino-physics",
@@ -101797,11 +102129,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/核物理--cockcroft-walton-1932": [
     {
       url: "/universe-physics/knowledge-base/核物理--blackett-1925-nitrogen",
-      title: "布莱克特 1925：威尔逊云室怎样把氮上的质子分叉拍成径迹",
+      title: "布莱克特 1925：四十万条径迹里的八个分叉",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--chadwick-1932-neutron",
-      title: "查德威克：石蜡反冲怎样把铍辐射判成质子质量的中性粒子，而不是硬γ",
+      title: "查德威克 1932：一种不带电的粒子怎样被找到",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--binding-energy-mass-defect",
@@ -101809,25 +102141,25 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/核物理--rutherford-1919-nitrogen",
-      title: "卢瑟福 1919：天然 α 打氮怎样放出氢核，并把核组成第一次改写成实验室对象",
+      title: "卢瑟福 1919：第一次在实验室里改变原子核",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--meitner-frisch-1938-fission",
-      title: "迈特纳与弗里施：怎样把哈恩的钡读成重核液滴分裂，而不是超铀元素",
+      title: "迈特纳与弗里施 1938：铀原子核原来会分成两半",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--wilson-1911-cloud-chamber",
-      title: "威尔逊 1911：膨胀怎样把离子变成可见的凝结径迹",
+      title: "威尔逊 1911：云室怎样让看不见的粒子留下一条雾迹",
     },
   ],
   "/universe-physics/knowledge-base/核物理--meitner-frisch-1938-fission": [
     {
       url: "/universe-physics/knowledge-base/粒子物理--anderson-1932-positron",
-      title: "安德森 1932：云室里那条反弯的轻径迹",
+      title: "安德森 1932：一条弯错方向的径迹与正电子",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--chadwick-1932-neutron",
-      title: "查德威克：石蜡反冲怎样把铍辐射判成质子质量的中性粒子，而不是硬γ",
+      title: "查德威克 1932：一种不带电的粒子怎样被找到",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--nuclear-fission",
@@ -101839,11 +102171,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/核物理--cockcroft-walton-1932",
-      title: "考克饶夫与瓦尔顿：加速质子打锂怎样放出氦核，并把动能与质量亏损对上账",
+      title: "考克饶夫与瓦尔顿 1932：用加速的质子打开锂原子核",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--rutherford-1919-nitrogen",
-      title: "卢瑟福 1919：天然 α 打氮怎样放出氢核，并把核组成第一次改写成实验室对象",
+      title: "卢瑟福 1919：第一次在实验室里改变原子核",
     },
   ],
   "/universe-physics/knowledge-base/核物理--neutron-capture-nucleosynthesis": [
@@ -101861,6 +102193,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/universe-physics/knowledge-base/核物理--nuclear-fission": [
+    {
+      url: "/engineering/frontiers/chernobyl-1986-test",
+      title: "1986 年切尔诺贝利：一次安全试验怎样变成核电史上最严重的事故",
+    },
     {
       url: "/human-history/knowledge/事件--二战",
       title: "第二次世界大战",
@@ -101902,10 +102238,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "冷战",
     },
     {
-      url: "/engineering/frontiers/chernobyl-1986-test",
-      title: "切尔诺贝利四号：惰转试验中的功率骤增",
-    },
-    {
       url: "/chemistry/reactions/combustion",
       title: "燃烧",
     },
@@ -101916,16 +102248,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/universe-physics/knowledge-base/核物理--nuclear-magnetic-resonance": [
     {
-      url: "/medicine/technologies/hounsfield-1971-emi-ct",
-      title: "1971 年亨斯菲尔德：EMI 的第一次临床扫描，以及 1973 年的系统描述",
-    },
-    {
       url: "/chemistry/concepts/spectroscopy",
       title: "光谱学",
     },
     {
       url: "/universe-physics/knowledge-base/应用物理--核磁共振成像MRI原理",
       title: "核磁共振成像MRI原理",
+    },
+    {
+      url: "/medicine/technologies/hounsfield-1971-emi-ct",
+      title: "亨斯菲尔德 1971：CT 第一次看清活人的大脑",
     },
     {
       url: "/chemistry/figures/robert-woodward",
@@ -101955,7 +102287,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/核物理--meitner-frisch-1938-fission",
-      title: "迈特纳与弗里施：怎样把哈恩的钡读成重核液滴分裂，而不是超铀元素",
+      title: "迈特纳与弗里施 1938：铀原子核原来会分成两半",
     },
     {
       url: "/mathematics/concepts/number-theory",
@@ -101978,6 +102310,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/event-analyses/cascadia-1700-orphan-tsunami",
       title: "1700年卡斯卡迪亚：海啸、树轮与沉积层如何对时",
+    },
+    {
+      url: "/engineering/frontiers/chernobyl-1986-test",
+      title: "1986 年切尔诺贝利：一次安全试验怎样变成核电史上最严重的事故",
     },
     {
       url: "/universe-physics/knowledge-base/物理学--half-life",
@@ -102017,15 +102353,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--cowan-reines-1956",
-      title: "科温–莱因斯 1956：反应堆反中微子的延迟符合",
+      title: "科温与莱因斯 1956：在核反应堆旁捕捉中微子",
     },
     {
       url: "/chemistry/figures/marie-curie",
       title: "玛丽·居里",
-    },
-    {
-      url: "/engineering/frontiers/chernobyl-1986-test",
-      title: "切尔诺贝利四号：惰转试验中的功率骤增",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--太初核合成",
@@ -102063,11 +102395,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/核物理--radioactive-decay-chains": [
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/chemistry/milestones/soddy-1913-isotope",
-      title: "索迪 1913：放射链上化学无法分开的物种怎样被写成同位素",
+      title: "索迪 1913：同一种元素，原子可以有不同的重量",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--中微子探测器",
@@ -102077,15 +102409,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/核物理--rutherford-1919-nitrogen": [
     {
       url: "/chemistry/milestones/aston-1919-mass-spectrograph",
-      title: "阿斯顿 1919：质谱仪上氖的两条整数质量怎样把同位素写成实验室对象",
+      title: "阿斯顿 1919：同样是氖，原子却有两种质量",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--blackett-1925-nitrogen",
-      title: "布莱克特 1925：威尔逊云室怎样把氮上的质子分叉拍成径迹",
+      title: "布莱克特 1925：四十万条径迹里的八个分叉",
     },
     {
       url: "/chemistry/milestones/bronsted-lowry-1923",
-      title: "布朗斯特–劳里 1923：酸给出质子、碱接住质子怎样被写成定义",
+      title: "布朗斯特–劳里 1923：酸给出质子，碱接受质子",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--binding-energy-mass-defect",
@@ -102093,19 +102425,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/curie-1898-polonium-radium",
-      title: "居里 1898：沥青铀矿里比铀更活的部分怎样被写成钋与镭",
+      title: "居里 1898：矿石比铀还“活跃”，由此找到钋和镭",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--cockcroft-walton-1932",
-      title: "考克饶夫与瓦尔顿：加速质子打锂怎样放出氦核，并把动能与质量亏损对上账",
+      title: "考克饶夫与瓦尔顿 1932：用加速的质子打开锂原子核",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--rutherford-1911-gold-foil",
-      title: "卢瑟福 1911：金箔上的大角 α 怎样把正电荷挤进核",
+      title: "卢瑟福 1911：少数弹回来的粒子，揭示了原子核",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--wilson-1911-cloud-chamber",
-      title: "威尔逊 1911：膨胀怎样把离子变成可见的凝结径迹",
+      title: "威尔逊 1911：云室怎样让看不见的粒子留下一条雾迹",
     },
   ],
   "/universe-physics/knowledge-base/热力学--carnot-cycle-and-heat-engines": [
@@ -102239,7 +102571,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/staudinger-1920-macromolecules",
-      title: "施陶丁格 1920：高分子怎样被写成共价长链",
+      title: "施陶丁格 1920：塑料和橡胶原来是巨大的分子",
     },
     {
       url: "/cosmology/knowledge-base/星系天文学--elliptical-galaxies",
@@ -102463,7 +102795,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/methods/thermal-analysis",
-      title: "热分析：称量温度，读取物质的相变与分解",
+      title: "热分析：一边加热，一边测量物质的变化",
     },
     {
       url: "/universe-physics/knowledge-base/热力学--热质说的兴衰",
@@ -102693,7 +103025,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/methods/thermal-analysis",
-      title: "热分析：称量温度，读取物质的相变与分解",
+      title: "热分析：一边加热，一边测量物质的变化",
     },
     {
       url: "/chemistry/concepts/solutions-and-solubility",
@@ -102791,7 +103123,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/debye-huckel-1923",
-      title: "德拜–休克尔 1923：离子氛怎样把强电解质的电导亏损改记成远程静电",
+      title: "德拜–休克尔 1923：盐完全电离了，为什么溶液还是“不够数”",
     },
     {
       url: "/philosophy/thinkers/democritus",
@@ -103159,7 +103491,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/computer-science/theory/impagliazzo-levin-luby-1989",
-      title: "Impagliazzo–Levin–Luby 1989：一般单向函数怎样交出多项式时间伪随机发生器",
+      title: "Impagliazzo–Levin–Luby 1989：只要有难以倒推的函数，就能造出以假乱真的随机数",
     },
   ],
   "/universe-physics/knowledge-base/热力学--相变": [
@@ -103205,7 +103537,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/silver-bridge-1967",
-      title: "银桥：销孔里那条看不见的裂纹，把北链写断",
+      title: "银桥 1967：一条三毫米深的裂纹，让整座桥一分钟内坠河",
     },
     {
       url: "/universe-physics/knowledge-base/热力学--自由能与化学势",
@@ -103267,7 +103599,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/life-science/knowledge-base/mitchell-1961-chemiosmotic",
-      title: "米切尔1961：化学渗透是假说，不是已经量到的电位",
+      title: "米切尔 1961：细胞靠质子的落差制造能量",
     },
     {
       url: "/universe-physics/knowledge-base/经典物理--摩擦与耗散",
@@ -103423,7 +103755,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--slipher-1912-nebular-redshifts",
-      title: "斯莱弗 1912：洛威尔 24 英寸镜上的星云视向速度",
+      title: "斯莱弗 1912：第一次量出旋涡星云跑得有多快",
     },
     {
       url: "/cosmology/knowledge-base/致密天体--weighing-the-unseen-companion-of-gaia-bh1",
@@ -103461,7 +103793,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--slipher-1912-nebular-redshifts",
-      title: "斯莱弗 1912：洛威尔 24 英寸镜上的星云视向速度",
+      title: "斯莱弗 1912：第一次量出旋涡星云跑得有多快",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--稳恒态宇宙",
@@ -103565,7 +103897,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--wu-1956-parity",
-      title: "吴健雄 1956：极化钴-60 怎样把β半球不对称写成宇称不守恒",
+      title: "吴健雄 1956：自然界能够分辨左和右",
     },
     {
       url: "/universe-physics/knowledge-base/热力学--相变",
@@ -103681,7 +104013,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--bullet-cluster-2006",
-      title: "子弹星系团 1E 0657-558：2006 年质量峰与气体峰的错位",
+      title: "子弹星系团：两团星系相撞，质量和气体为什么不在一处",
     },
   ],
   "/universe-physics/knowledge-base/物理学--标准模型与超越": [
@@ -103755,7 +104087,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/物理学--相对论性动量与能量": [
     {
       url: "/universe-physics/knowledge-base/粒子物理--anderson-1932-positron",
-      title: "安德森 1932：云室里那条反弯的轻径迹",
+      title: "安德森 1932：一条弯错方向的径迹与正电子",
     },
     {
       url: "/universe-physics/knowledge-base/物理学--洛伦兹变换",
@@ -103777,11 +104109,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/核物理--cockcroft-walton-1932",
-      title: "考克饶夫与瓦尔顿：加速质子打锂怎样放出氦核，并把动能与质量亏损对上账",
+      title: "考克饶夫与瓦尔顿 1932：用加速的质子打开锂原子核",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--rutherford-1919-nitrogen",
-      title: "卢瑟福 1919：天然 α 打氮怎样放出氢核，并把核组成第一次改写成实验室对象",
+      title: "卢瑟福 1919：第一次在实验室里改变原子核",
     },
   ],
   "/universe-physics/knowledge-base/物理学--质能等价": [
@@ -103799,7 +104131,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/核物理--cockcroft-walton-1932",
-      title: "考克饶夫与瓦尔顿：加速质子打锂怎样放出氦核，并把动能与质量亏损对上账",
+      title: "考克饶夫与瓦尔顿 1932：用加速的质子打开锂原子核",
     },
     {
       url: "/universe-physics/knowledge-base/经典物理--能量守恒",
@@ -103906,10 +104238,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/universe-physics/knowledge-base/电磁学--capacitance-and-inductance": [
     {
-      url: "/life-science/knowledge-base/hodgkin-huxley-1952",
-      title: "1952：霍奇金与赫胥黎怎样把膜电流写成钠、钾和漏电",
-    },
-    {
       url: "/universe-physics/knowledge-base/电磁学--超导体",
       title: "超导体",
     },
@@ -103924,6 +104252,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/电磁学--法拉第与电磁感应",
       title: "法拉第与电磁感应",
+    },
+    {
+      url: "/life-science/knowledge-base/hodgkin-huxley-1952",
+      title: "霍奇金与赫胥黎 1952：神经信号怎样由钠和钾产生",
     },
     {
       url: "/universe-physics/knowledge-base/电磁学--coulomb-law-electrostatics",
@@ -103941,7 +104273,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/debye-huckel-1923",
-      title: "德拜–休克尔 1923：离子氛怎样把强电解质的电导亏损改记成远程静电",
+      title: "德拜–休克尔 1923：盐完全电离了，为什么溶液还是“不够数”",
     },
     {
       url: "/universe-physics/knowledge-base/电磁学--dielectrics-and-polarization",
@@ -103957,11 +104289,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--rutherford-1911-gold-foil",
-      title: "卢瑟福 1911：金箔上的大角 α 怎样把正电荷挤进核",
+      title: "卢瑟福 1911：少数弹回来的粒子，揭示了原子核",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--meitner-frisch-1938-fission",
-      title: "迈特纳与弗里施：怎样把哈恩的钡读成重核液滴分裂，而不是超铀元素",
+      title: "迈特纳与弗里施 1938：铀原子核原来会分成两半",
     },
     {
       url: "/life-science/knowledge-base/进化专题--how-bumblebees-detect-floral-electric-fields",
@@ -103995,7 +104327,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/debye-huckel-1923",
-      title: "德拜–休克尔 1923：离子氛怎样把强电解质的电导亏损改记成远程静电",
+      title: "德拜–休克尔 1923：盐完全电离了，为什么溶液还是“不够数”",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--复合时期与最后散射面",
@@ -104091,7 +104423,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--compton-scattering-experiment",
-      title: "康普顿：石墨怎样把钼 K-α 的波长随散射角推开",
+      title: "康普顿散射 1923：X 射线撞上电子，波长变长了",
     },
     {
       url: "/universe-physics/knowledge-base/电磁学--麦克斯韦方程组",
@@ -104117,7 +104449,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--霍尔姆德尔喇叭天线",
-      title: "霍尔姆德尔喇叭：消不掉的 3.5 K 怎样被写成天线温度",
+      title: "霍尔姆德尔的喇叭天线：两位射电天文学家怎样测到宇宙的余温",
     },
   ],
   "/universe-physics/knowledge-base/电磁学--安培定律与磁场": [
@@ -104131,11 +104463,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--zeeman-1896",
-      title: "塞曼 1896：莱顿磁铁里钠 D 线怎样先展宽后劈裂",
+      title: "塞曼 1896：磁铁怎样改变了钠光的颜色",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--thomson-1897-cathode-ray",
-      title: "汤姆孙 1897：卡文迪许阴极射线怎样把 e/m 读成远大于电解离子",
+      title: "汤姆孙 1897：阴极射线是一束带负电的微粒",
     },
     {
       url: "/cosmology/knowledge-base/宇宙射线",
@@ -104201,7 +104533,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--zeeman-1896",
-      title: "塞曼 1896：莱顿磁铁里钠 D 线怎样先展宽后劈裂",
+      title: "塞曼 1896：磁铁怎样改变了钠光的颜色",
     },
     {
       url: "/cosmology/knowledge-base/太阳系--solar-structure-activity",
@@ -104249,7 +104581,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/inverted-spectrum",
-      title: "倒置光谱：行为与功能同一下的颜色经验对调",
+      title: "倒置光谱：你看见的红，会不会是我看见的绿",
     },
     {
       url: "/universe-physics/knowledge-base/光学--fraunhofer-1817-dark-lines",
@@ -104273,7 +104605,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/hume-missing-shade",
-      title: "缺失的蓝色：休谟承认的复制原则例外",
+      title: "缺失的蓝色：休谟为自己的原则举出的反例",
     },
   ],
   "/universe-physics/knowledge-base/电磁学--电路分析与基尔霍夫定律": [
@@ -104661,7 +104993,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--bullet-cluster-2006",
-      title: "子弹星系团 1E 0657-558：2006 年质量峰与气体峰的错位",
+      title: "子弹星系团：两团星系相撞，质量和气体为什么不在一处",
     },
     {
       url: "/cosmology/frontier/jwst-early-galaxies",
@@ -104705,7 +105037,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/相对论--狭义相对论": [
     {
       url: "/universe-physics/knowledge-base/量子物理--aspect-1982-bell",
-      title: "1982 年奥尔赛：双通道偏振器与声光开关上的贝尔实验",
+      title: "阿斯佩 1982：两个相距很远的光子怎样保持一致",
     },
     {
       url: "/universe-physics/knowledge-base/电磁学--安培定律与磁场",
@@ -104847,11 +105179,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/粒子物理--anderson-1932-positron": [
     {
       url: "/universe-physics/knowledge-base/核物理--blackett-1925-nitrogen",
-      title: "布莱克特 1925：威尔逊云室怎样把氮上的质子分叉拍成径迹",
+      title: "布莱克特 1925：四十万条径迹里的八个分叉",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--chadwick-1932-neutron",
-      title: "查德威克：石蜡反冲怎样把铍辐射判成质子质量的中性粒子，而不是硬γ",
+      title: "查德威克 1932：一种不带电的粒子怎样被找到",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--antimatter",
@@ -104859,21 +105191,21 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--cowan-reines-1956",
-      title: "科温–莱因斯 1956：反应堆反中微子的延迟符合",
+      title: "科温与莱因斯 1956：在核反应堆旁捕捉中微子",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--meitner-frisch-1938-fission",
-      title: "迈特纳与弗里施：怎样把哈恩的钡读成重核液滴分裂，而不是超铀元素",
+      title: "迈特纳与弗里施 1938：铀原子核原来会分成两半",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--wilson-1911-cloud-chamber",
-      title: "威尔逊 1911：膨胀怎样把离子变成可见的凝结径迹",
+      title: "威尔逊 1911：云室怎样让看不见的粒子留下一条雾迹",
     },
   ],
   "/universe-physics/knowledge-base/粒子物理--antimatter": [
     {
       url: "/universe-physics/knowledge-base/粒子物理--anderson-1932-positron",
-      title: "安德森 1932：云室里那条反弯的轻径迹",
+      title: "安德森 1932：一条弯错方向的径迹与正电子",
     },
     {
       url: "/universe-physics/knowledge-base/相对论--等效原理",
@@ -104931,7 +105263,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--wu-1956-parity",
-      title: "吴健雄 1956：极化钴-60 怎样把β半球不对称写成宇称不守恒",
+      title: "吴健雄 1956：自然界能够分辨左和右",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--物质反物质不对称与重子生成",
@@ -105021,7 +105353,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/核物理--chadwick-1932-neutron",
-      title: "查德威克：石蜡反冲怎样把铍辐射判成质子质量的中性粒子，而不是硬γ",
+      title: "查德威克 1932：一种不带电的粒子怎样被找到",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--super-kamiokande-1998-atmospheric",
@@ -105061,7 +105393,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--cowan-reines-1956",
-      title: "科温–莱因斯 1956：反应堆反中微子的延迟符合",
+      title: "科温与莱因斯 1956：在核反应堆旁捕捉中微子",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--quarks-and-leptons",
@@ -105233,11 +105565,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/粒子物理--wu-1956-parity": [
     {
       url: "/universe-physics/knowledge-base/粒子物理--anderson-1932-positron",
-      title: "安德森 1932：云室里那条反弯的轻径迹",
+      title: "安德森 1932：一条弯错方向的径迹与正电子",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--cowan-reines-1956",
-      title: "科温–莱因斯 1956：反应堆反中微子的延迟符合",
+      title: "科温与莱因斯 1956：在核反应堆旁捕捉中微子",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--christenson-1964-k2-pipi",
@@ -105363,7 +105695,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/columbia-sts-107",
-      title: "哥伦比亚号：左翼前缘，不是低温O形圈",
+      title: "哥伦比亚号 2003：一块泡沫怎样毁掉一架航天飞机",
     },
     {
       url: "/earth-science/processes/why-a-gap-in-the-surf-can-hide-a-rip-current",
@@ -105839,7 +106171,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--rutherford-1911-gold-foil",
-      title: "卢瑟福 1911：金箔上的大角 α 怎样把正电荷挤进核",
+      title: "卢瑟福 1911：少数弹回来的粒子，揭示了原子核",
     },
     {
       url: "/earth-science/pioneers/milutin-milankovitch",
@@ -105909,7 +106241,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/nagel-bat",
-      title: "内格尔的蝙蝠：成为某物是什么样子",
+      title: "内格尔的蝙蝠：做一只蝙蝠是什么感觉",
     },
   ],
   "/universe-physics/knowledge-base/经典物理--弹性与材料力学": [
@@ -105955,15 +106287,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/engineering/frontiers/tay-bridge-1879",
-      title: "泰桥：风压没写进设计的铸铁斜撑",
+      title: "泰桥 1879：一座没有认真计算风力的大桥",
     },
     {
       url: "/engineering/frontiers/silver-bridge-1967",
-      title: "银桥：销孔里那条看不见的裂纹，把北链写断",
+      title: "银桥 1967：一条三毫米深的裂纹，让整座桥一分钟内坠河",
     },
     {
       url: "/engineering/frontiers/i35w-minneapolis-2007",
-      title: "I-35W 明尼阿波利斯：半英寸加劲板，把主桁架写成河",
+      title: "I-35W 大桥 2007：一块太薄的钢板，怎样让整座桥坠入河中",
     },
   ],
   "/universe-physics/knowledge-base/经典物理--振动与简正模式": [
@@ -106185,7 +106517,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/核物理--meitner-frisch-1938-fission",
-      title: "迈特纳与弗里施：怎样把哈恩的钡读成重核液滴分裂，而不是超铀元素",
+      title: "迈特纳与弗里施 1938：铀原子核原来会分成两半",
     },
   ],
   "/universe-physics/knowledge-base/经典物理--角动量与守恒律": [
@@ -106223,7 +106555,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--wu-1956-parity",
-      title: "吴健雄 1956：极化钴-60 怎样把β半球不对称写成宇称不守恒",
+      title: "吴健雄 1956：自然界能够分辨左和右",
     },
     {
       url: "/earth-science/concepts/tidal-locking",
@@ -106243,7 +106575,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/量子物理--born-1926-probability": [
     {
       url: "/chemistry/milestones/eyring-1935-absolute-rate",
-      title: "艾林 1935：活化络合物怎样把反应速率写成越过鞍点的统计频率",
+      title: "艾林 1935：怎样算出一个化学反应有多快",
     },
     {
       url: "/philosophy/experiments/epr-1935-completeness",
@@ -106255,7 +106587,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
-      title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
+      title: "玻恩–奥本海默 1927：原子核很慢，电子很快，可以分开来算",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--bohr-atom-model",
@@ -106263,23 +106595,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/fukui-1952-frontier-orbitals",
-      title: "福井 1952：前线电子密度怎样把芳香烃的反应位置写成轨道指标",
+      title: "福井 1952：分子里最活跃的一对电子，决定反应从哪里开始",
     },
     {
       url: "/chemistry/milestones/heitler-london-1927",
-      title: "海特勒–伦敦 1927：交换怎样把氢分子写成同极键",
+      title: "海特勒–伦敦 1927：两个氢原子为什么会结合成分子",
     },
     {
       url: "/chemistry/milestones/langmuir-1919-octet",
-      title: "朗缪尔 1919：电子怎样被排进立方原子与八隅体",
+      title: "朗缪尔 1919：八电子规则和“共价”这个词是怎样流行起来的",
     },
     {
       url: "/chemistry/milestones/roothaan-1951-lcao-scf",
-      title: "罗特汉 1951：LCAO-SCF 怎样把哈特里–福克写成矩阵本征值问题",
+      title: "罗特汉 1951：把分子里的电子变成计算机能解的方程",
     },
     {
       url: "/chemistry/milestones/mulliken-1932-molecular-orbitals",
-      title: "马利肯 1932：分子轨道怎样把多原子分子的价写成遍布全分子的单电子函数",
+      title: "马利肯 1932：电子可以属于整个分子，而不只属于一根键",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--hydrogen-atom-quantum-theory",
@@ -106290,8 +106622,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "维格纳的朋友",
     },
     {
+      url: "/chemistry/milestones/woodward-hoffmann-1965",
+      title: "伍德沃德与霍夫曼 1965：加热和光照为什么会造出不同的分子",
+    },
+    {
       url: "/chemistry/milestones/huckel-1931-benzene-mo",
-      title: "休克尔 1931：苯问题的量子贡献怎样把六只 π 电子写成分子轨道",
+      title: "休克尔 1931：苯为什么特别稳定，六个电子怎样分布在整个环上",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--schrodinger-1935-cat",
@@ -106303,11 +106639,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/evans-polanyi-1935",
-      title: "Evans–Polanyi 1935：过渡态方法怎样被用来写溶液里的反应速率",
-    },
-    {
-      url: "/chemistry/milestones/woodward-hoffmann-1965",
-      title: "Woodward–Hoffmann 1965：电环化的立体化学怎样被写成 HOMO 的对称性",
+      title: "Evans–Polanyi 1935：溶液里的反应有多快，要看半路上的过渡态",
     },
   ],
   "/universe-physics/knowledge-base/量子物理--davisson-germer-experiment": [
@@ -106317,11 +106649,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--compton-scattering-experiment",
-      title: "康普顿：石墨怎样把钼 K-α 的波长随散射角推开",
+      title: "康普顿散射 1923：X 射线撞上电子，波长变长了",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--gp-thomson-electron-diffraction",
-      title: "汤姆孙–里德：多晶薄箔怎样把快电子折成底片上随电压收缩的德拜环",
+      title: "汤姆孙的电子衍射实验：电子穿过薄箔，在底片上留下圆环",
     },
   ],
   "/universe-physics/knowledge-base/量子物理--gp-thomson-electron-diffraction": [
@@ -106331,11 +106663,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--davisson-germer-experiment",
-      title: "戴维森–革末：镍单晶怎样把慢电子折成随电压走动的角向峰",
+      title: "戴维森–革末实验：电子打在镍晶体上，显出了波的样子",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--thomson-1897-cathode-ray",
-      title: "汤姆孙 1897：卡文迪许阴极射线怎样把 e/m 读成远大于电解离子",
+      title: "汤姆孙 1897：阴极射线是一束带负电的微粒",
     },
   ],
   "/universe-physics/knowledge-base/量子物理--identical-particles-statistics": [
@@ -106367,11 +106699,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/pauling-1931-chemical-bond",
-      title: "鲍林 1931：杂化、共振与顺磁判据怎样把化学键写成化学家的语言",
+      title: "鲍林 1931：碳的四根键为什么指向四面体的四个角",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--chadwick-1932-neutron",
-      title: "查德威克：石蜡反冲怎样把铍辐射判成质子质量的中性粒子，而不是硬γ",
+      title: "查德威克 1932：一种不带电的粒子怎样被找到",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--electron-orbitals-quantum-numbers",
@@ -106379,11 +106711,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/fukui-1952-frontier-orbitals",
-      title: "福井 1952：前线电子密度怎样把芳香烃的反应位置写成轨道指标",
+      title: "福井 1952：分子里最活跃的一对电子，决定反应从哪里开始",
     },
     {
       url: "/chemistry/milestones/heitler-london-1927",
-      title: "海特勒–伦敦 1927：交换怎样把氢分子写成同极键",
+      title: "海特勒–伦敦 1927：两个氢原子为什么会结合成分子",
     },
     {
       url: "/cosmology/knowledge-base/致密天体--stellar-mass-black-holes",
@@ -106399,7 +106731,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/langmuir-1919-octet",
-      title: "朗缪尔 1919：电子怎样被排进立方原子与八隅体",
+      title: "朗缪尔 1919：八电子规则和“共价”这个词是怎样流行起来的",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--quantum-harmonic-oscillator",
@@ -106411,23 +106743,27 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/lewis-1916-shared-pair",
-      title: "路易斯 1916：共享电子对怎样被写成化学键",
+      title: "路易斯 1916：化学键是两个原子共用的一对电子",
     },
     {
       url: "/chemistry/milestones/roothaan-1951-lcao-scf",
-      title: "罗特汉 1951：LCAO-SCF 怎样把哈特里–福克写成矩阵本征值问题",
+      title: "罗特汉 1951：把分子里的电子变成计算机能解的方程",
     },
     {
       url: "/chemistry/milestones/mulliken-1932-molecular-orbitals",
-      title: "马利肯 1932：分子轨道怎样把多原子分子的价写成遍布全分子的单电子函数",
+      title: "马利肯 1932：电子可以属于整个分子，而不只属于一根键",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--identical-particles-statistics",
       title: "全同粒子与量子统计",
     },
     {
+      url: "/chemistry/milestones/woodward-hoffmann-1965",
+      title: "伍德沃德与霍夫曼 1965：加热和光照为什么会造出不同的分子",
+    },
+    {
       url: "/chemistry/milestones/huckel-1931-benzene-mo",
-      title: "休克尔 1931：苯问题的量子贡献怎样把六只 π 电子写成分子轨道",
+      title: "休克尔 1931：苯为什么特别稳定，六个电子怎样分布在整个环上",
     },
     {
       url: "/chemistry/concepts/periodic-table",
@@ -106440,10 +106776,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/天体物理--致密星——白矮星与中子星",
       title: "致密星——白矮星与中子星",
-    },
-    {
-      url: "/chemistry/milestones/woodward-hoffmann-1965",
-      title: "Woodward–Hoffmann 1965：电环化的立体化学怎样被写成 HOMO 的对称性",
     },
   ],
   "/universe-physics/knowledge-base/量子物理--quantum-decoherence": [
@@ -106499,7 +106831,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
-      title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
+      title: "玻恩–奥本海默 1927：原子核很慢，电子很快，可以分开来算",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--不确定性原理",
@@ -106529,7 +106861,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/量子物理--quantum-measurement": [
     {
       url: "/universe-physics/knowledge-base/量子物理--aspect-1982-bell",
-      title: "1982 年奥尔赛：双通道偏振器与声光开关上的贝尔实验",
+      title: "阿斯佩 1982：两个相距很远的光子怎样保持一致",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--wave-function-probability",
@@ -106557,7 +106889,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/dialogues/heisenberg-schrodinger",
-      title: "海森堡 vs 薛定谔：量子力学的两种诠释",
+      title: "海森堡 vs 薛定谔：电子究竟是什么？",
     },
     {
       url: "/universe-physics/frontier/quantum-sensing",
@@ -106583,7 +106915,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/量子物理--quantum-spin": [
     {
       url: "/universe-physics/knowledge-base/量子物理--aspect-1982-bell",
-      title: "1982 年奥尔赛：双通道偏振器与声光开关上的贝尔实验",
+      title: "阿斯佩 1982：两个相距很远的光子怎样保持一致",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--wave-function-probability",
@@ -106615,7 +106947,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--wu-1956-parity",
-      title: "吴健雄 1956：极化钴-60 怎样把β半球不对称写成宇称不守恒",
+      title: "吴健雄 1956：自然界能够分辨左和右",
     },
     {
       url: "/cosmology/knowledge-base/星际介质--星际介质与分子云",
@@ -106659,11 +106991,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
-      title: "玻恩–奥本海默 1927：分子怎样把核的慢运动从电子的快运动里拆开",
+      title: "玻恩–奥本海默 1927：原子核很慢，电子很快，可以分开来算",
     },
     {
       url: "/chemistry/milestones/heitler-london-1927",
-      title: "海特勒–伦敦 1927：交换怎样把氢分子写成同极键",
+      title: "海特勒–伦敦 1927：两个氢原子为什么会结合成分子",
     },
     {
       url: "/chemistry/frontier/computational-materials-design",
@@ -106679,7 +107011,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/chemistry/milestones/mulliken-1932-molecular-orbitals",
-      title: "马利肯 1932：分子轨道怎样把多原子分子的价写成遍布全分子的单电子函数",
+      title: "马利肯 1932：电子可以属于整个分子，而不只属于一根键",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--hydrogen-atom-quantum-theory",
@@ -106697,11 +107029,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/量子物理--stern-gerlach-experiment": [
     {
       url: "/universe-physics/knowledge-base/量子物理--aspect-1982-bell",
-      title: "1982 年奥尔赛：双通道偏振器与声光开关上的贝尔实验",
+      title: "阿斯佩 1982：两个相距很远的光子怎样保持一致",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--davisson-germer-experiment",
-      title: "戴维森–革末：镍单晶怎样把慢电子折成随电压走动的角向峰",
+      title: "戴维森–革末实验：电子打在镍晶体上，显出了波的样子",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--quantum-spin",
@@ -106709,7 +107041,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--zeeman-1896",
-      title: "塞曼 1896：莱顿磁铁里钠 D 线怎样先展宽后劈裂",
+      title: "塞曼 1896：磁铁怎样改变了钠光的颜色",
     },
   ],
   "/universe-physics/knowledge-base/量子物理--wave-function-probability": [
@@ -106745,7 +107077,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/量子物理--不确定性原理": [
     {
       url: "/universe-physics/knowledge-base/量子物理--aspect-1982-bell",
-      title: "1982 年奥尔赛：双通道偏振器与声光开关上的贝尔实验",
+      title: "阿斯佩 1982：两个相距很远的光子怎样保持一致",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--波粒二象性",
@@ -106761,7 +107093,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/philosophy/experiments/fitch-1963-knowability",
-      title: "菲奇可知性悖论",
+      title: "菲奇可知性悖论：凡真皆可知，就等于凡真皆已知吗？",
     },
     {
       url: "/mathematics/concepts/fourier-analysis",
@@ -106769,7 +107101,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/dialogues/heisenberg-schrodinger",
-      title: "海森堡 vs 薛定谔：量子力学的两种诠释",
+      title: "海森堡 vs 薛定谔：电子究竟是什么？",
     },
     {
       url: "/mathematics/concepts/ring",
@@ -106821,7 +107153,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--davisson-germer-experiment",
-      title: "戴维森–革末：镍单晶怎样把慢电子折成随电压走动的角向峰",
+      title: "戴维森–革末实验：电子打在镍晶体上，显出了波的样子",
     },
     {
       url: "/universe-physics/knowledge-base/电磁学--光的本质",
@@ -106833,11 +107165,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--compton-scattering-experiment",
-      title: "康普顿：石墨怎样把钼 K-α 的波长随散射角推开",
+      title: "康普顿散射 1923：X 射线撞上电子，波长变长了",
     },
     {
       url: "/chemistry/milestones/raman-1928-scattering",
-      title: "拉曼一九二八年的散射：汞弧怎样把分子振动写成移位谱线",
+      title: "拉曼 1928：散射光变了颜色，泄露了分子的振动",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--particle-accelerators",
@@ -106849,7 +107181,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--gp-thomson-electron-diffraction",
-      title: "汤姆孙–里德：多晶薄箔怎样把快电子折成底片上随电压收缩的德拜环",
+      title: "汤姆孙的电子衍射实验：电子穿过薄箔，在底片上留下圆环",
     },
     {
       url: "/universe-physics/knowledge-base/电磁学--young-1801-interference",
@@ -106859,7 +107191,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   "/universe-physics/knowledge-base/量子物理--量子纠缠": [
     {
       url: "/universe-physics/knowledge-base/量子物理--aspect-1982-bell",
-      title: "1982 年奥尔赛：双通道偏振器与声光开关上的贝尔实验",
+      title: "阿斯佩 1982：两个相距很远的光子怎样保持一致",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--wave-function-probability",
@@ -106883,7 +107215,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/dialogues/heisenberg-schrodinger",
-      title: "海森堡 vs 薛定谔：量子力学的两种诠释",
+      title: "海森堡 vs 薛定谔：电子究竟是什么？",
     },
     {
       url: "/universe-physics/dialogues/hawking-penrose",
@@ -106953,7 +107285,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
     {
       url: "/universe-physics/knowledge-base/核物理--cockcroft-walton-1932",
-      title: "考克饶夫与瓦尔顿：加速质子打锂怎样放出氦核，并把动能与质量亏损对上账",
+      title: "考克饶夫与瓦尔顿 1932：用加速的质子打开锂原子核",
     },
   ],
   "/world-cuisine/guides/african-staples-and-stews": [

@@ -24,9 +24,7 @@ export function CanonComparator() {
           </LabChip>
         ))}
       </div>
-      <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.18em] uppercase">
-        {pair.source}
-      </p>
+      <p className="text-fg-muted mb-3 text-xs">{pair.source}</p>
       <p className="text-fg-primary text-[16px] leading-relaxed">{pair.text}</p>
       <div className="mt-5 mb-3 flex flex-wrap gap-2">
         {CANON_LENSES.map((item) => (

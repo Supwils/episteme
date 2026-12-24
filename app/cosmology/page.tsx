@@ -65,7 +65,7 @@ export default function CosmologyPage() {
   return (
     <DomainLanding
       domain="cosmology"
-      lede="从可见宇宙的整体结构出发，沿尺度由大到小展开：超星系团、星系群、太阳系、行星与天体。"
+      lede="从可见宇宙出发，一层层缩小：超星系团、星系、太阳系、行星。也看天文学家怎样测出那些到不了的距离。"
       sections={sections}
     >
       <EraStrip

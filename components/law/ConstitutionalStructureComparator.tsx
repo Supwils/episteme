@@ -149,7 +149,7 @@ export function ConstitutionalStructureComparator() {
     <figure className="border-border-faint bg-bg-near my-8 border">
       <figcaption className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5">
         <span
-          className="font-mono text-[10px] tracking-[0.22em] uppercase"
+          className="text-xs"
           style={{ color: `color-mix(in oklab, ${ACCENT} 42%, var(--color-fg-primary))` }}
         >
           宪法权力结构 · 交互
@@ -163,7 +163,7 @@ export function ConstitutionalStructureComparator() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setDimension(id)}
-                className="rounded-full border px-3 py-1 font-mono text-[11px] tracking-[0.08em] transition-colors"
+                className="rounded-full border px-3 py-1 text-xs transition-colors"
                 style={{
                   borderColor: active ? ACCENT : "var(--color-border-subtle)",
                   color: active ? "#0f1622" : "var(--color-fg-muted)",
@@ -178,9 +178,7 @@ export function ConstitutionalStructureComparator() {
       </figcaption>
 
       <div className="p-4 sm:p-6">
-        <p className="text-fg-muted font-mono text-[10px] tracking-[0.1em]">
-          {DIMENSIONS[dimension].hint}
-        </p>
+        <p className="text-fg-muted text-xs">{DIMENSIONS[dimension].hint}</p>
 
         <div className="mt-4 grid gap-4 lg:grid-cols-3">
           {POLITY_ORDER.map((pid) => {
@@ -215,16 +213,14 @@ export function ConstitutionalStructureComparator() {
                       >
                         <p className="flex items-baseline justify-between gap-2">
                           <span
-                            className="font-mono text-[9px] tracking-[0.18em] uppercase"
+                            className="text-xs"
                             style={{ color: lit ? ACCENT : "var(--color-fg-disabled)" }}
                           >
                             {ORGAN_LABELS[oid]}
                           </span>
                           <span className="text-fg-primary text-xs font-medium">{organ.name}</span>
                         </p>
-                        <p className="text-fg-muted mt-1 text-[11px] leading-snug">
-                          {organ.origin}
-                        </p>
+                        <p className="text-fg-muted mt-1 text-xs leading-snug">{organ.origin}</p>
                       </div>
                     );
                   })}

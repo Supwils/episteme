@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { spaceGrotesk, plexMono } from "./fonts";
-import { DomainHeader } from "@/components/chrome/DomainHeader";
+import { DomainShell } from "@/components/chrome/DomainShell";
 import "./globals.css";
 // KaTeX stylesheet: articles in this domain render math via MarkdownRenderer
 // (server-side renderToString), which needs these styles + fonts to display properly.
@@ -22,23 +22,12 @@ export const metadata: Metadata = {
 };
 
 export default function EconomicsLayout({ children }: { children: React.ReactNode }) {
-  const fontVars = `${spaceGrotesk.variable} ${plexMono.variable}`;
-
   return (
-    <div className={`economics-root ${fontVars}`}>
-      <DomainHeader subject="economics" />
-
-      <div data-skip-target tabIndex={-1} className="focus:outline-none">
-        {children}
-      </div>
-
-      <footer className="border-border-faint border-t px-4 py-6 sm:px-6">
-        <div className="flex w-full flex-col items-center gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-fg-muted font-mono text-[10px] tracking-[0.32em] uppercase">
-            economics · finance · game theory
-          </span>
-        </div>
-      </footer>
-    </div>
+    <DomainShell
+      subject="economics"
+      className={`economics-root ${spaceGrotesk.variable} ${plexMono.variable}`}
+    >
+      {children}
+    </DomainShell>
   );
 }

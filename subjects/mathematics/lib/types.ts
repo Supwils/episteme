@@ -61,7 +61,6 @@ export type MathDialogueFrontmatter = {
   title: string;
   title_en: string;
   participants: string[];
-  era: MathEra;
   field: string;
   tags: string[];
   related: string[];
@@ -97,9 +96,4 @@ export type MathEraData = {
   nameEn: string;
   period: string;
   keyFact: string;
-  icon: string;
-  gradient: string;
-  glowColor: string;
-  bgAccent: string;
-  borderAccent: string;
 };

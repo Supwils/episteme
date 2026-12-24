@@ -1,35 +1,29 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import { SecularizationChart } from "@/components/religion/SecularizationChart";
 import { ReligionDisclaimer, ReligionLinks } from "@/components/religion/lab-ui";
 
 export const metadata: Metadata = {
   title: "世俗化指标示意 — 宗教学 — Episteme · 格致",
-  description: "切换参与、认同与制度席位，看“宗教消退”其实测的是哪一项。",
+  description: "分别看参加活动、自称信教和制度地位三项指标。",
 };
 
 export default function Page() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-          教学实验室
-        </p>
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">世俗化指标示意</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
-          切换参与、认同与制度席位。美国数字来自皮尤宗教景观研究；西欧来自 2018
-          年十五国调查。条形是教学切片，不是世界宗教人口底图。
-        </p>
-      </header>
+    <ToolPage
+      domain="religion"
+      title="世俗化指标示意"
+      description="都说现代人越来越不信教，这要看怎样衡量：去不去教堂，说不说自己信教，还是国家给不给教会特殊地位？切换三项指标看一看。"
+    >
       <SecularizationChart />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
         <p>
-          「宗教在消退」常常把三件事揉成一句。出席可以降得很快，自称基督徒可以降得更慢，国教条款可以几十年不动。英国
-          2018 年的名义基督徒仍远多于每月礼拜的人。
+          三项指标常常不同步。去教堂的人可以减少得很快，自称基督徒的人减少得慢一些，国教的法律地位则可能几十年不变。
         </p>
         <p>
-          美国 2023–24 年调查改成主要在线和纸质作答，皮尤明确警告：不要拿它的每周出席率和 2007、2014
-          年电话调查直接画下降曲线。认同份额的长期对比，皮尤自己是当作可比较序列来写的。
+          美国数字来自皮尤宗教景观研究，西欧来自 2018 年十五国调查。美国 2023–24
+          年的调查方式改变了，每周出席率不能直接与 2007、2014 年比较；自称信教的比例则可以比较。
         </p>
         <ReligionDisclaimer />
         <ReligionLinks
@@ -43,6 +37,6 @@ export default function Page() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

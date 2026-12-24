@@ -49,7 +49,7 @@ export function KnowledgeConfluenceDetail({
       <div className="border-border-faint grid gap-4 border-b px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div>
           <h4 className="text-fg-primary text-sm font-medium">{confluence.question}</h4>
-          <p className="text-fg-muted mt-2 max-w-4xl text-[11px] leading-5">{confluence.summary}</p>
+          <p className="text-fg-muted mt-2 max-w-4xl text-xs leading-5">{confluence.summary}</p>
         </div>
         <div
           className="border-border-faint flex max-w-full overflow-x-auto border"
@@ -67,7 +67,7 @@ export function KnowledgeConfluenceDetail({
                 aria-pressed={active}
                 onClick={() => setRoleFilter(filter.id)}
                 style={active && color ? { color } : undefined}
-                className={`h-10 min-w-20 px-3 text-[10px] transition-colors motion-reduce:transition-none ${
+                className={`h-10 min-w-20 px-3 text-xs transition-colors motion-reduce:transition-none ${
                   active && filter.id === "all"
                     ? "bg-fg-primary text-bg-base"
                     : "text-fg-muted hover:text-fg-primary"
@@ -90,12 +90,12 @@ export function KnowledgeConfluenceDetail({
       <KnowledgeConfluenceEvidenceLedger confluence={confluence} />
 
       <div className="border-border-faint border-t px-4 py-5 sm:px-6">
-        <p className="text-fg-disabled text-[9px]">仍未解决的问题</p>
+        <p className="text-fg-disabled text-xs">仍未解决的问题</p>
         <ul className="mt-3 grid gap-3 md:grid-cols-3">
           {confluence.unresolvedQuestions.map((question, index) => (
             <li
               key={question}
-              className="text-fg-secondary border-border-faint border-l pl-3 text-[11px] leading-5"
+              className="text-fg-secondary border-border-faint border-l pl-3 text-xs leading-5"
             >
               <span className="text-fg-disabled mr-2 font-mono">0{index + 1}</span>
               {question}

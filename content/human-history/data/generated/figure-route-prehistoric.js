@@ -10,7 +10,8 @@ export const FIGURE_ROUTE_RECORDS = {
     "era": "prehistoric",
     "region": "africa",
     "domain": "science",
-    "quote": "露西向我们证明：直立行走是人类故事的第一章，而不是脚注。",
+    "quote": "那个膝关节的结构清楚无疑地告诉我们，这是一种直立行走的生物。",
+    "quoteSource": "2024年接受亚利桑那州立大学新闻网采访，谈1973年在哈达尔发现的膝关节化石",
     "impact": [
       "人类起源研究",
       "两足行走证据",
@@ -83,7 +84,7 @@ export const FIGURE_ROUTE_RECORDS = {
     "era": "prehistoric",
     "region": "africa",
     "domain": "science",
-    "quote": "我们越往回追溯，就越发现人类的故事开始于非洲。",
+    "quote": "",
     "impact": [
       "确立非洲起源说",
       "奥杜瓦伊峡谷发掘范式",
@@ -156,7 +157,8 @@ export const FIGURE_ROUTE_RECORDS = {
     "era": "prehistoric",
     "region": "africa",
     "domain": "science",
-    "quote": "足迹是行为的快照——它告诉我们的，是骨头无法言说的。",
+    "quote": "我们都有点不敢相信，因为这些脚印的样子完全像人。谁也没有料到，那么古老的脚印会和我们自己的如此相像。",
+    "quoteSource": "1980年3月13日《基督教科学箴言报》访谈，谈莱托利足迹",
     "impact": [
       "莱托利足迹",
       "奥杜瓦伊石器分类",
@@ -232,7 +234,7 @@ export const FIGURE_ROUTE_RECORDS = {
     "era": "prehistoric",
     "region": "asia",
     "domain": "science",
-    "quote": "我并非偶然找到它——我是依照理论的指引，到它应当在的地方去寻找。",
+    "quote": "",
     "impact": [
       "首次在非洲外发现古人类",
       "直立人爪哇标本",
@@ -305,7 +307,8 @@ export const FIGURE_ROUTE_RECORDS = {
     "era": "prehistoric",
     "region": "europe",
     "domain": "science",
-    "quote": "尼安德特人并没有完全消失——他们的一部分，仍然活在今天大多数人的基因组里。",
+    "quote": "尼安德特人并没有完全灭绝。在我们一些人身上，他们还活着一点点。",
+    "quoteSource": "2010年尼安德特人基因组草图发表时对媒体所说",
     "impact": [
       "创立古基因组学",
       "尼安德特人基因组",
@@ -378,7 +381,7 @@ export const FIGURE_ROUTE_RECORDS = {
     "era": "prehistoric",
     "region": "europe",
     "domain": "science",
-    "quote": "人类创造了自身——通过劳动改造自然，人也在改造着自己。",
+    "quote": "",
     "impact": [
       "提出新石器革命概念",
       "提出城市革命概念",
@@ -451,7 +454,7 @@ export const FIGURE_ROUTE_RECORDS = {
     "era": "prehistoric",
     "region": "asia",
     "domain": "science",
-    "quote": "杰里科证明，人类不需要宏大的理由就能聚居建城——只需要水、食物和对安全的渴望。",
+    "quote": "",
     "impact": [
       "确立杰里科的新石器年代",
       "推广地层学发掘法",

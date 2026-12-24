@@ -1,5 +1,3 @@
-@import "../shared-animations.css";
-
 /* Independently compiled simulator sheets consume these tokens at runtime. */
 @theme static {
   --color-info: #5a9ad8;
@@ -330,43 +328,6 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 @layer components {
-  /* ── Badge / Tag ──────────────────────────────────────────────────── */
-
-  .economics-root .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25em;
-    font-family: var(--font-mono);
-    font-size: var(--text-mono-badge);
-    font-weight: 500;
-    letter-spacing: var(--tracking-wider);
-    text-transform: uppercase;
-    padding: 0.2em 0.6em;
-    border-radius: var(--radius-full);
-    background: rgba(200, 164, 90, 0.1);
-    color: var(--color-accent-gold);
-    border: 1px solid rgba(200, 164, 90, 0.2);
-  }
-
-  .economics-root .badge-nobel {
-    background: rgba(200, 164, 90, 0.15);
-    color: var(--color-accent-gold-bright);
-    border: 1px solid rgba(200, 164, 90, 0.3);
-  }
-
-  .economics-root .touch-target {
-    min-width: 44px;
-    min-height: 44px;
-  }
-
-  .economics-root .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-  .economics-root .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
   /* ── Chart / Data Containers ─────────────────────────────────────── */
 
   .economics-root .chart-container {
@@ -397,12 +358,9 @@
   }
 
   .economics-root .data-label {
-    font-family: var(--font-mono);
-    font-size: var(--text-mono-label);
+    font-size: var(--text-caption);
     font-weight: 500;
     color: var(--color-accent-gold);
-    letter-spacing: var(--tracking-widest);
-    text-transform: uppercase;
     margin-bottom: var(--space-xs);
   }
 
@@ -442,7 +400,6 @@
     background: var(--color-accent-gold);
     cursor: pointer;
     border: 2px solid var(--color-bg-deep);
-    box-shadow: 0 0 8px rgba(200, 164, 90, 0.3);
   }
 
   .economics-root .sim-slider::-moz-range-thumb {
@@ -452,18 +409,18 @@
     background: var(--color-accent-gold);
     cursor: pointer;
     border: 2px solid var(--color-bg-deep);
-    box-shadow: 0 0 8px rgba(200, 164, 90, 0.3);
   }
 
   .economics-root .sim-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
     padding: 0.5rem 1.25rem;
     background: color-mix(in oklab, var(--color-accent-gold) 15%, transparent);
     border: 1px solid rgba(200, 164, 90, 0.3);
     color: var(--color-accent-gold);
-    font-family: var(--font-mono);
-    font-size: var(--text-mono-label);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
+    font-size: var(--text-body-sm);
     border-radius: var(--radius-md);
     cursor: pointer;
     transition: all var(--duration-fast) var(--ease-smooth);
@@ -476,71 +433,6 @@
 
   .economics-root .sim-button:active {
     transform: scale(0.97);
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════════════
-   DOMAIN-SPECIFIC KEYFRAME ANIMATIONS
-   (common keyframes are in shared-animations.css)
-   ═══════════════════════════════════════════════════════════════════════ */
-
-/* ═══════════════════════════════════════════════════════════════════════
-   CUSTOM SCROLLBAR
-   ═══════════════════════════════════════════════════════════════════════ */
-
-@layer base {
-  .economics-root ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  .economics-root ::-webkit-scrollbar-track {
-    background: var(--color-bg-deep);
-  }
-
-  .economics-root ::-webkit-scrollbar-thumb {
-    background: var(--color-accent-gold);
-    border-radius: 8px;
-    border: 2px solid var(--color-bg-deep);
-  }
-
-  .economics-root ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-accent-gold-bright);
-  }
-
-  .economics-root ::-webkit-scrollbar-corner {
-    background: var(--color-bg-deep);
-  }
-
-  .economics-root {
-    scrollbar-color: var(--color-accent-gold) transparent;
-  }
-
-  .economics-root * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-accent-gold) var(--color-bg-deep);
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════════════
-   UTILITY ANIMATIONS
-   ═══════════════════════════════════════════════════════════════════════ */
-
-@layer utilities {
-  .economics-root .animate-slide-up {
-    animation: slide-up var(--duration-slow) var(--ease-product) both;
-  }
-}
-
-@media (min-width: 1920px) {
-  .economics-root {
-    --page-padding: 4rem;
-  }
-}
-
-@media (min-width: 2560px) {
-  .economics-root {
-    --page-padding: 6rem;
   }
 }
 

@@ -3,14 +3,16 @@ import { withCanonicalPath } from "@/lib/article-canonical";
 import { extractExcerpt } from "@/lib/content-utils";
 import Link from "next/link";
 import { getIsmBySlug, buildSlugByTitleMap, getAllIsms } from "@/lib/isms";
-import Breadcrumb from "@/components/Breadcrumb";
 import RelatedContent from "@/components/RelatedContent";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
-import { CATEGORY_ACCENTS, SITE_URL } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import { ArticleLayout } from "@/components/ArticleLayout";
+import { SidebarCard, SidebarFacts, SidebarLinks } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
-import { FadeInSection } from "@/components/FadeInSection";
 import { serializeJsonLd, createArticleJsonLd } from "@/lib/jsonld";
+import { getSubjectNav } from "@/lib/subject-nav";
+
+const ACCENT = getSubjectNav("philosophy")!.accent;
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -34,10 +36,9 @@ export default async function IsmDetailPage({ params }: { params: Promise<{ slug
   if (!ism) notFound();
 
   const slugMap = buildSlugByTitleMap();
-  const accent = CATEGORY_ACCENTS[ism.category] || "#c8a45a";
 
   const allIsms = getAllIsms();
-  const relatedThinkers = allIsms
+  const relatedIsms = allIsms
     .filter(
       (other) =>
         other.slug !== ism.slug && other.key_figures.some((fig) => ism.key_figures.includes(fig))
@@ -61,8 +62,7 @@ export default async function IsmDetailPage({ params }: { params: Promise<{ slug
         backHref="/philosophy/isms"
         url={`/philosophy/isms/${slug}`}
         backLabel="← 返回主义列表"
-        breadcrumb={<Breadcrumb category="isms" currentTitle={ism.title} />}
-        accent={accent}
+        accent={ACCENT}
         eyebrow={ism.category}
         eyebrowMeta={[ism.era]}
         title={ism.title}
@@ -72,98 +72,58 @@ export default async function IsmDetailPage({ params }: { params: Promise<{ slug
         meta={ism.key_figures.length > 0 ? <>关键人物：{ism.key_figures.join("、")}</> : undefined}
         sidebar={
           <>
-            <TableOfContents accentColor="#a88adf" />
-            <div className="border-border-faint border p-4">
-              <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                主义信息
-              </h3>
-              <dl className="space-y-3 text-sm">
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    分类
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{ism.category}</dd>
-                </div>
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    时代
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{ism.era}</dd>
-                </div>
-                {ism.key_figures.length > 0 && (
-                  <div>
-                    <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                      关键人物
-                    </dt>
-                    <dd className="text-fg-primary mt-0.5">{ism.key_figures.join("、")}</dd>
-                  </div>
-                )}
-              </dl>
-            </div>
-            {relatedThinkers.length > 0 && (
-              <div className="border-border-faint mt-4 border p-4">
-                <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                  相关主义
-                </h3>
-                <div className="space-y-2">
-                  {relatedThinkers.map((other) => {
-                    const otherAccent = CATEGORY_ACCENTS[other.category] || "#c8a45a";
-                    return (
-                      <Link
-                        key={other.slug}
-                        href={`/philosophy/isms/${other.slug}`}
-                        className="group flex items-center gap-2 transition-colors"
-                      >
-                        <div
-                          className="h-4 w-0.5 rounded-full opacity-40 transition-opacity group-hover:opacity-70"
-                          style={{ backgroundColor: otherAccent }}
-                        />
-                        <span className="text-fg-secondary group-hover:text-accent-gold text-sm transition-colors">
-                          {other.title}
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
+            <TableOfContents accentColor={ACCENT} />
+            <SidebarCard title="主义信息">
+              <SidebarFacts
+                rows={[
+                  { label: "分类", value: ism.category },
+                  { label: "时代", value: ism.era },
+                  ...(ism.key_figures.length > 0
+                    ? [{ label: "关键人物", value: ism.key_figures.join("、") }]
+                    : []),
+                ]}
+              />
+            </SidebarCard>
+            {relatedIsms.length > 0 && (
+              <SidebarCard title="相关主义">
+                <SidebarLinks
+                  links={relatedIsms.map((other) => ({
+                    href: `/philosophy/isms/${other.slug}`,
+                    title: other.title,
+                  }))}
+                />
+              </SidebarCard>
             )}
           </>
         }
       >
-        <MarkdownRenderer domain="philosophy" content={ism.content} accentColor={accent} />
+        <MarkdownRenderer domain="philosophy" content={ism.content} accentColor={ACCENT} />
 
         {ism.opposing.length > 0 && (
-          <FadeInSection className="border-border-faint mt-12 border-t pt-8">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="text-fg-muted font-mono text-[10px] tracking-[0.32em] uppercase">
-                对立立场 · opposing
-              </span>
-              <span className="bg-border-faint h-px flex-1" />
-            </div>
-            <div className="flex flex-wrap gap-3">
+          <section className="border-border-faint mt-12 border-t pt-8">
+            <h2 className="text-fg-primary mb-4 text-lg font-semibold">对立立场</h2>
+            <div className="flex flex-wrap gap-3 text-sm">
               {ism.opposing.map((name) => {
                 const oppSlug = slugMap.get(name);
                 return oppSlug ? (
                   <Link
                     key={name}
                     href={`/philosophy/isms/${oppSlug}`}
-                    className="group/opp border-border-faint bg-bg-panel hover:border-accent-gold/30 hover:bg-accent-gold/5 border px-4 py-2 backdrop-blur-sm transition-all duration-300"
+                    className="border-border-strong text-fg-primary hover:border-brass inline-flex min-h-11 items-center border px-4 transition-colors"
                   >
-                    <span className="text-fg-secondary group-hover/opp:text-accent-gold font-mono text-[11px] tracking-[0.18em] transition-colors">
-                      {name}
-                    </span>
+                    {name}
                   </Link>
                 ) : (
                   <span
                     key={name}
-                    className="border-border-faint text-fg-disabled border px-4 py-2 font-mono text-[11px] tracking-[0.18em]"
+                    className="border-border-faint text-fg-muted inline-flex min-h-11 items-center border px-4"
                   >
                     {name}
                   </span>
                 );
               })}
             </div>
-          </FadeInSection>
+          </section>
         )}
 
         <RelatedContent slug={slug} domain="philosophy" entityId={slug} />

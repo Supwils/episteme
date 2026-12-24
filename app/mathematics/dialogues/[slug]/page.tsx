@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { extractExcerpt } from "@/lib/content-utils";
 import { getMathDialogueBySlug, getAllMathDialogues } from "@/subjects/mathematics/lib/dialogues";
-import { MATH_FIELD_COLORS } from "@/subjects/mathematics/lib/constants";
+import { MATHEMATICS_ACCENT } from "@/subjects/mathematics/lib/constants";
+import { mathFigureLabel } from "@/subjects/mathematics/lib/mathematician-label";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { SITE_URL } from "@/lib/constants";
 import { serializeJsonLd, createArticleJsonLd } from "@/lib/jsonld";
@@ -42,8 +43,6 @@ export default async function MathDialogueDetailPage({
   const nextDialogue =
     (currentIndex < allDialogues.length - 1 ? allDialogues[currentIndex + 1] : null) ?? null;
 
-  const fieldColor = MATH_FIELD_COLORS[dialogue.field] || "#6366f1";
-
   const jsonLd = createArticleJsonLd({
     title: `${dialogue.title}（${dialogue.title_en}）`,
     description: `${dialogue.participants.join("、")}的对话：${dialogue.title_en}`,
@@ -62,20 +61,15 @@ export default async function MathDialogueDetailPage({
       backHref="/mathematics/dialogues"
       url={`/mathematics/dialogues/${slug}`}
       backLabel="← 返回数学对话"
-      accent={fieldColor}
+      accent={MATHEMATICS_ACCENT}
       eyebrow={dialogue.field}
-      eyebrowMeta={[dialogue.era]}
       title={dialogue.title}
       titleEn={dialogue.title_en}
       lede={dialogue.summary}
       content={dialogue.content}
-      meta={<>对话者：{dialogue.participants.join("、")}</>}
+      meta={`对话者：${dialogue.participants.map((id) => mathFigureLabel(id, dialogue.content)).join("、")}`}
       tags={dialogue.tags}
-      sidebar={
-        <>
-          <TableOfContents accentColor={fieldColor} />
-        </>
-      }
+      sidebar={<TableOfContents accentColor={MATHEMATICS_ACCENT} />}
       prev={
         prevDialogue && {
           href: `/mathematics/dialogues/${prevDialogue.slug}`,
@@ -98,7 +92,7 @@ export default async function MathDialogueDetailPage({
       {dialogue.content ? (
         <MarkdownRenderer
           content={dialogue.content}
-          accentColor={fieldColor}
+          accentColor={MATHEMATICS_ACCENT}
           domain="mathematics"
         />
       ) : (

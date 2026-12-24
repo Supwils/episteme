@@ -178,14 +178,12 @@ export default function DNAHelix({ className }: DNAHelixProps) {
     <div className={className}>
       <div className="border-border-faint bg-bg-near relative overflow-hidden border">
         <div className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
-          <span className="text-fg-muted font-mono text-[10px] tracking-[0.28em] uppercase">
-            DNA 双螺旋 · double helix
-          </span>
+          <span className="text-fg-secondary text-sm">DNA 双螺旋</span>
           <div className="flex flex-wrap items-center gap-2">
             <label className="text-fg-secondary flex items-center gap-2 text-xs">
               碱基对
               <select
-                className="border-border-subtle bg-bg-near rounded-sm border px-2 py-1"
+                className="border-border-subtle bg-bg-near min-h-11 rounded-sm border px-2 py-1"
                 value={selectedPair ?? ""}
                 onChange={(event) =>
                   setSelectedPair(event.target.value === "" ? null : Number(event.target.value))
@@ -201,7 +199,7 @@ export default function DNAHelix({ className }: DNAHelixProps) {
             </label>
             <button
               onClick={handleToggleFork}
-              className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200"
+              className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary min-h-11 border px-3 py-1 text-xs transition-colors duration-200"
             >
               {showFork ? "重置" : "复制"}
             </button>
@@ -211,7 +209,7 @@ export default function DNAHelix({ className }: DNAHelixProps) {
                   if (rotationPaused) setSelectedPair(null);
                   setPaused(!rotationPaused);
                 }}
-                className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200"
+                className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary min-h-11 border px-3 py-1 text-xs transition-colors duration-200"
               >
                 {rotationPaused ? "继续旋转" : "暂停旋转"}
               </button>
@@ -512,17 +510,15 @@ export default function DNAHelix({ className }: DNAHelixProps) {
                   className="inline-block h-2.5 w-2.5 rounded-none"
                   style={{ backgroundColor: color }}
                 />
-                <span className="text-fg-muted font-mono text-[9px]">
+                <span className="text-fg-muted text-xs">
                   {base}={BASE_PAIR_RULES[base]?.partner}
                 </span>
               </div>
             ))}
           </div>
           <div className="flex items-center gap-6">
-            <span className="text-fg-disabled font-mono text-[9px]">
-              碱基对: {ALL_PAIRS.length} bp
-            </span>
-            <span className="text-fg-disabled font-mono text-[9px]">GC 含量: {gcContent}%</span>
+            <span className="text-fg-disabled text-xs">碱基对: {ALL_PAIRS.length} bp</span>
+            <span className="text-fg-disabled text-xs">GC 含量: {gcContent}%</span>
           </div>
         </div>
       </div>
@@ -542,11 +538,11 @@ export default function DNAHelix({ className }: DNAHelixProps) {
               >
                 {selectedPairData.base5}
               </span>
-              <span className="text-fg-muted font-mono text-[9px]">5&apos; 链</span>
+              <span className="text-fg-muted text-xs">5&apos; 链</span>
             </div>
             <div className="flex flex-col items-center justify-center gap-1 pt-2">
               <span className="text-fg-disabled font-mono text-lg">—</span>
-              <span className="text-fg-disabled font-mono text-[8px]">
+              <span className="text-fg-disabled text-xs">
                 {BASE_PAIR_RULES[selectedPairData.base5]?.bonds}
               </span>
             </div>
@@ -557,16 +553,16 @@ export default function DNAHelix({ className }: DNAHelixProps) {
               >
                 {selectedPairData.base3}
               </span>
-              <span className="text-fg-muted font-mono text-[9px]">3&apos; 链</span>
+              <span className="text-fg-muted text-xs">3&apos; 链</span>
             </div>
             <div className="ml-auto flex flex-col gap-1 text-right">
-              <span className="text-fg-secondary font-mono text-[10px]">
+              <span className="text-fg-secondary text-xs">
                 {BASE_PAIR_RULES[selectedPairData.base5]?.type}
               </span>
-              <span className="text-fg-muted font-mono text-[10px]">
+              <span className="text-fg-muted text-xs">
                 {BASE_NAMES[selectedPairData.base5]!} ↔ {BASE_NAMES[selectedPairData.base3]!}
               </span>
-              <span className="text-fg-disabled font-mono text-[9px]">
+              <span className="text-fg-disabled text-xs">
                 位置 {selectedPairData.index + 1} / {ALL_PAIRS.length} bp
               </span>
             </div>

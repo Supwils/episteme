@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { spaceGrotesk, plexMono } from "./fonts";
-import { DomainHeader } from "@/components/chrome/DomainHeader";
-import { PageTransition } from "@/components/PageTransition";
+import { DomainShell } from "@/components/chrome/DomainShell";
 import "./globals.css";
 // KaTeX stylesheet: math articles render formulas server-side via MarkdownRenderer.
 import "katex/dist/katex.min.css";
@@ -22,23 +21,12 @@ export const metadata: Metadata = {
 };
 
 export default function MathematicsLayout({ children }: { children: React.ReactNode }) {
-  const fontVars = `${spaceGrotesk.variable} ${plexMono.variable}`;
-
   return (
-    <div className={`math-root ${fontVars}`}>
-      <DomainHeader subject="mathematics" />
-
-      <div data-skip-target tabIndex={-1} className="focus:outline-none">
-        <PageTransition>{children}</PageTransition>
-      </div>
-
-      <footer className="border-border-faint border-t px-4 py-6 sm:px-6">
-        <div className="flex w-full flex-col items-center gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-fg-muted font-mono text-[10px] tracking-[0.32em] uppercase">
-            mathematics · logic atlas
-          </span>
-        </div>
-      </footer>
-    </div>
+    <DomainShell
+      subject="mathematics"
+      className={`math-root ${spaceGrotesk.variable} ${plexMono.variable}`}
+    >
+      {children}
+    </DomainShell>
   );
 }

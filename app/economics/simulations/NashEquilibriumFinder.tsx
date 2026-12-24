@@ -76,20 +76,11 @@ export function NashEquilibriumFinder() {
         <table className="w-full table-fixed text-sm" aria-label="2×2博弈矩阵">
           <thead>
             <tr className="border-border-faint border-b">
-              <th
-                className="text-fg-muted p-2 font-mono text-[10px] tracking-wider uppercase"
-                scope="col"
-              />
-              <th
-                className="text-accent-gold p-2 font-mono text-[10px] tracking-wider uppercase"
-                scope="col"
-              >
+              <th className="text-fg-muted p-2 text-xs" scope="col" />
+              <th className="text-accent-gold p-2 text-xs" scope="col">
                 玩家2: 左
               </th>
-              <th
-                className="text-accent-gold p-2 font-mono text-[10px] tracking-wider uppercase"
-                scope="col"
-              >
+              <th className="text-accent-gold p-2 text-xs" scope="col">
                 玩家2: 右
               </th>
             </tr>
@@ -97,10 +88,7 @@ export function NashEquilibriumFinder() {
           <tbody>
             {STRATEGY_INDICES.map((row) => (
               <tr key={row} className={row === 0 ? "border-border-faint border-b" : ""}>
-                <th
-                  className="text-accent-gold p-2 font-mono text-[10px] tracking-wider uppercase"
-                  scope="row"
-                >
+                <th className="text-accent-gold p-2 text-xs" scope="row">
                   玩家1: {ROW_LABELS[row]}
                 </th>
                 {STRATEGY_INDICES.map((column) => {
@@ -125,7 +113,7 @@ export function NashEquilibriumFinder() {
                           />
                         ))}
                       </div>
-                      {pure && <span className="text-accent-green text-[10px]">纯策略均衡</span>}
+                      {pure && <span className="text-accent-green text-xs">纯策略均衡</span>}
                     </td>
                   );
                 })}
@@ -135,7 +123,7 @@ export function NashEquilibriumFinder() {
         </table>
       </div>
 
-      <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px]">
+      <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1 text-xs">
         <span className="text-accent-copper">● 玩家1收益（橙色数字）</span>
         <span className="text-accent-green">● 玩家2收益（绿色数字）</span>
       </div>

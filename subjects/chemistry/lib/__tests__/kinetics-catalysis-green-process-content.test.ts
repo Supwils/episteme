@@ -57,7 +57,7 @@ describe("chemistry kinetics, catalysis, and green-process evidence", () => {
     expect(reviewedPages.greenChemistry).toContain("原子经济性");
     expect(reviewedPages.greenChemistry).toContain("E-factor");
     expect(reviewedPages.greenChemistry).toContain("过程质量强度 PMI");
-    expect(reviewedPages.greenChemistry).toContain("功能单位、系统边界");
+    expect(reviewedPages.greenChemistry).toMatch(/功能单位.*系统边界.*比较基线/);
     expect(reviewedPages.greenChemistry).toContain("危害与暴露不能被一个质量数字替代");
     expect(reviewedPages.greenChemistry).not.toContain("水或超临界二氧化碳代替有机溶剂");
   });

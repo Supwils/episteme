@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, useCallback, useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { PRODUCT_EASE } from "@/subjects/philosophy/lib/constants";
 
 type Thinker = {
@@ -18,7 +19,7 @@ type ThinkerCarouselProps = {
 
 export function ThinkerCarousel({ thinkers }: ThinkerCarouselProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
@@ -78,7 +79,7 @@ export function ThinkerCarousel({ thinkers }: ThinkerCarouselProps) {
             transition={{ duration: 0.6, delay: reduce ? 0 : 1.6 + i * 0.1, ease: PRODUCT_EASE }}
             role="listitem"
           >
-            <div className="group border-border-faint bg-bg-near hover:bg-bg-elevated relative flex h-full flex-col gap-4 border p-5 transition-all duration-500 hover:shadow-[0_0_30px_-10px_rgba(200,164,90,0.1)]">
+            <div className="group border-border-faint bg-bg-near hover:bg-bg-elevated relative flex h-full flex-col gap-4 border p-5">
               <div className="flex items-start justify-between">
                 <div
                   className="border-border-subtle font-display flex h-10 w-10 items-center justify-center border text-lg italic"
@@ -86,26 +87,17 @@ export function ThinkerCarousel({ thinkers }: ThinkerCarouselProps) {
                 >
                   {thinker.name[0]}
                 </div>
-                <span className="text-fg-disabled font-mono text-[9px] tracking-[0.2em]">
-                  {thinker.era}
-                </span>
+                <span className="text-fg-disabled text-xs">{thinker.era}</span>
               </div>
               <div>
                 <h3 className="font-display text-fg-primary group-hover:text-accent-gold text-lg leading-snug font-semibold transition-colors duration-300">
                   {thinker.name}
                 </h3>
-                <p className="text-fg-muted font-mono text-[10px] tracking-wider italic">
-                  {thinker.latin}
-                </p>
+                <p className="text-fg-muted text-xs italic">{thinker.latin}</p>
               </div>
               <p className="text-fg-secondary text-sm leading-relaxed italic">
                 &ldquo;{thinker.quote}&rdquo;
               </p>
-              <span
-                className="absolute bottom-0 left-0 h-px w-0 transition-all duration-500 group-hover:w-full"
-                style={{ backgroundColor: thinker.accent }}
-                aria-hidden
-              />
             </div>
           </motion.div>
         ))}

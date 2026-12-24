@@ -1,13 +1,12 @@
 import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
-import Link from "next/link";
-import { readerKeyFigureLabel } from "@/lib/reader-key-figure-label";
 import { getSchoolBySlug, getAllSchools } from "@/subjects/economics/lib/mdx";
-import { ERA_COLORS } from "@/subjects/economics/lib/constants";
+import { ECONOMICS_ACCENT, formatPeriod } from "@/subjects/economics/lib/constants";
+import { economicsFigureLabel } from "@/subjects/economics/lib/figure-label";
+import { SidebarCard, SidebarFacts, SidebarLinks } from "@/components/article/SidebarCard";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { TableOfContents } from "@/components/TableOfContents";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
-import Breadcrumb from "@/components/Breadcrumb";
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -30,7 +29,6 @@ export default async function SchoolDetailPage({ params }: { params: Promise<{ s
   const school = getSchoolBySlug(slug);
   if (!school) notFound();
 
-  const accent = ERA_COLORS[school.era] ?? "#c8a45a";
   const allSchools = getAllSchools();
   const currentIndex = allSchools.findIndex((s) => s.slug === slug);
   const prev = currentIndex > 0 ? allSchools[currentIndex - 1] : null;
@@ -48,42 +46,17 @@ export default async function SchoolDetailPage({ params }: { params: Promise<{ s
       backHref="/economics/schools"
       url={`/economics/schools/${slug}`}
       backLabel="← 返回学派列表"
-      breadcrumb={
-        <Breadcrumb
-          items={[
-            { label: "经济学", href: "/economics" },
-            { label: "学派", href: "/economics/schools" },
-            { label: school.title },
-          ]}
-        />
-      }
-      accent={accent}
+      accent={ECONOMICS_ACCENT}
       eyebrow={school.era}
-      eyebrowMeta={[school.period]}
+      eyebrowMeta={[formatPeriod(school.period)]}
       title={school.title}
       titleEn={school.title_en}
       lede={school.summary}
       content={school.content}
       meta={
-        <>
-          {school.founder && (
-            <p className="text-base">
-              创始人：<span className="text-fg-primary font-medium">{school.founder}</span>
-            </p>
-          )}
-          {school.key_figures.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {school.key_figures.map((name) => (
-                <span
-                  key={name}
-                  className="border-fg-disabled/30 text-fg-muted rounded-none border px-2.5 py-1 font-mono text-[10px] tracking-[0.18em]"
-                >
-                  {readerKeyFigureLabel(school.content, name)}
-                </span>
-              ))}
-            </div>
-          )}
-        </>
+        school.key_figures.length > 0
+          ? `代表人物：${school.key_figures.map((name) => economicsFigureLabel(name, school.content)).join("、")}`
+          : undefined
       }
       prevLabel="上一派"
       nextLabel="下一派"
@@ -91,62 +64,41 @@ export default async function SchoolDetailPage({ params }: { params: Promise<{ s
       next={next ? { href: `/economics/schools/${next.slug}`, title: next.title } : null}
       sidebar={
         <>
-          <TableOfContents accentColor="#e8b84a" />
-          <div className="border-border-faint border p-4">
-            <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-              学派信息
-            </h3>
-            <dl className="space-y-3 text-sm">
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  时代
-                </dt>
-                <dd className="text-fg-primary mt-0.5">{school.era}</dd>
-              </div>
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  时期
-                </dt>
-                <dd className="text-fg-primary mt-0.5">{school.period}</dd>
-              </div>
-              {school.founder && (
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    创始人
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{school.founder}</dd>
-                </div>
-              )}
-            </dl>
-          </div>
+          <TableOfContents accentColor={ECONOMICS_ACCENT} />
+          <SidebarCard title="学派信息">
+            <SidebarFacts
+              rows={[
+                { label: "时代", value: school.era },
+                { label: "时期", value: formatPeriod(school.period) },
+                ...(school.founder
+                  ? [
+                      {
+                        label: "创始人",
+                        value: economicsFigureLabel(school.founder, school.content),
+                      },
+                    ]
+                  : []),
+              ]}
+            />
+          </SidebarCard>
           {related.length > 0 && (
-            <div className="border-border-faint mt-4 border p-4">
-              <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                相关学派
-              </h3>
-              <div className="space-y-2">
-                {related.map((s) => (
-                  <Link
-                    key={s.slug}
-                    href={`/economics/schools/${s.slug}`}
-                    className="group flex items-center gap-2 transition-colors"
-                  >
-                    <div
-                      className="h-4 w-0.5 rounded-full opacity-40 transition-opacity group-hover:opacity-70"
-                      style={{ backgroundColor: ERA_COLORS[s.era] ?? "#c8a45a" }}
-                    />
-                    <span className="text-fg-secondary group-hover:text-accent-gold text-sm transition-colors">
-                      {s.title}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
+            <SidebarCard title="相关学派">
+              <SidebarLinks
+                links={related.map(({ slug: relatedSlug, title }) => ({
+                  href: `/economics/schools/${relatedSlug}`,
+                  title,
+                }))}
+              />
+            </SidebarCard>
           )}
         </>
       }
     >
-      <MarkdownRenderer domain="economics" content={school.content} accentColor="#61afef" />
+      <MarkdownRenderer
+        domain="economics"
+        content={school.content}
+        accentColor={ECONOMICS_ACCENT}
+      />
     </ArticleLayout>
   );
 }

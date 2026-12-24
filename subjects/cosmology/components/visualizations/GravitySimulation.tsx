@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useReducedMotion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 import {
   type Body,
@@ -65,7 +65,7 @@ interface GravitySimulationProps {
 }
 
 export function GravitySimulation({ className }: GravitySimulationProps) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [bodies, setBodies] = useState<Body[]>(createDefaultBodies);
   const [isRunning, setIsRunning] = useState(false);
   const [showTrails, setShowTrails] = useState(true);
@@ -161,13 +161,11 @@ export function GravitySimulation({ className }: GravitySimulationProps) {
       )}
       <div className="border-border-faint bg-bg-near relative overflow-hidden border">
         <div className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
-          <span className="text-fg-muted font-mono text-[10px] tracking-[0.28em] uppercase">
-            引力模拟 · gravity simulation
-          </span>
+          <span className="text-fg-secondary text-sm">引力模拟</span>
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={isRunning ? handleStop : handleStart}
-              className={`border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 ${
+              className={`min-h-11 border px-3 py-1 text-xs transition-colors duration-200 ${
                 isRunning
                   ? "border-red-500/40 bg-red-500/10 text-red-400"
                   : "border-accent-cool/40 bg-accent-cool/10 text-accent-cool"
@@ -178,19 +176,19 @@ export function GravitySimulation({ className }: GravitySimulationProps) {
             <button
               onClick={handleStep}
               disabled={isRunning}
-              className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40"
+              className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary min-h-11 border px-3 py-1 text-xs transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
               单步 · {STEP_DAYS} 天
             </button>
             <button
               onClick={handleReset}
-              className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200"
+              className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary min-h-11 border px-3 py-1 text-xs transition-colors duration-200"
             >
               重置
             </button>
             <button
               onClick={() => setShowTrails((p) => !p)}
-              className={`border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 ${
+              className={`min-h-11 border px-3 py-1 text-xs transition-colors duration-200 ${
                 showTrails
                   ? "border-accent-cool/40 bg-accent-cool/10 text-accent-cool"
                   : "border-border-subtle bg-bg-near text-fg-muted"
@@ -200,7 +198,7 @@ export function GravitySimulation({ className }: GravitySimulationProps) {
             </button>
             <button
               onClick={() => setShowForces((p) => !p)}
-              className={`border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 ${
+              className={`min-h-11 border px-3 py-1 text-xs transition-colors duration-200 ${
                 showForces
                   ? "border-accent-cool/40 bg-accent-cool/10 text-accent-cool"
                   : "border-border-subtle bg-bg-near text-fg-muted"
@@ -315,11 +313,11 @@ export function GravitySimulation({ className }: GravitySimulationProps) {
                   className="inline-block h-2.5 w-2.5 rounded-full"
                   style={{ backgroundColor: body.color }}
                 />
-                <span className="text-fg-muted font-mono text-[9px]">{body.nameEn}</span>
+                <span className="text-fg-muted text-xs">{body.name}</span>
               </div>
             ))}
           </div>
-          <span className="text-fg-disabled font-mono text-[9px]">F = GMm/r²</span>
+          <span className="text-fg-disabled text-xs">F = GMm/r²</span>
         </div>
       </div>
 
@@ -382,9 +380,7 @@ export function GravitySimulation({ className }: GravitySimulationProps) {
                 <span className="font-mono text-xs" style={{ color: body.color }}>
                   {body.name}
                 </span>
-                <span className="text-fg-muted font-mono text-[10px]">
-                  {body.mass.toExponential(2)} kg
-                </span>
+                <span className="text-fg-muted text-xs">{body.mass.toExponential(2)} kg</span>
               </div>
             ))}
           </div>

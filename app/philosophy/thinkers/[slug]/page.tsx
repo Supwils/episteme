@@ -1,15 +1,17 @@
 import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { getThinkerBySlug, getAllThinkers } from "@/lib/mdx";
-import Breadcrumb from "@/components/Breadcrumb";
 import RelatedContent from "@/components/RelatedContent";
 import SafeRender from "@/components/SafeRender";
-import { ERA_ACCENT, SITE_URL } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import ThinkerSidebar from "@/components/thinker-detail/ThinkerSidebar";
 import { readingMinutes } from "@/lib/reading-time";
 import { serializeJsonLd, createPersonJsonLd } from "@/lib/jsonld";
 import { ArticleLayout } from "@/components/ArticleLayout";
+import { getSubjectNav } from "@/lib/subject-nav";
+
+const ACCENT = getSubjectNav("philosophy")!.accent;
 
 export function generateStaticParams() {
   return []; // On-demand SSG: build on first request, then cache until the next deployment
@@ -52,8 +54,6 @@ export default async function ThinkerDetailPage({ params }: { params: Promise<{ 
     )
     .slice(0, 4);
 
-  const accent = ERA_ACCENT[thinker.era] ?? "#c8a45a";
-
   const readMinutes = readingMinutes(thinker.content);
   // .length counts characters; for Chinese text this is closer to word count.
   const wordCount = thinker.content.length;
@@ -71,9 +71,8 @@ export default async function ThinkerDetailPage({ params }: { params: Promise<{ 
     <ArticleLayout
       backHref="/philosophy/thinkers"
       url={`/philosophy/thinkers/${slug}`}
-      backLabel="← 返回思想家列表"
-      breadcrumb={<Breadcrumb category="thinkers" currentTitle={thinker.title} />}
-      accent={accent}
+      backLabel="← 返回哲学家"
+      accent={ACCENT}
       eyebrow={thinker.era}
       eyebrowMeta={[thinker.school]}
       title={thinker.title}
@@ -83,7 +82,7 @@ export default async function ThinkerDetailPage({ params }: { params: Promise<{ 
       tags={thinker.tags}
       sidebar={
         <ThinkerSidebar
-          accent={accent}
+          accent={ACCENT}
           era={thinker.era}
           school={thinker.school}
           readMinutes={readMinutes}
@@ -110,7 +109,7 @@ export default async function ThinkerDetailPage({ params }: { params: Promise<{ 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd) }}
       />
-      <MarkdownRenderer content={thinker.content} accentColor={accent} domain="philosophy" />
+      <MarkdownRenderer content={thinker.content} accentColor={ACCENT} domain="philosophy" />
       <SafeRender>
         <RelatedContent slug={slug} domain="philosophy" entityId={slug} />
       </SafeRender>

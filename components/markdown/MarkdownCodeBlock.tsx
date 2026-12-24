@@ -53,7 +53,7 @@ export function MarkdownCodeBlock({
       >
         {language ? (
           <span
-            className="font-mono text-[10px] tracking-[0.15em] uppercase"
+            className="text-xs"
             style={{ color: `color-mix(in oklab, ${accentColor} 42%, var(--color-fg-primary))` }}
           >
             {language}
@@ -62,7 +62,7 @@ export function MarkdownCodeBlock({
         <button
           type="button"
           onClick={handleCopy}
-          className="print-hidden border-border-faint bg-bg-panel/80 text-fg-primary hover:bg-bg-elevated ml-auto shrink-0 rounded-md border px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase transition-colors"
+          className="print-hidden border-border-faint bg-bg-panel/80 text-fg-primary hover:bg-bg-elevated ml-auto shrink-0 rounded-md border px-2.5 py-1 text-xs transition-colors"
           aria-label={copied ? "已复制" : "复制代码"}
         >
           {copied ? "已复制 ✓" : "复制"}

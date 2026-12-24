@@ -24,7 +24,7 @@ export const THINKERS_DATA = [
   { slug: "david-lewis", title: "大卫·刘易斯", subtitle: "David Lewis", era: "当代" },
   { slug: "deleuze", title: "德勒兹", subtitle: "Gilles Deleuze", era: "当代" },
   { slug: "democritus", title: "德谟克利特", subtitle: "Democritus of Abdera", era: "古代" },
-  { slug: "dennett", title: "丹尼尔·丹内特", subtitle: "Daniel Clement Dennett", era: "当代" },
+  { slug: "dennett", title: "丹尼尔·丹尼特", subtitle: "Daniel Clement Dennett", era: "当代" },
   { slug: "derrida", title: "德里达", subtitle: "Jacques Derrida", era: "当代" },
   { slug: "descartes", title: "笛卡尔", subtitle: "René Descartes", era: "近代" },
   { slug: "dewey", title: "约翰·杜威", subtitle: "John Dewey", era: "现代" },

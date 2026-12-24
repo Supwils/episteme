@@ -43,7 +43,7 @@ export const METER_SAMPLES: readonly MeterSample[] = [
       { text: "柳", strong: true },
     ],
     groupSizes: [2, 2, 3],
-    note: "七言常见二、二、三。字数可数，韵部要查韵书，本页不算韵。",
+    note: "七言常见二、二、三。",
   },
   {
     id: "iambic-pentameter",

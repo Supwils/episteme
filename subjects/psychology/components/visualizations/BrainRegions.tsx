@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useCallback, useMemo } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { PRODUCT_EASE } from "@/subjects/psychology/lib/constants";
 
 interface BrainRegion {
@@ -307,10 +308,7 @@ function DetailPanel({ region, reduce }: { region: BrainRegion | null; reduce: b
               <div>
                 <div className="mb-1 flex items-center gap-3">
                   <div className="h-3 w-3 rounded-full" style={{ backgroundColor: region.color }} />
-                  <span
-                    className="font-mono text-[10px] tracking-[0.32em] uppercase"
-                    style={{ color: region.color }}
-                  >
+                  <span className="text-xs" style={{ color: region.color }}>
                     {region.nameEn}
                   </span>
                 </div>
@@ -322,7 +320,7 @@ function DetailPanel({ region, reduce }: { region: BrainRegion | null; reduce: b
                 {region.functions.map((fn) => (
                   <span
                     key={fn}
-                    className="border px-2 py-0.5 font-mono text-[9px] tracking-[0.22em]"
+                    className="border px-2 py-0.5 text-xs"
                     style={{
                       borderColor: `${region.color}40`,
                       color: region.color,
@@ -338,14 +336,12 @@ function DetailPanel({ region, reduce }: { region: BrainRegion | null; reduce: b
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="border-border-faint border p-4">
-                <h4 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-                  相关概念
-                </h4>
+                <h4 className="text-fg-muted mb-2 text-xs">相关概念</h4>
                 <div className="flex flex-wrap gap-1.5">
                   {region.relatedConcepts.map((concept) => (
                     <span
                       key={concept}
-                      className="border-fg-disabled/30 text-fg-secondary border px-2 py-0.5 font-mono text-[10px] tracking-[0.18em]"
+                      className="border-fg-disabled/30 text-fg-secondary border px-2 py-0.5 text-xs"
                     >
                       {concept}
                     </span>
@@ -354,9 +350,7 @@ function DetailPanel({ region, reduce }: { region: BrainRegion | null; reduce: b
               </div>
 
               <div className="border-border-faint border p-4">
-                <h4 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-                  连接区域
-                </h4>
+                <h4 className="text-fg-muted mb-2 text-xs">连接区域</h4>
                 <div className="flex flex-wrap gap-1.5">
                   {getConnectedRegionIds(region.id).map((connId) => {
                     const conn = BRAIN_REGIONS.find((r) => r.id === connId);
@@ -364,7 +358,7 @@ function DetailPanel({ region, reduce }: { region: BrainRegion | null; reduce: b
                     return (
                       <span
                         key={connId}
-                        className="border px-2 py-0.5 font-mono text-[10px] tracking-[0.18em]"
+                        className="border px-2 py-0.5 text-xs"
                         style={{
                           borderColor: `${conn.color}40`,
                           color: conn.color,
@@ -387,7 +381,7 @@ function DetailPanel({ region, reduce }: { region: BrainRegion | null; reduce: b
 export default function BrainRegions() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const activeRegion = useMemo(
     () => BRAIN_REGIONS.find((r) => r.id === activeId) ?? null,
@@ -410,9 +404,7 @@ export default function BrainRegions() {
     <div className="w-full">
       <div className="mb-4 flex items-center justify-between">
         <div>
-          <p className="text-fg-muted font-mono text-[10px] tracking-[0.42em] uppercase">
-            脑区地图
-          </p>
+          <p className="text-fg-muted text-xs">脑区地图</p>
           <h2 className="font-display text-fg-primary mt-1 text-lg font-semibold">
             大脑区域与心理功能
           </h2>
@@ -421,7 +413,7 @@ export default function BrainRegions() {
           <motion.button
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="border-fg-disabled/30 text-fg-muted hover:text-fg-primary hover:border-fg-disabled/50 border px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition-colors"
+            className="border-fg-disabled/30 text-fg-muted hover:text-fg-primary hover:border-fg-disabled/50 border px-3 py-1.5 text-xs transition-colors"
             onClick={() => setActiveId(null)}
           >
             清除选择
@@ -536,9 +528,7 @@ export default function BrainRegions() {
                 onMouseLeave={handleLeave}
               >
                 <div className="h-2 w-2 rounded-full" style={{ backgroundColor: region.color }} />
-                <span className="text-fg-secondary font-mono text-[9px] tracking-[0.18em]">
-                  {region.name}
-                </span>
+                <span className="text-fg-secondary text-xs">{region.name}</span>
               </button>
             ))}
           </div>

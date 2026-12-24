@@ -46,9 +46,7 @@ export function KnowledgeContinuumSection() {
     <section className="w-full px-6 py-16 sm:px-10 lg:px-16" aria-labelledby="continuum-title">
       <div className="mb-9 grid gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-end">
         <div>
-          <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.34em] uppercase">
-            knowledge continuum
-          </p>
+          <p className="text-fg-muted mb-3 text-xs">knowledge continuum</p>
           <h2 id="continuum-title" className="font-display text-fg-primary text-2xl font-semibold">
             从儿童好奇到研究前沿
           </h2>
@@ -62,7 +60,7 @@ export function KnowledgeContinuumSection() {
       <div className="border-border-faint bg-bg-near border">
         <div className="border-border-faint border-b px-4 py-4 sm:px-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-fg-muted font-mono text-[11px] tracking-[0.2em] uppercase">
+            <p className="text-fg-muted text-xs">
               {COVERAGE_DOMAIN_COUNT} 学科 · 5 阶段 · 6 条问题主线
             </p>
             <Link
@@ -92,7 +90,7 @@ export function KnowledgeContinuumSection() {
                       : "text-fg-secondary hover:bg-bg-panel hover:text-fg-primary"
                   }`}
                 >
-                  <span className="block font-mono text-[10px]">0{item.id}</span>
+                  <span className="block font-mono text-xs">0{item.id}</span>
                   <span className="mt-0.5 block text-sm font-medium">{item.label}</span>
                 </button>
               );
@@ -160,9 +158,7 @@ export function KnowledgeContinuumSection() {
           </div>
 
           <div className="border-border-faint border-t pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
-            <p className="text-fg-muted font-mono text-[10px] tracking-[0.18em] uppercase">
-              前置与延伸
-            </p>
+            <p className="text-fg-muted text-xs">前置与延伸</p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <ContinuumStepButton
                 label="上一阶段"
@@ -178,9 +174,7 @@ export function KnowledgeContinuumSection() {
               />
             </div>
 
-            <p className="text-fg-muted mt-5 font-mono text-[10px] tracking-[0.18em] uppercase">
-              跨学科桥
-            </p>
+            <p className="text-fg-muted mt-5 text-xs">跨学科桥</p>
             <div className="mt-2 flex flex-col gap-1">
               {bridgeNodes.length > 0 ? (
                 bridgeNodes.map((node) => (

@@ -21,7 +21,7 @@ const PIGMENT: LabInviteData = {
 const EXCHANGE: LabInviteData = {
   href: "/arts/exchange-map",
   label: "全球艺术交流地图",
-  tease: "示意几条物质与形式的长距离移动，不是精确底图。",
+  tease: "看颜料、瓷器和版画怎样跨越大陆流传。",
 };
 
 const SPACE: LabInviteData = {

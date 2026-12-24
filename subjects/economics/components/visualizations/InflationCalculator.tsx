@@ -226,10 +226,7 @@ export function InflationCalculator() {
     <div className="w-full">
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div>
-          <label
-            htmlFor={amountId}
-            className="text-fg-muted mb-1.5 block font-mono text-[10px] tracking-[0.14em] uppercase"
-          >
+          <label htmlFor={amountId} className="text-fg-muted mb-1.5 block text-xs">
             金额（美元）
           </label>
           <div className="flex items-center gap-2">
@@ -252,7 +249,7 @@ export function InflationCalculator() {
                 type="button"
                 onClick={() => setAmountInput(String(p.amount))}
                 aria-pressed={hasAmount && amount === p.amount}
-                className={`sim-button text-[9px] ${hasAmount && amount === p.amount ? "!bg-accent-gold/20 !border-accent-gold/50" : ""}`}
+                className={`sim-button ${hasAmount && amount === p.amount ? "!bg-accent-gold/20 !border-accent-gold/50" : ""}`}
               >
                 {p.label}
               </button>
@@ -260,9 +257,7 @@ export function InflationCalculator() {
           </div>
         </div>
         <div>
-          <label className="text-fg-muted mb-1.5 block font-mono text-[10px] tracking-[0.14em] uppercase">
-            起始年份
-          </label>
+          <label className="text-fg-muted mb-1.5 block text-xs">起始年份</label>
           <input
             type="range"
             min={minYear}
@@ -277,9 +272,7 @@ export function InflationCalculator() {
           </div>
         </div>
         <div>
-          <label className="text-fg-muted mb-1.5 block font-mono text-[10px] tracking-[0.14em] uppercase">
-            目标年份
-          </label>
+          <label className="text-fg-muted mb-1.5 block text-xs">目标年份</label>
           <input
             type="range"
             min={minYear}
@@ -305,7 +298,7 @@ export function InflationCalculator() {
               setToYear(p.to);
             }}
             aria-pressed={fromYear === p.from && toYear === p.to}
-            className={`sim-button text-[9px] ${fromYear === p.from && toYear === p.to ? "!bg-accent-gold/20 !border-accent-gold/50" : ""}`}
+            className={`sim-button ${fromYear === p.from && toYear === p.to ? "!bg-accent-gold/20 !border-accent-gold/50" : ""}`}
           >
             {p.label}
           </button>
@@ -317,12 +310,12 @@ export function InflationCalculator() {
           <div>
             <span className="data-label">原始金额</span>
             <div className="data-value">{originalDisplay}</div>
-            <span className="text-fg-muted font-mono text-[10px]">{fromYear}年</span>
+            <span className="text-fg-muted text-xs">{fromYear}年</span>
           </div>
           <div>
             <span className="data-label">等值金额</span>
             <div className="data-value stat-negative">{equivalentDisplay}</div>
-            <span className="text-fg-muted font-mono text-[10px]">{toYear}年</span>
+            <span className="text-fg-muted text-xs">{toYear}年</span>
           </div>
           <div>
             <span className="data-label">{reverse ? "累计价格变动" : "累计通胀率"}</span>
@@ -330,7 +323,7 @@ export function InflationCalculator() {
               {inflationRate > 0 ? "+" : ""}
               {inflationRate.toFixed(1)}%
             </div>
-            <span className="text-fg-muted font-mono text-[10px]">
+            <span className="text-fg-muted text-xs">
               {inflationRate === 0 ? "无变化" : inflationRate < 0 ? "总跌幅" : "总涨幅"}
             </span>
           </div>
@@ -339,7 +332,7 @@ export function InflationCalculator() {
             <div className="data-value" style={{ color: "#e8a840" }}>
               {annualizedRate === null ? "—" : `${annualizedRate.toFixed(2)}%`}
             </div>
-            <span className="text-fg-muted font-mono text-[10px]">
+            <span className="text-fg-muted text-xs">
               {annualizedRate === null ? "无跨年区间" : reverse ? "按换算方向" : "年均"}
             </span>
           </div>

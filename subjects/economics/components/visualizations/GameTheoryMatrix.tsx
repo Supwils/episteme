@@ -112,7 +112,7 @@ export function GameTheoryMatrix() {
       <div className="mb-4">
         <h4 className="font-display text-fg-primary text-base font-semibold">
           {game.label}
-          <span className="text-fg-muted ml-2 font-mono text-xs italic">{game.labelEn}</span>
+          <span className="text-fg-muted ml-2 text-xs italic">{game.labelEn}</span>
         </h4>
         <p className="text-fg-secondary mt-1 text-sm leading-relaxed">{game.description}</p>
       </div>
@@ -120,15 +120,13 @@ export function GameTheoryMatrix() {
       <div className="mb-6 flex justify-center">
         <div className="relative w-full max-w-[340px]">
           <div className="mb-2 text-center">
-            <span className="text-fg-muted font-mono text-[10px] tracking-[0.2em] uppercase">
-              玩家 B（列）
-            </span>
+            <span className="text-fg-muted text-xs">玩家 B（列）</span>
           </div>
 
           <div className="flex items-start gap-0">
             <div className="mr-2 flex h-full items-center pt-[52px]">
               <span
-                className="text-fg-muted font-mono text-[10px] tracking-[0.2em] uppercase"
+                className="text-fg-muted text-xs"
                 style={{ writingMode: "vertical-lr", transform: "rotate(180deg)" }}
               >
                 玩家 A（行）
@@ -141,7 +139,7 @@ export function GameTheoryMatrix() {
                 {STRATEGY_INDICES.map((column) => (
                   <div
                     key={column}
-                    className="flex h-10 items-center justify-center rounded-t-md font-mono text-[11px] font-semibold tracking-wider"
+                    className="flex h-10 items-center justify-center rounded-t-md text-xs font-semibold"
                     style={{
                       backgroundColor: `${STRATEGY_COLORS[column]}15`,
                       color: STRATEGY_COLORS[column],
@@ -157,7 +155,7 @@ export function GameTheoryMatrix() {
               {STRATEGY_INDICES.map((row) => (
                 <div key={row} className="mb-[2px] grid grid-cols-3 gap-[2px]">
                   <div
-                    className="flex h-[72px] items-center justify-center rounded-l-md font-mono text-[11px] font-semibold tracking-wider"
+                    className="flex h-[72px] items-center justify-center rounded-l-md text-xs font-semibold"
                     style={{
                       backgroundColor: `${STRATEGY_COLORS[row]}15`,
                       color: STRATEGY_COLORS[row],
@@ -196,7 +194,7 @@ export function GameTheoryMatrix() {
                         aria-label={`玩家 A ${game.strategies[row]}，玩家 B ${game.strategies[column]}，收益 ${payoff[0]}, ${payoff[1]}${isNE ? "（纯策略均衡）" : ""}`}
                       >
                         {isNE && (
-                          <span className="text-accent-green bg-bg-elevated absolute -top-1 -right-1 rounded px-1 font-mono text-[7px] tracking-wider uppercase">
+                          <span className="text-accent-green bg-bg-elevated absolute -top-1 -right-1 rounded px-1 text-xs">
                             NE
                           </span>
                         )}
@@ -206,7 +204,7 @@ export function GameTheoryMatrix() {
                         >
                           {payoff[0]}
                         </span>
-                        <span className="text-fg-disabled font-mono text-[9px]">,</span>
+                        <span className="text-fg-disabled text-xs">,</span>
                         <span
                           className="font-mono text-sm font-semibold tabular-nums"
                           style={{ color: STRATEGY_COLORS[column] }}
@@ -242,7 +240,7 @@ export function GameTheoryMatrix() {
               </span>
             </div>
             <div className="text-center">
-              <span className="text-fg-muted font-mono text-xs">vs</span>
+              <span className="text-fg-muted text-xs">vs</span>
             </div>
             <div className="text-right">
               <span className="data-label">玩家 B 收益</span>
@@ -277,24 +275,21 @@ export function GameTheoryMatrix() {
           className="border-border-faint bg-bg-elevated rounded-lg border p-4"
           style={{ borderLeftWidth: 3, borderLeftColor: "#c8a45a" }}
         >
-          <p
-            className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.2em] uppercase"
-            style={{ color: "#c8a45a" }}
-          >
+          <p className="text-fg-muted mb-2 text-xs" style={{ color: "#c8a45a" }}>
             博弈分析
           </p>
           <div className="space-y-2">
             <div>
-              <span className="text-fg-muted font-mono text-[10px]">纯策略纳什均衡：</span>
-              <span className="text-fg-primary font-mono text-[11px]">
+              <span className="text-fg-muted text-xs">纯策略纳什均衡：</span>
+              <span className="text-fg-primary text-xs">
                 {pure
                   .map(([row, column]) => `(${game.strategies[row]}, ${game.strategies[column]})`)
                   .join(" 和 ")}
               </span>
             </div>
             <div>
-              <span className="text-fg-muted font-mono text-[10px]">优势策略：</span>
-              <span className="text-fg-primary font-mono text-[11px]">
+              <span className="text-fg-muted text-xs">优势策略：</span>
+              <span className="text-fg-primary text-xs">
                 A: {dominant} · B: {dominant}
               </span>
             </div>
@@ -304,10 +299,7 @@ export function GameTheoryMatrix() {
           className="border-border-faint bg-bg-elevated rounded-lg border p-4"
           style={{ borderLeftWidth: 3, borderLeftColor: "#5a9ad8" }}
         >
-          <p
-            className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.2em] uppercase"
-            style={{ color: "#5a9ad8" }}
-          >
+          <p className="text-fg-muted mb-2 text-xs" style={{ color: "#5a9ad8" }}>
             经济学启示
           </p>
           <p className="text-fg-secondary text-sm leading-relaxed">{game.insight}</p>

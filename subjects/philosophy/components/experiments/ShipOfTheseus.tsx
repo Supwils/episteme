@@ -141,7 +141,7 @@ export default function ShipOfTheseus() {
               fontFamily="var(--font-display)"
               fontStyle="italic"
             >
-              忒修斯之船 · Ship of Theseus
+              忒修斯之船
             </text>
           </svg>
         </div>
@@ -149,17 +149,17 @@ export default function ShipOfTheseus() {
         <div className="mt-4 grid grid-cols-3 gap-3">
           <div className="rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] p-3 text-center">
             <p className="font-display text-xl text-[var(--pair-cool)]">{originalCount}</p>
-            <p className="font-mono text-[9px] text-[var(--color-fg-muted)]">原始木板</p>
+            <p className="text-xs text-[var(--color-fg-muted)]">原始木板</p>
           </div>
           <div className="rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] p-3 text-center">
             <p className="font-display text-xl text-[var(--pair-warm)]">{replacedCount}</p>
-            <p className="font-mono text-[9px] text-[var(--color-fg-muted)]">已替换</p>
+            <p className="text-xs text-[var(--color-fg-muted)]">已替换</p>
           </div>
           <div className="rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] p-3 text-center">
             <p className="font-display text-xl text-[var(--color-fg-primary)]">
               {identityPercent}%
             </p>
-            <p className="font-mono text-[9px] text-[var(--color-fg-muted)]">同一性</p>
+            <p className="text-xs text-[var(--color-fg-muted)]">同一性</p>
           </div>
         </div>
 
@@ -204,13 +204,13 @@ export default function ShipOfTheseus() {
         <div className="mt-4 flex gap-3">
           <button
             onClick={handleReset}
-            className="touch-target cursor-pointer border border-[var(--color-border-faint)] bg-[var(--color-bg-panel)] px-4 py-2 font-mono text-xs tracking-wider text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-fg-disabled)] hover:text-[var(--color-fg-secondary)]"
+            className="touch-target cursor-pointer border border-[var(--color-border-faint)] bg-[var(--color-bg-panel)] px-4 py-2 text-xs text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-fg-disabled)] hover:text-[var(--color-fg-secondary)]"
           >
             重置
           </button>
           <button
             onClick={replaceAllAtOnce}
-            className="touch-target cursor-pointer border border-[var(--color-border-faint)] bg-[var(--color-bg-panel)] px-4 py-2 font-mono text-xs tracking-wider text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-fg-disabled)] hover:text-[var(--color-fg-secondary)]"
+            className="touch-target cursor-pointer border border-[var(--color-border-faint)] bg-[var(--color-bg-panel)] px-4 py-2 text-xs text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-fg-disabled)] hover:text-[var(--color-fg-secondary)]"
           >
             一次性全部替换
           </button>

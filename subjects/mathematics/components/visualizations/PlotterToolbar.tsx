@@ -35,7 +35,7 @@ export function PlotterToolbar({
           value={presetIndex}
           onChange={(e) => onPresetChange(Number(e.target.value))}
           aria-label="选择函数预设"
-          className="border-border-subtle bg-bg-elevated text-fg-primary rounded border px-3 py-1.5 font-mono text-sm"
+          className="border-border-subtle bg-bg-elevated text-fg-primary min-h-11 rounded border px-3 py-1.5 text-sm"
         >
           {PRESETS.map((p, i) => (
             <option key={p.id} value={i}>
@@ -46,7 +46,7 @@ export function PlotterToolbar({
 
         <button
           onClick={onToggleDerivative}
-          className={`rounded px-3 py-1.5 font-mono text-xs tracking-wide transition-colors ${
+          className={`min-h-11 rounded px-3 py-1.5 text-sm transition-colors ${
             showDerivative
               ? "border border-[#ef4444]/30 bg-[#ef4444]/15 text-[#ef4444]"
               : "border-border-faint text-fg-muted hover:text-fg-secondary border"
@@ -57,7 +57,7 @@ export function PlotterToolbar({
 
         <button
           onClick={onToggleIntegral}
-          className={`rounded px-3 py-1.5 font-mono text-xs tracking-wide transition-colors ${
+          className={`min-h-11 rounded px-3 py-1.5 text-sm transition-colors ${
             showIntegral
               ? "border border-[#22c55e]/30 bg-[#22c55e]/15 text-[#22c55e]"
               : "border-border-faint text-fg-muted hover:text-fg-secondary border"
@@ -70,24 +70,24 @@ export function PlotterToolbar({
       <div className="flex flex-wrap items-center gap-1">
         <button
           onClick={onZoomOut}
-          className="border-border-faint text-fg-muted hover:text-fg-primary flex h-8 w-8 items-center justify-center rounded border text-lg transition-colors"
+          className="border-border-faint text-fg-muted hover:text-fg-primary flex h-11 w-11 items-center justify-center rounded border text-lg transition-colors"
           aria-label="缩小"
         >
           −
         </button>
-        <span className="text-fg-disabled min-w-[3rem] text-center font-mono text-[10px]">
+        <span className="text-fg-disabled min-w-[3rem] text-center text-xs">
           {zoom.toFixed(1)}×
         </span>
         <button
           onClick={onZoomIn}
-          className="border-border-faint text-fg-muted hover:text-fg-primary flex h-8 w-8 items-center justify-center rounded border text-lg transition-colors"
+          className="border-border-faint text-fg-muted hover:text-fg-primary flex h-11 w-11 items-center justify-center rounded border text-lg transition-colors"
           aria-label="放大"
         >
           +
         </button>
         <button
           onClick={onReset}
-          className="border-border-faint text-fg-muted hover:text-fg-primary ml-1 rounded border px-2 py-1 font-mono text-[10px] whitespace-nowrap transition-colors"
+          className="border-border-faint text-fg-muted hover:text-fg-primary ml-1 min-h-11 rounded border px-3 py-1 text-sm whitespace-nowrap transition-colors"
         >
           重置
         </button>

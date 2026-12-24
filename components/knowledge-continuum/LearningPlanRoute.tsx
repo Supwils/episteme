@@ -32,10 +32,10 @@ export function LearningPlanRoute({
       <div className="border-border-faint grid gap-4 border-b px-4 py-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div aria-live="polite">
           <p className="text-fg-primary text-sm font-medium">{question}</p>
-          <p className="text-fg-muted mt-1 text-[11px] leading-5">{summary}</p>
+          <p className="text-fg-muted mt-1 text-xs leading-5">{summary}</p>
         </div>
         <div className="min-w-44">
-          <div className="flex items-center justify-between gap-4 text-[10px]">
+          <div className="flex items-center justify-between gap-4 text-xs">
             <span className="text-fg-muted">本地学习进度</span>
             <span className="text-fg-primary font-mono">
               {completedCount}/{steps.length}
@@ -58,7 +58,7 @@ export function LearningPlanRoute({
           return (
             <div key={step.nodeId}>
               {startsBranch && (
-                <div className="border-accent-gold/40 text-accent-gold border-l-2 px-3 py-3 text-[10px] leading-5">
+                <div className="border-accent-gold/40 text-accent-gold border-l-2 px-3 py-3 text-xs leading-5">
                   以下步骤沿图谱关系进入推断旁支。它们说明“与什么相关”，不声称“必须先学什么”。
                 </div>
               )}
@@ -74,7 +74,7 @@ export function LearningPlanRoute({
                 />
                 <div className={checked ? "opacity-60" : undefined}>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-fg-disabled font-mono text-[9px]">
+                    <span className="text-fg-disabled font-mono text-xs">
                       {String(index + 1).padStart(2, "0")} · L{step.level}
                     </span>
                     <span
@@ -82,18 +82,18 @@ export function LearningPlanRoute({
                       style={{ backgroundColor: step.domainColor }}
                       aria-hidden="true"
                     />
-                    <span className="text-fg-muted text-[10px]">{step.domainLabel}</span>
+                    <span className="text-fg-muted text-xs">{step.domainLabel}</span>
                     <span
                       className="h-2 w-2"
                       style={{ backgroundColor: step.evidenceColor }}
                       aria-hidden="true"
                     />
-                    <span className="text-fg-muted text-[10px]">{step.evidenceLabel}</span>
+                    <span className="text-fg-muted text-xs">{step.evidenceLabel}</span>
                     <span
                       className={
                         inferred
-                          ? "border-accent-gold/40 text-accent-gold border px-1.5 py-0.5 text-[9px]"
-                          : "text-fg-disabled text-[9px]"
+                          ? "border-accent-gold/40 text-accent-gold border px-1.5 py-0.5 text-xs"
+                          : "text-fg-disabled text-xs"
                       }
                     >
                       {inferred ? "推断旁支" : "策展步骤"}
@@ -101,11 +101,11 @@ export function LearningPlanRoute({
                   </div>
                   <h4 className="text-fg-primary mt-2 text-sm font-medium">{step.label}</h4>
                   <p className="text-fg-secondary mt-1 text-xs leading-5">{step.reason}</p>
-                  <p className="text-fg-muted mt-2 text-[11px] leading-5">{step.activity}</p>
+                  <p className="text-fg-muted mt-2 text-xs leading-5">{step.activity}</p>
                 </div>
                 <div className="flex items-center gap-3 sm:flex-col sm:items-end">
                   <span className="text-fg-primary font-mono text-xs">{step.minutes} 分钟</span>
-                  <div className="flex gap-3 text-[10px]">
+                  <div className="flex gap-3 text-xs">
                     {step.articleHref && (
                       <Link
                         href={step.articleHref}
@@ -128,7 +128,7 @@ export function LearningPlanRoute({
         })}
       </div>
 
-      <div className="border-border-faint text-fg-disabled flex flex-col gap-2 border-t px-4 py-3 text-[10px] leading-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+      <div className="border-border-faint text-fg-disabled flex flex-col gap-2 border-t px-4 py-3 text-xs leading-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
         <span>完成状态仅保存在当前浏览器；它表示阅读进度，不是能力评价。</span>
         <button
           type="button"

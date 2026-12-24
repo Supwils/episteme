@@ -2,5 +2,3 @@
    @import here would chain a render-blocking third-party request behind this file. */
 
 @import "./styles/base.css";
-@import "./styles/animations.css";
-@import "./styles/responsive.css";

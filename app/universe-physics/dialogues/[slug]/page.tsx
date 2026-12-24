@@ -5,7 +5,6 @@ import { universePhysicsDialogues } from "@/lib/universe-physics-dialogues";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { TableOfContents } from "@/components/TableOfContents";
 import { ArticleLayout } from "@/components/ArticleLayout";
-import Breadcrumb from "@/components/Breadcrumb";
 import { SITE_URL } from "@/lib/constants";
 
 interface Props {
@@ -67,15 +66,6 @@ export default async function PhysicsDialogueDetailPage({ params }: Props) {
         backHref="/universe-physics/dialogues"
         backLabel="← 返回对话"
         url={url}
-        breadcrumb={
-          <Breadcrumb
-            items={[
-              { label: "物理学", href: "/universe-physics" },
-              { label: "对话", href: "/universe-physics/dialogues" },
-              { label: dialogue.title },
-            ]}
-          />
-        }
         accent={ACCENT}
         eyebrow="物理学对话"
         title={dialogue.title}

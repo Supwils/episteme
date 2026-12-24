@@ -24,7 +24,7 @@ function ProfileCard({ profileKey }: { profileKey: ProfileKey }) {
           <h4 className="font-display text-lg font-semibold" style={{ color: profile.color }}>
             {profile.name}
           </h4>
-          <p className="font-mono text-[10px] tracking-[0.12em]" style={{ color: profile.color }}>
+          <p className="text-xs" style={{ color: profile.color }}>
             {profile.nameEn}
           </p>
         </div>
@@ -49,9 +49,6 @@ function QuizResult({ answers, onRestart }: { answers: number[]; onRestart: () =
         transition={{ duration: 0.6 }}
         className="border-border-faint bg-bg-panel rounded-lg border p-6"
       >
-        <p className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.32em] uppercase">
-          quiz result
-        </p>
         <h3 className="font-display text-fg-primary mb-2 text-2xl font-semibold">你的哲学画像</h3>
 
         {top.length > 1 && (
@@ -64,9 +61,7 @@ function QuizResult({ answers, onRestart }: { answers: number[]; onRestart: () =
         ))}
 
         <div className="mt-4">
-          <p className="text-fg-disabled mb-2 font-mono text-[10px] tracking-[0.18em] uppercase">
-            你的回答分布
-          </p>
+          <p className="text-fg-disabled mb-2 text-xs">你的回答分布</p>
           <div className="space-y-1.5">
             {chosen.map((key) => {
               const profile = PROFILES[key];
@@ -76,10 +71,7 @@ function QuizResult({ answers, onRestart }: { answers: number[]; onRestart: () =
                   data-testid="quiz-distribution-row"
                   className="flex items-center gap-2"
                 >
-                  <span
-                    className="w-24 text-right font-mono text-[10px]"
-                    style={{ color: profile.color }}
-                  >
+                  <span className="w-24 text-right text-xs" style={{ color: profile.color }}>
                     {profile.name}
                   </span>
                   <div className="bg-border-faint h-2 flex-1 overflow-hidden rounded-full">
@@ -91,38 +83,30 @@ function QuizResult({ answers, onRestart }: { answers: number[]; onRestart: () =
                       transition={{ duration: 0.6, delay: 0.2 }}
                     />
                   </div>
-                  <span
-                    data-testid="quiz-distribution-count"
-                    className="text-fg-muted w-6 font-mono text-[10px]"
-                  >
+                  <span data-testid="quiz-distribution-count" className="text-fg-muted w-6 text-xs">
                     {counts[key]}
                   </span>
                 </div>
               );
             })}
           </div>
-          <p className="text-fg-disabled mt-3 text-[11px] leading-relaxed">
+          <p className="text-fg-disabled mt-3 text-xs leading-relaxed">
             计分方式：每个选项计入与它最接近的一种画像，十题中得题最多的画像即为结果；题数并列时全部列出。
           </p>
         </div>
 
         <div className="mt-4">
-          <p className="text-fg-disabled mb-2 font-mono text-[10px] tracking-[0.18em] uppercase">
-            逐题记录
-          </p>
+          <p className="text-fg-disabled mb-2 text-xs">逐题记录</p>
           <ol className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
             {QUESTIONS.map((question, i) => {
               const key = answerProfiles[i];
               if (!key) return null;
               return (
-                <li
-                  key={question.id}
-                  className="flex items-baseline justify-between gap-2 text-[11px]"
-                >
+                <li key={question.id} className="flex items-baseline justify-between gap-2 text-xs">
                   <span className="text-fg-secondary">
                     {i + 1}. {question.thoughtExperiment}
                   </span>
-                  <span className="font-mono text-[10px]" style={{ color: PROFILES[key].color }}>
+                  <span className="text-xs" style={{ color: PROFILES[key].color }}>
                     {PROFILES[key].name}
                   </span>
                 </li>
@@ -134,7 +118,7 @@ function QuizResult({ answers, onRestart }: { answers: number[]; onRestart: () =
         <button
           type="button"
           onClick={onRestart}
-          className="border-accent-gold/30 text-accent-gold hover:bg-accent-gold/10 mt-6 cursor-pointer border px-5 py-2.5 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors"
+          className="border-accent-gold/30 text-accent-gold hover:bg-accent-gold/10 mt-6 cursor-pointer border px-5 py-2.5 text-xs transition-colors"
         >
           重新测试
         </button>
@@ -182,10 +166,8 @@ export default function PhilosophyQuiz() {
     <div className="mx-auto max-w-2xl">
       <div className="border-border-faint bg-bg-panel rounded-lg border p-6">
         <div className="mb-4 flex items-center justify-between">
-          <p className="text-fg-muted font-mono text-[10px] tracking-[0.22em] uppercase">
-            {question.thoughtExperiment}
-          </p>
-          <span className="text-fg-disabled font-mono text-[10px]">
+          <p className="text-fg-muted text-xs">{question.thoughtExperiment}</p>
+          <span className="text-fg-disabled text-xs">
             {currentQ + 1} / {QUESTIONS.length}
           </span>
         </div>
@@ -237,9 +219,7 @@ export default function PhilosophyQuiz() {
               className="overflow-hidden"
             >
               <div className="border-accent-gold/20 bg-accent-gold/5 mt-4 rounded-lg border p-4">
-                <p className="text-accent-gold font-mono text-[9px] tracking-[0.18em] uppercase">
-                  哲学解读
-                </p>
+                <p className="text-accent-gold text-xs">哲学解读</p>
                 <p className="text-fg-secondary mt-1 text-sm leading-relaxed">
                   {question.options[lastAnswer]!.explanation}
                 </p>
@@ -248,7 +228,7 @@ export default function PhilosophyQuiz() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="border-accent-gold/30 text-accent-gold hover:bg-accent-gold/10 mt-3 w-full cursor-pointer border px-4 py-2.5 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors"
+                className="border-accent-gold/30 text-accent-gold hover:bg-accent-gold/10 mt-3 w-full cursor-pointer border px-4 py-2.5 text-xs transition-colors"
               >
                 {currentQ < QUESTIONS.length - 1 ? "下一题" : "查看结果"}
               </button>

@@ -62,11 +62,11 @@ export function KnowledgeTerrainDiagnostics({
           <h4 id="terrain-diagnostics-title" className="text-fg-primary text-sm font-medium">
             知识库存诊断
           </h4>
-          <p className="text-fg-muted mt-1 max-w-3xl text-[10px] leading-4">
+          <p className="text-fg-muted mt-1 max-w-3xl text-xs leading-5">
             诊断只描述平台现有节点和策展关系，不评价学科价值、成熟度或现实研究规模。
           </p>
         </div>
-        <p className="text-fg-disabled text-[10px] lg:text-right">
+        <p className="text-fg-disabled text-xs lg:text-right">
           {snapshot.summary.diagnosticCount} 条可复核信号 ·{" "}
           {snapshot.summary.highPriorityDiagnosticCount}
           条高优先
@@ -87,7 +87,7 @@ export function KnowledgeTerrainDiagnostics({
               aria-pressed={active}
               onClick={() => setActiveDomainId(candidate.id)}
               style={active ? { borderColor: candidate.color } : undefined}
-              className="border-border-faint text-fg-muted hover:text-fg-primary aria-pressed:text-fg-primary min-h-9 border px-3 text-[10px] transition-colors motion-reduce:transition-none"
+              className="border-border-faint text-fg-muted hover:text-fg-primary aria-pressed:text-fg-primary min-h-9 border px-3 text-xs transition-colors motion-reduce:transition-none"
             >
               {candidate.shortLabel} · {candidate.diagnostics.length}
             </button>
@@ -105,12 +105,12 @@ export function KnowledgeTerrainDiagnostics({
             />
             <h5 className="text-fg-primary text-sm font-medium">{domain.label}</h5>
             {domain.status === "preview" && (
-              <span className="border-border-faint text-fg-disabled border px-1.5 py-0.5 text-[9px]">
+              <span className="border-border-faint text-fg-disabled border px-1.5 py-0.5 text-xs">
                 建设中
               </span>
             )}
           </div>
-          <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-[10px]">
+          <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-xs">
             <div>
               <dt className="text-fg-disabled">当前节点</dt>
               <dd className="text-fg-primary mt-0.5 font-mono">{domain.total}</dd>
@@ -137,13 +137,13 @@ export function KnowledgeTerrainDiagnostics({
           <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
             <Link
               href={domain.href}
-              className="text-fg-secondary hover:text-fg-primary min-h-8 border-b border-current text-[10px] leading-8 transition-colors"
+              className="text-fg-secondary hover:text-fg-primary min-h-8 border-b border-current text-xs leading-8 transition-colors"
             >
               进入学科内容
             </Link>
             <Link
               href={graphHref(domain)}
-              className="text-fg-secondary hover:text-fg-primary min-h-8 border-b border-current text-[10px] leading-8 transition-colors"
+              className="text-fg-secondary hover:text-fg-primary min-h-8 border-b border-current text-xs leading-8 transition-colors"
             >
               查看学科图谱
             </Link>
@@ -158,16 +158,16 @@ export function KnowledgeTerrainDiagnostics({
                 className="border-border-faint border-b px-4 py-4 last:border-b-0 sm:px-6"
               >
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-fg-disabled font-mono text-[9px]">
+                  <span className="text-fg-disabled font-mono text-xs">
                     {diagnosis.severity === "high" ? "高优先" : "需复核"}
                   </span>
-                  <span className="border-border-faint text-fg-muted border px-1.5 py-0.5 text-[9px]">
+                  <span className="border-border-faint text-fg-muted border px-1.5 py-0.5 text-xs">
                     {DIAGNOSIS_LABELS[diagnosis.kind]}
                   </span>
                   <h6 className="text-fg-primary text-xs font-medium">{diagnosis.title}</h6>
                 </div>
-                <p className="text-fg-muted mt-2 text-[10px] leading-4">{diagnosis.description}</p>
-                <p className="text-fg-secondary mt-1 text-[10px] leading-4">
+                <p className="text-fg-muted mt-2 text-xs leading-5">{diagnosis.description}</p>
+                <p className="text-fg-secondary mt-1 text-xs leading-5">
                   补强方向：{diagnosis.recommendation}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
@@ -181,13 +181,13 @@ export function KnowledgeTerrainDiagnostics({
                         confidence: diagnosis.focusConfidence,
                       })
                     }
-                    className="text-fg-secondary hover:text-fg-primary min-h-8 border-b border-current text-[10px] transition-colors"
+                    className="text-fg-secondary hover:text-fg-primary min-h-8 border-b border-current text-xs transition-colors"
                   >
                     {diagnosis.kind === "missing-levels" ? "查看现有节点" : "在编排器筛选"}
                   </button>
                   <Link
                     href={graphHref(domain, diagnosis.focusLevel)}
-                    className="text-fg-secondary hover:text-fg-primary min-h-8 border-b border-current text-[10px] leading-8 transition-colors"
+                    className="text-fg-secondary hover:text-fg-primary min-h-8 border-b border-current text-xs leading-8 transition-colors"
                   >
                     在图谱中检查
                   </Link>

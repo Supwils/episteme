@@ -54,9 +54,7 @@ export function HealthPrioritySensitivity({
     >
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(260px,340px)] lg:items-end">
         <div>
-          <p className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.24em] uppercase">
-            two-way sensitivity analysis
-          </p>
+          <p className="text-fg-muted mb-2 text-xs">two-way sensitivity analysis</p>
           <h3 id="sensitivity-title" className="font-display text-fg-primary text-xl font-semibold">
             效果与成本敏感性分析
           </h3>
@@ -123,9 +121,7 @@ export function HealthPrioritySensitivity({
           </caption>
           <thead>
             <tr className="border-border-faint border-b">
-              <th className="text-fg-muted px-3 py-3 text-left font-mono text-[10px] tracking-[0.16em] uppercase">
-                效果 \ 成本
-              </th>
+              <th className="text-fg-muted px-3 py-3 text-left text-xs">效果 \ 成本</th>
               {LEVELS.map((level) => (
                 <th key={level.label} className="text-fg-muted px-3 py-3 text-xs font-medium">
                   {level.label} {Math.round(level.multiplier * 100)}%

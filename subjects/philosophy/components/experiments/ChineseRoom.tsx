@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 const RULE_BOOK: Record<string, string> = {
   你好: "Hello",
@@ -67,7 +68,7 @@ export default function ChineseRoom() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [showPhilosophy, setShowPhilosophy] = useState(false);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const pulse = reduceMotion ? 1 : [0.3, 1, 0.3];
   const pulseTransition = reduceMotion ? { duration: 0 } : { repeat: Infinity, duration: 1.5 };
 
@@ -239,7 +240,7 @@ export default function ChineseRoom() {
               fontFamily="var(--font-display)"
               fontStyle="italic"
             >
-              中文房间 · Chinese Room
+              中文房间
             </text>
           </svg>
         </div>
@@ -270,9 +271,7 @@ export default function ChineseRoom() {
               className="overflow-hidden"
             >
               <div className="mt-4 rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] p-4">
-                <p className="font-mono text-[10px] tracking-[0.3em] text-[var(--color-accent-sage)] uppercase">
-                  输出 · Output
-                </p>
+                <p className="text-xs text-[var(--color-accent-sage)]">输出</p>
                 <p className="mt-2 font-mono text-lg text-[var(--color-fg-primary)]">{output}</p>
                 <p className="mt-3 text-xs text-[var(--color-fg-muted)]">
                   房间里的人按规则翻译，但他一个中文字也不认识。
@@ -281,7 +280,7 @@ export default function ChineseRoom() {
 
               <button
                 onClick={() => setShowPhilosophy(!showPhilosophy)}
-                className="touch-target mt-3 cursor-pointer text-left font-mono text-xs tracking-wider text-[var(--color-accent-gold)] transition-colors hover:text-[var(--color-accent-gold-bright)]"
+                className="touch-target mt-3 cursor-pointer text-left text-xs text-[var(--color-accent-gold)] transition-colors hover:text-[var(--color-accent-gold-bright)]"
               >
                 {showPhilosophy ? "收起" : "→ 这说明了什么？"}
               </button>

@@ -5,9 +5,9 @@ import { withCanonicalPath } from "@/lib/article-canonical";
 import { getDialogueBySlug, getAllDialogues } from "@/subjects/life-science/lib/dialogues";
 import { dialogueParticipantLabel } from "@/subjects/life-science/lib/dialogue-label";
 import { getScientistById } from "@/subjects/life-science/lib/scientists";
-import Breadcrumb from "@/components/Breadcrumb";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { ArticleLayout } from "@/components/ArticleLayout";
+import { SidebarCard, SidebarFacts, SidebarLinks } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
 import { SITE_URL } from "@/lib/constants";
 import { serializeJsonLd, createArticleJsonLd } from "@/lib/jsonld";
@@ -97,15 +97,6 @@ export default async function LifeScienceDialoguePage({
         backHref="/life-science/dialogues"
         url={`/life-science/dialogues/${slug}`}
         backLabel="← 返回生命科学对话"
-        breadcrumb={
-          <Breadcrumb
-            items={[
-              { label: "生命科学", href: "/life-science" },
-              { label: "对话", href: "/life-science/dialogues" },
-              { label: dialogue.title },
-            ]}
-          />
-        }
         accent={ACCENT}
         eyebrow={dialogue.field}
         title={dialogue.title}
@@ -114,14 +105,12 @@ export default async function LifeScienceDialoguePage({
         meta={
           <>
             {dialogue.question && (
-              <p className="text-fg-secondary mt-3 max-w-2xl text-[15px] leading-relaxed italic">
+              <p className="text-fg-secondary mt-3 max-w-2xl text-base leading-relaxed">
                 {dialogue.question}
               </p>
             )}
             <div className="mt-5">
-              <p className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-                对话者
-              </p>
+              <p className="text-fg-muted mb-2 text-sm">对话者</p>
               <div className="flex flex-wrap gap-2">
                 {dialogue.participants.map((p) => {
                   const sc = getScientistById(p);
@@ -135,14 +124,14 @@ export default async function LifeScienceDialoguePage({
                     <Link
                       key={p}
                       href={`/life-science/scientists/${p}`}
-                      className="border-fg-disabled/20 text-fg-secondary hover:border-accent-green/40 hover:text-accent-green rounded-full border px-3 py-1 font-mono text-[11px] tracking-[0.12em] transition-colors"
+                      className="border-border-strong text-fg-primary hover:border-brass inline-flex min-h-11 items-center border px-4 text-sm transition-colors"
                     >
                       {label}
                     </Link>
                   ) : (
                     <span
                       key={p}
-                      className="border-fg-disabled/20 text-fg-secondary rounded-full border px-3 py-1 font-mono text-[11px] tracking-[0.12em]"
+                      className="border-border-faint text-fg-secondary inline-flex min-h-11 items-center border px-4 text-sm"
                     >
                       {label}
                     </span>
@@ -158,48 +147,23 @@ export default async function LifeScienceDialoguePage({
         sidebar={
           <>
             <TableOfContents accentColor={ACCENT} />
-            <div className="border-border-faint border p-4">
-              <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                对话信息
-              </h3>
-              <dl className="space-y-3 text-sm">
-                <div>
-                  <dt className="text-fg-muted font-mono text-[9px] tracking-[0.18em] uppercase">
-                    领域
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{dialogue.field}</dd>
-                </div>
-                <div>
-                  <dt className="text-fg-muted font-mono text-[9px] tracking-[0.18em] uppercase">
-                    对话者
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{names.join("、")}</dd>
-                </div>
-              </dl>
-            </div>
+            <SidebarCard title="对话信息">
+              <SidebarFacts
+                rows={[
+                  { label: "领域", value: dialogue.field },
+                  { label: "对话者", value: names.join("、") },
+                ]}
+              />
+            </SidebarCard>
             {related.length > 0 && (
-              <div className="border-border-faint mt-4 border p-4">
-                <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                  相关对话
-                </h3>
-                <div className="space-y-2">
-                  {related.map((o) => (
-                    <Link
-                      key={o.slug}
-                      href={`/life-science/dialogues/${o.slug}`}
-                      className="group flex items-center gap-2 transition-colors"
-                    >
-                      <div
-                        className="h-4 w-0.5 rounded-full opacity-40 transition-opacity group-hover:opacity-70"
-                        style={{ backgroundColor: ACCENT }}
-                      />
-                      <span className="text-fg-secondary group-hover:text-accent-green text-sm transition-colors">
-                        {o.title}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
+              <SidebarCard title="相关对话">
+                <SidebarLinks
+                  links={related.map((other) => ({
+                    href: `/life-science/dialogues/${other.slug}`,
+                    title: other.title,
+                  }))}
+                />
+              </SidebarCard>
             )}
           </>
         }

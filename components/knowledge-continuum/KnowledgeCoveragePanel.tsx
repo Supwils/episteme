@@ -53,9 +53,7 @@ export function KnowledgeCoveragePanel({
     >
       <div className="border-border-faint grid gap-5 border-b px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.22em] uppercase">
-            curated landscape
-          </p>
+          <p className="text-fg-disabled text-xs">curated landscape</p>
           <h3
             id="coverage-title"
             className="font-display text-fg-primary mt-1 text-xl font-semibold"
@@ -92,7 +90,7 @@ export function KnowledgeCoveragePanel({
         </div>
       )}
 
-      <div className="border-border-faint text-fg-disabled flex flex-col gap-2 border-t px-4 py-3 text-[10px] leading-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+      <div className="border-border-faint text-fg-disabled flex flex-col gap-2 border-t px-4 py-3 text-xs leading-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
         <span>
           {snapshot.summary.establishedDomainCount} 个正式学科 +{" "}
           {snapshot.summary.previewDomainCount} 个建设中学科；矩阵表示策展密度，不是学科价值排名。
@@ -131,7 +129,7 @@ function CoverageViewControl({
             aria-pressed={selected}
             onClick={() => onChange(item)}
             style={selected ? { color: "var(--color-bg-base)" } : undefined}
-            className={`min-h-10 min-w-20 px-3 font-mono text-[11px] transition-colors motion-reduce:transition-none ${
+            className={`min-h-10 min-w-20 px-3 font-mono text-xs transition-colors motion-reduce:transition-none ${
               selected ? "bg-fg-primary" : "text-fg-muted hover:text-fg-primary"
             }`}
           >
@@ -158,7 +156,7 @@ function CoverageSummary({ snapshot }: { snapshot: KnowledgeCoverageSnapshot }) 
           className="border-border-faint border-r border-b px-4 py-3 last:border-r-0 sm:border-b-0"
         >
           <div className="text-fg-primary font-mono text-lg">{value}</div>
-          <div className="text-fg-disabled mt-0.5 text-[10px]">{label}</div>
+          <div className="text-fg-disabled mt-0.5 text-xs">{label}</div>
         </div>
       ))}
     </div>

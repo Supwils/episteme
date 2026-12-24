@@ -26,8 +26,45 @@ describe("plainMath", () => {
 describe("replaceSearchMath", () => {
   it.each(["0.013,0.020,0.070,0.200", "a=0.2,b=0.4", "(1/2,1/2)", "O(n)", "2m", "[L(X),U(X)]"])(
     "recognizes unadorned algebra %s",
-    (tex) => expect(replaceSearchMath(`算式 $${tex}$。`)).toBe(`算式  ${tex} 。`),
+    (tex) => expect(replaceSearchMath(`算式 $${tex}$。`)).toBe(`算式  ${tex} 。`)
   );
+
+  it.each([
+    "+",
+    "(-)",
+    "= 1.602",
+    "< 1",
+    "90°",
+    "C = 90°",
+    "1:999",
+    "3:4:5",
+    "DE:DF=R:DT",
+    "[G:H]",
+    "BPP",
+    "O(nkd)",
+    "S[i..n]",
+    "SA[0..n-1]",
+    "R(g).r.d",
+    "SPI=EV/PV=0.8",
+    "I(X; Y) = H(X) - H(X|Y)",
+    "x := E",
+    "x : A",
+    "z - z' = (e - e') x",
+    "000,011,101,110",
+    "3/.6=5",
+  ])("reads notation without a TeX command: %s", (tex) => {
+    expect(isInlineMath(tex)).toBe(true);
+  });
+
+  it.each([
+    "票价 $5-$10，另加 $3/$4",
+    "从 $5 到 $10：$20 起",
+    "Pay $5, then $10 = $15 total",
+    "export PATH=$HOME/bin:$PATH",
+    "US$5 vs C$7",
+  ])("leaves adjacent prices and shell variables alone in %s", (text) => {
+    expect(replaceSearchMath(text)).toBe(text);
+  });
 
   it.each([
     "US$5.00, C$7.00. Let ",

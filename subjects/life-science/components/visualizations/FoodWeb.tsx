@@ -375,7 +375,7 @@ export function FoodWeb() {
           <li key={href}>
             <a
               href={href}
-              className="text-accent-green focus-visible:outline-accent-green inline-flex min-h-9 items-center text-xs underline underline-offset-4 focus-visible:outline-2"
+              className="text-accent-green focus-visible:outline-accent-green inline-flex min-h-11 items-center text-xs underline underline-offset-4 focus-visible:outline-2"
             >
               {label}
             </a>

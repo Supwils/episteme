@@ -4,19 +4,21 @@ import { extractExcerpt } from "@/lib/content-utils";
 import { bibliographyToJsonLd } from "@/lib/citations";
 import { SITE_URL } from "@/lib/constants";
 import { createArticleJsonLd, serializeJsonLd } from "@/lib/jsonld";
-import Link from "next/link";
 import { readerKeyFigureLabel } from "@/lib/reader-key-figure-label";
 import {
   getAllPhenomena,
   getPhenomenonBySlug,
   publishedPhenomenonLastModified,
 } from "@/subjects/psychology/lib/mdx/phenomena";
-import { CATEGORY_COLORS } from "@/subjects/psychology/lib/constants";
 import { DomainLabInvite } from "@/components/domain/DomainLabInvite";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { ArticleLayout } from "@/components/ArticleLayout";
+import { SidebarCard, SidebarFacts, SidebarLinks } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
 import { AttachmentStyles, SequenceExperiment } from "./PhenomenonInteractives";
+import { getSubjectNav } from "@/lib/subject-nav";
+
+const ACCENT = getSubjectNav("psychology")!.accent;
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -43,7 +45,6 @@ export default async function PhenomenonDetailPage({
   const phenomenon = getPhenomenonBySlug(slug);
   if (!phenomenon) notFound();
 
-  const catColor = CATEGORY_COLORS[phenomenon.category] || "#d4789c";
   const allPhenomena = getAllPhenomena();
   const related = allPhenomena
     .filter(
@@ -68,7 +69,7 @@ export default async function PhenomenonDetailPage({
       backHref="/psychology/phenomena"
       url={`/psychology/phenomena/${slug}`}
       backLabel="← 返回心理现象"
-      accent={catColor}
+      accent={ACCENT}
       eyebrow={phenomenon.category}
       title={phenomenon.title}
       titleEn={phenomenon.title_en}
@@ -87,58 +88,33 @@ export default async function PhenomenonDetailPage({
       tags={phenomenon.tags}
       sidebar={
         <>
-          <TableOfContents accentColor="#d4789c" />
-          <div className="border-border-faint border p-4">
-            <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-              现象信息
-            </h3>
-            <dl className="space-y-3 text-sm">
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  类别
-                </dt>
-                <dd className="text-fg-primary mt-0.5">{phenomenon.category}</dd>
-              </div>
-              {phenomenon.key_figures.length > 0 && (
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    关键人物
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">
-                    {phenomenon.key_figures
-                      .map((name) => readerKeyFigureLabel(phenomenon.content, name))
-                      .join("、")}
-                  </dd>
-                </div>
-              )}
-            </dl>
-          </div>
+          <TableOfContents accentColor={ACCENT} />
+          <SidebarCard title="现象信息">
+            <SidebarFacts
+              rows={[
+                { label: "类别", value: phenomenon.category },
+                ...(phenomenon.key_figures.length > 0
+                  ? [
+                      {
+                        label: "关键人物",
+                        value: phenomenon.key_figures
+                          .map((name) => readerKeyFigureLabel(phenomenon.content, name))
+                          .join("、"),
+                      },
+                    ]
+                  : []),
+              ]}
+            />
+          </SidebarCard>
           {related.length > 0 && (
-            <div className="border-border-faint mt-4 border p-4">
-              <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                相关现象
-              </h3>
-              <div className="space-y-2">
-                {related.map((p) => {
-                  const color = CATEGORY_COLORS[p.category] || "#d4789c";
-                  return (
-                    <Link
-                      key={p.slug}
-                      href={`/psychology/phenomena/${p.slug}`}
-                      className="group flex items-center gap-2 transition-colors"
-                    >
-                      <div
-                        className="h-4 w-0.5 rounded-full opacity-40 transition-opacity group-hover:opacity-70"
-                        style={{ backgroundColor: color }}
-                      />
-                      <span className="text-fg-secondary group-hover:text-accent-purple text-sm transition-colors">
-                        {p.title}
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
+            <SidebarCard title="相关现象">
+              <SidebarLinks
+                links={related.map((p) => ({
+                  href: `/psychology/phenomena/${p.slug}`,
+                  title: p.title,
+                }))}
+              />
+            </SidebarCard>
           )}
         </>
       }
@@ -151,7 +127,7 @@ export default async function PhenomenonDetailPage({
       <MarkdownRenderer
         domain="psychology"
         content={phenomenon.content}
-        accentColor={catColor}
+        accentColor={ACCENT}
         afterOpeningSection={slug === "confirmation-bias" ? <SequenceExperiment /> : undefined}
       />
       <DomainLabInvite domain="psychology" section="phenomena" slug={slug} />

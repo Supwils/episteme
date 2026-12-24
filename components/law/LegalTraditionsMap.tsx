@@ -100,7 +100,7 @@ export function LegalTraditionsMap() {
     <figure className="border-border-faint bg-bg-near my-8 border">
       <figcaption className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5">
         <span
-          className="font-mono text-[10px] tracking-[0.22em] uppercase"
+          className="text-xs"
           style={{ color: `color-mix(in oklab, ${ACCENT} 42%, var(--color-fg-primary))` }}
         >
           法律传统地图 · 交互
@@ -114,7 +114,7 @@ export function LegalTraditionsMap() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setActive(id)}
-                className="rounded-full border px-3 py-1 font-mono text-[11px] tracking-[0.08em] transition-colors"
+                className="rounded-full border px-3 py-1 text-xs transition-colors"
                 style={{
                   borderColor: selected ? ACCENT : "var(--color-border-subtle)",
                   color: selected ? "#0f1622" : "var(--color-fg-muted)",
@@ -194,7 +194,7 @@ export function LegalTraditionsMap() {
             );
           })}
         </svg>
-        <p className="text-fg-disabled mt-1 font-mono text-[9px] tracking-[0.14em] uppercase">
+        <p className="text-fg-disabled mt-1 text-xs">
           示意图 · 色块位置仅为相对提示，不代表精确疆域
         </p>
 
@@ -204,28 +204,20 @@ export function LegalTraditionsMap() {
           style={{ borderLeftColor: ACCENT }}
           aria-live="polite"
         >
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-            {t.labelEn}
-          </p>
+          <p className="text-fg-disabled text-xs">{t.labelEn}</p>
           <p className="text-fg-primary mt-1 text-sm font-semibold">{t.label}</p>
           <dl className="mt-3 grid gap-3 sm:grid-cols-2">
             <div>
-              <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                代表法域
-              </dt>
+              <dt className="text-fg-disabled text-xs">代表法域</dt>
               <dd className="text-fg-secondary mt-1 text-xs leading-relaxed">{t.regions}</dd>
             </div>
             <div>
-              <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                核心特征
-              </dt>
+              <dt className="text-fg-disabled text-xs">核心特征</dt>
               <dd className="text-fg-secondary mt-1 text-xs leading-relaxed">{t.features}</dd>
             </div>
           </dl>
           <p className="mt-3 text-xs">
-            <span className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-              深入阅读{"　"}
-            </span>
+            <span className="text-fg-disabled text-xs">深入阅读{"　"}</span>
             <Link
               href={t.link.href}
               className="underline decoration-dotted underline-offset-4 transition-colors"

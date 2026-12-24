@@ -4,12 +4,13 @@ import {
   getMathematicianBySlug,
   getAllMathematicians,
 } from "@/subjects/mathematics/lib/mathematicians";
-import { MATH_ERA_ACCENT } from "@/subjects/mathematics/lib/constants";
+import { formatLifespan, MATHEMATICS_ACCENT } from "@/subjects/mathematics/lib/constants";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { SITE_URL } from "@/lib/constants";
 import { serializeJsonLd, createPersonJsonLd } from "@/lib/jsonld";
 import SafeRender from "@/components/SafeRender";
 import RelatedContent from "@/components/RelatedContent";
+import { SidebarCard, SidebarFacts } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
 import { ArticleLayout } from "@/components/ArticleLayout";
 
@@ -54,10 +55,6 @@ export default async function MathematicianDetailPage({
     (currentIndex < allMathematicians.length - 1 ? allMathematicians[currentIndex + 1] : null) ??
     null;
 
-  const eraColor = MATH_ERA_ACCENT[mathematician.era] || "#6366f1";
-  const wordCount = mathematician.content.length;
-  const readMinutes = Math.max(1, Math.ceil(wordCount / 400));
-
   const jsonLd = createPersonJsonLd({
     name: mathematician.name,
     description: `${mathematician.name}：${mathematician.field}。${mathematician.tags.join("、")}`,
@@ -75,7 +72,7 @@ export default async function MathematicianDetailPage({
       backHref="/mathematics/mathematicians"
       url={`/mathematics/mathematicians/${slug}`}
       backLabel="← 返回数学家"
-      accent={eraColor}
+      accent={MATHEMATICS_ACCENT}
       eyebrow={mathematician.era}
       eyebrowMeta={[mathematician.field]}
       title={mathematician.title}
@@ -84,45 +81,23 @@ export default async function MathematicianDetailPage({
       content={mathematician.content}
       meta={
         <>
-          {mathematician.nationality} · {mathematician.birthYear}–
-          {mathematician.deathYear ?? "至今"}
+          {mathematician.nationality} ·{" "}
+          {formatLifespan(mathematician.birthYear, mathematician.deathYear)}
         </>
       }
       tags={mathematician.tags}
       sidebar={
         <>
-          <TableOfContents accentColor={eraColor} />
-          <div className="border-border-faint border p-4">
-            <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-              数学家信息
-            </h3>
-            <dl className="space-y-3 text-sm">
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  时代
-                </dt>
-                <dd className="text-fg-primary mt-0.5">{mathematician.era}</dd>
-              </div>
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  领域
-                </dt>
-                <dd className="text-fg-primary mt-0.5">{mathematician.field}</dd>
-              </div>
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  国籍
-                </dt>
-                <dd className="text-fg-primary mt-0.5">{mathematician.nationality}</dd>
-              </div>
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  阅读时间
-                </dt>
-                <dd className="text-fg-primary mt-0.5">约 {readMinutes} 分钟</dd>
-              </div>
-            </dl>
-          </div>
+          <TableOfContents accentColor={MATHEMATICS_ACCENT} />
+          <SidebarCard title="数学家信息">
+            <SidebarFacts
+              rows={[
+                { label: "时代", value: mathematician.era },
+                { label: "领域", value: mathematician.field },
+                { label: "国籍", value: mathematician.nationality },
+              ]}
+            />
+          </SidebarCard>
         </>
       }
       prev={
@@ -141,7 +116,7 @@ export default async function MathematicianDetailPage({
       {mathematician.content ? (
         <MarkdownRenderer
           content={mathematician.content}
-          accentColor={eraColor}
+          accentColor={MATHEMATICS_ACCENT}
           domain="mathematics"
         />
       ) : (

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { CatalogPage } from "@/components/chrome/CatalogPage";
+import { extractExcerpt } from "@/lib/content-utils";
 import { getAllThinkers } from "@/lib/mdx";
-import { ThinkersList } from "@/components/ThinkersList";
+import { getSubjectNav } from "@/lib/subject-nav";
 
 export const metadata: Metadata = {
   title: "哲学家 — Episteme · 格致",
@@ -18,32 +20,25 @@ export const metadata: Metadata = {
 };
 
 export default function ThinkersPage() {
-  const thinkers = getAllThinkers();
+  const entries = getAllThinkers().map((thinker) => ({
+    slug: thinker.slug,
+    title: thinker.title,
+    titleEn: thinker.philosopher,
+    excerpt: thinker.summary ?? extractExcerpt(thinker.content),
+    tags: thinker.tags,
+    category: thinker.era,
+    info0: thinker.school,
+  }));
 
   return (
-    <div className="w-full px-6 py-12 sm:px-10 sm:py-16 lg:px-16">
-      <header className="mb-12">
-        <p className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.42em] uppercase">
-          philosophy / thinkers
-        </p>
-        <h1 className="font-display text-fg-primary text-[2.4rem] leading-tight tracking-tight md:text-[3.2rem]">
-          哲学<em className="text-accent-gold italic"> 家</em>
-        </h1>
-        <p className="text-fg-secondary mt-3 max-w-xl text-sm leading-relaxed">
-          {thinkers.length} 位东西方哲学家的生平、思想与遗产
-        </p>
-      </header>
-
-      <ThinkersList
-        thinkers={thinkers.map((t) => ({
-          title: t.title,
-          philosopher: t.philosopher,
-          era: t.era,
-          school: t.school,
-          tags: t.tags,
-          slug: t.slug,
-        }))}
-      />
-    </div>
+    <CatalogPage
+      domain="philosophy"
+      section="thinkers"
+      title="哲学家"
+      description={`${entries.length} 位东西方哲学家，按时代排列。每篇讲他在回答什么问题、提出了什么主张，以及后人怎样反驳。`}
+      accent={getSubjectNav("philosophy")!.accent}
+      unit="位"
+      entries={entries}
+    />
   );
 }

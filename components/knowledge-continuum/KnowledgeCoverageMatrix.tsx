@@ -27,7 +27,7 @@ export function KnowledgeCoverageMatrix({
             type="button"
             onClick={() => onSelect(selectedRowId, stage.id)}
             aria-label={`查看${stage.label}覆盖`}
-            className={`min-h-9 px-1 font-mono text-[9px] transition-colors motion-reduce:transition-none ${
+            className={`min-h-9 px-1 font-mono text-xs transition-colors motion-reduce:transition-none ${
               stage.id === selectedLevel
                 ? "text-fg-primary"
                 : "text-fg-disabled hover:text-fg-muted"
@@ -72,7 +72,7 @@ function KnowledgeCoverageMatrixRow({
       <button
         type="button"
         onClick={() => onSelect(row.id, selectedLevel)}
-        className={`flex min-h-9 min-w-0 items-center gap-2 px-1 text-left text-[11px] transition-colors motion-reduce:transition-none sm:text-xs ${
+        className={`flex min-h-9 min-w-0 items-center gap-2 px-1 text-left text-xs transition-colors motion-reduce:transition-none sm:text-xs ${
           rowSelected ? "text-fg-primary" : "text-fg-muted hover:text-fg-secondary"
         }`}
         aria-label={`选择${row.label}，共${row.total}个核心节点`}
@@ -84,7 +84,7 @@ function KnowledgeCoverageMatrixRow({
         />
         <span className="min-w-0 truncate">{row.shortLabel}</span>
         {isDomainCoverageRow(row) && row.status === "preview" && (
-          <span className="text-fg-disabled hidden font-mono text-[8px] sm:inline">建设中</span>
+          <span className="text-fg-disabled hidden font-mono text-xs sm:inline">建设中</span>
         )}
       </button>
       {row.levels.map((count, index) => {
@@ -98,7 +98,7 @@ function KnowledgeCoverageMatrixRow({
             onClick={() => onSelect(row.id, level)}
             aria-pressed={selected}
             aria-label={`${row.label}，${KNOWLEDGE_STAGES[index]!.label}，${count}个核心节点`}
-            className="border-border-faint relative min-h-9 border font-mono text-[10px] transition-colors motion-reduce:transition-none"
+            className="border-border-faint relative min-h-9 border font-mono text-xs transition-colors motion-reduce:transition-none"
             style={{
               borderColor: selected ? row.color : undefined,
               color: count > 0 ? "var(--color-fg-primary)" : "var(--color-fg-disabled)",

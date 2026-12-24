@@ -1,5 +1,7 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import { CatalogAction } from "@/components/chrome/CatalogAction";
+import { PageHeader } from "@/components/chrome/PageHeader";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
 import VirtueRadar from "@/subjects/philosophy/components/visualizations/VirtueRadar";
 
 export const metadata: Metadata = {
@@ -9,22 +11,13 @@ export const metadata: Metadata = {
 
 export default function VirtueRadarPage() {
   return (
-    <div className="w-full px-6 py-12 sm:px-10 lg:px-16">
-      <header className="mb-8">
-        <p className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.42em] uppercase">
-          philosophy / concepts / virtue-radar
-        </p>
-        <h1 className="font-display text-fg-primary text-[2rem] font-semibold tracking-tight md:text-[2.4rem]">
-          美德<em className="text-accent-gold italic"> 雷达图</em>
-        </h1>
-        <p className="text-fg-secondary mt-3 max-w-2xl text-sm leading-relaxed">
-          亚里士多德认为每种美德都是两个极端之间的&ldquo;中庸&rdquo;——勇敢是鲁莽与怯懦之间的中道，慷慨是挥霍与吝啬之间的中道。
-          拖动滑块调整你在每对美德上的位置，与黄金中道对比。
-        </p>
-        <Link href="/philosophy/concepts/virtue" className="mt-3 inline-block underline">
-          阅读美德与中道
-        </Link>
-      </header>
+    <div className={PAGE_FRAME_CLASS}>
+      <PageHeader
+        domain="philosophy"
+        title="美德雷达"
+        description="亚里士多德认为每种美德都是两个极端之间的「中庸」——勇敢是鲁莽与怯懦之间的中道，慷慨是挥霍与吝啬之间的中道。拖动滑块调整你在每对美德上的位置，与黄金中道对比。"
+        actions={<CatalogAction href="/philosophy/concepts/virtue">阅读美德与中道</CatalogAction>}
+      />
 
       <VirtueRadar />
 

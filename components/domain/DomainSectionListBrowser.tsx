@@ -15,7 +15,12 @@ export type SectionListEntry = {
   excerpt: string;
   tags: readonly string[];
   category: string;
+  /** Short fact above the title: years, period, field. */
   info0?: string;
+  /** People or positions named on the card; searchable. */
+  people?: string;
+  /** Other names a reader may search by; never shown. */
+  keywords?: readonly string[];
 };
 
 export type SectionListBadge = {
@@ -24,18 +29,23 @@ export type SectionListBadge = {
   names: string;
 };
 
+const MAX_CHIPS = 7;
+
 export function DomainSectionListBrowser({
   domain,
   section,
   accent,
   entries,
   badges,
+  unit = "篇",
 }: {
   domain: string;
   section: string;
   accent: string;
   entries: SectionListEntry[];
   badges: Record<string, SectionListBadge>;
+  /** Counter word: 篇, 位, 个… */
+  unit?: string;
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
@@ -49,7 +59,16 @@ export function DomainSectionListBrowser({
     () =>
       entries.map((entry) => ({
         entry,
-        text: [entry.title, entry.titleEn, entry.excerpt, entry.category, ...entry.tags]
+        text: [
+          entry.title,
+          entry.titleEn,
+          entry.excerpt,
+          entry.category,
+          entry.info0,
+          entry.people,
+          ...entry.tags,
+          ...(entry.keywords ?? []),
+        ]
           .filter(Boolean)
           .join("\n")
           .toLowerCase(),
@@ -120,15 +139,21 @@ export function DomainSectionListBrowser({
     return groups;
   }, [index, query]);
   const grouped = [...matches].filter(([key]) => !category || key === category);
+  // Dozens of one-article categories would print a heading per card; name the
+  // category on the card instead and keep the filter.
+  const flat = categories.length > MAX_CHIPS && entries.length / categories.length < 3;
+  const shown: [string, SectionListEntry[]][] = flat
+    ? [["", grouped.flatMap(([, items]) => items)]]
+    : grouped;
   const visible = grouped.reduce((sum, [, items]) => sum + items.length, 0);
   const filtering = Boolean(query.trim() || category);
-  const showChips = categories.length <= 7;
+  const showChips = categories.length <= MAX_CHIPS;
 
   return (
     <div className="section-browser" style={{ "--section-accent": accent } as CSSProperties}>
       <div className="section-browser__tools">
         <div className="section-browser__search">
-          <label htmlFor="section-search">搜索本板块文章</label>
+          <label htmlFor="section-search">搜索本板块</label>
           <SearchQueryInput
             ref={input}
             id="section-search"
@@ -177,11 +202,11 @@ export function DomainSectionListBrowser({
                 {visible}/{entries.length}
               </span>
               <span className="sr-only">
-                显示 {visible} 篇，共 {entries.length} 篇
+                显示 {visible} {unit}，共 {entries.length} {unit}
               </span>
             </>
           ) : (
-            `共 ${entries.length} 篇`
+            `共 ${entries.length} ${unit}`
           )}
         </p>
         {filtering && visible > 0 && (
@@ -199,12 +224,14 @@ export function DomainSectionListBrowser({
           />
         )}
       </div>
-      {grouped.map(([name, items]) => (
+      {shown.map(([name, items]) => (
         <section key={name} className="section-browser__group">
-          {categories.length > 1 && (
+          {categories.length > 1 && !flat && (
             <div className="section-browser__heading">
               <h2>{name}</h2>
-              <span>{items.length} 篇</span>
+              <span>
+                {items.length} {unit}
+              </span>
             </div>
           )}
           <ul className="section-browser__entries">
@@ -221,14 +248,19 @@ export function DomainSectionListBrowser({
                       if (isPlainSearchLinkClick(event)) writeFilters(query, category);
                     }}
                   >
-                    {entry.info0 && <span className="section-browser__info">{entry.info0}</span>}
+                    {(flat || entry.info0) && (
+                      <span className="section-browser__info">
+                        {[flat && entry.category, entry.info0].filter(Boolean).join(" · ")}
+                      </span>
+                    )}
                     <h3 id={`entry-${entry.slug}`}>{entry.title}</h3>
                     {entry.titleEn && (
                       <p lang="en" className="section-browser__en">
                         {entry.titleEn}
                       </p>
                     )}
-                    <p className="section-browser__excerpt">{entry.excerpt}</p>
+                    {entry.people && <p className="section-browser__people">{entry.people}</p>}
+                    {entry.excerpt && <p className="section-browser__excerpt">{entry.excerpt}</p>}
                     {entry.tags.length > 0 && (
                       <p className="section-browser__tags">{entry.tags.slice(0, 3).join(" · ")}</p>
                     )}

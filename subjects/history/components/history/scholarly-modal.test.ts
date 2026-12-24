@@ -141,9 +141,6 @@ describe("history lecture dialog focus", () => {
     const trigger = screen.getByRole("button", { name: /农业革命/ });
     expect(trigger.textContent).toContain("9页");
     expect(screen.getByRole("button", { name: /启蒙运动/ }).textContent).toContain("2页");
-    expect(document.querySelector(".scholarly-header .section-sub")?.textContent).toContain(
-      "按主题分节"
-    );
     trigger.focus();
     trigger.click();
     const modeToggle = await screen.findByRole("button", { name: "分页阅读" });

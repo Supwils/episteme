@@ -36,14 +36,3 @@ export function getAllMathParadoxes(): MathParadox[] {
   cachedParadoxes = loadAllContent(PARADOXES_DIR, paradoxBySlugCache, toParadox);
   return cachedParadoxes;
 }
-
-export function getMathParadoxesByField(): Record<string, MathParadox[]> {
-  const all = getAllMathParadoxes();
-  const grouped: Record<string, MathParadox[]> = {};
-  for (const paradox of all) {
-    const field = paradox.field || "其他";
-    if (!grouped[field]) grouped[field] = [];
-    grouped[field].push(paradox);
-  }
-  return grouped;
-}

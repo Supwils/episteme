@@ -11,7 +11,7 @@ afterEach(cleanup);
 function translate(text: string): string {
   fireEvent.change(screen.getByPlaceholderText("输入中文..."), { target: { value: text } });
   fireEvent.click(screen.getByRole("button", { name: "翻译" }));
-  const label = screen.getByText("输出 · Output");
+  const label = screen.getByText("输出", { selector: "p" });
   return label.nextElementSibling?.textContent ?? "";
 }
 

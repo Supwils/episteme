@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { withCanonicalPath } from "@/lib/article-canonical";
+import { PageHeader } from "@/components/chrome/PageHeader";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
 import { EcosystemEnergyFlow } from "@/subjects/life-science/components/visualizations/EcosystemEnergyFlow";
 import { FoodWeb } from "@/subjects/life-science/components/visualizations/FoodWeb";
 
@@ -14,15 +16,12 @@ export const metadata: Metadata = withCanonicalPath("/life-science/food-web", {
 
 export default function FoodWebPage() {
   return (
-    <div className="mx-auto w-full max-w-[90rem] min-w-0 px-5 py-10 sm:px-10 sm:py-16 lg:px-16">
-      <header className="border-border-faint mb-8 border-b pb-8 sm:mb-12">
-        <h1 className="font-display text-fg-primary text-[2.4rem] leading-tight tracking-tight md:text-[3.2rem]">
-          生态<em className="text-accent-green italic">食物网</em>
-        </h1>
-        <p className="text-fg-secondary mt-3 max-w-2xl text-sm leading-relaxed">
-          在林地、南大洋和草原中选择一个类群。移除它，再检查消费者还有哪些食物来源。
-        </p>
-      </header>
+    <div className={PAGE_FRAME_CLASS}>
+      <PageHeader
+        domain="life-science"
+        title="食物网"
+        description="在林地、南大洋和草原中选一个类群，移除它，再看哪些消费者还有别的食物。"
+      />
       <section className="mb-12" aria-labelledby="food-web-simulation">
         <h2
           id="food-web-simulation"
@@ -51,7 +50,7 @@ export default function FoodWebPage() {
             </p>
             <a
               href="https://doi.org/10.1046/j.1461-0248.2002.00354.x"
-              className="text-accent-green focus-visible:outline-accent-green mt-2 inline-flex min-h-9 items-center text-xs underline underline-offset-4 focus-visible:outline-2"
+              className="text-accent-green focus-visible:outline-accent-green mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4 focus-visible:outline-2"
             >
               Dunne 等的食物网删除实验
             </a>
@@ -66,7 +65,7 @@ export default function FoodWebPage() {
             </p>
             <Link
               href="#energy-budget"
-              className="text-accent-green focus-visible:outline-accent-green mt-2 inline-flex min-h-9 items-center text-xs underline underline-offset-4 focus-visible:outline-2"
+              className="text-accent-green focus-visible:outline-accent-green mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4 focus-visible:outline-2"
             >
               打开能量收支算例
             </Link>

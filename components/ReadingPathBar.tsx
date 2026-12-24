@@ -90,9 +90,7 @@ function ActiveReadingPathBar({ path, step }: { path: ReadingPath; step: number 
               <Chevron dir="prev" />
             </span>
             <span className="hidden min-w-0 flex-col sm:flex">
-              <span className="text-[10px] tracking-wider text-[var(--muted)] uppercase">
-                上一篇
-              </span>
+              <span className="text-xs text-[var(--muted)]">上一篇</span>
               <span className="truncate text-[13px] text-[var(--muted)] group-hover:text-[var(--foreground)]">
                 {prev.title}
               </span>
@@ -111,7 +109,7 @@ function ActiveReadingPathBar({ path, step }: { path: ReadingPath; step: number 
           </span>
           <span
             aria-hidden="true"
-            className="flex items-center gap-1.5 text-[11px] text-[var(--muted)] tabular-nums"
+            className="flex items-center gap-1.5 text-xs text-[var(--muted)] tabular-nums"
           >
             <span>{step}</span>
             <span className="h-1 w-16 overflow-hidden rounded-full bg-[var(--hover-bg)]">
@@ -130,9 +128,7 @@ function ActiveReadingPathBar({ path, step }: { path: ReadingPath; step: number 
             className="group flex min-w-0 flex-1 items-center justify-end gap-2 rounded-xl px-3 py-2 text-right transition-colors hover:bg-[var(--hover-bg)]"
           >
             <span className="hidden min-w-0 flex-col items-end sm:flex">
-              <span className="text-[10px] tracking-wider text-[var(--muted)] uppercase">
-                下一篇
-              </span>
+              <span className="text-xs text-[var(--muted)]">下一篇</span>
               <span className="truncate text-[13px] text-[var(--muted)] group-hover:text-[var(--foreground)]">
                 {next.title}
               </span>
@@ -147,7 +143,7 @@ function ActiveReadingPathBar({ path, step }: { path: ReadingPath; step: number 
             className="flex flex-1 items-center justify-end gap-2 rounded-xl px-3 py-2 text-right transition-colors hover:bg-[var(--hover-bg)]"
           >
             <span className="flex min-w-0 flex-col items-end">
-              <span className="text-[11px] tracking-wide text-[var(--muted)]">最后一章</span>
+              <span className="text-xs text-[var(--muted)]">最后一章</span>
               <span className="text-brass-ink text-[13px] font-medium">接着读</span>
             </span>
           </Link>
@@ -174,7 +170,7 @@ function ReadingPathInvite({
         className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--nav-border)] bg-[var(--nav-bg)] px-3 py-2 backdrop-blur-md"
         style={{ boxShadow: "var(--card-shadow)" }}
       >
-        <p className="text-[11px] tracking-wide text-[var(--muted)]">这篇也在阅读路线里</p>
+        <p className="text-xs text-[var(--muted)]">这篇也在阅读路线里</p>
         {chapters.map((chapter) => (
           <ReadingPathJoinLink
             key={chapter.path.slug}
@@ -197,7 +193,7 @@ function ReadingPathInvite({
         ))}
         <Link
           href="/read"
-          className="ml-auto text-[11px] tracking-wide text-[var(--muted)] hover:text-[var(--foreground)]"
+          className="ml-auto text-xs text-[var(--muted)] hover:text-[var(--foreground)]"
         >
           全部路线
         </Link>

@@ -11,7 +11,7 @@
   },
   "/anthropology/comparison-and-ethics/fieldnotes-and-representation": {
     "t": "田野笔记与再现",
-    "e": "用一则虚构会议区分所见、转述与推论，再对照马林诺夫斯基的档案目录与格尔茨发表的斗鸡记录，辨认不同材料能支持哪些结论。",
+    "e": "笔记里写着“她没有回答”，能不能改成“她不愿合作”？从一则虚构的会议记录出发，区分所见、转述与推论，再对照马林诺夫斯基的档案与格尔茨的斗鸡论文，看不同材料能支持哪些结论。",
     "d": "anthropology"
   },
   "/anthropology/comparison-and-ethics/informed-consent-in-ethnography": {
@@ -76,7 +76,7 @@
   },
   "/anthropology/culture-and-method/what-is-culture": {
     "t": "什么是文化",
-    "e": "从泰勒的习得范畴、博厄斯的纹样案例到命名传递实验，理解人类学怎样用文化概念比较做法、解释意义和检验历史。",
+    "e": "说“这是他们的文化”，到底说明了什么？从泰勒的定义、博厄斯的纹样到柯比的人工语言实验，看人类学怎样用文化概念比较做法、理解行动的意义，并追查做法怎样形成。",
     "d": "anthropology"
   },
   "/anthropology/frontier/ancient-dna-and-identity-claims": {
@@ -121,7 +121,7 @@
   },
   "/anthropology/kinship-and-exchange/kinship-terminology": {
     "t": "亲属称谓",
-    "e": "从伯叔、堂表与谱系路径出发，对照摩尔根的塞内卡记录、克罗伯的英语词表和 Kinbank 数据，厘清称谓、婚配与照护各需要什么证据。",
+    "e": "为什么汉语要分伯父、叔父、舅舅，英语却常用一个 uncle？从谱系路径出发，对照摩尔根的塞内卡记录、克罗伯的英语词表和 Kinbank 数据，说明称谓能告诉我们什么，又不能替代哪些证据。",
     "d": "anthropology"
   },
   "/anthropology/kinship-and-exchange/marriage-and-household": {
@@ -141,7 +141,7 @@
   },
   "/anthropology/material-culture/a-childs-sock-in-twelve-stripes": {
     "t": "埃及出土的一只童袜，多少种颜色要用多少种染料？",
-    "e": "大脚趾有个单独的小口袋，两道绿色却有不同的来历。沿一只出自城市垃圾堆的左脚袜，数线圈、比条纹，再找显微镜下没能确认的那一点黄。",
+    "e": "埃及古城安提诺波利斯的垃圾堆里，出土过一只有十二道条纹的左脚童袜。条纹有六七种颜色，是否就用了六七种染料？沿着线圈、条纹和显微镜下的纤维，看研究者怎样寻找答案，又有哪些问题仍未解决。",
     "d": "anthropology"
   },
   "/anthropology/material-culture/chaine-operatoire-is-a-sequence": {
@@ -150,8 +150,8 @@
     "d": "anthropology"
   },
   "/anthropology/material-culture/cloth-and-value": {
-    "t": "织物与价值",
-    "e": "同一匹布在集市上有报价，在谱系里却可能是“不能卖的那一件”。韦纳与施奈德 1989 年编的 Cloth and Human Experience，把布写成显示等级、缠裹死者、在赠与中被留下的社会经验。",
+    "t": "织物与价值：为什么有些布能卖，有些布不能",
+    "e": "一块布在集市上有价钱，在家族里却可能是绝不能卖的那一件。特罗布里恩的葬礼交换、印加国家的织物、加纳的肯特布和乌干达的树皮布，说明人们怎样用布确认身份、悼念死者、维系权力，又为什么会为它的归属争论。",
     "d": "anthropology"
   },
   "/anthropology/material-culture/cochiti-storyteller-children-around-one-voice": {
@@ -165,8 +165,8 @@
     "d": "anthropology"
   },
   "/anthropology/material-culture/landscape-and-dwelling": {
-    "t": "景观与居住",
-    "e": "英戈尔德 1993 年提出“任务景观”：地方是由同时进行的路径、工作与注视织成的，而不是先有空地再盖房。蒂利 1994 年的景观现象学是另一派解释，不是可用来定位的坐标表。",
+    "t": "景观与居住：一片土地怎样变成人们生活的地方",
+    "e": "一片田野在画家眼里是风景，在割麦人眼里是活计，在官员眼里是地块。英戈尔德认为，地方由人们日复一日的劳动和走动形成；蒂利主张亲自走进去体会。这篇讲两种看法各说了什么，又受到哪些批评。",
     "d": "anthropology"
   },
   "/anthropology/material-culture/marshallese-stick-charts-before-sea": {
@@ -175,8 +175,8 @@
     "d": "anthropology"
   },
   "/anthropology/material-culture/museums-and-collections": {
-    "t": "博物馆与收藏",
-    "e": "大英博物馆由 1753 年立法创立，凯布朗利博物馆 2006 年开馆。本尼特 1995 年把博物馆写成十九世纪的治理装置；本条把贝宁远征、NAGPRA 与当代归还放回机构的年表。",
+    "t": "博物馆与收藏：展柜里的东西是怎样来的",
+    "e": "博物馆里的许多藏品，来自战争、殖民、收购和传教。从大英博物馆的创立、1897 年贝宁王宫遭劫，到今天的归还与美国的原住民遗骸归还法，这篇讲物怎样进入展柜，谁能决定它的去留，以及归还为什么不只是把东西送回去。",
     "d": "anthropology"
   },
   "/anthropology/material-culture/pot-biography-evidence-casebook": {
@@ -220,8 +220,8 @@
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/cities-and-early-states": {
-    "t": "城市与早期国家",
-    "e": "乌鲁克、蒙阿尔班、大津巴布韦与卡霍基亚各自挑战“城市出现、国家随之出现”的说法。大津巴布韦在十一至十五世纪已是区域中心，殖民当局却曾把建造者归给腓尼基人。",
+    "t": "城市与早期国家：四座古城，四种不同的道路",
+    "e": "有了城市，就一定会有国王、文字和官僚吗？乌鲁克、蒙阿尔班、大津巴布韦和卡霍基亚各有不同的答案。这篇讲考古学家怎样从墙基、陶碗和泥板推断古代社会，也讲殖民者怎样否认非洲人和美洲原住民建造了它们。",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/collapse-and-resilience": {
@@ -236,12 +236,12 @@
   },
   "/anthropology/prehistory-and-archaeology/human-dispersals-and-fossils": {
     "t": "人类扩散与化石",
-    "e": "杰贝尔伊尔胡德化石约 31.5 万年，奥莫基比什的 Omo I 经 2022 年再测年约 23 万年前后。“走出非洲”是把化石形态、地层年代与基因组放上同一张桌的研究纲领，会被新证据改写。",
+    "e": "智人的早期化石散布在非洲各地，年代约 30 万至 20 万年前；后来一部分人群走出非洲，并与尼安德特人、丹尼索瓦人有过混血。这幅图景由化石、测年和古 DNA 共同拼成，至今仍在修改。",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/stratigraphy-and-context": {
     "t": "地层与出土情境",
-    "e": "从旧地面、坑界面和填土的模拟案卷出发，对照真实发掘中的地层编号与钱币记录，读懂哈里斯矩阵、日期上下界和二次堆积。",
+    "e": "埋得更深的东西一定更早吗？从坑底一枚旧钱币出发，用旧地面、坑和填土的自拟案卷，对照真实发掘报告，读懂地层先后、哈里斯矩阵、日期的上下界和器物怎样进入土层。",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/sweet-track-timber-path": {
@@ -261,12 +261,12 @@
   },
   "/anthropology/urban-and-heritage/anthropology-of-the-contemporary": {
     "t": "当代人类学",
-    "e": "拉比诺 2008 年的《标记时间》把正在成形的实验室、伦理委员会、专利与治理技术当作民族志对象。“当代”在这里是一种问题化方式，不是“最近发生的事”。",
+    "e": "拉比诺 2008 年的《标记时间》提出，正在成形的实验室、伦理委员会、专利和治理技术都可以成为民族志的研究对象。这里的“当代”指一种提问方式，与事情发生得早晚无关。",
     "d": "anthropology"
   },
   "/anthropology/urban-and-heritage/applied-anthropology": {
     "t": "应用人类学",
-    "e": "1946 年出版的《菊与刀》来自战时美国政府资助的远方文化研究。应用人类学从一开始就可以服务社区，也可以服务国家，差别写在委托方、资金与交付文本上。",
+    "e": "应用人类学把田野调查的本领用到公共卫生、发展项目和诉讼里。1946 年的《菊与刀》就来自战时美国政府资助的研究。同样的方法可以服务社区，也可以服务国家，所以要先弄清谁付钱、谁读报告、谁承担后果。",
     "d": "anthropology"
   },
   "/anthropology/urban-and-heritage/heritage-and-unesco": {
@@ -276,7 +276,7 @@
   },
   "/anthropology/urban-and-heritage/nagpra-and-repatriation": {
     "t": "NAGPRA 与归还",
-    "e": "分清NAGPRA的机构与对象、文化联系、清册期限及研究同意，再沿古人归还、史密森尼与UNDRIP比较不同制度路径，理解证据和权利怎样进入具体程序。",
+    "e": "博物馆里的祖先遗骸和仪式物品，谁有权要求归还？本篇介绍美国的 NAGPRA：它管哪些机构和对象，怎样判断文化联系，有哪些步骤和期限，再用“古人”案例、史密森尼和 UNDRIP 说明不同的制度路径。",
     "d": "anthropology"
   },
   "/anthropology/urban-and-heritage/urban-anthropology": {

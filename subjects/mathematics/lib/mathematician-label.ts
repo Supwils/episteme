@@ -4,8 +4,8 @@ import { getMathematicianBySlug } from "./mathematicians";
 
 const HAN = /[一-鿿]/;
 
-// People cited on a theorem who have no mathematician page. The string is the
-// name that theorem already uses; the frontmatter slug stays the entity id.
+// People cited on a theorem or dialogue who have no mathematician page. The
+// string is the name that article already uses; the frontmatter slug stays the entity id.
 const LABEL_WITHOUT_PAGE: Record<string, string> = {
   appel: "阿佩尔",
   banach: "巴拿赫",
@@ -15,6 +15,8 @@ const LABEL_WITHOUT_PAGE: Record<string, string> = {
   brouwer: "布劳威尔",
   cantor: "康托尔",
   cook: "库克",
+  dalembert: "达朗贝尔",
+  fibonacci: "斐波那契",
   green: "格林",
   hadamard: "阿达马",
   kolmogorov: "柯尔莫哥洛夫",

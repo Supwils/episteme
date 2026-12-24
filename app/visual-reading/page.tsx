@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  PAGE_FRAME_CLASS,
+  PAGE_LEDE_CLASS,
+  PAGE_TITLE_CLASS,
+} from "@/components/chrome/page-frame";
 import { CUISINE_VISUAL_LINKS, visualLinksForDomain } from "@/content/visual-reading";
 import { getClustersWithDomains } from "@/lib/domain-clusters";
 import { DOMAIN_IDENTITIES } from "@/lib/domain-identity";
@@ -21,10 +26,10 @@ export default function VisualReadingPage() {
     DOMAIN_IDENTITIES.filter((domain) => visualLinksForDomain(domain.id).length)
   );
   return (
-    <div className={styles.shell}>
-      <header className={styles.intro}>
-        <h1>看图与动手</h1>
-        <p>
+    <div className={PAGE_FRAME_CLASS}>
+      <header className="mb-7">
+        <h1 className={PAGE_TITLE_CLASS}>看图与动手</h1>
+        <p className={PAGE_LEDE_CLASS}>
           同一张图可以引出一个很具体的问题。沿着原始观测、数据和结构图先做一次判断，再回正文看证据能支持到哪里。
         </p>
       </header>

@@ -19,17 +19,19 @@ type Indicator = { left: number; width: number } | null;
 /**
  * The one header every subject shares (rendered through the server shell
  * components/chrome/DomainHeader, which resolves this subject's `nav` and
- * supplies the domain seal as `mark`).
- * Layout: back-to-platform · seal + subject name · tabs · 更多 · 全部领域 ·
- * search · theme. The tabs never wrap: they scroll sideways with edge fades,
+ * supplies the 格致 seal as `brandMark` and the domain seal as `mark`).
+ * Layout: 格致 seal (home, the same corner as the portal header) · domain seal +
+ * subject name · tabs · 更多 · 全部领域 · search · theme. The tabs never wrap: they scroll sideways with edge fades,
  * and one indicator slides to the active tab instead of each tab painting its
  * own pill.
  */
 export function SubjectHeader({
   nav: config,
+  brandMark,
   mark,
 }: {
   nav: SubjectNavConfig;
+  brandMark?: React.ReactNode;
   mark?: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -79,20 +81,11 @@ export function SubjectHeader({
   const { home, label, accent, items } = config;
   const onHome = pathname === home;
 
-  // On an immersive splash home the header would cover the splash's own top
-  // chrome — hide it there, but keep it on every sub-page.
-  if (onHome && config.immersiveHome) return null;
-
   const moreGroup: NavGroup | null = config.more
     ? {
         label: "更多",
-        en: "More",
         sections: [
-          {
-            label: "更多",
-            en: "More",
-            items: config.more.map((item) => ({ ...item, en: "", color: accent })),
-          },
+          { label: "更多", items: config.more.map((item) => ({ ...item, color: accent })) },
         ],
       }
     : null;
@@ -112,22 +105,10 @@ export function SubjectHeader({
         <Link
           href="/"
           aria-label="返回首页"
-          className="text-fg-secondary hover:text-fg-primary flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 text-[12px] transition-colors"
+          className="text-fg-secondary hover:text-fg-primary flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 text-sm transition-colors"
         >
-          <svg
-            width="13"
-            height="13"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden
-          >
-            <path d="M10 12L6 8l4-4" />
-          </svg>
-          <span className="hidden sm:inline">首页</span>
+          {brandMark}
+          <span className="font-display hidden font-semibold xl:inline">格致</span>
         </Link>
 
         <span aria-hidden className="bg-border-subtle h-4 w-px shrink-0" />

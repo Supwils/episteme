@@ -9,7 +9,9 @@ const motionPreference = vi.hoisted(() => ({ reduce: false }));
 vi.mock("framer-motion", async (importOriginal) => ({
   ...(await importOriginal<typeof import("framer-motion")>()),
   AnimatePresence: ({ children }: { children: ReactNode }) => children,
-  useReducedMotion: () => motionPreference.reduce,
+}));
+vi.mock("@/lib/use-prefers-reduced-motion", () => ({
+  usePrefersReducedMotion: () => motionPreference.reduce,
 }));
 
 afterEach(() => {

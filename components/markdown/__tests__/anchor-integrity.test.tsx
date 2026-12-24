@@ -26,7 +26,7 @@ describe("article fragment target integrity", () => {
     const { default: Article } = await import("@/app/computer-science/systems/[slug]/page");
     render(await Article({ params: Promise.resolve({ slug: "rust-borrow-checker" }) }));
     for (const [level, title] of [
-      [2, "三条规则，和它们各自负责排除的错误"],
+      [2, "三类规则，分别防止哪些错误"],
       [3, "所有权：谁负责释放"],
     ] as const) {
       const heading = screen.getByRole("heading", { name: title, level });

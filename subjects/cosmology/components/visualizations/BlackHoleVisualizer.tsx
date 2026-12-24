@@ -60,20 +60,18 @@ export function BlackHoleVisualizer({ className }: { className?: string }) {
       </p>
       <div className="border-border-faint bg-bg-near relative overflow-hidden border">
         <div className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
-          <span className="text-fg-muted font-mono text-[10px] tracking-[0.28em] uppercase">
-            黑洞可视化 · black hole
-          </span>
+          <span className="text-fg-secondary text-sm">黑洞可视化</span>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setPaused((value) => !value)}
-              className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary border px-3 py-1 font-mono text-[10px] motion-reduce:hidden"
+              className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary min-h-11 border px-3 py-1 text-xs motion-reduce:hidden"
             >
               {paused ? "继续旋转" : "暂停旋转"}
             </button>
             <button
               onClick={() => setShowLabels((prev) => !prev)}
-              className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary border px-3 py-1 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200"
+              className="border-border-subtle bg-bg-near hover:bg-bg-elevated text-fg-secondary min-h-11 border px-3 py-1 text-xs transition-colors duration-200"
             >
               {showLabels ? "隐藏标注" : "显示标注"}
             </button>
@@ -278,18 +276,18 @@ export function BlackHoleVisualizer({ className }: { className?: string }) {
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1.5">
               <span className="inline-block h-2.5 w-2.5 rounded-full bg-orange-500" />
-              <span className="text-fg-muted font-mono text-[9px]">事件视界</span>
+              <span className="text-fg-muted text-xs">事件视界</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="inline-block h-2.5 w-2.5 rounded-full bg-yellow-500" />
-              <span className="text-fg-muted font-mono text-[9px]">光子球</span>
+              <span className="text-fg-muted text-xs">光子球</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="inline-block h-2.5 w-2.5 rounded-full bg-red-500" />
-              <span className="text-fg-muted font-mono text-[9px]">吸积盘</span>
+              <span className="text-fg-muted text-xs">吸积盘</span>
             </div>
           </div>
-          <span className="text-fg-disabled font-mono text-[9px]">非旋转、无电荷模型</span>
+          <span className="text-fg-disabled text-xs">非旋转、无电荷模型</span>
         </div>
       </div>
 
@@ -305,19 +303,19 @@ export function BlackHoleVisualizer({ className }: { className?: string }) {
       </p>
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="border-border-faint bg-bg-near border p-3">
-          <p className="text-fg-muted font-mono text-[9px]">事件视界</p>
+          <p className="text-fg-muted text-xs">事件视界</p>
           <p className="text-fg-primary font-mono text-sm">r_s = 2GM/c²</p>
-          <p className="text-fg-disabled mt-1 text-[10px]">光无法逃逸的边界</p>
+          <p className="text-fg-disabled mt-1 text-xs">光无法逃逸的边界</p>
         </div>
         <div className="border-border-faint bg-bg-near border p-3">
-          <p className="text-fg-muted font-mono text-[9px]">光子球</p>
+          <p className="text-fg-muted text-xs">光子球</p>
           <p className="text-fg-primary font-mono text-sm">r = 1.5 r_s</p>
-          <p className="text-fg-disabled mt-1 text-[10px]">圆形光子轨道不稳定</p>
+          <p className="text-fg-disabled mt-1 text-xs">圆形光子轨道不稳定</p>
         </div>
         <div className="border-border-faint bg-bg-near border p-3">
-          <p className="text-fg-muted font-mono text-[9px]">引力透镜</p>
+          <p className="text-fg-muted text-xs">引力透镜</p>
           <p className="text-fg-primary font-mono text-sm">光线弯曲</p>
-          <p className="text-fg-disabled mt-1 text-[10px]">时空弯曲导致的光偏折</p>
+          <p className="text-fg-disabled mt-1 text-xs">时空弯曲导致的光偏折</p>
         </div>
       </div>
     </div>

@@ -26,7 +26,7 @@ export function CrossDomainBadge({ url }: { url: string }) {
   const names = crossDomain.map((g) => g.label).join("、");
 
   return (
-    <p className="text-fg-disabled relative flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em]">
+    <p className="text-fg-disabled relative flex items-center gap-1.5 text-xs">
       <span aria-hidden className="flex items-center gap-1">
         {crossDomain.slice(0, MAX_DOTS).map((group) => (
           <span

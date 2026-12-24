@@ -153,7 +153,7 @@ function OpennessSlider({
         step={1}
         value={openness}
         aria-label="开放度"
-        aria-valuetext={`开放度 ${openness}。示意刻度，不是调查百分比`}
+        aria-valuetext={`开放度 ${openness}`}
         aria-describedby="mobility-openness-hint"
         onChange={(event) => onChange(clampOpenness(Number(event.target.value)))}
         className="w-full"

@@ -86,7 +86,7 @@ export function KnowledgeTargetSearch({
 
   return (
     <div className="relative">
-      <div className="text-fg-muted mb-1.5 flex min-h-4 items-center justify-between gap-2 text-[10px]">
+      <div className="text-fg-muted mb-1.5 flex min-h-4 items-center justify-between gap-2 text-xs">
         <label htmlFor={`${listboxId}-input`}>
           搜索全部知识节点{filterParts.length > 0 ? ` · ${filterParts.join(" / ")}` : ""}
         </label>
@@ -199,12 +199,12 @@ export function KnowledgeTargetSearch({
                   />
                   <span className="min-w-0 flex-1">
                     <span className="text-fg-primary block truncate text-xs">{result.label}</span>
-                    <span className="text-fg-muted mt-0.5 block truncate text-[10px]">
+                    <span className="text-fg-muted mt-0.5 block truncate text-xs">
                       {result.domainLabel} · L{result.level} · 锚点 {result.anchorLabel}
                       {result.candidateCount > 1 ? ` · ${result.candidateCount}条等距来路` : ""}
                     </span>
                   </span>
-                  <span className="text-fg-disabled shrink-0 font-mono text-[9px]">
+                  <span className="text-fg-disabled shrink-0 font-mono text-xs">
                     {confidence.label}
                   </span>
                 </button>

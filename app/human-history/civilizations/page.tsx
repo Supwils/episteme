@@ -1,5 +1,7 @@
 import "../styles/pages/civilizations.css";
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/chrome/PageHeader";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
 import { HistoryVisualization } from "../components/HistoryVisualization";
 import CivilizationsClient from "./CivilizationsClient";
 
@@ -15,13 +17,16 @@ export const metadata: Metadata = {
 };
 
 export default function CivilizationsPage() {
-  // The interactive client renders no heading, so the page supplies one for outline and search.
   return (
-    <>
-      <h1 className="sr-only">文明对比</h1>
+    <div className={PAGE_FRAME_CLASS}>
+      <PageHeader
+        domain="human-history"
+        title="文明对比"
+        description="最多选择三个文明，用雷达图对照它们的军事、经济、文化、技术、疆域和存续时长。"
+      />
       <HistoryVisualization view="civilizations">
         <CivilizationsClient />
       </HistoryVisualization>
-    </>
+    </div>
   );
 }

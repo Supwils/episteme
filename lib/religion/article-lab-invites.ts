@@ -3,25 +3,25 @@ import type { LabInviteData } from "@/lib/lab-invite";
 const RITUAL: LabInviteData = {
   href: "/religion/ritual-lab",
   label: "仪式结构实验室",
-  tease: "用分离—阈限—聚合看一场公开仪礼。不是操作手册。",
+  tease: "看毕业典礼、婚礼和朝圣怎样遵循相同的三步。",
 };
 
 const MAP: LabInviteData = {
   href: "/religion/world-map",
   label: "世界宗教示意地图",
-  tease: "点一条传统，看它被放在哪条历史带子上。",
+  tease: "选一个时期，看各地有哪些宗教传统。",
 };
 
 const CANON: LabInviteData = {
   href: "/religion/canon-comparator",
   label: "经典开篇比较器",
-  tease: "并置三段公有领域起句，看宇宙论怎样被写成句子。",
+  tease: "并排读三部经典的开头，看它们怎样讲述世界。",
 };
 
 const SECULAR: LabInviteData = {
   href: "/religion/secularization-chart",
   label: "世俗化指标示意",
-  tease: "切换参与、认同与制度席位。同一句「宗教在消退」测的往往不是同一件事。",
+  tease: "参加活动、自称信教、制度地位，三项指标常常不同步。",
 };
 
 const BY_SLUG: Record<string, LabInviteData> = {

@@ -331,7 +331,7 @@ export const DOMAINS = DOMAIN_IDENTITIES.map((domain) => ({
   titleEn: domain.titleEn,
   description: domain.description,
   stats: domain.stats,
-  question: "question" in domain ? domain.question : undefined,
+  question: domain.question,
   icon: DOMAIN_ICONS[domain.id],
   ...domainAccent(domain.cluster),
 }));

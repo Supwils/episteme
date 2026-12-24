@@ -59,7 +59,7 @@ export default function PhysicsHomePage() {
   return (
     <DomainLanding
       domain="universe-physics"
-      lede="从经典力学到量子场论，探索支配宇宙的物理定律——力学、电磁学、热力学、相对论与量子力学。"
+      lede="力学、电磁学、热学、相对论与量子力学。每个概念都从看得见的现象讲起，许多实验可以在页面上亲手做一遍。"
       sections={sections}
     >
       <EraStrip

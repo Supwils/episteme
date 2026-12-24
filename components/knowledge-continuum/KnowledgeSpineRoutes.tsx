@@ -154,9 +154,9 @@ export function DesktopSpineGrid({
           style={{ gridTemplateColumns: "minmax(118px,0.7fr) repeat(5,minmax(150px,1fr))" }}
           data-testid="spine-atlas-grid"
         >
-          <span className="text-fg-disabled px-2 pb-1 font-mono text-[9px]">学科主干</span>
+          <span className="text-fg-disabled px-2 pb-1 font-mono text-xs">学科主干</span>
           {KNOWLEDGE_STAGES.map((stage) => (
-            <span key={stage.id} className="text-fg-muted px-2 pb-1 text-[9px]">
+            <span key={stage.id} className="text-fg-muted px-2 pb-1 text-xs">
               L{stage.id} · {stage.shortLabel}
             </span>
           ))}
@@ -173,7 +173,7 @@ export function DesktopSpineGrid({
               }
             >
               <span className="text-fg-primary block text-xs font-medium">{row.domainLabel}</span>
-              <span className="text-fg-disabled mt-1 block truncate text-[9px]">{row.title}</span>
+              <span className="text-fg-disabled mt-1 block truncate text-xs">{row.title}</span>
             </button>,
             ...row.steps.map((step) => {
               const active = row.domainId === selectedDomainId && step.level === selectedLevel;
@@ -205,7 +205,7 @@ export function DesktopSpineGrid({
                           : undefined
                     }
                   >
-                    <span className="text-fg-muted flex items-center gap-1.5 font-mono text-[8px]">
+                    <span className="text-fg-muted flex items-center gap-1.5 font-mono text-xs">
                       <span
                         className="h-1.5 w-1.5 shrink-0"
                         style={{ backgroundColor: step.evidenceColor }}
@@ -213,7 +213,7 @@ export function DesktopSpineGrid({
                       />
                       L{step.level} · {step.evidenceLabel}
                     </span>
-                    <span className="text-fg-secondary mt-1 line-clamp-2 block text-[10px] leading-4">
+                    <span className="text-fg-secondary mt-1 line-clamp-2 block text-xs leading-4">
                       {step.label}
                     </span>
                   </button>
@@ -241,7 +241,7 @@ export function MobileSpineRoute({
 }) {
   return (
     <div className="px-4 py-5 sm:px-6 lg:hidden">
-      <label className="text-fg-muted block text-[10px]" htmlFor="spine-atlas-domain">
+      <label className="text-fg-muted block text-xs" htmlFor="spine-atlas-domain">
         选择学科主干
       </label>
       <select
@@ -284,7 +284,7 @@ export function MobileSpineRoute({
                 className="border-border-faint bg-bg-deep min-h-14 w-full border px-3 py-2 text-left transition-colors motion-reduce:transition-none"
                 style={active ? { borderColor: selectedRow.domainColor } : undefined}
               >
-                <span className="text-fg-muted flex items-center gap-1.5 font-mono text-[8px]">
+                <span className="text-fg-muted flex items-center gap-1.5 font-mono text-xs">
                   <span
                     className="h-1.5 w-1.5 shrink-0"
                     style={{ backgroundColor: step.evidenceColor }}
@@ -292,7 +292,7 @@ export function MobileSpineRoute({
                   />
                   L{step.level} · {step.evidenceLabel}
                 </span>
-                <span className="text-fg-secondary mt-1 block text-[11px]">{step.label}</span>
+                <span className="text-fg-secondary mt-1 block text-xs">{step.label}</span>
               </button>
             </li>
           );

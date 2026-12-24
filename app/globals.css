@@ -635,70 +635,14 @@ body:has(.reading-path-bar--active) .scroll-to-top {
    media query above. */
 /* ═══════════════════════════════════════════════════════════════════════
    MOTION LAYER — "the instrument wakes up".
-   Three reusable signatures shared by the portal, engine domains and the
-   article shell: (1) a pointer-tracking lens on card grids, (2) line-work
-   that draws itself in, (3) fold-gated reveals. Everything degrades to the
+   Two reusable signatures shared by the portal, engine domains and the
+   article shell: fold-gated reveals and line-work that draws itself in.
+   Everything degrades to the
    static final state under prefers-reduced-motion (global rule above) and
    nothing here hides server markup before JS adds `html.motion-ok`.
    ═══════════════════════════════════════════════════════════════════════ */
 
-/* ── 1. Lens: radial wash + border light following --mx/--my ─────────── */
-[data-spotlight] {
-  --mx: 50%;
-  --my: 50%;
-  --spot: var(--domain-color, var(--accent, var(--color-accent-gold)));
-  isolation: isolate;
-}
-
-[data-spotlight]::before,
-[data-spotlight]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Wash sits between the card background and its content. */
-[data-spotlight]::before {
-  z-index: -1;
-  background: radial-gradient(
-    280px circle at var(--mx) var(--my),
-    color-mix(in srgb, var(--spot) 13%, transparent),
-    transparent 62%
-  );
-}
-
-/* 1px ring lit only near the pointer — a hairline that responds. */
-[data-spotlight]::after {
-  padding: 1px;
-  background: radial-gradient(
-    240px circle at var(--mx) var(--my),
-    color-mix(in srgb, var(--spot) 78%, transparent),
-    transparent 72%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  [data-spotlight]:hover::before,
-  [data-spotlight]:hover::after,
-  [data-spotlight]:focus-visible::before,
-  [data-spotlight]:focus-visible::after {
-    opacity: 1;
-  }
-}
-
-/* ── 2. Reveal: opt-in via [data-reveal]; JS gates it with html.motion-ok ── */
+/* ── 1. Reveal: opt-in via [data-reveal]; JS gates it with html.motion-ok ── */
 html.motion-ok [data-reveal] {
   transition:
     opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
@@ -718,7 +662,7 @@ html.motion-ok [data-reveal]:not(.is-in) {
   }
 }
 
-/* ── 3. Line-work that draws itself in (pathLength="1" set by the motif) ── */
+/* ── 2. Line-work that draws itself in (pathLength="1" set by the motif) ── */
 @keyframes motifDraw {
   to {
     stroke-dashoffset: 0;

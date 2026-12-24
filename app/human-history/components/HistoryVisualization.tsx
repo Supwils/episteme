@@ -17,7 +17,9 @@ export function HistoryVisualization({ view, children }: { view: View; children:
           {labels[view]}
         </a>
       </p>
-      <div className="history-visual-interactive">{children}</div>
+      <div className="history-visual-interactive" data-view={view}>
+        {children}
+      </div>
       <noscript>
         <style>{".history-visual-interactive { display: none }"}</style>
       </noscript>

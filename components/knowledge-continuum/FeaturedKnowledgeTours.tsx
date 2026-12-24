@@ -9,9 +9,7 @@ export function FeaturedKnowledgeTours() {
       aria-labelledby="featured-spatial-tours-title"
     >
       <div>
-        <p className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-          cross-domain route
-        </p>
+        <p className="text-fg-disabled text-xs">cross-domain route</p>
         <h4
           id="featured-spatial-tours-title"
           className="text-fg-primary mt-1 text-sm font-semibold"
@@ -31,7 +29,7 @@ export function FeaturedKnowledgeTours() {
           >
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1" aria-label="途经学科">
               {tour.domains.map((domain, index) => (
-                <span key={domain.id} className="inline-flex items-center gap-1.5 text-[10px]">
+                <span key={domain.id} className="inline-flex items-center gap-1.5 text-xs">
                   <span
                     className="h-1.5 w-1.5"
                     style={{ backgroundColor: COVERAGE_DOMAIN_META[domain.id].color }}

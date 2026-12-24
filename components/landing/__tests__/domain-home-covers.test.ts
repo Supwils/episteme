@@ -31,7 +31,7 @@ it.each(DOMAIN_IDENTITIES)("renders the $id cover on the real subject homepage",
   expect(imageRights.loadImageRights(imageId)?.title).toBe("AI 生成示意图");
   expect(manifest.variants.map(({ width }) => width)).toEqual([640, 1280]);
   const html = renderToStaticMarkup(createElement(Page));
-  expect(html).toContain(`data-cover="${cover.layout}"`);
+  expect(html).toContain('data-cover="true"');
   expect(html).toContain(`/images/${imageId}-640.webp 640w, /images/${imageId}-1280.webp 1280w`);
   expect(html).toContain(`alt="${cover.alt}"`);
   expect(html).toContain(`href="${cover.href}"`);

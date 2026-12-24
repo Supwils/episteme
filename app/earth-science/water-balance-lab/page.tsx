@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import dynamic from "next/dynamic";
 import { EarthScienceLabDisclaimer, EarthScienceLabLinks } from "@/components/earth-science/lab-ui";
 
@@ -13,13 +14,15 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">水量平衡示意</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
+    <ToolPage
+      domain="earth-science"
+      title="水量平衡示意"
+      description={
+        <>
           先平一笔降水、蒸散发和径流的账，再把月末储下的水带进下一个月。两种情景的全年雨量相同，看看雨集中下时，实际蒸散和溢流会怎样变化。
-        </p>
-      </header>
+        </>
+      }
+    >
       <WaterBalanceLab />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
@@ -44,6 +47,6 @@ export default function Page() {
           items={[{ href: "/earth-science/concepts/water-cycle", label: "水循环" }]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

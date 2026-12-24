@@ -1,4 +1,3 @@
-import "../styles/pages/map.css";
 import { HistoryVisualization } from "../components/HistoryVisualization";
 import type { Metadata } from "next";
 import MapClient from "./MapClient";

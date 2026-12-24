@@ -43,7 +43,7 @@ const METRICS = {
 type Metric = (typeof METRICS)[DistanceMode];
 const DISTANCE_MODES = ["angular", "comoving", "luminosity"] as const;
 const choiceClass =
-  "border-border-subtle text-fg-secondary aria-pressed:border-fg-secondary aria-pressed:bg-bg-elevated aria-pressed:text-fg-primary min-h-9 rounded-full border px-3 text-xs";
+  "border-border-subtle text-fg-secondary aria-pressed:border-fg-secondary aria-pressed:bg-bg-elevated aria-pressed:text-fg-primary min-h-11 rounded-full border px-3 text-xs";
 
 function distanceText(mpc: number) {
   return mpc >= 1000 ? `${(mpc / 1000).toFixed(2)} Gpc` : `${mpc.toFixed(1)} Mpc`;
@@ -181,7 +181,7 @@ export function CosmologicalDistanceLab() {
           <span className="font-mono">{redshift.toFixed(2)}</span>
         </span>
         <input
-          className="min-h-9 w-full accent-current"
+          className="min-h-11 w-full accent-current"
           type="range"
           min="0"
           max={MAX_LAB_REDSHIFT}
@@ -251,7 +251,7 @@ export function CosmologicalDistanceLab() {
       <button
         type="button"
         onClick={() => void share()}
-        className="text-accent-blue hover:text-fg-primary mt-2 min-h-9 text-xs underline underline-offset-4"
+        className="text-accent-blue hover:text-fg-primary mt-2 min-h-11 text-xs underline underline-offset-4"
       >
         复制当前参数链接
       </button>
@@ -265,7 +265,7 @@ export function CosmologicalDistanceLab() {
           readOnly
           value={shareResult.url}
           onFocus={(event) => event.currentTarget.select()}
-          className="border-border-subtle bg-bg-elevated text-fg-primary mt-2 block min-h-9 w-full rounded border px-2 text-xs"
+          className="border-border-subtle bg-bg-elevated text-fg-primary mt-2 block min-h-11 w-full rounded border px-2 text-xs"
         />
       )}
     </section>

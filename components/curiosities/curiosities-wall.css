@@ -1,32 +1,9 @@
 .curiosity-wall {
-  max-width: 82rem;
-  margin-inline: auto;
-  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3.6vw, 3.5rem) 5rem;
   color: var(--color-fg-primary);
 }
-.curiosity-masthead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  padding-block-end: 1rem;
-  border-bottom: 3px double var(--brass);
-}
-.curiosity-masthead h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.35rem, 6vw, 4.25rem);
-  line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-}
-.curiosity-masthead p,
 .curiosity-results__head small {
   color: var(--color-fg-secondary);
   font-size: 0.875rem;
-}
-.curiosity-layout {
-  margin-top: 1.25rem;
 }
 .curiosity-wall button {
   cursor: pointer;
@@ -123,6 +100,38 @@
 .curiosity-grid {
   display: grid;
   gap: 0.875rem;
+}
+/* Without scripts nothing could unfold the rest, so every card stays readable. */
+@media (scripting: enabled) {
+  .curiosity-card--later:not(:target) {
+    display: none;
+  }
+}
+@media (scripting: none) {
+  .curiosity-more {
+    display: none !important;
+  }
+}
+.curiosity-more {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 1.25rem;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-panel);
+  color: var(--color-fg-primary);
+  font-weight: 600;
+}
+.curiosity-more:hover {
+  border-color: var(--color-fg-secondary);
+}
+.curiosity-more span {
+  color: var(--color-fg-secondary);
+  font-size: 0.875rem;
+  font-weight: 400;
 }
 .curiosity-card {
   display: flex;

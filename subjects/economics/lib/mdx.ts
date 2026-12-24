@@ -70,14 +70,7 @@ const FIELD_MAP: Record<string, string> = {
   keySymptoms: "key_symptoms",
 };
 
-const ARRAY_FIELDS = new Set([
-  "tags",
-  "related",
-  "key_figures",
-  "key_contributions",
-  "sides",
-  "participants",
-]);
+const ARRAY_FIELDS = new Set(["tags", "related", "key_figures", "key_contributions"]);
 
 function normalizeFrontmatter(data: Record<string, unknown>): Record<string, unknown> {
   const result: Record<string, unknown> = {};

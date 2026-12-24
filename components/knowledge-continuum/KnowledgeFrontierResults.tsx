@@ -15,7 +15,7 @@ function ReferenceList({
 }) {
   if (references.length === 0) return null;
   return (
-    <p className="text-fg-muted mt-2 text-[10px] leading-5">
+    <p className="text-fg-muted mt-2 text-xs leading-5">
       <span className="text-fg-secondary">{label}：</span>
       {references.map((reference) => reference.label).join(" → ")}
       {total > references.length ? `，另有 ${total - references.length} 个` : ""}
@@ -61,13 +61,13 @@ export function KnowledgeFrontierResults({
                 />
                 <h5 className="text-fg-primary text-sm font-medium">{result.label}</h5>
                 <span
-                  className="border px-2 py-0.5 text-[9px]"
+                  className="border px-2 py-0.5 text-xs"
                   style={{ borderColor: status.color, color: status.color }}
                 >
                   {status.shortLabel}
                 </span>
               </div>
-              <p className="text-fg-disabled mt-1 text-[10px]">
+              <p className="text-fg-disabled mt-1 text-xs">
                 {result.domainLabel} · L{result.level} · {result.evidenceLabel} ·
                 {result.source === "curated" ? " 人工策展前置" : " 图谱推断前置"}
               </p>
@@ -86,11 +86,11 @@ export function KnowledgeFrontierResults({
                 />
               ) : null}
               {result.metadataGap ? (
-                <p className="text-fg-muted mt-2 text-[10px] leading-5">
+                <p className="text-fg-muted mt-2 text-xs leading-5">
                   数据边界：当前无法计算最小缺口，需先由编辑者建立低阶锚点。
                 </p>
               ) : null}
-              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[11px]">
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs">
                 {result.articleHref ? (
                   <Link
                     href={result.articleHref}
@@ -113,7 +113,7 @@ export function KnowledgeFrontierResults({
                   type="button"
                   aria-pressed={selectedTargetId === result.id}
                   onClick={() => onBuildPlan(result.id)}
-                  className="border-border-faint text-fg-primary hover:border-fg-muted h-10 border px-3 text-[10px] transition-colors"
+                  className="border-border-faint text-fg-primary hover:border-fg-muted h-10 border px-3 text-xs transition-colors"
                 >
                   {result.status === "blocked" ? "生成补缺路线" : "查看学习路线"}
                 </button>
@@ -121,7 +121,7 @@ export function KnowledgeFrontierResults({
               <button
                 type="button"
                 onClick={() => onSetMastered(result.id, result.status !== "mastered")}
-                className="border-border-faint text-fg-secondary hover:border-fg-muted hover:text-fg-primary h-10 border px-3 text-[10px] transition-colors"
+                className="border-border-faint text-fg-secondary hover:border-fg-muted hover:text-fg-primary h-10 border px-3 text-xs transition-colors"
               >
                 {result.status === "mastered" ? "撤销确认" : "确认我已掌握"}
               </button>

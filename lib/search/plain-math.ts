@@ -9,6 +9,24 @@ import { matchMarkdownEmphasis } from "../markdown-emphasis";
 const BARE_ALGEBRA = /^[=+-]?[A-Za-z\d([|](?:[A-Za-z\d\s.,()[\]+*/<>=!|'-]*[A-Za-z\d)\]!'|])?$/;
 const GROUPED_AMOUNT = /^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/;
 
+/** Notation written without a TeX command. A price opens with a digit and runs
+ *  into a space or a word, so none of these shapes can start at one. */
+const PLAIN_NOTATION = [
+  // A lone operator, or the second half of a relation: +, = 1.602, < 1
+  /^(?:[-+=<>]|\([-+]\))$/,
+  /^[=<>]\s*[^\s\p{Script=Han}](?:[^\p{Script=Han}]*[^\s\p{Script=Han}])?$/u,
+  // Angles and ratios: 90°, 1:999, DE:DF=R:DT, [G:H]
+  /^-?\d+(?:\.\d+)?°$/,
+  /^\[?[A-Za-z\d.]+(?::[A-Za-z\d.]+)+(?:=[A-Za-z\d.]+(?::[A-Za-z\d.]+)+)?\]?$/,
+  // Names, calls and index ranges: BPP, O(nkd), S[i..n], SPI=EV/PV=0.8
+  /^[A-Za-z][A-Za-z\d()[\]+\-*/=<>.,:;|'!]*[A-Za-z\d)\]'!]$/,
+  // Spaced relations and assignments that open with a short name: x := E, C = 90°
+  /^[A-Za-z]{1,3}(?:\([^()\p{Script=Han}]*\))?\s*[-+:=](?:(?![A-Za-z]{3,}\s)[^\p{Script=Han}])*[A-Za-z\d)\]'°]$/u,
+  // Bit strings and numeric equations: 000,011 and 3/.6=5
+  /^[01]{2,}(?:,[01]{2,})+$/,
+  /^[\d./+*-]+=[\d./+*-]*\d$/,
+];
+
 /** Shared with the renderer: establish TeX intent before Han prose, so a later
  *  command or Windows path cannot turn an earlier dollar price into math. */
 export function isInlineMath(tex: string): boolean {
@@ -30,7 +48,8 @@ export function isInlineMath(tex: string): boolean {
     // Function notation followed by a relation — T(n) = 2T(n/2) + O(n), d(x,y)=0.
     // A dollar amount never opens with a letter applied to an argument list.
     /^\s*[A-Za-z](?:_\w)?\([A-Za-z0-9,\s]*\)\s*(?:[=<>]|\\le|\\ge)/.test(tex) ||
-    isBareAlgebra(tex)
+    isBareAlgebra(tex) ||
+    PLAIN_NOTATION.some((shape) => shape.test(tex))
   );
 }
 

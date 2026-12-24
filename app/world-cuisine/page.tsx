@@ -3,8 +3,9 @@ import Link from "next/link";
 import { VISUAL_READING_PATH } from "@/lib/visual-reading-path";
 import { VISUAL_GUIDE_ANCHORS } from "@/content/world-cuisine/visual-guides";
 import { AtlasPhoto } from "@/components/world-cuisine/AtlasPhoto";
-import { AtlasSearch } from "@/components/world-cuisine/AtlasNavigation";
+import { AtlasHeading, AtlasSearch } from "@/components/world-cuisine/AtlasNavigation";
 import { GuideList } from "@/components/world-cuisine/AtlasDirectory";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
 import styles from "@/components/world-cuisine/atlas.module.css";
 import {
   CUISINES,
@@ -50,18 +51,16 @@ export default function WorldCuisinePage() {
   const featured = FEATURED_DISHES.flatMap((id) => DISHES.find((dish) => dish.slug === id) ?? []);
 
   return (
-    <div className={styles.shell}>
-      <header className={styles.hero}>
-        <div>
-          <h1>{CUISINE_TITLE}</h1>
-          <p className={styles.lede}>{CUISINE_DESCRIPTION}</p>
+    <div className={`${PAGE_FRAME_CLASS} ${styles.shell}`}>
+      <div className={styles.hero}>
+        <AtlasHeading title={CUISINE_TITLE} description={CUISINE_DESCRIPTION}>
           <p className={styles.meta}>
             {REGIONS.length} 个地域 · {CUISINES.length} 个饮食分区 · {DISHES.length} 道菜
           </p>
           <AtlasSearch />
-        </div>
+        </AtlasHeading>
         <AtlasPhoto subject="atlas" priority />
-      </header>
+      </div>
       <section className={styles.section} aria-labelledby="atlas-guides">
         <h2 id="atlas-guides">看图读懂三种做法</h2>
         <GuideList guides={guides} anchors={VISUAL_GUIDE_ANCHORS} illustrated />

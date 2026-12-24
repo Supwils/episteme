@@ -23,7 +23,7 @@ const PLOTS = [
 type Plot = (typeof PLOTS)[number]["id"];
 
 function toggleClass(active: boolean) {
-  return `min-h-10 rounded-full border px-3 py-1.5 text-sm ${
+  return `min-h-11 rounded-full border px-3 py-1.5 text-sm ${
     active
       ? "border-fg-secondary text-fg-primary bg-bg-elevated"
       : "border-border-faint text-fg-secondary hover:border-border-subtle"
@@ -79,7 +79,7 @@ export function SignalDetectionLab() {
           onChange={(value) => setCriterion(clampCriterion(value))}
         />
       </div>
-      <p className="text-fg-secondary text-[14.5px] leading-relaxed">
+      <p className="text-fg-secondary text-sm leading-relaxed">
         由击中率与虚报率算回的 d′ 是 {formatSigned(recoveredD)}，判断标准 c 是{" "}
         {formatSigned(recoveredC)}。信号和噪声各半时，正确率是 {formatPercent(balanced)}。
         {separation === 0 ? "两条分布重合，正确率始终为 50%。" : "移动判断标准时，正确率可能变化。"}

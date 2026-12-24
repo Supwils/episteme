@@ -1,9 +1,6 @@
 .shell {
   --atlas-rule: var(--color-border-faint);
   --atlas-accent: color-mix(in oklab, #c27454 73%, var(--color-fg-primary));
-  max-width: 86rem;
-  margin-inline: auto;
-  padding: clamp(1.25rem, 5vw, 4.5rem) clamp(1rem, 5.5vw, 5rem) clamp(4rem, 8vw, 8rem);
   color: var(--color-fg-primary);
 }
 
@@ -25,33 +22,14 @@
   }
 }
 
-.shell h1,
 .shell h2,
 .shell h3 {
-  font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+  font-family: var(--font-display);
   overflow-wrap: anywhere;
 }
 
-.shell h1 {
-  font-size: clamp(2.25rem, 6.5vw, 5.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  font-weight: 650;
-}
-
-.pageHeading {
-  margin: 1.4rem 0 0;
-  padding-block-end: 2rem;
-  border-block-end: 1px solid var(--atlas-rule);
-}
-
-.pageHeading h1 {
-  font-size: clamp(2.1rem, 5vw, 3.75rem);
-  line-height: 1.2;
-}
-
 .shell h2 {
-  font-size: clamp(1.45rem, 3.2vw, 2.65rem);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
   line-height: 1.25;
   font-weight: 650;
 }
@@ -60,14 +38,6 @@
   font-size: 1.2rem;
   font-weight: 650;
   line-height: 1.45;
-}
-
-.lede {
-  max-width: 48ch;
-  margin-block-start: 1.1rem;
-  color: var(--color-fg-secondary);
-  font-size: clamp(1rem, 2.3vw, 1.2rem);
-  line-height: 1.8;
 }
 
 .nativeName,
@@ -82,7 +52,7 @@
 }
 
 .meta {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 450;
 }
 
@@ -161,7 +131,7 @@
 
 .section,
 .groups > section {
-  margin-block-start: clamp(2.5rem, 6vw, 5rem);
+  margin-block-start: clamp(2rem, 4vw, 3.5rem);
   scroll-margin-block-start: 6rem;
 }
 

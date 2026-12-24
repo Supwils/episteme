@@ -85,7 +85,7 @@ export default function PsychologyHomePage() {
   return (
     <DomainLanding
       domain="psychology"
-      lede="从弗洛伊德的潜意识到卡尼曼的双系统，从米尔格拉姆的服从实验到斯坦福监狱——一座跨越百年的心理学与认知科学知识图谱。"
+      lede="记忆会出错，判断会走样，人多的时候反而没人帮忙。看心理学家怎样用实验研究这些现象，又有哪些经典结论后来被推翻。"
       sections={sections}
     >
       <section className="landing-block" aria-labelledby="landing-signal-lab">
@@ -93,9 +93,9 @@ export default function PsychologyHomePage() {
           信号检测示意
         </h2>
         <p className="landing-block__note">
-          移动判断标准，看击中和虚报一起变，敏感度却停在原处。不是被试成绩。
+          在嘈杂声里判断有没有信号：标准放宽，听到的变多，误报也变多；分辨能力本身并没有变。
         </p>
-        <p className="text-[14px]">
+        <p className="text-sm">
           <Link
             href="/psychology/signal-detection-lab"
             className="text-accent-gold hover:underline"

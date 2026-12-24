@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import "./range-input.css";
 
 const STAGES = [
@@ -26,7 +27,7 @@ export default function PlatosCave() {
   const containerRef = useRef<HTMLDivElement>(null);
   const dragPointer = useRef<number | null>(null);
   const startX = useRef(0);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
 
   // The dial drag and the slider both go through here so they cannot drift apart.
   const applyRotation = useCallback((deg: number) => {
@@ -261,7 +262,7 @@ export default function PlatosCave() {
             transition={{ duration: 0.3 }}
             className="mt-4"
           >
-            <p className="font-mono text-[10px] tracking-[0.3em] text-[var(--color-accent-gold)] uppercase">
+            <p className="text-xs text-[var(--color-accent-gold)]">
               阶段 {stageIndex + 1}/4 · {stageData.label}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--color-fg-secondary)]">

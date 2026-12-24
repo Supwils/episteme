@@ -179,9 +179,7 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
     >
       <div className="border-border-faint grid gap-5 border-b px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.55fr)] lg:items-end">
         <div>
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.22em] uppercase">
-            reachable knowledge frontier
-          </p>
+          <p className="text-fg-disabled text-xs">reachable knowledge frontier</p>
           <h3
             id="knowledge-frontier-title"
             className="font-display text-fg-primary mt-1 text-xl font-semibold"
@@ -284,32 +282,32 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
         <>
           <div className="border-border-faint grid border-b sm:grid-cols-4">
             <div className="border-border-faint border-b px-4 py-4 sm:border-r sm:border-b-0 sm:px-6">
-              <p className="text-fg-disabled text-[9px]">全图状态</p>
+              <p className="text-fg-disabled text-xs">全图状态</p>
               <p className="text-fg-primary mt-1 font-mono text-lg">{view.summary.nodeCount}</p>
-              <p className="text-fg-muted mt-1 text-[9px]">每个节点恰属一种状态</p>
+              <p className="text-fg-muted mt-1 text-xs">每个节点恰属一种状态</p>
             </div>
             <div className="border-border-faint border-b px-4 py-4 sm:border-r sm:border-b-0 sm:px-6">
-              <p className="text-fg-disabled text-[9px]">儿童式自然入口</p>
+              <p className="text-fg-disabled text-xs">儿童式自然入口</p>
               <p className="text-fg-primary mt-1 font-mono text-lg">
                 {knownIds.length === 0 ? view.summary.readyCount : view.recommendations.length}
               </p>
-              <p className="text-fg-muted mt-1 text-[9px]">
+              <p className="text-fg-muted mt-1 text-xs">
                 {knownIds.length === 0 ? "L1 无需平台前置" : "跨学科候选下一步"}
               </p>
             </div>
             <div className="border-border-faint border-b px-4 py-4 sm:border-r sm:border-b-0 sm:px-6">
-              <p className="text-fg-disabled text-[9px]">已确认跨度</p>
+              <p className="text-fg-disabled text-xs">已确认跨度</p>
               <p className="text-fg-primary mt-1 font-mono text-lg">
                 {view.summary.domainCount} 科 · L{view.summary.highestMasteredLevel || 0}
               </p>
-              <p className="text-fg-muted mt-1 text-[9px]">仅统计主动确认</p>
+              <p className="text-fg-muted mt-1 text-xs">仅统计主动确认</p>
             </div>
             <div className="px-4 py-4 sm:px-6">
-              <p className="text-fg-disabled text-[9px]">前置数据缺口</p>
+              <p className="text-fg-disabled text-xs">前置数据缺口</p>
               <p className="text-fg-primary mt-1 font-mono text-lg">
                 {view.summary.metadataGapCount}
               </p>
-              <p className="text-fg-muted mt-1 text-[9px]">高阶无锚点，不伪装成可学</p>
+              <p className="text-fg-muted mt-1 text-xs">高阶无锚点，不伪装成可学</p>
             </div>
           </div>
 
@@ -324,10 +322,8 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
 
           <div className="border-border-faint border-b px-4 py-5 sm:px-6">
             <div className="mb-3">
-              <p className="text-fg-muted font-mono text-[9px] tracking-[0.18em] uppercase">
-                diverse next steps
-              </p>
-              <p className="text-fg-secondary mt-1 text-[10px]">
+              <p className="text-fg-muted text-xs">diverse next steps</p>
+              <p className="text-fg-secondary mt-1 text-xs">
                 每门当前可达学科只取一个候选，优先紧接已掌握前置和人工策展节点。
               </p>
             </div>
@@ -339,13 +335,11 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
                   onClick={() => setKnowledgeNodeMastered(result.id, true)}
                   className="hover:bg-bg-panel min-h-20 border-r border-b border-[var(--color-border-faint)] px-3 py-3 text-left"
                 >
-                  <span className="text-fg-primary block text-[10px] leading-4">
-                    {result.label}
-                  </span>
-                  <span className="text-fg-muted mt-1 block text-[9px]">
+                  <span className="text-fg-primary block text-xs leading-5">{result.label}</span>
+                  <span className="text-fg-muted mt-1 block text-xs">
                     {result.domainLabel} · L{result.level}
                   </span>
-                  <span className="text-fg-secondary mt-2 block text-[10px]">确认我已掌握</span>
+                  <span className="text-fg-secondary mt-2 block text-xs">确认我已掌握</span>
                 </button>
               ))}
             </div>
@@ -380,7 +374,7 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
               selectedTargetId={planTargetId}
             />
             <div className="border-border-faint flex items-center justify-between gap-4 border-t px-4 py-3 sm:px-6">
-              <p className="text-fg-disabled text-[9px]">
+              <p className="text-fg-disabled text-xs">
                 {pageStart}–{pageEnd} / {view.resultCount}
               </p>
               <div className="flex gap-2">
@@ -388,7 +382,7 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
                   type="button"
                   disabled={offset === 0}
                   onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}
-                  className="border-border-faint text-fg-muted h-9 border px-3 text-[10px] disabled:opacity-35"
+                  className="border-border-faint text-fg-muted h-9 border px-3 text-xs disabled:opacity-35"
                 >
                   上一页
                 </button>
@@ -396,7 +390,7 @@ export function KnowledgeFrontierLab({ embedded = false }: { embedded?: boolean 
                   type="button"
                   disabled={offset + PAGE_SIZE >= view.resultCount}
                   onClick={() => setOffset(offset + PAGE_SIZE)}
-                  className="border-border-faint text-fg-muted h-9 border px-3 text-[10px] disabled:opacity-35"
+                  className="border-border-faint text-fg-muted h-9 border px-3 text-xs disabled:opacity-35"
                 >
                   下一页
                 </button>

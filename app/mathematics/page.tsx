@@ -74,7 +74,7 @@ export default function MathematicsHomePage() {
   return (
     <DomainLanding
       domain="mathematics"
-      lede="从计数到范畴论，从欧几里得到陶哲轩——探索人类思维最纯粹、最有力的形式。"
+      lede="从数轴、勾股定理到至今未解的猜想。每个定理都先讲它解决什么问题，再看证明是怎样想出来的。"
       sections={sections}
     >
       <EraStrip

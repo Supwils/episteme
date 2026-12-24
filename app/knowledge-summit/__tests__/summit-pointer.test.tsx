@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { Camera, Scene } from "three";
 import { afterEach, expect, it, vi } from "vitest";
 import { SUMMIT_LOOK_AT } from "@/lib/summit-camera";
-import { SUMMIT_GRID, SUMMIT_SPAN } from "@/lib/summit-layout";
+import { SUMMIT_LAYOUT_VERSION } from "@/lib/summit-layout";
 import { SummitStage } from "../SummitStage";
 
 const draw = vi.hoisted(() => vi.fn((_scene: Scene, camera: Camera) => camera.updateMatrixWorld()));
@@ -32,12 +32,9 @@ async function openScene(
 ) {
   const scale = 100;
   const layout = {
-    v: 1,
+    v: SUMMIT_LAYOUT_VERSION,
     revision: "test",
-    grid: SUMMIT_GRID,
-    span: SUMMIT_SPAN,
     scale,
-    height: Array<number>(SUMMIT_GRID ** 2).fill(0),
     nodes: [SUMMIT_LOOK_AT.x * scale, SUMMIT_LOOK_AT.y * scale, SUMMIT_LOOK_AT.z * scale, 1, 0, 0],
     beacons: [],
   };

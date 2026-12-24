@@ -1,12 +1,14 @@
 import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
-import Link from "next/link";
 import { getTheoristBySlug, getAllTheorists } from "@/subjects/psychology/lib/mdx";
-import { ERA_COLORS } from "@/subjects/psychology/lib/constants";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { ArticleLayout } from "@/components/ArticleLayout";
+import { SidebarCard, SidebarFacts, SidebarLinks } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
 import { MaslowHierarchy } from "./TheoristInteractives";
+import { getSubjectNav } from "@/lib/subject-nav";
+
+const ACCENT = getSubjectNav("psychology")!.accent;
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -35,7 +37,6 @@ export default async function TheoristDetailPage({
   const theorist = getTheoristBySlug(slug);
   if (!theorist) notFound();
 
-  const eraColor = ERA_COLORS[theorist.era] || "#9b7dc4";
   const allTheorists = getAllTheorists();
   const related = allTheorists
     .filter((t) => t.slug !== slug && (t.era === theorist.era || t.school === theorist.school))
@@ -45,10 +46,10 @@ export default async function TheoristDetailPage({
     <ArticleLayout
       backHref="/psychology/theorists"
       url={`/psychology/theorists/${slug}`}
-      backLabel="← 返回理论家"
-      accent={eraColor}
+      backLabel="← 返回心理学家"
+      accent={ACCENT}
       eyebrow={theorist.era}
-      eyebrowMeta={[theorist.years]}
+      eyebrowMeta={theorist.years ? [theorist.years] : undefined}
       title={theorist.title}
       titleEn={theorist.name_en}
       lede={theorist.summary}
@@ -58,9 +59,7 @@ export default async function TheoristDetailPage({
           <p className="text-sm">{theorist.school}</p>
           {theorist.key_contributions.length > 0 && (
             <div className="mt-4">
-              <p className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-                主要贡献
-              </p>
+              <p className="text-fg-muted mb-2 text-sm">主要贡献</p>
               <ul className="text-fg-secondary list-inside list-disc space-y-1 text-sm">
                 {theorist.key_contributions.map((c) => (
                   <li key={c}>{c}</li>
@@ -73,64 +72,31 @@ export default async function TheoristDetailPage({
       tags={theorist.tags}
       sidebar={
         <>
-          <TableOfContents accentColor="#d4789c" />
-          <div className="border-border-faint border p-4">
-            <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-              理论家信息
-            </h3>
-            <dl className="space-y-3 text-sm">
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  时代
-                </dt>
-                <dd className="text-fg-primary mt-0.5">{theorist.era}</dd>
-              </div>
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  学派
-                </dt>
-                <dd className="text-fg-primary mt-0.5">{theorist.school}</dd>
-              </div>
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  生卒年
-                </dt>
-                <dd className="text-fg-primary mt-0.5">{theorist.years}</dd>
-              </div>
-            </dl>
-          </div>
+          <TableOfContents accentColor={ACCENT} />
+          <SidebarCard title="人物信息">
+            <SidebarFacts
+              rows={[
+                { label: "时代", value: theorist.era },
+                { label: "学派", value: theorist.school },
+                ...(theorist.years ? [{ label: "生卒年", value: theorist.years }] : []),
+              ]}
+            />
+          </SidebarCard>
           {related.length > 0 && (
-            <div className="border-border-faint mt-4 border p-4">
-              <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                相关理论家
-              </h3>
-              <div className="space-y-2">
-                {related.map((t) => {
-                  const color = ERA_COLORS[t.era] || "#9b7dc4";
-                  return (
-                    <Link
-                      key={t.slug}
-                      href={`/psychology/theorists/${t.slug}`}
-                      className="group flex items-center gap-2 transition-colors"
-                    >
-                      <div
-                        className="h-4 w-0.5 rounded-full opacity-40 transition-opacity group-hover:opacity-70"
-                        style={{ backgroundColor: color }}
-                      />
-                      <span className="text-fg-secondary group-hover:text-accent-purple text-sm transition-colors">
-                        {t.title}
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
+            <SidebarCard title="相关心理学家">
+              <SidebarLinks
+                links={related.map((t) => ({
+                  href: `/psychology/theorists/${t.slug}`,
+                  title: t.title,
+                }))}
+              />
+            </SidebarCard>
           )}
         </>
       }
     >
       {slug === "abraham-maslow" && <MaslowHierarchy />}
-      <MarkdownRenderer domain="psychology" content={theorist.content} accentColor={eraColor} />
+      <MarkdownRenderer domain="psychology" content={theorist.content} accentColor={ACCENT} />
     </ArticleLayout>
   );
 }

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { CatalogAction } from "@/components/chrome/CatalogAction";
+import { CatalogPage } from "@/components/chrome/CatalogPage";
+import { extractExcerpt } from "@/lib/content-utils";
+import { getSubjectNav } from "@/lib/subject-nav";
 import StroopEffect from "@/subjects/psychology/components/visualizations/StroopEffect";
 import { getAllExperiments } from "@/subjects/psychology/lib/mdx";
-import ExperimentsGrid from "./ExperimentsGrid";
 
 export const metadata: Metadata = {
   title: "经典实验 — Episteme · 格致",
@@ -9,62 +12,42 @@ export const metadata: Metadata = {
 };
 
 export default function ExperimentsPage() {
-  const experiments = getAllExperiments().map(
-    ({ slug, title, title_en, field, year, researcher, tags }) => ({
-      slug,
-      title,
-      title_en,
-      field,
-      year,
-      researcher,
-      tags: tags.slice(0, 3),
-    })
-  );
+  const entries = getAllExperiments().map((experiment) => ({
+    slug: experiment.slug,
+    title: experiment.title,
+    titleEn: experiment.title_en,
+    excerpt: experiment.summary ?? extractExcerpt(experiment.content),
+    tags: experiment.tags,
+    category: `${Math.floor(experiment.year / 10) * 10} 年代`,
+    info0: [`${experiment.year} 年`, experiment.field].filter(Boolean).join(" · "),
+    people: experiment.researcher,
+  }));
 
   return (
-    <div className="w-full px-6 py-16 sm:px-10 lg:px-16">
-      <header className="mb-12">
-        <p className="text-fg-muted mb-4 font-mono text-[10px] tracking-[0.42em] uppercase">
-          psychology / experiments
-        </p>
-        <h1 className="font-display text-fg-primary mb-3 text-[2.4rem] leading-[1.05] tracking-tight md:text-[3.2rem]">
-          经典<em className="text-accent-blue italic"> 实验</em>
-        </h1>
-        <p className="text-fg-secondary max-w-xl text-sm leading-relaxed md:text-base">
-          {experiments.length}{" "}
-          项改变心理学进程的里程碑实验，从巴甫洛夫的条件反射到米尔格拉姆的服从研究。
-        </p>
-        {experiments.length > 0 && (
-          <a
-            href="#experiment-catalog"
-            className="text-brass-ink mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
-          >
-            跳至实验目录
-          </a>
-        )}
-      </header>
-
+    <CatalogPage
+      domain="psychology"
+      section="experiments"
+      title="经典实验"
+      description={`${entries.length} 项心理学实验，按年代排列。每篇讲怎么做的、得出了什么，后来能不能重复。`}
+      actions={
+        <>
+          <CatalogAction href="#experiment-catalog">跳至实验目录</CatalogAction>
+        </>
+      }
+      accent={getSubjectNav("psychology")!.accent}
+      unit="项"
+      entries={entries}
+    >
       <div className="mb-12">
         <StroopEffect />
       </div>
-
-      {experiments.length > 0 ? (
-        <section
-          id="experiment-catalog"
-          aria-label="实验目录"
-          tabIndex={-1}
-          className="scroll-mt-24"
-        >
-          <ExperimentsGrid experiments={experiments} />
-        </section>
-      ) : (
-        <div className="border-border-faint bg-bg-panel mt-12 border p-12 text-center">
-          <p className="text-fg-muted font-mono text-[11px] tracking-[0.22em] uppercase">
-            暂无实验内容
-          </p>
-          <p className="text-fg-secondary mt-2 text-sm">内容正在撰写中，敬请期待。</p>
-        </div>
-      )}
-    </div>
+      <h2
+        id="experiment-catalog"
+        tabIndex={-1}
+        className="font-display text-fg-primary mb-4 scroll-mt-24 text-2xl font-semibold"
+      >
+        实验目录
+      </h2>
+    </CatalogPage>
   );
 }

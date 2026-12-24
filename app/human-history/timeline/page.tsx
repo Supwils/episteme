@@ -1,6 +1,7 @@
-import "../styles/page-header.css";
 import "../styles/pages/timeline.css";
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/chrome/PageHeader";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
 import TimelineClient from "./TimelineClient";
 
 export const metadata: Metadata = {
@@ -14,5 +15,14 @@ export const metadata: Metadata = {
 };
 
 export default function TimelinePage() {
-  return <TimelineClient />;
+  return (
+    <div className={PAGE_FRAME_CLASS}>
+      <PageHeader
+        domain="human-history"
+        title="时间线"
+        description="选择时期和地区，或按关键词查找历史事件。点开一条，就地阅读它的详解。"
+      />
+      <TimelineClient />
+    </div>
+  );
 }

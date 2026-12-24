@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import type { ConceptRelationType } from "../../lib/concept-relationships";
 import {
   CONCEPT_NODES,
@@ -39,6 +38,7 @@ const DOMAIN_CLUSTER_K = 0.08;
 const DAMPING = 0.88;
 const MIN_DIST = 60;
 const MAX_SPEED = 8;
+const SETTLE_TICKS = 300;
 
 function seededRandom(seed: string): number {
   let hash = 0;
@@ -198,9 +198,7 @@ export function ConceptMap({ className, articleLinks = {} }: ConceptMapProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const nodesRef = useRef<SimNode[]>([]);
-  const edgesRef = useRef<ReturnType<typeof buildEdges>>([]);
   const domainCentersRef = useRef(computeDomainCenters());
-  const animFrameRef = useRef<number>(0);
   const draggingRef = useRef<string | null>(null);
   const draggedRef = useRef(false);
   const dragOriginRef = useRef<{ x: number; y: number } | null>(null);
@@ -219,35 +217,6 @@ export function ConceptMap({ className, articleLinks = {} }: ConceptMapProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [isPanning, setIsPanning] = useState(false);
   const panStartRef = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
-
-  const reduce = usePrefersReducedMotion();
-
-  useEffect(() => {
-    nodesRef.current = initNodes();
-    edgesRef.current = buildEdges();
-
-    if (reduce) {
-      for (let i = 0; i < 300; i++) {
-        simulationTick(nodesRef.current, edgesRef.current, domainCentersRef.current);
-      }
-      setTick((t) => t + 1);
-      return;
-    }
-
-    let iteration = 0;
-    const maxIterations = 300;
-
-    const step = () => {
-      if (iteration >= maxIterations) return;
-      simulationTick(nodesRef.current, edgesRef.current, domainCentersRef.current);
-      iteration++;
-      setTick((t) => t + 1);
-      animFrameRef.current = requestAnimationFrame(step);
-    };
-    animFrameRef.current = requestAnimationFrame(step);
-
-    return () => cancelAnimationFrame(animFrameRef.current);
-  }, [reduce]);
 
   const fields = useMemo(() => [...new Set(CONCEPT_NODES.map((n) => n.field))], []);
 
@@ -326,7 +295,7 @@ export function ConceptMap({ className, articleLinks = {} }: ConceptMapProps) {
       if (node.y < minY) minY = node.y;
       if (node.y > maxY) maxY = node.y;
     }
-    const pad = 80;
+    const pad = NODE_RADIUS + 12;
     const graphW = maxX - minX + pad * 2;
     const graphH = maxY - minY + pad * 2;
     const scale = Math.min(w / graphW, h / graphH, 2);
@@ -339,9 +308,16 @@ export function ConceptMap({ className, articleLinks = {} }: ConceptMapProps) {
     setPanY(h / 2 - cy * scale);
   }, []);
 
+  // Settle the layout before showing it: a few milliseconds for this many nodes, and the
+  // view can be fitted once instead of chasing a graph that is still spreading.
   useEffect(() => {
-    const timer = setTimeout(handleFitToScreen, 500);
-    return () => clearTimeout(timer);
+    nodesRef.current = initNodes();
+    const edges = buildEdges();
+    for (let i = 0; i < SETTLE_TICKS; i++) {
+      simulationTick(nodesRef.current, edges, domainCentersRef.current);
+    }
+    setTick((t) => t + 1);
+    handleFitToScreen();
   }, [handleFitToScreen]);
 
   useEffect(() => {
@@ -481,12 +457,13 @@ export function ConceptMap({ className, articleLinks = {} }: ConceptMapProps) {
               <button
                 key={field}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleFieldToggle(field)}
-                className="rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-wider transition-all"
+                className="min-h-8 rounded-full border px-3 py-1 text-xs"
                 style={{
                   borderColor: active ? color : "var(--color-border-faint)",
                   backgroundColor: active ? `${color}20` : "transparent",
-                  color: active ? color : "var(--color-fg-muted)",
+                  color: active ? "var(--color-fg-primary)" : "var(--color-fg-muted)",
                 }}
               >
                 {field}
@@ -761,10 +738,7 @@ export function ConceptMap({ className, articleLinks = {} }: ConceptMapProps) {
                 <>
                   <div className="mb-2 flex items-center gap-2">
                     <div className="h-3 w-0.5 rounded-full" style={{ backgroundColor: color }} />
-                    <span
-                      className="font-mono text-[9px] tracking-[0.2em] uppercase"
-                      style={{ color }}
-                    >
+                    <span className="text-xs" style={{ color }}>
                       {node.field}
                     </span>
                   </div>
@@ -772,7 +746,7 @@ export function ConceptMap({ className, articleLinks = {} }: ConceptMapProps) {
                     {node.label}
                     <span className="text-fg-muted ml-2 text-xs font-normal">{node.label_en}</span>
                   </h3>
-                  <p className="text-fg-muted mt-1 font-mono text-[10px]">{rels.length} 个关联</p>
+                  <p className="text-fg-muted mt-1 text-xs">{rels.length} 个关联</p>
                   <div className="mt-3 flex gap-2">
                     {articleLinks[selectedId] && (
                       <a
@@ -808,7 +782,7 @@ export function ConceptMap({ className, articleLinks = {} }: ConceptMapProps) {
                   borderTop: type === "opposes" ? `1px dashed ${color}` : undefined,
                 }}
               />
-              <span className="text-fg-muted font-mono text-[9px]">
+              <span className="text-fg-muted text-xs">
                 {type === "opposes"
                   ? "对立"
                   : type === "requires"

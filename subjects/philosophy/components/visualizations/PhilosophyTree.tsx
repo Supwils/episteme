@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect, useMemo } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -376,7 +377,7 @@ const PHILOSOPHERS: PhilosopherNode[] = [
   },
   {
     id: "beauvoir",
-    name: "波伏娃",
+    name: "波伏瓦",
     nameEn: "Beauvoir",
     years: "1908–1986",
     birthYear: 1908,
@@ -481,7 +482,7 @@ function buildEdgePath(fromX: number, fromY: number, toX: number, toY: number): 
 
 export function PhilosophyTree() {
   const router = useRouter();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const minZoom = useRef(0.3);
   const [zoom, setZoom] = useState(1);
@@ -656,7 +657,7 @@ export function PhilosophyTree() {
                 key={t}
                 type="button"
                 onClick={() => toggleTradition(t)}
-                className="rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-wider transition-all"
+                className="rounded-full border px-2.5 py-1 text-xs transition-all"
                 style={{
                   borderColor: active ? color : "var(--color-border-faint)",
                   backgroundColor: active ? `${color}20` : "transparent",
@@ -675,7 +676,7 @@ export function PhilosophyTree() {
                 key={e}
                 type="button"
                 onClick={() => toggleEra(e)}
-                className="rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-wider transition-all"
+                className="rounded-full border px-2.5 py-1 text-xs transition-all"
                 style={{
                   borderColor: active ? "var(--color-border-strong)" : "var(--color-border-faint)",
                   backgroundColor: active ? "var(--color-bg-elevated)" : "transparent",
@@ -1008,7 +1009,7 @@ export function PhilosophyTree() {
                 }}
               />
               <span
-                className="font-mono text-[9px] tracking-[0.2em] uppercase"
+                className="text-xs"
                 style={{
                   color: TRADITION_COLORS[selectedPhilosopher.tradition],
                 }}
@@ -1023,9 +1024,7 @@ export function PhilosophyTree() {
                 {selectedPhilosopher.nameEn}
               </span>
             </h3>
-            <p className="text-fg-muted mt-0.5 font-mono text-[10px]">
-              {selectedPhilosopher.years}
-            </p>
+            <p className="text-fg-muted mt-0.5 text-xs">{selectedPhilosopher.years}</p>
             <p className="text-fg-secondary mt-2 text-xs leading-relaxed">
               {selectedPhilosopher.summary}
             </p>
@@ -1054,7 +1053,7 @@ export function PhilosophyTree() {
         {(Object.entries(TRADITION_COLORS) as [Tradition, string][]).map(([t, color]) => (
           <div key={t} className="flex items-center gap-1.5">
             <div className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} />
-            <span className="text-fg-muted font-mono text-[9px]">{TRADITION_LABELS[t]}</span>
+            <span className="text-fg-muted text-xs">{TRADITION_LABELS[t]}</span>
           </div>
         ))}
         <span className="bg-border-faint mx-1 h-3 w-px" />
@@ -1070,7 +1069,7 @@ export function PhilosophyTree() {
               markerEnd="url(#arrow-influence)"
             />
           </svg>
-          <span className="text-fg-muted font-mono text-[9px]">影响</span>
+          <span className="text-fg-muted text-xs">影响</span>
         </div>
       </div>
     </div>

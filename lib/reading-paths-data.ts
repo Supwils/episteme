@@ -1229,9 +1229,9 @@ export const READING_PATHS: ReadingPath[] = [
   {
     slug: "from-story-to-canon",
     title: "从一则故事到正典之争",
-    subtitle: "叙述怎样被做成可核对的形式，又怎样进入书单",
+    subtitle: "好故事靠什么成立，经典又由谁来定",
     description:
-      "百科适合查阅单篇作品，却不容易看见叙述本身怎样被做成对象。这条路线从「发生了一件事」出发，经过诗行、史诗与细读，停在正典之争——看课程、奖项和书单怎样决定谁被当成必读。",
+      "一件事怎样讲成故事？这条路线从最简单的故事开始，读到诗行、史诗和细读的方法，最后来到经典之争：课程、奖项和书单怎样决定哪些书成为必读。",
     domain: "literature",
     domainLabel: "文学与叙事",
     accent: "#8b5e4a",
@@ -1266,9 +1266,9 @@ export const READING_PATHS: ReadingPath[] = [
   {
     slug: "from-religion-to-secularization",
     title: "从分类到世俗化之争",
-    subtitle: "把实践叫做宗教之后，正典与测量怎样改写对象",
+    subtitle: "什么算宗教，现代人又信得更少了吗",
     description:
-      "宗教在这里是可争辩的分类，不是必须为真的教义。这条路线从分类出发，经过仪式、轴心时代与正典，停在世俗化之争——参与、认同与制度特权不是同一条曲线。",
+      "先弄清“宗教”这个词指什么，再看仪式、轴心时代的思想家和经典的形成，最后讨论一个常见的说法：现代社会里，人们真的越来越不信教了吗？",
     domain: "religion",
     domainLabel: "宗教学",
     accent: "#6b5c8a",
@@ -1303,9 +1303,9 @@ export const READING_PATHS: ReadingPath[] = [
   {
     slug: "from-culture-to-repatriation",
     title: "从文化分类到遗产主张",
-    subtitle: "把别人的做法叫做文化之后，亲属、地层与归还怎样改写对象",
+    subtitle: "怎样理解另一群人的生活，他们的遗产又该由谁保管",
     description:
-      "文化不是群体的本质。这条路线从分类出发，经过亲属称谓与地层情境，停在田野笔记与归还法律——谁有权讲述过去，要能被程序核对。",
+      "从“文化是什么”开始，看不同社会怎样称呼亲戚，考古学家怎样从土层判断年代，最后来到一个现实问题：博物馆里的遗物应不应该归还，由谁决定？",
     domain: "anthropology",
     domainLabel: "人类学与考古",
     accent: "#8b5a3c",
@@ -1340,9 +1340,9 @@ export const READING_PATHS: ReadingPath[] = [
   {
     slug: "from-learning-to-comparison",
     title: "从学会到国际比较",
-    subtitle: "把“学会了”写成可观察的改变之后，记忆、课堂、测验与排名怎样改写对象",
+    subtitle: "怎样判断学会了，考试和排名又能说明多少",
     description:
-      "学习不是把知识倒进容器。这条路线从可观察的学会出发，经过教学、间隔与课堂时间，停在课程选择、分数推断与 PISA——国际测评是测量选择，不是文明排名。",
+      "先问怎样才算学会，再看教学方法、间隔复习和课堂时间，最后学着看懂考试分数和 PISA 一类国际测评：它们测了什么，又没有测什么。",
     domain: "education",
     domainLabel: "教育学与学习科学",
     accent: "#3d6b8a",

@@ -50,13 +50,11 @@ export function KnowledgeRelationReviewWorkbench({ knownIds }: { knownIds: reado
     >
       <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
         <div>
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-            prerequisite governance
-          </p>
+          <p className="text-fg-disabled text-xs">prerequisite governance</p>
           <h4 id="relation-review-title" className="text-fg-primary mt-1 text-sm font-medium">
             多前置关系审校台
           </h4>
-          <p className="text-fg-muted mt-1 max-w-3xl text-[10px] leading-5">
+          <p className="text-fg-muted mt-1 max-w-3xl text-xs leading-5">
             打开审校台会把已掌握的节点编号发送给本站，用来比较前置关系更新前后，你能开始哪些路线。
           </p>
         </div>
@@ -65,7 +63,7 @@ export function KnowledgeRelationReviewWorkbench({ knownIds }: { knownIds: reado
           aria-expanded={open}
           aria-controls="knowledge-relation-review-body"
           onClick={() => setOpen((value) => !value)}
-          className="border-border-faint text-fg-secondary hover:text-fg-primary min-h-10 border px-3 text-[10px]"
+          className="border-border-faint text-fg-secondary hover:text-fg-primary min-h-10 border px-3 text-xs"
         >
           {open ? "收起审校台" : "打开审校台"}
         </button>
@@ -100,31 +98,31 @@ export function KnowledgeRelationReviewWorkbench({ knownIds }: { knownIds: reado
                 ].map(([value, label]) => (
                   <div key={label} className="border-border-faint border-r border-b px-4 py-3">
                     <p className="text-fg-primary font-mono text-sm">{value}</p>
-                    <p className="text-fg-disabled mt-1 text-[9px]">{label}</p>
+                    <p className="text-fg-disabled mt-1 text-xs">{label}</p>
                   </div>
                 ))}
               </div>
 
               <div className="border-border-faint grid gap-4 border-t px-4 py-4 sm:px-6 lg:grid-cols-2">
                 <div>
-                  <p className="text-fg-disabled text-[9px]">标准审校档案影响</p>
+                  <p className="text-fg-disabled text-xs">标准审校档案影响</p>
                   <p className="text-fg-primary mt-1 text-xs">
                     v1 可学 {view.summary.referenceReadyBefore} → v2 可学{" "}
                     {view.summary.referenceReadyAfter}
                     ，新增阻塞 {view.summary.referenceBlockedAfter}
                   </p>
-                  <p className="text-fg-muted mt-1 text-[9px] leading-4">
+                  <p className="text-fg-muted mt-1 text-xs leading-4">
                     使用“刚好掌握全部 v1 前置”的合成档案，不代表真实用户人数。
                   </p>
                 </div>
                 <div>
-                  <p className="text-fg-disabled text-[9px]">你的本地档案影响</p>
+                  <p className="text-fg-disabled text-xs">你的本地档案影响</p>
                   <p className="text-fg-primary mt-1 text-xs">
                     {view.summary.personalChangedTargetCount > 0
                       ? `${view.summary.personalChangedTargetCount} 个汇流目标改变状态；可学 ${view.summary.personalReadyDelta >= 0 ? "+" : ""}${view.summary.personalReadyDelta}，阻塞 ${view.summary.personalBlockedDelta >= 0 ? "+" : ""}${view.summary.personalBlockedDelta}`
                       : "当前 5 个汇流目标在两个版本中的状态相同"}
                   </p>
-                  <p className="text-fg-muted mt-1 text-[9px] leading-4">
+                  <p className="text-fg-muted mt-1 text-xs leading-4">
                     掌握状态来自你在浏览器中主动确认的记录。
                   </p>
                 </div>
@@ -149,10 +147,10 @@ export function KnowledgeRelationReviewWorkbench({ knownIds }: { knownIds: reado
                           active ? "bg-bg-panel" : "hover:bg-bg-panel/60"
                         }`}
                       >
-                        <span className="text-fg-primary block text-[10px] leading-4">
+                        <span className="text-fg-primary block text-xs leading-5">
                           {target.target.label}
                         </span>
-                        <span className="text-fg-muted mt-1 block text-[9px]">
+                        <span className="text-fg-muted mt-1 block text-xs">
                           前置 {target.baselineRequiredCount}→{target.currentRequiredCount} · 路线 +
                           {target.routeNodeDelta}
                         </span>

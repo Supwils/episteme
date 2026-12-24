@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect } from "react";
-import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { PRODUCT_EASE } from "@/subjects/philosophy/lib/constants";
 
 type Tradition = "all" | "western" | "eastern" | "islamic";
@@ -31,7 +32,7 @@ const QUOTES: Quote[] = [
     era: "轴心时代",
     source: "《论语·卫灵公》",
     context:
-      "孔子回答弟子子贡'有一言而可以终身行之者乎'时所说。这条'恕道'成为儒家伦理的金规则，比西方的黄金律早数百年。",
+      "孔子回答弟子子贡'有一言而可以终身行之者乎'时所说。后人把它称为'恕道'，它是儒家伦理中流传最广的准则。许多文化里都有相近的说法。",
     relatedIdeas: ["仁", "恕道", "黄金律"],
   },
   {
@@ -70,7 +71,7 @@ const QUOTES: Quote[] = [
     era: "古希腊",
     source: "柏拉图《申辩篇》38a",
     context:
-      "苏格拉底在雅典法庭受审时的最后陈词。他宁愿赴死也不愿放弃哲学追问，这句话成为西方理性主义精神的基石。",
+      "苏格拉底在雅典法庭被判有罪后、讨论刑罚时所说。他宁愿赴死也不愿放弃哲学追问，这句话成为西方理性主义精神的基石。",
     relatedIdeas: ["苏格拉底方法", "认识你自己", "德性即知识"],
   },
   {
@@ -133,7 +134,8 @@ const QUOTES: Quote[] = [
     tradition: "western",
     era: "中世纪",
     source: "《上帝之城》XIV.28",
-    context: "奥古斯丁在罗马陷落后写下此书，以'上帝之城'与'地上之城'的对立重新诠释了历史的意义。",
+    context:
+      "410 年罗马城遭西哥特人洗劫，此后奥古斯丁写下此书，以'上帝之城'与'地上之城'的对立重新诠释了历史的意义。",
     relatedIdeas: ["原罪", "恩典", "神义论"],
   },
   {
@@ -141,10 +143,10 @@ const QUOTES: Quote[] = [
     quote: "真理不会与真理矛盾",
     philosopher: "阿维罗伊",
     philosopherLatin: "Averroes",
-    year: 1170,
+    year: 1179,
     tradition: "islamic",
     era: "伊斯兰黄金时代",
-    source: "《矛盾的矛盾》",
+    source: "《决定性论著》",
     context: "阿维罗伊坚持哲学与宗教最终一致，对亚里士多德的注释深刻影响了中世纪欧洲经院哲学。",
     relatedIdeas: ["双重真理论", "理性与信仰", "亚里士多德注疏"],
   },
@@ -156,7 +158,7 @@ const QUOTES: Quote[] = [
     year: 1637,
     tradition: "western",
     era: "近代",
-    source: "《方法论》第四章",
+    source: "《谈谈方法》第四部分",
     context:
       "笛卡尔通过系统怀疑找到了不可怀疑的基点——思维本身的存在。这一命题成为近代哲学的出发点。",
     relatedIdeas: ["理性主义", "心物二元论", "方法论怀疑"],
@@ -169,7 +171,7 @@ const QUOTES: Quote[] = [
     year: 1677,
     tradition: "western",
     era: "近代",
-    source: "《伦理学》",
+    source: "《伦理学》第四部分序言",
     context:
       "斯宾诺莎的泛神论将上帝等同于自然整体，打破了人格化上帝的传统观念，影响了后来的德国浪漫主义和爱因斯坦。",
     relatedIdeas: ["泛神论", "决定论", "理智之爱"],
@@ -185,7 +187,7 @@ const QUOTES: Quote[] = [
     era: "近代",
     source: "《实践理性批判》结论",
     context:
-      "康德将这段话刻在自己的墓碑上。外在宇宙的浩瀚与内在道德的崇高，在这位哥尼斯堡哲人身上达到了统一。",
+      "这句话后来被刻在康德墓旁的纪念牌上。外在宇宙的浩瀚与内在道德的崇高，在这位哥尼斯堡哲人身上达到了统一。",
     relatedIdeas: ["绝对命令", "先验哲学", "永久和平"],
   },
   {
@@ -244,10 +246,10 @@ const QUOTES: Quote[] = [
     quote: "回到事物本身",
     philosopher: "胡塞尔",
     philosopherLatin: "Husserl",
-    year: 1913,
+    year: 1901,
     tradition: "western",
     era: "现代",
-    source: "《纯粹现象学和现象学哲学的观念》",
+    source: "《逻辑研究》第二卷导论",
     context:
       "胡塞尔创立现象学方法，要求搁置一切预设，直接面对意识中显现的现象。这一方法论革命影响了海德格尔、萨特、梅洛-庞蒂。",
     relatedIdeas: ["现象学", "意向性", "悬搁"],
@@ -273,7 +275,7 @@ const QUOTES: Quote[] = [
     year: 1927,
     tradition: "western",
     era: "现代",
-    source: "《存在与时间》",
+    source: "《存在与时间》第2节",
     context:
       "海德格尔重新提出'存在问题'（Seinsfrage），区分存在（Sein）与存在者（Seiendes），要求重新思考被西方形而上学遗忘的根基。",
     relatedIdeas: ["此在", "向死存在", "解构"],
@@ -294,14 +296,14 @@ const QUOTES: Quote[] = [
   {
     id: "beauvoir-born",
     quote: "女人不是天生的，而是后天形成的",
-    philosopher: "波伏娃",
+    philosopher: "波伏瓦",
     philosopherLatin: "Simone de Beauvoir",
     year: 1949,
     tradition: "western",
     era: "当代",
-    source: "《第二性》",
+    source: "《第二性》第二卷",
     context:
-      "波伏娃用存在主义框架分析女性处境，论证性别是社会建构而非生物宿命。这本书成为第二波女权运动的思想基石。",
+      "波伏瓦用存在主义框架分析女性处境，论证性别是社会建构而非生物宿命。这本书成为第二波女权运动的思想基石。",
     relatedIdeas: ["女权主义", "他者", "社会建构"],
   },
   {
@@ -312,7 +314,7 @@ const QUOTES: Quote[] = [
     year: 1971,
     tradition: "western",
     era: "当代",
-    source: "《正义论》",
+    source: "《正义论》第1节",
     context: "罗尔斯通过'无知之幕'思想实验重新奠定了政治哲学的基础，复兴了社会契约论传统。",
     relatedIdeas: ["无知之幕", "差异原则", "重叠共识"],
   },
@@ -324,7 +326,7 @@ const QUOTES: Quote[] = [
     year: 1976,
     tradition: "western",
     era: "当代",
-    source: "《性史》第一卷",
+    source: "《性史》第一卷第四部分第二章",
     context:
       "福柯将权力理解为弥散的、生产性的关系网络，而非自上而下的压迫。权力无处不在，抵抗也因此无处不在。",
     relatedIdeas: ["权力/知识", "规训", "生命政治"],
@@ -352,7 +354,7 @@ const QUOTES: Quote[] = [
     era: "明代",
     source: "《传习录》",
     context:
-      "王阳明心学的核心命题，主张真知必能行，不行只是未知。这一思想对日本明治维新产生了深远影响。",
+      "王阳明心学的核心命题，主张真知必能行，不行只是未知。这一思想后来在日本也有许多追随者，形成了日本阳明学。",
     relatedIdeas: ["心即理", "致良知", "心学"],
   },
 ];
@@ -447,22 +449,18 @@ function QuoteCard({
         onClick={onToggle}
         className={`group relative flex w-[280px] flex-col gap-3 border p-5 text-left transition-all duration-300 md:w-[320px] ${
           isActive
-            ? "border-accent-gold/40 bg-bg-elevated shadow-[0_0_30px_-8px_rgba(200,164,90,0.2)]"
-            : "border-border-faint bg-bg-near hover:bg-bg-elevated hover:border-border-subtle hover:shadow-[0_0_24px_-10px_rgba(200,164,90,0.12)]"
+            ? "border-accent-gold/40 bg-bg-elevated"
+            : "border-border-faint bg-bg-near hover:bg-bg-elevated hover:border-border-subtle"
         }`}
-        whileHover={reduce ? {} : { y: -4 }}
-        transition={{ duration: 0.25, ease: PRODUCT_EASE }}
       >
         <div className="flex items-center justify-between">
           <span
-            className="font-mono text-[10px] tracking-[0.28em] uppercase"
+            className="text-xs"
             style={{ color: `color-mix(in oklab, ${eraColor} 42%, var(--color-fg-primary))` }}
           >
             {quote.era}
           </span>
-          <span className="text-fg-muted font-mono text-[10px] tracking-[0.18em]">
-            {formatTimelineYear(quote.year)}
-          </span>
+          <span className="text-fg-muted text-xs">{formatTimelineYear(quote.year)}</span>
         </div>
 
         <blockquote className="font-display text-fg-primary text-base leading-snug italic md:text-lg">
@@ -471,37 +469,25 @@ function QuoteCard({
 
         <div className="flex items-center gap-2">
           <span className="text-fg-secondary text-sm">{quote.philosopher}</span>
-          <span className="text-fg-muted font-mono text-[9px] tracking-[0.14em]">
-            {quote.philosopherLatin}
-          </span>
+          <span className="text-fg-muted text-xs">{quote.philosopherLatin}</span>
         </div>
 
         <div className="flex items-center gap-2">
           <span
-            className="text-fg-secondary inline-block border px-2 py-0.5 font-mono text-[8px] tracking-[0.2em] uppercase"
+            className="text-fg-secondary inline-block border px-2 py-0.5 text-xs"
             style={{ borderColor: TRADITION_ACCENTS[quote.tradition] }}
           >
             {TRADITION_LABEL[quote.tradition]}
           </span>
-          <span className="text-fg-muted font-mono text-[8px] tracking-[0.14em]">
-            {quote.source}
-          </span>
+          <span className="text-fg-muted text-xs">{quote.source}</span>
         </div>
 
-        {isActive && (
-          <span className="text-fg-muted font-mono text-[8px] tracking-[0.2em]">↓ 点击收起</span>
-        )}
+        {isActive && <span className="text-fg-muted text-xs">↓ 点击收起</span>}
         {!isActive && (
-          <span className="text-fg-muted group-hover:text-fg-secondary font-mono text-[8px] tracking-[0.2em] transition-colors">
+          <span className="text-fg-muted group-hover:text-fg-secondary text-xs transition-colors">
             点击展开 →
           </span>
         )}
-
-        <span
-          className="absolute bottom-0 left-0 h-[2px] w-0 transition-all duration-500 group-hover:w-full"
-          style={{ backgroundColor: eraColor }}
-          aria-hidden
-        />
       </motion.button>
     </motion.div>
   );
@@ -531,14 +517,12 @@ function ExpandedPanel({
           <div className="flex items-center gap-3">
             <span className="h-2 w-2" style={{ backgroundColor: eraColor }} aria-hidden />
             <span
-              className="font-mono text-[10px] tracking-[0.28em] uppercase"
+              className="text-xs"
               style={{ color: `color-mix(in oklab, ${eraColor} 42%, var(--color-fg-primary))` }}
             >
               {quote.era}
             </span>
-            <span className="text-fg-muted font-mono text-[10px] tracking-[0.18em]">
-              {formatTimelineYear(quote.year)}
-            </span>
+            <span className="text-fg-muted text-xs">{formatTimelineYear(quote.year)}</span>
           </div>
           <button
             onClick={onClose}
@@ -555,11 +539,9 @@ function ExpandedPanel({
 
         <div className="mb-5 flex items-center gap-3">
           <span className="text-fg-primary text-sm font-medium">{quote.philosopher}</span>
-          <span className="text-fg-muted font-mono text-[10px] tracking-[0.14em]">
-            {quote.philosopherLatin}
-          </span>
+          <span className="text-fg-muted text-xs">{quote.philosopherLatin}</span>
           <span
-            className="text-fg-secondary inline-block border px-2 py-0.5 font-mono text-[8px] tracking-[0.2em] uppercase"
+            className="text-fg-secondary inline-block border px-2 py-0.5 text-xs"
             style={{ borderColor: TRADITION_ACCENTS[quote.tradition] }}
           >
             {TRADITION_LABEL[quote.tradition]}
@@ -567,9 +549,7 @@ function ExpandedPanel({
         </div>
 
         <div className="border-border-faint mb-4 border-l-2 pl-4">
-          <span className="text-fg-muted mb-1 block font-mono text-[9px] tracking-[0.22em] uppercase">
-            出处
-          </span>
+          <span className="text-fg-muted mb-1 block text-xs">出处</span>
           <span className="text-fg-secondary text-sm">{quote.source}</span>
         </div>
 
@@ -577,14 +557,12 @@ function ExpandedPanel({
 
         {quote.relatedIdeas.length > 0 && (
           <div>
-            <span className="text-fg-muted mb-2 block font-mono text-[9px] tracking-[0.22em] uppercase">
-              相关思想
-            </span>
+            <span className="text-fg-muted mb-2 block text-xs">相关思想</span>
             <div className="flex flex-wrap gap-2">
               {quote.relatedIdeas.map((idea) => (
                 <span
                   key={idea}
-                  className="border-fg-disabled/20 text-fg-muted px-2.5 py-1 font-mono text-[10px] tracking-[0.14em]"
+                  className="border-fg-disabled/20 text-fg-muted px-2.5 py-1 text-xs"
                   style={{
                     borderColor: `${eraColor}30`,
                     color: `color-mix(in oklab, ${eraColor} 42%, var(--color-fg-primary))`,
@@ -602,7 +580,7 @@ function ExpandedPanel({
 }
 
 export default function QuotesTimeline() {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [tradition, setTradition] = useState<Tradition>("all");
   const [activeId, setActiveId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -653,16 +631,14 @@ export default function QuotesTimeline() {
               哲学名言时间线
             </h2>
             <div className="bg-accent-gold/30 mb-0.5 hidden h-8 w-px md:block" aria-hidden />
-            <span className="text-fg-muted mb-0.5 hidden font-mono text-[10px] tracking-[0.2em] md:block">
-              {filtered.length} quotes · {formatTimelineYear(timelineStart)} —{" "}
+            <span className="text-fg-muted mb-0.5 hidden text-xs md:block">
+              {filtered.length} 条名言 · {formatTimelineYear(timelineStart)} —{" "}
               {formatTimelineYear(timelineEnd)}
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-fg-muted font-mono text-[9px] tracking-[0.28em] uppercase">
-              传统
-            </span>
+            <span className="text-fg-muted text-xs">传统</span>
             {TRADITION_FILTERS.map((t) => (
               <button
                 key={t}
@@ -671,7 +647,7 @@ export default function QuotesTimeline() {
                   setTradition(t);
                   setActiveId(null);
                 }}
-                className={`border px-3 py-1 font-mono text-[10px] tracking-[0.18em] transition-all duration-200 ${
+                className={`border px-3 py-1 text-xs transition-all duration-200 ${
                   tradition === t
                     ? "border-accent-gold/50 bg-accent-gold/10 text-accent-gold"
                     : "border-fg-disabled/20 text-fg-muted hover:border-fg-disabled/40 hover:text-fg-secondary"
@@ -680,7 +656,7 @@ export default function QuotesTimeline() {
                 {FILTER_LABEL[t]}
               </button>
             ))}
-            <span className="text-fg-muted font-mono text-[9px] tracking-[0.14em]">
+            <span className="text-fg-muted text-xs">
               {tradition === "all" ? `${QUOTES.length}` : `${filtered.length}`} 条
             </span>
           </div>
@@ -691,7 +667,7 @@ export default function QuotesTimeline() {
             <div className="absolute inset-0 flex items-center">
               <div className="via-border-subtle h-px w-full bg-gradient-to-r from-transparent to-transparent" />
             </div>
-            {centuryMarks.map((y) => {
+            {centuryMarks.map((y, i) => {
               const pct = yearToPercent(y);
               return (
                 <div
@@ -699,7 +675,9 @@ export default function QuotesTimeline() {
                   className="absolute top-0 flex h-full flex-col items-center justify-end"
                   style={{ left: `${pct}%` }}
                 >
-                  <span className="text-fg-muted font-mono text-[8px] tracking-[0.1em]">
+                  <span
+                    className={`text-fg-muted text-xs whitespace-nowrap ${i % 2 ? "max-md:hidden" : ""}`}
+                  >
                     {formatTimelineYear(y)}
                   </span>
                   <div className="bg-fg-disabled/30 mt-0.5 h-1.5 w-px" />

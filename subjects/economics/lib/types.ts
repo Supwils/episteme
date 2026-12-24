@@ -97,9 +97,8 @@ export type DebateFrontmatter = {
   summary?: string;
   title: string;
   title_en: string;
-  sides: string[];
   key_figures: string[];
-  era: Era;
+  period: string;
   tags: string[];
   related: string[];
   status: "stub" | "draft" | "published";
@@ -115,9 +114,7 @@ export type DialogueFrontmatter = {
   summary?: string;
   title: string;
   title_en: string;
-  participants: string[];
-  question: string;
-  era: Era;
+  key_figures: string[];
   tags: string[];
   related: string[];
   status: "stub" | "draft" | "published";

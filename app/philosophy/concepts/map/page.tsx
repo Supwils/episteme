@@ -31,11 +31,8 @@ export default function ConceptMapPage() {
   return (
     <div className="bg-bg-deep text-fg-primary flex h-screen flex-col">
       <header className="shrink-0 px-6 py-4 sm:px-10">
-        <p className="text-fg-muted mb-1 font-mono text-[10px] tracking-[0.42em] uppercase">
-          philosophy / concepts / map
-        </p>
         <h1 className="font-display text-fg-primary text-xl tracking-tight sm:text-2xl">
-          概念<em className="text-accent-gold italic"> 图谱</em>
+          概念图谱
         </h1>
       </header>
       <noscript>

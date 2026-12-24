@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { PRODUCT_EASE } from "@/subjects/psychology/lib/constants";
 
 interface EmotionSegment {
@@ -144,7 +145,9 @@ const INTENSITY_LABELS = ["轻微", "中等", "强烈"];
 
 function polarToCartesian(cx: number, cy: number, r: number, angleDeg: number) {
   const rad = ((angleDeg - 90) * Math.PI) / 180;
-  return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  // Node and browsers disagree on the last digits of sin/cos, which breaks hydration.
+  const round = (value: number) => Math.round(value * 1000) / 1000;
+  return { x: round(cx + r * Math.cos(rad)), y: round(cy + r * Math.sin(rad)) };
 }
 
 function describeArc(
@@ -350,9 +353,7 @@ function DetailPanel({ emotion, allEmotions, onClose, reduce }: DetailPanelProps
           />
           <h3 className="font-display text-fg-primary text-xl font-semibold">
             {emotion.label}
-            <span className="text-fg-muted ml-2 font-mono text-xs tracking-wider">
-              {emotion.labelEn}
-            </span>
+            <span className="text-fg-muted ml-2 text-xs">{emotion.labelEn}</span>
           </h3>
         </div>
         <button
@@ -367,9 +368,7 @@ function DetailPanel({ emotion, allEmotions, onClose, reduce }: DetailPanelProps
       <p className="text-fg-secondary mb-4 text-sm leading-relaxed">{emotion.description}</p>
 
       <div className="mb-4">
-        <h4 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.28em] uppercase">
-          强度层级
-        </h4>
+        <h4 className="text-fg-muted mb-2 text-xs">强度层级</h4>
         <div className="flex gap-2">
           {emotion.intensities.map((label, i) => (
             <span
@@ -387,9 +386,7 @@ function DetailPanel({ emotion, allEmotions, onClose, reduce }: DetailPanelProps
       </div>
 
       <div className="mb-4">
-        <h4 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.28em] uppercase">
-          情绪组合
-        </h4>
+        <h4 className="text-fg-muted mb-2 text-xs">情绪组合</h4>
         <div className="flex flex-col gap-2">
           {emotion.combinations.map((combo, i) => {
             const other = allEmotions.find((e) => e.label === combo.with);
@@ -425,9 +422,7 @@ function DetailPanel({ emotion, allEmotions, onClose, reduce }: DetailPanelProps
       </div>
 
       <div>
-        <h4 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.28em] uppercase">
-          相关概念
-        </h4>
+        <h4 className="text-fg-muted mb-2 text-xs">相关概念</h4>
         <div className="flex flex-wrap gap-2">
           {emotion.relatedConcepts.map((concept) => (
             <span
@@ -444,7 +439,7 @@ function DetailPanel({ emotion, allEmotions, onClose, reduce }: DetailPanelProps
 }
 
 export default function EmotionWheel() {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -573,7 +568,7 @@ export default function EmotionWheel() {
             >
               {emotion.label}
             </span>
-            <span className="text-fg-disabled font-mono text-[9px]">{emotion.labelEn}</span>
+            <span className="text-fg-disabled text-xs">{emotion.labelEn}</span>
           </button>
         ))}
       </div>

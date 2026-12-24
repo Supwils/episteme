@@ -22,6 +22,42 @@ import {
   getDialogueBySlug,
   getDialogueSlugs,
 } from "../mdx";
+import { formatPeriod, orderConceptCategories } from "../constants";
+import { economicsFigureLabel } from "../figure-label";
+
+describe("orderConceptCategories", () => {
+  it("follows the fixed pedagogical order, not Unicode code points", () => {
+    expect(orderConceptCategories(["博弈论与市场设计", "宏观经济学", "微观经济学"])).toEqual([
+      "微观经济学",
+      "宏观经济学",
+      "博弈论与市场设计",
+    ]);
+  });
+
+  it("appends unknown categories after known ones and keeps 其他 last", () => {
+    expect(orderConceptCategories(["其他", "宏观经济学", "未来新分类"])).toEqual([
+      "宏观经济学",
+      "未来新分类",
+      "其他",
+    ]);
+  });
+});
+
+it.each([
+  ["1979-至今", "1979 年至今"],
+  ["1890s-present", "1890 年代至今"],
+  ["1817-1941", "1817–1941"],
+  ["二十世纪末-至今", "二十世纪末至今"],
+  ["2009年至今", "2009年至今"],
+])("formats the period %s for readers", (period, expected) => {
+  expect(formatPeriod(period)).toBe(expected);
+});
+
+it("names cited figures by their own page and never shows a slug", () => {
+  expect(economicsFigureLabel("Adam Smith", "")).toBe("亚当·斯密");
+  expect(economicsFigureLabel("adam-smith", "")).toBe("亚当·斯密");
+  expect(economicsFigureLabel("satoshi-nakamoto", "")).toBe("Satoshi Nakamoto");
+});
 
 describe("economics data access", () => {
   describe("getAllEconomists", () => {
@@ -178,6 +214,13 @@ describe("economics data access", () => {
         expect(s.content).toBeDefined();
       }
     });
+  });
+
+  it("places every school in one of the four eras, in order", () => {
+    const eras = ["古典", "新古典", "现代", "当代"];
+    const ranks = getAllSchools().map((s) => eras.indexOf(s.era));
+    expect(ranks).not.toContain(-1);
+    expect(ranks).toEqual(ranks.toSorted((a, b) => a - b));
   });
 
   describe("getSchoolBySlug", () => {

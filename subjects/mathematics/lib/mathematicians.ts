@@ -8,6 +8,7 @@ const ERA_MAP: Record<string, MathEra> = {
   ancient: "古代",
   medieval: "中世纪",
   "early-modern": "近代",
+  "calculus-revolution": "近代",
   modern: "现代",
   contemporary: "当代",
   "foundations-crisis": "现代",
@@ -19,12 +20,23 @@ let cachedMathematicians: Mathematician[] | null = null;
 
 const ERA_ORDER: Record<string, number> = { 古代: 0, 中世纪: 1, 近代: 2, 现代: 3, 当代: 4 };
 
+/**
+ * The content's "rigorization" runs from Euler to Riemann, across the 1800 line
+ * where the timeline (./eras) separates 近代 from 现代, so it splits by lifetime.
+ */
+function readerEra(data: Record<string, unknown>): string {
+  if (data.era === "rigorization") {
+    return ((data.deathYear as number | null) ?? Infinity) > 1800 ? "现代" : "近代";
+  }
+  return ERA_MAP[data.era as string] ?? (data.era as string | undefined) ?? "古代";
+}
+
 function toMathematician(
   data: Record<string, unknown>,
   content: string,
   slug: string
 ): Mathematician {
-  const era = ERA_MAP[data.era as string] ?? data.era ?? "古代";
+  const era = readerEra(data);
   const fields: string[] = Array.isArray(data.fields) ? data.fields : [];
   const field = (data.field as string) ?? fields[0] ?? "其他";
   const name = (data.name as string) ?? (data.title_en as string) ?? "";

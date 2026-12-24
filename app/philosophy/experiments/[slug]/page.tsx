@@ -1,14 +1,16 @@
 import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
-import Link from "next/link";
 import { getExperimentBySlug, getAllExperiments } from "@/lib/experiments";
-import Breadcrumb from "@/components/Breadcrumb";
 import RelatedContent from "@/components/RelatedContent";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
-import { FIELD_COLORS, SITE_URL } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import { serializeJsonLd, createArticleJsonLd } from "@/lib/jsonld";
 import { ArticleLayout } from "@/components/ArticleLayout";
+import { SidebarCard, SidebarFacts, SidebarLinks } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
+import { getSubjectNav } from "@/lib/subject-nav";
+
+const ACCENT = getSubjectNav("philosophy")!.accent;
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -48,8 +50,6 @@ export default async function ExperimentDetailPage({
   const experiment = getExperimentBySlug(slug);
   if (!experiment) notFound();
 
-  const fieldColor = FIELD_COLORS[experiment.field] || "#6b6460";
-
   const allExperiments = getAllExperiments();
   const relatedExperiments = allExperiments
     .filter(
@@ -82,8 +82,7 @@ export default async function ExperimentDetailPage({
         backHref="/philosophy/experiments"
         url={`/philosophy/experiments/${slug}`}
         backLabel="← 返回思想实验"
-        breadcrumb={<Breadcrumb category="experiments" currentTitle={experiment.title} />}
-        accent={fieldColor}
+        accent={ACCENT}
         eyebrow={experiment.field}
         eyebrowMeta={[formatYear(experiment.year)]}
         title={experiment.title}
@@ -94,67 +93,30 @@ export default async function ExperimentDetailPage({
         tags={experiment.tags}
         sidebar={
           <>
-            <TableOfContents accentColor="#a88adf" />
-            <div className="border-border-faint border p-4">
-              <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                实验信息
-              </h3>
-              <dl className="space-y-3 text-sm">
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    领域
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{experiment.field}</dd>
-                </div>
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    提出者
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{experiment.philosopher}</dd>
-                </div>
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    年份
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{formatYear(experiment.year)}</dd>
-                </div>
-              </dl>
-            </div>
+            <TableOfContents accentColor={ACCENT} />
+            <SidebarCard title="实验信息">
+              <SidebarFacts
+                rows={[
+                  { label: "领域", value: experiment.field },
+                  { label: "提出者", value: experiment.philosopher },
+                  { label: "年份", value: formatYear(experiment.year) },
+                ]}
+              />
+            </SidebarCard>
             {relatedExperiments.length > 0 && (
-              <div className="border-border-faint mt-4 border p-4">
-                <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                  相关实验
-                </h3>
-                <div className="space-y-2">
-                  {relatedExperiments.map((other) => {
-                    const otherColor = FIELD_COLORS[other.field] || "#6b6460";
-                    return (
-                      <Link
-                        key={other.slug}
-                        href={`/philosophy/experiments/${other.slug}`}
-                        className="group flex items-center gap-2 transition-colors"
-                      >
-                        <div
-                          className="h-4 w-0.5 rounded-full opacity-40 transition-opacity group-hover:opacity-70"
-                          style={{ backgroundColor: otherColor }}
-                        />
-                        <span className="text-fg-secondary group-hover:text-accent-gold text-sm transition-colors">
-                          {other.title}
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
+              <SidebarCard title="相关实验">
+                <SidebarLinks
+                  links={relatedExperiments.map((other) => ({
+                    href: `/philosophy/experiments/${other.slug}`,
+                    title: other.title,
+                  }))}
+                />
+              </SidebarCard>
             )}
           </>
         }
       >
-        <MarkdownRenderer
-          domain="philosophy"
-          content={experiment.content}
-          accentColor={fieldColor}
-        />
+        <MarkdownRenderer domain="philosophy" content={experiment.content} accentColor={ACCENT} />
         <RelatedContent slug={slug} domain="philosophy" entityId={slug} />
       </ArticleLayout>
     </>

@@ -5,7 +5,6 @@ import { cosmologyDialogues } from "@/lib/cosmology-dialogues";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { TableOfContents } from "@/components/TableOfContents";
 import { ArticleLayout } from "@/components/ArticleLayout";
-import Breadcrumb from "@/components/Breadcrumb";
 import { SITE_URL } from "@/lib/constants";
 
 interface Props {
@@ -67,15 +66,6 @@ export default async function CosmologyDialogueDetailPage({ params }: Props) {
         backHref="/cosmology/dialogues"
         backLabel="← 返回对话"
         url={url}
-        breadcrumb={
-          <Breadcrumb
-            items={[
-              { label: "宇宙学", href: "/cosmology" },
-              { label: "对话", href: "/cosmology/dialogues" },
-              { label: dialogue.title },
-            ]}
-          />
-        }
         accent={ACCENT}
         eyebrow="宇宙学对话"
         title={dialogue.title}

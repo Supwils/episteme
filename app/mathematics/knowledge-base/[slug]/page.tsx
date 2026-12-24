@@ -1,16 +1,14 @@
 import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { ArticleLayout } from "@/components/ArticleLayout";
-import Breadcrumb from "@/components/Breadcrumb";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { TableOfContents } from "@/components/TableOfContents";
 import { mathematicsKB } from "@/lib/mathematics-kb";
+import { MATHEMATICS_ACCENT } from "@/subjects/mathematics/lib/constants";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
-
-const ACCENT = "#8b6fd0";
 
 export function generateStaticParams() {
   return [];
@@ -43,16 +41,7 @@ export default async function MathematicsKnowledgeArticlePage({ params }: Props)
       backHref="/mathematics/knowledge-base"
       backLabel="← 返回深度阅读"
       url={url}
-      breadcrumb={
-        <Breadcrumb
-          items={[
-            { label: "数学", href: "/mathematics" },
-            { label: "深度阅读", href: "/mathematics/knowledge-base" },
-            { label: article.title },
-          ]}
-        />
-      }
-      accent={ACCENT}
+      accent={MATHEMATICS_ACCENT}
       eyebrow={article.category}
       title={article.title}
       lede={article.summary}
@@ -60,9 +49,13 @@ export default async function MathematicsKnowledgeArticlePage({ params }: Props)
       tags={article.tags}
       prev={prev ? { href: `/mathematics/knowledge-base/${prev.slug}`, title: prev.title } : null}
       next={next ? { href: `/mathematics/knowledge-base/${next.slug}`, title: next.title } : null}
-      sidebar={<TableOfContents accentColor={ACCENT} />}
+      sidebar={<TableOfContents accentColor={MATHEMATICS_ACCENT} />}
     >
-      <MarkdownRenderer domain="mathematics" content={article.content} accentColor={ACCENT} />
+      <MarkdownRenderer
+        domain="mathematics"
+        content={article.content}
+        accentColor={MATHEMATICS_ACCENT}
+      />
     </ArticleLayout>
   );
 }

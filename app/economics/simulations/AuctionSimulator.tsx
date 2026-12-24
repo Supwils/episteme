@@ -1,13 +1,14 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import "./auction-simulator.css";
 
 type AuctionType = "english" | "dutch" | "sealed";
 
 export function AuctionSimulator() {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [type, setType] = useState<AuctionType>("english");
   const [numBidders, setNumBidders] = useState(4);
   const [currentPrice, setCurrentPrice] = useState<number | null>(null);
@@ -191,7 +192,7 @@ export function AuctionSimulator() {
           aria-label="拍卖日志"
         >
           {log.map((entry, i) => (
-            <p key={i} className="text-fg-muted font-mono text-[10px] leading-relaxed">
+            <p key={i} className="text-fg-muted text-xs leading-relaxed">
               {entry}
             </p>
           ))}

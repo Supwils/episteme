@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { DomainHeader } from "@/components/chrome/DomainHeader";
+import { DomainShell } from "@/components/chrome/DomainShell";
 import HistoryFonts from "./components/HistoryFonts";
 import PageTransition from "./components/PageTransition";
 import "./globals.css";
@@ -22,15 +22,12 @@ export const metadata: Metadata = {
 
 export default function HumanHistoryLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="human-history-root">
+    <DomainShell subject="human-history" className="human-history-root">
       {/* Theme is driven by next-themes globally (html.light); human-history's
           .light .human-history-root rules respond to it. Search is the shared
           ⌘K global search (root ClientShell), which indexes history content. */}
       <HistoryFonts />
-      <DomainHeader subject="human-history" />
-      <div data-skip-target tabIndex={-1} className="focus:outline-none">
-        <PageTransition>{children}</PageTransition>
-      </div>
-    </div>
+      <PageTransition>{children}</PageTransition>
+    </DomainShell>
   );
 }

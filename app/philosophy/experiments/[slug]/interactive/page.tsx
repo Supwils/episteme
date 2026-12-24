@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageHeader } from "@/components/chrome/PageHeader";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
 import { getExperimentBySlug } from "@/lib/experiments";
 import InteractiveExperimentClient from "./InteractiveExperimentClient";
-import { isInteractiveExperimentSlug } from "./experiment-slugs";
+import { INTERACTIVE_EXPERIMENT_TITLES, isInteractiveExperimentSlug } from "./experiment-slugs";
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -30,7 +33,28 @@ export default async function InteractiveExperimentPage({
   const articleSlug = slug === "buridans-ass" ? "buridans-donkey" : slug;
   const article = getExperimentBySlug(articleSlug);
   if (!article) notFound();
+  const { title, titleEn } = INTERACTIVE_EXPERIMENT_TITLES[slug];
   return (
-    <InteractiveExperimentClient slug={slug} articleSlug={articleSlug} summary={article.summary} />
+    <div className={PAGE_FRAME_CLASS}>
+      <Link
+        href={`/philosophy/experiments/${articleSlug}`}
+        className="text-fg-secondary hover:text-fg-primary mb-2 inline-flex min-h-11 items-center text-sm transition-colors"
+      >
+        ← 返回实验详情
+      </Link>
+      <PageHeader
+        domain="philosophy"
+        title={title}
+        description={
+          <>
+            <span lang="en" className="text-fg-muted block italic">
+              {titleEn}
+            </span>
+            {article.summary}
+          </>
+        }
+      />
+      <InteractiveExperimentClient slug={slug} />
+    </div>
   );
 }

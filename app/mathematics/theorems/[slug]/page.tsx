@@ -6,12 +6,13 @@ import {
   mathematicianPageHref,
 } from "@/subjects/mathematics/lib/mathematician-label";
 import { getTheoremBySlug, getAllTheorems } from "@/subjects/mathematics/lib/theorems";
-import { MATH_FIELD_COLORS } from "@/subjects/mathematics/lib/constants";
+import { formatYear, MATHEMATICS_ACCENT } from "@/subjects/mathematics/lib/constants";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { SITE_URL } from "@/lib/constants";
 import { serializeJsonLd, createDefinedTermJsonLd } from "@/lib/jsonld";
 import SafeRender from "@/components/SafeRender";
 import RelatedContent from "@/components/RelatedContent";
+import { SidebarCard, SidebarFacts } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
 import { ArticleLayoutWithPlate } from "@/components/article-visuals/ArticleLayoutWithPlate";
 
@@ -50,6 +51,7 @@ export default async function TheoremDetailPage({ params }: { params: Promise<{ 
   const nextTheorem =
     (currentIndex < allTheorems.length - 1 ? allTheorems[currentIndex + 1] : null) ?? null;
 
+  const year = theorem.year === null ? null : `${formatYear(theorem.year)} 年`;
   const hasPerson = theorem.mathematician.length > 0;
   const personLabel = hasPerson ? mathematicianDisplayName(theorem.mathematician) : "";
   const personHref = hasPerson ? mathematicianPageHref(theorem.mathematician) : null;
@@ -60,9 +62,6 @@ export default async function TheoremDetailPage({ params }: { params: Promise<{ 
   ) : (
     personLabel
   );
-  const fieldColor = MATH_FIELD_COLORS[theorem.field] || "#6366f1";
-  const wordCount = theorem.content.length;
-  const readMinutes = Math.max(1, Math.ceil(wordCount / 400));
 
   const jsonLd = createDefinedTermJsonLd({
     name: `${theorem.title}（${theorem.title_en}）`,
@@ -84,7 +83,7 @@ export default async function TheoremDetailPage({ params }: { params: Promise<{ 
       backHref="/mathematics/theorems"
       url={`/mathematics/theorems/${slug}`}
       backLabel="← 返回定理"
-      accent={fieldColor}
+      accent={MATHEMATICS_ACCENT}
       eyebrow={theorem.field}
       eyebrowMeta={[theorem.difficulty]}
       title={theorem.title}
@@ -92,58 +91,27 @@ export default async function TheoremDetailPage({ params }: { params: Promise<{ 
       lede={theorem.summary}
       content={theorem.content}
       meta={
-        hasPerson || theorem.year ? (
+        hasPerson || year ? (
           <>
             {hasPerson ? person : null}
-            {theorem.year ? `${hasPerson ? " · " : ""}${theorem.year}` : ""}
+            {year ? `${hasPerson ? " · " : ""}${year}` : ""}
           </>
         ) : undefined
       }
       tags={theorem.tags}
       sidebar={
         <>
-          <TableOfContents accentColor={fieldColor} />
-          <div className="border-border-faint border p-4">
-            <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-              定理信息
-            </h3>
-            <dl className="space-y-3 text-sm">
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  领域
-                </dt>
-                <dd className="text-fg-primary mt-0.5">{theorem.field}</dd>
-              </div>
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  难度
-                </dt>
-                <dd className="text-fg-primary mt-0.5">{theorem.difficulty}</dd>
-              </div>
-              {hasPerson ? (
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    相关人物
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{person}</dd>
-                </div>
-              ) : null}
-              {theorem.year && (
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    年份
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{theorem.year}</dd>
-                </div>
-              )}
-              <div>
-                <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                  阅读时间
-                </dt>
-                <dd className="text-fg-primary mt-0.5">约 {readMinutes} 分钟</dd>
-              </div>
-            </dl>
-          </div>
+          <TableOfContents accentColor={MATHEMATICS_ACCENT} />
+          <SidebarCard title="定理信息">
+            <SidebarFacts
+              rows={[
+                { label: "领域", value: theorem.field },
+                { label: "难度", value: theorem.difficulty },
+                ...(hasPerson ? [{ label: "相关人物", value: person }] : []),
+                ...(year ? [{ label: "年份", value: year }] : []),
+              ]}
+            />
+          </SidebarCard>
         </>
       }
       prev={
@@ -166,7 +134,11 @@ export default async function TheoremDetailPage({ params }: { params: Promise<{ 
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       {theorem.content ? (
-        <MarkdownRenderer content={theorem.content} accentColor={fieldColor} domain="mathematics" />
+        <MarkdownRenderer
+          content={theorem.content}
+          accentColor={MATHEMATICS_ACCENT}
+          domain="mathematics"
+        />
       ) : (
         <div className="border-border-faint bg-bg-panel border p-8 text-center">
           <p className="text-fg-muted text-sm">详细内容正在编写中。</p>

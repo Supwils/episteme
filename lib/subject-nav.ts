@@ -19,10 +19,6 @@ export interface SubjectNavConfig {
   /** Secondary tabs folded into a "更多" dropdown after `items` — keeps the
    *  tab row scannable for subjects with many sections (human-history has 12). */
   more?: SubjectNavItem[];
-  /** When the home route is a full-screen immersive splash, hide the header
-   *  there (it would cover the splash's own top chrome) but keep it on every
-   *  sub-page. */
-  immersiveHome?: boolean;
 }
 
 /**
@@ -123,7 +119,6 @@ export const SUBJECT_NAV: Record<string, SubjectNavConfig> = {
     home: "/universe-physics",
     label: "物理学",
     accent: "#6a6fd0",
-    immersiveHome: true,
     items: [
       { href: "/universe-physics/universe", label: "宇宙地图" },
       { href: "/universe-physics/physics", label: "物理板块" },
@@ -141,6 +136,7 @@ export const SUBJECT_NAV: Record<string, SubjectNavConfig> = {
       { href: "/cosmology/universe", label: "可见宇宙" },
       { href: "/cosmology/timeline", label: "时间线" },
       { href: "/cosmology/stellar-evolution", label: "恒星演化" },
+      { href: "/cosmology/distance-ladder", label: "距离阶梯" },
       { href: "/cosmology/dialogues", label: "对话" },
       { href: "/cosmology/knowledge-base", label: "知识库" },
       { href: "/cosmology/frontier", label: "前沿" },

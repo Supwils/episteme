@@ -27,10 +27,7 @@ export function AdolescentServicePortfolioTable({
           <tr className="border-border-faint border-b">
             {["服务层", "教学成本", "效果单位", "服务不足群体", "系统机制", "实施约束", "状态"].map(
               (label) => (
-                <th
-                  key={label}
-                  className="text-fg-muted px-4 py-3 font-mono text-[10px] tracking-[0.15em] whitespace-nowrap uppercase"
-                >
+                <th key={label} className="text-fg-muted px-4 py-3 text-xs whitespace-nowrap">
                   {label}
                 </th>
               )
@@ -79,7 +76,7 @@ export function AdolescentServicePortfolioTable({
                 </td>
                 <td className="min-w-32 px-4 py-4">
                   <span
-                    className={`inline-flex border px-2 py-1 font-mono text-[10px] tracking-[0.12em] ${
+                    className={`inline-flex border px-2 py-1 text-xs ${
                       current
                         ? "text-fg-primary border-[#d9a85a]/60"
                         : "border-border-faint text-fg-muted"

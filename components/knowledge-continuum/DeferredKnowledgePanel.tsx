@@ -50,9 +50,7 @@ export function DeferredKnowledgePanel({
         <span key={triggerTestId} data-testid={triggerTestId} aria-hidden="true" />
       ))}
       <div>
-        <p className="text-fg-disabled font-mono text-[9px] tracking-[0.22em] uppercase">
-          deferred knowledge module
-        </p>
+        <p className="text-fg-disabled text-xs">deferred knowledge module</p>
         <h3 id={titleId} className="font-display text-fg-primary mt-1 text-xl font-semibold">
           {title}
         </h3>

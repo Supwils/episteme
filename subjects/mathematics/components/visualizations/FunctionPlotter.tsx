@@ -391,7 +391,7 @@ export default function FunctionPlotter() {
         />
       </svg>
 
-      <p id={hintId} className="text-fg-muted px-4 py-2 text-[11px] leading-relaxed">
+      <p id={hintId} className="text-fg-muted px-4 py-2 text-xs leading-relaxed">
         按住 Ctrl 或 ⌘ 滚动滚轮可缩放图像；聚焦图像后按 ← → 沿曲线读取函数值。
       </p>
       <p role="status" className="sr-only">

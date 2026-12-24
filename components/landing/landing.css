@@ -144,16 +144,8 @@
 }
 
 @media (min-width: 800px) {
-  .landing-hero[data-cover="panorama"] {
-    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-  }
-
-  .landing-hero[data-cover="folio"] {
+  .landing-hero[data-cover] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .landing-hero[data-cover="study"] {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   }
 }
 

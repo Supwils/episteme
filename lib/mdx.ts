@@ -32,6 +32,23 @@ export function getThinkerBySlug(slug: string): Philosopher | null {
 // Figures with no thinker page. Names are taken from the question bodies
 // (verified 2026-08). Unknown ids stay as stored so we do not invent a label.
 const KEY_FIGURE_FALLBACK: Record<string, string> = {
+  bohr: "玻尔",
+  campanella: "康帕内拉",
+  curie: "居里",
+  darwin: "达尔文",
+  einstein: "爱因斯坦",
+  franklin: "富兰克林",
+  galileo: "伽利略",
+  godel: "哥德尔",
+  hildegard: "希尔德加德",
+  hippocrates: "希波克拉底",
+  hypatia: "希帕蒂亚",
+  newton: "牛顿",
+  rutherford: "卢瑟福",
+  "sima-qian": "司马迁",
+  thoreau: "梭罗",
+  wallace: "华莱士",
+  watson: "沃森",
   bell: "贝尔",
   benacerraf: "贝纳塞拉夫",
   benatar: "贝纳塔尔",

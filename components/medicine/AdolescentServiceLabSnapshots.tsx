@@ -54,10 +54,7 @@ export function AdolescentServiceLabSnapshots({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p
-            className="mb-2 font-mono text-[10px] tracking-[0.24em] uppercase"
-            style={{ color: ACCENT }}
-          >
+          <p className="mb-2 text-xs" style={{ color: ACCENT }}>
             local experiment snapshots
           </p>
           <h3
@@ -114,7 +111,7 @@ export function AdolescentServiceLabSnapshots({
                     {Math.round(snapshot.constraints.minimumUnderservedShare * 100)}%
                     {snapshot.constraints.requireCompletePathway ? " · 要求完整路径" : ""}
                   </p>
-                  <p className="text-fg-muted mt-1 text-[11px] leading-relaxed">
+                  <p className="text-fg-muted mt-1 text-xs leading-relaxed">
                     {result.isFeasible
                       ? `纳入 ${result.options.length}/6 层 · 实现后收益 ${Math.round(
                           result.realizedBenefitUnits
@@ -126,14 +123,14 @@ export function AdolescentServiceLabSnapshots({
                   <button
                     type="button"
                     onClick={() => onLoad(snapshot)}
-                    className="border-border-faint text-fg-muted hover:text-fg-primary min-h-9 border px-3 text-[11px]"
+                    className="border-border-faint text-fg-muted hover:text-fg-primary min-h-9 border px-3 text-xs"
                   >
                     载入
                   </button>
                   <button
                     type="button"
                     onClick={() => removeAdolescentServiceLabSnapshot(snapshot.id)}
-                    className="text-fg-muted hover:text-fg-primary min-h-9 px-2 text-[11px]"
+                    className="text-fg-muted hover:text-fg-primary min-h-9 px-2 text-xs"
                   >
                     删除
                   </button>

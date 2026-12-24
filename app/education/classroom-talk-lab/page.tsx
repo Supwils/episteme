@@ -1,31 +1,24 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import { ClassroomTalkLab } from "@/components/education/ClassroomTalkLab";
 import { EducationDisclaimer, EducationLinks } from "@/components/education/lab-ui";
 
 export const metadata: Metadata = {
   title: "课堂互动结构图 — 教育学与学习科学 — Episteme · 格致",
-  description: "对照 IRE 与长等待的话轮。示意图不是课堂管理话术。",
+  description: "点选课堂对话中的一句，看提问、回答和等待怎样影响学生参与。",
 };
 
 export default function Page() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-          教学实验室
-        </p>
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">课堂互动结构图</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
-          课堂是被组织的时间。IRE
-          很快收回发言权；长等待把空白留给学生展开。点一个话轮看它在做什么。不是给教师的话术清单。
-        </p>
-      </header>
+    <ToolPage
+      domain="education"
+      title="课堂互动结构图"
+      description="老师提问，学生回答，老师说“对”，这是最常见的课堂对话，研究者称为 IRE。如果老师提问后多等几秒，情况会怎样？点选每一句，比较两种课堂。"
+    >
       <ClassroomTalkLab />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
-        <p>
-          先问：这一拍是启动、空白还是评价？再问：谁被允许把理由说完？不要把圆点当成某间教室的实录。
-        </p>
+        <p>留意两件事：老师问完后停了多久，学生有没有机会把理由说完。</p>
         <EducationDisclaimer />
         <EducationLinks
           items={[
@@ -41,6 +34,6 @@ export default function Page() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

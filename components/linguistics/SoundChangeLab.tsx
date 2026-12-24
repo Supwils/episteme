@@ -30,9 +30,7 @@ export function SoundChangeLab() {
       data-testid="sound-change-lab"
     >
       <header className="border-border-faint border-b px-4 py-5 sm:px-6">
-        <p className="text-fg-disabled font-mono text-[10px] tracking-[0.2em] uppercase">
-          Evidence Lab · 5/5
-        </p>
+        <p className="text-fg-disabled text-xs">Evidence Lab · 5/5</p>
         <h2 id="sound-change-title" className="text-fg-primary mt-1 text-xl font-medium">
           音变证据实验室
         </h2>
@@ -42,9 +40,7 @@ export function SoundChangeLab() {
       </header>
 
       <div className="border-border-faint border-b p-4 sm:p-6">
-        <p className="text-fg-disabled mb-2 font-mono text-[10px] tracking-[0.18em] uppercase">
-          选择证据组
-        </p>
+        <p className="text-fg-disabled mb-2 text-xs">选择证据组</p>
         <div
           className="grid gap-px sm:grid-cols-2 xl:grid-cols-4"
           role="group"
@@ -73,9 +69,7 @@ export function SoundChangeLab() {
 
       <div className="grid lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,0.75fr)]">
         <div className="border-border-faint border-b p-4 sm:p-6 lg:border-r lg:border-b-0">
-          <p className="text-fg-disabled font-mono text-[10px] tracking-[0.16em] uppercase">
-            观察问题
-          </p>
+          <p className="text-fg-disabled text-xs">观察问题</p>
           <h3 className="text-fg-primary mt-1 text-lg font-medium">{activeCase.question}</h3>
           <dl className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="border-border-faint border-l pl-3">
@@ -96,16 +90,16 @@ export function SoundChangeLab() {
                 className="border-border-faint bg-bg-deep grid gap-2 border p-3 sm:grid-cols-[90px_minmax(0,1fr)_minmax(0,1fr)]"
               >
                 <div>
-                  <p className="text-fg-disabled text-[10px]">意义</p>
+                  <p className="text-fg-disabled text-xs">意义</p>
                   <p className="text-fg-primary mt-1 text-sm font-medium">{row.meaning}</p>
                 </div>
                 <div>
-                  <p className="text-fg-disabled text-[10px]">历史与比较</p>
+                  <p className="text-fg-disabled text-xs">历史与比较</p>
                   <p className="text-fg-muted mt-1 text-xs leading-5">{row.earlier}</p>
-                  <p className="text-fg-disabled mt-1 text-[11px]">{row.comparison}</p>
+                  <p className="text-fg-disabled mt-1 text-xs">{row.comparison}</p>
                 </div>
                 <div>
-                  <p className="text-fg-disabled text-[10px]">结果</p>
+                  <p className="text-fg-disabled text-xs">结果</p>
                   <p
                     className="mt-1 text-sm"
                     style={{ color: row.counterexample ? "#d4a552" : "#4f9c96" }}
@@ -120,9 +114,7 @@ export function SoundChangeLab() {
         </div>
 
         <aside className="p-4 sm:p-6" aria-label="竞争解释审查">
-          <p className="text-fg-disabled mb-2 font-mono text-[10px] tracking-[0.18em] uppercase">
-            选择解释
-          </p>
+          <p className="text-fg-disabled mb-2 text-xs">选择解释</p>
           <div className="grid grid-cols-2 gap-px" role="group" aria-label="音变竞争解释">
             {(Object.keys(SOUND_CHANGE_HYPOTHESIS_LABELS) as SoundChangeHypothesisId[]).map(
               (id) => (
@@ -148,13 +140,13 @@ export function SoundChangeLab() {
           </div>
 
           <div className="border-border-faint mt-4 border-t pt-4" aria-live="polite">
-            <p className="font-mono text-[10px]" style={{ color: assessmentColor }}>
+            <p className="font-mono text-xs" style={{ color: assessmentColor }}>
               {SOUND_CHANGE_ASSESSMENT_LABELS[hypothesis.assessment]}
             </p>
             <p className="text-fg-primary mt-2 text-sm leading-6">{hypothesis.claim}</p>
             <p className="text-fg-muted mt-3 text-xs leading-5">{hypothesis.evidence}</p>
             <div className="border-border-faint mt-4 border-l pl-3">
-              <p className="text-fg-disabled text-[10px]">下一项检查</p>
+              <p className="text-fg-disabled text-xs">下一项检查</p>
               <p className="text-fg-muted mt-1 text-xs leading-5">{hypothesis.nextCheck}</p>
             </div>
           </div>

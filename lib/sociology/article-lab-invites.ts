@@ -3,7 +3,7 @@ import type { LabInviteData } from "@/lib/lab-invite";
 const MOBILITY: LabInviteData = {
   href: "/sociology/mobility-lab",
   label: "代际流动示意",
-  tease: "改开放度，看示意队列的去向份额。不是调查表。",
+  tease: "移动开放度，看出身怎样影响孩子的将来。",
 };
 
 const BY_SLUG: Record<string, LabInviteData> = {

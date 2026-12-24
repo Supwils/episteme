@@ -1,32 +1,25 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import { WorldReligionMap } from "@/components/religion/WorldReligionMap";
 import { ReligionDisclaimer, ReligionLinks } from "@/components/religion/lab-ui";
 
 export const metadata: Metadata = {
   title: "世界宗教示意地图 — 宗教学 — Episteme · 格致",
-  description: "示意几条传统的历史分布，不是精确人口底图。",
+  description: "看几条主要宗教传统兴起和传播的大致地区。",
 };
 
 export default function Page() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-          教学实验室
-        </p>
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">世界宗教示意地图</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
-          点一条传统，看它被放在古代、中古还是现代这条带子上。色点只标相对位置，不表示信众百分比，也不能当成今日国境。
-        </p>
-      </header>
+    <ToolPage
+      domain="religion"
+      title="世界宗教示意地图"
+      description="选一个时期，看看当时各地有哪些宗教传统，它们又怎样传播。"
+    >
       <WorldReligionMap />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
         <p>
-          「世界宗教」这个词本身是近代分类。吠陀祭祀、汉郊祀和安第斯朝圣地并排放在这里，是为了打破「只有一神教才算宗教史」的默认镜头，不是说它们属于同一个俱乐部。
-        </p>
-        <p>
-          现代带子上的五旬节运动和无宗教身份，提醒你增长与退出都要带来源年份。示意图不会替皮尤或人口普查发言。
+          圆点标出兴起或流传的大致地区，不表示信徒多少。许多传统早已传到世界各地，也有一些只留在原来的地方。
         </p>
         <ReligionDisclaimer />
         <ReligionLinks
@@ -40,6 +33,6 @@ export default function Page() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

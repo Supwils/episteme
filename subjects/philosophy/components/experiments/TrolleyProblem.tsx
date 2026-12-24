@@ -268,14 +268,14 @@ export default function TrolleyProblem() {
               <button
                 onClick={handlePull}
                 disabled={decided}
-                className="touch-target flex-1 cursor-pointer border border-[var(--color-accent-gold)] bg-[var(--color-accent-gold)]/10 px-5 py-3 font-mono text-sm tracking-wide text-[var(--color-accent-gold)] transition-colors hover:bg-[var(--color-accent-gold)]/20 disabled:cursor-not-allowed disabled:opacity-50"
+                className="touch-target flex-1 cursor-pointer border border-[var(--color-accent-gold)] bg-[var(--color-accent-gold)]/10 px-5 py-3 text-sm text-[var(--color-accent-gold)] transition-colors hover:bg-[var(--color-accent-gold)]/20 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 拉动杠杆
               </button>
               <button
                 onClick={handleDontPull}
                 disabled={decided}
-                className="touch-target flex-1 cursor-pointer border border-[var(--color-fg-disabled)] bg-[var(--color-bg-elevated)] px-5 py-3 font-mono text-sm tracking-wide text-[var(--color-fg-secondary)] transition-colors hover:border-[var(--color-fg-muted)] disabled:cursor-not-allowed disabled:opacity-50"
+                className="touch-target flex-1 cursor-pointer border border-[var(--color-fg-disabled)] bg-[var(--color-bg-elevated)] px-5 py-3 text-sm text-[var(--color-fg-secondary)] transition-colors hover:border-[var(--color-fg-muted)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 不拉杠杆
               </button>
@@ -300,9 +300,7 @@ export default function TrolleyProblem() {
               </div>
 
               <div className="rounded-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-elevated)] p-4">
-                <p className="mb-3 font-mono text-[10px] tracking-[0.3em] text-[var(--color-accent-gold)] uppercase">
-                  示意数据 · Illustrative
-                </p>
+                <p className="mb-3 text-xs text-[var(--color-accent-gold)]">示意数据</p>
                 <div className="space-y-2">
                   <div className="flex items-center gap-3">
                     <span className="w-20 text-right font-mono text-xs text-[var(--color-fg-muted)]">
@@ -344,7 +342,7 @@ export default function TrolleyProblem() {
 
               <button
                 onClick={handleReset}
-                className="touch-target cursor-pointer border border-[var(--color-border-faint)] bg-[var(--color-bg-panel)] px-4 py-2 font-mono text-xs tracking-wider text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-fg-disabled)] hover:text-[var(--color-fg-secondary)]"
+                className="touch-target cursor-pointer border border-[var(--color-border-faint)] bg-[var(--color-bg-panel)] px-4 py-2 text-xs text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-fg-disabled)] hover:text-[var(--color-fg-secondary)]"
               >
                 重新选择
               </button>

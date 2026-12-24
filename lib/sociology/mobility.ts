@@ -48,7 +48,7 @@ export function mobilityReadout(origin: StratumId, openness: number): string {
   const t = clampOpenness(openness);
   const [low, mid, high] = destinationCounts(origin, t);
   const name = stratumLabel(origin);
-  return `出身${name}，开放度 ${t}。下层 ${low} 人，中层 ${mid} 人，上层 ${high} 人。示意队列，不是调查。`;
+  return `出身${name}，开放度 ${t}。下层 ${low} 人，中层 ${mid} 人，上层 ${high} 人。`;
 }
 
 export function stepOrigin(origin: StratumId, key: string): StratumId | null {

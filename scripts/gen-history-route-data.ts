@@ -63,6 +63,7 @@ type Figure = {
   region: string;
   domain: string;
   quote: string;
+  quoteSource?: string;
   impact: string[];
   achievements: string[];
   controversies: string[];

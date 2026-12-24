@@ -36,7 +36,7 @@ export function KnowledgeCoverageDetails({
         <span className="h-2.5 w-2.5" style={{ backgroundColor: row.color }} aria-hidden="true" />
         <h4 className="text-fg-primary text-base font-medium">{row.label}</h4>
         {isDomainCoverageRow(row) && row.status === "preview" && (
-          <span className="border-border-faint text-fg-muted border px-2 py-0.5 font-mono text-[9px]">
+          <span className="border-border-faint text-fg-muted border px-2 py-0.5 text-xs">
             建设中
           </span>
         )}
@@ -48,9 +48,7 @@ export function KnowledgeCoverageDetails({
         </span>
         <div className="pb-1">
           <div className="text-fg-secondary text-xs">个 {stage.label} 核心节点</div>
-          <div className="text-fg-disabled mt-0.5 text-[10px]">
-            本阶段全景共 {stageTotal} 个节点
-          </div>
+          <div className="text-fg-disabled mt-0.5 text-xs">本阶段全景共 {stageTotal} 个节点</div>
         </div>
       </div>
       <p className="text-fg-muted mt-3 text-xs leading-5">{stage.description}</p>
@@ -64,9 +62,7 @@ export function KnowledgeCoverageDetails({
       )}
 
       <div className="border-border-faint mt-5 border-t pt-4">
-        <p className="text-fg-muted font-mono text-[9px] tracking-[0.16em] uppercase">
-          此格中的规范路径
-        </p>
+        <p className="text-fg-muted text-xs">此格中的规范路径</p>
         {references.length > 0 ? (
           <div className="mt-2 divide-y divide-[var(--color-border-faint)]">
             {references.slice(0, 4).map((reference) => (
@@ -78,7 +74,7 @@ export function KnowledgeCoverageDetails({
                 <span className="text-fg-primary group-hover:text-accent-gold block text-xs font-medium transition-colors">
                   {reference.pathTitle}
                 </span>
-                <span className="text-fg-muted mt-1 block text-[11px] leading-5">
+                <span className="text-fg-muted mt-1 block text-xs leading-5">
                   {reference.nodeLabel}：{reference.transition}
                 </span>
               </Link>
@@ -104,23 +100,21 @@ function DomainConnections({
   return (
     <>
       <div className="border-border-faint mt-5 border-t pt-4">
-        <p className="text-fg-muted font-mono text-[9px] tracking-[0.16em] uppercase">
-          高频跨学科转接
-        </p>
+        <p className="text-fg-muted text-xs">高频跨学科转接</p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {row.bridges.slice(0, 5).map((bridge) => (
             <button
               key={bridge.id}
               type="button"
               onClick={() => onSelectDomain(bridge.id)}
-              className="border-border-faint text-fg-secondary hover:border-fg-muted hover:text-fg-primary min-h-8 border px-2 text-[10px] transition-colors"
+              className="border-border-faint text-fg-secondary hover:border-fg-muted hover:text-fg-primary min-h-8 border px-2 text-xs transition-colors"
             >
               {bridge.label} · {bridge.count}
             </button>
           ))}
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-[10px]">
+      <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-xs">
         {row.evidence.slice(0, 4).map((item) => (
           <span key={item.id} className="text-fg-muted">
             {item.label} {item.count}

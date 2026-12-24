@@ -10,7 +10,7 @@ export const THINKERS = [
     name: "亚里士多德",
     latin: "Aristotle",
     era: "前 384—前 322",
-    quote: "吾爱吾师，吾更爱真理。",
+    quote: "求知是人的本性。",
     accent: "#6ad0ff",
   },
   {
@@ -24,7 +24,7 @@ export const THINKERS = [
     name: "康德",
     latin: "Kant",
     era: "1724—1804",
-    quote: "有两样东西，愈是思索愈惊叹。",
+    quote: "要有勇气运用你自己的理智！",
     accent: "#7aaa8a",
   },
   {

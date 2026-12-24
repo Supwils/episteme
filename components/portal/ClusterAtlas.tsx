@@ -5,16 +5,15 @@ import { DOMAINS } from "@/lib/data";
 import { getClustersWithDomains } from "@/lib/domain-clusters";
 import { domainWedge } from "@/lib/knowledge-geometry";
 import { SITE_DOMAIN_COUNT_TEXT } from "@/lib/site-copy";
-import { formatChineseCount } from "@/lib/format-count";
 
-/** ② 六簇二十二域：每簇一行标本图版卡，簇名旁的色条就是星盘外圈那段颜料。 */
+/** ② 学科目录：每簇一行标本图版卡，簇名旁的色条就是星盘外圈那段颜料。 */
 export function ClusterAtlas() {
   const clusters = getClustersWithDomains(DOMAINS);
   return (
     <section className="home-section home-atlas" aria-labelledby="atlas-title">
       <header className="home-section__header">
         <h2 id="atlas-title" className="home-section__title">
-          {formatChineseCount(clusters.length)}簇{SITE_DOMAIN_COUNT_TEXT}域
+          {SITE_DOMAIN_COUNT_TEXT}个学科
         </h2>
         <CatalogView
           id="atlas"
@@ -24,7 +23,7 @@ export function ClusterAtlas() {
           className="home-atlas__view"
         />
       </header>
-      <nav className="home-atlas__jump" aria-label="按知识簇定位">
+      <nav className="home-atlas__jump" aria-label="按大类定位">
         {clusters.map((cluster) => (
           <a key={cluster.id} href={`#cluster-${cluster.id}`}>
             {cluster.label}

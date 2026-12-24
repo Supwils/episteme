@@ -66,7 +66,7 @@ export function KnowledgeBridgeFlowDetails({
         <span className="text-fg-secondary pb-1 text-xs">次有向知识转接</span>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-[10px]">
+      <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-xs">
         {flow.levels.map((count, index) =>
           count > 0 ? (
             <span key={index} className="text-fg-muted">
@@ -82,9 +82,7 @@ export function KnowledgeBridgeFlowDetails({
       </div>
 
       <div className="border-border-faint mt-5 border-t pt-4">
-        <p className="text-fg-muted font-mono text-[9px] tracking-[0.16em] uppercase">
-          转接发生在哪里
-        </p>
+        <p className="text-fg-muted text-xs">转接发生在哪里</p>
         <div className="mt-2 divide-y divide-[var(--color-border-faint)]">
           {flow.transitions.map((transition, index) => (
             <Link
@@ -95,11 +93,11 @@ export function KnowledgeBridgeFlowDetails({
               <span className="text-fg-primary group-hover:text-accent-gold block text-xs font-medium transition-colors">
                 {transition.pathTitle}
               </span>
-              <span className="text-fg-muted mt-1 block text-[11px] leading-5">
+              <span className="text-fg-muted mt-1 block text-xs leading-5">
                 L{transition.fromLevel} {transition.fromNodeLabel} → L{transition.level}{" "}
                 {transition.toNodeLabel}
               </span>
-              <span className="text-fg-disabled mt-1 block text-[10px] leading-4">
+              <span className="text-fg-disabled mt-1 block text-xs leading-5">
                 {KNOWLEDGE_STAGES[transition.level - 1]!.shortLabel} ·{" "}
                 {evidenceMap.get(transition.evidenceMode)?.label}：{transition.transition}
               </span>

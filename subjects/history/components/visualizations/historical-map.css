@@ -1,0 +1,198 @@
+.historical-map {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: max(30rem, calc(100dvh - 9rem));
+  background: #0b111c;
+  color: #e6dfd0;
+}
+
+.historical-map button {
+  min-height: 2.5rem;
+  border: 1px solid rgba(214, 186, 106, 0.35);
+  border-radius: 4px;
+  background: rgba(11, 17, 28, 0.88);
+  color: #e6dfd0;
+  cursor: pointer;
+}
+
+.historical-map button:hover {
+  border-color: #d6ba6a;
+}
+
+.historical-map__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.625rem 1rem;
+}
+
+.historical-map__year {
+  margin: 0 auto 0 0;
+  color: #e3c877;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.historical-map__layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.historical-map__layers button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.historical-map__layers button[aria-pressed="false"] {
+  color: #9a978d;
+}
+
+.historical-map__layers button[aria-pressed="false"] span {
+  opacity: 0.3;
+}
+
+.historical-map__layers span {
+  width: 0.75rem;
+  height: 0.25rem;
+  border-radius: 1px;
+}
+
+.historical-map__layers span[data-kind="civilizations"] {
+  height: 0.625rem;
+}
+
+.historical-map__layers span[data-kind="battles"] {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.historical-map__canvas {
+  position: relative;
+  flex: 1;
+  min-height: 18rem;
+  overflow: hidden;
+}
+
+.historical-map__canvas svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.historical-map__canvas svg.panning {
+  cursor: grabbing;
+}
+
+.historical-map__land {
+  filter: brightness(0.32) saturate(0.7);
+}
+
+.historical-map__canvas text {
+  fill: #f1ebdd;
+  paint-order: stroke;
+  stroke: #0b111c;
+  stroke-linejoin: round;
+  pointer-events: none;
+  user-select: none;
+}
+
+.historical-map__city {
+  cursor: pointer;
+  outline: none;
+}
+
+.historical-map__city:focus-visible circle:first-child {
+  stroke: #f1ebdd;
+  stroke-width: 2;
+}
+
+.historical-map__line {
+  animation: historical-map-flow 1.5s linear infinite;
+}
+
+@keyframes historical-map-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.historical-map__zoom {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.historical-map__zoom button {
+  width: 2.5rem;
+  font-size: 1.125rem;
+}
+
+.historical-map__card {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  max-width: min(17rem, calc(100% - 5rem));
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(214, 186, 106, 0.4);
+  background: rgba(11, 17, 28, 0.95);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.historical-map__card h2 {
+  margin: 0;
+  color: #e3c877;
+  font-size: 1.0625rem;
+}
+
+.historical-map__card p {
+  margin: 0.25rem 0 0;
+}
+
+.historical-map__card button {
+  margin-top: 0.625rem;
+  padding: 0 0.875rem;
+}
+
+.historical-map__slider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  color: #b8b2a3;
+  font-size: 0.8125rem;
+}
+
+.historical-map__slider input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.5rem;
+  accent-color: #d6ba6a;
+}
+
+.historical-map__note {
+  margin: 0;
+  padding: 0 1rem 0.75rem;
+  color: #a5a093;
+  font-size: 0.8125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .historical-map__line {
+    animation: none;
+  }
+}

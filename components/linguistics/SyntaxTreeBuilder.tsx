@@ -151,9 +151,7 @@ export function SyntaxTreeBuilder() {
       data-testid="syntax-tree-builder"
     >
       <header className="border-border-faint border-b px-4 py-5 sm:px-6">
-        <p className="text-fg-disabled font-mono text-[10px] tracking-[0.2em] uppercase">
-          Structure Lab · 2/2
-        </p>
+        <p className="text-fg-disabled text-xs">Structure Lab · 2/2</p>
         <h2 id="syntax-builder-title" className="text-fg-primary mt-1 text-xl font-medium">
           多语言句法树构造器
         </h2>
@@ -163,9 +161,7 @@ export function SyntaxTreeBuilder() {
       </header>
 
       <div className="border-border-faint border-b p-4 sm:p-6">
-        <p className="text-fg-disabled mb-3 font-mono text-[10px] tracking-[0.18em] uppercase">
-          选择语言与问题
-        </p>
+        <p className="text-fg-disabled mb-3 text-xs">选择语言与问题</p>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="例句">
           {SYNTAX_EXAMPLES.map((candidate) => {
             const selected = candidate.id === example.id;
@@ -187,7 +183,7 @@ export function SyntaxTreeBuilder() {
                 >
                   {candidate.language}
                 </span>
-                <span className="text-fg-disabled mt-0.5 block font-mono text-[10px]">
+                <span className="text-fg-disabled mt-0.5 block font-mono text-xs">
                   {candidate.order}
                 </span>
               </button>
@@ -217,7 +213,7 @@ export function SyntaxTreeBuilder() {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => changeMode(value)}
-                    className="min-w-20 px-3 py-2 font-mono text-[11px] transition-colors motion-reduce:transition-none"
+                    className="min-w-20 px-3 py-2 font-mono text-xs transition-colors motion-reduce:transition-none"
                     style={{
                       color: selected ? ACCENT : "var(--color-fg-muted)",
                       background: selected ? `${ACCENT}12` : "transparent",
@@ -243,7 +239,7 @@ export function SyntaxTreeBuilder() {
                       setAnalysisId(candidate.id);
                       setSelectedId(null);
                     }}
-                    className="border px-3 py-1.5 font-mono text-[11px] transition-colors motion-reduce:transition-none"
+                    className="border px-3 py-1.5 font-mono text-xs transition-colors motion-reduce:transition-none"
                     style={{
                       borderColor: selected ? ACCENT : "var(--color-border-subtle)",
                       color: selected ? ACCENT : "var(--color-fg-muted)",
@@ -279,7 +275,7 @@ export function SyntaxTreeBuilder() {
               ←
             </button>
             <div className="min-w-0 flex-1 text-center" aria-live="polite">
-              <div className="text-fg-disabled font-mono text-[10px] tracking-[0.15em] uppercase">
+              <div className="text-fg-disabled text-xs">
                 阶段 {stage + 1} / {STAGES.length}
               </div>
               <div className="text-fg-primary mt-1 text-sm">{STAGES[stage]}</div>
@@ -299,26 +295,20 @@ export function SyntaxTreeBuilder() {
         </div>
 
         <aside className="p-4 sm:p-6" aria-label="句法分析说明">
-          <p className="text-fg-disabled font-mono text-[10px] tracking-[0.18em] uppercase">
-            当前解释
-          </p>
+          <p className="text-fg-disabled text-xs">当前解释</p>
           <p className="text-fg-secondary mt-2 text-sm leading-6">{analysis.interpretation}</p>
 
           <div className="border-border-faint mt-5 border-t pt-5">
-            <p className="text-fg-disabled font-mono text-[10px] tracking-[0.18em] uppercase">
-              证据提醒
-            </p>
+            <p className="text-fg-disabled text-xs">证据提醒</p>
             <p className="text-fg-secondary mt-2 text-sm leading-6">{example.evidence}</p>
           </div>
 
           <div className="border-border-faint mt-5 min-h-36 border-t pt-5" aria-live="polite">
-            <p className="text-fg-disabled font-mono text-[10px] tracking-[0.18em] uppercase">
-              所选节点
-            </p>
+            <p className="text-fg-disabled text-xs">所选节点</p>
             {selectedNode ? (
               <div className="mt-2">
                 <div className="text-fg-primary font-medium">{selectedNode.label}</div>
-                <div className="text-fg-muted mt-1 font-mono text-[10px]">
+                <div className="text-fg-muted mt-1 font-mono text-xs">
                   {stage >= 3 ? selectedNode.role : "角色将在第 4 阶段显示"}
                 </div>
                 <p className="text-fg-secondary mt-2 text-sm leading-6">{selectedNode.detail}</p>

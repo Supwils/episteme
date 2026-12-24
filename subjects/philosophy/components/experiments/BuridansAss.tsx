@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useMemo } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import "./range-input.css";
 
 interface Parameters {
@@ -20,7 +21,7 @@ export default function BuridansAss() {
   const [chosen, setChosen] = useState<"left" | "right" | "starved" | null>(null);
   const [animating, setAnimating] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     return () => {
@@ -264,7 +265,7 @@ export default function BuridansAss() {
               <button
                 onClick={handleDecide}
                 disabled={animating}
-                className="touch-target mt-4 w-full cursor-pointer border border-[var(--color-accent-gold)] bg-[var(--color-accent-gold)]/10 px-5 py-3 font-mono text-sm tracking-wide text-[var(--color-accent-gold)] transition-colors hover:bg-[var(--color-accent-gold)]/20 disabled:opacity-50"
+                className="touch-target mt-4 w-full cursor-pointer border border-[var(--color-accent-gold)] bg-[var(--color-accent-gold)]/10 px-5 py-3 text-sm text-[var(--color-accent-gold)] transition-colors hover:bg-[var(--color-accent-gold)]/20 disabled:opacity-50"
               >
                 {animating ? "思考中..." : "让驴做决定"}
               </button>
@@ -294,7 +295,7 @@ export default function BuridansAss() {
 
               <button
                 onClick={handleReset}
-                className="touch-target cursor-pointer border border-[var(--color-border-faint)] bg-[var(--color-bg-panel)] px-4 py-2 font-mono text-xs tracking-wider text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-fg-disabled)] hover:text-[var(--color-fg-secondary)]"
+                className="touch-target cursor-pointer border border-[var(--color-border-faint)] bg-[var(--color-bg-panel)] px-4 py-2 text-xs text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-fg-disabled)] hover:text-[var(--color-fg-secondary)]"
               >
                 重试
               </button>

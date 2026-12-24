@@ -84,9 +84,7 @@ export function MentalHealthAccessLab() {
     <section className="border-border-faint bg-bg-near border" aria-label="心理健康服务可及性模型">
       <header className="border-border-faint grid gap-4 border-b px-5 py-5 sm:px-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
-          <p className="text-fg-muted font-mono text-[10px] tracking-[0.24em] uppercase">
-            teaching model · effective coverage
-          </p>
+          <p className="text-fg-muted text-xs">教学模型：有效覆盖</p>
           <h2 className="text-fg-primary mt-2 text-xl font-semibold">从需要到有效覆盖</h2>
           <p className="text-fg-muted mt-2 max-w-3xl text-xs leading-5">
             固定观察一万名需要支持的人。每个比例都是虚构教学假设，用来观察逐级流失和群体差距，不代表任何地区、疾病或个人的真实估计。
@@ -108,7 +106,7 @@ export function MentalHealthAccessLab() {
                   setActiveScenarioId(scenario.id);
                   setAssumptions(scenario.assumptions);
                 }}
-                className={`min-h-10 border-r border-[var(--color-border-faint)] px-3 text-[11px] last:border-r-0 ${
+                className={`min-h-10 border-r border-[var(--color-border-faint)] px-3 text-xs last:border-r-0 ${
                   active
                     ? "bg-[#62b7a2] text-[#07110f]"
                     : "text-fg-muted hover:bg-bg-panel hover:text-fg-primary"
@@ -174,10 +172,7 @@ export function MentalHealthAccessLab() {
                 "服务不足群体",
                 "本阶段流失",
               ].map((label) => (
-                <th
-                  key={label}
-                  className="text-fg-muted px-4 py-3 font-mono text-[10px] tracking-[0.12em]"
-                >
+                <th key={label} className="text-fg-muted px-4 py-3 text-xs">
                   {label}
                 </th>
               ))}
@@ -275,7 +270,7 @@ function Metric({
 }) {
   return (
     <div className="border-border-faint border-r px-4 py-4 last:border-r-0">
-      <dt className="text-fg-muted font-mono text-[9px] tracking-[0.12em] uppercase">{label}</dt>
+      <dt className="text-fg-muted text-xs">{label}</dt>
       <dd className={`text-fg-primary mt-1 font-semibold ${compact ? "text-sm" : "text-xl"}`}>
         {value}
       </dd>

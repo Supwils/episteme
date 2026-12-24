@@ -139,7 +139,7 @@ describe("route integrity: search index URLs", () => {
 });
 
 describe("section shell suppression", () => {
-  // Every domain with its own DomainNav must suppress the portal nav/footer.
+  // Every domain rendering its own DomainShell must suppress the portal nav/footer.
   // The law, arts and engineering launches each shipped without updating the
   // formerly hand-copied prefix lists, which produced duplicated navigation and
   // a portal header rendering dark-theme foreground tokens on a light page.
@@ -151,7 +151,7 @@ describe("section shell suppression", () => {
   });
 
   it("does not swallow the portal itself", () => {
-    for (const route of ["/", "/daily", "/search"]) {
+    for (const route of ["/", "/daily", "/search", "/read", "/curiosities"]) {
       expect(
         SECTION_SHELL_PREFIXES.some((prefix) => route.startsWith(prefix)),
         route

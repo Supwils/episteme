@@ -83,7 +83,7 @@ export default function HumanHistoryPage() {
   return (
     <DomainLanding
       domain="human-history"
-      lede="从智人在非洲点燃第一堆篝火，到丝路上驼铃响动，到工业革命的蒸汽轰鸣，再到当下人工智能的奇点临近——把人类文明读成一条可触摸的长河。"
+      lede="从最早的农田与城市，到丝绸之路、工业革命和今天的人工智能。可以沿时间线读，也可以从一件文物、一个人物或一场战争读起。"
       sections={sections}
     >
       <EraStrip

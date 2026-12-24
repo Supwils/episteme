@@ -18,13 +18,6 @@ export function renderLessons() {
 
   const page = el('div', { class: 'lessons-page' });
 
-  const header = el('div', { class: 'lessons-header' });
-  header.innerHTML = `
-    <h1 class="section-title">以史为<em>鉴</em></h1>
-    <p class="section-sub">历史不会简单重复，但会押韵。从帝国兴衰到技术革命，从文明冲突到民主脆弱性——人类在三十万年中积累了无数教训。问题是：我们真的学会了什么吗？</p>
-  `;
-  page.appendChild(header);
-
   const stats = el('div', { class: 'lessons-stats' });
   const totalCases = LESSONS.reduce((sum, l) => sum + (l.cases?.length || 0), 0);
   const totalFigures = new Set(LESSONS.flatMap(l => (l.cases || []).flatMap(c => c.relatedFigures || []))).size;
@@ -57,9 +50,6 @@ export function renderLessons() {
       "那些不能铭记过去的人注定要重蹈覆辙。"
       <cite>——乔治·桑塔亚纳</cite>
     </blockquote>
-    <div class="ls-scholarly-link">
-      <a href="/human-history/scholarly" class="ls-scholarly-btn">📖 浏览81篇深度讲稿 →</a>
-    </div>
   `;
   page.appendChild(intro);
 
@@ -95,8 +85,8 @@ export function renderLessons() {
   const epilogue = el('div', { class: 'lessons-epilogue' });
   epilogue.innerHTML = `
     <div class="ls-epilogue-content">
-      <h2 class="section-title">历史给我们的<em>终极启示</em></h2>
-      <p class="section-sub">${escapeHtml(LESSON_CONCLUSION.lead)}</p>
+      <h2 class="ls-epilogue-title">历史给我们的终极启示</h2>
+      <p class="ls-epilogue-lead">${escapeHtml(LESSON_CONCLUSION.lead)}</p>
       <div class="ls-epilogue-points">
         ${LESSON_CONCLUSION.points.map((point, index) => `
           <div class="ls-ep-point">
@@ -215,7 +205,7 @@ function createCaseCard(caseData, bodyId) {
     for (const { kind, title, href } of links) {
       if (kind === 'lecture') {
         const schBtn = el('button', { class: 'scholarly-btn ls-sch-btn' });
-        schBtn.innerHTML = `📖 ${escapeHtml(title)}讲稿`;
+        schBtn.innerHTML = `${escapeHtml(title)}讲稿`;
         schBtn.addEventListener('click', (e) => { e.stopPropagation(); openScholarlyModal(title); });
         refs.appendChild(schBtn);
       } else {

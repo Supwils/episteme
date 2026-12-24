@@ -1,9 +1,10 @@
 import { z } from "zod";
 
 const StatusEnum = z.enum(["stub", "draft", "published"]);
-const updatedField = z.union([z.string(), z.date()]).transform((v) =>
-  typeof v === "string" ? v : v.toISOString().split("T")[0] ?? ""
-).default("");
+const updatedField = z
+  .union([z.string(), z.date()])
+  .transform((v) => (typeof v === "string" ? v : (v.toISOString().split("T")[0] ?? "")))
+  .default("");
 
 export const TheoristSchema = z.object({
   title: z.string().default(""),
@@ -22,9 +23,10 @@ export const ExperimentSchema = z.object({
   title: z.string().default(""),
   title_en: z.string().default(""),
   researcher: z.string().default(""),
-  year: z.union([z.number(), z.string()]).transform((v) =>
-    typeof v === "number" ? v : parseInt(v, 10) || 0
-  ).default(0),
+  year: z
+    .union([z.number(), z.string()])
+    .transform((v) => (typeof v === "number" ? v : parseInt(v, 10) || 0))
+    .default(0),
   field: z.string().default(""),
   institution: z.string().optional().default(""),
   tags: z.array(z.string()).default([]),
@@ -79,7 +81,7 @@ export const DebateSchema = z.object({
   title_en: z.string().optional().default(""),
   topic: z.string().default(""),
   key_figures: z.array(z.string()).default([]),
-  era: z.string().default("当代"),
+  era: z.string().default(""),
   tags: z.array(z.string()).default([]),
   related: z.array(z.string()).default([]),
   relatedTheorists: z.array(z.string()).optional(),
@@ -92,7 +94,7 @@ export const DialogueSchema = z.object({
   title_en: z.string().optional().default(""),
   participants: z.array(z.string()).default([]),
   question: z.string().default(""),
-  era: z.string().default("当代"),
+  era: z.string().default(""),
   tags: z.array(z.string()).default([]),
   related: z.array(z.string()).default([]),
   relatedTheorists: z.array(z.string()).optional(),

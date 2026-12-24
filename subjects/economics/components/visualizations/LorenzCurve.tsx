@@ -268,7 +268,7 @@ export function LorenzCurve() {
             }}
             className="sim-slider"
           />
-          <div className="text-fg-disabled mt-1 flex justify-between font-mono text-[9px]">
+          <div className="text-fg-disabled mt-1 flex justify-between text-xs">
             <span>0 (完全平等)</span>
             <span>1 (完全不平等)</span>
           </div>

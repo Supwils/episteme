@@ -56,7 +56,7 @@ export function NarrationButton({
       <span className="text-fg-primary text-sm font-medium">
         {isActive ? "讲解已打开" : "听讲解"}
       </span>
-      <span className="text-fg-muted font-mono text-[11px] tracking-wide">约 {minutes} 分钟</span>
+      <span className="text-fg-muted text-xs">约 {minutes} 分钟</span>
     </button>
   );
 }

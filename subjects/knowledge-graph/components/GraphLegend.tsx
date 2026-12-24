@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import type { KnowledgeLevel } from "@/lib/knowledge-levels";
 import { ALL_DOMAINS, DOMAIN_COLORS, NODE_TYPE_LABELS } from "../lib/constants";
 import { DOMAIN_META } from "./detail-panel/constants";
@@ -48,7 +49,7 @@ export function GraphLegend({
   knowledgeLevel,
   targetNodeCount = 0,
 }: GraphLegendProps) {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = usePrefersReducedMotion();
   const totalNodes = ALL_DOMAINS.reduce((sum, domain) => sum + (nodeCounts[domain] ?? 0), 0);
   const totalEdges = Object.values(edgeCounts).reduce((sum, n) => sum + n, 0);
   const types = typeRow(nodeCounts);

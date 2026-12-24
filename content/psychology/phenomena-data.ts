@@ -122,6 +122,12 @@ export const PHENOMENA_DATA = [
     category: "认知",
   },
   {
+    slug: "judging-a-person-by-the-group",
+    title: "群像效应（二）看见一群人，就能看准其中一个吗？",
+    subtitle: "Judging a Person by the Group",
+    category: "社会心理学",
+  },
+  {
     slug: "learned-helplessness-phenomenon",
     title: "习得性无助（现象）",
     subtitle: "Learned Helplessness",
@@ -211,6 +217,12 @@ export const PHENOMENA_DATA = [
     category: "发展心理学",
   },
   { slug: "placebo-effect", title: "安慰剂效应", subtitle: "Placebo Effect", category: "认知" },
+  {
+    slug: "private-doubts-public-agreement",
+    title: "群像效应（一）为什么大家都有顾虑，却没人先反对？",
+    subtitle: "Private Doubts, Public Agreement",
+    category: "社会心理学",
+  },
   { slug: "projection", title: "投射", subtitle: "Projection", category: "精神分析" },
   {
     slug: "psychic-causality",

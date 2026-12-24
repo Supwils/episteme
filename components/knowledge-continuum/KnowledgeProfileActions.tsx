@@ -56,7 +56,7 @@ export function KnowledgeProfileActions({
         type="button"
         onClick={exportProfile}
         disabled={!pendingWrite && profile.entries.length === 0}
-        className="border-border-faint text-fg-muted hover:text-fg-primary h-9 border px-3 text-[10px] disabled:opacity-40"
+        className="border-border-faint text-fg-muted hover:text-fg-primary h-9 border px-3 text-xs disabled:opacity-40"
       >
         导出档案
       </button>
@@ -64,7 +64,7 @@ export function KnowledgeProfileActions({
         type="button"
         onClick={() => inputRef.current?.click()}
         disabled={importing}
-        className="border-border-faint text-fg-muted hover:text-fg-primary h-9 border px-3 text-[10px]"
+        className="border-border-faint text-fg-muted hover:text-fg-primary h-9 border px-3 text-xs"
       >
         导入档案
       </button>
@@ -101,7 +101,7 @@ export function KnowledgeProfileActions({
       {profile.entries.length > 0 ? (
         confirmReset ? (
           <span className="flex items-center gap-2">
-            <span className="text-fg-muted text-[10px]">清空所有确认？</span>
+            <span className="text-fg-muted text-xs">清空所有确认？</span>
             <button
               type="button"
               onClick={() => {
@@ -111,14 +111,14 @@ export function KnowledgeProfileActions({
                 onReset();
                 setConfirmReset(false);
               }}
-              className="text-fg-secondary hover:text-fg-primary h-9 border-b border-current text-[10px]"
+              className="text-fg-secondary hover:text-fg-primary h-9 border-b border-current text-xs"
             >
               确认清空
             </button>
             <button
               type="button"
               onClick={() => setConfirmReset(false)}
-              className="text-fg-muted hover:text-fg-primary h-9 text-[10px]"
+              className="text-fg-muted hover:text-fg-primary h-9 text-xs"
             >
               取消
             </button>
@@ -127,7 +127,7 @@ export function KnowledgeProfileActions({
           <button
             type="button"
             onClick={() => setConfirmReset(true)}
-            className="text-fg-muted hover:text-fg-primary h-9 px-2 text-[10px]"
+            className="text-fg-muted hover:text-fg-primary h-9 px-2 text-xs"
           >
             清空档案
           </button>
@@ -142,7 +142,7 @@ export function KnowledgeProfileActions({
         </div>
       )}
       {importError ? (
-        <span role="alert" className="text-fg-secondary text-[10px]">
+        <span role="alert" className="text-fg-secondary text-xs">
           {importError}
         </span>
       ) : null}

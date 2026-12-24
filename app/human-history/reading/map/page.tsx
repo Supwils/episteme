@@ -10,10 +10,6 @@ import { HistoryReadingPage } from "../../components/HistoryReadingPage";
 
 export const metadata = { title: "历史地图文字版 — 人类历史" };
 
-const civilizations = new Map(
-  CIVILIZATIONS.map((civilization) => [civilization.id, civilization.name])
-);
-
 const layers = [
   { title: "文明", records: CIVILIZATIONS },
   { title: "城市", records: CITIES },
@@ -38,10 +34,10 @@ export default function MapReadingPage() {
               .map((record) => (
                 <li key={record.id}>
                   <strong>{record.name}</strong>
-                  {"civilization" in record && `（${civilizations.get(record.civilization)}）`}
                   {" · "}
                   {formatYear(record.startYear)}
                   {record.endYear !== record.startYear && ` 至 ${formatYear(record.endYear)}`}
+                  {"note" in record && `。${record.note}`}
                 </li>
               ))}
           </ul>

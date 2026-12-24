@@ -150,7 +150,7 @@ export function HRDiagram() {
             type="button"
             onClick={() => filter(value)}
             aria-pressed={region === value}
-            className="border-border-faint text-fg-secondary aria-pressed:border-fg-secondary aria-pressed:bg-bg-elevated aria-pressed:text-fg-primary min-h-9 rounded-full border px-3 text-xs font-medium"
+            className="border-border-faint text-fg-secondary aria-pressed:border-fg-secondary aria-pressed:bg-bg-elevated aria-pressed:text-fg-primary min-h-11 rounded-full border px-3 text-xs font-medium"
           >
             {label}
           </button>
@@ -167,7 +167,7 @@ export function HRDiagram() {
               onSelect={selectStar}
             />
           </div>
-          <label className="text-fg-primary mt-2 flex min-h-9 w-fit cursor-pointer items-center gap-2 text-sm">
+          <label className="text-fg-primary mt-2 flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm">
             <input
               type="checkbox"
               checked={showRadius}

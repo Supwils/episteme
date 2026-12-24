@@ -40,7 +40,7 @@ describe("KnowledgeSpineAtlas", () => {
 
     fireEvent.click(screen.getByTestId("orbit-node-mathematics-5"));
     expect(screen.getByRole("heading", { name: "黎曼猜想" })).toBeDefined();
-    expect(screen.getByText(/零点位置怎样限制素数计数的误差/)).toBeDefined();
+    expect(screen.getByText(/一个关于素数分布的猜想/)).toBeDefined();
     expect(screen.getByRole("link", { name: "进入正文 →" }).getAttribute("href")).toContain(
       "/mathematics/"
     );
@@ -52,7 +52,7 @@ describe("KnowledgeSpineAtlas", () => {
 
     fireEvent.click(screen.getByTestId("spine-step-mathematics-5"));
     expect(screen.getByRole("heading", { name: "黎曼猜想" })).toBeDefined();
-    expect(screen.getByText(/零点位置怎样限制素数计数的误差/)).toBeDefined();
+    expect(screen.getByText(/一个关于素数分布的猜想/)).toBeDefined();
     const graphLink = screen.getByRole("link", { name: "查看完整前置链 →" });
     expect(graphLink.getAttribute("href")).toContain("path=mathematics-prime-frontier-spine");
     expect(graphLink.getAttribute("href")).toContain("source=spine-atlas");
@@ -69,7 +69,7 @@ describe("KnowledgeSpineAtlas", () => {
 
     expect(screen.getByRole("heading", { name: "大语言模型与基础模型" })).toBeDefined();
     expect(screen.getAllByText("从程序构想到基础模型").length).toBeGreaterThan(0);
-    expect(screen.getByText(/规模规律、能力评测、偏差、可解释性、安全与治理/)).toBeDefined();
+    expect(screen.getByText(/聊天机器人是怎样训练的/)).toBeDefined();
   });
 
   it("explains a directed bridge and preserves it when switching to the other subject", () => {

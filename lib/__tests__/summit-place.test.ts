@@ -24,17 +24,17 @@ import { parseSummitCards, summitCardFile } from "@/lib/summit-cards";
 import { summitRouteDomains } from "@/lib/summit-catalog";
 import { parseSummitLayout } from "@/lib/summit-layout";
 import { buildSummitModel, type SummitModel } from "@/lib/summit-model";
-import { SUMMIT_GRID, summitTerrainMesh } from "@/lib/summit-terrain";
+import { summitTerrainMesh } from "@/lib/summit-terrain";
 
 describe("summit placement", () => {
-  it("accepts the shipped layout and rejects unusable coordinates, terrain and beacons", () => {
+  it("accepts the shipped layout and rejects unusable versions, coordinates, scales and beacons", () => {
     const layout = JSON.parse(readFileSync("public/summit-layout.json", "utf8"));
     expect(parseSummitLayout(layout)?.revision).toBe(layout.revision);
     const invalid = [
       { ...layout, nodes: [null, ...layout.nodes.slice(1)] },
-      { ...layout, height: layout.height.slice(1) },
+      { ...layout, v: 1 },
       { ...layout, beacons: [null] },
-      { ...layout, span: 0 },
+      { ...layout, scale: 0 },
     ];
     expect(invalid.map((payload) => parseSummitLayout(payload) === null)).toEqual([
       true,
@@ -209,11 +209,23 @@ describe("summit model", () => {
     expect(page).toContain("generateStaticParams");
   });
 
-  it("packs a terrain mesh from the same height field", () => {
-    expect(model.layout.height).toHaveLength(SUMMIT_GRID * SUMMIT_GRID);
+  it("builds terraces at the same heights the articles stand on", () => {
     expect(model.layout.nodes.length / 6).toBe(model.nodes.length);
-    const mesh = summitTerrainMesh(model.layout.height, model.layout.scale);
-    expect(mesh.indices.length).toBeGreaterThan(0);
-    expect(mesh.indices.length % 3).toBe(0);
+    const { positions, indices } = summitTerrainMesh();
+    expect(indices.length % 3).toBe(0);
+    expect(Math.max(...indices)).toBeLessThan(positions.length / 3);
+    const heights = new Map<number, Set<number>>();
+    for (let offset = 0; offset < positions.length; offset += 3) {
+      const radius = Math.hypot(positions[offset]!, positions[offset + 2]!);
+      const key = Math.round(radius * 1000);
+      heights.set(
+        key,
+        (heights.get(key) ?? new Set()).add(Math.round(positions[offset + 1]! * 1000))
+      );
+    }
+    for (const level of [1, 2, 3, 4, 5] as const) {
+      const outer = Math.round(levelBand(level).outer * 1000);
+      expect(heights.get(outer)).toContain(Math.round(ridgeHeight(levelBand(level).outer) * 1000));
+    }
   });
 });

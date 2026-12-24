@@ -1,22 +1,13 @@
 /* === timeline.css === */
-/* === TIMELINE PAGE === */
-.human-history-root .timeline-page {
-  padding: 120px 28px 80px;
-  max-width: 1400px;
-  margin: 0 auto;
-}
 
-.human-history-root .timeline-page > div:first-child .section-title {
-  letter-spacing: 0.06em;
-}
+/* === TIMELINE PAGE === */
 
 .human-history-root .tag {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   padding: 4px 10px;
   border-radius: 2px;
   border: 1px solid;
   font-family: var(--sans);
-  letter-spacing: 0.04em;
 }
 
 .human-history-root .timeline-summary {
@@ -37,7 +28,7 @@
 .human-history-root .timeline-summary span {
   display: block;
   color: var(--parchment-dim);
-  font-size: 0.68rem;
+  font-size: 0.875rem;
   margin-bottom: 4px;
 }
 
@@ -257,13 +248,13 @@
 }
 
 .human-history-root .tl-cat {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   padding: 2px 8px;
   border-radius: 99px;
 }
 
 .human-history-root .tl-region {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--parchment-dim);
   opacity: 0.6;
 }
@@ -275,7 +266,7 @@
 }
 
 .human-history-root .tl-desc {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--parchment-dim);
   margin-top: 2px;
 }
@@ -301,7 +292,7 @@
   padding: 0;
   background: transparent;
   cursor: pointer;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--gold);
   opacity: 0.5;
   margin-top: 6px;
@@ -314,7 +305,7 @@
 }
 
 .human-history-root .tl-has-detail-badge {
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   padding: 1px 6px;
   border-radius: 99px;
   background: color-mix(in oklab, var(--gold) 12%, transparent);
@@ -324,7 +315,7 @@
 
 .human-history-root .tl-era-intro {
   padding: 0 0 16px 32px;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   color: var(--parchment-dim);
   line-height: 1.7;
 }
@@ -336,7 +327,7 @@
   font-family: var(--serif);
   font-style: italic;
   color: var(--gold);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   line-height: 1.7;
   opacity: 0.8;
 }
@@ -345,11 +336,12 @@
   display: block;
   font-style: normal;
   color: var(--parchment-dim);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   margin-top: 4px;
 }
 
 /* === REGION TABS (per-era region selector) === */
+
 .human-history-root .region-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -382,12 +374,13 @@
 }
 
 .human-history-root .rt-count {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   opacity: 0.5;
   margin-left: 2px;
 }
 
 /* === YEAR SCRUBBER === */
+
 .human-history-root .year-scrubber {
   max-width: 1400px;
   margin: 0 auto 24px;
@@ -420,7 +413,7 @@
 }
 
 .human-history-root .ys-seg-label {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--parchment);
   white-space: nowrap;
   overflow: hidden;
@@ -435,155 +428,16 @@
 }
 
 .human-history-root .ys-label {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--parchment-dim);
   opacity: 0.5;
   white-space: nowrap;
 }
 
 /* === PARALLEL TIMELINE GRID === */
-.human-history-root .pt-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin-bottom: 8px;
-  overflow-x: auto;
-}
-
-.human-history-root .pt-col-head {
-  display: flex;
-  gap: 1px;
-  position: sticky;
-  top: var(--nav-h);
-  z-index: 10;
-  background: var(--bg);
-  padding: 6px 0;
-  border-bottom: 1px solid var(--border);
-  min-width: 800px;
-}
-
-.human-history-root .pt-year-col {
-  width: 90px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.7rem;
-  color: var(--parchment-dim);
-}
-
-.human-history-root .pt-col-label {
-  flex: 1;
-  text-align: center;
-  font-family: var(--serif);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 4px 0;
-}
-
-.human-history-root .pt-row {
-  display: flex;
-  gap: 1px;
-  border-bottom: 1px solid var(--border);
-  min-width: 800px;
-}
-
-.human-history-root .pt-row:last-child {
-  border-bottom: none;
-}
-
-.human-history-root .pt-year-col .pt-year-label {
-  font-family: var(--serif);
-  font-size: 0.7rem;
-  color: var(--gold);
-  font-weight: 600;
-  text-align: center;
-  line-height: 1.3;
-}
-
-.human-history-root .pt-cell {
-  flex: 1;
-  padding: 6px 4px;
-  min-height: 48px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  border-left: 1px solid var(--border);
-  position: relative;
-}
-
-.human-history-root .pt-cell:first-of-type {
-  border-left: none;
-}
-
-.human-history-root .pt-event {
-  background: var(--bg-card);
-  border-radius: 4px;
-  padding: 6px 8px;
-  cursor: pointer;
-  transition: all 0.2s;
-  border: 1px solid transparent;
-}
-
-.human-history-root .pt-event:hover {
-  border-color: var(--border-hover);
-  background: var(--bg-card-hover);
-}
-
-.human-history-root .pt-event.expanded {
-  border-color: var(--gold);
-  background: var(--bg-card-hover);
-}
-
-.human-history-root .pt-event.has-detail {
-  border-left-width: 2px;
-}
-
-.human-history-root .pt-ev-title {
-  font-family: var(--serif);
-  font-size: 0.78rem;
-  color: var(--parchment);
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.human-history-root .pt-ev-desc {
-  font-size: 0.65rem;
-  color: var(--parchment-dim);
-  line-height: 1.4;
-  margin-top: 2px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.human-history-root .pt-ev-meta {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 4px;
-  flex-wrap: wrap;
-}
-
-.human-history-root .pt-detail-slot {
-  grid-column: 1 / -1;
-}
-
-@media (max-width: 900px) {
-  .human-history-root .pt-grid {
-    min-width: 600px;
-  }
-  .human-history-root .pt-col-head,
-  .pt-row {
-    min-width: 600px;
-  }
-  .human-history-root .pt-year-col {
-    width: 70px;
-  }
-}
 
 /* === PAGINATED CARD (50vh detail view) === */
+
 .human-history-root .paginated-card {
   height: 55vh;
   min-height: 320px;
@@ -688,7 +542,7 @@
 }
 
 .human-history-root .pc-fact {
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   color: var(--parchment-dim);
   line-height: 1.7;
   padding: 8px 12px;
@@ -841,12 +695,8 @@
 }
 
 /* === wide-viewport overrides (moved from styles/responsive.css) === */
-@media (min-width: 1440px) {
-  .human-history-root .timeline-page {
-    max-width: var(--content-wide);
-    padding: 100px 56px 80px;
-  }
 
+@media (min-width: 1440px) {
   .human-history-root .timeline-summary {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
@@ -869,7 +719,6 @@
   }
 
   .human-history-root .year-scrubber {
-    max-width: var(--content-wide);
     padding: 0;
   }
 
@@ -926,9 +775,10 @@
 }
 
 @media (min-width: 1920px) {
-  .human-history-root .timeline-page {
-    max-width: 1920px;
-    padding: 100px 80px;
+  .human-history-root .timeline-era-head .era-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 1.5rem;
   }
 
   .human-history-root .timeline-era-section {

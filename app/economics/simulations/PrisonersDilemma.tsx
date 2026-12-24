@@ -52,11 +52,7 @@ export function PrisonersDilemma() {
             <tr className="border-border-faint border-b">
               <td />
               {STRATEGIES.map((action) => (
-                <th
-                  key={action}
-                  scope="col"
-                  className="text-fg-secondary p-2 font-mono text-[10px]"
-                >
+                <th key={action} scope="col" className="text-fg-secondary p-2 text-xs">
                   对手{action}
                 </th>
               ))}
@@ -65,7 +61,7 @@ export function PrisonersDilemma() {
           <tbody>
             {STRATEGY_INDICES.map((row) => (
               <tr key={row} className="border-border-faint not-last:border-b">
-                <th scope="row" className="text-fg-secondary p-2 font-mono text-[10px]">
+                <th scope="row" className="text-fg-secondary p-2 text-xs">
                   你{STRATEGIES[row]}
                 </th>
                 {PRISONERS_DILEMMA_PAYOFFS[row].map(([player, opponent], column) => (

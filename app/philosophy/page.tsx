@@ -81,7 +81,7 @@ export default function PhilosophyHomePage() {
   return (
     <DomainLanding
       domain="philosophy"
-      lede="从古希腊广场的问答到当代语言哲学的边界，从孔子的仁礼到尼采的权力意志——一座穿越文明与时代的哲学知识图谱。"
+      lede="什么是真实，自由意志是否存在，怎样的生活值得过？从苏格拉底、孔子到当代哲学家，看他们怎样提问、怎样争论。"
       sections={sections}
     >
       <section className="landing-block" aria-labelledby="landing-thinkers">

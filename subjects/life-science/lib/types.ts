@@ -6,11 +6,6 @@ export type GeologicalEra = {
   startMYA: number;
   endMYA: number;
   keyFact: string;
-  icon: string;
-  gradient: string;
-  glowColor: string;
-  bgAccent: string;
-  borderAccent: string;
 };
 
 export type Species = {
@@ -77,22 +72,4 @@ export type LifeScienceDialogue = {
   tags: string[];
   body: string;
   updated?: string;
-};
-
-export type EvolutionEvent = {
-  id: string;
-  name: string;
-  nameEn: string;
-  dateMYA: number;
-  dateDisplay: string;
-  category: "animals" | "plants" | "microorganisms";
-  description: string;
-  significance: number;
-};
-
-export type LifeStat = {
-  label: string;
-  value: number;
-  suffix: string;
-  icon: string;
 };

@@ -4,14 +4,8 @@ import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import type { KnowledgeStageId } from "@/lib/knowledge-continuum";
-import {
-  projectKnowledgeSpineOrbit,
-  rotationForOrbitDomain,
-} from "@/lib/knowledge-spine-orbit";
-import type {
-  KnowledgeSpineAtlas,
-  KnowledgeSpineAtlasRow,
-} from "@/lib/knowledge-spine-atlas";
+import { projectKnowledgeSpineOrbit, rotationForOrbitDomain } from "@/lib/knowledge-spine-orbit";
+import type { KnowledgeSpineAtlas, KnowledgeSpineAtlasRow } from "@/lib/knowledge-spine-atlas";
 import { KnowledgeSpineOrbitDiagram } from "./KnowledgeSpineOrbitDiagram";
 
 type SpineSelectionHandler = (
@@ -38,9 +32,7 @@ export function KnowledgeSpineOrbit({
   selectedLevel: KnowledgeStageId;
   onSelect: SpineSelectionHandler;
 }) {
-  const selectedDomainIndex = atlas.rows.findIndex(
-    (row) => row.domainId === selectedRow.domainId
-  );
+  const selectedDomainIndex = atlas.rows.findIndex((row) => row.domainId === selectedRow.domainId);
   const [rotation, setRotation] = useState(() =>
     rotationForOrbitDomain(selectedDomainIndex, atlas.rows.length)
   );
@@ -52,10 +44,7 @@ export function KnowledgeSpineOrbit({
     [atlas, depthScale, rotation]
   );
 
-  const focusDomain = (
-    domainId: KnowledgeSpineAtlasRow["domainId"],
-    level: KnowledgeStageId
-  ) => {
+  const focusDomain = (domainId: KnowledgeSpineAtlasRow["domainId"], level: KnowledgeStageId) => {
     const domainIndex = atlas.rows.findIndex((row) => row.domainId === domainId);
     setRotation(rotationForOrbitDomain(domainIndex, atlas.rows.length));
     onSelect(domainId, level);
@@ -94,23 +83,18 @@ export function KnowledgeSpineOrbit({
     >
       <div className="border-border-faint flex flex-wrap items-end justify-between gap-4 border-b px-4 py-4 sm:px-6">
         <div>
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.22em] uppercase">
-            spatial knowledge spine
-          </p>
+          <p className="text-fg-disabled text-xs">spatial knowledge spine</p>
           <h4 className="text-fg-primary mt-1 text-sm font-medium">五层知识主干与跨域转接</h4>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="text-fg-muted flex items-center gap-2 text-[10px]">
+          <label className="text-fg-muted flex items-center gap-2 text-xs">
             <span>聚焦学科</span>
             <select
               aria-label="空间主干聚焦学科"
               value={selectedRow.domainId}
               onChange={(event) =>
-                focusDomain(
-                  event.target.value as KnowledgeSpineAtlasRow["domainId"],
-                  selectedLevel
-                )
+                focusDomain(event.target.value as KnowledgeSpineAtlasRow["domainId"], selectedLevel)
               }
               className="border-border-faint bg-bg-deep text-fg-primary min-h-9 border px-2 text-xs"
             >
@@ -122,7 +106,7 @@ export function KnowledgeSpineOrbit({
             </select>
           </label>
 
-          <label className="text-fg-muted flex min-h-9 items-center gap-2 text-[10px]">
+          <label className="text-fg-muted flex min-h-9 items-center gap-2 text-xs">
             <input
               type="checkbox"
               checked={showBridges}
@@ -133,7 +117,7 @@ export function KnowledgeSpineOrbit({
             跨域桥
           </label>
 
-          <label className="text-fg-muted flex min-h-9 items-center gap-2 text-[10px]">
+          <label className="text-fg-muted flex min-h-9 items-center gap-2 text-xs">
             <span>纵深</span>
             <input
               type="range"
@@ -147,7 +131,11 @@ export function KnowledgeSpineOrbit({
             />
           </label>
 
-          <div className="border-border-faint flex h-9 border" role="group" aria-label="旋转空间主干">
+          <div
+            className="border-border-faint flex h-9 border"
+            role="group"
+            aria-label="旋转空间主干"
+          >
             <OrbitControl
               label="向左旋转"
               symbol="↶"
@@ -185,12 +173,10 @@ export function KnowledgeSpineOrbit({
 
       <div className="border-border-faint border-t px-4 py-4 sm:px-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-            当前纵向主干
-          </p>
+          <p className="text-fg-disabled text-xs">当前纵向主干</p>
           <Link
             href={selectedRow.domainHref}
-            className="text-fg-muted hover:text-fg-primary text-[10px] transition-colors"
+            className="text-fg-muted hover:text-fg-primary text-xs transition-colors"
           >
             {selectedRow.domainLabel}总览 →
           </Link>
@@ -211,12 +197,12 @@ export function KnowledgeSpineOrbit({
                     selected ? "bg-bg-panel" : "hover:bg-bg-panel/60"
                   }`}
                 >
-                  <span className="text-fg-disabled block font-mono text-[9px]">
-                    L{step.level}
-                  </span>
+                  <span className="text-fg-disabled block font-mono text-xs">L{step.level}</span>
                   <span
                     className="mt-1 block truncate text-xs font-medium"
-                    style={{ color: selected ? selectedRow.domainColor : "var(--color-fg-secondary)" }}
+                    style={{
+                      color: selected ? selectedRow.domainColor : "var(--color-fg-secondary)",
+                    }}
                   >
                     {step.label}
                   </span>

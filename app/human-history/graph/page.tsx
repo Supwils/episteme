@@ -1,4 +1,3 @@
-import "../styles/pages/graph.css";
 import { HistoryVisualization } from "../components/HistoryVisualization";
 import type { Metadata } from "next";
 import GraphWrapper from "./GraphWrapper";

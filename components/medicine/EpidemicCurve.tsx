@@ -86,13 +86,10 @@ export function EpidemicCurve() {
   return (
     <figure className="border-border-faint bg-bg-near my-8 border">
       <figcaption className="border-border-faint flex items-center justify-between gap-2 border-b px-4 py-2.5">
-        <span
-          className="font-mono text-[10px] tracking-[0.22em] uppercase"
-          style={{ color: ACCENT }}
-        >
+        <span className="text-xs" style={{ color: ACCENT }}>
           传染病传播 · SIR 模型
         </span>
-        <span className="text-fg-muted font-mono text-[10px]">{DAYS} 天</span>
+        <span className="text-fg-muted text-xs">{DAYS} 天</span>
       </figcaption>
 
       {/* chart */}
@@ -158,7 +155,7 @@ export function EpidemicCurve() {
             vectorEffect="non-scaling-stroke"
           />
         </svg>
-        <div className="text-fg-disabled mt-1 flex justify-between font-mono text-[9px]">
+        <div className="text-fg-disabled mt-1 flex justify-between font-mono text-xs">
           <span>第 0 天</span>
           <span>虚线 = 群体免疫阈值 {pct(herd)}</span>
           <span>第 {DAYS} 天</span>
@@ -166,7 +163,7 @@ export function EpidemicCurve() {
       </div>
 
       {/* legend */}
-      <div className="flex flex-wrap gap-x-4 gap-y-1 px-4 pt-3 font-mono text-[10px] sm:px-6">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 px-4 pt-3 font-mono text-xs sm:px-6">
         {LINES.map((l) => (
           <span key={l.key} className="text-fg-muted flex items-center gap-1.5">
             <span
@@ -210,7 +207,7 @@ export function EpidemicCurve() {
       </div>
 
       {/* readout */}
-      <div className="border-border-faint text-fg-muted grid grid-cols-2 gap-x-4 gap-y-1.5 border-t px-4 py-3 font-mono text-[11px] sm:grid-cols-4 sm:px-6">
+      <div className="border-border-faint text-fg-muted grid grid-cols-2 gap-x-4 gap-y-1.5 border-t px-4 py-3 font-mono text-xs sm:grid-cols-4 sm:px-6">
         <span>
           有效传染数 <span style={{ color: "var(--color-fg-primary)" }}>{effR.toFixed(2)}</span>
         </span>
@@ -256,7 +253,7 @@ function Slider({
   display: string;
 }) {
   return (
-    <label className="flex items-center gap-3 font-mono text-[11px]">
+    <label className="flex items-center gap-3 font-mono text-xs">
       <span className="text-fg-muted w-40 shrink-0">{label}</span>
       <input
         type="range"

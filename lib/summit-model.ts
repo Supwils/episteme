@@ -10,7 +10,6 @@ import {
   routeDomainForGraph,
   SUMMIT_QUANTIZE,
 } from "@/lib/summit-place";
-import { SUMMIT_GRID, SUMMIT_SPAN, summitHeightField } from "@/lib/summit-terrain";
 import type { SummitBeaconRecord, SummitLayoutFile } from "@/lib/summit-layout";
 import { SUMMIT_LAYOUT_VERSION, SUMMIT_NODE_STRIDE } from "@/lib/summit-layout";
 import { COGNITIVE_NODES as ALL_NODES } from "@/lib/cognitive-nodes";
@@ -208,9 +207,6 @@ function layoutFile(nodes: readonly SummitNodeRecord[]): SummitLayoutFile {
   return {
     v: SUMMIT_LAYOUT_VERSION,
     scale: SUMMIT_QUANTIZE,
-    grid: SUMMIT_GRID,
-    span: SUMMIT_SPAN,
-    height: summitHeightField().map((sample) => quantizeSummit(sample)),
     nodes: packed,
     beacons: beaconRecords().map(({ id, title, x, y, z }) => ({
       id,

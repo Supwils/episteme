@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { RouteFinder } from "./RouteFinder";
 import RouteMatches from "./RouteMatches";
-import { SpotlightGrid } from "@/components/motion/SpotlightGrid";
+import {
+  PAGE_FRAME_CLASS,
+  PAGE_LEDE_CLASS,
+  PAGE_TITLE_CLASS,
+} from "@/components/chrome/page-frame";
 import { pigmentVar } from "@/lib/design/palette";
 import { DOMAIN_CLUSTERS } from "@/lib/domain-clusters";
 import { getDomainIdentity } from "@/lib/domain-identity";
@@ -16,11 +20,7 @@ const clusters = DOMAIN_CLUSTERS.map((cluster) => ({
 function RouteCard({ path }: { path: ReadingPath }) {
   const first = path.steps[0]!;
   return (
-    <div
-      data-spotlight
-      style={{ "--spot": path.accent } as React.CSSProperties}
-      className="border-border-subtle bg-bg-elevated flex flex-col gap-3 rounded-xl border p-5"
-    >
+    <div className="border-border-subtle bg-bg-elevated flex flex-col gap-3 border p-5">
       <p className="text-fg-muted text-xs">
         {path.domainLabel} · {path.steps.length} 章
       </p>
@@ -43,7 +43,7 @@ function RouteCard({ path }: { path: ReadingPath }) {
         <Link
           href={`/read/${path.slug}`}
           aria-label={`查看《${path.title}》目录`}
-          className="text-fg-secondary inline-flex min-h-11 items-center text-xs hover:underline"
+          className="text-fg-secondary inline-flex min-h-11 items-center text-sm hover:underline"
         >
           查看目录 →
         </Link>
@@ -54,16 +54,12 @@ function RouteCard({ path }: { path: ReadingPath }) {
 
 export function ReadingDirectory({ initialQuery = "" }: { initialQuery?: string }) {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-      <header className="mb-6">
-        <p className="text-fg-muted text-sm">
-          阅读路线 · {READING_PATHS.length} 条路线 · {totalReadingSteps()} 章
-        </p>
-        <h1 className="font-display text-fg-primary mt-2 text-4xl font-semibold sm:text-5xl">
-          像读一本书
-        </h1>
-        <p className="text-fg-secondary mt-4">
-          选一个学科，从第一章开始，顺着「下一篇」读完一个主题。
+    <div className={PAGE_FRAME_CLASS}>
+      <header className="mb-7">
+        <h1 className={PAGE_TITLE_CLASS}>阅读路线</h1>
+        <p className={PAGE_LEDE_CLASS}>
+          像读一本书：选一个学科，从第一章开始，顺着「下一篇」读完一个主题。现有{" "}
+          {READING_PATHS.length} 条路线，共 {totalReadingSteps()} 章。
         </p>
       </header>
       <RouteFinder
@@ -72,13 +68,13 @@ export function ReadingDirectory({ initialQuery = "" }: { initialQuery?: string 
       >
         <nav
           aria-label="按学科查找阅读路线"
-          className="mb-10 grid grid-cols-2 gap-2 sm:grid-cols-3"
+          className="mb-10 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"
         >
           {clusters.map(({ id, label, paths }) => (
             <a
               key={id}
               href={`#routes-${id}`}
-              className="border-border-subtle hover:border-brass rounded-lg border p-3"
+              className="border-border-subtle hover:border-brass border p-3 transition-colors"
             >
               <span
                 className="block text-sm font-semibold"
@@ -92,7 +88,7 @@ export function ReadingDirectory({ initialQuery = "" }: { initialQuery?: string 
             </a>
           ))}
         </nav>
-        <SpotlightGrid className="space-y-10">
+        <div className="space-y-10">
           {clusters.map(({ id, label, paths }) => (
             <section key={id} aria-labelledby={`routes-${id}`}>
               <h2
@@ -102,14 +98,14 @@ export function ReadingDirectory({ initialQuery = "" }: { initialQuery?: string 
               >
                 {label}
               </h2>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {paths.map((path) => (
                   <RouteCard key={path.slug} path={path} />
                 ))}
               </div>
             </section>
           ))}
-        </SpotlightGrid>
+        </div>
       </RouteFinder>
       <Link
         href="/random"

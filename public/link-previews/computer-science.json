@@ -21,7 +21,7 @@
   },
   "/computer-science/algorithms/attention-and-transformers": {
     "t": "注意力机制与 Transformer",
-    "e": "2017年《注意力就是一切》提出Transformer，此后GPT、BERT等模型都建立在它之上；本文澄清注意力并非“关注重要部分”，并用三个二维词向量手算一次缩放点积自注意力。",
+    "e": "2017年《注意力就是一切》提出Transformer，此后GPT、BERT等模型都建立在它之上。本文澄清注意力并非“关注重要部分”，而是一次加权平均，并用三个二维词向量把这次计算完整手算一遍。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/backtracking": {
@@ -51,7 +51,7 @@
   },
   "/computer-science/algorithms/convex-hull": {
     "t": "凸包算法",
-    "e": "凸包是包住所有点的最小凸多边形，像橡皮筋套住钉子；本文说明为何凸包的下界与排序同为Ω(n log n)，并在8个点上手算Graham扫描。",
+    "e": "凸包是包住所有点的最小凸多边形，像橡皮筋套住钉子。本文解释为什么算凸包与排序一样难（Ω(n log n)），并在 8 个点上手算 Graham 扫描。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/convolutional-neural-networks": {
@@ -96,12 +96,12 @@
   },
   "/computer-science/algorithms/gradient-boosting": {
     "t": "梯度提升",
-    "e": "2001年弗里德曼提出梯度提升，把集成学习看成在函数空间做梯度下降，每棵新树拟合当前残差方向；XGBoost、LightGBM等都以此为基础，它也不是更强的随机森林。",
+    "e": "2001 年，弗里德曼提出梯度提升：一棵接一棵地训练决策树，每棵新树都用来减少前面模型的误差。XGBoost、LightGBM 等常用工具都以此为基础。它和随机森林都用很多棵树，原理却完全不同。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/gradient-descent-backprop": {
     "t": "梯度下降与反向传播",
-    "e": "梯度下降决定参数往哪个方向调，反向传播高效算出每个参数对误差的贡献；本文澄清反向传播本身不是学习，并从损失函数讲到沿最陡坡下山。",
+    "e": "神经网络靠两个算法配合来学习：反向传播算出每个参数对误差的影响，梯度下降据此决定参数往哪个方向调。本文从损失函数讲起，说明两者各做什么，以及深层网络为什么难训练。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/graph-traversal": {
@@ -111,7 +111,7 @@
   },
   "/computer-science/algorithms/greedy-algorithms": {
     "t": "贪心算法",
-    "e": "贪心算法每步只做局部最优选择、从不回溯，却在不少问题上恰好最优；本文以活动选择问题为例，说明什么时候贪心并不意味着次优，并列举主要应用领域。",
+    "e": "贪心算法每一步只选当前最好的，从不回头，却能在不少问题上得到全局最优解。本文以活动选择问题为例，说明贪心什么时候可靠、什么时候会出错，以及怎样证明。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/hashing": {
@@ -151,7 +151,7 @@
   },
   "/computer-science/algorithms/linear-programming": {
     "t": "线性规划",
-    "e": "1939年康托罗维奇研究苏联生产调度时提出线性规划，后来Dantzig给出单纯形法；本文讲标准形式、可行域作为多面体的几何，以及单纯形法如何沿边游走。",
+    "e": "资源有限，怎样安排生产才最赚钱？线性规划把这类问题写成线性的目标和约束，再用算法求出最优解。本文讲它的几何图像、单纯形法如何沿着边找到最优顶点，以及对偶理论怎样给资源定价。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/lru-cache-eviction": {
@@ -161,7 +161,7 @@
   },
   "/computer-science/algorithms/mapreduce": {
     "t": "MapReduce",
-    "e": "2004年Dean与Ghemawat发表MapReduce论文，用map和reduce两个函数把PB级数据处理交给集群，并自动处理分发与故障；它随后催生了Hadoop。",
+    "e": "2004 年，谷歌的 Dean 与 Ghemawat 发表 MapReduce 论文：程序员只写 map 和 reduce 两个函数，任务分发与故障恢复由框架处理。它随后催生了 Hadoop，也因为不适合多步计算而逐渐被取代。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/matching-algorithms": {
@@ -181,7 +181,7 @@
   },
   "/computer-science/algorithms/network-flow": {
     "t": "网络流",
-    "e": "1956年Harris估算苏联铁路网运力的机密备忘录，引出了最大流问题；同年Ford与Fulkerson证明最大流—最小割定理，并给出沿增广路径不断推流的方法。",
+    "e": "1955 年，一份机密报告研究怎样以最小代价切断苏联铁路网，引出了最大流问题。次年 Ford 与 Fulkerson 发表最大流—最小割定理，并给出沿增广路径不断推流的方法。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/newtons-method-numerical": {
@@ -191,7 +191,7 @@
   },
   "/computer-science/algorithms/pagerank": {
     "t": "PageRank 算法",
-    "e": "1998年Page与Brin用PageRank给网页打分：一个网页被重要网页链接得越多就越重要；本文从随机冲浪者模型讲到它的数学定义。",
+    "e": "1998 年，Page 与 Brin 用 PageRank 给网页打分：链接到你的网页越重要，你就越重要。本文从一个随机点击链接的用户讲起，说明这个分数怎样定义、怎样计算、又为什么总能算出唯一的结果。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/parallel-algorithms": {
@@ -211,7 +211,7 @@
   },
   "/computer-science/algorithms/public-key-rsa": {
     "t": "RSA 公钥密码",
-    "e": "1976年Diffie与Hellman提出公开传递密钥的设想，RSA随后用大数分解的难度实现了它；本文澄清公钥加密并非“无法破解”，因子分解的难度是亚指数级的，不是指数级的。",
+    "e": "加密的钥匙可以公开，解密的钥匙却没人算得出来，RSA 用大数分解的难度做到了这一点。本文讲它的原理、为什么不能照教科书直接使用、密钥为何越来越长，以及量子计算机带来的威胁。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/q-learning": {
@@ -226,7 +226,7 @@
   },
   "/computer-science/algorithms/rate-limiting-algorithms": {
     "t": "限流算法",
-    "e": "API遭遇流量暴涨时，限流就像一个阀门，拒绝或排队处理超速请求；本文说明限流不只是计数器加一，并比较容许突发的令牌桶与强制平滑输出的漏桶。",
+    "e": "访问量突然暴涨时，限流会拒绝多出来的请求，或者让它们排队，以免系统被压垮。本文说明为什么简单计数会有漏洞，并比较允许短时突发的令牌桶、输出始终平稳的漏桶，以及多台机器怎样共用一个限额。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/recurrent-neural-networks": {
@@ -251,7 +251,7 @@
   },
   "/computer-science/algorithms/segment-trees": {
     "t": "线段树",
-    "e": "数组元素不断修改，又要频繁询问区间和时，线段树把数组按二叉树分解成区间，让单次查询和修改都只需O(log n)；文中在8元素数组上手算一次区间查询。",
+    "e": "数组不断修改，又要频繁询问某一段的总和时，线段树把数组逐层对半分开，并预先记下每一段的结果，让一次查询或修改只需约 log n 步。本文在 8 个元素的数组上手算一次查询和一次区间修改。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/shortest-path-dijkstra": {
@@ -291,7 +291,7 @@
   },
   "/computer-science/algorithms/support-vector-machines": {
     "t": "支持向量机",
-    "e": "1995年Cortes与Vapnik发表《支持向量网络》，奠定SVM的现代形态：它找的不是任意分界线，而是间隔最大的超平面；文中用三个点手算最大间隔超平面。",
+    "e": "支持向量机用一条界线把两类数据分开，并且让界线离两边最近的点尽可能远。本文用三个点手算这条界线，再说明怎样处理分不开的数据，以及它为什么在大数据时代逐渐让出主流位置。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/topological-sort": {
@@ -321,7 +321,7 @@
   },
   "/computer-science/concepts/authentication-authorization": {
     "t": "身份验证与授权",
-    "e": "登录一次至少涉及身份解析、身份验证、授权决策和会话管理四个问题，攻击针对的是整条身份生命周期；本文也指出密码并非最佳的身份验证方式。",
+    "e": "登录一次，系统要确认你是谁、你能做什么、这次登录何时失效。本文说明这些问题分别怎样解决，密码为什么是最脆弱的一环，以及为什么攻击者常常绕过登录页，从账号恢复等环节下手。",
     "d": "computer-science"
   },
   "/computer-science/concepts/b-trees-and-lsm-trees": {
@@ -355,13 +355,13 @@
     "d": "computer-science"
   },
   "/computer-science/concepts/codd-1970-relational": {
-    "t": "Codd 1970：关系怎样把大型共享数据库从访问路径里解放出来",
-    "e": "1970年IBM圣何塞实验室的科德发表关系模型论文，用域、元组和键描述数据，让检索不必了解数据在存储中如何铺开；本文辨析它证明了什么、没有覆盖什么。",
+    "t": "Codd 1970：查数据的人，不必知道数据放在哪里",
+    "e": "1970 年，IBM 的科德提出，把数据整理成一张张互相关联的表，用户只说明要什么，由系统决定怎样去找。这篇文章用图书馆借书的小例子，说明关系模型解决了什么难题，以及把表拆开、连接时容易犯的错误。",
     "d": "computer-science"
   },
   "/computer-science/concepts/compilers": {
     "t": "编译器",
-    "e": "1957年巴克斯团队发布第一个FORTRAN编译器，打破了编译代码必然慢于手写汇编的成见；本文说明编译器不只是翻译机器，并讲它的历史与五阶段结构。",
+    "e": "1957年巴克斯团队发布第一个FORTRAN编译器，打破了编译代码必然慢于手写汇编的成见。本文讲编译器怎样分五步把源代码变成机器指令，它凭什么能让程序更快，又为什么有时会改掉程序员想保留的操作。",
     "d": "computer-science"
   },
   "/computer-science/concepts/computer-architecture": {
@@ -376,7 +376,7 @@
   },
   "/computer-science/concepts/computer-security-principles": {
     "t": "计算机安全原则",
-    "e": "2017年WannaCry一天内感染150国逾23万台计算机，令英国NHS医院停诊；本文以此说明安全是过程而非产品，藏起系统并不等于安全，并讲机密性、完整性、可用性三要素。",
+    "e": "2017年WannaCry一天内感染150国逾23万台计算机，令英国NHS医院停诊，而补丁两个月前就已发布。本文由此说明安全为什么是持续的过程，要保护的是什么，以及最小权限、深度防御、零信任等原则各解决什么问题。",
     "d": "computer-science"
   },
   "/computer-science/concepts/computer-vision": {
@@ -391,7 +391,7 @@
   },
   "/computer-science/concepts/consensus-algorithms": {
     "t": "分布式共识算法",
-    "e": "分布式共识不是一次多数投票；本文从Ongaro与Ousterhout 2014年为可理解性设计的Raft讲起，强调先写清系统模型，再讨论FLP不可能性划出的边界。",
+    "e": "多台机器随时可能断电、断网，怎样让它们对同一件事达成一致，而且永不反悔？本文说明这为什么不是一次多数投票，FLP定理划出了什么限制，Paxos与Raft又怎样在限制之内工作。",
     "d": "computer-science"
   },
   "/computer-science/concepts/consistency-vocabulary": {
@@ -461,12 +461,12 @@
   },
   "/computer-science/concepts/distributed-systems": {
     "t": "分布式系统",
-    "e": "2003至2006年Google的GFS、MapReduce、Bigtable三篇论文重塑了互联网基础设施；本文澄清分布式不是“更快的单机”，强调先写故障模型，并讲CAP定理。",
+    "e": "怎样让数千台普通机器像一台计算机那样工作？本文说明分布式系统为什么不是“更快的单机”，网络断开、机器变慢、时钟不准会带来哪些问题，以及CAP定理、共识和幂等重试分别回答了什么。",
     "d": "computer-science"
   },
   "/computer-science/concepts/dns": {
     "t": "DNS：互联网的命名系统",
-    "e": "1983年前，全网主机名都记在SRI维护的一份HOSTS.TXT里；DNS用层级结构和分布式权威取代了它。本文说明DNS不只是名字转地址，并讲递归与迭代解析。",
+    "e": "1983 年以前，全网的主机名都记在一份叫 HOSTS.TXT 的文件里。DNS 把它拆开，让每一级只负责自己的名字，并告诉你下一步该问谁。本文说明一次域名查询怎样完成，以及它为什么会成为攻击和管制的目标。",
     "d": "computer-science"
   },
   "/computer-science/concepts/edge-versus-level-trigger": {
@@ -481,7 +481,7 @@
   },
   "/computer-science/concepts/encryption-basics": {
     "t": "加密基础",
-    "e": "本文从一段被尘封的前传和1977年的RSA讲起，说明加密不是把文字搅乱，而是在明确的威胁模型下选用合适的密码原语；RSA也不是公钥思想的唯一起点。",
+    "e": "两个从未见过面的人，怎样在公开的网络上安全通信？本文从1977年的RSA和一段保密多年的前史讲起，介绍对称加密、公钥加密、哈希和数字签名各能保证什么，以及为什么“用了加密”还不等于安全。",
     "d": "computer-science"
   },
   "/computer-science/concepts/expert-systems-and-the-second-ai-winter": {
@@ -516,12 +516,12 @@
   },
   "/computer-science/concepts/formal-methods-and-verification": {
     "t": "形式化方法与程序验证",
-    "e": "阿丽亚娜5号首飞约40秒后解体，失效链远比“整数溢出”复杂；本文以此说明测试不等于证明，并介绍Hoare逻辑与模型检验两大形式化工具。",
+    "e": "阿丽亚娜5号首飞约40秒后解体，原因远比“整数溢出”复杂。本文由此说明测试为什么不等于证明，并介绍 Hoare 逻辑、模型检验等形式化工具能保证什么、不能保证什么。",
     "d": "computer-science"
   },
   "/computer-science/concepts/functional-programming": {
     "t": "函数式编程",
-    "e": "1958年麦卡锡设计Lisp，其灵感来自邱奇1930年代的Lambda演算而非硬件；本文说明函数式编程不只是用函数写代码，并讲纯函数、不可变性等核心概念。",
+    "e": "1958年麦卡锡开始设计Lisp，借用了邱奇1930年代λ演算的函数记号；本文说明函数式编程不只是多写函数，并讲纯函数、不可变性等核心概念，以及它们如何进入主流语言。",
     "d": "computer-science"
   },
   "/computer-science/concepts/garbage-collection": {
@@ -561,12 +561,12 @@
   },
   "/computer-science/concepts/load-balancing": {
     "t": "负载均衡",
-    "e": "抢票或大促的瞬间，海量请求要靠负载均衡器分摊到一排服务器上；本文澄清负载均衡不只是轮流分配，区分L4与L7两个层次，并讲主要的调度算法。",
+    "e": "抢票或大促的瞬间，海量请求要由一排服务器共同承担，负责分配的就是负载均衡器。本文说明它为什么不只是轮流分配，L4 与 L7 有什么区别，常用的调度算法怎样工作，以及它自己坏了怎么办。",
     "d": "computer-science"
   },
   "/computer-science/concepts/logic-programming": {
     "t": "逻辑编程",
-    "e": "1972年科尔默劳与鲁塞尔为让计算机回答法语问句而创造了Prolog；本文说明逻辑编程不是一堆if-else，阐释“算法=逻辑+控制”，以及Horn子句与合一构成的计算模型。",
+    "e": "1972年，科尔默劳与鲁塞尔为了让计算机回答法语问句创造了Prolog；本文说明逻辑编程不同于一堆if-else，解释“算法=逻辑+控制”，以及Horn子句与合一怎样完成计算。",
     "d": "computer-science"
   },
   "/computer-science/concepts/machine-learning-overview": {
@@ -601,7 +601,7 @@
   },
   "/computer-science/concepts/networking-protocols": {
     "t": "网络协议栈 TCP/IP",
-    "e": "1969年ARPANET发出的第一条消息只传了“lo”两个字母就崩溃了；本文说明互联网不是单一事物，讲TCP/IP如何分层分解复杂性，以及IP的全球地址系统。",
+    "e": "1969年ARPANET发出的第一条消息只传了“lo”两个字母就崩溃了。本文说明互联网不是一套设施，而是一组通信规则，并讲TCP/IP如何分层工作，数据包又怎样找到目的地、可靠送达。",
     "d": "computer-science"
   },
   "/computer-science/concepts/neural-networks-concept": {
@@ -621,7 +621,7 @@
   },
   "/computer-science/concepts/observability-and-monitoring": {
     "t": "可观测性与监控",
-    "e": "一次下单可能穿过几十个微服务，出了问题光看日志无从下手；本文说明可观测性不只是监控的新名字，讲日志、指标、追踪三类信号，以及SLI、SLO与SLA。",
+    "e": "一次下单可能经过几十个微服务，变慢了该从哪里查起？本文说明可观测性与监控有什么不同，日志、指标、追踪各能回答什么问题，团队怎样用服务目标决定何时告警，以及数据太多带来的成本。",
     "d": "computer-science"
   },
   "/computer-science/concepts/operating-systems": {
@@ -641,7 +641,7 @@
   },
   "/computer-science/concepts/privacy-engineering": {
     "t": "隐私工程",
-    "e": "系统可以从未泄露数据，却仍严重侵犯隐私；隐私工程把隐私变成可验证的系统属性。本文澄清隐私不等于保密或删除姓名，讲风险模型，并从画出真实数据流入手。",
+    "e": "一个系统可以从未泄露数据，却仍严重侵犯隐私。本文说明隐私为什么不等于保密，也不等于删除姓名，并介绍怎样梳理数据去向、减少收集、限制用途，以及去标识化和差分隐私各能保证什么。",
     "d": "computer-science"
   },
   "/computer-science/concepts/programming-language-design": {
@@ -655,8 +655,8 @@
     "d": "computer-science"
   },
   "/computer-science/concepts/raii-versus-collection": {
-    "t": "资源获取即初始化不是垃圾回收",
-    "e": "资源获取即初始化把获取绑在构造上、把释放绑在析构上。它不是垃圾回收。异常展开、引用计数、追踪和所有权各有释放合同，不能因为最后都把资源还回去就合成一种机制。",
+    "t": "RAII 与垃圾回收：用完的东西，谁来归还",
+    "e": "程序用完内存、文件和锁，都要归还。C++ 的 RAII 让对象在离开作用域时自动归还，垃圾回收则由运行时找出没人再用的内存。两者都能省去手工清理，但归还的时机和能管的东西不同，这篇文章用小例子说明差别。",
     "d": "computer-science"
   },
   "/computer-science/concepts/real-time-systems": {
@@ -701,12 +701,12 @@
   },
   "/computer-science/concepts/software-engineering": {
     "t": "软件工程",
-    "e": "1968年北约在加尔米施召开会议应对“软件危机”，OS/360成了失控的代名词；本文说明软件工程不是照书写代码，梳理开发方法论的演进，并分析软件估算为何这么难。",
+    "e": "软件项目为什么总是超期？给延误的项目加人，为什么往往更慢？本文从 1968 年的“软件危机”讲起，介绍软件工程想解决什么问题、开发方法怎样演变，以及估算和衡量软件质量为何这么难。",
     "d": "computer-science"
   },
   "/computer-science/concepts/software-supply-chain-security": {
     "t": "软件供应链安全",
-    "e": "攻击者不必攻破最终应用，只要控制依赖、编译器、CI等任一受信任环节，就能借合法流水线分发恶意代码；本文指出签名、SBOM和扫描都不是安全证明，并建立资产、对手与信任边界的模型。",
+    "e": "攻击者不必攻破你的应用，只要控制它用到的某个依赖、编译器或构建服务，就能让正常的发布流程替他分发恶意代码。本文说明这条链上哪些环节会出问题、怎样逐层防护，以及签名、组件清单和扫描为什么都不等于安全证明。",
     "d": "computer-science"
   },
   "/computer-science/concepts/software-testing": {
@@ -721,7 +721,7 @@
   },
   "/computer-science/concepts/tcp-and-reliable-transport": {
     "t": "TCP 与可靠传输",
-    "e": "1986年互联网发生拥塞崩溃，吞吐骤降至峰值的0.1%，Van Jacobson随后设计了拥塞控制；本文说明“可靠”不等于不丢包，讲三次握手、序号、确认与重传。",
+    "e": "1986年10月，互联网首次出现拥塞崩溃，伯克利一段线路的吞吐从32 kbps跌到40 bps，Van Jacobson随后设计了拥塞控制；本文说明“可靠”不等于不丢包，讲三次握手、序号、确认与重传。",
     "d": "computer-science"
   },
   "/computer-science/concepts/text-order-in-two-directions": {
@@ -811,7 +811,7 @@
   },
   "/computer-science/frontier/ai-interpretability": {
     "t": "机制可解释性：从可命名特征到因果机制",
-    "e": "CLIP中的“蜘蛛侠神经元”说明模型内部可能存在跨模态的抽象，但一个好懂的神经元并不等于完整解释；本文先问解释什么、为谁解释，区分四层证据，并讨论多义性与叠加问题。",
+    "e": "研究者在 CLIP 模型里找到过一个“蜘蛛侠神经元”，但一个好懂的神经元并不等于完整解释。本文说明怎样研究模型内部的计算过程、哪些证据能支持哪种结论，以及目前的方法还做不到什么。",
     "d": "computer-science"
   },
   "/computer-science/frontier/cluster-training-systems": {
@@ -821,7 +821,7 @@
   },
   "/computer-science/frontier/confidential-computing-and-tees": {
     "t": "机密计算：把信任从运维手里收回硬件",
-    "e": "静态加密和传输加密都保护不了正在被计算的明文，机密计算试图把这份信任从运维收回硬件；本文说明它保护什么、不保护什么，讲从飞地到机密虚拟机，以及作为支点的远程证明。",
+    "e": "静态加密和传输加密都保护不了正在被计算的明文，机密计算试图让使用者不必再信任云厂商的运维，改为信任芯片；本文说明它保护什么、不保护什么，讲从飞地到机密虚拟机，以及作为关键环节的远程证明。",
     "d": "computer-science"
   },
   "/computer-science/frontier/diffusion-models": {
@@ -841,17 +841,17 @@
   },
   "/computer-science/frontier/fully-homomorphic-encryption": {
     "t": "全同态加密：在密文上计算",
-    "e": "2009年Gentry在博士论文中首次构造出全同态加密，不解密就能对密文做任意计算；本文说明同态并非“加密够强就能随便算”，关键在于管理噪声预算，并梳理各方进展。",
+    "e": "能不能把数据加密后交给别人计算，对方算完却始终看不到内容？2009 年 Gentry 首次证明可以，这就是全同态加密。本文说明它为什么要不断清除噪声、几种主流方案各适合什么，以及它离实用还有多远。",
     "d": "computer-science"
   },
   "/computer-science/frontier/inference-time-compute-and-reasoning": {
     "t": "推理时计算与推理模型：让机器学会\"多想一会儿\"",
-    "e": "2024年9月OpenAI发布o1-preview，模型先生成一段看不见的推理再作答；本文澄清三个常见误解，指出这类训练的奖励必须可以被检查，并梳理各家进展。",
+    "e": "2024年9月OpenAI发布o1-preview，模型先生成一段用户看不见的推理再作答；本文澄清三个常见误解，说明为什么这类训练需要能自动核对的答案，并梳理各家进展与争议。",
     "d": "computer-science"
   },
   "/computer-science/frontier/large-language-models": {
     "t": "大语言模型与基础模型",
-    "e": "ChatGPT上线两个月用户就达到1亿，是消费级应用最快的增长；本文说明大语言模型不是改进版搜索引擎，讲Transformer架构和“大即是不同”的规模化定律。",
+    "e": "ChatGPT上线两个月用户就达到1亿，是当时消费级应用最快的增长。本文说明大语言模型为什么不是改进版搜索引擎，它的能力从哪里来，以及哪些问题至今没有答案。",
     "d": "computer-science"
   },
   "/computer-science/frontier/mixture-of-experts": {
@@ -871,7 +871,7 @@
   },
   "/computer-science/frontier/post-quantum-cryptography": {
     "t": "后量子密码：在机器造出来之前更换全世界的锁",
-    "e": "Shor 1994年证明大型量子计算机能破解RSA和椭圆曲线，一台尚不存在的机器正迫使全世界换锁；本文说明这事不能等量子计算机造出来再说，讲从竞赛到FIPS标准，以及密钥尺寸这一工程痛点。",
+    "e": "能破解今天公钥密码的量子计算机还没有造出来，全世界却已经开始更换密码。本文说明为什么不能等它出现再动手，新标准进展到哪一步，以及更大的密钥和签名带来了哪些麻烦。",
     "d": "computer-science"
   },
   "/computer-science/frontier/quantum-algorithms": {
@@ -881,12 +881,12 @@
   },
   "/computer-science/frontier/retrieval-augmented-generation-and-agents": {
     "t": "检索增强与智能体：把语言模型接到世界上",
-    "e": "语言模型的知识冻结在权重里，检索增强生成的办法是先查再答；本文纠正三个流行的错误直觉，说明检索管线的质量藏在细节里，并讨论把控制权交给模型的智能体。",
+    "e": "语言模型不知道昨天的新闻，也没读过你公司的文档。检索增强生成让它先查资料再回答，智能体则让它自己决定查什么、做什么。本文讲这两种做法怎样运作，质量取决于哪些细节，以及为什么很难保证可靠。",
     "d": "computer-science"
   },
   "/computer-science/frontier/sustainable-computing": {
     "t": "计算的碳足迹：可持续计算的实测与分歧",
-    "e": "IEA 2025年报告估计全球数据中心2024年用电约415太瓦时，基准情景下2030年将增至约945太瓦时；本文先分清三种数字，再说明PUE量的并不是有用功。",
+    "e": "国际能源署2025年估计，全球数据中心2024年用电约415太瓦时，2030年将增至约945太瓦时；本文先分清实测、估计和外推三种数字，再说明常用指标PUE量不出计算是否有用。",
     "d": "computer-science"
   },
   "/computer-science/frontier/zero-knowledge-proofs": {
@@ -896,12 +896,12 @@
   },
   "/computer-science/pioneers/ada-lovelace": {
     "t": "爱达·洛夫莱斯",
-    "e": "1843年，拜伦之女洛夫莱斯翻译一篇论分析机的文章，所加注释的篇幅超过原文三倍，其中的注释G包含第一个被发表的算法；本文也厘清“第一位程序员”称号的真实边界。",
+    "e": "1843年，拜伦之女洛夫莱斯翻译一篇论分析机的文章，所加注释的篇幅超过原文三倍，其中的注释G包含第一个被发表的算法。本文介绍她做了什么，以及“第一位程序员”这个称号在多大程度上成立。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/alan-kay": {
     "t": "艾伦·凯",
-    "e": "艾伦·凯在犹他读博时看到FLEX原型，萌生了人人可用的Dynabook构想；本文澄清他不是图形界面的发明者，讲Xerox PARC的黄金时代，以及面向对象编程与Smalltalk。",
+    "e": "1968 年，电脑还是占满房间的机器，艾伦·凯却想做一台孩子能随身带着的电脑。本文讲这个 Dynabook 构想从哪里来，他怎样在施乐 PARC 创造 Smalltalk 和“面向对象”，以及他为什么对后来的 iPad 并不满意。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/alan-turing": {
@@ -916,12 +916,12 @@
   },
   "/computer-science/pioneers/barbara-liskov": {
     "t": "芭芭拉·利斯科夫",
-    "e": "利斯科夫是美国最早获得计算机科学博士的女性之一，1974年在MIT设计了CLU；本文澄清Liskov替换原则不是继承的语法规则，而是关于行为的形式定义。",
+    "e": "程序越写越大，怎样才能改动一处而不牵连全局？利斯科夫用抽象数据类型回答了这个问题，并在 CLU 语言里实现了它。本文还说明以她命名的替换原则到底约束什么，以及她怎样让分布式系统容忍故障。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/bill-gates": {
     "t": "比尔·盖茨",
-    "e": "1975年，哈佛学生盖茨看到Altair 8800后致电MITS，声称已有可在其上运行的BASIC；本文说明盖茨首先是程序员，并讲Altair BASIC、DOS与Windows。",
+    "e": "1975年，哈佛学生盖茨看到Altair 8800后联系厂商MITS，声称已有可在其上运行的BASIC；本文说明盖茨首先是程序员，并讲Altair BASIC、DOS与Windows，以及反垄断案和后来的慈善事业。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/bjarne-stroustrup": {
@@ -951,7 +951,7 @@
   },
   "/computer-science/pioneers/dennis-ritchie": {
     "t": "丹尼斯·里奇",
-    "e": "今天绝大多数软件不是用C写成，就是运行在Unix的后代之上；本文说明C语言并非偶然发明，讲里奇在贝尔实验室与Unix的诞生，以及C的核心设计哲学。",
+    "e": "手机、网站和汽车里的许多软件，底层都离不开 C 语言和 Unix。里奇创造了前者，也参与创造了后者。本文讲 C 为什么会诞生、它为什么既高效又危险，以及 Unix 怎样改变了软件的写法。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/donald-knuth": {
@@ -961,12 +961,12 @@
   },
   "/computer-science/pioneers/douglas-engelbart": {
     "t": "道格拉斯·恩格尔巴特",
-    "e": "1968年恩格尔巴特在旧金山做了“所有演示之母”，远程连线约50公里外的门洛帕克；本文指出他的核心不是发明鼠标，而是增强人类智能，讲H-LAM/T框架与引导程序思想。",
+    "e": "1968年恩格尔巴特在旧金山做了“所有演示之母”，实时连接约50公里外的门洛帕克；本文指出他的核心目标是增强人类解决问题的能力，鼠标只是其中一件工具，并讲H-LAM/T框架与引导程序思想。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/edgar-codd": {
     "t": "埃德加·科德",
-    "e": "1970年IBM研究员科德用一篇11页论文提出关系模型，回应1960年代数据库的混乱；本文澄清关系数据库不是“把数据放进表格”，并讲关系模型的核心思想。",
+    "e": "1970年，IBM研究员科德用一篇11页的论文提出关系模型，想解决1960年代数据库与程序互相牵制的问题；本文澄清关系数据库不只是“把数据放进表格”，并讲关系模型的核心思想与它取胜的原因。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/edsger-dijkstra": {
@@ -981,7 +981,7 @@
   },
   "/computer-science/pioneers/frances-allen": {
     "t": "弗朗西丝·艾伦",
-    "e": "优化编译器的数学基础与工程实践，很大程度上出自弗朗西丝·艾伦；本文讲她从小学教师到IBM研究员的经历，以及程序流图与数据流分析等核心贡献。",
+    "e": "弗朗西丝·艾伦为优化编译器的理论与实践打下了重要基础，是第一位获得图灵奖的女性；本文讲她从中学数学教师到IBM研究员的经历，以及控制流图、数据流分析与自动并行化等核心贡献。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/geoffrey-hinton": {
@@ -991,7 +991,7 @@
   },
   "/computer-science/pioneers/george-boole": {
     "t": "乔治·布尔",
-    "e": "1854年，没有大学学位的乡村教师布尔出版《思维的规律》，用代数符号表达逻辑推理；本文澄清布尔不是计算机科学家，讲这位自学成才者如何把逻辑变成代数。",
+    "e": "1854年，没有大学学位、靠自学成为数学教授的布尔出版《思维的规律》，用代数符号表达逻辑推理。本文讲他怎样把推理变成解方程，以及这套方法为什么在八十多年后成了数字电路的基础。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/grace-hopper": {
@@ -1001,7 +1001,7 @@
   },
   "/computer-science/pioneers/guido-van-rossum": {
     "t": "吉多·范罗苏姆",
-    "e": "1989年圣诞假期，范罗苏姆开始写一门继承ABC语言的脚本语言Python；本文澄清Python不是慢而简单的玩具语言，并讲它的核心设计决策。",
+    "e": "1989 年圣诞假期，范罗苏姆开始写一门新语言，后来它成了世界上最常用的编程语言之一。本文讲 Python 从 ABC 语言继承了什么、为什么用缩进来分段，以及他怎样把决定权交还给社区。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/john-backus": {
@@ -1011,7 +1011,7 @@
   },
   "/computer-science/pioneers/john-mccarthy": {
     "t": "约翰·麦卡锡",
-    "e": "1955年，27岁的麦卡锡在达特茅斯研讨会提案中写下“artificial intelligence”；本文说明他并不是在制造“聪明机器”，讲他的早年经历，以及1956年夏天的达特茅斯会议。",
+    "e": "1955年，27岁的麦卡锡在一份研讨会提案中写下“artificial intelligence”，人工智能从此有了名字。本文讲他怎样促成这个学科，为什么发明LISP语言，又怎样提出让许多人共用一台计算机。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/john-von-neumann": {
@@ -1031,27 +1031,27 @@
   },
   "/computer-science/pioneers/larry-page-and-sergey-brin": {
     "t": "拉里·佩奇与谢尔盖·布林",
-    "e": "1995年布林接待新生佩奇时两人争论不休，三年后合创Google；本文澄清Google不是第一个搜索引擎，讲斯坦福时期的PageRank及其数学直觉。",
+    "e": "1995年布林接待新生佩奇时两人争论不休，三年后一起创办了Google。本文从“Google不是第一个搜索引擎”讲起，介绍PageRank怎样给网页打分、廉价电脑怎样撑起搜索，以及后来的广告生意与垄断诉讼。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/leslie-lamport": {
     "t": "莱斯利·兰波特",
-    "e": "1978年兰波特发表《分布式系统中的时间、时钟与事件排序》，提出逻辑时钟；本文说明他不只是LaTeX的作者，并讲拜占庭将军问题等工作。",
+    "e": "许多台计算机各有各的时钟，怎样判断两件事谁先谁后？其中有几台出错甚至撒谎，其余的还能达成一致吗？兰波特把这些问题写成清楚的定义，并给出了解法。本文介绍他的逻辑时钟、拜占庭将军问题、Paxos 和 TLA+。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/linus-torvalds": {
     "t": "林纳斯·托瓦兹",
-    "e": "1991年，21岁的托瓦兹在Minix新闻组发帖，称在做一个“只是爱好”的免费操作系统；本文澄清Linux只是内核，讲Minix带来的灵感与挫折，以及0.01版的名字和许可证。",
+    "e": "1991年，21岁的托瓦兹在Minix新闻组发帖，说自己在做一个“只是爱好”的免费操作系统。本文先说明Linux只是内核，再讲它如何从一个终端程序长成内核、怎样改用GPL许可证，以及Git为什么会出现。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/margaret-hamilton": {
     "t": "玛格丽特·汉密顿",
-    "e": "阿波罗11号着陆下降至距月面约10公里时，飞行计算机首次报出1202警报，但系统按设计丢弃低优先级任务，继续运行；本文说明汉密顿并非碰巧参与阿波罗，并讲在“软件工程师”一词出现前的工程挑战。",
+    "e": "阿波罗11号下降到距月面约10公里时，飞行计算机报出1202警报，但它按设计丢下次要任务，继续控制着陆。本文讲汉密顿如何领导飞行软件团队，这套保护机制由谁设计、怎样工作，以及“软件工程”一词的来历。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/marvin-minsky": {
     "t": "马文·明斯基",
-    "e": "明斯基是1956年达特茅斯会议的组织者之一，此后半个世纪推动也搅动着AI领域；本文说明他不只是“AI之父”，讲他从神经网络转向符号主义，以及他创建的MIT人工智能实验室。",
+    "e": "明斯基是1956年达特茅斯会议的发起人之一，早年亲手造过神经网络机器，后来转向研究知识如何表示。本文讲他的框架理论和“心智社会”，并说明《感知机》一书究竟证明了什么、没有证明什么。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/michael-stonebraker": {
@@ -1071,7 +1071,7 @@
   },
   "/computer-science/pioneers/richard-stallman": {
     "t": "理查德·斯托曼",
-    "e": "1983年，一台频繁卡纸的施乐打印机拿不到驱动源码，促使斯托曼发起GNU项目；本文强调自由软件的关键是“自由”而非“免费”，并讲GPL与1985年成立的自由软件基金会。",
+    "e": "1980年前后，一台频繁卡纸的施乐打印机拿不到源码，让斯托曼看到专有软件的问题；1983年他发起GNU项目。本文解释自由软件为什么讲“自由”而不是“免费”，以及GPL怎样用版权保护这种自由。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/robert-tarjan": {
@@ -1081,7 +1081,7 @@
   },
   "/computer-science/pioneers/ron-rivest": {
     "t": "罗纳德·里维斯特",
-    "e": "1977年加德纳在《科学美国人》专栏刊出一道RSA挑战题，悬赏100美元；本文澄清公钥加密的思想不是RSA首创，讲MIT办公室里的那个夜晚，以及RSA为何既正确又难破。",
+    "e": "1977年，《科学美国人》悬赏100美元，请读者破解一段RSA密文，17年后才有人做到。本文讲里维斯特等人如何找到RSA算法，它为什么能正确解密、安全性又依靠什么，并介绍他在哈希函数、投票安全和教材上的工作。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/shafi-goldwasser": {
@@ -1091,12 +1091,12 @@
   },
   "/computer-science/pioneers/stephen-cook": {
     "t": "斯蒂芬·库克",
-    "e": "1971年库克在STOC宣读《定理证明程序的复杂性》，奠定了NP完全理论；本文澄清NP完全不等于解不了，演示一张计算表如何变成布尔公式，并讲列文的平行发现。",
+    "e": "1971年，库克证明了一件此前没人证明过的事：布尔可满足性问题可以代表一大类“答案容易检查”的问题。本文说明这个结论到底是什么意思，它如何把一张计算表变成公式，以及库克后来为什么研究证明的长度。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/steve-wozniak": {
     "t": "史蒂夫·沃兹尼亚克",
-    "e": "1976年在惠普工作的沃兹尼亚克为家酿计算机俱乐部的朋友设计了Apple I；本文说明他才是苹果的技术灵魂，并讲真正改变世界的Apple II。",
+    "e": "1976年，在惠普工作的沃兹尼亚克为自己和家酿计算机俱乐部的朋友设计了Apple I，次年又做出Apple II。本文讲他怎样用很少的芯片完成别人用几十块芯片做的事，也讲他与乔布斯的分歧、飞机事故和后来的教学生活。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/tim-berners-lee": {
@@ -1106,22 +1106,22 @@
   },
   "/computer-science/pioneers/tony-hoare": {
     "t": "托尼·霍尔",
-    "e": "1960年，26岁的霍尔为了一个赌写出快速排序，但他一生更难的工作是让人相信程序真的正确；本文还讲他经历的一次价值三十人年的失败。",
+    "e": "霍尔26岁时发明了快速排序，后来用大半生研究一个更难的问题：怎样确信一段程序真的正确。本文讲快速排序、霍尔逻辑和CSP，也讲一次耗费三十多人年的失败，以及他为“空引用”公开道歉的经过。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/vint-cerf": {
     "t": "文顿·瑟夫",
-    "e": "1973年瑟夫与卡恩在旧金山一家酒店大堂的信封背面勾画出TCP/IP的雏形；本文强调互联网不是某一个人发明的，讲ARPANET的局限和TCP/IP为何行得通。",
+    "e": "1973年，瑟夫在旧金山一家酒店的大堂里拿出信封，画下连接不同计算机网络的草图。本文讲他与卡恩怎样设计TCP/IP，为什么把可靠传输交给两端的计算机，也讲互联网并非一个人的发明，以及地址不足和安全缺失等遗留问题。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/yann-lecun": {
     "t": "杨·勒坤",
-    "e": "1989年勒坤在贝尔实验室用共享权重的小过滤器扫描图像，识别手写数字；本文澄清CNN并非他凭空发明，解释卷积为何节省参数，并提到法国学派的平行再发现。",
+    "e": "1989年勒坤在贝尔实验室让一组小过滤器扫过整张图像，识别手写数字。本文说明卷积神经网络并非他凭空发明，解释卷积为什么节省参数，也讲他离开Meta、押注“世界模型”的选择。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/yoshua-bengio": {
     "t": "约书亚·本希奥",
-    "e": "2003年本希奥等人发表《神经概率语言模型》，用神经网络把词映射到低维连续向量，即词嵌入；本文说明他不只是“深度学习三剑客”之一，讲他在蒙特利尔的坚持与主要技术贡献。",
+    "e": "2003年，本希奥等人用神经网络把每个词表示成一串数字，让意思相近的词彼此靠近，这就是词嵌入的重要起点。本文讲他怎样研究深度学习为什么有效，在蒙特利尔坚持了三十年，后来又为什么转向AI安全。",
     "d": "computer-science"
   },
   "/computer-science/systems/bigtable-2006": {
@@ -1136,7 +1136,7 @@
   },
   "/computer-science/systems/build-systems-bazel": {
     "t": "构建系统：从 Make 到可复现构建",
-    "e": "改了代码make却毫无变化，最后只能make clean，这是构建系统给出了错误答案；本文从Make的依赖图模型讲起，说明正确的增量构建需要什么，以及如何走向可复现构建。",
+    "e": "改了代码，make却说没有东西要更新，最后只好make clean重来：这时构建系统给出了错误答案。本文从Make的依赖图讲起，说明正确的增量构建需要什么，Bazel为此付出什么代价，以及怎样让别人验证你的构建结果。",
     "d": "computer-science"
   },
   "/computer-science/systems/chord-2001": {
@@ -1161,12 +1161,12 @@
   },
   "/computer-science/systems/curl-and-maintainer-burden": {
     "t": "curl：一个人维护的全球基础设施",
-    "e": "手机、机顶盒、车机和打印机的大量网络请求都由libcurl发出；本文以这个基本靠一人维护的全球基础设施为例，讲它的scheme表与函数指针结构，以及迟到二十四年的连接过滤器抽象。",
+    "e": "手机、机顶盒、汽车和打印机里，许多网络请求都由libcurl发出，而它长期主要靠一个人维护。本文讲它怎样用同一套代码支持二十多种协议，为什么二十年不敢改接口，以及误报、评分争议和AI报告怎样消耗维护者。",
     "d": "computer-science"
   },
   "/computer-science/systems/demers-1987-epidemic": {
-    "t": "Demers 1987：谣言与反熵怎样维护副本，不是 Dynamo",
-    "e": "1987年德默斯等人在PODC上用流行病模型维护复制数据库，区分直接邮寄、反熵与谣言传播三种机制；本文解释“死亡证书”要防止的是删除项复活，并说明它不是Dynamo。",
+    "t": "Demers 1987：让更新像流言一样传遍几百台服务器",
+    "e": "同一份名录存放在几百台服务器上，改动怎样传到每一台？1987 年，施乐公司的研究者借用流行病学的模型，比较了群发、定期对账和传流言三种办法，并说明了一个容易忽略的难题：删掉的内容为什么会自己“复活”。",
     "d": "computer-science"
   },
   "/computer-science/systems/dynamo-eventually-consistent": {
@@ -1176,7 +1176,7 @@
   },
   "/computer-science/systems/envoy-service-mesh": {
     "t": "Envoy 与服务网格：把网络逻辑从应用里搬出来",
-    "e": "Lyft拆分单体后，超时、重试和故障实例这些网络逻辑被各个服务重复实现，Envoy因此把它们从应用里搬了出来；本文讲服务网格的由来，以及Envoy内部几乎无锁的线程模型。",
+    "e": "Lyft把一个大程序拆成许多小服务以后，超时、重试等网络逻辑在每种语言里都要重写一遍，Envoy把它们集中到一个独立的代理程序里。本文讲Envoy怎样工作、怎样不停机更换配置，以及服务网格带来的好处和代价。",
     "d": "computer-science"
   },
   "/computer-science/systems/etcd-raft": {
@@ -1230,23 +1230,23 @@
     "d": "computer-science"
   },
   "/computer-science/systems/kademlia-2002": {
-    "t": "Kademlia：XOR 距离上的 k-bucket，不是环上的手指",
-    "e": "2002年Maymounkov与Mazières提出Kademlia，用异或定义节点间的远近，并以k-bucket组织路由表、由发起者主导查找；本文说明它不同于环上的手指表，并辨析论文测量的范围。",
+    "t": "Kademlia：没有总目录，怎样在百万台电脑里找到一份数据",
+    "e": "2002 年提出的 Kademlia 让成千上万台电脑在没有中心服务器的情况下找到彼此保存的数据。它用“异或”计算两个编号的远近，每问一轮就靠近目标一大步。这篇文章用四位数的小例子，把整个过程走一遍。",
     "d": "computer-science"
   },
   "/computer-science/systems/kafka-log-abstraction": {
     "t": "Kafka：把消息队列还原成一个日志",
-    "e": "2011年LinkedIn的Kreps等人发表Kafka论文，没有新算法，主张只有一条：把消息队列还原成一个只追加的日志；本文讲磁盘上的实际结构，以及同一个日志为何既是队列又是流。",
+    "e": "2011年，LinkedIn的工程师提出，消息系统可以做成一个只在末尾追加的日志文件。本文从这个简单的想法讲起，解释Kafka怎样在磁盘上存数据、为什么能重复读取、为什么快，以及“恰好一次”究竟保证了什么。",
     "d": "computer-science"
   },
   "/computer-science/systems/kubernetes-controller-pattern": {
     "t": "Kubernetes 的控制器模式：声明式系统怎么收敛",
-    "e": "kubectl apply并不去创建容器，只是往数据库里写下“应该有三个副本”，真正干活的是一群不断调谐的控制器；本文讲声明式系统如何收敛，以及调谐循环的样子。",
+    "e": "执行kubectl apply时，并没有直接创建容器，只是在数据库里记下“应该有三个副本”；真正动手的是一群不断比较“应有”和“实际”的控制器。本文讲它们怎样分工，为什么这样很可靠，又为什么很难查错。",
     "d": "computer-science"
   },
   "/computer-science/systems/linux-containers-internals": {
     "t": "Linux 容器：它不是虚拟机",
-    "e": "在Debian上一秒就能得到一个Ubuntu shell，但容器并不是虚拟机，内核仍是同一个；本文讲内核里实际发生了什么，以及namespaces如何改写进程所看见的世界。",
+    "e": "在Debian机器上，一秒就能打开一个Ubuntu环境，可是里面用的仍是Debian的内核，因为容器不是虚拟机。本文讲Linux内核怎样用命名空间、cgroups和分层文件系统拼出容器，以及它的安全边界到底在哪里。",
     "d": "computer-science"
   },
   "/computer-science/systems/linux-scheduler-cfs-eevdf": {
@@ -1261,7 +1261,7 @@
   },
   "/computer-science/systems/lucene-inverted-index": {
     "t": "Lucene：搜索引擎内部的倒排索引",
-    "e": "两千万篇文档里两百毫秒返回排好序的结果，靠的不是更快的服务器，而是倒排索引把扫描变成查表；本文讲Lucene倒排索引的形状，以及词项字典为何用FST而不用哈希表。",
+    "e": "在两千万篇文档里搜索，几百毫秒就能得到排好序的结果，靠的是倒排索引：事先记下每个词出现在哪些文档里。本文讲Lucene怎样存储和压缩这份索引、怎样打分，以及为什么删除和更新都没有看上去那么简单。",
     "d": "computer-science"
   },
   "/computer-science/systems/matching-song-landmarks-in-noise": {
@@ -1296,7 +1296,7 @@
   },
   "/computer-science/systems/postgresql-mvcc": {
     "t": "PostgreSQL 的 MVCC：读不阻塞写的代价",
-    "e": "财务跑报表时用户仍在下单，PostgreSQL靠多版本并发控制让读不阻塞写；本文讲每行数据上的xmin与xmax，以及快照中三个数字如何决定事务能看见什么，并分析这样做的代价。",
+    "e": "财务在运行报表，用户同时在下单，两边为什么不用互相等待？PostgreSQL的办法是让一行数据同时存在几个版本。本文讲它怎样判断该看哪个版本、怎样清理旧版本，以及清理跟不上时会发生什么。",
     "d": "computer-science"
   },
   "/computer-science/systems/prometheus-pull-model": {
@@ -1311,7 +1311,7 @@
   },
   "/computer-science/systems/quic-http3": {
     "t": "QUIC：把传输层搬进用户态",
-    "e": "HTTP/2把80个请求放在一条TCP连接上，丢一个包就会让其余资源全部等待；本文指出队头阻塞的根源在socket API，并讲QUIC如何把传输层搬进用户态，以及报文号永不复用解开的两个难题。",
+    "e": "一个网页有80个资源，网络只丢了一个包，为什么其余79个也要一起等？原因在TCP按顺序交付数据的方式。本文讲QUIC怎样绕开这个问题、为什么要放到应用程序里实现，以及它在CPU、网络兼容和排障上的代价。",
     "d": "computer-science"
   },
   "/computer-science/systems/ratnasamy-2001-can": {
@@ -1321,12 +1321,12 @@
   },
   "/computer-science/systems/redis-single-threaded": {
     "t": "Redis 的单线程模型：为什么不并行反而更快",
-    "e": "32核服务器上跑Redis，31个核几乎闲着，这并不是配置错误；本文跟随一个请求走过Redis，解释单线程模型为何反而更快，以及它换来了什么。",
+    "e": "在32核服务器上运行Redis，会看到31个核几乎闲着，这并不是设置错了：所有命令都由一个线程依次执行。本文讲它为什么这样反而很快，得到了哪些好处，又有哪些命令会让所有人一起等待。",
     "d": "computer-science"
   },
   "/computer-science/systems/rust-borrow-checker": {
     "t": "Rust 的借用检查器：把内存安全变成编译期问题",
-    "e": "C里释放后再使用的内存错误，出错处与崩溃处往往毫无关系；Rust的借用检查器把这类问题挪到编译期。本文讲三条借用规则各自排除了哪些错误，以及检查器实际在做什么。",
+    "e": "C程序如果继续使用已经释放的内存，出错的地方和崩溃的地方往往相隔很远，很难查找。Rust的借用检查器在编译时就能拦下这类错误。本文讲它有哪些规则、各自防止什么问题，以及为什么有时会拒绝正确的程序。",
     "d": "computer-science"
   },
   "/computer-science/systems/schneider-1990-smr": {
@@ -1346,7 +1346,7 @@
   },
   "/computer-science/systems/sqlite-internals": {
     "t": "SQLite：世界上部署最广的数据库",
-    "e": "手机短信、浏览器历史和汽车导航背后常是同一段C代码，SQLite可能是部署最广的数据库；本文讲单个文件里的页、B树与freelist，以及事务从回滚日志到WAL的演进。",
+    "e": "手机短信、浏览器历史和汽车导航背后常是同一段C代码，SQLite可能是部署最广的数据库；本文讲一个文件里怎样存下整个数据库，事务怎样从回滚日志发展到WAL，以及它为什么要写数百倍于自身的测试代码。",
     "d": "computer-science"
   },
   "/computer-science/systems/tapestry-2001": {
@@ -1355,18 +1355,18 @@
     "d": "computer-science"
   },
   "/computer-science/systems/terry-1994-session-guarantees": {
-    "t": "Terry 1994：会话保证怎样把弱一致副本写成客户视角",
-    "e": "1994年特里等人提出会话保证，从客户视角为弱一致副本给出四种保证；本文讲会话历史与两份证据集合如何实现这些保证，并辨析论文声称了什么、没有测量什么。",
+    "t": "Terry 1994：换一台服务器，刚改的密码怎么就不对了",
+    "e": "同一份数据存放在多台服务器上时，用户可能刚改完密码就被告知密码错误。1994 年，特里等人提出四种会话保证，让每个用户至少不会看到与自己经历相矛盾的结果，而且不必让所有服务器时刻同步。",
     "d": "computer-science"
   },
   "/computer-science/systems/therac-25": {
-    "t": "Therac-25：安全从硬件联锁挪进软件之后",
-    "e": "一九八五到一九八七年，加拿大原子能公司的 Therac-25 至少六次给出超出处方上百倍的辐射，造成多人死亡或重伤。调查写明不能把事故收成一处竞态。",
+    "t": "Therac-25：把安全全部交给软件之后",
+    "e": "1985 到 1987 年，放疗机 Therac-25 六次给病人造成严重的过量照射，剂量可达处方的上百倍。这篇文章按时间讲事故经过，说明两处程序错误怎样发生，以及为什么调查者认为，真正的问题不只是程序写错了。",
     "d": "computer-science"
   },
   "/computer-science/systems/tls-certificate-ecosystem": {
     "t": "TLS 与证书生态：陌生人之间如何建立信任",
-    "e": "浏览器几十毫秒内就和陌生服务器共享了一串秘密字节，这背后其实是两个不同的问题：密钥交换与身份认证；本文讲一次握手要协商的三件事，以及TLS 1.3为何能把往返减半。",
+    "e": "浏览器几十毫秒内就能和陌生服务器约定一串秘密字节，这背后是两个不同的问题：怎样约定密钥，怎样确认对方身份；本文讲一次握手要协商的三件事、TLS 1.3 怎样把往返减半，以及证书体系至今没有补上的漏洞。",
     "d": "computer-science"
   },
   "/computer-science/systems/transit-journeys-after-midnight": {
@@ -1391,12 +1391,12 @@
   },
   "/computer-science/systems/xz-backdoor-supply-chain": {
     "t": "xz 后门：一次针对开源信任结构的社会工程",
-    "e": "2024年3月，弗罗因德发现sshd每次登录多烧约半秒CPU，由此揭开xz后门；本文讲一个身份如何用三年赢得维护者的信任，以及恶意代码如何藏在测试夹具里。",
+    "e": "2024年3月，弗罗因德发现sshd每次登录多用约半秒CPU，由此揭开xz后门；本文讲一个化名身份如何用约两年半赢得维护者的信任，以及恶意代码如何藏在测试文件里。",
     "d": "computer-science"
   },
   "/computer-science/systems/zfs-copy-on-write": {
     "t": "ZFS：不覆盖写，与端到端校验",
-    "e": "磁盘没坏、SMART全绿，读回的数据却不是当初写的，这就是静默数据损坏；本文讲ZFS如何用事务组和不覆盖写杜绝“写到一半”，并用块指针组成能自我验证的Merkle树。",
+    "e": "磁盘没坏、检测指标正常，读回的数据却不是当初写的，这就是静默数据损坏；本文讲ZFS如何用事务组和不覆盖写避免“写到一半”，又如何把校验和存进父块，组成一棵能自我验证的树。",
     "d": "computer-science"
   },
   "/computer-science/systems/zookeeper-2010": {
@@ -1405,18 +1405,18 @@
     "d": "computer-science"
   },
   "/computer-science/theory/adleman-1978-bpp-ppoly": {
-    "t": "Adleman 1978：可放大的随机性怎样被多项式忠告替换",
-    "e": "1978年阿德尔曼在FOCS上证明，可放大的随机多项式时间算法能被多项式长度的忠告替代；本文讲放大与多数票如何让一条忠告对所有等长输入都有效，并辨析它证明了什么、没有覆盖什么。",
+    "t": "Adleman 1978：一串好硬币，可以代替所有的抛硬币",
+    "e": "有些算法靠抛硬币来决定怎么做，偶尔会出错。1978 年，阿德尔曼证明，对每一种输入长度，都存在一串固定的“好硬币”，用它就能对所有输入给出正确答案。这篇文章从小例子讲起，说明证明为什么成立，又为什么没有真正消除随机性。",
     "d": "computer-science"
   },
   "/computer-science/theory/algorithmic-game-theory": {
     "t": "算法博弈论",
-    "e": "纳什1951年证明任何有限博弈都至少存在一个均衡，但均衡存在并不意味着它好算；本文从冯·诺依曼的极小极大定理讲起，讨论计算纳什均衡有多难及其复杂性地位。",
+    "e": "纳什1951年证明任何有限博弈都至少存在一个均衡，但存在不等于容易算出来；本文讲计算纳什均衡有多难、人人自私会让整体多付多少代价，以及怎样设计规则让人愿意说真话。",
     "d": "computer-science"
   },
   "/computer-science/theory/approximation-algorithms": {
     "t": "近似算法理论",
-    "e": "问题被证明是NP难之后，快递车队明天照样要发车；近似算法要在多项式时间内给出有保证的解，而不是“差不多就行”的启发式。本文讲近似比，并以顶点覆盖和集合覆盖为例。",
+    "e": "快递车队的最优路线可能算上许多年也算不完，但车明天就要出发。近似算法退一步，快速给出一个有保证的解，例如最多比最优路线长一半。本文讲这种保证怎样证明，以及哪些问题连近似都很难。",
     "d": "computer-science"
   },
   "/computer-science/theory/attiya-bar-noy-dolev-1995": {
@@ -1426,32 +1426,32 @@
   },
   "/computer-science/theory/automata-formal-languages": {
     "t": "自动机与形式语言",
-    "e": "编译器把源代码解析成语法树，依赖的是自动机与形式语言理论，而它的起点是乔姆斯基的语言学；本文说明形式语言不只是计算机语言，并讲乔姆斯基谱系。",
+    "e": "编译器读懂源代码，依赖自动机与形式语言理论，而这套理论的一个起点是乔姆斯基的语言学；本文讲什么是形式语言，不同的“机器”能识别哪些语言，以及这些结论怎样用在编译器和硬件验证里。",
     "d": "computer-science"
   },
   "/computer-science/theory/average-case-complexity": {
     "t": "平均情况复杂性与密码学的五个世界",
-    "e": "NP完全性只说存在难解的实例，密码学却要求随机抽一个实例几乎必然难解；本文从列文如何比较平均难度讲起，说明单向函数才是密码学真正需要的，以及“五个世界”的划分。",
+    "e": "NP完全性只说明一个问题存在难解的例子，密码学却要求随机抽出的例子几乎都难解。本文讲怎样定义“平均来说很难”，为什么密码学需要单向函数，以及因帕利亚佐用来描述各种可能性的“五个世界”。",
     "d": "computer-science"
   },
   "/computer-science/theory/baker-gill-solovay-1975": {
-    "t": "Baker–Gill–Solovay 1975：相对化怎样把对角化挡在 P 对 NP 门外",
-    "e": "1975年Baker、Gill与Solovay构造出两座相反的神谕，一座下P等于NP，另一座下不等；本文说明相对化为何把对角化挡在P对NP门外，并澄清对角化并未就此作废。",
+    "t": "Baker–Gill–Solovay 1975：为什么老办法解决不了 P 对 NP",
+    "e": "1975 年，三位研究者造出两个假想的“问答器”：带上第一个，P 等于 NP；带上第二个，P 不等于 NP。这说明对角化一类不看计算细节的证明方法，单独使用时无法回答 P 对 NP 问题。",
     "d": "computer-science"
   },
   "/computer-science/theory/barriers-to-proving-p-vs-np": {
     "t": "为什么 P vs NP 这么难证：三道障碍",
-    "e": "我们不只是没证出P≠NP，还知道整类最自然的证明方法注定失败；本文介绍复杂性理论的三道障碍，从1975年的相对化讲到1994/1997年的自然证明。",
+    "e": "半个多世纪过去，没有人能证明P≠NP。数学家还证明，几类最自然的方法单独使用时不可能成功。本文解释相对化、自然证明和代数化这三道障碍，它们各自限制了什么，以及研究者正在寻找哪些新路。",
     "d": "computer-science"
   },
   "/computer-science/theory/bellare-rogaway-1993": {
-    "t": "Bellare–Rogaway 1993：为什么先把哈希当成公开的随机预言机",
-    "e": "1993年Bellare与Rogaway在首届CCS上提出，先把哈希当作公开的随机预言机来证明安全，再换成具体哈希；本文讲对预言机编程的技巧和最后那一跳，并辨析它证明了什么、没有覆盖什么。",
+    "t": "Bellare–Rogaway 1993：先假设哈希完全随机，再证明方案安全",
+    "e": "1993 年，贝拉雷与罗加韦提出一种设计密码方案的办法：先假设所有人都能查询同一个完全随机的公开函数，在这个假设下证明安全，再换成真实的哈希函数。文章讲解它怎样证明，以及最后一步为什么没有保证。",
     "d": "computer-science"
   },
   "/computer-science/theory/bellare-rogaway-1994-oaep": {
-    "t": "Bellare–Rogaway 1994：RSA 前面那两轮掩码为什么被叫优选",
-    "e": "1994年Bellare与Rogaway在EUROCRYPT上提出OAEP，在RSA陷门置换之前对消息加两轮费斯托式掩码；本文解释“优选”是关于膨胀的算术而非广告词，并辨析它证明了什么。",
+    "t": "Bellare–Rogaway 1994：用 RSA 加密之前，为什么要先搅拌消息",
+    "e": "直接用 RSA 加密短消息，别人可以靠猜测来验证内容。1994 年，贝拉雷与罗加韦提出 OAEP：先掺入随机数并做两次掩码，再做一次 RSA 运算，既隐藏了消息，又几乎不增加长度。",
     "d": "computer-science"
   },
   "/computer-science/theory/bellare-rogaway-1996-pss": {
@@ -1465,8 +1465,8 @@
     "d": "computer-science"
   },
   "/computer-science/theory/blum-micali-1984": {
-    "t": "Blum–Micali 1984：离散对数硬核怎样迭代成密码学伪随机比特",
-    "e": "1984年Blum与Micali证明离散对数有硬核比特，并把单向置换迭代成密码学上强伪随机的比特序列；本文澄清硬核不是输出里的某个坐标，并讲反向输出下一比特的构造。",
+    "t": "Blum–Micali 1984：怎样造出别人猜不中的假硬币",
+    "e": "计算机生成的“随机数”都是算出来的，怎样保证别人猜不到下一个？1984 年，布卢姆与米卡利把一道公认很难的数学题藏进生成器，并证明：谁能稳定猜中下一位，谁就能解开这道难题。",
     "d": "computer-science"
   },
   "/computer-science/theory/byzantine-generals-lamport-1982": {
@@ -1485,8 +1485,8 @@
     "d": "computer-science"
   },
   "/computer-science/theory/chandra-toueg-1996": {
-    "t": "Chandra–Toueg 1996：会犯错的怀疑预言怎样成为共识的最弱检测器",
-    "e": "1996年Chandra与Toueg提出不可靠故障检测器，按完备性与准确性分级，并证明会犯错的怀疑预言也能支撑共识；本文说明“最弱”检测器的含义，以及多数正确的前提。",
+    "t": "Chandra–Toueg 1996：会误报的故障检测器，也能让机器达成一致",
+    "e": "网络里一台机器没有回音，究竟是坏了还是太慢？1996 年，钱德拉与图埃格证明，即使判断故障的工具会无数次误报，只要满足很弱的条件，多数机器正常时，大家仍能对同一个决定达成一致。",
     "d": "computer-science"
   },
   "/computer-science/theory/chandy-lamport-1985-snapshots": {
@@ -1506,7 +1506,7 @@
   },
   "/computer-science/theory/computability": {
     "t": "可计算性理论",
-    "e": "早在第一台电子计算机诞生前十年，数学家就证明了某些问题无论计算机多强都无法解决；本文澄清不可判定性不是“现在做不到”，讲1930年代的数学危机与图灵机模型。",
+    "e": "早在第一台电子计算机诞生前十年，数学家就证明了某些问题无论计算机多强都无法解决。本文说明他们怎样证明“不可能”，不可判定为什么不等于“现在做不到”，以及这对今天的软件工具意味着什么。",
     "d": "computer-science"
   },
   "/computer-science/theory/computational-complexity": {
@@ -1530,8 +1530,8 @@
     "d": "computer-science"
   },
   "/computer-science/theory/cramer-shoup-1998": {
-    "t": "Cramer–Shoup 1998：判定性迪菲–赫尔曼上怎样交出不再挂非交互零知识的选择密文",
-    "e": "1998年Cramer与Shoup在CRYPTO上给出基于判定性迪菲–赫尔曼假设、抗选择密文攻击的实用公钥方案，不再依赖非交互零知识或随机预言机；本文辨析它证明了什么、没有覆盖什么。",
+    "t": "Cramer–Shoup 1998：先验票再解密，挡住会改密文的攻击者",
+    "e": "有些攻击者会改动密文，再观察收信人解密后的反应。1998 年，克拉默与肖普设计出一种实用的公钥加密，解密之前先核对密文是否合格，并且不必把哈希函数假设成完全随机，就证明了它能抵挡这类攻击。",
     "d": "computer-science"
   },
   "/computer-science/theory/cryptography-foundations": {
@@ -1545,28 +1545,28 @@
     "d": "computer-science"
   },
   "/computer-science/theory/diffie-hellman-1976": {
-    "t": "Diffie–Hellman 1976：公钥怎样把陷门、指数与签名写成公开程序",
-    "e": "1976年迪菲与赫尔曼在《IEEE信息论汇刊》上发表《密码学的新方向》，提出公钥与私钥分离、以指数交换为硬度假设，并构想数字签名；本文辨析它证明了什么，并说明默克尔不是合著者。",
+    "t": "Diffie–Hellman 1976：两个陌生人怎样当众约定一个秘密",
+    "e": "两个从未见过面的人，通话全程被窃听，还能约定一个只有他们知道的密码吗？1976 年，迪菲与赫尔曼给出了办法，并提出公钥加密和数字签名的设想，今天的安全上网就建立在这些想法之上。",
     "d": "computer-science"
   },
   "/computer-science/theory/dijkstra-1965-mutual-exclusion": {
-    "t": "Dijkstra 1965：互斥怎样在没有仲裁者的共享变量上写成可推理的问题",
-    "e": "1965年迪科斯彻在一页论文里，用共享变量在没有仲裁者的情况下解决了互斥问题；本文澄清互斥不是锁指令，讲公共字与四条禁令，并辨析它证明了什么、没有覆盖什么。",
+    "t": "Dijkstra 1965：没有裁判，多台计算机怎样轮流进门",
+    "e": "多台计算机共用一份数据，怎样保证同一时刻只有一台在修改？1965 年，迪科斯彻用一页纸给出办法：不需要专门的裁判，也不管各台机器谁快谁慢，只靠读写几个共享的变量就能做到。",
     "d": "computer-science"
   },
   "/computer-science/theory/distributed-computing-theory": {
     "t": "分布式计算理论",
-    "e": "成千上万台机器隔着会延迟、会丢包的网络协作，没有一台能看到全局；本文说明分布式的难点不是机器不够快，讲共识问题，以及FLP不可能性定理对异步共识的“判决”。",
+    "e": "许多台计算机通过会延迟、会丢失消息的网络合作，没有一台能看到全局。本文讲它们怎样对同一件事达成一致，为什么在某些条件下不可能保证成功，以及Paxos、Raft等协议如何靠增加条件来工作。",
     "d": "computer-science"
   },
   "/computer-science/theory/dolev-dwork-naor-1991": {
-    "t": "Dolev–Dwork–Naor 1991：看见密文之后为什么仍不该能改出相关明文的另一条",
-    "e": "1991年Dolev、Dwork与Naor在STOC上提出非延展性：看见密文后，仍不应能改出明文相关的另一份密文；本文讲这一要求在加密、承诺与知识证明上的同一种形状。",
+    "t": "Dolev–Dwork–Naor 1991：读不懂密文的人，也不该能改动它",
+    "e": "对手看不懂你的密封报价，却能造出一份“比它高一点”的报价，这样的加密够用吗？1991 年，多列夫、德沃克与纳奥尔提出“不可延展性”，要求没有人能把一份密文改成内容相关的另一份，并给出了实现的办法。",
     "d": "computer-science"
   },
   "/computer-science/theory/dwork-lynch-stockmeyer-1988": {
-    "t": "Dwork–Lynch–Stockmeyer 1988：终将有界的延迟怎样让确定性共识可能",
-    "e": "1988年德沃克、林奇与斯托克迈尔证明，只要延迟最终有界，确定性共识就可能实现；本文澄清部分同步不是“网还不错”，讲上界未知或自GST起才生效两种模型。",
+    "t": "Dwork–Lynch–Stockmeyer 1988：网络只要迟早稳定，机器就能达成一致",
+    "e": "网络完全没有时间保证时，多台机器无法确保达成一致；要求它时时准点，又不现实。1988 年，德沃克、林奇与斯托克迈尔提出折中的“部分同步”模型，并算出各种故障下最少需要多少台机器。",
     "d": "computer-science"
   },
   "/computer-science/theory/elgamal-1985": {
@@ -1580,8 +1580,8 @@
     "d": "computer-science"
   },
   "/computer-science/theory/fiat-shamir-1986": {
-    "t": "Fiat–Shamir 1986：把验证者的硬币换成哈希",
-    "e": "1986 年菲亚特与沙米尔把平方根识别协议里验证者随机抛出的挑战位，换成对消息与承诺的函数值，交出一份不用在线对话的签名；签名的安全论证从一开始就押在“这个函数像随机函数”上。",
+    "t": "Fiat–Shamir 1986：不说出秘密，也能证明你知道它",
+    "e": "怎样向刷卡机证明卡是真的，又不让它学会冒充你？1986 年，菲亚特与沙米尔设计出一种计算量很小的身份证明，再用一个公开函数代替提问的人，把它变成数字签名。这个做法今天广泛用于签名和零知识证明。",
     "d": "computer-science"
   },
   "/computer-science/theory/fidge-mattern-vector-clocks": {
@@ -1606,7 +1606,7 @@
   },
   "/computer-science/theory/formal-grammars-chomsky-hierarchy": {
     "t": "形式文法与乔姆斯基谱系",
-    "e": "1956年乔姆斯基发表《语言描述的三个模型》，本想用数学描述人类语言，答案却成为计算机科学的核心理论；本文说明形式文法不只是语法规则，并讲乔姆斯基谱系的四个层级。",
+    "e": "1956年乔姆斯基想用数学描述人类语言，得到的分类后来成为计算机科学的核心理论；本文讲什么是形式文法，乔姆斯基谱系的四个层级各能描述什么，以及它怎样影响编译器的设计。",
     "d": "computer-science"
   },
   "/computer-science/theory/fujisaki-okamoto-pointcheval-stern-2001": {
@@ -1615,38 +1615,38 @@
     "d": "computer-science"
   },
   "/computer-science/theory/furst-saxe-sipser-1984": {
-    "t": "Furst–Saxe–Sipser 1984：常数深度电路怎样算不出奇偶性",
-    "e": "1984年Furst、Saxe与Sipser用随机限制证明，常数深度、多项式规模的无界扇入电路算不出奇偶性；本文说明这是超多项式而非指数下界，随机限制也还不是切换引理。",
+    "t": "Furst–Saxe–Sipser 1984：层数不多的电路，为什么数不出奇偶",
+    "e": "判断一串开关里有奇数个还是偶数个打开，看似再简单不过。1984 年，三位研究者证明，如果电路的层数固定，那么规模再怎样按多项式增长也不够用。他们随机固定大部分输入的办法，成为研究电路的基本工具。",
     "d": "computer-science"
   },
   "/computer-science/theory/garcia-molina-1982-bully": {
-    "t": "Garcia-Molina 1982：编号更高的进程怎样在超时假设下抢走协调者",
-    "e": "1982年加西亚-莫利纳提出霸道选举算法：编号最高的存活进程在超时假设下接任协调者；本文澄清编号大不等于票数多，超时也不能证明对方已死，并辨析论文表明了什么。",
+    "t": "Garcia-Molina 1982：协调者宕机之后，由编号最大的机器接班",
+    "e": "几台机器合作干活，负责指挥的那台突然宕机，剩下的怎样选出新的指挥？1982 年加西亚-莫利纳提出霸道算法：谁还活着且编号最大，谁就接任。文章讲清它的步骤、它依赖的超时假设，以及假设不成立时会出什么错。",
     "d": "computer-science"
   },
   "/computer-science/theory/gilbert-lynch-2002-cap": {
-    "t": "Gilbert–Lynch 2002：异步网上原子寄存器无法既可用又抗分区",
-    "e": "2002年吉尔伯特与林奇证明了布鲁尔猜想：在异步网络中，原子寄存器无法同时保证可用并容忍分区；本文澄清CAP不是三选二的开关，其中的C也不是事务一致性。",
+    "t": "Gilbert–Lynch 2002：网络断开时，数据服务为什么不能既准确又有问必答",
+    "e": "两地机房的网络断了，用户还在读写数据。系统是照常回答，冒着给出旧数据的风险，还是先不回答？2002 年吉尔伯特与林奇证明两者不能兼得，这就是 CAP 定理。文章用两台服务器走一遍证明，并说明它常被误解的地方。",
     "d": "computer-science"
   },
   "/computer-science/theory/goldreich-goldwasser-micali-1986": {
-    "t": "Goldreich–Goldwasser–Micali 1986：长度翻倍发生器怎样铺成询问下仍像随机的函数",
-    "e": "1986年Goldreich、Goldwasser与Micali用长度翻倍的伪随机发生器铺成一棵深度为n的二叉树，构造出伪随机函数；本文澄清伪随机函数不是现成的密钥流，并辨析它证明了什么。",
+    "t": "Goldreich–Goldwasser–Micali 1986：用一个短密钥代替一张写不完的随机表",
+    "e": "一张真正随机的函数表大到写不下，能不能用一个短短的密钥来代替，而且让对手怎么查询都看不出破绽？1986 年三位研究者用一棵二叉树做到了这件事，得到的伪随机函数成为现代密码学的基本工具。文章用两比特的小例子走一遍构造。",
     "d": "computer-science"
   },
   "/computer-science/theory/goldreich-levin-1989": {
-    "t": "Goldreich–Levin 1989：每个单向函数都有一枚内积硬核谓词",
-    "e": "1989年Goldreich与Levin证明，任何单向函数经填充后，原像与随机串的内积都是硬核谓词；本文讲如何把猜测优势收拢成候选名单，并澄清硬核谓词不是原像里某个指定比特。",
+    "t": "Goldreich–Levin 1989：从任何单向函数里都能找出一个猜不中的比特",
+    "e": "单向函数容易计算、难以倒推，但倒推不出全部，不等于一点也没泄露。1989 年戈德赖希与列文证明，只要用随机掩码把输入的若干位加在一起，得到的那个比特就几乎无法预测。文章用三位数的小例子说明做法和证明思路。",
     "d": "computer-science"
   },
   "/computer-science/theory/goldreich-micali-wigderson-1986": {
-    "t": "Goldreich–Micali–Wigderson 1986：NP 里每个语言怎样都有计算零知识证明",
-    "e": "1986年Goldreich、Micali与Wigderson在FOCS上证明，借助比特承诺，NP中每个语言都有计算零知识证明，方法是先为图三着色构造协议；本文辨析它证明了什么、没有覆盖什么。",
+    "t": "Goldreich–Micali–Wigderson 1986：凡是有简短答案的难题，都能证明“我会”而不透露答案",
+    "e": "怎样让别人相信你解出了一道题，却不让他看到解法？1986 年三位研究者用给地图涂三种颜色的游戏说明，只要能把信息锁进“信封”，所有答案容易核对的问题都可以这样证明。文章走一遍这个游戏，解释为什么既骗不了人，也不泄密。",
     "d": "computer-science"
   },
   "/computer-science/theory/goldreich-micali-wigderson-1987": {
-    "t": "Goldreich–Micali–Wigderson 1987：任意心智博弈怎样在诚实多数下被编译成不泄露部分信息的协议",
-    "e": "1987年Goldreich、Micali与Wigderson证明，在诚实多数下，任意“心智博弈”都能被编译成不泄露额外信息的多方协议，并用零知识约束每一条消息；本文辨析它证明了什么。",
+    "t": "Goldreich–Micali–Wigderson 1987：没有裁判，也能一起算出结果而不公开各自的秘密",
+    "e": "几个人想算出工资总和，却谁也不愿说出自己的工资，又找不到可信的中间人。1987 年三位研究者证明，凡是能交给公正裁判计算的事，都可以改成参与者之间互发消息来完成，只要多数人诚实。文章用三人求和说明其中的道理。",
     "d": "computer-science"
   },
   "/computer-science/theory/goldwasser-kalai-2003": {
@@ -1655,28 +1655,28 @@
     "d": "computer-science"
   },
   "/computer-science/theory/goldwasser-micali-1984": {
-    "t": "Goldwasser–Micali 1984：语义安全怎样把密文写成多项式不可区分",
-    "e": "1984年Goldwasser与Micali发表《概率加密》，提出语义安全，并证明它等价于多项式不可区分，以二次剩余为硬度假设；本文澄清语义安全不是香农意义上的完善保密。",
+    "t": "Goldwasser–Micali 1984：同一句话每次加密都不同，才算真正保密",
+    "e": "如果加密后的“是”永远是同一串字符，偷听者不用解密，只要对照一下就知道答案。1984 年戈德瓦塞尔与米卡利提出，加密必须掷硬币，并首次严格定义了“密文什么都没有泄露”。文章用小数字演示他们的方案，解释这个定义为什么成为标准。",
     "d": "computer-science"
   },
   "/computer-science/theory/goldwasser-micali-rackoff-1985": {
-    "t": "Goldwasser–Micali–Rackoff 1985：交互证明系统的知识复杂度怎样把零知识写成定义",
-    "e": "1985年Goldwasser、Micali与Rackoff在STOC上用交互图灵机与知识复杂度定义了零知识，并以二次非剩余为例；本文澄清零知识既不是加密，也不是“证明可以随便一点”。",
+    "t": "Goldwasser–Micali–Rackoff 1985：让人相信一件事为真，却不多透露一个字",
+    "e": "能不能只证明“我知道”，而不说出知道的内容？1985 年三位研究者把证明改成一问一答，又给“泄露了多少知识”下了定义，零知识证明由此诞生。文章从两个彩球的小实验讲起，再用数字例子说明论文里的第一个零知识证明。",
     "d": "computer-science"
   },
   "/computer-science/theory/gray-1978-two-phase-commit": {
-    "t": "Gray 1978：两阶段提交怎样把多处改动收成提交或中止",
-    "e": "1978年格雷在讲义《数据库操作系统笔记》中阐述两阶段提交：协调者先让参与者准备，再统一提交或中止；本文澄清它不是多数共识，并分析阻塞的含义。",
+    "t": "Gray 1978 与两阶段提交：几台机器怎样做到要么都改，要么都不改",
+    "e": "东京的电脑要扣款，德国的取款机要吐钞，两件事只成一件就会出大错。两阶段提交先让各方承诺“随时可以完成”，再由一个协调者宣布结果。文章依据格雷 1978 年的讲义，讲清每一步为什么这样安排，以及协调者失踪时为什么大家只能等。",
     "d": "computer-science"
   },
   "/computer-science/theory/hartmanis-stearns-1965": {
-    "t": "Hartmanis–Stearns 1965：算法复杂度怎样被写成时间可构造的层次",
-    "e": "1965年Hartmanis与Stearns用多带图灵机和可构造的时间函数定义计算复杂度，并以对角化证明时间层次；本文说明这个层次不是P对NP问题，加速定理也与工程提速无关。",
+    "t": "Hartmanis–Stearns 1965：给计算机更多时间，它真的能多解决一些问题吗",
+    "e": "计算时间多一倍，能解决的问题会变多吗？1965 年哈特马尼斯与斯特恩斯证明，多一倍不会，但是多到一定程度就一定会。他们按所需时间给计算分了等级，计算复杂性这门学科由此起步。文章讲清这个分级怎样定义、怎样证明。",
     "d": "computer-science"
   },
   "/computer-science/theory/hastad-1986-small-depth": {
-    "t": "Håstad 1986：切换引理怎样把浅电路收成近乎最优的下界",
-    "e": "1986年Håstad在STOC上用切换引理证明，浅电路计算奇偶性需要近乎最优的指数规模；本文讲随机限制下与或门如何塌缩，并辨析它证明了什么、没有覆盖什么。",
+    "t": "Håstad 1986：层数太少的电路，连奇偶都要付出天价才能算",
+    "e": "数一数一串 0 和 1 里有奇数个还是偶数个 1，看似再简单不过。1986 年哈斯塔德证明，如果电路只有固定的几层，不管怎样设计，规模都必须随输入长度爆炸式增长。文章用四位输入的小例子讲清问题，再解释证明的核心工具“切换引理”。",
     "d": "computer-science"
   },
   "/computer-science/theory/herlihy-1991-wait-free": {
@@ -1685,13 +1685,13 @@
     "d": "computer-science"
   },
   "/computer-science/theory/herlihy-moss-1993-tm": {
-    "t": "Herlihy–Moss 1993：事务内存怎样用体系结构支持无锁数据结构",
-    "e": "1993年Herlihy与Moss在ISCA上提出事务内存，用新指令、读写集合和缓存所有权检测冲突，从体系结构上支持无锁数据结构；本文澄清它不是把数据库事务搬进缓存。",
+    "t": "Herlihy–Moss 1993：不用锁，让几处内存像一次改完那样更新",
+    "e": "几个处理器同时修改共享数据，传统办法是加锁，但持锁的人一停，大家都得等。1993 年赫利希与莫斯提出事务内存：先在缓存里悄悄改好，没有冲突就一次生效，有冲突就作废重来。文章讲清硬件怎样发现冲突，以及这种办法的限度。",
     "d": "computer-science"
   },
   "/computer-science/theory/herlihy-wing-1990": {
     "t": "Herlihy–Wing 1990：线性化怎样把并发对象收成合法的顺序历史",
-    "e": "1990年Herlihy与Wing提出线性化：每个并发操作都像在某个线性化点上瞬间生效，历史因而等价于合法的顺序执行；本文讲它为何具有局部性、可以组合，并区分它与可串行化。",
+    "e": "几个程序同时操作一个队列，怎样判断结果是否正确？1990年，Herlihy与Wing提出线性化：每次操作都要像在开始与结束之间的某一刻瞬间完成。本文讲这个条件怎样检验，为什么便于组合，以及它与其他一致性条件的区别。",
     "d": "computer-science"
   },
   "/computer-science/theory/hoare-1969-axiomatic": {
@@ -1700,23 +1700,23 @@
     "d": "computer-science"
   },
   "/computer-science/theory/immerman-szelepcsenyi-1988": {
-    "t": "Immerman–Szelepcsényi 1988：非确定性空间怎样对补运算封闭",
-    "e": "1988年伊默尔曼与塞莱普切尼分别证明，非确定性空间类对补运算封闭，方法是归纳计数可达格局；本文澄清这既不是P对NP，也没有解决NL对L。",
+    "t": "Immerman–Szelepcsényi 1988：只要会数数，就能证明“走不到”",
+    "e": "要证明迷宫走得通，给出一条路就行；要证明走不通，似乎得把所有的路都查一遍。1988 年发表的两篇论文各自独立证明，用极小的内存也能验证“走不到”，关键是先数清能走到的地方一共有几个。",
     "d": "computer-science"
   },
   "/computer-science/theory/impagliazzo-1995-hard-core": {
-    "t": "Impagliazzo 1995：略微难的问题怎样收成一块几乎乱猜的硬核分布",
-    "e": "1995年Impagliazzo证明，略微难的问题必定含有一块“硬核”分布，在其上任何小电路都几乎只能乱猜；本文讲密度与多数票论证，并说明为何异或只需要有限独立。",
+    "t": "Impagliazzo 1995：一套有点难的题里，必定藏着一块几乎只能乱猜的硬核",
+    "e": "一套是非题，谁来做都至少错一成。大家错的是各不相同的题，还是同一批题？1995 年因帕利亚佐证明，对规模有限的电路来说，必定存在一批公共的难题，在上面答题和抛硬币差不多。文章用九道题的小例子讲清证明思路。",
     "d": "computer-science"
   },
   "/computer-science/theory/impagliazzo-levin-luby-1989": {
-    "t": "Impagliazzo–Levin–Luby 1989：一般单向函数怎样交出多项式时间伪随机发生器",
-    "e": "1989年Impagliazzo、Levin与Luby在STOC上证明，一般单向函数就足以构造多项式时间伪随机发生器，而不必是置换；本文讲两类单向性与下一比特不可预测性，并说明置换为何更容易。",
+    "t": "Impagliazzo–Levin–Luby 1989：只要有难以倒推的函数，就能造出以假乱真的随机数",
+    "e": "计算机怎样把一小段真随机数拉长成一大段，让任何快速程序都分不出真假？1989 年的这篇论文把所需条件降到很低：几乎任何难以倒推的函数都够用，不必有特殊的数学结构。文章用八个数的小例子说明难点在哪里、怎样克服。",
     "d": "computer-science"
   },
   "/computer-science/theory/impagliazzo-wigderson-1997": {
-    "t": "Impagliazzo–Wigderson 1997：E 的指数电路硬度怎样把 BPP 收成 P",
-    "e": "1997年Impagliazzo与Wigderson证明，若E类问题需要指数规模电路，则BPP等于P；本文讲电路下界如何通过发生器和去随机化的异或引理换成确定性，并澄清这并不是已证明P=BPP。",
+    "t": "Impagliazzo–Wigderson 1997：如果有一类问题足够难，算法就用不着抛硬币",
+    "e": "有些快速算法要靠抛硬币，偶尔还会出错。1997 年的这篇论文证明，只要指数时间里有一个问题非用极大的电路不可，抛硬币就能完全省去，而且速度仍然够快。文章解释难度怎样变成“假硬币”，并说明前提至今没有得到证明。",
     "d": "computer-science"
   },
   "/computer-science/theory/information-theory": {
@@ -1726,7 +1726,7 @@
   },
   "/computer-science/theory/interactive-proofs-and-zero-knowledge": {
     "t": "交互式证明与零知识",
-    "e": "1980年代“证明”被重新定义了两次：先是加入交互与随机，后是零知识，让人确信为真却不知为何为真；本文讲把证明变成对话，以及IP=PSPACE说明这场对话能走多远。",
+    "e": "1980年代，“证明”的含义被两次改写：先是允许提问和掷硬币，后是让人确信一件事为真却不知道原因；本文讲怎样把证明变成对话、这种对话能验证多大范围的命题，以及零知识证明怎样走进区块链。",
     "d": "computer-science"
   },
   "/computer-science/theory/karp-1972-reducibility": {
@@ -1735,13 +1735,13 @@
     "d": "computer-science"
   },
   "/computer-science/theory/karp-lipton-1980": {
-    "t": "Karp–Lipton 1980：SAT 若有多项式电路，多项式层次怎样坍到第二层",
-    "e": "1980年卡普与利普顿证明，若SAT有多项式规模电路，多项式层次就会坍缩到第二层；本文讲忠告与电路如何帮助对调量词，并澄清电路上界并不意味着P等于NP。",
+    "t": "Karp–Lipton 1980：如果难题有小电路，“你一步我一步”的多层博弈就会缩成两步",
+    "e": "假如有一本不太厚的手册，能帮计算机快速解决所有可满足性问题，会发生什么？卡普与利普顿证明，那会使一整座由越来越难的问题组成的高塔塌成两层。人们不相信塔会塌，因此也就不相信有这样的手册。",
     "d": "computer-science"
   },
   "/computer-science/theory/knuth-1966-mutex-comment": {
-    "t": "Knuth 1966：互斥的集体进展怎样仍允许一个人被永远超过",
-    "e": "1966年克努斯指出，迪科斯彻的互斥方案虽保证整体有进展，却可能让某个进程被永远超过，并给出把等待限于指数上界的方案；本文澄清饿死不是死锁，有界等待也不等于先来先服务。",
+    "t": "Knuth 1966：队伍一直在动，为什么有人永远轮不到",
+    "e": "1965 年的互斥办法保证总有人能进门，却没有保证每个人都能进去。次年克努特用半页短评指出这个漏洞，给出具体的倒霉时刻表，并提出一种新办法，让任何人被插队的次数都有上限。",
     "d": "computer-science"
   },
   "/computer-science/theory/kolmogorov-complexity": {
@@ -1756,7 +1756,7 @@
   },
   "/computer-science/theory/lambda-calculus-type-theory": {
     "t": "λ演算与类型理论",
-    "e": "1936年邱奇提出λ演算，把函数本身当作无名对象来书写；本文说明它不只是函数式语言的语法糖，讲无类型λ演算，以及保证殊途同归的Church-Rosser定理。",
+    "e": "1936年邱奇提出λ演算，用没有名字的函数来表达一切计算。本文说明它怎样做到这一点，类型系统为什么能在运行前排除错误，以及为什么写一个程序可以等于证明一个命题。",
     "d": "computer-science"
   },
   "/computer-science/theory/lamport-1974-bakery": {
@@ -1785,28 +1785,28 @@
     "d": "computer-science"
   },
   "/computer-science/theory/luby-rackoff-1988": {
-    "t": "Luby–Rackoff 1988：伪随机函数怎样三轮费斯托变成询问下仍像随机的置换",
-    "e": "1988年Luby与Rackoff证明，用伪随机函数做三轮费斯托网络，就能得到在询问下仍像随机的置换；本文讲左右两半与费斯托轮，以及三轮与四轮的区别，并澄清它不等于现成的分组密码。",
+    "t": "Luby–Rackoff 1988：把数据分成两半，搅拌三轮，就像随机打乱过一样",
+    "e": "加密要把每一段内容变成看似随机的另一段，还必须能变回来。难的是搅得乱，又不丢失信息。1988 年卢比与拉科夫证明，只要有不可预测的函数，用费斯托结构搅拌三轮就够了；如果对手还能反向查询，则需要四轮。",
     "d": "computer-science"
   },
   "/computer-science/theory/merkle-1978": {
-    "t": "Merkle 1978：N 枚谜题怎样把公开分发的窃听代价抬成平方",
-    "e": "1978年默克尔发表“谜题”方案：发送N枚谜题，让合法双方付出线性代价、窃听者付出平方代价；本文澄清它不是迪菲–赫尔曼，平方间隙也不是指数间隙。",
+    "t": "Merkle 1978：当着窃听者的面，也能约定一把密钥",
+    "e": "两个从未见过面的人，说的每句话都有人听着，还能约定一个只有他们知道的秘密吗？默克尔的办法是送去一大堆可以解开的谜题，让对方任选一个。通信双方只花 N 份力气，窃听者却要花大约 N 的平方。",
     "d": "computer-science"
   },
   "/computer-science/theory/naor-yung-1990": {
-    "t": "Naor–Yung 1990：被动窃听上的公钥怎样加上非交互零知识挡住选择密文",
-    "e": "1990年Naor与Yung在STOC上把只抗被动窃听的公钥方案，用双密文加同文的非交互零知识证明，升级为抗“午餐时间”选择密文攻击；本文辨析它证明了什么、没有覆盖什么。",
+    "t": "Naor–Yung 1990：锁两只箱子再附一份证明，挡住能请人解密的对手",
+    "e": "如果对手曾经偷用过你的解密机，你以后收到的密文还安全吗？1990 年纳奥尔与扬给出第一个可以严格证明的公钥方案：同一条消息加密两次，再附上内容一致的证明。文章从一个小数字的破解例子讲起。",
     "d": "computer-science"
   },
   "/computer-science/theory/nisan-wigderson-1994": {
-    "t": "Nisan–Wigderson 1994：E 里足够硬的函数怎样冒充 BPP 测试者的硬币",
-    "e": "1994年Nisan与Wigderson在《硬度与随机性》中，用E中难以近似的函数和近乎不相交的设计构造发生器，去冒充BPP算法所用的随机硬币；本文澄清这并不等于已证明P=BPP。",
+    "t": "Nisan–Wigderson 1994：算不出来的函数，可以拿来冒充硬币",
+    "e": "许多快速算法要靠抛硬币，能不能用一小段种子生成假硬币，把运气换掉？尼桑与维格德森发现，只要指数时间里有一个连近似都很难的函数，再让各次计算所用的种子位置很少重叠，就能做到。文章用格子图说明这个巧妙的安排。",
     "d": "computer-science"
   },
   "/computer-science/theory/online-algorithms-and-competitive-analysis": {
     "t": "在线算法与竞争分析",
-    "e": "缓存、调度和广告投放都必须在不知道未来的情况下当场决定；本文介绍在线算法与竞争分析，说明竞争比的含义，讲三个经典问题，以及领域的中心猜想k-服务器问题。",
+    "e": "缓存、调度和广告投放都必须在不知道未来的情况下当场决定；本文讲怎样用竞争比衡量这类在线算法，分析滑雪租赁、缓存置换和秘书问题，并介绍k-服务器猜想的由来与最新进展。",
     "d": "computer-science"
   },
   "/computer-science/theory/parameterized-complexity": {
@@ -1820,23 +1820,23 @@
     "d": "computer-science"
   },
   "/computer-science/theory/peterson-1981-mutual-exclusion": {
-    "t": "Peterson 1981：两进程互斥怎样用两面旗与一个 turn 写成短注",
-    "e": "1981年彼得森在两页短文《关于互斥问题的迷思》中，只用两面旗和一个turn变量就解决了两进程互斥；本文讲他如何把两种死锁拆开再合起来，并辨析它证明了什么。",
+    "t": "Peterson 1981：两面旗加一块“谁最后来”的牌子，就能让两个程序轮流进门",
+    "e": "两个程序要共用一样东西，又不能同时动手，早先的解法绕来绕去，连专家都会看走眼。1981 年彼得森用两页纸给出只有几行的办法和几段话的证明。文章带你一步步走一遍，并说明它在今天的处理器上为什么还要多加一道保障。",
     "d": "computer-science"
   },
   "/computer-science/theory/physical-limits-of-computation": {
     "t": "计算的物理极限",
-    "e": "一步计算最少要花多少能量？答案不是零，而由热力学第二定律给出；本文从麦克斯韦妖讲到为擦除定价的兰道尔原理，说明这条边界如何把信息与熵焊在一起。",
+    "e": "一步计算至少要花多少能量？物理学给出的回答有些意外：计算本身没有必须付出的最低能耗，擦除信息却有。本文从麦克斯韦妖讲到兰道尔原理和可逆计算，也说明今天的芯片为什么离这个极限还很远。",
     "d": "computer-science"
   },
   "/computer-science/theory/quantum-computing-theory": {
     "t": "量子计算理论",
-    "e": "1994年肖尔给出多项式时间分解大整数的量子算法，经典算法则需次指数时间；本文澄清量子计算机不是更快的计算机，讲1980年代的思想实验与叠加、纠缠等基础。",
+    "e": "1994年肖尔给出能快速分解大整数的量子算法，威胁到互联网常用的公钥加密；本文讲量子计算机为什么不是更快的普通计算机，它靠什么获得加速，以及现有机器离实用还有多远。",
     "d": "computer-science"
   },
   "/computer-science/theory/rackoff-simon-1991": {
-    "t": "Rackoff–Simon 1991：选择密文的时间窗怎样被拉到看见挑战之后",
-    "e": "1991年Rackoff与Simon在CRYPTO上把选择密文攻击的时间窗延伸到看见挑战密文之后，并借非交互零知识知识证明来抵御；本文区分午餐时间与自适应攻击，讲抽取与模拟。",
+    "t": "Rackoff–Simon 1991：对手看到密文之后还能请人解密，怎样仍然安全",
+    "e": "把密文稍加改动，再骗人解开，就可能读出原文。1991 年拉科夫与西蒙提出更严格的安全要求，允许对手在看到目标之后继续请求解密，并要求发信人证明自己知道原文。文章用一个小数字的例子说明这种攻击和防守的道理。",
     "d": "computer-science"
   },
   "/computer-science/theory/randomized-algorithms": {
@@ -1845,18 +1845,18 @@
     "d": "computer-science"
   },
   "/computer-science/theory/razborov-1985-monotone": {
-    "t": "Razborov 1985：单调电路怎样看不见团",
-    "e": "1985年拉兹博罗夫证明，只用与门和或门的单调电路判定团需要超多项式规模；本文讲这一下界的论证，并澄清超多项式不是指数，单调下界也还不是P对NP。",
+    "t": "Razborov 1985：不许说“不”的电路，要多大才能找出一个小圈子",
+    "e": "在一张人际关系图里，有没有十个人彼此全都认识？1985 年，拉兹博罗夫证明，如果电路只能使用“与”和“或”，不能使用“非”，那么人数很多时，几乎没有比逐组检查更省的办法。这是电路复杂性研究的一次重大突破。",
     "d": "computer-science"
   },
   "/computer-science/theory/razborov-rudich-1997": {
-    "t": "Razborov–Rudich 1997：自然证明怎样把电路下界挡在伪随机函数门外",
-    "e": "1997年拉兹博罗夫与鲁迪奇提出“自然证明”障碍：若伪随机函数存在，同时满足构造性、宽广性与有用性的组合性质就证明不了强电路下界；本文澄清这既不是不可判定，电路下界也没有就此作废。",
+    "t": "Razborov–Rudich 1997：为什么最顺手的证明方法，解决不了 P 与 NP",
+    "e": "要证明一道题很难，常用的办法是找出一种难题才有的特征。拉兹博罗夫与鲁迪奇发现，如果这种特征既容易检查，又为许多函数共有，它就能识破密码学用的伪随机函数。所以，只要好的密码存在，这条路就走不到终点。",
     "d": "computer-science"
   },
   "/computer-science/theory/saltzer-reed-clark-1984": {
-    "t": "1984年的端到端论证：萨尔策、里德与克拉克",
-    "e": "1984年《计算机系统汇刊》刊出萨尔策、里德与克拉克的端到端论证。功能若必须靠端点的知识才能做完，放进网络内部就不可能，或至多不划算。它不是1988年的拥塞控制。",
+    "t": "1984 年的端到端论证：一项功能该放在网络里，还是放在两端",
+    "e": "网络保证每个数据包都正确送达，文件就一定不会出错吗？1984 年，萨尔策、里德与克拉克用传送文件的例子说明，有些功能只有两端的应用才能真正做完，放进网络内部最多只能提高效率。这个原则深刻影响了互联网的设计。",
     "d": "computer-science"
   },
   "/computer-science/theory/savitch-1970-theorem": {
@@ -1865,13 +1865,13 @@
     "d": "computer-science"
   },
   "/computer-science/theory/shapiro-2011-crdts": {
-    "t": "Shapiro 2011：副本收敛是半格或可交换操作，不是共识协议",
-    "e": "2011年夏皮罗等人在SSS会议上形式化CRDT：只要状态构成join-半格，或操作可交换，副本就能达到强最终一致；本文澄清无冲突不是没有并发，收敛也不等于线性化。",
+    "t": "Shapiro 2011：各改各的，最后为什么还能一致",
+    "e": "两台手机断网后各自修改同一份数据，重新联网时怎样合并？2011 年，夏皮罗等四人提出，只要把数据设计成合并时不受次序和重复影响，各个副本收到同样的更新后就一定相同，不必投票，也不必选出一台主机来裁决。",
     "d": "computer-science"
   },
   "/computer-science/theory/shavit-touitou-1995-stm": {
-    "t": "Shavit–Touitou 1995：软件事务内存怎样把无锁写成运行时而不是每只对象的手工艺",
-    "e": "1995年Shavit与Touitou在PODC上提出软件事务内存，用所有权记录与“帮助”机制在运行时实现无锁，而不必为每个对象手工设计；本文区分静态与动态事务，以及它与硬件事务内存的不同。",
+    "t": "Shavit–Touitou 1995：把几步操作打包成一步，不必再逐个加锁",
+    "e": "多个处理器同时修改内存时，程序员要小心地给每处数据加锁，稍有疏忽就会出错或卡死。1995 年，沙维特与图伊图提出软件事务内存：把几步操作打成一包，要么全部完成，要么像没有发生过，而且只用软件就能在当时的机器上实现。",
     "d": "computer-science"
   },
   "/computer-science/theory/shoup-2001-oaep-reconsidered": {
@@ -1881,12 +1881,12 @@
   },
   "/computer-science/theory/statistical-learning-theory-pac": {
     "t": "统计学习理论与 PAC 学习",
-    "e": "为什么在训练集上表现好的模型在新数据上也好？1984年瓦利安特提出PAC学习，给这个问题一个数学框架；本文说明泛化不是数据够多就行，并讲如何用VC维处理无限假设空间。",
+    "e": "为什么在训练集上表现好的模型，遇到新数据也能表现好？1984年瓦利安特提出PAC学习，给这个问题一个数学框架；本文讲样本量该怎么估计、VC维是什么，以及深度学习给经典理论出了什么难题。",
     "d": "computer-science"
   },
   "/computer-science/theory/toda-1991": {
-    "t": "Toda 1991：多项式层次怎样被一次",
-    "e": "1991年户田诚之助证明，整个多项式层次都能用一次#P询问在确定性多项式时间内解决；本文讲多数、奇偶与隔离如何把交替量词收成一次计数，并澄清这并不意味着P等于NP。",
+    "t": "Toda 1991：会数数，就能回答层层嵌套的“存在”与“任意”",
+    "e": "“我有没有一步棋，不管对手怎样应，我都能赢？”这类层层嵌套的问题看起来比单纯数数难得多。1991 年，户田诚之助证明，只要能问一次“一共有多少个解”，再做少量计算，所有这类问题都能解决。",
     "d": "computer-science"
   },
   "/computer-science/theory/turing-1936-halting": {
@@ -1895,13 +1895,13 @@
     "d": "computer-science"
   },
   "/computer-science/theory/valiant-1979-permanent": {
-    "t": "Valiant 1979：积和式怎样把计数写成比判定更硬的类",
-    "e": "1979年瓦利安特证明计算积和式是#P完全的，用计数图灵机把接受路径的条数写进矩阵；本文澄清积和式不是“去掉符号的行列式”，并辨析它证明了什么。",
+    "t": "Valiant 1979：有没有很好回答，有多少却难倒了计算机",
+    "e": "能不能给每个人安排一份合适的工作？计算机很快就能回答。一共有多少种安排法？1979 年，瓦利安特证明，这个数属于最难计算的一类。他由此开创了研究“数数有多难”的计数复杂性理论。",
     "d": "computer-science"
   },
   "/computer-science/theory/valiant-vazirani-1986": {
-    "t": "Valiant–Vazirani 1986：唯一可满足性怎样被随机归约钉成和 SAT 一样硬",
-    "e": "1986年瓦利安特与瓦齐拉尼用随机超平面把可满足的公式隔离到只剩唯一解，证明判断唯一可满足性和SAT一样难；本文澄清隔离不等于SAT已经唯一，随机归约也不是确定性算法。",
+    "t": "Valiant–Vazirani 1986：保证只有一个答案，题目会变容易吗",
+    "e": "数独保证只有一个答案，这会让它更容易解吗？1986 年，瓦利安特与瓦齐拉尼证明，一般来说不会。他们用随机抛硬币的方法，把有许多解的难题变成很可能只有一个解的难题，说明困难并不来自答案太多。",
     "d": "computer-science"
   },
   "/computer-science/theory/yao-1979-communication-complexity": {
@@ -1910,8 +1910,8 @@
     "d": "computer-science"
   },
   "/computer-science/theory/yao-1982-trapdoor-functions": {
-    "t": "Yao 1982：陷门函数怎样把单向置换的硬度放大成假硬币",
-    "e": "1982年姚期智在FOCS上发表《陷门函数的理论与应用》，用异或引理放大单向置换的硬度，并在其上构造伪随机发生器；本文澄清陷门函数并不等于现成的公钥方案。",
+    "t": "Yao 1982：什么样的随机数，聪明的对手也分辨不出",
+    "e": "计算机产生的随机数其实是算出来的，怎样才算“足够像”真随机？1982 年，姚期智给出了标准：任何在合理时间内完成的检验都看不出区别。他还证明，只要存在容易计算、难以倒推的一一对应，就能造出这样的随机数。",
     "d": "computer-science"
   }
 }

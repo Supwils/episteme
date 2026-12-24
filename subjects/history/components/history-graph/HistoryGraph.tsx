@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import type { HistoryNodeType } from "../../lib/graph-data";
 import { useHistoryGraphState, type HistoryGraphProps } from "./useHistoryGraphState";
 import { useHistoryGraphRenderer } from "./useHistoryGraphRenderer";
@@ -11,7 +11,7 @@ import { NODE_COLORS, NODE_TYPE_LABELS } from "./constants";
 export type { HistoryGraphProps };
 
 export function HistoryGraph({ nodes, edges, filterOptions }: HistoryGraphProps) {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = usePrefersReducedMotion();
   const state = useHistoryGraphState({ nodes, edges, filterOptions });
   useHistoryGraphRenderer(state, reducedMotion);
   const interactions = useHistoryGraphInteractions(state);

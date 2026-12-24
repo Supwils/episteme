@@ -219,7 +219,7 @@ export function NavDropdown({ group }: { group: NavGroup }) {
                     <div
                       id={`${panelId}-${section.label}`}
                       role="presentation"
-                      className="text-fg-muted px-3 pt-1.5 pb-1 font-mono text-[9px] tracking-[0.28em] uppercase"
+                      className="text-fg-muted px-3 pt-1.5 pb-1 text-xs"
                     >
                       {section.label}
                     </div>
@@ -254,9 +254,9 @@ export function NavDropdown({ group }: { group: NavGroup }) {
                           >
                             {item.label}
                           </span>
-                          <span className="text-fg-muted truncate font-mono text-[10px] tracking-wide">
-                            {item.en}
-                          </span>
+                          {item.note && (
+                            <span className="text-fg-muted truncate text-xs">{item.note}</span>
+                          )}
                         </span>
                       </Link>
                     );

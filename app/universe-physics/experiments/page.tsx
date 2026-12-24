@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/chrome/PageHeader";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
+import { PHYSICS_EXPERIMENTS } from "@/subjects/physics/lib/experiments";
 import ExperimentsClient from "./ExperimentsClient";
 
 export const metadata: Metadata = {
@@ -15,5 +18,14 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default function ExperimentsPage() {
-  return <ExperimentsClient />;
+  return (
+    <div className={PAGE_FRAME_CLASS}>
+      <PageHeader
+        domain="universe-physics"
+        title="实验"
+        description={`${PHYSICS_EXPERIMENTS.length} 个可以动手的实验和物理模型。改一改参数，看结果怎样变化。`}
+      />
+      <ExperimentsClient />
+    </div>
+  );
 }

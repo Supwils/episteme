@@ -1,30 +1,25 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import { KinshipDiagram } from "@/components/anthropology/KinshipDiagram";
 import { AnthropologyDisclaimer, AnthropologyLinks } from "@/components/anthropology/lab-ui";
 
 export const metadata: Metadata = {
   title: "亲属称谓示意图 — 人类学与考古 — Episteme · 格致",
-  description: "切换爱斯基摩型与易洛魁型称谓，看同一套亲属词切出不同的人。",
+  description: "比较两套亲属称呼，看同一位亲戚怎样被归入不同的类别。",
 };
 
 export default function Page() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-          教学实验室
-        </p>
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">亲属称谓示意图</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
-          摩尔根把世界各地的称谓收成几型。这里只让两型互相切换：同一位置在英语里可能叫
-          cousin，在另一种系统里却并入兄弟姊妹。示意图不是某族谱的真实名单。
-        </p>
-      </header>
+    <ToolPage
+      domain="anthropology"
+      title="亲属称谓示意图"
+      description="英语把所有堂表兄弟姐妹都叫 cousin，有的语言却把其中一部分直接叫作兄弟姐妹。切换两种类型，点图中的亲戚，看称呼怎样变化。"
+    >
       <KinshipDiagram />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
         <p>
-          先问：这个词覆盖哪些人？再问：分类来自哪一份民族志或哪一本教科书？不要把示意圆点当成某座村庄的可走访地址。
+          先看一个称呼包括哪些人，再看哪些人被分开。称呼不同，往往也意味着谁可以通婚、谁要承担赡养责任有所不同。
         </p>
         <AnthropologyDisclaimer />
         <AnthropologyLinks
@@ -38,6 +33,6 @@ export default function Page() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

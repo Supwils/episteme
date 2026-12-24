@@ -1,15 +1,6 @@
 /* === lessons.css === */
-/* === LESSONS PAGE === */
-.human-history-root .lessons-page {
-  padding: 100px 24px 80px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
 
-.human-history-root .lessons-header {
-  text-align: center;
-  margin-bottom: 40px;
-}
+/* === LESSONS PAGE === */
 
 .human-history-root .lessons-stats {
   display: grid;
@@ -36,7 +27,7 @@
 
 .human-history-root .ls-stat span {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--parchment-dim);
   margin-top: 4px;
 }
@@ -73,41 +64,14 @@
 .human-history-root .ls-intro-quote cite {
   display: block;
   font-style: normal;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   color: var(--parchment-dim);
   margin-top: 14px;
-  font-family: var(--mono);
-  letter-spacing: 0.1em;
-}
-
-.human-history-root .ls-scholarly-link {
-  text-align: center;
-  margin-top: 20px;
-}
-
-.human-history-root .ls-scholarly-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--serif);
-  font-size: 0.9rem;
-  color: var(--gold);
-  background: color-mix(in oklab, var(--gold) 8%, transparent);
-  border: 1px solid color-mix(in oklab, var(--gold) 25%, transparent);
-  border-radius: var(--radius-lg);
-  padding: 12px 28px;
-  text-decoration: none;
-  transition: all 0.25s;
-  cursor: pointer;
-}
-
-.human-history-root .ls-scholarly-btn:hover {
-  background: color-mix(in oklab, var(--gold) 15%, transparent);
-  border-color: var(--gold);
-  transform: translateY(-1px);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Lesson Cards */
+
 .human-history-root .lessons-list {
   display: flex;
   flex-direction: column;
@@ -133,6 +97,7 @@
 
 /* The headers are <button>s inside a heading: both elements give up their own
    typography so the card reads exactly as the former <div> did. */
+
 .human-history-root .ls-lesson-heading,
 .human-history-root .ls-case-heading {
   margin: 0;
@@ -146,11 +111,11 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  letter-spacing: inherit;
   text-align: left;
 }
 
 /* The cards clip overflow, so the section's default outset ring would be cut off. */
+
 .human-history-root .ls-lesson-head:focus-visible,
 .human-history-root .ls-case-head:focus-visible {
   outline: 2px solid var(--gold);
@@ -205,7 +170,7 @@
 }
 
 .human-history-root .ls-lesson-count {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--parchment-dim);
   opacity: 0.6;
   flex-shrink: 0;
@@ -223,6 +188,7 @@
 }
 
 /* Lesson Body (hidden by default) */
+
 .human-history-root .ls-lesson-body {
   display: none;
   padding: 0 24px 24px;
@@ -245,6 +211,7 @@
 }
 
 /* Case Cards */
+
 .human-history-root .ls-cases-list {
   display: flex;
   flex-direction: column;
@@ -295,22 +262,22 @@
 }
 
 .human-history-root .ls-case-period {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--gold);
-  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   flex-shrink: 0;
-  letter-spacing: 0.02em;
 }
 
 .human-history-root .ls-case-summary {
   display: block;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   color: var(--parchment-dim);
   line-height: 1.7;
   margin: 0;
 }
 
 /* Case Body (hidden by default) */
+
 .human-history-root .ls-case-body {
   display: none;
   padding: 0 16px 16px;
@@ -322,7 +289,7 @@
 }
 
 .human-history-root .ls-case-detail {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--parchment-dim);
   line-height: 1.9;
   margin: 14px 0;
@@ -330,6 +297,7 @@
 }
 
 /* Historiographical Debate Box */
+
 .human-history-root .ls-case-debate {
   margin: 16px 0;
   padding: 14px 16px;
@@ -341,11 +309,9 @@
 
 .human-history-root .ls-debate-label {
   display: inline-block;
-  font-size: 0.65rem;
-  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
   color: var(--cinnabar);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   margin-bottom: 6px;
   font-weight: 600;
 }
@@ -359,6 +325,7 @@
 }
 
 /* Methodology Note Box */
+
 .human-history-root .ls-case-methodology {
   margin: 16px 0;
   padding: 14px 16px;
@@ -370,11 +337,9 @@
 
 .human-history-root .ls-method-label {
   display: inline-block;
-  font-size: 0.65rem;
-  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
   color: var(--sky);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   margin-bottom: 6px;
   font-weight: 600;
 }
@@ -400,7 +365,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   padding: 3px 10px;
   border-radius: 99px;
   border: 1px solid var(--border);
@@ -432,6 +397,7 @@
 }
 
 /* Lesson Conclusion */
+
 .human-history-root .ls-lesson-conclusion {
   display: grid;
   gap: 14px;
@@ -453,7 +419,7 @@
 }
 
 .human-history-root .ls-conclusion-section p {
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   color: var(--parchment-dim);
   line-height: 1.85;
   margin: 0;
@@ -464,6 +430,20 @@
 }
 
 /* Epilogue */
+
+.human-history-root .ls-epilogue-title {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.human-history-root .ls-epilogue-lead {
+  max-width: 64ch;
+  margin: 12px auto 0;
+  color: var(--parchment-dim);
+  line-height: 1.85;
+}
+
 .human-history-root .lessons-epilogue {
   padding: 64px 0 0;
 }
@@ -517,18 +497,15 @@
 }
 
 .human-history-root .ls-ep-body p {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--parchment-dim);
   line-height: 1.85;
   margin: 0;
 }
 
 /* Responsive */
-@media (max-width: 720px) {
-  .human-history-root .lessons-page {
-    padding: 80px 16px 60px;
-  }
 
+@media (max-width: 720px) {
   .human-history-root .ls-lesson-head {
     padding: 16px;
     gap: 10px;
@@ -570,12 +547,8 @@
 }
 
 /* === wide-viewport overrides (moved from styles/responsive.css) === */
-@media (min-width: 1920px) {
-  .human-history-root .lessons-page {
-    max-width: 1400px;
-    padding: 100px 56px 80px;
-  }
 
+@media (min-width: 1920px) {
   .human-history-root .ls-lesson-title {
     font-size: 1.3rem;
   }

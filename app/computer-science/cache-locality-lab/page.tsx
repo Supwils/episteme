@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import dynamic from "next/dynamic";
 import {
   ComputerScienceLabDisclaimer,
@@ -16,13 +17,15 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">缓存命中与替换</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
+    <ToolPage
+      domain="computer-science"
+      title="缓存命中与替换"
+      description={
+        <>
           缓存有四个槽，每次装入四个连续的字。先试不同的访问步长，再让两个块反复争用同一组。切换组相联方式，查看同一次访问会命中、装入还是替换。
-        </p>
-      </header>
+        </>
+      }
+    >
       <CacheLocalityLab />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">三类未命中</h2>
@@ -52,6 +55,6 @@ export default function Page() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

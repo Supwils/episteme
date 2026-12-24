@@ -2,15 +2,20 @@ import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { extractExcerpt } from "@/lib/content-utils";
 import Link from "next/link";
+import { thinkerDisplayName } from "@/lib/mdx";
+import { parseDialogueTurns } from "@/subjects/philosophy/lib/dialogue-turns";
 import { getDialogueBySlug, getAllDialogues } from "@/lib/dialogues";
-import Breadcrumb from "@/components/Breadcrumb";
 import RelatedContent from "@/components/RelatedContent";
 import SafeRender from "@/components/SafeRender";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
-import { FIELD_COLORS, SITE_URL } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import { serializeJsonLd, createArticleJsonLd } from "@/lib/jsonld";
 import { ArticleLayout } from "@/components/ArticleLayout";
+import { SidebarCard, SidebarFacts, SidebarLinks } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
+import { getSubjectNav } from "@/lib/subject-nav";
+
+const ACCENT = getSubjectNav("philosophy")!.accent;
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -37,13 +42,14 @@ export default async function DialogueDetailPage({
   const dialogue = getDialogueBySlug(slug);
   if (!dialogue) notFound();
 
+  const names = dialogue.participants.map(thinkerDisplayName);
+  const hasTurns = parseDialogueTurns(dialogue.content, names).length > 0;
+
   const allDialogues = getAllDialogues();
   const currentIndex = allDialogues.findIndex((d) => d.slug === slug);
   const prevDialogue = (currentIndex > 0 ? allDialogues[currentIndex - 1] : null) ?? null;
   const nextDialogue =
     (currentIndex < allDialogues.length - 1 ? allDialogues[currentIndex + 1] : null) ?? null;
-
-  const fieldColor = FIELD_COLORS[dialogue.field] || "#c8a45a";
 
   const relatedDialogues = allDialogues
     .filter(
@@ -77,8 +83,7 @@ export default async function DialogueDetailPage({
         backHref="/philosophy/dialogues"
         url={`/philosophy/dialogues/${slug}`}
         backLabel="← 返回哲学对话"
-        breadcrumb={<Breadcrumb category="dialogues" currentTitle={dialogue.title} />}
-        accent={fieldColor}
+        accent={ACCENT}
         eyebrow={dialogue.field}
         eyebrowMeta={[dialogue.era]}
         title={dialogue.title}
@@ -87,28 +92,15 @@ export default async function DialogueDetailPage({
         content={dialogue.content}
         meta={
           <>
-            <div>
-              <p className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-                对话者
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {dialogue.participants.map((p) => (
-                  <span
-                    key={p}
-                    className="border-fg-disabled/20 text-fg-secondary rounded-full border px-3 py-1 font-mono text-[11px] tracking-[0.12em]"
-                  >
-                    {p}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <Link
-              href={`/philosophy/dialogues/${slug}/interactive`}
-              className="mt-5 inline-flex items-center gap-2 border px-4 py-2 font-mono text-[11px] tracking-[0.16em] uppercase transition-colors"
-              style={{ borderColor: `${fieldColor}50`, color: fieldColor }}
-            >
-              交互式阅读
-            </Link>
+            <p>对话者：{names.join("、")}</p>
+            {hasTurns && (
+              <Link
+                href={`/philosophy/dialogues/${slug}/interactive`}
+                className="border-border-strong text-fg-primary hover:border-brass mt-4 inline-flex min-h-11 items-center border px-4 text-sm transition-colors"
+              >
+                逐段阅读
+              </Link>
+            )}
           </>
         }
         tags={dialogue.tags}
@@ -124,63 +116,30 @@ export default async function DialogueDetailPage({
         }
         sidebar={
           <>
-            <TableOfContents accentColor="#a88adf" />
-            <div className="border-border-faint border p-4">
-              <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                对话信息
-              </h3>
-              <dl className="space-y-3 text-sm">
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    领域
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{dialogue.field}</dd>
-                </div>
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    时代
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{dialogue.era}</dd>
-                </div>
-                <div>
-                  <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-                    对话者
-                  </dt>
-                  <dd className="text-fg-primary mt-0.5">{dialogue.participants.join("、")}</dd>
-                </div>
-              </dl>
-            </div>
+            <TableOfContents accentColor={ACCENT} />
+            <SidebarCard title="对话信息">
+              <SidebarFacts
+                rows={[
+                  { label: "领域", value: dialogue.field },
+                  { label: "时代", value: dialogue.era },
+                  { label: "对话者", value: names.join("、") },
+                ]}
+              />
+            </SidebarCard>
             {relatedDialogues.length > 0 && (
-              <div className="border-border-faint mt-4 border p-4">
-                <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                  相关对话
-                </h3>
-                <div className="space-y-2">
-                  {relatedDialogues.map((other) => {
-                    const otherColor = FIELD_COLORS[other.field] || "#c8a45a";
-                    return (
-                      <Link
-                        key={other.slug}
-                        href={`/philosophy/dialogues/${other.slug}`}
-                        className="group flex items-center gap-2 transition-colors"
-                      >
-                        <div
-                          className="h-4 w-0.5 rounded-full opacity-40 transition-opacity group-hover:opacity-70"
-                          style={{ backgroundColor: otherColor }}
-                        />
-                        <span className="text-fg-secondary group-hover:text-accent-gold text-sm transition-colors">
-                          {other.title}
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
+              <SidebarCard title="相关对话">
+                <SidebarLinks
+                  links={relatedDialogues.map((other) => ({
+                    href: `/philosophy/dialogues/${other.slug}`,
+                    title: other.title,
+                  }))}
+                />
+              </SidebarCard>
             )}
           </>
         }
       >
-        <MarkdownRenderer domain="philosophy" content={dialogue.content} accentColor={fieldColor} />
+        <MarkdownRenderer domain="philosophy" content={dialogue.content} accentColor={ACCENT} />
         <SafeRender>
           <RelatedContent slug={slug} domain="philosophy" entityId={slug} />
         </SafeRender>

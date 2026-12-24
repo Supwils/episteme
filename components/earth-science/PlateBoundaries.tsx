@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion, type TargetAndTransition } from "framer-motion";
+import { motion, type TargetAndTransition } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 type BoundaryId = "divergent" | "convergent" | "transform";
 
@@ -48,14 +49,14 @@ const ORDER: BoundaryId[] = ["divergent", "convergent", "transform"];
 
 export function PlateBoundaries() {
   const [active, setActive] = useState<BoundaryId>("divergent");
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const b = BOUNDARIES[active];
 
   return (
     <figure className="border-border-faint bg-bg-near my-8 border">
       <figcaption className="border-border-faint flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5">
         <span
-          className="font-mono text-[10px] tracking-[0.22em] uppercase"
+          className="text-xs"
           style={{ color: `color-mix(in oklab, ${ACCENT} 42%, var(--color-fg-primary))` }}
         >
           板块边界 · 交互
@@ -69,7 +70,7 @@ export function PlateBoundaries() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setActive(id)}
-                className="rounded-full border px-3 py-1 font-mono text-[11px] tracking-[0.08em] transition-colors"
+                className="rounded-full border px-3 py-1 text-xs transition-colors"
                 style={{
                   borderColor: selected ? ACCENT : "var(--color-border-subtle)",
                   // dark text on the light-green accent fill (white fails AA here)
@@ -101,7 +102,7 @@ export function PlateBoundaries() {
 function Fact({ label, value }: { label: string; value: string }) {
   return (
     <dl className="border-border-faint border-l-2 pl-3" style={{ borderLeftColor: `${ACCENT}66` }}>
-      <dt className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">{label}</dt>
+      <dt className="text-fg-disabled text-xs">{label}</dt>
       <dd className="text-fg-primary mt-0.5 text-sm">{value}</dd>
     </dl>
   );

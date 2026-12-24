@@ -209,6 +209,11 @@
   color: var(--color-fg-muted);
 }
 
+.section-browser__people {
+  font-size: 0.875rem;
+  color: var(--color-fg-secondary);
+}
+
 .section-browser__excerpt {
   flex: 1;
   color: var(--color-fg-secondary);

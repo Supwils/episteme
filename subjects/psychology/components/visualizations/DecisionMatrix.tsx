@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { PRODUCT_EASE } from "@/subjects/psychology/lib/constants";
 
 type Frame = "gain" | "loss";
@@ -75,7 +76,7 @@ function OptionCard({
   onSelect: () => void;
   delay: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const accentColor = frame === "gain" ? "#22c55e" : "#ef4444";
 
   return (
@@ -97,7 +98,7 @@ function OptionCard({
     >
       <div className="mb-2 flex items-center gap-2">
         <span
-          className="font-mono text-[11px] font-bold tracking-[0.18em]"
+          className="text-xs font-bold"
           style={{ color: isSelected ? accentColor : "var(--color-fg-muted)" }}
         >
           {option.label}
@@ -106,7 +107,7 @@ function OptionCard({
           <motion.span
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="font-mono text-[9px] tracking-[0.22em] uppercase"
+            className="text-xs"
             style={{ color: accentColor }}
           >
             已选
@@ -124,7 +125,7 @@ function OptionCard({
 }
 
 function ResultComparison({ frame, userChoice }: { frame: Frame; userChoice: Choice }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const results = FRAMING_STUDY_RESULTS[frame];
   const accentColor = frame === "gain" ? "#22c55e" : "#ef4444";
 
@@ -135,9 +136,7 @@ function ResultComparison({ frame, userChoice }: { frame: Frame; userChoice: Cho
       transition={{ duration: reduce ? 0 : 0.4, ease: PRODUCT_EASE }}
       className="border-border-faint bg-bg-near mt-4 border p-4"
     >
-      <p className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-        Tversky & Kahneman 1981 研究数据
-      </p>
+      <p className="text-fg-muted mb-3 text-xs">Tversky & Kahneman 1981 研究数据</p>
 
       <div className="mb-3 flex items-center gap-2">
         <span className="text-fg-secondary text-xs">你的选择：</span>
@@ -166,7 +165,7 @@ function ResultComparison({ frame, userChoice }: { frame: Frame; userChoice: Cho
           },
         ].map((bar) => (
           <div key={bar.label} className="flex items-center gap-3">
-            <span className="text-fg-muted w-16 font-mono text-[10px]">{bar.label}</span>
+            <span className="text-fg-muted w-16 text-xs">{bar.label}</span>
             <div className="bg-bg-elevated h-4 flex-1 overflow-hidden rounded-sm">
               <motion.div
                 className="flex h-full items-center justify-end rounded-sm pr-2"
@@ -177,12 +176,10 @@ function ResultComparison({ frame, userChoice }: { frame: Frame; userChoice: Cho
                 animate={{ width: `${bar.value}%` }}
                 transition={{ duration: reduce ? 0 : 0.8, ease: PRODUCT_EASE }}
               >
-                <span className="text-fg-primary font-mono text-[10px] font-bold">
-                  {bar.value}%
-                </span>
+                <span className="text-fg-primary text-xs font-bold">{bar.value}%</span>
               </motion.div>
             </div>
-            <span className="text-fg-disabled w-12 text-right font-mono text-[9px]">
+            <span className="text-fg-disabled w-12 text-right text-xs">
               {bar.isCertain ? "确定性" : "风险性"}
             </span>
           </div>
@@ -198,7 +195,7 @@ function ResultComparison({ frame, userChoice }: { frame: Frame; userChoice: Cho
 }
 
 export default function DecisionMatrix() {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [currentFrame, setCurrentFrame] = useState<Frame>("gain");
   const [gainChoice, setGainChoice] = useState<Choice>(null);
   const [lossChoice, setLossChoice] = useState<Choice>(null);
@@ -248,9 +245,7 @@ export default function DecisionMatrix() {
   return (
     <div className="w-full">
       <div className="mb-4">
-        <p className="text-fg-muted font-mono text-[10px] tracking-[0.42em] uppercase">
-          框架效应演示
-        </p>
+        <p className="text-fg-muted text-xs">框架效应演示</p>
         <h2 className="font-display text-fg-primary mt-1 text-lg font-semibold">决策框架效应</h2>
       </div>
 
@@ -258,9 +253,7 @@ export default function DecisionMatrix() {
         <div className="mb-6">
           <h3 className="font-display text-fg-primary mb-1 text-base font-semibold">
             {SCENARIO.title}
-            <span className="text-fg-muted ml-2 font-mono text-[11px] tracking-wider">
-              {SCENARIO.titleEn}
-            </span>
+            <span className="text-fg-muted ml-2 text-xs">{SCENARIO.titleEn}</span>
           </h3>
           <p className="text-fg-secondary text-sm leading-relaxed">{SCENARIO.description}</p>
         </div>
@@ -275,7 +268,7 @@ export default function DecisionMatrix() {
               <button
                 key={frame}
                 onClick={() => handleFrameSwitch(frame)}
-                className={`flex items-center gap-2 border px-4 py-2 font-mono text-[11px] tracking-[0.18em] uppercase transition-all ${
+                className={`flex items-center gap-2 border px-4 py-2 text-xs transition-all ${
                   isActive ? "bg-bg-elevated" : "border-border-faint hover:border-fg-disabled/30"
                 }`}
                 style={{
@@ -305,7 +298,7 @@ export default function DecisionMatrix() {
           >
             <div className="mb-3">
               <p
-                className="font-mono text-[10px] tracking-[0.22em] uppercase"
+                className="text-xs"
                 style={{ color: currentFrame === "gain" ? "#22c55e" : "#ef4444" }}
               >
                 {currentFrame === "gain"
@@ -348,7 +341,7 @@ export default function DecisionMatrix() {
           >
             <button
               onClick={handleShowResults}
-              className="border-accent-purple/40 text-accent-purple hover:bg-accent-purple/10 border px-6 py-2.5 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors"
+              className="border-accent-purple/40 text-accent-purple hover:bg-accent-purple/10 border px-6 py-2.5 text-xs transition-colors"
             >
               查看对比分析
             </button>
@@ -365,16 +358,11 @@ export default function DecisionMatrix() {
               className="overflow-hidden"
             >
               <div className="border-accent-purple/20 bg-accent-purple/5 mt-6 border p-5">
-                <h4 className="text-fg-primary mb-3 font-mono text-[11px] tracking-[0.22em] uppercase">
-                  框架效应对比
-                </h4>
+                <h4 className="text-fg-primary mb-3 text-xs">框架效应对比</h4>
 
                 <div className="mb-4 grid grid-cols-2 gap-4">
                   <div className="border-border-faint bg-bg-near border p-3">
-                    <p
-                      className="mb-1 font-mono text-[10px] tracking-[0.18em]"
-                      style={{ color: "#22c55e" }}
-                    >
+                    <p className="mb-1 text-xs" style={{ color: "#22c55e" }}>
                       获益框架
                     </p>
                     <p className="text-fg-primary text-sm font-medium">
@@ -382,10 +370,7 @@ export default function DecisionMatrix() {
                     </p>
                   </div>
                   <div className="border-border-faint bg-bg-near border p-3">
-                    <p
-                      className="mb-1 font-mono text-[10px] tracking-[0.18em]"
-                      style={{ color: "#ef4444" }}
-                    >
+                    <p className="mb-1 text-xs" style={{ color: "#ef4444" }}>
                       损失框架
                     </p>
                     <p className="text-fg-primary text-sm font-medium">
@@ -404,9 +389,7 @@ export default function DecisionMatrix() {
                 </div>
 
                 <div className="border-border-faint border-t pt-3">
-                  <h5 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-                    核心发现
-                  </h5>
+                  <h5 className="text-fg-muted mb-2 text-xs">核心发现</h5>
                   <p className="text-fg-secondary text-sm leading-relaxed">
                     注意这两个问题的<strong className="text-fg-primary">期望值完全相同</strong>
                     ：确定救 200 人 = 确定死 400 人（因为总共 600 人）。
@@ -421,9 +404,7 @@ export default function DecisionMatrix() {
               </div>
 
               <div className="border-border-faint mt-4 border-t pt-4">
-                <h4 className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-                  理论背景
-                </h4>
+                <h4 className="text-fg-muted mb-2 text-xs">理论背景</h4>
                 <p className="text-fg-secondary text-sm leading-relaxed">
                   <strong className="text-fg-primary">前景理论</strong>
                   （Prospect Theory, Kahneman & Tversky, 1979）揭示了人类决策中的 两个关键特征：
@@ -438,7 +419,7 @@ export default function DecisionMatrix() {
               <div className="mt-4 text-center">
                 <button
                   onClick={handleReset}
-                  className="border-border-faint text-fg-muted hover:text-fg-primary hover:border-fg-disabled/50 border px-6 py-2.5 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors"
+                  className="border-border-faint text-fg-muted hover:text-fg-primary hover:border-fg-disabled/50 border px-6 py-2.5 text-xs transition-colors"
                 >
                   重新测试
                 </button>
@@ -448,9 +429,7 @@ export default function DecisionMatrix() {
         </AnimatePresence>
 
         <div className="border-border-faint mt-6 border-t pt-4 text-center">
-          <span className="text-fg-disabled font-mono text-[10px] tracking-[0.22em]">
-            {SCENARIO.reference}
-          </span>
+          <span className="text-fg-disabled text-xs">{SCENARIO.reference}</span>
         </div>
       </div>
     </div>

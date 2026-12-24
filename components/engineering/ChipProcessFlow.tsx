@@ -36,7 +36,6 @@ export function ChipProcessFlow() {
           <span className="text-fg-primary font-medium">为什么要这一步：</span>
           {active.why}
         </p>
-        <p className="text-fg-muted text-[13px] leading-relaxed">{active.not}</p>
       </article>
     </div>
   );

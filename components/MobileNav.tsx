@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { useModalDialog } from "./interaction/useModalDialog";
 import "./interaction/mobile-nav.css";
 import { Glyph } from "@/components/design/Glyph";
-import { currentNavLocation, EXPLORE_GROUP } from "./nav-data";
+import { currentNavLocation, EXPLORE_ITEMS } from "./nav-data";
 
 const loadAtlas = () => import("./chrome/AtlasGrid").then((m) => m.AtlasGrid);
 const AtlasGrid = dynamic(loadAtlas, { ssr: false });
@@ -165,7 +165,7 @@ export function MobileNav() {
               <AtlasGrid variant="sheet" onNavigate={closeMenu} />
               <h2 className="text-fg-muted mt-4 mb-1 px-1 text-xs">探索</h2>
               <ul className="m-0 grid list-none grid-cols-2 gap-1 p-0">
-                {EXPLORE_GROUP.sections[0]!.items.map((item) => {
+                {EXPLORE_ITEMS.map((item) => {
                   const current = currentNavLocation(pathname, item.href);
                   return (
                     <li key={item.href}>

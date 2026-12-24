@@ -223,15 +223,15 @@ function SingleWaveTab({ time }: { time: number }) {
 
       <div className="grid grid-cols-3 gap-3">
         <div className="border-fg-disabled/30 bg-bg-panel/50 rounded-lg border px-3 py-2">
-          <p className="text-fg-muted text-[10px]">波长 λ</p>
+          <p className="text-fg-muted text-xs">波长 λ</p>
           <p className="text-fg-primary font-mono text-sm">{wavelength.toFixed(1)} 图示单位</p>
         </div>
         <div className="border-fg-disabled/30 bg-bg-panel/50 rounded-lg border px-3 py-2">
-          <p className="text-fg-muted text-[10px]">周期 T</p>
+          <p className="text-fg-muted text-xs">周期 T</p>
           <p className="text-fg-primary font-mono text-sm">{period.toFixed(2)} s</p>
         </div>
         <div className="border-fg-disabled/30 bg-bg-panel/50 rounded-lg border px-3 py-2">
-          <p className="text-fg-muted text-[10px]">波速 v</p>
+          <p className="text-fg-muted text-xs">波速 v</p>
           <p className="text-fg-primary font-mono text-sm">{WAVE_SPEED} 图示单位/s</p>
         </div>
       </div>
@@ -538,7 +538,7 @@ function EMSpectrumTab() {
                 borderColor: b.color,
               }}
             >
-              <p className="text-[10px] font-medium" style={{ color: b.color }}>
+              <p className="text-xs font-medium" style={{ color: b.color }}>
                 {b.name}
               </p>
             </button>
@@ -560,11 +560,11 @@ function EMSpectrumTab() {
 
       <div className="grid grid-cols-2 gap-3">
         <div className="border-fg-disabled/30 bg-bg-panel/50 rounded-lg border px-3 py-2">
-          <p className="text-fg-muted text-[10px]">频率</p>
+          <p className="text-fg-muted text-xs">频率</p>
           <p className="text-fg-primary font-mono text-sm">{formatFreq(freq)}</p>
         </div>
         <div className="border-fg-disabled/30 bg-bg-panel/50 rounded-lg border px-3 py-2">
-          <p className="text-fg-muted text-[10px]">波长</p>
+          <p className="text-fg-muted text-xs">波长</p>
           <p className="text-fg-primary font-mono text-sm">{formatWavelength(wl)}</p>
         </div>
       </div>

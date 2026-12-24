@@ -12,7 +12,6 @@ export default function LessonsClient() {
   return (
     <PageWrapper
       load={loadLessons}
-      title="历史启示"
       fallbackHref="/human-history/reading/lessons"
       fallbackLabel="按主题阅读全部历史案例"
     />

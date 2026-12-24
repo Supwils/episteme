@@ -209,7 +209,7 @@ export function MoleculeViewer({
   }, [activate, pdbId]);
 
   return (
-    <figure className="my-6 overflow-hidden rounded-xl border border-white/10 bg-[#0b0b12]">
+    <figure className="my-6 overflow-hidden border border-white/10 bg-[#0b0b12]">
       <div className="relative w-full" style={{ height }}>
         <div
           ref={containerRef}
@@ -221,12 +221,9 @@ export function MoleculeViewer({
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
             <div className="text-sm text-white/70">
               <span className="font-semibold text-white/90">{title}</span>
-              <span className="ml-2 font-mono text-[11px] text-white/55">PDB {pdbId}</span>
+              <span className="ml-2 text-xs text-white/55">PDB {pdbId}</span>
             </div>
-            <div
-              role="status"
-              className={status === "idle" ? "sr-only" : "text-[13px] text-white/60"}
-            >
+            <div role="status" className={status === "idle" ? "sr-only" : "text-sm text-white/60"}>
               {status === "loading" && (
                 <div className="flex items-center gap-2">
                   <span
@@ -257,15 +254,15 @@ export function MoleculeViewer({
               data-script-only
               aria-disabled={status === "loading" || undefined}
               onClick={activate}
-              className="rounded-full px-4 py-2 text-[13px] font-semibold text-white transition-transform hover:-translate-y-0.5 aria-disabled:cursor-wait aria-disabled:opacity-60"
+              className="min-h-11 rounded px-4 text-sm font-semibold text-white aria-disabled:cursor-wait aria-disabled:opacity-60"
               style={{ background: `color-mix(in oklab, ${accent} 74%, #000)` }}
             >
-              {status === "error" ? "重试" : "查看 3D 结构 ▶"}
+              {status === "error" ? "重试" : "查看 3D 结构"}
             </button>
           </div>
         )}
       </div>
-      <figcaption className="border-t border-white/10 px-4 py-2 text-[11px] text-white/55">
+      <figcaption className="border-t border-white/10 px-4 py-2 text-xs text-white/55">
         实验测定的三维结构 · 数据来自{" "}
         <a href={`https://www.rcsb.org/structure/${pdbId}`} className="underline">
           RCSB Protein Data Bank（PDB {pdbId}）

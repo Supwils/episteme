@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
-import { AtlasBreadcrumb } from "@/components/world-cuisine/AtlasNavigation";
+import { AtlasBreadcrumb, AtlasHeading } from "@/components/world-cuisine/AtlasNavigation";
 import { CuisineList } from "@/components/world-cuisine/AtlasDirectory";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
 import styles from "@/components/world-cuisine/atlas.module.css";
 import {
   CUISINE_TITLE,
@@ -36,12 +37,9 @@ export default async function RegionPage({ params }: PageProps) {
   const region = getRegion(slug);
   if (!region) notFound();
   return (
-    <div className={styles.shell}>
+    <div className={`${PAGE_FRAME_CLASS} ${styles.shell}`}>
       <AtlasBreadcrumb items={[{ label: region.name }]} />
-      <header className={styles.pageHeading}>
-        <h1>{region.name}</h1>
-        <p className={styles.lede}>{region.description}</p>
-      </header>
+      <AtlasHeading title={region.name} description={region.description} />
       <section className={styles.section} aria-labelledby="regional-cuisines">
         <h2 id="regional-cuisines">菜系与饮食分区</h2>
         <CuisineList cuisines={getCuisinesInRegion(slug)} />

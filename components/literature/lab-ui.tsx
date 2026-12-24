@@ -3,7 +3,7 @@ import Link from "next/link";
 export function LiteratureDisclaimer() {
   return (
     <p className="text-fg-muted text-[13px]">
-      示意图用于分开情节、格律、流通与译文，不是作品排行，也不能代替原书。
+      图形经过简化，用来帮助理解。想体会作品本身，最好还是读原书。
     </p>
   );
 }

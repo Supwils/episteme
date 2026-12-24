@@ -1,11 +1,10 @@
 import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { getCaseStudyBySlug, getAllCaseStudies } from "@/subjects/economics/lib/mdx";
-import { CATEGORY_COLORS } from "@/subjects/economics/lib/constants";
+import { ECONOMICS_ACCENT } from "@/subjects/economics/lib/constants";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { TableOfContents } from "@/components/TableOfContents";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
-import Breadcrumb from "@/components/Breadcrumb";
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -32,7 +31,6 @@ export default async function CaseStudyDetailPage({
   const cs = getCaseStudyBySlug(slug);
   if (!cs) notFound();
 
-  const accent = CATEGORY_COLORS[cs.category] ?? "#c8a45a";
   const allCases = getAllCaseStudies();
   const currentIndex = allCases.findIndex((c) => c.slug === slug);
   const prev = currentIndex > 0 ? allCases[currentIndex - 1] : null;
@@ -43,16 +41,7 @@ export default async function CaseStudyDetailPage({
       backHref="/economics/case-studies"
       url={`/economics/case-studies/${slug}`}
       backLabel="← 返回案例列表"
-      breadcrumb={
-        <Breadcrumb
-          items={[
-            { label: "经济学", href: "/economics" },
-            { label: "案例研究", href: "/economics/case-studies" },
-            { label: cs.title },
-          ]}
-        />
-      }
-      accent={accent}
+      accent={ECONOMICS_ACCENT}
       eyebrow={cs.category}
       eyebrowMeta={[`${cs.year} 年`, cs.region]}
       title={cs.title}
@@ -63,9 +52,9 @@ export default async function CaseStudyDetailPage({
       tags={cs.tags}
       prev={prev ? { href: `/economics/case-studies/${prev.slug}`, title: prev.title } : null}
       next={next ? { href: `/economics/case-studies/${next.slug}`, title: next.title } : null}
-      sidebar={<TableOfContents accentColor="#e8b84a" />}
+      sidebar={<TableOfContents accentColor={ECONOMICS_ACCENT} />}
     >
-      <MarkdownRenderer domain="economics" content={cs.content} accentColor="#e8b84a" />
+      <MarkdownRenderer domain="economics" content={cs.content} accentColor={ECONOMICS_ACCENT} />
     </ArticleLayout>
   );
 }

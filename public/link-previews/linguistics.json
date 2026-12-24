@@ -1,7 +1,7 @@
 {
   "/linguistics/acquisition-and-mind/children-learn-language": {
     "t": "儿童怎样学会语言",
-    "e": "从识别、记忆、推广与产出区分学会一个词的不同证据，手算序列统计线索，比较互动、反馈、多语和自然手语经验，再说明习得理论与发展里程碑的适用范围。",
+    "e": "孩子说出第一个词以前，已经学了很多。本篇说明怎样判断一个词学会了没有，再看婴儿怎样利用声音的统计规律、场景和互动学习语言，以及多语、手语经历和发展里程碑应当怎样理解。",
     "d": "linguistics"
   },
   "/linguistics/acquisition-and-mind/first-language-acquisition": {
@@ -36,7 +36,7 @@
   },
   "/linguistics/acquisition-and-mind/reading-and-dyslexia": {
     "t": "阅读习得与读写困难",
-    "e": "口语是演化而来的能力，文字只有几千年历史；阅读要把左枕颞皮层改造为视觉词形区，读写困难也不是把字母看反，镜像书写在早期普遍存在。",
+    "e": "为什么会说话的孩子不一定会读书？口语可以自然学会，阅读却要靠教学，让大脑把文字和语音、意义对应起来。读写困难的主要问题也多在语音加工上，与“把字母看反”关系不大。",
     "d": "linguistics"
   },
   "/linguistics/acquisition-and-mind/second-language-acquisition": {
@@ -131,7 +131,7 @@
   },
   "/linguistics/history-typology-society/linguistic-typology": {
     "t": "语言类型学与跨语言共性",
-    "e": "类型学按具体特征比较语言结构，类型是剖面不是永久标签；结构相似不等于同祖，格林伯格式共性也必须先过抽样与接触两关。",
+    "e": "世界上的语言有哪些相似的结构，这些相似从哪里来？类型学按具体特征比较语言。本篇用格林伯格共性、WALS 语序地图和巴尔干语言联盟说明：结构相似不等于同祖，下结论前要先检查抽样与接触。",
     "d": "linguistics"
   },
   "/linguistics/history-typology-society/primitive-languages-myth": {
@@ -146,7 +146,12 @@
   },
   "/linguistics/methods-and-frontiers/computational-linguistics": {
     "t": "计算语言学与自然语言处理",
-    "e": "计算语言学把语言假说写成可执行的模型；分布思想来自哈里斯 1954 年与弗斯 1957 年，本篇从分词、词袋、分布式表示讲到注意力与预训练。",
+    "e": "怎样让计算机处理人的语言，又能从中学到什么关于语言的知识？本篇从分词、词袋、词向量讲到注意力与预训练，再说明为什么模型说得流畅、分数很高，仍不能直接当作理解语言的证据。",
+    "d": "linguistics"
+  },
+  "/linguistics/methods-and-frontiers/conversation-transcription-casebook": {
+    "t": "同一段接站电话，两份转写各自承诺了什么",
+    "e": "用一段虚构的接站电话比较纪要体和杰斐逊记号。括号里的十分之一秒、重叠起点和听不清的空白，各自允许追问不同的问题。",
     "d": "linguistics"
   },
   "/linguistics/methods-and-frontiers/corpus-annotation-and-agreement": {
@@ -166,12 +171,12 @@
   },
   "/linguistics/methods-and-frontiers/experimental-pragmatics": {
     "t": "实验语用学：含义如何被测量",
-    "e": "“一些学生通过了”通常被理解为“并非全部”，实验语用学用反应时、眼动、脑电和儿童行为检验这类含义是默认弹出还是语境推理；2004 年的同名论文集为领域命名。",
+    "e": "听到“一些学生通过了”，我们通常会理解成“不是全部”。这层没有明说的意思是自动出现的，还是听话人推算出来的？实验语用学用反应时、眼动、脑电和儿童实验寻找答案，本文介绍主要实验、争论和它们的限度。",
     "d": "linguistics"
   },
   "/linguistics/methods-and-frontiers/forensic-linguistics": {
     "t": "司法语言学：把语言当作证据",
-    "e": "司法语言学把语言当作证据，但不存在指纹式的“语言指纹”：作者归属只能在有限候选人中比较相对可能性，也没有验证过的语言特征能可靠识别说谎。",
+    "e": "司法语言学用语言学的方法分析与法律有关的语言，例如匿名信是谁写的、一份笔录是不是本人的原话、一条合同有几种读法。它不能像指纹那样锁定一个人，也没有可靠的语言特征能判断谁在说谎。",
     "d": "linguistics"
   },
   "/linguistics/methods-and-frontiers/language-documentation-ethics": {
@@ -191,17 +196,17 @@
   },
   "/linguistics/methods-and-frontiers/llm-and-linguistic-theory": {
     "t": "大语言模型与语言学理论",
-    "e": "“机器会说话了，乔姆斯基错了”把工程、实证与理论三个问题压成一个；大语言模型的意义在于把先天与习得、规则与统计之争变成可做实验的问题。",
+    "e": "“机器会说话了，乔姆斯基错了”把工程、实证与理论三个问题混成了一个。大语言模型的意义，在于让先天与习得、规则与统计这类老争论有一部分可以做实验了。",
     "d": "linguistics"
   },
   "/linguistics/methods-and-frontiers/multilingual-ai": {
     "t": "多语 AI、低资源语言与评测公平",
-    "e": "“支持一百种语言”不是能力结论：低资源描述的是基础设施而非语言，分词器会制造 token 税，乔希等人 2020 年显示研究高度集中在少数语言。",
+    "e": "一个模型宣称“支持一百种语言”，到底支持了什么？本篇从数据、分词、训练到评测逐层检查，说明低资源描述的是基础设施，分词差异怎样变成使用成本，以及怎样核对一项多语 AI 主张。",
     "d": "linguistics"
   },
   "/linguistics/methods-and-frontiers/speech-technology": {
     "t": "言语技术：机器如何听懂与说出语言",
-    "e": "语音识别难在连续语流没有词间静音、同一音位声学面目多变；本篇从 1952 年贝尔实验室只能识别十个数字的 Audrey，讲到隐马尔可夫模型与端到端模型。",
+    "e": "机器怎样把声音变成文字，又怎样把文字念出来？本文从 1952 年只能识别十个数字的 Audrey 讲起，依次说明隐马尔可夫模型、深度学习和语音合成，也讨论识别错误为什么在不同人群中分布不均。",
     "d": "linguistics"
   },
   "/linguistics/sounds-and-signs/acoustic-phonetics": {
@@ -236,7 +241,7 @@
   },
   "/linguistics/sounds-and-signs/phonemes-and-sound-systems": {
     "t": "音位与音系系统",
-    "e": "从送气对立和虚构四词表理解音位、变体与自然类，比较最小对立、分布、中和和感知证据，说明为何同一音位内部仍能听见细节，也不必只靠现成词对建立分析。",
+    "e": "普通话的“爸”和“怕”靠送气区别词义，英语 pin 与 spin 的送气差别却不能。从这里认识音位与变体，再用虚构词表、分布、中和与听辨实验，看音系学家怎样判断两个音是不是同一个音位。",
     "d": "linguistics"
   },
   "/linguistics/sounds-and-signs/phonetics-and-ipa": {
@@ -296,7 +301,7 @@
   },
   "/linguistics/words-sentences-meaning/lexicography": {
     "t": "词典学：词典是怎样编出来的",
-    "e": "词典是语言的记账簿而非官方档案，词典没收的词照样存在；本篇从 1604 年考德里的难词表、约翰逊的九年讲到默里与《牛津英语词典》的历史原则。",
+    "e": "词典里查不到的词，就不算词吗？本文从 1604 年考德里的难词表、约翰逊的词典讲到《牛津英语词典》和语料库，说明编者怎样收集证据、划分义项、撰写释义，也解释词典为什么常被当成语言的裁判。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/mini-language-analysis-workshop": {
@@ -311,32 +316,32 @@
   },
   "/linguistics/words-sentences-meaning/morphology": {
     "t": "形态学：词的内部结构",
-    "e": "从英语复数范式与词内层次理解形态，区分词位、词形、异形和异干，比较屈折、派生、汉语附着与非拼接结构，再检验生产性和计算模型的推广。",
+    "e": "英语复数为什么有三种读法，went 又为什么拆不开？从词形比较入手，认识语素、词位、屈折与派生，再看汉语、阿拉伯语的形态，以及一种构词规律能否推广到新词。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/pragmatics": {
     "t": "语用学：语境、意图与会话",
-    "e": "从归档误解与修复对话研究共同基础，比较指示、标量含意、预设和言语行为，说明轮次、礼貌与实验怎样提供证据，避免把推断、处理代价或模型机制绝对化。",
+    "e": "一句“这里有点冷”怎样变成请人关窗？从一次归档误解出发，介绍共同基础、指示、会话含意、预设、言语行为和对话修复，看语用学怎样寻找证据，说明听者为什么会这样理解。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/semantics": {
     "t": "语义学：表达如何承载意义",
-    "e": "用三名学生与两本书解释量词范围，用空集合和否定检验蕴涵，继续比较指称、词义、事件、模态与预设，让意义分析成为可由情境和反例核对的关系。",
+    "e": "“每个学生都读过一本书”说的是同一本，还是各读各的？从三名学生和两本书出发，介绍量词范围、蕴涵、指称、词义、事件、模态与预设，学会用具体情境和反例检验一句话的意思。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/stylistics": {
     "t": "文体学：风格作为选择的科学",
-    "e": "风格不是内容的包装，而是选择的结果：“他走了”“他去世了”指向同一件事却传达不同信息；本篇从俄国形式主义的陌生化讲到布拉格学派的前景化。",
+    "e": "“他走了”和“他去世了”说的是同一件事，传达的信息却不同，因为说话的人作了不同的选择。本篇从俄国形式主义的陌生化讲起，经过布拉格学派的前景化，一直讲到用统计方法辨认作者。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/syntax": {
     "t": "句法学：结构与依存",
-    "e": "用望远镜歧义与两种结构表示理解层级，比较成分测试、论元、长距离关系和可接受度证据，说明语法角色、规范、类型学与计算标注怎样分别参与句法分析。",
+    "e": "用望远镜歧义说明句子内部有层级，比较两种画结构的方法，再介绍成分测试、论元、长距离关系和可接受度实验，看句法学家怎样为一种结构分析寻找证据。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/translation-and-translatability": {
     "t": "翻译与可译性：语言强迫你说出的东西",
-    "e": "翻译不是换词，而是在两套不重合的范畴之间取舍：英语 blue 在俄语里必须选深蓝或浅蓝。不可译是局部的、可以具体指出的损失。",
+    "e": "语言切分世界的方式不同，翻译就要在两套不重合的范畴之间取舍：英语 blue 译成俄语，必须先选定深蓝还是浅蓝。所谓“不可译”，通常是局部的、可以具体指出的损失。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/when-an-answer-starts-before-the-question-ends": {
@@ -351,7 +356,7 @@
   },
   "/linguistics/words-sentences-meaning/words-and-sentences": {
     "t": "词如何组成句子",
-    "e": "句子不只是词排成一行，而是有层级：“我看见拿望远镜的人”有两种分组。英语关系从句在名词后，汉语用“的”放在名词前。",
+    "e": "句子不只是词排成一行，而是有层级：“咬死了猎人的狗”有两种分组。英语关系从句在名词后，汉语用“的”放在名词前。",
     "d": "linguistics"
   },
   "/linguistics/writing-systems/arabic-and-african-scripts": {

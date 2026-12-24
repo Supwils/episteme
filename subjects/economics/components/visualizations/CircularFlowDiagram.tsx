@@ -381,10 +381,7 @@ export function CircularFlowDiagram() {
                 className="inline-block h-2.5 w-2.5 rounded-full"
                 style={{ backgroundColor: selectedSector.color }}
               />
-              <span
-                className="font-mono text-xs tracking-wider uppercase"
-                style={{ color: selectedSector.color }}
-              >
+              <span className="text-xs" style={{ color: selectedSector.color }}>
                 {selectedSector.label}
               </span>
             </div>
@@ -403,7 +400,7 @@ export function CircularFlowDiagram() {
             </ul>
             <ul className="space-y-1">
               {selectedSector.details.map((detail, i) => (
-                <li key={i} className="text-fg-muted flex items-start gap-2 font-mono text-[11px]">
+                <li key={i} className="text-fg-muted flex items-start gap-2 text-xs">
                   <span style={{ color: selectedSector.color }} className="mt-0.5">
                     ›
                   </span>
@@ -420,19 +417,16 @@ export function CircularFlowDiagram() {
           className="border-border-faint bg-bg-elevated rounded-lg border p-4"
           style={{ borderLeftWidth: 3, borderLeftColor: "#d85a5a" }}
         >
-          <p
-            className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.2em] uppercase"
-            style={{ color: "#d85a5a" }}
-          >
+          <p className="text-fg-muted mb-2 text-xs" style={{ color: "#d85a5a" }}>
             漏出 Leakages
           </p>
           <div className="space-y-2">
             {LEAKAGES.map((l) => (
               <div key={l.label} className="flex items-center justify-between">
-                <span className="font-mono text-[11px]" style={{ color: l.color }}>
+                <span className="text-xs" style={{ color: l.color }}>
                   {l.label}
                 </span>
-                <span className="text-fg-muted font-mono text-[10px]">{l.value}</span>
+                <span className="text-fg-muted text-xs">{l.value}</span>
               </div>
             ))}
           </div>
@@ -441,19 +435,16 @@ export function CircularFlowDiagram() {
           className="border-border-faint bg-bg-elevated rounded-lg border p-4"
           style={{ borderLeftWidth: 3, borderLeftColor: "#6bae8a" }}
         >
-          <p
-            className="text-fg-muted mb-2 font-mono text-[10px] tracking-[0.2em] uppercase"
-            style={{ color: "#6bae8a" }}
-          >
+          <p className="text-fg-muted mb-2 text-xs" style={{ color: "#6bae8a" }}>
             注入 Injections
           </p>
           <div className="space-y-2">
             {INJECTIONS.map((l) => (
               <div key={l.label} className="flex items-center justify-between">
-                <span className="font-mono text-[11px]" style={{ color: l.color }}>
+                <span className="text-xs" style={{ color: l.color }}>
                   {l.label}
                 </span>
-                <span className="text-fg-muted font-mono text-[10px]">{l.value}</span>
+                <span className="text-fg-muted text-xs">{l.value}</span>
               </div>
             ))}
           </div>

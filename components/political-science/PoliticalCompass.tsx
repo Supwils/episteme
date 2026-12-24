@@ -49,12 +49,12 @@ export function PoliticalCompass() {
     <figure className="border-border-faint bg-bg-near my-8 border">
       <figcaption className="border-border-faint flex items-center justify-between gap-2 border-b px-4 py-2.5">
         <span
-          className="font-mono text-[10px] tracking-[0.22em] uppercase"
+          className="text-xs"
           style={{ color: `color-mix(in oklab, ${ACCENT} 42%, var(--color-fg-primary))` }}
         >
           政治光谱 · 交互
         </span>
-        <span className="text-fg-muted font-mono text-[10px]">两轴模型</span>
+        <span className="text-fg-muted text-xs">两轴模型</span>
       </figcaption>
 
       <div className="grid gap-6 p-4 sm:grid-cols-[1fr_220px] sm:p-6">
@@ -165,9 +165,7 @@ export function PoliticalCompass() {
             onChange={setSocial}
           />
           <div className="border-border-faint border-t pt-4">
-            <p className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-              你所在位置
-            </p>
+            <p className="text-fg-disabled text-xs">你所在位置</p>
             <p
               className="mt-1 text-lg font-semibold"
               style={{ color: `color-mix(in oklab, ${ACCENT} 42%, var(--color-fg-primary))` }}
@@ -204,9 +202,7 @@ function Slider({
 }) {
   return (
     <div>
-      <label className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-        {label}
-      </label>
+      <label className="text-fg-disabled text-xs">{label}</label>
       <input
         type="range"
         min={-10}
@@ -217,7 +213,7 @@ function Slider({
         className="mt-1.5 w-full accent-[#c25b5b]"
         aria-label={`${label}：${left} 到 ${right}`}
       />
-      <div className="text-fg-muted mt-0.5 flex justify-between text-[10px]">
+      <div className="text-fg-muted mt-0.5 flex justify-between text-xs">
         <span>{left}</span>
         <span>{right}</span>
       </div>

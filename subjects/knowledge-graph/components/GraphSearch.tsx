@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { clsx } from "clsx";
 import type { GraphNode as FullGraphNode } from "../data/types";
 import { DOMAIN_COLORS, nodeTypeLabel } from "../lib/constants";
@@ -59,7 +60,7 @@ export function GraphSearch({
 }: GraphSearchProps) {
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [activeNodeId, setActiveNodeId] = useState<string | null>(null);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = usePrefersReducedMotion();
   const inputRef = useRef<HTMLInputElement>(null);
   const listId = useId();
 

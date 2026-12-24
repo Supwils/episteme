@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import Link from "next/link";
 import { MentalHealthAccessLab } from "@/components/medicine/MentalHealthAccessLab";
 
@@ -10,19 +11,16 @@ export const metadata: Metadata = {
 
 export default function MentalHealthAccessPage() {
   return (
-    <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
-      <header className="mb-9 max-w-4xl">
-        <p className="text-accent-gold mb-3 font-mono text-[10px] tracking-[0.32em] uppercase">
-          medicine / mental health access
-        </p>
-        <h1 className="font-display text-fg-primary text-3xl leading-tight font-semibold sm:text-4xl">
-          心理健康服务可及性实验室
-        </h1>
-        <p className="text-fg-secondary mt-4 text-[15px] leading-relaxed">
+    <ToolPage
+      wide
+      domain="medicine"
+      title="心理健康服务可及性实验室"
+      description={
+        <>
           服务覆盖不是“有一家诊所”或“完成一次就诊”。从需要被识别，到进入服务、保持连续照护并获得有意义改善，每一步都会流失。本实验室把这条服务链变成可调整的教学模型。
-        </p>
-      </header>
-
+        </>
+      }
+    >
       <MentalHealthAccessLab />
 
       <section className="border-border-faint text-fg-secondary mt-10 grid gap-6 border-t pt-8 text-sm leading-relaxed md:grid-cols-3">
@@ -60,6 +58,6 @@ export default function MentalHealthAccessPage() {
           在知识图谱查看完整路线 →
         </Link>
       </nav>
-    </div>
+    </ToolPage>
   );
 }

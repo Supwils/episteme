@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import { MaterialsProfile } from "@/components/engineering/MaterialsProfile";
 import { EngineeringDisclaimer, LabLinks } from "@/components/engineering/lab-ui";
 import { withCanonicalPath } from "@/lib/article-canonical";
@@ -11,16 +12,15 @@ export const metadata: Metadata = withCanonicalPath("/engineering/materials-prof
 
 export default function MaterialsProfilePage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-          材料选择
-        </p>
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">材料性能剖面</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
+    <ToolPage
+      domain="engineering"
+      title="材料性能剖面"
+      description={
+        <>
           工程师很少问“哪种材料最好”，而问“在多重约束下哪一项指标先撞墙”。钢又刚又强但重；铝轻但更软；混凝土抗压便宜、抗拉几乎要靠钢筋；木材比强度高，却怕水和火。数字是公开等级的圆整值，日期口径见各条说明。
-        </p>
-      </header>
+        </>
+      }
+    >
       <MaterialsProfile />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
@@ -36,6 +36,6 @@ export default function MaterialsProfilePage() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

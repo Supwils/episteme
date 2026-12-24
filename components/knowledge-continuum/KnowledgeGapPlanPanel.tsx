@@ -52,9 +52,7 @@ export function KnowledgeGapPlanPanel({
     >
       <div className="border-border-faint grid gap-4 border-b px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.2em] uppercase">
-            prerequisite gap dag
-          </p>
+          <p className="text-fg-disabled text-xs">prerequisite gap dag</p>
           <h4
             ref={titleRef}
             id="knowledge-gap-plan-title"
@@ -63,7 +61,7 @@ export function KnowledgeGapPlanPanel({
           >
             {plan ? `通往“${plan.target.label}”的精确补缺路线` : "正在生成补缺路线"}
           </h4>
-          <p className="text-fg-muted mt-1 text-[10px] leading-5">
+          <p className="text-fg-muted mt-1 text-xs leading-5">
             路线沿图谱记录的前置关系生成，包含人工策展和图谱推断。推荐背景和相关语境不计入缺口。
           </p>
         </div>
@@ -82,7 +80,7 @@ export function KnowledgeGapPlanPanel({
                   aria-pressed={active}
                   title={duration.description}
                   onClick={() => onMinutesChange(duration.minutes)}
-                  className={`h-10 min-w-20 px-3 text-[10px] transition-colors motion-reduce:transition-none ${
+                  className={`h-10 min-w-20 px-3 text-xs transition-colors motion-reduce:transition-none ${
                     active ? "bg-fg-primary text-bg-base" : "text-fg-muted hover:text-fg-primary"
                   }`}
                 >
@@ -94,7 +92,7 @@ export function KnowledgeGapPlanPanel({
           <button
             type="button"
             onClick={onClose}
-            className="border-border-faint text-fg-muted hover:text-fg-primary h-10 border px-3 text-[10px]"
+            className="border-border-faint text-fg-muted hover:text-fg-primary h-10 border px-3 text-xs"
           >
             关闭路线
           </button>
@@ -117,25 +115,25 @@ export function KnowledgeGapPlanPanel({
         <div className={loading ? "opacity-60" : undefined} aria-busy={loading}>
           <div className="border-border-faint grid border-b sm:grid-cols-4">
             <div className="border-border-faint border-b px-4 py-4 sm:border-r sm:border-b-0 sm:px-6">
-              <p className="text-fg-disabled text-[9px]">未掌握前置</p>
+              <p className="text-fg-disabled text-xs">未掌握前置</p>
               <p className="text-fg-primary mt-1 font-mono text-lg">{plan.gapCount}</p>
             </div>
             <div className="border-border-faint border-b px-4 py-4 sm:border-r sm:border-b-0 sm:px-6">
-              <p className="text-fg-disabled text-[9px]">拓扑步骤</p>
+              <p className="text-fg-disabled text-xs">拓扑步骤</p>
               <p className="text-fg-primary mt-1 font-mono text-lg">{plan.steps.length}</p>
             </div>
             <div className="border-border-faint border-b px-4 py-4 sm:border-r sm:border-b-0 sm:px-6">
-              <p className="text-fg-disabled text-[9px]">依赖层数</p>
+              <p className="text-fg-disabled text-xs">依赖层数</p>
               <p className="text-fg-primary mt-1 font-mono text-lg">{layers.length}</p>
             </div>
             <div className="px-4 py-4 sm:px-6">
-              <p className="text-fg-disabled text-[9px]">时间预算</p>
+              <p className="text-fg-disabled text-xs">时间预算</p>
               <p className="text-fg-primary mt-1 font-mono text-lg">{plan.totalMinutes}m</p>
             </div>
           </div>
 
           {plan.knownBoundary.length > 0 ? (
-            <p className="border-border-faint text-fg-muted border-b px-4 py-3 text-[10px] leading-5 sm:px-6">
+            <p className="border-border-faint text-fg-muted border-b px-4 py-3 text-xs leading-5 sm:px-6">
               <span className="text-fg-secondary">已掌握边界：</span>
               {plan.knownBoundary.map((node) => node.label).join("、")}
             </p>
@@ -145,12 +143,12 @@ export function KnowledgeGapPlanPanel({
             <div className="border-border-faint border-b px-4 py-5 sm:px-6">
               <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="text-fg-muted text-[10px]">缺口依赖图</p>
-                  <p className="text-fg-disabled mt-1 text-[9px]">
+                  <p className="text-fg-muted text-xs">缺口依赖图</p>
+                  <p className="text-fg-disabled mt-1 text-xs">
                     从左向右推进；同列节点可以并行，箭头关系以“解锁”说明公开。
                   </p>
                 </div>
-                <span className="text-fg-disabled font-mono text-[9px]">
+                <span className="text-fg-disabled font-mono text-xs">
                   {plan.edges.length} 条硬依赖
                 </span>
               </div>
@@ -161,7 +159,7 @@ export function KnowledgeGapPlanPanel({
                 >
                   {layers.map(([layer, steps]) => (
                     <div key={layer} className="min-w-48">
-                      <p className="text-fg-disabled mb-2 font-mono text-[9px]">
+                      <p className="text-fg-disabled mb-2 font-mono text-xs">
                         {layer === layers.length ? "目标层" : `前置层 ${layer}`}
                       </p>
                       <div className="space-y-2">
@@ -176,15 +174,15 @@ export function KnowledgeGapPlanPanel({
                                 style={{ backgroundColor: step.domainColor }}
                                 aria-hidden="true"
                               />
-                              <span className="text-fg-primary text-[10px] leading-4">
+                              <span className="text-fg-primary text-xs leading-4">
                                 {step.label}
                               </span>
                             </div>
-                            <p className="text-fg-disabled mt-2 text-[9px]">
+                            <p className="text-fg-disabled mt-2 text-xs">
                               {step.domainLabel} · L{step.level}
                               {step.minutes > 0 ? ` · ${step.minutes}m` : null}
                             </p>
-                            <p className="text-fg-muted mt-2 text-[9px] leading-4">{step.reason}</p>
+                            <p className="text-fg-muted mt-2 text-xs leading-4">{step.reason}</p>
                           </div>
                         ))}
                       </div>
@@ -201,7 +199,7 @@ export function KnowledgeGapPlanPanel({
 
           {plan.steps.length > 0 ? (
             <div className="border-border-faint border-b px-4 py-5 sm:px-6">
-              <p className="text-fg-muted mb-3 text-[10px]">拓扑学习顺序</p>
+              <p className="text-fg-muted mb-3 text-xs">拓扑学习顺序</p>
               {deferredCount > 0 ? (
                 <p className="text-fg-secondary mb-3 text-xs">
                   本轮安排前 {scheduledCount} 步，余下 {deferredCount} 步仍属于完整路线。
@@ -213,17 +211,17 @@ export function KnowledgeGapPlanPanel({
                     key={step.id}
                     className="grid gap-3 py-3 sm:grid-cols-[32px_minmax(0,1fr)_auto] sm:items-start"
                   >
-                    <span className="text-fg-disabled font-mono text-[10px]">
+                    <span className="text-fg-disabled font-mono text-xs">
                       {String(step.order).padStart(2, "0")}
                     </span>
                     <div>
-                      <p className="text-fg-primary text-[11px]">
+                      <p className="text-fg-primary text-xs">
                         {step.label}{" "}
                         <span className="text-fg-disabled">· {step.evidenceLabel}</span>
                       </p>
-                      <p className="text-fg-muted mt-1 text-[10px] leading-5">{step.activity}</p>
+                      <p className="text-fg-muted mt-1 text-xs leading-5">{step.activity}</p>
                     </div>
-                    <div className="flex items-center gap-3 text-[9px]">
+                    <div className="flex items-center gap-3 text-xs">
                       <span className="text-fg-secondary font-mono">
                         {step.minutes > 0 ? `${step.minutes}m` : "本轮未排入"}
                       </span>
@@ -253,17 +251,17 @@ export function KnowledgeGapPlanPanel({
 
           {plan.contexts.length > 0 ? (
             <div className="px-4 py-5 sm:px-6">
-              <p className="text-fg-muted mb-3 text-[10px]">非阻塞背景</p>
+              <p className="text-fg-muted mb-3 text-xs">非阻塞背景</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 {plan.contexts.map((context) => (
                   <div
                     key={`${context.role}:${context.node.id}`}
                     className="border-border-faint border p-3"
                   >
-                    <p className="text-fg-primary text-[10px]">
+                    <p className="text-fg-primary text-xs">
                       {context.roleLabel} · {context.node.label}
                     </p>
-                    <p className="text-fg-muted mt-1 text-[9px] leading-4">{context.rationale}</p>
+                    <p className="text-fg-muted mt-1 text-xs leading-5">{context.rationale}</p>
                   </div>
                 ))}
               </div>

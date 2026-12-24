@@ -13,7 +13,7 @@ import {
   PHYSICS_EXPERIMENTS,
 } from "@/subjects/physics/lib/experiments";
 
-export const LAB_CATALOG_PATH = "/labs";
+export { LAB_CATALOG_PATH } from "./lab-catalog-path";
 export const LAB_CATALOG_TITLE = "互动实验";
 export const LAB_CATALOG_DESCRIPTION = "按学科寻找可操作的模型、模拟、实验和图解。";
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 export function SociologyLabDisclaimer() {
   return (
     <p className="text-fg-muted text-[13px]">
-      三格人数是示意队列，用来看同一出身的去向份额怎样一起变。它不是调查年份，不是转移概率的估计，也不给任何人打分、授信或预测。
+      这是一个简化模型，数字由公式算出，不来自真实调查，也不能用来预测某个人的将来。
     </p>
   );
 }

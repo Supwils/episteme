@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import { GridFlowSimulator } from "@/components/engineering/GridFlowSimulator";
 import { EngineeringDisclaimer, LabLinks } from "@/components/engineering/lab-ui";
 import { withCanonicalPath } from "@/lib/article-canonical";
@@ -11,13 +12,15 @@ export const metadata: Metadata = withCanonicalPath("/engineering/grid-flow", {
 
 export default function GridFlowPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">电网潮流模拟器</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
+    <ToolPage
+      domain="engineering"
+      title="电网潮流模拟器"
+      description={
+        <>
           在五个模拟节点之间调节出力和负荷。保持出力与负荷一致时，也可以停用一条模型线路，查看剩余线路的有功方向和负载率怎样重新分布。
-        </p>
-      </header>
+        </>
+      }
+    >
       <GridFlowSimulator />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">看清角差、线路和负载率</h2>
@@ -45,6 +48,6 @@ export default function GridFlowPage() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

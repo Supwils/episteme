@@ -116,9 +116,7 @@ export function FractalExplorer() {
       <h3 className="font-display text-fg-primary mb-1 text-lg font-semibold tracking-tight">
         谢尔宾斯基三角形
       </h3>
-      <p className="text-fg-muted mb-4 font-mono text-[11px] tracking-[0.12em]">
-        Sierpinski Triangle — 迭代构造
-      </p>
+      <p className="text-fg-muted mb-4 text-xs">Sierpinski Triangle — 迭代构造</p>
 
       <div className="flex flex-col gap-6 lg:flex-row">
         <div className="flex-1">
@@ -178,7 +176,7 @@ export function FractalExplorer() {
 
         <div className="flex w-full flex-col gap-4 lg:w-72">
           <div>
-            <label className="text-fg-secondary mb-2 flex items-center justify-between font-mono text-[11px] tracking-[0.12em]">
+            <label className="text-fg-secondary mb-2 flex items-center justify-between text-xs">
               <span>迭代深度</span>
               <span className="text-accent-indigo font-semibold">{maxDepth}</span>
             </label>
@@ -191,7 +189,7 @@ export function FractalExplorer() {
               className="accent-accent-indigo w-full"
               aria-label="迭代深度滑块"
             />
-            <div className="text-fg-disabled mt-1 flex justify-between font-mono text-[9px]">
+            <div className="text-fg-disabled mt-1 flex justify-between text-xs">
               <span>0</span>
               <span>2</span>
               <span>4</span>
@@ -201,9 +199,7 @@ export function FractalExplorer() {
           </div>
 
           <div className="border-border-faint bg-bg-elevated space-y-3 border p-4">
-            <h4 className="text-fg-primary font-mono text-[10px] tracking-[0.22em] uppercase">
-              统计数据
-            </h4>
+            <h4 className="text-fg-primary text-xs">统计数据</h4>
             <div className="space-y-2">
               <StatRow label="三角形数量" value={triangleCount.toLocaleString()} />
               <StatRow label="迭代深度" value={String(maxDepth)} />
@@ -218,19 +214,17 @@ export function FractalExplorer() {
           </div>
 
           <div className="border-border-faint bg-bg-elevated border p-4">
-            <h4 className="text-fg-primary mb-2 font-mono text-[10px] tracking-[0.22em] uppercase">
-              维数公式
-            </h4>
+            <h4 className="text-fg-primary mb-2 text-xs">维数公式</h4>
             <p className="text-accent-cyan font-mono text-sm">dim = log(N) / log(1/r)</p>
-            <p className="text-fg-muted mt-1 font-mono text-[11px]">= log(3) / log(2) ≈ 1.585</p>
-            <p className="text-fg-disabled mt-2 text-[12px] leading-relaxed">
+            <p className="text-fg-muted mt-1 text-xs">= log(3) / log(2) ≈ 1.585</p>
+            <p className="text-fg-disabled mt-2 text-sm leading-relaxed">
               介于一维（线）和二维（面）之间，描述分形填充空间的程度。
             </p>
           </div>
 
           <button
             onClick={() => setShowSelfSimilarity((prev) => !prev)}
-            className={`border px-4 py-2.5 font-mono text-[11px] tracking-[0.12em] transition-all duration-200 ${
+            className={`min-h-11 border px-4 py-2.5 text-sm transition-colors ${
               showSelfSimilarity
                 ? "border-amber-500/50 bg-amber-500/10 text-amber-400"
                 : "border-border-faint text-fg-secondary hover:border-fg-disabled/30 hover:bg-bg-elevated"
@@ -241,15 +235,13 @@ export function FractalExplorer() {
 
           {maxDepth >= 2 && (
             <div>
-              <p className="text-fg-disabled mb-2 font-mono text-[10px] tracking-[0.12em]">
-                高亮深度层
-              </p>
+              <p className="text-fg-disabled mb-2 text-xs">高亮深度层</p>
               <div className="flex flex-wrap gap-1.5">
                 {Array.from({ length: maxDepth + 1 }, (_, i) => (
                   <button
                     key={i}
                     onClick={() => setHighlightDepth(highlightDepth === i ? null : i)}
-                    className={`h-7 w-7 border font-mono text-[10px] transition-all ${
+                    className={`h-11 w-11 border text-sm tabular-nums transition-colors ${
                       highlightDepth === i
                         ? "border-fg-primary bg-fg-primary/10 text-fg-primary"
                         : "border-border-faint text-fg-muted hover:border-fg-disabled/30"
@@ -270,10 +262,8 @@ export function FractalExplorer() {
 
           {showSelfSimilarity && (
             <div className="border border-amber-500/20 bg-amber-500/5 p-4">
-              <p className="font-mono text-[10px] tracking-[0.12em] text-amber-400 uppercase">
-                自相似性
-              </p>
-              <p className="text-fg-secondary mt-1 text-[12px] leading-relaxed">
+              <p className="text-xs text-amber-400">自相似性</p>
+              <p className="text-fg-secondary mt-1 text-sm leading-relaxed">
                 {hasSelfSimilarCopy
                   ? "高亮部分（顶部的子三角形）是整幅图缩小到 1/2 的副本：把它放大 2 倍，就得到上一次迭代的整幅图；迭代无限进行下去，它与整体完全相同。这是分形的核心特征。"
                   : "迭代深度为 0 时只有一个三角形，还没有缩小的副本。把迭代深度调到 1 以上再看。"}
@@ -297,9 +287,9 @@ function StatRow({
 }) {
   return (
     <div className="flex items-center justify-between">
-      <span className="text-fg-disabled font-mono text-[10px] tracking-[0.08em]">{label}</span>
+      <span className="text-fg-disabled text-xs">{label}</span>
       <span
-        className={`font-mono text-[12px] ${accent ? "text-fg-primary font-semibold" : "text-fg-secondary"}`}
+        className={`text-sm tabular-nums ${accent ? "text-fg-primary font-semibold" : "text-fg-secondary"}`}
       >
         {value}
       </span>

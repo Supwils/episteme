@@ -94,7 +94,7 @@ const THEORIES: EthicalTheory[] = [
     y: 250,
     color: "#e5c07b",
     brief: "自由选择与责任——人被判定为自由，必须为自己的选择负责。",
-    thinkers: ["萨特 Sartre", "加缪 Camus", "波伏娃 de Beauvoir"],
+    thinkers: ["萨特 Sartre", "加缪 Camus", "波伏瓦 de Beauvoir"],
     strengths: ["强调个人责任", "拒绝借口", "直面自由"],
     weaknesses: ["可能导向虚无", "缺乏共同标准", "过度个人主义"],
     trolleyVerdict: '你自己选择，并承担全部责任。没有"正确答案"可以躲在后面。',
@@ -353,10 +353,7 @@ function DetailPanel({ theory, showTrolley, onClose, onToggleTrolley }: DetailPa
       <div className="mb-2 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="h-3 w-0.5 rounded-full" style={{ backgroundColor: theory.color }} />
-          <span
-            className="font-mono text-[9px] tracking-[0.22em] uppercase"
-            style={{ color: theory.color }}
-          >
+          <span className="text-xs" style={{ color: theory.color }}>
             {theory.nameEn}
           </span>
         </div>
@@ -382,14 +379,12 @@ function DetailPanel({ theory, showTrolley, onClose, onToggleTrolley }: DetailPa
       <p className="text-fg-secondary mt-1 text-sm leading-relaxed">{theory.brief}</p>
 
       <div className="mt-3">
-        <p className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">
-          关键思想家
-        </p>
+        <p className="text-fg-disabled text-xs">关键思想家</p>
         <div className="mt-1 flex flex-wrap gap-1.5">
           {theory.thinkers.map((t) => (
             <span
               key={t}
-              className="border-fg-disabled/30 text-fg-muted border px-2 py-0.5 font-mono text-[9px] tracking-[0.08em]"
+              className="border-fg-disabled/30 text-fg-muted border px-2 py-0.5 text-xs"
             >
               {t}
             </span>
@@ -399,20 +394,20 @@ function DetailPanel({ theory, showTrolley, onClose, onToggleTrolley }: DetailPa
 
       <div className="mt-3 grid grid-cols-2 gap-3">
         <div>
-          <p className="text-accent-sage font-mono text-[9px] tracking-[0.18em] uppercase">优势</p>
+          <p className="text-accent-sage text-xs">优势</p>
           <ul className="mt-1 space-y-0.5">
             {theory.strengths.map((s) => (
-              <li key={s} className="text-fg-secondary text-[11px] leading-snug">
+              <li key={s} className="text-fg-secondary text-xs leading-snug">
                 + {s}
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.18em] uppercase">局限</p>
+          <p className="text-fg-disabled text-xs">局限</p>
           <ul className="mt-1 space-y-0.5">
             {theory.weaknesses.map((w) => (
-              <li key={w} className="text-fg-secondary text-[11px] leading-snug">
+              <li key={w} className="text-fg-secondary text-xs leading-snug">
                 - {w}
               </li>
             ))}
@@ -430,9 +425,7 @@ function DetailPanel({ theory, showTrolley, onClose, onToggleTrolley }: DetailPa
             className="overflow-hidden"
           >
             <div className="border-border-faint mt-3 border-t pt-3">
-              <p className="text-accent-gold font-mono text-[9px] tracking-[0.18em] uppercase">
-                电车难题立场
-              </p>
+              <p className="text-accent-gold text-xs">电车难题立场</p>
               <p className="text-fg-primary mt-1 text-sm leading-relaxed">
                 {theory.trolleyVerdict}
               </p>
@@ -445,7 +438,7 @@ function DetailPanel({ theory, showTrolley, onClose, onToggleTrolley }: DetailPa
         <button
           type="button"
           onClick={onToggleTrolley}
-          className="border-accent-gold/30 text-accent-gold hover:bg-accent-gold/10 touch-target cursor-pointer border px-3 py-1.5 font-mono text-[10px] tracking-wider uppercase transition-colors"
+          className="border-accent-gold/30 text-accent-gold hover:bg-accent-gold/10 touch-target cursor-pointer border px-3 py-1.5 text-xs transition-colors"
         >
           {showTrolley ? "隐藏" : "道德困境"}
         </button>
@@ -544,10 +537,7 @@ function TrolleyOverlay({ onClose }: TrolleyOverlayProps) {
             <div key={theory.id} className="border-border-faint bg-bg-panel rounded-lg border p-3">
               <div className="mb-1 flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full" style={{ backgroundColor: theory.color }} />
-                <span
-                  className="font-mono text-[10px] font-semibold tracking-wide"
-                  style={{ color: theory.color }}
-                >
+                <span className="text-xs font-semibold" style={{ color: theory.color }}>
                   {theory.name}
                 </span>
               </div>
@@ -630,13 +620,10 @@ export default function EthicsSpectrum() {
                 if (!t) return null;
                 return (
                   <>
-                    <p
-                      className="font-mono text-[10px] font-semibold tracking-wide"
-                      style={{ color: t.color }}
-                    >
+                    <p className="text-xs font-semibold" style={{ color: t.color }}>
                       {t.name}
                     </p>
-                    <p className="text-fg-secondary mt-0.5 text-[11px] leading-snug">{t.brief}</p>
+                    <p className="text-fg-secondary mt-0.5 text-xs leading-snug">{t.brief}</p>
                   </>
                 );
               })()}
@@ -668,7 +655,7 @@ export default function EthicsSpectrum() {
               key={t.id}
               type="button"
               onClick={() => handleDotClick(t.id)}
-              className="cursor-pointer border px-2.5 py-1 font-mono text-[10px] tracking-wider transition-all"
+              className="cursor-pointer border px-2.5 py-1 text-xs transition-all"
               style={{
                 borderColor: selectedId === t.id ? t.color : "var(--color-border-faint)",
                 backgroundColor: selectedId === t.id ? `${t.color}15` : "transparent",
@@ -682,7 +669,7 @@ export default function EthicsSpectrum() {
         <button
           type="button"
           onClick={() => setShowTrolleyOverlay(true)}
-          className="border-accent-gold/30 text-accent-gold hover:bg-accent-gold/10 touch-target shrink-0 cursor-pointer border px-4 py-2 font-mono text-[10px] tracking-wider uppercase transition-colors"
+          className="border-accent-gold/30 text-accent-gold hover:bg-accent-gold/10 touch-target shrink-0 cursor-pointer border px-4 py-2 text-xs transition-colors"
         >
           道德困境
         </button>

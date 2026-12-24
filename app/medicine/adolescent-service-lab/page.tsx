@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import Link from "next/link";
 import { AdolescentServicePortfolioLab } from "@/components/medicine/AdolescentServicePortfolioLab";
 import { ADOLESCENT_MENTAL_HEALTH_TOUR } from "@/subjects/knowledge-graph/data/adolescent-mental-health-tour";
@@ -42,19 +43,16 @@ const serviceGraphHref = buildTourUrl(
 
 export default function AdolescentServiceLabPage() {
   return (
-    <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
-      <header className="mb-9 max-w-4xl">
-        <p className="text-accent-gold mb-3 font-mono text-[10px] tracking-[0.3em] uppercase">
-          medicine / adolescent service portfolio
-        </p>
-        <h1 className="font-display text-fg-primary text-3xl leading-tight font-semibold sm:text-4xl">
-          青少年学校与社区服务方案实验室
-        </h1>
-        <p className="text-fg-secondary mt-4 text-[15px] leading-relaxed">
+    <ToolPage
+      wide
+      domain="medicine"
+      title="青少年学校与社区服务方案实验室"
+      description={
+        <>
           一个地区可以开设很多心理健康项目，却仍没有形成一条可进入、能接收、会跟进的服务路径。本实验把学校环境、早期支持、校外触达、适龄入口、临床能力和连续导航放进同一张决策桌，观察预算与假设如何改变系统结构。
-        </p>
-      </header>
-
+        </>
+      }
+    >
       <AdolescentServicePortfolioLab />
 
       <section className="border-border-faint text-fg-secondary mt-10 grid gap-6 border-t pt-8 text-sm leading-relaxed md:grid-cols-3">
@@ -119,6 +117,6 @@ export default function AdolescentServiceLabPage() {
           转到有效覆盖级联 →
         </Link>
       </nav>
-    </div>
+    </ToolPage>
   );
 }

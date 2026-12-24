@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { spaceGrotesk, plexMono } from "./fonts";
-import { DomainHeader } from "@/components/chrome/DomainHeader";
-import { PageTransition } from "../../components/PageTransition";
+import { DomainShell } from "@/components/chrome/DomainShell";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
@@ -28,11 +27,11 @@ export const viewport: Viewport = {
 
 export default function CosmologyLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${spaceGrotesk.variable} ${plexMono.variable} cosmology-root`}>
-      <DomainHeader subject="cosmology" />
-      <div data-skip-target tabIndex={-1} className="focus:outline-none">
-        <PageTransition>{children}</PageTransition>
-      </div>
-    </div>
+    <DomainShell
+      subject="cosmology"
+      className={`cosmology-root ${spaceGrotesk.variable} ${plexMono.variable}`}
+    >
+      {children}
+    </DomainShell>
   );
 }

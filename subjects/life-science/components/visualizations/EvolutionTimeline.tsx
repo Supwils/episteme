@@ -385,7 +385,7 @@ function CategoryButton({
       aria-pressed={active}
       onClick={onClick}
       className={
-        "focus-visible:outline-accent-green flex min-h-9 items-center gap-1.5 border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-2.5 " +
+        "focus-visible:outline-accent-green flex min-h-11 items-center gap-1.5 border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-2.5 " +
         (active
           ? "border-accent-green/60 bg-accent-green/10 text-fg-primary"
           : "border-border-faint text-fg-secondary hover:text-fg-primary")
@@ -461,7 +461,7 @@ function EventPreview({
       )}
       <Link
         href={"/life-science/timeline/" + event.id}
-        className="text-accent-green focus-visible:outline-accent-green mt-3 inline-flex min-h-9 items-center font-medium underline-offset-4 hover:underline focus-visible:outline-2"
+        className="text-accent-green focus-visible:outline-accent-green mt-3 inline-flex min-h-11 items-center font-medium underline-offset-4 hover:underline focus-visible:outline-2"
       >
         阅读事件详情{" "}
         <span aria-hidden="true" className="ml-1">

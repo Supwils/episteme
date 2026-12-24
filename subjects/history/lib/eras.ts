@@ -116,7 +116,10 @@ export const ERAS: EraDetail[] = [
     color: "#C8A951",
     icon: "mdi:temple-hindu",
     highlights: ["帝国崛起", "轴心时代", "文字成熟", "宗教诞生", "丝绸之路", "法治萌芽"],
-    quote: { text: "吾爱吾师，吾更爱真理。", author: "亚里士多德" },
+    quote: {
+      text: "求知是人的本性。",
+      author: "亚里士多德《形而上学》第一卷第一章（980a）",
+    },
     keyFigures: ["孔子", "苏格拉底", "释迦牟尼", "秦始皇", "凯撒", "亚历山大大帝"],
     keyEvents: ["埃及统一", "秦统一六国", "罗马帝国", "丝绸之路开通", "轴心时代"],
     achievements: [
@@ -185,7 +188,10 @@ export const ERAS: EraDetail[] = [
       "伊斯兰黄金时代",
       "四大发明传播",
     ],
-    quote: { text: "知识虽远在中国，亦当求之。", author: "阿拉伯谚语" },
+    quote: {
+      text: "以铜为镜，可以正衣冠；以古为镜，可以知兴替；以人为镜，可以明得失。",
+      author: "唐太宗，见吴兢《贞观政要·任贤》",
+    },
     keyFigures: ["唐太宗", "成吉思汗", "穆罕默德", "伊本·西那", "曼萨·穆萨", "郑和"],
     keyEvents: ["唐朝建立", "阿拔斯王朝", "宋朝建立", "十字军东征", "蒙古帝国", "黑死病"],
     achievements: [
@@ -247,7 +253,10 @@ export const ERAS: EraDetail[] = [
     color: "#1E3A5F",
     icon: "mdi:sail-boat",
     highlights: ["大航海时代", "科学革命", "启蒙运动", "殖民扩张", "宗教改革", "文艺复兴"],
-    quote: { text: "我思故我在。", author: "笛卡尔" },
+    quote: {
+      text: "我思故我在。",
+      author: "笛卡尔《谈谈方法》第四部分（1637 年）",
+    },
     keyFigures: ["达芬奇", "牛顿", "哥伦布", "伽利略", "洛克", "伏尔泰", "卢梭"],
     keyEvents: [
       "古腾堡印刷术",
@@ -319,7 +328,7 @@ export const ERAS: EraDetail[] = [
     highlights: ["工业革命", "帝国主义", "两次大战", "民族觉醒", "共产主义", "核武器"],
     quote: {
       text: "哲学家们只是用不同的方式解释世界，而问题在于改变世界。",
-      author: "卡尔·马克思",
+      author: "卡尔·马克思《关于费尔巴哈的提纲》第十一条（1845 年）",
     },
     keyFigures: ["拿破仑", "爱因斯坦", "马克思", "达尔文", "居里夫人", "毛泽东", "图灵"],
     keyEvents: ["海地独立", "鸦片战争", "明治维新", "一战爆发", "十月革命", "二战爆发"],
@@ -383,8 +392,8 @@ export const ERAS: EraDetail[] = [
     icon: "mdi:earth",
     highlights: ["冷战对峙", "信息时代", "全球化", "AI革命", "中国崛起", "气候变化"],
     quote: {
-      text: "我们是能够终结贫困的第一代人，也是能够遏止气候变化的最后一代人。",
-      author: "潘基文",
+      text: "我们是能够终结贫困的第一代人，也是能够避免气候变化最坏影响的最后一代人。",
+      author: "潘基文（时任联合国秘书长），2015 年 2 月 26 日在巴拉圭国会的演讲",
     },
     keyFigures: ["毛泽东", "邓小平", "曼德拉", "马丁·路德·金", "乔布斯", "屠呦呦"],
     keyEvents: [
@@ -455,7 +464,10 @@ export const ERAS: EraDetail[] = [
     color: "#00897B",
     icon: "mdi:rocket-launch",
     highlights: ["AGI时代", "碳中和", "火星殖民", "基因编辑", "量子计算", "星际文明"],
-    quote: { text: "预测未来的最好方式是创造它。", author: "艾伦·凯" },
+    quote: {
+      text: "预测未来的最好方式，就是把它发明出来。",
+      author: "艾伦·凯，据其自述始用于 1971 年",
+    },
     keyFigures: ["马斯克"],
     keyEvents: [
       "通用人工智能（AGI）预期",

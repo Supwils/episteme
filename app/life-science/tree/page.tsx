@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { withCanonicalPath } from "@/lib/article-canonical";
+import { PageHeader } from "@/components/chrome/PageHeader";
+import { PAGE_FRAME_CLASS } from "@/components/chrome/page-frame";
 import { PhylogeneticTree } from "@/subjects/life-science/components/PhylogeneticTree";
 import { treeSelectionHref, type CladeId } from "@/subjects/life-science/lib/phylogeny";
 import { getAllDomains } from "@/subjects/life-science/lib/tree-data";
@@ -28,15 +30,12 @@ export default async function TreePage({
 }) {
   const { model, node } = await searchParams;
   return (
-    <div className="mx-auto w-full max-w-[90rem] min-w-0 px-5 py-10 sm:px-10 sm:py-16 lg:px-16">
-      <header className="border-border-faint mb-8 border-b pb-8 sm:mb-12">
-        <h1 className="font-display text-fg-primary text-[2.4rem] leading-tight tracking-tight md:text-[3.2rem]">
-          生命<em className="text-accent-green italic">之树</em>
-        </h1>
-        <p className="text-fg-secondary mt-3 max-w-2xl text-sm leading-relaxed">
-          沿着共同祖先查看代表性类群。打开一条分支，可以读对应的化石、细胞或分子证据。
-        </p>
-      </header>
+    <div className={PAGE_FRAME_CLASS}>
+      <PageHeader
+        domain="life-science"
+        title="生命之树"
+        description="从共同祖先出发，看各个类群怎样分开。打开一条分支，可以读到对应的化石、细胞或分子证据。"
+      />
 
       <nav className="mb-8" aria-label="按问题定位类群">
         <ul role="list" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">

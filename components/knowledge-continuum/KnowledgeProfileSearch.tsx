@@ -64,7 +64,7 @@ export function KnowledgeProfileSearch({
 
   return (
     <div className="relative">
-      <label htmlFor={`${id}-input`} className="text-fg-muted mb-1.5 block text-[10px]">
+      <label htmlFor={`${id}-input`} className="text-fg-muted mb-1.5 block text-xs">
         搜索并确认你已经理解的节点
       </label>
       <input
@@ -164,13 +164,11 @@ export function KnowledgeProfileSearch({
                   />
                   <span className="min-w-0 flex-1">
                     <span className="text-fg-primary block truncate text-xs">{result.label}</span>
-                    <span className="text-fg-muted mt-0.5 block truncate text-[10px]">
+                    <span className="text-fg-muted mt-0.5 block truncate text-xs">
                       {result.domainLabel} · L{result.level} · {result.anchorLabel}
                     </span>
                   </span>
-                  <span className="text-fg-disabled text-[9px]">
-                    {mastered ? "已确认" : "确认"}
-                  </span>
+                  <span className="text-fg-disabled text-xs">{mastered ? "已确认" : "确认"}</span>
                 </button>
               );
             })

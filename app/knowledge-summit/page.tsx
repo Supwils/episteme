@@ -22,11 +22,10 @@ export default function KnowledgeSummitPage() {
       <header className="summit-header">
         <h1>格致山</h1>
         <p>
-          二十二个学科围成一圈。半径是认知层级：山脚是直觉启蒙，山顶是综合前沿。从上往下看，这座山就是首页的星盘。
+          全站文章堆成了一座山：二十二个学科围成一圈，越往山顶，内容越深。每个点是一篇文章，拖动可以转动，点一下就能打开。
         </p>
         <p>
-          窄屏先停在平面图上，立体图要自己打开。没有脚本时，从下面的学科页往下读。
-          <Link href="/knowledge-graph">网络视图</Link>
+          想看文章之间怎样互相联系，可以打开<Link href="/knowledge-graph">知识图谱</Link>。
         </p>
       </header>
       <SummitStage revision={summitRevision}>

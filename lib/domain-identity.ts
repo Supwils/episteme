@@ -8,7 +8,8 @@ interface DomainIdentity {
   titleEn: string;
   description: string;
   stats: string;
-  question?: string;
+  /** The landing headline: one question a newcomer would actually ask. */
+  question: string;
   learningLabel: string;
 }
 
@@ -16,6 +17,7 @@ interface DomainIdentity {
 export const DOMAIN_IDENTITIES = [
   {
     id: "universe-physics",
+    question: "苹果落地和星球运转，为什么遵循同一套规律？",
     cluster: "cosmos-nature",
     title: "物理学",
     titleEn: "Physics",
@@ -27,44 +29,48 @@ export const DOMAIN_IDENTITIES = [
   },
   {
     id: "cosmology",
+    question: "宇宙有多大，从哪里来，又会走向哪里？",
     cluster: "cosmos-nature",
     title: "宇宙学",
     titleEn: "Cosmology",
     description:
-      "从可见宇宙的整体结构出发，沿尺度由大到小展开：超星系团、星系群、太阳系、行星与天体。跨尺度的平滑动画下钻与科学准确的位置关系。",
+      "从可见宇宙的整体结构出发，由大到小依次看：超星系团、星系群、太阳系、行星与天体。可以一层层放大，看清它们之间的位置关系。",
     stats: "从可观测宇宙到地球",
     graphId: "cosmology",
     learningLabel: "宇宙学",
   },
   {
     id: "human-history",
+    question: "一万多年里，人类怎样走到了今天？",
     cluster: "history-civilization",
     title: "人类历史",
     titleEn: "Human History",
     description:
-      "从公元前10000年到公元2025年，覆盖全球六大洲。时间线、知识图谱、关系图谱、世界地图，以及历史人物与知识库文章。",
+      "从公元前一万年到今天，覆盖全球六大洲。可以沿时间线、关系图和世界地图浏览，也可以读历史人物与专题文章。",
     stats: "时间线 · 事件 · 人物 · 知识库 · 地图",
     graphId: "history",
     learningLabel: "人类历史",
   },
   {
     id: "religion",
+    question: "人们为什么信仰，信仰又怎样改变生活？",
     cluster: "history-civilization",
     title: "宗教学",
     titleEn: "Religion Studies",
     description:
-      "从制度、文本与比较进入宗教——神圣与凡俗、经典与正典、宗教与社会、世俗化之争。描述人类如何组织神圣，不替任何传统认信。",
+      "仪式、神话、经典和教团是怎样形成的，不同传统之间有哪些相同与不同，现代社会里宗教又发生了什么变化。这里只作描述与比较，不评判任何信仰。",
     stats: "基础 · 历史 · 经典 · 比较 · 社会 · 世俗化",
     graphId: "religion",
     learningLabel: "宗教学",
   },
   {
     id: "anthropology",
+    question: "同样是人，为什么活出了这么多不同的样子？",
     cluster: "history-civilization",
     title: "人类学与考古",
     titleEn: "Anthropology & Archaeology",
     description:
-      "从亲属、物质文化与考古记录进入人类差异——民族志方法、史前年代、交换与遗产。描述群体如何组织生活与遗存，不写田野采集手册。",
+      "从家庭称呼、日常器物到地下遗址，看不同的人群怎样组织生活，考古学家又怎样从残片里读出几千年前的事。",
     stats: "文化 · 亲属 · 物质 · 史前 · 伦理 · 遗产",
     graphId: "anthropology",
     learningLabel: "人类学与考古",
@@ -75,47 +81,49 @@ export const DOMAIN_IDENTITIES = [
     cluster: "humanities-arts",
     title: "哲学思想",
     titleEn: "Philosophy",
-    description:
-      "探寻存在、知识与价值的根本问题。从古希腊到当代，梳理哲学家、流派与思想的脉络。文字驱动的知识图谱。",
+    description: "探寻存在、知识与价值的根本问题。从古希腊到当代，梳理哲学家、流派与思想的脉络。",
     stats: "哲学家 · 流派 · 主义 · 思想实验 · 大问题",
     graphId: "philosophy",
     learningLabel: "哲学",
   },
   {
     id: "arts",
+    question: "一件作品为什么打动人，我们又该怎样看它？",
     cluster: "humanities-arts",
     title: "艺术、建筑与美学",
     titleEn: "Arts, Architecture & Aesthetics",
     description:
-      "从观看、材料与制作进入全球视觉文化——颜色如何作用于眼睛，风格如何在历史中形成，博物馆与市场又如何决定我们看见什么。涵盖视觉基础、媒介与材料、建筑与空间、全球艺术传统、美学与视觉文化、方法与数字前沿。",
+      "颜色怎样作用于眼睛，风格怎样在历史中形成，博物馆与市场又怎样影响我们看见什么。涵盖视觉基础、媒介与材料、建筑与空间、全球艺术传统、美学与视觉文化、方法与数字前沿。",
     stats: "视觉基础 · 媒介材料 · 建筑空间 · 全球传统 · 美学 · 数字前沿",
     graphId: "arts",
     learningLabel: "艺术",
   },
   {
     id: "literature",
+    question: "一个好故事，究竟好在哪里？",
     cluster: "humanities-arts",
     title: "文学与叙事",
     titleEn: "Literature & Narrative",
     description:
-      "从“故事为什么有效”进入文学——叙事结构、诗学形式、世界文学与阅读方法。事实层（版本、年代、文本事件）与解释层（读法、评价）必须分开写。",
+      "故事怎样抓住人，诗为什么要分行，译本之间差在哪里。从叙事技巧读到世界各地的文学传统，也看一本书怎样成为经典。",
     stats: "叙事基础 · 诗学形式 · 世界传统 · 理论方法 · 阅读接受 · 当代边界",
     graphId: "literature",
     learningLabel: "文学与叙事",
   },
   {
     id: "life-science",
+    question: "生命怎样从一个细胞，变成千百万种样子？",
     cluster: "life-mind",
     title: "生命科学与进化",
     titleEn: "Life Science & Evolution",
-    description:
-      "从第一个有机分子到人类意识，探索40亿年生命演化的壮阔历程。覆盖地质时代、关键物种、大灭绝与关键科学家。",
+    description: "四十亿年的生命演化：地质时代、关键物种、几次大灭绝，以及发现这些历史的科学家。",
     stats: "地质时代 · 物种 · 大灭绝 · 科学家",
     graphId: "life-science",
     learningLabel: "生命科学",
   },
   {
     id: "mathematics",
+    question: "为什么有些道理，一经证明就永远成立？",
     cluster: "formal-technology",
     title: "数学与逻辑",
     titleEn: "Mathematics & Logic",
@@ -131,35 +139,38 @@ export const DOMAIN_IDENTITIES = [
     title: "经济学",
     titleEn: "Economics",
     description:
-      "从古典政治学到行为经济学，探索市场、贸易与政策的运行规律。涵盖经济学家、理论、概念、流派、案例与对话。",
+      "从古典政治经济学到行为经济学，探索市场、贸易与政策的运行规律。涵盖经济学家、理论、概念、流派、案例与对话。",
     stats: "经济学家 · 理论 · 概念 · 流派 · 案例",
     graphId: "economics",
     learningLabel: "经济学",
   },
   {
     id: "psychology",
+    question: "人为什么会这样想、这样做？",
     cluster: "life-mind",
     title: "心理学",
     titleEn: "Psychology",
     description:
-      "从弗洛伊德到认知神经科学，探索心智、行为与认知的深层机制。涵盖理论家、实验、现象、流派、障碍与对话。",
+      "从弗洛伊德到认知神经科学，看心理学家怎样研究记忆、情绪、判断和人际关系。涵盖理论家、实验、现象、流派与心理障碍。",
     stats: "理论家 · 实验 · 现象 · 流派",
     graphId: "psychology",
     learningLabel: "心理学",
   },
   {
     id: "computer-science",
+    question: "只会执行指令的机器，怎样学会了这么多本领？",
     cluster: "formal-technology",
     title: "计算机科学",
     titleEn: "Computer Science",
     description:
-      "从图灵机到大语言模型，探索计算这门新语言。涵盖先驱、核心概念、算法、计算理论与研究前沿。",
+      "从图灵机到大语言模型，了解计算机能做什么、怎样做到。涵盖先驱、核心概念、算法、计算理论与研究前沿。",
     stats: "先驱 · 概念 · 算法 · 计算理论 · 前沿",
     graphId: "computer-science",
     learningLabel: "计算机科学",
   },
   {
     id: "political-science",
+    question: "权力从哪里来，又由谁来约束？",
     cluster: "society-institutions",
     title: "政治学",
     titleEn: "Political Science",
@@ -171,33 +182,36 @@ export const DOMAIN_IDENTITIES = [
   },
   {
     id: "earth-science",
+    question: "大地为什么会震动，气候为什么会改变？",
     cluster: "cosmos-nature",
     title: "地球科学",
     titleEn: "Earth Science",
     description:
-      "从地核到大气，从板块漂移到气候临界点——地球如何运转，又如何成为唯一的家园。涵盖先驱、核心概念、地质气候过程、重大事件与研究前沿。",
+      "从地核到大气，从板块漂移到气候变化，看地球怎样运转，又怎样变得适合生命居住。涵盖先驱、核心概念、地质气候过程、重大事件与研究前沿。",
     stats: "先驱 · 核心概念 · 地质气候过程 · 重大事件 · 前沿",
     graphId: "earth-science",
     learningLabel: "地球科学",
   },
   {
     id: "medicine",
+    question: "人为什么会生病，又怎样学会了治病？",
     cluster: "life-mind",
     title: "医学与公共卫生",
     titleEn: "Medicine & Public Health",
     description:
-      "人类如何认识并修复自己的身体——从体液学说到分子医学，从放血疗法到 mRNA 疫苗。唯一直接关乎每个人生死的知识，科学自我纠错最动人的舞台。涵盖医学人物、疾病、核心概念、医学技术、公共卫生里程碑与研究前沿。",
+      "人类怎样认识并修复自己的身体：从体液学说到分子医学，从放血疗法到 mRNA 疫苗。涵盖医学人物、疾病、核心概念、医学技术、公共卫生里程碑与研究前沿。",
     stats: "医学人物 · 疾病 · 核心概念 · 医学技术 · 公共卫生里程碑 · 前沿",
     graphId: "medicine",
     learningLabel: "医学",
   },
   {
     id: "chemistry",
+    question: "万物由什么组成，又怎样变成别的东西？",
     cluster: "cosmos-nature",
     title: "化学",
     titleEn: "Chemistry",
     description:
-      "万物由什么构成、又如何相互转化——从原子与化学键到燃烧、合成与催化。连接物理与生命的「中心科学」，也是人类改造物质世界的语言。涵盖化学家、核心概念、物质与材料、反应与过程、里程碑与研究前沿。",
+      "从原子与化学键，到燃烧、合成与催化。化学连接物理与生命，也教会人们造出自然界没有的材料。涵盖化学家、核心概念、物质与材料、反应与过程、里程碑与研究前沿。",
     stats: "化学家 · 核心概念 · 物质与材料 · 反应与过程 · 里程碑 · 前沿",
     graphId: "chemistry",
     learningLabel: "化学",
@@ -216,17 +230,19 @@ export const DOMAIN_IDENTITIES = [
   },
   {
     id: "law",
+    question: "规则由谁来定，凭什么人人都要遵守？",
     cluster: "society-institutions",
     title: "法学",
     titleEn: "Comparative Law & Legal Systems",
     description:
-      "规则如何界定权利、义务与公共权力——从宪法到合同，从法庭到习惯法。比较不同法律传统如何回答同一批人类社会的老问题：什么是公平的规则，以及谁来执行它。涵盖法律基础、公法、私法、刑法与程序、比较法律传统、全球与数字治理。",
+      "从宪法到合同，从法庭到习惯法，看规则怎样划定权利与义务，也看不同的法律传统怎样回答同一个问题：什么算公平，由谁来执行。涵盖法律基础、公法、私法、刑法与程序、比较法律传统、全球与数字治理。",
     stats: "法律基础 · 公法 · 私法 · 刑法与程序 · 法律传统 · 全球治理",
     graphId: "law",
     learningLabel: "法学",
   },
   {
     id: "linguistics",
+    question: "几十个声音，怎样说出无穷多的意思？",
     cluster: "life-mind",
     title: "语言学",
     titleEn: "Linguistics",
@@ -238,22 +254,24 @@ export const DOMAIN_IDENTITIES = [
   },
   {
     id: "education",
+    question: "怎样才算真正学会？",
     cluster: "life-mind",
     title: "教育学与学习科学",
     titleEn: "Education & Learning Sciences",
     description:
-      "从可观察的学会、记忆与评估进入教育——教学、课程、测验与公平。描述学校和学习如何被组织，不写应试刷题手册，也不把学习风格写成已证实的神经事实。",
+      "记忆怎样保持，考试分数说明了什么，学校为什么这样安排。用研究证据回答和学习有关的常见问题。",
     stats: "学习基础 · 认知记忆 · 课程教学 · 评估公平 · 教育技术 · 比较政策",
     graphId: "education",
     learningLabel: "教育学与学习科学",
   },
   {
     id: "engineering",
+    question: "桥为什么不会塌，芯片又是怎样造出来的？",
     cluster: "formal-technology",
     title: "工程与技术",
     titleEn: "Engineering & Technology",
     description:
-      "人造物如何被可靠地造出来——从杠杆到电网，从钢材到芯片。工程是把科学变成能运转、能维护、能承受最坏情况的系统的手艺。涵盖工程基础、能源与动力、材料与制造、信息与机器、土木与建造、重大工程与伦理。",
+      "从杠杆到电网，从钢材到芯片，看工程师怎样把科学变成能用、能修、经得起意外的东西。涵盖工程基础、能源与动力、材料与制造、信息与机器、土木与建造、重大工程与伦理。",
     stats: "工程基础 · 能源动力 · 材料制造 · 机器 · 土木建造 · 前沿伦理",
     graphId: "engineering",
     learningLabel: "工程与技术",

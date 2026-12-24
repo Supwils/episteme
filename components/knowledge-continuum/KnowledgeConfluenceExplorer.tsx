@@ -156,9 +156,7 @@ export function KnowledgeConfluenceExplorer({
     >
       <div className="border-border-faint grid gap-4 border-b px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
-          <p className="text-fg-disabled font-mono text-[9px] tracking-[0.22em] uppercase">
-            interdisciplinary confluence
-          </p>
+          <p className="text-fg-disabled text-xs">interdisciplinary confluence</p>
           <h3
             id="knowledge-confluence-title"
             className="font-display text-fg-primary mt-1 text-xl font-semibold"
@@ -169,7 +167,7 @@ export function KnowledgeConfluenceExplorer({
             同一个研究问题需要多条前置路线并行抵达。这里明确区分必要解释、互补尺度和争议检验，不把相关性冒充共同结论。
           </p>
         </div>
-        <div className="text-fg-disabled text-[10px] leading-5 lg:text-right" aria-live="polite">
+        <div className="text-fg-disabled text-xs leading-5 lg:text-right" aria-live="polite">
           {catalog.confluences.length} 个研究问题
           {activeSummary ? ` · ${activeSummary.strandCount} 条并行路线` : " · 轻量主题目录"}
           <br />
@@ -198,14 +196,12 @@ export function KnowledgeConfluenceExplorer({
             >
               <span className="flex items-center justify-between gap-2">
                 <span className="text-fg-primary text-xs font-medium">{item.title}</span>
-                <span className="text-[9px]" style={{ color: review.color }}>
+                <span className="text-xs" style={{ color: review.color }}>
                   {review.label}
                 </span>
               </span>
-              <span className="text-fg-muted mt-2 block text-[10px] leading-4">
-                {item.question}
-              </span>
-              <span className="text-fg-disabled mt-3 block font-mono text-[9px]">
+              <span className="text-fg-muted mt-2 block text-xs leading-5">{item.question}</span>
+              <span className="text-fg-disabled mt-3 block font-mono text-xs">
                 {item.domainCount} 学科 · {item.evidenceSourceCount} 来源 · L5 {item.targetLabel}
               </span>
             </a>
@@ -246,11 +242,11 @@ export function KnowledgeConfluenceExplorer({
         >
           <div>
             <p className="text-fg-primary text-sm font-medium">五种开放问题，五种汇流结构</p>
-            <p className="text-fg-muted mt-2 max-w-3xl text-[11px] leading-5">
+            <p className="text-fg-muted mt-2 max-w-3xl text-xs leading-5">
               技术、制度、历史、行为与价值判断在这里保持各自证据边界；研究综合发生在路线之间，而不是用单一答案抹平分歧。
             </p>
           </div>
-          <p className="text-fg-disabled font-mono text-[9px] lg:text-right">
+          <p className="text-fg-disabled font-mono text-xs lg:text-right">
             摘要 5 题 · 完整详情 0 题
           </p>
         </div>

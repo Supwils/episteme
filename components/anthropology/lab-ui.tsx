@@ -3,7 +3,7 @@ import Link from "next/link";
 export function AnthropologyDisclaimer() {
   return (
     <p className="text-fg-muted text-[13px]">
-      示意图用于分开称谓系统、文化区、地层与互惠类型，不是寻宝图，也不能代替发掘报告或民族志原文。
+      图形经过简化，用来帮助理解概念。想了解具体案例，可以继续读下面的文章。
     </p>
   );
 }

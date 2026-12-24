@@ -59,12 +59,12 @@ export function LearningRouteShareButton({ state }: { state: LearningRouteUrlSta
       <button
         type="button"
         onClick={() => void copyRoute()}
-        className="text-fg-muted hover:text-fg-primary mt-2 min-h-8 border-b border-current text-[10px] transition-colors motion-reduce:transition-none"
+        className="text-fg-muted hover:text-fg-primary mt-2 min-h-8 border-b border-current text-xs transition-colors motion-reduce:transition-none"
       >
         <span aria-live="polite">{feedback ? feedbackLabel : "复制当前路线链接"}</span>
       </button>
       {manualUrl && (
-        <label className="text-fg-secondary mt-2 block text-left text-[10px]">
+        <label className="text-fg-secondary mt-2 block text-left text-xs">
           手动复制路线链接
           <input
             type="text"

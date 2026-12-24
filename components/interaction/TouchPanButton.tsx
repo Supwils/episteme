@@ -30,7 +30,7 @@ export function TouchPanButton({
       onKeyDown={(event) => {
         if (event.key === "Escape") onCancel();
       }}
-      className={`min-h-11 shrink-0 rounded border px-3 font-mono text-[11px] tracking-wide whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 ${
+      className={`min-h-11 shrink-0 rounded border px-3 text-xs whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 ${
         armed
           ? "border-border-subtle bg-bg-elevated text-fg-primary"
           : "border-border-faint text-fg-muted hover:text-fg-primary"

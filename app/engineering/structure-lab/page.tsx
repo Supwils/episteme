@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import { StructureLoadLab } from "@/components/engineering/StructureLoadLab";
 import { EngineeringDisclaimer, LabLinks } from "@/components/engineering/lab-ui";
 import { withCanonicalPath } from "@/lib/article-canonical";
@@ -11,13 +12,15 @@ export const metadata: Metadata = withCanonicalPath("/engineering/structure-lab"
 
 export default function StructureLabPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">结构受力实验室</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
+    <ToolPage
+      domain="engineering"
+      title="结构受力实验室"
+      description={
+        <>
           把同样大的竖向力集中在一处，或摊到一段梁上，截面受力会怎样变化？切换荷载方式，沿着同一截面读取反力、剪力和弯矩。
-        </p>
-      </header>
+        </>
+      }
+    >
       <StructureLoadLab />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">用剪力找弯矩峰值</h2>
@@ -45,6 +48,6 @@ export default function StructureLabPage() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

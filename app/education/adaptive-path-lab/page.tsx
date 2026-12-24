@@ -1,29 +1,25 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import { AdaptivePathLab } from "@/components/education/AdaptivePathLab";
 import { EducationDisclaimer, EducationLinks } from "@/components/education/lab-ui";
 
 export const metadata: Metadata = {
   title: "自适应路径示意 — 教育学与学习科学 — Episteme · 格致",
-  description: "对照“像家教”与系统记录。绿灯是模型推断，不是学会了的照片。",
+  description: "看自适应学习系统依据什么决定下一题，它说“掌握了”又是什么意思。",
 };
 
 export default function Page() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-          教学实验室
-        </p>
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">自适应路径示意</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
-          自适应系统常被写成一位不知疲倦的家教。这里只让两种读法切换：人口中的家教，和日志里实际记下的东西。绿灯是阈值，不是已经学会。
-        </p>
-      </header>
+    <ToolPage
+      domain="education"
+      title="自适应路径示意"
+      description="有些学习软件会根据你的答案安排下一题，听起来像一位私人教师。切换两种看法，比较宣传里怎样说，系统实际又记录了什么。"
+    >
       <AdaptivePathLab />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
         <p>
-          先问：这一站是题目、分支还是绿灯？再问：记录了什么、谁有权看？不要把路径当成可以拿去部署的推荐算法。
+          软件显示“已掌握”，意思是答对的比例超过了设定的标准，并不保证过几周还记得。也可以想一想：这些记录，谁能看到？
         </p>
         <EducationDisclaimer />
         <EducationLinks
@@ -40,6 +36,6 @@ export default function Page() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

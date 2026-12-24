@@ -1,10 +1,8 @@
 /** 布局文件的节点步长：x, y, z, level, domainIndex, degree。坐标已乘 scale。 */
 export const SUMMIT_NODE_STRIDE = 6;
 
-export const SUMMIT_LAYOUT_VERSION = 1;
-/** 版本 1 高度场的边长及覆盖的归一化半宽。 */
-export const SUMMIT_GRID = 48;
-export const SUMMIT_SPAN = 1.12;
+/** 版本 2 起山体由侧影生成，文件里不再带高度场。 */
+export const SUMMIT_LAYOUT_VERSION = 2;
 
 export type SummitBeaconRecord = {
   id: string;
@@ -18,9 +16,6 @@ export type SummitLayoutFile = {
   v: number;
   revision?: string;
   scale: number;
-  grid: number;
-  span: number;
-  height: number[];
   nodes: number[];
   beacons: SummitBeaconRecord[];
 };
@@ -42,16 +37,7 @@ export function parseSummitLayout(value: unknown): SummitLayoutFile | null {
     !record.nodes.every(Number.isFinite)
   )
     return null;
-  if (
-    record.grid !== SUMMIT_GRID ||
-    record.span !== SUMMIT_SPAN ||
-    !Number.isFinite(record.scale) ||
-    record.scale <= 0 ||
-    !Array.isArray(record.height) ||
-    record.height.length !== record.grid ** 2 ||
-    !record.height.every(Number.isFinite)
-  )
-    return null;
+  if (!Number.isFinite(record.scale) || record.scale <= 0) return null;
   if (!Array.isArray(record.beacons) || !record.beacons.every(isSummitBeacon)) return null;
   return record;
 }

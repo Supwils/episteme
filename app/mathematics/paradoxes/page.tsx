@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { getAllMathParadoxes } from "@/subjects/mathematics/lib/paradoxes";
+import { CatalogPage } from "@/components/chrome/CatalogPage";
+import { extractExcerpt } from "@/lib/content-utils";
+import { MATHEMATICS_ACCENT } from "@/subjects/mathematics/lib/constants";
 import { mathFigureLabel } from "@/subjects/mathematics/lib/mathematician-label";
-import { MathParadoxesListBrowser } from "@/components/mathematics/MathParadoxesListBrowser";
+import { getAllMathParadoxes } from "@/subjects/mathematics/lib/paradoxes";
 
 export const metadata: Metadata = {
   title: "数学悖论 — Episteme · 格致",
@@ -14,42 +16,29 @@ export const metadata: Metadata = {
 };
 
 export default function MathParadoxesPage() {
-  const paradoxes = getAllMathParadoxes().map((p) => ({
-    slug: p.slug,
-    title: p.title,
-    title_en: p.title_en,
-    field: p.field || "其他",
-    key_figures: p.key_figures.map((id) => mathFigureLabel(id, p.content)),
-    figureSlugs: p.key_figures,
-    tags: p.tags,
-  }));
+  const paradoxes = getAllMathParadoxes();
 
   return (
-    <div className="w-full px-6 py-12 sm:px-10 sm:py-16 lg:px-16">
-      <header className="mb-12">
-        <p className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.42em] uppercase">
-          mathematics / paradoxes
-        </p>
-        <h1 className="font-display text-fg-primary text-[2.4rem] leading-tight tracking-tight md:text-[3.2rem]">
-          数学<em className="text-accent-indigo italic"> 悖论</em>
-        </h1>
-        <p className="text-fg-secondary mt-3 max-w-xl text-sm leading-relaxed">
-          {paradoxes.length > 0
-            ? `${paradoxes.length} 个深刻而反直觉的数学悖论，挑战人类理性`
-            : "探索数学中最深刻、最反直觉的悖论——内容正在编写中"}
-        </p>
-      </header>
-
-      {paradoxes.length > 0 ? (
-        <MathParadoxesListBrowser paradoxes={paradoxes} />
-      ) : (
-        <div className="border-border-faint bg-bg-panel mt-12 border p-12 text-center">
-          <p className="text-fg-muted font-mono text-[11px] tracking-[0.22em] uppercase">
-            暂无悖论内容
-          </p>
-          <p className="text-fg-secondary mt-2 text-sm">悖论文章正在撰写中，敬请期待。</p>
-        </div>
-      )}
-    </div>
+    <CatalogPage
+      domain="mathematics"
+      section="paradoxes"
+      title="悖论"
+      description={`${paradoxes.length} 个和直觉相反的数学结论。有的只是直觉错了，有的让数学家重新检查了自己的基础。`}
+      accent={MATHEMATICS_ACCENT}
+      entries={paradoxes.map((paradox) => ({
+        slug: paradox.slug,
+        title: paradox.title,
+        titleEn: paradox.title_en,
+        excerpt: paradox.summary ?? extractExcerpt(paradox.content, 120),
+        tags: paradox.tags,
+        category: paradox.field,
+        keywords: paradox.key_figures,
+        people: paradox.key_figures
+          .slice(0, 3)
+          .map((id) => mathFigureLabel(id, paradox.content))
+          .join("、"),
+      }))}
+      unit="个"
+    />
   );
 }

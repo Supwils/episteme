@@ -21,9 +21,12 @@ describe("single main landmark", () => {
   });
 
   it("points the skip link at a div inside that main", () => {
-    const layout = readFileSync(path.join(process.cwd(), "app/philosophy/layout.tsx"), "utf8");
-    expect(layout).toContain("<div data-skip-target tabIndex={-1}");
-    expect(layout).not.toContain("<main");
+    const shell = readFileSync(
+      path.join(process.cwd(), "components/chrome/DomainShell.tsx"),
+      "utf8"
+    );
+    expect(shell).toContain("<div data-skip-target tabIndex={-1}");
+    expect(shell).not.toContain("<main");
     const root = readFileSync(path.join(process.cwd(), "app/layout.tsx"), "utf8");
     expect(root).toContain('<main id="main-content"');
   });

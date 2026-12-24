@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { extractExcerpt } from "@/lib/content-utils";
-import Link from "next/link";
 import { getDebateBySlug, getAllDebates } from "@/subjects/economics/lib/mdx";
-import { ERA_COLORS } from "@/subjects/economics/lib/constants";
+import { ECONOMICS_ACCENT, formatPeriod } from "@/subjects/economics/lib/constants";
+import { economicsFigureLabel } from "@/subjects/economics/lib/figure-label";
+import { SidebarCard, SidebarLinks } from "@/components/article/SidebarCard";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { TableOfContents } from "@/components/TableOfContents";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
-import Breadcrumb from "@/components/Breadcrumb";
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders
@@ -30,52 +30,28 @@ export default async function DebateDetailPage({ params }: { params: Promise<{ s
   const debate = getDebateBySlug(slug);
   if (!debate) notFound();
 
-  const accent = ERA_COLORS[debate.era] ?? "#c8a45a";
   const allDebates = getAllDebates();
   const currentIndex = allDebates.findIndex((d) => d.slug === slug);
   const prev = currentIndex > 0 ? allDebates[currentIndex - 1] : null;
   const next = currentIndex < allDebates.length - 1 ? allDebates[currentIndex + 1] : null;
-  const related = allDebates
-    .filter((d) => d.slug !== slug && (d.era === debate.era || debate.related.includes(d.slug)))
-    .slice(0, 4);
+  const others = allDebates.filter((d) => d.slug !== slug).slice(0, 4);
 
   return (
     <ArticleLayout
       backHref="/economics/debates"
       url={`/economics/debates/${slug}`}
-      backLabel="← 返回辩论列表"
-      breadcrumb={
-        <Breadcrumb
-          items={[
-            { label: "经济学", href: "/economics" },
-            { label: "辩论", href: "/economics/debates" },
-            { label: debate.title },
-          ]}
-        />
-      }
-      accent={accent}
-      eyebrow={debate.era}
+      backLabel="← 返回大争论"
+      accent={ECONOMICS_ACCENT}
+      eyebrow="大争论"
+      eyebrowMeta={[formatPeriod(debate.period)]}
       title={debate.title}
       titleEn={debate.title_en}
       lede={debate.summary}
       content={debate.content}
       meta={
-        <>
-          {debate.sides.length >= 2 && (
-            <div className="flex items-center gap-4">
-              <span className="text-accent-copper font-display text-base font-semibold">
-                {debate.sides[0]}
-              </span>
-              <span className="text-fg-disabled font-mono text-sm">vs</span>
-              <span className="text-accent-green font-display text-base font-semibold">
-                {debate.sides[1]}
-              </span>
-            </div>
-          )}
-          {debate.key_figures.length > 0 && (
-            <p className="mt-3">关键人物：{debate.key_figures.join("、")}</p>
-          )}
-        </>
+        debate.key_figures.length > 0
+          ? `关键人物：${debate.key_figures.map((name) => economicsFigureLabel(name, debate.content)).join("、")}`
+          : undefined
       }
       prevLabel="上一场"
       nextLabel="下一场"
@@ -83,35 +59,25 @@ export default async function DebateDetailPage({ params }: { params: Promise<{ s
       next={next ? { href: `/economics/debates/${next.slug}`, title: next.title } : null}
       sidebar={
         <>
-          <TableOfContents accentColor="#e8b84a" />
-          {related.length > 0 && (
-            <div className="border-border-faint border p-4">
-              <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.22em] uppercase">
-                相关辩论
-              </h3>
-              <div className="space-y-2">
-                {related.map((d) => (
-                  <Link
-                    key={d.slug}
-                    href={`/economics/debates/${d.slug}`}
-                    className="group flex items-center gap-2 transition-colors"
-                  >
-                    <div
-                      className="h-4 w-0.5 rounded-full opacity-40 transition-opacity group-hover:opacity-70"
-                      style={{ backgroundColor: ERA_COLORS[d.era] ?? "#c8a45a" }}
-                    />
-                    <span className="text-fg-secondary group-hover:text-accent-gold text-sm transition-colors">
-                      {d.title}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
+          <TableOfContents accentColor={ECONOMICS_ACCENT} />
+          {others.length > 0 && (
+            <SidebarCard title="其他争论">
+              <SidebarLinks
+                links={others.map(({ slug: otherSlug, title }) => ({
+                  href: `/economics/debates/${otherSlug}`,
+                  title,
+                }))}
+              />
+            </SidebarCard>
           )}
         </>
       }
     >
-      <MarkdownRenderer domain="economics" content={debate.content} accentColor="#c8a45a" />
+      <MarkdownRenderer
+        domain="economics"
+        content={debate.content}
+        accentColor={ECONOMICS_ACCENT}
+      />
     </ArticleLayout>
   );
 }

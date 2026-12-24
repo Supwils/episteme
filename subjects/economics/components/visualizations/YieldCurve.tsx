@@ -302,19 +302,14 @@ export function YieldCurve() {
             className="inline-block h-2.5 w-2.5 rounded-full"
             style={{ backgroundColor: config.color }}
           />
-          <span
-            className="font-mono text-xs tracking-wider uppercase"
-            style={{ color: config.color }}
-          >
+          <span className="text-xs" style={{ color: config.color }}>
             {config.label}
           </span>
         </div>
         <p className="text-fg-secondary mb-3 text-sm leading-relaxed">{config.description}</p>
         <div className="border-border-faint border-t pt-3">
           <p className="text-fg-muted text-xs leading-relaxed">
-            <span className="text-accent-gold font-mono text-[10px] tracking-wider uppercase">
-              历史案例：
-            </span>
+            <span className="text-accent-gold text-xs">历史案例：</span>
             {config.historical}{" "}
             <a
               className="text-accent-gold underline"

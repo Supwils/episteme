@@ -150,7 +150,7 @@ export function PhillipsCurve() {
             onChange={() => setShowLongRun(!showLongRun)}
             className="accent-accent-gold"
           />
-          <span className="text-fg-secondary font-mono text-xs">显示长期菲利普斯曲线</span>
+          <span className="text-fg-secondary text-sm">显示长期菲利普斯曲线</span>
         </label>
       </div>
 
@@ -158,7 +158,7 @@ export function PhillipsCurve() {
         通胀预期偏移
       </label>
       <div className="mb-2 flex items-center gap-4">
-        <span className="text-fg-muted font-mono text-[10px]">降低预期</span>
+        <span className="text-fg-muted text-xs">降低预期</span>
         <input
           id={shiftId}
           type="range"
@@ -170,9 +170,9 @@ export function PhillipsCurve() {
           className="slider-accent min-w-0 flex-1"
           aria-valuetext={shiftLabel}
         />
-        <span className="text-fg-muted font-mono text-[10px]">提高预期</span>
+        <span className="text-fg-muted text-xs">提高预期</span>
       </div>
-      <p className="text-accent-gold mb-1 font-mono text-xs">{shiftLabel}</p>
+      <p className="text-accent-gold mb-1 text-sm">{shiftLabel}</p>
       <p className="text-fg-secondary mb-4 text-sm">
         {`自然失业率 ${NAIRU.toFixed(1)}% 下的模型通胀率为 ${currentInflation.toFixed(1)}%。`}
       </p>
@@ -422,13 +422,10 @@ export function PhillipsCurve() {
             onClick={() => chooseExample(pt)}
             className="border-border-faint bg-bg-elevated aria-pressed:border-accent-gold focus-visible:outline-accent-gold cursor-pointer rounded border p-2 text-center focus-visible:outline-2"
           >
-            <span
-              className="font-mono text-[9px] tracking-wider uppercase"
-              style={{ color: pt.color }}
-            >
+            <span className="text-xs" style={{ color: pt.color }}>
               {pt.label}
             </span>
-            <span className="text-fg-secondary block font-mono text-[10px]">
+            <span className="text-fg-secondary block text-xs">
               U: {pt.unemployment}% / I: {pt.inflation}%
             </span>
           </button>
@@ -441,7 +438,7 @@ export function PhillipsCurve() {
       >
         {example ? (
           <>
-            <p className="mb-2 font-mono text-xs uppercase" style={{ color: example.color }}>
+            <p className="mb-2 text-xs" style={{ color: example.color }}>
               {example.label}（{example.year}）
             </p>
             <p className="text-fg-secondary text-sm leading-relaxed">{example.description}</p>

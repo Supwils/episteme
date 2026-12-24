@@ -10,11 +10,9 @@ export function KnowledgeFrontierConfluences({
   return (
     <div className="border-border-faint border-t px-4 py-6 sm:px-6">
       <div className="mb-4">
-        <p className="text-fg-muted font-mono text-[9px] tracking-[0.18em] uppercase">
-          L5 convergence goals
-        </p>
+        <p className="text-fg-muted text-xs">L5 convergence goals</p>
         <h4 className="text-fg-primary mt-1 text-sm font-medium">把单点知识汇入研究问题</h4>
-        <p className="text-fg-muted mt-1 max-w-3xl text-[10px] leading-5">
+        <p className="text-fg-muted mt-1 max-w-3xl text-xs leading-5">
           汇流进度按四条学科路线的 L1–L4 节点计算；它比单一目标的直接前置更严格。
         </p>
       </div>
@@ -33,13 +31,13 @@ export function KnowledgeFrontierConfluences({
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h5 className="text-fg-primary text-xs font-medium">{confluence.title}</h5>
-                  <span style={{ color: status.color }} className="text-[9px]">
+                  <span style={{ color: status.color }} className="text-xs">
                     {status.shortLabel}
                   </span>
                 </div>
-                <p className="text-fg-muted mt-1 text-[10px] leading-5">{confluence.question}</p>
+                <p className="text-fg-muted mt-1 text-xs leading-5">{confluence.question}</p>
                 {confluence.missingPreview.length > 0 ? (
-                  <p className="text-fg-disabled mt-1 text-[9px] leading-4">
+                  <p className="text-fg-disabled mt-1 text-xs leading-5">
                     待补：{confluence.missingPreview.map((item) => item.label).join("、")}
                     {confluence.missingCount > confluence.missingPreview.length
                       ? `，另 ${confluence.missingCount - confluence.missingPreview.length} 个`
@@ -48,7 +46,7 @@ export function KnowledgeFrontierConfluences({
                 ) : null}
               </div>
               <div>
-                <div className="text-fg-disabled mb-1 flex justify-between font-mono text-[8px]">
+                <div className="text-fg-disabled mb-1 flex justify-between font-mono text-xs">
                   <span>路线前置</span>
                   <span>
                     {confluence.knownPrerequisiteCount}/{confluence.prerequisiteCount}
@@ -61,7 +59,7 @@ export function KnowledgeFrontierConfluences({
                   />
                 </div>
               </div>
-              <div className="flex gap-4 text-[10px]">
+              <div className="flex gap-4 text-xs">
                 <Link
                   href={confluence.href}
                   className="text-fg-secondary hover:text-fg-primary border-b border-current"

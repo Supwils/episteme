@@ -73,11 +73,11 @@ describe("summit deep links", () => {
   function mountPhilosophyPanel() {
     const domain = "philosophy";
     const source = model.nodes.find((node) => node.id === "philosophy:african-philosophy")!;
-    const plato = model.nodes.find((node) => node.id === "philosophy:plato")!;
-    expect(source.prereq).toContain(plato.index);
+    // Prerequisites follow the article's metadata, so take whichever one it has now.
+    const prerequisite = model.nodes[source.prereq[0]!]!;
     const nodes = [
       { ...source, index: 0, prereq: [1], neighbors: [] },
-      { ...plato, index: 1, prereq: [], neighbors: [] },
+      { ...prerequisite, index: 1, prereq: [], neighbors: [] },
     ];
     const path = `/knowledge-summit/${domain}?view=compact`;
     const hashFor = (id: string) => `#${encodeURIComponent(summitAnchor(id))}`;
@@ -89,17 +89,17 @@ describe("summit deep links", () => {
         <SummitDirectory groups={summitCatalog(nodes)} nodes={nodes} />
       </>
     );
-    return { path, state, platoHash: hashFor(plato.id) };
+    return { path, state, prerequisite, prerequisiteHash: hashFor(prerequisite.id) };
   }
 
   it("keeps query and history state on related nodes and removes its own hash on close", () => {
-    const { state, platoHash } = mountPhilosophyPanel();
+    const { state, prerequisite, prerequisiteHash } = mountPhilosophyPanel();
     const historyLength = window.history.length;
     expect(screen.getByRole("dialog", { name: "非洲哲学" })).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "在山上查看" }));
-    expect(screen.getByRole("dialog", { name: "柏拉图" })).toBeTruthy();
-    expect(window.location.hash).toBe(platoHash);
+    expect(screen.getByRole("dialog", { name: prerequisite.label })).toBeTruthy();
+    expect(window.location.hash).toBe(prerequisiteHash);
     expect(window.location.search).toBe("?view=compact");
     expect(window.history.state).toEqual(state);
 
@@ -112,15 +112,15 @@ describe("summit deep links", () => {
   });
 
   it("does not erase an unrelated hash and follows a later location change", () => {
-    const { path, state, platoHash } = mountPhilosophyPanel();
+    const { path, state, prerequisite, prerequisiteHash } = mountPhilosophyPanel();
     window.history.replaceState(state, "", `${path}#summit-catalog-title`);
     fireEvent.click(screen.getByRole("button", { name: "关闭" }));
     expect(window.location.hash).toBe("#summit-catalog-title");
 
     act(() => {
-      window.history.replaceState(state, "", path + platoHash);
+      window.history.replaceState(state, "", path + prerequisiteHash);
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     });
-    expect(screen.getByRole("dialog", { name: "柏拉图" })).toBeTruthy();
+    expect(screen.getByRole("dialog", { name: prerequisite.label })).toBeTruthy();
   });
 });

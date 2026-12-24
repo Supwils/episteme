@@ -32,7 +32,7 @@ export function KnowledgeConfluenceMap({
       <div className="overflow-x-auto px-4 py-5 sm:px-6">
         <div className="min-w-[760px]">
           <div
-            className="text-fg-disabled mb-2 grid gap-2 font-mono text-[9px]"
+            className="text-fg-disabled mb-2 grid gap-2 font-mono text-xs"
             style={{ gridTemplateColumns: "minmax(150px,1.4fr) repeat(4,minmax(112px,1fr))" }}
             aria-hidden="true"
           >
@@ -63,7 +63,7 @@ export function KnowledgeConfluenceMap({
                     }`}
                     style={{ borderColor: role.color }}
                   >
-                    <span className="block text-[9px]" style={{ color: role.color }}>
+                    <span className="block text-xs" style={{ color: role.color }}>
                       {role.label}
                     </span>
                     <span className="mt-1 block text-xs font-medium">{strand.title}</span>
@@ -78,7 +78,7 @@ export function KnowledgeConfluenceMap({
                       }`}
                       aria-label={`${strand.title}，L${step.level}，${step.label}`}
                     >
-                      <span className="text-fg-disabled flex items-center gap-1.5 text-[9px]">
+                      <span className="text-fg-disabled flex items-center gap-1.5 text-xs">
                         <span
                           className="h-1.5 w-1.5 shrink-0"
                           style={{ backgroundColor: step.domainColor }}
@@ -86,7 +86,7 @@ export function KnowledgeConfluenceMap({
                         />
                         {step.domainLabel}
                       </span>
-                      <span className="text-fg-secondary mt-1 block text-[11px] leading-4">
+                      <span className="text-fg-secondary mt-1 block text-xs leading-5">
                         {step.label}
                       </span>
                     </button>
@@ -102,7 +102,7 @@ export function KnowledgeConfluenceMap({
         <div className="border-border-faint px-4 py-5 sm:px-6 lg:border-r">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className="border px-2 py-1 text-[9px]"
+              className="border px-2 py-1 text-xs"
               style={{
                 borderColor: KNOWLEDGE_CONFLUENCE_ROLE_META[selectedStrand.role].color,
                 color: KNOWLEDGE_CONFLUENCE_ROLE_META[selectedStrand.role].color,
@@ -115,14 +115,12 @@ export function KnowledgeConfluenceMap({
           <p className="text-fg-secondary mt-3 text-xs leading-5">{selectedStrand.contribution}</p>
           <dl className="mt-4 grid gap-3 sm:grid-cols-2">
             <div>
-              <dt className="text-fg-disabled text-[9px]">不能独自回答</dt>
-              <dd className="text-fg-muted mt-1 text-[11px] leading-5">
-                {selectedStrand.boundary}
-              </dd>
+              <dt className="text-fg-disabled text-xs">不能独自回答</dt>
+              <dd className="text-fg-muted mt-1 text-xs leading-5">{selectedStrand.boundary}</dd>
             </div>
             <div>
-              <dt className="text-fg-disabled text-[9px]">进入汇流前要问</dt>
-              <dd className="text-fg-muted mt-1 text-[11px] leading-5">
+              <dt className="text-fg-disabled text-xs">进入汇流前要问</dt>
+              <dd className="text-fg-muted mt-1 text-xs leading-5">
                 {selectedStrand.reviewQuestion}
               </dd>
             </div>
@@ -130,14 +128,12 @@ export function KnowledgeConfluenceMap({
         </div>
 
         <div className="bg-bg-elevated px-4 py-5 sm:px-6">
-          <p className="text-accent-gold font-mono text-[9px] tracking-[0.18em] uppercase">
-            L5 convergence
-          </p>
+          <p className="text-accent-gold text-xs">L5 convergence</p>
           <h4 className="text-fg-primary mt-2 text-sm font-medium">{confluence.target.label}</h4>
-          <p className="text-fg-muted mt-2 text-[11px] leading-5">
+          <p className="text-fg-muted mt-2 text-xs leading-5">
             {confluence.strands.length} 条路线在此并列，而不是被压成一个答案。
           </p>
-          <div className="mt-4 flex flex-wrap gap-4 text-[10px]">
+          <div className="mt-4 flex flex-wrap gap-4 text-xs">
             {confluence.target.articleHref ? (
               <Link
                 href={confluence.target.articleHref}

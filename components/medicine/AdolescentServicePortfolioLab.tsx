@@ -68,10 +68,7 @@ export function AdolescentServicePortfolioLab() {
       data-testid="adolescent-service-portfolio-lab"
     >
       <header className="border-border-faint border-b px-5 py-6 sm:px-7">
-        <p
-          className="mb-3 font-mono text-[10px] tracking-[0.28em] uppercase"
-          style={{ color: ACCENT }}
-        >
+        <p className="mb-3 text-xs" style={{ color: ACCENT }}>
           school × community × care · fictional teaching case
         </p>
         <h2
@@ -290,7 +287,7 @@ function RangeControl({
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="border-border-faint border-r border-b px-3 py-3 last:border-r-0">
-      <dt className="text-fg-muted font-mono text-[9px] tracking-[0.12em] uppercase">{label}</dt>
+      <dt className="text-fg-muted text-xs">{label}</dt>
       <dd className="text-fg-primary mt-1 text-base font-semibold">{value}</dd>
     </div>
   );

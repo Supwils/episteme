@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 import { COSMOLOGY_ERAS, type CosmologyEra } from "@/content/cosmology/eras";
 
@@ -14,7 +15,7 @@ type DetailCardProps = {
 };
 
 function DetailCard({ event, onClose }: DetailCardProps) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   return (
     <motion.div
       id="cosmic-event-details"
@@ -28,7 +29,7 @@ function DetailCard({ event, onClose }: DetailCardProps) {
     >
       <button
         onClick={onClose}
-        className="hover:text-fg-primary absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full bg-[var(--input-bg)] text-sm text-[#868da0] transition-colors hover:bg-[var(--hover-bg)]"
+        className="hover:text-fg-primary text-fg-muted absolute top-1 right-1 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--input-bg)] text-sm transition-colors hover:bg-[var(--hover-bg)]"
         aria-label="关闭"
       >
         ✕
@@ -45,11 +46,11 @@ function DetailCard({ event, onClose }: DetailCardProps) {
         </div>
         <div className="min-w-0">
           <h3 className="text-fg-primary mb-0.5 text-lg font-semibold">{event.name.primary}</h3>
-          <p className="mb-2 text-xs text-[#868da0]">{event.name.english}</p>
-          <p className="mb-3 font-mono text-sm font-medium" style={{ color: event.marker.color }}>
+          <p className="text-fg-muted mb-2 text-xs">{event.name.english}</p>
+          <p className="mb-3 text-sm font-medium" style={{ color: event.marker.color }}>
             {event.timeRange}
           </p>
-          <p className="text-sm leading-relaxed text-[#a8adbd]">{event.description}</p>
+          <p className="text-fg-secondary text-sm leading-relaxed">{event.description}</p>
           <ul aria-label="参考来源" className="mt-4 space-y-2 text-xs leading-relaxed">
             {event.sources.map((source) => (
               <li key={source.url}>
@@ -79,7 +80,7 @@ type TimelineMarkerProps = {
 };
 
 function TimelineMarker({ event, x, isAlternate, isSelected, onClick }: TimelineMarkerProps) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const lineY1 = 60;
   const lineY2 = isAlternate ? 140 : 200;
   const labelY = isAlternate ? 155 : 215;
@@ -218,10 +219,9 @@ export function CosmicTimeline() {
 
   return (
     <section className="w-full">
-      <div className="mb-6 text-center">
-        <p className="mb-3 text-xs tracking-[0.32em] text-[#3b82f6] uppercase">互动时间线</p>
-        <h2 className="text-fg-primary mb-2 text-2xl font-bold md:text-3xl">宇宙演化时间线</h2>
-        <p className="text-sm text-[#868da0]">
+      <div className="mb-6">
+        <h2 className="text-fg-primary mb-2 text-2xl font-semibold">宇宙演化时间线</h2>
+        <p className="text-fg-muted text-sm">
           点击节点查看来源 · 节点等距只示顺序，各阶段可重叠，间距不代表时长
         </p>
       </div>
@@ -327,7 +327,7 @@ export function CosmicTimeline() {
           return (
             <div key={cat} className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} />
-              <span className="text-xs text-[#868da0]">{labels[cat] ?? cat}</span>
+              <span className="text-fg-muted text-xs">{labels[cat] ?? cat}</span>
             </div>
           );
         })}
@@ -347,18 +347,16 @@ export function CosmicTimeline() {
               borderColor:
                 selectedEvent?.id === event.id
                   ? `${event.marker.color}40`
-                  : "rgba(255,255,255,0.06)",
+                  : "var(--color-border-faint)",
               backgroundColor:
-                selectedEvent?.id === event.id
-                  ? `${event.marker.color}10`
-                  : "rgba(255,255,255,0.02)",
+                selectedEvent?.id === event.id ? `${event.marker.color}10` : "var(--color-bg-near)",
             }}
           >
             <div className="mb-1 flex items-center gap-2">
               <span style={{ color: event.marker.color }}>{event.marker.icon}</span>
-              <span className="text-sm font-medium text-[#a8adbd]">{event.name.primary}</span>
+              <span className="text-fg-secondary text-sm font-medium">{event.name.primary}</span>
             </div>
-            <p className="font-mono text-xs text-[#9298aa]">{event.timeRange}</p>
+            <p className="text-fg-muted text-xs">{event.timeRange}</p>
           </button>
         ))}
       </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolPage } from "@/components/chrome/ToolPage";
 import dynamic from "next/dynamic";
 import { SociologyLabDisclaimer, SociologyLabLinks } from "@/components/sociology/lab-ui";
 
@@ -8,22 +9,16 @@ const MobilityLab = dynamic(() =>
 
 export const metadata: Metadata = {
   title: "代际流动示意 — 社会学 — Episteme · 格致",
-  description: "移动开放度，看示意队列里子女去向的份额。不是调查表，也不跟踪人。",
+  description: "调节社会的开放程度，看子女的阶层分布怎样变化。",
 };
 
 export default function Page() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8">
-      <header className="mb-8">
-        <p className="text-fg-muted mb-3 font-mono text-[11px] tracking-[0.3em] uppercase">
-          教学实验室
-        </p>
-        <h1 className="text-fg-primary mb-4 text-3xl font-bold sm:text-4xl">代际流动示意</h1>
-        <p className="text-fg-secondary max-w-2xl text-[15px] leading-relaxed">
-          选一个出身层，再移动开放度。三格是同一出身的 300
-          人会落到哪里。下层、中层、上层只是示意分格，不是职业分类方案，也不是一张社会网络。
-        </p>
-      </header>
+    <ToolPage
+      domain="sociology"
+      title="代际流动示意"
+      description="父母的处境，多大程度上决定孩子的将来？选一个出身，再移动开放度，看同一出身的孩子长大后会分布在哪里。"
+    >
       <MobilityLab />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
@@ -49,6 +44,6 @@ export default function Page() {
           ]}
         />
       </section>
-    </div>
+    </ToolPage>
   );
 }

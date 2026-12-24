@@ -23,7 +23,7 @@ export function PlotterStatusBar({
     <div className="border-border-faint flex flex-wrap items-center gap-4 border-t px-4 py-2.5">
       <div className="flex items-center gap-2">
         <span className="h-0.5 w-4" style={{ backgroundColor: COLORS.fn }} />
-        <span className="text-fg-muted font-mono text-[11px]">f(x) = {presetLabel}</span>
+        <span className="text-fg-muted text-xs">f(x) = {presetLabel}</span>
       </div>
       {showDerivative && (
         <div className="flex items-center gap-2">
@@ -31,7 +31,7 @@ export function PlotterStatusBar({
             className="h-0.5 w-4 border-b border-dashed"
             style={{ borderColor: COLORS.derivative }}
           />
-          <span className="font-mono text-[11px]" style={{ color: COLORS.derivative }}>
+          <span className="text-xs" style={{ color: COLORS.derivative }}>
             f&apos;(x)
           </span>
         </div>
@@ -42,7 +42,7 @@ export function PlotterStatusBar({
             className="inline-block h-3 w-4 rounded-sm"
             style={{ backgroundColor: COLORS.integral, opacity: 0.3 }}
           />
-          <span className="font-mono text-[11px]" style={{ color: COLORS.integral }}>
+          <span className="text-xs" style={{ color: COLORS.integral }}>
             ∫f(x)dx
           </span>
         </div>
@@ -54,7 +54,7 @@ export function PlotterStatusBar({
             className="inline-block h-2.5 w-2.5 rounded-full"
             style={{ backgroundColor: COLORS.trace }}
           />
-          <span className="font-mono text-[11px] text-[#f59e0b]">
+          <span className="text-xs text-[#f59e0b]">
             ({traceCoordinate(tracePoint.mathX, digits)},{" "}
             {traceCoordinate(tracePoint.mathY, digits, tracePoint.mathX)})
           </span>
@@ -65,7 +65,7 @@ export function PlotterStatusBar({
                 className="inline-block h-2 w-2 rounded-full"
                 style={{ backgroundColor: COLORS.derivative }}
               />
-              <span className="font-mono text-[11px] text-[#ef4444]">
+              <span className="text-xs text-[#ef4444]">
                 f&apos;({traceCoordinate(tracePoint.mathX, digits)}) = {fixed(derivativeTraceY, 3)}
               </span>
             </>

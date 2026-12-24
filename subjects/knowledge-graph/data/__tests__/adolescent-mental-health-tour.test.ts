@@ -40,11 +40,7 @@ describe("adolescent mental health evidence route", () => {
   });
 
   it("uses a labeled direct relation between every consecutive step", () => {
-    for (
-      let index = 0;
-      index < ADOLESCENT_MENTAL_HEALTH_TOUR.waypoints.length - 1;
-      index++
-    ) {
+    for (let index = 0; index < ADOLESCENT_MENTAL_HEALTH_TOUR.waypoints.length - 1; index++) {
       const source = ADOLESCENT_MENTAL_HEALTH_TOUR.waypoints[index]!;
       const target = ADOLESCENT_MENTAL_HEALTH_TOUR.waypoints[index + 1]!;
       const edge = ALL_EDGES.find(
@@ -79,7 +75,7 @@ describe("adolescent mental health evidence route", () => {
     expect(socialMedia).not.toContain("分歧完全来自");
     expect(socialMedia).not.toContain("JAMA Pediatrics 或");
     expect(socialMedia).toContain("平均关联也不能直接预测");
-    expect(schoolCommunity).toContain("筛查只能产生一个需要进一步理解的信号");
+    expect(schoolCommunity).toContain("筛查只能给出一个信号，提示某个学生的情况需要进一步了解");
     expect(schoolCommunity).toContain("支持性决策");
   });
 });

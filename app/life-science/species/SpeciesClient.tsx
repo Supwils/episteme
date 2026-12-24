@@ -15,16 +15,6 @@ import {
 } from "./catalog-view";
 import SpeciesComparison from "./SpeciesComparison";
 
-const ERA_ACCENTS: Readonly<Record<string, string>> = {
-  太古宙: "#e8a840",
-  元古宙: "#c678dd",
-  古生代: "#5a9ad8",
-  中生代: "#98c379",
-  新生代: "#c8a45a",
-  第四纪: "#a88adf",
-  全新世: "#d19a66",
-};
-
 function normalizeName(text: string): string {
   return text.normalize("NFKC").toLowerCase().trim();
 }
@@ -60,7 +50,6 @@ export default function SpeciesClient({ entries }: { entries: SpeciesCatalogEntr
   );
   const selectedFilter = SPECIES_FILTERS.find(({ key }) => key === view.filter)!;
   const visible = matching.filter(({ entry }) => selectedFilter.includes(entry));
-  const essayCount = useMemo(() => entries.filter(({ hasEssay }) => hasEssay).length, [entries]);
 
   useEffect(() => {
     const restore = () =>
@@ -86,16 +75,7 @@ export default function SpeciesClient({ entries }: { entries: SpeciesCatalogEntr
   }
 
   return (
-    <div className="mx-auto w-full max-w-[90rem] px-5 py-10 sm:px-10 sm:py-16 lg:px-16">
-      <header className="border-border-faint mb-9 border-b pb-8 sm:mb-12">
-        <h1 className="font-display text-fg-primary text-[2.4rem] leading-tight tracking-tight md:text-[3.2rem]">
-          物种<em className="text-accent-green italic">图鉴</em>
-        </h1>
-        <p className="text-fg-secondary mt-3 max-w-xl text-sm leading-relaxed">
-          {entries.length} 条物种与演化记录，其中 {essayCount} 条可读专题正文。
-        </p>
-      </header>
-
+    <>
       <SpeciesComparison
         entries={entriesBySlug}
         selection={view.comparison}
@@ -119,7 +99,7 @@ export default function SpeciesClient({ entries }: { entries: SpeciesCatalogEntr
             <button
               type="button"
               aria-label="清除图鉴搜索"
-              className="text-fg-muted hover:text-fg-primary focus-visible:outline-accent-green flex size-8 shrink-0 items-center justify-center focus-visible:outline-2"
+              className="text-fg-muted hover:text-fg-primary focus-visible:outline-accent-green -mr-3 flex size-11 shrink-0 items-center justify-center focus-visible:outline-2"
               onClick={() => {
                 updateView({ ...view, query: "" });
                 searchRef.current?.focus();
@@ -156,14 +136,14 @@ export default function SpeciesClient({ entries }: { entries: SpeciesCatalogEntr
               type="button"
               aria-pressed={view.filter === option.key}
               onClick={() => updateView({ ...view, filter: option.key })}
-              className={`focus-visible:outline-accent-green min-h-9 border px-3 py-1.5 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-colors ${
+              className={`focus-visible:outline-accent-green min-h-11 border px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-colors ${
                 view.filter === option.key
                   ? "border-accent-green/40 bg-accent-green/10 text-fg-primary"
                   : "border-border-faint bg-bg-near text-fg-muted hover:text-fg-primary"
               }`}
             >
               {option.label}
-              <span className="ml-1.5 font-mono tabular-nums">
+              <span className="ml-1.5 tabular-nums">
                 {matching.filter(({ entry }) => option.includes(entry)).length}
               </span>
             </button>
@@ -171,7 +151,7 @@ export default function SpeciesClient({ entries }: { entries: SpeciesCatalogEntr
         </div>
       </div>
 
-      <p role="status" className="text-fg-muted mb-3 text-xs tabular-nums">
+      <p role="status" className="text-fg-secondary mb-3 text-sm tabular-nums">
         {visible.length} 条结果
       </p>
       {visible.length ? (
@@ -194,7 +174,7 @@ export default function SpeciesClient({ entries }: { entries: SpeciesCatalogEntr
           <p>当前筛选无匹配记录。</p>
           <button
             type="button"
-            className="text-accent-green focus-visible:outline-accent-green min-h-9 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="text-accent-green focus-visible:outline-accent-green min-h-11 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
             onClick={() => {
               updateView({ ...DEFAULT_CATALOG_VIEW, comparison: view.comparison });
               searchRef.current?.focus();
@@ -204,7 +184,7 @@ export default function SpeciesClient({ entries }: { entries: SpeciesCatalogEntr
           </button>
         </div>
       )}
-    </div>
+    </>
   );
 }
 
@@ -219,7 +199,6 @@ function SpeciesCard({
   comparisonFull: boolean;
   onToggle: () => void;
 }) {
-  const accent = ERA_ACCENTS[entry.era] ?? "#4a9e6f";
   const titleId = `species-${entry.slug}-title`;
   const lifeStatus = entry.extinct === undefined ? null : entry.extinct ? "已灭绝" : "现存";
   const eraLabel = [entry.era, entry.period].filter(Boolean).join(" · ");
@@ -232,15 +211,8 @@ function SpeciesCard({
         aria-labelledby={titleId}
         className="group hover:bg-bg-elevated focus-visible:outline-accent-green flex min-h-48 flex-1 flex-col gap-3 p-5 focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-colors"
       >
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px]">
-          <span className="text-fg-secondary flex min-w-0 items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="size-1.5 shrink-0 rounded-full"
-              style={{ backgroundColor: accent }}
-            />
-            {entry.category}
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
+          <span className="text-fg-secondary min-w-0">{entry.category}</span>
           {lifeStatus ? <span className="text-fg-muted">{lifeStatus}</span> : null}
         </div>
         <div className="flex min-w-0 items-start justify-between gap-3">
@@ -252,9 +224,7 @@ function SpeciesCard({
               {entry.title}
             </h2>
             {subtitle ? (
-              <p className="text-fg-muted mt-1 font-mono text-[11px] break-words italic">
-                {subtitle}
-              </p>
+              <p className="text-fg-muted mt-1 text-xs break-words italic">{subtitle}</p>
             ) : null}
           </div>
           <span aria-hidden="true" className="text-fg-muted group-hover:text-accent-green shrink-0">

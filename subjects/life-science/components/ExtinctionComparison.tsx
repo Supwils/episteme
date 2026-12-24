@@ -41,7 +41,7 @@ export function ExtinctionComparison({ events }: { events: ComparisonEvent[] }) 
               type="button"
               aria-pressed={id === metric}
               className={
-                "focus-visible:outline-accent-green min-h-9 border px-3 py-1.5 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 " +
+                "focus-visible:outline-accent-green min-h-11 border px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 " +
                 (id === metric
                   ? "border-accent-green/50 bg-accent-green/10 text-fg-primary"
                   : "border-border-faint text-fg-secondary hover:text-fg-primary")
@@ -64,9 +64,7 @@ export function ExtinctionComparison({ events }: { events: ComparisonEvent[] }) 
               className="group border-border-faint bg-bg-near hover:bg-bg-elevated focus-visible:outline-accent-green grid gap-3 border p-4 focus-visible:outline-2 focus-visible:outline-offset-2 sm:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] sm:items-center sm:gap-6 sm:p-5"
             >
               <div>
-                <p className="text-fg-muted mb-1 font-mono text-xs tabular-nums">
-                  {event.dateDisplay}
-                </p>
+                <p className="text-fg-muted mb-1 text-sm tabular-nums">{event.dateDisplay}</p>
                 <h3 className="font-display text-fg-primary group-hover:text-accent-green text-base font-semibold">
                   {event.name}{" "}
                   <span aria-hidden="true" className="text-fg-muted ml-1">

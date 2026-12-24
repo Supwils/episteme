@@ -1,14 +1,4 @@
 /* === SCHOLARLY BROWSE PAGE === */
-.human-history-root .scholarly-page {
-  padding: 100px 24px 80px;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-.human-history-root .scholarly-header {
-  text-align: center;
-  margin-bottom: 32px;
-}
 
 .human-history-root .scholarly-stats {
   display: grid;
@@ -37,7 +27,6 @@
 .human-history-root .scholarly-card:hover {
   border-color: var(--border-hover);
   background: var(--bg-card-hover);
-  transform: translateY(-2px);
 }
 
 .human-history-root .sch-card-head {
@@ -48,22 +37,21 @@
 }
 
 .human-history-root .sch-card-pages {
-  font-family: var(--mono);
-  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
   color: var(--gold);
-  letter-spacing: 0.1em;
 }
 
 .human-history-root .sch-card-era {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   padding: 2px 8px;
   border-radius: 99px;
   border: 1px solid;
 }
 
 .human-history-root .sch-card-year {
-  font-family: var(--mono);
-  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
   color: var(--parchment-dim);
   margin-left: auto;
 }
@@ -79,7 +67,7 @@
 .human-history-root .sch-card-quote {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--gold);
   line-height: 1.6;
   margin: 0 0 10px;
@@ -93,7 +81,7 @@
 }
 
 .human-history-root .sch-card-fact {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   color: var(--parchment-dim);
   line-height: 1.5;
   padding: 4px 8px;
@@ -105,9 +93,4 @@
 
 .human-history-root .ls-sch-btn {
   margin-top: 6px;
-}
-
-.human-history-root .gp-scholarly-btn {
-  margin-top: 10px;
-  display: inline-flex;
 }

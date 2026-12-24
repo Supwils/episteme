@@ -17,7 +17,7 @@ import {
 
 const REFERENCE = buildPendulumArray(0)[CHANGED_PENDULUM]!;
 const CONTROL =
-  "bg-fg-disabled/20 text-fg-secondary hover:bg-fg-disabled/30 min-h-9 rounded-lg px-3 text-sm";
+  "bg-fg-disabled/20 text-fg-secondary hover:bg-fg-disabled/30 min-h-11 rounded-lg px-3 text-sm";
 
 export function PendulumWave({ className }: { className?: string }) {
   const [isPlaying, setIsPlaying] = useState(false);

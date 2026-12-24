@@ -23,7 +23,6 @@
 }
 
 .summit-header a {
-  margin-left: 0.75rem;
   color: var(--brass-ink, var(--brass));
   white-space: nowrap;
 }

@@ -720,6 +720,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "control-and-feedback": "/engineering/foundations/control-and-feedback",
   "control-theory": "/mathematics/concepts/control-theory",
   convergence: "/mathematics/concepts/convergence",
+  "conversation-transcription-casebook":
+    "/linguistics/methods-and-frontiers/conversation-transcription-casebook",
   "convex-hull": "/computer-science/algorithms/convex-hull",
   "convolutional-neural-networks": "/computer-science/algorithms/convolutional-neural-networks",
   "cook-1971-np-completeness": "/computer-science/theory/cook-1971-np-completeness",
@@ -1098,6 +1100,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "engels-law": "/economics/concepts/engels-law",
   "engineering-ethics": "/engineering/frontiers/engineering-ethics",
   "engines-and-turbines": "/engineering/machines/engines-and-turbines",
+  "ensemble-effect": "/literature/narrative-basics/ensemble-effect",
   "ensemble-prediction-and-decision":
     "/earth-science/climate-risks/ensemble-prediction-and-decision",
   "environmental-economics": "/economics/concepts/environmental-economics",
@@ -1919,6 +1922,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "joule-1850-mechanical-equivalent":
     "/universe-physics/knowledge-base/热力学--joule-1850-mechanical-equivalent",
   "judea-pearl": "/computer-science/pioneers/judea-pearl",
+  "judging-a-person-by-the-group": "/psychology/phenomena/judging-a-person-by-the-group",
   "judgment-reading-casebook": "/law/foundations/judgment-reading-casebook",
   "judiciary-and-judicial-review": "/political-science/institutions/judiciary-and-judicial-review",
   "juno-gravity-and-jupiter-deep-winds":
@@ -2821,6 +2825,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   printmaking: "/arts/media/printmaking",
   "priority-inversion": "/computer-science/concepts/priority-inversion",
   "privacy-engineering": "/computer-science/concepts/privacy-engineering",
+  "private-doubts-public-agreement": "/psychology/phenomena/private-doubts-public-agreement",
   "privatization-is-not-disappearance":
     "/religion/secularization/privatization-is-not-disappearance",
   probability: "/mathematics/concepts/probability",

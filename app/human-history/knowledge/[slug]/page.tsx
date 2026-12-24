@@ -1,6 +1,5 @@
-import "../../styles/pages/knowledge.css";
+import "@/components/markdown/prose.css";
 import { withCanonicalPath } from "@/lib/article-canonical";
-import { OfflineArticle } from "@/components/article/OfflineArticle";
 import Link from "next/link";
 import { serializeJsonLd } from "@/lib/jsonld";
 import { notFound } from "next/navigation";
@@ -12,26 +11,18 @@ import {
 } from "@/lib/history-knowledge-markdown";
 import { resolveWikiLink } from "@/lib/wiki-link-index";
 import { SITE_URL } from "@/lib/constants";
-import { Backlinks } from "@/components/Backlinks";
+import { ArticleLayout } from "@/components/ArticleLayout";
+import { SidebarCard, SidebarFacts } from "@/components/article/SidebarCard";
+import { TableOfContents } from "@/components/TableOfContents";
 import { redirectIfMerged } from "@/lib/merged-articles";
 import { isSafeHref } from "@/lib/urls";
+import { matchMarkdownImage } from "@/lib/markdown-link";
+import { MarkdownImage } from "@/components/markdown/image";
+import { HISTORY_ACCENT } from "../../accent";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
-
-const ERA_COLORS: Record<string, string> = {
-  远古时期: "#8b6914",
-  古典时期: "#c8443a",
-  中世纪: "#4a148c",
-  近代: "#2d6a4f",
-  现代: "#2b4a73",
-  当代: "#6b4226",
-  未来展望: "#1a5276",
-  人物: "#c8a951",
-  文明: "#a8362b",
-  事件: "#7d6608",
-};
 
 export async function generateStaticParams() {
   return []; // On-demand SSG: build on first request, then cache until the next deployment
@@ -59,7 +50,13 @@ type LinkResolver = (target: string) => string | null;
 
 function renderHistoryInline(text: string, resolveLink: LinkResolver): React.ReactNode {
   return historyKnowledgeInline(text).map((part, index) => {
-    if (part.kind === "strong") return <strong key={index}>{part.text}</strong>;
+    if (part.kind === "strong") {
+      return (
+        <strong key={index} className="md-strong">
+          {part.text}
+        </strong>
+      );
+    }
     if (part.kind !== "wiki" && part.kind !== "link") return part.text;
     const href =
       part.kind === "wiki"
@@ -69,7 +66,7 @@ function renderHistoryInline(text: string, resolveLink: LinkResolver): React.Rea
       <Link
         key={index}
         href={href}
-        style={{ color: "#7fb2dd", textDecoration: "underline", textUnderlineOffset: "2px" }}
+        className="text-accent-gold underline underline-offset-2 transition-opacity hover:opacity-80"
       >
         {part.text}
       </Link>
@@ -80,19 +77,29 @@ function renderHistoryInline(text: string, resolveLink: LinkResolver): React.Rea
 }
 
 function renderHistoryTable(rows: string[][], index: number, resolveLink: LinkResolver) {
+  const [headers = [], ...body] = rows;
   return (
-    <div key={index} className="kb-detail-table-wrap">
-      <table className="kb-detail-table">
+    <div
+      key={index}
+      tabIndex={0}
+      role="region"
+      aria-label="可横向滚动的数据表"
+      className="md-table"
+    >
+      <table>
+        <thead>
+          <tr>
+            {headers.map((cell, ci) => (
+              <th key={ci}>{renderHistoryInline(cell, resolveLink)}</th>
+            ))}
+          </tr>
+        </thead>
         <tbody>
-          {rows.map((row, ri) => (
+          {body.map((row, ri) => (
             <tr key={ri}>
-              {row.map((cell, ci) =>
-                ri === 0 ? (
-                  <th key={ci}>{renderHistoryInline(cell, resolveLink)}</th>
-                ) : (
-                  <td key={ci}>{renderHistoryInline(cell, resolveLink)}</td>
-                )
-              )}
+              {row.map((cell, ci) => (
+                <td key={ci}>{renderHistoryInline(cell, resolveLink)}</td>
+              ))}
             </tr>
           ))}
         </tbody>
@@ -113,34 +120,46 @@ function renderHistoryBlock(
         <pre
           key={index}
           tabIndex={0}
-          className="my-6 overflow-x-auto rounded-md p-4 font-mono text-sm"
-          style={{ backgroundColor: "var(--bg-elev)", color: "var(--parchment)" }}
+          className="border-border-faint bg-bg-elevated text-fg-primary my-6 overflow-x-auto border p-4 font-mono text-sm"
         >
           <code>{block.text}</code>
         </pre>
       );
     case "heading": {
+      if (block.level === 4) {
+        return (
+          <h4 key={index} id={block.id} className="md-h4">
+            {block.text}
+          </h4>
+        );
+      }
       const Tag = `h${block.level}` as const;
       return (
-        <Tag key={index} id={block.id} className={`kb-detail-${Tag} scroll-mt-24`}>
-          {block.text}
-        </Tag>
+        <div key={index} className={`md-heading md-heading--${Tag}`}>
+          <Tag id={block.id} className={`md-${Tag} text-fg-primary`}>
+            {block.text}
+          </Tag>
+        </div>
       );
     }
     case "quote":
       return (
-        <blockquote key={index} className="kb-detail-quote">
+        <blockquote key={index} className="md-quote">
           {block.lines.map((line, li) => (
             <p key={li}>{inline(line)}</p>
           ))}
         </blockquote>
       );
     case "rule":
-      return <hr key={index} className="kb-detail-hr" />;
+      return (
+        <div key={index} className="md-rule" aria-hidden>
+          <span />
+        </div>
+      );
     case "list": {
       const Tag = block.ordered ? "ol" : "ul";
       return (
-        <Tag key={index} className={block.ordered ? "kb-detail-olist" : "kb-detail-list"}>
+        <Tag key={index} className="md-list" data-ordered={block.ordered || undefined}>
           {block.items.map((item, li) => (
             <li key={li}>{inline(item)}</li>
           ))}
@@ -149,12 +168,19 @@ function renderHistoryBlock(
     }
     case "table":
       return renderHistoryTable(block.rows, index, resolveLink);
-    case "paragraph":
+    case "paragraph": {
+      const image = matchMarkdownImage(block.text);
+      if (image?.source === block.text) {
+        return (
+          <MarkdownImage key={index} src={image.src} alt={image.alt} accentColor={HISTORY_ACCENT} />
+        );
+      }
       return (
-        <p key={index} className="kb-detail-p">
+        <p key={index} className="md-p">
           {inline(block.text)}
         </p>
       );
+    }
   }
 }
 
@@ -169,8 +195,6 @@ export default async function KnowledgeArticlePage({ params }: Props) {
   redirectIfMerged("/human-history/knowledge", slug);
   const article = getArticleBySlug(slug);
   if (!article) notFound();
-
-  const accent = ERA_COLORS[article.era] ?? "#c8a951";
 
   const allSlugs = new Set(getAllArticles().map((a) => a.slug));
   const currentDir = article.filePath.includes("/")
@@ -214,50 +238,43 @@ export default async function KnowledgeArticlePage({ params }: Props) {
     keywords: article.tags?.join(", ") || "",
   };
 
+  const inRegionFolder = article.filePath.split("/").length > 2;
+  const facts = [
+    { label: "分类", value: article.eraLabel },
+    { label: "时期", value: article.period },
+    { label: "地区", value: inRegionFolder ? article.category : undefined },
+    { label: "更新日期", value: article.updated },
+  ].filter((row) => row.value);
+
   return (
-    <div className="kb-detail-page">
-      <OfflineArticle url={`/human-history/knowledge/${article.slug}`} />
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
-      <nav className="kb-detail-nav">
-        <Link href="/human-history/knowledge" className="kb-back-link">
-          ← 返回知识库
-        </Link>
-        <span className="kb-detail-breadcrumb">
-          {article.eraLabel} {article.category !== article.eraLabel ? `/ ${article.category}` : ""}
-        </span>
-      </nav>
-
-      <article className="kb-detail-article">
-        <header className="kb-detail-header">
-          <span className="kb-detail-era" style={{ color: accent, borderColor: accent }}>
-            {article.eraLabel}
-          </span>
-          <h1 className="kb-detail-title">{article.title}</h1>
-          {article.summary && <p className="kb-detail-lede">{article.summary}</p>}
-          {article.period && <p className="kb-detail-period">{article.period}</p>}
-          {article.tags.length > 0 && (
-            <div className="kb-detail-tags">
-              {article.tags.map((tag) => (
-                <span key={tag} className="kb-detail-tag">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-        </header>
-
-        <div className="kb-detail-body">{renderMarkdown(article.content, resolveLink)}</div>
-      </article>
-
-      <div className="kb-detail-footer">
-        <Link href="/human-history/knowledge" className="kb-back-bottom">
-          ← 返回知识库
-        </Link>
-      </div>
-      <Backlinks url={`/human-history/knowledge/${slug}`} />
-    </div>
+      <ArticleLayout
+        domain="human-history"
+        backHref="/human-history/knowledge"
+        backLabel="← 返回知识库"
+        url={`/human-history/knowledge/${article.slug}`}
+        accent={HISTORY_ACCENT}
+        eyebrow={article.eraLabel}
+        eyebrowMeta={article.period ? [article.period] : undefined}
+        title={article.title}
+        lede={article.summary}
+        content={article.content}
+        tags={article.tags}
+        sidebar={
+          <>
+            <TableOfContents accentColor={HISTORY_ACCENT} />
+            <SidebarCard title="条目信息">
+              <SidebarFacts rows={facts} />
+            </SidebarCard>
+          </>
+        }
+      >
+        <div className="md-prose">{renderMarkdown(article.content, resolveLink)}</div>
+      </ArticleLayout>
+    </>
   );
 }
