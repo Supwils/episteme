@@ -5,7 +5,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { clsx } from "clsx";
 import type { GraphNode } from "../data/types";
-import { nodeTypeLabel, POINTER_X_VAR, POINTER_Y_VAR } from "../lib/constants";
+import { DOMAIN_COLORS, nodeTypeLabel, POINTER_X_VAR, POINTER_Y_VAR } from "../lib/constants";
+import { DOMAIN_META, domainChipStyle } from "./detail-panel/constants";
 import { GraphDescriptionsContext } from "../lib/graph-descriptions-context";
 
 export type GraphTooltipProps = {
@@ -13,166 +14,6 @@ export type GraphTooltipProps = {
   /** A fixed viewport point, or null to follow the pointer. */
   position: { x: number; y: number } | null;
   connectedCount: number;
-};
-
-const DOMAIN_META: Record<
-  GraphNode["domain"],
-  { label: string; color: string; bg: string; border: string; borderColor: string }
-> = {
-  physics: {
-    label: "宇宙物理",
-    color: "text-indigo-300",
-    bg: "bg-indigo-500/20",
-    border: "border-indigo-500/30",
-    borderColor: "#6366f1",
-  },
-  history: {
-    label: "人类历史",
-    color: "text-red-300",
-    bg: "bg-red-500/20",
-    border: "border-red-400/30",
-    borderColor: "#ef4444",
-  },
-  philosophy: {
-    label: "哲学思想",
-    color: "text-amber-300",
-    bg: "bg-amber-500/20",
-    border: "border-amber-400/30",
-    borderColor: "#f59e0b",
-  },
-  "life-science": {
-    label: "生命科学",
-    color: "text-emerald-300",
-    bg: "bg-emerald-500/20",
-    border: "border-emerald-400/30",
-    borderColor: "#10b981",
-  },
-  economics: {
-    label: "经济学",
-    color: "text-yellow-300",
-    bg: "bg-yellow-500/20",
-    border: "border-yellow-400/30",
-    borderColor: "#e8b84a",
-  },
-  psychology: {
-    label: "心理学",
-    color: "text-pink-300",
-    bg: "bg-pink-500/20",
-    border: "border-pink-400/30",
-    borderColor: "#d4789c",
-  },
-  "computer-science": {
-    label: "计算机科学",
-    color: "text-blue-300",
-    bg: "bg-blue-500/20",
-    border: "border-blue-400/30",
-    borderColor: "#4f9cf0",
-  },
-  "political-science": {
-    label: "政治学",
-    color: "text-rose-300",
-    bg: "bg-rose-500/20",
-    border: "border-rose-400/30",
-    borderColor: "#c25b5b",
-  },
-  cosmology: {
-    label: "宇宙学",
-    color: "text-sky-300",
-    bg: "bg-sky-500/20",
-    border: "border-sky-400/30",
-    borderColor: "#3b82f6",
-  },
-  mathematics: {
-    label: "数学",
-    color: "text-violet-300",
-    bg: "bg-violet-500/20",
-    border: "border-violet-400/30",
-    borderColor: "#8b5cf6",
-  },
-  "earth-science": {
-    label: "地球科学",
-    color: "text-green-300",
-    bg: "bg-green-500/20",
-    border: "border-green-400/30",
-    borderColor: "#4f9d76",
-  },
-  medicine: {
-    label: "医学与公共卫生",
-    color: "text-rose-300",
-    bg: "bg-rose-500/20",
-    border: "border-rose-400/30",
-    borderColor: "#d9544d",
-  },
-  chemistry: {
-    label: "化学",
-    color: "text-orange-300",
-    bg: "bg-orange-500/20",
-    border: "border-orange-400/30",
-    borderColor: "#e08a3c",
-  },
-  sociology: {
-    label: "社会学",
-    color: "text-lime-300",
-    bg: "bg-lime-500/20",
-    border: "border-lime-400/30",
-    borderColor: "#7a8f5a",
-  },
-  linguistics: {
-    label: "语言学",
-    color: "text-teal-300",
-    bg: "bg-teal-500/20",
-    border: "border-teal-400/30",
-    borderColor: "#3f8f8a",
-  },
-  law: {
-    label: "法学",
-    color: "text-amber-300",
-    bg: "bg-amber-500/20",
-    border: "border-amber-400/30",
-    borderColor: "#a8843c",
-  },
-  arts: {
-    label: "艺术",
-    color: "text-orange-300",
-    bg: "bg-orange-500/20",
-    border: "border-orange-400/30",
-    borderColor: "#b0785a",
-  },
-  literature: {
-    label: "文学与叙事",
-    color: "text-amber-300",
-    bg: "bg-amber-700/20",
-    border: "border-amber-700/30",
-    borderColor: "#8b5e4a",
-  },
-  religion: {
-    label: "宗教学",
-    color: "text-violet-300",
-    bg: "bg-violet-700/20",
-    border: "border-violet-700/30",
-    borderColor: "#6b5c8a",
-  },
-  anthropology: {
-    label: "人类学与考古",
-    color: "text-amber-300",
-    bg: "bg-amber-800/20",
-    border: "border-amber-800/30",
-    borderColor: "#8b5a3c",
-  },
-  education: {
-    label: "教育学与学习科学",
-    color: "text-sky-300",
-    bg: "bg-sky-800/20",
-    border: "border-sky-800/30",
-    borderColor: "#3d6b8a",
-  },
-  engineering: {
-    label: "工程与技术",
-    color: "text-slate-300",
-    bg: "bg-slate-500/20",
-    border: "border-slate-400/30",
-    borderColor: "#8a919e",
-  },
 };
 
 const OFFSET_X = 16;
@@ -201,7 +42,6 @@ export const GraphTooltip = memo(function GraphTooltip({
 
   if (!node) return null;
 
-  const meta = DOMAIN_META[node.domain];
   const typeLabel = nodeTypeLabel(node);
   const description = descriptions?.get(node.id) ?? node.description;
   const truncatedDesc = description.length > 80 ? description.slice(0, 80) + "…" : description;
@@ -218,7 +58,7 @@ export const GraphTooltip = memo(function GraphTooltip({
           exit={reducedMotion ? undefined : { opacity: 0, scale: 0.95, y: 4 }}
           transition={reducedMotion ? { duration: 0 } : { duration: 0.15, ease: "easeOut" }}
           className={clsx(
-            "border-border-faint pointer-events-none z-[100] max-w-[280px] rounded-xl border shadow-[0_8px_32px_rgba(0,0,0,0.5)]",
+            "border-border-faint pointer-events-none z-[100] max-w-[300px] overflow-hidden rounded-lg border shadow-[0_12px_32px_-16px_rgba(0,0,0,0.4)]",
             isMobile ? "fixed top-3 left-1/2 -translate-x-1/2" : "fixed"
           )}
           style={
@@ -243,28 +83,23 @@ export const GraphTooltip = memo(function GraphTooltip({
         >
           <div
             className="flex flex-col gap-2 p-3"
-            style={{ borderLeft: `3px solid ${meta.borderColor}` }}
+            style={{ borderLeft: `3px solid ${DOMAIN_COLORS[node.domain]}` }}
           >
             {/* Domain badge */}
             <span
-              className={clsx(
-                "inline-flex w-fit items-center rounded-full px-2 py-0.5 font-mono text-[9px] font-medium tracking-[0.15em] uppercase",
-                meta.bg,
-                "text-fg-primary",
-                meta.border,
-                "border"
-              )}
+              className="text-fg-primary inline-flex w-fit items-center rounded border px-2 py-0.5 text-[0.6875rem]"
+              style={domainChipStyle(node.domain)}
             >
-              {meta.label}
+              {DOMAIN_META[node.domain].label}
             </span>
 
             {/* Title */}
-            <h4 className="text-fg-primary text-[14px] leading-tight font-semibold">
+            <h4 className="text-fg-primary text-[1rem] leading-tight font-semibold">
               {node.label}
             </h4>
 
             {/* Type + era */}
-            <div className="text-fg-muted flex flex-wrap items-center gap-2 text-[11px]">
+            <div className="text-fg-muted flex flex-wrap items-center gap-2 text-xs">
               <span>{typeLabel}</span>
               {node.era ? (
                 <>
@@ -286,11 +121,11 @@ export const GraphTooltip = memo(function GraphTooltip({
 
             {/* Description preview */}
             {truncatedDesc ? (
-              <p className="text-fg-muted text-[11px] leading-relaxed">{truncatedDesc}</p>
+              <p className="text-fg-secondary text-[0.8125rem] leading-relaxed">{truncatedDesc}</p>
             ) : null}
 
             {/* Click hint */}
-            <span className="text-fg-muted mt-0.5 text-[10px]">查看详情</span>
+            <span className="text-fg-muted mt-0.5 text-[0.6875rem]">点击查看详情</span>
           </div>
         </motion.div>
       ) : null}

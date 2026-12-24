@@ -1,0 +1,298 @@
+@reference "../../../app/globals.css";
+
+/* 工程：一张图纸。首屏是带图幅分区、标题栏的桁架受力图；
+   学习主线每步配一个详图；板块目录是带序号圈的零件明细表。 */
+
+.landing[data-domain="engineering"] {
+  --ink: var(--color-fg-secondary);
+
+  .landing-hero {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    padding: clamp(2rem, 5vw, 2.75rem);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg-panel);
+  }
+
+  /* 图框用粗线，图框与纸边之间写分区号。 */
+  .landing-hero::before {
+    content: "";
+    position: absolute;
+    inset: 1.5rem;
+    border: 2px solid var(--color-fg-primary);
+    pointer-events: none;
+  }
+
+  .eng-zones {
+    position: absolute;
+    inset: 0 1.5rem auto;
+    display: flex;
+    height: 1.5rem;
+    font-size: 0.8125rem;
+    color: var(--ink);
+  }
+
+  .eng-zones[data-side="bottom"] {
+    inset-block: auto 0;
+  }
+
+  .eng-zones[data-side="left"],
+  .eng-zones[data-side="right"] {
+    inset: 1.5rem auto 1.5rem 0;
+    flex-direction: column;
+    width: 1.5rem;
+    height: auto;
+  }
+
+  .eng-zones[data-side="right"] {
+    inset-inline: auto 0;
+  }
+
+  .eng-zones > span {
+    display: grid;
+    flex: 1;
+    place-items: center;
+  }
+
+  .eng-zones > span + span {
+    border-inline-start: 1px solid var(--color-border-strong);
+  }
+
+  .eng-zones:is([data-side="left"], [data-side="right"]) > span + span {
+    border-width: 1px 0 0;
+  }
+
+  .eng-truss,
+  .eng-details {
+    overflow-x: auto;
+  }
+
+  .eng-truss svg {
+    width: 100%;
+    min-width: 48rem;
+  }
+
+  :is(.eng-truss, .eng-details) text {
+    fill: var(--color-fg-primary);
+    stroke: none;
+    font-size: 16px;
+    text-anchor: middle;
+  }
+
+  .eng-truss text {
+    font-size: 18px;
+  }
+
+  .eng-line,
+  .eng-details svg,
+  .section-index__mark {
+    fill: none;
+    stroke: var(--ink);
+  }
+
+  .eng-solid {
+    fill: var(--ink);
+    stroke: none;
+  }
+
+  .eng-pull {
+    stroke: var(--landing-pigment);
+  }
+
+  .eng-push,
+  .eng-bold {
+    stroke: var(--color-fg-primary);
+  }
+
+  .eng-bold {
+    stroke-width: 2.5;
+  }
+
+  .eng-push-core {
+    stroke: var(--color-bg-panel);
+  }
+
+  .eng-idle {
+    stroke: var(--ink);
+    stroke-dasharray: 7 5;
+  }
+
+  .eng-pin {
+    fill: var(--color-bg-panel);
+    stroke: var(--color-fg-primary);
+    stroke-width: 2;
+  }
+
+  .eng-notes {
+    margin-bottom: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .eng-title {
+    border: 1px solid var(--color-fg-primary);
+    background: var(--color-bg-panel);
+    font-size: 0.875rem;
+  }
+
+  .eng-title > div {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+  }
+
+  .eng-title > div + div {
+    border-block-start: 1px solid var(--color-border-strong);
+  }
+
+  .eng-title :is(dt, dd) {
+    padding: 0.35rem 0.75rem;
+  }
+
+  .eng-title dt {
+    color: var(--ink);
+  }
+
+  .eng-details {
+    display: none;
+  }
+
+  /* 明细表：序号圈、零件图、名称、数量。 */
+  .landing-block {
+    counter-reset: part;
+  }
+
+  .section-index {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+    gap: 1px;
+    padding: 1px;
+    border: 1px solid var(--color-fg-primary);
+    background: var(--color-border-strong);
+  }
+
+  .section-index > li {
+    counter-increment: part;
+    background: var(--color-bg-base);
+  }
+
+  .section-index__card {
+    position: relative;
+    display: grid;
+    grid-template: auto 1fr / 1.75rem 4rem minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    align-items: start;
+    padding: 1rem;
+    border: 0;
+  }
+
+  .section-index__card::before {
+    content: counter(part);
+    grid-row: span 2;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1.5px solid var(--color-fg-primary);
+    border-radius: 50%;
+    line-height: 1.55rem;
+    text-align: center;
+  }
+
+  .section-index__mark {
+    grid-row: span 2;
+    stroke-width: 1.5;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="engineering"] {
+    .landing-hero[data-cover] {
+      grid-template-columns: 5fr 6fr 6fr;
+      gap: 1rem 2rem;
+      align-items: start;
+    }
+
+    .landing-hero__text {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 0.6rem 4rem;
+    }
+
+    .landing-hero__text > * {
+      grid-column: 2;
+      justify-self: start;
+      margin-top: 0;
+    }
+
+    .landing-hero__title {
+      grid-column: 1;
+    }
+
+    .landing-hero__question {
+      grid-area: 2 / 1 / span 4;
+      font-size: clamp(2.125rem, 1.4rem + 1.5vw, 2.75rem);
+    }
+
+    /* 图在中间，封面、说明和标题栏排在图下；标题栏贴着图框右下角。 */
+    .landing-hero__form {
+      display: contents;
+    }
+
+    .eng-truss {
+      grid-area: 2 / 1 / auto / -1;
+    }
+
+    .landing-hero__figure {
+      grid-row: 3;
+    }
+
+    .eng-title {
+      align-self: end;
+      margin: 0 -1.25rem -1.25rem 0;
+      border-width: 1px 0 0 1px;
+    }
+
+    .landing-block:has(> .eng-details) {
+      display: grid;
+      grid-template: repeat(7, auto) / 21rem minmax(0, 1fr);
+    }
+
+    .landing-block:has(> .eng-details) > :is(h2, .landing-block__note) {
+      grid-column: 1 / -1;
+    }
+
+    .eng-details,
+    .spine-ascent {
+      display: grid;
+      grid-row: 3 / span 5;
+      grid-template: subgrid / minmax(0, 1fr);
+      align-items: stretch;
+      gap: 0;
+      border: 1px solid var(--color-fg-primary);
+    }
+
+    .spine-ascent {
+      grid-column: 2;
+      border-inline-start: 0;
+    }
+
+    .spine-ascent__step {
+      margin: 0;
+    }
+
+    .eng-details svg {
+      width: 100%;
+      padding: 0.75rem 0.5rem;
+    }
+
+    .spine-ascent__card {
+      justify-content: center;
+      padding: 1rem 2rem;
+      border: 0;
+    }
+
+    .eng-details > * + *,
+    .spine-ascent__step + .spine-ascent__step {
+      border-block-start: 1px solid var(--color-border-strong);
+    }
+  }
+}

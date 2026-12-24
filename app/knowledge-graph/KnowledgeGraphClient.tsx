@@ -11,6 +11,7 @@ import {
   readGraphDescriptions,
   unpackGraphData,
 } from "@/subjects/knowledge-graph/lib/graph-wire";
+import { withDegrees } from "@/subjects/knowledge-graph/lib/constants";
 import { GraphDescriptionsContext } from "@/subjects/knowledge-graph/lib/graph-descriptions-context";
 
 type GraphData = ReturnType<typeof unpackGraphData>;
@@ -76,7 +77,9 @@ export function KnowledgeGraphClient() {
         return r.json();
       })
       .then((d: Parameters<typeof unpackGraphData>[0]) => {
-        if (!controller.signal.aborted) setData(unpackGraphData(d));
+        if (controller.signal.aborted) return;
+        const graph = unpackGraphData(d);
+        setData({ ...graph, nodes: withDegrees(graph.nodes, graph.edges) });
       })
       .catch(() => {
         // An HTTP or parse failure must not masquerade as an empty graph.

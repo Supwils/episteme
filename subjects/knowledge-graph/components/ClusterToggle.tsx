@@ -20,9 +20,9 @@ export function ClusterToggle({
       className={clsx(
         "flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium",
         "border transition-all duration-200",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366f1]",
+        "focus-visible:outline-accent-gold focus-visible:outline-2 focus-visible:outline-offset-2",
         clusterMode
-          ? "text-fg-primary border-indigo-500/30 bg-indigo-500/10"
+          ? "text-fg-primary border-accent-gold/30 bg-accent-gold/10"
           : "border-border-faint text-fg-muted hover:border-border-subtle hover:text-fg-primary"
       )}
       aria-pressed={clusterMode}

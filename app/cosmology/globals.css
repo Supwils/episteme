@@ -62,7 +62,7 @@
   --color-border-strong: rgba(255, 255, 255, 0.2);
   --brass-ink: #c39a45;
   --color-bg-floating: #1e2a3d;
-  --color-accent-gold: #c39a45;
+  --color-accent-gold: #4d98c8;
   min-height: 100vh;
   background: var(--color-bg-deep);
   color: var(--color-fg-primary);

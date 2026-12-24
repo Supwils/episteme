@@ -1,3 +1,4 @@
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { notFound } from "next/navigation";
 import { createFrontier, FRONTIER_DOMAIN_CONFIG, type FrontierDomain } from "@/lib/frontier";
 import { ArticleLayout } from "@/components/ArticleLayout";
@@ -47,7 +48,7 @@ export function FrontierArticleView({ domain, slug }: { domain: FrontierDomain; 
   const currentIndex = all.findIndex((a) => a.slug === article.slug);
   const prev = currentIndex > 0 ? all[currentIndex - 1] : null;
   const next = currentIndex >= 0 && currentIndex < all.length - 1 ? all[currentIndex + 1] : null;
-  const accent = config.accent;
+  const accent = subjectAccent(domain);
   const url = `/${domain}/frontier/${article.slug}`;
 
   const jsonLd = createArticleJsonLd({

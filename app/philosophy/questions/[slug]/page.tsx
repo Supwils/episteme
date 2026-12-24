@@ -8,9 +8,9 @@ import { serializeJsonLd, createArticleJsonLd } from "@/lib/jsonld";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { SidebarCard, SidebarFacts, SidebarLinks } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 
-const ACCENT = getSubjectNav("philosophy")!.accent;
+const ACCENT = subjectAccent("philosophy");
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders

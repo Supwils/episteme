@@ -12,9 +12,9 @@ import { TableOfContents } from "@/components/TableOfContents";
 import { serializeJsonLd, createDefinedTermJsonLd } from "@/lib/jsonld";
 import { getNarration } from "@/lib/narration";
 import { NarrationButton } from "@/components/narration/NarrationButton";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 
-const ACCENT = getSubjectNav("philosophy")!.accent;
+const ACCENT = subjectAccent("philosophy");
 
 export function generateStaticParams() {
   return []; // On-demand SSG: build on first request, then cache until the next deployment

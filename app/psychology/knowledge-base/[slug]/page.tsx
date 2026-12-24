@@ -9,9 +9,9 @@ import { TableOfContents } from "@/components/TableOfContents";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { SITE_URL } from "@/lib/constants";
 import { serializeJsonLd, createArticleJsonLd } from "@/lib/jsonld";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 
-const ACCENT = getSubjectNav("psychology")!.accent;
+const ACCENT = subjectAccent("psychology");
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders

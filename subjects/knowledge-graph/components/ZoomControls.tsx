@@ -13,7 +13,7 @@ export function ZoomControls({ zoom, onZoomIn, onZoomOut, onFitToScreen }: ZoomC
       <button
         type="button"
         onClick={onZoomOut}
-        className="border-border-faint text-fg-muted hover:border-border-subtle hover:text-fg-primary/70 flex h-7 w-7 items-center justify-center rounded-lg border transition-all duration-200 hover:bg-[var(--input-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366f1]"
+        className="border-border-faint text-fg-muted hover:border-border-subtle hover:text-fg-primary/70 focus-visible:outline-accent-gold flex h-7 w-7 items-center justify-center rounded-lg border transition-all duration-200 hover:bg-[var(--input-bg)] focus-visible:outline-2 focus-visible:outline-offset-2"
         aria-label="缩小"
       >
         <svg
@@ -37,7 +37,7 @@ export function ZoomControls({ zoom, onZoomIn, onZoomOut, onFitToScreen }: ZoomC
       <button
         type="button"
         onClick={onZoomIn}
-        className="border-border-faint text-fg-muted hover:border-border-subtle hover:text-fg-primary/70 flex h-7 w-7 items-center justify-center rounded-lg border transition-all duration-200 hover:bg-[var(--input-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366f1]"
+        className="border-border-faint text-fg-muted hover:border-border-subtle hover:text-fg-primary/70 focus-visible:outline-accent-gold flex h-7 w-7 items-center justify-center rounded-lg border transition-all duration-200 hover:bg-[var(--input-bg)] focus-visible:outline-2 focus-visible:outline-offset-2"
         aria-label="放大"
       >
         <svg
@@ -56,7 +56,7 @@ export function ZoomControls({ zoom, onZoomIn, onZoomOut, onFitToScreen }: ZoomC
       <button
         type="button"
         onClick={onFitToScreen}
-        className="border-border-faint text-fg-muted hover:border-border-subtle hover:text-fg-primary/70 flex h-7 w-7 items-center justify-center rounded-lg border transition-all duration-200 hover:bg-[var(--input-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366f1]"
+        className="border-border-faint text-fg-muted hover:border-border-subtle hover:text-fg-primary/70 focus-visible:outline-accent-gold flex h-7 w-7 items-center justify-center rounded-lg border transition-all duration-200 hover:bg-[var(--input-bg)] focus-visible:outline-2 focus-visible:outline-offset-2"
         aria-label="适应屏幕"
       >
         <svg

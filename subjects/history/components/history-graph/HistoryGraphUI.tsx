@@ -19,11 +19,11 @@ export function FilterSelect({
 }) {
   return (
     <label className="flex items-center gap-2">
-      <span className="text-fg-muted text-[10px]">{label}</span>
+      <span className="text-fg-muted text-xs">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="border-border-faint bg-bg-deep text-fg-secondary rounded-md border px-2 py-1 text-xs outline-none focus:border-amber-500/30"
+        className="border-border-faint bg-bg-deep text-fg-secondary focus:border-accent-gold/30 rounded-md border px-2 py-1 text-xs outline-none"
       >
         <option value="all">全部</option>
         {options.map((opt) => (
@@ -136,7 +136,7 @@ export function DetailPanel({
           >
             <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}>
               <span
-                className="inline-flex w-fit items-center rounded-full px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.15em] uppercase"
+                className="inline-flex w-fit items-center rounded-full px-2.5 py-1 font-mono text-xs font-medium tracking-[0.15em] uppercase"
                 style={{ background: `${color}20`, color, border: `1px solid ${color}40` }}
               >
                 {NODE_TYPE_LABELS[node.type]}
@@ -175,7 +175,7 @@ export function DetailPanel({
                   {node.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="bg-bg-near text-fg-muted rounded-md px-2 py-0.5 font-mono text-[10px] tracking-wide"
+                      className="bg-bg-near text-fg-muted rounded-md px-2 py-0.5 font-mono text-xs tracking-wide"
                     >
                       {tag}
                     </span>
@@ -222,7 +222,7 @@ export function DetailPanel({
                 variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
               >
                 <div className="border-border-faint border-t pt-4">
-                  <h3 className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.3em] uppercase">
+                  <h3 className="text-fg-muted mb-3 font-mono text-xs tracking-[0.3em] uppercase">
                     关联节点
                   </h3>
                   <div className="flex flex-col gap-1">
@@ -251,7 +251,7 @@ export function DetailPanel({
                               </span>
                             )}
                           </div>
-                          <span className="text-fg-muted mt-1 shrink-0 text-[10px]">
+                          <span className="text-fg-muted mt-1 shrink-0 text-xs">
                             {NODE_TYPE_LABELS[connected.type]}
                           </span>
                         </button>

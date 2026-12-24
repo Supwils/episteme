@@ -179,7 +179,8 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 .psychology-root {
-  background-color: var(--color-bg-deep);
+  --color-accent-gold: #509f73;
+  background-color: var(--color-bg-base);
   color: var(--color-fg-primary);
   font-family: var(--font-body);
   font-size: var(--text-body-base);
@@ -196,6 +197,7 @@
 /* Notebook (light) — warm paper. next-themes adds `.light` to <html>. */
 .light .psychology-root,
 .psychology-root.light {
+  --color-accent-gold: #24774e;
   color-scheme: light;
   --color-bg-deep: #efece4;
   --color-bg-base: #faf6ef;
@@ -247,7 +249,7 @@
       "cv11" on;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: var(--color-bg-deep);
+    background-color: var(--color-bg-base);
     color: var(--color-fg-primary);
   }
 

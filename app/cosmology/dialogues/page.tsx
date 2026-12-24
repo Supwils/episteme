@@ -1,3 +1,4 @@
+import { subjectAccent } from "@/lib/design/domain-accent";
 import type { Metadata } from "next";
 import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { cosmologyDialogues } from "@/lib/cosmology-dialogues";
@@ -29,7 +30,7 @@ export default function CosmologyDialoguesPage() {
       section="dialogues"
       title="对话"
       description={`${dialogues.length} 篇虚构对话，围绕宇宙膨胀、奇点和暗物质的争论展开。立场取自当事人的论文、著作和通信，台词是重写的。`}
-      accent="#4f7fd0"
+      accent={subjectAccent("cosmology")}
       entries={dialogues.map((dialogue) => ({
         slug: dialogue.slug,
         title: dialogue.title,

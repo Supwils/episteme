@@ -163,9 +163,8 @@ export function GraphFilterBar({
     <div
       className={clsx(
         "flex flex-wrap items-center gap-2",
-        !compact &&
-          "border-border-faint bg-bg-floating rounded-xl border px-3 py-2 shadow-[0_8px_24px_-16px_rgba(0,0,0,0.45)] sm:gap-3 sm:px-4 sm:py-2.5",
-        isMobile ? "w-full max-w-full min-w-0" : "backdrop-blur-xl"
+        !compact && "sm:gap-x-3",
+        isMobile && "w-full max-w-full min-w-0"
       )}
     >
       {compact ? (
@@ -217,13 +216,11 @@ export function GraphFilterBar({
             onClose={() => setMobileExpanded(false)}
           />
 
-          <div className="hidden h-5 w-px bg-[var(--hover-bg)] sm:block" aria-hidden="true" />
-
           <select
             aria-label="节点类型筛选"
             value={selectedType ?? ""}
             onChange={(event) => onTypeChange((event.target.value || null) as GraphNodeType | null)}
-            className="border-border-faint bg-bg-floating text-fg-muted h-8 max-w-full rounded-lg border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+            className="border-border-faint bg-bg-floating text-fg-muted focus-visible:outline-accent-gold h-8 max-w-full rounded-lg border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <option value="">全部类型</option>
             {Object.entries(NODE_TYPE_LABELS).map(([type, label]) => (
@@ -358,7 +355,7 @@ function KnowledgeLevelSelect({
           const next = Number(event.target.value);
           onChange(next >= 1 && next <= 5 ? (next as KnowledgeLevel) : null);
         }}
-        className="border-border-faint bg-bg-floating text-fg-muted h-8 border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366f1]"
+        className="border-border-faint bg-bg-floating text-fg-muted focus-visible:outline-accent-gold h-8 border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2"
         aria-label="认知阶段筛选"
       >
         <option value="">{isMobile ? "全部阶段" : "认知阶段：全部"}</option>

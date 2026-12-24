@@ -1,3 +1,4 @@
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { withCanonicalPath } from "@/lib/article-canonical";
@@ -16,7 +17,7 @@ import { ArticleLayoutWithPlate } from "@/components/article-visuals/ArticleLayo
 
 type Props = { params: Promise<{ slug: string }> };
 
-const ACCENT = "#4a9e6f";
+const ACCENT = subjectAccent("life-science");
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders

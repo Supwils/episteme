@@ -43,7 +43,7 @@ afterEach(() => {
 describe("NavDropdown keyboard support", () => {
   it("identifies the current arts tool in the real subject menu", () => {
     pathname = "/arts/space-explorer";
-    const view = render(<SubjectHeader nav={ARTS_NAV} />);
+    const view = render(<SubjectHeader nav={ARTS_NAV} accent="#8265af" />);
     const trigger = screen.getByRole("button", { name: "更多" });
     fireEvent.click(trigger);
 
@@ -55,7 +55,7 @@ describe("NavDropdown keyboard support", () => {
     ).toBeNull();
 
     pathname = "/arts/architecture/building-as-structure";
-    view.rerender(<SubjectHeader nav={ARTS_NAV} />);
+    view.rerender(<SubjectHeader nav={ARTS_NAV} accent="#8265af" />);
     expect(screen.queryByRole("menu")).toBeNull();
     expect(screen.getByRole("link", { name: "建筑与空间" }).getAttribute("aria-current")).toBe(
       "location"

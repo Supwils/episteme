@@ -1,0 +1,287 @@
+@reference "../../../app/globals.css";
+
+/* 医学：一篇医学论文里的图表。首屏是流行曲线，学习主线是研究报告的流程图，
+   板块目录是只有三道横线的统计表。 */
+
+.landing[data-domain="medicine"] {
+  .epi-curve {
+    margin: 0;
+  }
+
+  .epi-curve__plot {
+    position: relative;
+    height: 15rem;
+    margin: 1.5rem 0 2.25rem;
+    border-block-end: 2px solid var(--color-fg-primary);
+  }
+
+  .epi-curve svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 流行曲线的柱子彼此相接，因为横轴是连续的时间。 */
+  .epi-curve path {
+    fill: var(--landing-pigment);
+    stroke: var(--color-bg-base);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .epi-curve span {
+    position: absolute;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--color-fg-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .epi-curve .epi-curve__grid {
+    inset-inline: 0;
+    border-block-start: 1px solid var(--color-border-subtle);
+  }
+
+  .epi-curve .epi-curve__peak {
+    margin: 0 0 -1rem 0.625rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-fg-primary);
+  }
+
+  .epi-curve .epi-curve__event {
+    bottom: 0;
+    height: 55%;
+    padding-inline-start: 0.625rem;
+    border-inline-start: 2px dashed var(--color-fg-primary);
+    font-size: 0.9375rem;
+    color: var(--color-fg-primary);
+  }
+
+  .epi-curve .epi-curve__date {
+    top: 100%;
+    padding-block-start: 0.5rem;
+  }
+
+  .epi-curve .epi-curve__date::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 0.4rem;
+    border-inline-start: 2px solid var(--color-fg-primary);
+  }
+
+  .epi-curve figcaption {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-fg-primary);
+  }
+
+  .epi-curve a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .epi-curve small {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--color-fg-secondary);
+  }
+
+  .section-index {
+    display: block;
+    border-block: 3px solid var(--color-fg-primary);
+  }
+
+  .section-index__card {
+    padding: 0.75rem 0.5rem;
+    border: 0;
+  }
+
+  .section-index > li:nth-child(even) {
+    background: color-mix(in oklab, var(--landing-pigment) 7%, transparent);
+  }
+
+  .section-index__count {
+    color: var(--color-fg-secondary);
+  }
+
+  .section-index__line {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .landing[data-domain="medicine"] .epi-curve__date:nth-last-of-type(-n + 5):nth-of-type(even) {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="medicine"] {
+    .landing-hero {
+      row-gap: 2rem;
+    }
+
+    .landing-hero__form {
+      grid-column: 1 / -1;
+    }
+
+    .landing-cover__image {
+      aspect-ratio: 2 / 1;
+      object-fit: cover;
+    }
+
+    /* 流程图：主框自上而下以箭头相连，右侧分出说明框。 */
+    .spine-ascent {
+      display: block;
+      padding-block-start: 0.5rem;
+    }
+
+    .spine-ascent__step {
+      position: relative;
+      margin: 0 0 2.75rem;
+    }
+
+    .spine-ascent__step:last-child {
+      margin: 0;
+    }
+
+    .spine-ascent__step:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 12rem;
+      height: 2.25rem;
+      border-inline-start: 2px solid var(--color-fg-primary);
+    }
+
+    .spine-ascent__step:not(:last-child)::after,
+    .spine-ascent__why::after {
+      content: "";
+      position: absolute;
+      width: 0.75rem;
+      height: 0.625rem;
+      background: var(--color-fg-primary);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .spine-ascent__step:not(:last-child)::after {
+      top: calc(100% + 2.125rem);
+      left: calc(12rem - 0.3125rem);
+    }
+
+    .spine-ascent__card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 24rem minmax(0, 34rem);
+      gap: 0.25rem 6rem;
+      padding: 1.125rem 0;
+      border: 0;
+      background: transparent;
+      text-align: center;
+    }
+
+    .spine-ascent__card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 24rem;
+      border: 2px solid var(--landing-pigment);
+      background: var(--color-bg-panel);
+    }
+
+    .spine-ascent__card:hover::before {
+      background: color-mix(in oklab, var(--landing-pigment) 12%, var(--color-bg-panel));
+    }
+
+    .spine-ascent__level,
+    .spine-ascent__label {
+      position: relative;
+      grid-column: 1;
+      justify-content: center;
+      padding-inline: 1rem;
+    }
+
+    .spine-ascent__label {
+      font-size: 1.25rem;
+    }
+
+    .spine-ascent__why {
+      position: relative;
+      grid-area: 1 / 2 / 3 / 3;
+      align-self: center;
+      padding: 0.75rem 1.25rem;
+      border: 1px solid var(--color-border-strong);
+      font-size: 1rem;
+      text-align: start;
+    }
+
+    .spine-ascent__why::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 100%;
+      width: 6rem;
+      border-block-start: 2px solid var(--color-fg-primary);
+    }
+
+    .spine-ascent__why::after {
+      top: calc(50% - 0.25rem);
+      right: 100%;
+      rotate: -90deg;
+    }
+
+    /* 三线表：顶线、栏目线、底线，没有竖线。 */
+    .section-index {
+      position: relative;
+    }
+
+    .section-index::before,
+    .section-index::after {
+      display: block;
+      padding: 0.625rem 0.5rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--color-fg-primary);
+    }
+
+    .section-index::before {
+      content: "板块";
+      border-block-end: 1px solid var(--color-fg-primary);
+    }
+
+    .section-index::after {
+      content: "篇数";
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+
+    .section-index__subtitle + .section-index::after {
+      content: "形式";
+    }
+
+    .section-index__card {
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr) 5rem;
+      gap: 2rem;
+      align-items: baseline;
+    }
+
+    .section-index__head {
+      display: contents;
+    }
+
+    .section-index__count {
+      grid-area: 1 / 3;
+      text-align: end;
+      font-size: 0.9375rem;
+    }
+
+    .section-index__line {
+      grid-area: 1 / 2;
+    }
+  }
+}

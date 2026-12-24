@@ -1,0 +1,222 @@
+@reference "../../../app/globals.css";
+
+/* 宇宙学：一把光行时间的对数尺。首屏是距离阶梯，主线把天体标回同一条尺，位置都由真实数值算出。
+   阶梯用百分比定位的 HTML 而非整张 SVG，窄屏上字号才不会跟着缩小。 */
+
+.landing[data-domain="cosmology"] {
+  .co-line,
+  .co-fill {
+    stroke: var(--color-accent-gold);
+  }
+  .co-fill {
+    fill: color-mix(in oklab, var(--landing-pigment) 40%, var(--color-bg-base));
+  }
+  .co-ink,
+  .co-dash {
+    stroke: var(--color-fg-muted);
+  }
+  .co-dash {
+    stroke-dasharray: 3 4;
+  }
+  .co-dot {
+    fill: var(--color-fg-primary);
+  }
+  :is(.co-ruler, .section-index__mark) svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    fill: none;
+    stroke-width: 1.5;
+  }
+  .co-ruler path {
+    vector-effect: non-scaling-stroke;
+  }
+  .co-ladder,
+  .co-ladder :is(ol, ul),
+  .co-objects ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .co-ladder,
+  .co-objects {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-fg-secondary);
+  }
+  .co-ladder strong,
+  .co-objects strong {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    color: var(--color-fg-primary);
+  }
+  .co-ladder figcaption {
+    max-width: 30rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+  .co-ladder figcaption strong {
+    display: block;
+  }
+  .co-scale {
+    position: relative;
+    margin-top: 1rem;
+  }
+  .co-scale > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    stroke: var(--color-border-subtle);
+  }
+  .co-rungs {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .co-rungs li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 2.75rem;
+    padding-inline-end: calc(100% - var(--from) + 0.75rem);
+    text-align: end;
+  }
+  .co-rungs li:first-child {
+    justify-content: flex-start;
+    padding-inline: calc(var(--to) + 0.75rem) 0;
+    text-align: start;
+  }
+  .co-rungs li::after {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 0.3125rem) calc(100% - var(--to)) auto var(--from);
+    height: 0.625rem;
+    border: 1px solid var(--color-accent-gold);
+    background: color-mix(in oklab, var(--landing-pigment) 45%, transparent);
+  }
+  /* 梯脚：每一级从起点落到前一级上，表示用它校准。 */
+  .co-rungs li:nth-child(n + 3)::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% + 0.3125rem) auto auto var(--from);
+    height: 2.125rem;
+    border-inline-start: 1px dashed var(--color-fg-secondary);
+  }
+  .co-axis {
+    position: relative;
+    height: 3.75rem;
+    border-block-start: 1px solid var(--color-fg-secondary);
+  }
+  .co-axis li {
+    position: absolute;
+    left: var(--from);
+    padding: 0.625rem 0 0 0.375rem;
+    border-inline-start: 1px solid var(--color-fg-secondary);
+    white-space: nowrap;
+    color: var(--color-fg-primary);
+  }
+  .co-axis li:last-child {
+    right: 0;
+    left: auto;
+    padding-inline: 0 0.375rem;
+    border-inline-start: 0;
+    border-inline-end: 1px solid var(--color-fg-secondary);
+    text-align: end;
+  }
+  .co-axis span,
+  .co-objects li span {
+    display: block;
+    color: var(--color-fg-secondary);
+  }
+  .co-objects {
+    margin-block: 1.5rem;
+  }
+  .co-objects ul {
+    display: grid;
+    gap: 1rem 1.5rem;
+  }
+  .co-objects li {
+    padding-inline-start: 0.625rem;
+    border-inline-start: 1px solid var(--color-accent-gold);
+  }
+  .co-objects li[data-unseen] {
+    border-inline-start: 1px dashed var(--color-fg-muted);
+  }
+  .section-index {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: 2rem 3rem;
+  }
+  .section-index__card {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    align-content: center;
+    gap: 0.375rem 1.5rem;
+    padding: 0;
+    border: 0;
+  }
+  .section-index__mark {
+    grid-row: span 2;
+  }
+  .section-index__head {
+    align-self: end;
+  }
+  .section-index__label {
+    font-size: 1.375rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .landing[data-domain="cosmology"] {
+    .co-ruler,
+    .co-axis li:is(:nth-child(4), :nth-child(5)),
+    .co-axis li:first-child {
+      display: none;
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="cosmology"] {
+    .landing-hero {
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.5rem 4rem;
+    }
+    .landing-hero__form {
+      grid-column: 1 / -1;
+    }
+    .co-ruler {
+      position: relative;
+      margin-top: 1.75rem;
+    }
+    .co-ruler svg {
+      height: 7rem;
+    }
+    .co-ruler span {
+      white-space: nowrap;
+      position: absolute;
+      top: -1.375rem;
+    }
+    .co-ruler span:last-of-type {
+      transform: translateX(-100%);
+    }
+    .co-objects ul {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .spine-ascent {
+      gap: 1.5rem;
+    }
+    .spine-ascent__step {
+      margin: 0;
+    }
+    .spine-ascent__card {
+      padding: 0.875rem 0 0;
+      border: 0;
+      border-block-start: 1px solid var(--color-border-strong);
+      background: transparent;
+    }
+    .spine-ascent__label {
+      font-size: 1.25rem;
+    }
+  }
+}

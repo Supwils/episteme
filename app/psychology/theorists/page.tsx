@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { extractExcerpt } from "@/lib/content-utils";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { getAllTheorists } from "@/subjects/psychology/lib/mdx";
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export default function TheoristsPage() {
       section="theorists"
       title="心理学家"
       description={`${entries.length} 位心理学家，按时代排列。每篇讲他做了什么研究、提出了什么理论，以及后来的证据怎么看。`}
-      accent={getSubjectNav("psychology")!.accent}
+      accent={subjectAccent("psychology")}
       unit="位"
       entries={entries}
     />

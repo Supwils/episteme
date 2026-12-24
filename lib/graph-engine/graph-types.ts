@@ -46,6 +46,8 @@ export type GraphNode = {
   knowledgeLevel?: 1 | 2 | 3 | 4 | 5;
   knowledgeLevelSource?: "curated" | "inferred";
   prerequisiteIds?: string[];
+  /** Number of links in the full graph; sizes the node on the canvas. */
+  degree?: number;
   evidenceMode?:
     | "observation"
     | "interpretation"

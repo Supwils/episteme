@@ -1,0 +1,286 @@
+@reference "../../../app/globals.css";
+
+/* 计算机科学：格子与地址。首屏是图灵机的纸带，学习主线是链表，板块是本站真实路径的目录树。 */
+
+.landing[data-domain="computer-science"] {
+  /* 学科页的 --font-mono 引用了未定义的变量而失效，这里补上门户的字体栈。 */
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  .landing-hero__form {
+    grid-column: 1 / -1;
+  }
+
+  .cs-machine {
+    display: grid;
+    gap: 1.5rem 3rem;
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-bg-panel);
+  }
+
+  .cs-machine strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+
+  .cs-machine figcaption > span {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-fg-secondary);
+  }
+
+  .cs-machine svg {
+    width: 100%;
+    max-width: 24rem;
+    margin-top: 1rem;
+    fill: none;
+    stroke: var(--color-fg-secondary);
+    stroke-width: 1.5;
+  }
+
+  .cs-machine text {
+    fill: var(--color-fg-primary);
+    stroke: none;
+    font-size: 16px;
+    text-anchor: middle;
+  }
+
+  .cs-machine ol {
+    display: grid;
+    align-content: space-between;
+    gap: 1.25rem;
+    padding: 1rem 0 0;
+  }
+
+  .cs-machine li {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    align-items: center;
+    font-size: 0.9375rem;
+    color: var(--color-fg-secondary);
+  }
+
+  /* 首尾两格不封口：纸带向两边没有尽头。 */
+  .cs-tape {
+    display: flex;
+    border-block: 1.5px solid var(--color-fg-secondary);
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    color: var(--color-fg-primary);
+  }
+
+  .cs-tape > span {
+    position: relative;
+    display: grid;
+    flex: 1;
+    place-items: center;
+    height: 3.25rem;
+  }
+
+  .cs-tape > span + span {
+    border-inline-start: 1px solid var(--color-border-strong);
+  }
+
+  .cs-tape > [data-wrote] {
+    background: color-mix(in oklab, var(--landing-pigment) 24%, transparent);
+  }
+
+  /* 读写头指着正在读的那一格。 */
+  .cs-tape > [data-head] {
+    outline: 3px solid var(--landing-pigment);
+    outline-offset: -2px;
+  }
+
+  .cs-tape > [data-head]::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% + 0.2rem);
+    width: 1rem;
+    height: 0.6rem;
+    background: var(--landing-pigment);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  .cs-note {
+    margin-bottom: 2rem;
+    overflow-x: auto;
+  }
+
+  .cs-note table {
+    border-block: 2px solid var(--color-fg-primary);
+    white-space: nowrap;
+  }
+
+  .cs-note :is(th, td) {
+    padding: 0.35rem 1.25rem 0.35rem 0.25rem;
+    border-block-end: 1px solid var(--color-border-faint);
+    text-align: start;
+  }
+
+  .cs-note thead th {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--color-fg-secondary);
+  }
+
+  .cs-note sub {
+    font-size: 0.8125rem;
+  }
+
+  .cs-note p {
+    max-width: 26rem;
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    color: var(--color-fg-secondary);
+  }
+
+  .section-index {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-inline-start: 0.75rem;
+  }
+
+  .section-index::before {
+    content: "/computer-science";
+    margin-inline-start: -0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    color: var(--color-fg-secondary);
+  }
+
+  /* 树枝：竖线连到最后一项为止，横线指向各项。 */
+  .section-index > li {
+    position: relative;
+    padding-inline-start: 2rem;
+  }
+
+  .section-index > li::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1.5rem;
+    height: 1.75rem;
+    border: solid var(--color-fg-muted);
+    border-width: 0 0 1.5px 1.5px;
+  }
+
+  .section-index > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-inline-start: 1.5px solid var(--color-fg-muted);
+  }
+
+  .section-index__card {
+    gap: 0.125rem;
+    padding: 0.875rem 0;
+    border: 0;
+  }
+
+  .section-index__mark {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    line-height: 1.75rem;
+    color: var(--color-fg-secondary);
+  }
+
+  .section-index__line {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="computer-science"] {
+    .landing-hero[data-cover] {
+      row-gap: 1.75rem;
+    }
+
+    .landing-cover__image {
+      aspect-ratio: 2.2;
+      object-fit: cover;
+    }
+
+    .cs-machine {
+      grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+      padding: 1.5rem 2rem;
+    }
+
+    .cs-machine li {
+      grid-template-columns: minmax(0, 1fr) 11.5rem;
+    }
+
+    .cs-note {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .spine-ascent {
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    /* 链表结点分两格：左格是文章，右格是指向下一篇的指针，末尾为空。 */
+    .spine-ascent__step {
+      position: relative;
+      margin: 0;
+    }
+
+    .spine-ascent__card {
+      padding: 1rem 2.5rem 1.25rem 1rem;
+      border: 1.5px solid var(--color-fg-secondary);
+    }
+
+    .spine-ascent__step::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 1.75rem;
+      border-inline-start: 1.5px solid var(--color-fg-secondary);
+    }
+
+    .spine-ascent__step::after {
+      content: "";
+      position: absolute;
+      top: calc(50% - 0.375rem);
+      right: -2rem;
+      width: 3rem;
+      height: 0.75rem;
+      background: var(--landing-pigment);
+      clip-path: polygon(
+        0 15%,
+        15% 15%,
+        15% 42%,
+        82% 42%,
+        82% 0,
+        100% 50%,
+        82% 100%,
+        82% 58%,
+        15% 58%,
+        15% 85%,
+        0 85%
+      );
+    }
+
+    .spine-ascent__step:last-child::after {
+      content: "∅";
+      top: calc(50% - 0.75rem);
+      right: 0;
+      width: 1.75rem;
+      height: auto;
+      background: none;
+      clip-path: none;
+      text-align: center;
+    }
+
+    .section-index__card {
+      display: grid;
+      grid-template-columns: 12rem 14rem minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: baseline;
+    }
+  }
+}

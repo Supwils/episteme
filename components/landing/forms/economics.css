@@ -1,0 +1,196 @@
+@reference "../../../app/globals.css";
+
+/* 经济学：教科书图版。每张图共用一副坐标轴；首屏四张，主线一张，板块各一张小图。 */
+
+.landing[data-domain="economics"] {
+  .landing-hero__form {
+    grid-column: 1 / -1;
+  }
+
+  .econ-plates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1.5rem;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .landing-hero__question {
+    font-size: clamp(1.5rem, 2.35vw, 2.2rem);
+  }
+
+  .landing-hero__form figcaption {
+    font: 600 1rem/1.5 var(--font-display);
+    color: var(--color-fg-primary);
+  }
+
+  .landing-hero__form svg,
+  .econ-debt svg {
+    width: 100%;
+  }
+
+  svg:is(.landing-hero__form *, .econ-debt *, .section-index__mark *) {
+    display: block;
+    fill: none;
+    stroke: var(--color-fg-muted);
+    stroke-width: 2;
+  }
+
+  text {
+    fill: var(--color-fg-primary);
+    stroke: none;
+    font: 14px var(--font-sans);
+  }
+
+  /* 宽图在手机上缩小一半，字要先放大。 */
+  .econ-flow text,
+  .econ-debt text {
+    font-size: 23px;
+  }
+
+  .econ-flow {
+    grid-column: 1 / -1;
+  }
+
+  .econ-flow text {
+    text-anchor: middle;
+  }
+
+  .econ-flow :is(.econ-ink, .econ-line) {
+    marker-end: url("#econ-arrow");
+  }
+
+  marker path {
+    fill: var(--color-fg-primary);
+    stroke: none;
+  }
+
+  .econ-axis {
+    stroke: var(--color-fg-primary);
+    stroke-width: 1.5;
+  }
+
+  .econ-line {
+    stroke: var(--landing-pigment);
+    stroke-width: 3;
+  }
+
+  .econ-guide,
+  .econ-old {
+    stroke-dasharray: 5 4;
+  }
+
+  .econ-guide {
+    stroke-width: 1;
+  }
+
+  .econ-dot {
+    fill: var(--color-fg-primary);
+    stroke: none;
+  }
+
+  .econ-open {
+    fill: var(--color-bg-base);
+  }
+
+  .econ-area {
+    fill: color-mix(in oklab, var(--landing-pigment) 32%, transparent);
+    stroke: none;
+  }
+
+  .econ-area--sell {
+    fill: color-mix(in oklab, var(--color-fg-muted) 20%, transparent);
+  }
+
+  .econ-debt {
+    display: grid;
+    gap: 1rem 3rem;
+    align-items: center;
+    margin-block-end: 2rem;
+    line-height: 1.8;
+    color: var(--color-fg-secondary);
+  }
+
+  .econ-debt a {
+    display: block;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .section-index {
+    gap: 1.75rem 2.5rem;
+  }
+
+  .section-index__card {
+    padding: 0;
+    border: 0;
+  }
+
+  /* 小图的坐标轴由边框画出，宽度与图一致。 */
+  .section-index__mark {
+    max-width: 10.25rem;
+    padding: 0.5rem 0 0 0.25rem;
+    margin-block-end: 0.5rem;
+    border: solid var(--color-fg-primary);
+    border-width: 0 0 1.5px 1.5px;
+  }
+
+  .section-index__mark svg {
+    height: 6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="economics"] {
+    .econ-debt {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+    }
+
+    .section-index {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 2rem 1.5rem;
+    }
+
+    .spine-ascent {
+      gap: 0;
+      border-block-start: 1.5px solid var(--color-fg-primary);
+    }
+
+    .spine-ascent__step {
+      margin: 0;
+    }
+
+    .spine-ascent__card {
+      border: 0;
+      background: transparent;
+    }
+  }
+}
+
+@media (min-width: 1280px) {
+  .landing[data-domain="economics"] {
+    .landing-hero {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+      align-items: start;
+      gap: 2rem 3.5rem;
+    }
+
+    .landing-hero__form {
+      grid-area: 1 / 2 / 3;
+    }
+
+    .econ-plates {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .econ-flow text {
+      font-size: 16px;
+    }
+
+    .econ-debt text {
+      font-size: 12px;
+    }
+  }
+}

@@ -2,6 +2,7 @@
 
 import { clsx } from "clsx";
 import type { GraphNode, GraphEdge } from "../../data/types";
+import { DOMAIN_COLORS } from "../../lib/constants";
 import { DOMAIN_META, groupByDomain, buildEdgeMap } from "./constants";
 import { Reveal } from "./Reveal";
 
@@ -47,14 +48,7 @@ export function ConnectedNodes({
             const groupMeta = DOMAIN_META[domain]!;
             return (
               <div key={domain} className="flex flex-col gap-1.5">
-                <span
-                  className={clsx(
-                    "font-mono text-[9px] font-medium tracking-[0.2em] uppercase",
-                    groupMeta.color
-                  )}
-                >
-                  {groupMeta.label}
-                </span>
+                <span className="text-fg-secondary text-xs font-medium">{groupMeta.label}</span>
                 <div className="flex flex-col gap-1">
                   {domainNodes.map((connected) => {
                     const edge = findEdge(connected.id);
@@ -67,7 +61,8 @@ export function ConnectedNodes({
                       >
                         <span
                           aria-hidden
-                          className={clsx("mt-1.5 h-2 w-2 shrink-0 rounded-full", groupMeta.dot)}
+                          className="mt-1.5 h-2 w-2 shrink-0 rounded-full"
+                          style={{ backgroundColor: DOMAIN_COLORS[domain] }}
                         />
                         <div className="min-w-0 flex-1">
                           <span className="text-fg-secondary group-hover:text-fg-primary block truncate text-[13px] font-medium transition-colors duration-200">

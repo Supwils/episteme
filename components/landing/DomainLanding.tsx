@@ -18,6 +18,7 @@ import { LAB_CATALOG_PATH, LAB_GROUPS } from "@/lib/lab-catalog";
 import { formatCollection, getDomainStats } from "@/lib/site-stats";
 import { VISUAL_READING_PATH } from "@/lib/visual-reading-path";
 import { DomainBridges } from "./DomainBridges";
+import type { LandingForm } from "./forms/types";
 import { LandingDigest, type DigestItem } from "./LandingDigest";
 import { MiniAstrolabe } from "./MiniAstrolabe";
 import { SectionIndex, type LandingSection } from "./SectionIndex";
@@ -41,6 +42,8 @@ export type DomainLandingProps = {
   frontier?: DigestItem[];
   /** The domain's own module (timeline, tree, 3D, map…), between sections and digest. */
   children?: ReactNode;
+  /** The subject's own drawings; its stylesheet is imported by the page. */
+  form?: LandingForm;
 };
 
 /**
@@ -56,6 +59,7 @@ export function DomainLanding({
   recent = [],
   frontier,
   children,
+  form,
 }: DomainLandingProps) {
   const entry = DOMAINS.find((item) => item.id === domain);
   const cluster = domainCluster(domain);
@@ -93,7 +97,11 @@ export function DomainLanding({
     .join(", ");
 
   return (
-    <div className="landing" style={{ ["--landing-pigment" as string]: pigment }}>
+    <div
+      className="landing"
+      data-domain={domain}
+      style={{ ["--landing-pigment" as string]: pigment }}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -176,6 +184,7 @@ export function DomainLanding({
             <MiniAstrolabe domain={domain} clusterLabel={clusterLabel} />
           </div>
         </div>
+        {form?.hero ? <div className="landing-hero__form">{form.hero}</div> : null}
       </header>
 
       {visualReads.slice(0, FEATURED_VISUAL_READS).map((visualRead) => (
@@ -210,8 +219,15 @@ export function DomainLanding({
           <a href="#landing-bridges">跨学科阅读</a>
         )}
       </nav>
-      {spine ? <SpineAscent steps={spine.steps} question={spine.question} /> : null}
-      <SectionIndex domain={domain} domainLabel={entry.title} sections={sections} />
+      {spine ? (
+        <SpineAscent steps={spine.steps} question={spine.question} art={form?.spine} />
+      ) : null}
+      <SectionIndex
+        domain={domain}
+        domainLabel={entry.title}
+        sections={sections}
+        mark={form?.sectionMark}
+      />
       {children}
       <LandingDigest domain={domain} recent={recent} frontier={frontierDigest} />
       <DomainBridges bridges={domainStats.bridges} />

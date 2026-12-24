@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CatalogAction } from "@/components/chrome/CatalogAction";
 import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { extractExcerpt } from "@/lib/content-utils";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 import BiasTaxonomy from "@/subjects/psychology/components/visualizations/BiasTaxonomy";
 import BrainRegions from "@/subjects/psychology/components/visualizations/BrainRegions";
 import DecisionMatrix from "@/subjects/psychology/components/visualizations/DecisionMatrix";
@@ -47,7 +47,7 @@ export default function PhenomenaPage() {
           <CatalogAction href="#phenomenon-catalog">跳至现象目录</CatalogAction>
         </>
       }
-      accent={getSubjectNav("psychology")!.accent}
+      accent={subjectAccent("psychology")}
       unit="种"
       entries={entries}
     >

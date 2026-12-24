@@ -1,11 +1,11 @@
 @import "../domain-shared.css";
 
 .domain-root {
-  --color-accent-gold: #52a079;
+  --color-accent-gold: #4d98c8;
 }
 .light .domain-root,
 .domain-root.light {
-  --color-accent-gold: #256043;
+  --color-accent-gold: #1f6f9d;
 }
 
 .geologic-time-scale__segment:focus-visible {

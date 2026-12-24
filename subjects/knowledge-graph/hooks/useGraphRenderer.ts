@@ -569,6 +569,10 @@ export function useGraphRenderer(
   }, [crossDomainOnly, rendererRef]);
 
   useEffect(() => {
+    rendererRef.current?.setConfig(renderConfig);
+  }, [renderConfig, rendererRef]);
+
+  useEffect(() => {
     rendererRef.current?.setReducedMotion(reducedMotion);
   }, [reducedMotion, rendererRef]);
 

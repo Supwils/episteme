@@ -1,0 +1,229 @@
+@reference "../../../app/globals.css";
+
+/* 心理学：先看，再量。首屏是三幅几何上精确的错觉图，读者可以自己核对；
+   学习主线画在一张森林图上，证据逐行变多；板块各配一幅实验或知觉图形。 */
+
+.landing[data-domain="psychology"] {
+  .percepts {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .percept {
+    margin: 0;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-bg-panel);
+  }
+
+  .percept svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .percept path,
+  .percept circle,
+  .evidence path,
+  .evidence circle,
+  .section-index__mark path {
+    fill: none;
+    stroke: var(--color-fg-primary);
+    stroke-width: 2.5;
+  }
+
+  .percept .percept__context {
+    stroke: var(--landing-pigment);
+  }
+
+  .percept .percept__solid,
+  .section-index__mark .psych-solid {
+    fill: var(--landing-pigment);
+    stroke: none;
+  }
+
+  /* 量线平时不画，展开「量一量」才出现：读者先有自己的判断。 */
+  .percept .percept__guide {
+    visibility: hidden;
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+  }
+
+  .percept:has(details[open]) .percept__guide {
+    visibility: visible;
+  }
+
+  .percept figcaption {
+    padding: 0.75rem 1.125rem 0.875rem;
+    border-block-start: 1px solid var(--color-border-subtle);
+  }
+
+  .percept strong {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    color: var(--color-fg-primary);
+  }
+
+  .percept summary {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 2.5rem;
+    color: var(--brass-ink);
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+
+  .percept p {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-fg-secondary);
+  }
+
+  .evidence {
+    display: none;
+    margin: 0;
+  }
+
+  .section-index {
+    gap: 0;
+    border-block-start: 1px solid var(--color-border-strong);
+  }
+
+  .section-index__card {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-content: start;
+    gap: 0.375rem 1.25rem;
+    padding: 1.5rem 0;
+    border: 0;
+    border-block-end: 1px solid var(--color-border-subtle);
+  }
+
+  .section-index__mark {
+    grid-row: 1 / 3;
+  }
+
+  .section-index__mark .psych-dots {
+    stroke: var(--landing-pigment);
+    stroke-width: 8;
+    stroke-linecap: round;
+  }
+
+  .section-index__label {
+    font-size: 1.25rem;
+  }
+
+  .section-index__line {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 720px) {
+  .landing[data-domain="psychology"] .percepts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="psychology"] {
+    .landing-hero {
+      row-gap: 2rem;
+    }
+
+    .landing-hero__form {
+      grid-column: 1 / -1;
+    }
+
+    .landing-cover__image {
+      aspect-ratio: 2 / 1;
+      object-fit: cover;
+    }
+
+    /* 森林图：左边是研究的名称，中间是结果，右边是说明；五行与图中五行等高对齐。 */
+    .landing-block:has(.evidence) {
+      position: relative;
+    }
+
+    .evidence {
+      display: block;
+    }
+
+    .evidence svg {
+      position: absolute;
+      bottom: 0;
+      left: 17rem;
+      width: 20rem;
+      height: 35rem;
+      pointer-events: none;
+    }
+
+    .evidence path,
+    .evidence circle {
+      stroke: var(--landing-pigment);
+      vector-effect: non-scaling-stroke;
+    }
+
+    .evidence .evidence__null {
+      stroke: var(--color-fg-muted);
+      stroke-dasharray: 5 5;
+    }
+
+    .evidence .evidence__dots {
+      stroke-width: 9;
+      stroke-linecap: round;
+    }
+
+    .evidence circle,
+    .evidence .evidence__fill {
+      fill: var(--landing-pigment);
+    }
+
+    .evidence .evidence__open {
+      fill: var(--color-bg-base);
+    }
+
+    .evidence figcaption {
+      margin-bottom: 1rem;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--color-fg-secondary);
+    }
+
+    .spine-ascent {
+      display: block;
+    }
+
+    .spine-ascent__step {
+      height: 7rem;
+      margin: 0;
+      border-block-start: 1px solid var(--color-border-subtle);
+    }
+
+    .spine-ascent__card {
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      align-content: center;
+      gap: 0.25rem 24rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .spine-ascent__label {
+      font-size: 1.25rem;
+    }
+
+    .spine-ascent__why {
+      grid-area: 1 / 2 / 3 / 3;
+      align-self: center;
+      font-size: 1rem;
+    }
+
+    .section-index {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 3rem;
+    }
+  }
+}

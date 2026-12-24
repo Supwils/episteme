@@ -9,9 +9,9 @@ import ThinkerSidebar from "@/components/thinker-detail/ThinkerSidebar";
 import { readingMinutes } from "@/lib/reading-time";
 import { serializeJsonLd, createPersonJsonLd } from "@/lib/jsonld";
 import { ArticleLayout } from "@/components/ArticleLayout";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 
-const ACCENT = getSubjectNav("philosophy")!.accent;
+const ACCENT = subjectAccent("philosophy");
 
 export function generateStaticParams() {
   return []; // On-demand SSG: build on first request, then cache until the next deployment

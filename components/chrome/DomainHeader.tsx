@@ -16,9 +16,11 @@ export function DomainHeader({ subject }: { subject: string }) {
   const nav = getSubjectNav(subject);
   if (!nav) return null;
   const cluster = DOMAINS.find((domain) => domain.id === subject)?.cluster;
-  const mark =
-    isSealDomain(subject) && cluster ? (
-      <Seal domain={subject} size={22} color={pigmentVar(cluster)} label={false} />
-    ) : null;
-  return <SubjectHeader nav={nav} brandMark={<BrandSeal size={26} />} mark={mark} />;
+  const accent = cluster ? pigmentVar(cluster) : "var(--color-accent-gold)";
+  const mark = isSealDomain(subject) ? (
+    <Seal domain={subject} size={22} color={accent} label={false} />
+  ) : null;
+  return (
+    <SubjectHeader nav={nav} accent={accent} brandMark={<BrandSeal size={26} />} mark={mark} />
+  );
 }

@@ -19,9 +19,12 @@ export function SectionAwareNav({ brandMark }: { brandMark: React.ReactNode }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   // Segment-bounded so /lawyer or /reading (404s) keep the portal chrome.
-  const inSection = SECTION_SHELL_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
-  );
+  // The graph has its own toolbar but no way home, so it keeps the portal header.
+  const inSection =
+    pathname !== "/knowledge-graph" &&
+    SECTION_SHELL_PREFIXES.some(
+      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+    );
 
   useEffect(() => {
     if (inSection) return;

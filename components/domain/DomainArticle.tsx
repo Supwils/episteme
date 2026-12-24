@@ -1,3 +1,4 @@
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { notFound } from "next/navigation";
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
 import { ARTICLE_INTERACTIVES, articleInteractiveAnchor } from "@/lib/article-interactives";
@@ -94,7 +95,7 @@ export function DomainArticle({
   // -1 (slug normalised differently from the file name) must not alias to all[0].
   const prev = currentIndex > 0 ? all[currentIndex - 1] : null;
   const next = currentIndex >= 0 && currentIndex < all.length - 1 ? all[currentIndex + 1] : null;
-  const accent = sectionConfig.accent;
+  const accent = subjectAccent(domain);
 
   const relatedIndex = getDomainRelatedIndex(domain);
   const related: RelatedLink[] = [];

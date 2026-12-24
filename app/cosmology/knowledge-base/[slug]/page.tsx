@@ -1,3 +1,4 @@
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { bibliographyToJsonLd } from "@/lib/citations";
 import { serializeJsonLd } from "@/lib/jsonld";
@@ -14,7 +15,7 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-const ACCENT = "#6ea8d8";
+const ACCENT = subjectAccent("cosmology");
 const RELATED_LABS = {
   "stellar-evolution": {
     href: "/cosmology/stellar-evolution",

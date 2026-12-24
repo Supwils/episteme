@@ -1,0 +1,292 @@
+@reference "../../../app/globals.css";
+
+/* 政治学：一项公共决定经过的三张纸。首屏是议场席位图，主线是预算的一年，板块是一张选票。 */
+
+.landing[data-domain="political-science"] {
+  .landing-hero__form {
+    display: contents;
+  }
+
+  .poli-hemicycle {
+    display: block;
+    width: 100%;
+    fill: none;
+    stroke: var(--landing-pigment);
+    stroke-width: 2;
+  }
+
+  .poli-hemicycle circle {
+    r: 12px;
+  }
+
+  .poli-aye {
+    fill: var(--landing-pigment);
+  }
+
+  .poli-more {
+    fill: color-mix(in oklab, var(--landing-pigment) 30%, transparent);
+  }
+
+  .poli-hemicycle line {
+    stroke: var(--color-fg-primary);
+  }
+
+  .poli-checks {
+    margin: 2rem 0 0;
+  }
+
+  .poli-checks svg {
+    width: 100%;
+    fill: none;
+    stroke: var(--landing-pigment);
+    stroke-width: 2;
+  }
+
+  .poli-checks text {
+    fill: var(--color-fg-primary);
+    stroke: none;
+    font: 22.5px var(--font-display);
+  }
+
+  marker path {
+    fill: var(--landing-pigment);
+    stroke: none;
+  }
+
+  /* 窄屏上席位图太小，数字改由下面的表说明。 */
+  .poli-hemicycle text {
+    display: none;
+    fill: var(--color-fg-primary);
+    stroke: none;
+    font: 600 17px var(--font-display);
+  }
+
+  .poli-limits,
+  .poli-budget {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-fg-secondary);
+  }
+
+  .poli-limits a {
+    display: inline-block;
+    color: var(--color-fg-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  table {
+    width: 100%;
+    margin-block-end: 1rem;
+    border-block: 2px solid var(--color-fg-primary);
+  }
+
+  caption {
+    padding-block-end: 0.5rem;
+    text-align: start;
+  }
+
+  :is(th, td) {
+    padding: 0.625rem 0.5rem 0.625rem 0;
+    border-block-end: 1px solid var(--color-border-subtle);
+    text-align: start;
+    font-weight: 400;
+  }
+
+  tbody :is(th, td) {
+    font: 600 1.25rem var(--font-display);
+    color: var(--color-fg-primary);
+  }
+
+  .poli-budget ol {
+    display: grid;
+    gap: 0.75rem;
+    margin-block-end: 0.75rem;
+  }
+
+  .poli-budget li {
+    position: relative;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--landing-pigment);
+  }
+
+  .poli-budget [data-check] {
+    background: color-mix(in oklab, var(--landing-pigment) 14%, transparent);
+  }
+
+  .poli-budget strong {
+    margin-inline-end: 0.75rem;
+    font: 600 1.25rem var(--font-display);
+    color: var(--color-fg-primary);
+  }
+
+  .poli-budget figcaption {
+    margin-block-end: 2rem;
+  }
+
+  /* 选票：一张粗框纸，每行一个编号、一个名字、一个空格。 */
+  .section-index {
+    display: block;
+    border: 2px solid var(--color-fg-primary);
+    background: var(--color-bg-panel);
+    counter-reset: line;
+  }
+
+  .section-index > li + li {
+    border-block-start: 1px solid var(--color-fg-muted);
+  }
+
+  .section-index__card {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) 2.25rem;
+    gap: 0.25rem 1rem;
+    align-items: center;
+    padding: 1rem;
+    border: 0;
+    counter-increment: line;
+  }
+
+  .section-index__card::before {
+    content: counter(line);
+    grid-row: 1;
+    font: 600 1.25rem var(--font-display);
+    color: var(--color-fg-secondary);
+  }
+
+  .section-index__mark {
+    grid-area: 1 / 3 / 3;
+  }
+
+  .section-index__mark svg {
+    display: block;
+    fill: none;
+    stroke: var(--color-fg-primary);
+    stroke-width: 2;
+  }
+
+  .section-index__mark path {
+    stroke-width: 4;
+    opacity: 0;
+  }
+
+  .section-index__card:is(:hover, :focus-visible) path {
+    opacity: 1;
+  }
+
+  .section-index__head {
+    grid-area: 1 / 2;
+  }
+
+  .section-index__label {
+    font-size: 1.25rem;
+  }
+
+  .section-index__line {
+    grid-area: 2 / 2;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="political-science"] {
+    .landing-hero {
+      align-items: start;
+      row-gap: 2.5rem;
+    }
+
+    .poli-hemicycle {
+      grid-area: 1 / 2;
+    }
+
+    .landing-hero__figure {
+      grid-area: 2 / 2;
+    }
+
+    .poli-budget ol {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    .poli-budget li + li::before {
+      content: "→";
+      position: absolute;
+      inset: 50% 100% auto auto;
+      width: 2rem;
+      text-align: center;
+      translate: 0 -50%;
+      color: var(--color-fg-primary);
+    }
+
+    .spine-ascent {
+      display: block;
+      border-block-start: 2px solid var(--color-fg-primary);
+    }
+
+    .spine-ascent__step {
+      margin: 0;
+    }
+
+    .spine-ascent__card {
+      display: grid;
+      grid-template-columns: 8rem minmax(0, 20rem) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: baseline;
+      padding: 0.75rem 0;
+      border: 0;
+      border-block-end: 1px solid var(--color-border-subtle);
+      background: transparent;
+    }
+
+    .section-index__card {
+      grid-template-columns: 2rem minmax(0, 15rem) minmax(0, 1fr) 2.25rem;
+      column-gap: 1.5rem;
+    }
+
+    .section-index__mark {
+      grid-area: 1 / 4;
+    }
+
+    .section-index__line {
+      grid-area: 1 / 3;
+    }
+  }
+}
+
+/* 半圆的内圈放得下标题时，文字就站在讲台的位置。 */
+@media (min-width: 1280px) {
+  .landing[data-domain="political-science"] {
+    .landing-hero__text {
+      z-index: 1;
+      grid-area: 1 / 1 / 2 / -1;
+      align-self: end;
+      justify-self: center;
+      max-width: 35rem;
+      text-align: center;
+    }
+
+    .landing-hero__title {
+      justify-content: center;
+    }
+
+    .landing-start {
+      text-align: start;
+    }
+
+    .landing-hero__text > a:not(.landing-start) {
+      margin-inline: auto;
+    }
+
+    .poli-hemicycle {
+      grid-area: 1 / 1 / 2 / -1;
+    }
+
+    .poli-hemicycle text {
+      display: block;
+    }
+
+    .poli-checks text {
+      font-size: 17px;
+    }
+  }
+}

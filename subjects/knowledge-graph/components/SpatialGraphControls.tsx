@@ -79,7 +79,7 @@ export function SpatialGraphControls({
       <button
         type="button"
         onClick={() => onRotationChange(normalized - 24)}
-        className="text-fg-muted hover:text-fg-primary flex h-full w-9 shrink-0 items-center justify-center transition-colors hover:bg-[var(--input-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400"
+        className="text-fg-muted hover:text-fg-primary focus-visible:outline-accent-gold flex h-full w-9 shrink-0 items-center justify-center transition-colors hover:bg-[var(--input-bg)] focus-visible:outline focus-visible:outline-2"
         aria-label="向左旋转空间图谱"
       >
         <RotationIcon direction="left" />
@@ -91,13 +91,13 @@ export function SpatialGraphControls({
         step="2"
         value={normalized}
         onChange={(event) => onRotationChange(Number(event.target.value))}
-        className="hidden w-24 accent-indigo-400 sm:block md:w-32"
+        className="accent-accent-gold hidden w-24 sm:block md:w-32"
         aria-label="空间图谱旋转角度"
       />
       <button
         type="button"
         onClick={() => onRotationChange(normalized + 24)}
-        className="text-fg-muted hover:text-fg-primary flex h-full w-9 shrink-0 items-center justify-center transition-colors hover:bg-[var(--input-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400"
+        className="text-fg-muted hover:text-fg-primary focus-visible:outline-accent-gold flex h-full w-9 shrink-0 items-center justify-center transition-colors hover:bg-[var(--input-bg)] focus-visible:outline focus-visible:outline-2"
         aria-label="向右旋转空间图谱"
       >
         <RotationIcon direction="right" />

@@ -9,6 +9,8 @@ import {
   PHYSICS_TIER_ROUTES,
   PHYSICS_TIERS,
 } from "@/subjects/physics/lib/physics-tier";
+import { universePhysicsForm } from "@/components/landing/forms/universe-physics";
+import "@/components/landing/forms/universe-physics.css";
 
 export const metadata: Metadata = {
   title: "物理学 — Episteme · 格致",
@@ -61,6 +63,7 @@ export default function PhysicsHomePage() {
       domain="universe-physics"
       lede="力学、电磁学、热学、相对论与量子力学。每个概念都从看得见的现象讲起，许多实验可以在页面上亲手做一遍。"
       sections={sections}
+      form={universePhysicsForm}
     >
       <EraStrip
         id="landing-physics-tiers"

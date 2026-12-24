@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { SearchQueryInput } from "@/components/search/SearchQueryInput";
 
@@ -10,12 +11,19 @@ export type LandingSection = {
   tag?: string;
 };
 
-function SectionLinks({ sections }: { sections: LandingSection[] }) {
+type SectionMark = (section: LandingSection, index: number) => ReactNode;
+
+function SectionLinks({ sections, mark }: { sections: LandingSection[]; mark?: SectionMark }) {
   return (
     <ul className="section-index">
-      {sections.map((section) => (
+      {sections.map((section, index) => (
         <li key={section.href}>
           <Link href={section.href} className="section-index__card">
+            {mark ? (
+              <span className="section-index__mark" aria-hidden="true">
+                {mark(section, index)}
+              </span>
+            ) : null}
             <span className="section-index__head">
               <span className="section-index__label">{section.label}</span>
               <span className="section-index__count">
@@ -34,10 +42,12 @@ export function SectionIndex({
   sections,
   domain,
   domainLabel,
+  mark,
 }: {
   sections: LandingSection[];
   domain: string;
   domainLabel: string;
+  mark?: SectionMark;
 }) {
   if (sections.length === 0) return null;
   const articles = sections.filter((section) => !section.tag);
@@ -66,11 +76,11 @@ export function SectionIndex({
           <button type="submit">搜索</button>
         </form>
       </div>
-      {articles.length > 0 && <SectionLinks sections={articles} />}
+      {articles.length > 0 && <SectionLinks sections={articles} mark={mark} />}
       {explorations.length > 0 && (
         <>
           <h3 className="section-index__subtitle">互动探索</h3>
-          <SectionLinks sections={explorations} />
+          <SectionLinks sections={explorations} mark={mark} />
         </>
       )}
     </section>

@@ -1,0 +1,282 @@
+@reference "../../../app/globals.css";
+
+/* 艺术：展厅。首屏的墙按真实尺寸比例挂画；学习主线把同一幅画看五遍；板块目录是展厅平面图。 */
+
+.landing[data-domain="arts"] {
+  --wall: color-mix(in oklab, var(--landing-pigment) 9%, var(--color-bg-panel));
+  --frame: color-mix(in oklab, var(--landing-pigment) 55%, var(--color-fg-muted));
+
+  .landing-hero__form {
+    grid-column: 1 / -1;
+  }
+
+  /* --cm 是墙上一厘米占的长度，作品宽高都由它算出。 */
+  .arts-wall {
+    container-type: inline-size;
+    border-block-end: 0.5rem solid var(--frame);
+    background: var(--wall);
+  }
+
+  .arts-wall > * {
+    --cm: calc(100cqw / 152);
+  }
+
+  .arts-wall__hang,
+  .arts-bay {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(11 * var(--cm));
+  }
+
+  .arts-wall__hang {
+    padding-block: calc(9 * var(--cm));
+  }
+
+  .arts-bay {
+    width: calc(70 * var(--cm));
+    gap: calc(8 * var(--cm));
+  }
+
+  .arts-work {
+    position: relative;
+  }
+
+  .arts-work img {
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 0.2rem 0.6rem rgb(0 0 0 / 0.35);
+  }
+
+  .arts-work small {
+    position: absolute;
+    top: 100%;
+  }
+
+  .arts-wall__scale {
+    padding: 0 1rem 0.75rem;
+  }
+
+  .arts-wall__scale::before {
+    content: "";
+    display: block;
+    width: calc(50 * var(--cm));
+    height: 0.4rem;
+    border: solid;
+    border-width: 0 1px 1px;
+  }
+
+  .arts-labels {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 1.25rem 2rem;
+    margin-top: 1.5rem;
+    padding-inline-start: 1.25rem;
+    list-style: decimal;
+  }
+
+  .arts-labels > li > * {
+    display: block;
+  }
+
+  .arts-labels a {
+    margin-inline-start: -0.5em;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-fg-primary);
+  }
+
+  .arts-labels a:hover {
+    text-decoration: underline;
+  }
+
+  .arts-wall,
+  .arts-labels,
+  .arts-look {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-fg-secondary);
+  }
+
+  .landing-hero__form small,
+  .arts-look small {
+    font-size: inherit;
+  }
+
+  .arts-looks {
+    display: none;
+  }
+
+  /* 展厅平面图：粗线是墙，墙上的缺口是门。 */
+  .landing-block {
+    counter-reset: room;
+  }
+
+  .section-index {
+    gap: 0.3125rem;
+    padding: 0.3125rem;
+    background: var(--frame);
+  }
+
+  .section-index > li {
+    position: relative;
+    counter-increment: room;
+    background: var(--color-bg-base);
+  }
+
+  .section-index__card {
+    padding: 1.25rem 1.5rem 2rem;
+    border: 0;
+  }
+
+  .section-index__head::before {
+    content: counter(room);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--color-fg-secondary);
+  }
+
+  .section-index__label {
+    flex: 1;
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="arts"] {
+    .landing-hero[data-cover] {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+      gap: 1.5rem 3rem;
+      align-items: start;
+    }
+
+    .landing-hero__text {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 0.75rem 4rem;
+    }
+
+    .landing-hero__text > * {
+      grid-column: 2;
+      justify-self: start;
+      margin-top: 0;
+    }
+
+    .landing-hero__title {
+      grid-column: 1;
+    }
+
+    .landing-hero__question {
+      grid-area: 2 / 1 / span 4;
+      font-size: clamp(2.25rem, 1.5rem + 1.6vw, 3rem);
+    }
+
+    /* 墙在上，封面和说明牌并排在墙脚；链接的先后仍与源码一致。 */
+    .landing-hero__form {
+      display: contents;
+    }
+
+    .arts-wall {
+      grid-area: 2 / 1 / auto / -1;
+    }
+
+    .arts-wall > * {
+      --cm: calc(100cqw / 262);
+    }
+
+    .landing-hero__figure {
+      grid-row: 3;
+    }
+
+    .arts-labels {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 0;
+    }
+
+    .arts-looks {
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .arts-looks > div {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1.75rem;
+      margin-top: 1rem;
+    }
+
+    .arts-look__frame {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 1280 / 883;
+      border: 0.375rem solid var(--frame);
+      background: var(--wall);
+    }
+
+    .arts-look__frame > * {
+      position: absolute;
+      max-width: none;
+    }
+
+    .arts-look svg {
+      inset: 0;
+      fill: none;
+      stroke: var(--color-fg-primary);
+      stroke-width: 11;
+    }
+
+    .arts-look__frame[data-lines] img {
+      opacity: 0.4;
+    }
+
+    .spine-ascent {
+      gap: 1.75rem;
+    }
+
+    .spine-ascent__step {
+      margin-top: 0;
+    }
+
+    .spine-ascent__card {
+      padding: 0.75rem 0 0;
+      border-width: 2px 0 0;
+      background: none;
+    }
+
+    .section-index {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .section-index > li {
+      grid-column: span 2;
+    }
+
+    /* 五间时，末两间各占半边，平面图不留缺角。 */
+    .section-index > li:nth-child(4):nth-last-child(2),
+    .section-index > li:nth-child(5):last-child {
+      grid-column: span 3;
+    }
+
+    .section-index > li:not(:last-child, :nth-child(3))::after,
+    .section-index > li:nth-child(4)::before {
+      content: "";
+      position: absolute;
+      right: -0.375rem;
+      bottom: 1.25rem;
+      width: 0.4375rem;
+      height: 2.5rem;
+      background: var(--color-bg-base);
+    }
+
+    .section-index > li:nth-child(4)::before {
+      inset: -0.375rem auto auto 2rem;
+      width: 3rem;
+      height: 0.4375rem;
+    }
+  }
+}

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import type { KnowledgeLevel } from "@/lib/knowledge-levels";
-import { ALL_DOMAINS, DOMAIN_COLORS, NODE_TYPE_LABELS } from "../lib/constants";
+import { ALL_DOMAINS, DOMAINS_BY_CLUSTER, DOMAIN_COLORS, NODE_TYPE_LABELS } from "../lib/constants";
 import { DOMAIN_META } from "./detail-panel/constants";
 
 export type GraphLegendProps = {
@@ -15,7 +15,7 @@ export type GraphLegendProps = {
 
 // Built from the filter bar's sources, so every domain drawn on the canvas has
 // an entry and the entries add up to the node total below.
-const DOMAIN_ITEMS = ALL_DOMAINS.map((id) => ({
+const DOMAIN_ITEMS = DOMAINS_BY_CLUSTER.map((id) => ({
   id,
   label: DOMAIN_META[id].label,
   color: DOMAIN_COLORS[id],
@@ -59,7 +59,7 @@ export function GraphLegend({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reducedMotion ? 0 : 0.3, ease: "easeOut" }}
-      className="border-border-faint bg-bg-floating/80 inline-flex flex-col gap-2.5 rounded-xl border px-4 py-3 shadow-[0_4px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.03)] backdrop-blur-xl"
+      className="flex flex-col gap-2.5 px-4 py-3"
       role="region"
       aria-label="图谱图例"
     >

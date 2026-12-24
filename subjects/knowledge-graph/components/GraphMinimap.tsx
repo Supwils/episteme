@@ -104,7 +104,7 @@ export function GraphMinimap({ nodes, viewport, worldBounds, onNavigate }: Graph
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       aria-label="图谱导航小地图，点击跳转到对应区域，按回车回到全图中心"
-      className="border-border-faint bg-bg-floating/90 relative cursor-pointer overflow-hidden rounded-lg border shadow-[0_4px_16px_rgba(0,0,0,0.4)] backdrop-blur-xl select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366f1]"
+      className="border-border-faint bg-bg-floating/90 focus-visible:outline-accent-gold relative cursor-pointer overflow-hidden rounded-lg border shadow-[0_12px_32px_-16px_rgba(0,0,0,0.4)] select-none focus-visible:outline-2 focus-visible:outline-offset-2"
       style={{ width: MINIMAP_WIDTH, height: MINIMAP_HEIGHT }}
     >
       <canvas

@@ -1,10 +1,10 @@
 @import "../domain-shared.css";
 
 .domain-root {
-  --color-accent-gold: #a090c0;
+  --color-accent-gold: #dc6d80;
 }
 
 .light .domain-root,
 .domain-root.light {
-  --color-accent-gold: #4a5a7a;
+  --color-accent-gold: #a2394f;
 }

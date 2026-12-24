@@ -65,6 +65,7 @@ vi.mock("@/lib/graph-engine", () => ({
       this.highlight = value;
     }
     setGuides() {}
+    setConfig() {}
     setTransform() {}
     render() {}
     destroy() {

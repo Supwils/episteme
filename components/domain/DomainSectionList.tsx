@@ -1,3 +1,4 @@
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { CatalogPage } from "@/components/chrome/CatalogPage";
 import type {
   SectionListBadge,
@@ -60,7 +61,7 @@ export function DomainSectionList({
       title={sectionConfig.label}
       description={sectionConfig.description}
       actions={actions}
-      accent={sectionConfig.accent}
+      accent={subjectAccent(domain)}
       entries={entries}
       badges={badges}
     />

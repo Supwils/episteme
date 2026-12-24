@@ -4,7 +4,7 @@ import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { getAllConcepts } from "@/lib/concepts";
 import { extractExcerpt } from "@/lib/content-utils";
 import { thinkerDisplayName } from "@/lib/mdx";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { groupByField } from "@/subjects/philosophy/lib/field-groups";
 
 export const metadata: Metadata = {
@@ -39,7 +39,7 @@ export default function ConceptsPage() {
           <CatalogAction href="/philosophy/concepts/quiz">哲学测试</CatalogAction>
         </>
       }
-      accent={getSubjectNav("philosophy")!.accent}
+      accent={subjectAccent("philosophy")}
       unit="个"
       entries={entries}
     />

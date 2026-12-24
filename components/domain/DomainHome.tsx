@@ -1,7 +1,9 @@
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { notFound } from "next/navigation";
 import { DomainOrbit } from "@/components/domain/DomainOrbit";
 import { DomainLanding } from "@/components/landing/DomainLanding";
 import type { DigestItem } from "@/components/landing/LandingDigest";
+import type { LandingForm } from "@/components/landing/forms/types";
 import type { LandingSection } from "@/components/landing/SectionIndex";
 import { buildDomainOrbit } from "@/lib/domain-orbit";
 import { createFrontier } from "@/lib/frontier";
@@ -29,7 +31,7 @@ function recentUpdates(domain: string, config: DomainConfig): DigestItem[] {
 }
 
 /** The 14 engine-driven domains: config and content loaders mapped onto DomainLanding. */
-export function DomainHome({ domain }: { domain: string }) {
+export function DomainHome({ domain, form }: { domain: string; form?: LandingForm }) {
   const config = getDomainConfig(domain);
   if (!config || config.kind !== "full") notFound();
 
@@ -64,6 +66,7 @@ export function DomainHome({ domain }: { domain: string }) {
       stats={stats}
       sections={sections}
       recent={recentUpdates(domain, config)}
+      form={form}
     >
       {orbit ? (
         <section className="landing-block landing-orbit" aria-labelledby="landing-orbit">
@@ -73,7 +76,7 @@ export function DomainHome({ domain }: { domain: string }) {
           <p className="landing-block__note">
             五圈是五个层级，由内向外从直觉到前沿；亮起的一串是学习主线。点任意一颗星打开那篇文章。
           </p>
-          <DomainOrbit payload={orbit} accent={config.accent} />
+          <DomainOrbit payload={orbit} accent={subjectAccent(domain)} />
         </section>
       ) : null}
     </DomainLanding>

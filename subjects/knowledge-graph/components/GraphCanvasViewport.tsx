@@ -61,6 +61,7 @@ type ViewportProps = {
   spatialLevel: KnowledgeLevel | null;
   setSpatialRotation: (rotation: number) => void;
   handleSpatialLevelChange: (level: KnowledgeLevel | null) => void;
+  legend: React.ReactNode;
 };
 
 export function GraphCanvasViewport({
@@ -77,6 +78,7 @@ export function GraphCanvasViewport({
   spatialLevel,
   setSpatialRotation,
   handleSpatialLevelChange,
+  legend,
 }: ViewportProps) {
   const { filteredNodes, filteredEdges } = state;
 
@@ -133,7 +135,7 @@ export function GraphCanvasViewport({
               opacity: reducedMotion ? 1 : 0,
             }}
           >
-            <div className="border-border-faint h-8 w-8 animate-spin rounded-full border-2 border-t-indigo-400" />
+            <div className="border-border-faint border-t-accent-gold h-8 w-8 animate-spin rounded-full border-2" />
             <p className="text-fg-muted text-sm">正在计算力导向布局…</p>
           </div>
         </div>
@@ -189,6 +191,16 @@ export function GraphCanvasViewport({
             />
           )}
         </div>
+      )}
+
+      {!isMobile && !state.isLoading && (
+        <details className="kg-legend absolute right-4 bottom-4 z-20">
+          <summary>
+            {filteredNodes.length} 个节点 · {filteredEdges.length} 条关系
+            <span aria-hidden="true">图例</span>
+          </summary>
+          {legend}
+        </details>
       )}
 
       {isMobile && !state.isLoading && (

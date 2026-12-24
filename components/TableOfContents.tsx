@@ -239,7 +239,11 @@ export function TableOfContents({ accentColor = "#c8a45a" }: TableOfContentsProp
                     aria-hidden
                     className="toc-rail__tick"
                     // Tick length shows how long the section is: 4–18px.
-                    style={{ width: `${Math.round(4 + Math.min(1, item.share * 4) * 14)}px` }}
+                    style={
+                      {
+                        "--tick": `${Math.round(4 + Math.min(1, item.share * 4) * 14)}px`,
+                      } as React.CSSProperties
+                    }
                   />
                   <a
                     href={`#${encodeURIComponent(item.id)}`}

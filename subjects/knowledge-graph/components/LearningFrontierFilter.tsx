@@ -28,7 +28,7 @@ export function LearningFrontierFilter({
         onChange={(event) =>
           onChange((event.target.value || null) as KnowledgeFrontierStatus | null)
         }
-        className="border-border-faint bg-bg-floating text-fg-muted h-8 border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366f1]"
+        className="border-border-faint bg-bg-floating text-fg-muted focus-visible:outline-accent-gold h-8 border px-2 text-xs focus-visible:outline-2 focus-visible:outline-offset-2"
         aria-label="学习前沿状态筛选"
       >
         <option value="">{isMobile ? "全部状态" : "学习前沿：全部"}</option>

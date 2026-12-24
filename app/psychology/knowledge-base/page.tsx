@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { extractExcerpt } from "@/lib/content-utils";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { getAllKnowledgeBase } from "@/subjects/psychology/lib/mdx";
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ export default function PsychologyKnowledgeBasePage() {
       section="knowledge-base"
       title="知识库"
       description={`${entries.length} 篇心理学专题，从决策、合作到情绪管理，按分支排列。每篇把研究结论和日常做法放在一起讲。`}
-      accent={getSubjectNav("psychology")!.accent}
+      accent={subjectAccent("psychology")}
       unit="篇"
       entries={entries}
     />

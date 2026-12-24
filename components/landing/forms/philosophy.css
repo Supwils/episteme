@@ -1,0 +1,224 @@
+@reference "../../../app/globals.css";
+
+/* 哲学：论证与问答。首屏把一个论证写成前提、横线、结论，再标出支持和反对落在哪一条前提上；
+   主线里提问的在左、作答的在右；板块名写成大字，各带一句读论证时会问的话。 */
+
+.landing[data-domain="philosophy"] {
+  .landing-hero__question {
+    font-size: clamp(1.875rem, 4vw, 3.125rem);
+  }
+
+  .argument {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-fg-primary);
+  }
+  .argument figcaption a {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: var(--color-fg-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--landing-pigment);
+    text-underline-offset: 0.25em;
+  }
+  .argument figcaption span {
+    display: block;
+    margin-top: 0.375rem;
+  }
+  .argument figcaption span,
+  .argument__after,
+  .argument dt {
+    font-size: 0.9375rem;
+    color: var(--color-fg-secondary);
+  }
+  .argument__map {
+    display: grid;
+    gap: 1.5rem;
+    margin-block: 1.25rem;
+  }
+  .argument__form {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    > div {
+      position: relative;
+      display: grid;
+      grid-template-columns: 4rem minmax(0, 1fr);
+      align-items: baseline;
+      padding: 0.75rem;
+    }
+    dd {
+      margin: 0;
+    }
+    /* 标准式：前提写完画一道横线，线下是结论。 */
+    [data-conclusion] {
+      border-block-start: 2px solid var(--color-fg-primary);
+      font-weight: 600;
+    }
+    [data-disputed] {
+      background: color-mix(in oklab, var(--landing-pigment) 12%, transparent);
+    }
+  }
+  .argument__replies {
+    display: grid;
+    gap: 1rem;
+    align-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-inline-start: 2px solid var(--landing-pigment);
+    li {
+      position: relative;
+      padding-inline-start: 1.75rem;
+    }
+    /* 支持画实线，反对画虚线。 */
+    li::before {
+      content: "";
+      position: absolute;
+      inset: 0.75rem auto auto 0;
+      width: 1.25rem;
+      border-block-start: 2px solid var(--landing-pigment);
+    }
+    [data-kind="against"]::before {
+      border-block-start-style: dashed;
+    }
+    strong {
+      display: block;
+    }
+  }
+
+  .section-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 3rem;
+  }
+  .section-index__card {
+    gap: 0.125rem;
+    padding: 0;
+    border: 0;
+  }
+  .section-index__mark {
+    font-size: 0.9375rem;
+    color: var(--color-fg-secondary);
+  }
+  .section-index__head {
+    gap: 0.375rem;
+    justify-content: flex-start;
+  }
+  .section-index__label {
+    font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+    line-height: 1.3;
+  }
+  .section-index__card:hover .section-index__label {
+    text-decoration-color: var(--landing-pigment);
+    text-decoration-thickness: 3px;
+  }
+  .section-index__count {
+    font-size: 0.9375rem;
+    color: var(--color-fg-secondary);
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="philosophy"] {
+    padding-top: 2.5rem;
+    .landing-hero {
+      grid-template: repeat(6, auto) 1fr / 19rem minmax(0, 1fr);
+      gap: 0 3.5rem;
+      align-items: start;
+    }
+    .landing-hero__text {
+      display: contents;
+    }
+    .landing-hero__title,
+    .landing-hero__question {
+      grid-column: 1 / -1;
+    }
+    .landing-hero__question {
+      margin-block: 1rem 1.5rem;
+    }
+    .landing-hero__lede {
+      margin-top: 0;
+    }
+    .landing-hero[data-cover] .landing-hero__figure {
+      grid-column: 1;
+      margin-top: 1.5rem;
+    }
+    .landing-cover__image {
+      aspect-ratio: 2;
+      object-fit: cover;
+    }
+    .landing-hero .landing-hero__instruments {
+      display: none;
+    }
+    .landing-hero__form {
+      grid-area: 3 / 2 / 8 / 3;
+      padding-block-start: 1rem;
+      border-block-start: 2px solid var(--landing-pigment);
+    }
+    .argument__map {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 3rem;
+    }
+    .argument__form {
+      align-self: center;
+    }
+    /* 支持与反对汇成一条竖线，指向被争论的那条前提。 */
+    .argument__form [data-disputed]::after {
+      content: "◀";
+      position: absolute;
+      inset: calc(50% - 1px) -3rem auto 100%;
+      border-block-start: 2px solid var(--landing-pigment);
+      font-size: 0.75rem;
+      line-height: 0;
+      color: var(--landing-pigment);
+    }
+
+    .spine-ascent {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .spine-ascent__step {
+      width: 48%;
+      margin: 0;
+    }
+    .spine-ascent__card {
+      display: grid;
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+      gap: 0.125rem 1rem;
+      padding: 0.25rem 0;
+      border: 0;
+      background: transparent;
+    }
+    .spine-ascent__card > * {
+      grid-column: 2;
+    }
+    .spine-ascent__card::before {
+      content: "问";
+      grid-area: 1 / 1 / 4 / 2;
+      align-self: stretch;
+      border-inline-end: 3px solid var(--landing-pigment);
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      line-height: 1.2;
+      color: var(--color-fg-primary);
+    }
+    /* 第二、五题的说明在作答，其余三题在提问；主线换题时这里要跟着改。 */
+    .spine-ascent__step:is(:nth-child(2), :nth-child(5)) {
+      align-self: flex-end;
+      margin-top: -2.5rem;
+      .spine-ascent__card::before {
+        content: "答";
+      }
+    }
+    .spine-ascent__label {
+      font-size: 1.5rem;
+    }
+    .spine-ascent__why {
+      font-size: 1.0625rem;
+    }
+  }
+}

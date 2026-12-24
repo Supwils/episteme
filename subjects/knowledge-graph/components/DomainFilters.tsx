@@ -1,10 +1,10 @@
 "use client";
 
 import { clsx } from "clsx";
-import { ALL_DOMAINS, DOMAIN_COLORS } from "../lib/constants";
+import { DOMAINS_BY_CLUSTER, DOMAIN_COLORS } from "../lib/constants";
 import { DOMAIN_META } from "./detail-panel/constants";
 
-const DOMAINS = ALL_DOMAINS.map((id) => ({
+const DOMAINS = DOMAINS_BY_CLUSTER.map((id) => ({
   id,
   label: DOMAIN_META[id].label,
   color: DOMAIN_COLORS[id],
@@ -30,7 +30,7 @@ export function DomainFilters({
   return (
     <div
       className={clsx(
-        "flex items-center gap-1.5",
+        "flex items-center gap-x-0.5 gap-y-1",
         isMobile
           ? "w-full max-w-full min-w-0 overflow-x-auto overscroll-x-contain pb-1"
           : "min-w-0 flex-wrap"
@@ -70,15 +70,14 @@ export function DomainFilters({
             title={isLastActive ? "至少保留一个学科" : undefined}
             onClick={() => onDomainToggle(domain.id)}
             className={clsx(
-              "flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium",
-              "border transition-all duration-200",
+              "flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs",
+              "border border-transparent transition-colors duration-200",
               "focus-visible:outline-2 focus-visible:outline-offset-2",
               isActive
-                ? "border-border-faint text-fg-primary"
-                : "border-border-faint text-fg-muted hover:border-border-subtle hover:text-fg-primary"
+                ? "text-fg-primary hover:bg-[var(--hover-bg)]"
+                : "text-fg-muted hover:text-fg-primary line-through decoration-1"
             )}
             style={{
-              background: isActive ? `${domain.color}20` : "transparent",
               outlineColor: domain.color,
             }}
             aria-pressed={isActive}

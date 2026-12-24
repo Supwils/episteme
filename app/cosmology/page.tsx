@@ -11,6 +11,8 @@ import {
   COSMOLOGY_TIERS,
 } from "@/subjects/cosmology/lib/tiers";
 import { CosmologyVisualizations } from "./CosmologyVisualizations";
+import { cosmologyForm } from "@/components/landing/forms/cosmology";
+import "@/components/landing/forms/cosmology.css";
 
 export const metadata: Metadata = {
   title: "宇宙学 — Episteme · 格致",
@@ -67,6 +69,7 @@ export default function CosmologyPage() {
       domain="cosmology"
       lede="从可见宇宙出发，一层层缩小：超星系团、星系、太阳系、行星。也看天文学家怎样测出那些到不了的距离。"
       sections={sections}
+      form={cosmologyForm}
     >
       <EraStrip
         id="landing-cosmology-tiers"

@@ -7,7 +7,8 @@ import { isInOpenDialog } from "@/components/interaction/dialog-events";
 import { clsx } from "clsx";
 import type { GraphNode, GraphEdge } from "../data/types";
 import type { CuratedLearningPath } from "../data/curated-learning-paths";
-import { PRODUCT_EASE, DOMAIN_META, DOMAIN_ACCENT_GRADIENT } from "./detail-panel/constants";
+import { DOMAIN_COLORS } from "../lib/constants";
+import { PRODUCT_EASE } from "./detail-panel/constants";
 import { NodeInfo } from "./detail-panel/NodeInfo";
 import { ConnectedNodes } from "./detail-panel/ConnectedNodes";
 import { NodeActions } from "./detail-panel/NodeActions";
@@ -128,12 +129,11 @@ export const GraphDetailPanel = memo(function GraphDetailPanel({
     if (!node) setDragY(0);
   }, [node]);
 
-  const meta = node ? DOMAIN_META[node.domain] : null;
-  const accentGradient = node ? DOMAIN_ACCENT_GRADIENT[node.domain] : null;
+  const accent = node ? DOMAIN_COLORS[node.domain] : undefined;
 
   return (
     <AnimatePresence>
-      {node && meta && accentGradient ? (
+      {node ? (
         <>
           {isMobile && (
             <motion.div
@@ -187,11 +187,7 @@ export const GraphDetailPanel = memo(function GraphDetailPanel({
               </div>
             )}
 
-            <div
-              aria-hidden
-              className="h-[3px] w-full shrink-0"
-              style={{ background: accentGradient }}
-            />
+            <div aria-hidden className="h-[3px] w-full shrink-0" style={{ background: accent }} />
 
             <div className="flex items-center justify-end px-5 pt-4 pb-2 md:px-6">
               <button

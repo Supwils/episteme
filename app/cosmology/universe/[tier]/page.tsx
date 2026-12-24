@@ -1,3 +1,4 @@
+import { subjectAccent } from "@/lib/design/domain-accent";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,7 +16,7 @@ import {
   type CosmologyTierId,
 } from "@/subjects/cosmology/lib/tiers";
 
-const ACCENT = "#6ea8d8";
+const ACCENT = subjectAccent("cosmology");
 const SOURCE_KINDS = { paper: "论文", agency: "机构", encyclopedia: "百科" } as const;
 const HEADING_CLASS = "font-display text-fg-primary mb-4 scroll-mt-24 text-xl font-semibold";
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { extractExcerpt } from "@/lib/content-utils";
 import { getAllExperiments } from "@/lib/experiments";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { groupByField } from "@/subjects/philosophy/lib/field-groups";
 import { ThoughtExperimentSection } from "./ThoughtExperimentSection";
 
@@ -33,7 +33,7 @@ export default function ExperimentsPage() {
       section="experiments"
       title="思想实验"
       description={`${entries.length} 个虚构的情境，用来检验概念和直觉。先在下面的决策树里替电车难题做一次选择，再挑一篇读。`}
-      accent={getSubjectNav("philosophy")!.accent}
+      accent={subjectAccent("philosophy")}
       unit="个"
       entries={entries}
     >

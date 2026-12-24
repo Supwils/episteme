@@ -10,10 +10,8 @@ export interface SubjectNavItem {
 export interface SubjectNavConfig {
   /** Subject home, used by the brand link and active-state logic. */
   home: string;
-  /** Brand label shown next to the back link (accent-coloured). */
+  /** Brand label shown next to the back link. */
   label: string;
-  /** Single domain accent (hex) used for the brand + active pill. */
-  accent: string;
   /** Horizontally-scrollable sub-section tabs. */
   items: SubjectNavItem[];
   /** Secondary tabs folded into a "更多" dropdown after `items` — keeps the
@@ -25,7 +23,7 @@ export interface SubjectNavConfig {
  * Single source of truth for every subject's header. Each subject's layout
  * renders <DomainHeader subject="…" />, which looks its entry up on the server
  * and hands it to the client SubjectHeader as props — so the markup/style is
- * identical everywhere and only the items + accent differ. Client modules must
+ * identical everywhere and only the items differ. Client modules must
  * not import this file at runtime: it pulls in all of new-domains.
  * computer-science / political-science are derived from new-domains so their
  * sections stay defined in one place.
@@ -34,7 +32,6 @@ export const SUBJECT_NAV: Record<string, SubjectNavConfig> = {
   economics: {
     home: "/economics",
     label: "经济学",
-    accent: "#c9a23e",
     items: [
       { href: "/economics/economists", label: "经济学家" },
       { href: "/economics/theories", label: "理论" },
@@ -52,7 +49,6 @@ export const SUBJECT_NAV: Record<string, SubjectNavConfig> = {
   philosophy: {
     home: "/philosophy",
     label: "哲学",
-    accent: "#4a9e74",
     items: [
       { href: "/philosophy/thinkers", label: "哲学家" },
       { href: "/philosophy/schools", label: "流派" },
@@ -69,7 +65,6 @@ export const SUBJECT_NAV: Record<string, SubjectNavConfig> = {
   psychology: {
     home: "/psychology",
     label: "心理学",
-    accent: "#cc7a9e",
     items: [
       { href: "/psychology/theorists", label: "心理学家" },
       { href: "/psychology/experiments", label: "经典实验" },
@@ -86,7 +81,6 @@ export const SUBJECT_NAV: Record<string, SubjectNavConfig> = {
   mathematics: {
     home: "/mathematics",
     label: "数学",
-    accent: "#8b6fd0",
     items: [
       { href: "/mathematics/mathematicians", label: "数学家" },
       { href: "/mathematics/theorems", label: "定理" },
@@ -102,7 +96,6 @@ export const SUBJECT_NAV: Record<string, SubjectNavConfig> = {
   "life-science": {
     home: "/life-science",
     label: "生命科学",
-    accent: "#5b9e52",
     items: [
       { href: "/life-science/timeline", label: "进化时间线" },
       { href: "/life-science/tree", label: "生命之树" },
@@ -118,7 +111,6 @@ export const SUBJECT_NAV: Record<string, SubjectNavConfig> = {
   "universe-physics": {
     home: "/universe-physics",
     label: "物理学",
-    accent: "#6a6fd0",
     items: [
       { href: "/universe-physics/universe", label: "宇宙地图" },
       { href: "/universe-physics/physics", label: "物理板块" },
@@ -131,7 +123,6 @@ export const SUBJECT_NAV: Record<string, SubjectNavConfig> = {
   cosmology: {
     home: "/cosmology",
     label: "宇宙学",
-    accent: "#4f7fd0",
     items: [
       { href: "/cosmology/universe", label: "可见宇宙" },
       { href: "/cosmology/timeline", label: "时间线" },
@@ -145,7 +136,6 @@ export const SUBJECT_NAV: Record<string, SubjectNavConfig> = {
   "human-history": {
     home: "/human-history",
     label: "人类历史",
-    accent: "#c08a3e",
     items: [
       { href: "/human-history/timeline", label: "时间线" },
       { href: "/human-history/atlas", label: "历史图谱" },
@@ -172,7 +162,6 @@ for (const [domain, config] of Object.entries(KNOWLEDGE_DOMAINS)) {
   SUBJECT_NAV[domain] ??= {
     home: `/${domain}`,
     label: config.label,
-    accent: config.accent,
     items: [
       ...config.sections.map((s) => ({ href: `/${domain}/${s.key}`, label: s.label })),
       { href: `/${domain}/frontier`, label: "前沿" },

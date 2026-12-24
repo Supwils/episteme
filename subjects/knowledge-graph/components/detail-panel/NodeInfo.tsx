@@ -3,7 +3,7 @@
 import { clsx } from "clsx";
 import { useContext } from "react";
 import type { GraphNode } from "../../data/types";
-import { DOMAIN_META } from "./constants";
+import { DOMAIN_META, domainChipStyle } from "./constants";
 import { nodeTypeLabel } from "../../lib/constants";
 import { Reveal } from "./Reveal";
 import { KNOWLEDGE_LEVELS } from "@/lib/knowledge-levels";
@@ -25,7 +25,6 @@ type NodeInfoProps = {
 };
 
 export function NodeInfo({ node, connectedCount }: NodeInfoProps) {
-  const meta = DOMAIN_META[node.domain];
   const description = useContext(GraphDescriptionsContext)?.get(node.id) ?? node.description;
   const knowledgeLevel = KNOWLEDGE_LEVELS.find((level) => level.id === node.knowledgeLevel);
 
@@ -34,15 +33,10 @@ export function NodeInfo({ node, connectedCount }: NodeInfoProps) {
       <Reveal>
         <div className="flex flex-col gap-2.5">
           <span
-            className={clsx(
-              "inline-flex w-fit items-center rounded-full px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.15em] uppercase",
-              meta.bg,
-              "text-fg-primary",
-              meta.border,
-              "border"
-            )}
+            className="text-fg-primary inline-flex w-fit items-center rounded border px-2 py-0.5 text-xs"
+            style={domainChipStyle(node.domain)}
           >
-            {meta.label}
+            {DOMAIN_META[node.domain].label}
           </span>
           <h2 className="text-fg-primary text-[1.5rem] leading-tight font-bold md:text-[1.75rem]">
             {node.label}
@@ -57,7 +51,8 @@ export function NodeInfo({ node, connectedCount }: NodeInfoProps) {
                 <span>时代：{node.era}</span>
               </>
             ) : null}
-            {node.section ? (
+            {/* Derived nodes carry the folder name here, which is not reader text. */}
+            {node.section && !/^[a-z-]+$/.test(node.section) ? (
               <>
                 <span aria-hidden className="text-fg-disabled">
                   ·

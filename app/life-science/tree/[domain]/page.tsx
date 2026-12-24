@@ -1,3 +1,4 @@
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -10,7 +11,7 @@ import { DeepReading } from "@/subjects/life-science/components/DeepReading";
 import { treeSelectionHref } from "@/subjects/life-science/lib/phylogeny";
 import { getAllDomains, getDomainById } from "@/subjects/life-science/lib/tree-data";
 
-const ACCENT = "#4a9e6f";
+const ACCENT = subjectAccent("life-science");
 
 type Props = { params: Promise<{ domain: string }> };
 

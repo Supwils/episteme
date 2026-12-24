@@ -2,30 +2,41 @@ import type { GraphNode, GraphEdge, GraphNodeType } from "../data/types";
 import type { LayoutNode, LayoutEdge } from "@/lib/graph-engine";
 import type { RenderNode, RenderEdge } from "@/lib/graph-engine";
 
+// The six mineral pigments of lib/design/palette.ts, one per cluster; subjects
+// inside a cluster differ only in lightness. Every tone reads on both canvases.
 export const DOMAIN_COLORS: Record<string, string> = {
-  physics: "#6366f1",
-  history: "#f59e0b",
-  philosophy: "#10b981",
-  "life-science": "#ec4899",
-  economics: "#e8b84a",
-  psychology: "#d4789c",
-  "computer-science": "#4f9cf0",
-  "political-science": "#c25b5b",
-  cosmology: "#3b82f6",
-  mathematics: "#8b5cf6",
-  "earth-science": "#4f9d76",
-  medicine: "#d9544d",
-  chemistry: "#e08a3c",
-  sociology: "#7a8f5a",
-  linguistics: "#3f8f8a",
-  law: "#a8843c",
-  arts: "#b0785a",
-  literature: "#8b5e4a",
-  religion: "#6b5c8a",
-  anthropology: "#8b5a3c",
-  education: "#3d6b8a",
-  engineering: "#8a919e",
+  // 石青
+  physics: "#2c79a8",
+  cosmology: "#3f64a0",
+  "earth-science": "#4f97b8",
+  chemistry: "#3a8f9c",
+  // 石绿
+  "life-science": "#3e8e63",
+  medicine: "#2f7d6b",
+  psychology: "#6f9a55",
+  linguistics: "#5da37c",
+  education: "#7f9440",
+  // 赭石
+  sociology: "#a86a3a",
+  economics: "#b98a3c",
+  "political-science": "#93573a",
+  law: "#a37b56",
+  // 胭脂
+  history: "#bb5064",
+  religion: "#9c4a6e",
+  anthropology: "#c26a5c",
+  // 青莲
+  philosophy: "#8265af",
+  arts: "#a06bb0",
+  literature: "#6f6bb8",
+  // 黛蓝
+  mathematics: "#5f7192",
+  "computer-science": "#6d86a6",
+  engineering: "#7d8590",
 };
+
+/** Subjects grouped by cluster, so filters and legend show the colour families together. */
+export const DOMAINS_BY_CLUSTER = Object.keys(DOMAIN_COLORS) as (typeof ALL_DOMAINS)[number][];
 
 export const NODE_RADIUS: Record<string, number> = {
   "cosmos-tier": 28,
@@ -58,12 +69,6 @@ export const NODE_RADIUS: Record<string, number> = {
   reaction: 14,
   cosmic: 16,
 };
-
-export const EDGE_COLOR = "rgba(255, 255, 255, 0.08)";
-export const BG_COLOR = "#08080f";
-export const LABEL_FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-export const LABEL_COLOR = "rgba(255, 255, 255, 0.7)";
-export const HIGHLIGHT_COLOR = "#818cf8";
 
 export const ALL_DOMAINS = [
   "physics",
@@ -203,6 +208,25 @@ export function buildLayoutEdges(edges: GraphEdge[]): LayoutEdge[] {
   }));
 }
 
+/**
+ * On the flat layouts size follows how many links a node has: the packed nodes
+ * sit about 16 units apart, so a fixed size per type made them cover each other.
+ */
+function nodeRadius(node: GraphNode, spatial: boolean): number {
+  if (spatial || node.degree === undefined) return NODE_RADIUS[node.type] ?? 16;
+  return 1.2 + 1.25 * Math.sqrt(node.degree);
+}
+
+/** Counts each node's links once, when the graph data arrives. */
+export function withDegrees(nodes: readonly GraphNode[], edges: readonly GraphEdge[]): GraphNode[] {
+  const degree = new Map<string, number>();
+  for (const { source, target } of edges) {
+    degree.set(source, (degree.get(source) ?? 0) + 1);
+    degree.set(target, (degree.get(target) ?? 0) + 1);
+  }
+  return nodes.map((node) => ({ ...node, degree: degree.get(node.id) ?? 0 }));
+}
+
 export function toRenderNodes(
   nodes: GraphNode[],
   positions: Map<string, { x: number; y: number }>,
@@ -230,7 +254,7 @@ export function toRenderNodes(
         label: node.label,
         domain: node.domain,
         type: node.type,
-        radius: (NODE_RADIUS[node.type] ?? 16) * depthScale,
+        radius: nodeRadius(node, depth !== undefined) * depthScale,
         color: DOMAIN_COLORS[node.domain] ?? "#9ca3af",
         hovered: node.id === hoveredId,
         selected: node.id === selectedId,
@@ -274,12 +298,12 @@ export function toRenderEdges(
       // Cross-domain edges are the interdisciplinary "bridges" that make this
       // graph more than a pile of silos — render them brighter so they pop.
       const color = crossDomain
-        ? "rgba(216, 180, 110, 0.42)"
+        ? "@bridge"
         : edge.type === "cross-reference"
-          ? "rgba(200, 164, 90, 0.2)"
+          ? "@reference"
           : edge.type === "domain-link"
-            ? "rgba(255, 255, 255, 0.12)"
-            : "rgba(255, 255, 255, 0.06)";
+            ? "@domain-link"
+            : "@plain";
       return {
         x1: (s?.x ?? 0) + (startOffset?.x ?? 0),
         y1: (s?.y ?? 0) + (startOffset?.y ?? 0),

@@ -27,10 +27,13 @@ type Indicator = { left: number; width: number } | null;
  */
 export function SubjectHeader({
   nav: config,
+  accent,
   brandMark,
   mark,
 }: {
   nav: SubjectNavConfig;
+  /** The subject's cluster pigment, for its name and the active tab. */
+  accent: string;
   brandMark?: React.ReactNode;
   mark?: React.ReactNode;
 }) {
@@ -78,7 +81,7 @@ export function SubjectHeader({
     return () => observer.disconnect();
   }, [pathname, measureFade]);
 
-  const { home, label, accent, items } = config;
+  const { home, label, items } = config;
   const onHome = pathname === home;
 
   const moreGroup: NavGroup | null = config.more

@@ -1,7 +1,7 @@
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 
 /** The header's own accent. Server-only: subject-nav loads every domain's configuration. */
-export const ECONOMICS_ACCENT = getSubjectNav("economics")!.accent;
+export const ECONOMICS_ACCENT = subjectAccent("economics");
 
 /** Frontmatter mixes "1979-至今", "1890s-present" and "1817-1941". */
 export function formatPeriod(period: string): string {

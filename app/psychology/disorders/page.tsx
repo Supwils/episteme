@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { extractExcerpt } from "@/lib/content-utils";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { getAllDisorders } from "@/subjects/psychology/lib/mdx";
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function DisordersPage() {
       section="disorders"
       title="心理障碍"
       description={`${entries.length} 种心理障碍的表现、成因和治疗，按类别排列。内容用于了解知识，不能代替诊断。`}
-      accent={getSubjectNav("psychology")!.accent}
+      accent={subjectAccent("psychology")}
       unit="种"
       entries={entries}
     />

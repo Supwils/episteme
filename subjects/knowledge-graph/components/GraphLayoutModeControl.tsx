@@ -34,7 +34,7 @@ export function GraphLayoutModeControl({
             className={clsx(
               "border-border-faint min-w-10 border-r px-1.5 text-[11px] transition-colors last:border-r-0 sm:min-w-11 sm:px-2",
               active
-                ? "text-fg-primary bg-indigo-500/15"
+                ? "bg-fg-primary text-bg-base"
                 : "text-fg-muted hover:text-fg-primary/65 hover:bg-[var(--input-bg)]"
             )}
           >

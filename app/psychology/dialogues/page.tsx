@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { extractExcerpt } from "@/lib/content-utils";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { getAllDialogues } from "@/subjects/psychology/lib/mdx";
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export default function DialoguesPage() {
       section="dialogues"
       title="对话"
       description={`${entries.length} 篇虚构对话，让立场不同的心理学家就同一个问题争论。`}
-      accent={getSubjectNav("psychology")!.accent}
+      accent={subjectAccent("psychology")}
       unit="篇"
       entries={entries}
     />

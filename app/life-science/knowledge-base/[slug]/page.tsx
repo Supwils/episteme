@@ -1,3 +1,4 @@
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { bibliographyToJsonLd } from "@/lib/citations";
 import { serializeJsonLd } from "@/lib/jsonld";
@@ -13,7 +14,7 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-const ACCENT = "#4a9e6f";
+const ACCENT = subjectAccent("life-science");
 
 export function generateStaticParams() {
   return [];

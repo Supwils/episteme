@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { extractExcerpt } from "@/lib/content-utils";
 import { readerKeyFigureLabel } from "@/lib/reader-key-figure-label";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { getAllDebates } from "@/subjects/psychology/lib/mdx";
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export default function DebatesPage() {
       section="debates"
       title="大争论"
       description={`${entries.length} 场心理学争论。每篇列出双方的证据，说明分歧在哪里、现在有没有定论。`}
-      accent={getSubjectNav("psychology")!.accent}
+      accent={subjectAccent("psychology")}
       unit="场"
       entries={entries}
     />

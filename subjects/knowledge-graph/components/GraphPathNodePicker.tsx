@@ -118,7 +118,7 @@ export function GraphPathNodePicker({
         onFocus={() => setOpen(true)}
         onBlur={close}
         onKeyDown={handleKeyDown}
-        className="border-border-faint text-fg-secondary placeholder:text-fg-disabled w-full rounded-lg border bg-[var(--input-bg)] px-2.5 py-1.5 text-xs outline-none focus:border-indigo-500/40"
+        className="border-border-faint text-fg-secondary placeholder:text-fg-disabled focus:border-accent-gold/40 w-full rounded-lg border bg-[var(--input-bg)] px-2.5 py-1.5 text-xs outline-none"
       />
       {expanded ? (
         <div
@@ -141,7 +141,7 @@ export function GraphPathNodePicker({
                 onClick={() => choose(node)}
                 className={clsx(
                   "text-fg-secondary flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs",
-                  active ? "bg-indigo-500/15" : "hover:bg-[var(--hover-bg)]"
+                  active ? "bg-accent-gold/15" : "hover:bg-[var(--hover-bg)]"
                 )}
               >
                 <span className="min-w-0 flex-1 truncate">{node.label}</span>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DomainLanding } from "@/components/landing/DomainLanding";
+import { psychologyForm } from "@/components/landing/forms/psychology";
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
 import {
   getAllDebates,
@@ -13,6 +14,7 @@ import {
   getAllTheorists,
 } from "@/subjects/psychology/lib/mdx";
 import { EmotionWheelModule } from "./EmotionWheelModule";
+import "@/components/landing/forms/psychology.css";
 
 export const metadata: Metadata = {
   title: "心理学与认知科学 — Episteme · 格致",
@@ -87,6 +89,7 @@ export default function PsychologyHomePage() {
       domain="psychology"
       lede="记忆会出错，判断会走样，人多的时候反而没人帮忙。看心理学家怎样用实验研究这些现象，又有哪些经典结论后来被推翻。"
       sections={sections}
+      form={psychologyForm}
     >
       <section className="landing-block" aria-labelledby="landing-signal-lab">
         <h2 id="landing-signal-lab" className="landing-block__title">

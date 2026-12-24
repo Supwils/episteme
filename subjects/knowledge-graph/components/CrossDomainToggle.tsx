@@ -18,7 +18,7 @@ export function CrossDomainToggle({ active, onToggle, isMobile = false }: CrossD
       className={clsx(
         "flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium",
         "border transition-all duration-200",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366f1]",
+        "focus-visible:outline-accent-gold focus-visible:outline-2 focus-visible:outline-offset-2",
         active
           ? "border-accent-gold/40 bg-accent-gold/10 text-accent-gold"
           : "border-border-faint text-fg-muted hover:border-border-subtle hover:text-fg-primary"

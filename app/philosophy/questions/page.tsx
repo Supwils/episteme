@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { extractExcerpt } from "@/lib/content-utils";
 import { getAllQuestions, thinkerDisplayName } from "@/lib/mdx";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { groupByField } from "@/subjects/philosophy/lib/field-groups";
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export default function QuestionsPage() {
       section="questions"
       title="大问题"
       description={`${entries.length} 个哲学反复追问的问题。每篇摆出几种有分量的回答，以及它们各自的代价。`}
-      accent={getSubjectNav("philosophy")!.accent}
+      accent={subjectAccent("philosophy")}
       unit="个"
       entries={entries}
     />

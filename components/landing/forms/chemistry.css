@@ -1,0 +1,245 @@
+@reference "../../../app/globals.css";
+
+/* 化学：周期表与配平的方程式。首屏是整张周期表，板块各占表里真实的一格；
+   主线上方是电解水的两个半反应，下方五步仍用反应箭头相连。 */
+
+.landing[data-domain="chemistry"] {
+  --cell-line: color-mix(in oklab, var(--landing-pigment) 55%, var(--color-border-subtle));
+  --cell-tint: color-mix(in oklab, var(--landing-pigment) 8%, var(--color-bg-panel));
+
+  .landing-hero__title {
+    display: grid;
+    grid-template-columns: auto;
+    justify-items: start;
+    gap: 0.125rem;
+    width: 8.5rem;
+    padding: 0.75rem 0.875rem 0.625rem;
+    border: 2px solid var(--landing-pigment);
+    background: var(--cell-tint);
+  }
+  .landing-hero__title svg {
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 0.375rem;
+  }
+
+  .ch-table,
+  .ch-reaction {
+    margin: 0;
+  }
+  :is(.ch-table, .ch-reaction) svg {
+    display: block;
+    width: 100%;
+    fill: none;
+  }
+  .ch-table text,
+  .ch-reaction text {
+    fill: var(--color-fg-primary);
+    font: 0.9375rem var(--font-sans);
+  }
+  .ch-grid {
+    stroke: var(--cell-line);
+  }
+  .ch-gap {
+    stroke: var(--cell-line);
+    stroke-dasharray: 3 3;
+  }
+  .ch-tint {
+    fill: color-mix(in oklab, var(--landing-pigment) 18%, transparent);
+  }
+  .ch-water {
+    fill: color-mix(in oklab, var(--landing-pigment) 45%, var(--color-bg-panel));
+  }
+  figcaption {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-fg-secondary);
+  }
+  .ch-table figcaption {
+    margin-top: 0.75rem;
+  }
+
+  .ch-reaction {
+    display: grid;
+    gap: 1.5rem 4rem;
+    align-items: center;
+    margin-block: 1.5rem 2.5rem;
+  }
+  .ch-reaction svg {
+    max-width: 22rem;
+  }
+  .ch-liquid {
+    fill: color-mix(in oklab, var(--landing-pigment) 18%, transparent);
+  }
+  .ch-glass {
+    stroke: var(--color-fg-muted);
+    stroke-width: 1.5;
+  }
+  .ch-line {
+    stroke: var(--color-fg-primary);
+    stroke-width: 1.5;
+  }
+  .ch-rod {
+    stroke: var(--color-fg-secondary);
+    stroke-width: 6;
+  }
+  .ch-reaction dl {
+    display: grid;
+    gap: 0 1.5rem;
+    margin: 0 0 1rem;
+  }
+  .ch-reaction dt {
+    font-size: 0.9375rem;
+    color: var(--color-fg-secondary);
+  }
+  .ch-reaction dd {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.125rem, 0.9rem + 1vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--color-fg-primary);
+  }
+  .ch-reaction dd small {
+    margin-inline-start: 1rem;
+    font-size: 0.9375rem;
+    color: var(--color-fg-secondary);
+  }
+  .ch-reaction .ch-sum {
+    font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    font-weight: 600;
+  }
+
+  .section-index {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 0;
+    border-block-start: 1px solid var(--cell-line);
+    border-inline-start: 1px solid var(--cell-line);
+  }
+  .section-index__card {
+    padding: 0.875rem 1.125rem 1.25rem;
+    border: 0;
+    border-inline-end: 1px solid var(--cell-line);
+    border-block-end: 1px solid var(--cell-line);
+    background: var(--cell-tint);
+  }
+  .section-index__card:is(:hover, :focus-visible) {
+    background: color-mix(in oklab, var(--landing-pigment) 18%, var(--color-bg-panel));
+  }
+  .section-index__mark {
+    display: grid;
+    grid-template-columns: 1fr 7rem;
+    align-items: end;
+    margin-block-end: 0.625rem;
+    font-size: 0.9375rem;
+    color: var(--color-fg-secondary);
+  }
+  .section-index__mark > span {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+  .section-index__mark b {
+    font: 600 4rem/1.1 var(--font-sans);
+    color: var(--color-fg-primary);
+  }
+  .section-index__mark b:only-child {
+    grid-column: 1 / -1;
+    font-size: 2.5rem;
+  }
+  .section-index__mark svg {
+    margin-block-end: 0.5rem;
+  }
+  .ch-outline {
+    fill: none;
+    stroke: var(--cell-line);
+    stroke-width: 8;
+  }
+  .ch-spot {
+    fill: var(--color-fg-primary);
+  }
+  .section-index__label {
+    font-size: 1.25rem;
+  }
+  .section-index__subtitle + .section-index {
+    max-width: 24rem;
+  }
+}
+
+/* 窄屏放不下 118 个可读的符号，只留氢、氧两格与轮廓。 */
+@media (max-width: 799px) {
+  .landing[data-domain="chemistry"] .ch-table text {
+    display: none;
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1279px) {
+  .landing[data-domain="chemistry"] .ch-table text {
+    font-size: 1.1875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="chemistry"] {
+    .landing-hero {
+      grid-template: "text form" auto "text cover" 1fr / 1fr 1.2fr;
+      gap: 1.25rem 3.5rem;
+      align-items: start;
+    }
+    .landing-hero__text {
+      grid-area: text;
+    }
+    .landing-hero__form {
+      grid-area: form;
+    }
+    .landing-hero__figure {
+      grid-area: cover;
+    }
+    .landing-cover {
+      display: grid;
+      grid-template-columns: 11rem 1fr;
+      align-items: center;
+    }
+    .landing-cover__caption {
+      border: 0;
+    }
+    .ch-reaction {
+      grid-template-columns: 22rem 1fr;
+    }
+    .ch-reaction dl {
+      grid-template-columns: auto auto;
+      justify-content: start;
+      align-items: baseline;
+    }
+    .ch-reaction .ch-sum {
+      padding-block-start: 0.5rem;
+      border-block-start: 1px solid var(--color-fg-primary);
+    }
+    .section-index:not(.section-index__subtitle + *) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .spine-ascent {
+      column-gap: 3.5rem;
+    }
+    .spine-ascent__step {
+      position: relative;
+      margin-top: 0;
+    }
+    .spine-ascent__card {
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    .spine-ascent__label {
+      font-size: 1.25rem;
+    }
+    .spine-ascent__step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 2.25rem;
+      right: -2.875rem;
+      width: 2.25rem;
+      height: 0.75rem;
+      background: var(--landing-pigment);
+      clip-path: polygon(0 42%, 78% 42%, 78% 0, 100% 50%, 78% 100%, 78% 58%, 0 58%);
+    }
+  }
+}

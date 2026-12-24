@@ -8,6 +8,8 @@ import { getAllMathEras } from "@/subjects/mathematics/lib/eras";
 import { getAllMathematicians } from "@/subjects/mathematics/lib/mathematicians";
 import { getAllMathParadoxes } from "@/subjects/mathematics/lib/paradoxes";
 import { getAllTheorems } from "@/subjects/mathematics/lib/theorems";
+import { mathematicsForm } from "@/components/landing/forms/mathematics";
+import "@/components/landing/forms/mathematics.css";
 
 export const metadata: Metadata = {
   title: "数学与逻辑 — Episteme · 格致",
@@ -76,6 +78,7 @@ export default function MathematicsHomePage() {
       domain="mathematics"
       lede="从数轴、勾股定理到至今未解的猜想。每个定理都先讲它解决什么问题，再看证明是怎样想出来的。"
       sections={sections}
+      form={mathematicsForm}
     >
       <EraStrip
         id="landing-math-eras"

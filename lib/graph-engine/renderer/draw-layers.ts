@@ -30,6 +30,22 @@ export type DrawContext = {
   markDirty: () => void;
 };
 
+const DEFAULT_LABEL_HALO = "rgba(8, 8, 15, 0.9)";
+
+function resolveColor(config: RenderConfig, color: string): string {
+  return color.startsWith("@") ? (config.tokens?.[color] ?? config.labelColor) : color;
+}
+
+/** Text with an outline in the canvas colour, so it needs no box behind it. */
+function drawHaloText(dc: DrawContext, text: string, x: number, y: number): void {
+  const { ctx, config, transform } = dc;
+  ctx.lineJoin = "round";
+  ctx.lineWidth = 4 / transform.scale;
+  ctx.strokeStyle = config.labelHalo ?? DEFAULT_LABEL_HALO;
+  ctx.strokeText(text, x, y);
+  ctx.fillText(text, x, y);
+}
+
 export function drawGuides(dc: DrawContext, bounds: ViewBounds): void {
   const { ctx, guidesRef, transform, config } = dc;
   if (guidesRef.length === 0) return;
@@ -37,8 +53,7 @@ export function drawGuides(dc: DrawContext, bounds: ViewBounds): void {
   ctx.save();
   for (const guide of guidesRef) {
     ctx.globalAlpha = guide.alpha;
-    ctx.strokeStyle = guide.color;
-    ctx.fillStyle = guide.color;
+    ctx.strokeStyle = ctx.fillStyle = resolveColor(config, guide.color);
     ctx.lineWidth = guide.kind === "label" ? 1 : guide.width / transform.scale;
     ctx.setLineDash(guide.kind === "label" ? [] : (guide.dash ?? []));
 
@@ -84,7 +99,8 @@ export function drawGuides(dc: DrawContext, bounds: ViewBounds): void {
     ctx.font = `${Math.max(11, 12 / transform.scale)}px ${config.labelFont}`;
     ctx.textAlign = guide.align ?? "left";
     ctx.textBaseline = "middle";
-    ctx.fillText(guide.text, guide.x, guide.y);
+    drawHaloText(dc, guide.text, guide.x, guide.y);
+    ctx.lineWidth = 1;
   }
   ctx.restore();
 }
@@ -102,6 +118,8 @@ function isEdgeInBounds(edge: RenderEdge, b: ViewBounds): boolean {
   );
 }
 
+const CROWDED_EDGE_COUNT = 8000;
+
 export function drawEdges(dc: DrawContext, bounds: ViewBounds): void {
   const { ctx, config, edgesRef, transform, highlight, crossDomainOnly } = dc;
   const camCX = (bounds.minX + bounds.maxX) / 2;
@@ -110,10 +128,16 @@ export function drawEdges(dc: DrawContext, bounds: ViewBounds): void {
   const semanticOverview = transform.scale < 0.24;
   const semanticMidrange = transform.scale < 0.45;
 
+  // Tens of thousands of lines add up to a solid patch in the overview. Draw an
+  // even sample, fainter; hovering or zooming in still shows every link.
+  const crowded = !hasHighlight && transform.scale < 0.9 && edgesRef.length > CROWDED_EDGE_COUNT;
+  const stride = crowded ? Math.ceil(edgesRef.length / CROWDED_EDGE_COUNT) : 1;
+  const crowdAlpha = crowded ? 0.45 : 1;
+
   // Filled nodes cover line ends; round caps add costly software rasterization.
   ctx.lineCap = "butt";
 
-  for (let i = 0; i < edgesRef.length; i++) {
+  for (let i = 0; i < edgesRef.length; i += stride) {
     const edge = edgesRef[i]!;
     if (crossDomainOnly && !edge.crossDomain) continue;
     if (!isEdgeInBounds(edge, bounds)) continue;
@@ -141,7 +165,7 @@ export function drawEdges(dc: DrawContext, bounds: ViewBounds): void {
     ) {
       continue;
     }
-    const semanticAlpha = semanticOverview ? 0.55 : semanticMidrange ? 0.78 : 1;
+    const semanticAlpha = crowdAlpha * (semanticOverview ? 0.55 : semanticMidrange ? 0.78 : 1);
 
     ctx.beginPath();
     ctx.moveTo(edge.x1, edge.y1);
@@ -152,11 +176,11 @@ export function drawEdges(dc: DrawContext, bounds: ViewBounds): void {
       ctx.globalAlpha = Math.min(1, edge.alpha * distAlpha * 2.5);
       ctx.lineWidth = (edge.width * 2) / transform.scale;
     } else if (hasHighlight) {
-      ctx.strokeStyle = edge.color || config.edgeColor;
+      ctx.strokeStyle = resolveColor(config, edge.color || config.edgeColor);
       ctx.globalAlpha = edge.alpha * distAlpha * 0.15 * semanticAlpha;
       ctx.lineWidth = edge.width / transform.scale;
     } else {
-      ctx.strokeStyle = edge.color || config.edgeColor;
+      ctx.strokeStyle = resolveColor(config, edge.color || config.edgeColor);
       ctx.globalAlpha = edge.alpha * distAlpha * semanticAlpha;
       ctx.lineWidth = edge.width / transform.scale;
     }
@@ -192,7 +216,7 @@ export function drawNodes(dc: DrawContext, bounds: ViewBounds): void {
       ctx.strokeStyle = config.highlightColor;
       ctx.lineWidth = 3 / scale;
     } else {
-      ctx.strokeStyle = "#ffffff";
+      ctx.strokeStyle = config.nodeRing ?? "#ffffff";
       // Zoomed out, a fixed 2 px ring would be wider than the dot and bleach out its subject colour.
       ctx.lineWidth = Math.min(2 / scale, node.radius * 0.25);
     }
@@ -272,41 +296,29 @@ function semanticLabelPlacements(
   ];
 }
 
-function drawSemanticLabel(
-  ctx: CanvasRenderingContext2D,
+function placeLabel(
+  dc: DrawContext,
   node: RenderNode,
   fontSize: number,
-  scale: number,
   occupied: LabelBox[],
   force: boolean
-): void {
+): boolean {
+  const { ctx, transform } = dc;
   const placements = semanticLabelPlacements(
     node,
     ctx.measureText(node.label).width,
     fontSize,
-    scale
+    transform.scale
   );
   const placement =
     placements.find((candidate) => occupied.every((box) => !labelBoxesOverlap(candidate, box))) ??
     (force ? placements[0] : undefined);
-  if (!placement) return;
+  if (!placement) return false;
 
-  ctx.save();
-  ctx.globalAlpha *= 0.86;
-  ctx.fillStyle = "rgba(8, 8, 15, 0.9)";
-  roundRect(
-    ctx,
-    placement.left,
-    placement.top,
-    placement.right - placement.left,
-    placement.bottom - placement.top,
-    4 / scale
-  );
-  ctx.fill();
-  ctx.restore();
   ctx.textAlign = placement.align;
-  ctx.fillText(node.label, placement.x, placement.y);
+  drawHaloText(dc, node.label, placement.x, placement.y);
   occupied.push(placement);
+  return true;
 }
 
 export function drawLabels(dc: DrawContext, bounds: ViewBounds): void {
@@ -319,51 +331,48 @@ export function drawLabels(dc: DrawContext, bounds: ViewBounds): void {
   ctx.textBaseline = "top";
   ctx.fillStyle = config.labelColor;
 
-  // Semantic LOD: at low zoom show only the most prominent nodes' labels so the
-  // 1000-node constellation stays legible instead of collapsing into label soup;
-  // reveal progressively more as the reader zooms in.
-  const denseGraphMinRadius = nodesRef.length > 60 && scale < 1.2 ? 20 : 0;
-  const labelMinRadius = Math.max(denseGraphMinRadius, scale < 0.55 ? 17 : scale < 0.9 ? 14 : 0);
-  const semanticImportanceThreshold = scale < 0.24 ? 0.985 : scale < 0.45 ? 0.96 : null;
-  const occupied: LabelBox[] = [];
-  const labelNodes =
-    semanticImportanceThreshold === null
-      ? nodesRef
-      : [...nodesRef].sort((left, right) => {
-          const leftProminent =
-            left.hovered || left.selected || left.searchMatched || highlight.nodeIds.has(left.id);
-          const rightProminent =
-            right.hovered ||
-            right.selected ||
-            right.searchMatched ||
-            highlight.nodeIds.has(right.id);
-          return (
-            Number(rightProminent) - Number(leftProminent) ||
-            (right.importance ?? 0) - (left.importance ?? 0)
-          );
-        });
+  // Semantic LOD: name the most prominent nodes first, never let two names
+  // overlap, and allow more of them as the reader zooms in.
+  const importanceThreshold = scale < 0.24 ? 0.985 : scale < 0.45 ? 0.96 : null;
+  const crowded = nodesRef.length > 60 && scale < 1.2;
+  const labelLimit = crowded
+    ? Math.round(30 * Math.pow(Math.max(scale, 0.3) / 0.4, 1.4))
+    : Infinity;
 
-  for (const node of labelNodes) {
+  const candidates: { node: RenderNode; prominent: boolean }[] = [];
+  for (const node of nodesRef) {
     if (!isInBounds(node, bounds)) continue;
+    const prominent =
+      node.hovered || node.selected || node.searchMatched || highlight.nodeIds.has(node.id);
+    const ranked = importanceThreshold !== null && node.importance !== undefined;
+    const hub = ranked && node.importance! >= importanceThreshold;
+    if (!prominent && !hub && (ranked || scale < LABEL_VISIBLE_SCALE)) continue;
+    candidates.push({ node, prominent });
+  }
+  if (crowded || importanceThreshold !== null) {
+    candidates.sort(
+      (left, right) =>
+        Number(right.node.selected || right.node.hovered) -
+          Number(left.node.selected || left.node.hovered) ||
+        Number(right.prominent) - Number(left.prominent) ||
+        (right.node.importance ?? 0) - (left.node.importance ?? 0) ||
+        right.node.radius - left.node.radius
+    );
+  }
 
-    const isHighlighted = hasHighlight && highlight.nodeIds.has(node.id);
-    const prominent = node.hovered || node.selected || node.searchMatched || isHighlighted;
-    const semanticHub =
-      semanticImportanceThreshold !== null &&
-      node.importance !== undefined &&
-      node.importance >= semanticImportanceThreshold;
-    if (!prominent && !semanticHub && scale < LABEL_VISIBLE_SCALE) continue;
-    if (!prominent && !semanticHub && node.radius < labelMinRadius) continue;
-
-    const baseAlpha = hasHighlight && !isHighlighted ? highlight.dimAlpha : 1;
-
-    ctx.globalAlpha = node.alpha * baseAlpha;
-    if (semanticImportanceThreshold !== null) {
-      drawSemanticLabel(ctx, node, fontSize, scale, occupied, prominent);
-    } else {
-      ctx.textAlign = "center";
-      ctx.fillText(node.label, node.x, node.y + node.radius + 4 / scale);
-    }
+  const occupied: LabelBox[] = [];
+  let placed = 0;
+  let attempts = 0;
+  for (const { node, prominent } of candidates) {
+    // Past the limit only names the reader asked for are still drawn.
+    if (!prominent && (placed >= labelLimit || attempts >= labelLimit * 4)) break;
+    // Next to a selection, faded names are only noise behind the lit ones.
+    if (!prominent && crowded && hasHighlight) break;
+    const dimmed = hasHighlight && !highlight.nodeIds.has(node.id);
+    ctx.globalAlpha = node.alpha * (dimmed ? highlight.dimAlpha : 1);
+    if (!prominent) attempts++;
+    const force = node.hovered || node.selected || !crowded;
+    if (placeLabel(dc, node, fontSize, occupied, force) && !prominent) placed++;
   }
   ctx.globalAlpha = 1;
 }
@@ -374,15 +383,15 @@ export function drawLabels(dc: DrawContext, bounds: ViewBounds): void {
 export function drawEdgeLabels(dc: DrawContext, bounds: ViewBounds): void {
   const { ctx, config, transform, highlight, edgesRef } = dc;
   const scale = transform.scale;
-  if (scale < 0.35) return; // too zoomed-out: labels would be illegible clutter
+  // Dozens of relationship names meet around a hub until the reader zooms in;
+  // a short route stays readable from further out.
+  if (scale < (highlight.edgeKeys.size > 12 ? 0.9 : 0.35)) return;
   if (highlight.edgeKeys.size === 0) return;
 
   const fontSize = Math.max(9, 11 / scale);
   ctx.font = `${fontSize}px ${config.labelFont}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  const padX = 5 / scale;
-  const padY = 2.5 / scale;
 
   for (let i = 0; i < edgesRef.length; i++) {
     const edge = edgesRef[i]!;
@@ -393,43 +402,10 @@ export function drawEdgeLabels(dc: DrawContext, bounds: ViewBounds): void {
 
     const midX = (edge.x1 + edge.x2) / 2;
     const midY = (edge.y1 + edge.y2) / 2;
-    const w = ctx.measureText(edge.label).width;
-
-    ctx.globalAlpha = 0.82;
-    ctx.fillStyle = "rgba(10, 10, 16, 0.9)";
-    roundRect(
-      ctx,
-      midX - w / 2 - padX,
-      midY - fontSize / 2 - padY,
-      w + padX * 2,
-      fontSize + padY * 2,
-      4 / scale
-    );
-    ctx.fill();
-
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = edge.crossDomain ? "#e8c879" : config.labelColor;
-    ctx.fillText(edge.label, midX, midY);
+    ctx.fillStyle = edge.crossDomain ? resolveColor(config, "@bridge-label") : config.labelColor;
+    drawHaloText(dc, edge.label, midX, midY);
   }
   ctx.globalAlpha = 1;
-}
-
-function roundRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number
-): void {
-  const rr = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + rr, y);
-  ctx.arcTo(x + w, y, x + w, y + h, rr);
-  ctx.arcTo(x + w, y + h, x, y + h, rr);
-  ctx.arcTo(x, y + h, x, y, rr);
-  ctx.arcTo(x, y, x + w, y, rr);
-  ctx.closePath();
 }
 
 export function drawHoverGlow(dc: DrawContext, node: RenderNode): void {

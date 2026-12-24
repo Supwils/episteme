@@ -1,3 +1,4 @@
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { createFrontier, FRONTIER_DOMAIN_CONFIG, type FrontierDomain } from "@/lib/frontier";
 
@@ -22,7 +23,7 @@ export function FrontierListView({ domain }: { domain: FrontierDomain }) {
       section="frontier"
       title="研究前沿"
       description={`${config.label}里还没有定论的问题：谁在研究，近年有什么进展，哪些部分仍然未知。`}
-      accent={config.accent}
+      accent={subjectAccent(domain)}
       entries={entries}
     />
   );

@@ -9,6 +9,8 @@ import { getAllSchools } from "@/lib/schools";
 import { ThinkerCarousel } from "@/subjects/philosophy/components/ThinkerCarousel";
 import QuotesTimeline from "@/subjects/philosophy/components/visualizations/QuotesTimeline";
 import { THINKERS } from "@/subjects/philosophy/lib/home-data";
+import { philosophyForm } from "@/components/landing/forms/philosophy";
+import "@/components/landing/forms/philosophy.css";
 
 export const metadata: Metadata = {
   title: "哲学思想 — Episteme · 格致",
@@ -83,6 +85,7 @@ export default function PhilosophyHomePage() {
       domain="philosophy"
       lede="什么是真实，自由意志是否存在，怎样的生活值得过？从苏格拉底、孔子到当代哲学家，看他们怎样提问、怎样争论。"
       sections={sections}
+      form={philosophyForm}
     >
       <section className="landing-block" aria-labelledby="landing-thinkers">
         <h2 id="landing-thinkers" className="landing-block__title">

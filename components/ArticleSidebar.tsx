@@ -32,7 +32,9 @@ export function ArticleSidebar({ children, className, contentClassName }: Articl
     <aside
       className={cn(
         "print-hidden w-full flex-shrink-0 lg:sticky lg:top-24 lg:w-80 lg:self-start",
-        "lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto",
+        "lg:max-h-[calc(100vh-7rem)] lg:[scrollbar-width:thin] lg:[scrollbar-gutter:stable] lg:overflow-y-auto",
+        // The bar shows only while the pointer or focus is in the sidebar.
+        "lg:[scrollbar-color:transparent_transparent] lg:focus-within:[scrollbar-color:var(--color-border-strong)_transparent] lg:hover:[scrollbar-color:var(--color-border-strong)_transparent]",
         className
       )}
     >

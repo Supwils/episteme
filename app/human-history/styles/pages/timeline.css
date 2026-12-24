@@ -321,7 +321,7 @@
 }
 
 .human-history-root .tl-era-quote {
-  margin-top: 10px;
+  margin: 10px 0 14px;
   padding-left: 12px;
   border-left: 2px solid var(--gold);
   font-family: var(--serif);
@@ -394,6 +394,7 @@
 }
 
 .human-history-root .ys-seg {
+  flex: 1 1 0;
   border: 1px solid;
   border-radius: 4px;
   cursor: pointer;
@@ -422,15 +423,17 @@
 
 .human-history-root .ys-labels {
   display: flex;
-  justify-content: space-between;
-  margin-top: 4px;
-  padding: 0 2px;
+  gap: 3px;
+  margin-top: 6px;
 }
 
 .human-history-root .ys-label {
   font-size: 0.75rem;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
   color: var(--parchment-dim);
-  opacity: 0.5;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 

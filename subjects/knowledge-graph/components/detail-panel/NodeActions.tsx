@@ -3,7 +3,7 @@
 import { clsx } from "clsx";
 import { availableScientistArticleHref } from "@/lib/scientist-article-href";
 import type { GraphNode } from "../../data/types";
-import { DOMAIN_META, resolveNodeUrl } from "./constants";
+import { resolveNodeUrl } from "./constants";
 import { Reveal } from "./Reveal";
 
 type NodeActionsProps = {
@@ -24,19 +24,11 @@ export function NodeActions({ node }: NodeActionsProps) {
   const link = articleHref ? { href: articleHref, label: "查看详情" } : catalog;
   if (!link) return null;
 
-  const meta = DOMAIN_META[node.domain];
-
   return (
     <Reveal>
       <a
         href={link.href}
-        className={clsx(
-          "inline-flex w-fit items-center gap-2 rounded-lg border px-4 py-2.5 text-[13px] font-medium transition-all duration-200",
-          meta.border,
-          meta.bg,
-          "text-fg-primary",
-          "hover:bg-[var(--hover-bg)]"
-        )}
+        className="bg-fg-primary text-bg-base inline-flex w-fit items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-opacity hover:opacity-85"
       >
         {link.label}
         <svg

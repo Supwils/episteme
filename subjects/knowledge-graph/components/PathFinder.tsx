@@ -366,7 +366,7 @@ export function PathFinder({
           className={clsx(
             "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-200",
             canFind
-              ? "text-fg-primary border border-indigo-500/30 bg-indigo-500/20 hover:bg-indigo-500/30"
+              ? "text-fg-primary border-accent-gold/30 bg-accent-gold/20 hover:bg-accent-gold/30 border"
               : "border-border-faint text-fg-disabled cursor-not-allowed border bg-[var(--input-bg)]"
           )}
         >
@@ -410,7 +410,7 @@ export function PathFinder({
           "flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs",
           "border transition-all duration-200",
           isOpen
-            ? "text-fg-primary border-indigo-500/30 bg-indigo-500/10"
+            ? "text-fg-primary border-accent-gold/30 bg-accent-gold/10"
             : "border-border-faint text-fg-muted hover:border-border-subtle hover:text-fg-primary"
         )}
         aria-expanded={isOpen}
@@ -471,8 +471,8 @@ export function PathFinder({
                         className={clsx(
                           "group rounded-lg border px-2.5 py-1.5 text-left transition-colors",
                           activeTourId === tour.id
-                            ? "border-indigo-500/35 bg-indigo-500/[0.08]"
-                            : "border-border-faint bg-[var(--input-bg)] hover:border-indigo-500/30 hover:bg-indigo-500/[0.06]"
+                            ? "border-accent-gold/35 bg-accent-gold/[0.08]"
+                            : "border-border-faint hover:border-accent-gold/30 hover:bg-accent-gold/[0.06] bg-[var(--input-bg)]"
                         )}
                       >
                         <span className="text-fg-secondary group-hover:text-fg-primary block text-[11px] font-medium">
@@ -488,7 +488,7 @@ export function PathFinder({
               )}
 
               {activeTour && activeTourSteps.length > 0 && (
-                <div className="order-first rounded-lg border border-indigo-500/15 bg-indigo-500/[0.04] p-2.5">
+                <div className="border-accent-gold/15 bg-accent-gold/[0.04] order-first rounded-lg border p-2.5">
                   <div className="mb-2">
                     <span className="text-fg-primary/70 block text-[10px] font-medium tracking-wider uppercase">
                       路线解释
@@ -506,7 +506,7 @@ export function PathFinder({
                             "flex h-6 w-7 items-center justify-center rounded-md border transition-colors",
                             activeStepIndex === 0
                               ? "border-border-faint text-fg-disabled cursor-not-allowed"
-                              : "border-border-faint text-fg-muted hover:text-fg-primary hover:border-indigo-400/40"
+                              : "border-border-faint text-fg-muted hover:text-fg-primary hover:border-accent-gold/40"
                           )}
                           aria-label="上一步"
                           title="上一步"
@@ -531,8 +531,8 @@ export function PathFinder({
                             reducedMotion || activeTourSteps.length < 2
                               ? "border-border-faint text-fg-disabled cursor-not-allowed"
                               : isTourPlaying
-                                ? "text-fg-primary border-indigo-300/40 bg-indigo-300/10"
-                                : "border-border-faint text-fg-muted hover:text-fg-primary hover:border-indigo-400/40"
+                                ? "text-fg-primary border-accent-gold/40 bg-accent-gold/10"
+                                : "border-border-faint text-fg-muted hover:text-fg-primary hover:border-accent-gold/40"
                           )}
                           aria-label={
                             reducedMotion
@@ -578,7 +578,7 @@ export function PathFinder({
                             "flex h-6 w-7 items-center justify-center rounded-md border transition-colors",
                             activeStepIndex >= activeTourSteps.length - 1
                               ? "border-border-faint text-fg-disabled cursor-not-allowed"
-                              : "border-border-faint text-fg-muted hover:text-fg-primary hover:border-indigo-400/40"
+                              : "border-border-faint text-fg-muted hover:text-fg-primary hover:border-accent-gold/40"
                           )}
                           aria-label="下一步"
                           title="下一步"
@@ -605,7 +605,7 @@ export function PathFinder({
                       aria-valuenow={activeStepIndex + 1}
                     >
                       <div
-                        className="h-full rounded-full bg-indigo-300/70 transition-[width] duration-200"
+                        className="bg-accent-gold/70 h-full rounded-full transition-[width] duration-200"
                         style={{ width: activeStepProgress }}
                         aria-hidden="true"
                       />
@@ -620,7 +620,7 @@ export function PathFinder({
                     {activeTourArticleHref ? (
                       <Link
                         href={activeTourArticleHref}
-                        className="text-fg-primary hover:text-fg-primary mt-2 inline-flex min-h-8 items-center border-b border-indigo-300/40 text-[10px] transition-colors hover:border-indigo-200"
+                        className="text-fg-primary hover:text-fg-primary border-accent-gold/40 hover:border-accent-gold mt-2 inline-flex min-h-8 items-center border-b text-[10px] transition-colors"
                       >
                         阅读当前文章 →
                       </Link>
@@ -636,9 +636,9 @@ export function PathFinder({
                           type="button"
                           onClick={() => handleManualTourStepSelect(idx)}
                           className={clsx(
-                            "group grid w-full grid-cols-[1.25rem_minmax(0,1fr)] gap-2 rounded-md border px-1 py-1.5 text-left transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-indigo-300/60",
+                            "group focus-visible:outline-accent-gold/60 grid w-full grid-cols-[1.25rem_minmax(0,1fr)] gap-2 rounded-md border px-1 py-1.5 text-left transition-colors focus-visible:outline focus-visible:outline-1",
                             isActiveStep
-                              ? "border-indigo-400/30 bg-indigo-400/[0.08]"
+                              ? "border-accent-gold/30 bg-accent-gold/[0.08]"
                               : "border-transparent hover:bg-[var(--input-bg)]"
                           )}
                           aria-label={`聚焦路线步骤：${step.title}`}
@@ -648,7 +648,7 @@ export function PathFinder({
                             <span
                               className={clsx(
                                 "h-2.5 w-2.5 rounded-full ring-2",
-                                isActiveStep ? "ring-indigo-200/50" : "ring-white/10"
+                                isActiveStep ? "ring-accent-gold/50" : "ring-white/10"
                               )}
                               style={{
                                 backgroundColor: domainColor(node?.domain ?? ""),
@@ -689,7 +689,7 @@ export function PathFinder({
                     <span className="text-fg-muted text-[10px] font-medium tracking-wider uppercase">
                       连接路径
                     </span>
-                    <span role="status" className="text-[10px] text-indigo-400">
+                    <span role="status" className="text-accent-gold text-[10px]">
                       {chain.length} 个节点 · {chain.length - 1} 段关系
                     </span>
                   </div>

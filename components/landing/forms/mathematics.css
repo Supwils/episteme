@@ -1,0 +1,194 @@
+@reference "../../../app/globals.css";
+
+/* 数学：一页证明。首屏把勾股定理从头证到尾，左列结论、右列理由；
+   学习主线的五步都画在数轴上；板块像几何课本，图在页边、文字在旁。 */
+
+.landing[data-domain="mathematics"] {
+  .math-proof svg,
+  .math-lines,
+  .section-index__mark {
+    fill: none;
+    stroke: var(--color-fg-secondary);
+  }
+
+  .math-proof text,
+  .math-lines text {
+    fill: var(--color-fg-primary);
+    stroke: none;
+    text-anchor: middle;
+  }
+
+  .landing-hero__form {
+    grid-column: 1 / -1;
+  }
+
+  .math-proof svg {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-bg-panel);
+  }
+
+  .math-grid {
+    stroke: color-mix(in oklab, var(--landing-pigment) 26%, transparent);
+  }
+
+  .math-proof polygon {
+    fill: color-mix(in oklab, var(--landing-pigment) 26%, var(--color-bg-panel));
+    stroke: var(--color-fg-primary);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .math-outline {
+    stroke: var(--color-fg-primary);
+    stroke-width: 3;
+  }
+
+  .math-letters {
+    font-family: "Times New Roman", serif;
+    font-size: 40px;
+    font-style: italic;
+  }
+
+  .math-proof ol {
+    margin-top: 1rem;
+    padding: 0;
+    counter-reset: line;
+  }
+
+  .math-proof li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0 0.5rem;
+    padding-block: 0.4rem;
+    border-block-end: 1px solid var(--color-border-faint);
+    line-height: 1.6;
+    counter-increment: line;
+  }
+
+  .math-proof li::before {
+    content: "(" counter(line) ")";
+    color: var(--color-fg-secondary);
+  }
+
+  .math-proof li > :last-child {
+    grid-column: 2;
+    font-size: 0.9375rem;
+    color: var(--color-fg-secondary);
+  }
+
+  .math-lines {
+    display: none;
+  }
+
+  .math-lines text {
+    font-size: 17px;
+  }
+
+  .math-lines circle {
+    fill: var(--landing-pigment);
+    stroke: none;
+  }
+
+  .math-strong {
+    stroke: var(--landing-pigment);
+    stroke-width: 2.5;
+  }
+
+  .section-index {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem 2.5rem;
+  }
+
+  .section-index__card {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 0.25rem 1.25rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .section-index__mark {
+    grid-row: span 2;
+    stroke-width: 1.5;
+  }
+
+  .section-index__subtitle {
+    margin-block: 2.75rem 1.25rem;
+  }
+
+  .section-index__label {
+    font-size: 1.3125rem;
+  }
+}
+
+/* 窄屏上图缩小一半，图里的字相应放大。 */
+@media (max-width: 639px) {
+  .landing[data-domain="mathematics"] .math-proof g:not(.math-letters) > text {
+    font-size: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="mathematics"] {
+    .landing-hero[data-cover] {
+      grid-template-columns: minmax(0, 9fr) minmax(0, 13fr);
+      grid-template-rows: auto 1fr;
+      gap: 1.75rem 3rem;
+      align-items: start;
+    }
+
+    .landing-hero__question {
+      font-size: clamp(1.625rem, 2.7vw, 2.375rem);
+    }
+
+    .landing-hero__form {
+      grid-area: 1 / 2 / span 2;
+    }
+
+    .math-proof li {
+      grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 0.75rem;
+    }
+
+    .math-proof li > :last-child {
+      grid-column: 3;
+    }
+
+    /* 封面退为小图，把位置让给证明。 */
+    .landing-cover {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+    }
+
+    .landing-cover__image {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .landing-cover__caption {
+      border: 0;
+    }
+
+    .math-lines {
+      display: block;
+      width: 100%;
+    }
+
+    .spine-ascent {
+      gap: 0;
+    }
+
+    .spine-ascent__step {
+      margin: 0;
+    }
+
+    .spine-ascent__card {
+      padding: 0.25rem 1rem 0.5rem;
+      border-width: 0 0 0 1px;
+      background: none;
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import { serializeJsonLd } from "@/lib/jsonld";
 import { notFound } from "next/navigation";
@@ -11,7 +12,7 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-const ACCENT = "#6ea8d8";
+const ACCENT = subjectAccent("cosmology");
 
 export function generateStaticParams() {
   return [];

@@ -3,9 +3,9 @@
 /* political-science = terracotta red. Override the single accent token so
    token-driven utilities (code, links, hover) match in both themes. */
 .domain-root {
-  --color-accent-gold: #dc7271;
+  --color-accent-gold: #c28252;
 }
 .light .domain-root,
 .domain-root.light {
-  --color-accent-gold: #873333;
+  --color-accent-gold: #965a29;
 }

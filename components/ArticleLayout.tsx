@@ -182,7 +182,7 @@ export function ArticleLayout({
                 ))}
                 <span className="text-fg-muted text-[0.8125rem]">约 {readMinutes} 分钟阅读</span>
               </div>
-              <h1 className="article-header__enter font-display text-fg-primary mb-2 text-[2rem] leading-tight font-semibold tracking-tight md:text-[2.8rem]">
+              <h1 className="article-header__enter font-display text-fg-primary mb-3 text-[2rem] leading-tight font-semibold tracking-tight md:text-[2.8rem]">
                 {title}
               </h1>
               {titleEn && (
@@ -190,9 +190,9 @@ export function ArticleLayout({
                   {titleEn}
                 </p>
               )}
-              {meta && <div className="text-fg-secondary mt-3">{meta}</div>}
+              {meta && <div className="text-fg-secondary mt-4">{meta}</div>}
               {lede && (
-                <p className="article-header__lede text-fg-secondary mt-3 text-[1.0625rem] leading-relaxed">
+                <p className="article-header__lede text-fg-secondary mt-5 text-[1.0625rem] leading-[1.85]">
                   {lede}
                 </p>
               )}

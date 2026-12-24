@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DomainLanding } from "@/components/landing/DomainLanding";
+import { economicsForm } from "@/components/landing/forms/economics";
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
 import {
   getAllCaseStudies,
@@ -12,6 +13,7 @@ import {
   getAllTheories,
 } from "@/subjects/economics/lib/mdx";
 import { MacroDiagnosticsMatrix } from "./MacroDiagnosticsMatrix";
+import "@/components/landing/forms/economics.css";
 
 export const metadata: Metadata = {
   title: "经济学 — Episteme · 格致",
@@ -87,6 +89,7 @@ export default function EconomicsPage() {
       domain="economics"
       lede="物价为什么上涨，失业从哪里来，贸易让谁得利？从亚当·斯密到行为经济学，看经济学家怎样回答这些日常问题，又在哪里争论不休。"
       sections={sections}
+      form={economicsForm}
     >
       <MacroDiagnosticsMatrix />
     </DomainLanding>

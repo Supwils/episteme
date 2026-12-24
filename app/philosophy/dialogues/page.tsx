@@ -3,7 +3,7 @@ import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { extractExcerpt } from "@/lib/content-utils";
 import { thinkerDisplayName } from "@/lib/mdx";
 import { getAllDialogues } from "@/lib/dialogues";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 
 export const metadata: Metadata = {
   title: "哲学对话 — Episteme · 格致",
@@ -28,7 +28,7 @@ export default function DialoguesPage() {
       section="dialogues"
       title="对话"
       description={`${entries.length} 篇对话，按时代排列。有的来自柏拉图等人的原著，有的让不同时代的人就同一个问题交锋。`}
-      accent={getSubjectNav("philosophy")!.accent}
+      accent={subjectAccent("philosophy")}
       unit="篇"
       entries={entries}
     />

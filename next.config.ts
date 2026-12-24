@@ -94,6 +94,7 @@ const nextConfig: NextConfig = {
       "./generated/corpus.txt",
       "./generated/corpus-meta.json",
       "./public/search-index.json",
+      "./public/link-previews/*.json",
     ],
   },
   // The phrase-corpus fallback walks process.cwd(), so NFT also packs content/

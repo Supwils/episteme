@@ -54,7 +54,6 @@ describe("subject navigation", () => {
     expect(navigation?.items.find((item) => item.href.endsWith("/methods"))?.label).toBe(
       "研究方法"
     );
-    expect(navigation?.accent).toBe("#cc7a9e");
   });
 
   it("keeps engine domain sections and tools in their headers", () => {

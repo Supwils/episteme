@@ -9,9 +9,9 @@ import { SidebarCard, SidebarFacts, SidebarLinks } from "@/components/article/Si
 import { TableOfContents } from "@/components/TableOfContents";
 import { getNarration } from "@/lib/narration";
 import { NarrationButton } from "@/components/narration/NarrationButton";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 
-const ACCENT = getSubjectNav("psychology")!.accent;
+const ACCENT = subjectAccent("psychology");
 
 export function generateStaticParams() {
   // On-demand ISR: not prerendered at build (dynamicParams defaults to true); renders

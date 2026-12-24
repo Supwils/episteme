@@ -1,3 +1,4 @@
+import { subjectAccent } from "@/lib/design/domain-accent";
 import type { Metadata } from "next";
 import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { dialogueParticipantLabel } from "@/subjects/life-science/lib/dialogue-label";
@@ -23,7 +24,7 @@ export default function LifeScienceDialoguesPage() {
       section="dialogues"
       title="对话"
       description={`${dialogues.length} 篇虚构对话，让不同时代的人就进化、遗传和生命起源当面争论。立场取自他们的著作和通信，台词是重写的。`}
-      accent="#5b9e52"
+      accent={subjectAccent("life-science")}
       entries={dialogues.map((dialogue) => ({
         slug: dialogue.slug,
         title: dialogue.title,

@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useRef } from "react";
 import { ForceLayout, GraphRenderer, animateEntrance } from "@/lib/graph-engine";
 import type { LayoutNode, LayoutEdge, RenderNode, RenderEdge } from "@/lib/graph-engine";
 import type { HistoryGraphState } from "./useHistoryGraphState";
 import { NODE_RADIUS, NODE_COLORS, EDGE_COLORS, EDGE_WIDTHS } from "./constants";
 
-export function useHistoryGraphRenderer(state: HistoryGraphState, reducedMotion: boolean | null) {
+export function useHistoryGraphRenderer(
+  state: HistoryGraphState,
+  reducedMotion: boolean | null,
+  fitToScreen: () => void
+) {
   const {
     canvasRef,
     containerRef,
@@ -30,6 +34,8 @@ export function useHistoryGraphRenderer(state: HistoryGraphState, reducedMotion:
     filterOptions,
   } = state;
 
+  const fitted = useRef(false);
+
   const toRenderNodesFn = useCallback(
     (positions: Map<string, { x: number; y: number }>): RenderNode[] => {
       return filteredNodes.map((node) => {
@@ -42,7 +48,7 @@ export function useHistoryGraphRenderer(state: HistoryGraphState, reducedMotion:
           domain: "history",
           type: node.type,
           radius: NODE_RADIUS[node.type] ?? 12,
-          color: NODE_COLORS[node.type] ?? "#f59e0b",
+          color: NODE_COLORS[node.type] ?? NODE_COLORS.event,
           hovered: node.id === hoveredNodeId,
           selected: node.id === selectedNodeId,
           searchMatched: false,
@@ -63,7 +69,7 @@ export function useHistoryGraphRenderer(state: HistoryGraphState, reducedMotion:
           y1: s?.y ?? 0,
           x2: t?.x ?? 0,
           y2: t?.y ?? 0,
-          color: EDGE_COLORS[edge.type] ?? "rgba(255, 255, 255, 0.06)",
+          color: EDGE_COLORS[edge.type] ?? "@plain",
           width: EDGE_WIDTHS[edge.type] ?? 0.8,
           alpha: 0.6,
           sourceId: edge.source,
@@ -117,6 +123,10 @@ export function useHistoryGraphRenderer(state: HistoryGraphState, reducedMotion:
   }, [pushRenderData]);
 
   useEffect(() => {
+    rendererRef.current?.setConfig(renderConfig);
+  }, [renderConfig, rendererRef]);
+
+  useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -155,8 +165,15 @@ export function useHistoryGraphRenderer(state: HistoryGraphState, reducedMotion:
 
       const renderer = new GraphRenderer(canvas, renderConfig);
       rendererRef.current = renderer;
-      const { scale, offsetX, offsetY } = viewport.current;
-      renderer.setTransform(scale, offsetX, offsetY);
+      // The layout is centred on the origin, which is the canvas corner until
+      // the first view is fitted. Later rebuilds keep the reader's own view.
+      if (!fitted.current) {
+        fitted.current = true;
+        fitToScreen();
+      } else {
+        const { scale, offsetX, offsetY } = viewport.current;
+        renderer.setTransform(scale, offsetX, offsetY);
+      }
 
       renderer.setCallbacks({
         onNodeHover: (renderNode) => {
@@ -243,7 +260,7 @@ export function useHistoryGraphRenderer(state: HistoryGraphState, reducedMotion:
               domain: "history",
               type: node.type,
               radius: NODE_RADIUS[node.type] ?? 12,
-              color: NODE_COLORS[node.type] ?? "#f59e0b",
+              color: NODE_COLORS[node.type] ?? NODE_COLORS.event,
               hovered: false,
               selected: false,
               searchMatched: false,

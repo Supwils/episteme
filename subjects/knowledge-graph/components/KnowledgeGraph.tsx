@@ -458,7 +458,7 @@ export function KnowledgeGraph({
     <div className="bg-bg-deep text-fg-primary flex min-h-0 w-full flex-1 flex-col">
       <GraphA11yAnnouncer {...state.announcerProps} focusedLabel={interactions.focusedLabel} />
 
-      <div className="relative z-[60] shrink-0 px-3 py-2 sm:px-4 sm:py-2.5">
+      <div className="border-border-faint bg-bg-base relative z-40 shrink-0 border-b px-3 py-2 sm:px-4">
         <GraphFilterBar
           activeDomains={state.activeDomains}
           onDomainToggle={onDomainToggleWithAnimation}
@@ -510,7 +510,7 @@ export function KnowledgeGraph({
         />
       ) : null}
 
-      {/* From md up the filter bar and legend can take most of a short window;
+      {/* From md up the filter bar can take much of a short window;
           the page scrolls then, rather than squeezing the canvas to a strip. */}
       <div className="relative flex min-h-0 flex-1 md:min-h-[22.5rem]">
         <GraphCanvasViewport
@@ -527,6 +527,14 @@ export function KnowledgeGraph({
           spatialLevel={spatialLevel}
           setSpatialRotation={setSpatialRotation}
           handleSpatialLevelChange={handleSpatialLevelChange}
+          legend={
+            <GraphLegend
+              nodeCounts={state.nodeCounts}
+              edgeCounts={state.edgeCounts}
+              knowledgeLevel={knowledgeLevel}
+              targetNodeCount={visibleTargetCount}
+            />
+          }
         />
 
         <GraphDetailPanel
@@ -545,15 +553,6 @@ export function KnowledgeGraph({
           onNodeClick={interactions.handleDetailNodeClick}
           onTraceStepClick={focusCuratedPathTarget}
           isMobile={isMobile}
-        />
-      </div>
-
-      <div className="hidden shrink-0 px-3 py-2 sm:px-4 sm:py-2.5 md:block">
-        <GraphLegend
-          nodeCounts={state.nodeCounts}
-          edgeCounts={state.edgeCounts}
-          knowledgeLevel={knowledgeLevel}
-          targetNodeCount={visibleTargetCount}
         />
       </div>
     </div>

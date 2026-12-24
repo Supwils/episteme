@@ -1,6 +1,8 @@
 .knowledge-graph-page {
-  min-height: 100vh;
-  min-height: 100dvh;
+  /* The portal header above is 3.5rem and a hairline. */
+  height: calc(100vh - 3.5rem - 1px);
+  height: calc(100dvh - 3.5rem - 1px);
+  min-height: 34rem;
   background: var(--color-bg-deep);
   color: var(--color-fg-primary);
   display: flex;
@@ -16,4 +18,38 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* The legend repeats the filter bar's colours with counts, so it stays folded
+   in the corner and leaves the height to the canvas. */
+.kg-legend {
+  max-width: min(44rem, calc(100% - 13rem));
+  border: 1px solid var(--color-border-faint);
+  border-radius: 8px;
+  background: var(--color-bg-floating);
+  box-shadow: 0 8px 24px -16px rgb(0 0 0 / 0.35);
+}
+
+.kg-legend > summary {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  padding: 0.5rem 0.875rem;
+  color: var(--color-fg-secondary);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  list-style: none;
+}
+
+.kg-legend > summary::-webkit-details-marker {
+  display: none;
+}
+
+.kg-legend > summary > span {
+  color: var(--brass-ink);
+}
+
+.kg-legend[open] > summary {
+  border-bottom: 1px solid var(--color-border-faint);
 }

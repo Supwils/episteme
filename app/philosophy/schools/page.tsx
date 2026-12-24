@@ -3,7 +3,7 @@ import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { extractExcerpt } from "@/lib/content-utils";
 import { thinkerDisplayName } from "@/lib/mdx";
 import { getAllSchools } from "@/lib/schools";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 
 // A few schools span eras and store a free-form range instead of one of these.
 const ERAS = new Set<string>(["古代", "中世纪", "近代", "现代", "当代"]);
@@ -49,7 +49,7 @@ export default function SchoolsPage() {
       section="schools"
       title="流派"
       description={`${entries.length} 个东西方哲学流派，按时代排列。每篇讲这一派共同的主张、代表人物和内部分歧。`}
-      accent={getSubjectNav("philosophy")!.accent}
+      accent={subjectAccent("philosophy")}
       unit="个"
       entries={entries}
     />

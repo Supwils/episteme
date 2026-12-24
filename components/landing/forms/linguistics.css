@@ -1,0 +1,299 @@
+@reference "../../../app/globals.css";
+
+/* 语言学：把一个词、一句话逐层拆开。首屏拆“语言学”这个词，学习主线画一句话的结构树，
+   下面是逐行对照；板块按词典双栏排，每个词条配一种真实的记音或记录法。 */
+
+.landing[data-domain="linguistics"] {
+  .landing-hero__title {
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+    line-height: 1.15;
+  }
+
+  .landing-hero__title svg {
+    align-self: center;
+  }
+
+  .landing-hero__en {
+    font-size: 1.25rem;
+    font-style: italic;
+  }
+
+  .landing-hero__question {
+    margin-top: 1rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--color-border-strong);
+  }
+
+  .word-layers,
+  .syntax {
+    margin: 0;
+  }
+
+  .word-layers table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: center;
+  }
+
+  .word-layers caption {
+    padding-block-end: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-align: start;
+    color: var(--color-fg-primary);
+  }
+
+  .word-layers tr {
+    border-block-start: 1px solid var(--color-border-subtle);
+  }
+
+  .word-layers th {
+    width: 6.5rem;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    text-align: start;
+    color: var(--color-fg-secondary);
+  }
+
+  .word-layers small {
+    display: block;
+    font-size: 0.8125rem;
+  }
+
+  .word-layers td {
+    padding: 0.4rem 0.25rem;
+    font-size: 1.25rem;
+    color: var(--color-fg-primary);
+  }
+
+  .word-layers .word-layers__character {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    line-height: 1.2;
+  }
+
+  .word-layers td svg {
+    width: 7.5rem;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .word-layers path,
+  .syntax path,
+  .section-index__mark path {
+    fill: none;
+    stroke: var(--landing-pigment);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .word-layers td path:last-child {
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+
+  .word-layers .word-layers__staff {
+    stroke: var(--color-border-strong);
+    stroke-width: 1;
+  }
+
+  /* 构词：括线把结合在一起的部分兜住，先“语言”，再加“学”。 */
+  .word-layers__structure {
+    border: 0;
+  }
+
+  .word-layers__structure td {
+    position: relative;
+    padding-block-start: 0.75rem;
+    font-family: var(--font-display);
+  }
+
+  .word-layers__structure td::before {
+    content: "";
+    position: absolute;
+    inset: 0.25rem 0.5rem auto;
+    height: 0.5rem;
+    border: 2px solid var(--landing-pigment);
+    border-block-start: 0;
+  }
+
+  .word-layers figcaption,
+  .syntax figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-fg-secondary);
+  }
+
+  .syntax {
+    margin-block-end: 2.5rem;
+  }
+
+  .syntax__sheet {
+    padding-block-start: 1rem;
+  }
+
+  .syntax__tree {
+    position: relative;
+    height: 15rem;
+  }
+
+  .syntax__tree svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+  }
+
+  .syntax__tree span {
+    position: absolute;
+    padding: 0.125rem 0.25rem;
+    background: var(--color-bg-base);
+    font-size: 0.875rem;
+    white-space: nowrap;
+    color: var(--color-fg-secondary);
+    transform: translate(-50%, -50%);
+  }
+
+  .syntax__words {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    margin: 0;
+    padding: 0.5rem 0 0;
+    list-style: none;
+    text-align: center;
+  }
+
+  .syntax__words :is(strong, span) {
+    display: block;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-fg-secondary);
+  }
+
+  .syntax__words strong {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--color-fg-primary);
+  }
+
+  .section-index__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7.5rem;
+    align-content: start;
+    gap: 0.25rem 1.5rem;
+    padding: 0 0 2rem;
+    border: 0;
+  }
+
+  .section-index__mark {
+    grid-area: 1 / 2 / 3 / 3;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--color-fg-primary);
+  }
+
+  .section-index__mark :is(b, i) {
+    font-weight: 700;
+    text-decoration: underline 2px var(--landing-pigment);
+    text-decoration-skip-ink: none;
+    text-underline-offset: 0.3em;
+  }
+
+  .section-index__mark text {
+    fill: var(--color-fg-primary);
+    font-size: 17px;
+  }
+
+  /* 宋体的 a 与 ɑ 几乎同形，元音图必须分得开。 */
+  .section-index__mark .ipa-chart text {
+    font-family: var(--font-sans);
+  }
+
+  .section-index__head {
+    justify-content: start;
+  }
+
+  .section-index__label {
+    font-size: 1.5rem;
+  }
+
+  .section-index__line {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+}
+
+@media (min-width: 640px) {
+  .landing[data-domain="linguistics"] {
+    .syntax__tree span,
+    .syntax__words span {
+      font-size: 1rem;
+    }
+
+    .syntax__words strong {
+      font-size: 1.75rem;
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="linguistics"] {
+    /* 词头和逐层拆解并排，封面退到词头下面。 */
+    .landing-hero {
+      gap: 2rem 4rem;
+      align-items: start;
+    }
+
+    .landing-hero__form {
+      grid-area: 1 / 2 / 3 / 3;
+    }
+
+    .landing-hero__figure {
+      grid-area: 2 / 1;
+    }
+
+    .word-layers td {
+      padding-block: 0.75rem;
+      font-size: 1.5rem;
+    }
+
+    .word-layers .word-layers__character {
+      font-size: 5.5rem;
+    }
+
+    .landing-cover__image {
+      aspect-ratio: 2 / 1;
+      object-fit: cover;
+    }
+
+    .section-index {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 4rem;
+    }
+
+    .spine-ascent {
+      gap: 2rem;
+    }
+
+    .spine-ascent__step {
+      margin: 0;
+    }
+
+    .spine-ascent__card {
+      padding: 0.875rem 0 0;
+      border: 0;
+      border-block-start: 2px solid var(--landing-pigment);
+      background: transparent;
+    }
+
+    .spine-ascent__label {
+      font-size: 1.1875rem;
+    }
+  }
+}

@@ -7,6 +7,8 @@ import { getAllArticles } from "@/lib/knowledge-base";
 import { createKnowledgeSection } from "@/lib/knowledge-domain";
 import { getSectionConfig } from "@/lib/new-domains";
 import { HistoryTimelineModule } from "./HistoryTimelineModule";
+import { humanHistoryForm } from "@/components/landing/forms/human-history";
+import "@/components/landing/forms/human-history.css";
 
 export const metadata: Metadata = {
   title: "人类历史 — Episteme · 格致",
@@ -85,6 +87,7 @@ export default function HumanHistoryPage() {
       domain="human-history"
       lede="从最早的农田与城市，到丝绸之路、工业革命和今天的人工智能。可以沿时间线读，也可以从一件文物、一个人物或一场战争读起。"
       sections={sections}
+      form={humanHistoryForm}
     >
       <EraStrip
         id="landing-history-eras"

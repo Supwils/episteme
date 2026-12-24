@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { extractExcerpt } from "@/lib/content-utils";
 import { getAllThinkers } from "@/lib/mdx";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 
 export const metadata: Metadata = {
   title: "哲学家 — Episteme · 格致",
@@ -36,7 +36,7 @@ export default function ThinkersPage() {
       section="thinkers"
       title="哲学家"
       description={`${entries.length} 位东西方哲学家，按时代排列。每篇讲他在回答什么问题、提出了什么主张，以及后人怎样反驳。`}
-      accent={getSubjectNav("philosophy")!.accent}
+      accent={subjectAccent("philosophy")}
       unit="位"
       entries={entries}
     />

@@ -1,3 +1,4 @@
+import { subjectAccent } from "@/lib/design/domain-accent";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { withCanonicalPath } from "@/lib/article-canonical";
@@ -23,7 +24,7 @@ import { redirectIfMerged } from "@/lib/merged-articles";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const ACCENT = "#4a9e6f";
+const ACCENT = subjectAccent("life-science");
 
 function speciesDescription(species: Species, prose: SpeciesProse | null) {
   const { era, period } = featuredSpeciesDate(species, prose);

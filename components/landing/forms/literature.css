@@ -1,0 +1,248 @@
+@reference "../../../app/globals.css";
+
+/* 文学：在原文上批读。首屏是一叶《春望》，学习主线左原文右文章，板块是书前的目录页。 */
+
+.landing[data-domain="literature"] {
+  .landing-hero__form {
+    grid-column: 1 / -1;
+  }
+
+  .lit-leaf {
+    container-type: inline-size;
+    margin: 0;
+  }
+
+  /* 雕版书叶：双线边框、行间界行，批语写在框外的天头。
+     编译器会把逻辑属性按横排改写，所以竖排处直接写物理方向。 */
+  .lit-leaf__page {
+    --line: calc(100cqw / 10.4);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.75rem calc(var(--line) * 0.35) 0.75rem calc(var(--line) * 0.75);
+    writing-mode: vertical-rl;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-bg-panel);
+    font-family: var(--font-display);
+    color: var(--color-fg-primary);
+  }
+
+  .lit-leaf__page::before {
+    content: "";
+    position: absolute;
+    inset: 11rem 0.375rem 0.375rem;
+    border: 4px double var(--color-fg-secondary);
+  }
+
+  /* 版心上的鱼尾，折页时用来对准中缝。 */
+  .lit-leaf__page::after {
+    content: "";
+    position: absolute;
+    top: 15rem;
+    left: 0.625rem;
+    width: calc(var(--line) * 0.45);
+    height: 2rem;
+    background: var(--color-fg-secondary);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 45%);
+  }
+
+  .lit-leaf__title {
+    padding-top: 11.75rem;
+    font-size: clamp(1rem, 3.6cqw, 1.375rem);
+    line-height: 1.4;
+  }
+
+  .lit-leaf__title span {
+    font-size: 0.8em;
+    color: var(--color-fg-secondary);
+  }
+
+  .lit-couplet {
+    display: grid;
+    grid-template-columns: 9.75rem auto;
+    gap: 0.75rem;
+  }
+
+  .lit-couplet p {
+    width: var(--line);
+    padding-top: 0.75rem;
+    border-right: 1px solid var(--color-border-subtle);
+    font-size: calc(var(--line) * 0.56);
+    line-height: calc(var(--line) * 0.75);
+    letter-spacing: 0.45em;
+  }
+
+  .lit-couplet rt {
+    font-size: 0.875rem;
+    color: var(--color-fg-secondary);
+  }
+
+  .lit-couplet small,
+  .lit-leaf figcaption,
+  .lit-passages small {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--color-fg-secondary);
+  }
+
+  .lit-leaf figcaption {
+    margin-top: 0.75rem;
+  }
+
+  .lit-verse {
+    display: flex;
+    flex-wrap: wrap;
+    margin-block: 0.75rem 0.25rem;
+    font-family: Georgia, serif;
+    font-size: 1.25rem;
+    color: var(--color-fg-primary);
+  }
+
+  .lit-verse ruby {
+    padding-inline: 0.4em;
+    border-inline-start: 1px solid var(--landing-pigment);
+    white-space: nowrap;
+  }
+
+  .lit-leaf .lit-verse {
+    margin-top: 1.5rem;
+    font-size: clamp(1.125rem, 4.4cqw, 1.75rem);
+  }
+
+  .lit-verse rt {
+    font-size: 1rem;
+    color: inherit;
+  }
+
+  .lit-passages {
+    display: none;
+  }
+
+  .section-index {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: 1rem 4rem;
+    counter-reset: volume;
+  }
+
+  .section-index__card {
+    padding: 0.5rem 0;
+    border: 0;
+  }
+
+  .section-index__label {
+    font-size: 1.375rem;
+  }
+
+  h3 ~ .section-index .section-index__label {
+    font-size: 1.125rem;
+  }
+
+  /* 目录页的引点，把名称引到篇数。 */
+  .section-index__head::after {
+    content: "";
+    order: 1;
+    flex: 1;
+    border-block-end: 2px dotted var(--color-fg-muted);
+  }
+
+  .section-index__count {
+    order: 2;
+    font-size: 0.9375rem;
+  }
+
+  .section-index__line {
+    max-width: 30em;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="literature"] {
+    .landing-hero[data-cover] {
+      grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+      grid-template-rows: auto 1fr;
+      gap: 1.75rem 3.5rem;
+      align-items: start;
+    }
+
+    .landing-hero__form {
+      grid-area: 1 / 2 / span 2;
+    }
+
+    .landing-cover__image {
+      aspect-ratio: 5 / 2;
+      object-fit: cover;
+    }
+
+    /* 原文与文章共用五行，每段原文和它的那一步对齐。 */
+    .landing-block:has(> .lit-passages) {
+      display: grid;
+      grid-template: repeat(7, auto) / minmax(0, 1.1fr) minmax(0, 1fr);
+      column-gap: 3rem;
+    }
+
+    .landing-block:has(> .lit-passages) > :is(h2, .landing-block__note) {
+      grid-column: 1 / -1;
+    }
+
+    .lit-passages,
+    .spine-ascent {
+      display: grid;
+      grid-row: 3 / span 5;
+      grid-template: subgrid / minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .spine-ascent {
+      grid-column: 2;
+    }
+
+    .spine-ascent__step {
+      margin: 0;
+    }
+
+    .lit-passages > *,
+    .spine-ascent__card {
+      height: 100%;
+      margin: 0;
+      padding: 1.25rem 0;
+      border: 0;
+      border-block-start: 1px solid var(--color-border-subtle);
+      background: none;
+    }
+
+    .lit-passages p {
+      margin-bottom: 0.4rem;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      line-height: 1.75;
+    }
+
+    .lit-passages em {
+      font-style: normal;
+      text-emphasis: filled dot var(--landing-pigment);
+      text-emphasis-position: under right;
+    }
+
+    .lit-passages i {
+      color: var(--color-fg-secondary);
+    }
+
+    .lit-passages u,
+    .lit-passages ins {
+      text-decoration: underline wavy var(--landing-pigment) 1.5px;
+      text-underline-offset: 0.3em;
+    }
+
+    .lit-passages del {
+      color: var(--color-fg-secondary);
+      text-decoration-color: var(--landing-pigment);
+    }
+
+    .spine-ascent__label {
+      font-size: 1.3125rem;
+    }
+  }
+}

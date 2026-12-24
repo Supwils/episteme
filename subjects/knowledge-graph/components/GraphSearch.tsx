@@ -35,7 +35,7 @@ function highlightMatch(text: string, query: string): React.ReactNode {
   return (
     <>
       {text.slice(0, idx)}
-      <mark className="text-fg-primary rounded-sm bg-indigo-500/20 px-0.5">
+      <mark className="text-fg-primary bg-accent-gold/20 rounded-sm px-0.5">
         {text.slice(idx, idx + qLower.length)}
       </mark>
       {text.slice(idx + qLower.length)}
@@ -126,7 +126,7 @@ export function GraphSearch({
         className={clsx(
           "flex items-center gap-2 rounded-lg border px-2.5 py-1.5 transition-all duration-200",
           isSearchFocused
-            ? "border-[#6366f1]/40 shadow-[0_0_0_2px_rgba(99,102,241,0.1)]"
+            ? "border-accent-gold/40 shadow-[0_0_0_2px_rgba(195,154,69,0.1)]"
             : "border-border-faint hover:border-border-subtle"
         )}
       >

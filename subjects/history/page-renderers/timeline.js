@@ -272,15 +272,13 @@ function buildScrubber(goToEra) {
   const bar = el('div', { class: 'year-scrubber' });
   const track = el('div', { class: 'ys-track' });
 
-  const totalSpan = ERAS[ERAS.length - 1].endYear - ERAS[0].startYear;
-
+  // Equal widths, not to scale: prehistory is 98% of the span and would squeeze
+  // every later era into a sliver. The years below carry the real distances.
   for (const era of ERAS) {
-    const span = era.endYear - era.startYear;
-    const ratio = span / totalSpan;
     const seg = el('button', {
       class: 'ys-seg',
       'data-era': era.id,
-      style: `flex:${ratio};background:${era.color}30;border-color:${era.color}60`,
+      style: `background:${era.color}30;border-color:${era.color}60`,
       title: `${era.name} (${formatYear(era.startYear)} - ${formatYear(era.endYear)})`,
     });
     seg.innerHTML = `<span class="ys-seg-label">${escapeHtml(era.name)}</span>`;
@@ -294,15 +292,8 @@ function buildScrubber(goToEra) {
   for (const era of ERAS) {
     const lbl = el('span', { class: 'ys-label' });
     lbl.textContent = formatYear(era.startYear);
-    lbl.style.flex = era.endYear - era.startYear;
-    lbl.style.textAlign = 'center';
     labels.appendChild(lbl);
   }
-  const finalLbl = el('span', { class: 'ys-label' });
-  finalLbl.textContent = formatYear(ERAS[ERAS.length - 1].endYear);
-  finalLbl.style.width = '0';
-  finalLbl.style.overflow = 'visible';
-  labels.appendChild(finalLbl);
 
   bar.appendChild(track);
   bar.appendChild(labels);

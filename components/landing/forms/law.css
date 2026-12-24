@@ -1,0 +1,241 @@
+@reference "../../../app/globals.css";
+
+/* 法学：法律文本的体例。首屏是一条真实的条文，板块是「第几编」的目录，
+   主线是同一款下的五项：按《立法法》第六十五条，款不编号，项用（一）（二）。 */
+
+.landing[data-domain="law"] {
+  .landing-hero__form {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .landing-hero__question {
+    padding-block: 1.125rem;
+    border-block: 4px double var(--color-fg-primary);
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.625rem);
+  }
+
+  :is(.law-statute, .law-norms) {
+    margin: 0;
+  }
+
+  figcaption {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-fg-secondary);
+  }
+
+  .law-statute blockquote {
+    margin-block-end: 0.75rem;
+    padding: 1.5rem 1.5rem 1.5rem 0;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-bg-panel);
+  }
+
+  .law-statute div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .law-statute span {
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--color-fg-secondary);
+  }
+
+  .law-statute p {
+    padding-inline-start: 1.25rem;
+    border-inline-start: 2px solid var(--landing-pigment);
+    font: 1.125rem/2.1 var(--font-display);
+    color: var(--color-fg-primary);
+    text-indent: 2em;
+  }
+
+  .law-statute [data-heading] p {
+    font-weight: 600;
+    text-align: center;
+    text-indent: 0;
+  }
+
+  .law-statute strong {
+    margin-inline-end: 1em;
+  }
+
+  .law-norms ol {
+    display: grid;
+    gap: 0.375rem;
+    margin-block-end: 1rem;
+  }
+
+  .law-norms li {
+    justify-self: center;
+    width: 100%;
+    padding: 0.625rem 0.5rem;
+    border: 1px solid var(--landing-pigment);
+    text-align: center;
+  }
+
+  .law-norms li:nth-child(1) {
+    width: 52%;
+    border-width: 3px;
+  }
+
+  .law-norms li:nth-child(2) {
+    width: 68%;
+  }
+
+  .law-norms li:nth-child(3) {
+    width: 84%;
+  }
+
+  .law-norms strong {
+    display: block;
+    font: 600 1.125rem var(--font-display);
+    color: var(--color-fg-primary);
+  }
+
+  .law-norms span {
+    font-size: 0.8125rem;
+    color: var(--color-fg-secondary);
+  }
+
+  .law-norms a {
+    display: inline-block;
+    color: var(--color-fg-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .spine-ascent {
+    counter-reset: item;
+  }
+
+  .spine-ascent__step {
+    counter-increment: item;
+  }
+
+  .spine-ascent__label::before {
+    content: "（" counter(item, cjk-ideographic) "）";
+  }
+
+  .section-index {
+    display: block;
+    padding-block-start: 0.5rem;
+    border-block-start: 4px double var(--color-fg-primary);
+    counter-reset: part;
+  }
+
+  .section-index > li {
+    break-inside: avoid;
+    counter-increment: part;
+  }
+
+  .section-index__card {
+    padding-block: 1rem;
+    border: 0;
+  }
+
+  .section-index__card:hover .section-index__label {
+    text-decoration: none;
+  }
+
+  .section-index__label {
+    font-size: 1.25rem;
+  }
+
+  .section-index__label::before {
+    content: "第" counter(part, cjk-ideographic) "编";
+    margin-inline-end: 1em;
+  }
+
+  /* 目录的引线：从编名连到篇数。 */
+  .section-index__head {
+    gap: 0.75rem;
+  }
+
+  .section-index__head::after {
+    content: "";
+    flex: 1;
+    order: 1;
+    border-block-end: 2px dotted var(--color-fg-muted);
+  }
+
+  .section-index__count {
+    order: 2;
+    font-size: 0.9375rem;
+  }
+
+  .section-index__line {
+    padding-inline-start: 2em;
+    font-size: 0.9375rem;
+    line-height: 1.8;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="law"] {
+    .landing-hero {
+      align-items: start;
+      gap: 2.5rem 4rem;
+    }
+
+    .landing-hero__form {
+      display: contents;
+    }
+
+    .law-statute {
+      grid-area: 1 / 2;
+    }
+
+    .landing-hero__figure {
+      grid-area: 2 / 2;
+    }
+
+    .source-figure {
+      grid-area: 2 / 1;
+    }
+
+    .landing-block:has(.law-norms) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 30rem;
+      column-gap: 3rem;
+      align-items: start;
+    }
+
+    .law-norms {
+      grid-area: 1 / 2 / 4;
+    }
+
+    .spine-ascent {
+      display: block;
+      padding-inline-start: 2em;
+    }
+
+    .spine-ascent__step {
+      margin: 0;
+    }
+
+    .spine-ascent__card {
+      padding: 0 0 1.125rem;
+      border: 0;
+      background: transparent;
+    }
+
+    .spine-ascent__label {
+      order: -1;
+      margin-inline-start: -0.5em;
+      font-size: 1.25rem;
+    }
+
+    .spine-ascent__card > :not(.spine-ascent__label) {
+      padding-inline-start: 3.125rem;
+    }
+
+    .section-index {
+      columns: 2;
+      column-gap: 4rem;
+      column-rule: 1px solid var(--color-border-subtle);
+    }
+  }
+}

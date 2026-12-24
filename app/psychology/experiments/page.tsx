@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CatalogAction } from "@/components/chrome/CatalogAction";
 import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { extractExcerpt } from "@/lib/content-utils";
-import { getSubjectNav } from "@/lib/subject-nav";
+import { subjectAccent } from "@/lib/design/domain-accent";
 import StroopEffect from "@/subjects/psychology/components/visualizations/StroopEffect";
 import { getAllExperiments } from "@/subjects/psychology/lib/mdx";
 
@@ -34,7 +34,7 @@ export default function ExperimentsPage() {
           <CatalogAction href="#experiment-catalog">跳至实验目录</CatalogAction>
         </>
       }
-      accent={getSubjectNav("psychology")!.accent}
+      accent={subjectAccent("psychology")}
       unit="项"
       entries={entries}
     >

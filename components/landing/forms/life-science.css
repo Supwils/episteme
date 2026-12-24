@@ -1,0 +1,234 @@
+@reference "../../../app/globals.css";
+
+/* 生命科学：系统树。首屏是一棵可以点开的支序图，学习主线是给这棵树找证据的一页图版，
+   板块各配一种生物学常用的图。 */
+
+.landing[data-domain="life-science"] {
+  --branch: color-mix(in oklab, var(--landing-pigment) 82%, var(--color-fg-primary));
+
+  .life-tree {
+    margin: 0;
+  }
+
+  .life-tree__plot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .life-tree__branches {
+    position: relative;
+  }
+
+  .life-tree svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .life-tree path,
+  .life-plate path,
+  .life-plate circle,
+  .section-index__mark path {
+    fill: none;
+    stroke: var(--branch);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* 特征写在枝条上方，短杠横切枝条，这是支序图的通行画法。 */
+  .life-tree__branches span {
+    position: absolute;
+    display: none;
+    padding-block-end: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--color-fg-secondary);
+    transform: translate(-50%, -100%);
+  }
+
+  .life-tree__branches span::after {
+    content: "";
+    position: absolute;
+    bottom: -0.3rem;
+    left: 50%;
+    height: 0.6rem;
+    border-inline-start: 3px solid var(--color-fg-primary);
+  }
+
+  .life-tree ul {
+    margin: 0;
+    padding: 0 0 0 0.625rem;
+    list-style: none;
+  }
+
+  .life-tree li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    height: 2.5rem;
+  }
+
+  .life-tree a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-fg-primary);
+  }
+
+  .life-tree a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .life-tree abbr {
+    text-decoration: none;
+  }
+
+  .life-tree small {
+    font-size: 0.8125rem;
+    color: var(--color-fg-muted);
+  }
+
+  .life-tree figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-fg-secondary);
+  }
+
+  .life-plate {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    border-block-start: 1px solid var(--color-border-strong);
+  }
+
+  .life-plate .life-plate__dash {
+    stroke: var(--color-fg-muted);
+    stroke-dasharray: 4 4;
+  }
+
+  .life-plate .life-plate__strong {
+    stroke-width: 3;
+  }
+
+  .life-plate .life-plate__bone {
+    stroke-width: 4.5;
+    stroke-linecap: round;
+  }
+
+  .life-plate .life-plate__dot {
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  .life-plate .life-plate__dot--small {
+    stroke-width: 4;
+  }
+
+  .life-plate .life-plate__dot--faint {
+    stroke: var(--color-fg-muted);
+  }
+
+  .life-plate .life-plate__fill {
+    fill: var(--branch);
+  }
+
+  .life-plate .life-plate__open {
+    fill: var(--color-bg-base);
+  }
+
+  .section-index {
+    gap: 0 3rem;
+  }
+
+  .section-index__card {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    align-content: start;
+    gap: 0.25rem 1.25rem;
+    padding: 1.25rem 0;
+    border-block-start: 1px solid var(--color-border-subtle);
+  }
+
+  .section-index__mark {
+    grid-row: 1 / 3;
+  }
+
+  .section-index__label {
+    font-size: 1.25rem;
+  }
+
+  .section-index__line {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .landing[data-domain="life-science"] .life-tree__branches span {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="life-science"] {
+    /* 树从上到下占满右栏，封面退到文字下面。 */
+    .landing-hero {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 2rem 4rem;
+      align-items: start;
+    }
+
+    .landing-hero__form {
+      grid-area: 1 / 2 / 3 / 3;
+    }
+
+    .landing-hero__figure {
+      grid-area: 2 / 1;
+    }
+
+    .life-tree li {
+      height: 3.125rem;
+    }
+
+    .section-index {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .spine-ascent {
+      gap: 1.25rem;
+      padding-block-end: 1.5rem;
+      border-block-end: 1px solid var(--color-border-strong);
+      counter-reset: figure;
+    }
+
+    .spine-ascent__step {
+      margin: 0;
+      counter-increment: figure;
+    }
+
+    .spine-ascent__card {
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .spine-ascent__label {
+      font-size: 1.1875rem;
+    }
+
+    /* 图版的惯例：图在上，编号图注在下。 */
+    .spine-ascent__label::before {
+      content: "图 " counter(figure) "　";
+      font-weight: 400;
+      color: var(--color-fg-muted);
+    }
+  }
+}

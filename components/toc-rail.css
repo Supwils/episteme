@@ -47,6 +47,11 @@
   padding-left: 0.75rem;
 }
 
+.toc-rail__list li[data-level="3"] a {
+  padding-block: 0.25rem;
+  font-size: 0.8125rem;
+}
+
 /* The current section: a dot sitting on the rail. */
 .toc-rail__list li[data-active]::before {
   content: "";
@@ -60,10 +65,11 @@
 }
 
 .toc-rail__tick {
-  flex-shrink: 0;
+  /* A fixed column, so titles line up however long the tick is. */
+  flex: 0 0 18px;
   height: 1px;
   transform: translateY(-0.3em);
-  background: var(--color-border-strong);
+  background: linear-gradient(to right, var(--color-border-strong) var(--tick), transparent 0);
 }
 
 .toc-rail__list a {

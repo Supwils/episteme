@@ -35,8 +35,6 @@ export interface FrontierArticleFull extends FrontierArticle {
 export interface FrontierDomainConfig {
   /** Chinese domain label, e.g. "宇宙物理". */
   label: string;
-  /** Hex accent for headers and category chips. */
-  accent: string;
   /** Where the back-link points (the domain home). */
   backHref: string;
 }
@@ -76,28 +74,28 @@ export const FRONTIER_DOMAINS = [
 export type FrontierDomain = (typeof FRONTIER_DOMAINS)[number];
 
 export const FRONTIER_DOMAIN_CONFIG: Record<FrontierDomain, FrontierDomainConfig> = {
-  "universe-physics": { label: "宇宙物理", accent: "#6b8cce", backHref: "/universe-physics" },
-  cosmology: { label: "宇宙学", accent: "#a88adf", backHref: "/cosmology" },
-  mathematics: { label: "数学", accent: "#5fb3a3", backHref: "/mathematics" },
-  "life-science": { label: "生命科学", accent: "#6bae6b", backHref: "/life-science" },
-  philosophy: { label: "哲学", accent: "#c8956a", backHref: "/philosophy" },
-  economics: { label: "经济学", accent: "#c8a45a", backHref: "/economics" },
-  psychology: { label: "心理学", accent: "#c678dd", backHref: "/psychology" },
-  "human-history": { label: "人类历史", accent: "#cf8a52", backHref: "/human-history" },
-  "computer-science": { label: "计算机科学", accent: "#4f9cf0", backHref: "/computer-science" },
-  "political-science": { label: "政治学", accent: "#c25b5b", backHref: "/political-science" },
-  "earth-science": { label: "地球科学", accent: "#4f9d76", backHref: "/earth-science" },
-  medicine: { label: "医学与公共卫生", accent: "#d9544d", backHref: "/medicine" },
-  chemistry: { label: "化学", accent: "#e08a3c", backHref: "/chemistry" },
-  sociology: { label: "社会学", accent: "#7a8f5a", backHref: "/sociology" },
-  arts: { label: "艺术、建筑与美学", accent: "#b0783c", backHref: "/arts" },
-  literature: { label: "文学与叙事", accent: "#8b5e4a", backHref: "/literature" },
-  religion: { label: "宗教学", accent: "#6b5c8a", backHref: "/religion" },
-  anthropology: { label: "人类学与考古", accent: "#8b5a3c", backHref: "/anthropology" },
-  education: { label: "教育学与学习科学", accent: "#3d6b8a", backHref: "/education" },
-  engineering: { label: "工程与技术", accent: "#8a919e", backHref: "/engineering" },
-  law: { label: "法学", accent: "#9a6f52", backHref: "/law" },
-  linguistics: { label: "语言学", accent: "#3f8f8a", backHref: "/linguistics" },
+  "universe-physics": { label: "宇宙物理", backHref: "/universe-physics" },
+  cosmology: { label: "宇宙学", backHref: "/cosmology" },
+  mathematics: { label: "数学", backHref: "/mathematics" },
+  "life-science": { label: "生命科学", backHref: "/life-science" },
+  philosophy: { label: "哲学", backHref: "/philosophy" },
+  economics: { label: "经济学", backHref: "/economics" },
+  psychology: { label: "心理学", backHref: "/psychology" },
+  "human-history": { label: "人类历史", backHref: "/human-history" },
+  "computer-science": { label: "计算机科学", backHref: "/computer-science" },
+  "political-science": { label: "政治学", backHref: "/political-science" },
+  "earth-science": { label: "地球科学", backHref: "/earth-science" },
+  medicine: { label: "医学与公共卫生", backHref: "/medicine" },
+  chemistry: { label: "化学", backHref: "/chemistry" },
+  sociology: { label: "社会学", backHref: "/sociology" },
+  arts: { label: "艺术、建筑与美学", backHref: "/arts" },
+  literature: { label: "文学与叙事", backHref: "/literature" },
+  religion: { label: "宗教学", backHref: "/religion" },
+  anthropology: { label: "人类学与考古", backHref: "/anthropology" },
+  education: { label: "教育学与学习科学", backHref: "/education" },
+  engineering: { label: "工程与技术", backHref: "/engineering" },
+  law: { label: "法学", backHref: "/law" },
+  linguistics: { label: "语言学", backHref: "/linguistics" },
 };
 
 function strArray(value: unknown): string[] {

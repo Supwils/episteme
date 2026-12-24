@@ -1,0 +1,203 @@
+@reference "../../../app/globals.css";
+
+/* 地球科学：靠记录读出看不见的地方。首屏是地震波射线图，主线是一张地震图，板块是地质剖面。
+   P 波实线、S 波虚线，颜色之外还有线型区别。 */
+
+.landing[data-domain="earth-science"] {
+  svg:is(.es-hero svg, .es-record svg, .section-index__mark svg) {
+    display: block;
+    width: 100%;
+    fill: none;
+    stroke-width: 1.5;
+  }
+  .es-hero > svg {
+    overflow: visible;
+  }
+  .es-defs {
+    position: absolute;
+    stroke: var(--landing-pigment);
+  }
+  .es-hero,
+  .es-record {
+    margin: 0;
+  }
+  .es-hero path,
+  .es-record path {
+    vector-effect: non-scaling-stroke;
+  }
+  .es-p,
+  .es-s {
+    stroke: var(--color-accent-gold);
+    stroke-linejoin: round;
+  }
+  .es-s {
+    stroke: var(--color-fg-secondary);
+    stroke-dasharray: 5 4;
+  }
+  .es-mantle {
+    stroke: var(--color-fg-primary);
+    fill: color-mix(in oklab, var(--landing-pigment) 8%, transparent);
+  }
+  .es-outer {
+    stroke: var(--landing-pigment);
+    fill: color-mix(in oklab, var(--landing-pigment) 20%, var(--color-bg-base));
+  }
+  .es-inner {
+    stroke: var(--landing-pigment);
+    fill: color-mix(in oklab, var(--landing-pigment) 45%, var(--color-bg-base));
+  }
+  .es-shadow,
+  .es-ink {
+    fill: var(--color-fg-primary);
+  }
+  .es-quake {
+    fill: var(--cinnabar);
+  }
+  .es-hero text {
+    fill: var(--color-fg-primary);
+    font: 1.125rem var(--font-display);
+  }
+  .es-hero figcaption,
+  .es-record figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-fg-secondary);
+  }
+  .es-hero strong {
+    margin-inline-end: 1rem;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    color: var(--color-fg-primary);
+  }
+  .es-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-inline-end: 100%;
+    white-space: nowrap;
+  }
+  .es-key svg {
+    flex: 0 0 2.25rem;
+  }
+  .es-record {
+    margin-block: 1.5rem 2rem;
+  }
+  .es-drum {
+    position: relative;
+    padding-block-start: 3rem;
+    border-block: 1px solid var(--color-border-strong);
+    background: var(--color-bg-panel);
+  }
+  .es-drum svg {
+    height: 8rem;
+  }
+  .es-drum p {
+    position: absolute;
+    top: 0.375rem;
+    padding-inline-start: 0.375rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-fg-secondary);
+  }
+  .es-drum strong {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--color-fg-primary);
+  }
+  .es-drum .es-next {
+    top: auto;
+    right: 0.75rem;
+    bottom: 4.5rem;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    color: var(--color-fg-primary);
+  }
+  .es-tick,
+  .es-bed {
+    stroke: var(--color-fg-muted);
+  }
+  .es-rock {
+    fill: color-mix(in oklab, var(--landing-pigment) 22%, var(--color-bg-panel));
+  }
+  .es-solid {
+    fill: var(--landing-pigment);
+  }
+  .es-focus,
+  .es-focus-line {
+    stroke: var(--cinnabar);
+    stroke-width: 2;
+  }
+  .es-focus {
+    stroke-width: 7;
+    stroke-linecap: round;
+  }
+  .section-index {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1.5rem;
+  }
+  .section-index__card {
+    padding: 0 1.125rem 1.25rem;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg-panel);
+  }
+  .section-index__mark {
+    margin: 0 -1.125rem 0.625rem;
+    border-block-end: 1px solid var(--color-border-strong);
+  }
+  .section-index__label {
+    font-size: 1.375rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .landing[data-domain="earth-science"] {
+    .es-hero text {
+      font-size: 1.75rem;
+    }
+    .es-drum p {
+      font-size: 0;
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="earth-science"] {
+    .landing-hero {
+      grid-template: "form text" 1fr "form cover" auto / 1.4fr 1fr;
+      gap: 1.25rem 3.5rem;
+      align-items: start;
+    }
+    .landing-hero__text {
+      grid-area: text;
+    }
+    .landing-hero__form {
+      grid-area: form;
+    }
+    .landing-hero__figure {
+      grid-area: cover;
+    }
+    .landing-cover {
+      display: grid;
+      grid-template-columns: 10rem 1fr;
+      align-items: center;
+    }
+    .landing-cover__caption {
+      border: 0;
+    }
+    .spine-ascent {
+      gap: 1.75rem;
+    }
+    .spine-ascent__step {
+      margin: 0;
+    }
+    .spine-ascent__label {
+      font-size: 1.25rem;
+    }
+    .spine-ascent__card {
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+  }
+}

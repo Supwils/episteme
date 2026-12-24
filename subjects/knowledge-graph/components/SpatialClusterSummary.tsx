@@ -64,7 +64,7 @@ export function SpatialClusterSummary({
       <button
         type="button"
         onClick={() => setExpanded((value) => !value)}
-        className="flex min-h-10 w-full items-center gap-2 px-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400"
+        className="focus-visible:outline-accent-gold flex min-h-10 w-full items-center gap-2 px-3 text-left focus-visible:outline focus-visible:outline-2"
         aria-expanded={expanded}
         aria-controls="spatial-cluster-summary-content"
       >
@@ -113,7 +113,7 @@ export function SpatialClusterSummary({
                   onClick={() => onLevelSelect(selected ? null : stage.level)}
                   disabled={stage.nodeCount === 0}
                   className={clsx(
-                    "border-border-faint min-w-0 border-r px-1 py-1.5 text-center last:border-r-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400",
+                    "border-border-faint focus-visible:outline-accent-gold min-w-0 border-r px-1 py-1.5 text-center last:border-r-0 focus-visible:outline focus-visible:outline-2",
                     selected
                       ? "text-fg-primary bg-[var(--hover-bg)]"
                       : "text-fg-muted hover:text-fg-primary hover:bg-[var(--input-bg)]",
@@ -165,7 +165,7 @@ export function SpatialClusterSummary({
                       <button
                         type="button"
                         onClick={() => onNodeFocus(node.id)}
-                        className="text-fg-primary/58 hover:text-fg-primary min-w-0 py-1.5 pr-2 text-left text-[10.5px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400"
+                        className="text-fg-primary/58 hover:text-fg-primary focus-visible:outline-accent-gold min-w-0 py-1.5 pr-2 text-left text-[10.5px] focus-visible:outline focus-visible:outline-2"
                       >
                         <span className="block truncate">{node.label}</span>
                         <span className="text-fg-disabled block text-[9px]">
@@ -175,7 +175,7 @@ export function SpatialClusterSummary({
                       {href ? (
                         <a
                           href={href}
-                          className="text-fg-muted hover:text-fg-primary flex h-8 w-8 items-center justify-center hover:bg-[var(--hover-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400"
+                          className="text-fg-muted hover:text-fg-primary focus-visible:outline-accent-gold flex h-8 w-8 items-center justify-center hover:bg-[var(--hover-bg)] focus-visible:outline focus-visible:outline-2"
                           aria-label={`阅读${node.label}`}
                           title={`阅读${node.label}`}
                         >

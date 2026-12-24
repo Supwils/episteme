@@ -1,0 +1,133 @@
+@reference "../../../app/globals.css";
+
+/* 物理学：把运动画成线。首屏是牛顿的山顶大炮，主线是五套理论各自的画法，板块标记也是轨迹。
+   轨迹用簇颜料，受力与坐标用墨色，两类线不混。 */
+
+.landing[data-domain="universe-physics"] {
+  svg:is(.ph-hero svg, .ph-tracks svg, .section-index__mark svg) {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    fill: none;
+    stroke-width: 1.5;
+  }
+  svg :is(path, circle, ellipse) {
+    vector-effect: non-scaling-stroke;
+  }
+  .ph-track,
+  .ph-line {
+    stroke: var(--color-accent-gold);
+  }
+  .ph-orbit,
+  .ph-world {
+    stroke: var(--color-fg-primary);
+    stroke-width: 2;
+  }
+  .ph-thin,
+  .ph-force {
+    stroke: var(--color-fg-muted);
+  }
+  .ph-dash {
+    stroke: var(--color-fg-muted);
+    stroke-dasharray: 3 4;
+  }
+  .ph-earth,
+  .ph-area {
+    fill: color-mix(in oklab, var(--landing-pigment) 22%, transparent);
+  }
+  .ph-earth {
+    stroke: var(--landing-pigment);
+  }
+  .ph-ink {
+    fill: var(--color-fg-primary);
+  }
+  .ph-body {
+    fill: var(--color-bg-base);
+    stroke: var(--color-fg-primary);
+  }
+  :is(.ph-hero, .ph-tracks) text {
+    fill: var(--color-fg-primary);
+    font: 1.0625rem var(--font-display);
+  }
+  figure:is(.ph-hero, .ph-tracks figure) {
+    margin: 0;
+  }
+  .ph-hero figcaption,
+  .ph-tracks figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-fg-secondary);
+  }
+  figcaption strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    color: var(--color-fg-primary);
+  }
+  .ph-tracks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 1.5rem;
+    margin-block: 1.75rem;
+  }
+  .section-index {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 2rem 3rem;
+  }
+  .section-index__card {
+    border-block-start: 1px solid var(--color-border-strong);
+  }
+  .section-index__mark {
+    width: 11rem;
+    margin-block-end: 0.75rem;
+  }
+  .section-index__label {
+    font-size: 1.375rem;
+  }
+}
+
+/* 图随屏宽缩小，字号反向放大才读得清。 */
+@media (max-width: 599px) {
+  .landing[data-domain="universe-physics"] .ph-hero text {
+    font-size: 1.375rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing[data-domain="universe-physics"] {
+    .landing-hero {
+      grid-template: "text form" auto "cover form" auto / 1fr 1.05fr;
+      gap: 1.75rem 4rem;
+    }
+    .landing-hero__form {
+      grid-area: form;
+    }
+    .landing-cover {
+      display: grid;
+      grid-template-columns: 13rem 1fr;
+      align-items: center;
+    }
+    .landing-cover__caption {
+      border: 0;
+    }
+    .ph-tracks {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .spine-ascent {
+      gap: 1.5rem;
+    }
+    .spine-ascent__step {
+      margin: 0;
+    }
+    .spine-ascent__card {
+      padding: 0.875rem 0 0;
+      border: 0;
+      border-block-start: 2px solid var(--landing-pigment);
+      background: transparent;
+    }
+    .spine-ascent__label {
+      font-size: 1.25rem;
+    }
+  }
+}

@@ -68,14 +68,14 @@
 }
 
 .md-heading--h2 {
-  margin: 3rem 0 0.75rem;
-  font-size: 1.3rem;
+  margin: 3.25rem 0 1rem;
+  font-size: 1.5rem;
   line-height: 1.35;
 }
 
 .md-heading--h3 {
-  margin: 1.75rem 0 0.5rem;
-  font-size: 1.125rem;
+  margin: 2rem 0 0.5rem;
+  font-size: 1.1875rem;
   color: var(--color-fg-primary);
 }
 
@@ -296,13 +296,16 @@
   line-height: var(--prose-leading);
 }
 
+/* A line through several rows of text is hard to read, so the wrong claim is
+   marked by its tag and a cinnabar edge instead. */
 .myth-card__claim {
+  padding-left: 0.875rem;
+  border-left: 2px solid var(--cinnabar);
   color: var(--color-fg-secondary);
 }
 
 .myth-card__claim s {
-  text-decoration-color: var(--cinnabar);
-  text-decoration-thickness: 1px;
+  text-decoration: none;
 }
 
 .myth-card__fact {

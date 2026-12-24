@@ -74,6 +74,12 @@ export type RenderConfig = {
   labelFont: string;
   labelColor: string;
   highlightColor: string;
+  /** Outline that keeps a label readable over nodes and edges. */
+  labelHalo?: string;
+  /** Hairline around each node; the canvas colour separates neighbours without glowing. */
+  nodeRing?: string;
+  /** Named colours (`@bridge`, `@guide`…) that scene data may use instead of a literal. */
+  tokens?: Readonly<Record<string, string>>;
 };
 
 export type Transform = {
@@ -123,5 +129,6 @@ export const PULSE_MAX = 1.6;
 export const EDGE_ALPHA_DISTANCE = 2000;
 export const CLICK_THRESHOLD = 5;
 export const TOUCH_HIT_EXTRA = 10;
+export const MOUSE_HIT_EXTRA = 4;
 export const LONG_PRESS_MS = 500;
 export const DOUBLE_TAP_MS = 300;

@@ -1,21 +1,18 @@
 "use client";
 
+import { useTheme } from "next-themes";
 import { useState, useRef, useEffect, useMemo, useCallback, useContext } from "react";
 import type { GraphNode, GraphEdge } from "../data/types";
 import type { GraphRenderer, HighlightState, RenderConfig } from "@/lib/graph-engine";
 import type { ForceLayout } from "@/lib/graph-engine";
 import { buildAdjacency, findShortestPath } from "@/lib/graph-engine";
 import { searchNodes } from "@/lib/graph-engine";
+import { GRAPH_LABEL_FONT, GRAPH_PALETTE } from "@/lib/design/graph-palette";
 import type { GroupedSearchResult } from "../components/GraphFilterBar";
 import type { GraphA11yAnnouncerProps } from "../components/GraphA11yAnnouncer";
 import {
   DOMAIN_COLORS,
   NODE_RADIUS,
-  EDGE_COLOR,
-  BG_COLOR,
-  LABEL_FONT,
-  LABEL_COLOR,
-  HIGHLIGHT_COLOR,
   nodeTypeLabel,
   ALL_DOMAINS,
   computeNodeCounts,
@@ -104,19 +101,17 @@ export function useGraphState(
     return () => observer.disconnect();
   }, []);
 
+  const { resolvedTheme } = useTheme();
   const renderConfig = useMemo<RenderConfig>(
     () => ({
       nodeRadius: Object.fromEntries(
         Object.entries(NODE_RADIUS).map(([k, v]) => [k, isMobile ? v * 1.5 : v])
       ),
       domainColors: DOMAIN_COLORS,
-      edgeColor: EDGE_COLOR,
-      backgroundColor: BG_COLOR,
-      labelFont: LABEL_FONT,
-      labelColor: LABEL_COLOR,
-      highlightColor: HIGHLIGHT_COLOR,
+      labelFont: GRAPH_LABEL_FONT,
+      ...GRAPH_PALETTE[resolvedTheme === "light" ? "light" : "dark"],
     }),
-    [isMobile]
+    [isMobile, resolvedTheme]
   );
 
   const nodeMap = useMemo(() => {

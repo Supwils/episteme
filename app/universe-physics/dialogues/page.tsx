@@ -1,3 +1,4 @@
+import { subjectAccent } from "@/lib/design/domain-accent";
 import type { Metadata } from "next";
 import { CatalogPage } from "@/components/chrome/CatalogPage";
 import { universePhysicsDialogues } from "@/lib/universe-physics-dialogues";
@@ -29,7 +30,7 @@ export default function PhysicsDialoguesPage() {
       section="dialogues"
       title="对话"
       description={`${dialogues.length} 篇虚构对话，让物理学家和哲学家就同一个问题各讲各的道理。立场取自他们的论文、著作和通信，台词是重写的。`}
-      accent="#6a6fd0"
+      accent={subjectAccent("universe-physics")}
       entries={dialogues.map((dialogue) => ({
         slug: dialogue.slug,
         title: dialogue.title,

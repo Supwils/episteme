@@ -62,6 +62,7 @@ function context(
     stroke,
     fill: vi.fn(),
     fillText,
+    strokeText: vi.fn(),
     measureText: (text: string) => ({ width: text.length * 10 }),
     save: vi.fn(),
     restore: vi.fn(),

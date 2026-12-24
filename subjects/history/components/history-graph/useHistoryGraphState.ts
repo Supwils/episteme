@@ -4,7 +4,9 @@ import { useCallback, useEffect, useRef, useState, useMemo } from "react";
 import type { HistoryGraphNode, HistoryGraphEdge, HistoryNodeType } from "../../lib/graph-data";
 import { ForceLayout, GraphRenderer, searchNodes } from "@/lib/graph-engine";
 import type { RenderConfig, GraphNode } from "@/lib/graph-engine";
-import { NODE_RADIUS, BG_COLOR, LABEL_FONT, LABEL_COLOR, HIGHLIGHT_COLOR } from "./constants";
+import { useTheme } from "next-themes";
+import { GRAPH_LABEL_FONT, GRAPH_PALETTE } from "@/lib/design/graph-palette";
+import { NODE_RADIUS, NODE_COLORS } from "./constants";
 
 export { resolveNodeUrl } from "../../lib/history-node-url";
 
@@ -119,19 +121,17 @@ export function useHistoryGraphState({ nodes, edges, filterOptions }: HistoryGra
     return edges.filter((e) => e.source === selectedNodeId || e.target === selectedNodeId);
   }, [selectedNodeId, edges]);
 
+  const { resolvedTheme } = useTheme();
   const renderConfig = useMemo<RenderConfig>(
     () => ({
       nodeRadius: Object.fromEntries(
         Object.entries(NODE_RADIUS).map(([k, v]) => [k, isMobile ? v * 1.5 : v])
       ),
-      domainColors: { history: "#f59e0b" },
-      edgeColor: "rgba(255, 255, 255, 0.08)",
-      backgroundColor: BG_COLOR,
-      labelFont: LABEL_FONT,
-      labelColor: LABEL_COLOR,
-      highlightColor: HIGHLIGHT_COLOR,
+      domainColors: { history: NODE_COLORS.event },
+      labelFont: GRAPH_LABEL_FONT,
+      ...GRAPH_PALETTE[resolvedTheme === "light" ? "light" : "dark"],
     }),
-    [isMobile]
+    [isMobile, resolvedTheme]
   );
 
   const activeFilterCount = [

@@ -84,7 +84,7 @@
 }
 
 .domain-root {
-  background-color: var(--color-bg-deep);
+  background-color: var(--color-bg-base);
   color: var(--color-fg-primary);
   font-family: var(--font-body);
   line-height: var(--leading-normal);

@@ -27,10 +27,10 @@
   --color-fg-disabled: #97917f;
   --color-fg-inverse: #0a0f18;
 
-  /* ── Accent — economics = gold (single accent) ────────────────────── */
-  --color-accent-gold: #c9a23e;
-  --color-accent-gold-dim: #8f7228;
-  --color-accent-gold-bright: #e0b94e;
+  /* ── Accent — economics = 赭石 (single accent) ────────────────────── */
+  --color-accent-gold: #c28252;
+  --color-accent-gold-dim: #a86a3a;
+  --color-accent-gold-bright: #d69a6c;
   /* Secondary accents kept (lower-saturation) so existing class refs resolve. */
   --color-accent-copper: #c07a52;
   --color-accent-copper-dim: #95583a;
@@ -173,7 +173,7 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 .economics-root {
-  background-color: var(--color-bg-deep);
+  background-color: var(--color-bg-base);
   color: var(--color-fg-primary);
   font-family: var(--font-body);
   font-size: var(--text-body-base);
@@ -202,9 +202,9 @@
   --color-fg-secondary: #454b58;
   --color-fg-muted: #51565f;
   --color-fg-disabled: #5a5f6b;
-  --color-accent-gold: #735914;
-  --color-accent-gold-dim: #7c6320;
-  --color-accent-gold-bright: #b8902c;
+  --color-accent-gold: #965a29;
+  --color-accent-gold-dim: #a86a3a;
+  --color-accent-gold-bright: #a86a3a;
   --color-accent-copper: #8a4a2e;
   --color-accent-copper-bright: #9a5538;
   --color-accent-green: #2f6b4a;
@@ -239,7 +239,7 @@
       "cv11" on;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: var(--color-bg-deep);
+    background-color: var(--color-bg-base);
     color: var(--color-fg-primary);
   }
 

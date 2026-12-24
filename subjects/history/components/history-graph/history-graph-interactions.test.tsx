@@ -55,8 +55,9 @@ function setup() {
     const state = useHistoryGraphState(props);
     state.canvasRef.current = canvas;
     state.containerRef.current = container;
-    useHistoryGraphRenderer(state, true);
-    return { state, actions: useHistoryGraphInteractions(state) };
+    const actions = useHistoryGraphInteractions(state);
+    useHistoryGraphRenderer(state, true, actions.handleFitToScreen);
+    return { state, actions };
   });
 }
 const renderNode: RenderNode = {

@@ -13,6 +13,7 @@ import {
   MIN_SCALE,
   MAX_SCALE,
   CLICK_THRESHOLD,
+  MOUSE_HIT_EXTRA,
   TOUCH_HIT_EXTRA,
   LONG_PRESS_MS,
   DOUBLE_TAP_MS,
@@ -256,6 +257,12 @@ export class GraphRenderer {
     if (!this.destroyed && this.rafId === null) this.startLoop();
   }
 
+  /** Swap colours in place, for example when the reader changes theme. */
+  setConfig(config: RenderConfig): void {
+    this.config = config;
+    this.markDirty();
+  }
+
   private getDrawContext(): DrawContext {
     return {
       ctx: this.ctx,
@@ -343,7 +350,7 @@ export class GraphRenderer {
       return;
     }
 
-    const node = this.getNodeAtPosition(sx, sy, this.nodesRef);
+    const node = this.getNodeAtPosition(sx, sy, this.nodesRef, MOUSE_HIT_EXTRA);
     if (node !== this.hoveredNode) {
       if (this.hoveredNode) this.hoveredNode.hovered = false;
       this.hoveredNode = node;
@@ -390,7 +397,7 @@ export class GraphRenderer {
       const moved = Math.abs(sx - this.dragStartX) + Math.abs(sy - this.dragStartY);
 
       if (e.type === "mouseup" && this.canSelectOnRelease && moved < CLICK_THRESHOLD) {
-        this.toggleSelection(this.getNodeAtPosition(sx, sy, this.nodesRef));
+        this.toggleSelection(this.getNodeAtPosition(sx, sy, this.nodesRef, MOUSE_HIT_EXTRA));
       }
     }
     this.isDragging = false;
