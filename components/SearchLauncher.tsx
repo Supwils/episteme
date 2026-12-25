@@ -4,6 +4,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { isInOpenDialog } from "./interaction/dialog-events";
 import { loadSearchDialog } from "./search/load-search-dialog";
+import { onSearchRequest } from "./search/open-request";
 
 type SearchDialog = Awaited<ReturnType<typeof loadSearchDialog>>;
 type SearchRequest = {
@@ -18,7 +19,7 @@ export function preloadSearch() {
 }
 
 /**
- * Keeps ⌘K and the `open-global-search` event wired on every page while the
+ * Keeps ⌘K and the search buttons wired on every page while the
  * dialog itself — its code, its styles, the seals it shows — loads only on the
  * first request. After that the loaded dialog owns both listeners.
  */
@@ -75,10 +76,10 @@ function SearchLauncherForRoute() {
       }
     };
     document.addEventListener("keydown", onKey);
-    document.addEventListener("open-global-search", open);
+    const stopAnswering = onSearchRequest(open);
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.removeEventListener("open-global-search", open);
+      stopAnswering();
     };
   }, [current, dialogMounted, dismiss, location]);
 

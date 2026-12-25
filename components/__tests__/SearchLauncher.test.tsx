@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { GlobalSearch } from "../GlobalSearch";
 import { preloadSearch, SearchLauncher } from "../SearchLauncher";
+import { SearchTrigger } from "../SearchTrigger";
 import { loadSearchDialog } from "../search/load-search-dialog";
 
 const route = vi.hoisted(() => ({ pathname: "/", search: "", chunkReady: true }));
@@ -46,6 +47,19 @@ it("leaves the lazy search unopened on repeat while blocking the browser shortcu
 
   expect(fireEvent.keyDown(document, { key: "k", ctrlKey: true })).toBe(false);
   expect(await screen.findByRole("dialog")).toBeDefined();
+});
+
+it("opens for a button pressed before anything was listening, and only once", async () => {
+  const button = render(<SearchTrigger />);
+  fireEvent.click(screen.getByRole("button", { name: /打开搜索/ }));
+  const launcher = render(<SearchLauncher />);
+  expect(await screen.findByRole("dialog")).toBeDefined();
+
+  launcher.unmount();
+  render(<SearchLauncher />);
+  await finishLoading();
+  expect(screen.queryByRole("dialog")).toBeNull();
+  button.unmount();
 });
 
 it.each([{ pathname: "/read" }, { search: "q=history" }])(

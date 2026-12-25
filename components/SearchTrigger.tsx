@@ -1,12 +1,13 @@
 "use client";
 
+import { requestSearch } from "./search/open-request";
 import { preloadSearch } from "./SearchLauncher";
 
 /** `wide` draws the button as the search field it opens; otherwise it is an icon and a word. */
 export function SearchTrigger({ wide = false }: { wide?: boolean }) {
   function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
     event.currentTarget.focus({ preventScroll: true });
-    document.dispatchEvent(new CustomEvent("open-global-search"));
+    requestSearch();
   }
 
   return (

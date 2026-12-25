@@ -13,6 +13,7 @@ import { SearchPreview } from "./search/SearchPreview";
 import { SearchResults } from "./search/SearchResults";
 import { searchResultDomId } from "./search/SearchResultItem";
 import { isPlainSearchLinkClick } from "./search/link-click";
+import { onSearchRequest } from "./search/open-request";
 import {
   hasTextFragment,
   navigateToTextFragment,
@@ -116,7 +117,7 @@ export function GlobalSearch({
       }
     }
     document.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("open-global-search", openSearch);
+    const stopAnswering = onSearchRequest(openSearch);
     if (openOnMount && !openedOnMountRef.current) {
       openedOnMountRef.current = true;
       openSearch();
@@ -124,7 +125,7 @@ export function GlobalSearch({
     }
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("open-global-search", openSearch);
+      stopAnswering();
     };
   }, [loadHistory, open, setQuery, warmup, cancelPendingQuery, closeSearch, openOnMount, onReady]);
 

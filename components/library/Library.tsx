@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
+import { requestSearch } from "@/components/search/open-request";
 import { DOMAIN_CLUSTERS, type DomainClusterId } from "@/lib/domain-clusters";
 import { Binding, bindingStyle } from "./Binding";
 import { Icon, Ornament } from "./Icons";
@@ -34,7 +35,7 @@ function RoomTools() {
         aria-label="全站搜索"
         onClick={(event) => {
           event.currentTarget.focus();
-          document.dispatchEvent(new CustomEvent("open-global-search"));
+          requestSearch();
         }}
       >
         <Icon name="search" />
