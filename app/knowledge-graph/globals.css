@@ -1,12 +1,19 @@
 .knowledge-graph-page {
-  /* The portal header above is 3.5rem and a hairline. */
-  height: calc(100vh - 3.5rem - 1px);
-  height: calc(100dvh - 3.5rem - 1px);
+  /* The portal header above is 3.5rem (4rem on wide screens) and a hairline. */
+  --above: calc(3.5rem + 1px);
+  height: calc(100vh - var(--above));
+  height: calc(100dvh - var(--above));
   min-height: 34rem;
   background: var(--color-bg-deep);
   color: var(--color-fg-primary);
   display: flex;
   flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+  .knowledge-graph-page {
+    --above: calc(4rem + 1px);
+  }
 }
 
 @keyframes kg-fade-in {

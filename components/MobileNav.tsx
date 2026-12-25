@@ -88,7 +88,7 @@ export function MobileNav() {
     <div className="lg:hidden">
       <button
         ref={buttonRef}
-        className="border-border-subtle hover:border-accent-gold flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-lg border transition-colors"
+        className="hover:bg-hover-bg flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-md transition-colors"
         aria-label={open ? "关闭菜单" : "打开菜单"}
         aria-expanded={open}
         aria-controls={open ? drawerId : undefined}
@@ -97,15 +97,15 @@ export function MobileNav() {
         onPointerEnter={() => void loadAtlas()}
       >
         <span
-          className="bg-fg-muted block h-[2px] w-5 rounded-full transition-transform duration-200"
+          className="bg-fg-secondary block h-[2px] w-5 rounded-full transition-transform duration-200"
           style={open ? { transform: "translateY(7px) rotate(45deg)" } : undefined}
         />
         <span
-          className="bg-fg-muted block h-[2px] w-5 rounded-full transition-opacity duration-200"
+          className="bg-fg-secondary block h-[2px] w-5 rounded-full transition-opacity duration-200"
           style={open ? { opacity: 0 } : undefined}
         />
         <span
-          className="bg-fg-muted block h-[2px] w-5 rounded-full transition-transform duration-200"
+          className="bg-fg-secondary block h-[2px] w-5 rounded-full transition-transform duration-200"
           style={open ? { transform: "translateY(-7px) rotate(-45deg)" } : undefined}
         />
       </button>

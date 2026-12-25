@@ -60,7 +60,7 @@ describe("article reading chrome", () => {
 
   it("keeps titles inside the centered reading column", () => {
     const layout = readFileSync("components/ArticleLayout.tsx", "utf8");
-    const articleAt = layout.indexOf("<article className={cn(ARTICLE_SURFACE_BASE_CLASS");
+    const articleAt = layout.search(/<article\s+className=\{cn\(ARTICLE_SURFACE_BASE_CLASS/);
     const headerAt = layout.indexOf("<header className=");
     expect(articleAt).toBeGreaterThan(-1);
     expect(headerAt).toBeGreaterThan(articleAt);

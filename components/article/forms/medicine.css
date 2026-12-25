@@ -1,0 +1,60 @@
+@reference "../../../app/globals.css";
+
+/* 期刊首页：题名居中，摘要与关键词按中文医学期刊的写法标出；节号顶格，后空一字。 */
+[data-subject="medicine"] {
+  .article-header {
+    padding-inline: 0;
+    border-width: 2px 0;
+    border-color: var(--color-fg-primary);
+    background: none;
+  }
+
+  .article-header__meta,
+  .article-header__tags {
+    justify-content: center;
+  }
+
+  :is(.article-header__title, .article-header__en) {
+    text-align: center;
+  }
+
+  .article-header__lede {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-fg-primary);
+  }
+
+  .article-header__lede::before {
+    font-weight: 700;
+    color: var(--color-fg-primary);
+    content: "【摘要】";
+  }
+
+  .article-header__tags {
+    justify-content: start;
+    gap: 0;
+  }
+
+  .article-header__tags::before {
+    font-weight: 700;
+    content: "【关键词】";
+  }
+
+  .article-header__tags span {
+    padding: 0;
+    border: 0;
+    background: none !important;
+    font-size: 1rem;
+    color: var(--color-fg-secondary) !important;
+  }
+
+  .article-header__tags span + span::before {
+    content: "；";
+  }
+
+  [data-n] > .md-heading--h2::before {
+    margin-inline-end: 1em;
+    font-family: var(--font-sans);
+    content: counter(sec) / "";
+  }
+}

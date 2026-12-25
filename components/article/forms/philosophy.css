@@ -1,0 +1,33 @@
+@reference "../../../app/globals.css";
+
+/* 论证体：不设边框，右上角是这一板块要追问的话；各节像逐条编号的命题，数字悬在前面。 */
+[data-subject="philosophy"] {
+  .article-header {
+    padding: 0 0 2rem;
+    border-width: 0 0 1px;
+    border-color: var(--color-fg-primary);
+    background: none;
+  }
+
+  .subject-mark {
+    width: auto;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+
+  .article-header__lede {
+    padding-inline-start: 1.5rem;
+    border-inline-start: 3px solid var(--pigment);
+  }
+
+  [data-n] > .md-heading--h2::before {
+    display: inline-block;
+    min-width: 1.5em;
+    font-size: 1.6em;
+    font-weight: 400;
+    line-height: 1;
+    font-variant-numeric: oldstyle-nums;
+    color: var(--color-fg-muted);
+    content: counter(sec) "." / "";
+  }
+}

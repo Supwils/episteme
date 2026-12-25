@@ -91,7 +91,7 @@ const REGIONS: { place: string; lanes: State[][] }[] = [
           about: "both",
           slug: "古典时期--非洲--阿克苏姆王国",
         },
-        { name: "大津巴布韦", from: 1100, to: 1450, about: "both", slug: "非洲--大津巴布韦" },
+        { name: "大津巴布韦", from: 1200, to: 1450, about: "both", slug: "非洲--大津巴布韦" },
         { name: "桑海", from: 1464, to: 1591, about: "from", slug: "非洲--桑海帝国" },
       ],
     ],

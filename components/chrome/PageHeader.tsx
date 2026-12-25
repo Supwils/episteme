@@ -14,6 +14,7 @@ export function PageHeader({
   title,
   description,
   actions,
+  mark,
   className,
 }: {
   domain: string;
@@ -21,6 +22,8 @@ export function PageHeader({
   description?: ReactNode;
   /** Related tools as <CatalogAction> links. */
   actions?: ReactNode;
+  /** The section's drawing (article/forms/marks), beside the title. */
+  mark?: ReactNode;
   className?: string;
 }) {
   return (
@@ -30,6 +33,11 @@ export function PageHeader({
         className="max-sm:hidden"
         items={subjectTrail(domain, { label: title, href: "" })}
       />
+      {mark && (
+        <div className="subject-mark" aria-hidden="true">
+          {mark}
+        </div>
+      )}
       <h1 className={PAGE_TITLE_CLASS}>{title}</h1>
       {description && <p className={PAGE_LEDE_CLASS}>{description}</p>}
       {actions && <div className="mt-4 flex flex-wrap gap-2">{actions}</div>}

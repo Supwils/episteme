@@ -115,7 +115,6 @@ export default async function FigureDetailPage({ params }: Props) {
 
   return (
     <ArticleLayout
-      domain="human-history"
       backHref="/human-history/figures"
       backLabel="← 返回人物"
       url={`/human-history/figures/${slug}`}

@@ -3,6 +3,7 @@ import { spaceGrotesk, plexMono } from "@/lib/fonts";
 import { DomainShell } from "@/components/chrome/DomainShell";
 import { getDomainConfig } from "@/lib/new-domains";
 import "./globals.css";
+import "@/components/article/forms/law.css";
 
 const DOMAIN = "law";
 const config = getDomainConfig(DOMAIN)!;

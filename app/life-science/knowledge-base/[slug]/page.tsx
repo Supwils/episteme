@@ -70,7 +70,6 @@ export default async function LifeScienceKnowledgeArticlePage({ params }: Props)
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <ArticleLayoutWithPlate
-        domain="life-science"
         backHref="/life-science/knowledge-base"
         backLabel="← 返回知识库"
         url={url}

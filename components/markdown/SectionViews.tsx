@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { renderMarkdownBlock, renderSectionHeading, type BlockContext } from "./blocks";
 import { renderInline } from "./inline";
 import { MythStack } from "./MythStack";
@@ -11,9 +11,17 @@ import {
   parseQuote,
   splitEpigraphs,
   type Section,
+  type SectionNumber,
 } from "@/lib/markdown-sections";
 
-type ViewProps = { section: Section; ctx: BlockContext; title?: string; heading?: ReactNode };
+type ViewProps = {
+  section: Section;
+  ctx: BlockContext;
+  title?: string;
+  heading?: ReactNode;
+  /** Its place among the numbered sections; how it looks is up to the subject. */
+  number?: SectionNumber;
+};
 
 function renderBlocks(blocks: string[], ctx: BlockContext) {
   return (
@@ -28,14 +36,21 @@ function renderBlocks(blocks: string[], ctx: BlockContext) {
 function Frame({
   section,
   heading,
+  number,
   children,
 }: {
   section: Section;
   heading: ReactNode;
+  number?: SectionNumber;
   children: ReactNode;
 }) {
   return (
-    <section className="md-section" data-section={section.kind}>
+    <section
+      className="md-section"
+      data-section={section.kind}
+      data-n={number?.n}
+      style={number && ({ "--n": number.n, "--of": number.of } as CSSProperties)}
+    >
       {heading}
       {children}
     </section>
@@ -43,7 +58,7 @@ function Frame({
 }
 
 /** 破除误解 → 误解 / 实情卡：误解那句划去，实情接在后面；多张时叠成一叠。 */
-function renderMisconception({ section, ctx, heading }: ViewProps) {
+function renderMisconception({ section, ctx, heading, number }: ViewProps) {
   const { intro, myths, after, notes } = parseMisconceptions(section.blocks);
   const before = renderBlocks(intro, ctx);
   const cards = myths.map((myth, index) => (
@@ -68,7 +83,7 @@ function renderMisconception({ section, ctx, heading }: ViewProps) {
     </div>
   ));
   return (
-    <Frame section={section} heading={heading}>
+    <Frame section={section} heading={heading} number={number}>
       {before}
       {cards.length > 0 && <MythStack cards={cards} />}
       {renderBlocks(after, ctx)}
@@ -181,10 +196,10 @@ function renderKeywords({ section, ctx, heading }: ViewProps) {
   );
 }
 
-function renderNarrative({ section, ctx, heading }: ViewProps) {
+function renderNarrative({ section, ctx, heading, number }: ViewProps) {
   if (!section.heading) return renderBlocks(section.blocks, ctx);
   return (
-    <Frame section={section} heading={heading}>
+    <Frame section={section} heading={heading} number={number}>
       {renderBlocks(section.blocks, ctx)}
     </Frame>
   );

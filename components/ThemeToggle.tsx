@@ -22,7 +22,7 @@ function resolve(choice: ThemeChoice): "dark" | "light" {
 }
 
 const BUTTON =
-  "border-border-subtle text-fg-muted hover:border-accent-gold hover:text-fg-primary flex h-10 w-10 items-center justify-center rounded-lg border bg-transparent transition-colors";
+  "text-fg-secondary hover:bg-hover-bg hover:text-fg-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-md transition-colors";
 
 /**
  * 主题切换即隐喻（T-DESIGN-03d）：望远镜是观测台，笔尖是手记。支持 View
@@ -38,7 +38,7 @@ export function ThemeToggle() {
   if (!mounted) {
     return (
       <button type="button" className={BUTTON} aria-label="切换主题" disabled>
-        <Glyph name="auto" size={18} />
+        <Glyph name="auto" size={20} />
       </button>
     );
   }
@@ -91,7 +91,7 @@ export function ThemeToggle() {
       aria-label={target.label}
       title={target.label}
     >
-      <Glyph name={target.glyph} size={18} />
+      <Glyph name={target.glyph} size={20} />
     </button>
   );
 }

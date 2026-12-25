@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { STRATEGY_INDICES, type StrategyIndex } from "@/subjects/economics/lib/nash-equilibrium";
 import { PRISONERS_DILEMMA_PAYOFFS } from "@/subjects/economics/lib/prisoners-dilemma";
+import "@/subjects/economics/components/visualizations/lab-controls.css";
 
 const STRATEGIES = ["合作", "背叛"] as const;
 const HISTORY_LIMIT = 10;

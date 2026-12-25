@@ -1,0 +1,110 @@
+/* 经济学图表与模拟器共用的外框、读数和控件；由用到它们的组件引入，不随文章页发送。
+   变量来自 app/economics/globals.css 的静态主题块。 */
+@layer components {
+  /* ── Chart / Data Containers ─────────────────────────────────────── */
+
+  .economics-root .chart-container {
+    position: relative;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-faint);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    overflow: hidden;
+  }
+
+  .economics-root .chart-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200, 164, 90, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200, 164, 90, 0.02) 1px, transparent 1px);
+    background-size: 1.5rem 1.5rem;
+    pointer-events: none;
+  }
+
+  .economics-root .data-panel {
+    background: color-mix(in oklab, var(--color-bg-near) 80%, var(--color-accent-gold) 3%);
+    border: 1px solid var(--color-border-faint);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+  }
+
+  .economics-root .data-label {
+    font-size: var(--text-caption);
+    font-weight: 500;
+    color: var(--color-accent-gold);
+    margin-bottom: var(--space-xs);
+  }
+
+  .economics-root .data-value {
+    font-family: var(--font-display);
+    font-size: var(--text-display-sm);
+    line-height: var(--leading-snug);
+    color: var(--color-fg-primary);
+  }
+
+  .economics-root .stat-positive {
+    color: var(--color-accent-green);
+  }
+
+  .economics-root .stat-negative {
+    color: var(--color-accent-copper);
+  }
+
+  /* ── Simulation Controls ─────────────────────────────────────────── */
+
+  .economics-root .sim-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    /* The simulator cards sit on --color-bg-elevated, so the track needs its own tone. */
+    background: color-mix(in oklab, var(--color-fg-primary) 28%, transparent);
+    border-radius: var(--radius-full);
+  }
+
+  .economics-root .sim-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-accent-gold);
+    cursor: pointer;
+    border: 2px solid var(--color-bg-deep);
+  }
+
+  .economics-root .sim-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-accent-gold);
+    cursor: pointer;
+    border: 2px solid var(--color-bg-deep);
+  }
+
+  .economics-root .sim-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    background: color-mix(in oklab, var(--color-accent-gold) 15%, transparent);
+    border: 1px solid rgba(200, 164, 90, 0.3);
+    color: var(--color-accent-gold);
+    font-size: var(--text-body-sm);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-smooth);
+  }
+
+  .economics-root .sim-button:hover {
+    background: color-mix(in oklab, var(--color-accent-gold) 25%, transparent);
+    border-color: var(--color-accent-gold);
+  }
+
+  .economics-root .sim-button:active {
+    transform: scale(0.97);
+  }
+}

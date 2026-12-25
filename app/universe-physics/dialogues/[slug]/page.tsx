@@ -63,7 +63,6 @@ export default async function PhysicsDialogueDetailPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <ArticleLayout
-        domain="universe-physics"
         backHref="/universe-physics/dialogues"
         backLabel="← 返回对话"
         url={url}

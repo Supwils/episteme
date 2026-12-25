@@ -1,0 +1,27 @@
+@reference "../../../app/globals.css";
+
+/* 教科书：不设外框，图在页边；节号写作 §。 */
+[data-subject="mathematics"] {
+  .article-header {
+    padding: 0 0 2rem;
+    border-width: 0 0 3px;
+    border-bottom-style: double;
+    border-color: var(--color-fg-secondary);
+    background: none;
+  }
+
+  .subject-mark {
+    width: 6rem;
+  }
+
+  .subject-mark svg {
+    height: auto;
+    stroke: var(--color-fg-primary);
+  }
+
+  [data-n] > .md-heading--h2::before {
+    margin-inline-end: 0.7em;
+    font-weight: 400;
+    content: "§" counter(sec) / "";
+  }
+}

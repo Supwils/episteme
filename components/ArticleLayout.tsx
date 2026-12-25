@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { cn } from "@/components/ui/utils/cn";
 import { ArticleExits } from "@/components/article/ArticleExits";
@@ -9,11 +9,15 @@ import { ArticleTakeaway } from "@/components/ArticleTakeaway";
 import { Backlinks } from "@/components/Backlinks";
 import { ReadingModeControls } from "@/components/ReadingModeControls";
 import { ReadingProgressBar } from "@/components/ReadingProgressBar";
-import { DomainHeroMotif } from "@/components/domain/DomainHeroMotif";
+import { subjectMark } from "@/components/article/forms/marks";
 import { deriveArticleDiscovery } from "@/lib/article-discovery";
 import { readingMinutes } from "@/lib/reading-time";
 import { sectionLabel, subjectTrail, type TrailItem } from "@/lib/subject-trail";
 import { OfflineArticle } from "@/components/article/OfflineArticle";
+import { getDomainIdentity } from "@/lib/domain-identity";
+import { pigmentVar } from "@/lib/design/palette";
+import "@/components/article/forms/subject-mark.css";
+import "@/components/article/forms/article-forms.css";
 
 /** Article + sticky sidebar. Wide screens center the pair so every subject
  *  shares one reading column instead of hugging the left edge. Title lives
@@ -91,8 +95,28 @@ interface ArticleLayoutProps {
   articleClassName?: string;
   /** Extra spacing class for the sidebar's inner wrapper. */
   sidebarClassName?: string;
-  /** Engine domain id — paints a static watermark motif when the domain has one. */
-  domain?: string;
+}
+
+/** A title this short fits on one line beside the section's drawing. */
+const BESIDE_ART = 9;
+/** The longest run of characters that still fits on one line of the widest title size. */
+const TITLE_LINE = 12;
+
+/** Whether every clause fits on a line, so punctuation alone gives enough places to break. */
+const breaksAtPunctuation = (title: string) =>
+  title.split(/(?<=[：，、。？！；—])|\s/).every((clause) => [...clause].length <= TITLE_LINE);
+
+const words = new Intl.Segmenter("zh", { granularity: "word" });
+
+/** A clause longer than a line may break between words, never inside one. */
+function breakableTitle(title: string): ReactNode {
+  if (breaksAtPunctuation(title)) return title;
+  return Array.from(words.segment(title), ({ segment, index }) => (
+    <Fragment key={index}>
+      {index > 0 && <wbr />}
+      {segment}
+    </Fragment>
+  ));
 }
 
 function articleTrail(url: string, title: string, backHref: string, backLabel: string) {
@@ -132,9 +156,11 @@ export function ArticleLayout({
   nextLabel = "下一篇",
   articleClassName = "max-w-[40rem]",
   sidebarClassName,
-  domain,
 }: ArticleLayoutProps) {
   const readMinutes = readingMinutes(content);
+  const identity = getDomainIdentity(url.split("/")[1] ?? "");
+  const mark = subjectMark(url);
+  const titleLength = [...title].length;
   const { takeaway, askPrompts } = deriveArticleDiscovery(content, takeawayProp);
 
   return (
@@ -143,7 +169,11 @@ export function ArticleLayout({
       <OfflineArticle url={url} />
 
       <div className={ARTICLE_BODY_ROW_CLASS}>
-        <article className={cn(ARTICLE_SURFACE_BASE_CLASS, articleClassName)}>
+        <article
+          className={cn(ARTICLE_SURFACE_BASE_CLASS, articleClassName)}
+          data-subject={identity?.id}
+          style={identity && { ["--pigment" as string]: pigmentVar(identity.cluster) }}
+        >
           {/* One way back per width: the full trail wraps badly on a phone. */}
           <Link
             href={backHref}
@@ -156,16 +186,21 @@ export function ArticleLayout({
             items={trail ?? articleTrail(url, title, backHref, backLabel)}
           />
           <header className={cn(ARTICLE_HEADER_CLASS, "article-header")}>
-            {domain ? (
-              <DomainHeroMotif domain={domain} accent={accent} variant="watermark" draw />
-            ) : null}
             <span
               aria-hidden="true"
               className="article-header__rule"
               style={{ background: accent }}
             />
-            <div className="relative">
-              <div className="article-header__enter mb-3 flex flex-wrap items-center gap-3">
+            <div
+              className="article-header__body relative"
+              data-beside={(mark && titleLength <= BESIDE_ART) || undefined}
+            >
+              {mark && (
+                <div className="subject-mark" aria-hidden="true">
+                  {mark}
+                </div>
+              )}
+              <div className="article-header__enter article-header__meta mb-3 flex flex-wrap items-center gap-3">
                 <span
                   className="border px-2.5 py-1 text-xs"
                   style={{
@@ -182,11 +217,14 @@ export function ArticleLayout({
                 ))}
                 <span className="text-fg-muted text-[0.8125rem]">约 {readMinutes} 分钟阅读</span>
               </div>
-              <h1 className="article-header__enter font-display text-fg-primary mb-3 text-[2rem] leading-tight font-semibold tracking-tight md:text-[2.8rem]">
-                {title}
+              <h1
+                className="article-header__enter article-header__title font-display text-fg-primary mb-3 text-[2rem] leading-tight font-semibold tracking-tight md:text-[2.8rem]"
+                style={{ ["--length" as string]: titleLength }}
+              >
+                {breakableTitle(title)}
               </h1>
               {titleEn && (
-                <p className="article-header__enter text-fg-muted font-display text-lg tracking-wide italic">
+                <p className="article-header__enter article-header__en text-fg-muted font-display text-lg tracking-wide italic">
                   {titleEn}
                 </p>
               )}
@@ -197,7 +235,7 @@ export function ArticleLayout({
                 </p>
               )}
               {tags && tags.length > 0 && (
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="article-header__tags mt-4 flex flex-wrap gap-2">
                   {tags.map((tag) => (
                     <span
                       key={tag}

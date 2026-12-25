@@ -1,0 +1,54 @@
+@reference "../../../app/globals.css";
+
+/* 书页：标题直排在右侧，中间一道界栏；小标题前的鱼尾取自线装书的版心。 */
+[data-subject="literature"] {
+  .article-header {
+    border: 1px solid var(--color-fg-secondary);
+    outline: 3px solid color-mix(in oklab, var(--color-fg-secondary) 80%, transparent);
+    outline-offset: 3px;
+  }
+
+  [data-n] > .md-heading--h2::before {
+    display: inline-block;
+    width: 0.7em;
+    height: 1em;
+    margin-inline-end: 0.6em;
+    background: var(--pigment);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 62%, 0 100%);
+    content: "";
+    vertical-align: -0.12em;
+  }
+}
+
+@media (min-width: 768px) {
+  [data-subject="literature"] {
+    .article-header__body {
+      grid-template: auto auto 1fr auto / minmax(0, 1fr) auto;
+      column-gap: 1.75rem;
+    }
+
+    .article-header__body > * {
+      grid-column: 1;
+    }
+
+    /* 每列至多十字，列数取整后把字数平摊到各列。直排时界栏画在物理左侧。 */
+    .article-header__title {
+      --columns: round(up, var(--length) / 10, 1);
+      grid-area: 1 / 2 / 5 / 3;
+      height: calc(round(up, var(--length) / var(--columns), 1) * 1.08em);
+      min-height: 13rem;
+      margin: 0;
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--color-fg-secondary);
+      font-size: 2.25rem;
+      line-height: 1.45;
+      letter-spacing: 0.06em;
+      word-break: normal;
+      writing-mode: vertical-rl;
+    }
+
+    .article-header__body > .print-hidden {
+      grid-column: 1 / -1;
+    }
+  }
+}

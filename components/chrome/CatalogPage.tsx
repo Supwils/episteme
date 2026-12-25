@@ -1,11 +1,16 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   DomainSectionListBrowser,
   type SectionListBadge,
   type SectionListEntry,
 } from "@/components/domain/DomainSectionListBrowser";
+import { subjectMark } from "@/components/article/forms/marks";
+import { getDomainIdentity } from "@/lib/domain-identity";
+import { pigmentVar } from "@/lib/design/palette";
 import { PageHeader } from "./PageHeader";
 import { PAGE_FRAME_CLASS } from "./page-frame";
+import "@/components/article/forms/subject-mark.css";
+import "./catalog-forms.css";
 
 /**
  * A subject's section index: header plus the searchable, filterable catalogue.
@@ -37,9 +42,22 @@ export function CatalogPage({
   /** Rendered between the header and the catalogue. */
   children?: ReactNode;
 }) {
+  const identity = getDomainIdentity(domain);
   return (
-    <div data-testid="domain-section-list" className={PAGE_FRAME_CLASS}>
-      <PageHeader domain={domain} title={title} description={description} actions={actions} />
+    <div
+      data-testid="domain-section-list"
+      className={PAGE_FRAME_CLASS}
+      data-subject={identity?.id}
+      style={identity && ({ "--pigment": pigmentVar(identity.cluster) } as CSSProperties)}
+    >
+      <PageHeader
+        domain={domain}
+        title={title}
+        description={description}
+        actions={actions}
+        mark={subjectMark(`/${domain}/${section}`)}
+        className="catalog-header"
+      />
       {children}
       {entries.length > 0 ? (
         <DomainSectionListBrowser

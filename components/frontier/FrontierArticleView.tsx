@@ -69,7 +69,6 @@ export function FrontierArticleView({ domain, slug }: { domain: FrontierDomain; 
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <ArticleLayout
-        domain={domain}
         backHref={`/${domain}/frontier`}
         url={url}
         backLabel="← 返回研究前沿"

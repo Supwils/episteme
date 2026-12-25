@@ -169,7 +169,7 @@ test("navigation exits, history traversal and backdrop dismissal release their o
   await expect(page).toHaveURL(/\/read$/);
   await expect(navigation(page)).toHaveCount(0);
   await expectUnlocked(page);
-  await page.getByRole("link", { name: "首页", exact: true }).click();
+  await page.getByRole("banner").getByRole("link", { name: /首页$/ }).click();
   await expect(page).toHaveURL(/\/$/);
   await openNavigation(page);
   await page.goBack();
@@ -216,17 +216,17 @@ for (const kind of ["atlas", "explore", "toc"] as const) {
       .focus();
     const trigger =
       kind === "atlas"
-        ? page.getByRole("button", { name: "宇宙与自然", exact: true })
+        ? page.getByRole("button", { name: "学科", exact: true })
         : kind === "explore"
-          ? page.getByRole("button", { name: "探索", exact: true })
+          ? page.getByRole("button", { name: "图与实验", exact: true })
           : page.getByRole("button", { name: "目录", exact: true });
     await trigger.focus();
     await page.keyboard.press(kind === "toc" ? "Enter" : "ArrowDown");
     const parent =
       kind === "atlas"
-        ? page.getByRole("region", { name: "全部领域", exact: true })
+        ? page.getByRole("region", { name: "学科", exact: true })
         : kind === "explore"
-          ? page.getByRole("menu", { name: "探索", exact: true })
+          ? page.getByRole("region", { name: "图与实验", exact: true })
           : page.getByRole("dialog", { name: "目录", exact: true });
     await expect(parent).toBeVisible();
     await expect
@@ -238,9 +238,10 @@ for (const kind of ["atlas", "explore", "toc"] as const) {
     await page.keyboard.press("Escape");
     await expect(search(page)).toHaveCount(0);
     await expect(parent).toBeVisible();
-    expect(await page.evaluate((element) => document.activeElement === element, focused)).toBe(
-      true
-    );
+    // 焦点在搜索框移出页面之后的下一拍才归还。
+    await expect
+      .poll(() => page.evaluate((element) => document.activeElement === element, focused))
+      .toBe(true);
     await page.keyboard.press("Escape");
     await expect(parent).toBeHidden();
     await expect(trigger).toBeFocused();

@@ -4,6 +4,7 @@ import { DomainShell } from "@/components/chrome/DomainShell";
 import HistoryFonts from "./components/HistoryFonts";
 import PageTransition from "./components/PageTransition";
 import "./globals.css";
+import "@/components/article/forms/human-history.css";
 
 export const metadata: Metadata = {
   title: "人类历史 — Episteme · 格致",

@@ -15,7 +15,7 @@ async function expectChineseCases(page: Page) {
   const diagonal = page.getByRole("math", { name: /^D\(P\) = \\begin\{cases\}/ });
   for (const [formula, branches] of [
     [halt, ["如果程序", "否则"]],
-    [diagonal, ["loop forever", "halt"]],
+    [diagonal, ["永远循环", "停机"]],
   ] as const) {
     const rows = formula.locator(".katex-html");
     for (const branch of branches) await expect(rows).toContainText(branch);

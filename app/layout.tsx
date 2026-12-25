@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `/api/og?title=${encodeURIComponent("Episteme · 格致")}&description=${encodeURIComponent("从问题出发，顺着知识的线索继续读下去")}`,
+        url: `/api/og?title=${encodeURIComponent("Episteme · 格致")}&description=${encodeURIComponent("用文章、图解和互动实验，读懂这个世界")}`,
         width: 1200,
         height: 630,
       },
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     title: "Episteme · 格致 — 重现人类认识世界的旅程",
     description: SITE_DESCRIPTION,
     images: [
-      `/api/og?title=${encodeURIComponent("Episteme · 格致")}&description=${encodeURIComponent("从问题出发，顺着知识的线索继续读下去")}`,
+      `/api/og?title=${encodeURIComponent("Episteme · 格致")}&description=${encodeURIComponent("用文章、图解和互动实验，读懂这个世界")}`,
     ],
   },
 };

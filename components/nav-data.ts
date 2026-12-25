@@ -33,17 +33,25 @@ export function currentNavLocation(
   if (pathname.startsWith(`${href}/`)) return "location";
 }
 
+/** Entries that open the header sheet. The last two are sections of EXPLORE_GROUP. */
+export const HEADER_MENUS = {
+  subjects: "学科",
+  read: "阅读",
+  explore: "图与实验",
+} as const;
+
+export type HeaderMenuId = keyof typeof HEADER_MENUS;
+
 /**
- * Cross-domain entry points: the one list behind the header menu, the phone
+ * Cross-domain entry points: the one list behind the header menus, the phone
  * drawer, the no-script menu and both footers. The 22 domains are not listed
- * here: the cluster buttons and 全部领域 open the atlas panel, which is derived
- * from the domain identities (lib/atlas.ts).
+ * here: the header sheet derives them from the domain identities (lib/atlas.ts).
  */
 export const EXPLORE_GROUP: NavGroup = {
   label: "探索",
   sections: [
     {
-      label: "接着读",
+      label: "阅读",
       items: [
         { href: "/read", label: "阅读路线", note: "顺着章节读完一个主题", glyph: "route" },
         { href: "/daily", label: "每日知识", note: "今天的文章和历史上的今天", glyph: "daily" },

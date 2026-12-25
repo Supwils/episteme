@@ -1,0 +1,44 @@
+@reference "../../../app/globals.css";
+
+/* 图纸：双线图框，标签排成标题栏；小标题用详图索引符号，下半格的短横表示「就在本张图上」。 */
+[data-subject="engineering"] {
+  .article-header {
+    border: 2px solid var(--color-fg-primary);
+    outline: 1px solid var(--color-fg-secondary);
+    outline-offset: 5px;
+    border-radius: 0;
+  }
+
+  .subject-mark {
+    width: 6rem;
+  }
+
+  .article-header__tags {
+    gap: 0;
+    padding: 1px 0 0 1px;
+  }
+
+  .article-header__tags span {
+    margin: -1px 0 0 -1px;
+    padding: 0.375rem 0.875rem;
+    border-color: var(--color-fg-secondary) !important;
+    border-radius: 0;
+    background: none !important;
+    color: var(--color-fg-primary) !important;
+  }
+
+  [data-n] > .md-heading--h2::before {
+    display: inline-block;
+    width: 2.6em;
+    height: 2.6em;
+    margin-inline-end: 0.9em;
+    border: 1.5px solid var(--color-fg-primary);
+    border-radius: 50%;
+    background: linear-gradient(var(--color-fg-primary) 0 0) center / 100% 1px no-repeat;
+    font: 600 0.625em/1.25 var(--font-sans);
+    text-align: center;
+    white-space: pre;
+    content: counter(sec) "\A–" / "";
+    vertical-align: middle;
+  }
+}

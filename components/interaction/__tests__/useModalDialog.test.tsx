@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { cleanup, render, screen } from "@testing-library/react";
-import { StrictMode, useRef } from "react";
+import { StrictMode, useLayoutEffect, useRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useModalDialog } from "../useModalDialog";
 
@@ -35,6 +35,23 @@ describe("native dialog lifecycle", () => {
     expect(restore).toHaveBeenLastCalledWith({ preventScroll: true });
     expect(document.body.style.overflow).toBe("");
     trigger.remove();
+  });
+  it("is modal and focused before the browser first paints it", () => {
+    let beforePaint: { open: boolean; focused: Element | null } | undefined;
+    function BeforePaint() {
+      useLayoutEffect(() => {
+        const dialog = screen.getByRole("dialog") as HTMLDialogElement;
+        beforePaint = { open: dialog.open, focused: document.activeElement };
+      }, []);
+      return null;
+    }
+    render(
+      <>
+        <Modal />
+        <BeforePaint />
+      </>
+    );
+    expect(beforePaint).toEqual({ open: true, focused: screen.getByRole("textbox") });
   });
   it("keeps another modal's scroll lock when the lower dialog unmounts first", () => {
     const view = render(

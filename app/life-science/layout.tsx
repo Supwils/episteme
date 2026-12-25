@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { spaceGrotesk, plexMono } from "./fonts";
 import { DomainShell } from "@/components/chrome/DomainShell";
 import "./globals.css";
+import "@/components/article/forms/life-science.css";
 
 export const metadata: Metadata = {
   title: "生命科学与进化 — Episteme · 格致",

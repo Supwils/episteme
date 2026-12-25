@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
-import React from "react";
+import React, { useLayoutEffect } from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AtlasGrid } from "../chrome/AtlasGrid";
-import { AtlasMenu } from "../chrome/AtlasMenu";
+import { HeaderMenu } from "../chrome/HeaderMenu";
+import { HeaderPanels } from "../chrome/HeaderPanels";
 import { ATLAS, ATLAS_LINES } from "@/lib/atlas";
 import { DOMAINS } from "@/lib/data";
 import { getDomainStats } from "@/lib/site-stats";
@@ -22,12 +23,12 @@ vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
 const gridLoad = vi.hoisted(() => ({ pending: null as Promise<void> | null }));
 vi.mock("next/dynamic", () => ({
   default: () =>
-    function DelayedGrid(props: React.ComponentProps<typeof AtlasGrid>) {
+    function DelayedPanels(props: React.ComponentProps<typeof HeaderPanels>) {
       const [ready, setReady] = React.useState(!gridLoad.pending);
       React.useEffect(() => {
         void gridLoad.pending?.then(() => setReady(true));
       }, []);
-      return ready ? <AtlasGrid {...props} /> : null;
+      return ready ? <HeaderPanels {...props} /> : null;
     },
 }));
 
@@ -110,13 +111,13 @@ describe("atlas panel keyboard", () => {
     expect(screen.getByRole("link", { current }).getAttribute("href")).toBe("/law");
   });
 
-  it("opens from a cluster button and returns focus to it on Escape", async () => {
-    render(<AtlasMenu triggers="clusters" />);
-    const trigger = screen.getByRole("button", { name: "历史与文明" });
+  it("opens from a header button and returns focus to it on Escape", async () => {
+    render(<HeaderMenu menus={["subjects", "read", "explore"]} />);
+    const trigger = screen.getByRole("button", { name: "学科" });
     trigger.focus();
     fireEvent.keyDown(trigger, { key: "ArrowDown" });
     expect(trigger.getAttribute("aria-expanded")).toBe("true");
-    await screen.findByRole("link", { name: /人类历史/ });
+    await screen.findByRole("link", { name: "物理学" });
     await act(async () => {
       fireEvent.keyDown(document, { key: "Escape" });
     });
@@ -124,27 +125,27 @@ describe("atlas panel keyboard", () => {
     expect(document.activeElement).toBe(trigger);
   });
 
-  it("focuses the requested column even when the grid mounts after 35 frames", async () => {
+  it("focuses the first subject even when the panel mounts after 35 frames", async () => {
     const grid = delayGrid();
-    render(<AtlasMenu triggers="clusters" />);
-    const trigger = screen.getByRole("button", { name: "历史与文明" });
+    render(<HeaderMenu menus={["subjects", "read", "explore"]} />);
+    const trigger = screen.getByRole("button", { name: "学科" });
     trigger.focus();
     fireEvent.keyDown(trigger, { key: "ArrowDown" });
     grid.frames(35);
-    expect(screen.queryByRole("link", { name: /人类历史/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: "物理学" })).toBeNull();
     await grid.release();
-    const history = await screen.findByRole("link", { name: /人类历史/ });
-    await waitFor(() => expect(document.activeElement).toBe(history));
+    const first = await screen.findByRole("link", { name: "物理学" });
+    await waitFor(() => expect(document.activeElement).toBe(first));
   });
 
-  it("dismisses a trigger-opened atlas when keyboard focus leaves the header", () => {
+  it("dismisses a trigger-opened panel when keyboard focus leaves the header", () => {
     render(
       <>
-        <AtlasMenu triggers="clusters" />
+        <HeaderMenu menus={["subjects", "read", "explore"]} />
         <button>正文</button>
       </>
     );
-    const trigger = screen.getByRole("button", { name: "宇宙与自然" });
+    const trigger = screen.getByRole("button", { name: "学科" });
     trigger.focus();
     fireEvent.click(trigger, { detail: 1 });
     const outside = screen.getByRole("button", { name: "正文" });
@@ -156,13 +157,30 @@ describe("atlas panel keyboard", () => {
   it("closes the desktop panel when the mobile navigation takes over", () => {
     const media = new EventTarget();
     vi.stubGlobal("matchMedia", () => media);
-    render(<AtlasMenu triggers="clusters" />);
-    const trigger = screen.getByRole("button", { name: "宇宙与自然" });
+    render(<HeaderMenu menus={["subjects", "read", "explore"]} />);
+    const trigger = screen.getByRole("button", { name: "学科" });
     fireEvent.click(trigger, { detail: 1 });
     act(() => {
       media.dispatchEvent(Object.assign(new Event("change"), { matches: false }));
     });
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("keeps a sheet the reader opened before the header's effects first ran", () => {
+    // Layout effects run ahead of the header's own effects, as an early key press can.
+    function PressEarly() {
+      useLayoutEffect(() => {
+        fireEvent.keyDown(screen.getByRole("button", { name: "学科" }), { key: "ArrowDown" });
+      }, []);
+      return null;
+    }
+    render(
+      <>
+        <HeaderMenu menus={["subjects", "read", "explore"]} />
+        <PressEarly />
+      </>
+    );
+    expect(screen.getByRole("button", { name: "学科" }).getAttribute("aria-expanded")).toBe("true");
   });
 
   it.each(["focus change", "Escape", "routing", "pointer switch"])(
@@ -171,38 +189,38 @@ describe("atlas panel keyboard", () => {
       const grid = delayGrid();
       const tree = () => (
         <>
-          <AtlasMenu triggers="clusters" />
+          <HeaderMenu menus={["subjects", "read", "explore"]} />
           <button type="button">面板之外</button>
         </>
       );
       const view = render(tree());
-      const history = screen.getByRole("button", { name: "历史与文明" });
-      const society = screen.getByRole("button", { name: "社会与制度" });
-      history.focus();
-      fireEvent.keyDown(history, { key: "ArrowDown" });
+      const subjects = screen.getByRole("button", { name: "学科" });
+      const reading = screen.getByRole("button", { name: "阅读" });
+      subjects.focus();
+      fireEvent.keyDown(subjects, { key: "ArrowDown" });
 
-      let expectedFocus = history;
+      let expectedFocus = subjects;
       if (reason === "focus change") {
         expectedFocus = screen.getByRole("button", { name: "面板之外" });
         act(() => expectedFocus.focus());
       } else if (reason === "pointer switch") {
-        fireEvent.pointerEnter(society);
-        expect(society.getAttribute("aria-expanded")).toBe("true");
+        fireEvent.pointerEnter(reading);
+        expect(reading.getAttribute("aria-expanded")).toBe("true");
       } else {
-        if (reason === "Escape") fireEvent.keyDown(history, { key: "Escape" });
+        if (reason === "Escape") fireEvent.keyDown(subjects, { key: "Escape" });
         else {
           pathname = "/daily";
           view.rerender(tree());
         }
-        expect(history.getAttribute("aria-expanded")).toBe("false");
-        fireEvent.click(society, { detail: 1 });
+        expect(subjects.getAttribute("aria-expanded")).toBe("false");
+        fireEvent.click(reading, { detail: 1 });
       }
 
       await grid.release();
       if (reason === "focus change") {
-        expect(history.getAttribute("aria-expanded")).toBe("false");
+        expect(subjects.getAttribute("aria-expanded")).toBe("false");
       } else {
-        await screen.findByRole("link", { name: /人类历史/ });
+        await screen.findByRole("link", { name: /阅读路线/ });
       }
       grid.frames(1);
       expect(document.activeElement).toBe(expectedFocus);

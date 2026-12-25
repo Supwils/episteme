@@ -1,0 +1,51 @@
+@reference "../../../app/globals.css";
+
+/* 源文件：开头是文件路径，下标从 0 数起。 */
+[data-subject="computer-science"] {
+  --code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  .article-header {
+    padding-top: 0 !important;
+    border-color: var(--color-border-strong);
+  }
+
+  .subject-mark {
+    width: auto;
+    font: 0.875rem/1.6 var(--code);
+    color: var(--color-fg-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  .subject-mark b {
+    font-weight: 600;
+    color: var(--color-fg-primary);
+  }
+
+  .article-header .subject-mark {
+    grid-area: 1 / 1 / 2 / -1;
+    margin: 0 -2rem 1.75rem;
+    padding: 0.625rem 2rem;
+    border-bottom: 1px solid var(--color-border-strong);
+    background: var(--color-bg-deep);
+  }
+
+  .article-header__tags span {
+    border-radius: 0;
+  }
+
+  [data-n] > .md-heading--h2::before {
+    margin-inline-end: 0.6em;
+    font-family: var(--code);
+    font-weight: 400;
+    color: var(--color-fg-muted);
+    content: "[" counter(index) "]" / "";
+    counter-reset: index calc(var(--n) - 1);
+  }
+}
+
+@media (max-width: 639px) {
+  [data-subject="computer-science"] .article-header .subject-mark {
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+  }
+}

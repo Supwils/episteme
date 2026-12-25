@@ -1,0 +1,39 @@
+@reference "../../../app/globals.css";
+
+/* 关系网：页首是本板块的结构图，每一节前是一个人和他的三条关系。 */
+[data-subject="sociology"] {
+  .article-header {
+    padding: 0 0 2rem;
+    border-width: 0 0 2px;
+    border-color: var(--pigment);
+    background: none;
+  }
+
+  .subject-mark {
+    width: 7.5rem;
+  }
+
+  .soc-person {
+    fill: var(--color-bg-base);
+  }
+
+  .soc-group {
+    fill: color-mix(in oklab, var(--pigment) 14%, transparent);
+    stroke: none;
+  }
+
+  .soc-hub {
+    fill: var(--pigment);
+  }
+
+  [data-n] > .md-heading--h2::before {
+    display: inline-block;
+    width: 1.4em;
+    height: 1.2em;
+    margin-inline-end: 0.5em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 36' fill='none' stroke='%23ac6c3a' stroke-width='2'%3E%3Cpath d='M20 19 35 6M20 19l15 11M20 19H6'/%3E%3Ccircle cx='20' cy='19' r='6' fill='%23ac6c3a'/%3E%3Ccircle cx='37' cy='5' r='3'/%3E%3Ccircle cx='37' cy='31' r='3'/%3E%3Ccircle cx='4' cy='19' r='3'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    content: "";
+    vertical-align: -0.18em;
+  }
+}

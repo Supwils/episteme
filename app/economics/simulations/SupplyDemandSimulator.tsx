@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import "@/subjects/economics/components/visualizations/lab-controls.css";
 
 const WIDTH = 500;
 const HEIGHT = 340;

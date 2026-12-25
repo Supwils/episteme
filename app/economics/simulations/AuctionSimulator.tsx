@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
+import "@/subjects/economics/components/visualizations/lab-controls.css";
 import "./auction-simulator.css";
 
 type AuctionType = "english" | "dutch" | "sealed";

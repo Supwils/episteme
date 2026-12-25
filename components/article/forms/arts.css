@@ -1,0 +1,30 @@
+@reference "../../../app/globals.css";
+
+/* 装裱：外框、卡纸、画心。小标题的方牌是展厅的房间号。 */
+[data-subject="arts"] {
+  .article-header {
+    padding: 2.75rem;
+    border: 5px solid color-mix(in oklab, var(--pigment) 55%, var(--color-fg-primary));
+    box-shadow:
+      inset 0 0 0 1.125rem var(--color-bg-deep),
+      inset 0 0 0 calc(1.125rem + 1px) var(--color-border-strong);
+  }
+
+  [data-n] > .md-heading--h2::before {
+    display: inline-block;
+    width: 1.7em;
+    margin-inline-end: 0.7em;
+    border: 1.5px solid var(--color-fg-primary);
+    font: 600 0.8em/1.6 var(--font-sans);
+    text-align: center;
+    content: counter(sec) / "";
+    vertical-align: 0.1em;
+  }
+}
+
+@media (max-width: 639px) {
+  [data-subject="arts"] .article-header {
+    padding: 1.875rem 1.5rem;
+    box-shadow: inset 0 0 0 0.625rem var(--color-bg-deep);
+  }
+}

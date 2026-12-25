@@ -15,7 +15,7 @@ test("species prose: essay-only species renders a prose page (was 404 before)", 
 
 test("species prose: record-backed species shows taxonomy + appended essay", async ({ page }) => {
   await page.goto("/life-science/species/octopus");
-  await expect(page.getByRole("heading", { name: "分类信息" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "物种档案" })).toBeVisible();
   // the appended prose essay (distinctive phrase from octopus.mdx)
   await expect(page.getByText("分布式神经系统").first()).toBeVisible();
 });

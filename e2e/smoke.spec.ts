@@ -42,7 +42,7 @@ test.describe("production smoke", () => {
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
     await expect(
-      page.getByRole("heading", { level: 1, name: "从问题出发", exact: true })
+      page.getByRole("heading", { level: 1, name: "读懂这个世界", exact: true })
     ).toBeVisible();
 
     await page.getByRole("button", { name: /打开搜索/ }).click();
@@ -136,7 +136,8 @@ test.describe("production smoke", () => {
     await page.getByRole("link", { name: /打开实验室/ }).click();
     await expect(page).toHaveURL(/\/religion\/ritual-lab$/);
     await page.getByRole("button", { name: "阈限", exact: true }).click();
-    await expect(page.getByText(/中间状态/)).toBeVisible();
+    // 页面简介也讲到「中间状态」，这里要的是实验给出的那句解释。
+    await expect(page.getByText(/^中间状态：/)).toBeVisible();
   });
 
   test("literature article invites the narrative lab", async ({ page }) => {
@@ -276,11 +277,11 @@ test.describe("progressive enhancement without JavaScript", () => {
       const canonical = await homeCanonical.getAttribute("href");
       expect(matchesProductionUrl(canonical, productionOrigin, "/"), canonical ?? "").toBe(true);
     }
-    await expect(page).toHaveTitle("Episteme · 格致 — 从问题出发");
-    await expect(page.getByRole("heading", { level: 1, name: "从问题出发" })).toBeVisible();
+    await expect(page).toHaveTitle("Episteme · 格致 — 读懂这个世界");
+    await expect(page.getByRole("heading", { level: 1, name: "读懂这个世界" })).toBeVisible();
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
       "content",
-      "Episteme · 格致 — 从问题出发"
+      "Episteme · 格致 — 读懂这个世界"
     );
     expect(
       await page.locator('script[type="application/ld+json"]').allTextContents()

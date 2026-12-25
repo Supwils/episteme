@@ -1,0 +1,20 @@
+@reference "../../../app/globals.css";
+
+/* 板块小图（marks.tsx）的共用画法，文章页首与板块目录都用。各学科的线型与宽度在同目录 <学科>.css。 */
+:where(.subject-mark) {
+  width: 7rem;
+  color: var(--color-fg-primary);
+}
+
+:where(.subject-mark svg) {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--pigment);
+  stroke-width: 1.5;
+}
+
+:where(.subject-mark *) {
+  vector-effect: non-scaling-stroke;
+}

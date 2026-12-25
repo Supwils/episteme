@@ -1,26 +1,17 @@
 @reference "../../app/globals.css";
 
-/* 图册（T-DESIGN-03b）。颜料只画每栏顶上那道刻线与学科印，格子本身是安静的纸或夜墨。 */
+/* 图册（T-DESIGN-03b）。颜料只画学科印与手机上的刻线，格子本身是安静的纸或夜墨。 */
 .atlas-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0 1.25rem;
+  grid-template-columns: repeat(6, auto);
+  justify-content: space-between;
+  gap: 0 1.5rem;
 }
 
 .atlas-column__title {
-  margin: 0 0 0.5rem;
-  padding-top: 0.75rem;
-  border-top: 2px solid var(--pigment);
-  font-family: var(--font-display);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-fg-primary);
-}
-
-/* The column the reader pointed at gets a heavier rule — the one cue, no fill. */
-.atlas-column[data-active] .atlas-column__title {
-  border-top-width: 4px;
-  padding-top: calc(0.75rem - 2px);
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--color-fg-muted);
 }
 
 .atlas-column__list,
@@ -33,21 +24,44 @@
 
 .atlas-cell {
   display: flex;
-  align-items: flex-start;
-  gap: 0.625rem;
-  margin: 0 -0.5rem;
-  padding: 0.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 -0.625rem;
+  padding: 0.4375rem 0.625rem;
   border-radius: 6px;
   transition: background-color var(--duration-fast) var(--ease-paper);
 }
 
 .atlas-cell:hover,
 .atlas-cell:focus-visible {
-  background-color: var(--hover-bg);
+  background-color: color-mix(in oklab, var(--pigment) 11%, transparent);
 }
 
 .atlas-cell[aria-current] {
-  background-color: color-mix(in oklab, var(--pigment) 12%, transparent);
+  background-color: color-mix(in oklab, var(--pigment) 16%, transparent);
+}
+
+/* One line under the grid answers for whichever subject is pointed at. */
+.atlas-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: 0.9375rem;
+  color: var(--color-fg-secondary);
+}
+
+.atlas-readout strong {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  color: var(--color-fg-primary);
+}
+
+.atlas-readout__count {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
 }
 
 .atlas-cell__text {
@@ -61,12 +75,15 @@
   display: flex;
   align-items: baseline;
   gap: 0.5rem;
-  font-size: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
   line-height: 1.35;
+  white-space: nowrap;
   color: var(--color-fg-primary);
 }
 
 .atlas-cell__count {
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   color: var(--color-fg-muted);

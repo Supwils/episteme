@@ -86,7 +86,6 @@ export default async function CosmologyKnowledgeArticlePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <ArticleLayoutWithPlate
-        domain="cosmology"
         backHref="/cosmology/knowledge-base"
         backLabel="← 返回知识库"
         url={url}

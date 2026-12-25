@@ -1,0 +1,25 @@
+@reference "../../../app/globals.css";
+
+/* 标本签：双线边框，外文名照学名的习惯用斜体；小标题前的分叉取自支序图。 */
+[data-subject="life-science"] {
+  .article-header {
+    border: 1px solid var(--color-fg-muted);
+    outline: 1px solid var(--color-fg-muted);
+    outline-offset: -7px;
+  }
+
+  .subject-mark {
+    width: 5rem;
+  }
+
+  [data-n] > .md-heading--h2::before {
+    display: inline-block;
+    width: 1.5em;
+    height: 1em;
+    margin-inline-end: 0.5em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24' fill='none' stroke='%234aa777' stroke-width='2.5'%3E%3Cpath d='M0 12H14M34 3H14V21H34'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    content: "";
+    vertical-align: -0.1em;
+  }
+}

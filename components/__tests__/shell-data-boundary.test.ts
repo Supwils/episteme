@@ -70,7 +70,7 @@ describe("the atlas menu carries counts, not the site statistics", () => {
   it("checks the atlas grid (guard against a vacuous pass)", () => {
     expect(clientModules).toContain("components/chrome/AtlasGrid.tsx");
     expect(importClosure("components/chrome/AtlasGrid.tsx")).toContain(file("lib/atlas.ts"));
-    expect(importClosure("components/chrome/AtlasMenu.tsx")).toContain(file("lib/atlas.ts"));
+    expect(importClosure("components/chrome/HeaderMenu.tsx")).toContain(file("lib/atlas.ts"));
   });
 
   // Hubs, bridges and recent articles for all subjects: 40 KB that only server pages print.
@@ -84,7 +84,7 @@ describe("the atlas menu carries counts, not the site statistics", () => {
     expect(offenders).toEqual([]);
   });
 
-  it.each(["components/chrome/AtlasMenu.tsx", "components/MobileNav.tsx"])(
+  it.each(["components/chrome/HeaderMenu.tsx", "components/MobileNav.tsx"])(
     "keeps the atlas grid and its seals out of the chunk of %s",
     (entry) => {
       const closure = eagerClosure(entry);

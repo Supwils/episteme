@@ -1,0 +1,45 @@
+@reference "../../../app/globals.css";
+
+/* 实验里的一屏：方框里是刺激图；每一节前的十字是注视点，提示被试接下来看这里。 */
+[data-subject="psychology"] {
+  .article-header {
+    padding: 0 0 2rem;
+    border-width: 0 0 1px;
+    border-color: var(--color-border-strong);
+    background: none;
+  }
+
+  .subject-mark {
+    width: 8.5rem;
+    padding: 1rem;
+    border: 1px solid var(--color-fg-secondary);
+    background: var(--color-bg-panel);
+  }
+
+  .subject-mark svg {
+    stroke: var(--color-fg-primary);
+  }
+
+  .psych-solid {
+    fill: var(--pigment);
+    stroke: none;
+  }
+
+  .psych-dots {
+    stroke: var(--pigment);
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  [data-n] > .md-heading--h2::before {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-inline-end: 0.6em;
+    background:
+      linear-gradient(var(--color-fg-primary) 0 0) center / 2px 100% no-repeat,
+      linear-gradient(var(--color-fg-primary) 0 0) center / 100% 2px no-repeat;
+    content: "";
+    vertical-align: -0.12em;
+  }
+}

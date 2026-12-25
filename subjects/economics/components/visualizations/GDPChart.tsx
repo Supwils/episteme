@@ -8,6 +8,7 @@ import {
   GDP_SOURCE_URL,
   type GdpCountryCode,
 } from "@/subjects/economics/lib/gdp-world-bank";
+import "./lab-controls.css";
 
 const COUNTRIES = [
   { code: "USA", name: "美国", color: "#3b82f6" },

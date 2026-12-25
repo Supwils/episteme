@@ -63,7 +63,6 @@ export default async function CosmologyDialogueDetailPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <ArticleLayout
-        domain="cosmology"
         backHref="/cosmology/dialogues"
         backLabel="← 返回对话"
         url={url}

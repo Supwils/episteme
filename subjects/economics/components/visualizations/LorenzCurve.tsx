@@ -5,6 +5,7 @@ import {
   createLorenzCurvePoints,
   getLorenzIncomeShare,
 } from "@/subjects/economics/lib/lorenz-model";
+import "./lab-controls.css";
 
 interface CountryData {
   name: string;

@@ -211,7 +211,7 @@ export function Astrolabe({ selected }: { selected: string }) {
           <header className="astrolabe__intro">
             <p className="astrolabe__kicker">格致 · 知识图册</p>
             <h1 id="home-title" className="astrolabe__title">
-              从问题出发
+              读懂这个世界
             </h1>
             <p className="astrolabe__lead">
               <a href="#atlas-title">

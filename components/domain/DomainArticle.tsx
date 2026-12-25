@@ -130,7 +130,6 @@ export function DomainArticle({
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <ArticleLayout
-        domain={domain}
         backHref={`/${domain}/${section}`}
         url={url}
         plate={renderPlate?.(url)}

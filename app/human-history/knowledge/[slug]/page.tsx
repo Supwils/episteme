@@ -253,7 +253,6 @@ export default async function KnowledgeArticlePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <ArticleLayout
-        domain="human-history"
         backHref="/human-history/knowledge"
         backLabel="← 返回知识库"
         url={`/human-history/knowledge/${article.slug}`}

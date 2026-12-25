@@ -56,6 +56,29 @@ export type Section = {
   articleTitle?: true;
 };
 
+export type SectionNumber = { n: number; of: number };
+
+/** 第一幕、一、1.、（1）、①: headings whose author already counts. */
+const COUNTED =
+  /^(第\s*[一二三四五六七八九十百\d]+|[一二三四五六七八九十]+[、.．]|\d+\s*[.、．)）]|[（(][一二三四五六七八九十\d]+[)）]|[①-⑳])/;
+
+/**
+ * Which sections a subject may number (法条的「第一节」、例句的 (1)……). Apparatus such
+ * as references is left out, and so is the whole article when it is too short to
+ * need numbers or its author has already numbered it.
+ */
+export function sectionNumbers(sections: readonly Section[]): (SectionNumber | undefined)[] {
+  const numbered = sections.filter(
+    ({ heading, kind }) => heading && (kind === "narrative" || kind === "misconception")
+  );
+  const counted = numbered.filter(({ heading }) => COUNTED.test(heading!.text)).length;
+  if (numbered.length < 3 || counted > 1) return [];
+  return sections.map((section) => {
+    const index = numbered.indexOf(section);
+    return index < 0 ? undefined : { n: index + 1, of: numbered.length };
+  });
+}
+
 function headingOf(block: string, used: Set<string>): Heading | null {
   // `# ` (demoted to h2) and `## ` open a section; `###` and below stay inside it.
   const match = block.match(/^#{1,2} (.+)$/);

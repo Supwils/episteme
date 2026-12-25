@@ -1,0 +1,50 @@
+@reference "../../../app/globals.css";
+
+/* 文章页的学科文体：共用部分。开头换成该学科自己的纸张，小标题用该学科的编号或记号；
+   正文排版归 markdown/prose.css，这里不碰。各学科的规则在同目录 <学科>.css，由该学科的
+   layout 引入，一律写在 [data-subject="<学科>"] 之下。 */
+.article-header__title {
+  text-wrap: balance;
+  /* 只在标点处、或 ArticleLayout 标出的词界处断行。 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* :where 让各学科的规则总能盖过这里，不受两张表加载先后的影响。 */
+:where([data-subject]) {
+  :where(.article-header__body) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  :where(.article-header__body > *) {
+    grid-column: 1 / -1;
+  }
+
+  :where(.article-header__meta) {
+    grid-column: 1;
+    align-self: end;
+  }
+
+  :where(.article-header .subject-mark) {
+    grid-area: 1 / 2;
+    margin: 0 0 1rem 1.5rem;
+  }
+
+  :where(.article-header__body[data-beside] > .subject-mark) {
+    grid-row: 1 / span 3;
+    margin-bottom: 0;
+  }
+
+  :where(.article-header__body[data-beside] > :is(.article-header__title, .article-header__en)) {
+    grid-column: 1;
+  }
+
+  :where(.article-header__rule) {
+    display: none;
+  }
+}
+
+.md-section[data-n] {
+  counter-reset: sec var(--n);
+}

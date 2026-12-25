@@ -3,6 +3,7 @@ import { spaceGrotesk, plexMono } from "./fonts";
 import { DomainShell } from "@/components/chrome/DomainShell";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import "@/components/article/forms/universe-physics.css";
 
 export const metadata: Metadata = {
   title: "物理学 — Episteme · 格致",

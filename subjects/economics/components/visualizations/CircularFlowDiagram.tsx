@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { SVG_LAB_BUTTON_CLASS, SvgFocusRect } from "@/components/domain/SvgLabFocusRing";
+import "./lab-controls.css";
 
 type Sector =
   | "households"

@@ -5,6 +5,7 @@ import {
   createLorenzCurvePoints,
   getLorenzIncomeShare,
 } from "@/subjects/economics/lib/lorenz-model";
+import "@/subjects/economics/components/visualizations/lab-controls.css";
 
 export function LorenzGiniVisualizer() {
   const canvasRef = useRef<HTMLCanvasElement>(null);

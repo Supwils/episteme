@@ -13,6 +13,7 @@ import {
   SIMULATION_QUERY,
   type EconomicsSimulationId,
 } from "@/subjects/economics/lib/simulations";
+import "@/subjects/economics/components/visualizations/lab-controls.css";
 
 const PRODUCT_EASE: [number, number, number, number] = [0.22, 0.61, 0.36, 1];
 

@@ -15,7 +15,7 @@ test("opens the linguistics landing and walks into a section", async ({ page }) 
 
   await page.goto("/linguistics/sounds-and-signs/language-speech-and-sign");
   await expect(page.getByRole("heading", { name: "语言、言语与手语" })).toBeVisible();
-  await expect(page.locator("header.sticky")).toHaveCount(1);
+  await expect(page.locator("header.site-header")).toHaveCount(1);
   await expect(page.getByRole("complementary").getByText("L1", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: /^参考(文献|书目)/ })).toBeVisible();
 

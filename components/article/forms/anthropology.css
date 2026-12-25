@@ -1,0 +1,55 @@
+@reference "../../../app/globals.css";
+
+/* 登记卡：左格是本板块的画法，题名下一道红线，底边一个穿杆的孔；
+   小标题用哈里斯矩阵的写法，方框里是层位号，短线连着上一层。 */
+[data-subject="anthropology"] {
+  .article-header {
+    padding-bottom: 3.25rem;
+    border-color: var(--color-border-strong);
+  }
+
+  .article-header::after {
+    position: absolute;
+    bottom: 0.875rem;
+    left: calc(50% - 0.5rem);
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+    background: var(--color-bg-base);
+    content: "";
+  }
+
+  .article-header__title {
+    padding-bottom: 0.875rem;
+    border-bottom: 1.5px solid var(--cinnabar);
+  }
+
+  .subject-mark .solid {
+    fill: color-mix(in oklab, var(--pigment) 45%, transparent);
+  }
+
+  [data-n] > .md-heading--h2 {
+    position: relative;
+  }
+
+  [data-n] > .md-heading--h2::before {
+    display: inline-block;
+    min-width: 2.2em;
+    margin-inline-end: 0.9em;
+    border: 1.5px solid var(--color-fg-primary);
+    font: 600 0.75em/1.6 var(--font-sans);
+    text-align: center;
+    content: counter(sec) / "";
+    vertical-align: 0.1em;
+  }
+
+  [data-n]:not([data-n="1"]) > .md-heading--h2::after {
+    position: absolute;
+    top: -0.4em;
+    left: calc(0.825em - 1px);
+    height: 0.5em;
+    border-inline-start: 1.5px solid var(--color-fg-primary);
+    content: "";
+  }
+}

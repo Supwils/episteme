@@ -1,0 +1,47 @@
+@reference "../../../app/globals.css";
+
+/* 元素格是本板块在首页周期表里的那一格；小标题的编号写在六元环里。 */
+[data-subject="chemistry"] {
+  .article-header {
+    border-color: color-mix(in oklab, var(--pigment) 55%, transparent);
+  }
+
+  .subject-mark {
+    display: grid;
+    width: 6.25rem;
+    padding: 0.375rem 0.625rem 0.5rem;
+    border: 1.5px solid var(--pigment);
+    background: color-mix(in oklab, var(--pigment) 8%, transparent);
+    font: 0.75rem/1.4 var(--font-sans);
+    color: var(--color-fg-secondary);
+  }
+
+  .subject-mark > span:first-child {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .subject-mark b {
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--color-fg-primary);
+  }
+
+  .subject-mark svg {
+    display: none;
+  }
+
+  [data-n] > .md-heading--h2::before {
+    display: inline-block;
+    width: 2.75em;
+    height: 3em;
+    margin-inline-end: 0.7em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 48' fill='none' stroke='%232e80ad' stroke-width='2.5'%3E%3Cpath d='M22 2 41 13v22L22 46 3 35V13Z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    font: 600 0.625em/3 var(--font-sans);
+    text-align: center;
+    content: counter(sec) / "";
+    vertical-align: middle;
+  }
+}

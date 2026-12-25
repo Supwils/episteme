@@ -10,7 +10,7 @@ declare global {
     curiosityDocumentId: number;
   }
 }
-const cards = (page: Page) => page.locator("[data-skip-target] h3");
+const cards = (page: Page) => page.locator(".curiosity-card h3");
 const controls = (page: Page) => page.getByRole("group", { name: "学科筛选" });
 const labelFor = (filter: WallFilter) =>
   filter === "all"
@@ -90,7 +90,7 @@ test("reading a filtered card and returning restores the subject", async ({ page
   await chooseFilter(page, "physics");
   await expect(page).toHaveURL(/\?filter=physics$/);
   const documentId = await page.evaluate(() => window.curiosityDocumentId);
-  const article = page.locator("[data-skip-target] a:has(h3)").first();
+  const article = page.locator("a.curiosity-card").first();
   const href = await article.getAttribute("href");
   expect(href).toBeTruthy();
   const articleURL = new URL(href!, page.url()).href;
@@ -162,6 +162,6 @@ test.describe("static curiosity fallback", () => {
     expect(response?.status()).toBe(200);
     await expect(cards(page)).toHaveCount(items.length);
     expect((await cards(page).allTextContents()).sort()).toEqual(expectedTitles("all"));
-    await expect(page.locator("[data-skip-target] a:has(h3)").first()).toBeVisible();
+    await expect(page.locator("a.curiosity-card").first()).toBeVisible();
   });
 });

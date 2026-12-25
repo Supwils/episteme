@@ -1,0 +1,42 @@
+@reference "../../../app/globals.css";
+
+/* 选票：粗黑的票头，标签排成待勾的选项，下边是撕票的齿孔；小标题按公文的层次写「一、」。 */
+[data-subject="political-science"] {
+  .article-header {
+    border: solid var(--color-fg-primary);
+    border-width: 10px 1px 0;
+  }
+
+  .article-header::after {
+    position: absolute;
+    inset: auto 0 0;
+    border-bottom: 3px dotted var(--color-fg-primary);
+    content: "";
+  }
+
+  .article-header__tags {
+    gap: 0.5rem 1.5rem;
+  }
+
+  .article-header__tags span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+    border: 0;
+    background: none !important;
+    font-size: 0.9375rem;
+    color: var(--color-fg-primary) !important;
+  }
+
+  .article-header__tags span::before {
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 1.5px solid var(--color-fg-primary);
+    content: "";
+  }
+
+  [data-n] > .md-heading--h2::before {
+    content: counter(sec, simp-chinese-informal) "、" / "";
+  }
+}

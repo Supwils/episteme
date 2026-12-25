@@ -11,22 +11,20 @@ import { currentNavLocation } from "../nav-data";
 import "./atlas.css";
 
 /**
- * 图册（T-DESIGN-03b）：六簇六栏，每行一方学科印、名称、篇数、一句话。
- * 桌面是全宽面板，方向键在格子间移动（左右换栏、上下换行），Esc 由外壳处理；
+ * 图册（T-DESIGN-03b）：六簇六栏，每行一方学科印与名称。桌面是全宽面板，指到哪一科，
+ * 底下一行就写出它在问什么、有多少篇；方向键在格子间移动，Esc 由外壳处理；
  * 手机是可折叠的簇列表。本组件按需懒加载，学科印字形不进全站共享包。
  */
 export function AtlasGrid({
   variant,
-  activeCluster,
   onNavigate,
 }: {
   variant: "panel" | "sheet";
-  activeCluster?: DomainClusterId | null;
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
   return variant === "panel" ? (
-    <PanelGrid pathname={pathname} activeCluster={activeCluster} onNavigate={onNavigate} />
+    <PanelGrid pathname={pathname} onNavigate={onNavigate} />
   ) : (
     <SheetList pathname={pathname} onNavigate={onNavigate} />
   );
@@ -38,12 +36,15 @@ function AtlasCell({
   current,
   onNavigate,
   position,
+  onPoint,
 }: {
   domain: AtlasDomain;
   cluster: DomainClusterId;
   current: ReturnType<typeof currentNavLocation>;
   onNavigate?: () => void;
   position?: { col: number; row: number };
+  /** The panel prints the details once, below the grid; the phone list prints them per row. */
+  onPoint?: () => void;
 }) {
   return (
     <Link
@@ -54,15 +55,21 @@ function AtlasCell({
       aria-current={current}
       className="atlas-cell"
       onClick={onNavigate}
+      onPointerEnter={onPoint}
+      onFocus={onPoint}
     >
-      <Seal domain={domain.id} size={26} color={pigmentVar(cluster)} label={false} />
-      <span className="atlas-cell__text">
-        <span className="atlas-cell__name">
-          {domain.title}
-          <span className="atlas-cell__count">{domain.articles} 篇</span>
+      <Seal domain={domain.id} size={28} color={pigmentVar(cluster)} label={false} />
+      {onPoint ? (
+        <span className="atlas-cell__name">{domain.title}</span>
+      ) : (
+        <span className="atlas-cell__text">
+          <span className="atlas-cell__name">
+            {domain.title}
+            <span className="atlas-cell__count">{domain.articles} 篇</span>
+          </span>
+          <span className="atlas-cell__line">{domain.line}</span>
         </span>
-        <span className="atlas-cell__line">{domain.line}</span>
-      </span>
+      )}
     </Link>
   );
 }
@@ -97,44 +104,47 @@ function moveFocus(event: React.KeyboardEvent<HTMLElement>) {
     ?.focus();
 }
 
-function PanelGrid({
-  pathname,
-  activeCluster,
-  onNavigate,
-}: {
-  pathname: string;
-  activeCluster?: DomainClusterId | null;
-  onNavigate?: () => void;
-}) {
+const DOMAIN_COUNT = ATLAS.reduce((sum, cluster) => sum + cluster.domains.length, 0);
+
+function PanelGrid({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
+  const [pointed, setPointed] = useState<AtlasDomain | null>(null);
   return (
-    <div className="atlas-grid" onKeyDown={moveFocus}>
-      {ATLAS.map((cluster, col) => (
-        <section
-          key={cluster.id}
-          aria-labelledby={`atlas-${cluster.id}`}
-          className="atlas-column"
-          data-active={cluster.id === activeCluster || undefined}
-          style={{ ["--pigment" as string]: pigmentVar(cluster.id) }}
-        >
-          <h2 id={`atlas-${cluster.id}`} className="atlas-column__title">
-            {cluster.label}
-          </h2>
-          <ul className="atlas-column__list">
-            {cluster.domains.map((domain, row) => (
-              <li key={domain.id}>
-                <AtlasCell
-                  domain={domain}
-                  cluster={cluster.id}
-                  current={currentNavLocation(pathname, domain.href)}
-                  onNavigate={onNavigate}
-                  position={{ col, row }}
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
+    <>
+      <div className="atlas-grid" onKeyDown={moveFocus} onPointerLeave={() => setPointed(null)}>
+        {ATLAS.map((cluster, col) => (
+          <section
+            key={cluster.id}
+            aria-labelledby={`atlas-${cluster.id}`}
+            style={{ ["--pigment" as string]: pigmentVar(cluster.id) }}
+          >
+            <h2 id={`atlas-${cluster.id}`} className="atlas-column__title">
+              {cluster.label}
+            </h2>
+            <ul className="atlas-column__list">
+              {cluster.domains.map((domain, row) => (
+                <li key={domain.id}>
+                  <AtlasCell
+                    domain={domain}
+                    cluster={cluster.id}
+                    current={currentNavLocation(pathname, domain.href)}
+                    onNavigate={onNavigate}
+                    position={{ col, row }}
+                    onPoint={() => setPointed(domain)}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <p className="atlas-readout">
+        <strong>{pointed?.title ?? "全部学科"}</strong>
+        <span>{pointed?.line ?? "指向一门学科，看看它在问什么"}</span>
+        <span className="atlas-readout__count">
+          {pointed ? `${pointed.articles} 篇文章` : `${DOMAIN_COUNT} 个学科`}
+        </span>
+      </p>
+    </>
   );
 }
 

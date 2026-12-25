@@ -15,15 +15,15 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  title: "Episteme · 格致 — 从问题出发",
+  title: "Episteme · 格致 — 读懂这个世界",
   description: SITE_DESCRIPTION,
   openGraph: {
-    title: "Episteme · 格致 — 从问题出发",
+    title: "Episteme · 格致 — 读懂这个世界",
     description: SITE_DESCRIPTION,
     type: "website",
     images: [
       {
-        url: `/api/og?title=${encodeURIComponent("Episteme · 格致")}&description=${encodeURIComponent("从问题出发，顺着知识的线索继续读下去")}`,
+        url: `/api/og?title=${encodeURIComponent("Episteme · 格致")}&description=${encodeURIComponent("用文章、图解和互动实验，读懂这个世界")}`,
         width: 1200,
         height: 630,
       },
@@ -31,10 +31,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Episteme · 格致 — 从问题出发",
+    title: "Episteme · 格致 — 读懂这个世界",
     description: SITE_DESCRIPTION,
     images: [
-      `/api/og?title=${encodeURIComponent("Episteme · 格致")}&description=${encodeURIComponent("从问题出发，顺着知识的线索继续读下去")}`,
+      `/api/og?title=${encodeURIComponent("Episteme · 格致")}&description=${encodeURIComponent("用文章、图解和互动实验，读懂这个世界")}`,
     ],
   },
 };

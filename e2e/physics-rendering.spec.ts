@@ -64,16 +64,22 @@ test("handwritten markers open their own details and return keyboard focus", asy
   await expect(page.getByRole("dialog", { name: "地球详情", exact: true })).toBeVisible();
 });
 
-test("changing tiers closes marker details and leaves the next atlas usable", async ({ page }) => {
+test("tier shortcuts wait for marker details to close and leave the next atlas usable", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/universe-physics/universe/handwritten/solar-system");
   await page.getByRole("button", { name: "太阳 (Sol)", exact: true }).press("Enter");
   await expect(page.getByRole("dialog", { name: "太阳详情", exact: true })).toBeVisible();
+  // 详情打开时，数字键归弹窗，不切换层级。
+  await page.keyboard.press("6");
+  await expect(page).toHaveURL(/solar-system$/);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
   await page.keyboard.press("6");
   await expect(page).not.toHaveURL(/solar-system$/);
   await expect(page.getByRole("dialog")).toBeHidden();
   await expect(page.getByRole("status")).toContainText("T5");
-  await expect(page.getByRole("button", { name: "open atlas", exact: true })).toBeFocused();
   await page.keyboard.press("o");
   await expect(
     page.getByRole("dialog", { name: "Stellar Neighborhood knowledge atlas", exact: true })

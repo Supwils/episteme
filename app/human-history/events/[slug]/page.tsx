@@ -143,7 +143,6 @@ export default async function EventDetailPage({ params }: Props) {
 
   return (
     <ArticleLayout
-      domain="human-history"
       backHref="/human-history/timeline"
       backLabel="← 返回时间线"
       url={`/human-history/events/${slug}`}

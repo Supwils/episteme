@@ -1,0 +1,92 @@
+@reference "../../app/globals.css";
+
+/* 页头面板里的内容，随面板一起按需加载。 */
+.header-panel {
+  display: flex;
+  max-width: 80rem;
+  min-height: 19.5rem;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0 auto;
+  padding: 1.75rem 4rem 1.5rem;
+  animation: header-panel-in 240ms var(--ease-paper);
+}
+
+@keyframes header-panel-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.header-tiles {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header-tile {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.header-tile__art {
+  width: 100%;
+  height: 11.75rem;
+  margin-bottom: 0.875rem;
+  padding: 1rem;
+  border-radius: 6px;
+  background: var(--color-bg-deep);
+  fill: none;
+  stroke: var(--color-fg-secondary);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  transition: background-color var(--duration-base) var(--ease-paper);
+}
+
+.header-tile__art * {
+  vector-effect: non-scaling-stroke;
+}
+
+.header-tile__art .a {
+  stroke: var(--cinnabar);
+  stroke-width: 1.75;
+}
+
+.header-tile__art .f {
+  fill: color-mix(in oklab, var(--brass) 45%, var(--color-bg-deep));
+  stroke: none;
+}
+
+.header-tile__art .solid {
+  stroke: var(--color-fg-secondary);
+}
+
+.header-tile__art .paper {
+  fill: var(--color-bg-panel);
+}
+
+.header-tile__art .dash {
+  stroke-dasharray: 3 4;
+}
+
+.header-tile:is(:hover, :focus-visible, [aria-current]) .header-tile__art {
+  background: color-mix(in oklab, var(--brass) 16%, var(--color-bg-deep));
+}
+
+.header-tile__label {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-fg-primary);
+}
+
+.header-tile__note {
+  margin-top: 0.125rem;
+  font-size: 0.875rem;
+  color: var(--color-fg-secondary);
+}

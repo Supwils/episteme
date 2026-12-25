@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import "./lab-controls.css";
 
 type CurveShape = "normal" | "inverted" | "flat";
 

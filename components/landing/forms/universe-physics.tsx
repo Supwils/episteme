@@ -12,6 +12,23 @@ const HERO_LABEL =
 /** Points on the circular orbit (radius 174) where gravity is drawn, in degrees from the summit. */
 const GRAVITY_AT = [180, 225, 270];
 
+/** The arrowhead every force line refers to; a page that draws one needs it once. */
+export function ArrowTip() {
+  return (
+    <marker
+      id="ph-tip"
+      viewBox="0 0 8 8"
+      refX="7"
+      refY="4"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto"
+    >
+      <path d="M0 .5L8 4 0 7.5Z" className="ph-ink" />
+    </marker>
+  );
+}
+
 /** A marker lands only on a path's last point, so every arrow is a path of its own. */
 function Arrows({ d }: { d: string[] }) {
   return d.map((path) => (
@@ -24,17 +41,7 @@ function NewtonsMountain() {
     <figure className="ph-hero">
       <svg viewBox="-236 -196 500 446" role="img" aria-label={HERO_LABEL}>
         <defs>
-          <marker
-            id="ph-tip"
-            viewBox="0 0 8 8"
-            refX="7"
-            refY="4"
-            markerWidth="7"
-            markerHeight="7"
-            orient="auto"
-          >
-            <path d="M0 .5L8 4 0 7.5Z" className="ph-ink" />
-          </marker>
+          <ArrowTip />
         </defs>
         <circle r="132" className="ph-earth" />
         <path d="M-26-130L-5-174H5L26-130" className="ph-earth" />

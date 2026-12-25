@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { spaceGrotesk, plexMono } from "./fonts";
 import { DomainShell } from "@/components/chrome/DomainShell";
 import "./globals.css";
+import "@/components/article/forms/psychology.css";
 
 export const metadata: Metadata = {
   title: "心理学与认知科学 — Episteme · 格致",

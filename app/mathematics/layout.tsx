@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { spaceGrotesk, plexMono } from "./fonts";
 import { DomainShell } from "@/components/chrome/DomainShell";
 import "./globals.css";
+import "@/components/article/forms/mathematics.css";
 // KaTeX stylesheet: math articles render formulas server-side via MarkdownRenderer.
 import "katex/dist/katex.min.css";
 

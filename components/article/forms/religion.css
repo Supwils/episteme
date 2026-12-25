@@ -1,0 +1,33 @@
+@reference "../../../app/globals.css";
+
+/* 经书的版面：文武边栏框住正文，标题居中；圆圈是多种传统的抄本里共有的分段记号。 */
+[data-subject="religion"] {
+  .article-header {
+    border: 1px solid var(--color-fg-secondary);
+    outline: 3px solid var(--pigment);
+    outline-offset: 4px;
+    text-align: center;
+  }
+
+  .article-header__meta,
+  .article-header__tags {
+    justify-content: center;
+  }
+
+  .article-header__lede {
+    margin-inline: 1rem;
+    padding-inline: 1.5rem;
+    border-inline: 1px solid var(--color-border-strong);
+    text-align: start;
+  }
+
+  [data-n] > .md-heading--h2::before {
+    display: inline-block;
+    width: 0.62em;
+    height: 0.62em;
+    margin-inline-end: 0.6em;
+    border: 0.14em solid var(--pigment);
+    border-radius: 50%;
+    content: "";
+  }
+}

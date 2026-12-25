@@ -3,7 +3,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AtlasMenu } from "./chrome/AtlasMenu";
+import { HeaderMenu } from "./chrome/HeaderMenu";
 import { MobileNav } from "./MobileNav";
 import { NavDropdown } from "./NavDropdown";
 import { currentNavLocation, type NavGroup } from "./nav-data";
@@ -100,7 +100,7 @@ export function SubjectHeader({
   ].join(", ");
 
   return (
-    <header className="border-border-faint bg-bg-overlay sticky top-0 z-50 border-b backdrop-blur-xl">
+    <header className="site-header" data-scrolled>
       <nav
         aria-label={`${label}导航`}
         className="mx-auto flex h-14 max-w-[1400px] items-center gap-1 px-2 max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-0 max-sm:py-1 min-[400px]:gap-3 min-[400px]:px-4 sm:px-6"
@@ -180,10 +180,10 @@ export function SubjectHeader({
         <NoScriptNavigation more={config.more} />
         <div
           data-script-only
-          className="flex shrink-0 items-center gap-1 max-sm:ml-auto min-[400px]:gap-2"
+          className="flex shrink-0 items-center gap-1 self-stretch max-sm:ml-auto"
         >
           <div id="subject-mobile-toc" className="empty:hidden lg:hidden" />
-          <AtlasMenu triggers="single" />
+          <HeaderMenu menus={["subjects"]} />
           <SearchTrigger />
           <ThemeToggle />
           <MobileNav />

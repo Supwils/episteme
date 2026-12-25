@@ -68,7 +68,6 @@ export default async function PhysicsKnowledgeArticlePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <ArticleLayoutWithPlate
-        domain="universe-physics"
         backHref="/universe-physics/knowledge-base"
         backLabel="← 返回知识库"
         url={url}

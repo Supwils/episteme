@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback, useId } from "react";
+import "./lab-controls.css";
 
 // BLS annual averages (M13) for CPI-U, U.S. city average, all items (CUUR0000SA0).
 const CPI_DATA: Record<number, number> = {

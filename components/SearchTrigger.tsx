@@ -2,7 +2,8 @@
 
 import { preloadSearch } from "./SearchLauncher";
 
-export function SearchTrigger() {
+/** `wide` draws the button as the search field it opens; otherwise it is an icon and a word. */
+export function SearchTrigger({ wide = false }: { wide?: boolean }) {
   function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
     event.currentTarget.focus({ preventScroll: true });
     document.dispatchEvent(new CustomEvent("open-global-search"));
@@ -15,11 +16,12 @@ export function SearchTrigger() {
       onPointerEnter={preloadSearch}
       onFocus={preloadSearch}
       className="gs-trigger"
+      data-wide={wide || undefined}
       aria-label="打开搜索（⌘K / Ctrl+K）"
     >
       <svg
-        width="14"
-        height="14"
+        width="16"
+        height="16"
         viewBox="0 0 20 20"
         fill="none"
         stroke="currentColor"
@@ -28,7 +30,7 @@ export function SearchTrigger() {
         <circle cx="9" cy="9" r="6" />
         <path d="m14 14 4.5 4.5" />
       </svg>
-      <span className="gs-trigger-label">搜索</span>
+      <span className="gs-trigger-label">{wide ? "搜索文章、概念、人物" : "搜索"}</span>
       <kbd className="gs-trigger-kbd">⌘K</kbd>
     </button>
   );

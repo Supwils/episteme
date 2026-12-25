@@ -1,0 +1,56 @@
+@reference "../../../app/globals.css";
+
+/* 物理课本：开头是本板块的图，各节像公式一样把编号写在行末。 */
+[data-subject="universe-physics"] {
+  .article-header {
+    padding: 0 0 2rem;
+    border-width: 0 0 1px;
+    border-color: var(--color-fg-muted);
+    background: none;
+  }
+
+  .subject-mark {
+    width: 9.5rem;
+  }
+
+  .ph-line {
+    stroke: var(--color-accent-gold);
+  }
+
+  .ph-thin,
+  .ph-force,
+  .ph-dash {
+    stroke: var(--color-fg-muted);
+  }
+
+  .ph-dash {
+    stroke-dasharray: 3 4;
+  }
+
+  .ph-ink {
+    fill: var(--color-fg-primary);
+    stroke: none;
+  }
+
+  .ph-world,
+  .ph-body {
+    stroke: var(--color-fg-primary);
+  }
+
+  .ph-body {
+    fill: var(--color-bg-base);
+  }
+
+  [data-n] > .md-heading--h2 {
+    display: flex;
+    align-items: baseline;
+  }
+
+  [data-n] > .md-heading--h2::after {
+    margin-inline-start: auto;
+    padding-inline-start: 1rem;
+    font-weight: 400;
+    color: var(--color-fg-secondary);
+    content: "(" counter(sec) ")" / "";
+  }
+}

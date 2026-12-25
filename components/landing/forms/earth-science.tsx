@@ -133,7 +133,7 @@ function Seismogram() {
 }
 
 /** Standard lithologic patterns: bricks for limestone, dots for sandstone, dashes for shale, crosses for granite. */
-function Patterns() {
+export function Patterns() {
   return (
     <svg width="0" height="0" className="es-defs" aria-hidden="true">
       <defs>

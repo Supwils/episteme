@@ -8,6 +8,7 @@ import {
   type ProbabilityRange,
   type StrategyIndex,
 } from "@/subjects/economics/lib/nash-equilibrium";
+import "@/subjects/economics/components/visualizations/lab-controls.css";
 
 const ROW_LABELS = ["上", "下"] as const;
 const COLUMN_LABELS = ["左", "右"] as const;

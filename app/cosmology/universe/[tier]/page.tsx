@@ -66,7 +66,6 @@ export default async function CosmologyTierPage({ params }: { params: Promise<{ 
       backHref="/cosmology#landing-cosmology-tiers"
       backLabel="← 返回宇宙尺度层级"
       url={`/cosmology/universe/${slug}`}
-      domain="cosmology"
       accent={ACCENT}
       eyebrow={`第 ${tierIndex + 1} 级尺度`}
       title={content.name.primary}

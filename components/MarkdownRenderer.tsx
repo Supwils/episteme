@@ -4,7 +4,7 @@ import {
   renderInline,
   type Footnotes,
 } from "@/components/markdown/inline";
-import { splitSections } from "@/lib/markdown-sections";
+import { sectionNumbers, splitSections } from "@/lib/markdown-sections";
 import { renderSection } from "@/components/markdown/SectionViews";
 import { Fragment } from "react";
 import {
@@ -44,9 +44,10 @@ export function MarkdownRenderer({
   const usedHeadingIds = new Set<string>();
   const sections = splitSections(content, usedHeadingIds);
   const ctx = { footnotes, domain, accentColor, usedHeadingIds };
+  const numbers = sectionNumbers(sections);
   const body = sections.map((section, index) => (
     <Fragment key={section.heading?.id ?? `lead-${index}`}>
-      {renderSection({ section, ctx })}
+      {renderSection({ section, ctx, number: numbers[index] })}
       {index === 0 && afterOpeningSection}
     </Fragment>
   ));

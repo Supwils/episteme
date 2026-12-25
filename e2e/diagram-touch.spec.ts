@@ -299,7 +299,7 @@ test("function taps, preset selection, zoom and overlays remain usable", async (
   const box = await placeSurface(surface);
   if (isMobile) await page.touchscreen.tap(box.x + box.width * 0.6, box.y + box.height * 0.6);
   else await page.mouse.click(box.x + box.width * 0.6, box.y + box.height * 0.6);
-  await expect(page.getByText(/\(-?\d+\.\d{2}, -?\d+\.\d{2}\)/)).toBeVisible();
+  await expect(page.getByText(/^\(-?\d+\.\d+, -?\d+\.\d+\)$/)).toBeVisible();
   await panButton(page).click();
   await page.getByLabel("选择函数预设").selectOption("1");
   await expectDefault(surface, page);

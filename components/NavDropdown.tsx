@@ -4,7 +4,6 @@ import { isInOpenDialog } from "./interaction/dialog-events";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Glyph } from "@/components/design/Glyph";
 import { currentNavLocation, type NavGroup } from "./nav-data";
 
 /**
@@ -29,7 +28,6 @@ export function NavDropdown({ group }: { group: NavGroup }) {
 
   const allItems = group.sections.flatMap((s) => s.items);
   const isActive = allItems.some((item) => currentNavLocation(pathname, item.href));
-  const multiSection = group.sections.length > 1;
 
   const openSoon = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -161,7 +159,7 @@ export function NavDropdown({ group }: { group: NavGroup }) {
                 // domains that re-pin surfaces, e.g. cosmology's permanent dark
                 // canvas under a light global theme.
                 "text-fg-primary font-medium"
-              : "text-fg-secondary hover:text-accent-gold"
+              : "text-fg-secondary hover:text-fg-primary"
         }`}
       >
         {group.label}
@@ -169,9 +167,7 @@ export function NavDropdown({ group }: { group: NavGroup }) {
           width="10"
           height="10"
           viewBox="0 0 10 10"
-          className={`transition-transform duration-200 ${open ? "rotate-180" : ""} ${
-            isActive || open ? "text-accent-gold" : ""
-          }`}
+          className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
           aria-hidden
         >
           <path
@@ -186,84 +182,35 @@ export function NavDropdown({ group }: { group: NavGroup }) {
       </button>
 
       {open && (
-        // Wrapper spans the 10px gap as a transparent hover bridge so the cursor
+        // Wrapper spans the gap as a transparent hover bridge so the cursor
         // can travel from trigger to panel without crossing a dead zone.
         <div
           id={panelId}
           onKeyDown={onPanelKeyDown}
-          className={`absolute top-full left-1/2 z-50 -translate-x-1/2 pt-2.5 max-sm:inset-x-2 max-sm:w-auto max-sm:translate-x-0 max-sm:pt-1 ${
-            multiSection ? "w-[32rem]" : "w-64"
-          }`}
+          className="absolute top-full right-0 z-50 w-max min-w-44 pt-1 max-sm:inset-x-2 max-sm:w-auto"
         >
           <div
             role="menu"
             aria-label={group.label}
-            className="nav-dropdown-panel border-border-subtle bg-bg-floating relative rounded-2xl border p-2 shadow-2xl backdrop-blur-xl"
+            className="nav-dropdown-panel border-border-subtle bg-bg-floating max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-lg border p-1.5 shadow-[0_16px_40px_-16px_rgb(0_0_0/0.35)]"
           >
-            <div
-              aria-hidden
-              className="border-border-subtle bg-bg-floating absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-t border-l max-sm:hidden"
-            />
-            <div
-              className={`max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain ${
-                multiSection ? "grid grid-cols-2 gap-x-2" : ""
-              }`}
-            >
-              {group.sections.map((section) => (
-                <div
-                  key={section.label}
-                  role="group"
-                  aria-labelledby={multiSection ? `${panelId}-${section.label}` : undefined}
+            {allItems.map((item) => {
+              const active = currentNavLocation(pathname, item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  role="menuitem"
+                  aria-current={active}
+                  onClick={() => setOpen(false)}
+                  className={`hover:bg-hover-bg hover:text-fg-primary focus-visible:bg-hover-bg flex min-h-10 items-center rounded-md px-3 text-sm whitespace-nowrap transition-colors ${
+                    active ? "text-fg-primary font-semibold" : "text-fg-secondary"
+                  }`}
                 >
-                  {multiSection && (
-                    <div
-                      id={`${panelId}-${section.label}`}
-                      role="presentation"
-                      className="text-fg-muted px-3 pt-1.5 pb-1 text-xs"
-                    >
-                      {section.label}
-                    </div>
-                  )}
-                  {section.items.map((item, i) => {
-                    const active = currentNavLocation(pathname, item.href);
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        role="menuitem"
-                        aria-current={active}
-                        onClick={() => setOpen(false)}
-                        style={{ animationDelay: `${Math.min(i, 6) * 35}ms` }}
-                        className="nav-dropdown-item hover:bg-bg-elevated group/item flex items-center gap-3 rounded-xl px-3 py-2 transition-colors"
-                      >
-                        {item.glyph ? (
-                          <Glyph
-                            name={item.glyph}
-                            size={20}
-                            className={`shrink-0 transition-colors ${active ? "text-accent-gold" : "text-fg-muted group-hover/item:text-accent-gold"}`}
-                          />
-                        ) : (
-                          <span
-                            className="h-7 w-[3px] shrink-0 rounded-full"
-                            style={{ backgroundColor: item.color, opacity: active ? 1 : 0.5 }}
-                          />
-                        )}
-                        <span className="flex min-w-0 flex-col">
-                          <span
-                            className={`truncate text-sm transition-colors ${active ? "text-accent-gold" : "text-fg-primary group-hover/item:text-accent-gold"}`}
-                          >
-                            {item.label}
-                          </span>
-                          {item.note && (
-                            <span className="text-fg-muted truncate text-xs">{item.note}</span>
-                          )}
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              ))}
-            </div>
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
         </div>
       )}

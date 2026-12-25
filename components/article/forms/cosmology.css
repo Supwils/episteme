@@ -1,0 +1,53 @@
+@reference "../../../app/globals.css";
+
+/* 寻星图：上下边是赤经刻度，小标题前是导星镜里的十字丝，中央留空给目标。 */
+[data-subject="cosmology"] {
+  .article-header {
+    --tick: repeating-linear-gradient(90deg, var(--color-fg-muted) 0 1px, transparent 1px 1rem);
+    --hour: repeating-linear-gradient(90deg, var(--color-fg-secondary) 0 1px, transparent 1px 5rem);
+    border-color: var(--color-fg-muted);
+    background:
+      var(--hour) top / 100% 0.75rem no-repeat,
+      var(--tick) top / 100% 0.375rem no-repeat,
+      var(--hour) bottom / 100% 0.75rem no-repeat,
+      var(--tick) bottom / 100% 0.375rem no-repeat;
+  }
+
+  .subject-mark {
+    width: 8.5rem;
+  }
+
+  :is(.co-line, .co-fill) {
+    stroke: var(--color-accent-gold);
+  }
+
+  .co-fill {
+    fill: color-mix(in oklab, var(--pigment) 40%, var(--color-bg-base));
+  }
+
+  :is(.co-ink, .co-dash) {
+    stroke: var(--color-fg-muted);
+  }
+
+  .co-dash {
+    stroke-dasharray: 3 4;
+  }
+
+  .co-dot {
+    fill: var(--color-fg-primary);
+    stroke: none;
+  }
+
+  [data-n] > .md-heading--h2::before {
+    --wire: var(--color-accent-gold) 0 32%, transparent 0 68%, var(--color-accent-gold) 0;
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    margin-inline-end: 0.6em;
+    background:
+      linear-gradient(var(--wire)) center / 1.5px 100% no-repeat,
+      linear-gradient(90deg, var(--wire)) center / 100% 1.5px no-repeat;
+    content: "";
+    vertical-align: -0.18em;
+  }
+}

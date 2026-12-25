@@ -90,7 +90,6 @@
   --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
 
   /* ── Card surface controls (flipped by .light into paper cards) ───── */
-  --card-radius: 12px;
   --card-shadow: none;
 
   /* ── Type Scale (modular, ratio ≈ 1.25) ───────────────────────────── */
@@ -226,7 +225,6 @@
   --shadow-sm: 0 1px 2px rgba(80, 60, 30, 0.08);
   --shadow-md: 0 4px 12px rgba(80, 60, 30, 0.12);
   --shadow-lg: 0 8px 30px rgba(80, 60, 30, 0.16);
-  --card-radius: 14px;
   --card-shadow: 0 12px 28px -18px rgba(80, 60, 30, 0.28);
   --font-display: "LXGW WenKai TC", "Noto Serif SC", "Songti SC", serif;
   --font-body: "Noto Serif SC", "Songti SC", serif;
@@ -235,22 +233,9 @@
 @layer base {
   .psychology-root {
     color-scheme: dark;
-    --article-max-width: 56rem;
-  }
-
-  .psychology-root {
     height: 100%;
-    font-family: var(--font-body);
-    font-size: var(--text-body-base);
-    line-height: var(--leading-normal);
-    letter-spacing: var(--tracking-normal);
-    font-feature-settings:
-      "ss01" on,
-      "cv11" on;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: var(--color-bg-base);
-    color: var(--color-fg-primary);
   }
 
   .psychology-root h1,
@@ -359,35 +344,6 @@
   .touch-target {
     min-width: 44px;
     min-height: 44px;
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════════════
-   UTILITY ANIMATIONS
-   ═══════════════════════════════════════════════════════════════════════ */
-
-@layer utilities {
-  .psychology-root .animate-slide-up {
-    animation: slide-up var(--duration-slow) var(--ease-product) both;
-  }
-
-  .psychology-root .full-width {
-    width: 100%;
-    max-width: 100%;
-    padding-left: clamp(1.5rem, 4vw, 4rem);
-    padding-right: clamp(1.5rem, 4vw, 4rem);
-  }
-}
-
-@media (min-width: 1920px) {
-  .psychology-root {
-    --page-padding: 4rem;
-  }
-}
-
-@media (min-width: 2560px) {
-  .psychology-root {
-    --page-padding: 6rem;
   }
 }
 

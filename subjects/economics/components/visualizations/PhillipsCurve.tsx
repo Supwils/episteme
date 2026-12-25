@@ -2,6 +2,7 @@
 
 import { useId, useState, useMemo } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
+import "./lab-controls.css";
 
 const SVG_W = 600;
 const SVG_H = 400;

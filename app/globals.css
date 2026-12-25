@@ -490,15 +490,15 @@ body:has(.reading-path-bar--active) .scroll-to-top {
 
 .gs-trigger {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
   min-height: 40px;
-  border-radius: 8px;
-  border: 1px solid var(--color-border-subtle);
-  background: var(--color-bg-elevated);
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.625rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
   color: var(--color-fg-secondary);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     border-color 0.2s,
@@ -506,8 +506,11 @@ body:has(.reading-path-bar--active) .scroll-to-top {
     background 0.2s;
 }
 
+.gs-trigger svg {
+  flex: none;
+}
+
 .gs-trigger:hover {
-  border-color: var(--accent);
   color: var(--color-fg-primary);
   background: var(--input-hover-bg);
 }
@@ -519,13 +522,8 @@ body:has(.reading-path-bar--active) .scroll-to-top {
 .gs-trigger-kbd {
   display: none;
   font-family: inherit;
-  font-size: 0.7rem;
-  padding: 1px 4px;
-  border-radius: 3px;
-  border: 1px solid var(--color-border-subtle);
-  background: var(--color-bg-deep);
-  color: var(--color-fg-secondary);
-  line-height: 1.3;
+  font-size: 0.75rem;
+  color: var(--color-fg-muted);
 }
 
 @media (min-width: 640px) {
@@ -534,6 +532,23 @@ body:has(.reading-path-bar--active) .scroll-to-top {
   }
   .gs-trigger-kbd {
     display: inline-block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gs-trigger[data-wide] {
+    width: 17rem;
+    margin-inline-end: 0.5rem;
+    border-color: var(--color-border-subtle);
+    background: var(--color-bg-elevated);
+  }
+
+  .gs-trigger[data-wide]:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .gs-trigger[data-wide] .gs-trigger-kbd {
+    margin-inline-start: auto;
   }
 }
 
@@ -616,27 +631,11 @@ body:has(.reading-path-bar--active) .scroll-to-top {
   animation: navDropdownIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes navItemIn {
-  from {
-    opacity: 0;
-    transform: translateX(-5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.nav-dropdown-item {
-  animation: navItemIn 0.25s both;
-}
-
 /* Mobile drawer (see MobileNav.tsx). Reduced-motion is zeroed by the global
    media query above. */
 /* ═══════════════════════════════════════════════════════════════════════
    MOTION LAYER — "the instrument wakes up".
-   Two reusable signatures shared by the portal, engine domains and the
-   article shell: fold-gated reveals and line-work that draws itself in.
+   Fold-gated reveals shared by the portal and the subject pages.
    Everything degrades to the
    static final state under prefers-reduced-motion (global rule above) and
    nothing here hides server markup before JS adds `html.motion-ok`.
@@ -659,53 +658,6 @@ html.motion-ok [data-reveal]:not(.is-in) {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
-  }
-}
-
-/* ── 2. Line-work that draws itself in (pathLength="1" set by the motif) ── */
-@keyframes motifDraw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes motifFade {
-  from {
-    opacity: 0;
-  }
-}
-
-.domain-motif--draw path,
-.domain-motif--draw line,
-.domain-motif--draw rect,
-.domain-motif--draw polyline,
-.domain-motif--draw polygon,
-.domain-motif--draw circle:not([stroke="none"]) {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: motifDraw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both;
-}
-
-/* `from`-only keyframe: each dot/glyph fades up to its own authored opacity. */
-.domain-motif--draw circle[stroke="none"],
-.domain-motif--draw text {
-  animation: motifFade 0.6s ease-out 1.3s both;
-}
-
-/* Hero motif drifts up as the reader scrolls (scroll-driven; progressive). */
-@keyframes motifParallax {
-  to {
-    transform: translateY(-90px);
-  }
-}
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .domain-motif--hero {
-      animation: motifParallax linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 640px;
-    }
   }
 }
 
