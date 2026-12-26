@@ -48,6 +48,36 @@ describe("subject landing forms", () => {
     ).toEqual([]);
   });
 
+  it("keeps the names on the chart of history apart at its narrowest", () => {
+    const LANE_PX = 776; // 55rem sheet minus the 6.5rem place column
+    const html = renderToStaticMarkup(createElement(Fragment, null, formOf("human-history").hero));
+    const clashes: string[] = [];
+    let states = 0;
+    for (const [lane] of html.matchAll(/<ul.*?<\/ul>/g)) {
+      const spans = [
+        ...lane.matchAll(
+          /<li style="--x:([\d.]+)%;--w:([\d.]+)%"(?: data-label="(\w+)")?>.*?<span>([^<]+)<\/span>/g
+        ),
+      ].map(([, x, w, side, name]) => {
+        const from = (Number(x) / 100) * LANE_PX;
+        const to = from + (Number(w) / 100) * LANE_PX;
+        const label = name!.length * 13 + 8; // 13px type plus the smallest gap
+        return {
+          name: name!,
+          from: side === "before" ? from - label : from,
+          to: side === "after" ? to + label : to,
+        };
+      });
+      states += spans.length;
+      spans.sort((a, b) => a.from - b.from);
+      spans.slice(1).forEach((span, i) => {
+        if (span.from < spans[i]!.to - 0.1) clashes.push(`${spans[i]!.name} / ${span.name}`);
+      });
+    }
+    expect(states).toBeGreaterThan(20);
+    expect(clashes).toEqual([]);
+  });
+
   it("shows the registered court opinion and Du Bois chart", () => {
     for (const domain of ["law", "sociology"]) {
       const html = renderToStaticMarkup(createElement(Fragment, null, formOf(domain).hero));

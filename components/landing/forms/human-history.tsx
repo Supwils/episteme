@@ -81,7 +81,8 @@ const REGIONS: { place: string; lanes: State[][] }[] = [
     lanes: [
       [
         { name: "库施", from: -800, to: 350, about: "to", slug: "古典时期--非洲--库施王国" },
-        { name: "马里", from: 1235, to: 1600, about: "both", slug: "中世纪--非洲--马里帝国" },
+        { name: "大津巴布韦", from: 1200, to: 1450, about: "both", slug: "非洲--大津巴布韦" },
+        { name: "桑海", from: 1464, to: 1591, about: "from", slug: "非洲--桑海帝国" },
       ],
       [
         {
@@ -91,8 +92,7 @@ const REGIONS: { place: string; lanes: State[][] }[] = [
           about: "both",
           slug: "古典时期--非洲--阿克苏姆王国",
         },
-        { name: "大津巴布韦", from: 1200, to: 1450, about: "both", slug: "非洲--大津巴布韦" },
-        { name: "桑海", from: 1464, to: 1591, about: "from", slug: "非洲--桑海帝国" },
+        { name: "马里", from: 1235, to: 1600, about: "both", slug: "中世纪--非洲--马里帝国" },
       ],
     ],
   },
@@ -125,20 +125,25 @@ const place = (from: number, to: number) =>
     "--w": `${(at(to) - at(from)).toFixed(2)}%`,
   }) as CSSProperties;
 
-/** A name wider than its bar at the chart's narrowest goes beside it, inwards near the right edge. */
-function labelSide({ name, from, to }: State) {
-  if ((to - from) * 0.27 >= name.length * 13 + 8) return undefined;
-  return to > 1800 ? "before" : "after";
+/**
+ * A name wider than its bar at the chart's narrowest goes beside it: after the bar,
+ * or before it when the right edge or the next state leaves no room.
+ */
+function labelSide({ name, from, to }: State, next?: State) {
+  const width = name.length * 13 + 8;
+  if ((to - from) * 0.27 >= width) return undefined;
+  const room = next ? (next.from - to) * 0.27 : Infinity;
+  return to > 1800 || room < width + 10 ? "before" : "after";
 }
 
-function StateBar({ state }: { state: State }) {
+function StateBar({ state, next }: { state: State; next?: State }) {
   const { name, from, to, about, slug } = state;
   const approx = (end: "from" | "to") => (about === end || about === "both" ? "约" : "");
   const start = from === FROM ? "更早" : `${approx("from")}${year(from)}`;
   const label = `${name}，${start}—${approx("to")}${year(to)}年`;
   const bar = { className: "chart__bar", "data-about": about, title: label };
   return (
-    <li style={place(from, to)} data-label={labelSide(state)}>
+    <li style={place(from, to)} data-label={labelSide(state, next)}>
       {slug ? (
         <Link
           {...bar}
@@ -177,8 +182,8 @@ function ChartOfHistory() {
               <div className="chart__lanes">
                 {region.lanes.map((lane, index) => (
                   <ul key={index} aria-label={region.place}>
-                    {lane.map((state) => (
-                      <StateBar key={state.name} state={state} />
+                    {lane.map((state, position) => (
+                      <StateBar key={state.name} state={state} next={lane[position + 1]} />
                     ))}
                   </ul>
                 ))}

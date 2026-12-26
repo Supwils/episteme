@@ -92,6 +92,10 @@
   [data-label="before"] .chart__bar span {
     inset-inline: auto calc(100% + 0.5rem);
   }
+  /* 起点画了圆点时，名字再让开一点。 */
+  [data-label="before"] .chart__bar:is([data-about="from"], [data-about="both"]) span {
+    inset-inline-end: calc(100% + 0.75rem);
+  }
   /* 年代只有约数的一端不封口，改用圆点。 */
   .chart__bar[data-about="from"],
   .chart__bar[data-about="both"] {
