@@ -5,7 +5,7 @@ import { getDomainContentDir, listContentSlugs } from "./content-paths";
 
 const ISMS_DIR = path.join(getDomainContentDir("philosophy"), "isms");
 
-export type IsmFrontmatter = {
+type IsmFrontmatter = {
   summary?: string;
   title: string;
   title_en: string;
@@ -18,7 +18,7 @@ export type IsmFrontmatter = {
   updated: string;
 };
 
-export type Ism = IsmFrontmatter & {
+type Ism = IsmFrontmatter & {
   slug: string;
   content: string;
 };

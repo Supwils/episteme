@@ -33,15 +33,7 @@ import {
   drawSearchGlow,
 } from "./draw-layers";
 
-export type {
-  RenderNode,
-  RenderEdge,
-  RenderConfig,
-  InteractionCallbacks,
-  ViewBounds,
-  HighlightState,
-} from "./types";
-export { DEFAULT_HIGHLIGHT } from "./types";
+export type { RenderNode } from "./types";
 
 export class GraphRenderer {
   private canvas: HTMLCanvasElement;

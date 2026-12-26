@@ -38,14 +38,3 @@ export function getAllConcepts(): Concept[] {
   cachedConcepts = loadAllContent(CONCEPTS_DIR, conceptBySlugCache, toConcept);
   return cachedConcepts;
 }
-
-export function getConceptsByField(): Record<string, Concept[]> {
-  const all = getAllConcepts();
-  const grouped: Record<string, Concept[]> = {};
-  for (const concept of all) {
-    const field = concept.field || "其他";
-    if (!grouped[field]) grouped[field] = [];
-    grouped[field].push(concept);
-  }
-  return grouped;
-}

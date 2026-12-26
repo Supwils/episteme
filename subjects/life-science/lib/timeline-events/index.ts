@@ -5,7 +5,6 @@ import { timelineAgeMa } from "./chronology";
 import { timelineFigureLabel } from "./figure-label";
 import type { TimelinePreview } from "./types";
 
-export type { TimelineEvent } from "./types";
 export { timelineFigureLabel } from "./figure-label";
 
 export const TIMELINE_EVENTS: TimelineEvent[] = [...ERA_0_3_EVENTS, ...ERA_4_7_EVENTS];

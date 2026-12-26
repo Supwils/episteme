@@ -1,6 +1,6 @@
 import { cn } from "../utils/cn";
 
-export interface LoadingSpinnerProps {
+interface LoadingSpinnerProps {
   size?: "sm" | "md" | "lg";
   color?: "default" | "indigo" | "amber" | "emerald" | "pink" | "cool";
   label?: string;

@@ -111,7 +111,7 @@ export function drawSeaDecorations({ ctx, width, height, scaleRatio }) {
   }
 }
 
-export function drawConnectionLine({ ctx, x1, y1, x2, y2, color, alpha }) {
+function drawConnectionLine({ ctx, x1, y1, x2, y2, color, alpha }) {
   const midX = (x1 + x2) / 2;
   const midY = (y1 + y2) / 2;
   const dx = x2 - x1;

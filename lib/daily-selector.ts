@@ -241,5 +241,3 @@ export function getDailySelected(date?: Date, seedOffset = 0): DailySelected {
     onThisDay,
   };
 }
-
-export { simpleHash };

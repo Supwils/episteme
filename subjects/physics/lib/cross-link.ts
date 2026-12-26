@@ -10,8 +10,8 @@
  * navigable chips instead of dead text.
  */
 
-import { isPhysicsTierId, type PhysicsTierId } from "./physics-tier";
-import { isUniverseTierId, type AnyTierId, type UniverseTierId } from "./tier";
+import { isPhysicsTierId } from "./physics-tier";
+import { isUniverseTierId, type AnyTierId } from "./tier";
 
 const TIER_PATTERN = /\b([TP]\d)\b/;
 
@@ -43,5 +43,3 @@ export function parseCrossLink(value: string): CrossLink | null {
 export function tierSection(tier: AnyTierId): "universe" | "physics" {
   return isPhysicsTierId(tier) ? "physics" : "universe";
 }
-
-export type { UniverseTierId, PhysicsTierId };

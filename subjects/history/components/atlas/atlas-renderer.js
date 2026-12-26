@@ -20,7 +20,7 @@ const BASE_H = 520;
 function sx(v, sr) { return v * sr; }
 function sy(v, sr) { return v * sr; }
 
-export function drawLevel1(ctx, ATLAS_ERAS, hoveredEra, sr) {
+function drawLevel1(ctx, ATLAS_ERAS, hoveredEra, sr) {
   drawConnections({ ctx, items: ATLAS_ERAS, color: '#c8a951', scaleRatio: sr });
   for (const era of ATLAS_ERAS) {
     const isHov = hoveredEra === era.id;
@@ -44,7 +44,7 @@ export function drawLevel1(ctx, ATLAS_ERAS, hoveredEra, sr) {
   if (sr >= 0.5) drawAtlasTitle({ ctx, title: '人类历史知识图谱', subtitle: '点击时代深入探索 · 滚轮缩放 · 拖拽平移', scaleRatio: sr });
 }
 
-export function drawLevel2(ctx, activeEra, hoveredTopic, sr) {
+function drawLevel2(ctx, activeEra, hoveredTopic, sr) {
   if (!activeEra) return;
   drawConnections({ ctx, items: activeEra.topics, color: activeEra.hue, scaleRatio: sr });
   for (const t of activeEra.topics) {
@@ -65,7 +65,7 @@ export function drawLevel2(ctx, activeEra, hoveredTopic, sr) {
   if (sr >= 0.5) drawAtlasTitle({ ctx, title: activeEra.name, subtitle: '点击主题查看场景 · 点空白处返回 · Esc 返回', scaleRatio: sr });
 }
 
-export function drawMinimap(ctx, W, H, zoom, pan, level, ATLAS_ERAS, activeEra, sr) {
+function drawMinimap(ctx, W, H, zoom, pan, level, ATLAS_ERAS, activeEra, sr) {
   if (zoom <= 1.2) return;
   const mmW = 120, mmH = 65, mmX = W - mmW - 12, mmY = 12;
   ctx.save();

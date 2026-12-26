@@ -13,7 +13,7 @@ import { CrossDomainToggle } from "./CrossDomainToggle";
 import { ZoomControls } from "./ZoomControls";
 import { GraphSearch } from "./GraphSearch";
 import { PathFinder } from "./PathFinder";
-import type { SearchMatchField, GroupedSearchResult } from "./GraphSearch";
+import type { GroupedSearchResult } from "./GraphSearch";
 import type { GraphNode as FullGraphNode } from "../data/types";
 import type { ThoughtTour } from "../data/thought-tours";
 import { KNOWLEDGE_LEVELS, type KnowledgeLevel } from "@/lib/knowledge-levels";
@@ -23,8 +23,7 @@ import type { CuratedLearningPath } from "../data/curated-learning-paths";
 import type { KnowledgeFrontierStatus, KnowledgeFrontierSummary } from "@/lib/knowledge-frontier";
 import { LearningFrontierFilter } from "./LearningFrontierFilter";
 
-export type { SearchMatchField, GroupedSearchResult };
-export type { FullGraphNode as GraphNode };
+export type { GroupedSearchResult };
 
 type GraphFilterBarProps = {
   activeDomains: Set<string>;

@@ -1,6 +1,6 @@
 import type { ArticlePlate, PlateMedia } from "./types";
 
-export type PlateStep = ArticlePlate["steps"][number];
+type PlateStep = ArticlePlate["steps"][number];
 
 export function pairs(
   title: string,

@@ -25,7 +25,7 @@ import { SPECIES_NODES } from "./species-nodes";
 import { ERA_NODES, SCIENTIST_NODES, EXTINCTION_NODES, OXYGEN_STRESS_NODE } from "./other-nodes";
 
 export { SPECIES_NODES } from "./species-nodes";
-export { ERA_NODES, SCIENTIST_NODES, EXTINCTION_NODES } from "./other-nodes";
+export { EXTINCTION_NODES } from "./other-nodes";
 export { LIFESCIENCE_EDGES } from "./edges";
 
 export const LIFESCIENCE_NODES: LifeScienceNode[] = [

@@ -4,8 +4,6 @@ import { MESOZOIC_SPECIES } from "./mesozoic";
 import { CENOZOIC_MODERN_SPECIES } from "./cenozoic-modern";
 import type { Species } from "./types";
 
-export type { Species } from "./types";
-
 const SPECIES: Species[] = [
   ...ANCIENT_SPECIES,
   ...PALEOZOIC_SPECIES,

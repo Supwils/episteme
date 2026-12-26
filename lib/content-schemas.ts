@@ -18,7 +18,7 @@ const dateString = z.union([
  * claims; `furtherReading` = recommended-but-not-load-bearing reading. Keeping
  * them separate is what fixes the historical 参考文献/延伸阅读 conflation.
  */
-export const CitationSchema = z.object({
+const CitationSchema = z.object({
   title: z.string().min(1, "citation title is required"),
   author: z.string().optional(),
   publisher: z.string().optional(),
@@ -28,8 +28,6 @@ export const CitationSchema = z.object({
   type: z.enum(["book", "paper", "report", "standard", "primary", "web"]).optional(),
   note: z.string().optional(),
 });
-
-export type Citation = z.infer<typeof CitationSchema>;
 
 const BaseFrontmatter = z.object({
   summary: z.string().optional(),

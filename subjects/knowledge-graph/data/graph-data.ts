@@ -43,8 +43,6 @@ import { BACKLINKS_INDEX } from "@/lib/backlinks-index";
 import { lifeScienceGraphArticleHref } from "@/lib/life-science-graph-article";
 import type { GraphNode, GraphEdge } from "./types";
 
-export type { GraphNode, GraphEdge } from "./types";
-
 const EDGE_TYPE_MAP: Record<string, GraphEdge["type"]> = {
   "adjacent-tier": "hierarchy",
   "era-species": "hierarchy",

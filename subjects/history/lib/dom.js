@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 
-export function $(sel, ctx = document) {
+function $(sel, ctx = document) {
   return ctx.querySelector(sel);
 }
 

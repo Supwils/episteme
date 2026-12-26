@@ -13,7 +13,7 @@ import { economics, law, politicalScience, sociology } from "./society";
 import { uncharted } from "./uncharted";
 import type { PlateGenerator, PlateStroke } from "./draw";
 
-export { PLATE_HEIGHT, PLATE_WIDTH, type PlateStroke, type StrokeRole } from "./draw";
+export { PLATE_HEIGHT, PLATE_WIDTH, type StrokeRole } from "./draw";
 
 export const PLATE_GENERATORS: Record<SealDomain, PlateGenerator> = {
   "universe-physics": physics,

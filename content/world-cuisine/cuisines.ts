@@ -46,7 +46,7 @@ export const REGIONS = [
   },
 ] as const;
 
-export type CuisineRegion = (typeof REGIONS)[number]["slug"];
+type CuisineRegion = (typeof REGIONS)[number]["slug"];
 
 interface Cuisine {
   slug: string;

@@ -8,22 +8,22 @@ export const FOOD_REFERENCE: CuisineSource = {
   href: "https://doi.org/10.1093/acref/9780199677337.001.0001",
 };
 
-export const CHINA_REFERENCE: CuisineSource = {
+const CHINA_REFERENCE: CuisineSource = {
   title: "E. N. Anderson《The Food of China》，耶鲁大学出版社，1988",
   href: "https://yalebooks.yale.edu/book/9780300047394/the-food-of-china/",
 };
 
-export const CHINA_CUISINES: CuisineSource = {
+const CHINA_CUISINES: CuisineSource = {
   title: "中国国务院新闻办公室，Eight Major Chinese Cuisines（八大菜系）",
   href: "https://english.scio.gov.cn/featured/chinakeywords/2024-08/30/content_117397262.htm",
 };
 
-export const JAPAN_REFERENCE: CuisineSource = {
+const JAPAN_REFERENCE: CuisineSource = {
   title: "日本农林水产省《Our Regional Cuisines》地方料理数据库",
   href: "https://www.maff.go.jp/e/policies/market/k_ryouri/index.html",
 };
 
-export const TAMIL_REFERENCE: CuisineSource = {
+const TAMIL_REFERENCE: CuisineSource = {
   title: "印度旅游部，金奈地方饮食指南",
   href: "https://www.incredibleindia.gov.in/en/tamil-nadu/chennai/a-foodies-guide-to-trying-local",
 };
