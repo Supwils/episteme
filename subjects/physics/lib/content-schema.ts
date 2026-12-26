@@ -14,7 +14,7 @@ import { TIER_ORDER, type AnyTierId } from "./tier";
  *   • per-tier marker id uniqueness
  *   • absolute URLs on sources
  *
- * Used by `content-schema.test.ts` and `scripts/lint-content.mjs`.
+ * Used by `content-schema.test.ts`.
  */
 
 const ALL_TIER_IDS = [...TIER_ORDER, ...PHYSICS_TIER_ORDER] as const;
