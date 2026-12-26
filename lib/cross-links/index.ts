@@ -12,8 +12,6 @@ import { LINKS_COSMOLOGY } from "./links-cosmology";
 import { LINKS_ECONOMICS } from "./links-economics";
 import { LINKS_PSYCHOLOGY } from "./links-psychology";
 
-export type { DomainApp, CrossLink } from "./types";
-
 export const CROSS_LINKS: CrossLink[] = [
   ...LINKS_PHILOSOPHY_HISTORY_PHYSICS,
   ...LINKS_LIFE_SCIENCE,

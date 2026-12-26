@@ -3,7 +3,6 @@ import { takeInlineSegment } from "./inline-segments";
 import type { Footnotes } from "./footnotes";
 
 export { extractFootnotes, footnoteReturnAnchors, type Footnotes } from "./footnotes";
-export { KATEX_OPTIONS } from "./katex-options";
 
 /**
  * Inline markdown for article prose: math, emphasis, code, wiki-links, links,

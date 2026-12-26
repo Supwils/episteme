@@ -3,7 +3,6 @@ export type {
   RenderEdge,
   RenderGuide,
   RenderConfig,
-  Transform,
   InteractionCallbacks,
   ViewBounds,
   HighlightState,

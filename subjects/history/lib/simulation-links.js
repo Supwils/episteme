@@ -12,7 +12,3 @@ const SIMULATION_MAP = {
 export function getSimulationId(eventTitle) {
   return SIMULATION_MAP[eventTitle] || null;
 }
-
-export function hasSimulation(eventTitle) {
-  return eventTitle in SIMULATION_MAP;
-}

@@ -3,12 +3,7 @@ import { CONFLUENCE_MULTIPARENT_RELATIONS } from "./confluence-prerequisite-rele
 import type { ReviewedLearningRelation } from "./learning-relation-types";
 
 export { FRONTIER_FOUNDATION_NODES } from "./frontier-foundation-nodes";
-export type {
-  LearningRelationEvidenceKind,
-  LearningRelationEvidenceReference,
-  LearningRelationRole,
-  ReviewedLearningRelation,
-} from "./learning-relation-types";
+export type { LearningRelationRole, ReviewedLearningRelation } from "./learning-relation-types";
 
 const REVIEWED_AT = "2026-07-13" as const;
 const FOUNDATION_RELEASE_ID = "frontier-foundations-v1";

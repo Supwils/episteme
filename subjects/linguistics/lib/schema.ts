@@ -37,5 +37,3 @@ export const LinguisticsArticleSchema = z.object({
     ])
     .optional(),
 });
-
-export type LinguisticsArticleFrontmatter = z.infer<typeof LinguisticsArticleSchema>;

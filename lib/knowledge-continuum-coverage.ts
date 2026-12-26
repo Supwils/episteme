@@ -18,13 +18,10 @@ import {
 } from "@/lib/knowledge-continuum-coverage-meta";
 
 export type {
-  CoverageBridge,
   CoverageBridgeTransition,
   CoverageDomainId,
   CoverageEvidenceMode,
-  CoverageLevelCounts,
   CoverageReference,
-  CoverageStatus,
   DomainCoverageRow,
   EvidenceCoverageRow,
   KnowledgeCoverageSnapshot,
