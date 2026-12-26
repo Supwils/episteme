@@ -17,14 +17,6 @@ export function getAllSpecies(): Species[] {
   return SPECIES;
 }
 
-export function getSpeciesByEra(era: string): Species[] {
-  return SPECIES.filter((s) => s.era === era);
-}
-
-export function getSpeciesByType(kingdom: string): Species[] {
-  return SPECIES.filter((s) => s.taxonomy.kingdom === kingdom);
-}
-
 export function getSpeciesById(id: string): Species | undefined {
   return SPECIES.find((s) => s.id === id);
 }

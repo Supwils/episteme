@@ -7,8 +7,6 @@
 
 export type HandwrittenTheme = "night" | "day";
 
-export const HW_THEMES: readonly HandwrittenTheme[] = ["night", "day"] as const;
-
 export function nextHwTheme(t: HandwrittenTheme): HandwrittenTheme {
   return t === "night" ? "day" : "night";
 }

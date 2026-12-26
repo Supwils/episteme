@@ -1,5 +1,3 @@
-import { fromMeters, type DistanceUnit } from "./coords";
-
 const SUPERSCRIPT_DIGITS: Record<string, string> = {
   "-": "⁻",
   "0": "⁰",
@@ -38,15 +36,6 @@ export function formatNumber(value: number, precision = 2): string {
     minimumFractionDigits: 0,
     maximumFractionDigits: precision,
   });
-}
-
-export function formatDistance(
-  meters: number,
-  unit: DistanceUnit,
-  opts: { precision?: number } = {},
-): string {
-  const { precision = 2 } = opts;
-  return `${formatNumber(fromMeters(meters, unit), precision)} ${unit}`;
 }
 
 /**

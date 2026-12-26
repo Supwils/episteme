@@ -1,4 +1,3 @@
-import type { Citation } from "./content-schemas";
 import { splitMarkdownFences } from "./markdown-fences";
 import { parseHeadingLine } from "./markdown-heading";
 import { MARKDOWN_LINK_TARGET } from "./markdown-link";
@@ -57,15 +56,4 @@ function stripInline(text: string): string {
  */
 export function bibliographyToJsonLd(content: string): string[] {
   return extractBibliography(content);
-}
-
-/** Render a structured frontmatter Citation into a single display line. */
-export function formatCitation(c: Citation): string {
-  const parts: string[] = [];
-  if (c.author) parts.push(c.author);
-  if (c.year !== undefined) parts.push(`(${c.year})`);
-  parts.push(c.title);
-  if (c.publisher) parts.push(c.publisher);
-  if (c.doi) parts.push(`DOI: ${c.doi}`);
-  return parts.filter(Boolean).join(". ");
 }

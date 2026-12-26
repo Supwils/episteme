@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { extractBibliography, bibliographyToJsonLd, formatCitation } from "../citations";
+import { extractBibliography, bibliographyToJsonLd } from "../citations";
 
 describe("extractBibliography", () => {
   it("pulls numbered entries from a 参考文献 section", () => {
@@ -94,25 +94,5 @@ describe("extractBibliography", () => {
       "DOI:10.1016/0005-1098(83)90046-8，用于技能保持与异常接管的原始论证。",
       "DOI；作者全文。",
     ]);
-  });
-});
-
-describe("formatCitation", () => {
-  it("composes author, year, title, publisher, doi", () => {
-    expect(
-      formatCitation({
-        author: "Riess, A.",
-        year: 2022,
-        title: "A Comprehensive Measurement of H0",
-        publisher: "ApJL",
-        doi: "10.3847/2041-8213/ac5c5b",
-      })
-    ).toBe(
-      "Riess, A.. (2022). A Comprehensive Measurement of H0. ApJL. DOI: 10.3847/2041-8213/ac5c5b"
-    );
-  });
-
-  it("works with only a title", () => {
-    expect(formatCitation({ title: "Just a book" })).toBe("Just a book");
   });
 });

@@ -5,11 +5,6 @@ const LOW_FPS_THRESHOLD_DESKTOP = 45;
 const LOW_FPS_THRESHOLD_MOBILE = 24;
 const CONSECUTIVE_FRAMES_BEFORE_DEGRADE = 60;
 
-type PerfMonitor = {
-  startMonitoring: () => void;
-  stopMonitoring: () => void;
-};
-
 let rafId: number | null = null;
 let degraded = false;
 let lowFrameCount = 0;
@@ -65,13 +60,6 @@ function degradeQuality() {
  * 4. Post-processing → Vignette only
  * 5. Show toast notification
  */
-export function usePerfMonitor(): PerfMonitor {
-  return {
-    startMonitoring,
-    stopMonitoring,
-  };
-}
-
 export function startMonitoring() {
   if (typeof requestAnimationFrame === "undefined") return;
   if (rafId !== null) return;

@@ -1,5 +1,4 @@
 import { calendarDateString, calendarDay, calendarSeed } from "./calendar-day";
-import { formatDisplayDate, getWeekday } from "./daily-date";
 export { formatDisplayDate, getWeekday } from "./daily-date";
 import { HISTORY_TODAY } from "./daily-history";
 import { PHYSICS_TODAY } from "./daily-physics";
@@ -241,46 +240,6 @@ export function getDailySelected(date?: Date, seedOffset = 0): DailySelected {
     fact,
     onThisDay,
   };
-}
-
-export function buildShareText(daily: DailySelected): string {
-  const displayDate = formatDisplayDate(daily.date);
-  const weekday = getWeekday(daily.date);
-
-  const lines = [
-    `📚 每日知识 · ${displayDate} ${weekday}`,
-    "",
-    `🔬 物理：${daily.physics.title}`,
-    `📜 历史：${daily.history.title}`,
-    `💭 哲学：${daily.philosophy.title}`,
-    `📊 经济：${daily.economics.title}`,
-    `🧠 心理：${daily.psychology.title}`,
-    `📐 数学：${daily.mathematics.title}`,
-    `🧬 生命：${daily.lifeScience.title}`,
-    `🌌 宇宙：${daily.cosmology.title}`,
-    `💻 计算机：${daily.computerScience.title}`,
-    `⚖️ 政治：${daily.politicalScience.title}`,
-    `🌍 地球科学：${daily.earthScience.title}`,
-    `⚕️ 医学：${daily.medicine.title}`,
-    `⚗️ 化学：${daily.chemistry.title}`,
-    `🏙 社会学：${daily.sociology.title}`,
-    `💬 语言学：${daily.linguistics.title}`,
-    `📑 法学：${daily.law.title}`,
-    `🎨 艺术：${daily.arts.title}`,
-    `📖 文学：${daily.literature.title}`,
-    `◎ 宗教：${daily.religion.title}`,
-    `🔧 工程：${daily.engineering.title}`,
-    `▤ 教育学：${daily.education.title}`,
-    `⚭ 人类学：${daily.anthropology.title}`,
-    "",
-    `❓ 今日一问：${daily.question}`,
-    "",
-    `💡 ${daily.fact}`,
-    "",
-    `— Episteme · 格致`,
-  ];
-
-  return lines.join("\n");
 }
 
 export { simpleHash };

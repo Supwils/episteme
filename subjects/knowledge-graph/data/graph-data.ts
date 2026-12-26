@@ -354,25 +354,3 @@ export const ALL_NODES: GraphNode[] = annotateCognitiveMetadata(
 export function getNodeById(id: string): GraphNode | undefined {
   return ALL_NODES.find((n) => n.id === id);
 }
-
-export function getNodesByDomain(domain: GraphNode["domain"]): GraphNode[] {
-  return ALL_NODES.filter((n) => n.domain === domain);
-}
-
-export function getNodesByType(type: GraphNode["type"]): GraphNode[] {
-  return ALL_NODES.filter((n) => n.type === type);
-}
-
-export function getEdgesForNode(nodeId: string): GraphEdge[] {
-  return ALL_EDGES.filter((e) => e.source === nodeId || e.target === nodeId);
-}
-
-export function getConnectedNodes(nodeId: string): GraphNode[] {
-  const edges = getEdgesForNode(nodeId);
-  const connectedIds = new Set<string>();
-  for (const edge of edges) {
-    if (edge.source === nodeId) connectedIds.add(edge.target);
-    if (edge.target === nodeId) connectedIds.add(edge.source);
-  }
-  return ALL_NODES.filter((n) => connectedIds.has(n.id));
-}

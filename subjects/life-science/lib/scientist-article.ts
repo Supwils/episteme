@@ -24,7 +24,3 @@ export function getScientistArticle(id: string): ScientistArticle | null {
   if (!article || !article.body) return null;
   return article;
 }
-
-export function getScientistArticleBody(id: string): string | null {
-  return getScientistArticle(id)?.body ?? null;
-}

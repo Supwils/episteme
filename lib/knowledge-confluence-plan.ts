@@ -5,7 +5,6 @@ import {
 } from "@/lib/knowledge-learning-plan";
 import {
   KNOWLEDGE_CONFLUENCE_PLAN_LEVELS,
-  KNOWLEDGE_CONFLUENCE_ROLE_META,
   type KnowledgeConfluence,
   type KnowledgeConfluencePlan,
   type KnowledgeConfluencePlanStep,
@@ -69,10 +68,6 @@ export function buildKnowledgeConfluencePlan(
 export function describeConfluencePlan(minutes: LearningPlanMinutes): string {
   const levels = KNOWLEDGE_CONFLUENCE_PLAN_LEVELS[minutes].map((level) => `L${level}`).join("、");
   return `${levels} 路线检查点 + L5 汇流综合`;
-}
-
-export function confluenceRoleLabel(role: keyof typeof KNOWLEDGE_CONFLUENCE_ROLE_META): string {
-  return KNOWLEDGE_CONFLUENCE_ROLE_META[role].label;
 }
 
 export function buildKnowledgeConfluenceGraphHref(

@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDistance, formatNumber, formatScaleMeters, toSuperscript } from "./format";
-import { METERS_PER_AU, METERS_PER_LY } from "./coords";
+import { formatNumber, formatScaleMeters, toSuperscript } from "./format";
 
 describe("toSuperscript", () => {
   it("maps digits and minus to Unicode superscripts", () => {
@@ -27,16 +26,6 @@ describe("formatNumber", () => {
   it("handles non-finite input gracefully", () => {
     expect(formatNumber(NaN)).toBe("—");
     expect(formatNumber(Infinity)).toBe("—");
-  });
-});
-
-describe("formatDistance", () => {
-  it("formats 1 AU in AU", () => {
-    expect(formatDistance(METERS_PER_AU, "AU")).toBe("1 AU");
-  });
-
-  it("formats 4.24 ly in ly (Proxima Centauri)", () => {
-    expect(formatDistance(4.24 * METERS_PER_LY, "ly")).toBe("4.24 ly");
   });
 });
 

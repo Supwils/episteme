@@ -106,10 +106,6 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
-export function readMentalHealthComparisonRecord(): MentalHealthComparisonRecord | null {
-  return recordSnapshot;
-}
-
 export function useMentalHealthComparisonRecord(): MentalHealthComparisonRecord | null {
   return useSyncExternalStore(
     subscribe,

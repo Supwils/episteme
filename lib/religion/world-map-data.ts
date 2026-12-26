@@ -123,7 +123,3 @@ export const TRADITION_NODES: readonly TraditionNode[] = [
 export function traditionsInEpoch(epoch: EpochId) {
   return TRADITION_NODES.filter((node) => node.epoch === epoch);
 }
-
-export function traditionById(id: string) {
-  return TRADITION_NODES.find((node) => node.id === id);
-}

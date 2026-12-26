@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getAllSpecies, getSpeciesById, getSpeciesByEra } from "../species";
+import { getAllSpecies, getSpeciesById } from "../species";
 import { getAllScientists, getScientistById } from "../scientists";
 import { getAllExtinctions, getExtinctionById } from "../extinctions";
 import { getAllTimelineEvents, getTimelineEventById } from "../timeline-events";
@@ -74,20 +74,6 @@ describe("life-science data access", () => {
 
     it("returns undefined for an invalid ID", () => {
       expect(getSpeciesById("nonexistent-id")).toBeUndefined();
-    });
-  });
-
-  describe("getSpeciesByEra", () => {
-    it("returns species matching the given era", () => {
-      const ancient = getSpeciesByEra("太古宙");
-      expect(ancient.length).toBeGreaterThan(0);
-      for (const s of ancient) {
-        expect(s.era).toBe("太古宙");
-      }
-    });
-
-    it("returns empty array for non-existent era", () => {
-      expect(getSpeciesByEra("不存在的纪元")).toEqual([]);
     });
   });
 

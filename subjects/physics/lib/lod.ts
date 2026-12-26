@@ -1,42 +1,4 @@
-import { useFrame } from "@react-three/fiber";
-import { useRef } from "react";
-import type { Vector3 } from "three";
-import { useUiStore } from "@/subjects/physics/store/useUiStore";
 import type { QualityTier } from "@/subjects/physics/lib/quality";
-
-/**
- * LOD level selector based on camera distance.
- * Returns a detail level index (0 = highest detail) based on
- * the current camera distance relative to configured thresholds.
- *
- * Thresholds should be sorted ascending. The returned index maps to:
- *   0 — distance < thresholds[0]
- *   1 — thresholds[0] ≤ distance < thresholds[1]
- *   …
- *   N — distance ≥ thresholds[N-1]
- *
- * Runs inside the R3F render loop via useFrame so it never triggers
- * React re-renders; consumers read the ref directly.
- */
-export function useLOD(
-  thresholds: number[],
-  referencePoint?: Vector3
-): { readonly current: number } {
-  const level = useRef(0);
-
-  useFrame(({ camera }) => {
-    const d = referencePoint
-      ? camera.position.distanceTo(referencePoint)
-      : camera.position.length();
-    let idx = 0;
-    while (idx < thresholds.length && d >= thresholds[idx]!) {
-      idx++;
-    }
-    level.current = idx;
-  });
-
-  return level;
-}
 
 /**
  * Particle count multiplier based on quality tier.
@@ -94,15 +56,4 @@ export function subsample1(arr: Float32Array, scale: number): Float32Array {
     out[i] = arr[Math.floor(i * stride)]!;
   }
   return out;
-}
-
-/**
- * Hook that returns the current particle scale factor based on quality tier.
- * Uses a ref internally so it never triggers React re-renders.
- */
-export function useParticleScale(): { readonly current: number } {
-  const scale = useRef(1);
-  const qualityTier = useUiStore((s) => s.qualityTier);
-  scale.current = getParticleScale(qualityTier);
-  return scale;
 }

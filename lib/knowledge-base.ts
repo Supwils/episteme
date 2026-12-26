@@ -163,14 +163,3 @@ export function getArticleBySlug(slug: string): KBArticleFull | null {
   if (!parsed) return null;
   return { ...buildArticle(relPath, parsed), slug, content: parsed.content };
 }
-
-export function getArticlesByEra(): Map<string, KBArticle[]> {
-  const all = getAllArticles();
-  const grouped = new Map<string, KBArticle[]>();
-  for (const article of all) {
-    const existing = grouped.get(article.era) ?? [];
-    existing.push(article);
-    grouped.set(article.era, existing);
-  }
-  return grouped;
-}

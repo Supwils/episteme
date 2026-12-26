@@ -49,20 +49,3 @@ export function getConceptsByField(): Record<string, Concept[]> {
   }
   return grouped;
 }
-
-const FIELD_ORDER = ["形而上学", "认识论", "伦理学", "美学", "政治哲学", "逻辑学"];
-
-export function getOrderedFields(): string[] {
-  const grouped = getConceptsByField();
-  const known = FIELD_ORDER.filter((f) => f in grouped);
-  const extra = Object.keys(grouped).filter((f) => !FIELD_ORDER.includes(f));
-  return [...known, ...extra];
-}
-
-export function buildConceptSlugByTitleMap(): Map<string, string> {
-  const map = new Map<string, string>();
-  for (const concept of getAllConcepts()) {
-    map.set(concept.title, concept.slug);
-  }
-  return map;
-}

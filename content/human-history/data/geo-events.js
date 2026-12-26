@@ -194,9 +194,3 @@ export const GEO_EVENTS = [
   { year: 2060, title: '核聚变商业化', region: 'global', era: 'future', lng: 13, lat: 44, cat: 'science' },
   { year: 2100, title: '星际文明', region: 'global', era: 'future', lng: -81, lat: 29, cat: 'science' },
 ];
-
-export function projectGeo(lng, lat, W, H) {
-  const x = ((lng + 180) / 360) * W;
-  const y = ((90 - lat) / 180) * H;
-  return { x, y };
-}

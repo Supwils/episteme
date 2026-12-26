@@ -8,7 +8,6 @@ import {
   inferSectionFromTier,
   sectionSupportsView,
   tierFromRoutePath,
-  viewModesForSection,
 } from "./section";
 
 describe("getSectionFromPath", () => {
@@ -63,9 +62,8 @@ describe("getSectionConfig", () => {
   });
 });
 
-describe("viewModesForSection / sectionSupportsView", () => {
+describe("sectionSupportsView", () => {
   it("physics does not support 3d", () => {
-    expect(viewModesForSection("physics")).toEqual(["handwritten"]);
     expect(sectionSupportsView("physics", "3d")).toBe(false);
     expect(sectionSupportsView("physics", "handwritten")).toBe(true);
   });

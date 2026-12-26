@@ -82,7 +82,3 @@ const ERAS: GeologicalEra[] = [
 export function getAllEras(): GeologicalEra[] {
   return ERAS;
 }
-
-export function getEraById(id: string): GeologicalEra | undefined {
-  return ERAS.find((era) => era.id === id);
-}

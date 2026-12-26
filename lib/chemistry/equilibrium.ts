@@ -3,7 +3,6 @@
 export const QUOTIENT_MIN = 0.1;
 export const QUOTIENT_MAX = 10;
 export const QUOTIENT_STEP = 0.1;
-export const QUOTIENT_DEFAULT = 1;
 
 /** |ln(Q/K)| inside this band is equilibrium, not a direction. */
 export const LN_EQUILIBRIUM = 1e-9;

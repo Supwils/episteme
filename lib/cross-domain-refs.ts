@@ -5,8 +5,5 @@ export {
   DOMAIN_ROUTES,
   CROSS_REFERENCES,
   getCrossReferences,
-  getOutgoingReferences,
-  getIncomingReferences,
-  getRelatedDomains,
   resolveReference,
 } from "./cross-domain-refs/index";

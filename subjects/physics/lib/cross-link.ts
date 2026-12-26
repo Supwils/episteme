@@ -39,11 +39,6 @@ export function parseCrossLink(value: string): CrossLink | null {
   return { tier: tier as AnyTierId, rest };
 }
 
-/** Convenience predicate: does the value contain a tier id? */
-export function hasCrossLink(value: string): boolean {
-  return parseCrossLink(value) !== null;
-}
-
 /** Section the tier belongs to — universe or physics. */
 export function tierSection(tier: AnyTierId): "universe" | "physics" {
   return isPhysicsTierId(tier) ? "physics" : "universe";

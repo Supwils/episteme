@@ -20,4 +20,3 @@ interface Lesson {
 }
 
 export const LESSONS: Lesson[];
-export const LESSON_THEMES: Pick<Lesson, "id" | "title" | "subtitle" | "icon" | "color">[];

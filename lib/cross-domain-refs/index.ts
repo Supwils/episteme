@@ -43,23 +43,6 @@ export function getCrossReferences(domain: Domain, id: string): CrossReference[]
   );
 }
 
-export function getOutgoingReferences(domain: Domain, id: string): CrossReference[] {
-  return CROSS_REFERENCES.filter((ref) => ref.fromDomain === domain && ref.fromId === id);
-}
-
-export function getIncomingReferences(domain: Domain, id: string): CrossReference[] {
-  return CROSS_REFERENCES.filter((ref) => ref.toDomain === domain && ref.toId === id);
-}
-
-export function getRelatedDomains(domain: Domain): Domain[] {
-  const related = new Set<Domain>();
-  for (const ref of CROSS_REFERENCES) {
-    if (ref.fromDomain === domain) related.add(ref.toDomain);
-    if (ref.toDomain === domain) related.add(ref.fromDomain);
-  }
-  return [...related];
-}
-
 export function resolveReference(
   ref: CrossReference,
   currentDomain: Domain

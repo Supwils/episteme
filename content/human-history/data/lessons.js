@@ -433,10 +433,3 @@ export const LESSONS = [
   },
 ];
 
-export const LESSON_THEMES = LESSONS.map(l => ({
-  id: l.id,
-  title: l.title,
-  subtitle: l.subtitle,
-  icon: l.icon,
-  color: l.color,
-}));

@@ -25,7 +25,7 @@ const DEFAULT_SCALE = 380;
 
 export function projectToSvg(
   position: Vec3,
-  options: { projection?: Projection; scale?: number } = {},
+  options: { projection?: Projection; scale?: number } = {}
 ): Projected {
   const projection = options.projection ?? "orthographic";
   const scale = options.scale ?? DEFAULT_SCALE;
@@ -46,15 +46,6 @@ export function projectToSvg(
   }
 
   return { x: px * scale, y: pz * scale, depth: py };
-}
-
-/**
- * Depth-to-opacity ramp: objects closer to camera (y > 0) get full
- * opacity, those behind fade. Used to give the otherwise flat 2D
- * projection a faint sense of fore-/background.
- */
-export function depthToOpacity(depth: number, range = 1): number {
-  return 0.55 + 0.45 * Math.tanh(depth / range);
 }
 
 /** Per-tier default projection — most tiers use orthographic but T0/T5 use polar. */
@@ -91,12 +82,4 @@ export function projectForTier(tier: TierId, position: Vec3): Projected {
 export function hash01(seed: number): number {
   const s = Math.sin(seed * 9301.0 + 49297.0) * 233280.0;
   return s - Math.floor(s);
-}
-
-/** Wrap an angle to [-π, π] for sorting on a disc. */
-export function wrapAngle(a: number): number {
-  let x = a;
-  while (x > Math.PI) x -= 2 * Math.PI;
-  while (x < -Math.PI) x += 2 * Math.PI;
-  return x;
 }

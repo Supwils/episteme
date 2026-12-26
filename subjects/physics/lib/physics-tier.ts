@@ -111,33 +111,6 @@ export const PHYSICS_TIER_ROUTES: Record<PhysicsTierId, string> = {
   P8: "frontier",
 };
 
-const ROUTE_TO_PHYSICS_TIER: Map<string, PhysicsTierId> = new Map(
-  (Object.entries(PHYSICS_TIER_ROUTES) as Array<[PhysicsTierId, string]>).map(([tier, slug]) => [
-    slug,
-    tier,
-  ]),
-);
-
-export function physicsTierFromSlug(slug: string): PhysicsTierId | null {
-  return ROUTE_TO_PHYSICS_TIER.get(slug) ?? null;
-}
-
-export function physicsTierIndex(id: PhysicsTierId): number {
-  return PHYSICS_TIER_ORDER.indexOf(id);
-}
-
-export function nextPhysicsTier(id: PhysicsTierId): PhysicsTierId | null {
-  const i = physicsTierIndex(id);
-  return i < 0 || i === PHYSICS_TIER_ORDER.length - 1
-    ? null
-    : (PHYSICS_TIER_ORDER[i + 1] as PhysicsTierId);
-}
-
-export function prevPhysicsTier(id: PhysicsTierId): PhysicsTierId | null {
-  const i = physicsTierIndex(id);
-  return i <= 0 ? null : (PHYSICS_TIER_ORDER[i - 1] as PhysicsTierId);
-}
-
 /**
  * Physics has no 3D camera, so every tier transition is a cross-fade
  * regardless of distance. Kept signature-compatible with the universe

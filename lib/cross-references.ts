@@ -58,10 +58,6 @@ export function findBySlug(slug: string): ContentItem | undefined {
   return getAllContent().find((item) => item.slug === slug);
 }
 
-export function findByTitle(title: string): ContentItem | undefined {
-  return getAllContent().find((item) => item.title === title || item.slug === title);
-}
-
 function matchRelated(rel: string, item: ContentItem): boolean {
   return (
     rel === item.title || rel === item.slug || item.title.includes(rel) || rel.includes(item.title)
@@ -99,10 +95,6 @@ export function getItemsByCategory(items: ContentItem[]): Record<ContentCategory
 
 export function getCategoryLabel(category: ContentCategory): string {
   return CATEGORY_LABELS[category];
-}
-
-export function getCategoryRoute(category: ContentCategory): string {
-  return CATEGORY_ROUTES[category];
 }
 
 export function getItemUrl(item: ContentItem): string {

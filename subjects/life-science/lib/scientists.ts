@@ -256,7 +256,3 @@ export function getAllScientists(): Scientist[] {
 export function getScientistById(id: string): Scientist | undefined {
   return SCIENTISTS.find((s) => s.id === id);
 }
-
-export function getScientistsByEra(era: string): Scientist[] {
-  return SCIENTISTS.filter((s) => s.era === era);
-}

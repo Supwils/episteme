@@ -132,10 +132,6 @@ export function inferSectionFromTier(tier: AnyTierId): SectionId {
   return "universe";
 }
 
-export function viewModesForSection(section: SectionId): ViewMode[] {
-  return SECTIONS[section].viewModes;
-}
-
 export function sectionSupportsView(section: SectionId, view: ViewMode): boolean {
   return SECTIONS[section].viewModes.includes(view);
 }
