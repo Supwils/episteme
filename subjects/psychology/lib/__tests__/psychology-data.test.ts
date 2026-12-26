@@ -11,16 +11,12 @@ import {
   getPhenomenonSlugs,
   getAllSchools,
   getSchoolBySlug,
-  getSchoolSlugs,
   getAllDisorders,
   getDisorderBySlug,
-  getDisorderSlugs,
   getAllDebates,
   getDebateBySlug,
-  getDebateSlugs,
   getAllDialogues,
   getDialogueBySlug,
-  getDialogueSlugs,
 } from "../mdx";
 
 describe("psychology data access", () => {

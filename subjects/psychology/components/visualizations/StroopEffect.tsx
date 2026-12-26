@@ -25,15 +25,6 @@ interface TrialResult {
   congruent: boolean;
 }
 
-function shuffleArray<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j]!, a[i]!];
-  }
-  return a;
-}
-
 function generateTrial(congruent: boolean) {
   const wordIndex = Math.floor(Math.random() * COLORS.length);
   const word = COLORS[wordIndex]!;
@@ -51,13 +42,6 @@ function generateTrial(congruent: boolean) {
 const TRIALS_PER_BLOCK = 8;
 // Digit keys answer a trial: one keystroke for every colour, wherever focus last was.
 const ANSWER_KEYS = COLORS.map((_, index) => String(index + 1));
-
-function hexToRgba(hex: string, alpha: number) {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-}
 
 function InstructionPanel({ onStart }: { onStart: () => void }) {
   const reduce = usePrefersReducedMotion();

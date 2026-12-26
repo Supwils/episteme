@@ -70,15 +70,7 @@ function childIndex(px: number, py: number, mx: number, my: number): Child {
   return (px < mx ? 0 : 1) + (py < my ? 0 : 2);
 }
 
-function childBounds(
-  ci: Child,
-  x: number,
-  y: number,
-  hw: number,
-  hh: number,
-  mx: number,
-  my: number
-): [number, number] {
+function childBounds(ci: Child, x: number, y: number, mx: number, my: number): [number, number] {
   switch (ci) {
     case Child.NW:
       return [x, y];
@@ -125,7 +117,7 @@ function qtInsert(
 
     const eci = childIndex(existing.x, existing.y, mx, my);
     const eChild = acquireQ();
-    const [ex, ey] = childBounds(eci, x, y, hw, hh, mx, my);
+    const [ex, ey] = childBounds(eci, x, y, mx, my);
     eChild.x = ex;
     eChild.y = ey;
     eChild.w = hw;
@@ -142,7 +134,7 @@ function qtInsert(
       qtInsert(eChild, body, bodyIdx, ex, ey, hw, hh, depth + 1);
     } else {
       const nChild = acquireQ();
-      const [nx, ny] = childBounds(nci, x, y, hw, hh, mx, my);
+      const [nx, ny] = childBounds(nci, x, y, mx, my);
       nChild.x = nx;
       nChild.y = ny;
       nChild.w = hw;
@@ -160,14 +152,14 @@ function qtInsert(
   let child = node.children[ci];
   if (!child) {
     child = acquireQ();
-    const [cx, cy] = childBounds(ci, x, y, hw, hh, mx, my);
+    const [cx, cy] = childBounds(ci, x, y, mx, my);
     child.x = cx;
     child.y = cy;
     child.w = hw;
     child.h = hh;
     node.children[ci] = child;
   }
-  const [cx2, cy2] = childBounds(ci, x, y, hw, hh, mx, my);
+  const [cx2, cy2] = childBounds(ci, x, y, mx, my);
   qtInsert(child, body, bodyIdx, cx2, cy2, hw, hh, depth + 1);
 }
 

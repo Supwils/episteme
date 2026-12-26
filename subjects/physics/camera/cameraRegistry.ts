@@ -1,4 +1,3 @@
-import type gsap from "gsap";
 import type { Vector3, Vector3Tuple } from "three";
 import type { TierId } from "@/subjects/physics/lib/tier";
 

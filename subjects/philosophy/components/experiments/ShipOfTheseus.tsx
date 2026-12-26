@@ -90,7 +90,7 @@ export default function ShipOfTheseus() {
               opacity="0.6"
             />
 
-            {planks.map((plank, i) => (
+            {planks.map((plank) => (
               <motion.g
                 key={plank.id}
                 // A replaced plank stays focusable: dropping it from the tab

@@ -1,6 +1,5 @@
 "use client";
 
-import { clsx } from "clsx";
 import { availableScientistArticleHref } from "@/lib/scientist-article-href";
 import type { GraphNode } from "../../data/types";
 import { resolveNodeUrl } from "./constants";

@@ -69,7 +69,7 @@ function buildHelixPoints(
   const usableWidth = width - marginX * 2;
   const step = usableWidth / (pairs.length - 1);
 
-  return pairs.map((pair, i) => {
+  return pairs.map((_, i) => {
     const x = marginX + i * step;
     const phase = (i / pairs.length) * Math.PI * 4 + rotation;
     const y5 = centerY + Math.sin(phase) * amplitude;

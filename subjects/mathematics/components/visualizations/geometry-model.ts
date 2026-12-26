@@ -434,7 +434,6 @@ function generatePythagorasSteps({ uid, makePoint }: GeometryIds): AnimStep[] {
   const a = 120;
   const b = 160;
   const c = Math.sqrt(a * a + b * b);
-  const angleA = Math.atan2(b, a) * (180 / Math.PI);
 
   const A = makePoint(CX - a / 2, CY + b / 2, "A");
   const B = makePoint(CX + a / 2, CY + b / 2, "B");

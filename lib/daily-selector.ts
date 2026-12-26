@@ -16,8 +16,6 @@ import {
   MATH_FACTS,
   LIFE_SCIENCE_FACTS,
   COSMOLOGY_FACTS,
-  ECONOMICS_FACTS,
-  PSYCHOLOGY_FACTS,
   COMPUTER_SCIENCE_FACTS,
   POLITICAL_SCIENCE_FACTS,
   EARTH_SCIENCE_FACTS,
@@ -195,8 +193,6 @@ export function getDailySelected(date?: Date, seedOffset = 0): DailySelected {
     detail: curiosityItem.detail,
     url: curiosityItem.url,
   };
-  const economicsFact = seededSelect(ECONOMICS_FACTS, seed + 10);
-  const psychologyFact = seededSelect(PSYCHOLOGY_FACTS, seed + 11);
 
   const question = seededSelect(DAILY_QUESTIONS, seed + 6);
 

@@ -10,8 +10,6 @@ import {
   RELATION_COLORS,
 } from "../../lib/concept-relationships";
 
-type ConceptNode = (typeof CONCEPT_NODES)[number];
-
 type SimNode = {
   id: string;
   x: number;

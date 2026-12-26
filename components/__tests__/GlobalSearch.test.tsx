@@ -127,7 +127,7 @@ describe("GlobalSearch", () => {
       const articleState = { __NA: true, __PRIVATE_NEXTJS_INTERNALS_TREE: ["article"] };
       if (sameArticle) window.history.replaceState(articleState, "", url);
       let dialogWasOpen: boolean | undefined;
-      const assign = vi.spyOn(window.location, "assign").mockImplementation((href) => {
+      const assign = vi.spyOn(window.location, "assign").mockImplementation(() => {
         dialogWasOpen = Boolean(document.querySelector("dialog[open]"));
         // Model the null state and the browser hiding text directives from Location.
         if (sameArticle) window.history.pushState(null, "", url);

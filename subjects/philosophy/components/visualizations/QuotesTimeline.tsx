@@ -363,17 +363,6 @@ const QUOTES: Quote[] = [
 // Wang Yangming at the end); a timeline must read in date order.
 export const CHRONOLOGICAL_QUOTES: readonly Quote[] = [...QUOTES].sort((a, b) => a.year - b.year);
 
-const ERA_ORDER = [
-  "轴心时代",
-  "古希腊",
-  "伊斯兰黄金时代",
-  "中世纪",
-  "近代",
-  "现代",
-  "当代",
-  "明代",
-] as const;
-
 const ERA_COLORS: Record<string, string> = {
   轴心时代: "#c8a45a",
   古希腊: "#6ad0ff",

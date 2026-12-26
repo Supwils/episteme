@@ -157,7 +157,7 @@ export default function VirtueRadar() {
                 );
               })}
 
-              {VIRTUE_PAIRS.map((virtue, i) => {
+              {VIRTUE_PAIRS.map((_, i) => {
                 const [ux, uy] = polarToCart(i * angleStep, userValues[i]! * RADIUS);
                 return (
                   <motion.circle

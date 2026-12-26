@@ -8,19 +8,14 @@ import {
   getTheorySlugs,
   getAllConcepts,
   getConceptBySlug,
-  getConceptSlugs,
   getAllCaseStudies,
   getCaseStudyBySlug,
-  getCaseStudySlugs,
   getAllSchools,
   getSchoolBySlug,
-  getSchoolSlugs,
   getAllDebates,
   getDebateBySlug,
-  getDebateSlugs,
   getAllDialogues,
   getDialogueBySlug,
-  getDialogueSlugs,
 } from "../mdx";
 import { formatPeriod, orderConceptCategories } from "../constants";
 import { economicsFigureLabel } from "../figure-label";

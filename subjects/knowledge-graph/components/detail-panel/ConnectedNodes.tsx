@@ -1,6 +1,5 @@
 "use client";
 
-import { clsx } from "clsx";
 import type { GraphNode, GraphEdge } from "../../data/types";
 import { DOMAIN_COLORS } from "../../lib/constants";
 import { DOMAIN_META, groupByDomain, buildEdgeMap } from "./constants";

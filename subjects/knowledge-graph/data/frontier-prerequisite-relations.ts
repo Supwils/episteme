@@ -1,6 +1,6 @@
 import type { GraphEdge } from "./types";
 import { CONFLUENCE_MULTIPARENT_RELATIONS } from "./confluence-prerequisite-release";
-import type { LearningRelationRole, ReviewedLearningRelation } from "./learning-relation-types";
+import type { ReviewedLearningRelation } from "./learning-relation-types";
 
 export { FRONTIER_FOUNDATION_NODES } from "./frontier-foundation-nodes";
 export type {

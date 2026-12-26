@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { clsx } from "clsx";
 import type { KnowledgeLevel } from "@/lib/knowledge-levels";
 import { availableScientistArticleHref } from "@/lib/scientist-article-href";
-import type { GraphNode } from "../data/types";
 import type { SpatialDomainSummary } from "../lib/spatial-aggregation";
 import { DOMAIN_COLORS } from "../lib/constants";
 import { DOMAIN_META } from "./detail-panel/constants";

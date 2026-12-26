@@ -30,7 +30,7 @@ export function setupEventHandlers(
   scenePanelRef: React.RefObject<HTMLElement | null>,
   deps: HandlerDeps
 ): () => void {
-  const { draw, markDirty, selectEra, selectTopic, returnToEra, returnToRoot, zoomTo } = deps;
+  const { markDirty, selectEra, selectTopic, returnToEra, returnToRoot, zoomTo } = deps;
 
   function onMove(e: MouseEvent) {
     const pos = getMousePos(canvas, state.pan, state.zoom, e.clientX, e.clientY);

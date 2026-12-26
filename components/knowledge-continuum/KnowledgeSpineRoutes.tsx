@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { KNOWLEDGE_STAGES, type KnowledgeStageId } from "@/lib/knowledge-continuum";
 import type {
   KnowledgeSpineAtlas,

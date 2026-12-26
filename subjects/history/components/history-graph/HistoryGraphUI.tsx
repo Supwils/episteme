@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
-import type { HistoryGraphNode, HistoryGraphEdge, HistoryNodeType } from "../../lib/graph-data";
+import type { HistoryGraphNode, HistoryGraphEdge } from "../../lib/graph-data";
 import { NODE_COLORS, NODE_TYPE_LABELS } from "./constants";
 import { resolveNodeUrl } from "./useHistoryGraphState";
 

@@ -861,9 +861,6 @@ export function PhilosophyTree() {
               const toNode = PHILOSOPHERS.find((p) => p.id === edge.to);
               if (!fromNode || !toNode) return null;
 
-              const fromColor = TRADITION_COLORS[fromNode.tradition];
-              const toColor = TRADITION_COLORS[toNode.tradition];
-
               const dx = toPos.x - fromPos.x;
               const dy = toPos.y - fromPos.y;
               const dist = Math.sqrt(dx * dx + dy * dy) || 1;

@@ -236,8 +236,6 @@ const BOSONS: Particle[] = [
   },
 ];
 
-const ALL_PARTICLES = [...QUARKS, ...LEPTONS, ...BOSONS];
-
 const TYPE_CONFIG: Record<
   ParticleType,
   { label: string; color: string; bg: string; border: string; glow: string }

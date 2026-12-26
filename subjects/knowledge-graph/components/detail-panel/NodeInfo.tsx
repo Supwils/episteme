@@ -1,6 +1,5 @@
 "use client";
 
-import { clsx } from "clsx";
 import { useContext } from "react";
 import type { GraphNode } from "../../data/types";
 import { DOMAIN_META, domainChipStyle } from "./constants";

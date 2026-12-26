@@ -1,4 +1,4 @@
-import type { LayoutConfig, LayoutNode, LayoutEdge } from "./types";
+import type { LayoutConfig, LayoutNode } from "./types";
 import type { QuadNode } from "./quadtree";
 import { buildQuadTree, initQuadTreePool } from "./quadtree";
 

@@ -1,6 +1,6 @@
 import { subjectAccent } from "@/lib/design/domain-accent";
 import { notFound } from "next/navigation";
-import { createFrontier, FRONTIER_DOMAIN_CONFIG, type FrontierDomain } from "@/lib/frontier";
+import { createFrontier, type FrontierDomain } from "@/lib/frontier";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { SidebarCard, SidebarFacts } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
@@ -39,7 +39,6 @@ const CROSS_DOMAINS = new Set<string>([
 ]);
 
 export function FrontierArticleView({ domain, slug }: { domain: FrontierDomain; slug: string }) {
-  const config = FRONTIER_DOMAIN_CONFIG[domain];
   const frontier = createFrontier(domain);
   const article = frontier.getArticleBySlug(slug);
   if (!article) notFound();
