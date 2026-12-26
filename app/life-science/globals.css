@@ -39,31 +39,6 @@
   --color-border-strong: rgba(74, 158, 111, 0.3);
   --color-border-earth: rgba(139, 94, 60, 0.2);
 
-  /* ── Glow / Accent Effects ────────────────────────────────────────── */
-  --glow-green: none;
-  --glow-green-intense: none;
-  --glow-earth: none;
-  --glow-earth-intense: none;
-
-  /* ── Gradients ────────────────────────────────────────────────────── */
-  --gradient-radial-green: radial-gradient(
-    ellipse at center,
-    rgba(74, 158, 111, 0.12) 0%,
-    transparent 70%
-  );
-  --gradient-radial-earth: radial-gradient(
-    ellipse at center,
-    rgba(139, 94, 60, 0.1) 0%,
-    transparent 70%
-  );
-  --gradient-fade-down: linear-gradient(to bottom, transparent 0%, var(--color-bg-deep) 100%);
-  --gradient-fade-up: linear-gradient(to top, transparent 0%, var(--color-bg-deep) 100%);
-  --gradient-green-border: linear-gradient(
-    135deg,
-    rgba(74, 158, 111, 0.3),
-    rgba(139, 94, 60, 0.15)
-  );
-
   /* ── Typography stacks ────────────────────────────────────────────── */
   --font-sans:
     var(--font-space-grotesk), "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
@@ -103,16 +78,12 @@
   --tracking-widest: 0.14em;
 
   /* ── Spacing Scale ────────────────────────────────────────────────── */
-  --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
   --space-sm: 0.75rem;
   --space-md: 1rem;
   --space-lg: 1.5rem;
   --space-xl: 2rem;
   --space-2xl: 3rem;
-  --space-3xl: 4rem;
-  --space-4xl: 6rem;
-  --space-5xl: 8rem;
 
   /* ── Radius ───────────────────────────────────────────────────────── */
   --radius-sm: 4px;
@@ -137,22 +108,8 @@
   --ease-bounce: cubic-bezier(0.68, -0.55, 0.27, 1.55);
 
   /* ── Animation Durations ──────────────────────────────────────────── */
-  --duration-instant: 50ms;
   --duration-fast: 150ms;
-  --duration-normal: 300ms;
   --duration-slow: 500ms;
-  --duration-slower: 800ms;
-  --duration-crawl: 1200ms;
-
-  /* ── Z-Index Scale ────────────────────────────────────────────────── */
-  --z-base: 0;
-  --z-raised: 10;
-  --z-dropdown: 100;
-  --z-sticky: 200;
-  --z-overlay: 300;
-  --z-modal: 400;
-  --z-toast: 500;
-  --z-tooltip: 600;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════

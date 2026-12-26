@@ -94,7 +94,6 @@
   overflow-x: clip;
   min-height: 100vh;
   color-scheme: dark;
-  --article-max-width: 56rem;
 }
 
 /* Notebook (light) — engine/content domains flip to warm paper. Immersive

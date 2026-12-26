@@ -1,18 +1,14 @@
 /* Reading modes (standard/focus/spacious, see ReadingModeControls). Prose
    size and leading live in components/markdown/prose.css (17px / 1.85);
    standard = max-w-[40rem] on .article-reading-surface (~38 CJK chars/line).
-   focus narrows to ~34 chars and dims the page chrome; spacious widens to
-   ~42 chars with a larger face. */
+   focus narrows to ~34 chars; spacious widens to ~42 chars with a larger
+   face. */
 html[data-reading-mode="focus"] .article-reading-surface {
   max-width: 36rem;
 }
 
 html[data-reading-mode="focus"] .article-reading-surface .md-p {
   line-height: 1.95;
-}
-
-html[data-reading-mode="focus"] .article-reading-chrome {
-  opacity: 0.72;
 }
 
 html[data-reading-mode="spacious"] .article-reading-surface {
@@ -429,24 +425,6 @@ body:has(.reading-path-bar--active) .scroll-to-top {
     width var(--duration-base) var(--ease-instrument);
 }
 
-.nav-link-item {
-  font-size: 0.9rem;
-  color: var(--color-fg-muted);
-  transition: color 0.2s;
-  padding: 2px 0;
-  border-radius: 2px;
-}
-
-.nav-link-item:hover,
-.nav-link-item:focus-visible {
-  color: var(--accent);
-}
-
-.nav-link-item:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
@@ -468,22 +446,6 @@ body:has(.reading-path-bar--active) .scroll-to-top {
   to {
     transform: translateY(0);
   }
-}
-
-.nav-link-active {
-  color: var(--accent) !important;
-  position: relative;
-}
-
-.nav-link-active::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 1px;
 }
 
 /* ── Search Trigger ── */
@@ -659,24 +621,6 @@ html.motion-ok [data-reveal]:not(.is-in) {
     opacity: 1 !important;
     transform: none !important;
   }
-}
-
-/* Section list cards enter in a short cascade (CSS-only, mount-time). */
-@keyframes listEnter {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.list-enter {
-  /* `backwards` keeps the hover lift (a normal transform) working afterwards. */
-  animation: listEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: calc(var(--i, 0) * 45ms);
 }
 
 /* ── Article shell ───────────────────────────────────────────────────── */
