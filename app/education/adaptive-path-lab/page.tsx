@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { AdaptivePathLab } from "@/components/education/AdaptivePathLab";
-import { EducationDisclaimer, EducationLinks } from "@/components/education/lab-ui";
+import { EducationDisclaimer } from "@/components/education/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "自适应路径示意 — 教育学与学习科学 — Episteme · 格致",
@@ -22,7 +23,7 @@ export default function Page() {
           软件显示“已掌握”，意思是答对的比例超过了设定的标准，并不保证过几周还记得。也可以想一想：这些记录，谁能看到？
         </p>
         <EducationDisclaimer />
-        <EducationLinks
+        <LabLinks
           items={[
             {
               href: "/education/education-technology/adaptive-systems-are-not-tutors",

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { NarrativeGraph } from "@/components/literature/NarrativeGraph";
-import { LiteratureDisclaimer, LiteratureLinks } from "@/components/literature/lab-ui";
+import { LiteratureDisclaimer } from "@/components/literature/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "叙事结构图谱 — 文学与叙事 — Episteme · 格致",
@@ -22,7 +23,7 @@ export default function NarrativeGraphPage() {
           圆圈里的数字是事情发生的先后，箭头是讲述的先后。先说结局并没有增加新的事情，只改变了读者什么时候知道原因。
         </p>
         <LiteratureDisclaimer />
-        <LiteratureLinks
+        <LabLinks
           items={[
             { href: "/literature/narrative-basics/what-is-a-story", label: "故事是什么" },
             { href: "/literature/theory-and-method/narratology", label: "叙事学" },

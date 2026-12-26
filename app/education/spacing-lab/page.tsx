@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { SpacingLab } from "@/components/education/SpacingLab";
-import { EducationLinks } from "@/components/education/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 import { SPACING_STUDY_URL } from "@/lib/education/spacing-schedules";
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ export default function Page() {
             Cepeda 等（2008）原论文，表 1 与图 4
           </a>
         </p>
-        <EducationLinks
+        <LabLinks
           items={[
             {
               href: "/education/cognition-and-memory/memory-spacing-and-transfer",

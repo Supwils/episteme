@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { ArtExchangeMap } from "@/components/arts/ArtExchangeMap";
-import { ArtsDisclaimer, ArtsLinks } from "@/components/arts/lab-ui";
+import { ArtsDisclaimer } from "@/components/arts/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "全球艺术交流地图 — 艺术、建筑与美学 — Episteme · 格致",
@@ -22,7 +23,7 @@ export default function ExchangeMapPage() {
       <ArtExchangeMap />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <ArtsDisclaimer />
-        <ArtsLinks
+        <LabLinks
           items={[
             { href: "/arts/traditions/chinese-painting", label: "中国绘画" },
             { href: "/arts/traditions/islamic-visual-culture", label: "伊斯兰视觉文化" },

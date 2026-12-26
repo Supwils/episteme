@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { MeterLab } from "@/components/literature/MeterLab";
-import { LiteratureDisclaimer, LiteratureLinks } from "@/components/literature/lab-ui";
+import { LiteratureDisclaimer } from "@/components/literature/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "格律与音步实验室 — 文学与叙事 — Episteme · 格致",
@@ -22,7 +23,7 @@ export default function MeterLabPage() {
           粗线表示读得较重的地方。试着出声读一遍，再对照图上的停顿。古代汉语的读音与今天不同，有些平仄用普通话已经听不出来。
         </p>
         <LiteratureDisclaimer />
-        <LiteratureLinks
+        <LabLinks
           items={[
             { href: "/literature/poetics-and-form/meter-and-the-line", label: "韵律与诗行" },
             { href: "/literature/poetics-and-form/metaphor-and-image", label: "隐喻与意象" },

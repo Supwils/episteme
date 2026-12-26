@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import dynamic from "next/dynamic";
-import {
-  ComputerScienceLabDisclaimer,
-  ComputerScienceLabLinks,
-} from "@/components/computer-science/lab-ui";
+import { ComputerScienceLabDisclaimer } from "@/components/computer-science/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 const CacheLocalityLab = dynamic(() =>
   import("@/components/computer-science/CacheLocalityLab").then((mod) => mod.CacheLocalityLab)
@@ -46,7 +44,7 @@ export default function Page() {
           </a>
         </p>
         <ComputerScienceLabDisclaimer />
-        <ComputerScienceLabLinks
+        <LabLinks
           items={[
             {
               href: "/computer-science/concepts/memory-hierarchy-caching",

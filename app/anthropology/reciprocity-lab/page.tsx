@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { ReciprocityLab } from "@/components/anthropology/ReciprocityLab";
-import { AnthropologyDisclaimer, AnthropologyLinks } from "@/components/anthropology/lab-ui";
+import { AnthropologyDisclaimer } from "@/components/anthropology/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "交换与互惠实验室 — 人类学与考古 — Episteme · 格致",
@@ -20,7 +21,7 @@ export default function Page() {
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
         <p>看两点就能分辨：要不要还，什么时候还。关系越近，越不计较归还的时间。</p>
         <AnthropologyDisclaimer />
-        <AnthropologyLinks
+        <LabLinks
           items={[
             {
               href: "/anthropology/kinship-and-exchange/gift-and-reciprocity",

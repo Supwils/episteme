@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { ChronologyScale } from "@/components/anthropology/ChronologyScale";
-import { AnthropologyDisclaimer, AnthropologyLinks } from "@/components/anthropology/lab-ui";
+import { AnthropologyDisclaimer } from "@/components/anthropology/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "史前年代标尺 — 人类学与考古 — Episteme · 格致",
@@ -22,7 +23,7 @@ export default function Page() {
           土层只说明谁先谁后，不能给出年份；测年能给出年份，却总带着一段误差范围。发掘报告通常把两者放在一起，互相核对。
         </p>
         <AnthropologyDisclaimer />
-        <AnthropologyLinks
+        <LabLinks
           items={[
             {
               href: "/anthropology/prehistory-and-archaeology/stratigraphy-and-context",

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { ChipProcessFlow } from "@/components/engineering/ChipProcessFlow";
-import { EngineeringDisclaimer, LabLinks } from "@/components/engineering/lab-ui";
+import { EngineeringDisclaimer } from "@/components/engineering/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 import { withCanonicalPath } from "@/lib/article-canonical";
 
 export const metadata: Metadata = withCanonicalPath("/engineering/chip-process", {

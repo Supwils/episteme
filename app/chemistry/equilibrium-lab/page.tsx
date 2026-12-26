@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import dynamic from "next/dynamic";
-import { ChemistryLabDisclaimer, ChemistryLabLinks } from "@/components/chemistry/lab-ui";
+import { ChemistryLabDisclaimer } from "@/components/chemistry/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 const EquilibriumLab = dynamic(() =>
   import("@/components/chemistry/EquilibriumLab").then((mod) => mod.EquilibriumLab)
@@ -45,7 +46,7 @@ export default function Page() {
           </a>
         </p>
         <ChemistryLabDisclaimer />
-        <ChemistryLabLinks
+        <LabLinks
           items={[
             { href: "/chemistry/concepts/chemical-equilibrium", label: "化学平衡" },
             { href: "/chemistry/concepts/chemical-thermodynamics", label: "化学热力学" },

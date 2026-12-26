@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { PerspectiveLab } from "@/components/arts/PerspectiveLab";
-import { ArtsDisclaimer, ArtsLinks } from "@/components/arts/lab-ui";
+import { ArtsDisclaimer } from "@/components/arts/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "透视与构图实验室 — 艺术、建筑与美学 — Episteme · 格致",
@@ -22,7 +23,7 @@ export default function PerspectiveLabPage() {
       <PerspectiveLab />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <ArtsDisclaimer />
-        <ArtsLinks
+        <LabLinks
           items={[
             { href: "/arts/foundations/perspective-and-space", label: "透视与空间" },
             { href: "/arts/foundations/composition-balance", label: "构图与平衡" },

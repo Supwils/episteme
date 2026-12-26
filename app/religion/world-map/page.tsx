@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { WorldReligionMap } from "@/components/religion/WorldReligionMap";
-import { ReligionDisclaimer, ReligionLinks } from "@/components/religion/lab-ui";
+import { ReligionDisclaimer } from "@/components/religion/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "世界宗教示意地图 — 宗教学 — Episteme · 格致",
@@ -22,7 +23,7 @@ export default function Page() {
           圆点标出兴起或流传的大致地区，不表示信徒多少。许多传统早已传到世界各地，也有一些只留在原来的地方。
         </p>
         <ReligionDisclaimer />
-        <ReligionLinks
+        <LabLinks
           items={[
             {
               href: "/religion/religious-history/formation-of-world-religions",

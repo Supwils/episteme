@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { SpaceExplorer } from "@/components/arts/SpaceExplorer";
-import { ArtsDisclaimer, ArtsLinks } from "@/components/arts/lab-ui";
+import { ArtsDisclaimer } from "@/components/arts/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "建筑空间探索器 — 艺术、建筑与美学 — Episteme · 格致",
@@ -22,7 +23,7 @@ export default function SpaceExplorerPage() {
       <SpaceExplorer />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <ArtsDisclaimer />
-        <ArtsLinks
+        <LabLinks
           items={[
             { href: "/arts/architecture/building-as-structure", label: "建筑作为结构" },
             { href: "/arts/architecture/orders-and-arches", label: "柱式与拱" },

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import dynamic from "next/dynamic";
-import { EarthScienceLabDisclaimer, EarthScienceLabLinks } from "@/components/earth-science/lab-ui";
+import { EarthScienceLabDisclaimer } from "@/components/earth-science/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 const WaterBalanceLab = dynamic(() =>
   import("@/components/earth-science/WaterBalanceLab").then((mod) => mod.WaterBalanceLab)
@@ -43,9 +44,7 @@ export default function Page() {
           </a>
         </p>
         <EarthScienceLabDisclaimer />
-        <EarthScienceLabLinks
-          items={[{ href: "/earth-science/concepts/water-cycle", label: "水循环" }]}
-        />
+        <LabLinks items={[{ href: "/earth-science/concepts/water-cycle", label: "水循环" }]} />
       </section>
     </ToolPage>
   );

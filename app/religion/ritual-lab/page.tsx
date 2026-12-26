@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { RitualLab } from "@/components/religion/RitualLab";
-import { ReligionDisclaimer, ReligionLinks } from "@/components/religion/lab-ui";
+import { ReligionDisclaimer } from "@/components/religion/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "仪式结构实验室 — 宗教学 — Episteme · 格致",
@@ -22,7 +23,7 @@ export default function Page() {
           选一个例子，看看谁离开了原来的位置，中间那段时间有什么不同，结束后又有什么真的改变了。特纳后来特别关注中间那一段：平时地位不同的人，这时常常平等相待。
         </p>
         <ReligionDisclaimer />
-        <ReligionLinks
+        <LabLinks
           items={[
             { href: "/religion/religion-foundations/ritual-and-practice", label: "仪式与实践" },
             {

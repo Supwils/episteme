@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { PigmentProfile } from "@/components/arts/PigmentProfile";
-import { ArtsDisclaimer, ArtsLinks } from "@/components/arts/lab-ui";
+import { ArtsDisclaimer } from "@/components/arts/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "材料与颜料剖面 — 艺术、建筑与美学 — Episteme · 格致",
@@ -18,7 +19,7 @@ export default function PigmentProfilePage() {
       <PigmentProfile />
       <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
         <ArtsDisclaimer />
-        <ArtsLinks
+        <LabLinks
           items={[
             { href: "/arts/media/painting-media", label: "绘画媒介" },
             { href: "/arts/foundations/color-and-light", label: "色彩与光" },

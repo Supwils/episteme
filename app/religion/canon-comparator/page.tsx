@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { CanonComparator } from "@/components/religion/CanonComparator";
-import { ReligionDisclaimer, ReligionLinks } from "@/components/religion/lab-ui";
+import { ReligionDisclaimer } from "@/components/religion/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "经典开篇比较器 — 宗教学 — Episteme · 格致",
@@ -23,7 +24,7 @@ export default function Page() {
         </p>
         <p>这里的两段译文也带有译者的理解，换一个译本，感觉可能就不同。</p>
         <ReligionDisclaimer />
-        <ReligionLinks
+        <LabLinks
           items={[
             { href: "/religion/texts-and-canons/scripture-and-canon", label: "经典与正典" },
             {

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { SecularizationChart } from "@/components/religion/SecularizationChart";
-import { ReligionDisclaimer, ReligionLinks } from "@/components/religion/lab-ui";
+import { ReligionDisclaimer } from "@/components/religion/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "世俗化指标示意 — 宗教学 — Episteme · 格致",
@@ -26,7 +27,7 @@ export default function Page() {
           年的调查方式改变了，每周出席率不能直接与 2007、2014 年比较；自称信教的比例则可以比较。
         </p>
         <ReligionDisclaimer />
-        <ReligionLinks
+        <LabLinks
           items={[
             { href: "/religion/secularization/secularization-debate", label: "世俗化之争" },
             { href: "/religion/frontier/nones-plateau-after-rls", label: "无宗教身份的走平" },

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { MaterialCultureMap } from "@/components/anthropology/MaterialCultureMap";
-import { AnthropologyDisclaimer, AnthropologyLinks } from "@/components/anthropology/lab-ui";
+import { AnthropologyDisclaimer } from "@/components/anthropology/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "物质文化分布示意 — 人类学与考古 — Episteme · 格致",
@@ -20,7 +21,7 @@ export default function Page() {
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
         <p>圆点只标出大致地区。想一想：这些东西当初作什么用，后来又是怎样进入博物馆的？</p>
         <AnthropologyDisclaimer />
-        <AnthropologyLinks
+        <LabLinks
           items={[
             {
               href: "/anthropology/material-culture/museums-and-collections",

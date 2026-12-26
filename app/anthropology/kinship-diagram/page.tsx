@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { KinshipDiagram } from "@/components/anthropology/KinshipDiagram";
-import { AnthropologyDisclaimer, AnthropologyLinks } from "@/components/anthropology/lab-ui";
+import { AnthropologyDisclaimer } from "@/components/anthropology/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "亲属称谓示意图 — 人类学与考古 — Episteme · 格致",
@@ -22,7 +23,7 @@ export default function Page() {
           先看一个称呼包括哪些人，再看哪些人被分开。称呼不同，往往也意味着谁可以通婚、谁要承担赡养责任有所不同。
         </p>
         <AnthropologyDisclaimer />
-        <AnthropologyLinks
+        <LabLinks
           items={[
             { href: "/anthropology/kinship-and-exchange/kinship-terminology", label: "亲属称谓" },
             {

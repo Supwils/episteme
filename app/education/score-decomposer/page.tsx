@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { ScoreDecomposer } from "@/components/education/ScoreDecomposer";
-import { EducationDisclaimer, EducationLinks } from "@/components/education/lab-ui";
+import { EducationDisclaimer } from "@/components/education/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "测验分数分解器 — 教育学与学习科学 — Episteme · 格致",
@@ -20,7 +21,7 @@ export default function Page() {
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
         <p>点选每一块，看它反映的是能力，还是学习机会、语言或运气。</p>
         <EducationDisclaimer />
-        <EducationLinks
+        <LabLinks
           items={[
             {
               href: "/education/assessment-and-equity/assessment-as-inference",

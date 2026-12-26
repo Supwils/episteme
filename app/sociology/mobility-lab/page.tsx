@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import dynamic from "next/dynamic";
-import { SociologyLabDisclaimer, SociologyLabLinks } from "@/components/sociology/lab-ui";
+import { SociologyLabDisclaimer } from "@/components/sociology/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 const MobilityLab = dynamic(() =>
   import("@/components/sociology/MobilityLab").then((mod) => mod.MobilityLab)
@@ -34,7 +35,7 @@ export default function Page() {
           ].join("")}
         </p>
         <SociologyLabDisclaimer />
-        <SociologyLabLinks
+        <LabLinks
           items={[
             { href: "/sociology/concepts/social-stratification", label: "社会分层" },
             {

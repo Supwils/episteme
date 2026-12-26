@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { TranslationComparator } from "@/components/literature/TranslationComparator";
-import { LiteratureDisclaimer, LiteratureLinks } from "@/components/literature/lab-ui";
+import { LiteratureDisclaimer } from "@/components/literature/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "译本比较器 — 文学与叙事 — Episteme · 格致",
@@ -24,7 +25,7 @@ export default function TranslationComparatorPage() {
           πολύτροπον，默里译得偏向“多谋”，巴特勒译得偏向“机智”。
         </p>
         <LiteratureDisclaimer />
-        <LiteratureLinks
+        <LabLinks
           items={[
             {
               href: "/literature/reading-and-reception/translation-as-rewriting",

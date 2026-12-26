@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { ClassroomTalkLab } from "@/components/education/ClassroomTalkLab";
-import { EducationDisclaimer, EducationLinks } from "@/components/education/lab-ui";
+import { EducationDisclaimer } from "@/components/education/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "课堂互动结构图 — 教育学与学习科学 — Episteme · 格致",
@@ -20,7 +21,7 @@ export default function Page() {
         <h2 className="text-fg-primary text-lg font-semibold">怎么读</h2>
         <p>留意两件事：老师问完后停了多久，学生有没有机会把理由说完。</p>
         <EducationDisclaimer />
-        <EducationLinks
+        <LabLinks
           items={[
             {
               href: "/education/curriculum-and-teaching/classroom-as-time",

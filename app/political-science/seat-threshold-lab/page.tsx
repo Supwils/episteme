@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import dynamic from "next/dynamic";
-import {
-  PoliticalScienceLabDisclaimer,
-  PoliticalScienceLabLinks,
-} from "@/components/political-science/lab-ui";
+import { PoliticalScienceLabDisclaimer } from "@/components/political-science/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 const SeatThresholdLab = dynamic(() =>
   import("@/components/political-science/SeatThresholdLab").then((mod) => mod.SeatThresholdLab)
@@ -50,7 +48,7 @@ export default function Page() {
           在最后的示例中，每位否决者的同意都是必要条件。人数相同的赞成方，若少了其中一位否决者的同意，议案就过不了这一关。
         </p>
         <PoliticalScienceLabDisclaimer />
-        <PoliticalScienceLabLinks
+        <LabLinks
           items={[
             { href: "/political-science/concepts/checks-and-balances", label: "制衡" },
             { href: "/political-science/concepts/accountability", label: "政治问责" },

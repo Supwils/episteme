@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ToolPage } from "@/components/chrome/ToolPage";
 import { WorldTraditionsMap } from "@/components/literature/WorldTraditionsMap";
-import { LiteratureDisclaimer, LiteratureLinks } from "@/components/literature/lab-ui";
+import { LiteratureDisclaimer } from "@/components/literature/lab-ui";
+import { LabLinks } from "@/components/LabLinks";
 
 export const metadata: Metadata = {
   title: "世界文学时空地图 — 文学与叙事 — Episteme · 格致",
@@ -22,7 +23,7 @@ export default function WorldMapPage() {
           故事发生的年代和写下来的年代，常常相差几百年。例如松迪亚塔讲的是十三世纪的国王，今天读到的文本却多是二十世纪记录的。
         </p>
         <LiteratureDisclaimer />
-        <LiteratureLinks
+        <LabLinks
           items={[
             {
               href: "/literature/world-traditions/epic-as-public-memory",
