@@ -19,7 +19,7 @@ import {
   analyzeCssDelivery,
   graphSnapshotPairError,
   isGenericArticleRoute,
-} from "../performance/bundle-budget.mjs";
+} from "./bundle-budget.mjs";
 
 // ---------------------------------------------------------------------------
 // Paths

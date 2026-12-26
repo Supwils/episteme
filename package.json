@@ -27,7 +27,7 @@
     "diagnose:navigation": "node --import tsx scripts/e2e/navigation-cancellation.ts",
     "test:e2e:browser-lifecycle:regression": "node --import tsx scripts/e2e/retained-stdio-regression.ts",
     "inp-probe": "node scripts/inp-probe.mjs",
-    "bundle-check": "node scripts/physics/bundle-check.mjs",
+    "bundle-check": "node scripts/performance/bundle-check.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
     "a11y-scan": "node scripts/a11y-scan.mjs",
     "check-content": "node --import tsx scripts/check-content.ts",

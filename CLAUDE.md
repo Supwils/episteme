@@ -33,23 +33,23 @@
 
 - **`prebuild` 钩子先跑 `pnpm gen-all`**，从 `content/` 重新生成**全部派生索引**，共 15 步（顺序即依赖顺序）：
 
-  | 命令                     | 产物                                                                                                                                                                                                                                                 |
-  | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-  | `gen-philo`              | `content/philosophy/*-data.ts` 搜索镜像                                                                                                                                                                                                              |
-  | `gen-econ`               | `content/economics/*-data.ts`                                                                                                                                                                                                                        |
-  | `gen-psych`              | `content/psychology/*-data.ts`                                                                                                                                                                                                                       |
-  | `gen-life`               | `content/life-science/*-data.ts`                                                                                                                                                                                                                     |
-  | `gen-physics-dialogues`  | 物理对话索引                                                                                                                                                                                                                                         |
-  | `gen-history-route-data` | `content/human-history/data/generated/*`（event/figure catalog，按时代分片）                                                                                                                                                                         |
-  | `gen-kb`                 | 各域 knowledge-base 索引                                                                                                                                                                                                                             |
-  | `gen-links`              | `lib/wiki-link-index.ts`、`lib/backlinks-index.ts`、`public/link-previews/<domain>.json`                                                                                                                                                             |
-  | `gen-cognitive-nodes`    | `generated/cognitive-nodes.json`、`generated/graph-edges.json`（完整节点与边快照，运行时按需读取）                                                                                                                                                   |
-  | `gen-article-exits`      | `generated/article-exits.json`（文章页「向上 / 向旁」出口：上一级前置 + 跨域邻居）                                                                                                                                                                   |
-  | `gen-content-images`     | `public/images/<id>-<w>.webp` + manifest，先生成清单再提取正文图注                                                                                                                                                                                   |
-  | `gen-search-index`       | `public/search-index.json`、`generated/corpus.txt`、`generated/corpus-meta.json`、`generated/search-stats.json`（含每域篇数 `byDomain`）                                                                                                             |
-  | `gen-site-stats`         | `generated/site-stats.json`：全站**唯一**计数来源（经 `lib/site-stats.ts` 读取），页面禁止手写计数。例外：导航图册（`lib/atlas.ts`）只要每域篇数，直接读上游的 `generated/search-stats.json`，免得整份统计进浏览器；两处相等由 `AtlasMenu.test` 守着 |
-  | `gen-summit-layout`      | `public/summit-layout.json`、`public/summit-cards.json`、`generated/summit-urls.json`（格致山布局与卡片）                                                                                                                                            |
-  | `gen-search-worker`      | `public/search.worker.js`（esbuild IIFE，避开 Turbopack worker 运行时）                                                                                                                                                                              |
+  | 命令                     | 产物                                                                                                                                                                                                                                                  |
+  | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `gen-philo`              | `content/philosophy/*-data.ts` 搜索镜像                                                                                                                                                                                                               |
+  | `gen-econ`               | `content/economics/*-data.ts`                                                                                                                                                                                                                         |
+  | `gen-psych`              | `content/psychology/*-data.ts`                                                                                                                                                                                                                        |
+  | `gen-life`               | `content/life-science/*-data.ts`                                                                                                                                                                                                                      |
+  | `gen-physics-dialogues`  | 物理对话索引                                                                                                                                                                                                                                          |
+  | `gen-history-route-data` | `content/human-history/data/generated/*`（event/figure catalog，按时代分片）                                                                                                                                                                          |
+  | `gen-kb`                 | 各域 knowledge-base 索引                                                                                                                                                                                                                              |
+  | `gen-links`              | `lib/wiki-link-index.ts`、`lib/backlinks-index.ts`、`public/link-previews/<domain>.json`                                                                                                                                                              |
+  | `gen-cognitive-nodes`    | `generated/cognitive-nodes.json`、`generated/graph-edges.json`（完整节点与边快照，运行时按需读取）                                                                                                                                                    |
+  | `gen-article-exits`      | `generated/article-exits.json`（文章页「向上 / 向旁」出口：上一级前置 + 跨域邻居）                                                                                                                                                                    |
+  | `gen-content-images`     | `public/images/<id>-<w>.webp` + manifest，先生成清单再提取正文图注                                                                                                                                                                                    |
+  | `gen-search-index`       | `public/search-index.json`、`generated/corpus.txt`、`generated/corpus-meta.json`、`generated/search-stats.json`（含每域篇数 `byDomain`）                                                                                                              |
+  | `gen-site-stats`         | `generated/site-stats.json`：全站**唯一**计数来源（经 `lib/site-stats.ts` 读取），页面禁止手写计数。例外：导航图册（`lib/atlas.ts`）只要每域篇数，直接读上游的 `generated/search-stats.json`，免得整份统计进浏览器；两处相等由 `HeaderMenu.test` 守着 |
+  | `gen-summit-layout`      | `public/summit-layout.json`、`public/summit-cards.json`、`generated/summit-urls.json`（格致山布局与卡片）                                                                                                                                             |
+  | `gen-search-worker`      | `public/search.worker.js`（esbuild IIFE，避开 Turbopack worker 运行时）                                                                                                                                                                               |
 
   **改了内容就要 `pnpm gen-all`**（不是只跑 `gen-links`——corpus/搜索统计属另一层，漏跑会以"看似无关的测试失败"暴露）。CI 在干净 checkout 上跑同一条链并要求**工作区零差异**，所以受 Git 跟踪的重生索引必须一并提交；根目录 `generated/` 被忽略，由构建重生，不要强行纳入 Git。
 
@@ -183,7 +183,7 @@ universe-knowledge/
 ├── content-assets/images/    ← 内容图像原图 + 权利元数据（见 docs/图像管线指南.md）
 ├── generated/                ← corpus.txt / corpus-meta.json / search-stats.json（构建产物，Git 忽略，prebuild 重生）
 ├── public/                   ← 静态资源（search-index.json、link-previews/（按域分片）、images/、textures/）
-├── scripts/                  ← 生成（gen-*）· 校验（check-content）· 审计（audit-*）· 性能（physics/、performance/）
+├── scripts/                  ← 生成（gen-*）· 校验（check-content）· 审计（audit-*）· 性能（performance/）
 ├── e2e/                      ← Playwright（部署门禁只跑 smoke.spec.ts；功能用例每晚用 Chromium 跑，WebKit 与物理运行时另跑）
 ├── docs/                     ← 平台文档（代理读写区；一次性报告在 docs/archive/）
 ├── reference/                ← 旧位置参考代码，禁止删除；已排除出 tsconfig/vitest/vercel
@@ -274,7 +274,7 @@ pnpm gen-seal-glyphs       # 学科印字形（改了 lib/design/seals.ts 的字
 5. **可访问性底线**：所有动画尊重 `prefers-reduced-motion`；WCAG A/AA serious/critical 违规为 0（36 入口 × 双主题 × 双视口扫描）。
 6. **内容准确性**：历史与科学内容必须事实上经得起推敲、有来源（见 `docs/叙事与引用规范.md`）。
 
-**性能预算**（`scripts/physics/bundle-check.mjs` 强制，超限即挂 CI）：
+**性能预算**（`scripts/performance/bundle-check.mjs` 强制，超限即挂 CI）：
 
 | 门禁                            | 预算                                   | 近期水位（2026-09-24）                  |
 | ------------------------------- | -------------------------------------- | --------------------------------------- |

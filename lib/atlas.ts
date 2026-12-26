@@ -3,7 +3,7 @@
  * 领域与簇取领域身份表。篇数取 generated/search-stats.json 的 byDomain：
  * gen-site-stats 把同一个数抄进 site-stats.json 的 domains[id].articles。
  * 这里不经 lib/site-stats 读，因为那份 JSON 整个 40 KB（枢纽、跨域桥、最近文章）
- * 会跟着图册进浏览器，而图册只要二十二个数。两处相等由 AtlasMenu.test 守着。
+ * 会跟着图册进浏览器，而图册只要二十二个数。两处相等由 HeaderMenu.test 守着。
  */
 import { DOMAIN_IDENTITIES } from "@/lib/domain-identity";
 import { getClustersWithDomains, type DomainClusterId } from "@/lib/domain-clusters";
