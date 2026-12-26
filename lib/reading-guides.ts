@@ -493,6 +493,60 @@ export const READING_GUIDES: Readonly<Record<string, ReadingGuide | undefined>> 
       reason: "从测验中的回忆任务转到虚假记忆实验，看看提问方式怎样改变回答。",
     },
   },
+  "how-buildings-stand": {
+    question: "石头、钢和木头都有重量，也都会变形，它们搭成的房子为什么能站几百年？",
+    entries: [
+      {
+        chapter: "/arts/architecture/gothic-cathedral-flying-buttress",
+        question: "墙上开了那么多窗，屋顶的推力到哪里去了？",
+      },
+      {
+        chapter: "/engineering/frontiers/hyatt-regency-walkway-collapse",
+        question: "只改动一个接头，为什么会让整条走廊掉下来？",
+      },
+    ],
+    continuation: {
+      route: "how-machines-are-made-to-work",
+      chapter: "/engineering/foundations/control-and-feedback",
+      reason: "房子靠结构站稳，机器还要时时纠正自己的偏差，接着看反馈怎样工作。",
+    },
+  },
+  "how-sound-becomes-music": {
+    question: "空气只是一疏一密地振动，人为什么能从里面听出旋律、节奏和情绪？",
+    entries: [
+      {
+        chapter: "/mathematics/concepts/why-twelve-perfect-fifths-do-not-close",
+        question: "钢琴调得很准，为什么每个音仍然差一点？",
+      },
+      {
+        chapter: "/arts/media/kunqu-peony-pavilion-singing",
+        question: "一句唱词只有几个字，为什么要唱那么久？",
+      },
+    ],
+    continuation: {
+      route: "how-pictures-are-built",
+      chapter: "/arts/foundations/composition-balance",
+      reason: "耳朵听得出音乐的重心，眼睛也能找到一幅画的重心，接着去看构图。",
+    },
+  },
+  "machines-that-check-proofs": {
+    question: "如果一份证明由机器确认无误，却没有人能读懂，我们算不算知道了答案？",
+    entries: [
+      {
+        chapter: "/mathematics/theorems/four-color-theorem",
+        question: "检查一千多种地图的计算机，算不算证明了定理？",
+      },
+      {
+        chapter: "/mathematics/frontier/machine-checked-millennium-proofs",
+        question: "机器已经说它对，数学家为什么还不满足？",
+      },
+    ],
+    continuation: {
+      route: "great-questions",
+      chapter: "/philosophy/questions/what-is-knowledge",
+      reason: "机器说它对，和你明白它为什么对，差别在哪里？接着问什么叫知道。",
+    },
+  },
 };
 
 export function chapterEntry(path: ReadingPath, chapter: string) {

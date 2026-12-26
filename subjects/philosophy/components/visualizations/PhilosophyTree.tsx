@@ -994,7 +994,7 @@ export function PhilosophyTree() {
 
         {selectedPhilosopher && (
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={reduce ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             className="border-border-faint bg-bg-elevated/90 absolute bottom-4 left-4 z-10 max-w-sm rounded-xl border p-4 backdrop-blur-xl"
           >

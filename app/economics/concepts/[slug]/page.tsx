@@ -39,12 +39,12 @@ export default async function ConceptDetailPage({ params }: { params: Promise<{ 
   const currentIndex = allConcepts.findIndex((c) => c.slug === slug);
   const prev = currentIndex > 0 ? allConcepts[currentIndex - 1] : null;
   const next = currentIndex < allConcepts.length - 1 ? allConcepts[currentIndex + 1] : null;
-  const related = allConcepts
-    .filter(
-      (c) =>
-        c.slug !== slug && (c.category === concept.category || concept.related.includes(c.slug))
-    )
-    .slice(0, 4);
+  const others = allConcepts.filter((c) => c.slug !== slug);
+  // The article's own choices first; the category only fills what they leave open.
+  const related = [
+    ...others.filter((c) => concept.related.includes(c.slug)),
+    ...others.filter((c) => c.category === concept.category && !concept.related.includes(c.slug)),
+  ].slice(0, 4);
 
   return (
     <ArticleLayout

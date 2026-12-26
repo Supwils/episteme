@@ -47,6 +47,15 @@ export const ECONOMICS_SIMULATIONS = [
     reading: { title: "纳什均衡", path: "/economics/concepts/nash-equilibrium" },
   },
   {
+    id: "public-goods",
+    label: "公共品博弈",
+    summary: "和三个习惯不同的对手一起往公共箱投筹码，看搭便车怎样让投入一轮轮减少。",
+    reading: {
+      title: "公共品与市场失灵",
+      path: "/economics/concepts/market-failure-public-goods",
+    },
+  },
+  {
     id: "lorenz-gini",
     label: "洛伦兹曲线",
     summary: "改变收入分布，比较曲线面积、基尼系数与收入份额。",

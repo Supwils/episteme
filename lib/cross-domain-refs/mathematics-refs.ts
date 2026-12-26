@@ -157,10 +157,10 @@ export const MATHEMATICS_REFS: CrossReference[] = [
     fromPath: "/mathematics/concepts/game-theory",
     toDomain: "computer-science",
     toId: "john-von-neumann",
-    toTitle: "约翰·冯·诺依曼",
+    toTitle: "约翰·冯·诺伊曼",
     toPath: "/computer-science/pioneers/john-von-neumann",
     relation:
-      "冯·诺依曼与摩根斯特恩 1944 年的《博弈论与经济行为》奠定了博弈论，并证明了零和博弈的极小极大定理",
+      "冯·诺伊曼与摩根斯特恩 1944 年的《博弈论与经济行为》奠定了博弈论，并证明了零和博弈的极小极大定理",
   },
   {
     fromDomain: "mathematics",

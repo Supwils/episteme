@@ -59,6 +59,7 @@ const PAGES = [
   ["材料与颜料剖面", "/arts/pigment-profile"],
   ["全球艺术交流地图", "/arts/exchange-map"],
   ["建筑空间探索器", "/arts/space-explorer"],
+  ["音律实验室", "/arts/tuning-lab"],
   ["叙事结构图谱", "/literature/narrative-graph"],
   ["格律实验室", "/literature/meter-lab"],
   ["世界文学时空地图", "/literature/world-map"],

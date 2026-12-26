@@ -96,6 +96,7 @@ describe("homepage domain catalog", () => {
       "/arts/pigment-profile",
       "/arts/exchange-map",
       "/arts/space-explorer",
+      "/arts/tuning-lab",
       "/engineering/grid-flow",
       "/engineering/structure-lab",
       "/engineering/materials-profile",

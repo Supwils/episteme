@@ -6,6 +6,16 @@ import { getAllMathConcepts } from "@/subjects/mathematics/lib/concepts";
 import { MATHEMATICS_ACCENT } from "@/subjects/mathematics/lib/constants";
 import { mathFigureLabel } from "@/subjects/mathematics/lib/mathematician-label";
 
+const FIELD_ORDER = [
+  "逻辑与基础",
+  "代数",
+  "几何与拓扑",
+  "分析",
+  "数论与离散数学",
+  "概率与统计",
+  "应用数学",
+];
+
 export const metadata: Metadata = {
   title: "数学概念 — Episteme · 格致",
   description: "从群论到拓扑，探索数学中最核心的概念与思想工具",
@@ -17,7 +27,9 @@ export const metadata: Metadata = {
 };
 
 export default function MathConceptsPage() {
-  const concepts = getAllMathConcepts();
+  const concepts = getAllMathConcepts().toSorted(
+    (a, b) => FIELD_ORDER.indexOf(a.field) - FIELD_ORDER.indexOf(b.field)
+  );
 
   return (
     <CatalogPage

@@ -9,7 +9,7 @@ import DecisionMatrix from "@/subjects/psychology/components/visualizations/Deci
 import MemoryCurve from "@/subjects/psychology/components/visualizations/MemoryCurve";
 import { getAllPhenomena } from "@/subjects/psychology/lib/mdx";
 
-const CATEGORY_ORDER = ["认知", "社会", "发展", "情绪", "感知", "记忆", "决策"];
+const CATEGORY_ORDER = ["认知", "社会心理学", "发展心理学", "情绪与人格", "神经科学", "精神分析"];
 
 export const metadata: Metadata = {
   title: "心理现象 — Episteme · 格致",

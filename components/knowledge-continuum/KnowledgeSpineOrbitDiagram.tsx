@@ -46,7 +46,7 @@ export function KnowledgeSpineOrbitDiagram({
       role="group"
       aria-labelledby="spine-orbit-title spine-orbit-description"
     >
-      <title id="spine-orbit-title">{atlas.summary.domainCount} 门学科的五层空间知识主干</title>
+      <title id="spine-orbit-title">{`${atlas.summary.domainCount} 门学科的五层空间知识主干`}</title>
       <desc id="spine-orbit-description">
         五个椭圆层级承载 {atlas.summary.nodeCount}{" "}
         个主干节点，选中学科的纵向路径和跨学科关系会被突出显示。

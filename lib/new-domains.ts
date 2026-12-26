@@ -467,7 +467,7 @@ const ARTS: FullDomainConfig = {
       key: "media",
       label: "媒介与材料",
       icon: "🎨",
-      description: "素描、颜料、壁画、雕塑、陶瓷、摄影与版画",
+      description: "素描、颜料、壁画、雕塑、陶瓷、摄影、版画与音乐",
     },
     {
       key: "architecture",
@@ -524,6 +524,12 @@ const ARTS: FullDomainConfig = {
       label: "建筑空间探索器",
       icon: "🏛",
       description: "切换同一座三开间厅堂的平面、剖面与轴测，观察开间、屋面和空间轮廓",
+    },
+    {
+      href: "/arts/tuning-lab",
+      label: "音律实验室",
+      icon: "♪",
+      description: "把纯五度叠上十二次，看它为什么回不到原来的音，再听听平均律怎样补上差距",
     },
   ],
 };

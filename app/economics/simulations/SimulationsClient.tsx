@@ -39,6 +39,10 @@ const NashEquilibriumFinder = dynamic(
   () => import("./NashEquilibriumFinder").then((m) => m.NashEquilibriumFinder),
   { loading: () => loadingPlaceholder, ssr: false }
 );
+const PublicGoodsGame = dynamic(() => import("./PublicGoodsGame").then((m) => m.PublicGoodsGame), {
+  loading: () => loadingPlaceholder,
+  ssr: false,
+});
 const LorenzGiniVisualizer = dynamic(
   () => import("./LorenzGiniVisualizer").then((m) => m.LorenzGiniVisualizer),
   { loading: () => loadingPlaceholder, ssr: false }
@@ -88,6 +92,7 @@ const SIMULATORS: Record<EconomicsSimulationId, ComponentType> = {
   "game-theory": GameTheoryMatrix,
   "prisoners-dilemma": PrisonersDilemma,
   "nash-equilibrium": NashEquilibriumFinder,
+  "public-goods": PublicGoodsGame,
   "lorenz-gini": LorenzGiniVisualizer,
   auction: AuctionSimulator,
   "yield-curve": YieldCurve,

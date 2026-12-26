@@ -175,9 +175,8 @@ export function GDPChart() {
               fill="var(--color-fg-muted)"
               opacity={0.13}
             >
-              <title>
-                美国衰退期 {startYear} 年 {startMonth} 月至 {endYear} 年 {endMonth} 月
-              </title>
+              {/* One string: React's server renderer drops a <title> with several children. */}
+              <title>{`美国衰退期 ${startYear} 年 ${startMonth} 月至 ${endYear} 年 ${endMonth} 月`}</title>
             </rect>
           );
         })}

@@ -30,6 +30,12 @@ const SPACE: LabInviteData = {
   tease: "切换同一座三开间厅堂的平面、剖面与轴测，观察开间、屋面和空间轮廓。",
 };
 
+const TUNING: LabInviteData = {
+  href: "/arts/tuning-lab",
+  label: "音律实验室",
+  tease: "把五度一个一个往上叠，看十二步以后差出多少，再听听那一点差别。",
+};
+
 const BY_SLUG: Record<string, LabInviteData> = {
   "perspective-and-space": PERSPECTIVE,
   "composition-balance": PERSPECTIVE,
@@ -40,6 +46,8 @@ const BY_SLUG: Record<string, LabInviteData> = {
   "conservation-science": PIGMENT,
   "las-meninas-close-reading": DETAIL,
   "formal-analysis": DETAIL,
+  "why-a-minor-key-sounds-sad": TUNING,
+  "sound-and-listening": TUNING,
   "chinese-painting": EXCHANGE,
   "japanese-ukiyoe": EXCHANGE,
   "islamic-visual-culture": EXCHANGE,
