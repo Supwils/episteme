@@ -37,6 +37,13 @@ jobs:
           EPISTEME_CHECK_GENERATED_WORKTREE: "1"
         run: pnpm build
 
+      # The runner has no Chinese font: every Chinese character draws as a
+      # narrower placeholder, so widths and overflow differ from what readers see.
+      - name: Install Chinese fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+
       - name: Full e2e
         run: pnpm test:e2e:full
 

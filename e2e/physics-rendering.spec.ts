@@ -1,4 +1,4 @@
-import { expect, test, type Locator } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 async function canvasPixelCoverage(canvas: Locator) {
   const png = (await canvas.screenshot()).toString("base64");
@@ -21,6 +21,18 @@ async function canvasPixelCoverage(canvas: Locator) {
     image.close();
     return { litRatio: lit / samples, whiteRatio: white / samples };
   }, png);
+}
+
+// The markers are in the server HTML before they listen, so a key pressed on a
+// slow machine can be lost; press again until the details open.
+async function openSunDetails(page: Page) {
+  const sun = page.getByRole("button", { name: "太阳 (Sol)", exact: true });
+  const detail = page.getByRole("dialog", { name: "太阳详情", exact: true });
+  await expect(async () => {
+    if (!(await detail.isVisible())) await sun.press("Enter");
+    await expect(detail).toBeVisible({ timeout: 3_000 });
+  }).toPass({ timeout: 20_000 });
+  return { sun, detail };
 }
 
 for (const [slug, tier] of [
@@ -52,9 +64,7 @@ for (const [slug, tier] of [
 test("handwritten markers open their own details and return keyboard focus", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/universe-physics/universe/handwritten/solar-system");
-  const sun = page.getByRole("button", { name: "太阳 (Sol)", exact: true });
-  await sun.press("Enter");
-  const detail = page.getByRole("dialog", { name: "太阳详情", exact: true });
+  const { sun, detail } = await openSunDetails(page);
   await expect(detail.getByRole("heading", { name: "太阳", exact: true })).toBeVisible();
   await page.waitForTimeout(400);
   await page.keyboard.press("Escape");
@@ -69,8 +79,7 @@ test("tier shortcuts wait for marker details to close and leave the next atlas u
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/universe-physics/universe/handwritten/solar-system");
-  await page.getByRole("button", { name: "太阳 (Sol)", exact: true }).press("Enter");
-  await expect(page.getByRole("dialog", { name: "太阳详情", exact: true })).toBeVisible();
+  await openSunDetails(page);
   // 详情打开时，数字键归弹窗，不切换层级。
   await page.keyboard.press("6");
   await expect(page).toHaveURL(/solar-system$/);

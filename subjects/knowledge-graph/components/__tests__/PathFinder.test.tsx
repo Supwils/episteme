@@ -132,6 +132,20 @@ it("focuses the URL step when the graph becomes ready, and not again on a re-lay
   expect(onTourStepSelect).toHaveBeenCalledTimes(1);
 });
 
+it("plays the next step without asking the server for the page again", () => {
+  vi.useFakeTimers();
+  const replaceState = vi.spyOn(window.history, "replaceState").mockImplementation(() => {});
+  search = "tourId=x&step=1";
+  render(pathFinder());
+  fireEvent.click(screen.getByRole("button", { name: "播放路线" }));
+  act(() => vi.advanceTimersByTime(4_500));
+
+  expect(onTourStepSelect).toHaveBeenLastCalledWith("b");
+  expect(replaceState.mock.calls).toEqual([[null, "", "/knowledge-graph?tourId=x&step=2"]]);
+  expect(router.replace).not.toHaveBeenCalled();
+  replaceState.mockRestore();
+});
+
 it("pauses playback when the panel is closed", () => {
   vi.useFakeTimers();
   search = "tourId=x&step=1";

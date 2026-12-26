@@ -270,14 +270,23 @@ export function PathFinder({
       : "100%";
 
   const handleTourStepSelect = useCallback(
-    (idx: number, replace = false) => {
+    (idx: number, isPlayback = false) => {
       const step = activeTourSteps[idx];
       if (!step) return;
       setActiveStepIndex(idx);
       onTourStepSelectRef.current(step.nodeId);
-      if (activeTourId) navigateToTourState(activeTourId, idx, replace);
+      if (!activeTourId) return;
+      if (!isPlayback) {
+        navigateToTourState(activeTourId, idx);
+        return;
+      }
+      // Next syncs useSearchParams with this. router.replace asks the server for
+      // the same page first, and the next step's timer restarts when it answers.
+      const params = new URLSearchParams(searchParamsString);
+      const href = buildTourUrl(pathname, params, { tourId: activeTourId, stepIndex: idx });
+      window.history.replaceState(null, "", href);
     },
-    [activeTourId, activeTourSteps, navigateToTourState]
+    [activeTourId, activeTourSteps, navigateToTourState, pathname, searchParamsString]
   );
 
   const handlePreviousStep = useCallback(() => {
