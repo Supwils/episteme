@@ -1,4 +1,9 @@
 {
+  "/sociology/concepts/broken-windows-an-idea-and-its-tests": {
+    "t": "一扇破窗没人修，会不会引来犯罪？",
+    "e": "1982 年，一篇杂志文章提出：没人修的破窗会招来更多破坏，最后招来犯罪。本文回看文中引用的两辆车，再看荷兰、德国和美国的实地检验，分清修整地方与抓捕人是两种不同的做法。",
+    "d": "sociology"
+  },
   "/sociology/concepts/chinese-social-thought": {
     "t": "中国社会思想",
     "e": "中国社会思想不是儒家伦理的同义词，而是一组讨论礼法、家与宗族、乡土与国家的社会理论资源；本篇从礼治讲起，经费孝通的差序格局，讲到单位制与平台劳动。",
@@ -37,6 +42,11 @@
   "/sociology/concepts/latin-american-dependency-liberation-sociology": {
     "t": "拉美依附理论与解放社会学",
     "e": "从普雷维什的历史价格表、卡多佐与法莱托的比较和哥伦比亚农民的土地故事入手，分清贸易、国内联盟和参与式研究需要的证据。",
+    "d": "sociology"
+  },
+  "/sociology/concepts/mcdonaldization-of-queues": {
+    "t": "买一份午餐，为什么从排队开始就被安排好了？",
+    "e": "社会学家里策尔用“麦当劳化”描述效率、可计算、可预测和控制怎样进入日常生活。本文跟着一位顾客排队、点单、取餐，逐项检查这四点，再看香港的顾客怎样学会排队，又怎样把快餐店变成自习室。",
     "d": "sociology"
   },
   "/sociology/concepts/moral-panic-is-a-campaign": {
@@ -256,7 +266,7 @@
   },
   "/sociology/institutions/welfare-state": {
     "t": "福利国家与社会政策",
-    "e": "福利国家的核心是组织风险而非施舍：第一套社会保险出自镇压社会民主党的俾斯麦；本篇还讨论贝弗里奇、埃斯平-安德森的三个世界与筹资逻辑。",
+    "e": "生病、失业、变老，谁都可能遇到。一百多年前，一位最讨厌工人政党的宰相，第一个想出了大家一起出钱的办法。后来，各国走上了三条很不一样的路。",
     "d": "sociology"
   },
   "/sociology/institutions/which-empty-homes-are-for-rent": {
@@ -352,6 +362,11 @@
   "/sociology/methods/research-ethics-and-positionality": {
     "t": "研究伦理与位置性：谁在被研究，谁在研究",
     "e": "研究伦理问两件事：研究者能对研究对象做什么，凭什么位置描述他们；从塔斯基吉、贝尔蒙报告与 IRB，到米尔格兰姆、津巴多与原住民数据主权。",
+    "d": "sociology"
+  },
+  "/sociology/methods/small-world-letters-to-boston": {
+    "t": "寄往波士顿的两百多份文件，怎样算出“六度分隔”？",
+    "e": "1960 年代，296 个人试着靠熟人接力，把文件送给一位素不相识的股票经纪人，最后只有 64 份到达。翻开原论文的表格，重算那个著名的平均数，再看 2003 年的电子邮件实验怎样修正它。",
     "d": "sociology"
   },
   "/sociology/methods/statistical-modeling": {
@@ -451,7 +466,7 @@
   },
   "/sociology/thinkers/robert-merton": {
     "t": "罗伯特·K. 默顿",
-    "e": "默顿以中层理论批评宏大理论，他的自我实现预言、马太效应等都是可检验的机制命题；托马斯定理则出自托马斯夫妇 1928 年，并非默顿首创。",
+    "e": "一家好好的银行，只因为有人传说它要倒闭，就真的倒闭了。讲这个故事的人，少年时在街头变魔术，后来给社会学留下了一整套好用的词。",
     "d": "sociology"
   },
   "/sociology/thinkers/talcott-parsons": {

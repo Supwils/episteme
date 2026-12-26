@@ -1039,4 +1039,10 @@ export const COSMOLOGY_KB_DATA = [
     titleEn: "Weighing the Unseen Companion of Gaia BH1",
     category: "致密天体",
   },
+  {
+    slug: "太阳系--日食与月食",
+    title: "月亮的影子只有两百多千米宽：日食与月食",
+    titleEn: "Solar and Lunar Eclipses: Sizes of the Shadows",
+    category: "太阳系",
+  },
 ];

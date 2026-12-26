@@ -160,7 +160,7 @@ $$\left(\frac{p}{q}\right)\left(\frac{q}{p}\right) = (-1)^{\frac{p-1}{2}\cdot\fr
 1. **Riemann 猜想**：$\zeta(s)$ 非平凡零点的实部都是 $1/2$，千禧年七大问题之首
 2. **孪生素数猜想**：存在无穷多对差为 2 的素数；张益唐（2013）证明了有无穷多对素数的差不超过某个固定的数
 3. **Goldbach 猜想**要求每个大于 2 的偶数都是两个素数之和。陈景润证明每个充分大的偶数可写成一个素数与另一个数之和，后者至多是两个素数的乘积。这与猜想要求的“两个素数”还差一步，而且只对充分大的偶数成立。[陈景润，1966 年简报](https://www.sciengine.com/doi/pdf/8663c8f4bb65481c80325a4101d215ac)
-4. **ABC 猜想**：对 $a+b=c$（$\gcd(a,b)=1$），$\text{rad}(abc)$（各个不同素因子的乘积）通常不会太小；Mochizuki 的证明仍有争议，详见下文
+4. **ABC 猜想**：对 $a+b=c$（$\gcd(a,b)=1$），$\text{rad}(abc)$（各个不同素因子的乘积）通常不会太小；2026 年 12 月有了两份经机器核对的证明，详见下文
 5. **BSD 猜想**：椭圆曲线的秩等于其 $L$-函数在 $s=1$ 处的零点阶数，千禧年问题之一
 
 ## 纸面之外：当代数论的数字
@@ -175,13 +175,17 @@ $$\left(\frac{p}{q}\right)\left(\frac{q}{p}\right) = (-1)^{\frac{p-1}{2}\cdot\fr
 
 **RSA 的攻防记录**：现代密码学的安全性，是用"分解一个大数到底有多难"来度量的。RSA-768（768 比特、232 位十进制）在 2009 年 12 月被攻破；RSA-250（829 比特、250 位十进制）在 2020 年 2 月被一支六人团队用数域筛法（Number Field Sieve）分解，耗费约 2700 个 CPU 核·年。2026 年 9 月，斯蒂芬·韦斯（Stephen A. Weis）又借助 GPU 分解了 896 比特的 [RSA-896](https://saweis.net/posts/rsa-896.html)。正因如此，现实系统普遍使用 2048 比特以上的密钥，在经典计算机上破解它仍遥不可及。
 
-## 一场未结的争议：abc 猜想与证明的判定
+## abc 猜想：一场争议，和两份机器核对的证明
 
 abc 猜想比较的是两个数的加法结果与它们的素因子。为此先定义 $\operatorname{rad}$：把一个数的不同素因子各取一次，再相乘。取 $1+8=9$，三数乘积为 72，$\operatorname{rad}(72)=2\cdot3=6$，小于 $c=9$。
 
 abc 猜想的一种表述是：对每个 $\varepsilon>0$，存在只依赖 $\varepsilon$ 的常数 $K_\varepsilon$，使所有互素正整数三元组 $a+b=c$ 都有 $c\leq K_\varepsilon\operatorname{rad}(abc)^{1+\varepsilon}$。粗略地说，$c$ 不会比 $\operatorname{rad}(abc)$ 大太多。所以像上面这样孤立的 $c>\operatorname{rad}(abc)$ 的例子不会反驳猜想；需要考察的是固定 $\varepsilon$ 后的比值能否无界。
 
 望月新一 2012 年公开预印本，2021 年四篇论文刊出。Scholze 与 Stix 在 2018 年讨论后将书面异议集中到第三篇推论 3.12 的比较环节；望月书面回应认为，他们的简化改动了原论证的对象和比较前提。证明已经刊出，但双方对关键一步各执一词。想了解分歧，可以围绕推论 3.12 对照阅读下面三份材料。[期刊专辑](https://ems.press/journals/prims/issues/1507)；[Scholze 与 Stix 的异议](https://www.math.uni-bonn.de/people/scholze/WhyABCisStillaConjecture.pdf)；[望月的回应](https://www.kurims.kyoto-u.ac.jp/~motizuki/Cmt2018-08.pdf)
+
+2026 年 12 月，事情有了新的转折，而且没有经过望月的路线。12 月 12 日，OpenAI 公布了 abc 猜想的一份 Lean 证明。同一天，阿尔波格、一位没有署名的同事和 Anthropic 的模型 Claude 也交出了他们的证明，那是一批四十一项数论结果中的一部分。麻省理工学院的安德鲁·萨瑟兰用好几个独立的检查程序核对，两份证明都通过了。[OpenAI 证明的核对](https://math.mit.edu/~drew/abc/)；[另一份的核对](https://math.mit.edu/~drew/alpoge-anon-claude/)
+
+萨瑟兰同时提醒，机器确认的是“这句形式化的话有证明”，至于这句话是否正好表达了原来的意思，要由人来判断。就 abc 猜想本身来说，被证明的陈述与公开题库里早先写好的版本一致。两份证明都还没有正式发表，也没有人完整地读懂它们，望月的论证是否成立，仍是另一个问题。怎样看待这类证明，见[[machine-checked-millennium-proofs|机器核对过的证明，人还没有读懂]]。
 
 ## 与其他概念的关系
 

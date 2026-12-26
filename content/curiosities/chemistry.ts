@@ -2,6 +2,15 @@ import type { Curiosity } from "@/lib/curiosities";
 
 export const CHEMISTRY_CURIOSITIES: Curiosity[] = [
   {
+    id: "soai-reaction-picks-a-hand",
+    title: "有一种化学反应，会自己选定左手或右手",
+    detail:
+      "许多分子像手一样分左右，普通反应得到的总是各一半。日本化学家硤合宪三做出了一种反应：产物会帮助制造更多的自己，开始时碰巧多出的几个分子，最后能占到 99.99%。重做一次，也许轮到另一只手获胜。它得到了 2026 年的诺贝尔化学奖。",
+    source: "Nobel Prize in Chemistry 2026: Popular information, NobelPrize.org",
+    tags: ["手性", "自催化"],
+    url: "/chemistry/frontier/how-chemistry-chose-one-hand",
+  },
+  {
     id: "kekule-benzene-not-a-snake-dream",
     title: "梦见蛇咬尾巴的故事，比苯环论文晚了 25 年",
     detail:

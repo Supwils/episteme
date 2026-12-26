@@ -26,7 +26,7 @@
   },
   "/political-science/concepts/civil-society": {
     "t": "公民社会",
-    "e": "1989 年团结工会、公民论坛等独立组织推动东欧剧变；公民社会不等于非政府组织，本篇梳理从黑格尔到葛兰西的概念史与托克维尔的结社传统。",
+    "e": "工会、教会、球迷会和邻里互助组织，既不属于政府，也不以赚钱为主，它们构成公民社会。本篇从波兰团结工会讲起，介绍托克维尔、葛兰西和普特南的看法，也说明结社为什么有时会伤害民主。",
     "d": "political-science"
   },
   "/political-science/concepts/constitution": {
@@ -81,7 +81,7 @@
   },
   "/political-science/concepts/ideology": {
     "t": "意识形态",
-    "e": "“意识形态”由德特拉西 1796 年创造，原指观念的科学，后被拿破仑用作贬义；它不只是别人的偏见，马克思与葛兰西都对其作了批判分析。",
+    "e": "意识形态是一套互相连接的政治看法，帮助人们判断什么公平、谁该负责。本篇从 1796 年这个词的诞生讲起，介绍马克思、曼海姆、葛兰西和弗里登的不同理解，也用实验说明它怎样影响每个人。",
     "d": "political-science"
   },
   "/political-science/concepts/justice": {
@@ -151,7 +151,7 @@
   },
   "/political-science/concepts/public-opinion-and-propaganda": {
     "t": "公众舆论与宣传",
-    "e": "1922 年李普曼在《公众舆论》中指出，人们是通过头脑中的图像认识外部世界的；宣传不只是谎言，本篇讲舆论的形成机制与现代宣传理论。",
+    "e": "我们对世界的大部分看法，来自别人转告的消息。本篇从李普曼讲到伯内斯、军队的宣传片和今天的算法，说明宣传怎样起作用，也说明实验为什么常常发现它没有传说中那么强。",
     "d": "political-science"
   },
   "/political-science/concepts/public-policy": {
@@ -236,7 +236,7 @@
   },
   "/political-science/frontier/sortition-deliberative-democracy": {
     "t": "公民大会：抽签、协商与制度回应",
-    "e": "沿招募、同意、分层、出席、讨论与建议回应追踪公民大会，以爱尔兰原报告和虚构招募算例区分构成、学习、授权与政策影响，说明随机程序为何不能独自保证民主质量。",
+    "e": "抽签选出一百多个普通人，给他们几个月的时间学习和争论，再向政府提出建议，这叫公民大会。本文从法国和爱尔兰的例子讲起，说明名单怎样抽、讨论怎样进行、建议有没有用，以及批评者担心什么。",
     "d": "political-science"
   },
   "/political-science/institutions/ballot-to-seat-workshop": {
@@ -466,7 +466,7 @@
   },
   "/political-science/international-relations/foreign-aid-and-development": {
     "t": "对外援助与发展",
-    "e": "1948 年马歇尔计划在四年内向西欧提供约 130 亿美元援助，是规模最大的对外援助项目；援助究竟有没有用、条件性是否合理，至今仍有争论。",
+    "e": "对外援助是一国政府或国际机构为帮助别国发展而提供的资金和服务。它有时救人无数，有时没有到达学校就不见了。本篇从马歇尔计划讲到蚊帐实验和 2025 年的削减，介绍各方的争论。",
     "d": "political-science"
   },
   "/political-science/international-relations/global-governance": {
@@ -506,7 +506,7 @@
   },
   "/political-science/international-relations/migration-and-refugee-politics": {
     "t": "移民与难民政治",
-    "e": "1951 年《难民公约》为因迫害而逃离的人提供国际法保护，至今仍是难民保护的核心；本篇区分移民、难民与寻求庇护者，并分析移民议题的政治化。",
+    "e": "难民、移民和寻求庇护者在法律上有什么区别？国家必须接收谁，可以拒绝谁？本篇从南森护照和 1951 年《难民公约》讲起，介绍今天的制度、研究结果，以及主张放宽和收紧的理由。",
     "d": "political-science"
   },
   "/political-science/international-relations/montreal-protocol-multilateral-fund": {
@@ -601,7 +601,7 @@
   },
   "/political-science/isms/cosmopolitanism": {
     "t": "世界主义",
-    "e": "第欧根尼据说自称“世界公民”，这条轶闻见于第欧根尼·拉尔修的《名哲言行录》；世界主义有多重含义，本篇梳理其历史脉络与当代政治哲学。",
+    "e": "世界主义主张，每个人不论生在哪国，都同样值得关心。它有几种不同的含义。本篇从第欧根尼和康德讲到今天的援助、移民与欧盟，也介绍反对者的理由。",
     "d": "political-science"
   },
   "/political-science/isms/end-of-history": {
@@ -661,12 +661,12 @@
   },
   "/political-science/isms/neoliberalism": {
     "t": "新自由主义",
-    "e": "1973 年智利政变后，“芝加哥男孩”推行激进的私有化与市场化改革；新自由主义是一个竞争性概念，本篇讲它从学术网络到政策霸权，以及撒切尔与里根的转型。",
+    "e": "“新自由主义”通常指 1970 年代以后重视市场、减少政府干预的思想和政策。本篇从智利讲到撒切尔、里根和华盛顿共识，说明这个词怎样变成争论的焦点，以及各方的理由。",
     "d": "political-science"
   },
   "/political-science/isms/populism": {
     "t": "民粹主义",
-    "e": "2016 年英国脱欧与特朗普当选让民粹主义成为主流术语，此后被用来分析欧尔班、博索纳罗、查韦斯等人；民粹主义并非独立完整的意识形态，有左右两种变体。",
+    "e": "民粹主义把社会看成纯洁的人民与腐败的精英之间的对立，可以与左派或右派的主张结合。本篇从 1892 年美国的农民讲到庇隆、查韦斯和欧尔班，介绍它为什么兴起，对民主有什么好处和危险。",
     "d": "political-science"
   },
   "/political-science/isms/postcolonialism": {
@@ -676,7 +676,7 @@
   },
   "/political-science/isms/progressivism": {
     "t": "进步主义",
-    "e": "1906 年辛克莱的《丛林》揭露芝加哥肉联厂的恶劣条件，促成同年《纯净食品和药品法》；进步主义是一种倾向而非固定纲领，美国进步时代约在 1890 至 1920 年。",
+    "e": "进步主义相信，社会的问题可以通过公共改革逐步解决。本篇从 1906 年美国的肉类加工厂讲起，介绍进步时代的成就和错误，也介绍今天这个词的几种用法与各方的批评。",
     "d": "political-science"
   },
   "/political-science/isms/republicanism": {

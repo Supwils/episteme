@@ -3,7 +3,7 @@ summary: "韦布望远镜用成像寻找早期星系候选，再用光谱辨认�
 title: JWST 怎样确认早期星系并估计它们的质量
 title_en: How JWST Confirms Early Galaxies and Estimates Their Masses
 status: published
-updated: 2026-11-18
+updated: 2026-12-26
 category: 星系形成
 horizon: 2020s
 order: 3
@@ -65,7 +65,7 @@ Naidu 等人的论文在 2026 年 1 月正式刊出。韦布的棱镜光谱里�
 
 这种统计通常画成**紫外光度函数**，给出某一红移段里单位共动体积内落在各个亮度区间的星系数量。共动体积把观测区域换算到统一的膨胀尺度，方便比较不同时代的丰度。只拿目录里的个数除以望远镜扫过的表面面积，还会漏掉两种变化。暗源在受背景影响的位置可能进不了目录，相同红移的星系也可能在某些视线方向成群出现。前者由探测和筛选流程决定，后者与星系本身的空间分布有关。一个视场曝光再久，仍然只覆盖同一片天空。【6–7】
 
-另一项正式发表的 GLIMPSE 研究借助前景星系团的引力放大，观测本来太暗的星系。它的暗端估算采用光度红移来选择样本，并将模拟天体放入观测图像，估计在不同情况下找回它们的比例。放大提高了发现暗源的机会，也改变了在背景天区有效搜索的面积。这个样本和比较宽的亮源巡天覆盖光度函数的不同部分，合用时要保留各自的完备率和误差。从大视场开展更多观测可以改善亮端取样。罗曼太空望远镜已于 2026 年 8 月 30 日发射，NASA 在 10 月 22 日报告任务进入科学标定阶段，其大视场近红外巡天可为后续比较补上更多天区。【7–9】
+另一项正式发表的 GLIMPSE 研究借助前景星系团的引力放大，观测本来太暗的星系。它的暗端估算采用光度红移来选择样本，并将模拟天体放入观测图像，估计在不同情况下找回它们的比例。放大提高了发现暗源的机会，也改变了在背景天区有效搜索的面积。这个样本和比较宽的亮源巡天覆盖光度函数的不同部分，合用时要保留各自的完备率和误差。从大视场开展更多观测可以改善亮端取样。罗曼太空望远镜已于 2026 年 8 月 30 日发射，12 月 8 日进入工作轨道，科学观测预计 2027 年初开始，其大视场近红外巡天可为后续比较补上更多天区。【7–9】
 
 目前能并排比较的是各个巡天在指定亮度与红移下的计数、部分天体的光谱和与这些观测相容的质量范围。若多个独立视场用相近的标准都得到更高的亮端丰度，理论模型便需要解释更长的明亮期、更多的近期成星，或其他可以提高紫外发光的过程。要衡量这些星系对 [[cosmic-reionization|宇宙再电离]] 的贡献，还需要另估更暗的星系有多少，以及电离光有多大比例能逃出星系。【3、6–7】
 
@@ -92,4 +92,4 @@ F356W、F410M 与 F444W 有重叠，一个亮的窄谱线能影响多档测光�
 6. Naidu, R. P. et al. (2026). A Cosmic Miracle: A Remarkably Luminous Galaxy at $z_{\rm spec}=14.44$ Confirmed with JWST. _The Open Journal of Astrophysics_, 9。图 2 为测得的光谱特征，第 4.1 节说明亮端丰度比较。[正式期刊版](https://astro.theoj.org/article/156033-a-cosmic-miracle-a-remarkably-luminous-galaxy-at-_z_-sub-spec-sub-14-44-confirmed-with-jwst) · [全文第 4.1 节](https://arxiv.org/html/2505.11263#S4.SS1)
 7. Chemerynska, I. et al. (2026). The first GLIMPSE of the faint galaxy population at Cosmic Dawn with JWST: The evolution of the ultraviolet luminosity function across z ∼ 9–15. _Monthly Notices of the Royal Astronomical Society_, 546, staf2267。透镜选样、完备性与暗端光度函数。[期刊论文](https://doi.org/10.1093/mnras/staf2267) · [公开全文](https://arxiv.org/abs/2509.24881)
 8. NASA（2026 年 8 月 30 日）。[罗曼太空望远镜发射公告](https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/)。
-9. NASA（2026 年 10 月 22 日）。[罗曼太空望远镜进入科学标定阶段](https://science.nasa.gov/blogs/roman/2026/10/22/nasas-roman-space-telescope-enters-final-commissioning-phase/)。
+9. NASA（2026 年 12 月 11 日）。[罗曼太空望远镜到达 L2](https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/)。

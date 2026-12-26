@@ -92,7 +92,7 @@ $$3\times0.01^2\times0.99+0.01^3\approx0.0003$$
 
 T 门很难直接在表面码上可靠地完成。通行的做法是先制备一种特殊的状态，叫**魔法态**，再用它去完成 T 门。过去要用许多粗糙的魔法态提炼出一个精细的，这一步常常占去机器的大部分。
 
-2024 年，吉德尼（Craig Gidney）等人提出“培育”的办法，让一个魔法态在小方格里慢慢长大，边长边检查。模拟显示，它所用的资源比以前的办法少大约十倍。[10] 2025 年底，超导芯片上的实验做到了：错误减少到四十分之一，代价是只留下 8% 的尝试。[11] 2026 年 12 月，Helios 上的预印本又报告，T 门的出错率也能随码距增大而下降，码距从 3 增加到 5，大约除以 1.6 到 1.8。[6]
+2024 年，吉德尼（Craig Gidney）等人提出“培育”的办法，让一个魔法态在小方格里慢慢长大，边长边检查。模拟显示，它所用的资源比以前的办法少大约十倍。[10] 2025 年底，谷歌团队在超导芯片上做到了：错误减少到四十分之一，代价是只留下 8% 的尝试。这篇论文 2026 年 10 月发表在《科学》上，作者说，还要在更大的规模上演示它，才谈得上实用。[11] 2026 年 12 月，Helios 上的预印本又报告，T 门的出错率也能随码距增大而下降，码距从 3 增加到 5，大约除以 1.6 到 1.8。[6]
 
 解码器也要跟得上。错误症状源源不断地送来，如果处理得比产生得慢，就会越积越多。Willow 在码距 5 上做到了实时处理，平均延迟 63 微秒。将来有上千个逻辑量子比特时，光是解码就需要专门的高速计算机。
 
@@ -140,7 +140,7 @@ IBM 按照这个思路制定了计划，目标是 2029 年造出一台有 200 �
 8. Lin, W. et al. [_Surface code logical operations on a superconducting quantum processor_](https://arxiv.org/abs/2607.01473). 预印本，2026 年 7 月。
 9. Paetznick, A. et al. [_Demonstration of logical qubits and repeated error correction with better-than-physical error rates_](https://arxiv.org/abs/2404.02280). 预印本 2024 年；修订后以 _Improved quantum processor logical error rates via correction and detection_ 为题发表于 Nature 654, 349–355 (2026)。
 10. Gidney, C., Shutty, N. & Jones, C. [_Magic state cultivation: growing T states as cheap as CNOT gates_](https://arxiv.org/abs/2409.17595). 预印本，2024 年。模拟结果。
-11. Rosenfeld, E. et al. [_Magic state cultivation on a superconducting quantum processor_](https://arxiv.org/abs/2512.13908). 预印本，2025 年 12 月。
+11. Rosenfeld, E. et al. [_Magic state cultivation on a superconducting quantum processor_](https://arxiv.org/abs/2512.13908). 预印本 2025 年 12 月；Science，2026 年 10 月 15 日在线发表，DOI: 10.1126/science.aee7961。[谷歌的说明](https://blog.google/innovation-and-ai/models-and-research/quantum-computing/magic-state-cultivation-quantum-computing/)。
 12. Bravyi, S. et al. [_High-threshold and low-overhead fault-tolerant quantum memory_](https://arxiv.org/abs/2308.07915). Nature 627, 778–782 (2024). DOI: 10.1038/s41586-024-07107-7.
 13. IBM Quantum. [_IBM lays out clear path to fault-tolerant quantum computing_](https://www.ibm.com/quantum/blog/large-scale-ftqc). 2025 年 6 月。公司公布的路线图。
 14. Gidney, C. [_How to factor 2048 bit RSA integers with less than a million noisy qubits_](https://arxiv.org/abs/2505.15917). 预印本，2025 年。资源估算。

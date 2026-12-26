@@ -79,6 +79,11 @@
     "e": "从本尼迪克特所记祖尼的仪式筹备、多布的互助网络和夸夸嘉夸瓦库面具的去向，理解怎样用可查的社会关系与历史材料解释一项实践。",
     "d": "anthropology"
   },
+  "/anthropology/culture-and-method/how-surnames-began": {
+    "t": "人是从什么时候开始有姓的",
+    "e": "孟姜女不姓孟，商鞅也不姓商。中国古代的姓和氏原来是两回事；日本平民到 1875 年才必须有姓，土耳其人要等到 1934 年，冰岛人至今大多没有。看看姓是谁需要的，又怎样越来越集中。",
+    "d": "anthropology"
+  },
   "/anthropology/culture-and-method/what-is-culture": {
     "t": "什么是文化",
     "e": "说“这是他们的文化”，到底说明了什么？从泰勒的定义、博厄斯的纹样到柯比的人工语言实验，看人类学怎样用文化概念比较做法、理解行动的意义，并追查做法怎样形成。",
@@ -97,6 +102,11 @@
   "/anthropology/frontier/digital-heritage-and-3d-ethics": {
     "t": "数字遗产与三维伦理",
     "e": "2016 年 4 月，帕尔米拉凯旋门的缩小复制品立在伦敦特拉法加广场，批评者称之为没有叙利亚社区在场的纪念演出。三维模型拯救的是记忆，还是展示权？",
+    "d": "anthropology"
+  },
+  "/anthropology/frontier/homo-naledi-teeth-proteins": {
+    "t": "洞里的二十个人，为什么都是女性",
+    "e": "南非一处深洞里，躺着二十多位三十万年前的古人类。2026 年，科学家从牙齿表面取出蛋白质，查出其中至少二十位都没有男性的标记。为什么洞里只找到女性？他们是被埋葬的吗？",
     "d": "anthropology"
   },
   "/anthropology/frontier/museum-restitution-after-2020s": {
@@ -252,6 +262,11 @@
   "/anthropology/prehistory-and-archaeology/liangzhu-jade-and-dams": {
     "t": "良渚的玉琮和水坝，凭什么让人想到国家",
     "e": "五千年前的良渚人雕刻玉琮，也用草包着泥修筑水坝。从一件玉器、一坝泥包和几个水库数字出发，看研究者怎样讨论“早期国家”，又在哪里保留意见。",
+    "d": "anthropology"
+  },
+  "/anthropology/prehistory-and-archaeology/rapa-nui-moai-and-collapse": {
+    "t": "复活节岛的石像怎样上路，岛上的人又经历了什么",
+    "e": "十几吨重的石像怎样离开采石场？几次搬运试验给出了不同的答案。岛上的人砍光树木后自取灭亡的故事，也受到古代 DNA 的挑战，更确定的灾难来自十九世纪的掳人船。",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/stratigraphy-and-context": {

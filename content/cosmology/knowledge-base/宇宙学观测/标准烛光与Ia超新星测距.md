@@ -4,7 +4,7 @@ title: 标准烛光与Ia型超新星测距
 titleEn: Standard Candles and Type Ia Supernova Distance Measurement
 category: 宇宙学观测
 tags: [Ia型超新星, 标准烛光, 暗能量, 宇宙加速膨胀, 光变曲线, 菲利普斯关系, 哈勃常数]
-updated: 2026-12-06
+updated: 2026-12-26
 status: published
 ---
 
@@ -164,7 +164,7 @@ Riess 等 1998 分析 16 个高红移事件，Perlmutter 等 1999 分析 42 个�
 ## 未来：LSST 与罗曼望远镜
 
 - **Vera Rubin 天文台（LSST）**：长期多历元测光将产生大量候选；实际产额与宇宙学精度依巡天节奏、分类、宿主红移、选择与校准，不能按候选总数保证参数精度
-- **罗曼空间望远镜**（Nancy Grace Roman ST，前 WFIRST）：2026 年 8 月发射、截至 10 月处于科学调试[11]；其后续近红外巡天计划对较高红移 的 Ia 超新星进行高信噪比光谱分类和光变曲线测量，探索 $z > 1$ 的暗能量演化
+- **罗曼空间望远镜**（Nancy Grace Roman ST，前 WFIRST）：2026 年 8 月 30 日发射，12 月 8 日进入日地 L2 附近的工作轨道，科学观测定于 2027 年 1 月 1 日以前开始[11]；其后续近红外巡天计划对较高红移 的 Ia 超新星进行高信噪比光谱分类和光变曲线测量，探索 $z > 1$ 的暗能量演化
 
 设计模拟里的测光候选产额，不自动等于宇宙学可用的 Ia 型样本。光谱分类、宿主减光和标准化仍然要一项项做。罗曼走近红外，是为了在 $z \gt  1.5\,$ 仍能看见被红移出光学窗口的硅线和光变峰。更高红移并不会自动给出更干净的 $w\!(z)$，除非前身星混合在那段宇宙时间里仍然服从同一套菲利普斯关系。
 
@@ -222,4 +222,4 @@ Ia 型超新星在这场争论里不是旁证，而是把晚期膨胀史钉在�
 - [9] DESI Collaboration (2025，v3). DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints. [作者版本](https://arxiv.org/html/2503.14738v3)（Eq22/Table6：组合、自由度与显著性）。
 
 - [10] Maoz, D., Mannucci, F., & Nelemans, G. (2014). [Observational clues to the progenitors of Type-Ia supernovae](https://arxiv.org/abs/1312.0628). ARA&A, 52, 107–170。
-- [11] NASA. [Roman mission 与当前状态](https://science.nasa.gov/mission/roman-space-telescope/)。
+- [11] NASA (2026-12-11). [Roman 到达 L2](https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/)。

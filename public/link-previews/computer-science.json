@@ -56,7 +56,7 @@
   },
   "/computer-science/algorithms/convolutional-neural-networks": {
     "t": "卷积神经网络",
-    "e": "2012年AlexNet在ImageNet竞赛中震惊视觉界，卷积神经网络由此走红；本文指出卷积不只是“滤镜”，并解释局部连接、权重共享等先验如何变成网络结构。",
+    "e": "手机怎样认出照片里是猫？它先找边，再找耳朵和胡须，最后才说是猫。这种办法是从猫的大脑里学来的，2012 年让电脑看图的错误一下子少了四成。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/decision-trees": {
@@ -346,7 +346,7 @@
   },
   "/computer-science/concepts/blockchain": {
     "t": "区块链",
-    "e": "2008年中本聪发表比特币论文，提出无需可信第三方的去中心化账本，其核心正是一条哈希链接的区块序列；本文澄清区块链既不等于比特币，也不自动等于去中心化，并追溯中本聪之前的前史。",
+    "e": "没有银行，没有法院，互相不认识的人怎样共同保管一本账？区块链给出了一个办法。它怎样防止偷改，为什么要用掉那么多电，又有哪些事情其实不需要它？",
     "d": "computer-science"
   },
   "/computer-science/concepts/caching-strategies": {
@@ -816,7 +816,7 @@
   },
   "/computer-science/frontier/ai-interpretability": {
     "t": "机制可解释性：从可命名特征到因果机制",
-    "e": "研究者在 CLIP 模型里找到过一个“蜘蛛侠神经元”，但一个好懂的神经元并不等于完整解释。本文说明怎样研究模型内部的计算过程、哪些证据能支持哪种结论，以及目前的方法还做不到什么。",
+    "e": "工程师能看到人工智能模型里的每一个数，却不知道这些数在算什么。本文从一句押韵诗和一次加法讲起，说明研究者怎样打开模型、做内部实验，以及到 2026 年底哪些问题仍然看不清。",
     "d": "computer-science"
   },
   "/computer-science/frontier/cluster-training-systems": {
@@ -826,7 +826,7 @@
   },
   "/computer-science/frontier/confidential-computing-and-tees": {
     "t": "机密计算：把信任从运维手里收回硬件",
-    "e": "静态加密和传输加密都保护不了正在被计算的明文，机密计算试图让使用者不必再信任云厂商的运维，改为信任芯片；本文说明它保护什么、不保护什么，讲从飞地到机密虚拟机，以及作为关键环节的远程证明。",
+    "e": "把数据交给别人的电脑计算，怎样确定机主没有偷看？机密计算让芯片给内存上锁，并签名证明里面运行的是什么。本文讲它的办法、用途，以及 2025 至 2026 年几次把锁打开的研究。",
     "d": "computer-science"
   },
   "/computer-science/frontier/diffusion-models": {
@@ -836,7 +836,12 @@
   },
   "/computer-science/frontier/ebpf-verifier": {
     "t": "eBPF 验证器：把内核扩展变成可判定问题",
-    "e": "eBPF让观测、网络和安全逻辑以受限字节码在内核中运行，验证器要在加载前证明程序会停止、访存合法；本文指出通过验证不等于内核无漏洞，并讲抽象解释与完备性、并发等开放问题。",
+    "e": "2024 年，一次多读一格的错误让 850 万台电脑蓝屏。Linux 的 eBPF 允许往系统最核心处装小程序，装入前先由验证器逐条检查。本文讲它怎样检查、为什么会误拒，以及还有哪些漏洞。",
+    "d": "computer-science"
+  },
+  "/computer-science/frontier/exponential-time-hypothesis-falls": {
+    "t": "一根支柱倒了：指数时间假设被推翻",
+    "e": "三百个开关，几百条规则，能不能全部满足？几十年来，人们相信除了几乎逐个去试，没有好得多的办法。2026 年 10 月，两家公司的人工智能各自找到了更快的算法，许多建立在这个信念上的结论要重新检查。",
     "d": "computer-science"
   },
   "/computer-science/frontier/formal-verification": {
@@ -846,12 +851,12 @@
   },
   "/computer-science/frontier/fully-homomorphic-encryption": {
     "t": "全同态加密：在密文上计算",
-    "e": "能不能把数据加密后交给别人计算，对方算完却始终看不到内容？2009 年 Gentry 首次证明可以，这就是全同态加密。本文说明它为什么要不断清除噪声、几种主流方案各适合什么，以及它离实用还有多远。",
+    "e": "把数据锁进盒子，请别人隔着盒子算好再送回来，对方始终不知道里面是什么。全同态加密用数学做到了这件事。本文用几个小数字走一遍它的办法，再看它为什么慢、今天已经用在哪里。",
     "d": "computer-science"
   },
   "/computer-science/frontier/inference-time-compute-and-reasoning": {
     "t": "推理时计算与推理模型：让机器学会\"多想一会儿\"",
-    "e": "2024年9月OpenAI发布o1-preview，模型先生成一段用户看不见的推理再作答；本文澄清三个常见误解，说明为什么这类训练需要能自动核对的答案，并梳理各家进展与争议。",
+    "e": "同一个人工智能模型，多给它一些时间打草稿，难题的成绩就会提高。本文讲这种办法怎样训练、为什么从数学和编程开始，2026 年进步到哪里，以及那份草稿能不能相信。",
     "d": "computer-science"
   },
   "/computer-science/frontier/large-language-models": {
@@ -876,7 +881,7 @@
   },
   "/computer-science/frontier/post-quantum-cryptography": {
     "t": "后量子密码：在机器造出来之前更换全世界的锁",
-    "e": "能破解今天公钥密码的量子计算机还没有造出来，全世界却已经开始更换密码。本文说明为什么不能等它出现再动手，新标准进展到哪一步，以及更大的密钥和签名带来了哪些麻烦。",
+    "e": "网上的锁靠几道数学难题保护，量子计算机能解开其中最常用的两道。2026 年底，人工智能又找到了不用量子计算机的弱点，各国加快换锁。本文讲新锁的原理、代价和进度。",
     "d": "computer-science"
   },
   "/computer-science/frontier/quantum-algorithms": {
@@ -886,12 +891,12 @@
   },
   "/computer-science/frontier/retrieval-augmented-generation-and-agents": {
     "t": "检索增强与智能体：把语言模型接到世界上",
-    "e": "语言模型不知道昨天的新闻，也没读过你公司的文档。检索增强生成让它先查资料再回答，智能体则让它自己决定查什么、做什么。本文讲这两种做法怎样运作，质量取决于哪些细节，以及为什么很难保证可靠。",
+    "e": "语言模型不知道昨天的新闻，也没读过你公司的文件。让它先查资料再回答，或者给它一套工具自己动手，就能弥补。本文讲这两种办法怎样工作，为什么做十步比做一步难得多，以及 2026 年的几次事故。",
     "d": "computer-science"
   },
   "/computer-science/frontier/sustainable-computing": {
     "t": "计算的碳足迹：可持续计算的实测与分歧",
-    "e": "国际能源署2025年估计，全球数据中心2024年用电约415太瓦时，2030年将增至约945太瓦时；本文先分清实测、估计和外推三种数字，再说明常用指标PUE量不出计算是否有用。",
+    "e": "问聊天机器人一句话，用的电大约够微波炉转一秒。全世界的数据中心加起来，一年用的电却超过许多国家。本文讲这两个数字怎样测出来，为什么机器越来越省电，总用电仍在增加。",
     "d": "computer-science"
   },
   "/computer-science/frontier/zero-knowledge-proofs": {
@@ -931,7 +936,7 @@
   },
   "/computer-science/pioneers/bjarne-stroustrup": {
     "t": "比雅尼·斯特劳斯特鲁普",
-    "e": "斯特劳斯特鲁普受Simula启发，在贝尔实验室创造了C++；本文澄清C++不只是“加了类的C”，并阐释它让语言特性相互作用、整体大于部分之和的核心设计哲学。",
+    "e": "斯特劳斯特鲁普读博士时，一种语言好写却太慢，另一种很快却难写。他想把两者的长处合在一起，于是在贝尔实验室创造了 C++，也留下了兼容旧代码带来的麻烦。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/butler-lampson": {
@@ -1581,7 +1586,7 @@
   },
   "/computer-science/theory/error-correcting-codes": {
     "t": "纠错码理论",
-    "e": "旅行者号的信号穿越近30亿公里仍能还原出清晰照片，靠的是纠错码；本文澄清纠错码不是重复发送数据，从1940年代的通信危机讲到用奇偶校验纠错的汉明码。",
+    "e": "光盘上划了一道，照样能放音乐；二维码破了一角，手机还能扫。1947 年，一位程序员因为机器在周末停工而发火，从此有了让信息自己改正错误的办法。",
     "d": "computer-science"
   },
   "/computer-science/theory/fiat-shamir-1986": {
@@ -1596,7 +1601,7 @@
   },
   "/computer-science/theory/fine-grained-complexity": {
     "t": "细粒度复杂度",
-    "e": "即使证明了P≠NP，也说不清编辑距离是否必须n²、全源最短路是否必须n³；细粒度复杂度在更强的假设下追问多项式的指数。本文以正交向量与编辑距离为例，讲细粒度归约。",
+    "e": "两条很长的基因逐字比较，要平方那么多步，还能不能更快？细粒度复杂度用几条假设来回答。2026 年 10 月，其中三条被推翻，还有一条站着。本文说明原来的地图怎样画，现在哪些地方要重画。",
     "d": "computer-science"
   },
   "/computer-science/theory/floyd-1967-assigning-meanings": {

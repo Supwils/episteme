@@ -2,6 +2,15 @@ import type { Curiosity } from "@/lib/curiosities";
 
 export const LAW_CURIOSITIES: Curiosity[] = [
   {
+    id: "gambia-sues-myanmar",
+    title: "把缅甸告上国际法院的，是一万千米外的小国",
+    detail:
+      "2019 年，西非国家冈比亚起诉缅甸对罗兴亚人实施种族灭绝。冈比亚自己没有受到伤害，但法院认为，加入《灭绝种族罪公约》的每个国家都有权要求别国遵守。2026 年 11 月，法院以九比六认定缅甸负有责任，这是第一次有国家被判自己实施了种族灭绝。",
+    source: "ICJ, The Gambia v. Myanmar, judgment of 19 November 2026; Lawfare (2026)",
+    tags: ["国际法院", "种族灭绝公约"],
+    url: "/law/judgment-analyses/gambia-v-myanmar-2026-genocide",
+  },
+  {
     id: "carbolic-smoke-ball-ad",
     title: "药商在报上夸口，结果真的赔了一百英镑",
     detail:

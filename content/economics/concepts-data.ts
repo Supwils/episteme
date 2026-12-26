@@ -54,6 +54,12 @@ export const ECONOMICS_CONCEPTS_DATA = [
   },
   { slug: "consumer-surplus", title: "消费者剩余", subtitle: "Consumer Surplus", field: "" },
   {
+    slug: "consumption-and-tomorrow",
+    title: "消费与明天：为什么花钱要看将来",
+    subtitle: "Consumption and Expectations of Tomorrow",
+    field: "宏观经济学",
+  },
+  {
     slug: "country-macro-diagnostics-forecasting",
     title: "国家宏观诊断与经济预测",
     subtitle: "Country Macro Diagnostics and Economic Forecasting",

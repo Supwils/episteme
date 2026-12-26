@@ -2,6 +2,16 @@ import type { Curiosity } from "@/lib/curiosities";
 
 export const ECONOMICS_CURIOSITIES: Curiosity[] = [
   {
+    id: "hall-consumption-cannot-be-predicted",
+    title: "一个经济理论的证据是：什么都预测不了",
+    detail:
+      "经济学家罗伯特·霍尔想，如果人们花钱时已经考虑到将来，那么只有意外的新消息才会改变消费，而新消息是无法预料的。所以理论如果正确，消费的变化就应当预测不出来。1978 年他检验了数据，大体上真是这样。2026 年，他得到了诺贝尔经济学奖。",
+    source:
+      "Prize in Economic Sciences 2026: Popular information, NobelPrize.org; Hall (1978), JPE 86(6)",
+    tags: ["消费", "预期"],
+    url: "/economics/concepts/consumption-and-tomorrow",
+  },
+  {
     id: "invisible-hand-once",
     title: "《国富论》里，“看不见的手”只出现过一次",
     detail:

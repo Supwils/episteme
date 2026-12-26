@@ -3,7 +3,7 @@ title: 气候临界点：为什么触发和完成可以相隔很久
 title_en: "Climate Tipping Points: Thresholds and the Time to Change"
 summary: "从格陵兰冰盖的升温与降温试验，到大西洋环流的锚系观测，区分变化的阈值、转变所需时间和证据能支持的判断。"
 status: published
-updated: 2026-11-18
+updated: 2026-12-26
 category: 气候系统
 horizon: 2020s
 order: 1
@@ -64,6 +64,12 @@ related:
 
 变化的快慢也很重要。范韦斯滕等人 2026 年在同一个模式里比较了不同的二氧化碳增加速度。增加得慢时，环流一直稳定到升温约 5.5℃；增加得快时，环流更难维持。所以只说“升温多少度会触发”还不够，还要说明用多长时间升到那个温度。[^baker][^rate]
 
+淡水实验本身的做法也会影响答案。往北大西洋加淡水时，为了不让整个海洋越来越淡，研究者要在别处把盐补回来。梅林（Oliver Mehling）等人 2026 年比较了两种补法：如果补在海面，有一部分盐正好落在北大西洋，抵消了加进去的淡水，环流就要多承受约 0.06 斯维德鲁普的淡水才会崩溃。因此，一些模拟可能把今天离临界点的距离估得偏远。[^mehling]
+
+那么本世纪会减弱多少？2026 年 4 月，波特曼（Valentin Portmann）等人用多种观测资料校正各个气候模式，在中等排放情景下估计，到 2100 年环流会减弱约 51%，90% 的区间是 43% 至 59%。没有校正时，各模式平均只减弱 32%，而且彼此相差极大。差别主要来自南大西洋：许多模式把那里的表层盐度算偏了。作者之一也承认，选用哪些海域的资料带有主观成分，所以这个数字还可能变动。[^portmann][^egu]
+
+环流减弱以后，欧洲会变冷吗？2026 年 12 月，阿拉斯特鲁埃·德阿森霍等人用一个地球系统模式做了 72 次模拟。环流每多减弱 10%，欧洲平均约降温 0.23℃，可是温室气体同时在使它升温。两者相抵，到本世纪末，欧洲大部分地区仍会比工业化前暖。爱尔兰和英国是例外，在温室气体排放较低的情景里，环流减弱 35% 至 50%，它们就可能比工业化前更冷。这项研究的主要结果来自一个模式，它对环流减弱的反应又偏弱；别的模式算出，环流减弱一半时，欧洲降温从约 1℃ 到 4℃ 不等。[^europe][^smc]
+
 IPCC 第六次评估认为，AMOC 在本世纪很可能减弱，并对 2100 年前不会突然崩溃给出中等信度。“中等信度”表示现有证据还不充分，不能排除这种可能。对可能受影响的国家来说，不必等到科学上有定论才开始准备。冰岛政府 2025 年在联合国表示，已把环流不稳定的风险列入国家安全议程，2026 年又组织了情景演练。[^ipcc][^iceland][^exercise]
 
 ## 珊瑚暴露于热压力以后
@@ -82,10 +88,10 @@ IPCC 第六次评估认为，AMOC 在本世纪很可能减弱，并对 2100 年�
 
 ## 跨域连接
 
-- **[[dynamical-systems|动力系统与分岔]]**为临界点提供了数学描述。一些模型预言，系统越接近门槛，受扰后恢复得越慢，这一刻的状态与上一刻就越相似。研究者常把它当作预警信号，但外来扰动本身改变时也会出现类似现象，所以要排除其他原因。
-- **[[statistics|统计学]]**提醒读者，置信区间只在所用模型成立时才有意义。前面 2025 至 2095 年的区间，没有包括“模型本身选错了”的可能。换一种指标或假设，结果就可能落在区间之外。
-- **[[珊瑚礁|珊瑚礁]]**的监测需要两种资料配合。卫星能持续观测整片海域的温度，潜水员才能查明珊瑚的真实状态。对照同一地点的两种记录，可以检验同样的高温在不同水深和海流条件下，造成的损失是否相同。
-- **[[climate-economics-carbon-pricing|气候经济学与碳定价]]**要面对一个难题：临界点的概率难以估计，后果却可能极大，怎样把它计入成本？常见的做法是设定几种情景，例如环流减弱得快或慢，分别估算对农业和沿海设施的影响，并说明各自采用了什么假设。
+- **[[dynamical-systems|动力系统与分岔]]**为临界点提供了数学描述。一些模型预言，系统越接近门槛，受扰后恢复得越慢，这一刻的状态与上一刻就越相似。研究者常把它当作预警信号，但外来扰动本身改变时也会出现类似现象，所以要排除其他原因。就像一把快要倒下的椅子，轻轻一推就晃很久。
+- **[[statistics|统计学]]**提醒读者，置信区间只在所用模型成立时才有意义。前面 2025 至 2095 年的区间，没有包括“模型本身选错了”的可能。换一种指标或假设，结果就可能落在区间之外。所以读到一个年份时，要连同它的条件一起记住。
+- **[[珊瑚礁|珊瑚礁]]**的监测需要两种资料配合。卫星能持续观测整片海域的温度，潜水员才能查明珊瑚的真实状态。对照同一地点的两种记录，可以检验同样的高温在不同水深和海流条件下，造成的损失是否相同。有的礁能恢复，有的不能，原因就藏在这些差别里。
+- **[[climate-economics-carbon-pricing|气候经济学与碳定价]]**要面对一个难题：临界点的概率难以估计，后果却可能极大，怎样把它计入成本？常见的做法是设定几种情景，例如环流减弱得快或慢，分别估算对农业和沿海设施的影响，并说明各自采用了什么假设。买保险的人也是这样想的，并不是因为确信会着火。
 
 ## 参考文献
 
@@ -106,6 +112,16 @@ IPCC 第六次评估认为，AMOC 在本世纪很可能减弱，并对 2100 年�
 [^baker]: Baker, J. A. et al., [“Continued Atlantic overturning circulation even under climate extremes”](https://doi.org/10.1038/s41586-024-08544-0), _Nature_ 638, 987–994 (2025)。
 
 [^rate]: van Westen, R. M. et al., [“Failure to track a stable AMOC state under rapid climate change”](https://doi.org/10.1038/s41558-026-02730-w), _Nature Climate Change_ 16, 1195–1206 (2026)。
+
+[^mehling]: Mehling, O., Vanderborght, E. & Dijkstra, H. A., [“Critical freshwater forcing for AMOC tipping in climate models – compensation matters”](https://esd.copernicus.org/articles/17/563/2026/), _Earth System Dynamics_ 17, 563 (2026)。
+
+[^portmann]: Portmann, V., Swingedouw, D., Khattab, O. & Chavent, M., [“Observational constraints project a ~50% AMOC weakening by the end of this century”](https://doi.org/10.1126/sciadv.adx4298), _Science Advances_ 12 (2026)，SSP2-4.5 情景。
+
+[^egu]: 欧洲地球科学联合会博客，[对 Swingedouw 的访谈](https://blogs.egu.eu/divisions/np/2026/05/20/observational-constraints-help-narrowing-down-uncertainty-on-the-future-of-the-amoc/)，2026 年 5 月 20 日，方法的局限。
+
+[^europe]: Alastrué de Asenjo 等，[“AMOC weakening unlikely to cool large parts of Europe in a warming climate”](https://doi.org/10.1038/s41586-026-11361-2), _Nature_ (2026)。
+
+[^smc]: 西班牙科学媒体中心，[各国专家对这项研究的评论](https://www.sciencemediacentre.es/en/most-europe-would-still-experience-temperatures-higher-pre-industrial-levels-even-if-amoc-were)，2026 年 12 月 9 日。
 
 [^ipcc]: IPCC，[第六次评估报告第一工作组第 9 章](https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/)，§9.2.3，评估减弱与突然崩溃。
 

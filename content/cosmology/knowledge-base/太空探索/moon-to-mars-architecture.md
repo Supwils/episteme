@@ -8,7 +8,7 @@ tags:
   - 月球基地
   - 火星探索
   - 深空航天
-updated: 2026-10-30
+updated: 2026-12-26
 ---
 
 # 月球到火星架构
@@ -35,7 +35,7 @@ Artemis I 已在 2022 年完成无人绕月试飞。NASA 将 Artemis 定位为�
 
 日期必须分开写。Artemis I 于 2022 年 11 月 16 日从肯尼迪航天中心 39B 发射，猎户座飞船无人绕月，12 月 11 日在太平洋溅落。它验证的是太空发射系统（SLS）与猎户座再入、导航和热防护，而不是月面着陆。猎户座的服务舱由欧洲空间局提供。没有这节推进、电源与散热，绕月与再入都无法闭合。国际接口在第一发无人任务里就已经是架构的一部分，而不是后来才加上的外交装饰。
 
-Artemis II 是载人绕月，不是登月。2026 年 4 月 1 日，Reid Wiseman、Victor Glover、Christina Koch 与加拿大航天局的 Jeremy Hansen 乘猎户座出发，4 月 6 日从月球近旁飞过，4 月 10 日在圣迭戈近海溅落。四人没有踏上月面。它是Artemis首次载人飞行，在深空环境中检验这套飞船的生命保障等系统，为后续任务收集数据；载人生命保障进入地月空间的历史则早于Artemis。
+Artemis II 是载人绕月，不是登月。2026 年 4 月 1 日，Reid Wiseman、Victor Glover、Christina Koch 与加拿大航天局的 Jeremy Hansen 乘猎户座出发，4 月 6 日从月球近旁飞过，4 月 10 日在圣迭戈近海溅落。绕到月球背后时，他们离地球最远约 40.7 万公里，超过了阿波罗 13 号 1970 年创下的约 40.0 万公里，成为迄今离地球最远的人。这也是 1972 年阿波罗 17 号以后，人类第一次飞到月球附近。四人没有踏上月面。它是Artemis首次载人飞行，在深空环境中检验这套飞船的生命保障等系统，为后续任务收集数据；载人生命保障进入地月空间的历史则早于Artemis。
 
 后续载人着陆在本文写作时仍属计划，不能写成已经完成。商业载人着陆系统、新一代舱外服和月面机动车辆都还在验证链上。把「架构图上有登月器」读成「已经有人站在南极」，是把任务序列压缩成了宣传句。
 
@@ -119,7 +119,8 @@ SLS 负责把猎户座送进地月转移。猎户座负责乘员舱与返回。�
 - NASA. [Architecture](https://www.nasa.gov/architecture/). 2026年10月更新的目标、能力与架构说明。
 - NASA. [Artemis I](https://www.nasa.gov/mission/artemis-i/). 2022年无人任务记录。
 - NASA. [Artemis II](https://www.nasa.gov/mission/artemis-ii/). 2026年载人绕月任务记录。
-- NASA. [Artemis II Astronauts Back in Houston, Reunite with Families](https://www.nasa.gov/blogs/missions/2026/04/11/artemis-ii-astronauts-back-in-houston-reunite-with-families/). 2026年4月11日。
+- NASA. [Artemis II Astronauts Back in Houston, Reunite with Families](https://www.nasa.gov/blogs/missions/2026/04/11/artemis-ii-astronauts-back-in-houston-reunite-with-families/). 2026年4月11日，最远距离 252,756 英里。
+- Al Jazeera. [Artemis II breaks record for the furthest human travel from Earth](https://www.aljazeera.com/news/2026/4/6/artemis-ii-breaks-record-for-the-furthest-human-travel-from-earth). 2026年4月6日，与阿波罗13号纪录的比较。
 - NASA. [Artemis III](https://www.nasa.gov/mission/artemis-III/). 近地轨道验证任务计划。
 - U.S. Government Accountability Office. 2026. [NASA: Assessments of Major Projects, GAO-26-108556](https://files.gao.gov/reports/GAO-26-108556/index.html). Gateway与任务架构变更部分。
 - Colaprete et al. 2010. [Detection of water in the LCROSS ejecta plume](https://doi.org/10.1126/science.1186986). _Science_ 330, 463–468。

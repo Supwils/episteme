@@ -120,7 +120,7 @@ it("uses the matching body paragraph when the article lede repeats the same word
   const [preferred, fallback] = directives?.split("&") ?? [];
   expect(preferred).toMatch(/^text=.+-,.+,-.+$/);
   expect(decodeURIComponent(fallback ?? "")).toBe("text=黑洞");
-  expect(passage.closest("p")?.textContent).toContain("足够大质量的黑洞时");
+  expect(passage.closest("p")?.textContent).toContain("都有一个巨大的黑洞");
   expect(passage.closest("p")?.querySelector("mark")?.textContent).toBe("黑洞");
 
   const [prefix, matchAndSuffix] = preferred!.slice(5).split("-,");

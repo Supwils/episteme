@@ -1719,35 +1719,35 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1600,
     "title": "德川幕府",
-    "desc": "1603年，德川家康在江户（今东京）建立了日本最后一个幕府——德川幕府。德川家族统治日本约260年（1603-1868年），创造了日本历史上最长的和平时期——\"德川和平\"。幕府通过\"参...",
+    "desc": "1600年，德川家康在关原击败对手，取得支配全国的优势。1603年，朝廷任命他为征夷大将军，他把政权中心设在江户，也就是今天的东京。1615年，德川军攻陷大阪城，消灭了丰臣氏。此后两百...",
     "era": "earlyModern",
     "region": "asia",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1602,
     "title": "荷兰东印度公司",
-    "desc": "1602年，荷兰东印度公司（VOC）成立——这是世界上第一个股份制公司、第一个发行股票的公司、第一个拥有自己军队和铸币权的公司。VOC的初始资本约650万荷兰盾——相当于今天的约1亿美...",
+    "desc": "16世纪末，荷兰各城的商人纷纷派船前往亚洲购买胡椒和香料。公司太多，彼此抬高采购价格，利润随之下降。1602年3月20日，荷兰共和国议会促成它们合并，成立联合东印度公司，荷兰语缩写为V...",
     "era": "earlyModern",
     "region": "europe",
     "cat": "economy",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1607,
     "title": "詹姆斯敦殖民地",
-    "desc": "1607年5月，约105名英国殖民者在弗吉尼亚河畔建立了詹姆斯敦——英国在北美第一个永久定居点。前三年极为艰难——约70%的殖民者死于疾病、饥饿和与波瓦坦部落的冲突。殖民者在绝望中甚至...",
+    "desc": "1606年12月，三艘船载着弗吉尼亚公司的104名移民离开伦敦。公司希望他们寻找黄金，并找到通往太平洋的水路。1607年5月14日，他们在今天弗吉尼亚州的詹姆斯河边登陆，随后修建三角形...",
     "era": "earlyModern",
     "region": "americas",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1610,
@@ -1807,24 +1807,24 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1648,
     "title": "威斯特伐利亚和约",
-    "desc": "1648年，欧洲三十年战争的各方在威斯特伐利亚（今德国西部）签署了和约——《威斯特伐利亚和约》。这一和约结束了欧洲最后一场大规模宗教战争，同时确立了现代国际关系的基本原则：国家主权、领...",
+    "desc": "1618年，波希米亚的新教贵族在布拉格把两名皇帝官员扔出窗外，战争由此爆发。争端起初集中在神圣罗马帝国内部，既有信仰矛盾，也有皇帝与诸侯的权力之争。丹麦、瑞典、法国和西班牙先后参战，天...",
     "era": "earlyModern",
     "region": "europe",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 5
   },
   {
     "year": 1683,
     "title": "维也纳之战",
-    "desc": "1683年9月，奥斯曼帝国大军约15万人围攻维也纳——哈布斯堡帝国的首都。这是奥斯曼帝国对欧洲心脏地带的最后一次大规模进攻。维也纳守军约1.5万人坚守了两个月。在城防即将崩溃之际，波兰...",
+    "desc": "1683年春天，奥斯曼大维齐尔卡拉·穆斯塔法帕夏率军向哈布斯堡王朝的都城维也纳进发。支持他的还有反对哈布斯堡统治的匈牙利贵族。维也纳城市史资料估计，出发的总人数约20万，其中8万人负责...",
     "era": "earlyModern",
     "region": "europe",
     "cat": "military",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1685,
@@ -1884,13 +1884,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1756,
     "title": "七年战争",
-    "desc": "七年战争（1756-1763年）是18世纪最大规模的全球冲突——涉及欧洲、北美、加勒比、西非、印度和菲律宾。有时被称为\"第一次世界大战\"。英国与普鲁士结盟对抗法国、奥地利、俄国、西班牙...",
+    "desc": "1754年，英国殖民军与法国人在北美的俄亥俄河谷交火，年轻的军官乔治·华盛顿参加了战斗。两年后，欧洲战争也全面爆发。普鲁士国王腓特烈二世占有原属奥地利的西里西亚，奥地利想要夺回。英国与...",
     "era": "earlyModern",
     "region": "global",
     "cat": "military",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1760,
@@ -1983,13 +1983,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1810,
     "title": "拉美独立运动",
-    "desc": "1808-1833年间，拉丁美洲几乎全部从西班牙和葡萄牙独立。独立运动的直接原因是1808年拿破仑入侵西班牙——殖民地的精英们趁宗主国混乱之际宣布独立。独立运动的领袖包括西蒙·玻利瓦尔...",
+    "desc": "19世纪初，西班牙和葡萄牙统治着美洲的大片土地。1804年，加勒比海的海地经过奴隶起义率先摆脱法国统治，美洲各地的奴隶主因此十分不安。1808年，拿破仑占领西班牙，迫使国王退位。殖民地...",
     "era": "modern",
     "region": "americas",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 7
   },
   {
     "year": 1820,
@@ -2016,13 +2016,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1830,
     "title": "铁路时代扩张",
-    "desc": "1830年，利物浦-曼彻斯特铁路正式开通——这是世界上第一条定期客运和货运铁路。铁路的出现彻底改变了人类对距离和时间的认知。此前，最快的陆上交通方式是马车——每小时约15公里。蒸汽机车...",
+    "desc": "1830年以前，从利物浦到曼彻斯特要么乘船走运河，约需12小时，要么坐3小时的颠簸马车。1830年9月15日，两城之间的铁路开通。它是世界上第一条连接两座城市、按时刻表运行，并且由蒸汽...",
     "era": "modern",
     "region": "europe",
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1839,
@@ -2049,13 +2049,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1844,
     "title": "电报商业化",
-    "desc": "1844年5月24日，塞缪尔·莫尔斯在华盛顿向巴尔的摩发送了世界上第一条电报信息：\"上帝创造了何等奇迹！\"（What hath God wrought!）。电报的出现实现了人类历史上第...",
+    "desc": "19世纪30年代，几个国家的发明者都在试验用电流传送信息。英国人库克和惠斯通在1837年合作，用电流使磁针偏转，指向字母盘上的字母。第二年，他们沿大西部铁路架设线路，从伦敦帕丁顿通到约...",
     "era": "modern",
     "region": "americas",
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 5
   },
   {
     "year": 1848,
@@ -2093,13 +2093,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1853,
     "title": "黑船来航",
-    "desc": "1853年7月8日，美国海军准将马修·佩里率领四艘黑色蒸汽军舰驶入江户湾（今东京湾）。日本人从未见过如此巨大的蒸汽船——他们称之为\"黑船\"。佩里递交了美国总统的国书，要求日本开放贸易。...",
+    "desc": "1853年7月8日，美国海军准将马修·佩里率四艘军舰停在江户湾口的浦贺。其中“密西西比号”和“萨斯奎哈纳号”是蒸汽船，另外两艘是帆船。四艘船共有65门炮和近千名船员。它们的船身涂成黑色...",
     "era": "modern",
     "region": "asia",
     "cat": "military",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 5
   },
   {
     "year": 1857,
@@ -2115,13 +2115,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1857,
     "title": "印度大起义",
-    "desc": "1857年，印度士兵（\"西帕依\"）起义反抗英国东印度公司——起因是新发的步枪子弹被传言涂了猪油和牛油（侮辱了穆斯林和印度教徒）。起义迅速蔓延到印度北部和中部——德里、勒克瑙、坎普尔等城...",
+    "desc": "1857年，英国东印度公司统治着印度的大部分地区。公司的孟加拉军约有15.9万人，其中13.5万人是印度士兵，称为西帕依。军中流传新式恩菲尔德步枪的纸壳弹涂有牛油和猪油，印度教徒和穆斯...",
     "era": "modern",
     "region": "asia",
     "cat": "military",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1859,
@@ -2148,13 +2148,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1859,
     "title": "达尔文《物种起源》",
-    "desc": "1859年11月24日，查尔斯·达尔文发表了《物种起源》——这本书彻底改变了人类对生命的理解。达尔文提出了自然选择理论：物种不是上帝创造的，而是从共同祖先演化而来。在生存竞争中，具有有...",
+    "desc": "1858年6月18日，达尔文收到博物学家华莱士从今天的印度尼西亚寄来的文章。达尔文读后十分吃惊，因为华莱士独立想到了与他几乎相同的自然选择理论。达尔文从1830年代末就开始思考这个问题...",
     "era": "modern",
     "region": "europe",
     "cat": "science",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 7
   },
   {
     "year": 1861,
@@ -2170,13 +2170,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1865,
     "title": "美国废奴",
-    "desc": "1865年12月6日，美国宪法第十三修正案被批准——正式废除了美国的奴隶制。这一修正案是美国内战（1861-1865年）的直接成果。林肯总统的《解放奴隶宣言》（1863年）在战时解放了...",
+    "desc": "1863年1月1日，林肯签署的《解放奴隶宣言》生效。它宣布叛乱各州的奴隶获得自由，但不适用于留在联邦内的蓄奴州，也排除了一些已被北军控制的地区。宣言的实际效力要靠军队推进。许多奴隶没有...",
     "era": "modern",
     "region": "americas",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 7
   },
   {
     "year": 1867,
@@ -2214,24 +2214,24 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1870,
     "title": "第二次工业革命",
-    "desc": "第二次工业革命（约1870-1914年）以电力和内燃机为核心。爱迪生的电灯（1879年）、贝尔的电话（1876年）和本茨的汽车（1885年）彻底改变了日常生活。电力使工厂不再需要靠近水...",
+    "desc": "人们说的第二次工业革命，大致指1870年到1914年。早期的蒸汽机器大量使用铁，钢更结实，却很难便宜地生产。1856年，英国人贝塞麦把空气吹进熔化的生铁，烧掉其中多余的碳，从而快速炼钢...",
     "era": "modern",
     "region": "global",
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1871,
     "title": "德意志统一",
-    "desc": "1871年1月18日，普鲁士国王威廉一世在凡尔赛宫的镜厅被拥立为德意志帝国皇帝——德意志统一完成。这一统一是由\"铁血宰相\"奥托·冯·俾斯麦通过\"铁与血\"——即外交和战争——实现的。俾斯...",
+    "desc": "19世纪中叶，说德语的地区分成几十个邦国和自由城市，奥地利与普鲁士是其中最强的两个。1848年革命时，议员在法兰克福讨论建立统一国家，但是普鲁士国王拒绝接受他们提供的皇冠。商业联系也在...",
     "era": "modern",
     "region": "europe",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 7
   },
   {
     "year": 1876,
@@ -2335,13 +2335,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1914,
     "title": "巴拿马运河通航",
-    "desc": "1914年8月15日，巴拿马运河正式通航——连接了大西洋和太平洋。运河长约82公里，横穿巴拿马地峡。建造过程历时10年（1904-1914年），动用了约7.5万工人，约5600人在建设...",
+    "desc": "1881年，主持开凿苏伊士运河的雷赛布开始在巴拿马施工。他想挖一条没有船闸的海平面运河，但是山地、暴雨和塌方使工程十分困难。疟疾和黄热病夺走许多工人的生命，当时的医生还不知道蚊子会传播...",
     "era": "modern",
     "region": "americas",
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1915,
@@ -2423,13 +2423,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1935,
     "title": "长征结束",
-    "desc": "1934年10月，约8.6万名中国共产党红军从江西瑞金出发，开始了人类历史上最艰苦的军事撤退——长征。在约一年时间内，红军行军约1.2万公里，翻越了约18座山脉、渡过了约24条河流，穿...",
+    "desc": "1934年，国民党军队用碉堡逐步包围共产党在江西的根据地。红军多次作战失利，10月开始向西突围，后来人们把这次转移称为长征。中央红军出发时约8.6万人，还携带大量文件和设备，因此行动缓...",
     "era": "modern",
     "region": "asia",
     "cat": "military",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 7
   },
   {
     "year": 1937,
@@ -2643,13 +2643,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1971,
     "title": "微处理器问世",
-    "desc": "1971年，英特尔工程师特德·霍夫设计了世界上第一个商用微处理器——Intel 4004。这颗芯片集成了约2300个晶体管，时钟频率为740kHz——计算能力大约相当于1945年的EN...",
+    "desc": "1969年，日本计算器公司比吉康委托英特尔设计一组专用芯片。公司工程师岛正利带去的方案需要8种芯片，其中2种共同负责运算和控制。英特尔的特德·霍夫认为芯片太多，成本很难降低。他与斯坦·...",
     "era": "contemporary",
     "region": "americas",
     "cat": "technology",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1975,
@@ -2676,13 +2676,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1979,
     "title": "伊朗革命",
-    "desc": "1979年2月，伊朗国王巴列维被推翻——取而代之的是以阿亚图拉霍梅尼为首的伊斯兰共和国。伊朗革命是20世纪最重要的政治事件之一——它证明了宗教力量可以在现代世界中发动成功的政治革命。国...",
+    "desc": "20世纪60年代，伊朗国王穆罕默德·礼萨·巴列维推行“白色革命”。政府重新分配部分土地，扩大教育，也给予妇女投票权。石油收入使城市快速发展，但是通货膨胀和贫富差距同样加剧。国王限制政党...",
     "era": "contemporary",
     "region": "asia",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1980,
@@ -2764,13 +2764,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1993,
     "title": "欧盟成立",
-    "desc": "1993年11月1日，《马斯特里赫特条约》正式生效——欧洲联盟（欧盟）由此诞生。欧盟的前身是1957年的欧洲经济共同体——最初只有6个国家。欧盟将经济一体化扩展到政治一体化：共同的外交...",
+    "desc": "1950年，法国外长舒曼提出，由一个共同机构管理法国与西德的煤和钢。它们是制造武器的重要原料，共同管理可以使两国更难秘密备战。1951年，法国、西德、意大利、比利时、荷兰和卢森堡签约成...",
     "era": "contemporary",
     "region": "europe",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1994,
@@ -2786,13 +2786,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1995,
     "title": "WTO成立",
-    "desc": "1995年1月1日，世界贸易组织（WTO）正式成立——从关税及贸易总协定（GATT）升级而来。WTO的核心原则包括：最惠国待遇、国民待遇、透明度和争端解决机制。WTO现有166个成员，...",
+    "desc": "第二次世界大战以后，各国想避免30年代互相提高关税的情况。1947年，23个国家达成《关税及贸易总协定》，次年开始实施。它原本只是临时安排，后来却使用了将近半个世纪。成员通过多轮谈判降...",
     "era": "contemporary",
     "region": "global",
     "cat": "economy",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1997,
@@ -2830,13 +2830,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2001,
     "title": "中国加入WTO",
-    "desc": "2001年12月11日，中国正式加入世界贸易组织——这是中国经济崛起的关键催化剂。入世前，中国已经经历了约20年的改革开放；但入世将中国完全融入了全球贸易体系。中国承诺降低关税、开放市...",
+    "desc": "中国是1947年关贸总协定的23个最初签字方之一。1949年以后，台湾方面宣布退出，北京不承认这一决定。1986年，中国申请恢复缔约国地位。工作组从1987年开始审议中国的贸易制度，W...",
     "era": "contemporary",
     "region": "asia",
     "cat": "economy",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 2003,
@@ -2863,13 +2863,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2008,
     "title": "金融危机",
-    "desc": "2008年9月15日，美国投行雷曼兄弟宣布破产——负债约6130亿美元。这是美国历史上最大的破产案。雷曼的倒闭引发了全球金融恐慌——信贷冻结、股市暴跌、银行倒闭。危机的根源是美国次贷市...",
+    "desc": "2000年代初，美国房价持续上涨，贷款条件逐渐放宽。放款机构把次级贷款发给信用记录较差的人，有些贷款起初利息低，几年后却大幅上升。银行把许多贷款装进同一个组合，再分成不同风险的证券出售...",
     "era": "contemporary",
     "region": "americas",
     "cat": "economy",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 7
   },
   {
     "year": 2010,
@@ -2918,13 +2918,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2016,
     "title": "AlphaGo",
-    "desc": "2016年3月，谷歌DeepMind的AlphaGo以4比1击败了世界围棋冠军李世石——这是人工智能发展史上的里程碑时刻。围棋的可能棋局数量（约10^170）远超国际象棋——传统的穷举...",
+    "desc": "1997年，计算机“深蓝”战胜国际象棋冠军卡斯帕罗夫，围棋却在此后很久仍被认为更适合人类。标准围棋盘有361个交叉点，合法局面约有2.1乘10的170次方种，计算机不可能逐一检查。判断...",
     "era": "contemporary",
     "region": "asia",
     "cat": "science",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 2019,
@@ -2951,13 +2951,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2022,
     "title": "俄乌战争升级",
-    "desc": "2022年2月24日，俄罗斯对乌克兰发动全面入侵——这是二战以来欧洲规模最大的军事冲突。普京声称要对乌克兰进行\"去纳粹化\"——但乌克兰总统泽连斯基本身就是犹太人。俄军从多个方向进攻——...",
+    "desc": "2014年，乌克兰总统亚努科维奇在大规模抗议后离开职位。俄罗斯随后控制并吞并克里米亚，支持顿巴斯的武装力量与乌克兰政府军作战。双方在明斯克达成停火协议，但是战斗没有真正停止。2021年...",
     "era": "contemporary",
     "region": "europe",
     "cat": "military",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 7
   },
   {
     "year": 2023,
@@ -2984,13 +2984,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2030,
     "title": "AGI预期",
-    "desc": "通用人工智能（AGI）指在所有认知任务上达到或超过人类水平的AI。它何时出现，研究者看法差别很大：一项对2778名研究者的调查，综合给出的估计是到2047年有一半可能。2023-202...",
+    "desc": "AGI是“通用人工智能”的英文缩写，大意是能够处理许多不同任务，而不只擅长一种工作的人工智能。不过，各机构使用的标准并不相同。OpenAI的章程把它描述为在多数有经济价值的工作中超过人...",
     "era": "future",
     "region": "global",
     "cat": "science",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 7
   },
   {
     "year": 2035,
@@ -3006,13 +3006,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2035,
     "title": "碳中和节点",
-    "desc": "到2035年，全球将处于碳中和承诺的关键执行期。中国承诺2030年前碳达峰、2060年前碳中和；欧盟承诺2050年碳中和；美国承诺2050年碳中和。太阳能和风能成本在过去10年下降了约...",
+    "desc": "二氧化碳进入大气以后，一部分会留存很久，所以升温程度取决于长期累计排放。《巴黎协定》要求各国每五年更新行动计划，最近一轮的主要目标年份是2035年。因此，这一年能够检查各国是否接近本世...",
     "era": "future",
     "region": "global",
     "cat": "economy",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 7
   },
   {
     "year": 2040,
@@ -3083,12 +3083,12 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 2100,
     "title": "星际文明",
-    "desc": "到2100年，人类可能已经在月球、火星、甚至木星和土星的卫星上建立了定居点。SpaceX的星舰和NASA的阿尔忒弥斯计划正在将月球基地从科幻变为现实。核脉冲推进、光帆和反物质推进等技术...",
+    "desc": "本条目把时间放在2100年，只用来讨论遥远的可能性。截至2026年，没有人在地球以外建立永久定居点，也没有航天器到达另一颗恒星。“行星际”是在太阳系内的行星之间活动，“星际”则要前往其...",
     "era": "future",
     "region": "global",
     "cat": "science",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 7
   }
 ];

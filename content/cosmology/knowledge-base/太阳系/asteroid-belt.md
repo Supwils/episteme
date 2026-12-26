@@ -4,7 +4,7 @@ title: 小行星带
 titleEn: The Asteroid Belt
 category: 太阳系
 tags: [小行星带, 谷神星, 灶神星, 木星引力, 陨石, 近地小行星, 行星防御]
-updated: 2026-12-06
+updated: 2026-12-26
 status: published
 ---
 
@@ -77,6 +77,8 @@ status: published
 
 **近地小行星**的轨道近日点小于 1.3 AU。**潜在威胁小行星**（PHA）则采用地球轨道最小交会距离不超过 0.05 AU、绝对星等 $H\le22$ 等筛选条件。常见的“约 140 m”是采用特定反照率估出的尺寸，不是正式定义中的直接测量直径。被列为 PHA 也不等于已经预测会撞击地球。[8]
 
+发现小行星的速度正在加快。薇拉·鲁宾天文台在 2026 年 4 月公布，仅约一个半月的试观测资料里，就有 1.1 万多颗从前不知道的小行星，其中 33 颗是近地小行星，没有一颗对地球构成威胁。它的十年巡天从 6 月底开始，预计会把已知小行星的数量增加到原来的约三倍。[14]
+
 2022 年，DART 有意撞击双小行星 Didymos 的伴星 Dimorphos，验证动能撞击改变小天体轨道的可行性。Thomas 等人在 2023 年给出的当时周期缩短估计为 $33.0\pm1.0$ 分钟，误差为 $3\sigma$；它是一个有日期与统计口径的结果，后续轨道解可以继续细化。[9]
 
 撞击效果既来自探测器本身的动量，也可能因喷出物反冲而增强。因此目标质量、孔隙率、强度和喷射方向都影响外推。ESA 的 Hera 将进一步约束这些物理量。截至 2026 年 10 月 31 日，ESA 已公布它在接近阶段分辨 Didymos 与 Dimorphos 的影像；后续近距调查仍在任务计划中，不能写作已完成内部结构测量。[10]
@@ -86,6 +88,8 @@ status: published
 ## 样本与内部结构
 
 隼鸟号在 2010 年把系川的微粒带回地球；隼鸟 2 号在 2020 年送回约 5.4 g 龙宫样本，随后继续扩展任务。OSIRIS-REx 在 2023 年返回贝努样本，NASA 后来公布总量为 **121.6 g**，是当时最大的**小行星**返回样本，而不是美国全部太空任务中最大的返回量。[11][12]
+
+2026 年 12 月 5 日，中国的天问二号从小行星 2016 HO3（又名 Kamoʻoalewa）上取得第一份样本，中国由此成为第三个采集到小行星样本的国家。[15] 这颗小行星很小，探测器拍到的图像显示它只有二十米左右。它绕着太阳转，却总在地球附近徘徊，叫作**准卫星**。它从哪里来还有争论：它的颜色偏红，像月球上的岩石，所以有人认为它是一次撞击从月球背面打出来的碎块；也有人计算后认为，它来自主带内侧的可能性更大。[16] 把样本带回实验室，就有机会分辨这两种说法。探测器还打算用另一种方法再采一次，预计 2027 年底以前把样本送回地球。
 
 样本返回使同位素、含水矿物、有机物和颗粒力学可以在可控条件下重复测量。其价值不只在克数，也在于有明确采集位置、污染控制与保存记录。光谱相近的天体仍可能经历不同的水岩反应和表面演化，不能用一个样本替代整个类别。
 
@@ -136,3 +140,9 @@ status: published
 [12] NASA (2024-02-15). [NASA Announces OSIRIS-REx Bulk Sample Mass](https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/).
 
 [13] Walsh, K. J. (2018). [Rubble Pile Asteroids](https://arxiv.org/abs/1810.01815). _Annual Review of Astronomy and Astrophysics_, 56, 593–624.
+
+[14] University of Washington (2026-04-02). [Rubin Observatory discovers over 11,000 new asteroids](https://www.washington.edu/news/2026/04/02/rubin-observatory-11000-new-asteroids/).
+
+[15] The Planetary Society (2026-12-08). [Tianwen-2 has collected a sample from the asteroid Kamoʻoalewa](https://www.planetary.org/articles/tianwen-2-has-collected-asteroid-samples-from-kamooalewa).
+
+[16] Scientific American (2026-06-11). [关于这颗小行星来源的两种看法](https://www.scientificamerican.com/article/chinas-tianwen-2-spacecraft-arrives-at-one-of-earths-mysterious-quasi-moons/).

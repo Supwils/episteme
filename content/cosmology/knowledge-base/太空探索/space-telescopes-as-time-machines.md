@@ -3,7 +3,7 @@ summary: "遥远星系的光记录较早的发射事件，但宇宙学距离不�
 title: 空间望远镜：把宇宙变成时间机器
 title_en: Space Telescopes as Time Machines
 category: 太空探索
-updated: 2026-10-30
+updated: 2026-12-26
 tags:
   - 空间望远镜
   - Hubble
@@ -64,7 +64,7 @@ JWST 主要工作在红外波段。这让它特别适合观测早期宇宙。遥
 
 ## Roman 与大视场宇宙学
 
-罗马空间望远镜已于2026年8月30日发射，2026年10月底仍处于在轨调试阶段。发射、调试完成与巡天科学成果发布是不同的里程碑，不能把预计产额写成已经收集到的目录（NASA，Roman任务与发射记录）。
+罗曼空间望远镜于2026年8月30日发射。12月7日，NASA公布了它的第一批七幅图像，其中银河系中心的拼接图里约有3亿颗恒星。12月8日，它进入日地拉格朗日点L2附近的工作轨道，正式的科学观测定于2027年1月1日以前开始。第一批图像主要用来检验仪器，巡天的科学结果还要再等（NASA，首批图像与到达L2的公告）。
 
 Roman强调大视场近红外巡天，与极深小天区观测互补。计划中的宇宙学研究结合星系分布、弱引力透镜和超新星等探针，分别约束结构增长与膨胀历史。宽视场能在给定时间覆盖更多目标，却仍需权衡深度、重复观测节奏与面积，不能同时把每个天区拍到无限深。
 
@@ -113,4 +113,6 @@ HWO 将面向宜居行星直接成像与广泛天体物理。没有一台望远�
 - NASA Science. [James Webb Space Telescope](https://science.nasa.gov/mission/webb/).
 - NASA Science. [Nancy Grace Roman Space Telescope](https://science.nasa.gov/mission/roman-space-telescope/). 任务状态、调试与计划科学。
 - NASA Science. [Roman Launch](https://science.nasa.gov/mission/roman-space-telescope/roman-launch/).
+- NASA. 2026年12月7日. [NASA Releases First Images From Nancy Grace Roman Space Telescope](https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope).
+- NASA. 2026年12月11日. [Roman Completes Orbital Insertion Burn, Arrives at L2](https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/).
 - NASA Science. [Habitable Worlds Observatory](https://science.nasa.gov/astrophysics/programs/habitable-worlds-observatory/).

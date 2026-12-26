@@ -185,4 +185,14 @@ export const MEDICINE_CURIOSITIES: Curiosity[] = [
     tags: ["维生素", "脚气病", "艾克曼"],
     url: "/medicine/concepts/eijkman-1890-polyneuritis",
   },
+  {
+    id: "no-cervical-cancer-deaths-early-twenties",
+    title: "五年里，英格兰没有二十出头的女性死于宫颈癌",
+    detail:
+      "英格兰从 2008 年起，在学校给十二三岁的女孩接种 HPV 疫苗。这种病毒会引起宫颈癌。2020 到 2024 年，20 至 24 岁的女性中没有一人死于宫颈癌，而按过去的情况推算，本来会有约 23 人。这一批人里，接近九成接种过疫苗。",
+    source:
+      "Sasieni & Falcaro, “Cervical cancer mortality trends following HPV vaccination in England, 2001–24”, The Lancet 408 (2026): 162–168",
+    tags: ["HPV", "疫苗", "宫颈癌"],
+    url: "/medicine/concepts/vaccination",
+  },
 ];

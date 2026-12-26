@@ -114,6 +114,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/anthropology/comparison-and-ethics/oral-tradition-and-history": [
     {
+      url: "/law/judgment-analyses/akayesu-1998-the-mayor-of-taba",
+      title: "阿卡耶苏案：一位镇长，和法庭上第一次说出的罪名",
+    },
+    {
+      url: "/literature/poetics-and-form/anne-carson-red-monster-and-a-box",
+      title: "安妮·卡森：红色的怪物，和一只装着悼念的盒子",
+    },
+    {
       url: "/political-science/international-relations/elysee-1963-ratification-preamble",
       title: "德法已签下《爱丽舍条约》，西德议会为什么还要加一段序言？",
     },
@@ -296,6 +304,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《庄子》里，谁请那只鸟吃了第二次宴席？",
     },
     {
+      url: "/literature/reading-and-reception/grimms-tales-were-revised",
+      title: "格林童话的后妈，原来是亲妈",
+    },
+    {
       url: "/world-cuisine/guides/hunan-chopped-chili-fish-head-and-steam",
       title: "湖南剁椒鱼头，盘底的汁从哪里来？",
     },
@@ -328,6 +340,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "一种气味为什么能让人像回到了从前",
     },
   ],
+  "/anthropology/culture-and-method/how-surnames-began": [
+    {
+      url: "/human-history/knowledge/事件--明治维新",
+      title: "明治维新",
+    },
+    {
+      url: "/anthropology/kinship-and-exchange/kinship-terminology",
+      title: "亲属称谓",
+    },
+  ],
   "/anthropology/culture-and-method/what-is-culture": [
     {
       url: "/anthropology/urban-and-heritage/urban-anthropology",
@@ -352,6 +374,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/anthropology/frontier/ancient-dna-and-identity-claims": [
     {
+      url: "/anthropology/frontier/homo-naledi-teeth-proteins",
+      title: "洞里的二十个人，为什么都是女性",
+    },
+    {
       url: "/anthropology/prehistory-and-archaeology/human-dispersals-and-fossils",
       title: "人类扩散与化石",
     },
@@ -366,6 +392,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "气候考古与正在消失的记录",
     },
   ],
+  "/anthropology/frontier/homo-naledi-teeth-proteins": [
+    {
+      url: "/human-history/knowledge/远古时期--人类起源",
+      title: "人类起源",
+    },
+  ],
   "/anthropology/kinship-and-exchange/descent-and-alliance": [
     {
       url: "/anthropology/kinship-and-exchange/marriage-and-household",
@@ -374,6 +406,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/kinship-and-exchange/bridewealth-is-not-a-sale",
       title: "聘礼不是买人",
+    },
+    {
+      url: "/anthropology/culture-and-method/how-surnames-began",
+      title: "人是从什么时候开始有姓的",
     },
   ],
   "/anthropology/kinship-and-exchange/gender-and-personhood": [
@@ -999,6 +1035,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/anthropology/prehistory-and-archaeology/cities-and-early-states",
       title: "城市与早期国家：四座古城，四种不同的道路",
     },
+    {
+      url: "/anthropology/prehistory-and-archaeology/rapa-nui-moai-and-collapse",
+      title: "复活节岛的石像怎样上路，岛上的人又经历了什么",
+    },
   ],
   "/anthropology/prehistory-and-archaeology/foragers-and-farmers": [
     {
@@ -1018,6 +1058,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/frontier/ancient-dna-and-identity-claims",
       title: "古DNA能替谁认亲",
+    },
+  ],
+  "/anthropology/prehistory-and-archaeology/rapa-nui-moai-and-collapse": [
+    {
+      url: "/anthropology/prehistory-and-archaeology/collapse-and-resilience",
+      title: "崩溃与韧性",
     },
   ],
   "/anthropology/prehistory-and-archaeology/stratigraphy-and-context": [
@@ -1374,10 +1420,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/aesthetics/art-as-progress",
       title: "艺术进步论：一门技法怎样成了评价标准",
-    },
-    {
-      url: "/arts/aesthetics/art-market-and-value",
-      title: "艺术市场与价值：杰作的价格是如何被制造出来的",
     },
   ],
   "/arts/aesthetics/art-and-skill": [
@@ -1922,6 +1964,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "沿街放一台取件柜，为什么离街心远一点反而省路？",
     },
     {
+      url: "/sociology/concepts/broken-windows-an-idea-and-its-tests",
+      title: "一扇破窗没人修，会不会引来犯罪？",
+    },
+    {
       url: "/law/judgment-analyses/brown-v-board-equal-protection",
       title: "Brown v. Board of Education：从平等保护到实际入学",
     },
@@ -1968,6 +2014,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/hume-missing-shade",
       title: "缺失的蓝色：休谟为自己的原则举出的反例",
+    },
+    {
+      url: "/earth-science/processes/how-a-dust-storm-crosses-an-ocean",
+      title: "撒哈拉的尘土怎样飞过大西洋",
     },
     {
       url: "/computer-science/concepts/transparent-pixels-and-color-fringes",
@@ -2578,6 +2628,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "素描：一切造型艺术的基础",
     },
   ],
+  "/arts/media/twelve-bar-blues-and-the-bent-note": [
+    {
+      url: "/literature/poetics-and-form/a-sonnet-turns-at-line-nine",
+      title: "十四行诗为什么常在第九行转弯",
+    },
+  ],
   "/arts/media/why-a-minor-key-sounds-sad": [
     {
       url: "/arts/traditions/gamelan-paired-tuning",
@@ -2932,6 +2988,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/methods/curatorial-practice",
       title: "策展作为论证：展览如何生产艺术史",
+    },
+    {
+      url: "/human-history/knowledge/科技史--盲文",
+      title: "盲文",
     },
   ],
   "/arts/traditions/african-art-modernity": [
@@ -3448,10 +3508,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "拉美结构主义与依附理论",
     },
     {
-      url: "/engineering/frontier/solid-state-battery-manufacturing",
-      title: "全固态电池制造：去掉可燃电解液之后，失效为何没有消失",
-    },
-    {
       url: "/engineering/materials/lithium-ion-battery-rocking-chair",
       title: "手机充电时，锂离子在电池里搬到了哪里",
     },
@@ -3822,10 +3878,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "马利肯 1932：电子可以属于整个分子，而不只属于一根键",
     },
     {
-      url: "/universe-physics/knowledge-base/量子物理--pauli-exclusion-principle",
-      title: "泡利不相容原理",
-    },
-    {
       url: "/cosmology/knowledge-base/太阳系--gas-giants",
       title: "气态巨行星",
     },
@@ -3982,10 +4034,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/chirality",
       title: "手性与对映异构",
-    },
-    {
-      url: "/chemistry/figures/svante-arrhenius",
-      title: "斯万特·阿伦尼乌斯",
     },
     {
       url: "/chemistry/concepts/acid-strength-is-not-concentration",
@@ -4198,6 +4246,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/fischer-1894-lock-and-key",
       title: "费歇尔 1894：酶认得分子的形状，就像锁认得钥匙",
+    },
+    {
+      url: "/chemistry/frontier/how-chemistry-chose-one-hand",
+      title: "分子怎样选定了一只手",
     },
     {
       url: "/chemistry/concepts/functional-groups",
@@ -4594,6 +4646,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "细胞膜与跨膜运输：边界怎样控制物质与能量",
     },
     {
+      url: "/chemistry/frontier/pfas-destruction",
+      title: '销毁"永久化学品"：PFAS 处理的技术竞赛与监管摇摆',
+    },
+    {
       url: "/chemistry/concepts/redox-reactions",
       title: "氧化还原反应",
     },
@@ -4732,10 +4788,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "哮喘与慢阻肺",
     },
     {
-      url: "/cosmology/knowledge-base/多信使天文学--gravitational-wave-detectors-ligo-lisa",
-      title: "引力波探测器LIGO与LISA",
-    },
-    {
       url: "/chemistry/figures/dalton",
       title: "约翰·道尔顿",
     },
@@ -4870,10 +4922,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/fischer-1894-lock-and-key",
       title: "费歇尔 1894：酶认得分子的形状，就像锁认得钥匙",
-    },
-    {
-      url: "/chemistry/concepts/photochemistry",
-      title: "光化学",
     },
     {
       url: "/chemistry/milestones/kekule-1865-benzene",
@@ -5066,6 +5114,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: '销毁"永久化学品"：PFAS 处理的技术竞赛与监管摇摆',
     },
     {
+      url: "/earth-science/frontier/million-year-ice-core",
+      title: "一根装着 120 万年空气的冰芯",
+    },
+    {
       url: "/anthropology/prehistory-and-archaeology/cheese-in-a-perforated-pot",
       title: "一只满是小孔的陶碗，怎么认出它滤过奶酪",
     },
@@ -5222,6 +5274,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/chemistry/concepts/periodic-table": [
     {
+      url: "/universe-physics/knowledge-base/粒子物理--standard-model-overview",
+      title: "标准模型概览",
+    },
+    {
       url: "/universe-physics/knowledge-base/原子物理--bohr-atom-model",
       title: "玻尔原子模型",
     },
@@ -5274,10 +5330,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "门捷列夫周期律（1869）",
     },
     {
-      url: "/universe-physics/knowledge-base/量子物理--pauli-exclusion-principle",
-      title: "泡利不相容原理",
-    },
-    {
       url: "/universe-physics/knowledge-base/量子物理--identical-particles-statistics",
       title: "全同粒子与量子统计",
     },
@@ -5296,6 +5348,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/atomic-structure",
       title: "原子结构",
+    },
+    {
+      url: "/universe-physics/frontier/glueball-bes3",
+      title: "只由力构成的粒子：胶球找到了吗",
     },
   ],
   "/chemistry/concepts/photochemistry": [
@@ -5604,10 +5660,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "塔夫特 1952：把“太挤”和“电子效应”分开计算",
     },
     {
-      url: "/chemistry/frontier/carbon-capture-chemistry",
-      title: '碳捕集与转化：从空气里把二氧化碳"抓"回来，再让它有用',
-    },
-    {
       url: "/life-science/knowledge-base/calvin-benson-14c-path",
       title: "碳路径：棒棒糖里的黑点，怎样变成一条反应路线",
     },
@@ -5634,10 +5686,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/pharmacology",
       title: "药理学基础",
-    },
-    {
-      url: "/cosmology/knowledge-base/星系天文学--milky-way-structure",
-      title: "银河系结构",
     },
     {
       url: "/chemistry/concepts/reaction-mechanisms",
@@ -5696,10 +5744,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/methods/retrosynthesis-and-reaction-optimization",
       title: "逆合成与反应优化：把目标分子变成可执行路线",
-    },
-    {
-      url: "/cosmology/knowledge-base/星际介质--球状星团",
-      title: "球状星团",
     },
     {
       url: "/medicine/figures/tu-youyou",
@@ -5916,10 +5960,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "大气层的结构",
     },
     {
-      url: "/chemistry/frontier/single-atom-catalysis",
-      title: "单原子催化：当催化剂被拆到一个原子",
-    },
-    {
       url: "/cosmology/knowledge-base/宇宙学基础--第一代恒星PopulationIII",
       title: "第一代恒星 Population III",
     },
@@ -5966,10 +6006,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/functional-groups",
       title: "官能团",
-    },
-    {
-      url: "/chemistry/concepts/photochemistry",
-      title: "光化学",
     },
     {
       url: "/cosmology/knowledge-base/致密天体--black-hole-spin-measurement",
@@ -6076,6 +6112,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "温室效应",
     },
     {
+      url: "/cosmology/knowledge-base/天体生物学--exoplanet-atmosphere",
+      title: "系外行星大气探测",
+    },
+    {
       url: "/cosmology/knowledge-base/星系天文学--星暴星系",
       title: "星暴星系",
     },
@@ -6158,6 +6198,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "大阪狐狸乌冬的油豆腐，为什么要另锅煮？",
     },
     {
+      url: "/chemistry/frontier/single-atom-catalysis",
+      title: "单原子催化：当催化剂被拆到一个原子",
+    },
+    {
       url: "/arts/media/painting-media",
       title: "蛋彩、油彩与丙烯：黏结料如何改变画法",
     },
@@ -6212,10 +6256,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/world-cuisine/guides/wuhan-hot-dry-noodles-and-sesame-paste",
       title: "武汉热干面，出碗之前有哪两次沾水？",
-    },
-    {
-      url: "/cosmology/knowledge-base/天体生物学--exoplanet-atmosphere",
-      title: "系外行星大气探测",
     },
     {
       url: "/cosmology/knowledge-base/星际介质--星际介质与分子云",
@@ -6424,10 +6464,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/haber-bosch-process",
       title: "哈伯-博施合成氨（1913）",
-    },
-    {
-      url: "/chemistry/figures/svante-arrhenius",
-      title: "斯万特·阿伦尼乌斯",
     },
   ],
   "/chemistry/figures/gilbert-lewis": [
@@ -6690,8 +6726,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/chemistry/frontier/carbon-capture-chemistry": [
     {
-      url: "/chemistry/frontier/single-atom-catalysis",
-      title: "单原子催化：当催化剂被拆到一个原子",
+      url: "/engineering/frontier/low-carbon-cement-circularity",
+      title: "低碳水泥与循环混凝土：怎样减掉石灰石必然释放的碳",
     },
     {
       url: "/earth-science/frontier/carbon-capture-geoengineering",
@@ -6765,6 +6801,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/engineering/frontier/hydrogen-direct-reduced-iron",
       title: "氢基直接还原铁：绿色钢铁卡在反应炉外的系统工程",
     },
+    {
+      url: "/chemistry/frontier/carbon-capture-chemistry",
+      title: '碳捕集与转化：从空气里把二氧化碳"抓"回来，再让它有用',
+    },
+  ],
+  "/chemistry/frontier/how-chemistry-chose-one-hand": [
+    {
+      url: "/chemistry/concepts/chirality",
+      title: "手性与对映异构",
+    },
   ],
   "/chemistry/frontier/single-atom-catalysis": [
     {
@@ -6814,6 +6860,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/量子物理--波粒二象性",
       title: "波粒二象性",
+    },
+    {
+      url: "/chemistry/frontier/single-atom-catalysis",
+      title: "单原子催化：当催化剂被拆到一个原子",
     },
     {
       url: "/chemistry/concepts/battery-performance-safety-and-circularity",
@@ -7052,6 +7102,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "全固态电池制造：去掉可燃电解液之后，失效为何没有消失",
     },
     {
+      url: "/chemistry/frontier/chemical-recycling-plastics",
+      title: '塑料的化学回收：解聚、热解与"回收"二字的名实之争',
+    },
+    {
       url: "/medicine/figures/alexander-fleming",
       title: "亚历山大·弗莱明",
     },
@@ -7246,10 +7300,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "碰撞理论",
     },
     {
-      url: "/chemistry/figures/svante-arrhenius",
-      title: "斯万特·阿伦尼乌斯",
-    },
-    {
       url: "/chemistry/milestones/werner-1893-coordination",
       title: "维尔纳 1893：六个位置围住一个金属原子",
     },
@@ -7408,10 +7458,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/moseley-1913-xray-atomic-number",
       title: "莫塞莱 1913：用 X 射线给元素排定座次",
-    },
-    {
-      url: "/universe-physics/knowledge-base/原子物理--atomic-spectra",
-      title: "原子光谱",
     },
   ],
   "/chemistry/milestones/cahn-ingold-1951": [
@@ -7706,10 +7752,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/collision-theory",
       title: "碰撞理论",
-    },
-    {
-      url: "/chemistry/figures/svante-arrhenius",
-      title: "斯万特·阿伦尼乌斯",
     },
     {
       url: "/chemistry/milestones/taft-1952-lfer",
@@ -8260,10 +8302,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/reaction-kinetics",
       title: "反应速率",
-    },
-    {
-      url: "/chemistry/concepts/photochemistry",
-      title: "光化学",
     },
     {
       url: "/chemistry/reactions/organic-synthesis",
@@ -8900,10 +8938,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "表面与胶体化学",
     },
     {
-      url: "/engineering/frontier/low-carbon-cement-circularity",
-      title: "低碳水泥与循环混凝土：怎样减掉石灰石必然释放的碳",
-    },
-    {
       url: "/chemistry/reactions/fermentation",
       title: "发酵",
     },
@@ -9114,6 +9148,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生物发光：生命自己点亮的光",
     },
     {
+      url: "/chemistry/frontier/chemical-recycling-plastics",
+      title: '塑料的化学回收：解聚、热解与"回收"二字的名实之争',
+    },
+    {
       url: "/medicine/concepts/digestive-system",
       title: "消化系统：拆开食物、穿过屏障，再分配到全身",
     },
@@ -9192,6 +9230,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/reactions/organic-synthesis",
       title: "有机合成",
+    },
+    {
+      url: "/life-science/knowledge-base/生态系统--真菌的世界",
+      title: "真菌的世界：先消化，再吃下去",
     },
   ],
   "/chemistry/reactions/grignard-reaction": [
@@ -9303,6 +9345,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/chemistry/reactions/photosynthesis": [
+    {
+      url: "/universe-physics/knowledge-base/凝聚态物理--semiconductor-physics",
+      title: "半导体物理",
+    },
     {
       url: "/earth-science/events/great-oxidation-event",
       title: "大氧化事件",
@@ -9700,6 +9746,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/分子生物学--蛋白质组学",
       title: "蛋白质组学：从基因组到功能的桥梁",
+    },
+    {
+      url: "/anthropology/frontier/homo-naledi-teeth-proteins",
+      title: "洞里的二十个人，为什么都是女性",
     },
     {
       url: "/medicine/events/thalidomide-tragedy",
@@ -10258,10 +10308,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "卡尔·沃斯",
     },
     {
-      url: "/computer-science/theory/fine-grained-complexity",
-      title: "细粒度复杂度",
-    },
-    {
       url: "/life-science/frontier/crispr-clinical-revolution",
       title: "CRISPR 走向临床——从剪刀到药物",
     },
@@ -10322,12 +10368,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/methods/nmr-spectroscopy-structure-elucidation",
       title: "NMR：从核自旋到分子结构推断",
-    },
-  ],
-  "/computer-science/algorithms/floyd-warshall": [
-    {
-      url: "/computer-science/theory/fine-grained-complexity",
-      title: "细粒度复杂度",
     },
   ],
   "/computer-science/algorithms/genetic-algorithms": [
@@ -10452,6 +10492,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/algorithms/huffman-coding",
       title: "霍夫曼编码",
+    },
+    {
+      url: "/earth-science/processes/how-lightning-finds-the-ground",
+      title: "闪电怎样找到地面",
     },
     {
       url: "/mathematics/concepts/the-last-order-you-cannot-pack",
@@ -10742,10 +10786,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/probability",
       title: "概率论",
-    },
-    {
-      url: "/cosmology/knowledge-base/致密天体--stellar-mass-black-holes",
-      title: "恒星级黑洞",
     },
     {
       url: "/economics/knowledge-base/macro-diagnostics-matrix-guide",
@@ -11128,6 +11168,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "我们有自由意志吗？",
     },
   ],
+  "/computer-science/algorithms/qr-code-survives-a-torn-corner": [
+    {
+      url: "/engineering/machines/barcode-check-digit",
+      title: "收银台“嘀”的一声里，机器读到了什么",
+    },
+  ],
   "/computer-science/algorithms/random-forests": [
     {
       url: "/chemistry/reactions/cross-coupling-reactions",
@@ -11274,10 +11320,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "路由与交换",
     },
     {
-      url: "/computer-science/theory/fine-grained-complexity",
-      title: "细粒度复杂度",
-    },
-    {
       url: "/mathematics/paradoxes/why-a-new-road-can-make-every-trip-longer",
       title: "新路明明可以不走，为什么通车后大家还是更慢",
     },
@@ -11339,15 +11381,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/computer-science/algorithms/reservoir-sampling-live-entries",
       title: "报名还没结束，怎么只留两张签？",
     },
+    {
+      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
+      title: "时域天文学",
+    },
   ],
   "/computer-science/algorithms/string-matching": [
     {
       url: "/computer-science/algorithms/suffix-trees-and-arrays",
       title: "后缀树与后缀数组",
-    },
-    {
-      url: "/computer-science/theory/fine-grained-complexity",
-      title: "细粒度复杂度",
     },
     {
       url: "/computer-science/algorithms/regular-expressions",
@@ -12802,10 +12844,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "联盟政治与北约",
     },
     {
-      url: "/cosmology/knowledge-base/致密天体--pulsar-timing-array",
-      title: "脉冲星计时阵列",
-    },
-    {
       url: "/political-science/institutions/the-electoral-college",
       title: "美国选举人团制度",
     },
@@ -13646,6 +13684,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "寄存处一小时收了四件外套，平均挂着几件？",
     },
     {
+      url: "/sociology/concepts/mcdonaldization-of-queues",
+      title: "买一份午餐，为什么从排队开始就被安排好了？",
+    },
+    {
       url: "/economics/case-studies/euro-area-fiscal-rules-energy-transition-2026",
       title: "欧元区财政规则与能源转型（2026）",
     },
@@ -14184,10 +14226,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "分布式系统",
     },
     {
-      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
-      title: "时域天文学",
-    },
-    {
       url: "/mathematics/concepts/stochastic-process",
       title: "随机过程",
     },
@@ -14580,6 +14618,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/pioneers/john-mccarthy",
       title: "约翰·麦卡锡",
+    },
+    {
+      url: "/computer-science/frontier/ebpf-verifier",
+      title: "eBPF 验证器：把内核扩展变成可判定问题",
     },
   ],
   "/computer-science/concepts/perceptron-and-the-ai-winter": [
@@ -15060,6 +15102,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "镜像神经元",
     },
     {
+      url: "/engineering/frontier/embodied-ai-robot-reliability",
+      title: "具身人工智能的可靠性：机器人会说会看，为何仍不会收拾陌生厨房",
+    },
+    {
       url: "/psychology/dialogues/klein-winnicott-play",
       title: "克莱因与温尼科特论游戏",
     },
@@ -15187,6 +15233,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/computer-science/concepts/routing-and-switching": [
+    {
+      url: "/sociology/methods/small-world-letters-to-boston",
+      title: "寄往波士顿的两百多份文件，怎样算出“六度分隔”？",
+    },
     {
       url: "/computer-science/pioneers/radia-perlman",
       title: "拉迪亚·珀尔曼",
@@ -15596,6 +15646,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/computer-science/concepts/why-weekly-meetings-shift-across-time-zones": [
     {
+      url: "/human-history/knowledge/科技史--标准时间与时区",
+      title: "标准时间与时区",
+    },
+    {
       url: "/earth-science/concepts/why-earliest-sunset-precedes-the-solstice",
       title: "冬至还没到，太阳怎么已经落得晚了",
     },
@@ -15606,6 +15660,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/theorems/hall-marriage-theorem",
       title: "五组人约五个时段，为什么每组都有空却排不下？",
+    },
+    {
+      url: "/life-science/knowledge-base/生态学--鸟类迁徙",
+      title: "一只四百克的鸟怎样不停歇地飞过太平洋",
     },
   ],
   "/computer-science/concepts/write-ahead-log": [
@@ -15704,6 +15762,42 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "混合专家：稀疏激活的大模型",
     },
   ],
+  "/computer-science/frontier/confidential-computing-and-tees": [
+    {
+      url: "/computer-science/frontier/fully-homomorphic-encryption",
+      title: "全同态加密：在密文上计算",
+    },
+  ],
+  "/computer-science/frontier/exponential-time-hypothesis-falls": [
+    {
+      url: "/computer-science/algorithms/edit-distance-algorithms",
+      title: "编辑距离算法",
+    },
+    {
+      url: "/computer-science/theory/parameterized-complexity",
+      title: "参数化复杂度",
+    },
+    {
+      url: "/computer-science/frontier/post-quantum-cryptography",
+      title: "后量子密码：在机器造出来之前更换全世界的锁",
+    },
+    {
+      url: "/mathematics/frontier/machine-checked-millennium-proofs",
+      title: "机器核对过的证明，人还没有读懂",
+    },
+    {
+      url: "/computer-science/frontier/inference-time-compute-and-reasoning",
+      title: '推理时计算与推理模型：让机器学会"多想一会儿"',
+    },
+    {
+      url: "/computer-science/theory/fine-grained-complexity",
+      title: "细粒度复杂度",
+    },
+    {
+      url: "/computer-science/algorithms/sat-solving",
+      title: "SAT 求解",
+    },
+  ],
   "/computer-science/frontier/formal-verification": [
     {
       url: "/political-science/international-relations/nuclear-deterrence-strategy",
@@ -15751,6 +15845,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/computer-science/frontier/fully-homomorphic-encryption": [
+    {
+      url: "/computer-science/frontier/confidential-computing-and-tees",
+      title: "机密计算：把信任从运维手里收回硬件",
+    },
     {
       url: "/computer-science/frontier/zero-knowledge-proofs",
       title: "零知识证明与隐私计算",
@@ -15910,10 +16008,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/debates/psychoanalysis-efficacy",
       title: "精神分析的疗效之争",
-    },
-    {
-      url: "/engineering/frontier/embodied-ai-robot-reliability",
-      title: "具身人工智能的可靠性：机器人会说会看，为何仍不会收拾陌生厨房",
     },
     {
       url: "/psychology/theorists/carl-rogers",
@@ -16172,6 +16266,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/computer-science/frontier/post-quantum-cryptography": [
     {
+      url: "/economics/frontier/crypto-cbdc-monetary-economics",
+      title: "加密货币、稳定币与央行数字货币的经济学",
+    },
+    {
+      url: "/computer-science/concepts/encryption-basics",
+      title: "加密基础",
+    },
+    {
       url: "/computer-science/theory/interactive-proofs-and-zero-knowledge",
       title: "交互式证明与零知识",
     },
@@ -16188,6 +16290,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "量子算法：Shor 与 Grover 之后的软件边界",
     },
     {
+      url: "/mathematics/knowledge-base/应用--密码学的数学",
+      title: "密码学的数学",
+    },
+    {
+      url: "/computer-science/theory/cryptography-foundations",
+      title: "密码学基础",
+    },
+    {
       url: "/computer-science/theory/average-case-complexity",
       title: "平均情况复杂性与密码学的五个世界",
     },
@@ -16196,12 +16306,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "球堆积与编码：Viazovska 之后",
     },
     {
+      url: "/computer-science/frontier/exponential-time-hypothesis-falls",
+      title: "一根支柱倒了：指数时间假设被推翻",
+    },
+    {
       url: "/computer-science/theory/elgamal-1985",
       title: "ElGamal 1985：把迪菲–赫尔曼密钥交换改写成加密与签名",
     },
     {
       url: "/computer-science/theory/fujisaki-okamoto-pointcheval-stern-2001",
       title: "Fujisaki–Okamoto–Pointcheval–Stern 2001：RSA-OAEP 在 RSA 假设下安全",
+    },
+    {
+      url: "/computer-science/algorithms/public-key-rsa",
+      title: "RSA 公钥密码",
     },
   ],
   "/computer-science/frontier/quantum-algorithms": [
@@ -16226,6 +16344,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "零知识证明与隐私计算",
     },
     {
+      url: "/computer-science/theory/cryptography-foundations",
+      title: "密码学基础",
+    },
+    {
       url: "/mathematics/concepts/number-theory",
       title: "数论",
     },
@@ -16243,6 +16365,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/computer-science/algorithms/approximate-nearest-neighbor-search",
       title: "近似最近邻搜索",
     },
+    {
+      url: "/literature/frontier/llm-training-corpus-litigation",
+      title: "训练语料诉讼还不是判决",
+    },
+  ],
+  "/computer-science/frontier/sustainable-computing": [
+    {
+      url: "/computer-science/frontier/inference-time-compute-and-reasoning",
+      title: '推理时计算与推理模型：让机器学会"多想一会儿"',
+    },
   ],
   "/computer-science/frontier/zero-knowledge-proofs": [
     {
@@ -16252,6 +16384,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/international-relations/intelligence-and-espionage",
       title: "情报与间谍",
+    },
+    {
+      url: "/computer-science/frontier/fully-homomorphic-encryption",
+      title: "全同态加密：在密文上计算",
     },
     {
       url: "/philosophy/concepts/digital-identity",
@@ -16356,10 +16492,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "多伊奇与多伊奇 1963：晚期选择怎样把重要性加权写到完整分析之后",
     },
     {
-      url: "/computer-science/theory/error-correcting-codes",
-      title: "纠错码理论",
-    },
-    {
       url: "/psychology/experiments/conrad-1964",
       title: "康拉德 1964：即时记忆的错误为何跟着声音走而不是跟着字形走",
     },
@@ -16411,6 +16543,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/computer-science/pioneers/dennis-ritchie": [
+    {
+      url: "/computer-science/pioneers/bjarne-stroustrup",
+      title: "比雅尼·斯特劳斯特鲁普",
+    },
     {
       url: "/computer-science/pioneers/ken-thompson",
       title: "肯·汤普森",
@@ -17073,6 +17209,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/computer-science/systems/spanner-truetime": [
+    {
+      url: "/human-history/knowledge/科技史--标准时间与时区",
+      title: "标准时间与时区",
+    },
     {
       url: "/engineering/machines/gps-four-satellites-and-a-clock",
       title: "手机定位为什么至少要收到四颗卫星",
@@ -19008,8 +19148,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/computer-science/theory/fine-grained-complexity": [
     {
+      url: "/computer-science/algorithms/knapsack-problem",
+      title: "背包问题",
+    },
+    {
+      url: "/computer-science/algorithms/edit-distance-algorithms",
+      title: "编辑距离算法",
+    },
+    {
       url: "/computer-science/theory/parameterized-complexity",
       title: "参数化复杂度",
+    },
+    {
+      url: "/computer-science/frontier/exponential-time-hypothesis-falls",
+      title: "一根支柱倒了：指数时间假设被推翻",
     },
   ],
   "/computer-science/theory/floyd-1967-assigning-meanings": [
@@ -19992,6 +20144,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "麦克斯韦妖",
     },
     {
+      url: "/human-history/knowledge/科技史--盲文",
+      title: "盲文",
+    },
+    {
       url: "/life-science/species/axolotl",
       title: "美西螈",
     },
@@ -20050,6 +20206,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/相对论--史瓦西黑洞",
       title: "史瓦西黑洞",
+    },
+    {
+      url: "/engineering/machines/barcode-check-digit",
+      title: "收银台“嘀”的一声里，机器读到了什么",
     },
     {
       url: "/linguistics/writing-systems/input-methods",
@@ -20712,12 +20872,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Yao 1982：什么样的随机数，聪明的对手也分辨不出",
     },
   ],
-  "/computer-science/theory/parameterized-complexity": [
-    {
-      url: "/computer-science/theory/fine-grained-complexity",
-      title: "细粒度复杂度",
-    },
-  ],
   "/computer-science/theory/paxos-lamport-1998": [
     {
       url: "/computer-science/theory/byzantine-generals-lamport-1982",
@@ -20876,10 +21030,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/经典物理--角动量与守恒律",
       title: "角动量与守恒律",
-    },
-    {
-      url: "/computer-science/theory/error-correcting-codes",
-      title: "纠错码理论",
     },
     {
       url: "/universe-physics/knowledge-base/热力学--绝对零度",
@@ -21369,6 +21519,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/mathematics/paradoxes/infinity-hotel",
       title: "希尔伯特旅馆",
     },
+    {
+      url: "/computer-science/frontier/ebpf-verifier",
+      title: "eBPF 验证器：把内核扩展变成可判定问题",
+    },
   ],
   "/computer-science/theory/valiant-1979-permanent": [
     {
@@ -21598,6 +21752,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "中微子质量顺序：振荡之后尚未称出的那一维",
     },
   ],
+  "/cosmology/frontier/gaia-dr4-wobbling-stars": [
+    {
+      url: "/cosmology/knowledge-base/致密天体--stellar-mass-black-holes",
+      title: "恒星级黑洞",
+    },
+    {
+      url: "/cosmology/knowledge-base/宇宙学观测--天体测量与盖亚卫星",
+      title: "天体测量与盖亚卫星",
+    },
+    {
+      url: "/cosmology/knowledge-base/系外行星探测",
+      title: "系外行星探测",
+    },
+    {
+      url: "/cosmology/knowledge-base/星系天文学--milky-way-structure",
+      title: "银河系结构",
+    },
+  ],
   "/cosmology/frontier/hubble-tension": [
     {
       url: "/cosmology/knowledge-base/暗物质与暗能量",
@@ -21606,6 +21778,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/大爆炸理论",
       title: "大爆炸理论",
+    },
+    {
+      url: "/cosmology/knowledge-base/多信使天文学--gravitational-wave-detectors-ligo-lisa",
+      title: "引力波探测器LIGO与LISA",
     },
     {
       url: "/cosmology/knowledge-base/宇宙微波背景",
@@ -21621,15 +21797,25 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/cosmology/knowledge-base/宇宙大尺度结构",
       title: "宇宙大尺度结构",
     },
-    {
-      url: "/cosmology/knowledge-base/宇宙学观测--詹姆斯韦伯空间望远镜",
-      title: "詹姆斯·韦伯空间望远镜",
-    },
   ],
   "/cosmology/frontier/k2-18b-atmosphere": [
     {
+      url: "/cosmology/frontier/gaia-dr4-wobbling-stars",
+      title: "看恒星画圈：盖亚卫星找到的行星和黑洞",
+    },
+    {
       url: "/cosmology/knowledge-base/天体生物学--biosignatures",
       title: "生物标志物",
+    },
+    {
+      url: "/cosmology/knowledge-base/天体生物学--exoplanet-atmosphere",
+      title: "系外行星大气探测",
+    },
+  ],
+  "/cosmology/frontier/little-red-dots": [
+    {
+      url: "/cosmology/knowledge-base/致密天体--supermassive-black-holes",
+      title: "超大质量黑洞",
     },
   ],
   "/cosmology/frontier/nanohertz-gravitational-waves": [
@@ -21752,16 +21938,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "超流体",
     },
     {
-      url: "/universe-physics/knowledge-base/天体物理--超新星与重元素起源",
-      title: "超新星与重元素起源",
-    },
-    {
       url: "/cosmology/knowledge-base/致密天体--magnetars",
       title: "磁星",
-    },
-    {
-      url: "/cosmology/knowledge-base/致密天体--magnetar-flares",
-      title: "磁星耀发",
     },
     {
       url: "/universe-physics/knowledge-base/凝聚态物理--fermi-liquid-theory",
@@ -21808,10 +21986,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "宋人记下的客星，为什么从照片倒推晚了五十多年？",
     },
     {
-      url: "/cosmology/knowledge-base/多信使天文学--gravitational-wave-detectors-ligo-lisa",
-      title: "引力波探测器LIGO与LISA",
-    },
-    {
       url: "/cosmology/knowledge-base/多信使天文学--kilonova-r-process",
       title: "kilonova与r过程核合成",
     },
@@ -21834,10 +22008,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "伽马射线暴",
     },
     {
-      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
-      title: "时域天文学",
-    },
-    {
       url: "/cosmology/knowledge-base/恒星物理--binary-star-evolution",
       title: "双星演化与质量转移",
     },
@@ -21848,10 +22018,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/核物理--neutron-capture-nucleosynthesis",
       title: "中子俘获与元素合成",
-    },
-    {
-      url: "/cosmology/knowledge-base/多信使天文学--kilonova-r-process",
-      title: "kilonova与r过程核合成",
     },
   ],
   "/cosmology/knowledge-base/多信使天文学--event-horizon-telescope": [
@@ -21874,15 +22040,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/多信使天文学--fast-radio-bursts": [
     {
-      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
-      title: "时域天文学",
+      url: "/engineering/machines/microwave-oven-heats-water",
+      title: "微波炉热剩饭，为什么边上烫嘴、中间冰凉",
     },
   ],
   "/cosmology/knowledge-base/多信使天文学--gamma-ray-bursts": [
-    {
-      url: "/cosmology/knowledge-base/致密天体--magnetar-flares",
-      title: "磁星耀发",
-    },
     {
       url: "/cosmology/knowledge-base/多信使天文学--multimessenger-astronomy-overview",
       title: "多信使天文学",
@@ -21890,10 +22052,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/恒星物理--core-collapse-supernovae",
       title: "核心坍缩超新星",
-    },
-    {
-      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
-      title: "时域天文学",
     },
     {
       url: "/cosmology/knowledge-base/多信使天文学--binary-neutron-star-merger-kilonova",
@@ -21912,10 +22070,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/光学--interference-and-diffraction",
       title: "光的干涉与衍射",
-    },
-    {
-      url: "/cosmology/knowledge-base/致密天体--stellar-mass-black-holes",
-      title: "恒星级黑洞",
     },
     {
       url: "/cosmology/knowledge-base/致密天体--pulsar-timing-array",
@@ -21938,6 +22092,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "GW150914：从一段啁啾推回两个黑洞",
     },
     {
+      url: "/cosmology/knowledge-base/多信使天文学--kilonova-r-process",
+      title: "kilonova与r过程核合成",
+    },
+    {
       url: "/cosmology/knowledge-base/多信使天文学--nanograv-pta-gw-background",
       title: "NANOGrav与纳赫兹引力波背景",
     },
@@ -21950,8 +22108,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/多信使天文学--kilonova-r-process": [
     {
-      url: "/universe-physics/knowledge-base/天体物理--超新星与重元素起源",
-      title: "超新星与重元素起源",
+      url: "/cosmology/knowledge-base/致密天体--magnetar-flares",
+      title: "磁星耀发",
     },
     {
       url: "/chemistry/concepts/nuclear-chemistry",
@@ -21962,12 +22120,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "核心坍缩超新星",
     },
     {
+      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
+      title: "时域天文学",
+    },
+    {
       url: "/cosmology/knowledge-base/恒星物理--binary-star-evolution",
       title: "双星演化与质量转移",
     },
     {
       url: "/cosmology/knowledge-base/多信使天文学--binary-neutron-star-merger-kilonova",
       title: "双中子星并合与千新星",
+    },
+    {
+      url: "/cosmology/knowledge-base/多信使天文学--gravitational-wave-detectors-ligo-lisa",
+      title: "引力波探测器LIGO与LISA",
     },
     {
       url: "/cosmology/knowledge-base/引力波天文学",
@@ -21992,16 +22158,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "广义相对论的实验检验",
     },
     {
-      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
-      title: "时域天文学",
-    },
-    {
       url: "/cosmology/knowledge-base/多信使天文学--binary-neutron-star-merger-kilonova",
       title: "双中子星并合与千新星",
     },
     {
       url: "/universe-physics/knowledge-base/相对论--引力波",
       title: "引力波",
+    },
+    {
+      url: "/universe-physics/frontier/icecube-neutrinos-in-south-pole-ice",
+      title: "用南极的冰捕捉宇宙来的中微子",
     },
     {
       url: "/cosmology/knowledge-base/宇宙射线",
@@ -22112,6 +22278,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "彗星",
     },
     {
+      url: "/cosmology/knowledge-base/系外行星--系外行星宜居性",
+      title: "系外行星宜居性",
+    },
+    {
       url: "/cosmology/knowledge-base/天体生物学--habitable-worlds-observatory",
       title: "宜居世界天文台：把生命问题变成光谱问题",
     },
@@ -22136,8 +22306,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/天体生物学--fermi-paradox": [
     {
+      url: "/literature/narrative-basics/war-of-the-worlds-turns-the-telescope",
+      title: "《世界大战》把望远镜倒转过来",
+    },
+    {
       url: "/cosmology/knowledge-base/天体生物学--ocean-worlds",
       title: "海洋世界：太阳系内寻找生命的第二条路线",
+    },
+  ],
+  "/cosmology/knowledge-base/天体生物学--habitable-worlds-observatory": [
+    {
+      url: "/cosmology/knowledge-base/天体生物学--biosignatures",
+      title: "生物标志物",
     },
   ],
   "/cosmology/knowledge-base/天体生物学--habitable-zone": [
@@ -22164,6 +22344,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/系外行星探测",
       title: "系外行星探测",
+    },
+    {
+      url: "/cosmology/knowledge-base/系外行星--系外行星宜居性",
+      title: "系外行星宜居性",
     },
     {
       url: "/cosmology/knowledge-base/天体生物学--habitable-worlds-observatory",
@@ -22223,10 +22407,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/cosmology/knowledge-base/太阳系--gas-giants",
       title: "气态巨行星",
     },
-    {
-      url: "/cosmology/knowledge-base/宇宙学观测--詹姆斯韦伯空间望远镜",
-      title: "詹姆斯·韦伯空间望远镜",
-    },
   ],
   "/cosmology/knowledge-base/太阳系--gas-giants": [
     {
@@ -22260,10 +22440,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/恒星物理--hertzsprung-russell-diagram",
       title: "赫罗图",
-    },
-    {
-      url: "/cosmology/knowledge-base/系外行星--系外行星宜居性",
-      title: "系外行星宜居性",
     },
     {
       url: "/cosmology/knowledge-base/太空探索--moon-to-mars-architecture",
@@ -22446,10 +22622,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/多信使天文学--binary-neutron-star-merger-kilonova",
       title: "双中子星并合与千新星",
-    },
-    {
-      url: "/cosmology/knowledge-base/多信使天文学--gravitational-wave-detectors-ligo-lisa",
-      title: "引力波探测器LIGO与LISA",
     },
     {
       url: "/cosmology/knowledge-base/引力波天文学",
@@ -22674,10 +22846,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "暴胀模型比较",
     },
     {
-      url: "/universe-physics/knowledge-base/天体物理--超新星与重元素起源",
-      title: "超新星与重元素起源",
-    },
-    {
       url: "/cosmology/knowledge-base/宇宙学基础--丢失的重子问题",
       title: "丢失的重子问题",
     },
@@ -22724,10 +22892,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/重子声学振荡",
       title: "重子声学振荡",
-    },
-    {
-      url: "/cosmology/knowledge-base/多信使天文学--kilonova-r-process",
-      title: "kilonova与r过程核合成",
     },
   ],
   "/cosmology/knowledge-base/宇宙学基础--奥伯斯佯谬与黑暗的夜空": [
@@ -22886,10 +23050,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/宇宙学基础--暗能量与状态方程": [
     {
-      url: "/universe-physics/knowledge-base/粒子物理--standard-model-overview",
-      title: "标准模型概览",
-    },
-    {
       url: "/cosmology/knowledge-base/宇宙学观测--标准烛光与Ia超新星测距",
       title: "标准烛光与Ia型超新星测距",
     },
@@ -23017,6 +23177,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/cosmology/knowledge-base/暗物质与暗能量",
       title: "暗物质与暗能量",
     },
+    {
+      url: "/cosmology/knowledge-base/星系天文学--dark-matter-halo",
+      title: "暗物质晕与星系旋转曲线",
+    },
   ],
   "/cosmology/knowledge-base/宇宙学观测--cobe-firas-1990": [
     {
@@ -23036,6 +23200,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/引力透镜",
       title: "引力透镜",
+    },
+    {
+      url: "/cosmology/knowledge-base/太阳系--日食与月食",
+      title: "月亮的影子只有两百多千米宽：日食与月食",
     },
   ],
   "/cosmology/knowledge-base/宇宙学观测--eisenstein-2005-bao": [
@@ -23116,10 +23284,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/宇宙学观测--refsdal-supernova-and-two-discovery-dates": [
     {
-      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
-      title: "时域天文学",
-    },
-    {
       url: "/cosmology/knowledge-base/引力透镜",
       title: "引力透镜",
     },
@@ -23160,10 +23324,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "恒星结构与流体静力平衡",
     },
     {
-      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
-      title: "时域天文学",
-    },
-    {
       url: "/cosmology/knowledge-base/引力波天文学",
       title: "引力波天文学",
     },
@@ -23190,10 +23350,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "多波段天文学",
     },
     {
-      url: "/cosmology/knowledge-base/宇宙学观测--红外天文学",
-      title: "红外天文学",
-    },
-    {
       url: "/human-history/knowledge/事件--科学革命",
       title: "科学革命",
     },
@@ -23204,10 +23360,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--射电望远镜",
       title: "射电望远镜",
-    },
-    {
-      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
-      title: "时域天文学",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--自适应光学",
@@ -23254,15 +23406,15 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "光学望远镜",
     },
     {
-      url: "/cosmology/knowledge-base/宇宙学观测--红外天文学",
-      title: "红外天文学",
-    },
-    {
       url: "/cosmology/knowledge-base/宇宙学观测--霍尔姆德尔喇叭天线",
       title: "霍尔姆德尔的喇叭天线：两位射电天文学家怎样测到宇宙的余温",
     },
   ],
   "/cosmology/knowledge-base/宇宙学观测--大型巡天SDSS与DESI": [
+    {
+      url: "/cosmology/knowledge-base/宇宙学观测--大尺度结构形成",
+      title: "大尺度结构形成",
+    },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--多波段天文学",
       title: "多波段天文学",
@@ -23314,6 +23466,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/宇宙学观测--大尺度结构形成": [
     {
+      url: "/cosmology/knowledge-base/星系天文学--dark-matter-halo",
+      title: "暗物质晕与星系旋转曲线",
+    },
+    {
       url: "/cosmology/knowledge-base/宇宙学观测--弱引力透镜与宇宙剪切",
       title: "弱引力透镜与宇宙剪切",
     },
@@ -23350,6 +23506,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/星系天文学--恒星流与星系晕",
       title: "恒星流与星系晕",
+    },
+    {
+      url: "/cosmology/frontier/gaia-dr4-wobbling-stars",
+      title: "看恒星画圈：盖亚卫星找到的行星和黑洞",
     },
     {
       url: "/cosmology/knowledge-base/系外行星--视向速度法",
@@ -23502,16 +23662,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "光学望远镜",
     },
     {
-      url: "/cosmology/knowledge-base/宇宙学观测--红外天文学",
-      title: "红外天文学",
-    },
-    {
       url: "/cosmology/knowledge-base/宇宙学观测--霍尔姆德尔喇叭天线",
       title: "霍尔姆德尔的喇叭天线：两位射电天文学家怎样测到宇宙的余温",
-    },
-    {
-      url: "/cosmology/knowledge-base/致密天体--pulsar-timing-array",
-      title: "脉冲星计时阵列",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--甚长基线干涉",
@@ -23580,10 +23732,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--标准烛光与Ia超新星测距",
       title: "标准烛光与Ia型超新星测距",
-    },
-    {
-      url: "/cosmology/knowledge-base/致密天体--tidal-disruption-events",
-      title: "潮汐瓦解事件",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--多波段天文学",
@@ -23868,6 +24016,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "核心坍缩超新星",
     },
     {
+      url: "/universe-physics/frontier/icecube-neutrinos-in-south-pole-ice",
+      title: "用南极的冰捕捉宇宙来的中微子",
+    },
+    {
       url: "/cosmology/knowledge-base/太空探索--moon-to-mars-architecture",
       title: "月球到火星架构",
     },
@@ -24092,6 +24244,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "微引力透镜法",
     },
     {
+      url: "/cosmology/frontier/little-red-dots",
+      title: "小红点是什么：韦布照片里的神秘亮点",
+    },
+    {
       url: "/cosmology/knowledge-base/星系天文学--galaxy-clusters",
       title: "星系团与超星系团",
     },
@@ -24118,19 +24274,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "甚长基线干涉测量",
     },
     {
-      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
-      title: "时域天文学",
-    },
-    {
       url: "/cosmology/knowledge-base/宇宙学观测--星系际介质",
       title: "星系际介质",
     },
   ],
   "/cosmology/knowledge-base/恒星核合成": [
-    {
-      url: "/universe-physics/knowledge-base/天体物理--超新星与重元素起源",
-      title: "超新星与重元素起源",
-    },
     {
       url: "/cosmology/knowledge-base/恒星物理--massive-star-evolution",
       title: "大质量恒星演化",
@@ -24240,10 +24388,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "标准烛光与Ia型超新星测距",
     },
     {
-      url: "/universe-physics/knowledge-base/天体物理--超新星与重元素起源",
-      title: "超新星与重元素起源",
-    },
-    {
       url: "/cosmology/knowledge-base/恒星物理--massive-star-evolution",
       title: "大质量恒星演化",
     },
@@ -24282,10 +24426,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/恒星物理--type-ia-supernovae",
       title: "Ia型超新星",
-    },
-    {
-      url: "/cosmology/knowledge-base/多信使天文学--kilonova-r-process",
-      title: "kilonova与r过程核合成",
     },
   ],
   "/cosmology/knowledge-base/恒星物理--hertzsprung-russell-diagram": [
@@ -24331,10 +24471,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/cosmology/knowledge-base/恒星物理--isochrone-age-casebook": [
-    {
-      url: "/cosmology/knowledge-base/恒星物理--white-dwarfs",
-      title: "白矮星",
-    },
     {
       url: "/cosmology/knowledge-base/恒星物理--hertzsprung-russell-diagram",
       title: "赫罗图",
@@ -24414,6 +24550,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/substances/carbon-allotropes",
       title: "碳的同素异形体",
+    },
+    {
+      url: "/cosmology/frontier/little-red-dots",
+      title: "小红点是什么：韦布照片里的神秘亮点",
     },
     {
       url: "/cosmology/knowledge-base/星际介质--行星状星云",
@@ -24546,8 +24686,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "标准烛光与Ia型超新星测距",
     },
     {
-      url: "/universe-physics/knowledge-base/天体物理--超新星与重元素起源",
-      title: "超新星与重元素起源",
+      url: "/cosmology/knowledge-base/致密天体--tidal-disruption-events",
+      title: "潮汐瓦解事件",
     },
     {
       url: "/cosmology/knowledge-base/恒星物理--core-collapse-supernovae",
@@ -24622,6 +24762,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: '暗物质直接探测的"沉默"',
     },
     {
+      url: "/cosmology/knowledge-base/宇宙学观测--大尺度结构形成",
+      title: "大尺度结构形成",
+    },
+    {
       url: "/cosmology/knowledge-base/星系天文学--恒星流与星系晕",
       title: "恒星流与星系晕",
     },
@@ -24640,6 +24784,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学前沿--modified-gravity-mond",
       title: "修改引力理论MOND",
+    },
+    {
+      url: "/cosmology/knowledge-base/星系天文学--spiral-galaxies",
+      title: "旋涡星系",
     },
     {
       url: "/universe-physics/knowledge-base/相对论--引力透镜的物理",
@@ -24742,6 +24890,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "恒星形成",
     },
     {
+      url: "/cosmology/knowledge-base/星际介质--球状星团",
+      title: "球状星团",
+    },
+    {
       url: "/cosmology/knowledge-base/星系天文学--星系光度函数",
       title: "星系光度函数",
     },
@@ -24800,10 +24952,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/星系天文学--星系合并与相互作用",
       title: "星系合并与相互作用",
-    },
-    {
-      url: "/cosmology/knowledge-base/宇宙学观测--詹姆斯韦伯空间望远镜",
-      title: "詹姆斯·韦伯空间望远镜",
     },
   ],
   "/cosmology/knowledge-base/星系天文学--星系光度函数": [
@@ -24894,8 +25042,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "恒星流与星系晕",
     },
     {
+      url: "/cosmology/frontier/little-red-dots",
+      title: "小红点是什么：韦布照片里的神秘亮点",
+    },
+    {
       url: "/cosmology/knowledge-base/恒星物理--stellar-populations",
       title: "星族I与星族II恒星",
+    },
+    {
+      url: "/cosmology/knowledge-base/星系天文学--spiral-galaxies",
+      title: "旋涡星系",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--宇宙的年龄测定",
@@ -24982,10 +25138,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/活动星系核与类星体": [
     {
-      url: "/cosmology/knowledge-base/致密天体--tidal-disruption-events",
-      title: "潮汐瓦解事件",
-    },
-    {
       url: "/cosmology/knowledge-base/宇宙学基础--丢失的重子问题",
       title: "丢失的重子问题",
     },
@@ -25058,10 +25210,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/系外行星--51-pegasi-b-1995": [
     {
-      url: "/cosmology/knowledge-base/系外行星--热木星",
-      title: "热木星",
-    },
-    {
       url: "/cosmology/knowledge-base/系外行星--视向速度法",
       title: "视向速度法",
     },
@@ -25091,10 +25239,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/cosmology/knowledge-base/系外行星--凌星法",
       title: "凌星法",
     },
-    {
-      url: "/cosmology/knowledge-base/天体生物学--exoplanet-atmosphere",
-      title: "系外行星大气探测",
-    },
   ],
   "/cosmology/knowledge-base/系外行星--凌星法": [
     {
@@ -25112,6 +25256,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/天体生物学--habitable-worlds-observatory",
       title: "宜居世界天文台：把生命问题变成光谱问题",
+    },
+    {
+      url: "/cosmology/knowledge-base/太阳系--日食与月食",
+      title: "月亮的影子只有两百多千米宽：日食与月食",
     },
   ],
   "/cosmology/knowledge-base/系外行星--微引力透镜法": [
@@ -25184,10 +25332,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/致密天体--accretion-disks-relativistic-jets": [
     {
-      url: "/cosmology/knowledge-base/致密天体--tidal-disruption-events",
-      title: "潮汐瓦解事件",
-    },
-    {
       url: "/cosmology/knowledge-base/宇宙学观测--多波段天文学",
       title: "多波段天文学",
     },
@@ -25222,10 +25366,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/致密天体--black-hole-spin-measurement": [
     {
-      url: "/cosmology/knowledge-base/致密天体--stellar-mass-black-holes",
-      title: "恒星级黑洞",
-    },
-    {
       url: "/cosmology/knowledge-base/致密天体--x-ray-binaries",
       title: "X射线双星",
     },
@@ -25238,6 +25378,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/天体物理--脉冲星与磁星",
       title: "脉冲星与磁星",
+    },
+    {
+      url: "/cosmology/knowledge-base/多信使天文学--kilonova-r-process",
+      title: "kilonova与r过程核合成",
     },
   ],
   "/cosmology/knowledge-base/致密天体--magnetars": [
@@ -25320,12 +25464,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/cosmology/knowledge-base/致密天体--stellar-mass-black-holes": [
     {
-      url: "/cosmology/knowledge-base/致密天体--weighing-the-unseen-companion-of-gaia-bh1",
-      title: "同一颗暗伴星，为什么能称出四个太阳和九个太阳？",
+      url: "/cosmology/frontier/gaia-dr4-wobbling-stars",
+      title: "看恒星画圈：盖亚卫星找到的行星和黑洞",
     },
     {
-      url: "/cosmology/knowledge-base/多信使天文学--gravitational-wave-detectors-ligo-lisa",
-      title: "引力波探测器LIGO与LISA",
+      url: "/universe-physics/knowledge-base/量子物理--pauli-exclusion-principle",
+      title: "泡利不相容原理",
+    },
+    {
+      url: "/cosmology/knowledge-base/致密天体--weighing-the-unseen-companion-of-gaia-bh1",
+      title: "同一颗暗伴星，为什么能称出四个太阳和九个太阳？",
     },
   ],
   "/cosmology/knowledge-base/致密天体--supermassive-black-holes": [
@@ -25334,12 +25482,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "潮汐瓦解事件",
     },
     {
+      url: "/cosmology/knowledge-base/致密天体--stellar-mass-black-holes",
+      title: "恒星级黑洞",
+    },
+    {
       url: "/cosmology/knowledge-base/活动星系核与类星体",
       title: "活动星系核与类星体",
     },
     {
       url: "/cosmology/knowledge-base/多信使天文学--event-horizon-telescope",
       title: "事件视界望远镜",
+    },
+    {
+      url: "/cosmology/frontier/little-red-dots",
+      title: "小红点是什么：韦布照片里的神秘亮点",
     },
     {
       url: "/cosmology/knowledge-base/星系形成与演化",
@@ -25354,16 +25510,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "NANOGrav与纳赫兹引力波背景",
     },
   ],
-  "/cosmology/knowledge-base/致密天体--tidal-disruption-events": [
-    {
-      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
-      title: "时域天文学",
-    },
-  ],
   "/cosmology/knowledge-base/致密天体--weighing-the-unseen-companion-of-gaia-bh1": [
     {
-      url: "/cosmology/knowledge-base/致密天体--stellar-mass-black-holes",
-      title: "恒星级黑洞",
+      url: "/cosmology/frontier/gaia-dr4-wobbling-stars",
+      title: "看恒星画圈：盖亚卫星找到的行星和黑洞",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--天体测量与盖亚卫星",
@@ -25374,10 +25524,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/致密天体--black-hole-spin-measurement",
       title: "黑洞自旋测量",
-    },
-    {
-      url: "/cosmology/knowledge-base/致密天体--stellar-mass-black-holes",
-      title: "恒星级黑洞",
     },
     {
       url: "/cosmology/knowledge-base/恒星物理--binary-star-systems",
@@ -25614,10 +25760,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "气候与当代写作",
     },
     {
-      url: "/political-science/international-relations/migration-and-refugee-politics",
-      title: "移民与难民政治",
-    },
-    {
       url: "/economics/concepts/debt-sustainability-macro-framework",
       title: "债务可持续性与宏观框架",
     },
@@ -25846,10 +25988,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "微波背景的 B 模式怎样检验宇宙暴胀",
     },
     {
-      url: "/cosmology/knowledge-base/天体生物学--exoplanet-atmosphere",
-      title: "系外行星大气探测",
-    },
-    {
       url: "/medicine/diseases/asthma-and-copd",
       title: "哮喘与慢阻肺",
     },
@@ -25938,10 +26076,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/分子生物学--photosynthesis",
       title: "光合作用：把电子、碳和能量三本账对齐",
-    },
-    {
-      url: "/chemistry/concepts/photochemistry",
-      title: "光化学",
     },
     {
       url: "/earth-science/concepts/silicate-weathering-thermostat",
@@ -26102,6 +26236,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/concepts/rock-cycle",
       title: "岩石循环",
+    },
+    {
+      url: "/life-science/knowledge-base/生态系统--真菌的世界",
+      title: "真菌的世界：先消化，再吃下去",
     },
     {
       url: "/life-science/knowledge-base/植物生物学--植物生物学概览",
@@ -26392,6 +26530,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "脉冲星计时阵列",
     },
     {
+      url: "/human-history/knowledge/科技史--米制的诞生",
+      title: "米制的诞生",
+    },
+    {
       url: "/computer-science/algorithms/newtons-method-numerical",
       title: "牛顿法与数值求解",
     },
@@ -26657,6 +26799,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/life-science/timeline/snowball-earth",
       title: "雪球地球详解",
     },
+    {
+      url: "/earth-science/frontier/million-year-ice-core",
+      title: "一根装着 120 万年空气的冰芯",
+    },
   ],
   "/earth-science/concepts/ice-albedo-feedback": [
     {
@@ -26826,6 +26972,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/climate-risks/climate-proxy-is-not-a-thermometer",
       title: "气候代用指标不是温度计",
+    },
+    {
+      url: "/earth-science/concepts/why-seasons-happen",
+      title: "一月离太阳最近，为什么北京却最冷",
     },
   ],
   "/earth-science/concepts/mineral-is-not-a-rock": [
@@ -27152,6 +27302,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "奇虾",
     },
     {
+      url: "/cosmology/knowledge-base/星际介质--球状星团",
+      title: "球状星团",
+    },
+    {
       url: "/anthropology/comparison-and-ethics/sampling-and-absence",
       title: "取样与缺失",
     },
@@ -27394,10 +27548,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "遗产与联合国教科文组织",
     },
     {
-      url: "/cosmology/knowledge-base/多信使天文学--gravitational-wave-detectors-ligo-lisa",
-      title: "引力波探测器LIGO与LISA",
-    },
-    {
       url: "/cosmology/knowledge-base/宇宙学基础--原初引力波与B模式",
       title: "原初引力波与 B 模式偏振",
     },
@@ -27588,6 +27738,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "行星卫星系统",
     },
     {
+      url: "/cosmology/knowledge-base/太阳系--日食与月食",
+      title: "月亮的影子只有两百多千米宽：日食与月食",
+    },
+    {
       url: "/earth-science/concepts/tidal-locking",
       title: "月球为什么总把大致同一面朝向地球",
     },
@@ -27648,8 +27802,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/earth-science/concepts/when-the-clock-read-235960": [
     {
+      url: "/human-history/knowledge/科技史--标准时间与时区",
+      title: "标准时间与时区",
+    },
+    {
       url: "/cosmology/knowledge-base/宇宙学观测--甚长基线干涉",
       title: "甚长基线干涉测量",
+    },
+    {
+      url: "/universe-physics/frontier/nuclear-clock-thorium-229",
+      title: "用原子核做一座钟：钍-229 核钟开始运行",
     },
     {
       url: "/earth-science/concepts/tidal-locking",
@@ -27662,12 +27824,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "埃拉托色尼测地球周长",
     },
     {
+      url: "/human-history/knowledge/科技史--标准时间与时区",
+      title: "标准时间与时区",
+    },
+    {
       url: "/earth-science/concepts/milankovitch-is-not-a-season",
       title: "米兰科维奇周期不是季节",
     },
     {
       url: "/life-science/knowledge-base/植物生物学--chrysanthemums-count-from-dusk",
       title: "夜里给菊花开一会儿灯，它怎么反倒晚开花",
+    },
+    {
+      url: "/earth-science/concepts/why-seasons-happen",
+      title: "一月离太阳最近，为什么北京却最冷",
     },
   ],
   "/earth-science/event-analyses/cascadia-1700-orphan-tsunami": [
@@ -27706,6 +27876,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/event-analyses/mexico-city-1985-site-effect",
       title: "1985年墨西哥城的古湖床如何放大地震动",
+    },
+  ],
+  "/earth-science/event-analyses/love-canal-1978": [
+    {
+      url: "/chemistry/frontier/pfas-destruction",
+      title: '销毁"永久化学品"：PFAS 处理的技术竞赛与监管摇摆',
     },
   ],
   "/earth-science/event-analyses/mexico-city-1985-site-effect": [
@@ -27993,6 +28169,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/human-history/knowledge/未来展望--概述",
       title: "未来展望",
     },
+    {
+      url: "/earth-science/concepts/thermohaline-circulation",
+      title: "温盐环流中的深水怎样回到海面",
+    },
   ],
   "/earth-science/frontier/deep-sea-hydrothermal-frontiers": [
     {
@@ -28017,9 +28197,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/earth-science/processes/earthquakes",
       title: "地震",
     },
+  ],
+  "/earth-science/frontier/million-year-ice-core": [
     {
-      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
-      title: "时域天文学",
+      url: "/earth-science/frontier/paleoclimate-ice-cores",
+      title: "冰芯里的百万年：南极古空气怎样排成时间序列",
     },
   ],
   "/earth-science/frontier/paleoclimate-ice-cores": [
@@ -28064,16 +28246,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "消息队列与流处理",
     },
     {
+      url: "/earth-science/frontier/million-year-ice-core",
+      title: "一根装着 120 万年空气的冰芯",
+    },
+    {
       url: "/cosmology/knowledge-base/宇宙学基础--宇宙的年龄测定",
       title: "宇宙的年龄测定",
     },
     {
       url: "/chemistry/concepts/mass-spectrometry",
       title: "质谱法",
-    },
-    {
-      url: "/cosmology/knowledge-base/多信使天文学--kilonova-r-process",
-      title: "kilonova与r过程核合成",
     },
   ],
   "/earth-science/frontier/planetary-defense": [
@@ -28492,6 +28674,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "印度增长与就业约束（2026）",
     },
   ],
+  "/earth-science/processes/how-a-dust-storm-crosses-an-ocean": [
+    {
+      url: "/earth-science/processes/aeolian-processes",
+      title: "风怎样搬动沙丘，又把尘送过海洋",
+    },
+  ],
+  "/earth-science/processes/how-lightning-finds-the-ground": [
+    {
+      url: "/earth-science/processes/weather-systems",
+      title: "同一场气旋为什么能带来暴雪和雷暴",
+    },
+  ],
   "/earth-science/processes/marine-biogeochemistry": [
     {
       url: "/chemistry/substances/ammonia",
@@ -28726,10 +28920,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/进化机制--物种形成",
       title: "物种形成：一个物种如何裂成两个",
-    },
-    {
-      url: "/cosmology/knowledge-base/系外行星--系外行星宜居性",
-      title: "系外行星宜居性",
     },
     {
       url: "/earth-science/events/indian-ocean-tsunami-2004",
@@ -28967,6 +29157,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/earth-science/pioneers/vilhelm-bjerknes",
       title: "威廉·皮叶克尼斯",
     },
+    {
+      url: "/economics/concepts/consumption-and-tomorrow",
+      title: "消费与明天：为什么花钱要看将来",
+    },
   ],
   "/earth-science/processes/weathering-soil": [
     {
@@ -29038,10 +29232,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/当代--概述",
       title: "当代",
-    },
-    {
-      url: "/political-science/international-relations/foreign-aid-and-development",
-      title: "对外援助与发展",
     },
     {
       url: "/human-history/knowledge/经济史--货币的演变",
@@ -30132,10 +30322,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/economics/concepts/environmental-economics": [
     {
-      url: "/engineering/frontier/low-carbon-cement-circularity",
-      title: "低碳水泥与循环混凝土：怎样减掉石灰石必然释放的碳",
-    },
-    {
       url: "/chemistry/reactions/diels-alder-reaction",
       title: "狄尔斯-阿尔德反应",
     },
@@ -30186,10 +30372,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/judgment-analyses/costa-rica-2018-wetland-compensation",
       title: "湿地又长出了草木，损失要算到哪一天？",
-    },
-    {
-      url: "/chemistry/frontier/chemical-recycling-plastics",
-      title: '塑料的化学回收：解聚、热解与"回收"二字的名实之争',
     },
     {
       url: "/chemistry/reactions/acid-base-neutralization",
@@ -30296,6 +30478,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "丹尼斯·里奇",
     },
     {
+      url: "/engineering/frontier/low-carbon-cement-circularity",
+      title: "低碳水泥与循环混凝土：怎样减掉石灰石必然释放的碳",
+    },
+    {
       url: "/computer-science/pioneers/tim-berners-lee",
       title: "蒂姆·伯纳斯-李",
     },
@@ -30378,6 +30564,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/design-patterns",
       title: "设计模式",
+    },
+    {
+      url: "/chemistry/frontier/chemical-recycling-plastics",
+      title: '塑料的化学回收：解聚、热解与"回收"二字的名实之争',
     },
     {
       url: "/political-science/thinkers/sun-yat-sen",
@@ -30760,6 +30950,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/economics/concepts/goodharts-law": [
     {
+      url: "/sociology/concepts/mcdonaldization-of-queues",
+      title: "买一份午餐，为什么从排队开始就被安排好了？",
+    },
+    {
       url: "/computer-science/frontier/neural-program-synthesis",
       title: "神经程序综合：从规约到代码的开放问题",
     },
@@ -30810,10 +31004,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/version-control",
       title: "版本控制",
-    },
-    {
-      url: "/chemistry/frontier/single-atom-catalysis",
-      title: "单原子催化：当催化剂被拆到一个原子",
     },
     {
       url: "/arts/media/animation-and-comics",
@@ -30969,6 +31159,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/economics/concepts/insurance-shares-the-bad-luck": [
+    {
+      url: "/medicine/concepts/allergy-a-mistaken-alarm",
+      title: "过敏是身体拉错了警报",
+    },
     {
       url: "/law/judgment-analyses/palsgraf-1928-the-package-on-the-platform",
       title: "站台上掉了一个包裹，远处的乘客受伤，铁路公司要赔吗？",
@@ -31870,10 +32064,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "丹尼斯·里奇",
     },
     {
-      url: "/political-science/international-relations/foreign-aid-and-development",
-      title: "对外援助与发展",
-    },
-    {
       url: "/economics/concepts/developmental-state",
       title: "发展型国家",
     },
@@ -32644,10 +32834,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/case-studies/low-income-debt-restructuring-development-finance-2026",
       title: "低收入债务国债务重组与发展融资（2026）",
-    },
-    {
-      url: "/political-science/international-relations/foreign-aid-and-development",
-      title: "对外援助与发展",
     },
     {
       url: "/economics/concepts/two-poverty-measures-and-one-population",
@@ -33438,6 +33624,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "草原：火与草的共舞",
     },
     {
+      url: "/anthropology/prehistory-and-archaeology/rapa-nui-moai-and-collapse",
+      title: "复活节岛的石像怎样上路，岛上的人又经历了什么",
+    },
+    {
       url: "/psychology/knowledge-base/cooperation-science",
       title: "合作的科学",
     },
@@ -33587,10 +33777,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/mathematics/concepts/number-theory",
       title: "数论",
     },
-    {
-      url: "/arts/aesthetics/art-market-and-value",
-      title: "艺术市场与价值：杰作的价格是如何被制造出来的",
-    },
   ],
   "/economics/debates/free-market-vs-intervention": [
     {
@@ -33708,10 +33894,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/economists/arthur-pigou",
       title: "阿瑟·庇古",
-    },
-    {
-      url: "/economics/debates/basic-income-vs-job-guarantee",
-      title: "基本收入还是就业保障：社会应当保证钱还是工作",
     },
     {
       url: "/economics/policy-analyses/london-congestion-charge",
@@ -34190,6 +34372,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "餐馆禁烟，孩子回家以后会多吸到烟吗",
     },
     {
+      url: "/life-science/knowledge-base/肠道微生物组",
+      title: "肠道微生物组",
+    },
+    {
       url: "/medicine/public-health/what-dublin-coal-ban-mortality-studies-agreed-on",
       title: "都柏林禁售烟煤以后，为什么两次研究对死亡变化的判断不同？",
     },
@@ -34352,10 +34538,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "地质碳封存：怎样跟踪地下的二氧化碳",
     },
     {
-      url: "/engineering/frontier/low-carbon-cement-circularity",
-      title: "低碳水泥与循环混凝土：怎样减掉石灰石必然释放的碳",
-    },
-    {
       url: "/chemistry/concepts/battery-performance-safety-and-circularity",
       title: "电池评价：性能、安全与循环",
     },
@@ -34504,6 +34686,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Rowland 与 Molina：平流层里的氯循环（1974）",
     },
   ],
+  "/economics/frontier/crypto-cbdc-monetary-economics": [
+    {
+      url: "/economics/knowledge-base/central-banking-monetary-transmission",
+      title: "央行与货币政策传导：现代经济的神经中枢",
+    },
+  ],
   "/economics/frontier/degrowth-vs-green-growth": [
     {
       url: "/political-science/isms/green-political-theory",
@@ -34527,6 +34715,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/economics/frontier/inflation-after-2021": [
+    {
+      url: "/economics/concepts/consumption-and-tomorrow",
+      title: "消费与明天：为什么花钱要看将来",
+    },
+    {
+      url: "/economics/knowledge-base/central-banking-monetary-transmission",
+      title: "央行与货币政策传导：现代经济的神经中枢",
+    },
     {
       url: "/political-science/institutions/central-bank-independence-political-economy",
       title: "中央银行独立的政治经济学",
@@ -34996,6 +35192,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "自我实现预言",
     },
   ],
+  "/economics/policy-analyses/british-columbia-carbon-tax": [
+    {
+      url: "/economics/frontier/climate-economics-carbon-pricing",
+      title: "气候经济学：碳定价、折现率之争与综合评估模型",
+    },
+  ],
   "/economics/policy-analyses/card-krueger-nj-minimum-wage": [
     {
       url: "/economics/theories/supply-demand",
@@ -35090,6 +35292,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/theorists/walter-mischel",
       title: "沃尔特·米歇尔",
+    },
+    {
+      url: "/economics/concepts/consumption-and-tomorrow",
+      title: "消费与明天：为什么花钱要看将来",
     },
     {
       url: "/psychology/experiments/zajonc-chinese-characters",
@@ -35244,6 +35450,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "电化学",
     },
     {
+      url: "/economics/case-studies/east-asian-miracle",
+      title: "东亚奇迹",
+    },
+    {
       url: "/human-history/knowledge/古代文明--腓尼基",
       title: "腓尼基",
     },
@@ -35390,10 +35600,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/科技史--电力革命",
       title: "电力革命",
-    },
-    {
-      url: "/economics/economists/franco-modigliani",
-      title: "弗兰科·莫迪利安尼",
     },
     {
       url: "/philosophy/thinkers/voltaire",
@@ -36862,6 +37068,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "电话里说「非常满意」，换成自己填表会选哪一格？",
     },
     {
+      url: "/medicine/concepts/allergy-a-mistaken-alarm",
+      title: "过敏是身体拉错了警报",
+    },
+    {
       url: "/education/learning-foundations/perry-preschool-study",
       title: "佩里学前：123 名儿童怎样分组，长大后发生了什么",
     },
@@ -36872,6 +37082,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/comparison-and-policy/conditional-cash-and-enrollment",
       title: "条件现金与就学",
+    },
+    {
+      url: "/medicine/concepts/myopia-and-outdoor-light",
+      title: "为什么课间出去走走能少一些近视",
     },
     {
       url: "/education/comparison-and-policy/summer-setback-is-not-one-number",
@@ -37121,6 +37335,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/education/curriculum-and-teaching/phonics-from-letter-to-sound": [
+    {
+      url: "/human-history/knowledge/科技史--盲文",
+      title: "盲文",
+    },
     {
       url: "/education/frontier/generative-assessment-after-2022",
       title: "生成式模型之后评估还在测什么",
@@ -37424,10 +37642,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "隧道与地铁：向地下要空间",
     },
   ],
+  "/engineering/civil/dujiangyan-divides-the-river": [
+    {
+      url: "/human-history/knowledge/科技史--大运河",
+      title: "大运河",
+    },
+  ],
   "/engineering/civil/falkirk-wheel-balanced-lift": [
     {
       url: "/engineering/foundations/materials-strength",
       title: "材料强度：承载、变形与裂纹要分开判断",
+    },
+    {
+      url: "/human-history/knowledge/科技史--大运河",
+      title: "大运河",
     },
     {
       url: "/engineering/foundations/simple-machines",
@@ -37754,6 +37982,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/civil/skyscrapers",
       title: "摩天楼：风、地震与垂直交通的工程解法",
+    },
+    {
+      url: "/medicine/concepts/myopia-and-outdoor-light",
+      title: "为什么课间出去走走能少一些近视",
     },
     {
       url: "/engineering/machines/automation-and-industry",
@@ -38914,10 +39146,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "弹性与材料力学",
     },
     {
-      url: "/engineering/frontier/low-carbon-cement-circularity",
-      title: "低碳水泥与循环混凝土：怎样减掉石灰石必然释放的碳",
-    },
-    {
       url: "/earth-science/processes/why-roads-over-permafrost-rise-and-sink",
       title: "冻土地面会鼓起也会下沉，青藏铁路的路基怎样和它一起变化？",
     },
@@ -39528,6 +39756,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "英国软饮料征费，为什么先改变了一些饮料的配方？",
     },
     {
+      url: "/universe-physics/frontier/nuclear-clock-thorium-229",
+      title: "用原子核做一座钟：钍-229 核钟开始运行",
+    },
+    {
       url: "/engineering/foundations/steam-and-engines",
       title: "蒸汽机与热机：压力怎样做功，冷凝器为什么重要",
     },
@@ -39604,8 +39836,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/engineering/frontier/embodied-ai-robot-reliability": [
     {
+      url: "/engineering/machines/robotics-systems",
+      title: "机器人系统：感知、规划与执行的分层艺术",
+    },
+    {
       url: "/chemistry/frontier/self-driving-labs",
       title: "自驱动实验室：当 AI 提议、机器人动手，化学发现开始闭环",
+    },
+  ],
+  "/engineering/frontier/low-carbon-cement-circularity": [
+    {
+      url: "/chemistry/frontier/carbon-capture-chemistry",
+      title: '碳捕集与转化：从空气里把二氧化碳"抓"回来，再让它有用',
     },
   ],
   "/engineering/frontier/perovskite-silicon-tandem-scale-up": [
@@ -40264,6 +40506,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/engineering/frontiers/mars-climate-orbiter-1999": [
     {
+      url: "/human-history/knowledge/科技史--米制的诞生",
+      title: "米制的诞生",
+    },
+    {
       url: "/computer-science/concepts/software-testing",
       title: "软件测试",
     },
@@ -40410,6 +40656,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/frontiers/challenger-o-ring-organizational-failure",
       title: "挑战者号事故：密封失效如何穿过组织防线",
+    },
+    {
+      url: "/engineering/machines/microwave-oven-heats-water",
+      title: "微波炉热剩饭，为什么边上烫嘴、中间冰凉",
     },
     {
       url: "/computer-science/systems/envoy-service-mesh",
@@ -40673,9 +40923,11 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/universe-physics/knowledge-base/经典物理--why-a-flat-stone-bounces-off-water",
       title: "石头比水密，为什么还能在湖面跳几次",
     },
+  ],
+  "/engineering/machines/barcode-check-digit": [
     {
-      url: "/engineering/materials/additive-manufacturing",
-      title: "增材制造：3D 打印的真实能力与边界",
+      url: "/computer-science/theory/error-correcting-codes",
+      title: "纠错码理论",
     },
   ],
   "/engineering/machines/biomedical-engineering": [
@@ -40690,6 +40942,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "关掉电源，电子纸为什么还留着上一页",
     },
   ],
+  "/engineering/machines/elevator-safety-brake": [
+    {
+      url: "/engineering/frontier/embodied-ai-robot-reliability",
+      title: "具身人工智能的可靠性：机器人会说会看，为何仍不会收拾陌生厨房",
+    },
+  ],
   "/engineering/machines/engines-and-turbines": [
     {
       url: "/engineering/energy/thermal-power",
@@ -40702,12 +40960,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/engineering/machines/feedback-is-a-correction": [
     {
+      url: "/medicine/concepts/fever-is-a-set-point",
+      title: "发烧时为什么反而觉得冷",
+    },
+    {
+      url: "/medicine/concepts/allergy-a-mistaken-alarm",
+      title: "过敏是身体拉错了警报",
+    },
+    {
       url: "/engineering/foundations/control-and-feedback",
       title: "控制与反馈：从误差到稳定，再到性能取舍",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--cesium-fountain-clock",
       title: "铯喷泉钟为什么要把原子往上抛",
+    },
+    {
+      url: "/medicine/concepts/myopia-and-outdoor-light",
+      title: "为什么课间出去走走能少一些近视",
     },
   ],
   "/engineering/machines/four-coats-and-littles-law": [
@@ -40720,6 +40990,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "工业工程与质量：稳定、合格与改进怎样分开",
     },
     {
+      url: "/sociology/concepts/mcdonaldization-of-queues",
+      title: "买一份午餐，为什么从排队开始就被安排好了？",
+    },
+    {
       url: "/engineering/machines/telecommunications-networks",
       title: "通信与网络工程：让消息跑赢距离",
     },
@@ -40730,6 +41004,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/world-cuisine/guides/indian-regional-kitchens",
       title: "同一勺香料，下在热油里和撒在饭上有什么差别？",
+    },
+  ],
+  "/engineering/machines/gps-four-satellites-and-a-clock": [
+    {
+      url: "/universe-physics/frontier/nuclear-clock-thorium-229",
+      title: "用原子核做一座钟：钍-229 核钟开始运行",
     },
   ],
   "/engineering/machines/human-factors-engineering": [
@@ -40772,6 +41052,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/frontiers/three-mile-island-porv-indicator",
       title: "三里岛 1979：阀门没有关上，指示灯却让人以为关上了",
+    },
+    {
+      url: "/engineering/machines/barcode-check-digit",
+      title: "收银台“嘀”的一声里，机器读到了什么",
     },
     {
       url: "/engineering/energy/daylight-responsive-lighting",
@@ -40960,6 +41244,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "彗星客机水槽：法恩伯勒的裂纹怎样指向海里的残骸",
     },
     {
+      url: "/engineering/frontier/embodied-ai-robot-reliability",
+      title: "具身人工智能的可靠性：机器人会说会看，为何仍不会收拾陌生厨房",
+    },
+    {
       url: "/engineering/foundations/fatigue-and-fracture",
       title: "疲劳与断裂：裂纹怎样在远低于静强度时把结构写完",
     },
@@ -41062,6 +41350,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/machines/accepting-a-lot-after-fifty-two-checks",
       title: "一万本笔记本只抽五十二本，能决定收货吗？",
+    },
+  ],
+  "/engineering/machines/shipping-container-changes-the-port": [
+    {
+      url: "/engineering/machines/barcode-check-digit",
+      title: "收银台“嘀”的一声里，机器读到了什么",
     },
   ],
   "/engineering/machines/space-engineering": [
@@ -41230,6 +41524,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "认得一团泥，就认得天下所有的罐子吗？",
     },
     {
+      url: "/chemistry/frontier/chemical-recycling-plastics",
+      title: '塑料的化学回收：解聚、热解与"回收"二字的名实之争',
+    },
+    {
       url: "/economics/concepts/when-packages-get-smaller",
       title: "一袋饼干还是十块钱，怎么就涨价了",
     },
@@ -41266,10 +41564,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/seveso-1976-icmesa",
       title: "塞维索 1976：一团白云怎样改变了欧洲的化工安全法规",
-    },
-    {
-      url: "/chemistry/frontier/chemical-recycling-plastics",
-      title: '塑料的化学回收：解聚、热解与"回收"二字的名实之争',
     },
   ],
   "/engineering/materials/concrete-engineering": [
@@ -41486,6 +41780,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "长棍的孔和可颂的层，为什么在同一座炉里长得不一样？",
     },
   ],
+  "/engineering/materials/lithium-ion-battery-rocking-chair": [
+    {
+      url: "/engineering/frontier/solid-state-battery-manufacturing",
+      title: "全固态电池制造：去掉可燃电解液之后，失效为何没有消失",
+    },
+  ],
   "/engineering/materials/mining-and-extraction": [
     {
       url: "/engineering/frontiers/brumadinho-2019-tailings",
@@ -41540,6 +41840,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "1889 年的铁塔：计算、外观与特许",
     },
     {
+      url: "/engineering/frontier/low-carbon-cement-circularity",
+      title: "低碳水泥与循环混凝土：怎样减掉石灰石必然释放的碳",
+    },
+    {
       url: "/engineering/materials/aluminum-can-recycling",
       title: "回收的铝罐几乎都做成了新罐，为什么还要添新铝？",
     },
@@ -41568,6 +41872,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/frontier/political-economy-of-industrial-policy",
       title: "产业政策回潮：补贴竞赛与新政治经济学",
+    },
+    {
+      url: "/human-history/knowledge/科技史--大运河",
+      title: "大运河",
     },
     {
       url: "/philosophy/questions/must-the-grain-seller-mention-the-other-ships",
@@ -41728,6 +42036,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/figures/frederick-sanger",
       title: "弗雷德里克·桑格",
+    },
+    {
+      url: "/anthropology/prehistory-and-archaeology/rapa-nui-moai-and-collapse",
+      title: "复活节岛的石像怎样上路，岛上的人又经历了什么",
     },
     {
       url: "/linguistics/frontier/ancient-dna-language-prehistory",
@@ -42170,6 +42482,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/human-history/knowledge/中世纪--亚洲--宋朝": [
     {
+      url: "/universe-physics/knowledge-base/天体物理--超新星与重元素起源",
+      title: "超新星与重元素起源",
+    },
+    {
       url: "/arts/media/ceramics-and-glaze",
       title: "陶瓷与釉：火与土的化学",
     },
@@ -42326,6 +42642,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/文化交流--佛教东传",
       title: "佛教东传",
+    },
+    {
+      url: "/human-history/knowledge/中世纪--非洲--马里帝国",
+      title: "马里帝国",
     },
     {
       url: "/human-history/knowledge/中世纪--亚洲--室利佛逝",
@@ -42554,6 +42874,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "1858 年伦敦臭得议会开不了会，巴泽尔杰特怎样把污水送走",
     },
     {
+      url: "/human-history/knowledge/科技史--标准时间与时区",
+      title: "标准时间与时区",
+    },
+    {
       url: "/human-history/knowledge/人物--达尔文",
       title: "达尔文",
     },
@@ -42642,6 +42966,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "甲午战争",
     },
     {
+      url: "/anthropology/culture-and-method/how-surnames-began",
+      title: "人是从什么时候开始有姓的",
+    },
+    {
       url: "/human-history/knowledge/现代--概述",
       title: "现代",
     },
@@ -42674,6 +43002,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/thinkers/mary-wollstonecraft",
       title: "玛丽·沃斯通克拉夫特",
+    },
+    {
+      url: "/human-history/knowledge/科技史--米制的诞生",
+      title: "米制的诞生",
     },
     {
       url: "/human-history/knowledge/人物--拿破仑",
@@ -43048,12 +43380,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "苏美尔",
     },
   ],
-  "/human-history/knowledge/古代文明--腓尼基": [
-    {
-      url: "/human-history/knowledge/古典时期--欧洲--希腊城邦",
-      title: "希腊城邦",
-    },
-  ],
   "/human-history/knowledge/古代文明--苏美尔": [
     {
       url: "/human-history/knowledge/古代文明--腓尼基",
@@ -43118,10 +43444,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/古典时期--欧洲--古希腊",
       title: "古希腊",
-    },
-    {
-      url: "/human-history/knowledge/古典时期--欧洲--希腊城邦",
-      title: "希腊城邦",
     },
   ],
   "/human-history/knowledge/古典时期--亚洲--秦汉帝国": [
@@ -43250,6 +43572,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/human-history/knowledge/当代--去殖民化浪潮": [
     {
+      url: "/law/judgment-analyses/akayesu-1998-the-mayor-of-taba",
+      title: "阿卡耶苏案：一位镇长，和法庭上第一次说出的罪名",
+    },
+    {
       url: "/human-history/knowledge/当代--概述",
       title: "当代",
     },
@@ -43348,6 +43674,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/human-history/knowledge/思想史--水利社会论": [
     {
+      url: "/human-history/knowledge/科技史--大运河",
+      title: "大运河",
+    },
+    {
       url: "/human-history/knowledge/古代文明--古埃及",
       title: "古埃及",
     },
@@ -43426,8 +43756,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "丝绸之路上的文化融合",
     },
     {
+      url: "/literature/world-traditions/monkey-and-his-many-journeys",
+      title: "孙悟空是怎样一步一步走进取经队伍的",
+    },
+    {
       url: "/human-history/knowledge/文明--中华文明",
       title: "中华文明",
+    },
+  ],
+  "/human-history/knowledge/文化交流--咖啡的传播": [
+    {
+      url: "/human-history/knowledge/文化交流--茶的传播",
+      title: "茶的传播",
+    },
+    {
+      url: "/human-history/knowledge/近代--美洲--海地革命",
+      title: "海地革命",
     },
   ],
   "/human-history/knowledge/文化交流--大航海时代的物种交换": [
@@ -43482,11 +43826,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/human-history/knowledge/文化交流--茶的传播": [
     {
+      url: "/human-history/knowledge/文化交流--咖啡的传播",
+      title: "咖啡的传播",
+    },
+    {
       url: "/human-history/knowledge/事件--鸦片战争",
       title: "鸦片战争",
     },
   ],
   "/human-history/knowledge/文化交流--郑和下西洋": [
+    {
+      url: "/human-history/knowledge/科技史--大运河",
+      title: "大运河",
+    },
     {
       url: "/human-history/knowledge/中世纪--非洲--斯瓦希里海岸",
       title: "斯瓦希里海岸",
@@ -43504,6 +43856,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/古典时期--亚洲--笈多王朝",
       title: "笈多王朝",
+    },
+    {
+      url: "/human-history/knowledge/中世纪--非洲--加纳帝国",
+      title: "加纳帝国",
     },
     {
       url: "/mathematics/mathematicians/liu-hui",
@@ -43621,10 +43977,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/human-history/knowledge/经济史--全球化三次浪潮",
       title: "全球化三次浪潮：从蒸汽船到数字时代",
     },
-    {
-      url: "/political-science/isms/cosmopolitanism",
-      title: "世界主义",
-    },
   ],
   "/human-history/knowledge/科学史--原子论演变": [
     {
@@ -43641,6 +43993,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/human-history/knowledge/科学史--古代天文学": [
+    {
+      url: "/universe-physics/knowledge-base/天体物理--超新星与重元素起源",
+      title: "超新星与重元素起源",
+    },
     {
       url: "/human-history/knowledge/古代文明--古埃及",
       title: "古埃及",
@@ -43728,6 +44084,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "浮世绘与江户视觉文化：木版上的浮生",
     },
     {
+      url: "/religion/religious-history/reform-and-revival",
+      title: "改革与复兴",
+    },
+    {
       url: "/literature/world-traditions/chinese-narrative-tradition",
       title: "汉语叙事传统",
     },
@@ -43750,6 +44110,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/中世纪--亚洲--宋朝",
       title: "宋朝",
+    },
+    {
+      url: "/literature/world-traditions/monkey-and-his-many-journeys",
+      title: "孙悟空是怎样一步一步走进取经队伍的",
     },
     {
       url: "/political-science/thinkers/thomas-paine",
@@ -43788,6 +44152,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "Lucene：搜索引擎内部的倒排索引",
     },
   ],
+  "/human-history/knowledge/科技史--历法与闰月": [
+    {
+      url: "/cosmology/knowledge-base/太阳系--日食与月食",
+      title: "月亮的影子只有两百多千米宽：日食与月食",
+    },
+  ],
   "/human-history/knowledge/科技史--指南针": [
     {
       url: "/universe-physics/knowledge-base/凝聚态物理--磁性与铁磁体",
@@ -43800,6 +44170,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/文明--大洋洲",
       title: "大洋洲",
+    },
+  ],
+  "/human-history/knowledge/科技史--标准时间与时区": [
+    {
+      url: "/universe-physics/knowledge-base/物理学--时间膨胀与长度收缩",
+      title: "时间膨胀与长度收缩",
     },
   ],
   "/human-history/knowledge/科技史--电力革命": [
@@ -43964,10 +44340,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/human-history/knowledge/美洲--阿兹特克帝国": [
     {
-      url: "/human-history/knowledge/古典时期--美洲--特奥蒂瓦坎",
-      title: "特奥蒂瓦坎",
-    },
-    {
       url: "/human-history/knowledge/美洲--印加帝国",
       title: "印加帝国",
     },
@@ -44086,6 +44458,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "近代",
     },
     {
+      url: "/human-history/knowledge/文化交流--咖啡的传播",
+      title: "咖啡的传播",
+    },
+    {
       url: "/literature/world-traditions/latin-american-and-caribbean",
       title: "拉美与加勒比文学",
     },
@@ -44122,11 +44498,23 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/human-history/knowledge/远古时期--人类起源": [
     {
+      url: "/anthropology/frontier/homo-naledi-teeth-proteins",
+      title: "洞里的二十个人，为什么都是女性",
+    },
+    {
       url: "/human-history/frontier/ancient-dna-revolution",
       title: "古DNA革命：从骨骼片段到人口历史",
     },
+    {
+      url: "/earth-science/frontier/million-year-ice-core",
+      title: "一根装着 120 万年空气的冰芯",
+    },
   ],
   "/human-history/knowledge/远古时期--农业革命": [
+    {
+      url: "/human-history/knowledge/美洲--阿兹特克帝国",
+      title: "阿兹特克帝国",
+    },
     {
       url: "/human-history/knowledge/文明--大洋洲",
       title: "大洋洲",
@@ -44174,6 +44562,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "大洋洲",
     },
     {
+      url: "/anthropology/prehistory-and-archaeology/rapa-nui-moai-and-collapse",
+      title: "复活节岛的石像怎样上路，岛上的人又经历了什么",
+    },
+    {
+      url: "/life-science/knowledge-base/生态学--鸟类迁徙",
+      title: "一只四百克的鸟怎样不停歇地飞过太平洋",
+    },
+    {
       url: "/human-history/knowledge/科技史--指南针",
       title: "指南针",
     },
@@ -44208,10 +44604,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/文明--非洲文明",
       title: "非洲文明",
-    },
-    {
-      url: "/human-history/knowledge/中世纪--非洲--马里帝国",
-      title: "马里帝国",
     },
   ],
   "/human-history/source-analyses/domesday-book-source-analysis": [
@@ -44273,10 +44665,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/human-history/source-analyses/marshallese-stick-chart-in-two-lessons": [
-    {
-      url: "/human-history/knowledge/远古时期--大洋洲--波利尼西亚航海",
-      title: "波利尼西亚航海",
-    },
     {
       url: "/human-history/knowledge/文明--大洋洲",
       title: "大洋洲",
@@ -44460,6 +44848,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/law/criminal-and-procedure/elements-of-crime": [
     {
+      url: "/law/judgment-analyses/akayesu-1998-the-mayor-of-taba",
+      title: "阿卡耶苏案：一位镇长，和法庭上第一次说出的罪名",
+    },
+    {
       url: "/law/criminal-and-procedure/crime-and-punishment",
       title: "犯罪与刑罚：国家为什么惩罚",
     },
@@ -44506,6 +44898,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "大陆法与普通法：两种法律心智",
     },
     {
+      url: "/law/judgment-analyses/gambia-v-myanmar-2026-genocide",
+      title: "冈比亚诉缅甸：一个国家第一次被判实施了种族灭绝",
+    },
+    {
       url: "/law/judgment-analyses/anudo-2018-contested-nationality",
       title: "国家收回自己发的护照，接下来该谁拿出证据？",
     },
@@ -44524,6 +44920,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/institutions/ghana-2012-pink-sheet-petition",
       title: "加纳2012年总统选举的粉色表单，为什么成了法庭证据？",
+    },
+    {
+      url: "/human-history/knowledge/文化交流--咖啡的传播",
+      title: "咖啡的传播",
     },
     {
       url: "/human-history/source-analyses/rosetta-stone-source-analysis",
@@ -44610,6 +45010,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "一首歌进了法庭，为什么还要重审土地案？",
     },
     {
+      url: "/literature/poetics-and-form/detective-story-plays-fair",
+      title: "侦探小说怎样才算对读者公平",
+    },
+    {
       url: "/medicine/ethics/informed-consent-and-shared-decision-making",
       title: "知情同意与共同决策：签字为什么不等于选择",
     },
@@ -44634,10 +45038,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/moral-luck",
       title: "道德运气",
-    },
-    {
-      url: "/engineering/frontier/embodied-ai-robot-reliability",
-      title: "具身人工智能的可靠性：机器人会说会看，为何仍不会收拾陌生厨房",
     },
     {
       url: "/economics/policy-analyses/london-congestion-charge",
@@ -45092,10 +45492,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "授权要留下原则：裁量、法定边界与责任",
     },
     {
-      url: "/law/legal-traditions/islamic-law-tradition",
-      title: "伊斯兰法传统：经训、理性与千年法学",
-    },
-    {
       url: "/law/foundations/burden-of-proof-is-a-risk",
       title: "证明责任是一种风险分配",
     },
@@ -45322,6 +45718,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/law/global-and-digital/human-rights-law": [
     {
+      url: "/law/judgment-analyses/akayesu-1998-the-mayor-of-taba",
+      title: "阿卡耶苏案：一位镇长，和法庭上第一次说出的罪名",
+    },
+    {
       url: "/arts/media/performance-and-body-art",
       title: "表演与身体艺术：作品是一段时间，不是一件东西",
     },
@@ -45332,6 +45732,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/foundations/rule-of-law",
       title: "法治与人治：规则之治的条件与争论",
+    },
+    {
+      url: "/law/judgment-analyses/gambia-v-myanmar-2026-genocide",
+      title: "冈比亚诉缅甸：一个国家第一次被判实施了种族灭绝",
     },
     {
       url: "/arts/methods/provenance-and-attribution",
@@ -45348,10 +45752,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/anthropology/culture-and-method/cultural-relativism-is-a-method",
       title: "文化相对主义是一种方法",
-    },
-    {
-      url: "/political-science/international-relations/migration-and-refugee-politics",
-      title: "移民与难民政治",
     },
     {
       url: "/political-science/international-relations/just-war-theory",
@@ -45566,6 +45966,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/judgment-analyses/infopaq-2009-eleven-word-extracts",
       title: "Infopaq案里，十一词的摘录为什么没有被一概排除在著作权之外？",
+    },
+  ],
+  "/law/judgment-analyses/gambia-v-myanmar-2026-genocide": [
+    {
+      url: "/law/judgment-analyses/akayesu-1998-the-mayor-of-taba",
+      title: "阿卡耶苏案：一位镇长，和法庭上第一次说出的罪名",
+    },
+    {
+      url: "/law/global-and-digital/international-law",
+      title: "国际法：没有世界政府，法律如何约束国家",
     },
   ],
   "/law/judgment-analyses/green-v-county-school-board-1968": [
@@ -46403,10 +46813,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/philosophy/questions/what-do-we-owe-animals",
       title: "我们对动物负有什么义务？",
     },
-    {
-      url: "/chemistry/frontier/pfas-destruction",
-      title: '销毁"永久化学品"：PFAS 处理的技术竞赛与监管摇摆',
-    },
   ],
   "/law/public-law/fundamental-rights": [
     {
@@ -46578,8 +46984,24 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/life-science/frontier/brain-computer-interfaces": [
     {
+      url: "/life-science/frontier/optogenetics-switching-neurons-with-light",
+      title: "光遗传学：用光打开一个神经细胞",
+    },
+    {
       url: "/law/frontier/neurotechnology-mental-privacy",
       title: "神经技术与精神隐私：大脑数据需要一种新权利吗",
+    },
+  ],
+  "/life-science/frontier/immune-cells-in-the-aging-brain": [
+    {
+      url: "/life-science/species/neuron",
+      title: "神经元",
+    },
+  ],
+  "/life-science/frontier/optogenetics-switching-neurons-with-light": [
+    {
+      url: "/life-science/species/neuron",
+      title: "神经元",
     },
   ],
   "/life-science/frontier/organoids-and-brain-intelligence": [
@@ -46630,8 +47052,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/life-science/frontier/synthetic-genome-mirror-life": [
     {
+      url: "/chemistry/frontier/how-chemistry-chose-one-hand",
+      title: "分子怎样选定了一只手",
+    },
+    {
       url: "/medicine/events/smallpox-eradication",
       title: "天花根除（1980）",
+    },
+  ],
+  "/life-science/frontier/xenotransplantation": [
+    {
+      url: "/life-science/knowledge-base/医学--器官移植",
+      title: "器官移植：免疫排斥、配型与异种移植前沿",
     },
   ],
   "/life-science/knowledge-base/avery-macleod-mccarty-transformation": [
@@ -46970,10 +47402,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "病毒学：在生与非生之间的存在",
     },
     {
-      url: "/life-science/knowledge-base/分子生物学--蛋白质组学",
-      title: "蛋白质组学：从基因组到功能的桥梁",
-    },
-    {
       url: "/chemistry/figures/frederick-sanger",
       title: "弗雷德里克·桑格",
     },
@@ -47040,8 +47468,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/life-science/knowledge-base/人体--免疫系统": [
     {
-      url: "/life-science/knowledge-base/生理学--内分泌系统与激素调节",
-      title: "内分泌系统与激素调节：身体的化学广播网络",
+      url: "/life-science/frontier/immune-cells-in-the-aging-brain",
+      title: "老年人的大脑里，住进了从血液来的细胞",
     },
     {
       url: "/life-science/knowledge-base/医学--器官移植",
@@ -47078,16 +47506,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/life-science/knowledge-base/人体--大脑": [
     {
-      url: "/life-science/knowledge-base/人体--免疫系统",
-      title: "免疫系统：先天与适应性防御网络",
-    },
-    {
       url: "/mathematics/concepts/spectral-graph-theory",
       title: "谱图理论",
-    },
-    {
-      url: "/life-science/knowledge-base/生理学--神经递质与突触传递",
-      title: "神经递质与突触传递：大脑用化学语言对话",
     },
     {
       url: "/life-science/knowledge-base/神经可塑性",
@@ -47106,10 +47526,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/figures/robert-koch",
       title: "罗伯特·科赫",
-    },
-    {
-      url: "/life-science/knowledge-base/生理学--内分泌系统与激素调节",
-      title: "内分泌系统与激素调节：身体的化学广播网络",
     },
     {
       url: "/life-science/knowledge-base/人体--衰老",
@@ -47372,10 +47788,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "表观遗传：细胞记忆与跨代遗传如何分辨",
     },
     {
-      url: "/life-science/knowledge-base/分子生物学--蛋白质组学",
-      title: "蛋白质组学：从基因组到功能的桥梁",
-    },
-    {
       url: "/engineering/machines/feedback-is-a-correction",
       title: "反馈：修正方向正确，为何还会越调越晃",
     },
@@ -47448,10 +47860,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "内分泌系统：读懂信号的来源、靶点和反馈",
     },
     {
-      url: "/life-science/knowledge-base/生理学--内分泌系统与激素调节",
-      title: "内分泌系统与激素调节：身体的化学广播网络",
-    },
-    {
       url: "/life-science/knowledge-base/生理学--人体生理系统概览",
       title: "人体生理系统概览：稳态如何把你维持在'活着'的窄缝里",
     },
@@ -47470,6 +47878,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/分子生物学--细胞周期与有丝分裂",
       title: "细胞周期与有丝分裂：复制、许可、分配怎样协调",
+    },
+    {
+      url: "/medicine/frontier/ras-drug-pancreatic-cancer",
+      title: "抓住 RAS：胰腺癌的一个新药怎样起作用",
     },
   ],
   "/life-science/knowledge-base/分子生物学--细胞凋亡": [
@@ -47542,10 +47954,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "米切尔 1961：细胞靠质子的落差制造能量",
     },
     {
-      url: "/life-science/knowledge-base/生理学--内分泌系统与激素调节",
-      title: "内分泌系统与激素调节：身体的化学广播网络",
-    },
-    {
       url: "/chemistry/reactions/why-cut-apples-brown-at-different-speeds",
       title: "苹果一切开就变褐，为什么不同品种的速度不一样？",
     },
@@ -47604,12 +48012,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "蛋白质结构预测与从头设计革命",
     },
     {
-      url: "/life-science/knowledge-base/分子生物学--蛋白质组学",
-      title: "蛋白质组学：从基因组到功能的桥梁",
-    },
-    {
       url: "/life-science/scientists/crick",
       title: "弗朗西斯·克里克",
+    },
+    {
+      url: "/life-science/frontier/optogenetics-switching-neurons-with-light",
+      title: "光遗传学：用光打开一个神经细胞",
     },
     {
       url: "/chemistry/methods/computational-chemistry",
@@ -47770,6 +48178,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "路易·巴斯德",
     },
     {
+      url: "/medicine/frontier/hepatitis-b-functional-cure",
+      title: "乙肝能治好吗：什么叫功能性治愈",
+    },
+    {
       url: "/life-science/knowledge-base/生物技术--PCR技术",
       title: "PCR技术：聚合酶链反应与DNA扩增",
     },
@@ -47783,12 +48195,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/life-science/knowledge-base/人体--衰老",
       title: "衰老：端粒、氧化应激与衰老理论",
     },
+    {
+      url: "/medicine/frontier/ras-drug-pancreatic-cancer",
+      title: "抓住 RAS：胰腺癌的一个新药怎样起作用",
+    },
   ],
   "/life-science/knowledge-base/医学--神经退行性疾病": [
-    {
-      url: "/life-science/knowledge-base/生理学--神经递质与突触传递",
-      title: "神经递质与突触传递：大脑用化学语言对话",
-    },
     {
       url: "/life-science/knowledge-base/人体--衰老",
       title: "衰老：端粒、氧化应激与衰老理论",
@@ -47838,6 +48250,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/当代议题--病毒学",
       title: "病毒学：在生与非生之间的存在",
+    },
+    {
+      url: "/chemistry/frontier/how-chemistry-chose-one-hand",
+      title: "分子怎样选定了一只手",
     },
     {
       url: "/life-science/knowledge-base/生物技术--合成生物学",
@@ -47996,10 +48412,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/life-science/knowledge-base/植物生物学--chrysanthemums-count-from-dusk": [
     {
-      url: "/chemistry/concepts/photochemistry",
-      title: "光化学",
-    },
-    {
       url: "/life-science/knowledge-base/生理学--生物钟与昼夜节律",
       title: "生物钟与昼夜节律：身体里那台跑了三十亿年的时钟",
     },
@@ -48062,6 +48474,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/concepts/cofactors-and-coenzymes",
       title: "辅酶与辅因子",
+    },
+    {
+      url: "/medicine/concepts/allergy-a-mistaken-alarm",
+      title: "过敏是身体拉错了警报",
     },
     {
       url: "/life-science/species/mycorrhiza",
@@ -48268,6 +48684,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "热带雨林：地球生物多样性的宝库",
     },
     {
+      url: "/earth-science/processes/how-a-dust-storm-crosses-an-ocean",
+      title: "撒哈拉的尘土怎样飞过大西洋",
+    },
+    {
       url: "/life-science/knowledge-base/当代议题--生物多样性",
       title: "生物多样性：保护地球的生命网络",
     },
@@ -48282,6 +48702,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/concepts/short-selling",
       title: "做空",
+    },
+  ],
+  "/life-science/knowledge-base/生态学--鸟类迁徙": [
+    {
+      url: "/life-science/knowledge-base/生态学--迁徙",
+      title: "迁徙：鸟类、鲸鱼与帝王蝶的史诗旅程",
     },
   ],
   "/life-science/knowledge-base/生态系统--冻土苔原": [
@@ -48342,6 +48768,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/当代议题--生物多样性",
       title: "生物多样性：保护地球的生命网络",
+    },
+  ],
+  "/life-science/knowledge-base/生态系统--真菌的世界": [
+    {
+      url: "/life-science/knowledge-base/生态学--共生",
+      title: "共生：互利共生、寄生与共栖",
     },
   ],
   "/life-science/knowledge-base/生态系统--草原": [
@@ -48452,10 +48884,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "简谐振动与共振",
     },
     {
-      url: "/life-science/knowledge-base/生理学--内分泌系统与激素调节",
-      title: "内分泌系统与激素调节：身体的化学广播网络",
-    },
-    {
       url: "/mathematics/theorems/euler-identity",
       title: "欧拉恒等式",
     },
@@ -48546,10 +48974,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "米切尔 1961：细胞靠质子的落差制造能量",
     },
     {
-      url: "/life-science/knowledge-base/生理学--内分泌系统与激素调节",
-      title: "内分泌系统与激素调节：身体的化学广播网络",
-    },
-    {
       url: "/medicine/diseases/parkinsons-disease",
       title: "帕金森病",
     },
@@ -48586,6 +49010,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/knowledge-base/developmental-psychology",
       title: '发展心理学：人是如何"长"成的',
+    },
+    {
+      url: "/human-history/knowledge/科技史--盲文",
+      title: "盲文",
     },
     {
       url: "/mathematics/knowledge-base/应用--人工智能的数学",
@@ -48880,6 +49308,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "拉马克主义：三次死亡与一次不完全的返魂",
     },
     {
+      url: "/life-science/frontier/immune-cells-in-the-aging-brain",
+      title: "老年人的大脑里，住进了从血液来的细胞",
+    },
+    {
       url: "/computer-science/concepts/object-oriented-programming",
       title: "面向对象编程",
     },
@@ -48894,6 +49326,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/进化机制--水平基因转移",
       title: "水平基因转移：超越亲代的遗传",
+    },
+    {
+      url: "/computer-science/theory/fine-grained-complexity",
+      title: "细粒度复杂度",
     },
     {
       url: "/linguistics/history-typology-society/language-families",
@@ -49090,10 +49526,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "城市生态：混凝土丛林中的生命",
     },
     {
-      url: "/human-history/knowledge/人物--达尔文",
-      title: "达尔文",
-    },
-    {
       url: "/philosophy/thinkers/dennett",
       title: "丹尼尔·丹尼特",
     },
@@ -49110,16 +49542,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "古生物学与化石记录",
     },
     {
-      url: "/life-science/species/horseshoe-crab",
-      title: "鲎",
-    },
-    {
       url: "/philosophy/isms/environmentalism",
       title: "环境伦理学",
-    },
-    {
-      url: "/political-science/isms/progressivism",
-      title: "进步主义",
     },
     {
       url: "/psychology/schools/evolutionary-psychology",
@@ -49144,10 +49568,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/scientists/dawkins",
       title: "理查德·道金斯",
-    },
-    {
-      url: "/political-science/institutions/federalism",
-      title: "联邦制与单一制",
     },
     {
       url: "/philosophy/experiments/repugnant-conclusion",
@@ -49254,6 +49674,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "沼泽人",
     },
     {
+      url: "/medicine/frontier/ras-drug-pancreatic-cancer",
+      title: "抓住 RAS：胰腺癌的一个新药怎样起作用",
+    },
+    {
       url: "/philosophy/questions/should-ai-have-rights",
       title: "AI 是否应该有权利？",
     },
@@ -49274,6 +49698,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/knowledge-base/morgan-1910-white-eye",
       title: "摩尔根1910：白眼怎样跟随性别传递",
+    },
+    {
+      url: "/anthropology/culture-and-method/how-surnames-began",
+      title: "人是从什么时候开始有姓的",
     },
     {
       url: "/life-science/knowledge-base/selection-drift-trajectory-diagnosis",
@@ -49764,12 +50192,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "珊瑚",
     },
     {
+      url: "/life-science/timeline/plant-landing",
+      title: "生命登陆详解",
+    },
+    {
       url: "/medicine/concepts/microbiome-and-health",
       title: "微生物组与健康",
     },
     {
       url: "/world-cuisine/guides/javanese-tempe-and-frying",
       title: "爪哇的天贝为什么能切成薄片，炸出软边或脆口？",
+    },
+    {
+      url: "/life-science/knowledge-base/生态系统--真菌的世界",
+      title: "真菌的世界：先消化，再吃下去",
     },
   ],
   "/life-science/species/neuron": [
@@ -49780,6 +50216,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/foundations/seeing-and-perception",
       title: "观看的机制：眼睛如何建构世界",
+    },
+    {
+      url: "/life-science/frontier/optogenetics-switching-neurons-with-light",
+      title: "光遗传学：用光打开一个神经细胞",
     },
     {
       url: "/life-science/knowledge-base/hodgkin-huxley-1952",
@@ -49796,6 +50236,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/life-science/frontier/organoids-and-brain-intelligence",
       title: '类器官与"脑类器官智能"——在培养皿里培育大脑',
+    },
+    {
+      url: "/life-science/frontier/brain-computer-interfaces",
+      title: "脑机接口临床元年——从瘫痪患者的光标到被解码的内心语言",
     },
     {
       url: "/computer-science/concepts/deep-learning-architectures",
@@ -49868,6 +50312,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/life-science/species/slime-mould": [
     {
+      url: "/earth-science/processes/how-lightning-finds-the-ground",
+      title: "闪电怎样找到地面",
+    },
+    {
       url: "/life-science/species/honeybee",
       title: "西方蜜蜂",
     },
@@ -49886,6 +50334,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/系外行星--系外行星宜居性",
       title: "系外行星宜居性",
+    },
+  ],
+  "/life-science/species/tiktaalik": [
+    {
+      url: "/life-science/timeline/plant-landing",
+      title: "生命登陆详解",
     },
   ],
   "/life-science/timeline/cambrian-explosion": [
@@ -50814,6 +51268,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "词典学：词典是怎样编出来的",
     },
     {
+      url: "/literature/reading-and-reception/grimms-tales-were-revised",
+      title: "格林童话的后妈，原来是亲妈",
+    },
+    {
       url: "/linguistics/history-typology-society/chinese-dialects",
       title: "汉语方言与变体",
     },
@@ -51290,6 +51748,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/the-birthday-problem",
       title: "二十三个人里，为什么一半机会有两人同一天生日",
+    },
+    {
+      url: "/literature/world-traditions/monkey-and-his-many-journeys",
+      title: "孙悟空是怎样一步一步走进取经队伍的",
     },
     {
       url: "/linguistics/methods-and-frontiers/conversation-transcription-casebook",
@@ -51880,6 +52342,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/acquisition-and-mind/psycholinguistic-processing",
       title: "语言理解与产生",
+    },
+    {
+      url: "/literature/poetics-and-form/detective-story-plays-fair",
+      title: "侦探小说怎样才算对读者公平",
     },
   ],
   "/linguistics/sounds-and-signs/tone-and-prosody": [
@@ -52880,10 +53346,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/linguistics/writing-systems/chinese-writing": [
     {
-      url: "/philosophy/thinkers/pythagoras",
-      title: "毕达哥拉斯",
-    },
-    {
       url: "/arts/media/animation-and-comics",
       title: "动画与漫画：意义发生在画格之间",
     },
@@ -53058,6 +53520,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "马里帝国",
     },
     {
+      url: "/human-history/knowledge/科技史--盲文",
+      title: "盲文",
+    },
+    {
       url: "/human-history/knowledge/文明--美索不达米亚",
       title: "美索不达米亚",
     },
@@ -53149,6 +53615,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/linguistics/writing-systems/script-decipherment": [
+    {
+      url: "/literature/poetics-and-form/anne-carson-red-monster-and-a-box",
+      title: "安妮·卡森：红色的怪物，和一只装着悼念的盒子",
+    },
     {
       url: "/human-history/knowledge/古典时期--亚洲--波斯帝国",
       title: "波斯帝国",
@@ -53246,6 +53716,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/media/kunqu-peony-pavilion-singing",
       title: "昆曲《牡丹亭》里，一个字为什么要唱那么久",
+    },
+    {
+      url: "/literature/poetics-and-form/a-sonnet-turns-at-line-nine",
+      title: "十四行诗为什么常在第九行转弯",
     },
   ],
   "/linguistics/writing-systems/writing-system-types": [
@@ -53394,10 +53868,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/poetics-and-form/genre-as-contract",
       title: "文类是一种约定",
-    },
-    {
-      url: "/literature/frontier/llm-training-corpus-litigation",
-      title: "训练语料诉讼还不是判决",
     },
     {
       url: "/literature/contemporary-edges/world-literature-as-a-market",
@@ -53598,6 +54068,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "巴特莱特 1932：同一个故事怎样在回忆中变形",
     },
     {
+      url: "/literature/reading-and-reception/grimms-tales-were-revised",
+      title: "格林童话的后妈，原来是亲妈",
+    },
+    {
       url: "/philosophy/experiments/quine-gavagai",
       title: "蒯因的 Gavagai：刺激意义下的翻译不确定性",
     },
@@ -53672,6 +54146,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "走进厨房就忘了来干什么，真跟那扇门有关吗",
     },
   ],
+  "/literature/narrative-basics/war-of-the-worlds-turns-the-telescope": [
+    {
+      url: "/sociology/concepts/moral-panic-is-a-campaign",
+      title: "道德恐慌是一个社会过程",
+    },
+    {
+      url: "/literature/narrative-basics/narrative-point-of-view",
+      title: "叙述视角",
+    },
+  ],
   "/literature/narrative-basics/what-is-a-story": [
     {
       url: "/arts/traditions/han-xizai-night-revels",
@@ -53702,6 +54186,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "叙事学",
     },
   ],
+  "/literature/poetics-and-form/a-sonnet-turns-at-line-nine": [
+    {
+      url: "/literature/poetics-and-form/meter-and-the-line",
+      title: "韵律与诗行",
+    },
+  ],
   "/literature/poetics-and-form/bai-juyi-three-pauses-on-the-river": [
     {
       url: "/literature/poetics-and-form/genre-as-contract",
@@ -53710,6 +54200,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/poetics-and-form/meter-and-the-line",
       title: "韵律与诗行",
+    },
+  ],
+  "/literature/poetics-and-form/detective-story-plays-fair": [
+    {
+      url: "/literature/poetics-and-form/genre-as-contract",
+      title: "文类是一种约定",
+    },
+    {
+      url: "/literature/narrative-basics/fiction-and-make-believe",
+      title: "虚构与假装相信",
     },
   ],
   "/literature/poetics-and-form/drama-and-performance-text": [
@@ -53758,6 +54258,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "爱丽丝听完那首诗，国王怎么就认出了馅饼？",
     },
     {
+      url: "/literature/poetics-and-form/anne-carson-red-monster-and-a-box",
+      title: "安妮·卡森：红色的怪物，和一只装着悼念的盒子",
+    },
+    {
       url: "/literature/poetics-and-form/tragedy-is-not-a-sad-story",
       title: "悲剧不是一个悲伤的结局",
     },
@@ -53772,6 +54276,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/poetics-and-form/novel-as-a-form",
       title: "小说作为一种形式",
+    },
+    {
+      url: "/literature/poetics-and-form/detective-story-plays-fair",
+      title: "侦探小说怎样才算对读者公平",
     },
   ],
   "/literature/poetics-and-form/jianjia-shifting-banks": [
@@ -53788,6 +54296,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/poetics-and-form/jianjia-shifting-banks",
       title: "《蒹葭》里，那个人到底站在哪儿？",
+    },
+    {
+      url: "/literature/poetics-and-form/a-sonnet-turns-at-line-nine",
+      title: "十四行诗为什么常在第九行转弯",
     },
   ],
   "/literature/poetics-and-form/metaphor-and-image": [
@@ -53880,6 +54392,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/contemporary-edges/copyright-and-the-public-domain",
       title: "版权与公有领域",
+    },
+    {
+      url: "/literature/world-traditions/monkey-and-his-many-journeys",
+      title: "孙悟空是怎样一步一步走进取经队伍的",
+    },
+  ],
+  "/literature/reading-and-reception/grimms-tales-were-revised": [
+    {
+      url: "/literature/reading-and-reception/translation-as-rewriting",
+      title: "翻译即改写",
+    },
+    {
+      url: "/literature/narrative-basics/oral-storytelling",
+      title: "口头讲述与记忆",
     },
   ],
   "/literature/reading-and-reception/how-readers-make-meaning": [
@@ -53980,6 +54506,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《蒹葭》里，那个人到底站在哪儿？",
     },
     {
+      url: "/literature/poetics-and-form/anne-carson-red-monster-and-a-box",
+      title: "安妮·卡森：红色的怪物，和一只装着悼念的盒子",
+    },
+    {
       url: "/literature/poetics-and-form/basho-frog-seventeen-sounds",
       title: "芭蕉的青蛙只有十七个音，它是怎样跳进水里的",
     },
@@ -53994,6 +54524,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/world-traditions/east-and-southeast-asian-modern",
       title: "东亚与东南亚现代文学",
+    },
+    {
+      url: "/literature/reading-and-reception/grimms-tales-were-revised",
+      title: "格林童话的后妈，原来是亲妈",
     },
     {
       url: "/human-history/source-analyses/haitian-declaration-filed-as-a-map",
@@ -54146,6 +54680,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "《枕草子》里，清少纳言为什么没有念出那句诗？",
     },
     {
+      url: "/literature/poetics-and-form/anne-carson-red-monster-and-a-box",
+      title: "安妮·卡森：红色的怪物，和一只装着悼念的盒子",
+    },
+    {
       url: "/law/judgment-analyses/feist-1991-telephone-directory",
       title: "四个虚构用户都抄走了，电话簿公司为什么还会败诉？",
     },
@@ -54252,6 +54790,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/theory-and-method/intertextuality-is-not-plagiarism",
       title: "互文不是抄袭",
+    },
+    {
+      url: "/life-science/frontier/immune-cells-in-the-aging-brain",
+      title: "老年人的大脑里，住进了从血液来的细胞",
     },
     {
       url: "/mathematics/concepts/why-twelve-perfect-fifths-do-not-close",
@@ -54394,10 +54936,26 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "叙述者与声音",
     },
   ],
+  "/literature/world-traditions/monkey-and-his-many-journeys": [
+    {
+      url: "/human-history/knowledge/文化交流--佛教东传",
+      title: "佛教东传",
+    },
+    {
+      url: "/literature/world-traditions/chinese-narrative-tradition",
+      title: "汉语叙事传统",
+    },
+  ],
   "/literature/world-traditions/shakuntala-ring-and-recognition": [
     {
       url: "/literature/world-traditions/south-asian-epic-and-poetics",
       title: "南亚史诗与诗学",
+    },
+  ],
+  "/literature/world-traditions/south-asian-epic-and-poetics": [
+    {
+      url: "/literature/world-traditions/monkey-and-his-many-journeys",
+      title: "孙悟空是怎样一步一步走进取经队伍的",
     },
   ],
   "/literature/world-traditions/three-mornings-of-shahrazad": [
@@ -54572,6 +55130,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/gettier-problem",
       title: "盖梯尔问题",
+    },
+    {
+      url: "/law/judgment-analyses/gambia-v-myanmar-2026-genocide",
+      title: "冈比亚诉缅甸：一个国家第一次被判实施了种族灭绝",
     },
     {
       url: "/life-science/species/grypania",
@@ -54862,6 +55424,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "元认知：判断自己会什么，还要决定下一步做什么",
     },
     {
+      url: "/literature/poetics-and-form/detective-story-plays-fair",
+      title: "侦探小说怎样才算对读者公平",
+    },
+    {
       url: "/philosophy/concepts/falsification",
       title: "证伪：反例否定的究竟是哪一项？",
     },
@@ -55036,10 +55602,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/thinkers/zhu-xi",
       title: "朱熹",
-    },
-    {
-      url: "/computer-science/frontier/ebpf-verifier",
-      title: "eBPF 验证器：把内核扩展变成可判定问题",
     },
     {
       url: "/computer-science/systems/pytorch-autograd",
@@ -55272,10 +55834,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/crdts",
       title: "无冲突复制数据类型",
-    },
-    {
-      url: "/computer-science/theory/fine-grained-complexity",
-      title: "细粒度复杂度",
     },
     {
       url: "/computer-science/pioneers/andrew-yao",
@@ -55532,6 +56090,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "动态规划",
     },
     {
+      url: "/medicine/concepts/fever-is-a-set-point",
+      title: "发烧时为什么反而觉得冷",
+    },
+    {
       url: "/computer-science/concepts/load-balancing",
       title: "负载均衡",
     },
@@ -55614,6 +56176,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/international-relations/mutually-assured-destruction",
       title: "相互确保毁灭",
+    },
+    {
+      url: "/economics/concepts/consumption-and-tomorrow",
+      title: "消费与明天：为什么花钱要看将来",
     },
     {
       url: "/life-science/species/microraptor",
@@ -56030,6 +56596,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "非平衡态热力学",
     },
     {
+      url: "/chemistry/frontier/how-chemistry-chose-one-hand",
+      title: "分子怎样选定了一只手",
+    },
+    {
       url: "/economics/theories/supply-demand",
       title: "供需理论",
     },
@@ -56308,6 +56878,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/古典时期--欧洲--古希腊",
       title: "古希腊",
+    },
+    {
+      url: "/human-history/knowledge/科技史--米制的诞生",
+      title: "米制的诞生",
     },
     {
       url: "/mathematics/concepts/trigonometry",
@@ -56616,6 +57190,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/星系天文学--spiral-galaxies",
       title: "旋涡星系",
+    },
+    {
+      url: "/earth-science/frontier/million-year-ice-core",
+      title: "一根装着 120 万年空气的冰芯",
     },
     {
       url: "/cosmology/knowledge-base/宇宙大尺度结构",
@@ -57434,6 +58012,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "密码学的数学",
     },
     {
+      url: "/mathematics/frontier/sphere-packing-and-codes",
+      title: "球堆积与编码：Viazovska 之后",
+    },
+    {
       url: "/mathematics/concepts/signal-processing",
       title: "信号处理",
     },
@@ -57968,6 +58550,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "基因调控：从转录因子到增强子",
     },
     {
+      url: "/sociology/methods/small-world-letters-to-boston",
+      title: "寄往波士顿的两百多份文件，怎样算出“六度分隔”？",
+    },
+    {
       url: "/psychology/frontier/psychopathology-network-theory",
       title: "精神病理的网络理论：症状之间，而非症状背后",
     },
@@ -58084,6 +58670,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "缘起",
     },
     {
+      url: "/life-science/knowledge-base/生态系统--真菌的世界",
+      title: "真菌的世界：先消化，再吃下去",
+    },
+    {
       url: "/philosophy/thinkers/zhuangzi",
       title: "庄子",
     },
@@ -58178,6 +58768,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "二次互反律",
     },
     {
+      url: "/mathematics/theorems/fermat-last-theorem",
+      title: "费马大定理",
+    },
+    {
       url: "/mathematics/theorems/fermats-little-theorem",
       title: "费马小定理",
     },
@@ -58244,10 +58838,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/religion-foundations/esther-scroll-two-dates",
       title: "普珥节为什么从两天的故事读出五个日期",
-    },
-    {
-      url: "/mathematics/frontier/sphere-packing-and-codes",
-      title: "球堆积与编码：Viazovska 之后",
     },
     {
       url: "/mathematics/theorems/inclusion-exclusion",
@@ -58904,6 +59494,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "动量守恒与碰撞",
     },
     {
+      url: "/anthropology/frontier/homo-naledi-teeth-proteins",
+      title: "洞里的二十个人，为什么都是女性",
+    },
+    {
       url: "/computer-science/systems/object-storage-s3",
       title: "对象存储：S3 如何改变了存储的形状",
     },
@@ -58920,8 +59514,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "二项式定理",
     },
     {
+      url: "/universe-physics/knowledge-base/粒子物理--antimatter",
+      title: "反物质",
+    },
+    {
       url: "/computer-science/concepts/consensus-algorithms",
       title: "分布式共识算法",
+    },
+    {
+      url: "/chemistry/frontier/how-chemistry-chose-one-hand",
+      title: "分子怎样选定了一只手",
     },
     {
       url: "/economics/concepts/risk-and-uncertainty",
@@ -59056,6 +59658,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "卢里亚—德尔布吕克：为什么波动能够保留突变的历史",
     },
     {
+      url: "/cosmology/knowledge-base/致密天体--pulsar-timing-array",
+      title: "脉冲星计时阵列",
+    },
+    {
       url: "/political-science/institutions/the-electoral-college",
       title: "美国选举人团制度",
     },
@@ -59134,6 +59740,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/pioneers/shafi-goldwasser",
       title: "沙菲·戈德瓦塞尔",
+    },
+    {
+      url: "/earth-science/processes/how-lightning-finds-the-ground",
+      title: "闪电怎样找到地面",
     },
     {
       url: "/life-science/knowledge-base/selection-drift-trajectory-diagnosis",
@@ -59236,12 +59846,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "沃尔夫-拉叶星",
     },
     {
-      url: "/computer-science/theory/fine-grained-complexity",
-      title: "细粒度复杂度",
-    },
-    {
       url: "/engineering/machines/project-and-configuration-control",
       title: "项目与构型控制：进度、成本和现场版本怎样对得上",
+    },
+    {
+      url: "/economics/concepts/consumption-and-tomorrow",
+      title: "消费与明天：为什么花钱要看将来",
     },
     {
       url: "/psychology/phenomena/psychic-determinism",
@@ -59302,6 +59912,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/linguistics/acquisition-and-mind/infant-categorical-perception",
       title: "婴儿范畴知觉：高振幅吮吸怎样把时间差写成月龄证据",
+    },
+    {
+      url: "/universe-physics/frontier/icecube-neutrinos-in-south-pole-ice",
+      title: "用南极的冰捕捉宇宙来的中微子",
     },
     {
       url: "/universe-physics/knowledge-base/前沿物理--宇宙暴胀",
@@ -59692,10 +60306,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/concepts/crdts",
       title: "无冲突复制数据类型",
-    },
-    {
-      url: "/computer-science/theory/fine-grained-complexity",
-      title: "细粒度复杂度",
     },
     {
       url: "/mathematics/concepts/consistency-versus-independence",
@@ -60228,6 +60838,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "卡迪夫的《四十声部经文歌》里，谁在你身边换气",
     },
     {
+      url: "/cosmology/frontier/gaia-dr4-wobbling-stars",
+      title: "看恒星画圈：盖亚卫星找到的行星和黑洞",
+    },
+    {
       url: "/mathematics/concepts/control-theory",
       title: "控制论",
     },
@@ -60286,6 +60900,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/arts/media/sound-and-listening",
       title: "声音艺术与听觉：没有耳睑的那种感官",
+    },
+    {
+      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
+      title: "时域天文学",
     },
     {
       url: "/computer-science/pioneers/steve-wozniak",
@@ -60368,6 +60986,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "引力波",
     },
     {
+      url: "/cosmology/knowledge-base/多信使天文学--gravitational-wave-detectors-ligo-lisa",
+      title: "引力波探测器LIGO与LISA",
+    },
+    {
       url: "/universe-physics/knowledge-base/物理学--引力波天文学",
       title: "引力波天文学",
     },
@@ -60378,6 +61000,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/pioneers/inge-lehmann",
       title: "英厄·莱曼",
+    },
+    {
+      url: "/universe-physics/frontier/icecube-neutrinos-in-south-pole-ice",
+      title: "用南极的冰捕捉宇宙来的中微子",
     },
     {
       url: "/cosmology/knowledge-base/cosmic-inflation",
@@ -60602,10 +61228,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/frontier/interstellar-objects",
       title: "从奥陌陌到 3I/ATLAS，星际访客留下了什么证据",
-    },
-    {
-      url: "/earth-science/concepts/mineral-is-not-a-rock",
-      title: "从石英到花岗岩：怎样区分矿物与岩石",
     },
     {
       url: "/earth-science/processes/what-an-atmospheric-river-category-measures",
@@ -61862,6 +62484,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "一艘船驶进水槽，升船机这一头怎么没变重？",
     },
     {
+      url: "/earth-science/concepts/why-seasons-happen",
+      title: "一月离太阳最近，为什么北京却最冷",
+    },
+    {
       url: "/cosmology/knowledge-base/星系天文学--milky-way-structure",
       title: "银河系结构",
     },
@@ -61940,6 +62566,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "统计学",
     },
   ],
+  "/mathematics/concepts/why-an-isbn-can-detect-a-typing-error": [
+    {
+      url: "/engineering/machines/barcode-check-digit",
+      title: "收银台“嘀”的一声里，机器读到了什么",
+    },
+  ],
   "/mathematics/concepts/why-the-round-trip-average-favors-the-slower-leg": [
     {
       url: "/economics/concepts/annualized-growth-and-revised-quarterly-gdp",
@@ -61992,6 +62624,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/theory/logic-and-computation",
       title: "逻辑与计算",
+    },
+    {
+      url: "/mathematics/frontier/sphere-packing-and-codes",
+      title: "球堆积与编码：Viazovska 之后",
     },
     {
       url: "/computer-science/concepts/formal-methods-and-verification",
@@ -62072,6 +62708,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "流体力学与伯努利原理",
     },
     {
+      url: "/mathematics/concepts/number-theory",
+      title: "数论",
+    },
+    {
       url: "/mathematics/knowledge-base/数论--素数之谜",
       title: "素数之谜",
     },
@@ -62082,6 +62722,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/frontier/formal-verification",
       title: "形式化验证与程序合成",
+    },
+    {
+      url: "/computer-science/frontier/exponential-time-hypothesis-falls",
+      title: "一根支柱倒了：指数时间假设被推翻",
     },
     {
       url: "/computer-science/frontier/ai-for-science",
@@ -62472,6 +63116,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "希尔准则",
     },
     {
+      url: "/medicine/frontier/hepatitis-b-functional-cure",
+      title: "乙肝能治好吗：什么叫功能性治愈",
+    },
+    {
       url: "/economics/theories/indian-institutional-economics",
       title: "印度制度经济学",
     },
@@ -62576,10 +63224,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生成式模型之后评估还在测什么",
     },
     {
-      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
-      title: "时域天文学",
-    },
-    {
       url: "/philosophy/experiments/sleeping-beauty",
       title: "睡美人问题",
     },
@@ -62602,6 +63246,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/criminal-and-procedure/evidence-and-proof",
       title: "证据与证明：法庭如何逼近真相",
+    },
+    {
+      url: "/universe-physics/frontier/glueball-bes3",
+      title: "只由力构成的粒子：胶球找到了吗",
     },
     {
       url: "/medicine/frontier/ai-in-medical-diagnosis",
@@ -63290,6 +63938,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "希尔伯特第十问题：丢番图方程没有通用判据",
     },
     {
+      url: "/computer-science/frontier/exponential-time-hypothesis-falls",
+      title: "一根支柱倒了：指数时间假设被推翻",
+    },
+    {
       url: "/computer-science/algorithms/floyd-warshall",
       title: "Floyd-Warshall 算法",
     },
@@ -63494,6 +64146,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/concepts/bond-market",
       title: "债券市场",
+    },
+  ],
+  "/medicine/concepts/allergy-a-mistaken-alarm": [
+    {
+      url: "/medicine/concepts/immune-system",
+      title: "免疫系统：从识别情境到效应、记忆与耐受",
+    },
+    {
+      url: "/medicine/concepts/hygiene-hypothesis-overreach",
+      title: "卫生假说：一个被自己的名字带偏的假说",
     },
   ],
   "/medicine/concepts/antibiotic-resistance": [
@@ -63990,6 +64652,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "致幻剂辅助心理治疗的复兴与争议",
     },
     {
+      url: "/medicine/frontier/ras-drug-pancreatic-cancer",
+      title: "抓住 RAS：胰腺癌的一个新药怎样起作用",
+    },
+    {
       url: "/medicine/trial-analyses/cast-arrhythmia-suppression-trial",
       title: "CAST 室性早搏抑制试验",
     },
@@ -64012,6 +64678,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "都柏林禁售烟煤以后，为什么两次研究对死亡变化的判断不同？",
     },
     {
+      url: "/earth-science/processes/how-a-dust-storm-crosses-an-ocean",
+      title: "撒哈拉的尘土怎样飞过大西洋",
+    },
+    {
       url: "/medicine/concepts/screening-survival-evidence-workshop",
       title: "筛查证据工作坊：活得更久，还是计时更早",
     },
@@ -64026,6 +64696,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/cognition-and-memory/learning-styles-the-matching-test",
       title: "照着“学习风格”教，怎样才算证明有效",
+    },
+  ],
+  "/medicine/concepts/differential-diagnosis-is-a-list": [
+    {
+      url: "/literature/poetics-and-form/detective-story-plays-fair",
+      title: "侦探小说怎样才算对读者公平",
     },
   ],
   "/medicine/concepts/digestive-system": [
@@ -64070,10 +64746,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/traditions/kampo-medicine",
       title: "汉方医学：传统方剂如何进入日本现代医疗",
-    },
-    {
-      url: "/life-science/species/horseshoe-crab",
-      title: "鲎",
     },
     {
       url: "/economics/case-studies/dot-com-bubble",
@@ -64206,6 +64878,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/digestive-system",
       title: "消化系统：拆开食物、穿过屏障，再分配到全身",
+    },
+    {
+      url: "/chemistry/frontier/pfas-destruction",
+      title: '销毁"永久化学品"：PFAS 处理的技术竞赛与监管摇摆',
     },
     {
       url: "/universe-physics/knowledge-base/核物理--neutron-capture-nucleosynthesis",
@@ -64394,10 +65070,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "潜伏期不是窗口期",
     },
     {
-      url: "/cosmology/knowledge-base/星际介质--球状星团",
-      title: "球状星团",
-    },
-    {
       url: "/medicine/concepts/herd-immunity-threshold",
       title: "群体免疫阈值",
     },
@@ -64420,10 +65092,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/seveso-1976-icmesa",
       title: "塞维索 1976：一团白云怎样改变了欧洲的化工安全法规",
-    },
-    {
-      url: "/medicine/concepts/screening-and-early-detection",
-      title: "筛查与早期发现",
     },
     {
       url: "/philosophy/questions/does-god-exist",
@@ -64700,10 +65368,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "认知行为疗法",
     },
     {
-      url: "/medicine/concepts/screening-and-early-detection",
-      title: "筛查与早期发现",
-    },
-    {
       url: "/medicine/public-health/implementation-science-health-policy",
       title: "实施科学：从有效干预到真实世界",
     },
@@ -64826,6 +65490,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/trial-analyses/womens-health-initiative-hormone-trial",
       title: "WHI 激素治疗试验",
+    },
+  ],
+  "/medicine/concepts/fever-is-a-set-point": [
+    {
+      url: "/medicine/concepts/homeostasis",
+      title: "内稳态：指标为何能稳定，代价与边界又在哪里",
     },
   ],
   "/medicine/concepts/germ-theory": [
@@ -65088,7 +65758,17 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "尤纳尼医学",
     },
   ],
+  "/medicine/concepts/hygiene-hypothesis-overreach": [
+    {
+      url: "/medicine/concepts/allergy-a-mistaken-alarm",
+      title: "过敏是身体拉错了警报",
+    },
+  ],
   "/medicine/concepts/immune-system": [
+    {
+      url: "/literature/narrative-basics/war-of-the-worlds-turns-the-telescope",
+      title: "《世界大战》把望远镜倒转过来",
+    },
     {
       url: "/medicine/frontier/cancer-immunotherapy",
       title: "癌症免疫疗法：松开免疫系统的刹车，让身体自己打癌细胞",
@@ -65282,10 +65962,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/immune-system",
       title: "免疫系统：从识别情境到效应、记忆与耐受",
-    },
-    {
-      url: "/medicine/diseases/parkinsons-disease",
-      title: "帕金森病",
     },
     {
       url: "/life-science/knowledge-base/医学--神经退行性疾病",
@@ -65718,6 +66394,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "神经系统：电位、突触与回路怎样连接成功能",
     },
   ],
+  "/medicine/concepts/myopia-and-outdoor-light": [
+    {
+      url: "/medicine/concepts/public-health",
+      title: "公共卫生",
+    },
+  ],
   "/medicine/concepts/nervous-system": [
     {
       url: "/medicine/concepts/eijkman-1890-polyneuritis",
@@ -65734,10 +66416,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/brain-in-vat",
       title: "缸中之脑",
-    },
-    {
-      url: "/chemistry/concepts/photochemistry",
-      title: "光化学",
     },
     {
       url: "/life-science/knowledge-base/hodgkin-huxley-1952",
@@ -66160,10 +66838,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "米歇尔·福柯的社会学",
     },
     {
-      url: "/life-science/knowledge-base/人体--免疫系统",
-      title: "免疫系统：先天与适应性防御网络",
-    },
-    {
       url: "/economics/policy-analyses/mexico-progresa-cash-transfer",
       title: "墨西哥 PROGRESA 政策剖析",
     },
@@ -66454,6 +67128,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生物标志物",
     },
     {
+      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
+      title: "时域天文学",
+    },
+    {
       url: "/medicine/public-health/when-good-hearing-has-a-notch",
       title: "说自己听得清楚，听力图上为什么会有个缺口",
     },
@@ -66490,6 +67168,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/incidence-and-prevalence",
       title: "发病率与患病率",
+    },
+    {
+      url: "/sociology/methods/small-world-letters-to-boston",
+      title: "寄往波士顿的两百多份文件，怎样算出“六度分隔”？",
     },
   ],
   "/medicine/concepts/sensitivity-and-specificity": [
@@ -66652,6 +67334,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "蛋白质组学：从基因组到功能的桥梁",
     },
     {
+      url: "/life-science/frontier/immune-cells-in-the-aging-brain",
+      title: "老年人的大脑里，住进了从血液来的细胞",
+    },
+    {
       url: "/life-science/knowledge-base/医学--神经退行性疾病",
       title: "神经退行性疾病：阿尔茨海默病与帕金森病",
     },
@@ -66688,10 +67374,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/immune-system",
       title: "免疫系统：从识别情境到效应、记忆与耐受",
-    },
-    {
-      url: "/life-science/knowledge-base/人体--免疫系统",
-      title: "免疫系统：先天与适应性防御网络",
     },
     {
       url: "/medicine/concepts/hygiene-hypothesis-overreach",
@@ -66762,10 +67444,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/knot-theory",
       title: "纽结理论",
-    },
-    {
-      url: "/medicine/concepts/screening-and-early-detection",
-      title: "筛查与早期发现",
     },
     {
       url: "/chemistry/concepts/bioenergetics-and-metabolism",
@@ -66973,6 +67651,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/economics/case-studies/hyperinflation-zimbabwe",
       title: "津巴布韦恶性通胀",
     },
+    {
+      url: "/medicine/frontier/hepatitis-b-functional-cure",
+      title: "乙肝能治好吗：什么叫功能性治愈",
+    },
   ],
   "/medicine/diseases/influenza": [
     {
@@ -66998,11 +67680,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "肥胖",
     },
     {
+      url: "/medicine/frontier/hepatitis-b-functional-cure",
+      title: "乙肝能治好吗：什么叫功能性治愈",
+    },
+    {
       url: "/chemistry/concepts/reaction-mechanisms",
       title: "有机反应机理",
     },
   ],
   "/medicine/diseases/malaria": [
+    {
+      url: "/medicine/concepts/fever-is-a-set-point",
+      title: "发烧时为什么反而觉得冷",
+    },
     {
       url: "/medicine/traditions/traditional-african-medicine",
       title: "非洲传统医学",
@@ -67154,6 +67844,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/文化交流--大航海时代的物种交换",
       title: "大航海时代的物种交换",
+    },
+    {
+      url: "/anthropology/prehistory-and-archaeology/rapa-nui-moai-and-collapse",
+      title: "复活节岛的石像怎样上路，岛上的人又经历了什么",
     },
     {
       url: "/human-history/knowledge/人物--哥伦布",
@@ -67720,6 +68414,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "亚历山大·弗莱明",
     },
     {
+      url: "/life-science/knowledge-base/生态系统--真菌的世界",
+      title: "真菌的世界：先消化，再吃下去",
+    },
+    {
       url: "/medicine/events/mrc-streptomycin-trial-1948",
       title: "MRC 链霉素试验 1948：用随机数字决定谁先得到新药",
     },
@@ -68000,10 +68698,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/events/salk-1954-polio-trial",
       title: "1954 年脊髓灰质炎疫苗试验：两种对照方法为何同时使用",
-    },
-    {
-      url: "/life-science/knowledge-base/人体--免疫系统",
-      title: "免疫系统：先天与适应性防御网络",
     },
     {
       url: "/medicine/concepts/vaccination",
@@ -68478,6 +69172,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/frontier/alzheimer-amyloid-immunotherapy": [
     {
+      url: "/medicine/diseases/alzheimers-disease",
+      title: "阿尔茨海默病",
+    },
+    {
       url: "/psychology/disorders/dementia",
       title: "痴呆与阿尔茨海默病",
     },
@@ -68504,10 +69202,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/frontier/alzheimer-amyloid-immunotherapy",
       title: "抗淀粉样免疫疗法：斑块能清掉，痴呆却倒不回去",
-    },
-    {
-      url: "/life-science/knowledge-base/人体--免疫系统",
-      title: "免疫系统：先天与适应性防御网络",
     },
     {
       url: "/medicine/diseases/autoimmune-diseases",
@@ -68539,10 +69233,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/education/cognition-and-memory/learning-styles-the-matching-test",
       title: "照着“学习风格”教，怎样才算证明有效",
     },
-    {
-      url: "/medicine/frontier/mrna-therapeutics",
-      title: "mRNA 疗法：当新冠疫苗只是这项技术的第一幕",
-    },
   ],
   "/medicine/frontier/fair-health-priority-setting": [
     {
@@ -68558,8 +69248,28 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "卫生经济学与优先排序",
     },
     {
+      url: "/medicine/frontier/hepatitis-b-functional-cure",
+      title: "乙肝能治好吗：什么叫功能性治愈",
+    },
+    {
+      url: "/medicine/frontier/ras-drug-pancreatic-cancer",
+      title: "抓住 RAS：胰腺癌的一个新药怎样起作用",
+    },
+    {
       url: "/medicine/frontier/glp1-incretin-obesity",
       title: 'GLP-1 与肠促胰素：肥胖治疗从"减肥针"回到激素回路',
+    },
+  ],
+  "/medicine/frontier/glp1-incretin-obesity": [
+    {
+      url: "/medicine/frontier/alzheimer-amyloid-immunotherapy",
+      title: "抗淀粉样免疫疗法：斑块能清掉，痴呆却倒不回去",
+    },
+  ],
+  "/medicine/frontier/hepatitis-b-functional-cure": [
+    {
+      url: "/medicine/diseases/liver-disease",
+      title: "肝硬化与慢性肝病",
     },
   ],
   "/medicine/frontier/mrna-therapeutics": [
@@ -68568,12 +69278,22 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "癌症免疫疗法：松开免疫系统的刹车，让身体自己打癌细胞",
     },
     {
+      url: "/life-science/knowledge-base/医学--癌症生物学",
+      title: "癌症生物学：基因突变、肿瘤微环境与免疫疗法",
+    },
+    {
       url: "/medicine/frontier/crispr-clinical-therapy",
       title: "CRISPR 进入临床：基因编辑第一次成为获批的疗法",
     },
     {
       url: "/medicine/technologies/mrna-vaccine",
       title: "mRNA 疫苗",
+    },
+  ],
+  "/medicine/frontier/ras-drug-pancreatic-cancer": [
+    {
+      url: "/life-science/knowledge-base/医学--癌症生物学",
+      title: "癌症生物学：基因突变、肿瘤微环境与免疫疗法",
     },
   ],
   "/medicine/public-health/adolescent-mental-health-school-community-services": [
@@ -68788,10 +69508,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "稀有气体",
     },
     {
-      url: "/chemistry/frontier/pfas-destruction",
-      title: '销毁"永久化学品"：PFAS 处理的技术竞赛与监管摇摆',
-    },
-    {
       url: "/medicine/diseases/asthma-and-copd",
       title: "哮喘与慢阻肺",
     },
@@ -68904,10 +69620,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/questions/what-is-justice",
       title: "什么是正义？",
-    },
-    {
-      url: "/political-science/isms/cosmopolitanism",
-      title: "世界主义",
     },
     {
       url: "/medicine/public-health/health-economic-evaluation-priority-setting",
@@ -69286,10 +69998,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "生命权力",
     },
     {
-      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
-      title: "时域天文学",
-    },
-    {
       url: "/medicine/public-health/implementation-science-health-policy",
       title: "实施科学：从有效干预到真实世界",
     },
@@ -69511,10 +70219,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/medicine/public-health/environmental-occupational-health",
       title: "环境与职业健康：从暴露到预防",
     },
-    {
-      url: "/medicine/concepts/screening-and-early-detection",
-      title: "筛查与早期发现",
-    },
   ],
   "/medicine/public-health/who-fell-below-the-framingham-risk-line": [
     {
@@ -69532,11 +70236,19 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/public-health/why-chicago-heat-deaths-clustered-indoors": [
     {
+      url: "/medicine/concepts/fever-is-a-set-point",
+      title: "发烧时为什么反而觉得冷",
+    },
+    {
       url: "/medicine/public-health/forty-hot-days-and-two-mortality-estimates",
       title: "同一个夏天的四十天，为什么多出两笔死亡数",
     },
   ],
   "/medicine/technologies/anesthesia": [
+    {
+      url: "/human-history/knowledge/人物--达尔文",
+      title: "达尔文",
+    },
     {
       url: "/philosophy/thinkers/chalmers",
       title: "戴维·查默斯",
@@ -69632,10 +70344,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/events/lister-carbolic-1867",
       title: "李斯特 1867：用石炭酸保住开放性骨折病人的腿",
-    },
-    {
-      url: "/medicine/technologies/anesthesia",
-      title: "麻醉",
     },
     {
       url: "/medicine/events/semmelweis-1847-chlorine",
@@ -69760,6 +70468,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "地球内部结构",
     },
     {
+      url: "/universe-physics/knowledge-base/粒子物理--antimatter",
+      title: "反物质",
+    },
+    {
       url: "/mathematics/concepts/complex-number",
       title: "复数",
     },
@@ -69878,10 +70590,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "流感",
     },
     {
-      url: "/life-science/knowledge-base/人体--免疫系统",
-      title: "免疫系统：先天与适应性防御网络",
-    },
-    {
       url: "/medicine/concepts/drug-development",
       title: "药物研发与临床试验",
     },
@@ -69892,6 +70600,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/trial-analyses/bnt162b2-pivotal",
       title: "BNT162b2 mRNA 疫苗关键试验",
+    },
+    {
+      url: "/medicine/diseases/covid-19",
+      title: "COVID-19",
     },
     {
       url: "/medicine/technologies/crispr-gene-editing",
@@ -70146,10 +70858,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/medicine/traditions/traditional-chinese-medicine": [
     {
-      url: "/medicine/traditions/ayurveda",
-      title: "阿育吠陀",
-    },
-    {
       url: "/medicine/traditions/tibetan-medicine",
       title: "藏医",
     },
@@ -70324,6 +71032,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/粒子物理--quantum-chromodynamics",
       title: "强相互作用与量子色动力学",
+    },
+    {
+      url: "/literature/poetics-and-form/a-sonnet-turns-at-line-nine",
+      title: "十四行诗为什么常在第九行转弯",
     },
     {
       url: "/law/foundations/judgment-reading-casebook",
@@ -70712,6 +71424,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/theory/lamport-1978-clocks",
       title: "兰波特逻辑时钟如何给分布式事件排序",
+    },
+    {
+      url: "/life-science/frontier/immune-cells-in-the-aging-brain",
+      title: "老年人的大脑里，住进了从血液来的细胞",
     },
     {
       url: "/medicine/concepts/epidemiology",
@@ -71890,6 +72606,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "希格斯机制与希格斯玻色子",
     },
     {
+      url: "/cosmology/knowledge-base/系外行星--系外行星宜居性",
+      title: "系外行星宜居性",
+    },
+    {
+      url: "/computer-science/theory/fine-grained-complexity",
+      title: "细粒度复杂度",
+    },
+    {
       url: "/universe-physics/knowledge-base/前沿物理--弦理论",
       title: "弦理论",
     },
@@ -71912,6 +72636,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/earth-science/event-analyses/wilson-1965-transform-faults",
       title: "洋脊明明错开，转换断层为什么往反方向滑",
+    },
+    {
+      url: "/computer-science/frontier/exponential-time-hypothesis-falls",
+      title: "一根支柱倒了：指数时间假设被推翻",
     },
     {
       url: "/universe-physics/knowledge-base/经典物理--以太的兴衰",
@@ -72508,6 +73236,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "希尔伯特旅馆",
     },
     {
+      url: "/computer-science/theory/fine-grained-complexity",
+      title: "细粒度复杂度",
+    },
+    {
       url: "/philosophy/concepts/psychologism",
       title: "心理主义",
     },
@@ -72766,6 +73498,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学基础--cosmology-history",
       title: "宇宙学简史：从地心说到大爆炸",
+    },
+    {
+      url: "/universe-physics/frontier/glueball-bes3",
+      title: "只由力构成的粒子：胶球找到了吗",
     },
   ],
   "/philosophy/concepts/paradox": [
@@ -73374,6 +74110,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "约翰·麦卡锡",
     },
     {
+      url: "/universe-physics/knowledge-base/物理学--质能等价",
+      title: "质能等价 E=mc²",
+    },
+    {
       url: "/philosophy/thinkers/zhu-xi",
       title: "朱熹",
     },
@@ -73920,6 +74660,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/law/judgment-analyses/costa-rica-2018-wetland-compensation",
       title: "湿地又长出了草木，损失要算到哪一天？",
+    },
+    {
+      url: "/life-science/knowledge-base/生态学--鸟类迁徙",
+      title: "一只四百克的鸟怎样不停歇地飞过太平洋",
     },
   ],
   "/philosophy/concepts/who-pays-for-the-music": [
@@ -74636,6 +75380,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/strawson-1950-on-referring",
       title: "论指称：“法国国王很贤明”是真是假",
+    },
+    {
+      url: "/anthropology/culture-and-method/how-surnames-began",
+      title: "人是从什么时候开始有姓的",
     },
     {
       url: "/philosophy/experiments/austin-1962-how-to-do-things",
@@ -75544,6 +76292,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "爱斯基摩雪词神话：一个学术都市传说的完整解剖",
     },
     {
+      url: "/law/frontier/synthetic-media-evidence",
+      title: "合成媒体进入法庭：一段影像需要证明哪些事",
+    },
+    {
       url: "/religion/frontier/digital-religion-ai-authority",
       title: "生成式AI能成为宗教权威吗",
     },
@@ -76042,12 +76794,20 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "定理形式化与 AI 证明助手",
     },
     {
+      url: "/life-science/frontier/optogenetics-switching-neurons-with-light",
+      title: "光遗传学：用光打开一个神经细胞",
+    },
+    {
       url: "/cosmology/knowledge-base/宇宙学观测--红移巡天与宇宙三维制图",
       title: "红移巡天与宇宙三维制图",
     },
     {
       url: "/mathematics/frontier/ml-guided-mathematics",
       title: "机器学习辅助数学发现",
+    },
+    {
+      url: "/mathematics/mathematicians/galois",
+      title: "伽罗瓦",
     },
     {
       url: "/human-history/knowledge/近代--概述",
@@ -76064,6 +76824,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/case-studies/tulip-mania",
       title: "郁金香狂热",
+    },
+    {
+      url: "/universe-physics/knowledge-base/凝聚态物理--quasicrystals",
+      title: "准晶",
     },
   ],
   "/philosophy/questions/how-to-live-meaningfully": [
@@ -76198,6 +76962,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/多重宇宙假说",
       title: "多重宇宙假说",
+    },
+    {
+      url: "/cosmology/knowledge-base/致密天体--stellar-mass-black-holes",
+      title: "恒星级黑洞",
+    },
+    {
+      url: "/universe-physics/knowledge-base/前沿物理--量子场论导论",
+      title: "量子场论导论",
     },
     {
       url: "/philosophy/questions/do-mathematical-objects-exist",
@@ -77217,6 +77989,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/philosophy/schools/philosophy-of-mathematics": [
+    {
+      url: "/philosophy/thinkers/pythagoras",
+      title: "毕达哥拉斯",
+    },
     {
       url: "/mathematics/mathematicians/grothendieck",
       title: "格罗滕迪克",
@@ -79090,10 +79866,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "伯纳德·威廉斯",
     },
     {
-      url: "/human-history/knowledge/人物--达尔文",
-      title: "达尔文",
-    },
-    {
       url: "/philosophy/thinkers/deleuze",
       title: "德勒兹",
     },
@@ -79272,10 +80044,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/religion/texts-and-canons/apocrypha-and-canon-contests",
       title: "伪经与正典之争",
-    },
-    {
-      url: "/human-history/knowledge/古典时期--欧洲--希腊城邦",
-      title: "希腊城邦",
     },
     {
       url: "/human-history/knowledge/文明--希腊罗马文明",
@@ -79794,6 +80562,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "指称与限定摹状词：同一句“史密斯的凶手”的两种用法",
     },
   ],
+  "/philosophy/thinkers/thales": [
+    {
+      url: "/cosmology/knowledge-base/太阳系--日食与月食",
+      title: "月亮的影子只有两百多千米宽：日食与月食",
+    },
+  ],
   "/philosophy/thinkers/thomas-kuhn": [
     {
       url: "/law/legal-traditions/comparative-law-methods",
@@ -79842,6 +80616,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/technologies/antisepsis",
       title: "无菌术",
+    },
+    {
+      url: "/computer-science/frontier/exponential-time-hypothesis-falls",
+      title: "一根支柱倒了：指数时间假设被推翻",
     },
     {
       url: "/medicine/figures/ignaz-semmelweis",
@@ -81212,6 +81990,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "欧洲正典及其批评",
     },
     {
+      url: "/anthropology/culture-and-method/how-surnames-began",
+      title: "人是从什么时候开始有姓的",
+    },
+    {
       url: "/political-science/isms/communitarianism",
       title: "社群主义",
     },
@@ -81394,6 +82176,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/political-science/concepts/public-opinion-and-propaganda": [
     {
+      url: "/law/judgment-analyses/akayesu-1998-the-mayor-of-taba",
+      title: "阿卡耶苏案：一位镇长，和法庭上第一次说出的罪名",
+    },
+    {
       url: "/sociology/concepts/moral-panic-is-a-campaign",
       title: "道德恐慌是一个社会过程",
     },
@@ -81404,6 +82190,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/thinkers/voltaire",
       title: "伏尔泰",
+    },
+    {
+      url: "/law/judgment-analyses/gambia-v-myanmar-2026-genocide",
+      title: "冈比亚诉缅甸：一个国家第一次被判实施了种族灭绝",
     },
     {
       url: "/philosophy/thinkers/gorgias",
@@ -81654,10 +82444,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/education/learning-foundations/teacher-education-is-preparation",
       title: "教师教育是专业准备",
-    },
-    {
-      url: "/political-science/isms/progressivism",
-      title: "进步主义",
     },
     {
       url: "/education/assessment-and-equity/funding-formulas-and-teachability",
@@ -81972,10 +82758,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "甘地",
     },
     {
-      url: "/political-science/isms/progressivism",
-      title: "进步主义",
-    },
-    {
       url: "/computer-science/pioneers/richard-stallman",
       title: "理查德·斯托曼",
     },
@@ -82110,10 +82892,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "伊斯兰主义",
     },
     {
-      url: "/political-science/international-relations/migration-and-refugee-politics",
-      title: "移民与难民政治",
-    },
-    {
       url: "/computer-science/concepts/cloud-computing",
       title: "云计算",
     },
@@ -82194,10 +82972,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/institutions/local-and-municipal-government",
       title: "地方与市政政府",
-    },
-    {
-      url: "/political-science/international-relations/foreign-aid-and-development",
-      title: "对外援助与发展",
     },
     {
       url: "/economics/concepts/developmental-state",
@@ -83994,10 +84768,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/political-science/international-relations/failed-and-fragile-states": [
     {
-      url: "/political-science/international-relations/foreign-aid-and-development",
-      title: "对外援助与发展",
-    },
-    {
       url: "/political-science/concepts/state-capacity",
       title: "国家能力",
     },
@@ -84016,10 +84786,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/frontier/climate-and-history",
       title: "气候与历史：从自然档案到社会后果",
-    },
-    {
-      url: "/political-science/international-relations/migration-and-refugee-politics",
-      title: "移民与难民政治",
     },
     {
       url: "/economics/case-studies/commodity-exporters-macro-diagnosis-2026",
@@ -84134,14 +84900,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "密码学基础",
     },
     {
-      url: "/political-science/isms/cosmopolitanism",
-      title: "世界主义",
-    },
-    {
-      url: "/chemistry/frontier/carbon-capture-chemistry",
-      title: '碳捕集与转化：从空气里把二氧化碳"抓"回来，再让它有用',
-    },
-    {
       url: "/medicine/diseases/smallpox",
       title: "天花",
     },
@@ -84252,10 +85010,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "人文主义",
     },
     {
-      url: "/political-science/isms/cosmopolitanism",
-      title: "世界主义",
-    },
-    {
       url: "/computer-science/concepts/file-systems",
       title: "文件系统",
     },
@@ -84266,6 +85020,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/violinist",
       title: "小提琴家",
+    },
+    {
+      url: "/political-science/international-relations/migration-and-refugee-politics",
+      title: "移民与难民政治",
     },
     {
       url: "/political-science/international-relations/just-war-theory",
@@ -84384,10 +85142,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/international-relations/security-dilemma-war-peace",
       title: "安全困境、战争与和平",
-    },
-    {
-      url: "/political-science/international-relations/foreign-aid-and-development",
-      title: "对外援助与发展",
     },
     {
       url: "/political-science/international-relations/regional-organizations",
@@ -84548,6 +85302,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "非洲区域组织",
     },
     {
+      url: "/law/judgment-analyses/gambia-v-myanmar-2026-genocide",
+      title: "冈比亚诉缅甸：一个国家第一次被判实施了种族灭绝",
+    },
+    {
       url: "/political-science/international-relations/regional-organizations",
       title: "区域组织",
     },
@@ -84568,10 +85326,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/literature/world-traditions/east-and-southeast-asian-modern",
       title: "东亚与东南亚现代文学",
-    },
-    {
-      url: "/political-science/international-relations/foreign-aid-and-development",
-      title: "对外援助与发展",
     },
     {
       url: "/medicine/traditions/traditional-african-medicine",
@@ -84778,10 +85532,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "全球治理：联合国、WTO 与 IMF",
     },
     {
-      url: "/political-science/isms/cosmopolitanism",
-      title: "世界主义",
-    },
-    {
       url: "/human-history/knowledge/当代--万隆会议",
       title: "万隆会议",
     },
@@ -84792,10 +85542,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/human-history/knowledge/近代--威斯特伐利亚和约",
       title: "威斯特伐利亚和约",
-    },
-    {
-      url: "/political-science/international-relations/migration-and-refugee-politics",
-      title: "移民与难民政治",
     },
     {
       url: "/political-science/international-relations/just-war-theory",
@@ -84940,10 +85686,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/political-science/isms/feminism": [
     {
-      url: "/political-science/isms/progressivism",
-      title: "进步主义",
-    },
-    {
       url: "/political-science/isms/green-political-theory",
       title: "生态政治与绿色政治理论",
     },
@@ -84955,6 +85697,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/political-science/isms/imperialism": [
+    {
+      url: "/literature/narrative-basics/war-of-the-worlds-turns-the-telescope",
+      title: "《世界大战》把望远镜倒转过来",
+    },
     {
       url: "/arts/aesthetics/museums-and-display",
       title: "博物馆与展示的政治：谁的故事挂在墙上",
@@ -84996,10 +85742,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "孙中山",
     },
     {
-      url: "/human-history/knowledge/古典时期--欧洲--希腊城邦",
-      title: "希腊城邦",
-    },
-    {
       url: "/human-history/knowledge/现代--概述",
       title: "现代",
     },
@@ -85034,10 +85776,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/isms/republicanism",
       title: "共和主义",
-    },
-    {
-      url: "/political-science/isms/progressivism",
-      title: "进步主义",
     },
     {
       url: "/political-science/isms/feminism",
@@ -85112,6 +85850,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/thinkers/frantz-fanon",
       title: "弗朗茨·法农",
+    },
+    {
+      url: "/literature/reading-and-reception/grimms-tales-were-revised",
+      title: "格林童话的后妈，原来是亲妈",
     },
     {
       url: "/human-history/knowledge/古典时期--亚洲--笈多王朝",
@@ -85200,10 +85942,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/thinkers/francis-fukuyama",
       title: "弗朗西斯·福山",
-    },
-    {
-      url: "/political-science/isms/progressivism",
-      title: "进步主义",
     },
     {
       url: "/political-science/thinkers/chantal-mouffe",
@@ -85334,10 +86072,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/institutions/welfare-state",
       title: "福利国家",
-    },
-    {
-      url: "/political-science/isms/progressivism",
-      title: "进步主义",
     },
   ],
   "/political-science/isms/socialism": [
@@ -85968,10 +86702,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/political-science/thinkers/michel-foucault": [
     {
-      url: "/law/criminal-and-procedure/elements-of-crime",
-      title: '犯罪构成：一个行为如何被锻造成"犯罪"',
-    },
-    {
       url: "/sociology/thinkers/michel-foucault-sociology",
       title: "米歇尔·福柯的社会学",
     },
@@ -86234,6 +86964,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/thinkers/mary-wollstonecraft",
       title: "玛丽·沃斯通克拉夫特",
+    },
+    {
+      url: "/medicine/concepts/myopia-and-outdoor-light",
+      title: "为什么课间出去走走能少一些近视",
     },
     {
       url: "/psychology/debates/iq-malleability",
@@ -87504,10 +88238,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "教育神经神话：为什么最好用的说法往往没有证据",
     },
     {
-      url: "/political-science/isms/progressivism",
-      title: "进步主义",
-    },
-    {
       url: "/chemistry/milestones/polywater-and-pathological-science",
       title: "聚合水与病态科学（1962—1973）",
     },
@@ -87578,6 +88308,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学基础--原初引力波与B模式",
       title: "原初引力波与 B 模式偏振",
+    },
+    {
+      url: "/life-science/knowledge-base/生态系统--真菌的世界",
+      title: "真菌的世界：先消化，再吃下去",
     },
     {
       url: "/mathematics/concepts/proof",
@@ -88028,6 +88762,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "荀子",
     },
     {
+      url: "/sociology/concepts/broken-windows-an-idea-and-its-tests",
+      title: "一扇破窗没人修，会不会引来犯罪？",
+    },
+    {
       url: "/mathematics/knowledge-base/数学基础--证明的艺术",
       title: "证明的艺术",
     },
@@ -88092,6 +88830,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/thinkers/francis-fukuyama",
       title: "弗朗西斯·福山",
+    },
+    {
+      url: "/human-history/frontier/ancient-dna-revolution",
+      title: "古DNA革命：从骨骼片段到人口历史",
     },
     {
       url: "/medicine/ethics/genetic-testing-and-privacy",
@@ -89542,6 +90284,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "认知计算建模：让机制给出预测，也让数据有机会区分机制",
     },
     {
+      url: "/cosmology/knowledge-base/宇宙学观测--时域天文学",
+      title: "时域天文学",
+    },
+    {
       url: "/philosophy/concepts/practical-wisdom",
       title: "实践智慧",
     },
@@ -89894,6 +90640,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "记忆系统",
     },
     {
+      url: "/human-history/knowledge/文化交流--咖啡的传播",
+      title: "咖啡的传播",
+    },
+    {
       url: "/psychology/experiments/dream-analysis-technique",
       title: "梦的分析技术",
     },
@@ -90164,6 +90914,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "供给学派",
     },
     {
+      url: "/life-science/frontier/optogenetics-switching-neurons-with-light",
+      title: "光遗传学：用光打开一个神经细胞",
+    },
+    {
       url: "/political-science/international-relations/international-law",
       title: "国际法",
     },
@@ -90214,6 +90968,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/policy-analyses/card-krueger-nj-minimum-wage",
       title: "卡德–克鲁格：新泽西最低工资怎样被快餐店电话问出来",
+    },
+    {
+      url: "/cosmology/frontier/gaia-dr4-wobbling-stars",
+      title: "看恒星画圈：盖亚卫星找到的行星和黑洞",
     },
     {
       url: "/philosophy/concepts/philosophy-of-science",
@@ -90334,6 +91092,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/medicine/concepts/hill-criteria",
       title: "希尔准则",
+    },
+    {
+      url: "/economics/concepts/consumption-and-tomorrow",
+      title: "消费与明天：为什么花钱要看将来",
     },
     {
       url: "/economics/concepts/allocation-mechanism-casebook",
@@ -91202,6 +91964,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "反应时证据工作坊：快了五十毫秒，究竟变了什么",
     },
     {
+      url: "/medicine/concepts/allergy-a-mistaken-alarm",
+      title: "过敏是身体拉错了警报",
+    },
+    {
       url: "/psychology/experiments/heider-1972-color-naming-memory",
       title: "海德 1972：颜色命名与记忆里的普遍性怎样被写成焦点",
     },
@@ -91938,6 +92704,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/methods/demand-characteristics",
       title: "要求特征",
+    },
+    {
+      url: "/earth-science/concepts/why-seasons-happen",
+      title: "一月离太阳最近，为什么北京却最冷",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--cosmology-history",
@@ -93545,6 +94315,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/psychology/knowledge-base/psychometrics-reliability-validity",
       title: "心理测量学：信度、效度与如何相信一个测验",
     },
+    {
+      url: "/sociology/concepts/broken-windows-an-idea-and-its-tests",
+      title: "一扇破窗没人修，会不会引来犯罪？",
+    },
   ],
   "/psychology/phenomena/reminders-and-delayed-intentions": [
     {
@@ -94152,6 +94926,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/psychology/disorders/insomnia",
       title: "失眠障碍",
+    },
+    {
+      url: "/literature/poetics-and-form/a-sonnet-turns-at-line-nine",
+      title: "十四行诗为什么常在第九行转弯",
     },
     {
       url: "/philosophy/isms/stoicism-ism",
@@ -94836,6 +95614,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/psychology/theorists/stanley-milgram": [
     {
+      url: "/sociology/methods/small-world-letters-to-boston",
+      title: "寄往波士顿的两百多份文件，怎样算出“六度分隔”？",
+    },
+    {
       url: "/psychology/theorists/solomon-asch",
       title: "所罗门·阿施",
     },
@@ -94847,6 +95629,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/religion/comparative-religion/afterlife-and-salvation": [
+    {
+      url: "/anthropology/frontier/homo-naledi-teeth-proteins",
+      title: "洞里的二十个人，为什么都是女性",
+    },
     {
       url: "/arts/architecture/taj-mahal-garden-and-tomb",
       title: "泰姬陵为什么建在花园的尽头，而不在正中间",
@@ -95223,10 +96009,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/religion/religious-history/gregorian-calendar-two-octobers",
       title: "为了定复活节，十月少了十天",
     },
-    {
-      url: "/religion/comparative-religion/religious-law-and-ethics",
-      title: "宗教法与伦理",
-    },
   ],
   "/religion/secularization/atheism-and-nonreligion": [
     {
@@ -95275,10 +96057,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/religion/texts-and-canons/cairo-geniza-two-sides": [
-    {
-      url: "/religion/religion-and-society/diaspora-and-conversion",
-      title: "离散与改宗",
-    },
     {
       url: "/religion/religion-foundations/sacred-and-profane",
       title: "神圣与凡俗",
@@ -95580,6 +96358,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "细菌理论革命（19 世纪后半叶）",
     },
     {
+      url: "/sociology/concepts/broken-windows-an-idea-and-its-tests",
+      title: "一扇破窗没人修，会不会引来犯罪？",
+    },
+    {
       url: "/sociology/concepts/race-and-ethnicity",
       title: "种族与族群",
     },
@@ -95608,6 +96390,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/methods/finland-basic-income-outcomes",
       title: "芬兰的基本收入试验，为什么就业和生活感受给出不同结果？",
+    },
+    {
+      url: "/sociology/concepts/mcdonaldization-of-queues",
+      title: "买一份午餐，为什么从排队开始就被安排好了？",
     },
     {
       url: "/law/judgment-analyses/vishaka-1997-workplace-complaints",
@@ -95861,6 +96647,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/sociology/concepts/moral-panic-is-a-campaign": [
+    {
+      url: "/literature/narrative-basics/war-of-the-worlds-turns-the-telescope",
+      title: "《世界大战》把望远镜倒转过来",
+    },
     {
       url: "/law/judgment-analyses/liebeck-1994-hot-coffee",
       title: "打翻一杯咖啡，陪审团为什么判麦当劳付两百多万美元？",
@@ -96326,10 +97116,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/political-science/thinkers/ibn-khaldun",
       title: "伊本·赫勒敦",
-    },
-    {
-      url: "/arts/aesthetics/art-market-and-value",
-      title: "艺术市场与价值：杰作的价格是如何被制造出来的",
     },
     {
       url: "/sociology/thinkers/james-coleman",
@@ -98484,6 +99270,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "居里夫人",
     },
     {
+      url: "/human-history/knowledge/文化交流--咖啡的传播",
+      title: "咖啡的传播",
+    },
+    {
       url: "/cosmology/dialogues/degrasse-tyson-sagan",
       title: "科学传播的对话：泰森与萨根",
     },
@@ -98962,10 +99752,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "虚无主义",
     },
     {
-      url: "/law/legal-traditions/islamic-law-tradition",
-      title: "伊斯兰法传统：经训、理性与千年法学",
-    },
-    {
       url: "/human-history/knowledge/文化交流--伊斯兰科学传播",
       title: "伊斯兰科学传播",
     },
@@ -99124,10 +99910,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/civil/tunnels-and-metro",
       title: "隧道与地铁：向地下要空间",
-    },
-    {
-      url: "/human-history/knowledge/古典时期--美洲--特奥蒂瓦坎",
-      title: "特奥蒂瓦坎",
     },
     {
       url: "/mathematics/concepts/why-the-round-trip-average-favors-the-slower-leg",
@@ -100262,6 +101044,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "每周同一时间的会议，为什么在另一座城市突然提前一小时？",
     },
   ],
+  "/sociology/methods/nyc-311-what-a-report-counts": [
+    {
+      url: "/sociology/concepts/broken-windows-an-idea-and-its-tests",
+      title: "一扇破窗没人修，会不会引来犯罪？",
+    },
+  ],
   "/sociology/methods/reading-a-period-life-table": [
     {
       url: "/medicine/public-health/healthy-years-without-an-expiry-date",
@@ -100433,6 +101221,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     },
   ],
   "/sociology/methods/survey-is-not-the-population": [
+    {
+      url: "/literature/narrative-basics/war-of-the-worlds-turns-the-telescope",
+      title: "《世界大战》把望远镜倒转过来",
+    },
     {
       url: "/computer-science/algorithms/reservoir-sampling-live-entries",
       title: "报名还没结束，怎么只留两张签？",
@@ -101126,6 +101918,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/sociology/thinkers/mark-granovetter": [
     {
+      url: "/sociology/methods/small-world-letters-to-boston",
+      title: "寄往波士顿的两百多份文件，怎样算出“六度分隔”？",
+    },
+    {
       url: "/sociology/concepts/social-structure",
       title: "社会结构",
     },
@@ -101174,6 +101970,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/economics/schools/marxian-school",
       title: "马克思主义经济学",
+    },
+    {
+      url: "/sociology/concepts/mcdonaldization-of-queues",
+      title: "买一份午餐，为什么从排队开始就被安排好了？",
     },
     {
       url: "/sociology/thinkers/erving-goffman",
@@ -101416,16 +102216,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "弦理论",
     },
   ],
-  "/universe-physics/dialogues/planck-mendel": [
+  "/universe-physics/frontier/attosecond-physics": [
     {
-      url: "/universe-physics/knowledge-base/应用物理--生物物理导论",
-      title: "生物物理导论",
-    },
-  ],
-  "/universe-physics/dialogues/schrodinger-darwin": [
-    {
-      url: "/universe-physics/knowledge-base/应用物理--生物物理导论",
-      title: "生物物理导论",
+      url: "/chemistry/substances/water",
+      title: "水",
     },
   ],
   "/universe-physics/frontier/dark-matter-direct-detection": [
@@ -101440,11 +102234,35 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/universe-physics/frontier/fusion-ignition-era": [
     {
+      url: "/universe-physics/knowledge-base/前沿物理--核聚变与恒星能源",
+      title: "核聚变与恒星能源",
+    },
+    {
       url: "/universe-physics/knowledge-base/量子物理--量子隧穿",
       title: "量子隧穿",
     },
   ],
+  "/universe-physics/frontier/glueball-bes3": [
+    {
+      url: "/universe-physics/knowledge-base/粒子物理--quantum-chromodynamics",
+      title: "强相互作用与量子色动力学",
+    },
+  ],
+  "/universe-physics/frontier/icecube-neutrinos-in-south-pole-ice": [
+    {
+      url: "/cosmology/knowledge-base/宇宙学观测--中微子探测器",
+      title: "中微子探测器",
+    },
+    {
+      url: "/universe-physics/knowledge-base/粒子物理--neutrino-physics",
+      title: "中微子物理",
+    },
+  ],
   "/universe-physics/frontier/muon-g2-self-correction": [
+    {
+      url: "/universe-physics/knowledge-base/粒子物理--standard-model-overview",
+      title: "标准模型概览",
+    },
     {
       url: "/universe-physics/knowledge-base/前沿物理--希格斯玻色子",
       title: "希格斯玻色子",
@@ -101454,6 +102272,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/frontier/dark-matter-direct-detection",
       title: '暗物质直接探测的"沉默"',
+    },
+  ],
+  "/universe-physics/frontier/nuclear-clock-thorium-229": [
+    {
+      url: "/universe-physics/frontier/quantum-sensing",
+      title: "量子传感：跨过标准量子极限",
     },
   ],
   "/universe-physics/frontier/quantum-error-correction": [
@@ -101522,10 +102346,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/光学--geometric-optics-and-lenses",
       title: "几何光学与透镜成像",
-    },
-    {
-      url: "/universe-physics/knowledge-base/原子物理--atomic-spectra",
-      title: "原子光谱",
     },
   ],
   "/universe-physics/knowledge-base/光学--geometric-optics-and-lenses": [
@@ -101630,6 +102450,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "为什么超新星 SN 1987A 先传来中微子，几小时后才让星空变亮？",
     },
     {
+      url: "/medicine/concepts/myopia-and-outdoor-light",
+      title: "为什么课间出去走走能少一些近视",
+    },
+    {
       url: "/earth-science/frontier/planetary-defense",
       title: "行星防御：怎样发现威胁与测量轨道偏转",
     },
@@ -101698,6 +102522,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/量子物理--gp-thomson-electron-diffraction",
       title: "汤姆孙的电子衍射实验：电子穿过薄箔，在底片上留下圆环",
+    },
+    {
+      url: "/engineering/machines/microwave-oven-heats-water",
+      title: "微波炉热剩饭，为什么边上烫嘴、中间冰凉",
     },
     {
       url: "/engineering/machines/webb-mirror-alignment",
@@ -101898,6 +102726,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "快速射电暴FRB",
     },
     {
+      url: "/universe-physics/knowledge-base/量子物理--identical-particles-statistics",
+      title: "全同粒子与量子统计",
+    },
+    {
       url: "/universe-physics/knowledge-base/光学--lunar-ranging-and-a-tilted-reflector",
       title: "月球上的反光板歪了一点，地上的钟怎么看得出来？",
     },
@@ -101978,6 +102810,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/foundations/fatigue-and-fracture",
       title: "疲劳与断裂：裂纹怎样在远低于静强度时把结构写完",
+    },
+    {
+      url: "/mathematics/frontier/sphere-packing-and-codes",
+      title: "球堆积与编码：Viazovska 之后",
     },
     {
       url: "/universe-physics/knowledge-base/凝聚态物理--phonons-lattice-vibrations",
@@ -102156,10 +102992,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "计算硬件：从晶体管到先进封装",
     },
     {
-      url: "/universe-physics/knowledge-base/应用物理--晶体管与半导体器件",
-      title: "晶体管与半导体器件",
-    },
-    {
       url: "/universe-physics/knowledge-base/凝聚态物理--topological-insulators",
       title: "拓扑绝缘体",
     },
@@ -102274,6 +103106,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "晶体管与半导体器件",
     },
     {
+      url: "/universe-physics/knowledge-base/前沿物理--量子场论导论",
+      title: "量子场论导论",
+    },
+    {
       url: "/universe-physics/knowledge-base/凝聚态物理--topological-insulators",
       title: "拓扑绝缘体",
     },
@@ -102292,10 +103128,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/物理学--对称性与群论基础",
       title: "对称性与群论基础",
-    },
-    {
-      url: "/universe-physics/knowledge-base/粒子物理--higgs-mechanism",
-      title: "希格斯机制与希格斯玻色子",
     },
     {
       url: "/universe-physics/knowledge-base/物理学--相对论性动量与能量",
@@ -102324,6 +103156,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "几何朗兰兹纲领的证明",
     },
     {
+      url: "/universe-physics/knowledge-base/前沿物理--量子场论导论",
+      title: "量子场论导论",
+    },
+    {
       url: "/universe-physics/knowledge-base/前沿物理--量子场论与重整化",
       title: "量子场论与重整化",
     },
@@ -102348,10 +103184,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/暗物质与暗能量",
       title: "暗物质与暗能量",
-    },
-    {
-      url: "/cosmology/knowledge-base/宇宙学观测--大尺度结构形成",
-      title: "大尺度结构形成",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学观测--红移巡天与宇宙三维制图",
@@ -102426,10 +103258,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "强相互作用与量子色动力学",
     },
     {
-      url: "/universe-physics/knowledge-base/粒子物理--higgs-mechanism",
-      title: "希格斯机制与希格斯玻色子",
-    },
-    {
       url: "/cosmology/knowledge-base/宇宙学基础--宇宙学常数问题",
       title: "宇宙学常数问题",
     },
@@ -102442,10 +103270,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/category-theory",
       title: "范畴论",
-    },
-    {
-      url: "/universe-physics/knowledge-base/量子物理--卡西米尔效应与真空能",
-      title: "卡西米尔效应与真空能",
     },
     {
       url: "/universe-physics/knowledge-base/前沿物理--量子场论与重整化",
@@ -102524,6 +103348,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "塞曼 1896：磁铁怎样改变了钠光的颜色",
     },
     {
+      url: "/cosmology/frontier/little-red-dots",
+      title: "小红点是什么：韦布照片里的神秘亮点",
+    },
+    {
       url: "/cosmology/knowledge-base/星际介质--行星状星云",
       title: "行星状星云",
     },
@@ -102550,10 +103378,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "玻恩 1926：碰撞里的波函数怎样被读成概率",
     },
     {
-      url: "/universe-physics/knowledge-base/原子物理--electron-orbitals-quantum-numbers",
-      title: "电子轨道与量子数",
-    },
-    {
       url: "/universe-physics/knowledge-base/原子物理--franck-hertz-experiment",
       title: "弗兰克–赫兹：汞蒸气里的电子怎样把能量一份一份交出去",
     },
@@ -102578,10 +103402,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "尤里 1931：在氢的光谱旁找到更重的氢",
     },
     {
-      url: "/universe-physics/knowledge-base/原子物理--atomic-spectra",
-      title: "原子光谱",
-    },
-    {
       url: "/human-history/knowledge/科学史--原子论演变",
       title: "原子论演变",
     },
@@ -102592,12 +103412,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "激光冷却与原子阱",
     },
     {
+      url: "/human-history/knowledge/科技史--米制的诞生",
+      title: "米制的诞生",
+    },
+    {
       url: "/earth-science/concepts/when-the-clock-read-235960",
       title: "那一夜，钟面真的走到了二十三点五十九分六十秒",
     },
     {
-      url: "/universe-physics/knowledge-base/原子物理--atomic-spectra",
-      title: "原子光谱",
+      url: "/universe-physics/frontier/nuclear-clock-thorium-229",
+      title: "用原子核做一座钟：钍-229 核钟开始运行",
     },
   ],
   "/universe-physics/knowledge-base/原子物理--compton-scattering-experiment": [
@@ -102630,10 +103454,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/mendeleev-periodic-law",
       title: "门捷列夫周期律（1869）",
-    },
-    {
-      url: "/universe-physics/knowledge-base/量子物理--pauli-exclusion-principle",
-      title: "泡利不相容原理",
     },
     {
       url: "/universe-physics/knowledge-base/原子物理--hydrogen-atom-quantum-theory",
@@ -102684,10 +103504,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "玻尔原子模型",
     },
     {
-      url: "/universe-physics/knowledge-base/原子物理--electron-orbitals-quantum-numbers",
-      title: "电子轨道与量子数",
-    },
-    {
       url: "/chemistry/milestones/heitler-london-1927",
       title: "海特勒–伦敦 1927：两个氢原子为什么会结合成分子",
     },
@@ -102721,10 +103537,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/universe-physics/knowledge-base/原子物理--hydrogen-atom-quantum-theory",
       title: "氢原子的量子理论",
     },
-    {
-      url: "/universe-physics/knowledge-base/原子物理--atomic-spectra",
-      title: "原子光谱",
-    },
   ],
   "/universe-physics/knowledge-base/原子物理--rutherford-1911-gold-foil": [
     {
@@ -102754,10 +103566,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/原子物理--wilson-1911-cloud-chamber",
       title: "威尔逊 1911：云室怎样让看不见的粒子留下一条雾迹",
-    },
-    {
-      url: "/universe-physics/knowledge-base/原子物理--atomic-spectra",
-      title: "原子光谱",
     },
   ],
   "/universe-physics/knowledge-base/原子物理--thomson-1897-cathode-ray": [
@@ -102824,10 +103632,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/urey-1931-deuterium",
       title: "尤里 1931：在氢的光谱旁找到更重的氢",
-    },
-    {
-      url: "/universe-physics/knowledge-base/原子物理--atomic-spectra",
-      title: "原子光谱",
     },
   ],
   "/universe-physics/knowledge-base/原子物理--光电效应与量子化光": [
@@ -102916,17 +103720,7 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "致密星——白矮星与中子星",
     },
   ],
-  "/universe-physics/knowledge-base/天体物理--脉冲星与磁星": [
-    {
-      url: "/universe-physics/knowledge-base/天体物理--超新星与重元素起源",
-      title: "超新星与重元素起源",
-    },
-  ],
   "/universe-physics/knowledge-base/天体物理--致密星——白矮星与中子星": [
-    {
-      url: "/universe-physics/knowledge-base/天体物理--超新星与重元素起源",
-      title: "超新星与重元素起源",
-    },
     {
       url: "/universe-physics/knowledge-base/核物理--nuclear-shell-liquid-drop-models",
       title: "核壳层模型与液滴模型",
@@ -102946,10 +103740,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/粒子物理--quantum-chromodynamics",
       title: "强相互作用与量子色动力学",
-    },
-    {
-      url: "/universe-physics/knowledge-base/量子物理--identical-particles-statistics",
-      title: "全同粒子与量子统计",
     },
   ],
   "/universe-physics/knowledge-base/天体物理--超新星与重元素起源": [
@@ -103032,10 +103822,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "超新星与重元素起源",
     },
     {
-      url: "/universe-physics/knowledge-base/粒子物理--antimatter",
-      title: "反物质",
-    },
-    {
       url: "/universe-physics/knowledge-base/核物理--radioactive-decay",
       title: "放射性衰变",
     },
@@ -103046,10 +103832,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/核物理--nuclear-shell-liquid-drop-models",
       title: "核壳层模型与液滴模型",
-    },
-    {
-      url: "/universe-physics/knowledge-base/核物理--nuclear-fission",
-      title: "核裂变",
     },
     {
       url: "/universe-physics/knowledge-base/物理学--radiation-box-energy-momentum-ledger",
@@ -103132,10 +103914,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "布莱克特 1925：四十万条径迹里的八个分叉",
     },
     {
-      url: "/universe-physics/knowledge-base/核物理--binding-energy-mass-defect",
-      title: "结合能与质量亏损",
-    },
-    {
       url: "/universe-physics/knowledge-base/核物理--cockcroft-walton-1932",
       title: "考克饶夫与瓦尔顿 1932：用加速的质子打开锂原子核",
     },
@@ -103170,10 +103948,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "查德威克 1932：一种不带电的粒子怎样被找到",
     },
     {
-      url: "/universe-physics/knowledge-base/核物理--binding-energy-mass-defect",
-      title: "结合能与质量亏损",
-    },
-    {
       url: "/universe-physics/knowledge-base/核物理--rutherford-1919-nitrogen",
       title: "卢瑟福 1919：第一次在实验室里改变原子核",
     },
@@ -103194,14 +103968,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/核物理--chadwick-1932-neutron",
       title: "查德威克 1932：一种不带电的粒子怎样被找到",
-    },
-    {
-      url: "/universe-physics/knowledge-base/核物理--nuclear-fission",
-      title: "核裂变",
-    },
-    {
-      url: "/universe-physics/knowledge-base/核物理--binding-energy-mass-defect",
-      title: "结合能与质量亏损",
     },
     {
       url: "/universe-physics/knowledge-base/核物理--cockcroft-walton-1932",
@@ -103264,10 +104030,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "红巨星与渐近巨星支",
     },
     {
-      url: "/universe-physics/knowledge-base/核物理--binding-energy-mass-defect",
-      title: "结合能与质量亏损",
-    },
-    {
       url: "/human-history/knowledge/事件--冷战",
       title: "冷战",
     },
@@ -103282,6 +104044,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/computer-science/theory/randomized-algorithms",
       title: "随机算法",
+    },
+    {
+      url: "/universe-physics/knowledge-base/物理学--质能等价",
+      title: "质能等价 E=mc²",
     },
   ],
   "/universe-physics/knowledge-base/核物理--nuclear-magnetic-resonance": [
@@ -103339,10 +104105,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/cosmology/knowledge-base/致密天体--neutron-star-interior-eos",
       title: "中子星内部与状态方程",
     },
-    {
-      url: "/cosmology/knowledge-base/多信使天文学--kilonova-r-process",
-      title: "kilonova与r过程核合成",
-    },
   ],
   "/universe-physics/knowledge-base/核物理--radioactive-decay": [
     {
@@ -103370,10 +104132,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "核电：临界、纵深防御与事故遗产",
     },
     {
-      url: "/universe-physics/knowledge-base/核物理--nuclear-fission",
-      title: "核裂变",
-    },
-    {
       url: "/universe-physics/knowledge-base/核物理--radioactive-decay-chains",
       title: "核衰变链",
     },
@@ -103382,16 +104140,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "红超巨星与蓝超巨星",
     },
     {
-      url: "/universe-physics/knowledge-base/核物理--binding-energy-mass-defect",
-      title: "结合能与质量亏损",
-    },
-    {
       url: "/earth-science/events/kelvin-and-the-age-of-the-earth",
       title: "开尔文怎样用地温估算地球年龄",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--cowan-reines-1956",
       title: "科温与莱因斯 1956：在核反应堆旁捕捉中微子",
+    },
+    {
+      url: "/earth-science/processes/how-a-dust-storm-crosses-an-ocean",
+      title: "撒哈拉的尘土怎样飞过大西洋",
     },
     {
       url: "/cosmology/knowledge-base/宇宙学基础--太初核合成",
@@ -103420,6 +104178,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/粒子物理--katrin-2025-tritium-endpoint",
       title: "KATRIN 2025：氚谱端点给出的是质量上限",
+    },
+    {
+      url: "/cosmology/knowledge-base/多信使天文学--kilonova-r-process",
+      title: "kilonova与r过程核合成",
     },
     {
       url: "/medicine/technologies/x-ray-imaging",
@@ -103452,10 +104214,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/chemistry/milestones/bronsted-lowry-1923",
       title: "布朗斯特–劳里 1923：酸给出质子，碱接受质子",
-    },
-    {
-      url: "/universe-physics/knowledge-base/核物理--binding-energy-mass-defect",
-      title: "结合能与质量亏损",
     },
     {
       url: "/chemistry/milestones/curie-1898-polonium-radium",
@@ -103646,6 +104404,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "冻土地面会鼓起也会下沉，青藏铁路的路基怎样和它一起变化？",
     },
     {
+      url: "/medicine/concepts/fever-is-a-set-point",
+      title: "发烧时为什么反而觉得冷",
+    },
+    {
       url: "/chemistry/concepts/why-road-salt-melts-ice-below-zero",
       title: "路面已经低于零度，撒下的盐为什么还能让冰变成水？",
     },
@@ -103674,8 +104436,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "天气雷达已经显示下雨，街上为什么还是干的？",
     },
     {
+      url: "/engineering/machines/microwave-oven-heats-water",
+      title: "微波炉热剩饭，为什么边上烫嘴、中间冰凉",
+    },
+    {
       url: "/universe-physics/knowledge-base/热力学--phase-transitions-and-critical-phenomena",
       title: "相变与临界现象",
+    },
+    {
+      url: "/earth-science/concepts/why-seasons-happen",
+      title: "一月离太阳最近，为什么北京却最冷",
     },
     {
       url: "/world-cuisine/guides/iranian-tahdig-and-steamed-rice",
@@ -104054,10 +104824,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "巧克力表面的白霜，是可可脂还是糖跑了出来？",
     },
     {
-      url: "/mathematics/frontier/sphere-packing-and-codes",
-      title: "球堆积与编码：Viazovska 之后",
-    },
-    {
       url: "/chemistry/methods/thermal-analysis",
       title: "热分析：一边加热，一边测量物质的变化",
     },
@@ -104368,10 +105134,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "恒星结构与流体静力平衡",
     },
     {
-      url: "/cosmology/knowledge-base/宇宙学观测--红外天文学",
-      title: "红外天文学",
-    },
-    {
       url: "/world-cuisine/guides/hunan-chopped-chili-fish-head-and-steam",
       title: "湖南剁椒鱼头，盘底的汁从哪里来？",
     },
@@ -104528,6 +105290,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/恒星物理--white-dwarfs",
       title: "白矮星",
+    },
+    {
+      url: "/universe-physics/knowledge-base/凝聚态物理--磁性与铁磁体",
+      title: "磁性与铁磁体",
     },
     {
       url: "/earth-science/concepts/earth-interior",
@@ -104717,6 +105483,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       url: "/economics/concepts/compound-interest-and-the-rule-of-72",
       title: "钱翻一倍要几年，为什么用 72 去除就能算出来",
     },
+    {
+      url: "/life-science/knowledge-base/生态学--鸟类迁徙",
+      title: "一只四百克的鸟怎样不停歇地飞过太平洋",
+    },
   ],
   "/universe-physics/knowledge-base/物理学--osmosis": [
     {
@@ -104748,10 +105518,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "科里奥利效应",
     },
     {
-      url: "/universe-physics/knowledge-base/物理学--洛伦兹变换",
-      title: "洛伦兹变换",
-    },
-    {
       url: "/cosmology/knowledge-base/恒星物理--binary-star-evolution",
       title: "双星演化与质量转移",
     },
@@ -104780,10 +105546,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/相对论--pound-rebka-1959",
       title: "庞德–雷布卡实验：怎样量出 22.5 米高度差的引力红移",
-    },
-    {
-      url: "/universe-physics/knowledge-base/物理学--时间膨胀与长度收缩",
-      title: "时间膨胀与长度收缩",
     },
     {
       url: "/cosmology/knowledge-base/系外行星--视向速度法",
@@ -104868,10 +105630,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "暗物质与暗能量",
     },
     {
-      url: "/universe-physics/knowledge-base/前沿物理--核聚变与恒星能源",
-      title: "核聚变与恒星能源",
-    },
-    {
       url: "/universe-physics/knowledge-base/热力学--熵与时间之箭",
       title: "熵与时间之箭",
     },
@@ -104950,10 +105708,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/universe-physics/knowledge-base/物理学--引力波天文学": [
     {
-      url: "/universe-physics/knowledge-base/天体物理--超新星与重元素起源",
-      title: "超新星与重元素起源",
-    },
-    {
       url: "/universe-physics/knowledge-base/天体物理--脉冲星与磁星",
       title: "脉冲星与磁星",
     },
@@ -104970,10 +105724,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/物理学--多普勒效应与相对论多普勒",
       title: "多普勒效应与相对论多普勒",
-    },
-    {
-      url: "/universe-physics/knowledge-base/物理学--洛伦兹变换",
-      title: "洛伦兹变换",
     },
     {
       url: "/cosmology/knowledge-base/星系天文学--蝎虎座BL天体",
@@ -105032,14 +105782,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "玻色-爱因斯坦凝聚",
     },
     {
-      url: "/universe-physics/knowledge-base/前沿物理--核聚变与恒星能源",
-      title: "核聚变与恒星能源",
-    },
-    {
-      url: "/universe-physics/knowledge-base/量子物理--卡西米尔效应与真空能",
-      title: "卡西米尔效应与真空能",
-    },
-    {
       url: "/universe-physics/knowledge-base/前沿物理--宇宙暴胀",
       title: "宇宙暴胀",
     },
@@ -105080,10 +105822,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/物理学--粒子物理与加速器",
       title: "粒子物理与加速器",
-    },
-    {
-      url: "/universe-physics/knowledge-base/前沿物理--量子场论导论",
-      title: "量子场论导论",
     },
     {
       url: "/universe-physics/knowledge-base/前沿物理--量子场论与重整化",
@@ -105130,16 +105868,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "安德森 1932：一条弯错方向的径迹与正电子",
     },
     {
-      url: "/universe-physics/knowledge-base/物理学--洛伦兹变换",
-      title: "洛伦兹变换",
-    },
-    {
       url: "/universe-physics/knowledge-base/相对论--闵可夫斯基时空与四维矢量",
       title: "闵可夫斯基时空与四维矢量",
-    },
-    {
-      url: "/universe-physics/knowledge-base/物理学--质能等价",
-      title: "质能等价 E=mc²",
     },
   ],
   "/universe-physics/knowledge-base/物理学--粒子物理与加速器": [
@@ -105182,6 +105912,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "强相互作用与量子色动力学",
     },
     {
+      url: "/universe-physics/knowledge-base/粒子物理--higgs-mechanism",
+      title: "希格斯机制与希格斯玻色子",
+    },
+    {
       url: "/universe-physics/knowledge-base/物理学--相对论性动量与能量",
       title: "相对论性动量与能量",
     },
@@ -105210,10 +105944,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/concepts/maya",
       title: "幻",
-    },
-    {
-      url: "/universe-physics/knowledge-base/应用物理--晶体管与半导体器件",
-      title: "晶体管与半导体器件",
     },
     {
       url: "/philosophy/isms/determinism",
@@ -105336,6 +106066,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "迈特纳与弗里施 1938：铀原子核原来会分成两半",
     },
     {
+      url: "/earth-science/processes/how-lightning-finds-the-ground",
+      title: "闪电怎样找到地面",
+    },
+    {
       url: "/life-science/knowledge-base/进化专题--how-bumblebees-detect-floral-electric-fields",
       title: "熊蜂飞近花朵时，除了颜色和香味，还能感到电场吗？",
     },
@@ -105348,6 +106082,14 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/电磁学--coulomb-law-electrostatics",
       title: "库仑定律与静电场",
+    },
+    {
+      url: "/earth-science/processes/how-lightning-finds-the-ground",
+      title: "闪电怎样找到地面",
+    },
+    {
+      url: "/engineering/machines/microwave-oven-heats-water",
+      title: "微波炉热剩饭，为什么边上烫嘴、中间冰凉",
     },
   ],
   "/universe-physics/knowledge-base/电磁学--oersted-1820-compass": [
@@ -105372,6 +106114,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学基础--复合时期与最后散射面",
       title: "复合时期与最后散射面",
+    },
+    {
+      url: "/universe-physics/knowledge-base/前沿物理--核聚变与恒星能源",
+      title: "核聚变与恒星能源",
     },
     {
       url: "/universe-physics/knowledge-base/天体物理--恒星结构与演化",
@@ -105528,10 +106274,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "超导体",
     },
     {
-      url: "/universe-physics/knowledge-base/凝聚态物理--磁性与铁磁体",
-      title: "磁性与铁磁体",
-    },
-    {
       url: "/human-history/knowledge/科学史--电的历史",
       title: "电的历史",
     },
@@ -105636,10 +106378,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "赫罗图",
     },
     {
-      url: "/cosmology/knowledge-base/宇宙学观测--红外天文学",
-      title: "红外天文学",
-    },
-    {
       url: "/universe-physics/knowledge-base/物理学--普朗克常数与量子化",
       title: "普朗克常数与量子化",
     },
@@ -105660,10 +106398,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/concepts/complex-number",
       title: "复数",
-    },
-    {
-      url: "/universe-physics/knowledge-base/应用物理--晶体管与半导体器件",
-      title: "晶体管与半导体器件",
     },
     {
       url: "/universe-physics/dialogues/tesla-edison",
@@ -105904,10 +106638,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "弦理论",
     },
     {
-      url: "/cosmology/knowledge-base/多信使天文学--gravitational-wave-detectors-ligo-lisa",
-      title: "引力波探测器LIGO与LISA",
-    },
-    {
       url: "/universe-physics/knowledge-base/物理学--引力波天文学",
       title: "引力波天文学",
     },
@@ -105964,20 +106694,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "黑洞自旋测量",
     },
     {
-      url: "/cosmology/knowledge-base/致密天体--pulsar-timing-array",
-      title: "脉冲星计时阵列",
-    },
-    {
       url: "/cosmology/knowledge-base/恒星物理--binary-star-evolution",
       title: "双星演化与质量转移",
     },
     {
       url: "/cosmology/knowledge-base/多信使天文学--binary-neutron-star-merger-kilonova",
       title: "双中子星并合与千新星",
-    },
-    {
-      url: "/cosmology/knowledge-base/多信使天文学--gravitational-wave-detectors-ligo-lisa",
-      title: "引力波探测器LIGO与LISA",
     },
     {
       url: "/universe-physics/knowledge-base/前沿物理--宇宙暴胀",
@@ -106016,6 +106738,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/engineering/machines/gps-four-satellites-and-a-clock",
       title: "手机定位为什么至少要收到四颗卫星",
+    },
+    {
+      url: "/universe-physics/frontier/nuclear-clock-thorium-229",
+      title: "用原子核做一座钟：钍-229 核钟开始运行",
     },
   ],
   "/universe-physics/knowledge-base/相对论--引力透镜的物理": [
@@ -106132,10 +106858,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "宇宙静止参考系与本动速度",
     },
     {
-      url: "/universe-physics/knowledge-base/物理学--质能等价",
-      title: "质能等价 E=mc²",
-    },
-    {
       url: "/computer-science/theory/fidge-mattern-vector-clocks",
       title: "Fidge–Mattern：分量时间戳怎样把并发从标量编号里认出来",
     },
@@ -106230,10 +106952,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "查德威克 1932：一种不带电的粒子怎样被找到",
     },
     {
-      url: "/universe-physics/knowledge-base/粒子物理--antimatter",
-      title: "反物质",
-    },
-    {
       url: "/universe-physics/knowledge-base/粒子物理--cowan-reines-1956",
       title: "科温与莱因斯 1956：在核反应堆旁捕捉中微子",
     },
@@ -106252,16 +106970,16 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "安德森 1932：一条弯错方向的径迹与正电子",
     },
     {
+      url: "/universe-physics/knowledge-base/粒子物理--standard-model-overview",
+      title: "标准模型概览",
+    },
+    {
       url: "/universe-physics/knowledge-base/相对论--等效原理",
       title: "等效原理",
     },
     {
       url: "/cosmology/knowledge-base/第一代恒星与宇宙黎明",
       title: "第一代恒星与宇宙黎明",
-    },
-    {
-      url: "/universe-physics/knowledge-base/粒子物理--feynman-diagrams-perturbation",
-      title: "费曼图与微扰论",
     },
     {
       url: "/cosmology/knowledge-base/致密天体--stellar-mass-black-holes",
@@ -106334,10 +107052,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/universe-physics/knowledge-base/粒子物理--feynman-diagrams-perturbation": [
     {
-      url: "/universe-physics/knowledge-base/粒子物理--antimatter",
-      title: "反物质",
-    },
-    {
       url: "/universe-physics/dialogues/feynman-wittgenstein",
       title: "费曼 vs 维特根斯坦：物理直觉 vs 语言分析",
     },
@@ -106350,12 +107064,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "夸克与轻子",
     },
     {
-      url: "/universe-physics/knowledge-base/粒子物理--quantum-chromodynamics",
-      title: "强相互作用与量子色动力学",
+      url: "/universe-physics/knowledge-base/前沿物理--量子场论导论",
+      title: "量子场论导论",
     },
     {
-      url: "/universe-physics/knowledge-base/粒子物理--higgs-mechanism",
-      title: "希格斯机制与希格斯玻色子",
+      url: "/universe-physics/knowledge-base/粒子物理--quantum-chromodynamics",
+      title: "强相互作用与量子色动力学",
     },
   ],
   "/universe-physics/knowledge-base/粒子物理--higgs-mechanism": [
@@ -106408,10 +107122,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "超级神冈 1998：为什么穿过地球的 μ 型事例偏少",
     },
     {
-      url: "/universe-physics/knowledge-base/天体物理--超新星与重元素起源",
-      title: "超新星与重元素起源",
-    },
-    {
       url: "/universe-physics/knowledge-base/粒子物理--daya-bay-2012-theta13",
       title: "大亚湾 2012：少了 6% 的反中微子怎样测出 θ13",
     },
@@ -106424,16 +107134,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "多信使天文学",
     },
     {
-      url: "/universe-physics/knowledge-base/粒子物理--antimatter",
-      title: "反物质",
-    },
-    {
       url: "/universe-physics/knowledge-base/核物理--radioactive-decay",
       title: "放射性衰变",
-    },
-    {
-      url: "/universe-physics/knowledge-base/核物理--nuclear-fission",
-      title: "核裂变",
     },
     {
       url: "/universe-physics/knowledge-base/天体物理--恒星结构与演化",
@@ -106458,6 +107160,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/多信使天文学--sn1987a-neutrinos-before-visible-light",
       title: "为什么超新星 SN 1987A 先传来中微子，几小时后才让星空变亮？",
+    },
+    {
+      url: "/universe-physics/frontier/icecube-neutrinos-in-south-pole-ice",
+      title: "用南极的冰捕捉宇宙来的中微子",
     },
     {
       url: "/cosmology/knowledge-base/宇宙射线",
@@ -106502,12 +107208,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "梯度提升",
     },
     {
-      url: "/universe-physics/knowledge-base/粒子物理--higgs-mechanism",
-      title: "希格斯机制与希格斯玻色子",
-    },
-    {
       url: "/universe-physics/knowledge-base/物理学--相对论性动量与能量",
       title: "相对论性动量与能量",
+    },
+    {
+      url: "/universe-physics/frontier/glueball-bes3",
+      title: "只由力构成的粒子：胶球找到了吗",
     },
   ],
   "/universe-physics/knowledge-base/粒子物理--quantum-chromodynamics": [
@@ -106532,34 +107238,18 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "希格斯 vs 恩格勒特：希格斯场的发现",
     },
     {
-      url: "/universe-physics/knowledge-base/粒子物理--higgs-mechanism",
-      title: "希格斯机制与希格斯玻色子",
-    },
-    {
       url: "/cosmology/knowledge-base/宇宙学基础--cosmic-thermal-history",
       title: "宇宙的热历史",
+    },
+    {
+      url: "/universe-physics/frontier/glueball-bes3",
+      title: "只由力构成的粒子：胶球找到了吗",
     },
   ],
   "/universe-physics/knowledge-base/粒子物理--quarks-and-leptons": [
     {
-      url: "/universe-physics/knowledge-base/粒子物理--antimatter",
-      title: "反物质",
-    },
-    {
-      url: "/universe-physics/knowledge-base/粒子物理--feynman-diagrams-perturbation",
-      title: "费曼图与微扰论",
-    },
-    {
-      url: "/universe-physics/knowledge-base/核物理--binding-energy-mass-defect",
-      title: "结合能与质量亏损",
-    },
-    {
       url: "/universe-physics/knowledge-base/粒子物理--quantum-chromodynamics",
       title: "强相互作用与量子色动力学",
-    },
-    {
-      url: "/universe-physics/knowledge-base/粒子物理--higgs-mechanism",
-      title: "希格斯机制与希格斯玻色子",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--neutrino-physics",
@@ -106590,10 +107280,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/mathematics/knowledge-base/代数--群论与对称",
       title: "群论与对称",
-    },
-    {
-      url: "/universe-physics/knowledge-base/粒子物理--higgs-mechanism",
-      title: "希格斯机制与希格斯玻色子",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--cp-violation-matter-antimatter",
@@ -106972,6 +107658,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "车轮一秒正转两圈多，电影里为什么四秒才倒转一圈？",
     },
     {
+      url: "/anthropology/prehistory-and-archaeology/rapa-nui-moai-and-collapse",
+      title: "复活节岛的石像怎样上路，岛上的人又经历了什么",
+    },
+    {
       url: "/cosmology/knowledge-base/恒星物理--twenty-splittings-inside-a-red-giant",
       title: "红巨星深处转一圈，表面才转了六分之一圈？",
     },
@@ -107218,6 +107908,12 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/cosmology/knowledge-base/宇宙学观测--eisenstein-2005-bao",
       title: "Eisenstein 2005：四万六千个亮红星系上的声学峰",
+    },
+  ],
+  "/universe-physics/knowledge-base/经典物理--why-a-starch-suspension-can-harden-on-impact": [
+    {
+      url: "/earth-science/processes/how-a-dust-storm-crosses-an-ocean",
+      title: "撒哈拉的尘土怎样飞过大西洋",
     },
   ],
   "/universe-physics/knowledge-base/经典物理--万有引力": [
@@ -107600,10 +108296,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "暗能量与状态方程",
     },
     {
-      url: "/chemistry/frontier/single-atom-catalysis",
-      title: "单原子催化：当催化剂被拆到一个原子",
-    },
-    {
       url: "/universe-physics/knowledge-base/经典物理--弹性与材料力学",
       title: "弹性与材料力学",
     },
@@ -107672,10 +108364,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/philosophy/experiments/epr-1935-completeness",
       title: "爱因斯坦、波多尔斯基、罗森 1935：描述并不完备",
-    },
-    {
-      url: "/universe-physics/knowledge-base/量子物理--wave-function-probability",
-      title: "波函数与概率诠释",
     },
     {
       url: "/chemistry/milestones/born-oppenheimer-1927",
@@ -107764,16 +108452,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/universe-physics/knowledge-base/量子物理--identical-particles-statistics": [
     {
-      url: "/universe-physics/knowledge-base/原子物理--electron-orbitals-quantum-numbers",
-      title: "电子轨道与量子数",
-    },
-    {
       url: "/universe-physics/knowledge-base/量子物理--quantum-decoherence",
       title: "量子退相干",
-    },
-    {
-      url: "/universe-physics/knowledge-base/量子物理--quantum-harmonic-oscillator",
-      title: "量子谐振子",
     },
     {
       url: "/universe-physics/knowledge-base/量子物理--pauli-exclusion-principle",
@@ -107826,10 +108506,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "朗缪尔 1919：八电子规则和“共价”这个词是怎样流行起来的",
     },
     {
-      url: "/universe-physics/knowledge-base/量子物理--quantum-harmonic-oscillator",
-      title: "量子谐振子",
-    },
-    {
       url: "/universe-physics/knowledge-base/量子物理--quantum-spin",
       title: "量子自旋",
     },
@@ -107872,10 +108548,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
   ],
   "/universe-physics/knowledge-base/量子物理--quantum-decoherence": [
     {
-      url: "/universe-physics/knowledge-base/量子物理--wave-function-probability",
-      title: "波函数与概率诠释",
-    },
-    {
       url: "/cosmology/knowledge-base/多重宇宙假说",
       title: "多重宇宙假说",
     },
@@ -107900,16 +108572,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "量子算法：Shor 与 Grover 之后的软件边界",
     },
     {
-      url: "/universe-physics/knowledge-base/量子物理--quantum-harmonic-oscillator",
-      title: "量子谐振子",
-    },
-    {
       url: "/universe-physics/knowledge-base/量子物理--quantum-spin",
       title: "量子自旋",
-    },
-    {
-      url: "/universe-physics/knowledge-base/量子物理--identical-particles-statistics",
-      title: "全同粒子与量子统计",
     },
     {
       url: "/universe-physics/knowledge-base/热力学--statistical-mechanics-boltzmann",
@@ -107942,10 +108606,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "量子退相干",
     },
     {
-      url: "/universe-physics/knowledge-base/量子物理--identical-particles-statistics",
-      title: "全同粒子与量子统计",
-    },
-    {
       url: "/universe-physics/knowledge-base/量子物理--schrodinger-equation",
       title: "薛定谔方程",
     },
@@ -107974,10 +108634,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/dialogues/feynman-wittgenstein",
       title: "费曼 vs 维特根斯坦：物理直觉 vs 语言分析",
-    },
-    {
-      url: "/universe-physics/knowledge-base/粒子物理--feynman-diagrams-perturbation",
-      title: "费曼图与微扰论",
     },
     {
       url: "/computer-science/pioneers/john-von-neumann",
@@ -108014,10 +108670,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "阿斯佩 1982：两个相距很远的光子怎样保持一致",
     },
     {
-      url: "/universe-physics/knowledge-base/量子物理--wave-function-probability",
-      title: "波函数与概率诠释",
-    },
-    {
       url: "/universe-physics/knowledge-base/凝聚态物理--磁性与铁磁体",
       title: "磁性与铁磁体",
     },
@@ -108030,16 +108682,8 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "量子退相干",
     },
     {
-      url: "/universe-physics/knowledge-base/量子物理--pauli-exclusion-principle",
-      title: "泡利不相容原理",
-    },
-    {
       url: "/chemistry/concepts/coordination-chemistry",
       title: "配位化学",
-    },
-    {
-      url: "/universe-physics/knowledge-base/量子物理--identical-particles-statistics",
-      title: "全同粒子与量子统计",
     },
     {
       url: "/universe-physics/knowledge-base/粒子物理--wu-1956-parity",
@@ -108106,10 +108750,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "莱纳斯·鲍林",
     },
     {
-      url: "/universe-physics/knowledge-base/量子物理--quantum-harmonic-oscillator",
-      title: "量子谐振子",
-    },
-    {
       url: "/chemistry/milestones/mulliken-1932-molecular-orbitals",
       title: "马利肯 1932：电子可以属于整个分子，而不只属于一根键",
     },
@@ -108148,14 +108788,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/量子物理--born-1926-probability",
       title: "玻恩 1926：碰撞里的波函数怎样被读成概率",
-    },
-    {
-      url: "/universe-physics/knowledge-base/量子物理--quantum-measurement",
-      title: "量子测量问题",
-    },
-    {
-      url: "/universe-physics/knowledge-base/量子物理--quantum-harmonic-oscillator",
-      title: "量子谐振子",
     },
     {
       url: "/mathematics/theorems/euler-identity",
@@ -108214,6 +108846,10 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/量子物理--量子纠缠",
       title: "量子纠缠",
+    },
+    {
+      url: "/universe-physics/knowledge-base/量子物理--quantum-harmonic-oscillator",
+      title: "量子谐振子",
     },
     {
       url: "/universe-physics/knowledge-base/经典物理--能量守恒",
@@ -108294,10 +108930,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
       title: "阿斯佩 1982：两个相距很远的光子怎样保持一致",
     },
     {
-      url: "/universe-physics/knowledge-base/量子物理--wave-function-probability",
-      title: "波函数与概率诠释",
-    },
-    {
       url: "/universe-physics/knowledge-base/量子物理--波粒二象性",
       title: "波粒二象性",
     },
@@ -108344,10 +108976,6 @@ export const BACKLINKS_INDEX: Record<string, Backlink[]> = {
     {
       url: "/universe-physics/knowledge-base/量子物理--quantum-spin",
       title: "量子自旋",
-    },
-    {
-      url: "/universe-physics/knowledge-base/量子物理--identical-particles-statistics",
-      title: "全同粒子与量子统计",
     },
   ],
   "/universe-physics/knowledge-base/量子物理--量子隧穿": [

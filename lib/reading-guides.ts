@@ -529,6 +529,24 @@ export const READING_GUIDES: Readonly<Record<string, ReadingGuide | undefined>> 
       reason: "耳朵听得出音乐的重心，眼睛也能找到一幅画的重心，接着去看构图。",
     },
   },
+  "what-we-learned-in-2026": {
+    question: "同一年里，哪些发现证实了大家的想法，哪些推翻了它？",
+    entries: [
+      {
+        chapter: "/universe-physics/frontier/icecube-neutrinos-in-south-pole-ice",
+        question: "几乎什么都能穿过的粒子，要用多大的网才捉得住？",
+      },
+      {
+        chapter: "/computer-science/frontier/exponential-time-hypothesis-falls",
+        question: "许多论文都从同一个假设出发，它错了以后怎么办？",
+      },
+    ],
+    continuation: {
+      route: "machines-that-check-proofs",
+      chapter: "/mathematics/frontier/ai-formal-proof",
+      reason: "接着看人们怎样教会机器检查证明，黎曼猜想的那份代码就从这里来。",
+    },
+  },
   "clever-everyday-things": {
     question: "每天都用、却很少留意的东西，设计的人替我们提前想到了哪些意外？",
     entries: [

@@ -188,4 +188,23 @@ export const EARTH_SCIENCE_CURIOSITIES: Curiosity[] = [
     tags: ["地中海", "盐层", "大洪水"],
     url: "/earth-science/events/messinian-salinity-crisis",
   },
+  {
+    id: "november-2026-above-two-degrees",
+    title: "2026 年 11 月，全球气温第一次有一个月高出 2℃",
+    detail:
+      "欧洲的气候机构算出，这个月比 1850 至 1900 年的 11 月平均高 2.05℃。人类排放造成的长期升温约为 1.4℃，这一年又遇上很强的厄尔尼诺，太平洋放出大量热量。《巴黎协定》说的 1.5℃ 和 2℃ 指多年的平均，所以一个月超过，不等于目标已经失守。",
+    source: "Copernicus Climate Change Service, November 2026 bulletin (December 2026)",
+    tags: ["气候变化", "厄尔尼诺", "气温"],
+    url: "/earth-science/climate-risks/carbon-budgets-and-net-zero",
+  },
+  {
+    id: "heme-in-a-cretaceous-dinosaur-bone",
+    title: "一块恐龙骨头里，还留着血液的化学痕迹",
+    detail:
+      "巴西出土的一只恐龙生活在 1.15 亿年前。2026 年，研究者在它的腿骨里看到许多像红细胞的小颗粒，并测出了血红素，也就是血液里与氧结合的那种小分子。完整的血液早已消失，一种含锰的矿物可能包住了这些颗粒，才让痕迹留到今天。",
+    source:
+      "Grice et al., “Heme signatures in mineralized red blood cells within vascular canals of a 115-million-year-old dinosaur bone”, PNAS 123 (2026): e2614248123",
+    tags: ["恐龙", "血红素", "化石"],
+    url: "/earth-science/concepts/paleontology-and-fossils",
+  },
 ];

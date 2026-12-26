@@ -2,6 +2,15 @@ import type { Curiosity } from "@/lib/curiosities";
 
 export const LITERATURE_CURIOSITIES: Curiosity[] = [
   {
+    id: "anne-carson-nox-in-a-box",
+    title: "有一本诗集是一只盒子，里面是一条折起来的长纸",
+    detail:
+      "安妮·卡森的哥哥在丹麦去世，她用照片、信的碎片和一首拉丁诗的逐词解释做了一本悼念册。2010 年出版时，它被印成一长条折叠的纸，放在盒子里，叫《夜》。卡森也教古希腊文，2026 年得到诺贝尔文学奖。",
+    source: "Nobel Prize in Literature 2026: Biobibliography, NobelPrize.org",
+    tags: ["安妮·卡森", "诗歌"],
+    url: "/literature/poetics-and-form/anne-carson-red-monster-and-a-box",
+  },
+  {
     id: "homer-may-be-a-tradition",
     title: "荷马史诗，可能是许多代歌手唱出来的",
     detail:

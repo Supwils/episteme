@@ -2,6 +2,15 @@ import type { Curiosity } from "@/lib/curiosities";
 
 export const PHYSICS_CURIOSITIES: Curiosity[] = [
   {
+    id: "icecube-one-in-billions",
+    title: "南极冰下有五千多个探头，在等蓝色的闪光",
+    detail:
+      "冰立方装在南极冰层一千多米以下，86 根电缆挂着 5160 个探头。中微子偶尔撞上冰里的原子核，会发出一道蓝光。它每天看到一亿多次闪光，几乎都是宇宙射线打在大气上产生的，真正来自遥远星系的极少。2026 年的诺贝尔物理学奖给了提出这个主意的弗朗西斯·哈尔岑。",
+    source: "Nobel Prize in Physics 2026: Popular information, NobelPrize.org",
+    tags: ["中微子", "南极"],
+    url: "/universe-physics/frontier/icecube-neutrinos-in-south-pole-ice",
+  },
+  {
     id: "neutron-star-teaspoon",
     title: "一茶匙中子星物质，重达几十亿吨",
     detail:

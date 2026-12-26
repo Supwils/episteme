@@ -4,7 +4,7 @@ title: 柯伊伯带与奥尔特云
 titleEn: Kuiper Belt and Oort Cloud
 category: 太阳系
 tags: [柯伊伯带, 奥尔特云, 冥王星, 矮行星, 海外天体, 新视野号, 散射盘, 第九行星假说]
-updated: 2026-12-06
+updated: 2026-12-26
 status: published
 ---
 
@@ -86,6 +86,8 @@ Batygin 与 Brown 在 2016 年根据少量遥远天体的轨道排列，提出�
 
 搜寻既包括新的可见光、红外观测，也包括旧数据重分析。Rubin 的 LSST 已于 2026 年 6 月开始巡天，将增加可用样本；但能否探测某套候选轨道取决于亮度、天区、节奏与数据处理，不能保证在固定几年内判决一切方案。迄今对这一假说的讨论仍须区分统计支持、模型预测与直接确认。[12]
 
+鲁宾天文台已经显出作用。巡天正式开始以前，它在 2026 年 4 月公布的试观测资料里，就有约 380 个新的海王星外天体；过去三十年里，全世界一共找到约 5000 个。[13] 10 月 27 日公布的 2026 ED138 更引人注意。它离太阳约 46 AU，直径估计在 635 至 1590 公里之间，如果得到确认，会成为又一颗矮行星。[14][15] 估计的范围这样宽，是因为还不知道它的表面反射多少阳光，要靠红外观测来确定。它在天空中的位置靠近银河，混在密集的恒星里。研究者回头翻查旧资料，发现 1954 年的照相底片已经拍到了它，只是几十年来没有人认出来。[15]
+
 ### 同一次飞掠，为什么晚一点、看起来更糊的照片还值得拍？
 
 在[NASA 行星数据系统收录的 Arrokoth 形状研究，表 1](https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived-v3.0/arrokoth_shapemodel_porter2024/porteretal2024b.pdf#page=2)比较 2019 年 1 月 1 日 05:26 与 05:42 的 LORRI 序列。图像采样尺度约由每像元 33 米变至 178 米，后一组使用了 4×4 合并模式。太阳相位角则从约 33 度变到 152 度。[观测论文第 2 节与表 1](https://arxiv.org/html/2605.30069#S2)前一组细节更清楚，后一组光线从近乎相反的方向照来。
@@ -125,3 +127,9 @@ Batygin 与 Brown 在 2016 年根据少量遥远天体的轨道排列，提出�
 [11] Shankman, C. et al. (2017). [OSSOS VI: Striking Biases in the Detection of Large Semimajor Axis Trans-Neptunian Objects](https://arxiv.org/abs/1706.05348). _Astronomical Journal_, 154, 50.
 
 [12] Rubin Observatory (2026-06-30). [Action! Rubin Observatory Begins the LSST](https://rubinobservatory.org/news/action-rubin-lsst-begins).
+
+[13] University of Washington (2026-04-02). [Rubin Observatory discovers over 11,000 new asteroids](https://www.washington.edu/news/2026/04/02/rubin-observatory-11000-new-asteroids/).
+
+[14] Sci.News (2026-11-02). [Vera Rubin Observatory spots possible new dwarf planet](https://sci.news/astronomy/vera-rubin-observatory-possible-new-dwarf-planet-15166.html)；NSF (2026-10-27). [发现公告](https://nsf.gov/news/new-dwarf-planet-candidate-discovered-nsf-doe-rubin).
+
+[15] Murtagh, J. et al. (2026). [A Century-Long Archival Search and Analysis of the Rubin Observatory-Discovered Dwarf Planet Candidate 2026 ED138](https://arxiv.org/abs/2611.02371). 预印本。

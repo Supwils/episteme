@@ -1504,6 +1504,68 @@ export const READING_PATHS: ReadingPath[] = [
     ],
   },
   {
+    slug: "what-we-learned-in-2026",
+    title: "2026 年，我们知道了什么",
+    subtitle: "五项诺贝尔奖、一份判决和几件大事",
+    description:
+      "这一年，有人因为南极冰里的蓝光得奖，有人因为一种会游泳的绿藻得奖；一颗卫星找到了离我们最近的黑洞，一条人人相信的假设被推翻，国际法院第一次认定一个国家实施了种族灭绝。每一篇都从头讲起，不需要先读过新闻。",
+    domain: "cosmology",
+    domainLabel: "跨领域",
+    accent: "#4f7cac",
+    steps: [
+      {
+        title: "看恒星画圈",
+        href: "/cosmology/frontier/gaia-dr4-wobbling-stars",
+        blurb: "二十多亿颗星的位置，藏着行星和黑洞",
+      },
+      {
+        title: "南极冰里的中微子",
+        href: "/universe-physics/frontier/icecube-neutrinos-in-south-pole-ice",
+        blurb: "物理学奖：一立方千米的冰，等一道蓝光",
+      },
+      {
+        title: "分子选定一只手",
+        href: "/chemistry/frontier/how-chemistry-chose-one-hand",
+        blurb: "化学奖：碰巧多出一点，最后占了全部",
+      },
+      {
+        title: "用光打开神经细胞",
+        href: "/life-science/frontier/optogenetics-switching-neurons-with-light",
+        blurb: "生理学或医学奖：一种绿藻的蛋白质",
+      },
+      {
+        title: "消费与明天",
+        href: "/economics/concepts/consumption-and-tomorrow",
+        blurb: "经济学奖：花钱时，人们已经在看将来",
+      },
+      {
+        title: "安妮·卡森",
+        href: "/literature/poetics-and-form/anne-carson-red-monster-and-a-box",
+        blurb: "文学奖：替神话里的怪物写一本自传",
+      },
+      {
+        title: "阿卡耶苏案",
+        href: "/law/judgment-analyses/akayesu-1998-the-mayor-of-taba",
+        blurb: "和平奖得主皮莱参与审判的一位镇长",
+      },
+      {
+        title: "冈比亚诉缅甸",
+        href: "/law/judgment-analyses/gambia-v-myanmar-2026-genocide",
+        blurb: "九比六，国际法院第一次作出这样的认定",
+      },
+      {
+        title: "指数时间假设被推翻",
+        href: "/computer-science/frontier/exponential-time-hypothesis-falls",
+        blurb: "两家公司的人工智能，在同一天给出答案",
+      },
+      {
+        title: "机器核对过的证明",
+        href: "/mathematics/frontier/machine-checked-millennium-proofs",
+        blurb: "知道它对，和知道它为什么对，是两件事",
+      },
+    ],
+  },
+  {
     slug: "clever-everyday-things",
     title: "平常东西里的巧思",
     subtitle: "电梯、电池、二维码和一只铁箱子",

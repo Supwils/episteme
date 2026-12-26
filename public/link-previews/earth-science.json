@@ -136,7 +136,7 @@
   },
   "/earth-science/concepts/mineral-is-not-a-rock": {
     "t": "从石英到花岗岩：怎样区分矿物与岩石",
-    "e": "用优胜美地的花岗岩与黄石的黑曜岩说明，矿物名称记录成分和内部结构，岩石名称还要描述组分比例、颗粒关系与形成过程。",
+    "e": "花岗岩台面上，白的、灰的、黑的小粒是什么？矿物像做饭的材料，岩石像做好的菜。同样的面粉，可以做成馒头，也可以做成面条。学会区分，石头就会开始讲故事。",
     "d": "earth-science"
   },
   "/earth-science/concepts/mineral-resources-and-critical-metals": {
@@ -222,6 +222,11 @@
   "/earth-science/concepts/why-earliest-sunset-precedes-the-solstice": {
     "t": "冬至还没到，太阳怎么已经落得晚了",
     "e": "北纬四十度附近，最早日落、最短白昼和最晚日出隔开了近一个月。用两条纸带拆开白昼的长度和正午在钟面上的位置，再从一根竖杆看见均时差。",
+    "d": "earth-science"
+  },
+  "/earth-science/concepts/why-seasons-happen": {
+    "t": "一月离太阳最近，为什么北京却最冷",
+    "e": "地球每年一月初离太阳最近，北半球却在过冬。用一根一米长的竹竿和北京的数据，算出夏至与冬至每平方米收到多少阳光，再看最热的日子为什么总比夏至晚到。",
     "d": "earth-science"
   },
   "/earth-science/event-analyses/alaska-1964-good-friday": {
@@ -454,6 +459,11 @@
     "e": "从帕克菲尔德的时间窗估计到里奇克雷斯特的余震预报，区分何时会震、发生概率有多大，以及破裂后能否比强震动更早收到消息。",
     "d": "earth-science"
   },
+  "/earth-science/frontier/million-year-ice-core": {
+    "t": "一根装着 120 万年空气的冰芯",
+    "e": "欧洲的科学家在南极钻出一根 2800 米长的冰芯，里面封着 120 万年前的空气。大约一百万年前，冰期的节奏突然慢了下来。2026 年，他们第一次从连续的冰里量到了那段时间的二氧化碳。",
+    "d": "earth-science"
+  },
   "/earth-science/frontier/paleoclimate-ice-cores": {
     "t": "冰芯里的百万年：南极古空气怎样排成时间序列",
     "e": "南极小冰穹 C 的冰芯有望把连续记录推至约 120 万年前。了解气泡为何比周围的冰年轻，以及连续冰芯和更古老的零散气样各能告诉我们什么。",
@@ -567,6 +577,16 @@
   "/earth-science/processes/groundwater-aquifers": {
     "t": "地下水与含水层",
     "e": "从地下水井的水位、科德角示踪云和罗得岛抽水试验出发，解释岩层能储多少水、水在孔隙中流多快，以及抽水如何改变邻近河流。",
+    "d": "earth-science"
+  },
+  "/earth-science/processes/how-a-dust-storm-crosses-an-ocean": {
+    "t": "撒哈拉的尘土怎样飞过大西洋",
+    "e": "2020 年 6 月，一团撒哈拉的尘土飞了五千公里，把波多黎各的天空染黄。卫星一天天记录下它的行程。沙粒怎样把尘土敲进空中，尘土又怎样给海洋和雨林送去铁和磷？",
+    "d": "earth-science"
+  },
+  "/earth-science/processes/how-lightning-finds-the-ground": {
+    "t": "闪电怎样找到地面",
+    "e": "闪电从云里出发时并不知道地面在哪里，它一次探出约 50 米，走到离地百米左右才选定落点。冰粒怎样给云充电，避雷针为什么有用，第一颗火花从何而来，这里一步步说明。",
     "d": "earth-science"
   },
   "/earth-science/processes/isostasy-is-a-float": {

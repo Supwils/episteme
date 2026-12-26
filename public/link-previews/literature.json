@@ -36,7 +36,7 @@
   },
   "/literature/frontier/llm-training-corpus-litigation": {
     "t": "训练语料诉讼还不是判决",
-    "e": "2023 年 12 月 27 日，纽约时报在纽约南区起诉微软与 OpenAI，此后同类诉讼并入多地区诉讼 25-md-3143。双方已提交即决判决动议，本案尚无终局版权判决。",
+    "e": "聊天机器人读过几百万本书，作者没有收到钱，也没有人问过他们。这算不算侵权？本文说明法庭把问题拆成了哪几步，2025 到 2026 年各地法院怎样判，以及《纽约时报》诉 OpenAI 一案还在等什么。",
     "d": "literature"
   },
   "/literature/narrative-basics/alice-unsigned-letter": {
@@ -99,9 +99,24 @@
     "e": "从一把钥匙的事件表区分次序、时长与频率，再对照《奥德赛》的席间讲述和《三国演义》第七回，练习定位插入的旧事与中断点。",
     "d": "literature"
   },
+  "/literature/narrative-basics/war-of-the-worlds-turns-the-telescope": {
+    "t": "《世界大战》把望远镜倒转过来",
+    "e": "1898 年，威尔斯让火星人用英国人对待殖民地的办法来对待英国人。四十年后，这个故事变成一出广播剧，据说吓坏了全美国。小说颠倒了什么，那场恐慌又有多大，都可以拿原文和数字来核对。",
+    "d": "literature"
+  },
   "/literature/narrative-basics/what-is-a-story": {
     "t": "故事是什么",
     "e": "“有个人想回家，海神不让他靠岸”会让人问后来呢，“昨天下了三小时雨”不会。海德与西梅尔 1944 年的动画实验显示，连几何图形一旦显得在追逐阻拦，也会被讲成故事。",
+    "d": "literature"
+  },
+  "/literature/poetics-and-form/a-sonnet-turns-at-line-nine": {
+    "t": "十四行诗为什么常在第九行转弯",
+    "e": "八行说一件事，六行换一个角度，十四行诗把转弯的位置写进了形式。逐行读莎士比亚第二十九首，看一个 Yet 怎样把人从泥地带到天门口，再比较不等到最后不肯转弯的第一百三十首。",
+    "d": "literature"
+  },
+  "/literature/poetics-and-form/anne-carson-red-monster-and-a-box": {
+    "t": "安妮·卡森：红色的怪物，和一只装着悼念的盒子",
+    "e": "希腊神话里，怪物革律翁被英雄杀死，只占了几行。安妮·卡森让他长大、上学、恋爱、学习摄影。2026 年的诺贝尔文学奖得主怎样用残缺的古诗，写出既像诗又像小说的新书？",
     "d": "literature"
   },
   "/literature/poetics-and-form/bai-juyi-three-pauses-on-the-river": {
@@ -112,6 +127,11 @@
   "/literature/poetics-and-form/basho-frog-seventeen-sounds": {
     "t": "芭蕉的青蛙只有十七个音，它是怎样跳进水里的",
     "e": "古池、青蛙、水声，芭蕉的这首俳句短得一口气就能念完。数一数它的音，找到中间的停顿，再看它在连句里的位置，以及译者为什么对青蛙的数目也有分歧。",
+    "d": "literature"
+  },
+  "/literature/poetics-and-form/detective-story-plays-fair": {
+    "t": "侦探小说怎样才算对读者公平",
+    "e": "福尔摩斯凭一块旧表说出主人的一生，他用的其实不是严格的演绎。从爱伦·坡 1841 年的命案，到诺克斯的十条戒律，再到包公审和尚，看看作者要把哪些东西交给读者，猜谜才算公平。",
     "d": "literature"
   },
   "/literature/poetics-and-form/dolls-house-two-letters": {
@@ -182,6 +202,11 @@
   "/literature/reading-and-reception/fandom-and-secondary-creation": {
     "t": "粉丝与二次创作",
     "e": "1967 年的《斯波克年鉴》第一期九十页，詹金斯 1992 年的民族志反驳了粉丝即沉迷者的刻板印象。读者在做什么可以观察，权利人是否许可要看合同、平台条款与制定法。",
+    "d": "literature"
+  },
+  "/literature/reading-and-reception/grimms-tales-were-revised": {
+    "t": "格林童话的后妈，原来是亲妈",
+    "e": "1812 年的白雪公主，是被亲生母亲赶进森林的。格林兄弟在四十五年里把童话改了又改，故事也不是从农民嘴里原样记下来的。把几个版本摆在一起，可以一句一句看出他们动了哪里。",
     "d": "literature"
   },
   "/literature/reading-and-reception/how-readers-make-meaning": {
@@ -307,6 +332,11 @@
   "/literature/world-traditions/luxun-hometown-invitation": {
     "t": "《故乡》里，水生什么时候约了宏儿去玩？",
     "e": "闰土小时候请“我”夏天到海边去，许多年后，水生也约了宏儿。头一回，读者听见孩子亲口说出一整天的打算。第二回，船已经开了，我们才知道这件事。",
+    "d": "literature"
+  },
+  "/literature/world-traditions/monkey-and-his-many-journeys": {
+    "t": "孙悟空是怎样一步一步走进取经队伍的",
+    "e": "历史上的玄奘是偷偷出关的，身边没有猴子。从徒弟写的传记，到宋元的说书本子，再到 1592 年刻印的百回小说，看这支队伍怎样多出神通、师弟和八十一难，也看吴承恩的作者身份为什么至今有争论。",
     "d": "literature"
   },
   "/literature/world-traditions/odyssey-olive-tree-bed": {

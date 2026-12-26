@@ -2,6 +2,15 @@ import type { Curiosity } from "@/lib/curiosities";
 
 export const LIFE_SCIENCE_CURIOSITIES: Curiosity[] = [
   {
+    id: "green-alga-light-switch-for-neurons",
+    title: "一种会游泳的绿藻，给了脑科学家一只开关",
+    detail:
+      "衣藻只有一个细胞，却会朝着光游泳。它身上有一种蛋白质，光一照就打开小孔，只要五千分之一秒。科学家把它的基因放进老鼠的神经细胞，用蓝光就能让细胞放电，甚至叫醒睡着的老鼠。这种办法叫光遗传学，得到了 2026 年的诺贝尔生理学或医学奖。",
+    source: "Nobel Prize in Physiology or Medicine 2026: Popular information, NobelPrize.org",
+    tags: ["光遗传学", "绿藻"],
+    url: "/life-science/frontier/optogenetics-switching-neurons-with-light",
+  },
+  {
     id: "octopus-three-hearts",
     title: "章鱼有三颗心脏，血是蓝色的",
     detail:
@@ -192,5 +201,44 @@ export const LIFE_SCIENCE_CURIOSITIES: Curiosity[] = [
     source: "Costanzo et al., Journal of Experimental Biology 216 (2013): 3461–3473",
     tags: ["林蛙", "越冬", "冻结"],
     url: "/life-science/knowledge-base/生理学--how-wood-frogs-survive-partial-freezing",
+  },
+  {
+    id: "zavodovski-penguins-lost-title",
+    title: "世界最大的企鹅聚居地，十四年里少了五十多万只",
+    detail:
+      "南大西洋的扎沃多夫斯基岛是一座火山岛，曾经住着世界上最多的企鹅。2011 到 2025 年，岛上的帽带企鹅占用的巢少了 63%。2016 年火山喷发过，但研究者认为主要原因不是它，而是海水变暖后，企鹅吃的磷虾向南移走了。这个“最大”的称号，已经转给南极罗斯海边的一处阿德利企鹅聚居地。",
+    source: "Ratcliffe et al., Current Biology (2026); British Antarctic Survey (7 October 2026)",
+    tags: ["企鹅", "磷虾", "南极"],
+    url: "/life-science/knowledge-base/生态学--极地生态",
+  },
+  {
+    id: "veronika-the-cow-uses-a-brush",
+    title: "奥地利有一头牛，会用刷子给自己挠痒",
+    detail:
+      "宠物牛薇罗妮卡会用舌头卷起一把长柄刷，再用牙齿咬住。她多半用带毛的一头刷后背，碰到肚皮和乳房这些柔软的地方，就换成光滑的木柄。2026 年发表的研究说，除了灵长类，以前没有见过哪种哺乳动物这样使用同一件工具的两头。",
+    source:
+      "Osuna-Mascaró & Auersperg, “Flexible use of a multi-purpose tool by a cow”, Current Biology 36 (2026): R44–R45",
+    tags: ["牛", "工具", "动物行为"],
+    url: "/life-science/knowledge-base/进化专题--动物行为与本能",
+  },
+  {
+    id: "mouse-cloned-for-58-generations",
+    title: "把克隆鼠再克隆，做到第 58 代就停了",
+    detail:
+      "日本科学家从一只小鼠出发，每次都用上一代克隆鼠的细胞做下一代，做了二十年，得到一千二百多只。从第 27 代起，出生率开始下降，第 58 代生下来第二天就都死了。原因是每一代都会增加新的突变。有性生殖能淘汰一部分有害的突变，克隆却做不到。",
+    source:
+      "Wakayama et al., “Limitations of serial cloning in mammals”, Nature Communications 17 (2026): 2495",
+    tags: ["克隆", "小鼠", "突变"],
+    url: "/life-science/knowledge-base/生物技术--克隆技术",
+  },
+  {
+    id: "bolivian-tiger-cat-new-species",
+    title: "2026 年，科学家认出了一种新的野猫",
+    detail:
+      "玻利维亚一户人家养了一只带斑点的小猫，后来发现它是野生的，便送到了动物救助站。那里的生物学家觉得它与众不同。比较 38 只野猫的完整基因组以后，研究者认为它属于一个没有命名过的物种，与近亲大约在 140 万年前分开。当地人其实早就认识这种猫。",
+    source:
+      "Lescroart et al., “Phylogenomics and museomics reveal five distinct species of tiger cats in South America”, Current Biology 36 (2026): 5027–5041",
+    tags: ["小斑虎猫", "新物种", "基因组"],
+    url: "/life-science/knowledge-base/进化机制--物种形成",
   },
 ];

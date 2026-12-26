@@ -19,12 +19,30 @@ export const COSMOLOGY_CURIOSITIES: Curiosity[] = [
     url: "/cosmology/knowledge-base/宇宙学观测--霍尔姆德尔喇叭天线",
   },
   {
-    id: "andromeda-collision",
-    title: "银河系会不会撞上仙女座星系？机会约一半",
+    id: "nearest-black-hole-gaia-bh21",
+    title: "离我们最近的黑洞，2026 年 12 月换了一个",
     detail:
-      "仙女座星系正以每秒约 110 公里靠近我们。2012 年的研究认为，约 40 亿年后两者几乎一定相撞。2025 年，另一组研究者用更新的数据，并把附近两个较小星系的引力也算进去，结果是一百亿年内只有约一半的机会合并。即使相撞，恒星之间非常空旷，也很少会直接碰上。",
+      "盖亚卫星发现，一颗白矮星在绕着看不见的东西转圈，那里藏着一个约十倍太阳质量的黑洞，离我们约 650 光年。它叫 Gaia BH21，比从前的纪录更近。它很安静，不吞吃气体，也不发光，只能从伙伴的移动看出来。同一批数据里一共有 23 个新黑洞。",
+    source: "ESA, Gaia DR4: Black holes (December 2026); Gaia Collaboration, Mazeh et al. (2026)",
+    tags: ["黑洞", "盖亚卫星"],
+    url: "/cosmology/frontier/gaia-dr4-wobbling-stars",
+  },
+  {
+    id: "bepicolombo-eight-years-to-mercury",
+    title: "水星离得不远，飞船却走了八年",
+    detail:
+      "贝皮科伦坡号 2018 年出发，2026 年 11 月 21 日才进入环绕水星的轨道。难处不在距离，在于刹车：朝太阳落下去时，飞船会越来越快。它先后借助地球、金星和水星的引力减速，才慢到能被水星留住。12 月，它分成了两个探测器，各绕各的圈。",
+    source: "ESA, Latest updates: BepiColombo's arrival at Mercury (23 December 2026)",
+    tags: ["水星", "太空探测"],
+    url: "/cosmology/knowledge-base/太阳系--terrestrial-planets",
+  },
+  {
+    id: "andromeda-collision",
+    title: "银河系会不会撞上仙女座星系？算出来的机会从一半到九成",
+    detail:
+      "仙女座星系正以每秒约 110 公里靠近我们。2012 年的研究认为，约 40 亿年后两者几乎一定相撞。2025 年，另一组研究者把附近两个较小星系也算进去，结果是一百亿年内只有约一半的机会合并。2026 年又有一组用校正过的速度重新计算，得到约九成。关键在仙女座向旁边移动的速度，它极难测准。即使相撞，恒星之间非常空旷，也很少会直接碰上。",
     source:
-      "Sawala et al., “No certainty of a Milky Way–Andromeda collision”, Nature Astronomy (2025); van der Marel et al., Astrophysical Journal 753 (2012): 9",
+      "Sawala et al., “No certainty of a Milky Way–Andromeda collision”, Nature Astronomy (2025); Wu et al., arXiv:2603.22863 (2026); van der Marel et al., Astrophysical Journal 753 (2012): 9",
     tags: ["仙女座", "星系并合"],
     url: "/cosmology/knowledge-base/星系天文学--milky-way-structure",
   },
@@ -196,5 +214,52 @@ export const COSMOLOGY_CURIOSITIES: Curiosity[] = [
       "Mayor & Queloz, “A Jupiter-mass companion to a solar-type star”, Nature 378 (1995): 355–359",
     tags: ["系外行星", "热木星", "视向速度"],
     url: "/cosmology/knowledge-base/系外行星--51-pegasi-b-1995",
+  },
+  {
+    id: "artemis-ii-farthest-humans",
+    title: "离地球最远的人，2026 年换成了这四位",
+    detail:
+      "2026 年 4 月 6 日，阿耳忒弥斯 2 号的四名航天员绕到月球背后，离地球约 40.7 万公里。上一个纪录是 1970 年留下的：阿波罗 13 号途中出了故障，只好绕过月球回家，却因此飞到约 40.0 万公里。阿耳忒弥斯 2 号没有登月，它的任务是检验飞船能不能让人安全往返。",
+    source:
+      "NASA, “Artemis II Astronauts Back in Houston” (11 April 2026); Al Jazeera (6 April 2026)",
+    tags: ["载人航天", "月球"],
+    url: "/cosmology/knowledge-base/太空探索--moon-to-mars-architecture",
+  },
+  {
+    id: "tianwen-2-quasi-moon-sample",
+    title: "一颗陪着地球绕太阳的小石头，被取走了一点",
+    detail:
+      "小行星 2016 HO3 只有二十米左右，绕着太阳转，却总在地球附近徘徊。2026 年 12 月 5 日，天问二号碰到它的表面，取走了第一份样本。有人猜它是从月球背面撞出来的碎块，也有人认为它来自小行星带。样本预计 2027 年底以前送回地球，到时就能查一查它的身世。",
+    source: "The Planetary Society (8 December 2026); Scientific American (11 June 2026)",
+    tags: ["小行星", "天问二号", "采样返回"],
+    url: "/cosmology/knowledge-base/太阳系--asteroid-belt",
+  },
+  {
+    id: "ed138-hidden-in-1954-plates",
+    title: "它在 1954 年就被拍到了，七十二年后才有人认出来",
+    detail:
+      "2026 年 10 月，鲁宾天文台公布了一颗可能的矮行星 2026 ED138，直径估计在 635 到 1590 公里之间，比冥王星的平均位置还远。研究者回头翻查旧照片，在 1954 年的底片上就找到了它。它一直混在银河密集的恒星中间，看上去只是又一个小光点。",
+    source: "Murtagh et al., arXiv:2611.02371 (2026)",
+    tags: ["矮行星", "海王星外天体", "鲁宾天文台"],
+    url: "/cosmology/knowledge-base/太阳系--kuiper-belt-oort-cloud",
+  },
+  {
+    id: "s301-fastest-star",
+    title: "有颗恒星每秒跑两万五千公里",
+    detail:
+      "恒星 S301 绕着银河系中心的黑洞转，8.7 年一圈。最近的时候，它离黑洞只有日地距离的 12 倍，速度超过光速的 8%，是银河系里已知最快的恒星。黑洞自转会拖着周围的空间一起转，使它的轨道慢慢偏移。天文学家正等它 2031 年再次靠近，想借它测出黑洞转得多快。",
+    source: "ESO press release eso2612 (19 August 2026); Nature, doi:10.1038/s41586-026-10894-w",
+    tags: ["黑洞", "银河系中心", "恒星"],
+    url: "/cosmology/knowledge-base/致密天体--s2-extra-redshift-near-the-galactic-black-hole",
+  },
+  {
+    id: "first-sugar-between-the-stars",
+    title: "银河系中心附近的云里，找到了一种糖",
+    detail:
+      "2026 年，天文学家用两台射电望远镜观测银河系中心附近的一团气体尘埃，认出了赤藓酮糖的 12 条谱线。这是第一次在恒星之间的空间直接找到糖。地球上的树莓里也有它，有些美黑产品也用它。它可能是在尘埃表面的冰里慢慢形成的。",
+    source:
+      "Jiménez-Serra et al., “Detection of a four-carbon sugar in interstellar space”, Nature Astronomy 10 (2026): 1353–1363",
+    tags: ["星际分子", "糖", "射电望远镜"],
+    url: "/life-science/knowledge-base/当代议题--生命起源研究",
   },
 ];

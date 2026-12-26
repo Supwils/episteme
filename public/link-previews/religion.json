@@ -26,7 +26,7 @@
   },
   "/religion/comparative-religion/religious-law-and-ethics": {
     "t": "宗教法与伦理",
-    "e": "哈拉卡、伊斯兰教法学、天主教教会法、佛教律藏、印度法论与儒家之礼，管的事项、谁有权解释、与国家法的关系各不相同。宗教法不是一部“落后的刑法”。",
+    "e": "星期六能不能按电梯？出家人能不能碰钱？哪一天算过节，谁说了算？宗教的规矩不只是“不许做坏事”，它管吃饭、结婚和看月亮，而且一直在被重新解释。",
     "d": "religion"
   },
   "/religion/comparative-religion/three-teachings-are-not-one": {
@@ -66,7 +66,7 @@
   },
   "/religion/religion-and-society/diaspora-and-conversion": {
     "t": "离散与改宗",
-    "e": "公元前 586 年耶路撒冷陷落后，diaspora 从一次流放变成可重复的处境；改宗则是进入一套新的归属。两者首先是婚丧、学经、墓地与税收身份的制度问题。",
+    "e": "1865 年，长崎的一座新教堂里，几位农民悄悄告诉神父：我们和您的心是一样的。他们已经藏了两百多年。人离开家乡，信仰会怎样？人为什么又会改信另一种宗教？",
     "d": "religion"
   },
   "/religion/religion-and-society/ise-two-sites-one-sanctuary": {
@@ -181,12 +181,12 @@
   },
   "/religion/religious-history/reform-and-revival": {
     "t": "改革与复兴",
-    "e": "1517 年 10 月 31 日，路德把《九十五条论纲》寄给美因茨大主教；钉门之说主要来自梅兰希通 1546 年的追述。宗教改革首先是解释权、任命、什一税与婚姻法庭的重组。",
+    "e": "1517 年，一位修士写下九十五条意见，本来只想请大学里的人来讨论，几个星期后却传遍了德国。为什么宗教总要一次次回到“最初的样子”？每一次又为什么都走到了新的地方？",
     "d": "religion"
   },
   "/religion/religious-history/religion-in-the-twentieth-century": {
     "t": "二十世纪的宗教",
-    "e": "梵二会议 1962–1965 年开了四期；同一世纪，五旬节派与灵恩派到 2010 年前后合计约 5.84 亿人。二十世纪宗教史要同时写下罗马的会议记录与南方的人口账。",
+    "e": "许多聪明人预言，到二十世纪末，宗教会慢慢消失。结果有的教堂空了，有的地方却几万人一起唱歌，还有的国家用经书写宪法。预言在哪里错了，又在哪里对了？",
     "d": "religion"
   },
   "/religion/religious-history/shawwal-crescent-singapore": {
@@ -201,7 +201,7 @@
   },
   "/religion/secularization/atheism-and-nonreligion": {
     "t": "无神论与非宗教",
-    "e": "皮尤 2023–24 年调查中，约 29% 的美国成年人无宗教归属，按全体成年人作分母，无神论者约 5%、不可知论者约 6%。无归属、无神论与“精神但不宗教”在问卷和法律里是不同的位置。",
+    "e": "问卷上勾“没有宗教”的人，有的仍然每年去扫墓，有的还相信命运。不信神的人究竟不信什么？几百年来，他们为这句话付出过什么？",
     "d": "religion"
   },
   "/religion/secularization/civil-religion": {

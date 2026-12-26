@@ -88,9 +88,11 @@ $k$-团是 W[1] 完全的；$k$-集合覆盖是 W[2] 完全的。
 
 指数时间假设（ETH）从另一个角度限制算法：它排除以变量数 $N$ 计时、运行时间为 $2^{o(N)}$ 乘输入长度多项式的 3-SAT 算法。用于图问题时，先要说明归约如何控制图的大小和新参数。[Impagliazzo、Paturi 与 Zane，稀疏化与指数时间](https://cseweb.ucsd.edu/~russell/ipz.pdf)
 
-由此可推出：许多 FPT 算法的 $2^{\Theta(k)}$ 不能再降到 $2^{o(k)}$，否则会撞上 ETH。
+由此曾推出：许多 FPT 算法的 $2^{\Theta(k)}$ 不能再降到 $2^{o(k)}$，否则会撞上 ETH。
 
-细粒度复杂度把这条线延伸到 SETH 和 3SUM，见 [[fine-grained-complexity|细粒度复杂度]]；参数化这边先把 ETH 当作「指数常数也有下界」的工具。
+**2026 年 10 月，ETH 被推翻了**，经过见[[exponential-time-hypothesis-falls|指数时间假设被推翻]]。下文凡是写着“在 ETH 下”的结论，都失去了原来的前提。它们没有因此变成错的，只是需要新的理由。麻省理工学院的一组研究者提出改用较弱的假设：3-SAT 没有 $2^{n^{1-\varepsilon}}$ 时间的算法。这样，许多下界只要把指数稍微放松就能保留。[ETH is Dead, Long Live SH](https://arxiv.org/abs/2611.02650) 本文保留旧的推理，因为归约本身仍然正确，也是理解这些结果的基础。
+
+细粒度复杂度把这条线延伸到 SETH 和 3SUM，见 [[fine-grained-complexity|细粒度复杂度]]；参数化这边长期把 ETH 当作「指数常数也有下界」的工具。
 
 用颜色编码寻找含 $k$ 个顶点（$k-1$ 条边）的简单路径时，独立随机给每个顶点分配一种颜色。固定一次着色后，可用颜色子集和路径末端做动态规划。一种实现每轮用 $O(2^k(n+m))$ 时间，其中 $m$ 为边数。找到 $k$ 个颜色各异的顶点组成的路径时，顶点一定互不相同。[Alon、Yuster 与 Zwick，1995](https://csaws.cs.technion.ac.il/~hadas/Seminar/Winter1011_236801/Papers/Color_coding.pdf)
 
