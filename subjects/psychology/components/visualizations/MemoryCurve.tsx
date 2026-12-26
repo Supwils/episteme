@@ -4,6 +4,7 @@ import { useState, useMemo, useCallback } from "react";
 import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { PRODUCT_EASE } from "@/subjects/psychology/lib/constants";
+import { hexToRgba } from "@/subjects/psychology/lib/hex-to-rgba";
 
 const SVG_W = 700;
 const SVG_H = 380;
@@ -48,13 +49,6 @@ export function savingsRetention(hours: number, k: number = SAVINGS_K): number {
   // The fit starts at one minute, where it reads 100%; before that log10 t is zero or negative.
   if (minutes <= 1) return 100;
   return (100 * k) / (Math.log10(minutes) ** SAVINGS_C + k);
-}
-
-function hexToRgba(hex: string, alpha: number) {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
 }
 
 // Node and the browser differ in the last bits of log10 and fractional powers; unrounded, the

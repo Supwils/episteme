@@ -112,3 +112,13 @@ export function extractExcerpt(content: string, maxLength = 160): string {
   }
   return excerpt;
 }
+
+/** gray-matter parses unquoted YYYY-MM-DD frontmatter into Date objects;
+ *  quoted dates stay strings — normalize both to an ISO date string. */
+export function strDate(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.toISOString().slice(0, 10);
+  }
+  return "";
+}

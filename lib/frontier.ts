@@ -1,7 +1,13 @@
 import path from "node:path";
 import { readContentBySlug, readContentEntries, type ContentEntry } from "./content-article";
 import { getDomainContentDir } from "./content-paths";
-import { decodeSlug, extractExcerpt, firstHeading, stripLeadingHeading } from "./content-utils";
+import {
+  decodeSlug,
+  extractExcerpt,
+  firstHeading,
+  strDate,
+  stripLeadingHeading,
+} from "./content-utils";
 
 /**
  * "Frontier" articles document what researchers are actively pushing on *right
@@ -102,14 +108,6 @@ function strArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
 }
 
-function formatUpdatedDate(value: unknown): string {
-  if (typeof value === "string") return value;
-  if (value instanceof Date && !Number.isNaN(value.getTime())) {
-    return value.toISOString().slice(0, 10);
-  }
-  return "";
-}
-
 function toMeta(entry: ContentEntry): FrontierArticle {
   const { slug, frontmatter: data, content } = entry;
   const rawSummary = data.summary ?? data.dek;
@@ -126,7 +124,7 @@ function toMeta(entry: ContentEntry): FrontierArticle {
     institutions: strArray(data.institutions),
     related: strArray(data.related),
     order: typeof data.order === "number" ? data.order : 999,
-    updated: formatUpdatedDate(data.updated),
+    updated: strDate(data.updated),
     excerpt: summary ?? extractExcerpt(content),
     summary,
   };

@@ -4,6 +4,7 @@ import { useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { PRODUCT_EASE } from "@/subjects/psychology/lib/constants";
+import { hexToRgba } from "@/subjects/psychology/lib/hex-to-rgba";
 
 type Frame = "gain" | "loss";
 type Choice = "A" | "B" | null;
@@ -55,13 +56,6 @@ const FRAMING_STUDY_RESULTS = {
   gain: { A: 72, B: 28 },
   loss: { A: 22, B: 78 },
 };
-
-function hexToRgba(hex: string, alpha: number) {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-}
 
 function OptionCard({
   option,

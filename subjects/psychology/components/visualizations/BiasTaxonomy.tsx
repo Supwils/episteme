@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { useRouter } from "next/navigation";
 import { PRODUCT_EASE } from "@/subjects/psychology/lib/constants";
+import { hexToRgba } from "@/subjects/psychology/lib/hex-to-rgba";
 
 interface BiasNode {
   id: string;
@@ -211,13 +212,6 @@ const LEAF_GAP = 12;
 const LEAF_TOP_GAP = 24;
 const RAIL_INSET = 10;
 const ELBOW_RADIUS = 6;
-
-function hexToRgba(hex: string, alpha: number) {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-}
 
 // Leaves stack in a column under their category. Fanning all of them out in one row made
 // the viewBox about 3400 units wide, which scaled every label below 5px in a page column.

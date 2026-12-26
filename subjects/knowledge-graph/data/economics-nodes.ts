@@ -2,35 +2,7 @@ import path from "node:path";
 import { readContentEntries } from "@/lib/content-article";
 import { getDomainContentDir } from "@/lib/content-paths";
 import type { GraphNode, GraphEdge } from "./types";
-
-function extractDescription(content: string): string {
-  const lines = content.split("\n");
-  let desc = "";
-  for (const line of lines) {
-    const trimmed = line.trim();
-    if (!trimmed) {
-      if (desc) break;
-      continue;
-    }
-    if (trimmed.startsWith("#")) continue;
-    if (trimmed.startsWith("---")) continue;
-    if (trimmed.startsWith("|")) continue;
-    if (trimmed.startsWith(">")) continue;
-    desc += (desc ? " " : "") + trimmed;
-    if (desc.length > 200) break;
-  }
-  desc = desc.replace(/\*\*(.*?)\*\*/g, "$1");
-  desc = desc.replace(/\*(.*?)\*/g, "$1");
-  desc = desc.replace(/\[(.*?)\]\(.*?\)/g, "$1");
-  if (desc.length > 150) {
-    desc = desc.slice(0, 147) + "...";
-  }
-  return desc;
-}
-
-function normalizeEdgeKey(a: string, b: string): string {
-  return a < b ? `${a}|${b}` : `${b}|${a}`;
-}
+import { extractDescription, normalizeEdgeKey } from "./node-text";
 
 function buildEconomicsGraph(): { nodes: GraphNode[]; edges: GraphEdge[] } {
   const economicsDir = getDomainContentDir("economics");
