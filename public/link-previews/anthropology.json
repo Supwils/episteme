@@ -49,6 +49,11 @@
     "e": "对读《金枝》、泰勒的婚后居住统计与博厄斯的批评，区分习俗共现、传播路径和地方制度形成所需要的证据。",
     "d": "anthropology"
   },
+  "/anthropology/culture-and-method/azande-granary-and-witchcraft": {
+    "t": "粮仓被白蚁蛀倒了，阿赞德人为什么还要问巫术",
+    "e": "粮仓为什么倒，为什么偏偏压到这几个人？埃文斯-普里查德记录了阿赞德人怎样把两个问题分开回答。这本 1937 年的名著也留下了殖民时代的空白。",
+    "d": "anthropology"
+  },
   "/anthropology/culture-and-method/cultural-relativism-is-a-method": {
     "t": "文化相对主义是一种方法",
     "e": "从博厄斯的比较方法批评与1947、1999年人权声明，理解当地范畴、内部差异和明确标准怎样共同改善解释，使比较与批评都有可说明的依据。",
@@ -234,9 +239,19 @@
     "e": "从约旦河谷的粮仓、墨西哥石器上的玉米残留和浙江田螺山的稻小穗基部，区分食物采集、种植、驯化与居住方式的证据。",
     "d": "anthropology"
   },
+  "/anthropology/prehistory-and-archaeology/gobekli-tepe-before-farming": {
+    "t": "还没有农田的时候，谁在哥贝克力山上竖起了石柱",
+    "e": "土耳其东南部的哥贝克力石阵比农业村庄更早，曾被称为“世界上最早的神庙”。2015 年以后，考古队又找到房屋、火塘和蓄水的石坑，原来的故事需要重写。",
+    "d": "anthropology"
+  },
   "/anthropology/prehistory-and-archaeology/human-dispersals-and-fossils": {
     "t": "人类扩散与化石",
     "e": "智人的早期化石散布在非洲各地，年代约 30 万至 20 万年前；后来一部分人群走出非洲，并与尼安德特人、丹尼索瓦人有过混血。这幅图景由化石、测年和古 DNA 共同拼成，至今仍在修改。",
+    "d": "anthropology"
+  },
+  "/anthropology/prehistory-and-archaeology/liangzhu-jade-and-dams": {
+    "t": "良渚的玉琮和水坝，凭什么让人想到国家",
+    "e": "五千年前的良渚人雕刻玉琮，也用草包着泥修筑水坝。从一件玉器、一坝泥包和几个水库数字出发，看研究者怎样讨论“早期国家”，又在哪里保留意见。",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/stratigraphy-and-context": {

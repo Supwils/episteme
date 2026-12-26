@@ -3,138 +3,143 @@ import type { Curiosity } from "@/lib/curiosities";
 export const ECONOMICS_CURIOSITIES: Curiosity[] = [
   {
     id: "invisible-hand-once",
-    title: "亚当·斯密在《国富论》里只用过一次「看不见的手」",
+    title: "《国富论》里，“看不见的手”只出现过一次",
     detail:
-      "这个被后人奉为市场经济象征的短语，在斯密的鸿篇巨著里仅出现一次，且语境相当具体。斯密本人更看重的，其实是道德情操与制度对市场的约束。",
-    source: "《国富论》(1776) 第四篇",
+      "今天人们常用这句话来概括亚当·斯密的思想。可是在厚厚的《国富论》里，它只出现一次，谈的是商人为了自己的安全把钱投在国内，结果也帮助了本国。在他的全部著作里，也一共只有三次。斯密同时警告，商人聚在一起时，常常会商量怎样抬高价格。",
+    source: "Smith, The Wealth of Nations (1776), Book IV, ch. 2; Book I, ch. 10",
     tags: ["亚当·斯密", "市场"],
     url: "/economics/economists/adam-smith",
   },
   {
     id: "giffen-good",
-    title: "有一类商品，价格越涨人们买得越多",
+    title: "米涨价了，最穷的人反而可能多买米",
     detail:
-      "「吉芬商品」违反需求定律：当某种廉价主食涨价、挤占了穷人的全部预算时，他们反而被迫减少更贵的食物、买更多这种主食。它极其罕见，19 世纪爱尔兰土豆是经典疑例。",
-    source: "Marshall 提出，Jensen & Miller 2008 给出现代证据",
+      "一般来说，东西贵了，人们就少买。但如果一家人很穷，大部分饭钱用来买米，米涨价以后就买不起肉和菜了，只好多吃米填饱肚子。这类商品叫吉芬商品，非常少见。2006 年，研究者在湖南给低收入家庭发米的补贴，发现米变便宜以后，他们反而买得少了。",
+    source: "Jensen & Miller, American Economic Review 98 (2008): 1553–1577",
     tags: ["需求", "反常"],
     url: "/economics/theories/supply-demand",
   },
   {
     id: "decoy-effect",
-    title: "加一个「没人会选」的选项，能让你改买更贵的那个",
+    title: "多放一个没人选的选项，就能改变大家的选择",
     detail:
-      "《经济学人》曾把订阅设成：电子版 59 美元、纸质版 125 美元、电子+纸质也 125 美元。那个看似多余的「纸质版」其实是诱饵，让多数人觉得「电子+纸质」超值——这就是诱饵效应。",
-    source: "Ariely, 《怪诞行为学》(2008)",
+      "一份杂志的订阅价是：电子版 59 美元，纸质版 125 美元，两种都要也是 125 美元。艾瑞里请 100 名学生选，84 人选了两种都要，没有人选纸质版。他把没人要的纸质版去掉，再请人选，这时有 68 人选了便宜的电子版。那个多余的选项，让 125 美元显得很划算。",
+    source: "Ariely, Predictably Irrational (2008), ch. 1",
     tags: ["行为经济学", "诱饵效应"],
-    url: "/economics/theories/behavioral-economics-theory",
+    url: "/psychology/experiments/tversky-1972-elimination-by-aspects",
   },
   {
     id: "diamond-water-paradox",
-    title: "水比钻石有用，为什么钻石更贵？亚当·斯密提出这个悖论却答错了答案",
+    title: "水比钻石有用得多，为什么钻石更贵？",
     detail:
-      "亚当·斯密在《国富论》里提出了「钻石-水悖论」：水维持生命，钻石几乎无用，但价格却完全相反。斯密用劳动价值论解释，却遗漏了关键：稀缺性与边际效用。这个悖论直到一百年后才被奥地利经济学派真正解决。",
-    source: "Smith, 《国富论》(1776)；Menger, Principles of Economics (1871)",
+      "亚当·斯密在《国富论》里写过这个问题。约一百年后，几位经济学家给出了清楚的回答：价格取决于再多一份有多大用处，而不是总共有多大用处。你已经有很多水，再多一杯几乎没有差别；钻石很少，多一颗仍然很稀罕。如果在沙漠里快要渴死，你也会愿意用钻石换水。",
+    source:
+      "Smith, The Wealth of Nations (1776), Book I, ch. 4; Menger, Principles of Economics (1871)",
     tags: ["亚当·斯密", "价值理论"],
-    url: "/economics/economists/adam-smith",
+    url: "/economics/concepts/marginal-analysis",
   },
   {
     id: "veblen-goods",
-    title: "有些奢侈品价格越涨反而卖得越好，因为贵本身就是它的功能",
+    title: "有些东西，正因为贵才有人买",
     detail:
-      "经济学家托斯丹·范伯伦在 1899 年的《有闲阶级论》里发现：某些商品的吸引力恰恰来自其高价，降价反而会让人不想买。这类商品后来被称为「韦伯伦商品」，今天的顶级奢侈品牌对此运用得炉火纯青。",
+      "1899 年，经济学家凡勃伦描写了美国的富人：他们买昂贵的衣服、举办豪华的宴会，是为了让别人看见自己有钱。对这样的买主来说，如果东西变便宜，人人都买得起，就没有意思了。后来，人们把越贵越有人想要的商品叫作凡勃伦商品，例如一些名牌手袋和手表。",
     source: "Veblen, The Theory of the Leisure Class (1899)",
     tags: ["消费行为", "炫耀性消费"],
     url: "/economics/theories/supply-demand",
   },
   {
     id: "keynes-stock-market-fortune",
-    title: "凯恩斯每天早上躺在床上花半小时炒股，最终身价相当于今天 3000 万美元",
+    title: "凯恩斯炒股，起初也常常亏，后来改了办法",
     detail:
-      "约翰·梅纳德·凯恩斯不只是宏观经济学奠基人，他还是一位极其成功的投资者。他替剑桥大学国王学院管理捐赠基金，年均回报率 16%，远超同期市场的 10.4%。他每天清晨在床上用半小时读财报做决策，这套方式一直延续到去世。",
-    source: "Walsh, Keynes and the Market (2008); Cambridge Judge Business School records",
+      "从 1921 年到 1946 年，经济学家凯恩斯替剑桥大学国王学院管理投资。早年他想预测经济的涨落，低买高卖，成绩并不好。1930 年代初，他改为挑选自己了解的公司，长期持有。研究者查阅学院的旧账，发现他投资的英国股票平均每年比市场多赚约 8 个百分点。",
+    source:
+      "Chambers & Dimson, “John Maynard Keynes, Investment Innovator”, Journal of Economic Perspectives 27 (2013); Cambridge Judge Business School (2013)",
     tags: ["凯恩斯", "投资"],
     url: "/economics/economists/john-maynard-keynes",
   },
   {
     id: "nobel-economics-not-real-nobel",
-    title: "「诺贝尔经济学奖」不是诺贝尔设立的，诺贝尔家族曾公开抱怨",
+    title: "诺贝尔的遗嘱里，没有经济学奖",
     detail:
-      "阿尔弗雷德·诺贝尔 1895 年的遗嘱里设立了物理、化学、医学、文学、和平五个奖项，根本没有经济学。「经济学诺贝尔奖」是 1968 年瑞典中央银行为庆祝建行 300 周年而自行出资设立的，正式名称是「瑞典国家银行纪念阿尔弗雷德·诺贝尔经济学奖」。2001 年，四位诺贝尔家族成员公开写信，抗议这个奖项「贬低」了其他真正的诺贝尔奖。",
+      "诺贝尔 1895 年立下遗嘱，设立物理、化学、生理学或医学、文学与和平五个奖。经济学奖是瑞典中央银行 1968 年为庆祝成立 300 周年出钱设立的，正式名称里写着“纪念阿尔弗雷德·诺贝尔”。2001 年，诺贝尔家族的四位成员公开写信，反对它使用诺贝尔的名字。",
     source:
-      "FiveThirtyEight, 'The Economics Nobel Isn't Really a Nobel' (2016); Nobel Foundation records",
+      "NobelPrize.org, “The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel”; The Chronicle of Higher Education, “Prize Fight” (2001)",
     tags: ["经济学史", "诺贝尔奖"],
-    url: "/economics",
   },
   {
     id: "sunk-cost-concorde",
-    title: "英法政府明知协和式飞机永远亏损，却还是飞了 27 年——经济学家因此命名了一个偏误",
+    title: "一架总是亏钱的飞机，成了一种错误的名字",
     detail:
-      "协和式超音速客机项目从一开始就在商业上无法盈利，但英法两国政府因为已经投入了巨额资金，不愿承认错误而坚持运营到 2003 年。这种「因为已经花了钱就继续投入」的心理，被行为经济学家称为「沉没成本谬误」，又名「协和谬误」。",
+      "英国和法国合造的协和客机速度是声速的两倍，研制费用却一再超支，只有两国自己的航空公司购买。因为已经花了很多钱，谁也不愿停下来。1976 年，生物学家道金斯等人讨论动物行为时，把“已经投入很多，所以要继续”的错误推理称为协和谬误。飞机飞到 2003 年退役。",
     source:
-      "Thaler, 'Mental Accounting Matters' (1980); Arkes & Blumer, Organizational Behavior and Human Decision Processes (1985)",
+      "Dawkins & Carlisle, “Parental investment, mate desertion and a fallacy”, Nature 262 (1976): 131–133; Arkes & Blumer, Organizational Behavior and Human Decision Processes (1985)",
     tags: ["行为经济学", "沉没成本"],
     url: "/psychology/phenomena/sunk-cost-fallacy",
   },
   {
     id: "ultimatum-game-fairness",
-    title: "实验证明：人宁愿自己什么都得不到，也不愿对方得到「不公平」的份额",
+    title: "很多人宁可一分钱不要，也不接受不公平的分法",
     detail:
-      "在「最后通牒博弈」实验中，一方可以分配一笔钱，另一方可以选择接受或拒绝（拒绝则双方都得零）。按照传统经济学逻辑，任何大于零的分配都该被接受。但实验结果显示，当分配比例低于 20-30% 时，大多数人宁愿拒绝，让双方都空手而归——为了「惩罚」不公平。",
-    source: "Güth, Schmittberger & Schwarze, Journal of Economic Behavior (1982)",
+      "两个人分一笔钱，甲提出怎样分，乙只能接受或拒绝；一旦拒绝，两人都拿不到。如果只想着钱，给多少乙都该接受。但在 1982 年以来的许多实验里，乙分到的如果不到两成，常常会拒绝，宁可自己吃亏也要让对方拿不到。甲多半也料到了，所以通常会给四成到五成。",
+    source:
+      "Güth, Schmittberger & Schwarze, Journal of Economic Behavior & Organization 3 (1982): 367–388",
     tags: ["行为经济学", "公平"],
     url: "/economics/theories/behavioral-economics-theory",
   },
   {
     id: "anchoring-effect-roulette",
-    title: "一个随机转出的数字，会影响你对完全无关事物的估价",
+    title: "先看到的数字，会影响后来的出价",
     detail:
-      "卡尼曼和特沃斯基做过一个经典实验：先让参与者看一个由作弊轮盘随机转出的数字（10 或 65），再估计联合国里非洲国家的占比。转到 10 的人平均猜 25%，转到 65 的人平均猜 45%。那个完全随机、明显无关的数字，仍然锚定了人们的判断。",
+      "特沃斯基和卡尼曼在 1974 年的论文里报告，人们看过随机转出的数字以后，对毫不相干的问题也会往那个数字靠拢。经济学家后来让学生先写下自己证件号码的最后两位，再给巧克力和葡萄酒出价，号码大的人出价更高。不过，后来别人重做这个实验，影响要弱得多。",
     source:
-      "Tversky & Kahneman, 'Judgment under Uncertainty: Heuristics and Biases', Science (1974)",
+      "Tversky & Kahneman, Science 185 (1974); Ariely, Loewenstein & Prelec, Quarterly Journal of Economics 118 (2003): 73–105; Fudenberg, Levine & Maniadis, American Economic Journal: Microeconomics 4 (2012)",
     tags: ["行为经济学", "锚定效应"],
     url: "/economics/concepts/loss-aversion-anchoring",
   },
   {
     id: "loss-aversion-twice",
-    title: "失去 100 元的痛苦，大约是得到 100 元快乐的两倍——这颠覆了传统经济学",
+    title: "丢掉 100 元的难受，约等于捡到 200 元的高兴",
     detail:
-      "卡尼曼和特沃斯基在 1979 年的前景理论中发现，人类对损失的敏感程度约是同等获益的两倍。这意味着「理性经济人」是个幻觉——人们系统性地高估损失、低估获益，导致各种非理性决策。卡尼曼因此在 2002 年获得诺贝尔经济学奖。",
-    source: "Kahneman & Tversky, 'Prospect Theory', Econometrica (1979)",
+      "抛硬币，正面赢 100 元，反面输 100 元，多数人不愿意玩。卡尼曼和特沃斯基 1979 年提出，人对损失比对收益更敏感；1992 年他们估计，大约是两倍多。2024 年有人汇总了 607 个估计，平均约 1.96 倍，不过各项研究差别很大。卡尼曼获得 2002 年诺贝尔经济学奖。",
+    source:
+      "Kahneman & Tversky, Econometrica 47 (1979); Tversky & Kahneman, Journal of Risk and Uncertainty 5 (1992); Brown et al., Journal of Economic Literature (2024)",
     tags: ["行为经济学", "损失厌恶"],
     url: "/economics/theories/prospect-theory-econ",
   },
   {
     id: "malthus-wrong-prediction",
-    title: "马尔萨斯 1798 年预言人类必将陷入饥荒——他的逻辑无懈可击，但结论大错特错",
+    title: "他说人会越来越多、粮食会不够，后来为什么没发生？",
     detail:
-      "托马斯·马尔萨斯在《人口论》里论证：人口以几何级数增长，粮食只能以算术级数增长，因此饥荒不可避免。他的数学没有问题，但他完全没有预见到工业革命和农业技术革命——人类用技术打破了他设想的铁律。",
-    source: "Malthus, An Essay on the Principle of Population (1798)",
+      "1798 年，马尔萨斯提出，人口会成倍增长，粮食只能一点点增加，所以多数人总是只能勉强吃饱。这很符合他以前的历史。但从十九世纪起，机器、化肥和良种让粮食产量大幅提高；人们富裕以后又愿意少生孩子。今天地球上的人口是当时的约八倍，平均却吃得更好。",
+    source:
+      "Malthus, An Essay on the Principle of Population (1798); Galor, Unified Growth Theory (2011)",
     tags: ["马尔萨斯", "人口经济学"],
     url: "/economics/case-studies/malthusian-trap-and-its-escape",
   },
   {
     id: "coase-theorem-transaction-costs",
-    title: "科斯定理的核心是一个「不存在的世界」：没有交易成本时，产权怎么分都无所谓",
+    title: "邻居太吵，该由谁花钱解决？",
     detail:
-      "罗纳德·科斯在 1960 年的论文里论证：如果交易成本为零，无论初始产权如何分配，当事各方总会通过谈判达到最有效率的结果。这个定理的真正意义在于它的反面——现实中交易成本无处不在，所以产权分配至关重要。科斯凭此获得了 1991 年诺贝尔经济学奖。",
+      "1960 年，科斯讨论过一个旧案子：糖果店的机器太吵，影响隔壁的医生看病。他指出，如果商量不花任何代价，不管法律站在哪一边，两家都会谈出最省钱的办法，差别只是谁付钱给谁。但现实中商量往往又慢又贵，所以法律怎样规定就很重要。他获得 1991 年诺贝尔经济学奖。",
     source: "Coase, 'The Problem of Social Cost', Journal of Law and Economics (1960)",
     tags: ["科斯", "产权经济学"],
     url: "/economics/concepts/coase-theorem",
   },
   {
     id: "broken-windows-atlantic-monthly",
-    title: "「破窗理论」不是学术论文，而是发表在一本杂志上的文章，却改变了纽约的命运",
+    title: "一扇没人修的破窗，会引来更多犯罪吗？",
     detail:
-      "1982 年，威尔逊和凯林在《大西洋月刊》（非学术期刊）发表文章，提出环境中的失序迹象（一扇破窗）会引发更多犯罪。1990 年代纽约警察局据此推行「零容忍」政策，犯罪率大幅下降。但该理论至今在学界仍有争议，批评者认为它忽视了犯罪的根本社会原因。",
-    source: "Wilson & Kelling, 'Broken Windows', The Atlantic Monthly (1982)",
+      "1982 年，威尔逊和凯林在《大西洋月刊》上提出，破窗、涂鸦没人管，会让人觉得这里可以乱来，犯罪就会增多。1990 年代，纽约警察严格处理小的违规，犯罪大幅下降。但下降在这之前已经开始，没有这样做的一些城市也下降了。2006 年重新分析数据的研究者没有找到支持它的证据。",
+    source:
+      "Wilson & Kelling, “Broken Windows”, The Atlantic Monthly (1982); Harcourt & Ludwig, University of Chicago Law Review 73 (2006)",
     tags: ["犯罪经济学", "城市政策"],
-    url: "/economics",
+    url: "/sociology/institutions/urbanization",
   },
   {
     id: "nudge-opt-out-organ-donation",
-    title: "默认同意还是默认不同意，让各国登记为器官捐献者的比例从一两成变成九成以上",
+    title: "一个默认选项，让登记捐器官的人从一成变成九成",
     detail:
-      "约翰逊和戈德斯坦 2003 年比较了欧洲各国。在需要主动登记才算同意的国家，同意率大多很低，例如德国约 12%；在默认同意、不愿意可以退出的国家，同意率大多超过九成，例如奥地利约 99.98%。不过，登记同意不等于真的捐献：实际捐献多少，还要看医院怎样协调、家属是否同意。",
+      "2003 年，两位研究者比较了欧洲各国。在需要自己主动登记的国家，同意捐献器官的人大多很少，例如德国约 12%。在默认同意、不愿意可以退出的国家，比例大多超过九成，例如奥地利约 99.98%。不过登记同意不等于真的捐献，还要看医院怎样安排、家属是否答应。",
     source:
       "Johnson & Goldstein, 'Do Defaults Save Lives?', Science (2003); Thaler & Sunstein, Nudge (2008)",
     tags: ["行为经济学", "助推理论"],
@@ -142,29 +147,62 @@ export const ECONOMICS_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "keynes-hayek-rival",
-    title: "20 世纪最重要的经济学论战：两位天才用笔而非嘴巴战了十五年",
+    title: "两位经济学家在期刊上吵架，私下却很客气",
     detail:
-      "1931 年，哈耶克公开批评凯恩斯的货币理论，两人随即展开长达十五年的书面论战，直到凯恩斯 1946 年去世为止。前者主张自由市场、反对政府干预；后者主张政府支出可以拯救经济。这场论战的回响至今仍支配着全球的财政政策辩论。",
-    source: "Wapshott, Keynes Hayek: The Clash That Defined Modern Economics (2011)",
+      "1931 年，哈耶克发表长文批评凯恩斯的货币理论，凯恩斯随即回击。前者担心政府干预会让经济更扭曲，后者认为萧条时政府应当多花钱。论战主要集中在那一两年。1944 年，凯恩斯读了哈耶克的《通往奴役之路》，写信称赞，同时追问：政府该管到哪里为止？",
+    source:
+      "Hayek, Economica (1931); Wapshott, Keynes Hayek: The Clash That Defined Modern Economics (2011)",
     tags: ["凯恩斯", "哈耶克"],
-    url: "/economics/economists/friedrich-hayek",
+    url: "/economics/debates/keynes-vs-hayek",
   },
   {
     id: "marx-kapital-unfinished",
-    title: "马克思只完成了《资本论》的第一卷，另外两卷是恩格斯替他整理出版的",
+    title: "《资本论》的后两卷，是恩格斯整理出来的",
     detail:
-      "卡尔·马克思 1867 年出版了《资本论》第一卷，但他生前始终未能完成整部著作。1883 年马克思去世后，好友恩格斯从他留下的大量草稿中整理出第二卷（1885）和第三卷（1894）。我们今天读到的「完整的《资本论》」，有相当部分是恩格斯的编辑工作。",
-    source: "Wikipedia, Das Kapital; Britannica, Das Kapital",
+      "马克思 1867 年出版了《资本论》第一卷。1883 年他去世时，后面的部分还是大量没有完成的手稿，字迹很难辨认。朋友恩格斯花了十一年整理，第二卷在 1885 年出版，第三卷到 1894 年才出版，第二年恩格斯也去世了。学者今天仍在比较手稿，看他改动了多少。",
+    source:
+      "Engels, Preface to Capital, Vol. III (1894); Marx-Engels-Gesamtausgabe (MEGA²), Section II",
     tags: ["马克思", "政治经济学"],
-    url: "/philosophy/thinkers/marx",
+    url: "/economics/economists/karl-marx",
   },
   {
     id: "adam-smith-moral-sentiments",
-    title: "亚当·斯密认为自己最重要的作品不是《国富论》，而是一本关于同情心的书",
+    title: "写《国富论》的斯密，更看重自己另一本书",
     detail:
-      "《国富论》问世前 17 年，亚当·斯密已出版了《道德情操论》，论述人类行为的基础是「同理心」而非自利。斯密生前多次修订《道德情操论》，最后一版修订于去世前数年完成，被认为是他对自己思想最精心的总结——他从未以同等热情修订《国富论》。",
-    source: "University of Glasgow, 'Adam Smith 300: The Theory of Moral Sentiments'",
+      "《国富论》出版前 17 年，斯密已经写了《道德情操论》，讨论人为什么会同情别人，为什么在意别人怎样看自己。他一生不断修改这本书，1790 年去世那年还出版了大幅扩充的第六版。他的朋友罗米利在信里说，斯密一直认为它远比《国富论》好。",
+    source:
+      "Smith, The Theory of Moral Sentiments (1759; 6th ed. 1790); Romilly to Dumont, 20 August 1790, in Memoirs of the Life of Sir Samuel Romilly (1840), vol. 1",
     tags: ["亚当·斯密", "道德经济学"],
     url: "/economics/economists/adam-smith",
+  },
+  {
+    id: "negative-oil-price-2020",
+    title: "2020 年有一天，卖石油的人要倒贴钱",
+    detail:
+      "2020 年 4 月 20 日，美国一种原油期货的价格跌到每桶负 37.63 美元。疫情使用油大减，储油罐快要装满。这份合约第二天到期，还拿着它的人必须去接收真正的石油，可是没有地方放，只好付钱请别人接手。同一天，晚一个月交货的石油价格仍然是正数。",
+    source:
+      "U.S. Commodity Futures Trading Commission, Interim Staff Report: Trading in NYMEX WTI Crude Oil Futures Contract (November 2020)",
+    tags: ["石油", "期货", "负价格"],
+    url: "/economics/case-studies/wti-2020-negative-may-settlement",
+  },
+  {
+    id: "ireland-gdp-grew-26-percent",
+    title: "爱尔兰的经济，一年“增长”了 26%",
+    detail:
+      "2016 年，爱尔兰统计局公布，2015 年的国内生产总值增长了 26.3%。普通人的生活并没有突然变好，主要是一些跨国公司把专利等资产转到了爱尔兰的账上，它们的产出也就算在爱尔兰。后来，统计局另外公布一个修正过的指标，更接近当地人的真实收入。",
+    source:
+      "Central Statistics Office (Ireland), National Income and Expenditure Annual Results 2015 (12 July 2016)",
+    tags: ["GDP", "爱尔兰", "跨国公司"],
+    url: "/economics/case-studies/ireland-2015-gdp-gnistar",
+  },
+  {
+    id: "tulip-mania-less-ruinous",
+    title: "郁金香狂热没有毁掉荷兰",
+    detail:
+      "1637 年初，荷兰最贵的郁金香球茎能换一栋不错的房子，2 月突然没人肯买了。传说许多人倾家荡产，甚至投河。历史学家戈德加查阅当时的档案，找不到因此破产的人：买卖多在少数商人和工匠之间进行，很多钱还没有真正付出。夸张的故事，多来自当时讽刺投机的小册子。",
+    source:
+      "Goldgar, Tulipmania: Money, Honor, and Knowledge in the Dutch Golden Age (University of Chicago Press, 2007)",
+    tags: ["郁金香", "泡沫", "荷兰"],
+    url: "/economics/case-studies/tulip-mania",
   },
 ];

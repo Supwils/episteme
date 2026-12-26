@@ -3,164 +3,198 @@ import type { Curiosity } from "@/lib/curiosities";
 export const MATHEMATICS_CURIOSITIES: Curiosity[] = [
   {
     id: "shuffled-deck-unique",
-    title: "你洗好的这副牌，几乎可以肯定是宇宙历史上第一次出现的顺序",
+    title: "你刚洗好的一副牌，这个顺序很可能从未出现过",
     detail:
-      "一副 52 张牌的排列数是 52!，约 8×10^67——比可观测宇宙的恒星数还多得多。即便全人类不停地洗牌至今，也只覆盖了其中微不足道的一角。",
-    source: "52! ≈ 8.07×10^67",
+      "52 张牌一共有约 8×10⁶⁷ 种排法。假设有一百亿人，从宇宙诞生起每秒洗一次牌，到今天也只洗出约 4×10²⁷ 次，连总数的一小点都不到。所以，只要洗得足够乱，你手里的顺序几乎肯定是历史上的第一次。",
+    source: "52! ≈ 8.07×10^67；宇宙年龄约 138 亿年",
     tags: ["排列", "大数"],
     url: "/mathematics/concepts/combinatorics",
   },
   {
     id: "birthday-paradox",
-    title: "23 人中至少两人生日相同的概率，为什么超过一半？",
+    title: "23 个人里，为什么多半有两人同一天生日？",
     detail:
-      "假设各人的生日相互独立，均匀分布在 365 天里。先算大家都不同的概率，第二个人要避开一天，第三个人要避开两天，依次相乘。用 1 减去这个结果，23 人时约为 50.73%，70 人时约为 99.916%。",
+      "很多人想的是“和我同一天”，其实任何两个人都算。23 个人能配成 253 对，机会就多了。计算时先算大家生日都不同的可能：第二个人要避开 1 天，第三个人要避开 2 天，一直乘下去，再用 1 减掉。23 人时约为 50.7%，70 人时超过 99.9%。",
     source: "补事件计算，n 人生日全异的概率为 365! ÷ [(365−n)! × 365ⁿ]，1 ≤ n ≤ 365",
     tags: ["概率", "悖论"],
     url: "/mathematics/concepts/probability",
   },
   {
     id: "point-nine-recurring",
-    title: "0.999… 和 1 表示同一个实数",
+    title: "0.999… 和 1 是同一个数",
     detail:
-      "小数点后写 n 个 9，得到的数比 1 小 10 的负 n 次方。把 n 不断增大，差值趋于零。无限小数表示这些有限小数的极限，所以 0.999… 恰好等于 1。",
+      "0.9 比 1 小 0.1，0.99 比 1 小 0.01，9 越多，差得越少。省略号的意思是 9 永远写不完，这时差距比任何正数都小，只能是零。也可以这样想：三分之一写成小数是 0.333…，乘以 3 得到 0.999…，而三个三分之一正好是 1。",
     source: "等比级数求和，首项 9/10，公比 1/10，和为 (9/10) ÷ (1−1/10)",
     tags: ["实数", "极限"],
     url: "/mathematics/concepts/convergence",
   },
   {
     id: "cantor-infinity-sizes",
-    title: "无穷大也有大小之分——实数的无穷大「比」整数的无穷大大得多",
+    title: "无穷大也有大有小",
     detail:
-      "康托尔 1891 年用「对角线论证」证明：无论你如何把实数列成一张无穷长的表，总能构造出一个不在表上的实数。整数是「可数无穷」，实数是「不可数无穷」，两者之间存在无法逾越的鸿沟。",
-    source: "Cantor's diagonal argument (1891)",
+      "整数有无穷多个，可以排成一队，一个一个数下去。0 到 1 之间的小数也有无穷多个，却排不成队。1891 年，康托尔给出一个巧妙的理由：不管你怎样列表，只要改动第一个数的第一位、第二个数的第二位，这样一直改下去，就能造出一个表里没有的数。",
+    source:
+      "Cantor, “Ueber eine elementare Frage der Mannigfaltigkeitslehre”, Jahresbericht der DMV 1 (1891): 75–78",
     tags: ["无穷", "集合论", "康托尔"],
     url: "/mathematics/theorems/cantors-theorem",
   },
   {
     id: "banach-tarski-paradox",
-    title: "在数学上，一个球可以被拆成两个与原来一样大的球",
+    title: "在数学里，一个球能拆开拼成两个同样大的球",
     detail:
-      "巴拿赫-塔斯基悖论（1924）证明：只用「旋转和平移」这两种刚性操作，就能将一个实心球分解再重组成两个原大小的球。关键在于分解出的「零件」根本没有体积（不可测集），物理上无法实现，但逻辑上无懈可击。",
-    source: "Banach & Tarski (1924)",
+      "1924 年，巴拿赫和塔斯基证明，可以把一个实心球分成有限的几块，只靠移动和转动，就重新拼成两个和原来一样大的球。秘诀在于，这些“块”复杂得无法量出体积。真的球由原子组成，切不出这样的形状，所以没有人能靠它把一个金球变成两个。",
+    source: "Banach & Tarski, Fundamenta Mathematicae 6 (1924): 244–277",
     tags: ["悖论", "集合论", "选择公理"],
     url: "/mathematics/paradoxes/banach-tarski",
   },
   {
     id: "ramanujan-taxicab-1729",
-    title: "病床上的天才随口说出一个「无聊」的出租车号，背后藏着深刻的数论",
+    title: "一个普通的出租车号码，藏着有趣的规律",
     detail:
-      "1918 年，哈代乘出租车 1729 号探望病中的拉马努金，说这个号码「毫无趣味」。拉马努金立刻回答：1729 是能以两种不同方式写成两个正整数立方之和（1³+12³，9³+10³）的最小正整数。如今这个数被称为「哈代-拉马努金数」。",
-    source: "Hardy-Ramanujan Number, 1729",
+      "数学家哈代去医院看望拉马努金，说自己坐的出租车号码 1729 没什么意思。拉马努金马上回答，这个数很有意思：能用两种方法写成两个正整数的立方之和的数里，它是最小的。1³+12³ 等于 1729，9³+10³ 也等于 1729。人们后来把这类数叫作“出租车数”。",
+    source: "Hardy, Ramanujan: Twelve Lectures on Subjects Suggested by His Life and Work (1940)",
     tags: ["数论", "拉马努金"],
-    url: "/mathematics/mathematicians/ramanujan",
+    url: "/mathematics/dialogues/ramanujan-hardy",
   },
   {
     id: "four-color-theorem-computer",
-    title: "世界上第一个「人类无法独立验证」的数学证明，是用计算机完成的",
+    title: "给地图上色只要四种颜色，靠计算机才证明",
     detail:
-      "1976 年，阿佩尔与哈肯证明四色定理时，将问题归结为 1936 种构型，逐一由计算机检验，耗时超过千小时。这是数学史上第一个无法靠人工逐步检查来验证的证明，引发了「计算机辅助证明是否算真正的证明」的哲学争论。",
-    source: "Appel & Haken (1976)",
+      "给地图上色，让相邻的国家颜色不同，四种颜色总是够用。这个猜想提出于 1852 年，直到 1976 年，阿佩尔和哈肯才用计算机运行约 1200 小时，检查了一千多种情形，完成证明。没有人能逐步手工核对，数学家为此争论了很久。2005 年，另一位研究者用程序严格复核了整个证明。",
+    source:
+      "Appel & Haken, Illinois Journal of Mathematics 21 (1977); Gonthier, Notices of the AMS 55 (2008): 1382–1393",
     tags: ["图论", "四色定理", "计算机辅助"],
     url: "/mathematics/theorems/four-color-theorem",
   },
   {
     id: "euler-identity",
-    title: "e^(iπ) + 1 = 0：五个最重要的数学常数，竟然藏在一个等式里",
+    title: "一个短短的等式，连起了五个重要的数",
     detail:
-      "欧拉恒等式把 e（自然对数底）、i（虚数单位）、π（圆周率）、1 和 0 联系在同一个等式中。1988 年《数学智林》读者票选，它被评为数学史上最美的公式。",
-    source: "Euler's identity: e^(iπ) + 1 = 0",
+      "e^(iπ) + 1 = 0 里有五个数：0 和 1，圆周率 π，与增长有关的 e，还有平方等于负一的 i。它们来自算术、几何和代数，却正好组成一个等式。1988 年，一份数学杂志请读者给 24 条定理打分，1990 年公布结果，它排在“最美”的第一位。",
+    source:
+      "Wells, “Are these the most beautiful?”, The Mathematical Intelligencer 12 (1990): 37–41",
     tags: ["欧拉", "复数", "π"],
     url: "/mathematics/theorems/euler-identity",
   },
   {
     id: "weierstrass-function",
-    title: "一条处处连续却处处不可微的曲线——数学家曾以为这不可能存在",
+    title: "有一条线，处处连着，却处处都是尖角",
     detail:
-      "19 世纪大多数数学家认为，连续曲线总该「在某些点上」有切线。1872 年魏尔斯特拉斯给出反例：他构造的函数在每一点都连续，却在每一点都没有导数，图像像一个无限自相似的分形。这彻底震惊了当时的数学界。",
-    source: "Weierstrass (1872)",
+      "普通的曲线放大以后，每一小段都接近直线。十九世纪的许多数学家以为，连续的曲线总归在大多数地方是这样。1872 年，魏尔斯特拉斯写出一条曲线，它没有任何断开的地方，可是无论放大多少倍，仍然全是锯齿，在哪一点都画不出切线。",
+    source:
+      "Weierstrass, lecture to the Königliche Akademie der Wissenschaften, Berlin (18 July 1872)",
     tags: ["实分析", "分形", "连续性"],
     url: "/mathematics/concepts/continuity",
   },
   {
     id: "hilbert-hotel-paradox",
-    title: "一家住满客人的无穷大酒店，仍然可以再容纳无穷多新客",
+    title: "住满客人的无穷旅馆，还能再住进新客人",
     detail:
-      "希尔伯特旅馆有无穷多个房间，全部住满。新来一位客人：只需让每位住客从 n 号房搬到 n+1 号房，1 号房就空出来了。若来了无穷多位新客，让现有客人搬到偶数号房，奇数号房全部空出——无穷集合的算术完全不同于有限集合。",
-    source: "Hilbert (1924–1925 lecture)",
+      "设想一家旅馆有无穷多个房间，全都住满了。来了一位新客人，只要请每位客人搬到下一号房间，1 号就空了出来。来了无穷多位新客人也不怕：请原来的客人都搬到自己房号两倍的房间，所有单号房就空了。数学家希尔伯特在 1920 年代的讲课中用它说明无穷有多特别。",
+    source: "Hilbert, lectures “Über das Unendliche” (Göttingen, 1924–1925)",
     tags: ["无穷", "集合论", "悖论"],
     url: "/mathematics/paradoxes/infinity-hotel",
   },
   {
     id: "gabriels-horn-painters-paradox",
-    title: "有一个形状，可以被油漆填满，却永远无法被油漆涂满它的表面",
+    title: "有一个喇叭，装得满油漆，却刷不完表面",
     detail:
-      "将 y = 1/x（x ≥ 1）的图像绕 x 轴旋转，得到「加百列号角」。它的体积恰好等于 π（有限），但表面积却是无穷大。这意味着你可以往里面灌入有限量的油漆填满它，却没有足够的油漆涂满它的外表面——这就是「画家悖论」。",
-    source: "Torricelli, 17th century; calculus verification",
+      "把曲线 y = 1/x 从 x = 1 开始绕横轴转一圈，得到一个越来越细、无限长的喇叭。算出来，它的体积正好是 π，表面积却是无穷大。似乎用一点油漆就能灌满，却永远刷不完。矛盾只是表面上的：真的油漆有厚度，喇叭细到一定程度，油漆就流不进去了。",
+    source: "Torricelli, De solido hyperbolico acuto (1644)",
     tags: ["微积分", "无穷", "悖论"],
-    url: "/mathematics",
   },
   {
     id: "goldbach-conjecture-unproven",
-    title: "每个大于 2 的偶数都是两个质数之和——这句话提出近 280 年，至今无人证明",
+    title: "小学生能懂的一句话，近三百年没人证明",
     detail:
-      "1742 年哥德巴赫在给欧拉的信中提出此猜想。计算机已验证它对所有小于 4×10^18 的偶数成立，但普遍证明至今是数学最著名的未解难题之一。",
-    source: "Goldbach letter to Euler (1742); verified to 4×10^18",
+      "4=2+2，8=3+5，100=3+97：大于 2 的偶数似乎总能写成两个质数之和。1742 年，哥德巴赫在给欧拉的信里谈到了这类猜想。计算机已经检查到 4×10¹⁸，没有发现例外，可是偶数有无穷多个，检查再多也不算证明。到 2026 年底，它还没有得到公认的证明。",
+    source: "Oliveira e Silva, Herzog & Pardi, Mathematics of Computation 83 (2014): 2033–2060",
     tags: ["数论", "质数", "未解问题"],
     url: "/mathematics/concepts/number-theory",
   },
   {
     id: "pigeonhole-principle-power",
-    title: "伦敦必有两人头发根数完全相同——靠的是鸽巢原理",
+    title: "伦敦一定有两个人，头发的根数完全相同",
     detail:
-      "人类头发数量上限约 20 万根，而伦敦人口超过 900 万。把「人」塞进「头发数量」这个「巢」，必有至少一个数值被多人共享。这个由狄利克雷 1834 年系统阐述的原理，是组合数学最强有力的武器之一。",
-    source: "Dirichlet's box principle (1834)",
+      "一个人的头发通常只有十万根左右，不会超过一百万根，而伦敦有约九百万人。假设每种根数对应一个房间，人比房间多得多，总有两个人要进同一间。不用真的去数，就能肯定这件事。1622 年，法国人勒雷雄的书里已经写过这个关于头发的推理。",
+    source:
+      "Rittaud & Heeffer, “The Pigeonhole Principle, Two Centuries Before Dirichlet”, The Mathematical Intelligencer 36 (2014): 27–29",
     tags: ["组合数学", "鸽巢原理"],
-    url: "/mathematics/concepts/combinatorics",
+    url: "/mathematics/theorems/pigeonhole-principle",
   },
   {
     id: "pi-transcendental",
-    title: "直到 1882 年，人类才终于证明「化圆为方」在逻辑上是不可能的",
+    title: "古希腊的一道画图题，两千多年后证明做不到",
     detail:
-      "林德曼 1882 年证明 π 是超越数——不是任何有理系数多项式的根。这直接推翻了古希腊「仅用圆规直尺作出与给定圆等面积的正方形」的千年梦想，证明此任务在逻辑上永远无法完成。",
-    source: "Lindemann (1882)",
+      "只用圆规和没有刻度的直尺，能不能画出一个正方形，和给定的圆面积一样大？古希腊人就问过这个问题，无数人试过。1882 年，林德曼证明 π 不会是任何整数系数方程的解，而圆规和直尺只能画出这类解当中的一部分，所以这样的正方形永远画不出来。",
+    source: "Lindemann, “Ueber die Zahl π”, Mathematische Annalen 20 (1882): 213–225",
     tags: ["π", "超越数", "几何"],
-    url: "/mathematics/concepts/number-theory",
+    url: "/mathematics/concepts/euclidean-geometry",
   },
   {
     id: "collatz-conjecture",
-    title: "一个小学生能理解的数列规则，难倒了全世界所有数学家",
+    title: "偶数减半，奇数乘三加一，最后总会到 1 吗？",
     detail:
-      "柯拉兹猜想：取任意正整数，若为偶数除以 2，若为奇数乘 3 加 1，不断重复，最终总会到达 1。计算机已验证到 2.36×10^21，从未例外，但没有人能证明它对所有正整数成立。数学家保罗·爱多士曾说：「数学还没准备好面对这类问题。」",
-    source: "Collatz conjecture; verified to 2.36×10^21",
+      "随便选一个正整数，是偶数就除以 2，是奇数就乘 3 再加 1，一直重复。从 6 开始，得到 3、10、5、16、8、4、2、1。计算机已经检查了 2⁷¹（约 2.4×10²¹）以内的所有数，最后都回到 1。可是没人能证明永远如此，到 2026 年底仍然没有公认的证明。",
+    source: "Barina, The Journal of Supercomputing 81 (2025): 810",
     tags: ["数论", "未解问题", "序列"],
     url: "/mathematics/concepts/number-theory",
   },
   {
     id: "benford-law",
-    title: "在真实数据中，约 30% 的数字以「1」开头，而不是你以为的 11%",
+    title: "真实的数据里，约三成的数以 1 开头",
     detail:
-      "本福特定律：在大量自然产生的数据（人口、股价、河流长度……）里，首位数字是 1 的频率约为 30.1%，是 9 的频率的 6 倍多。这个规律稳健到可以用来检测财务造假——伪造数据的人往往不知道要模拟这个分布。",
-    source: "Newcomb (1881); Benford (1938)",
+      "看看河流长度、城市人口这类数据的第一位数字，1 约占 30%，9 不到 5%，并不是人人平分。原因之一是，一个数从 1 开头变成 2 开头要增长一倍，从 9 开头变成 1 开头只要增长约一成，所以停留在 1 的时间最长。查账的人有时用它寻找可疑的数字。",
+    source:
+      "Newcomb (1881); Benford, Proceedings of the American Philosophical Society 78 (1938): 551–572",
     tags: ["统计", "概率", "数据科学"],
     url: "/mathematics/concepts/statistics",
   },
   {
     id: "monty-hall-problem",
-    title: "你选了一扇门，主持人打开另一扇空门——换门，你的胜率会从 1/3 变成 2/3",
+    title: "三扇门选一扇，主持人开门后该不该换？",
     detail:
-      "蒙提·霍尔问题：三扇门背后一辆车、两只羊。你选一扇后，知情主持人打开一扇羊门。此时换门获奖概率是 2/3，不换仅 1/3。这个结论 1990 年发表后，数千读者（含数学博士）写信怒斥答案错误，但电脑模拟一遍遍证明它是对的。",
-    source: "Selvin (1975); vos Savant (1990)",
+      "一扇门后有汽车，两扇门后是羊。你选了一扇，知道答案的主持人打开另一扇有羊的门，问你换不换。换了能赢的机会是三分之二，不换只有三分之一。因为你第一次多半选错，而主持人已经替你排除了另一个错的。1990 年杂志登出答案后，上万人写信来，多数说它错了。",
+    source:
+      "Selvin, The American Statistician 29 (1975); vos Savant, Parade (1990); Tierney, The New York Times (21 July 1991)",
     tags: ["概率", "悖论", "博弈论"],
     url: "/mathematics/paradoxes/monty-hall",
   },
   {
     id: "godel-incompleteness",
-    title: "任何足够强的数学系统，都包含既无法证明也无法证伪的命题",
+    title: "有些数学命题，在一套规则里永远证不出对错",
     detail:
-      "1930 年，24 岁的哥德尔得到不完备性定理，次年发表：只要一个公理系统没有矛盾、包含基本算术，而且公理能由机械步骤逐条辨认，其中就总有一些命题，用这个系统既不能证明，也不能否证。这粉碎了希尔伯特「把全部数学建立在完备公理体系上」的梦想，是 20 世纪最深刻的逻辑发现。",
-    source: "Gödel (1931)",
+      "二十世纪初，希尔伯特希望找到一套规则，能判断所有数学命题的对错。1930 年，24 岁的哥德尔证明这办不到。只要一套规则没有矛盾，又能处理普通的加法和乘法，而且每条公理都能一步步辨认，就一定有些命题，用它既证明不了，也推翻不了。",
+    source: "Gödel, Monatshefte für Mathematik und Physik 38 (1931): 173–198",
     tags: ["逻辑", "公理系统", "哥德尔"],
     url: "/mathematics/theorems/godel-incompleteness",
+  },
+  {
+    id: "millennium-proofs-2026",
+    title: "2026 年，三道百万美元难题有了机器核对的证明",
+    detail:
+      "2026 年 9 月到 12 月，纳维—斯托克斯问题、黎曼猜想和 BSD 猜想先后公布了证明，每一步都由计算机按逻辑规则检查。黎曼猜想的那一份约有 1700 万行代码，还没有人完全读懂。到年底，三份都没有在学术期刊上发表，每题一百万美元的奖金也没有颁发。",
+    source: "Clay Mathematics Institute, “Millennium Prize Problems Update” (23 December 2026)",
+    tags: ["黎曼猜想", "形式化证明", "人工智能"],
+    url: "/mathematics/frontier/machine-checked-millennium-proofs",
+  },
+  {
+    id: "friends-have-more-friends",
+    title: "平均来说，你的朋友比你有更多朋友",
+    detail:
+      "1991 年，社会学家费尔德指出了这个规律。朋友很多的人，会出现在许多人的朋友名单里；朋友很少的人，很少被数到。所以在大家的朋友名单里，受欢迎的人总是占得更多，平均数就被拉高了。看到别人都比自己热闹，有一部分只是计算方式造成的。",
+    source:
+      "Feld, “Why Your Friends Have More Friends Than You Do”, American Journal of Sociology 96 (1991): 1464–1477",
+    tags: ["网络", "平均数", "社交"],
+    url: "/mathematics/paradoxes/whose-friends-have-more-friends",
+  },
+  {
+    id: "a4-paper-square-root-of-two",
+    title: "A4 纸对折以后，形状还和原来一样",
+    detail:
+      "把 A4 纸沿长边对折，得到的 A5 纸只是变小了，长和宽的比例没有变。要做到这一点，长边必须是短边的 √2 倍，约 1.414 倍，别的比例都不行。所以复印时把 A4 缩小成 A5，四周不会多出空白。最大的 A0 纸面积是一平方米，A4 是它的十六分之一。",
+    source: "ISO 216:2007, Writing paper and certain classes of printed matter",
+    tags: ["根号二", "比例", "纸张"],
+    url: "/mathematics/concepts/the-half-sheet-that-keeps-its-shape",
   },
 ];

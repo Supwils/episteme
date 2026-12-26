@@ -59,6 +59,11 @@
     "e": "《血字的研究》墙上确实有五个字母，侦探给出的解释却未必是真的。用这条线索区分现实断言、小说里成立的事，以及读者为什么会为虚构情节紧张。",
     "d": "literature"
   },
+  "/literature/narrative-basics/frankenstein-stories-inside-letters": {
+    "t": "《弗兰肯斯坦》里，怪物的话经过了几个人才传到我们这里",
+    "e": "怪物对弗兰肯斯坦讲述身世，弗兰肯斯坦转述给船长，船长写信寄给姐姐。拆开这层层相套的讲述，再比较 1818 年与 1831 年两个版本，看看同一个故事改动了什么。",
+    "d": "literature"
+  },
   "/literature/narrative-basics/kafka-metamorphosis-apartment-doors": {
     "t": "《变形记》里，格里高尔的门怎么变成由别人来开？",
     "e": "格里高尔起初习惯自己把门锁好，后来只能躺在暗处等家人打开通往客厅的门。卡夫卡通过几次开门和关门，写出他在家庭中的位置怎样改变。",
@@ -102,6 +107,11 @@
   "/literature/poetics-and-form/bai-juyi-three-pauses-on-the-river": {
     "t": "《琵琶行》里，弦停了三回，谁在等谁？",
     "e": "江上有人问话，船中乐声忽停。随后一曲弹到半途，又静了片刻。等到真的曲终，白居易却写起别的船。沿着八十八句诗，看三处安静怎样把话从一个人手里递给另一个。",
+    "d": "literature"
+  },
+  "/literature/poetics-and-form/basho-frog-seventeen-sounds": {
+    "t": "芭蕉的青蛙只有十七个音，它是怎样跳进水里的",
+    "e": "古池、青蛙、水声，芭蕉的这首俳句短得一口气就能念完。数一数它的音，找到中间的停顿，再看它在连句里的位置，以及译者为什么对青蛙的数目也有分歧。",
     "d": "literature"
   },
   "/literature/poetics-and-form/dolls-house-two-letters": {
@@ -262,6 +272,11 @@
   "/literature/world-traditions/chinese-narrative-tradition": {
     "t": "汉语叙事传统",
     "e": "1791 年北京萃文书屋用木活字排出一百二十回《红楼梦》，此前书以八十回抄本在庙市流通。从《史记》的纪传拼接到章回刻本，再到后四十回作者之争，都是可核对的版本事件。",
+    "d": "literature"
+  },
+  "/literature/world-traditions/dream-of-red-chamber-two-texts": {
+    "t": "林黛玉的眼睛有多种写法，读《红楼梦》该看哪一种",
+    "e": "同一句描写黛玉的话，在各个旧本里写法不同。从这一句出发，比较带脂砚斋批语的八十回抄本与 1791、1792 年的一百二十回印本，再看后四十回还争论什么。",
     "d": "literature"
   },
   "/literature/world-traditions/east-and-southeast-asian-modern": {

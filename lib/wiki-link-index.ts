@@ -13,6 +13,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   S8结构增长张力: "/cosmology/knowledge-base/宇宙学前沿--S8结构增长张力",
   SETI地外文明搜寻: "/cosmology/knowledge-base/系外行星--SETI地外文明搜寻",
   X射线天文学: "/cosmology/knowledge-base/宇宙学观测--X射线天文学",
+  "a-canon-you-can-sing-backwards": "/arts/media/a-canon-you-can-sing-backwards",
   "a-childs-sock-in-twelve-stripes":
     "/anthropology/material-culture/a-childs-sock-in-twelve-stripes",
   "a-million-pagodas-and-one-missing-scroll":
@@ -237,6 +238,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   axolotl: "/life-science/species/axolotl",
   ayer: "/philosophy/thinkers/ayer",
   ayurveda: "/medicine/traditions/ayurveda",
+  "azande-granary-and-witchcraft": "/anthropology/culture-and-method/azande-granary-and-witchcraft",
   "b-f-skinner": "/psychology/theorists/b-f-skinner",
   "b-trees-and-lsm-trees": "/computer-science/concepts/b-trees-and-lsm-trees",
   backtracking: "/computer-science/algorithms/backtracking",
@@ -265,10 +267,12 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "barriers-to-proving-p-vs-np": "/computer-science/theory/barriers-to-proving-p-vs-np",
   "bartlett-1932": "/psychology/experiments/bartlett-1932",
   "barton-1950-steroid-conformation": "/chemistry/milestones/barton-1950-steroid-conformation",
+  "basho-frog-seventeen-sounds": "/literature/poetics-and-form/basho-frog-seventeen-sounds",
   "basic-income-vs-job-guarantee": "/economics/debates/basic-income-vs-job-guarantee",
   "battery-performance-safety-and-circularity":
     "/chemistry/concepts/battery-performance-safety-and-circularity",
   baudrillard: "/philosophy/thinkers/baudrillard",
+  "bauhaus-workshops-and-schools": "/arts/aesthetics/bauhaus-workshops-and-schools",
   "bayes-theorem": "/mathematics/theorems/bayes-theorem",
   "bayesian-inference": "/mathematics/concepts/bayesian-inference",
   "bayesian-modeling-psychology": "/psychology/methods/bayesian-modeling-psychology",
@@ -276,6 +280,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   beauty: "/philosophy/concepts/beauty",
   "beck-tube-map-loses-distance": "/arts/aesthetics/beck-tube-map-loses-distance",
   "bee-dances-over-water": "/life-science/knowledge-base/进化专题--bee-dances-over-water",
+  "beethoven-fifth-four-notes": "/arts/media/beethoven-fifth-four-notes",
   "behavioral-economics-daily": "/economics/knowledge-base/behavioral-economics-daily",
   "behavioral-economics-school": "/economics/schools/behavioral-economics-school",
   "behavioral-economics-theory": "/economics/theories/behavioral-economics-theory",
@@ -644,6 +649,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "complexity-philosophy": "/philosophy/concepts/complexity-philosophy",
   "composition-balance": "/arts/foundations/composition-balance",
   "compound-climate-risks": "/earth-science/climate-risks/compound-climate-risks",
+  "compound-interest-and-the-rule-of-72":
+    "/economics/concepts/compound-interest-and-the-rule-of-72",
   "comprehensive-school-is-a-design":
     "/education/comparison-and-policy/comprehensive-school-is-a-design",
   "compressed-air-plant-energy-beyond-the-motor":
@@ -816,6 +823,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
     psychology: "/psychology/theorists/daniel-kahneman",
   },
   dao: "/philosophy/concepts/dao",
+  "daoist-jiao-ritual-altar": "/religion/religion-foundations/daoist-jiao-ritual-altar",
   "dark-matter-debate": "/cosmology/dialogues/dark-matter-debate",
   "dark-matter-direct-detection": {
     cosmology: "/cosmology/knowledge-base/宇宙学前沿--dark-matter-direct-detection",
@@ -992,12 +1000,15 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "drawing-and-sketching": "/arts/media/drawing-and-sketching",
   "dream-analysis-technique": "/psychology/experiments/dream-analysis-technique",
   "dream-interpretation": "/psychology/phenomena/dream-interpretation",
+  "dream-of-red-chamber-two-texts": "/literature/world-traditions/dream-of-red-chamber-two-texts",
   "dresden-codex-venus-table": "/human-history/source-analyses/dresden-codex-venus-table",
   "dretske-1970-zebra": "/philosophy/experiments/dretske-1970-zebra",
   "drug-development": "/medicine/concepts/drug-development",
   "du-fu-stone-moat-night-voices": "/literature/poetics-and-form/du-fu-stone-moat-night-voices",
   dualism: "/philosophy/isms/dualism",
   "duck-curve": "/engineering/energy/duck-curve",
+  "dudley-and-stephens-1884-lifeboat": "/law/judgment-analyses/dudley-and-stephens-1884-lifeboat",
+  "dujiangyan-divides-the-river": "/engineering/civil/dujiangyan-divides-the-river",
   "dunhuang-diamond-sutra-dedications":
     "/religion/texts-and-canons/dunhuang-diamond-sutra-dedications",
   "dunhuang-manuscripts-source-analysis":
@@ -1069,6 +1080,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
     "/universe-physics/knowledge-base/原子物理--electron-orbitals-quantum-numbers",
   electronegativity: "/chemistry/concepts/electronegativity",
   "elements-of-crime": "/law/criminal-and-procedure/elements-of-crime",
+  "elevator-safety-brake": "/engineering/machines/elevator-safety-brake",
   "elgamal-1985": "/computer-science/theory/elgamal-1985",
   "elinor-ostrom": "/economics/economists/elinor-ostrom",
   "elixir-sulfanilamide-1937": "/medicine/events/elixir-sulfanilamide-1937",
@@ -1317,6 +1329,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "francis-fukuyama": "/political-science/thinkers/francis-fukuyama",
   "franck-hertz-experiment": "/universe-physics/knowledge-base/原子物理--franck-hertz-experiment",
   "franco-modigliani": "/economics/economists/franco-modigliani",
+  "frankenstein-stories-inside-letters":
+    "/literature/narrative-basics/frankenstein-stories-inside-letters",
   "frankfurt-cases": "/philosophy/experiments/frankfurt-cases",
   franklin: "/life-science/scientists/franklin",
   "franklin-wilkins": "/life-science/dialogues/franklin-wilkins",
@@ -1346,6 +1360,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "friedman-kaldor-monetarism": "/economics/dialogues/friedman-kaldor-monetarism",
   "friedrich-hayek": "/economics/economists/friedrich-hayek",
   "fritz-haber": "/chemistry/figures/fritz-haber",
+  "from-billiard-balls-to-fluid-equations":
+    "/mathematics/frontier/from-billiard-balls-to-fluid-equations",
   "fubini-order-of-integration-casebook":
     "/mathematics/concepts/fubini-order-of-integration-casebook",
   "fujisaki-okamoto-pointcheval-stern-2001":
@@ -1373,6 +1389,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "galois-theory": "/mathematics/concepts/galois-theory",
   "game-theory": "/mathematics/concepts/game-theory",
   "game-theory-basics": "/economics/theories/game-theory-basics",
+  "gamelan-paired-tuning": "/arts/traditions/gamelan-paired-tuning",
   "games-and-interactive-media": "/arts/media/games-and-interactive-media",
   "gamma-ray-bursts": "/cosmology/knowledge-base/多信使天文学--gamma-ray-bursts",
   "garbage-collection": "/computer-science/concepts/garbage-collection",
@@ -1430,6 +1447,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "gfs-2003": "/computer-science/systems/gfs-2003",
   "ghana-2012-pink-sheet-petition":
     "/political-science/institutions/ghana-2012-pink-sheet-petition",
+  "gideon-1963-the-pencil-petition": "/law/judgment-analyses/gideon-1963-the-pencil-petition",
   "giffen-goods": "/economics/concepts/giffen-goods",
   "gift-and-reciprocity": "/anthropology/kinship-and-exchange/gift-and-reciprocity",
   "gilbert-lewis": "/chemistry/figures/gilbert-lewis",
@@ -1449,6 +1467,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "global-south-sociology": "/sociology/frontier/global-south-sociology",
   "glomar-challenger-1968-dsdp": "/earth-science/event-analyses/glomar-challenger-1968-dsdp",
   "glp1-incretin-obesity": "/medicine/frontier/glp1-incretin-obesity",
+  "gobekli-tepe-before-farming":
+    "/anthropology/prehistory-and-archaeology/gobekli-tepe-before-farming",
   "godden-baddeley-1975": "/psychology/experiments/godden-baddeley-1975",
   godel: "/mathematics/mathematicians/godel",
   "godel-incompleteness": "/mathematics/theorems/godel-incompleteness",
@@ -1468,15 +1488,18 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "good-coins-in-a-counterfeiters-purse":
     "/philosophy/concepts/good-coins-in-a-counterfeiters-purse",
   goodall: "/life-science/scientists/goodall",
+  "goodharts-law": "/economics/concepts/goodharts-law",
   "goodman-grue": "/philosophy/experiments/goodman-grue",
   gorgias: "/philosophy/thinkers/gorgias",
   "gorgias-dialogue": "/philosophy/dialogues/gorgias-dialogue",
   "gorilla-invisibility": "/psychology/experiments/gorilla-invisibility",
   "goryeo-canon-as-woodblocks": "/religion/texts-and-canons/goryeo-canon-as-woodblocks",
+  "gothic-cathedral-flying-buttress": "/arts/architecture/gothic-cathedral-flying-buttress",
   gould: "/life-science/scientists/gould",
   "gould-dawkins": "/life-science/dialogues/gould-dawkins",
   "gp-thomson-electron-diffraction":
     "/universe-physics/knowledge-base/量子物理--gp-thomson-electron-diffraction",
+  "gps-four-satellites-and-a-clock": "/engineering/machines/gps-four-satellites-and-a-clock",
   "gpu-and-parallel-computing": "/computer-science/concepts/gpu-and-parallel-computing",
   "grace-hopper": "/computer-science/pioneers/grace-hopper",
   "gradient-boosting": "/computer-science/algorithms/gradient-boosting",
@@ -1518,9 +1541,11 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   groupthink: "/psychology/phenomena/groupthink",
   "growth-diagnostics": "/economics/concepts/growth-diagnostics",
   grypania: "/life-science/species/grypania",
+  "guernica-from-photograph-to-mural": "/arts/aesthetics/guernica-from-photograph-to-mural",
   "guido-van-rossum": "/computer-science/pioneers/guido-van-rossum",
   "gullah-sweetgrass-basket-materials":
     "/anthropology/material-culture/gullah-sweetgrass-basket-materials",
+  "guqin-tablature-tells-fingers-not-notes": "/arts/media/guqin-tablature-tells-fingers-not-notes",
   "gutenberg-1914-core-mantle-boundary":
     "/earth-science/event-analyses/gutenberg-1914-core-mantle-boundary",
   gw150914: "/cosmology/knowledge-base/多信使天文学--gw150914",
@@ -1635,6 +1660,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
     "/medicine/public-health/how-a-checkbox-changed-maternal-mortality-records",
   "how-a-download-resumes-at-the-right-byte":
     "/computer-science/systems/how-a-download-resumes-at-the-right-byte",
+  "how-a-film-cut-makes-you-fill-the-gap":
+    "/arts/foundations/how-a-film-cut-makes-you-fill-the-gap",
   "how-a-location-trace-is-matched-to-roads":
     "/computer-science/algorithms/how-a-location-trace-is-matched-to-roads",
   "how-a-long-list-feels-short-to-the-browser":
@@ -1761,6 +1788,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   imperialism: "/political-science/isms/imperialism",
   "implementation-science-health-policy":
     "/medicine/public-health/implementation-science-health-policy",
+  "impressionist-exhibition-1874": "/arts/traditions/impressionist-exhibition-1874",
   "in-depth-interviews": "/sociology/methods/in-depth-interviews",
   "inca-all-tocapu-tunic": "/arts/traditions/inca-all-tocapu-tunic",
   "incidence-and-prevalence": "/medicine/concepts/incidence-and-prevalence",
@@ -1827,6 +1855,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   insomnia: "/psychology/disorders/insomnia",
   "institutional-economics": "/economics/theories/institutional-economics",
   "institutional-school": "/economics/schools/institutional-school",
+  "insurance-shares-the-bad-luck": "/economics/concepts/insurance-shares-the-bad-luck",
   integral: "/mathematics/concepts/integral",
   "intellectual-property": "/law/private-law/intellectual-property",
   "intelligence-and-espionage":
@@ -2004,6 +2033,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "kroto-1985-buckminsterfullerene": "/chemistry/milestones/kroto-1985-buckminsterfullerene",
   "kubernetes-controller-pattern": "/computer-science/systems/kubernetes-controller-pattern",
   "kuiper-belt-oort-cloud": "/cosmology/knowledge-base/太阳系--kuiper-belt-oort-cloud",
+  "kunqu-peony-pavilion-singing": "/arts/media/kunqu-peony-pavilion-singing",
   "kwasi-wiredu": "/philosophy/thinkers/kwasi-wiredu",
   "labor-and-employment-law": "/law/private-law/labor-and-employment-law",
   "labor-economics": "/economics/concepts/labor-economics",
@@ -2066,6 +2096,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "learned-helplessness-phenomenon": "/psychology/phenomena/learned-helplessness-phenomenon",
   "learning-analytics-are-inferences":
     "/education/education-technology/learning-analytics-are-inferences",
+  "learning-styles-the-matching-test":
+    "/education/cognition-and-memory/learning-styles-the-matching-test",
   "learning-to-tell-painters-apart":
     "/education/cognition-and-memory/learning-to-tell-painters-apart",
   "learning-to-write-by-reviewing":
@@ -2076,6 +2108,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "lecture-playback-speed": "/education/education-technology/lecture-playback-speed",
   "lederberg-tatum-1946-conjugation":
     "/life-science/knowledge-base/lederberg-tatum-1946-conjugation",
+  "left-handedness": "/psychology/phenomena/left-handedness",
   "legal-persons-acts-liability": "/law/foundations/legal-persons-acts-liability",
   "legal-profession-and-education": "/law/foundations/legal-profession-and-education",
   legalism: "/philosophy/schools/legalism",
@@ -2102,6 +2135,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "lewis-1916-shared-pair": "/chemistry/milestones/lewis-1916-shared-pair",
   lexicography: "/linguistics/words-sentences-meaning/lexicography",
   li: "/philosophy/concepts/li",
+  "liangzhu-jade-and-dams": "/anthropology/prehistory-and-archaeology/liangzhu-jade-and-dams",
   liberalism: "/political-science/isms/liberalism",
   "liberalism-ir": "/political-science/international-relations/liberalism-ir",
   libertarianism: "/political-science/isms/libertarianism",
@@ -2114,6 +2148,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "lidar-remote-sensing-civilizations":
     "/human-history/frontier/lidar-remote-sensing-civilizations",
   "lie-group-lie-algebra": "/mathematics/concepts/lie-group-lie-algebra",
+  "liebeck-1994-hot-coffee": "/law/judgment-analyses/liebeck-1994-hot-coffee",
   "likelihood-ratio": "/medicine/concepts/likelihood-ratio",
   "liking-gap-after-first-conversation":
     "/psychology/phenomena/liking-gap-after-first-conversation",
@@ -2136,6 +2171,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "lisa-feldman-barrett": "/psychology/theorists/lisa-feldman-barrett",
   "lisbon-1755": "/earth-science/events/lisbon-1755",
   "lister-carbolic-1867": "/medicine/events/lister-carbolic-1867",
+  "lithium-ion-battery-rocking-chair": "/engineering/materials/lithium-ion-battery-rocking-chair",
   "liu-hui": "/mathematics/mathematicians/liu-hui",
   "liver-disease": "/medicine/diseases/liver-disease",
   "llm-and-linguistic-theory": "/linguistics/methods-and-frontiers/llm-and-linguistic-theory",
@@ -2158,6 +2194,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "logical-positivism": "/philosophy/schools/logical-positivism",
   "loma-prieta-1989-cypress": "/earth-science/event-analyses/loma-prieta-1989-cypress",
   "london-congestion-charge": "/economics/policy-analyses/london-congestion-charge",
+  "london-sewers-after-the-great-stink": "/engineering/civil/london-sewers-after-the-great-stink",
   "longitudinal-multilevel-models": "/psychology/methods/longitudinal-multilevel-models",
   "longtermism-existential-risk": "/philosophy/frontier/longtermism-existential-risk",
   "loper-bright-chevron-deference-overruled":
@@ -2182,6 +2219,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "luxun-hometown-invitation": "/literature/world-traditions/luxun-hometown-invitation",
   "lyric-is-not-confession": "/literature/poetics-and-form/lyric-is-not-confession",
   "mabo-v-queensland-native-title": "/law/judgment-analyses/mabo-v-queensland-native-title",
+  "machine-checked-millennium-proofs": "/mathematics/frontier/machine-checked-millennium-proofs",
   "machine-learning-overview": "/computer-science/concepts/machine-learning-overview",
   "machine-learning-psychology": "/psychology/methods/machine-learning-psychology",
   "macro-diagnostics-matrix-guide": "/economics/knowledge-base/macro-diagnostics-matrix-guide",
@@ -2622,8 +2660,12 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "paleontology-and-fossils": "/earth-science/concepts/paleontology-and-fossils",
   "paleontology-and-stratigraphy": "/earth-science/concepts/paleontology-and-stratigraphy",
   "palliative-care": "/medicine/ethics/palliative-care",
+  "palsgraf-1928-the-package-on-the-platform":
+    "/law/judgment-analyses/palsgraf-1928-the-package-on-the-platform",
   "pangaea-breakup": "/earth-science/events/pangaea-breakup",
   "panic-disorder": "/psychology/disorders/panic-disorder",
+  "pantheon-dome-gets-lighter-as-it-rises":
+    "/arts/architecture/pantheon-dome-gets-lighter-as-it-rises",
   paradigm: "/philosophy/concepts/paradigm",
   paradox: "/philosophy/concepts/paradox",
   "parallel-algorithms": "/computer-science/algorithms/parallel-algorithms",
@@ -2634,6 +2676,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "parliamentary-presidential": "/political-science/institutions/parliamentary-presidential",
   parmenides: "/philosophy/thinkers/parmenides",
   "parmenides-dialogue": "/philosophy/dialogues/parmenides-dialogue",
+  "parthenon-curved-lines": "/arts/architecture/parthenon-curved-lines",
   "particle-accelerators": "/universe-physics/knowledge-base/粒子物理--particle-accelerators",
   "pascals-wager": "/philosophy/experiments/pascals-wager",
   pasteur: "/life-science/scientists/pasteur",
@@ -2702,6 +2745,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "philosophy-of-time": "/philosophy/concepts/philosophy-of-time",
   "phonemes-and-sound-systems": "/linguistics/sounds-and-signs/phonemes-and-sound-systems",
   "phonetics-and-ipa": "/linguistics/sounds-and-signs/phonetics-and-ipa",
+  "phonics-from-letter-to-sound": "/education/curriculum-and-teaching/phonics-from-letter-to-sound",
   "phonons-lattice-vibrations":
     "/universe-physics/knowledge-base/凝聚态物理--phonons-lattice-vibrations",
   photochemistry: "/chemistry/concepts/photochemistry",
@@ -2726,6 +2770,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
     "/earth-science/event-analyses/pinatubo-eruption-observation-1991",
   "pinyin-typing-and-candidate-paths":
     "/computer-science/algorithms/pinyin-typing-and-candidate-paths",
+  "pisa-2025-hasty-readers": "/education/comparison-and-policy/pisa-2025-hasty-readers",
   "pisa-is-not-civilization": "/education/comparison-and-policy/pisa-is-not-civilization",
   "placebo-deception-and-trust": "/medicine/ethics/placebo-deception-and-trust",
   "placebo-effect": "/psychology/phenomena/placebo-effect",
@@ -2879,6 +2924,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "pytorch-autograd": "/computer-science/systems/pytorch-autograd",
   "q-learning": "/computer-science/algorithms/q-learning",
   qi: "/philosophy/concepts/qi",
+  "qr-code-survives-a-torn-corner": "/computer-science/algorithms/qr-code-survives-a-torn-corner",
   "quadratic-reciprocity": "/mathematics/theorems/quadratic-reciprocity",
   "qualitative-methods-psychology": "/psychology/methods/qualitative-methods-psychology",
   "quantum-algorithms": "/computer-science/frontier/quantum-algorithms",
@@ -3189,6 +3235,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "sherman-film-still-without-a-film": "/arts/media/sherman-film-still-without-a-film",
   "shewhart-control-chart": "/engineering/machines/shewhart-control-chart",
   "ship-of-theseus": "/philosophy/experiments/ship-of-theseus",
+  "shipping-container-changes-the-port":
+    "/engineering/machines/shipping-container-changes-the-port",
   "short-selling": "/economics/concepts/short-selling",
   "shortest-path-dijkstra": "/computer-science/algorithms/shortest-path-dijkstra",
   "should-ai-have-rights": "/philosophy/questions/should-ai-have-rights",
@@ -3382,6 +3430,8 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "sun-yat-sen": "/political-science/thinkers/sun-yat-sen",
   "sunflowers-chrome-yellow-changes": "/arts/methods/sunflowers-chrome-yellow-changes",
   "sunk-cost-fallacy": "/psychology/phenomena/sunk-cost-fallacy",
+  "sunni-and-shia-a-succession-dispute":
+    "/religion/religious-history/sunni-and-shia-a-succession-dispute",
   "super-kamiokande-1998-atmospheric":
     "/universe-physics/knowledge-base/粒子物理--super-kamiokande-1998-atmospheric",
   superfluidity: "/universe-physics/knowledge-base/凝聚态物理--superfluidity",
@@ -3398,6 +3448,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "survey-public-opinion-measurement":
     "/political-science/methods/survey-public-opinion-measurement",
   "survey-research": "/sociology/methods/survey-research",
+  "survivorship-bias-and-the-bombers": "/mathematics/paradoxes/survivorship-bias-and-the-bombers",
   "sustainable-computing": "/computer-science/frontier/sustainable-computing",
   "svante-arrhenius": "/chemistry/figures/svante-arrhenius",
   "svante-paabo": "/life-science/scientists/svante-paabo",
@@ -3417,6 +3468,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "tacoma-narrows-and-the-textbook-error":
     "/engineering/frontiers/tacoma-narrows-and-the-textbook-error",
   "taft-1952-lfer": "/chemistry/milestones/taft-1952-lfer",
+  "taj-mahal-garden-and-tomb": "/arts/architecture/taj-mahal-garden-and-tomb",
   "tajfel-1971-minimal-group": "/psychology/experiments/tajfel-1971-minimal-group",
   "talcott-parsons": "/sociology/thinkers/talcott-parsons",
   "tallwood-building-returns-after-sway": "/engineering/civil/tallwood-building-returns-after-sway",
@@ -3451,6 +3503,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "textual-criticism": "/literature/theory-and-method/textual-criticism",
   thales: "/philosophy/thinkers/thales",
   "thalidomide-tragedy": "/medicine/events/thalidomide-tragedy",
+  "the-birthday-problem": "/mathematics/concepts/the-birthday-problem",
   "the-cost-of-training-an-apprentice":
     "/education/comparison-and-policy/the-cost-of-training-an-apprentice",
   "the-electoral-college": "/political-science/institutions/the-electoral-college",
@@ -3582,6 +3635,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
     "/psychology/experiments/tversky-kahneman-1973-availability",
   "tversky-kahneman-1974": "/psychology/experiments/tversky-kahneman-1974",
   "tversky-kahneman-1981-framing": "/psychology/experiments/tversky-kahneman-1981-framing",
+  "twelve-bar-blues-and-the-bent-note": "/arts/media/twelve-bar-blues-and-the-bent-note",
   "twenty-splittings-inside-a-red-giant":
     "/cosmology/knowledge-base/恒星物理--twenty-splittings-inside-a-red-giant",
   "twin-earth": "/philosophy/experiments/twin-earth",
@@ -3591,6 +3645,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "two-phase-locking": "/computer-science/concepts/two-phase-locking",
   "two-poverty-measures-and-one-population":
     "/economics/concepts/two-poverty-measures-and-one-population",
+  "two-rhythms-at-once-in-ewe-drumming": "/arts/traditions/two-rhythms-at-once-in-ewe-drumming",
   "two-row-wampum-parallel-lines":
     "/anthropology/comparison-and-ethics/two-row-wampum-parallel-lines",
   "two-ways-to-reckon-fifteen-at-inkawasi":
@@ -3792,6 +3847,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "when-two-scores-differ": "/education/assessment-and-equity/when-two-scores-differ",
   "where-a-migrant-worker-crosses-the-line":
     "/sociology/methods/where-a-migrant-worker-crosses-the-line",
+  "where-money-came-from": "/economics/knowledge-base/where-money-came-from",
   "where-to-put-the-parcel-locker": "/mathematics/concepts/where-to-put-the-parcel-locker",
   "whether-a-good-life-leaves-room-for-an-unhelpful-hobby":
     "/philosophy/questions/whether-a-good-life-leaves-room-for-an-unhelpful-hobby",
@@ -3824,6 +3880,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   "why-a-magnet-falls-slowly-through-copper":
     "/universe-physics/knowledge-base/电磁学--why-a-magnet-falls-slowly-through-copper",
   "why-a-map-can-drop-points": "/computer-science/algorithms/why-a-map-can-drop-points",
+  "why-a-minor-key-sounds-sad": "/arts/media/why-a-minor-key-sounds-sad",
   "why-a-moon-halo-has-a-dark-interior":
     "/universe-physics/knowledge-base/光学--why-a-moon-halo-has-a-dark-interior",
   "why-a-new-road-can-make-every-trip-longer":
@@ -3891,6 +3948,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
     "/earth-science/processes/why-saltwater-moves-upstream-under-a-fresh-river",
   "why-screenshots-and-photos-compress-differently":
     "/computer-science/concepts/why-screenshots-and-photos-compress-differently",
+  "why-shops-charge-9-99": "/economics/concepts/why-shops-charge-9-99",
   "why-silver-tarnish-changes-color": "/chemistry/substances/why-silver-tarnish-changes-color",
   "why-some-made-up-words-sound-round":
     "/linguistics/acquisition-and-mind/why-some-made-up-words-sound-round",
@@ -4227,6 +4285,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   印加帝国: "/human-history/knowledge/美洲--印加帝国",
   印度思想传统: "/human-history/knowledge/古典时期--亚洲--印度思想传统",
   印度文明: "/human-history/knowledge/文明--印度文明",
+  历法与闰月: "/human-history/knowledge/科技史--历法与闰月",
   原初引力波与B模式: "/cosmology/knowledge-base/宇宙学基础--原初引力波与B模式",
   "原子物理--atomic-spectra": "/universe-physics/knowledge-base/原子物理--atomic-spectra",
   "原子物理--bohr-atom-model": "/universe-physics/knowledge-base/原子物理--bohr-atom-model",
@@ -4921,6 +4980,7 @@ export const WIKI_LINK_INDEX: Record<string, WikiLinkTarget> = {
   科学革命: "/human-history/knowledge/事件--科学革命",
   "科技史--信息时代": "/human-history/knowledge/科技史--信息时代",
   "科技史--印刷术": "/human-history/knowledge/科技史--印刷术",
+  "科技史--历法与闰月": "/human-history/knowledge/科技史--历法与闰月",
   "科技史--指南针": "/human-history/knowledge/科技史--指南针",
   "科技史--火药": "/human-history/knowledge/科技史--火药",
   "科技史--电力革命": "/human-history/knowledge/科技史--电力革命",

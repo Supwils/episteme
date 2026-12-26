@@ -64,6 +64,11 @@
     "e": "交错体积题在练习时拖低正确率，却在一周后的同类新题上提高成绩。用两项原始实验辨认练习顺序、反馈时点和测验条件怎样改变学习结果。",
     "d": "education"
   },
+  "/education/cognition-and-memory/learning-styles-the-matching-test": {
+    "t": "照着“学习风格”教，怎样才算证明有效",
+    "e": "有人自称听觉型，有人自称视觉型，按类型教会不会学得更好？先画出能够支持这个说法的结果，再看美国一所中学的实测数据和近年的汇总分析。",
+    "d": "education"
+  },
   "/education/cognition-and-memory/learning-to-tell-painters-apart": {
     "t": "怎样认出从未见过的一幅画是谁画的",
     "e": "十二位画家各拿出十幅画，六幅用来熟悉风格，四幅留作测验。换一换展出的顺序，能看出等待和比较各自给学习带来了什么。",
@@ -139,6 +144,11 @@
     "e": "俄亥俄州三所社区学院把学费减免、教材补助和学业顾问放在一起。追踪十六个学期，看看学生是提前毕业，还是原本可能中途退出的人也读到了终点。",
     "d": "education"
   },
+  "/education/comparison-and-policy/pisa-2025-hasty-readers": {
+    "t": "十五岁的学生读得更快了，为什么答对的反而少了",
+    "e": "2026 年 9 月公布的 PISA 2025 里，阅读比数学掉得更多，降得最厉害的还是家境较好的学生。沿着“匆忙的读者”这条线索，看这份报告说明了什么，又有哪些原因说不清。",
+    "d": "education"
+  },
   "/education/comparison-and-policy/pisa-is-not-civilization": {
     "t": "PISA 的分数代表谁",
     "e": "用 PISA 2022 数学公开题、覆盖率和名次区间，读懂一张国际测评表代表的是哪些学生、怎样的表现，以及分数能为政策提供什么。",
@@ -207,6 +217,11 @@
   "/education/curriculum-and-teaching/lesson-study-is-professional-knowledge": {
     "t": "课例研究是专业知识",
     "e": "从五年级的摆实验和分数课出发，看教师如何用预期与作答的差别修改下一课，再比较课堂录像和美国教研组随机研究各能说明什么。",
+    "d": "education"
+  },
+  "/education/curriculum-and-teaching/phonics-from-letter-to-sound": {
+    "t": "只学了 s、a、t、p，孩子怎样读出第一个英文单词",
+    "e": "英国的拼读课从四个字母开始，教孩子把字母变成声音，再连成单词。跟着一堂课看解码怎样教，研究证明了什么、还争论什么，再比较汉字为什么要用另一种学法。",
     "d": "education"
   },
   "/education/curriculum-and-teaching/tracking-and-grouping": {
@@ -301,12 +316,12 @@
   },
   "/education/frontier/covid-learning-loss-is-not-one-curve": {
     "t": "疫情学习损失不是一条曲线",
-    "e": "疫情学习贫困估计与测验赤字不是同一指标。本文区分模拟和观测、比例和标准差、正常增长和追赶，解释2022—2023历史证据及后续恢复需要怎样验证。",
+    "e": "停课让孩子少学了多少？2022 年的“七成儿童读不懂短文”和 2023 年的“落后 0.14 个标准差”说的是两件事。本文分清几种数字，再看到 2026 年为止，哪些地方追回来了。",
     "d": "education"
   },
   "/education/frontier/generative-assessment-after-2022": {
     "t": "生成式模型之后评估还在测什么",
-    "e": "教科文组织 2023 年 9 月发布生成式人工智能指南时，所调查的四百五十多所学校与大学里不到 10% 有正式政策。开放问题是：作业文本可被模型起草之后，试卷与论文还在对什么构念做推断。",
+    "e": "学生可以让聊天机器人写作文，老师还能从作文里看出什么？本文从一篇作业说起，看学校怎样重新安排考试、口试和过程记录，也看检测软件为什么靠不住。",
     "d": "education"
   },
   "/education/frontier/science-of-reading-statutes": {

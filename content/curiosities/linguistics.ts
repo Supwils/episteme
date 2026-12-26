@@ -3,73 +3,74 @@ import type { Curiosity } from "@/lib/curiosities";
 export const LINGUISTICS_CURIOSITIES: Curiosity[] = [
   {
     id: "wug-test-invented-grammar",
-    title: "孩子们会对一只从没见过的「wug」自动加复数",
+    title: "没听过的词，四五岁的孩子也会给它变复数",
     detail:
-      "1958 年，Jean Berko 给学前儿童看一只虚构小兽，说 “This is a wug”，再出示两只问现在有什么。孩子们说 wugs——这个词他们不可能背过，说明语法不是一张单词表，而是可以推广的规则。更妙的是：大人会被不规则词族带跑（把 gling 说成 glang），小孩反而更守规则。",
-    source: "Berko, “The Child’s Learning of English Morphology,” Word (1958)",
+      "1958 年，伯科给孩子看一只画出来的小怪物，说它叫 wug，接着拿出两只，请孩子把话说完：“现在有两只……”多数孩子答 wugs。这个词是她编的，谁也不可能听过。孩子能答出来，说明他们学到的除了一个个单词，还有英语怎样表示“不止一个”的规则。",
+    source: "Berko, “The Child’s Learning of English Morphology”, Word 14 (1958): 150–177",
     tags: ["儿童语言", "形态学"],
     url: "/linguistics/acquisition-and-mind/wug-test-morphology-analysis",
   },
   {
     id: "infant-vot-adults-miss",
-    title: "一两个月大的婴儿，能听见成人已经听不见的语音差别",
+    title: "半岁的婴儿，能分辨大人听不出的外语声音",
     detail:
-      "1971 年 Eimas 等人发现，婴儿对跨越英语 /ba/–/pa/ 边界的嗓音起始时间变化会恢复吮吸，对边界内同样大小的变化却不怎么理睬。后来 Werker 与 Tees 证明：对非母语对立的敏感性会在第一年里收窄——不是耳朵坏了，是经验把侦测资源集中到母语用得上的切割点。",
+      "印地语里有两个听起来都像 t 的音，说英语的成人很难分清。二十世纪八十年代，研究者训练婴儿听到声音变化就转头，发现说英语家庭里六到八个月大的婴儿分得出来，到十至十二个月时，多数已经分不出了。婴儿并没有失去听力，他们在一年里越来越专心听自己周围的语言。",
     source:
-      "Eimas, Siqueland, Jusczyk & Vigorito, Science (1971); Werker & Tees, Infant Behavior and Development (1984)",
+      "Eimas et al., Science 171 (1971); Werker & Tees, Infant Behavior and Development 7 (1984)",
     tags: ["婴儿", "范畴知觉", "语音"],
     url: "/linguistics/acquisition-and-mind/infant-categorical-perception",
   },
   {
     id: "linear-b-was-accounting",
-    title: "线性文字 B 看起来像密码，释读出来却是一份宫殿仓库清单",
+    title: "神秘的古文字读懂以后，满是羊毛和油的账目",
     detail:
-      "克诺索斯泥板上那套「神秘符号」被当成失落文明的密文传了半个世纪。1952 年 Ventris 把它读成希腊语音节文字，内容几乎全是橄榄油、牲畜和人名——不是咒语，是账房。Alice Kober 事先用词尾三连变化证明它有屈折：没有罗塞塔石碑，内部结构也能做科学。",
+      "克里特岛出土的泥板上有一种没人认识的文字。美国学者科伯先看出，有些词只在结尾变化，像有语法的样子。1952 年，英国建筑师文特里斯宣布，它写的是一种古老的希腊语。读出来的内容几乎全是宫殿的记录：有多少只羊，交了多少油，谁领了多少粮食。",
     source: "Ventris & Chadwick, Journal of Hellenic Studies (1953)",
     tags: ["文字释读", "线性文字B"],
     url: "/linguistics/writing-systems/script-decipherment",
   },
   {
     id: "whorf-overclaimed-time",
-    title: "「霍皮人没有时间概念」——沃尔夫说得过了，语料后来打脸",
+    title: "有人说霍皮人的语言里没有时间，后来查明说错了",
     detail:
-      "防火工程师出身的业余语言学家沃尔夫主张，霍皮语缺少直接指称时间的语法，因此其使用者活在另一种时间里。Malotki 1983 年基于大量霍皮语料指出：这门语言有丰富的时间语法与词汇。语言会影响注意，但不给世界观签发「无法思想」的禁令。",
+      "二十世纪三十年代，沃尔夫研究美国原住民的霍皮语，认为里面没有表示时间的词和语法，所以霍皮人对时间的看法和我们完全不同。1983 年，马洛特基出版了一本六百多页的书，收集了大量例句：霍皮人会说昨天、明天，也会数日子。语言会影响注意力，却没有那样大的力量。",
     source: "Malotki, Hopi Time (1983); Whorf, Language, Thought, and Reality (1956)",
     tags: ["语言相对论", "沃尔夫"],
     url: "/linguistics/acquisition-and-mind/language-thought-debate",
   },
   {
     id: "grice-what-you-didnt-say",
-    title: "「一些学生通过了」——你听见的重点，往往是他没说的那半句",
+    title: "听到“有些人通过了”，你为什么会想到有人没过？",
     detail:
-      "逻辑上「一些」兼容「全部」，可你几乎总会听成「一些但不是全部」。格赖斯把这层「没说出口的意思」写成会话含义：合作的说话人本该说更强的词，他没说，你就反推更强的不成立。实验后来发现，儿童反而比成人更「逻辑」——他们更愿意接受那句字面上为真、信息量却不够的话。",
+      "从字面看，全部通过时说“有些人通过了”也没有错。可是我们会想：如果大家都过了，他应该说“全部”。哲学家格赖斯把这种没说出口的意思叫作“会话含义”。2001 年的实验发现，孩子常常觉得“有些长颈鹿有长脖子”说得对，大人里却有很多人反对。",
     source: "Grice, “Logic and Conversation” (1975); Noveck, Cognition (2001)",
     tags: ["语用学", "会话含义"],
     url: "/linguistics/methods-and-frontiers/experimental-pragmatics",
   },
   {
     id: "writing-younger-than-speech",
-    title: "人类说话至少比写字老十倍，文字一开始也不是为了写诗",
+    title: "人类会说话几万年以后，才发明了写字",
     detail:
-      "已知最早成体系文字出现在约五千二百年前的乌鲁克账房：谷物入库、牲畜清点。口语即使按最保守估计也要再往前一个数量级。文学是副产品；文字首先是一项行政技术。",
-    source: "Schmandt-Besserat, Before Writing (1992)",
+      "已知最早的文字，大约五千多年前出现在两河流域的乌鲁克。许多泥板记的是大麦、牲口和工人的口粮，先帮人管账，过了好几百年才用来写诗。人类说话的历史没有留下实物，多数学者认为至少有五万年，也可能长得多。今天仍有许多语言没有通用的文字。",
+    source:
+      "乌鲁克第三期泥板 P005340，楔形文字数字图书馆（CDLI）；Schmandt-Besserat, Before Writing (1992)",
     tags: ["文字起源", "口语"],
     url: "/linguistics/writing-systems/origin-of-writing",
   },
   {
     id: "vot-english-b-not-voiced",
-    title: "英语的「浊音 /b/」，声学上常常根本不浊",
+    title: "说英语的 b 时，声带常常还没有振动",
     detail:
-      "Lisker 与 Abramson 1964 年比较十一种语言的词首塞音，发现清浊不是世界共用的开关：有的语言切负值与短正值，有的切短正值与长送气，泰语三者都用。英语词首的 /b d g/ 经常落在短正值——教科书漫画里「声带一开始就振」的 /b/，在英语里经常是个误会。",
+      "我们习惯说 b 是浊音，声带要振动；p 是清音。1964 年，两位研究者用仪器测量了十一种语言，发现英语词开头的 b，嘴唇张开时声带往往还没动，过了一小会儿才开始。它和 p 的差别主要在等待的时间长短，p 要等得更久。泰语则把这类音分成三种。",
     source: "Lisker & Abramson, “A Cross-Language Study of Voicing in Initial Stops,” Word (1964)",
     tags: ["嗓音起始时间", "语音学"],
     url: "/linguistics/sounds-and-signs/voice-onset-time",
   },
   {
     id: "eskimo-snow-words-hoax",
-    title: "「爱斯基摩人有一百个雪词」是一场被引用链吹大的学术都市传说",
+    title: "“爱斯基摩人有上百个雪字”，这个数字越传越大",
     detail:
-      "博厄斯 1911 年随手举了四个词根，沃尔夫转述时数字开始发胀，到 1980 年代媒体已经报到一百、两百甚至四百——没有一次增长带来新语料。Martin 追回整条引用链，Pullum 把它命名为「伟大的爱斯基摩词汇骗局」。在多式综合语里，「数词」这件事本身就问错了。",
+      "1911 年，人类学家博厄斯只举了四个例子：地上的雪、飘落的雪、随风移动的雪和雪堆。后来的书和报纸互相转抄，数字涨到几十、一百，甚至四百，却没有人去查。而且这类语言能把一整句话的意思接成一个长词，单词的数目可以没有止境，数数本身就没有意义。",
     source:
       "Martin, American Anthropologist (1986); Pullum, The Great Eskimo Vocabulary Hoax (1991)",
     tags: ["语言相对论", "学术传言"],
@@ -77,75 +78,105 @@ export const LINGUISTICS_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "volapuk-proved-conlangs-can-live",
-    title: "第一次「世界语热潮」不是世界语，是词根几乎认不出来的沃拉匹克",
+    title: "比世界语更早，沃拉匹克也曾有几百个社团",
     detail:
-      "1879 至 1880 年，巴登神父施莱尔发布沃拉匹克。到八十年代末有两百多个社团、三届国际大会，1889 年巴黎大会全程用这门人造语开会——随后因语法过难、作者拒绝改革而崩盘。它证明人造语言可以聚集真实的跨国共同体；腾出的位置，很快被柴门霍夫 1887 年的《第一书》接走。",
+      "1880 年前后，德国神父施莱尔发布了自己创造的语言“沃拉匹克”。不到十年，各地成立了两百多个学习社团，1889 年的巴黎大会全程用它发言。可是学习的人嫌语法太难，要求修改，施莱尔坚持自己有最后决定权，团体很快分裂。许多人转而学习 1887 年发表的世界语。",
     source: "Large, The Artificial Language Movement (1985); Zamenhof, Unua Libro (1887)",
     tags: ["人工语言", "世界语", "语言规划"],
     url: "/linguistics/history-typology-society/constructed-languages",
   },
   {
     id: "contact-happens-inside-bilinguals",
-    title: "语言不会在空中对撞——接触发生在双语者的脑子里",
+    title: "英语的常用概念，约四成用的是外来词",
     detail:
-      "Weinreich 1953 年把「干扰」写成两套系统在同一个人头脑里互相施压，而不是谱系树的枝条相撞。Haugen 1950 年证明借词会被本地音系和词法重新分析，不是原样搬运。Haspelmath 与 Tadmor 后来用约 41 种语言、1460 个义项画出借用层级：文化词好借，代词和低位数词难借。",
+      "研究者请专家检查了四十一种语言，每种都比较同样的一千多个基本意思，例如“水”“吃”“桌子”。英语约有四成是历史上从法语等语言借来的，汉语普通话只有百分之一左右，是其中最低的。各种语言都更容易借名词，很少借动词，像“我”“这个”这样的词最难借。",
     source:
-      "Haugen, Language (1950); Weinreich, Languages in Contact (1953); Haspelmath & Tadmor, Loanwords in the World's Languages (2009)",
+      "Haspelmath & Tadmor (eds.), Loanwords in the World's Languages: A Comparative Handbook (De Gruyter Mouton, 2009)",
     tags: ["语言接触", "借词"],
     url: "/linguistics/history-typology-society/language-contact",
   },
   {
     id: "austin-saying-is-doing",
-    title: "「我愿意」不是在报告内心，是在当场把婚姻做出来",
+    title: "有些话一说出口，事情就办成了",
     detail:
-      "奥斯汀 1955 年在哈佛讲「如何以言行事」：有的句子不是描述世界，而是改变权利与义务——命名、承诺、裁决、道歉。塞尔后来把成功条件写成可检查的清单：权限、程序、可识别意图。形式在问「你能把盐递来吗」，听者通常当指令收——字面能力测验当场失效。",
+      "在婚礼上说“我愿意”，并没有描述什么事，说完两个人的关系就改变了。道歉、打赌、命名、宣布开会也是这样。1955 年，哲学家奥斯汀在哈佛讲解了这类句子。它们没有真假，只有成不成功：如果宣布结婚的人没有资格，或者其中一方已婚，说了也不算数。",
     source: "Austin, How to Do Things with Words (1962); Searle, Speech Acts (1969)",
     tags: ["言语行为", "语用学"],
     url: "/linguistics/words-sentences-meaning/pragmatics",
   },
   {
     id: "peterson-barney-vowels-overlap",
-    title: "元音的「身份证」其实对不上号：不同人的 /i/ 会落进别人的 /e/",
+    title: "你说的 i 和别人说的 e，在仪器上可能一样",
     detail:
-      "1952 年 Peterson 与 Barney 让 76 名男女和儿童念十个 /hVd/ 音节，把第一、第二共振峰画成后来到处转载的元音空间图。同一张图已经显示：不同说话人的同一元音，可以落在别人另一个元音的区域内——听者几乎总能听出对方打算发哪个。F1、F2 是有用的描述，不是充分的身份证件。",
+      "1952 年，研究者录下 76 个男人、女人和孩子念十个英语单词，测量每个元音的两个主要频率。画成图以后，不同的元音互相重叠：一个人的某个元音，正好落在另一个人的另一个元音的位置。可是听的人几乎不会听错，因为大脑会根据说话人的嗓音自动调整。",
     source: "Peterson & Barney, Journal of the Acoustical Society of America (1952)",
     tags: ["共振峰", "元音", "声学"],
     url: "/linguistics/sounds-and-signs/acoustic-phonetics",
   },
   {
     id: "hawaiian-school-ban-ninety-years",
-    title: "夏威夷语在学校被禁了九十年；解禁靠的不是语言学家，是学前班游说",
+    title: "夏威夷的学校，约九十年不能用夏威夷语教课",
     detail:
-      "1896 年法律规定英语为所有公私立学校的教学媒介，说夏威夷语的儿童会受罚，禁令延续约九十年。语言巢组织 1983 年成立、1984 年办第一所学校时禁令仍在，游说三年才促成 1986 年解禁。复振的起点是社群自己的政治组织，不是外部专家的建议。",
+      "1896 年的一条法律规定，学校只能用英语教学，说夏威夷语的孩子会受到惩罚。到二十世纪八十年代，会说它的孩子已经只剩几十个。1984 年，几位家长和教师办起全用夏威夷语的幼儿园，那时禁令还没有取消。他们游说了三年，1986 年州议会终于修改法律。",
     source: "Wilson & Kamanā, in Hinton & Hale, The Green Book of Language Revitalization (2001)",
     tags: ["濒危语言", "复振", "夏威夷语"],
     url: "/linguistics/history-typology-society/endangered-language-revitalization",
   },
   {
     id: "labov-fourth-floor",
-    title: "纽约三家百货公司的「四楼」，把 /r/ 的社会分层测成了便宜实验",
+    title: "他到三家商场问路，只为听店员怎样说“四楼”",
     detail:
-      "Labov 走进高档 Saks、中档 Macy's、低价 S. Klein，假装问路套出 fourth floor——一句话里两次词尾 /r/，再假装没听清要对方重复。264 名店员里，至少发一次 /r/ 的比例：Saks 62%，Macy's 51%，S. Klein 20%；每一家内部，仔细重复时 /r/ 都比第一次多。口音不是随便，是可按档次和语体预测的结构。",
+      "1962 年，拉波夫想知道纽约人发不发词尾的 r。他走进高档、中档和廉价的三家百货公司，明知故问，让店员回答 fourth floor，还假装没听清，请人再说一遍。在 264 名店员中，发过 r 的分别占 62%、51% 和 20%。同一个城市里，口音跟着社会地位一起变化。",
     source: "Labov, The Social Stratification of English in New York City (1966)",
     tags: ["拉波夫", "社会分层", "变异"],
     url: "/linguistics/history-typology-society/sociolinguistic-variation",
   },
   {
     id: "stokoe-asl-is-a-language",
-    title: "美国手语被当成「英语搬到手上」，直到有人把它拆成位置、手形和运动",
+    title: "美国手语更接近法国手语，和英国手语差别很大",
     detail:
-      "1960 年 William Stokoe 发表《手语结构》，证明美国手语词项有离散对立，可以按语言学标准分析——不是传情的手势编码。美国手语与英国手语语法不同，反而与法国手语有重要历史联系：国界和口语谱系，对不上手语谱系。",
+      "英美两国都说英语，聋人却很难看懂对方的手语。原因在于 1817 年美国开办第一所聋人学校时，请来了一位法国聋人教师。过去人们以为手语只是比划英语。1960 年，斯多基把手语词拆成手形、位置和动作，证明它像口语一样由小零件组成，有自己的语法。",
     source: "Stokoe, Sign Language Structure (1960)",
     tags: ["手语", "斯托科"],
     url: "/linguistics/sounds-and-signs/sign-language-structure",
   },
   {
     id: "no-primitive-languages",
-    title: "「原始民族语言简单」是十九世纪最好的科学之一——也是彻底错的",
+    title: "科技简单的社会，语言一点也不简单",
     detail:
-      "施莱赫尔 1863 年把孤立—黏着—屈折读成进化阶梯；传教士词表短，就被当成抽象能力缺失。博厄斯 1911 年要求每门语言用自己的范畴来描述；萨丕尔 1921 年一句收束：就语言形式而言，柏拉图与马其顿的猪倌同行。儿童习得母语的时间表在各类型里找不到系统差异——若真有更「简单」的语言，那里的孩子理应学得更快。",
+      "十九世纪，有些学者把语言排成从低级到高级的阶梯。后来的调查推翻了它：许多没有文字的小民族，动词变化比英语复杂得多。1921 年，萨丕尔写道，单看语言的形式，柏拉图和马其顿的牧猪人没有高下之分。孩子们不论学哪种母语，几岁时都能说得流利。",
     source: "Boas, Handbook of American Indian Languages (1911); Sapir, Language (1921)",
     tags: ["语言复杂度", "博厄斯"],
     url: "/linguistics/history-typology-society/primitive-languages-myth",
+  },
+  {
+    id: "silbo-gomero-whistled-spanish",
+    title: "有一座岛上的人，隔着山谷用口哨聊天",
+    detail:
+      "在西班牙加那利群岛的戈梅拉岛，牧羊人把西班牙语变成口哨：不同的元音吹成高低不同的音，辅音变成停顿和滑动。哨音集中在很窄的频率里，比喊叫更容易穿过山谷。2009 年，它被列入联合国教科文组织的非物质文化遗产名录，岛上的孩子在学校里也要学。",
+    source:
+      "UNESCO, Whistled language of the island of La Gomera (Canary Islands), the Silbo Gomero (inscribed 2009)",
+    tags: ["口哨语", "戈梅拉岛", "语音"],
+    url: "/linguistics/sounds-and-signs/how-a-whistle-carries-a-sentence-across-a-valley",
+  },
+  {
+    id: "answers-start-almost-at-once",
+    title: "别人问完话，我们约 0.2 秒内就开口回答",
+    detail:
+      "2009 年，研究者分析了十种语言的日常聊天录像，测量从问完到开始回答隔了多久。每种语言里，最常见的间隔都在 0 到 0.2 秒之间。可是想好一个词再说出口，通常要半秒以上。所以，我们一定是在对方还没说完时，就猜到了问题，并开始准备自己的回答。",
+    source:
+      "Stivers et al., “Universals and cultural variation in turn-taking in conversation”, PNAS 106 (2009): 10587–10592",
+    tags: ["会话", "反应时间", "语用学"],
+    url: "/linguistics/words-sentences-meaning/when-an-answer-starts-before-the-question-ends",
+  },
+  {
+    id: "bouba-kiki-round-and-spiky",
+    title: "“布巴”和“奇奇”，哪个是圆的，哪个带尖角？",
+    detail:
+      "给人看一个圆滚滚的图形和一个带尖角的图形，再播放 bouba 和 kiki 这两个编出来的词。2022 年的研究调查了说二十五种语言的九百多人，约七成把 bouba 配给圆的，把 kiki 配给尖的。不过各种语言的结果并不相同，说普通话的一组就没有明显的偏向。",
+    source:
+      "Ćwiek et al., “The bouba/kiki effect is robust across cultures and writing systems”, Philosophical Transactions of the Royal Society B 377 (2022)",
+    tags: ["语音象征", "跨语言", "感知"],
+    url: "/linguistics/acquisition-and-mind/why-some-made-up-words-sound-round",
   },
 ];

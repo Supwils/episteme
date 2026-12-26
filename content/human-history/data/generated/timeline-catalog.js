@@ -1136,13 +1136,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 950,
     "title": "基辅罗斯兴起",
-    "desc": "基辅罗斯（约882-1240年）是东斯拉夫人建立的第一个大型国家——覆盖了今天的乌克兰、白俄罗斯和俄罗斯西部。882年，维京人（瓦良格人）奥列格从诺夫哥罗德南下夺取基辅，建立了以基辅为...",
+    "desc": "一千多年前，今天的乌克兰、白俄罗斯和俄罗斯西部住着许多东斯拉夫部落。9世纪，来自斯堪的纳维亚的瓦良格人沿着河流南下，他们既做生意，也向当地部落收取贡赋。据12世纪编成的《往年纪事》记载...",
     "era": "medieval",
     "region": "europe",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 960,
@@ -1158,13 +1158,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 985,
     "title": "格陵兰诺斯定居",
-    "desc": "约985年，挪威探险家\"红发\"埃里克因杀人被冰岛放逐，带领约25艘船向西航行到达格陵兰。他在那里建立了两个定居点——东定居点和西定居点。格陵兰的名字（Greenland，绿色之地）可能...",
+    "desc": "10世纪末，“红发”埃里克在冰岛卷入仇杀，被判流放三年。他向西航行，考察了格陵兰的西南海岸。流放结束以后，他回到冰岛招募移民。约985年，二十多艘船跟随他出发，据中世纪冰岛文献记载，只...",
     "era": "medieval",
     "region": "americas",
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 5
   },
   {
     "year": 1000,
@@ -1180,13 +1180,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1000,
     "title": "维京人到北美",
-    "desc": "约1000年，北欧维京人莱夫·埃里克森率船队抵达北美纽芬兰兰塞奥兹牧场（L'Anse aux Meadows）——比哥伦布1492年早约500年。萨迦文献记录从格陵兰向西航行，遇见\"文...",
+    "desc": "两部冰岛萨迦讲到，约1000年前后，格陵兰的北欧人继续向西航行。他们先经过多石的海岸和有森林的海岸，最后到达一片长着野葡萄的地方，并把它称为文兰。《格陵兰人萨迦》说带队的是莱夫·埃里克...",
     "era": "medieval",
     "region": "americas",
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 5
   },
   {
     "year": 1054,
@@ -1246,13 +1246,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1100,
     "title": "卡霍基亚城市群",
-    "desc": "公元1050至1200年，密西西比河畔（今伊利诺伊）的卡霍基亚是前哥伦布北美最大城市——峰值人口约1至2万，超过同期伦敦。僧侣墩占地约5公顷、高30米，为北美最大土筑金字塔；周边120...",
+    "desc": "今天的美国圣路易斯市对岸，有一片长满青草的巨大土墩。约1050年，这里的人口迅速增加，玉米田、木屋和广场连成一座城市。考古学家称它为卡霍基亚。城市最兴盛的时间大约在1100年前后，多数...",
     "era": "medieval",
     "region": "americas",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 6
   },
   {
     "year": 1113,
@@ -1268,24 +1268,24 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1185,
     "title": "镰仓幕府",
-    "desc": "1185年，源赖朝在击败平氏家族后建立了日本第一个幕府——镰仓幕府。\"幕府\"原意是军事统帅的营帐——它标志着天皇成为名义上的元首，而实际权力转移到武士阶层手中。这一政治结构持续了约70...",
+    "desc": "1180年，武士首领源赖朝起兵反对掌握朝政的平氏，并以东部的镰仓作为据点。1185年，源氏在坛之浦海战中消灭平氏。同年，朝廷允许他向各地派出守护和地头，前者负责军事和治安，后者管理庄园...",
     "era": "medieval",
     "region": "asia",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1200,
     "title": "波利尼西亚远航",
-    "desc": "约1200至1300年，波利尼西亚航海者完成人类史上最壮举之一：从萨摩亚、汤加向外扩散至新西兰（约1250至1300）、夏威夷（约1200年第二波）、复活节岛（约1200）及查塔姆群岛...",
+    "desc": "约公元前800年，航海者的后代已经在萨摩亚一带定居。此后将近两千年，他们没有向更远的东方大规模移民。2011年，研究者重新筛选了1434个放射性碳年代，得到一份较短的时间表。按这份结果...",
     "era": "medieval",
     "region": "oceania",
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 6
   },
   {
     "year": 1206,
@@ -1334,13 +1334,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1271,
     "title": "元朝建立",
-    "desc": "1271年，忽必烈汗改国号为\"大元\"——建立元朝（1271-1368年）。元朝是中国历史上第一个由非汉族建立的统一王朝。忽必烈建立了大都（今天的北京）作为首都——马可·波罗描述这座城市...",
+    "desc": "1260年，忽必烈继承蒙古汗位，随后与弟弟阿里不哥争夺权力。他在中国北方已有多年的治理经验，身边也有许多汉人谋士。1271年，他采用“大元”作为国号，这个名称取自《易经》。他把都城建在...",
     "era": "medieval",
     "region": "asia",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 5
   },
   {
     "year": 1279,
@@ -1367,13 +1367,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1300,
     "title": "基尔瓦海贸繁荣",
-    "desc": "约13至16世纪，今坦桑尼亚海岸的基尔瓦是印度洋贸易网络西端枢纽，控制黄金、象牙、奴隶与印度洋商品的转口。阿拉伯与波斯商人定居，与非洲班图人融合形成斯瓦希里文化——伊斯兰信仰、斯瓦希里...",
+    "desc": "基尔瓦位于今天坦桑尼亚南部海岸的一座小岛上。11世纪以前，这里主要是渔村。大约在1070年前后，一个信奉伊斯兰教的王朝在这里兴起，并开始铸造铜币。14世纪初，城市达到最繁荣的阶段，据估...",
     "era": "medieval",
     "region": "africa",
     "cat": "economy",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 6
   },
   {
     "year": 1325,
@@ -1466,13 +1466,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1438,
     "title": "印加帝国建立",
-    "desc": "印加帝国（约1438-1533年）从库斯科山谷开始扩张，最终控制了从哥伦比亚到智利的广大地区——约4000公里长、面积约200万平方公里、人口约1200万。印加帝国是前哥伦布时代美洲最...",
+    "desc": "印加人原来只控制今天秘鲁南部的库斯科山谷。15世纪，他们通过战争、联姻和谈判迅速扩张。到16世纪初，帝国从今天的哥伦比亚南部延伸到智利中部，南北约4000公里。西班牙人记录的王室传说称...",
     "era": "medieval",
     "region": "americas",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 5
   },
   {
     "year": 1440,
@@ -1510,13 +1510,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1494,
     "title": "托尔德西里亚斯条约",
-    "desc": "1494年6月7日，西班牙和葡萄牙在托尔德西里亚斯签署了《托尔德西里亚斯条约》——在大西洋上画了一条线（约西经46°），线以东的新发现归葡萄牙、线以西归西班牙。1506年，教皇尤利乌斯...",
+    "desc": "1493年，哥伦布返回欧洲，西班牙和葡萄牙立即争论新土地应当归谁。西班牙国王得到教皇亚历山大六世的支持。教皇在诏书中划出一条线，规定亚速尔群岛和佛得角群岛以西约100里格以外归西班牙。...",
     "era": "earlyModern",
     "region": "global",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1500,
@@ -1543,13 +1543,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1500,
     "title": "达芬奇创作",
-    "desc": "列奥纳多·达芬奇（1452-1519年）是文艺复兴时期最伟大的天才——他的作品集中体现了那个时代的创造精神。约1503年，他开始创作《蒙娜丽莎》——可能是佛罗伦萨商人之妻丽莎·盖拉尔迪...",
+    "desc": "约1503年，列奥纳多·达·芬奇在佛罗伦萨开始画《蒙娜丽莎》。画中人通常被认为是丝绸商人弗朗切斯科·德尔·焦孔多的妻子丽莎·盖拉尔迪尼。2005年，海德堡大学图书馆发现了一条写于150...",
     "era": "earlyModern",
     "region": "europe",
     "cat": "culture",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 4
+    "detailPageCount": 6
   },
   {
     "year": 1517,
@@ -1587,13 +1587,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1519,
     "title": "阿兹特克灭亡",
-    "desc": "1519年，西班牙征服者埃尔南·科尔特斯率领约600名士兵、16匹马和几门大炮登陆墨西哥海岸。两年后，拥有数百万人口的阿兹特克帝国灭亡了。科尔特斯的成功有三个关键因素：阿兹特克的附庸国...",
+    "desc": "1519年，埃尔南·科尔特斯带着几百名西班牙人登陆墨西哥海岸。他遇到的墨西卡人，也就是后来常说的阿兹特克人，以特诺奇提特兰为中心，向许多城邦收取贡赋。一些城邦长期与他们敌对。特拉斯卡拉...",
     "era": "earlyModern",
     "region": "americas",
     "cat": "military",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1526,
@@ -1609,13 +1609,13 @@ export const TIMELINE_EVENT_CATALOG = [
   {
     "year": 1526,
     "title": "莫卧儿帝国",
-    "desc": "1526年，中亚征服者巴布尔在帕尼帕特战役中击败德里苏丹国，建立了莫卧儿帝国。\"莫卧儿\"是\"蒙古\"的波斯语变体——巴布尔是帖木儿和成吉思汗的后裔。莫卧儿帝国统治印度约300年，建造了泰...",
+    "desc": "1526年4月，中亚王子巴布尔在德里以北的帕尼帕特迎战苏丹易卜拉欣·洛迪。各种记载说，巴布尔只有约1.2万至1.5万人，对方的兵力至少多出一倍。他把几百辆大车连在一起作为屏障，在后面安...",
     "era": "earlyModern",
     "region": "asia",
     "cat": "politics",
     "source": "map",
     "hasDetail": true,
-    "detailPageCount": 3
+    "detailPageCount": 6
   },
   {
     "year": 1533,

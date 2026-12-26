@@ -3,9 +3,9 @@ import type { Curiosity } from "@/lib/curiosities";
 export const LITERATURE_CURIOSITIES: Curiosity[] = [
   {
     id: "homer-may-be-a-tradition",
-    title: "荷马也许不是一个人，而是一套可以当场唱下去的传统",
+    title: "荷马史诗，可能是许多代歌手唱出来的",
     detail:
-      "「荷马问题」问的是：两部史诗是一位作者写的，还是许多代歌手的累积？帕里发现套语系统规模太大、位置太整齐，只可能在口头传统里长成。荷马首先是节日上被缝起来的歌，不必先想象一位在灯下改定全稿的诗人。",
+      "《伊利亚特》里，阿基琉斯常被称作“捷足的”，哪怕他正坐着不动。二十世纪三十年代，学者帕里发现，史诗里有大量这样的现成短语，每一种都正好填满诗行的一段。歌手边唱边编，靠的就是它们。所以，两部史诗很可能来自长期的口头演唱，后来才写成文字。",
     source:
       "Parry, “Studies in the Epic Technique of Oral Verse-Making” (1930); Lord, The Singer of Tales (1960)",
     tags: ["荷马", "口头传统", "帕里"],
@@ -13,9 +13,9 @@ export const LITERATURE_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "copyright-term-looks-like-a-plot",
-    title: "版权保护期长得像一出阴谋，其实是一条写进制定法的算术",
+    title: "最早的米老鼠动画，等了 95 年才能自由使用",
     detail:
-      "美国对 1978 年以前发表的作品，经 1998 年《索尼·波诺版权期限延长法》之后，最长可保护发表后九十五年。1928 年的《威利号蒸汽船》因此拖到 2024 年元旦才进入美国公有领域；后来的米老鼠造型与商标并不一起到期。看起来像有人在幕后续命，对得上的是国会改过的数字。",
+      "《威利号蒸汽船》1928 年在纽约首映。按当时的法律，它的版权本来早就该到期，后来美国国会几次延长期限，1998 年又加了 20 年，发表后的保护期最长达到 95 年。2024 年 1 月 1 日，这部短片终于可以自由使用。后来画的米老鼠和米老鼠商标，仍然受到保护。",
     source:
       "Copyright Term Extension Act, Pub. L. 105-298 (1998); Duke Center for the Study of the Public Domain",
     tags: ["版权", "公有领域", "米老鼠"],
@@ -23,100 +23,105 @@ export const LITERATURE_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "distant-reading-unread-novels",
-    title: "十九世纪英国小说大约三万到六万部——没有人读过全部，也不会有人读完",
+    title: "十九世纪的英国小说有几万部，没有人能读完",
     detail:
-      "莫雷蒂 2000 年把这件事写成方法：世界文学首先是规模问题，细读盯着的是课表里那一小块。绝大多数出版过的书从未进入批评记忆，他称之为「文学的屠宰场」。远读要看见的是波浪，不是宣布计算机已经替你读完了世界上所有的书。",
-    source: "Moretti, “Conjectures on World Literature”, New Left Review (Jan–Feb 2000)",
+      "2000 年，学者莫雷蒂说，十九世纪的英国小说有三万部，也许五六万部，谁也不清楚。今天还常被阅读的大约只有两百部，不到百分之一。于是他提出“远读”：先统计书名、体裁和出版年份，看清几万部小说总体上怎样变化，再决定细读哪一本。",
+    source:
+      "Moretti, “Conjectures on World Literature”, New Left Review 1 (2000); “The Slaughterhouse of Literature”, Modern Language Quarterly 61 (2000)",
     tags: ["远读", "莫雷蒂", "数字人文"],
     url: "/literature/contemporary-edges/distant-reading",
   },
   {
     id: "oral-older-than-novels",
-    title: "小说再古老，也追不上瓦舍里那场还没散的书",
+    title: "九百多年前的开封，天天有人去听三国故事",
     detail:
-      "瓦特 1957 年把英语 novel 钉在笛福、理查逊、菲尔丁身上，那是一部课堂常用的文学史，不是世界年表。孟元老记下北宋汴京勾栏「不以风雨寒暑，诸棚看人，日日如是」——听众跟踪的是当场讲到哪一步。口头编织比长篇印本老得多，也从未被印本取消。",
-    source: "孟元老《东京梦华录》卷五；Watt, The Rise of the Novel (1957)",
+      "孟元老年轻时住在北宋都城，晚年写书回忆那里的生活。他记下了城里的娱乐场所“瓦子”：霍四究专门讲三国，尹常卖专门讲五代，不管刮风下雨，天天都有人来看。那时，《三国演义》这部小说还没有出现，要再过两三百年才会写成。",
+    source: "孟元老《东京梦华录》卷五〈京瓦伎艺〉（序作于 1147 年）",
     tags: ["口头讲述", "小说", "说书"],
     url: "/literature/narrative-basics/oral-storytelling",
   },
   {
     id: "translation-is-rewriting",
-    title: "翻译不是「背叛原文」的罪名，而是另写一本受保护的书",
+    title: "严复译书，把作者改成了书里的“他”",
     detail:
-      "1886 年伯尔尼公约把译本写成原作之外的另一份作品；严复自己也说《天演论》「题曰达恉，不云笔译」。林纾不识外文，与口译者合作写成文言《茶花女》，进入汉语阅读史的仍是这份改写。玻璃窗擦不干净，因为本来就没有那扇窗。",
-    source: "《伯尔尼公约》第 2 条第 3 款（1886）；严复《天演论·译例言》（1898）",
+      "赫胥黎的原文用“我”的口气，从自己写作的房间窗口谈起。1898 年，严复把它译成《天演论》，第一句却是“赫胥黎独处一室之中”，像在讲别人的故事。他还加进许多自己的议论，并坦白说这种译法叫“达恉”，也就是传达大意，请后来的人不要照着学。",
+    source:
+      "严复《天演论·译例言》与《导言一·察变》（1898）；Huxley, Evolution and Ethics: Prolegomena (1894)",
     tags: ["翻译", "改写", "严复"],
     url: "/literature/reading-and-reception/translation-as-rewriting",
   },
   {
     id: "dead-sea-isaiah-thousand-years",
-    title: "库姆兰一卷《以赛亚书》，把学堂用的希伯来抄本一下子提前了约一千年",
+    title: "山洞里的一卷书，比已知的抄本早了约一千年",
     detail:
-      "1947 年牧人在死海西北岸取出 1QIsaᵃ，古文书学多放在公元前二世纪；此前完整核对本主要是十一世纪初的列宁格勒抄本一类马索拉本。更早并不自动等于「更正确」：同一洞穴里的耶利米残卷，还证明希腊短本在公元前已有希伯来底本。一部作品，原来是许多份同时流通的皮。",
-    source: "Tov, Textual Criticism of the Hebrew Bible; 库姆兰 1QIsaᵃ",
+      "1947 年，牧羊人在死海附近的山洞里发现了一批古卷，其中一卷是几乎完整的《以赛亚书》，长七米多，抄写于公元前二世纪前后。在这以前，人们能看到的完整希伯来文本，大约抄于公元十世纪以后。两者相隔千年，内容大体一致，也有许多字词不同。",
+    source:
+      "以色列博物馆《以赛亚大卷》（1QIsaᵃ）藏品说明；Tov, Textual Criticism of the Hebrew Bible",
     tags: ["文本考据", "死海古卷", "以赛亚"],
     url: "/literature/theory-and-method/textual-criticism",
   },
   {
     id: "no-first-novel-to-crown",
-    title: "世界上没有一部可以加冕的「第一部长篇小说」",
+    title: "世界上第一部长篇小说是哪一部？",
     detail:
-      "英语课表常从 1719 年的《鲁滨孙》数起；马德里的《堂吉诃德》却已在 1605 与 1615 年上市；汉语「小说」在《汉书·艺文志》里首先是街谈巷语的目录分类。年份可以对质，「谁发明了小说」不能。形式跟着书坊、杂志和课表走，不是矿物自己长出晶型。",
-    source: "Watt, The Rise of the Novel (1957); 塞万提斯《堂吉诃德》马德里印本（1605 / 1615）",
+      "英国文学课常从 1719 年的《鲁滨孙漂流记》讲起，西班牙人会提到 1605 年的《堂吉诃德》，日本的《源氏物语》则写于十一世纪初。答案取决于怎样定义“小说”。汉代的《汉书·艺文志》里已经有“小说家”这一类，指的却是收集街头传闻的人。",
+    source:
+      "Watt, The Rise of the Novel (1957)；《汉书·艺文志》；塞万提斯《堂吉诃德》马德里印本（1605 / 1615）",
     tags: ["小说", "文类", "瓦特"],
     url: "/literature/poetics-and-form/novel-as-a-form",
   },
   {
     id: "avdo-wedding-twelve-thousand-lines",
-    title: "一位不识字的歌手，几天里口述出一万二千行「同一首歌」",
+    title: "一位不识字的歌手，口述了一万二千多行的诗",
     detail:
-      "1935 年 7 月，阿夫多·梅杰多维奇在比耶洛波列把《斯迈拉吉奇·梅霍的婚礼》拉到 12,311 行；同一传统里更短的印本只有两千余行。他用熟悉的场景模块当场加长，不是在背一份打印稿。口头史诗的「同一首歌」，是可识别的故事骨架，不是逐字相同的文本。",
-    source: "哈佛帕里特藏 PN6840；Lord, The Singer of Tales (1960)",
+      "1935 年 7 月，在今天的黑山，歌手阿夫多用几天时间口述了一首关于婚礼的史诗，助手逐行记录。这首歌他是听别人念歌本学来的，那个本子只有两千多行。他边讲边扩展，加进盔甲、马匹、宴会和旅途的描写。对他来说，讲得长短不同，仍然是同一首歌。",
+    source: "Lord, The Singer of Tales (1960)；哈佛大学米尔曼·帕里特藏第 6840 号",
     tags: ["口头史诗", "帕里", "洛德"],
     url: "/literature/narrative-basics/oral-storytelling",
   },
   {
     id: "putonghua-cannot-fill-pingze",
-    title: "用普通话填平仄表，「白」「国」「石」「十」会坐错格子",
+    title: "用普通话念唐诗，有些字的声调会对不上",
     detail:
-      "近体的平与仄是中古调类：平为一类，上、去、入为仄。普通话没有入声，这批字在北京音里常被派进阴平或阳平，听起来像平，在谱上仍是仄。格律数的是韵书位置，不是今天的阴平阳平——失败点通常不在「够不够古雅」，而在一张已从北京音里抽走的格子。",
+      "唐诗的格律把字分成平声和仄声。“白”“国”“石”“十”在唐代都是短促的入声，属于仄声。后来北京话里的入声消失了，这几个字变成了第二声，听起来像平声。所以，用普通话检查古诗，会误以为诗人写错了。粤语里，这些字今天仍有短促的收尾。",
     source: "王力《诗词格律》（中华书局，1977 年第二版）；王力《汉语诗律学》（新知识出版社，1958）",
     tags: ["平仄", "入声", "近体"],
     url: "/literature/poetics-and-form/meter-and-the-line",
   },
   {
     id: "comiket-started-with-thirty-two-circles",
-    title: "第一届 Comic Market 只有三十二个圈子、大约七百人",
+    title: "日本最大的漫画同人展，第一届只有约七百人",
     detail:
-      "1975 年 12 月 21 日，批评同人团体「迷宫'75」在东京虎之门日本消防会馆开会；主办方后来公布的数字是 32 个圈子、参加者约 700 人。同人志在此之前已经存在，这一天提供的是以买卖印刷本为中心、不把专业嘉宾放在主位的场地。规模后来膨胀，制定法并没有在门口发许可证。",
-    source: "Comic Market 筹备会公布的第一届（1975 年 12 月 21 日）圈数与人数",
+      "1975 年 12 月 21 日，几位漫画爱好者在东京借了一间会议室，举办第一届 Comic Market。来摆摊的有 32 个小团体，到场的估计有七百人，大约九成是喜欢少女漫画的中学女生。大家出售自己画、自己印的小册子。后来，它发展到一天就有十多万人参加。",
+    source:
+      "明治大学米泽嘉博纪念图书馆 Comic Market 展览资料（2019）；《コミックマーケット40周年史》",
     tags: ["同人", "Comic Market", "二次创作"],
     url: "/literature/reading-and-reception/fandom-and-secondary-creation",
   },
   {
     id: "eliza-was-not-listening",
-    title: "ELIZA 听起来像在做心理咨询，其实只是把你的词嵌进问句送回来",
+    title: "1966 年的聊天程序，让人以为它真的在听",
     detail:
-      "魏泽鲍姆 1966 年在《美国计算机学会通讯》介绍这个程序：DOCTOR 脚本按关键词做句式变换，并不理解用户。十年后他记下有人要求回避，以便「私下」对机器说话。流畅的第一人称是语法位置，不是藏在参数里的叙述者——后来的大模型把规模做大了，这一条机制差别并没有被取消。",
+      "魏泽鲍姆写的程序 ELIZA 会模仿心理医生。你说“我很难过”，它就找出关键词，套进句子反问你为什么难过。它完全不懂意思，却有人认真地向它倾诉。魏泽鲍姆后来回忆，他的秘书明明看着他写出这个程序，聊了几句后还是请他离开房间。",
     source:
-      "Weizenbaum, “ELIZA—A Computer Program for the Study of Natural Language Communication between Man and Machine”, CACM 9(1) (1966)",
+      "Weizenbaum, “ELIZA”, Communications of the ACM 9(1) (1966); Computer Power and Human Reason (1976)",
     tags: ["ELIZA", "生成文本", "作者"],
     url: "/literature/contemporary-edges/generated-text-and-authorship",
   },
   {
     id: "aladdin-is-an-orphan-story",
-    title: "欧洲人最熟的阿拉丁，并不在加朗起译的那份叙利亚写本里",
+    title: "阿拉丁的故事，是在巴黎加进《一千零一夜》的",
     detail:
-      "法国国家图书馆 Arabe 3609–3611 大约写到第二百八十二夜，在「卡马尔·扎曼」中途断开。1709 年阿勒颇的汉纳·迪亚布在巴黎给加朗讲了灯的故事和阿里巴巴，它们才进入后几卷法译本。马赫迪把这份写本当成相对同质的核心；「孤儿故事」证明的是编译史，不是九世纪残页上已经有灯神。",
+      "法国人加朗翻译《一千零一夜》时，手里的阿拉伯文抄本只写到第 282 夜。1709 年，他在巴黎认识了来自叙利亚阿勒颇的年轻人迪亚布，听他讲了神灯和阿里巴巴的故事，便写进后面几卷。全书最有名的两个故事，在那部旧抄本里都找不到。",
     source: "Galland 日记（1709）；Mahdi, The Thousand and One Nights 校勘本（Brill, 1984–1994）",
     tags: ["一千零一夜", "加朗", "写本"],
     url: "/literature/world-traditions/arabic-persian-narrative",
   },
   {
     id: "fiction-is-not-lying",
-    title: "小说写失火，你不会去告作者造谣——虚构不是一次不诚实的断言",
+    title: "小说家写了没发生过的事，为什么不算撒谎？",
     detail:
-      "塞尔 1975 年主张小说家是在假装断言，而不是在欺骗。沃尔顿 1990 年把作品写成假装游戏里的道具：文本规定该想象什么，树桩约定成熊，附近有树桩，游戏里就有一只熊。柯勒律治那句「自愿暂停怀疑」是诗人谈超自然题材的写作安排，不是实验室测出来的认知机制。",
+      "撒谎的人想让你相信假话。小说家和读者却都知道这是一场游戏。哲学家沃尔顿打过一个比方：两个孩子约好把树桩当成熊，树林里每多一个树桩，游戏里就多一头熊。小说的文字也像这样的树桩，它规定读者应当想象什么，并没有要求你相信它真的发生过。",
     source:
       "Searle, “The Logical Status of Fictional Discourse”, New Literary History 6(2) (1975); Walton, Mimesis as Make-Believe (Harvard, 1990)",
     tags: ["虚构", "假装", "塞尔"],
@@ -124,18 +129,18 @@ export const LITERATURE_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "todorov-named-narratology",
-    title: "「叙事学」是 1969 年的学科命名，不是发现了故事的周期律",
+    title: "“叙事学”这个词，1969 年才出现",
     detail:
-      "托多罗夫在《十日谈的语法》里使用 narratologie，并把这本书归入一门「还不存在的科学」。材料是薄伽丘一百则短篇，选它是因为情节短、行动比心理更占位置。把一份针对《十日谈》的语法升级成人类叙事宪法，是后来的教学便利，不是该书已经完成的证明。",
+      "人类讲了几千年故事，专门研究故事怎样构成的学科却很年轻。1969 年，托多罗夫分析《十日谈》里的短篇，把人物当作名词，把行动当作动词，像分析句子一样分析情节。他在书中给这门研究起名“叙事学”，并说这是一门还不存在的科学。",
     source: "Todorov, Grammaire du Décaméron (Mouton, 1969)",
     tags: ["叙事学", "托多罗夫", "十日谈"],
     url: "/literature/theory-and-method/narratology",
   },
   {
     id: "hamlet-q1-theres-the-point",
-    title: "「生存还是毁灭」在第一四开本里，写成的是「I there's the point」",
+    title: "“生存还是毁灭”，有一个版本写得不一样",
     detail:
-      "1603 年伦敦刊行的《哈姆雷特》第一四开本作 To be, or not to be, I there's the point；1623 年对开本才收成 that is the Question。演员当时拿到的通常是窄纸卷，只抄自己的台词和两三字提示，全本在提词本里。把后来书店里的「莎士比亚全集」写成创作现场，是用库存去回填演出史。",
+      "1603 年最早印出的《哈姆雷特》里，这句名言的后半句是“I there's the point”，大意是“对，关键就在这里”。1623 年的版本才印着大家熟悉的“that is the question”。最早的印本大约只有后来的一半长。它的文字从哪里来，至今仍有争论，有人认为是演员凭记忆写的。",
     source:
       "Hamlet Q1 (London, 1603); First Folio (1623); Palfrey & Stern, Shakespeare in Parts (Oxford, 2007)",
     tags: ["莎士比亚", "四开本", "剧本"],
@@ -143,12 +148,40 @@ export const LITERATURE_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "propp-only-one-hundred-tales",
-    title: "普罗普的三十一种功能，样本是一百则俄罗斯魔法故事，不是一切故事的骨架",
+    title: "一百个俄罗斯童话，情节可以拆成 31 种动作",
     detail:
-      "1928 年《故事形态学》分析阿法纳西耶夫集里的一百则魔法故事：可变的是谁来执行，相对稳定的是功能在情节里的位置。英语世界要等到 1958 年译本才广泛读到。把这套格子套到史诗、章回或游戏，是平移分析工具，不是发现它们「其实已经是普罗普」。",
+      "1928 年，普罗普比较了一百则俄罗斯魔法故事。送主人公宝物的可以是老人，也可以是一匹马，可是“得到宝物”这一步总在差不多的位置。他一共列出 31 种这样的步骤，每个故事只用到其中一部分，先后次序却基本不变。这个结论只来自魔法故事，换成别的故事就要重新检验。",
     source:
       "Propp, Морфология сказки (Academia, 1928); English trans. Morphology of the Folktale (Indiana University Press, 1958)",
     tags: ["普罗普", "形态学", "民间故事"],
     url: "/literature/theory-and-method/narratology",
+  },
+  {
+    id: "frankenstein-wrapped-in-letters",
+    title: "《弗兰肯斯坦》里，怪物的话转了三次手",
+    detail:
+      "整本小说写成一位船长寄给姐姐的信。怪物把身世讲给制造他的维克多，维克多几年后讲给船长，船长每晚凭记忆写下来，维克多还亲自修改过笔记。所以，读者看到的怪物自述已经转了好几道。1818 年初版印出时，封面上也没有写作者是谁。",
+    source: "Mary Shelley, Frankenstein; or, The Modern Prometheus (London, 1818)",
+    tags: ["弗兰肯斯坦", "玛丽·雪莱", "叙述者"],
+    url: "/literature/narrative-basics/frankenstein-stories-inside-letters",
+  },
+  {
+    id: "basho-frog-one-or-many",
+    title: "芭蕉的名句里，跳进池塘的是一只青蛙吗？",
+    detail:
+      "1686 年，松尾芭蕉写下一首只有十七个音的诗：古老的池塘，青蛙跳进去，水的声音。日语的名词不分单数和复数，原诗没有说明有几只。译成英语却必须选择。多数译者写了一只，因为一声水响更显得安静；早期译者小泉八云写的却是好几只。",
+    source:
+      "松尾芭蕉，《春之日》（1686）；Sato, One Hundred Frogs: From Renga to Haiku to English (Weatherhill, 1983)",
+    tags: ["芭蕉", "俳句", "翻译"],
+    url: "/literature/poetics-and-form/basho-frog-seventeen-sounds",
+  },
+  {
+    id: "daiyu-eyes-many-versions",
+    title: "林黛玉的眼睛，在不同的旧本里写法不同",
+    detail:
+      "《红楼梦》早期靠手抄流传。宝玉初见黛玉时的眼睛，有的抄本写“似喜非喜含情目”，有的写“似笑非笑含露目”，有的写“似泣非泣含露目”，还有一本干脆缺了几个字。一种解释是，曹雪芹当时还没有写定这一句，留下了空白，后来的人各自补上。",
+    source: "《红楼梦》第三回甲戌本、己卯本、俄藏本、杨藏本异文",
+    tags: ["红楼梦", "抄本", "林黛玉"],
+    url: "/literature/world-traditions/dream-of-red-chamber-two-texts",
   },
 ];

@@ -43,7 +43,7 @@ export const FORMAL_SCIENCE_DOMAIN_SPINE_PATHS: readonly CuratedLearningPath[] =
     id: "mathematics-prime-frontier-spine",
     scope: "domain-spine",
     title: "从数轴到黎曼猜想",
-    question: "从数轴上的数出发，怎样走到至今无人证明的黎曼猜想？",
+    question: "从数轴上的数出发，怎样走到悬置了一百六十多年的黎曼猜想？",
     steps: [
       {
         nodeId: "mathematics:number-line",

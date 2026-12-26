@@ -154,4 +154,10 @@ export const ECONOMICS_KB_DATA = [
     titleEn: "Understanding Bubbles: Why We Keep Making the Same Mistakes",
     category: "行为经济学应用",
   },
+  {
+    slug: "where-money-came-from",
+    title: "钱是不是从以物易物中产生的",
+    titleEn: "Did Money Grow Out of Barter?",
+    category: "货币金融史",
+  },
 ];

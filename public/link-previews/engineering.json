@@ -19,6 +19,11 @@
     "e": "把同一条公交线的到站记录分别按车次和乘客来算，看看长间隔怎样放大候车时间，以及亚特兰大的校园巴士为什么有时要在端点多停一会儿。",
     "d": "engineering"
   },
+  "/engineering/civil/dujiangyan-divides-the-river": {
+    "t": "都江堰没有拦河大坝，怎样把岷江分成两股",
+    "e": "都江堰靠一道分水堤、一段矮堰和一个二十米宽的山口分配岷江。枯水时多数水流向农田，洪水时多数水和沙石回到外江。本文用实测尺寸算一遍，再分清哪些是秦代的，哪些是后来重修的。",
+    "d": "engineering"
+  },
   "/engineering/civil/falkirk-wheel-balanced-lift": {
     "t": "一艘船驶进水槽，升船机这一头怎么没变重？",
     "e": "福尔柯克轮把水和船一起抬高 24 米。船进来时有多少水从槽口流走？关门时若多留了一厘米的水，转臂走到哪里会最吃力？",
@@ -27,6 +32,11 @@
   "/engineering/civil/high-speed-rail": {
     "t": "高速铁路工程：轨道、受流与系统集成",
     "e": "高速运行依赖轨道、列车、接触网与列控的配合。在无风且阻力系数近似不变时，克服空气阻力的功率约随速度三次方增长。",
+    "d": "engineering"
+  },
+  "/engineering/civil/london-sewers-after-the-great-stink": {
+    "t": "1858 年伦敦臭得议会开不了会，巴泽尔杰特怎样把污水送走",
+    "e": "巴泽尔杰特在泰晤士河两岸各修几条横向的大下水道，靠每公里几十厘米的坡度让污水自己流走。本文算一算坡度和蛋形断面，再看它对霍乱起了多大作用，以及污水最后去了哪里。",
     "d": "engineering"
   },
   "/engineering/civil/railway-bridge-resonance": {
@@ -191,7 +201,7 @@
   },
   "/engineering/foundations/measurement-and-tolerance": {
     "t": "测量与公差：读数在带内，为什么仍不能直接放行",
-    "e": "公差、测量不确定度和接收规则是三个层次。用温度修正、预算合成、边界判定与孔轴间隙例题，说明显示位数、重复测量与统计公差各能支持什么。",
+    "e": "图纸写着 25 毫米，做出来的零件却没有一根正好是 25。差多少可以接受？量出来的数字又有多可信？从一根轴和一个孔讲起，看工程师怎样同不完美相处。",
     "d": "engineering"
   },
   "/engineering/foundations/pump-acceptance-forensics": {
@@ -464,6 +474,11 @@
     "e": "摩尔定律是 1965 年的经验观察和被产业自我实现的路线图，不是物理定律；“2 纳米”等节点名早已与栅长脱钩，本篇讲到功耗墙与先进封装。",
     "d": "engineering"
   },
+  "/engineering/machines/elevator-safety-brake": {
+    "t": "电梯的钢丝绳断了，轿厢会一直掉下去吗",
+    "e": "1854 年，奥的斯站在升降台上割断绳子，台子只滑下一点就停住。今天的电梯改用限速器和楔块：速度一超限，轿厢就用自己下落的力量夹紧导轨。本文算清配重、制动距离，也核对那段传说。",
+    "d": "engineering"
+  },
   "/engineering/machines/engines-and-turbines": {
     "t": "内燃机与燃气轮机：理想效率、净功与实际油耗",
     "e": "分开四冲程与理想奥托模型、压燃与异常压力上升、指示功与轴功，复算布雷顿压比提高而净功回落的反例；补增压、联合循环、排放和推进任务的适用条件。",
@@ -477,6 +492,11 @@
   "/engineering/machines/four-coats-and-littles-law": {
     "t": "寄存处一小时收了四件外套，平均挂着几件？",
     "e": "四张寄存牌记下了进出时刻。横着算每件大衣挂了多久，竖着算衣架上同时有几件，再用一段掐头去尾的录像检查利特尔定律。",
+    "d": "engineering"
+  },
+  "/engineering/machines/gps-four-satellites-and-a-clock": {
+    "t": "手机定位为什么至少要收到四颗卫星",
+    "e": "卫星定位把时间换算成距离，差十亿分之一秒就差三十厘米。手机的钟不够准，所以要多用一颗卫星来校时。本文手算一个小例子，再算清相对论修正，以及楼群和室内的误差从哪里来。",
     "d": "engineering"
   },
   "/engineering/machines/human-factors-engineering": {
@@ -501,7 +521,7 @@
   },
   "/engineering/machines/reliability-engineering": {
     "t": "可靠性工程：平均多久坏，与任务能否成功是两道题",
-    "e": "用指数与Weibull寿命、可修复可用度、零故障上限及删失数据，分清MTBF、连续任务与恢复服务。更长试验和更多备用，都需要检查过程与独立性假设。",
+    "e": "硬盘的说明书写着平均一百万小时出一次故障，也就是一百多年，可是没有一块硬盘能用一百年。这个数字究竟是什么意思？怎样证明一样东西可靠，又为什么要准备两套？",
     "d": "engineering"
   },
   "/engineering/machines/robotics-systems": {
@@ -512,6 +532,11 @@
   "/engineering/machines/shewhart-control-chart": {
     "t": "休哈特控制图：一张把“该不该动手”写成界限的纸",
     "e": "控制限用来发现过程变化，规格限用来判断产品能否交付。同一条产线可以统计受控却仍在出次品；三倍标准差的虚警率须按监控统计量和判异规则计算。",
+    "d": "engineering"
+  },
+  "/engineering/machines/shipping-container-changes-the-port": {
+    "t": "一只铁箱子怎样改变了港口",
+    "e": "1954 年，一艘货船的十九万多件货要靠人一件件搬。集装箱把它们变成几十次吊装，关键在八个角上的铸件。本文算清装卸的变化，再看经济学家怎样测量它对贸易的影响，又为什么争论。",
     "d": "engineering"
   },
   "/engineering/machines/space-engineering": {
@@ -572,6 +597,11 @@
   "/engineering/materials/food-and-agricultural-engineering": {
     "t": "农业与食品工程：从一粒种子到一顿饭",
     "e": "现代农业是把化石能量转成食物化学能的系统，效率并不高；食品加工首先是保存技术，巴氏杀菌与冷冻挽救了大量生命，“加工”与“超加工”须分开看。",
+    "d": "engineering"
+  },
+  "/engineering/materials/lithium-ion-battery-rocking-chair": {
+    "t": "手机充电时，锂离子在电池里搬到了哪里",
+    "e": "锂离子电池像一把摇椅：充电时锂离子从正极搬到石墨里，用电时再搬回来。本文用一部手机的数字算出搬动的锂只有不到一克，再解释电压从哪里来，电池为什么会老化，又怎样失控起火。",
     "d": "engineering"
   },
   "/engineering/materials/mining-and-extraction": {

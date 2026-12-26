@@ -3,9 +3,9 @@ import type { Curiosity } from "@/lib/curiosities";
 export const EDUCATION_CURIOSITIES: Curiosity[] = [
   {
     id: "star-small-class-not-aide",
-    title: "田纳西把班额做成随机试验：小班有效，加一名助教却几乎不是一回事",
+    title: "缩小班级有用，给大班加一名助教却几乎没用",
     detail:
-      "1985 年起的 STAR 在校内同时开出 13–17 人小班、普通班、普通班加助教。小班在阅读和数学上大约高出 0.15–0.32 个标准差；加助教的优势弱得多。它比较的是三种班额装置，不是「全州缩班」，也不是「多一个大人就等于小班」。",
+      "1985 年，美国田纳西州把刚上学的孩子抽签分到三种班：十几个人的小班，二十多人的普通班，还有配一名全职助教的普通班。几年下来，小班孩子的阅读和数学成绩平均更好，配了助教的大班和普通班却差不多。因为是抽签分班，差别不太可能来自孩子的家庭背景。",
     source:
       "Mosteller, The Future of Children (1995); Krueger, Quarterly Journal of Economics (1999)",
     tags: ["班额", "随机试验"],
@@ -13,9 +13,9 @@ export const EDUCATION_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "perry-iq-faded-adult-table",
-    title: "123 个孩子的学前随机试验，智商回落后，成年表上仍留下痕迹",
+    title: "上过一所幼儿园的孩子，四十年后仍有差别",
     detail:
-      "佩里学前项目组约两年、每天两个半小时，外加家访。智商优势在小学淡出，但到 40 岁仍能在教育、就业与犯罪等结局上看到差异。Heckman 等人把社会回报率重估到大约 7–10%——比宣传口号低，却不是零。样本很小，协议有过妥协，方向与精度是两句话。",
+      "二十世纪六十年代，美国密歇根州的研究者把 123 名贫困家庭的孩子分成两组，一组上高质量的学前班，老师每周还去家访。智商的优势上小学后几年就消失了。可是到了四十岁，上过学前班的一组高中毕业的更多，收入更高，被捕的更少。样本很小，具体差多少并不确定。",
     source:
       "Schweinhart et al., Lifetime Effects (2005); Heckman et al., Journal of Public Economics (2010)",
     tags: ["学前教育", "纵向研究"],
@@ -23,45 +23,46 @@ export const EDUCATION_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "desirable-difficulty-hurts-now",
-    title: "当时觉得更难、分数更差，有时恰恰说明你正在学会",
+    title: "从没练过那个距离，投得反而比专门练的人准",
     detail:
-      "Bjork 把间隔、变化条件、提取练习称为必要难度：练习时的线索不完全等于测验时的线索，当时表现会变差，延迟成绩却可能更好。关键是「必要」——过载、含混、语言不通都只是失败，不是美德。表现不是学习。",
-    source: "Bjork, in Metcalfe & Shimamura, Metacognition (1994)",
+      "1978 年，研究者教八岁孩子把东西投向目标。一组只练三英尺，另一组只练两英尺和四英尺。十二周后都考三英尺，没练过这个距离的孩子平均投得更准。变着花样练，当时更难，却能学会怎样调整力气。心理学家比约克后来把这类情况叫作“必要的困难”。",
+    source:
+      "Kerr & Booth, Perceptual and Motor Skills 46 (1978): 395–401; Bjork, in Metcalfe & Shimamura, Metacognition (1994)",
     tags: ["必要难度", "记忆"],
     url: "/education/cognition-and-memory/desirable-difficulty-is-a-condition",
   },
   {
     id: "pisa-is-not-civilization",
-    title: "PISA 排行榜测的是抽样与量表，不是哪国更文明",
+    title: "PISA 排名，没有算上已经离开学校的孩子",
     detail:
-      "2000 年起 OECD 抽测约十五岁在校生的阅读、数学与科学应用素养。数字是测量产物；「某国文明更高等」不是。排除率、语言版本、学制和补习市场都会移动均值。排名可以当镜子，也可以当国内改革已经写好的棍子。",
-    source: "OECD, PISA 2000 Technical Report (2002)",
+      "PISA 每隔几年请各国的十五岁学生参加同一套测验，比较阅读、数学和科学。它只抽查还在上学的人。2022 年，哥伦比亚的考生只代表当地约 73% 的十五岁孩子，其余的多数已经辍学，或者还在读更低的年级。所以看名次以前，先要看每个国家有多少孩子算在里面。",
+    source: "OECD, PISA 2022 Results (Volume I) (2023)",
     tags: ["PISA", "比较教育"],
     url: "/education/comparison-and-policy/pisa-is-not-civilization",
   },
   {
     id: "spacing-beats-cramming",
-    title: "艾宾浩斯用自己当被试画出遗忘曲线；后来的教训是：分开复习，通常优于一次塞满",
+    title: "他背了多年没有意义的音节，画出遗忘的曲线",
     detail:
-      "1885 年他用无意义音节记录「节省法」。表面想不起来的材料，仍可能让再学习变快。Cepeda、Pashler 等人的综述确认间隔效应：同等时间拆开，通常比集中练习更耐久。当时更熟，只是即时表现。",
+      "十九世纪八十年代，艾宾浩斯拿自己做实验，背诵一串串没有意思的音节，隔一段时间再重新背，看能省下多少工夫。一小时后，省下的已经不到一半，后来忘得越来越慢。后人汇总几百项实验，发现同样的学习时间，分几天用，通常比一次用完记得更久。",
     source: "Ebbinghaus, Über das Gedächtnis (1885); Cepeda et al., Psychological Bulletin (2006)",
     tags: ["间隔效应", "记忆"],
     url: "/education/cognition-and-memory/memory-spacing-and-transfer",
   },
   {
     id: "homework-allocates-evening",
-    title: "家庭作业分配的不是练习量，是谁家里还有可被占用的晚上",
+    title: "小学生作业做得多，成绩不一定更好",
     detail:
-      "Cooper 的综述显示作业与成绩的相关随年级变化，且几乎总把「作业」当成同一种东西。十分钟提取、家长代劳的手抄、为明天考试预演，被平均成一个效应量。题目可以相同，安静房间、带宽和能读题的成人并不相同。",
+      "2006 年，研究者汇总了美国的多项调查，比较学生花在作业上的时间和成绩。在中学，两者有一点关联；在小学，几乎看不出关联。这种调查不能证明作业没用，因为成绩差的孩子可能本来就要做得更久。家里有没有安静的桌子、有没有人能讲题，也会影响结果。",
     source: "Cooper, Robinson & Patall, Review of Educational Research (2006)",
     tags: ["作业", "家庭时间"],
     url: "/education/learning-foundations/homework-allocates-family-time",
   },
   {
     id: "worked-examples-before-struggle",
-    title: "对新手，看懂已解样例往往比过早自己硬做更有效",
+    title: "刚学新题型时，看例题可能比自己硬做更有效",
     detail:
-      "Sweller 与 Cooper 报告样例效应：窗口有限时，同时搜索解法会把工作记忆挤爆。样例把合法步骤外化。Chi 等人补了一刀：成功的学习者会在缺口处说出「为什么这一步合法」——复述步骤不是解释。等你成了熟手，完整样例反而可能变成干扰。",
+      "1985 年，研究者让九年级学生学代数。一组每两题里有一题给出完整解法，另一组全部自己做。看例题的一组学得更快，做后来的同类题时错误也更少。新手自己摸索时，脑子忙着找路，剩不下多少力气去记方法。等到熟练以后，例题的帮助会变小，就该多自己做了。",
     source:
       "Sweller & Cooper, Cognition and Instruction (1985); Chi et al., Cognitive Science (1989)",
     tags: ["样例", "认知负荷"],
@@ -69,38 +70,39 @@ export const EDUCATION_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "learning-styles-lack-evidence",
-    title: "「视觉型 / 听觉型」学习风格，至今几乎拿不出合格的匹配证据",
+    title: "近九成老师相信的“学习风格”，缺少证据",
     detail:
-      "若某种风格处方成立，就必须证明按风格匹配材料优于不匹配。Pashler、McDaniel、Rohrer 与 Bjork 评估文献：当时合格证据几乎没有。偏好可以被尊重，不能当成脑区说明书。失败更常是条件没安排好，不是类型没贴对。",
+      "许多人认为，有人适合用眼睛学，有人适合用耳朵学。要证明它，就得让两类人各用两种方法学，看“对上了”的人是否考得更好。2008 年，四位心理学家检查了已有研究，几乎找不到这样的证据。2020 年的一篇综述却发现，十八个国家的教育工作者里约 89% 相信它。",
     source:
-      "Pashler, McDaniel, Rohrer & Bjork, Psychological Science in the Public Interest (2008)",
+      "Pashler, McDaniel, Rohrer & Bjork, Psychological Science in the Public Interest 9 (2008); Newton & Salvi, Frontiers in Education 5 (2020)",
     tags: ["学习风格", "教学"],
-    url: "/education/learning-foundations/teaching-is-not-pouring",
+    url: "/education/cognition-and-memory/learning-styles-the-matching-test",
   },
   {
     id: "generative-models-break-homework-evidence",
-    title: "生成式模型最先崩掉的，不是「会不会作弊」，是作业还能不能当证据",
+    title: "用聊天机器人练数学，练习更好，考试更差",
     detail:
-      "许多家庭作业的前提是：学生在无人协助下生产文本。流畅段落的边际成本一旦下降，「我会了」的判断会被抬升，却不一定留下可提取的痕迹。教科文组织 2023 年指南把人类主体、包容和教师准备写在采购工具前面——禁令若只落在没有设备的学生身上，公平会倒转。",
-    source: "UNESCO, Guidance for Generative AI in Education and Research (2023)",
+      "2023 年，土耳其一所高中的近千名学生参加实验。能随便问聊天机器人的一组，练习题成绩比别人高 48%；可是收走机器人以后考试，他们比从来没用过的同学低 17%。另一组用的机器人只给提示，不直接说答案，考试成绩就没有明显下降。",
+    source:
+      "Bastani et al., “Generative AI without guardrails can harm learning”, PNAS 122 (2025): e2422633122",
     tags: ["生成式模型", "作业", "证据"],
     url: "/education/education-technology/generative-models-change-conditions",
   },
   {
     id: "shadow-education-follows-the-blueprint",
-    title: "补习不是文明的勤奋本质，是高利害证书外面长出来的市场",
+    title: "学校教什么、考什么，补习班就跟着卖什么",
     detail:
-      "Bray 把学校之外、模仿主流课表的付费教学叫做影子教育：公立考什么，影子卖什么。Stevenson 与 Baker 1992 年把日本课外补习写成分配机制——帮家庭把学校表现兑换成升学位置。禁招牌而不改名额与题型，购买会转入更不透明的渠道。",
+      "研究者把围绕学校课程的收费补习叫作“影子教育”，因为它跟着学校变：学校加一门考试，外面就多一种班。韩国政府每年做调查，2025 年约四分之三的中小学生参加课外付费学习。每月收入最高的家庭里，参加的约有 85%；收入最低的家庭里，只有约 53%。",
     source:
-      "Stevenson & Baker, American Journal of Sociology (1992); Bray, The Shadow Education System (UNESCO IIEP, 1999)",
+      "韩国 2025 年中小学生私教育费调查；Bray, The Shadow Education System (UNESCO IIEP, 1999)",
     tags: ["影子教育", "补习"],
     url: "/education/comparison-and-policy/shadow-education-is-a-market",
   },
   {
     id: "lau-english-only-is-not-equal",
-    title: "只提供英语课、不给语言支持，美国最高法院说这不等于平等教育",
+    title: "课本一样、教室一样，听不懂就不算平等",
     detail:
-      "1974 年 Lau v. Nichols 判定：教学语言可以成为拒绝可懂课程的装置。判决没有规定唯一正确的双语模型；卡明斯后来提醒，操场上能聊天不等于已经能用该语言读科学论证。尽快改用强势语言，短期分数可能上升——因为测验语言与教学语言重合——长期切断的是第一语言和家庭参与。",
+      "二十世纪七十年代初，旧金山约有 1800 名不会英语的华裔学生，和别人坐在同一间教室，却没有得到语言帮助。学区认为大家条件一样，已经很公平。1974 年，美国最高法院一致判定这不行，因为听不懂课的孩子实际上被挡在教育之外。怎样帮助他们，判决留给学区决定。",
     source:
       "Lau v. Nichols, 414 U.S. 563 (1974); Cummins, Bilingualism and Special Education (1984)",
     tags: ["双语教育", "教学语言"],
@@ -108,37 +110,38 @@ export const EDUCATION_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "miller-seven-was-never-a-brain-spec",
-    title: "「七加减二」测的是实验室任务，不是给儿童贴的大脑规格",
+    title: "“人一次只能记住七样东西”，作者本人并没当真",
     detail:
-      "Miller 1956 年写的是成人能同时把握的组块上限，组块本身已经是组织。Baddeley 与 Hitch 1974 年用工作记忆替换短时记忆抽屉：人不但暂存，还在暂存的同时加工。Sweller 把困难拆成材料本身的元素交互，和拙劣呈现带来的额外保持——字号变大消不掉内在负荷，图文拆到两页却会制造外在负荷。",
+      "1956 年，心理学家米勒发现，许多实验的结果都落在七附近，便写了一篇有趣的论文。他在结尾说，这也许只是巧合。他更看重“组块”：把 1949 当作一个年份，四个数字就只占一个位置。后来的实验在防止人们组块以后，测出的数量大约只有四个。",
     source:
-      "Miller, Psychological Review (1956); Baddeley & Hitch (1974); Sweller, Cognitive Science (1988)",
+      "Miller, Psychological Review 63 (1956): 81–97; Cowan, Behavioral and Brain Sciences 24 (2001): 87–114",
     tags: ["工作记忆", "认知负荷"],
     url: "/education/cognition-and-memory/working-memory-and-load",
   },
   {
     id: "campbell-law-washes-the-curriculum",
-    title: "定量指标一旦用来做社会决策，就越容易腐蚀它声称要监控的过程",
+    title: "分数关系到饭碗时，有些老师开始替学生改答案",
     detail:
-      "Campbell 的定律在学校的版本是高利害考试：录取、分班、经费一绑上分数，课程就被收成试卷表面。Koretz 观察到问责测验上的分数上升，常常快于对同一批学生学习的其他测量。升分本身不能证明学会了——近迁移变熟，构念可能已经被洗刷。",
-    source: "Campbell, Evaluation and Program Planning (1979); Koretz, Measuring Up (2008)",
+      "美国亚特兰大曾经用考试成绩决定校长和教师的奖惩，分数年年上升。2011 年，州里的调查报告说，在受查的 56 所学校中，44 所有人作弊，有的老师聚在一起擦掉错误答案。心理学家坎贝尔早在七十年代就提醒：一个数字越被用来做重大决定，就越容易被人扭曲。",
+    source:
+      "Campbell, Evaluation and Program Planning 2 (1979): 67–90；佐治亚州州长特别调查组报告（2011）",
     tags: ["高利害", "洗刷效应"],
     url: "/education/assessment-and-equity/high-stakes-exams-are-institutions",
   },
   {
     id: "oakes-tracking-moves-curriculum",
-    title: "名字叫能力分组，奥克斯走进现场后发现运走的是课程质量",
+    title: "快班和慢班的差别，不只在上课的速度",
     detail:
-      "1985 年 Oakes 的《保持轨道》记录美国中学分流：谁读完整的科学，谁反复做低认知工作单。Gamoran 后来把效应拆成选择（先前成绩不同的人被送进不同轨）和处理（进去之后教学速度和教师预期继续分开）。若低轨更少合格教师、更少实验，分组就在生产它声称只是在发现的差异。",
+      "二十世纪八十年代，奥克斯研究了美国二十多所中学。快班的课更多讨论和思考，慢班的课更强调基本技能和遵守规矩。许多人进入慢班后很难再换出来，因为没有学过的内容越积越多。贫困家庭和少数族裔的孩子，被分到慢班的也更多。她认为，分班除了反映原来的差距，还会让差距继续扩大。",
     source: "Oakes, Keeping Track (1985); Gamoran, American Sociological Review (1992)",
     tags: ["分流", "机会"],
     url: "/education/curriculum-and-teaching/tracking-and-grouping",
   },
   {
     id: "progresa-cash-buys-attendance",
-    title: "墨西哥给穷人发有条件的现金，买到的是到场；学会仍取决于教室里有没有课",
+    title: "墨西哥给穷人发钱，条件是孩子要去上学",
     detail:
-      "1997 年 Progresa（后改名 Oportunidades）把入学与卫生检查写成领钱条件，并用处理组与对照组来评价。Schultz 等人报告就学率上升。现金放松家庭预算约束；若学校距离远、教学语言不通、班额过大，需求侧工具会显得「无效」——测到的可能是供给。",
+      "1997 年，墨西哥开始给农村贫困家庭发补助，孩子必须上学，家人要去体检。研究者趁各村分批加入，比较了先后两组村庄。小学入学率本来就有 94%，几乎没有变化；容易辍学的初中阶段，入学率明显上升，女孩升得更多。不过，去上学和学会知识是两件事。",
     source:
       "Schultz, Economic Development and Cultural Change (2004); Levy, Progress against Poverty (2006)",
     tags: ["条件现金", "就学"],
@@ -146,12 +149,41 @@ export const EDUCATION_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "validity-is-not-reliability",
-    title: "一把稳定的尺可以稳定地量错东西——信度高不等于测得准",
+    title: "每次称出来都一样的秤，也可能是错的",
     detail:
-      "Cronbach 与 Meehl 1955 年把构念效度写成：分数若要代表看不见的属性，必须说明它与哪些观察相连、与哪些无关。Messick 1989 年把社会后果算进效度；Kane 要求你声称分数能支持哪些决定，证据链是否撑得住。课堂里说「这次考了阅读能力」，试卷可能测的是速度、词汇或顺从。",
+      "一台秤每次都多出两公斤，结果很稳定，却不准确。考试也会这样。一份阅读试卷如果时间很紧，反复考都是读得快的人分数高，它测出的也许是速度，未必是理解。所以，教育测量的学者不只问分数稳不稳定，还要问：根据这个分数作出的判断，有没有道理。",
     source:
       "Cronbach & Meehl, Psychological Bulletin (1955); Messick, in Linn, Educational Measurement (1989)",
     tags: ["效度", "构念"],
     url: "/education/assessment-and-equity/validity-is-an-argument",
+  },
+  {
+    id: "pisa-2025-hasty-readers",
+    title: "“飞机是用狗做成的”，为什么有人答错？",
+    detail:
+      "PISA 阅读测验里有一类简短的句子，学生只要判断它说得通还是说不通。2018 年，约 7% 的十五岁学生答得很快，却常常答错；2025 年，这个比例升到 11%。报告把他们叫作“匆忙的读者”。他们为什么变多，是因为手机、考试态度还是别的原因，目前还说不清。",
+    source: "OECD, PISA 2025 Results (Volume I) (2026)",
+    tags: ["PISA", "阅读", "注意"],
+    url: "/education/comparison-and-policy/pisa-2025-hasty-readers",
+  },
+  {
+    id: "market-kids-mental-arithmetic",
+    title: "会在菜场算账的孩子，不一定会做课本上的除法",
+    detail:
+      "研究者到印度的菜场买菜，故意要零散的斤两。摆摊的孩子不用纸笔，九成以上能算对钱数。可是换成学校的三位数除法，加尔各答的这些孩子只有约三分之一会做。德里的学生正好相反，更会做书面题，遇到复杂的买卖，第一次几乎没有人答对。两边的本领都没有自动搬到另一边。",
+    source:
+      "Banerjee et al., “Children's arithmetic skills do not transfer between applied and academic mathematics”, Nature 639 (2025): 673–681",
+    tags: ["数学学习", "迁移", "印度"],
+    url: "/education/cognition-and-memory/market-arithmetic-and-school-maths",
+  },
+  {
+    id: "mixed-paintings-learned-better",
+    title: "混着看画学得更好，多数人却觉得没有",
+    detail:
+      "2008 年，120 名大学生学习辨认十二位画家的风格。有些画家的画连着看，有些和别人的穿插着看。测验时换成没见过的画，穿插着看的认对 61%，连着看的只认对 35%。可是考完以后，近八成的人仍然觉得连着看更有帮助，或者两种差不多。",
+    source:
+      "Kornell & Bjork, “Learning Concepts and Categories”, Psychological Science 19 (2008): 585–592",
+    tags: ["交错学习", "归纳学习", "绘画"],
+    url: "/education/cognition-and-memory/learning-to-tell-painters-apart",
   },
 ];

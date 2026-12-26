@@ -46,6 +46,12 @@ export const ECONOMICS_CONCEPTS_DATA = [
     subtitle: "Commons Governance",
     field: "制度经济学与公共经济学",
   },
+  {
+    slug: "compound-interest-and-the-rule-of-72",
+    title: "钱翻一倍要几年，为什么用 72 去除就能算出来",
+    subtitle: "",
+    field: "货币与金融",
+  },
   { slug: "consumer-surplus", title: "消费者剩余", subtitle: "Consumer Surplus", field: "" },
   {
     slug: "country-macro-diagnostics-forecasting",
@@ -133,6 +139,12 @@ export const ECONOMICS_CONCEPTS_DATA = [
     field: "收入分配与不平等",
   },
   {
+    slug: "goodharts-law",
+    title: "指标成了目标以后，为什么就不准了",
+    subtitle: "",
+    field: "公共与制度经济学",
+  },
+  {
     slug: "growth-diagnostics",
     title: "增长诊断",
     subtitle: "Growth Diagnostics",
@@ -162,6 +174,12 @@ export const ECONOMICS_CONCEPTS_DATA = [
     title: "通胀机制",
     subtitle: "The Mechanism of Inflation",
     field: "宏观经济学",
+  },
+  {
+    slug: "insurance-shares-the-bad-luck",
+    title: "陌生人为什么愿意一起分担坏运气",
+    subtitle: "",
+    field: "博弈与信息",
   },
   {
     slug: "interest-rates",
@@ -340,5 +358,11 @@ export const ECONOMICS_CONCEPTS_DATA = [
     title: "学费由谁交，会改变一国的人均消费吗？",
     subtitle: "Who Pays for Actual Individual Consumption?",
     field: "宏观经济学入门",
+  },
+  {
+    slug: "why-shops-charge-9-99",
+    title: "商店为什么喜欢标价 9.99",
+    subtitle: "",
+    field: "行为与决策",
   },
 ];

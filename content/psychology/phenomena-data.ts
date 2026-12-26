@@ -134,6 +134,12 @@ export const PHENOMENA_DATA = [
     category: "认知",
   },
   {
+    slug: "left-handedness",
+    title: "十个人里为什么总有一个左撇子",
+    subtitle: "Why About One Person in Ten Is Left-Handed",
+    category: "神经科学",
+  },
+  {
     slug: "liking-gap-after-first-conversation",
     title: "聊完天以后，为什么容易低估对方喜欢这次交谈的程度",
     subtitle: "Why People Tend to Underestimate How Much a New Conversation Partner Liked Them",

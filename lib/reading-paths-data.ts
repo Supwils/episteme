@@ -1451,7 +1451,7 @@ export const READING_PATHS: ReadingPath[] = [
     title: "声音怎样变成音乐",
     subtitle: "从空气的振动到一支曲子",
     description:
-      "音乐从空气的振动开始。这条路线先弄清声音是什么、怎样拆成许多个单纯的音，再看人们怎样挑选音高、安排节奏。最后去听三部作品：一首拉格、一段昆曲，还有四十只扬声器里的合唱。",
+      "音乐从空气的振动开始。这条路线先弄清声音是什么、怎样拆成许多个单纯的音，再看人们怎样挑选音高、安排节奏。后半段去听几种很不一样的音乐：贝多芬的交响曲、西非的鼓、古琴、昆曲，还有四十只扬声器里的合唱。",
     domain: "arts",
     domainLabel: "艺术、建筑与美学",
     accent: "#b0785a",
@@ -1477,14 +1477,19 @@ export const READING_PATHS: ReadingPath[] = [
         blurb: "这种感觉有多少来自声音，又有多少来自习惯",
       },
       {
-        title: "声音艺术与听觉",
-        href: "/arts/media/sound-and-listening",
-        blurb: "不成曲调的声音，也可以专心去听",
+        title: "贝多芬的四个音",
+        href: "/arts/media/beethoven-fifth-four-notes",
+        blurb: "三短一长，怎样撑起整个乐章",
       },
       {
-        title: "《枫叶拉格》",
-        href: "/arts/media/joplin-maple-leaf-rag",
-        blurb: "右手总像抢在拍子前面，左手却稳稳当当",
+        title: "两种节奏一起走",
+        href: "/arts/traditions/two-rhythms-at-once-in-ewe-drumming",
+        blurb: "西非的鼓手把三拍和两拍叠在一起",
+      },
+      {
+        title: "古琴谱不写音名",
+        href: "/arts/media/guqin-tablature-tells-fingers-not-notes",
+        blurb: "谱上只告诉你手指放在哪里、怎样拨弦",
       },
       {
         title: "昆曲《牡丹亭》",
@@ -1495,6 +1500,58 @@ export const READING_PATHS: ReadingPath[] = [
         title: "《四十声部经文歌》",
         href: "/arts/media/cardiff-forty-part-motet",
         blurb: "在四十只扬声器之间走动，听见每个人的呼吸",
+      },
+    ],
+  },
+  {
+    slug: "clever-everyday-things",
+    title: "平常东西里的巧思",
+    subtitle: "电梯、电池、二维码和一只铁箱子",
+    description:
+      "电梯的钢丝绳断了会怎样？二维码撕掉一角，为什么还能扫？这些东西每天都在身边，坏了才会引起注意。这条路线一件一件拆开来看，每篇都从一个问题开始，再用简单的计算找到答案。",
+    domain: "engineering",
+    domainLabel: "工程与技术",
+    accent: "#c2703d",
+    steps: [
+      {
+        title: "简单机械",
+        href: "/engineering/foundations/simple-machines",
+        blurb: "省下的力气，要用更长的距离来换",
+      },
+      {
+        title: "电梯怎样防止坠落",
+        href: "/engineering/machines/elevator-safety-brake",
+        blurb: "轿厢用自己下落的力量夹紧导轨",
+      },
+      {
+        title: "会来回搬家的锂",
+        href: "/engineering/materials/lithium-ion-battery-rocking-chair",
+        blurb: "充电和放电，是同一批离子往返两边",
+      },
+      {
+        title: "撕掉一角的二维码",
+        href: "/computer-science/algorithms/qr-code-survives-a-torn-corner",
+        blurb: "多写一些数字，就能把丢掉的找回来",
+      },
+      {
+        title: "四颗卫星和一只钟",
+        href: "/engineering/machines/gps-four-satellites-and-a-clock",
+        blurb: "手机里的钟不准，所以需要第四颗卫星",
+      },
+      {
+        title: "一只铁箱子改变港口",
+        href: "/engineering/machines/shipping-container-changes-the-port",
+        blurb: "码头工人每小时装卸的货，从不到两吨变成三十吨",
+      },
+      {
+        title: "伦敦的下水道",
+        href: "/engineering/civil/london-sewers-after-the-great-stink",
+        blurb: "臭得开不了会的夏天，逼出一项大工程",
+      },
+      {
+        title: "都江堰",
+        href: "/engineering/civil/dujiangyan-divides-the-river",
+        blurb: "没有拦河大坝，怎样把水和沙石分开",
       },
     ],
   },

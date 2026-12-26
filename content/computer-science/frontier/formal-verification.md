@@ -3,7 +3,7 @@ title: 形式化验证与程序合成
 title_en: Formal Verification and Program Synthesis — From CompCert to AI-Assisted Proof
 summary: "2023年陶哲轩等人证明PFR猜想，证明在Lean 4中得到机器检验；本文说明形式化验证不只是测试更多，介绍经过证明的编译器CompCert和Lean 4的数学证明生态。"
 status: published
-updated: 2026-09-12
+updated: 2026-12-26
 category: 编程语言与系统
 horizon: 2020s
 order: 4
@@ -111,7 +111,7 @@ IMO 银牌级不是开放数学被攻克。AlphaProof 的 2025 年方法论文�
 
 ## 未知的边界
 
-- AI 辅助证明能否扩展到当前人类尚未解决的数学猜想（如黎曼猜想、P vs NP）？
+- AI 辅助证明能走多远？2026 年 11 月，一份大约 1700 万行的 Lean 代码证明了黎曼猜想，并通过多个独立检查程序的核对，见[[machine-checked-millennium-proofs|机器核对过的证明，人还没有读懂]]。新的难题变成了怎样让人读懂它。P vs NP 仍然没有答案。
 - 形式化验证是否能在经济上可行地推广到普通软件开发，还是永远只是安全关键系统的专利？
 - 如果 AI 可以自动发现并证明数学定理，"数学家"这一职业的角色会如何演变？
 - LLM 辅助的程序合成，是否会改变软件正确性的标准——从"测试通过"到"形式化验证通过"？

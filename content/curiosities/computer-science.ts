@@ -3,164 +3,196 @@ import type { Curiosity } from "@/lib/curiosities";
 export const COMPUTER_SCIENCE_CURIOSITIES: Curiosity[] = [
   {
     id: "first-programmer-1840s",
-    title: "世界上第一位程序员，生活在还没有计算机的 19 世纪",
+    title: "第一个发表的计算机程序，写在 1843 年",
     detail:
-      "阿达·洛夫莱斯在 1843 年为巴贝奇的「分析机」写下了被公认为最早的算法，还预见到机器有朝一日能创作音乐——这台机器当时根本没造出来。她去世一个多世纪后，第一台电子计算机才诞生。",
+      "巴贝奇设计过一台用齿轮计算的“分析机”，一直没有造出来。1843 年，阿达·洛夫莱斯翻译一篇介绍它的文章，加上了很长的注释，其中一条列出了让机器计算一串数的步骤。她还想到，机器将来也许能处理音乐。一百年后，电子计算机才出现。",
     source: "Lovelace 对分析机的注释 (1843)",
     tags: ["阿达·洛夫莱斯", "算法"],
     url: "/computer-science/pioneers/ada-lovelace",
   },
   {
     id: "at-sign-email-1971",
-    title: "电子邮件地址里的「@」为什么放在用户名和主机名之间？",
+    title: "电子邮件地址里，为什么有一个 @？",
     detail:
-      "1971 年，雷·汤姆林森在 ARPANET 上实现了跨主机邮件。他选用 @ 把用户名和目标主机名分开。把它读成英语的 at，也就是在某处，就能读懂这个地址。",
+      "1971 年，汤姆林森写出了能在两台不同电脑之间传信的程序。他需要一个符号，把收信人的名字和电脑的名字隔开。键盘上的 @ 在英语里读作 at，意思是“在”，人名里又从来不会用到它，正好合适。于是，“某人 @ 某台电脑”的写法一直用到今天。",
     source: "互联网名人堂 Official Biography: Raymond Tomlinson",
     tags: ["电子邮件", "符号"],
-    url: "/computer-science",
+    url: "/human-history/knowledge/当代--数字革命与互联网",
   },
   {
     id: "halting-problem-undecidable",
-    title: "没有任何程序能判断「任意程序是否会停机」",
+    title: "没有一个程序，能判断所有程序会不会停下来",
     detail:
-      "这不是工程难题，而是图灵 1936 年证明的逻辑铁律：停机问题是「不可判定的」。它意味着软件正确性存在原则性的边界——这是计算机科学的第一个、也是最深刻的「不可能」。",
-    source: "Turing (1936)",
+      "有的程序运行完就停，有的会永远转下去。能不能写一个检查程序，看一眼就知道结果？1936 年，图灵的论证表明不可能。假如有这样的检查程序，就能造一个专门和它作对的程序：它说会停，就偏不停；它说不停，就马上停。无论怎样回答，它都会错。",
+    source: "Turing, Proceedings of the London Mathematical Society 42 (1936–37): 230–265",
     tags: ["停机问题", "可计算性"],
-    url: "/computer-science/theory/computability",
+    url: "/computer-science/theory/turing-1936-halting",
   },
   {
     id: "null-reference-billion-dollar-mistake",
-    title: "「空指针」的发明者亲口称它是自己「价值十亿美元的错误」",
+    title: "他为自己四十多年前的一个设计公开道歉",
     detail:
-      "托尼·霍尔 1965 年设计 ALGOL W 时引入了 null 引用，因为「实现起来太容易了」。2009 年他在演讲中公开道歉，估算由此引发的系统崩溃、安全漏洞和维护成本已超过十亿美元。如今 Rust、Kotlin 等语言将「消灭 null」作为核心设计目标。",
+      "1965 年，霍尔设计编程语言时加入了“空引用”，表示这里没有东西，因为实现起来很容易。后来，程序常常忘记检查是不是空的，结果突然崩溃。2009 年，他在演讲中称它为“价值十亿美元的错误”。如今，Rust、Kotlin 等语言会在程序运行之前就检查这种问题。",
     source: "Tony Hoare, QCon London 2009",
     tags: ["编程语言", "Bug", "软件工程"],
-    url: "/computer-science/concepts/software-engineering",
+    url: "/computer-science/pioneers/tony-hoare",
   },
   {
     id: "morris-worm-first-internet-worm",
-    title: "1988 年一个研究生「只是想测试一下」，结果让早期互联网瘫痪了三天",
+    title: "1988 年，一个研究生的程序让许多电脑瘫痪",
     detail:
-      "罗伯特·莫里斯释放的蠕虫在 24 小时内感染了约 6000 台联网计算机（当时全球互联网约有 6 万台主机）。这是第一个获得主流媒体广泛关注的网络蠕虫，也导致了美国《计算机欺诈与滥用法》下的第一次重罪定罪。",
-    source: "FBI; Morris Worm, November 2, 1988",
+      "罗伯特·莫里斯写了一个能自己在网络上传播的程序。它本来会检查电脑是否已经感染，但他怕被人骗过，让它每七次仍有一次照样复制，结果同一台电脑被重复感染，越来越慢。估计约六千台电脑受影响。他成为第一个按美国《计算机欺诈与滥用法》被定重罪的人。",
+    source:
+      "Spafford, “The Internet Worm Program: An Analysis” (Purdue, 1988); United States v. Morris, 928 F.2d 504 (1991)",
     tags: ["网络安全", "历史", "蠕虫"],
-    url: "/computer-science/concepts/computer-security-principles",
   },
   {
     id: "git-created-in-ten-days",
-    title: "全世界最流行的版本控制系统，是 Linus Torvalds 用约 10 天写出来的",
+    title: "程序员每天用的 Git，最初只写了十天左右",
     detail:
-      "2005 年 4 月，Linux 内核团队失去了 BitKeeper 的免费授权。Torvalds 决定自己动手，从零开始写 Git。第一次提交时间为 2005 年 4 月 7 日，仅 10 天后代码已可以自我托管。如今 Git 每天被数千万开发者使用。",
-    source: "git.kernel.org; first commit April 7, 2005",
+      "2005 年 4 月，开发 Linux 的人不能再免费使用原来的版本管理软件。托瓦兹决定自己写一个，4 月 7 日就用它保存了它自己的代码，4 月 16 日开始用来管理 Linux 内核。几个月后，他把维护工作交给滨野纯。今天，世界上多数软件团队都用 Git 记录修改。",
+    source:
+      "Git 源代码仓库首次提交（2005-04-07）；GitHub Blog, “Git turns 20: A Q&A with Linus Torvalds” (2025)",
     tags: ["Git", "开源", "Linux"],
     url: "/computer-science/concepts/version-control",
   },
   {
     id: "sha1-collision-shattered",
-    title: "谷歌用九百京次哈希运算，终于「撞」出了两份内容不同但签名相同的 PDF",
+    title: "两份不同的文件，算出了相同的“指纹”",
     detail:
-      "2017 年，谷歌与 CWI 宣布完成 SHA-1 的第一次实际碰撞攻击（SHAttered），耗费约 6500 CPU 年和 110 GPU 年的算力。这直接宣告了 SHA-1 的死亡——浏览器、证书机构和 Git 随即停止接受 SHA-1 签名。",
-    source: "shattered.io; Google Security Blog, February 23, 2017",
+      "哈希算法把任意文件变成一小段固定长度的代码，像指纹一样用来核对。2017 年，谷歌和荷兰的 CWI 研究所造出两份内容不同的 PDF，用 SHA-1 算出的指纹却完全一样。他们一共计算了约 900 亿亿次。这种算法从此不能再用来证明文件没有被调换，网站早已改用更强的。",
+    source: "Stevens et al., “The First Collision for Full SHA-1”, CRYPTO 2017; shattered.io",
     tags: ["密码学", "哈希", "安全"],
-    url: "/computer-science/theory/cryptography-foundations",
+    url: "/computer-science/systems/git-object-model",
   },
   {
     id: "ariane-5-integer-overflow",
-    title: "一行把 64 位浮点数强转成 16 位整数的代码，炸毁了价值 3.7 亿美元的火箭",
+    title: "一个数太大装不下，火箭升空四十秒就毁了",
     detail:
-      "1996 年 6 月 4 日，阿丽亚娜 5 号火箭升空 37 秒后自毁。调查发现根本原因是一段从 Ariane 4 复用的代码在 Ariane 5 更高速度下产生整数溢出，触发惯性导航系统关闭并输出错误数据。整个开发中没有人重新检查这段遗留代码的适用范围。",
+      "1996 年 6 月 4 日，阿丽亚娜 5 号首次发射。导航程序里有一段代码来自上一代火箭，把一个数字放进只能装到 32767 的格子里。新火箭横向速度更大，这个数超出范围，导航系统停止工作，还送出了错误的数据。火箭突然转向，解体爆炸。这段代码在起飞以后已经没有用处。",
     source: "Ariane 5 Flight 501 Inquiry Board Report (1996)",
     tags: ["软件工程", "Bug", "航天"],
-    url: "/computer-science/concepts/software-engineering",
+    url: "/engineering/frontiers/ariane-5-flight-501",
   },
   {
     id: "therac-25-race-condition",
-    title: "一个竞态条件，让放射治疗仪给病人照射了正常剂量 250 倍的辐射",
+    title: "操作员改得太快，放疗机放出了上百倍的剂量",
     detail:
-      "1985—1987 年，Therac-25 医疗加速器因软件竞态条件造成至少 3 人死亡。操作员若输入命令过快，安全检查会被跳过，机器切换到高功率模式却不配合相应的物理遮挡。此前版本依赖硬件联锁；新版本将安全全部交给未经严格测试的软件。",
-    source: "Leveson & Turner, IEEE Computer, 1993",
+      "1985 到 1987 年，放疗机 Therac-25 发生六次严重事故，至少三人因此死去。其中一次，操作员很快改正了输错的设置，机器的零件还没转到位，程序却以为准备好了。病人一瞬间可能受到处方九十倍以上的照射。旧型号有独立的硬件保护，新型号改成只靠软件检查。",
+    source: "Leveson & Turner, IEEE Computer 26 (1993): 18–41",
     tags: ["软件工程", "Bug", "医疗"],
-    url: "/computer-science/concepts/software-engineering",
+    url: "/computer-science/systems/therac-25",
   },
   {
     id: "dijkstra-algorithm-twenty-minutes",
-    title: "Dijkstra 最短路径算法，是他和未婚妻在阿姆斯特丹咖啡馆里用 20 分钟想出来的",
+    title: "导航用的算法，是喝咖啡时想出来的",
     detail:
-      "1956 年某天上午，Dijkstra 带着未婚妻在阿姆斯特丹逛街，两人坐下喝咖啡时，他突然想到了最短路径算法的核心思路。他甚至没有带纸和笔——正是这种约束让他避免了多余的复杂性。论文在 1959 年才发表于《数值数学》期刊。",
-    source: "Dijkstra's own account; Numerische Mathematik (1959)",
+      "1956 年，迪科斯彻和未婚妻在阿姆斯特丹逛街，累了坐下来喝咖啡。他用约二十分钟，在心里想出了怎样找到两座城市之间最短的路，手边没有纸和笔。他后来说，正因为这样，方法才会这么简单。1959 年论文发表，只有三页。地图导航和网络至今仍在用它。",
+    source:
+      "Misa, “An Interview with Edsger W. Dijkstra”, Communications of the ACM 53 (2010); Dijkstra, Numerische Mathematik 1 (1959): 269–271",
     tags: ["算法", "图论", "Dijkstra"],
     url: "/computer-science/pioneers/edsger-dijkstra",
   },
   {
     id: "diffie-hellman-public-key",
-    title: "「两个人在公开信道上协商出一把只有他们知道的密钥」——这在 1976 年之前被认为是不可能的",
+    title: "两个陌生人当众说话，也能约好一个秘密",
     detail:
-      "Diffie 与 Hellman 1976 年在《密码学新方向》中首次公开提出公钥密码学概念。在此之前，安全通信必须提前秘密交换密钥，这在大规模网络中几乎无法实现。他们的思想奠定了今天所有 HTTPS、TLS 安全连接的数学基础。",
+      "以前要秘密通信，双方得先见面或派人送去密码本。1976 年，迪菲和赫尔曼公开了一种办法：两人各想一个秘密的数，互相交换计算的结果，就能算出同一把钥匙，偷听的人却很难算出来。你打开网址以 https 开头的网页时，浏览器常常就在做类似的事。",
     source: "Diffie & Hellman, 'New Directions in Cryptography' (1976)",
     tags: ["密码学", "公钥", "互联网安全"],
-    url: "/computer-science/theory/cryptography-foundations",
+    url: "/computer-science/theory/diffie-hellman-1976",
   },
   {
     id: "cobol-atm-transactions",
-    title: "你每次在 ATM 取款时，大概率正在运行一段 60 多年前写的 COBOL 代码",
+    title: "1959 年设计的编程语言，银行今天还在用",
     detail:
-      "全球约 95% 的 ATM 交易、每日超过 3 万亿美元的银行清算，仍然运行在 COBOL 代码上。这门语言诞生于 1959 年，其原始设计者之一是格蕾丝·霍珀——也就是发现第一只「计算机 bug」的那位。",
-    source: "Reuters; CAST Software industry reports",
+      "COBOL 的写法接近英语句子，方便处理账目，设计时参考了格蕾丝·霍珀先前做的语言。许多银行和政府的核心系统仍靠它运行。2017 年，路透社估计，还有约 2200 亿行 COBOL 代码在使用。改写这些老程序又贵又有风险，所以懂得它的老程序员至今很抢手。",
+    source: "Reuters Graphics, “COBOL blues” (2017); Computer History Museum, Grace Hopper",
     tags: ["编程语言", "历史", "银行"],
     url: "/computer-science/pioneers/grace-hopper",
   },
   {
     id: "first-computer-bug-moth",
-    title: "「计算机 bug」这个词，来自一只真实的飞蛾",
+    title: "电脑里真的抓到过一只“虫子”",
     detail:
-      "1947 年 9 月 9 日，格蕾丝·霍珀的团队在哈佛 Mark II 计算机的继电器里发现了一只死飞蛾，将其粘贴在工作日志上，注明「发现第一个真正的 bug」。虽然「bug」用于描述技术故障早于此，但这个事件让这个词在计算机领域流传至今。",
+      "英语里的 bug 是虫子，也指机器的毛病，爱迪生的时代就有人这样说。1947 年 9 月 9 日，哈佛大学的一台计算机出了故障，工作人员在继电器里找到一只飞蛾，用胶带贴在日志上，写道“首次发现真正的 bug”。格蕾丝·霍珀很爱讲这个故事，日志现在收藏在博物馆。",
     source: "Smithsonian National Museum of American History; logbook entry Sept. 9, 1947",
     tags: ["历史", "Bug", "格蕾丝·霍珀"],
     url: "/computer-science/pioneers/grace-hopper",
   },
   {
     id: "nan-not-equal-itself",
-    title: "在所有编程语言里，有一个值与任何值都不相等——包括它自己",
+    title: "电脑里有一个值，和自己也不相等",
     detail:
-      "IEEE 754 浮点标准规定，NaN（非数字）与任何值的比较均返回 false，包括 NaN == NaN。这是标准中经过深思熟虑的设计：NaN 可能来自不同的无效运算，不应假定它们「相同」。因此，检测 NaN 的唯一可靠方法是用专用函数（如 isNaN()），而不是等号比较。",
-    source: "IEEE 754-2008 standard",
+      "让电脑算 0 除以 0，它会给出 NaN，意思是“不是一个数”。按照通用的浮点数标准，拿 NaN 和任何东西比较是否相等，答案都是“否”，和它自己比也一样。因为两个 NaN 可能来自完全不同的错误，不能说它们相同。所以程序员要用专门的函数来检查它。",
+    source: "IEEE 754-2019, Standard for Floating-Point Arithmetic",
     tags: ["浮点数", "IEEE 754", "编程"],
-    url: "/computer-science",
+    url: "/computer-science/concepts/floating-point-and-ieee754",
   },
   {
     id: "lempel-ziv-compression-universal",
-    title: "几乎所有你用的压缩格式（ZIP、GIF、PNG……）都藏着同一对以色列人的算法",
+    title: "压缩文件的秘诀：前面出现过的，就不再写一遍",
     detail:
-      "Lempel 与 Ziv 1977 年（LZ77）和 1978 年（LZ78）发表的两篇论文，奠定了无损压缩的理论基础。此后的 DEFLATE（ZIP/PNG）、GIF、zlib 等算法均以 LZ 变体为核心。这两篇论文在发表时几乎无人在意，却成为数字时代最被广泛使用的算法之一。",
-    source: "Lempel & Ziv, IEEE Trans. Inf. Theory (1977, 1978)",
+      "1977 年和 1978 年，以色列学者伦佩尔和齐夫发表了两种压缩方法。如果一段文字前面已经出现过，就只记下“往前多少个字，抄多少个字”，解压时照着抄回来，一个字也不会错。今天的 ZIP 文件和 PNG 图片用的是前一种的改进，GIF 图片用的是后一种的改进。",
+    source: "Ziv & Lempel, IEEE Trans. Inf. Theory (1977, 1978)",
     tags: ["算法", "压缩", "信息论"],
     url: "/computer-science/theory/information-theory",
   },
   {
     id: "heartbleed-missing-bounds-check",
-    title: "一行缺失的边界检查，让全球三分之二的 HTTPS 网站同时泄露内存数据长达两年",
+    title: "少写一行检查，网站的秘密漏了两年",
     detail:
-      "Heartbleed（CVE-2014-0160）是 OpenSSL 心跳扩展中一个缺少长度校验的漏洞：攻击者可以请求服务器「回显」最多 64KB 的内存内容，其中可能包含私钥、密码、会话令牌。漏洞在代码里悄悄存在了约两年，影响全球超过 66% 的 HTTPS 服务器。",
-    source: "CISA CVE-2014-0160; heartbleed.com (2014)",
+      "许多网站用 OpenSSL 软件加密。它有个功能是让对方“把这几个字原样送回来”，却没有检查对方说的长度是否属实。攻击者只送几个字，却要求送回 64 KB，服务器就把内存里的其他内容也交了出去，可能包括密码。2014 年 4 月公开时，约 17% 的加密网站受影响。",
+    source:
+      "Netcraft, “Half a million widely trusted websites vulnerable to Heartbleed bug” (8 April 2014); CVE-2014-0160",
     tags: ["安全", "漏洞", "OpenSSL"],
-    url: "/computer-science/concepts/computer-security-principles",
+    url: "/economics/concepts/market-failure-public-goods",
   },
   {
     id: "tcp-ip-cerf-kahn-1974",
-    title: "今天整个互联网运行的协议，由两个人在 1974 年的一篇 19 页论文里描述完毕",
+    title: "互联网的基本规则，出自一篇 12 页的论文",
     detail:
-      "Vint Cerf 与 Bob Kahn 1974 年发表《数据包网络互联协议》，提出了 TCP 的完整框架。这篇论文解决了「不同网络如何互联互通」的核心难题，使今天的互联网成为可能。两人因此获得 2004 年图灵奖。",
-    source: "Cerf & Kahn, IEEE Trans. Commun. (1974); ACM Turing Award 2004",
+      "1970 年代初，已经有好几个电脑网络，但各用各的办法，彼此不通。1974 年，瑟夫和卡恩提出，在网络之间放一种“网关”，再让所有电脑遵守同一套传送规则，丢了的数据由发送方重发。这套规则后来分成 TCP 和 IP 两部分，今天的互联网仍在使用。两人获得 2004 年图灵奖。",
+    source:
+      "Cerf & Kahn, IEEE Transactions on Communications 22 (1974): 637–648; ACM Turing Award 2004",
     tags: ["互联网", "TCP/IP", "协议"],
     url: "/computer-science/concepts/tcp-and-reliable-transport",
   },
   {
     id: "spacewar-first-influential-video-game",
-    title: "史上第一款有广泛影响力的电子游戏，诞生于 1962 年的 MIT，从未有人从它身上赚到一分钱",
+    title: "1962 年，几位程序员在大电脑上玩起了太空战",
     detail:
-      "史蒂夫·拉塞尔等人 1962 年在 PDP-1 上开发的《Spacewar!》被誉为第一款真正意义上的电子游戏。它在早期研究计算机之间广泛流传，启发了后来的《小行星》《乒乓》等商业游戏，却从未被商业化——作者们认为它应该免费分享。",
-    source: "Computer History Museum; Smithsonian Magazine",
+      "麻省理工学院的拉塞尔和朋友们为 PDP-1 电脑写了《太空大战》：两艘飞船绕着一颗有引力的恒星互相射击。这种电脑只造了几十台，游戏却传到了其中许多台上。作者没有靠它赚钱。1971 年，早期的投币街机《电脑空间》就是照着它做的。",
+    source: "Computer History Museum, PDP-1 Restoration Project: Spacewar!",
     tags: ["游戏历史", "MIT", "PDP-1"],
-    url: "/computer-science",
+  },
+  {
+    id: "shazam-matches-peaks",
+    title: "手机怎样在吵闹的店里认出一首歌？",
+    detail:
+      "2003 年，Shazam 的工程师 Avery Wang 公开了做法。程序只记下声音里最突出的一些点：在什么时刻、哪个音高最响。它把这些点两两配对，去歌曲库里寻找相同的间隔。噪声会盖掉一些点，但只要有足够多的点对得上，时间也对得齐，就能认出是哪一首歌、放到了哪里。",
+    source: "Wang, “An Industrial-Strength Audio Search Algorithm”, ISMIR 2003",
+    tags: ["声音识别", "搜索", "音乐"],
+    url: "/computer-science/systems/matching-song-landmarks-in-noise",
+  },
+  {
+    id: "huffman-term-paper",
+    title: "为了不考期末考试，学生解决了老师的难题",
+    detail:
+      "1951 年，麻省理工学院的法诺让学生选择：参加考试，或者写论文，找出最省位数的编码方法。他没有说这个问题还没人解决。霍夫曼想了几个月，发现应该从最少见的符号开始，两个两个合并。这样得到的编码一定最短，比老师的方法更好。JPEG 图片和 ZIP 文件都用到了它。",
+    source:
+      "Huffman, Proceedings of the IRE 40 (1952): 1098–1101; Stix, “Profile: David A. Huffman”, Scientific American (September 1991)",
+    tags: ["霍夫曼编码", "压缩", "算法"],
+    url: "/computer-science/algorithms/huffman-coding",
+  },
+  {
+    id: "mars-pathfinder-priority-inversion",
+    title: "火星上的探测器反复重启，工程师在地球上修好了",
+    detail:
+      "1997 年，火星探路者号着陆后多次自动重启。原因是一个不重要的任务占着共用的资源，中等重要的任务又不断插队，最重要的任务一直等不到，系统以为出了故障，就重新开始。工程师在地面用同样的设备重现了问题，再把一个设置改动发送到火星，重启就停止了。",
+    source:
+      "Glenn E. Reeves, “What really happened on Mars?” (RISKS Digest 19.53–54, December 1997)",
+    tags: ["火星探路者", "优先级反转", "实时系统"],
+    url: "/computer-science/concepts/priority-inversion",
   },
 ];

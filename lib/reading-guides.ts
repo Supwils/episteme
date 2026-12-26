@@ -529,6 +529,24 @@ export const READING_GUIDES: Readonly<Record<string, ReadingGuide | undefined>> 
       reason: "耳朵听得出音乐的重心，眼睛也能找到一幅画的重心，接着去看构图。",
     },
   },
+  "clever-everyday-things": {
+    question: "每天都用、却很少留意的东西，设计的人替我们提前想到了哪些意外？",
+    entries: [
+      {
+        chapter: "/engineering/machines/elevator-safety-brake",
+        question: "钢丝绳断了，电梯会一直掉下去吗？",
+      },
+      {
+        chapter: "/computer-science/algorithms/qr-code-survives-a-torn-corner",
+        question: "二维码缺了一块，丢掉的内容从哪里补回来？",
+      },
+    ],
+    continuation: {
+      route: "how-buildings-stand",
+      chapter: "/engineering/civil/skyscrapers",
+      reason: "小东西里的巧思，放大到一座房子也用得上，接着看高楼怎样站稳。",
+    },
+  },
   "machines-that-check-proofs": {
     question: "如果一份证明由机器确认无误，却没有人能读懂，我们算不算知道了答案？",
     entries: [

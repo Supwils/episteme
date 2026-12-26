@@ -22,10 +22,10 @@ import { economicsFigureLabel } from "../figure-label";
 
 describe("orderConceptCategories", () => {
   it("follows the fixed pedagogical order, not Unicode code points", () => {
-    expect(orderConceptCategories(["博弈论与市场设计", "宏观经济学", "微观经济学"])).toEqual([
+    expect(orderConceptCategories(["博弈与信息", "宏观经济学", "微观经济学"])).toEqual([
       "微观经济学",
       "宏观经济学",
-      "博弈论与市场设计",
+      "博弈与信息",
     ]);
   });
 

@@ -3,147 +3,177 @@ import type { Curiosity } from "@/lib/curiosities";
 export const RELIGION_CURIOSITIES: Curiosity[] = [
   {
     id: "calendars-dont-line-up",
-    title: "节日对不齐，常常不是谁把日子算错了，而是各在跟不同的天对表",
+    title: "1582 年，有些国家的 10 月少了十天",
     detail:
-      "太阴年大约短十一天，斋月会在季节里慢慢走动；阴阳合历要靠闰月把节日拉回农时；格里高利历 1582 年一次跳掉十天，是为了把春分扳回旧位。巴比伦占星档案、汉代太初历改制、修道院日课，都把「天怎样运行」写成祭祀时间表。对不齐，是制度选择，不是竞赛失误。",
-    source: "《汉书·律历志》太初历（前 104）；格里高利十三世诏书 Inter gravissimas (1582)",
+      "复活节的日期和春分有关。旧历法每年多算十几分钟，一千多年后，日历上的春分差了十天。教宗格里高利十三世下令，10 月 4 日的第二天直接写成 15 日。伊斯兰历却完全跟随月亮，一年只有约 354 天，所以斋月每年大约提前十一天，三十多年走遍四季。",
+    source: "格里高利十三世诏书 Inter gravissimas (1582)；香港天文台历法说明",
     tags: ["历法", "宇宙论", "节日"],
-    url: "/religion/religion-foundations/myth-and-cosmos",
+    url: "/religion/religious-history/gregorian-calendar-two-octobers",
   },
   {
     id: "ritual-is-practice-not-secret",
-    title: "仪式首先是一套可观察的动作清单，不是藏在幕后的密谋",
+    title: "婚礼、成年礼和葬礼，步骤有相同的次序",
     detail:
-      "范热内普 1909 年把身份转换写成分离、阈限、聚合三段：谁被隔离、谁被重新命名，档案里常有服饰规定和禁食时限。婚礼、毕业典礼、开庭起立，都是高度形式化的公共序列。研究这些步骤，是在读已经公开的规范，不是在揭开某个群体的「秘密核心」。",
+      "1909 年，学者范热内普比较了世界各地的仪式，发现许多都分成三步。先让人离开原来的身份，例如换掉旧衣服；中间有一段两边都不算的时候；最后大家用新的称呼迎接他。今天的毕业典礼也可以这样观察：穿上学位服，等待叫名，走下台时已经是毕业生。",
     source: "van Gennep, Les rites de passage (1909)",
     tags: ["仪式", "范热内普", "实践"],
     url: "/religion/religion-foundations/ritual-and-practice",
   },
   {
     id: "james-varieties-experience",
-    title: "詹姆斯把「宗教经验」做成学科入口时，材料几乎全是能写成告白的人",
+    title: "一位心理学家，读了几百份“遇见神”的自述",
     detail:
-      "1901–1902 年他在爱丁堡作吉福德讲座，次年出版《宗教经验之种种》，有意把教会和教义放在边上，去收集皈依、出神、忧郁和康复叙述。分类工具依赖英语自传，对不写自传的传统会系统性看不见。经验是可描述的报告，不是实验室已经「找到了神」。",
+      "1901 到 1902 年，威廉·詹姆斯在爱丁堡演讲，内容后来印成《宗教经验之种种》。他暂时放下教堂和教义，专门收集个人写下的皈依、忧郁和狂喜。他总结说，神秘体验常有四个特点：很难说清，觉得明白了什么，时间很短，像被一股力量带着走。他的材料大多来自基督徒。",
     source: "James, The Varieties of Religious Experience (1902)",
     tags: ["詹姆斯", "宗教经验", "吉福德讲座"],
     url: "/religion/religion-foundations/religious-experience",
   },
   {
     id: "comparison-not-one-true",
-    title: "比较宗教能并排历法和祭礼，却不能替任何人证明「只有一个是真的」",
+    title: "1893 年的世界宗教大会，也读了一篇儒学报告",
     detail:
-      "乔纳森·史密斯说：没有「宗教」这种现成数据，它是学者为了分析发明的二阶概念。可比较的是饮食禁忌、朝圣地、正典目录；「谁更接近终极实在」是认信裁决，不是描述句。1893 年芝加哥世界宗教议会把传统像博览会展品一样陈列——并排本身已经是一张地图，不是世界原貌。",
-    source: "Smith, Imagining Religion (1982); 1893 World’s Parliament of Religions",
+      "那年芝加哥举办博览会，十来种宗教的代表也在城里开了十七天会。清朝驻美使馆的彭光誉写了一篇介绍儒学的报告，由别人用英语代读。可是儒学算不算宗教，当时和现在都有争论。学者乔纳森·史密斯后来说，“宗教”这个分类，是研究者为了比较而划出来的。",
+    source:
+      "Barrows (ed.), The World's Parliament of Religions (1893); Smith, Imagining Religion (1982)",
     tags: ["比较宗教", "方法", "史密斯"],
     url: "/religion/comparative-religion/comparing-religions",
   },
   {
     id: "nag-hammadi-not-a-coverup",
-    title: "纳格·哈马迪出土的是被埋葬的书籍，不是一部「被隐瞒的真经」",
+    title: "埃及农民挖出一只陶罐，里面有十三部古书",
     detail:
-      "1945 年埃及出土十三部科普特语抄本，里面有《多马福音》一类此前多靠引文为人所知的作品。它们是四世纪前后被装订、被放下、被遗忘的书。多元是文献事实；把落选文本写成「正统后来压住了更真实的耶稣」，则是一种现代情节，要和主教书单、礼拜支持分开写。",
+      "1945 年，在埃及纳格·哈马迪附近发现的这些书，抄写于公元四世纪前后，用的是科普特文。其中的《多马福音》收集了一百多条耶稣的话，过去人们只见过零星残片。它没有进入《圣经》，早期教会的作者却提到过这个书名。谁把书埋在那里，为什么要埋，至今没有定论。",
     source: "Nag Hammadi 写本；Athanasius, 39th Festal Letter (367)",
     tags: ["伪经", "正典", "抄本"],
     url: "/religion/texts-and-canons/apocrypha-and-canon-contests",
   },
   {
     id: "bible-code-is-multiple-testing",
-    title: "「圣经密码」找得到任何结局，因为你把检验做了太多次",
+    title: "“圣经密码”能预言，《白鲸》也能",
     detail:
-      "等距字母序列只要把名字、日期和步长组合得足够多，一部足够长的文本里总会冒出「预言」。麦凯等人 1999 年用同一套手续，也能在《白鲸》里「读出」拉宾遇刺一类标题。这是统计上的多重检验，不是经卷在对当代新闻眨眼——换一本书、换一套名单，奇迹可以重新上演。",
+      "有人每隔固定的字数取一个字母，在《圣经》里拼出了以色列总理遇刺的“预言”，并说批评者在小说《白鲸》里肯定找不到。1997 年，数学家麦凯用同样的办法，在《白鲸》里找到了好几位名人遇刺的“预言”。书够长，间隔又能随便选，总会碰上几个能拼出来的词。",
     source:
-      "McKay, Bar-Natan, Bar-Hillel & Kalai, “Solving the Bible Code Puzzle”, Statistical Science 14(2) (1999)",
+      "McKay, “Assassinations Foretold in Moby Dick!” (1997); McKay, Bar-Natan, Bar-Hillel & Kalai, “Solving the Bible Code Puzzle”, Statistical Science 14(2) (1999)",
     tags: ["圣经密码", "统计学", "抄本趣味"],
   },
   {
     id: "adhesion-not-betrayal",
-    title: "许多地方的「改宗」，其实是把新崇拜加进旧菜单，不必宣布旧的作废",
+    title: "信了新的神，一定要放弃原来的神吗？",
     detail:
-      "诺克 1933 年区分两种运动：conversion 是排他性转向，adhesion（归附）是并列加入。对许多希腊—罗马、东亚和非洲的实践来说，第二种才是常态。离散社区带着日历和葬礼规则上路，到达新地方后有人守旧名，有人换名、换节日。并置不是阴谋，是可携带的制度。",
+      "在古罗马，一个人可以祭拜本地的神，又加入埃及女神伊西斯的团体，谁也不觉得矛盾。1933 年，学者诺克把这种情况叫“归附”，把必须放弃旧信仰的叫“改宗”。基督教和犹太教要求后一种。在中国，许多人家里供祖先，也去佛寺和道观上香，更接近前一种。",
     source: "Nock, Conversion (1933)",
     tags: ["改宗", "归附", "离散"],
     url: "/religion/religion-and-society/diaspora-and-conversion",
   },
   {
     id: "sacred-time-is-a-switch",
-    title: "神圣与凡俗有时只是时间表上的一只开关：这几天不可交易",
+    title: "同样是一天，为什么安息日不能干活？",
     detail:
-      "安息日、斋月、斋戒日与国丧，把某些时段从生产和买卖里抽离；圣所则把某些坐标从通行里抽离。谁有权宣布进入这种时间，谁就在行使一种看得见的权威。比较历法与比较圣所平面图，是同一种分界技术的两个切面——不是比较谁更「迷信」。",
-    source: "Durkheim, Les formes élémentaires de la vie religieuse (1912)",
+      "从星期五日落到星期六天黑，守安息日的犹太人不工作、不点火、不做买卖。太阳照常升落，和别的日子没有两样。1912 年，社会学家涂尔干提出，一个日子或一件东西变得神圣，是因为一群人共同把它和平常的事物分开，并用规矩和禁令保护这种区分。",
+    source: "《出埃及记》20:8–11；Durkheim, Les formes élémentaires de la vie religieuse (1912)",
     tags: ["神圣", "凡俗", "时间"],
     url: "/religion/religion-foundations/sacred-and-profane",
   },
   {
     id: "septuagint-is-not-one-night",
-    title: "《七十士译本》不是七十二人关在岛上一晚译完的奇迹",
+    title: "传说，七十二个人用七十二天译完了圣经",
     detail:
-      "《阿里斯提亚斯书信》把摩西五经写成亚历山大城一次性的集体翻译；可核对的轮廓更冷：托勒密治下的犹太社群大约从公元前三世纪起把五经译成希腊文，其余书卷陆续补入。译本后来被教会当作旧约来读，希伯来圣经与希腊圣经从此不再是同一张书单。书信是起源传说，不是工时记录。",
-    source: "《阿里斯提亚斯书信》；七十士译本形成史（公元前三世纪起的希腊文五经）",
+      "《阿里斯提亚斯书信》说，埃及国王请来七十二位犹太学者，七十二天就把摩西律法译成了希腊文。后来的故事更神奇：他们被分开关在房间里，译文竟然一字不差。学者认为，实际的翻译从公元前三世纪开始，不同的书由不同的人译出，前后经过了一两百年。",
+    source:
+      "《阿里斯提亚斯书信》第 32–50、307 节；Jobes & Silva, Invitation to the Septuagint (2nd ed., 2015)",
     tags: ["七十士译本", "翻译", "圣经"],
     url: "/religion/texts-and-canons/translation-of-sacred-texts",
   },
   {
     id: "axial-age-is-a-1949-map",
-    title: "「轴心时代」是 1949 年画出来的比较地图，不是古人自己的年表标题",
+    title: "孔子、佛陀和苏格拉底，生活的年代相差不远",
     detail:
-      "雅斯贝斯把大约前 800 到前 200 年并置成孔子、佛陀、先知与希腊哲学家的窗口。并置不等于同时发生，更不等于互相知道：佛陀有长年表与短年表，琐罗亚斯德的年代可以从前二千纪争到前六世纪。窗口能用来比较批评性话语为何变密；把它写成一次全球同步觉醒，是制图技术造成的错觉。",
+      "孔子卒于公元前 479 年，苏格拉底约十年后出生，佛陀大约也在这前后几十年里。1949 年，哲学家雅斯贝斯把公元前 800 年到前 200 年称作“轴心时代”，认为几个文明同时开始追问人生的根本问题。这六百年很长，三个人也互不相识，所以许多史学家不赞成这个说法。",
     source: "Jaspers, Vom Ursprung und Ziel der Geschichte (1949)",
     tags: ["轴心时代", "雅斯贝斯", "比较"],
     url: "/religion/religious-history/axial-age-religions",
   },
   {
     id: "hajj-quota-is-governance",
-    title: "哈吉首先是签证、配额和公共卫生，不是一份心灵成长课程表",
+    title: "去麦加朝觐，要先等到名额",
     detail:
-      "沙特统计总局公布 2019 年朝觐约 248.9 万人；名额长期按各国穆斯林人口分配，使这项移动同时成为外交与国内治理。义务、许愿和观光可以叠在同一次出行里，不能预先收成一种动机。特纳夫妇的「交融」能照亮某些互助场面，解释不了为何同一条路上仍有等级、收费和国籍配额。",
+      "身体和财力允许的穆斯林，一生至少要去麦加朝觐一次。时间集中在每年固定的几天，场地装不下所有人，所以沙特按各国的穆斯林人口分配名额，有些国家的人要排队很多年。2019 年去了约 249 万人，2024 年约 183 万人。人群怎样安全走动，是一门专门的学问。",
     source:
-      "General Authority for Statistics, Kingdom of Saudi Arabia, Hajj statistics (2019); Turner & Turner, Image and Pilgrimage in Christian Culture (1978)",
+      "General Authority for Statistics, Kingdom of Saudi Arabia, Hajj statistics (2019, 2024)",
     tags: ["朝圣", "哈吉", "圣地"],
     url: "/religion/religion-and-society/pilgrimage-and-sacred-space",
   },
   {
     id: "eckhart-went-into-a-bull",
-    title: "埃克哈特的「合一」进过教宗诏书，不是私人日记里的灵感",
+    title: "教宗审查一位修士，结论出来时他已经去世",
     detail:
-      "约翰二十二世 1329 年的《在主的田地里》追责他的部分命题；阿维拉的德兰 1577 年写《内心城堡》，同时受告解司铎与异端裁判所语境约束。詹姆斯的四个标记——不可说、知悟、短暂、被动——是描述清单，用来并置文本，不能证明各传统只是给同一经验换了衣服。没有审判文书和教团规章，就只剩形容词。",
+      "德意志修士埃克哈特用普通人听得懂的德语讲道，说人放下一切以后，灵魂能与神合一。有人告发他说错了话，他去教廷为自己申辩，约 1328 年去世。第二年，教宗发布诏书，列出他的 28 条说法，认为其中一些是异端，另一些容易误解。他的讲道后来仍有人传抄。",
     source: "John XXII, In agro dominico (1329); McGinn, The Foundations of Mysticism (1991)",
     tags: ["神秘主义", "埃克哈特", "制度"],
     url: "/religion/comparative-religion/mysticism-across-traditions",
   },
   {
     id: "athanasius-list-is-pastoral-mail",
-    title: "新约二十七卷最早完整名单，是一封排复活节的教务信",
+    title: "《新约》27 卷的完整名单，最早见于一封信",
     detail:
-      "阿塔那修 367 年第三十九封《节日书信》列出与今日新约重合的二十七卷，并说不可增删。它不是「圣经被发明」的瞬间，而是为了排定复活节、同时打击另一些抄本的牧养信件。正典首先是一份被权威使用的书单，然后才是后来读者以为的永恒目录。",
+      "亚历山大的主教每年都写信通知教会，复活节在哪一天。367 年，主教阿塔那修在这样一封信里列出了应当诵读的书，新约部分正好是今天的 27 卷。在那以前，有的教会不确定《启示录》该不该收，有的还读《黑马牧人书》。这封信以后，各地仍过了很久才逐渐一致。",
     source: "Athanasius, 39th Festal Letter (367); Metzger, The Canon of the New Testament (1987)",
     tags: ["正典", "阿塔那修", "新约"],
     url: "/religion/texts-and-canons/scripture-and-canon",
   },
   {
     id: "vedic-recitation-reorders-the-line",
-    title: "同一段颂文要正背、倒背、交错背——写本有时反而像让舌头偷懒的辅助",
+    title: "为了不背错经文，他们把词序打乱了再背",
     detail:
-      "南印度部分吠陀学派把文本拆成词，再按固定规则重排吟诵，漏字和改字会当场暴露；旁人就是校对者。帕里—洛德记录的南斯拉夫史诗是套语即兴，吠陀追求的是音节级固定。把两种「口传」混成一种，会把保守的记诵传统写成民间文学。可靠性不属于纸张或喉咙，属于有没有纠正者在场。",
+      "印度的《吠陀》很早就靠口耳相传。学生除了按顺序背诵，还要练习特别的背法。假如一句话有甲乙丙丁四个词，就背成甲乙、乙丙、丙丁；更难的背法还要倒过来，念成甲乙、乙甲、甲乙。漏掉一个词，后面就接不上，老师立刻能听出来，连声调高低也要纠正。",
     source: "Graham, Beyond the Written Word (Cambridge University Press, 1987)",
     tags: ["吠陀", "口传", "记诵"],
     url: "/religion/texts-and-canons/oral-and-written-transmission",
   },
   {
     id: "nida-dynamic-equivalence-is-policy",
-    title: "「动态对等」是圣经公会的方法论述，不是超历史的忠诚尺",
+    title: "“圣洁的亲吻”，可以译成“热情地握手”吗？",
     detail:
-      "奈达 1964 年区分形式对等与动态对等，服务的是战后差会与联合圣经公会的大规模译经：让译本读起来像当地人会说的话。把「信息」从文化形式里抽出再植入，本身是一次神学选择，不是中立的语言学发现。直译／意译从来不是纯度等级，而是看策略服务谁的制度目标。",
+      "《新约》的书信劝信徒用“圣洁的亲吻”互相问候。有一种现代英译写成了热情地握手，因为今天的英国人不这样亲吻。1964 年，长期协助翻译《圣经》的语言学家奈达举了这个例子，说明有一种翻译追求让读者产生相近的感受。反对的人认为，这样会丢掉古代的习俗。",
     source: "Nida, Toward a Science of Translating (E. J. Brill, 1964)",
     tags: ["奈达", "翻译", "圣经公会"],
     url: "/religion/texts-and-canons/translation-of-sacred-texts",
   },
   {
     id: "jamnia-was-not-nicaea",
-    title: "所谓雅夫内一次拍板犹太正典，证据薄弱得撑不起「尼西亚」这个比喻",
+    title: "犹太圣经的书目，是一次会议投票定下来的吗？",
     detail:
-      "杰克·刘易斯 1964 年追问「雅夫内」到底指什么：希伯来书目的边界是在抄本、礼仪和论争里慢慢收紧的，不是某一个会期的投票结果。库姆兰同时收藏后来进入马索拉传统的书卷、次经和大量教团规则，证明的是文本世界曾经更宽，不是一份被谁藏起来的「真圣经」。",
+      "过去的教科书常说，公元 90 年前后，拉比们在雅夫内开会，确定了犹太圣经收哪些书。1964 年，学者杰克·刘易斯查对古代文献，发现那里只有对个别书卷的讨论，没有投票或公布书单的记录。这份书目更可能是在几百年的抄写、诵读和争论中，逐渐固定下来的。",
     source: "Lewis, “What Do We Mean by Jabneh?”, Journal of Bible and Religion 32(2) (1964)",
     tags: ["正典", "雅夫内", "书目"],
     url: "/religion/texts-and-canons/scripture-and-canon",
+  },
+  {
+    id: "wu-zetian-gold-slip",
+    title: "武则天把一片金简投进嵩山，请神免去她的罪",
+    detail:
+      "1982 年，一位农民在河南嵩山的石缝里捡到一片薄金，长 36.2 厘米。上面刻着武则天的名字，说她喜好道教，特地派人到山中投下金简，请求“三官九府除武曌罪名”。这件事发生在公元 700 年，她已经七十多岁。道教相信，写好的文书投进山里，就能送到神那里。",
+    source: "武则天金简（河南博物院藏）",
+    tags: ["武则天", "道教", "嵩山"],
+    url: "/religion/religion-foundations/daoist-jiao-ritual-altar",
+  },
+  {
+    id: "sunni-shia-one-word-mawla",
+    title: "逊尼派和什叶派，对先知的同一句话理解不同",
+    detail:
+      "632 年，穆罕默德在归途中拉着堂弟阿里的手说：“我是谁的毛拉，阿里就是谁的毛拉。”两派的文献都记载了这句话。“毛拉”可以指主事的人，也可以指亲近的朋友。什叶派认为这是指定继承人，逊尼派认为这是要大家敬爱他。两派后来过了两三百年才各自定型。",
+    source:
+      "盖迪尔·胡姆圣训（逊尼派与什叶派圣训集均有收录）；Haider, The Origins of the Shīʿa (Cambridge University Press, 2011)",
+    tags: ["伊斯兰教", "什叶派", "逊尼派"],
+    url: "/religion/religious-history/sunni-and-shia-a-succession-dispute",
+  },
+  {
+    id: "ise-shrine-new-every-twenty-years",
+    title: "这座神社每二十年，就在旁边重建一次",
+    detail:
+      "日本的伊势神宫有两块相邻的地。工匠照着旧殿的样子，在空着的那块地上盖一座新殿，举行仪式把神镜移过去，再拆掉旧殿。最近一次是 2013 年，下一次计划在 2033 年。所以神殿总是新的，样式却很古老，年轻工匠也有机会跟着老师傅学会整套手艺。",
+    source: "伊势神宫官网“式年迁宫”说明",
+    tags: ["伊势神宫", "神道教", "手艺"],
+    url: "/religion/religion-and-society/ise-two-sites-one-sanctuary",
   },
 ];

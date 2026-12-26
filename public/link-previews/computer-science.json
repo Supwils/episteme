@@ -116,7 +116,7 @@
   },
   "/computer-science/algorithms/hashing": {
     "t": "哈希：快速定位、内容摘要与安全性各自需要什么",
-    "e": "区分桶碰撞与摘要碰撞、期望与均摊，手算开放地址探测和删除反例，再解释密码学三类抗性、生日效应、口令加盐与键相等规则。",
+    "e": "把任何内容变成一串短短的数字，同样的内容总是得到同样的数字，改动一个字，结果就完全不同。电话簿、密码和文件校验都靠它。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/heaps-and-priority-queues": {
@@ -217,6 +217,11 @@
   "/computer-science/algorithms/q-learning": {
     "t": "Q 学习与强化学习",
     "e": "Q学习通过试错学习每个状态—动作的长期价值，1992年Watkins与Dayan证明了它收敛，DeepMind后来将其与深度网络结合；本文从马尔可夫决策过程讲到贝尔曼方程。",
+    "d": "computer-science"
+  },
+  "/computer-science/algorithms/qr-code-survives-a-torn-corner": {
+    "t": "二维码撕掉一个角，手机为什么还能读出来",
+    "e": "二维码里藏着多余的数字，用来推算缺掉的部分。本文先认出三个大方块，再数一数最小的二维码能丢多少格，最后用四个小数字手算一次纠错，看清它什么时候会失败。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/random-forests": {
@@ -506,7 +511,7 @@
   },
   "/computer-science/concepts/floating-point-and-ieee754": {
     "t": "浮点数与 IEEE 754：每一步准确舍入，仍可能算出坏答案",
-    "e": "从binary64非均匀间距出发，逐步计算输入舍入、抵消、重排与FMA反例，纠正渐进下溢和条件数的误读，并区分标准、语言接口与误差容差。",
+    "e": "在电脑里输入 0.1 + 0.2，得到的是 0.30000000000000004。电脑没有坏。它只有有限的格子来放无穷多的数，每次都挑最近的一格，小小的误差有时会累积成大事故。",
     "d": "computer-science"
   },
   "/computer-science/concepts/flow-versus-congestion-control": {
@@ -806,7 +811,7 @@
   },
   "/computer-science/frontier/ai-for-science": {
     "t": "AI 驱动的科学发现：从蛋白质到天气再到数学",
-    "e": "2024年诺贝尔化学奖授予蛋白质设计与结构预测，机器学习成果首次获科学最高奖；本文说明AI不只是替科学家算得更快，梳理蛋白质、天气、数学等已经立住的前沿和各方进展。",
+    "e": "机器学习已经能预测蛋白质的形状和十天后的天气，也参与证明了悬置百年的猜想。本文从四个领域看它擅长什么，又为什么仍然需要实验来核对。",
     "d": "computer-science"
   },
   "/computer-science/frontier/ai-interpretability": {
@@ -816,7 +821,7 @@
   },
   "/computer-science/frontier/cluster-training-systems": {
     "t": "集群训练系统：把模型铺到一千张卡上",
-    "e": "Llama 3 405B用16384张H100预训练，54天内任务被打断466次，约每三小时一次；本文说明并行策略不是切得越碎越好，讲算力利用率，以及故障如何成为一等公民。",
+    "e": "训练一个大模型要用上万张显卡，它们必须步调一致，坏掉一张，大家都得停下。Meta 的记录显示，这样的中断平均每三小时发生一次。本文讲工作怎样分配，又怎样从故障中恢复。",
     "d": "computer-science"
   },
   "/computer-science/frontier/confidential-computing-and-tees": {
@@ -826,7 +831,7 @@
   },
   "/computer-science/frontier/diffusion-models": {
     "t": "扩散模型：从噪声里长出分布",
-    "e": "2020年DDPM把逐步加噪再学着逐步去噪的过程做成生成模型，在CIFAR-10上达到FID 3.17；本文说明扩散不只是滤掉噪声，梳理DDPM、分数模型与随机微分方程的关系。",
+    "e": "往照片上一点点加雪花，直到什么也看不见；再训练网络把雪花一点点去掉。扩散模型就这样学会了从纯噪声里画出新图。本文讲它怎样工作，也讲评分、抄袭和安全上的难题。",
     "d": "computer-science"
   },
   "/computer-science/frontier/ebpf-verifier": {
@@ -856,12 +861,12 @@
   },
   "/computer-science/frontier/mixture-of-experts": {
     "t": "混合专家：稀疏激活的大模型",
-    "e": "Mixtral 8×7B总参数约467亿，每个token只激活约129亿；本文说明总参数不等于有效规模，梳理从顶层门控到细粒度专家的演进，以及DeepSeek-V3等进展。",
+    "e": "一个模型有几千亿个参数，回答时却只用其中一小部分。混合专家把网络拆成许多小块，每个词只经过几块。本文算清这样能省多少，也看分配不均和通信带来的麻烦。",
     "d": "computer-science"
   },
   "/computer-science/frontier/neural-program-synthesis": {
     "t": "神经程序综合：从规约到代码的开放问题",
-    "e": "神经网络从自然语言、输入输出例子或残缺代码中提出程序，再用测试、类型或证明筛选；本文指出会生成代码不等于会综合程序，并讨论规约、工具链与责任等开放问题。",
+    "e": "让计算机按要求写程序，几十年前就有人尝试。语言模型让它变得日常，也带来新的难题：测试通过了，程序就对吗？程序员真的变快了吗？",
     "d": "computer-science"
   },
   "/computer-science/frontier/neuromorphic-and-beyond-cmos-computing": {
@@ -876,7 +881,7 @@
   },
   "/computer-science/frontier/quantum-algorithms": {
     "t": "量子算法：Shor 与 Grover 之后的软件边界",
-    "e": "Shor与Grover的算法让许多人以为量子计算机无所不能；本文澄清它不是万能加速器，介绍NISQ时代的变分量子算法，以及最有希望的近期应用量子化学。",
+    "e": "量子计算机不会把所有答案都试一遍。它靠干涉让错误的答案互相抵消，所以只在少数问题上特别快。本文用小数字走一遍两个著名算法，再看今天离破解密码还有多远。",
     "d": "computer-science"
   },
   "/computer-science/frontier/retrieval-augmented-generation-and-agents": {
@@ -891,7 +896,7 @@
   },
   "/computer-science/frontier/zero-knowledge-proofs": {
     "t": "零知识证明与隐私计算",
-    "e": "零知识证明让人证明自己年满18岁或信用达标，却不透露具体数据；本文澄清零知识不等于匿名，讲交互式证明的三个性质，以及非交互式的zk-SNARK。",
+    "e": "怎样让别人相信你知道一个秘密，又不把秘密说出来？从一个岩洞和一张涂色地图开始，看零知识证明凭什么让人放心，它今天用在哪里，又要付出什么代价。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/ada-lovelace": {
@@ -955,8 +960,8 @@
     "d": "computer-science"
   },
   "/computer-science/pioneers/donald-knuth": {
-    "t": "唐纳德·克努特",
-    "e": "1962年克努特应约写一本编译器的书，预计两年写完，结果写了六十年，成了《计算机程序设计艺术》；本文讲他从神学生到算法圣经作者的经历，以及他对算法分析的规范化。",
+    "t": "高德纳",
+    "e": "1962年高德纳应约写一本编译器的书，预计两年写完，结果写了六十年，成了《计算机程序设计艺术》；本文讲他从神学生到算法圣经作者的经历，以及他对算法分析的规范化。",
     "d": "computer-science"
   },
   "/computer-science/pioneers/douglas-engelbart": {
@@ -1741,7 +1746,7 @@
   },
   "/computer-science/theory/knuth-1966-mutex-comment": {
     "t": "Knuth 1966：队伍一直在动，为什么有人永远轮不到",
-    "e": "1965 年的互斥办法保证总有人能进门，却没有保证每个人都能进去。次年克努特用半页短评指出这个漏洞，给出具体的倒霉时刻表，并提出一种新办法，让任何人被插队的次数都有上限。",
+    "e": "1965 年的互斥办法保证总有人能进门，却没有保证每个人都能进去。次年高德纳用半页短评指出这个漏洞，给出具体的倒霉时刻表，并提出一种新办法，让任何人被插队的次数都有上限。",
     "d": "computer-science"
   },
   "/computer-science/theory/kolmogorov-complexity": {

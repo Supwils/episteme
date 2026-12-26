@@ -6,284 +6,287 @@ export { DAILY_QUESTIONS } from "./daily-questions";
 
 export const MONTHLY_FACTS: Record<string, readonly string[]> = {
   "01": [
-    "1月是罗马神话中双面神雅努斯的月份，象征回顾过去与展望未来",
-    "地球上1月份地球距太阳最近（近日点），约1.47亿公里",
-    "1月有31天，是公历中第一个拥有31天的月份",
+    "地球在 1 月初离太阳最近，约 1.47 亿千米。北半球的冬天来自地轴倾斜，与距离无关",
+    "1 月的英文名来自罗马的门神雅努斯，他有两张脸，一张向前，一张向后",
+    "象限仪座流星雨在 1 月初出现，最密集的时间往往只有几个小时",
   ],
   "02": [
-    "2月是全年最短的月份，平年28天，闰年29天",
-    "2月14日情人节的圣瓦伦丁是古罗马的一位基督教殉道者",
-    "闰年规则：能被4整除但不能被100整除，或能被400整除",
+    "公历闰年的 2 月有 29 天。能被 100 整除的年份，要能被 400 整除才算闰年",
+    "1930 年 2 月，汤博比较两张照片，发现了一个移动的光点，那就是冥王星",
+    "2 月 29 日出生的人，四年才遇到一次真正的生日",
   ],
   "03": [
-    "3月的英文March来自罗马战神马尔斯",
-    "春分通常在3月20日或21日，全球昼夜几乎等长",
-    "3月是北半球气象学春季的开始",
+    "春分在 3 月 20 日前后，太阳直射赤道，各地的白天和黑夜差不多一样长",
+    "古罗马的一年原来从 3 月开始，所以 9 月的英文名里藏着数字“七”",
+    "3 月 14 日写成 3.14，被许多国家的数学爱好者当作圆周率日",
   ],
   "04": [
-    '4月的英文April来自拉丁语aperire，意为"开放"',
-    "清明节通常在4月4日或5日，是中国传统节日",
-    "4月的诞生石是钻石，象征纯洁与力量",
+    "清明是二十四节气之一，按太阳的位置计算，所以总在 4 月 4 日到 6 日之间",
+    "1961 年 4 月 12 日，加加林绕地球飞行一圈，成为第一个进入太空的人",
+    "天琴座流星雨在 4 月下旬出现，中国古书两千多年前就有它的记录",
   ],
   "05": [
-    "5月的英文May来自希腊春天女神玛雅",
-    "日本儿童节在公历5月5日，源自端午的节句，与农历端午节不是同一天",
-    "5月的诞生石是祖母绿，象征希望与重生",
+    "日本的儿童节在公历5月5日，它源自端午的节俗，但与农历端午不是同一天",
+    "5 月上旬的宝瓶座 η 流星雨，来自哈雷彗星留下的尘埃",
+    "1919 年 5 月 29 日的日全食，让天文学家测到星光经过太阳时发生弯曲",
   ],
   "06": [
-    "6月的英文June来自罗马婚姻女神朱诺",
-    "夏至通常在6月21日，北半球白昼最长",
-    "6月是北半球气象学夏季的开始",
+    "夏至在 6 月 21 日前后，北半球白天最长，可是最热的日子通常要晚一个月左右",
+    "北极圈以内，夏至前后太阳整天不落，午夜也能看见",
+    "1908 年 6 月 30 日，西伯利亚通古斯上空发生大爆炸，两千平方千米的树林倒下",
   ],
   "07": [
-    "7月以凯撒大帝尤利乌斯（Julius）命名",
-    "7月和8月是北半球最热的月份",
-    "7月的诞生石是红宝石，象征热情与勇气",
+    "7 月初，地球离太阳最远，约 1.52 亿千米，北半球却正是夏天",
+    "1969 年 7 月 20 日，阿姆斯特朗和奥尔德林走上月球，在外面停留了两个半小时",
+    "7 月的英文名来自尤利乌斯·恺撒，他改革了罗马的历法",
   ],
   "08": [
-    "8月以罗马首位皇帝奥古斯都（Augustus）命名",
-    "英仙座流星雨通常在8月中旬达到极大",
-    "8月的诞生石是橄榄石，象征和平与幸福",
+    "英仙座流星雨在 8 月中旬最密，它们是斯威夫特—塔特尔彗星留下的碎屑",
+    "8 月的英文名来自罗马皇帝奥古斯都，它在古罗马原来叫“第六个月”",
+    "1883 年 8 月，喀拉喀托火山爆发，声音传到四千多千米以外的岛上",
   ],
   "09": [
-    "9月的英文September来自拉丁语septem（七），因古罗马历法从3月开始",
-    "秋分通常在9月22日或23日",
-    "9月是北半球气象学秋季的开始",
+    "秋分在 9 月 23 日前后，此后北半球的黑夜渐渐比白天长",
+    "9 月的英文名意思是“第七个月”，因为古罗马的一年从 3 月算起",
+    "1928 年 9 月，弗莱明度假回来，发现一只培养皿里的霉菌杀死了周围的细菌",
   ],
   "10": [
-    "10月的英文October来自拉丁语octo（八）",
-    "10月的夜空中可以看到猎户座流星雨",
-    "10月的诞生石是欧泊石，象征希望与纯洁",
+    "10 月下旬的猎户座流星雨，与 5 月的那一场来自同一颗哈雷彗星",
+    "1582 年 10 月，几个天主教国家改用新历法，4 日的第二天就是 15 日",
+    "1957 年 10 月 4 日，第一颗人造卫星升空，它每 96 分钟绕地球一圈",
   ],
   "11": [
-    "11月的英文November来自拉丁语novem（九）",
-    "11月11日是光棍节，也是中国最大的购物节",
-    "11月的诞生石是黄水晶，象征真诚与友爱",
+    "狮子座流星雨在 11 月中旬出现，大约每隔三十三年会特别壮观一次",
+    "第一次世界大战的停战协定在 1918 年 11 月 11 日上午 11 时生效",
+    "1859 年 11 月，达尔文的《物种起源》出版，首印 1250 本很快被书商订完",
   ],
   "12": [
-    "12月的英文December来自拉丁语decem（十）",
-    "冬至通常在12月21日或22日，北半球黑夜最长",
-    "12月的诞生石是绿松石，象征成功与幸运",
+    "冬至在 12 月 21 日前后，北半球白天最短，可是最早的日落在更早的几天就过去了",
+    "双子座流星雨在 12 月中旬最密，它的来源是一颗小行星，与多数来自彗星的流星雨不同",
+    "1903 年 12 月 17 日，莱特兄弟的飞机第一次离地，飞行了 12 秒",
   ],
 };
 
 export const MATH_FACTS: readonly DailySelectedFact[] = [
   {
     title: "欧拉恒等式",
-    description: "e^(iπ) + 1 = 0 被誉为最优美的数学公式，将五个最重要的数学常数联系在一起。",
+    description: "e、i、π、1 和 0，五个常见的数出现在同一个等式里。沿着圆走半圈，就能看懂它。",
     url: "/mathematics/theorems/euler-identity",
   },
   {
     title: "素数的无穷性",
-    description: "欧几里得在公元前300年就证明了素数有无穷多个，这是数论的基石。",
+    description:
+      "把已知的素数全部乘起来再加 1，就会得到新的素因数。欧几里得用这个想法说明素数没有尽头。",
     url: "/mathematics/mathematicians/euclid",
   },
   {
     title: "哥德尔不完备定理",
-    description: "任何包含算术的一致形式系统都存在不可判定的命题，这改变了数学的根基。",
+    description: "一套能做算术、又不自相矛盾的规则，总会有它自己判断不了的命题。",
     url: "/mathematics/theorems/godel-incompleteness",
   },
   {
     title: "费马大定理",
-    description: "x^n + y^n = z^n 在 n>2 时无正整数解，这个猜想花了358年才被安德鲁·怀尔斯证明。",
+    description: "费马在书页边上说自己有证明，只是地方太小写不下。后来的人花了 358 年才补上。",
     url: "/mathematics/theorems/fermat-last-theorem",
   },
   {
     title: "黄金比例",
-    description: "φ = (1+√5)/2 ≈ 1.618，出现在自然界、艺术和建筑中，被认为是美的数学表达。",
+    description: "约等于 1.618。许多名画和建筑“符合黄金比例”的说法，其实是后来的人量出来的。",
     url: "/arts/foundations/proportion-and-harmony",
   },
   {
     title: "黎曼猜想",
-    description: "关于素数分布的核心猜想，至今未被证明，是千禧年七大数学难题之一。",
+    description: "1859 年提出，关系到素数怎样分布。2026 年才公布第一份经计算机逐行核对的证明。",
     url: "/mathematics/theorems/riemann-hypothesis",
   },
   {
-    title: "圆周率的奥秘",
-    description: "π是无理数也是超越数，小数位无穷无尽且不循环，目前已计算到数百万亿位。",
+    title: "圆周率",
+    description: "一千五百年前，祖冲之算出它在 3.1415926 和 3.1415927 之间，这个纪录保持了近千年。",
     url: "/mathematics/mathematicians/zu-chongzhi",
   },
   {
     title: "莫比乌斯带",
-    description: "只有一条边和一个面的曲面，是拓扑学最经典的研究对象之一。",
+    description: "把纸条扭半圈再粘起来，用笔沿中间一直画，能画遍“两面”，因为它只有一个面。",
     url: "/mathematics/knowledge-base/几何--拓扑学入门",
   },
   {
     title: "分形几何",
-    description: "曼德博集合展示了简单迭代规则如何产生无限复杂的图案，揭示了混沌中的秩序。",
+    description: "海岸线有多长？尺子越短，量出来越长。这种图形的维数可以不是整数。",
     url: "/mathematics/concepts/fractal",
   },
   {
     title: "四色定理",
-    description: "任何地图只需四种颜色就能确保相邻区域不同色，1976年首次用计算机辅助证明。",
+    description: "给任何地图上色，四种颜色就够。1976 年的证明让计算机检查了一千多种情形。",
     url: "/mathematics/theorems/four-color-theorem",
   },
   {
     title: "无穷大的等级",
-    description: "康托尔证明了无穷大有不同的大小：自然数的无穷小于实数的无穷。",
+    description: "自然数和偶数一样多，小数却比自然数更多。康托尔证明了无穷也分大小。",
     url: "/mathematics/theorems/cantors-theorem",
   },
   {
     title: "博弈论",
-    description: "纳什均衡揭示了在非合作博弈中，每个参与者都选择最优策略时的状态。",
+    description: "两个人都为自己打算，结果可能对两个人都更差。囚徒困境把这件事算得很清楚。",
     url: "/mathematics/concepts/game-theory",
   },
   {
-    title: "欧拉公式",
-    description: "V - E + F = 2 揭示了多面体的顶点、边和面之间的基本关系。",
-    url: "/mathematics/concepts/topology",
+    title: "多面体公式",
+    description: "数一数正方体的顶点、棱和面：8 减 12 加 6 等于 2。换成别的凸多面体，结果还是 2。",
+    url: "/mathematics/theorems/euler-polyhedron-formula",
   },
   {
     title: "概率论的起源",
-    description: "帕斯卡和费马在1654年的通信中奠定了概率论的基础，起源于赌博问题。",
+    description:
+      "一场没有赌完的牌局，赌金怎样分才公平？帕斯卡和费马在 1654 年写信讨论，概率论由此开始。",
     url: "/mathematics/concepts/probability",
   },
   {
-    title: "集合论悖论",
-    description: "罗素悖论动摇了朴素集合论的基础，推动了公理化集合论的发展。",
+    title: "罗素悖论",
+    description: "理发师只给不自己刮脸的人刮脸，他该不该给自己刮？这个难题动摇过集合论。",
     url: "/mathematics/paradoxes/russels-paradox",
   },
 ];
 
 export const LIFE_SCIENCE_FACTS: readonly DailySelectedFact[] = [
   {
-    title: "DNA的双螺旋",
-    description: "1953年沃森和克里克发现了DNA的双螺旋结构，开启了分子生物学时代。",
+    title: "DNA 的双螺旋",
+    description: "1953 年，沃森和克里克搭出双螺旋模型，关键线索之一是富兰克林组拍下的 X 射线照片。",
     url: "/life-science/knowledge-base/人体--DNA与遗传",
   },
   {
-    title: "寒武纪生命大爆发",
-    description: "约5.4亿年前，地球上几乎所有动物门类在短短2000万年内同时出现。",
+    title: "寒武纪大爆发",
+    description: "约五亿四千万年前起，许多动物门类在几千万年里先后出现在化石中，比过去快得多。",
     url: "/life-science/knowledge-base/关键事件--寒武纪大爆发",
   },
   {
     title: "线粒体夏娃",
-    description: "所有现代人类的线粒体DNA都可以追溯到约15万年前非洲的一位女性祖先。",
+    description:
+      "今天所有人的线粒体都能追溯到约十几万年前的一位非洲女性。当时还有许多别的女性活着。",
     url: "/human-history/knowledge/远古时期--人类起源",
   },
   {
-    title: "CRISPR基因编辑",
-    description: "CRISPR-Cas9技术让精确编辑基因组成为可能，正在改变医学和农业。",
+    title: "基因编辑",
+    description: "CRISPR 原来是细菌抵抗病毒的办法。科学家借用它，在选定的位置剪开 DNA。",
     url: "/life-science/knowledge-base/当代议题--基因编辑",
   },
   {
-    title: "五次大灭绝",
-    description: "地球历史上经历了五次大规模物种灭绝，每次都重塑了生命的演化方向。",
+    title: "第六次大灭绝",
+    description: "今天物种消失的速度比平常快得多，但离地质史上失去四分之三物种的规模还有距离。",
     url: "/life-science/knowledge-base/当代议题--第六次大灭绝",
   },
   {
-    title: "光合作用的奇迹",
-    description: "植物、藻类和蓝藻通过光合作用将太阳能转化为化学能，维持了地球几乎所有的生命。",
+    title: "光合作用",
+    description: "植物长高长重，材料主要来自空气里的二氧化碳和水，泥土只提供很少一部分。",
     url: "/life-science/knowledge-base/分子生物学--photosynthesis",
   },
   {
-    title: "人类基因组",
-    description:
-      "人类基因组包含约20000-25000个基因，但98%的DNA曾被认为是'垃圾'，现在发现有重要功能。",
+    title: "人类的基因",
+    description: "人大约有两万个制造蛋白质的基因，只占全部 DNA 的不到百分之二。",
     url: "/life-science/knowledge-base/人体--DNA与遗传",
   },
   {
-    title: "共生与进化",
-    description: "线粒体曾经是独立的细菌，通过内共生与真核细胞结合，成为细胞的'能量工厂'。",
+    title: "内共生",
+    description: "细胞里的线粒体有自己的 DNA，它的祖先是十几亿年前住进别的细胞里的细菌。",
     url: "/life-science/knowledge-base/关键事件--内共生起源",
   },
   {
-    title: "表观遗传学",
-    description: "环境可以通过表观遗传修饰影响基因表达，且某些修饰可以遗传给后代。",
+    title: "表观遗传",
+    description: "皮肤细胞和神经细胞的 DNA 几乎一样，差别在于哪些基因打开，哪些关上。",
     url: "/life-science/knowledge-base/分子生物学--表观遗传",
   },
   {
     title: "微生物组",
-    description: "人体内寄居着约38万亿微生物，它们影响免疫、消化甚至情绪和行为。",
+    description: "人身体里的细菌约有 38 万亿个，与人自己的细胞数量差不多。",
     url: "/life-science/knowledge-base/人体--微生物组",
   },
   {
-    title: "趋同进化",
-    description: "章鱼的眼睛和人类的眼睛结构惊人相似，但独立进化了至少5亿年。",
+    title: "眼睛的进化",
+    description: "章鱼和人的眼睛都像照相机，却是分别演化出来的。章鱼的视网膜没有盲点。",
     url: "/life-science/knowledge-base/进化专题--眼睛的进化",
   },
   {
     title: "朊病毒",
-    description: "朊病毒是不含核酸的感染性蛋白质，挑战了'所有病原体都需要遗传物质'的传统观念。",
+    description: "一种折错了形状的蛋白质，能让正常的蛋白质也跟着折错，于是疾病会传播。",
     url: "/chemistry/substances/proteins-chemistry",
   },
   {
-    title: "干细胞的潜力",
-    description: "干细胞可以分化为人体200多种细胞类型中的任何一种，是再生医学的希望。",
+    title: "干细胞",
+    description:
+      "受精卵最初的细胞能长成身体的任何部分。2006 年，科学家让皮肤细胞退回到相似的状态。",
     url: "/life-science/knowledge-base/分子生物学--干细胞",
   },
   {
-    title: "生命的化学起源",
-    description: "米勒-尤里实验证明，原始地球条件下无机物可以自发形成氨基酸等有机分子。",
+    title: "生命起源",
+    description: "1953 年，米勒给几种气体通电，瓶子里出现了氨基酸。从氨基酸到生命，路还很长。",
     url: "/life-science/knowledge-base/当代议题--生命起源研究",
   },
   {
     title: "生物钟",
-    description: "几乎所有生物都有内在的昼夜节律，由基因调控的分子时钟驱动。",
+    description: "把人关在看不到日光的地方，身体仍会大约每二十四小时循环一次。",
     url: "/life-science/knowledge-base/生理学--生物钟与昼夜节律",
   },
 ];
 
 export const COSMOLOGY_FACTS: readonly DailySelectedFact[] = [
   {
-    title: "宇宙微波背景辐射",
-    description: "大爆炸留下的余辉，温度约2.7K，是宇宙最古老的光。",
+    title: "宇宙微波背景",
+    description: "宇宙 38 万岁时发出的光，今天还在四面八方。它现在的温度只有 2.7 开。",
     url: "/cosmology/knowledge-base/宇宙微波背景",
   },
   {
     title: "暗能量",
-    description: "约占宇宙总能量的68%，是推动宇宙加速膨胀的神秘力量。",
+    description: "宇宙的膨胀在加快。科学家把造成它的原因叫作暗能量，约占宇宙总量的 68%。",
     url: "/cosmology/knowledge-base/宇宙学基础--暗能量与状态方程",
   },
   {
     title: "哈勃定律",
-    description: "星系远离我们的速度与距离成正比，揭示了宇宙正在膨胀。",
+    description: "越远的星系，离开我们越快。把这个规律倒推回去，宇宙曾经又密又热。",
     url: "/cosmology/dialogues/hubble-lemaitre",
   },
   {
     title: "宇宙的年龄",
-    description: "通过宇宙微波背景辐射精确测量，宇宙的年龄约为138亿年。",
+    description: "约 138 亿岁。最老的恒星和早期宇宙留下的光，给出了相近的答案。",
     url: "/cosmology/knowledge-base/宇宙学基础--宇宙的年龄测定",
   },
   {
     title: "宇宙大尺度结构",
-    description: "星系构成纤维状结构和巨大空洞，形成宇宙网。",
+    description: "星系连成细丝，围着巨大的空洞，有的空洞宽达几亿光年。",
     url: "/cosmology/knowledge-base/宇宙大尺度结构",
   },
   {
-    title: "暴胀理论",
-    description: "宇宙在诞生后极短时间内经历了指数级膨胀，解释了宇宙的平坦性。",
+    title: "宇宙暴胀",
+    description: "理论认为，宇宙最初的一瞬间曾经急速膨胀。它能解释许多现象，直接的证据还在寻找。",
     url: "/cosmology/knowledge-base/cosmic-inflation",
   },
   {
     title: "暗物质",
-    description: "约占宇宙总质量的27%，不发光也不与光相互作用，但通过引力影响星系运动。",
+    description: "星系外围的恒星转得太快，看得见的物质拉不住它们。多出来的引力来自哪里，还不知道。",
     url: "/cosmology/knowledge-base/暗物质与暗能量",
   },
   {
-    title: "宇宙的命运",
-    description: "宇宙可能面临大冻结、大撕裂或大坍缩三种终极命运。",
+    title: "宇宙的最终命运",
+    description: "如果膨胀一直继续，恒星会先后熄灭，宇宙变得又冷又空。",
     url: "/cosmology/knowledge-base/宇宙的最终命运",
   },
   {
-    title: "多宇宙假说",
-    description: "某些物理理论暗示我们的宇宙可能只是无数宇宙中的一个。",
+    title: "多重宇宙",
+    description: "有些理论推出，我们的宇宙可能只是许多宇宙中的一个。怎样检验它，仍有争论。",
     url: "/cosmology/knowledge-base/多重宇宙假说",
   },
   {
-    title: "宇宙的平坦性",
-    description: "观测表明宇宙的空间曲率非常接近于零，这意味着宇宙在大尺度上是平坦的。",
-    url: "/cosmology/knowledge-base/cosmic-inflation",
+    title: "中子星",
+    description: "一勺中子星物质约有几亿吨重。有的中子星每秒自转几百圈。",
+    url: "/cosmology/knowledge-base/中子星与脉冲星",
   },
   {
     title: "星系的形成",
-    description: "暗物质晕是星系形成的骨架，普通物质在引力作用下聚集形成恒星和星系。",
+    description: "银河系现在还在吞并小星系，天上能找到它们被拉长后留下的星流。",
     url: "/cosmology/knowledge-base/星系形成与演化",
   },
   {
-    title: "宇宙的元素起源",
-    description: "氢和氦在大爆炸中形成，其他元素在恒星内部和超新星爆发中合成。",
-    url: "/cosmology/knowledge-base/宇宙学基础--太初核合成",
+    title: "元素从哪里来",
+    description: "氢几乎都来自宇宙最初几分钟，你身体里的碳和氧则来自恒星。",
+    url: "/cosmology/knowledge-base/恒星核合成",
   },
 ];
 
@@ -416,123 +419,121 @@ export const PSYCHOLOGY_FACTS: readonly DailySelectedFact[] = [
 export const COMPUTER_SCIENCE_FACTS: readonly DailySelectedFact[] = [
   {
     title: "图灵机",
-    description:
-      "图灵在 1936 年用一台纸上的假想机器定义了「什么是计算」，奠定了所有计算机的能力边界。",
+    description: "图灵在 1936 年设想了一台只会读写纸带的机器。今天的计算机能算的，它原则上都能算。",
     url: "/computer-science/pioneers/alan-turing",
   },
   {
     title: "停机问题",
     description:
-      "没有任何程序能对所有「程序+输入」判断它会停机还是永远运行——计算机科学第一个不可能性定理。",
+      "没有一个程序能判断所有别的程序会不会停下来。图灵用一个自相矛盾的例子证明了这一点。",
     url: "/computer-science/theory/computability",
   },
   {
-    title: "P vs NP",
-    description:
-      "「验证一个答案是否容易，找到它就一定容易吗？」这是千禧年七大难题中最受关注的一个。",
+    title: "P 与 NP",
+    description: "检查一个填好的数独很快，自己填出来却很慢。检查容易的问题，是不是都有快的解法？",
     url: "/computer-science/theory/computational-complexity",
   },
   {
-    title: "香农信息论",
-    description: "香农 1948 年用「比特」量化了信息，证明了任何信道都有不可逾越的容量上限。",
+    title: "信息论",
+    description: "一次公平的抛硬币，结果正好是 1 比特。香农在 1948 年给信息定下了单位。",
     url: "/computer-science/pioneers/claude-shannon",
   },
   {
-    title: "公钥密码 RSA",
-    description: "RSA 让素未谋面的双方在公开信道上安全通信，其安全性建立在大数分解的数论难题之上。",
+    title: "公钥密码",
+    description: "把两个大素数相乘很容易，从乘积找回它们却极难。许多加密通信靠的就是这个差别。",
     url: "/computer-science/algorithms/public-key-rsa",
   },
   {
     title: "反向传播",
-    description: "深度学习的引擎：用链式法则把误差从输出层逐层传回，是当代 AI 革命的数学心脏。",
+    description: "神经网络答错以后，把误差一层层往回算，每个连接都改一点点。",
     url: "/computer-science/algorithms/gradient-descent-backprop",
   },
   {
     title: "冯·诺伊曼架构",
-    description: "把程序和数据一同存在内存里——这个「存储程序」思想是今天几乎所有计算机的蓝图。",
+    description: "把程序和数据放进同一个存储器，换一个任务就不必重新接线。",
     url: "/computer-science/pioneers/john-von-neumann",
   },
   {
     title: "大语言模型",
-    description:
-      "Transformer 架构 + 规模化，让机器在海量文本上「涌现」出推理与对话能力，也引发它是否真正理解的争论。",
+    description: "它从大量文字里学会预测下一个词，也因此会流畅地说出不存在的事情。",
     url: "/computer-science/frontier/large-language-models",
   },
   {
     title: "万维网",
-    description: "Berners-Lee 1989 年用 HTTP/HTML/URL 三件套，把互联网变成了人人可读写的信息空间。",
+    description: "1989 年，伯纳斯-李为了让同事找到资料写了一份建议，上司批注：“含糊，但令人兴奋。”",
     url: "/computer-science/pioneers/tim-berners-lee",
   },
   {
     title: "递归",
-    description: "一个函数调用自身——用有限的代码描述无限的结构，是计算思维最优雅的核心之一。",
+    description: "要数清一摞盒子，可以先拿走最上面一个，再去数剩下的。函数也能这样调用自己。",
     url: "/computer-science/concepts/recursion",
   },
   {
-    title: "哈希与碰撞",
-    description: "哈希把任意数据压成定长指纹；王小云 2004 年攻破 MD5，改写了密码学哈希的安全格局。",
+    title: "哈希",
+    description: "任何文件都能算出一串固定长度的“指纹”，改动一个字，指纹就完全不同。",
     url: "/computer-science/algorithms/hashing",
+  },
+  {
+    title: "零知识证明",
+    description: "你可以让别人相信自己知道一个秘密，又不把秘密说出来。",
+    url: "/computer-science/frontier/zero-knowledge-proofs",
   },
 ];
 
 export const POLITICAL_SCIENCE_FACTS: readonly DailySelectedFact[] = [
   {
-    title: "利维坦与社会契约",
-    description: "霍布斯问：一群平等自利、互不信任的个体，凭什么会把权力交给一个共同的权威？",
+    title: "霍布斯",
+    description: "没有共同的权威，人人都得防着别人。霍布斯由此说明，人们为什么愿意服从国家。",
     url: "/political-science/thinkers/thomas-hobbes",
   },
   {
     title: "三权分立",
-    description: "孟德斯鸠主张把立法、行政、司法分开制衡——「以权力制约权力」，成为现代宪政的基石。",
+    description: "制定法律、执行法律和审判案件，交给三批不同的人，让他们互相牵制。",
     url: "/political-science/institutions/constitutionalism-separation-of-powers",
   },
   {
     title: "主权",
-    description: "谁拥有最终的、不可分割的决断权？从博丹到当代，主权概念一直是政治秩序的根问题。",
+    description: "在一块土地上，谁说了算？这个词在十六世纪由法学家博丹仔细解释过。",
     url: "/political-science/concepts/sovereignty",
   },
   {
     title: "自由主义",
-    description:
-      "以个人权利、有限政府与法治为核心的政治传统，内部又分化出古典与社会自由主义两大支流。",
+    description: "政府的权力应当有边界，个人有一些权利连多数人也不能拿走。",
     url: "/political-science/isms/liberalism",
   },
   {
-    title: "国际关系现实主义",
-    description: "在没有世界政府的无政府状态下，国家只能自助求存——这是理解大国博弈的经典视角之一。",
+    title: "现实主义",
+    description: "世界上没有管理各国的政府，所以国家首先要靠自己保证安全。",
     url: "/political-science/international-relations/realism-ir",
   },
   {
     title: "无知之幕",
-    description: "罗尔斯设想：如果你不知道自己将生在社会哪个位置，你会选择怎样的正义原则？",
+    description: "如果不知道自己会生在富人家还是穷人家，你会同意怎样的规则？",
     url: "/political-science/concepts/justice",
   },
   {
     title: "平庸之恶",
-    description: "阿伦特对艾希曼的观察：最大的恶未必出自恶魔，也可能来自不思考的平庸服从。",
+    description: "阿伦特旁听艾希曼受审后写道，可怕的事情也可能由不愿思考的普通人做出来。",
     url: "/political-science/thinkers/hannah-arendt",
   },
   {
     title: "公意",
-    description:
-      "卢梭区分「众意」（个人意志之和）与「公意」（共同体的整体意志），至今仍是民主理论的难题。",
+    description: "大家各自想要的东西加起来，与对共同体有好处的事，是不是一回事？卢梭认为不是。",
     url: "/political-science/thinkers/jean-jacques-rousseau",
   },
   {
     title: "民粹主义",
-    description: "把社会简化为「纯洁的人民」对「腐败的精英」——一种可左可右的「薄意识形态」。",
+    description: "把社会说成善良的人民与腐败的精英两边，左派和右派都可能这样说。",
     url: "/political-science/isms/populism",
   },
   {
     title: "民主衰退",
-    description:
-      "V-Dem 等指标显示，21 世纪以来生活在专制化进程中的人口显著上升，民主并非单向前进。",
+    description: "今天的民主很少在一夜之间被推翻，更常见的是规则一条条被改掉。",
     url: "/political-science/frontier/democratic-backsliding",
   },
   {
     title: "全球治理",
-    description:
-      "在没有世界政府的情况下，联合国、WTO、IMF 等机制如何协调一个相互依存却主权林立的世界？",
+    description: "没有世界政府，邮件、航班和疫情却要各国一起管，靠的是条约和国际组织。",
     url: "/political-science/international-relations/global-governance",
   },
 ];
@@ -541,97 +542,117 @@ export const EARTH_SCIENCE_FACTS: readonly DailySelectedFact[] = [
   {
     title: "大陆漂移",
     description:
-      "魏格纳 1912 年提出大陆曾连成一体，因拿不出移动机制被嘲笑半个世纪，直到板块构造为他平反。",
+      "魏格纳在 1912 年提出大陆曾经连在一起，却说不清是什么推动它们。五十年后才找到答案。",
     url: "/earth-science/pioneers/alfred-wegener",
   },
   {
     title: "板块边界",
-    description: "地球表层裂成约十几块板块，它们的汇聚、离散与错动，塑造了地震带、火山链与高山。",
+    description: "板块移动的速度和指甲生长差不多，几百万年就能抬起一座山脉。",
     url: "/earth-science/concepts/plate-boundaries",
   },
   {
     title: "科里奥利效应",
-    description: "地球自转让运动物体偏转——它决定了气旋的旋向与信风的走向，却管不了你家的马桶。",
+    description: "地球自转使台风在北半球逆时针旋转。洗手池太小，水往哪边转与它无关。",
     url: "/earth-science/concepts/coriolis-effect",
   },
   {
     title: "碳循环",
-    description:
-      "碳在大气、海洋、岩石与生命之间流动；硅酸盐风化这台「慢恒温器」让地球气候在亿年尺度上保持宜居。",
+    description: "雨水慢慢溶解岩石，把空气里的二氧化碳带进海里。这个过程要几十万年才见效。",
     url: "/earth-science/concepts/carbon-cycle",
   },
   {
-    title: "坦博拉火山 1815",
-    description:
-      "史上最大喷发之一，平流层硫气溶胶让 1816 成为北半球「无夏之年」，饥荒与迁徙改写了历史。",
+    title: "坦博拉火山",
+    description: "1815 年的这次喷发把大量硫送上高空，第二年欧洲和北美夏天下雪，庄稼歉收。",
     url: "/earth-science/events/tambora-1815",
   },
   {
     title: "大氧化事件",
-    description: "约 24 亿年前，蓝藻的产氧光合作用第一次大规模改造了行星大气——生命重塑了地球。",
+    description: "约二十四亿年前，微生物放出的氧气开始在空气中积累，海里的铁早已先被氧化。",
     url: "/earth-science/events/great-oxidation-event",
   },
   {
     title: "气候临界点",
-    description:
-      "AMOC、冰盖、雨林等系统可能存在不可逆的「临界点」——高后果但充满不确定，是当下最受关注的前沿。",
+    description: "冰盖和洋流到了某个程度，可能会自己继续变化，很难退回原来的样子。",
     url: "/earth-science/frontier/climate-tipping-points",
   },
   {
     title: "地球内部",
-    description: "我们钻不到地心，却靠地震波的「影区」听出了地壳、地幔、液态外核与固态内核的分层。",
+    description: "人钻得最深的洞只有十二千米。地球里面的样子，主要靠地震波来判断。",
     url: "/earth-science/concepts/earth-interior",
+  },
+  {
+    title: "潮汐",
+    description: "月亮的引力在地球两侧鼓起两块海水，所以多数海边一天涨潮两次。",
+    url: "/earth-science/concepts/tides",
+  },
+  {
+    title: "地图投影",
+    description:
+      "平面地图总会变形。常见的墨卡托地图上，格陵兰看起来与非洲差不多大，实际只有十四分之一。",
+    url: "/earth-science/concepts/map-projections",
+  },
+  {
+    title: "地震的大小",
+    description: "震级说的是释放了多少能量，烈度说的是某个地方晃得多厉害。同一次地震只有一个震级。",
+    url: "/earth-science/concepts/magnitude-is-not-intensity",
+  },
+  {
+    title: "地球磁场",
+    description: "指南针指向的北方，一直在慢慢移动。在地质史上，南北磁极还多次对调。",
+    url: "/earth-science/concepts/earths-magnetic-field",
   },
 ];
 
 export const MEDICINE_FACTS: readonly DailySelectedFact[] = [
   {
     title: "细菌致病论",
-    description:
-      "在巴斯德与科赫之前，人们以为疾病源自「瘴气」。证明微生物才是元凶，是医学史上最救命的范式转换之一。",
+    description: "过去许多人相信疾病来自难闻的空气。巴斯德和科赫的实验，让人们看见了微生物。",
     url: "/medicine/concepts/germ-theory",
   },
   {
-    title: "牛痘接种 1796",
-    description:
-      "詹纳发现挤奶女工不得天花，用牛痘为一个男孩接种——人类第一支疫苗，最终让天花成为唯一被根除的传染病。",
+    title: "接种牛痘",
+    description: "1796 年，詹纳把牛痘的脓液接种给一个男孩。牛痘很轻，却能让人不再得天花。",
     url: "/medicine/events/jenner-smallpox-vaccination",
   },
   {
-    title: "斯诺与宽街水泵",
-    description:
-      "1854 年伦敦霍乱，斯诺用一张点子地图把疫情锁定到一口水井，移走泵柄——流行病学就此诞生。",
+    title: "宽街水泵",
+    description: "1854 年伦敦霍乱，斯诺在地图上标出死者的住处，发现他们大多喝同一口井的水。",
     url: "/medicine/events/snow-cholera-broad-street",
   },
   {
     title: "抗生素耐药性",
-    description:
-      "弗莱明在领诺奖时就警告：滥用青霉素会逼出耐药菌。这是达尔文的自然选择在医院里实时上演。",
+    description: "药物杀死怕它的细菌，留下不怕它的。弗莱明在 1945 年就提醒过这一点。",
     url: "/medicine/concepts/antibiotic-resistance",
   },
   {
     title: "青蒿素",
-    description:
-      "屠呦呦从东晋葛洪《肘后备急方》获得灵感，用低温乙醚提取出青蒿素——古人的观察 + 现代的验证，挽救数百万生命。",
+    description: "屠呦呦从东晋葛洪的一句“绞取汁”想到，加热可能破坏了药效，于是改用低温提取。",
     url: "/medicine/figures/tu-youyou",
   },
   {
     title: "循证医学",
-    description:
-      "凭名医经验还是凭随机对照试验？循证医学主张让证据而非权威说话——这场静悄悄的革命重塑了现代临床。",
+    description: "一种治疗有没有用，不能只听名医怎样说，要看公平的比较试验。",
     url: "/medicine/concepts/evidence-based-medicine",
   },
   {
     title: "mRNA 疫苗",
-    description:
-      "卡里科与魏斯曼坐了几十年冷板凳的 mRNA 技术，在 COVID 中数月内变成疫苗，并赢得 2023 年诺贝尔奖。",
+    description: "它送进身体的是一张制造说明，细胞照着做出病毒的一小部分，让免疫系统提前认识。",
     url: "/medicine/technologies/mrna-vaccine",
   },
   {
-    title: "塔斯基吉梅毒研究",
-    description:
-      "美国一项持续 40 年、刻意不予治疗的研究，是医学伦理最黑暗的一页，直接催生了「知情同意」制度。",
+    title: "塔斯基吉研究",
+    description: "美国研究者曾观察几百名患梅毒的黑人四十年，却没有告诉他们实情，也不给有效的药。",
     url: "/medicine/events/tuskegee-syphilis-study",
+  },
+  {
+    title: "免疫系统",
+    description: "得过一次的病常常不再得，因为身体留下了一批记得它的细胞。",
+    url: "/medicine/concepts/immune-system",
+  },
+  {
+    title: "血液",
+    description: "输红细胞时，O 型血可以给别人的最多；输血浆时，规则正好反过来。",
+    url: "/medicine/concepts/hematology",
   },
 ];
 
@@ -639,50 +660,48 @@ export const CHEMISTRY_FACTS: readonly DailySelectedFact[] = [
   {
     title: "门捷列夫的周期表",
     description:
-      "1869 年门捷列夫排出周期表时，故意留下空格并预言了未知元素的性质——后来镓、锗的发现一一应验，堪称化学最漂亮的预言。",
+      "1869 年，他在表里留下几个空格，还预言了缺少的元素是什么样子。镓和锗后来都找到了。",
     url: "/chemistry/milestones/mendeleev-periodic-law",
   },
   {
-    title: "拉瓦锡的氧化学革命",
-    description:
-      "在他之前，人们以为燃烧是物质释放「燃素」。拉瓦锡用天平证明燃烧其实是与氧结合——化学从此进入定量时代。",
+    title: "拉瓦锡与氧",
+    description: "金属烧过以后变重了。拉瓦锡用天平证明，多出来的重量来自空气中的氧。",
     url: "/chemistry/milestones/lavoisier-oxygen-revolution",
   },
   {
-    title: "哈伯-博施合成氨",
-    description:
-      "把空气里惰性的氮变成肥料，养活了今天近一半的人口；同样的技术也造出了炸药——一项发明的两副面孔。",
+    title: "合成氨",
+    description: "用空气里的氮制造肥料，养活了将近一半的人口。同一种方法也用来制造炸药。",
     url: "/chemistry/milestones/haber-bosch-process",
   },
   {
-    title: "为什么水这么反常",
-    description:
-      "冰会浮在水上、水的沸点高得离谱——这些「反常」都源于水分子的极性与氢键，也正是它们让地球宜居。",
+    title: "水",
+    description: "多数东西结冰会下沉，冰却浮在水上。湖面先结冰，下面的鱼才能过冬。",
     url: "/chemistry/substances/water",
   },
   {
-    title: "碳的多副面孔",
-    description:
-      "同样是碳原子：排成一种结构是坚硬的金刚石，换一种就是柔软的石墨，再换是只有一个原子厚的石墨烯。",
+    title: "碳的不同样子",
+    description: "钻石和铅笔芯都由碳原子组成，差别只在原子怎样排列。",
     url: "/chemistry/substances/carbon-allotropes",
   },
   {
-    title: "催化剂：化学的「媒人」",
-    description:
-      "它降低反应的「门槛」（活化能）、加速反应，自己却毫发无损。从汽车尾气净化到体内的酶，催化无处不在。",
+    title: "催化剂",
+    description: "它帮助反应走一条更容易的路，反应结束后自己没有减少。身体里的酶就是催化剂。",
     url: "/chemistry/substances/catalysts",
   },
   {
-    title: "氧化还原：电子的搬运",
-    description:
-      "呼吸、生锈、电池、燃烧，本质上都是电子从一处搬到另一处。氧化还原把这些看似无关的现象统一了起来。",
+    title: "氧化还原",
+    description: "铁生锈、纸燃烧、电池放电，都是电子从一种物质转移到另一种物质。",
     url: "/chemistry/concepts/redox-reactions",
   },
   {
-    title: "摩尔：化学家怎么数原子",
-    description:
-      "原子太小没法一个个数，于是化学家用「摩尔」打包：1 摩尔就是约 6.022×10²³ 个粒子——阿伏伽德罗常数。",
+    title: "摩尔",
+    description: "18 克水里约有 6.022×10²³ 个分子。化学家用“摩尔”来数它们，就像用“打”来数鸡蛋。",
     url: "/chemistry/concepts/the-mole",
+  },
+  {
+    title: "周期表",
+    description: "同一列的元素性质相似，因为它们最外面的电子数相同。",
+    url: "/chemistry/concepts/periodic-table",
   },
 ];
 
@@ -690,57 +709,52 @@ export const LINGUISTICS_FACTS: readonly DailySelectedFact[] = [
   {
     title: "Wug 测试",
     description:
-      "给儿童一个没听过的假词，看他们会不会自己加上复数词尾——这证明语法规则是可生成的，不是死记硬背。",
+      "1958 年，研究者指着一只假想的小动物说它叫 wug。两只呢？孩子们从没听过，也会说 wugs。",
     url: "/linguistics/acquisition-and-mind/wug-test-morphology-analysis",
   },
   {
-    title: "语言是否塑造思维",
-    description:
-      "强萨丕尔-沃尔夫假说已被放弃；弱版本——词汇边界影响分类速度——在颜色等领域有谨慎的实验支持。",
+    title: "语言会不会影响思维",
+    description: "语言不能决定你能想什么。在分辨颜色等任务上，它会带来一些小而可测的影响。",
     url: "/linguistics/acquisition-and-mind/language-thought-debate",
   },
   {
-    title: "汉语方言还是语言",
-    description:
-      "各「方言」口语差距可达语言一级；称为方言还是语言，取决于互通度之外的历史与政治标准。",
+    title: "汉语方言",
+    description: "北京人听不懂广州话。它们算方言还是语言，除了能不能听懂，还与历史和认同有关。",
     url: "/linguistics/history-typology-society/chinese-dialects",
   },
   {
-    title: "濒危语言复振",
-    description:
-      "语言巢、官方地位和社区学校可以把濒危语言拉回日常使用，但成功取决于制度，不只是词典。",
+    title: "让语言重新活起来",
+    description: "新西兰的毛利人开办幼儿园，请老人整天用毛利语陪孩子，这个办法叫“语言巢”。",
     url: "/linguistics/history-typology-society/endangered-language-revitalization",
   },
   {
-    title: "爱斯基摩雪词神话",
-    description:
-      "所谓「爱斯基摩人有几十个雪的词」是被反复转述的都市传说，语言学自己已经把它拆开过了。",
+    title: "爱斯基摩人的雪",
+    description: "“爱斯基摩人有几十个表示雪的词”，这个说法越传数字越大，原来的记录只有四个。",
     url: "/linguistics/history-typology-society/eskimo-snow-words-hoax",
   },
   {
-    title: "语系与比较方法",
-    description: "同源词的系统对应能重建语系；词汇统计学的捷径则多次被证伪。",
+    title: "语系",
+    description: "英语的 father 和拉丁语的 pater 有整齐的声音对应，说明它们有共同的祖先。",
     url: "/linguistics/history-typology-society/language-families",
   },
   {
-    title: "儿童怎样生成没听过的词",
-    description: "第一语言习得不是模仿录音带：儿童会过度规则化，说明他们在抽取可推广的形态模式。",
+    title: "孩子怎样学说话",
+    description: "孩子会说出 goed 这样的错词。没有大人这样说，可见他们在自己总结规则。",
     url: "/linguistics/acquisition-and-mind/first-language-acquisition",
   },
   {
-    title: "语料标注决定结论",
-    description: "标注方案、一致性和抽样，会先于任何模型决定语料库研究能说什么。",
+    title: "怎样给语料做标记",
+    description: "两个人给同样的句子做标记，结果可能不一样。研究者要先算出他们有多一致。",
     url: "/linguistics/methods-and-frontiers/corpus-annotation-and-agreement",
   },
   {
-    title: "形态学追问的不是字数",
-    description: "形态学问的是形式与功能怎样在词内反复对应，以及这种对应能推广多远。",
+    title: "词的内部",
+    description: "“老师们”里的“们”不能单独使用，却有固定的意思。形态学研究的就是这样的零件。",
     url: "/linguistics/words-sentences-meaning/morphology",
   },
   {
-    title: "类型学比较结构共现",
-    description:
-      "类型学比较的是结构如何共现，不是给语言贴永久标签；一条共性必须先过抽样与接触这两关。",
+    title: "比较世界的语言",
+    description: "世界上大约一半的语言，把动词放在句子最后，例如日语和土耳其语。",
     url: "/linguistics/history-typology-society/linguistic-typology",
   },
 ];
@@ -748,290 +762,398 @@ export const LINGUISTICS_FACTS: readonly DailySelectedFact[] = [
 export const LAW_FACTS: readonly DailySelectedFact[] = [
   {
     title: "马伯里诉麦迪逊",
-    description:
-      "美国最高法院第一次明确主张可以宣布国会立法违宪——司法审查从此成为宪政结构的一部分。",
+    description: "1803 年，一场小小的任命纠纷让美国最高法院宣布：违反宪法的法律无效。",
     url: "/law/judgment-analyses/marbury-v-madison-judicial-review",
   },
   {
     title: "布朗诉教育委员会",
     description:
-      "隔离但平等在公立学校被推翻；判决改变的是宪法解释，落实则花了更长的政治与社会过程。",
+      "1954 年，美国最高法院判定，按种族分开的公立学校不可能平等。真正合校又花了许多年。",
     url: "/law/judgment-analyses/brown-v-board-equal-protection",
   },
   {
-    title: "Donoghue 的注意义务",
-    description: "姜汁啤酒里的蜗牛，把邻人原则写进普通法：你必须合理注意可预见会受影响的人。",
+    title: "瓶子里的蜗牛",
+    description:
+      "朋友请她喝姜汁啤酒，瓶里据说有一只蜗牛。她没有付钱，能不能告厂家？1932 年的回答是能。",
     url: "/law/judgment-analyses/donoghue-v-stevenson-duty-of-care",
   },
   {
     title: "程序正义",
-    description: "看得见的正义要求告知、听证和中立裁判；结果对，程序也可以是错的。",
+    description: "即使结果正确，不让当事人知道理由、不给他说话的机会，仍然不公平。",
     url: "/law/criminal-and-procedure/procedural-justice",
   },
   {
-    title: "法规解释之争",
-    description:
-      "文本、意图与目的会指向不同答案；解释方法本身就是一场关于谁有权说法律是什么的争论。",
+    title: "怎样解释法律",
+    description: "“公园内禁止车辆”，那么婴儿车和救护车呢？法官要决定按字面还是按目的来理解。",
     url: "/law/foundations/statutory-interpretation",
   },
   {
-    title: "权利与义务的解剖",
-    description:
-      "霍菲尔德把含糊的「权利」拆成请求权、特权、权力和豁免——混用这四者会让论证自己打架。",
+    title: "权利是什么",
+    description: "你有权走进公园，和别人有义务让你进去，是两件事。法学家霍菲尔德把它们仔细分开。",
     url: "/law/foundations/rights-and-duties",
   },
   {
-    title: "国际法没有世界政府",
-    description: "国家仍受条约、习惯和国际机构约束；强制力不足不等于没有法律。",
+    title: "国际法",
+    description: "没有世界警察，多数国家仍然遵守多数条约，因为它们也需要别人遵守。",
     url: "/law/global-and-digital/international-law",
   },
   {
-    title: "数据权利",
-    description: "从独处权到被遗忘权，隐私法追的是控制与同意，而不只是把数据藏起来。",
+    title: "数据与隐私",
+    description: "2014 年，欧洲法院支持一位西班牙人，要求搜索引擎不再显示一条过时的旧闻。",
     url: "/law/global-and-digital/digital-rights-and-privacy",
   },
   {
-    title: "法治不是口号",
-    description: "规则之治要求公开、可预期和同等适用；人治可以高效，但把命运交给个别意志。",
+    title: "法治",
+    description: "规则要事先公布，对所有人一样适用，包括制定规则的人。",
     url: "/law/foundations/rule-of-law",
   },
   {
-    title: "纠纷大多不进法庭",
-    description: "调解、仲裁与和解消化了绝大多数争议；诉讼是昂贵的例外，不是日常默认。",
+    title: "打官司以外的办法",
+    description: "多数纠纷没有等到判决就结束了，靠的是协商、调解或者仲裁。",
     url: "/law/criminal-and-procedure/dispute-resolution",
+  },
+  {
+    title: "抽烟球的广告",
+    description:
+      "1893 年，一家公司登广告说用了产品还得流感就赔 100 英镑。有人真的来要，法院判公司付钱。",
+    url: "/law/judgment-analyses/carlill-v-carbolic-smoke-ball",
   },
 ];
 
 export const ARTS_FACTS: readonly DailySelectedFact[] = [
   {
-    title: "透视改变观看",
-    description: "线性透视不是眼睛的本能，而是一场被发明出来的视觉革命：空间可以被计算。",
+    title: "透视",
+    description: "铁轨看起来在远处相交。十五世纪的意大利人找到规则，把这种感觉画在平面上。",
     url: "/arts/foundations/perspective-and-space",
   },
   {
-    title: "美是客观的吗",
-    description:
-      "休谟把趣味放回鉴赏共同体，康德则追问判断如何要求别人同意——「美」从来不是纯私人口味。",
+    title: "美是不是各人各的看法",
+    description: "说“我喜欢”，别人无法反驳；说“它很美”，就好像希望别人也同意。康德注意到这个差别。",
     url: "/arts/aesthetics/what-is-beauty",
   },
   {
-    title: "比例与和谐",
-    description: "黄金比例常被事后测量出来；真正可核对的，是比例系统如何组织立面、柱式与画面。",
-    url: "/arts/foundations/proportion-and-harmony",
+    title: "帕特农神庙",
+    description: "它的台阶看起来很平，其实中间比两端高出约十厘米，柱子也稍微向里倾斜。",
+    url: "/arts/architecture/parthenon-curved-lines",
   },
   {
-    title: "博物馆在讲谁的故事",
-    description: "展墙顺序、标签和灯光都是论证；展示本身决定谁被看见、谁被省略。",
+    title: "博物馆的说明牌",
+    description: "同一件展品，换一段说明，观众看到的东西就变了。谁来写这段话，很重要。",
     url: "/arts/aesthetics/museums-and-display",
   },
   {
     title: "公共纪念碑",
-    description: "纪念碑争的不是石头，而是谁被公共空间记住、由谁决定拆除或保留。",
+    description: "城市里立着谁的雕像，由谁决定？几十年后，人们可能会重新争论。",
     url: "/arts/aesthetics/public-art-and-monuments",
   },
   {
     title: "东亚木构",
-    description: "斗拱把屋顶荷载层层传递到柱网；抗震靠的是柔性节点，不是把木头当成石头用。",
+    description: "斗拱把沉重的屋檐一层层托住。地震时，木头的接头可以轻微活动，消耗一部分力量。",
     url: "/arts/architecture/east-asian-timber-frame",
   },
   {
-    title: "色彩不是颜料表",
-    description: "色彩同时是光学、材料和惯例；同一种红在不同光与底子上不是同一个红。",
+    title: "颜色会互相影响",
+    description: "同一块灰色，放在红底上略微发绿，放在绿底上又略微发红。",
     url: "/arts/foundations/color-and-light",
   },
   {
-    title: "艺术市场如何定价",
-    description: "杰作的价格由画廊、拍卖、博物馆和叙事共同制造，不是画布上的颜料克数。",
-    url: "/arts/aesthetics/art-market-and-value",
+    title: "飞扶壁",
+    description: "石头屋顶会把墙往外推。哥特式教堂在墙外架起石拱，把这股力送到地面。",
+    url: "/arts/architecture/gothic-cathedral-flying-buttress",
   },
   {
-    title: "日常物也是设计",
-    description: "有的门会被推错，是因为把手在暗示错误的动作——诺曼把这叫做示能。",
+    title: "推不开的门",
+    description: "门上装着把手，人就想去拉。如果它其实要推，问题在设计，不在你。",
     url: "/arts/aesthetics/design-and-everyday-objects",
   },
   {
-    title: "动画的意义在格间",
-    description: "漫画和动画把时间切成画格；意义发生在你补上的那一格空白里。",
+    title: "漫画的空白",
+    description: "两格之间什么也没有画，读者却知道发生了什么。故事有一部分是在空白里完成的。",
     url: "/arts/media/animation-and-comics",
+  },
+  {
+    title: "《格尔尼卡》",
+    description: "毕加索画它的时候，朵拉·玛尔在旁边拍下了一次次改动，有一只举起的拳头后来消失了。",
+    url: "/arts/aesthetics/guernica-from-photograph-to-mural",
+  },
+  {
+    title: "小调的悲伤",
+    description: "把《小星星》里的一个音降低半音，曲子就暗下来。这种感觉有多少是学来的？",
+    url: "/arts/media/why-a-minor-key-sounds-sad",
   },
 ];
 
 export const LITERATURE_FACTS: readonly DailySelectedFact[] = [
   {
-    title: "故事是一种结构",
-    description: "“发生了一件事”还不是故事；叙述要把谁对谁做了什么，按可核对的次序讲出来。",
-    url: "/literature/narrative-basics",
+    title: "故事是什么",
+    description: "“国王死了，王后也死了”是两件事。“国王死了，王后伤心而死”，就成了故事。",
+    url: "/literature/narrative-basics/what-is-a-story",
   },
   {
-    title: "诗行可以计数",
-    description: "韵律与停顿是形式约束，不是装饰。删掉评价词之后，格律仍然站得住。",
-    url: "/literature/poetics-and-form",
+    title: "诗行",
+    description: "读诗时在哪里停顿，会改变意思。换行是诗人手里的一件工具。",
+    url: "/literature/poetics-and-form/meter-and-the-line",
   },
   {
-    title: "史诗保存公共记忆",
-    description: "长篇叙述随口头表演与抄本系统改写；版本比“民族精神”更容易核对。",
-    url: "/literature/world-traditions",
+    title: "史诗怎样记住",
+    description: "几万行的长诗没有文字也能流传，因为歌手记住的是固定的说法和场面，每次重新组合。",
+    url: "/literature/world-traditions/epic-as-public-memory",
   },
   {
-    title: "细读要拿出文本",
-    description: "主题和寓意必须挂到具体论者；能对质的是用词、句法与所据版本。",
-    url: "/literature/theory-and-method",
+    title: "细读",
+    description: "不急着说主题，先问作者为什么用这个词，换一个词会失去什么。",
+    url: "/literature/theory-and-method/close-reading",
   },
   {
-    title: "读者也在生产意义",
-    description: "接受不是被动接收。教材、译本与书市决定哪些作品被反复读到。",
-    url: "/literature/reading-and-reception",
+    title: "读者怎样参与",
+    description: "同一本小说，十六岁读和四十岁读，常常像两本书。",
+    url: "/literature/reading-and-reception/how-readers-make-meaning",
   },
   {
-    title: "正典名单会被改写",
-    description: "书单、奖项与课程把一部分作品写成必须读——这是制度事实，不是作品属性。",
-    url: "/literature/contemporary-edges",
+    title: "必读书单",
+    description: "今天的名著，有些在出版时没有人注意。进入课本和考试，才让它们变成必读。",
+    url: "/literature/contemporary-edges/canon-wars",
+  },
+  {
+    title: "《红楼梦》的版本",
+    description: "林黛玉的眼睛是“含露目”还是“含情目”？不同的旧抄本，写法并不一样。",
+    url: "/literature/world-traditions/dream-of-red-chamber-two-texts",
+  },
+  {
+    title: "松尾芭蕉的青蛙",
+    description: "古池、青蛙、水声，一共十七个音。它被翻译成英文一百多次，每次都不一样。",
+    url: "/literature/poetics-and-form/basho-frog-seventeen-sounds",
+  },
+  {
+    title: "《弗兰肯斯坦》",
+    description: "怪物的故事藏在科学家的话里，科学家的话藏在船长写给姐姐的信里。",
+    url: "/literature/narrative-basics/frankenstein-stories-inside-letters",
+  },
+  {
+    title: "堂吉诃德的客栈",
+    description: "他把客栈当成城堡，老板只好陪他演下去。谁在骗谁，读着读着就分不清了。",
+    url: "/literature/narrative-basics/don-quixote-inn-as-castle",
   },
 ];
 
 export const RELIGION_FACTS: readonly DailySelectedFact[] = [
   {
-    title: "宗教首先是分类",
-    description: "把一堆实践叫做宗教，依据的是定义和制度，不是某套教义是否为真。",
-    url: "/religion/religion-foundations",
+    title: "什么是宗教",
+    description: "许多语言原来没有“宗教”这个词。日本在十九世纪翻译条约时，才固定了现在的译法。",
+    url: "/religion/religion-foundations/what-is-religion",
   },
   {
-    title: "仪式改变身份",
-    description: "通过仪礼把人从一种社会位置送到另一种；步骤是分析范畴，不是操作指南。",
+    title: "仪式",
+    description: "婚礼前后，两个人没有变，别人对待他们的方式却变了。",
     url: "/religion/religion-foundations/ritual-and-practice",
   },
   {
-    title: "正典是一份名单",
-    description: "哪些文本被反复抄写、宣读和考试，比“天启”更容易核对。",
-    url: "/religion/texts-and-canons",
+    title: "经典怎样形成",
+    description: "哪些书算经典，常常经过几百年的争论，落选的书有的至今还能读到。",
+    url: "/religion/texts-and-canons/scripture-and-canon",
   },
   {
-    title: "比较会改写对象",
-    description: "用一神、救赎、教会去套别的传统，比较的是范畴，不是世界本身。",
-    url: "/religion/comparative-religion",
+    title: "怎样比较宗教",
+    description: "用自己熟悉的词去问别的传统，得到的答案常常会走样。",
+    url: "/religion/comparative-religion/comparing-religions",
   },
   {
-    title: "世俗化测的是哪一项",
-    description: "参与、认同与制度特权可以分开下降。一条曲线不能代表宗教消失。",
-    url: "/religion/secularization",
+    title: "世俗化",
+    description: "去教堂的人减少，不等于相信的人同样减少，也不等于宗教退出公共生活。",
+    url: "/religion/secularization/secularization-debate",
+  },
+  {
+    title: "逊尼派与什叶派",
+    description: "分歧始于一个问题：先知去世以后，应当由谁来领导？形成两套传统又用了几百年。",
+    url: "/religion/religious-history/sunni-and-shia-a-succession-dispute",
+  },
+  {
+    title: "饮食的规矩",
+    description: "吃什么、不吃什么，每天都在提醒一个人自己属于哪里。",
+    url: "/religion/comparative-religion/dietary-rules-are-boundaries",
+  },
+  {
+    title: "一场打醮",
+    description: "1990 年，香港粉岭的村民请道士写下三百六十户人家的姓名，一起送给神看。",
+    url: "/religion/religion-foundations/daoist-jiao-ritual-altar",
+  },
+  {
+    title: "伊势神宫",
+    description: "它每二十年在旁边的空地上重新建造一次，所以既很古老，又总是新的。",
+    url: "/religion/religion-and-society/ise-two-sites-one-sanctuary",
   },
 ];
 
 export const ENGINEERING_FACTS: readonly DailySelectedFact[] = [
   {
-    title: "电网是实时平衡",
-    description: "发电与用电必须每秒匹配；储能和调度解决的是间歇，不是「电从哪里来」这么简单。",
+    title: "电网",
+    description: "电很难大量储存，所以发电和用电每时每刻都要几乎相等。",
     url: "/engineering/energy/power-grid",
   },
   {
-    title: "挑战者号的密封圈",
-    description: "低温让 O 形圈变硬，但事故穿过的是组织禁令：工程师的警告没能挡住发射窗口。",
+    title: "挑战者号",
+    description: "发射前一天，工程师警告说低温会使橡胶圈变硬。会议仍然决定发射。",
     url: "/engineering/frontiers/challenger-o-ring-organizational-failure",
   },
   {
-    title: "控制与反馈",
-    description: "恒温器到自动驾驶仪，靠的都是测量误差再反向修正；开环系统没有这条回路。",
+    title: "反馈",
+    description: "空调量一量室温，再决定开还是关。发现偏差再纠正，机器就能自己稳定下来。",
     url: "/engineering/foundations/control-and-feedback",
   },
   {
-    title: "核电的纵深防御",
-    description: "临界可控只是起点；安全靠多层冗余、独立失效路径，以及承认共因失效会同时打穿它们。",
+    title: "核电安全",
+    description: "停止反应以后，燃料还会继续发热，所以冷却不能停。",
     url: "/engineering/energy/nuclear-power",
   },
   {
-    title: "桥梁的受力路径",
-    description: "桥不是「够结实」就行：荷载必须有一条清楚的路从桥面走到地基，风和振动另算。",
+    title: "桥",
+    description: "梁桥靠弯曲，拱桥靠挤压，悬索桥靠拉紧，三种桥用不同的办法把重量送到地面。",
     url: "/engineering/civil/bridges",
   },
   {
-    title: "测量与公差",
-    description: "精密的代价是时间和钱；公差写的是可接受的偏差，不是「尽量准」。",
+    title: "公差",
+    description: "没有两个零件完全一样大。工程师事先规定允许相差多少，零件才能互换。",
     url: "/engineering/foundations/measurement-and-tolerance",
   },
   {
     title: "失效分析",
-    description: "事故残骸是工程的教科书：断口、疲劳纹和腐蚀痕迹比事后叙述更诚实。",
+    description: "断口上一圈圈的细纹，能告诉工程师裂缝是怎样慢慢长大的。",
     url: "/engineering/frontiers/failure-analysis",
   },
   {
-    title: "光伏与间歇性",
-    description: "电池效率有物理上限；真正难的是把白天的电留到晚上，并让整张网跟着天气呼吸。",
+    title: "太阳能与风能",
+    description: "晴天的中午电太多，傍晚又不够。难处常常在储存和输送。",
     url: "/engineering/energy/solar-and-wind",
   },
   {
-    title: "摩天楼对抗风",
-    description: "高层建筑的控制荷载往往是风，不是自重；调谐质量阻尼器在把晃动变成可居住的幅度。",
+    title: "摩天楼",
+    description: "高楼在大风里会轻轻摇晃。有的楼顶挂着几百吨重的大球，用来减小摆动。",
     url: "/engineering/civil/skyscrapers",
   },
   {
-    title: "简单机械仍在工作",
-    description: "杠杆、轮轴和斜面没有过时；它们把力换行程，所有复杂机器仍在重复这件事。",
+    title: "简单机械",
+    description: "用斜坡推重物省力，可是要走更远的路。省下的力，总要用距离来换。",
     url: "/engineering/foundations/simple-machines",
+  },
+  {
+    title: "凯悦酒店的走廊",
+    description: "图纸上把一根长吊杆改成两根短的，接头承受的力翻了一倍，1981 年走廊掉了下来。",
+    url: "/engineering/frontiers/hyatt-regency-walkway-collapse",
+  },
+  {
+    title: "花旗中心",
+    description: "楼已经住满了人，设计者才发现接头可能抵不住强风。工人在夜里悄悄焊上钢板。",
+    url: "/engineering/frontiers/citicorp-center-lemessurier",
   },
 ];
 
 export const EDUCATION_FACTS: readonly DailySelectedFact[] = [
   {
-    title: "学会了是可观察的改变",
-    description: "把学习写成行为、判断或作业上的变化，才能核对；“懂了”本身无法当证据。",
+    title: "什么是学会",
+    description: "当堂听懂了，不一定学会了。过几天换一道题还能做，才比较可靠。",
     url: "/education/learning-foundations/what-is-learning",
   },
   {
-    title: "间隔练习改变遗忘",
-    description: "同一材料拆开复习，比一次堆完更耐忘；曲线测的是时间安排，不是学习风格。",
+    title: "分开复习",
+    description: "同样复习四次，分在四天比挤在一个晚上记得更久。",
     url: "/education/cognition-and-memory/memory-spacing-and-transfer",
   },
   {
-    title: "课程是一份选择",
-    description: "教什么、按什么次序、删掉什么，都是制度决定；中立的知识管道并不存在。",
+    title: "课程表",
+    description: "一天只有那么多课时，加进一门课，就要拿掉另一门的一部分。",
     url: "/education/curriculum-and-teaching/curriculum-as-selection",
   },
   {
-    title: "分数是一项推断",
-    description: "测验测到的是这次作答；把它写成能力或学校质量，还要另做效度论证。",
+    title: "分数",
+    description: "两个学生都考了八分，错的地方可能完全不同，需要的帮助也不同。",
     url: "/education/assessment-and-equity/assessment-as-inference",
   },
   {
-    title: "自适应系统在选下一步",
-    description: "平台记录的是点击与对错，再决定下一题；它不是一位会判断误解的教师。",
+    title: "自适应练习",
+    description: "软件根据对错挑选下一题，却不一定知道你为什么做错。",
     url: "/education/education-technology/adaptive-systems-are-not-tutors",
   },
   {
-    title: "PISA 不是文明排名",
-    description: "国际测评比较的是抽样与试卷设计下的表现，不能直接写成国民素质。",
+    title: "PISA",
+    description: "它只抽查还在上学的十五岁学生。没有上学的孩子，不会出现在平均分里。",
     url: "/education/comparison-and-policy/pisa-is-not-civilization",
+  },
+  {
+    title: "匆忙的读者",
+    description: "2018 到 2025 年，读得很快却常常答错的十五岁学生，从约 7% 增加到 11%。",
+    url: "/education/comparison-and-policy/pisa-2025-hasty-readers",
+  },
+  {
+    title: "学习风格",
+    description: "“视觉型学生要用图来教”听起来有理，按这个办法做的实验却很少支持它。",
+    url: "/education/cognition-and-memory/learning-styles-the-matching-test",
+  },
+  {
+    title: "等三秒钟",
+    description: "老师提问后多等几秒，回答的人会增多，回答也会变长。",
+    url: "/education/curriculum-and-teaching/wait-time-is-a-pause",
+  },
+  {
+    title: "讲得流畅的课",
+    description: "讲得越顺，学生越觉得自己学会了，考出来的成绩却未必更好。",
+    url: "/education/cognition-and-memory/why-a-smooth-lecture-can-feel-like-learning",
   },
 ];
 
 export const ANTHROPOLOGY_FACTS: readonly DailySelectedFact[] = [
   {
-    title: "文化不是常识",
-    description: "把一套做法叫做文化，依据的是比较与描述，不是“他们本来就这样”。",
+    title: "文化",
+    description: "见面握手、鞠躬还是贴脸，没有哪一种更自然，都是从小学会的。",
     url: "/anthropology/culture-and-method/what-is-culture",
   },
   {
-    title: "礼物会制造义务",
-    description: "互惠不是礼貌。给出、接受与回报把人绑进可观察的关系，而不是单纯的慷慨。",
+    title: "礼物",
+    description: "收下礼物以后，总觉得应该回点什么。莫斯发现，许多社会靠这种感觉联系起来。",
     url: "/anthropology/kinship-and-exchange/gift-and-reciprocity",
   },
   {
-    title: "测年先要出土情境",
-    description: "一件遗物的年代挂在地层与共存物上；离开出土位置，数字就无法核对。",
+    title: "怎样知道年代",
+    description: "一件东西埋在哪一层土里，常常比东西本身更能说明它的年代。",
     url: "/anthropology/prehistory-and-archaeology/archaeological-dating",
   },
   {
-    title: "物也在规定人",
-    description: "工具、织物与收藏不是背景。谁能用、谁能传、谁被排除，写在物的流通上。",
+    title: "物与人",
+    description: "一把用了三代的椅子，搬走以后，家里人会觉得少了一个人。",
     url: "/anthropology/material-culture/things-and-persons",
   },
   {
-    title: "知情同意是一项条件",
-    description: "民族志写的是在世的人。记录能不能公开，取决于同意的范围，不是研究者的方便。",
+    title: "先征得同意",
+    description: "研究者写的是活着的人。能不能公开，要先问过他们。",
     url: "/anthropology/comparison-and-ethics/informed-consent-in-ethnography",
   },
   {
-    title: "过去由谁主张",
-    description: "遗址、遗骨与展品的归属是法律与制度问题；“全人类遗产”不能自动取消主张者。",
+    title: "过去属于谁",
+    description: "遗骨在博物馆的抽屉里放了一百年，后代要求带回去安葬，应该由谁决定？",
     url: "/anthropology/urban-and-heritage/who-owns-the-past",
+  },
+  {
+    title: "哥贝克力石阵",
+    description: "一万一千多年前，还没有农田，土耳其东南部的人已经竖起了几米高的石柱。",
+    url: "/anthropology/prehistory-and-archaeology/gobekli-tepe-before-farming",
+  },
+  {
+    title: "良渚的水坝",
+    description: "五千年前的人用草包着泥，一包包垒成水坝。有些草包至今还看得见。",
+    url: "/anthropology/prehistory-and-archaeology/liangzhu-jade-and-dams",
+  },
+  {
+    title: "阿赞德人的粮仓",
+    description: "大家都知道白蚁蛀坏了粮仓。他们还要问：为什么偏偏在这几个人坐在下面时倒下？",
+    url: "/anthropology/culture-and-method/azande-granary-and-witchcraft",
+  },
+  {
+    title: "雅浦岛的石币",
+    description: "有的石币重得搬不动，换了主人也留在原地，大家记得它属于谁就行。",
+    url: "/anthropology/kinship-and-exchange/yap-rai-stones-change-owners",
+  },
+  {
+    title: "打孔的陶罐",
+    description: "罐壁上布满小孔，像个筛子。残留的脂肪说明，七千多年前有人用它做奶酪。",
+    url: "/anthropology/prehistory-and-archaeology/cheese-in-a-perforated-pot",
   },
 ];

@@ -3,166 +3,202 @@ import type { Curiosity } from "@/lib/curiosities";
 export const PSYCHOLOGY_CURIOSITIES: Curiosity[] = [
   {
     id: "cocktail-party-effect",
-    title: "在嘈杂的派对里，你能瞬间「听见」有人提到你的名字",
+    title: "专心听别人说话时，约三分之一的人能听见自己的名字",
     detail:
-      "「鸡尾酒会效应」：大脑在过滤背景噪声时，仍对高度相关的信号（尤其是自己的名字）保持监控。这说明你的注意力并没有真正「关掉」那些被忽略的声音。",
-    source: "Cherry (1953)",
+      "在吵闹的聚会上，我们能只听一个人说话，忽略周围的声音。可是，如果旁边有人提到你的名字，你有时会忽然听见。实验让人用两只耳朵听不同的内容，只注意其中一边，再在另一边念出他的名字，约三分之一的人会发现。可见被忽略的声音，大脑也处理了一部分。",
+    source:
+      "Cherry, Journal of the Acoustical Society of America 25 (1953); Conway, Cowan & Bunting, Psychonomic Bulletin & Review 8 (2001)",
     tags: ["注意力", "听觉"],
     url: "/psychology/phenomena/perception-physiology",
   },
   {
     id: "blind-spot",
-    title: "视网膜上有一处盲点，为什么平时看不见黑洞？",
+    title: "每只眼睛都有一块看不见的地方",
     detail:
-      "视神经离开眼球的地方没有感光细胞。双眼一起看时，另一只眼睛通常能补上这块视野。即使只用一只眼睛看，周围的颜色或图案也可能让我们感觉盲点里的画面是连续的。",
+      "视神经从眼球后面穿出去，那里没有感光细胞，叫作盲点。平时两只眼睛一起看，另一只眼睛能补上这一块。只用一只眼睛时，大脑会根据周围的颜色和花纹把它填满，所以看不到黑洞。闭上一只眼，慢慢移动纸上的小圆点，就能找到它消失的位置。",
     source:
-      "Illumination by short-wavelength light inside the blind spot decreases light detectability，PMCID PMC11363485",
+      "“Illumination by short-wavelength light inside the blind spot decreases light detectability” (PMC11363485)",
     tags: ["知觉", "盲点"],
     url: "/psychology/phenomena/perception-physiology",
   },
   {
     id: "tip-of-tongue",
-    title: "「话到嘴边却想不起来」是一种可被实验稳定诱发的现象",
+    title: "话到嘴边想不起来，却能猜对第一个字母",
     detail:
-      "「舌尖现象」(tip-of-the-tongue) 中，你能记得词的首字母、音节数甚至意思，就是调不出那个词。它揭示了记忆「提取」和「储存」是两套可以分离的过程。",
-    source: "Brown & McNeill (1966)",
+      "1966 年，布朗和麦克尼尔给 56 个人念少见单词的解释，请他们说出这个词。有些人觉得就在嘴边，却说不出来。研究者请他们猜开头的字母，有一半以上猜对了，不少人还说对了音节数。这说明，词还存在记忆里，只是一时没能完整地取出来。",
+    source: "Brown & McNeill, Journal of Verbal Learning and Verbal Behavior 5 (1966): 325–337",
     tags: ["记忆", "提取"],
-    url: "/psychology/phenomena/memory-systems",
+    url: "/psychology/phenomena/a-word-on-the-tip-of-the-tongue",
   },
   {
     id: "anchoring-effect",
-    title: "你看到的第一个数字，会悄悄拉偏你所有后续的判断",
+    title: "随便转出一个数字，也会影响你的判断",
     detail:
-      "Tversky 与 Kahneman 经典实验：转盘随机停在 10 或 65，随后让人估算「联合国里非洲国家的比例」——结果停在 10 的人平均猜 25%，停在 65 的人平均猜 45%。这个随机数字毫无信息价值，却锚定了判断。锚定效应已在 200 余个实验室中重复验证，即使明确告知数字是随机的也无法消除。",
-    source: "Tversky & Kahneman, Science (1974)",
+      "1974 年，特沃斯基和卡尼曼让人转动一个写着数字的转盘，它实际上只会停在 10 或 65。然后请人估计，联合国里有多少比例是非洲国家。看到 10 的人，答案多在 25% 左右；看到 65 的人，多在 45% 左右。买东西时先看到的标价，也可能这样影响你。",
+    source: "Tversky & Kahneman, Science 185 (1974): 1124–1131",
     tags: ["认知偏误", "判断", "启发式"],
     url: "/psychology/phenomena/anchoring-bias",
   },
   {
     id: "inattentional-blindness",
-    title: "专注计数的人，有一半看不见从眼前走过的大猩猩",
+    title: "数传球的人，约一半没看见走过的“大猩猩”",
     detail:
-      "1999 年西蒙斯与夏布里斯让参与者专注计数视频中的传球次数，一个身穿猩猩服装的人慢慢穿越球场——约 50% 的参与者完全没有注意到。「非注意性盲视」证明注意力不是摄像机，而是一盏聚光灯：灯光之外，再显眼的事物也可能彻底消失。",
-    source: "Simons & Chabris, Perception (1999)",
+      "1999 年，西蒙斯和夏布里斯请人看一段打篮球的录像，数出白队传了几次球。录像中途，一个穿大猩猩服装的人从画面中间走过。综合各种条件，约有一半的人事后说没有看到。眼睛对着某样东西，注意力却在别处，就可能完全察觉不到它。",
+    source: "Simons & Chabris, Perception 28 (1999): 1059–1074",
     tags: ["注意力", "视觉感知", "非注意性盲视"],
     url: "/psychology/experiments/gorilla-invisibility",
   },
   {
     id: "mere-exposure-effect",
-    title: "只要见过，就会更喜欢：单纯接触就能改变好感度",
+    title: "看得多了，就会更喜欢一点",
     detail:
-      "1968 年，扎荣茨把像汉字的陌生符号、生造的单词或陌生人的照片反复展示给大学生，出现次数越多，得到的评价平均越好。1989 年的一项汇总收入 208 项实验，平均相关约为 0.26，属于中等偏小；次数太多时，效应会减弱。1980 年，孔斯特-威尔逊与扎荣茨又把图形每次只闪现 1 毫秒，参与者认不出哪个见过，却仍有 60% 的时候更喜欢旧图形。认不出时是否依然有效，后来的研究还有争议。",
-    source: "Zajonc (1968); Kunst-Wilson & Zajonc (1980); Bornstein meta-analysis (1989)",
+      "1968 年，扎荣茨给学生看一些他们不认识、像汉字的符号，有的出现很多次，有的只出现一两次。出现越多的，学生越觉得它的意思是好的。1989 年有人汇总了 208 项实验，效应确实存在，但不算大，而且出现次数太多以后，好感不会一直增加。",
+    source:
+      "Zajonc, Journal of Personality and Social Psychology 9 (1968); Bornstein, Psychological Bulletin 106 (1989)",
     tags: ["态度", "偏好", "接触"],
     url: "/psychology/phenomena/mere-exposure-effect",
   },
   {
     id: "false-memory-implant",
-    title: "在「商场迷路」实验里，25–35% 的人被判定「记起」了编造的童年经历",
+    title: "有人会“想起”自己小时候没发生过的事",
     detail:
-      "Loftus 与 Pickrell 1995 年让 24 人读几则据说由家人提供的童年故事，其中一则是编造的，后来的访谈中有 6 人（25%）说自己全部或部分记得它。2023 年的重复实验有 123 人，由研究者判定的比例是 35%。这些数字怎样理解仍有争议：2024 年的重新分析发现，被判定的人大多只说出很少的细节，约一半讲的可能是另一次真实经历。较稳妥的说法是，暗示能改变一部分人的记忆，但完整的假记忆没有那么容易制造。",
+      "1995 年，洛夫特斯和皮克雷尔让 24 人读几则童年故事，其中“在商场走丢”是编造的，后来有 6 人说自己全部或部分记得。2023 年重做的实验有 123 人，这个比例是 35%。不过，许多人只说出很少的细节，有些讲的可能是另一次真实经历，所以数字怎样理解仍有争论。",
     source: "Loftus & Pickrell (1995); Murphy et al. (2023); Andrews & Brewin (2024)",
     tags: ["错误记忆", "记忆可塑性", "目击证词"],
     url: "/psychology/phenomena/false-memory",
   },
   {
     id: "serial-position-effect",
-    title: "一份清单里，你最容易记住的是开头和结尾，中间几乎全都忘了",
+    title: "记一串词，开头和结尾最容易记住",
     detail:
-      "「序列位置效应」包含两个经典规律：列表开头的词因有充分时间进入长时记忆而被记住（首因效应），结尾的词因还在短时记忆中而被记住（近因效应），中间部分两头不靠因此记忆最差。这一效应在不同语言、年龄和材料中均稳定重现，是记忆研究中最可靠的实验现象之一。",
-    source: "Murdock (1962); Glanzer & Cunitz (1966)",
+      "给你念二十个词，马上请你写下来，通常最后几个记得最好，其次是最前面几个，中间的最差。前面的词有更多时间在心里重复，后面的词刚刚听过。1966 年的实验发现，如果念完以后先数 30 秒的数再写，结尾的优势就消失了，开头的优势还在。",
+    source:
+      "Murdock (1962); Glanzer & Cunitz, Journal of Verbal Learning and Verbal Behavior 5 (1966): 351–360",
     tags: ["记忆", "序列位置", "长短时记忆"],
     url: "/psychology/phenomena/serial-position-effect",
   },
   {
     id: "sunk-cost-fallacy",
-    title: "已经花出去的钱，理性上不该影响你的下一步决策——但它总是影响",
+    title: "票买得贵的人，去看戏的次数更多",
     detail:
-      "Arkes 与 Blumer 1985 年的系列实验确认了「沉没成本谬误」：人们倾向于继续一项亏损的投资，仅仅因为已经投入了资源。这一偏误与「损失厌恶」（损失带来的心理冲击约是同等收益的两倍）密切相关，在跨文化、跨物种（包括鸽子和大鼠）实验中均有发现。",
+      "1985 年，阿克斯和布卢默在一家剧院做实验：买季票的人，有的付全价，有的随机得到折扣，座位和演出完全一样。之后半年，付全价的人去得更勤。钱已经花了，收不回来，本不该影响今晚想不想看戏。为了“不浪费”而继续坚持，这种现象叫沉没成本谬误。",
     source: "Arkes & Blumer, Organizational Behavior & Human Decision Processes (1985)",
     tags: ["决策", "损失厌恶", "沉没成本"],
     url: "/psychology/phenomena/sunk-cost-fallacy",
   },
   {
     id: "dunning-kruger-caveat",
-    title: "「越无知越自信」：这个直觉并非无中生有，但也远比流行说法复杂",
+    title: "考得最差的人，常以为自己在中等以上",
     detail:
-      "Dunning 和 Kruger 1999 年发现技能最差的人往往高估自己的能力。然而近年来多位研究者指出，该效应在统计上至少部分源于「向均值回归」的数学必然性，而非纯粹的心理现象。真正稳健的发现是：人们普遍难以准确自我评估，高手倾向于低估自己，新手倾向于高估，但具体机制仍有争论。",
+      "1999 年，邓宁和克鲁格请学生做逻辑题，再估计自己的名次。成绩最差的一组平均以为自己超过了 62% 的同学，实际只超过 12%。有人说这证明“越无知越自信”，但后来的研究者指出，一部分差距来自统计上的规律：分数极低的人，估计时只能往高处偏。",
     source: "Kruger & Dunning (1999); Gignac & Zajenkowski (2020); Nuhfer et al. (2016)",
     tags: ["元认知", "自我评估", "达克效应"],
     url: "/psychology/phenomena/dunning-kruger",
   },
   {
     id: "change-blindness",
-    title: "即使物体就在眼前改变，你也可能完全察觉不到",
+    title: "问路的人中途换了一个，一半的人没发现",
     detail:
-      "「变化盲视」实验中，实验者与参与者交谈时假装弯腰取东西，趁机换成另一个人继续对话——约 50% 的参与者没有发现对面的人换了。视觉系统并不会连续存储完整的场景，而是按需提取，这意味着巨大的视觉变化只要发生在注意力转移的间隙，就会被彻底错过。",
+      "1998 年，西蒙斯和莱文在大学校园做了个实验。一个人向路人问路，谈到一半，两个人抬着一扇门从他们中间穿过，问路的人趁机换成了另一个。十五位路人里，有八位没有发现，继续指路。只要变化发生时视线被打断，很明显的不同也可能被漏掉。",
     source: "Simons & Levin, Psychonomic Bulletin & Review (1998)",
     tags: ["知觉", "视觉", "注意力"],
     url: "/psychology/phenomena/change-blindness",
   },
   {
     id: "verbal-overshadowing",
-    title: "用语言描述一张脸之后，你识别这张脸的准确率反而下降",
+    title: "用话描述一张脸之后，反而更难认出它",
     detail:
-      "Schooler 和 Engstler-Schooler 1990 年发现，目击者在描述犯罪嫌疑人面孔后，辨认成功率显著低于没有描述过的对照组——语言描述似乎覆盖了大脑中精细的视觉记忆。这一「言语遮蔽效应」对司法实践有直接影响，并在多次独立研究中得到重复。",
-    source: "Schooler & Engstler-Schooler, Cognitive Psychology (1990)",
+      "1990 年，研究者让人看一段抢劫录像。有些人随后写下劫匪的长相，有些人做别的事。结果，写过的人从照片里认出劫匪的比例更低。2014 年，几十个实验室重做，确认有这个现象，但比原来小；如果看完后隔二十分钟再描述，认对的比例低约 16 个百分点。",
+    source:
+      "Schooler & Engstler-Schooler, Cognitive Psychology (1990); Alogna et al., Perspectives on Psychological Science 9 (2014)",
     tags: ["目击证词", "记忆", "言语"],
-    url: "/psychology/theorists/elizabeth-loftus",
   },
   {
     id: "bystander-effect",
-    title: "旁观者越多，每个人出手相救的可能性反而越低",
+    title: "旁边的人越多，每个人越可能等别人先动手",
     detail:
-      "Darley 与 Latané 1968 年的实验让参与者听到隔壁有人「癫痫发作」：当参与者相信自己是唯一听到的人时，85% 会立刻求助；当他们认为还有四个人也听到时，只有 31% 作出反应。「旁观者效应」的机制包括责任分散（「别人会管的」）和社会比较（「别人都没动，也许没事」）。",
-    source: "Darley & Latané, Journal of Personality and Social Psychology (1968)",
+      "1968 年的实验里，学生从耳机里听到另一个人突然发病求救。以为只有自己听见的，85% 很快去找人帮忙；以为还有另外四人听见的，只有 31%。但人多不代表没人帮忙：2019 年的研究查看了三个国家 219 场街头冲突的录像，约九成至少有一个人上前干预。",
+    source:
+      "Darley & Latané, Journal of Personality and Social Psychology (1968); Philpot et al., American Psychologist 75 (2020): 66–75",
     tags: ["社会影响", "旁观者效应", "责任分散"],
     url: "/psychology/experiments/darley-latane-1968",
   },
   {
     id: "peak-end-rule",
-    title: "你对一段经历的记忆，几乎完全由最痛苦的瞬间和最后的感受决定",
+    title: "多受 30 秒的罪，人们反而更愿意再来一次",
     detail:
-      "Kahneman 等人发现，人们对一段体验（如结肠镜检查或冷水实验）的整体评价，主要由「峰值」（最强烈的感受）和「末值」（结束时的感受）决定，持续时间几乎不影响评价——这被称为「峰末定律」。在结肠镜实验中，增加几分钟不适但程度稍低的尾段，反而让患者总体感觉更好。",
+      "1993 年，32 人把手放进 14 度的冷水里 60 秒；另一次先放 60 秒，再多放 30 秒，水稍微变暖一点。请他们选一次重做，69% 选了时间更长的那次。人们回想一段经历时，常常更看重最难受的时候和最后的感觉，对总共持续了多久不太敏感。",
     source: "Kahneman et al., Psychological Science (1993)",
     tags: ["体验效用", "记忆", "峰末定律"],
     url: "/psychology/phenomena/peak-end-rule",
   },
   {
     id: "facial-feedback-nuance",
-    title: "咬着笔微笑真的能让漫画更好笑——但这个效应比想象的更脆弱",
+    title: "用牙咬着笔，漫画会变得更好笑吗？",
     detail:
-      "Strack 等人 1988 年的经典实验发现，用牙齿（非嘴唇）咬笔会调动微笑肌肉，从而让参与者觉得卡通更有趣。2016 年 17 个实验室联合重复实验失败，引发轩然大波；但汇总 138 项研究的元分析仍发现统计显著的小效应，研究者后来发现「被摄像机监视」会消除该效应。目前的共识：面部反馈真实存在，但效果微弱、对情境敏感，远非铁律。",
+      "1988 年的实验说会：咬笔时嘴角像在微笑，人会觉得漫画更有趣。2016 年，17 个实验室重做，没有得到同样的结果。2022 年，19 个国家的研究者测试了约 3900 人，发现故意做出笑脸能让心情稍微变好，而咬笔这个办法是否有用，仍然说不清。",
     source:
-      "Strack et al. (1988); Wagenmakers et al. replication (2016); Coles et al. meta-analysis (2022)",
+      "Strack et al. (1988); Wagenmakers et al. replication (2016); Coles et al., Nature Human Behaviour (2022)",
     tags: ["情绪", "具身认知", "面部反馈"],
     url: "/psychology/schools/embodied-cognition",
   },
   {
     id: "availability-heuristic",
-    title: "你认为「更容易想起」的事情，就会判断为更常见——哪怕实际上并非如此",
+    title: "容易想起来的事，会让人觉得更常发生",
     detail:
-      "Tversky 和 Kahneman 发现，人们用「脑中能否轻松搜索到例子」来判断某类事件的频率。这导致空难死亡（媒体报道多、画面冲击强）感觉比汽车事故更危险，尽管后者致死率高得多。「可得性启发」在跨文化、跨年龄段的研究中均有稳定体现。",
+      "1973 年，学生听一份名单，里面 19 位很有名的女性和 20 位不太有名的男性。听完以后，多数人认为女性更多，因为她们的名字更容易想起来。生活中也一样：空难的新闻给人印象很深，所以许多人更怕坐飞机，其实按里程计算，开车的死亡风险高得多。",
     source: "Tversky & Kahneman, Cognitive Psychology (1973)",
     tags: ["启发式", "风险感知", "认知偏误"],
     url: "/psychology/phenomena/availability-heuristic",
   },
   {
     id: "embodied-number-line",
-    title: "人类天生把小数字联想到左边、大数字联想到右边",
+    title: "你心里的数字，是从左排到右的吗？",
     detail:
-      "「SNARC 效应」（数字空间联想反应编码效应）：在双手反应任务中，小数字（如 1、2）按左键更快，大数字（如 8、9）按右键更快，即使任务与大小完全无关。这一效应在欧洲语言使用者中稳定重现，但在从右往左书写语言的使用者（如阿拉伯语）中方向常常反转，说明数字空间是文化可塑的。",
-    source: "Dehaene, Bossini & Giraux, Journal of Experimental Psychology (1993)",
+      "1993 年，德阿纳等人让法国人按键判断数字是单数还是双数。数字小的，左手按得更快；数字大的，右手更快，好像心里有一把从左到右的尺子。2009 年的研究发现，从右往左读写的巴勒斯坦人方向相反。所以，这种习惯很可能与阅读的方向有关。",
+    source:
+      "Dehaene, Bossini & Giraux, Journal of Experimental Psychology: General (1993); Shaki, Fischer & Petrusic, Psychonomic Bulletin & Review 16 (2009): 328–331",
     tags: ["具身认知", "数字", "空间"],
     url: "/psychology/schools/embodied-cognition",
   },
   {
     id: "illusion-of-explanatory-depth",
-    title: "你以为自己懂拉链，直到有人让你解释它是如何工作的",
+    title: "你真的知道拉链是怎样工作的吗？",
     detail:
-      "Rozenblit 和 Keil 2002 年的实验请参与者先评估对日常物品（抽水马桶、直升机、拉链）的理解深度，再要求逐步写出工作机制，最后重新评分——几乎所有人都大幅调低了自己的评分。「解释深度错觉」表明，我们常常把「见过某物能运作」误认为「理解其原理」。",
-    source: "Rozenblit & Keil, Behavioral and Brain Sciences (2002)",
+      "2002 年，研究者请人给自己打分：你有多了解拉链、马桶这类日常用品？接着请他们一步一步写出原理，再重新打分，分数普遍降了下来。每天使用一样东西，很容易让人以为自己懂它。想检查自己懂了没有，可以试着讲给别人听。",
+    source:
+      "Rozenblit & Keil, “The misunderstood limits of folk science: an illusion of explanatory depth”, Cognitive Science 26 (2002): 521–562",
     tags: ["元认知", "知识错觉", "理解"],
     url: "/psychology/knowledge-base/metacognition-training",
+  },
+  {
+    id: "doorway-forgetting",
+    title: "为什么走进另一个房间，就忘了要拿什么？",
+    detail:
+      "2011 年，研究者让 55 名学生在电脑里的虚拟房间搬东西，途中询问刚才拿的是什么。走同样远的路，留在原来房间的人答错 12%，穿过一道门的人答错 19%。一种解释是，大脑把经历分成一段一段，走进新房间就开始新的一段，上一段的内容变得难以找回。",
+    source:
+      "Radvansky, Krawietz & Tamplin, Quarterly Journal of Experimental Psychology 64 (2011): 1632–1645",
+    tags: ["记忆", "事件边界", "遗忘"],
+    url: "/psychology/phenomena/what-we-forget-at-a-doorway",
+  },
+  {
+    id: "liking-gap",
+    title: "第一次聊天后，对方多半比你以为的更喜欢你",
+    detail:
+      "2018 年，研究者让陌生人两人一组聊五分钟，再分别回答：你有多喜欢对方？你觉得对方有多喜欢你？平均来看，人们实际给对方的好感分，高于对方猜到的分数。原因之一可能是，聊完以后我们总在想自己哪里说得不好，而对方并没有那么在意。",
+    source:
+      "Boothby, Cooney, Sandstrom & Clark, “The Liking Gap in Conversations”, Psychological Science 29 (2018): 1742–1756",
+    tags: ["社交", "自我评价", "对话"],
+    url: "/psychology/phenomena/liking-gap-after-first-conversation",
+  },
+  {
+    id: "one-flash-two-beeps",
+    title: "听到两声“嘀”，会把闪一下看成闪两下",
+    detail:
+      "2002 年，研究者在屏幕上让一个白色圆盘闪一下，同时放出两声很短的声音。许多人报告自己看到圆盘闪了两下。两声之间隔得很近时，这种错觉最明显，隔得久了就会减弱。眼睛和耳朵的信息在大脑里互相影响，声音也能改变我们看到的东西。",
+    source:
+      "Shams, Kamitani & Shimojo, “Visual illusion induced by sound”, Cognitive Brain Research 14 (2002): 147–152",
+    tags: ["错觉", "听觉", "视觉"],
+    url: "/psychology/phenomena/one-flash-two-beeps",
   },
 ];

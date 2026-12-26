@@ -399,6 +399,11 @@
     "e": "从同直方图的两段历史出发，算两状态链的趋稳速度、泊松计数给定总数后的分配，以及布朗平方增量和的均值与方差。",
     "d": "mathematics"
   },
+  "/mathematics/concepts/the-birthday-problem": {
+    "t": "二十三个人里，为什么一半机会有两人同一天生日",
+    "e": "一支球队二十三人，有两人同一天生日的机会刚过一半。逐个乘下去就能算出来，再用世界杯名单核对，看同一笔账怎样解释巧合和密码攻击。",
+    "d": "mathematics"
+  },
   "/mathematics/concepts/the-half-sheet-that-keeps-its-shape": {
     "t": "A4 纸对折以后，为什么还能套进原来的版式？",
     "e": "对折、转向、放大，长方形要怎样才能回到原来的形状？从一张纸算到根号二，再查一查十六张 A4 为何铺不满一平方米。",
@@ -591,7 +596,7 @@
   },
   "/mathematics/frontier/ai-formal-proof": {
     "t": "定理形式化与 AI 证明助手",
-    "e": "证明助手核对人写的证明。多项式Freiman-Ruzsa猜想已证明并在Lean中核完，研究论文的自动形式化到2026年9月仍不可靠，自然语言竞赛金牌也没有经过内核核对。",
+    "e": "证明助手核对人写的证明。多项式Freiman-Ruzsa猜想已证明并在Lean中核完，2025年的竞赛金牌还是自然语言证明。到2026年底，人工智能已经直接写出千万行的Lean证明，黎曼猜想就在其中。",
     "d": "mathematics"
   },
   "/mathematics/frontier/analytic-number-theory": {
@@ -601,7 +606,12 @@
   },
   "/mathematics/frontier/euler-singularity": {
     "t": "流体方程奇点的计算机辅助证明",
-    "e": "Chen与Hou证明带圆柱边界的三维轴对称欧拉方程会在有限时间奇异。黏性能否阻止爆破没有答案，去掉边界仍开放，这不是纳维-斯托克斯千禧题。",
+    "e": "平滑流动的水，在方程里会不会突然出现无穷大？Chen 与 Hou 用严格的计算机计算，证明有边界的欧拉方程会这样。2026 年，人工智能又给出了几项更强的证明。",
+    "d": "mathematics"
+  },
+  "/mathematics/frontier/from-billiard-balls-to-fluid-equations": {
+    "t": "从弹子球到流体方程",
+    "e": "空气由无数互相碰撞的分子组成，流体方程里却看不到一个分子。邓煜、哈尼和马骁补上了中间最难的一步，也说明了碎掉的杯子为什么不会自己拼好。",
     "d": "mathematics"
   },
   "/mathematics/frontier/geometric-langlands": {
@@ -611,7 +621,12 @@
   },
   "/mathematics/frontier/kakeya-conjecture": {
     "t": "挂谷猜想：三维的攻克",
-    "e": "王虹与Zahl的预印本得出：三维挂谷集的Minkowski维数与Hausdorff维数都是三。截至2026年9月主文仍未完成期刊发表，四维及以上仍开放。",
+    "e": "一根针在平面上转一圈，可以只扫过极小的面积。换到三维空间会怎样？王虹与 Zahl 在 2025 年给出了答案，2026 年王虹因此等工作获菲尔兹奖，四维的证明也已公布。",
+    "d": "mathematics"
+  },
+  "/mathematics/frontier/machine-checked-millennium-proofs": {
+    "t": "机器核对过的证明，人还没有读懂",
+    "e": "2026 年秋冬，纳维—斯托克斯问题、黎曼猜想和 BSD 猜想先后有了经计算机逐行核对的证明。机器确认了推理没有漏洞，数学家却还在弄懂它为什么成立。截至年底，百万美元奖金一项也没有颁发。",
     "d": "mathematics"
   },
   "/mathematics/frontier/ml-guided-mathematics": {
@@ -797,6 +812,11 @@
   "/mathematics/paradoxes/st-petersburg-paradox": {
     "t": "圣彼得堡悖论",
     "e": "一场几乎必定在有限次投掷后结束的游戏，为什么有无穷大的平均奖金？从最后一行只差一句话的两份合同，分清数学期望、一次参与的价值和多局累积的尺度。",
+    "d": "mathematics"
+  },
+  "/mathematics/paradoxes/survivorship-bias-and-the-bombers": {
+    "t": "返航的飞机上哪里弹孔少，为什么哪里更危险",
+    "e": "网上那张布满红点的飞机图是后人虚构的。沃尔德在 1943 年写下的是八份计算备忘录：怎样只凭返航飞机的弹孔，估计没有回来的飞机伤在哪里。",
     "d": "mathematics"
   },
   "/mathematics/paradoxes/two-envelope": {
@@ -1011,7 +1031,7 @@
   },
   "/mathematics/theorems/riemann-hypothesis": {
     "t": "黎曼猜想",
-    "e": "黎曼猜想断言，ζ 函数的所有非平凡零点都在实部为二分之一的直线上。它把零点位置与素数计数的误差联系起来；数值验证支持猜想，却仍未给出覆盖全部零点的证明。",
+    "e": "黎曼猜想断言，ζ 函数的所有非平凡零点都在实部为二分之一的直线上。它把零点位置与素数计数的误差联系起来。2026 年 11 月，第一份经计算机逐行核对的证明公布，数学家还在设法读懂它。",
     "d": "mathematics"
   },
   "/mathematics/theorems/spectral-theorem": {
@@ -1126,7 +1146,7 @@
   },
   "/mathematics/knowledge-base/数论--素数之谜": {
     "t": "素数之谜",
-    "e": "素数有无穷多个，却越来越稀疏，这两件事都已证明。黎曼猜想、孪生素数猜想和偶数哥德巴赫猜想仍未解决：核对再多的零点，或把素数间隔的上界缩小到246，都还不是证明。",
+    "e": "素数有无穷多个，却越来越稀疏，这两件事都已证明。孪生素数猜想和偶数哥德巴赫猜想仍未解决。黎曼猜想在2026年11月有了经机器核对的证明，数学家还在设法读懂它。",
     "d": "mathematics"
   },
   "/mathematics/knowledge-base/数论--费马大定理": {

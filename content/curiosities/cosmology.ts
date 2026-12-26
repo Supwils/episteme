@@ -3,160 +3,198 @@ import type { Curiosity } from "@/lib/curiosities";
 export const COSMOLOGY_CURIOSITIES: Curiosity[] = [
   {
     id: "stars-vs-sand",
-    title: "可观测宇宙的恒星，比地球上所有沙滩的沙粒还多",
+    title: "天上的恒星，可能比全世界沙滩的沙粒还多",
     detail:
-      "地球所有海滩的沙粒约 10^18–10^20 颗；而可观测宇宙的恒星估计有 10^22–10^24 颗。也就是说，每一粒沙背后，平均对应上万颗恒星。",
-    source: "天文学常用量级估算",
+      "欧洲空间局粗略估计，宇宙里能观测到的范围内约有 10²² 到 10²⁴ 颗恒星，也就是 1 后面跟 22 到 24 个零。沙滩上的沙粒没人数过，各种估算从 10¹⁸ 到 10²¹ 多都有。两个数都很粗糙，但多数算法得到的恒星更多。",
+    source: "European Space Agency, “How many stars are there in the Universe?”",
     tags: ["恒星", "尺度"],
-    url: "/cosmology",
   },
   {
     id: "tv-static-big-bang",
-    title: "老电视的「雪花噪声」里，有一部分是大爆炸的余辉",
+    title: "老电视的雪花点里，有一点点来自大爆炸",
     detail:
-      "没有信号时模拟电视的雪花，约百分之一来自宇宙微波背景辐射——138 亿年前大爆炸留下的最古老的光，正穿过你的客厅。",
-    source: "宇宙微波背景（Penzias & Wilson, 1965）",
+      "以前的电视调到没有节目的频道，屏幕上会出现跳动的雪花。它主要是电路和周围环境的杂音，其中大约百分之一或更少，来自宇宙大爆炸留下的微波。1964 年，彭齐亚斯和威尔逊用天线也收到了这种怎样都去不掉的杂音，后来因此获得诺贝尔奖。",
+    source: "Penzias & Wilson, Astrophysical Journal 142 (1965): 419–421",
     tags: ["CMB", "大爆炸"],
-    url: "/cosmology/knowledge-base/宇宙微波背景",
+    url: "/cosmology/knowledge-base/宇宙学观测--霍尔姆德尔喇叭天线",
   },
   {
     id: "andromeda-collision",
-    title: "银河系正以每秒约 110 公里冲向仙女座，约 45 亿年后相撞",
+    title: "银河系会不会撞上仙女座星系？机会约一半",
     detail:
-      "两个星系将合并成一个，但恒星之间距离极大，实际相撞的恒星几乎为零——这是一场几乎没有碰撞的「碰撞」。那时太阳还在，地球的夜空将彻底改变。",
-    source: "哈勃测量（van der Marel et al., 2012）",
+      "仙女座星系正以每秒约 110 公里靠近我们。2012 年的研究认为，约 40 亿年后两者几乎一定相撞。2025 年，另一组研究者用更新的数据，并把附近两个较小星系的引力也算进去，结果是一百亿年内只有约一半的机会合并。即使相撞，恒星之间非常空旷，也很少会直接碰上。",
+    source:
+      "Sawala et al., “No certainty of a Milky Way–Andromeda collision”, Nature Astronomy (2025); van der Marel et al., Astrophysical Journal 753 (2012): 9",
     tags: ["仙女座", "星系并合"],
     url: "/cosmology/knowledge-base/星系天文学--milky-way-structure",
   },
   {
     id: "observable-universe-larger-than-age",
-    title: "宇宙只有 138 亿岁，但可观测宇宙的直径却有 930 亿光年",
+    title: "宇宙 138 亿岁，为什么能看到 465 亿光年远？",
     detail:
-      "这不矛盾：宇宙空间本身在膨胀，早期膨胀极快，所以当年发出光的区域如今已被「推」到 465 亿光年之外。空间本身的膨胀不受光速限制，所以可观测宇宙的边界一直在扩大。",
-    source: "Wikipedia: Observable universe；标准宇宙学模型",
+      "光走了 138 亿年，照理最远只能来自 138 亿光年外。可是在光赶路的时候，宇宙一直在膨胀，当初发光的地方已经被带到更远处，今天离我们约 465 亿光年。向四面八方都能看这么远，所以我们能观测的范围，直径约 930 亿光年。",
+    source:
+      "Davis & Lineweaver, Publications of the Astronomical Society of Australia 21 (2004): 97–109",
     tags: ["可观测宇宙", "宇宙膨胀", "共动距离"],
     url: "/cosmology/knowledge-base/宇宙学基础--宇宙学原理与可观测宇宙",
   },
   {
     id: "distant-galaxies-faster-than-light",
-    title: "此刻有无数星系正在以超过光速的速度「远离」我们，我们永远看不到它们",
+    title: "有些星系远离我们的速度超过光速，却仍能看见",
     detail:
-      "哈勃定律告诉我们，距离越远，退行速度越快。红移大于约 1.5 的星系，其退行速度已超过光速——但这不违反相对论，因为不是星系在空间中移动，而是它们之间的空间本身在扩张。那些星系发出的光永远无法到达我们。",
-    source: "Davis & Lineweaver 2004, Publications of the Astronomical Society of Australia",
+      "空间在膨胀，离得越远的星系，远离得越快。红移大于约 1.5 的星系，远离我们的速度已经超过光速。相对论限制的是物体穿过空间的速度，这里是空间本身在变大，所以并不冲突。望远镜已经拍到许多这样的星系，因为它们很久以前发出的光，后来慢慢进入了我们能收到的范围。",
+    source:
+      "Davis & Lineweaver, Publications of the Astronomical Society of Australia 21 (2004): 97–109",
     tags: ["宇宙膨胀", "超光速退行", "哈勃定律"],
-    url: "/cosmology",
+    url: "/cosmology/knowledge-base/宇宙学基础--共动距离与宇宙学红移",
   },
   {
     id: "dark-energy-dominates",
-    title: "宇宙中约 68% 是暗能量，5% 是你能看到的一切",
+    title: "恒星、行星和你，只占宇宙的约百分之五",
     detail:
-      "普通物质（恒星、行星、气体、你）只占宇宙能量组成的约 5%；暗物质约 27%；暗能量约 68%。暗能量是宇宙加速膨胀的驱动力，但我们至今不知道它是什么——这意味着我们对宇宙 95% 的主体几乎一无所知。",
-    source: "Planck 2018 宇宙学参数；NASA Science",
+      "普朗克卫星的测量表明，由原子构成的普通物质只占今天宇宙总能量的约 5%。约 27% 是暗物质，它有引力，却不发光。剩下约 68% 叫暗能量，它使宇宙膨胀得越来越快。后两种究竟是什么，科学家还不知道，只能从它们对星系和光的影响来推断。",
+    source: "Planck Collaboration, Astronomy & Astrophysics 641 (2020): A6",
     tags: ["暗能量", "暗物质", "宇宙组成"],
     url: "/cosmology/knowledge-base/宇宙学基础--暗能量与状态方程",
   },
   {
     id: "hubble-tension-crisis",
-    title: "用两种不同方法测量宇宙膨胀速度，得出的答案互相矛盾——这可能意味着新物理",
+    title: "宇宙膨胀得多快？两把尺子给出两个答案",
     detail:
-      "「哈勃张力」：利用宇宙微波背景测得哈勃常数约 67.4 km/s/Mpc，而用造父变星/超新星等本地测距法测得约 73 km/s/Mpc，两者相差超过 5σ。这不是测量误差，而可能是早期宇宙存在未知物理的信号。",
-    source: "Hubble tension review, Riess et al. 2022；Planck Collaboration 2020",
+      "从大爆炸留下的微波推算，膨胀速度约为 67；从附近的恒星和超新星一级一级量过去，约为 73，单位都是千米每秒每百万秒差距。两边标出的误差都只有 1 左右，所以这个差别很难说是碰巧。是哪一步测量有问题，还是理论少了什么，目前没有定论。",
+    source:
+      "Riess et al., Astrophysical Journal Letters 934 (2022): L7; Planck Collaboration, Astronomy & Astrophysics 641 (2020): A6",
     tags: ["哈勃常数", "哈勃张力", "暗能量"],
     url: "/cosmology/knowledge-base/宇宙学基础--哈勃张力",
   },
   {
     id: "universe-flat",
-    title: "宇宙在几何上是「平的」——精度达 0.4%，这要求暗能量几乎精确到令人不安的程度",
+    title: "在最大的尺度上，宇宙几乎是平的",
     detail:
-      "WMAP 和 Planck 卫星测量表明，宇宙的空间曲率几乎精确为零（平直）——意味着平行线永远不会相交或汇聚。达到这种平直需要宇宙的能量密度极其精确地等于临界密度，暗能量的存在恰好「补足」了差额，这种精细调节令物理学家困惑至今。",
-    source: "Planck 2018: ΩK = 0.001 ± 0.002",
+      "在地球表面画一个很大的三角形，三个角加起来会超过 180 度，因为地面是弯的。空间也可能这样弯曲。天文学家用宇宙最早的光来检查，发现大尺度上的空间非常接近平直，与完全平直相差不超过千分之几。为什么这么平，常见的解释是宇宙早期有过一次极快的膨胀。",
+    source: "Planck Collaboration, Astronomy & Astrophysics 641 (2020): A6",
     tags: ["宇宙几何", "平直宇宙", "精细调节"],
-    url: "/cosmology",
+    url: "/cosmology/knowledge-base/宇宙学基础--临界密度与宇宙几何",
   },
   {
     id: "boomerang-nebula-coldest",
-    title: "已知自然界中最冷的地方，不是深空——而是 5000 光年外一团膨胀的气体",
+    title: "自然界已知最冷的地方，是一团喷出的气体",
     detail:
-      "飞旋镖星云（Boomerang Nebula）温度约 1 开尔文，比宇宙微波背景（2.725 K）还低。它的低温来自一颗濒死恒星喷出气体的快速绝热膨胀。宇宙「背景底噪」已经够冷，而这团星云竟然更冷。",
-    source: "Sahai & Nyman 1997；ALMA 后续观测",
-    tags: ["飞旋镖星云", "极低温", "行星状星云"],
-    url: "/cosmology",
+      "宇宙空间到处有大爆炸留下的余热，温度约 2.7 开。约 5000 光年外的回力棒星云却只有约 1 开。它中间有一颗快要死去的恒星，正在高速喷出气体。气体迅速膨胀时会变冷，就像喷雾罐用久了会发凉，于是比周围的太空还要冷。",
+    source: "Sahai & Nyman, Astrophysical Journal 487 (1997): L155–L159; NASA/JPL (2013)",
+    tags: ["回力棒星云", "极低温", "行星状星云"],
   },
   {
     id: "quasar-water-reservoir",
-    title: "120 亿光年外的类星体旁，有一片水蒸气云，水量相当于地球海洋的 140 万亿倍",
+    title: "一片遥远的水汽，相当于 140 万亿个地球海洋",
     detail:
-      "天文学家在类星体 APM 08279+5255 周围发现了迄今已知最大的宇宙水汽储库。这片水云跨越数百光年，证明水分子在宇宙诞生后不久就已大量存在。水并非地球的专利，它是宇宙中普遍的化学产物。",
-    source: "Bradford et al. 2011, ApJ Letters；NASA/ESA",
+      "2011 年，两组天文学家在一个类星体周围找到大量水蒸气。类星体的中心是一个正在吞食气体的巨大黑洞。水汽分布在几百光年的范围里，总量约为地球海水的 140 万亿倍。它的光走了 120 亿年才到地球，说明宇宙还很年轻时就已经有许多水了。",
+    source: "Bradford et al., Astrophysical Journal Letters 741 (2011): L37; NASA/JPL (2011)",
     tags: ["类星体", "水分子", "星际介质"],
   },
   {
     id: "voyager-one-light-day",
-    title: "旅行者 1 号正接近距地球「一光天」的里程碑——人类制造的物体从未到过这么远",
+    title: "旅行者 1 号离我们已有一光天远",
     detail:
-      "1977 年发射的旅行者 1 号目前距地球约 250 亿公里，信号往返需约 47 小时。2026 年前后它将成为第一个距地球整整一光天（约 260 亿公里）的人造物体。即便如此，它抵达最近恒星系（半人马座 α）还需约 7.3 万年。",
-    source: "NASA JPL Voyager Mission Status；CNN 2025 报道",
+      "旅行者 1 号 1977 年发射。2026 年 11 月 18 日，它离地球约 259 亿公里，成为第一个到达一光天之外的人造物体。地面发一条指令，24 小时后它才收到，再过 24 小时才能等来回答。即使这样，按它现在的速度，走完到最近恒星的路程仍要七万多年。",
+    source:
+      "NASA/JPL, “NASA's Voyager 1 Makes History Reaching One Light-Day From Earth” (19 November 2026)",
     tags: ["旅行者号", "星际探测", "太空探索"],
   },
   {
     id: "largest-structure-universe",
-    title: "宇宙中最大的已知结构，长达 100 亿光年，比可观测宇宙直径的十分之一还大",
+    title: "宇宙里最大的结构，可能根本不存在",
     detail:
-      "「武仙-北冕座长城」（Hercules-Corona Borealis Great Wall）是一个由星系超密集分布构成的巨型结构，长约 100 亿光年（部分研究认为可达 150 亿光年）。它的存在本身就令宇宙学家头疼：在标准宇宙学模型中，这种规模的结构理论上不应该存在。",
-    source: "Horváth et al. 2014；IFLScience 2024 更新",
+      "2013 年前后，研究者发现许多伽马射线暴集中在天空的一片区域，推测那里有一道长约 100 亿光年的星系长城。这么大的结构很难用现有理论解释。但伽马射线暴的数量很少，2020 年有人重新计算，认为它们可能只是碰巧聚在一起。双方还在争论，需要更多数据。",
+    source:
+      "Horváth, Hakkila & Bagoly, Astronomy & Astrophysics 561 (2014): L12; Christian, Monthly Notices of the Royal Astronomical Society 495 (2020)",
     tags: ["宇宙大尺度结构", "超星系团", "宇宙学"],
     url: "/cosmology/knowledge-base/宇宙学基础--宇宙网与纤维状结构",
   },
   {
     id: "gravitational-wave-black-holes-1-3-billion",
-    title: "LIGO 探测到的引力波，来自 13 亿年前两个黑洞的碰撞——那时地球还没有复杂生命",
+    title: "两个黑洞相撞，把三个太阳的质量变成了波动",
     detail:
-      "2015 年 9 月 14 日，LIGO 探测到引力波事件 GW150914：两个分别约 29 和 36 倍太阳质量的黑洞，在 13 亿年前合并，释放出相当于三个太阳质量的能量——全部以引力波形式辐射出去，仅在 0.2 秒内完成。那一瞬间的功率超过了所有可观测宇宙中所有恒星的总发光功率。",
-    source: "LIGO Scientific Collaboration, GW150914, PRL 2016",
+      "2015 年 9 月 14 日，LIGO 收到一个只有约 0.2 秒的信号。它来自十几亿光年外，两个约 36 倍和 29 倍太阳质量的黑洞合并成了一个。合并前后相差约 3 个太阳质量，全部变成了引力波的能量。最强的一刻，功率比可观测宇宙中所有恒星发光加起来还大。",
+    source: "LIGO Scientific Collaboration, Physical Review Letters 116 (2016): 061102",
     tags: ["引力波", "黑洞并合", "LIGO"],
-    url: "/cosmology/knowledge-base/多信使天文学--gravitational-wave-detectors-ligo-lisa",
+    url: "/cosmology/knowledge-base/多信使天文学--gw150914",
   },
   {
     id: "cmb-everywhere-ancient",
-    title: "宇宙微波背景辐射来自 38 万年——而非 138 亿年——的宇宙，那是光第一次能自由传播的时刻",
+    title: "最古老的光，是宇宙 38 万岁时发出的",
     detail:
-      "大爆炸后约 38 万年，宇宙冷却到足以让电子与质子结合成氢原子，宇宙从不透明变得透明。这一刻释放的光子，经过 138 亿年的旅行和红移，冷却为我们今天看到的 2.725 K 微波背景——它是宇宙婴儿期的照片，印刻在整个天空的每一个方向。",
-    source: "Penzias & Wilson 1965；COBE/WMAP/Planck 卫星",
+      "宇宙刚诞生时又热又密，光不断撞上电子，走不远，像在浓雾里一样。大约 38 万年后，温度降到约 3000 度，电子和原子核结合成原子，光终于能自由前进。这些光走了约 138 亿年，波长随宇宙膨胀拉长了一千多倍，今天在天空的每个方向都能收到，是一种微波。",
+    source: "Fixsen, Astrophysical Journal 707 (2009): 916–920; Planck Collaboration (2020)",
     tags: ["CMB", "宇宙微波背景", "复合时期"],
     url: "/cosmology/knowledge-base/宇宙微波背景",
   },
   {
     id: "dark-matter-invisible-but-real",
-    title: "银河系中有一种物质，占总质量约 85%，从未被直接「看到」，但我们知道它就在那里",
+    title: "星系转得太快，说明里面有看不见的东西",
     detail:
-      "暗物质的证据无处不在：星系旋转曲线、引力透镜、宇宙大尺度结构——都指向一种不发光、不与光相互作用的物质。没有它，星系会在自身引力下解体。但半个世纪过去，我们仍不知道暗物质粒子是什么。",
-    source: "Zwicky 1933；Rubin & Ford 1970；Planck 2018",
+      "1970 年，鲁宾和福特测量仙女座星系，发现外围的气体转得和里面差不多快。按看得见的恒星计算，那里的引力拉不住它们。许多星系都是这样。多数天文学家因此认为，还有一种不发光的暗物质，总量约为普通物质的五倍。它由什么构成，至今没有找到。",
+    source: "Rubin & Ford, Astrophysical Journal 159 (1970): 379–403; Planck Collaboration (2020)",
     tags: ["暗物质", "星系旋转曲线", "宇宙学"],
     url: "/universe-physics/knowledge-base/前沿物理--暗物质",
   },
   {
     id: "universe-oldest-star",
-    title: "距我们仅 190 光年处，有一颗恒星几乎与宇宙一样古老",
+    title: "有颗恒星一度被算得比宇宙还老",
     detail:
-      "HD 140283（「玛土撒拉星」）是一颗金属丰度极低的古老恒星，年龄估计约 130 亿年——接近宇宙年龄 138 亿年，误差范围内几乎与宇宙同龄。它是第一批超新星遗留下来的第二代恒星的候选者，是宇宙化学演化的活化石。",
-    source: "Bond et al. 2013；revised Bond et al. 2021 (12.01 ± 0.05 Gyr)",
+      "HD 140283 离我们约 200 光年，外号“玛土撒拉星”。2013 年，天文学家算出它约 145 亿岁，误差 8 亿年，看起来超过了 138 亿岁的宇宙。后来有了更准的距离和成分数据，2021 年和 2024 年的计算都降到约 120 亿岁。它仍是已知最古老的恒星之一。",
+    source:
+      "Bond et al., Astrophysical Journal Letters 765 (2013): L12; Tang & Joyce, Research Notes of the AAS 5 (2021): 117",
     tags: ["古老恒星", "宇宙年龄", "恒星演化"],
+    url: "/cosmology/knowledge-base/宇宙学基础--宇宙的年龄测定",
   },
   {
     id: "universe-mostly-unreachable",
-    title: "即使以光速飞行，宇宙中绝大多数星系我们此生永远无法到达",
+    title: "就算现在以光速出发，多数星系也永远到不了",
     detail:
-      "由于宇宙加速膨胀，今天距离我们超过约 160 亿光年（哈勃体积以外）的星系，我们发出的任何信号都永远追不上它们的退行速度。宇宙中大约 97% 的区域对我们而言是永远的「宇宙地平线」之外，这个比例随时间还会继续增大。",
-    source: "Lineweaver & Davis 2005, Scientific American",
+      "宇宙膨胀得越来越快。今天离我们超过约 160 亿光年的星系，我们现在发出的光永远追不上；它们现在发出的光，也永远到不了这里。我们能看到的范围半径约 465 亿光年，按体积算，还能到达的部分不到百分之五。我们看见的，是它们很久以前的样子。",
+    source:
+      "Lineweaver & Davis, “Misconceptions about the Big Bang”, Scientific American (March 2005)",
     tags: ["宇宙地平线", "宇宙膨胀", "可达性"],
     url: "/cosmology/knowledge-base/宇宙学基础--宇宙学原理与可观测宇宙",
   },
   {
     id: "earth-water-older-than-sun",
-    title: "地球上相当一部分水，比太阳还古老",
+    title: "你喝的水，有一部分可能比太阳还老",
     detail:
-      "最新研究表明，地球的水有可能来自太阳系形成之前就存在于星际尘埃云中的冰。金牛座 V883 Ori 星盘中水的同位素组成与地球相似，支持地球水源自星际介质的理论。这意味着你喝的每一口水，部分分子的历史可能超过 46 亿年。",
-    source: "Tobin et al. 2023, Nature；ESO 新闻稿",
+      "猎户座里有一颗年轻恒星 V883 Ori，周围的气体和尘埃正在形成行星。2023 年，研究者测量了那里的水，发现较重的氢所占的比例，与孕育恒星的冰冷云团相近，也与彗星相近。这说明水可以在恒星出生以前形成，再原样传给行星。地球上的一部分水很可能也是这样来的。",
+    source: "Tobin et al., Nature 615 (2023): 227–230",
     tags: ["地球水", "星际介质", "太阳系起源"],
+    url: "/cosmology/knowledge-base/太阳系--comets",
+  },
+  {
+    id: "refsdal-supernova-seen-again",
+    title: "同一颗恒星的爆炸，天文学家等来了第二次",
+    detail:
+      "2014 年 11 月，哈勃望远镜拍到一颗遥远的超新星，光线被前面星系团的引力弯折，出现了四个像。天文学家算出，还有一束光走的路更长，会在另一个位置再次出现。2015 年底，它果然在预报的地方亮了起来，比第一次晚了约 376 天。",
+    source:
+      "Kelly et al., Astrophysical Journal Letters 819 (2016): L8; Kelly et al., Astrophysical Journal 948 (2023): 93",
+    tags: ["引力透镜", "超新星", "预报"],
+    url: "/cosmology/knowledge-base/宇宙学观测--refsdal-supernova-and-two-discovery-dates",
+  },
+  {
+    id: "chariklo-small-body-with-rings",
+    title: "直径两百多公里的小天体，也有光环",
+    detail:
+      "2013 年 6 月，天文学家等着小天体 Chariklo 从一颗恒星前面经过，想测出它的大小。星光在它挡住恒星之前和之后，都多闪了两下。原来它有两道很细的环，离中心约 391 公里和 405 公里。这是人们第一次在行星以外的天体上发现光环。",
+    source:
+      "Braga-Ribas et al., “A ring system detected around the Centaur (10199) Chariklo”, Nature 508 (2014): 72–75",
+    tags: ["太阳系", "光环", "掩星"],
+    url: "/cosmology/knowledge-base/太阳系--chariklo-rings-in-two-dips",
+  },
+  {
+    id: "51-pegasi-b-four-day-year",
+    title: "有一颗行星，一年只有四天多",
+    detail:
+      "1995 年，梅厄和奎洛兹发现飞马座 51 这颗恒星在轻轻摇晃，每 4.23 天重复一次。原因是有一颗大小接近木星的行星在贴近它转动。太阳系里，水星最快也要 88 天才转一圈，当时的理论没有想到大行星会离恒星这么近。两人因此获得 2019 年诺贝尔物理学奖。",
+    source:
+      "Mayor & Queloz, “A Jupiter-mass companion to a solar-type star”, Nature 378 (1995): 355–359",
+    tags: ["系外行星", "热木星", "视向速度"],
+    url: "/cosmology/knowledge-base/系外行星--51-pegasi-b-1995",
   },
 ];

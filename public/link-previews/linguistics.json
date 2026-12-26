@@ -6,7 +6,7 @@
   },
   "/linguistics/acquisition-and-mind/first-language-acquisition": {
     "t": "第一语言习得",
-    "e": "儿童从互动中建立的是系统而非句子清单：从出生前后的韵律区分、1971 年埃马斯等人的婴儿范畴知觉，到暴露规则归纳的语法错误。",
+    "e": "没有人给婴儿上语法课，几年以后，他们却能说出从来没有听过的句子。研究者用奶嘴、假动物和两分钟的录音，一步步弄清孩子怎样做到这件事。",
     "d": "linguistics"
   },
   "/linguistics/acquisition-and-mind/infant-categorical-perception": {
@@ -116,7 +116,7 @@
   },
   "/linguistics/history-typology-society/language-families": {
     "t": "语系与比较方法",
-    "e": "先从一张练习词表找声音对应，再查赫梯语的泥板拼写与印欧语系年代模型，区分同源、借用、祖音重建和分支断代各自需要的证据。",
+    "e": "英语的 father 和拉丁语的 pater，相像是碰巧，还是因为同一个祖先？比较十几个词以后，会看到整齐的规律。这篇从一张词表开始，讲语系怎样得到证明，又有哪些问题至今没有答案。",
     "d": "linguistics"
   },
   "/linguistics/history-typology-society/language-identity-power": {
@@ -366,7 +366,7 @@
   },
   "/linguistics/writing-systems/chinese-writing": {
     "t": "汉字：形、音、义与历史层次",
-    "e": "汉字记录语言而非直接记录思想，更准确的描述是语素—音节型系统；形声结构是主干，字形标准化经历多次，隶变重组了今天看到的部件。",
+    "e": "“青”字加上水、心、言、日，就成了清、情、请、晴。多数汉字都这样造成，一边提示意思，一边提示读音。这篇从甲骨讲到手机输入法，看汉字怎样记录语言，又怎样一次次改变。",
     "d": "linguistics"
   },
   "/linguistics/writing-systems/how-readers-find-words-in-unspaced-chinese": {
@@ -381,7 +381,7 @@
   },
   "/linguistics/writing-systems/language-and-writing": {
     "t": "语言与文字不是一回事",
-    "e": "语言能力远早于文字技术：最早成批可识读的文字是公元前四千纪末乌鲁克晚期的原始楔形泥板；没有书写传统的语言并不缺少语法。",
+    "e": "人类说话的历史比写字长得多，今天仍有许多语言没有文字。文字记下了语言的哪些部分，又漏掉了哪些？从一张收据般的泥板，到手机里的表情符号，看清两者的差别。",
     "d": "linguistics"
   },
   "/linguistics/writing-systems/origin-of-writing": {
@@ -411,7 +411,7 @@
   },
   "/linguistics/writing-systems/writing-system-types": {
     "t": "文字系统的主要类型",
-    "e": "从天城体、假名和谚文比较表示单位与视觉组合，区分语言、文字与正字法，解释汉字、元音标记、混合书写及数字编码的边界，让类型成为分析工具而非文明等级。",
+    "e": "写同一个音 ka，印度人在一个字母上不加记号，日本人写一个单独的符号，韩国人把两个字母拼成方块。五类文字各记录语言的哪一部分，比较之后就能看清。",
     "d": "linguistics"
   }
 }
