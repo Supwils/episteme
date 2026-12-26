@@ -21,7 +21,7 @@ export function routeDomainForGraph(graphDomain: string): string {
 }
 
 /** FNV-1a，结果在 [0, 1)。同一 id 每次得到同一个数。 */
-export function stableUnit(id: string, salt: number): number {
+function stableUnit(id: string, salt: number): number {
   let hash = 2166136261;
   for (let i = 0; i < id.length; i++) {
     hash ^= id.charCodeAt(i);
@@ -88,7 +88,7 @@ export function ridgeHeight(radius: number): number {
   return 0;
 }
 
-export type SummitPoint = {
+type SummitPoint = {
   x: number;
   y: number;
   z: number;

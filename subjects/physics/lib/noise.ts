@@ -3,7 +3,7 @@
  * sum of trig terms — enough to give star clouds and filaments visible
  * structure without adding a dependency. Output is in [-1, 1].
  */
-export function trigNoise3D(x: number, y: number, z: number): number {
+function trigNoise3D(x: number, y: number, z: number): number {
   return (
     Math.sin(x * 1.7 + 0.3) * Math.cos(y * 1.9 - 1.2) * Math.sin(z * 2.1 + 0.7) +
     0.6 * Math.sin(x * 3.7 + 2.0) * Math.cos(y * 4.1 + 0.4) +
@@ -23,7 +23,7 @@ export function fbm3D(
   z: number,
   octaves = 4,
   lacunarity = 2.05,
-  gain = 0.5,
+  gain = 0.5
 ): number {
   let sum = 0;
   let amp = 1;
@@ -60,7 +60,7 @@ export function smoothstep(edge0: number, edge1: number, x: number): number {
 export function mixRgb(
   a: [number, number, number],
   b: [number, number, number],
-  t: number,
+  t: number
 ): [number, number, number] {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 }

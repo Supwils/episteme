@@ -34,7 +34,7 @@ export interface HistoryFigureSummary {
   impact: string[];
 }
 
-export interface TimelineEventSummary {
+interface TimelineEventSummary {
   year: number;
   title: string;
   desc: string;
@@ -46,28 +46,17 @@ export interface TimelineEventSummary {
   detailPageCount: number;
 }
 
-export const HISTORY_EVENT_CATALOG =
-  EVENT_CATALOG as HistoryEventSummary[];
-export const HISTORY_FIGURE_CATALOG =
-  FIGURE_CATALOG as HistoryFigureSummary[];
-export const HISTORY_TIMELINE_CATALOG =
-  TIMELINE_EVENT_CATALOG as TimelineEventSummary[];
+export const HISTORY_EVENT_CATALOG = EVENT_CATALOG as HistoryEventSummary[];
+export const HISTORY_FIGURE_CATALOG = FIGURE_CATALOG as HistoryFigureSummary[];
+export const HISTORY_TIMELINE_CATALOG = TIMELINE_EVENT_CATALOG as TimelineEventSummary[];
 
-const eventByTitle = new Map(
-  HISTORY_EVENT_CATALOG.map((event) => [event.title, event]),
-);
-const figureByName = new Map(
-  HISTORY_FIGURE_CATALOG.map((figure) => [figure.name, figure]),
-);
+const eventByTitle = new Map(HISTORY_EVENT_CATALOG.map((event) => [event.title, event]));
+const figureByName = new Map(HISTORY_FIGURE_CATALOG.map((figure) => [figure.name, figure]));
 
-export function getHistoryEventSummary(
-  title: string,
-): HistoryEventSummary | undefined {
+export function getHistoryEventSummary(title: string): HistoryEventSummary | undefined {
   return eventByTitle.get(decodeURIComponent(title));
 }
 
-export function getHistoryFigureSummary(
-  name: string,
-): HistoryFigureSummary | undefined {
+export function getHistoryFigureSummary(name: string): HistoryFigureSummary | undefined {
   return figureByName.get(decodeURIComponent(name));
 }

@@ -9,9 +9,9 @@ export const DEFAULT_PRECIPITATION = 100;
 export const DEFAULT_EVAPOTRANSPIRATION = 60;
 export const DEFAULT_RUNOFF = 30;
 
-export type StorageRegime = "蓄水" | "持平" | "失水";
+type StorageRegime = "蓄水" | "持平" | "失水";
 
-export type WaterBalance = {
+type WaterBalance = {
   precipitation: number;
   evapotranspiration: number;
   runoff: number;

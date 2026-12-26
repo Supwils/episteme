@@ -13,7 +13,7 @@ const BASE_RADIUS = 195;
 const RADIUS_STEP = 32;
 const DEPTH_TILT = 24;
 
-export interface KnowledgeSpineOrbitPoint {
+interface KnowledgeSpineOrbitPoint {
   domainId: string;
   domainIndex: number;
   level: KnowledgeStageId;
@@ -26,7 +26,7 @@ export interface KnowledgeSpineOrbitPoint {
   radius: number;
 }
 
-export interface KnowledgeSpineOrbitProjection {
+interface KnowledgeSpineOrbitProjection {
   points: readonly KnowledgeSpineOrbitPoint[];
   pointsByCoordinate: ReadonlyMap<string, KnowledgeSpineOrbitPoint>;
 }
@@ -61,10 +61,7 @@ export function projectKnowledgeSpineOrbit(
         level: step.level,
         nodeId: step.nodeId,
         x: SPINE_ORBIT_VIEWBOX.centerX + Math.cos(domainAngle) * radius,
-        y:
-          BASE_LEVEL_Y -
-          (step.level - 1) * LEVEL_GAP +
-          z * DEPTH_TILT * normalizedDepthScale,
+        y: BASE_LEVEL_Y - (step.level - 1) * LEVEL_GAP + z * DEPTH_TILT * normalizedDepthScale,
         z,
         scale: 0.72 + (z + 1) * 0.15,
         opacity: 0.34 + (z + 1) * 0.3,
@@ -78,9 +75,7 @@ export function projectKnowledgeSpineOrbit(
   return {
     points: points.sort(
       (left, right) =>
-        left.z - right.z ||
-        left.level - right.level ||
-        left.domainIndex - right.domainIndex
+        left.z - right.z || left.level - right.level || left.domainIndex - right.domainIndex
     ),
     pointsByCoordinate,
   };

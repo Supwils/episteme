@@ -42,14 +42,14 @@ const BaseFrontmatter = z.object({
   furtherReading: z.array(CitationSchema).default([]),
 });
 
-export const PhilosophyThinkerSchema = BaseFrontmatter.extend({
+const PhilosophyThinkerSchema = BaseFrontmatter.extend({
   philosopher: z.string().optional(),
   era: z.string().optional(),
   school: z.string().optional(),
   related: z.array(z.string()).default([]),
 });
 
-export const PhilosophySchoolSchema = BaseFrontmatter.extend({
+const PhilosophySchoolSchema = BaseFrontmatter.extend({
   era: z.string().optional(),
   founder: z.string().optional(),
   period: z.string().optional(),
@@ -57,7 +57,7 @@ export const PhilosophySchoolSchema = BaseFrontmatter.extend({
   related_thinkers: z.array(z.string()).default([]),
 });
 
-export const PhilosophyConceptSchema = BaseFrontmatter.extend({
+const PhilosophyConceptSchema = BaseFrontmatter.extend({
   title_en: z.string().optional(),
   field: z.string().optional(),
   key_figures: z.array(z.string()).default([]),
@@ -65,7 +65,7 @@ export const PhilosophyConceptSchema = BaseFrontmatter.extend({
   related: z.array(z.string()).default([]),
 });
 
-export const PhilosophyIsmSchema = BaseFrontmatter.extend({
+const PhilosophyIsmSchema = BaseFrontmatter.extend({
   title_en: z.string().optional(),
   category: z.string().optional(),
   era: z.string().optional(),
@@ -73,7 +73,7 @@ export const PhilosophyIsmSchema = BaseFrontmatter.extend({
   opposing: z.array(z.string()).default([]),
 });
 
-export const PhilosophyExperimentSchema = BaseFrontmatter.extend({
+const PhilosophyExperimentSchema = BaseFrontmatter.extend({
   title_en: z.string().optional(),
   philosopher: z.string().optional(),
   year: z.number().optional(),
@@ -81,19 +81,19 @@ export const PhilosophyExperimentSchema = BaseFrontmatter.extend({
   related_thinkers: z.array(z.string()).default([]),
 });
 
-export const PhilosophyQuestionSchema = BaseFrontmatter.extend({
+const PhilosophyQuestionSchema = BaseFrontmatter.extend({
   title_en: z.string().optional(),
   field: z.string().optional(),
   related: z.array(z.string()).default([]),
 });
 
-export const PhilosophyDialogueSchema = BaseFrontmatter.extend({
+const PhilosophyDialogueSchema = BaseFrontmatter.extend({
   participants: z.array(z.string()).min(1),
   question: z.string().optional(),
   field: z.string().optional(),
 });
 
-export const MathematicianSchema = BaseFrontmatter.extend({
+const MathematicianSchema = BaseFrontmatter.extend({
   title_en: z.string().optional(),
   era: z.string().optional(),
   nationality: z.string().optional(),
@@ -105,7 +105,7 @@ export const MathematicianSchema = BaseFrontmatter.extend({
   difficulty: difficultyEnum.optional(),
 });
 
-export const TheoremSchema = BaseFrontmatter.extend({
+const TheoremSchema = BaseFrontmatter.extend({
   title_en: z.string().optional(),
   field: z.string().optional(),
   mathematician: z.string().optional(),
@@ -116,7 +116,7 @@ export const TheoremSchema = BaseFrontmatter.extend({
   difficulty: difficultyEnum.optional(),
 });
 
-export const MathConceptSchema = BaseFrontmatter.extend({
+const MathConceptSchema = BaseFrontmatter.extend({
   title_en: z.string().optional(),
   field: z.string().optional(),
   key_figures: z.array(z.string()).default([]),
@@ -125,13 +125,13 @@ export const MathConceptSchema = BaseFrontmatter.extend({
   difficulty: difficultyEnum.optional(),
 });
 
-export const MathDialogueSchema = BaseFrontmatter.extend({
+const MathDialogueSchema = BaseFrontmatter.extend({
   participants: z.array(z.string()).min(1),
   question: z.string().optional(),
   field: z.string().optional(),
 });
 
-export const ParadoxSchema = BaseFrontmatter.extend({
+const ParadoxSchema = BaseFrontmatter.extend({
   title_en: z.string().optional(),
   field: z.string().optional(),
   key_figures: z.array(z.string()).default([]),
@@ -139,7 +139,7 @@ export const ParadoxSchema = BaseFrontmatter.extend({
   related: z.array(z.string()).default([]),
 });
 
-export const LifeScienceDialogueSchema = BaseFrontmatter.extend({
+const LifeScienceDialogueSchema = BaseFrontmatter.extend({
   participants: z.array(z.string()).min(1),
   question: z.string().optional(),
   field: z.string().optional(),
@@ -163,7 +163,7 @@ export const FrontierSchema = BaseFrontmatter.extend({
 
 type ContentSchemaMap = Record<string, z.ZodTypeAny>;
 
-export const PHILOSOPHY_SCHEMAS: ContentSchemaMap = {
+const PHILOSOPHY_SCHEMAS: ContentSchemaMap = {
   thinkers: PhilosophyThinkerSchema,
   schools: PhilosophySchoolSchema,
   concepts: PhilosophyConceptSchema,
@@ -173,7 +173,7 @@ export const PHILOSOPHY_SCHEMAS: ContentSchemaMap = {
   dialogues: PhilosophyDialogueSchema,
 };
 
-export const MATHEMATICS_SCHEMAS: ContentSchemaMap = {
+const MATHEMATICS_SCHEMAS: ContentSchemaMap = {
   mathematicians: MathematicianSchema,
   theorems: TheoremSchema,
   concepts: MathConceptSchema,
@@ -181,11 +181,11 @@ export const MATHEMATICS_SCHEMAS: ContentSchemaMap = {
   paradoxes: ParadoxSchema,
 };
 
-export const LIFE_SCIENCE_SCHEMAS: ContentSchemaMap = {
+const LIFE_SCIENCE_SCHEMAS: ContentSchemaMap = {
   dialogues: LifeScienceDialogueSchema,
 };
 
-export type ContentType = "philosophy" | "mathematics" | "life-science";
+type ContentType = "philosophy" | "mathematics" | "life-science";
 
 export const ALL_SCHEMAS: Record<ContentType, ContentSchemaMap> = {
   philosophy: PHILOSOPHY_SCHEMAS,

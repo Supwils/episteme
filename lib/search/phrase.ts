@@ -17,7 +17,7 @@ export { MIN_HAN_QUERY, MIN_LATIN_QUERY };
 
 const SNIPPET_RADIUS = 40;
 
-export interface PhraseHit {
+interface PhraseHit {
   graphAvailable?: boolean;
   title: string;
   url: string;
@@ -173,7 +173,7 @@ function* phrasePositions(view: PhraseText, term: SearchTerm, overlaps = false) 
 
 /** An article sharing fewer than this many of the query's bigrams is a
  *  coincidence, not an answer. */
-export const MIN_BIGRAM_COVERAGE = 0.6;
+const MIN_BIGRAM_COVERAGE = 0.6;
 
 interface Match {
   document: number;
@@ -330,7 +330,7 @@ function bestPartialExcerpt(corpus: Corpus, document: number, terms: readonly Se
   return best && { at: offset + best.at, length: best.length };
 }
 
-export interface PhraseSearchOptions {
+interface PhraseSearchOptions {
   /** Only articles in this section are returned; applied before `limit`. */
   section?: string;
   offset?: number;
@@ -338,7 +338,7 @@ export interface PhraseSearchOptions {
   exclude?: ReadonlySet<string>;
 }
 
-export interface PhraseSearchPage {
+interface PhraseSearchPage {
   hits: PhraseHit[];
   /** Uncapped counts for every section, independent of the selected section. */
   sectionCounts: Map<string, number>;

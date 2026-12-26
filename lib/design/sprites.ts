@@ -19,8 +19,8 @@ import {
   type StrokeRole,
 } from "@/lib/plates";
 
-export const SEAL_SPRITE = "/sprites/seals.svg";
-export const PLATE_SPRITE = "/sprites/plates.svg";
+const SEAL_SPRITE = "/sprites/seals.svg";
+const PLATE_SPRITE = "/sprites/plates.svg";
 
 export const sealSymbolHref = (domain: SealDomain) => `${SEAL_SPRITE}#seal-${domain}`;
 export const plateSymbolHref = (domain: SealDomain) => `${PLATE_SPRITE}#plate-${domain}`;

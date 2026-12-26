@@ -5,7 +5,7 @@ import {
   type HistoryEventSummary,
 } from "@/subjects/history/lib/history-catalog";
 
-export interface CatalogEvent extends HistoryEventSummary {
+interface CatalogEvent extends HistoryEventSummary {
   eraName: string;
   eraColor: string;
 }

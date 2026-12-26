@@ -4,7 +4,7 @@
  * not an AI-generated or artistic model — accuracy is the point. Rendered on
  * demand by components/molecule/MoleculeViewer via the CDN-loaded Mol* viewer.
  */
-export type Molecule = {
+type Molecule = {
   pdbId: string;
   title: string;
   titleEn: string;

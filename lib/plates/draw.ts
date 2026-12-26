@@ -23,7 +23,7 @@ export type Point = readonly [number, number];
 
 export type PlateGenerator = (random: () => number) => PlateStroke[];
 
-export const n = (value: number) => Number(value.toFixed(1));
+const n = (value: number) => Number(value.toFixed(1));
 
 export function stroke(d: string, role: StrokeRole = "major", extra: Partial<PlateStroke> = {}) {
   return { d, role, ...extra } satisfies PlateStroke;

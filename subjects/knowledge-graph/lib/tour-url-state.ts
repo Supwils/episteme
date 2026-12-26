@@ -1,17 +1,17 @@
-export const TOUR_ID_PARAM = "tourId";
-export const TOUR_STEP_PARAM = "step";
+const TOUR_ID_PARAM = "tourId";
+const TOUR_STEP_PARAM = "step";
 
 type TourDescriptor = {
   id: string;
   stepCount: number;
 };
 
-export type TourUrlState = {
+type TourUrlState = {
   tourId: string;
   stepIndex: number;
 };
 
-export type ResolvedTourUrlState = {
+type ResolvedTourUrlState = {
   state: TourUrlState | null;
   needsNormalization: boolean;
 };

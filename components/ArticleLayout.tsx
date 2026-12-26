@@ -33,7 +33,7 @@ export const ARTICLE_SURFACE_CLASS = `${ARTICLE_SURFACE_BASE_CLASS} max-w-[40rem
 
 /** Title card inside the reading column. Custom shells should reuse this so
  *  h1 inset matches DomainArticle / FrontierArticleView. */
-export const ARTICLE_HEADER_CLASS =
+const ARTICLE_HEADER_CLASS =
   "border-border-faint bg-bg-panel relative mb-7 overflow-hidden border p-4 min-[420px]:p-6 sm:mb-12 sm:p-8";
 
 interface PrevNextLink {

@@ -21,7 +21,7 @@ export interface QuadNode {
 
 const POOL_SIZE = 12000;
 const qPool: QuadNode[] = new Array(POOL_SIZE);
-export let qPoolIdx = 0;
+let qPoolIdx = 0;
 
 function initQPool(): void {
   for (let i = 0; i < POOL_SIZE; i++) {

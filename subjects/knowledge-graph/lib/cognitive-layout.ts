@@ -2,9 +2,9 @@ import type { GraphEdge, GraphNode } from "../data/types";
 import type { KnowledgeLevel } from "@/lib/knowledge-levels";
 
 export type GraphLayoutMode = "force" | "cluster" | "cognitive" | "spatial";
-export type CognitiveLayoutOrientation = "horizontal" | "vertical";
+type CognitiveLayoutOrientation = "horizontal" | "vertical";
 
-export const COGNITIVE_LANES = [
+const COGNITIVE_LANES = [
   { id: "universe-matter", label: "宇宙与物质" },
   { id: "earth-life-body", label: "地球、生命与身体" },
   { id: "patterns-computation", label: "数量、逻辑与机器" },

@@ -1,7 +1,7 @@
 export const RETENTION_DELAYS = [7, 35, 70, 350] as const;
 export type RetentionDelay = (typeof RETENTION_DELAYS)[number];
 
-export type SpacingCondition = readonly [gapDays: number, participants: number];
+type SpacingCondition = readonly [gapDays: number, participants: number];
 
 type RetentionStudy = {
   conditions: readonly [SpacingCondition, ...SpacingCondition[]];

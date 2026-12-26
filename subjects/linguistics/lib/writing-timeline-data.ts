@@ -1,4 +1,4 @@
-export type WritingTimelineEraId = "origins" | "networks" | "community" | "digital";
+type WritingTimelineEraId = "origins" | "networks" | "community" | "digital";
 export type WritingTimelineRelation =
   | "emergence"
   | "adaptation"
@@ -6,7 +6,7 @@ export type WritingTimelineRelation =
   | "community-invention"
   | "digital-encoding";
 
-export type WritingTimelineEvent = {
+type WritingTimelineEvent = {
   id: string;
   year: number;
   dateLabel: string;

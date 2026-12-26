@@ -130,7 +130,7 @@ export function isPhysicsTierId(value: string): value is PhysicsTierId {
  * so the handwritten canvas stays legible rather than cramming every
  * concept into one quadrant. Defaults to 1 for not-yet-expanded tiers.
  */
-export const PHYSICS_PAGE_COUNT: Record<PhysicsTierId, number> = {
+const PHYSICS_PAGE_COUNT: Record<PhysicsTierId, number> = {
   P0: 3,
   P1: 2,
   P2: 2,

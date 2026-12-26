@@ -134,7 +134,7 @@ const ROUTE_TO_TIER: Map<string, TierId> = new Map(
   (Object.entries(TIER_ROUTES) as Array<[TierId, string]>).map(([tier, slug]) => [slug, tier])
 );
 
-export function tierFromSlug(slug: string): TierId | null {
+function tierFromSlug(slug: string): TierId | null {
   return ROUTE_TO_TIER.get(slug) ?? null;
 }
 
@@ -189,7 +189,7 @@ export function transitionKind(from: TierId, to: TierId): TransitionKind {
  * /universe/handwritten/*. Slugs intentionally mirror TIER_ROUTES so that
  * a user can swap the path prefix and stay on the same tier.
  */
-export const TIER_ROUTES_HANDWRITTEN: Record<TierId, string> = {
+const TIER_ROUTES_HANDWRITTEN: Record<TierId, string> = {
   T0: "observable",
   T1: "cosmic-web",
   T2: "laniakea",

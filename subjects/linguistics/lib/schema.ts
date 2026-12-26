@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const LinguisticsEvidenceModeSchema = z.enum([
+const LinguisticsEvidenceModeSchema = z.enum([
   "observation",
   "cross-linguistic-comparison",
   "acoustic-measurement",

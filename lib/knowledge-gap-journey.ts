@@ -53,7 +53,7 @@ export interface KnowledgeGapJourney {
   migrationDecision?: KnowledgeGapMigrationDecision;
 }
 
-export interface KnowledgeGapJourneyDiff {
+interface KnowledgeGapJourneyDiff {
   current: boolean;
   decision: "pending" | "keep-previous" | "current";
   addedSteps: readonly KnowledgeGapJourneyStep[];

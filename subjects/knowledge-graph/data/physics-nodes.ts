@@ -1,4 +1,4 @@
-export type PhysicsNode = {
+type PhysicsNode = {
   id: string;
   label: string;
   domain: "physics";
@@ -8,7 +8,7 @@ export type PhysicsNode = {
   description: string;
 };
 
-export type PhysicsEdge = {
+type PhysicsEdge = {
   source: string;
   target: string;
   relationship: string;

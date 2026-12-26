@@ -1,4 +1,4 @@
-export type BeamPoint = { x: number; shear: number; moment: number };
+type BeamPoint = { x: number; shear: number; moment: number };
 export type BeamLoads = {
   point?: { forceKn: number; positionM: number };
   uniform?: { intensityKnPerM: number; startM: number; endM: number };

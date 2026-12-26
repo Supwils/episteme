@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import sharp from "sharp";
 import { COMPACT_WIDTHS, RESPONSIVE_WIDTHS, type ImageProfile } from "../../lib/image-rights.ts";
 
-export const IMAGE_WEBP_OPTIONS = { quality: 80, effort: 5 } as const;
+const IMAGE_WEBP_OPTIONS = { quality: 80, effort: 5 } as const;
 
 export function imageEncoding(profile: ImageProfile) {
   return profile === "compact"

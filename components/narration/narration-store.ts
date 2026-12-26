@@ -6,7 +6,7 @@ export function narrationTriggerId(id: string): string {
   return `${NARRATION_PLAYER_ID}-trigger-${id}`;
 }
 
-export interface ActiveNarration {
+interface ActiveNarration {
   /** Stable id so a button knows whether it is the one currently playing. */
   id: string;
   title: string;

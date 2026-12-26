@@ -46,7 +46,7 @@ export interface LearningPlanStep extends LearningGoalStep {
   reason: string;
 }
 
-export interface PersonalLearningPlan {
+interface PersonalLearningPlan {
   id: string;
   goalId: string;
   title: string;

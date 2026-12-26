@@ -17,9 +17,9 @@ export const HW_VIEWBOX = { x: -500, y: -500, w: 1000, h: 1000 } as const;
 export const HW_VIEWBOX_STRING =
   `${HW_VIEWBOX.x} ${HW_VIEWBOX.y} ${HW_VIEWBOX.w} ${HW_VIEWBOX.h}` as const;
 
-export type Vec3 = readonly [number, number, number];
-export type Projection = "orthographic" | "polar" | "ecliptic";
-export type Projected = { x: number; y: number; depth: number };
+type Vec3 = readonly [number, number, number];
+type Projection = "orthographic" | "polar" | "ecliptic";
+type Projected = { x: number; y: number; depth: number };
 
 const DEFAULT_SCALE = 380;
 

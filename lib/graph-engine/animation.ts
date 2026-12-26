@@ -1,4 +1,4 @@
-export type Transform = {
+type Transform = {
   scale: number;
   offsetX: number;
   offsetY: number;

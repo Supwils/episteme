@@ -37,7 +37,7 @@ const LEVEL_ONE_TYPES = new Set<GraphNode["type"]>([
   "thinker",
 ]);
 
-export function inferKnowledgeLevel(node: GraphNode): KnowledgeLevel {
+function inferKnowledgeLevel(node: GraphNode): KnowledgeLevel {
   if (node.knowledgeLevel) return node.knowledgeLevel;
 
   // Exact section match, not substring: "systems" appears inside writing-systems,
@@ -60,7 +60,7 @@ export function inferKnowledgeLevel(node: GraphNode): KnowledgeLevel {
   return 2;
 }
 
-export function inferEvidenceMode(node: GraphNode): EvidenceMode {
+function inferEvidenceMode(node: GraphNode): EvidenceMode {
   if (node.evidenceMode) return node.evidenceMode;
 
   const route = `${node.section ?? ""} ${node.url ?? ""}`.toLowerCase();

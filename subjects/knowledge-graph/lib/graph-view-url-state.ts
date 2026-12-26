@@ -4,10 +4,10 @@ import { ALL_DOMAINS } from "./constants";
 import { normalizeSpatialRotation, rotationForSpatialDomain } from "./spatial-layout";
 import { parseKnowledgeLevel, type KnowledgeLevel } from "@/lib/knowledge-levels";
 
-export const GRAPH_LAYOUT_PARAM = "layout";
-export const SPATIAL_ANGLE_PARAM = "spatialAngle";
-export const SPATIAL_FRONT_PARAM = "spatialFront";
-export const SPATIAL_LEVEL_PARAM = "spatialLevel";
+const GRAPH_LAYOUT_PARAM = "layout";
+const SPATIAL_ANGLE_PARAM = "spatialAngle";
+const SPATIAL_FRONT_PARAM = "spatialFront";
+const SPATIAL_LEVEL_PARAM = "spatialLevel";
 
 const GRAPH_LAYOUT_MODES: readonly GraphLayoutMode[] = ["force", "cluster", "cognitive", "spatial"];
 

@@ -36,7 +36,7 @@ const alphaAtMz = 0.118;
 const beta0 = 11 - (2 * 5) / 3;
 
 // A fixed-five-flavour one-loop illustration restricted to the perturbative regime.
-export const alphaS = (q: number) =>
+const alphaS = (q: number) =>
   alphaAtMz / (1 + ((alphaAtMz * beta0) / (2 * Math.PI)) * Math.log(q / mz));
 export const couplingPoint = (q: number, alpha = alphaS(q)) => ({
   x: -130 + (Math.log(q / 10) / Math.log(150 / 10)) * 260,

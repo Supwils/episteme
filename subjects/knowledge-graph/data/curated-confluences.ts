@@ -323,7 +323,7 @@ const ROLE_EDGE_LABELS = {
   contested: "争议检验汇入研究问题",
 } as const;
 
-export const CURATED_CONFLUENCE_EDGES: readonly GraphEdge[] = CURATED_KNOWLEDGE_CONFLUENCES.flatMap(
+const CURATED_CONFLUENCE_EDGES: readonly GraphEdge[] = CURATED_KNOWLEDGE_CONFLUENCES.flatMap(
   (confluence) => {
     const pathMap = new Map(CURATED_LEARNING_PATHS.map((path) => [path.id, path]));
     const targetNodeId = getCuratedConfluenceTargetNodeId(confluence);

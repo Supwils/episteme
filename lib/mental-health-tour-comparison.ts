@@ -1,6 +1,6 @@
 export type MentalHealthComparisonKind = "shared" | "contrast";
 
-export interface MentalHealthComparisonRoute {
+interface MentalHealthComparisonRoute {
   id: string;
   label: string;
   shortLabel: string;

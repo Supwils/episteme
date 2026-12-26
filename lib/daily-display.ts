@@ -14,7 +14,7 @@ export function dailyCardHref(url: string | undefined, fallback: string): string
   return url && isSafeHref(url) ? url : fallback;
 }
 
-export function domainFromUrl(url: string | undefined): string | null {
+function domainFromUrl(url: string | undefined): string | null {
   const segment = url?.split("/")[1] ?? "";
   return Object.hasOwn(DOMAIN_LABELS, segment) ? segment : null;
 }
@@ -104,7 +104,7 @@ export function dailyReadingLabel(url: string): string {
   return parts.length === 2 ? "浏览相关栏目" : "进入学科";
 }
 
-export function dailyPicks(snapshot: DailySelected): DailyPick[] {
+function dailyPicks(snapshot: DailySelected): DailyPick[] {
   return dedupeDailyEvents(
     DOMAIN_IDENTITIES.map((origin) => {
       const item = snapshot[PICK_KEYS[origin.id]];

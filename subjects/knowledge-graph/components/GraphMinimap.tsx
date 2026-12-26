@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { DOMAIN_COLORS } from "../lib/constants";
 
-export type GraphMinimapProps = {
+type GraphMinimapProps = {
   nodes: { x: number; y: number; domain: string }[];
   viewport: { x: number; y: number; width: number; height: number };
   worldBounds: { minX: number; maxX: number; minY: number; maxY: number };

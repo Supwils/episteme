@@ -22,7 +22,7 @@ export type KnowledgeContinuumNode = {
   domains: readonly KnowledgeDomainId[];
 };
 
-export type KnowledgeContinuumThread = {
+type KnowledgeContinuumThread = {
   id: string;
   label: string;
   subtitle: string;

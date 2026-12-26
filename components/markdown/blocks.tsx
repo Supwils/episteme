@@ -29,7 +29,7 @@ function wikiLinkLabels(source: string): string {
 }
 
 /** `#` permalink on section headings (pure CSS, zero client JS). Hover and keyboard focus reveal it; touch screens keep it tappable. */
-export function HeadingAnchor({ id, text }: { id: string; text: string }) {
+function HeadingAnchor({ id, text }: { id: string; text: string }) {
   return (
     <a href={`#${id}`} aria-label={`链接到本节：${text}`} data-heading-anchor className="md-anchor">
       <span aria-hidden="true">#</span>

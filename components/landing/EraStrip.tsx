@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export type Era = {
+type Era = {
   key: string;
   /** Time span as written by the domain, e.g. 「45—40 亿年前」. */
   range: string;

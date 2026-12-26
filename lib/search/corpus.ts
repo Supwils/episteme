@@ -91,7 +91,7 @@ export function locate(offsets: readonly number[], position: number): number {
   return low;
 }
 
-export interface Snippet {
+interface Snippet {
   text: string;
   /** Where the match starts within `text`, for highlighting. */
   matchStart: number;

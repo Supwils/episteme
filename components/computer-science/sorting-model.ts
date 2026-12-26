@@ -1,6 +1,6 @@
 // A frame shows current values and touched indices; green marks final positions
 // except in insertion sort, where it marks a currently ordered prefix.
-export type Step = {
+type Step = {
   arr: number[];
   active: [number, number] | null;
   sorted: boolean[];
@@ -8,7 +8,7 @@ export type Step = {
   swaps: number;
 };
 
-export type Algo = {
+type Algo = {
   key: string;
   label: string;
   best: string;

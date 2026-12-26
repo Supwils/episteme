@@ -1,20 +1,20 @@
 import type { KnowledgeDomainId } from "./knowledge-continuum";
 import type { KnowledgeLevel } from "./knowledge-levels";
 
-export type LinguisticsArticlePlan = {
+type LinguisticsArticlePlan = {
   slug: string;
   title: string;
   level: KnowledgeLevel;
   bridgeDomains: readonly KnowledgeDomainId[];
 };
 
-export type LinguisticsSectionPlan = {
+type LinguisticsSectionPlan = {
   id: string;
   label: string;
   articles: readonly LinguisticsArticlePlan[];
 };
 
-export type LinguisticsReleaseWave = {
+type LinguisticsReleaseWave = {
   id: string;
   label: string;
   articleSlugs: readonly string[];
@@ -523,7 +523,7 @@ export const LINGUISTICS_SECTIONS: readonly LinguisticsSectionPlan[] = [
 
 export const ALL_LINGUISTICS_ARTICLES = LINGUISTICS_SECTIONS.flatMap((section) => section.articles);
 
-export const LINGUISTICS_RELEASE_WAVES: readonly LinguisticsReleaseWave[] = [
+const LINGUISTICS_RELEASE_WAVES: readonly LinguisticsReleaseWave[] = [
   {
     id: "foundation",
     label: "L1–L2 结构基础",

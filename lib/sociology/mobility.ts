@@ -11,7 +11,7 @@ export const MOBILITY_STRATA = [
 
 export type StratumId = (typeof MOBILITY_STRATA)[number]["id"];
 
-export type FrameRequest = (callback: (time: number) => void) => number;
+type FrameRequest = (callback: (time: number) => void) => number;
 
 export function clampOpenness(value: number): number {
   if (!Number.isFinite(value)) return 0;
@@ -35,7 +35,7 @@ export function destinationCounts(
   return [other, other, stay];
 }
 
-export function sharePercent(count: number): number {
+function sharePercent(count: number): number {
   return Math.round((count / MOBILITY_COHORT) * 1000) / 10;
 }
 

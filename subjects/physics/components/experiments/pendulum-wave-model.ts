@@ -7,7 +7,7 @@ const GRAVITY = 9.81;
 const FASTEST_CYCLES = 30;
 const FULL_TURN = 2 * Math.PI;
 
-export type Pendulum = { period: number; length: number };
+type Pendulum = { period: number; length: number };
 
 export function buildPendulumArray(lengthChangePercent: number): Pendulum[] {
   return Array.from({ length: PENDULUM_COUNT }, (_, index) => {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export type FooterLink = { href: string; label: string };
+type FooterLink = { href: string; label: string };
 
 const LINK_CLASS = "text-fg-secondary hover:text-accent-gold text-sm transition-colors";
 

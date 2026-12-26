@@ -35,7 +35,7 @@ export interface KnowledgeItem {
   info: KnowledgeInfo[];
 }
 
-export interface KnowledgeItemFull extends KnowledgeItem {
+interface KnowledgeItemFull extends KnowledgeItem {
   content: string;
   updated: string;
   /** Optional one-sentence takeaway (frontmatter `keyInsight` / `takeaway`). */
@@ -47,7 +47,7 @@ export interface KnowledgeItemFull extends KnowledgeItem {
   interactive?: string;
 }
 
-export interface KnowledgeSection {
+interface KnowledgeSection {
   getAll(): KnowledgeItem[];
   getBySlug(slug: string): KnowledgeItemFull | null;
   getSlugs(): string[];

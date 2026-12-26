@@ -56,7 +56,7 @@ export function useGraphViewState(defaultLayoutMode: GraphLayoutMode) {
   };
 }
 
-export type GraphViewState = ReturnType<typeof useGraphViewState>;
+type GraphViewState = ReturnType<typeof useGraphViewState>;
 
 export function useSpatialGraphViewSync(
   view: GraphViewState,

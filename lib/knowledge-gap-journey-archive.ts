@@ -20,13 +20,13 @@ export type KnowledgeGapJourneyArchiveError =
   | "too-many-journeys"
   | "duplicate-targets";
 
-export type KnowledgeGapJourneyArchiveParseResult =
+type KnowledgeGapJourneyArchiveParseResult =
   | { ok: true; archive: KnowledgeGapJourneyArchive }
   | { ok: false; error: KnowledgeGapJourneyArchiveError };
 
 export type KnowledgeGapJourneyConflictResolution = "keep-existing" | "replace-existing";
 
-export interface KnowledgeGapJourneyImportPreview {
+interface KnowledgeGapJourneyImportPreview {
   incomingCount: number;
   newCount: number;
   conflicts: readonly KnowledgeGapJourney[];

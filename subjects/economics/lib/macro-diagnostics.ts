@@ -10,7 +10,7 @@ export type DimensionKey =
   | "finance"
   | "policy";
 
-export type MacroCase = {
+type MacroCase = {
   name: string;
   path: string;
   deepDivePath?: string;
@@ -21,7 +21,7 @@ export type MacroCase = {
   scenarios: Record<ScenarioKey, string>;
 };
 
-export type MacroScenario = {
+type MacroScenario = {
   label: string;
   summary: string;
 };

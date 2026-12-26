@@ -75,7 +75,7 @@ export function astrolabeDomainOfDay(date = new Date()): string {
   return DOMAIN_WEDGES[index]!.domain;
 }
 
-export type ShelfPick = AstrolabeStep & { domain: string; domainTitle: string };
+type ShelfPick = AstrolabeStep & { domain: string; domainTitle: string };
 
 /** mulberry32: small, deterministic, good enough to shuffle a shelf. */
 function seeded(seed: number): () => number {

@@ -14,7 +14,7 @@ export const SUMMIT_CAMERA_UP = { x: 0, y: 0, z: -1 } as const;
 export const SUMMIT_LOOK_AT = { x: 0, y: 0.35, z: 0 } as const;
 export const SUMMIT_INTRO_MS = 1200;
 
-export function clampSummitView(view: SummitView): SummitView {
+function clampSummitView(view: SummitView): SummitView {
   return {
     tilt: clamp(view.tilt, 0, 1),
     azimuth: view.azimuth,

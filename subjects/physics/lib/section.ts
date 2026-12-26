@@ -35,7 +35,7 @@ import {
 export type SectionId = "universe" | "physics";
 export type ViewMode = "3d" | "handwritten";
 
-export type SectionConfig = {
+type SectionConfig = {
   id: SectionId;
   label: { primary: string; latin: string };
 
@@ -59,7 +59,7 @@ export type SectionConfig = {
   isOwnedTier: (value: string) => boolean;
 };
 
-export const SECTION_ORDER: readonly SectionId[] = ["universe", "physics"] as const;
+const SECTION_ORDER: readonly SectionId[] = ["universe", "physics"] as const;
 
 export const SECTIONS: Record<SectionId, SectionConfig> = {
   universe: {

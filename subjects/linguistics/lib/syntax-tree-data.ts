@@ -10,13 +10,13 @@ export interface SyntaxNode {
   revealStage: 0 | 1 | 2;
 }
 
-export interface SyntaxEdge {
+interface SyntaxEdge {
   source: string;
   target: string;
   label?: string;
 }
 
-export interface SyntaxAnalysis {
+interface SyntaxAnalysis {
   id: string;
   label: string;
   interpretation: string;
@@ -24,7 +24,7 @@ export interface SyntaxAnalysis {
   dependency: { nodes: readonly SyntaxNode[]; edges: readonly SyntaxEdge[] };
 }
 
-export interface SyntaxExample {
+interface SyntaxExample {
   id: string;
   language: string;
   order: string;

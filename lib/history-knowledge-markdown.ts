@@ -2,7 +2,7 @@ import { fencedCode, splitMarkdownFences } from "./markdown-fences";
 import { parseHeadingLine, takeHeadingId } from "./markdown-heading";
 import { markdownQuoteLines } from "./markdown-blocks";
 
-export type HistoryKnowledgeInline =
+type HistoryKnowledgeInline =
   | { kind: "text" | "strong"; text: string }
   | { kind: "link" | "wiki"; text: string; target: string };
 

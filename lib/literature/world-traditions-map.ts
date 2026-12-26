@@ -1,6 +1,6 @@
 export type TraditionEpoch = "ancient" | "medieval" | "early-modern" | "modern";
 
-export type TraditionNode = {
+type TraditionNode = {
   id: string;
   label: string;
   lon: number;

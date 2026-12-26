@@ -29,7 +29,7 @@ const FRONTIER_ITEMS = 4;
 const FEATURED_VISUAL_READS = 4;
 const COVER_SIZES = "(min-width: 1280px) 544px, (min-width: 800px) 46vw, 100vw";
 
-export type DomainLandingProps = {
+type DomainLandingProps = {
   /** Route id, e.g. `law`. */
   domain: string;
   /** One or two sentences under the guiding question. */

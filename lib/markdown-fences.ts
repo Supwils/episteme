@@ -1,4 +1,4 @@
-export type MarkdownSegment = { text: string; fenced: boolean };
+type MarkdownSegment = { text: string; fenced: boolean };
 
 /** A fence may contain shorter runs or backticks in its literal body. */
 export function fenceOpening(line: string): { mark: string; length: number; info: string } | null {

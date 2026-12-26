@@ -23,7 +23,7 @@ export function getCluster(id: DomainClusterId) {
   return CLUSTER_BY_ID.get(id)!;
 }
 
-export type DomainLike = { id: string; cluster: string };
+type DomainLike = { id: string; cluster: string };
 
 /** 按六簇分组的全量领域（保持簇内声明顺序），供门户网格/移动抽屉/页脚使用。 */
 export function getClustersWithDomains<T extends DomainLike>(domains: readonly T[]) {

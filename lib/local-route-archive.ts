@@ -34,7 +34,7 @@ export type LocalRouteArchiveError =
   | "too-many-service-lab-snapshots"
   | "duplicate-service-lab-snapshots";
 
-export type LocalRouteArchiveParseResult =
+type LocalRouteArchiveParseResult =
   | { ok: true; archive: LocalRouteArchive }
   | { ok: false; error: LocalRouteArchiveError };
 

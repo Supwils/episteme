@@ -5,7 +5,7 @@ import { RING_ORDER } from "@/lib/knowledge-geometry";
 import { KNOWLEDGE_LEVELS, type KnowledgeLevel } from "@/lib/knowledge-levels";
 import type { SummitNodeRecord } from "@/lib/summit-model";
 
-export type SummitLevelGroup = {
+type SummitLevelGroup = {
   level: KnowledgeLevel;
   label: string;
   nodes: SummitNodeRecord[];

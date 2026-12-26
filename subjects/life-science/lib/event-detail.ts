@@ -12,7 +12,7 @@ import { LIFE_SCIENCE_EVENT_ARTICLES } from "@/lib/search/article-route-aliases"
  */
 const EVENTS_DIR = path.join(getDomainContentDir("life-science"), "events");
 
-export interface EventDetail {
+interface EventDetail {
   title: string;
   body: string;
   summary?: string;

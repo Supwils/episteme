@@ -704,7 +704,7 @@ export const CURATED_LEARNING_PATHS: readonly CuratedLearningPath[] = [
   ...EVIDENCE_LEARNING_PATHS,
 ];
 
-export type CuratedCognitiveOverride = {
+type CuratedCognitiveOverride = {
   knowledgeLevel: KnowledgeLevel;
   evidenceMode: EvidenceMode;
   prerequisiteIds: string[];

@@ -25,7 +25,7 @@ type Inks = {
 /** Brand and instrument colors: `mark` is for lines and fills, `ink` for text. */
 type Instrument = { mark: string; ink: string };
 
-export type ThemePalette = {
+type ThemePalette = {
   surface: Surfaces;
   fg: Inks;
   brass: Instrument;
@@ -52,7 +52,7 @@ export const PALETTE: Record<ThemeName, ThemePalette> = {
   },
 };
 
-export type Pigment = {
+type Pigment = {
   name: string;
   en: string;
   /** Lines, seals, plates, graph nodes: ≥ 3:1 on every surface of the theme. */

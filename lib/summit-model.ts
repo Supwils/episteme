@@ -145,7 +145,7 @@ function articleUrl(url: string | undefined): string | null {
 }
 
 /** 目录里只收已经很短的提要。长说明留在文章页，避免把整座山的文档撑过预算。 */
-export function summitDek(description: string | undefined): string | null {
+function summitDek(description: string | undefined): string | null {
   const text = (description ?? "").replace(/\s+/g, " ").trim();
   if (text.length < 4 || text.length > DEK_MAX) return null;
   return text;

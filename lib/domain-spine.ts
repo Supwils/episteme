@@ -17,7 +17,7 @@ export type SpineStep = {
   transition: string;
 };
 
-export type DomainSpine = { question: string; steps: SpineStep[] };
+type DomainSpine = { question: string; steps: SpineStep[] };
 
 const NODE_BY_ID = new Map(ALL_NODES.map((node) => [node.id, node]));
 

@@ -1,4 +1,4 @@
-export const SOLAR_TEMPERATURE_K = 5772;
+const SOLAR_TEMPERATURE_K = 5772;
 export const HR_LIMITS = {
   coolK: 2000,
   hotK: 40000,

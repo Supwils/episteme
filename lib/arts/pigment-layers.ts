@@ -1,4 +1,4 @@
-export type PigmentLayer = {
+type PigmentLayer = {
   id: string;
   name: string;
   what: string;

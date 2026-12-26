@@ -11,7 +11,7 @@ export type KnowledgeGapJourneyLifecycle = "current" | "pending" | "keep-previou
 
 export type KnowledgeGapJourneyEvidenceState = "none" | "in-progress" | "complete";
 
-export interface KnowledgeGapJourneyEvidenceSummary {
+interface KnowledgeGapJourneyEvidenceSummary {
   state: KnowledgeGapJourneyEvidenceState;
   recordedCount: number;
   possibleCount: number;

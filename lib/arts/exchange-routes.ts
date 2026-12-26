@@ -1,7 +1,7 @@
 type MapPoint = { x: number; y: number };
 type Place = { label: string; longitude: number; latitude: number };
 
-export type ExchangeRoute = {
+type ExchangeRoute = {
   id: string;
   name: string;
   era: string;
@@ -13,7 +13,7 @@ export type ExchangeRoute = {
   source: { label: string; href: string };
 };
 
-export const EXCHANGE_ROUTES: readonly ExchangeRoute[] = [
+const EXCHANGE_ROUTES: readonly ExchangeRoute[] = [
   {
     id: "silk",
     name: "丝路与颜料",

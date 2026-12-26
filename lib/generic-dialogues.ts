@@ -3,7 +3,7 @@ import { readContentBySlug, readContentEntries } from "./content-article";
 import { getDomainContentDir, listContentSlugs } from "./content-paths";
 import { articleDateOnly, authorSummary, firstHeading, stripLeadingHeading } from "./content-utils";
 
-export interface DialogueSummary {
+interface DialogueSummary {
   summary?: string;
   slug: string;
   title: string;
@@ -15,11 +15,11 @@ export interface DialogueSummary {
   updated?: string;
 }
 
-export interface DialogueFull extends DialogueSummary {
+interface DialogueFull extends DialogueSummary {
   content: string;
 }
 
-export interface DialogueCollection {
+interface DialogueCollection {
   getAll(): DialogueSummary[];
   getBySlug(slug: string): DialogueFull | null;
   getSlugs(): string[];

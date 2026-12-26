@@ -3,7 +3,7 @@ import type { KnowledgeLevel } from "@/lib/knowledge-levels";
 import { SUMMIT_NODE_STRIDE, type SummitLayoutFile } from "@/lib/summit-layout";
 
 /** 立体图点击后才取的说明。标题不进布局文件，也不进山体页的 HTML。 */
-export const SUMMIT_CARDS_VERSION = 1;
+const SUMMIT_CARDS_VERSION = 1;
 
 export type SummitCardFile = {
   v: number;

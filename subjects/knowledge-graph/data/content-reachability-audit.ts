@@ -10,7 +10,7 @@ type AuditScope = {
   minimumCoveragePercent: number;
 };
 
-export type ContentReachabilityReport = {
+type ContentReachabilityReport = {
   domain: string;
   articleUrls: string[];
   coveredArticleUrls: string[];

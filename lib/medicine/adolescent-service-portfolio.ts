@@ -113,7 +113,7 @@ function pathwayModifier(
   }
 }
 
-export function isCompleteAdolescentServicePathway(
+function isCompleteAdolescentServicePathway(
   selectedIds: ReadonlySet<AdolescentServiceOptionId>
 ): boolean {
   const hasReachLayer = [

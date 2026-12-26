@@ -6,7 +6,7 @@ import type { KnowledgeLevel } from "@/lib/knowledge-levels";
 import { ALL_DOMAINS, DOMAINS_BY_CLUSTER, DOMAIN_COLORS, NODE_TYPE_LABELS } from "../lib/constants";
 import { DOMAIN_META } from "./detail-panel/constants";
 
-export type GraphLegendProps = {
+type GraphLegendProps = {
   nodeCounts: Record<string, number>;
   edgeCounts: Record<string, number>;
   knowledgeLevel?: KnowledgeLevel | null;

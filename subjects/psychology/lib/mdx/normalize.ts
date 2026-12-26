@@ -13,7 +13,7 @@ import type {
 } from "../types";
 import { getDomainContentDir, listContentSlugs } from "@/lib/content-paths";
 
-export const CONTENT_ROOT = getDomainContentDir("psychology");
+const CONTENT_ROOT = getDomainContentDir("psychology");
 
 export const DIRS = {
   theorists: path.join(CONTENT_ROOT, "theorists"),
@@ -79,7 +79,7 @@ const ARRAY_FIELDS = new Set([
   "key_symptoms",
 ]);
 
-export function normalizeFrontmatter(data: Record<string, unknown>): Record<string, unknown> {
+function normalizeFrontmatter(data: Record<string, unknown>): Record<string, unknown> {
   const result: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(data)) {
     const normalizedKey = FIELD_MAP[key] ?? key;

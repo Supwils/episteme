@@ -1,6 +1,6 @@
 /** Idealised models used by the three interactive diagrams. Units are SI unless noted. */
-export const GAS_CONSTANT = 8.314462618;
-export const HEAT_CAPACITY_RATIO = 1.4;
+const GAS_CONSTANT = 8.314462618;
+const HEAT_CAPACITY_RATIO = 1.4;
 
 export interface CarnotParams {
   T_h: number;

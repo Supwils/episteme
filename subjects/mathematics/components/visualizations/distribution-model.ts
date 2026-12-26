@@ -5,11 +5,11 @@ import {
 } from "@/lib/normal-distribution";
 
 export type DistributionType = "normal" | "uniform" | "exponential" | "binomial";
-export type DistributionMeasure = "density" | "cumulative";
+type DistributionMeasure = "density" | "cumulative";
 export type Range = { min: number; max: number };
 type Point = { x: number; y: number };
 
-export function normalPDF(x: number, mu: number, sigma: number): number {
+function normalPDF(x: number, mu: number, sigma: number): number {
   return standardNormalDensity((x - mu) / sigma) / sigma;
 }
 
@@ -17,7 +17,7 @@ export function uniformPDF(x: number, a: number, b: number): number {
   return x < a || x > b ? 0 : 1 / (b - a);
 }
 
-export function exponentialPDF(x: number, lambda: number): number {
+function exponentialPDF(x: number, lambda: number): number {
   return x < 0 ? 0 : lambda * Math.exp(-lambda * x);
 }
 

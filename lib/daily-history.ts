@@ -1,4 +1,4 @@
-export interface DailyEvent {
+interface DailyEvent {
   month: number;
   day: number;
   year: number;

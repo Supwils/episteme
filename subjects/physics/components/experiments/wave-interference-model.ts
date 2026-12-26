@@ -1,7 +1,7 @@
 export const INTERFERENCE_WAVE_SPEED = 40;
 const SOURCE_RADIUS = 8;
 
-export interface InterferenceParameters {
+interface InterferenceParameters {
   wavelength: number;
   separation: number;
   phaseOffset: number;

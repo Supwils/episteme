@@ -5,7 +5,7 @@ export { MAX_KNOWLEDGE_ID_LENGTH };
 export const MAX_KNOWLEDGE_JOURNEYS = 16;
 // Fully escaped IDs at all field limits need about 2.43 MB; 3 MiB leaves
 // space for the remaining fields while bounding allocation before JSON.parse.
-export const MAX_KNOWLEDGE_REQUEST_BYTES = 3 * 1024 * 1024;
+const MAX_KNOWLEDGE_REQUEST_BYTES = 3 * 1024 * 1024;
 
 export function knowledgeJsonResponse(body: unknown, status = 200): NextResponse {
   return NextResponse.json(body, {

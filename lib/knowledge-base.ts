@@ -45,7 +45,7 @@ export interface KBArticle {
   filePath: string;
 }
 
-export interface KBArticleFull extends KBArticle {
+interface KBArticleFull extends KBArticle {
   content: string;
 }
 

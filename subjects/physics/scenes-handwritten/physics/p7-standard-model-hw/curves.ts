@@ -1,4 +1,4 @@
-export function potentialPoint(fieldOverV: number) {
+function potentialPoint(fieldOverV: number) {
   const normalizedPotential = (fieldOverV ** 2 - 1) ** 2;
   return { x: 80 * fieldOverV, y: 60 - 90 * normalizedPotential };
 }

@@ -18,7 +18,7 @@ export const KINSHIP_SYSTEMS: readonly {
   },
 ];
 
-export type KinTermId = "father" | "mother" | "fb" | "mz" | "mb" | "fz" | "cross" | "parallel";
+type KinTermId = "father" | "mother" | "fb" | "mz" | "mb" | "fz" | "cross" | "parallel";
 
 // Eskimo-type (lineal) terms merge the father's and mother's side, so the two
 // uncles share one label, as do the two aunts and both kinds of cousin. Four

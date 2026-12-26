@@ -1,13 +1,13 @@
 import type { DeepReadingProps } from "../components/DeepReading";
 
-export type DomainPhylum = {
+type DomainPhylum = {
   name: string;
   nameEn: string;
   description: string;
   representativeSpeciesIds: string[];
 };
 
-export type DomainData = {
+type DomainData = {
   id: "bacteria" | "archaea" | "eukaryota";
   name: string;
   nameEn: string;

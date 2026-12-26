@@ -1,11 +1,11 @@
 export type MeterKind = "wuyan" | "qiyan" | "iambic-pentameter";
 
-export type MeterSlot = {
+type MeterSlot = {
   text: string;
   strong: boolean;
 };
 
-export type MeterSample = {
+type MeterSample = {
   id: MeterKind;
   label: string;
   source: string;

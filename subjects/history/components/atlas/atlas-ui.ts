@@ -2,7 +2,7 @@ import { ATLAS_ERAS } from "@/content/human-history/data/atlas-content";
 import type { AtlasEra, AtlasTopic, AtlasState } from "@/subjects/history/types/atlas";
 import { escapeHtml } from "@/subjects/history/lib/escape-html";
 
-export type OverviewDeps = {
+type OverviewDeps = {
   selectEra: (era: AtlasEra) => void;
   selectTopic: (topic: AtlasTopic) => void;
   scrollSceneCard: (index: number) => void;
@@ -75,7 +75,7 @@ export function refreshOverview(
   panel.appendChild(list);
 }
 
-export type ScenePanelDeps = {
+type ScenePanelDeps = {
   updateBreadcrumb: () => void;
   closeScenePanel: () => void;
   openScenePanel: () => void;

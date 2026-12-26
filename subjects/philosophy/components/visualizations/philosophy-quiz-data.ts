@@ -12,21 +12,21 @@ export const PROFILE_KEYS = [
 
 export type ProfileKey = (typeof PROFILE_KEYS)[number];
 
-export type QuizOption = {
+type QuizOption = {
   text: string;
   /** The one profile this answer is tallied under: the nearest of the nine. */
   profile: ProfileKey;
   explanation: string;
 };
 
-export type Question = {
+type Question = {
   id: number;
   thoughtExperiment: string;
   question: string;
   options: QuizOption[];
 };
 
-export type ProfileResult = {
+type ProfileResult = {
   name: string;
   nameEn: string;
   description: string;
@@ -389,7 +389,7 @@ export const PROFILES: Record<ProfileKey, ProfileResult> = {
   },
 };
 
-export type QuizScore = {
+type QuizScore = {
   counts: Record<ProfileKey, number>;
   /** Every profile sharing the highest count, in `PROFILE_KEYS` order. */
   top: ProfileKey[];

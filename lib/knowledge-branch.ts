@@ -141,12 +141,12 @@ export interface KnowledgeTargetFilter {
   confidence?: KnowledgeBranchConfidence;
 }
 
-export interface KnowledgeTargetPlanStep extends LearningPlanStep {
+interface KnowledgeTargetPlanStep extends LearningPlanStep {
   source: KnowledgePlanStepSource;
   relationLabel?: string;
 }
 
-export interface KnowledgeTargetPlan {
+interface KnowledgeTargetPlan {
   id: string;
   title: string;
   question: string;

@@ -1,4 +1,4 @@
-export type AnalyticsEvent =
+type AnalyticsEvent =
   | { type: "page_view"; section: string; slug: string }
   | { type: "search"; query: string; resultCount?: number };
 

@@ -1,4 +1,4 @@
-export const WORD_COUNT = 16;
+const WORD_COUNT = 16;
 export const LINE_WORDS = 4;
 export const LINE_COUNT = WORD_COUNT / LINE_WORDS;
 export const CACHE_STRIDES = [1, 2, 4, 8] as const;
@@ -8,13 +8,13 @@ export type CacheStride = (typeof CACHE_STRIDES)[number];
 export type CacheWays = (typeof CACHE_WAYS)[number];
 export type CacheOutcome = "hit" | "compulsory" | "conflict" | "capacity";
 
-export type CacheStep = {
+type CacheStep = {
   address: number;
   line: number;
   hit: boolean;
 };
 
-export type CacheStrideResult = {
+type CacheStrideResult = {
   accesses: number;
   hits: number;
   misses: number;
@@ -31,7 +31,7 @@ type CacheTraceStep = CacheStep & {
 
 const ALLOWED_STRIDES = new Set<number>(CACHE_STRIDES);
 
-export function clampStride(stride: number): CacheStride {
+function clampStride(stride: number): CacheStride {
   return ALLOWED_STRIDES.has(stride) ? (stride as CacheStride) : 1;
 }
 

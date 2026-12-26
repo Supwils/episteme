@@ -1,7 +1,7 @@
 import type { KnowledgeDomainId } from "./knowledge-continuum";
 import type { KnowledgeLevel } from "./knowledge-levels";
 
-export type SubjectCandidateId =
+type SubjectCandidateId =
   | "linguistics"
   | "comparative-law"
   | "arts-aesthetics"
@@ -21,24 +21,24 @@ export const SUBJECT_SCORE_DIMENSIONS = {
   deliveryFeasibility: { label: "交付与维护可行性", weight: 0.1 },
 } as const;
 
-export type SubjectScoreDimension = keyof typeof SUBJECT_SCORE_DIMENSIONS;
-export type SubjectScores = Record<SubjectScoreDimension, 1 | 2 | 3 | 4 | 5>;
+type SubjectScoreDimension = keyof typeof SUBJECT_SCORE_DIMENSIONS;
+type SubjectScores = Record<SubjectScoreDimension, 1 | 2 | 3 | 4 | 5>;
 
-export type SubjectLearningStage = {
+type SubjectLearningStage = {
   level: KnowledgeLevel;
   title: string;
   question: string;
   concepts: readonly string[];
 };
 
-export type SubjectSource = {
+type SubjectSource = {
   name: string;
   url: string;
   role: string;
   access: "open" | "reference";
 };
 
-export type SubjectCandidate = {
+type SubjectCandidate = {
   id: SubjectCandidateId;
   label: string;
   positioning: string;

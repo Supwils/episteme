@@ -8,7 +8,7 @@ import manifest from "./narration-manifest.json";
  * (what speech is good at), leaving precise data / tables / code to the read
  * (what text is good at). Authored as a sibling `<slug>.narration.md`.
  */
-export interface Narration {
+interface Narration {
   /** Display title for the player ("正在讲解：…"). */
   title: string;
   /** Spoken script — plain prose, used for TTS and as an optional transcript. */
@@ -17,7 +17,7 @@ export interface Narration {
   audioUrl: string | null;
 }
 
-export interface NarrationManifestEntry {
+interface NarrationManifestEntry {
   hash: string;
   file: string;
   chars: number;
@@ -29,7 +29,7 @@ export interface NarrationManifestEntry {
 const MANIFEST = manifest as Record<string, NarrationManifestEntry>;
 
 /** Stable key for an article's narration across loader + generator + manifest. */
-export function narrationKey(domain: string, section: string, slug: string): string {
+function narrationKey(domain: string, section: string, slug: string): string {
   return `${domain}/${section}/${slug}`;
 }
 

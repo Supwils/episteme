@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore, type ComponentType, type KeyboardEvent } from "react";
 
-export type Demo = {
+type Demo = {
   id: string;
   label: string;
   reading: { href: string; description: string };

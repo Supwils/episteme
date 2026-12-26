@@ -17,7 +17,7 @@ export function formatPeriod(period: string): string {
  * → 博弈/行为 → 应用与制度 → 方法). Categories not listed here (future
  * additions) are appended after these, with "其他" always last.
  */
-export const CONCEPT_CATEGORY_ORDER: readonly string[] = [
+const CONCEPT_CATEGORY_ORDER: readonly string[] = [
   "宏观经济学入门",
   "微观经济学",
   "微观经济理论",

@@ -4,7 +4,7 @@ import { OG_DESCRIPTION_LIMIT, takeCodePoints } from "./og/text";
 const OG_SIZE = { width: 1200, height: 630 } as const;
 // /api/og truncates at 120 characters; sending more only lengthens the URL.
 
-export interface ArticleMetadataInput {
+interface ArticleMetadataInput {
   /** Site-relative path; `metadataBase` in the root layout makes it absolute. */
   path: string;
   /** The article's own title, without the domain suffix. */

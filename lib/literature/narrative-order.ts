@@ -1,6 +1,6 @@
 export type DiscourseMode = "chronological" | "in-medias-res" | "end-first";
 
-export type StoryEvent = {
+type StoryEvent = {
   id: string;
   storyIndex: number;
   shortLabel: string;

@@ -30,7 +30,7 @@ const PLAIN = new RegExp(
   String.raw`^(?:(?!${DOI_PREFIX}${DOI_NUMBER}|\{\{term:|!\[)[^*\x60_\[$])+`
 );
 
-export type InlineRender = (text: string, footnotes: Footnotes, domain: string) => ReactNode[];
+type InlineRender = (text: string, footnotes: Footnotes, domain: string) => ReactNode[];
 
 type SegmentInput = {
   text: string;

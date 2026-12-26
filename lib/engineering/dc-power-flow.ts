@@ -1,8 +1,8 @@
 import { solveLinear } from "./linear-solve";
 
-export type BusKind = "slack" | "generator" | "load";
+type BusKind = "slack" | "generator" | "load";
 
-export type TeachingBus = {
+type TeachingBus = {
   id: number;
   name: string;
   kind: BusKind;
@@ -10,7 +10,7 @@ export type TeachingBus = {
   y: number;
 };
 
-export type TeachingLine = {
+type TeachingLine = {
   id: string;
   from: number;
   to: number;
@@ -41,7 +41,7 @@ export const TEACHING_LINES: readonly TeachingLine[] = [
   { id: "1-4", from: 1, to: 4, reactance: 0.2, limitMw: 40 },
 ];
 
-export type PowerFlowInjection = {
+type PowerFlowInjection = {
   thermalMw: number;
   windMw: number;
   cityMw: number;

@@ -18,12 +18,12 @@ export type PriorityPortfolio = {
   equityAdjustedQalys: number;
 };
 
-export type InterventionAssumption = {
+type InterventionAssumption = {
   costMultiplier: number;
   effectMultiplier: number;
 };
 
-export type PriorityAssumptions = Partial<Record<string, Partial<InterventionAssumption>>>;
+type PriorityAssumptions = Partial<Record<string, Partial<InterventionAssumption>>>;
 
 // These values are deliberately fictional teaching inputs. They demonstrate
 // transparent trade-offs without presenting a real coverage recommendation.

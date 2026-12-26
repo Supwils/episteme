@@ -15,7 +15,7 @@ import { isUniverseTierId, type AnyTierId, type UniverseTierId } from "./tier";
 
 const TIER_PATTERN = /\b([TP]\d)\b/;
 
-export type CrossLink = {
+type CrossLink = {
   tier: AnyTierId;
   /** The remaining label text after the tier id (whitespace + separators stripped). */
   rest: string;

@@ -1,6 +1,6 @@
 "use client";
 
-export type WorldPoint = { id: string; label: string; lon: number; lat: number };
+type WorldPoint = { id: string; label: string; lon: number; lat: number };
 
 // The plate spans 240 × 110 units: 0.6 per degree, with 0°, 0° at (120, 61).
 const left = (lon: number) => `${((120 + 0.6 * lon) / 240) * 100}%`;

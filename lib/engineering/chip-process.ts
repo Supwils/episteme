@@ -1,4 +1,4 @@
-export type ChipStage = {
+type ChipStage = {
   id: string;
   order: number;
   name: string;

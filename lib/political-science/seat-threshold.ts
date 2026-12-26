@@ -3,7 +3,7 @@
 export const SEAT_RANGE = { min: 50, max: 300, step: 10 } as const;
 export const VETO_RANGE = { min: 1, max: 5, step: 1 } as const;
 
-export type SeatThreshold = {
+type SeatThreshold = {
   seats: number;
   yes: number;
   simpleLine: number;
@@ -12,7 +12,7 @@ export type SeatThreshold = {
   twoThirdsPasses: boolean;
 };
 
-export type VetoGate = {
+type VetoGate = {
   players: number;
   agreed: number;
   passes: boolean;

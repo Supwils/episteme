@@ -6,7 +6,7 @@ import {
 } from "@/lib/knowledge-continuum-coverage-meta";
 import { KNOWLEDGE_LEVELS, type KnowledgeLevel } from "@/lib/knowledge-levels";
 
-export type KnowledgeTerrainConfidenceCounts = Record<KnowledgeBranchConfidence, number>;
+type KnowledgeTerrainConfidenceCounts = Record<KnowledgeBranchConfidence, number>;
 
 export interface KnowledgeTerrainCell {
   level: KnowledgeLevel;
@@ -21,7 +21,7 @@ export type KnowledgeTerrainDiagnosisKind =
   | "thin-backbone"
   | "distant-branches";
 
-export type KnowledgeTerrainDiagnosisSeverity = "high" | "medium";
+type KnowledgeTerrainDiagnosisSeverity = "high" | "medium";
 
 export interface KnowledgeTerrainDiagnosis {
   id: string;

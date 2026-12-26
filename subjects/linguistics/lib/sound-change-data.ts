@@ -1,7 +1,7 @@
 export type SoundChangeHypothesisId = "regular" | "conditioned" | "borrowing" | "analogy";
 export type SoundChangeAssessment = "supported" | "limited" | "contradicted" | "not-needed";
 
-export type SoundChangeEvidenceRow = {
+type SoundChangeEvidenceRow = {
   meaning: string;
   earlier: string;
   comparison: string;
@@ -10,14 +10,14 @@ export type SoundChangeEvidenceRow = {
   counterexample?: boolean;
 };
 
-export type SoundChangeHypothesis = {
+type SoundChangeHypothesis = {
   assessment: SoundChangeAssessment;
   claim: string;
   evidence: string;
   nextCheck: string;
 };
 
-export type SoundChangeCase = {
+type SoundChangeCase = {
   id: string;
   label: string;
   family: string;

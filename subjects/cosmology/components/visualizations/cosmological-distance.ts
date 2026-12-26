@@ -1,4 +1,4 @@
-export const SPEED_OF_LIGHT_KM_S = 299_792.458;
+const SPEED_OF_LIGHT_KM_S = 299_792.458;
 export const MEGAPARSEC_KM = 3.085677581491367e19;
 export const MAX_LAB_REDSHIFT = 8;
 export const EXAMPLE_REDSHIFT = 2;

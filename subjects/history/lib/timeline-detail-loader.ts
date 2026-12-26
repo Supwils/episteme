@@ -1,7 +1,7 @@
 import type { EventDetailData } from "./event-route-data";
 import type { HistoryEraId } from "./history-catalog";
 
-export interface TimelineDetailRecord {
+interface TimelineDetailRecord {
   longDesc: string;
   detail: EventDetailData | null;
 }

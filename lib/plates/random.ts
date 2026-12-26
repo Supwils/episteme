@@ -5,7 +5,7 @@
  */
 
 /** FNV-1a string hash → 32-bit unsigned seed. */
-export function hashSeed(text: string): number {
+function hashSeed(text: string): number {
   let hash = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) {
     hash ^= text.charCodeAt(i);

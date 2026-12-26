@@ -33,7 +33,7 @@ export const CONTINUUM_GRAPH_NODE_IDS: Readonly<Record<string, string>> = {
   "shared-future-5": "earth-science:climate-tipping-points",
 };
 
-export function getContinuumGraphNodeId(continuumNodeId: string): string {
+function getContinuumGraphNodeId(continuumNodeId: string): string {
   const graphNodeId = CONTINUUM_GRAPH_NODE_IDS[continuumNodeId];
   if (!graphNodeId) throw new Error(`Missing graph mapping for ${continuumNodeId}`);
   return graphNodeId;

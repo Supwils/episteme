@@ -7,7 +7,7 @@ export const CANON_LENSES: readonly { id: CanonLensId; label: string }[] = [
   { id: "genre", label: "体裁" },
 ];
 
-export type CanonPair = {
+type CanonPair = {
   id: CanonPairId;
   label: string;
   source: string;

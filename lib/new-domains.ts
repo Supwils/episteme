@@ -5,7 +5,7 @@ import type { DomainId } from "./domain-identity";
  * (lib/knowledge-domain.ts). Adding a section here + dropping content +
  * generating the thin route files is all a new section needs.
  */
-export interface DomainSectionConfig {
+interface DomainSectionConfig {
   /** URL segment and content subdirectory, e.g. "pioneers". */
   key: string;
   /** Nav + list-page label, e.g. "先驱". */
@@ -23,7 +23,7 @@ export const PRACTICE_SECTION = {
   description: "从一个具体问题开始，跟着案例练一遍，再换一组材料检验自己的判断。",
 } satisfies DomainSectionConfig;
 
-export interface DomainTool {
+interface DomainTool {
   /** Full route — tools are interactive pages, not content sections. */
   href: string;
   label: string;
@@ -48,7 +48,7 @@ export type FullDomainConfig = DomainConfigBase & { kind: "full" };
 export type DomainExtensionConfig = DomainConfigBase & { kind: "extension" };
 export type DomainConfig = FullDomainConfig | DomainExtensionConfig;
 
-export const COMPUTER_SCIENCE: FullDomainConfig = {
+const COMPUTER_SCIENCE: FullDomainConfig = {
   kind: "full",
   domain: "computer-science",
   label: "计算机科学",
@@ -97,7 +97,7 @@ export const COMPUTER_SCIENCE: FullDomainConfig = {
   ],
 };
 
-export const POLITICAL_SCIENCE: FullDomainConfig = {
+const POLITICAL_SCIENCE: FullDomainConfig = {
   kind: "full",
   domain: "political-science",
   label: "政治学",
@@ -152,7 +152,7 @@ export const POLITICAL_SCIENCE: FullDomainConfig = {
   ],
 };
 
-export const EARTH_SCIENCE: FullDomainConfig = {
+const EARTH_SCIENCE: FullDomainConfig = {
   kind: "full",
   domain: "earth-science",
   label: "地球科学",
@@ -207,7 +207,7 @@ export const EARTH_SCIENCE: FullDomainConfig = {
   ],
 };
 
-export const MEDICINE: FullDomainConfig = {
+const MEDICINE: FullDomainConfig = {
   kind: "full",
   domain: "medicine",
   label: "医学与公共卫生",
@@ -299,7 +299,7 @@ export const MEDICINE: FullDomainConfig = {
   ],
 };
 
-export const CHEMISTRY: FullDomainConfig = {
+const CHEMISTRY: FullDomainConfig = {
   kind: "full",
   domain: "chemistry",
   label: "化学",
@@ -354,7 +354,7 @@ export const CHEMISTRY: FullDomainConfig = {
   ],
 };
 
-export const SOCIOLOGY: FullDomainConfig = {
+const SOCIOLOGY: FullDomainConfig = {
   kind: "full",
   domain: "sociology",
   label: "社会学",
@@ -397,7 +397,7 @@ export const SOCIOLOGY: FullDomainConfig = {
   ],
 };
 
-export const LAW: FullDomainConfig = {
+const LAW: FullDomainConfig = {
   kind: "full",
   domain: "law",
   label: "法学",
@@ -450,7 +450,7 @@ export const LAW: FullDomainConfig = {
   ],
 };
 
-export const ARTS: FullDomainConfig = {
+const ARTS: FullDomainConfig = {
   kind: "full",
   domain: "arts",
   label: "艺术、建筑与美学",
@@ -528,7 +528,7 @@ export const ARTS: FullDomainConfig = {
   ],
 };
 
-export const LITERATURE: FullDomainConfig = {
+const LITERATURE: FullDomainConfig = {
   kind: "full",
   domain: "literature",
   label: "文学与叙事",
@@ -601,7 +601,7 @@ export const LITERATURE: FullDomainConfig = {
   ],
 };
 
-export const RELIGION: FullDomainConfig = {
+const RELIGION: FullDomainConfig = {
   kind: "full",
   domain: "religion",
   label: "宗教学",
@@ -674,7 +674,7 @@ export const RELIGION: FullDomainConfig = {
   ],
 };
 
-export const ANTHROPOLOGY: FullDomainConfig = {
+const ANTHROPOLOGY: FullDomainConfig = {
   kind: "full",
   domain: "anthropology",
   label: "人类学与考古",
@@ -747,7 +747,7 @@ export const ANTHROPOLOGY: FullDomainConfig = {
   ],
 };
 
-export const EDUCATION: FullDomainConfig = {
+const EDUCATION: FullDomainConfig = {
   kind: "full",
   domain: "education",
   label: "教育学与学习科学",
@@ -820,7 +820,7 @@ export const EDUCATION: FullDomainConfig = {
   ],
 };
 
-export const ENGINEERING: FullDomainConfig = {
+const ENGINEERING: FullDomainConfig = {
   kind: "full",
   domain: "engineering",
   label: "工程与技术",
@@ -908,7 +908,7 @@ export const PSYCHOLOGY_METHODS: DomainExtensionConfig = {
   ],
 };
 
-export const LINGUISTICS: FullDomainConfig = {
+const LINGUISTICS: FullDomainConfig = {
   kind: "full",
   domain: "linguistics",
   label: "语言学",

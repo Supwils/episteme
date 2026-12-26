@@ -1,7 +1,7 @@
 export type IndicatorId = "practice" | "identity" | "privilege";
 export type SampleId = "us-rls" | "west-europe";
 
-export type IndicatorSeries = {
+type IndicatorSeries = {
   id: IndicatorId;
   label: string;
   note: string;

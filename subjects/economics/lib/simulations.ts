@@ -6,7 +6,7 @@ type Simulation = {
   reading: { title: string; path: ReadingPath };
 };
 
-export const SIMULATION_PATH = "/economics/simulations";
+const SIMULATION_PATH = "/economics/simulations";
 export const SIMULATION_QUERY = "sim";
 
 export const ECONOMICS_SIMULATIONS = [

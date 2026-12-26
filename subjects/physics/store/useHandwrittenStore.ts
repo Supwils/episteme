@@ -2,8 +2,8 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { isValidHwTheme, type HandwrittenTheme } from "@/subjects/physics/lib/handwritten-theme";
 
-export type PhysicsPalette = "paper" | "night";
-export type UniverseBackdrop = "stars" | "grid";
+type PhysicsPalette = "paper" | "night";
+type UniverseBackdrop = "stars" | "grid";
 
 type State = {
   theme: HandwrittenTheme;
@@ -58,6 +58,6 @@ export const useHandwrittenStore = create<State>()(
             : {}),
         };
       },
-    },
-  ),
+    }
+  )
 );

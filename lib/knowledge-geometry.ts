@@ -29,7 +29,7 @@ export const RING_ORDER: Record<DomainClusterId, readonly string[]> = {
 /** 簇与簇之间留出的角度，让六簇在任何尺寸下都读得出分界。 */
 export const CLUSTER_GAP_DEG = 4;
 
-export type Wedge = {
+type Wedge = {
   domain: string;
   cluster: DomainClusterId;
   /** 在整圈中的序号（0 起）。 */
@@ -39,7 +39,7 @@ export type Wedge = {
   centerDeg: number;
 };
 
-export type ClusterArc = {
+type ClusterArc = {
   cluster: DomainClusterId;
   startDeg: number;
   endDeg: number;

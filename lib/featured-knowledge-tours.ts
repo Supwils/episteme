@@ -1,6 +1,6 @@
 import type { CoverageDomainId } from "@/lib/knowledge-continuum-coverage-meta";
 
-export interface FeaturedKnowledgeTour {
+interface FeaturedKnowledgeTour {
   id: string;
   title: string;
   summary: string;

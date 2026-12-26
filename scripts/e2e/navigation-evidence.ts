@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import type { JSHandle, Page } from "@playwright/test";
 import type { RequestRecord } from "./fixtures/navigation-cancellation";
 
-export type ProbeOutcome = {
+type ProbeOutcome = {
   transport: string;
   event: string;
   status?: number;

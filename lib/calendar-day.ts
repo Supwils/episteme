@@ -4,9 +4,9 @@
  * from 00:00 to 08:00 Beijing time — and every 历史上的今天 pool is keyed by
  * month/day, so the wrong day means the wrong events, not just a stale label.
  */
-export const SITE_TIME_ZONE = "Asia/Shanghai";
+const SITE_TIME_ZONE = "Asia/Shanghai";
 
-export interface CalendarDay {
+interface CalendarDay {
   year: number;
   month: number;
   day: number;

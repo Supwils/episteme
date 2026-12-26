@@ -1,4 +1,4 @@
-export type MentalHealthAccessStageId =
+type MentalHealthAccessStageId =
   | "need"
   | "recognized"
   | "first-contact"
@@ -15,7 +15,7 @@ export type MentalHealthAccessAssumptions = {
   underservedAccessGap: number;
 };
 
-export type MentalHealthAccessStage = {
+type MentalHealthAccessStage = {
   id: MentalHealthAccessStageId;
   label: string;
   overallCount: number;
@@ -25,7 +25,7 @@ export type MentalHealthAccessStage = {
   lossFromPrevious: number;
 };
 
-export type MentalHealthAccessCascade = {
+type MentalHealthAccessCascade = {
   stages: readonly MentalHealthAccessStage[];
   effectiveCoverageRate: number;
   generalEffectiveCoverageRate: number;
@@ -34,7 +34,7 @@ export type MentalHealthAccessCascade = {
   largestLossStage: MentalHealthAccessStage;
 };
 
-export type MentalHealthAccessScenario = {
+type MentalHealthAccessScenario = {
   id: string;
   label: string;
   assumptions: MentalHealthAccessAssumptions;
@@ -160,9 +160,11 @@ export function buildMentalHealthAccessCascade(
     underservedPopulation === 0
       ? generalEffectiveCoverageRate
       : underservedCounts.at(-1)! / underservedPopulation;
-  const largestLossStage = stages.slice(1).reduce((largest, stage) =>
-    stage.lossFromPrevious > largest.lossFromPrevious ? stage : largest
-  );
+  const largestLossStage = stages
+    .slice(1)
+    .reduce((largest, stage) =>
+      stage.lossFromPrevious > largest.lossFromPrevious ? stage : largest
+    );
 
   return {
     stages,

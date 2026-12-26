@@ -11,9 +11,9 @@ export type EventRelation = {
   description: string;
 };
 
-export type FigureEventRole = (typeof FIGURE_EVENT_LINKS)[number]["role"];
+type FigureEventRole = (typeof FIGURE_EVENT_LINKS)[number]["role"];
 
-export type FigureEventLink = {
+type FigureEventLink = {
   figureId: string;
   eventId: string;
   role: FigureEventRole;

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 // The app now lives at the repo root, so content sits at <cwd>/content.
-export function getContentDir(): string {
+function getContentDir(): string {
   return path.join(process.cwd(), "content");
 }
 
@@ -50,7 +50,7 @@ function matchingExtension(name: string, extensions: readonly string[]): string 
 }
 
 /** Filenames in `dir` with a known article extension. Skips spoken `*.narration.md`. */
-export function listContentFilenames(
+function listContentFilenames(
   dir: string,
   extensions: readonly string[] = DEFAULT_ARTICLE_EXTS
 ): string[] {

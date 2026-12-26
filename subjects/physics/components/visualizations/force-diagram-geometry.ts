@@ -1,5 +1,5 @@
-export type DiagramPoint = { x: number; y: number };
-export type ForceVector = { magnitude: number; angle: number };
+type DiagramPoint = { x: number; y: number };
+type ForceVector = { magnitude: number; angle: number };
 
 type MotionLimits = { minX: number; maxX: number; minY: number; maxY: number };
 

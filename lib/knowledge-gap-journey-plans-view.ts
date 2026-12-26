@@ -6,7 +6,7 @@ export interface KnowledgeGapJourneyPlanInput {
   minutes: LearningPlanMinutes;
 }
 
-export interface KnowledgeGapJourneyPlansView {
+interface KnowledgeGapJourneyPlansView {
   plans: readonly KnowledgeGapPlan[];
   unavailableTargetIds: readonly string[];
 }

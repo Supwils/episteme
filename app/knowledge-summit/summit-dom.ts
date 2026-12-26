@@ -23,7 +23,7 @@ export function packSummitRelations(
   return `${prereq.join(" ")}|${neighbors.join(" ")}`;
 }
 
-export function summitNodeElement(index: number): HTMLElement | null {
+function summitNodeElement(index: number): HTMLElement | null {
   if (!Number.isInteger(index) || index < 0) return null;
   return document.querySelector<HTMLElement>(`[data-summit-index="${index}"]`);
 }

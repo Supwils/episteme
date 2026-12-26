@@ -1,5 +1,5 @@
 export const RAMP_LENGTH = 4;
-export const GRAVITY = 9.81;
+const GRAVITY = 9.81;
 export const MIN_RAMP_ANGLE = 5;
 export const MAX_RAMP_ANGLE = 30;
 

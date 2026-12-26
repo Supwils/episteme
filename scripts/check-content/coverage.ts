@@ -3,7 +3,7 @@ import { join, relative, resolve } from "node:path";
 import type { ArticleSource } from "../../lib/search/article-sources.ts";
 import type { CheckResult } from "./types.ts";
 
-export const NON_PUBLIC_PROSE: Readonly<Record<string, string>> = {
+const NON_PUBLIC_PROSE: Readonly<Record<string, string>> = {
   "cosmology/textures/planets/CREDITS.md": "Texture attribution, not an article.",
   "universe-physics/textures/planets/CREDITS.md": "Texture attribution, not an article.",
   "human-history/assets/maps/README.md": "Map source documentation.",

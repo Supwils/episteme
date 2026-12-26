@@ -29,12 +29,12 @@ export const TRAVERSAL_EDGES = [
 ] as const;
 
 export type TraversalMode = "bfs" | "dfs";
-export type TraversalEvent =
+type TraversalEvent =
   | { kind: "visit"; node: number }
   | { kind: "backtrack"; node: number; from: number }
   | { kind: "finish" };
 
-export type TraversalFrame = {
+type TraversalFrame = {
   event: TraversalEvent;
   visited: readonly number[];
   frontier: readonly number[];

@@ -6,7 +6,7 @@ export const GRAPH_DESCRIPTIONS_URL = "/knowledge-graph/graph-descriptions-v4";
 
 const EDGE_TYPES: GraphEdge["type"][] = ["cross-reference", "temporal", "hierarchy", "domain-link"];
 
-export type PackedGraphEdge = [source: number, target: number, type: number, label?: string];
+type PackedGraphEdge = [source: number, target: number, type: number, label?: string];
 
 type PackedGraphNode = Omit<GraphNode, "description" | "slug" | "prerequisiteIds"> & {
   /** Omitted when it matches the last component of the node ID. */
@@ -16,7 +16,7 @@ type PackedGraphNode = Omit<GraphNode, "description" | "slug" | "prerequisiteIds
   prerequisiteIds?: (number | string)[];
 };
 
-export interface PackedGraphData {
+interface PackedGraphData {
   v: typeof GRAPH_WIRE_VERSION;
   revision: string;
   nodes: PackedGraphNode[];

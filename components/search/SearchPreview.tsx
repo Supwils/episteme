@@ -12,7 +12,7 @@ import { SECTION_META, TYPE_LABELS, type SearchResult, type Section } from "./ty
 const WITHOUT_ARTICLE_PREVIEW = new Set(["curiosity", "page"]);
 
 /** Where the graph resolves an article URL to its node (see KnowledgeGraph `at`). */
-export function graphLocateHref(url: string): string {
+function graphLocateHref(url: string): string {
   return `/knowledge-graph?at=${encodeURIComponent(url)}&source=search`;
 }
 

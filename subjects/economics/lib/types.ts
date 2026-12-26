@@ -1,4 +1,4 @@
-export type Era = "古典" | "新古典" | "现代" | "当代";
+type Era = "古典" | "新古典" | "现代" | "当代";
 
 export type EconomistFrontmatter = {
   summary?: string;

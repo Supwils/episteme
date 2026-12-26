@@ -134,7 +134,7 @@ export function sectionHeadings(sections: readonly Section[]): Heading[] {
 }
 
 /** `more` holds the fact's further blocks when a bold claim stands alone on its line. */
-export type Myth = { claim: string | null; rest: string; more: string[] };
+type Myth = { claim: string | null; rest: string; more: string[] };
 
 const MYTH_OPENING =
   /^\**(第[一二三四五六七八九十\d]+个?(常见)?误解|误解[一二三四五六七八九十\d]+)/;
@@ -215,7 +215,7 @@ export function parseMisconceptions(blocks: string[]): {
   return { intro, myths, after, notes };
 }
 
-export type FactCard = { label: string | null; text: string };
+type FactCard = { label: string | null; text: string };
 
 /** 「- **卡1**：……」→ 编号与正文；没有编号的列表项也各成一张卡。 */
 export function parseFactCards(block: string): FactCard[] | null {
@@ -228,7 +228,7 @@ export function parseFactCards(block: string): FactCard[] | null {
   });
 }
 
-export type Quote = { text: string; source: string | null };
+type Quote = { text: string; source: string | null };
 
 export function splitEpigraphs(block: string): string[] {
   return block.split(/\n>\s*\n/);

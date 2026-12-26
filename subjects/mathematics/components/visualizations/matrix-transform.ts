@@ -3,7 +3,7 @@ type Decimal = { coefficient: bigint; exponent: number };
 
 export type MatrixDraft = Matrix<string>;
 export type NumericMatrix = Matrix<number>;
-export type ExactMatrix = Matrix<Decimal>;
+type ExactMatrix = Matrix<Decimal>;
 
 export const IDENTITY_MATRIX: MatrixDraft = ["1", "0", "0", "1"];
 export const SHEAR_MATRIX: MatrixDraft = ["1", "0.5", "0", "1"];

@@ -1,4 +1,4 @@
-export type PresetFunction = {
+type PresetFunction = {
   id: string;
   label: string;
   labelEn: string;

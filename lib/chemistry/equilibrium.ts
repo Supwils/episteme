@@ -5,9 +5,9 @@ export const QUOTIENT_MAX = 10;
 export const QUOTIENT_STEP = 0.1;
 
 /** |ln(Q/K)| inside this band is equilibrium, not a direction. */
-export const LN_EQUILIBRIUM = 1e-9;
+const LN_EQUILIBRIUM = 1e-9;
 
-export type EquilibriumDirection = "reactants" | "equilibrium" | "products";
+type EquilibriumDirection = "reactants" | "equilibrium" | "products";
 
 /**
  * NaN has no magnitude, so it sits at the low end.

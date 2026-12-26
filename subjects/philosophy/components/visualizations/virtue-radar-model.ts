@@ -1,4 +1,4 @@
-export type VirtuePair = {
+type VirtuePair = {
   name: string;
   nameEn: string;
   excess: string;
@@ -52,13 +52,13 @@ export function getPolygonPoints(values: number[]): string {
  * 1 at the mean, 0 at either extreme. Each side is scaled by its own length,
  * because a mean off the midpoint leaves less room on one side than the other.
  */
-export function meanCloseness(value: number, mean: number): number {
+function meanCloseness(value: number, mean: number): number {
   const room = value < mean ? mean : 1 - mean;
   if (room <= 0) return 1;
   return Math.max(0, 1 - Math.abs(value - mean) / room);
 }
 
-export type Leaning = "deficient" | "mean" | "excess";
+type Leaning = "deficient" | "mean" | "excess";
 
 /** Within a fifth of the way from the mean to an extreme still counts as the mean. */
 const NEAR_MEAN_CLOSENESS = 0.8;
@@ -74,7 +74,7 @@ export const LEANING_LABEL: Record<Leaning, string> = {
   excess: "偏过度",
 };
 
-export type VirtueSummary = {
+type VirtueSummary = {
   /** Average closeness to the mean across all virtues, 0–1. */
   closeness: number;
   atMean: number;

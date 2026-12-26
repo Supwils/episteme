@@ -4,12 +4,12 @@ import { collectArticleSources, type ArticleSource } from "../../lib/search/arti
 import type { AuditArticle, CheckResult } from "./types.ts";
 import { checkInventoryCoverage } from "./coverage.ts";
 
-export type ContentPolicy = "structured" | "frontier" | "legacy";
+type ContentPolicy = "structured" | "frontier" | "legacy";
 
 // These collections predate the universal metadata and editorial structure.
 // Syntax, non-empty bodies and shared prose/link checks still apply; legacy
 // depth requirements remain in the existing per-loader contracts.
-export const LEGACY_COLLECTIONS: Readonly<Record<string, string>> = {
+const LEGACY_COLLECTIONS: Readonly<Record<string, string>> = {
   "cosmology/dialogues": "Legacy dialogue metadata has participants but no publication fields.",
   "cosmology/knowledge-base": "Legacy nested knowledge base.",
   "human-history/knowledge": "Legacy history route alias for the nested knowledge base.",

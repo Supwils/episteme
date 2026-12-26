@@ -10,7 +10,7 @@ export interface MapCity {
   note: string;
 }
 
-export interface Civilization {
+interface Civilization {
   id: string;
   name: string;
   color: string;
@@ -29,7 +29,7 @@ export interface MapLine {
   endYear: number;
 }
 
-export interface Battle {
+interface Battle {
   id: string;
   name: string;
   at: LonLat;

@@ -1,6 +1,6 @@
 import type { CalendarReading } from "./daily-date";
 
-export type DailyEvent = CalendarReading;
+type DailyEvent = CalendarReading;
 
 export const PSYCHOLOGY_TODAY: DailyEvent[] = [
   {

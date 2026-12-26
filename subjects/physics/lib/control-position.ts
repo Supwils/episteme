@@ -1,4 +1,4 @@
-export type ControlPosition = { x: number; y: number };
+type ControlPosition = { x: number; y: number };
 
 const EDGE = 8;
 const PUCK_SIZE = 48;

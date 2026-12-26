@@ -9,7 +9,7 @@ import { DOMAIN_COLORS, nodeTypeLabel, POINTER_X_VAR, POINTER_Y_VAR } from "../l
 import { DOMAIN_META, domainChipStyle } from "./detail-panel/constants";
 import { GraphDescriptionsContext } from "../lib/graph-descriptions-context";
 
-export type GraphTooltipProps = {
+type GraphTooltipProps = {
   node: GraphNode | null;
   /** A fixed viewport point, or null to follow the pointer. */
   position: { x: number; y: number } | null;

@@ -61,7 +61,7 @@ export interface KnowledgeFrontierSummary {
   highestMasteredLevel: KnowledgeLevel | 0;
 }
 
-export interface KnowledgeFrontierSnapshot {
+interface KnowledgeFrontierSnapshot {
   states: ReadonlyMap<string, KnowledgeFrontierNodeState>;
   summary: KnowledgeFrontierSummary;
 }
@@ -205,7 +205,7 @@ export function buildKnowledgeFrontierSnapshot(
   return { states, summary: summarize(nodes, context, states.values()) };
 }
 
-export interface KnowledgeFrontierOverview {
+interface KnowledgeFrontierOverview {
   statuses: ReadonlyMap<string, KnowledgeFrontierStatus>;
   summary: KnowledgeFrontierSummary;
   /** Full state for one node, computed on first request. */

@@ -5,7 +5,7 @@ export type TranslationSide = {
   lines: readonly string[];
 };
 
-export type TranslationPair = {
+type TranslationPair = {
   id: string;
   title: string;
   sourceLabel: string;
