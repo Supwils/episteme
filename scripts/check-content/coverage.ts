@@ -4,7 +4,6 @@ import type { ArticleSource } from "../../lib/search/article-sources.ts";
 import type { CheckResult } from "./types.ts";
 
 const NON_PUBLIC_PROSE: Readonly<Record<string, string>> = {
-  "cosmology/textures/planets/CREDITS.md": "Texture attribution, not an article.",
   "universe-physics/textures/planets/CREDITS.md": "Texture attribution, not an article.",
   "human-history/assets/maps/README.md": "Map source documentation.",
   "human-history/knowledge-base/内容深度规范.md":
