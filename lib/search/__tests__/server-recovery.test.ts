@@ -1,6 +1,7 @@
 import MiniSearch from "minisearch";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildCorpus } from "../corpus";
+import { packIndex } from "../packed-index";
 import { SEARCH_INDEX_OPTIONS, SEARCH_INDEX_VERSION, type SearchIndexArtifact } from "../types";
 
 const { readIndex, loadCorpus } = vi.hoisted(() => ({ readIndex: vi.fn(), loadCorpus: vi.fn() }));
@@ -24,7 +25,7 @@ const artifact: SearchIndexArtifact = {
       k: "article",
     },
   ],
-  index: index.toJSON(),
+  index: packIndex(index.toJSON()),
 };
 const artifactJson = JSON.stringify(artifact);
 

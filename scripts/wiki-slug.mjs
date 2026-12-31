@@ -9,11 +9,13 @@
  *
  *   pnpm wiki-slug morphology semantics      # exact keys → URL, or ❌
  *   pnpm wiki-slug 'evolut|phylogen'         # no exact match → treated as regex
+ *   pnpm wiki-slug 维果茨基                   # also matched against article titles
  *
  * `check-content` catches dead links across every publicly routable article;
  * this is the authoring-time counterpart. A small reviewed alias map lives in
  * gen-wiki-links-index.ts; arbitrary typos are never guessed.
  */
+import { readFileSync } from "node:fs";
 import { WIKI_LINK_INDEX } from "../lib/wiki-link-index.ts";
 
 const args = process.argv.slice(2);
@@ -24,6 +26,19 @@ if (args.length === 0) {
 
 const keys = Object.keys(WIKI_LINK_INDEX);
 const plainKeys = keys.filter((key) => /^[a-z][a-z0-9-]*$/.test(key));
+// Aliases share a URL with the real slug; prefer the key the URL itself ends with.
+const slugByUrl = new Map();
+for (const key of keys) {
+  const target = WIKI_LINK_INDEX[key];
+  for (const url of typeof target === "string" ? [target] : Object.values(target)) {
+    if (!slugByUrl.has(url) || url.endsWith(`/${key}`)) slugByUrl.set(url, key);
+  }
+}
+/** Titles and English subtitles, so a writer can look an article up by its name. */
+const titled = JSON.parse(readFileSync("public/search-index.json", "utf8")).docs.flatMap(
+  ({ t, s, u }) =>
+    slugByUrl.has(u) ? [{ name: `${t} ${s}`, title: t, slug: slugByUrl.get(u) }] : []
+);
 let missing = 0;
 
 for (const arg of args) {
@@ -37,7 +52,13 @@ for (const arg of args) {
   let matches = [];
   try {
     const re = new RegExp(arg);
-    matches = plainKeys.filter((key) => re.test(key)).slice(0, 12);
+    const byTitle = titled.filter(({ name }) => re.test(name));
+    matches = [
+      ...new Set([
+        ...byTitle.map(({ title, slug }) => `${slug}（${title}）`),
+        ...plainKeys.filter((key) => re.test(key)),
+      ]),
+    ].slice(0, 12);
   } catch {
     matches = [];
   }

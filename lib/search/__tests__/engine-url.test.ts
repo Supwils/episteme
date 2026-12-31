@@ -1,7 +1,8 @@
 import MiniSearch from "minisearch";
 import { describe, expect, it } from "vitest";
 import { loadEngine } from "../engine";
-import { SEARCH_INDEX_OPTIONS, type SearchIndexArtifact } from "../types";
+import { packIndex } from "../packed-index";
+import { SEARCH_INDEX_OPTIONS, SEARCH_INDEX_VERSION, type SearchIndexArtifact } from "../types";
 
 describe("loadEngine url guard", () => {
   it("omits a document whose url is not a same-origin path", () => {
@@ -11,12 +12,12 @@ describe("loadEngine url guard", () => {
       { id: 1, title: "betaunique", text: "" },
     ]);
     const artifact: SearchIndexArtifact = {
-      v: 1,
+      v: SEARCH_INDEX_VERSION,
       docs: [
         { t: "alphaunique", s: "", u: "//evil.example/a/b", c: "physics", k: "article" },
         { t: "betaunique", s: "", u: "/physics/concepts/entropy", c: "physics", k: "article" },
       ],
-      index: index.toJSON(),
+      index: packIndex(index.toJSON()),
     };
     expect(
       loadEngine(artifact)

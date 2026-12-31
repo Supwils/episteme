@@ -1,6 +1,7 @@
 import MiniSearch from "minisearch";
 import { isSafeInternalPath } from "@/lib/urls";
 import { normalizeSearchText } from "./tokenize";
+import { unpackIndex } from "./packed-index";
 import { SEARCH_INDEX_OPTIONS, type SearchIndexArtifact } from "./types";
 
 /** A result in readable form. The artifact's single-letter keys are a wire
@@ -27,7 +28,7 @@ export interface SearchEngine {
  */
 export function loadEngine(artifact: SearchIndexArtifact): SearchEngine {
   const index = MiniSearch.loadJS(
-    artifact.index as Parameters<typeof MiniSearch.loadJS>[0],
+    unpackIndex(artifact.index) as Parameters<typeof MiniSearch.loadJS>[0],
     SEARCH_INDEX_OPTIONS
   );
 

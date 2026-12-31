@@ -52,7 +52,8 @@ describe("searchEverything", () => {
   });
 
   it("keeps a published article's passage alongside a curiosity pointing to the same URL", async () => {
-    const query = "五个最重要的数学常数";
+    // Must appear in both the curiosity title and the article's prose.
+    const query = "五个重要的数";
     const url = "/mathematics/theorems/euler-identity";
     const { titleResults, bodyResults, total } = await searchEverything(query, "mathematics");
     expect(titleResults).toContainEqual(expect.objectContaining({ url, kind: "curiosity" }));

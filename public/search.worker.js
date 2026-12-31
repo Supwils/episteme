@@ -46,7 +46,7 @@
   }
 
   // lib/search/types.ts
-  var SEARCH_INDEX_VERSION = 1;
+  var SEARCH_INDEX_VERSION = 2;
   var SEARCH_INDEX_URL = "/search-index.json";
   var SEARCH_INDEX_OPTIONS = {
     fields: ["title", "text"],
@@ -1920,10 +1920,59 @@
     }
   }
 
+  // lib/search/packed-index.ts
+  var RADIX = 36;
+  function unpackPostings(packed) {
+    const postings = {};
+    let id = -1;
+    for (const part of packed.split(" ")) {
+      const value = parseInt(part, RADIX);
+      if (value < 0) {
+        postings[id] = -value;
+      } else {
+        id += value;
+        postings[id] = 1;
+      }
+    }
+    return postings;
+  }
+  function unpackIndex(packed) {
+    const { documentCount, fieldIds } = packed;
+    const fields = Object.values(fieldIds);
+    const postings = packed.postings.map((field) => field.split(","));
+    const lengths = packed.lengths.map((field) => field.split(" "));
+    const documentIds = {};
+    const fieldLength = {};
+    for (let id = 0; id < documentCount; id++) {
+      documentIds[id] = id;
+      fieldLength[id] = lengths.map((field) => parseInt(field[id], RADIX));
+    }
+    const terms = packed.terms === "" ? [] : packed.terms.split(" ");
+    return {
+      documentCount,
+      nextId: documentCount,
+      documentIds,
+      fieldIds,
+      fieldLength,
+      averageFieldLength: packed.averageFieldLength,
+      storedFields: {},
+      dirtCount: 0,
+      index: terms.map((term, position) => {
+        const entry = {};
+        fields.forEach((field, column) => {
+          const list = postings[column][position];
+          if (list) entry[field] = unpackPostings(list);
+        });
+        return [term, entry];
+      }),
+      serializationVersion: packed.serializationVersion
+    };
+  }
+
   // lib/search/engine.ts
   function loadEngine(artifact) {
     const index = MiniSearch.loadJS(
-      artifact.index,
+      unpackIndex(artifact.index),
       SEARCH_INDEX_OPTIONS
     );
     return {

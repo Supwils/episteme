@@ -1,3 +1,4 @@
+import type { PackedIndex } from "./packed-index";
 import { SEARCH_INDEX_VERSION, type SearchDoc, type SearchIndexArtifact } from "./types";
 
 export function isSearchDoc(value: unknown): value is SearchDoc {
@@ -31,5 +32,5 @@ export function validateSearchIndexArtifact(value: unknown): SearchIndexArtifact
   if (!docs.every(isSearchDoc)) {
     throw new Error("invalid search index document fields");
   }
-  return { v, docs, index };
+  return { v, docs, index: index as PackedIndex };
 }

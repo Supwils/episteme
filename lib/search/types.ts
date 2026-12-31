@@ -1,9 +1,10 @@
 import type { Options } from "minisearch";
+import type { PackedIndex } from "./packed-index";
 import { tokenize } from "./tokenize";
 
 /** Bumped for incompatible changes, so an older artifact is ignored rather
  *  than misread. Optional display fields can be absent in cached indexes. */
-export const SEARCH_INDEX_VERSION = 1;
+export const SEARCH_INDEX_VERSION = 2;
 
 export const SEARCH_INDEX_URL = "/search-index.json";
 
@@ -28,7 +29,7 @@ export interface SearchDoc {
 export interface SearchIndexArtifact {
   v: number;
   docs: SearchDoc[];
-  index: unknown;
+  index: PackedIndex;
 }
 
 interface IndexedFields {
@@ -44,7 +45,7 @@ interface IndexedFields {
  * return nothing.
  *
  * `storeFields` is deliberately empty: the display metadata lives in the compact
- * `docs` array instead, which keeps the shipped artifact around 400KB.
+ * `docs` array instead, and `packed-index.ts` refuses an index that has any.
  */
 export const SEARCH_INDEX_OPTIONS: Options<IndexedFields> = {
   fields: ["title", "text"],

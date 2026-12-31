@@ -1,5 +1,6 @@
 import MiniSearch from "minisearch";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { packIndex } from "../packed-index";
 import { SEARCH_INDEX_OPTIONS, SEARCH_INDEX_VERSION, type SearchIndexArtifact } from "../types";
 
 const query = "A".repeat(119) + "𠀀";
@@ -15,7 +16,7 @@ const artifact: SearchIndexArtifact = {
     c: "mathematics",
     k: "article",
   })),
-  index: index.toJSON(),
+  index: packIndex(index.toJSON()),
 };
 
 beforeEach(() => {

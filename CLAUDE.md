@@ -258,7 +258,7 @@ pnpm audit-image-rights    # 图像权利与性能预算
 pnpm test:e2e:smoke        # Playwright 生产冒烟（CI 门禁同款）
 pnpm test:e2e:full         # Chromium 桌面与移动视口功能回归（夜间工作流同款，先 build）
 pnpm test:e2e:browser-lifecycle # 独立浏览器启动/关闭诊断（默认系统 Chrome，30 秒有界）
-pnpm wiki-slug <关键词>     # 查某篇文章的正确 wiki slug（写内链前用）
+pnpm wiki-slug <关键词>…    # 查文章的正确 wiki slug（写内链前用；可以写标题里的字，一次可查多个）
 pnpm update-graph-snapshot # 图谱聚合快照（改图谱数据后必跑，测试读它）
 pnpm gen-seal-glyphs       # 学科印字形（改了 lib/design/seals.ts 的字才跑；不在 gen-all 里，首次会下载 15 MB 源字体到 .cache/）
 ```

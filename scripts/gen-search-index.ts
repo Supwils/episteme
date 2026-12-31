@@ -3,7 +3,8 @@
  * reads the generated image manifest for visible captions.
  *
  *   public/search-index.json      tier 1 — bigram MiniSearch over titles and
- *     section headings. Loaded in a Worker, answers as the reader types. ~400KB.
+ *     section headings. Loaded in a Worker, answers as the reader types. ~650KB
+ *     brotli; postings are gap-coded, see lib/search/packed-index.ts.
  *   generated/corpus.txt          tier 2 — article prose as one string.
  *   generated/corpus-meta.json    tier 2 — where each article starts, plus the
  *     metadata needed to render a hit.
@@ -29,6 +30,7 @@ import {
 } from "../lib/search/corpus";
 import { COGNITIVE_NODES } from "../lib/cognitive-nodes";
 import { resolveNodeUrl } from "../subjects/knowledge-graph/components/detail-panel/constants";
+import { packIndex } from "../lib/search/packed-index";
 import {
   SEARCH_INDEX_OPTIONS,
   SEARCH_INDEX_VERSION,
@@ -218,7 +220,7 @@ async function main(): Promise<void> {
   const artifact: SearchIndexArtifact = {
     v: SEARCH_INDEX_VERSION,
     docs,
-    index: index.toJSON(),
+    index: packIndex(index.toJSON()),
   };
   writeFileSync(OUT_INDEX, JSON.stringify(artifact));
 
