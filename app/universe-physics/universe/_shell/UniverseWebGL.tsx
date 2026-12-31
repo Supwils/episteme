@@ -4,7 +4,6 @@ import { Canvas } from "@react-three/fiber";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { ACESFilmicToneMapping, SRGBColorSpace, type WebGLRenderer } from "three";
 import { CameraRig } from "@/subjects/physics/camera/CameraRig";
-import { FloatingViewControl } from "@/subjects/physics/components/hud/FloatingViewControl";
 import { HudShell } from "@/subjects/physics/components/hud/HudShell";
 import { KeyboardNav } from "@/subjects/physics/components/hud/KeyboardNav";
 import { TierAriaLive } from "@/subjects/physics/components/hud/TierAriaLive";
@@ -172,7 +171,6 @@ export function UniverseWebGL({ initialTier, onContextLost }: Props) {
       <HoverTooltip />
       <HudShell />
       <KnowledgePanel />
-      <FloatingViewControl />
       <KeyboardNav />
     </div>
   );

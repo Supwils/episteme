@@ -26,7 +26,7 @@ export default function SimulatorPage() {
     >
       <SIRSimulator />
 
-      <section className="text-fg-secondary mt-10 space-y-4 text-[14.5px] leading-relaxed">
+      <section className="text-fg-secondary mt-10 space-y-4 text-base leading-relaxed">
         <h2 className="text-fg-primary text-lg font-semibold">怎么读这张图</h2>
         <p>
           绿线（S）是还没被感染、可能中招的人，它一路下滑；红线（I）是当前正在感染、有传染性的人，
@@ -50,11 +50,11 @@ export default function SimulatorPage() {
             把疫苗接种率滑块往右拉，会看到感染峰急剧变矮，累计感染人数大幅下降——这就是疫苗保护整个社区的方式。
           </li>
         </ul>
-        <p className="text-fg-muted text-[13px]">
+        <p className="text-fg-muted text-sm">
           说明：这是一个用于建立直觉的教学模型，刻意做了简化（人群均匀混合、不考虑潜伏期、年龄结构、
           变异株等）。真实的流行病预测要复杂得多——但「Rₑ 是否小于 1」这个核心判据是真实而普适的。
         </p>
-        <div className="flex flex-wrap gap-4 pt-2 text-[13.5px]">
+        <div className="flex flex-wrap gap-x-5 pt-2 text-sm [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
           <Link href="/medicine/concepts/epidemiology" className="text-accent-gold hover:underline">
             延伸阅读：流行病学 →
           </Link>
@@ -63,7 +63,7 @@ export default function SimulatorPage() {
           </Link>
           <Link
             href="/mathematics/concepts/differential-equation"
-            className="text-accent-violet hover:underline"
+            className="text-accent-gold hover:underline"
           >
             背后的数学：微分方程 →
           </Link>

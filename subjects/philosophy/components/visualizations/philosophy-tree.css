@@ -1,0 +1,226 @@
+.phil-tree {
+  --tree-ink: var(--color-fg-muted);
+}
+
+.phil-tree [data-tradition="western"] {
+  --tree-ink: var(--pigment-cosmos-nature-ink);
+}
+
+.phil-tree [data-tradition="eastern"] {
+  --tree-ink: var(--pigment-history-civilization-ink);
+}
+
+.phil-tree [data-tradition="islamic"] {
+  --tree-ink: var(--pigment-society-institutions-ink);
+}
+
+.phil-tree [data-tradition="african"] {
+  --tree-ink: var(--pigment-life-mind-ink);
+}
+
+.phil-tree button {
+  cursor: pointer;
+}
+
+.phil-tree__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.phil-tree__filters button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border-subtle);
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
+}
+
+.phil-tree__filters button[aria-pressed="true"] {
+  border-color: var(--tree-ink);
+  color: var(--color-fg-primary);
+}
+
+.phil-tree__layout {
+  display: grid;
+  gap: 24px;
+}
+
+.phil-tree__scroll {
+  overflow-x: auto;
+  border: 1px solid var(--color-border-faint);
+}
+
+.phil-tree__canvas {
+  position: relative;
+  margin-inline: auto;
+}
+
+.phil-tree__canvas svg {
+  position: absolute;
+  inset: 0;
+}
+
+.phil-tree__canvas path {
+  fill: none;
+  stroke: var(--color-fg-muted);
+  stroke-width: 1.25;
+  opacity: 0.55;
+}
+
+.phil-tree__canvas path[data-state="on"] {
+  stroke: var(--brass);
+  stroke-width: 2;
+  opacity: 1;
+}
+
+.phil-tree__canvas path[data-state="off"] {
+  opacity: 0.12;
+}
+
+.phil-tree__era,
+.phil-tree__tradition {
+  position: absolute;
+  font-size: 0.8125rem;
+  color: var(--color-fg-muted);
+}
+
+.phil-tree__era {
+  inset-inline: 0;
+  padding: 10px 12px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.phil-tree__tradition {
+  top: 8px;
+  text-align: center;
+  color: var(--tree-ink);
+}
+
+.phil-tree__node {
+  position: absolute;
+  top: calc(var(--y) - 22px);
+  left: calc(var(--x) - 46px);
+  display: flex;
+  width: 92px;
+  height: 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-subtle);
+  border-top: 2px solid var(--tree-ink);
+  background: var(--color-bg-base);
+  line-height: 1.3;
+}
+
+.phil-tree__node strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-fg-primary);
+}
+
+.phil-tree__node span {
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: var(--color-fg-muted);
+}
+
+.phil-tree__node:hover,
+.phil-tree__node[aria-pressed="true"] {
+  border-color: var(--tree-ink);
+}
+
+.phil-tree__node[aria-pressed="true"] {
+  box-shadow: 0 0 0 1px var(--tree-ink);
+}
+
+.phil-tree__node[data-dimmed] > * {
+  opacity: 0.45;
+}
+
+.phil-tree__detail {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--color-fg-secondary);
+}
+
+.phil-tree__detail h2 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--color-fg-primary);
+}
+
+.phil-tree__detail h3 {
+  margin-top: 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-fg-muted);
+}
+
+.phil-tree__detail p {
+  margin-top: 8px;
+}
+
+.phil-tree__detail .phil-tree__meta {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
+}
+
+.phil-tree__detail li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.phil-tree__detail li span {
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
+}
+
+.phil-tree__detail li button,
+.phil-tree__detail a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  color: var(--color-fg-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 4px;
+}
+
+.phil-tree__detail a {
+  margin-top: 12px;
+}
+
+@media (max-width: 1023px) {
+  .phil-tree__detail:not([data-selected]) {
+    order: -1;
+  }
+
+  /* A name near the bottom of the chart is far from its text: dock the text. */
+  .phil-tree__detail[data-selected] {
+    position: sticky;
+    bottom: 0;
+    max-height: 45dvh;
+    overflow-y: auto;
+    margin-inline: -16px;
+    padding: 14px 16px;
+    border-top: 1px solid var(--color-border-strong);
+    background: var(--color-bg-base);
+  }
+}
+
+@media (min-width: 1024px) {
+  .phil-tree__layout {
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+
+  .phil-tree__detail {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+  }
+}

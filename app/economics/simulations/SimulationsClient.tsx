@@ -187,7 +187,7 @@ export default function SimulationsClient() {
               setFocusIndex(index);
               selectSimulation(sim.id);
             }}
-            className={`sim-button ${activeIndex === index ? "!bg-accent-gold/20 !border-accent-gold/50" : ""}`}
+            className={`sim-button ${activeIndex === index ? "!bg-accent-gold/15 !border-accent-gold font-semibold" : ""}`}
           >
             {sim.label}
           </button>

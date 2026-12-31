@@ -46,7 +46,7 @@ function Streaks() {
       delay: Math.random() * 0.4,
       duration: 0.5 + Math.random() * 0.6,
       hue: Math.random() > 0.85 ? "warm" : "cool",
-    })),
+    }))
   );
 
   return (
@@ -83,12 +83,8 @@ function Frame() {
     <>
       <div className="border-accent-cool/45 absolute top-6 right-6 left-6 border-t" />
       <div className="border-accent-cool/45 absolute right-6 bottom-6 left-6 border-b" />
-      <div className="text-accent-cool/70 absolute top-6 left-6 font-mono text-[10px] tracking-[0.32em] uppercase">
-        frame lock
-      </div>
-      <div className="text-accent-cool/70 absolute top-6 right-6 font-mono text-[10px] tracking-[0.32em] uppercase">
-        log₁₀ m
-      </div>
+      <div className="text-accent-cool/70 absolute top-6 left-6 text-xs">frame lock</div>
+      <div className="text-accent-cool/70 absolute top-6 right-6 text-xs">log₁₀ m</div>
     </>
   );
 }
@@ -120,7 +116,7 @@ function ScaleTicker() {
 
   return (
     <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center">
-      <div className="text-fg-muted mb-3 font-mono text-[10px] tracking-[0.4em] uppercase">
+      <div className="text-fg-muted mb-3 text-xs">
         in transit · {fromMeta.id} → {toMeta.id}
       </div>
       <div

@@ -159,7 +159,7 @@ function OpennessSlider({
         className="w-full"
         style={{ accentColor: "#7a8f5a" }}
       />
-      <p id="mobility-openness-hint" className="text-fg-muted mt-1 text-[10.5px] leading-snug">
+      <p id="mobility-openness-hint" className="text-fg-muted mt-1 text-xs leading-snug">
         0 是子女全留在出身层，100 是三层各 100 人。拖动时数字立刻变。这不是某次调查的百分比。
       </p>
     </div>

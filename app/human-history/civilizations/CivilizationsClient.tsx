@@ -13,7 +13,7 @@ function CompareLoading() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        minHeight: "400px",
+        minHeight: "100dvh",
         color: "var(--parchment-dim)",
         fontFamily: "var(--serif)",
         fontSize: "1.1rem",

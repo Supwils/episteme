@@ -6,7 +6,7 @@ import {
   PAGE_TITLE_CLASS,
 } from "@/components/chrome/page-frame";
 import { MoleculeViewer } from "@/components/molecule/MoleculeViewer";
-import { MOLECULES, MOLECULE_DOMAIN_ACCENT, MOLECULE_DOMAIN_LABEL } from "@/lib/molecules";
+import { MOLECULES, MOLECULE_DOMAIN_LABEL } from "@/lib/molecules";
 
 export const metadata: Metadata = {
   title: "分子图鉴 — 真实的三维分子结构 — Episteme · 格致",
@@ -25,7 +25,7 @@ export default function MoleculesPage() {
             href="https://www.rcsb.org"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-accent-sage underline"
+            className="text-fg-primary underline underline-offset-4"
           >
             RCSB 蛋白质数据库
           </a>
@@ -36,9 +36,8 @@ export default function MoleculesPage() {
         </p>
       </header>
 
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 xl:grid-cols-4">
         {MOLECULES.map((m) => {
-          const accent = MOLECULE_DOMAIN_ACCENT[m.domain];
           return (
             <article key={m.pdbId} className="flex flex-col">
               <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -49,7 +48,7 @@ export default function MoleculesPage() {
                 <span className="text-fg-muted text-sm">{MOLECULE_DOMAIN_LABEL[m.domain]}</span>
               </div>
 
-              <MoleculeViewer pdbId={m.pdbId} title={m.title} accent={accent} />
+              <MoleculeViewer pdbId={m.pdbId} title={m.title} height={320} />
 
               <p className="text-fg-secondary text-base leading-relaxed">{m.blurb}</p>
               <p className="text-fg-muted mt-2 text-sm leading-relaxed">

@@ -1,7 +1,7 @@
 "use client";
 
 import content from "@/content/universe-physics/cosmos/T7";
-import { hash01 } from "@/subjects/physics/lib/handwritten-coords";
+import { cos, sin, hash01 } from "@/subjects/physics/lib/handwritten-coords";
 import { Cartouche } from "../shared/Cartouche";
 import { HandwrittenLabel } from "../shared/HandwrittenLabel";
 import { HandwrittenMarker } from "../shared/HandwrittenMarker";
@@ -15,7 +15,7 @@ function continentBlob(seed: number, cx: number, cy: number, radius: number, poi
   for (let i = 0; i < points; i++) {
     const a = (i / points) * Math.PI * 2;
     const r = radius * (0.7 + hash01(seed + i) * 0.5);
-    pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+    pts.push([cx + cos(a) * r, cy + sin(a) * r]);
   }
   // close
   const first = pts[0]!;
@@ -51,7 +51,7 @@ export function Tier7HwScene() {
   }
   const longitudes: { d: string; key: string }[] = [];
   for (let lon = -75; lon <= 90; lon += 15) {
-    const rx = EARTH_R * Math.sin((Math.abs(lon) * Math.PI) / 180);
+    const rx = EARTH_R * sin((Math.abs(lon) * Math.PI) / 180);
     longitudes.push({
       d: `M0 ${-EARTH_R} A${rx} ${EARTH_R} 0 0 ${lon > 0 ? 0 : 1} 0 ${EARTH_R}`,
       key: `lon${lon}`,
@@ -61,7 +61,7 @@ export function Tier7HwScene() {
   const markerPositions: Record<string, { x: number; y: number }> = {
     "earth-surface": { x: 0, y: -EARTH_R },
     atmosphere: { x: -180, y: -170 },
-    geostationary: { x: 285 * Math.cos(-Math.PI / 4), y: 285 * Math.sin(-Math.PI / 4) },
+    geostationary: { x: 285 * cos(-Math.PI / 4), y: 285 * sin(-Math.PI / 4) },
     moon: { x: EARTH_R + 90, y: 0 },
     "inner-core": { x: 0, y: 0 },
     "plate-tectonics": { x: -100, y: 80 },

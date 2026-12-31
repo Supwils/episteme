@@ -12,9 +12,6 @@ vi.mock("@react-three/fiber", () => ({
 }));
 vi.mock("@/subjects/physics/camera/CameraRig", () => ({ CameraRig: () => null }));
 vi.mock("@/subjects/physics/scenes/ActiveScene", () => ({ ActiveScene: () => null }));
-vi.mock("@/subjects/physics/components/hud/FloatingViewControl", () => ({
-  FloatingViewControl: () => null,
-}));
 vi.mock("@/subjects/physics/components/hud/HudShell", () => ({ HudShell: () => null }));
 vi.mock("@/subjects/physics/components/hud/KeyboardNav", () => ({ KeyboardNav: () => null }));
 vi.mock("@/subjects/physics/components/hud/TierAriaLive", () => ({ TierAriaLive: () => null }));

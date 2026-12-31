@@ -27,7 +27,7 @@ export function renderPaginatedCard(ev, record, { savedPage, era, catColor, catL
     }
     if (hasQuote && idx === totalPages - 1) {
       return `<h3 class="pc-page-title">${icon(DETAIL_ICONS.quote, 16)} 历史之声</h3>
-        <blockquote class="pc-quote">"${escapeHtml(detail.quote.text)}"<cite>—— ${escapeHtml(detail.quote.author)}</cite></blockquote>`;
+        <blockquote class="pc-quote">“${escapeHtml(detail.quote.text)}”<cite>—— ${escapeHtml(detail.quote.author)}</cite></blockquote>`;
     }
     return '';
   }
@@ -37,9 +37,9 @@ export function renderPaginatedCard(ev, record, { savedPage, era, catColor, catL
     <div class="pc-header">
       <div class="pc-meta">
         <span class="tl-year">${formatYear(ev.year)}</span>
-        <span class="tl-cat" style="color:${catColor};background:${catColor}15">${icon(CAT_ICONS[ev.cat] || 'mdi:tag', 12)} ${catLabel}</span>
+        <span class="tl-cat" style="color:${catColor}">${icon(CAT_ICONS[ev.cat] || 'mdi:tag', 12)} ${catLabel}</span>
         <span class="tl-region">${regionLabel}</span>
-        ${era ? `<span class="tag" style="color:${era.color};border-color:${era.color}30;background:${era.color}10;font-size:0.65rem">${escapeHtml(era.name)}</span>` : ''}
+        ${era ? `<span class="tl-region">${escapeHtml(era.name)}</span>` : ''}
       </div>
       <div class="pc-title-row">
         <h2 class="pc-title">${escapeHtml(ev.title)}</h2>

@@ -114,17 +114,21 @@
 
 /* 时间线：年代在左栏，事件挂在一条细竖线上。 */
 .kit-timeline {
+  display: grid;
+  grid-template-columns: fit-content(11rem) minmax(0, 1fr);
   margin: 2rem 0;
   padding: 0;
   list-style: none;
   border-left: 1px solid var(--color-border-subtle);
 }
 
+/* 年代列按最长的一条取宽，「1942 年 11 月」不会折成两行。 */
 .kit-timeline__event {
   position: relative;
   display: grid;
-  grid-template-columns: 6rem 1fr;
-  gap: 1rem;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: 1.5rem;
   padding: 0.35rem 0 0.35rem 1.25rem;
 }
 
@@ -140,8 +144,9 @@
 }
 
 .kit-timeline__when {
-  font-family: var(--font-mono);
   font-size: 0.875rem;
+  line-height: 2;
+  font-variant-numeric: tabular-nums;
   color: var(--color-fg-muted);
 }
 
@@ -149,6 +154,10 @@
   .kit-timeline__event {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+
+  .kit-timeline__when {
+    line-height: 1.75;
   }
 }
 

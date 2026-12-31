@@ -294,17 +294,17 @@ export function GraphFilterBar({
       {compact ? (
         <div className="ml-auto flex flex-wrap items-center gap-2">
           {selectedType ? (
-            <span className="border-border-faint text-fg-muted rounded border px-2 py-1 text-[10px]">
+            <span className="border-border-faint text-fg-muted rounded border px-2 py-1 text-xs">
               {NODE_TYPE_LABELS[selectedType]}
             </span>
           ) : null}
           {knowledgeLevel ? (
-            <span className="border-border-faint text-fg-muted border px-2 py-1 font-mono text-[10px]">
+            <span className="border-border-faint text-fg-muted border px-2 py-1 font-mono text-xs">
               L{knowledgeLevel}
             </span>
           ) : null}
           {frontierStatus ? (
-            <span className="border-border-faint text-fg-muted border px-2 py-1 font-mono text-[10px]">
+            <span className="border-border-faint text-fg-muted border px-2 py-1 font-mono text-xs">
               {frontierStatus === "mastered"
                 ? "已掌握"
                 : frontierStatus === "ready"

@@ -43,7 +43,7 @@ const METRICS = {
 type Metric = (typeof METRICS)[DistanceMode];
 const DISTANCE_MODES = ["angular", "comoving", "luminosity"] as const;
 const choiceClass =
-  "border-border-subtle text-fg-secondary aria-pressed:border-fg-secondary aria-pressed:bg-bg-elevated aria-pressed:text-fg-primary min-h-11 rounded-full border px-3 text-xs";
+  "border-border-subtle text-fg-secondary aria-pressed:border-fg-secondary aria-pressed:bg-bg-elevated aria-pressed:text-fg-primary min-h-11 border px-3 text-sm";
 
 function distanceText(mpc: number) {
   return mpc >= 1000 ? `${(mpc / 1000).toFixed(2)} Gpc` : `${mpc.toFixed(1)} Mpc`;
@@ -68,7 +68,7 @@ function DistancePlot({
   return (
     <svg
       viewBox="0 0 402 210"
-      className="bg-bg-elevated block h-auto w-full rounded-xl"
+      className="bg-bg-elevated block h-auto w-full"
       role="img"
       aria-label={`${metric.name}随红移变化。z = ${redshift.toFixed(2)} 时：${distanceText(selected)}。`}
     >
@@ -166,7 +166,7 @@ export function CosmologicalDistanceLab() {
 
   return (
     <section
-      className="border-border-faint bg-bg-near scroll-mt-28 rounded-2xl border p-4 sm:p-6"
+      className="border-border-faint bg-bg-near scroll-mt-28 border p-4 sm:p-6"
       id="redshift-distances"
     >
       <h2 className="text-fg-primary text-xl font-semibold">同一个红移，三种距离</h2>
@@ -175,75 +175,79 @@ export function CosmologicalDistanceLab() {
         {LAB_COSMOLOGY.hubbleKmPerSecondPerMpc} km/s/Mpc、Ωₘ = {LAB_COSMOLOGY.matterFraction}
         ，忽略辐射项。
       </p>
-      <label className="text-fg-primary mt-4 grid gap-2 text-sm">
-        <span className="flex justify-between gap-2">
-          <span>红移 z</span>
-          <span className="font-mono">{redshift.toFixed(2)}</span>
-        </span>
-        <input
-          className="min-h-11 w-full accent-current"
-          type="range"
-          min="0"
-          max={MAX_LAB_REDSHIFT}
-          step="0.01"
-          aria-label="红移 z"
-          aria-valuetext={redshift.toFixed(2)}
-          value={redshift}
-          onChange={(event) => select({ redshift: event.currentTarget.valueAsNumber })}
-        />
-      </label>
-      <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="红移示例">
-        {[0.05, 1.6, EXAMPLE_REDSHIFT, 6].map((z) => (
-          <button
-            key={z}
-            type="button"
-            aria-pressed={z === redshift}
-            onClick={() => select({ redshift: z })}
-            className={`${choiceClass} font-mono`}
-          >
-            z = {z}
-          </button>
-        ))}
+      <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-10">
+        <div>
+          <label className="text-fg-primary mt-4 grid gap-2 text-sm">
+            <span className="flex justify-between gap-2">
+              <span>红移 z</span>
+              <span className="font-mono">{redshift.toFixed(2)}</span>
+            </span>
+            <input
+              className="min-h-11 w-full accent-current"
+              type="range"
+              min="0"
+              max={MAX_LAB_REDSHIFT}
+              step="0.01"
+              aria-label="红移 z"
+              aria-valuetext={redshift.toFixed(2)}
+              value={redshift}
+              onChange={(event) => select({ redshift: event.currentTarget.valueAsNumber })}
+            />
+          </label>
+          <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="红移示例">
+            {[0.05, 1.6, EXAMPLE_REDSHIFT, 6].map((z) => (
+              <button
+                key={z}
+                type="button"
+                aria-pressed={z === redshift}
+                onClick={() => select({ redshift: z })}
+                className={`${choiceClass} tabular-nums`}
+              >
+                z = {z}
+              </button>
+            ))}
+          </div>
+          <fieldset className="mt-4 mb-3 flex flex-wrap gap-2">
+            <legend className="text-fg-secondary mb-2 text-sm">图中距离</legend>
+            {DISTANCE_MODES.map((distanceMode) => (
+              <button
+                key={distanceMode}
+                type="button"
+                aria-pressed={distanceMode === mode}
+                onClick={() => select({ mode: distanceMode })}
+                className={choiceClass}
+              >
+                {METRICS[distanceMode].name}
+              </button>
+            ))}
+          </fieldset>
+        </div>
+        <figure>
+          <DistancePlot redshift={redshift} metric={metric} selected={distances[metric.key]} />
+          <figcaption className="text-fg-secondary mt-2 text-sm leading-relaxed">
+            切换纵轴可分别读取三种距离。用角直径距离对比 z = 1.6 与 z = 6，观察它在远处如何回落。
+          </figcaption>
+        </figure>
       </div>
-      <fieldset className="mt-4 mb-3 flex flex-wrap gap-2">
-        <legend className="text-fg-secondary mb-2 text-xs">图中距离</legend>
-        {DISTANCE_MODES.map((distanceMode) => (
-          <button
-            key={distanceMode}
-            type="button"
-            aria-pressed={distanceMode === mode}
-            onClick={() => select({ mode: distanceMode })}
-            className={choiceClass}
-          >
-            {METRICS[distanceMode].name}
-          </button>
-        ))}
-      </fieldset>
-      <figure>
-        <DistancePlot redshift={redshift} metric={metric} selected={distances[metric.key]} />
-        <figcaption className="text-fg-secondary mt-2 text-xs leading-relaxed">
-          切换纵轴可分别读取三种距离。用角直径距离对比 z = 1.6 与 z = 6，观察它在远处如何回落。
-        </figcaption>
-      </figure>
-      <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
         {Object.values(METRICS).map(({ key, name, description }) => (
-          <div key={key} className="bg-bg-elevated rounded-lg p-3">
-            <dt className="text-fg-secondary text-xs">{name}</dt>
-            <dd className="text-fg-primary my-1 font-mono text-sm font-semibold">
+          <div key={key} className="border-border-subtle border-t pt-3">
+            <dt className="text-fg-secondary text-sm">{name}</dt>
+            <dd className="text-fg-primary my-1 text-sm font-semibold tabular-nums">
               {distanceText(distances[key])}
             </dd>
-            <dd className="text-fg-secondary text-xs leading-relaxed">{description}</dd>
+            <dd className="text-fg-secondary text-sm leading-relaxed">{description}</dd>
           </div>
         ))}
-        <div className="bg-bg-elevated rounded-lg p-3">
-          <dt className="text-fg-secondary text-xs">回溯时间</dt>
-          <dd className="text-fg-primary my-1 font-mono text-sm font-semibold">
+        <div className="border-border-subtle border-t pt-3">
+          <dt className="text-fg-secondary text-sm">回溯时间</dt>
+          <dd className="text-fg-primary my-1 text-sm font-semibold tabular-nums">
             {distances.lookbackGyr.toFixed(2)} Gyr
           </dd>
-          <dd className="text-fg-secondary text-xs leading-relaxed">从光发出到今天的时间</dd>
+          <dd className="text-fg-secondary text-sm leading-relaxed">从光发出到今天的时间</dd>
         </div>
       </dl>
-      <p className="text-fg-secondary mt-3 text-xs leading-relaxed">
+      <p className="text-fg-secondary mt-3 text-sm leading-relaxed">
         {redshift === 0
           ? "z = 0 时，这个模型里的三种距离都为零。"
           : `同一光源的光度距离是角直径距离的 (1 + z)² = ${((1 + redshift) ** 2).toFixed(2)} 倍。`}
@@ -251,11 +255,11 @@ export function CosmologicalDistanceLab() {
       <button
         type="button"
         onClick={() => void share()}
-        className="text-accent-blue hover:text-fg-primary mt-2 min-h-11 text-xs underline underline-offset-4"
+        className="text-fg-primary hover:text-fg-primary mt-2 min-h-11 text-sm underline underline-offset-4"
       >
         复制当前参数链接
       </button>
-      <span role="status" className="text-fg-secondary ml-2 text-xs">
+      <span role="status" className="text-fg-secondary ml-2 text-sm">
         {shareResult && (shareResult.copied ? "已复制链接" : "可手动复制链接")}
       </span>
       {shareResult && !shareResult.copied && (
@@ -265,7 +269,7 @@ export function CosmologicalDistanceLab() {
           readOnly
           value={shareResult.url}
           onFocus={(event) => event.currentTarget.select()}
-          className="border-border-subtle bg-bg-elevated text-fg-primary mt-2 block min-h-11 w-full rounded border px-2 text-xs"
+          className="border-border-subtle bg-bg-elevated text-fg-primary mt-2 block min-h-11 w-full rounded border px-2 text-sm"
         />
       )}
     </section>

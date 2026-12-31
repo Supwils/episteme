@@ -23,10 +23,10 @@ describe("tier route server HTML", () => {
     route.pathname = "/universe-physics/physics/quantum-mechanics";
     const html = renderToString(<PhysicsLayout>{null}</PhysicsLayout>);
 
-    expect(cardHeading(html)).toBe("Quantum Mechanics");
+    expect(cardHeading(html)).toBe("量子力学");
     expect(html).toContain("振幅相加，概率显现");
     expect(html).toContain('data-atlas-tier="P4"');
-    expect(html).toContain('aria-current="true" aria-label="P4 Quantum Mechanics"');
+    expect(html).toMatch(/<button[^>]*aria-current="true"[^>]*>量子力学<\/button>/);
     // The card links the tier's own lab, which T0 does not have.
     expect(html).toContain("/universe-physics/experiments?experiment=double-slit");
     expect(html).not.toContain("Observable Universe");
@@ -40,9 +40,9 @@ describe("tier route server HTML", () => {
       </UniverseLayout>
     );
 
-    expect(cardHeading(html)).toBe("Milky Way · Via Lactea");
+    expect(cardHeading(html)).toBe("银河系");
     expect(html).toContain('data-atlas-tier="T4"');
-    expect(html).toContain('aria-current="true" aria-label="T4 Galaxy"');
+    expect(html).toMatch(/<button[^>]*aria-current="true"[^>]*>星系<\/button>/);
   });
 
   it("renders the 3D probe without mounting its HUD card", () => {

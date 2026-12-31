@@ -62,7 +62,7 @@ export function FooterBase() {
         href="https://github.com/Supwils/episteme"
         target="_blank"
         rel="noopener noreferrer"
-        className="hover:text-accent-gold inline-flex min-h-11 items-center transition-colors"
+        className="text-fg-muted hover:text-accent-gold inline-flex min-h-11 items-center transition-colors"
       >
         GitHub
       </a>

@@ -2,6 +2,29 @@
 
 /* 目录刻度条（T-DESIGN-06b）：左侧一条导轨，每节一行；刻度长短表示这一节的篇幅，
    铜线随阅读沿导轨逐行填充，当前节在导轨上打一个点。 */
+/* The rail is built from the rendered headings, above cards the server already
+   sent. Keep those cards unpainted until it stands, so they do not jump; an
+   article without headings shows them after the delay. */
+@media (scripting: enabled) and (min-width: 64rem) {
+  [data-article-sidebar]:not(:has(.toc-rail)) > * {
+    animation: toc-wait 4s step-end backwards;
+  }
+}
+
+/* A delay, not motion: the reduced-motion reset must not shorten it. That reset
+   is important inside the base layer, so only the same layer can answer it. */
+@layer base {
+  [data-article-sidebar]:not(:has(.toc-rail)) > * {
+    animation-duration: 4s !important;
+  }
+}
+
+@keyframes toc-wait {
+  from {
+    visibility: hidden;
+  }
+}
+
 .toc-rail__title {
   margin-bottom: 0.75rem;
   font-family: var(--font-display);

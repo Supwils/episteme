@@ -26,7 +26,7 @@ export default function CosmicDistancePage() {
           </CatalogAction>
         }
       />
-      <div className="space-y-8">
+      <div className="space-y-14">
         <CosmologicalDistanceLab />
         <section>
           <h2 className="text-fg-primary mb-3 text-xl font-semibold">各层用什么测量</h2>
@@ -35,13 +35,13 @@ export default function CosmicDistancePage() {
         <p className="text-fg-secondary flex flex-wrap gap-4 text-sm">
           <Link
             href="/cosmology/knowledge-base/宇宙学观测--hubble-1929-velocity-distance"
-            className="text-accent-blue underline underline-offset-4"
+            className="text-fg-primary underline underline-offset-4"
           >
             哈勃 1929 年的速度–距离证据
           </Link>
           <a
             href="https://ned.ipac.caltech.edu/level5/Hogg/Hogg_contents.html"
-            className="text-accent-blue underline underline-offset-4"
+            className="text-fg-primary underline underline-offset-4"
           >
             Hogg 的距离与回溯时间公式
           </a>

@@ -2,43 +2,29 @@
 
 /* === TIMELINE PAGE === */
 
-.human-history-root .tag {
-  font-size: 0.75rem;
-  padding: 4px 10px;
-  border-radius: 2px;
-  border: 1px solid;
-  font-family: var(--sans);
-}
-
 .human-history-root .timeline-summary {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin: 18px 0 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 0 0 20px;
 }
 
 .human-history-root .timeline-summary > div {
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  border-radius: 8px;
-  padding: 12px 14px;
-  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .human-history-root .timeline-summary span {
-  display: block;
-  color: var(--parchment-dim);
+  color: var(--parchment-mute);
   font-size: 0.875rem;
-  margin-bottom: 4px;
 }
 
 .human-history-root .timeline-summary strong {
-  display: block;
   color: var(--parchment);
-  font-family: var(--serif);
-  font-size: 1rem;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .human-history-root .timeline-filters {
@@ -109,7 +95,8 @@
 }
 
 .human-history-root .filter-btn {
-  font-size: 0.75rem;
+  min-height: 36px;
+  font-size: 0.8125rem;
   padding: 4px 14px;
   border-radius: 99px;
   border: 1px solid var(--border);
@@ -132,48 +119,30 @@
 }
 
 .human-history-root .timeline-era-section {
-  margin-bottom: 48px;
+  margin-bottom: 64px;
+  scroll-margin-top: calc(var(--nav-h) + 72px);
 }
 
 .human-history-root .timeline-era-head {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.human-history-root .timeline-era-head .era-icon {
-  width: 36px;
-  height: 36px;
-  font-size: 1.1rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
 }
 
 .human-history-root .timeline-era-head h2 {
   font-family: var(--serif);
-  font-size: 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 600;
   color: var(--parchment);
 }
 
-.human-history-root .timeline-era-head .era-line {
-  flex: 1;
-  height: 1px;
-  margin-left: 8px;
-}
-
-.human-history-root .timeline-track {
-  position: relative;
-  padding-left: 32px;
-}
-
-.human-history-root .timeline-track::before {
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(180deg, var(--gold) 0%, transparent 100%);
-  opacity: 0.3;
+.human-history-root .tl-era-span {
+  font-size: 0.875rem;
+  color: var(--parchment-mute);
 }
 
 .human-history-root .timeline-empty {
@@ -197,124 +166,131 @@
 }
 
 .human-history-root .tl-event {
-  position: relative;
-  margin-bottom: 16px;
   cursor: pointer;
+  border-bottom: 1px solid var(--border-soft);
 }
 
-.human-history-root .tl-event::before {
-  content: "";
-  position: absolute;
-  left: -28px;
-  top: 12px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 2px solid var(--gold);
-  background: transparent;
-  transition: all 0.2s;
-}
-
-.human-history-root .tl-event:hover::before {
-  background: var(--gold);
-  transform: scale(1.3);
+/* 281 rows: skip layout and paint for the ones off screen. */
+.human-history-root .tl-event:not(.expanded) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 76px;
 }
 
 .human-history-root .tl-event-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 18px;
-  transition: all 0.25s;
+  position: relative;
+  display: grid;
+  gap: 4px 20px;
+  padding: 14px 12px;
+  transition: background 0.2s;
 }
 
-.human-history-root .tl-event:hover .tl-event-card {
-  border-color: var(--border-hover);
+.human-history-root .tl-event:hover .tl-event-card,
+.human-history-root .tl-event.expanded .tl-event-card {
+  background: var(--bg-card);
+}
+
+.human-history-root .tl-event.expanded .tl-event-card {
+  box-shadow: inset 2px 0 0 var(--gold);
 }
 
 .human-history-root .tl-meta {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
-  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
 }
 
 .human-history-root .tl-year {
-  font-family: var(--serif);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--gold);
 }
 
-.human-history-root .tl-cat {
-  font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: 99px;
-}
-
+.human-history-root .tl-cat,
 .human-history-root .tl-region {
-  font-size: 0.75rem;
-  color: var(--parchment-dim);
-  opacity: 0.6;
+  font-size: 0.8125rem;
+  color: var(--parchment-mute);
 }
 
 .human-history-root .tl-title {
   font-family: var(--serif);
-  font-size: 1rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
   color: var(--parchment);
 }
 
 .human-history-root .tl-desc {
-  font-size: 0.875rem;
-  color: var(--parchment-dim);
+  max-width: 62ch;
   margin-top: 2px;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--parchment-dim);
 }
 
-.human-history-root .tl-event.has-detail .tl-event-card {
-  border-left: 2px solid transparent;
-  transition: border-color 0.25s;
+.human-history-root .tl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
 }
 
-.human-history-root .tl-event.has-detail:hover .tl-event-card {
-  border-left-color: var(--gold);
-}
-
-.human-history-root .tl-event.expanded .tl-event-card {
-  border-left-color: var(--gold);
-  border-color: var(--border-hover);
-  background: var(--bg-card-hover);
+.human-history-root .tl-expand-hint,
+.human-history-root .event-detail-link,
+.human-history-root .tl-actions .scholarly-btn,
+.human-history-root .tl-actions .sim-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  color: var(--parchment-dim);
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .human-history-root .tl-expand-hint {
-  display: block;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
-  font-size: 0.75rem;
   color: var(--gold);
-  opacity: 0.5;
-  margin-top: 6px;
-  transition: opacity 0.2s;
 }
 
-.human-history-root .tl-event:hover .tl-expand-hint,
-.human-history-root .tl-expand-hint:focus-visible {
-  opacity: 1;
+.human-history-root .tl-expand-hint svg {
+  transition: transform 0.2s;
 }
 
-.human-history-root .tl-has-detail-badge {
-  font-size: 0.75rem;
-  padding: 1px 6px;
-  border-radius: 99px;
-  background: color-mix(in oklab, var(--gold) 12%, transparent);
-  color: var(--gold);
-  border: 1px solid color-mix(in oklab, var(--gold) 20%, transparent);
+.human-history-root .tl-expand-hint[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.human-history-root .tl-actions > :hover {
+  color: var(--parchment);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 900px) {
+  .human-history-root .tl-event-card {
+    grid-template-columns: 9.5rem minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .human-history-root .tl-meta {
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 2px;
+  }
+
+  .human-history-root .tl-actions {
+    justify-content: flex-end;
+  }
 }
 
 .human-history-root .tl-era-intro {
-  padding: 0 0 16px 32px;
+  max-width: 68ch;
+  padding: 0 0 16px;
   font-size: 0.875rem;
   color: var(--parchment-dim);
   line-height: 1.7;
@@ -346,12 +322,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 0 0 12px 32px;
+  padding: 0 0 12px;
 }
 
 .human-history-root .region-tab {
-  font-size: 0.75rem;
-  padding: 5px 14px;
+  min-height: 36px;
+  font-size: 0.8125rem;
+  padding: 4px 14px;
   border-radius: 99px;
   border: 1px solid var(--border);
   background: transparent;
@@ -370,21 +347,21 @@
 }
 
 .human-history-root .region-tab.active {
+  border-color: var(--gold);
+  color: var(--gold);
   font-weight: 600;
 }
 
 .human-history-root .rt-count {
   font-size: 0.75rem;
-  opacity: 0.5;
   margin-left: 2px;
+  color: var(--parchment-mute);
 }
 
 /* === YEAR SCRUBBER === */
 
 .human-history-root .year-scrubber {
-  max-width: 1400px;
-  margin: 0 auto 24px;
-  padding: 0 24px;
+  margin: 0 0 12px;
 }
 
 .human-history-root .ys-track {
@@ -395,8 +372,9 @@
 
 .human-history-root .ys-seg {
   flex: 1 1 0;
-  border: 1px solid;
-  border-radius: 4px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--bg-card);
   cursor: pointer;
   transition: all 0.2s;
   display: flex;
@@ -409,8 +387,12 @@
 }
 
 .human-history-root .ys-seg:hover {
-  transform: scaleY(1.15);
-  filter: brightness(1.3);
+  border-color: var(--gold);
+}
+
+.human-history-root .ys-seg:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .human-history-root .ys-seg-label {
@@ -447,7 +429,7 @@
   max-height: 600px;
   display: flex;
   flex-direction: column;
-  margin: 0 0 16px 32px;
+  margin: 0 0 16px;
   background: var(--bg-card);
   border: 1px solid var(--border-hover);
   border-left: 3px solid var(--gold);
@@ -674,45 +656,9 @@
   cursor: pointer;
 }
 
-.human-history-root .event-detail-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.9rem;
-  background: rgba(200, 169, 81, 0.08);
-  color: var(--gold);
-  border: 1px solid rgba(200, 169, 81, 0.25);
-  border-radius: var(--radius);
-  font-size: 0.78rem;
-  font-family: var(--sans);
-  text-decoration: none;
-  transition:
-    background 0.2s,
-    border-color 0.2s;
-  margin-top: 6px;
-}
-
-.human-history-root .event-detail-link:hover {
-  background: rgba(200, 169, 81, 0.18);
-  border-color: var(--gold);
-}
-
 /* === wide-viewport overrides (moved from styles/responsive.css) === */
 
-@media (min-width: 1440px) {
-  .human-history-root .timeline-summary {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .human-history-root .timeline-summary > div {
-    padding: 16px 18px;
-  }
-
-  .human-history-root .timeline-summary strong {
-    font-size: 1.1rem;
-  }
-
+@media (min-width: 1200px) {
   .human-history-root .timeline-tools {
     justify-content: space-between;
   }
@@ -721,16 +667,11 @@
     max-width: 520px;
   }
 
-  .human-history-root .year-scrubber {
-    padding: 0;
-  }
-
   .human-history-root .timeline-era-section {
     display: grid;
-    grid-template-columns: 340px 1fr;
+    grid-template-columns: 260px minmax(0, 1fr);
     grid-template-rows: auto auto 1fr;
-    gap: 0 32px;
-    margin-bottom: 56px;
+    gap: 0 40px;
   }
 
   .human-history-root .timeline-era-head {
@@ -740,54 +681,22 @@
   .human-history-root .tl-era-intro {
     grid-column: 1;
     grid-row: 2;
-    padding: 0;
   }
 
   .human-history-root .region-tabs {
     grid-column: 1;
     grid-row: 3;
-    padding: 0;
     align-self: start;
     position: sticky;
-    top: calc(var(--nav-h) + 20px);
+    top: calc(var(--nav-h) + 72px);
   }
 
   .human-history-root .timeline-track {
     grid-column: 2;
     grid-row: 2 / 4;
-    padding-left: 36px;
-    border-left: 1px solid var(--border);
-  }
-
-  .human-history-root .tl-event-card {
-    padding: 18px 22px;
-  }
-
-  .human-history-root .tl-title {
-    font-size: 1.1rem;
-  }
-
-  .human-history-root .paginated-card {
-    margin: 0 0 20px 0;
-    height: 50vh;
   }
 
   .human-history-root .pc-content {
-    max-width: 1000px;
-  }
-}
-
-@media (min-width: 1920px) {
-  .human-history-root .timeline-era-head .era-icon {
-    width: 52px;
-    height: 52px;
-    font-size: 1.5rem;
-  }
-
-  .human-history-root .timeline-era-section {
-    grid-template-columns: 380px 1fr;
-    margin-bottom: 64px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 40px;
+    max-width: 760px;
   }
 }

@@ -1,11 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight } from "./icons";
+import { usePathname } from "next/navigation";
+import { cn } from "@/subjects/physics/lib/cn";
 import { useTierCard } from "./TierRouteProvider";
 import { getTierExperiment, getExperimentHref } from "@/subjects/physics/lib/experiments";
-import { getSectionConfig } from "@/subjects/physics/lib/section";
+import { getSectionConfig, getSectionRoute } from "@/subjects/physics/lib/section";
+import { getViewMode } from "@/subjects/physics/lib/tier";
 import { useUiStore } from "@/subjects/physics/store/useUiStore";
 import { useUniverseStore } from "@/subjects/physics/store/useUniverseStore";
 
@@ -16,7 +17,7 @@ import { useUniverseStore } from "@/subjects/physics/store/useUniverseStore";
  * Suspense boundary (React streams a boundary of this size as a hidden segment
  * instead of inline HTML).
  */
-export function SubjectCard() {
+export function SubjectCard({ className }: { className?: string }) {
   const tier = useUniverseStore((state) => state.currentTier);
   const section = useUniverseStore((state) => state.section);
   const openPanel = useUiStore((state) => state.openPanel);
@@ -24,111 +25,69 @@ export function SubjectCard() {
   const meta = cfg.tiers[tier] ?? cfg.tiers[cfg.defaultTier]!;
   const content = useTierCard(tier);
   const experiment = getTierExperiment(tier);
-
-  const hasAtlas = content !== null;
+  const otherView = getViewMode(usePathname() ?? "") === "3d" ? "handwritten" : "3d";
 
   return (
-    <motion.section
-      key={tier}
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay: 0.28, ease: [0.22, 0.61, 0.36, 1] }}
-      className="pointer-events-auto w-full max-w-md"
-    >
-      <div className="border-fg-disabled/35 bg-bg-deep/55 relative overflow-hidden border backdrop-blur-md">
-        {/* corner ticks for the engineering-drawing feel */}
-        <CornerTicks />
-
-        <div className="flex flex-col gap-2 p-4 md:gap-3 md:p-5">
-          <div className="text-fg-muted hidden items-baseline gap-2 font-mono text-[10px] tracking-[0.32em] uppercase md:flex">
-            <span>tier · {meta.id}</span>
-            <span aria-hidden className="text-fg-disabled">
-              /
-            </span>
-            <span data-num>{meta.unit}</span>
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <h1 className="font-display text-fg-primary text-2xl leading-[1.02] tracking-tight md:text-4xl">
-              {content?.name.latin ?? meta.label}
-            </h1>
-            <p className="text-fg-secondary text-sm tracking-wide">
-              {content?.name.primary ?? meta.shortLabel}
-              {content?.tagline ? (
-                <>
-                  <span aria-hidden className="text-fg-disabled mx-2">
-                    ·
-                  </span>
-                  <span className="text-fg-muted">{content.tagline}</span>
-                </>
-              ) : null}
-            </p>
-          </div>
-
-          {content?.whisper ? (
-            <p className="text-fg-secondary mt-1 hidden text-[13px] leading-relaxed italic md:block">
-              「{content.whisper}」
-            </p>
-          ) : null}
-
-          {content ? (
-            <ul className="mt-2 hidden flex-wrap gap-x-5 gap-y-2 md:flex">
-              {content.dataCards.map((card) => (
-                <li key={card.label} className="flex flex-col">
-                  <span className="text-fg-muted font-mono text-[10px] tracking-[0.2em] uppercase">
-                    {card.label}
-                  </span>
-                  <span data-num className="text-fg-primary font-mono text-[13px] tracking-tight">
-                    {card.value}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-
-          <div className="border-fg-disabled/30 mt-2 flex items-center justify-between border-t pt-3 md:mt-4 md:pt-4">
-            {experiment ? (
-              <Link
-                prefetch={false}
-                href={getExperimentHref(experiment.id)}
-                className="text-accent-cool hover:text-fg-primary focus-visible:outline-accent-cool inline-flex min-h-8 items-center gap-1 text-xs focus-visible:outline-2 focus-visible:outline-offset-2"
-              >
-                {experiment.title}
-                <ArrowUpRight className="h-3 w-3" />
-              </Link>
-            ) : (
-              <span className="text-fg-muted font-mono text-[10px] tracking-[0.28em] uppercase">
-                <span className="md:hidden">{hasAtlas ? "图册" : "待补充"}</span>
-                <span className="hidden md:inline">
-                  {hasAtlas ? "atlas entry · 中文" : "atlas pending"}
-                </span>
-              </span>
-            )}
-            <button
-              type="button"
-              data-open-atlas
-              data-atlas-tier={tier}
-              disabled={!hasAtlas}
-              onClick={() => hasAtlas && openPanel(tier)}
-              className="ease-product text-fg-secondary hover:text-fg-primary group inline-flex shrink-0 items-center gap-2 font-mono text-[11px] tracking-[0.24em] whitespace-nowrap uppercase transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              open atlas
-              <ArrowUpRight className="ease-product h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
-          </div>
-        </div>
+    <section className={cn("pointer-events-auto flex flex-col gap-3", className)}>
+      <div>
+        <h1 className="font-display text-fg-primary text-2xl leading-tight font-semibold md:text-[1.75rem]">
+          {content?.name.primary ?? meta.shortLabel}
+        </h1>
+        <p lang="en" className="text-fg-muted mt-0.5 text-sm">
+          {content?.name.latin ?? meta.label}
+        </p>
       </div>
-    </motion.section>
-  );
-}
 
-function CornerTicks() {
-  return (
-    <>
-      <span className="border-fg-secondary absolute top-0 left-0 h-3 w-3 border-t border-l" />
-      <span className="border-fg-secondary absolute top-0 right-0 h-3 w-3 border-t border-r" />
-      <span className="border-fg-secondary absolute bottom-0 left-0 h-3 w-3 border-b border-l" />
-      <span className="border-fg-secondary absolute right-0 bottom-0 h-3 w-3 border-r border-b" />
-    </>
+      {content?.tagline && <p className="text-fg-secondary text-sm">{content.tagline}</p>}
+      {content?.whisper && (
+        <p className="text-fg-secondary hidden text-sm leading-relaxed md:block">
+          {content.whisper}
+        </p>
+      )}
+
+      {content && content.dataCards.length > 0 && (
+        <dl className="border-fg-disabled/30 hidden border-y py-2 md:block">
+          {content.dataCards.map((card) => (
+            <div key={card.label} className="flex items-baseline justify-between gap-4 py-1">
+              <dt className="text-fg-muted shrink-0 text-sm">{card.label}</dt>
+              <dd data-num className="text-fg-primary text-right text-sm">
+                {card.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      <div className="flex flex-wrap items-center gap-x-5">
+        <button
+          type="button"
+          data-open-atlas
+          data-atlas-tier={tier}
+          disabled={!content}
+          onClick={() => openPanel(tier)}
+          className="border-fg-secondary text-fg-primary hover:border-accent-warm min-h-11 border px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          展开讲解
+        </button>
+        {section === "universe" && (
+          <Link
+            prefetch={false}
+            href={getSectionRoute("universe", tier, otherView)}
+            className="text-fg-secondary hover:text-fg-primary inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+          >
+            {otherView === "3d" ? "看三维模型" : "看手绘图"}
+          </Link>
+        )}
+        {experiment && (
+          <Link
+            prefetch={false}
+            href={getExperimentHref(experiment.id)}
+            className="text-fg-secondary hover:text-fg-primary inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+          >
+            动手：{experiment.title}
+          </Link>
+        )}
+      </div>
+    </section>
   );
 }

@@ -108,17 +108,25 @@ describe("human-history route data split", () => {
     const html = renderToStaticMarkup(article);
 
     expect(html).toContain('href="https://www.metmuseum.org/art/collection/search/327384"');
-    expect(html).toContain("早期谷物泥板，藏品1988.433.2");
+    expect(html).toMatch(/search\/327384"[^>]*>[^<]*1988\.433\.2<\/a>/);
+  });
+
+  it("draws a timeline block as a timeline, not as code", async () => {
+    const { default: Page } = await import("@/app/human-history/knowledge/[slug]/page");
+    const article = await Page({ params: Promise.resolve({ slug: "事件--二战" }) });
+    const html = renderToStaticMarkup(article);
+    expect(html).toContain('class="kit-timeline"');
+    expect(html).not.toContain("<pre");
   });
 
   it("gives repeated section titles separate anchors on the modern history overview", async () => {
     const { default: Page } = await import("@/app/human-history/knowledge/[slug]/page");
     const article = await Page({ params: Promise.resolve({ slug: "现代--概述" }) });
     const html = renderToStaticMarkup(article);
-    expect(html).toMatch(/<h3[^>]+id="两次世界大战"[^>]*>两次世界大战<\/h3>/);
-    expect(html).toMatch(/<h2[^>]+id="两次世界大战-2"[^>]*>两次世界大战<\/h2>/);
+    expect(html).toMatch(/<h2[^>]+id="两次世界大战"[^>]*>两次世界大战<\/h2>/);
+    expect(html).toMatch(/<h3[^>]+id="两次世界大战-2"[^>]*>两次世界大战<\/h3>/);
     expect(html.match(/<pre\b/g)).toHaveLength(1);
-    expect(html).toMatch(/<code>[\s\S]+?<\/code><\/pre>/);
+    expect(html).toMatch(/<pre\b[\s\S]+?<code\b[\s\S]+?<\/code>/);
   });
 
   // Read from the article itself: the date moves whenever the text is edited.

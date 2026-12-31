@@ -52,9 +52,6 @@ type SectionConfig = {
   /** Universe drills into /universe/handwritten/...; physics does not. */
   hasHandwrittenSubpath: boolean;
 
-  /** What the HUD prints in TopBar's "frame · …" position. */
-  frameLabel: string;
-
   transitionKind: (from: AnyTierId, to: AnyTierId) => TransitionKind;
   isOwnedTier: (value: string) => boolean;
 };
@@ -73,7 +70,6 @@ export const SECTIONS: Record<SectionId, SectionConfig> = {
     routePrefix: "/universe-physics/universe",
     tierRoutes: TIER_ROUTES,
     hasHandwrittenSubpath: true,
-    frameLabel: "结构示意",
     transitionKind: (from, to) =>
       universeTransitionKind(from as UniverseTierId, to as UniverseTierId),
     isOwnedTier: isUniverseTierId,
@@ -89,7 +85,6 @@ export const SECTIONS: Record<SectionId, SectionConfig> = {
     routePrefix: "/universe-physics/physics",
     tierRoutes: PHYSICS_TIER_ROUTES,
     hasHandwrittenSubpath: false,
-    frameLabel: "mks · SI",
     transitionKind: (from, to) => physicsTransitionKind(from as PhysicsTierId, to as PhysicsTierId),
     isOwnedTier: isPhysicsTierId,
   },

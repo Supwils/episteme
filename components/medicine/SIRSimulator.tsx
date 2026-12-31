@@ -94,7 +94,7 @@ export function SIRSimulator() {
     // grid + y labels (0,25,50,75,100%)
     ctx.strokeStyle = grid;
     ctx.fillStyle = label;
-    ctx.font = "10px -apple-system, system-ui, sans-serif";
+    ctx.font = "12px -apple-system, system-ui, sans-serif";
     ctx.lineWidth = 1;
     for (let p = 0; p <= 1; p += 0.25) {
       const yy = y(p);
@@ -138,8 +138,8 @@ export function SIRSimulator() {
   }, [result, herdThreshold]);
 
   return (
-    <div className="border-border-faint bg-bg-near rounded-2xl border p-5 sm:p-6">
-      <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px]">
+    <div className="border-border-faint bg-bg-near border p-5 sm:p-6">
+      <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
         <Legend color={S_COLOR} label="易感 S" />
         <Legend color={I_COLOR} label="感染 I" />
         <Legend color={R_COLOR} label="康复/免疫 R" />
@@ -149,6 +149,7 @@ export function SIRSimulator() {
       <canvas
         ref={canvasRef}
         className="w-full"
+        role="img"
         style={{ height: 320 }}
         aria-label="SIR 流行病曲线"
       />
@@ -250,7 +251,7 @@ function Slider({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 flex items-center justify-between text-[12.5px]">
+      <span className="mb-1 flex items-center justify-between text-sm">
         <span className="text-fg-secondary">{label}</span>
         <span className="text-fg-primary font-mono">{display}</span>
       </span>
@@ -263,15 +264,15 @@ function Slider({
         onChange={(e) => onChange(parseFloat(e.target.value))}
         className="w-full accent-[#d9544d]"
       />
-      <span className="text-fg-muted mt-1 block text-[10.5px] leading-snug">{hint}</span>
+      <span className="text-fg-muted mt-1 block text-[13px] leading-snug">{hint}</span>
     </label>
   );
 }
 
 function Metric({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="border-border-faint bg-bg-elevated rounded-lg border px-3 py-2.5">
-      <div className="text-fg-muted text-[10.5px] tracking-wide">{label}</div>
+    <div className="border-border-faint border-t pt-2.5">
+      <div className="text-fg-muted text-sm">{label}</div>
       <div className="text-fg-primary text-lg font-semibold">{value}</div>
       <div className="text-fg-muted text-xs leading-snug">{sub}</div>
     </div>

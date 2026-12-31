@@ -136,7 +136,7 @@ export function DetailPanel({
           >
             <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}>
               <span
-                className="inline-flex w-fit items-center rounded-full px-2.5 py-1 font-mono text-xs font-medium tracking-[0.15em] uppercase"
+                className="inline-flex w-fit items-center rounded-full px-2.5 py-1 text-xs font-medium"
                 style={{ background: `${color}20`, color, border: `1px solid ${color}40` }}
               >
                 {NODE_TYPE_LABELS[node.type]}
@@ -222,9 +222,7 @@ export function DetailPanel({
                 variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
               >
                 <div className="border-border-faint border-t pt-4">
-                  <h3 className="text-fg-muted mb-3 font-mono text-xs tracking-[0.3em] uppercase">
-                    关联节点
-                  </h3>
+                  <h3 className="text-fg-muted mb-3 text-xs">关联节点</h3>
                   <div className="flex flex-col gap-1">
                     {connectedNodes.map((connected) => {
                       const edge = findEdge(connected.id);
@@ -246,7 +244,7 @@ export function DetailPanel({
                               {connected.label}
                             </span>
                             {edge?.label && (
-                              <span className="text-fg-muted mt-0.5 block text-[11px]">
+                              <span className="text-fg-muted mt-0.5 block text-xs">
                                 {edge.label}
                               </span>
                             )}

@@ -19,8 +19,8 @@ export function SectionAwareFooter({ brandMark }: { brandMark?: React.ReactNode 
   if (inSection) return null;
 
   return (
-    <footer className="bg-bg-base border-border-subtle border-t px-4 pt-10 pb-6 sm:px-6">
-      <div className="mx-auto max-w-[1400px]">
+    <footer className="bg-bg-base border-border-subtle border-t pt-10 pb-6">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
         <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,3fr)_minmax(0,1fr)]">
           <FooterBrand mark={brandMark}>
             各门学科的文章、图谱和互动实验，写给想把一件事弄明白的人。

@@ -1,7 +1,7 @@
 "use client";
 
 import content from "@/content/universe-physics/cosmos/T4";
-import { hash01, projectForTier } from "@/subjects/physics/lib/handwritten-coords";
+import { cos, sin, hash01, projectForTier } from "@/subjects/physics/lib/handwritten-coords";
 import { Cartouche } from "../shared/Cartouche";
 import { HandwrittenLabel } from "../shared/HandwrittenLabel";
 import { HandwrittenMarker } from "../shared/HandwrittenMarker";
@@ -23,8 +23,8 @@ function armPath(offset: number, radius = 360): string {
     const t = i / (SAMPLES - 1);
     const theta = offset + t * 4.8;
     const r = 28 + t * (radius - 28);
-    const x = Math.cos(theta) * r;
-    const y = Math.sin(theta) * r;
+    const x = cos(theta) * r;
+    const y = sin(theta) * r;
     pts.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`);
   }
   return pts.join(" ");
@@ -42,10 +42,10 @@ export function Tier4HwScene() {
     const arm = ARMS[i % ARMS.length]!;
     const armOff = arm.offset + ((r - 28) / 360) * 4.8;
     const aDelta = a - armOff;
-    const closeness = Math.exp(-((aDelta % (Math.PI * 2)) ** 2) * 4);
+    const closeness = Number(Math.exp(-((aDelta % (Math.PI * 2)) ** 2) * 4).toFixed(4));
     return {
-      x: Math.cos(a) * r,
-      y: Math.sin(a) * r,
+      x: cos(a) * r,
+      y: sin(a) * r,
       opacity: 0.2 + closeness * 0.5,
       r: 0.4 + closeness * 0.6,
     };
@@ -153,10 +153,10 @@ export function Tier4HwScene() {
           return (
             <line
               key={i}
-              x1={Math.cos(a) * 22}
-              y1={Math.sin(a) * 22}
-              x2={Math.cos(a) * (42 + (i % 2) * 10)}
-              y2={Math.sin(a) * (42 + (i % 2) * 10)}
+              x1={cos(a) * 22}
+              y1={sin(a) * 22}
+              x2={cos(a) * (42 + (i % 2) * 10)}
+              y2={sin(a) * (42 + (i % 2) * 10)}
               stroke="var(--hw-gold)"
               strokeWidth={0.55}
               opacity={0.6}

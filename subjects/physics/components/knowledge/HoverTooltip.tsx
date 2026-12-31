@@ -46,7 +46,7 @@ export function HoverTooltip() {
                 </h3>
               </div>
 
-              <p className="text-fg-secondary text-[11px] tracking-wide">{marker.name.primary}</p>
+              <p className="text-fg-secondary text-xs tracking-wide">{marker.name.primary}</p>
 
               <p className="text-fg-muted text-[12px] leading-relaxed">{marker.description}</p>
 
@@ -58,10 +58,8 @@ export function HoverTooltip() {
                       const meta = getSectionConfig(tierSection(link.tier)).tiers[link.tier];
                       return (
                         <li key={d.label} className="flex flex-col">
-                          <span className="text-fg-disabled font-mono text-[9px] tracking-[0.2em] uppercase">
-                            {d.label}
-                          </span>
-                          <span className="flex items-baseline gap-1.5 font-mono text-[11px] tracking-tight">
+                          <span className="text-fg-disabled text-xs">{d.label}</span>
+                          <span className="flex items-baseline gap-1.5 font-mono text-xs tracking-tight">
                             <span className="text-accent-cool inline-block">→</span>
                             <span data-num className="text-accent-cool">
                               {link.tier}
@@ -73,13 +71,8 @@ export function HoverTooltip() {
                     }
                     return (
                       <li key={d.label} className="flex flex-col">
-                        <span className="text-fg-disabled font-mono text-[9px] tracking-[0.2em] uppercase">
-                          {d.label}
-                        </span>
-                        <span
-                          data-num
-                          className="text-fg-primary font-mono text-[11px] tracking-tight"
-                        >
+                        <span className="text-fg-disabled text-xs">{d.label}</span>
+                        <span data-num className="text-fg-primary font-mono text-xs tracking-tight">
                           {d.value}
                         </span>
                       </li>
@@ -88,9 +81,7 @@ export function HoverTooltip() {
                 </ul>
               ) : null}
               {marker.data?.some((d) => parseCrossLink(d.value)) ? (
-                <p className="text-fg-disabled mt-1 font-mono text-[9px] tracking-[0.22em] uppercase">
-                  click marker · 打开 atlas 跳转
-                </p>
+                <p className="text-fg-disabled mt-1 text-xs">点击查看讲解</p>
               ) : null}
             </div>
           </div>

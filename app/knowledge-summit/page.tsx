@@ -25,7 +25,11 @@ export default function KnowledgeSummitPage() {
           全站文章堆成了一座山：二十二个学科围成一圈，越往山顶，内容越深。每个点是一篇文章，拖动可以转动，点一下就能打开。
         </p>
         <p>
-          想看文章之间怎样互相联系，可以打开<Link href="/knowledge-graph">知识图谱</Link>。
+          想看文章之间怎样互相联系，可以打开
+          <Link href="/knowledge-graph" className="underline underline-offset-4">
+            知识图谱
+          </Link>
+          。
         </p>
       </header>
       <SummitStage revision={summitRevision}>

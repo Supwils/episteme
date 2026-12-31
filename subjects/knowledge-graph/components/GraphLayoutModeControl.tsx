@@ -32,7 +32,7 @@ export function GraphLayoutModeControl({
             aria-pressed={active}
             onClick={() => onChange(mode.id)}
             className={clsx(
-              "border-border-faint min-w-10 border-r px-1.5 text-[11px] transition-colors last:border-r-0 sm:min-w-11 sm:px-2",
+              "border-border-faint min-w-10 border-r px-1.5 text-xs transition-colors last:border-r-0 sm:min-w-11 sm:px-2",
               active
                 ? "bg-fg-primary text-bg-base"
                 : "text-fg-muted hover:text-fg-primary/65 hover:bg-[var(--input-bg)]"

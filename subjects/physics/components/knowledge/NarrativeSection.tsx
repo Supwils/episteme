@@ -15,10 +15,7 @@ export function NarrativeSection({ section, index, id }: Props) {
       className="border-fg-disabled/25 flex scroll-mt-16 flex-col gap-3 border-t pt-6"
     >
       <header className="flex items-baseline gap-3">
-        <span
-          data-num
-          className="text-accent-warm/80 font-mono text-[11px] tracking-[0.32em] uppercase"
-        >
+        <span data-num className="text-accent-warm/80 text-xs">
           §{String(index + 1).padStart(2, "0")}
         </span>
         <h3 className="font-display text-fg-primary text-2xl leading-tight md:text-3xl">

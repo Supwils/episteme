@@ -1,7 +1,7 @@
 "use client";
 
 import content from "@/content/universe-physics/cosmos/T1";
-import { hash01, projectForTier } from "@/subjects/physics/lib/handwritten-coords";
+import { cos, sin, hash01, projectForTier } from "@/subjects/physics/lib/handwritten-coords";
 import { Cartouche } from "../shared/Cartouche";
 import { HandwrittenLabel } from "../shared/HandwrittenLabel";
 import { HandwrittenMarker } from "../shared/HandwrittenMarker";
@@ -19,8 +19,8 @@ function buildNodes(): Node[] {
     const a = hash01(i * 3.1 + 0.5) * Math.PI * 2;
     const r = (0.25 + hash01(i * 7.3 + 1.7) * 0.75) * RADIUS;
     nodes.push({
-      x: Math.cos(a) * r,
-      y: Math.sin(a) * r,
+      x: cos(a) * r,
+      y: sin(a) * r,
       weight: 0.5 + hash01(i * 11.7 + 2.3) * 1.5,
     });
   }

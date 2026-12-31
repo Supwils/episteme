@@ -11,10 +11,10 @@ export function DataCard({ card, className }: Props) {
     <article
       className={cn(
         "border-fg-disabled/30 hover:border-fg-secondary/60 group ease-product relative flex flex-col gap-1 border p-3.5 transition-colors duration-300",
-        className,
+        className
       )}
     >
-      <div className="text-fg-muted flex items-baseline justify-between gap-2 font-mono text-[12px] tracking-[0.22em] uppercase">
+      <div className="text-fg-muted flex items-baseline justify-between gap-2 text-[12px]">
         <span>{card.label}</span>
         {card.latinLabel ? (
           <span className="text-fg-disabled normal-case italic">{card.latinLabel}</span>

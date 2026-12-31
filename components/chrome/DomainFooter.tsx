@@ -23,9 +23,9 @@ export function DomainFooter({ subject }: { subject: string }) {
   return (
     <footer
       data-domain-footer
-      className="border-border-subtle print-hidden mt-16 border-t px-4 pt-10 pb-6 sm:px-6"
+      className="border-border-subtle print-hidden mt-16 border-t pt-10 pb-6"
     >
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
         <div className="grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1.6fr)]">
           <div className="max-lg:col-span-2">
             <FooterBrand mark={<BrandSeal size={28} />}>

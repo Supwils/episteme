@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 // Mol* (molstar) is a multi-MB WebGL library. To keep it entirely OUT of our
@@ -108,13 +109,14 @@ function loadMolstarStyles(): Promise<void> {
   return ready;
 }
 
+/** Structures with a still of this same Mol* view, shown before the download. */
+const POSTERS = new Set(["1BNA", "1EMA", "1HHO", "1IGT", "1LYZ", "1MBN", "4INS", "6VSB"]);
+
 export type MoleculeViewerProps = {
   /** RCSB PDB id, e.g. "1ZNI" (insulin). */
   pdbId: string;
   /** Display name shown on the placeholder, e.g. "胰岛素". */
   title: string;
-  /** Optional accent hex for the activate button. */
-  accent?: string;
   /** Viewer height in px (default 360). */
   height?: number;
 };
@@ -126,12 +128,7 @@ function disposeViewer(viewer: MolstarViewer | null): void {
   else viewer?.dispose?.();
 }
 
-export function MoleculeViewer({
-  pdbId,
-  title,
-  accent = "#5fb3a3",
-  height = 360,
-}: MoleculeViewerProps) {
+export function MoleculeViewer({ pdbId, title, height = 360 }: MoleculeViewerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<MolstarViewer | null>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -209,26 +206,33 @@ export function MoleculeViewer({
   }, [activate, pdbId]);
 
   return (
-    <figure className="my-6 overflow-hidden border border-white/10 bg-[#0b0b12]">
+    <figure className="border-border-subtle my-6 overflow-hidden border bg-[#fcfbf9]">
       <div className="relative w-full" style={{ height }}>
         <div
           ref={containerRef}
           className="absolute inset-0"
+          role="group"
           aria-label={`${title} 的三维分子结构`}
         />
 
         {status !== "ready" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-            <div className="text-sm text-white/70">
-              <span className="font-semibold text-white/90">{title}</span>
-              <span className="ml-2 text-xs text-white/55">PDB {pdbId}</span>
-            </div>
-            <div role="status" className={status === "idle" ? "sr-only" : "text-sm text-white/60"}>
+          <div className="absolute inset-0 flex flex-col items-center justify-end gap-3 p-4 text-center text-[#1e2638]">
+            {POSTERS.has(pdbId) && (
+              <Image
+                src={`/molecule-posters/${pdbId}.webp`}
+                alt={`${title}的三维结构`}
+                width={520}
+                height={520}
+                unoptimized
+                className="min-h-0 w-auto flex-1 object-contain"
+              />
+            )}
+            <div role="status" className={status === "idle" ? "sr-only" : "text-sm"}>
               {status === "loading" && (
                 <div className="flex items-center gap-2">
                   <span
                     aria-hidden="true"
-                    className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/20 border-t-white/70"
+                    className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#1e2638]/20 border-t-[#1e2638]"
                   />
                   正在从 RCSB 蛋白质数据库加载真实结构…
                 </div>
@@ -241,7 +245,6 @@ export function MoleculeViewer({
                     target="_blank"
                     rel="noopener noreferrer"
                     className="underline"
-                    style={{ color: `color-mix(in oklab, ${accent} 78%, #f5f2ea)` }}
                   >
                     RCSB PDB
                   </a>{" "}
@@ -254,15 +257,14 @@ export function MoleculeViewer({
               data-script-only
               aria-disabled={status === "loading" || undefined}
               onClick={activate}
-              className="min-h-11 rounded px-4 text-sm font-semibold text-white aria-disabled:cursor-wait aria-disabled:opacity-60"
-              style={{ background: `color-mix(in oklab, ${accent} 74%, #000)` }}
+              className="min-h-11 border border-[#1e2638] px-4 text-sm font-semibold transition-colors hover:bg-[#1e2638] hover:text-white aria-disabled:cursor-wait aria-disabled:opacity-60"
             >
               {status === "error" ? "重试" : "查看 3D 结构"}
             </button>
           </div>
         )}
       </div>
-      <figcaption className="border-t border-white/10 px-4 py-2 text-xs text-white/55">
+      <figcaption className="bg-bg-panel border-border-subtle text-fg-muted border-t px-4 py-2 text-xs">
         实验测定的三维结构 · 数据来自{" "}
         <a href={`https://www.rcsb.org/structure/${pdbId}`} className="underline">
           RCSB Protein Data Bank（PDB {pdbId}）

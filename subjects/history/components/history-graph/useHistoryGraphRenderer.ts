@@ -4,7 +4,7 @@ import { useEffect, useCallback, useRef } from "react";
 import { ForceLayout, GraphRenderer, animateEntrance } from "@/lib/graph-engine";
 import type { LayoutNode, LayoutEdge, RenderNode, RenderEdge } from "@/lib/graph-engine";
 import type { HistoryGraphState } from "./useHistoryGraphState";
-import { NODE_RADIUS, NODE_COLORS, EDGE_COLORS, EDGE_WIDTHS } from "./constants";
+import { HISTORY_LAYOUT, NODE_RADIUS, NODE_COLORS, EDGE_COLORS, EDGE_WIDTHS } from "./constants";
 
 export function useHistoryGraphRenderer(
   state: HistoryGraphState,
@@ -281,15 +281,7 @@ export function useHistoryGraphRenderer(
     };
 
     const runSync = () => {
-      const layout = new ForceLayout(layoutNodes, layoutEdges, {
-        repulsionStrength: 600,
-        attractionStrength: 0.008,
-        centerGravity: 0.08,
-        domainClusterStrength: 0.2,
-        damping: 0.88,
-        minDistance: 25,
-        maxIterations: 300,
-      });
+      const layout = new ForceLayout(layoutNodes, layoutEdges, HISTORY_LAYOUT);
       layoutRef.current = layout;
       layout.runToStability();
       initRenderer(layout.getPositions());
@@ -323,6 +315,7 @@ export function useHistoryGraphRenderer(
           type: "run",
           nodes: layoutNodes,
           edges: layoutEdges,
+          config: HISTORY_LAYOUT,
         });
       } catch {
         runSync();

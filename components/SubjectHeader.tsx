@@ -157,7 +157,7 @@ export function SubjectHeader({
                   href={item.href}
                   ref={current ? activeRef : undefined}
                   aria-current={current}
-                  className={`relative shrink-0 rounded-full px-3 py-1.5 text-[13px] whitespace-nowrap transition-colors ${
+                  className={`relative flex min-h-9 shrink-0 items-center rounded-full px-3 text-[13px] whitespace-nowrap transition-colors max-lg:min-h-11 ${
                     current ? "font-medium" : "text-fg-secondary hover:text-fg-primary"
                   }`}
                   // Mix toward the theme's foreground so both themes keep the

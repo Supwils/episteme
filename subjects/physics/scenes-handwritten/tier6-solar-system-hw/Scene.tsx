@@ -1,7 +1,7 @@
 "use client";
 
 import content from "@/content/universe-physics/cosmos/T6";
-import { hash01 } from "@/subjects/physics/lib/handwritten-coords";
+import { cos, sin, hash01 } from "@/subjects/physics/lib/handwritten-coords";
 import { Cartouche } from "../shared/Cartouche";
 import { HandwrittenLabel } from "../shared/HandwrittenLabel";
 import { HandwrittenMarker } from "../shared/HandwrittenMarker";
@@ -40,7 +40,7 @@ const ORBITAL_MAX_AU = 70;
 
 function auToRadius(au: number): number {
   // log warp keeps inner planets readable while still placing Neptune within the disc
-  return 60 + 280 * (Math.log(1 + au) / Math.log(1 + ORBITAL_MAX_AU));
+  return Number((60 + 280 * (Math.log(1 + au) / Math.log(1 + ORBITAL_MAX_AU))).toFixed(3));
 }
 
 export function Tier6HwScene() {
@@ -49,13 +49,13 @@ export function Tier6HwScene() {
   const planetPositions = PLANETS.map((p, i) => {
     const angle = hash01(i * 13.7 + 3) * Math.PI * 2;
     const r = auToRadius(p.au);
-    return { ...p, x: Math.cos(angle) * r, y: Math.sin(angle) * r, orbitR: r, angle };
+    return { ...p, x: cos(angle) * r, y: sin(angle) * r, orbitR: r, angle };
   });
 
   const dwarfPositions = DWARFS.map((d, i) => {
     const angle = hash01(i * 23.1 + 7) * Math.PI * 2;
     const r = auToRadius(d.au);
-    return { ...d, x: Math.cos(angle) * r, y: Math.sin(angle) * r, orbitR: r, angle };
+    return { ...d, x: cos(angle) * r, y: sin(angle) * r, orbitR: r, angle };
   });
 
   const jupiter = planetPositions.find((body) => body.id === "jupiter")!;
@@ -103,10 +103,10 @@ export function Tier6HwScene() {
         return (
           <line
             key={i}
-            x1={Math.cos(a) * r0}
-            y1={Math.sin(a) * r0}
-            x2={Math.cos(a) * r1}
-            y2={Math.sin(a) * r1}
+            x1={cos(a) * r0}
+            y1={sin(a) * r0}
+            x2={cos(a) * r1}
+            y2={sin(a) * r1}
             stroke="var(--hw-ink-soft)"
             strokeWidth={0.6}
           />
@@ -148,8 +148,8 @@ export function Tier6HwScene() {
         return (
           <circle
             key={`ab-${i}`}
-            cx={Math.cos(a) * r}
-            cy={Math.sin(a) * r}
+            cx={cos(a) * r}
+            cy={sin(a) * r}
             r={0.7}
             fill="var(--hw-ink-soft)"
             opacity={0.5}
@@ -164,8 +164,8 @@ export function Tier6HwScene() {
         return (
           <circle
             key={`kb-${i}`}
-            cx={Math.cos(a) * r}
-            cy={Math.sin(a) * r}
+            cx={cos(a) * r}
+            cy={sin(a) * r}
             r={0.6}
             fill="var(--hw-ink-soft)"
             opacity={0.4}
@@ -229,10 +229,10 @@ export function Tier6HwScene() {
           return (
             <line
               key={i}
-              x1={Math.cos(a) * 18}
-              y1={Math.sin(a) * 18}
-              x2={Math.cos(a) * (18 + len)}
-              y2={Math.sin(a) * (18 + len)}
+              x1={cos(a) * 18}
+              y1={sin(a) * 18}
+              x2={cos(a) * (18 + len)}
+              y2={sin(a) * (18 + len)}
               stroke="var(--hw-gold)"
               strokeWidth={0.6}
               opacity={0.7}

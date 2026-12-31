@@ -121,13 +121,6 @@ export const MOLECULES: Molecule[] = [
   },
 ];
 
-export const MOLECULE_DOMAIN_ACCENT: Record<Molecule["domain"], string> = {
-  medicine: "#d9544d",
-  "life-science": "#5b9e52",
-  physics: "#6a6fd0",
-  chemistry: "#e08a3c",
-};
-
 export const MOLECULE_DOMAIN_LABEL: Record<Molecule["domain"], string> = {
   medicine: "医学",
   "life-science": "生命科学",

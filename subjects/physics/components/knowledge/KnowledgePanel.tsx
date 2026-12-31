@@ -139,7 +139,7 @@ function KnowledgePanelBody({
             ref={panelRef}
             role="dialog"
             aria-modal="true"
-            aria-label={marker ? `${marker.name.primary}详情` : `${meta.tierLabel} knowledge atlas`}
+            aria-label={marker ? `${marker.name.primary}详情` : `${meta.tierLabel}讲解`}
             className="bg-bg-deep/80 border-fg-disabled/30 fixed top-0 right-0 z-50 flex h-full w-full max-w-[480px] flex-col border-l shadow-[0_0_60px_rgba(0,0,0,0.45)] backdrop-blur-xl"
             initial={{ x: "102%" }}
             animate={{ x: 0 }}
@@ -220,7 +220,7 @@ function sectionMetaForTier(tier: AnyTierId): { tierLabel: string; tierUnit: str
   const cfg = SECTIONS[sectionId];
   const meta = cfg.tiers[tier];
   if (!meta) return null;
-  return { tierLabel: meta.label, tierUnit: meta.unit };
+  return { tierLabel: meta.shortLabel, tierUnit: meta.unit };
 }
 
 function PanelHeader({
@@ -236,7 +236,7 @@ function PanelHeader({
 }) {
   return (
     <header className="border-fg-disabled/25 bg-bg-deep/70 sticky top-0 z-10 flex items-center justify-between border-b px-7 py-4 backdrop-blur-md">
-      <div className="text-fg-muted flex items-baseline gap-3 font-mono text-[10px] tracking-[0.3em] uppercase">
+      <div className="text-fg-muted flex items-baseline gap-3 text-xs">
         <span className="text-fg-primary">{tier}</span>
         <span className="text-fg-disabled">/</span>
         <span>{tierLabel}</span>
@@ -245,8 +245,8 @@ function PanelHeader({
         type="button"
         ref={closeButtonRef}
         onClick={onClose}
-        aria-label="Close knowledge atlas"
-        className="border-fg-disabled/40 text-fg-secondary hover:border-fg-secondary hover:text-fg-primary ease-product flex h-7 w-7 items-center justify-center border transition-colors duration-200"
+        aria-label="关闭讲解"
+        className="border-fg-disabled/40 text-fg-secondary hover:border-fg-secondary hover:text-fg-primary ease-product flex h-10 w-10 items-center justify-center border transition-colors duration-200"
       >
         <Close className="h-3 w-3" />
       </button>
@@ -257,14 +257,11 @@ function PanelHeader({
 function Hero({ tier, content }: { tier: AnyTierId; content: TierContent }) {
   return (
     <div className="flex flex-col gap-3">
-      <span className="text-accent-cool/80 font-mono text-[10px] tracking-[0.3em] uppercase">
-        atlas entry
-      </span>
       <h2 className="font-display text-fg-primary text-4xl leading-[1.04] tracking-tight md:text-5xl">
-        {content.name.latin}
+        {content.name.primary}
       </h2>
       <p className="text-fg-secondary text-base tracking-wide">
-        {content.name.primary}
+        <span lang="en">{content.name.latin}</span>
         <span aria-hidden className="text-fg-disabled mx-2">
           ·
         </span>
@@ -279,7 +276,7 @@ function Hero({ tier, content }: { tier: AnyTierId; content: TierContent }) {
       {isUniverseTierId(tier) ? (
         <Link
           href={`/cosmology/universe/${TIER_ROUTES[tier]}`}
-          className="border-accent-cool/30 bg-accent-cool/[0.06] text-fg-secondary hover:bg-accent-cool/[0.12] hover:text-fg-primary ease-product mt-3 inline-flex w-fit items-center gap-2 border px-3 py-1.5 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors duration-200"
+          className="border-accent-cool/30 bg-accent-cool/[0.06] text-fg-secondary hover:bg-accent-cool/[0.12] hover:text-fg-primary ease-product mt-3 inline-flex w-fit items-center gap-2 border px-3 py-1.5 text-xs transition-colors duration-200"
         >
           阅读此尺度的图文详解 →
         </Link>
@@ -298,7 +295,7 @@ function Footer({
   tierUnit: string;
 }) {
   return (
-    <footer className="border-fg-disabled/25 text-fg-muted flex items-baseline justify-between border-t pt-5 font-mono text-[10px] tracking-[0.22em] uppercase">
+    <footer className="border-fg-disabled/25 text-fg-muted flex items-baseline justify-between border-t pt-5 text-xs">
       <span>tier · {tier}</span>
       <span data-num>scale · {tierUnit}</span>
       <span>esc · close</span>

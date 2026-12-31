@@ -74,7 +74,7 @@ export default function PhilosophyTimelineClient() {
 
       {groups.map(({ era, events }) => (
         <section key={era} className="mb-12">
-          <div className="border-border-subtle mb-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b pb-3">
+          <div className="border-border-subtle flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b pb-3">
             <h2 className="font-display text-fg-primary text-xl font-semibold">
               {ERA_LABELS[era]}
             </h2>
@@ -82,12 +82,11 @@ export default function PhilosophyTimelineClient() {
               {ERA_RANGES[era]} · {events.length} 件
             </span>
           </div>
-          <ol className="before:bg-border-strong relative mx-auto max-w-4xl list-none p-0 before:absolute before:inset-y-0 before:left-4 before:w-px md:before:left-1/2">
-            {events.map((event, index) => (
+          <ol className="list-none p-0">
+            {events.map((event) => (
               <TimelineCard
                 key={`${event.year}-${event.title}`}
                 event={event}
-                side={index % 2 === 0 ? "left" : "right"}
                 onFigureClick={toggleFigure}
                 activeFigure={activeFigure}
               />

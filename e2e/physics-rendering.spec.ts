@@ -56,7 +56,7 @@ for (const [slug, tier] of [
     expect(pixels.litRatio).toBeGreaterThan(0.005);
     expect(pixels.whiteRatio).toBeLessThan(0.25);
     expect(graphicsErrors).toEqual([]);
-    await page.getByRole("button", { name: "open atlas", exact: true }).click();
+    await page.getByRole("button", { name: "展开讲解", exact: true }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
   });
 }
@@ -90,9 +90,7 @@ test("tier shortcuts wait for marker details to close and leave the next atlas u
   await expect(page.getByRole("dialog")).toBeHidden();
   await expect(page.getByRole("status")).toContainText("T5");
   await page.keyboard.press("o");
-  await expect(
-    page.getByRole("dialog", { name: "Stellar Neighborhood knowledge atlas", exact: true })
-  ).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "恒星邻域讲解", exact: true })).toBeVisible();
 });
 
 test("3D scene markers open the same verified details", async ({ page }) => {
@@ -126,7 +124,7 @@ test("atlas scenes and tier controls fit below the subject navigation", async ({
     );
     if (page.viewportSize()!.width < 768) {
       const picker = await page
-        .getByRole("navigation", { name: "Tier picker", exact: true })
+        .getByRole("navigation", { name: /^选择(尺度|主题)$/ })
         .boundingBox();
       expect(picker).not.toBeNull();
       expect(picker!.y + picker!.height).toBeLessThanOrEqual(height);

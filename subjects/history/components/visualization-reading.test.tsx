@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import MapPage from "@/app/human-history/map/page";
-import { showScenePanel } from "./atlas/atlas-ui";
+import { HistoryAtlas } from "./atlas/HistoryAtlas";
 import AtlasPage from "@/app/human-history/atlas/page";
 import GraphPage from "@/app/human-history/graph/page";
 import AtlasReadingPage from "@/app/human-history/reading/atlas/page";
@@ -111,24 +111,16 @@ it("includes the era itself when filtering nodes by its era", () => {
   }
 });
 
-it("tracks reading progress on the scrolling scene panel when switching topics", () => {
-  const panel = document.createElement("div");
-  Object.defineProperties(panel, { scrollHeight: { value: 900 }, clientHeight: { value: 300 } });
-  const era = ATLAS_ERAS[0]!;
-  const deps = {
-    updateBreadcrumb: vi.fn(),
-    closeScenePanel: vi.fn(),
-    openScenePanel: vi.fn(),
-    returnToEra: vi.fn(),
-    returnToRoot: vi.fn(),
-  };
-  for (const topic of era.topics.slice(0, 2)) {
-    showScenePanel({ current: panel }, topic, { activeEra: era }, deps);
-    expect(panel.scrollTop).toBe(0);
-    panel.scrollTop = 300;
-    fireEvent.scroll(panel);
-    expect(panel.querySelector<HTMLElement>(".scene-progress-fill")!.style.width).toBe("50%");
-  }
+it("opens the chosen atlas topic with all its scenes and moves to the next one", () => {
+  render(<HistoryAtlas />);
+  const [first, second] = ATLAS_ERAS.at(-1)!.topics;
+  const scenes = () =>
+    Array.from(screen.getByRole("article").querySelectorAll("li p"), (p) => p.textContent);
+  fireEvent.click(screen.getByRole("button", { name: first!.name }));
+  expect(scenes()).toEqual(first!.scenes.map((scene) => scene.body));
+  expect(window.location.search).toBe(`?topic=${first!.id}`);
+  fireEvent.click(screen.getByRole("button", { name: /下一个主题/ }));
+  expect(scenes()).toEqual(second!.scenes.map((scene) => scene.body));
 });
 
 it("shows selected and unavailable civilizations when the comparison fills", () => {

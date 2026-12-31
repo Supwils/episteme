@@ -307,13 +307,13 @@ function ParticleCard({
           </span>
           <div className="min-w-0">
             <p className="text-fg-primary truncate text-sm font-medium">{particle.name}</p>
-            <p className="text-fg-muted font-mono text-[10px] tracking-wider uppercase">
+            <p className="text-fg-muted font-mono text-xs tracking-wider uppercase">
               {particle.id.replace(/-/g, " ")}
             </p>
           </div>
         </div>
         {particle.generation !== undefined && (
-          <span className="text-fg-disabled font-mono text-[10px]">G{particle.generation}</span>
+          <span className="text-fg-disabled font-mono text-xs">G{particle.generation}</span>
         )}
       </div>
 
@@ -337,7 +337,7 @@ function ParticleCard({
               </div>
               <p className="text-fg-secondary text-xs leading-relaxed">{particle.description}</p>
               {particle.antiparticle && (
-                <p className="text-fg-muted text-[11px]">
+                <p className="text-fg-muted text-xs">
                   <span className="text-fg-disabled">反粒子：</span>
                   {particle.antiparticle}
                 </p>
@@ -353,10 +353,8 @@ function ParticleCard({
 function PropertyBadge({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-0.5">
-      <span className="text-fg-disabled font-mono text-[9px] tracking-wider uppercase">
-        {label}
-      </span>
-      <span className="text-fg-primary font-mono text-[11px] leading-tight">{value}</span>
+      <span className="text-fg-disabled font-mono text-xs tracking-wider uppercase">{label}</span>
+      <span className="text-fg-primary font-mono text-xs leading-tight">{value}</span>
     </div>
   );
 }
@@ -365,7 +363,7 @@ function SectionHeader({ label, color, count }: { label: string; color: string; 
   return (
     <div className="mb-2 flex items-center gap-2">
       <span className={cn("font-mono text-xs tracking-widest uppercase", color)}>{label}</span>
-      <span className="text-fg-disabled font-mono text-[10px]">({count})</span>
+      <span className="text-fg-disabled font-mono text-xs">({count})</span>
       <span className="bg-border-faint h-px flex-1" />
     </div>
   );
@@ -492,13 +490,11 @@ export function StandardModel() {
       </div>
 
       <div className="flex items-center gap-4 border-t border-white/10 pt-2">
-        <span className="text-fg-disabled font-mono text-[10px] tracking-wider uppercase">
-          图例
-        </span>
+        <span className="text-fg-disabled font-mono text-xs tracking-wider uppercase">图例</span>
         {Object.entries(TYPE_CONFIG).map(([type, cfg]) => (
           <div key={type} className="flex items-center gap-1.5">
             <span className={cn("h-2 w-2 rounded-full", cfg.bg, cfg.border, "border")} />
-            <span className={cn("font-mono text-[11px]", cfg.color)}>{cfg.label}</span>
+            <span className={cn("font-mono text-xs", cfg.color)}>{cfg.label}</span>
           </div>
         ))}
       </div>

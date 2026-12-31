@@ -121,13 +121,13 @@ test("narrow physics pages keep the atlas and page controls clickable", async ({
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/universe-physics/physics/classical-mechanics");
-    await page.getByRole("button", { name: "open atlas", exact: true }).click();
+    await page.getByRole("button", { name: "展开讲解", exact: true }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
-    await page.getByRole("button", { name: "Close knowledge atlas" }).click();
+    await page.getByRole("button", { name: "关闭讲解" }).click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    const pager = page.getByRole("navigation", { name: "Physics tier pages" });
-    await pager.getByRole("button", { name: "Next page" }).click();
-    await expect(pager.getByRole("button", { name: "Page 2", exact: true })).toHaveAttribute(
+    const pager = page.getByRole("navigation", { name: "画页" });
+    await pager.getByRole("button", { name: "下一页" }).click();
+    await expect(pager.getByRole("button", { name: "第 2 页", exact: true })).toHaveAttribute(
       "aria-current",
       "page"
     );

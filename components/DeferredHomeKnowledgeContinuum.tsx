@@ -56,7 +56,6 @@ function ContinuumFallback({ onLoad }: { onLoad?: () => void }) {
     <section className="home-continuum" aria-labelledby="continuum-title">
       <div className="home-continuum__intro">
         <div>
-          <p className="home-continuum__eyebrow">knowledge continuum</p>
           <h2 id="continuum-title" className="home-continuum__title">
             从儿童好奇到研究前沿
           </h2>
@@ -69,12 +68,12 @@ function ContinuumFallback({ onLoad }: { onLoad?: () => void }) {
 
       <div className="home-continuum__panel">
         <div>
-          <p className="home-continuum__kicker">{COVERAGE_DOMAIN_COUNT} subjects · 5 stages</p>
+          <p className="home-continuum__kicker">{COVERAGE_DOMAIN_COUNT} 个学科 · 5 个阶段</p>
           <h3 className="home-continuum__panel-title">从观察、概念与系统，走向方法和前沿</h3>
           <ol className="home-continuum__stages">
             {["直觉启蒙", "核心概念", "系统解释", "方法建模", "综合前沿"].map((label, index) => (
               <li key={label} className="home-continuum__stage">
-                <span className="home-continuum__stage-index">0{index + 1}</span>
+                <span className="home-continuum__stage-index">{index + 1}</span>
                 {label}
               </li>
             ))}

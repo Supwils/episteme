@@ -1,23 +1,13 @@
-import "@/components/markdown/prose.css";
 import { withCanonicalPath } from "@/lib/article-canonical";
-import Link from "next/link";
 import { serializeJsonLd } from "@/lib/jsonld";
 import { notFound } from "next/navigation";
 import { getAllArticles, getArticleBySlug } from "@/lib/knowledge-base";
-import {
-  historyKnowledgeBlocks,
-  historyKnowledgeInline,
-  type HistoryKnowledgeBlock,
-} from "@/lib/history-knowledge-markdown";
-import { resolveWikiLink } from "@/lib/wiki-link-index";
 import { SITE_URL } from "@/lib/constants";
+import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { SidebarCard, SidebarFacts } from "@/components/article/SidebarCard";
 import { TableOfContents } from "@/components/TableOfContents";
 import { redirectIfMerged } from "@/lib/merged-articles";
-import { isSafeHref } from "@/lib/urls";
-import { matchMarkdownImage } from "@/lib/markdown-link";
-import { MarkdownImage } from "@/components/markdown/image";
 import { HISTORY_ACCENT } from "../../accent";
 
 interface Props {
@@ -46,147 +36,14 @@ export async function generateMetadata({ params }: Props) {
   });
 }
 
-type LinkResolver = (target: string) => string | null;
-
-function renderHistoryInline(text: string, resolveLink: LinkResolver): React.ReactNode {
-  return historyKnowledgeInline(text).map((part, index) => {
-    if (part.kind === "strong") {
-      return (
-        <strong key={index} className="md-strong">
-          {part.text}
-        </strong>
-      );
+/** Rewrites the corpus's file-relative `.md` links to routes; an unknown target keeps its label. */
+function resolveFileLinks(content: string, resolveLink: (target: string) => string | null) {
+  return content.replace(
+    /(?<!!)\[([^\]]+)\]\(((?!https?:)[^)\s]+\.md)\)/g,
+    (_, label: string, target: string) => {
+      const href = resolveLink(target);
+      return href ? `[${label}](${href})` : label;
     }
-    if (part.kind !== "wiki" && part.kind !== "link") return part.text;
-    const href =
-      part.kind === "wiki"
-        ? resolveWikiLink(part.target, "human-history")
-        : resolveLink(part.target);
-    return href ? (
-      <Link
-        key={index}
-        href={href}
-        className="text-accent-gold underline underline-offset-2 transition-opacity hover:opacity-80"
-      >
-        {part.text}
-      </Link>
-    ) : (
-      part.text
-    );
-  });
-}
-
-function renderHistoryTable(rows: string[][], index: number, resolveLink: LinkResolver) {
-  const [headers = [], ...body] = rows;
-  return (
-    <div
-      key={index}
-      tabIndex={0}
-      role="region"
-      aria-label="可横向滚动的数据表"
-      className="md-table"
-    >
-      <table>
-        <thead>
-          <tr>
-            {headers.map((cell, ci) => (
-              <th key={ci}>{renderHistoryInline(cell, resolveLink)}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {body.map((row, ri) => (
-            <tr key={ri}>
-              {row.map((cell, ci) => (
-                <td key={ci}>{renderHistoryInline(cell, resolveLink)}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-function renderHistoryBlock(
-  block: HistoryKnowledgeBlock,
-  index: number,
-  resolveLink: LinkResolver
-) {
-  const inline = (text: string) => renderHistoryInline(text, resolveLink);
-  switch (block.kind) {
-    case "diagram":
-      return (
-        <pre
-          key={index}
-          tabIndex={0}
-          className="border-border-faint bg-bg-elevated text-fg-primary my-6 overflow-x-auto border p-4 font-mono text-sm"
-        >
-          <code>{block.text}</code>
-        </pre>
-      );
-    case "heading": {
-      if (block.level === 4) {
-        return (
-          <h4 key={index} id={block.id} className="md-h4">
-            {block.text}
-          </h4>
-        );
-      }
-      const Tag = `h${block.level}` as const;
-      return (
-        <div key={index} className={`md-heading md-heading--${Tag}`}>
-          <Tag id={block.id} className={`md-${Tag} text-fg-primary`}>
-            {block.text}
-          </Tag>
-        </div>
-      );
-    }
-    case "quote":
-      return (
-        <blockquote key={index} className="md-quote">
-          {block.lines.map((line, li) => (
-            <p key={li}>{inline(line)}</p>
-          ))}
-        </blockquote>
-      );
-    case "rule":
-      return (
-        <div key={index} className="md-rule" aria-hidden>
-          <span />
-        </div>
-      );
-    case "list": {
-      const Tag = block.ordered ? "ol" : "ul";
-      return (
-        <Tag key={index} className="md-list" data-ordered={block.ordered || undefined}>
-          {block.items.map((item, li) => (
-            <li key={li}>{inline(item)}</li>
-          ))}
-        </Tag>
-      );
-    }
-    case "table":
-      return renderHistoryTable(block.rows, index, resolveLink);
-    case "paragraph": {
-      const image = matchMarkdownImage(block.text);
-      if (image?.source === block.text) {
-        return (
-          <MarkdownImage key={index} src={image.src} alt={image.alt} accentColor={HISTORY_ACCENT} />
-        );
-      }
-      return (
-        <p key={index} className="md-p">
-          {inline(block.text)}
-        </p>
-      );
-    }
-  }
-}
-
-function renderMarkdown(content: string, resolveLink: LinkResolver): React.ReactNode {
-  return historyKnowledgeBlocks(content).map((block, index) =>
-    renderHistoryBlock(block, index, resolveLink)
   );
 }
 
@@ -201,8 +58,6 @@ export default async function KnowledgeArticlePage({ params }: Props) {
     ? article.filePath.slice(0, article.filePath.lastIndexOf("/"))
     : "";
   const resolveLink = (target: string): string | null => {
-    if (isSafeHref(target)) return target.trim();
-    if (!target.endsWith(".md")) return null;
     const stack = currentDir ? currentDir.split("/") : [];
     for (const seg of target.replace(/\.md$/, "").split("/")) {
       if (seg === "..") stack.pop();
@@ -272,7 +127,11 @@ export default async function KnowledgeArticlePage({ params }: Props) {
           </>
         }
       >
-        <div className="md-prose">{renderMarkdown(article.content, resolveLink)}</div>
+        <MarkdownRenderer
+          domain="human-history"
+          content={resolveFileLinks(article.content, resolveLink)}
+          accentColor={HISTORY_ACCENT}
+        />
       </ArticleLayout>
     </>
   );

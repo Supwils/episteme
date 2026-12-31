@@ -152,14 +152,10 @@ function Axes({ verticalScale = 1 }: { verticalScale?: number }) {
         className="text-fg-disabled/40"
         strokeWidth={1}
       />
-      <text
-        x={SVG_WIDTH - PADDING_X + 8}
-        y={SVG_HEIGHT / 2 + 4}
-        className="fill-fg-muted text-[10px]"
-      >
+      <text x={SVG_WIDTH - PADDING_X + 8} y={SVG_HEIGHT / 2 + 4} className="fill-fg-muted text-xs">
         x
       </text>
-      <text x={PADDING_X + 4} y={PADDING_Y - 6} className="fill-fg-muted text-[10px]">
+      <text x={PADDING_X + 4} y={PADDING_Y - 6} className="fill-fg-muted text-xs">
         y
       </text>
       {[1, -1].map((direction) => {
@@ -212,7 +208,7 @@ function SingleWaveTab({ time }: { time: number }) {
           <text
             x={PADDING_X + 10}
             y={SVG_HEIGHT / 2 - amplitude + 4}
-            className="fill-accent-warm text-[10px]"
+            className="fill-accent-warm text-xs"
           >
             A = {amplitude.toFixed(0)}
           </text>
@@ -436,7 +432,7 @@ function StandingWaveTab({ time }: { time: number }) {
               x={nx}
               y={SVG_HEIGHT / 2 + 26}
               textAnchor="middle"
-              className="fill-red-400 text-[9px]"
+              className="fill-red-400 text-xs"
             >
               N
             </text>
@@ -457,7 +453,7 @@ function StandingWaveTab({ time }: { time: number }) {
               x={ax}
               y={SVG_HEIGHT / 2 + 26}
               textAnchor="middle"
-              className="fill-green-400 text-[9px]"
+              className="fill-green-400 text-xs"
             >
               A
             </text>

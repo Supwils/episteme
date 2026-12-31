@@ -22,7 +22,7 @@ afterEach(() => {
 it("reserves tier shortcuts for the scene while help or the atlas is open", () => {
   render(<KeyboardNav />);
   fireEvent.keyDown(document.body, { key: "?" });
-  const help = screen.getByRole("dialog", { name: "Keyboard shortcuts" });
+  const help = screen.getByRole("dialog", { name: "快捷键" });
   fireEvent.keyDown(help, { key: "2" });
   expect(goTo).not.toHaveBeenCalled();
   fireEvent.keyDown(help, { key: "Escape" });

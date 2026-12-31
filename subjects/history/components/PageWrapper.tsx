@@ -41,7 +41,8 @@ export default function PageWrapper({ load, fallbackHref, fallbackLabel }: PageW
   }, [load]);
 
   return (
-    <div style={{ minHeight: "100%" }}>
+    // Hold a screen of space while the renderer loads, so the footer does not jump.
+    <div className={status === "loading" ? "min-h-dvh" : undefined}>
       {status !== "ready" && (
         <section className="pb-6">
           {status === "failed" && (

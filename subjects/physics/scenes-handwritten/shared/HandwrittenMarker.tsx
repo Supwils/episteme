@@ -1,5 +1,6 @@
 "use client";
 
+import { cos, sin } from "@/subjects/physics/lib/handwritten-coords";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import type { SceneMarker } from "@/subjects/physics/lib/content";
@@ -164,8 +165,8 @@ function StarPoint({ r, color }: { r: number; color: string }) {
   return (
     <>
       {[0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2].map((a) => {
-        const ox = Math.cos(a) * r * 2;
-        const oy = Math.sin(a) * r * 2;
+        const ox = cos(a) * r * 2;
+        const oy = sin(a) * r * 2;
         return (
           <line
             key={a}
@@ -226,7 +227,7 @@ function WaveCurve({ r, color }: { r: number; color: string }) {
   for (let i = 0; i <= samples; i++) {
     const t = i / samples;
     const x = -width / 2 + t * width;
-    const y = -Math.sin(t * Math.PI * 2 * cycles) * amp;
+    const y = -sin(t * Math.PI * 2 * cycles) * amp;
     pts.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`);
   }
   return (

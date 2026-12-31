@@ -1,5 +1,6 @@
 "use client";
 
+import { MARKER_REACH_X } from "@/subjects/physics/lib/handwritten-coords";
 import content from "@/content/universe-physics/physics/P0-classical-mechanics";
 import { Cartouche } from "@/subjects/physics/scenes-handwritten/shared/Cartouche";
 import { HandwrittenLabel } from "@/subjects/physics/scenes-handwritten/shared/HandwrittenLabel";
@@ -41,7 +42,7 @@ export function P0HwScene({ page = 0 }: { page?: number }) {
           <HandwrittenMarker
             key={m.id}
             marker={m}
-            x={Math.cos(angle) * ringR}
+            x={Math.cos(angle) * MARKER_REACH_X}
             y={Math.sin(angle) * ringR}
             radius={9 + (m.size ?? 0.03) * 100}
             variant={variantByIndex[i] ?? "halo"}

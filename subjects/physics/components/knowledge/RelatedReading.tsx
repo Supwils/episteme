@@ -24,9 +24,7 @@ export function RelatedReading({ tier, articles }: Props) {
 
   return (
     <section className="border-fg-disabled/25 flex flex-col gap-3 border-t pt-6">
-      <h3 className="text-fg-muted font-mono text-[10px] tracking-[0.32em] uppercase">
-        read more · 深入阅读
-      </h3>
+      <h3 className="text-fg-muted text-xs">read more · 深入阅读</h3>
       <ul className="flex flex-col">
         {items.map((a) => (
           <li
@@ -37,7 +35,7 @@ export function RelatedReading({ tier, articles }: Props) {
               <span className="text-fg-secondary group-hover:text-fg-primary ease-product truncate text-[13px] transition-colors">
                 {a.title}
               </span>
-              <span className="text-fg-disabled group-hover:text-fg-secondary ease-product shrink-0 font-mono text-[11px] transition-colors">
+              <span className="text-fg-disabled group-hover:text-fg-secondary ease-product shrink-0 font-mono text-xs transition-colors">
                 →
               </span>
             </Link>

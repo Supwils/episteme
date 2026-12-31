@@ -6,7 +6,7 @@ export function ChapterQuestions({ path }: { path: ReadingPath }) {
   const guide = READING_GUIDES[path.slug];
   if (!guide) return null;
   return (
-    <nav aria-label="按问题选章" className="mt-8">
+    <nav aria-label="按问题选章" className="mt-8 lg:mt-0">
       <h2 className="font-display text-fg-primary text-lg font-semibold">想从哪个问题读起？</h2>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         {guide.entries.map(({ question, chapter }) => {

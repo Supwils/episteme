@@ -73,10 +73,10 @@ export function SpatialClusterSummary({
           aria-hidden="true"
         />
         <span className="min-w-0 flex-1">
-          <span className="text-fg-secondary block truncate text-[11px] font-medium">
+          <span className="text-fg-secondary block truncate text-xs font-medium">
             {domainMeta.label}
           </span>
-          <span className="text-fg-muted block text-[9px]">
+          <span className="text-fg-muted block text-xs">
             {summary.nodeCount} 个节点 · {summary.articleCount} 篇可读内容 ·{" "}
             {summary.crossDomainEdgeCount} 条跨学科关系
           </span>
@@ -122,8 +122,8 @@ export function SpatialClusterSummary({
                   aria-label={`聚焦 L${stage.level} ${stage.label}，${stage.nodeCount} 个节点`}
                   title={`${stage.label}：${stage.description}`}
                 >
-                  <span className="block text-[10px] font-medium">L{stage.level}</span>
-                  <span className="block text-[9px] opacity-70">{stage.nodeCount}</span>
+                  <span className="block text-xs font-medium">L{stage.level}</span>
+                  <span className="block text-xs opacity-70">{stage.nodeCount}</span>
                 </button>
               );
             })}
@@ -132,19 +132,19 @@ export function SpatialClusterSummary({
           <div className="mt-2.5">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-fg-secondary text-[11px] font-medium">
+                <p className="text-fg-secondary text-xs font-medium">
                   {selectedStage
                     ? `L${selectedStage.level} · ${selectedStage.label}`
                     : "五阶段学科全景"}
                 </p>
-                <p className="text-fg-disabled mt-0.5 text-[10px] leading-snug">
+                <p className="text-fg-disabled mt-0.5 text-xs leading-snug">
                   {selectedStage
                     ? selectedStage.description
                     : "选择一个阶段，高亮当前学科的对应知识簇，并从关键节点进入文章。"}
                 </p>
               </div>
               {selectedStage ? (
-                <span className="text-fg-muted shrink-0 text-right text-[9px] leading-snug">
+                <span className="text-fg-muted shrink-0 text-right text-xs leading-snug">
                   {selectedStage.articleCount} 篇内容
                   <br />
                   {selectedStage.crossDomainEdgeCount} 条跨域关系
@@ -164,10 +164,10 @@ export function SpatialClusterSummary({
                       <button
                         type="button"
                         onClick={() => onNodeFocus(node.id)}
-                        className="text-fg-primary/58 hover:text-fg-primary focus-visible:outline-accent-gold min-w-0 py-1.5 pr-2 text-left text-[10.5px] focus-visible:outline focus-visible:outline-2"
+                        className="text-fg-primary/58 hover:text-fg-primary focus-visible:outline-accent-gold min-w-0 py-1.5 pr-2 text-left text-xs focus-visible:outline focus-visible:outline-2"
                       >
                         <span className="block truncate">{node.label}</span>
-                        <span className="text-fg-disabled block text-[9px]">
+                        <span className="text-fg-disabled block text-xs">
                           L{node.knowledgeLevel ?? 2}
                         </span>
                       </button>
@@ -187,7 +187,7 @@ export function SpatialClusterSummary({
                   );
                 })
               ) : (
-                <p className="text-fg-muted py-2 text-[10px]">该阶段暂无可显示节点。</p>
+                <p className="text-fg-muted py-2 text-xs">该阶段暂无可显示节点。</p>
               )}
             </div>
           </div>

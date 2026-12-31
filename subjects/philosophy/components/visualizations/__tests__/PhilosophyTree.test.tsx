@@ -1,74 +1,60 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { PhilosophyTree, PhilosophyTreeReading } from "../PhilosophyTree";
+import { ERA_ROWS, INFLUENCES, PHILOSOPHERS, TREE_SLOTS } from "../philosophy-tree-data";
 
-const push = vi.hoisted(() => vi.fn());
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
-afterEach(() => {
-  cleanup();
-  vi.restoreAllMocks();
-  push.mockClear();
+afterEach(cleanup);
+
+const node = (name: string) =>
+  [...document.querySelectorAll<HTMLElement>("[data-node]")].find((item) =>
+    within(item).queryByText(name)
+  )!;
+
+it("gives every thinker a slot of their own inside their era", () => {
+  const slots = PHILOSOPHERS.map(({ id }) => TREE_SLOTS[id]!.join());
+  expect(new Set(slots).size).toBe(PHILOSOPHERS.length);
+  for (const { id, era } of PHILOSOPHERS) {
+    const row = TREE_SLOTS[id]![1];
+    expect(row >= ERA_ROWS[era][0] && row <= ERA_ROWS[era][1], id).toBe(true);
+  }
 });
 
-function openTree() {
-  vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(1040);
-  vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(500);
+it("draws every influence downwards, from the earlier thinker to the later", () => {
+  for (const { from, to } of INFLUENCES) {
+    expect(TREE_SLOTS[to]![1], `${from} → ${to}`).toBeGreaterThan(TREE_SLOTS[from]![1]);
+  }
+});
+
+it("explains the lines of the selected thinker and lets the reader follow them", () => {
   render(<PhilosophyTree />);
-  return screen.getByText("苏格拉底").closest("[data-node]")!;
-}
-
-it("never zooms in on zoom-out after fitting a narrow window", () => {
-  const node = openTree();
-  const scale = () =>
-    Number(/scale\(([^)]+)/.exec(node.parentElement!.getAttribute("transform")!)![1]);
-  const initial = scale();
-  expect(initial).toBeCloseTo(0.2);
-  fireEvent.click(screen.getByRole("button", { name: "缩小" }));
-  expect(scale()).toBeLessThanOrEqual(initial);
-  fireEvent.wheel(node, { deltaY: 100 });
-  expect(scale()).toBeLessThanOrEqual(initial);
-});
-
-it("navigates to a philosopher on double-click", () => {
-  fireEvent.doubleClick(openTree());
-  expect(push).toHaveBeenCalledWith("/philosophy/thinkers/socrates");
-});
-
-it("opens a philosopher with the keyboard", () => {
-  const node = openTree();
-  fireEvent.keyDown(node, { key: " " });
-  expect(screen.queryByText("查看详情")).not.toBeNull();
-  expect(node.getAttribute("tabindex")).toBe("0");
+  fireEvent.click(node("柏拉图"));
+  const detail = screen.getByRole("complementary");
+  expect(node("柏拉图").getAttribute("aria-pressed")).toBe("true");
+  expect(within(detail).getAllByText("师生")).toHaveLength(2);
+  fireEvent.click(within(detail).getByRole("button", { name: "亚里士多德" }));
+  expect(within(detail).getByRole("heading", { name: "亚里士多德" })).toBeTruthy();
 });
 
 it("clears the selected philosopher when hiding their tradition", () => {
-  fireEvent.click(openTree());
+  render(<PhilosophyTree />);
+  fireEvent.click(node("苏格拉底"));
   fireEvent.click(screen.getByRole("button", { name: "西方" }));
-  expect(screen.queryByText("查看详情")).toBeNull();
+  expect(node("苏格拉底")).toBeUndefined();
+  expect(screen.queryByRole("link")).toBeNull();
 });
 
 it("links every displayed thinker to an existing article with and without JavaScript", () => {
-  openTree();
+  render(<PhilosophyTree />);
   const reading = render(<PhilosophyTreeReading />);
   const links = [...reading.container.querySelectorAll("a")];
   const nodes = [...document.querySelectorAll("[data-node]")];
   expect(links).toHaveLength(nodes.length);
-  for (const [index, node] of nodes.entries()) {
+  for (const [index, item] of nodes.entries()) {
     const href = links[index]!.getAttribute("href")!;
     expect(existsSync(`content${href}.mdx`), href).toBe(true);
-    fireEvent.doubleClick(node);
-    expect(push).toHaveBeenLastCalledWith(href);
+    fireEvent.click(item);
+    expect(screen.getByRole("complementary").querySelector("a")?.getAttribute("href")).toBe(href);
   }
-});
-
-it("brings off-screen keyboard focus back into view", () => {
-  openTree();
-  fireEvent.click(screen.getByRole("button", { name: "放大" }));
-  const node = screen.getByText("法农").closest("[data-node]")!;
-  const group = node.parentElement!;
-  const before = group.getAttribute("transform");
-  fireEvent.focus(node);
-  expect(group.getAttribute("transform")).not.toBe(before);
 });

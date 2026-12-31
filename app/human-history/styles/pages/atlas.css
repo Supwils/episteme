@@ -1,483 +1,194 @@
-/* === ATLAS PAGE === */
-.human-history-root .atlas-page {
-  width: 100%;
-  height: calc(100dvh - var(--nav-h));
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+/* 历史图谱：上方是时代与主题的总表，下方是所选主题的场景。 */
+
+.hist-atlas button {
+  cursor: pointer;
 }
 
-.human-history-root .atlas-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 16px;
-  background: color-mix(in oklab, var(--bg) 92%, transparent);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
-  z-index: 20;
-  min-height: 44px;
-  flex-shrink: 0;
-}
-
-.human-history-root .atlas-breadcrumb {
-  display: flex;
-  align-items: center;
+.hist-atlas__select {
+  display: grid;
   gap: 6px;
-  font-size: 0.82rem;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.human-history-root .atlas-bc-item {
+  font-size: 0.875rem;
   color: var(--parchment-dim);
-  cursor: pointer;
-  transition: color 0.2s;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.human-history-root .atlas-bc-item:hover {
-  color: var(--gold);
-}
-.human-history-root .atlas-bc-item.active {
-  color: var(--gold);
-  font-weight: 600;
-  cursor: default;
-}
-.human-history-root .atlas-bc-sep {
-  color: var(--parchment-dim);
-  opacity: 0.4;
-  flex-shrink: 0;
-}
-
-.human-history-root .atlas-controls {
-  display: flex;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.human-history-root .atlas-ctrl-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  color: var(--parchment-dim);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  font-family: var(--sans);
-  transition: all 0.2s;
-  line-height: 1;
-}
-
-.human-history-root .atlas-ctrl-btn:hover {
-  color: var(--gold);
-  border-color: var(--gold);
-  background: var(--bg-card-hover);
-}
-
-.human-history-root .atlas-ctrl-btn:active {
-  transform: scale(0.95);
-}
-
-.human-history-root .atlas-container {
-  flex: 1;
-  position: relative;
-  overflow: hidden;
+.hist-atlas__select select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-hover);
   background: var(--bg);
+  font-size: 1rem;
+  color: var(--parchment);
 }
 
-.human-history-root .atlas-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  cursor: grab;
+.hist-atlas__table {
+  display: none;
+}
+
+.hist-atlas__reader {
+  margin-top: 28px;
+  scroll-margin-top: 88px;
   outline: none;
 }
 
-.human-history-root .atlas-canvas:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--gold);
+.hist-atlas__reader > header > p {
+  font-size: 0.875rem;
+  color: var(--parchment-mute);
 }
 
-.human-history-root .atlas-tooltip {
-  display: none;
-  position: fixed;
-  z-index: 60;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0;
-  pointer-events: none;
-  font-size: 0.85rem;
-  color: var(--parchment);
-  max-width: 280px;
-  min-width: 180px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(10px);
-  overflow: hidden;
-}
-
-.human-history-root .atlas-tt-head {
-  padding: 10px 14px 8px;
-  border-left-width: 3px;
-  border-left-style: solid;
-}
-
-.human-history-root .atlas-tt-head strong {
+.hist-atlas__reader > header h2 {
   font-family: var(--serif);
-  font-size: 0.95rem;
-  display: block;
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--parchment);
 }
 
-.human-history-root .atlas-tt-sub {
-  font-size: 0.72rem;
+.hist-atlas__reader > header a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 0.875rem;
   color: var(--parchment-dim);
-  opacity: 0.7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.human-history-root .atlas-tt-meta {
-  padding: 0 14px 4px;
-  font-size: 0.72rem;
+
+.hist-atlas__reader > ol {
+  counter-reset: scene;
+}
+
+.hist-atlas__reader > ol > li {
+  position: relative;
+  padding: 20px 0 20px 44px;
+  border-top: 1px solid var(--border);
+  counter-increment: scene;
+}
+
+.hist-atlas__reader > ol > li::before {
+  content: counter(scene);
+  position: absolute;
+  top: 20px;
+  left: 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--gold);
+}
+
+.hist-atlas__reader h3 {
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--parchment);
+}
+
+.hist-atlas__reader > ol p {
+  max-width: 40em;
+  margin-top: 6px;
+  font-size: 1rem;
+  line-height: 1.9;
   color: var(--parchment-dim);
 }
-.human-history-root .atlas-tt-preview {
-  padding: 4px 14px 6px;
-  font-size: 0.72rem;
-  color: var(--parchment-dim);
-  opacity: 0.6;
+
+.hist-atlas__reader nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
 }
-.human-history-root .atlas-tt-hint {
-  padding: 6px 14px;
-  font-size: 0.7rem;
-  color: var(--gold);
-  opacity: 0.7;
-  background: color-mix(in oklab, var(--gold) 5%, transparent);
-  text-align: center;
-}
 
-.human-history-root .atlas-overview {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
-  width: min(320px, calc(100% - 32px));
-  max-height: min(360px, 45vh);
-  z-index: 24;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  background: color-mix(in oklab, var(--bg) 90%, transparent);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.35);
-}
-
-.human-history-root .atlas-overview-head {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 12px 14px 10px;
-  border-bottom: 1px solid var(--border);
-}
-
-.human-history-root .atlas-overview-head strong {
-  color: var(--parchment);
-  font-family: var(--serif);
-  font-size: 1rem;
-  line-height: 1.25;
-}
-.human-history-root .atlas-overview-head span {
-  color: var(--parchment-dim);
-  font-size: 0.72rem;
-}
-
-.human-history-root .atlas-overview-list {
-  overflow-y: auto;
-  padding: 6px;
-}
-
-.human-history-root .atlas-overview-item {
-  width: 100%;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--parchment-dim);
-  cursor: pointer;
-  display: grid;
-  gap: 2px;
-  padding: 9px 10px;
+.hist-atlas__reader nav button {
+  min-height: 52px;
   text-align: left;
-  font-family: var(--sans);
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-
-.human-history-root .atlas-overview-item:hover,
-.atlas-overview-item.active {
-  background: color-mix(in oklab, var(--gold) 10%, transparent);
   color: var(--parchment);
 }
 
-.human-history-root .atlas-overview-title {
-  color: var(--parchment);
-  font-family: var(--serif);
-  font-size: 0.92rem;
-  line-height: 1.35;
-}
-.human-history-root .atlas-overview-meta {
+.hist-atlas__reader nav button:hover {
   color: var(--gold);
-  font-size: 0.7rem;
-  opacity: 0.8;
-}
-.human-history-root .atlas-overview-desc {
-  color: var(--parchment-dim);
-  font-size: 0.72rem;
-  line-height: 1.45;
 }
 
-/* === SCENE PANEL === */
-.human-history-root .scene-panel {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: min(480px, 85vw);
-  background: color-mix(in oklab, var(--bg) 95%, transparent);
-  backdrop-filter: blur(16px);
-  border-left: 1px solid var(--border);
-  overflow-y: auto;
-  padding: 24px;
-  transform: translateX(100%);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 30;
-  visibility: hidden;
-  pointer-events: none;
+.hist-atlas__reader nav button:last-child:not(:first-child) {
+  text-align: right;
 }
 
-.human-history-root .scene-panel.open {
-  transform: translateX(0);
-  visibility: visible;
-  pointer-events: auto;
+.hist-atlas__reader nav span {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--parchment-mute);
 }
 
-.human-history-root .scene-header {
-  margin-bottom: 24px;
-}
-.human-history-root .scene-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.human-history-root .scene-back {
-  background: none;
-  border: 1px solid var(--border);
-  color: var(--parchment-dim);
-  font-size: 0.8rem;
-  padding: 6px 14px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  font-family: var(--sans);
-  transition: all 0.2s;
-}
-
-.human-history-root .scene-back:hover {
-  color: var(--gold);
-  border-color: var(--gold);
-}
-
-.human-history-root .scene-close {
-  background: none;
-  border: 1px solid var(--border);
-  color: var(--parchment-dim);
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
-  transition: all 0.2s;
-}
-
-.human-history-root .scene-close:hover {
-  color: var(--gold);
-  border-color: var(--gold);
-}
-
-.human-history-root .scene-title {
-  font-family: var(--serif);
-  font-size: 1.4rem;
-  color: var(--parchment);
-  margin: 0 0 4px;
-}
-.human-history-root .scene-meta {
-  color: var(--parchment-dim);
-  font-size: 0.8rem;
-  margin: 0 0 12px;
-}
-.human-history-root .scene-progress {
-  height: 3px;
-  background: var(--border);
-  border-radius: 2px;
-  overflow: hidden;
-  margin-bottom: 4px;
-}
-.human-history-root .scene-progress-fill {
-  height: 100%;
-  background: var(--gold);
-  border-radius: 2px;
-  transition: width 0.15s ease-out;
-  width: 0%;
-}
-.human-history-root .scene-cards {
-  overflow-y: auto;
-  flex: 1;
-  padding-right: 4px;
-}
-
-.human-history-root .scene-card {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 24px;
-  animation: sceneCardIn 0.3s ease-out both;
-}
-
-.human-history-root .scene-card:nth-child(2) {
-  animation-delay: 0.05s;
-}
-.human-history-root .scene-card:nth-child(3) {
-  animation-delay: 0.1s;
-}
-.human-history-root .scene-card:nth-child(4) {
-  animation-delay: 0.15s;
-}
-.human-history-root .scene-card:nth-child(5) {
-  animation-delay: 0.2s;
-}
-
-.human-history-root .scene-card-title {
-  font-family: var(--serif);
-  font-size: 1.05rem;
-  color: var(--parchment);
-  margin: 0 0 8px;
-}
-.human-history-root .scene-card-body {
-  color: var(--parchment-dim);
-  font-size: 0.85rem;
-  line-height: 1.8;
-  margin: 0;
-}
-
-.human-history-root .scene-step {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex-shrink: 0;
-  width: 28px;
-}
-
-.human-history-root .scene-num {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: color-mix(in oklab, var(--gold) 15%, transparent);
-  border: 1px solid color-mix(in oklab, var(--gold) 30%, transparent);
-  color: var(--gold);
-  font-family: var(--serif);
-  font-size: 0.8rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.human-history-root .scene-line {
-  width: 1px;
-  flex: 1;
-  background: linear-gradient(180deg, var(--gold) 0%, transparent 100%);
-  opacity: 0.2;
-  margin-top: 4px;
-  min-height: 20px;
-}
-.human-history-root .scene-body {
-  flex: 1;
-  min-width: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .human-history-root .scene-panel {
-    transition-duration: 0.01ms;
+@media (min-width: 900px) {
+  .hist-atlas__select {
+    display: none;
   }
-  .human-history-root .scene-card {
-    animation: none;
-  }
-}
 
-@media (max-width: 720px) {
-  .human-history-root .atlas-overview {
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    width: auto;
-    max-height: 34vh;
+  .hist-atlas__table {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
-  .human-history-root .atlas-overview-head {
-    padding: 10px 12px 8px;
+
+  .hist-atlas__table > li {
+    padding: 12px 12px 8px;
+    border-top: 2px solid var(--border-hover);
+    border-right: 1px solid var(--border-soft);
   }
-  .human-history-root .atlas-overview-item {
-    padding: 8px 9px;
+
+  .hist-atlas__table > li:last-child {
+    border-right: 0;
   }
-  .human-history-root .scene-panel {
+
+  .hist-atlas__table > li[data-current] {
+    border-top-color: var(--gold);
+  }
+
+  .hist-atlas__table h2 {
+    font-family: var(--serif);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--parchment);
+  }
+
+  .hist-atlas__table p {
+    margin-bottom: 8px;
+    font-size: 0.8125rem;
+    color: var(--parchment-mute);
+  }
+
+  .hist-atlas__table button {
     width: 100%;
-    padding: 20px;
-  }
-}
-
-/* === wide-viewport overrides (moved from styles/responsive.css) === */
-@media (min-width: 1440px) {
-  .human-history-root .atlas-page {
-    padding: 0;
+    min-height: 36px;
+    font-size: 0.9375rem;
+    text-align: left;
+    color: var(--parchment-dim);
   }
 
-  .human-history-root .atlas-toolbar {
-    padding: 10px 24px;
+  .hist-atlas__table button:hover {
+    color: var(--parchment);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
-  .human-history-root .atlas-ctrl-btn {
-    width: 36px;
-    height: 36px;
+  .hist-atlas__table button[aria-pressed="true"] {
+    font-weight: 600;
+    color: var(--gold);
   }
 
-  .human-history-root .scene-panel {
-    width: 560px;
-    padding: 32px;
+  .hist-atlas__reader {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    column-gap: 56px;
+    margin-top: 40px;
   }
-}
 
-@media (min-width: 1920px) {
-  .human-history-root .scene-panel {
-    width: 600px;
-    padding: 36px;
+  .hist-atlas__reader > header {
+    position: sticky;
+    top: 96px;
+    align-self: start;
   }
-}
 
-@keyframes sceneCardIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .hist-atlas__reader nav {
+    grid-column: 2;
   }
 }

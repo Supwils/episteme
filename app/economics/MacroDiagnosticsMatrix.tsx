@@ -124,7 +124,7 @@ export function MacroDiagnosticsMatrix() {
                       }
                       className={`min-h-11 border px-3 text-sm transition-colors ${
                         active
-                          ? "border-accent-gold/55 bg-accent-gold/15 text-accent-gold"
+                          ? "border-accent-gold bg-accent-gold/10 text-fg-primary font-medium"
                           : "border-border-faint text-fg-secondary hover:border-accent-gold/30 hover:text-accent-gold"
                       }`}
                     >
@@ -149,7 +149,7 @@ export function MacroDiagnosticsMatrix() {
                       onClick={() => setRiskFilter(risk)}
                       className={`min-h-11 border px-3 text-sm transition-colors ${
                         active
-                          ? "border-accent-gold/55 bg-accent-gold/15 text-accent-gold"
+                          ? "border-accent-gold bg-accent-gold/10 text-fg-primary font-medium"
                           : "border-border-faint text-fg-secondary hover:border-accent-gold/30 hover:text-accent-gold"
                       }`}
                     >
@@ -172,7 +172,7 @@ export function MacroDiagnosticsMatrix() {
                   onClick={() => setScenario(key)}
                   className={`min-h-11 border px-2 text-sm transition-colors ${
                     scenario === key
-                      ? "border-accent-gold/55 bg-accent-gold/15 text-accent-gold"
+                      ? "border-accent-gold bg-accent-gold/10 text-fg-primary font-medium"
                       : "border-border-faint text-fg-secondary hover:border-accent-gold/30 hover:text-accent-gold"
                   }`}
                 >

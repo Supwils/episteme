@@ -19,9 +19,8 @@ export function renderScholarly() {
   const titles = Object.keys(SCHOLARLY_SUMMARIES);
   const totalPages = titles.reduce((sum, title) => sum + SCHOLARLY_SUMMARIES[title].pageCount, 0);
   stats.innerHTML = `
-    <div class="ls-stat"><strong>${titles.length}</strong><span>深度讲稿</span></div>
-    <div class="ls-stat"><strong>${totalPages}</strong><span>讲稿页面</span></div>
-    <div class="ls-stat"><strong>${titles.length * 4}</strong><span>事实卡</span></div>
+    <div class="ls-stat"><span>深度讲稿</span><strong>${titles.length}</strong></div>
+    <div class="ls-stat"><span>讲稿页面</span><strong>${totalPages}</strong></div>
   `;
   page.appendChild(stats);
 
@@ -35,11 +34,11 @@ export function renderScholarly() {
     card.innerHTML = `
       <div class="sch-card-head">
         <span class="sch-card-pages">${data.pageCount}页</span>
-        ${era ? `<span class="sch-card-era" style="color:${era.color};border-color:${era.color}40;background:${era.color}10">${escapeHtml(era.name)}</span>` : ''}
+        ${era ? `<span class="sch-card-era">${escapeHtml(era.name)}</span>` : ''}
         ${ev ? `<span class="sch-card-year">${formatYear(ev.year)}</span>` : ''}
       </div>
       <h2 class="sch-card-title">${escapeHtml(title)}</h2>
-      ${data.quote ? `<p class="sch-card-quote">"${escapeHtml(data.quote)}"</p>` : ''}
+      ${data.quote ? `<p class="sch-card-quote">“${escapeHtml(data.quote)}”</p>` : ''}
       ${data.facts.length ? `<div class="sch-card-facts">${data.facts.map(f => `<span class="sch-card-fact">${escapeHtml(f)}</span>`).join('')}</div>` : ''}
     `;
     card.addEventListener('click', () => openScholarlyModal(title));

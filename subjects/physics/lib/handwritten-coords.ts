@@ -17,6 +17,9 @@ export const HW_VIEWBOX = { x: -500, y: -500, w: 1000, h: 1000 } as const;
 export const HW_VIEWBOX_STRING =
   `${HW_VIEWBOX.x} ${HW_VIEWBOX.y} ${HW_VIEWBOX.w} ${HW_VIEWBOX.h}` as const;
 
+/** Puts the markers beside a physics sheet in its outer margin, clear of the headings. */
+export const MARKER_REACH_X = 540;
+
 type Vec3 = readonly [number, number, number];
 type Projection = "orthographic" | "polar" | "ecliptic";
 type Projected = { x: number; y: number; depth: number };
@@ -35,8 +38,8 @@ export function projectToSvg(
     const r = Math.sqrt(px * px + py * py + pz * pz);
     const theta = Math.atan2(pz, px);
     return {
-      x: Math.cos(theta) * r * scale,
-      y: Math.sin(theta) * r * scale,
+      x: cos(theta) * r * scale,
+      y: sin(theta) * r * scale,
       depth: py,
     };
   }
@@ -78,8 +81,16 @@ export function projectForTier(tier: TierId, position: Vec3): Projected {
   });
 }
 
+/**
+ * Server and browser engines disagree on the last digits of sine and cosine. Drawings
+ * use these rounded versions, so the markup is the same on both sides.
+ */
+export const sin = (angle: number) => Math.round(Math.sin(angle) * 1e6) / 1e6;
+export const cos = (angle: number) => Math.round(Math.cos(angle) * 1e6) / 1e6;
+
 /** Deterministic 1D hash used for jitter on decorative elements. */
 export function hash01(seed: number): number {
   const s = Math.sin(seed * 9301.0 + 49297.0) * 233280.0;
-  return s - Math.floor(s);
+  // Rounded for the same reason as sin and cos above.
+  return Math.round((s - Math.floor(s)) * 1e5) / 1e5;
 }

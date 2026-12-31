@@ -56,12 +56,12 @@ export function SpatialGraphControls({
         aria-hidden="true"
       />
       <label className="border-border-faint flex h-full min-w-0 items-center gap-2 border-r px-2.5">
-        <span className="text-fg-muted hidden text-[10px] sm:inline">正面</span>
+        <span className="text-fg-muted hidden text-xs sm:inline">正面</span>
         <select
           aria-label="空间图谱正面学科"
           value={frontDomainId}
           onChange={(event) => onFocusDomain(event.target.value as GraphNode["domain"])}
-          className="text-fg-secondary max-w-28 bg-transparent text-[11px] outline-none sm:max-w-36"
+          className="text-fg-secondary max-w-28 bg-transparent text-xs outline-none sm:max-w-36"
         >
           {ALL_DOMAINS.map((domainId) => (
             <option

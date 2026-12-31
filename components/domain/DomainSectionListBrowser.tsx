@@ -139,9 +139,9 @@ export function DomainSectionListBrowser({
     return groups;
   }, [index, query]);
   const grouped = [...matches].filter(([key]) => !category || key === category);
-  // Dozens of one-article categories would print a heading per card; name the
-  // category on the card instead and keep the filter.
-  const flat = categories.length > MAX_CHIPS && entries.length / categories.length < 3;
+  // Categories of one or two articles would print a heading over a mostly empty
+  // row; name the category on the card instead and keep the filter.
+  const flat = categories.length > 1 && entries.length / categories.length < 3;
   const shown: [string, SectionListEntry[]][] = flat
     ? [["", grouped.flatMap(([, items]) => items)]]
     : grouped;

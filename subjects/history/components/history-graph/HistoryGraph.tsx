@@ -108,7 +108,7 @@ export function HistoryGraph({ nodes, edges, filterOptions }: HistoryGraphProps)
             </svg>
             筛选
             {activeFilterCount > 0 && (
-              <span className="bg-fg-primary text-bg-base flex h-4 w-4 items-center justify-center rounded-full text-[9px]">
+              <span className="bg-fg-primary text-bg-base flex h-4 w-4 items-center justify-center rounded-full text-xs">
                 {activeFilterCount}
               </span>
             )}
@@ -317,7 +317,7 @@ export function HistoryGraph({ nodes, edges, filterOptions }: HistoryGraphProps)
                 </span>
                 <h4 className="text-fg-primary text-sm font-semibold">{tooltipNode.label}</h4>
                 {tooltipNode.description && (
-                  <p className="text-fg-muted text-[11px] leading-relaxed">
+                  <p className="text-fg-muted text-xs leading-relaxed">
                     {tooltipNode.description.length > 60
                       ? tooltipNode.description.slice(0, 60) + "…"
                       : tooltipNode.description}

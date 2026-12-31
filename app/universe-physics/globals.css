@@ -178,6 +178,10 @@
   font-size: var(--hw-fs-title);
   letter-spacing: 0.04em;
 }
+/* The title plate is 360 units wide; the topic name also stands beside the sheet. */
+.physics-root .hw-cartouche .hw-label-title {
+  font-size: 25px;
+}
 .physics-root .hw-label-subtitle {
   font-family: var(--font-display);
   font-style: italic;

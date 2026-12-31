@@ -34,6 +34,7 @@
 
 .site-header__brand {
   display: flex;
+  min-height: 2.75rem;
   flex: none;
   align-items: center;
   gap: 0.625rem;

@@ -17,9 +17,7 @@ export function SourcesList({ sources }: Props) {
   const unique = Array.from(new Map(sources.map((s) => [s.url, s])).values());
   return (
     <section className="border-fg-disabled/25 flex flex-col gap-3 border-t pt-6">
-      <h3 className="text-fg-muted font-mono text-[10px] tracking-[0.32em] uppercase">
-        sources · 引用
-      </h3>
+      <h3 className="text-fg-muted text-xs">sources · 引用</h3>
       <ul className="flex flex-col">
         {unique.map((src) => (
           <li
@@ -33,9 +31,7 @@ export function SourcesList({ sources }: Props) {
               className="group flex items-center justify-between gap-4 py-2.5"
             >
               <div className="flex min-w-0 items-baseline gap-3">
-                <span className="text-fg-muted shrink-0 font-mono text-[10px] tracking-[0.18em] uppercase">
-                  [{KIND_LABEL[src.kind]}]
-                </span>
+                <span className="text-fg-muted shrink-0 text-xs">[{KIND_LABEL[src.kind]}]</span>
                 <span className="text-fg-secondary group-hover:text-fg-primary ease-product min-w-0 text-[13px] break-words transition-colors">
                   {src.label}
                 </span>

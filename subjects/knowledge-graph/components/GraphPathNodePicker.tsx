@@ -95,7 +95,7 @@ export function GraphPathNodePicker({
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-fg-muted text-[10px] font-medium">
+      <label htmlFor={id} className="text-fg-muted text-xs font-medium">
         {label}
       </label>
       <input
@@ -145,7 +145,7 @@ export function GraphPathNodePicker({
                 )}
               >
                 <span className="min-w-0 flex-1 truncate">{node.label}</span>
-                <span className="text-fg-muted shrink-0 text-[10px]">
+                <span className="text-fg-muted shrink-0 text-xs">
                   {DOMAIN_META[node.domain].label}
                 </span>
               </button>
@@ -155,7 +155,7 @@ export function GraphPathNodePicker({
       ) : null}
       <div role="status">
         {open && !expanded ? (
-          <p className="text-fg-muted text-[11px]">当前筛选下没有匹配的节点。</p>
+          <p className="text-fg-muted text-xs">当前筛选下没有匹配的节点。</p>
         ) : null}
       </div>
     </div>

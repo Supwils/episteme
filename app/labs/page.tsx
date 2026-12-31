@@ -5,6 +5,9 @@ import {
   PAGE_LEDE_CLASS,
   PAGE_TITLE_CLASS,
 } from "@/components/chrome/page-frame";
+import { SpriteSeal } from "@/components/design/SpriteSeal";
+import { subjectAccent } from "@/lib/design/domain-accent";
+import { isSealDomain } from "@/lib/design/seals";
 import { withCanonicalPath } from "@/lib/article-canonical";
 import {
   findLabs,
@@ -101,8 +104,11 @@ export default async function LabsPage({ searchParams }: { searchParams: Promise
             <header className="border-border-subtle mb-3 flex items-center justify-between gap-3 border-b pb-2">
               <h2
                 id={`labs-${group.id}`}
-                className="font-display text-fg-primary text-xl font-semibold"
+                className="font-display text-fg-primary flex items-center gap-3 text-xl font-semibold"
               >
+                {isSealDomain(group.id) && (
+                  <SpriteSeal domain={group.id} size={28} color={subjectAccent(group.id)} />
+                )}
                 {group.label}
               </h2>
               <Link

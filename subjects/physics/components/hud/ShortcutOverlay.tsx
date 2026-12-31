@@ -6,12 +6,12 @@ import { Close } from "./icons";
 type Shortcut = { keys: string[]; desc: string };
 
 const ROWS: Shortcut[] = [
-  { keys: ["↑", "↓"], desc: "切换 tier · 跨段自动跳过 placeholder" },
-  { keys: ["←", "→"], desc: "Physics 多页档 · 上一页 / 下一页" },
-  { keys: ["1", "…", "9"], desc: "直跳 tier · Universe 1–8 → T0–T7 · Physics 1–9 → P0–P8" },
-  { keys: ["O"], desc: "打开当前 tier 的 atlas 知识面板" },
-  { keys: ["Esc"], desc: "关闭 atlas 面板 / 快捷键面板" },
-  { keys: ["?"], desc: "唤起本面板" },
+  { keys: ["↑", "↓"], desc: "换到上一个或下一个主题" },
+  { keys: ["←", "→"], desc: "物理板块：上一页、下一页" },
+  { keys: ["1", "…", "9"], desc: "直接跳到第几个主题" },
+  { keys: ["O"], desc: "展开当前主题的讲解" },
+  { keys: ["Esc"], desc: "关闭讲解或本面板" },
+  { keys: ["?"], desc: "打开本面板" },
 ];
 
 /**
@@ -37,7 +37,7 @@ export function ShortcutOverlay({ open, onClose }: { open: boolean; onClose: () 
           <motion.div
             key="panel"
             role="dialog"
-            aria-label="Keyboard shortcuts"
+            aria-label="快捷键"
             className="hud-capsule fixed top-1/2 left-1/2 z-50 w-[min(420px,92vw)] -translate-x-1/2 -translate-y-1/2 px-6 py-5"
             initial={{ opacity: 0, scale: 0.96, y: "-46%" }}
             animate={{ opacity: 1, scale: 1, y: "-50%" }}
@@ -45,12 +45,12 @@ export function ShortcutOverlay({ open, onClose }: { open: boolean; onClose: () 
             transition={{ duration: 0.22, ease: [0.22, 0.61, 0.36, 1] }}
           >
             <div className="flex items-center justify-between pb-3">
-              <span className="hud-meta text-fg-muted">keyboard · 快捷键</span>
+              <span className="text-fg-primary text-base font-semibold">快捷键</span>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close shortcuts"
-                className="border-fg-disabled/40 text-fg-secondary hover:border-fg-secondary hover:text-fg-primary ease-product flex h-6 w-6 items-center justify-center border transition-colors duration-150"
+                aria-label="关闭快捷键"
+                className="border-fg-disabled/40 text-fg-secondary hover:border-fg-secondary hover:text-fg-primary ease-product flex h-9 w-9 items-center justify-center border transition-colors duration-150"
               >
                 <Close className="h-3 w-3" />
               </button>
@@ -72,9 +72,6 @@ export function ShortcutOverlay({ open, onClose }: { open: boolean; onClose: () 
                 </li>
               ))}
             </ul>
-            <p className="text-fg-muted mt-3 pt-3 font-mono text-[10px] tracking-[0.24em] uppercase">
-              tap outside · close
-            </p>
           </motion.div>
         </>
       ) : null}

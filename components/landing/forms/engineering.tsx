@@ -167,7 +167,7 @@ function Sheet() {
           ))}
         </span>
       ))}
-      <figure className="eng-truss">
+      <figure className="eng-truss" tabIndex={0} aria-label="桁架受力图，窄屏可横向滚动">
         <Truss />
       </figure>
       <div className="eng-notes">

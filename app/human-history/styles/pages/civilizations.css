@@ -106,14 +106,14 @@
 
 .civ-compare__axis-label {
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: 13px;
   fill: var(--parchment-dim);
   pointer-events: none;
 }
 
 .civ-compare__ring-label {
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 12px;
   fill: var(--parchment-mute);
   pointer-events: none;
 }
@@ -166,8 +166,7 @@
 .civ-fact-card {
   background: var(--bg-card, rgba(26, 21, 15, 0.88));
   border: 1px solid var(--border);
-  border-left-width: 4px;
-  border-radius: var(--radius-lg, 14px);
+  border-radius: 4px;
   padding: 20px 24px;
   display: flex;
   flex-direction: column;

@@ -1,10 +1,26 @@
 /* === SCHOLARLY BROWSE PAGE === */
 
 .human-history-root .scholarly-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 10px;
-  margin-bottom: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-bottom: 24px;
+}
+
+.human-history-root .scholarly-stats .ls-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.human-history-root .scholarly-stats span {
+  font-size: 0.875rem;
+  color: var(--parchment-mute);
+}
+
+.human-history-root .scholarly-stats strong {
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .human-history-root .scholarly-grid {
@@ -17,7 +33,7 @@
   text-align: left;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: 4px;
   padding: 20px;
   cursor: pointer;
   transition: all 0.25s;
@@ -43,10 +59,8 @@
 }
 
 .human-history-root .sch-card-era {
-  font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: 99px;
-  border: 1px solid;
+  font-size: 0.8125rem;
+  color: var(--parchment-dim);
 }
 
 .human-history-root .sch-card-year {
@@ -71,7 +85,6 @@
   color: var(--gold);
   line-height: 1.6;
   margin: 0 0 10px;
-  opacity: 0.8;
 }
 
 .human-history-root .sch-card-facts {
@@ -83,12 +96,9 @@
 .human-history-root .sch-card-fact {
   font-size: 0.875rem;
   color: var(--parchment-dim);
-  line-height: 1.5;
-  padding: 4px 8px;
-  background: var(--bg-card-hover);
-  border-radius: 4px;
-  border-left: 2px solid var(--gold);
-  opacity: 0.7;
+  line-height: 1.6;
+  padding-left: 10px;
+  border-left: 1px solid var(--border-hover);
 }
 
 .human-history-root .ls-sch-btn {

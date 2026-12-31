@@ -23,10 +23,10 @@ export function renderLessons() {
   const totalFigures = new Set(LESSONS.flatMap(l => (l.cases || []).flatMap(c => c.relatedFigures || []))).size;
   const totalEvents = new Set(LESSONS.flatMap(l => (l.cases || []).flatMap(c => c.relatedEvents || []))).size;
   stats.innerHTML = `
-    <div class="ls-stat"><strong>${LESSONS.length}</strong><span>历史主题</span></div>
-    <div class="ls-stat"><strong>${totalCases}</strong><span>历史案例</span></div>
-    <div class="ls-stat"><strong>${totalFigures}</strong><span>关联人物</span></div>
-    <div class="ls-stat"><strong>${totalEvents}</strong><span>关联事件</span></div>
+    <div class="ls-stat"><span>历史主题</span><strong>${LESSONS.length}</strong></div>
+    <div class="ls-stat"><span>历史案例</span><strong>${totalCases}</strong></div>
+    <div class="ls-stat"><span>关联人物</span><strong>${totalFigures}</strong></div>
+    <div class="ls-stat"><span>关联事件</span><strong>${totalEvents}</strong></div>
   `;
   page.appendChild(stats);
 
@@ -47,8 +47,7 @@ export function renderLessons() {
   const intro = el('div', { class: 'lessons-intro' });
   intro.innerHTML = `
     <blockquote class="ls-intro-quote">
-      "那些不能铭记过去的人注定要重蹈覆辙。"
-      <cite>——乔治·桑塔亚纳</cite>
+      “那些不能铭记过去的人注定要重蹈覆辙。”<cite>乔治·桑塔亚纳</cite>
     </blockquote>
   `;
   page.appendChild(intro);
@@ -112,7 +111,6 @@ export function renderLessons() {
 
 function createLessonCard(lesson) {
   const card = el('div', { class: 'ls-lesson-card', 'data-lesson': lesson.id });
-  card.style.setProperty('--ls-color', lesson.color);
 
   const bodyId = `ls-lesson-body-${lesson.id}`;
   // A button can hold only phrasing content, so the title stays a heading by
@@ -125,7 +123,7 @@ function createLessonCard(lesson) {
     'aria-controls': bodyId,
   });
   head.innerHTML = `
-    <span class="ls-lesson-icon" style="color:${lesson.color}">${icon(lesson.icon, '1em', 'baseline')}</span>
+    <span class="ls-lesson-icon">${icon(lesson.icon, '1em', 'baseline')}</span>
     <span class="ls-lesson-info">
       <span class="ls-lesson-title">${escapeHtml(lesson.title)}</span>
       <span class="ls-lesson-subtitle">${escapeHtml(lesson.subtitle)}</span>

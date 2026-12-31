@@ -54,6 +54,7 @@ export function Cartouche({
       initial={{ opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={baseTransition}
+      className="hw-cartouche"
     >
       {/* paper plate behind */}
       <rect
@@ -109,7 +110,7 @@ export function Cartouche({
 
       <text
         x={cx}
-        y={cy + 3}
+        y={cy - 2}
         textAnchor="middle"
         className="hw-label-title"
         fill="var(--hw-ink)"
@@ -120,7 +121,7 @@ export function Cartouche({
       {subtitle && (
         <text
           x={cx}
-          y={cy + 22}
+          y={cy + 24}
           textAnchor="middle"
           className="hw-label-caption"
           fill="var(--hw-ink-soft)"

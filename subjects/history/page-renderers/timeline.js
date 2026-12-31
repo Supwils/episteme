@@ -9,7 +9,7 @@ import { getQuery } from '../lib/router.js';
 import { getReadingProgress, clearReadingProgress, estimateReadMinutes, subscribeReadingProgress } from '../lib/reading-progress.js';
 import { getSimulationId } from '../lib/simulation-links.js';
 import { loadTimelineDetail } from '../lib/timeline-detail-loader';
-import { DETAIL_ICONS, CAT_ICONS } from '../lib/icon-names';
+import { DETAIL_ICONS } from '../lib/icon-names';
 import { timelineIcon as icon } from '../lib/timeline-icons';
 import { escapeHtml } from '../lib/escape-html';
 import { formatYear } from '../lib/format-year';
@@ -24,12 +24,12 @@ const CAT_LABELS = {
 };
 
 const CAT_COLORS = {
-  politics: '#C8A951',
-  military: '#8B1A1A',
-  economy: '#2D6A4F',
-  culture: '#1E3A5F',
-  science: '#4A148C',
-  technology: '#8B4513',
+  politics: 'var(--pigment-society-institutions-ink)',
+  military: 'var(--pigment-history-civilization-ink)',
+  economy: 'var(--pigment-life-mind-ink)',
+  culture: 'var(--pigment-humanities-arts-ink)',
+  science: 'var(--pigment-cosmos-nature-ink)',
+  technology: 'var(--pigment-formal-technology-ink)',
 };
 
 const REGION_LABELS = {
@@ -44,13 +44,13 @@ const REGION_LABELS = {
 const ALL_EVENTS = TIMELINE_EVENT_CATALOG;
 
 const REGION_TABS = [
-  { id: 'all', name: '全部', color: '#c8a951', icon: 'mdi:earth' },
-  { id: 'asia', name: '亚洲', color: '#C8A951', icon: 'mdi:terrain' },
-  { id: 'europe', name: '欧洲', color: '#1E3A5F', icon: 'mdi:pillar' },
-  { id: 'africa', name: '非洲', color: '#8B4513', icon: 'mdi:globe-model' },
-  { id: 'americas', name: '美洲', color: '#2D6A4F', icon: 'mdi:map' },
-  { id: 'oceania', name: '大洋洲', color: '#4A148C', icon: 'mdi:island' },
-  { id: 'global', name: '全球', color: '#4A148C', icon: 'mdi:earth' },
+  { id: 'all', name: '全部', icon: 'mdi:earth' },
+  { id: 'asia', name: '亚洲', icon: 'mdi:terrain' },
+  { id: 'europe', name: '欧洲', icon: 'mdi:pillar' },
+  { id: 'africa', name: '非洲', icon: 'mdi:globe-model' },
+  { id: 'americas', name: '美洲', icon: 'mdi:map' },
+  { id: 'oceania', name: '大洋洲', icon: 'mdi:island' },
+  { id: 'global', name: '全球', icon: 'mdi:earth' },
 ];
 
 let expandedTitle = null;
@@ -233,7 +233,7 @@ async function expandCard(ev, eventEl, savedPage) {
     const card = renderPaginatedCard(ev, record, {
       savedPage,
       era: ERAS.find(era => era.id === ev.era),
-      catColor: CAT_COLORS[ev.cat] || '#c8a951',
+      catColor: CAT_COLORS[ev.cat] || 'var(--gold)',
       catLabel: CAT_LABELS[ev.cat] || ev.cat,
       regionLabel: REGION_LABELS[ev.region] || ev.region,
       onClose: () => collapseCard(true),
@@ -278,13 +278,10 @@ function buildScrubber(goToEra) {
     const seg = el('button', {
       class: 'ys-seg',
       'data-era': era.id,
-      style: `background:${era.color}30;border-color:${era.color}60`,
       title: `${era.name} (${formatYear(era.startYear)} - ${formatYear(era.endYear)})`,
     });
     seg.innerHTML = `<span class="ys-seg-label">${escapeHtml(era.name)}</span>`;
     seg.addEventListener('click', () => goToEra(era.id));
-    seg.addEventListener('mouseenter', () => seg.style.background = `${era.color}50`);
-    seg.addEventListener('mouseleave', () => seg.style.background = `${era.color}30`);
     track.appendChild(seg);
   }
 
@@ -307,22 +304,25 @@ function renderEventCard(ev) {
   const hasDetail = ev.hasDetail;
   const pageCount = ev.detailPageCount;
   const readMins = hasDetail ? estimateReadMinutes(pageCount) : 0;
-  const catColor = CAT_COLORS[ev.cat] || '#c8a951';
+  const catColor = CAT_COLORS[ev.cat] || 'var(--gold)';
   const item = el('div', { class: `tl-event${hasDetail ? ' has-detail' : ''}` });
   item.dataset.title = ev.title;
   item.innerHTML = `
     <div class="tl-event-card">
       <div class="tl-meta">
         <span class="tl-year">${formatYear(ev.year)}</span>
-        <span class="tl-cat" style="color:${catColor};background:${catColor}15">${icon(CAT_ICONS[ev.cat] || 'mdi:tag', 12)} ${CAT_LABELS[ev.cat] || ev.cat}</span>
-        ${hasDetail ? `<span class="tl-has-detail-badge">${icon('mdi:book-open-page-variant', 10)} ${pageCount}页 · 约${readMins}分钟</span>` : ''}
+        <span class="tl-cat" style="color:${catColor}">${CAT_LABELS[ev.cat] || ev.cat}</span>
       </div>
-      <div class="tl-title">${escapeHtml(ev.title)}</div>
-      <div class="tl-desc">${escapeHtml(ev.desc)}</div>
-      ${hasDetail ? `<button type="button" class="tl-expand-hint" aria-label="${escapeHtml(ev.title)}的详细历史" aria-expanded="false">${icon(DETAIL_ICONS.expand, 14)} 详细历史</button>` : ''}
+      <div class="tl-text">
+        <div class="tl-title">${escapeHtml(ev.title)}</div>
+        <div class="tl-desc">${escapeHtml(ev.desc)}</div>
+      </div>
+      <div class="tl-actions">
+      ${hasDetail ? `<button type="button" class="tl-expand-hint" aria-label="${escapeHtml(ev.title)}的详细历史" aria-expanded="false" title="${pageCount} 页，约 ${readMins} 分钟">详细历史 ${icon(DETAIL_ICONS.expand, 14)}</button>` : ''}
       ${hasScholarlyDetail(ev.title) ? `<button class="scholarly-btn" data-sch-title="${escapeHtml(ev.title)}">${icon('mdi:book-open-page-variant', 12)} 深度阅读讲稿</button>` : ''}
       ${getSimulationId(ev.title) ? `<a class="sim-link-btn" href="/human-history/simulations?sim=${getSimulationId(ev.title)}">${icon('mdi:flask-outline', 12)} 历史模拟：如果……</a>` : ''}
-      <a class="event-detail-link" href="/human-history/events/${encodeURIComponent(ev.title)}" onclick="event.stopPropagation()">${icon('mdi:arrow-expand', 12)} 查看详情页</a>
+      <a class="event-detail-link" href="/human-history/events/${encodeURIComponent(ev.title)}" onclick="event.stopPropagation()">详情页 →</a>
+      </div>
     </div>`;
   item.style.setProperty('--dot-color', catColor);
   item.addEventListener('click', (e) => {
@@ -365,28 +365,19 @@ function buildRegionTabs(eraId, events, trackContainer, updateSummary) {
     if (count === 0 && rt.id !== 'all') continue;
 
     const btn = el('button', {
+      type: 'button',
       class: `region-tab${currentRegion === rt.id ? ' active' : ''}`,
+      'aria-pressed': String(currentRegion === rt.id),
     });
     btn.innerHTML = `${icon(rt.icon, 14)} ${rt.name} <span class="rt-count">${count}</span>`;
-    if (currentRegion === rt.id) {
-      btn.style.color = rt.color;
-      btn.style.borderColor = rt.color;
-      btn.style.background = `${rt.color}15`;
-    }
     btn.addEventListener('click', () => {
       activeRegionPerEra[eraId] = rt.id;
       rebuildEraSection(eraId, events, trackContainer);
       updateSummary();
       tabs.querySelectorAll('.region-tab').forEach(b => {
-        b.classList.remove('active');
-        b.style.color = '';
-        b.style.borderColor = '';
-        b.style.background = '';
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
       });
-      btn.classList.add('active');
-      btn.style.color = rt.color;
-      btn.style.borderColor = rt.color;
-      btn.style.background = `${rt.color}15`;
     });
     tabs.appendChild(btn);
   }
@@ -605,15 +596,14 @@ export function renderTimeline() {
       // Era header
       const head = el('div', { class: 'timeline-era-head' });
       head.innerHTML = `
-        <div class="era-icon" style="background:${era.color}20;border:1px solid ${era.color}40">${icon(era.icon, 22)}</div>
-        <div><h2>${escapeHtml(era.name)}</h2><span style="font-size:0.75rem;color:var(--parchment-dim)">${formatYear(era.startYear)} - ${formatYear(era.endYear)} · ${events.length}/${totalEvents.length}个事件</span></div>
-        <div class="era-line" style="background:linear-gradient(90deg,${era.color}40,transparent)"></div>`;
+        <h2>${escapeHtml(era.name)}</h2>
+        <span class="tl-era-span">${formatYear(era.startYear)} – ${formatYear(era.endYear)} · ${events.length === totalEvents.length ? events.length : `${events.length} / ${totalEvents.length}`} 个事件</span>`;
       section.appendChild(head);
 
       // Era intro
       const intro = el('div', { class: 'tl-era-intro' });
       intro.innerHTML = `<p>${escapeHtml(era.desc)}</p>
-        ${era.quote ? `<blockquote class="tl-era-quote">"${escapeHtml(era.quote.text)}"<cite>—— ${escapeHtml(era.quote.author)}</cite></blockquote>` : ''}`;
+        ${era.quote ? `<blockquote class="tl-era-quote">“${escapeHtml(era.quote.text)}”<cite>—— ${escapeHtml(era.quote.author)}</cite></blockquote>` : ''}`;
       section.appendChild(intro);
 
       // Region tabs

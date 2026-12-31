@@ -1,7 +1,7 @@
 "use client";
 
 import content from "@/content/universe-physics/cosmos/T2";
-import { hash01, projectForTier } from "@/subjects/physics/lib/handwritten-coords";
+import { cos, sin, hash01, projectForTier } from "@/subjects/physics/lib/handwritten-coords";
 import { Cartouche } from "../shared/Cartouche";
 import { HandwrittenLabel } from "../shared/HandwrittenLabel";
 import { HandwrittenMarker } from "../shared/HandwrittenMarker";
@@ -15,8 +15,8 @@ function flowPath(seed: number): { d: string; opacity: number } {
   // Start at radius ~ 300 from attractor at random angle, spiral inward.
   const startAngle = hash01(seed) * Math.PI * 2;
   const startR = 280 + hash01(seed + 0.1) * 140;
-  const startX = ATTRACTOR.x + Math.cos(startAngle) * startR;
-  const startY = ATTRACTOR.y + Math.sin(startAngle) * startR;
+  const startX = ATTRACTOR.x + cos(startAngle) * startR;
+  const startY = ATTRACTOR.y + sin(startAngle) * startR;
   const steps = 8;
   const pts: Array<[number, number]> = [[startX, startY]];
   for (let s = 1; s <= steps; s++) {
@@ -24,7 +24,7 @@ function flowPath(seed: number): { d: string; opacity: number } {
     const r = startR * (1 - t * 0.85);
     const a = startAngle + t * (1.0 + hash01(seed + 0.3) * 0.6);
     const jitter = (hash01(seed + s * 0.7) - 0.5) * 12;
-    pts.push([ATTRACTOR.x + Math.cos(a) * r + jitter, ATTRACTOR.y + Math.sin(a) * r + jitter]);
+    pts.push([ATTRACTOR.x + cos(a) * r + jitter, ATTRACTOR.y + sin(a) * r + jitter]);
   }
   // Catmull–Rom → cubic bezier (simple loop)
   const first = pts[0]!;
@@ -131,10 +131,10 @@ export function Tier2HwScene() {
           return (
             <line
               key={i}
-              x1={Math.cos(a) * 22}
-              y1={Math.sin(a) * 22}
-              x2={Math.cos(a) * (42 + (i % 3) * 10)}
-              y2={Math.sin(a) * (42 + (i % 3) * 10)}
+              x1={cos(a) * 22}
+              y1={sin(a) * 22}
+              x2={cos(a) * (42 + (i % 3) * 10)}
+              y2={sin(a) * (42 + (i % 3) * 10)}
               stroke="var(--hw-gold)"
               strokeWidth={0.5}
               opacity={0.55}
@@ -159,8 +159,8 @@ export function Tier2HwScene() {
               key={i}
               x1={0}
               y1={0}
-              x2={Math.cos(a) * 22}
-              y2={Math.sin(a) * 22}
+              x2={cos(a) * 22}
+              y2={sin(a) * 22}
               stroke="var(--hw-ink-soft)"
               strokeWidth={0.6}
             />

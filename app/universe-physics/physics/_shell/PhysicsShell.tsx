@@ -1,74 +1,33 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { FloatingViewControl } from "@/subjects/physics/components/hud/FloatingViewControl";
-import { KeyboardNav } from "@/subjects/physics/components/hud/KeyboardNav";
-import { MobileTierStrip } from "@/subjects/physics/components/hud/MobileTierStrip";
 import { PhysicsPager } from "@/subjects/physics/components/hud/PhysicsPager";
-import { SkipLink } from "@/subjects/physics/components/hud/SkipLink";
-import { SubjectCard } from "@/subjects/physics/components/hud/SubjectCard";
+import { SheetSetting, SheetShell } from "@/subjects/physics/components/hud/SheetShell";
 import { SwipePager } from "@/subjects/physics/components/hud/SwipePager";
-import { TierAriaLive } from "@/subjects/physics/components/hud/TierAriaLive";
-import { TierRail } from "@/subjects/physics/components/hud/TierRail";
-import { TopBar } from "@/subjects/physics/components/hud/TopBar";
-import { HoverTooltip } from "@/subjects/physics/components/knowledge/HoverTooltip";
-import { KnowledgePanel } from "@/subjects/physics/components/knowledge/KnowledgePanel";
-import { HW_VIEWBOX_STRING } from "@/subjects/physics/lib/handwritten-coords";
 import { ActivePhysicsHandwrittenScene } from "@/subjects/physics/scenes-handwritten/physics/ActivePhysicsHandwrittenScene";
-import { HandwrittenDefs } from "@/subjects/physics/scenes-handwritten/shared/HandwrittenDefs";
-import { PaperBackground } from "@/subjects/physics/scenes-handwritten/shared/PaperBackground";
 import { useHandwrittenStore } from "@/subjects/physics/store/useHandwrittenStore";
 
-/**
- * Physics section shell. SVG-only (no R3F canvas); reuses the universe
- * handwritten primitives + HUD by lifting them onto the SVG layer. The
- * FloatingViewControl reads section from pathname and adapts its
- * segments accordingly.
- */
+/** The physics topics, one drawn sheet (or several pages) each. */
 export function PhysicsShell({ children }: { children: ReactNode }) {
-  const theme = useHandwrittenStore((s) => s.theme);
-  const palette = useHandwrittenStore((s) => s.physicsPalette);
+  const palette = useHandwrittenStore((state) => state.physicsPalette);
+  const setPalette = useHandwrittenStore((state) => state.setPhysicsPalette);
 
   return (
-    <div
-      data-section="physics"
-      data-hw-theme={theme}
-      data-force-night={palette === "night" ? "true" : undefined}
-      className="relative h-dvh w-full overflow-hidden"
-      style={{ background: "var(--hw-bg)", color: "var(--hw-ink)" }}
+    <SheetShell
+      section="physics"
+      forceNight={palette === "night"}
+      sceneId="physics-scene"
+      sceneLabel="本主题的手绘示意图"
+      scene={<ActivePhysicsHandwrittenScene />}
+      belowScene={<PhysicsPager />}
+      settings={
+        <SheetSetting onClick={() => setPalette(palette === "night" ? "paper" : "night")}>
+          {palette === "night" ? "换成稿纸底色" : "换成深色底色"}
+        </SheetSetting>
+      }
     >
-      <SkipLink targetId="physics-scene" />
-      <TierAriaLive />
-      <svg
-        id="physics-scene"
-        tabIndex={-1}
-        className="absolute inset-0 h-full w-full focus:outline-none"
-        viewBox={HW_VIEWBOX_STRING}
-        preserveAspectRatio="xMidYMid meet"
-        aria-label="Physics atlas scene"
-      >
-        <HandwrittenDefs />
-        <PaperBackground />
-        <ActivePhysicsHandwrittenScene />
-      </svg>
-
-      <div className="pointer-events-none absolute inset-0 z-20">
-        <TopBar />
-        <TierRail />
-        <MobileTierStrip />
-        <div className="pointer-events-none absolute right-0 bottom-16 left-0 flex justify-start px-5 pb-2 md:bottom-0 md:px-10 md:pb-10">
-          <SubjectCard />
-        </div>
-        <PhysicsPager />
-      </div>
-
-      <HoverTooltip />
-      <KnowledgePanel />
-      <FloatingViewControl />
-      <KeyboardNav />
       <SwipePager />
-
-      <div className="hidden">{children}</div>
-    </div>
+      {children}
+    </SheetShell>
   );
 }

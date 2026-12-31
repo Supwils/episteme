@@ -1,7 +1,7 @@
 "use client";
 
 import content from "@/content/universe-physics/cosmos/T3";
-import { hash01, projectForTier } from "@/subjects/physics/lib/handwritten-coords";
+import { cos, sin, hash01, projectForTier } from "@/subjects/physics/lib/handwritten-coords";
 import { Cartouche } from "../shared/Cartouche";
 import { HandwrittenLabel } from "../shared/HandwrittenLabel";
 import { HandwrittenMarker } from "../shared/HandwrittenMarker";
@@ -17,8 +17,8 @@ function spiralPath(g: Galaxy, armIndex: number, samples = 24): string {
     const t = i / (samples - 1);
     const r = t * g.r;
     const theta = offset + t * 3.4 + g.tilt;
-    const x = g.cx + Math.cos(theta) * r;
-    const y = g.cy + Math.sin(theta) * r * 0.6; // squash for tilt
+    const x = g.cx + cos(theta) * r;
+    const y = g.cy + sin(theta) * r * 0.6; // squash for tilt
     pts.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`);
   }
   return pts.join(" ");
@@ -43,7 +43,7 @@ export function Tier3HwScene() {
   const dwarfDots = Array.from({ length: 22 }, (_, i) => {
     const a = hash01(i * 4.7 + 1) * Math.PI * 2;
     const r = 200 + hash01(i * 9.1 + 2) * 200;
-    return { x: Math.cos(a) * r, y: Math.sin(a) * r, sym: ["α", "β", "γ", "δ", "ε", "ζ"][i % 6] };
+    return { x: cos(a) * r, y: sin(a) * r, sym: ["α", "β", "γ", "δ", "ε", "ζ"][i % 6] };
   });
 
   return (

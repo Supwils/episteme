@@ -34,3 +34,15 @@ export const EDGE_WIDTHS: Record<HistoryGraphEdge["type"], number> = {
   temporal: 0.5,
   "era-seq": 1.8,
 };
+
+/** Shared by the worker and the main-thread fallback. Wide enough that the fitted
+ *  view stays below the zoom at which the renderer stops thinning labels. */
+export const HISTORY_LAYOUT = {
+  repulsionStrength: 5000,
+  attractionStrength: 0.008,
+  centerGravity: 0.04,
+  domainClusterStrength: 0.05,
+  damping: 0.88,
+  minDistance: 60,
+  maxIterations: 300,
+};

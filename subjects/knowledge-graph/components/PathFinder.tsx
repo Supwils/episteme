@@ -349,7 +349,7 @@ export function PathFinder({
 
   const manualControls = (
     <div className="flex flex-col gap-2.5">
-      <span className="text-fg-muted text-[10px] font-medium tracking-wider uppercase">
+      <span className="text-fg-muted text-xs font-medium tracking-wider uppercase">
         选择两个节点，查看它们如何相连
       </span>
       <GraphPathNodePicker
@@ -484,10 +484,10 @@ export function PathFinder({
                             : "border-border-faint hover:border-accent-gold/30 hover:bg-accent-gold/[0.06] bg-[var(--input-bg)]"
                         )}
                       >
-                        <span className="text-fg-secondary group-hover:text-fg-primary block text-[11px] font-medium">
+                        <span className="text-fg-secondary group-hover:text-fg-primary block text-xs font-medium">
                           {tour.title}
                         </span>
-                        <span className="text-fg-muted block text-[10px] leading-snug">
+                        <span className="text-fg-muted block text-xs leading-snug">
                           {tour.subtitle}
                         </span>
                       </button>
@@ -499,11 +499,11 @@ export function PathFinder({
               {activeTour && activeTourSteps.length > 0 && (
                 <div className="border-accent-gold/15 bg-accent-gold/[0.04] order-first rounded-lg border p-2.5">
                   <div className="mb-2">
-                    <span className="text-fg-primary/70 block text-[10px] font-medium tracking-wider uppercase">
+                    <span className="text-fg-primary/70 block text-xs font-medium tracking-wider uppercase">
                       路线解释
                     </span>
                     <div className="mt-0.5 flex items-center justify-between gap-2">
-                      <span className="text-fg-secondary min-w-0 text-[11px] leading-snug">
+                      <span className="text-fg-secondary min-w-0 text-xs leading-snug">
                         {activeTour.title} · {activeStepIndex + 1}/{activeTourSteps.length}
                       </span>
                       <div className="flex shrink-0 items-center gap-1">
@@ -629,7 +629,7 @@ export function PathFinder({
                     {activeTourArticleHref ? (
                       <Link
                         href={activeTourArticleHref}
-                        className="text-fg-primary hover:text-fg-primary border-accent-gold/40 hover:border-accent-gold mt-2 inline-flex min-h-8 items-center border-b text-[10px] transition-colors"
+                        className="text-fg-primary hover:text-fg-primary border-accent-gold/40 hover:border-accent-gold mt-2 inline-flex min-h-8 items-center border-b text-xs transition-colors"
                       >
                         阅读当前文章 →
                       </Link>
@@ -672,14 +672,14 @@ export function PathFinder({
                           </span>
                           <span className="min-w-0">
                             <span className="flex items-center gap-1.5">
-                              <span className="text-fg-primary group-hover:text-fg-primary truncate text-[11px] font-medium">
+                              <span className="text-fg-primary group-hover:text-fg-primary truncate text-xs font-medium">
                                 {step.title}
                               </span>
-                              <span className="border-border-faint text-fg-muted shrink-0 rounded-full border px-1.5 py-0.5 text-[9px]">
+                              <span className="border-border-faint text-fg-muted shrink-0 rounded-full border px-1.5 py-0.5 text-xs">
                                 {step.focus}
                               </span>
                             </span>
-                            <span className="text-fg-muted mt-0.5 block text-[10.5px] leading-snug">
+                            <span className="text-fg-muted mt-0.5 block text-xs leading-snug">
                               {step.summary}
                             </span>
                           </span>
@@ -695,10 +695,10 @@ export function PathFinder({
               {chain.length > 0 && (
                 <div className="border-border-faint border-t pt-2.5">
                   <div className="mb-2 flex items-center gap-1.5">
-                    <span className="text-fg-muted text-[10px] font-medium tracking-wider uppercase">
+                    <span className="text-fg-muted text-xs font-medium tracking-wider uppercase">
                       连接路径
                     </span>
-                    <span role="status" className="text-accent-gold text-[10px]">
+                    <span role="status" className="text-accent-gold text-xs">
                       {chain.length} 个节点 · {chain.length - 1} 段关系
                     </span>
                   </div>
@@ -722,7 +722,7 @@ export function PathFinder({
                             />
                             <span
                               className={clsx(
-                                "py-0.5 text-[10.5px] leading-snug",
+                                "py-0.5 text-xs leading-snug",
                                 item.relToNext ? "text-fg-muted" : "text-fg-disabled italic"
                               )}
                             >
@@ -738,7 +738,7 @@ export function PathFinder({
 
               <p
                 role="status"
-                className="border-border-faint text-fg-muted border-t pt-2.5 text-center text-[11px] empty:border-0 empty:p-0"
+                className="border-border-faint text-fg-muted border-t pt-2.5 text-center text-xs empty:border-0 empty:p-0"
               >
                 {pathStartId && pathEndId && !pathResult
                   ? pathEndpointsVisible

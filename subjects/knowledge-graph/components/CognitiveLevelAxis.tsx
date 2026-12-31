@@ -16,7 +16,7 @@ export function CognitiveLevelAxis({
         {KNOWLEDGE_LEVELS.map((level) => (
           <span
             key={level.id}
-            className={`border px-1.5 py-1 font-mono text-[9px] ${
+            className={`border px-1.5 py-1 font-mono text-xs ${
               level.id === activeLevel
                 ? "border-accent-gold/50 bg-bg-deep/90 text-accent-gold"
                 : "border-border-faint bg-bg-deep/75 text-fg-muted"
@@ -37,7 +37,7 @@ export function CognitiveLevelAxis({
       {KNOWLEDGE_LEVELS.map((level) => (
         <div
           key={level.id}
-          className={`border-t px-2 pt-1.5 text-center font-mono text-[9px] tracking-[0.1em] uppercase ${
+          className={`border-t px-2 pt-1.5 text-center text-xs ${
             level.id === activeLevel
               ? "border-accent-gold/55 text-accent-gold"
               : "border-border-faint text-fg-disabled"

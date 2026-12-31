@@ -42,7 +42,7 @@ export function LabSlider({
         className="w-full"
         style={{ accentColor: accent }}
       />
-      <span id={hintId} className="text-fg-muted mt-1 block text-[10.5px] leading-snug">
+      <span id={hintId} className="text-fg-muted mt-1 block text-xs leading-snug">
         {hint}
       </span>
     </label>
@@ -52,7 +52,7 @@ export function LabSlider({
 export function LabMetric({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
     <div className="border-border-faint bg-bg-elevated rounded-lg border px-3 py-2.5">
-      <div className="text-fg-muted text-[10.5px] tracking-wide">{label}</div>
+      <div className="text-fg-muted text-xs tracking-wide">{label}</div>
       <div className="text-fg-primary text-lg font-semibold">{value}</div>
       <div className="text-fg-muted text-xs leading-snug">{sub}</div>
     </div>

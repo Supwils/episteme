@@ -31,9 +31,7 @@ export function LearningPathTrace({
         className="border-border-faint border-y py-4"
       >
         <div className="mb-3">
-          <p className="text-accent-gold font-mono text-[10px] tracking-[0.16em] uppercase">
-            知识来路 · {nodes.length} 步
-          </p>
+          <p className="text-accent-gold text-xs">知识来路 · {nodes.length} 步</p>
           <h3 id="learning-path-heading" className="text-fg-primary mt-1 text-sm font-semibold">
             {curatedPath?.title ?? "逐级前置路径"}
           </h3>
@@ -62,7 +60,7 @@ export function LearningPathTrace({
                   onClick={() => onNodeClick(node.id)}
                   disabled={unavailable}
                   aria-current={isCurrent ? "step" : undefined}
-                  className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] transition-colors disabled:opacity-50 ${
+                  className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-xs transition-colors disabled:opacity-50 ${
                     isCurrent
                       ? "border-accent-gold/50 bg-accent-gold/10 text-accent-gold"
                       : "border-border-faint bg-bg-floating text-fg-muted hover:border-border-strong hover:text-fg-primary"
@@ -83,10 +81,10 @@ export function LearningPathTrace({
                     {node.label}
                   </button>
                   {unavailable ? (
-                    <span className="text-fg-muted ml-2 text-[10px]">当前筛选隐藏</span>
+                    <span className="text-fg-muted ml-2 text-xs">当前筛选隐藏</span>
                   ) : null}
                   {step ? (
-                    <p className="text-fg-muted mt-0.5 text-[11px] leading-relaxed">
+                    <p className="text-fg-muted mt-0.5 text-xs leading-relaxed">
                       {step.transition}
                     </p>
                   ) : null}

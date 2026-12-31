@@ -183,8 +183,8 @@
   margin-bottom: 8px;
 }
 
-/* Map, atlas and relation canvases fill the screen below the header. */
-.human-history-root:has(.history-visual-interactive:not([data-view="civilizations"]))
+/* Map and relation canvases fill the screen below the header. */
+.human-history-root:has(.history-visual-interactive:is([data-view="map"], [data-view="graph"]))
   > [data-domain-footer] {
   display: none;
 }

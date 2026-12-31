@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cn } from "@/components/ui/utils/cn";
 
 const LINK_CLASS =
-  "text-fg-muted hover:text-fg-primary underline-offset-4 transition-colors hover:underline";
+  "text-fg-muted hover:text-fg-primary inline-flex items-center underline-offset-4 transition-colors hover:underline max-lg:min-h-11";
 
 /** 首页 › 学科 › 板块 › 本篇. */
 export default function Breadcrumb({

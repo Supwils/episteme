@@ -85,7 +85,7 @@ const NOTE_G = [
 
 function NoteG() {
   return (
-    <div className="cs-note">
+    <div className="cs-note" role="region" aria-label="注 G 的运算表，窄屏可横向滚动" tabIndex={0}>
       <table>
         <thead>
           <tr>

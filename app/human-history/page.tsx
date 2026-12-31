@@ -43,8 +43,8 @@ export default function HumanHistoryPage() {
     {
       href: "/human-history/atlas",
       label: "历史图谱",
-      description: "探索历史事件、人物与时代之间的关联",
-      tag: "交互图",
+      description: "七个时代的主题总表，选一个主题按场景读",
+      tag: "主题表",
     },
     {
       href: "/human-history/civilizations",

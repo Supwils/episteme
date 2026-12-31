@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import CaseStudiesPage from "../case-studies/page";
@@ -62,7 +62,9 @@ describe("economics catalogues", () => {
 
   it("offers theory branches as working filters", () => {
     render(<TheoriesPage />);
-    expect(groupNames()).toEqual([
+    const chips = within(screen.getByRole("group", { name: "按分类筛选" }));
+    expect(chips.getAllByRole("button").map((chip) => chip.textContent)).toEqual([
+      "全部",
       "微观经济学",
       "宏观经济学",
       "国际经济学",
@@ -71,6 +73,10 @@ describe("economics catalogues", () => {
       "博弈论",
       "制度经济学",
     ]);
-    expect(screen.getByRole("button", { name: "制度经济学" })).toBeTruthy();
+    // Seven thin branches: each card names its own instead of a heading over one row.
+    fireEvent.click(chips.getByRole("button", { name: "制度经济学" }));
+    const cards = [...document.querySelectorAll(".section-browser__info")];
+    expect(cards.length).toBeGreaterThan(0);
+    for (const card of cards) expect(card.textContent).toContain("制度经济学");
   });
 });

@@ -22,28 +22,15 @@ export default function PhilosophyTreePage() {
       <PageHeader
         domain="philosophy"
         title="传承树"
-        description="从苏格拉底到维特根斯坦，从孔子到京都学派。连线表示一位哲学家影响了另一位。"
+        description="从孔子到王阳明，从苏格拉底到波伏瓦。连线表示一位哲学家影响了另一位。"
       />
 
       <noscript>
         <PhilosophyTreeReading />
       </noscript>
-      <div
-        data-script-only
-        className="border-border-faint bg-bg-near overflow-hidden rounded-sm border"
-      >
+      <div data-script-only>
         <PhilosophyTree />
       </div>
-
-      <section data-script-only className="border-border-faint mt-8 border-t pt-6">
-        <h2 className="text-fg-primary text-base font-semibold">怎样操作</h2>
-        <ul className="text-fg-secondary mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed">
-          <li>滚轮缩放，拖拽平移</li>
-          <li>点击节点查看哲学家简介</li>
-          <li>使用顶部按钮按传统或时代筛选</li>
-          <li>双击节点可跳转哲学家详情页（如有）</li>
-        </ul>
-      </section>
     </div>
   );
 }

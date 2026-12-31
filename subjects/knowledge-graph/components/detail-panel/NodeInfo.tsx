@@ -103,7 +103,7 @@ export function NodeInfo({ node, connectedCount }: NodeInfoProps) {
             {node.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-fg-muted rounded-md bg-[var(--input-bg)] px-2 py-0.5 font-mono text-[10px] tracking-wide"
+                className="text-fg-muted rounded-md bg-[var(--input-bg)] px-2 py-0.5 font-mono text-xs tracking-wide"
               >
                 {tag}
               </span>

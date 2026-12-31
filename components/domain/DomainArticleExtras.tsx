@@ -94,7 +94,7 @@ export function DomainArticleExtras({
 
   return (
     <>
-      {molecule ? <MoleculeViewer pdbId={molecule} title={title} accent={accent} /> : null}
+      {molecule ? <MoleculeViewer pdbId={molecule} title={title} /> : null}
       {interactive && Interactive ? (
         <div id={articleInteractiveAnchor(interactive)} className="scroll-mt-28" tabIndex={-1}>
           <Interactive />

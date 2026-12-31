@@ -38,8 +38,8 @@ export function RelatedTiers({ content }: { content: TierContent }) {
 
   return (
     <section className="flex flex-col gap-3">
-      <div className="text-fg-muted flex items-baseline gap-3 font-mono text-[10px] tracking-[0.3em] uppercase">
-        <span className="text-accent-cool/80">互文 · cross-links</span>
+      <div className="text-fg-muted flex items-baseline gap-3 text-xs">
+        <span className="text-accent-cool/80">相关主题</span>
         <span aria-hidden className="text-fg-disabled">
           {links.length}
         </span>
@@ -60,24 +60,19 @@ export function RelatedTiers({ content }: { content: TierContent }) {
                   "ease-product group flex items-center gap-2 rounded-full border px-3 py-1.5 transition-colors duration-150",
                   isCross
                     ? "border-accent-cool/50 bg-accent-cool/8 hover:border-accent-cool hover:bg-accent-cool/15"
-                    : "border-fg-disabled/40 bg-bg-elevated/30 hover:border-accent-warm/60 hover:bg-bg-elevated/60",
+                    : "border-fg-disabled/40 bg-bg-elevated/30 hover:border-accent-warm/60 hover:bg-bg-elevated/60"
                 )}
               >
                 <span
                   data-num
-                  className={cn(
-                    "font-mono text-[10px] tracking-[0.2em] uppercase",
-                    isCross ? "text-accent-cool" : "text-accent-warm/90",
-                  )}
+                  className={cn("text-xs", isCross ? "text-accent-cool" : "text-accent-warm/90")}
                 >
                   {link.tier}
                 </span>
                 <span className="text-fg-primary text-[12px] tracking-tight">
                   {meta.shortLabel}
                 </span>
-                {link.rest ? (
-                  <span className="text-fg-muted text-[11px]">· {link.rest}</span>
-                ) : null}
+                {link.rest ? <span className="text-fg-muted text-xs">· {link.rest}</span> : null}
                 <ArrowUpRight className="text-fg-muted ease-product h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
             </li>

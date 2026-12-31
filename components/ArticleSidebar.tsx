@@ -38,7 +38,9 @@ export function ArticleSidebar({ children, className, contentClassName }: Articl
         className
       )}
     >
-      <div className={cn(contentClassName)}>{children}</div>
+      <div data-article-sidebar className={cn(contentClassName)}>
+        {children}
+      </div>
     </aside>
   );
 }

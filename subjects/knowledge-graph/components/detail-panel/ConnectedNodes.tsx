@@ -36,7 +36,7 @@ export function ConnectedNodes({
   return (
     <Reveal>
       <div className="border-border-faint border-t pt-5">
-        <h3 className="text-fg-muted mb-4 font-mono text-[10px] tracking-[0.3em] uppercase">
+        <h3 className="text-fg-muted mb-4 text-xs">
           前置与关联节点
           {crossDomainCount > 0 && (
             <span className="text-accent-gold"> · {crossDomainCount} 条跨域</span>
@@ -68,17 +68,13 @@ export function ConnectedNodes({
                             {connected.label}
                           </span>
                           {prerequisiteIdSet.has(connected.id) ? (
-                            <span className="text-fg-muted mt-0.5 block font-mono text-[9px] tracking-[0.14em] uppercase">
-                              前置知识
-                            </span>
+                            <span className="text-fg-muted mt-0.5 block text-xs">前置知识</span>
                           ) : null}
                           {connected.domain !== nodeDomain ? (
-                            <span className="text-fg-muted mt-0.5 block font-mono text-[9px] tracking-[0.14em] uppercase">
-                              跨域
-                            </span>
+                            <span className="text-fg-muted mt-0.5 block text-xs">跨域</span>
                           ) : null}
                           {edge?.label ? (
-                            <span className="text-fg-muted mt-0.5 block text-[11px] leading-relaxed">
+                            <span className="text-fg-muted mt-0.5 block text-xs leading-relaxed">
                               {edge.label}
                             </span>
                           ) : null}

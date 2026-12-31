@@ -58,9 +58,7 @@ export function AtlasToc({ sections, anchorPrefix, scrollContainer }: Props) {
       className="border-fg-disabled/25 bg-bg-deep sticky top-0 z-[1] -mx-7 -mt-5 mb-3 flex flex-col gap-1.5 border-b px-7 py-3"
     >
       <div className="flex items-center gap-1.5 overflow-x-auto">
-        <span className="text-fg-muted shrink-0 font-mono text-[9px] tracking-[0.32em] uppercase">
-          §
-        </span>
+        <span className="text-fg-muted shrink-0 text-xs">§</span>
         {sections.map((s, i) => (
           <button
             key={s.heading}
@@ -68,7 +66,7 @@ export function AtlasToc({ sections, anchorPrefix, scrollContainer }: Props) {
             onClick={() => onJump(i)}
             aria-current={i === active ? "true" : undefined}
             className={cn(
-              "ease-product shrink-0 rounded-md px-2 py-1 font-mono text-[10px] tracking-[0.18em] uppercase transition-colors duration-150",
+              "ease-product shrink-0 rounded-md px-2 py-1 text-xs transition-colors duration-150",
               i === active
                 ? "bg-accent-warm/15 text-fg-primary"
                 : "text-fg-muted hover:bg-bg-elevated/40 hover:text-fg-secondary"
@@ -79,7 +77,7 @@ export function AtlasToc({ sections, anchorPrefix, scrollContainer }: Props) {
           </button>
         ))}
       </div>
-      <div className="text-fg-secondary truncate text-[11px] leading-tight">
+      <div className="text-fg-secondary truncate text-xs leading-tight">
         {sections[active]?.heading}
       </div>
     </nav>

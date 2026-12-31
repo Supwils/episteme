@@ -1193,17 +1193,12 @@
   }
 }
 
-.home-continuum__eyebrow,
 .home-continuum__kicker {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--color-fg-muted);
 }
 
 .home-continuum__title {
-  margin-top: 0.5rem;
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
   font-weight: 600;
@@ -1257,8 +1252,7 @@
 
 .home-continuum__stage-index {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: var(--color-fg-muted);
 }
 
@@ -1336,8 +1330,7 @@
 }
 
 .continuum-tabs__index {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: var(--color-fg-muted);
 }
 

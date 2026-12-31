@@ -11,14 +11,35 @@ export const metadata: Metadata = {
   description: "改变心理学进程的里程碑实验与发现",
 };
 
+const MIN_PER_PERIOD = 3;
+const decadeOf = (year: number) => Math.floor(year / 10) * 10;
+
+/** Decade labels, with the sparse early decades joined so no heading stands over one card. */
+function periodLabels(years: number[]): Map<number, string> {
+  const labels = new Map<number, string>();
+  const decades = [...new Set(years.map(decadeOf))].sort((a, b) => a - b);
+  let period: number[] = [];
+  for (const decade of decades) {
+    period.push(decade);
+    const size = years.filter((year) => period.includes(decadeOf(year))).length;
+    if (size < MIN_PER_PERIOD && decade !== decades.at(-1)) continue;
+    const label = period.length > 1 ? `${period[0]}–${period.at(-1)} 年代` : `${period[0]} 年代`;
+    for (const member of period) labels.set(member, label);
+    period = [];
+  }
+  return labels;
+}
+
 export default function ExperimentsPage() {
-  const entries = getAllExperiments().map((experiment) => ({
+  const experiments = getAllExperiments();
+  const periods = periodLabels(experiments.map(({ year }) => year));
+  const entries = experiments.map((experiment) => ({
     slug: experiment.slug,
     title: experiment.title,
     titleEn: experiment.title_en,
     excerpt: experiment.summary ?? extractExcerpt(experiment.content),
     tags: experiment.tags,
-    category: `${Math.floor(experiment.year / 10) * 10} 年代`,
+    category: periods.get(decadeOf(experiment.year))!,
     info0: [`${experiment.year} 年`, experiment.field].filter(Boolean).join(" · "),
     people: experiment.researcher,
   }));

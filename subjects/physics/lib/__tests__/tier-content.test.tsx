@@ -65,12 +65,12 @@ describe("HUD with per-tier content", () => {
         <SubjectCard />
       </TierRouteProvider>
     );
-    expect(screen.getByRole("heading").textContent).toBe("Observable Universe");
+    expect(screen.getByRole("heading").textContent).toBe("可见宇宙");
 
     // The P7 chunk is still held: the card must not wait for it.
     await act(async () => useUniverseStore.getState().setSection("physics", "P7"));
-    expect(screen.getByRole("heading").textContent).toBe("Standard Model & QFT");
-    expect(screen.getByRole("button", { name: /open atlas/ }).getAttribute("data-atlas-tier")).toBe(
+    expect(screen.getByRole("heading").textContent).toBe("标准模型");
+    expect(screen.getByRole("button", { name: /展开讲解/ }).getAttribute("data-atlas-tier")).toBe(
       "P7"
     );
   });
@@ -83,7 +83,7 @@ describe("HUD with per-tier content", () => {
       </TierRouteProvider>
     );
 
-    expect(screen.getByRole("heading", { name: "Laniakea Supercluster" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "超星系团" })).toBeTruthy();
   });
 
   it("switches an open marker panel to a cross-linked tier instead of closing it", async () => {
@@ -99,9 +99,7 @@ describe("HUD with per-tier content", () => {
       useUiStore.getState().openPanel("T5");
     });
 
-    expect(
-      await screen.findByRole("dialog", { name: "Stellar Neighborhood knowledge atlas" })
-    ).toBeTruthy();
+    expect(await screen.findByRole("dialog", { name: "恒星邻域讲解" })).toBeTruthy();
     expect(useUiStore.getState().panelOpen).toBe(true);
   });
 });

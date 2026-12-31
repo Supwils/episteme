@@ -1,7 +1,7 @@
 "use client";
 
 import content from "@/content/universe-physics/cosmos/T0";
-import { hash01, projectForTier } from "@/subjects/physics/lib/handwritten-coords";
+import { cos, sin, hash01, projectForTier } from "@/subjects/physics/lib/handwritten-coords";
 import { Cartouche } from "../shared/Cartouche";
 import { HandwrittenLabel } from "../shared/HandwrittenLabel";
 import { HandwrittenMarker } from "../shared/HandwrittenMarker";
@@ -43,10 +43,10 @@ export function Tier0HwScene() {
           return (
             <line
               key={i}
-              x1={Math.cos(a) * r0}
-              y1={Math.sin(a) * r0}
-              x2={Math.cos(a) * r1}
-              y2={Math.sin(a) * r1}
+              x1={cos(a) * r0}
+              y1={sin(a) * r0}
+              x2={cos(a) * r1}
+              y2={sin(a) * r1}
               stroke="var(--hw-ink-soft)"
               strokeWidth={0.7}
               opacity={0.7}
@@ -59,8 +59,8 @@ export function Tier0HwScene() {
           return (
             <text
               key={sym}
-              x={Math.cos(a) * r}
-              y={Math.sin(a) * r}
+              x={cos(a) * r}
+              y={sin(a) * r}
               textAnchor="middle"
               dominantBaseline="middle"
               className="hw-label-major"
@@ -131,10 +131,10 @@ export function Tier0HwScene() {
         return (
           <line
             key={i}
-            x1={Math.cos(a) * r0}
-            y1={Math.sin(a) * r0}
-            x2={Math.cos(a) * r1}
-            y2={Math.sin(a) * r1}
+            x1={cos(a) * r0}
+            y1={sin(a) * r0}
+            x2={cos(a) * r1}
+            y2={sin(a) * r1}
             stroke="var(--hw-ink-soft)"
             strokeWidth={0.4}
             opacity={0.25 + hash01(i + 50) * 0.2}
@@ -179,9 +179,9 @@ export function Tier0HwScene() {
       {markers.map((m, i) => {
         const p = projectForTier("T0", m.position);
         const angle = Math.atan2(p.y, p.x);
-        const labelR = Math.hypot(p.x, p.y) + 38;
-        const lx = Math.cos(angle) * labelR;
-        const ly = Math.sin(angle) * labelR;
+        const labelR = Math.round(Math.hypot(p.x, p.y)) + 38;
+        const lx = cos(angle) * labelR;
+        const ly = sin(angle) * labelR;
         return (
           <HandwrittenLabel
             key={`${m.id}-label`}

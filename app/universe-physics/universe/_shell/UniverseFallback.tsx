@@ -41,9 +41,7 @@ export function UniverseFallback({ reason = "unsupported" }: { reason?: "unsuppo
                 className="border-fg-disabled/40 hover:border-accent-cool/60 hover:text-fg-primary text-fg-muted focus-visible:border-accent-cool block rounded-lg border px-3 py-3 text-sm transition-colors focus:outline-none"
               >
                 {TIERS[tier].shortLabel}
-                <span className="text-fg-disabled mt-0.5 block text-[11px]">
-                  {TIERS[tier].label}
-                </span>
+                <span className="text-fg-disabled mt-0.5 block text-xs">{TIERS[tier].label}</span>
               </Link>
             </li>
           ))}
