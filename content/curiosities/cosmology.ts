@@ -48,9 +48,9 @@ export const COSMOLOGY_CURIOSITIES: Curiosity[] = [
   },
   {
     id: "observable-universe-larger-than-age",
-    title: "宇宙 138 亿岁，为什么能看到 465 亿光年远？",
+    title: "宇宙 138 亿岁，为什么能看到 460 亿光年远？",
     detail:
-      "光走了 138 亿年，照理最远只能来自 138 亿光年外。可是在光赶路的时候，宇宙一直在膨胀，当初发光的地方已经被带到更远处，今天离我们约 465 亿光年。向四面八方都能看这么远，所以我们能观测的范围，直径约 930 亿光年。",
+      "光走了 138 亿年，照理最远只能来自 138 亿光年外。可是在光赶路的时候，宇宙一直在膨胀，当初发光的地方已经被带到更远处，今天离我们约 460 亿光年。向四面八方都能看这么远，所以我们能观测的范围，直径约 930 亿光年。",
     source:
       "Davis & Lineweaver, Publications of the Astronomical Society of Australia 21 (2004): 97–109",
     tags: ["可观测宇宙", "宇宙膨胀", "共动距离"],

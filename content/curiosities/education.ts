@@ -186,4 +186,13 @@ export const EDUCATION_CURIOSITIES: Curiosity[] = [
     tags: ["交错学习", "归纳学习", "绘画"],
     url: "/education/cognition-and-memory/learning-to-tell-painters-apart",
   },
+  {
+    id: "casa-dei-bambini-quiet-room",
+    title: "别人把她连椅子抬起来，三岁女孩也没有停下",
+    detail:
+      "1907 年，蒙台梭利在罗马的贫民区照管五十来个孩子。她看见一个三岁左右的女孩把圆柱插进木孔，周围的人唱歌、把她连椅子抬起来，她也不停下，一共重复了四十多次。蒙台梭利由此认为，幼儿并非天生不能专心。",
+    source: "Montessori, Il metodo della pedagogia scientifica (1909)",
+    tags: ["蒙台梭利", "专注", "幼儿园"],
+    url: "/education/learning-foundations/montessori",
+  },
 ];

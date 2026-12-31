@@ -40,8 +40,8 @@
     "d": "linguistics"
   },
   "/linguistics/acquisition-and-mind/second-language-acquisition": {
-    "t": "第二语言习得",
-    "e": "“过了 12 岁就学不好外语”压缩了有争议的证据：从约翰逊与纽波特 1989 年的 46 名移民实验，到 2018 年约 66.9 万人的在线语法测试。",
+    "t": "长大以后还能学好外语吗：第二语言习得",
+    "e": "过了十二岁就学不好外语了吗？六十多万人的测试、几位真实学习者的经历，和半个世纪的课堂研究，说明年龄究竟影响什么，以及听、说、背、改错各有什么用。",
     "d": "linguistics"
   },
   "/linguistics/acquisition-and-mind/why-some-made-up-words-sound-round": {
@@ -96,7 +96,7 @@
   },
   "/linguistics/history-typology-society/endangered-language-revitalization": {
     "t": "濒危语言与语言复振",
-    "e": "濒危描述的是代际传递链的状态，不是语言结构的缺陷；UNESCO 估计约七千种语言中至少四成面临濒危，语言大规模死亡与殖民和民族国家建设同步。",
+    "e": "一位母亲靠一部 1663 年的旧圣经，让沉睡一个多世纪的族语重新成为孩子的母语。世界上为什么有近一半的语言濒临消失？毛利人、夏威夷人和威尔士人又是怎样把语言拉回来的？",
     "d": "linguistics"
   },
   "/linguistics/history-typology-society/eskimo-snow-words-hoax": {
@@ -291,7 +291,7 @@
   },
   "/linguistics/words-sentences-meaning/grammar-theories": {
     "t": "语法理论的证据与争论",
-    "e": "语法理论争论的不是有没有结构，而是结构由什么构成、如何习得；本篇从 1959 年乔姆斯基评斯金纳讲到生成、构式、用法与功能类型学进路。",
+    "e": "三岁的孩子没有上过语法课，为什么有些错误从来不犯？从乔姆斯基批评斯金纳，到皮拉罕语之争和今天的大语言模型，看语言学家怎样争论语法的来历，各自又拿出了什么证据。",
     "d": "linguistics"
   },
   "/linguistics/words-sentences-meaning/how-we-ask-again": {
@@ -375,8 +375,8 @@
     "d": "linguistics"
   },
   "/linguistics/writing-systems/input-methods": {
-    "t": "输入法与文字信息化",
-    "e": "汉字并非天生不适合数字时代，问题在于设备按字母文字设计；输入法是实时检索候选的语言技术，马兰安称之为“次书写”。",
+    "t": "输入法：几十个键怎样打出上万个汉字",
+    "e": "汉字有上万个，键盘只有几十个键。从林语堂倾家荡产造出的打字机，到五笔、拼音和会猜整句话的手机键盘，几代人怎样把汉字送进了机器？",
     "d": "linguistics"
   },
   "/linguistics/writing-systems/language-and-writing": {
@@ -386,12 +386,12 @@
   },
   "/linguistics/writing-systems/origin-of-writing": {
     "t": "文字的起源：从记账到书写语言",
-    "e": "从乌鲁克泥板、阿拜多斯标签、商代甲骨与中美洲铭文出发，比较符号何时提供了记录语言的证据，以及这些证据如何定年。",
+    "e": "五千年前，伊拉克南部有人在泥板上记下一大笔酿酒用的大麦。人类最早的文字为什么从账本里长出来？图画怎样变成了声音？埃及、中国和中美洲又是怎样开始写字的？",
     "d": "linguistics"
   },
   "/linguistics/writing-systems/script-decipherment": {
-    "t": "文字释读：未知符号怎样变成可检验的假说",
-    "e": "以罗塞塔和菲莱王名、皮洛斯三脚器清单及玛雅抄本为例，看符号的读音和释义如何用其他文本反复核对。",
+    "t": "失传的文字是怎样读懂的：罗塞塔石碑、线形文字 B 与玛雅文",
+    "e": "一种文字断了传承，几千年没有人会念，后人凭什么把它重新读出来，又怎么知道没有读错？本文从商博良、科伯和文特里斯的故事，讲到至今还没有解开的几种古文字。",
     "d": "linguistics"
   },
   "/linguistics/writing-systems/south-asian-scripts": {

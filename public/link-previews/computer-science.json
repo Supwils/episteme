@@ -36,12 +36,12 @@
   },
   "/computer-science/algorithms/binary-search": {
     "t": "二分查找：先确定边界的含义，再把区间减半",
-    "e": "从下界查询的区间不变式出发，逐步推演重复值、比较次数、非单调反例、答案二分、求根括区和整数溢出，区分数学保证与实现条件。",
+    "e": "在排好序的数据里找东西，每次看正中间，就能丢掉一半。一百万条记录最多看 20 次。这个办法几句话就能说清，第一份完全正确的程序却晚了十六年才出现。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/bloom-filter": {
-    "t": "布隆过滤器：可靠地排除，与带条件地怀疑",
-    "e": "用可手算位数组解释单侧误差，推导容量与哈希数近似，计算查询基率和完整成本，并说明删除、过期过滤器与合并操作的保证边界。",
+    "t": "布隆过滤器：“肯定没有”与“可能有”",
+    "e": "怎样用一小块内存，记住一百万个网址是否见过？布隆过滤器只回答“肯定没有”或“可能有”。每个网址只占 10 个比特，代价是每一千次大约有 8 次虚报。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/consistent-hashing": {
@@ -61,7 +61,7 @@
   },
   "/computer-science/algorithms/decision-trees": {
     "t": "决策树",
-    "e": "决策树像医生问诊一样，用一连串有序问题把样本逐步划分到答案，是最接近人类直觉推理的模型；本文讲Quinlan的ID3、最优分裂的选法，以及过拟合与剪枝。",
+    "e": "下雨吗？气温超过 30 度吗？只问两个问题，就能猜出一个人今天会不会去跑步。决策树让电脑自己找出该问什么、先问哪个。本文用 8 天的记录，一步步把这棵树种出来。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/divide-and-conquer": {
@@ -131,12 +131,12 @@
   },
   "/computer-science/algorithms/huffman-coding": {
     "t": "霍夫曼编码",
-    "e": "已知一组符号的频率，怎样让二进制前缀码占用最少的位？从六符号算例出发，证明合并两个最小权重为何最优，并对照 DEFLATE、JPEG 和 HPACK 解释实际格式的约束。",
+    "e": "常用的字给短码，少用的字给长码，文件就变小了。100 个字母用等长的码要 300 位，用霍夫曼的办法只要 224 位，而且再也找不到更短的一套。它至今还藏在 ZIP 和 JPEG 文件里。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/k-means-clustering": {
     "t": "K-means 聚类",
-    "e": "Lloyd 1957年在贝尔实验室为信号量化设计的迭代，后来成为K-means聚类：在分配点和更新中心之间交替进行；本文还说明K-means++初始化为何关键。",
+    "e": "学校只订两种尺码的校服，每种该做多大？K-means 的办法是先随便选两个尺码，让学生各找最近的，再按平均身高修改尺码，反复几次。它又快又好懂，但也会被起点骗到。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/knapsack-problem": {
@@ -170,8 +170,8 @@
     "d": "computer-science"
   },
   "/computer-science/algorithms/minimum-spanning-tree": {
-    "t": "最小生成树：为什么有些贪心选择可以交换证明",
-    "e": "从四点网络与等权三角形出发，解释MST目标、切割交换证明、严格环性质、平局与Borůvka协调，再给出可独立核查候选树的最优性判据。",
+    "t": "最小生成树：怎样用最少的电线连通所有村庄",
+    "e": "五个村庄要通电，怎样架线最省？办法简单得让人不放心：总挑最便宜的一段，只要不绕成圈。本文用一张小地图走完全程，再说明为什么这样贪便宜不会吃亏。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/monte-carlo-methods": {
@@ -276,7 +276,7 @@
   },
   "/computer-science/algorithms/sorting-algorithms": {
     "t": "排序算法",
-    "e": "排序是研究最深、影响最广的问题之一，高德纳为此写了整整一卷；本文说明不存在“最好的”排序算法，比较排序有Ω(n log n)下界，并梳理主要算法。",
+    "e": "把 8 张牌从小到大排好，插入法要挪 15 次，归并法比较 17 次，快速排序比较 13 次。牌多到一百万张时，好办法与笨办法相差一万倍以上。本文逐步走完每一种。",
     "d": "computer-science"
   },
   "/computer-science/algorithms/streaming-algorithms": {
@@ -335,13 +335,18 @@
     "d": "computer-science"
   },
   "/computer-science/concepts/bias-and-variance": {
-    "t": "偏差不是方差",
-    "e": "偏差是模型族表达不到的那份误差，方差是换一批样本估计就会晃的那份。两者加不可约噪声才是误差分解。过拟合是高方差，双重下降并不废止这条入门分解。",
+    "t": "偏差与方差：模型为什么会猜错",
+    "e": "用一条曲线去描出一天的气温，线太直，永远描不像；线太弯，又会跟着测量误差乱晃。前一种错叫偏差，后一种叫方差。本文用 12 次测量把两笔账算清楚。",
     "d": "computer-science"
   },
   "/computer-science/concepts/big-data-systems": {
     "t": "大数据系统",
     "e": "2003年前后，Google每周要处理PB级网页数据，于是发明了MapReduce和分布式文件系统；本文说明“大数据”不只是数据多，并讲分布式存储与列存储。",
+    "d": "computer-science"
+  },
+  "/computer-science/concepts/binary": {
+    "t": "二进制：只用 0 和 1，怎样装下照片和音乐",
+    "e": "用十根手指可以数到 1023，办法就是二进制。计算机选择 0 和 1，是因为开和关最不容易弄错。本文从手指讲起，说明数字、文字、颜色和声音怎样都变成一串 0 和 1。",
     "d": "computer-science"
   },
   "/computer-science/concepts/blockchain": {
@@ -351,12 +356,12 @@
   },
   "/computer-science/concepts/caching-strategies": {
     "t": "缓存策略",
-    "e": "Facebook扛住用户增长靠的不是更换数据库，而是在前面加一层Memcached；本文梳理从CPU到CDN的缓存层次，以及读写两侧的基本缓存策略与取舍。",
+    "e": "把常用的答案留在手边，下次就不必再跑一趟。命中率从 90% 掉到 80%，数据库的负担却会翻倍。本文用一个商品页面，讲清缓存存什么、丢什么，又怎样避免给出过时的价格。",
     "d": "computer-science"
   },
   "/computer-science/concepts/cloud-computing": {
     "t": "云计算",
-    "e": "2006年亚马逊先后推出S3和EC2，按GB和小时计价，开启了重构软件商业模式的云计算；本文说明云不只是“别人的电脑”，追溯这个酝酿半个世纪的设想，并讲三层服务模型。",
+    "e": "一个报名网站平时只要 2 台服务器，开放报名的 6 小时却要 20 台。云计算让你按小时租用，每月账单从 1440 美元降到约 155 美元。它也带来新的账单、故障和束缚。",
     "d": "computer-science"
   },
   "/computer-science/concepts/codd-1970-relational": {
@@ -371,7 +376,7 @@
   },
   "/computer-science/concepts/computer-architecture": {
     "t": "计算机体系结构",
-    "e": "1945年冯·诺伊曼的EDVAC报告草稿提出把程序和数据存进同一内存，告别了ENIAC式的插线编程；本文讲冯·诺伊曼架构的组件，以及RISC与CISC两种指令集路线。",
+    "e": "一段程序怎样变成电脑能执行的动作？本文跟着四条指令，把 3、5、2、8 加起来，看处理器怎样取指令、算数、存结果，又为什么大部分时间都在等内存。",
     "d": "computer-science"
   },
   "/computer-science/concepts/computer-graphics": {
@@ -384,14 +389,19 @@
     "e": "2017年WannaCry一天内感染150国逾23万台计算机，令英国NHS医院停诊，而补丁两个月前就已发布。本文由此说明安全为什么是持续的过程，要保护的是什么，以及最小权限、深度防御、零信任等原则各解决什么问题。",
     "d": "computer-science"
   },
+  "/computer-science/concepts/computer-viruses": {
+    "t": "电脑病毒：一段会复制自己的程序",
+    "e": "1988 年，一个学生放出的程序让上千台电脑停摆，他本来没想搞破坏。病毒、蠕虫、木马和勒索软件有什么不同？它们怎样进来？普通人做好哪几件事，就能挡住大部分？",
+    "d": "computer-science"
+  },
   "/computer-science/concepts/computer-vision": {
     "t": "计算机视觉",
-    "e": "1966年Papert发起MIT“夏季视觉项目”，想用一个暑假让机器分离并识别物体；本文说明人眼所见与计算机处理的像素截然不同，梳理视觉核心任务和前深度学习时代的手工特征。",
+    "e": "在电脑眼里，一张照片只是一大片数字。它怎样从数字里看出边缘、耳朵，最后认出一只猫？本文用 6 个数字算出一条边，再讲到能听懂文字、圈出物体的新模型。",
     "d": "computer-science"
   },
   "/computer-science/concepts/concurrency": {
     "t": "并发与并行",
-    "e": "用两次原子更新之间的时序区分竞态和数据竞争，结合 Dijkstra 原稿与探路者号事故说明互斥、计数许可和优先级继承，再按固定工作量复算多核加速。",
+    "e": "只剩一张票，两个人同时下单，结果都买到了。每个程序单独看都没有错，错在它们交错的时机。本文从这张票讲起，说明锁怎样解决它，又怎样带来互相死等的新麻烦。",
     "d": "computer-science"
   },
   "/computer-science/concepts/consensus-algorithms": {
@@ -420,8 +430,8 @@
     "d": "computer-science"
   },
   "/computer-science/concepts/data-leakage": {
-    "t": "数据泄漏不是过拟合",
-    "e": "数据泄漏是测试里的信息渗进了训练，纸面分数因此虚高。过拟合是训练极好而换新数据就差。两者方向相反。划分训练、验证与测试，是为了挡住泄漏，不是为了治疗方差。",
+    "t": "数据泄漏：答案提前混进了课本",
+    "e": "给电脑一堆完全随机的数字，它竟然“预测”对了 95% 的病人。毛病出在考题的答案提前混进了训练。本文重做这个实验，再看泄漏怎样影响了 17 个领域的 294 篇论文。",
     "d": "computer-science"
   },
   "/computer-science/concepts/data-structures": {
@@ -436,12 +446,12 @@
   },
   "/computer-science/concepts/databases-transactions": {
     "t": "数据库与事务",
-    "e": "从丢失更新和转账反例入手，理解 ACID、预写日志、快照读与可串行化各自承诺什么。",
+    "e": "转账时先扣了 100 元，还没来得及入账，机器就断电了，钱去了哪里？数据库用“事务”保证要么两步都做，要么一步也不做。本文跟着这 100 元，看它怎样应付断电和抢座。",
     "d": "computer-science"
   },
   "/computer-science/concepts/deadlock-conditions": {
-    "t": "死锁不是饥饿，也不是活锁",
-    "e": "沿执行交错和资源依赖区分死锁、饥饿与活锁，解释统一取锁顺序的证明、等待环的模型边界，以及无锁进展保证。",
+    "t": "死锁：几个线程怎样互相卡住",
+    "e": "两笔方向相反的转账同时进行，各拿着一把锁，等对方手里的另一把，于是谁也动不了。这就是死锁。它需要四个条件同时成立，打破任何一个，就能避免。",
     "d": "computer-science"
   },
   "/computer-science/concepts/deep-learning-architectures": {
@@ -475,8 +485,8 @@
     "d": "computer-science"
   },
   "/computer-science/concepts/edge-versus-level-trigger": {
-    "t": "边缘触发不是电平触发",
-    "e": "边缘触发在epoll里是状态跳变时才通知一次，电平触发在控制器里是被叫醒后重读当前状态，两套说法不是同一个机制。",
+    "t": "边缘触发与电平触发：变化时叫一次，还是一直叫",
+    "e": "快递到了，门铃只响一声，还是包裹不拿走就一直亮灯？程序接收通知也有这两种方式。只响一声的省事，漏听一次却可能永远等下去。网站服务器和集群软件都要作这个选择。",
     "d": "computer-science"
   },
   "/computer-science/concepts/embedded-systems": {
@@ -494,6 +504,11 @@
     "e": "1980年代专家系统把领域知识写成规则，让AI第一次成为生意，DEC的XCON用于配置VAX订单；本文说明它并非“没用”，分析四个瓶颈与日本第五代计算机计划如何引向第二次寒冬。",
     "d": "computer-science"
   },
+  "/computer-science/concepts/face-recognition": {
+    "t": "人脸识别：机器怎样认出你，又怎样认错人",
+    "e": "手机看你一眼就解锁，警察用它找逃犯，也有人因此被错抓。机器把一张脸变成几百个数字，再比较距离。本文讲它怎样工作，为什么在人群里找人特别容易出错，以及你可以怎样拒绝。",
+    "d": "computer-science"
+  },
   "/computer-science/concepts/false-sharing": {
     "t": "伪共享不是数据竞争",
     "e": "从实际地址与缓存行布局解释写写、写读伪共享，分清数据竞争和真正共享，并核算填充对空间、缓存与测量的影响。",
@@ -501,7 +516,7 @@
   },
   "/computer-science/concepts/file-systems": {
     "t": "文件系统",
-    "e": "文件系统要在随时可能断电、出现坏块的硬件上可靠地保存海量命名数据；本文澄清文件不是磁盘上的一块区域，删除也不会抹掉数据，并讲文件系统的基本结构。",
+    "e": "保存一篇 10 KB 的日记，电脑要改动好几处地方。如果中途停电，会丢掉什么？本文跟着这篇日记，看文件怎样被切块、查找、删除，又怎样在断电以后保持完整。",
     "d": "computer-science"
   },
   "/computer-science/concepts/firewalls-and-network-security": {
@@ -549,6 +564,16 @@
     "e": "以只有末尾写入少量数据的文件为例，分清文件逻辑长度、零值区间和分配空间，并解释复制后体积暴涨的条件。",
     "d": "computer-science"
   },
+  "/computer-science/concepts/how-chatbots-work": {
+    "t": "聊天机器人是怎样说话的：一个词一个词地往下接",
+    "e": "它没有在网上搜索，也没有一本答案书，只是反复回答一个问题：下一个词最可能是什么？本文不用公式讲清它怎样学会说话，为什么会一本正经地编造，以及怎样用才放心。",
+    "d": "computer-science"
+  },
+  "/computer-science/concepts/how-computers-play-games": {
+    "t": "计算机怎样学会下棋，又怎样赢了世界冠军",
+    "e": "1997 年深蓝赢了国际象棋冠军，靠的是每秒看两亿个局面。围棋的变化多得算不完，2016 年的 AlphaGo 靠的是像直觉一样的判断。本文讲这两种办法，以及棋手后来怎样了。",
+    "d": "computer-science"
+  },
   "/computer-science/concepts/human-computer-interaction": {
     "t": "人机交互",
     "e": "1968年恩格尔巴特在旧金山演示鼠标、超文本与实时协同编辑；本文说明人机交互不是把界面做好看，讲交互如何被量化与设计，以及从增强智能到图形界面的里程碑。",
@@ -579,6 +604,11 @@
     "e": "1959年Samuel在跳棋程序论文中推广了“机器学习”一词；本文澄清机器学习不是让计算机变聪明，而是从数据中拟合模型，并讲三大学习范式与关键概念。",
     "d": "computer-science"
   },
+  "/computer-science/concepts/machine-translation": {
+    "t": "机器翻译：从六条规则到会说一百种语言的程序",
+    "e": "1954 年，科学家宣布三五年内解决翻译问题，结果花了六十多年。机器先学语法，再数词语，最后学会读整句话。本文讲它怎样进步，在哪里仍然会错，以及怎样放心地用。",
+    "d": "computer-science"
+  },
   "/computer-science/concepts/memory-consistency-models": {
     "t": "内存一致性模型",
     "e": "1979年兰波特定义了顺序一致性，但现代处理器并不遵守它；本文区分缓存一致性与内存一致性模型，演示Dekker算法为何在TSO上失效，并讲从happens-before到语言标准的演进。",
@@ -601,7 +631,7 @@
   },
   "/computer-science/concepts/natural-language-processing": {
     "t": "自然语言处理",
-    "e": "从图灵1950年的对话测试到今天的大语言模型，机器是否真的“理解”语言仍无定论；本文澄清NLP不是让计算机读懂文字，梳理语言的核心挑战与NLP任务分类。",
+    "e": "“乒乓球拍卖完了”，是球拍卖光了，还是拍卖结束了？电脑要处理人话，先得过这一关。本文从数词频讲到大语言模型，看它怎样靠猜下一个词，学会翻译、问答和写作。",
     "d": "computer-science"
   },
   "/computer-science/concepts/networking-protocols": {
@@ -611,12 +641,12 @@
   },
   "/computer-science/concepts/neural-networks-concept": {
     "t": "神经网络",
-    "e": "1943年McCulloch与Pitts提出第一个神经元数学模型，即一个简单的阈值函数；本文指出人工神经网络与生物大脑的相似性很有限，并讲单个神经元和前馈网络的层结构。",
+    "e": "神经网络是一大堆简单的加法和乘法，靠反复纠错自己找到合适的数字。本文先用三个小单元搭出楼梯灯的开关，再把一次学习的每一步算给你看：误差从 4 缩小到 2.92。",
     "d": "computer-science"
   },
   "/computer-science/concepts/no-free-lunch": {
-    "t": "没有免费午餐不是算法都一样",
-    "e": "没有免费午餐说的是，在所有可能的问题上取平均，任意两个算法表现相同。这不是说手头的任务里算法没有差别。差别来自归纳偏置是否对准数据里的结构，表格与图像因此常常选不同的模型族。",
+    "t": "没有免费午餐：为什么不存在处处最好的算法",
+    "e": "有一条定理说，把所有可能的问题都算上，最聪明的算法和瞎猜一样好。本文用 8 种情形把它证明一遍，再说明现实里的算法为什么仍然有高下之分。",
     "d": "computer-science"
   },
   "/computer-science/concepts/object-oriented-programming": {
@@ -676,12 +706,12 @@
   },
   "/computer-science/concepts/recursion": {
     "t": "递归",
-    "e": "从汉诺塔、目录遍历和斐波那契数理解递归，区分终止证明、调用总数、栈深度和尾调用。",
+    "e": "文件夹里还有文件夹，怎样算出总大小？让一个函数去调用自己，每次只处理一层，就能算出 14 兆。本文用这个例子讲清递归怎样停下、怎样记账，又为什么有时慢得惊人。",
     "d": "computer-science"
   },
   "/computer-science/concepts/reinforcement-learning-concept": {
     "t": "强化学习",
-    "e": "2016年AlphaGo以4:1击败李世石，在穷举无望的围棋上依靠深度强化学习；本文说明强化学习不是监督学习，讲马尔可夫决策过程、价值函数与贝尔曼方程。",
+    "e": "没有人告诉它该怎么走，只在走对时给 1 分。一个小机器人在四格走廊里乱撞几次，就学会了直奔终点。用同样的道理，AlphaGo 下赢了李世石，聊天机器人学会了解题。",
     "d": "computer-science"
   },
   "/computer-science/concepts/robotics": {
@@ -692,6 +722,11 @@
   "/computer-science/concepts/routing-and-switching": {
     "t": "路由与交换",
     "e": "一个数据包跨越太平洋可能经过约15个路由器，全程没有中央调度，每一跳都由局部决策决定；本文区分路由器与交换机，讲局域网内的交换和网络间的路由。",
+    "d": "computer-science"
+  },
+  "/computer-science/concepts/self-driving-cars": {
+    "t": "自动驾驶：车怎样自己看路，又会在哪里看错",
+    "e": "2026 年底，美国已有七千多辆没有司机的出租车在载客。它们靠什么看见行人，怎样猜别人下一步要做什么？为什么有的车可以睡觉，有的车放手就会出事？",
     "d": "computer-science"
   },
   "/computer-science/concepts/semaphore-versus-mutex": {
@@ -736,7 +771,7 @@
   },
   "/computer-science/concepts/the-web-and-http": {
     "t": "万维网与 HTTP",
-    "e": "1991年8月，伯纳斯-李在CERN托管的第一个公开网页是一份教人使用万维网的说明书；本文澄清万维网不等于互联网，讲URL、HTML、HTTP三个核心构件和HTTP的工作原理。",
+    "e": "在浏览器里输入一个网址，不到一秒，页面就出来了。这一秒里，浏览器先找地址，再发一封格式固定的短信，对方回信 200 或 404。本文跟着一家面馆的菜单，走完全程。",
     "d": "computer-science"
   },
   "/computer-science/concepts/transparent-pixels-and-color-fringes": {
@@ -745,8 +780,8 @@
     "d": "computer-science"
   },
   "/computer-science/concepts/two-phase-locking": {
-    "t": "两阶段锁不是两阶段提交",
-    "e": "用锁点证明、死锁交错和准备状态区分两阶段锁与两阶段提交，说明严格锁范围、全体准备和协调故障之间的关系。",
+    "t": "两阶段锁与两阶段提交：名字相像，各管一件事",
+    "e": "一边转账，一边计算利息，银行的总账竟然少了 1 元。两阶段锁防止这种同时操作带来的错误；两阶段提交则保证两家银行要么都记账，要么都不记。本文各用一笔转账讲清。",
     "d": "computer-science"
   },
   "/computer-science/concepts/type-systems": {
@@ -756,17 +791,17 @@
   },
   "/computer-science/concepts/unicode-and-text-encoding": {
     "t": "Unicode 与文本编码",
-    "e": "Spolsky 2003年写道，脱离编码谈字符串毫无意义；本文说明文本不是字节，回顾从ASCII到编码战争的历史，以及Unicode如何统一全世界的字符。",
+    "e": "电脑只认识数字，怎样存下一个“你”字？先给它一个全世界统一的号码，再把号码变成 3 个字节。弄错其中一步，就会看到“浣犲ソ”这样的乱码。",
     "d": "computer-science"
   },
   "/computer-science/concepts/vanishing-gradient": {
-    "t": "梯度消失不是学习率太小",
-    "e": "梯度消失是链式法则把每层导数连乘回浅层，误差信号被乘没。学习率太小是步长问题，步子再大也乘不回已经接近零的因子。爆炸是同一连乘的放大镜像，不是一份训练配方。",
+    "t": "梯度消失：误差信号为什么传不到前面的层",
+    "e": "神经网络靠误差信号来学习。信号从最后一层往回传，每过一层至少打个二五折，过了 30 层就只剩一百亿亿分之一。前面的层收不到消息，也就学不会任何东西。",
     "d": "computer-science"
   },
   "/computer-science/concepts/version-control": {
     "t": "版本控制",
-    "e": "Linux早期靠邮件发补丁、由Linus手工合并，2005年与BitKeeper闹翻后他写出了Git；本文说明版本控制不只是存档，讲Git的核心模型和工作流的演进。",
+    "e": "“最终版”“最终版 2”“真的最终版”……几个人一起改文件，怎样不乱？本文用一家人合写的菜单，讲清 Git 怎样保存每一次修改，两个人改到同一行时又该怎么办。",
     "d": "computer-science"
   },
   "/computer-science/concepts/virtual-address-translation": {
@@ -792,6 +827,11 @@
   "/computer-science/concepts/what-a-screen-reader-gets-from-a-web-page": {
     "t": "屏幕阅读器为什么能读出一个没有文字的按钮？",
     "e": "跟着一个筛选图标从 HTML 走到无障碍接口，了解角色、名称、展开状态和焦点如何帮助用户操作。",
+    "d": "computer-science"
+  },
+  "/computer-science/concepts/what-is-an-algorithm": {
+    "t": "算法是什么：说得清楚，连不懂的人也能照着做",
+    "e": "菜谱、竖式除法和手机导航都是算法。它的要求比人说话严格得多：每一步都不能含糊，而且一定会停。本文用一块花生酱三明治、一副扑克牌和两千三百年前的一个例子，讲清算法和它的好坏。",
     "d": "computer-science"
   },
   "/computer-science/concepts/why-screenshots-and-photos-compress-differently": {

@@ -15,13 +15,13 @@
     "d": "anthropology"
   },
   "/anthropology/comparison-and-ethics/informed-consent-in-ethnography": {
-    "t": "民族志中的知情同意",
-    "e": "对读美国人类学会 1998 年守则与 2012 年声明，分清同意、签字、公共观察和再使用，再看美国法规如何界定需要审查的研究。",
+    "t": "民族志中的知情同意：你答应被研究了吗",
+    "e": "1960 年代，社会学者汉弗莱斯记下陌生人的车牌，一年后化装上门访问他们，当事人始终不知道自己被研究。从这件事看研究真实的人时，什么才算“对方已经同意”，签了字是不是就够了。",
     "d": "anthropology"
   },
   "/anthropology/comparison-and-ethics/oral-tradition-and-history": {
-    "t": "口头传统与历史",
-    "e": "用旺西纳的口头传统研究、特鲁约的历史生产分析和联邦作家计划的访谈档案，辨认一次传述如何成为可引用的史料。",
+    "t": "没有写下来的事，能不能当历史",
+    "e": "1953 年，年轻的历史学家旺西纳来到中非的库巴王国，那里没有文字，却有人能背出一代代国王的名字。口头传下来的故事能信几分？又是谁决定了哪些声音可以进入档案？",
     "d": "anthropology"
   },
   "/anthropology/comparison-and-ethics/salvage-ethnography-and-its-limit": {
@@ -60,23 +60,23 @@
     "d": "anthropology"
   },
   "/anthropology/culture-and-method/culture-is-not-race": {
-    "t": "文化不是种族",
-    "e": "从博厄斯的移民头型数据及其复分析、杜波依斯的田纳西见闻与遗传多样性研究出发，辨别体质测量、遗传祖源、种族分类和文化实践各自能解释什么。",
+    "t": "文化与种族：长相能说明一个人怎样生活吗",
+    "e": "1704 年，七岁的英国女孩尤妮斯被莫霍克人带走，后来忘记英语，也不肯回家。她的经历和博厄斯对近一万八千人的测量说明，人怎样生活，要看在哪里长大、受到怎样的对待。",
     "d": "anthropology"
   },
   "/anthropology/culture-and-method/emic-and-etic": {
-    "t": "主位与客位",
-    "e": "以两笔同额转账与亲属称谓为例，说明参与者的分类和研究者的比较单位如何互相检验，并厘清派克、哈里斯及主客观、定性定量之间常被混淆的区别。",
+    "t": "主位与客位：当事人的说法，研究者的尺子",
+    "e": "新奥尔良的一家医院里，医生说的“高血压”，在 32 名患者听来却是两种病。人类学用“主位”和“客位”区分当事人的分类与研究者的标准，并说明为什么两样都要懂。",
     "d": "anthropology"
   },
   "/anthropology/culture-and-method/ethnography-as-description": {
-    "t": "作为描述的民族志",
-    "e": "对读《西太平洋的航海者》的导言、库拉地图和第十四章，看马林诺夫斯基怎样组织在场证据，以及韦纳如何扩大交换研究的范围。",
+    "t": "民族志：怎样把一群人的生活写下来",
+    "e": "马林诺夫斯基把帐篷搭在特罗布里恩群岛的村子里，每天跟着村民过日子，写出了一部经典。民族志靠什么让读者相信？连他这样的高手，又漏掉了什么？",
     "d": "anthropology"
   },
   "/anthropology/culture-and-method/holism-and-context": {
-    "t": "整体论与语境",
-    "e": "从本尼迪克特所记祖尼的仪式筹备、多布的互助网络和夸夸嘉夸瓦库面具的去向，理解怎样用可查的社会关系与历史材料解释一项实践。",
+    "t": "整体论：一把斧头为什么能牵动整个社会",
+    "e": "传教士送给澳大利亚原住民几把钢斧，父亲、妻子和贸易伙伴的关系都跟着变了。人类学看一件事，总要追问它连着什么；三十多年后的回访，又说明这种看法也会看错。",
     "d": "anthropology"
   },
   "/anthropology/culture-and-method/how-surnames-began": {
@@ -116,17 +116,17 @@
   },
   "/anthropology/kinship-and-exchange/bridewealth-is-not-a-sale": {
     "t": "聘礼不是买人",
-    "e": "从努尔人的聘礼牛分配、古迪的间接嫁妆和乌干达最高法院的退礼案，分别追查婚姻财物的去向、亲属主张与当事人的选择。",
+    "e": "乌干达一段婚姻过了二十五年才破裂，岳父却被法院命令退还当年收下的牛。许多社会结婚时男方要送牛或钱，这算不算买卖？从努尔人怎样分四十头牛，讲到 2015 年的一场最高法院官司。",
     "d": "anthropology"
   },
   "/anthropology/kinship-and-exchange/descent-and-alliance": {
-    "t": "继嗣与联姻",
-    "e": "从塔伦西人的祭祀资格、列维－斯特劳斯的联姻模型和里维埃的圭亚那材料，区分继嗣群体的资格、跨亲属关系的婚姻以及共同居住。",
+    "t": "继嗣与联姻：你属于哪一家，又和哪一家结亲",
+    "e": "特罗布里恩群岛的首领最疼爱儿子，却眼看着儿子被赶出村庄，因为按当地规矩，儿子不是他家族的人。人怎样归入一个家族，婚姻又怎样把不同的家族连起来？",
     "d": "anthropology"
   },
   "/anthropology/kinship-and-exchange/gender-and-personhood": {
-    "t": "性别与人格",
-    "e": "从恩诺比的土地继承、奥约约鲁巴亲属称谓和哈根的礼物交换出发，考察身体分类、关系位置和承担权利义务的资格怎样相连。",
+    "t": "性别与人格：怎样才算一个“完整的人”",
+    "e": "珠江三角洲的自梳女终身不嫁，靠缫丝养活自己，却不能在娘家去世。尼日利亚的一位女儿被父亲叫回来，当儿子继承家业。性别与做人的资格，由身体决定，还是由社会给予？",
     "d": "anthropology"
   },
   "/anthropology/kinship-and-exchange/gift-and-reciprocity": {
@@ -140,13 +140,13 @@
     "d": "anthropology"
   },
   "/anthropology/kinship-and-exchange/marriage-and-household": {
-    "t": "婚姻与家户",
-    "e": "一份 1878 年的分家文书让兄弟各自开灶，却为母亲养老和祖先祭祀保留共同账目。把它与开弦弓的家户调查、1950 年的婚姻法并读，可以分清婚姻登记、家户日常和亲属义务。",
+    "t": "婚姻与家户：谁和谁算一家人",
+    "e": "1878 年，淡水林家的两兄弟抽签分家，从此各开炉灶，却仍共养母亲、共祭祖先。他们还是一家吗？从印度的走访丈夫到中国 2.62 人的平均家庭，看婚姻和家怎样组成。",
     "d": "anthropology"
   },
   "/anthropology/kinship-and-exchange/property-and-persons": {
-    "t": "财产与人",
-    "e": "梅因 1861 年在《古代法》里提出“从身份到契约”。民族志与法制史记录显示，财产往往是一束可分开的资格：谁能使用、继承、抵押、永久转让，常常不是同一个人。",
+    "t": "财产与人：一块地，为什么可以有好几个主人",
+    "e": "钱包明明在自己手里被偷，法庭却说它属于丈夫。一块田可以有两个主人，一条河可以成为自己的主人。“这是我的”听起来简单，其实是人与人之间的约定。",
     "d": "anthropology"
   },
   "/anthropology/kinship-and-exchange/yap-rai-stones-change-owners": {
@@ -160,8 +160,8 @@
     "d": "anthropology"
   },
   "/anthropology/material-culture/chaine-operatoire-is-a-sequence": {
-    "t": "操作链是工序",
-    "e": "操作链描述取料、成形、修整、使用和废弃的手势顺序。它用来追问技能如何被学习、哪一步留下痕迹。它不是民族性格测验。同一种原料上可以走出不同的链。考古推断必须标成推断。",
+    "t": "操作链：从碎石片和陶罐里还原一双手",
+    "e": "把散落的石片拼回原来的石块，就能看出一万多年前谁是师傅、谁是学徒。考古学家把制作一件东西的全过程叫作操作链，它也能说明陶工的手艺怎样代代相传。",
     "d": "anthropology"
   },
   "/anthropology/material-culture/cloth-and-value": {
@@ -215,18 +215,23 @@
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/archaeological-dating": {
-    "t": "考古测年",
-    "e": "以旧木与房屋倒塌的时间错位开篇，分清常规放射碳年龄、日历校准、储库效应、年轮和发光时钟，再解释怎样将样品年代连接到考古事件。",
+    "t": "考古测年：怎样知道一件东西有多老",
+    "e": "1991 年，登山客在阿尔卑斯山的冰里发现一具尸体，后来测出他死于五千多年前。碳十四怎样计时，为什么还要校准，哪些东西会骗过它，超过五万年又该怎么办？",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/budj-bim-eels-in-lava-channels": {
-    "t": "冈迪杰马拉人怎样让鳗鱼经过熔岩地景",
-    "e": "从澳大利亚布吉比姆的熔岩渠、石墙和池塘出发，看冈迪杰马拉人的水产管理与考古证据怎样相接。",
+    "t": "六千多年前的鳗鱼渠：冈迪杰马拉人怎样在熔岩上养鱼",
+    "e": "澳大利亚东南部有一片凝固的熔岩，冈迪杰马拉人在上面开渠筑坝，让鳗鱼游进池塘、留在水里。其中一条渠道已有六千多年。这些石头推翻了“澳洲原住民只会四处游荡”的旧说法。",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/casarabe-maize-canals-and-ponds": {
     "t": "亚马孙草原上，种玉米的人为什么又排水又留水",
     "e": "玻利维亚莫霍斯平原的水渠一路通向湖泊，田边却留着一串浅塘。沿着一条主渠和一处池底剖面，追查卡萨拉韦人的耕地与季节。",
+    "d": "anthropology"
+  },
+  "/anthropology/prehistory-and-archaeology/cave-paintings": {
+    "t": "几万年前的人，为什么钻进黑暗的山洞里画画",
+    "e": "拉斯科的公牛、肖维的狮子，都画在照不到阳光的山洞里。2026 年，印尼一只手印测出至少 6.78 万年，刷新了最早纪录。本文讲画怎样完成、怎样测年，以及几种关于目的的猜想。",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/cheese-in-a-perforated-pot": {
@@ -245,8 +250,8 @@
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/foragers-and-farmers": {
-    "t": "采集者与农人",
-    "e": "从约旦河谷的粮仓、墨西哥石器上的玉米残留和浙江田螺山的稻小穗基部，区分食物采集、种植、驯化与居住方式的证据。",
+    "t": "采集者与农人：人为什么放下弓箭去种地",
+    "e": "人类有九成以上的时间靠打猎和采集生活。后来许多地方的人改种庄稼，活更累，牙更坏，人口却越来越多。农业怎样一点点开始，为什么一旦走上这条路就很难回头？",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/gobekli-tepe-before-farming": {
@@ -264,9 +269,19 @@
     "e": "五千年前的良渚人雕刻玉琮，也用草包着泥修筑水坝。从一件玉器、一坝泥包和几个水库数字出发，看研究者怎样讨论“早期国家”，又在哪里保留意见。",
     "d": "anthropology"
   },
+  "/anthropology/prehistory-and-archaeology/neanderthals": {
+    "t": "尼安德特人是谁，为什么消失，我们身上还留着什么",
+    "e": "尼安德特人在欧亚大陆生活了三十多万年，会用火、制胶、照顾伤者，约 4 万年前消失。他们与我们的祖先生过孩子，今天非洲以外的人，基因组里约有 1% 到 2% 来自他们。",
+    "d": "anthropology"
+  },
   "/anthropology/prehistory-and-archaeology/rapa-nui-moai-and-collapse": {
     "t": "复活节岛的石像怎样上路，岛上的人又经历了什么",
     "e": "十几吨重的石像怎样离开采石场？几次搬运试验给出了不同的答案。岛上的人砍光树木后自取灭亡的故事，也受到古代 DNA 的挑战，更确定的灾难来自十九世纪的掳人船。",
+    "d": "anthropology"
+  },
+  "/anthropology/prehistory-and-archaeology/stonehenge": {
+    "t": "巨石阵的石头从哪里来，又是怎样立起来的",
+    "e": "巨石阵最大的石头平均约 25 吨，来自 25 公里外；较小的青石来自两百多公里外的威尔士；中央那块祭坛石很可能来自苏格兰。没有车轮和铁器的人，花了一千多年把它建成。",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/stratigraphy-and-context": {
@@ -275,8 +290,8 @@
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/sweet-track-timber-path": {
-    "t": "萨默塞特湿地里，一条木路为何横跨水面",
-    "e": "从萨默塞特平原一段新石器时代木路出发，分辨木料、道路与湿地保存条件各自记录的历史。",
+    "t": "六千年前的一条木板路：树轮说出了砍树的那个冬天",
+    "e": "1970 年，英国人雷·斯威特在泥炭里挖出一块木板，下面是一条穿过沼泽的新石器时代木道。树木的年轮把它的建造时间锁定在公元前 3807 年冬到前 3806 年春。它怎样修成，又为什么没有烂掉？",
     "d": "anthropology"
   },
   "/anthropology/prehistory-and-archaeology/three-age-system-is-not-a-ladder": {

@@ -204,4 +204,22 @@ export const PHYSICS_CURIOSITIES: Curiosity[] = [
     tags: ["打水漂", "流体", "实验"],
     url: "/universe-physics/knowledge-base/经典物理--why-a-flat-stone-bounces-off-water",
   },
+  {
+    id: "party-for-time-travellers",
+    title: "霍金为时间旅行者办了一场酒会，没有人来",
+    detail:
+      "2009 年 6 月 28 日，霍金准备好香槟和点心，坐着等了一晚。酒会结束以后，他才寄出请柬。如果将来有人能回到过去，看到请柬就可以赶来。没有人出现，他开玩笑说，这是实验证据。去未来却不违反物理，宇航员每次回来都年轻了一点点。",
+    source: "Hawking, Into the Universe with Stephen Hawking (Discovery Channel, 2010)",
+    tags: ["时间旅行", "霍金", "相对论"],
+    url: "/universe-physics/knowledge-base/相对论--时间旅行",
+  },
+  {
+    id: "wing-air-does-not-meet-again",
+    title: "机翼上下的空气，并不会同时到达后沿",
+    detail:
+      "许多书说，机翼上面的路比较长，空气要赶上下面的，所以走得快。在风洞里放进一阵阵的烟，就会发现上面的空气不但赶上了，还远远跑到了前面，再也没有会合。飞机能飞，是因为机翼把空气推向下方，空气便把机翼托起来。",
+    source: "Babinsky, “How do wings work?”, Physics Education 38 (2003): 497–503",
+    tags: ["飞机", "升力", "误传"],
+    url: "/universe-physics/knowledge-base/经典物理--why-airplanes-fly",
+  },
 ];

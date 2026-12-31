@@ -207,4 +207,24 @@ export const EARTH_SCIENCE_CURIOSITIES: Curiosity[] = [
     tags: ["恐龙", "血红素", "化石"],
     url: "/earth-science/concepts/paleontology-and-fossils",
   },
+  {
+    id: "seashells-on-top-of-everest",
+    title: "珠穆朗玛峰的峰顶，是一片古老的海底",
+    detail:
+      "登山者从世界最高的地方带回石头，切成薄片一看，里面有三叶虫、海百合等海洋动物的碎壳。它们四亿多年前生活在温暖的浅海里。大约五千万年前，印度撞上亚洲，把海底的岩层一片片铲起来、叠上去，海底就这样到了八千多米的高处。",
+    source:
+      "Sakai et al., “Geology of the summit limestone of Mount Qomolangma (Everest)”, Island Arc 14 (2005): 297–310",
+    tags: ["珠穆朗玛峰", "化石", "板块"],
+    url: "/earth-science/concepts/himalayas",
+  },
+  {
+    id: "sahara-dust-feeds-the-amazon",
+    title: "亚马孙雨林的肥料，有一部分来自撒哈拉沙漠",
+    detail:
+      "非洲的一片古老湖底干涸以后，留下了含磷的细土。风把它卷到高空，越过大西洋，每年约有两万多吨磷落在亚马孙，差不多正好补上被雨水冲走的那一部分。世界上最干的地方之一，就这样喂养着最湿润的森林。",
+    source:
+      "Yu et al., “The fertilizing role of African dust in the Amazon rainforest”, Geophysical Research Letters 42 (2015): 1984–1991",
+    tags: ["沙尘", "亚马孙", "撒哈拉"],
+    url: "/earth-science/processes/dust-storms",
+  },
 ];

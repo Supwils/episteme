@@ -12,6 +12,7 @@ export const ECONOMISTS_DATA = [
   { slug: "amos-tversky", title: "阿莫斯·特沃斯基", subtitle: "Amos Tversky", era: "当代" },
   { slug: "arthur-pigou", title: "阿瑟·庇古", subtitle: "Arthur Cecil Pigou", era: "古典" },
   { slug: "bertil-ohlin", title: "贝蒂尔·俄林", subtitle: "Bertil Ohlin", era: "新古典" },
+  { slug: "claudia-goldin", title: "克劳迪娅·戈尔丁", subtitle: "Claudia Goldin", era: "现代" },
   { slug: "daniel-kahneman", title: "丹尼尔·卡尼曼", subtitle: "Daniel Kahneman", era: "现代" },
   { slug: "david-ricardo", title: "大卫·李嘉图", subtitle: "David Ricardo", era: "古典" },
   { slug: "douglass-north", title: "道格拉斯·诺思", subtitle: "Douglass C. North", era: "当代" },

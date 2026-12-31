@@ -197,4 +197,33 @@ export const MATHEMATICS_CURIOSITIES: Curiosity[] = [
     tags: ["根号二", "比例", "纸张"],
     url: "/mathematics/concepts/the-half-sheet-that-keeps-its-shape",
   },
+  {
+    id: "water-lily-day-29",
+    title: "睡莲每天加倍，哪一天才盖住半个池塘？",
+    detail:
+      "池塘里的睡莲每天面积加倍，第 30 天盖满。盖满一半是在第 29 天。再往前推，第 25 天只盖住三十二分之一，站在岸边的人会觉得还早。指数增长的麻烦就在这里：大部分变化都挤在最后几次加倍里。",
+    source:
+      "Bartlett, “Forgotten Fundamentals of the Energy Crisis”, American Journal of Physics 46 (1978)",
+    tags: ["指数增长", "睡莲", "倍增"],
+    url: "/mathematics/concepts/exponential-growth",
+  },
+  {
+    id: "no-average-pilot",
+    title: "美国空军找不到一个“平均飞行员”",
+    detail:
+      "1950 年，研究员丹尼尔斯测量了 4063 名飞行员的十项身体尺寸，把“平均”放宽到中间的三成，再看有多少人十项全部合格。答案是零。空军后来要求座椅和踏板都能调节。许多项平均拼在一起，并不能得到一个真人。",
+    source: "Daniels, The “Average Man”?, Technical Note WCRD 53-7 (1952)",
+    tags: ["平均数", "人因工程", "统计"],
+    url: "/mathematics/concepts/averages",
+  },
+  {
+    id: "warship-stopped-by-zero",
+    title: "一艘军舰，被一个 0 弄得动不了",
+    detail:
+      "1997 年，美国军舰“约克城”号在海上失去动力。原因是有人在数据库里误填了一个 0，计算机拿它去做除数，整个系统随之停摆，军舰漂了两个多小时。一千多年前，印度数学家婆罗摩笈多就在“除以零”这里停下了笔。",
+    source:
+      "Slabodkin, “Software Glitches Leave Navy Smart Ship Dead in the Water”, Government Computer News (1998)",
+    tags: ["零", "除法", "软件故障"],
+    url: "/mathematics/concepts/zero-and-negative-numbers",
+  },
 ];

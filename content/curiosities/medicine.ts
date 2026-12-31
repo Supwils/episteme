@@ -195,4 +195,51 @@ export const MEDICINE_CURIOSITIES: Curiosity[] = [
     tags: ["HPV", "疫苗", "宫颈癌"],
     url: "/medicine/concepts/vaccination",
   },
+  {
+    id: "blame-the-wrong-dinner",
+    title: "拉肚子的时候，你多半怪错了那顿饭",
+    detail:
+      "人们总是责怪刚吃的那一顿。可是沙门氏菌要 6 小时到 6 天才让人发病，李斯特菌甚至可以等上几个星期。真正的元凶，常常是前天切过生鸡肉又切了黄瓜的那块砧板。",
+    source: "CDC, “Symptoms of Food Poisoning”",
+    tags: ["食物中毒", "潜伏期", "厨房"],
+    url: "/medicine/diseases/food-poisoning",
+  },
+  {
+    id: "flushing-is-a-warning",
+    title: "喝酒脸红，不是能喝，而是中毒的警报",
+    detail:
+      "酒精在肝脏里先变成有毒的乙醛，再变成无害的乙酸。三分之一以上的东亚人，第二步的酶效率很低，乙醛堆积起来，脸就红了。带有这种变异而仍然长期喝酒的人，得食管癌的危险要高出好几倍。",
+    source: "Brooks et al., “The Alcohol Flushing Response”, PLoS Medicine 6 (2009)",
+    tags: ["酒精", "乙醛", "脸红"],
+    url: "/medicine/concepts/alcohol-and-the-body",
+  },
+  {
+    id: "wrinkled-fingers-need-nerves",
+    title: "手指泡皱了，不是因为吸了水",
+    detail:
+      "手指在水里泡久了会起皱，是神经使皮下的血管收缩，把皮肤往里拉。手指神经断了的人，泡水就不起皱。这种皱纹可能有助于抓住湿滑的东西，就像轮胎上的花纹。",
+    source:
+      "Kareklas, Nettle & Smulders, “Water-Induced Finger Wrinkles Improve Handling of Wet Objects”, Biology Letters 9 (2013)",
+    tags: ["皮肤", "神经", "手指"],
+    url: "/medicine/concepts/skin",
+  },
+  {
+    id: "migraine-castle-walls",
+    title: "眼前出现闪光的城墙，是大脑里的一道浪",
+    detail:
+      "约四分之一到三分之一的偏头痛患者，在头疼以前会看见闪动的锯齿慢慢扩张。1941 年，心理学家拉什利画下自己看到的图案，算出它在大脑皮层上每分钟前进约三毫米，与后来测到的一种电活动的浪潮正好相符。",
+    source:
+      "Lashley, “Patterns of Cerebral Integration Indicated by the Scotomas of Migraine”, Archives of Neurology & Psychiatry 46 (1941)",
+    tags: ["偏头痛", "先兆", "视觉"],
+    url: "/medicine/diseases/migraine",
+  },
+  {
+    id: "bulging-discs-without-pain",
+    title: "腰不疼的人，片子上也常有椎间盘膨出",
+    detail:
+      "研究者汇总了三千多名一点也不疼的人的影像。二十岁的人里已经有三成出现椎间盘膨出，到八十岁有八成以上。它很像皱纹和白头发，多半是年纪留下的痕迹。所以腰痛时看到这几个字，未必就找到了原因。",
+    source: "Brinjikji et al., AJNR 36 (2015): 811–816",
+    tags: ["腰痛", "椎间盘", "影像检查"],
+    url: "/medicine/diseases/low-back-pain",
+  },
 ];

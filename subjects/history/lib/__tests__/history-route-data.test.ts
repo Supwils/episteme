@@ -121,8 +121,14 @@ describe("human-history route data split", () => {
     expect(html).toMatch(/<code>[\s\S]+?<\/code><\/pre>/);
   });
 
+  // Read from the article itself: the date moves whenever the text is edited.
+  const editorialDate = (file: string) =>
+    /^updated: "?(\d{4}-\d{2}-\d{2})/m.exec(
+      readFileSync(join(ROOT, "content/human-history/knowledge-base", file), "utf8")
+    )?.[1];
+
   it.each([
-    ["近代--美洲--海地革命", "2026-12-12"],
+    ["近代--美洲--海地革命", editorialDate("近代/美洲/海地革命.md")],
     ["远古时期--大洋洲--波利尼西亚航海", undefined],
   ])("uses the editorial date in structured data for %s", async (slug, updated) => {
     const { default: Page } = await import("@/app/human-history/knowledge/[slug]/page");

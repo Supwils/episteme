@@ -201,4 +201,33 @@ export const PSYCHOLOGY_CURIOSITIES: Curiosity[] = [
     tags: ["错觉", "听觉", "视觉"],
     url: "/psychology/phenomena/one-flash-two-beeps",
   },
+  {
+    id: "five-stages-were-for-the-dying",
+    title: "“哀伤五阶段”研究的，原来不是失去亲人的人",
+    detail:
+      "否认、愤怒、讨价还价、抑郁、接受，这五个阶段出自 1969 年的《论死亡与临终》。库伯勒-罗斯访问的是自己快要去世的病人。后来的研究没有发现，失去亲人的人会依次走过它们。真实的哀伤更像海浪，会退，也会再来。",
+    source: "Kübler-Ross, On Death and Dying (1969); Stroebe, Schut & Boerner, Omega 74 (2017)",
+    tags: ["哀伤", "五阶段", "误解"],
+    url: "/psychology/phenomena/grief",
+  },
+  {
+    id: "sixty-six-days-not-twenty-one",
+    title: "养成习惯要二十一天？那是整形医生说的",
+    detail:
+      "1960 年，整形医生马尔茨写道，病人大约至少要二十一天才能习惯新面孔，后来被传成二十一天养成任何习惯。2009 年的实验里，人们平均用了六十六天，最快十八天，最慢估计要二百五十四天。漏掉一天，几乎没有影响。",
+    source:
+      "Lally et al., European Journal of Social Psychology 40 (2010); Maltz, Psycho-Cybernetics (1960)",
+    tags: ["习惯", "二十一天", "误解"],
+    url: "/psychology/phenomena/habits",
+  },
+  {
+    id: "stale-popcorn",
+    title: "坐在电影院里，放了七天的爆米花也会吃完",
+    detail:
+      "研究者给观众发放了一个星期、像泡沫塑料一样的爆米花。平时看电影总吃爆米花的人，嘴上说不好吃，还是照样吃掉差不多的量。换到会议室，或者改用不习惯的那只手，他们就停下来了。指挥他们的是场合，不是味道。",
+    source:
+      "Neal et al., “The Pull of the Past”, Personality and Social Psychology Bulletin 37 (2011)",
+    tags: ["习惯", "线索", "爆米花"],
+    url: "/psychology/phenomena/habits",
+  },
 ];

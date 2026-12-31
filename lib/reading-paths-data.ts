@@ -1264,6 +1264,68 @@ export const READING_PATHS: ReadingPath[] = [
     ],
   },
   {
+    slug: "living-religions",
+    title: "世界上的几种信仰",
+    subtitle: "先认识每一种，再作比较",
+    description:
+      "全世界四分之三的人有某种宗教信仰。这条路线不评判谁对谁错，只依次介绍印度教、佛教、道教、犹太教、基督教和伊斯兰教：信的人每天做什么，相信什么，经书从哪里来，内部又为什么会争论。",
+    domain: "religion",
+    domainLabel: "宗教学",
+    accent: "#6b5c8a",
+    steps: [
+      {
+        title: "什么是宗教",
+        href: "/religion/religion-foundations/what-is-religion",
+        blurb: "先看这个词为什么难下定义",
+      },
+      {
+        title: "印度教",
+        href: "/religion/religion-foundations/hinduism",
+        blurb: "没有创始人，也没有统一的教会",
+      },
+      {
+        title: "佛教",
+        href: "/religion/religion-foundations/buddhism",
+        blurb: "从一个想不通的问题，到寺院里的香火",
+      },
+      {
+        title: "道教",
+        href: "/religion/religion-foundations/daoism",
+        blurb: "从治病的互助团体，到长生的丹炉",
+      },
+      {
+        title: "犹太教",
+        href: "/religion/religion-foundations/judaism",
+        blurb: "圣殿毁了，它靠书和每周的一顿晚餐传下来",
+      },
+      {
+        title: "基督教",
+        href: "/religion/religion-foundations/christianity",
+        blurb: "一个被处死的木匠，怎样有了二十多亿信徒",
+      },
+      {
+        title: "圣经是怎样来的",
+        href: "/religion/texts-and-canons/how-the-bible-was-made",
+        blurb: "一本由许多人写了一千年的书",
+      },
+      {
+        title: "伊斯兰教",
+        href: "/religion/religion-foundations/islam",
+        blurb: "每天五次，朝着同一个方向",
+      },
+      {
+        title: "古兰经是什么",
+        href: "/religion/texts-and-canons/what-is-the-quran",
+        blurb: "一本首先用来诵读的书",
+      },
+      {
+        title: "为什么有些东西不能吃",
+        href: "/religion/comparative-religion/dietary-rules-are-boundaries",
+        blurb: "同一张餐桌上，几种信仰怎样划出界线",
+      },
+    ],
+  },
+  {
     slug: "from-religion-to-secularization",
     title: "从分类到世俗化之争",
     subtitle: "什么算宗教，现代人又信得更少了吗",
@@ -1671,6 +1733,234 @@ export const READING_PATHS: ReadingPath[] = [
         title: "机器核对过的证明",
         href: "/mathematics/frontier/machine-checked-millennium-proofs",
         blurb: "2026 年：证明是对的，可是人还没有读懂",
+      },
+    ],
+  },
+  {
+    slug: "a-human-life",
+    title: "一个人的一生",
+    subtitle: "从出生到告别，几件人人会遇到的事",
+    description:
+      "这条路线按年龄排列。先看一个孩子怎样出生、学会说话，再看青少年和成年人怎样相爱、发怒、拖延和养成习惯，最后谈到养老、失忆和失去亲人。它不提供万能的答案，只说明研究者现在知道多少。",
+    domain: "psychology",
+    domainLabel: "心理学",
+    accent: "#d4789c",
+    steps: [
+      {
+        title: "怀孕与分娩",
+        href: "/medicine/concepts/pregnancy-and-birth",
+        blurb: "一个细胞怎样在九个月里变成婴儿",
+      },
+      {
+        title: "第一语言习得",
+        href: "/linguistics/acquisition-and-mind/first-language-acquisition",
+        blurb: "没有人上课，孩子却都学会了说话",
+      },
+      {
+        title: "蒙台梭利",
+        href: "/education/learning-foundations/montessori",
+        blurb: "不讲课的老师，能教会孩子什么",
+      },
+      {
+        title: "内向",
+        href: "/psychology/phenomena/introversion",
+        blurb: "喜欢安静，与害怕别人是两回事",
+      },
+      {
+        title: "爱上一个人",
+        href: "/psychology/phenomena/falling-in-love",
+        blurb: "热恋为什么会过去，过去以后又靠什么",
+      },
+      {
+        title: "愤怒",
+        href: "/psychology/phenomena/anger",
+        blurb: "发泄出来，真的会好一些吗",
+      },
+      {
+        title: "拖延",
+        href: "/psychology/phenomena/procrastination",
+        blurb: "它更像是在躲开一种难受的感觉",
+      },
+      {
+        title: "习惯",
+        href: "/psychology/phenomena/habits",
+        blurb: "不是二十一天，也不全靠意志力",
+      },
+      {
+        title: "养老金",
+        href: "/economics/concepts/pensions",
+        blurb: "年轻时的一部分工资，怎样留给年老的自己",
+      },
+      {
+        title: "阿尔茨海默病",
+        href: "/medicine/diseases/alzheimers-disease",
+        blurb: "当记忆一点一点离开",
+      },
+      {
+        title: "失去亲人以后",
+        href: "/psychology/phenomena/grief",
+        blurb: "哀伤像海浪，没有固定的五个阶段",
+      },
+    ],
+  },
+  {
+    slug: "numbers-in-daily-life",
+    title: "每天都用得上的数",
+    subtitle: "从零开始，走到指数增长",
+    description:
+      "账单、震级、疫情图和理财广告里，都藏着几个最基本的数学想法。这条路线不需要高中以上的数学，每篇从一个生活里的问题开始，最后你会知道怎样识破一种最古老的骗局。",
+    domain: "mathematics",
+    domainLabel: "数学与逻辑",
+    accent: "#8b5cf6",
+    steps: [
+      {
+        title: "零和负数",
+        href: "/mathematics/concepts/zero-and-negative-numbers",
+        blurb: "人们为什么花了两千年才肯接受它们",
+      },
+      {
+        title: "质数",
+        href: "/mathematics/concepts/prime-numbers",
+        blurb: "不能再拆的数，守着你的银行账户",
+      },
+      {
+        title: "圆周率",
+        href: "/mathematics/concepts/pi",
+        blurb: "一个写不完的数，怎样算到小数点后很远",
+      },
+      {
+        title: "黄金比例",
+        href: "/mathematics/concepts/golden-ratio",
+        blurb: "它真的藏在帕台农神庙里吗",
+      },
+      {
+        title: "平均数、中位数和众数",
+        href: "/mathematics/concepts/averages",
+        blurb: "同一组数字，为什么有三个“平均”",
+      },
+      {
+        title: "对数",
+        href: "/mathematics/concepts/logarithms",
+        blurb: "把乘法变成加法，也用来量地震和声音",
+      },
+      {
+        title: "指数增长",
+        href: "/mathematics/concepts/exponential-growth",
+        blurb: "第 29 天，睡莲才盖住半个池塘",
+      },
+      {
+        title: "复利与七十二法则",
+        href: "/economics/concepts/compound-interest-and-the-rule-of-72",
+        blurb: "时间怎样替你赚钱，也怎样替你欠债",
+      },
+      {
+        title: "庞氏骗局",
+        href: "/economics/case-studies/ponzi-schemes",
+        blurb: "用后来者的钱付给先来者，为什么一定会倒",
+      },
+    ],
+  },
+  {
+    slug: "a-house-that-keeps-you-alive",
+    title: "一座房子怎样让人活得更久",
+    subtitle: "马桶、肥皂、冰箱和电灯",
+    description:
+      "两百年来，人的寿命延长了一倍多，功劳不全在医院。这条路线走进一座普通的房子，看看家里几件不起眼的东西怎样挡住疾病，又带来了哪些新的麻烦。",
+    domain: "engineering",
+    domainLabel: "工程与技术",
+    accent: "#c2703d",
+    steps: [
+      {
+        title: "宽街的水泵",
+        href: "/medicine/events/snow-cholera-broad-street",
+        blurb: "一位医生怎样发现，霍乱是喝进去的",
+      },
+      {
+        title: "抽水马桶",
+        href: "/engineering/civil/flush-toilet",
+        blurb: "一段弯管，先害了人，后来又救了人",
+      },
+      {
+        title: "伦敦的下水道",
+        href: "/engineering/civil/london-sewers-after-the-great-stink",
+        blurb: "臭气逼着议会拿出了钱",
+      },
+      {
+        title: "肥皂",
+        href: "/chemistry/substances/soap",
+        blurb: "一头爱水、一头爱油的分子",
+      },
+      {
+        title: "冰箱与空调",
+        href: "/engineering/machines/refrigerators-and-air-conditioners",
+        blurb: "把热从里面搬到外面",
+      },
+      {
+        title: "食物中毒",
+        href: "/medicine/diseases/food-poisoning",
+        blurb: "多半不是你刚吃的那一顿",
+      },
+      {
+        title: "电灯",
+        href: "/engineering/machines/electric-light",
+        blurb: "人类怎样赶走黑夜，又失去了星空",
+      },
+      {
+        title: "疫苗",
+        href: "/medicine/concepts/vaccination",
+        blurb: "让身体提前认识敌人",
+      },
+    ],
+  },
+  {
+    slug: "animals-beside-us",
+    title: "和我们同在的动物",
+    subtitle: "从营火边的狗，到深海里的鲸",
+    description:
+      "地球上的动物早在人类出现以前就各有各的本领。这条路线从最熟悉的狗和猫出发，经过蜂巢、草原和海洋，看它们怎样寻找食物、养育后代和互相沟通，也看我们怎样改变了它们的命运。",
+    domain: "life-science",
+    domainLabel: "生命科学",
+    accent: "#4a9e6f",
+    steps: [
+      {
+        title: "狗",
+        href: "/life-science/species/domestic-dog",
+        blurb: "冰河时期走进营火的狼",
+      },
+      {
+        title: "猫",
+        href: "/life-science/species/domestic-cat",
+        blurb: "它为了老鼠，自己搬进了我们家",
+      },
+      {
+        title: "蜜蜂",
+        href: "/life-science/species/honeybee",
+        blurb: "用跳舞告诉同伴花在哪里",
+      },
+      {
+        title: "切叶蚁",
+        href: "/life-science/species/leafcutter-ant",
+        blurb: "比人类更早的农民",
+      },
+      {
+        title: "章鱼",
+        href: "/life-science/species/octopus",
+        blurb: "三颗心脏，一身聪明的手臂",
+      },
+      {
+        title: "非洲象",
+        href: "/life-science/species/african-elephant",
+        blurb: "由老祖母带队的巨兽",
+      },
+      {
+        title: "大白鲨",
+        href: "/life-science/species/great-white-shark",
+        blurb: "它怕我们，远比我们怕它更有道理",
+      },
+      {
+        title: "蓝鲸",
+        href: "/life-science/species/blue-whale",
+        blurb: "地球上有过的最大的动物",
       },
     ],
   },

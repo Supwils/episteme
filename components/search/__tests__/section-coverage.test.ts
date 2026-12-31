@@ -72,7 +72,7 @@ describe("search empty-result exits", () => {
 
   it("indexes punchy curiosity titles as their own documents", () => {
     const titles = artifact.docs.map((d) => d.t);
-    expect(titles).toContain("凯库勒的苯环，不是炉边一条蛇咬住了自己的尾巴");
+    expect(titles).toContain("梦见蛇咬尾巴的故事，比苯环论文晚了 25 年");
     expect(titles).toContain("常用词的排名和大城市的排名，符合同一个规律");
     const kinds = artifact.docs.filter((d) => d.k === "curiosity");
     expect(kinds.length).toBeGreaterThanOrEqual(390);

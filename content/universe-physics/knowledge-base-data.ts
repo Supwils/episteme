@@ -1285,4 +1285,22 @@ export const UNIVERSE_PHYSICS_KB_DATA = [
     category: "光学",
     excerpt: "月晕、日晕、冰晶、最小偏向角、幻日",
   },
+  {
+    slug: "相对论--时间旅行",
+    title: "时间旅行",
+    category: "相对论",
+    excerpt: "时间旅行、时间膨胀、虫洞、祖父悖论、闭合类时曲线、广义相对论",
+  },
+  {
+    slug: "经典物理--buoyancy-and-floating",
+    title: "浮力：铁钉会沉，铁船为什么不沉",
+    category: "经典物理",
+    excerpt: "浮力、阿基米德、密度、船、潜水艇、热气球",
+  },
+  {
+    slug: "经典物理--why-airplanes-fly",
+    title: "飞机为什么会飞：课本上那个流行的解释错在哪里",
+    category: "经典物理",
+    excerpt: "升力、飞机、机翼、伯努利原理、失速、风洞",
+  },
 ];

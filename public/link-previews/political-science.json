@@ -1,7 +1,7 @@
 {
   "/political-science/concepts/accountability": {
     "t": "政治问责",
-    "e": "以一项虚构延期工程和努力—冲击模型拆解问责关系，区分交代、质询、评价与后果；再比较选举筛选、水平监督和社会曝光，说明为何处罚、公开与丑闻数都不能单独衡量问责。",
+    "e": "英国几百名邮局店主因为一套出错的电脑系统被定罪，真相过了二十年才得到承认。这件事能说明什么是问责：有权的人必须回答问题，有人能判断他答得对不对，错了要有后果。",
     "d": "political-science"
   },
   "/political-science/concepts/authority": {
@@ -90,8 +90,8 @@
     "d": "political-science"
   },
   "/political-science/concepts/legitimacy-is-not-legality": {
-    "t": "正当性不是合法性",
-    "e": "把法律有效、公众认可、实际服从与规范理由分开，以韦伯类型和一项虚构服务决定说明它们如何关联；再讨论何种证据能研究正当性，以及合法为何不能代替全部辩护。",
+    "t": "正当性：合法的命令，为什么未必让人服气",
+    "e": "蒙哥马利的公交车按种族分座，完全合法，罗莎·帕克斯却不肯让位。法律允许一件事，与人们承认它应当如此，是两回事。一个政权能走多远，常常取决于后者。",
     "d": "political-science"
   },
   "/political-science/concepts/legitimacy": {
@@ -345,8 +345,8 @@
     "d": "political-science"
   },
   "/political-science/institutions/new-york-times-v-sullivan-1964": {
-    "t": "纽约时报诉沙利文：何时须证明实际恶意？",
-    "e": "一份民权运动募款广告引发了 50 万美元的赔偿判决。1964 年美国最高法院撤销该判决，规定公职人员就有关其履职的诽谤性虚假陈述索赔时，须证明陈述者明知其虚假，或罔顾其真假。",
+    "t": "纽约时报诉沙利文：批评官员说错了话，要不要赔钱",
+    "e": "一则为马丁·路德·金募款的广告写错了几处细节，陪审团判报社赔 50 万美元。1964 年，美国最高法院一致推翻，规定官员要索赔，得证明对方明知是假，或者根本不在乎真假。",
     "d": "political-science"
   },
   "/political-science/institutions/new-zealand-2011-two-referendum-questions": {

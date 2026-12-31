@@ -182,4 +182,13 @@ export const ANTHROPOLOGY_CURIOSITIES: Curiosity[] = [
     tags: ["良渚", "水坝", "测年"],
     url: "/anthropology/prehistory-and-archaeology/liangzhu-jade-and-dams",
   },
+  {
+    id: "captive-girl-who-stayed",
+    title: "七岁被带走的女孩，长大后不肯回家",
+    detail:
+      "1704 年，英国移民的女儿尤妮斯·威廉姆斯在北美被带走，由一户莫霍克人收养。九年后家人派人去看她，竟然需要翻译，因为她已经忘了英语。她嫁给了当地人，几次回娘家探亲，每次又返回，在那里活到八十九岁。相貌来自父母，怎样生活却是跟身边的人学来的。",
+    source: "Demos, The Unredeemed Captive (Knopf, 1994)",
+    tags: ["文化", "收养", "莫霍克人"],
+    url: "/anthropology/culture-and-method/culture-is-not-race",
+  },
 ];

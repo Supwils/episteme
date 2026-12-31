@@ -193,4 +193,22 @@ export const LITERATURE_CURIOSITIES: Curiosity[] = [
     tags: ["红楼梦", "抄本", "林黛玉"],
     url: "/literature/world-traditions/dream-of-red-chamber-two-texts",
   },
+  {
+    id: "pandora-had-a-jar",
+    title: "潘多拉打开的不是盒子，是一只大陶罐",
+    detail:
+      "希腊诗人赫西俄德写的，是储存粮食和酒的大陶罐，有的比人还高。十六世纪的学者用拉丁文重讲这个故事时，换了一个意思是小盒子的词，从此大家都说“潘多拉的盒子”。罐里最后留下的是希望，它究竟是安慰还是另一种祸害，诗人没有说明。",
+    source: "赫西俄德《工作与时日》42–105 行",
+    tags: ["潘多拉", "希腊神话", "误传"],
+    url: "/literature/world-traditions/greek-myths",
+  },
+  {
+    id: "viking-horned-helmets-from-opera",
+    title: "维京人的牛角头盔，来自十九世纪的歌剧",
+    detail:
+      "在维京时代的墓葬和遗址里，从来没有找到带角的战斗头盔。1876 年，瓦格纳的歌剧《尼伯龙根的指环》首次完整演出，设计师给演员的头盔加上了角和翅膀，观众从此记住了这个样子。真的上了战场，头上的角只会方便敌人一把抓住。",
+    source: "Frank, “The Invention of the Viking Horned Helmet”, 2000",
+    tags: ["维京人", "歌剧", "误传"],
+    url: "/literature/world-traditions/norse-myths",
+  },
 ];

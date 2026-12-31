@@ -182,4 +182,13 @@ export const ARTS_CURIOSITIES: Curiosity[] = [
     tags: ["古琴", "减字谱", "记谱"],
     url: "/arts/media/guqin-tablature-tells-fingers-not-notes",
   },
+  {
+    id: "sun-king-danced-the-sun",
+    title: "芭蕾最早的明星，是一位国王",
+    detail:
+      "1653 年，巴黎宫廷里的一场演出从傍晚跳到天亮，最后出场的是全身金光的太阳神阿波罗。扮演他的是十四岁的路易十四。那时台上几乎全是男人，白纱裙和脚尖鞋要到近两百年以后才出现。",
+    source: "Homans, Apollo’s Angels: A History of Ballet (2010)",
+    tags: ["芭蕾", "路易十四", "舞蹈"],
+    url: "/arts/media/ballet",
+  },
 ];

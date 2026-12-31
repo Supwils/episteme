@@ -132,20 +132,14 @@ describe("daily fact article links", () => {
   it("does not collapse Japanese Children's Day onto the lunar Duanwu date", () => {
     const may = MONTHLY_FACTS["05"] ?? [];
     expect(may.some((line) => line.includes("也叫端午节"))).toBe(false);
+    // Which day of May shows it depends on the list order, so look the line up.
+    const childrensDay = may.find((line) => line.includes("公历5月5日"));
+    expect(childrensDay).toContain("不是同一天");
   });
 
   it("homepage daily facts reuse MONTHLY_FACTS instead of a stale duplicate", async () => {
     const { getDailyKnowledge } = await import("../daily-knowledge");
     const knowledge = getDailyKnowledge(new Date(2026, 4, 6));
-    expect(knowledge.fact).not.toContain("也叫端午节");
-  });
-
-  it("on 5 May names Children's Day without collapsing it onto lunar Duanwu", async () => {
-    const { getDailyKnowledge } = await import("../daily-knowledge");
-    const knowledge = getDailyKnowledge(new Date(2026, 4, 5));
-    expect(knowledge.date).toBe("2026-05-05");
-    expect(knowledge.fact).toContain("公历5月5日");
-    expect(knowledge.fact).toContain("不是同一天");
     expect(knowledge.fact).not.toContain("也叫端午节");
   });
 

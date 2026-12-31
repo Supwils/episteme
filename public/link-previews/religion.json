@@ -10,8 +10,8 @@
     "d": "religion"
   },
   "/religion/comparative-religion/dietary-rules-are-boundaries": {
-    "t": "饮食戒律是边界",
-    "e": "《利未记》划分可吃与不可吃的动物，《古兰经》列出血液和自死物等禁止。饮食戒律在这里被看成边界。道格拉斯把圣洁读成秩序，并认为猪在该分类里是异常。那是她的解释。",
+    "t": "猪肉、牛肉和酒：宗教为什么要管人吃什么",
+    "e": "犹太人和穆斯林不吃猪肉，许多印度教徒不吃牛肉，汉地僧人吃素。卫生、生态和分类三种解释各说对一部分；无论规则怎样产生，它们都让信徒每天想起自己是谁。",
     "d": "religion"
   },
   "/religion/comparative-religion/gods-and-the-one": {
@@ -81,7 +81,7 @@
   },
   "/religion/religion-and-society/langar-the-common-floor": {
     "t": "锡克谒师所为什么把饭摆在同一排",
-    "e": "从同排入席、分餐和备餐看锡克谒师所怎样向陌生人开放公共餐，并对读早期赞歌与现代行为守则。",
+    "e": "印度阿姆利则的金庙里，厨房昼夜不停，谁来都能免费吃一顿热饭。五百年前，这种坐在同一排吃饭的规矩，是对种姓制度的一次公开挑战。",
     "d": "religion"
   },
   "/religion/religion-and-society/monastic-rules-are-institutions": {
@@ -109,9 +109,29 @@
     "e": "宗教会导致暴力吗？文章从 1572 年的圣巴托罗缪屠杀讲起，对照十字军、三十年战争、北爱尔兰和卢旺达，说明信仰怎样被用来动员，又有哪些政治、土地和武装力量参与其中，并介绍学者的三种主要解释。",
     "d": "religion"
   },
+  "/religion/religion-foundations/buddhism": {
+    "t": "佛教是什么：从一个王子的疑问，到寺院里的香火",
+    "e": "佛陀说自己不是神，今天却有许多人向他烧香求子。佛教徒究竟相信什么？泰国、西藏、日本的佛教为什么看上去差这么多？本文从四句最基本的道理讲起，再走进寺院看一看。",
+    "d": "religion"
+  },
+  "/religion/religion-foundations/christianity": {
+    "t": "基督教是什么：一个被处死的木匠，怎样有了二十多亿信徒",
+    "e": "它起初是犹太教里的一个小群体，领袖被罗马人钉死在十字架上。三百年后，罗马皇帝也信了它。本文讲基督徒相信什么，天主教、东正教和新教差在哪里，以及它做过的好事与坏事。",
+    "d": "religion"
+  },
+  "/religion/religion-foundations/daoism": {
+    "t": "道教是什么：从治病的符水到长生的丹炉",
+    "e": "老子没有创立道教。它从东汉末年四川的一个互助团体开始，用忏悔替人治病，后来有了神仙、丹炉、斋醮和道观。今天的正一派道士可以结婚，全真派道士要出家。",
+    "d": "religion"
+  },
   "/religion/religion-foundations/daoist-jiao-ritual-altar": {
     "t": "一场打醮里，道士把哪些文书送给了神",
     "e": "1990 年底，香港粉岭的彭氏村民打了一场三日清醮。跟着一张写满三百六十户姓名的榜文和几匹纸马，看道士怎样代表全村向神呈报、忏悔和许愿。",
+    "d": "religion"
+  },
+  "/religion/religion-foundations/divination": {
+    "t": "算命、星座和风水：人为什么想预先知道命运",
+    "e": "甲骨、抽签、塔罗、星座和风水，都在回答同一种不安。检验过的占卜都没有预测未来的本领，却常常让人觉得很准。本文讲它们怎样起作用，以及什么时候会伤人。",
     "d": "religion"
   },
   "/religion/religion-foundations/esther-scroll-two-dates": {
@@ -119,9 +139,24 @@
     "e": "《以斯帖记》讲了两批人相差一天的庆祝。《密西拿》列出五个可读卷的日子。再看 2025 年耶路撒冷怎样把读卷、祈祷和宴饮排到三天。",
     "d": "religion"
   },
+  "/religion/religion-foundations/hinduism": {
+    "t": "印度教是什么：没有创教人的宗教，怎样有了将近十二亿信徒",
+    "e": "它没有创教人，没有统一的圣典，也没有谁能开除教徒。将近十二亿人却共享着供神、朝圣、业报和一套古老的故事。本文从一户人家早晨的神龛讲起，说到种姓与今天的政治。",
+    "d": "religion"
+  },
   "/religion/religion-foundations/ifa-tray-verses-and-memory": {
     "t": "约鲁巴伊法占盘为什么没有把故事刻在盘心",
     "e": "从大都会艺术博物馆所藏约鲁巴伊法占盘出发，分辨盘上的标记、口传经歌和解释者分别承担什么。",
+    "d": "religion"
+  },
+  "/religion/religion-foundations/islam": {
+    "t": "伊斯兰教是什么：每天五次，朝着同一个方向",
+    "e": "全世界每四个人里就有一个是穆斯林，多数不住在中东。他们为什么每天礼拜五次，为什么斋戒一个月？本文讲五件基本的功课、清真寺和头巾，以及教法、吉哈德这些常被误解的词。",
+    "d": "religion"
+  },
+  "/religion/religion-foundations/judaism": {
+    "t": "犹太教是什么：一个不到一千六百万人的宗教，怎样延续了三千年",
+    "e": "犹太教信徒很少，影响却极大，基督教和伊斯兰教都从它那里继承了许多东西。圣殿毁了，国家亡了，它怎样还能传下来？本文从一顿星期五的晚餐讲起。",
     "d": "religion"
   },
   "/religion/religion-foundations/myth-and-cosmos": {
@@ -175,8 +210,8 @@
     "d": "religion"
   },
   "/religion/religious-history/nostra-aetate-four-and-rome-synagogue": {
-    "t": "梵二会议怎样改变天主教谈论犹太人的措辞",
-    "e": "从1965年《我们的时代》第四节到1986年罗马犹太会堂的讲话，看教义文件与公开相会分别改变了什么。",
+    "t": "天主教怎样收回「犹太人杀了耶稣」这句话",
+    "e": "近两千年里，许多教堂教导说，犹太人要为耶稣的死负责。1965 年，梵二会议公布《我们的时代》，正式否定了这种说法。1986 年，教宗走进罗马的犹太会堂。这中间发生了什么？",
     "d": "religion"
   },
   "/religion/religious-history/reform-and-revival": {
@@ -206,7 +241,7 @@
   },
   "/religion/secularization/civil-religion": {
     "t": "公民宗教",
-    "e": "对读肯尼迪与林肯就职演说、法定誓词和拒绝国旗敬礼的判决，理解贝拉所说的公民宗教，并比较公共仪式如何形成、谁能拒绝。",
+    "e": "升旗时肃立，在无名战士墓前献花，总统宣誓时提到上帝。这些仪式不属于任何教会，却庄严得像宗教。学者把它叫作公民宗教。它能让陌生人感到是一家人，也可能逼不愿意的人低头。",
     "d": "religion"
   },
   "/religion/secularization/disenchantment-and-reenchantment": {
@@ -226,7 +261,7 @@
   },
   "/religion/secularization/religion-and-science": {
     "t": "宗教与科学",
-    "e": "从伽利略案的禁书令、证书和判决读起，比较达尔文同时代人的争论、美国学校的两场诉讼，以及问卷怎样测量公众对演化的看法。",
+    "e": "伽利略受审，常被当作宗教压制科学的证据。可是最早提出宇宙膨胀的人之一，就是一位神父。从 1633 年的审判到 2005 年的学校官司，两者什么时候冲突，什么时候相安无事？",
     "d": "religion"
   },
   "/religion/secularization/secularization-debate": {
@@ -261,12 +296,17 @@
   },
   "/religion/texts-and-canons/goryeo-canon-as-woodblocks": {
     "t": "高丽大藏经为什么刻在八万多块木板上",
-    "e": "从韩国国立中央博物馆的《大般涅槃经》印本读到《校正别录》与海印寺藏经板殿，追查高丽如何校勘、刊刻和保存一套佛典。",
+    "e": "1236 年，蒙古军队正在蹂躏高丽，朝廷却下令把全部佛经刻到木板上。八万多块板花了十五年完成，至今仍整整齐齐地立在韩国海印寺的木架上。他们为什么这样做，木头又怎样保存了七百多年？",
     "d": "religion"
   },
   "/religion/texts-and-canons/haggadah-four-children": {
     "t": "《哈加达》为什么在逾越节家宴讲四个孩子",
     "e": "从犹太逾越节《哈加达》的四个孩子出发，看分散在经文各处的话怎样被组织成餐桌上的多种问答。",
+    "d": "religion"
+  },
+  "/religion/texts-and-canons/how-the-bible-was-made": {
+    "t": "圣经怎样成书：几十位作者，一千年，一本书",
+    "e": "圣经不是一个人写的，也不是一次写成的。它的各卷前后写了大约一千年，又靠手抄传了一千多年。本文讲这些书由谁写、怎样改、怎样抄，今天我们又凭什么知道原文是什么样子。",
     "d": "religion"
   },
   "/religion/texts-and-canons/oral-and-written-transmission": {
@@ -287,6 +327,11 @@
   "/religion/texts-and-canons/two-words-above-one-in-lindisfarne": {
     "t": "《林迪斯法恩福音书》里，同一个女孩怎么译了两遍？",
     "e": "拉丁文只写一个词，行间的古英语却同时写了女儿和女孩。本文从《马可福音》的两处小字读到卷末题记，说明十世纪的一位教士怎样理解并注解一部比他早两百多年的福音书。",
+    "d": "religion"
+  },
+  "/religion/texts-and-canons/what-is-the-quran": {
+    "t": "古兰经是什么：一本首先用来诵读的书",
+    "e": "对近二十亿穆斯林来说，古兰经是真主的话，用阿拉伯语逐字传下来。它怎样产生，怎样编排，讲了些什么？那些有争议的经文，穆斯林自己又怎样理解？本文从头讲起。",
     "d": "religion"
   }
 }

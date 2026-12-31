@@ -583,6 +583,96 @@ export const READING_GUIDES: Readonly<Record<string, ReadingGuide | undefined>> 
       reason: "机器说它对，和你明白它为什么对，差别在哪里？接着问什么叫知道。",
     },
   },
+  "living-religions": {
+    question: "几十亿人每天祷告、礼拜或者上香，他们各自相信什么，又为什么这样做？",
+    entries: [
+      {
+        chapter: "/religion/religion-foundations/buddhism",
+        question: "佛陀说自己不是神，为什么还有人向他祈求？",
+      },
+      {
+        chapter: "/religion/religion-foundations/judaism",
+        question: "没有国家和圣殿，一个宗教靠什么延续了两千年？",
+      },
+    ],
+    continuation: {
+      route: "from-religion-to-secularization",
+      chapter: "/religion/secularization/secularization-debate",
+      reason: "认识了几种信仰以后，再看现代社会里宗教是在消失，还是换了位置。",
+    },
+  },
+  "a-human-life": {
+    question: "从出生到告别，人人都会遇到的几件大事，研究者现在知道些什么？",
+    entries: [
+      {
+        chapter: "/psychology/phenomena/habits",
+        question: "养成一个习惯，到底需要多少天？",
+      },
+      {
+        chapter: "/psychology/phenomena/grief",
+        question: "失去亲人以后，真的要依次走过五个阶段吗？",
+      },
+    ],
+    continuation: {
+      route: "mind-experiments",
+      chapter: "/psychology/experiments/marshmallow-test",
+      reason: "想知道这些说法怎样得来，可以从一个让孩子独自面对棉花糖的实验看起。",
+    },
+  },
+  "numbers-in-daily-life": {
+    question: "不靠高深的数学，怎样看懂账单、震级、疫情图和理财广告里的数字？",
+    entries: [
+      {
+        chapter: "/mathematics/concepts/averages",
+        question: "首富走进酒吧，每个人就都成了富翁吗？",
+      },
+      {
+        chapter: "/mathematics/concepts/exponential-growth",
+        question: "睡莲每天加倍，第 30 天盖满池塘，哪一天盖住一半？",
+      },
+    ],
+    continuation: {
+      route: "great-theorems",
+      chapter: "/mathematics/theorems/prime-number-theorem",
+      reason: "会用这些数以后，再看数学家怎样证明质数越往后越稀疏。",
+    },
+  },
+  "a-house-that-keeps-you-alive": {
+    question: "人类的寿命延长了一倍多，家里哪几样不起眼的东西出了力？",
+    entries: [
+      {
+        chapter: "/engineering/civil/flush-toilet",
+        question: "马桶流行以后，伦敦的霍乱为什么一度更严重？",
+      },
+      {
+        chapter: "/medicine/diseases/food-poisoning",
+        question: "昨晚那家饭馆，真的是让你拉肚子的元凶吗？",
+      },
+    ],
+    continuation: {
+      route: "how-medicine-learned-to-know",
+      chapter: "/medicine/concepts/germ-theory",
+      reason: "知道了洗手有用，再看人们怎样确认，看不见的小东西真的会让人生病。",
+    },
+  },
+  "animals-beside-us": {
+    question: "动物怎样寻找食物、养育后代和互相沟通，我们又怎样改变了它们？",
+    entries: [
+      {
+        chapter: "/life-science/species/leafcutter-ant",
+        question: "蚂蚁怎样比人类早几千万年学会种地？",
+      },
+      {
+        chapter: "/life-science/species/african-elephant",
+        question: "大旱来临时，为什么老祖母最重要？",
+      },
+    ],
+    continuation: {
+      route: "life-on-earth",
+      chapter: "/life-science/timeline/cambrian-explosion",
+      reason: "认识了身边的动物，再回到五亿多年前，看各种身体最初怎样出现。",
+    },
+  },
 };
 
 export function chapterEntry(path: ReadingPath, chapter: string) {

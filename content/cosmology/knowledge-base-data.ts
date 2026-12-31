@@ -1045,4 +1045,46 @@ export const COSMOLOGY_KB_DATA = [
     titleEn: "Solar and Lunar Eclipses: Sizes of the Shadows",
     category: "太阳系",
   },
+  {
+    slug: "太空探索--how-rockets-work",
+    title: "火箭怎样飞起来，为什么要分级，又为什么要回收",
+    titleEn: "How Rockets Work: Thrust, Staging and Reuse",
+    category: "太空探索",
+  },
+  {
+    slug: "太空探索--space-stations",
+    title: "人怎样住在空间站里：国际空间站、天宫与它们的将来",
+    titleEn: "Living in Space: The ISS, Tiangong and What Comes Next",
+    category: "太空探索",
+  },
+  {
+    slug: "太阳系--meteors-and-meteorites",
+    title: "流星、流星雨与陨石：天上掉下来的石头",
+    titleEn: "Meteors, Meteor Showers and Meteorites",
+    category: "太阳系",
+  },
+  {
+    slug: "太阳系--origin-of-the-moon",
+    title: "月球是怎样来的",
+    titleEn: "The Origin of the Moon",
+    category: "太阳系",
+  },
+  {
+    slug: "太阳系--pluto",
+    title: "冥王星为什么不再是行星，新视野号又看到了什么",
+    titleEn: "Pluto: Why It Was Reclassified and What New Horizons Found",
+    category: "太阳系",
+  },
+  {
+    slug: "太阳系--venus",
+    title: "金星为什么成了地狱",
+    titleEn: "Venus: How Earth's Twin Became an Inferno",
+    category: "太阳系",
+  },
+  {
+    slug: "宇宙学基础--constellations-and-the-celestial-sphere",
+    title: "星座是什么，怎样认星，你的星座为什么和天上对不上",
+    titleEn: "Constellations and the Celestial Sphere",
+    category: "宇宙学基础",
+  },
 ];

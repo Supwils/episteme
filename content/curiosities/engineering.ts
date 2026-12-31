@@ -186,4 +186,23 @@ export const ENGINEERING_CURIOSITIES: Curiosity[] = [
     tags: ["福尔柯克轮", "浮力", "运河"],
     url: "/engineering/civil/falkirk-wheel-balanced-lift",
   },
+  {
+    id: "s-bend-water-seal",
+    title: "马桶下面那段弯管，总是留着一点水",
+    detail:
+      "那一小截水像塞子一样，把下水道的臭气挡在外面，叫作水封。1775 年，钟表匠卡明为它取得专利。家里很久不用的地漏会发臭，往往就是因为弯管里的水干了，倒一杯水进去，气味就消失。",
+    source: "Science Museum, “A Flushing Story”",
+    tags: ["抽水马桶", "存水弯", "卫生"],
+    url: "/engineering/civil/flush-toilet",
+  },
+  {
+    id: "lamp-is-a-heater",
+    title: "老式灯泡其实更像一个小暖炉",
+    detail:
+      "白炽灯把钨丝加热到两千多度来发光，大部分电变成了看不见的红外线，变成可见光的只有大约百分之五。所以有人用它孵小鸡。同样的亮度，发光二极管只要用大约七分之一的电。",
+    source:
+      "Nordhaus, “Do Real-Output and Real-Wage Measures Capture Reality?” (1997); Nobel Prize in Physics 2014, Scientific Background",
+    tags: ["电灯", "白炽灯", "节能"],
+    url: "/engineering/machines/electric-light",
+  },
 ];

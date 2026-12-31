@@ -195,4 +195,31 @@ export const COMPUTER_SCIENCE_CURIOSITIES: Curiosity[] = [
     tags: ["火星探路者", "优先级反转", "实时系统"],
     url: "/computer-science/concepts/priority-inversion",
   },
+  {
+    id: "count-to-1023-on-fingers",
+    title: "十根手指，可以数到 1023",
+    detail:
+      "让每根手指依次代表 1、2、4、8……一直到 512，竖起来的算数，弯下去的不算，再把它们加起来。十根手指就能表示 0 到 1023 之间的每一个数。计算机里几百亿个开关，用的就是同一个办法。",
+    source: "Petzold, Code: The Hidden Language of Computer Hardware and Software (2022)",
+    tags: ["二进制", "手指", "比特"],
+    url: "/computer-science/concepts/binary",
+  },
+  {
+    id: "lawyers-cited-fake-cases",
+    title: "律师引用了六个案子，全是聊天机器人编的",
+    detail:
+      "2023 年，纽约两位律师交给法院的文件里，六个判决有名称、有日期、有法官的话，却没有一个真的存在。律师还问过机器人这些案子是不是真的，它说是。法院罚了他们五千美元。它的本领是写出像真的句子，而不是核对真假。",
+    source: "Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023)",
+    tags: ["聊天机器人", "幻觉", "法院"],
+    url: "/computer-science/concepts/how-chatbots-work",
+  },
+  {
+    id: "amateur-beat-superhuman-go",
+    title: "业余棋手用一个大圈，赢了顶尖围棋程序",
+    detail:
+      "2023 年，一位美国业余棋手在十五盘里赢了顶尖程序十四盘。办法是慢慢围成一个大圈，把对方的一大块棋包起来，程序却看不出危险。它在见过的局面里很强，遇到没见过的样子，却不知道自己不知道。",
+    source: "Wang et al., “Adversarial Policies Beat Superhuman Go AIs”, ICML (2023)",
+    tags: ["围棋", "人工智能", "弱点"],
+    url: "/computer-science/concepts/how-computers-play-games",
+  },
 ];

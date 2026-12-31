@@ -241,4 +241,33 @@ export const LIFE_SCIENCE_CURIOSITIES: Curiosity[] = [
     tags: ["小斑虎猫", "新物种", "基因组"],
     url: "/life-science/knowledge-base/进化机制--物种形成",
   },
+  {
+    id: "puppy-buried-with-people",
+    title: "一万四千年前，有人照顾过一只生病的小狗",
+    detail:
+      "德国波恩附近的古墓里，一男一女与一只小狗葬在一起。它的牙齿显示，它几个月大时多次得过重病，没有人照料，几个星期都活不过去。它还不能打猎，也不能看门，却有人一次次把它救了回来。",
+    source:
+      "Janssens et al., “A New Look at an Old Dog: Bonn-Oberkassel Reconsidered”, Journal of Archaeological Science 92 (2018)",
+    tags: ["狗", "驯化", "考古"],
+    url: "/life-science/species/domestic-dog",
+  },
+  {
+    id: "panda-thumb-is-a-wrist-bone",
+    title: "熊猫的“拇指”，其实是一块手腕的骨头",
+    detail:
+      "熊猫握竹子时好像有一根大拇指。数一数，真正的五根手指都并排朝前，那根“拇指”是手腕上一块长大了的小骨头。进化不会重新画图纸，只能修改手边现有的东西。云南出土的化石说明，六百多万年前的熊猫祖先就已经有了它，那时还更长一些。",
+    source: "Wang et al., “Earliest giant panda false thumb”, Scientific Reports 12 (2022): 10538",
+    tags: ["大熊猫", "进化", "骨头"],
+    url: "/life-science/species/giant-panda",
+  },
+  {
+    id: "crows-remember-a-mask",
+    title: "乌鸦记住了一张面具，十几年没有忘",
+    detail:
+      "2006 年，西雅图的研究者戴着面具抓了七只乌鸦，套上脚环又放走。以后，只要有人戴着这张面具走过，乌鸦就聚过来大叫。几年里叫的乌鸦越来越多，其中大多数从来没有被抓过，是跟父母和邻居学来的。换一张别的面具，它们毫不理会。",
+    source:
+      "Cornell, Marzluff & Pecoraro, “Social learning spreads knowledge about dangerous humans among American crows”, Proceedings of the Royal Society B 279 (2012): 499–508",
+    tags: ["乌鸦", "记忆", "学习"],
+    url: "/life-science/species/crow",
+  },
 ];

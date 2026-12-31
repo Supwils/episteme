@@ -44,14 +44,18 @@ describe("三向出口", () => {
     expect(side.domain).not.toBe("law");
   });
 
-  it("uses bold paragraph leads as cross-domain neighbors in the Eiffel Tower article", () => {
-    const { content } = matter(
-      readFileSync("content/arts/architecture/eiffel-tower-1889.mdx", "utf8")
-    );
-    expect(sidewaysExit(content, "/arts/architecture/eiffel-tower-1889")).toEqual({
-      title: "经典力学",
-      domain: "universe-physics",
-      href: "/universe-physics/knowledge-base/经典物理--lagrangian-hamiltonian-mechanics",
+  it("uses bold paragraph leads as cross-domain neighbors", () => {
+    const content = [
+      "## 跨域连接",
+      "",
+      "**[[materials-strength|材料强度]]**：不带列表符号的段首链接。",
+      "",
+      "**[[buoyancy|浮力]]**：第二段。",
+    ].join("\n");
+    expect(sidewaysExit(content, "/arts/example")).toMatchObject({
+      title: "材料强度",
+      domain: "engineering",
+      href: "/engineering/foundations/materials-strength",
     });
   });
 

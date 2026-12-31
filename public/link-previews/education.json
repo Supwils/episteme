@@ -255,8 +255,8 @@
     "d": "education"
   },
   "/education/education-technology/generative-models-change-conditions": {
-    "t": "生成式模型改的是条件",
-    "e": "2022 年底对话式模型进入公众视野，许多作业作为证据的前提随之失效：学生在无人协助下生产文本。模型提供随时可召唤的流畅，流畅会抬高“我会了”的判断，却不一定留下记忆痕迹。",
+    "t": "人工智能会写作业以后，作业还能证明什么",
+    "e": "一项高中试验里，用聊天工具练数学的学生练习分更高，合上工具后考试反而更低。人工智能让流畅的作业不再等于学会，学校需要重新决定用什么来证明。",
     "d": "education"
   },
   "/education/education-technology/learning-analytics-are-inferences": {
@@ -344,14 +344,19 @@
     "e": "区分作业频率、学生报告的耗时和独立学习结果，核对作业综述、PISA 调查与义务教育作业限时，并用例子算出学校与家庭分别承担的时间。",
     "d": "education"
   },
+  "/education/learning-foundations/montessori": {
+    "t": "蒙台梭利：不讲课的老师，能教会孩子什么",
+    "e": "1907 年，一位女医生在罗马贫民区办起“儿童之家”：孩子自己选活动，老师很少开口。2025 年，一项用抽签做的全国研究发现，这种幼儿园的孩子到五六岁时，阅读和记忆更好。",
+    "d": "education"
+  },
   "/education/learning-foundations/perry-preschool-study": {
     "t": "佩里学前：123 名儿童怎样分组，长大后发生了什么",
     "e": "佩里学前试验将 123 名儿童分进项目组与对照组，并在实施中因家访和接送调整部分分派。长期随访显示两组在毕业、就业和逮捕记录上有差异。不同的经济估计使用了不同的时间范围、假设与指标。",
     "d": "education"
   },
   "/education/learning-foundations/play-is-a-practice": {
-    "t": "游戏是一种实践",
-    "e": "福禄贝尔在十九世纪把幼儿园建成儿童操作物体来学习的机构。维果茨基把游戏看成想象情境中的规则行动，并由此站到更高处。游戏可以成为学习的条件，也可以只是休息。",
+    "t": "孩子在玩的时候，学到了什么",
+    "e": "福禄贝尔把玩具做成教具，办起了第一所幼儿园。维果茨基发现，孩子在扮演游戏里反而最守规矩。后来的实验说明，大人轻轻带一把的游戏，教形状和数学的效果不比讲课差。",
     "d": "education"
   },
   "/education/learning-foundations/school-is-an-institution": {

@@ -71,12 +71,24 @@ export const ECONOMICS_CONCEPTS_DATA = [
     subtitle: "Creative Destruction",
     field: "经济发展与创新",
   },
+  {
+    slug: "credit-cards",
+    title: "信用卡：银行为什么愿意先借钱给你",
+    subtitle: "Credit Cards",
+    field: "",
+  },
   { slug: "crowding-out", title: "挤出", subtitle: "", field: "宏观经济学" },
   {
     slug: "debt-sustainability-macro-framework",
     title: "债务可持续性与宏观框架",
     subtitle: "Debt Sustainability and Macro Frameworks",
     field: "宏观经济学",
+  },
+  {
+    slug: "deflation",
+    title: "通货紧缩：东西变便宜了，日子为什么反而难过",
+    subtitle: "Deflation",
+    field: "",
   },
   {
     slug: "developmental-state",
@@ -200,6 +212,12 @@ export const ECONOMICS_CONCEPTS_DATA = [
     field: "微观经济学",
   },
   {
+    slug: "labor-unions",
+    title: "工会：工人为什么要抱成一团",
+    subtitle: "Labor Unions",
+    field: "",
+  },
+  {
     slug: "leverage-and-systemic-risk",
     title: "杠杆与系统性风险",
     subtitle: "Leverage and Systemic Risk",
@@ -273,6 +291,12 @@ export const ECONOMICS_CONCEPTS_DATA = [
     title: "同一季英国的劳动生产率，按人算涨了，按小时算怎么跌了？",
     subtitle: "Output per Worker and per Hour in the UK’s Fourth Quarter of 2020",
     field: "劳动经济学与宏观",
+  },
+  {
+    slug: "pensions",
+    title: "养老金：我们老了以后，谁来付这笔钱",
+    subtitle: "Pensions",
+    field: "",
   },
   {
     slug: "phillips-curve",

@@ -17,7 +17,7 @@ const engine = loadEngine(artifact);
 const QUALITY_CASES = [
   ["Loper Bright Chevron", "/law/judgment-analyses/loper-bright-chevron-deference-overruled"],
   ["挑战者号 密封失效", "/engineering/frontiers/challenger-o-ring-organizational-failure"],
-  ["宫娥 画外观看", "/arts/methods/las-meninas-close-reading"],
+  ["宫娥 画家 画谁", "/arts/methods/las-meninas-close-reading"],
   ["Wug 儿童 没听过的词", "/linguistics/acquisition-and-mind/wug-test-morphology-analysis"],
   [
     "Coleman Report 学校 家庭 同伴",

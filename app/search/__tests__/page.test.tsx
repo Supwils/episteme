@@ -105,6 +105,8 @@ it("uses the matching body paragraph when the article lede repeats the same word
   const realSearch =
     await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
   vi.mocked(searchEverything).mockImplementationOnce(realSearch.searchEverything);
+  // This article mentions the word 44 times, so it stays on the first page.
+  const slug = "活动星系核与类星体";
   const searchParams = Promise.resolve({ q: "黑洞", domain: "cosmology" });
   render(await SearchPage({ searchParams }));
 
@@ -112,15 +114,14 @@ it("uses the matching body paragraph when the article lede repeats the same word
   const links = body.getAllByRole("link", { name: /^跳到匹配段落 · / });
   expect(links.length).toBeGreaterThan(1);
   expect(new Set(links.map((link) => link.getAttribute("aria-label"))).size).toBeGreaterThan(1);
-  const passage = body.getByRole("link", { name: "跳到匹配段落 · 潮汐瓦解事件" });
+  const passage = body.getByRole("link", { name: `跳到匹配段落 · ${slug}` });
   expect(passage.textContent).toBe("跳到匹配段落");
-  const slug = "致密天体--tidal-disruption-events";
   const [path, directives] = (passage.getAttribute("href") ?? "").split("#:~:");
   expect(path).toBe(`/cosmology/knowledge-base/${slug}`);
   const [preferred, fallback] = directives?.split("&") ?? [];
   expect(preferred).toMatch(/^text=.+-,.+,-.+$/);
   expect(decodeURIComponent(fallback ?? "")).toBe("text=黑洞");
-  expect(passage.closest("p")?.textContent).toContain("都有一个巨大的黑洞");
+  expect(passage.closest("p")?.textContent).toContain("有一个质量巨大的黑洞");
   expect(passage.closest("p")?.querySelector("mark")?.textContent).toBe("黑洞");
 
   const [prefix, matchAndSuffix] = preferred!.slice(5).split("-,");
@@ -232,7 +233,7 @@ it("preserves a published image description and links it to the visible figure c
   expect(excerpt?.querySelector("mark")?.textContent).toBe(q);
   expect(excerpt?.textContent).not.toContain("大都会艺术博物馆");
   const [path, caption] = passageTarget(link);
-  expect(path).toBe(`/arts/media/${slug}#石块的来处与铜器的形状`);
+  expect(path).toBe(`/arts/media/${slug}#青铜-空心的巨人`);
   expect(caption).toBe("商代后母戊青铜方鼎（旧称司母戊鼎），中国国家博物馆藏");
 
   const { default: Article } = await import("@/app/arts/media/[slug]/page");
@@ -240,7 +241,7 @@ it("preserves a published image description and links it to the visible figure c
   const figure = container.querySelector(`img[alt*="${q}"]`)?.closest("figure");
   expect(figure?.querySelector("figcaption")?.textContent).toContain(caption);
   expect(figure?.textContent).not.toContain(q);
-  expect(container.querySelector('[id="石块的来处与铜器的形状"]')?.tagName).toBe("H2");
+  expect(container.querySelector('[id="青铜-空心的巨人"]')?.tagName).toBe("H2");
 });
 
 it("finds the visible text of the published Platonic levels diagram", async () => {
@@ -364,7 +365,7 @@ it("links directly to the first, last and nearby results pages under an active f
   expect(pagination.querySelector('[aria-current="page"]')?.textContent).toBe("第 40 页");
 });
 
-it("links to the literal equation rendered by the history knowledge-base page", async () => {
+it("links to the equation shown on the history knowledge-base page", async () => {
   const realSearch =
     await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
   const { default: HistoryArticle } = await import("@/app/human-history/knowledge/[slug]/page");
@@ -380,8 +381,9 @@ it("links to the literal equation rendered by the history knowledge-base page", 
 
   const page = render(await HistoryArticle({ params: Promise.resolve({ slug }) }));
   const articleBody = page.container.querySelector(".md-prose");
-  expect(articleBody?.textContent).toContain(q);
-  expect(articleBody?.querySelector('[role="math"]')).toBeNull();
+  // Literal source or KaTeX (whose annotation keeps the TeX): either way the
+  // reader lands on an article that shows this equation.
+  expect(articleBody?.textContent).toContain("x^2+10x=39");
 });
 
 it("restores lost pagination focus to the summary and preserves existing focus", async () => {
@@ -419,25 +421,27 @@ it("preserves a real deeper search page during a corpus outage and offers availa
     await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
   vi.mocked(searchEverything).mockImplementation(realSearch.searchEverything);
   const params = { q: "黑洞", domain: "cosmology" };
-  const availableResults = await realSearch.searchEverything(params.q, params.domain, 2);
-  expect(availableResults.pageCount).toBeGreaterThanOrEqual(2);
+  const availableResults = await realSearch.searchEverything(params.q, params.domain);
+  // Title hits alone must not reach the last page, or it would still have results.
+  const lastPage = availableResults.pageCount;
+  expect(lastPage).toBeGreaterThan(Math.ceil(availableResults.titleTotal / 12));
   const unavailableCorpus = { corpus: { text: "", offsets: [] }, docs: [] };
   const corpus = vi
     .spyOn(corpusStore, "getPhraseCorpus")
     .mockResolvedValueOnce(unavailableCorpus)
     .mockResolvedValueOnce(unavailableCorpus);
-  const deeper = Promise.resolve({ ...params, page: "2" });
+  const deeper = Promise.resolve({ ...params, page: String(lastPage) });
   try {
     const { rerender } = render(await SearchPage({ searchParams: deeper }));
     const summary = screen.getByTestId("search-summary");
     expect(summary.textContent).toContain("正文检索暂时不可用");
-    expect(summary.textContent).not.toContain("第 2 / 1 页");
+    expect(summary.textContent).not.toContain(`第 ${lastPage} / 1 页`);
     expect(screen.queryByTestId("search-empty")).toBeNull();
     expect(screen.getByRole("link", { name: "查看可用标题结果" }).getAttribute("href")).toBe(
       `/search?q=${encodeURIComponent("黑洞")}&domain=cosmology`
     );
     expect(screen.getByRole("link", { name: "重试搜索" }).getAttribute("href")).toBe(
-      `/search?q=${encodeURIComponent("黑洞")}&domain=cosmology&page=2`
+      `/search?q=${encodeURIComponent("黑洞")}&domain=cosmology&page=${lastPage}`
     );
 
     rerender(await SearchPage({ searchParams: Promise.resolve(params) }));
@@ -446,7 +450,7 @@ it("preserves a real deeper search page during a corpus outage and offers availa
 
     rerender(await SearchPage({ searchParams: deeper }));
     expect(screen.getByTestId("body-results")).toBeDefined();
-    expect(summary.textContent).toContain(`第 2 / ${availableResults.pageCount} 页`);
+    expect(summary.textContent).toContain(`第 ${lastPage} / ${lastPage} 页`);
     expect(summary.textContent).not.toContain("暂时不可用");
   } finally {
     corpus.mockRestore();

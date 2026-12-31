@@ -177,4 +177,23 @@ export const SOCIOLOGY_CURIOSITIES: Curiosity[] = [
     tags: ["育儿假", "性别分工", "瑞典"],
     url: "/sociology/institutions/sweden-daddy-month-what-fathers-took",
   },
+  {
+    id: "two-hundred-hours-to-a-close-friend",
+    title: "要成为亲密的朋友，大约得相处两百个小时",
+    detail:
+      "研究者询问了三百多名刚搬到新地方的成年人。从认识的人变成普通朋友，大约要在一起五十个小时，成为亲密的朋友要两百多个小时，而且一起上班的时间几乎不算。同住一间宿舍，两三个星期就能攒够；每月见一次面，却要好多年。",
+    source:
+      "Hall, “How many hours does it take to make a friend?”, Journal of Social and Personal Relationships 36 (2019): 1278–1296",
+    tags: ["友谊", "时间", "孤独"],
+    url: "/sociology/concepts/friendship",
+  },
+  {
+    id: "involution-began-in-javanese-rice-fields",
+    title: "“内卷”这个词，最早说的是爪哇岛的稻田",
+    detail:
+      "1963 年，人类学家格尔茨研究印度尼西亚的农村。人口增加，又没有别的工作，大家只好在同一块田里把活做得越来越细，总产量多了一点，每个人分到的却没有增加。他借用了一个形容花纹向内生长的词。几十年后，它在中国成了考试和加班的代名词。",
+    source: "Geertz, Agricultural Involution (University of California Press, 1963)",
+    tags: ["内卷", "稻田", "词语来历"],
+    url: "/sociology/concepts/involution",
+  },
 ];

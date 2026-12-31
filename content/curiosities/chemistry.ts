@@ -191,4 +191,13 @@ export const CHEMISTRY_CURIOSITIES: Curiosity[] = [
     tags: ["铯", "光谱", "本生"],
     url: "/chemistry/milestones/bunsen-kirchhoff-1860-cesium",
   },
+  {
+    id: "pepper-runs-from-soap",
+    title: "在胡椒水里点一滴洗洁精，胡椒会四散逃开",
+    detail:
+      "把胡椒粉撒在水面上，用蘸了洗洁精的手指轻碰中央，胡椒粉立刻退到盘边。水面本来像一张绷紧的皮，洗洁精的分子挤进去，使那里松了下来，周围仍然绷紧的水面就把胡椒粉拉走了。",
+    source: "Israelachvili, Intermolecular and Surface Forces (2011)",
+    tags: ["肥皂", "表面张力", "厨房实验"],
+    url: "/chemistry/substances/soap",
+  },
 ];

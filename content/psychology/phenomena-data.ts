@@ -8,11 +8,23 @@ export const PHENOMENA_DATA = [
     category: "认知",
   },
   { slug: "anchoring-bias", title: "锚定效应", subtitle: "Anchoring Bias", category: "认知" },
+  {
+    slug: "anger",
+    title: "生气的时候，发泄出来真的会好吗",
+    subtitle: "Anger",
+    category: "情绪与人格",
+  },
   { slug: "attachment-styles", title: "依恋类型", subtitle: "Attachment Styles", category: "发展" },
   {
     slug: "availability-heuristic",
     title: "可得性启发",
     subtitle: "Availability Heuristic",
+    category: "认知",
+  },
+  {
+    slug: "barnum-effect",
+    title: "算命和星座为什么总觉得很准",
+    subtitle: "The Barnum Effect",
     category: "认知",
   },
   {
@@ -48,6 +60,12 @@ export const PHENOMENA_DATA = [
     title: "反移情",
     subtitle: "Countertransference",
     category: "精神分析",
+  },
+  {
+    slug: "creativity",
+    title: "创造力从哪里来：灵感之前，通常有一大堆废稿",
+    subtitle: "Creativity",
+    category: "认知",
   },
   {
     slug: "cup-color-and-beverage-taste",
@@ -87,10 +105,22 @@ export const PHENOMENA_DATA = [
     category: "情绪",
   },
   {
+    slug: "envy-and-jealousy",
+    title: "嫉妒：为什么别人的好消息会让我难受",
+    subtitle: "Envy and Jealousy",
+    category: "情绪与人格",
+  },
+  {
     slug: "erikson-stages",
     title: "埃里克森心理社会发展阶段",
     subtitle: "Erikson's Stages of Psychosocial Development",
     category: "发展心理学",
+  },
+  {
+    slug: "falling-in-love",
+    title: "坠入爱河是怎么回事，它能持续多久",
+    subtitle: "Falling in Love",
+    category: "情绪与人格",
   },
   { slug: "false-memory", title: "虚假记忆", subtitle: "False Memory", category: "记忆" },
   { slug: "false-self", title: "假自体", subtitle: "False Self", category: "精神分析" },
@@ -102,13 +132,32 @@ export const PHENOMENA_DATA = [
     subtitle: "Fundamental Attribution Error",
     category: "认知",
   },
+  {
+    slug: "grief",
+    title: "失去亲人以后：哀伤没有固定的五个阶段",
+    subtitle: "Grief",
+    category: "情绪与人格",
+  },
   { slug: "groupthink", title: "群体思维", subtitle: "Groupthink", category: "社会" },
+  {
+    slug: "habits",
+    title: "习惯是怎样养成的：不是二十一天，也不全靠意志力",
+    subtitle: "Habits",
+    category: "认知",
+  },
   {
     slug: "habituation-is-not-fatigue",
     title: "习惯化不是肌肉疲劳",
     subtitle: "Habituation Is Not Muscle Fatigue",
     category: "现象",
   },
+  {
+    slug: "how-rumors-spread",
+    title: "谣言为什么跑得比真相快",
+    subtitle: "How Rumors Spread",
+    category: "社会心理学",
+  },
+  { slug: "hypnosis", title: "催眠不是睡着，也控制不了你", subtitle: "Hypnosis", category: "认知" },
   {
     slug: "id-ego-superego",
     title: "本我·自我·超我",
@@ -120,6 +169,12 @@ export const PHENOMENA_DATA = [
     title: "婴儿看见边缘以后，还要学会判断身体能到哪里",
     subtitle: "Infants Who See an Edge Still Have to Learn How Far They Can Go",
     category: "认知",
+  },
+  {
+    slug: "introversion",
+    title: "内向不是害羞，也不是缺点",
+    subtitle: "Introversion and Extraversion",
+    category: "情绪与人格",
   },
   {
     slug: "judging-a-person-by-the-group",
@@ -144,6 +199,18 @@ export const PHENOMENA_DATA = [
     title: "聊完天以后，为什么容易低估对方喜欢这次交谈的程度",
     subtitle: "Why People Tend to Underestimate How Much a New Conversation Partner Liked Them",
     category: "社会",
+  },
+  {
+    slug: "lying-and-lie-detection",
+    title: "说谎会露出马脚吗：从孩子的第一个谎，到测谎仪",
+    subtitle: "Lying and Lie Detection",
+    category: "情绪与人格",
+  },
+  {
+    slug: "memory-palace",
+    title: "记忆宫殿：普通人怎样记住一整副扑克牌",
+    subtitle: "The Memory Palace",
+    category: "认知",
   },
   { slug: "memory-systems", title: "记忆系统", subtitle: "Memory Systems", category: "认知" },
   {
@@ -228,6 +295,12 @@ export const PHENOMENA_DATA = [
     title: "群像效应（一）为什么大家都有顾虑，却没人先反对？",
     subtitle: "Private Doubts, Public Agreement",
     category: "社会心理学",
+  },
+  {
+    slug: "procrastination",
+    title: "明知道会后悔，人为什么还是要拖到最后一晚",
+    subtitle: "Procrastination",
+    category: "情绪与人格",
   },
   { slug: "projection", title: "投射", subtitle: "Projection", category: "精神分析" },
   {
@@ -353,6 +426,18 @@ export const PHENOMENA_DATA = [
     title: "明明选了另一瓶，为什么还在解释这口果酱好在哪儿？",
     subtitle: "Which Jam Did You Choose?",
     category: "认知",
+  },
+  {
+    slug: "why-music-moves-us",
+    title: "音乐只是空气的振动，为什么会让人流泪",
+    subtitle: "Why Music Moves Us",
+    category: "情绪与人格",
+  },
+  {
+    slug: "why-people-fall-for-scams",
+    title: "聪明人为什么也会上当受骗",
+    subtitle: "Why People Fall for Scams",
+    category: "社会心理学",
   },
   { slug: "working-through", title: "修通", subtitle: "Working Through", category: "精神分析" },
 ];

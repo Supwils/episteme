@@ -185,4 +185,13 @@ export const LAW_CURIOSITIES: Curiosity[] = [
     tags: ["版权", "摘录", "欧洲法院"],
     url: "/law/judgment-analyses/infopaq-2009-eleven-word-extracts",
   },
+  {
+    id: "red-cross-began-with-a-business-trip",
+    title: "一位来谈生意的商人，后来创办了红十字",
+    detail:
+      "1859 年，瑞士商人杜南赶到意大利，想求见法国皇帝谈生意，正好遇上索尔费里诺战役刚刚结束，几万名伤员躺在教堂和街上没有人管。他留下来帮忙，回去写了一本小书，几年以后就有了红十字和第一份日内瓦公约。他自己的生意破产了，晚年得到第一届诺贝尔和平奖。",
+    source: "Dunant, A Memory of Solferino (1862)",
+    tags: ["红十字", "日内瓦公约", "战争法"],
+    url: "/law/global-and-digital/laws-of-war",
+  },
 ];

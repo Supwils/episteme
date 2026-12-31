@@ -1,40 +1,40 @@
 {
   "workflow": "After any content or graph change, run `pnpm update-graph-snapshot` and commit this file's diff. Unit tests read expected aggregate values from this snapshot instead of hardcoded literals, so regenerating it is the entire maintenance step.",
   "branch": {
-    "nodeCount": 4341,
+    "nodeCount": 4532,
     "anchorCount": 300,
-    "inferredBranchCount": 4041,
+    "inferredBranchCount": 4232,
     "maximumDistance": 3,
-    "ambiguousTargetCount": 2793,
-    "maximumCandidateCount": 53,
-    "confidenceCounts": { "curated": 300, "direct": 3238, "contextual": 753, "exploratory": 50 }
+    "ambiguousTargetCount": 2901,
+    "maximumCandidateCount": 55,
+    "confidenceCounts": { "curated": 300, "direct": 3352, "contextual": 830, "exploratory": 50 }
   },
   "terrain": {
-    "diagnosticCount": 27,
+    "diagnosticCount": 26,
     "highPriorityDiagnosticCount": 10,
     "domainCount": 22,
     "domains": {
       "physics": {
-        "total": 254,
-        "levels": [10, 223, 5, 2, 14],
+        "total": 257,
+        "levels": [10, 226, 5, 2, 14],
         "curatedCount": 18,
         "dominantLevel": 2,
-        "dominantCount": 223,
+        "dominantCount": 226,
         "advancedCount": 16,
         "missingLevels": []
       },
       "cosmology": {
-        "total": 202,
-        "levels": [2, 169, 11, 4, 16],
+        "total": 209,
+        "levels": [2, 176, 11, 4, 16],
         "curatedCount": 18,
         "dominantLevel": 2,
-        "dominantCount": 169,
+        "dominantCount": 176,
         "advancedCount": 20,
         "missingLevels": []
       },
       "chemistry": {
-        "total": 190,
-        "levels": [85, 66, 18, 11, 10],
+        "total": 194,
+        "levels": [85, 70, 18, 11, 10],
         "curatedCount": 24,
         "dominantLevel": 1,
         "dominantCount": 85,
@@ -42,44 +42,44 @@
         "missingLevels": []
       },
       "earth-science": {
-        "total": 142,
-        "levels": [29, 35, 34, 34, 10],
+        "total": 154,
+        "levels": [29, 44, 37, 34, 10],
         "curatedCount": 13,
         "dominantLevel": 2,
-        "dominantCount": 35,
+        "dominantCount": 44,
         "advancedCount": 44,
         "missingLevels": []
       },
       "life-science": {
-        "total": 243,
-        "levels": [91, 134, 6, 1, 11],
+        "total": 258,
+        "levels": [105, 135, 6, 1, 11],
         "curatedCount": 14,
         "dominantLevel": 2,
-        "dominantCount": 134,
+        "dominantCount": 135,
         "advancedCount": 12,
         "missingLevels": []
       },
       "medicine": {
-        "total": 199,
-        "levels": [42, 58, 58, 27, 14],
+        "total": 218,
+        "levels": [42, 66, 69, 27, 14],
         "curatedCount": 22,
-        "dominantLevel": 2,
-        "dominantCount": 58,
+        "dominantLevel": 3,
+        "dominantCount": 69,
         "advancedCount": 41,
         "missingLevels": []
       },
       "mathematics": {
-        "total": 233,
-        "levels": [27, 145, 6, 43, 12],
+        "total": 241,
+        "levels": [27, 153, 6, 43, 12],
         "curatedCount": 19,
         "dominantLevel": 2,
-        "dominantCount": 145,
+        "dominantCount": 153,
         "advancedCount": 55,
         "missingLevels": []
       },
       "computer-science": {
-        "total": 385,
-        "levels": [47, 89, 164, 62, 23],
+        "total": 393,
+        "levels": [47, 97, 164, 62, 23],
         "curatedCount": 15,
         "dominantLevel": 3,
         "dominantCount": 164,
@@ -87,11 +87,11 @@
         "missingLevels": []
       },
       "psychology": {
-        "total": 315,
-        "levels": [47, 144, 18, 98, 8],
+        "total": 330,
+        "levels": [47, 159, 18, 98, 8],
         "curatedCount": 17,
         "dominantLevel": 2,
-        "dominantCount": 144,
+        "dominantCount": 159,
         "advancedCount": 106,
         "missingLevels": []
       },
@@ -105,8 +105,8 @@
         "missingLevels": []
       },
       "history": {
-        "total": 499,
-        "levels": [304, 156, 3, 26, 10],
+        "total": 549,
+        "levels": [304, 206, 3, 26, 10],
         "curatedCount": 27,
         "dominantLevel": 1,
         "dominantCount": 304,
@@ -114,20 +114,20 @@
         "missingLevels": []
       },
       "sociology": {
-        "total": 98,
-        "levels": [19, 30, 20, 22, 7],
+        "total": 101,
+        "levels": [19, 33, 20, 22, 7],
         "curatedCount": 21,
         "dominantLevel": 2,
-        "dominantCount": 30,
+        "dominantCount": 33,
         "advancedCount": 29,
         "missingLevels": []
       },
       "economics": {
-        "total": 253,
-        "levels": [37, 151, 40, 14, 11],
+        "total": 259,
+        "levels": [38, 155, 41, 14, 11],
         "curatedCount": 15,
         "dominantLevel": 2,
-        "dominantCount": 151,
+        "dominantCount": 155,
         "advancedCount": 25,
         "missingLevels": []
       },
@@ -150,53 +150,53 @@
         "missingLevels": []
       },
       "law": {
-        "total": 106,
-        "levels": [3, 15, 28, 51, 9],
+        "total": 112,
+        "levels": [3, 15, 33, 52, 9],
         "curatedCount": 6,
         "dominantLevel": 4,
-        "dominantCount": 51,
-        "advancedCount": 60,
+        "dominantCount": 52,
+        "advancedCount": 61,
         "missingLevels": []
       },
       "arts": {
-        "total": 109,
-        "levels": [6, 31, 50, 13, 9],
+        "total": 113,
+        "levels": [6, 33, 52, 13, 9],
         "curatedCount": 10,
         "dominantLevel": 3,
-        "dominantCount": 50,
+        "dominantCount": 52,
         "advancedCount": 22,
         "missingLevels": []
       },
       "literature": {
-        "total": 73,
-        "levels": [14, 18, 16, 17, 8],
+        "total": 86,
+        "levels": [14, 19, 28, 17, 8],
         "curatedCount": 6,
-        "dominantLevel": 2,
-        "dominantCount": 18,
+        "dominantLevel": 3,
+        "dominantCount": 28,
         "advancedCount": 25,
         "missingLevels": []
       },
       "religion": {
-        "total": 58,
-        "levels": [7, 10, 18, 10, 13],
+        "total": 67,
+        "levels": [14, 10, 20, 10, 13],
         "curatedCount": 6,
         "dominantLevel": 3,
-        "dominantCount": 18,
+        "dominantCount": 20,
         "advancedCount": 23,
         "missingLevels": []
       },
       "anthropology": {
-        "total": 65,
-        "levels": [10, 8, 26, 8, 13],
+        "total": 68,
+        "levels": [10, 8, 29, 8, 13],
         "curatedCount": 6,
         "dominantLevel": 3,
-        "dominantCount": 26,
+        "dominantCount": 29,
         "advancedCount": 21,
         "missingLevels": []
       },
       "education": {
-        "total": 77,
-        "levels": [11, 14, 13, 11, 28],
+        "total": 78,
+        "levels": [12, 14, 13, 11, 28],
         "curatedCount": 5,
         "dominantLevel": 5,
         "dominantCount": 28,
@@ -204,11 +204,11 @@
         "missingLevels": []
       },
       "engineering": {
-        "total": 128,
-        "levels": [3, 19, 59, 7, 40],
+        "total": 133,
+        "levels": [3, 19, 64, 7, 40],
         "curatedCount": 5,
         "dominantLevel": 3,
-        "dominantCount": 59,
+        "dominantCount": 64,
         "advancedCount": 47,
         "missingLevels": []
       }
