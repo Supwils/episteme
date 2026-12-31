@@ -26,7 +26,7 @@ test("opens the linguistics landing and walks into a section", async ({ page }) 
 });
 
 test("exposes linguistics as a connected knowledge graph domain", async ({ page }) => {
-  await page.goto("/knowledge-graph");
+  await page.goto("/knowledge-graph?layout=force");
 
   const mobileFilterButton = page.getByRole("button", { name: "筛选" });
   if ((page.viewportSize()?.width ?? 1024) < 768) {

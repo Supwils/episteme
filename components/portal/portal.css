@@ -39,17 +39,8 @@
   .astrolabe__body {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
     gap: clamp(1.75rem, 5vw, 4.5rem);
+    align-items: center;
   }
-  .astrolabe__copy {
-    padding-top: clamp(1.2rem, 3.4vw, 3.4rem);
-  }
-}
-
-.astrolabe__kicker {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.3em;
-  color: var(--color-fg-muted);
 }
 
 .astrolabe__title {
@@ -70,15 +61,6 @@
   color: var(--color-fg-secondary);
 }
 
-.astrolabe__lead a {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  gap: 0.25em;
-  color: var(--brass-ink);
-  text-decoration: underline;
-  text-underline-offset: 0.24em;
-}
 #atlas-title {
   scroll-margin-top: 4rem;
 }
@@ -110,8 +92,9 @@
   color: var(--color-fg-muted);
 }
 .astrolabe-search button {
-  min-height: 44px;
-  padding-inline: 1rem;
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+  font-weight: 600;
   border-radius: 0.2rem;
   color: var(--color-bg-base);
   background: var(--color-fg-primary);
@@ -122,27 +105,19 @@
   outline-offset: -4px;
 }
 .astrolabe__questions {
-  margin-block-start: 0.75rem;
-}
-.astrolabe__question {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 0.6rem;
-  border-bottom: 1px solid var(--color-border-subtle);
+  margin-top: 1.75rem;
+  color: var(--color-fg-muted);
+  font-size: 0.875rem;
 }
 .astrolabe__questions a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding-block: 0.45rem;
-  color: var(--color-fg-primary);
-  font-size: 0.97rem;
-  line-height: 1.5;
-}
-.astrolabe__questions .astrolabe__full-article {
   color: var(--color-fg-secondary);
-  font-size: 0.81rem;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 0.3em;
 }
 .astrolabe__questions a:hover,
 .astrolabe__questions a:focus-visible {
@@ -152,14 +127,11 @@
 }
 .astrolabe__instrument {
   min-width: 0;
-  border: 1px solid var(--color-border-subtle);
-  background:
-    radial-gradient(
-      ellipse at 50% 32%,
-      color-mix(in srgb, var(--brass) 5%, transparent),
-      transparent 61%
-    ),
-    var(--color-bg-base);
+  background: radial-gradient(
+    ellipse at 50% 32%,
+    color-mix(in srgb, var(--brass) 5%, transparent),
+    transparent 61%
+  );
 }
 .astrolabe__instrument-head {
   display: flex;
@@ -167,7 +139,6 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.25rem clamp(0.75rem, 2.3vw, 1.35rem);
-  border-bottom: 1px solid var(--color-border-faint);
 }
 .astrolabe__instrument-head h2 {
   color: var(--color-fg-primary);
@@ -192,7 +163,6 @@
 .astrolabe-readout {
   padding: 0.6rem clamp(0.875rem, 2.5vw, 1.5rem) 0.5rem;
   border-block-start: 2px solid var(--readout-accent);
-  background: var(--color-bg-panel);
 }
 .home-today__milestones {
   margin-top: 1.5rem;
@@ -248,10 +218,10 @@
   padding-inline: 0.5rem;
   text-decoration: underline;
 }
-:is(.astrolabe-readout__steps, .astrolabe-readout__confluences) {
+.astrolabe-readout__steps {
   margin-block: 0.2rem 0.5rem;
 }
-:is(.astrolabe-readout__steps, .astrolabe-readout__confluences) a {
+.astrolabe-readout__steps a {
   display: flex;
   min-height: 44px;
   align-items: baseline;
@@ -261,7 +231,7 @@
   color: var(--color-fg-primary);
   border-top: 1px solid var(--color-border-subtle);
 }
-:is(.astrolabe-readout__steps, .astrolabe-readout__confluences) a:hover,
+.astrolabe-readout__steps a:hover,
 .astrolabe-readout__enter:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -270,13 +240,6 @@
   font-family: var(--font-mono);
   color: var(--color-fg-muted);
   font-size: 0.8rem;
-}
-.astrolabe__actions {
-  margin-top: 1.5rem;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.625rem;
-  max-width: 25rem;
 }
 
 .astrolabe__cta {
@@ -320,7 +283,7 @@
 .astrolabe__svg {
   display: block;
   width: 100%;
-  max-width: clamp(16rem, 28vw, 24rem);
+  max-width: clamp(18rem, 32vw, 27rem);
   margin: 0 auto;
   overflow: visible;
 }
@@ -337,6 +300,19 @@
   text-anchor: middle;
   dominant-baseline: middle;
   fill: var(--color-fg-muted);
+}
+
+.astrolabe__name {
+  font-size: 8.6px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--color-fg-secondary);
+  pointer-events: none;
+}
+
+.astrolabe__name.is-selected {
+  fill: var(--wedge-ink);
+  font-weight: 700;
 }
 
 .astrolabe__ticks {
@@ -436,13 +412,19 @@
    the same destinations without requiring the reader to decode a seal. */
 @media (max-width: 767px) {
   .astrolabe__svg {
-    max-width: min(70vw, 16rem);
+    max-width: min(88vw, 22rem);
   }
   .astrolabe__rule {
     transform: none;
   }
   .astrolabe__disc {
     transform: rotate(calc(var(--aim, 0deg) * -1));
+  }
+  /* The disc turns on phones; the names stay upright. */
+  .astrolabe__name {
+    transform: rotate(var(--aim, 0deg));
+    transform-box: fill-box;
+    transform-origin: center;
   }
   .astrolabe__hint-desktop {
     display: none;
@@ -459,6 +441,7 @@
    unless the reader turns it. */
 @media (prefers-reduced-motion: no-preference) {
   .astrolabe__rule,
+  .astrolabe__name,
   .astrolabe__disc {
     transition: transform 520ms var(--ease-instrument);
   }

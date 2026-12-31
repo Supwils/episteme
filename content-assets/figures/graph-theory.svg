@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 284">
+<title>左边是柯尼斯堡的简图：河水分开四块陆地 A、B、C、D，七座桥把它们连起来。右边把陆地缩成点、桥画成线，A 接着五座桥，B、C、D 各接三座，四个数都是奇数。</title>
+<rect x="15.0" y="75.0" width="215.0" height="120.0" fill="@soft" fill-opacity="0.28"/>
+<rect x="50" y="103" width="96" height="64" rx="26" fill="@panel" stroke="@soft" stroke-width="1.5"/><path d="M230 103H190Q174 103 174 119V151Q174 167 190 167H230" fill="@panel" stroke="@soft" stroke-width="1.5"/>
+<path d="M15.0 75.0L230.0 75.0" stroke="@soft" stroke-width="1.5" fill="none"/>
+<path d="M15.0 195.0L230.0 195.0" stroke="@soft" stroke-width="1.5" fill="none"/>
+<rect x="74.0" y="69.0" width="8.0" height="40.0" fill="@ink" fill-opacity="1"/>
+<rect x="74.0" y="161.0" width="8.0" height="40.0" fill="@ink" fill-opacity="1"/>
+<rect x="114.0" y="69.0" width="8.0" height="40.0" fill="@ink" fill-opacity="1"/>
+<rect x="114.0" y="161.0" width="8.0" height="40.0" fill="@ink" fill-opacity="1"/>
+<rect x="206.0" y="69.0" width="8.0" height="40.0" fill="@ink" fill-opacity="1"/>
+<rect x="206.0" y="161.0" width="8.0" height="40.0" fill="@ink" fill-opacity="1"/>
+<rect x="140.0" y="131.0" width="40.0" height="8.0" fill="@ink" fill-opacity="1"/>
+<text x="98.0" y="141.0" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">A</text>
+<text x="206.0" y="141.0" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">D</text>
+<text x="98.0" y="58.0" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">C</text>
+<text x="98.0" y="224.0" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">B</text>
+<path d="M239.0 135.0L260.0 135.0" stroke="@soft" stroke-width="2" fill="none"/>
+<path d="M268.0 135.0L259.0 130.5L259.0 139.5Z" fill="@soft"/>
+<path d="M310 135Q356.9 100.2 362 42" fill="none" stroke="@ink" stroke-width="2.5"/>
+<path d="M310 135Q315.1 76.8 362 42" fill="none" stroke="@ink" stroke-width="2.5"/>
+<path d="M440 135Q401.0 88.5 362 42" fill="none" stroke="@ink" stroke-width="2.5"/>
+<path d="M310 135Q315.1 193.2 362 228" fill="none" stroke="@ink" stroke-width="2.5"/>
+<path d="M310 135Q356.9 169.8 362 228" fill="none" stroke="@ink" stroke-width="2.5"/>
+<path d="M440 135Q401.0 181.5 362 228" fill="none" stroke="@ink" stroke-width="2.5"/>
+<path d="M310 135Q375.0 135.0 440 135" fill="none" stroke="@ink" stroke-width="2.5"/>
+<circle cx="310" cy="135" r="16" fill="@panel" stroke="@accent" stroke-width="3"/>
+<text x="310.0" y="141.0" font-size="17" fill="@accent" text-anchor="middle" font-weight="600">5</text>
+<text x="283.0" y="141.0" font-size="16" fill="@soft" text-anchor="middle">A</text>
+<circle cx="440" cy="135" r="16" fill="@panel" stroke="@ink" stroke-width="2"/>
+<text x="440.0" y="141.0" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">3</text>
+<text x="467.0" y="141.0" font-size="16" fill="@soft" text-anchor="middle">D</text>
+<circle cx="362" cy="42" r="16" fill="@panel" stroke="@ink" stroke-width="2"/>
+<text x="362.0" y="48.0" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">3</text>
+<text x="390.0" y="44.0" font-size="16" fill="@soft" text-anchor="middle">C</text>
+<circle cx="362" cy="228" r="16" fill="@panel" stroke="@ink" stroke-width="2"/>
+<text x="362.0" y="234.0" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">3</text>
+<text x="390.0" y="238.0" font-size="16" fill="@soft" text-anchor="middle">B</text>
+<text x="122.0" y="272.0" font-size="16" fill="@soft" text-anchor="middle">四块陆地，七座桥</text>
+<text x="372.0" y="272.0" font-size="16" fill="@soft" text-anchor="middle">圆里的数：接几座桥</text>
+</svg>

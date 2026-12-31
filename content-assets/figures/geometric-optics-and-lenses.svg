@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 290">
+<title>凸透镜成像。一棵树立在透镜前 150 毫米处，透镜焦距 50 毫米。从树梢发出的三条光线经过透镜，在镜后 75 毫米处重新相交，得到一棵倒立的、只有一半大的树。</title>
+<path d="M8.0 132.0L472.0 132.0" stroke="@soft" stroke-width="1.5" fill="none"/>
+<path d="M285 28Q307 132 285 236Q263 132 285 28Z" fill="@soft" fill-opacity="0.2" stroke="@soft" stroke-width="2"/>
+<path d="M30.0 42.0L285.0 42.0L412.5 177.0" fill="none" stroke="@accent" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M30.0 42.0L412.5 177.0" fill="none" stroke="@accent" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M30.0 42.0L285.0 177.0L412.5 177.0" fill="none" stroke="@accent" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M137.1 42.0L127.1 37.0L127.1 47.0Z" fill="@accent"/>
+<path d="M137.1 79.8L129.3 71.8L126.0 81.2Z" fill="@accent"/>
+<path d="M137.1 98.7L130.6 89.6L125.9 98.4Z" fill="@accent"/>
+<path d="M30.0 42.0L45.3 76.2L38.1 76.2L51.6 110.4L8.4 110.4L21.9 76.2L14.7 76.2Z" fill="@ink" fill-opacity="0.25" stroke="@ink" stroke-width="2" stroke-linejoin="round"/>
+<path d="M30.0 110.4L30.0 132.0" stroke="@ink" stroke-width="3" fill="none"/>
+<path d="M412.5 177.0L420.1 159.9L416.6 159.9L423.3 142.8L401.7 142.8L408.4 159.9L404.9 159.9Z" fill="@ink" fill-opacity="0.25" stroke="@ink" stroke-width="2" stroke-linejoin="round"/>
+<path d="M412.5 142.8L412.5 132.0" stroke="@ink" stroke-width="3" fill="none"/>
+<circle cx="200.0" cy="132.0" r="4" fill="@ink" stroke="none" stroke-width="2"/>
+<circle cx="370.0" cy="132.0" r="4" fill="@ink" stroke="none" stroke-width="2"/>
+<text x="194.0" y="152.0" font-size="16" fill="@soft" text-anchor="end">焦点</text>
+<text x="378.0" y="122.0" font-size="16" fill="@soft" text-anchor="start">焦点</text>
+<text x="412.5" y="201.0" font-size="16" fill="@ink" text-anchor="middle" font-weight="600">倒立的像</text>
+<path d="M30.0 140.0L30.0 265.0" stroke="@line" stroke-width="1.5" fill="none"/>
+<path d="M285.0 240.0L285.0 265.0" stroke="@line" stroke-width="1.5" fill="none"/>
+<path d="M412.5 209.0L412.5 265.0" stroke="@line" stroke-width="1.5" fill="none"/>
+<path d="M30.0 258.0L285.0 258.0" stroke="@soft" stroke-width="1.5" fill="none"/>
+<path d="M285.0 258.0L412.5 258.0" stroke="@soft" stroke-width="1.5" fill="none"/>
+<text x="157.5" y="280.0" font-size="16" fill="@soft" text-anchor="middle">150 毫米</text>
+<text x="348.8" y="280.0" font-size="16" fill="@soft" text-anchor="middle">75 毫米</text>
+</svg>

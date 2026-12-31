@@ -72,6 +72,6 @@ describe("buildTourUrl", () => {
         new URLSearchParams("source=home&tourId=modern-macro-diagnosis&step=2"),
         null
       )
-    ).toBe("/knowledge-graph?source=home");
+    ).toBe("/knowledge-graph?source=home&layout=force");
   });
 });

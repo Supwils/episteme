@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<title>十份申请中通过的份数，从 0 排到 10。“有些通过了”这句话，从 1 份到全部 10 份字面上都为真；听的人却常理解为 1 到 9 份，把全部通过排除在外。</title>
+<rect x="424.0" y="62.0" width="36.0" height="146.0" fill="@accent" fill-opacity="0.18"/>
+<rect x="44.0" y="174.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="44.0" y="164.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="44.0" y="155.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="44.0" y="145.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="44.0" y="136.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="44.0" y="126.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="44.0" y="117.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="44.0" y="107.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="44.0" y="98.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="44.0" y="88.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<text x="52" y="200" font-size="15" fill="@soft" text-anchor="middle">0 份</text>
+<rect x="83.0" y="174.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="83.0" y="164.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="83.0" y="155.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="83.0" y="145.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="83.0" y="136.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="83.0" y="126.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="83.0" y="117.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="83.0" y="107.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="83.0" y="98.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="83.0" y="88.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<text x="91" y="200" font-size="15" fill="@soft" text-anchor="middle">1</text>
+<rect x="122.0" y="174.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="122.0" y="164.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="122.0" y="155.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="122.0" y="145.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="122.0" y="136.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="122.0" y="126.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="122.0" y="117.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="122.0" y="107.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="122.0" y="98.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="122.0" y="88.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<text x="130" y="200" font-size="15" fill="@soft" text-anchor="middle">2</text>
+<rect x="161.0" y="174.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="161.0" y="164.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="161.0" y="155.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="161.0" y="145.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="161.0" y="136.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="161.0" y="126.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="161.0" y="117.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="161.0" y="107.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="161.0" y="98.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="161.0" y="88.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<text x="169" y="200" font-size="15" fill="@soft" text-anchor="middle">3</text>
+<rect x="200.0" y="174.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="200.0" y="164.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="200.0" y="155.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="200.0" y="145.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="200.0" y="136.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="200.0" y="126.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="200.0" y="117.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="200.0" y="107.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="200.0" y="98.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="200.0" y="88.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<text x="208" y="200" font-size="15" fill="@soft" text-anchor="middle">4</text>
+<rect x="239.0" y="174.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="239.0" y="164.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="239.0" y="155.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="239.0" y="145.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="239.0" y="136.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="239.0" y="126.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="239.0" y="117.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="239.0" y="107.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="239.0" y="98.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="239.0" y="88.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<text x="247" y="200" font-size="15" fill="@soft" text-anchor="middle">5</text>
+<rect x="278.0" y="174.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="278.0" y="164.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="278.0" y="155.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="278.0" y="145.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="278.0" y="136.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="278.0" y="126.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="278.0" y="117.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="278.0" y="107.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="278.0" y="98.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="278.0" y="88.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<text x="286" y="200" font-size="15" fill="@soft" text-anchor="middle">6</text>
+<rect x="317.0" y="174.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="317.0" y="164.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="317.0" y="155.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="317.0" y="145.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="317.0" y="136.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="317.0" y="126.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="317.0" y="117.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="317.0" y="107.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="317.0" y="98.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="317.0" y="88.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<text x="325" y="200" font-size="15" fill="@soft" text-anchor="middle">7</text>
+<rect x="356.0" y="174.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="356.0" y="164.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="356.0" y="155.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="356.0" y="145.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="356.0" y="136.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="356.0" y="126.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="356.0" y="117.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="356.0" y="107.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="356.0" y="98.0" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<rect x="356.0" y="88.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<text x="364" y="200" font-size="15" fill="@soft" text-anchor="middle">8</text>
+<rect x="395.0" y="174.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="395.0" y="164.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="395.0" y="155.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="395.0" y="145.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="395.0" y="136.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="395.0" y="126.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="395.0" y="117.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="395.0" y="107.5" width="16.0" height="7.0" fill="@ink"/>
+<rect x="395.0" y="98.0" width="16.0" height="7.0" fill="@ink"/>
+<rect x="395.0" y="88.5" width="16.0" height="7.0" fill="@line" fill-opacity="0.35"/>
+<text x="403" y="200" font-size="15" fill="@soft" text-anchor="middle">9</text>
+<rect x="434.0" y="174.0" width="16.0" height="7.0" fill="@accent"/>
+<rect x="434.0" y="164.5" width="16.0" height="7.0" fill="@accent"/>
+<rect x="434.0" y="155.0" width="16.0" height="7.0" fill="@accent"/>
+<rect x="434.0" y="145.5" width="16.0" height="7.0" fill="@accent"/>
+<rect x="434.0" y="136.0" width="16.0" height="7.0" fill="@accent"/>
+<rect x="434.0" y="126.5" width="16.0" height="7.0" fill="@accent"/>
+<rect x="434.0" y="117.0" width="16.0" height="7.0" fill="@accent"/>
+<rect x="434.0" y="107.5" width="16.0" height="7.0" fill="@accent"/>
+<rect x="434.0" y="98.0" width="16.0" height="7.0" fill="@accent"/>
+<rect x="434.0" y="88.5" width="16.0" height="7.0" fill="@accent"/>
+<text x="442" y="200" font-size="15" fill="@accent" text-anchor="middle">全部</text>
+<path d="M77 57V48H456V57" fill="none" stroke="@ink" stroke-width="2.5"/>
+<text x="266.5" y="32" font-size="16" fill="@ink" text-anchor="middle">字面上，都算“有些通过了”</text>
+<path d="M77 217V226H417V217" fill="none" stroke="@warn" stroke-width="2.5"/>
+<text x="247" y="253" font-size="16" fill="@warn" text-anchor="middle">听的人常以为只在这里</text>
+</svg>

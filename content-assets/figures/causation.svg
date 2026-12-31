@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 328">
+<title>两套线路，开关都开着，灯的线路都被切断。左边开关先通灯、灯再通警报，切断后警报停了；右边开关分别通灯和警报，切断灯以后警报照响。</title>
+<path d="M240 16V322" fill="none" stroke="@line" stroke-width="1.5"/>
+<text x="120.0" y="28.0" font-size="16" fill="@soft" text-anchor="middle">灯控制警报</text>
+<text x="365.0" y="28.0" font-size="16" fill="@soft" text-anchor="middle">开关分别控制</text>
+<path d="M86 62H100M140 62H154M100 62L140 61" fill="none" stroke="@ink" stroke-width="2.5"/>
+<circle cx="100.0" cy="62.0" r="4" fill="@ink"/>
+<circle cx="140.0" cy="62.0" r="4" fill="@ink"/>
+<path d="M154 62V84H120V101M120 113V133M120 175V232" fill="none" stroke="@ink" stroke-width="2.5"/>
+<path d="M111 105L129 97M111 117L129 109" fill="none" stroke="@warn" stroke-width="2.5"/>
+<circle cx="120.0" cy="154.0" r="21" fill="none" stroke="@soft" stroke-width="2.5"/>
+<path d="M105.2 139.2L134.8 168.8M134.8 139.2L105.2 168.8" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M98 266C108 256 105 234 120 233C135 234 132 256 142 266Z" fill="none" stroke="@soft" stroke-width="2.5"/>
+<circle cx="120.0" cy="272.0" r="4" fill="@soft"/>
+<text x="76.0" y="68.0" font-size="16" fill="@ink" text-anchor="end">开关</text>
+<text x="76.0" y="158.0" font-size="16" fill="@ink" text-anchor="end">灯</text>
+<text x="76.0" y="258.0" font-size="16" fill="@ink" text-anchor="end">警报</text>
+<text x="138.0" y="113.0" font-size="16" fill="@warn" text-anchor="start">切断</text>
+<path d="M331 62H345M385 62H399M345 62L385 61" fill="none" stroke="@ink" stroke-width="2.5"/>
+<circle cx="345.0" cy="62.0" r="4" fill="@ink"/>
+<circle cx="385.0" cy="62.0" r="4" fill="@ink"/>
+<path d="M399 62V84H310V101M310 113V133M412 84V228M399 84H412" fill="none" stroke="@ink" stroke-width="2.5"/>
+<path d="M301 105L319 97M301 117L319 109" fill="none" stroke="@warn" stroke-width="2.5"/>
+<circle cx="310.0" cy="154.0" r="21" fill="none" stroke="@soft" stroke-width="2.5"/>
+<path d="M295.2 139.2L324.8 168.8M324.8 139.2L295.2 168.8" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M390 266C400 256 397 234 412 233C427 234 424 256 434 266Z" fill="@accent" fill-opacity="0.2" stroke="@accent" stroke-width="2.5"/>
+<circle cx="412.0" cy="272.0" r="4" fill="@accent"/>
+<path d="M382 238Q375 251 381 264M372 232Q362 251 371 270M442 238Q449 251 443 264M452 232Q462 251 453 270" fill="none" stroke="@accent" stroke-width="2"/>
+<text x="328.0" y="113.0" font-size="16" fill="@warn" text-anchor="start">切断</text>
+<text x="278.0" y="158.0" font-size="16" fill="@ink" text-anchor="end">灯</text>
+<text x="120.0" y="312.0" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">警报停了</text>
+<text x="412.0" y="312.0" font-size="17" fill="@accent" text-anchor="middle" font-weight="600">警报照响</text>
+</svg>

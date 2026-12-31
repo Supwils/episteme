@@ -8,7 +8,7 @@ import {
   GRAPH_WIRE_VERSION,
   packGraphData,
 } from "@/subjects/knowledge-graph/lib/graph-wire";
-import { KnowledgeGraphClient } from "../KnowledgeGraphClient";
+import { FullGraph } from "../KnowledgeGraphClient";
 
 let reportGraphReady = false;
 const viewportRender = vi.fn();
@@ -75,7 +75,7 @@ describe("graph data recovery", () => {
       vi.fn(() => new Promise(() => {}))
     );
 
-    render(<KnowledgeGraphClient />);
+    render(<FullGraph />);
 
     expect(viewportRender).toHaveBeenCalled();
   });
@@ -93,7 +93,7 @@ describe("graph data recovery", () => {
       }
       fetcher.mockResolvedValueOnce(descriptionResponse("test", ["当前说明"]));
       vi.stubGlobal("fetch", fetcher);
-      const view = render(<KnowledgeGraphClient />);
+      const view = render(<FullGraph />);
       expect(await screen.findByText("当前说明")).toBeTruthy();
       expect(screen.queryByText("旧说明")).toBeNull();
       expect(fetcher.mock.calls.slice(1).map(([url, options]) => [url, options.cache])).toEqual(
@@ -120,7 +120,7 @@ describe("graph data recovery", () => {
       .mockResolvedValueOnce(new Response(null, { status: 503 }))
       .mockImplementation(async () => graphResponse());
     vi.stubGlobal("fetch", fetcher);
-    render(<KnowledgeGraphClient />);
+    render(<FullGraph />);
     await screen.findByRole("alert");
     fireEvent.click(screen.getByRole("button", { name: "重试" }));
     expect(await screen.findByText("太阳系")).toBeTruthy();
@@ -148,7 +148,7 @@ describe("graph data recovery", () => {
       })
       .mockImplementation(async () => graphResponse());
     vi.stubGlobal("fetch", fetcher);
-    render(<KnowledgeGraphClient />);
+    render(<FullGraph />);
     await act(async () => vi.advanceTimersByTimeAsync(30_000));
     expect(fetcher.mock.calls[0]?.[1].signal.aborted).toBe(true);
     expect(screen.getByRole("alert")).toBeTruthy();

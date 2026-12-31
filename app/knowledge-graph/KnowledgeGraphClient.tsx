@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { LoadingSpinner } from "@/components/ui";
 import {
   decodeGraphDescriptions,
@@ -11,6 +12,7 @@ import {
   readGraphDescriptions,
   unpackGraphData,
 } from "@/subjects/knowledge-graph/lib/graph-wire";
+import { requestsFullGraph } from "@/subjects/knowledge-graph/lib/graph-href";
 import { withDegrees } from "@/subjects/knowledge-graph/lib/constants";
 import { GraphDescriptionsContext } from "@/subjects/knowledge-graph/lib/graph-descriptions-context";
 
@@ -53,8 +55,13 @@ const GraphViewport = dynamic<GraphViewportProps>(
 
 const GRAPH_REQUEST_TIMEOUT_MS = 30_000;
 
+/** The subject map by default; the canvas and its data load only for an address that asks for them. */
+export function KnowledgeGraphClient({ subjectMap }: { subjectMap: ReactNode }) {
+  return requestsFullGraph(new URLSearchParams(useSearchParams())) ? <FullGraph /> : subjectMap;
+}
+
 // Static fetches keep graph data out of the page's RSC payload and JS bundle.
-export function KnowledgeGraphClient() {
+export function FullGraph() {
   const [data, setData] = useState<GraphData | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -152,6 +159,7 @@ export function KnowledgeGraphClient() {
 
   return (
     <GraphDescriptionsContext.Provider value={descriptions}>
+      <h1 className="sr-only">知识图谱</h1>
       <GraphViewport data={data} onReady={handleReady} />
     </GraphDescriptionsContext.Provider>
   );

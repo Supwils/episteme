@@ -81,6 +81,8 @@ const nextConfig: NextConfig = {
   // function would fall back to an empty corpus — search would quietly return no
   // prose matches in production while working perfectly in dev.
   outputFileTracingIncludes: {
+    // Articles and section lists read their drawings at render time.
+    "/**": ["./content-assets/figures/*.svg"],
     "/api/og": [
       "./assets/og/**/*",
       "./node_modules/@resvg/resvg-wasm/index_bg.wasm",

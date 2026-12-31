@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 304">
+<title>大圈是真正的规则：任意三个从小到大的数。小圈是参与者的猜想：依次加 2 的偶数。2、4、6 和 8、10、12 都在小圈里，试了只会得到“符合”，看不出猜想太窄；1、3、5 和 2、4、7 在小圈外、大圈内，试它们才能发现猜想错了。</title>
+<ellipse cx="240" cy="152" rx="224" ry="136" fill="@soft" fill-opacity="0.12" stroke="@soft" stroke-width="2"/>
+<ellipse cx="168" cy="176" rx="126" ry="84" fill="@panel" stroke="@ink" stroke-width="2"/>
+<text x="240" y="58" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">真正的规则：从小到大就行</text>
+<text x="168" y="140" font-size="16" fill="@ink" text-anchor="middle">猜想：依次加 2 的偶数</text>
+<circle cx="118.0" cy="172.0" r="4.5" fill="@ink"/>
+<text x="118" y="194" font-size="16" fill="@ink" text-anchor="middle">2、4、6</text>
+<circle cx="214.0" cy="172.0" r="4.5" fill="@ink"/>
+<text x="214" y="194" font-size="16" fill="@ink" text-anchor="middle">8、10、12</text>
+<circle cx="362.0" cy="140.0" r="6" fill="@accent"/>
+<text x="362" y="164" font-size="17" fill="@accent" text-anchor="middle" font-weight="600">1、3、5</text>
+<circle cx="372.0" cy="198.0" r="6" fill="@accent"/>
+<text x="372" y="222" font-size="17" fill="@accent" text-anchor="middle" font-weight="600">2、4、7</text>
+<text x="168" y="226" font-size="15" fill="@soft" text-anchor="middle">再试也看不出错</text>
+<text x="356" y="112" font-size="16" fill="@accent" text-anchor="middle">试这里才看得出错</text>
+</svg>

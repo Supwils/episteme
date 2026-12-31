@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { articleHrefVariants, normalizeArticleHref } from "@/lib/article-path";
 import { mergedArticleTarget } from "@/lib/merged-article-paths";
 import type { GraphNode } from "../data/types";
+import { graphHref } from "../lib/graph-href";
 import { resolveNodeUrl } from "../components/detail-panel/constants";
 
 /**
@@ -49,7 +50,6 @@ export function useLocateByUrl(
       setType((current) => (current === type ? current : null));
       next.set("focus", nodeId);
     }
-    const query = next.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    router.replace(graphHref(pathname, next), { scroll: false });
   }, [at, nodes, pathname, router, searchParams, setType]);
 }

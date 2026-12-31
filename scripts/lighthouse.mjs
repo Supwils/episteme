@@ -123,9 +123,9 @@ async function saveDiagnostics(route, result) {
   const directory = process.env.LH_ARTIFACT_DIR;
   if (!directory) return;
   await mkdir(directory, { recursive: true });
-  const name = `${++diagnosticSequence}-${route === "/" ? "home" : route.slice(1).replaceAll("/", "-")}`;
+  const name = `${++diagnosticSequence}-${route === "/" ? "home" : route.slice(1).replace(/[/?=]/g, "-")}`;
   await writeFile(join(directory, `${name}.lhr.json`), JSON.stringify(result.lhr));
-  if (route === "/knowledge-graph") {
+  if (route.startsWith("/knowledge-graph?")) {
     await writeFile(join(directory, `${name}.trace.json`), JSON.stringify(result.artifacts.Trace));
     await writeFile(
       join(directory, `${name}.scripts.json`),

@@ -4,9 +4,11 @@ import {
   type SectionListBadge,
   type SectionListEntry,
 } from "@/components/domain/DomainSectionListBrowser";
+import { SectionLeadCard } from "@/components/domain/SectionLeadCard";
 import { subjectMark } from "@/components/article/forms/marks";
 import { getDomainIdentity } from "@/lib/domain-identity";
 import { pigmentVar } from "@/lib/design/palette";
+import { sectionLead } from "@/lib/section-leads";
 import { PageHeader } from "./PageHeader";
 import { PAGE_FRAME_CLASS } from "./page-frame";
 import "@/components/article/forms/subject-mark.css";
@@ -43,6 +45,7 @@ export function CatalogPage({
   children?: ReactNode;
 }) {
   const identity = getDomainIdentity(domain);
+  const lead = sectionLead(domain, section);
   return (
     <div
       data-testid="domain-section-list"
@@ -67,6 +70,17 @@ export function CatalogPage({
           entries={entries}
           badges={badges}
           unit={unit}
+          lead={
+            lead && (
+              <SectionLeadCard
+                domain={domain}
+                section={section}
+                accent={accent}
+                lead={lead}
+                entries={entries}
+              />
+            )
+          }
         />
       ) : (
         <p className="border-border-subtle text-fg-secondary border-y py-10">

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 324">
+<title>上面四格胶片里，轮子上唯一的标记每格都往逆时针方向退 60 度。下面是同样两格之间的两种解释：实际上轮子顺时针转了六分之五圈，看上去却像逆时针倒转了六分之一圈。</title>
+<rect x="16" y="14" width="448" height="122" fill="@panel" stroke="@line" stroke-width="1.5"/>
+<path d="M128 14V136" fill="none" stroke="@line" stroke-width="1.5"/>
+<path d="M240 14V136" fill="none" stroke="@line" stroke-width="1.5"/>
+<path d="M352 14V136" fill="none" stroke="@line" stroke-width="1.5"/>
+<circle cx="72.0" cy="75.0" r="36" fill="none" stroke="@ink" stroke-width="2"/>
+<circle cx="72.0" cy="75.0" r="3" fill="@ink"/>
+<path d="M72 75L72.0 39.0" fill="none" stroke="@ink" stroke-width="2"/>
+<circle cx="72.0" cy="39.0" r="5.5" fill="@ink"/>
+<circle cx="184.0" cy="75.0" r="36" fill="none" stroke="@ink" stroke-width="2"/>
+<circle cx="184.0" cy="75.0" r="3" fill="@ink"/>
+<path d="M184 75L152.8 57.0" fill="none" stroke="@ink" stroke-width="2"/>
+<circle cx="152.8" cy="57.0" r="5.5" fill="@ink"/>
+<circle cx="296.0" cy="75.0" r="36" fill="none" stroke="@ink" stroke-width="2"/>
+<circle cx="296.0" cy="75.0" r="3" fill="@ink"/>
+<path d="M296 75L264.8 93.0" fill="none" stroke="@ink" stroke-width="2"/>
+<circle cx="264.8" cy="93.0" r="5.5" fill="@ink"/>
+<circle cx="408.0" cy="75.0" r="36" fill="none" stroke="@ink" stroke-width="2"/>
+<circle cx="408.0" cy="75.0" r="3" fill="@ink"/>
+<path d="M408 75L408.0 111.0" fill="none" stroke="@ink" stroke-width="2"/>
+<circle cx="408.0" cy="111.0" r="5.5" fill="@ink"/>
+<circle cx="126.0" cy="226.0" r="40" fill="none" stroke="@ink" stroke-width="2"/>
+<circle cx="126.0" cy="226.0" r="3" fill="@ink"/>
+<path d="M126 226L126.0 186.0" fill="none" stroke="@line" stroke-width="2"/>
+<circle cx="126.0" cy="186.0" r="5.5" fill="@line"/>
+<circle cx="126.0" cy="226.0" r="40" fill="none" stroke="@ink" stroke-width="2"/>
+<circle cx="126.0" cy="226.0" r="3" fill="@ink"/>
+<path d="M126 226L91.4 206.0" fill="none" stroke="@ink" stroke-width="2"/>
+<circle cx="91.4" cy="206.0" r="5.5" fill="@ink"/>
+<path d="M131.6 172.3A54 54 0 1 1 75.3 207.5" fill="none" stroke="@soft" stroke-width="3"/>
+<path d="M78.7 198.1L80.9 209.6L69.6 205.5Z" fill="@soft"/>
+<text x="126.0" y="310.0" font-size="17" fill="@soft" text-anchor="middle" font-weight="600">实际正转 5/6 圈</text>
+<circle cx="354.0" cy="226.0" r="40" fill="none" stroke="@ink" stroke-width="2"/>
+<circle cx="354.0" cy="226.0" r="3" fill="@ink"/>
+<path d="M354 226L354.0 186.0" fill="none" stroke="@line" stroke-width="2"/>
+<circle cx="354.0" cy="186.0" r="5.5" fill="@line"/>
+<circle cx="354.0" cy="226.0" r="40" fill="none" stroke="@ink" stroke-width="2"/>
+<circle cx="354.0" cy="226.0" r="3" fill="@ink"/>
+<path d="M354 226L319.4 206.0" fill="none" stroke="@ink" stroke-width="2"/>
+<circle cx="319.4" cy="206.0" r="5.5" fill="@ink"/>
+<path d="M348.4 172.3A54 54 0 0 0 313.9 189.9" fill="none" stroke="@accent" stroke-width="3"/>
+<path d="M307.2 197.3L309.4 185.9L318.3 193.9Z" fill="@accent"/>
+<text x="354.0" y="310.0" font-size="17" fill="@accent" text-anchor="middle" font-weight="600">看成倒转 1/6 圈</text>
+</svg>

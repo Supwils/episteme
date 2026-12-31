@@ -23,6 +23,7 @@ import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { useLocateByUrl } from "../hooks/useLocateByUrl";
 import { type KnowledgeLevel } from "@/lib/knowledge-levels";
 import type { GraphLayoutMode } from "../lib/cognitive-layout";
+import { graphHref } from "../lib/graph-href";
 import { parseGraphViewUrlState, writeGraphViewUrlState } from "../lib/graph-view-url-state";
 import { CURATED_LEARNING_PATHS } from "../data/curated-learning-paths";
 import { ConfluenceGraphNotice } from "./ConfluenceGraphNotice";
@@ -271,6 +272,13 @@ export function KnowledgeGraph({
     return () => window.clearTimeout(timeout);
   }, [cancelFocusRef, isMobile, layoutMode, reducedMotion]);
 
+  // Opened on one subject: fill the canvas with it instead of its corner of the whole.
+  useEffect(() => {
+    if (!requestedDomainId || requestedFocusNodeId || state.isLoading) return;
+    const timeout = window.setTimeout(() => fitToScreenRef.current(), reducedMotion ? 0 : 320);
+    return () => window.clearTimeout(timeout);
+  }, [reducedMotion, requestedDomainId, requestedFocusNodeId, state.isLoading]);
+
   useGraphRouteFocus({
     nodes,
     selection,
@@ -304,8 +312,7 @@ export function KnowledgeGraph({
     } else {
       nextParams.delete("level");
     }
-    const query = nextParams.toString();
-    router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    router.push(graphHref(pathname, nextParams), { scroll: false });
   };
 
   const handleFrontierStatusChange = (status: KnowledgeFrontierStatus | null) => {
@@ -322,8 +329,7 @@ export function KnowledgeGraph({
       nextParams.delete("frontier");
       if (nextParams.get("source") === "knowledge-frontier") nextParams.delete("source");
     }
-    const query = nextParams.toString();
-    router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    router.push(graphHref(pathname, nextParams), { scroll: false });
   };
 
   const handleCuratedPathChange = (pathId: string | null) => {
@@ -343,8 +349,7 @@ export function KnowledgeGraph({
       nextParams.delete("path");
       if (nextParams.get("source") === "curated-path") nextParams.delete("source");
     }
-    const query = nextParams.toString();
-    router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    router.push(graphHref(pathname, nextParams), { scroll: false });
   };
 
   const handleLayoutModeChange = (mode: GraphLayoutMode) => {
@@ -372,13 +377,12 @@ export function KnowledgeGraph({
         nextParams.delete("source");
       }
     }
-    const query = nextParams.toString();
     // A delayed navigation must not restore the view over a newer interaction.
     const nextView = parseGraphViewUrlState(nextParams);
     if (mode === "spatial") setSpatialRotation(nextView.spatialRotation);
     setSpatialLevel(nextView.spatialLevel);
     markAppliedView(nextParams);
-    router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    router.push(graphHref(pathname, nextParams), { scroll: false });
   };
 
   const handleSpatialLevelChange = (level: KnowledgeLevel | null) => {
@@ -402,8 +406,7 @@ export function KnowledgeGraph({
     if (nextParams.get("source") === "knowledge-confluence") nextParams.delete("source");
     clearAppliedConfluence();
     setSelectedNodeId(null);
-    const query = nextParams.toString();
-    router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    router.push(graphHref(pathname, nextParams), { scroll: false });
   };
 
   const onDomainToggleWithAnimation = (domain: string) => {
@@ -421,8 +424,7 @@ export function KnowledgeGraph({
       const nextParams = new URLSearchParams(searchParams.toString());
       nextParams.delete("domain");
       if (nextParams.get("source") === "terrain-diagnostic") nextParams.delete("source");
-      const query = nextParams.toString();
-      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+      router.replace(graphHref(pathname, nextParams), { scroll: false });
       clearAppliedDomain();
     }
   };

@@ -1,7 +1,7 @@
 "use client";
 
 import { CatalogView } from "@/components/CatalogView";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { SearchQueryInput } from "@/components/search/SearchQueryInput";
 import { isPlainSearchLinkClick } from "@/components/search/link-click";
@@ -38,6 +38,7 @@ export function DomainSectionListBrowser({
   entries,
   badges,
   unit = "篇",
+  lead,
 }: {
   domain: string;
   section: string;
@@ -46,6 +47,8 @@ export function DomainSectionListBrowser({
   badges: Record<string, SectionListBadge>;
   /** Counter word: 篇, 位, 个… */
   unit?: string;
+  /** Opens the unfiltered list; a search answers with matches only. */
+  lead?: ReactNode;
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
@@ -151,6 +154,7 @@ export function DomainSectionListBrowser({
 
   return (
     <div className="section-browser" style={{ "--section-accent": accent } as CSSProperties}>
+      {!filtering && lead}
       <div className="section-browser__tools">
         <div className="section-browser__search">
           <label htmlFor="section-search">搜索本板块</label>

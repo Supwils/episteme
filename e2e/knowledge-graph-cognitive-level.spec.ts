@@ -30,7 +30,7 @@ test("draws before descriptions and updates an active description search", async
   });
 
   try {
-    await page.goto("/knowledge-graph");
+    await page.goto("/knowledge-graph?layout=force");
     const graph = page.getByRole("application", { name: "知识图谱可视化区域" });
     await expect(graph.getByRole("img", { name: /知识图谱，当前筛选包含/ })).toBeVisible();
     await expect(graph.getByText("正在计算力导向布局…")).toHaveCount(0);

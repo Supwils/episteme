@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280">
+<title>学完五分钟后测验，再读一遍的一组记得 81%，自己回忆的一组 75%；两天后变成 54% 对 68%；一周后 42% 对 56%。两条线在两天以内交叉，之后回忆一直领先。</title>
+<path d="M66 203.0H360" fill="none" stroke="@line" stroke-width="1.5"/>
+<text x="56" y="208" font-size="15" fill="@soft" text-anchor="end">40%</text>
+<path d="M66 129.0H360" fill="none" stroke="@line" stroke-width="1.5"/>
+<text x="56" y="134" font-size="15" fill="@soft" text-anchor="end">60%</text>
+<path d="M66 55.0H360" fill="none" stroke="@line" stroke-width="1.5"/>
+<text x="56" y="60" font-size="15" fill="@soft" text-anchor="end">80%</text>
+<path d="M66 240H360" fill="none" stroke="@soft" stroke-width="1.5"/>
+<path d="M66.0 51.3L150.0 151.2L360.0 195.6" fill="none" stroke="@ink" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M66.0 73.5L150.0 99.4L360.0 143.8" fill="none" stroke="@accent" stroke-width="3"/>
+<circle cx="66.0" cy="51.3" r="5" fill="@ink"/>
+<circle cx="150.0" cy="151.2" r="5" fill="@ink"/>
+<circle cx="360.0" cy="195.6" r="5" fill="@ink"/>
+<circle cx="66.0" cy="73.5" r="5" fill="@accent"/>
+<circle cx="150.0" cy="99.4" r="5" fill="@accent"/>
+<circle cx="360.0" cy="143.8" r="5" fill="@accent"/>
+<text x="76" y="47.3" font-size="16" fill="@ink">81</text>
+<text x="70" y="97.5" font-size="16" fill="@accent">75</text>
+<text x="156" y="89.4" font-size="16" fill="@accent">68</text>
+<text x="146" y="173.2" font-size="16" fill="@ink" text-anchor="end">54</text>
+<text x="372" y="149.8" font-size="17" fill="@accent" font-weight="600">56 自己回忆</text>
+<text x="372" y="201.6" font-size="17" fill="@ink">42 再读一遍</text>
+<text x="66" y="264" font-size="15" fill="@soft" text-anchor="middle">5 分钟</text>
+<text x="150" y="264" font-size="15" fill="@soft" text-anchor="middle">2 天</text>
+<text x="360" y="264" font-size="15" fill="@soft" text-anchor="middle">1 周</text>
+<text x="255" y="264" font-size="15" fill="@soft" text-anchor="middle">学完以后</text>
+<text x="20" y="24" font-size="15" fill="@soft">正确回忆的比例</text>
+</svg>

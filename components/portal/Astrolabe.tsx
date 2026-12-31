@@ -1,13 +1,10 @@
 import Link from "next/link";
-import { VISUAL_READING_PATH } from "@/lib/visual-reading-path";
-import { CUISINE_ROOT, CUISINE_TITLE } from "@/lib/world-cuisine-identity";
+import { DOMAIN_SHORT_NAME } from "@/lib/domain-short-name";
 import { SearchQueryInput } from "@/components/search/SearchQueryInput";
 import { SITE_TOTALS } from "@/lib/site-stats";
 import { SITE_DOMAIN_COUNT_TEXT } from "@/lib/site-copy";
 import { formatChineseCount } from "@/lib/format-count";
 import { pigmentVar } from "@/lib/design/palette";
-import { sealSymbolHref } from "@/lib/design/sprites";
-import { isSealDomain } from "@/lib/design/seals";
 import { DOMAINS } from "@/lib/data";
 import {
   CLUSTER_ARCS,
@@ -30,28 +27,25 @@ import { AstrolabeController } from "./AstrolabeController";
 
 /** Normalized geometry × SCALE = SVG user units; the ring's rim sits at 100. */
 const SCALE = 100;
-const VIEW = 122;
+const VIEW = 124;
 const ARC = { inner: 1.045, outer: 1.065 };
-const SEAL = { radius: 1.13, size: 9 };
+const NAME_RADIUS = 1.145;
 const fmt = (value: number) => Number((value * SCALE).toFixed(2));
 const TITLE_BY_DOMAIN = new Map<string, string>(DOMAINS.map((d) => [d.id, d.title]));
 
 const OPENING_QUESTIONS = [
   {
     question: "硬币会记住上次的结果吗？",
-    title: "概率论",
     path: "/mathematics/concepts/probability",
     section: "连续五次正面-究竟告诉了我们什么",
   },
   {
     question: "为什么更相信支持自己的证据？",
-    title: "确认偏误",
     path: "/psychology/phenomena/confirmation-bias",
     section: "心理机制",
   },
   {
     question: "知道自己不知道，有什么用？",
-    title: "苏格拉底",
     path: "/philosophy/thinkers/socrates",
     section: "3-我知道我什么都不知道",
   },
@@ -147,21 +141,23 @@ function Dial({ selected, confluences }: { selected: string; confluences: Astrol
         </g>
 
         <g aria-hidden="true">
-          {DOMAIN_WEDGES.filter((wedge) => isSealDomain(wedge.domain)).map((wedge) => (
-            <g
-              key={wedge.domain}
-              transform={`rotate(${wedge.centerDeg.toFixed(2)}) translate(0 ${-fmt(SEAL.radius)})`}
-              style={{ color: pigmentVar(wedge.cluster) }}
-            >
-              <use
-                href={sealSymbolHref(wedge.domain as Parameters<typeof sealSymbolHref>[0])}
-                x={-SEAL.size / 2}
-                y={-SEAL.size / 2}
-                width={SEAL.size}
-                height={SEAL.size}
-              />
-            </g>
-          ))}
+          {DOMAIN_WEDGES.map((wedge) => {
+            const point = polarToXY(wedge.centerDeg, NAME_RADIUS);
+            return (
+              <text
+                key={wedge.domain}
+                x={fmt(point.x)}
+                y={fmt(point.y)}
+                className={
+                  wedge.domain === selected ? "astrolabe__name is-selected" : "astrolabe__name"
+                }
+                data-spine={wedge.domain}
+                style={{ ["--wedge-ink" as string]: pigmentVar(wedge.cluster, "ink") }}
+              >
+                {DOMAIN_SHORT_NAME[wedge.domain]}
+              </text>
+            );
+          })}
         </g>
 
         {confluences.map((confluence) => {
@@ -209,16 +205,12 @@ export function Astrolabe({ selected }: { selected: string }) {
       <div className="astrolabe__body">
         <div className="astrolabe__copy">
           <header className="astrolabe__intro">
-            <p className="astrolabe__kicker">格致 · 知识图册</p>
             <h1 id="home-title" className="astrolabe__title">
               读懂这个世界
             </h1>
             <p className="astrolabe__lead">
-              <a href="#atlas-title">
-                {SITE_TOTALS.domains} 个学科 <span aria-hidden="true">↓</span>
-              </a>
-              <span aria-hidden="true"> · </span>
-              {SITE_TOTALS.articles.toLocaleString("en-US")} 篇文章
+              从 {SITE_TOTALS.domains} 个学科、{SITE_TOTALS.articles.toLocaleString("en-US")}{" "}
+              篇文章里找答案。
             </p>
             <form
               role="search"
@@ -239,53 +231,21 @@ export function Astrolabe({ selected }: { selected: string }) {
               <button type="submit">搜索</button>
             </form>
             <nav className="astrolabe__questions" aria-label="从一个问题开始">
-              {OPENING_QUESTIONS.map(({ question, title, path, section }) => (
-                <div className="astrolabe__question" key={path}>
-                  <Link href={`${path}#${section}`}>{question}</Link>
-                  <Link
-                    href={path}
-                    className="astrolabe__full-article"
-                    aria-label={`从头读《${title}》`}
-                  >
-                    读《{title}》
-                  </Link>
-                </div>
-              ))}
+              <p>没想好？从一个问题开始：</p>
+              <ul>
+                {OPENING_QUESTIONS.map(({ question, path, section }) => (
+                  <li key={path}>
+                    <Link href={`${path}#${section}`}>{question}</Link>
+                  </li>
+                ))}
+              </ul>
             </nav>
           </header>
-          <nav className="astrolabe__actions" aria-label="开始探索">
-            {[
-              { href: "/random", label: "随机一篇" },
-              { href: "/read", label: "阅读路线" },
-              { href: "/labs", label: "互动实验" },
-              { href: VISUAL_READING_PATH, label: "看图与动手" },
-              { href: "/curiosities", label: "奇趣知识" },
-              { href: CUISINE_ROOT, label: CUISINE_TITLE },
-            ].map((action) => (
-              <Link key={action.href} href={action.href} className="astrolabe__cta">
-                {action.label}
-              </Link>
-            ))}
-          </nav>
         </div>
         <AstrolabeController
           initial={initial}
           initialAim={domainWedge(selected).centerDeg}
           domains={domains}
-          confluences={
-            <details key="confluences" className="astrolabe-readout__path">
-              <summary>盘心的跨学科问题 · {confluences.length} 个</summary>
-              <ul className="astrolabe-readout__confluences">
-                {confluences.map((item) => (
-                  <li key={item.id}>
-                    <Link href={`/knowledge-confluence/${item.id}`} prefetch={false}>
-                      {item.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          }
           dial={<Dial selected={selected} confluences={confluences} />}
         />
       </div>

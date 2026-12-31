@@ -35,17 +35,24 @@ const CATALOGUES: [string, () => ReactElement, () => string[]][] = [
 ];
 
 function groupNames() {
-  return screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent);
+  return [...document.querySelectorAll(".section-browser__heading h2")].map(
+    (heading) => heading.textContent
+  );
 }
 
 describe("economics catalogues", () => {
   it.each(CATALOGUES)("%s lists every article under one h1", (section, Page, slugs) => {
     const { container } = render(<Page />);
     const prefix = `/economics/${section}/`;
-    const links = [...container.querySelectorAll(`a[href^="${prefix}"]`)].map((link) =>
-      link.getAttribute("href")!.slice(prefix.length)
-    );
-    expect(links.toSorted()).toEqual(slugs().toSorted());
+    const linksIn = (area: string) =>
+      [...container.querySelectorAll(`${area} a[href^="${prefix}"]`)].map((link) =>
+        link.getAttribute("href")!.slice(prefix.length)
+      );
+    expect(linksIn(".section-browser__entries").toSorted()).toEqual(slugs().toSorted());
+    // The opening picks repeat articles from the catalogue below them, each once.
+    const picks = linksIn(".section-lead");
+    expect(new Set(picks).size).toBe(picks.length);
+    expect(slugs()).toEqual(expect.arrayContaining(picks));
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 

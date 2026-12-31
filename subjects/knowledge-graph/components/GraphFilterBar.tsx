@@ -1,6 +1,7 @@
 "use client";
 
 import type { EdgeLabelLookup } from "../hooks/useGraphState";
+import Link from "next/link";
 import { isInOpenDialog } from "@/components/interaction/dialog-events";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ALL_DOMAINS, NODE_TYPE_LABELS } from "../lib/constants";
@@ -166,6 +167,12 @@ export function GraphFilterBar({
         isMobile && "w-full max-w-full min-w-0"
       )}
     >
+      <Link
+        href="/knowledge-graph"
+        className="text-fg-secondary hover:text-fg-primary inline-flex h-9 items-center gap-1 text-xs underline-offset-4 hover:underline"
+      >
+        <span aria-hidden="true">←</span> 学科总图
+      </Link>
       {compact ? (
         <>
           <button

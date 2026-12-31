@@ -161,7 +161,12 @@ function blockPassages(block: string, footnotes: Footnotes, sourceColumn = 0): S
     const { language, code } = fencedCode(block)!;
     const author = parseAuthorBlock(language, code);
     if (!author) return [];
-    const fields = author.kind === "aside" ? author.paragraphs : author.rows.flat();
+    const fields =
+      author.kind === "figure"
+        ? [author.caption]
+        : author.kind === "aside"
+          ? author.paragraphs
+          : author.rows.flat();
     return fields.flatMap((text) => searchableParts(text, footnotes));
   }
   const heading = block.match(HEADING_BLOCK);

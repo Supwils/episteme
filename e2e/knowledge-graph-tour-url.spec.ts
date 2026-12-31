@@ -438,7 +438,7 @@ test("keeps a newer spatial rotation when the layout navigation arrives late", a
 test("keeps spatial graph controls within the mobile viewport", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Mobile spatial graph flow");
 
-  await page.goto("/knowledge-graph");
+  await page.goto("/knowledge-graph?layout=force");
   await page.getByRole("button", { name: "筛选" }).click();
   await page.getByRole("button", { name: "空间", exact: true }).click();
 

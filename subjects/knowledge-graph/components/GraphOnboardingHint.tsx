@@ -44,7 +44,8 @@ export function GraphOnboardingHint() {
     >
       <div className="border-border-faint bg-bg-floating/90 pointer-events-auto flex items-center gap-2.5 rounded-lg border py-2 pr-1.5 pl-3.5 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.4)]">
         <p className="text-fg-primary m-0 flex-1 text-center text-[0.78rem] leading-relaxed">
-          点击节点看详情，拖动平移，滚轮缩放
+          <span className="pointer-coarse:hidden">点击节点看详情，拖动平移，滚轮缩放</span>
+          <span className="hidden pointer-coarse:inline">点一个节点看详情，拖动平移，双指缩放</span>
         </p>
         <button
           type="button"

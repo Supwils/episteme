@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 314">
+<title>一杯咖啡变凉时的两本账。能量：咖啡失去 50 千焦，房间得到 50 千焦，正好相等。熵：咖啡减少 156 焦每开，房间增加 171 焦每开，合起来多出 15 焦每开。</title>
+<text x="125.0" y="28.0" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">能量</text>
+<text x="355.0" y="28.0" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">熵</text>
+<rect x="41.0" y="158.0" width="68.0" height="88.0" fill="@soft" fill-opacity="0.45"/>
+<text x="75.0" y="149.0" font-size="16" fill="@soft" text-anchor="middle">咖啡</text>
+<text x="75.0" y="266.0" font-size="16" fill="@ink" text-anchor="middle">−50</text>
+<rect x="141.0" y="70.0" width="68.0" height="88.0" fill="@soft" fill-opacity="0.45"/>
+<text x="175.0" y="178.0" font-size="16" fill="@soft" text-anchor="middle">房间</text>
+<text x="175.0" y="62.0" font-size="16" fill="@ink" text-anchor="middle">+50</text>
+<rect x="271.0" y="158.0" width="68.0" height="87.4" fill="@soft" fill-opacity="0.45"/>
+<text x="305.0" y="149.0" font-size="16" fill="@soft" text-anchor="middle">咖啡</text>
+<text x="305.0" y="265.4" font-size="16" fill="@ink" text-anchor="middle">−156</text>
+<rect x="371.0" y="70.6" width="68.0" height="87.4" fill="@soft" fill-opacity="0.45"/>
+<text x="405.0" y="178.0" font-size="16" fill="@soft" text-anchor="middle">房间</text>
+<rect x="371.0" y="62.2" width="68.0" height="8.4" fill="@accent" fill-opacity="1"/>
+<text x="405.0" y="54.2" font-size="16" fill="@ink" text-anchor="middle">+171</text>
+<text x="362.0" y="70.2" font-size="16" fill="@accent" text-anchor="end" font-weight="600">多出 15</text>
+<path d="M25.0 158.0L225.0 158.0" stroke="@ink" stroke-width="2" fill="none"/>
+<path d="M255.0 158.0L455.0 158.0" stroke="@ink" stroke-width="2" fill="none"/>
+<text x="125.0" y="300.0" font-size="16" fill="@soft" text-anchor="middle">一减一增，正好相等</text>
+<text x="355.0" y="300.0" font-size="16" fill="@soft" text-anchor="middle">增加的比减少的多</text>
+</svg>

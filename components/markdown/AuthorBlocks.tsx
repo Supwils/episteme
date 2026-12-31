@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { AuthorBlock } from "@/lib/markdown-author-blocks";
 import type { BlockContext } from "./blocks";
+import { FigureDrawing } from "./Figure";
 import { renderInline } from "./inline";
 import "./author-kit.css";
 
@@ -8,7 +9,7 @@ import "./author-kit.css";
  * 作者组件（T-DESIGN-06e）：正文不是 MDX 管线，所以组件写成带语言名的围栏块，
  * 每行用 ` | ` 分列。语法与示例见 docs/作者组件指南.md。
  */
-type RowBlock = Exclude<AuthorBlock, { kind: "aside" }>;
+type RowBlock = Exclude<AuthorBlock, { kind: "aside" | "figure" }>;
 type RowProps = { rows: RowBlock["rows"]; ctx: BlockContext };
 
 /** 层级阶梯：作者自下而上书写，屏幕上最高一级在顶端；读屏仍按书写顺序。 */
@@ -99,6 +100,20 @@ function renderAside(paragraphs: string[], ctx: BlockContext) {
   );
 }
 
+/** 示意图：图随主题换色，宽度收在一栏以内，手机上文字仍可辨认。 */
+function renderFigure(id: string, caption: string, ctx: BlockContext) {
+  return (
+    <figure className="mx-auto my-10 max-w-[36rem]">
+      <FigureDrawing id={id} accent={ctx.accentColor} className="block h-auto w-full" />
+      {caption ? (
+        <figcaption className="text-fg-muted mt-3 text-sm leading-relaxed">
+          {renderInline(caption, ctx.footnotes, ctx.domain)}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
 const ROW_RENDERERS: Record<RowBlock["kind"], (props: RowProps) => ReactNode> = {
   levels: renderLevels,
   compare: renderCompare,
@@ -107,7 +122,7 @@ const ROW_RENDERERS: Record<RowBlock["kind"], (props: RowProps) => ReactNode> = 
 };
 
 export function renderAuthorBlock(block: AuthorBlock, ctx: BlockContext) {
-  return block.kind === "aside"
-    ? renderAside(block.paragraphs, ctx)
-    : ROW_RENDERERS[block.kind]({ rows: block.rows, ctx });
+  if (block.kind === "aside") return renderAside(block.paragraphs, ctx);
+  if (block.kind === "figure") return renderFigure(block.id, block.caption, ctx);
+  return ROW_RENDERERS[block.kind]({ rows: block.rows, ctx });
 }

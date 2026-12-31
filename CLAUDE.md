@@ -31,7 +31,7 @@
 
 ### 构建（`pnpm build`）
 
-- **`prebuild` 钩子先跑 `pnpm gen-all`**，从 `content/` 重新生成**全部派生索引**，共 15 步（顺序即依赖顺序）：
+- **`prebuild` 钩子先跑 `pnpm gen-all`**，从 `content/` 重新生成**全部派生索引**，共 16 步（顺序即依赖顺序）：
 
   | 命令                     | 产物                                                                                                                                                                                                                                                  |
   | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -48,6 +48,7 @@
   | `gen-content-images`     | `public/images/<id>-<w>.webp` + manifest，先生成清单再提取正文图注                                                                                                                                                                                    |
   | `gen-search-index`       | `public/search-index.json`、`generated/corpus.txt`、`generated/corpus-meta.json`、`generated/search-stats.json`（含每域篇数 `byDomain`）                                                                                                              |
   | `gen-site-stats`         | `generated/site-stats.json`：全站**唯一**计数来源（经 `lib/site-stats.ts` 读取），页面禁止手写计数。例外：导航图册（`lib/atlas.ts`）只要每域篇数，直接读上游的 `generated/search-stats.json`，免得整份统计进浏览器；两处相等由 `HeaderMenu.test` 守着 |
+  | `gen-section-leads`      | `generated/section-leads.json`：各板块列表页开头的「先读这篇」和三篇「接着读」，按被引用次数挑选                                                                                                                                                      |
   | `gen-summit-layout`      | `public/summit-layout.json`、`public/summit-cards.json`、`generated/summit-urls.json`（格致山布局与卡片）                                                                                                                                             |
   | `gen-search-worker`      | `public/search.worker.js`（esbuild IIFE，避开 Turbopack worker 运行时）                                                                                                                                                                               |
 

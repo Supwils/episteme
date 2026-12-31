@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 296">
+<title>箭头宽度按每平方米的瓦数画。被吸收的阳光送来 240 瓦，地面向上发出 390 瓦，其中只有 240 瓦逃进太空，150 瓦被空气和云截住。</title>
+<rect x="0.0" y="262.0" width="480.0" height="34.0" fill="@soft" fill-opacity="0.35"/>
+<text x="240.0" y="285.0" font-size="16" fill="@ink" text-anchor="middle">地面</text>
+<rect x="0.0" y="96.0" width="480.0" height="72.0" fill="@soft" fill-opacity="0.16"/>
+<text x="196.0" y="138.0" font-size="16" fill="@soft" text-anchor="middle">空气和云</text>
+<path d="M40 14V240H30L88.0 260L146.0 240H136.0V14Z" fill="@brass" fill-opacity="0.45"/>
+<text x="88.0" y="46.0" font-size="16" fill="@ink" text-anchor="middle">阳光送来</text>
+<text x="88.0" y="70.0" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">240</text>
+<path d="M262 262V34H252L310.0 12L368.0 34H358.0V168H418.0V262Z" fill="@ink" fill-opacity="0.3"/>
+<rect x="358.0" y="108.0" width="60.0" height="60.0" fill="@accent" fill-opacity="0.85"/>
+<text x="340.0" y="206.0" font-size="16" fill="@ink" text-anchor="middle">地面发出</text>
+<text x="340.0" y="230.0" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">390</text>
+<text x="310.0" y="56.0" font-size="16" fill="@ink" text-anchor="middle">逃进太空</text>
+<text x="310.0" y="80.0" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">240</text>
+<text x="428.0" y="134.0" font-size="16" fill="@accent" text-anchor="start" font-weight="600">截住</text>
+<text x="428.0" y="158.0" font-size="17" fill="@accent" text-anchor="start" font-weight="600">150</text>
+</svg>

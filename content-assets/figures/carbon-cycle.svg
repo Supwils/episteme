@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 256">
+<title>每年排放的 112 亿吨碳分成三份：56 亿吨留在大气里，32 亿吨被海洋吸收，24 亿吨被陆地吸收。</title>
+<text x="240" y="26" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">每年排放 112 亿吨碳</text>
+<rect x="36" y="42" width="403" height="34" fill="@ink" fill-opacity="0.85"/>
+<path d="M36 76C36 130 20 130 20 184H221.6C221.6 130 237.6 130 237.6 76Z" fill="@warn" fill-opacity="0.3"/>
+<path d="M237.6 76C237.6 130 237.6 130 237.6 184H352.8C352.8 130 352.8 130 352.8 76Z" fill="@accent" fill-opacity="0.4"/>
+<path d="M352.8 76C352.8 130 368.8 130 368.8 184H455.2C455.2 130 439.2 130 439.2 76Z" fill="@soft" fill-opacity="0.35"/>
+<rect x="20" y="184" width="201.6" height="8" fill="@warn"/><rect x="237.6" y="184" width="115.2" height="8" fill="@accent"/><rect x="368.8" y="184" width="86.4" height="8" fill="@soft"/>
+<g text-anchor="middle" fill="@ink"><g font-size="17" font-weight="600"><text x="120.8" y="218">留在大气里</text><text x="295.2" y="218">海洋吸收</text><text x="412.0" y="218">陆地吸收</text></g><g font-size="16" fill="@soft"><text x="120.8" y="242">56 亿吨</text><text x="295.2" y="242">32 亿吨</text><text x="412.0" y="242">24 亿吨</text></g></g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 324">
+<title>一座煤矿的剖面。蒸汽机把井底的积水抽走，矿工才能往深处挖煤；煤送进高炉炼铁；铁又用来造更多的蒸汽机。四个箭头首尾相接，连成一圈。</title>
+<path d="M20 150H166M194 150H286M318 150H466" fill="none" stroke="@ink" stroke-width="2.5"/>
+<path d="M166 150V306H470M194 150V262H286V150M318 150V262H470" fill="none" stroke="@ink" stroke-width="2"/>
+<rect x="319" y="262" width="151" height="44" fill="@ink" fill-opacity="0.55"/>
+<path d="M167 286Q180 282 194 286T222 286T250 286T278 286T306 286T318 286V305H167Z" fill="@soft" fill-opacity="0.4"/>
+<path d="M58 150V84L94 62L130 84V150M82 150V122H106V150" fill="none" stroke="@ink" stroke-width="2"/>
+<path d="M72 76V38H84V68" fill="none" stroke="@ink" stroke-width="2"/>
+<path d="M108 98L180 74" fill="none" stroke="@ink" stroke-width="3"/>
+<circle cx="134.0" cy="89.5" r="4" fill="@ink"/>
+<path d="M180 74V298" fill="none" stroke="@ink" stroke-width="1.5"/>
+<path d="M322 150L332 138L340 142L347 134L360 150Z" fill="@ink" fill-opacity="0.55" stroke="@ink" stroke-width="1.5"/>
+<path d="M392 150L402 78H442L452 150ZM412 150V134Q422 124 432 134V150M398 78H446" fill="none" stroke="@ink" stroke-width="2"/>
+<path d="M180 258V206" fill="none" stroke="@accent" stroke-width="3"/>
+<path d="M180.0 196.0L186.0 206.0L174.0 206.0Z" fill="@accent"/>
+<path d="M302 254V166" fill="none" stroke="@accent" stroke-width="3"/>
+<path d="M302.0 156.0L308.0 166.0L296.0 166.0Z" fill="@accent"/>
+<path d="M364 128H380" fill="none" stroke="@accent" stroke-width="3"/>
+<path d="M390.0 128.0L380.0 134.0L380.0 122.0Z" fill="@accent"/>
+<path d="M422 64C414 12 180 2 118 46" fill="none" stroke="@accent" stroke-width="3"/>
+<path d="M110.3 52.4L114.2 41.4L121.8 50.6Z" fill="@accent"/>
+<text x="204.0" y="214.0" font-size="16" fill="@ink" text-anchor="start">抽水</text>
+<text x="326.0" y="214.0" font-size="16" fill="@ink" text-anchor="start">挖煤</text>
+<text x="394.0" y="252.0" font-size="16" fill="@soft" text-anchor="middle">煤层</text>
+<text x="422.0" y="176.0" font-size="16" fill="@ink" text-anchor="middle">炼铁</text>
+<text x="268.0" y="46.0" font-size="16" fill="@ink" text-anchor="middle">铁造机器</text>
+<text x="94.0" y="176.0" font-size="16" fill="@ink" text-anchor="middle">蒸汽机</text>
+<text x="154.0" y="296.0" font-size="16" fill="@soft" text-anchor="end">井底积水</text>
+</svg>

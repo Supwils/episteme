@@ -9,7 +9,8 @@ test.beforeEach(async ({ page }) => {
 test("uses the site directory, domain header and search without hydration", async ({ page }) => {
   await page.goto("/knowledge-graph");
   const index = page.getByRole("region", { name: "按学科浏览" });
-  await expect(index.getByRole("heading", { name: "按学科浏览" })).toBeInViewport();
+  await expect(page.getByRole("group", { name: /个学科和它们之间的联系/ })).toBeInViewport();
+  await expect(index.getByRole("heading", { name: "按学科浏览" })).toBeVisible();
   await clickNoScriptLink(index.getByRole("link", { name: "数学与逻辑", exact: true }));
   const menu = page.locator("header summary").filter({ hasText: "导航" }).first();
   await menu.focus();

@@ -274,3 +274,95 @@
 .section-browser__empty > div {
   margin-top: 0.5rem;
 }
+
+/* 板块开头：一篇带图的文章，再加三个标题。筛选或改看「目录」时让位给列表。 */
+.section-lead {
+  display: grid;
+  gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .section-lead {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.section-browser:has(input[value="compact"]:checked) .section-lead {
+  display: none;
+}
+
+.section-lead__picture {
+  width: 100%;
+  max-height: 24rem;
+  color: var(--color-fg-secondary);
+}
+
+.section-lead__figure {
+  display: grid;
+  place-items: center;
+  max-height: none;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--color-bg-panel);
+}
+
+.section-lead__figure svg {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.section-lead__picture img {
+  width: 100%;
+  height: auto;
+  max-height: 24rem;
+  object-fit: cover;
+}
+
+.section-lead__picture figcaption {
+  margin-top: 0.375rem;
+  color: var(--color-fg-muted);
+  font-size: 0.75rem;
+}
+
+.section-lead__label {
+  color: var(--section-ink);
+  font-size: 0.875rem;
+}
+
+.section-lead h2 {
+  margin-top: 0.375rem;
+  font: 600 clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem) / 1.35 var(--font-display);
+}
+
+.section-lead h3 {
+  margin-top: 1.5rem;
+  color: var(--color-fg-muted);
+  font-size: 0.875rem;
+}
+
+.section-lead a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.section-lead__excerpt {
+  margin-top: 0.75rem;
+  color: var(--color-fg-secondary);
+  line-height: 1.8;
+}
+
+.section-lead li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.section-lead li span {
+  flex-shrink: 0;
+  color: var(--color-fg-muted);
+  font-size: 0.8125rem;
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250">
+<title>一条尺寸轴。图纸允许 24.95 到 25.05 毫米。读数 25.046 毫米在范围里，但量具有上下 0.01 毫米的误差，真值可能在 25.036 到 25.056 之间，右端越过了 25.05。稳妥的办法是只接受 24.96 到 25.04 之间的读数。</title>
+<rect x="57.0" y="46.0" width="330.0" height="34.0" fill="@soft" fill-opacity="0.3"/>
+<text x="222.0" y="69.0" font-size="16" fill="@ink" text-anchor="middle">图纸允许的尺寸</text>
+<path d="M57.0 46.0L57.0 222.0" stroke="@soft" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+<text x="57.0" y="34.0" font-size="16" fill="@ink" text-anchor="middle">24.95</text>
+<path d="M387.0 46.0L387.0 222.0" stroke="@soft" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+<text x="387.0" y="34.0" font-size="16" fill="@ink" text-anchor="middle">25.05</text>
+<path d="M340.8 122.0L387.0 122.0" stroke="@ink" stroke-width="3" fill="none"/>
+<path d="M387.0 122.0L406.8 122.0" stroke="@warn" stroke-width="3" fill="none"/>
+<path d="M340.8 114.0L340.8 130.0" stroke="@ink" stroke-width="2.5" fill="none"/>
+<path d="M406.8 114.0L406.8 130.0" stroke="@warn" stroke-width="2.5" fill="none"/>
+<circle cx="373.8" cy="122.0" r="6" fill="@ink" stroke="none" stroke-width="2"/>
+<text x="328.8" y="128.0" font-size="16" fill="@ink" text-anchor="end">读数 25.046，真值可能在这一段</text>
+<text x="395.0" y="152.0" font-size="15" fill="@warn" text-anchor="start">可能超差</text>
+<rect x="90.0" y="176.0" width="264.0" height="34.0" fill="@accent" fill-opacity="0.3"/>
+<path d="M90.0 176.0L90.0 210.0" stroke="@accent" stroke-width="3" fill="none"/>
+<path d="M354.0 176.0L354.0 210.0" stroke="@accent" stroke-width="3" fill="none"/>
+<text x="222.0" y="199.0" font-size="16" fill="@ink" text-anchor="middle">稳妥办法：只收这一段读数</text>
+<text x="94.0" y="234.0" font-size="16" fill="@accent" text-anchor="middle">24.96</text>
+<text x="350.0" y="234.0" font-size="16" fill="@accent" text-anchor="middle">25.04</text>
+</svg>

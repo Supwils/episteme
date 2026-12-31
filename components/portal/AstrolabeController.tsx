@@ -47,13 +47,11 @@ export function AstrolabeController({
   initialAim,
   domains,
   dial,
-  confluences,
 }: {
   initial: AstrolabeReadout;
   initialAim: number;
   domains: DomainName[];
   dial: ReactNode;
-  confluences: ReactNode;
 }) {
   const router = useRouter();
   const dialRef = useRef<HTMLDivElement>(null);
@@ -336,7 +334,6 @@ export function AstrolabeController({
             )}
           </div>
         )}
-        {confluences}
       </div>
     </section>
   );

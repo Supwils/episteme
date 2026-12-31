@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 272">
+<title>横轴是距离，每格放大一千倍。视差量到约 4000 秒差距，造父变星接着量到约 3900 万秒差距，Ia 型超新星再往更远处量。相邻两种方法有一段重叠，后一种就在这一段用前一种来校准。</title>
+<rect x="157.0" y="88.0" width="25.9" height="94.0" fill="@accent" fill-opacity="0.85"/>
+<rect x="320.4" y="28.0" width="34.0" height="94.0" fill="@accent" fill-opacity="0.85"/>
+<rect x="32.9" y="148" width="150.0" height="34" fill="@soft" fill-opacity="0.3" stroke="@ink" stroke-width="2"/>
+<rect x="157.0" y="88" width="197.4" height="34" fill="@soft" fill-opacity="0.3" stroke="@ink" stroke-width="2"/>
+<path d="M320.4 28H452.6L466.6 45L452.6 62H320.4Z" fill="@soft" fill-opacity="0.3" stroke="@ink" stroke-width="2"/>
+<text x="96.8" y="171.0" font-size="16" fill="@ink" text-anchor="middle">视差</text>
+<text x="251.6" y="111.0" font-size="16" fill="@ink" text-anchor="middle">造父变星</text>
+<text x="404.2" y="51.0" font-size="16" fill="@ink" text-anchor="middle">Ia 型超新星</text>
+<text x="149.0" y="111.0" font-size="16" fill="@accent" text-anchor="end" font-weight="600">两种都能测</text>
+<text x="312.4" y="51.0" font-size="16" fill="@accent" text-anchor="end" font-weight="600">两种都能测</text>
+<path d="M28.0 212.0L466.6 212.0" stroke="@soft" stroke-width="1.5" fill="none"/>
+<path d="M28.0 207.0L28.0 212.0" stroke="@soft" stroke-width="1.5" fill="none"/>
+<text x="28.0" y="232.0" font-size="16" fill="@soft" text-anchor="middle">1</text>
+<path d="M157.0 207.0L157.0 212.0" stroke="@soft" stroke-width="1.5" fill="none"/>
+<text x="157.0" y="232.0" font-size="16" fill="@soft" text-anchor="middle">一千</text>
+<path d="M286.0 207.0L286.0 212.0" stroke="@soft" stroke-width="1.5" fill="none"/>
+<text x="286.0" y="232.0" font-size="16" fill="@soft" text-anchor="middle">一百万</text>
+<path d="M415.0 207.0L415.0 212.0" stroke="@soft" stroke-width="1.5" fill="none"/>
+<text x="415.0" y="232.0" font-size="16" fill="@soft" text-anchor="middle">十亿</text>
+<text x="240.0" y="258.0" font-size="16" fill="@soft" text-anchor="middle">离我们多远（秒差距）</text>
+</svg>

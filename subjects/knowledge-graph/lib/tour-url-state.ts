@@ -1,3 +1,4 @@
+import { graphHref } from "./graph-href";
 const TOUR_ID_PARAM = "tourId";
 const TOUR_STEP_PARAM = "step";
 
@@ -68,6 +69,5 @@ export function buildTourUrl(
     nextParams.delete(TOUR_STEP_PARAM);
   }
 
-  const query = nextParams.toString();
-  return query ? `${pathname}?${query}` : pathname;
+  return graphHref(pathname, nextParams);
 }

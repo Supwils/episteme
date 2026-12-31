@@ -259,12 +259,17 @@ export function useGraphInteractions(
     let maxX = -Infinity;
     let minY = Infinity;
     let maxY = -Infinity;
-    for (const pos of positions.values()) {
+    // Hidden subjects keep their place in the layout but must not shrink the view.
+    for (const { id } of filteredNodes) {
+      const pos = positions.get(id);
+      if (!pos) continue;
       if (pos.x < minX) minX = pos.x;
       if (pos.x > maxX) maxX = pos.x;
       if (pos.y < minY) minY = pos.y;
       if (pos.y > maxY) maxY = pos.y;
     }
+
+    if (minX === Infinity) return;
 
     const pad = 100;
     const worldW = maxX - minX + pad * 2 || 1;
@@ -278,7 +283,7 @@ export function useGraphInteractions(
     const centerX = (minX + maxX) / 2;
     const centerY = (minY + maxY) / 2;
     applyTransform(scale, w / 2 - centerX * scale, h / 2 - centerY * scale);
-  }, [applyTransform, containerRef, fitScaleMultiplier, positionsRef, rendererRef]);
+  }, [applyTransform, containerRef, filteredNodes, fitScaleMultiplier, positionsRef, rendererRef]);
 
   const centerOn = useCallback(
     (worldX: number, worldY: number, scale: number) => {

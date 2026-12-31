@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 346">
+<title>长度 10 的标准件读成 12，两种解释都说得通：仪器总是多读 2，或仪器放大到 1.2 倍。换成长度 5，前者预测 7，后者预测 6；换成长度 15，前者预测 17，后者预测 18。</title>
+<path d="M66 290.0H452" fill="none" stroke="@soft" stroke-width="1.5"/>
+<path d="M97.2 290V265.4" fill="none" stroke="@line" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="97.2" y="312.0" font-size="15" fill="@soft" text-anchor="middle">5</text>
+<path d="M253.2 290V159.8" fill="none" stroke="@line" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="253.2" y="312.0" font-size="15" fill="@soft" text-anchor="middle">10</text>
+<path d="M409.2 290V280.0" fill="none" stroke="@line" stroke-width="1.5"/>
+<text x="409.2" y="312.0" font-size="15" fill="@soft" text-anchor="middle">15</text>
+<path d="M66.0 265.4L440.4 54.2" fill="none" stroke="@ink" stroke-width="2.5"/>
+<path d="M66.0 286.5L440.4 33.0" fill="none" stroke="@warn" stroke-width="2.5"/>
+<circle cx="97.2" cy="247.8" r="5" fill="@panel" stroke="@ink" stroke-width="2.5"/>
+<circle cx="97.2" cy="265.4" r="5" fill="@panel" stroke="@warn" stroke-width="2.5"/>
+<circle cx="409.2" cy="71.8" r="5" fill="@panel" stroke="@ink" stroke-width="2.5"/>
+<circle cx="409.2" cy="54.2" r="5" fill="@panel" stroke="@warn" stroke-width="2.5"/>
+<circle cx="253.2" cy="159.8" r="8" fill="@accent"/>
+<text x="88.2" y="239.8" font-size="16" fill="@ink" text-anchor="end">7</text>
+<text x="108.2" y="278.4" font-size="16" fill="@warn" text-anchor="start">6</text>
+<text x="400.2" y="46.2" font-size="16" fill="@warn" text-anchor="end">18</text>
+<text x="420.2" y="84.8" font-size="16" fill="@ink" text-anchor="start">17</text>
+<text x="269.2" y="185.8" font-size="16" fill="@accent" text-anchor="start" font-weight="600">已测：长 10，读 12</text>
+<text x="334.3" y="72.8" font-size="16" fill="@warn" text-anchor="end">仪器放大 1.2 倍</text>
+<text x="346.3" y="131.0" font-size="16" fill="@ink" text-anchor="start">仪器多读 2</text>
+<text x="240.0" y="336.0" font-size="15" fill="@soft" text-anchor="middle">标准件的真实长度</text>
+<text x="20.0" y="24.0" font-size="15" fill="@soft" text-anchor="start">仪器读数</text>
+</svg>

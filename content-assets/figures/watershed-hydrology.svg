@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 264">
+<title>两条支流在汇口的流量，单位是每秒立方米。第一条下午两点到顶，为 30，五点降到 10；第二条五点才到顶，为 20。合流后在三点半达到最大值 43，比把两个最高值相加得到的 50 小。</title>
+<path d="M62.0 226.0L344.0 226.0" stroke="@soft" stroke-width="1.5" fill="none"/>
+<path d="M62.0 226.0L62.0 232.0" stroke="@soft" stroke-width="1.5" fill="none"/>
+<text x="62.0" y="250.0" font-size="16" fill="@soft" text-anchor="middle">2 点</text>
+<path d="M203.0 226.0L203.0 232.0" stroke="@soft" stroke-width="1.5" fill="none"/>
+<text x="203.0" y="250.0" font-size="16" fill="@soft" text-anchor="middle">3 点半</text>
+<path d="M344.0 226.0L344.0 232.0" stroke="@soft" stroke-width="1.5" fill="none"/>
+<text x="344.0" y="250.0" font-size="16" fill="@soft" text-anchor="middle">5 点</text>
+<path d="M62.0 46.0L344.0 46.0" stroke="@warn" stroke-width="1.8" stroke-dasharray="5 5" fill="none"/>
+<text x="203.0" y="36.0" font-size="16" fill="@warn" text-anchor="middle">把两个最高值相加：50</text>
+<path d="M62.0 118.0L203.0 132.4L344.0 190.0" fill="none" stroke="@soft" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="62.0" cy="118.0" r="4.5" fill="@soft" stroke="none" stroke-width="2"/>
+<circle cx="203.0" cy="132.4" r="4.5" fill="@soft" stroke="none" stroke-width="2"/>
+<circle cx="344.0" cy="190.0" r="4.5" fill="@soft" stroke="none" stroke-width="2"/>
+<path d="M62.0 204.4L203.0 164.8L344.0 154.0" fill="none" stroke="@brass" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="62.0" cy="204.4" r="4.5" fill="@brass" stroke="none" stroke-width="2"/>
+<circle cx="203.0" cy="164.8" r="4.5" fill="@brass" stroke="none" stroke-width="2"/>
+<circle cx="344.0" cy="154.0" r="4.5" fill="@brass" stroke="none" stroke-width="2"/>
+<path d="M62.0 96.4L203.0 71.2L344.0 118.0" fill="none" stroke="@accent" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="62.0" cy="96.4" r="4.5" fill="@accent" stroke="none" stroke-width="2"/>
+<circle cx="203.0" cy="71.2" r="4.5" fill="@accent" stroke="none" stroke-width="2"/>
+<circle cx="344.0" cy="118.0" r="4.5" fill="@accent" stroke="none" stroke-width="2"/>
+<text x="52.0" y="102.4" font-size="16" fill="@accent" text-anchor="end">36</text>
+<text x="52.0" y="124.0" font-size="16" fill="@soft" text-anchor="end">30</text>
+<text x="52.0" y="210.4" font-size="16" fill="@brass" text-anchor="end">6</text>
+<text x="203.0" y="96.2" font-size="17" fill="@accent" text-anchor="middle" font-weight="600">43</text>
+<text x="354.0" y="124.0" font-size="16" fill="@accent" text-anchor="start" font-weight="600">合流后 30</text>
+<text x="354.0" y="160.0" font-size="16" fill="@brass" text-anchor="start">第二条 20</text>
+<text x="354.0" y="196.0" font-size="16" fill="@soft" text-anchor="start">第一条 10</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 290">
+<title>两块同样的板，中间各有一条穿透的裂纹，上下受拉。拉应力 200 兆帕时，裂纹长到约 40 毫米才会失稳；拉应力加倍到 400 兆帕，裂纹长到约 10 毫米就会失稳，只有四分之一。</title>
+<rect x="35" y="92" width="180" height="126" fill="@panel" stroke="@soft" stroke-width="2"/>
+<path d="M65.0 86.0L65.0 71.0" stroke="@ink" stroke-width="2.5" fill="none"/>
+<path d="M65.0 62.0L60.0 72.0L70.0 72.0Z" fill="@ink"/>
+<path d="M65.0 224.0L65.0 239.0" stroke="@ink" stroke-width="2.5" fill="none"/>
+<path d="M65.0 248.0L70.0 238.0L60.0 238.0Z" fill="@ink"/>
+<path d="M125.0 86.0L125.0 71.0" stroke="@ink" stroke-width="2.5" fill="none"/>
+<path d="M125.0 62.0L120.0 72.0L130.0 72.0Z" fill="@ink"/>
+<path d="M125.0 224.0L125.0 239.0" stroke="@ink" stroke-width="2.5" fill="none"/>
+<path d="M125.0 248.0L130.0 238.0L120.0 238.0Z" fill="@ink"/>
+<path d="M185.0 86.0L185.0 71.0" stroke="@ink" stroke-width="2.5" fill="none"/>
+<path d="M185.0 62.0L180.0 72.0L190.0 72.0Z" fill="@ink"/>
+<path d="M185.0 224.0L185.0 239.0" stroke="@ink" stroke-width="2.5" fill="none"/>
+<path d="M185.0 248.0L190.0 238.0L180.0 238.0Z" fill="@ink"/>
+<path d="M61.3 145Q125 125.4 188.7 145Q125 164.6 61.3 145Z" fill="@accent"/>
+<text x="125.0" y="186.0" font-size="16" fill="@accent" text-anchor="middle" font-weight="600">裂纹约 40 毫米</text>
+<text x="125.0" y="24.0" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">拉应力 200 兆帕</text>
+<rect x="265" y="92" width="180" height="126" fill="@panel" stroke="@soft" stroke-width="2"/>
+<path d="M295.0 86.0L295.0 47.0" stroke="@ink" stroke-width="2.5" fill="none"/>
+<path d="M295.0 38.0L290.0 48.0L300.0 48.0Z" fill="@ink"/>
+<path d="M295.0 224.0L295.0 263.0" stroke="@ink" stroke-width="2.5" fill="none"/>
+<path d="M295.0 272.0L300.0 262.0L290.0 262.0Z" fill="@ink"/>
+<path d="M355.0 86.0L355.0 47.0" stroke="@ink" stroke-width="2.5" fill="none"/>
+<path d="M355.0 38.0L350.0 48.0L360.0 48.0Z" fill="@ink"/>
+<path d="M355.0 224.0L355.0 263.0" stroke="@ink" stroke-width="2.5" fill="none"/>
+<path d="M355.0 272.0L360.0 262.0L350.0 262.0Z" fill="@ink"/>
+<path d="M415.0 86.0L415.0 47.0" stroke="@ink" stroke-width="2.5" fill="none"/>
+<path d="M415.0 38.0L410.0 48.0L420.0 48.0Z" fill="@ink"/>
+<path d="M415.0 224.0L415.0 263.0" stroke="@ink" stroke-width="2.5" fill="none"/>
+<path d="M415.0 272.0L420.0 262.0L410.0 262.0Z" fill="@ink"/>
+<path d="M339.1 145Q355 137.9 370.9 145Q355 152.1 339.1 145Z" fill="@accent"/>
+<text x="355.0" y="186.0" font-size="16" fill="@accent" text-anchor="middle" font-weight="600">裂纹约 10 毫米</text>
+<text x="355.0" y="24.0" font-size="17" fill="@ink" text-anchor="middle" font-weight="600">拉应力 400 兆帕</text>
+</svg>

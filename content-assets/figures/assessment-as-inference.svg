@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 304">
+<title>两道天平题。第一题两边离支点一样远，左边砝码较多：只数砝码和比较力矩的学生都猜左边下沉，分不出谁懂力矩。第二题两边砝码一样多，左边挂得更远：只数砝码的学生猜平衡，比较力矩的学生猜左边下沉，两种学生就分开了。</title>
+<path d="M177 92V83" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M215 92V83" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M158 92V83" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M234 92V83" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M139 92V58" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M253 92V58" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M120 92V83" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M272 92V83" fill="none" stroke="@soft" stroke-width="2"/>
+<rect x="130.0" y="81.5" width="18.0" height="8.0" fill="@brass"/>
+<rect x="130.0" y="71.5" width="18.0" height="8.0" fill="@brass"/>
+<rect x="130.0" y="61.5" width="18.0" height="8.0" fill="@brass"/>
+<rect x="244.0" y="81.5" width="18.0" height="8.0" fill="@brass"/>
+<path d="M112 92H280" fill="none" stroke="@ink" stroke-width="3"/>
+<path d="M196 94L181 126H211Z" fill="@ink"/>
+<rect x="115.0" y="95.0" width="14.0" height="31.0" fill="@line"/>
+<rect x="263.0" y="95.0" width="14.0" height="31.0" fill="@line"/>
+<path d="M112 127H280" fill="none" stroke="@soft" stroke-width="1.5"/>
+<path d="M365 92V83" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M403 92V83" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M346 92V83" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M422 92V58" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M327 92V83" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M441 92V83" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M308 92V58" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M460 92V83" fill="none" stroke="@soft" stroke-width="2"/>
+<rect x="299.0" y="81.5" width="18.0" height="8.0" fill="@brass"/>
+<rect x="299.0" y="71.5" width="18.0" height="8.0" fill="@brass"/>
+<rect x="413.0" y="81.5" width="18.0" height="8.0" fill="@brass"/>
+<rect x="413.0" y="71.5" width="18.0" height="8.0" fill="@brass"/>
+<path d="M300 92H468" fill="none" stroke="@ink" stroke-width="3"/>
+<path d="M384 94L369 126H399Z" fill="@ink"/>
+<rect x="303.0" y="95.0" width="14.0" height="31.0" fill="@line"/>
+<rect x="451.0" y="95.0" width="14.0" height="31.0" fill="@line"/>
+<path d="M300 127H468" fill="none" stroke="@soft" stroke-width="1.5"/>
+<text x="196" y="30" font-size="16" fill="@ink" text-anchor="middle" font-weight="600">砝码数不同</text>
+<text x="384" y="30" font-size="16" fill="@ink" text-anchor="middle" font-weight="600">离支点远近不同</text>
+<text x="14" y="92" font-size="16" fill="@soft">题目</text>
+<path d="M14 146H466" fill="none" stroke="@line" stroke-width="1.5"/>
+<text x="14" y="186" font-size="16" fill="@ink">只数砝码</text>
+<text x="14" y="242" font-size="16" fill="@ink">比较力矩</text>
+<path d="M153.1 183.9L238.9 164.1" fill="none" stroke="@soft" stroke-width="3"/>
+<path d="M196 176L187 194H205Z" fill="@soft"/>
+<path d="M340.0 174.0L428.0 174.0" fill="none" stroke="@accent" stroke-width="3"/>
+<path d="M384 176L375 194H393Z" fill="@accent"/>
+<path d="M153.1 239.9L238.9 220.1" fill="none" stroke="@soft" stroke-width="3"/>
+<path d="M196 232L187 250H205Z" fill="@soft"/>
+<path d="M341.1 239.9L426.9 220.1" fill="none" stroke="@accent" stroke-width="3"/>
+<path d="M384 232L375 250H393Z" fill="@accent"/>
+<text x="196" y="290" font-size="16" fill="@soft" text-anchor="middle">猜法一样，分不出</text>
+<text x="384" y="290" font-size="16" fill="@accent" text-anchor="middle" font-weight="600">猜法不同，分得出</text>
+</svg>

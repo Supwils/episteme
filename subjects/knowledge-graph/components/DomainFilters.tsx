@@ -75,7 +75,7 @@ export function DomainFilters({
               "focus-visible:outline-2 focus-visible:outline-offset-2",
               isActive
                 ? "text-fg-primary hover:bg-[var(--hover-bg)]"
-                : "text-fg-muted hover:text-fg-primary line-through decoration-1"
+                : "text-fg-muted hover:text-fg-primary"
             )}
             style={{
               outlineColor: domain.color,
@@ -84,10 +84,10 @@ export function DomainFilters({
             aria-label={`${isActive ? "隐藏" : "显示"}${domain.label}领域`}
           >
             <span
-              className="h-2 w-2 shrink-0 rounded-full transition-opacity duration-200"
+              className="h-2 w-2 shrink-0 rounded-full border"
               style={{
-                backgroundColor: domain.color,
-                opacity: isActive ? 1 : 0.3,
+                borderColor: domain.color,
+                backgroundColor: isActive ? domain.color : "transparent",
               }}
             />
             <span className={isMobile ? "inline" : "hidden sm:inline"}>{domain.label}</span>

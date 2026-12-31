@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310">
+<title>三种研究设计在时间上的方向。横断面研究在同一刻测量吸烟和得病；病例对照研究从得病与没得病的人出发，往回查过去是否吸烟；队列研究从吸烟与不吸烟的人出发，往后跟踪谁会得病。</title>
+<text x="14" y="56" font-size="17" fill="@ink" font-weight="600">横断面</text>
+<text x="14" y="146" font-size="17" fill="@ink" font-weight="600">病例对照</text>
+<text x="14" y="236" font-size="17" fill="@ink" font-weight="600">队列</text>
+<path d="M14 95H466M14 185H466" fill="none" stroke="@line" stroke-width="1.5"/>
+<rect x="262.0" y="16.0" width="44.0" height="68.0" fill="@accent" fill-opacity="0.2"/>
+<path d="M262 16V84M306 16V84" fill="none" stroke="@accent" stroke-width="2"/>
+<circle cx="284.0" cy="33.0" r="8" fill="@ink" stroke="@ink" stroke-width="2"/>
+<circle cx="284.0" cy="67.0" r="8" fill="@ink" stroke="@ink" stroke-width="2"/>
+<text x="252" y="39" font-size="16" fill="@ink" text-anchor="end">吸烟？</text>
+<text x="252" y="73" font-size="16" fill="@ink" text-anchor="end">得病？</text>
+<text x="318" y="56" font-size="16" fill="@accent">同一刻都测</text>
+<circle cx="392.0" cy="123.0" r="8" fill="@ink" stroke="@ink" stroke-width="2"/>
+<circle cx="392.0" cy="157.0" r="8" fill="@ink" stroke="@ink" stroke-width="2"/>
+<circle cx="176.0" cy="123.0" r="8" fill="none" stroke="@soft" stroke-width="2" stroke-dasharray="3 3"/>
+<circle cx="176.0" cy="157.0" r="8" fill="none" stroke="@soft" stroke-width="2" stroke-dasharray="3 3"/>
+<path d="M376.0 123.0L200.0 123.0" fill="none" stroke="@accent" stroke-width="2.5"/>
+<path d="M191.0 123.0L200.0 118.0L200.0 128.0Z" fill="@accent"/>
+<path d="M376.0 157.0L200.0 157.0" fill="none" stroke="@accent" stroke-width="2.5"/>
+<path d="M191.0 157.0L200.0 152.1L200.0 161.9Z" fill="@accent"/>
+<text x="284" y="146" font-size="16" fill="@accent" text-anchor="middle">往回查</text>
+<text x="408" y="129" font-size="16" fill="@ink">得病</text>
+<text x="408" y="163" font-size="16" fill="@ink">没得病</text>
+<text x="162" y="146" font-size="16" fill="@soft" text-anchor="end">吸烟？</text>
+<circle cx="176.0" cy="213.0" r="8" fill="@ink" stroke="@ink" stroke-width="2"/>
+<circle cx="176.0" cy="247.0" r="8" fill="@ink" stroke="@ink" stroke-width="2"/>
+<circle cx="392.0" cy="213.0" r="8" fill="none" stroke="@soft" stroke-width="2" stroke-dasharray="3 3"/>
+<circle cx="392.0" cy="247.0" r="8" fill="none" stroke="@soft" stroke-width="2" stroke-dasharray="3 3"/>
+<path d="M192.0 213.0L368.0 213.0" fill="none" stroke="@accent" stroke-width="2.5"/>
+<path d="M377.0 213.0L368.0 217.9L368.0 208.1Z" fill="@accent"/>
+<path d="M192.0 247.0L368.0 247.0" fill="none" stroke="@accent" stroke-width="2.5"/>
+<path d="M377.0 247.0L368.0 251.9L368.0 242.1Z" fill="@accent"/>
+<text x="284" y="236" font-size="16" fill="@accent" text-anchor="middle">往后跟</text>
+<text x="162" y="219" font-size="16" fill="@ink" text-anchor="end">吸烟</text>
+<text x="162" y="253" font-size="16" fill="@ink" text-anchor="end">不吸烟</text>
+<text x="408" y="236" font-size="16" fill="@soft">得病？</text>
+<path d="M110.0 290.0L457.0 290.0" fill="none" stroke="@soft" stroke-width="1.5"/>
+<path d="M466.0 290.0L457.0 294.9L457.0 285.1Z" fill="@soft"/>
+<text x="14" y="295" font-size="16" fill="@soft">时间</text>
+</svg>

@@ -3,6 +3,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { GraphNode } from "../data/types";
 import type { GraphLayoutMode } from "../lib/cognitive-layout";
 import { writeGraphViewUrlState, type GraphViewUrlState } from "../lib/graph-view-url-state";
+import { graphHref } from "../lib/graph-href";
 import type { GraphSelection } from "./useGraphSelection";
 
 type RouteContext = {
@@ -44,8 +45,7 @@ export function useGraphRouteNormalization({
     const nextParams = new URLSearchParams(searchParams.toString());
     nextParams.delete("frontier");
     if (nextParams.get("source") === "knowledge-frontier") nextParams.delete("source");
-    const query = nextParams.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    router.replace(graphHref(pathname, nextParams), { scroll: false });
   }, [pathname, requestedFrontierStatus, requestedFrontierValue, router, searchParams]);
 
   useEffect(() => {
@@ -53,8 +53,7 @@ export function useGraphRouteNormalization({
       const nextParams = new URLSearchParams(searchParams.toString());
       nextParams.delete("confluence");
       if (nextParams.get("source") === "knowledge-confluence") nextParams.delete("source");
-      const query = nextParams.toString();
-      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+      router.replace(graphHref(pathname, nextParams), { scroll: false });
       return;
     }
     if (!activeConfluence || !activeConfluenceTargetNodeId) {
@@ -121,8 +120,7 @@ export function useGraphRouteNormalization({
       const nextParams = new URLSearchParams(searchParams.toString());
       nextParams.delete("domain");
       if (nextParams.get("source") === "terrain-diagnostic") nextParams.delete("source");
-      const query = nextParams.toString();
-      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+      router.replace(graphHref(pathname, nextParams), { scroll: false });
       return;
     }
     if (!requestedDomainId) {
@@ -191,8 +189,7 @@ export function useGraphRouteFocus({
       const nextParams = new URLSearchParams(searchParams.toString());
       nextParams.delete("path");
       if (nextParams.get("source") === "curated-path") nextParams.delete("source");
-      const query = nextParams.toString();
-      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+      router.replace(graphHref(pathname, nextParams), { scroll: false });
       return;
     }
 
@@ -211,8 +208,7 @@ export function useGraphRouteFocus({
       }
       if (requestedFocusNodeId && !activeCuratedFocusStep) nextParams.delete("focus");
       nextParams.set("source", "curated-path");
-      const query = nextParams.toString();
-      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+      router.replace(graphHref(pathname, nextParams), { scroll: false });
       return;
     }
 
@@ -254,8 +250,7 @@ export function useGraphRouteFocus({
       const nextParams = new URLSearchParams(searchParams.toString());
       nextParams.delete("focus");
       if (nextParams.get("source") === "continuum-node") nextParams.delete("source");
-      const query = nextParams.toString();
-      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+      router.replace(graphHref(pathname, nextParams), { scroll: false });
       return;
     }
     if (

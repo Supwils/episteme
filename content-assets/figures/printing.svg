@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 306">
+<title>版面准备要 30 个工时，每印一本再用 0.1 个工时。印 10 本，每本摊到 3.1 个工时；印 300 本，只摊到 0.2 个工时。如果每 10 本就要改版，每本始终是 3.1 个工时。</title>
+<path d="M62.2 44.2L62.6 51.8L63.3 63.3L64.0 73.5L64.6 82.6L65.3 90.8L66.6 105.0L68.0 116.8L69.3 126.8L70.6 135.4L73.3 149.3L75.9 160.1L78.6 168.8L82.6 179.0L86.6 186.8L91.9 194.8L98.6 202.2L105.2 207.8L113.2 212.9L122.5 217.4L131.8 220.8L145.1 224.5L158.4 227.3L178.4 230.4L198.3 232.6L224.9 234.8L251.5 236.4L284.8 237.9L318.0 239.0L357.9 240.0L404.5 240.9L451.0 241.6V252H62.2Z" fill="@accent" fill-opacity="0.14"/>
+<path d="M62.2 44.2L62.6 51.8L63.3 63.3L64.0 73.5L64.6 82.6L65.3 90.8L66.6 105.0L68.0 116.8L69.3 126.8L70.6 135.4L73.3 149.3L75.9 160.1L78.6 168.8L82.6 179.0L86.6 186.8L91.9 194.8L98.6 202.2L105.2 207.8L113.2 212.9L122.5 217.4L131.8 220.8L145.1 224.5L158.4 227.3L178.4 230.4L198.3 232.6L224.9 234.8L251.5 236.4L284.8 237.9L318.0 239.0L357.9 240.0L404.5 240.9L451.0 241.6" fill="none" stroke="@accent" stroke-width="3"/>
+<path d="M65.3 90.8H451.0" fill="none" stroke="@warn" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M52 36V252H456" fill="none" stroke="@soft" stroke-width="1.5"/>
+<circle cx="65.3" cy="90.8" r="6" fill="@accent"/>
+<circle cx="451.0" cy="241.6" r="6" fill="@accent"/>
+<text x="79.3" y="114.8" font-size="16" fill="@accent" text-anchor="start" font-weight="600">印 10 本：每本 3.1</text>
+<text x="455.0" y="225.6" font-size="16" fill="@accent" text-anchor="end" font-weight="600">印 300 本：每本 0.2</text>
+<text x="451.0" y="80.8" font-size="16" fill="@warn" text-anchor="end">每 10 本就要改版</text>
+<text x="12.0" y="24.0" font-size="15" fill="@soft" text-anchor="start">每本摊到的工时</text>
+<text x="185.0" y="274.0" font-size="15" fill="@soft" text-anchor="middle">100</text>
+<text x="318.0" y="274.0" font-size="15" fill="@soft" text-anchor="middle">200</text>
+<text x="451.0" y="274.0" font-size="15" fill="@soft" text-anchor="middle">300</text>
+<text x="251.5" y="298.0" font-size="15" fill="@soft" text-anchor="middle">印多少本</text>
+</svg>

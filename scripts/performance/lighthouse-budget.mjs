@@ -21,8 +21,10 @@ export const LIGHTHOUSE_ROUTE_BUDGETS = [
     maxTbtMs: 400,
     maxCls: 0.1,
   },
+  // The 22-subject map: plain markup, no graph payload.
+  { route: "/knowledge-graph", minPerformance: 80, maxLcpMs: 4500, maxTbtMs: 400, maxCls: 0.1 },
   {
-    route: "/knowledge-graph",
+    route: "/knowledge-graph?layout=force",
     // Re-baselined 2026-09-24 on the CI runner (decision record #17 ⑤): with
     // real 4x throttling and compressed payloads the graph now mounts inside
     // the trace, and its whole-graph memos cost 1.3–1.6 s TBT there (49 ms on

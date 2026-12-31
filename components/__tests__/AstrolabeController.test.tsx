@@ -35,7 +35,6 @@ function renderDial() {
       }}
       initialAim={0}
       domains={domains}
-      confluences={null}
       dial={
         <svg>
           {domains.map(({ id, title }) => (

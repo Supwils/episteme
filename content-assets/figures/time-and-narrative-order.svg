@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 304">
+<title>上面一条线按事情发生的先后排：14 时留下钥匙，16 时找到钥匙，20 时决定写信，第二天 9 时收到信。下面一条线按读者读到的先后排：先读到找到钥匙，再读到留下钥匙。连线在这里交叉，这就是倒叙。</title>
+<text x="14.0" y="24.0" font-size="15" fill="@soft" text-anchor="start">事情发生的先后</text>
+<path d="M30 104H452" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M461.0 104.0L452.0 109.4L452.0 98.6Z" fill="@soft"/>
+<path d="M30 236H452" fill="none" stroke="@soft" stroke-width="2"/>
+<path d="M461.0 236.0L452.0 241.4L452.0 230.6Z" fill="@soft"/>
+<path d="M46.0 104C46.0 170 186 170 186 236" fill="none" stroke="@accent" stroke-width="3"/>
+<text x="12.0" y="58.0" font-size="16" fill="@accent" text-anchor="start" font-weight="600">留下钥匙</text>
+<text x="12.0" y="82.0" font-size="15" fill="@soft" text-anchor="start">14 时</text>
+<circle cx="46.0" cy="104.0" r="6" fill="@accent"/>
+<circle cx="186.0" cy="236.0" r="6" fill="@accent"/>
+<text x="186.0" y="264.0" font-size="16" fill="@accent" text-anchor="middle" font-weight="600">留下钥匙</text>
+<path d="M85.0 104C85.0 170 80 170 80 236" fill="none" stroke="@ink" stroke-width="1.5"/>
+<text x="83.0" y="58.0" font-size="16" fill="@ink" text-anchor="start">找到钥匙</text>
+<text x="83.0" y="82.0" font-size="15" fill="@soft" text-anchor="start">16 时</text>
+<circle cx="85.0" cy="104.0" r="6" fill="@ink"/>
+<circle cx="80.0" cy="236.0" r="6" fill="@ink"/>
+<text x="80.0" y="264.0" font-size="16" fill="@ink" text-anchor="middle">找到钥匙</text>
+<path d="M163.0 104C163.0 170 292 170 292 236" fill="none" stroke="@ink" stroke-width="1.5"/>
+<text x="163.0" y="58.0" font-size="16" fill="@ink" text-anchor="start">决定写信</text>
+<text x="163.0" y="82.0" font-size="15" fill="@soft" text-anchor="start">20 时</text>
+<circle cx="163.0" cy="104.0" r="6" fill="@ink"/>
+<circle cx="292.0" cy="236.0" r="6" fill="@ink"/>
+<text x="292.0" y="264.0" font-size="16" fill="@ink" text-anchor="middle">决定写信</text>
+<path d="M416.5 104C416.5 170 398 170 398 236" fill="none" stroke="@ink" stroke-width="1.5"/>
+<text x="416.5" y="58.0" font-size="16" fill="@ink" text-anchor="middle">收到信</text>
+<text x="416.5" y="82.0" font-size="15" fill="@soft" text-anchor="middle">周二 9 时</text>
+<circle cx="416.5" cy="104.0" r="6" fill="@ink"/>
+<circle cx="398.0" cy="236.0" r="6" fill="@ink"/>
+<text x="398.0" y="264.0" font-size="16" fill="@ink" text-anchor="middle">收到信</text>
+<text x="466.0" y="294.0" font-size="15" fill="@soft" text-anchor="end">读者读到的先后</text>
+</svg>

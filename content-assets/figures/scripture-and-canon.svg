@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 338">
+<title>上面的长条是书单里的《诗篇》，从第 1 篇到第 150 篇。下面是昆兰古卷 11Q5 的第 28 栏，先抄第 134 篇，紧接着抄今天编为 151A 和 151B 的两段，它们落在书单的 150 篇以外。</title>
+<text x="28.0" y="28.0" font-size="16" fill="@ink" text-anchor="start">书单里的《诗篇》</text>
+<text x="464.0" y="28.0" font-size="16" fill="@accent" text-anchor="end">书单以外</text>
+<rect x="28" y="42" width="345" height="26" fill="@ink" fill-opacity="0.16"/>
+<path d="M28 42H373V68H28Z" fill="none" stroke="@ink" stroke-width="2"/>
+<text x="36.0" y="61.0" font-size="15" fill="@ink" text-anchor="start">1</text>
+<text x="373.0" y="94.0" font-size="15" fill="@ink" text-anchor="middle">150</text>
+<path d="M373 34V76" fill="none" stroke="@ink" stroke-width="3"/>
+<text x="328.2" y="61.0" font-size="15" fill="@ink" text-anchor="end">134</text>
+<path d="M336.2 42V68" fill="none" stroke="@ink" stroke-width="2"/>
+<path d="M112 128Q206 122 300 128C305 190 296 260 301 322Q206 328 112 322C107 260 117 190 112 128Z" fill="@panel" stroke="@soft" stroke-width="2"/>
+<path d="M284 150H128" fill="none" stroke="@soft" stroke-width="3"/>
+<path d="M284 163H134" fill="none" stroke="@soft" stroke-width="3"/>
+<path d="M284 176H196" fill="none" stroke="@soft" stroke-width="3"/>
+<path d="M284 207H128" fill="none" stroke="@accent" stroke-width="3"/>
+<path d="M284 220H136" fill="none" stroke="@accent" stroke-width="3"/>
+<path d="M284 233H130" fill="none" stroke="@accent" stroke-width="3"/>
+<path d="M284 246H214" fill="none" stroke="@accent" stroke-width="3"/>
+<path d="M284 272H130" fill="none" stroke="@accent" stroke-width="3"/>
+<path d="M284 285H128" fill="none" stroke="@accent" stroke-width="3"/>
+<path d="M284 298H180" fill="none" stroke="@accent" stroke-width="3"/>
+<path d="M336.2 72V146" fill="none" stroke="@soft" stroke-width="1.5"/>
+<text x="314.0" y="168.0" font-size="16" fill="@ink" text-anchor="start">第 134 篇</text>
+<text x="314.0" y="232.0" font-size="16" fill="@accent" text-anchor="start" font-weight="600">151A</text>
+<text x="314.0" y="290.0" font-size="16" fill="@accent" text-anchor="start" font-weight="600">151B</text>
+<path d="M358 227H432V60M358 285H432V227" fill="none" stroke="@accent" stroke-width="2"/>
+<circle cx="432.0" cy="55.0" r="6" fill="@accent"/>
+<text x="96.0" y="220.0" font-size="16" fill="@soft" text-anchor="end">古卷第</text>
+<text x="96.0" y="242.0" font-size="16" fill="@soft" text-anchor="end">28 栏</text>
+</svg>

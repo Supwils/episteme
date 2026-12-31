@@ -1,0 +1,184 @@
+@reference "../globals.css";
+
+/* 图谱首页：左边是 22 个学科的环，右边是所选学科。手机上依次往下排。 */
+.subject-map {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .subject-map {
+    grid-template-columns: minmax(0, 1.25fr) minmax(20rem, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .subject-map > header {
+    grid-area: 1 / 2;
+  }
+
+  .subject-map__ring {
+    grid-area: 1 / 1 / span 2;
+  }
+}
+
+.subject-map__ring {
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.subject-map__chord {
+  stroke: var(--color-fg-muted);
+  stroke-linecap: round;
+  opacity: 0.32;
+}
+
+[data-active] > g > .subject-map__chord {
+  opacity: 0.08;
+}
+
+[data-active] > g > .subject-map__chord[data-on] {
+  opacity: 0.85;
+}
+
+.subject-map__node {
+  cursor: pointer;
+  outline: none;
+}
+
+.subject-map__node circle {
+  fill: color-mix(in oklab, var(--pigment) 16%, var(--color-bg-base));
+  stroke: var(--pigment);
+  stroke-width: 1.5;
+}
+
+.subject-map__node text {
+  fill: var(--color-fg-primary);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+/* Fades towards the page colour, not to transparent: lines run behind the nodes. */
+.subject-map__node[data-state="quiet"] circle {
+  fill: var(--color-bg-base);
+  stroke: color-mix(in oklab, var(--pigment) 45%, var(--color-bg-base));
+}
+
+.subject-map__node[data-state="quiet"] text {
+  fill: var(--color-fg-muted);
+}
+
+.subject-map__node[data-state="active"] circle {
+  fill: color-mix(in oklab, var(--pigment) 45%, var(--color-bg-base));
+  stroke-width: 3;
+}
+
+.subject-map__node:focus-visible circle {
+  stroke: var(--brass-ink);
+  stroke-width: 4;
+}
+
+.subject-map__name {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.subject-map__panel h2 {
+  font: 600 1.5rem/1.35 var(--font-display);
+}
+
+.subject-map__panel h3 {
+  margin-top: 1.75rem;
+  color: var(--color-fg-muted);
+  font-size: 0.875rem;
+}
+
+.subject-map__name button {
+  min-height: 2.75rem;
+  margin-inline-start: auto;
+  color: var(--color-fg-muted);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.subject-map__question {
+  margin-top: 0.5rem;
+  color: var(--color-fg-secondary);
+}
+
+.subject-map__open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  padding-inline: 1.25rem;
+  background: var(--color-fg-primary);
+  color: var(--color-bg-base);
+  font-weight: 600;
+}
+
+.subject-map__open:hover {
+  background: var(--color-fg-secondary);
+}
+
+.subject-map__links {
+  margin-top: 0.5rem;
+}
+
+.subject-map__links li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 1rem;
+  padding-block: 0.625rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.subject-map__links button {
+  text-align: start;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.subject-map__links span {
+  color: var(--color-fg-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.subject-map__links a {
+  grid-column: 1 / -1;
+  color: var(--color-fg-secondary);
+  font-size: 0.875rem;
+}
+
+.subject-map__hubs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.subject-map__hubs a,
+.subject-map__all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  color: var(--color-fg-secondary);
+}
+
+.subject-map__all {
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  color: var(--brass-ink);
+}
+
+.subject-map__panel :is(button, a:not(.subject-map__open)):hover,
+.subject-map__all {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
