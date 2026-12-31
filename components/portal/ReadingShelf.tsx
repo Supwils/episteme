@@ -5,7 +5,8 @@ import { READING_PATHS } from "@/lib/reading-paths";
 import { READING_GUIDES } from "@/lib/reading-guides";
 import { BookShelf, type ShelfBook } from "./BookShelf";
 
-const PREVIEW_CHAPTERS = 4;
+// 每条路线的预览都随首页数据下发，路线越多首页越重；全部章节在路线页。
+const PREVIEW_CHAPTERS = 2;
 
 /** ④ 读完一个主题：每条阅读路线是一本书，书脊颜色是学科所属簇的颜料，书脊标出章数。 */
 export function ReadingShelf() {

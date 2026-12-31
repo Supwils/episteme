@@ -128,7 +128,7 @@ describe("reading journeys", () => {
       expect(new URL(window.location.href).searchParams.get("via")).toBe("reader");
       const chapters = view.getByRole("list", { name: `《${path.title}》开篇章节` });
       const links = within(chapters).getAllByRole("link");
-      expect(links.length).toBe(Math.min(4, path.steps.length));
+      expect(links.length).toBe(2);
       links.forEach((link, i) =>
         expect(checkArticle(link.getAttribute("href"), path.slug)).toBe(i + 1)
       );
