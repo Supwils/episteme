@@ -55,7 +55,7 @@ describe("GET /api/search", () => {
     {
       q: "器身布满饕餮纹与盘龙纹",
       url: "/arts/media/sculpture-materials",
-      hash: "#石块的来处与铜器的形状:~:text=",
+      hash: "#青铜-空心的巨人:~:text=",
       ending: "中国国家博物馆藏",
     },
   ])(
