@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CurrentYear } from "./CurrentYear";
 
 type FooterLink = { href: string; label: string };
 
@@ -56,8 +57,9 @@ export function FooterColumn({
 export function FooterBase() {
   return (
     <div className="border-border-faint text-fg-muted mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t pt-5 text-xs">
-      {/* ISR HTML can be rendered in an earlier year than the reader's clock. */}
-      <span suppressHydrationWarning>© {new Date().getFullYear()} Episteme · 格致</span>
+      <span>
+        © <CurrentYear /> Episteme · 格致
+      </span>
       <a
         href="https://github.com/Supwils/episteme"
         target="_blank"
