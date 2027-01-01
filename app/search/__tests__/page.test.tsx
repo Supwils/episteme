@@ -370,20 +370,21 @@ it("links to the equation shown on the history knowledge-base page", async () =>
     await vi.importActual<typeof import("@/lib/search/server")>("@/lib/search/server");
   const { default: HistoryArticle } = await import("@/app/human-history/knowledge/[slug]/page");
   const slug = "文化交流--伊斯兰科学传播";
-  const q = "$x^2+10x=39$";
+  const q = "x²+10x=39";
   vi.mocked(searchEverything).mockImplementationOnce(realSearch.searchEverything);
   render(await SearchPage({ searchParams: Promise.resolve({ q, domain: "human-history" }) }));
 
   const results = within(screen.getByTestId("body-results"));
-  const passage = results.getByRole("link", { name: /跳到匹配段落 · 伊斯兰科学传播/ });
+  const passage = results.getByRole("link", { name: /跳到公式所在章节 · 伊斯兰科学传播/ });
   expect(passage.closest("p")?.querySelector("mark")?.textContent).toBe(q);
-  expect(passageTarget(passage)).toEqual([`/human-history/knowledge/${slug}`, q]);
+  const [path, targetId] = decodeURIComponent(passage.getAttribute("href") ?? "").split("#");
+  expect(path).toBe(`/human-history/knowledge/${slug}`);
 
   const page = render(await HistoryArticle({ params: Promise.resolve({ slug }) }));
-  const articleBody = page.container.querySelector(".md-prose");
-  // Literal source or KaTeX (whose annotation keeps the TeX): either way the
-  // reader lands on an article that shows this equation.
-  expect(articleBody?.textContent).toContain("x^2+10x=39");
+  const heading = page.container.querySelector(`.md-prose [id="${targetId}"]`);
+  expect(heading?.tagName).toBe("H2");
+  // KaTeX keeps the TeX in its annotation.
+  expect(heading?.closest("section")?.textContent).toContain("x^2+10x=39");
 });
 
 it("restores lost pagination focus to the summary and preserves existing focus", async () => {
