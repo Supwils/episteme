@@ -52,7 +52,7 @@ export function TocSheetDialog({
         <header>
           <div className="toc-sheet__bar">
             <h2>目录</h2>
-            <button ref={closeRef} type="button" onClick={onClose}>
+            <button ref={closeRef} type="button" aria-label="关闭目录" onClick={onClose}>
               关闭
             </button>
           </div>

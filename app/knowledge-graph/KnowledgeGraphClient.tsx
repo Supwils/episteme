@@ -71,7 +71,9 @@ export function FullGraph() {
 
   useEffect(() => {
     const controller = new AbortController();
+    let settled = false;
     const timeout = window.setTimeout(() => {
+      if (settled) return;
       controller.abort();
       setFailed(true);
     }, GRAPH_REQUEST_TIMEOUT_MS);
@@ -84,16 +86,20 @@ export function FullGraph() {
         return r.json();
       })
       .then((d: Parameters<typeof unpackGraphData>[0]) => {
-        if (controller.signal.aborted) return;
+        if (settled || controller.signal.aborted) return;
+        settled = true;
+        window.clearTimeout(timeout);
         const graph = unpackGraphData(d);
         setData({ ...graph, nodes: withDegrees(graph.nodes, graph.edges) });
+        setFailed(false);
       })
       .catch(() => {
         // An HTTP or parse failure must not masquerade as an empty graph.
-        if (!controller.signal.aborted) setFailed(true);
+        if (!settled && !controller.signal.aborted) setFailed(true);
       })
       .finally(() => window.clearTimeout(timeout));
     return () => {
+      settled = true;
       window.clearTimeout(timeout);
       controller.abort();
     };
@@ -117,8 +123,7 @@ export function FullGraph() {
       .then((packed) => {
         if (
           !controller.signal.aborted &&
-          packed?.revision !== data.revision &&
-          isPackedGraphDescriptions(packed)
+          (!packed || (packed.revision !== data.revision && isPackedGraphDescriptions(packed)))
         ) {
           return fetchDescriptions("no-cache");
         }

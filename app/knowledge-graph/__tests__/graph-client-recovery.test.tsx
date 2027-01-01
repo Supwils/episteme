@@ -108,6 +108,27 @@ describe("graph data recovery", () => {
     }
   });
 
+  it("retries descriptions once when the first read fails", async () => {
+    reportGraphReady = true;
+    const json = JSON.stringify({
+      v: GRAPH_WIRE_VERSION,
+      revision: "test",
+      descriptions: ["当前说明"],
+    });
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(graphResponse())
+      .mockResolvedValueOnce(new Response(null, { status: 503 }))
+      .mockResolvedValueOnce(new Response(new Uint8Array(Buffer.from(json, "utf16le"))));
+    vi.stubGlobal("fetch", fetcher);
+    render(<FullGraph />);
+    expect(await screen.findByText("当前说明")).toBeTruthy();
+    expect(fetcher.mock.calls.slice(1).map(([url, options]) => [url, options.cache])).toEqual([
+      [GRAPH_DESCRIPTIONS_URL, "default"],
+      [GRAPH_DESCRIPTIONS_URL, "no-cache"],
+    ]);
+  });
+
   it("retries the data without reloading the selected graph URL", async () => {
     window.history.replaceState(
       null,
@@ -159,5 +180,30 @@ describe("graph data recovery", () => {
 
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "重试" })));
     expect(screen.getByText("太阳系")).toBeTruthy();
+  });
+
+  it("keeps a graph payload that finishes as the timeout fires", async () => {
+    vi.useFakeTimers();
+    let respond: (payload: unknown) => void = () => {};
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: () =>
+          new Promise((resolve) => {
+            respond = resolve;
+          }),
+      })
+    );
+    render(<FullGraph />);
+    await act(async () => {
+      await Promise.resolve();
+      respond(await graphResponse().json());
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(30_000);
+    });
+    expect(screen.getByText("太阳系")).toBeTruthy();
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 });

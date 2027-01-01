@@ -128,9 +128,11 @@ export function KnowledgeLearningPlanner({
           requestBranchTarget(targetId, controller.signal),
           cancelled,
         ]);
-        if (timedOut) throw new Error("Knowledge target request timed out");
-        if (controller.signal.aborted) return null;
-        if (!target) return target;
+        if (!target) {
+          if (timedOut) throw new Error("Knowledge target request timed out");
+          if (controller.signal.aborted) return null;
+          return target;
+        }
         const preferredAnchorExists = target.anchorCandidates.some(
           (candidate) => candidate.anchorNodeId === preferredAnchorId
         );

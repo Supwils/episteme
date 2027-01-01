@@ -167,7 +167,7 @@ describe("mobile table of contents sheet", () => {
     expect(document.body.style.overflowY).toBe("scroll");
     fireEvent.click(trigger);
     const sheet = await screen.findByRole("dialog", { name: "目录" });
-    fireEvent.click(within(sheet).getByRole("button", { name: "关闭" }));
+    fireEvent.click(within(sheet).getByRole("button", { name: "关闭目录" }));
     expect(document.activeElement).toBe(trigger);
     expect(document.body.style.overflowY).toBe("scroll");
   });
@@ -188,7 +188,7 @@ describe("mobile table of contents sheet", () => {
     expect(document.body.style.overflowY).toBe("hidden");
     expect(trigger.hasAttribute("inert")).toBe(true);
 
-    const close = within(dialog).getByRole("button", { name: "关闭" });
+    const close = within(dialog).getByRole("button", { name: "关闭目录" });
     expect(document.activeElement).toBe(close);
 
     fireEvent(dialog, new Event("cancel", { cancelable: true }));

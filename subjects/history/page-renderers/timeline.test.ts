@@ -213,4 +213,24 @@ describe("history timeline reading progress", () => {
     expect(document.querySelector(".pc-title")?.textContent).toBe(title);
     expect(document.activeElement === search).toBe(true);
   });
+
+  it("opens a shared event from the query string and ignores leftover session keys", async () => {
+    sessionStorage.setItem("open-timeline-event", title);
+    window.history.replaceState(null, "", "/human-history/timeline");
+    renderTimeline();
+    await vi.advanceTimersByTimeAsync(500);
+    await vi.dynamicImportSettled();
+    expect(document.querySelector(".pc-title")?.textContent).toBeUndefined();
+
+    cleanupTimeline();
+    window.history.replaceState(
+      null,
+      "",
+      `/human-history/timeline?event=${encodeURIComponent(title)}`
+    );
+    renderTimeline();
+    await vi.advanceTimersByTimeAsync(500);
+    await vi.dynamicImportSettled();
+    expect(document.querySelector(".pc-title")?.textContent).toBe(title);
+  });
 });

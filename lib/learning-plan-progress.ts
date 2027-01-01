@@ -1,7 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { LearningPlanSelection } from "@/lib/knowledge-learning-plan";
+import { LEARNING_PLAN_DURATIONS, type LearningPlanSelection } from "@/lib/knowledge-learning-plan";
+import { KNOWLEDGE_LEVELS, type KnowledgeLevel } from "@/lib/knowledge-levels";
 
 const PROGRESS_KEY = "uk-learning-plan-progress";
 const SELECTION_KEY = "uk-learning-plan-selection";
@@ -18,6 +19,39 @@ type PlanProgressEdits = { reset: boolean; steps: Map<string, boolean> };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+function isKnowledgeLevel(value: unknown): value is KnowledgeLevel {
+  return KNOWLEDGE_LEVELS.some((level) => level.id === value);
+}
+
+function isPlanMinutes(value: unknown): value is LearningPlanSelection["minutes"] {
+  return LEARNING_PLAN_DURATIONS.some((duration) => duration.minutes === value);
+}
+
+function parsePlanSelection(value: unknown): LearningPlanSelection | null {
+  if (!isRecord(value)) return null;
+  if (typeof value.goalId !== "string" || value.goalId.length === 0) return null;
+  if (!isKnowledgeLevel(value.startLevel) || !isPlanMinutes(value.minutes)) return null;
+  return { goalId: value.goalId, startLevel: value.startLevel, minutes: value.minutes };
+}
+
+function parseTargetSelection(value: unknown): LearningTargetSelection | null {
+  if (!isRecord(value)) return null;
+  if (value.mode !== "curated" && value.mode !== "all-nodes") return null;
+  if (value.targetId !== null && typeof value.targetId !== "string") return null;
+  if (
+    value.anchorNodeId !== undefined &&
+    value.anchorNodeId !== null &&
+    typeof value.anchorNodeId !== "string"
+  ) {
+    return null;
+  }
+  return {
+    mode: value.mode,
+    targetId: value.targetId,
+    ...(value.anchorNodeId !== undefined && { anchorNodeId: value.anchorNodeId }),
+  };
 }
 
 /** A stored step list must be strings. `new Set(number)` throws and blanks the route. */
@@ -142,7 +176,7 @@ export function useLearningPlanProgress(planId: string): readonly string[] {
 export function loadLearningPlanSelection(): LearningPlanSelection | null {
   try {
     const raw = window.localStorage.getItem(SELECTION_KEY);
-    return raw ? (JSON.parse(raw) as LearningPlanSelection) : null;
+    return raw ? parsePlanSelection(JSON.parse(raw)) : null;
   } catch {
     return null;
   }
@@ -159,7 +193,7 @@ export function saveLearningPlanSelection(selection: LearningPlanSelection): voi
 export function loadLearningTargetSelection(): LearningTargetSelection | null {
   try {
     const raw = window.localStorage.getItem(TARGET_SELECTION_KEY);
-    return raw ? (JSON.parse(raw) as LearningTargetSelection) : null;
+    return raw ? parseTargetSelection(JSON.parse(raw)) : null;
   } catch {
     return null;
   }

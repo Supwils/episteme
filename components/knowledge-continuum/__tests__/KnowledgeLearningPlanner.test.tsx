@@ -209,6 +209,30 @@ describe("KnowledgeLearningPlanner", () => {
     expect(fetchTarget).toHaveBeenCalledTimes(2);
   });
 
+  it("keeps a shared route whose body finishes as the timeout fires", async () => {
+    vi.useFakeTimers();
+    window.history.replaceState(
+      {},
+      "",
+      `/?learn=all&learnTarget=${encodeURIComponent(bodyEvidence.id)}`
+    );
+    let finishBody!: (value: { target: typeof bodyEvidence }) => void;
+    const body = new Promise<{ target: typeof bodyEvidence }>((resolve) => {
+      finishBody = resolve;
+    });
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, status: 200, json: () => body }));
+    render(<KnowledgeLearningPlanner catalog={catalog} terrain={terrain} />);
+    await act(async () => {
+      await Promise.resolve();
+      finishBody({ target: bodyEvidence });
+    });
+    await act(async () => vi.advanceTimersByTimeAsync(30_000));
+    expect(screen.queryAllByRole("heading", { name: bodyEvidence.label }).length).toBeGreaterThan(
+      0
+    );
+    expect(screen.queryByText("暂时无法载入分享路线。")).toBeNull();
+  });
+
   it("discards a pending selection when going back to the route already on screen", async () => {
     const firstUrl = `/?learn=all&learnTarget=${encodeURIComponent(aiEthics.id)}`;
     window.history.replaceState({}, "", firstUrl);

@@ -281,7 +281,7 @@ export function HistoryGraph({ nodes, edges, filterOptions }: HistoryGraphProps)
           {isLoading && (
             <div className="bg-bg-overlay absolute inset-0 z-30 flex items-center justify-center backdrop-blur-sm">
               <div className="flex flex-col items-center gap-3">
-                <div className="border-accent-gold/20 border-t-accent-gold h-8 w-8 animate-spin rounded-full border-2" />
+                <div className="border-accent-gold/20 border-t-accent-gold h-8 w-8 rounded-full border-2 motion-safe:animate-spin" />
                 <p className="text-fg-muted text-sm">正在计算历史图谱布局…</p>
               </div>
             </div>

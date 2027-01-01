@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { HeaderMenu } from "./chrome/HeaderMenu";
 import { MobileNav } from "./MobileNav";
@@ -31,7 +31,7 @@ export function SectionAwareNav({ brandMark }: { brandMark: React.ReactNode }) {
       (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
     );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (inSection) return;
 
     return subscribeToScrollFrame(({ scrollY }) => {

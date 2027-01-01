@@ -98,7 +98,7 @@ export function readArticleSource(source: ArticleSource): Article {
     updated: updatedDate(data),
     status: str(data.status),
     body: parsed.content,
-    headings: extractHeadings(parsed.content, source.url),
+    headings: extractHeadings(parsed.content),
     keys: source.keys,
     tags: stringList(data.tags),
     relations: articleRelations(data),

@@ -162,6 +162,7 @@ describe("GET /api/search", () => {
     async (queryString) => {
       const response = await GET(new Request(`http://localhost/api/search?${queryString}`));
       expect(response.status).toBe(400);
+      expect(response.headers.get("cache-control")).toBe("private, no-store");
       await expect(response.json()).resolves.toEqual({ error: "Duplicate query parameter" });
     }
   );

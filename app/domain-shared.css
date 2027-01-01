@@ -94,6 +94,8 @@
   overflow-x: clip;
   min-height: 100vh;
   color-scheme: dark;
+  /* next/font sets --font-plex-mono on this root; :root's --font-mono cannot see it. */
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
 }
 
 /* Notebook (light) — engine/content domains flip to warm paper. Immersive

@@ -67,7 +67,7 @@ export default function GraphClient() {
     return (
       <div className="bg-bg-deep flex h-screen w-screen items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-amber-500/20 border-t-amber-400" />
+          <div className="h-8 w-8 rounded-full border-2 border-amber-500/20 border-t-amber-400 motion-safe:animate-spin" />
           <p className="text-fg-muted text-sm">正在加载历史数据…</p>
         </div>
       </div>

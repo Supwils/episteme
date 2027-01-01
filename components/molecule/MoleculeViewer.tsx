@@ -232,7 +232,7 @@ export function MoleculeViewer({ pdbId, title, height = 360 }: MoleculeViewerPro
                 <div className="flex items-center gap-2">
                   <span
                     aria-hidden="true"
-                    className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#1e2638]/20 border-t-[#1e2638]"
+                    className="inline-block h-3.5 w-3.5 rounded-full border-2 border-[#1e2638]/20 border-t-[#1e2638] motion-safe:animate-spin"
                   />
                   正在从 RCSB 蛋白质数据库加载真实结构…
                 </div>

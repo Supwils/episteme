@@ -86,4 +86,28 @@ describe("useDeferredKnowledgeData", () => {
     expect(result.current.status).toBe("ready");
     expect(result.current.data).toEqual({ value: 7 });
   });
+
+  it("keeps a body that finishes as the timeout fires", async () => {
+    vi.useFakeTimers();
+    let finishBody!: (value: { value: number }) => void;
+    const body = new Promise<{ value: number }>((resolve) => (finishBody = resolve));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        json: () => body,
+      }))
+    );
+    const { result } = renderHook(() =>
+      useDeferredKnowledgeData<{ value: number }>("/api/deferred", vi.fn())
+    );
+
+    await act(async () => result.current.activate());
+    await act(async () => {
+      finishBody({ value: 42 });
+      await vi.advanceTimersByTimeAsync(30_000);
+    });
+    expect(result.current.status).toBe("ready");
+    expect(result.current.data).toEqual({ value: 42 });
+  });
 });

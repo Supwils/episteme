@@ -48,6 +48,7 @@ describe("knowledge confluence API", () => {
   it("rejects an unknown confluence without returning fallback content", async () => {
     const response = await getConfluence("missing-topic");
     expect(response.status).toBe(404);
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
     await expect(response.json()).resolves.toEqual({ error: "Unknown knowledge confluence" });
   });
 });

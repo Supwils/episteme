@@ -47,8 +47,10 @@ export function useDeferredKnowledgeData<T>(url: string, preload: () => void) {
   useEffect(() => {
     if (!active) return;
     const controller = new AbortController();
+    let settled = false;
     setStatus("loading");
     const deadline = window.setTimeout(() => {
+      if (settled) return;
       controller.abort();
       setStatus("error");
     }, DEFERRED_LOAD_TIMEOUT_MS);
@@ -59,18 +61,21 @@ export function useDeferredKnowledgeData<T>(url: string, preload: () => void) {
         return response.json() as Promise<T>;
       })
       .then((payload) => {
-        if (controller.signal.aborted) return;
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(deadline);
         setData(payload);
         setStatus("ready");
       })
       .catch(() => {
-        if (!controller.signal.aborted) setStatus("error");
+        if (!settled && !controller.signal.aborted) setStatus("error");
       })
       .finally(() => {
         window.clearTimeout(deadline);
       });
 
     return () => {
+      settled = true;
       window.clearTimeout(deadline);
       controller.abort();
     };

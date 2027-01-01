@@ -30,7 +30,10 @@ function hasRepeatedParam(searchParams: URLSearchParams, key: string): boolean {
 export async function GET(request: Request): Promise<NextResponse> {
   const { searchParams } = new URL(request.url);
   if (hasRepeatedParam(searchParams, "q") || hasRepeatedParam(searchParams, "limit")) {
-    return NextResponse.json({ error: "Duplicate query parameter" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Duplicate query parameter" },
+      { status: 400, headers: { "Cache-Control": "private, no-store" } }
+    );
   }
   const query = normalizeSearchQuery(searchParams.get("q") ?? "");
   if (!normalizePhraseQuery(query)) {

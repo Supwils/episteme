@@ -17,6 +17,7 @@ import { parseKnowledgeLevel } from "@/lib/knowledge-levels";
 import { normalizeSearchQuery } from "@/lib/search/query";
 
 const catalog = buildKnowledgeBranchCatalog();
+const ERROR_CACHE_CONTROL = "private, no-store";
 
 /** Same cap as frontier `knownIds` entries. */
 const MAX_ID_LENGTH = 200;
@@ -45,16 +46,27 @@ function hasRepeatedParam(searchParams: URLSearchParams, key: string): boolean {
 export async function GET(request: Request): Promise<NextResponse> {
   const { searchParams } = new URL(request.url);
   if (FILTER_KEYS.some((key) => hasRepeatedParam(searchParams, key))) {
-    return NextResponse.json({ error: "Duplicate query parameter" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Duplicate query parameter" },
+      { status: 400, headers: { "Cache-Control": ERROR_CACHE_CONTROL } }
+    );
   }
   const targetId = searchParams.get("id")?.trim();
 
   if (targetId) {
     if (targetId.length > MAX_ID_LENGTH) {
-      return NextResponse.json({ error: "Unknown knowledge target" }, { status: 404 });
+      return NextResponse.json(
+        { error: "Unknown knowledge target" },
+        { status: 404, headers: { "Cache-Control": ERROR_CACHE_CONTROL } }
+      );
     }
     const target = catalog.targets.find((candidate) => candidate.id === targetId);
-    if (!target) return NextResponse.json({ error: "Unknown knowledge target" }, { status: 404 });
+    if (!target) {
+      return NextResponse.json(
+        { error: "Unknown knowledge target" },
+        { status: 404, headers: { "Cache-Control": ERROR_CACHE_CONTROL } }
+      );
+    }
     return NextResponse.json(
       { target },
       { headers: { "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400" } }
@@ -63,7 +75,10 @@ export async function GET(request: Request): Promise<NextResponse> {
 
   const filter = parseFilter(searchParams);
   if (!filter)
-    return NextResponse.json({ error: "Invalid knowledge target filter" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Invalid knowledge target filter" },
+      { status: 400, headers: { "Cache-Control": ERROR_CACHE_CONTROL } }
+    );
   const query = normalizeSearchQuery(searchParams.get("q") ?? "");
   const results = searchKnowledgeBranchTargets(catalog, query, 20, filter).map(
     toKnowledgeTargetSearchResult

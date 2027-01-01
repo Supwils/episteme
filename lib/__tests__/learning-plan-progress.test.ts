@@ -149,3 +149,43 @@ describe("useLearningPlanProgress", () => {
     });
   });
 });
+
+describe("learning plan selection storage", () => {
+  it("returns a stored plan only when goal, level, and minutes are usable", async () => {
+    const { loadLearningPlanSelection } = await import("../learning-plan-progress");
+    window.localStorage.setItem(
+      "uk-learning-plan-selection",
+      JSON.stringify({ goalId: "universe-matter", startLevel: 1, minutes: 45 })
+    );
+    expect(loadLearningPlanSelection()).toEqual({
+      goalId: "universe-matter",
+      startLevel: 1,
+      minutes: 45,
+    });
+
+    window.localStorage.setItem(
+      "uk-learning-plan-selection",
+      JSON.stringify({ goalId: "universe-matter", startLevel: 9, minutes: 45 })
+    );
+    expect(loadLearningPlanSelection()).toBeNull();
+  });
+
+  it("returns a stored target only when mode and ids have the expected types", async () => {
+    const { loadLearningTargetSelection } = await import("../learning-plan-progress");
+    window.localStorage.setItem(
+      "uk-learning-target-selection",
+      JSON.stringify({ mode: "all-nodes", targetId: "philosophy:ai-ethics", anchorNodeId: null })
+    );
+    expect(loadLearningTargetSelection()).toEqual({
+      mode: "all-nodes",
+      targetId: "philosophy:ai-ethics",
+      anchorNodeId: null,
+    });
+
+    window.localStorage.setItem(
+      "uk-learning-target-selection",
+      JSON.stringify({ mode: "hybrid", targetId: 12 })
+    );
+    expect(loadLearningTargetSelection()).toBeNull();
+  });
+});

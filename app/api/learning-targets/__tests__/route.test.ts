@@ -32,6 +32,7 @@ describe("learning target API", () => {
       new Request("https://episteme.test/api/learning-targets?domain=sociology&domain=philosophy")
     );
     expect(response.status).toBe(400);
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
   });
 
   it.each(["__proto__", "constructor", "toString"])(
@@ -147,6 +148,7 @@ describe("learning target API", () => {
       new Request("https://episteme.test/api/learning-targets?domain=unknown&level=9")
     );
     expect(invalid.status).toBe(400);
+    expect(invalid.headers.get("cache-control")).toBe("private, no-store");
   });
 
   it("rejects an unknown target with a clear 404", async () => {
@@ -154,6 +156,7 @@ describe("learning target API", () => {
       new Request("https://episteme.test/api/learning-targets?id=missing-node")
     );
     expect(response.status).toBe(404);
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
     await expect(response.json()).resolves.toEqual({ error: "Unknown knowledge target" });
   });
 
@@ -180,6 +183,7 @@ describe("learning target API", () => {
       new Request(`https://episteme.test/api/learning-targets?id=${"a".repeat(201)}`)
     );
     expect(response.status).toBe(404);
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
     await expect(response.json()).resolves.toEqual({ error: "Unknown knowledge target" });
   });
 });

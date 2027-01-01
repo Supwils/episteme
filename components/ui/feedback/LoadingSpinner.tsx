@@ -37,7 +37,11 @@ export function LoadingSpinner({
   return (
     <div className={cn("flex flex-col items-center justify-center gap-3", className)}>
       <div
-        className={cn("animate-spin rounded-full", sizeStyles[size], colorStyles[color])}
+        className={cn(
+          "rounded-full motion-safe:animate-spin",
+          sizeStyles[size],
+          colorStyles[color]
+        )}
         role="status"
         aria-label={label ?? "加载中"}
       />

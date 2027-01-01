@@ -120,6 +120,8 @@
   /* This immersive subject is intentionally Observatory-only. Declare the
      complete palette on its scope so a global Notebook preference cannot mix
      light surfaces with light-on-dark text. */
+  /* next/font sets --font-plex-mono on this root; :root's --font-mono cannot see it. */
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
   color-scheme: dark;
   --color-bg-deep: #060a08;
   --color-bg-base: #060a08;

@@ -624,17 +624,6 @@ export function renderTimeline() {
 
   const q = getQuery();
   if (q.event) scheduleDeepLink(() => openDeepLinkEvent(q.event, { scholarly: q.mode === 'scholarly' }), 120);
-  else {
-    try {
-      const pending = sessionStorage.getItem('open-timeline-event');
-      const scholarlyFlag = sessionStorage.getItem('open-scholarly');
-      if (pending) {
-        sessionStorage.removeItem('open-timeline-event');
-        sessionStorage.removeItem('open-scholarly');
-        scheduleDeepLink(() => openDeepLinkEvent(pending, { scholarly: scholarlyFlag === pending }), 120);
-      }
-    } catch (e) {}
-  }
 }
 
 export function cleanupTimeline() {

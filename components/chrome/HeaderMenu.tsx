@@ -1,6 +1,7 @@
 "use client";
 
 import { isInOpenDialog } from "../interaction/dialog-events";
+import { lockDocumentScroll } from "../interaction/scroll-lock";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -72,6 +73,11 @@ export function HeaderMenu({ menus }: { menus: readonly HeaderMenuId[] }) {
     },
     [cancelFocus]
   );
+
+  useEffect(() => {
+    if (!open) return;
+    return lockDocumentScroll(document);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -213,7 +219,7 @@ export function HeaderMenu({ menus }: { menus: readonly HeaderMenuId[] }) {
       >
         {shown && <HeaderPanels menu={shown} onNavigate={() => close(false)} />}
       </div>
-      <div className="header-scrim" aria-hidden="true" />
+      <div className="header-scrim" aria-hidden="true" onPointerDown={() => close(false)} />
     </div>
   );
 }

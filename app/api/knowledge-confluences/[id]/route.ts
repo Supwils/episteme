@@ -25,7 +25,10 @@ export async function GET(
   const { id } = await context.params;
   const confluence = buildKnowledgeConfluence(id, learningCatalog);
   if (!confluence) {
-    return NextResponse.json({ error: "Unknown knowledge confluence" }, { status: 404 });
+    return NextResponse.json(
+      { error: "Unknown knowledge confluence" },
+      { status: 404, headers: { "Cache-Control": "private, no-store" } }
+    );
   }
   return NextResponse.json(
     { confluence },

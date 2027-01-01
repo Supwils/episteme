@@ -111,6 +111,20 @@ describe("atlas panel keyboard", () => {
     expect(screen.getByRole("link", { current }).getAttribute("href")).toBe("/law");
   });
 
+  it("locks page scroll and closes when the dimmed backdrop is pressed", async () => {
+    render(<HeaderMenu menus={["subjects", "read", "explore"]} />);
+    const trigger = screen.getByRole("button", { name: "学科" });
+    fireEvent.click(trigger, { detail: 1 });
+    await screen.findByRole("link", { name: "物理学" });
+    expect(document.documentElement.style.overflowY).toBe("hidden");
+
+    const scrim = document.querySelector(".header-scrim");
+    expect(scrim).toBeTruthy();
+    fireEvent.pointerDown(scrim!);
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(document.documentElement.style.overflowY).toBe("");
+  });
+
   it("opens from a header button and returns focus to it on Escape", async () => {
     render(<HeaderMenu menus={["subjects", "read", "explore"]} />);
     const trigger = screen.getByRole("button", { name: "学科" });

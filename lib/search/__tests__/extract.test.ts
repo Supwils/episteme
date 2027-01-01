@@ -258,28 +258,33 @@ describe("toSearchableText", () => {
     ]);
   });
 
-  it("keeps historical knowledge-base quotation lines and list lines separate", () => {
+  it("indexes historical knowledge-base pages with the same markdown rules as other articles", () => {
     const body = "## 引用\n\n> 原始引文 —— 作者\n> 相邻另一行\n\n- 列表原文\n续行另有元素";
     const url = "/human-history/knowledge/example";
-    expect(extractArticleSearchBody({ body, url }).text.split(PASSAGE_SEPARATOR)).toEqual([
-      "引用",
-      "原始引文 —— 作者",
-      "相邻另一行",
-      "列表原文",
-      "续行另有元素",
-    ]);
+    expect(extractArticleSearchBody({ body, url }).text.split(PASSAGE_SEPARATOR)).toEqual(
+      extractArticleSearchBody({ body, url: "/mathematics/example" }).text.split(PASSAGE_SEPARATOR)
+    );
   });
 
-  it("keeps italic markers and TeX that historical pages display literally", () => {
+  it("strips historical knowledge-base emphasis and indexes rendered formulas", () => {
     const url = "/human-history/knowledge/文化交流--伊斯兰科学传播";
     const body =
       "## 古籍 **写法**\n\n古籍 *Landeshoheit* 和 $x^2+10x=39$。**强调**参见[[term|词条]]。";
     const { text, formulas } = extractArticleSearchBody({ body, url });
     expect(text.split(PASSAGE_SEPARATOR)).toEqual([
-      "古籍 **写法**",
-      "古籍 *Landeshoheit* 和 $x^2+10x=39$。强调参见词条。",
+      "古籍 写法",
+      "古籍 Landeshoheit 和 x²+10x=39 。强调参见词条。",
     ]);
-    expect(formulas).toEqual([]);
+    expect(formulas.map(([start, end]) => text.slice(start, end))).toEqual(["x²+10x=39"]);
+  });
+
+  it("indexes historical timeline fence text that the article page now renders", () => {
+    const body = ["## 年表", "", "```timeline", "1718 年 | 黑胡子战死", "```"].join("\n");
+    const { text } = extractArticleSearchBody({
+      body,
+      url: "/human-history/knowledge/近代--海盗",
+    });
+    expect(text).toContain("黑胡子战死");
   });
 
   it("maps normalized formulas to actual section IDs after stripping markup", () => {

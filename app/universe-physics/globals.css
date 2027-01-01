@@ -212,6 +212,8 @@
 .physics-root {
   /* The 3D atlas is Observatory-only; isolate all theme tokens here so the
      global Notebook class cannot produce a mixed light/dark interface. */
+  /* next/font sets --font-plex-mono on this root; :root's --font-mono cannot see it. */
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
   color-scheme: dark;
   --color-bg-deep: #000000;
   --color-bg-base: #000000;

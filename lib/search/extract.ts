@@ -1,8 +1,3 @@
-import {
-  historyKnowledgeBlocks,
-  historyKnowledgeInline,
-  type HistoryKnowledgeBlock,
-} from "../history-knowledge-markdown";
 import { loadRegisteredImage } from "../image-rights";
 import { parseAuthorBlock } from "../markdown-author-blocks";
 import { markdownQuoteParagraphs, parseMarkdownList } from "../markdown-blocks";
@@ -15,7 +10,6 @@ import {
   parseFactCards,
   parseMisconceptions,
   parseQuote,
-  sectionKind,
   splitEpigraphs,
   splitSections,
   type Section,
@@ -49,18 +43,14 @@ function stripInline(text: string): string {
  * ~400KB and still reach every article: indexing title + headings scores 100%
  * recall@5 on both mid-title and heading queries, where full-text costs 9.9MB.
  */
-export function extractHeadings(markdown: string, url = ""): string[] {
-  const headings = isHistoryKnowledgeArticle(url)
-    ? historyKnowledgeBlocks(markdown).flatMap((block) =>
-        block.kind === "heading" && block.level <= 3 ? [block.text] : []
-      )
-    : splitSections(markdown).flatMap(({ heading, blocks, articleTitle }) => [
-        ...(heading && !articleTitle ? [heading.text] : []),
-        ...blocks.flatMap((block) => {
-          const subheading = block.match(/^### (.+)$/);
-          return subheading ? [parseHeadingLine(subheading[1]!).text] : [];
-        }),
-      ]);
+export function extractHeadings(markdown: string): string[] {
+  const headings = splitSections(markdown).flatMap(({ heading, blocks, articleTitle }) => [
+    ...(heading && !articleTitle ? [heading.text] : []),
+    ...blocks.flatMap((block) => {
+      const subheading = block.match(/^### (.+)$/);
+      return subheading ? [parseHeadingLine(subheading[1]!).text] : [];
+    }),
+  ]);
   return headings.map(stripInline).filter((text) => text && text !== CONCEPT_DEFINITION_HEADING);
 }
 
@@ -272,50 +262,6 @@ export function toSearchableText(markdown: string): string {
   return collectPassages(markdown).text;
 }
 
-function historyBlockText(block: HistoryKnowledgeBlock): string[] {
-  switch (block.kind) {
-    case "quote":
-      return block.lines;
-    case "list":
-      return block.items;
-    case "table":
-      return block.rows.flat();
-    case "paragraph":
-      return [block.text];
-    default:
-      return [];
-  }
-}
-
-function historySearchBody(source: string): SearchableBody {
-  const passages: string[] = [];
-  let keywords = false;
-  for (const block of historyKnowledgeBlocks(source)) {
-    if (block.kind === "heading" && block.level === 2) {
-      keywords = sectionKind(block.text) === "keywords";
-    }
-    if (keywords) continue;
-    if (block.kind === "heading") {
-      passages.push(block.text);
-      continue;
-    }
-    const text = historyBlockText(block).map((part) =>
-      historyKnowledgeInline(part)
-        .map((segment) => segment.text)
-        .join("")
-    );
-    passages.push(...text);
-  }
-  const text = passages.map((part) => part.replace(/\s+/g, " ").trim()).filter(Boolean);
-  return { text: text.join(PASSAGE_SEPARATOR), formulas: [] };
-}
-
-function isHistoryKnowledgeArticle(url: string): boolean {
-  return url.startsWith("/human-history/knowledge/");
-}
-
-export function extractArticleSearchBody(article: { body: string; url: string }): SearchableBody {
-  return isHistoryKnowledgeArticle(article.url)
-    ? historySearchBody(article.body)
-    : collectPassages(article.body);
+export function extractArticleSearchBody(article: { body: string; url?: string }): SearchableBody {
+  return collectPassages(article.body);
 }

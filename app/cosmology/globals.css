@@ -46,6 +46,8 @@
 
 .cosmology-root {
   /* Cosmology remains a deep-space canvas in either global preference. */
+  /* next/font sets --font-plex-mono on this root; :root's --font-mono cannot see it. */
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
   color-scheme: dark;
   --color-bg-deep: #000000;
   --color-bg-base: #000000;

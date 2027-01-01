@@ -129,6 +129,8 @@
 
 .psychology-root {
   --color-accent-gold: #509f73;
+  /* next/font sets --font-plex-mono on this root; :root's --font-mono cannot see it. */
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
   background-color: var(--color-bg-base);
   color: var(--color-fg-primary);
   font-family: var(--font-body);

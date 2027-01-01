@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { useFocusParagraph } from "@/components/article/useFocusParagraph";
 import {
   isReadingMode,
@@ -20,7 +20,8 @@ export function ReadingModeControls() {
   const [mode, setMode] = useState<ReadingMode>("standard");
   useFocusParagraph(mode === "focus");
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // Sync before paint: the head script may already have applied 专注 / 宽松.
     // A failed write still applies to the current document across article navigation.
     if (unsavedMode && document.documentElement.dataset.readingMode === unsavedMode) {
       setMode(unsavedMode);

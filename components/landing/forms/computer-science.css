@@ -3,9 +3,6 @@
 /* 计算机科学：格子与地址。首屏是图灵机的纸带，学习主线是链表，板块是本站真实路径的目录树。 */
 
 .landing[data-domain="computer-science"] {
-  /* 学科页的 --font-mono 引用了未定义的变量而失效，这里补上门户的字体栈。 */
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-
   .landing-hero__form {
     grid-column: 1 / -1;
   }

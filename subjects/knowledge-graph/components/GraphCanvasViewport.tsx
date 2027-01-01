@@ -135,7 +135,12 @@ export function GraphCanvasViewport({
               opacity: reducedMotion ? 1 : 0,
             }}
           >
-            <div className="border-border-faint border-t-accent-gold h-8 w-8 animate-spin rounded-full border-2" />
+            <div
+              className={clsx(
+                "border-border-faint border-t-accent-gold h-8 w-8 rounded-full border-2",
+                !reducedMotion && "animate-spin"
+              )}
+            />
             <p className="text-fg-muted text-sm">正在计算力导向布局…</p>
           </div>
         </div>
